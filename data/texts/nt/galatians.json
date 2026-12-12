@@ -1,0 +1,1201 @@
+{
+  "osis": "Gal",
+  "slug": "galatians",
+  "title": "Galatians",
+  "abbreviation": "Gal",
+  "sortOrder": 9,
+  "verses": [
+    {
+      "osisId": "Gal.1.1",
+      "chapter": 1,
+      "number": 1,
+      "original": "Παῦλος ἀπόστολος, οὐκ ἀπʼ ἀνθρώπων οὐδὲ διʼ ἀνθρώπου ἀλλὰ διὰ Ἰησοῦ Χριστοῦ καὶ θεοῦ πατρὸς τοῦ ἐγείραντος αὐτὸν ἐκ νεκρῶν,",
+      "omittedInBase": false,
+      "translation": "Paul, an apostle—not from men, nor through man, but through Jesus Christ, and God the Father, who raised him from the dead—"
+    },
+    {
+      "osisId": "Gal.1.2",
+      "chapter": 1,
+      "number": 2,
+      "original": "καὶ οἱ σὺν ἐμοὶ πάντες ἀδελφοί, ταῖς ἐκκλησίαις τῆς Γαλατίας·",
+      "omittedInBase": false,
+      "translation": "and all the brothers who are with me, to the assemblies of Galatia:"
+    },
+    {
+      "osisId": "Gal.1.3",
+      "chapter": 1,
+      "number": 3,
+      "original": "χάρις ὑμῖν καὶ εἰρήνη ἀπὸ θεοῦ πατρὸς καὶ κυρίου ἡμῶν Ἰησοῦ Χριστοῦ,",
+      "omittedInBase": false,
+      "translation": "Grace to you and peace from God the Father and our Lord Jesus Christ,"
+    },
+    {
+      "osisId": "Gal.1.4",
+      "chapter": 1,
+      "number": 4,
+      "original": "τοῦ δόντος ἑαυτὸν ὑπὲρ τῶν ἁμαρτιῶν ἡμῶν ὅπως ἐξέληται ἡμᾶς ἐκ τοῦ αἰῶνος τοῦ ἐνεστῶτος πονηροῦ κατὰ τὸ θέλημα τοῦ θεοῦ καὶ πατρὸς ἡμῶν,",
+      "omittedInBase": false,
+      "translation": "who gave himself for our sins, that he might deliver us out of this present evil age, according to the will of our God and Father—"
+    },
+    {
+      "osisId": "Gal.1.5",
+      "chapter": 1,
+      "number": 5,
+      "original": "ᾧ ἡ δόξα εἰς τοὺς αἰῶνας τῶν αἰώνων· ἀμήν.",
+      "omittedInBase": false,
+      "translation": "to whom be the glory forever and ever. Amen."
+    },
+    {
+      "osisId": "Gal.1.6",
+      "chapter": 1,
+      "number": 6,
+      "original": "Θαυμάζω ὅτι οὕτως ταχέως μετατίθεσθε ἀπὸ τοῦ καλέσαντος ὑμᾶς ἐν χάριτι Χριστοῦ εἰς ἕτερον εὐαγγέλιον,",
+      "omittedInBase": false,
+      "translation": "I marvel that you are so quickly deserting him who called you in the grace of Christ to a different “good news”,"
+    },
+    {
+      "osisId": "Gal.1.7",
+      "chapter": 1,
+      "number": 7,
+      "original": "ὃ οὐκ ἔστιν ἄλλο· εἰ μή τινές εἰσιν οἱ ταράσσοντες ὑμᾶς καὶ θέλοντες μεταστρέψαι τὸ εὐαγγέλιον τοῦ Χριστοῦ.",
+      "omittedInBase": false,
+      "translation": "but there isn’t another “good news.” Only there are some who trouble you and want to pervert the Good News of Christ."
+    },
+    {
+      "osisId": "Gal.1.8",
+      "chapter": 1,
+      "number": 8,
+      "original": "ἀλλὰ καὶ ἐὰν ἡμεῖς ἢ ἄγγελος ἐξ οὐρανοῦ εὐαγγελίζηται ὑμῖν παρʼ ὃ εὐηγγελισάμεθα ὑμῖν, ἀνάθεμα ἔστω.",
+      "omittedInBase": false,
+      "translation": "But even though we, or an angel from heaven, should preach to you any “good news” other than that which we preached to you, let him be cursed."
+    },
+    {
+      "osisId": "Gal.1.9",
+      "chapter": 1,
+      "number": 9,
+      "original": "ὡς προειρήκαμεν, καὶ ἄρτι πάλιν λέγω, εἴ τις ὑμᾶς εὐαγγελίζεται παρʼ ὃ παρελάβετε, ἀνάθεμα ἔστω.",
+      "omittedInBase": false,
+      "translation": "As we have said before, so I now say again: if any man preaches to you any “good news” other than that which you received, let him be cursed."
+    },
+    {
+      "osisId": "Gal.1.10",
+      "chapter": 1,
+      "number": 10,
+      "original": "Ἄρτι γὰρ ἀνθρώπους πείθω ἢ τὸν θεόν; ἢ ζητῶ ἀνθρώποις ἀρέσκειν; εἰ ἔτι ἀνθρώποις ἤρεσκον, Χριστοῦ δοῦλος οὐκ ἂν ἤμην.",
+      "omittedInBase": false,
+      "translation": "For am I now seeking the favor of men, or of God? Or am I striving to please men? For if I were still pleasing men, I wouldn’t be a servant of Christ."
+    },
+    {
+      "osisId": "Gal.1.11",
+      "chapter": 1,
+      "number": 11,
+      "original": "Γνωρίζω γὰρ ὑμῖν, ἀδελφοί, τὸ εὐαγγέλιον τὸ εὐαγγελισθὲν ὑπʼ ἐμοῦ ὅτι οὐκ ἔστιν κατὰ ἄνθρωπον·",
+      "omittedInBase": false,
+      "translation": "But I make known to you, brothers, concerning the Good News which was preached by me, that it is not according to man."
+    },
+    {
+      "osisId": "Gal.1.12",
+      "chapter": 1,
+      "number": 12,
+      "original": "οὐδὲ γὰρ ἐγὼ παρὰ ἀνθρώπου παρέλαβον αὐτό, οὔτε ἐδιδάχθην, ἀλλὰ διʼ ἀποκαλύψεως Ἰησοῦ Χριστοῦ.",
+      "omittedInBase": false,
+      "translation": "For I didn’t receive it from man, nor was I taught it, but it came to me through revelation of Jesus Christ."
+    },
+    {
+      "osisId": "Gal.1.13",
+      "chapter": 1,
+      "number": 13,
+      "original": "Ἠκούσατε γὰρ τὴν ἐμὴν ἀναστροφήν ποτε ἐν τῷ Ἰουδαϊσμῷ, ὅτι καθʼ ὑπερβολὴν ἐδίωκον τὴν ἐκκλησίαν τοῦ θεοῦ καὶ ἐπόρθουν αὐτήν,",
+      "omittedInBase": false,
+      "translation": "For you have heard of my way of living in time past in the Jews’ religion, how that beyond measure I persecuted the assembly of God and ravaged it."
+    },
+    {
+      "osisId": "Gal.1.14",
+      "chapter": 1,
+      "number": 14,
+      "original": "καὶ προέκοπτον ἐν τῷ Ἰουδαϊσμῷ ὑπὲρ πολλοὺς συνηλικιώτας ἐν τῷ γένει μου, περισσοτέρως ζηλωτὴς ὑπάρχων τῶν πατρικῶν μου παραδόσεων.",
+      "omittedInBase": false,
+      "translation": "I advanced in the Jews’ religion beyond many of my own age among my countrymen, being more exceedingly zealous for the traditions of my fathers."
+    },
+    {
+      "osisId": "Gal.1.15",
+      "chapter": 1,
+      "number": 15,
+      "original": "ὅτε δὲ εὐδόκησεν ὁ ἀφορίσας με ἐκ κοιλίας μητρός μου καὶ καλέσας διὰ τῆς χάριτος αὐτοῦ",
+      "omittedInBase": false,
+      "translation": "But when it was the good pleasure of God, who separated me from my mother’s womb and called me through his grace"
+    },
+    {
+      "osisId": "Gal.1.16",
+      "chapter": 1,
+      "number": 16,
+      "original": "ἀποκαλύψαι τὸν υἱὸν αὐτοῦ ἐν ἐμοὶ ἵνα εὐαγγελίζωμαι αὐτὸν ἐν τοῖς ἔθνεσιν, εὐθέως οὐ προσανεθέμην σαρκὶ καὶ αἵματι,",
+      "omittedInBase": false,
+      "translation": "to reveal his Son in me, that I might preach him among the Gentiles, I didn’t immediately confer with flesh and blood,"
+    },
+    {
+      "osisId": "Gal.1.17",
+      "chapter": 1,
+      "number": 17,
+      "original": "οὐδὲ ἀνῆλθον εἰς Ἱεροσόλυμα πρὸς τοὺς πρὸ ἐμοῦ ἀποστόλους, ἀλλὰ ἀπῆλθον εἰς Ἀραβίαν, καὶ πάλιν ὑπέστρεψα εἰς Δαμασκόν.",
+      "omittedInBase": false,
+      "translation": "nor did I go up to Jerusalem to those who were apostles before me, but I went away into Arabia. Then I returned to Damascus."
+    },
+    {
+      "osisId": "Gal.1.18",
+      "chapter": 1,
+      "number": 18,
+      "original": "Ἔπειτα μετὰ ἔτη τρία ἀνῆλθον εἰς Ἱεροσόλυμα ἱστορῆσαι Κηφᾶν, καὶ ἐπέμεινα πρὸς αὐτὸν ἡμέρας δεκαπέντε·",
+      "omittedInBase": false,
+      "translation": "Then after three years I went up to Jerusalem to visit Peter, and stayed with him fifteen days."
+    },
+    {
+      "osisId": "Gal.1.19",
+      "chapter": 1,
+      "number": 19,
+      "original": "ἕτερον δὲ τῶν ἀποστόλων οὐκ εἶδον, εἰ μὴ Ἰάκωβον τὸν ἀδελφὸν τοῦ κυρίου.",
+      "omittedInBase": false,
+      "translation": "But of the other apostles I saw no one except James, the Lord’s brother."
+    },
+    {
+      "osisId": "Gal.1.20",
+      "chapter": 1,
+      "number": 20,
+      "original": "ἃ δὲ γράφω ὑμῖν, ἰδοὺ ἐνώπιον τοῦ θεοῦ ὅτι οὐ ψεύδομαι.",
+      "omittedInBase": false,
+      "translation": "Now about the things which I write to you, behold, before God, I’m not lying."
+    },
+    {
+      "osisId": "Gal.1.21",
+      "chapter": 1,
+      "number": 21,
+      "original": "ἔπειτα ἦλθον εἰς τὰ κλίματα τῆς Συρίας καὶ τῆς Κιλικίας.",
+      "omittedInBase": false,
+      "translation": "Then I came to the regions of Syria and Cilicia."
+    },
+    {
+      "osisId": "Gal.1.22",
+      "chapter": 1,
+      "number": 22,
+      "original": "ἤμην δὲ ἀγνοούμενος τῷ προσώπῳ ταῖς ἐκκλησίαις τῆς Ἰουδαίας ταῖς ἐν Χριστῷ,",
+      "omittedInBase": false,
+      "translation": "I was still unknown by face to the assemblies of Judea which were in Christ,"
+    },
+    {
+      "osisId": "Gal.1.23",
+      "chapter": 1,
+      "number": 23,
+      "original": "μόνον δὲ ἀκούοντες ἦσαν ὅτι Ὁ διώκων ἡμᾶς ποτε νῦν εὐαγγελίζεται τὴν πίστιν ἥν ποτε ἐπόρθει,",
+      "omittedInBase": false,
+      "translation": "but they only heard: “He who once persecuted us now preaches the faith that he once tried to destroy.”"
+    },
+    {
+      "osisId": "Gal.1.24",
+      "chapter": 1,
+      "number": 24,
+      "original": "καὶ ἐδόξαζον ἐν ἐμοὶ τὸν θεόν.",
+      "omittedInBase": false,
+      "translation": "So they glorified God in me."
+    },
+    {
+      "osisId": "Gal.2.1",
+      "chapter": 2,
+      "number": 1,
+      "original": "Ἔπειτα διὰ δεκατεσσάρων ἐτῶν πάλιν ἀνέβην εἰς Ἱεροσόλυμα μετὰ Βαρναβᾶ συμπαραλαβὼν καὶ Τίτον·",
+      "omittedInBase": false,
+      "translation": "Then after a period of fourteen years I went up again to Jerusalem with Barnabas, taking Titus also with me."
+    },
+    {
+      "osisId": "Gal.2.2",
+      "chapter": 2,
+      "number": 2,
+      "original": "ἀνέβην δὲ κατὰ ἀποκάλυψιν· καὶ ἀνεθέμην αὐτοῖς τὸ εὐαγγέλιον ὃ κηρύσσω ἐν τοῖς ἔθνεσιν, κατʼ ἰδίαν δὲ τοῖς δοκοῦσιν, μή πως εἰς κενὸν τρέχω ἢ ἔδραμον.",
+      "omittedInBase": false,
+      "translation": "I went up by revelation, and I laid before them the Good News which I preach among the Gentiles, but privately before those who were respected, for fear that I might be running, or had run, in vain."
+    },
+    {
+      "osisId": "Gal.2.3",
+      "chapter": 2,
+      "number": 3,
+      "original": "ἀλλʼ οὐδὲ Τίτος ὁ σὺν ἐμοί, Ἕλλην ὤν, ἠναγκάσθη περιτμηθῆναι·",
+      "omittedInBase": false,
+      "translation": "But not even Titus, who was with me, being a Greek, was compelled to be circumcised."
+    },
+    {
+      "osisId": "Gal.2.4",
+      "chapter": 2,
+      "number": 4,
+      "original": "διὰ δὲ τοὺς παρεισάκτους ψευδαδέλφους, οἵτινες παρεισῆλθον κατασκοπῆσαι τὴν ἐλευθερίαν ἡμῶν ἣν ἔχομεν ἐν Χριστῷ Ἰησοῦ, ἵνα ἡμᾶς καταδουλώσουσιν—",
+      "omittedInBase": false,
+      "translation": "This was because of the false brothers secretly brought in, who stole in to spy out our liberty which we have in Christ Jesus, that they might bring us into bondage,"
+    },
+    {
+      "osisId": "Gal.2.5",
+      "chapter": 2,
+      "number": 5,
+      "original": "οἷς οὐδὲ πρὸς ὥραν εἴξαμεν τῇ ὑποταγῇ, ἵνα ἡ ἀλήθεια τοῦ εὐαγγελίου διαμείνῃ πρὸς ὑμᾶς.",
+      "omittedInBase": false,
+      "translation": "to whom we gave no place in the way of subjection, not for an hour, that the truth of the Good News might continue with you."
+    },
+    {
+      "osisId": "Gal.2.6",
+      "chapter": 2,
+      "number": 6,
+      "original": "ἀπὸ δὲ τῶν δοκούντων εἶναί τι— ὁποῖοί ποτε ἦσαν οὐδέν μοι διαφέρει· πρόσωπον θεὸς ἀνθρώπου οὐ λαμβάνει— ἐμοὶ γὰρ οἱ δοκοῦντες οὐδὲν προσανέθεντο,",
+      "omittedInBase": false,
+      "translation": "But from those who were reputed to be important—whatever they were, it makes no difference to me; God doesn’t show partiality to man—they, I say, who were respected imparted nothing to me,"
+    },
+    {
+      "osisId": "Gal.2.7",
+      "chapter": 2,
+      "number": 7,
+      "original": "ἀλλὰ τοὐναντίον ἰδόντες ὅτι πεπίστευμαι τὸ εὐαγγέλιον τῆς ἀκροβυστίας καθὼς Πέτρος τῆς περιτομῆς,",
+      "omittedInBase": false,
+      "translation": "but to the contrary, when they saw that I had been entrusted with the Good News for the uncircumcised, even as Peter with the Good News for the circumcised—"
+    },
+    {
+      "osisId": "Gal.2.8",
+      "chapter": 2,
+      "number": 8,
+      "original": "ὁ γὰρ ἐνεργήσας Πέτρῳ εἰς ἀποστολὴν τῆς περιτομῆς ἐνήργησεν καὶ ἐμοὶ εἰς τὰ ἔθνη,",
+      "omittedInBase": false,
+      "translation": "for he who worked through Peter in the apostleship with the circumcised also worked through me with the Gentiles—"
+    },
+    {
+      "osisId": "Gal.2.9",
+      "chapter": 2,
+      "number": 9,
+      "original": "καὶ γνόντες τὴν χάριν τὴν δοθεῖσάν μοι, Ἰάκωβος καὶ Κηφᾶς καὶ Ἰωάννης, οἱ δοκοῦντες στῦλοι εἶναι, δεξιὰς ἔδωκαν ἐμοὶ καὶ Βαρναβᾷ κοινωνίας, ἵνα ἡμεῖς εἰς τὰ ἔθνη, αὐτοὶ δὲ εἰς τὴν περιτομήν·",
+      "omittedInBase": false,
+      "translation": "and when they perceived the grace that was given to me, James and Cephas and John, those who were reputed to be pillars, gave to Barnabas and me the right hand of fellowship, that we should go to the Gentiles, and they to the circumcision."
+    },
+    {
+      "osisId": "Gal.2.10",
+      "chapter": 2,
+      "number": 10,
+      "original": "μόνον τῶν πτωχῶν ἵνα μνημονεύωμεν, ὃ καὶ ἐσπούδασα αὐτὸ τοῦτο ποιῆσαι.",
+      "omittedInBase": false,
+      "translation": "They only asked us to remember the poor—which very thing I was also zealous to do."
+    },
+    {
+      "osisId": "Gal.2.11",
+      "chapter": 2,
+      "number": 11,
+      "original": "Ὅτε δὲ ἦλθεν Κηφᾶς εἰς Ἀντιόχειαν, κατὰ πρόσωπον αὐτῷ ἀντέστην, ὅτι κατεγνωσμένος ἦν·",
+      "omittedInBase": false,
+      "translation": "But when Peter came to Antioch, I resisted him to his face, because he stood condemned."
+    },
+    {
+      "osisId": "Gal.2.12",
+      "chapter": 2,
+      "number": 12,
+      "original": "πρὸ τοῦ γὰρ ἐλθεῖν τινας ἀπὸ Ἰακώβου μετὰ τῶν ἐθνῶν συνήσθιεν· ὅτε δὲ ἦλθον, ὑπέστελλεν καὶ ἀφώριζεν ἑαυτόν, φοβούμενος τοὺς ἐκ περιτομῆς.",
+      "omittedInBase": false,
+      "translation": "For before some people came from James, he ate with the Gentiles. But when they came, he drew back and separated himself, fearing those who were of the circumcision."
+    },
+    {
+      "osisId": "Gal.2.13",
+      "chapter": 2,
+      "number": 13,
+      "original": "καὶ συνυπεκρίθησαν αὐτῷ καὶ οἱ λοιποὶ Ἰουδαῖοι, ὥστε καὶ Βαρναβᾶς συναπήχθη αὐτῶν τῇ ὑποκρίσει.",
+      "omittedInBase": false,
+      "translation": "And the rest of the Jews joined him in his hypocrisy, so that even Barnabas was carried away with their hypocrisy."
+    },
+    {
+      "osisId": "Gal.2.14",
+      "chapter": 2,
+      "number": 14,
+      "original": "ἀλλʼ ὅτε εἶδον ὅτι οὐκ ὀρθοποδοῦσιν πρὸς τὴν ἀλήθειαν τοῦ εὐαγγελίου, εἶπον τῷ Κηφᾷ ἔμπροσθεν πάντων· Εἰ σὺ Ἰουδαῖος ὑπάρχων ἐθνικῶς καὶ οὐκ Ἰουδαϊκῶς ζῇς, πῶς τὰ ἔθνη ἀναγκάζεις Ἰουδαΐζειν;",
+      "omittedInBase": false,
+      "translation": "But when I saw that they didn’t walk uprightly according to the truth of the Good News, I said to Peter before them all, “If you, being a Jew, live as the Gentiles do, and not as the Jews do, why do you compel the Gentiles to live as the Jews do?"
+    },
+    {
+      "osisId": "Gal.2.15",
+      "chapter": 2,
+      "number": 15,
+      "original": "Ἡμεῖς φύσει Ἰουδαῖοι καὶ οὐκ ἐξ ἐθνῶν ἁμαρτωλοί,",
+      "omittedInBase": false,
+      "translation": "“We, being Jews by nature, and not Gentile sinners,"
+    },
+    {
+      "osisId": "Gal.2.16",
+      "chapter": 2,
+      "number": 16,
+      "original": "εἰδότες δὲ ὅτι οὐ δικαιοῦται ἄνθρωπος ἐξ ἔργων νόμου ἐὰν μὴ διὰ πίστεως Ἰησοῦ Χριστοῦ, καὶ ἡμεῖς εἰς Χριστὸν Ἰησοῦν ἐπιστεύσαμεν, ἵνα δικαιωθῶμεν ἐκ πίστεως Χριστοῦ καὶ οὐκ ἐξ ἔργων νόμου, ὅτι ἐξ ἔργων νόμου οὐ δικαιωθήσεται πᾶσα σάρξ.",
+      "omittedInBase": false,
+      "translation": "yet knowing that a man is not justified by the works of the law but through faith in Jesus Christ, even we believed in Christ Jesus, that we might be justified by faith in Christ, and not by the works of the law, because no flesh will be justified by the works of the law."
+    },
+    {
+      "osisId": "Gal.2.17",
+      "chapter": 2,
+      "number": 17,
+      "original": "εἰ δὲ ζητοῦντες δικαιωθῆναι ἐν Χριστῷ εὑρέθημεν καὶ αὐτοὶ ἁμαρτωλοί, ἆρα Χριστὸς ἁμαρτίας διάκονος; μὴ γένοιτο·",
+      "omittedInBase": false,
+      "translation": "But if while we sought to be justified in Christ, we ourselves also were found sinners, is Christ a servant of sin? Certainly not!"
+    },
+    {
+      "osisId": "Gal.2.18",
+      "chapter": 2,
+      "number": 18,
+      "original": "εἰ γὰρ ἃ κατέλυσα ταῦτα πάλιν οἰκοδομῶ, παραβάτην ἐμαυτὸν συνιστάνω.",
+      "omittedInBase": false,
+      "translation": "For if I build up again those things which I destroyed, I prove myself a law-breaker."
+    },
+    {
+      "osisId": "Gal.2.19",
+      "chapter": 2,
+      "number": 19,
+      "original": "ἐγὼ γὰρ διὰ νόμου νόμῳ ἀπέθανον ἵνα θεῷ ζήσω· Χριστῷ συνεσταύρωμαι·",
+      "omittedInBase": false,
+      "translation": "For I, through the law, died to the law, that I might live to God."
+    },
+    {
+      "osisId": "Gal.2.20",
+      "chapter": 2,
+      "number": 20,
+      "original": "ζῶ δὲ οὐκέτι ἐγώ, ζῇ δὲ ἐν ἐμοὶ Χριστός· ὃ δὲ νῦν ζῶ ἐν σαρκί, ἐν πίστει ζῶ τῇ τοῦ υἱοῦ τοῦ θεοῦ τοῦ ἀγαπήσαντός με καὶ παραδόντος ἑαυτὸν ὑπὲρ ἐμοῦ.",
+      "omittedInBase": false,
+      "translation": "I have been crucified with Christ, and it is no longer I who live, but Christ lives in me. That life which I now live in the flesh, I live by faith in the Son of God, who loved me, and gave himself up for me."
+    },
+    {
+      "osisId": "Gal.2.21",
+      "chapter": 2,
+      "number": 21,
+      "original": "οὐκ ἀθετῶ τὴν χάριν τοῦ θεοῦ· εἰ γὰρ διὰ νόμου δικαιοσύνη, ἄρα Χριστὸς δωρεὰν ἀπέθανεν.",
+      "omittedInBase": false,
+      "translation": "I don’t reject the grace of God. For if righteousness is through the law, then Christ died for nothing!”"
+    },
+    {
+      "osisId": "Gal.3.1",
+      "chapter": 3,
+      "number": 1,
+      "original": "Ὦ ἀνόητοι Γαλάται, τίς ὑμᾶς ἐβάσκανεν, οἷς κατʼ ὀφθαλμοὺς Ἰησοῦς Χριστὸς προεγράφη ἐσταυρωμένος;",
+      "omittedInBase": false,
+      "translation": "Foolish Galatians, who has bewitched you not to obey the truth, before whose eyes Jesus Christ was openly portrayed among you as crucified?"
+    },
+    {
+      "osisId": "Gal.3.2",
+      "chapter": 3,
+      "number": 2,
+      "original": "τοῦτο μόνον θέλω μαθεῖν ἀφʼ ὑμῶν, ἐξ ἔργων νόμου τὸ πνεῦμα ἐλάβετε ἢ ἐξ ἀκοῆς πίστεως;",
+      "omittedInBase": false,
+      "translation": "I just want to learn this from you: Did you receive the Spirit by the works of the law, or by hearing of faith?"
+    },
+    {
+      "osisId": "Gal.3.3",
+      "chapter": 3,
+      "number": 3,
+      "original": "οὕτως ἀνόητοί ἐστε; ἐναρξάμενοι πνεύματι νῦν σαρκὶ ἐπιτελεῖσθε;",
+      "omittedInBase": false,
+      "translation": "Are you so foolish? Having begun in the Spirit, are you now completed in the flesh?"
+    },
+    {
+      "osisId": "Gal.3.4",
+      "chapter": 3,
+      "number": 4,
+      "original": "τοσαῦτα ἐπάθετε εἰκῇ; εἴ γε καὶ εἰκῇ.",
+      "omittedInBase": false,
+      "translation": "Did you suffer so many things in vain, if it is indeed in vain?"
+    },
+    {
+      "osisId": "Gal.3.5",
+      "chapter": 3,
+      "number": 5,
+      "original": "ὁ οὖν ἐπιχορηγῶν ὑμῖν τὸ πνεῦμα καὶ ἐνεργῶν δυνάμεις ἐν ὑμῖν ἐξ ἔργων νόμου ἢ ἐξ ἀκοῆς πίστεως;",
+      "omittedInBase": false,
+      "translation": "He therefore who supplies the Spirit to you and does miracles among you, does he do it by the works of the law, or by hearing of faith?"
+    },
+    {
+      "osisId": "Gal.3.6",
+      "chapter": 3,
+      "number": 6,
+      "original": "καθὼς Ἀβραὰμ ἐπίστευσεν τῷ θεῷ, καὶ ἐλογίσθη αὐτῷ εἰς δικαιοσύνην.",
+      "omittedInBase": false,
+      "translation": "Even as Abraham “believed God, and it was counted to him for righteousness.”"
+    },
+    {
+      "osisId": "Gal.3.7",
+      "chapter": 3,
+      "number": 7,
+      "original": "Γινώσκετε ἄρα ὅτι οἱ ἐκ πίστεως, οὗτοι υἱοί εἰσιν Ἀβραάμ.",
+      "omittedInBase": false,
+      "translation": "Know therefore that those who are of faith are children of Abraham."
+    },
+    {
+      "osisId": "Gal.3.8",
+      "chapter": 3,
+      "number": 8,
+      "original": "προϊδοῦσα δὲ ἡ γραφὴ ὅτι ἐκ πίστεως δικαιοῖ τὰ ἔθνη ὁ θεὸς προευηγγελίσατο τῷ Ἀβραὰμ ὅτι Ἐνευλογηθήσονται ἐν σοὶ πάντα τὰ ἔθνη.",
+      "omittedInBase": false,
+      "translation": "The Scripture, foreseeing that God would justify the Gentiles by faith, preached the Good News beforehand to Abraham, saying, “In you all the nations will be blessed.”"
+    },
+    {
+      "osisId": "Gal.3.9",
+      "chapter": 3,
+      "number": 9,
+      "original": "ὥστε οἱ ἐκ πίστεως εὐλογοῦνται σὺν τῷ πιστῷ Ἀβραάμ.",
+      "omittedInBase": false,
+      "translation": "So then, those who are of faith are blessed with the faithful Abraham."
+    },
+    {
+      "osisId": "Gal.3.10",
+      "chapter": 3,
+      "number": 10,
+      "original": "Ὅσοι γὰρ ἐξ ἔργων νόμου εἰσὶν ὑπὸ κατάραν εἰσίν, γέγραπται γὰρ ὅτι Ἐπικατάρατος πᾶς ὃς οὐκ ἐμμένει πᾶσιν τοῖς γεγραμμένοις ἐν τῷ βιβλίῳ τοῦ νόμου τοῦ ποιῆσαι αὐτά.",
+      "omittedInBase": false,
+      "translation": "For as many as are of the works of the law are under a curse. For it is written, “Cursed is everyone who doesn’t continue in all things that are written in the book of the law, to do them.”"
+    },
+    {
+      "osisId": "Gal.3.11",
+      "chapter": 3,
+      "number": 11,
+      "original": "ὅτι δὲ ἐν νόμῳ οὐδεὶς δικαιοῦται παρὰ τῷ θεῷ δῆλον, ὅτι Ὁ δίκαιος ἐκ πίστεως ζήσεται,",
+      "omittedInBase": false,
+      "translation": "Now that no man is justified by the law before God is evident, for, “The righteous will live by faith.”"
+    },
+    {
+      "osisId": "Gal.3.12",
+      "chapter": 3,
+      "number": 12,
+      "original": "ὁ δὲ νόμος οὐκ ἔστιν ἐκ πίστεως, ἀλλʼ· Ὁ ποιήσας αὐτὰ ζήσεται ἐν αὐτοῖς.",
+      "omittedInBase": false,
+      "translation": "The law is not of faith, but, “The man who does them will live by them.”"
+    },
+    {
+      "osisId": "Gal.3.13",
+      "chapter": 3,
+      "number": 13,
+      "original": "Χριστὸς ἡμᾶς ἐξηγόρασεν ἐκ τῆς κατάρας τοῦ νόμου γενόμενος ὑπὲρ ἡμῶν κατάρα, ὅτι γέγραπται· Ἐπικατάρατος πᾶς ὁ κρεμάμενος ἐπὶ ξύλου,",
+      "omittedInBase": false,
+      "translation": "Christ redeemed us from the curse of the law, having become a curse for us. For it is written, “Cursed is everyone who hangs on a tree,”"
+    },
+    {
+      "osisId": "Gal.3.14",
+      "chapter": 3,
+      "number": 14,
+      "original": "ἵνα εἰς τὰ ἔθνη ἡ εὐλογία τοῦ Ἀβραὰμ γένηται ἐν Χριστῷ Ἰησοῦ, ἵνα τὴν ἐπαγγελίαν τοῦ πνεύματος λάβωμεν διὰ τῆς πίστεως.",
+      "omittedInBase": false,
+      "translation": "that the blessing of Abraham might come on the Gentiles through Christ Jesus, that we might receive the promise of the Spirit through faith."
+    },
+    {
+      "osisId": "Gal.3.15",
+      "chapter": 3,
+      "number": 15,
+      "original": "Ἀδελφοί, κατὰ ἄνθρωπον λέγω· ὅμως ἀνθρώπου κεκυρωμένην διαθήκην οὐδεὶς ἀθετεῖ ἢ ἐπιδιατάσσεται.",
+      "omittedInBase": false,
+      "translation": "Brothers, speaking of human terms, though it is only a man’s covenant, yet when it has been confirmed, no one makes it void or adds to it."
+    },
+    {
+      "osisId": "Gal.3.16",
+      "chapter": 3,
+      "number": 16,
+      "original": "τῷ δὲ Ἀβραὰμ ἐρρέθησαν αἱ ἐπαγγελίαι καὶ τῷ σπέρματι αὐτοῦ· οὐ λέγει· Καὶ τοῖς σπέρμασιν, ὡς ἐπὶ πολλῶν, ἀλλʼ ὡς ἐφʼ ἑνός· Καὶ τῷ σπέρματί σου, ὅς ἐστιν Χριστός.",
+      "omittedInBase": false,
+      "translation": "Now the promises were spoken to Abraham and to his offspring. He doesn’t say, “To descendants”, as of many, but as of one, “To your offspring”, which is Christ."
+    },
+    {
+      "osisId": "Gal.3.17",
+      "chapter": 3,
+      "number": 17,
+      "original": "τοῦτο δὲ λέγω· διαθήκην προκεκυρωμένην ὑπὸ τοῦ θεοῦ ὁ μετὰ τετρακόσια καὶ τριάκοντα ἔτη γεγονὼς νόμος οὐκ ἀκυροῖ, εἰς τὸ καταργῆσαι τὴν ἐπαγγελίαν.",
+      "omittedInBase": false,
+      "translation": "Now I say this: A covenant confirmed beforehand by God in Christ, the law, which came four hundred thirty years after, does not annul, so as to make the promise of no effect."
+    },
+    {
+      "osisId": "Gal.3.18",
+      "chapter": 3,
+      "number": 18,
+      "original": "εἰ γὰρ ἐκ νόμου ἡ κληρονομία, οὐκέτι ἐξ ἐπαγγελίας· τῷ δὲ Ἀβραὰμ διʼ ἐπαγγελίας κεχάρισται ὁ θεός.",
+      "omittedInBase": false,
+      "translation": "For if the inheritance is of the law, it is no more of promise; but God has granted it to Abraham by promise."
+    },
+    {
+      "osisId": "Gal.3.19",
+      "chapter": 3,
+      "number": 19,
+      "original": "Τί οὖν ὁ νόμος; τῶν παραβάσεων χάριν προσετέθη, ἄχρις οὗ ἔλθῃ τὸ σπέρμα ᾧ ἐπήγγελται, διαταγεὶς διʼ ἀγγέλων ἐν χειρὶ μεσίτου·",
+      "omittedInBase": false,
+      "translation": "Then why is there the law? It was added because of transgressions, until the offspring should come to whom the promise has been made. It was ordained through angels by the hand of a mediator."
+    },
+    {
+      "osisId": "Gal.3.20",
+      "chapter": 3,
+      "number": 20,
+      "original": "ὁ δὲ μεσίτης ἑνὸς οὐκ ἔστιν, ὁ δὲ θεὸς εἷς ἐστιν.",
+      "omittedInBase": false,
+      "translation": "Now a mediator is not between one, but God is one."
+    },
+    {
+      "osisId": "Gal.3.21",
+      "chapter": 3,
+      "number": 21,
+      "original": "Ὁ οὖν νόμος κατὰ τῶν ἐπαγγελιῶν τοῦ θεοῦ; μὴ γένοιτο· εἰ γὰρ ἐδόθη νόμος ὁ δυνάμενος ζῳοποιῆσαι, ὄντως ἐκ νόμου ἂν ἦν ἡ δικαιοσύνη.",
+      "omittedInBase": false,
+      "translation": "Is the law then against the promises of God? Certainly not! For if there had been a law given which could make alive, most certainly righteousness would have been of the law."
+    },
+    {
+      "osisId": "Gal.3.22",
+      "chapter": 3,
+      "number": 22,
+      "original": "ἀλλὰ συνέκλεισεν ἡ γραφὴ τὰ πάντα ὑπὸ ἁμαρτίαν ἵνα ἡ ἐπαγγελία ἐκ πίστεως Ἰησοῦ Χριστοῦ δοθῇ τοῖς πιστεύουσιν.",
+      "omittedInBase": false,
+      "translation": "But the Scripture imprisoned all things under sin, that the promise by faith in Jesus Christ might be given to those who believe."
+    },
+    {
+      "osisId": "Gal.3.23",
+      "chapter": 3,
+      "number": 23,
+      "original": "Πρὸ τοῦ δὲ ἐλθεῖν τὴν πίστιν ὑπὸ νόμον ἐφρουρούμεθα συγκλειόμενοι εἰς τὴν μέλλουσαν πίστιν ἀποκαλυφθῆναι.",
+      "omittedInBase": false,
+      "translation": "But before faith came, we were kept in custody under the law, confined for the faith which should afterwards be revealed."
+    },
+    {
+      "osisId": "Gal.3.24",
+      "chapter": 3,
+      "number": 24,
+      "original": "ὥστε ὁ νόμος παιδαγωγὸς ἡμῶν γέγονεν εἰς Χριστόν, ἵνα ἐκ πίστεως δικαιωθῶμεν·",
+      "omittedInBase": false,
+      "translation": "So that the law has become our tutor to bring us to Christ, that we might be justified by faith."
+    },
+    {
+      "osisId": "Gal.3.25",
+      "chapter": 3,
+      "number": 25,
+      "original": "ἐλθούσης δὲ τῆς πίστεως οὐκέτι ὑπὸ παιδαγωγόν ἐσμεν.",
+      "omittedInBase": false,
+      "translation": "But now that faith has come, we are no longer under a tutor."
+    },
+    {
+      "osisId": "Gal.3.26",
+      "chapter": 3,
+      "number": 26,
+      "original": "πάντες γὰρ υἱοὶ θεοῦ ἐστε διὰ τῆς πίστεως ἐν Χριστῷ Ἰησοῦ.",
+      "omittedInBase": false,
+      "translation": "For you are all children of God, through faith in Christ Jesus."
+    },
+    {
+      "osisId": "Gal.3.27",
+      "chapter": 3,
+      "number": 27,
+      "original": "ὅσοι γὰρ εἰς Χριστὸν ἐβαπτίσθητε, Χριστὸν ἐνεδύσασθε·",
+      "omittedInBase": false,
+      "translation": "For as many of you as were baptized into Christ have put on Christ."
+    },
+    {
+      "osisId": "Gal.3.28",
+      "chapter": 3,
+      "number": 28,
+      "original": "οὐκ ἔνι Ἰουδαῖος οὐδὲ Ἕλλην, οὐκ ἔνι δοῦλος οὐδὲ ἐλεύθερος, οὐκ ἔνι ἄρσεν καὶ θῆλυ· πάντες γὰρ ὑμεῖς εἷς ἐστε ἐν Χριστῷ Ἰησοῦ.",
+      "omittedInBase": false,
+      "translation": "There is neither Jew nor Greek, there is neither slave nor free man, there is neither male nor female; for you are all one in Christ Jesus."
+    },
+    {
+      "osisId": "Gal.3.29",
+      "chapter": 3,
+      "number": 29,
+      "original": "εἰ δὲ ὑμεῖς Χριστοῦ, ἄρα τοῦ Ἀβραὰμ σπέρμα ἐστέ, κατʼ ἐπαγγελίαν κληρονόμοι.",
+      "omittedInBase": false,
+      "translation": "If you are Christ’s, then you are Abraham’s offspring and heirs according to promise."
+    },
+    {
+      "osisId": "Gal.4.1",
+      "chapter": 4,
+      "number": 1,
+      "original": "Λέγω δέ, ἐφʼ ὅσον χρόνον ὁ κληρονόμος νήπιός ἐστιν, οὐδὲν διαφέρει δούλου κύριος πάντων ὤν,",
+      "omittedInBase": false,
+      "translation": "But I say that so long as the heir is a child, he is no different from a bondservant, though he is lord of all,"
+    },
+    {
+      "osisId": "Gal.4.2",
+      "chapter": 4,
+      "number": 2,
+      "original": "ἀλλὰ ὑπὸ ἐπιτρόπους ἐστὶ καὶ οἰκονόμους ἄχρι τῆς προθεσμίας τοῦ πατρός.",
+      "omittedInBase": false,
+      "translation": "but is under guardians and stewards until the day appointed by the father."
+    },
+    {
+      "osisId": "Gal.4.3",
+      "chapter": 4,
+      "number": 3,
+      "original": "οὕτως καὶ ἡμεῖς, ὅτε ἦμεν νήπιοι, ὑπὸ τὰ στοιχεῖα τοῦ κόσμου ἤμεθα δεδουλωμένοι·",
+      "omittedInBase": false,
+      "translation": "So we also, when we were children, were held in bondage under the elemental principles of the world."
+    },
+    {
+      "osisId": "Gal.4.4",
+      "chapter": 4,
+      "number": 4,
+      "original": "ὅτε δὲ ἦλθεν τὸ πλήρωμα τοῦ χρόνου, ἐξαπέστειλεν ὁ θεὸς τὸν υἱὸν αὐτοῦ, γενόμενον ἐκ γυναικός, γενόμενον ὑπὸ νόμον,",
+      "omittedInBase": false,
+      "translation": "But when the fullness of the time came, God sent out his Son, born to a woman, born under the law,"
+    },
+    {
+      "osisId": "Gal.4.5",
+      "chapter": 4,
+      "number": 5,
+      "original": "ἵνα τοὺς ὑπὸ νόμον ἐξαγοράσῃ, ἵνα τὴν υἱοθεσίαν ἀπολάβωμεν.",
+      "omittedInBase": false,
+      "translation": "that he might redeem those who were under the law, that we might receive the adoption of children."
+    },
+    {
+      "osisId": "Gal.4.6",
+      "chapter": 4,
+      "number": 6,
+      "original": "ὅτι δέ ἐστε υἱοί, ἐξαπέστειλεν ὁ θεὸς τὸ πνεῦμα τοῦ υἱοῦ αὐτοῦ εἰς τὰς καρδίας ἡμῶν, κρᾶζον· Αββα ὁ πατήρ.",
+      "omittedInBase": false,
+      "translation": "And because you are children, God sent out the Spirit of his Son into your hearts, crying, “Abba, Father!”"
+    },
+    {
+      "osisId": "Gal.4.7",
+      "chapter": 4,
+      "number": 7,
+      "original": "ὥστε οὐκέτι εἶ δοῦλος ἀλλὰ υἱός· εἰ δὲ υἱός, καὶ κληρονόμος διὰ θεοῦ.",
+      "omittedInBase": false,
+      "translation": "So you are no longer a bondservant, but a son; and if a son, then an heir of God through Christ."
+    },
+    {
+      "osisId": "Gal.4.8",
+      "chapter": 4,
+      "number": 8,
+      "original": "Ἀλλὰ τότε μὲν οὐκ εἰδότες θεὸν ἐδουλεύσατε τοῖς φύσει μὴ οὖσι θεοῖς·",
+      "omittedInBase": false,
+      "translation": "However at that time, not knowing God, you were in bondage to those who by nature are not gods."
+    },
+    {
+      "osisId": "Gal.4.9",
+      "chapter": 4,
+      "number": 9,
+      "original": "νῦν δὲ γνόντες θεόν, μᾶλλον δὲ γνωσθέντες ὑπὸ θεοῦ, πῶς ἐπιστρέφετε πάλιν ἐπὶ τὰ ἀσθενῆ καὶ πτωχὰ στοιχεῖα, οἷς πάλιν ἄνωθεν δουλεύειν θέλετε;",
+      "omittedInBase": false,
+      "translation": "But now that you have come to know God, or rather to be known by God, why do you turn back again to the weak and miserable elemental principles, to which you desire to be in bondage all over again?"
+    },
+    {
+      "osisId": "Gal.4.10",
+      "chapter": 4,
+      "number": 10,
+      "original": "ἡμέρας παρατηρεῖσθε καὶ μῆνας καὶ καιροὺς καὶ ἐνιαυτούς.",
+      "omittedInBase": false,
+      "translation": "You observe days, months, seasons, and years."
+    },
+    {
+      "osisId": "Gal.4.11",
+      "chapter": 4,
+      "number": 11,
+      "original": "φοβοῦμαι ὑμᾶς μή πως εἰκῇ κεκοπίακα εἰς ὑμᾶς.",
+      "omittedInBase": false,
+      "translation": "I am afraid for you, that I might have wasted my labor for you."
+    },
+    {
+      "osisId": "Gal.4.12",
+      "chapter": 4,
+      "number": 12,
+      "original": "Γίνεσθε ὡς ἐγώ, ὅτι κἀγὼ ὡς ὑμεῖς, ἀδελφοί, δέομαι ὑμῶν. οὐδέν με ἠδικήσατε·",
+      "omittedInBase": false,
+      "translation": "I beg you, brothers, become as I am, for I also have become as you are. You did me no wrong,"
+    },
+    {
+      "osisId": "Gal.4.13",
+      "chapter": 4,
+      "number": 13,
+      "original": "οἴδατε δὲ ὅτι διʼ ἀσθένειαν τῆς σαρκὸς εὐηγγελισάμην ὑμῖν τὸ πρότερον,",
+      "omittedInBase": false,
+      "translation": "but you know that because of weakness in the flesh I preached the Good News to you the first time."
+    },
+    {
+      "osisId": "Gal.4.14",
+      "chapter": 4,
+      "number": 14,
+      "original": "καὶ τὸν πειρασμὸν ὑμῶν ἐν τῇ σαρκί μου οὐκ ἐξουθενήσατε οὐδὲ ἐξεπτύσατε, ἀλλὰ ὡς ἄγγελον θεοῦ ἐδέξασθέ με, ὡς Χριστὸν Ἰησοῦν.",
+      "omittedInBase": false,
+      "translation": "That which was a temptation to you in my flesh, you didn’t despise nor reject; but you received me as an angel of God, even as Christ Jesus."
+    },
+    {
+      "osisId": "Gal.4.15",
+      "chapter": 4,
+      "number": 15,
+      "original": "ποῦ οὖν ὁ μακαρισμὸς ὑμῶν; μαρτυρῶ γὰρ ὑμῖν ὅτι εἰ δυνατὸν τοὺς ὀφθαλμοὺς ὑμῶν ἐξορύξαντες ἐδώκατέ μοι.",
+      "omittedInBase": false,
+      "translation": "What was the blessing you enjoyed? For I testify to you that, if possible, you would have plucked out your eyes and given them to me."
+    },
+    {
+      "osisId": "Gal.4.16",
+      "chapter": 4,
+      "number": 16,
+      "original": "ὥστε ἐχθρὸς ὑμῶν γέγονα ἀληθεύων ὑμῖν;",
+      "omittedInBase": false,
+      "translation": "So then, have I become your enemy by telling you the truth?"
+    },
+    {
+      "osisId": "Gal.4.17",
+      "chapter": 4,
+      "number": 17,
+      "original": "ζηλοῦσιν ὑμᾶς οὐ καλῶς, ἀλλὰ ἐκκλεῖσαι ὑμᾶς θέλουσιν, ἵνα αὐτοὺς ζηλοῦτε.",
+      "omittedInBase": false,
+      "translation": "They zealously seek you in no good way. No, they desire to alienate you, that you may seek them."
+    },
+    {
+      "osisId": "Gal.4.18",
+      "chapter": 4,
+      "number": 18,
+      "original": "καλὸν δὲ ζηλοῦσθαι ἐν καλῷ πάντοτε, καὶ μὴ μόνον ἐν τῷ παρεῖναί με πρὸς ὑμᾶς,",
+      "omittedInBase": false,
+      "translation": "But it is always good to be zealous in a good cause, and not only when I am present with you."
+    },
+    {
+      "osisId": "Gal.4.19",
+      "chapter": 4,
+      "number": 19,
+      "original": "τέκνα μου, οὓς πάλιν ὠδίνω μέχρις οὗ μορφωθῇ Χριστὸς ἐν ὑμῖν·",
+      "omittedInBase": false,
+      "translation": "My little children, of whom I am again in travail until Christ is formed in you—"
+    },
+    {
+      "osisId": "Gal.4.20",
+      "chapter": 4,
+      "number": 20,
+      "original": "ἤθελον δὲ παρεῖναι πρὸς ὑμᾶς ἄρτι, καὶ ἀλλάξαι τὴν φωνήν μου, ὅτι ἀποροῦμαι ἐν ὑμῖν.",
+      "omittedInBase": false,
+      "translation": "but I could wish to be present with you now, and to change my tone, for I am perplexed about you."
+    },
+    {
+      "osisId": "Gal.4.21",
+      "chapter": 4,
+      "number": 21,
+      "original": "Λέγετέ μοι, οἱ ὑπὸ νόμον θέλοντες εἶναι, τὸν νόμον οὐκ ἀκούετε;",
+      "omittedInBase": false,
+      "translation": "Tell me, you that desire to be under the law, don’t you listen to the law?"
+    },
+    {
+      "osisId": "Gal.4.22",
+      "chapter": 4,
+      "number": 22,
+      "original": "γέγραπται γὰρ ὅτι Ἀβραὰμ δύο υἱοὺς ἔσχεν, ἕνα ἐκ τῆς παιδίσκης καὶ ἕνα ἐκ τῆς ἐλευθέρας·",
+      "omittedInBase": false,
+      "translation": "For it is written that Abraham had two sons, one by the servant, and one by the free woman."
+    },
+    {
+      "osisId": "Gal.4.23",
+      "chapter": 4,
+      "number": 23,
+      "original": "ἀλλʼ ὁ μὲν ἐκ τῆς παιδίσκης κατὰ σάρκα γεγέννηται, ὁ δὲ ἐκ τῆς ἐλευθέρας διʼ ἐπαγγελίας.",
+      "omittedInBase": false,
+      "translation": "However, the son by the servant was born according to the flesh, but the son by the free woman was born through promise."
+    },
+    {
+      "osisId": "Gal.4.24",
+      "chapter": 4,
+      "number": 24,
+      "original": "ἅτινά ἐστιν ἀλληγορούμενα· αὗται γάρ εἰσιν δύο διαθῆκαι, μία μὲν ἀπὸ ὄρους Σινᾶ, εἰς δουλείαν γεννῶσα, ἥτις ἐστὶν Ἁγάρ,",
+      "omittedInBase": false,
+      "translation": "These things contain an allegory, for these are two covenants. One is from Mount Sinai, bearing children to bondage, which is Hagar."
+    },
+    {
+      "osisId": "Gal.4.25",
+      "chapter": 4,
+      "number": 25,
+      "original": "τὸ δὲ Ἁγὰρ Σινᾶ ὄρος ἐστὶν ἐν τῇ Ἀραβίᾳ, συστοιχεῖ δὲ τῇ νῦν Ἰερουσαλήμ, δουλεύει γὰρ μετὰ τῶν τέκνων αὐτῆς·",
+      "omittedInBase": false,
+      "translation": "For this Hagar is Mount Sinai in Arabia, and answers to the Jerusalem that exists now, for she is in bondage with her children."
+    },
+    {
+      "osisId": "Gal.4.26",
+      "chapter": 4,
+      "number": 26,
+      "original": "ἡ δὲ ἄνω Ἰερουσαλὴμ ἐλευθέρα ἐστίν, ἥτις ἐστὶν μήτηρ ἡμῶν·",
+      "omittedInBase": false,
+      "translation": "But the Jerusalem that is above is free, which is the mother of us all."
+    },
+    {
+      "osisId": "Gal.4.27",
+      "chapter": 4,
+      "number": 27,
+      "original": "γέγραπται γάρ· Εὐφράνθητι, στεῖρα ἡ οὐ τίκτουσα, ῥῆξον καὶ βόησον, ἡ οὐκ ὠδίνουσα· ὅτι πολλὰ τὰ τέκνα τῆς ἐρήμου μᾶλλον ἢ τῆς ἐχούσης τὸν ἄνδρα.",
+      "omittedInBase": false,
+      "translation": "For it is written, “Rejoice, you barren who don’t bear. Break out and shout, you who don’t travail. For the desolate have more children than her who has a husband.”"
+    },
+    {
+      "osisId": "Gal.4.28",
+      "chapter": 4,
+      "number": 28,
+      "original": "ὑμεῖς δέ, ἀδελφοί, κατὰ Ἰσαὰκ ἐπαγγελίας τέκνα ἐστέ·",
+      "omittedInBase": false,
+      "translation": "Now we, brothers, as Isaac was, are children of promise."
+    },
+    {
+      "osisId": "Gal.4.29",
+      "chapter": 4,
+      "number": 29,
+      "original": "ἀλλʼ ὥσπερ τότε ὁ κατὰ σάρκα γεννηθεὶς ἐδίωκε τὸν κατὰ πνεῦμα, οὕτως καὶ νῦν.",
+      "omittedInBase": false,
+      "translation": "But as then, he who was born according to the flesh persecuted him who was born according to the Spirit, so also it is now."
+    },
+    {
+      "osisId": "Gal.4.30",
+      "chapter": 4,
+      "number": 30,
+      "original": "ἀλλὰ τί λέγει ἡ γραφή; Ἔκβαλε τὴν παιδίσκην καὶ τὸν υἱὸν αὐτῆς, οὐ γὰρ μὴ κληρονομήσει ὁ υἱὸς τῆς παιδίσκης μετὰ τοῦ υἱοῦ τῆς ἐλευθέρας.",
+      "omittedInBase": false,
+      "translation": "However what does the Scripture say? “Throw out the servant and her son, for the son of the servant will not inherit with the son of the free woman.”"
+    },
+    {
+      "osisId": "Gal.4.31",
+      "chapter": 4,
+      "number": 31,
+      "original": "διό, ἀδελφοί, οὐκ ἐσμὲν παιδίσκης τέκνα ἀλλὰ τῆς ἐλευθέρας.",
+      "omittedInBase": false,
+      "translation": "So then, brothers, we are not children of a servant, but of the free woman."
+    },
+    {
+      "osisId": "Gal.5.1",
+      "chapter": 5,
+      "number": 1,
+      "original": "τῇ ἐλευθερίᾳ ἡμᾶς Χριστὸς ἠλευθέρωσεν· στήκετε οὖν καὶ μὴ πάλιν ζυγῷ δουλείας ἐνέχεσθε.",
+      "omittedInBase": false,
+      "translation": "Stand firm therefore in the liberty by which Christ has made us free, and don’t be entangled again with a yoke of bondage."
+    },
+    {
+      "osisId": "Gal.5.2",
+      "chapter": 5,
+      "number": 2,
+      "original": "Ἴδε ἐγὼ Παῦλος λέγω ὑμῖν ὅτι ἐὰν περιτέμνησθε Χριστὸς ὑμᾶς οὐδὲν ὠφελήσει.",
+      "omittedInBase": false,
+      "translation": "Behold, I, Paul, tell you that if you receive circumcision, Christ will profit you nothing."
+    },
+    {
+      "osisId": "Gal.5.3",
+      "chapter": 5,
+      "number": 3,
+      "original": "μαρτύρομαι δὲ πάλιν παντὶ ἀνθρώπῳ περιτεμνομένῳ ὅτι ὀφειλέτης ἐστὶν ὅλον τὸν νόμον ποιῆσαι.",
+      "omittedInBase": false,
+      "translation": "Yes, I testify again to every man who receives circumcision that he is a debtor to do the whole law."
+    },
+    {
+      "osisId": "Gal.5.4",
+      "chapter": 5,
+      "number": 4,
+      "original": "κατηργήθητε ἀπὸ Χριστοῦ οἵτινες ἐν νόμῳ δικαιοῦσθε, τῆς χάριτος ἐξεπέσατε.",
+      "omittedInBase": false,
+      "translation": "You are alienated from Christ, you who desire to be justified by the law. You have fallen away from grace."
+    },
+    {
+      "osisId": "Gal.5.5",
+      "chapter": 5,
+      "number": 5,
+      "original": "ἡμεῖς γὰρ πνεύματι ἐκ πίστεως ἐλπίδα δικαιοσύνης ἀπεκδεχόμεθα.",
+      "omittedInBase": false,
+      "translation": "For we, through the Spirit, by faith wait for the hope of righteousness."
+    },
+    {
+      "osisId": "Gal.5.6",
+      "chapter": 5,
+      "number": 6,
+      "original": "ἐν γὰρ Χριστῷ Ἰησοῦ οὔτε περιτομή τι ἰσχύει οὔτε ἀκροβυστία, ἀλλὰ πίστις διʼ ἀγάπης ἐνεργουμένη.",
+      "omittedInBase": false,
+      "translation": "For in Christ Jesus neither circumcision amounts to anything, nor uncircumcision, but faith working through love."
+    },
+    {
+      "osisId": "Gal.5.7",
+      "chapter": 5,
+      "number": 7,
+      "original": "Ἐτρέχετε καλῶς· τίς ὑμᾶς ἐνέκοψεν τῇ ἀληθείᾳ μὴ πείθεσθαι;",
+      "omittedInBase": false,
+      "translation": "You were running well! Who interfered with you that you should not obey the truth?"
+    },
+    {
+      "osisId": "Gal.5.8",
+      "chapter": 5,
+      "number": 8,
+      "original": "ἡ πεισμονὴ οὐκ ἐκ τοῦ καλοῦντος ὑμᾶς.",
+      "omittedInBase": false,
+      "translation": "This persuasion is not from him who calls you."
+    },
+    {
+      "osisId": "Gal.5.9",
+      "chapter": 5,
+      "number": 9,
+      "original": "μικρὰ ζύμη ὅλον τὸ φύραμα ζυμοῖ.",
+      "omittedInBase": false,
+      "translation": "A little yeast grows through the whole lump."
+    },
+    {
+      "osisId": "Gal.5.10",
+      "chapter": 5,
+      "number": 10,
+      "original": "ἐγὼ πέποιθα εἰς ὑμᾶς ἐν κυρίῳ ὅτι οὐδὲν ἄλλο φρονήσετε· ὁ δὲ ταράσσων ὑμᾶς βαστάσει τὸ κρίμα, ὅστις ἐὰν ᾖ.",
+      "omittedInBase": false,
+      "translation": "I have confidence toward you in the Lord that you will think no other way. But he who troubles you will bear his judgment, whoever he is."
+    },
+    {
+      "osisId": "Gal.5.11",
+      "chapter": 5,
+      "number": 11,
+      "original": "ἐγὼ δέ, ἀδελφοί, εἰ περιτομὴν ἔτι κηρύσσω, τί ἔτι διώκομαι; ἄρα κατήργηται τὸ σκάνδαλον τοῦ σταυροῦ.",
+      "omittedInBase": false,
+      "translation": "But I, brothers, if I still preach circumcision, why am I still persecuted? Then the stumbling block of the cross has been removed."
+    },
+    {
+      "osisId": "Gal.5.12",
+      "chapter": 5,
+      "number": 12,
+      "original": "ὄφελον καὶ ἀποκόψονται οἱ ἀναστατοῦντες ὑμᾶς.",
+      "omittedInBase": false,
+      "translation": "I wish that those who disturb you would cut themselves off."
+    },
+    {
+      "osisId": "Gal.5.13",
+      "chapter": 5,
+      "number": 13,
+      "original": "Ὑμεῖς γὰρ ἐπʼ ἐλευθερίᾳ ἐκλήθητε, ἀδελφοί· μόνον μὴ τὴν ἐλευθερίαν εἰς ἀφορμὴν τῇ σαρκί, ἀλλὰ διὰ τῆς ἀγάπης δουλεύετε ἀλλήλοις·",
+      "omittedInBase": false,
+      "translation": "For you, brothers, were called for freedom. Only don’t use your freedom for gain to the flesh, but through love be servants to one another."
+    },
+    {
+      "osisId": "Gal.5.14",
+      "chapter": 5,
+      "number": 14,
+      "original": "ὁ γὰρ πᾶς νόμος ἐν ἑνὶ λόγῳ πεπλήρωται, ἐν τῷ· Ἀγαπήσεις τὸν πλησίον σου ὡς σεαυτόν.",
+      "omittedInBase": false,
+      "translation": "For the whole law is fulfilled in one word, in this: “You shall love your neighbor as yourself.”"
+    },
+    {
+      "osisId": "Gal.5.15",
+      "chapter": 5,
+      "number": 15,
+      "original": "εἰ δὲ ἀλλήλους δάκνετε καὶ κατεσθίετε, βλέπετε μὴ ὑπʼ ἀλλήλων ἀναλωθῆτε.",
+      "omittedInBase": false,
+      "translation": "But if you bite and devour one another, be careful that you don’t consume one another."
+    },
+    {
+      "osisId": "Gal.5.16",
+      "chapter": 5,
+      "number": 16,
+      "original": "Λέγω δέ, πνεύματι περιπατεῖτε καὶ ἐπιθυμίαν σαρκὸς οὐ μὴ τελέσητε.",
+      "omittedInBase": false,
+      "translation": "But I say, walk by the Spirit, and you won’t fulfill the lust of the flesh."
+    },
+    {
+      "osisId": "Gal.5.17",
+      "chapter": 5,
+      "number": 17,
+      "original": "ἡ γὰρ σὰρξ ἐπιθυμεῖ κατὰ τοῦ πνεύματος, τὸ δὲ πνεῦμα κατὰ τῆς σαρκός, ταῦτα γὰρ ἀλλήλοις ἀντίκειται, ἵνα μὴ ἃ ἐὰν θέλητε ταῦτα ποιῆτε.",
+      "omittedInBase": false,
+      "translation": "For the flesh lusts against the Spirit, and the Spirit against the flesh; and these are contrary to one another, that you may not do the things that you desire."
+    },
+    {
+      "osisId": "Gal.5.18",
+      "chapter": 5,
+      "number": 18,
+      "original": "εἰ δὲ πνεύματι ἄγεσθε, οὐκ ἐστὲ ὑπὸ νόμον.",
+      "omittedInBase": false,
+      "translation": "But if you are led by the Spirit, you are not under the law."
+    },
+    {
+      "osisId": "Gal.5.19",
+      "chapter": 5,
+      "number": 19,
+      "original": "φανερὰ δέ ἐστιν τὰ ἔργα τῆς σαρκός, ἅτινά ἐστιν πορνεία, ἀκαθαρσία, ἀσέλγεια,",
+      "omittedInBase": false,
+      "translation": "Now the deeds of the flesh are obvious, which are: adultery, sexual immorality, uncleanness, lustfulness,"
+    },
+    {
+      "osisId": "Gal.5.20",
+      "chapter": 5,
+      "number": 20,
+      "original": "εἰδωλολατρία, φαρμακεία, ἔχθραι, ἔρις, ζῆλος, θυμοί, ἐριθεῖαι, διχοστασίαι, αἱρέσεις,",
+      "omittedInBase": false,
+      "translation": "idolatry, sorcery, hatred, strife, jealousies, outbursts of anger, rivalries, divisions, heresies,"
+    },
+    {
+      "osisId": "Gal.5.21",
+      "chapter": 5,
+      "number": 21,
+      "original": "φθόνοι, μέθαι, κῶμοι, καὶ τὰ ὅμοια τούτοις, ἃ προλέγω ὑμῖν καθὼς προεῖπον ὅτι οἱ τὰ τοιαῦτα πράσσοντες βασιλείαν θεοῦ οὐ κληρονομήσουσιν.",
+      "omittedInBase": false,
+      "translation": "envy, murders, drunkenness, orgies, and things like these; of which I forewarn you, even as I also forewarned you, that those who practice such things will not inherit God’s Kingdom."
+    },
+    {
+      "osisId": "Gal.5.22",
+      "chapter": 5,
+      "number": 22,
+      "original": "Ὁ δὲ καρπὸς τοῦ πνεύματός ἐστιν ἀγάπη, χαρά, εἰρήνη, μακροθυμία, χρηστότης, ἀγαθωσύνη, πίστις,",
+      "omittedInBase": false,
+      "translation": "But the fruit of the Spirit is love, joy, peace, patience, kindness, goodness, faith,"
+    },
+    {
+      "osisId": "Gal.5.23",
+      "chapter": 5,
+      "number": 23,
+      "original": "πραΰτης, ἐγκράτεια· κατὰ τῶν τοιούτων οὐκ ἔστιν νόμος.",
+      "omittedInBase": false,
+      "translation": "gentleness, and self-control. Against such things there is no law."
+    },
+    {
+      "osisId": "Gal.5.24",
+      "chapter": 5,
+      "number": 24,
+      "original": "οἱ δὲ τοῦ Χριστοῦ τὴν σάρκα ἐσταύρωσαν σὺν τοῖς παθήμασιν καὶ ταῖς ἐπιθυμίαις.",
+      "omittedInBase": false,
+      "translation": "Those who belong to Christ have crucified the flesh with its passions and lusts."
+    },
+    {
+      "osisId": "Gal.5.25",
+      "chapter": 5,
+      "number": 25,
+      "original": "εἰ ζῶμεν πνεύματι, πνεύματι καὶ στοιχῶμεν.",
+      "omittedInBase": false,
+      "translation": "If we live by the Spirit, let’s also walk by the Spirit."
+    },
+    {
+      "osisId": "Gal.5.26",
+      "chapter": 5,
+      "number": 26,
+      "original": "μὴ γινώμεθα κενόδοξοι, ἀλλήλους προκαλούμενοι, ἀλλήλοις φθονοῦντες.",
+      "omittedInBase": false,
+      "translation": "Let’s not become conceited, provoking one another, and envying one another."
+    },
+    {
+      "osisId": "Gal.6.1",
+      "chapter": 6,
+      "number": 1,
+      "original": "Ἀδελφοί, ἐὰν καὶ προλημφθῇ ἄνθρωπος ἔν τινι παραπτώματι, ὑμεῖς οἱ πνευματικοὶ καταρτίζετε τὸν τοιοῦτον ἐν πνεύματι πραΰτητος, σκοπῶν σεαυτόν, μὴ καὶ σὺ πειρασθῇς.",
+      "omittedInBase": false,
+      "translation": "Brothers, even if a man is caught in some fault, you who are spiritual must restore such a one in a spirit of gentleness; looking to yourself so that you also aren’t tempted."
+    },
+    {
+      "osisId": "Gal.6.2",
+      "chapter": 6,
+      "number": 2,
+      "original": "ἀλλήλων τὰ βάρη βαστάζετε, καὶ οὕτως ἀναπληρώσετε τὸν νόμον τοῦ Χριστοῦ.",
+      "omittedInBase": false,
+      "translation": "Bear one another’s burdens, and so fulfill the law of Christ."
+    },
+    {
+      "osisId": "Gal.6.3",
+      "chapter": 6,
+      "number": 3,
+      "original": "εἰ γὰρ δοκεῖ τις εἶναί τι μηδὲν ὤν, φρεναπατᾷ ἑαυτόν·",
+      "omittedInBase": false,
+      "translation": "For if a man thinks himself to be something when he is nothing, he deceives himself."
+    },
+    {
+      "osisId": "Gal.6.4",
+      "chapter": 6,
+      "number": 4,
+      "original": "τὸ δὲ ἔργον ἑαυτοῦ δοκιμαζέτω ἕκαστος, καὶ τότε εἰς ἑαυτὸν μόνον τὸ καύχημα ἕξει καὶ οὐκ εἰς τὸν ἕτερον,",
+      "omittedInBase": false,
+      "translation": "But let each man examine his own work, and then he will have reason to boast in himself, and not in someone else."
+    },
+    {
+      "osisId": "Gal.6.5",
+      "chapter": 6,
+      "number": 5,
+      "original": "ἕκαστος γὰρ τὸ ἴδιον φορτίον βαστάσει.",
+      "omittedInBase": false,
+      "translation": "For each man will bear his own burden."
+    },
+    {
+      "osisId": "Gal.6.6",
+      "chapter": 6,
+      "number": 6,
+      "original": "Κοινωνείτω δὲ ὁ κατηχούμενος τὸν λόγον τῷ κατηχοῦντι ἐν πᾶσιν ἀγαθοῖς.",
+      "omittedInBase": false,
+      "translation": "But let him who is taught in the word share all good things with him who teaches."
+    },
+    {
+      "osisId": "Gal.6.7",
+      "chapter": 6,
+      "number": 7,
+      "original": "μὴ πλανᾶσθε, θεὸς οὐ μυκτηρίζεται· ὃ γὰρ ἐὰν σπείρῃ ἄνθρωπος, τοῦτο καὶ θερίσει·",
+      "omittedInBase": false,
+      "translation": "Don’t be deceived. God is not mocked, for whatever a man sows, that he will also reap."
+    },
+    {
+      "osisId": "Gal.6.8",
+      "chapter": 6,
+      "number": 8,
+      "original": "ὅτι ὁ σπείρων εἰς τὴν σάρκα ἑαυτοῦ ἐκ τῆς σαρκὸς θερίσει φθοράν, ὁ δὲ σπείρων εἰς τὸ πνεῦμα ἐκ τοῦ πνεύματος θερίσει ζωὴν αἰώνιον.",
+      "omittedInBase": false,
+      "translation": "For he who sows to his own flesh will from the flesh reap corruption. But he who sows to the Spirit will from the Spirit reap eternal life."
+    },
+    {
+      "osisId": "Gal.6.9",
+      "chapter": 6,
+      "number": 9,
+      "original": "τὸ δὲ καλὸν ποιοῦντες μὴ ἐγκακῶμεν, καιρῷ γὰρ ἰδίῳ θερίσομεν μὴ ἐκλυόμενοι.",
+      "omittedInBase": false,
+      "translation": "Let’s not be weary in doing good, for we will reap in due season, if we don’t give up."
+    },
+    {
+      "osisId": "Gal.6.10",
+      "chapter": 6,
+      "number": 10,
+      "original": "ἄρα οὖν ὡς καιρὸν ἔχομεν, ἐργαζώμεθα τὸ ἀγαθὸν πρὸς πάντας, μάλιστα δὲ πρὸς τοὺς οἰκείους τῆς πίστεως.",
+      "omittedInBase": false,
+      "translation": "So then, as we have opportunity, let’s do what is good toward all men, and especially toward those who are of the household of the faith."
+    },
+    {
+      "osisId": "Gal.6.11",
+      "chapter": 6,
+      "number": 11,
+      "original": "Ἴδετε πηλίκοις ὑμῖν γράμμασιν ἔγραψα τῇ ἐμῇ χειρί.",
+      "omittedInBase": false,
+      "translation": "See with what large letters I write to you with my own hand."
+    },
+    {
+      "osisId": "Gal.6.12",
+      "chapter": 6,
+      "number": 12,
+      "original": "ὅσοι θέλουσιν εὐπροσωπῆσαι ἐν σαρκί, οὗτοι ἀναγκάζουσιν ὑμᾶς περιτέμνεσθαι, μόνον ἵνα τῷ σταυρῷ τοῦ Χριστοῦ μὴ διώκωνται·",
+      "omittedInBase": false,
+      "translation": "As many as desire to make a good impression in the flesh compel you to be circumcised; just so they may not be persecuted for the cross of Christ."
+    },
+    {
+      "osisId": "Gal.6.13",
+      "chapter": 6,
+      "number": 13,
+      "original": "οὐδὲ γὰρ οἱ περιτεμνόμενοι αὐτοὶ νόμον φυλάσσουσιν, ἀλλὰ θέλουσιν ὑμᾶς περιτέμνεσθαι ἵνα ἐν τῇ ὑμετέρᾳ σαρκὶ καυχήσωνται.",
+      "omittedInBase": false,
+      "translation": "For even they who receive circumcision don’t keep the law themselves, but they desire to have you circumcised, that they may boast in your flesh."
+    },
+    {
+      "osisId": "Gal.6.14",
+      "chapter": 6,
+      "number": 14,
+      "original": "ἐμοὶ δὲ μὴ γένοιτο καυχᾶσθαι εἰ μὴ ἐν τῷ σταυρῷ τοῦ κυρίου ἡμῶν Ἰησοῦ Χριστοῦ, διʼ οὗ ἐμοὶ κόσμος ἐσταύρωται κἀγὼ κόσμῳ.",
+      "omittedInBase": false,
+      "translation": "But far be it from me to boast, except in the cross of our Lord Jesus Christ, through which the world has been crucified to me, and I to the world."
+    },
+    {
+      "osisId": "Gal.6.15",
+      "chapter": 6,
+      "number": 15,
+      "original": "οὔτε γὰρ περιτομή τί ἐστιν οὔτε ἀκροβυστία, ἀλλὰ καινὴ κτίσις.",
+      "omittedInBase": false,
+      "translation": "For in Christ Jesus neither is circumcision anything, nor uncircumcision, but a new creation."
+    },
+    {
+      "osisId": "Gal.6.16",
+      "chapter": 6,
+      "number": 16,
+      "original": "καὶ ὅσοι τῷ κανόνι τούτῳ στοιχήσουσιν, εἰρήνη ἐπʼ αὐτοὺς καὶ ἔλεος, καὶ ἐπὶ τὸν Ἰσραὴλ τοῦ θεοῦ.",
+      "omittedInBase": false,
+      "translation": "As many as walk by this rule, peace and mercy be on them, and on God’s Israel."
+    },
+    {
+      "osisId": "Gal.6.17",
+      "chapter": 6,
+      "number": 17,
+      "original": "Τοῦ λοιποῦ κόπους μοι μηδεὶς παρεχέτω, ἐγὼ γὰρ τὰ στίγματα τοῦ Ἰησοῦ ἐν τῷ σώματί μου βαστάζω.",
+      "omittedInBase": false,
+      "translation": "From now on, let no one cause me any trouble, for I bear the marks of the Lord Jesus branded on my body."
+    },
+    {
+      "osisId": "Gal.6.18",
+      "chapter": 6,
+      "number": 18,
+      "original": "Ἡ χάρις τοῦ κυρίου ἡμῶν Ἰησοῦ Χριστοῦ μετὰ τοῦ πνεύματος ὑμῶν, ἀδελφοί· ἀμήν.",
+      "omittedInBase": false,
+      "translation": "The grace of our Lord Jesus Christ be with your spirit, brothers. Amen."
+    }
+  ]
+}

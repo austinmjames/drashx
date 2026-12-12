@@ -1,21 +1,9 @@
-import { Noto_Serif, Noto_Serif_Hebrew } from "next/font/google";
 import Link from "next/link";
 import { Suspense } from "react";
 import { NotConfigured } from "./components/not-configured";
+import { greekFont, hebrewFont } from "@/lib/fonts";
 import { supabaseEnv } from "@/lib/supabase/env";
 import { currentUser } from "@/lib/supabase/server";
-
-const hebrewFace = Noto_Serif_Hebrew({
-  subsets: ["hebrew"],
-  weight: ["400", "600"],
-  display: "swap",
-});
-
-const greekFace = Noto_Serif({
-  subsets: ["greek", "latin"],
-  weight: ["400", "600"],
-  display: "swap",
-});
 
 const points = [
   {
@@ -84,7 +72,7 @@ export default function Home() {
           <blockquote
             dir="rtl"
             lang="he"
-            className={`${hebrewFace.className} text-right text-2xl leading-loose text-balance`}
+            className={`${hebrewFont.className} text-right text-2xl leading-loose text-balance`}
           >
             בְּרֵאשִׁ֖ית בָּרָ֣א אֱלֹהִ֑ים אֵ֥ת הַשָּׁמַ֖יִם וְאֵ֥ת הָאָֽרֶץ׃
           </blockquote>
@@ -99,7 +87,7 @@ export default function Home() {
           <blockquote
             lang="grc"
             dir="ltr"
-            className={`${greekFace.className} text-xl leading-9`}
+            className={`${greekFont.className} text-xl leading-9`}
           >
             Βίβλος γενέσεως Ἰησοῦ χριστοῦ υἱοῦ Δαυὶδ υἱοῦ Ἀβραάμ.
           </blockquote>
@@ -125,6 +113,9 @@ async function HomeActions() {
         >
           Your projects
         </Link>
+        <Link href="/read/genesis/1" className="rounded border border-zinc-300 px-4 py-2 text-sm dark:border-zinc-700">
+          Read
+        </Link>
         <span className="text-sm text-zinc-500">{user.email}</span>
       </div>
     );
@@ -143,6 +134,9 @@ async function HomeActions() {
         className="rounded border border-zinc-300 px-4 py-2 text-sm dark:border-zinc-700"
       >
         Log in
+      </Link>
+      <Link href="/read/genesis/1" className="px-2 py-2 text-sm">
+        Read
       </Link>
     </div>
   );

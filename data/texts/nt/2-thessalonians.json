@@ -1,0 +1,385 @@
+{
+  "osis": "2Thess",
+  "slug": "2-thessalonians",
+  "title": "II Thessalonians",
+  "abbreviation": "2Thess",
+  "sortOrder": 14,
+  "verses": [
+    {
+      "osisId": "2Thess.1.1",
+      "chapter": 1,
+      "number": 1,
+      "original": "Παῦλος καὶ Σιλουανὸς καὶ Τιμόθεος τῇ ἐκκλησίᾳ Θεσσαλονικέων ἐν θεῷ πατρὶ ἡμῶν καὶ κυρίῳ Ἰησοῦ Χριστῷ·",
+      "omittedInBase": false,
+      "translation": "Paul, Silvanus, and Timothy, to the assembly of the Thessalonians in God our Father, and the Lord Jesus Christ:"
+    },
+    {
+      "osisId": "2Thess.1.2",
+      "chapter": 1,
+      "number": 2,
+      "original": "χάρις ὑμῖν καὶ εἰρήνη ἀπὸ θεοῦ πατρὸς καὶ κυρίου Ἰησοῦ Χριστοῦ.",
+      "omittedInBase": false,
+      "translation": "Grace to you and peace from God our Father and the Lord Jesus Christ."
+    },
+    {
+      "osisId": "2Thess.1.3",
+      "chapter": 1,
+      "number": 3,
+      "original": "Εὐχαριστεῖν ὀφείλομεν τῷ θεῷ πάντοτε περὶ ὑμῶν, ἀδελφοί, καθὼς ἄξιόν ἐστιν, ὅτι ὑπεραυξάνει ἡ πίστις ὑμῶν καὶ πλεονάζει ἡ ἀγάπη ἑνὸς ἑκάστου πάντων ὑμῶν εἰς ἀλλήλους,",
+      "omittedInBase": false,
+      "translation": "We are bound to always give thanks to God for you, brothers, even as it is appropriate, because your faith grows exceedingly, and the love of each and every one of you toward one another abounds,"
+    },
+    {
+      "osisId": "2Thess.1.4",
+      "chapter": 1,
+      "number": 4,
+      "original": "ὥστε αὐτοὺς ἡμᾶς ἐν ὑμῖν ἐγκαυχᾶσθαι ἐν ταῖς ἐκκλησίαις τοῦ θεοῦ ὑπὲρ τῆς ὑπομονῆς ὑμῶν καὶ πίστεως ἐν πᾶσιν τοῖς διωγμοῖς ὑμῶν καὶ ταῖς θλίψεσιν αἷς ἀνέχεσθε,",
+      "omittedInBase": false,
+      "translation": "so that we ourselves boast about you in the assemblies of God for your perseverance and faith in all your persecutions and in the afflictions which you endure."
+    },
+    {
+      "osisId": "2Thess.1.5",
+      "chapter": 1,
+      "number": 5,
+      "original": "ἔνδειγμα τῆς δικαίας κρίσεως τοῦ θεοῦ, εἰς τὸ καταξιωθῆναι ὑμᾶς τῆς βασιλείας τοῦ θεοῦ, ὑπὲρ ἧς καὶ πάσχετε,",
+      "omittedInBase": false,
+      "translation": "This is an obvious sign of the righteous judgment of God, to the end that you may be counted worthy of God’s Kingdom, for which you also suffer."
+    },
+    {
+      "osisId": "2Thess.1.6",
+      "chapter": 1,
+      "number": 6,
+      "original": "εἴπερ δίκαιον παρὰ θεῷ ἀνταποδοῦναι τοῖς θλίβουσιν ὑμᾶς θλῖψιν",
+      "omittedInBase": false,
+      "translation": "Since it is a righteous thing with God to repay affliction to those who afflict you,"
+    },
+    {
+      "osisId": "2Thess.1.7",
+      "chapter": 1,
+      "number": 7,
+      "original": "καὶ ὑμῖν τοῖς θλιβομένοις ἄνεσιν μεθʼ ἡμῶν ἐν τῇ ἀποκαλύψει τοῦ κυρίου Ἰησοῦ ἀπʼ οὐρανοῦ μετʼ ἀγγέλων δυνάμεως αὐτοῦ",
+      "omittedInBase": false,
+      "translation": "and to give relief to you who are afflicted with us, when the Lord Jesus is revealed from heaven with his mighty angels in flaming fire,"
+    },
+    {
+      "osisId": "2Thess.1.8",
+      "chapter": 1,
+      "number": 8,
+      "original": "ἐν φλογὶ πυρός, διδόντος ἐκδίκησιν τοῖς μὴ εἰδόσι θεὸν καὶ τοῖς μὴ ὑπακούουσιν τῷ εὐαγγελίῳ τοῦ κυρίου ἡμῶν Ἰησοῦ,",
+      "omittedInBase": false,
+      "translation": "punishing those who don’t know God, and to those who don’t obey the Good News of our Lord Jesus,"
+    },
+    {
+      "osisId": "2Thess.1.9",
+      "chapter": 1,
+      "number": 9,
+      "original": "οἵτινες δίκην τίσουσιν ὄλεθρον αἰώνιον ἀπὸ προσώπου τοῦ κυρίου καὶ ἀπὸ τῆς δόξης τῆς ἰσχύος αὐτοῦ,",
+      "omittedInBase": false,
+      "translation": "who will pay the penalty: eternal destruction from the face of the Lord and from the glory of his might,"
+    },
+    {
+      "osisId": "2Thess.1.10",
+      "chapter": 1,
+      "number": 10,
+      "original": "ὅταν ἔλθῃ ἐνδοξασθῆναι ἐν τοῖς ἁγίοις αὐτοῦ καὶ θαυμασθῆναι ἐν πᾶσιν τοῖς πιστεύσασιν, ὅτι ἐπιστεύθη τὸ μαρτύριον ἡμῶν ἐφʼ ὑμᾶς, ἐν τῇ ἡμέρᾳ ἐκείνῃ.",
+      "omittedInBase": false,
+      "translation": "when he comes in that day to be glorified in his saints and to be admired among all those who have believed, because our testimony to you was believed."
+    },
+    {
+      "osisId": "2Thess.1.11",
+      "chapter": 1,
+      "number": 11,
+      "original": "εἰς ὃ καὶ προσευχόμεθα πάντοτε περὶ ὑμῶν, ἵνα ὑμᾶς ἀξιώσῃ τῆς κλήσεως ὁ θεὸς ἡμῶν καὶ πληρώσῃ πᾶσαν εὐδοκίαν ἀγαθωσύνης καὶ ἔργον πίστεως ἐν δυνάμει,",
+      "omittedInBase": false,
+      "translation": "To this end we also pray always for you, that our God may count you worthy of your calling, and fulfill every desire of goodness and work of faith with power,"
+    },
+    {
+      "osisId": "2Thess.1.12",
+      "chapter": 1,
+      "number": 12,
+      "original": "ὅπως ἐνδοξασθῇ τὸ ὄνομα τοῦ κυρίου ἡμῶν Ἰησοῦ ἐν ὑμῖν, καὶ ὑμεῖς ἐν αὐτῷ, κατὰ τὴν χάριν τοῦ θεοῦ ἡμῶν καὶ κυρίου Ἰησοῦ Χριστοῦ.",
+      "omittedInBase": false,
+      "translation": "that the name of our Lord Jesus may be glorified in you, and you in him, according to the grace of our God and the Lord Jesus Christ."
+    },
+    {
+      "osisId": "2Thess.2.1",
+      "chapter": 2,
+      "number": 1,
+      "original": "Ἐρωτῶμεν δὲ ὑμᾶς, ἀδελφοί, ὑπὲρ τῆς παρουσίας τοῦ κυρίου ἡμῶν Ἰησοῦ Χριστοῦ καὶ ἡμῶν ἐπισυναγωγῆς ἐπʼ αὐτόν,",
+      "omittedInBase": false,
+      "translation": "Now, brothers, concerning the coming of our Lord Jesus Christ and our gathering together to him, we ask you"
+    },
+    {
+      "osisId": "2Thess.2.2",
+      "chapter": 2,
+      "number": 2,
+      "original": "εἰς τὸ μὴ ταχέως σαλευθῆναι ὑμᾶς ἀπὸ τοῦ νοὸς μηδὲ θροεῖσθαι μήτε διὰ πνεύματος μήτε διὰ λόγου μήτε διʼ ἐπιστολῆς ὡς διʼ ἡμῶν, ὡς ὅτι ἐνέστηκεν ἡ ἡμέρα τοῦ κυρίου.",
+      "omittedInBase": false,
+      "translation": "not to be quickly shaken in your mind, and not be troubled, either by spirit, or by word, or by letter as if from us, saying that the day of Christ has already come."
+    },
+    {
+      "osisId": "2Thess.2.3",
+      "chapter": 2,
+      "number": 3,
+      "original": "μή τις ὑμᾶς ἐξαπατήσῃ κατὰ μηδένα τρόπον· ὅτι ἐὰν μὴ ἔλθῃ ἡ ἀποστασία πρῶτον καὶ ἀποκαλυφθῇ ὁ ἄνθρωπος τῆς ἀνομίας, ὁ υἱὸς τῆς ἀπωλείας,",
+      "omittedInBase": false,
+      "translation": "Let no one deceive you in any way. For it will not be, unless the rebellion comes first, and the man of sin is revealed, the son of destruction,"
+    },
+    {
+      "osisId": "2Thess.2.4",
+      "chapter": 2,
+      "number": 4,
+      "original": "ὁ ἀντικείμενος καὶ ὑπεραιρόμενος ἐπὶ πάντα λεγόμενον θεὸν ἢ σέβασμα, ὥστε αὐτὸν εἰς τὸν ναὸν τοῦ θεοῦ καθίσαι ἀποδεικνύντα ἑαυτὸν ὅτι ἔστιν θεός.",
+      "omittedInBase": false,
+      "translation": "he who opposes and exalts himself against all that is called God or that is worshiped, so that he sits as God in the temple of God, setting himself up as God."
+    },
+    {
+      "osisId": "2Thess.2.5",
+      "chapter": 2,
+      "number": 5,
+      "original": "οὐ μνημονεύετε ὅτι ἔτι ὢν πρὸς ὑμᾶς ταῦτα ἔλεγον ὑμῖν;",
+      "omittedInBase": false,
+      "translation": "Don’t you remember that, when I was still with you, I told you these things?"
+    },
+    {
+      "osisId": "2Thess.2.6",
+      "chapter": 2,
+      "number": 6,
+      "original": "καὶ νῦν τὸ κατέχον οἴδατε, εἰς τὸ ἀποκαλυφθῆναι αὐτὸν ἐν τῷ ἑαυτοῦ καιρῷ·",
+      "omittedInBase": false,
+      "translation": "Now you know what is restraining him, to the end that he may be revealed in his own season."
+    },
+    {
+      "osisId": "2Thess.2.7",
+      "chapter": 2,
+      "number": 7,
+      "original": "τὸ γὰρ μυστήριον ἤδη ἐνεργεῖται τῆς ἀνομίας· μόνον ὁ κατέχων ἄρτι ἕως ἐκ μέσου γένηται.",
+      "omittedInBase": false,
+      "translation": "For the mystery of lawlessness already works. Only there is one who restrains now, until he is taken out of the way."
+    },
+    {
+      "osisId": "2Thess.2.8",
+      "chapter": 2,
+      "number": 8,
+      "original": "καὶ τότε ἀποκαλυφθήσεται ὁ ἄνομος, ὃν ὁ κύριος Ἰησοῦς ἀνελεῖ τῷ πνεύματι τοῦ στόματος αὐτοῦ καὶ καταργήσει τῇ ἐπιφανείᾳ τῆς παρουσίας αὐτοῦ,",
+      "omittedInBase": false,
+      "translation": "Then the lawless one will be revealed, whom the Lord will kill with the breath of his mouth, and destroy by the manifestation of his coming;"
+    },
+    {
+      "osisId": "2Thess.2.9",
+      "chapter": 2,
+      "number": 9,
+      "original": "οὗ ἐστιν ἡ παρουσία κατʼ ἐνέργειαν τοῦ Σατανᾶ ἐν πάσῃ δυνάμει καὶ σημείοις καὶ τέρασιν ψεύδους",
+      "omittedInBase": false,
+      "translation": "even he whose coming is according to the working of Satan with all power and signs and lying wonders,"
+    },
+    {
+      "osisId": "2Thess.2.10",
+      "chapter": 2,
+      "number": 10,
+      "original": "καὶ ἐν πάσῃ ἀπάτῃ ἀδικίας τοῖς ἀπολλυμένοις, ἀνθʼ ὧν τὴν ἀγάπην τῆς ἀληθείας οὐκ ἐδέξαντο εἰς τὸ σωθῆναι αὐτούς·",
+      "omittedInBase": false,
+      "translation": "and with all deception of wickedness for those who are being lost, because they didn’t receive the love of the truth, that they might be saved."
+    },
+    {
+      "osisId": "2Thess.2.11",
+      "chapter": 2,
+      "number": 11,
+      "original": "καὶ διὰ τοῦτο πέμπει αὐτοῖς ὁ θεὸς ἐνέργειαν πλάνης εἰς τὸ πιστεῦσαι αὐτοὺς τῷ ψεύδει,",
+      "omittedInBase": false,
+      "translation": "Because of this, God sends them a working of error, that they should believe a lie;"
+    },
+    {
+      "osisId": "2Thess.2.12",
+      "chapter": 2,
+      "number": 12,
+      "original": "ἵνα κριθῶσιν πάντες οἱ μὴ πιστεύσαντες τῇ ἀληθείᾳ ἀλλὰ εὐδοκήσαντες τῇ ἀδικίᾳ.",
+      "omittedInBase": false,
+      "translation": "that they all might be judged who didn’t believe the truth, but had pleasure in unrighteousness."
+    },
+    {
+      "osisId": "2Thess.2.13",
+      "chapter": 2,
+      "number": 13,
+      "original": "Ἡμεῖς δὲ ὀφείλομεν εὐχαριστεῖν τῷ θεῷ πάντοτε περὶ ὑμῶν, ἀδελφοὶ ἠγαπημένοι ὑπὸ κυρίου, ὅτι εἵλατο ὑμᾶς ὁ θεὸς ἀπαρχὴν εἰς σωτηρίαν ἐν ἁγιασμῷ πνεύματος καὶ πίστει ἀληθείας,",
+      "omittedInBase": false,
+      "translation": "But we are bound to always give thanks to God for you, brothers loved by the Lord, because God chose you from the beginning for salvation through sanctification of the Spirit and belief in the truth,"
+    },
+    {
+      "osisId": "2Thess.2.14",
+      "chapter": 2,
+      "number": 14,
+      "original": "εἰς ὃ ἐκάλεσεν ὑμᾶς διὰ τοῦ εὐαγγελίου ἡμῶν, εἰς περιποίησιν δόξης τοῦ κυρίου ἡμῶν Ἰησοῦ Χριστοῦ.",
+      "omittedInBase": false,
+      "translation": "to which he called you through our Good News, for the obtaining of the glory of our Lord Jesus Christ."
+    },
+    {
+      "osisId": "2Thess.2.15",
+      "chapter": 2,
+      "number": 15,
+      "original": "ἄρα οὖν, ἀδελφοί, στήκετε, καὶ κρατεῖτε τὰς παραδόσεις ἃς ἐδιδάχθητε εἴτε διὰ λόγου εἴτε διʼ ἐπιστολῆς ἡμῶν.",
+      "omittedInBase": false,
+      "translation": "So then, brothers, stand firm and hold the traditions which you were taught by us, whether by word or by letter."
+    },
+    {
+      "osisId": "2Thess.2.16",
+      "chapter": 2,
+      "number": 16,
+      "original": "Αὐτὸς δὲ ὁ κύριος ἡμῶν Ἰησοῦς Χριστὸς καὶ θεὸς ὁ πατὴρ ἡμῶν, ὁ ἀγαπήσας ἡμᾶς καὶ δοὺς παράκλησιν αἰωνίαν καὶ ἐλπίδα ἀγαθὴν ἐν χάριτι,",
+      "omittedInBase": false,
+      "translation": "Now our Lord Jesus Christ himself, and God our Father, who loved us and gave us eternal comfort and good hope through grace,"
+    },
+    {
+      "osisId": "2Thess.2.17",
+      "chapter": 2,
+      "number": 17,
+      "original": "παρακαλέσαι ὑμῶν τὰς καρδίας καὶ στηρίξαι ἐν παντὶ ἔργῳ καὶ λόγῳ ἀγαθῷ.",
+      "omittedInBase": false,
+      "translation": "comfort your hearts and establish you in every good work and word."
+    },
+    {
+      "osisId": "2Thess.3.1",
+      "chapter": 3,
+      "number": 1,
+      "original": "Τὸ λοιπὸν προσεύχεσθε, ἀδελφοί, περὶ ἡμῶν, ἵνα ὁ λόγος τοῦ κυρίου τρέχῃ καὶ δοξάζηται καθὼς καὶ πρὸς ὑμᾶς,",
+      "omittedInBase": false,
+      "translation": "Finally, brothers, pray for us, that the word of the Lord may spread rapidly and be glorified, even as also with you,"
+    },
+    {
+      "osisId": "2Thess.3.2",
+      "chapter": 3,
+      "number": 2,
+      "original": "καὶ ἵνα ῥυσθῶμεν ἀπὸ τῶν ἀτόπων καὶ πονηρῶν ἀνθρώπων, οὐ γὰρ πάντων ἡ πίστις.",
+      "omittedInBase": false,
+      "translation": "and that we may be delivered from unreasonable and evil men; for not all have faith."
+    },
+    {
+      "osisId": "2Thess.3.3",
+      "chapter": 3,
+      "number": 3,
+      "original": "πιστὸς δέ ἐστιν ὁ κύριος, ὃς στηρίξει ὑμᾶς καὶ φυλάξει ἀπὸ τοῦ πονηροῦ.",
+      "omittedInBase": false,
+      "translation": "But the Lord is faithful, who will establish you and guard you from the evil one."
+    },
+    {
+      "osisId": "2Thess.3.4",
+      "chapter": 3,
+      "number": 4,
+      "original": "πεποίθαμεν δὲ ἐν κυρίῳ ἐφʼ ὑμᾶς, ὅτι ἃ παραγγέλλομεν καὶ ποιεῖτε καὶ ποιήσετε.",
+      "omittedInBase": false,
+      "translation": "We have confidence in the Lord concerning you, that you both do and will do the things we command."
+    },
+    {
+      "osisId": "2Thess.3.5",
+      "chapter": 3,
+      "number": 5,
+      "original": "ὁ δὲ κύριος κατευθύναι ὑμῶν τὰς καρδίας εἰς τὴν ἀγάπην τοῦ θεοῦ καὶ εἰς τὴν ὑπομονὴν τοῦ Χριστοῦ.",
+      "omittedInBase": false,
+      "translation": "May the Lord direct your hearts into God’s love, and into the perseverance of Christ."
+    },
+    {
+      "osisId": "2Thess.3.6",
+      "chapter": 3,
+      "number": 6,
+      "original": "Παραγγέλλομεν δὲ ὑμῖν, ἀδελφοί, ἐν ὀνόματι τοῦ κυρίου ἡμῶν Ἰησοῦ Χριστοῦ στέλλεσθαι ὑμᾶς ἀπὸ παντὸς ἀδελφοῦ ἀτάκτως περιπατοῦντος καὶ μὴ κατὰ τὴν παράδοσιν ἣν παρελάβοσαν παρʼ ἡμῶν.",
+      "omittedInBase": false,
+      "translation": "Now we command you, brothers, in the name of our Lord Jesus Christ, that you withdraw yourselves from every brother who walks in rebellion, and not after the tradition which they received from us."
+    },
+    {
+      "osisId": "2Thess.3.7",
+      "chapter": 3,
+      "number": 7,
+      "original": "αὐτοὶ γὰρ οἴδατε πῶς δεῖ μιμεῖσθαι ἡμᾶς, ὅτι οὐκ ἠτακτήσαμεν ἐν ὑμῖν",
+      "omittedInBase": false,
+      "translation": "For you know how you ought to imitate us. For we didn’t behave ourselves rebelliously among you,"
+    },
+    {
+      "osisId": "2Thess.3.8",
+      "chapter": 3,
+      "number": 8,
+      "original": "οὐδὲ δωρεὰν ἄρτον ἐφάγομεν παρά τινος, ἀλλʼ ἐν κόπῳ καὶ μόχθῳ νυκτὸς καὶ ἡμέρας ἐργαζόμενοι πρὸς τὸ μὴ ἐπιβαρῆσαί τινα ὑμῶν·",
+      "omittedInBase": false,
+      "translation": "neither did we eat bread from anyone’s hand without paying for it, but in labor and travail worked night and day, that we might not burden any of you,"
+    },
+    {
+      "osisId": "2Thess.3.9",
+      "chapter": 3,
+      "number": 9,
+      "original": "οὐχ ὅτι οὐκ ἔχομεν ἐξουσίαν, ἀλλʼ ἵνα ἑαυτοὺς τύπον δῶμεν ὑμῖν εἰς τὸ μιμεῖσθαι ἡμᾶς.",
+      "omittedInBase": false,
+      "translation": "not because we don’t have the right, but to make ourselves an example to you, that you should imitate us."
+    },
+    {
+      "osisId": "2Thess.3.10",
+      "chapter": 3,
+      "number": 10,
+      "original": "καὶ γὰρ ὅτε ἦμεν πρὸς ὑμᾶς, τοῦτο παρηγγέλλομεν ὑμῖν, ὅτι εἴ τις οὐ θέλει ἐργάζεσθαι μηδὲ ἐσθιέτω.",
+      "omittedInBase": false,
+      "translation": "For even when we were with you, we commanded you this: “If anyone is not willing to work, don’t let him eat.”"
+    },
+    {
+      "osisId": "2Thess.3.11",
+      "chapter": 3,
+      "number": 11,
+      "original": "ἀκούομεν γάρ τινας περιπατοῦντας ἐν ὑμῖν ἀτάκτως, μηδὲν ἐργαζομένους ἀλλὰ περιεργαζομένους·",
+      "omittedInBase": false,
+      "translation": "For we hear of some who walk among you in rebellion, who don’t work at all, but are busybodies."
+    },
+    {
+      "osisId": "2Thess.3.12",
+      "chapter": 3,
+      "number": 12,
+      "original": "τοῖς δὲ τοιούτοις παραγγέλλομεν καὶ παρακαλοῦμεν ἐν κυρίῳ Ἰησοῦ Χριστῷ ἵνα μετὰ ἡσυχίας ἐργαζόμενοι τὸν ἑαυτῶν ἄρτον ἐσθίωσιν.",
+      "omittedInBase": false,
+      "translation": "Now those who are that way, we command and exhort in the Lord Jesus Christ, that they work with quietness and eat their own bread."
+    },
+    {
+      "osisId": "2Thess.3.13",
+      "chapter": 3,
+      "number": 13,
+      "original": "ὑμεῖς δέ, ἀδελφοί, μὴ ἐγκακήσητε καλοποιοῦντες.",
+      "omittedInBase": false,
+      "translation": "But you, brothers, don’t be weary in doing what is right."
+    },
+    {
+      "osisId": "2Thess.3.14",
+      "chapter": 3,
+      "number": 14,
+      "original": "Εἰ δέ τις οὐχ ὑπακούει τῷ λόγῳ ἡμῶν διὰ τῆς ἐπιστολῆς, τοῦτον σημειοῦσθε, μὴ συναναμίγνυσθαι αὐτῷ, ἵνα ἐντραπῇ·",
+      "omittedInBase": false,
+      "translation": "If any man doesn’t obey our word in this letter, note that man, that you have no company with him, to the end that he may be ashamed."
+    },
+    {
+      "osisId": "2Thess.3.15",
+      "chapter": 3,
+      "number": 15,
+      "original": "καὶ μὴ ὡς ἐχθρὸν ἡγεῖσθε, ἀλλὰ νουθετεῖτε ὡς ἀδελφόν.",
+      "omittedInBase": false,
+      "translation": "Don’t count him as an enemy, but admonish him as a brother."
+    },
+    {
+      "osisId": "2Thess.3.16",
+      "chapter": 3,
+      "number": 16,
+      "original": "Αὐτὸς δὲ ὁ κύριος τῆς εἰρήνης δῴη ὑμῖν τὴν εἰρήνην διὰ παντὸς ἐν παντὶ τρόπῳ. ὁ κύριος μετὰ πάντων ὑμῶν.",
+      "omittedInBase": false,
+      "translation": "Now may the Lord of peace himself give you peace at all times in all ways. The Lord be with you all."
+    },
+    {
+      "osisId": "2Thess.3.17",
+      "chapter": 3,
+      "number": 17,
+      "original": "Ὁ ἀσπασμὸς τῇ ἐμῇ χειρὶ Παύλου, ὅ ἐστιν σημεῖον ἐν πάσῃ ἐπιστολῇ· οὕτως γράφω.",
+      "omittedInBase": false,
+      "translation": "The greeting of me, Paul, with my own hand, which is the sign in every letter: this is how I write."
+    },
+    {
+      "osisId": "2Thess.3.18",
+      "chapter": 3,
+      "number": 18,
+      "original": "ἡ χάρις τοῦ κυρίου ἡμῶν Ἰησοῦ Χριστοῦ μετὰ πάντων ὑμῶν.",
+      "omittedInBase": false,
+      "translation": "The grace of our Lord Jesus Christ be with you all. Amen."
+    }
+  ]
+}

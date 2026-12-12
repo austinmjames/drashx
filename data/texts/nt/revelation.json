@@ -1,0 +1,3249 @@
+{
+  "osis": "Rev",
+  "slug": "revelation",
+  "title": "Revelation",
+  "abbreviation": "Rev",
+  "sortOrder": 27,
+  "verses": [
+    {
+      "osisId": "Rev.1.1",
+      "chapter": 1,
+      "number": 1,
+      "original": "Ἀποκάλυψις Ἰησοῦ Χριστοῦ, ἣν ἔδωκεν αὐτῷ ὁ θεὸς δεῖξαι τοῖς δούλοις αὐτοῦ, ἃ δεῖ γενέσθαι ἐν τάχει, καὶ ἐσήμανεν ἀποστείλας διὰ τοῦ ἀγγέλου αὐτοῦ τῷ δούλῳ αὐτοῦ Ἰωάννῃ,",
+      "omittedInBase": false,
+      "translation": "This is the Revelation of Jesus Christ, which God gave him to show to his servants the things which must happen soon, which he sent and made known by his angel to his servant, John,"
+    },
+    {
+      "osisId": "Rev.1.2",
+      "chapter": 1,
+      "number": 2,
+      "original": "ὃς ἐμαρτύρησεν τὸν λόγον τοῦ θεοῦ καὶ τὴν μαρτυρίαν Ἰησοῦ Χριστοῦ, ὅσα εἶδεν.",
+      "omittedInBase": false,
+      "translation": "who testified to God’s word and of the testimony of Jesus Christ, about everything that he saw."
+    },
+    {
+      "osisId": "Rev.1.3",
+      "chapter": 1,
+      "number": 3,
+      "original": "μακάριος ὁ ἀναγινώσκων καὶ οἱ ἀκούοντες τοὺς λόγους τῆς προφητείας καὶ τηροῦντες τὰ ἐν αὐτῇ γεγραμμένα, ὁ γὰρ καιρὸς ἐγγύς.",
+      "omittedInBase": false,
+      "translation": "Blessed is he who reads and those who hear the words of the prophecy, and keep the things that are written in it, for the time is at hand."
+    },
+    {
+      "osisId": "Rev.1.4",
+      "chapter": 1,
+      "number": 4,
+      "original": "Ἰωάννης ταῖς ἑπτὰ ἐκκλησίαις ταῖς ἐν τῇ Ἀσίᾳ· χάρις ὑμῖν καὶ εἰρήνη ἀπὸ ὁ ὢν καὶ ὁ ἦν καὶ ὁ ἐρχόμενος, καὶ ἀπὸ τῶν ἑπτὰ πνευμάτων ἃ ἐνώπιον τοῦ θρόνου αὐτοῦ,",
+      "omittedInBase": false,
+      "translation": "John, to the seven assemblies that are in Asia: Grace to you and peace from God, who is and who was and who is to come; and from the seven Spirits who are before his throne;"
+    },
+    {
+      "osisId": "Rev.1.5",
+      "chapter": 1,
+      "number": 5,
+      "original": "καὶ ἀπὸ Ἰησοῦ Χριστοῦ, ὁ μάρτυς ὁ πιστός, ὁ πρωτότοκος τῶν νεκρῶν καὶ ὁ ἄρχων τῶν βασιλέων τῆς γῆς. Τῷ ἀγαπῶντι ἡμᾶς καὶ λύσαντι ἡμᾶς ἐκ τῶν ἁμαρτιῶν ἡμῶν ἐν τῷ αἵματι αὐτοῦ—",
+      "omittedInBase": false,
+      "translation": "and from Jesus Christ, the faithful witness, the firstborn of the dead, and the ruler of the kings of the earth. To him who loves us, and washed us from our sins by his blood—"
+    },
+    {
+      "osisId": "Rev.1.6",
+      "chapter": 1,
+      "number": 6,
+      "original": "καὶ ἐποίησεν ἡμᾶς βασιλείαν, ἱερεῖς τῷ θεῷ καὶ πατρὶ αὐτοῦ— αὐτῷ ἡ δόξα καὶ τὸ κράτος εἰς τοὺς αἰῶνας τῶν αἰώνων· ἀμήν.",
+      "omittedInBase": false,
+      "translation": "and he made us to be a Kingdom, priests to his God and Father—to him be the glory and the dominion forever and ever. Amen."
+    },
+    {
+      "osisId": "Rev.1.7",
+      "chapter": 1,
+      "number": 7,
+      "original": "Ἰδοὺ ἔρχεται μετὰ τῶν νεφελῶν, καὶ ὄψεται αὐτὸν πᾶς ὀφθαλμὸς καὶ οἵτινες αὐτὸν ἐξεκέντησαν, καὶ κόψονται ἐπʼ αὐτὸν πᾶσαι αἱ φυλαὶ τῆς γῆς. ναί, ἀμήν.",
+      "omittedInBase": false,
+      "translation": "Behold, he is coming with the clouds, and every eye will see him, including those who pierced him. All the tribes of the earth will mourn over him. Even so, Amen."
+    },
+    {
+      "osisId": "Rev.1.8",
+      "chapter": 1,
+      "number": 8,
+      "original": "Ἐγώ εἰμι τὸ Ἄλφα καὶ τὸ Ὦ, λέγει κύριος, ὁ θεός, ὁ ὢν καὶ ὁ ἦν καὶ ὁ ἐρχόμενος, ὁ παντοκράτωρ.",
+      "omittedInBase": false,
+      "translation": "“I am the Alpha and the Omega,” says the Lord God, “who is and who was and who is to come, the Almighty.”"
+    },
+    {
+      "osisId": "Rev.1.9",
+      "chapter": 1,
+      "number": 9,
+      "original": "Ἐγὼ Ἰωάννης, ὁ ἀδελφὸς ὑμῶν καὶ συγκοινωνὸς ἐν τῇ θλίψει καὶ βασιλείᾳ καὶ ὑπομονῇ ἐν Ἰησοῦ, ἐγενόμην ἐν τῇ νήσῳ τῇ καλουμένῃ Πάτμῳ διὰ τὸν λόγον τοῦ θεοῦ καὶ τὴν μαρτυρίαν Ἰησοῦ.",
+      "omittedInBase": false,
+      "translation": "I John, your brother and partner with you in the oppression, Kingdom, and perseverance in Christ Jesus, was on the isle that is called Patmos because of God’s Word and the testimony of Jesus Christ."
+    },
+    {
+      "osisId": "Rev.1.10",
+      "chapter": 1,
+      "number": 10,
+      "original": "ἐγενόμην ἐν πνεύματι ἐν τῇ κυριακῇ ἡμέρᾳ, καὶ ἤκουσα ὀπίσω μου φωνὴν μεγάλην ὡς σάλπιγγος",
+      "omittedInBase": false,
+      "translation": "I was in the Spirit on the Lord’s day, and I heard behind me a loud voice, like a trumpet"
+    },
+    {
+      "osisId": "Rev.1.11",
+      "chapter": 1,
+      "number": 11,
+      "original": "λεγούσης· Ὃ βλέπεις γράψον εἰς βιβλίον καὶ πέμψον ταῖς ἑπτὰ ἐκκλησίαις, εἰς Ἔφεσον καὶ εἰς Σμύρναν καὶ εἰς Πέργαμον καὶ εἰς Θυάτειρα καὶ εἰς Σάρδεις καὶ εἰς Φιλαδέλφειαν καὶ εἰς Λαοδίκειαν.",
+      "omittedInBase": false,
+      "translation": "saying, “What you see, write in a book and send to the seven assemblies: to Ephesus, Smyrna, Pergamum, Thyatira, Sardis, Philadelphia, and to Laodicea.”"
+    },
+    {
+      "osisId": "Rev.1.12",
+      "chapter": 1,
+      "number": 12,
+      "original": "Καὶ ἐπέστρεψα βλέπειν τὴν φωνὴν ἥτις ἐλάλει μετʼ ἐμοῦ· καὶ ἐπιστρέψας εἶδον ἑπτὰ λυχνίας χρυσᾶς,",
+      "omittedInBase": false,
+      "translation": "I turned to see the voice that spoke with me. Having turned, I saw seven golden lamp stands."
+    },
+    {
+      "osisId": "Rev.1.13",
+      "chapter": 1,
+      "number": 13,
+      "original": "καὶ ἐν μέσῳ τῶν λυχνιῶν ὅμοιον υἱὸν ἀνθρώπου, ἐνδεδυμένον ποδήρη καὶ περιεζωσμένον πρὸς τοῖς μαστοῖς ζώνην χρυσᾶν·",
+      "omittedInBase": false,
+      "translation": "And among the lamp stands was one like a son of man, clothed with a robe reaching down to his feet, and with a golden sash around his chest."
+    },
+    {
+      "osisId": "Rev.1.14",
+      "chapter": 1,
+      "number": 14,
+      "original": "ἡ δὲ κεφαλὴ αὐτοῦ καὶ αἱ τρίχες λευκαὶ ὡς ἔριον λευκόν, ὡς χιών, καὶ οἱ ὀφθαλμοὶ αὐτοῦ ὡς φλὸξ πυρός,",
+      "omittedInBase": false,
+      "translation": "His head and his hair were white as white wool, like snow. His eyes were like a flame of fire."
+    },
+    {
+      "osisId": "Rev.1.15",
+      "chapter": 1,
+      "number": 15,
+      "original": "καὶ οἱ πόδες αὐτοῦ ὅμοιοι χαλκολιβάνῳ, ὡς ἐν καμίνῳ πεπυρωμένης, καὶ ἡ φωνὴ αὐτοῦ ὡς φωνὴ ὑδάτων πολλῶν,",
+      "omittedInBase": false,
+      "translation": "His feet were like burnished brass, as if it had been refined in a furnace. His voice was like the voice of many waters."
+    },
+    {
+      "osisId": "Rev.1.16",
+      "chapter": 1,
+      "number": 16,
+      "original": "καὶ ἔχων ἐν τῇ δεξιᾷ χειρὶ αὐτοῦ ἀστέρας ἑπτά, καὶ ἐκ τοῦ στόματος αὐτοῦ ῥομφαία δίστομος ὀξεῖα ἐκπορευομένη, καὶ ἡ ὄψις αὐτοῦ ὡς ὁ ἥλιος φαίνει ἐν τῇ δυνάμει αὐτοῦ.",
+      "omittedInBase": false,
+      "translation": "He had seven stars in his right hand. Out of his mouth proceeded a sharp two-edged sword. His face was like the sun shining at its brightest."
+    },
+    {
+      "osisId": "Rev.1.17",
+      "chapter": 1,
+      "number": 17,
+      "original": "Καὶ ὅτε εἶδον αὐτόν, ἔπεσα πρὸς τοὺς πόδας αὐτοῦ ὡς νεκρός· καὶ ἔθηκεν τὴν δεξιὰν αὐτοῦ ἐπʼ ἐμὲ λέγων· Μὴ φοβοῦ· ἐγώ εἰμι ὁ πρῶτος καὶ ὁ ἔσχατος,",
+      "omittedInBase": false,
+      "translation": "When I saw him, I fell at his feet like a dead man. He laid his right hand on me, saying, “Don’t be afraid. I am the first and the last,"
+    },
+    {
+      "osisId": "Rev.1.18",
+      "chapter": 1,
+      "number": 18,
+      "original": "καὶ ὁ ζῶν— καὶ ἐγενόμην νεκρὸς καὶ ἰδοὺ ζῶν εἰμι εἰς τοὺς αἰῶνας τῶν αἰώνων— καὶ ἔχω τὰς κλεῖς τοῦ θανάτου καὶ τοῦ ᾅδου.",
+      "omittedInBase": false,
+      "translation": "and the Living one. I was dead, and behold, I am alive forever and ever. Amen. I have the keys of Death and of Hades."
+    },
+    {
+      "osisId": "Rev.1.19",
+      "chapter": 1,
+      "number": 19,
+      "original": "γράψον οὖν ἃ εἶδες καὶ ἃ εἰσὶν καὶ ἃ μέλλει γίνεσθαι μετὰ ταῦτα.",
+      "omittedInBase": false,
+      "translation": "Write therefore the things which you have seen, and the things which are, and the things which will happen hereafter."
+    },
+    {
+      "osisId": "Rev.1.20",
+      "chapter": 1,
+      "number": 20,
+      "original": "τὸ μυστήριον τῶν ἑπτὰ ἀστέρων οὓς εἶδες ἐπὶ τῆς δεξιᾶς μου, καὶ τὰς ἑπτὰ λυχνίας τὰς χρυσᾶς· οἱ ἑπτὰ ἀστέρες ἄγγελοι τῶν ἑπτὰ ἐκκλησιῶν εἰσίν, καὶ αἱ λυχνίαι αἱ ἑπτὰ ἑπτὰ ἐκκλησίαι εἰσίν.",
+      "omittedInBase": false,
+      "translation": "The mystery of the seven stars which you saw in my right hand, and the seven golden lamp stands is this: The seven stars are the angels of the seven assemblies. The seven lamp stands are seven assemblies."
+    },
+    {
+      "osisId": "Rev.2.1",
+      "chapter": 2,
+      "number": 1,
+      "original": "Τῷ ἀγγέλῳ τῆς ἐν Ἐφέσῳ ἐκκλησίας γράψον· Τάδε λέγει ὁ κρατῶν τοὺς ἑπτὰ ἀστέρας ἐν τῇ δεξιᾷ αὐτοῦ, ὁ περιπατῶν ἐν μέσῳ τῶν ἑπτὰ λυχνιῶν τῶν χρυσῶν·",
+      "omittedInBase": false,
+      "translation": "“To the angel of the assembly in Ephesus write: “He who holds the seven stars in his right hand, he who walks among the seven golden lamp stands says these things:"
+    },
+    {
+      "osisId": "Rev.2.2",
+      "chapter": 2,
+      "number": 2,
+      "original": "Οἶδα τὰ ἔργα σου, καὶ τὸν κόπον καὶ τὴν ὑπομονήν σου, καὶ ὅτι οὐ δύνῃ βαστάσαι κακούς, καὶ ἐπείρασας τοὺς λέγοντας ἑαυτοὺς ἀποστόλους, καὶ οὐκ εἰσίν, καὶ εὗρες αὐτοὺς ψευδεῖς·",
+      "omittedInBase": false,
+      "translation": "“I know your works, and your toil and perseverance, and that you can’t tolerate evil men, and have tested those who call themselves apostles, and they are not, and found them false."
+    },
+    {
+      "osisId": "Rev.2.3",
+      "chapter": 2,
+      "number": 3,
+      "original": "καὶ ὑπομονὴν ἔχεις, καὶ ἐβάστασας διὰ τὸ ὄνομά μου, καὶ οὐ κεκοπίακες.",
+      "omittedInBase": false,
+      "translation": "You have perseverance and have endured for my name’s sake, and have not grown weary."
+    },
+    {
+      "osisId": "Rev.2.4",
+      "chapter": 2,
+      "number": 4,
+      "original": "ἀλλὰ ἔχω κατὰ σοῦ ὅτι τὴν ἀγάπην σου τὴν πρώτην ἀφῆκες.",
+      "omittedInBase": false,
+      "translation": "But I have this against you, that you left your first love."
+    },
+    {
+      "osisId": "Rev.2.5",
+      "chapter": 2,
+      "number": 5,
+      "original": "μνημόνευε οὖν πόθεν πέπτωκας, καὶ μετανόησον καὶ τὰ πρῶτα ἔργα ποίησον· εἰ δὲ μή, ἔρχομαί σοι, καὶ κινήσω τὴν λυχνίαν σου ἐκ τοῦ τόπου αὐτῆς, ἐὰν μὴ μετανοήσῃς.",
+      "omittedInBase": false,
+      "translation": "Remember therefore from where you have fallen, and repent and do the first works; or else I am coming to you swiftly, and will move your lamp stand out of its place, unless you repent."
+    },
+    {
+      "osisId": "Rev.2.6",
+      "chapter": 2,
+      "number": 6,
+      "original": "ἀλλὰ τοῦτο ἔχεις ὅτι μισεῖς τὰ ἔργα τῶν Νικολαϊτῶν, ἃ κἀγὼ μισῶ.",
+      "omittedInBase": false,
+      "translation": "But this you have, that you hate the works of the Nicolaitans, which I also hate."
+    },
+    {
+      "osisId": "Rev.2.7",
+      "chapter": 2,
+      "number": 7,
+      "original": "ὁ ἔχων οὖς ἀκουσάτω τί τὸ πνεῦμα λέγει ταῖς ἐκκλησίαις. τῷ νικῶντι δώσω αὐτῷ φαγεῖν ἐκ τοῦ ξύλου τῆς ζωῆς, ὅ ἐστιν ἐν τῷ παραδείσῳ τοῦ θεοῦ.",
+      "omittedInBase": false,
+      "translation": "He who has an ear, let him hear what the Spirit says to the assemblies. To him who overcomes I will give to eat from the tree of life, which is in the Paradise of my God."
+    },
+    {
+      "osisId": "Rev.2.8",
+      "chapter": 2,
+      "number": 8,
+      "original": "Καὶ τῷ ἀγγέλῳ τῆς ἐν Σμύρνῃ ἐκκλησίας γράψον· Τάδε λέγει ὁ πρῶτος καὶ ὁ ἔσχατος, ὃς ἐγένετο νεκρὸς καὶ ἔζησεν·",
+      "omittedInBase": false,
+      "translation": "“To the angel of the assembly in Smyrna write: “The first and the last, who was dead, and has come to life says these things:"
+    },
+    {
+      "osisId": "Rev.2.9",
+      "chapter": 2,
+      "number": 9,
+      "original": "Οἶδά σου τὴν θλῖψιν καὶ τὴν πτωχείαν, ἀλλὰ πλούσιος εἶ, καὶ τὴν βλασφημίαν ἐκ τῶν λεγόντων Ἰουδαίους εἶναι ἑαυτούς, καὶ οὐκ εἰσίν, ἀλλὰ συναγωγὴ τοῦ Σατανᾶ.",
+      "omittedInBase": false,
+      "translation": "“I know your works, oppression, and your poverty (but you are rich), and the blasphemy of those who say they are Jews, and they are not, but are a synagogue of Satan."
+    },
+    {
+      "osisId": "Rev.2.10",
+      "chapter": 2,
+      "number": 10,
+      "original": "μηδὲν φοβοῦ ἃ μέλλεις πάσχειν. ἰδοὺ μέλλει βάλλειν ὁ διάβολος ἐξ ὑμῶν εἰς φυλακὴν ἵνα πειρασθῆτε, καὶ ἕξετε θλῖψιν ἡμερῶν δέκα. γίνου πιστὸς ἄχρι θανάτου, καὶ δώσω σοι τὸν στέφανον τῆς ζωῆς.",
+      "omittedInBase": false,
+      "translation": "Don’t be afraid of the things which you are about to suffer. Behold, the devil is about to throw some of you into prison, that you may be tested; and you will have oppression for ten days. Be faithful to death, and I will give you the crown of life."
+    },
+    {
+      "osisId": "Rev.2.11",
+      "chapter": 2,
+      "number": 11,
+      "original": "ὁ ἔχων οὖς ἀκουσάτω τί τὸ πνεῦμα λέγει ταῖς ἐκκλησίαις. ὁ νικῶν οὐ μὴ ἀδικηθῇ ἐκ τοῦ θανάτου τοῦ δευτέρου.",
+      "omittedInBase": false,
+      "translation": "He who has an ear, let him hear what the Spirit says to the assemblies. He who overcomes won’t be harmed by the second death."
+    },
+    {
+      "osisId": "Rev.2.12",
+      "chapter": 2,
+      "number": 12,
+      "original": "Καὶ τῷ ἀγγέλῳ τῆς ἐν Περγάμῳ ἐκκλησίας γράψον· Τάδε λέγει ὁ ἔχων τὴν ῥομφαίαν τὴν δίστομον τὴν ὀξεῖαν·",
+      "omittedInBase": false,
+      "translation": "“To the angel of the assembly in Pergamum write: “He who has the sharp two-edged sword says these things:"
+    },
+    {
+      "osisId": "Rev.2.13",
+      "chapter": 2,
+      "number": 13,
+      "original": "Οἶδα ποῦ κατοικεῖς, ὅπου ὁ θρόνος τοῦ Σατανᾶ, καὶ κρατεῖς τὸ ὄνομά μου, καὶ οὐκ ἠρνήσω τὴν πίστιν μου καὶ ἐν ταῖς ἡμέραις Ἀντιπᾶς, ὁ μάρτυς μου, ὁ πιστός μου, ὃς ἀπεκτάνθη παρʼ ὑμῖν, ὅπου ὁ Σατανᾶς κατοικεῖ.",
+      "omittedInBase": false,
+      "translation": "“I know your works and where you dwell, where Satan’s throne is. You hold firmly to my name, and didn’t deny my faith in the days of Antipas my witness, my faithful one, who was killed among you, where Satan dwells."
+    },
+    {
+      "osisId": "Rev.2.14",
+      "chapter": 2,
+      "number": 14,
+      "original": "ἀλλὰ ἔχω κατὰ σοῦ ὀλίγα, ὅτι ἔχεις ἐκεῖ κρατοῦντας τὴν διδαχὴν Βαλαάμ, ὃς ἐδίδασκεν τῷ Βαλὰκ βαλεῖν σκάνδαλον ἐνώπιον τῶν υἱῶν Ἰσραήλ, φαγεῖν εἰδωλόθυτα καὶ πορνεῦσαι·",
+      "omittedInBase": false,
+      "translation": "But I have a few things against you, because you have there some who hold the teaching of Balaam, who taught Balak to throw a stumbling block before the children of Israel, to eat things sacrificed to idols, and to commit sexual immorality."
+    },
+    {
+      "osisId": "Rev.2.15",
+      "chapter": 2,
+      "number": 15,
+      "original": "οὕτως ἔχεις καὶ σὺ κρατοῦντας τὴν διδαχὴν Νικολαϊτῶν ὁμοίως.",
+      "omittedInBase": false,
+      "translation": "So you also have some who hold to the teaching of the Nicolaitans likewise."
+    },
+    {
+      "osisId": "Rev.2.16",
+      "chapter": 2,
+      "number": 16,
+      "original": "μετανόησον οὖν· εἰ δὲ μή, ἔρχομαί σοι ταχύ, καὶ πολεμήσω μετʼ αὐτῶν ἐν τῇ ῥομφαίᾳ τοῦ στόματός μου.",
+      "omittedInBase": false,
+      "translation": "Repent therefore, or else I am coming to you quickly, and I will make war against them with the sword of my mouth."
+    },
+    {
+      "osisId": "Rev.2.17",
+      "chapter": 2,
+      "number": 17,
+      "original": "ὁ ἔχων οὖς ἀκουσάτω τί τὸ πνεῦμα λέγει ταῖς ἐκκλησίαις. τῷ νικῶντι δώσω αὐτῷ τοῦ μάννα τοῦ κεκρυμμένου, καὶ δώσω αὐτῷ ψῆφον λευκήν, καὶ ἐπὶ τὴν ψῆφον ὄνομα καινὸν γεγραμμένον ὃ οὐδεὶς οἶδεν εἰ μὴ ὁ λαμβάνων.",
+      "omittedInBase": false,
+      "translation": "He who has an ear, let him hear what the Spirit says to the assemblies. To him who overcomes, to him I will give of the hidden manna, and I will give him a white stone, and on the stone a new name written, which no one knows but he who receives it."
+    },
+    {
+      "osisId": "Rev.2.18",
+      "chapter": 2,
+      "number": 18,
+      "original": "Καὶ τῷ ἀγγέλῳ τῆς ἐν Θυατείροις ἐκκλησίας γράψον· Τάδε λέγει ὁ υἱὸς τοῦ θεοῦ, ὁ ἔχων τοὺς ὀφθαλμοὺς αὐτοῦ ὡς φλόγα πυρός, καὶ οἱ πόδες αὐτοῦ ὅμοιοι χαλκολιβάνῳ·",
+      "omittedInBase": false,
+      "translation": "“To the angel of the assembly in Thyatira write: “The Son of God, who has his eyes like a flame of fire, and his feet are like burnished brass, says these things:"
+    },
+    {
+      "osisId": "Rev.2.19",
+      "chapter": 2,
+      "number": 19,
+      "original": "Οἶδά σου τὰ ἔργα, καὶ τὴν ἀγάπην καὶ τὴν πίστιν καὶ τὴν διακονίαν καὶ τὴν ὑπομονήν σου, καὶ τὰ ἔργα σου τὰ ἔσχατα πλείονα τῶν πρώτων.",
+      "omittedInBase": false,
+      "translation": "“I know your works, your love, faith, service, patient endurance, and that your last works are more than the first."
+    },
+    {
+      "osisId": "Rev.2.20",
+      "chapter": 2,
+      "number": 20,
+      "original": "ἀλλὰ ἔχω κατὰ σοῦ ὅτι ἀφεῖς τὴν γυναῖκα Ἰεζάβελ, ἡ λέγουσα ἑαυτὴν προφῆτιν, καὶ διδάσκει καὶ πλανᾷ τοὺς ἐμοὺς δούλους πορνεῦσαι καὶ φαγεῖν εἰδωλόθυτα.",
+      "omittedInBase": false,
+      "translation": "But I have this against you, that you tolerate your woman, Jezebel, who calls herself a prophetess. She teaches and seduces my servants to commit sexual immorality, and to eat things sacrificed to idols."
+    },
+    {
+      "osisId": "Rev.2.21",
+      "chapter": 2,
+      "number": 21,
+      "original": "καὶ ἔδωκα αὐτῇ χρόνον ἵνα μετανοήσῃ, καὶ οὐ θέλει μετανοῆσαι ἐκ τῆς πορνείας αὐτῆς.",
+      "omittedInBase": false,
+      "translation": "I gave her time to repent, but she refuses to repent of her sexual immorality."
+    },
+    {
+      "osisId": "Rev.2.22",
+      "chapter": 2,
+      "number": 22,
+      "original": "ἰδοὺ βάλλω αὐτὴν εἰς κλίνην, καὶ τοὺς μοιχεύοντας μετʼ αὐτῆς εἰς θλῖψιν μεγάλην, ἐὰν μὴ μετανοήσωσιν ἐκ τῶν ἔργων αὐτῆς·",
+      "omittedInBase": false,
+      "translation": "Behold, I will throw her into a bed, and those who commit adultery with her into great oppression, unless they repent of her works."
+    },
+    {
+      "osisId": "Rev.2.23",
+      "chapter": 2,
+      "number": 23,
+      "original": "καὶ τὰ τέκνα αὐτῆς ἀποκτενῶ ἐν θανάτῳ· καὶ γνώσονται πᾶσαι αἱ ἐκκλησίαι ὅτι ἐγώ εἰμι ὁ ἐραυνῶν νεφροὺς καὶ καρδίας, καὶ δώσω ὑμῖν ἑκάστῳ κατὰ τὰ ἔργα ὑμῶν.",
+      "omittedInBase": false,
+      "translation": "I will kill her children with Death, and all the assemblies will know that I am he who searches the minds and hearts. I will give to each one of you according to your deeds."
+    },
+    {
+      "osisId": "Rev.2.24",
+      "chapter": 2,
+      "number": 24,
+      "original": "ὑμῖν δὲ λέγω τοῖς λοιποῖς τοῖς ἐν Θυατείροις, ὅσοι οὐκ ἔχουσιν τὴν διδαχὴν ταύτην, οἵτινες οὐκ ἔγνωσαν τὰ βαθέα τοῦ Σατανᾶ, ὡς λέγουσιν, οὐ βάλλω ἐφʼ ὑμᾶς ἄλλο βάρος·",
+      "omittedInBase": false,
+      "translation": "But to you I say, to the rest who are in Thyatira, as many as don’t have this teaching, who don’t know what some call ‘the deep things of Satan,’ to you I say, I am not putting any other burden on you."
+    },
+    {
+      "osisId": "Rev.2.25",
+      "chapter": 2,
+      "number": 25,
+      "original": "πλὴν ὃ ἔχετε κρατήσατε ἄχρι οὗ ἂν ἥξω.",
+      "omittedInBase": false,
+      "translation": "Nevertheless, hold that which you have firmly until I come."
+    },
+    {
+      "osisId": "Rev.2.26",
+      "chapter": 2,
+      "number": 26,
+      "original": "καὶ ὁ νικῶν καὶ ὁ τηρῶν ἄχρι τέλους τὰ ἔργα μου, δώσω αὐτῷ ἐξουσίαν ἐπὶ τῶν ἐθνῶν,",
+      "omittedInBase": false,
+      "translation": "He who overcomes, and he who keeps my works to the end, to him I will give authority over the nations."
+    },
+    {
+      "osisId": "Rev.2.27",
+      "chapter": 2,
+      "number": 27,
+      "original": "καὶ ποιμανεῖ αὐτοὺς ἐν ῥάβδῳ σιδηρᾷ ὡς τὰ σκεύη τὰ κεραμικὰ συντρίβεται,",
+      "omittedInBase": false,
+      "translation": "He will rule them with a rod of iron, shattering them like clay pots; as I also have received of my Father:"
+    },
+    {
+      "osisId": "Rev.2.28",
+      "chapter": 2,
+      "number": 28,
+      "original": "ὡς κἀγὼ εἴληφα παρὰ τοῦ πατρός μου, καὶ δώσω αὐτῷ τὸν ἀστέρα τὸν πρωϊνόν.",
+      "omittedInBase": false,
+      "translation": "and I will give him the morning star."
+    },
+    {
+      "osisId": "Rev.2.29",
+      "chapter": 2,
+      "number": 29,
+      "original": "ὁ ἔχων οὖς ἀκουσάτω τί τὸ πνεῦμα λέγει ταῖς ἐκκλησίαις.",
+      "omittedInBase": false,
+      "translation": "He who has an ear, let him hear what the Spirit says to the assemblies."
+    },
+    {
+      "osisId": "Rev.3.1",
+      "chapter": 3,
+      "number": 1,
+      "original": "Καὶ τῷ ἀγγέλῳ τῆς ἐν Σάρδεσιν ἐκκλησίας γράψον· Τάδε λέγει ὁ ἔχων τὰ ἑπτὰ πνεύματα τοῦ θεοῦ καὶ τοὺς ἑπτὰ ἀστέρας· Οἶδά σου τὰ ἔργα, ὅτι ὄνομα ἔχεις ὅτι ζῇς, καὶ νεκρὸς εἶ.",
+      "omittedInBase": false,
+      "translation": "“And to the angel of the assembly in Sardis write: “He who has the seven Spirits of God, and the seven stars says these things: “I know your works, that you have a reputation of being alive, but you are dead."
+    },
+    {
+      "osisId": "Rev.3.2",
+      "chapter": 3,
+      "number": 2,
+      "original": "γίνου γρηγορῶν, καὶ στήρισον τὰ λοιπὰ ἃ ἔμελλον ἀποθανεῖν, οὐ γὰρ εὕρηκά σου τὰ ἔργα πεπληρωμένα ἐνώπιον τοῦ θεοῦ μου·",
+      "omittedInBase": false,
+      "translation": "Wake up, and keep the things that remain, which you were about to throw away, for I have found no works of yours perfected before my God."
+    },
+    {
+      "osisId": "Rev.3.3",
+      "chapter": 3,
+      "number": 3,
+      "original": "μνημόνευε οὖν πῶς εἴληφας καὶ ἤκουσας καὶ τήρει, καὶ μετανόησον· ἐὰν οὖν μὴ γρηγορήσῃς, ἥξω ὡς κλέπτης, καὶ οὐ μὴ γνῷς ποίαν ὥραν ἥξω ἐπὶ σέ·",
+      "omittedInBase": false,
+      "translation": "Remember therefore how you have received and heard. Keep it and repent. If therefore you won’t watch, I will come as a thief, and you won’t know what hour I will come upon you."
+    },
+    {
+      "osisId": "Rev.3.4",
+      "chapter": 3,
+      "number": 4,
+      "original": "ἀλλὰ ἔχεις ὀλίγα ὀνόματα ἐν Σάρδεσιν ἃ οὐκ ἐμόλυναν τὰ ἱμάτια αὐτῶν, καὶ περιπατήσουσιν μετʼ ἐμοῦ ἐν λευκοῖς, ὅτι ἄξιοί εἰσιν.",
+      "omittedInBase": false,
+      "translation": "Nevertheless you have a few names in Sardis that didn’t defile their garments. They will walk with me in white, for they are worthy."
+    },
+    {
+      "osisId": "Rev.3.5",
+      "chapter": 3,
+      "number": 5,
+      "original": "ὁ νικῶν οὕτως περιβαλεῖται ἐν ἱματίοις λευκοῖς, καὶ οὐ μὴ ἐξαλείψω τὸ ὄνομα αὐτοῦ ἐκ τῆς βίβλου τῆς ζωῆς, καὶ ὁμολογήσω τὸ ὄνομα αὐτοῦ ἐνώπιον τοῦ πατρός μου καὶ ἐνώπιον τῶν ἀγγέλων αὐτοῦ.",
+      "omittedInBase": false,
+      "translation": "He who overcomes will be arrayed in white garments, and I will in no way blot his name out of the book of life, and I will confess his name before my Father, and before his angels."
+    },
+    {
+      "osisId": "Rev.3.6",
+      "chapter": 3,
+      "number": 6,
+      "original": "ὁ ἔχων οὖς ἀκουσάτω τί τὸ πνεῦμα λέγει ταῖς ἐκκλησίαις.",
+      "omittedInBase": false,
+      "translation": "He who has an ear, let him hear what the Spirit says to the assemblies."
+    },
+    {
+      "osisId": "Rev.3.7",
+      "chapter": 3,
+      "number": 7,
+      "original": "Καὶ τῷ ἀγγέλῳ τῆς ἐν Φιλαδελφείᾳ ἐκκλησίας γράψον· Τάδε λέγει ὁ ἅγιος, ὁ ἀληθινός, ὁ ἔχων τὴν κλεῖν Δαυίδ, ὁ ἀνοίγων καὶ οὐδεὶς κλείσει, καὶ κλείων καὶ οὐδεὶς ἀνοίγει·",
+      "omittedInBase": false,
+      "translation": "“To the angel of the assembly in Philadelphia write: “He who is holy, he who is true, he who has the key of David, he who opens and no one can shut, and who shuts and no one opens, says these things:"
+    },
+    {
+      "osisId": "Rev.3.8",
+      "chapter": 3,
+      "number": 8,
+      "original": "Οἶδά σου τὰ ἔργα— ἰδοὺ δέδωκα ἐνώπιόν σου θύραν ἠνεῳγμένην, ἣν οὐδεὶς δύναται κλεῖσαι αὐτήν— ὅτι μικρὰν ἔχεις δύναμιν, καὶ ἐτήρησάς μου τὸν λόγον, καὶ οὐκ ἠρνήσω τὸ ὄνομά μου.",
+      "omittedInBase": false,
+      "translation": "“I know your works (behold, I have set before you an open door, which no one can shut), that you have a little power, and kept my word, and didn’t deny my name."
+    },
+    {
+      "osisId": "Rev.3.9",
+      "chapter": 3,
+      "number": 9,
+      "original": "ἰδοὺ διδῶ ἐκ τῆς συναγωγῆς τοῦ Σατανᾶ, τῶν λεγόντων ἑαυτοὺς Ἰουδαίους εἶναι, καὶ οὐκ εἰσὶν ἀλλὰ ψεύδονται— ἰδοὺ ποιήσω αὐτοὺς ἵνα ἥξουσιν καὶ προσκυνήσουσιν ἐνώπιον τῶν ποδῶν σου, καὶ γνῶσιν ὅτι ἐγὼ ἠγάπησά σε.",
+      "omittedInBase": false,
+      "translation": "Behold, I give some of the synagogue of Satan, of those who say they are Jews, and they are not, but lie—behold, I will make them to come and worship before your feet, and to know that I have loved you."
+    },
+    {
+      "osisId": "Rev.3.10",
+      "chapter": 3,
+      "number": 10,
+      "original": "ὅτι ἐτήρησας τὸν λόγον τῆς ὑπομονῆς μου, κἀγώ σε τηρήσω ἐκ τῆς ὥρας τοῦ πειρασμοῦ τῆς μελλούσης ἔρχεσθαι ἐπὶ τῆς οἰκουμένης ὅλης, πειράσαι τοὺς κατοικοῦντας ἐπὶ τῆς γῆς.",
+      "omittedInBase": false,
+      "translation": "Because you kept my command to endure, I also will keep you from the hour of testing which is to come on the whole world, to test those who dwell on the earth."
+    },
+    {
+      "osisId": "Rev.3.11",
+      "chapter": 3,
+      "number": 11,
+      "original": "ἔρχομαι ταχύ· κράτει ὃ ἔχεις, ἵνα μηδεὶς λάβῃ τὸν στέφανόν σου.",
+      "omittedInBase": false,
+      "translation": "I am coming quickly! Hold firmly that which you have, so that no one takes your crown."
+    },
+    {
+      "osisId": "Rev.3.12",
+      "chapter": 3,
+      "number": 12,
+      "original": "ὁ νικῶν ποιήσω αὐτὸν στῦλον ἐν τῷ ναῷ τοῦ θεοῦ μου, καὶ ἔξω οὐ μὴ ἐξέλθῃ ἔτι, καὶ γράψω ἐπʼ αὐτὸν τὸ ὄνομα τοῦ θεοῦ μου καὶ τὸ ὄνομα τῆς πόλεως τοῦ θεοῦ μου, τῆς καινῆς Ἰερουσαλήμ, ἡ καταβαίνουσα ἐκ τοῦ οὐρανοῦ ἀπὸ τοῦ θεοῦ μου, καὶ τὸ ὄνομά μου τὸ καινόν.",
+      "omittedInBase": false,
+      "translation": "He who overcomes, I will make him a pillar in the temple of my God, and he will go out from there no more. I will write on him the name of my God and the name of the city of my God, the new Jerusalem, which comes down out of heaven from my God, and my own new name."
+    },
+    {
+      "osisId": "Rev.3.13",
+      "chapter": 3,
+      "number": 13,
+      "original": "ὁ ἔχων οὖς ἀκουσάτω τί τὸ πνεῦμα λέγει ταῖς ἐκκλησίαις.",
+      "omittedInBase": false,
+      "translation": "He who has an ear, let him hear what the Spirit says to the assemblies."
+    },
+    {
+      "osisId": "Rev.3.14",
+      "chapter": 3,
+      "number": 14,
+      "original": "Καὶ τῷ ἀγγέλῳ τῆς ἐν Λαοδικείᾳ ἐκκλησίας γράψον· Τάδε λέγει ὁ Ἀμήν, ὁ μάρτυς ὁ πιστὸς καὶ ἀληθινός, ἡ ἀρχὴ τῆς κτίσεως τοῦ θεοῦ·",
+      "omittedInBase": false,
+      "translation": "“To the angel of the assembly in Laodicea write: “The Amen, the Faithful and True Witness, the Beginning of God’s creation, says these things:"
+    },
+    {
+      "osisId": "Rev.3.15",
+      "chapter": 3,
+      "number": 15,
+      "original": "Οἶδά σου τὰ ἔργα, ὅτι οὔτε ψυχρὸς εἶ οὔτε ζεστός. ὄφελον ψυχρὸς ἦς ἢ ζεστός.",
+      "omittedInBase": false,
+      "translation": "“I know your works, that you are neither cold nor hot. I wish you were cold or hot."
+    },
+    {
+      "osisId": "Rev.3.16",
+      "chapter": 3,
+      "number": 16,
+      "original": "οὕτως, ὅτι χλιαρὸς εἶ καὶ οὔτε ζεστὸς οὔτε ψυχρός, μέλλω σε ἐμέσαι ἐκ τοῦ στόματός μου.",
+      "omittedInBase": false,
+      "translation": "So, because you are lukewarm, and neither hot nor cold, I will vomit you out of my mouth."
+    },
+    {
+      "osisId": "Rev.3.17",
+      "chapter": 3,
+      "number": 17,
+      "original": "ὅτι λέγεις ὅτι Πλούσιός εἰμι καὶ πεπλούτηκα καὶ οὐδὲν χρείαν ἔχω, καὶ οὐκ οἶδας ὅτι σὺ εἶ ὁ ταλαίπωρος καὶ ἐλεεινὸς καὶ πτωχὸς καὶ τυφλὸς καὶ γυμνός,",
+      "omittedInBase": false,
+      "translation": "Because you say, ‘I am rich, and have gotten riches, and have need of nothing;’ and don’t know that you are the wretched one, miserable, poor, blind, and naked;"
+    },
+    {
+      "osisId": "Rev.3.18",
+      "chapter": 3,
+      "number": 18,
+      "original": "συμβουλεύω σοι ἀγοράσαι παρʼ ἐμοῦ χρυσίον πεπυρωμένον ἐκ πυρὸς ἵνα πλουτήσῃς, καὶ ἱμάτια λευκὰ ἵνα περιβάλῃ καὶ μὴ φανερωθῇ ἡ αἰσχύνη τῆς γυμνότητός σου, καὶ κολλούριον ἐγχρῖσαι τοὺς ὀφθαλμούς σου ἵνα βλέπῃς.",
+      "omittedInBase": false,
+      "translation": "I counsel you to buy from me gold refined by fire, that you may become rich; and white garments, that you may clothe yourself, and that the shame of your nakedness may not be revealed; and eye salve to anoint your eyes, that you may see."
+    },
+    {
+      "osisId": "Rev.3.19",
+      "chapter": 3,
+      "number": 19,
+      "original": "ἐγὼ ὅσους ἐὰν φιλῶ ἐλέγχω καὶ παιδεύω· ζήλευε οὖν καὶ μετανόησον.",
+      "omittedInBase": false,
+      "translation": "As many as I love, I reprove and chasten. Be zealous therefore, and repent."
+    },
+    {
+      "osisId": "Rev.3.20",
+      "chapter": 3,
+      "number": 20,
+      "original": "ἰδοὺ ἕστηκα ἐπὶ τὴν θύραν καὶ κρούω· ἐάν τις ἀκούσῃ τῆς φωνῆς μου καὶ ἀνοίξῃ τὴν θύραν, καὶ εἰσελεύσομαι πρὸς αὐτὸν καὶ δειπνήσω μετʼ αὐτοῦ καὶ αὐτὸς μετʼ ἐμοῦ.",
+      "omittedInBase": false,
+      "translation": "Behold, I stand at the door and knock. If anyone hears my voice and opens the door, then I will come in to him, and will dine with him, and he with me."
+    },
+    {
+      "osisId": "Rev.3.21",
+      "chapter": 3,
+      "number": 21,
+      "original": "ὁ νικῶν δώσω αὐτῷ καθίσαι μετʼ ἐμοῦ ἐν τῷ θρόνῳ μου, ὡς κἀγὼ ἐνίκησα καὶ ἐκάθισα μετὰ τοῦ πατρός μου ἐν τῷ θρόνῳ αὐτοῦ.",
+      "omittedInBase": false,
+      "translation": "He who overcomes, I will give to him to sit down with me on my throne, as I also overcame, and sat down with my Father on his throne."
+    },
+    {
+      "osisId": "Rev.3.22",
+      "chapter": 3,
+      "number": 22,
+      "original": "ὁ ἔχων οὖς ἀκουσάτω τί τὸ πνεῦμα λέγει ταῖς ἐκκλησίαις.",
+      "omittedInBase": false,
+      "translation": "He who has an ear, let him hear what the Spirit says to the assemblies.”"
+    },
+    {
+      "osisId": "Rev.4.1",
+      "chapter": 4,
+      "number": 1,
+      "original": "Μετὰ ταῦτα εἶδον, καὶ ἰδοὺ θύρα ἠνεῳγμένη ἐν τῷ οὐρανῷ, καὶ ἡ φωνὴ ἡ πρώτη ἣν ἤκουσα ὡς σάλπιγγος λαλούσης μετʼ ἐμοῦ, λέγων· Ἀνάβα ὧδε, καὶ δείξω σοι ἃ δεῖ γενέσθαι. μετὰ ταῦτα",
+      "omittedInBase": false,
+      "translation": "After these things I looked and saw a door opened in heaven, and the first voice that I heard, like a trumpet speaking with me, was one saying, “Come up here, and I will show you the things which must happen after this.”"
+    },
+    {
+      "osisId": "Rev.4.2",
+      "chapter": 4,
+      "number": 2,
+      "original": "εὐθέως ἐγενόμην ἐν πνεύματι· καὶ ἰδοὺ θρόνος ἔκειτο ἐν τῷ οὐρανῷ, καὶ ἐπὶ τὸν θρόνον καθήμενος,",
+      "omittedInBase": false,
+      "translation": "Immediately I was in the Spirit. Behold, there was a throne set in heaven, and one sitting on the throne"
+    },
+    {
+      "osisId": "Rev.4.3",
+      "chapter": 4,
+      "number": 3,
+      "original": "καὶ ὁ καθήμενος ὅμοιος ὁράσει λίθῳ ἰάσπιδι καὶ σαρδίῳ, καὶ ἶρις κυκλόθεν τοῦ θρόνου ὅμοιος ὁράσει σμαραγδίνῳ.",
+      "omittedInBase": false,
+      "translation": "that looked like a jasper stone and a sardius. There was a rainbow around the throne, like an emerald to look at."
+    },
+    {
+      "osisId": "Rev.4.4",
+      "chapter": 4,
+      "number": 4,
+      "original": "καὶ κυκλόθεν τοῦ θρόνου θρόνοι εἴκοσι τέσσαρες, καὶ ἐπὶ τοὺς θρόνους εἴκοσι τέσσαρας πρεσβυτέρους καθημένους περιβεβλημένους ἐν ἱματίοις λευκοῖς, καὶ ἐπὶ τὰς κεφαλὰς αὐτῶν στεφάνους χρυσοῦς.",
+      "omittedInBase": false,
+      "translation": "Around the throne were twenty-four thrones. On the thrones were twenty-four elders sitting, dressed in white garments, with crowns of gold on their heads."
+    },
+    {
+      "osisId": "Rev.4.5",
+      "chapter": 4,
+      "number": 5,
+      "original": "καὶ ἐκ τοῦ θρόνου ἐκπορεύονται ἀστραπαὶ καὶ φωναὶ καὶ βρονταί· καὶ ἑπτὰ λαμπάδες πυρὸς καιόμεναι ἐνώπιον τοῦ θρόνου, ἅ εἰσιν τὰ ἑπτὰ πνεύματα τοῦ θεοῦ,",
+      "omittedInBase": false,
+      "translation": "Out of the throne proceed lightnings, sounds, and thunders. There were seven lamps of fire burning before his throne, which are the seven Spirits of God."
+    },
+    {
+      "osisId": "Rev.4.6",
+      "chapter": 4,
+      "number": 6,
+      "original": "καὶ ἐνώπιον τοῦ θρόνου ὡς θάλασσα ὑαλίνη ὁμοία κρυστάλλῳ. Καὶ ἐν μέσῳ τοῦ θρόνου καὶ κύκλῳ τοῦ θρόνου τέσσαρα ζῷα γέμοντα ὀφθαλμῶν ἔμπροσθεν καὶ ὄπισθεν·",
+      "omittedInBase": false,
+      "translation": "Before the throne was something like a sea of glass, similar to crystal. In the middle of the throne, and around the throne were four living creatures full of eyes before and behind."
+    },
+    {
+      "osisId": "Rev.4.7",
+      "chapter": 4,
+      "number": 7,
+      "original": "καὶ τὸ ζῷον τὸ πρῶτον ὅμοιον λέοντι, καὶ τὸ δεύτερον ζῷον ὅμοιον μόσχῳ, καὶ τὸ τρίτον ζῷον ἔχων τὸ πρόσωπον ὡς ἀνθρώπου, καὶ τὸ τέταρτον ζῷον ὅμοιον ἀετῷ πετομένῳ·",
+      "omittedInBase": false,
+      "translation": "The first creature was like a lion, and the second creature like a calf, and the third creature had a face like a man, and the fourth was like a flying eagle."
+    },
+    {
+      "osisId": "Rev.4.8",
+      "chapter": 4,
+      "number": 8,
+      "original": "καὶ τὰ τέσσαρα ζῷα, ἓν καθʼ ἓν αὐτῶν ἔχων ἀνὰ πτέρυγας ἕξ, κυκλόθεν καὶ ἔσωθεν γέμουσιν ὀφθαλμῶν· καὶ ἀνάπαυσιν οὐκ ἔχουσιν ἡμέρας καὶ νυκτὸς λέγοντες· Ἅγιος ἅγιος ἅγιος κύριος, ὁ θεός, ὁ παντοκράτωρ, ὁ ἦν καὶ ὁ ὢν καὶ ὁ ἐρχόμενος.",
+      "omittedInBase": false,
+      "translation": "The four living creatures, each one of them having six wings, are full of eyes around and within. They have no rest day and night, saying, “Holy, holy, holy is the Lord God, the Almighty, who was and who is and who is to come!”"
+    },
+    {
+      "osisId": "Rev.4.9",
+      "chapter": 4,
+      "number": 9,
+      "original": "καὶ ὅταν δώσουσιν τὰ ζῷα δόξαν καὶ τιμὴν καὶ εὐχαριστίαν τῷ καθημένῳ ἐπὶ τῷ θρόνῳ, τῷ ζῶντι εἰς τοὺς αἰῶνας τῶν αἰώνων,",
+      "omittedInBase": false,
+      "translation": "When the living creatures give glory, honor, and thanks to him who sits on the throne, to him who lives forever and ever,"
+    },
+    {
+      "osisId": "Rev.4.10",
+      "chapter": 4,
+      "number": 10,
+      "original": "πεσοῦνται οἱ εἴκοσι τέσσαρες πρεσβύτεροι ἐνώπιον τοῦ καθημένου ἐπὶ τοῦ θρόνου, καὶ προσκυνήσουσιν τῷ ζῶντι εἰς τοὺς αἰῶνας τῶν αἰώνων, καὶ βαλοῦσιν τοὺς στεφάνους αὐτῶν ἐνώπιον τοῦ θρόνου, λέγοντες·",
+      "omittedInBase": false,
+      "translation": "the twenty-four elders fall down before him who sits on the throne, and worship him who lives forever and ever, and throw their crowns before the throne, saying,"
+    },
+    {
+      "osisId": "Rev.4.11",
+      "chapter": 4,
+      "number": 11,
+      "original": "Ἄξιος εἶ, ὁ κύριος καὶ ὁ θεὸς ἡμῶν, λαβεῖν τὴν δόξαν καὶ τὴν τιμὴν καὶ τὴν δύναμιν, ὅτι σὺ ἔκτισας τὰ πάντα, καὶ διὰ τὸ θέλημά σου ἦσαν καὶ ἐκτίσθησαν.",
+      "omittedInBase": false,
+      "translation": "“Worthy are you, our Lord and God, the Holy One, to receive the glory, the honor, and the power, for you created all things, and because of your desire they existed, and were created!”"
+    },
+    {
+      "osisId": "Rev.5.1",
+      "chapter": 5,
+      "number": 1,
+      "original": "Καὶ εἶδον ἐπὶ τὴν δεξιὰν τοῦ καθημένου ἐπὶ τοῦ θρόνου βιβλίον γεγραμμένον ἔσωθεν καὶ ὄπισθεν, κατεσφραγισμένον σφραγῖσιν ἑπτά.",
+      "omittedInBase": false,
+      "translation": "I saw, in the right hand of him who sat on the throne, a book written inside and outside, sealed shut with seven seals."
+    },
+    {
+      "osisId": "Rev.5.2",
+      "chapter": 5,
+      "number": 2,
+      "original": "καὶ εἶδον ἄγγελον ἰσχυρὸν κηρύσσοντα ἐν φωνῇ μεγάλῃ· Τίς ἄξιος ἀνοῖξαι τὸ βιβλίον καὶ λῦσαι τὰς σφραγῖδας αὐτοῦ;",
+      "omittedInBase": false,
+      "translation": "I saw a mighty angel proclaiming with a loud voice, “Who is worthy to open the book, and to break its seals?”"
+    },
+    {
+      "osisId": "Rev.5.3",
+      "chapter": 5,
+      "number": 3,
+      "original": "καὶ οὐδεὶς ἐδύνατο ἐν τῷ οὐρανῷ οὐδὲ ἐπὶ τῆς γῆς οὐδὲ ὑποκάτω τῆς γῆς ἀνοῖξαι τὸ βιβλίον οὔτε βλέπειν αὐτό.",
+      "omittedInBase": false,
+      "translation": "No one in heaven above, or on the earth, or under the earth, was able to open the book or to look in it."
+    },
+    {
+      "osisId": "Rev.5.4",
+      "chapter": 5,
+      "number": 4,
+      "original": "καὶ ἐγὼ ἔκλαιον πολὺ ὅτι οὐδεὶς ἄξιος εὑρέθη ἀνοῖξαι τὸ βιβλίον οὔτε βλέπειν αὐτό·",
+      "omittedInBase": false,
+      "translation": "Then I wept much, because no one was found worthy to open the book or to look in it."
+    },
+    {
+      "osisId": "Rev.5.5",
+      "chapter": 5,
+      "number": 5,
+      "original": "καὶ εἷς ἐκ τῶν πρεσβυτέρων λέγει μοι· Μὴ κλαῖε· ἰδοὺ ἐνίκησεν ὁ λέων ὁ ἐκ τῆς φυλῆς Ἰούδα, ἡ ῥίζα Δαυίδ, ἀνοῖξαι τὸ βιβλίον καὶ τὰς ἑπτὰ σφραγῖδας αὐτοῦ.",
+      "omittedInBase": false,
+      "translation": "One of the elders said to me, “Don’t weep. Behold, the Lion who is of the tribe of Judah, the Root of David, has overcome: he who opens the book and its seven seals.”"
+    },
+    {
+      "osisId": "Rev.5.6",
+      "chapter": 5,
+      "number": 6,
+      "original": "Καὶ εἶδον ἐν μέσῳ τοῦ θρόνου καὶ τῶν τεσσάρων ζῴων καὶ ἐν μέσῳ τῶν πρεσβυτέρων ἀρνίον ἑστηκὸς ὡς ἐσφαγμένον, ἔχων κέρατα ἑπτὰ καὶ ὀφθαλμοὺς ἑπτά, οἵ εἰσιν τὰ ἑπτὰ πνεύματα τοῦ θεοῦ, ἀπεσταλμένοι εἰς πᾶσαν τὴν γῆν.",
+      "omittedInBase": false,
+      "translation": "I saw in the middle of the throne and of the four living creatures, and in the middle of the elders, a Lamb standing, as though it had been slain, having seven horns and seven eyes, which are the seven Spirits of God, sent out into all the earth."
+    },
+    {
+      "osisId": "Rev.5.7",
+      "chapter": 5,
+      "number": 7,
+      "original": "καὶ ἦλθεν καὶ εἴληφεν ἐκ τῆς δεξιᾶς τοῦ καθημένου ἐπὶ τοῦ θρόνου.",
+      "omittedInBase": false,
+      "translation": "Then he came, and he took it out of the right hand of him who sat on the throne."
+    },
+    {
+      "osisId": "Rev.5.8",
+      "chapter": 5,
+      "number": 8,
+      "original": "καὶ ὅτε ἔλαβεν τὸ βιβλίον, τὰ τέσσαρα ζῷα καὶ οἱ εἴκοσι τέσσαρες πρεσβύτεροι ἔπεσαν ἐνώπιον τοῦ ἀρνίου, ἔχοντες ἕκαστος κιθάραν καὶ φιάλας χρυσᾶς γεμούσας θυμιαμάτων, αἵ εἰσιν αἱ προσευχαὶ τῶν ἁγίων·",
+      "omittedInBase": false,
+      "translation": "Now when he had taken the book, the four living creatures and the twenty-four elders fell down before the Lamb, each one having a harp, and golden bowls full of incense, which are the prayers of the saints."
+    },
+    {
+      "osisId": "Rev.5.9",
+      "chapter": 5,
+      "number": 9,
+      "original": "καὶ ᾄδουσιν ᾠδὴν καινὴν λέγοντες· Ἄξιος εἶ λαβεῖν τὸ βιβλίον καὶ ἀνοῖξαι τὰς σφραγῖδας αὐτοῦ, ὅτι ἐσφάγης καὶ ἠγόρασας τῷ θεῷ ἐν τῷ αἵματί σου ἐκ πάσης φυλῆς καὶ γλώσσης καὶ λαοῦ καὶ ἔθνους,",
+      "omittedInBase": false,
+      "translation": "They sang a new song, saying, “You are worthy to take the book and to open its seals: for you were killed, and bought us for God with your blood out of every tribe, language, people, and nation,"
+    },
+    {
+      "osisId": "Rev.5.10",
+      "chapter": 5,
+      "number": 10,
+      "original": "καὶ ἐποίησας αὐτοὺς τῷ θεῷ ἡμῶν βασιλείαν καὶ ἱερεῖς, καὶ βασιλεύουσιν ἐπὶ τῆς γῆς.",
+      "omittedInBase": false,
+      "translation": "and made us kings and priests to our God, and we will reign on the earth.”"
+    },
+    {
+      "osisId": "Rev.5.11",
+      "chapter": 5,
+      "number": 11,
+      "original": "Καὶ εἶδον, καὶ ἤκουσα φωνὴν ἀγγέλων πολλῶν κύκλῳ τοῦ θρόνου καὶ τῶν ζῴων καὶ τῶν πρεσβυτέρων, καὶ ἦν ὁ ἀριθμὸς αὐτῶν μυριάδες μυριάδων καὶ χιλιάδες χιλιάδων,",
+      "omittedInBase": false,
+      "translation": "I saw, and I heard something like a voice of many angels around the throne, the living creatures, and the elders. The number of them was ten thousands of ten thousands, and thousands of thousands;"
+    },
+    {
+      "osisId": "Rev.5.12",
+      "chapter": 5,
+      "number": 12,
+      "original": "λέγοντες φωνῇ μεγάλῃ· Ἄξιόν ἐστιν τὸ ἀρνίον τὸ ἐσφαγμένον λαβεῖν τὴν δύναμιν καὶ πλοῦτον καὶ σοφίαν καὶ ἰσχὺν καὶ τιμὴν καὶ δόξαν καὶ εὐλογίαν.",
+      "omittedInBase": false,
+      "translation": "saying with a loud voice, “Worthy is the Lamb who has been killed to receive the power, wealth, wisdom, strength, honor, glory, and blessing!”"
+    },
+    {
+      "osisId": "Rev.5.13",
+      "chapter": 5,
+      "number": 13,
+      "original": "καὶ πᾶν κτίσμα ὃ ἐν τῷ οὐρανῷ καὶ ἐπὶ τῆς γῆς καὶ ὑποκάτω τῆς γῆς καὶ ἐπὶ τῆς θαλάσσης, καὶ τὰ ἐν αὐτοῖς πάντα, ἤκουσα λέγοντας· Τῷ καθημένῳ ἐπὶ τῷ θρόνῳ καὶ τῷ ἀρνίῳ ἡ εὐλογία καὶ ἡ τιμὴ καὶ ἡ δόξα καὶ τὸ κράτος εἰς τοὺς αἰῶνας τῶν αἰώνων.",
+      "omittedInBase": false,
+      "translation": "I heard every created thing which is in heaven, on the earth, under the earth, on the sea, and everything in them, saying, “To him who sits on the throne, and to the Lamb be the blessing, the honor, the glory, and the dominion, forever and ever! Amen!”"
+    },
+    {
+      "osisId": "Rev.5.14",
+      "chapter": 5,
+      "number": 14,
+      "original": "καὶ τὰ τέσσαρα ζῷα ἔλεγον· Ἀμήν. καὶ οἱ πρεσβύτεροι ἔπεσαν καὶ προσεκύνησαν.",
+      "omittedInBase": false,
+      "translation": "The four living creatures said, “Amen!” Then the elders fell down and worshiped."
+    },
+    {
+      "osisId": "Rev.6.1",
+      "chapter": 6,
+      "number": 1,
+      "original": "Καὶ εἶδον ὅτε ἤνοιξεν τὸ ἀρνίον μίαν ἐκ τῶν ἑπτὰ σφραγίδων, καὶ ἤκουσα ἑνὸς ἐκ τῶν τεσσάρων ζῴων λέγοντος ὡς φωνῇ βροντῆς· Ἔρχου.",
+      "omittedInBase": false,
+      "translation": "I saw that the Lamb opened one of the seven seals, and I heard one of the four living creatures saying, as with a voice of thunder, “Come and see!”"
+    },
+    {
+      "osisId": "Rev.6.2",
+      "chapter": 6,
+      "number": 2,
+      "original": "καὶ εἶδον, καὶ ἰδοὺ ἵππος λευκός, καὶ ὁ καθήμενος ἐπʼ αὐτὸν ἔχων τόξον, καὶ ἐδόθη αὐτῷ στέφανος, καὶ ἐξῆλθεν νικῶν καὶ ἵνα νικήσῃ.",
+      "omittedInBase": false,
+      "translation": "And behold, a white horse, and he who sat on it had a bow. A crown was given to him, and he came out conquering, and to conquer."
+    },
+    {
+      "osisId": "Rev.6.3",
+      "chapter": 6,
+      "number": 3,
+      "original": "Καὶ ὅτε ἤνοιξεν τὴν σφραγῖδα τὴν δευτέραν, ἤκουσα τοῦ δευτέρου ζῴου λέγοντος· Ἔρχου.",
+      "omittedInBase": false,
+      "translation": "When he opened the second seal, I heard the second living creature saying, “Come!”"
+    },
+    {
+      "osisId": "Rev.6.4",
+      "chapter": 6,
+      "number": 4,
+      "original": "καὶ ἐξῆλθεν ἄλλος ἵππος πυρρός, καὶ τῷ καθημένῳ ἐπʼ αὐτὸν ἐδόθη αὐτῷ λαβεῖν τὴν εἰρήνην ἐκ τῆς γῆς καὶ ἵνα ἀλλήλους σφάξουσιν, καὶ ἐδόθη αὐτῷ μάχαιρα μεγάλη.",
+      "omittedInBase": false,
+      "translation": "Another came out: a red horse. To him who sat on it was given power to take peace from the earth, and that they should kill one another. There was given to him a great sword."
+    },
+    {
+      "osisId": "Rev.6.5",
+      "chapter": 6,
+      "number": 5,
+      "original": "Καὶ ὅτε ἤνοιξε τὴν σφραγῖδα τὴν τρίτην, ἤκουσα τοῦ τρίτου ζῴου λέγοντος· Ἔρχου. καὶ εἶδον, καὶ ἰδοὺ ἵππος μέλας, καὶ ὁ καθήμενος ἐπʼ αὐτὸν ἔχων ζυγὸν ἐν τῇ χειρὶ αὐτοῦ.",
+      "omittedInBase": false,
+      "translation": "When he opened the third seal, I heard the third living creature saying, “Come and see!” And behold, a black horse, and he who sat on it had a balance in his hand."
+    },
+    {
+      "osisId": "Rev.6.6",
+      "chapter": 6,
+      "number": 6,
+      "original": "καὶ ἤκουσα ὡς φωνὴν ἐν μέσῳ τῶν τεσσάρων ζῴων λέγουσαν· Χοῖνιξ σίτου δηναρίου, καὶ τρεῖς χοίνικες κριθῶν δηναρίου· καὶ τὸ ἔλαιον καὶ τὸν οἶνον μὴ ἀδικήσῃς.",
+      "omittedInBase": false,
+      "translation": "I heard a voice in the middle of the four living creatures saying, “A choenix of wheat for a denarius, and three choenix of barley for a denarius! Don’t damage the oil and the wine!”"
+    },
+    {
+      "osisId": "Rev.6.7",
+      "chapter": 6,
+      "number": 7,
+      "original": "Καὶ ὅτε ἤνοιξεν τὴν σφραγῖδα τὴν τετάρτην, ἤκουσα φωνὴν τοῦ τετάρτου ζῴου λέγοντος· Ἔρχου.",
+      "omittedInBase": false,
+      "translation": "When he opened the fourth seal, I heard the fourth living creature saying, “Come and see!”"
+    },
+    {
+      "osisId": "Rev.6.8",
+      "chapter": 6,
+      "number": 8,
+      "original": "καὶ εἶδον, καὶ ἰδοὺ ἵππος χλωρός, καὶ ὁ καθήμενος ἐπάνω αὐτοῦ ὄνομα αὐτῷ ὁ Θάνατος, καὶ ὁ ᾅδης ἠκολούθει μετʼ αὐτοῦ, καὶ ἐδόθη αὐτοῖς ἐξουσία ἐπὶ τὸ τέταρτον τῆς γῆς, ἀποκτεῖναι ἐν ῥομφαίᾳ καὶ ἐν λιμῷ καὶ ἐν θανάτῳ καὶ ὑπὸ τῶν θηρίων τῆς γῆς.",
+      "omittedInBase": false,
+      "translation": "And behold, a pale horse, and the name of he who sat on it was Death. Hades followed with him. Authority over one fourth of the earth, to kill with the sword, with famine, with death, and by the wild animals of the earth was given to him."
+    },
+    {
+      "osisId": "Rev.6.9",
+      "chapter": 6,
+      "number": 9,
+      "original": "Καὶ ὅτε ἤνοιξεν τὴν πέμπτην σφραγῖδα, εἶδον ὑποκάτω τοῦ θυσιαστηρίου τὰς ψυχὰς τῶν ἐσφαγμένων διὰ τὸν λόγον τοῦ θεοῦ καὶ διὰ τὴν μαρτυρίαν ἣν εἶχον.",
+      "omittedInBase": false,
+      "translation": "When he opened the fifth seal, I saw underneath the altar the souls of those who had been killed for the Word of God, and for the testimony of the Lamb which they had."
+    },
+    {
+      "osisId": "Rev.6.10",
+      "chapter": 6,
+      "number": 10,
+      "original": "καὶ ἔκραξαν φωνῇ μεγάλῃ λέγοντες· Ἕως πότε, ὁ δεσπότης ὁ ἅγιος καὶ ἀληθινός, οὐ κρίνεις καὶ ἐκδικεῖς τὸ αἷμα ἡμῶν ἐκ τῶν κατοικούντων ἐπὶ τῆς γῆς;",
+      "omittedInBase": false,
+      "translation": "They cried with a loud voice, saying, “How long, Master, the holy and true, until you judge and avenge our blood on those who dwell on the earth?”"
+    },
+    {
+      "osisId": "Rev.6.11",
+      "chapter": 6,
+      "number": 11,
+      "original": "καὶ ἐδόθη αὐτοῖς ἑκάστῳ στολὴ λευκή, καὶ ἐρρέθη αὐτοῖς ἵνα ἀναπαύσονται ἔτι χρόνον μικρόν, ἕως πληρωθῶσιν καὶ οἱ σύνδουλοι αὐτῶν καὶ οἱ ἀδελφοὶ αὐτῶν οἱ μέλλοντες ἀποκτέννεσθαι ὡς καὶ αὐτοί.",
+      "omittedInBase": false,
+      "translation": "A long white robe was given to each of them. They were told that they should rest yet for a while, until their fellow servants and their brothers, who would also be killed even as they were, should complete their course."
+    },
+    {
+      "osisId": "Rev.6.12",
+      "chapter": 6,
+      "number": 12,
+      "original": "Καὶ εἶδον ὅτε ἤνοιξεν τὴν σφραγῖδα τὴν ἕκτην, καὶ σεισμὸς μέγας ἐγένετο, καὶ ὁ ἥλιος ἐγένετο μέλας ὡς σάκκος τρίχινος, καὶ ἡ σελήνη ὅλη ἐγένετο ὡς αἷμα,",
+      "omittedInBase": false,
+      "translation": "I saw when he opened the sixth seal, and there was a great earthquake. The sun became black as sackcloth made of hair, and the whole moon became as blood."
+    },
+    {
+      "osisId": "Rev.6.13",
+      "chapter": 6,
+      "number": 13,
+      "original": "καὶ οἱ ἀστέρες τοῦ οὐρανοῦ ἔπεσαν εἰς τὴν γῆν, ὡς συκῆ βάλλει τοὺς ὀλύνθους αὐτῆς ὑπὸ ἀνέμου μεγάλου σειομένη,",
+      "omittedInBase": false,
+      "translation": "The stars of the sky fell to the earth, like a fig tree dropping its unripe figs when it is shaken by a great wind."
+    },
+    {
+      "osisId": "Rev.6.14",
+      "chapter": 6,
+      "number": 14,
+      "original": "καὶ ὁ οὐρανὸς ἀπεχωρίσθη ὡς βιβλίον ἑλισσόμενον, καὶ πᾶν ὄρος καὶ νῆσος ἐκ τῶν τόπων αὐτῶν ἐκινήθησαν.",
+      "omittedInBase": false,
+      "translation": "The sky was removed like a scroll when it is rolled up. Every mountain and island were moved out of their places."
+    },
+    {
+      "osisId": "Rev.6.15",
+      "chapter": 6,
+      "number": 15,
+      "original": "καὶ οἱ βασιλεῖς τῆς γῆς καὶ οἱ μεγιστᾶνες καὶ οἱ χιλίαρχοι καὶ οἱ πλούσιοι καὶ οἱ ἰσχυροὶ καὶ πᾶς δοῦλος καὶ ἐλεύθερος ἔκρυψαν ἑαυτοὺς εἰς τὰ σπήλαια καὶ εἰς τὰς πέτρας τῶν ὀρέων·",
+      "omittedInBase": false,
+      "translation": "The kings of the earth, the princes, the commanding officers, the rich, the strong, and every slave and free person, hid themselves in the caves and in the rocks of the mountains."
+    },
+    {
+      "osisId": "Rev.6.16",
+      "chapter": 6,
+      "number": 16,
+      "original": "καὶ λέγουσιν τοῖς ὄρεσιν καὶ ταῖς πέτραις· Πέσετε ἐφʼ ἡμᾶς καὶ κρύψατε ἡμᾶς ἀπὸ προσώπου τοῦ καθημένου ἐπὶ τοῦ θρόνου καὶ ἀπὸ τῆς ὀργῆς τοῦ ἀρνίου,",
+      "omittedInBase": false,
+      "translation": "They told the mountains and the rocks, “Fall on us, and hide us from the face of him who sits on the throne, and from the wrath of the Lamb,"
+    },
+    {
+      "osisId": "Rev.6.17",
+      "chapter": 6,
+      "number": 17,
+      "original": "ὅτι ἦλθεν ἡ ἡμέρα ἡ μεγάλη τῆς ὀργῆς αὐτῶν, καὶ τίς δύναται σταθῆναι;",
+      "omittedInBase": false,
+      "translation": "for the great day of his wrath has come; and who is able to stand?”"
+    },
+    {
+      "osisId": "Rev.7.1",
+      "chapter": 7,
+      "number": 1,
+      "original": "Μετὰ τοῦτο εἶδον τέσσαρας ἀγγέλους ἑστῶτας ἐπὶ τὰς τέσσαρας γωνίας τῆς γῆς, κρατοῦντας τοὺς τέσσαρας ἀνέμους τῆς γῆς, ἵνα μὴ πνέῃ ἄνεμος ἐπὶ τῆς γῆς μήτε ἐπὶ τῆς θαλάσσης μήτε ἐπὶ πᾶν δένδρον.",
+      "omittedInBase": false,
+      "translation": "After this, I saw four angels standing at the four corners of the earth, holding the four winds of the earth, so that no wind would blow on the earth, or on the sea, or on any tree."
+    },
+    {
+      "osisId": "Rev.7.2",
+      "chapter": 7,
+      "number": 2,
+      "original": "καὶ εἶδον ἄλλον ἄγγελον ἀναβαίνοντα ἀπὸ ἀνατολῆς ἡλίου, ἔχοντα σφραγῖδα θεοῦ ζῶντος, καὶ ἔκραξεν φωνῇ μεγάλῃ τοῖς τέσσαρσιν ἀγγέλοις οἷς ἐδόθη αὐτοῖς ἀδικῆσαι τὴν γῆν καὶ τὴν θάλασσαν,",
+      "omittedInBase": false,
+      "translation": "I saw another angel ascend from the sunrise, having the seal of the living God. He cried with a loud voice to the four angels to whom it was given to harm the earth and the sea,"
+    },
+    {
+      "osisId": "Rev.7.3",
+      "chapter": 7,
+      "number": 3,
+      "original": "λέγων· Μὴ ἀδικήσητε τὴν γῆν μήτε τὴν θάλασσαν μήτε τὰ δένδρα, ἄχρι σφραγίσωμεν τοὺς δούλους τοῦ θεοῦ ἡμῶν ἐπὶ τῶν μετώπων αὐτῶν.",
+      "omittedInBase": false,
+      "translation": "saying, “Don’t harm the earth, neither the sea, nor the trees, until we have sealed the bondservants of our God on their foreheads!”"
+    },
+    {
+      "osisId": "Rev.7.4",
+      "chapter": 7,
+      "number": 4,
+      "original": "Καὶ ἤκουσα τὸν ἀριθμὸν τῶν ἐσφραγισμένων, ἑκατὸν τεσσεράκοντα τέσσαρες χιλιάδες, ἐσφραγισμένοι ἐκ πάσης φυλῆς υἱῶν Ἰσραήλ·",
+      "omittedInBase": false,
+      "translation": "I heard the number of those who were sealed, one hundred forty-four thousand, sealed out of every tribe of the children of Israel:"
+    },
+    {
+      "osisId": "Rev.7.5",
+      "chapter": 7,
+      "number": 5,
+      "original": "ἐκ φυλῆς Ἰούδα δώδεκα χιλιάδες ἐσφραγισμένοι, ἐκ φυλῆς Ῥουβὴν δώδεκα χιλιάδες, ἐκ φυλῆς Γὰδ δώδεκα χιλιάδες,",
+      "omittedInBase": false,
+      "translation": "of the tribe of Judah twelve thousand were sealed, of the tribe of Reuben twelve thousand, of the tribe of Gad twelve thousand,"
+    },
+    {
+      "osisId": "Rev.7.6",
+      "chapter": 7,
+      "number": 6,
+      "original": "ἐκ φυλῆς Ἀσὴρ δώδεκα χιλιάδες, ἐκ φυλῆς Νεφθαλὶμ δώδεκα χιλιάδες, ἐκ φυλῆς Μανασσῆ δώδεκα χιλιάδες,",
+      "omittedInBase": false,
+      "translation": "of the tribe of Asher twelve thousand, of the tribe of Naphtali twelve thousand, of the tribe of Manasseh twelve thousand,"
+    },
+    {
+      "osisId": "Rev.7.7",
+      "chapter": 7,
+      "number": 7,
+      "original": "ἐκ φυλῆς Συμεὼν δώδεκα χιλιάδες, ἐκ φυλῆς Λευὶ δώδεκα χιλιάδες, ἐκ φυλῆς Ἰσσαχὰρ δώδεκα χιλιάδες,",
+      "omittedInBase": false,
+      "translation": "of the tribe of Simeon twelve thousand, of the tribe of Levi twelve thousand, of the tribe of Issachar twelve thousand,"
+    },
+    {
+      "osisId": "Rev.7.8",
+      "chapter": 7,
+      "number": 8,
+      "original": "ἐκ φυλῆς Ζαβουλὼν δώδεκα χιλιάδες, ἐκ φυλῆς Ἰωσὴφ δώδεκα χιλιάδες, ἐκ φυλῆς Βενιαμὶν δώδεκα χιλιάδες ἐσφραγισμένοι.",
+      "omittedInBase": false,
+      "translation": "of the tribe of Zebulun twelve thousand, of the tribe of Joseph twelve thousand, and of the tribe of Benjamin twelve thousand were sealed."
+    },
+    {
+      "osisId": "Rev.7.9",
+      "chapter": 7,
+      "number": 9,
+      "original": "Μετὰ ταῦτα εἶδον, καὶ ἰδοὺ ὄχλος πολύς, ὃν ἀριθμῆσαι αὐτὸν οὐδεὶς ἐδύνατο, ἐκ παντὸς ἔθνους καὶ φυλῶν καὶ λαῶν καὶ γλωσσῶν, ἑστῶτες ἐνώπιον τοῦ θρόνου καὶ ἐνώπιον τοῦ ἀρνίου, περιβεβλημένους στολὰς λευκάς, καὶ φοίνικες ἐν ταῖς χερσὶν αὐτῶν·",
+      "omittedInBase": false,
+      "translation": "After these things I looked, and behold, a great multitude, which no man could count, out of every nation and of all tribes, peoples, and languages, standing before the throne and before the Lamb, dressed in white robes, with palm branches in their hands."
+    },
+    {
+      "osisId": "Rev.7.10",
+      "chapter": 7,
+      "number": 10,
+      "original": "καὶ κράζουσι φωνῇ μεγάλῃ λέγοντες· Ἡ σωτηρία τῷ θεῷ ἡμῶν τῷ καθημένῳ ἐπὶ τῷ θρόνῳ καὶ τῷ ἀρνίῳ.",
+      "omittedInBase": false,
+      "translation": "They cried with a loud voice, saying, “Salvation be to our God, who sits on the throne, and to the Lamb!”"
+    },
+    {
+      "osisId": "Rev.7.11",
+      "chapter": 7,
+      "number": 11,
+      "original": "καὶ πάντες οἱ ἄγγελοι εἱστήκεισαν κύκλῳ τοῦ θρόνου καὶ τῶν πρεσβυτέρων καὶ τῶν τεσσάρων ζῴων, καὶ ἔπεσαν ἐνώπιον τοῦ θρόνου ἐπὶ τὰ πρόσωπα αὐτῶν καὶ προσεκύνησαν τῷ θεῷ,",
+      "omittedInBase": false,
+      "translation": "All the angels were standing around the throne, the elders, and the four living creatures; and they fell on their faces before his throne, and worshiped God,"
+    },
+    {
+      "osisId": "Rev.7.12",
+      "chapter": 7,
+      "number": 12,
+      "original": "λέγοντες· Ἀμήν· ἡ εὐλογία καὶ ἡ δόξα καὶ ἡ σοφία καὶ ἡ εὐχαριστία καὶ ἡ τιμὴ καὶ ἡ δύναμις καὶ ἡ ἰσχὺς τῷ θεῷ ἡμῶν εἰς τοὺς αἰῶνας τῶν αἰώνων· ἀμήν.",
+      "omittedInBase": false,
+      "translation": "saying, “Amen! Blessing, glory, wisdom, thanksgiving, honor, power, and might, be to our God forever and ever! Amen.”"
+    },
+    {
+      "osisId": "Rev.7.13",
+      "chapter": 7,
+      "number": 13,
+      "original": "Καὶ ἀπεκρίθη εἷς ἐκ τῶν πρεσβυτέρων λέγων μοι· Οὗτοι οἱ περιβεβλημένοι τὰς στολὰς τὰς λευκὰς τίνες εἰσὶν καὶ πόθεν ἦλθον;",
+      "omittedInBase": false,
+      "translation": "One of the elders answered, saying to me, “These who are arrayed in the white robes, who are they, and where did they come from?”"
+    },
+    {
+      "osisId": "Rev.7.14",
+      "chapter": 7,
+      "number": 14,
+      "original": "καὶ εἴρηκα αὐτῷ· Κύριέ μου, σὺ οἶδας. καὶ εἶπέν μοι· Οὗτοί εἰσιν οἱ ἐρχόμενοι ἐκ τῆς θλίψεως τῆς μεγάλης, καὶ ἔπλυναν τὰς στολὰς αὐτῶν καὶ ἐλεύκαναν αὐτὰς ἐν τῷ αἵματι τοῦ ἀρνίου.",
+      "omittedInBase": false,
+      "translation": "I told him, “My lord, you know.” He said to me, “These are those who came out of the great suffering.They washed their robes, and made them white in the Lamb’s blood."
+    },
+    {
+      "osisId": "Rev.7.15",
+      "chapter": 7,
+      "number": 15,
+      "original": "διὰ τοῦτό εἰσιν ἐνώπιον τοῦ θρόνου τοῦ θεοῦ, καὶ λατρεύουσιν αὐτῷ ἡμέρας καὶ νυκτὸς ἐν τῷ ναῷ αὐτοῦ, καὶ ὁ καθήμενος ἐπὶ τοῦ θρόνου σκηνώσει ἐπʼ αὐτούς.",
+      "omittedInBase": false,
+      "translation": "Therefore they are before the throne of God, they serve him day and night in his temple. He who sits on the throne will spread his tabernacle over them."
+    },
+    {
+      "osisId": "Rev.7.16",
+      "chapter": 7,
+      "number": 16,
+      "original": "οὐ πεινάσουσιν ἔτι οὐδὲ διψήσουσιν ἔτι, οὐδὲ μὴ πέσῃ ἐπʼ αὐτοὺς ὁ ἥλιος οὐδὲ πᾶν καῦμα,",
+      "omittedInBase": false,
+      "translation": "They will never be hungry or thirsty any more. The sun won’t beat on them, nor any heat;"
+    },
+    {
+      "osisId": "Rev.7.17",
+      "chapter": 7,
+      "number": 17,
+      "original": "ὅτι τὸ ἀρνίον τὸ ἀνὰ μέσον τοῦ θρόνου ποιμανεῖ αὐτούς, καὶ ὁδηγήσει αὐτοὺς ἐπὶ ζωῆς πηγὰς ὑδάτων· καὶ ἐξαλείψει ὁ θεὸς πᾶν δάκρυον ἐκ τῶν ὀφθαλμῶν αὐτῶν.",
+      "omittedInBase": false,
+      "translation": "for the Lamb who is in the middle of the throne shepherds them and leads them to springs of life-giving waters. And God will wipe away every tear from their eyes.”"
+    },
+    {
+      "osisId": "Rev.8.1",
+      "chapter": 8,
+      "number": 1,
+      "original": "Καὶ ὅταν ἤνοιξεν τὴν σφραγῖδα τὴν ἑβδόμην, ἐγένετο σιγὴ ἐν τῷ οὐρανῷ ὡς ἡμιώριον.",
+      "omittedInBase": false,
+      "translation": "When he opened the seventh seal, there was silence in heaven for about half an hour."
+    },
+    {
+      "osisId": "Rev.8.2",
+      "chapter": 8,
+      "number": 2,
+      "original": "καὶ εἶδον τοὺς ἑπτὰ ἀγγέλους οἳ ἐνώπιον τοῦ θεοῦ ἑστήκασιν, καὶ ἐδόθησαν αὐτοῖς ἑπτὰ σάλπιγγες.",
+      "omittedInBase": false,
+      "translation": "I saw the seven angels who stand before God, and seven trumpets were given to them."
+    },
+    {
+      "osisId": "Rev.8.3",
+      "chapter": 8,
+      "number": 3,
+      "original": "Καὶ ἄλλος ἄγγελος ἦλθεν καὶ ἐστάθη ἐπὶ τοῦ θυσιαστηρίου ἔχων λιβανωτὸν χρυσοῦν, καὶ ἐδόθη αὐτῷ θυμιάματα πολλὰ ἵνα δώσει ταῖς προσευχαῖς τῶν ἁγίων πάντων ἐπὶ τὸ θυσιαστήριον τὸ χρυσοῦν τὸ ἐνώπιον τοῦ θρόνου.",
+      "omittedInBase": false,
+      "translation": "Another angel came and stood over the altar, having a golden censer. Much incense was given to him, that he should add it to the prayers of all the saints on the golden altar which was before the throne."
+    },
+    {
+      "osisId": "Rev.8.4",
+      "chapter": 8,
+      "number": 4,
+      "original": "καὶ ἀνέβη ὁ καπνὸς τῶν θυμιαμάτων ταῖς προσευχαῖς τῶν ἁγίων ἐκ χειρὸς τοῦ ἀγγέλου ἐνώπιον τοῦ θεοῦ.",
+      "omittedInBase": false,
+      "translation": "The smoke of the incense, with the prayers of the saints, went up before God out of the angel’s hand."
+    },
+    {
+      "osisId": "Rev.8.5",
+      "chapter": 8,
+      "number": 5,
+      "original": "καὶ εἴληφεν ὁ ἄγγελος τὸν λιβανωτόν, καὶ ἐγέμισεν αὐτὸν ἐκ τοῦ πυρὸς τοῦ θυσιαστηρίου, καὶ ἔβαλεν εἰς τὴν γῆν· καὶ ἐγένοντο βρονταὶ καὶ φωναὶ καὶ ἀστραπαὶ καὶ σεισμός.",
+      "omittedInBase": false,
+      "translation": "The angel took the censer, and he filled it with the fire of the altar, then threw it on the earth. Thunders, sounds, lightnings, and an earthquake followed."
+    },
+    {
+      "osisId": "Rev.8.6",
+      "chapter": 8,
+      "number": 6,
+      "original": "Καὶ οἱ ἑπτὰ ἄγγελοι οἱ ἔχοντες τὰς ἑπτὰ σάλπιγγας ἡτοίμασαν αὑτοὺς ἵνα σαλπίσωσιν.",
+      "omittedInBase": false,
+      "translation": "The seven angels who had the seven trumpets prepared themselves to sound."
+    },
+    {
+      "osisId": "Rev.8.7",
+      "chapter": 8,
+      "number": 7,
+      "original": "Καὶ ὁ πρῶτος ἐσάλπισεν· καὶ ἐγένετο χάλαζα καὶ πῦρ μεμιγμένα ἐν αἵματι, καὶ ἐβλήθη εἰς τὴν γῆν· καὶ τὸ τρίτον τῆς γῆς κατεκάη, καὶ τὸ τρίτον τῶν δένδρων κατεκάη, καὶ πᾶς χόρτος χλωρὸς κατεκάη.",
+      "omittedInBase": false,
+      "translation": "The first sounded, and there followed hail and fire, mixed with blood, and they were thrown to the earth. One third of the earth was burned up, and one third of the trees were burned up, and all green grass was burned up."
+    },
+    {
+      "osisId": "Rev.8.8",
+      "chapter": 8,
+      "number": 8,
+      "original": "Καὶ ὁ δεύτερος ἄγγελος ἐσάλπισεν· καὶ ὡς ὄρος μέγα πυρὶ καιόμενον ἐβλήθη εἰς τὴν θάλασσαν· καὶ ἐγένετο τὸ τρίτον τῆς θαλάσσης αἷμα,",
+      "omittedInBase": false,
+      "translation": "The second angel sounded, and something like a great burning mountain was thrown into the sea. One third of the sea became blood,"
+    },
+    {
+      "osisId": "Rev.8.9",
+      "chapter": 8,
+      "number": 9,
+      "original": "καὶ ἀπέθανε τὸ τρίτον τῶν κτισμάτων τῶν ἐν τῇ θαλάσσῃ, τὰ ἔχοντα ψυχάς, καὶ τὸ τρίτον τῶν πλοίων διεφθάρησαν.",
+      "omittedInBase": false,
+      "translation": "and one third of the living creatures which were in the sea died. One third of the ships were destroyed."
+    },
+    {
+      "osisId": "Rev.8.10",
+      "chapter": 8,
+      "number": 10,
+      "original": "Καὶ ὁ τρίτος ἄγγελος ἐσάλπισεν· καὶ ἔπεσεν ἐκ τοῦ οὐρανοῦ ἀστὴρ μέγας καιόμενος ὡς λαμπάς, καὶ ἔπεσεν ἐπὶ τὸ τρίτον τῶν ποταμῶν καὶ ἐπὶ τὰς πηγὰς τῶν ὑδάτων.",
+      "omittedInBase": false,
+      "translation": "The third angel sounded, and a great star fell from the sky, burning like a torch, and it fell on one third of the rivers, and on the springs of the waters."
+    },
+    {
+      "osisId": "Rev.8.11",
+      "chapter": 8,
+      "number": 11,
+      "original": "καὶ τὸ ὄνομα τοῦ ἀστέρος λέγεται· ὁ Ἄψινθος. καὶ ἐγένετο τὸ τρίτον τῶν ὑδάτων εἰς ἄψινθον, καὶ πολλοὶ τῶν ἀνθρώπων ἀπέθανον ἐκ τῶν ὑδάτων, ὅτι ἐπικράνθησαν.",
+      "omittedInBase": false,
+      "translation": "The name of the star is called “Wormwood.” One third of the waters became wormwood. Many people died from the waters, because they were made bitter."
+    },
+    {
+      "osisId": "Rev.8.12",
+      "chapter": 8,
+      "number": 12,
+      "original": "Καὶ ὁ τέταρτος ἄγγελος ἐσάλπισεν· καὶ ἐπλήγη τὸ τρίτον τοῦ ἡλίου καὶ τὸ τρίτον τῆς σελήνης καὶ τὸ τρίτον τῶν ἀστέρων, ἵνα σκοτισθῇ τὸ τρίτον αὐτῶν καὶ ἡ ἡμέρα μὴ φάνῃ τὸ τρίτον αὐτῆς, καὶ ἡ νὺξ ὁμοίως.",
+      "omittedInBase": false,
+      "translation": "The fourth angel sounded, and one third of the sun was struck, and one third of the moon, and one third of the stars; so that one third of them would be darkened, and the day wouldn’t shine for one third of it, and the night in the same way."
+    },
+    {
+      "osisId": "Rev.8.13",
+      "chapter": 8,
+      "number": 13,
+      "original": "Καὶ εἶδον, καὶ ἤκουσα ἑνὸς ἀετοῦ πετομένου ἐν μεσουρανήματι λέγοντος φωνῇ μεγάλῃ· Οὐαὶ οὐαὶ οὐαὶ τοὺς κατοικοῦντας ἐπὶ τῆς γῆς ἐκ τῶν λοιπῶν φωνῶν τῆς σάλπιγγος τῶν τριῶν ἀγγέλων τῶν μελλόντων σαλπίζειν.",
+      "omittedInBase": false,
+      "translation": "I saw, and I heard an eagle, flying in mid heaven, saying with a loud voice, “Woe! Woe! Woe for those who dwell on the earth, because of the other voices of the trumpets of the three angels, who are yet to sound!”"
+    },
+    {
+      "osisId": "Rev.9.1",
+      "chapter": 9,
+      "number": 1,
+      "original": "Καὶ ὁ πέμπτος ἄγγελος ἐσάλπισεν· καὶ εἶδον ἀστέρα ἐκ τοῦ οὐρανοῦ πεπτωκότα εἰς τὴν γῆν, καὶ ἐδόθη αὐτῷ ἡ κλεὶς τοῦ φρέατος τῆς ἀβύσσου·",
+      "omittedInBase": false,
+      "translation": "The fifth angel sounded, and I saw a star from the sky which had fallen to the earth. The key to the pit of the abyss was given to him."
+    },
+    {
+      "osisId": "Rev.9.2",
+      "chapter": 9,
+      "number": 2,
+      "original": "καὶ ἤνοιξεν τὸ φρέαρ τῆς ἀβύσσου, καὶ ἀνέβη καπνὸς ἐκ τοῦ φρέατος ὡς καπνὸς καμίνου μεγάλης, καὶ ἐσκοτώθη ὁ ἥλιος καὶ ὁ ἀὴρ ἐκ τοῦ καπνοῦ τοῦ φρέατος.",
+      "omittedInBase": false,
+      "translation": "He opened the pit of the abyss, and smoke went up out of the pit, like the smoke from a burning furnace. The sun and the air were darkened because of the smoke from the pit."
+    },
+    {
+      "osisId": "Rev.9.3",
+      "chapter": 9,
+      "number": 3,
+      "original": "καὶ ἐκ τοῦ καπνοῦ ἐξῆλθον ἀκρίδες εἰς τὴν γῆν, καὶ ἐδόθη αὐταῖς ἐξουσία ὡς ἔχουσιν ἐξουσίαν οἱ σκορπίοι τῆς γῆς.",
+      "omittedInBase": false,
+      "translation": "Then out of the smoke came locusts on the earth, and power was given to them, as the scorpions of the earth have power."
+    },
+    {
+      "osisId": "Rev.9.4",
+      "chapter": 9,
+      "number": 4,
+      "original": "καὶ ἐρρέθη αὐταῖς ἵνα μὴ ἀδικήσουσιν τὸν χόρτον τῆς γῆς οὐδὲ πᾶν χλωρὸν οὐδὲ πᾶν δένδρον, εἰ μὴ τοὺς ἀνθρώπους οἵτινες οὐκ ἔχουσι τὴν σφραγῖδα τοῦ θεοῦ ἐπὶ τῶν μετώπων.",
+      "omittedInBase": false,
+      "translation": "They were told that they should not hurt the grass of the earth, neither any green thing, neither any tree, but only those people who don’t have God’s seal on their foreheads."
+    },
+    {
+      "osisId": "Rev.9.5",
+      "chapter": 9,
+      "number": 5,
+      "original": "καὶ ἐδόθη αὐτοῖς ἵνα μὴ ἀποκτείνωσιν αὐτούς, ἀλλʼ ἵνα βασανισθήσονται μῆνας πέντε· καὶ ὁ βασανισμὸς αὐτῶν ὡς βασανισμὸς σκορπίου, ὅταν παίσῃ ἄνθρωπον.",
+      "omittedInBase": false,
+      "translation": "They were given power, not to kill them, but to torment them for five months. Their torment was like the torment of a scorpion when it strikes a person."
+    },
+    {
+      "osisId": "Rev.9.6",
+      "chapter": 9,
+      "number": 6,
+      "original": "καὶ ἐν ταῖς ἡμέραις ἐκείναις ζητήσουσιν οἱ ἄνθρωποι τὸν θάνατον καὶ οὐ μὴ εὑρήσουσιν αὐτόν, καὶ ἐπιθυμήσουσιν ἀποθανεῖν καὶ φεύγει ὁ θάνατος ἀπʼ αὐτῶν.",
+      "omittedInBase": false,
+      "translation": "In those days people will seek death, and will in no way find it. They will desire to die, and death will flee from them."
+    },
+    {
+      "osisId": "Rev.9.7",
+      "chapter": 9,
+      "number": 7,
+      "original": "Καὶ τὰ ὁμοιώματα τῶν ἀκρίδων ὅμοια ἵπποις ἡτοιμασμένοις εἰς πόλεμον, καὶ ἐπὶ τὰς κεφαλὰς αὐτῶν ὡς στέφανοι ὅμοιοι χρυσῷ, καὶ τὰ πρόσωπα αὐτῶν ὡς πρόσωπα ἀνθρώπων,",
+      "omittedInBase": false,
+      "translation": "The shapes of the locusts were like horses prepared for war. On their heads were something like golden crowns, and their faces were like people’s faces."
+    },
+    {
+      "osisId": "Rev.9.8",
+      "chapter": 9,
+      "number": 8,
+      "original": "καὶ εἶχον τρίχας ὡς τρίχας γυναικῶν, καὶ οἱ ὀδόντες αὐτῶν ὡς λεόντων ἦσαν,",
+      "omittedInBase": false,
+      "translation": "They had hair like women’s hair, and their teeth were like those of lions."
+    },
+    {
+      "osisId": "Rev.9.9",
+      "chapter": 9,
+      "number": 9,
+      "original": "καὶ εἶχον θώρακας ὡς θώρακας σιδηροῦς, καὶ ἡ φωνὴ τῶν πτερύγων αὐτῶν ὡς φωνὴ ἁρμάτων ἵππων πολλῶν τρεχόντων εἰς πόλεμον·",
+      "omittedInBase": false,
+      "translation": "They had breastplates, like breastplates of iron. The sound of their wings was like the sound of chariots, or of many horses rushing to war."
+    },
+    {
+      "osisId": "Rev.9.10",
+      "chapter": 9,
+      "number": 10,
+      "original": "καὶ ἔχουσιν οὐρὰς ὁμοίας σκορπίοις καὶ κέντρα, καὶ ἐν ταῖς οὐραῖς αὐτῶν ἡ ἐξουσία αὐτῶν ἀδικῆσαι τοὺς ἀνθρώπους μῆνας πέντε.",
+      "omittedInBase": false,
+      "translation": "They have tails like those of scorpions, and stings. In their tails they have power to harm men for five months."
+    },
+    {
+      "osisId": "Rev.9.11",
+      "chapter": 9,
+      "number": 11,
+      "original": "ἔχουσιν ἐπʼ αὐτῶν βασιλέα τὸν ἄγγελον τῆς ἀβύσσου· ὄνομα αὐτῷ Ἑβραϊστὶ Ἀβαδδών, καὶ ἐν τῇ Ἑλληνικῇ ὄνομα ἔχει Ἀπολλύων.",
+      "omittedInBase": false,
+      "translation": "They have over them as king the angel of the abyss. His name in Hebrew is “Abaddon”, but in Greek, he has the name “Apollyon”."
+    },
+    {
+      "osisId": "Rev.9.12",
+      "chapter": 9,
+      "number": 12,
+      "original": "Ἡ οὐαὶ ἡ μία ἀπῆλθεν· ἰδοὺ ἔρχεται ἔτι δύο οὐαὶ μετὰ ταῦτα.",
+      "omittedInBase": false,
+      "translation": "The first woe is past. Behold, there are still two woes coming after this."
+    },
+    {
+      "osisId": "Rev.9.13",
+      "chapter": 9,
+      "number": 13,
+      "original": "Καὶ ὁ ἕκτος ἄγγελος ἐσάλπισεν· καὶ ἤκουσα φωνὴν μίαν ἐκ τῶν κεράτων τοῦ θυσιαστηρίου τοῦ χρυσοῦ τοῦ ἐνώπιον τοῦ θεοῦ,",
+      "omittedInBase": false,
+      "translation": "The sixth angel sounded. I heard a voice from the horns of the golden altar which is before God,"
+    },
+    {
+      "osisId": "Rev.9.14",
+      "chapter": 9,
+      "number": 14,
+      "original": "λέγοντα τῷ ἕκτῳ ἀγγέλῳ, ὁ ἔχων τὴν σάλπιγγα· Λῦσον τοὺς τέσσαρας ἀγγέλους τοὺς δεδεμένους ἐπὶ τῷ ποταμῷ τῷ μεγάλῳ Εὐφράτῃ.",
+      "omittedInBase": false,
+      "translation": "saying to the sixth angel who had the trumpet, “Free the four angels who are bound at the great river Euphrates!”"
+    },
+    {
+      "osisId": "Rev.9.15",
+      "chapter": 9,
+      "number": 15,
+      "original": "καὶ ἐλύθησαν οἱ τέσσαρες ἄγγελοι οἱ ἡτοιμασμένοι εἰς τὴν ὥραν καὶ ἡμέραν καὶ μῆνα καὶ ἐνιαυτόν, ἵνα ἀποκτείνωσιν τὸ τρίτον τῶν ἀνθρώπων.",
+      "omittedInBase": false,
+      "translation": "The four angels were freed who had been prepared for that hour and day and month and year, so that they might kill one third of mankind."
+    },
+    {
+      "osisId": "Rev.9.16",
+      "chapter": 9,
+      "number": 16,
+      "original": "καὶ ὁ ἀριθμὸς τῶν στρατευμάτων τοῦ ἱππικοῦ δισμυριάδες μυριάδων· ἤκουσα τὸν ἀριθμὸν αὐτῶν.",
+      "omittedInBase": false,
+      "translation": "The number of the armies of the horsemen was two hundred million. I heard the number of them."
+    },
+    {
+      "osisId": "Rev.9.17",
+      "chapter": 9,
+      "number": 17,
+      "original": "καὶ οὕτως εἶδον τοὺς ἵππους ἐν τῇ ὁράσει καὶ τοὺς καθημένους ἐπʼ αὐτῶν, ἔχοντας θώρακας πυρίνους καὶ ὑακινθίνους καὶ θειώδεις· καὶ αἱ κεφαλαὶ τῶν ἵππων ὡς κεφαλαὶ λεόντων, καὶ ἐκ τῶν στομάτων αὐτῶν ἐκπορεύεται πῦρ καὶ καπνὸς καὶ θεῖον.",
+      "omittedInBase": false,
+      "translation": "Thus I saw the horses in the vision, and those who sat on them, having breastplates of fiery red, hyacinth blue, and sulfur yellow; and the horses’ heads resembled lions’ heads. Out of their mouths proceed fire, smoke, and sulfur."
+    },
+    {
+      "osisId": "Rev.9.18",
+      "chapter": 9,
+      "number": 18,
+      "original": "ἀπὸ τῶν τριῶν πληγῶν τούτων ἀπεκτάνθησαν τὸ τρίτον τῶν ἀνθρώπων, ἐκ τοῦ πυρὸς καὶ τοῦ καπνοῦ καὶ τοῦ θείου τοῦ ἐκπορευομένου ἐκ τῶν στομάτων αὐτῶν.",
+      "omittedInBase": false,
+      "translation": "By these three plagues were one third of mankind killed: by the fire, the smoke, and the sulfur, which proceeded out of their mouths."
+    },
+    {
+      "osisId": "Rev.9.19",
+      "chapter": 9,
+      "number": 19,
+      "original": "ἡ γὰρ ἐξουσία τῶν ἵππων ἐν τῷ στόματι αὐτῶν ἐστιν καὶ ἐν ταῖς οὐραῖς αὐτῶν· αἱ γὰρ οὐραὶ αὐτῶν ὅμοιαι ὄφεσιν, ἔχουσαι κεφαλάς, καὶ ἐν αὐταῖς ἀδικοῦσιν.",
+      "omittedInBase": false,
+      "translation": "For the power of the horses is in their mouths and in their tails. For their tails are like serpents, and have heads, and with them they harm."
+    },
+    {
+      "osisId": "Rev.9.20",
+      "chapter": 9,
+      "number": 20,
+      "original": "Καὶ οἱ λοιποὶ τῶν ἀνθρώπων, οἳ οὐκ ἀπεκτάνθησαν ἐν ταῖς πληγαῖς ταύταις, οὐδὲ μετενόησαν ἐκ τῶν ἔργων τῶν χειρῶν αὐτῶν, ἵνα μὴ προσκυνήσουσιν τὰ δαιμόνια καὶ τὰ εἴδωλα τὰ χρυσᾶ καὶ τὰ ἀργυρᾶ καὶ τὰ χαλκᾶ καὶ τὰ λίθινα καὶ τὰ ξύλινα, ἃ οὔτε βλέπειν δύνανται οὔτε ἀκούειν οὔτε περιπατεῖν,",
+      "omittedInBase": false,
+      "translation": "The rest of mankind, who were not killed with these plagues, didn’t repent of the works of their hands, that they wouldn’t worship demons, and the idols of gold, and of silver, and of brass, and of stone, and of wood; which can’t see, hear, or walk."
+    },
+    {
+      "osisId": "Rev.9.21",
+      "chapter": 9,
+      "number": 21,
+      "original": "καὶ οὐ μετενόησαν ἐκ τῶν φόνων αὐτῶν οὔτε ἐκ τῶν φαρμάκων αὐτῶν οὔτε ἐκ τῆς πορνείας αὐτῶν οὔτε ἐκ τῶν κλεμμάτων αὐτῶν.",
+      "omittedInBase": false,
+      "translation": "They didn’t repent of their murders, their sorceries, their sexual immorality, or their thefts."
+    },
+    {
+      "osisId": "Rev.10.1",
+      "chapter": 10,
+      "number": 1,
+      "original": "Καὶ εἶδον ἄλλον ἄγγελον ἰσχυρὸν καταβαίνοντα ἐκ τοῦ οὐρανοῦ, περιβεβλημένον νεφέλην, καὶ ἡ ἶρις ἐπὶ τὴν κεφαλὴν αὐτοῦ, καὶ τὸ πρόσωπον αὐτοῦ ὡς ὁ ἥλιος, καὶ οἱ πόδες αὐτοῦ ὡς στῦλοι πυρός,",
+      "omittedInBase": false,
+      "translation": "I saw a mighty angel coming down out of the sky, clothed with a cloud. A rainbow was on his head. His face was like the sun, and his feet like pillars of fire."
+    },
+    {
+      "osisId": "Rev.10.2",
+      "chapter": 10,
+      "number": 2,
+      "original": "καὶ ἔχων ἐν τῇ χειρὶ αὐτοῦ βιβλαρίδιον ἠνεῳγμένον. καὶ ἔθηκεν τὸν πόδα αὐτοῦ τὸν δεξιὸν ἐπὶ τῆς θαλάσσης, τὸν δὲ εὐώνυμον ἐπὶ τῆς γῆς,",
+      "omittedInBase": false,
+      "translation": "He had in his hand a little open book. He set his right foot on the sea, and his left on the land."
+    },
+    {
+      "osisId": "Rev.10.3",
+      "chapter": 10,
+      "number": 3,
+      "original": "καὶ ἔκραξεν φωνῇ μεγάλῃ ὥσπερ λέων μυκᾶται. καὶ ὅτε ἔκραξεν, ἐλάλησαν αἱ ἑπτὰ βρονταὶ τὰς ἑαυτῶν φωνάς.",
+      "omittedInBase": false,
+      "translation": "He cried with a loud voice, as a lion roars. When he cried, the seven thunders uttered their voices."
+    },
+    {
+      "osisId": "Rev.10.4",
+      "chapter": 10,
+      "number": 4,
+      "original": "καὶ ὅτε ἐλάλησαν αἱ ἑπτὰ βρονταί, ἤμελλον γράφειν· καὶ ἤκουσα φωνὴν ἐκ τοῦ οὐρανοῦ λέγουσαν· Σφράγισον ἃ ἐλάλησαν αἱ ἑπτὰ βρονταί, καὶ μὴ αὐτὰ γράψῃς.",
+      "omittedInBase": false,
+      "translation": "When the seven thunders sounded, I was about to write; but I heard a voice from the sky saying, “Seal up the things which the seven thunders said, and don’t write them.”"
+    },
+    {
+      "osisId": "Rev.10.5",
+      "chapter": 10,
+      "number": 5,
+      "original": "καὶ ὁ ἄγγελος, ὃν εἶδον ἑστῶτα ἐπὶ τῆς θαλάσσης καὶ ἐπὶ τῆς γῆς, ἦρεν τὴν χεῖρα αὐτοῦ τὴν δεξιὰν εἰς τὸν οὐρανόν,",
+      "omittedInBase": false,
+      "translation": "The angel whom I saw standing on the sea and on the land lifted up his right hand to the sky,"
+    },
+    {
+      "osisId": "Rev.10.6",
+      "chapter": 10,
+      "number": 6,
+      "original": "καὶ ὤμοσεν τῷ ζῶντι εἰς τοὺς αἰῶνας τῶν αἰώνων, ὃς ἔκτισεν τὸν οὐρανὸν καὶ τὰ ἐν αὐτῷ καὶ τὴν γῆν καὶ τὰ ἐν αὐτῇ καὶ τὴν θάλασσαν καὶ τὰ ἐν αὐτῇ, ὅτι χρόνος οὐκέτι ἔσται·",
+      "omittedInBase": false,
+      "translation": "and swore by him who lives forever and ever, who created heaven and the things that are in it, the earth and the things that are in it, and the sea and the things that are in it, that there will no longer be delay,"
+    },
+    {
+      "osisId": "Rev.10.7",
+      "chapter": 10,
+      "number": 7,
+      "original": "ἀλλʼ ἐν ταῖς ἡμέραις τῆς φωνῆς τοῦ ἑβδόμου ἀγγέλου, ὅταν μέλλῃ σαλπίζειν, καὶ ἐτελέσθη τὸ μυστήριον τοῦ θεοῦ, ὡς εὐηγγέλισεν τοὺς ἑαυτοῦ δούλους τοὺς προφήτας.",
+      "omittedInBase": false,
+      "translation": "but in the days of the voice of the seventh angel, when he is about to sound, then the mystery of God is finished, as he declared to his servants, the prophets."
+    },
+    {
+      "osisId": "Rev.10.8",
+      "chapter": 10,
+      "number": 8,
+      "original": "Καὶ ἡ φωνὴ ἣν ἤκουσα ἐκ τοῦ οὐρανοῦ, πάλιν λαλοῦσαν μετʼ ἐμοῦ καὶ λέγουσαν· Ὕπαγε λάβε τὸ βιβλίον τὸ ἠνεῳγμένον ἐν τῇ χειρὶ τοῦ ἀγγέλου τοῦ ἑστῶτος ἐπὶ τῆς θαλάσσης καὶ ἐπὶ τῆς γῆς.",
+      "omittedInBase": false,
+      "translation": "The voice which I heard from heaven, again speaking with me, said, “Go, take the book which is open in the hand of the angel who stands on the sea and on the land.”"
+    },
+    {
+      "osisId": "Rev.10.9",
+      "chapter": 10,
+      "number": 9,
+      "original": "καὶ ἀπῆλθα πρὸς τὸν ἄγγελον λέγων αὐτῷ δοῦναί μοι τὸ βιβλαρίδιον. καὶ λέγει μοι· Λάβε καὶ κατάφαγε αὐτό, καὶ πικρανεῖ σου τὴν κοιλίαν, ἀλλʼ ἐν τῷ στόματί σου ἔσται γλυκὺ ὡς μέλι.",
+      "omittedInBase": false,
+      "translation": "I went to the angel, telling him to give me the little book. He said to me, “Take it, and eat it. It will make your stomach bitter, but in your mouth it will be as sweet as honey.”"
+    },
+    {
+      "osisId": "Rev.10.10",
+      "chapter": 10,
+      "number": 10,
+      "original": "καὶ ἔλαβον τὸ βιβλαρίδιον ἐκ τῆς χειρὸς τοῦ ἀγγέλου καὶ κατέφαγον αὐτό, καὶ ἦν ἐν τῷ στόματί μου ὡς μέλι γλυκύ· καὶ ὅτε ἔφαγον αὐτό, ἐπικράνθη ἡ κοιλία μου.",
+      "omittedInBase": false,
+      "translation": "I took the little book out of the angel’s hand, and ate it. It was as sweet as honey in my mouth. When I had eaten it, my stomach was made bitter."
+    },
+    {
+      "osisId": "Rev.10.11",
+      "chapter": 10,
+      "number": 11,
+      "original": "Καὶ λέγουσίν μοι· Δεῖ σε πάλιν προφητεῦσαι ἐπὶ λαοῖς καὶ ἔθνεσιν καὶ γλώσσαις καὶ βασιλεῦσιν πολλοῖς.",
+      "omittedInBase": false,
+      "translation": "They told me, “You must prophesy again over many peoples, nations, languages, and kings.”"
+    },
+    {
+      "osisId": "Rev.11.1",
+      "chapter": 11,
+      "number": 1,
+      "original": "Καὶ ἐδόθη μοι κάλαμος ὅμοιος ῥάβδῳ, λέγων· Ἔγειρε καὶ μέτρησον τὸν ναὸν τοῦ θεοῦ καὶ τὸ θυσιαστήριον καὶ τοὺς προσκυνοῦντας ἐν αὐτῷ.",
+      "omittedInBase": false,
+      "translation": "A reed like a rod was given to me. Someone said, “Rise, and measure God’s temple, and the altar, and those who worship in it."
+    },
+    {
+      "osisId": "Rev.11.2",
+      "chapter": 11,
+      "number": 2,
+      "original": "καὶ τὴν αὐλὴν τὴν ἔξωθεν τοῦ ναοῦ ἔκβαλε ἔξωθεν, καὶ μὴ αὐτὴν μετρήσῃς, ὅτι ἐδόθη τοῖς ἔθνεσιν, καὶ τὴν πόλιν τὴν ἁγίαν πατήσουσιν μῆνας τεσσεράκοντα δύο.",
+      "omittedInBase": false,
+      "translation": "Leave out the court which is outside of the temple, and don’t measure it, for it has been given to the nations. They will tread the holy city under foot for forty-two months."
+    },
+    {
+      "osisId": "Rev.11.3",
+      "chapter": 11,
+      "number": 3,
+      "original": "καὶ δώσω τοῖς δυσὶν μάρτυσίν μου, καὶ προφητεύσουσιν ἡμέρας χιλίας διακοσίας ἑξήκοντα, περιβεβλημένοι σάκκους.",
+      "omittedInBase": false,
+      "translation": "I will give power to my two witnesses, and they will prophesy one thousand two hundred sixty days, clothed in sackcloth.”"
+    },
+    {
+      "osisId": "Rev.11.4",
+      "chapter": 11,
+      "number": 4,
+      "original": "Οὗτοί εἰσιν αἱ δύο ἐλαῖαι καὶ αἱ δύο λυχνίαι αἱ ἐνώπιον τοῦ κυρίου τῆς γῆς ἑστῶτες.",
+      "omittedInBase": false,
+      "translation": "These are the two olive trees and the two lamp stands, standing before the Lord of the earth."
+    },
+    {
+      "osisId": "Rev.11.5",
+      "chapter": 11,
+      "number": 5,
+      "original": "καὶ εἴ τις αὐτοὺς θέλει ἀδικῆσαι, πῦρ ἐκπορεύεται ἐκ τοῦ στόματος αὐτῶν καὶ κατεσθίει τοὺς ἐχθροὺς αὐτῶν· καὶ εἴ τις θελήσῃ αὐτοὺς ἀδικῆσαι, οὕτως δεῖ αὐτὸν ἀποκτανθῆναι.",
+      "omittedInBase": false,
+      "translation": "If anyone desires to harm them, fire proceeds out of their mouth and devours their enemies. If anyone desires to harm them, he must be killed in this way."
+    },
+    {
+      "osisId": "Rev.11.6",
+      "chapter": 11,
+      "number": 6,
+      "original": "οὗτοι ἔχουσιν τὴν ἐξουσίαν κλεῖσαι τὸν οὐρανόν, ἵνα μὴ ὑετὸς βρέχῃ τὰς ἡμέρας τῆς προφητείας αὐτῶν, καὶ ἐξουσίαν ἔχουσιν ἐπὶ τῶν ὑδάτων στρέφειν αὐτὰ εἰς αἷμα καὶ πατάξαι τὴν γῆν ἐν πάσῃ πληγῇ ὁσάκις ἐὰν θελήσωσιν.",
+      "omittedInBase": false,
+      "translation": "These have the power to shut up the sky, that it may not rain during the days of their prophecy. They have power over the waters, to turn them into blood, and to strike the earth with every plague, as often as they desire."
+    },
+    {
+      "osisId": "Rev.11.7",
+      "chapter": 11,
+      "number": 7,
+      "original": "Καὶ ὅταν τελέσωσιν τὴν μαρτυρίαν αὐτῶν, τὸ θηρίον τὸ ἀναβαῖνον ἐκ τῆς ἀβύσσου ποιήσει μετʼ αὐτῶν πόλεμον καὶ νικήσει αὐτοὺς καὶ ἀποκτενεῖ αὐτούς.",
+      "omittedInBase": false,
+      "translation": "When they have finished their testimony, the beast that comes up out of the abyss will make war with them, and overcome them, and kill them."
+    },
+    {
+      "osisId": "Rev.11.8",
+      "chapter": 11,
+      "number": 8,
+      "original": "καὶ τὸ πτῶμα αὐτῶν ἐπὶ τῆς πλατείας τῆς πόλεως τῆς μεγάλης, ἥτις καλεῖται πνευματικῶς Σόδομα καὶ Αἴγυπτος, ὅπου καὶ ὁ κύριος αὐτῶν ἐσταυρώθη.",
+      "omittedInBase": false,
+      "translation": "Their dead bodies will be in the street of the great city, which spiritually is called Sodom and Egypt, where also their Lord was crucified."
+    },
+    {
+      "osisId": "Rev.11.9",
+      "chapter": 11,
+      "number": 9,
+      "original": "καὶ βλέπουσιν ἐκ τῶν λαῶν καὶ φυλῶν καὶ γλωσσῶν καὶ ἐθνῶν τὸ πτῶμα αὐτῶν ἡμέρας τρεῖς καὶ ἥμισυ, καὶ τὰ πτώματα αὐτῶν οὐκ ἀφίουσιν τεθῆναι εἰς μνῆμα.",
+      "omittedInBase": false,
+      "translation": "From among the peoples, tribes, languages, and nations, people will look at their dead bodies for three and a half days, and will not allow their dead bodies to be laid in a tomb."
+    },
+    {
+      "osisId": "Rev.11.10",
+      "chapter": 11,
+      "number": 10,
+      "original": "καὶ οἱ κατοικοῦντες ἐπὶ τῆς γῆς χαίρουσιν ἐπʼ αὐτοῖς καὶ εὐφραίνονται, καὶ δῶρα πέμψουσιν ἀλλήλοις, ὅτι οὗτοι οἱ δύο προφῆται ἐβασάνισαν τοὺς κατοικοῦντας ἐπὶ τῆς γῆς.",
+      "omittedInBase": false,
+      "translation": "Those who dwell on the earth rejoice over them, and they will be glad. They will give gifts to one another, because these two prophets tormented those who dwell on the earth."
+    },
+    {
+      "osisId": "Rev.11.11",
+      "chapter": 11,
+      "number": 11,
+      "original": "Καὶ μετὰ τὰς τρεῖς ἡμέρας καὶ ἥμισυ πνεῦμα ζωῆς ἐκ τοῦ θεοῦ εἰσῆλθεν ἐν αὐτοῖς, καὶ ἔστησαν ἐπὶ τοὺς πόδας αὐτῶν, καὶ φόβος μέγας ἐπέπεσεν ἐπὶ τοὺς θεωροῦντας αὐτούς·",
+      "omittedInBase": false,
+      "translation": "After the three and a half days, the breath of life from God entered into them, and they stood on their feet. Great fear fell on those who saw them."
+    },
+    {
+      "osisId": "Rev.11.12",
+      "chapter": 11,
+      "number": 12,
+      "original": "καὶ ἤκουσαν φωνῆς μεγάλης ἐκ τοῦ οὐρανοῦ λεγούσης αὐτοῖς· Ἀνάβατε ὧδε, καὶ ἀνέβησαν εἰς τὸν οὐρανὸν ἐν τῇ νεφέλῃ, καὶ ἐθεώρησαν αὐτοὺς οἱ ἐχθροὶ αὐτῶν.",
+      "omittedInBase": false,
+      "translation": "I heard a loud voice from heaven saying to them, “Come up here!” They went up into heaven in the cloud, and their enemies saw them."
+    },
+    {
+      "osisId": "Rev.11.13",
+      "chapter": 11,
+      "number": 13,
+      "original": "καὶ ἐν ἐκείνῃ τῇ ὥρᾳ ἐγένετο σεισμὸς μέγας, καὶ τὸ δέκατον τῆς πόλεως ἔπεσεν, καὶ ἀπεκτάνθησαν ἐν τῷ σεισμῷ ὀνόματα ἀνθρώπων χιλιάδες ἑπτά, καὶ οἱ λοιποὶ ἔμφοβοι ἐγένοντο καὶ ἔδωκαν δόξαν τῷ θεῷ τοῦ οὐρανοῦ.",
+      "omittedInBase": false,
+      "translation": "In that day there was a great earthquake, and a tenth of the city fell. Seven thousand people were killed in the earthquake, and the rest were terrified, and gave glory to the God of heaven."
+    },
+    {
+      "osisId": "Rev.11.14",
+      "chapter": 11,
+      "number": 14,
+      "original": "Ἡ οὐαὶ ἡ δευτέρα ἀπῆλθεν· ἰδοὺ ἡ οὐαὶ ἡ τρίτη ἔρχεται ταχύ.",
+      "omittedInBase": false,
+      "translation": "The second woe is past. Behold, the third woe comes quickly."
+    },
+    {
+      "osisId": "Rev.11.15",
+      "chapter": 11,
+      "number": 15,
+      "original": "Καὶ ὁ ἕβδομος ἄγγελος ἐσάλπισεν· καὶ ἐγένοντο φωναὶ μεγάλαι ἐν τῷ οὐρανῷ λέγοντες· Ἐγένετο ἡ βασιλεία τοῦ κόσμου τοῦ κυρίου ἡμῶν καὶ τοῦ χριστοῦ αὐτοῦ, καὶ βασιλεύσει εἰς τοὺς αἰῶνας τῶν αἰώνων.",
+      "omittedInBase": false,
+      "translation": "The seventh angel sounded, and great voices in heaven followed, saying, “The kingdom of the world has become the Kingdom of our Lord, and of his Christ. He will reign forever and ever!”"
+    },
+    {
+      "osisId": "Rev.11.16",
+      "chapter": 11,
+      "number": 16,
+      "original": "Καὶ οἱ εἴκοσι τέσσαρες πρεσβύτεροι οἱ ἐνώπιον τοῦ θεοῦ καθήμενοι ἐπὶ τοὺς θρόνους αὐτῶν ἔπεσαν ἐπὶ τὰ πρόσωπα αὐτῶν καὶ προσεκύνησαν τῷ θεῷ,",
+      "omittedInBase": false,
+      "translation": "The twenty-four elders, who sit on their thrones before God’s throne, fell on their faces and worshiped God,"
+    },
+    {
+      "osisId": "Rev.11.17",
+      "chapter": 11,
+      "number": 17,
+      "original": "λέγοντες· Εὐχαριστοῦμέν σοι, κύριε, ὁ θεός, ὁ παντοκράτωρ, ὁ ὢν καὶ ὁ ἦν, ὅτι εἴληφας τὴν δύναμίν σου τὴν μεγάλην καὶ ἐβασίλευσας.",
+      "omittedInBase": false,
+      "translation": "saying: “We give you thanks, Lord God, the Almighty, the one who is and who was; because you have taken your great power and reigned."
+    },
+    {
+      "osisId": "Rev.11.18",
+      "chapter": 11,
+      "number": 18,
+      "original": "καὶ τὰ ἔθνη ὠργίσθησαν, καὶ ἦλθεν ἡ ὀργή σου καὶ ὁ καιρὸς τῶν νεκρῶν κριθῆναι καὶ δοῦναι τὸν μισθὸν τοῖς δούλοις σου τοῖς προφήταις καὶ τοῖς ἁγίοις καὶ τοῖς φοβουμένοις τὸ ὄνομά σου, τοὺς μικροὺς καὶ τοὺς μεγάλους, καὶ διαφθεῖραι τοὺς διαφθείροντας τὴν γῆν.",
+      "omittedInBase": false,
+      "translation": "The nations were angry, and your wrath came, as did the time for the dead to be judged, and to give your bondservants the prophets, their reward, as well as to the saints, and those who fear your name, to the small and the great, and to destroy those who destroy the earth.”"
+    },
+    {
+      "osisId": "Rev.11.19",
+      "chapter": 11,
+      "number": 19,
+      "original": "Καὶ ἠνοίγη ὁ ναὸς τοῦ θεοῦ ὁ ἐν τῷ οὐρανῷ, καὶ ὤφθη ἡ κιβωτὸς τῆς διαθήκης αὐτοῦ ἐν τῷ ναῷ αὐτοῦ· καὶ ἐγένοντο ἀστραπαὶ καὶ φωναὶ καὶ βρονταὶ καὶ σεισμὸς καὶ χάλαζα μεγάλη.",
+      "omittedInBase": false,
+      "translation": "God’s temple that is in heaven was opened, and the ark of the Lord’s covenant was seen in his temple. Lightnings, sounds, thunders, an earthquake, and great hail followed."
+    },
+    {
+      "osisId": "Rev.12.1",
+      "chapter": 12,
+      "number": 1,
+      "original": "Καὶ σημεῖον μέγα ὤφθη ἐν τῷ οὐρανῷ, γυνὴ περιβεβλημένη τὸν ἥλιον, καὶ ἡ σελήνη ὑποκάτω τῶν ποδῶν αὐτῆς, καὶ ἐπὶ τῆς κεφαλῆς αὐτῆς στέφανος ἀστέρων δώδεκα,",
+      "omittedInBase": false,
+      "translation": "A great sign was seen in heaven: a woman clothed with the sun, and the moon under her feet, and on her head a crown of twelve stars."
+    },
+    {
+      "osisId": "Rev.12.2",
+      "chapter": 12,
+      "number": 2,
+      "original": "καὶ ἐν γαστρὶ ἔχουσα· καὶ κράζει ὠδίνουσα καὶ βασανιζομένη τεκεῖν.",
+      "omittedInBase": false,
+      "translation": "She was with child. She cried out in pain, laboring to give birth."
+    },
+    {
+      "osisId": "Rev.12.3",
+      "chapter": 12,
+      "number": 3,
+      "original": "καὶ ὤφθη ἄλλο σημεῖον ἐν τῷ οὐρανῷ, καὶ ἰδοὺ δράκων μέγας πυρρός, ἔχων κεφαλὰς ἑπτὰ καὶ κέρατα δέκα καὶ ἐπὶ τὰς κεφαλὰς αὐτοῦ ἑπτὰ διαδήματα,",
+      "omittedInBase": false,
+      "translation": "Another sign was seen in heaven. Behold, a great red dragon, having seven heads and ten horns, and on his heads seven crowns."
+    },
+    {
+      "osisId": "Rev.12.4",
+      "chapter": 12,
+      "number": 4,
+      "original": "καὶ ἡ οὐρὰ αὐτοῦ σύρει τὸ τρίτον τῶν ἀστέρων τοῦ οὐρανοῦ, καὶ ἔβαλεν αὐτοὺς εἰς τὴν γῆν. καὶ ὁ δράκων ἕστηκεν ἐνώπιον τῆς γυναικὸς τῆς μελλούσης τεκεῖν, ἵνα ὅταν τέκῃ τὸ τέκνον αὐτῆς καταφάγῃ.",
+      "omittedInBase": false,
+      "translation": "His tail drew one third of the stars of the sky, and threw them to the earth. The dragon stood before the woman who was about to give birth, so that when she gave birth he might devour her child."
+    },
+    {
+      "osisId": "Rev.12.5",
+      "chapter": 12,
+      "number": 5,
+      "original": "καὶ ἔτεκεν υἱόν, ἄρσεν, ὃς μέλλει ποιμαίνειν πάντα τὰ ἔθνη ἐν ῥάβδῳ σιδηρᾷ· καὶ ἡρπάσθη τὸ τέκνον αὐτῆς πρὸς τὸν θεὸν καὶ πρὸς τὸν θρόνον αὐτοῦ.",
+      "omittedInBase": false,
+      "translation": "She gave birth to a son, a male child, who is to rule all the nations with a rod of iron. Her child was caught up to God, and to his throne."
+    },
+    {
+      "osisId": "Rev.12.6",
+      "chapter": 12,
+      "number": 6,
+      "original": "καὶ ἡ γυνὴ ἔφυγεν εἰς τὴν ἔρημον, ὅπου ἔχει ἐκεῖ τόπον ἡτοιμασμένον ἀπὸ τοῦ θεοῦ, ἵνα ἐκεῖ τρέφωσιν αὐτὴν ἡμέρας χιλίας διακοσίας ἑξήκοντα.",
+      "omittedInBase": false,
+      "translation": "The woman fled into the wilderness, where she has a place prepared by God, that there they may nourish her one thousand two hundred sixty days."
+    },
+    {
+      "osisId": "Rev.12.7",
+      "chapter": 12,
+      "number": 7,
+      "original": "Καὶ ἐγένετο πόλεμος ἐν τῷ οὐρανῷ, ὁ Μιχαὴλ καὶ οἱ ἄγγελοι αὐτοῦ τοῦ πολεμῆσαι μετὰ τοῦ δράκοντος. καὶ ὁ δράκων ἐπολέμησεν καὶ οἱ ἄγγελοι αὐτοῦ,",
+      "omittedInBase": false,
+      "translation": "There was war in the sky. Michael and his angels made war on the dragon. The dragon and his angels made war."
+    },
+    {
+      "osisId": "Rev.12.8",
+      "chapter": 12,
+      "number": 8,
+      "original": "καὶ οὐκ ἴσχυσεν, οὐδὲ τόπος εὑρέθη αὐτῶν ἔτι ἐν τῷ οὐρανῷ.",
+      "omittedInBase": false,
+      "translation": "They didn’t prevail. No place was found for them any more in heaven."
+    },
+    {
+      "osisId": "Rev.12.9",
+      "chapter": 12,
+      "number": 9,
+      "original": "καὶ ἐβλήθη ὁ δράκων ὁ μέγας, ὁ ὄφις ὁ ἀρχαῖος, ὁ καλούμενος Διάβολος καὶ ὁ Σατανᾶς, ὁ πλανῶν τὴν οἰκουμένην ὅλην— ἐβλήθη εἰς τὴν γῆν, καὶ οἱ ἄγγελοι αὐτοῦ μετʼ αὐτοῦ ἐβλήθησαν.",
+      "omittedInBase": false,
+      "translation": "The great dragon was thrown down, the old serpent, he who is called the devil and Satan, the deceiver of the whole world. He was thrown down to the earth, and his angels were thrown down with him."
+    },
+    {
+      "osisId": "Rev.12.10",
+      "chapter": 12,
+      "number": 10,
+      "original": "Καὶ ἤκουσα φωνὴν μεγάλην ἐν τῷ οὐρανῷ λέγουσαν· Ἄρτι ἐγένετο ἡ σωτηρία καὶ ἡ δύναμις καὶ ἡ βασιλεία τοῦ θεοῦ ἡμῶν καὶ ἡ ἐξουσία τοῦ χριστοῦ αὐτοῦ, ὅτι ἐβλήθη ὁ κατήγωρ τῶν ἀδελφῶν ἡμῶν, ὁ κατηγορῶν αὐτοὺς ἐνώπιον τοῦ θεοῦ ἡμῶν ἡμέρας καὶ νυκτός.",
+      "omittedInBase": false,
+      "translation": "I heard a loud voice in heaven, saying, “Now the salvation, the power, and the Kingdom of our God, and the authority of his Christ has come; for the accuser of our brothers has been thrown down, who accuses them before our God day and night."
+    },
+    {
+      "osisId": "Rev.12.11",
+      "chapter": 12,
+      "number": 11,
+      "original": "καὶ αὐτοὶ ἐνίκησαν αὐτὸν διὰ τὸ αἷμα τοῦ ἀρνίου καὶ διὰ τὸν λόγον τῆς μαρτυρίας αὐτῶν, καὶ οὐκ ἠγάπησαν τὴν ψυχὴν αὐτῶν ἄχρι θανάτου·",
+      "omittedInBase": false,
+      "translation": "They overcame him because of the Lamb’s blood, and because of the word of their testimony. They didn’t love their life, even to death."
+    },
+    {
+      "osisId": "Rev.12.12",
+      "chapter": 12,
+      "number": 12,
+      "original": "διὰ τοῦτο εὐφραίνεσθε, οἱ οὐρανοὶ καὶ οἱ ἐν αὐτοῖς σκηνοῦντες. οὐαὶ τὴν γῆν καὶ τὴν θάλασσαν, ὅτι κατέβη ὁ διάβολος πρὸς ὑμᾶς, ἔχων θυμὸν μέγαν, εἰδὼς ὅτι ὀλίγον καιρὸν ἔχει.",
+      "omittedInBase": false,
+      "translation": "Therefore rejoice, heavens, and you who dwell in them. Woe to the earth and to the sea, because the devil has gone down to you, having great wrath, knowing that he has but a short time.”"
+    },
+    {
+      "osisId": "Rev.12.13",
+      "chapter": 12,
+      "number": 13,
+      "original": "Καὶ ὅτε εἶδεν ὁ δράκων ὅτι ἐβλήθη εἰς τὴν γῆν, ἐδίωξεν τὴν γυναῖκα ἥτις ἔτεκεν τὸν ἄρσενα.",
+      "omittedInBase": false,
+      "translation": "When the dragon saw that he was thrown down to the earth, he persecuted the woman who gave birth to the male child."
+    },
+    {
+      "osisId": "Rev.12.14",
+      "chapter": 12,
+      "number": 14,
+      "original": "καὶ ἐδόθησαν τῇ γυναικὶ αἱ δύο πτέρυγες τοῦ ἀετοῦ τοῦ μεγάλου, ἵνα πέτηται εἰς τὴν ἔρημον εἰς τὸν τόπον αὐτῆς, ὅπου τρέφεται ἐκεῖ καιρὸν καὶ καιροὺς καὶ ἥμισυ καιροῦ ἀπὸ προσώπου τοῦ ὄφεως.",
+      "omittedInBase": false,
+      "translation": "Two wings of the great eagle were given to the woman, that she might fly into the wilderness to her place, so that she might be nourished for a time, and times, and half a time, from the face of the serpent."
+    },
+    {
+      "osisId": "Rev.12.15",
+      "chapter": 12,
+      "number": 15,
+      "original": "καὶ ἔβαλεν ὁ ὄφις ἐκ τοῦ στόματος αὐτοῦ ὀπίσω τῆς γυναικὸς ὕδωρ ὡς ποταμόν, ἵνα αὐτὴν ποταμοφόρητον ποιήσῃ.",
+      "omittedInBase": false,
+      "translation": "The serpent spewed water out of his mouth after the woman like a river, that he might cause her to be carried away by the stream."
+    },
+    {
+      "osisId": "Rev.12.16",
+      "chapter": 12,
+      "number": 16,
+      "original": "καὶ ἐβοήθησεν ἡ γῆ τῇ γυναικί, καὶ ἤνοιξεν ἡ γῆ τὸ στόμα αὐτῆς καὶ κατέπιεν τὸν ποταμὸν ὃν ἔβαλεν ὁ δράκων ἐκ τοῦ στόματος αὐτοῦ·",
+      "omittedInBase": false,
+      "translation": "The earth helped the woman, and the earth opened its mouth and swallowed up the river which the dragon spewed out of his mouth."
+    },
+    {
+      "osisId": "Rev.12.17",
+      "chapter": 12,
+      "number": 17,
+      "original": "καὶ ὠργίσθη ὁ δράκων ἐπὶ τῇ γυναικί, καὶ ἀπῆλθεν ποιῆσαι πόλεμον μετὰ τῶν λοιπῶν τοῦ σπέρματος αὐτῆς, τῶν τηρούντων τὰς ἐντολὰς τοῦ θεοῦ καὶ ἐχόντων τὴν μαρτυρίαν Ἰησοῦ·",
+      "omittedInBase": false,
+      "translation": "The dragon grew angry with the woman, and went away to make war with the rest of her offspring, who keep God’s commandments and hold Jesus’ testimony."
+    },
+    {
+      "osisId": "Rev.12.18",
+      "chapter": 12,
+      "number": 18,
+      "original": "καὶ ἐστάθη ἐπὶ τὴν ἄμμον τῆς θαλάσσης.",
+      "omittedInBase": false,
+      "translation": "Then I stood on the sand of the sea."
+    },
+    {
+      "osisId": "Rev.13.1",
+      "chapter": 13,
+      "number": 1,
+      "original": "Καὶ εἶδον ἐκ τῆς θαλάσσης θηρίον ἀναβαῖνον, ἔχον κέρατα δέκα καὶ κεφαλὰς ἑπτά, καὶ ἐπὶ τῶν κεράτων αὐτοῦ δέκα διαδήματα, καὶ ἐπὶ τὰς κεφαλὰς αὐτοῦ ὀνόματα βλασφημίας.",
+      "omittedInBase": false,
+      "translation": "I saw a beast coming up out of the sea, having ten horns and seven heads. On his horns were ten crowns, and on his heads, blasphemous names."
+    },
+    {
+      "osisId": "Rev.13.2",
+      "chapter": 13,
+      "number": 2,
+      "original": "καὶ τὸ θηρίον ὃ εἶδον ἦν ὅμοιον παρδάλει, καὶ οἱ πόδες αὐτοῦ ὡς ἄρκου, καὶ τὸ στόμα αὐτοῦ ὡς στόμα λέοντος. καὶ ἔδωκεν αὐτῷ ὁ δράκων τὴν δύναμιν αὐτοῦ καὶ τὸν θρόνον αὐτοῦ καὶ ἐξουσίαν μεγάλην.",
+      "omittedInBase": false,
+      "translation": "The beast which I saw was like a leopard, and his feet were like those of a bear, and his mouth like the mouth of a lion. The dragon gave him his power, his throne, and great authority."
+    },
+    {
+      "osisId": "Rev.13.3",
+      "chapter": 13,
+      "number": 3,
+      "original": "καὶ μίαν ἐκ τῶν κεφαλῶν αὐτοῦ ὡς ἐσφαγμένην εἰς θάνατον, καὶ ἡ πληγὴ τοῦ θανάτου αὐτοῦ ἐθεραπεύθη. καὶ ἐθαυμάσθη ὅλη ἡ γῆ ὀπίσω τοῦ θηρίου,",
+      "omittedInBase": false,
+      "translation": "One of his heads looked like it had been wounded fatally. His fatal wound was healed, and the whole earth marveled at the beast."
+    },
+    {
+      "osisId": "Rev.13.4",
+      "chapter": 13,
+      "number": 4,
+      "original": "καὶ προσεκύνησαν τῷ δράκοντι ὅτι ἔδωκεν τὴν ἐξουσίαν τῷ θηρίῳ, καὶ προσεκύνησαν τῷ θηρίῳ λέγοντες· Τίς ὅμοιος τῷ θηρίῳ, καὶ τίς δύναται πολεμῆσαι μετʼ αὐτοῦ;",
+      "omittedInBase": false,
+      "translation": "They worshiped the dragon, because he gave his authority to the beast, and they worshiped the beast, saying, “Who is like the beast? Who is able to make war with him?”"
+    },
+    {
+      "osisId": "Rev.13.5",
+      "chapter": 13,
+      "number": 5,
+      "original": "Καὶ ἐδόθη αὐτῷ στόμα λαλοῦν μεγάλα καὶ βλασφημίας, καὶ ἐδόθη αὐτῷ ἐξουσία ποιῆσαι μῆνας τεσσεράκοντα δύο.",
+      "omittedInBase": false,
+      "translation": "A mouth speaking great things and blasphemy was given to him. Authority to make war for forty-two months was given to him."
+    },
+    {
+      "osisId": "Rev.13.6",
+      "chapter": 13,
+      "number": 6,
+      "original": "καὶ ἤνοιξε τὸ στόμα αὐτοῦ εἰς βλασφημίας πρὸς τὸν θεόν, βλασφημῆσαι τὸ ὄνομα αὐτοῦ καὶ τὴν σκηνὴν αὐτοῦ, τοὺς ἐν τῷ οὐρανῷ σκηνοῦντας.",
+      "omittedInBase": false,
+      "translation": "He opened his mouth for blasphemy against God, to blaspheme his name, and his dwelling, those who dwell in heaven."
+    },
+    {
+      "osisId": "Rev.13.7",
+      "chapter": 13,
+      "number": 7,
+      "original": "καὶ ἐδόθη αὐτῷ ποιῆσαι πόλεμον μετὰ τῶν ἁγίων καὶ νικῆσαι αὐτούς, καὶ ἐδόθη αὐτῷ ἐξουσία ἐπὶ πᾶσαν φυλὴν καὶ λαὸν καὶ γλῶσσαν καὶ ἔθνος.",
+      "omittedInBase": false,
+      "translation": "It was given to him to make war with the saints, and to overcome them. Authority over every tribe, people, language, and nation was given to him."
+    },
+    {
+      "osisId": "Rev.13.8",
+      "chapter": 13,
+      "number": 8,
+      "original": "καὶ προσκυνήσουσιν αὐτὸν πάντες οἱ κατοικοῦντες ἐπὶ τῆς γῆς, οὗ οὐ γέγραπται τὸ ὄνομα αὐτοῦ ἐν τῷ βιβλίῳ τῆς ζωῆς τοῦ ἀρνίου τοῦ ἐσφαγμένου ἀπὸ καταβολῆς κόσμου.",
+      "omittedInBase": false,
+      "translation": "All who dwell on the earth will worship him, everyone whose name has not been written from the foundation of the world in the book of life of the Lamb who has been killed."
+    },
+    {
+      "osisId": "Rev.13.9",
+      "chapter": 13,
+      "number": 9,
+      "original": "Εἴ τις ἔχει οὖς ἀκουσάτω.",
+      "omittedInBase": false,
+      "translation": "If anyone has an ear, let him hear."
+    },
+    {
+      "osisId": "Rev.13.10",
+      "chapter": 13,
+      "number": 10,
+      "original": "εἴ τις εἰς αἰχμαλωσίαν, εἰς αἰχμαλωσίαν ὑπάγει· εἴ τις ἐν μαχαίρῃ ἀποκτανθῆναι αὐτὸν ἐν μαχαίρῃ ἀποκτανθῆναι. ὧδέ ἐστιν ἡ ὑπομονὴ καὶ ἡ πίστις τῶν ἁγίων.",
+      "omittedInBase": false,
+      "translation": "If anyone is to go into captivity, he will go into captivity. If anyone is to be killed with the sword, he must be killed. Here is the endurance and the faith of the saints."
+    },
+    {
+      "osisId": "Rev.13.11",
+      "chapter": 13,
+      "number": 11,
+      "original": "Καὶ εἶδον ἄλλο θηρίον ἀναβαῖνον ἐκ τῆς γῆς, καὶ εἶχεν κέρατα δύο ὅμοια ἀρνίῳ, καὶ ἐλάλει ὡς δράκων.",
+      "omittedInBase": false,
+      "translation": "I saw another beast coming up out of the earth. He had two horns like a lamb, and he spoke like a dragon."
+    },
+    {
+      "osisId": "Rev.13.12",
+      "chapter": 13,
+      "number": 12,
+      "original": "καὶ τὴν ἐξουσίαν τοῦ πρώτου θηρίου πᾶσαν ποιεῖ ἐνώπιον αὐτοῦ. καὶ ποιεῖ τὴν γῆν καὶ τοὺς ἐν αὐτῇ κατοικοῦντας ἵνα προσκυνήσουσιν τὸ θηρίον τὸ πρῶτον, οὗ ἐθεραπεύθη ἡ πληγὴ τοῦ θανάτου αὐτοῦ.",
+      "omittedInBase": false,
+      "translation": "He exercises all the authority of the first beast in his presence. He makes the earth and those who dwell in it to worship the first beast, whose fatal wound was healed."
+    },
+    {
+      "osisId": "Rev.13.13",
+      "chapter": 13,
+      "number": 13,
+      "original": "καὶ ποιεῖ σημεῖα μεγάλα, ἵνα καὶ πῦρ ποιῇ ἐκ τοῦ οὐρανοῦ καταβαίνειν εἰς τὴν γῆν ἐνώπιον τῶν ἀνθρώπων.",
+      "omittedInBase": false,
+      "translation": "He performs great signs, even making fire come down out of the sky to the earth in the sight of people."
+    },
+    {
+      "osisId": "Rev.13.14",
+      "chapter": 13,
+      "number": 14,
+      "original": "καὶ πλανᾷ τοὺς κατοικοῦντας ἐπὶ τῆς γῆς διὰ τὰ σημεῖα ἃ ἐδόθη αὐτῷ ποιῆσαι ἐνώπιον τοῦ θηρίου, λέγων τοῖς κατοικοῦσιν ἐπὶ τῆς γῆς ποιῆσαι εἰκόνα τῷ θηρίῳ, ὃς ἔχει τὴν πληγὴν τῆς μαχαίρης καὶ ἔζησεν.",
+      "omittedInBase": false,
+      "translation": "He deceives my own people who dwell on the earth because of the signs he was granted to do in front of the beast, saying to those who dwell on the earth that they should make an image to the beast who had the sword wound and lived."
+    },
+    {
+      "osisId": "Rev.13.15",
+      "chapter": 13,
+      "number": 15,
+      "original": "καὶ ἐδόθη αὐτῷ δοῦναι πνεῦμα τῇ εἰκόνι τοῦ θηρίου, ἵνα καὶ λαλήσῃ ἡ εἰκὼν τοῦ θηρίου καὶ ποιήσῃ ἵνα ὅσοι ἐὰν μὴ προσκυνήσωσιν τῇ εἰκόνι τοῦ θηρίου ἀποκτανθῶσιν.",
+      "omittedInBase": false,
+      "translation": "It was given to him to give breath to it, to the image of the beast, that the image of the beast should both speak, and cause as many as wouldn’t worship the image of the beast to be killed."
+    },
+    {
+      "osisId": "Rev.13.16",
+      "chapter": 13,
+      "number": 16,
+      "original": "καὶ ποιεῖ πάντας, τοὺς μικροὺς καὶ τοὺς μεγάλους, καὶ τοὺς πλουσίους καὶ τοὺς πτωχούς, καὶ τοὺς ἐλευθέρους καὶ τοὺς δούλους, ἵνα δῶσιν αὐτοῖς χάραγμα ἐπὶ τῆς χειρὸς αὐτῶν τῆς δεξιᾶς ἢ ἐπὶ τὸ μέτωπον αὐτῶν,",
+      "omittedInBase": false,
+      "translation": "He causes all, the small and the great, the rich and the poor, and the free and the slave, to be given marks on their right hands, or on their foreheads;"
+    },
+    {
+      "osisId": "Rev.13.17",
+      "chapter": 13,
+      "number": 17,
+      "original": "καὶ ἵνα μή τις δύνηται ἀγοράσαι ἢ πωλῆσαι εἰ μὴ ὁ ἔχων τὸ χάραγμα, τὸ ὄνομα τοῦ θηρίου ἢ τὸν ἀριθμὸν τοῦ ὀνόματος αὐτοῦ.",
+      "omittedInBase": false,
+      "translation": "and that no one would be able to buy or to sell, unless he has that mark, which is the name of the beast or the number of his name."
+    },
+    {
+      "osisId": "Rev.13.18",
+      "chapter": 13,
+      "number": 18,
+      "original": "ὧδε ἡ σοφία ἐστίν· ὁ ἔχων νοῦν ψηφισάτω τὸν ἀριθμὸν τοῦ θηρίου, ἀριθμὸς γὰρ ἀνθρώπου ἐστίν· καὶ ὁ ἀριθμὸς αὐτοῦ ἑξακόσιοι ἑξήκοντα ἕξ.",
+      "omittedInBase": false,
+      "translation": "Here is wisdom. He who has understanding, let him calculate the number of the beast, for it is the number of a man. His number is six hundred sixty-six."
+    },
+    {
+      "osisId": "Rev.14.1",
+      "chapter": 14,
+      "number": 1,
+      "original": "Καὶ εἶδον, καὶ ἰδοὺ τὸ ἀρνίον ἑστὸς ἐπὶ τὸ ὄρος Σιών, καὶ μετʼ αὐτοῦ ἑκατὸν τεσσεράκοντα τέσσαρες χιλιάδες ἔχουσαι τὸ ὄνομα αὐτοῦ καὶ τὸ ὄνομα τοῦ πατρὸς αὐτοῦ γεγραμμένον ἐπὶ τῶν μετώπων αὐτῶν.",
+      "omittedInBase": false,
+      "translation": "I saw, and behold, the Lamb standing on Mount Zion, and with him a number, one hundred forty-four thousand, having his name, and the name of his Father, written on their foreheads."
+    },
+    {
+      "osisId": "Rev.14.2",
+      "chapter": 14,
+      "number": 2,
+      "original": "καὶ ἤκουσα φωνὴν ἐκ τοῦ οὐρανοῦ ὡς φωνὴν ὑδάτων πολλῶν καὶ ὡς φωνὴν βροντῆς μεγάλης, καὶ ἡ φωνὴ ἣν ἤκουσα ὡς κιθαρῳδῶν κιθαριζόντων ἐν ταῖς κιθάραις αὐτῶν.",
+      "omittedInBase": false,
+      "translation": "I heard a sound from heaven, like the sound of many waters, and like the sound of a great thunder. The sound which I heard was like that of harpists playing on their harps."
+    },
+    {
+      "osisId": "Rev.14.3",
+      "chapter": 14,
+      "number": 3,
+      "original": "καὶ ᾄδουσιν ὡς ᾠδὴν καινὴν ἐνώπιον τοῦ θρόνου καὶ ἐνώπιον τῶν τεσσάρων ζῴων καὶ τῶν πρεσβυτέρων· καὶ οὐδεὶς ἐδύνατο μαθεῖν τὴν ᾠδὴν εἰ μὴ αἱ ἑκατὸν τεσσεράκοντα τέσσαρες χιλιάδες, οἱ ἠγορασμένοι ἀπὸ τῆς γῆς.",
+      "omittedInBase": false,
+      "translation": "They sing a new song before the throne, and before the four living creatures and the elders. No one could learn the song except the one hundred forty-four thousand, those who had been redeemed out of the earth."
+    },
+    {
+      "osisId": "Rev.14.4",
+      "chapter": 14,
+      "number": 4,
+      "original": "οὗτοί εἰσιν οἳ μετὰ γυναικῶν οὐκ ἐμολύνθησαν, παρθένοι γάρ εἰσιν· οὗτοι οἱ ἀκολουθοῦντες τῷ ἀρνίῳ ὅπου ἂν ὑπάγῃ· οὗτοι ἠγοράσθησαν ἀπὸ τῶν ἀνθρώπων ἀπαρχὴ τῷ θεῷ καὶ τῷ ἀρνίῳ,",
+      "omittedInBase": false,
+      "translation": "These are those who were not defiled with women, for they are virgins. These are those who follow the Lamb wherever he goes. These were redeemed by Jesus from among men, the first fruits to God and to the Lamb."
+    },
+    {
+      "osisId": "Rev.14.5",
+      "chapter": 14,
+      "number": 5,
+      "original": "καὶ ἐν τῷ στόματι αὐτῶν οὐχ εὑρέθη ψεῦδος· ἄμωμοί εἰσιν.",
+      "omittedInBase": false,
+      "translation": "In their mouth was found no lie, for they are blameless."
+    },
+    {
+      "osisId": "Rev.14.6",
+      "chapter": 14,
+      "number": 6,
+      "original": "Καὶ εἶδον ἄλλον ἄγγελον πετόμενον ἐν μεσουρανήματι, ἔχοντα εὐαγγέλιον αἰώνιον εὐαγγελίσαι ἐπὶ τοὺς καθημένους ἐπὶ τῆς γῆς καὶ ἐπὶ πᾶν ἔθνος καὶ φυλὴν καὶ γλῶσσαν καὶ λαόν,",
+      "omittedInBase": false,
+      "translation": "I saw an angel flying in mid heaven, having an eternal Good News to proclaim to those who dwell on the earth, and to every nation, tribe, language, and people."
+    },
+    {
+      "osisId": "Rev.14.7",
+      "chapter": 14,
+      "number": 7,
+      "original": "λέγων ἐν φωνῇ μεγάλῃ· Φοβήθητε τὸν θεὸν καὶ δότε αὐτῷ δόξαν, ὅτι ἦλθεν ἡ ὥρα τῆς κρίσεως αὐτοῦ, καὶ προσκυνήσατε τῷ ποιήσαντι τὸν οὐρανὸν καὶ τὴν γῆν καὶ θάλασσαν καὶ πηγὰς ὑδάτων.",
+      "omittedInBase": false,
+      "translation": "He said with a loud voice, “Fear the Lord, and give him glory; for the hour of his judgment has come. Worship him who made the heaven, the earth, the sea, and the springs of waters!”"
+    },
+    {
+      "osisId": "Rev.14.8",
+      "chapter": 14,
+      "number": 8,
+      "original": "Καὶ ἄλλος δεύτερος ἄγγελος ἠκολούθησεν λέγων· Ἔπεσεν, ἔπεσεν Βαβυλὼν ἡ μεγάλη, ἣ ἐκ τοῦ οἴνου τοῦ θυμοῦ τῆς πορνείας αὐτῆς πεπότικεν πάντα τὰ ἔθνη.",
+      "omittedInBase": false,
+      "translation": "Another, a second angel, followed, saying, “Babylon the great has fallen, which has made all the nations to drink of the wine of the wrath of her sexual immorality.”"
+    },
+    {
+      "osisId": "Rev.14.9",
+      "chapter": 14,
+      "number": 9,
+      "original": "Καὶ ἄλλος ἄγγελος τρίτος ἠκολούθησεν αὐτοῖς λέγων ἐν φωνῇ μεγάλῃ· Εἴ τις προσκυνεῖ τὸ θηρίον καὶ τὴν εἰκόνα αὐτοῦ, καὶ λαμβάνει χάραγμα ἐπὶ τοῦ μετώπου αὐτοῦ ἢ ἐπὶ τὴν χεῖρα αὐτοῦ,",
+      "omittedInBase": false,
+      "translation": "Another angel, a third, followed them, saying with a great voice, “If anyone worships the beast and his image, and receives a mark on his forehead, or on his hand,"
+    },
+    {
+      "osisId": "Rev.14.10",
+      "chapter": 14,
+      "number": 10,
+      "original": "καὶ αὐτὸς πίεται ἐκ τοῦ οἴνου τοῦ θυμοῦ τοῦ θεοῦ τοῦ κεκερασμένου ἀκράτου ἐν τῷ ποτηρίῳ τῆς ὀργῆς αὐτοῦ, καὶ βασανισθήσεται ἐν πυρὶ καὶ θείῳ ἐνώπιον ἀγγέλων ἁγίων καὶ ἐνώπιον τοῦ ἀρνίου.",
+      "omittedInBase": false,
+      "translation": "he also will drink of the wine of the wrath of God, which is prepared unmixed in the cup of his anger. He will be tormented with fire and sulfur in the presence of the holy angels, and in the presence of the Lamb."
+    },
+    {
+      "osisId": "Rev.14.11",
+      "chapter": 14,
+      "number": 11,
+      "original": "καὶ ὁ καπνὸς τοῦ βασανισμοῦ αὐτῶν εἰς αἰῶνας αἰώνων ἀναβαίνει, καὶ οὐκ ἔχουσιν ἀνάπαυσιν ἡμέρας καὶ νυκτός, οἱ προσκυνοῦντες τὸ θηρίον καὶ τὴν εἰκόνα αὐτοῦ, καὶ εἴ τις λαμβάνει τὸ χάραγμα τοῦ ὀνόματος αὐτοῦ.",
+      "omittedInBase": false,
+      "translation": "The smoke of their torment goes up forever and ever. They have no rest day and night, those who worship the beast and his image, and whoever receives the mark of his name."
+    },
+    {
+      "osisId": "Rev.14.12",
+      "chapter": 14,
+      "number": 12,
+      "original": "Ὧδε ἡ ὑπομονὴ τῶν ἁγίων ἐστίν, οἱ τηροῦντες τὰς ἐντολὰς τοῦ θεοῦ καὶ τὴν πίστιν Ἰησοῦ.",
+      "omittedInBase": false,
+      "translation": "Here is the perseverance of the saints, those who keep the commandments of God, and the faith of Jesus.”"
+    },
+    {
+      "osisId": "Rev.14.13",
+      "chapter": 14,
+      "number": 13,
+      "original": "Καὶ ἤκουσα φωνῆς ἐκ τοῦ οὐρανοῦ λεγούσης· Γράψον· Μακάριοι οἱ νεκροὶ οἱ ἐν κυρίῳ ἀποθνῄσκοντες ἀπʼ ἄρτι. ναί, λέγει τὸ πνεῦμα, ἵνα ἀναπαήσονται ἐκ τῶν κόπων αὐτῶν, τὰ γὰρ ἔργα αὐτῶν ἀκολουθεῖ μετʼ αὐτῶν.",
+      "omittedInBase": false,
+      "translation": "I heard a voice from heaven saying, “Write, ‘Blessed are the dead who die in the Lord from now on.’ ” “Yes,” says the Spirit, “that they may rest from their labors; for their works follow with them.”"
+    },
+    {
+      "osisId": "Rev.14.14",
+      "chapter": 14,
+      "number": 14,
+      "original": "Καὶ εἶδον, καὶ ἰδοὺ νεφέλη λευκή, καὶ ἐπὶ τὴν νεφέλην καθήμενον ὅμοιον υἱὸν ἀνθρώπου, ἔχων ἐπὶ τῆς κεφαλῆς αὐτοῦ στέφανον χρυσοῦν καὶ ἐν τῇ χειρὶ αὐτοῦ δρέπανον ὀξύ.",
+      "omittedInBase": false,
+      "translation": "I looked, and saw a white cloud, and on the cloud one sitting like a son of man, having on his head a golden crown, and in his hand a sharp sickle."
+    },
+    {
+      "osisId": "Rev.14.15",
+      "chapter": 14,
+      "number": 15,
+      "original": "καὶ ἄλλος ἄγγελος ἐξῆλθεν ἐκ τοῦ ναοῦ κράζων ἐν φωνῇ μεγάλῃ τῷ καθημένῳ ἐπὶ τῆς νεφέλης· Πέμψον τὸ δρέπανόν σου καὶ θέρισον, ὅτι ἦλθεν ἡ ὥρα θερίσαι, ὅτι ἐξηράνθη ὁ θερισμὸς τῆς γῆς.",
+      "omittedInBase": false,
+      "translation": "Another angel came out of the temple, crying with a loud voice to him who sat on the cloud, “Send your sickle, and reap; for the hour to reap has come; for the harvest of the earth is ripe!”"
+    },
+    {
+      "osisId": "Rev.14.16",
+      "chapter": 14,
+      "number": 16,
+      "original": "καὶ ἔβαλεν ὁ καθήμενος ἐπὶ τῆς νεφέλης τὸ δρέπανον αὐτοῦ ἐπὶ τὴν γῆν, καὶ ἐθερίσθη ἡ γῆ.",
+      "omittedInBase": false,
+      "translation": "He who sat on the cloud thrust his sickle on the earth, and the earth was reaped."
+    },
+    {
+      "osisId": "Rev.14.17",
+      "chapter": 14,
+      "number": 17,
+      "original": "Καὶ ἄλλος ἄγγελος ἐξῆλθεν ἐκ τοῦ ναοῦ τοῦ ἐν τῷ οὐρανῷ, ἔχων καὶ αὐτὸς δρέπανον ὀξύ.",
+      "omittedInBase": false,
+      "translation": "Another angel came out of the temple which is in heaven. He also had a sharp sickle."
+    },
+    {
+      "osisId": "Rev.14.18",
+      "chapter": 14,
+      "number": 18,
+      "original": "καὶ ἄλλος ἄγγελος ἐκ τοῦ θυσιαστηρίου, ὁ ἔχων ἐξουσίαν ἐπὶ τοῦ πυρός, καὶ ἐφώνησεν φωνῇ μεγάλῃ τῷ ἔχοντι τὸ δρέπανον τὸ ὀξὺ λέγων· Πέμψον σου τὸ δρέπανον τὸ ὀξὺ καὶ τρύγησον τοὺς βότρυας τῆς ἀμπέλου τῆς γῆς, ὅτι ἤκμασαν αἱ σταφυλαὶ αὐτῆς.",
+      "omittedInBase": false,
+      "translation": "Another angel came out from the altar, he who has power over fire, and he called with a great voice to him who had the sharp sickle, saying, “Send your sharp sickle, and gather the clusters of the vine of the earth, for the earth’s grapes are fully ripe!”"
+    },
+    {
+      "osisId": "Rev.14.19",
+      "chapter": 14,
+      "number": 19,
+      "original": "καὶ ἔβαλεν ὁ ἄγγελος τὸ δρέπανον αὐτοῦ εἰς τὴν γῆν, καὶ ἐτρύγησεν τὴν ἄμπελον τῆς γῆς, καὶ ἔβαλεν εἰς τὴν ληνὸν τοῦ θυμοῦ τοῦ θεοῦ τὸν μέγαν.",
+      "omittedInBase": false,
+      "translation": "The angel thrust his sickle into the earth, and gathered the vintage of the earth, and threw it into the great wine press of the wrath of God."
+    },
+    {
+      "osisId": "Rev.14.20",
+      "chapter": 14,
+      "number": 20,
+      "original": "καὶ ἐπατήθη ἡ ληνὸς ἔξωθεν τῆς πόλεως, καὶ ἐξῆλθεν αἷμα ἐκ τῆς ληνοῦ ἄχρι τῶν χαλινῶν τῶν ἵππων ἀπὸ σταδίων χιλίων ἑξακοσίων.",
+      "omittedInBase": false,
+      "translation": "The wine press was trodden outside of the city, and blood came out of the wine press, even to the bridles of the horses, as far as one thousand six hundred stadia."
+    },
+    {
+      "osisId": "Rev.15.1",
+      "chapter": 15,
+      "number": 1,
+      "original": "Καὶ εἶδον ἄλλο σημεῖον ἐν τῷ οὐρανῷ μέγα καὶ θαυμαστόν, ἀγγέλους ἑπτὰ ἔχοντας πληγὰς ἑπτὰ τὰς ἐσχάτας, ὅτι ἐν αὐταῖς ἐτελέσθη ὁ θυμὸς τοῦ θεοῦ.",
+      "omittedInBase": false,
+      "translation": "I saw another great and marvelous sign in the sky: seven angels having the seven last plagues, for in them God’s wrath is finished."
+    },
+    {
+      "osisId": "Rev.15.2",
+      "chapter": 15,
+      "number": 2,
+      "original": "Καὶ εἶδον ὡς θάλασσαν ὑαλίνην μεμιγμένην πυρί, καὶ τοὺς νικῶντας ἐκ τοῦ θηρίου καὶ ἐκ τῆς εἰκόνος αὐτοῦ καὶ ἐκ τοῦ ἀριθμοῦ τοῦ ὀνόματος αὐτοῦ ἑστῶτας ἐπὶ τὴν θάλασσαν τὴν ὑαλίνην, ἔχοντας κιθάρας τοῦ θεοῦ.",
+      "omittedInBase": false,
+      "translation": "I saw something like a sea of glass mixed with fire, and those who overcame the beast, his image, and the number of his name, standing on the sea of glass, having harps of God."
+    },
+    {
+      "osisId": "Rev.15.3",
+      "chapter": 15,
+      "number": 3,
+      "original": "καὶ ᾄδουσιν τὴν ᾠδὴν Μωϋσέως τοῦ δούλου τοῦ θεοῦ καὶ τὴν ᾠδὴν τοῦ ἀρνίου λέγοντες· Μεγάλα καὶ θαυμαστὰ τὰ ἔργα σου, κύριε, ὁ θεός, ὁ παντοκράτωρ· δίκαιαι καὶ ἀληθιναὶ αἱ ὁδοί σου, ὁ βασιλεὺς τῶν αἰώνων·",
+      "omittedInBase": false,
+      "translation": "They sang the song of Moses, the servant of God, and the song of the Lamb, saying, “Great and marvelous are your works, Lord God, the Almighty! Righteous and true are your ways, you King of the nations."
+    },
+    {
+      "osisId": "Rev.15.4",
+      "chapter": 15,
+      "number": 4,
+      "original": "τίς οὐ μὴ φοβηθῇ, κύριε, καὶ δοξάσει τὸ ὄνομά σου, ὅτι μόνος ὅσιος; ὅτι πάντα τὰ ἔθνη ἥξουσιν καὶ προσκυνήσουσιν ἐνώπιόν σου, ὅτι τὰ δικαιώματά σου ἐφανερώθησαν.",
+      "omittedInBase": false,
+      "translation": "Who wouldn’t fear you, Lord, and glorify your name? For you only are holy. For all the nations will come and worship before you. For your righteous acts have been revealed.”"
+    },
+    {
+      "osisId": "Rev.15.5",
+      "chapter": 15,
+      "number": 5,
+      "original": "Καὶ μετὰ ταῦτα εἶδον, καὶ ἠνοίγη ὁ ναὸς τῆς σκηνῆς τοῦ μαρτυρίου ἐν τῷ οὐρανῷ,",
+      "omittedInBase": false,
+      "translation": "After these things I looked, and the temple of the tabernacle of the testimony in heaven was opened."
+    },
+    {
+      "osisId": "Rev.15.6",
+      "chapter": 15,
+      "number": 6,
+      "original": "καὶ ἐξῆλθον οἱ ἑπτὰ ἄγγελοι οἱ ἔχοντες τὰς ἑπτὰ πληγὰς ἐκ τοῦ ναοῦ, ἐνδεδυμένοι λίνον καθαρὸν λαμπρὸν καὶ περιεζωσμένοι περὶ τὰ στήθη ζώνας χρυσᾶς.",
+      "omittedInBase": false,
+      "translation": "The seven angels who had the seven plagues came out, clothed with pure, bright linen, and wearing golden sashes around their breasts."
+    },
+    {
+      "osisId": "Rev.15.7",
+      "chapter": 15,
+      "number": 7,
+      "original": "καὶ ἓν ἐκ τῶν τεσσάρων ζῴων ἔδωκεν τοῖς ἑπτὰ ἀγγέλοις ἑπτὰ φιάλας χρυσᾶς γεμούσας τοῦ θυμοῦ τοῦ θεοῦ τοῦ ζῶντος εἰς τοὺς αἰῶνας τῶν αἰώνων.",
+      "omittedInBase": false,
+      "translation": "One of the four living creatures gave to the seven angels seven golden bowls full of the wrath of God, who lives forever and ever."
+    },
+    {
+      "osisId": "Rev.15.8",
+      "chapter": 15,
+      "number": 8,
+      "original": "καὶ ἐγεμίσθη ὁ ναὸς καπνοῦ ἐκ τῆς δόξης τοῦ θεοῦ καὶ ἐκ τῆς δυνάμεως αὐτοῦ, καὶ οὐδεὶς ἐδύνατο εἰσελθεῖν εἰς τὸν ναὸν ἄχρι τελεσθῶσιν αἱ ἑπτὰ πληγαὶ τῶν ἑπτὰ ἀγγέλων.",
+      "omittedInBase": false,
+      "translation": "The temple was filled with smoke from the glory of God, and from his power. No one was able to enter into the temple until the seven plagues of the seven angels would be finished."
+    },
+    {
+      "osisId": "Rev.16.1",
+      "chapter": 16,
+      "number": 1,
+      "original": "Καὶ ἤκουσα μεγάλης φωνῆς ἐκ τοῦ ναοῦ λεγούσης τοῖς ἑπτὰ ἀγγέλοις· Ὑπάγετε καὶ ἐκχέετε τὰς ἑπτὰ φιάλας τοῦ θυμοῦ τοῦ θεοῦ εἰς τὴν γῆν.",
+      "omittedInBase": false,
+      "translation": "I heard a loud voice out of the temple, saying to the seven angels, “Go and pour out the seven bowls of the wrath of God on the earth!”"
+    },
+    {
+      "osisId": "Rev.16.2",
+      "chapter": 16,
+      "number": 2,
+      "original": "Καὶ ἀπῆλθεν ὁ πρῶτος καὶ ἐξέχεεν τὴν φιάλην αὐτοῦ εἰς τὴν γῆν· καὶ ἐγένετο ἕλκος κακὸν καὶ πονηρὸν ἐπὶ τοὺς ἀνθρώπους τοὺς ἔχοντας τὸ χάραγμα τοῦ θηρίου καὶ τοὺς προσκυνοῦντας τῇ εἰκόνι αὐτοῦ.",
+      "omittedInBase": false,
+      "translation": "The first went, and poured out his bowl into the earth, and it became a harmful and evil sore on the people who had the mark of the beast, and who worshiped his image."
+    },
+    {
+      "osisId": "Rev.16.3",
+      "chapter": 16,
+      "number": 3,
+      "original": "Καὶ ὁ δεύτερος ἐξέχεεν τὴν φιάλην αὐτοῦ εἰς τὴν θάλασσαν· καὶ ἐγένετο αἷμα ὡς νεκροῦ, καὶ πᾶσα ψυχὴ ζωῆς ἀπέθανεν τὰ ἐν τῇ θαλάσσῃ.",
+      "omittedInBase": false,
+      "translation": "The second angel poured out his bowl into the sea, and it became blood as of a dead man. Every living thing in the sea died."
+    },
+    {
+      "osisId": "Rev.16.4",
+      "chapter": 16,
+      "number": 4,
+      "original": "Καὶ ὁ τρίτος ἐξέχεεν τὴν φιάλην αὐτοῦ εἰς τοὺς ποταμοὺς καὶ τὰς πηγὰς τῶν ὑδάτων· καὶ ἐγένετο αἷμα.",
+      "omittedInBase": false,
+      "translation": "The third poured out his bowl into the rivers and springs of water, and they became blood."
+    },
+    {
+      "osisId": "Rev.16.5",
+      "chapter": 16,
+      "number": 5,
+      "original": "καὶ ἤκουσα τοῦ ἀγγέλου τῶν ὑδάτων λέγοντος· Δίκαιος εἶ, ὁ ὢν καὶ ὁ ἦν, ὁ ὅσιος, ὅτι ταῦτα ἔκρινας,",
+      "omittedInBase": false,
+      "translation": "I heard the angel of the waters saying, “You are righteous, who are and who were, O Holy One, because you have judged these things."
+    },
+    {
+      "osisId": "Rev.16.6",
+      "chapter": 16,
+      "number": 6,
+      "original": "ὅτι αἷμα ἁγίων καὶ προφητῶν ἐξέχεαν, καὶ αἷμα αὐτοῖς δέδωκας πιεῖν· ἄξιοί εἰσιν.",
+      "omittedInBase": false,
+      "translation": "For they poured out the blood of saints and prophets, and you have given them blood to drink. They deserve this.”"
+    },
+    {
+      "osisId": "Rev.16.7",
+      "chapter": 16,
+      "number": 7,
+      "original": "καὶ ἤκουσα τοῦ θυσιαστηρίου λέγοντος· Ναί, κύριε, ὁ θεός, ὁ παντοκράτωρ, ἀληθιναὶ καὶ δίκαιαι αἱ κρίσεις σου.",
+      "omittedInBase": false,
+      "translation": "I heard the altar saying, “Yes, Lord God, the Almighty, true and righteous are your judgments.”"
+    },
+    {
+      "osisId": "Rev.16.8",
+      "chapter": 16,
+      "number": 8,
+      "original": "Καὶ ὁ τέταρτος ἐξέχεεν τὴν φιάλην αὐτοῦ ἐπὶ τὸν ἥλιον· καὶ ἐδόθη αὐτῷ καυματίσαι τοὺς ἀνθρώπους ἐν πυρί.",
+      "omittedInBase": false,
+      "translation": "The fourth poured out his bowl on the sun, and it was given to him to scorch men with fire."
+    },
+    {
+      "osisId": "Rev.16.9",
+      "chapter": 16,
+      "number": 9,
+      "original": "καὶ ἐκαυματίσθησαν οἱ ἄνθρωποι καῦμα μέγα· καὶ ἐβλασφήμησαν τὸ ὄνομα τοῦ θεοῦ τοῦ ἔχοντος τὴν ἐξουσίαν ἐπὶ τὰς πληγὰς ταύτας, καὶ οὐ μετενόησαν δοῦναι αὐτῷ δόξαν.",
+      "omittedInBase": false,
+      "translation": "People were scorched with great heat, and people blasphemed the name of God who has the power over these plagues. They didn’t repent and give him glory."
+    },
+    {
+      "osisId": "Rev.16.10",
+      "chapter": 16,
+      "number": 10,
+      "original": "Καὶ ὁ πέμπτος ἐξέχεεν τὴν φιάλην αὐτοῦ ἐπὶ τὸν θρόνον τοῦ θηρίου· καὶ ἐγένετο ἡ βασιλεία αὐτοῦ ἐσκοτωμένη, καὶ ἐμασῶντο τὰς γλώσσας αὐτῶν ἐκ τοῦ πόνου,",
+      "omittedInBase": false,
+      "translation": "The fifth poured out his bowl on the throne of the beast, and his kingdom was darkened. They gnawed their tongues because of the pain,"
+    },
+    {
+      "osisId": "Rev.16.11",
+      "chapter": 16,
+      "number": 11,
+      "original": "καὶ ἐβλασφήμησαν τὸν θεὸν τοῦ οὐρανοῦ ἐκ τῶν πόνων αὐτῶν καὶ ἐκ τῶν ἑλκῶν αὐτῶν, καὶ οὐ μετενόησαν ἐκ τῶν ἔργων αὐτῶν.",
+      "omittedInBase": false,
+      "translation": "and they blasphemed the God of heaven because of their pains and their sores. They didn’t repent of their works."
+    },
+    {
+      "osisId": "Rev.16.12",
+      "chapter": 16,
+      "number": 12,
+      "original": "Καὶ ὁ ἕκτος ἐξέχεεν τὴν φιάλην αὐτοῦ ἐπὶ τὸν ποταμὸν τὸν μέγαν τὸν Εὐφράτην· καὶ ἐξηράνθη τὸ ὕδωρ αὐτοῦ, ἵνα ἑτοιμασθῇ ἡ ὁδὸς τῶν βασιλέων τῶν ἀπὸ ἀνατολῆς ἡλίου.",
+      "omittedInBase": false,
+      "translation": "The sixth poured out his bowl on the great river, the Euphrates. Its water was dried up, that the way might be prepared for the kings that come from the sunrise."
+    },
+    {
+      "osisId": "Rev.16.13",
+      "chapter": 16,
+      "number": 13,
+      "original": "καὶ εἶδον ἐκ τοῦ στόματος τοῦ δράκοντος καὶ ἐκ τοῦ στόματος τοῦ θηρίου καὶ ἐκ τοῦ στόματος τοῦ ψευδοπροφήτου πνεύματα τρία ἀκάθαρτα ὡς βάτραχοι·",
+      "omittedInBase": false,
+      "translation": "I saw coming out of the mouth of the dragon, and out of the mouth of the beast, and out of the mouth of the false prophet, three unclean spirits, something like frogs;"
+    },
+    {
+      "osisId": "Rev.16.14",
+      "chapter": 16,
+      "number": 14,
+      "original": "εἰσὶν γὰρ πνεύματα δαιμονίων ποιοῦντα σημεῖα, ἃ ἐκπορεύεται ἐπὶ τοὺς βασιλεῖς τῆς οἰκουμένης ὅλης, συναγαγεῖν αὐτοὺς εἰς τὸν πόλεμον τῆς ἡμέρας τῆς μεγάλης τοῦ θεοῦ τοῦ παντοκράτορος—",
+      "omittedInBase": false,
+      "translation": "for they are spirits of demons, performing signs; which go out to the kings of the whole inhabited earth, to gather them together for the war of that great day of God, the Almighty."
+    },
+    {
+      "osisId": "Rev.16.15",
+      "chapter": 16,
+      "number": 15,
+      "original": "Ἰδοὺ ἔρχομαι ὡς κλέπτης. μακάριος ὁ γρηγορῶν καὶ τηρῶν τὰ ἱμάτια αὐτοῦ, ἵνα μὴ γυμνὸς περιπατῇ καὶ βλέπωσιν τὴν ἀσχημοσύνην αὐτοῦ—",
+      "omittedInBase": false,
+      "translation": "“Behold, I come like a thief. Blessed is he who watches, and keeps his clothes, so that he doesn’t walk naked, and they see his shame.”"
+    },
+    {
+      "osisId": "Rev.16.16",
+      "chapter": 16,
+      "number": 16,
+      "original": "καὶ συνήγαγεν αὐτοὺς εἰς τὸν τόπον τὸν καλούμενον Ἑβραϊστὶ Ἁρμαγεδών.",
+      "omittedInBase": false,
+      "translation": "He gathered them together into the place which is called in Hebrew, “Megiddo”."
+    },
+    {
+      "osisId": "Rev.16.17",
+      "chapter": 16,
+      "number": 17,
+      "original": "Καὶ ὁ ἕβδομος ἐξέχεεν τὴν φιάλην αὐτοῦ ἐπὶ τὸν ἀέρα— καὶ ἐξῆλθεν φωνὴ μεγάλη ἐκ τοῦ ναοῦ ἀπὸ τοῦ θρόνου λέγουσα· Γέγονεν—",
+      "omittedInBase": false,
+      "translation": "The seventh poured out his bowl into the air. A loud voice came out of the temple of heaven, from the throne, saying, “It is done!”"
+    },
+    {
+      "osisId": "Rev.16.18",
+      "chapter": 16,
+      "number": 18,
+      "original": "καὶ ἐγένοντο ἀστραπαὶ καὶ φωναὶ καὶ βρονταί, καὶ σεισμὸς ἐγένετο μέγας, οἷος οὐκ ἐγένετο ἀφʼ οὗ ἄνθρωποι ἐγένοντο ἐπὶ τῆς γῆς τηλικοῦτος σεισμὸς οὕτω μέγας,",
+      "omittedInBase": false,
+      "translation": "There were lightnings, sounds, and thunders; and there was a great earthquake, such as has not happened since there were men on the earth, so great an earthquake, and so mighty."
+    },
+    {
+      "osisId": "Rev.16.19",
+      "chapter": 16,
+      "number": 19,
+      "original": "καὶ ἐγένετο ἡ πόλις ἡ μεγάλη εἰς τρία μέρη, καὶ αἱ πόλεις τῶν ἐθνῶν ἔπεσαν· καὶ Βαβυλὼν ἡ μεγάλη ἐμνήσθη ἐνώπιον τοῦ θεοῦ δοῦναι αὐτῇ τὸ ποτήριον τοῦ οἴνου τοῦ θυμοῦ τῆς ὀργῆς αὐτοῦ·",
+      "omittedInBase": false,
+      "translation": "The great city was divided into three parts, and the cities of the nations fell. Babylon the great was remembered in the sight of God, to give to her the cup of the wine of the fierceness of his wrath."
+    },
+    {
+      "osisId": "Rev.16.20",
+      "chapter": 16,
+      "number": 20,
+      "original": "καὶ πᾶσα νῆσος ἔφυγεν, καὶ ὄρη οὐχ εὑρέθησαν.",
+      "omittedInBase": false,
+      "translation": "Every island fled away, and the mountains were not found."
+    },
+    {
+      "osisId": "Rev.16.21",
+      "chapter": 16,
+      "number": 21,
+      "original": "καὶ χάλαζα μεγάλη ὡς ταλαντιαία καταβαίνει ἐκ τοῦ οὐρανοῦ ἐπὶ τοὺς ἀνθρώπους· καὶ ἐβλασφήμησαν οἱ ἄνθρωποι τὸν θεὸν ἐκ τῆς πληγῆς τῆς χαλάζης, ὅτι μεγάλη ἐστὶν ἡ πληγὴ αὐτῆς σφόδρα.",
+      "omittedInBase": false,
+      "translation": "Great hailstones, about the weight of a talent, came down out of the sky on people. People blasphemed God because of the plague of the hail, for this plague is exceedingly severe."
+    },
+    {
+      "osisId": "Rev.17.1",
+      "chapter": 17,
+      "number": 1,
+      "original": "Καὶ ἦλθεν εἷς ἐκ τῶν ἑπτὰ ἀγγέλων τῶν ἐχόντων τὰς ἑπτὰ φιάλας, καὶ ἐλάλησεν μετʼ ἐμοῦ λέγων· Δεῦρο, δείξω σοι τὸ κρίμα τῆς πόρνης τῆς μεγάλης τῆς καθημένης ἐπὶ ὑδάτων πολλῶν,",
+      "omittedInBase": false,
+      "translation": "One of the seven angels who had the seven bowls came and spoke with me, saying, “Come here. I will show you the judgment of the great prostitute who sits on many waters,"
+    },
+    {
+      "osisId": "Rev.17.2",
+      "chapter": 17,
+      "number": 2,
+      "original": "μεθʼ ἧς ἐπόρνευσαν οἱ βασιλεῖς τῆς γῆς, καὶ ἐμεθύσθησαν οἱ κατοικοῦντες τὴν γῆν ἐκ τοῦ οἴνου τῆς πορνείας αὐτῆς.",
+      "omittedInBase": false,
+      "translation": "with whom the kings of the earth committed sexual immorality. Those who dwell in the earth were made drunken with the wine of her sexual immorality.”"
+    },
+    {
+      "osisId": "Rev.17.3",
+      "chapter": 17,
+      "number": 3,
+      "original": "καὶ ἀπήνεγκέν με εἰς ἔρημον ἐν πνεύματι. καὶ εἶδον γυναῖκα καθημένην ἐπὶ θηρίον κόκκινον, γέμοντα ὀνόματα βλασφημίας, ἔχων κεφαλὰς ἑπτὰ καὶ κέρατα δέκα.",
+      "omittedInBase": false,
+      "translation": "He carried me away in the Spirit into a wilderness. I saw a woman sitting on a scarlet-colored beast, full of blasphemous names, having seven heads and ten horns."
+    },
+    {
+      "osisId": "Rev.17.4",
+      "chapter": 17,
+      "number": 4,
+      "original": "καὶ ἡ γυνὴ ἦν περιβεβλημένη πορφυροῦν καὶ κόκκινον, καὶ κεχρυσωμένη χρυσίῳ καὶ λίθῳ τιμίῳ καὶ μαργαρίταις, ἔχουσα ποτήριον χρυσοῦν ἐν τῇ χειρὶ αὐτῆς γέμον βδελυγμάτων καὶ τὰ ἀκάθαρτα τῆς πορνείας αὐτῆς,",
+      "omittedInBase": false,
+      "translation": "The woman was dressed in purple and scarlet, and decked with gold and precious stones and pearls, having in her hand a golden cup full of abominations and the impurities of the sexual immorality of the earth."
+    },
+    {
+      "osisId": "Rev.17.5",
+      "chapter": 17,
+      "number": 5,
+      "original": "καὶ ἐπὶ τὸ μέτωπον αὐτῆς ὄνομα γεγραμμένον, μυστήριον, Βαβυλὼν ἡ μεγάλη, ἡ μήτηρ τῶν πορνῶν καὶ τῶν βδελυγμάτων τῆς γῆς.",
+      "omittedInBase": false,
+      "translation": "And on her forehead a name was written, “MYSTERY, BABYLON THE GREAT, THE MOTHER OF THE PROSTITUTES AND OF THE ABOMINATIONS OF THE EARTH.”"
+    },
+    {
+      "osisId": "Rev.17.6",
+      "chapter": 17,
+      "number": 6,
+      "original": "καὶ εἶδον τὴν γυναῖκα μεθύουσαν ἐκ τοῦ αἵματος τῶν ἁγίων καὶ ἐκ τοῦ αἵματος τῶν μαρτύρων Ἰησοῦ. Καὶ ἐθαύμασα ἰδὼν αὐτὴν θαῦμα μέγα·",
+      "omittedInBase": false,
+      "translation": "I saw the woman drunken with the blood of the saints, and with the blood of the martyrs of Jesus. When I saw her, I wondered with great amazement."
+    },
+    {
+      "osisId": "Rev.17.7",
+      "chapter": 17,
+      "number": 7,
+      "original": "καὶ εἶπέν μοι ὁ ἄγγελος· Διὰ τί ἐθαύμασας; ἐγὼ ἐρῶ σοι τὸ μυστήριον τῆς γυναικὸς καὶ τοῦ θηρίου τοῦ βαστάζοντος αὐτήν, τοῦ ἔχοντος τὰς ἑπτὰ κεφαλὰς καὶ τὰ δέκα κέρατα·",
+      "omittedInBase": false,
+      "translation": "The angel said to me, “Why do you wonder? I will tell you the mystery of the woman, and of the beast that carries her, which has the seven heads and the ten horns."
+    },
+    {
+      "osisId": "Rev.17.8",
+      "chapter": 17,
+      "number": 8,
+      "original": "τὸ θηρίον ὃ εἶδες ἦν καὶ οὐκ ἔστιν, καὶ μέλλει ἀναβαίνειν ἐκ τῆς ἀβύσσου, καὶ εἰς ἀπώλειαν ὑπάγει· καὶ θαυμασθήσονται οἱ κατοικοῦντες ἐπὶ τῆς γῆς, ὧν οὐ γέγραπται τὸ ὄνομα ἐπὶ τὸ βιβλίον τῆς ζωῆς ἀπὸ καταβολῆς κόσμου, βλεπόντων τὸ θηρίον ὅτι ἦν καὶ οὐκ ἔστιν καὶ παρέσται.",
+      "omittedInBase": false,
+      "translation": "The beast that you saw was, and is not; and is about to come up out of the abyss and to go into destruction. Those who dwell on the earth and whose names have not been written in the book of life from the foundation of the world will marvel when they see that the beast was, and is not, and shall be present."
+    },
+    {
+      "osisId": "Rev.17.9",
+      "chapter": 17,
+      "number": 9,
+      "original": "Ὧδε ὁ νοῦς ὁ ἔχων σοφίαν. αἱ ἑπτὰ κεφαλαὶ ἑπτὰ ὄρη εἰσίν, ὅπου ἡ γυνὴ κάθηται ἐπʼ αὐτῶν. καὶ βασιλεῖς ἑπτά εἰσιν·",
+      "omittedInBase": false,
+      "translation": "Here is the mind that has wisdom. The seven heads are seven mountains on which the woman sits."
+    },
+    {
+      "osisId": "Rev.17.10",
+      "chapter": 17,
+      "number": 10,
+      "original": "οἱ πέντε ἔπεσαν, ὁ εἷς ἔστιν, ὁ ἄλλος οὔπω ἦλθεν, καὶ ὅταν ἔλθῃ ὀλίγον αὐτὸν δεῖ μεῖναι,",
+      "omittedInBase": false,
+      "translation": "They are seven kings. Five have fallen, the one is, the other has not yet come. When he comes, he must continue a little while."
+    },
+    {
+      "osisId": "Rev.17.11",
+      "chapter": 17,
+      "number": 11,
+      "original": "καὶ τὸ θηρίον ὃ ἦν καὶ οὐκ ἔστιν. καὶ αὐτὸς ὄγδοός ἐστιν καὶ ἐκ τῶν ἑπτά ἐστιν, καὶ εἰς ἀπώλειαν ὑπάγει.",
+      "omittedInBase": false,
+      "translation": "The beast that was, and is not, is himself also an eighth, and is of the seven; and he goes to destruction."
+    },
+    {
+      "osisId": "Rev.17.12",
+      "chapter": 17,
+      "number": 12,
+      "original": "καὶ τὰ δέκα κέρατα ἃ εἶδες δέκα βασιλεῖς εἰσιν, οἵτινες βασιλείαν οὔπω ἔλαβον, ἀλλὰ ἐξουσίαν ὡς βασιλεῖς μίαν ὥραν λαμβάνουσιν μετὰ τοῦ θηρίου.",
+      "omittedInBase": false,
+      "translation": "The ten horns that you saw are ten kings who have received no kingdom as yet, but they receive authority as kings with the beast for one hour."
+    },
+    {
+      "osisId": "Rev.17.13",
+      "chapter": 17,
+      "number": 13,
+      "original": "οὗτοι μίαν γνώμην ἔχουσιν, καὶ τὴν δύναμιν καὶ ἐξουσίαν αὐτῶν τῷ θηρίῳ διδόασιν.",
+      "omittedInBase": false,
+      "translation": "These have one mind, and they give their power and authority to the beast."
+    },
+    {
+      "osisId": "Rev.17.14",
+      "chapter": 17,
+      "number": 14,
+      "original": "οὗτοι μετὰ τοῦ ἀρνίου πολεμήσουσιν, καὶ τὸ ἀρνίον νικήσει αὐτούς, ὅτι κύριος κυρίων ἐστὶν καὶ βασιλεὺς βασιλέων, καὶ οἱ μετʼ αὐτοῦ κλητοὶ καὶ ἐκλεκτοὶ καὶ πιστοί.",
+      "omittedInBase": false,
+      "translation": "These will war against the Lamb, and the Lamb will overcome them, for he is Lord of lords, and King of kings, and those who are with him are called chosen and faithful.”"
+    },
+    {
+      "osisId": "Rev.17.15",
+      "chapter": 17,
+      "number": 15,
+      "original": "Καὶ λέγει μοι· Τὰ ὕδατα ἃ εἶδες, οὗ ἡ πόρνη κάθηται, λαοὶ καὶ ὄχλοι εἰσὶν καὶ ἔθνη καὶ γλῶσσαι.",
+      "omittedInBase": false,
+      "translation": "He said to me, “The waters which you saw, where the prostitute sits, are peoples, multitudes, nations, and languages."
+    },
+    {
+      "osisId": "Rev.17.16",
+      "chapter": 17,
+      "number": 16,
+      "original": "καὶ τὰ δέκα κέρατα ἃ εἶδες καὶ τὸ θηρίον, οὗτοι μισήσουσι τὴν πόρνην, καὶ ἠρημωμένην ποιήσουσιν αὐτὴν καὶ γυμνήν, καὶ τὰς σάρκας αὐτῆς φάγονται, καὶ αὐτὴν κατακαύσουσιν ἐν πυρί·",
+      "omittedInBase": false,
+      "translation": "The ten horns which you saw, and the beast, these will hate the prostitute, will make her desolate, will strip her naked, will eat her flesh, and will burn her utterly with fire."
+    },
+    {
+      "osisId": "Rev.17.17",
+      "chapter": 17,
+      "number": 17,
+      "original": "ὁ γὰρ θεὸς ἔδωκεν εἰς τὰς καρδίας αὐτῶν ποιῆσαι τὴν γνώμην αὐτοῦ, καὶ ποιῆσαι μίαν γνώμην καὶ δοῦναι τὴν βασιλείαν αὐτῶν τῷ θηρίῳ, ἄχρι τελεσθήσονται οἱ λόγοι τοῦ θεοῦ.",
+      "omittedInBase": false,
+      "translation": "For God has put in their hearts to do what he has in mind, to be of one mind, and to give their kingdom to the beast, until the words of God should be accomplished."
+    },
+    {
+      "osisId": "Rev.17.18",
+      "chapter": 17,
+      "number": 18,
+      "original": "καὶ ἡ γυνὴ ἣν εἶδες ἔστιν ἡ πόλις ἡ μεγάλη ἡ ἔχουσα βασιλείαν ἐπὶ τῶν βασιλέων τῆς γῆς.",
+      "omittedInBase": false,
+      "translation": "The woman whom you saw is the great city, which reigns over the kings of the earth.”"
+    },
+    {
+      "osisId": "Rev.18.1",
+      "chapter": 18,
+      "number": 1,
+      "original": "Μετὰ ταῦτα εἶδον ἄλλον ἄγγελον καταβαίνοντα ἐκ τοῦ οὐρανοῦ, ἔχοντα ἐξουσίαν μεγάλην, καὶ ἡ γῆ ἐφωτίσθη ἐκ τῆς δόξης αὐτοῦ.",
+      "omittedInBase": false,
+      "translation": "After these things, I saw another angel coming down out of the sky, having great authority. The earth was illuminated with his glory."
+    },
+    {
+      "osisId": "Rev.18.2",
+      "chapter": 18,
+      "number": 2,
+      "original": "καὶ ἔκραξεν ἐν ἰσχυρᾷ φωνῇ λέγων· Ἔπεσεν, ἔπεσεν Βαβυλὼν ἡ μεγάλη, καὶ ἐγένετο κατοικητήριον δαιμονίων καὶ φυλακὴ παντὸς πνεύματος ἀκαθάρτου καὶ φυλακὴ παντὸς ὀρνέου ἀκαθάρτου καὶ φυλακὴ παντὸς θηρίου ἀκαθάρτου καὶ μεμισημένου,",
+      "omittedInBase": false,
+      "translation": "He cried with a mighty voice, saying, “Fallen, fallen is Babylon the great, and she has become a habitation of demons, a prison of every unclean spirit, and a prison of every unclean and hateful bird!"
+    },
+    {
+      "osisId": "Rev.18.3",
+      "chapter": 18,
+      "number": 3,
+      "original": "ὅτι ἐκ τοῦ οἴνου τοῦ θυμοῦ τῆς πορνείας αὐτῆς πέπτωκαν πάντα τὰ ἔθνη, καὶ οἱ βασιλεῖς τῆς γῆς μετʼ αὐτῆς ἐπόρνευσαν, καὶ οἱ ἔμποροι τῆς γῆς ἐκ τῆς δυνάμεως τοῦ στρήνους αὐτῆς ἐπλούτησαν.",
+      "omittedInBase": false,
+      "translation": "For all the nations have drunk of the wine of the wrath of her sexual immorality, the kings of the earth committed sexual immorality with her, and the merchants of the earth grew rich from the abundance of her luxury.”"
+    },
+    {
+      "osisId": "Rev.18.4",
+      "chapter": 18,
+      "number": 4,
+      "original": "Καὶ ἤκουσα ἄλλην φωνὴν ἐκ τοῦ οὐρανοῦ λέγουσαν· Ἐξέλθατε, ὁ λαός μου, ἐξ αὐτῆς, ἵνα μὴ συγκοινωνήσητε ταῖς ἁμαρτίαις αὐτῆς, καὶ ἐκ τῶν πληγῶν αὐτῆς ἵνα μὴ λάβητε·",
+      "omittedInBase": false,
+      "translation": "I heard another voice from heaven, saying, “Come out of her, my people, that you have no participation in her sins, and that you don’t receive of her plagues,"
+    },
+    {
+      "osisId": "Rev.18.5",
+      "chapter": 18,
+      "number": 5,
+      "original": "ὅτι ἐκολλήθησαν αὐτῆς αἱ ἁμαρτίαι ἄχρι τοῦ οὐρανοῦ, καὶ ἐμνημόνευσεν ὁ θεὸς τὰ ἀδικήματα αὐτῆς.",
+      "omittedInBase": false,
+      "translation": "for her sins have reached to the sky, and God has remembered her iniquities."
+    },
+    {
+      "osisId": "Rev.18.6",
+      "chapter": 18,
+      "number": 6,
+      "original": "ἀπόδοτε αὐτῇ ὡς καὶ αὐτὴ ἀπέδωκεν, καὶ διπλώσατε τὰ διπλᾶ κατὰ τὰ ἔργα αὐτῆς· ἐν τῷ ποτηρίῳ ᾧ ἐκέρασεν κεράσατε αὐτῇ διπλοῦν·",
+      "omittedInBase": false,
+      "translation": "Return to her just as she returned, and repay her double as she did, and according to her works. In the cup which she mixed, mix to her double."
+    },
+    {
+      "osisId": "Rev.18.7",
+      "chapter": 18,
+      "number": 7,
+      "original": "ὅσα ἐδόξασεν αὑτὴν καὶ ἐστρηνίασεν, τοσοῦτον δότε αὐτῇ βασανισμὸν καὶ πένθος. ὅτι ἐν τῇ καρδίᾳ αὐτῆς λέγει ὅτι Κάθημαι βασίλισσα, καὶ χήρα οὐκ εἰμί, καὶ πένθος οὐ μὴ ἴδω.",
+      "omittedInBase": false,
+      "translation": "However much she glorified herself, and grew wanton, so much give her of torment and mourning. For she says in her heart, ‘I sit a queen, and am no widow, and will in no way see mourning.’"
+    },
+    {
+      "osisId": "Rev.18.8",
+      "chapter": 18,
+      "number": 8,
+      "original": "διὰ τοῦτο ἐν μιᾷ ἡμέρᾳ ἥξουσιν αἱ πληγαὶ αὐτῆς, θάνατος καὶ πένθος καὶ λιμός, καὶ ἐν πυρὶ κατακαυθήσεται· ὅτι ἰσχυρὸς κύριος ὁ θεὸς ὁ κρίνας αὐτήν.",
+      "omittedInBase": false,
+      "translation": "Therefore in one day her plagues will come: death, mourning, and famine; and she will be utterly burned with fire; for the Lord God who has judged her is strong."
+    },
+    {
+      "osisId": "Rev.18.9",
+      "chapter": 18,
+      "number": 9,
+      "original": "Καὶ κλαύσουσιν καὶ κόψονται ἐπʼ αὐτὴν οἱ βασιλεῖς τῆς γῆς οἱ μετʼ αὐτῆς πορνεύσαντες καὶ στρηνιάσαντες, ὅταν βλέπωσιν τὸν καπνὸν τῆς πυρώσεως αὐτῆς,",
+      "omittedInBase": false,
+      "translation": "The kings of the earth who committed sexual immorality and lived wantonly with her will weep and wail over her, when they look at the smoke of her burning,"
+    },
+    {
+      "osisId": "Rev.18.10",
+      "chapter": 18,
+      "number": 10,
+      "original": "ἀπὸ μακρόθεν ἑστηκότες διὰ τὸν φόβον τοῦ βασανισμοῦ αὐτῆς λέγοντες· Οὐαὶ οὐαί, ἡ πόλις ἡ μεγάλη, Βαβυλὼν ἡ πόλις ἡ ἰσχυρά, ὅτι μιᾷ ὥρᾳ ἦλθεν ἡ κρίσις σου.",
+      "omittedInBase": false,
+      "translation": "standing far away for the fear of her torment, saying, ‘Woe, woe, the great city, Babylon, the strong city! For your judgment has come in one hour.’"
+    },
+    {
+      "osisId": "Rev.18.11",
+      "chapter": 18,
+      "number": 11,
+      "original": "Καὶ οἱ ἔμποροι τῆς γῆς κλαίουσιν καὶ πενθοῦσιν ἐπʼ αὐτήν, ὅτι τὸν γόμον αὐτῶν οὐδεὶς ἀγοράζει οὐκέτι,",
+      "omittedInBase": false,
+      "translation": "The merchants of the earth weep and mourn over her, for no one buys their merchandise any more:"
+    },
+    {
+      "osisId": "Rev.18.12",
+      "chapter": 18,
+      "number": 12,
+      "original": "γόμον χρυσοῦ καὶ ἀργύρου καὶ λίθου τιμίου καὶ μαργαριτῶν καὶ βυσσίνου καὶ πορφύρας καὶ σιρικοῦ καὶ κοκκίνου, καὶ πᾶν ξύλον θύϊνον καὶ πᾶν σκεῦος ἐλεφάντινον καὶ πᾶν σκεῦος ἐκ ξύλου τιμιωτάτου καὶ χαλκοῦ καὶ σιδήρου καὶ μαρμάρου,",
+      "omittedInBase": false,
+      "translation": "merchandise of gold, silver, precious stones, pearls, fine linen, purple, silk, scarlet, all expensive wood, every vessel of ivory, every vessel made of most precious wood, and of brass, and iron, and marble;"
+    },
+    {
+      "osisId": "Rev.18.13",
+      "chapter": 18,
+      "number": 13,
+      "original": "καὶ κιννάμωμον καὶ ἄμωμον καὶ θυμιάματα καὶ μύρον καὶ λίβανον καὶ οἶνον καὶ ἔλαιον καὶ σεμίδαλιν καὶ σῖτον καὶ κτήνη καὶ πρόβατα, καὶ ἵππων καὶ ῥεδῶν καὶ σωμάτων, καὶ ψυχὰς ἀνθρώπων.",
+      "omittedInBase": false,
+      "translation": "and cinnamon, incense, perfume, frankincense, wine, olive oil, fine flour, wheat, sheep, horses, chariots, and people’s bodies and souls."
+    },
+    {
+      "osisId": "Rev.18.14",
+      "chapter": 18,
+      "number": 14,
+      "original": "καὶ ἡ ὀπώρα σου τῆς ἐπιθυμίας τῆς ψυχῆς ἀπῆλθεν ἀπὸ σοῦ, καὶ πάντα τὰ λιπαρὰ καὶ τὰ λαμπρὰ ἀπώλετο ἀπὸ σοῦ, καὶ οὐκέτι οὐ μὴ αὐτὰ εὑρήσουσιν.",
+      "omittedInBase": false,
+      "translation": "The fruits which your soul lusted after have been lost to you. All things that were dainty and sumptuous have perished from you, and you will find them no more at all."
+    },
+    {
+      "osisId": "Rev.18.15",
+      "chapter": 18,
+      "number": 15,
+      "original": "οἱ ἔμποροι τούτων, οἱ πλουτήσαντες ἀπʼ αὐτῆς, ἀπὸ μακρόθεν στήσονται διὰ τὸν φόβον τοῦ βασανισμοῦ αὐτῆς κλαίοντες καὶ πενθοῦντες,",
+      "omittedInBase": false,
+      "translation": "The merchants of these things, who were made rich by her, will stand far away for the fear of her torment, weeping and mourning,"
+    },
+    {
+      "osisId": "Rev.18.16",
+      "chapter": 18,
+      "number": 16,
+      "original": "λέγοντες· Οὐαὶ οὐαί, ἡ πόλις ἡ μεγάλη, ἡ περιβεβλημένη βύσσινον καὶ πορφυροῦν καὶ κόκκινον καὶ κεχρυσωμένη χρυσίῳ καὶ λίθῳ τιμίῳ καὶ μαργαρίτῃ,",
+      "omittedInBase": false,
+      "translation": "saying, ‘Woe, woe, the great city, she who was dressed in fine linen, purple, and scarlet, and decked with gold and precious stones and pearls!"
+    },
+    {
+      "osisId": "Rev.18.17",
+      "chapter": 18,
+      "number": 17,
+      "original": "ὅτι μιᾷ ὥρᾳ ἠρημώθη ὁ τοσοῦτος πλοῦτος. Καὶ πᾶς κυβερνήτης καὶ πᾶς ὁ ἐπὶ τόπον πλέων, καὶ ναῦται καὶ ὅσοι τὴν θάλασσαν ἐργάζονται, ἀπὸ μακρόθεν ἔστησαν",
+      "omittedInBase": false,
+      "translation": "For in an hour such great riches are made desolate.’ Every ship master, and everyone who sails anywhere, and mariners, and as many as gain their living by sea, stood far away,"
+    },
+    {
+      "osisId": "Rev.18.18",
+      "chapter": 18,
+      "number": 18,
+      "original": "καὶ ἔκραξαν βλέποντες τὸν καπνὸν τῆς πυρώσεως αὐτῆς λέγοντες· Τίς ὁμοία τῇ πόλει τῇ μεγάλῃ;",
+      "omittedInBase": false,
+      "translation": "and cried out as they looked at the smoke of her burning, saying, ‘What is like the great city?’"
+    },
+    {
+      "osisId": "Rev.18.19",
+      "chapter": 18,
+      "number": 19,
+      "original": "καὶ ἔβαλον χοῦν ἐπὶ τὰς κεφαλὰς αὐτῶν καὶ ἔκραξαν κλαίοντες καὶ πενθοῦντες λέγοντες· Οὐαὶ οὐαί, ἡ πόλις ἡ μεγάλη, ἐν ᾗ ἐπλούτησαν πάντες οἱ ἔχοντες τὰ πλοῖα ἐν τῇ θαλάσσῃ ἐκ τῆς τιμιότητος αὐτῆς, ὅτι μιᾷ ὥρᾳ ἠρημώθη.",
+      "omittedInBase": false,
+      "translation": "They cast dust on their heads, and cried, weeping and mourning, saying, ‘Woe, woe, the great city, in which all who had their ships in the sea were made rich by reason of her great wealth!’ For she is made desolate in one hour."
+    },
+    {
+      "osisId": "Rev.18.20",
+      "chapter": 18,
+      "number": 20,
+      "original": "Εὐφραίνου ἐπʼ αὐτῇ, οὐρανέ, καὶ οἱ ἅγιοι καὶ οἱ ἀπόστολοι καὶ οἱ προφῆται, ὅτι ἔκρινεν ὁ θεὸς τὸ κρίμα ὑμῶν ἐξ αὐτῆς.",
+      "omittedInBase": false,
+      "translation": "“Rejoice over her, O heaven, you saints, apostles, and prophets; for God has judged your judgment on her.”"
+    },
+    {
+      "osisId": "Rev.18.21",
+      "chapter": 18,
+      "number": 21,
+      "original": "Καὶ ἦρεν εἷς ἄγγελος ἰσχυρὸς λίθον ὡς μύλινον μέγαν, καὶ ἔβαλεν εἰς τὴν θάλασσαν λέγων· Οὕτως ὁρμήματι βληθήσεται Βαβυλὼν ἡ μεγάλη πόλις, καὶ οὐ μὴ εὑρεθῇ ἔτι.",
+      "omittedInBase": false,
+      "translation": "A mighty angel took up a stone like a great millstone and cast it into the sea, saying, “Thus with violence will Babylon, the great city, be thrown down, and will be found no more at all."
+    },
+    {
+      "osisId": "Rev.18.22",
+      "chapter": 18,
+      "number": 22,
+      "original": "καὶ φωνὴ κιθαρῳδῶν καὶ μουσικῶν καὶ αὐλητῶν καὶ σαλπιστῶν οὐ μὴ ἀκουσθῇ ἐν σοὶ ἔτι, καὶ πᾶς τεχνίτης πάσης τέχνης οὐ μὴ εὑρεθῇ ἐν σοὶ ἔτι, καὶ φωνὴ μύλου οὐ μὴ ἀκουσθῇ ἐν σοὶ ἔτι,",
+      "omittedInBase": false,
+      "translation": "The voice of harpists, minstrels, flute players, and trumpeters will be heard no more at all in you. No craftsman, of whatever craft, will be found any more at all in you. The sound of a mill will be heard no more at all in you."
+    },
+    {
+      "osisId": "Rev.18.23",
+      "chapter": 18,
+      "number": 23,
+      "original": "καὶ φῶς λύχνου οὐ μὴ φάνῃ ἐν σοὶ ἔτι, καὶ φωνὴ νυμφίου καὶ νύμφης οὐ μὴ ἀκουσθῇ ἐν σοὶ ἔτι· ὅτι οἱ ἔμποροί σου ἦσαν οἱ μεγιστᾶνες τῆς γῆς, ὅτι ἐν τῇ φαρμακείᾳ σου ἐπλανήθησαν πάντα τὰ ἔθνη,",
+      "omittedInBase": false,
+      "translation": "The light of a lamp will shine no more at all in you. The voice of the bridegroom and of the bride will be heard no more at all in you; for your merchants were the princes of the earth; for with your sorcery all the nations were deceived."
+    },
+    {
+      "osisId": "Rev.18.24",
+      "chapter": 18,
+      "number": 24,
+      "original": "καὶ ἐν αὐτῇ αἷμα προφητῶν καὶ ἁγίων εὑρέθη καὶ πάντων τῶν ἐσφαγμένων ἐπὶ τῆς γῆς.",
+      "omittedInBase": false,
+      "translation": "In her was found the blood of prophets and of saints, and of all who have been slain on the earth.”"
+    },
+    {
+      "osisId": "Rev.19.1",
+      "chapter": 19,
+      "number": 1,
+      "original": "Μετὰ ταῦτα ἤκουσα ὡς φωνὴν μεγάλην ὄχλου πολλοῦ ἐν τῷ οὐρανῷ λεγόντων· Ἁλληλουϊά· ἡ σωτηρία καὶ ἡ δόξα καὶ ἡ δύναμις τοῦ θεοῦ ἡμῶν,",
+      "omittedInBase": false,
+      "translation": "After these things I heard something like a loud voice of a great multitude in heaven, saying, “Hallelujah! Salvation, power, and glory belong to our God;"
+    },
+    {
+      "osisId": "Rev.19.2",
+      "chapter": 19,
+      "number": 2,
+      "original": "ὅτι ἀληθιναὶ καὶ δίκαιαι αἱ κρίσεις αὐτοῦ· ὅτι ἔκρινεν τὴν πόρνην τὴν μεγάλην ἥτις ἔφθειρεν τὴν γῆν ἐν τῇ πορνείᾳ αὐτῆς, καὶ ἐξεδίκησεν τὸ αἷμα τῶν δούλων αὐτοῦ ἐκ χειρὸς αὐτῆς.",
+      "omittedInBase": false,
+      "translation": "for his judgments are true and righteous. For he has judged the great prostitute, who corrupted the earth with her sexual immorality, and he has avenged the blood of his servants at her hand.”"
+    },
+    {
+      "osisId": "Rev.19.3",
+      "chapter": 19,
+      "number": 3,
+      "original": "καὶ δεύτερον εἴρηκαν· Ἁλληλουϊά· καὶ ὁ καπνὸς αὐτῆς ἀναβαίνει εἰς τοὺς αἰῶνας τῶν αἰώνων.",
+      "omittedInBase": false,
+      "translation": "A second said, “Hallelujah! Her smoke goes up forever and ever.”"
+    },
+    {
+      "osisId": "Rev.19.4",
+      "chapter": 19,
+      "number": 4,
+      "original": "καὶ ἔπεσαν οἱ πρεσβύτεροι οἱ εἴκοσι τέσσαρες καὶ τὰ τέσσαρα ζῷα, καὶ προσεκύνησαν τῷ θεῷ τῷ καθημένῳ ἐπὶ τῷ θρόνῳ λέγοντες· Ἀμήν, Ἁλληλουϊά.",
+      "omittedInBase": false,
+      "translation": "The twenty-four elders and the four living creatures fell down and worshiped God who sits on the throne, saying, “Amen! Hallelujah!”"
+    },
+    {
+      "osisId": "Rev.19.5",
+      "chapter": 19,
+      "number": 5,
+      "original": "Καὶ φωνὴ ἀπὸ τοῦ θρόνου ἐξῆλθεν λέγουσα· Αἰνεῖτε τῷ θεῷ ἡμῶν, πάντες οἱ δοῦλοι αὐτοῦ, καὶ οἱ φοβούμενοι αὐτόν, οἱ μικροὶ καὶ οἱ μεγάλοι.",
+      "omittedInBase": false,
+      "translation": "A voice came from the throne, saying, “Give praise to our God, all you his servants, you who fear him, the small and the great!”"
+    },
+    {
+      "osisId": "Rev.19.6",
+      "chapter": 19,
+      "number": 6,
+      "original": "καὶ ἤκουσα ὡς φωνὴν ὄχλου πολλοῦ καὶ ὡς φωνὴν ὑδάτων πολλῶν καὶ ὡς φωνὴν βροντῶν ἰσχυρῶν, λεγόντων· Ἁλληλουϊά, ὅτι ἐβασίλευσεν κύριος, ὁ θεός, ὁ παντοκράτωρ.",
+      "omittedInBase": false,
+      "translation": "I heard something like the voice of a great multitude, and like the voice of many waters, and like the voice of mighty thunders, saying, “Hallelujah! For the Lord our God, the Almighty, reigns!"
+    },
+    {
+      "osisId": "Rev.19.7",
+      "chapter": 19,
+      "number": 7,
+      "original": "χαίρωμεν καὶ ἀγαλλιῶμεν, καὶ δώσομεν τὴν δόξαν αὐτῷ, ὅτι ἦλθεν ὁ γάμος τοῦ ἀρνίου, καὶ ἡ γυνὴ αὐτοῦ ἡτοίμασεν ἑαυτήν,",
+      "omittedInBase": false,
+      "translation": "Let’s rejoice and be exceedingly glad, and let’s give the glory to him. For the wedding of the Lamb has come, and his wife has made herself ready.”"
+    },
+    {
+      "osisId": "Rev.19.8",
+      "chapter": 19,
+      "number": 8,
+      "original": "καὶ ἐδόθη αὐτῇ ἵνα περιβάληται βύσσινον λαμπρὸν καθαρόν, τὸ γὰρ βύσσινον τὰ δικαιώματα τῶν ἁγίων ἐστίν.",
+      "omittedInBase": false,
+      "translation": "It was given to her that she would array herself in bright, pure, fine linen: for the fine linen is the righteous acts of the saints."
+    },
+    {
+      "osisId": "Rev.19.9",
+      "chapter": 19,
+      "number": 9,
+      "original": "Καὶ λέγει μοι· Γράψον· Μακάριοι οἱ εἰς τὸ δεῖπνον τοῦ γάμου τοῦ ἀρνίου κεκλημένοι. καὶ λέγει μοι· Οὗτοι οἱ λόγοι ἀληθινοὶ τοῦ θεοῦ εἰσιν.",
+      "omittedInBase": false,
+      "translation": "He said to me, “Write, ‘Blessed are those who are invited to the wedding supper of the Lamb.’ ” He said to me, “These are true words of God.”"
+    },
+    {
+      "osisId": "Rev.19.10",
+      "chapter": 19,
+      "number": 10,
+      "original": "καὶ ἔπεσα ἔμπροσθεν τῶν ποδῶν αὐτοῦ προσκυνῆσαι αὐτῷ. καὶ λέγει μοι· Ὅρα μή· σύνδουλός σού εἰμι καὶ τῶν ἀδελφῶν σου τῶν ἐχόντων τὴν μαρτυρίαν Ἰησοῦ· τῷ θεῷ προσκύνησον· ἡ γὰρ μαρτυρία Ἰησοῦ ἐστιν τὸ πνεῦμα τῆς προφητείας.",
+      "omittedInBase": false,
+      "translation": "I fell down before his feet to worship him. He said to me, “Look! Don’t do it! I am a fellow bondservant with you and with your brothers who hold the testimony of Jesus. Worship God, for the testimony of Jesus is the Spirit of Prophecy.”"
+    },
+    {
+      "osisId": "Rev.19.11",
+      "chapter": 19,
+      "number": 11,
+      "original": "Καὶ εἶδον τὸν οὐρανὸν ἠνεῳγμένον, καὶ ἰδοὺ ἵππος λευκός, καὶ ὁ καθήμενος ἐπʼ αὐτὸν πιστὸς καλούμενος καὶ ἀληθινός, καὶ ἐν δικαιοσύνῃ κρίνει καὶ πολεμεῖ.",
+      "omittedInBase": false,
+      "translation": "I saw the heaven opened, and behold, a white horse, and he who sat on it is called Faithful and True. In righteousness he judges and makes war."
+    },
+    {
+      "osisId": "Rev.19.12",
+      "chapter": 19,
+      "number": 12,
+      "original": "οἱ δὲ ὀφθαλμοὶ αὐτοῦ φλὸξ πυρός, καὶ ἐπὶ τὴν κεφαλὴν αὐτοῦ διαδήματα πολλά, ἔχων ὄνομα γεγραμμένον ὃ οὐδεὶς οἶδεν εἰ μὴ αὐτός,",
+      "omittedInBase": false,
+      "translation": "His eyes are a flame of fire, and on his head are many crowns. He has names written and a name written which no one knows but he himself."
+    },
+    {
+      "osisId": "Rev.19.13",
+      "chapter": 19,
+      "number": 13,
+      "original": "καὶ περιβεβλημένος ἱμάτιον βεβαμμένον αἵματι, καὶ κέκληται τὸ ὄνομα αὐτοῦ ὁ Λόγος τοῦ Θεοῦ.",
+      "omittedInBase": false,
+      "translation": "He is clothed in a garment sprinkled with blood. His name is called “The Word of God.”"
+    },
+    {
+      "osisId": "Rev.19.14",
+      "chapter": 19,
+      "number": 14,
+      "original": "καὶ τὰ στρατεύματα τὰ ἐν τῷ οὐρανῷ ἠκολούθει αὐτῷ ἐφʼ ἵπποις λευκοῖς, ἐνδεδυμένοι βύσσινον λευκὸν καθαρόν.",
+      "omittedInBase": false,
+      "translation": "The armies which are in heaven followed him on white horses, clothed in white, pure, fine linen."
+    },
+    {
+      "osisId": "Rev.19.15",
+      "chapter": 19,
+      "number": 15,
+      "original": "καὶ ἐκ τοῦ στόματος αὐτοῦ ἐκπορεύεται ῥομφαία ὀξεῖα, ἵνα ἐν αὐτῇ πατάξῃ τὰ ἔθνη, καὶ αὐτὸς ποιμανεῖ αὐτοὺς ἐν ῥάβδῳ σιδηρᾷ· καὶ αὐτὸς πατεῖ τὴν ληνὸν τοῦ οἴνου τοῦ θυμοῦ τῆς ὀργῆς τοῦ θεοῦ τοῦ παντοκράτορος.",
+      "omittedInBase": false,
+      "translation": "Out of his mouth proceeds a sharp, double-edged sword, that with it he should strike the nations. He will rule them with an iron rod. He treads the wine press of the fierceness of the wrath of God, the Almighty."
+    },
+    {
+      "osisId": "Rev.19.16",
+      "chapter": 19,
+      "number": 16,
+      "original": "καὶ ἔχει ἐπὶ τὸ ἱμάτιον καὶ ἐπὶ τὸν μηρὸν αὐτοῦ ὄνομα γεγραμμένον· Βασιλεὺς βασιλέων καὶ κύριος κυρίων.",
+      "omittedInBase": false,
+      "translation": "He has on his garment and on his thigh a name written, “KING OF KINGS, AND LORD OF LORDS.”"
+    },
+    {
+      "osisId": "Rev.19.17",
+      "chapter": 19,
+      "number": 17,
+      "original": "Καὶ εἶδον ἕνα ἄγγελον ἑστῶτα ἐν τῷ ἡλίῳ, καὶ ἔκραξεν φωνῇ μεγάλῃ λέγων πᾶσι τοῖς ὀρνέοις τοῖς πετομένοις ἐν μεσουρανήματι· Δεῦτε συνάχθητε εἰς τὸ δεῖπνον τὸ μέγα τοῦ θεοῦ,",
+      "omittedInBase": false,
+      "translation": "I saw an angel standing in the sun. He cried with a loud voice, saying to all the birds that fly in the sky, “Come! Be gathered together to the great supper of God,"
+    },
+    {
+      "osisId": "Rev.19.18",
+      "chapter": 19,
+      "number": 18,
+      "original": "ἵνα φάγητε σάρκας βασιλέων καὶ σάρκας χιλιάρχων καὶ σάρκας ἰσχυρῶν καὶ σάρκας ἵππων καὶ τῶν καθημένων ἐπʼ αὐτῶν, καὶ σάρκας πάντων ἐλευθέρων τε καὶ δούλων καὶ μικρῶν καὶ μεγάλων.",
+      "omittedInBase": false,
+      "translation": "that you may eat the flesh of kings, the flesh of captains, the flesh of mighty men, and the flesh of horses and of those who sit on them, and the flesh of all men, both free and slave, small and great.”"
+    },
+    {
+      "osisId": "Rev.19.19",
+      "chapter": 19,
+      "number": 19,
+      "original": "καὶ εἶδον τὸ θηρίον καὶ τοὺς βασιλεῖς τῆς γῆς καὶ τὰ στρατεύματα αὐτῶν συνηγμένα ποιῆσαι τὸν πόλεμον μετὰ τοῦ καθημένου ἐπὶ τοῦ ἵππου καὶ μετὰ τοῦ στρατεύματος αὐτοῦ.",
+      "omittedInBase": false,
+      "translation": "I saw the beast, and the kings of the earth, and their armies, gathered together to make war against him who sat on the horse, and against his army."
+    },
+    {
+      "osisId": "Rev.19.20",
+      "chapter": 19,
+      "number": 20,
+      "original": "καὶ ἐπιάσθη τὸ θηρίον καὶ μετʼ αὐτοῦ ὁ ψευδοπροφήτης ὁ ποιήσας τὰ σημεῖα ἐνώπιον αὐτοῦ, ἐν οἷς ἐπλάνησεν τοὺς λαβόντας τὸ χάραγμα τοῦ θηρίου καὶ τοὺς προσκυνοῦντας τῇ εἰκόνι αὐτοῦ· ζῶντες ἐβλήθησαν οἱ δύο εἰς τὴν λίμνην τοῦ πυρὸς τῆς καιομένης ἐν θείῳ.",
+      "omittedInBase": false,
+      "translation": "The beast was taken, and with him the false prophet who worked the signs in his sight, with which he deceived those who had received the mark of the beast and those who worshiped his image. These two were thrown alive into the lake of fire that burns with sulfur."
+    },
+    {
+      "osisId": "Rev.19.21",
+      "chapter": 19,
+      "number": 21,
+      "original": "καὶ οἱ λοιποὶ ἀπεκτάνθησαν ἐν τῇ ῥομφαίᾳ τοῦ καθημένου ἐπὶ τοῦ ἵππου τῇ ἐξελθούσῃ ἐκ τοῦ στόματος αὐτοῦ, καὶ πάντα τὰ ὄρνεα ἐχορτάσθησαν ἐκ τῶν σαρκῶν αὐτῶν.",
+      "omittedInBase": false,
+      "translation": "The rest were killed with the sword of him who sat on the horse, the sword which came out of his mouth. All the birds were filled with their flesh."
+    },
+    {
+      "osisId": "Rev.20.1",
+      "chapter": 20,
+      "number": 1,
+      "original": "Καὶ εἶδον ἄγγελον καταβαίνοντα ἐκ τοῦ οὐρανοῦ, ἔχοντα τὴν κλεῖν τῆς ἀβύσσου καὶ ἅλυσιν μεγάλην ἐπὶ τὴν χεῖρα αὐτοῦ.",
+      "omittedInBase": false,
+      "translation": "I saw an angel coming down out of heaven, having the key of the abyss and a great chain in his hand."
+    },
+    {
+      "osisId": "Rev.20.2",
+      "chapter": 20,
+      "number": 2,
+      "original": "καὶ ἐκράτησεν τὸν δράκοντα, ὁ ὄφις ὁ ἀρχαῖος, ὅς ἐστιν Διάβολος καὶ ὁ Σατανᾶς, καὶ ἔδησεν αὐτὸν χίλια ἔτη,",
+      "omittedInBase": false,
+      "translation": "He seized the dragon, the old serpent, which is the devil and Satan, who deceives the whole inhabited earth, and bound him for a thousand years,"
+    },
+    {
+      "osisId": "Rev.20.3",
+      "chapter": 20,
+      "number": 3,
+      "original": "καὶ ἔβαλεν αὐτὸν εἰς τὴν ἄβυσσον, καὶ ἔκλεισεν καὶ ἐσφράγισεν ἐπάνω αὐτοῦ, ἵνα μὴ πλανήσῃ ἔτι τὰ ἔθνη, ἄχρι τελεσθῇ τὰ χίλια ἔτη· μετὰ ταῦτα δεῖ λυθῆναι αὐτὸν μικρὸν χρόνον.",
+      "omittedInBase": false,
+      "translation": "and cast him into the abyss, and shut it, and sealed it over him, that he should deceive the nations no more, until the thousand years were finished. After this, he must be freed for a short time."
+    },
+    {
+      "osisId": "Rev.20.4",
+      "chapter": 20,
+      "number": 4,
+      "original": "Καὶ εἶδον θρόνους, καὶ ἐκάθισαν ἐπʼ αὐτούς, καὶ κρίμα ἐδόθη αὐτοῖς, καὶ τὰς ψυχὰς τῶν πεπελεκισμένων διὰ τὴν μαρτυρίαν Ἰησοῦ καὶ διὰ τὸν λόγον τοῦ θεοῦ, καὶ οἵτινες οὐ προσεκύνησαν τὸ θηρίον οὐδὲ τὴν εἰκόνα αὐτοῦ καὶ οὐκ ἔλαβον τὸ χάραγμα ἐπὶ τὸ μέτωπον καὶ ἐπὶ τὴν χεῖρα αὐτῶν· καὶ ἔζησαν καὶ ἐβασίλευσαν μετὰ τοῦ χριστοῦ χίλια ἔτη.",
+      "omittedInBase": false,
+      "translation": "I saw thrones, and they sat on them, and judgment was given to them. I saw the souls of those who had been beheaded for the testimony of Jesus, and for the word of God, and such as didn’t worship the beast nor his image, and didn’t receive the mark on their forehead and on their hand. They lived and reigned with Christ for a thousand years."
+    },
+    {
+      "osisId": "Rev.20.5",
+      "chapter": 20,
+      "number": 5,
+      "original": "οἱ λοιποὶ τῶν νεκρῶν οὐκ ἔζησαν ἄχρι τελεσθῇ τὰ χίλια ἔτη. αὕτη ἡ ἀνάστασις ἡ πρώτη.",
+      "omittedInBase": false,
+      "translation": "The rest of the dead didn’t live until the thousand years were finished. This is the first resurrection."
+    },
+    {
+      "osisId": "Rev.20.6",
+      "chapter": 20,
+      "number": 6,
+      "original": "μακάριος καὶ ἅγιος ὁ ἔχων μέρος ἐν τῇ ἀναστάσει τῇ πρώτῃ· ἐπὶ τούτων ὁ δεύτερος θάνατος οὐκ ἔχει ἐξουσίαν, ἀλλʼ ἔσονται ἱερεῖς τοῦ θεοῦ καὶ τοῦ χριστοῦ, καὶ βασιλεύσουσιν μετʼ αὐτοῦ χίλια ἔτη.",
+      "omittedInBase": false,
+      "translation": "Blessed and holy is he who has part in the first resurrection. Over these, the second death has no power, but they will be priests of God and of Christ, and will reign with him one thousand years."
+    },
+    {
+      "osisId": "Rev.20.7",
+      "chapter": 20,
+      "number": 7,
+      "original": "Καὶ ὅταν τελεσθῇ τὰ χίλια ἔτη, λυθήσεται ὁ Σατανᾶς ἐκ τῆς φυλακῆς αὐτοῦ,",
+      "omittedInBase": false,
+      "translation": "And after the thousand years, Satan will be released from his prison,"
+    },
+    {
+      "osisId": "Rev.20.8",
+      "chapter": 20,
+      "number": 8,
+      "original": "καὶ ἐξελεύσεται πλανῆσαι τὰ ἔθνη τὰ ἐν ταῖς τέσσαρσι γωνίαις τῆς γῆς, τὸν Γὼγ καὶ Μαγώγ, συναγαγεῖν αὐτοὺς εἰς τὸν πόλεμον, ὧν ὁ ἀριθμὸς αὐτῶν ὡς ἡ ἄμμος τῆς θαλάσσης.",
+      "omittedInBase": false,
+      "translation": "and he will come out to deceive the nations which are in the four corners of the earth, Gog and Magog, to gather them together to the war; the number of whom is as the sand of the sea."
+    },
+    {
+      "osisId": "Rev.20.9",
+      "chapter": 20,
+      "number": 9,
+      "original": "καὶ ἀνέβησαν ἐπὶ τὸ πλάτος τῆς γῆς, καὶ ἐκύκλευσαν τὴν παρεμβολὴν τῶν ἁγίων καὶ τὴν πόλιν τὴν ἠγαπημένην. καὶ κατέβη πῦρ ἐκ τοῦ οὐρανοῦ καὶ κατέφαγεν αὐτούς·",
+      "omittedInBase": false,
+      "translation": "They went up over the width of the earth, and surrounded the camp of the saints, and the beloved city. Fire came down out of heaven from God and devoured them."
+    },
+    {
+      "osisId": "Rev.20.10",
+      "chapter": 20,
+      "number": 10,
+      "original": "καὶ ὁ διάβολος ὁ πλανῶν αὐτοὺς ἐβλήθη εἰς τὴν λίμνην τοῦ πυρὸς καὶ θείου, ὅπου καὶ τὸ θηρίον καὶ ὁ ψευδοπροφήτης, καὶ βασανισθήσονται ἡμέρας καὶ νυκτὸς εἰς τοὺς αἰῶνας τῶν αἰώνων.",
+      "omittedInBase": false,
+      "translation": "The devil who deceived them was thrown into the lake of fire and sulfur, where the beast and the false prophet are also. They will be tormented day and night forever and ever."
+    },
+    {
+      "osisId": "Rev.20.11",
+      "chapter": 20,
+      "number": 11,
+      "original": "Καὶ εἶδον θρόνον μέγαν λευκὸν καὶ τὸν καθήμενον ἐπʼ αὐτοῦ, οὗ ἀπὸ τοῦ προσώπου ἔφυγεν ἡ γῆ καὶ ὁ οὐρανός, καὶ τόπος οὐχ εὑρέθη αὐτοῖς.",
+      "omittedInBase": false,
+      "translation": "I saw a great white throne, and him who sat on it, from whose face the earth and the heaven fled away. There was found no place for them."
+    },
+    {
+      "osisId": "Rev.20.12",
+      "chapter": 20,
+      "number": 12,
+      "original": "καὶ εἶδον τοὺς νεκρούς, τοὺς μεγάλους καὶ τοὺς μικρούς, ἑστῶτας ἐνώπιον τοῦ θρόνου, καὶ βιβλία ἠνοίχθησαν· καὶ ἄλλο βιβλίον ἠνοίχθη, ὅ ἐστιν τῆς ζωῆς· καὶ ἐκρίθησαν οἱ νεκροὶ ἐκ τῶν γεγραμμένων ἐν τοῖς βιβλίοις κατὰ τὰ ἔργα αὐτῶν.",
+      "omittedInBase": false,
+      "translation": "I saw the dead, the great and the small, standing before the throne, and they opened books. Another book was opened, which is the book of life. The dead were judged out of the things which were written in the books, according to their works."
+    },
+    {
+      "osisId": "Rev.20.13",
+      "chapter": 20,
+      "number": 13,
+      "original": "καὶ ἔδωκεν ἡ θάλασσα τοὺς νεκροὺς τοὺς ἐν αὐτῇ, καὶ ὁ θάνατος καὶ ὁ ᾅδης ἔδωκαν τοὺς νεκροὺς τοὺς ἐν αὐτοῖς, καὶ ἐκρίθησαν ἕκαστος κατὰ τὰ ἔργα αὐτῶν.",
+      "omittedInBase": false,
+      "translation": "The sea gave up the dead who were in it. Death and Hades gave up the dead who were in them. They were judged, each one according to his works."
+    },
+    {
+      "osisId": "Rev.20.14",
+      "chapter": 20,
+      "number": 14,
+      "original": "καὶ ὁ θάνατος καὶ ὁ ᾅδης ἐβλήθησαν εἰς τὴν λίμνην τοῦ πυρός. οὗτος ὁ θάνατος ὁ δεύτερός ἐστιν, ἡ λίμνη τοῦ πυρός.",
+      "omittedInBase": false,
+      "translation": "Death and Hades were thrown into the lake of fire. This is the second death, the lake of fire."
+    },
+    {
+      "osisId": "Rev.20.15",
+      "chapter": 20,
+      "number": 15,
+      "original": "καὶ εἴ τις οὐχ εὑρέθη ἐν τῇ βίβλῳ τῆς ζωῆς γεγραμμένος, ἐβλήθη εἰς τὴν λίμνην τοῦ πυρός.",
+      "omittedInBase": false,
+      "translation": "If anyone was not found written in the book of life, he was cast into the lake of fire."
+    },
+    {
+      "osisId": "Rev.21.1",
+      "chapter": 21,
+      "number": 1,
+      "original": "Καὶ εἶδον οὐρανὸν καινὸν καὶ γῆν καινήν· ὁ γὰρ πρῶτος οὐρανὸς καὶ ἡ πρώτη γῆ ἀπῆλθαν, καὶ ἡ θάλασσα οὐκ ἔστιν ἔτι.",
+      "omittedInBase": false,
+      "translation": "I saw a new heaven and a new earth: for the first heaven and the first earth have passed away, and the sea is no more."
+    },
+    {
+      "osisId": "Rev.21.2",
+      "chapter": 21,
+      "number": 2,
+      "original": "καὶ τὴν πόλιν τὴν ἁγίαν Ἰερουσαλὴμ καινὴν εἶδον καταβαίνουσαν ἐκ τοῦ οὐρανοῦ ἀπὸ τοῦ θεοῦ, ἡτοιμασμένην ὡς νύμφην κεκοσμημένην τῷ ἀνδρὶ αὐτῆς.",
+      "omittedInBase": false,
+      "translation": "I saw the holy city, New Jerusalem, coming down out of heaven from God, prepared like a bride adorned for her husband."
+    },
+    {
+      "osisId": "Rev.21.3",
+      "chapter": 21,
+      "number": 3,
+      "original": "καὶ ἤκουσα φωνῆς μεγάλης ἐκ τοῦ θρόνου λεγούσης· Ἰδοὺ ἡ σκηνὴ τοῦ θεοῦ μετὰ τῶν ἀνθρώπων, καὶ σκηνώσει μετʼ αὐτῶν, καὶ αὐτοὶ λαοὶ αὐτοῦ ἔσονται, καὶ αὐτὸς ὁ θεὸς μετʼ αὐτῶν ἔσται,",
+      "omittedInBase": false,
+      "translation": "I heard a loud voice out of heaven saying, “Behold, God’s dwelling is with people, and he will dwell with them, and they will be his people, and God himself will be with them as their God."
+    },
+    {
+      "osisId": "Rev.21.4",
+      "chapter": 21,
+      "number": 4,
+      "original": "καὶ ἐξαλείψει πᾶν δάκρυον ἐκ τῶν ὀφθαλμῶν αὐτῶν, καὶ ὁ θάνατος οὐκ ἔσται ἔτι· οὔτε πένθος οὔτε κραυγὴ οὔτε πόνος οὐκ ἔσται ἔτι. τὰ πρῶτα ἀπῆλθαν.",
+      "omittedInBase": false,
+      "translation": "He will wipe away every tear from their eyes. Death will be no more; neither will there be mourning, nor crying, nor pain, any more. The first things have passed away.”"
+    },
+    {
+      "osisId": "Rev.21.5",
+      "chapter": 21,
+      "number": 5,
+      "original": "Καὶ εἶπεν ὁ καθήμενος ἐπὶ τῷ θρόνῳ· Ἰδοὺ καινὰ ποιῶ πάντα. καὶ λέγει· Γράψον, ὅτι οὗτοι οἱ λόγοι πιστοὶ καὶ ἀληθινοί εἰσιν.",
+      "omittedInBase": false,
+      "translation": "He who sits on the throne said, “Behold, I am making all things new.” He said, “Write, for these words of God are faithful and true.”"
+    },
+    {
+      "osisId": "Rev.21.6",
+      "chapter": 21,
+      "number": 6,
+      "original": "καὶ εἶπέν μοι· Γέγοναν. ἐγὼ τὸ Ἄλφα καὶ τὸ Ὦ, ἡ ἀρχὴ καὶ τὸ τέλος. ἐγὼ τῷ διψῶντι δώσω ἐκ τῆς πηγῆς τοῦ ὕδατος τῆς ζωῆς δωρεάν.",
+      "omittedInBase": false,
+      "translation": "He said to me, “I have become the Alpha and the Omega, the Beginning and the End. I will give freely to him who is thirsty from the spring of the water of life."
+    },
+    {
+      "osisId": "Rev.21.7",
+      "chapter": 21,
+      "number": 7,
+      "original": "ὁ νικῶν κληρονομήσει ταῦτα, καὶ ἔσομαι αὐτῷ θεὸς καὶ αὐτὸς ἔσται μοι υἱός.",
+      "omittedInBase": false,
+      "translation": "He who overcomes, I will give him these things. I will be his God, and he will be my son."
+    },
+    {
+      "osisId": "Rev.21.8",
+      "chapter": 21,
+      "number": 8,
+      "original": "τοῖς δὲ δειλοῖς καὶ ἀπίστοις καὶ ἐβδελυγμένοις καὶ φονεῦσι καὶ πόρνοις καὶ φαρμάκοις καὶ εἰδωλολάτραις καὶ πᾶσι τοῖς ψευδέσιν τὸ μέρος αὐτῶν ἐν τῇ λίμνῃ τῇ καιομένῃ πυρὶ καὶ θείῳ, ὅ ἐστιν ὁ θάνατος ὁ δεύτερος.",
+      "omittedInBase": false,
+      "translation": "But for the cowardly, unbelieving, sinners, abominable, murderers, sexually immoral, sorcerers, idolaters, and all liars, their part is in the lake that burns with fire and sulfur, which is the second death.”"
+    },
+    {
+      "osisId": "Rev.21.9",
+      "chapter": 21,
+      "number": 9,
+      "original": "Καὶ ἦλθεν εἷς ἐκ τῶν ἑπτὰ ἀγγέλων τῶν ἐχόντων τὰς ἑπτὰ φιάλας, τῶν γεμόντων τῶν ἑπτὰ πληγῶν τῶν ἐσχάτων, καὶ ἐλάλησεν μετʼ ἐμοῦ λέγων· Δεῦρο, δείξω σοι τὴν νύμφην τὴν γυναῖκα τοῦ ἀρνίου.",
+      "omittedInBase": false,
+      "translation": "One of the seven angels who had the seven bowls, who were loaded with the seven last plagues came, and he spoke with me, saying, “Come here. I will show you the wife, the Lamb’s bride.”"
+    },
+    {
+      "osisId": "Rev.21.10",
+      "chapter": 21,
+      "number": 10,
+      "original": "καὶ ἀπήνεγκέν με ἐν πνεύματι ἐπὶ ὄρος μέγα καὶ ὑψηλόν, καὶ ἔδειξέν μοι τὴν πόλιν τὴν ἁγίαν Ἰερουσαλὴμ καταβαίνουσαν ἐκ τοῦ οὐρανοῦ ἀπὸ τοῦ θεοῦ,",
+      "omittedInBase": false,
+      "translation": "He carried me away in the Spirit to a great and high mountain, and showed me the holy city, Jerusalem, coming down out of heaven from God,"
+    },
+    {
+      "osisId": "Rev.21.11",
+      "chapter": 21,
+      "number": 11,
+      "original": "ἔχουσαν τὴν δόξαν τοῦ θεοῦ· ὁ φωστὴρ αὐτῆς ὅμοιος λίθῳ τιμιωτάτῳ, ὡς λίθῳ ἰάσπιδι κρυσταλλίζοντι·",
+      "omittedInBase": false,
+      "translation": "having the glory of God. Her light was like a most precious stone, as if it were a jasper stone, clear as crystal;"
+    },
+    {
+      "osisId": "Rev.21.12",
+      "chapter": 21,
+      "number": 12,
+      "original": "ἔχουσα τεῖχος μέγα καὶ ὑψηλόν, ἔχουσα πυλῶνας δώδεκα, καὶ ἐπὶ τοῖς πυλῶσιν ἀγγέλους δώδεκα, καὶ ὀνόματα ἐπιγεγραμμένα ἅ ἐστιν τῶν δώδεκα φυλῶν υἱῶν Ἰσραήλ·",
+      "omittedInBase": false,
+      "translation": "having a great and high wall; having twelve gates, and at the gates twelve angels; and names written on them, which are the names of the twelve tribes of the children of Israel."
+    },
+    {
+      "osisId": "Rev.21.13",
+      "chapter": 21,
+      "number": 13,
+      "original": "ἀπὸ ἀνατολῆς πυλῶνες τρεῖς, καὶ ἀπὸ βορρᾶ πυλῶνες τρεῖς, καὶ ἀπὸ νότου πυλῶνες τρεῖς, καὶ ἀπὸ δυσμῶν πυλῶνες τρεῖς·",
+      "omittedInBase": false,
+      "translation": "On the east were three gates; and on the north three gates; and on the south three gates; and on the west three gates."
+    },
+    {
+      "osisId": "Rev.21.14",
+      "chapter": 21,
+      "number": 14,
+      "original": "καὶ τὸ τεῖχος τῆς πόλεως ἔχων θεμελίους δώδεκα, καὶ ἐπʼ αὐτῶν δώδεκα ὀνόματα τῶν δώδεκα ἀποστόλων τοῦ ἀρνίου.",
+      "omittedInBase": false,
+      "translation": "The wall of the city had twelve foundations, and on them twelve names of the twelve Apostles of the Lamb."
+    },
+    {
+      "osisId": "Rev.21.15",
+      "chapter": 21,
+      "number": 15,
+      "original": "Καὶ ὁ λαλῶν μετʼ ἐμοῦ εἶχεν μέτρον κάλαμον χρυσοῦν, ἵνα μετρήσῃ τὴν πόλιν καὶ τοὺς πυλῶνας αὐτῆς καὶ τὸ τεῖχος αὐτῆς.",
+      "omittedInBase": false,
+      "translation": "He who spoke with me had for a measure a golden reed to measure the city, its gates, and its walls."
+    },
+    {
+      "osisId": "Rev.21.16",
+      "chapter": 21,
+      "number": 16,
+      "original": "καὶ ἡ πόλις τετράγωνος κεῖται, καὶ τὸ μῆκος αὐτῆς ὅσον τὸ πλάτος. καὶ ἐμέτρησεν τὴν πόλιν τῷ καλάμῳ ἐπὶ σταδίους δώδεκα χιλιάδων· τὸ μῆκος καὶ τὸ πλάτος καὶ τὸ ὕψος αὐτῆς ἴσα ἐστίν.",
+      "omittedInBase": false,
+      "translation": "The city is square, and its length is as great as its width. He measured the city with the reed, twelve thousand twelve stadia. Its length, width, and height are equal."
+    },
+    {
+      "osisId": "Rev.21.17",
+      "chapter": 21,
+      "number": 17,
+      "original": "καὶ ἐμέτρησεν τὸ τεῖχος αὐτῆς ἑκατὸν τεσσεράκοντα τεσσάρων πηχῶν, μέτρον ἀνθρώπου, ὅ ἐστιν ἀγγέλου.",
+      "omittedInBase": false,
+      "translation": "Its wall is one hundred forty-four cubits, by the measure of a man, that is, of an angel."
+    },
+    {
+      "osisId": "Rev.21.18",
+      "chapter": 21,
+      "number": 18,
+      "original": "καὶ ἡ ἐνδώμησις τοῦ τείχους αὐτῆς ἴασπις, καὶ ἡ πόλις χρυσίον καθαρὸν ὅμοιον ὑάλῳ καθαρῷ·",
+      "omittedInBase": false,
+      "translation": "The construction of its wall was jasper. The city was pure gold, like pure glass."
+    },
+    {
+      "osisId": "Rev.21.19",
+      "chapter": 21,
+      "number": 19,
+      "original": "οἱ θεμέλιοι τοῦ τείχους τῆς πόλεως παντὶ λίθῳ τιμίῳ κεκοσμημένοι· ὁ θεμέλιος ὁ πρῶτος ἴασπις, ὁ δεύτερος σάπφιρος, ὁ τρίτος χαλκηδών, ὁ τέταρτος σμάραγδος,",
+      "omittedInBase": false,
+      "translation": "The foundations of the city’s wall were adorned with all kinds of precious stones. The first foundation was jasper; the second, sapphire; the third, chalcedony; the fourth, emerald;"
+    },
+    {
+      "osisId": "Rev.21.20",
+      "chapter": 21,
+      "number": 20,
+      "original": "ὁ πέμπτος σαρδόνυξ, ὁ ἕκτος σάρδιον, ὁ ἕβδομος χρυσόλιθος, ὁ ὄγδοος βήρυλλος, ὁ ἔνατος τοπάζιον, ὁ δέκατος χρυσόπρασος, ὁ ἑνδέκατος ὑάκινθος, ὁ δωδέκατος ἀμέθυστος·",
+      "omittedInBase": false,
+      "translation": "the fifth, sardonyx; the sixth, sardius; the seventh, chrysolite; the eighth, beryl; the ninth, topaz; the tenth, chrysoprase; the eleventh, jacinth; and the twelfth, amethyst."
+    },
+    {
+      "osisId": "Rev.21.21",
+      "chapter": 21,
+      "number": 21,
+      "original": "καὶ οἱ δώδεκα πυλῶνες δώδεκα μαργαρῖται, ἀνὰ εἷς ἕκαστος τῶν πυλώνων ἦν ἐξ ἑνὸς μαργαρίτου· καὶ ἡ πλατεῖα τῆς πόλεως χρυσίον καθαρὸν ὡς ὕαλος διαυγής.",
+      "omittedInBase": false,
+      "translation": "The twelve gates were twelve pearls. Each one of the gates was made of one pearl. The street of the city was pure gold, like transparent glass."
+    },
+    {
+      "osisId": "Rev.21.22",
+      "chapter": 21,
+      "number": 22,
+      "original": "Καὶ ναὸν οὐκ εἶδον ἐν αὐτῇ, ὁ γὰρ κύριος, ὁ θεός, ὁ παντοκράτωρ, ναὸς αὐτῆς ἐστιν, καὶ τὸ ἀρνίον.",
+      "omittedInBase": false,
+      "translation": "I saw no temple in it, for the Lord God, the Almighty, and the Lamb, are its temple."
+    },
+    {
+      "osisId": "Rev.21.23",
+      "chapter": 21,
+      "number": 23,
+      "original": "καὶ ἡ πόλις οὐ χρείαν ἔχει τοῦ ἡλίου οὐδὲ τῆς σελήνης, ἵνα φαίνωσιν αὐτῇ, ἡ γὰρ δόξα τοῦ θεοῦ ἐφώτισεν αὐτήν, καὶ ὁ λύχνος αὐτῆς τὸ ἀρνίον.",
+      "omittedInBase": false,
+      "translation": "The city has no need for the sun or moon to shine, for the very glory of God illuminated it, and its lamp is the Lamb."
+    },
+    {
+      "osisId": "Rev.21.24",
+      "chapter": 21,
+      "number": 24,
+      "original": "καὶ περιπατήσουσιν τὰ ἔθνη διὰ τοῦ φωτὸς αὐτῆς· καὶ οἱ βασιλεῖς τῆς γῆς φέρουσιν τὴν δόξαν αὐτῶν εἰς αὐτήν·",
+      "omittedInBase": false,
+      "translation": "The nations will walk in its light. The kings of the earth bring the glory and honor of the nations into it."
+    },
+    {
+      "osisId": "Rev.21.25",
+      "chapter": 21,
+      "number": 25,
+      "original": "καὶ οἱ πυλῶνες αὐτῆς οὐ μὴ κλεισθῶσιν ἡμέρας, νὺξ γὰρ οὐκ ἔσται ἐκεῖ,",
+      "omittedInBase": false,
+      "translation": "Its gates will in no way be shut by day (for there will be no night there),"
+    },
+    {
+      "osisId": "Rev.21.26",
+      "chapter": 21,
+      "number": 26,
+      "original": "καὶ οἴσουσιν τὴν δόξαν καὶ τὴν τιμὴν τῶν ἐθνῶν εἰς αὐτήν.",
+      "omittedInBase": false,
+      "translation": "and they shall bring the glory and the honor of the nations into it so that they may enter."
+    },
+    {
+      "osisId": "Rev.21.27",
+      "chapter": 21,
+      "number": 27,
+      "original": "καὶ οὐ μὴ εἰσέλθῃ εἰς αὐτὴν πᾶν κοινὸν καὶ ποιῶν βδέλυγμα καὶ ψεῦδος, εἰ μὴ οἱ γεγραμμένοι ἐν τῷ βιβλίῳ τῆς ζωῆς τοῦ ἀρνίου.",
+      "omittedInBase": false,
+      "translation": "There will in no way enter into it anything profane, or one who causes an abomination or a lie, but only those who are written in the Lamb’s book of life."
+    },
+    {
+      "osisId": "Rev.22.1",
+      "chapter": 22,
+      "number": 1,
+      "original": "Καὶ ἔδειξέν μοι ποταμὸν ὕδατος ζωῆς λαμπρὸν ὡς κρύσταλλον, ἐκπορευόμενον ἐκ τοῦ θρόνου τοῦ θεοῦ καὶ τοῦ ἀρνίου",
+      "omittedInBase": false,
+      "translation": "He showed me a river of water of life, clear as crystal, proceeding out of the throne of God and of the Lamb,"
+    },
+    {
+      "osisId": "Rev.22.2",
+      "chapter": 22,
+      "number": 2,
+      "original": "ἐν μέσῳ τῆς πλατείας αὐτῆς· καὶ τοῦ ποταμοῦ ἐντεῦθεν καὶ ἐκεῖθεν ξύλον ζωῆς ποιοῦν καρποὺς δώδεκα, κατὰ μῆνα ἕκαστον ἀποδιδοῦν τὸν καρπὸν αὐτοῦ, καὶ τὰ φύλλα τοῦ ξύλου εἰς θεραπείαν τῶν ἐθνῶν.",
+      "omittedInBase": false,
+      "translation": "in the middle of its street. On this side of the river and on that was the tree of life, bearing twelve kinds of fruits, yielding its fruit every month. The leaves of the tree were for the healing of the nations."
+    },
+    {
+      "osisId": "Rev.22.3",
+      "chapter": 22,
+      "number": 3,
+      "original": "καὶ πᾶν κατάθεμα οὐκ ἔσται ἔτι. καὶ ὁ θρόνος τοῦ θεοῦ καὶ τοῦ ἀρνίου ἐν αὐτῇ ἔσται, καὶ οἱ δοῦλοι αὐτοῦ λατρεύσουσιν αὐτῷ,",
+      "omittedInBase": false,
+      "translation": "There will be no curse any more. The throne of God and of the Lamb will be in it, and his servants will serve him."
+    },
+    {
+      "osisId": "Rev.22.4",
+      "chapter": 22,
+      "number": 4,
+      "original": "καὶ ὄψονται τὸ πρόσωπον αὐτοῦ, καὶ τὸ ὄνομα αὐτοῦ ἐπὶ τῶν μετώπων αὐτῶν.",
+      "omittedInBase": false,
+      "translation": "They will see his face, and his name will be on their foreheads."
+    },
+    {
+      "osisId": "Rev.22.5",
+      "chapter": 22,
+      "number": 5,
+      "original": "καὶ νὺξ οὐκ ἔσται ἔτι, καὶ οὐκ ἔχουσιν χρείαν φωτὸς λύχνου καὶ φῶς ἡλίου, ὅτι κύριος ὁ θεὸς φωτίσει ἐπʼ αὐτούς, καὶ βασιλεύσουσιν εἰς τοὺς αἰῶνας τῶν αἰώνων.",
+      "omittedInBase": false,
+      "translation": "There will be no night, and they need no lamp light or sun light; for the Lord God will illuminate them. They will reign forever and ever."
+    },
+    {
+      "osisId": "Rev.22.6",
+      "chapter": 22,
+      "number": 6,
+      "original": "Καὶ εἶπέν μοι· Οὗτοι οἱ λόγοι πιστοὶ καὶ ἀληθινοί, καὶ ὁ κύριος, ὁ θεὸς τῶν πνευμάτων τῶν προφητῶν, ἀπέστειλεν τὸν ἄγγελον αὐτοῦ δεῖξαι τοῖς δούλοις αὐτοῦ ἃ δεῖ γενέσθαι ἐν τάχει·",
+      "omittedInBase": false,
+      "translation": "He said to me, “These words are faithful and true. The Lord God of the spirits of the prophets sent his angel to show to his bondservants the things which must happen soon.”"
+    },
+    {
+      "osisId": "Rev.22.7",
+      "chapter": 22,
+      "number": 7,
+      "original": "καὶ ἰδοὺ ἔρχομαι ταχύ· μακάριος ὁ τηρῶν τοὺς λόγους τῆς προφητείας τοῦ βιβλίου τούτου.",
+      "omittedInBase": false,
+      "translation": "“Behold, I come quickly. Blessed is he who keeps the words of the prophecy of this book.”"
+    },
+    {
+      "osisId": "Rev.22.8",
+      "chapter": 22,
+      "number": 8,
+      "original": "Κἀγὼ Ἰωάννης ὁ ἀκούων καὶ βλέπων ταῦτα. καὶ ὅτε ἤκουσα καὶ ἔβλεψα, ἔπεσα προσκυνῆσαι ἔμπροσθεν τῶν ποδῶν τοῦ ἀγγέλου τοῦ δεικνύοντός μοι ταῦτα.",
+      "omittedInBase": false,
+      "translation": "Now I, John, am the one who heard and saw these things. When I heard and saw, I fell down to worship before the feet of the angel who had shown me these things."
+    },
+    {
+      "osisId": "Rev.22.9",
+      "chapter": 22,
+      "number": 9,
+      "original": "καὶ λέγει μοι· Ὅρα μή· σύνδουλός σού εἰμι καὶ τῶν ἀδελφῶν σου τῶν προφητῶν καὶ τῶν τηρούντων τοὺς λόγους τοῦ βιβλίου τούτου· τῷ θεῷ προσκύνησον.",
+      "omittedInBase": false,
+      "translation": "He said to me, “See you don’t do it! I am a fellow bondservant with you and with your brothers, the prophets, and with those who keep the words of this book. Worship God.”"
+    },
+    {
+      "osisId": "Rev.22.10",
+      "chapter": 22,
+      "number": 10,
+      "original": "Καὶ λέγει μοι· Μὴ σφραγίσῃς τοὺς λόγους τῆς προφητείας τοῦ βιβλίου τούτου, ὁ καιρὸς γὰρ ἐγγύς ἐστιν.",
+      "omittedInBase": false,
+      "translation": "He said to me, “Don’t seal up the words of the prophecy of this book, for the time is at hand."
+    },
+    {
+      "osisId": "Rev.22.11",
+      "chapter": 22,
+      "number": 11,
+      "original": "ὁ ἀδικῶν ἀδικησάτω ἔτι, καὶ ὁ ῥυπαρὸς ῥυπαρευθήτω ἔτι, καὶ ὁ δίκαιος δικαιοσύνην ποιησάτω ἔτι, καὶ ὁ ἅγιος ἁγιασθήτω ἔτι.",
+      "omittedInBase": false,
+      "translation": "He who acts unjustly, let him act unjustly still. He who is filthy, let him be filthy still. He who is righteous, let him do righteousness still. He who is holy, let him be holy still.”"
+    },
+    {
+      "osisId": "Rev.22.12",
+      "chapter": 22,
+      "number": 12,
+      "original": "Ἰδοὺ ἔρχομαι ταχύ, καὶ ὁ μισθός μου μετʼ ἐμοῦ, ἀποδοῦναι ἑκάστῳ ὡς τὸ ἔργον ἐστὶν αὐτοῦ.",
+      "omittedInBase": false,
+      "translation": "“Behold, I come quickly. My reward is with me, to repay to each man according to his work."
+    },
+    {
+      "osisId": "Rev.22.13",
+      "chapter": 22,
+      "number": 13,
+      "original": "ἐγὼ τὸ Ἄλφα καὶ τὸ Ὦ, ὁ πρῶτος καὶ ὁ ἔσχατος, ἡ ἀρχὴ καὶ τὸ τέλος.",
+      "omittedInBase": false,
+      "translation": "I am the Alpha and the Omega, the First and the Last, the Beginning and the End."
+    },
+    {
+      "osisId": "Rev.22.14",
+      "chapter": 22,
+      "number": 14,
+      "original": "Μακάριοι οἱ πλύνοντες τὰς στολὰς αὐτῶν, ἵνα ἔσται ἡ ἐξουσία αὐτῶν ἐπὶ τὸ ξύλον τῆς ζωῆς καὶ τοῖς πυλῶσιν εἰσέλθωσιν εἰς τὴν πόλιν.",
+      "omittedInBase": false,
+      "translation": "Blessed are those who do his commandments, that they may have the right to the tree of life, and may enter in by the gates into the city."
+    },
+    {
+      "osisId": "Rev.22.15",
+      "chapter": 22,
+      "number": 15,
+      "original": "ἔξω οἱ κύνες καὶ οἱ φάρμακοι καὶ οἱ πόρνοι καὶ οἱ φονεῖς καὶ οἱ εἰδωλολάτραι καὶ πᾶς φιλῶν καὶ ποιῶν ψεῦδος.",
+      "omittedInBase": false,
+      "translation": "Outside are the dogs, the sorcerers, the sexually immoral, the murderers, the idolaters, and everyone who loves and practices falsehood."
+    },
+    {
+      "osisId": "Rev.22.16",
+      "chapter": 22,
+      "number": 16,
+      "original": "Ἐγὼ Ἰησοῦς ἔπεμψα τὸν ἄγγελόν μου μαρτυρῆσαι ὑμῖν ταῦτα ἐπὶ ταῖς ἐκκλησίαις. ἐγώ εἰμι ἡ ῥίζα καὶ τὸ γένος Δαυίδ, ὁ ἀστὴρ ὁ λαμπρός, ὁ πρωϊνός.",
+      "omittedInBase": false,
+      "translation": "I, Jesus, have sent my angel to testify these things to you for the assemblies. I am the root and the offspring of David, the Bright and Morning Star.”"
+    },
+    {
+      "osisId": "Rev.22.17",
+      "chapter": 22,
+      "number": 17,
+      "original": "καὶ τὸ πνεῦμα καὶ ἡ νύμφη λέγουσιν· Ἔρχου· καὶ ὁ ἀκούων εἰπάτω· Ἔρχου· καὶ ὁ διψῶν ἐρχέσθω, ὁ θέλων λαβέτω ὕδωρ ζωῆς δωρεάν.",
+      "omittedInBase": false,
+      "translation": "The Spirit and the bride say, “Come!” He who hears, let him say, “Come!” He who is thirsty, let him come. He who desires, let him take the water of life freely."
+    },
+    {
+      "osisId": "Rev.22.18",
+      "chapter": 22,
+      "number": 18,
+      "original": "Μαρτυρῶ ἐγὼ παντὶ τῷ ἀκούοντι τοὺς λόγους τῆς προφητείας τοῦ βιβλίου τούτου· ἐάν τις ἐπιθῇ ἐπʼ αὐτά, ἐπιθήσει ὁ θεὸς ἐπʼ αὐτὸν τὰς πληγὰς τὰς γεγραμμένας ἐν τῷ βιβλίῳ τούτῳ·",
+      "omittedInBase": false,
+      "translation": "I testify to everyone who hears the words of the prophecy of this book, if anyone adds to them, may God add to him the plagues which are written in this book."
+    },
+    {
+      "osisId": "Rev.22.19",
+      "chapter": 22,
+      "number": 19,
+      "original": "καὶ ἐάν τις ἀφέλῃ ἀπὸ τῶν λόγων τοῦ βιβλίου τῆς προφητείας ταύτης, ἀφελεῖ ὁ θεὸς τὸ μέρος αὐτοῦ ἀπὸ τοῦ ξύλου τῆς ζωῆς καὶ ἐκ τῆς πόλεως τῆς ἁγίας, τῶν γεγραμμένων ἐν τῷ βιβλίῳ τούτῳ.",
+      "omittedInBase": false,
+      "translation": "If anyone takes away from the words of the book of this prophecy, may God take away his part from the tree of life, and out of the holy city, which are written in this book."
+    },
+    {
+      "osisId": "Rev.22.20",
+      "chapter": 22,
+      "number": 20,
+      "original": "Λέγει ὁ μαρτυρῶν ταῦτα· Ναί· ἔρχομαι ταχύ. Ἀμήν· ἔρχου, κύριε Ἰησοῦ.",
+      "omittedInBase": false,
+      "translation": "He who testifies these things says, “Yes, I come quickly.” Amen! Yes, come, Lord Jesus."
+    },
+    {
+      "osisId": "Rev.22.21",
+      "chapter": 22,
+      "number": 21,
+      "original": "Ἡ χάρις τοῦ κυρίου Ἰησοῦ μετὰ πάντων.",
+      "omittedInBase": false,
+      "translation": "The grace of the Lord Jesus Christ be with all the saints. Amen."
+    }
+  ]
+}

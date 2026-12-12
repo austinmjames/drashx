@@ -1,0 +1,849 @@
+{
+  "osis": "1Pet",
+  "slug": "1-peter",
+  "title": "I Peter",
+  "abbreviation": "1Pet",
+  "sortOrder": 21,
+  "verses": [
+    {
+      "osisId": "1Pet.1.1",
+      "chapter": 1,
+      "number": 1,
+      "original": "Πέτρος ἀπόστολος Ἰησοῦ Χριστοῦ ἐκλεκτοῖς παρεπιδήμοις διασπορᾶς Πόντου, Γαλατίας, Καππαδοκίας, Ἀσίας, καὶ Βιθυνίας,",
+      "omittedInBase": false,
+      "translation": "Peter, an apostle of Jesus Christ, to the chosen ones who are living as foreigners in the Dispersion in Pontus, Galatia, Cappadocia, Asia, and Bithynia,"
+    },
+    {
+      "osisId": "1Pet.1.2",
+      "chapter": 1,
+      "number": 2,
+      "original": "κατὰ πρόγνωσιν θεοῦ πατρός, ἐν ἁγιασμῷ πνεύματος, εἰς ὑπακοὴν καὶ ῥαντισμὸν αἵματος Ἰησοῦ Χριστοῦ· χάρις ὑμῖν καὶ εἰρήνη πληθυνθείη.",
+      "omittedInBase": false,
+      "translation": "according to the foreknowledge of God the Father, in sanctification of the Spirit, that you may obey Jesus Christ and be sprinkled with his blood: Grace to you and peace be multiplied."
+    },
+    {
+      "osisId": "1Pet.1.3",
+      "chapter": 1,
+      "number": 3,
+      "original": "Εὐλογητὸς ὁ θεὸς καὶ πατὴρ τοῦ κυρίου ἡμῶν Ἰησοῦ Χριστοῦ, ὁ κατὰ τὸ πολὺ αὐτοῦ ἔλεος ἀναγεννήσας ἡμᾶς εἰς ἐλπίδα ζῶσαν διʼ ἀναστάσεως Ἰησοῦ Χριστοῦ ἐκ νεκρῶν,",
+      "omittedInBase": false,
+      "translation": "Blessed be the God and Father of our Lord Jesus Christ, who according to his great mercy caused us to be born again to a living hope through the resurrection of Jesus Christ from the dead,"
+    },
+    {
+      "osisId": "1Pet.1.4",
+      "chapter": 1,
+      "number": 4,
+      "original": "εἰς κληρονομίαν ἄφθαρτον καὶ ἀμίαντον καὶ ἀμάραντον, τετηρημένην ἐν οὐρανοῖς εἰς ὑμᾶς",
+      "omittedInBase": false,
+      "translation": "to an incorruptible and undefiled inheritance that doesn’t fade away, reserved in Heaven for you,"
+    },
+    {
+      "osisId": "1Pet.1.5",
+      "chapter": 1,
+      "number": 5,
+      "original": "τοὺς ἐν δυνάμει θεοῦ φρουρουμένους διὰ πίστεως εἰς σωτηρίαν ἑτοίμην ἀποκαλυφθῆναι ἐν καιρῷ ἐσχάτῳ.",
+      "omittedInBase": false,
+      "translation": "who by the power of God are guarded through faith for a salvation ready to be revealed in the last time."
+    },
+    {
+      "osisId": "1Pet.1.6",
+      "chapter": 1,
+      "number": 6,
+      "original": "ἐν ᾧ ἀγαλλιᾶσθε, ὀλίγον ἄρτι εἰ δέον λυπηθέντες ἐν ποικίλοις πειρασμοῖς,",
+      "omittedInBase": false,
+      "translation": "Wherein you greatly rejoice, though now for a little while, if need be, you have been grieved in various trials,"
+    },
+    {
+      "osisId": "1Pet.1.7",
+      "chapter": 1,
+      "number": 7,
+      "original": "ἵνα τὸ δοκίμιον ὑμῶν τῆς πίστεως πολυτιμότερον χρυσίου τοῦ ἀπολλυμένου διὰ πυρὸς δὲ δοκιμαζομένου εὑρεθῇ εἰς ἔπαινον καὶ δόξαν καὶ τιμὴν ἐν ἀποκαλύψει Ἰησοῦ Χριστοῦ.",
+      "omittedInBase": false,
+      "translation": "that the proof of your faith, which is more precious than gold that perishes even though it is tested by fire, may be found to result in praise, glory, and honor at the revelation of Jesus Christ—"
+    },
+    {
+      "osisId": "1Pet.1.8",
+      "chapter": 1,
+      "number": 8,
+      "original": "ὃν οὐκ ἰδόντες ἀγαπᾶτε, εἰς ὃν ἄρτι μὴ ὁρῶντες πιστεύοντες δὲ ἀγαλλιᾶσθε χαρᾷ ἀνεκλαλήτῳ καὶ δεδοξασμένῃ,",
+      "omittedInBase": false,
+      "translation": "whom, not having known, you love. In him, though now you don’t see him, yet believing, you rejoice greatly with joy that is unspeakable and full of glory,"
+    },
+    {
+      "osisId": "1Pet.1.9",
+      "chapter": 1,
+      "number": 9,
+      "original": "κομιζόμενοι τὸ τέλος τῆς πίστεως ὑμῶν σωτηρίαν ψυχῶν.",
+      "omittedInBase": false,
+      "translation": "receiving the result of your faith, the salvation of your souls."
+    },
+    {
+      "osisId": "1Pet.1.10",
+      "chapter": 1,
+      "number": 10,
+      "original": "Περὶ ἧς σωτηρίας ἐξεζήτησαν καὶ ἐξηραύνησαν προφῆται οἱ περὶ τῆς εἰς ὑμᾶς χάριτος προφητεύσαντες,",
+      "omittedInBase": false,
+      "translation": "Concerning this salvation, the prophets sought and searched diligently. They prophesied of the grace that would come to you,"
+    },
+    {
+      "osisId": "1Pet.1.11",
+      "chapter": 1,
+      "number": 11,
+      "original": "ἐραυνῶντες εἰς τίνα ἢ ποῖον καιρὸν ἐδήλου τὸ ἐν αὐτοῖς πνεῦμα Χριστοῦ προμαρτυρόμενον τὰ εἰς Χριστὸν παθήματα καὶ τὰς μετὰ ταῦτα δόξας·",
+      "omittedInBase": false,
+      "translation": "searching for who or what kind of time the Spirit of Christ, which was in them, pointed to, when he predicted the sufferings of Christ, and the glories that would follow them."
+    },
+    {
+      "osisId": "1Pet.1.12",
+      "chapter": 1,
+      "number": 12,
+      "original": "οἷς ἀπεκαλύφθη ὅτι οὐχ ἑαυτοῖς ὑμῖν δὲ διηκόνουν αὐτά, ἃ νῦν ἀνηγγέλη ὑμῖν διὰ τῶν εὐαγγελισαμένων ὑμᾶς πνεύματι ἁγίῳ ἀποσταλέντι ἀπʼ οὐρανοῦ, εἰς ἃ ἐπιθυμοῦσιν ἄγγελοι παρακύψαι.",
+      "omittedInBase": false,
+      "translation": "To them it was revealed, that they served not to themselves, but to you, in these things, which now have been announced to you through those who preached the Good News to you by the Holy Spirit sent out from heaven; which things angels desire to look into."
+    },
+    {
+      "osisId": "1Pet.1.13",
+      "chapter": 1,
+      "number": 13,
+      "original": "Διὸ ἀναζωσάμενοι τὰς ὀσφύας τῆς διανοίας ὑμῶν, νήφοντες τελείως, ἐλπίσατε ἐπὶ τὴν φερομένην ὑμῖν χάριν ἐν ἀποκαλύψει Ἰησοῦ Χριστοῦ.",
+      "omittedInBase": false,
+      "translation": "Therefore prepare your minds for action. Be sober, and set your hope fully on the grace that will be brought to you at the revelation of Jesus Christ—"
+    },
+    {
+      "osisId": "1Pet.1.14",
+      "chapter": 1,
+      "number": 14,
+      "original": "ὡς τέκνα ὑπακοῆς, μὴ συσχηματιζόμενοι ταῖς πρότερον ἐν τῇ ἀγνοίᾳ ὑμῶν ἐπιθυμίαις,",
+      "omittedInBase": false,
+      "translation": "as children of obedience, not conforming yourselves according to your former lusts as in your ignorance,"
+    },
+    {
+      "osisId": "1Pet.1.15",
+      "chapter": 1,
+      "number": 15,
+      "original": "ἀλλὰ κατὰ τὸν καλέσαντα ὑμᾶς ἅγιον καὶ αὐτοὶ ἅγιοι ἐν πάσῃ ἀναστροφῇ γενήθητε,",
+      "omittedInBase": false,
+      "translation": "but just as he who called you is holy, you yourselves also be holy in all of your behavior;"
+    },
+    {
+      "osisId": "1Pet.1.16",
+      "chapter": 1,
+      "number": 16,
+      "original": "διότι γέγραπται ὅτι Ἅγιοι ἔσεσθε, ὅτι ἐγὼ ἅγιος.",
+      "omittedInBase": false,
+      "translation": "because it is written, “You shall be holy; for I am holy.”"
+    },
+    {
+      "osisId": "1Pet.1.17",
+      "chapter": 1,
+      "number": 17,
+      "original": "Καὶ εἰ πατέρα ἐπικαλεῖσθε τὸν ἀπροσωπολήμπτως κρίνοντα κατὰ τὸ ἑκάστου ἔργον, ἐν φόβῳ τὸν τῆς παροικίας ὑμῶν χρόνον ἀναστράφητε·",
+      "omittedInBase": false,
+      "translation": "If you call on him as Father, who without respect of persons judges according to each man’s work, pass the time of your living as foreigners here in reverent fear,"
+    },
+    {
+      "osisId": "1Pet.1.18",
+      "chapter": 1,
+      "number": 18,
+      "original": "εἰδότες ὅτι οὐ φθαρτοῖς, ἀργυρίῳ ἢ χρυσίῳ, ἐλυτρώθητε ἐκ τῆς ματαίας ὑμῶν ἀναστροφῆς πατροπαραδότου,",
+      "omittedInBase": false,
+      "translation": "knowing that you were redeemed, not with corruptible things, with silver or gold, from the useless way of life handed down from your fathers,"
+    },
+    {
+      "osisId": "1Pet.1.19",
+      "chapter": 1,
+      "number": 19,
+      "original": "ἀλλὰ τιμίῳ αἵματι ὡς ἀμνοῦ ἀμώμου καὶ ἀσπίλου Χριστοῦ,",
+      "omittedInBase": false,
+      "translation": "but with precious blood, as of a lamb without blemish or spot, the blood of Christ,"
+    },
+    {
+      "osisId": "1Pet.1.20",
+      "chapter": 1,
+      "number": 20,
+      "original": "προεγνωσμένου μὲν πρὸ καταβολῆς κόσμου, φανερωθέντος δὲ ἐπʼ ἐσχάτου τῶν χρόνων διʼ ὑμᾶς",
+      "omittedInBase": false,
+      "translation": "who was foreknown indeed before the foundation of the world, but was revealed in this last age for your sake,"
+    },
+    {
+      "osisId": "1Pet.1.21",
+      "chapter": 1,
+      "number": 21,
+      "original": "τοὺς διʼ αὐτοῦ πιστοὺς εἰς θεὸν τὸν ἐγείραντα αὐτὸν ἐκ νεκρῶν καὶ δόξαν αὐτῷ δόντα, ὥστε τὴν πίστιν ὑμῶν καὶ ἐλπίδα εἶναι εἰς θεόν.",
+      "omittedInBase": false,
+      "translation": "who through him are believers in God, who raised him from the dead, and gave him glory, so that your faith and hope might be in God."
+    },
+    {
+      "osisId": "1Pet.1.22",
+      "chapter": 1,
+      "number": 22,
+      "original": "Τὰς ψυχὰς ὑμῶν ἡγνικότες ἐν τῇ ὑπακοῇ τῆς ἀληθείας εἰς φιλαδελφίαν ἀνυπόκριτον ἐκ καρδίας ἀλλήλους ἀγαπήσατε ἐκτενῶς,",
+      "omittedInBase": false,
+      "translation": "Seeing you have purified your souls in your obedience to the truth through the Spirit in sincere brotherly affection, love one another from the heart fervently,"
+    },
+    {
+      "osisId": "1Pet.1.23",
+      "chapter": 1,
+      "number": 23,
+      "original": "ἀναγεγεννημένοι οὐκ ἐκ σπορᾶς φθαρτῆς ἀλλὰ ἀφθάρτου, διὰ λόγου ζῶντος θεοῦ καὶ μένοντος·",
+      "omittedInBase": false,
+      "translation": "having been born again, not of corruptible seed, but of incorruptible, through the word of God, which lives and remains forever."
+    },
+    {
+      "osisId": "1Pet.1.24",
+      "chapter": 1,
+      "number": 24,
+      "original": "διότι πᾶσα σὰρξ ὡς χόρτος, καὶ πᾶσα δόξα αὐτῆς ὡς ἄνθος χόρτου· ἐξηράνθη ὁ χόρτος, καὶ τὸ ἄνθος ἐξέπεσεν·",
+      "omittedInBase": false,
+      "translation": "For, “All flesh is like grass, and all of man’s glory like the flower in the grass. The grass withers, and its flower falls;"
+    },
+    {
+      "osisId": "1Pet.1.25",
+      "chapter": 1,
+      "number": 25,
+      "original": "τὸ δὲ ῥῆμα κυρίου μένει εἰς τὸν αἰῶνα. τοῦτο δέ ἐστιν τὸ ῥῆμα τὸ εὐαγγελισθὲν εἰς ὑμᾶς.",
+      "omittedInBase": false,
+      "translation": "but the Lord’s word endures forever.” This is the word of Good News which was preached to you."
+    },
+    {
+      "osisId": "1Pet.2.1",
+      "chapter": 2,
+      "number": 1,
+      "original": "Ἀποθέμενοι οὖν πᾶσαν κακίαν καὶ πάντα δόλον καὶ ὑποκρίσεις καὶ φθόνους καὶ πάσας καταλαλιάς,",
+      "omittedInBase": false,
+      "translation": "Putting away therefore all wickedness, all deceit, hypocrisies, envies, and all evil speaking,"
+    },
+    {
+      "osisId": "1Pet.2.2",
+      "chapter": 2,
+      "number": 2,
+      "original": "ὡς ἀρτιγέννητα βρέφη τὸ λογικὸν ἄδολον γάλα ἐπιποθήσατε, ἵνα ἐν αὐτῷ αὐξηθῆτε εἰς σωτηρίαν,",
+      "omittedInBase": false,
+      "translation": "as newborn babies, long for the pure milk of the Word, that with it you may grow,"
+    },
+    {
+      "osisId": "1Pet.2.3",
+      "chapter": 2,
+      "number": 3,
+      "original": "εἰ ἐγεύσασθε ὅτι χρηστὸς ὁ κύριος.",
+      "omittedInBase": false,
+      "translation": "if indeed you have tasted that the Lord is gracious:"
+    },
+    {
+      "osisId": "1Pet.2.4",
+      "chapter": 2,
+      "number": 4,
+      "original": "Πρὸς ὃν προσερχόμενοι, λίθον ζῶντα, ὑπὸ ἀνθρώπων μὲν ἀποδεδοκιμασμένον παρὰ δὲ θεῷ ἐκλεκτὸν ἔντιμον",
+      "omittedInBase": false,
+      "translation": "coming to him, a living stone, rejected indeed by men, but chosen by God, precious."
+    },
+    {
+      "osisId": "1Pet.2.5",
+      "chapter": 2,
+      "number": 5,
+      "original": "καὶ αὐτοὶ ὡς λίθοι ζῶντες οἰκοδομεῖσθε οἶκος πνευματικὸς εἰς ἱεράτευμα ἅγιον, ἀνενέγκαι πνευματικὰς θυσίας εὐπροσδέκτους θεῷ διὰ Ἰησοῦ Χριστοῦ·",
+      "omittedInBase": false,
+      "translation": "You also, as living stones, are built up as a spiritual house, to be a holy priesthood, to offer up spiritual sacrifices, acceptable to God through Jesus Christ."
+    },
+    {
+      "osisId": "1Pet.2.6",
+      "chapter": 2,
+      "number": 6,
+      "original": "διότι περιέχει ἐν γραφῇ· Ἰδοὺ τίθημι ἐν Σιὼν λίθον ἀκρογωνιαῖον ἐκλεκτὸν ἔντιμον, καὶ ὁ πιστεύων ἐπʼ αὐτῷ οὐ μὴ καταισχυνθῇ.",
+      "omittedInBase": false,
+      "translation": "Because it is contained in Scripture, “Behold, I lay in Zion a chief cornerstone, chosen and precious: He who believes in him will not be disappointed.”"
+    },
+    {
+      "osisId": "1Pet.2.7",
+      "chapter": 2,
+      "number": 7,
+      "original": "ὑμῖν οὖν ἡ τιμὴ τοῖς πιστεύουσιν· ἀπιστοῦσιν δὲ λίθος ὃν ἀπεδοκίμασαν οἱ οἰκοδομοῦντες οὗτος ἐγενήθη εἰς κεφαλὴν γωνίας",
+      "omittedInBase": false,
+      "translation": "For you who believe therefore is the honor, but for those who are disobedient, “The stone which the builders rejected has become the chief cornerstone,”"
+    },
+    {
+      "osisId": "1Pet.2.8",
+      "chapter": 2,
+      "number": 8,
+      "original": "καὶ λίθος προσκόμματος καὶ πέτρα σκανδάλου· οἳ προσκόπτουσιν τῷ λόγῳ ἀπειθοῦντες· εἰς ὃ καὶ ἐτέθησαν.",
+      "omittedInBase": false,
+      "translation": "and, “a stumbling stone and a rock of offense.” For they stumble at the word, being disobedient, to which also they were appointed."
+    },
+    {
+      "osisId": "1Pet.2.9",
+      "chapter": 2,
+      "number": 9,
+      "original": "Ὑμεῖς δὲ γένος ἐκλεκτόν, βασίλειον ἱεράτευμα, ἔθνος ἅγιον, λαὸς εἰς περιποίησιν, ὅπως τὰς ἀρετὰς ἐξαγγείλητε τοῦ ἐκ σκότους ὑμᾶς καλέσαντος εἰς τὸ θαυμαστὸν αὐτοῦ φῶς·",
+      "omittedInBase": false,
+      "translation": "But you are a chosen race, a royal priesthood, a holy nation, a people for God’s own possession, that you may proclaim the excellence of him who called you out of darkness into his marvelous light."
+    },
+    {
+      "osisId": "1Pet.2.10",
+      "chapter": 2,
+      "number": 10,
+      "original": "οἵ ποτε οὐ λαὸς νῦν δὲ λαὸς θεοῦ, οἱ οὐκ ἠλεημένοι νῦν δὲ ἐλεηθέντες.",
+      "omittedInBase": false,
+      "translation": "In the past, you were not a people, but now are God’s people, who had not obtained mercy, but now have obtained mercy."
+    },
+    {
+      "osisId": "1Pet.2.11",
+      "chapter": 2,
+      "number": 11,
+      "original": "Ἀγαπητοί, παρακαλῶ ὡς παροίκους καὶ παρεπιδήμους ἀπέχεσθαι τῶν σαρκικῶν ἐπιθυμιῶν, αἵτινες στρατεύονται κατὰ τῆς ψυχῆς·",
+      "omittedInBase": false,
+      "translation": "Beloved, I beg you as foreigners and pilgrims, to abstain from fleshly lusts, which war against the soul;"
+    },
+    {
+      "osisId": "1Pet.2.12",
+      "chapter": 2,
+      "number": 12,
+      "original": "τὴν ἀναστροφὴν ὑμῶν ἐν τοῖς ἔθνεσιν ἔχοντες καλήν, ἵνα, ἐν ᾧ καταλαλοῦσιν ὑμῶν ὡς κακοποιῶν, ἐκ τῶν καλῶν ἔργων ἐποπτεύοντες δοξάσωσι τὸν θεὸν ἐν ἡμέρᾳ ἐπισκοπῆς.",
+      "omittedInBase": false,
+      "translation": "having good behavior among the nations, so in that of which they speak against you as evildoers, they may by your good works, which they see, glorify God in the day of visitation."
+    },
+    {
+      "osisId": "1Pet.2.13",
+      "chapter": 2,
+      "number": 13,
+      "original": "Ὑποτάγητε πάσῃ ἀνθρωπίνῃ κτίσει διὰ τὸν κύριον· εἴτε βασιλεῖ ὡς ὑπερέχοντι,",
+      "omittedInBase": false,
+      "translation": "Therefore subject yourselves to every ordinance of man for the Lord’s sake: whether to the king, as supreme;"
+    },
+    {
+      "osisId": "1Pet.2.14",
+      "chapter": 2,
+      "number": 14,
+      "original": "εἴτε ἡγεμόσιν ὡς διʼ αὐτοῦ πεμπομένοις εἰς ἐκδίκησιν κακοποιῶν ἔπαινον δὲ ἀγαθοποιῶν",
+      "omittedInBase": false,
+      "translation": "or to governors, as sent by him for vengeance on evildoers and for praise to those who do well."
+    },
+    {
+      "osisId": "1Pet.2.15",
+      "chapter": 2,
+      "number": 15,
+      "original": "(ὅτι οὕτως ἐστὶν τὸ θέλημα τοῦ θεοῦ, ἀγαθοποιοῦντας φιμοῦν τὴν τῶν ἀφρόνων ἀνθρώπων ἀγνωσίαν)·",
+      "omittedInBase": false,
+      "translation": "For this is the will of God, that by well-doing you should put to silence the ignorance of foolish men:"
+    },
+    {
+      "osisId": "1Pet.2.16",
+      "chapter": 2,
+      "number": 16,
+      "original": "ὡς ἐλεύθεροι, καὶ μὴ ὡς ἐπικάλυμμα ἔχοντες τῆς κακίας τὴν ἐλευθερίαν, ἀλλʼ ὡς θεοῦ δοῦλοι.",
+      "omittedInBase": false,
+      "translation": "as free, and not using your freedom for a cloak of wickedness, but as bondservants of God."
+    },
+    {
+      "osisId": "1Pet.2.17",
+      "chapter": 2,
+      "number": 17,
+      "original": "πάντας τιμήσατε, τὴν ἀδελφότητα ἀγαπᾶτε, τὸν θεὸν φοβεῖσθε, τὸν βασιλέα τιμᾶτε.",
+      "omittedInBase": false,
+      "translation": "Honor all men. Love the brotherhood. Fear God. Honor the king."
+    },
+    {
+      "osisId": "1Pet.2.18",
+      "chapter": 2,
+      "number": 18,
+      "original": "Οἱ οἰκέται ὑποτασσόμενοι ἐν παντὶ φόβῳ τοῖς δεσπόταις, οὐ μόνον τοῖς ἀγαθοῖς καὶ ἐπιεικέσιν ἀλλὰ καὶ τοῖς σκολιοῖς.",
+      "omittedInBase": false,
+      "translation": "Servants, be in subjection to your masters with all respect: not only to the good and gentle, but also to the wicked."
+    },
+    {
+      "osisId": "1Pet.2.19",
+      "chapter": 2,
+      "number": 19,
+      "original": "τοῦτο γὰρ χάρις εἰ διὰ συνείδησιν θεοῦ ὑποφέρει τις λύπας πάσχων ἀδίκως·",
+      "omittedInBase": false,
+      "translation": "For it is commendable if someone endures pain, suffering unjustly, because of conscience toward God."
+    },
+    {
+      "osisId": "1Pet.2.20",
+      "chapter": 2,
+      "number": 20,
+      "original": "ποῖον γὰρ κλέος εἰ ἁμαρτάνοντες καὶ κολαφιζόμενοι ὑπομενεῖτε; ἀλλʼ εἰ ἀγαθοποιοῦντες καὶ πάσχοντες ὑπομενεῖτε, τοῦτο χάρις παρὰ θεῷ.",
+      "omittedInBase": false,
+      "translation": "For what glory is it if, when you sin, you patiently endure beating? But if, when you do well, you patiently endure suffering, this is commendable with God."
+    },
+    {
+      "osisId": "1Pet.2.21",
+      "chapter": 2,
+      "number": 21,
+      "original": "εἰς τοῦτο γὰρ ἐκλήθητε, ὅτι καὶ Χριστὸς ἔπαθεν ὑπὲρ ὑμῶν, ὑμῖν ὑπολιμπάνων ὑπογραμμὸν ἵνα ἐπακολουθήσητε τοῖς ἴχνεσιν αὐτοῦ·",
+      "omittedInBase": false,
+      "translation": "For you were called to this, because Christ also suffered for us, leaving you an example, that you should follow his steps,"
+    },
+    {
+      "osisId": "1Pet.2.22",
+      "chapter": 2,
+      "number": 22,
+      "original": "ὃς ἁμαρτίαν οὐκ ἐποίησεν οὐδὲ εὑρέθη δόλος ἐν τῷ στόματι αὐτοῦ·",
+      "omittedInBase": false,
+      "translation": "who didn’t sin, “neither was deceit found in his mouth.”"
+    },
+    {
+      "osisId": "1Pet.2.23",
+      "chapter": 2,
+      "number": 23,
+      "original": "ὃς λοιδορούμενος οὐκ ἀντελοιδόρει, πάσχων οὐκ ἠπείλει, παρεδίδου δὲ τῷ κρίνοντι δικαίως·",
+      "omittedInBase": false,
+      "translation": "When he was cursed, he didn’t curse back. When he suffered, he didn’t threaten, but committed himself to him who judges righteously."
+    },
+    {
+      "osisId": "1Pet.2.24",
+      "chapter": 2,
+      "number": 24,
+      "original": "ὃς τὰς ἁμαρτίας ἡμῶν αὐτὸς ἀνήνεγκεν ἐν τῷ σώματι αὐτοῦ ἐπὶ τὸ ξύλον, ἵνα ταῖς ἁμαρτίαις ἀπογενόμενοι τῇ δικαιοσύνῃ ζήσωμεν· οὗ τῷ μώλωπι ἰάθητε.",
+      "omittedInBase": false,
+      "translation": "He himself bore our sins in his body on the tree, that we, having died to sins, might live to righteousness. You were healed by his wounds."
+    },
+    {
+      "osisId": "1Pet.2.25",
+      "chapter": 2,
+      "number": 25,
+      "original": "ἦτε γὰρ ὡς πρόβατα πλανώμενοι, ἀλλὰ ἐπεστράφητε νῦν ἐπὶ τὸν ποιμένα καὶ ἐπίσκοπον τῶν ψυχῶν ὑμῶν.",
+      "omittedInBase": false,
+      "translation": "For you were going astray like sheep; but now you have returned to the Shepherd and Overseer of your souls."
+    },
+    {
+      "osisId": "1Pet.3.1",
+      "chapter": 3,
+      "number": 1,
+      "original": "Ὁμοίως γυναῖκες ὑποτασσόμεναι τοῖς ἰδίοις ἀνδράσιν, ἵνα καὶ εἴ τινες ἀπειθοῦσιν τῷ λόγῳ διὰ τῆς τῶν γυναικῶν ἀναστροφῆς ἄνευ λόγου κερδηθήσονται",
+      "omittedInBase": false,
+      "translation": "In the same way, wives, be in subjection to your own husbands; so that, even if any don’t obey the Word, they may be won by the behavior of their wives without a word,"
+    },
+    {
+      "osisId": "1Pet.3.2",
+      "chapter": 3,
+      "number": 2,
+      "original": "ἐποπτεύσαντες τὴν ἐν φόβῳ ἁγνὴν ἀναστροφὴν ὑμῶν.",
+      "omittedInBase": false,
+      "translation": "seeing your pure behavior in fear."
+    },
+    {
+      "osisId": "1Pet.3.3",
+      "chapter": 3,
+      "number": 3,
+      "original": "ὧν ἔστω οὐχ ὁ ἔξωθεν ἐμπλοκῆς τριχῶν καὶ περιθέσεως χρυσίων ἢ ἐνδύσεως ἱματίων κόσμος,",
+      "omittedInBase": false,
+      "translation": "Let your beauty be not just the outward adorning of braiding the hair, and of wearing jewels of gold, or of putting on fine clothing;"
+    },
+    {
+      "osisId": "1Pet.3.4",
+      "chapter": 3,
+      "number": 4,
+      "original": "ἀλλʼ ὁ κρυπτὸς τῆς καρδίας ἄνθρωπος ἐν τῷ ἀφθάρτῳ τοῦ πραέως καὶ ἡσυχίου πνεύματος, ὅ ἐστιν ἐνώπιον τοῦ θεοῦ πολυτελές.",
+      "omittedInBase": false,
+      "translation": "but in the hidden person of the heart, in the incorruptible adornment of a gentle and quiet spirit, which is very precious in the sight of God."
+    },
+    {
+      "osisId": "1Pet.3.5",
+      "chapter": 3,
+      "number": 5,
+      "original": "οὕτως γάρ ποτε καὶ αἱ ἅγιαι γυναῖκες αἱ ἐλπίζουσαι εἰς θεὸν ἐκόσμουν ἑαυτάς, ὑποτασσόμεναι τοῖς ἰδίοις ἀνδράσιν,",
+      "omittedInBase": false,
+      "translation": "For this is how in the past, the holy women who hoped in God also adorned themselves, being in subjection to their own husbands."
+    },
+    {
+      "osisId": "1Pet.3.6",
+      "chapter": 3,
+      "number": 6,
+      "original": "ὡς Σάρρα ὑπήκουσεν τῷ Ἀβραάμ, κύριον αὐτὸν καλοῦσα· ἧς ἐγενήθητε τέκνα ἀγαθοποιοῦσαι καὶ μὴ φοβούμεναι μηδεμίαν πτόησιν.",
+      "omittedInBase": false,
+      "translation": "So Sarah obeyed Abraham, calling him lord, whose children you now are, if you do well, and are not put in fear by any terror."
+    },
+    {
+      "osisId": "1Pet.3.7",
+      "chapter": 3,
+      "number": 7,
+      "original": "Οἱ ἄνδρες ὁμοίως συνοικοῦντες κατὰ γνῶσιν, ὡς ἀσθενεστέρῳ σκεύει τῷ γυναικείῳ ἀπονέμοντες τιμήν, ὡς καὶ συγκληρονόμοις χάριτος ζωῆς, εἰς τὸ μὴ ἐγκόπτεσθαι τὰς προσευχὰς ὑμῶν.",
+      "omittedInBase": false,
+      "translation": "You husbands, in the same way, live with your wives according to knowledge, giving honor to the woman, as to the weaker vessel, as also being joint heirs of the grace of life, that your prayers may not be hindered."
+    },
+    {
+      "osisId": "1Pet.3.8",
+      "chapter": 3,
+      "number": 8,
+      "original": "Τὸ δὲ τέλος πάντες ὁμόφρονες, συμπαθεῖς, φιλάδελφοι, εὔσπλαγχνοι, ταπεινόφρονες,",
+      "omittedInBase": false,
+      "translation": "Finally, all of you be like-minded, compassionate, loving as brothers, tenderhearted, courteous,"
+    },
+    {
+      "osisId": "1Pet.3.9",
+      "chapter": 3,
+      "number": 9,
+      "original": "μὴ ἀποδιδόντες κακὸν ἀντὶ κακοῦ ἢ λοιδορίαν ἀντὶ λοιδορίας τοὐναντίον δὲ εὐλογοῦντες, ὅτι εἰς τοῦτο ἐκλήθητε ἵνα εὐλογίαν κληρονομήσητε.",
+      "omittedInBase": false,
+      "translation": "not rendering evil for evil, or insult for insult; but instead blessing, knowing that you were called to this, that you may inherit a blessing."
+    },
+    {
+      "osisId": "1Pet.3.10",
+      "chapter": 3,
+      "number": 10,
+      "original": "ὁ γὰρ θέλων ζωὴν ἀγαπᾶν καὶ ἰδεῖν ἡμέρας ἀγαθὰς παυσάτω τὴν γλῶσσαν ἀπὸ κακοῦ καὶ χείλη τοῦ μὴ λαλῆσαι δόλον,",
+      "omittedInBase": false,
+      "translation": "For, “He who would love life and see good days, let him keep his tongue from evil and his lips from speaking deceit."
+    },
+    {
+      "osisId": "1Pet.3.11",
+      "chapter": 3,
+      "number": 11,
+      "original": "ἐκκλινάτω δὲ ἀπὸ κακοῦ καὶ ποιησάτω ἀγαθόν, ζητησάτω εἰρήνην καὶ διωξάτω αὐτήν·",
+      "omittedInBase": false,
+      "translation": "Let him turn away from evil and do good. Let him seek peace and pursue it."
+    },
+    {
+      "osisId": "1Pet.3.12",
+      "chapter": 3,
+      "number": 12,
+      "original": "ὅτι ὀφθαλμοὶ κυρίου ἐπὶ δικαίους καὶ ὦτα αὐτοῦ εἰς δέησιν αὐτῶν, πρόσωπον δὲ κυρίου ἐπὶ ποιοῦντας κακά.",
+      "omittedInBase": false,
+      "translation": "For the eyes of the Lord are on the righteous, and his ears open to their prayer; but the face of the Lord is against those who do evil.”"
+    },
+    {
+      "osisId": "1Pet.3.13",
+      "chapter": 3,
+      "number": 13,
+      "original": "Καὶ τίς ὁ κακώσων ὑμᾶς ἐὰν τοῦ ἀγαθοῦ ζηλωταὶ γένησθε;",
+      "omittedInBase": false,
+      "translation": "Now who will harm you if you become imitators of that which is good?"
+    },
+    {
+      "osisId": "1Pet.3.14",
+      "chapter": 3,
+      "number": 14,
+      "original": "ἀλλʼ εἰ καὶ πάσχοιτε διὰ δικαιοσύνην, μακάριοι. τὸν δὲ φόβον αὐτῶν μὴ φοβηθῆτε μηδὲ ταραχθῆτε,",
+      "omittedInBase": false,
+      "translation": "But even if you should suffer for righteousness’ sake, you are blessed. “Don’t fear what they fear, neither be troubled.”"
+    },
+    {
+      "osisId": "1Pet.3.15",
+      "chapter": 3,
+      "number": 15,
+      "original": "κύριον δὲ τὸν Χριστὸν ἁγιάσατε ἐν ταῖς καρδίαις ὑμῶν, ἕτοιμοι ἀεὶ πρὸς ἀπολογίαν παντὶ τῷ αἰτοῦντι ὑμᾶς λόγον περὶ τῆς ἐν ὑμῖν ἐλπίδος,",
+      "omittedInBase": false,
+      "translation": "But sanctify the Lord God in your hearts. Always be ready to give an answer to everyone who asks you a reason concerning the hope that is in you, with humility and fear,"
+    },
+    {
+      "osisId": "1Pet.3.16",
+      "chapter": 3,
+      "number": 16,
+      "original": "ἀλλὰ μετὰ πραΰτητος καὶ φόβου, συνείδησιν ἔχοντες ἀγαθήν, ἵνα ἐν ᾧ καταλαλεῖσθε καταισχυνθῶσιν οἱ ἐπηρεάζοντες ὑμῶν τὴν ἀγαθὴν ἐν Χριστῷ ἀναστροφήν.",
+      "omittedInBase": false,
+      "translation": "having a good conscience. Thus, while you are spoken against as evildoers, they may be disappointed who curse your good way of life in Christ."
+    },
+    {
+      "osisId": "1Pet.3.17",
+      "chapter": 3,
+      "number": 17,
+      "original": "κρεῖττον γὰρ ἀγαθοποιοῦντας, εἰ θέλοι τὸ θέλημα τοῦ θεοῦ, πάσχειν ἢ κακοποιοῦντας.",
+      "omittedInBase": false,
+      "translation": "For it is better, if it is God’s will, that you suffer for doing well than for doing evil."
+    },
+    {
+      "osisId": "1Pet.3.18",
+      "chapter": 3,
+      "number": 18,
+      "original": "ὅτι καὶ Χριστὸς ἅπαξ περὶ ἁμαρτιῶν ἔπαθεν, δίκαιος ὑπὲρ ἀδίκων, ἵνα ὑμᾶς προσαγάγῃ τῷ θεῷ, θανατωθεὶς μὲν σαρκὶ ζῳοποιηθεὶς δὲ πνεύματι·",
+      "omittedInBase": false,
+      "translation": "Because Christ also suffered for sins once, the righteous for the unrighteous, that he might bring you to God, being put to death in the flesh, but made alive in the Spirit,"
+    },
+    {
+      "osisId": "1Pet.3.19",
+      "chapter": 3,
+      "number": 19,
+      "original": "ἐν ᾧ καὶ τοῖς ἐν φυλακῇ πνεύμασιν πορευθεὶς ἐκήρυξεν,",
+      "omittedInBase": false,
+      "translation": "in whom he also went and preached to the spirits in prison,"
+    },
+    {
+      "osisId": "1Pet.3.20",
+      "chapter": 3,
+      "number": 20,
+      "original": "ἀπειθήσασίν ποτε ὅτε ἀπεξεδέχετο ἡ τοῦ θεοῦ μακροθυμία ἐν ἡμέραις Νῶε κατασκευαζομένης κιβωτοῦ εἰς ἣν ὀλίγοι, τοῦτʼ ἔστιν ὀκτὼ ψυχαί, διεσώθησαν διʼ ὕδατος.",
+      "omittedInBase": false,
+      "translation": "who before were disobedient, when God waited patiently in the days of Noah, while the ship was being built. In it, few, that is, eight souls, were saved through water."
+    },
+    {
+      "osisId": "1Pet.3.21",
+      "chapter": 3,
+      "number": 21,
+      "original": "ὃ καὶ ὑμᾶς ἀντίτυπον νῦν σῴζει βάπτισμα, οὐ σαρκὸς ἀπόθεσις ῥύπου ἀλλὰ συνειδήσεως ἀγαθῆς ἐπερώτημα εἰς θεόν, διʼ ἀναστάσεως Ἰησοῦ Χριστοῦ,",
+      "omittedInBase": false,
+      "translation": "This is a symbol of baptism, which now saves you—not the putting away of the filth of the flesh, but the answer of a good conscience toward God, through the resurrection of Jesus Christ,"
+    },
+    {
+      "osisId": "1Pet.3.22",
+      "chapter": 3,
+      "number": 22,
+      "original": "ὅς ἐστιν ἐν δεξιᾷ θεοῦ πορευθεὶς εἰς οὐρανὸν ὑποταγέντων αὐτῷ ἀγγέλων καὶ ἐξουσιῶν καὶ δυνάμεων.",
+      "omittedInBase": false,
+      "translation": "who is at the right hand of God, having gone into heaven, angels and authorities and powers being made subject to him."
+    },
+    {
+      "osisId": "1Pet.4.1",
+      "chapter": 4,
+      "number": 1,
+      "original": "Χριστοῦ οὖν παθόντος σαρκὶ καὶ ὑμεῖς τὴν αὐτὴν ἔννοιαν ὁπλίσασθε, ὅτι ὁ παθὼν σαρκὶ πέπαυται ἁμαρτίας,",
+      "omittedInBase": false,
+      "translation": "Therefore, since Christ suffered for us in the flesh, arm yourselves also with the same mind; for he who has suffered in the flesh has ceased from sin,"
+    },
+    {
+      "osisId": "1Pet.4.2",
+      "chapter": 4,
+      "number": 2,
+      "original": "εἰς τὸ μηκέτι ἀνθρώπων ἐπιθυμίαις ἀλλὰ θελήματι θεοῦ τὸν ἐπίλοιπον ἐν σαρκὶ βιῶσαι χρόνον.",
+      "omittedInBase": false,
+      "translation": "that you no longer should live the rest of your time in the flesh for the lusts of men, but for the will of God."
+    },
+    {
+      "osisId": "1Pet.4.3",
+      "chapter": 4,
+      "number": 3,
+      "original": "ἀρκετὸς γὰρ ὁ παρεληλυθὼς χρόνος τὸ βούλημα τῶν ἐθνῶν κατειργάσθαι, πεπορευμένους ἐν ἀσελγείαις, ἐπιθυμίαις, οἰνοφλυγίαις, κώμοις, πότοις, καὶ ἀθεμίτοις εἰδωλολατρίαις.",
+      "omittedInBase": false,
+      "translation": "For we have spent enough of our past time doing the desire of the Gentiles, and having walked in lewdness, lusts, drunken binges, orgies, carousings, and abominable idolatries."
+    },
+    {
+      "osisId": "1Pet.4.4",
+      "chapter": 4,
+      "number": 4,
+      "original": "ἐν ᾧ ξενίζονται μὴ συντρεχόντων ὑμῶν εἰς τὴν αὐτὴν τῆς ἀσωτίας ἀνάχυσιν, βλασφημοῦντες·",
+      "omittedInBase": false,
+      "translation": "They think it is strange that you don’t run with them into the same excess of riot, blaspheming."
+    },
+    {
+      "osisId": "1Pet.4.5",
+      "chapter": 4,
+      "number": 5,
+      "original": "οἳ ἀποδώσουσιν λόγον τῷ ἑτοίμως ἔχοντι κρῖναι ζῶντας καὶ νεκρούς·",
+      "omittedInBase": false,
+      "translation": "They will give account to him who is ready to judge the living and the dead."
+    },
+    {
+      "osisId": "1Pet.4.6",
+      "chapter": 4,
+      "number": 6,
+      "original": "εἰς τοῦτο γὰρ καὶ νεκροῖς εὐηγγελίσθη ἵνα κριθῶσι μὲν κατὰ ἀνθρώπους σαρκὶ ζῶσι δὲ κατὰ θεὸν πνεύματι.",
+      "omittedInBase": false,
+      "translation": "For to this end the Good News was preached even to the dead, that they might be judged indeed as men in the flesh, but live as to God in the spirit."
+    },
+    {
+      "osisId": "1Pet.4.7",
+      "chapter": 4,
+      "number": 7,
+      "original": "Πάντων δὲ τὸ τέλος ἤγγικεν. σωφρονήσατε οὖν καὶ νήψατε εἰς προσευχάς·",
+      "omittedInBase": false,
+      "translation": "But the end of all things is near. Therefore be of sound mind, self-controlled, and sober in prayer."
+    },
+    {
+      "osisId": "1Pet.4.8",
+      "chapter": 4,
+      "number": 8,
+      "original": "πρὸ πάντων τὴν εἰς ἑαυτοὺς ἀγάπην ἐκτενῆ ἔχοντες, ὅτι ἀγάπη καλύπτει πλῆθος ἁμαρτιῶν·",
+      "omittedInBase": false,
+      "translation": "And above all things be earnest in your love among yourselves, for love covers a multitude of sins."
+    },
+    {
+      "osisId": "1Pet.4.9",
+      "chapter": 4,
+      "number": 9,
+      "original": "φιλόξενοι εἰς ἀλλήλους ἄνευ γογγυσμοῦ·",
+      "omittedInBase": false,
+      "translation": "Be hospitable to one another without grumbling."
+    },
+    {
+      "osisId": "1Pet.4.10",
+      "chapter": 4,
+      "number": 10,
+      "original": "ἕκαστος καθὼς ἔλαβεν χάρισμα, εἰς ἑαυτοὺς αὐτὸ διακονοῦντες ὡς καλοὶ οἰκονόμοι ποικίλης χάριτος θεοῦ·",
+      "omittedInBase": false,
+      "translation": "As each has received a gift, employ it in serving one another, as good managers of the grace of God in its various forms."
+    },
+    {
+      "osisId": "1Pet.4.11",
+      "chapter": 4,
+      "number": 11,
+      "original": "εἴ τις λαλεῖ, ὡς λόγια θεοῦ· εἴ τις διακονεῖ, ὡς ἐξ ἰσχύος ἧς χορηγεῖ ὁ θεός· ἵνα ἐν πᾶσιν δοξάζηται ὁ θεὸς διὰ Ἰησοῦ Χριστοῦ, ᾧ ἐστιν ἡ δόξα καὶ τὸ κράτος εἰς τοὺς αἰῶνας τῶν αἰώνων· ἀμήν.",
+      "omittedInBase": false,
+      "translation": "If anyone speaks, let it be as it were the very words of God. If anyone serves, let it be as of the strength which God supplies, that in all things God may be glorified through Jesus Christ, to whom belong the glory and the dominion forever and ever. Amen."
+    },
+    {
+      "osisId": "1Pet.4.12",
+      "chapter": 4,
+      "number": 12,
+      "original": "Ἀγαπητοί, μὴ ξενίζεσθε τῇ ἐν ὑμῖν πυρώσει πρὸς πειρασμὸν ὑμῖν γινομένῃ ὡς ξένου ὑμῖν συμβαίνοντος,",
+      "omittedInBase": false,
+      "translation": "Beloved, don’t be astonished at the fiery trial which has come upon you to test you, as though a strange thing happened to you."
+    },
+    {
+      "osisId": "1Pet.4.13",
+      "chapter": 4,
+      "number": 13,
+      "original": "ἀλλὰ καθὸ κοινωνεῖτε τοῖς τοῦ Χριστοῦ παθήμασιν χαίρετε, ἵνα καὶ ἐν τῇ ἀποκαλύψει τῆς δόξης αὐτοῦ χαρῆτε ἀγαλλιώμενοι.",
+      "omittedInBase": false,
+      "translation": "But because you are partakers of Christ’s sufferings, rejoice, that at the revelation of his glory you also may rejoice with exceeding joy."
+    },
+    {
+      "osisId": "1Pet.4.14",
+      "chapter": 4,
+      "number": 14,
+      "original": "εἰ ὀνειδίζεσθε ἐν ὀνόματι Χριστοῦ, μακάριοι, ὅτι τὸ τῆς δόξης καὶ τὸ τοῦ θεοῦ πνεῦμα ἐφʼ ὑμᾶς ἀναπαύεται.",
+      "omittedInBase": false,
+      "translation": "If you are insulted for the name of Christ, you are blessed; because the Spirit of glory and of God rests on you. On their part he is blasphemed, but on your part he is glorified."
+    },
+    {
+      "osisId": "1Pet.4.15",
+      "chapter": 4,
+      "number": 15,
+      "original": "μὴ γάρ τις ὑμῶν πασχέτω ὡς φονεὺς ἢ κλέπτης ἢ κακοποιὸς ἢ ὡς ἀλλοτριεπίσκοπος·",
+      "omittedInBase": false,
+      "translation": "For let none of you suffer as a murderer, or a thief, or an evil doer, or a meddler in other men’s matters."
+    },
+    {
+      "osisId": "1Pet.4.16",
+      "chapter": 4,
+      "number": 16,
+      "original": "εἰ δὲ ὡς Χριστιανός, μὴ αἰσχυνέσθω, δοξαζέτω δὲ τὸν θεὸν ἐν τῷ ὀνόματι τούτῳ.",
+      "omittedInBase": false,
+      "translation": "But if one of you suffers for being a Christian, let him not be ashamed; but let him glorify God in this matter."
+    },
+    {
+      "osisId": "1Pet.4.17",
+      "chapter": 4,
+      "number": 17,
+      "original": "ὅτι ὁ καιρὸς τοῦ ἄρξασθαι τὸ κρίμα ἀπὸ τοῦ οἴκου τοῦ θεοῦ· εἰ δὲ πρῶτον ἀφʼ ἡμῶν, τί τὸ τέλος τῶν ἀπειθούντων τῷ τοῦ θεοῦ εὐαγγελίῳ;",
+      "omittedInBase": false,
+      "translation": "For the time has come for judgment to begin with the household of God. If it begins first with us, what will happen to those who don’t obey the Good News of God?"
+    },
+    {
+      "osisId": "1Pet.4.18",
+      "chapter": 4,
+      "number": 18,
+      "original": "καὶ εἰ ὁ δίκαιος μόλις σῴζεται, ὁ ἀσεβὴς καὶ ἁμαρτωλὸς ποῦ φανεῖται;",
+      "omittedInBase": false,
+      "translation": "“If it is hard for the righteous to be saved, what will happen to the ungodly and the sinner?”"
+    },
+    {
+      "osisId": "1Pet.4.19",
+      "chapter": 4,
+      "number": 19,
+      "original": "ὥστε καὶ οἱ πάσχοντες κατὰ τὸ θέλημα τοῦ θεοῦ πιστῷ κτίστῃ παρατιθέσθωσαν τὰς ψυχὰς αὐτῶν ἐν ἀγαθοποιΐᾳ.",
+      "omittedInBase": false,
+      "translation": "Therefore let them also who suffer according to the will of God in doing good entrust their souls to him, as to a faithful Creator."
+    },
+    {
+      "osisId": "1Pet.5.1",
+      "chapter": 5,
+      "number": 1,
+      "original": "Πρεσβυτέρους οὖν ἐν ὑμῖν παρακαλῶ ὁ συμπρεσβύτερος καὶ μάρτυς τῶν τοῦ Χριστοῦ παθημάτων, ὁ καὶ τῆς μελλούσης ἀποκαλύπτεσθαι δόξης κοινωνός,",
+      "omittedInBase": false,
+      "translation": "Therefore I exhort the elders among you, as a fellow elder, and a witness of the sufferings of Christ, and who will also share in the glory that will be revealed."
+    },
+    {
+      "osisId": "1Pet.5.2",
+      "chapter": 5,
+      "number": 2,
+      "original": "ποιμάνατε τὸ ἐν ὑμῖν ποίμνιον τοῦ θεοῦ, ἐπισκοποῦντες μὴ ἀναγκαστῶς ἀλλὰ ἑκουσίως κατὰ θεόν, μηδὲ αἰσχροκερδῶς ἀλλὰ προθύμως,",
+      "omittedInBase": false,
+      "translation": "Shepherd the flock of God which is among you, exercising the oversight, not under compulsion, but voluntarily, not for dishonest gain, but willingly;"
+    },
+    {
+      "osisId": "1Pet.5.3",
+      "chapter": 5,
+      "number": 3,
+      "original": "μηδʼ ὡς κατακυριεύοντες τῶν κλήρων ἀλλὰ τύποι γινόμενοι τοῦ ποιμνίου·",
+      "omittedInBase": false,
+      "translation": "not as lording it over those entrusted to you, but making yourselves examples to the flock."
+    },
+    {
+      "osisId": "1Pet.5.4",
+      "chapter": 5,
+      "number": 4,
+      "original": "καὶ φανερωθέντος τοῦ ἀρχιποίμενος κομιεῖσθε τὸν ἀμαράντινον τῆς δόξης στέφανον.",
+      "omittedInBase": false,
+      "translation": "When the chief Shepherd is revealed, you will receive the crown of glory that doesn’t fade away."
+    },
+    {
+      "osisId": "1Pet.5.5",
+      "chapter": 5,
+      "number": 5,
+      "original": "ὁμοίως, νεώτεροι, ὑποτάγητε πρεσβυτέροις. πάντες δὲ ἀλλήλοις τὴν ταπεινοφροσύνην ἐγκομβώσασθε, ὅτι Ὁ θεὸς ὑπερηφάνοις ἀντιτάσσεται ταπεινοῖς δὲ δίδωσιν χάριν.",
+      "omittedInBase": false,
+      "translation": "Likewise, you younger ones, be subject to the elder. Yes, all of you clothe yourselves with humility, to subject yourselves to one another; for “God resists the proud, but gives grace to the humble.”"
+    },
+    {
+      "osisId": "1Pet.5.6",
+      "chapter": 5,
+      "number": 6,
+      "original": "Ταπεινώθητε οὖν ὑπὸ τὴν κραταιὰν χεῖρα τοῦ θεοῦ, ἵνα ὑμᾶς ὑψώσῃ ἐν καιρῷ,",
+      "omittedInBase": false,
+      "translation": "Humble yourselves therefore under the mighty hand of God, that he may exalt you in due time,"
+    },
+    {
+      "osisId": "1Pet.5.7",
+      "chapter": 5,
+      "number": 7,
+      "original": "πᾶσαν τὴν μέριμναν ὑμῶν ἐπιρίψαντες ἐπʼ αὐτόν, ὅτι αὐτῷ μέλει περὶ ὑμῶν.",
+      "omittedInBase": false,
+      "translation": "casting all your worries on him, because he cares for you."
+    },
+    {
+      "osisId": "1Pet.5.8",
+      "chapter": 5,
+      "number": 8,
+      "original": "νήψατε, γρηγορήσατε. ὁ ἀντίδικος ὑμῶν διάβολος ὡς λέων ὠρυόμενος περιπατεῖ ζητῶν τινα καταπιεῖν·",
+      "omittedInBase": false,
+      "translation": "Be sober and self-controlled. Be watchful. Your adversary, the devil, walks around like a roaring lion, seeking whom he may devour."
+    },
+    {
+      "osisId": "1Pet.5.9",
+      "chapter": 5,
+      "number": 9,
+      "original": "ᾧ ἀντίστητε στερεοὶ τῇ πίστει, εἰδότες τὰ αὐτὰ τῶν παθημάτων τῇ ἐν τῷ κόσμῳ ὑμῶν ἀδελφότητι ἐπιτελεῖσθαι.",
+      "omittedInBase": false,
+      "translation": "Withstand him steadfast in your faith, knowing that your brothers who are in the world are undergoing the same sufferings."
+    },
+    {
+      "osisId": "1Pet.5.10",
+      "chapter": 5,
+      "number": 10,
+      "original": "ὁ δὲ θεὸς πάσης χάριτος, ὁ καλέσας ὑμᾶς εἰς τὴν αἰώνιον αὐτοῦ δόξαν ἐν Χριστῷ, ὀλίγον παθόντας αὐτὸς καταρτίσει, στηρίξει, σθενώσει, θεμελιώσει.",
+      "omittedInBase": false,
+      "translation": "But may the God of all grace, who called you to his eternal glory by Christ Jesus, after you have suffered a little while, perfect, establish, strengthen, and settle you."
+    },
+    {
+      "osisId": "1Pet.5.11",
+      "chapter": 5,
+      "number": 11,
+      "original": "αὐτῷ τὸ κράτος εἰς τοὺς αἰῶνας τῶν αἰώνων· ἀμήν.",
+      "omittedInBase": false,
+      "translation": "To him be the glory and the power forever and ever. Amen."
+    },
+    {
+      "osisId": "1Pet.5.12",
+      "chapter": 5,
+      "number": 12,
+      "original": "Διὰ Σιλουανοῦ ὑμῖν τοῦ πιστοῦ ἀδελφοῦ, ὡς λογίζομαι, διʼ ὀλίγων ἔγραψα, παρακαλῶν καὶ ἐπιμαρτυρῶν ταύτην εἶναι ἀληθῆ χάριν τοῦ θεοῦ· εἰς ἣν στῆτε.",
+      "omittedInBase": false,
+      "translation": "Through Silvanus, our faithful brother, as I consider him, I have written to you briefly, exhorting, and testifying that this is the true grace of God in which you stand."
+    },
+    {
+      "osisId": "1Pet.5.13",
+      "chapter": 5,
+      "number": 13,
+      "original": "ἀσπάζεται ὑμᾶς ἡ ἐν Βαβυλῶνι συνεκλεκτὴ καὶ Μᾶρκος ὁ υἱός μου.",
+      "omittedInBase": false,
+      "translation": "She who is in Babylon, chosen together with you, greets you. So does Mark, my son."
+    },
+    {
+      "osisId": "1Pet.5.14",
+      "chapter": 5,
+      "number": 14,
+      "original": "ἀσπάσασθε ἀλλήλους ἐν φιλήματι ἀγάπης. εἰρήνη ὑμῖν πᾶσιν τοῖς ἐν Χριστῷ.",
+      "omittedInBase": false,
+      "translation": "Greet one another with a kiss of love. Peace be to all of you who are in Christ Jesus. Amen."
+    }
+  ]
+}

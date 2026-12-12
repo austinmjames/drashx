@@ -2,7 +2,7 @@
 
 DrashX is a collaborative web app for writing Bible commentary. A project covers one or more books. For each verse it shows the original-language text, an English translation the project can edit, and an ordered list of commentaries. Each commentary has its own footnotes. An appendix holds articles. A book can be exported to a KDP hardcover PDF at 7 × 10 inches, the closest hardcover trim to the ArtScroll Stone Edition Chumash, with a DOCX export alongside it for editing.
 
-This document, the database, the Genesis and Matthew import, and sign-in with projects are in place. The chapter reader is not.
+This document, the database, the full Tanakh and New Testament import, sign-in with projects, and the chapter reader are in place. Commentary editing is not.
 
 ## Stack
 
@@ -15,16 +15,19 @@ The old `austinmjames/drashx` app already downloads the Open Scriptures Hebrew B
 ## Repository
 
 ```
-app/                         Next.js UI. Phase 1 is a single page.
+app/                         Next.js UI, including /read/[book]/[chapter]
 docs/ARCHITECTURE.md         this document
 docs/ROADMAP.md              release order and acceptance criteria
+lib/references.ts            shared passage parser (search now, commentary links in R3)
+data/book-aliases.ts         names each book goes by
+data/parashot.ts             54 weekly portion boundaries
 supabase/migrations/         schema and row-level security
 supabase/tests/              local auth stub and RLS smoke test
 scripts/import-texts.ts      download, parse, write data/texts
 scripts/verify-texts.ts      offline checks (npm test)
 scripts/load-supabase.ts     optional upsert, used with --load
 scripts/catalog.ts           book list, Jewish order for the Tanakh
-data/texts/                  committed Genesis and Matthew JSON
+data/texts/                  committed Tanakh and New Testament JSON
 data/cache/                  raw downloads, gitignored
 ```
 
@@ -34,7 +37,9 @@ Reference scripture is not stored in git as SQL. The import writes JSON, and `--
 
 A **work** is a corpus: the Hebrew Bible, the New Testament, or a later non-canonical collection. Nothing in the schema assumes a fixed canon. For the Tanakh and the New Testament, books, chapters, and verses hang off the work. A verse is identified by an OSIS-style id (`Gen.1.1`, `Matt.1.1`) and by chapter, number, and an optional suffix reserved for split verses.
 
-That biblical spine is three levels deep, which is the wrong shape for a corpus such as the Talmud (work, then edition, order / seder, tractate, chapter, and further divisions). `sections` is an adjacency list on a work: `parent_id` is null at the root or points at another section of the same work, `kind` is an open token (`edition`, `order`, `tractate`, and whatever a later corpus needs), and a trigger rejects a parent cycle or a parent in another work. There is no depth limit. Sibling slug and sort order are unique. Reference texts stay world-readable. Commentary still hangs on `verses`; attaching a note to a section leaf is later work, and it does not require redesigning the outline. The table is `supabase/migrations/20261212180000_sections.sql`.
+That biblical spine is three levels deep, which is the wrong shape for a corpus such as the Talmud (work, then edition, order / seder, tractate, chapter, and further divisions). `sections` is an adjacency list on a work: `parent_id` is null at the root or points at another section of the same work, `kind` is an open token (`edition`, `order`, `tractate`, and whatever a later corpus needs), and a trigger rejects a parent cycle or a parent in another work. There is no depth limit. Sibling slug and sort order are unique. Reference texts stay world-readable. Commentary still hangs on `verses`; attaching a note to a section leaf is later work, and it does not require redesigning the outline. The table is `supabase/migrations/20261212180000_sections.sql`. `range_start` and `range_end` are optional OSIS ids. The 54 parashot use them (`kind = parashah`).
+
+`book_aliases` is one row per name a book goes by, with the alias as written and a normalized key. `lib/references.ts` and `data/book-aliases.ts` are the list the search box uses. `--load` upserts the same rows.
 
 `original_text` is the pointed Hebrew (vowels and cantillation kept) or the polytonic Greek. `omitted_in_base` marks a traditional verse number that the chosen critical edition does not print. SBLGNT omits Matthew 17:21, 18:11, and 23:14; the World English Bible still has them, so those rows exist with an empty Greek text and an English body. A project can comment on the omission.
 
@@ -85,7 +90,13 @@ Realtime is enabled for translations, commentaries, footnotes, articles, and int
 
 ## Text sources
 
-The import is `npm run import:texts`. It writes `data/texts` and, with `--load`, upserts into Supabase. `npm test` checks the committed Genesis and Matthew files and does not need the network.
+The import is `npm run import:texts`. It writes `data/texts` and, with `--load`, upserts into Supabase. `npm run import:texts -- --load` does not re-download: it upserts every committed book, in batches of 200, plus `book_aliases` and the parashah rows. It needs `NEXT_PUBLIC_SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`. `npm test` checks the committed texts and does not need the network.
+
+```bash
+NEXT_PUBLIC_SUPABASE_URL=https://fhgjpkyjwnxysijcwjwl.supabase.co \
+SUPABASE_SERVICE_ROLE_KEY=your-service-role-key \
+npm run import:texts -- --load
+```
 
 | Text | Source | License |
 | --- | --- | --- |

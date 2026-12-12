@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T05:26:40.097Z",
+  "generatedAt": "2026-12-12T06:21:03.118Z",
   "works": [
     {
       "slug": "tanakh",
@@ -20,6 +20,120 @@
       "books": [
         {
           "file": "tanakh/genesis.json"
+        },
+        {
+          "file": "tanakh/exodus.json"
+        },
+        {
+          "file": "tanakh/leviticus.json"
+        },
+        {
+          "file": "tanakh/numbers.json"
+        },
+        {
+          "file": "tanakh/deuteronomy.json"
+        },
+        {
+          "file": "tanakh/joshua.json"
+        },
+        {
+          "file": "tanakh/judges.json"
+        },
+        {
+          "file": "tanakh/1-samuel.json"
+        },
+        {
+          "file": "tanakh/2-samuel.json"
+        },
+        {
+          "file": "tanakh/1-kings.json"
+        },
+        {
+          "file": "tanakh/2-kings.json"
+        },
+        {
+          "file": "tanakh/isaiah.json"
+        },
+        {
+          "file": "tanakh/jeremiah.json"
+        },
+        {
+          "file": "tanakh/ezekiel.json"
+        },
+        {
+          "file": "tanakh/hosea.json"
+        },
+        {
+          "file": "tanakh/joel.json"
+        },
+        {
+          "file": "tanakh/amos.json"
+        },
+        {
+          "file": "tanakh/obadiah.json"
+        },
+        {
+          "file": "tanakh/jonah.json"
+        },
+        {
+          "file": "tanakh/micah.json"
+        },
+        {
+          "file": "tanakh/nahum.json"
+        },
+        {
+          "file": "tanakh/habakkuk.json"
+        },
+        {
+          "file": "tanakh/zephaniah.json"
+        },
+        {
+          "file": "tanakh/haggai.json"
+        },
+        {
+          "file": "tanakh/zechariah.json"
+        },
+        {
+          "file": "tanakh/malachi.json"
+        },
+        {
+          "file": "tanakh/psalms.json"
+        },
+        {
+          "file": "tanakh/proverbs.json"
+        },
+        {
+          "file": "tanakh/job.json"
+        },
+        {
+          "file": "tanakh/song-of-songs.json"
+        },
+        {
+          "file": "tanakh/ruth.json"
+        },
+        {
+          "file": "tanakh/lamentations.json"
+        },
+        {
+          "file": "tanakh/ecclesiastes.json"
+        },
+        {
+          "file": "tanakh/esther.json"
+        },
+        {
+          "file": "tanakh/daniel.json"
+        },
+        {
+          "file": "tanakh/ezra.json"
+        },
+        {
+          "file": "tanakh/nehemiah.json"
+        },
+        {
+          "file": "tanakh/1-chronicles.json"
+        },
+        {
+          "file": "tanakh/2-chronicles.json"
         }
       ]
     },
@@ -42,6 +156,84 @@
       "books": [
         {
           "file": "nt/matthew.json"
+        },
+        {
+          "file": "nt/mark.json"
+        },
+        {
+          "file": "nt/luke.json"
+        },
+        {
+          "file": "nt/john.json"
+        },
+        {
+          "file": "nt/acts.json"
+        },
+        {
+          "file": "nt/romans.json"
+        },
+        {
+          "file": "nt/1-corinthians.json"
+        },
+        {
+          "file": "nt/2-corinthians.json"
+        },
+        {
+          "file": "nt/galatians.json"
+        },
+        {
+          "file": "nt/ephesians.json"
+        },
+        {
+          "file": "nt/philippians.json"
+        },
+        {
+          "file": "nt/colossians.json"
+        },
+        {
+          "file": "nt/1-thessalonians.json"
+        },
+        {
+          "file": "nt/2-thessalonians.json"
+        },
+        {
+          "file": "nt/1-timothy.json"
+        },
+        {
+          "file": "nt/2-timothy.json"
+        },
+        {
+          "file": "nt/titus.json"
+        },
+        {
+          "file": "nt/philemon.json"
+        },
+        {
+          "file": "nt/hebrews.json"
+        },
+        {
+          "file": "nt/james.json"
+        },
+        {
+          "file": "nt/1-peter.json"
+        },
+        {
+          "file": "nt/2-peter.json"
+        },
+        {
+          "file": "nt/1-john.json"
+        },
+        {
+          "file": "nt/2-john.json"
+        },
+        {
+          "file": "nt/3-john.json"
+        },
+        {
+          "file": "nt/jude.json"
+        },
+        {
+          "file": "nt/revelation.json"
         }
       ]
     }

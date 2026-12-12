@@ -1,0 +1,849 @@
+{
+  "osis": "1John",
+  "slug": "1-john",
+  "title": "I John",
+  "abbreviation": "1John",
+  "sortOrder": 23,
+  "verses": [
+    {
+      "osisId": "1John.1.1",
+      "chapter": 1,
+      "number": 1,
+      "original": "Ὃ ἦν ἀπʼ ἀρχῆς, ὃ ἀκηκόαμεν, ὃ ἑωράκαμεν τοῖς ὀφθαλμοῖς ἡμῶν, ὃ ἐθεασάμεθα καὶ αἱ χεῖρες ἡμῶν ἐψηλάφησαν, περὶ τοῦ λόγου τῆς ζωῆς—",
+      "omittedInBase": false,
+      "translation": "That which was from the beginning, that which we have heard, that which we have seen with our eyes, that which we saw, and our hands touched, concerning the Word of life"
+    },
+    {
+      "osisId": "1John.1.2",
+      "chapter": 1,
+      "number": 2,
+      "original": "καὶ ἡ ζωὴ ἐφανερώθη, καὶ ἑωράκαμεν καὶ μαρτυροῦμεν καὶ ἀπαγγέλλομεν ὑμῖν τὴν ζωὴν τὴν αἰώνιον ἥτις ἦν πρὸς τὸν πατέρα καὶ ἐφανερώθη ἡμῖν—",
+      "omittedInBase": false,
+      "translation": "(and the life was revealed, and we have seen, and testify, and declare to you the life, the eternal life, which was with the Father, and was revealed to us);"
+    },
+    {
+      "osisId": "1John.1.3",
+      "chapter": 1,
+      "number": 3,
+      "original": "ὃ ἑωράκαμεν καὶ ἀκηκόαμεν ἀπαγγέλλομεν καὶ ὑμῖν, ἵνα καὶ ὑμεῖς κοινωνίαν ἔχητε μεθʼ ἡμῶν· καὶ ἡ κοινωνία δὲ ἡ ἡμετέρα μετὰ τοῦ πατρὸς καὶ μετὰ τοῦ υἱοῦ αὐτοῦ Ἰησοῦ Χριστοῦ·",
+      "omittedInBase": false,
+      "translation": "that which we have seen and heard we declare to you, that you also may have fellowship with us. Yes, and our fellowship is with the Father, and with his Son, Jesus Christ."
+    },
+    {
+      "osisId": "1John.1.4",
+      "chapter": 1,
+      "number": 4,
+      "original": "καὶ ταῦτα γράφομεν ἡμεῖς ἵνα ἡ χαρὰ ἡμῶν ᾖ πεπληρωμένη.",
+      "omittedInBase": false,
+      "translation": "And we write these things to you, that our joy may be fulfilled."
+    },
+    {
+      "osisId": "1John.1.5",
+      "chapter": 1,
+      "number": 5,
+      "original": "Καὶ ἔστιν αὕτη ἡ ἀγγελία ἣν ἀκηκόαμεν ἀπʼ αὐτοῦ καὶ ἀναγγέλλομεν ὑμῖν, ὅτι ὁ θεὸς φῶς ἐστιν καὶ σκοτία ἐν αὐτῷ οὐκ ἔστιν οὐδεμία.",
+      "omittedInBase": false,
+      "translation": "This is the message which we have heard from him and announce to you, that God is light, and in him is no darkness at all."
+    },
+    {
+      "osisId": "1John.1.6",
+      "chapter": 1,
+      "number": 6,
+      "original": "ἐὰν εἴπωμεν ὅτι κοινωνίαν ἔχομεν μετʼ αὐτοῦ καὶ ἐν τῷ σκότει περιπατῶμεν, ψευδόμεθα καὶ οὐ ποιοῦμεν τὴν ἀλήθειαν·",
+      "omittedInBase": false,
+      "translation": "If we say that we have fellowship with him and walk in the darkness, we lie, and don’t tell the truth."
+    },
+    {
+      "osisId": "1John.1.7",
+      "chapter": 1,
+      "number": 7,
+      "original": "ἐὰν δὲ ἐν τῷ φωτὶ περιπατῶμεν ὡς αὐτός ἐστιν ἐν τῷ φωτί, κοινωνίαν ἔχομεν μετʼ ἀλλήλων καὶ τὸ αἷμα Ἰησοῦ τοῦ υἱοῦ αὐτοῦ καθαρίζει ἡμᾶς ἀπὸ πάσης ἁμαρτίας.",
+      "omittedInBase": false,
+      "translation": "But if we walk in the light, as he is in the light, we have fellowship with one another, and the blood of Jesus Christ, his Son, cleanses us from all sin."
+    },
+    {
+      "osisId": "1John.1.8",
+      "chapter": 1,
+      "number": 8,
+      "original": "ἐὰν εἴπωμεν ὅτι ἁμαρτίαν οὐκ ἔχομεν, ἑαυτοὺς πλανῶμεν καὶ ἡ ἀλήθεια οὐκ ἔστιν ἐν ἡμῖν.",
+      "omittedInBase": false,
+      "translation": "If we say that we have no sin, we deceive ourselves, and the truth is not in us."
+    },
+    {
+      "osisId": "1John.1.9",
+      "chapter": 1,
+      "number": 9,
+      "original": "ἐὰν ὁμολογῶμεν τὰς ἁμαρτίας ἡμῶν, πιστός ἐστιν καὶ δίκαιος ἵνα ἀφῇ ἡμῖν τὰς ἁμαρτίας καὶ καθαρίσῃ ἡμᾶς ἀπὸ πάσης ἀδικίας.",
+      "omittedInBase": false,
+      "translation": "If we confess our sins, he is faithful and righteous to forgive us the sins, and to cleanse us from all unrighteousness."
+    },
+    {
+      "osisId": "1John.1.10",
+      "chapter": 1,
+      "number": 10,
+      "original": "ἐὰν εἴπωμεν ὅτι οὐχ ἡμαρτήκαμεν, ψεύστην ποιοῦμεν αὐτὸν καὶ ὁ λόγος αὐτοῦ οὐκ ἔστιν ἐν ἡμῖν.",
+      "omittedInBase": false,
+      "translation": "If we say that we haven’t sinned, we make him a liar, and his word is not in us."
+    },
+    {
+      "osisId": "1John.2.1",
+      "chapter": 2,
+      "number": 1,
+      "original": "Τεκνία μου, ταῦτα γράφω ὑμῖν ἵνα μὴ ἁμάρτητε. καὶ ἐάν τις ἁμάρτῃ, παράκλητον ἔχομεν πρὸς τὸν πατέρα Ἰησοῦν Χριστὸν δίκαιον,",
+      "omittedInBase": false,
+      "translation": "My little children, I write these things to you so that you may not sin. If anyone sins, we have a Counselor with the Father, Jesus Christ, the righteous."
+    },
+    {
+      "osisId": "1John.2.2",
+      "chapter": 2,
+      "number": 2,
+      "original": "καὶ αὐτὸς ἱλασμός ἐστιν περὶ τῶν ἁμαρτιῶν ἡμῶν, οὐ περὶ τῶν ἡμετέρων δὲ μόνον ἀλλὰ καὶ περὶ ὅλου τοῦ κόσμου.",
+      "omittedInBase": false,
+      "translation": "And he is the atoning sacrifice for our sins, and not for ours only, but also for the whole world."
+    },
+    {
+      "osisId": "1John.2.3",
+      "chapter": 2,
+      "number": 3,
+      "original": "Καὶ ἐν τούτῳ γινώσκομεν ὅτι ἐγνώκαμεν αὐτόν, ἐὰν τὰς ἐντολὰς αὐτοῦ τηρῶμεν.",
+      "omittedInBase": false,
+      "translation": "This is how we know that we know him: if we keep his commandments."
+    },
+    {
+      "osisId": "1John.2.4",
+      "chapter": 2,
+      "number": 4,
+      "original": "ὁ λέγων ὅτι Ἔγνωκα αὐτὸν καὶ τὰς ἐντολὰς αὐτοῦ μὴ τηρῶν ψεύστης ἐστίν, καὶ ἐν τούτῳ ἡ ἀλήθεια οὐκ ἔστιν·",
+      "omittedInBase": false,
+      "translation": "One who says, “I know him,” and doesn’t keep his commandments, is a liar, and the truth isn’t in him."
+    },
+    {
+      "osisId": "1John.2.5",
+      "chapter": 2,
+      "number": 5,
+      "original": "ὃς δʼ ἂν τηρῇ αὐτοῦ τὸν λόγον, ἀληθῶς ἐν τούτῳ ἡ ἀγάπη τοῦ θεοῦ τετελείωται. ἐν τούτῳ γινώσκομεν ὅτι ἐν αὐτῷ ἐσμεν·",
+      "omittedInBase": false,
+      "translation": "But God’s love has most certainly been perfected in whoever keeps his word. This is how we know that we are in him:"
+    },
+    {
+      "osisId": "1John.2.6",
+      "chapter": 2,
+      "number": 6,
+      "original": "ὁ λέγων ἐν αὐτῷ μένειν ὀφείλει καθὼς ἐκεῖνος περιεπάτησεν καὶ αὐτὸς περιπατεῖν.",
+      "omittedInBase": false,
+      "translation": "he who says he remains in him ought himself also to walk just like he walked."
+    },
+    {
+      "osisId": "1John.2.7",
+      "chapter": 2,
+      "number": 7,
+      "original": "Ἀγαπητοί, οὐκ ἐντολὴν καινὴν γράφω ὑμῖν, ἀλλʼ ἐντολὴν παλαιὰν ἣν εἴχετε ἀπʼ ἀρχῆς· ἡ ἐντολὴ ἡ παλαιά ἐστιν ὁ λόγος ὃν ἠκούσατε.",
+      "omittedInBase": false,
+      "translation": "Brothers, I write no new commandment to you, but an old commandment which you had from the beginning. The old commandment is the word which you heard from the beginning."
+    },
+    {
+      "osisId": "1John.2.8",
+      "chapter": 2,
+      "number": 8,
+      "original": "πάλιν ἐντολὴν καινὴν γράφω ὑμῖν, ὅ ἐστιν ἀληθὲς ἐν αὐτῷ καὶ ἐν ὑμῖν, ὅτι ἡ σκοτία παράγεται καὶ τὸ φῶς τὸ ἀληθινὸν ἤδη φαίνει.",
+      "omittedInBase": false,
+      "translation": "Again, I write a new commandment to you, which is true in him and in you; because the darkness is passing away and the true light already shines."
+    },
+    {
+      "osisId": "1John.2.9",
+      "chapter": 2,
+      "number": 9,
+      "original": "ὁ λέγων ἐν τῷ φωτὶ εἶναι καὶ τὸν ἀδελφὸν αὐτοῦ μισῶν ἐν τῇ σκοτίᾳ ἐστὶν ἕως ἄρτι.",
+      "omittedInBase": false,
+      "translation": "He who says he is in the light and hates his brother is in the darkness even until now."
+    },
+    {
+      "osisId": "1John.2.10",
+      "chapter": 2,
+      "number": 10,
+      "original": "ὁ ἀγαπῶν τὸν ἀδελφὸν αὐτοῦ ἐν τῷ φωτὶ μένει, καὶ σκάνδαλον ἐν αὐτῷ οὐκ ἔστιν·",
+      "omittedInBase": false,
+      "translation": "He who loves his brother remains in the light, and there is no occasion for stumbling in him."
+    },
+    {
+      "osisId": "1John.2.11",
+      "chapter": 2,
+      "number": 11,
+      "original": "ὁ δὲ μισῶν τὸν ἀδελφὸν αὐτοῦ ἐν τῇ σκοτίᾳ ἐστὶν καὶ ἐν τῇ σκοτίᾳ περιπατεῖ, καὶ οὐκ οἶδεν ποῦ ὑπάγει, ὅτι ἡ σκοτία ἐτύφλωσεν τοὺς ὀφθαλμοὺς αὐτοῦ.",
+      "omittedInBase": false,
+      "translation": "But he who hates his brother is in the darkness, and walks in the darkness, and doesn’t know where he is going, because the darkness has blinded his eyes."
+    },
+    {
+      "osisId": "1John.2.12",
+      "chapter": 2,
+      "number": 12,
+      "original": "Γράφω ὑμῖν, τεκνία, ὅτι ἀφέωνται ὑμῖν αἱ ἁμαρτίαι διὰ τὸ ὄνομα αὐτοῦ·",
+      "omittedInBase": false,
+      "translation": "I write to you, little children, because your sins are forgiven you for his name’s sake."
+    },
+    {
+      "osisId": "1John.2.13",
+      "chapter": 2,
+      "number": 13,
+      "original": "γράφω ὑμῖν, πατέρες, ὅτι ἐγνώκατε τὸν ἀπʼ ἀρχῆς· γράφω ὑμῖν, νεανίσκοι, ὅτι νενικήκατε τὸν πονηρόν.",
+      "omittedInBase": false,
+      "translation": "I write to you, fathers, because you know him who is from the beginning. I write to you, young men, because you have overcome the evil one. I write to you, little children, because you know the Father."
+    },
+    {
+      "osisId": "1John.2.14",
+      "chapter": 2,
+      "number": 14,
+      "original": "ἔγραψα ὑμῖν, παιδία, ὅτι ἐγνώκατε τὸν πατέρα· ἔγραψα ὑμῖν, πατέρες, ὅτι ἐγνώκατε τὸν ἀπʼ ἀρχῆς· ἔγραψα ὑμῖν, νεανίσκοι, ὅτι ἰσχυροί ἐστε καὶ ὁ λόγος τοῦ θεοῦ ἐν ὑμῖν μένει καὶ νενικήκατε τὸν πονηρόν.",
+      "omittedInBase": false,
+      "translation": "I have written to you, fathers, because you know him who is from the beginning. I have written to you, young men, because you are strong, and the word of God remains in you, and you have overcome the evil one."
+    },
+    {
+      "osisId": "1John.2.15",
+      "chapter": 2,
+      "number": 15,
+      "original": "Μὴ ἀγαπᾶτε τὸν κόσμον μηδὲ τὰ ἐν τῷ κόσμῳ. ἐάν τις ἀγαπᾷ τὸν κόσμον, οὐκ ἔστιν ἡ ἀγάπη τοῦ πατρὸς ἐν αὐτῷ·",
+      "omittedInBase": false,
+      "translation": "Don’t love the world or the things that are in the world. If anyone loves the world, the Father’s love isn’t in him."
+    },
+    {
+      "osisId": "1John.2.16",
+      "chapter": 2,
+      "number": 16,
+      "original": "ὅτι πᾶν τὸ ἐν τῷ κόσμῳ, ἡ ἐπιθυμία τῆς σαρκὸς καὶ ἡ ἐπιθυμία τῶν ὀφθαλμῶν καὶ ἡ ἀλαζονεία τοῦ βίου, οὐκ ἔστιν ἐκ τοῦ πατρός, ἀλλὰ ἐκ τοῦ κόσμου ἐστίν·",
+      "omittedInBase": false,
+      "translation": "For all that is in the world, the lust of the flesh, the lust of the eyes, and the pride of life, isn’t the Father’s, but is the world’s."
+    },
+    {
+      "osisId": "1John.2.17",
+      "chapter": 2,
+      "number": 17,
+      "original": "καὶ ὁ κόσμος παράγεται καὶ ἡ ἐπιθυμία αὐτοῦ, ὁ δὲ ποιῶν τὸ θέλημα τοῦ θεοῦ μένει εἰς τὸν αἰῶνα.",
+      "omittedInBase": false,
+      "translation": "The world is passing away with its lusts, but he who does God’s will remains forever."
+    },
+    {
+      "osisId": "1John.2.18",
+      "chapter": 2,
+      "number": 18,
+      "original": "Παιδία, ἐσχάτη ὥρα ἐστίν, καὶ καθὼς ἠκούσατε ὅτι ἀντίχριστος ἔρχεται, καὶ νῦν ἀντίχριστοι πολλοὶ γεγόνασιν· ὅθεν γινώσκομεν ὅτι ἐσχάτη ὥρα ἐστίν.",
+      "omittedInBase": false,
+      "translation": "Little children, these are the end times, and as you heard that the Antichrist is coming, even now many antichrists have arisen. By this we know that it is the final hour."
+    },
+    {
+      "osisId": "1John.2.19",
+      "chapter": 2,
+      "number": 19,
+      "original": "ἐξ ἡμῶν ἐξῆλθαν, ἀλλʼ οὐκ ἦσαν ἐξ ἡμῶν· εἰ γὰρ ἐξ ἡμῶν ἦσαν, μεμενήκεισαν ἂν μεθʼ ἡμῶν· ἀλλʼ ἵνα φανερωθῶσιν ὅτι οὐκ εἰσὶν πάντες ἐξ ἡμῶν.",
+      "omittedInBase": false,
+      "translation": "They went out from us, but they didn’t belong to us; for if they had belonged to us, they would have continued with us. But they left, that they might be revealed that none of them belong to us."
+    },
+    {
+      "osisId": "1John.2.20",
+      "chapter": 2,
+      "number": 20,
+      "original": "καὶ ὑμεῖς χρῖσμα ἔχετε ἀπὸ τοῦ ἁγίου καὶ οἴδατε πάντες·",
+      "omittedInBase": false,
+      "translation": "You have an anointing from the Holy One, and you all have knowledge."
+    },
+    {
+      "osisId": "1John.2.21",
+      "chapter": 2,
+      "number": 21,
+      "original": "οὐκ ἔγραψα ὑμῖν ὅτι οὐκ οἴδατε τὴν ἀλήθειαν, ἀλλʼ ὅτι οἴδατε αὐτήν, καὶ ὅτι πᾶν ψεῦδος ἐκ τῆς ἀληθείας οὐκ ἔστιν.",
+      "omittedInBase": false,
+      "translation": "I have not written to you because you don’t know the truth, but because you know it, and because no lie is of the truth."
+    },
+    {
+      "osisId": "1John.2.22",
+      "chapter": 2,
+      "number": 22,
+      "original": "τίς ἐστιν ὁ ψεύστης εἰ μὴ ὁ ἀρνούμενος ὅτι Ἰησοῦς οὐκ ἔστιν ὁ χριστός; οὗτός ἐστιν ὁ ἀντίχριστος, ὁ ἀρνούμενος τὸν πατέρα καὶ τὸν υἱόν.",
+      "omittedInBase": false,
+      "translation": "Who is the liar but he who denies that Jesus is the Christ? This is the Antichrist, he who denies the Father and the Son."
+    },
+    {
+      "osisId": "1John.2.23",
+      "chapter": 2,
+      "number": 23,
+      "original": "πᾶς ὁ ἀρνούμενος τὸν υἱὸν οὐδὲ τὸν πατέρα ἔχει· ὁ ὁμολογῶν τὸν υἱὸν καὶ τὸν πατέρα ἔχει.",
+      "omittedInBase": false,
+      "translation": "Whoever denies the Son doesn’t have the Father. He who confesses the Son has the Father also."
+    },
+    {
+      "osisId": "1John.2.24",
+      "chapter": 2,
+      "number": 24,
+      "original": "ὑμεῖς ὃ ἠκούσατε ἀπʼ ἀρχῆς, ἐν ὑμῖν μενέτω· ἐὰν ἐν ὑμῖν μείνῃ ὃ ἀπʼ ἀρχῆς ἠκούσατε, καὶ ὑμεῖς ἐν τῷ υἱῷ καὶ ἐν τῷ πατρὶ μενεῖτε.",
+      "omittedInBase": false,
+      "translation": "Therefore, as for you, let that remain in you which you heard from the beginning. If that which you heard from the beginning remains in you, you also will remain in the Son, and in the Father."
+    },
+    {
+      "osisId": "1John.2.25",
+      "chapter": 2,
+      "number": 25,
+      "original": "καὶ αὕτη ἐστὶν ἡ ἐπαγγελία ἣν αὐτὸς ἐπηγγείλατο ἡμῖν, τὴν ζωὴν τὴν αἰώνιον.",
+      "omittedInBase": false,
+      "translation": "This is the promise which he promised us, the eternal life."
+    },
+    {
+      "osisId": "1John.2.26",
+      "chapter": 2,
+      "number": 26,
+      "original": "Ταῦτα ἔγραψα ὑμῖν περὶ τῶν πλανώντων ὑμᾶς.",
+      "omittedInBase": false,
+      "translation": "These things I have written to you concerning those who would lead you astray."
+    },
+    {
+      "osisId": "1John.2.27",
+      "chapter": 2,
+      "number": 27,
+      "original": "καὶ ὑμεῖς τὸ χρῖσμα ὃ ἐλάβετε ἀπʼ αὐτοῦ μένει ἐν ὑμῖν, καὶ οὐ χρείαν ἔχετε ἵνα τις διδάσκῃ ὑμᾶς· ἀλλʼ ὡς τὸ αὐτοῦ χρῖσμα διδάσκει ὑμᾶς περὶ πάντων, καὶ ἀληθές ἐστιν καὶ οὐκ ἔστιν ψεῦδος, καὶ καθὼς ἐδίδαξεν ὑμᾶς, μένετε ἐν αὐτῷ.",
+      "omittedInBase": false,
+      "translation": "As for you, the anointing which you received from him remains in you, and you don’t need for anyone to teach you. But as his anointing teaches you concerning all things, and is true, and is no lie, and even as it taught you, you will remain in him."
+    },
+    {
+      "osisId": "1John.2.28",
+      "chapter": 2,
+      "number": 28,
+      "original": "Καὶ νῦν, τεκνία, μένετε ἐν αὐτῷ, ἵνα ἐὰν φανερωθῇ σχῶμεν παρρησίαν καὶ μὴ αἰσχυνθῶμεν ἀπʼ αὐτοῦ ἐν τῇ παρουσίᾳ αὐτοῦ.",
+      "omittedInBase": false,
+      "translation": "Now, little children, remain in him, that when he appears, we may have boldness, and not be ashamed before him at his coming."
+    },
+    {
+      "osisId": "1John.2.29",
+      "chapter": 2,
+      "number": 29,
+      "original": "ἐὰν εἰδῆτε ὅτι δίκαιός ἐστιν, γινώσκετε ὅτι πᾶς ὁ ποιῶν τὴν δικαιοσύνην ἐξ αὐτοῦ γεγέννηται.",
+      "omittedInBase": false,
+      "translation": "If you know that he is righteous, you know that everyone who practices righteousness has been born of him."
+    },
+    {
+      "osisId": "1John.3.1",
+      "chapter": 3,
+      "number": 1,
+      "original": "ἴδετε ποταπὴν ἀγάπην δέδωκεν ἡμῖν ὁ πατὴρ ἵνα τέκνα θεοῦ κληθῶμεν, καὶ ἐσμέν. διὰ τοῦτο ὁ κόσμος οὐ γινώσκει ἡμᾶς ὅτι οὐκ ἔγνω αὐτόν.",
+      "omittedInBase": false,
+      "translation": "See how great a love the Father has given to us, that we should be called children of God! For this cause the world doesn’t know us, because it didn’t know him."
+    },
+    {
+      "osisId": "1John.3.2",
+      "chapter": 3,
+      "number": 2,
+      "original": "ἀγαπητοί, νῦν τέκνα θεοῦ ἐσμεν, καὶ οὔπω ἐφανερώθη τί ἐσόμεθα. οἴδαμεν ὅτι ἐὰν φανερωθῇ ὅμοιοι αὐτῷ ἐσόμεθα, ὅτι ὀψόμεθα αὐτὸν καθώς ἐστιν.",
+      "omittedInBase": false,
+      "translation": "Beloved, now we are children of God. It is not yet revealed what we will be; but we know that when he is revealed, we will be like him; for we will see him just as he is."
+    },
+    {
+      "osisId": "1John.3.3",
+      "chapter": 3,
+      "number": 3,
+      "original": "καὶ πᾶς ὁ ἔχων τὴν ἐλπίδα ταύτην ἐπʼ αὐτῷ ἁγνίζει ἑαυτὸν καθὼς ἐκεῖνος ἁγνός ἐστιν.",
+      "omittedInBase": false,
+      "translation": "Everyone who has this hope set on him purifies himself, even as he is pure."
+    },
+    {
+      "osisId": "1John.3.4",
+      "chapter": 3,
+      "number": 4,
+      "original": "Πᾶς ὁ ποιῶν τὴν ἁμαρτίαν καὶ τὴν ἀνομίαν ποιεῖ, καὶ ἡ ἁμαρτία ἐστὶν ἡ ἀνομία.",
+      "omittedInBase": false,
+      "translation": "Everyone who sins also commits lawlessness. Sin is lawlessness."
+    },
+    {
+      "osisId": "1John.3.5",
+      "chapter": 3,
+      "number": 5,
+      "original": "καὶ οἴδατε ὅτι ἐκεῖνος ἐφανερώθη ἵνα τὰς ἁμαρτίας ἄρῃ, καὶ ἁμαρτία ἐν αὐτῷ οὐκ ἔστιν.",
+      "omittedInBase": false,
+      "translation": "You know that he was revealed to take away our sins, and no sin is in him."
+    },
+    {
+      "osisId": "1John.3.6",
+      "chapter": 3,
+      "number": 6,
+      "original": "πᾶς ὁ ἐν αὐτῷ μένων οὐχ ἁμαρτάνει· πᾶς ὁ ἁμαρτάνων οὐχ ἑώρακεν αὐτὸν οὐδὲ ἔγνωκεν αὐτόν.",
+      "omittedInBase": false,
+      "translation": "Whoever remains in him doesn’t sin. Whoever sins hasn’t seen him and doesn’t know him."
+    },
+    {
+      "osisId": "1John.3.7",
+      "chapter": 3,
+      "number": 7,
+      "original": "τεκνία, μηδεὶς πλανάτω ὑμᾶς· ὁ ποιῶν τὴν δικαιοσύνην δίκαιός ἐστιν, καθὼς ἐκεῖνος δίκαιός ἐστιν·",
+      "omittedInBase": false,
+      "translation": "Little children, let no one lead you astray. He who does righteousness is righteous, even as he is righteous."
+    },
+    {
+      "osisId": "1John.3.8",
+      "chapter": 3,
+      "number": 8,
+      "original": "ὁ ποιῶν τὴν ἁμαρτίαν ἐκ τοῦ διαβόλου ἐστίν, ὅτι ἀπʼ ἀρχῆς ὁ διάβολος ἁμαρτάνει. εἰς τοῦτο ἐφανερώθη ὁ υἱὸς τοῦ θεοῦ ἵνα λύσῃ τὰ ἔργα τοῦ διαβόλου.",
+      "omittedInBase": false,
+      "translation": "He who sins is of the devil, for the devil has been sinning from the beginning. To this end the Son of God was revealed: that he might destroy the works of the devil."
+    },
+    {
+      "osisId": "1John.3.9",
+      "chapter": 3,
+      "number": 9,
+      "original": "πᾶς ὁ γεγεννημένος ἐκ τοῦ θεοῦ ἁμαρτίαν οὐ ποιεῖ, ὅτι σπέρμα αὐτοῦ ἐν αὐτῷ μένει, καὶ οὐ δύναται ἁμαρτάνειν, ὅτι ἐκ τοῦ θεοῦ γεγέννηται.",
+      "omittedInBase": false,
+      "translation": "Whoever is born of God doesn’t commit sin, because his seed remains in him, and he can’t sin, because he is born of God."
+    },
+    {
+      "osisId": "1John.3.10",
+      "chapter": 3,
+      "number": 10,
+      "original": "ἐν τούτῳ φανερά ἐστιν τὰ τέκνα τοῦ θεοῦ καὶ τὰ τέκνα τοῦ διαβόλου· πᾶς ὁ μὴ ποιῶν δικαιοσύνην οὐκ ἔστιν ἐκ τοῦ θεοῦ, καὶ ὁ μὴ ἀγαπῶν τὸν ἀδελφὸν αὐτοῦ.",
+      "omittedInBase": false,
+      "translation": "In this the children of God are revealed, and the children of the devil. Whoever doesn’t do righteousness is not of God, neither is he who doesn’t love his brother."
+    },
+    {
+      "osisId": "1John.3.11",
+      "chapter": 3,
+      "number": 11,
+      "original": "Ὅτι αὕτη ἐστὶν ἡ ἀγγελία ἣν ἠκούσατε ἀπʼ ἀρχῆς, ἵνα ἀγαπῶμεν ἀλλήλους·",
+      "omittedInBase": false,
+      "translation": "For this is the message which you heard from the beginning, that we should love one another;"
+    },
+    {
+      "osisId": "1John.3.12",
+      "chapter": 3,
+      "number": 12,
+      "original": "οὐ καθὼς Κάϊν ἐκ τοῦ πονηροῦ ἦν καὶ ἔσφαξεν τὸν ἀδελφὸν αὐτοῦ· καὶ χάριν τίνος ἔσφαξεν αὐτόν; ὅτι τὰ ἔργα αὐτοῦ πονηρὰ ἦν, τὰ δὲ τοῦ ἀδελφοῦ αὐτοῦ δίκαια.",
+      "omittedInBase": false,
+      "translation": "unlike Cain, who was of the evil one, and killed his brother. Why did he kill him? Because his deeds were evil, and his brother’s righteous."
+    },
+    {
+      "osisId": "1John.3.13",
+      "chapter": 3,
+      "number": 13,
+      "original": "μὴ θαυμάζετε, ἀδελφοί, εἰ μισεῖ ὑμᾶς ὁ κόσμος.",
+      "omittedInBase": false,
+      "translation": "Don’t be surprised, my brothers, if the world hates you."
+    },
+    {
+      "osisId": "1John.3.14",
+      "chapter": 3,
+      "number": 14,
+      "original": "ἡμεῖς οἴδαμεν ὅτι μεταβεβήκαμεν ἐκ τοῦ θανάτου εἰς τὴν ζωήν, ὅτι ἀγαπῶμεν τοὺς ἀδελφούς· ὁ μὴ ἀγαπῶν μένει ἐν τῷ θανάτῳ.",
+      "omittedInBase": false,
+      "translation": "We know that we have passed out of death into life, because we love the brothers. He who doesn’t love his brother remains in death."
+    },
+    {
+      "osisId": "1John.3.15",
+      "chapter": 3,
+      "number": 15,
+      "original": "πᾶς ὁ μισῶν τὸν ἀδελφὸν αὐτοῦ ἀνθρωποκτόνος ἐστίν, καὶ οἴδατε ὅτι πᾶς ἀνθρωποκτόνος οὐκ ἔχει ζωὴν αἰώνιον ἐν αὐτῷ μένουσαν.",
+      "omittedInBase": false,
+      "translation": "Whoever hates his brother is a murderer, and you know that no murderer has eternal life remaining in him."
+    },
+    {
+      "osisId": "1John.3.16",
+      "chapter": 3,
+      "number": 16,
+      "original": "ἐν τούτῳ ἐγνώκαμεν τὴν ἀγάπην, ὅτι ἐκεῖνος ὑπὲρ ἡμῶν τὴν ψυχὴν αὐτοῦ ἔθηκεν· καὶ ἡμεῖς ὀφείλομεν ὑπὲρ τῶν ἀδελφῶν τὰς ψυχὰς θεῖναι.",
+      "omittedInBase": false,
+      "translation": "By this we know love, because he laid down his life for us. And we ought to lay down our lives for the brothers."
+    },
+    {
+      "osisId": "1John.3.17",
+      "chapter": 3,
+      "number": 17,
+      "original": "ὃς δʼ ἂν ἔχῃ τὸν βίον τοῦ κόσμου καὶ θεωρῇ τὸν ἀδελφὸν αὐτοῦ χρείαν ἔχοντα καὶ κλείσῃ τὰ σπλάγχνα αὐτοῦ ἀπʼ αὐτοῦ, πῶς ἡ ἀγάπη τοῦ θεοῦ μένει ἐν αὐτῷ;",
+      "omittedInBase": false,
+      "translation": "But whoever has the world’s goods and sees his brother in need, then closes his heart of compassion against him, how does God’s love remain in him?"
+    },
+    {
+      "osisId": "1John.3.18",
+      "chapter": 3,
+      "number": 18,
+      "original": "Τεκνία, μὴ ἀγαπῶμεν λόγῳ μηδὲ τῇ γλώσσῃ ἀλλὰ ἐν ἔργῳ καὶ ἀληθείᾳ.",
+      "omittedInBase": false,
+      "translation": "My little children, let’s not love in word only, or with the tongue only, but in deed and truth."
+    },
+    {
+      "osisId": "1John.3.19",
+      "chapter": 3,
+      "number": 19,
+      "original": "ἐν τούτῳ γνωσόμεθα ὅτι ἐκ τῆς ἀληθείας ἐσμέν, καὶ ἔμπροσθεν αὐτοῦ πείσομεν τὴν καρδίαν ἡμῶν",
+      "omittedInBase": false,
+      "translation": "And by this we know that we are of the truth, and persuade our hearts before him,"
+    },
+    {
+      "osisId": "1John.3.20",
+      "chapter": 3,
+      "number": 20,
+      "original": "ὅτι ἐὰν καταγινώσκῃ ἡμῶν ἡ καρδία, ὅτι μείζων ἐστὶν ὁ θεὸς τῆς καρδίας ἡμῶν καὶ γινώσκει πάντα.",
+      "omittedInBase": false,
+      "translation": "because if our heart condemns us, God is greater than our heart, and knows all things."
+    },
+    {
+      "osisId": "1John.3.21",
+      "chapter": 3,
+      "number": 21,
+      "original": "ἀγαπητοί, ἐὰν ἡ καρδία μὴ καταγινώσκῃ ἡμῶν, παρρησίαν ἔχομεν πρὸς τὸν θεόν,",
+      "omittedInBase": false,
+      "translation": "Beloved, if our hearts don’t condemn us, we have boldness toward God;"
+    },
+    {
+      "osisId": "1John.3.22",
+      "chapter": 3,
+      "number": 22,
+      "original": "καὶ ὃ ἐὰν αἰτῶμεν λαμβάνομεν ἀπʼ αὐτοῦ, ὅτι τὰς ἐντολὰς αὐτοῦ τηροῦμεν καὶ τὰ ἀρεστὰ ἐνώπιον αὐτοῦ ποιοῦμεν.",
+      "omittedInBase": false,
+      "translation": "so whatever we ask, we receive from him, because we keep his commandments and do the things that are pleasing in his sight."
+    },
+    {
+      "osisId": "1John.3.23",
+      "chapter": 3,
+      "number": 23,
+      "original": "καὶ αὕτη ἐστὶν ἡ ἐντολὴ αὐτοῦ, ἵνα πιστεύσωμεν τῷ ὀνόματι τοῦ υἱοῦ αὐτοῦ Ἰησοῦ Χριστοῦ καὶ ἀγαπῶμεν ἀλλήλους, καθὼς ἔδωκεν ἐντολὴν ἡμῖν.",
+      "omittedInBase": false,
+      "translation": "This is his commandment, that we should believe in the name of his Son, Jesus Christ, and love one another, even as he commanded."
+    },
+    {
+      "osisId": "1John.3.24",
+      "chapter": 3,
+      "number": 24,
+      "original": "καὶ ὁ τηρῶν τὰς ἐντολὰς αὐτοῦ ἐν αὐτῷ μένει καὶ αὐτὸς ἐν αὐτῷ· καὶ ἐν τούτῳ γινώσκομεν ὅτι μένει ἐν ἡμῖν, ἐκ τοῦ πνεύματος οὗ ἡμῖν ἔδωκεν.",
+      "omittedInBase": false,
+      "translation": "He who keeps his commandments remains in him, and he in him. By this we know that he remains in us, by the Spirit which he gave us."
+    },
+    {
+      "osisId": "1John.4.1",
+      "chapter": 4,
+      "number": 1,
+      "original": "Ἀγαπητοί, μὴ παντὶ πνεύματι πιστεύετε, ἀλλὰ δοκιμάζετε τὰ πνεύματα εἰ ἐκ τοῦ θεοῦ ἐστιν, ὅτι πολλοὶ ψευδοπροφῆται ἐξεληλύθασιν εἰς τὸν κόσμον.",
+      "omittedInBase": false,
+      "translation": "Beloved, don’t believe every spirit, but test the spirits, whether they are of God, because many false prophets have gone out into the world."
+    },
+    {
+      "osisId": "1John.4.2",
+      "chapter": 4,
+      "number": 2,
+      "original": "ἐν τούτῳ γινώσκετε τὸ πνεῦμα τοῦ θεοῦ· πᾶν πνεῦμα ὃ ὁμολογεῖ Ἰησοῦν Χριστὸν ἐν σαρκὶ ἐληλυθότα ἐκ τοῦ θεοῦ ἐστιν,",
+      "omittedInBase": false,
+      "translation": "By this you know the Spirit of God: every spirit who confesses that Jesus Christ has come in the flesh is of God,"
+    },
+    {
+      "osisId": "1John.4.3",
+      "chapter": 4,
+      "number": 3,
+      "original": "καὶ πᾶν πνεῦμα ὃ μὴ ὁμολογεῖ τὸν Ἰησοῦν ἐκ τοῦ θεοῦ οὐκ ἔστιν· καὶ τοῦτό ἐστιν τὸ τοῦ ἀντιχρίστου, ὃ ἀκηκόατε ὅτι ἔρχεται, καὶ νῦν ἐν τῷ κόσμῳ ἐστὶν ἤδη.",
+      "omittedInBase": false,
+      "translation": "and every spirit who doesn’t confess that Jesus Christ has come in the flesh is not of God, and this is the spirit of the Antichrist, of whom you have heard that it comes. Now it is in the world already."
+    },
+    {
+      "osisId": "1John.4.4",
+      "chapter": 4,
+      "number": 4,
+      "original": "ὑμεῖς ἐκ τοῦ θεοῦ ἐστε, τεκνία, καὶ νενικήκατε αὐτούς, ὅτι μείζων ἐστὶν ὁ ἐν ὑμῖν ἢ ὁ ἐν τῷ κόσμῳ·",
+      "omittedInBase": false,
+      "translation": "You are of God, little children, and have overcome them; because greater is he who is in you than he who is in the world."
+    },
+    {
+      "osisId": "1John.4.5",
+      "chapter": 4,
+      "number": 5,
+      "original": "αὐτοὶ ἐκ τοῦ κόσμου εἰσίν· διὰ τοῦτο ἐκ τοῦ κόσμου λαλοῦσιν καὶ ὁ κόσμος αὐτῶν ἀκούει.",
+      "omittedInBase": false,
+      "translation": "They are of the world. Therefore they speak of the world, and the world hears them."
+    },
+    {
+      "osisId": "1John.4.6",
+      "chapter": 4,
+      "number": 6,
+      "original": "ἡμεῖς ἐκ τοῦ θεοῦ ἐσμεν· ὁ γινώσκων τὸν θεὸν ἀκούει ἡμῶν, ὃς οὐκ ἔστιν ἐκ τοῦ θεοῦ οὐκ ἀκούει ἡμῶν. ἐκ τούτου γινώσκομεν τὸ πνεῦμα τῆς ἀληθείας καὶ τὸ πνεῦμα τῆς πλάνης.",
+      "omittedInBase": false,
+      "translation": "We are of God. He who knows God listens to us. He who is not of God doesn’t listen to us. By this we know the spirit of truth, and the spirit of error."
+    },
+    {
+      "osisId": "1John.4.7",
+      "chapter": 4,
+      "number": 7,
+      "original": "Ἀγαπητοί, ἀγαπῶμεν ἀλλήλους, ὅτι ἡ ἀγάπη ἐκ τοῦ θεοῦ ἐστιν, καὶ πᾶς ὁ ἀγαπῶν ἐκ τοῦ θεοῦ γεγέννηται καὶ γινώσκει τὸν θεόν.",
+      "omittedInBase": false,
+      "translation": "Beloved, let’s love one another, for love is of God; and everyone who loves has been born of God, and knows God."
+    },
+    {
+      "osisId": "1John.4.8",
+      "chapter": 4,
+      "number": 8,
+      "original": "ὁ μὴ ἀγαπῶν οὐκ ἔγνω τὸν θεόν, ὅτι ὁ θεὸς ἀγάπη ἐστίν.",
+      "omittedInBase": false,
+      "translation": "He who doesn’t love doesn’t know God, for God is love."
+    },
+    {
+      "osisId": "1John.4.9",
+      "chapter": 4,
+      "number": 9,
+      "original": "ἐν τούτῳ ἐφανερώθη ἡ ἀγάπη τοῦ θεοῦ ἐν ἡμῖν, ὅτι τὸν υἱὸν αὐτοῦ τὸν μονογενῆ ἀπέσταλκεν ὁ θεὸς εἰς τὸν κόσμον ἵνα ζήσωμεν διʼ αὐτοῦ.",
+      "omittedInBase": false,
+      "translation": "By this God’s love was revealed in us, that God has sent his one and only Son into the world that we might live through him."
+    },
+    {
+      "osisId": "1John.4.10",
+      "chapter": 4,
+      "number": 10,
+      "original": "ἐν τούτῳ ἐστὶν ἡ ἀγάπη, οὐχ ὅτι ἡμεῖς ἠγαπήκαμεν τὸν θεόν, ἀλλʼ ὅτι αὐτὸς ἠγάπησεν ἡμᾶς καὶ ἀπέστειλεν τὸν υἱὸν αὐτοῦ ἱλασμὸν περὶ τῶν ἁμαρτιῶν ἡμῶν.",
+      "omittedInBase": false,
+      "translation": "In this is love, not that we loved God, but that he loved us, and sent his Son as the atoning sacrifice for our sins."
+    },
+    {
+      "osisId": "1John.4.11",
+      "chapter": 4,
+      "number": 11,
+      "original": "ἀγαπητοί, εἰ οὕτως ὁ θεὸς ἠγάπησεν ἡμᾶς, καὶ ἡμεῖς ὀφείλομεν ἀλλήλους ἀγαπᾶν.",
+      "omittedInBase": false,
+      "translation": "Beloved, if God loved us in this way, we also ought to love one another."
+    },
+    {
+      "osisId": "1John.4.12",
+      "chapter": 4,
+      "number": 12,
+      "original": "θεὸν οὐδεὶς πώποτε τεθέαται· ἐὰν ἀγαπῶμεν ἀλλήλους, ὁ θεὸς ἐν ἡμῖν μένει καὶ ἡ ἀγάπη αὐτοῦ ἐν ἡμῖν τετελειωμένη ἐστιν.",
+      "omittedInBase": false,
+      "translation": "No one has seen God at any time. If we love one another, God remains in us, and his love has been perfected in us."
+    },
+    {
+      "osisId": "1John.4.13",
+      "chapter": 4,
+      "number": 13,
+      "original": "Ἐν τούτῳ γινώσκομεν ὅτι ἐν αὐτῷ μένομεν καὶ αὐτὸς ἐν ἡμῖν, ὅτι ἐκ τοῦ πνεύματος αὐτοῦ δέδωκεν ἡμῖν.",
+      "omittedInBase": false,
+      "translation": "By this we know that we remain in him and he in us, because he has given us of his Spirit."
+    },
+    {
+      "osisId": "1John.4.14",
+      "chapter": 4,
+      "number": 14,
+      "original": "καὶ ἡμεῖς τεθεάμεθα καὶ μαρτυροῦμεν ὅτι ὁ πατὴρ ἀπέσταλκεν τὸν υἱὸν σωτῆρα τοῦ κόσμου.",
+      "omittedInBase": false,
+      "translation": "We have seen and testify that the Father has sent the Son as the Savior of the world."
+    },
+    {
+      "osisId": "1John.4.15",
+      "chapter": 4,
+      "number": 15,
+      "original": "ὃς ἐὰν ὁμολογήσῃ ὅτι Ἰησοῦς ἐστιν ὁ υἱὸς τοῦ θεοῦ, ὁ θεὸς ἐν αὐτῷ μένει καὶ αὐτὸς ἐν τῷ θεῷ.",
+      "omittedInBase": false,
+      "translation": "Whoever confesses that Jesus is the Son of God, God remains in him, and he in God."
+    },
+    {
+      "osisId": "1John.4.16",
+      "chapter": 4,
+      "number": 16,
+      "original": "καὶ ἡμεῖς ἐγνώκαμεν καὶ πεπιστεύκαμεν τὴν ἀγάπην ἣν ἔχει ὁ θεὸς ἐν ἡμῖν. Ὁ θεὸς ἀγάπη ἐστίν, καὶ ὁ μένων ἐν τῇ ἀγάπῃ ἐν τῷ θεῷ μένει καὶ ὁ θεὸς ἐν αὐτῷ μένει.",
+      "omittedInBase": false,
+      "translation": "We know and have believed the love which God has for us. God is love, and he who remains in love remains in God, and God remains in him."
+    },
+    {
+      "osisId": "1John.4.17",
+      "chapter": 4,
+      "number": 17,
+      "original": "ἐν τούτῳ τετελείωται ἡ ἀγάπη μεθʼ ἡμῶν, ἵνα παρρησίαν ἔχωμεν ἐν τῇ ἡμέρᾳ τῆς κρίσεως, ὅτι καθὼς ἐκεῖνός ἐστιν καὶ ἡμεῖς ἐσμεν ἐν τῷ κόσμῳ τούτῳ.",
+      "omittedInBase": false,
+      "translation": "In this love has been made perfect among us, that we may have boldness in the day of judgment, because as he is, even so we are in this world."
+    },
+    {
+      "osisId": "1John.4.18",
+      "chapter": 4,
+      "number": 18,
+      "original": "φόβος οὐκ ἔστιν ἐν τῇ ἀγάπῃ, ἀλλʼ ἡ τελεία ἀγάπη ἔξω βάλλει τὸν φόβον, ὅτι ὁ φόβος κόλασιν ἔχει, ὁ δὲ φοβούμενος οὐ τετελείωται ἐν τῇ ἀγάπῃ.",
+      "omittedInBase": false,
+      "translation": "There is no fear in love; but perfect love casts out fear, because fear has punishment. He who fears is not made perfect in love."
+    },
+    {
+      "osisId": "1John.4.19",
+      "chapter": 4,
+      "number": 19,
+      "original": "ἡμεῖς ἀγαπῶμεν, ὅτι αὐτὸς πρῶτος ἠγάπησεν ἡμᾶς.",
+      "omittedInBase": false,
+      "translation": "We love him, because he first loved us."
+    },
+    {
+      "osisId": "1John.4.20",
+      "chapter": 4,
+      "number": 20,
+      "original": "ἐάν τις εἴπῃ ὅτι Ἀγαπῶ τὸν θεόν, καὶ τὸν ἀδελφὸν αὐτοῦ μισῇ, ψεύστης ἐστίν· ὁ γὰρ μὴ ἀγαπῶν τὸν ἀδελφὸν αὐτοῦ ὃν ἑώρακεν, τὸν θεὸν ὃν οὐχ ἑώρακεν οὐ δύναται ἀγαπᾶν.",
+      "omittedInBase": false,
+      "translation": "If a man says, “I love God,” and hates his brother, he is a liar; for he who doesn’t love his brother whom he has seen, how can he love God whom he has not seen?"
+    },
+    {
+      "osisId": "1John.4.21",
+      "chapter": 4,
+      "number": 21,
+      "original": "καὶ ταύτην τὴν ἐντολὴν ἔχομεν ἀπʼ αὐτοῦ, ἵνα ὁ ἀγαπῶν τὸν θεὸν ἀγαπᾷ καὶ τὸν ἀδελφὸν αὐτοῦ.",
+      "omittedInBase": false,
+      "translation": "This commandment we have from him, that he who loves God should also love his brother."
+    },
+    {
+      "osisId": "1John.5.1",
+      "chapter": 5,
+      "number": 1,
+      "original": "Πᾶς ὁ πιστεύων ὅτι Ἰησοῦς ἐστιν ὁ χριστὸς ἐκ τοῦ θεοῦ γεγέννηται, καὶ πᾶς ὁ ἀγαπῶν τὸν γεννήσαντα ἀγαπᾷ καὶ τὸν γεγεννημένον ἐξ αὐτοῦ.",
+      "omittedInBase": false,
+      "translation": "Whoever believes that Jesus is the Christ has been born of God. Whoever loves the Father also loves the child who is born of him."
+    },
+    {
+      "osisId": "1John.5.2",
+      "chapter": 5,
+      "number": 2,
+      "original": "ἐν τούτῳ γινώσκομεν ὅτι ἀγαπῶμεν τὰ τέκνα τοῦ θεοῦ, ὅταν τὸν θεὸν ἀγαπῶμεν καὶ τὰς ἐντολὰς αὐτοῦ ποιῶμεν·",
+      "omittedInBase": false,
+      "translation": "By this we know that we love the children of God, when we love God and keep his commandments."
+    },
+    {
+      "osisId": "1John.5.3",
+      "chapter": 5,
+      "number": 3,
+      "original": "αὕτη γάρ ἐστιν ἡ ἀγάπη τοῦ θεοῦ ἵνα τὰς ἐντολὰς αὐτοῦ τηρῶμεν, καὶ αἱ ἐντολαὶ αὐτοῦ βαρεῖαι οὐκ εἰσίν,",
+      "omittedInBase": false,
+      "translation": "For this is loving God, that we keep his commandments. His commandments are not grievous."
+    },
+    {
+      "osisId": "1John.5.4",
+      "chapter": 5,
+      "number": 4,
+      "original": "ὅτι πᾶν τὸ γεγεννημένον ἐκ τοῦ θεοῦ νικᾷ τὸν κόσμον. καὶ αὕτη ἐστὶν ἡ νίκη ἡ νικήσασα τὸν κόσμον, ἡ πίστις ἡμῶν·",
+      "omittedInBase": false,
+      "translation": "For whatever is born of God overcomes the world. This is the victory that has overcome the world: your faith."
+    },
+    {
+      "osisId": "1John.5.5",
+      "chapter": 5,
+      "number": 5,
+      "original": "τίς δέ ἐστιν ὁ νικῶν τὸν κόσμον εἰ μὴ ὁ πιστεύων ὅτι Ἰησοῦς ἐστιν ὁ υἱὸς τοῦ θεοῦ;",
+      "omittedInBase": false,
+      "translation": "Who is he who overcomes the world, but he who believes that Jesus is the Son of God?"
+    },
+    {
+      "osisId": "1John.5.6",
+      "chapter": 5,
+      "number": 6,
+      "original": "Οὗτός ἐστιν ὁ ἐλθὼν διʼ ὕδατος καὶ αἵματος, Ἰησοῦς Χριστός· οὐκ ἐν τῷ ὕδατι μόνον ἀλλʼ ἐν τῷ ὕδατι καὶ ἐν τῷ αἵματι· καὶ τὸ πνεῦμά ἐστιν τὸ μαρτυροῦν, ὅτι τὸ πνεῦμά ἐστιν ἡ ἀλήθεια.",
+      "omittedInBase": false,
+      "translation": "This is he who came by water and blood, Jesus Christ; not with the water only, but with the water and the blood. It is the Spirit who testifies, because the Spirit is the truth."
+    },
+    {
+      "osisId": "1John.5.7",
+      "chapter": 5,
+      "number": 7,
+      "original": "ὅτι τρεῖς εἰσιν οἱ μαρτυροῦντες,",
+      "omittedInBase": false,
+      "translation": "For there are three who testify:"
+    },
+    {
+      "osisId": "1John.5.8",
+      "chapter": 5,
+      "number": 8,
+      "original": "τὸ πνεῦμα καὶ τὸ ὕδωρ καὶ τὸ αἷμα, καὶ οἱ τρεῖς εἰς τὸ ἕν εἰσιν.",
+      "omittedInBase": false,
+      "translation": "the Spirit, the water, and the blood; and the three agree as one."
+    },
+    {
+      "osisId": "1John.5.9",
+      "chapter": 5,
+      "number": 9,
+      "original": "εἰ τὴν μαρτυρίαν τῶν ἀνθρώπων λαμβάνομεν, ἡ μαρτυρία τοῦ θεοῦ μείζων ἐστίν, ὅτι αὕτη ἐστὶν ἡ μαρτυρία τοῦ θεοῦ ὅτι μεμαρτύρηκεν περὶ τοῦ υἱοῦ αὐτοῦ.",
+      "omittedInBase": false,
+      "translation": "If we receive the witness of men, the witness of God is greater; for this is God’s testimony which he has testified concerning his Son."
+    },
+    {
+      "osisId": "1John.5.10",
+      "chapter": 5,
+      "number": 10,
+      "original": "ὁ πιστεύων εἰς τὸν υἱὸν τοῦ θεοῦ ἔχει τὴν μαρτυρίαν ἐν αὑτῷ· ὁ μὴ πιστεύων τῷ θεῷ ψεύστην πεποίηκεν αὐτόν, ὅτι οὐ πεπίστευκεν εἰς τὴν μαρτυρίαν ἣν μεμαρτύρηκεν ὁ θεὸς περὶ τοῦ υἱοῦ αὐτοῦ.",
+      "omittedInBase": false,
+      "translation": "He who believes in the Son of God has the testimony in himself. He who doesn’t believe God has made him a liar, because he has not believed in the testimony that God has given concerning his Son."
+    },
+    {
+      "osisId": "1John.5.11",
+      "chapter": 5,
+      "number": 11,
+      "original": "καὶ αὕτη ἐστὶν ἡ μαρτυρία, ὅτι ζωὴν αἰώνιον ἔδωκεν ὁ θεὸς ἡμῖν, καὶ αὕτη ἡ ζωὴ ἐν τῷ υἱῷ αὐτοῦ ἐστιν.",
+      "omittedInBase": false,
+      "translation": "The testimony is this, that God gave to us eternal life, and this life is in his Son."
+    },
+    {
+      "osisId": "1John.5.12",
+      "chapter": 5,
+      "number": 12,
+      "original": "ὁ ἔχων τὸν υἱὸν ἔχει τὴν ζωήν· ὁ μὴ ἔχων τὸν υἱὸν τοῦ θεοῦ τὴν ζωὴν οὐκ ἔχει.",
+      "omittedInBase": false,
+      "translation": "He who has the Son has the life. He who doesn’t have God’s Son doesn’t have the life."
+    },
+    {
+      "osisId": "1John.5.13",
+      "chapter": 5,
+      "number": 13,
+      "original": "Ταῦτα ἔγραψα ὑμῖν ἵνα εἰδῆτε ὅτι ζωὴν ἔχετε αἰώνιον, τοῖς πιστεύουσιν εἰς τὸ ὄνομα τοῦ υἱοῦ τοῦ θεοῦ.",
+      "omittedInBase": false,
+      "translation": "These things I have written to you who believe in the name of the Son of God, that you may know that you have eternal life, and that you may continue to believe in the name of the Son of God."
+    },
+    {
+      "osisId": "1John.5.14",
+      "chapter": 5,
+      "number": 14,
+      "original": "καὶ αὕτη ἐστὶν ἡ παρρησία ἣν ἔχομεν πρὸς αὐτόν, ὅτι ἐάν τι αἰτώμεθα κατὰ τὸ θέλημα αὐτοῦ ἀκούει ἡμῶν.",
+      "omittedInBase": false,
+      "translation": "This is the boldness which we have toward him, that if we ask anything according to his will, he listens to us."
+    },
+    {
+      "osisId": "1John.5.15",
+      "chapter": 5,
+      "number": 15,
+      "original": "καὶ ἐὰν οἴδαμεν ὅτι ἀκούει ἡμῶν ὃ ἐὰν αἰτώμεθα, οἴδαμεν ὅτι ἔχομεν τὰ αἰτήματα ἃ ᾐτήκαμεν ἀπʼ αὐτοῦ.",
+      "omittedInBase": false,
+      "translation": "And if we know that he listens to us, whatever we ask, we know that we have the petitions which we have asked of him."
+    },
+    {
+      "osisId": "1John.5.16",
+      "chapter": 5,
+      "number": 16,
+      "original": "ἐάν τις ἴδῃ τὸν ἀδελφὸν αὐτοῦ ἁμαρτάνοντα ἁμαρτίαν μὴ πρὸς θάνατον, αἰτήσει, καὶ δώσει αὐτῷ ζωήν, τοῖς ἁμαρτάνουσιν μὴ πρὸς θάνατον. ἔστιν ἁμαρτία πρὸς θάνατον· οὐ περὶ ἐκείνης λέγω ἵνα ἐρωτήσῃ.",
+      "omittedInBase": false,
+      "translation": "If anyone sees his brother sinning a sin not leading to death, he shall ask, and God will give him life for those who sin not leading to death. There is a sin leading to death. I don’t say that he should make a request concerning this."
+    },
+    {
+      "osisId": "1John.5.17",
+      "chapter": 5,
+      "number": 17,
+      "original": "πᾶσα ἀδικία ἁμαρτία ἐστίν, καὶ ἔστιν ἁμαρτία οὐ πρὸς θάνατον.",
+      "omittedInBase": false,
+      "translation": "All unrighteousness is sin, and there is a sin not leading to death."
+    },
+    {
+      "osisId": "1John.5.18",
+      "chapter": 5,
+      "number": 18,
+      "original": "Οἴδαμεν ὅτι πᾶς ὁ γεγεννημένος ἐκ τοῦ θεοῦ οὐχ ἁμαρτάνει, ἀλλʼ ὁ γεννηθεὶς ἐκ τοῦ θεοῦ τηρεῖ αὐτόν, καὶ ὁ πονηρὸς οὐχ ἅπτεται αὐτοῦ.",
+      "omittedInBase": false,
+      "translation": "We know that whoever is born of God doesn’t sin, but he who was born of God keeps himself, and the evil one doesn’t touch him."
+    },
+    {
+      "osisId": "1John.5.19",
+      "chapter": 5,
+      "number": 19,
+      "original": "οἴδαμεν ὅτι ἐκ τοῦ θεοῦ ἐσμεν, καὶ ὁ κόσμος ὅλος ἐν τῷ πονηρῷ κεῖται.",
+      "omittedInBase": false,
+      "translation": "We know that we are of God, and the whole world lies in the power of the evil one."
+    },
+    {
+      "osisId": "1John.5.20",
+      "chapter": 5,
+      "number": 20,
+      "original": "οἴδαμεν δὲ ὅτι ὁ υἱὸς τοῦ θεοῦ ἥκει, καὶ δέδωκεν ἡμῖν διάνοιαν ἵνα γινώσκωμεν τὸν ἀληθινόν· καὶ ἐσμὲν ἐν τῷ ἀληθινῷ, ἐν τῷ υἱῷ αὐτοῦ Ἰησοῦ Χριστῷ. οὗτός ἐστιν ὁ ἀληθινὸς θεὸς καὶ ζωὴ αἰώνιος.",
+      "omittedInBase": false,
+      "translation": "We know that the Son of God has come, and has given us an understanding, that we know him who is true, and we are in him who is true, in his Son Jesus Christ. This is the true God and eternal life."
+    },
+    {
+      "osisId": "1John.5.21",
+      "chapter": 5,
+      "number": 21,
+      "original": "Τεκνία, φυλάξατε ἑαυτὰ ἀπὸ τῶν εἰδώλων.",
+      "omittedInBase": false,
+      "translation": "Little children, keep yourselves from idols."
+    }
+  ]
+}

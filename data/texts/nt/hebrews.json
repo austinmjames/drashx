@@ -1,0 +1,2433 @@
+{
+  "osis": "Heb",
+  "slug": "hebrews",
+  "title": "Hebrews",
+  "abbreviation": "Heb",
+  "sortOrder": 19,
+  "verses": [
+    {
+      "osisId": "Heb.1.1",
+      "chapter": 1,
+      "number": 1,
+      "original": "Πολυμερῶς καὶ πολυτρόπως πάλαι ὁ θεὸς λαλήσας τοῖς πατράσιν ἐν τοῖς προφήταις",
+      "omittedInBase": false,
+      "translation": "God, having in the past spoken to the fathers through the prophets at many times and in various ways,"
+    },
+    {
+      "osisId": "Heb.1.2",
+      "chapter": 1,
+      "number": 2,
+      "original": "ἐπʼ ἐσχάτου τῶν ἡμερῶν τούτων ἐλάλησεν ἡμῖν ἐν υἱῷ, ὃν ἔθηκεν κληρονόμον πάντων, διʼ οὗ καὶ ἐποίησεν τοὺς αἰῶνας·",
+      "omittedInBase": false,
+      "translation": "has at the end of these days spoken to us by his Son, whom he appointed heir of all things, through whom also he made the worlds."
+    },
+    {
+      "osisId": "Heb.1.3",
+      "chapter": 1,
+      "number": 3,
+      "original": "ὃς ὢν ἀπαύγασμα τῆς δόξης καὶ χαρακτὴρ τῆς ὑποστάσεως αὐτοῦ, φέρων τε τὰ πάντα τῷ ῥήματι τῆς δυνάμεως, διʼ αὑτοῦ καθαρισμὸν τῶν ἁμαρτιῶν ποιησάμενος ἐκάθισεν ἐν δεξιᾷ τῆς μεγαλωσύνης ἐν ὑψηλοῖς,",
+      "omittedInBase": false,
+      "translation": "His Son is the radiance of his glory, the very image of his substance, and upholding all things by the word of his power, who, when he had by himself purified us of our sins, sat down on the right hand of the Majesty on high,"
+    },
+    {
+      "osisId": "Heb.1.4",
+      "chapter": 1,
+      "number": 4,
+      "original": "τοσούτῳ κρείττων γενόμενος τῶν ἀγγέλων ὅσῳ διαφορώτερον παρʼ αὐτοὺς κεκληρονόμηκεν ὄνομα.",
+      "omittedInBase": false,
+      "translation": "having become as much better than the angels as the more excellent name he has inherited is better than theirs."
+    },
+    {
+      "osisId": "Heb.1.5",
+      "chapter": 1,
+      "number": 5,
+      "original": "Τίνι γὰρ εἶπέν ποτε τῶν ἀγγέλων· Υἱός μου εἶ σύ, ἐγὼ σήμερον γεγέννηκά σε, καὶ πάλιν· Ἐγὼ ἔσομαι αὐτῷ εἰς πατέρα, καὶ αὐτὸς ἔσται μοι εἰς υἱόν;",
+      "omittedInBase": false,
+      "translation": "For to which of the angels did he say at any time, “You are my Son. Today I have become your father?” and again, “I will be to him a Father, and he will be to me a Son?”"
+    },
+    {
+      "osisId": "Heb.1.6",
+      "chapter": 1,
+      "number": 6,
+      "original": "ὅταν δὲ πάλιν εἰσαγάγῃ τὸν πρωτότοκον εἰς τὴν οἰκουμένην, λέγει· Καὶ προσκυνησάτωσαν αὐτῷ πάντες ἄγγελοι θεοῦ.",
+      "omittedInBase": false,
+      "translation": "When he again brings in the firstborn into the world he says, “Let all the angels of God worship him.”"
+    },
+    {
+      "osisId": "Heb.1.7",
+      "chapter": 1,
+      "number": 7,
+      "original": "καὶ πρὸς μὲν τοὺς ἀγγέλους λέγει· Ὁ ποιῶν τοὺς ἀγγέλους αὐτοῦ πνεύματα, καὶ τοὺς λειτουργοὺς αὐτοῦ πυρὸς φλόγα·",
+      "omittedInBase": false,
+      "translation": "Of the angels he says, “He makes his angels winds, and his servants a flame of fire.”"
+    },
+    {
+      "osisId": "Heb.1.8",
+      "chapter": 1,
+      "number": 8,
+      "original": "πρὸς δὲ τὸν υἱόν· Ὁ θρόνος σου ὁ θεὸς εἰς τὸν αἰῶνα τοῦ αἰῶνος, καὶ ἡ ῥάβδος τῆς εὐθύτητος ῥάβδος τῆς βασιλείας σου.",
+      "omittedInBase": false,
+      "translation": "But of the Son he says, “Your throne, O God, is forever and ever. The scepter of uprightness is the scepter of your Kingdom."
+    },
+    {
+      "osisId": "Heb.1.9",
+      "chapter": 1,
+      "number": 9,
+      "original": "ἠγάπησας δικαιοσύνην καὶ ἐμίσησας ἀνομίαν· διὰ τοῦτο ἔχρισέν σε ὁ θεός, ὁ θεός σου, ἔλαιον ἀγαλλιάσεως παρὰ τοὺς μετόχους σου·",
+      "omittedInBase": false,
+      "translation": "You have loved righteousness and hated iniquity; therefore God, your God, has anointed you with the oil of gladness above your fellows.”"
+    },
+    {
+      "osisId": "Heb.1.10",
+      "chapter": 1,
+      "number": 10,
+      "original": "καί· Σὺ κατʼ ἀρχάς, κύριε, τὴν γῆν ἐθεμελίωσας, καὶ ἔργα τῶν χειρῶν σού εἰσιν οἱ οὐρανοί·",
+      "omittedInBase": false,
+      "translation": "And, “You, Lord, in the beginning, laid the foundation of the earth. The heavens are the works of your hands."
+    },
+    {
+      "osisId": "Heb.1.11",
+      "chapter": 1,
+      "number": 11,
+      "original": "αὐτοὶ ἀπολοῦνται, σὺ δὲ διαμένεις· καὶ πάντες ὡς ἱμάτιον παλαιωθήσονται,",
+      "omittedInBase": false,
+      "translation": "They will perish, but you continue. They all will grow old like a garment does."
+    },
+    {
+      "osisId": "Heb.1.12",
+      "chapter": 1,
+      "number": 12,
+      "original": "καὶ ὡσεὶ περιβόλαιον ἑλίξεις αὐτούς, ὡς ἱμάτιον καὶ ἀλλαγήσονται· σὺ δὲ ὁ αὐτὸς εἶ, καὶ τὰ ἔτη σου οὐκ ἐκλείψουσιν.",
+      "omittedInBase": false,
+      "translation": "You will roll them up like a mantle, and they will be changed; but you are the same. Your years won’t fail.”"
+    },
+    {
+      "osisId": "Heb.1.13",
+      "chapter": 1,
+      "number": 13,
+      "original": "πρὸς τίνα δὲ τῶν ἀγγέλων εἴρηκέν ποτε· Κάθου ἐκ δεξιῶν μου ἕως ἂν θῶ τοὺς ἐχθρούς σου ὑποπόδιον τῶν ποδῶν σου;",
+      "omittedInBase": false,
+      "translation": "But which of the angels has he told at any time, “Sit at my right hand, until I make your enemies the footstool of your feet?”"
+    },
+    {
+      "osisId": "Heb.1.14",
+      "chapter": 1,
+      "number": 14,
+      "original": "οὐχὶ πάντες εἰσὶν λειτουργικὰ πνεύματα εἰς διακονίαν ἀποστελλόμενα διὰ τοὺς μέλλοντας κληρονομεῖν σωτηρίαν;",
+      "omittedInBase": false,
+      "translation": "Aren’t they all serving spirits, sent out to do service for the sake of those who will inherit salvation?"
+    },
+    {
+      "osisId": "Heb.2.1",
+      "chapter": 2,
+      "number": 1,
+      "original": "Διὰ τοῦτο δεῖ περισσοτέρως προσέχειν ἡμᾶς τοῖς ἀκουσθεῖσιν, μήποτε παραρυῶμεν.",
+      "omittedInBase": false,
+      "translation": "Therefore we ought to pay greater attention to the things that were heard, lest perhaps we drift away."
+    },
+    {
+      "osisId": "Heb.2.2",
+      "chapter": 2,
+      "number": 2,
+      "original": "εἰ γὰρ ὁ διʼ ἀγγέλων λαληθεὶς λόγος ἐγένετο βέβαιος, καὶ πᾶσα παράβασις καὶ παρακοὴ ἔλαβεν ἔνδικον μισθαποδοσίαν,",
+      "omittedInBase": false,
+      "translation": "For if the word spoken through angels proved steadfast, and every transgression and disobedience received a just penalty,"
+    },
+    {
+      "osisId": "Heb.2.3",
+      "chapter": 2,
+      "number": 3,
+      "original": "πῶς ἡμεῖς ἐκφευξόμεθα τηλικαύτης ἀμελήσαντες σωτηρίας, ἥτις, ἀρχὴν λαβοῦσα λαλεῖσθαι διὰ τοῦ κυρίου, ὑπὸ τῶν ἀκουσάντων εἰς ἡμᾶς ἐβεβαιώθη,",
+      "omittedInBase": false,
+      "translation": "how will we escape if we neglect so great a salvation—which at the first having been spoken through the Lord, was confirmed to us by those who heard,"
+    },
+    {
+      "osisId": "Heb.2.4",
+      "chapter": 2,
+      "number": 4,
+      "original": "συνεπιμαρτυροῦντος τοῦ θεοῦ σημείοις τε καὶ τέρασιν καὶ ποικίλαις δυνάμεσιν καὶ πνεύματος ἁγίου μερισμοῖς κατὰ τὴν αὐτοῦ θέλησιν;",
+      "omittedInBase": false,
+      "translation": "God also testifying with them, both by signs and wonders, by various works of power and by gifts of the Holy Spirit, according to his own will?"
+    },
+    {
+      "osisId": "Heb.2.5",
+      "chapter": 2,
+      "number": 5,
+      "original": "Οὐ γὰρ ἀγγέλοις ὑπέταξεν τὴν οἰκουμένην τὴν μέλλουσαν, περὶ ἧς λαλοῦμεν·",
+      "omittedInBase": false,
+      "translation": "For he didn’t subject the world to come, of which we speak, to angels."
+    },
+    {
+      "osisId": "Heb.2.6",
+      "chapter": 2,
+      "number": 6,
+      "original": "διεμαρτύρατο δέ πού τις λέγων· Τί ἐστιν ἄνθρωπος ὅτι μιμνῄσκῃ αὐτοῦ, ἢ υἱὸς ἀνθρώπου ὅτι ἐπισκέπτῃ αὐτόν;",
+      "omittedInBase": false,
+      "translation": "But one has somewhere testified, saying, “What is man, that you think of him? Or the son of man, that you care for him?"
+    },
+    {
+      "osisId": "Heb.2.7",
+      "chapter": 2,
+      "number": 7,
+      "original": "ἠλάττωσας αὐτὸν βραχύ τι παρʼ ἀγγέλους, δόξῃ καὶ τιμῇ ἐστεφάνωσας αὐτόν,",
+      "omittedInBase": false,
+      "translation": "You made him a little lower than the angels. You crowned him with glory and honor."
+    },
+    {
+      "osisId": "Heb.2.8",
+      "chapter": 2,
+      "number": 8,
+      "original": "πάντα ὑπέταξας ὑποκάτω τῶν ποδῶν αὐτοῦ· ἐν τῷ γὰρ ὑποτάξαι τὰ πάντα οὐδὲν ἀφῆκεν αὐτῷ ἀνυπότακτον. νῦν δὲ οὔπω ὁρῶμεν αὐτῷ τὰ πάντα ὑποτεταγμένα·",
+      "omittedInBase": false,
+      "translation": "You have put all things in subjection under his feet.” For in that he subjected all things to him, he left nothing that is not subject to him. But now we don’t see all things subjected to him, yet."
+    },
+    {
+      "osisId": "Heb.2.9",
+      "chapter": 2,
+      "number": 9,
+      "original": "τὸν δὲ βραχύ τι παρʼ ἀγγέλους ἠλαττωμένον βλέπομεν Ἰησοῦν διὰ τὸ πάθημα τοῦ θανάτου δόξῃ καὶ τιμῇ ἐστεφανωμένον, ὅπως χωρὶς θεοῦ ὑπὲρ παντὸς γεύσηται θανάτου.",
+      "omittedInBase": false,
+      "translation": "But we see him who has been made a little lower than the angels, Jesus, because of the suffering of death crowned with glory and honor, that by the grace of God he should taste of death for everyone."
+    },
+    {
+      "osisId": "Heb.2.10",
+      "chapter": 2,
+      "number": 10,
+      "original": "Ἔπρεπεν γὰρ αὐτῷ, διʼ ὃν τὰ πάντα καὶ διʼ οὗ τὰ πάντα, πολλοὺς υἱοὺς εἰς δόξαν ἀγαγόντα τὸν ἀρχηγὸν τῆς σωτηρίας αὐτῶν διὰ παθημάτων τελειῶσαι.",
+      "omittedInBase": false,
+      "translation": "For it became him, for whom are all things, and through whom are all things, in bringing many children to glory, to make the author of their salvation perfect through sufferings."
+    },
+    {
+      "osisId": "Heb.2.11",
+      "chapter": 2,
+      "number": 11,
+      "original": "ὅ τε γὰρ ἁγιάζων καὶ οἱ ἁγιαζόμενοι ἐξ ἑνὸς πάντες· διʼ ἣν αἰτίαν οὐκ ἐπαισχύνεται ἀδελφοὺς αὐτοὺς καλεῖν,",
+      "omittedInBase": false,
+      "translation": "For both he who sanctifies and those who are sanctified are all from one, for which cause he is not ashamed to call them brothers,"
+    },
+    {
+      "osisId": "Heb.2.12",
+      "chapter": 2,
+      "number": 12,
+      "original": "λέγων· Ἀπαγγελῶ τὸ ὄνομά σου τοῖς ἀδελφοῖς μου, ἐν μέσῳ ἐκκλησίας ὑμνήσω σε·",
+      "omittedInBase": false,
+      "translation": "saying, “I will declare your name to my brothers. Among the congregation I will sing your praise.”"
+    },
+    {
+      "osisId": "Heb.2.13",
+      "chapter": 2,
+      "number": 13,
+      "original": "καὶ πάλιν· Ἐγὼ ἔσομαι πεποιθὼς ἐπʼ αὐτῷ· καὶ πάλιν· Ἰδοὺ ἐγὼ καὶ τὰ παιδία ἅ μοι ἔδωκεν ὁ θεός.",
+      "omittedInBase": false,
+      "translation": "Again, “I will put my trust in him.” Again, “Behold, here I am with the children whom God has given me.”"
+    },
+    {
+      "osisId": "Heb.2.14",
+      "chapter": 2,
+      "number": 14,
+      "original": "Ἐπεὶ οὖν τὰ παιδία κεκοινώνηκεν αἵματος καὶ σαρκός, καὶ αὐτὸς παραπλησίως μετέσχεν τῶν αὐτῶν, ἵνα διὰ τοῦ θανάτου καταργήσῃ τὸν τὸ κράτος ἔχοντα τοῦ θανάτου, τοῦτʼ ἔστι τὸν διάβολον,",
+      "omittedInBase": false,
+      "translation": "Since then the children have shared in flesh and blood, he also himself in the same way partook of the same, that through death he might bring to nothing him who had the power of death, that is, the devil,"
+    },
+    {
+      "osisId": "Heb.2.15",
+      "chapter": 2,
+      "number": 15,
+      "original": "καὶ ἀπαλλάξῃ τούτους, ὅσοι φόβῳ θανάτου διὰ παντὸς τοῦ ζῆν ἔνοχοι ἦσαν δουλείας.",
+      "omittedInBase": false,
+      "translation": "and might deliver all of them who through fear of death were all their lifetime subject to bondage."
+    },
+    {
+      "osisId": "Heb.2.16",
+      "chapter": 2,
+      "number": 16,
+      "original": "οὐ γὰρ δήπου ἀγγέλων ἐπιλαμβάνεται, ἀλλὰ σπέρματος Ἀβραὰμ ἐπιλαμβάνεται.",
+      "omittedInBase": false,
+      "translation": "For most certainly, he doesn’t give help to angels, but he gives help to the offspring of Abraham."
+    },
+    {
+      "osisId": "Heb.2.17",
+      "chapter": 2,
+      "number": 17,
+      "original": "ὅθεν ὤφειλεν κατὰ πάντα τοῖς ἀδελφοῖς ὁμοιωθῆναι, ἵνα ἐλεήμων γένηται καὶ πιστὸς ἀρχιερεὺς τὰ πρὸς τὸν θεόν, εἰς τὸ ἱλάσκεσθαι τὰς ἁμαρτίας τοῦ λαοῦ·",
+      "omittedInBase": false,
+      "translation": "Therefore he was obligated in all things to be made like his brothers, that he might become a merciful and faithful high priest in things pertaining to God, to make atonement for the sins of the people."
+    },
+    {
+      "osisId": "Heb.2.18",
+      "chapter": 2,
+      "number": 18,
+      "original": "ἐν ᾧ γὰρ πέπονθεν αὐτὸς πειρασθείς, δύναται τοῖς πειραζομένοις βοηθῆσαι.",
+      "omittedInBase": false,
+      "translation": "For in that he himself has suffered being tempted, he is able to help those who are tempted."
+    },
+    {
+      "osisId": "Heb.3.1",
+      "chapter": 3,
+      "number": 1,
+      "original": "Ὅθεν, ἀδελφοὶ ἅγιοι, κλήσεως ἐπουρανίου μέτοχοι, κατανοήσατε τὸν ἀπόστολον καὶ ἀρχιερέα τῆς ὁμολογίας ἡμῶν Ἰησοῦν,",
+      "omittedInBase": false,
+      "translation": "Therefore, holy brothers, partakers of a heavenly calling, consider the Apostle and High Priest of our confession: Jesus,"
+    },
+    {
+      "osisId": "Heb.3.2",
+      "chapter": 3,
+      "number": 2,
+      "original": "πιστὸν ὄντα τῷ ποιήσαντι αὐτὸν ὡς καὶ Μωϋσῆς ἐν τῷ οἴκῳ αὐτοῦ.",
+      "omittedInBase": false,
+      "translation": "who was faithful to him who appointed him, as also Moses was in all his house."
+    },
+    {
+      "osisId": "Heb.3.3",
+      "chapter": 3,
+      "number": 3,
+      "original": "πλείονος γὰρ οὗτος δόξης παρὰ Μωϋσῆν ἠξίωται καθʼ ὅσον πλείονα τιμὴν ἔχει τοῦ οἴκου ὁ κατασκευάσας αὐτόν·",
+      "omittedInBase": false,
+      "translation": "For he has been counted worthy of more glory than Moses, because he who built the house has more honor than the house."
+    },
+    {
+      "osisId": "Heb.3.4",
+      "chapter": 3,
+      "number": 4,
+      "original": "πᾶς γὰρ οἶκος κατασκευάζεται ὑπό τινος, ὁ δὲ πάντα κατασκευάσας θεός.",
+      "omittedInBase": false,
+      "translation": "For every house is built by someone; but he who built all things is God."
+    },
+    {
+      "osisId": "Heb.3.5",
+      "chapter": 3,
+      "number": 5,
+      "original": "καὶ Μωϋσῆς μὲν πιστὸς ἐν ὅλῳ τῷ οἴκῳ αὐτοῦ ὡς θεράπων εἰς μαρτύριον τῶν λαληθησομένων,",
+      "omittedInBase": false,
+      "translation": "Moses indeed was faithful in all his house as a servant, for a testimony of those things which were afterward to be spoken,"
+    },
+    {
+      "osisId": "Heb.3.6",
+      "chapter": 3,
+      "number": 6,
+      "original": "Χριστὸς δὲ ὡς υἱὸς ἐπὶ τὸν οἶκον αὐτοῦ· ὃς οἶκός ἐσμεν ἡμεῖς, ἐὰν τὴν παρρησίαν καὶ τὸ καύχημα τῆς ἐλπίδος κατάσχωμεν.",
+      "omittedInBase": false,
+      "translation": "but Christ is faithful as a Son over his house. We are his house, if we hold fast our confidence and the glorying of our hope firm to the end."
+    },
+    {
+      "osisId": "Heb.3.7",
+      "chapter": 3,
+      "number": 7,
+      "original": "Διό, καθὼς λέγει τὸ πνεῦμα τὸ ἅγιον· Σήμερον ἐὰν τῆς φωνῆς αὐτοῦ ἀκούσητε,",
+      "omittedInBase": false,
+      "translation": "Therefore, even as the Holy Spirit says, “Today if you will hear his voice,"
+    },
+    {
+      "osisId": "Heb.3.8",
+      "chapter": 3,
+      "number": 8,
+      "original": "μὴ σκληρύνητε τὰς καρδίας ὑμῶν ὡς ἐν τῷ παραπικρασμῷ, κατὰ τὴν ἡμέραν τοῦ πειρασμοῦ ἐν τῇ ἐρήμῳ,",
+      "omittedInBase": false,
+      "translation": "don’t harden your hearts, as in the rebellion, like as in the day of the trial in the wilderness,"
+    },
+    {
+      "osisId": "Heb.3.9",
+      "chapter": 3,
+      "number": 9,
+      "original": "οὗ ἐπείρασαν οἱ πατέρες ὑμῶν ἐν δοκιμασίᾳ καὶ εἶδον τὰ ἔργα μου",
+      "omittedInBase": false,
+      "translation": "where your fathers tested me and tried me, and saw my deeds for forty years."
+    },
+    {
+      "osisId": "Heb.3.10",
+      "chapter": 3,
+      "number": 10,
+      "original": "τεσσεράκοντα ἔτη· διὸ προσώχθισα τῇ γενεᾷ ταύτῃ καὶ εἶπον· Ἀεὶ πλανῶνται τῇ καρδίᾳ· αὐτοὶ δὲ οὐκ ἔγνωσαν τὰς ὁδούς μου·",
+      "omittedInBase": false,
+      "translation": "Therefore I was displeased with that generation, and said, ‘They always err in their heart, but they didn’t know my ways.’"
+    },
+    {
+      "osisId": "Heb.3.11",
+      "chapter": 3,
+      "number": 11,
+      "original": "ὡς ὤμοσα ἐν τῇ ὀργῇ μου· Εἰ εἰσελεύσονται εἰς τὴν κατάπαυσίν μου.",
+      "omittedInBase": false,
+      "translation": "As I swore in my wrath, ‘They will not enter into my rest.’ ”"
+    },
+    {
+      "osisId": "Heb.3.12",
+      "chapter": 3,
+      "number": 12,
+      "original": "βλέπετε, ἀδελφοί, μήποτε ἔσται ἔν τινι ὑμῶν καρδία πονηρὰ ἀπιστίας ἐν τῷ ἀποστῆναι ἀπὸ θεοῦ ζῶντος,",
+      "omittedInBase": false,
+      "translation": "Beware, brothers, lest perhaps there might be in any one of you an evil heart of unbelief, in falling away from the living God;"
+    },
+    {
+      "osisId": "Heb.3.13",
+      "chapter": 3,
+      "number": 13,
+      "original": "ἀλλὰ παρακαλεῖτε ἑαυτοὺς καθʼ ἑκάστην ἡμέραν, ἄχρις οὗ τὸ Σήμερον καλεῖται, ἵνα μὴ σκληρυνθῇ τις ἐξ ὑμῶν ἀπάτῃ τῆς ἁμαρτίας·",
+      "omittedInBase": false,
+      "translation": "but exhort one another day by day, so long as it is called “today”, lest any one of you be hardened by the deceitfulness of sin."
+    },
+    {
+      "osisId": "Heb.3.14",
+      "chapter": 3,
+      "number": 14,
+      "original": "μέτοχοι γὰρ τοῦ Χριστοῦ γεγόναμεν, ἐάνπερ τὴν ἀρχὴν τῆς ὑποστάσεως μέχρι τέλους βεβαίαν κατάσχωμεν.",
+      "omittedInBase": false,
+      "translation": "For we have become partakers of Christ, if we hold the beginning of our confidence firm to the end,"
+    },
+    {
+      "osisId": "Heb.3.15",
+      "chapter": 3,
+      "number": 15,
+      "original": "ἐν τῷ λέγεσθαι· Σήμερον ἐὰν τῆς φωνῆς αὐτοῦ ἀκούσητε, Μὴ σκληρύνητε τὰς καρδίας ὑμῶν ὡς ἐν τῷ παραπικρασμῷ.",
+      "omittedInBase": false,
+      "translation": "while it is said, “Today if you will hear his voice, don’t harden your hearts, as in the rebellion.”"
+    },
+    {
+      "osisId": "Heb.3.16",
+      "chapter": 3,
+      "number": 16,
+      "original": "τίνες γὰρ ἀκούσαντες παρεπίκραναν; ἀλλʼ οὐ πάντες οἱ ἐξελθόντες ἐξ Αἰγύπτου διὰ Μωϋσέως;",
+      "omittedInBase": false,
+      "translation": "For who, when they heard, rebelled? Wasn’t it all those who came out of Egypt led by Moses?"
+    },
+    {
+      "osisId": "Heb.3.17",
+      "chapter": 3,
+      "number": 17,
+      "original": "τίσιν δὲ προσώχθισεν τεσσεράκοντα ἔτη; οὐχὶ τοῖς ἁμαρτήσασιν, ὧν τὰ κῶλα ἔπεσεν ἐν τῇ ἐρήμῳ;",
+      "omittedInBase": false,
+      "translation": "With whom was he displeased forty years? Wasn’t it with those who sinned, whose bodies fell in the wilderness?"
+    },
+    {
+      "osisId": "Heb.3.18",
+      "chapter": 3,
+      "number": 18,
+      "original": "τίσιν δὲ ὤμοσεν μὴ εἰσελεύσεσθαι εἰς τὴν κατάπαυσιν αὐτοῦ εἰ μὴ τοῖς ἀπειθήσασιν;",
+      "omittedInBase": false,
+      "translation": "To whom did he swear that they wouldn’t enter into his rest, but to those who were disobedient?"
+    },
+    {
+      "osisId": "Heb.3.19",
+      "chapter": 3,
+      "number": 19,
+      "original": "καὶ βλέπομεν ὅτι οὐκ ἠδυνήθησαν εἰσελθεῖν διʼ ἀπιστίαν.",
+      "omittedInBase": false,
+      "translation": "We see that they weren’t able to enter in because of unbelief."
+    },
+    {
+      "osisId": "Heb.4.1",
+      "chapter": 4,
+      "number": 1,
+      "original": "Φοβηθῶμεν οὖν μήποτε καταλειπομένης ἐπαγγελίας εἰσελθεῖν εἰς τὴν κατάπαυσιν αὐτοῦ δοκῇ τις ἐξ ὑμῶν ὑστερηκέναι·",
+      "omittedInBase": false,
+      "translation": "Let’s fear therefore, lest perhaps anyone of you should seem to have come short of a promise of entering into his rest."
+    },
+    {
+      "osisId": "Heb.4.2",
+      "chapter": 4,
+      "number": 2,
+      "original": "καὶ γάρ ἐσμεν εὐηγγελισμένοι καθάπερ κἀκεῖνοι, ἀλλʼ οὐκ ὠφέλησεν ὁ λόγος τῆς ἀκοῆς ἐκείνους, μὴ συγκεκερασμένους τῇ πίστει τοῖς ἀκούσασιν.",
+      "omittedInBase": false,
+      "translation": "For indeed we have had good news preached to us, even as they also did, but the word they heard didn’t profit them, because it wasn’t mixed with faith by those who heard."
+    },
+    {
+      "osisId": "Heb.4.3",
+      "chapter": 4,
+      "number": 3,
+      "original": "εἰσερχόμεθα γὰρ εἰς κατάπαυσιν οἱ πιστεύσαντες, καθὼς εἴρηκεν· Ὡς ὤμοσα ἐν τῇ ὀργῇ μου, Εἰ εἰσελεύσονται εἰς τὴν κατάπαυσίν μου, καίτοι τῶν ἔργων ἀπὸ καταβολῆς κόσμου γενηθέντων,",
+      "omittedInBase": false,
+      "translation": "For we who have believed do enter into that rest, even as he has said, “As I swore in my wrath, they will not enter into my rest;” although the works were finished from the foundation of the world."
+    },
+    {
+      "osisId": "Heb.4.4",
+      "chapter": 4,
+      "number": 4,
+      "original": "εἴρηκεν γάρ που περὶ τῆς ἑβδόμης οὕτως· Καὶ κατέπαυσεν ὁ θεὸς ἐν τῇ ἡμέρᾳ τῇ ἑβδόμῃ ἀπὸ πάντων τῶν ἔργων αὐτοῦ,",
+      "omittedInBase": false,
+      "translation": "For he has said this somewhere about the seventh day, “God rested on the seventh day from all his works;”"
+    },
+    {
+      "osisId": "Heb.4.5",
+      "chapter": 4,
+      "number": 5,
+      "original": "καὶ ἐν τούτῳ πάλιν· Εἰ εἰσελεύσονται εἰς τὴν κατάπαυσίν μου.",
+      "omittedInBase": false,
+      "translation": "and in this place again, “They will not enter into my rest.”"
+    },
+    {
+      "osisId": "Heb.4.6",
+      "chapter": 4,
+      "number": 6,
+      "original": "ἐπεὶ οὖν ἀπολείπεται τινὰς εἰσελθεῖν εἰς αὐτήν, καὶ οἱ πρότερον εὐαγγελισθέντες οὐκ εἰσῆλθον διʼ ἀπείθειαν,",
+      "omittedInBase": false,
+      "translation": "Seeing therefore it remains that some should enter into it, and they to whom the good news was preached before failed to enter in because of disobedience,"
+    },
+    {
+      "osisId": "Heb.4.7",
+      "chapter": 4,
+      "number": 7,
+      "original": "πάλιν τινὰ ὁρίζει ἡμέραν, Σήμερον, ἐν Δαυὶδ λέγων μετὰ τοσοῦτον χρόνον, καθὼς προείρηται, Σήμερον ἐὰν τῆς φωνῆς αὐτοῦ ἀκούσητε, μὴ σκληρύνητε τὰς καρδίας ὑμῶν·",
+      "omittedInBase": false,
+      "translation": "he again defines a certain day, today, saying through David so long a time afterward (just as has been said), “Today if you will hear his voice, don’t harden your hearts.”"
+    },
+    {
+      "osisId": "Heb.4.8",
+      "chapter": 4,
+      "number": 8,
+      "original": "εἰ γὰρ αὐτοὺς Ἰησοῦς κατέπαυσεν, οὐκ ἂν περὶ ἄλλης ἐλάλει μετὰ ταῦτα ἡμέρας.",
+      "omittedInBase": false,
+      "translation": "For if Joshua had given them rest, he would not have spoken afterward of another day."
+    },
+    {
+      "osisId": "Heb.4.9",
+      "chapter": 4,
+      "number": 9,
+      "original": "ἄρα ἀπολείπεται σαββατισμὸς τῷ λαῷ τοῦ θεοῦ·",
+      "omittedInBase": false,
+      "translation": "There remains therefore a Sabbath rest for the people of God."
+    },
+    {
+      "osisId": "Heb.4.10",
+      "chapter": 4,
+      "number": 10,
+      "original": "ὁ γὰρ εἰσελθὼν εἰς τὴν κατάπαυσιν αὐτοῦ καὶ αὐτὸς κατέπαυσεν ἀπὸ τῶν ἔργων αὐτοῦ ὥσπερ ἀπὸ τῶν ἰδίων ὁ θεός.",
+      "omittedInBase": false,
+      "translation": "For he who has entered into his rest has himself also rested from his works, as God did from his."
+    },
+    {
+      "osisId": "Heb.4.11",
+      "chapter": 4,
+      "number": 11,
+      "original": "σπουδάσωμεν οὖν εἰσελθεῖν εἰς ἐκείνην τὴν κατάπαυσιν, ἵνα μὴ ἐν τῷ αὐτῷ τις ὑποδείγματι πέσῃ τῆς ἀπειθείας.",
+      "omittedInBase": false,
+      "translation": "Let’s therefore give diligence to enter into that rest, lest anyone fall after the same example of disobedience."
+    },
+    {
+      "osisId": "Heb.4.12",
+      "chapter": 4,
+      "number": 12,
+      "original": "Ζῶν γὰρ ὁ λόγος τοῦ θεοῦ καὶ ἐνεργὴς καὶ τομώτερος ὑπὲρ πᾶσαν μάχαιραν δίστομον καὶ διϊκνούμενος ἄχρι μερισμοῦ ψυχῆς καὶ πνεύματος, ἁρμῶν τε καὶ μυελῶν, καὶ κριτικὸς ἐνθυμήσεων καὶ ἐννοιῶν καρδίας·",
+      "omittedInBase": false,
+      "translation": "For the word of God is living and active, and sharper than any two-edged sword, piercing even to the dividing of soul and spirit, of both joints and marrow, and is able to discern the thoughts and intentions of the heart."
+    },
+    {
+      "osisId": "Heb.4.13",
+      "chapter": 4,
+      "number": 13,
+      "original": "καὶ οὐκ ἔστιν κτίσις ἀφανὴς ἐνώπιον αὐτοῦ, πάντα δὲ γυμνὰ καὶ τετραχηλισμένα τοῖς ὀφθαλμοῖς αὐτοῦ, πρὸς ὃν ἡμῖν ὁ λόγος.",
+      "omittedInBase": false,
+      "translation": "There is no creature that is hidden from his sight, but all things are naked and laid open before the eyes of him to whom we must give an account."
+    },
+    {
+      "osisId": "Heb.4.14",
+      "chapter": 4,
+      "number": 14,
+      "original": "Ἔχοντες οὖν ἀρχιερέα μέγαν διεληλυθότα τοὺς οὐρανούς, Ἰησοῦν τὸν υἱὸν τοῦ θεοῦ, κρατῶμεν τῆς ὁμολογίας·",
+      "omittedInBase": false,
+      "translation": "Having then a great high priest who has passed through the heavens, Jesus, the Son of God, let’s hold tightly to our confession."
+    },
+    {
+      "osisId": "Heb.4.15",
+      "chapter": 4,
+      "number": 15,
+      "original": "οὐ γὰρ ἔχομεν ἀρχιερέα μὴ δυνάμενον συμπαθῆσαι ταῖς ἀσθενείαις ἡμῶν, πεπειρασμένον δὲ κατὰ πάντα καθʼ ὁμοιότητα χωρὶς ἁμαρτίας.",
+      "omittedInBase": false,
+      "translation": "For we don’t have a high priest who can’t be touched with the feeling of our infirmities, but one who has been in all points tempted like we are, yet without sin."
+    },
+    {
+      "osisId": "Heb.4.16",
+      "chapter": 4,
+      "number": 16,
+      "original": "προσερχώμεθα οὖν μετὰ παρρησίας τῷ θρόνῳ τῆς χάριτος, ἵνα λάβωμεν ἔλεος καὶ χάριν εὕρωμεν εἰς εὔκαιρον βοήθειαν.",
+      "omittedInBase": false,
+      "translation": "Let’s therefore draw near with boldness to the throne of grace, that we may receive mercy and may find grace for help in time of need."
+    },
+    {
+      "osisId": "Heb.5.1",
+      "chapter": 5,
+      "number": 1,
+      "original": "Πᾶς γὰρ ἀρχιερεὺς ἐξ ἀνθρώπων λαμβανόμενος ὑπὲρ ἀνθρώπων καθίσταται τὰ πρὸς τὸν θεόν, ἵνα προσφέρῃ δῶρά τε καὶ θυσίας ὑπὲρ ἁμαρτιῶν,",
+      "omittedInBase": false,
+      "translation": "For every high priest, being taken from among men, is appointed for men in things pertaining to God, that he may offer both gifts and sacrifices for sins."
+    },
+    {
+      "osisId": "Heb.5.2",
+      "chapter": 5,
+      "number": 2,
+      "original": "μετριοπαθεῖν δυνάμενος τοῖς ἀγνοοῦσι καὶ πλανωμένοις ἐπεὶ καὶ αὐτὸς περίκειται ἀσθένειαν,",
+      "omittedInBase": false,
+      "translation": "The high priest can deal gently with those who are ignorant and going astray, because he himself is also surrounded with weakness."
+    },
+    {
+      "osisId": "Heb.5.3",
+      "chapter": 5,
+      "number": 3,
+      "original": "καὶ διʼ αὐτὴν ὀφείλει, καθὼς περὶ τοῦ λαοῦ, οὕτως καὶ περὶ αὑτοῦ προσφέρειν περὶ ἁμαρτιῶν.",
+      "omittedInBase": false,
+      "translation": "Because of this, he must offer sacrifices for sins for the people, as well as for himself."
+    },
+    {
+      "osisId": "Heb.5.4",
+      "chapter": 5,
+      "number": 4,
+      "original": "καὶ οὐχ ἑαυτῷ τις λαμβάνει τὴν τιμήν, ἀλλὰ καλούμενος ὑπὸ τοῦ θεοῦ, καθώσπερ καὶ Ἀαρών.",
+      "omittedInBase": false,
+      "translation": "Nobody takes this honor on himself, but he is called by God, just like Aaron was."
+    },
+    {
+      "osisId": "Heb.5.5",
+      "chapter": 5,
+      "number": 5,
+      "original": "Οὕτως καὶ ὁ Χριστὸς οὐχ ἑαυτὸν ἐδόξασεν γενηθῆναι ἀρχιερέα, ἀλλʼ ὁ λαλήσας πρὸς αὐτόν· Υἱός μου εἶ σύ, ἐγὼ σήμερον γεγέννηκά σε·",
+      "omittedInBase": false,
+      "translation": "So also Christ didn’t glorify himself to be made a high priest, but it was he who said to him, “You are my Son. Today I have become your father.”"
+    },
+    {
+      "osisId": "Heb.5.6",
+      "chapter": 5,
+      "number": 6,
+      "original": "καθὼς καὶ ἐν ἑτέρῳ λέγει· Σὺ ἱερεὺς εἰς τὸν αἰῶνα κατὰ τὴν τάξιν Μελχισέδεκ,",
+      "omittedInBase": false,
+      "translation": "As he says also in another place, “You are a priest forever, after the order of Melchizedek.”"
+    },
+    {
+      "osisId": "Heb.5.7",
+      "chapter": 5,
+      "number": 7,
+      "original": "ὃς ἐν ταῖς ἡμέραις τῆς σαρκὸς αὐτοῦ δεήσεις τε καὶ ἱκετηρίας πρὸς τὸν δυνάμενον σῴζειν αὐτὸν ἐκ θανάτου μετὰ κραυγῆς ἰσχυρᾶς καὶ δακρύων προσενέγκας καὶ εἰσακουσθεὶς ἀπὸ τῆς εὐλαβείας,",
+      "omittedInBase": false,
+      "translation": "He, in the days of his flesh, having offered up prayers and petitions with strong crying and tears to him who was able to save him from death, and having been heard for his godly fear,"
+    },
+    {
+      "osisId": "Heb.5.8",
+      "chapter": 5,
+      "number": 8,
+      "original": "καίπερ ὢν υἱός, ἔμαθεν ἀφʼ ὧν ἔπαθεν τὴν ὑπακοήν,",
+      "omittedInBase": false,
+      "translation": "though he was a Son, yet learned obedience by the things which he suffered."
+    },
+    {
+      "osisId": "Heb.5.9",
+      "chapter": 5,
+      "number": 9,
+      "original": "καὶ τελειωθεὶς ἐγένετο πᾶσιν τοῖς ὑπακούουσιν αὐτῷ αἴτιος σωτηρίας αἰωνίου,",
+      "omittedInBase": false,
+      "translation": "Having been made perfect, he became to all of those who obey him the author of eternal salvation,"
+    },
+    {
+      "osisId": "Heb.5.10",
+      "chapter": 5,
+      "number": 10,
+      "original": "προσαγορευθεὶς ὑπὸ τοῦ θεοῦ ἀρχιερεὺς κατὰ τὴν τάξιν Μελχισέδεκ.",
+      "omittedInBase": false,
+      "translation": "named by God a high priest after the order of Melchizedek."
+    },
+    {
+      "osisId": "Heb.5.11",
+      "chapter": 5,
+      "number": 11,
+      "original": "Περὶ οὗ πολὺς ἡμῖν ὁ λόγος καὶ δυσερμήνευτος λέγειν, ἐπεὶ νωθροὶ γεγόνατε ταῖς ἀκοαῖς·",
+      "omittedInBase": false,
+      "translation": "About him we have many words to say, and hard to interpret, seeing you have become dull of hearing."
+    },
+    {
+      "osisId": "Heb.5.12",
+      "chapter": 5,
+      "number": 12,
+      "original": "καὶ γὰρ ὀφείλοντες εἶναι διδάσκαλοι διὰ τὸν χρόνον, πάλιν χρείαν ἔχετε τοῦ διδάσκειν ὑμᾶς τινὰ τὰ στοιχεῖα τῆς ἀρχῆς τῶν λογίων τοῦ θεοῦ, καὶ γεγόνατε χρείαν ἔχοντες γάλακτος, οὐ στερεᾶς τροφῆς.",
+      "omittedInBase": false,
+      "translation": "For although by this time you should be teachers, you again need to have someone teach you the rudiments of the first principles of the revelations of God. You have come to need milk, and not solid food."
+    },
+    {
+      "osisId": "Heb.5.13",
+      "chapter": 5,
+      "number": 13,
+      "original": "πᾶς γὰρ ὁ μετέχων γάλακτος ἄπειρος λόγου δικαιοσύνης, νήπιος γάρ ἐστιν·",
+      "omittedInBase": false,
+      "translation": "For everyone who lives on milk is not experienced in the word of righteousness, for he is a baby."
+    },
+    {
+      "osisId": "Heb.5.14",
+      "chapter": 5,
+      "number": 14,
+      "original": "τελείων δέ ἐστιν ἡ στερεὰ τροφή, τῶν διὰ τὴν ἕξιν τὰ αἰσθητήρια γεγυμνασμένα ἐχόντων πρὸς διάκρισιν καλοῦ τε καὶ κακοῦ.",
+      "omittedInBase": false,
+      "translation": "But solid food is for those who are full grown, who by reason of use have their senses exercised to discern good and evil."
+    },
+    {
+      "osisId": "Heb.6.1",
+      "chapter": 6,
+      "number": 1,
+      "original": "Διὸ ἀφέντες τὸν τῆς ἀρχῆς τοῦ Χριστοῦ λόγον ἐπὶ τὴν τελειότητα φερώμεθα, μὴ πάλιν θεμέλιον καταβαλλόμενοι μετανοίας ἀπὸ νεκρῶν ἔργων, καὶ πίστεως ἐπὶ θεόν,",
+      "omittedInBase": false,
+      "translation": "Therefore leaving the teaching of the first principles of Christ, let’s press on to perfection—not laying again a foundation of repentance from dead works, of faith toward God,"
+    },
+    {
+      "osisId": "Heb.6.2",
+      "chapter": 6,
+      "number": 2,
+      "original": "βαπτισμῶν διδαχὴν ἐπιθέσεώς τε χειρῶν, ἀναστάσεώς τε νεκρῶν καὶ κρίματος αἰωνίου.",
+      "omittedInBase": false,
+      "translation": "of the teaching of baptisms, of laying on of hands, of resurrection of the dead, and of eternal judgment."
+    },
+    {
+      "osisId": "Heb.6.3",
+      "chapter": 6,
+      "number": 3,
+      "original": "καὶ τοῦτο ποιήσομεν ἐάνπερ ἐπιτρέπῃ ὁ θεός.",
+      "omittedInBase": false,
+      "translation": "This will we do, if God permits."
+    },
+    {
+      "osisId": "Heb.6.4",
+      "chapter": 6,
+      "number": 4,
+      "original": "Ἀδύνατον γὰρ τοὺς ἅπαξ φωτισθέντας γευσαμένους τε τῆς δωρεᾶς τῆς ἐπουρανίου καὶ μετόχους γενηθέντας πνεύματος ἁγίου",
+      "omittedInBase": false,
+      "translation": "For concerning those who were once enlightened and tasted of the heavenly gift, and were made partakers of the Holy Spirit,"
+    },
+    {
+      "osisId": "Heb.6.5",
+      "chapter": 6,
+      "number": 5,
+      "original": "καὶ καλὸν γευσαμένους θεοῦ ῥῆμα δυνάμεις τε μέλλοντος αἰῶνος,",
+      "omittedInBase": false,
+      "translation": "and tasted the good word of God and the powers of the age to come,"
+    },
+    {
+      "osisId": "Heb.6.6",
+      "chapter": 6,
+      "number": 6,
+      "original": "καὶ παραπεσόντας, πάλιν ἀνακαινίζειν εἰς μετάνοιαν, ἀνασταυροῦντας ἑαυτοῖς τὸν υἱὸν τοῦ θεοῦ καὶ παραδειγματίζοντας.",
+      "omittedInBase": false,
+      "translation": "and then fell away, it is impossible to renew them again to repentance; seeing they crucify the Son of God for themselves again, and put him to open shame."
+    },
+    {
+      "osisId": "Heb.6.7",
+      "chapter": 6,
+      "number": 7,
+      "original": "γῆ γὰρ ἡ πιοῦσα τὸν ἐπʼ αὐτῆς ἐρχόμενον πολλάκις ὑετόν, καὶ τίκτουσα βοτάνην εὔθετον ἐκείνοις διʼ οὓς καὶ γεωργεῖται, μεταλαμβάνει εὐλογίας ἀπὸ τοῦ θεοῦ·",
+      "omittedInBase": false,
+      "translation": "For the land which has drunk the rain that comes often on it and produces a crop suitable for them for whose sake it is also tilled, receives blessing from God;"
+    },
+    {
+      "osisId": "Heb.6.8",
+      "chapter": 6,
+      "number": 8,
+      "original": "ἐκφέρουσα δὲ ἀκάνθας καὶ τριβόλους ἀδόκιμος καὶ κατάρας ἐγγύς, ἧς τὸ τέλος εἰς καῦσιν.",
+      "omittedInBase": false,
+      "translation": "but if it bears thorns and thistles, it is rejected and near being cursed, whose end is to be burned."
+    },
+    {
+      "osisId": "Heb.6.9",
+      "chapter": 6,
+      "number": 9,
+      "original": "Πεπείσμεθα δὲ περὶ ὑμῶν, ἀγαπητοί, τὰ κρείσσονα καὶ ἐχόμενα σωτηρίας, εἰ καὶ οὕτως λαλοῦμεν·",
+      "omittedInBase": false,
+      "translation": "But, beloved, we are persuaded of better things for you, and things that accompany salvation, even though we speak like this."
+    },
+    {
+      "osisId": "Heb.6.10",
+      "chapter": 6,
+      "number": 10,
+      "original": "οὐ γὰρ ἄδικος ὁ θεὸς ἐπιλαθέσθαι τοῦ ἔργου ὑμῶν καὶ τῆς ἀγάπης ἧς ἐνεδείξασθε εἰς τὸ ὄνομα αὐτοῦ, διακονήσαντες τοῖς ἁγίοις καὶ διακονοῦντες.",
+      "omittedInBase": false,
+      "translation": "For God is not unrighteous, so as to forget your work and the labor of love which you showed toward his name, in that you served the saints, and still do serve them."
+    },
+    {
+      "osisId": "Heb.6.11",
+      "chapter": 6,
+      "number": 11,
+      "original": "ἐπιθυμοῦμεν δὲ ἕκαστον ὑμῶν τὴν αὐτὴν ἐνδείκνυσθαι σπουδὴν πρὸς τὴν πληροφορίαν τῆς ἐλπίδος ἄχρι τέλους,",
+      "omittedInBase": false,
+      "translation": "We desire that each one of you may show the same diligence to the fullness of hope even to the end,"
+    },
+    {
+      "osisId": "Heb.6.12",
+      "chapter": 6,
+      "number": 12,
+      "original": "ἵνα μὴ νωθροὶ γένησθε, μιμηταὶ δὲ τῶν διὰ πίστεως καὶ μακροθυμίας κληρονομούντων τὰς ἐπαγγελίας.",
+      "omittedInBase": false,
+      "translation": "that you won’t be sluggish, but imitators of those who through faith and perseverance inherited the promises."
+    },
+    {
+      "osisId": "Heb.6.13",
+      "chapter": 6,
+      "number": 13,
+      "original": "Τῷ γὰρ Ἀβραὰμ ἐπαγγειλάμενος ὁ θεός, ἐπεὶ κατʼ οὐδενὸς εἶχεν μείζονος ὀμόσαι, ὤμοσεν καθʼ ἑαυτοῦ,",
+      "omittedInBase": false,
+      "translation": "For when God made a promise to Abraham, since he could swear by no one greater, he swore by himself,"
+    },
+    {
+      "osisId": "Heb.6.14",
+      "chapter": 6,
+      "number": 14,
+      "original": "λέγων· Εἰ μὴν εὐλογῶν εὐλογήσω σε καὶ πληθύνων πληθυνῶ σε·",
+      "omittedInBase": false,
+      "translation": "saying, “Surely blessing I will bless you, and multiplying I will multiply you.”"
+    },
+    {
+      "osisId": "Heb.6.15",
+      "chapter": 6,
+      "number": 15,
+      "original": "καὶ οὕτως μακροθυμήσας ἐπέτυχεν τῆς ἐπαγγελίας.",
+      "omittedInBase": false,
+      "translation": "Thus, having patiently endured, he obtained the promise."
+    },
+    {
+      "osisId": "Heb.6.16",
+      "chapter": 6,
+      "number": 16,
+      "original": "ἄνθρωποι γὰρ κατὰ τοῦ μείζονος ὀμνύουσιν, καὶ πάσης αὐτοῖς ἀντιλογίας πέρας εἰς βεβαίωσιν ὁ ὅρκος·",
+      "omittedInBase": false,
+      "translation": "For men indeed swear by a greater one, and in every dispute of theirs the oath is final for confirmation."
+    },
+    {
+      "osisId": "Heb.6.17",
+      "chapter": 6,
+      "number": 17,
+      "original": "ἐν ᾧ περισσότερον βουλόμενος ὁ θεὸς ἐπιδεῖξαι τοῖς κληρονόμοις τῆς ἐπαγγελίας τὸ ἀμετάθετον τῆς βουλῆς αὐτοῦ ἐμεσίτευσεν ὅρκῳ,",
+      "omittedInBase": false,
+      "translation": "In this way God, being determined to show more abundantly to the heirs of the promise the immutability of his counsel, interposed with an oath,"
+    },
+    {
+      "osisId": "Heb.6.18",
+      "chapter": 6,
+      "number": 18,
+      "original": "ἵνα διὰ δύο πραγμάτων ἀμεταθέτων, ἐν οἷς ἀδύνατον ψεύσασθαι θεόν, ἰσχυρὰν παράκλησιν ἔχωμεν οἱ καταφυγόντες κρατῆσαι τῆς προκειμένης ἐλπίδος·",
+      "omittedInBase": false,
+      "translation": "that by two immutable things, in which it is impossible for God to lie, we may have a strong encouragement, who have fled for refuge to take hold of the hope set before us."
+    },
+    {
+      "osisId": "Heb.6.19",
+      "chapter": 6,
+      "number": 19,
+      "original": "ἣν ὡς ἄγκυραν ἔχομεν τῆς ψυχῆς, ἀσφαλῆ τε καὶ βεβαίαν καὶ εἰσερχομένην εἰς τὸ ἐσώτερον τοῦ καταπετάσματος,",
+      "omittedInBase": false,
+      "translation": "This hope we have as an anchor of the soul, a hope both sure and steadfast and entering into that which is within the veil;"
+    },
+    {
+      "osisId": "Heb.6.20",
+      "chapter": 6,
+      "number": 20,
+      "original": "ὅπου πρόδρομος ὑπὲρ ἡμῶν εἰσῆλθεν Ἰησοῦς, κατὰ τὴν τάξιν Μελχισέδεκ ἀρχιερεὺς γενόμενος εἰς τὸν αἰῶνα.",
+      "omittedInBase": false,
+      "translation": "where as a forerunner Jesus entered for us, having become a high priest forever after the order of Melchizedek."
+    },
+    {
+      "osisId": "Heb.7.1",
+      "chapter": 7,
+      "number": 1,
+      "original": "Οὗτος γὰρ ὁ Μελχισέδεκ, βασιλεὺς Σαλήμ, ἱερεὺς τοῦ θεοῦ τοῦ ὑψίστου, ὁ συναντήσας Ἀβραὰμ ὑποστρέφοντι ἀπὸ τῆς κοπῆς τῶν βασιλέων καὶ εὐλογήσας αὐτόν,",
+      "omittedInBase": false,
+      "translation": "For this Melchizedek, king of Salem, priest of God Most High, who met Abraham returning from the slaughter of the kings and blessed him,"
+    },
+    {
+      "osisId": "Heb.7.2",
+      "chapter": 7,
+      "number": 2,
+      "original": "ᾧ καὶ δεκάτην ἀπὸ πάντων ἐμέρισεν Ἀβραάμ, πρῶτον μὲν ἑρμηνευόμενος βασιλεὺς δικαιοσύνης ἔπειτα δὲ καὶ βασιλεὺς Σαλήμ, ὅ ἐστιν βασιλεὺς εἰρήνης,",
+      "omittedInBase": false,
+      "translation": "to whom also Abraham divided a tenth part of all (being first, by interpretation, “king of righteousness”, and then also “king of Salem”, which means “king of peace”,"
+    },
+    {
+      "osisId": "Heb.7.3",
+      "chapter": 7,
+      "number": 3,
+      "original": "ἀπάτωρ, ἀμήτωρ, ἀγενεαλόγητος, μήτε ἀρχὴν ἡμερῶν μήτε ζωῆς τέλος ἔχων, ἀφωμοιωμένος δὲ τῷ υἱῷ τοῦ θεοῦ, μένει ἱερεὺς εἰς τὸ διηνεκές.",
+      "omittedInBase": false,
+      "translation": "without father, without mother, without genealogy, having neither beginning of days nor end of life, but made like the Son of God), remains a priest continually."
+    },
+    {
+      "osisId": "Heb.7.4",
+      "chapter": 7,
+      "number": 4,
+      "original": "Θεωρεῖτε δὲ πηλίκος οὗτος ᾧ δεκάτην Ἀβραὰμ ἔδωκεν ἐκ τῶν ἀκροθινίων ὁ πατριάρχης.",
+      "omittedInBase": false,
+      "translation": "Now consider how great this man was, to whom even Abraham, the patriarch, gave a tenth out of the best plunder."
+    },
+    {
+      "osisId": "Heb.7.5",
+      "chapter": 7,
+      "number": 5,
+      "original": "καὶ οἱ μὲν ἐκ τῶν υἱῶν Λευὶ τὴν ἱερατείαν λαμβάνοντες ἐντολὴν ἔχουσιν ἀποδεκατοῦν τὸν λαὸν κατὰ τὸν νόμον, τοῦτʼ ἔστιν τοὺς ἀδελφοὺς αὐτῶν, καίπερ ἐξεληλυθότας ἐκ τῆς ὀσφύος Ἀβραάμ·",
+      "omittedInBase": false,
+      "translation": "They indeed of the sons of Levi who receive the priest’s office have a commandment to take tithes of the people according to the law, that is, of their brothers, though these have come out of the body of Abraham,"
+    },
+    {
+      "osisId": "Heb.7.6",
+      "chapter": 7,
+      "number": 6,
+      "original": "ὁ δὲ μὴ γενεαλογούμενος ἐξ αὐτῶν δεδεκάτωκεν Ἀβραάμ, καὶ τὸν ἔχοντα τὰς ἐπαγγελίας εὐλόγηκεν.",
+      "omittedInBase": false,
+      "translation": "but he whose genealogy is not counted from them has accepted tithes from Abraham, and has blessed him who has the promises."
+    },
+    {
+      "osisId": "Heb.7.7",
+      "chapter": 7,
+      "number": 7,
+      "original": "χωρὶς δὲ πάσης ἀντιλογίας τὸ ἔλαττον ὑπὸ τοῦ κρείττονος εὐλογεῖται.",
+      "omittedInBase": false,
+      "translation": "But without any dispute the lesser is blessed by the greater."
+    },
+    {
+      "osisId": "Heb.7.8",
+      "chapter": 7,
+      "number": 8,
+      "original": "καὶ ὧδε μὲν δεκάτας ἀποθνῄσκοντες ἄνθρωποι λαμβάνουσιν, ἐκεῖ δὲ μαρτυρούμενος ὅτι ζῇ.",
+      "omittedInBase": false,
+      "translation": "Here people who die receive tithes, but there one receives tithes of whom it is testified that he lives."
+    },
+    {
+      "osisId": "Heb.7.9",
+      "chapter": 7,
+      "number": 9,
+      "original": "καὶ ὡς ἔπος εἰπεῖν, διʼ Ἀβραὰμ καὶ Λευὶ ὁ δεκάτας λαμβάνων δεδεκάτωται,",
+      "omittedInBase": false,
+      "translation": "We can say that through Abraham even Levi, who receives tithes, has paid tithes,"
+    },
+    {
+      "osisId": "Heb.7.10",
+      "chapter": 7,
+      "number": 10,
+      "original": "ἔτι γὰρ ἐν τῇ ὀσφύϊ τοῦ πατρὸς ἦν ὅτε συνήντησεν αὐτῷ Μελχισέδεκ.",
+      "omittedInBase": false,
+      "translation": "for he was yet in the body of his father when Melchizedek met him."
+    },
+    {
+      "osisId": "Heb.7.11",
+      "chapter": 7,
+      "number": 11,
+      "original": "Εἰ μὲν οὖν τελείωσις διὰ τῆς Λευιτικῆς ἱερωσύνης ἦν, ὁ λαὸς γὰρ ἐπʼ αὐτῆς νενομοθέτηται, τίς ἔτι χρεία κατὰ τὴν τάξιν Μελχισέδεκ ἕτερον ἀνίστασθαι ἱερέα καὶ οὐ κατὰ τὴν τάξιν Ἀαρὼν λέγεσθαι;",
+      "omittedInBase": false,
+      "translation": "Now if perfection was through the Levitical priesthood (for under it the people have received the law), what further need was there for another priest to arise after the order of Melchizedek, and not be called after the order of Aaron?"
+    },
+    {
+      "osisId": "Heb.7.12",
+      "chapter": 7,
+      "number": 12,
+      "original": "μετατιθεμένης γὰρ τῆς ἱερωσύνης ἐξ ἀνάγκης καὶ νόμου μετάθεσις γίνεται.",
+      "omittedInBase": false,
+      "translation": "For the priesthood being changed, there is of necessity a change made also in the law."
+    },
+    {
+      "osisId": "Heb.7.13",
+      "chapter": 7,
+      "number": 13,
+      "original": "ἐφʼ ὃν γὰρ λέγεται ταῦτα φυλῆς ἑτέρας μετέσχηκεν, ἀφʼ ἧς οὐδεὶς προσέσχηκεν τῷ θυσιαστηρίῳ·",
+      "omittedInBase": false,
+      "translation": "For he of whom these things are said belongs to another tribe, from which no one has officiated at the altar."
+    },
+    {
+      "osisId": "Heb.7.14",
+      "chapter": 7,
+      "number": 14,
+      "original": "πρόδηλον γὰρ ὅτι ἐξ Ἰούδα ἀνατέταλκεν ὁ κύριος ἡμῶν, εἰς ἣν φυλὴν περὶ ἱερέων οὐδὲν Μωϋσῆς ἐλάλησεν.",
+      "omittedInBase": false,
+      "translation": "For it is evident that our Lord has sprung out of Judah, about which tribe Moses spoke nothing concerning priesthood."
+    },
+    {
+      "osisId": "Heb.7.15",
+      "chapter": 7,
+      "number": 15,
+      "original": "Καὶ περισσότερον ἔτι κατάδηλόν ἐστιν, εἰ κατὰ τὴν ὁμοιότητα Μελχισέδεκ ἀνίσταται ἱερεὺς ἕτερος,",
+      "omittedInBase": false,
+      "translation": "This is yet more abundantly evident, if after the likeness of Melchizedek there arises another priest,"
+    },
+    {
+      "osisId": "Heb.7.16",
+      "chapter": 7,
+      "number": 16,
+      "original": "ὃς οὐ κατὰ νόμον ἐντολῆς σαρκίνης γέγονεν ἀλλὰ κατὰ δύναμιν ζωῆς ἀκαταλύτου,",
+      "omittedInBase": false,
+      "translation": "who has been made, not after the law of a fleshly commandment, but after the power of an endless life;"
+    },
+    {
+      "osisId": "Heb.7.17",
+      "chapter": 7,
+      "number": 17,
+      "original": "μαρτυρεῖται γὰρ ὅτι Σὺ ἱερεὺς εἰς τὸν αἰῶνα κατὰ τὴν τάξιν Μελχισέδεκ.",
+      "omittedInBase": false,
+      "translation": "for it is testified, “You are a priest forever, according to the order of Melchizedek.”"
+    },
+    {
+      "osisId": "Heb.7.18",
+      "chapter": 7,
+      "number": 18,
+      "original": "ἀθέτησις μὲν γὰρ γίνεται προαγούσης ἐντολῆς διὰ τὸ αὐτῆς ἀσθενὲς καὶ ἀνωφελές,",
+      "omittedInBase": false,
+      "translation": "For there is an annulling of a foregoing commandment because of its weakness and uselessness"
+    },
+    {
+      "osisId": "Heb.7.19",
+      "chapter": 7,
+      "number": 19,
+      "original": "οὐδὲν γὰρ ἐτελείωσεν ὁ νόμος, ἐπεισαγωγὴ δὲ κρείττονος ἐλπίδος, διʼ ἧς ἐγγίζομεν τῷ θεῷ.",
+      "omittedInBase": false,
+      "translation": "(for the law made nothing perfect), and a bringing in of a better hope, through which we draw near to God."
+    },
+    {
+      "osisId": "Heb.7.20",
+      "chapter": 7,
+      "number": 20,
+      "original": "Καὶ καθʼ ὅσον οὐ χωρὶς ὁρκωμοσίας (οἱ μὲν γὰρ χωρὶς ὁρκωμοσίας εἰσὶν ἱερεῖς γεγονότες,",
+      "omittedInBase": false,
+      "translation": "Inasmuch as he was not made priest without the taking of an oath"
+    },
+    {
+      "osisId": "Heb.7.21",
+      "chapter": 7,
+      "number": 21,
+      "original": "ὁ δὲ μετὰ ὁρκωμοσίας διὰ τοῦ λέγοντος πρὸς αὐτόν· Ὤμοσεν κύριος, καὶ οὐ μεταμεληθήσεται, Σὺ ἱερεὺς εἰς τὸν αἰῶνα),",
+      "omittedInBase": false,
+      "translation": "(for they indeed have been made priests without an oath), but he with an oath by him that says of him, “The Lord swore and will not change his mind, ‘You are a priest forever, according to the order of Melchizedek.’ ”"
+    },
+    {
+      "osisId": "Heb.7.22",
+      "chapter": 7,
+      "number": 22,
+      "original": "κατὰ τοσοῦτο κρείττονος διαθήκης γέγονεν ἔγγυος Ἰησοῦς.",
+      "omittedInBase": false,
+      "translation": "By so much, Jesus has become the collateral of a better covenant."
+    },
+    {
+      "osisId": "Heb.7.23",
+      "chapter": 7,
+      "number": 23,
+      "original": "Καὶ οἱ μὲν πλείονές εἰσιν γεγονότες ἱερεῖς διὰ τὸ θανάτῳ κωλύεσθαι παραμένειν·",
+      "omittedInBase": false,
+      "translation": "Many, indeed, have been made priests, because they are hindered from continuing by death."
+    },
+    {
+      "osisId": "Heb.7.24",
+      "chapter": 7,
+      "number": 24,
+      "original": "ὁ δὲ διὰ τὸ μένειν αὐτὸν εἰς τὸν αἰῶνα ἀπαράβατον ἔχει τὴν ἱερωσύνην·",
+      "omittedInBase": false,
+      "translation": "But he, because he lives forever, has his priesthood unchangeable."
+    },
+    {
+      "osisId": "Heb.7.25",
+      "chapter": 7,
+      "number": 25,
+      "original": "ὅθεν καὶ σῴζειν εἰς τὸ παντελὲς δύναται τοὺς προσερχομένους διʼ αὐτοῦ τῷ θεῷ, πάντοτε ζῶν εἰς τὸ ἐντυγχάνειν ὑπὲρ αὐτῶν.",
+      "omittedInBase": false,
+      "translation": "Therefore he is also able to save to the uttermost those who draw near to God through him, seeing that he lives forever to make intercession for them."
+    },
+    {
+      "osisId": "Heb.7.26",
+      "chapter": 7,
+      "number": 26,
+      "original": "Τοιοῦτος γὰρ ἡμῖν καὶ ἔπρεπεν ἀρχιερεύς, ὅσιος, ἄκακος, ἀμίαντος, κεχωρισμένος ἀπὸ τῶν ἁμαρτωλῶν, καὶ ὑψηλότερος τῶν οὐρανῶν γενόμενος·",
+      "omittedInBase": false,
+      "translation": "For such a high priest was fitting for us: holy, guiltless, undefiled, separated from sinners, and made higher than the heavens;"
+    },
+    {
+      "osisId": "Heb.7.27",
+      "chapter": 7,
+      "number": 27,
+      "original": "ὃς οὐκ ἔχει καθʼ ἡμέραν ἀνάγκην, ὥσπερ οἱ ἀρχιερεῖς, πρότερον ὑπὲρ τῶν ἰδίων ἁμαρτιῶν θυσίας ἀναφέρειν, ἔπειτα τῶν τοῦ λαοῦ (τοῦτο γὰρ ἐποίησεν ἐφάπαξ ἑαυτὸν ἀνενέγκας)·",
+      "omittedInBase": false,
+      "translation": "who doesn’t need, like those high priests, to offer up sacrifices daily, first for his own sins, and then for the sins of the people. For he did this once for all, when he offered up himself."
+    },
+    {
+      "osisId": "Heb.7.28",
+      "chapter": 7,
+      "number": 28,
+      "original": "ὁ νόμος γὰρ ἀνθρώπους καθίστησιν ἀρχιερεῖς ἔχοντας ἀσθένειαν, ὁ λόγος δὲ τῆς ὁρκωμοσίας τῆς μετὰ τὸν νόμον υἱόν, εἰς τὸν αἰῶνα τετελειωμένον.",
+      "omittedInBase": false,
+      "translation": "For the law appoints men as high priests who have weakness, but the word of the oath which came after the law appoints a Son forever who has been perfected."
+    },
+    {
+      "osisId": "Heb.8.1",
+      "chapter": 8,
+      "number": 1,
+      "original": "Κεφάλαιον δὲ ἐπὶ τοῖς λεγομένοις, τοιοῦτον ἔχομεν ἀρχιερέα, ὃς ἐκάθισεν ἐν δεξιᾷ τοῦ θρόνου τῆς μεγαλωσύνης ἐν τοῖς οὐρανοῖς,",
+      "omittedInBase": false,
+      "translation": "Now in the things which we are saying, the main point is this. We have such a high priest, who sat down on the right hand of the throne of the Majesty in the heavens,"
+    },
+    {
+      "osisId": "Heb.8.2",
+      "chapter": 8,
+      "number": 2,
+      "original": "τῶν ἁγίων λειτουργὸς καὶ τῆς σκηνῆς τῆς ἀληθινῆς, ἣν ἔπηξεν ὁ κύριος, οὐκ ἄνθρωπος.",
+      "omittedInBase": false,
+      "translation": "a servant of the sanctuary and of the true tabernacle, which the Lord pitched, not man."
+    },
+    {
+      "osisId": "Heb.8.3",
+      "chapter": 8,
+      "number": 3,
+      "original": "πᾶς γὰρ ἀρχιερεὺς εἰς τὸ προσφέρειν δῶρά τε καὶ θυσίας καθίσταται· ὅθεν ἀναγκαῖον ἔχειν τι καὶ τοῦτον ὃ προσενέγκῃ.",
+      "omittedInBase": false,
+      "translation": "For every high priest is appointed to offer both gifts and sacrifices. Therefore it is necessary that this high priest also have something to offer."
+    },
+    {
+      "osisId": "Heb.8.4",
+      "chapter": 8,
+      "number": 4,
+      "original": "εἰ μὲν οὖν ἦν ἐπὶ γῆς, οὐδʼ ἂν ἦν ἱερεύς, ὄντων τῶν προσφερόντων κατὰ νόμον τὰ δῶρα·",
+      "omittedInBase": false,
+      "translation": "For if he were on earth, he would not be a priest at all, seeing there are priests who offer the gifts according to the law,"
+    },
+    {
+      "osisId": "Heb.8.5",
+      "chapter": 8,
+      "number": 5,
+      "original": "(οἵτινες ὑποδείγματι καὶ σκιᾷ λατρεύουσιν τῶν ἐπουρανίων, καθὼς κεχρημάτισται Μωϋσῆς μέλλων ἐπιτελεῖν τὴν σκηνήν, Ὅρα γάρ, φησίν, ποιήσεις πάντα κατὰ τὸν τύπον τὸν δειχθέντα σοι ἐν τῷ ὄρει)·",
+      "omittedInBase": false,
+      "translation": "who serve a copy and shadow of the heavenly things, even as Moses was warned by God when he was about to make the tabernacle, for he said, “See, you shall make everything according to the pattern that was shown to you on the mountain.”"
+    },
+    {
+      "osisId": "Heb.8.6",
+      "chapter": 8,
+      "number": 6,
+      "original": "νυνὶ δὲ διαφορωτέρας τέτυχεν λειτουργίας, ὅσῳ καὶ κρείττονός ἐστιν διαθήκης μεσίτης, ἥτις ἐπὶ κρείττοσιν ἐπαγγελίαις νενομοθέτηται.",
+      "omittedInBase": false,
+      "translation": "But now he has obtained a more excellent ministry, by so much as he is also the mediator of a better covenant, which on better promises has been given as law."
+    },
+    {
+      "osisId": "Heb.8.7",
+      "chapter": 8,
+      "number": 7,
+      "original": "Εἰ γὰρ ἡ πρώτη ἐκείνη ἦν ἄμεμπτος, οὐκ ἂν δευτέρας ἐζητεῖτο τόπος·",
+      "omittedInBase": false,
+      "translation": "For if that first covenant had been faultless, then no place would have been sought for a second."
+    },
+    {
+      "osisId": "Heb.8.8",
+      "chapter": 8,
+      "number": 8,
+      "original": "μεμφόμενος γὰρ αὐτοὺς λέγει· Ἰδοὺ ἡμέραι ἔρχονται, λέγει κύριος, καὶ συντελέσω ἐπὶ τὸν οἶκον Ἰσραὴλ καὶ ἐπὶ τὸν οἶκον Ἰούδα διαθήκην καινήν,",
+      "omittedInBase": false,
+      "translation": "For finding fault with them, he said, “Behold, the days come”, says the Lord, “that I will make a new covenant with the house of Israel and with the house of Judah;"
+    },
+    {
+      "osisId": "Heb.8.9",
+      "chapter": 8,
+      "number": 9,
+      "original": "οὐ κατὰ τὴν διαθήκην ἣν ἐποίησα τοῖς πατράσιν αὐτῶν ἐν ἡμέρᾳ ἐπιλαβομένου μου τῆς χειρὸς αὐτῶν ἐξαγαγεῖν αὐτοὺς ἐκ γῆς Αἰγύπτου, ὅτι αὐτοὶ οὐκ ἐνέμειναν ἐν τῇ διαθήκῃ μου, κἀγὼ ἠμέλησα αὐτῶν, λέγει κύριος.",
+      "omittedInBase": false,
+      "translation": "not according to the covenant that I made with their fathers, in the day that I took them by the hand to lead them out of the land of Egypt; for they didn’t continue in my covenant, and I disregarded them,” says the Lord."
+    },
+    {
+      "osisId": "Heb.8.10",
+      "chapter": 8,
+      "number": 10,
+      "original": "ὅτι αὕτη ἡ διαθήκη ἣν διαθήσομαι τῷ οἴκῳ Ἰσραὴλ μετὰ τὰς ἡμέρας ἐκείνας, λέγει κύριος, διδοὺς νόμους μου εἰς τὴν διάνοιαν αὐτῶν, καὶ ἐπὶ καρδίας αὐτῶν ἐπιγράψω αὐτούς, καὶ ἔσομαι αὐτοῖς εἰς θεόν καὶ αὐτοὶ ἔσονταί μοι εἰς λαόν.",
+      "omittedInBase": false,
+      "translation": "“For this is the covenant that I will make with the house of Israel. After those days,” says the Lord; “I will put my laws into their mind, I will also write them on their heart. I will be their God, and they will be my people."
+    },
+    {
+      "osisId": "Heb.8.11",
+      "chapter": 8,
+      "number": 11,
+      "original": "καὶ οὐ μὴ διδάξωσιν ἕκαστος τὸν πολίτην αὐτοῦ καὶ ἕκαστος τὸν ἀδελφὸν αὐτοῦ, λέγων· Γνῶθι τὸν κύριον, ὅτι πάντες εἰδήσουσίν με ἀπὸ μικροῦ ἕως μεγάλου αὐτῶν.",
+      "omittedInBase": false,
+      "translation": "They will not teach every man his fellow citizen, and every man his brother, saying, ‘Know the Lord,’ for all will know me, from their least to their greatest."
+    },
+    {
+      "osisId": "Heb.8.12",
+      "chapter": 8,
+      "number": 12,
+      "original": "ὅτι ἵλεως ἔσομαι ταῖς ἀδικίαις αὐτῶν, καὶ τῶν ἁμαρτιῶν αὐτῶν οὐ μὴ μνησθῶ ἔτι.",
+      "omittedInBase": false,
+      "translation": "For I will be merciful to their unrighteousness. I will remember their sins and lawless deeds no more.”"
+    },
+    {
+      "osisId": "Heb.8.13",
+      "chapter": 8,
+      "number": 13,
+      "original": "ἐν τῷ λέγειν Καινὴν πεπαλαίωκεν τὴν πρώτην, τὸ δὲ παλαιούμενον καὶ γηράσκον ἐγγὺς ἀφανισμοῦ.",
+      "omittedInBase": false,
+      "translation": "In that he says, “A new covenant”, he has made the first old. But that which is becoming old and grows aged is near to vanishing away."
+    },
+    {
+      "osisId": "Heb.9.1",
+      "chapter": 9,
+      "number": 1,
+      "original": "Εἶχε μὲν οὖν ἡ πρώτη δικαιώματα λατρείας τό τε ἅγιον κοσμικόν.",
+      "omittedInBase": false,
+      "translation": "Now indeed even the first covenant had ordinances of divine service and an earthly sanctuary."
+    },
+    {
+      "osisId": "Heb.9.2",
+      "chapter": 9,
+      "number": 2,
+      "original": "σκηνὴ γὰρ κατεσκευάσθη ἡ πρώτη ἐν ᾗ ἥ τε λυχνία καὶ ἡ τράπεζα καὶ ἡ πρόθεσις τῶν ἄρτων, ἥτις λέγεται Ἅγια·",
+      "omittedInBase": false,
+      "translation": "For a tabernacle was prepared. In the first part were the lamp stand, the table, and the show bread; which is called the Holy Place."
+    },
+    {
+      "osisId": "Heb.9.3",
+      "chapter": 9,
+      "number": 3,
+      "original": "μετὰ δὲ τὸ δεύτερον καταπέτασμα σκηνὴ ἡ λεγομένη Ἅγια Ἁγίων,",
+      "omittedInBase": false,
+      "translation": "After the second veil was the tabernacle which is called the Holy of Holies,"
+    },
+    {
+      "osisId": "Heb.9.4",
+      "chapter": 9,
+      "number": 4,
+      "original": "χρυσοῦν ἔχουσα θυμιατήριον καὶ τὴν κιβωτὸν τῆς διαθήκης περικεκαλυμμένην πάντοθεν χρυσίῳ, ἐν ᾗ στάμνος χρυσῆ ἔχουσα τὸ μάννα καὶ ἡ ῥάβδος Ἀαρὼν ἡ βλαστήσασα καὶ αἱ πλάκες τῆς διαθήκης,",
+      "omittedInBase": false,
+      "translation": "having a golden altar of incense, and the ark of the covenant overlaid on all sides with gold, in which was a golden pot holding the manna, Aaron’s rod that budded, and the tablets of the covenant;"
+    },
+    {
+      "osisId": "Heb.9.5",
+      "chapter": 9,
+      "number": 5,
+      "original": "ὑπεράνω δὲ αὐτῆς Χερουβὶν δόξης κατασκιάζοντα τὸ ἱλαστήριον· περὶ ὧν οὐκ ἔστιν νῦν λέγειν κατὰ μέρος.",
+      "omittedInBase": false,
+      "translation": "and above it cherubim of glory overshadowing the mercy seat, of which things we can’t speak now in detail."
+    },
+    {
+      "osisId": "Heb.9.6",
+      "chapter": 9,
+      "number": 6,
+      "original": "Τούτων δὲ οὕτως κατεσκευασμένων, εἰς μὲν τὴν πρώτην σκηνὴν διὰ παντὸς εἰσίασιν οἱ ἱερεῖς τὰς λατρείας ἐπιτελοῦντες,",
+      "omittedInBase": false,
+      "translation": "Now these things having been thus prepared, the priests go in continually into the first tabernacle, accomplishing the services,"
+    },
+    {
+      "osisId": "Heb.9.7",
+      "chapter": 9,
+      "number": 7,
+      "original": "εἰς δὲ τὴν δευτέραν ἅπαξ τοῦ ἐνιαυτοῦ μόνος ὁ ἀρχιερεύς, οὐ χωρὶς αἵματος, ὃ προσφέρει ὑπὲρ ἑαυτοῦ καὶ τῶν τοῦ λαοῦ ἀγνοημάτων,",
+      "omittedInBase": false,
+      "translation": "but into the second the high priest alone, once in the year, not without blood, which he offers for himself, and for the errors of the people."
+    },
+    {
+      "osisId": "Heb.9.8",
+      "chapter": 9,
+      "number": 8,
+      "original": "τοῦτο δηλοῦντος τοῦ πνεύματος τοῦ ἁγίου, μήπω πεφανερῶσθαι τὴν τῶν ἁγίων ὁδὸν ἔτι τῆς πρώτης σκηνῆς ἐχούσης στάσιν,",
+      "omittedInBase": false,
+      "translation": "The Holy Spirit is indicating this, that the way into the Holy Place wasn’t yet revealed while the first tabernacle was still standing."
+    },
+    {
+      "osisId": "Heb.9.9",
+      "chapter": 9,
+      "number": 9,
+      "original": "ἥτις παραβολὴ εἰς τὸν καιρὸν τὸν ἐνεστηκότα, καθʼ ἣν δῶρά τε καὶ θυσίαι προσφέρονται μὴ δυνάμεναι κατὰ συνείδησιν τελειῶσαι τὸν λατρεύοντα,",
+      "omittedInBase": false,
+      "translation": "This is a symbol of the present age, where gifts and sacrifices are offered that are incapable, concerning the conscience, of making the worshiper perfect,"
+    },
+    {
+      "osisId": "Heb.9.10",
+      "chapter": 9,
+      "number": 10,
+      "original": "μόνον ἐπὶ βρώμασιν καὶ πόμασιν καὶ διαφόροις βαπτισμοῖς, δικαιώματα σαρκὸς μέχρι καιροῦ διορθώσεως ἐπικείμενα.",
+      "omittedInBase": false,
+      "translation": "being only (with meats and drinks and various washings) fleshly ordinances, imposed until a time of reformation."
+    },
+    {
+      "osisId": "Heb.9.11",
+      "chapter": 9,
+      "number": 11,
+      "original": "Χριστὸς δὲ παραγενόμενος ἀρχιερεὺς τῶν γενομένων ἀγαθῶν διὰ τῆς μείζονος καὶ τελειοτέρας σκηνῆς οὐ χειροποιήτου, τοῦτʼ ἔστιν οὐ ταύτης τῆς κτίσεως,",
+      "omittedInBase": false,
+      "translation": "But Christ having come as a high priest of the coming good things, through the greater and more perfect tabernacle, not made with hands, that is to say, not of this creation,"
+    },
+    {
+      "osisId": "Heb.9.12",
+      "chapter": 9,
+      "number": 12,
+      "original": "οὐδὲ διʼ αἵματος τράγων καὶ μόσχων διὰ δὲ τοῦ ἰδίου αἵματος, εἰσῆλθεν ἐφάπαξ εἰς τὰ ἅγια, αἰωνίαν λύτρωσιν εὑράμενος.",
+      "omittedInBase": false,
+      "translation": "nor yet through the blood of goats and calves, but through his own blood, entered in once for all into the Holy Place, having obtained eternal redemption."
+    },
+    {
+      "osisId": "Heb.9.13",
+      "chapter": 9,
+      "number": 13,
+      "original": "εἰ γὰρ τὸ αἷμα τράγων καὶ ταύρων καὶ σποδὸς δαμάλεως ῥαντίζουσα τοὺς κεκοινωμένους ἁγιάζει πρὸς τὴν τῆς σαρκὸς καθαρότητα,",
+      "omittedInBase": false,
+      "translation": "For if the blood of goats and bulls, and the ashes of a heifer sprinkling those who have been defiled, sanctify to the cleanness of the flesh,"
+    },
+    {
+      "osisId": "Heb.9.14",
+      "chapter": 9,
+      "number": 14,
+      "original": "πόσῳ μᾶλλον τὸ αἷμα τοῦ Χριστοῦ, ὃς διὰ πνεύματος αἰωνίου ἑαυτὸν προσήνεγκεν ἄμωμον τῷ θεῷ, καθαριεῖ τὴν συνείδησιν ἡμῶν ἀπὸ νεκρῶν ἔργων εἰς τὸ λατρεύειν θεῷ ζῶντι.",
+      "omittedInBase": false,
+      "translation": "how much more will the blood of Christ, who through the eternal Spirit offered himself without defect to God, cleanse your conscience from dead works to serve the living God?"
+    },
+    {
+      "osisId": "Heb.9.15",
+      "chapter": 9,
+      "number": 15,
+      "original": "Καὶ διὰ τοῦτο διαθήκης καινῆς μεσίτης ἐστίν, ὅπως θανάτου γενομένου εἰς ἀπολύτρωσιν τῶν ἐπὶ τῇ πρώτῃ διαθήκῃ παραβάσεων τὴν ἐπαγγελίαν λάβωσιν οἱ κεκλημένοι τῆς αἰωνίου κληρονομίας.",
+      "omittedInBase": false,
+      "translation": "For this reason he is the mediator of a new covenant, since a death has occurred for the redemption of the transgressions that were under the first covenant, that those who have been called may receive the promise of the eternal inheritance."
+    },
+    {
+      "osisId": "Heb.9.16",
+      "chapter": 9,
+      "number": 16,
+      "original": "ὅπου γὰρ διαθήκη, θάνατον ἀνάγκη φέρεσθαι τοῦ διαθεμένου·",
+      "omittedInBase": false,
+      "translation": "For where a last will and testament is, there must of necessity be the death of him who made it."
+    },
+    {
+      "osisId": "Heb.9.17",
+      "chapter": 9,
+      "number": 17,
+      "original": "διαθήκη γὰρ ἐπὶ νεκροῖς βεβαία, ἐπεὶ μήποτε ἰσχύει ὅτε ζῇ ὁ διαθέμενος.",
+      "omittedInBase": false,
+      "translation": "For a will is in force where there has been death, for it is never in force while he who made it lives."
+    },
+    {
+      "osisId": "Heb.9.18",
+      "chapter": 9,
+      "number": 18,
+      "original": "ὅθεν οὐδὲ ἡ πρώτη χωρὶς αἵματος ἐγκεκαίνισται·",
+      "omittedInBase": false,
+      "translation": "Therefore even the first covenant has not been dedicated without blood."
+    },
+    {
+      "osisId": "Heb.9.19",
+      "chapter": 9,
+      "number": 19,
+      "original": "λαληθείσης γὰρ πάσης ἐντολῆς κατὰ τὸν νόμον ὑπὸ Μωϋσέως παντὶ τῷ λαῷ, λαβὼν τὸ αἷμα τῶν μόσχων μετὰ ὕδατος καὶ ἐρίου κοκκίνου καὶ ὑσσώπου αὐτό τε τὸ βιβλίον καὶ πάντα τὸν λαὸν ἐράντισεν,",
+      "omittedInBase": false,
+      "translation": "For when every commandment had been spoken by Moses to all the people according to the law, he took the blood of the calves and the goats, with water and scarlet wool and hyssop, and sprinkled both the book itself and all the people,"
+    },
+    {
+      "osisId": "Heb.9.20",
+      "chapter": 9,
+      "number": 20,
+      "original": "λέγων· Τοῦτο τὸ αἷμα τῆς διαθήκης ἧς ἐνετείλατο πρὸς ὑμᾶς ὁ θεός·",
+      "omittedInBase": false,
+      "translation": "saying, “This is the blood of the covenant which God has commanded you.”"
+    },
+    {
+      "osisId": "Heb.9.21",
+      "chapter": 9,
+      "number": 21,
+      "original": "καὶ τὴν σκηνὴν δὲ καὶ πάντα τὰ σκεύη τῆς λειτουργίας τῷ αἵματι ὁμοίως ἐράντισεν.",
+      "omittedInBase": false,
+      "translation": "Moreover he sprinkled the tabernacle and all the vessels of the ministry in the same way with the blood."
+    },
+    {
+      "osisId": "Heb.9.22",
+      "chapter": 9,
+      "number": 22,
+      "original": "καὶ σχεδὸν ἐν αἵματι πάντα καθαρίζεται κατὰ τὸν νόμον, καὶ χωρὶς αἱματεκχυσίας οὐ γίνεται ἄφεσις.",
+      "omittedInBase": false,
+      "translation": "According to the law, nearly everything is cleansed with blood, and apart from shedding of blood there is no remission."
+    },
+    {
+      "osisId": "Heb.9.23",
+      "chapter": 9,
+      "number": 23,
+      "original": "Ἀνάγκη οὖν τὰ μὲν ὑποδείγματα τῶν ἐν τοῖς οὐρανοῖς τούτοις καθαρίζεσθαι, αὐτὰ δὲ τὰ ἐπουράνια κρείττοσι θυσίαις παρὰ ταύτας.",
+      "omittedInBase": false,
+      "translation": "It was necessary therefore that the copies of the things in the heavens should be cleansed with these, but the heavenly things themselves with better sacrifices than these."
+    },
+    {
+      "osisId": "Heb.9.24",
+      "chapter": 9,
+      "number": 24,
+      "original": "οὐ γὰρ εἰς χειροποίητα εἰσῆλθεν ἅγια Χριστός, ἀντίτυπα τῶν ἀληθινῶν, ἀλλʼ εἰς αὐτὸν τὸν οὐρανόν, νῦν ἐμφανισθῆναι τῷ προσώπῳ τοῦ θεοῦ ὑπὲρ ἡμῶν·",
+      "omittedInBase": false,
+      "translation": "For Christ hasn’t entered into holy places made with hands, which are representations of the true, but into heaven itself, now to appear in the presence of God for us;"
+    },
+    {
+      "osisId": "Heb.9.25",
+      "chapter": 9,
+      "number": 25,
+      "original": "οὐδʼ ἵνα πολλάκις προσφέρῃ ἑαυτόν, ὥσπερ ὁ ἀρχιερεὺς εἰσέρχεται εἰς τὰ ἅγια κατʼ ἐνιαυτὸν ἐν αἵματι ἀλλοτρίῳ,",
+      "omittedInBase": false,
+      "translation": "nor yet that he should offer himself often, as the high priest enters into the holy place year by year with blood not his own,"
+    },
+    {
+      "osisId": "Heb.9.26",
+      "chapter": 9,
+      "number": 26,
+      "original": "ἐπεὶ ἔδει αὐτὸν πολλάκις παθεῖν ἀπὸ καταβολῆς κόσμου· νυνὶ δὲ ἅπαξ ἐπὶ συντελείᾳ τῶν αἰώνων εἰς ἀθέτησιν ἁμαρτίας διὰ τῆς θυσίας αὐτοῦ πεφανέρωται.",
+      "omittedInBase": false,
+      "translation": "or else he must have suffered often since the foundation of the world. But now once at the end of the ages, he has been revealed to put away sin by the sacrifice of himself."
+    },
+    {
+      "osisId": "Heb.9.27",
+      "chapter": 9,
+      "number": 27,
+      "original": "καὶ καθʼ ὅσον ἀπόκειται τοῖς ἀνθρώποις ἅπαξ ἀποθανεῖν, μετὰ δὲ τοῦτο κρίσις,",
+      "omittedInBase": false,
+      "translation": "Inasmuch as it is appointed for men to die once, and after this, judgment,"
+    },
+    {
+      "osisId": "Heb.9.28",
+      "chapter": 9,
+      "number": 28,
+      "original": "οὕτως καὶ ὁ Χριστός, ἅπαξ προσενεχθεὶς εἰς τὸ πολλῶν ἀνενεγκεῖν ἁμαρτίας, ἐκ δευτέρου χωρὶς ἁμαρτίας ὀφθήσεται τοῖς αὐτὸν ἀπεκδεχομένοις εἰς σωτηρίαν.",
+      "omittedInBase": false,
+      "translation": "so Christ also, having been offered once to bear the sins of many, will appear a second time, without sin, to those who are eagerly waiting for him for salvation."
+    },
+    {
+      "osisId": "Heb.10.1",
+      "chapter": 10,
+      "number": 1,
+      "original": "Σκιὰν γὰρ ἔχων ὁ νόμος τῶν μελλόντων ἀγαθῶν, οὐκ αὐτὴν τὴν εἰκόνα τῶν πραγμάτων, κατʼ ἐνιαυτὸν ταῖς αὐταῖς θυσίαις ἃς προσφέρουσιν εἰς τὸ διηνεκὲς οὐδέποτε δύναται τοὺς προσερχομένους τελειῶσαι·",
+      "omittedInBase": false,
+      "translation": "For the law, having a shadow of the good to come, not the very image of the things, can never with the same sacrifices year by year, which they offer continually, make perfect those who draw near."
+    },
+    {
+      "osisId": "Heb.10.2",
+      "chapter": 10,
+      "number": 2,
+      "original": "ἐπεὶ οὐκ ἂν ἐπαύσαντο προσφερόμεναι, διὰ τὸ μηδεμίαν ἔχειν ἔτι συνείδησιν ἁμαρτιῶν τοὺς λατρεύοντας ἅπαξ κεκαθαρισμένους;",
+      "omittedInBase": false,
+      "translation": "Or else wouldn’t they have ceased to be offered, because the worshipers, having been once cleansed, would have had no more consciousness of sins?"
+    },
+    {
+      "osisId": "Heb.10.3",
+      "chapter": 10,
+      "number": 3,
+      "original": "ἀλλʼ ἐν αὐταῖς ἀνάμνησις ἁμαρτιῶν κατʼ ἐνιαυτόν,",
+      "omittedInBase": false,
+      "translation": "But in those sacrifices there is a yearly reminder of sins."
+    },
+    {
+      "osisId": "Heb.10.4",
+      "chapter": 10,
+      "number": 4,
+      "original": "ἀδύνατον γὰρ αἷμα ταύρων καὶ τράγων ἀφαιρεῖν ἁμαρτίας.",
+      "omittedInBase": false,
+      "translation": "For it is impossible that the blood of bulls and goats should take away sins."
+    },
+    {
+      "osisId": "Heb.10.5",
+      "chapter": 10,
+      "number": 5,
+      "original": "διὸ εἰσερχόμενος εἰς τὸν κόσμον λέγει· Θυσίαν καὶ προσφορὰν οὐκ ἠθέλησας, σῶμα δὲ κατηρτίσω μοι·",
+      "omittedInBase": false,
+      "translation": "Therefore when he comes into the world, he says, “You didn’t desire sacrifice and offering, but you prepared a body for me."
+    },
+    {
+      "osisId": "Heb.10.6",
+      "chapter": 10,
+      "number": 6,
+      "original": "ὁλοκαυτώματα καὶ περὶ ἁμαρτίας οὐκ εὐδόκησας.",
+      "omittedInBase": false,
+      "translation": "You had no pleasure in whole burnt offerings and sacrifices for sin."
+    },
+    {
+      "osisId": "Heb.10.7",
+      "chapter": 10,
+      "number": 7,
+      "original": "τότε εἶπον· Ἰδοὺ ἥκω, ἐν κεφαλίδι βιβλίου γέγραπται περὶ ἐμοῦ, τοῦ ποιῆσαι, ὁ θεός, τὸ θέλημά σου.",
+      "omittedInBase": false,
+      "translation": "Then I said, ‘Behold, I have come (in the scroll of the book it is written of me) to do your will, O God.’ ”"
+    },
+    {
+      "osisId": "Heb.10.8",
+      "chapter": 10,
+      "number": 8,
+      "original": "ἀνώτερον λέγων ὅτι Θυσίας καὶ προσφορὰς καὶ ὁλοκαυτώματα καὶ περὶ ἁμαρτίας οὐκ ἠθέλησας οὐδὲ εὐδόκησας, αἵτινες κατὰ νόμον προσφέρονται,",
+      "omittedInBase": false,
+      "translation": "Previously saying, “Sacrifices and offerings and whole burnt offerings and sacrifices for sin you didn’t desire, neither had pleasure in them” (those which are offered according to the law),"
+    },
+    {
+      "osisId": "Heb.10.9",
+      "chapter": 10,
+      "number": 9,
+      "original": "τότε εἴρηκεν· Ἰδοὺ ἥκω τοῦ ποιῆσαι τὸ θέλημά σου· ἀναιρεῖ τὸ πρῶτον ἵνα τὸ δεύτερον στήσῃ.",
+      "omittedInBase": false,
+      "translation": "then he has said, “Behold, I have come to do your will.” He takes away the first, that he may establish the second,"
+    },
+    {
+      "osisId": "Heb.10.10",
+      "chapter": 10,
+      "number": 10,
+      "original": "ἐν ᾧ θελήματι ἡγιασμένοι ἐσμὲν διὰ τῆς προσφορᾶς τοῦ σώματος Ἰησοῦ Χριστοῦ ἐφάπαξ.",
+      "omittedInBase": false,
+      "translation": "by which will we have been sanctified through the offering of the body of Jesus Christ once for all."
+    },
+    {
+      "osisId": "Heb.10.11",
+      "chapter": 10,
+      "number": 11,
+      "original": "Καὶ πᾶς μὲν ἱερεὺς ἕστηκεν καθʼ ἡμέραν λειτουργῶν καὶ τὰς αὐτὰς πολλάκις προσφέρων θυσίας, αἵτινες οὐδέποτε δύνανται περιελεῖν ἁμαρτίας.",
+      "omittedInBase": false,
+      "translation": "Every priest indeed stands day by day serving and often offering the same sacrifices which can never take away sins,"
+    },
+    {
+      "osisId": "Heb.10.12",
+      "chapter": 10,
+      "number": 12,
+      "original": "οὗτος δὲ μίαν ὑπὲρ ἁμαρτιῶν προσενέγκας θυσίαν εἰς τὸ διηνεκὲς ἐκάθισεν ἐν δεξιᾷ τοῦ θεοῦ,",
+      "omittedInBase": false,
+      "translation": "but he, when he had offered one sacrifice for sins forever, sat down on the right hand of God,"
+    },
+    {
+      "osisId": "Heb.10.13",
+      "chapter": 10,
+      "number": 13,
+      "original": "τὸ λοιπὸν ἐκδεχόμενος ἕως τεθῶσιν οἱ ἐχθροὶ αὐτοῦ ὑποπόδιον τῶν ποδῶν αὐτοῦ,",
+      "omittedInBase": false,
+      "translation": "from that time waiting until his enemies are made the footstool of his feet."
+    },
+    {
+      "osisId": "Heb.10.14",
+      "chapter": 10,
+      "number": 14,
+      "original": "μιᾷ γὰρ προσφορᾷ τετελείωκεν εἰς τὸ διηνεκὲς τοὺς ἁγιαζομένους.",
+      "omittedInBase": false,
+      "translation": "For by one offering he has perfected forever those who are being sanctified."
+    },
+    {
+      "osisId": "Heb.10.15",
+      "chapter": 10,
+      "number": 15,
+      "original": "μαρτυρεῖ δὲ ἡμῖν καὶ τὸ πνεῦμα τὸ ἅγιον, μετὰ γὰρ τὸ εἰρηκέναι·",
+      "omittedInBase": false,
+      "translation": "The Holy Spirit also testifies to us, for after saying,"
+    },
+    {
+      "osisId": "Heb.10.16",
+      "chapter": 10,
+      "number": 16,
+      "original": "Αὕτη ἡ διαθήκη ἣν διαθήσομαι πρὸς αὐτοὺς μετὰ τὰς ἡμέρας ἐκείνας, λέγει κύριος, διδοὺς νόμους μου ἐπὶ καρδίας αὐτῶν, καὶ ἐπὶ τὴν διάνοιαν αὐτῶν ἐπιγράψω αὐτούς,",
+      "omittedInBase": false,
+      "translation": "“This is the covenant that I will make with them: ‘After those days,’ says the Lord, ‘I will put my laws on their heart, I will also write them on their mind;’ ” then he says,"
+    },
+    {
+      "osisId": "Heb.10.17",
+      "chapter": 10,
+      "number": 17,
+      "original": "καὶ τῶν ἁμαρτιῶν αὐτῶν καὶ τῶν ἀνομιῶν αὐτῶν οὐ μὴ μνησθήσομαι ἔτι·",
+      "omittedInBase": false,
+      "translation": "“I will remember their sins and their iniquities no more.”"
+    },
+    {
+      "osisId": "Heb.10.18",
+      "chapter": 10,
+      "number": 18,
+      "original": "ὅπου δὲ ἄφεσις τούτων, οὐκέτι προσφορὰ περὶ ἁμαρτίας.",
+      "omittedInBase": false,
+      "translation": "Now where remission of these is, there is no more offering for sin."
+    },
+    {
+      "osisId": "Heb.10.19",
+      "chapter": 10,
+      "number": 19,
+      "original": "Ἔχοντες οὖν, ἀδελφοί, παρρησίαν εἰς τὴν εἴσοδον τῶν ἁγίων ἐν τῷ αἵματι Ἰησοῦ,",
+      "omittedInBase": false,
+      "translation": "Having therefore, brothers, boldness to enter into the holy place by the blood of Jesus,"
+    },
+    {
+      "osisId": "Heb.10.20",
+      "chapter": 10,
+      "number": 20,
+      "original": "ἣν ἐνεκαίνισεν ἡμῖν ὁδὸν πρόσφατον καὶ ζῶσαν διὰ τοῦ καταπετάσματος, τοῦτʼ ἔστιν τῆς σαρκὸς αὐτοῦ,",
+      "omittedInBase": false,
+      "translation": "by the way which he dedicated for us, a new and living way, through the veil, that is to say, his flesh,"
+    },
+    {
+      "osisId": "Heb.10.21",
+      "chapter": 10,
+      "number": 21,
+      "original": "καὶ ἱερέα μέγαν ἐπὶ τὸν οἶκον τοῦ θεοῦ,",
+      "omittedInBase": false,
+      "translation": "and having a great priest over God’s house,"
+    },
+    {
+      "osisId": "Heb.10.22",
+      "chapter": 10,
+      "number": 22,
+      "original": "προσερχώμεθα μετὰ ἀληθινῆς καρδίας ἐν πληροφορίᾳ πίστεως, ῥεραντισμένοι τὰς καρδίας ἀπὸ συνειδήσεως πονηρᾶς καὶ λελουσμένοι τὸ σῶμα ὕδατι καθαρῷ·",
+      "omittedInBase": false,
+      "translation": "let’s draw near with a true heart in fullness of faith, having our hearts sprinkled from an evil conscience, and having our body washed with pure water,"
+    },
+    {
+      "osisId": "Heb.10.23",
+      "chapter": 10,
+      "number": 23,
+      "original": "κατέχωμεν τὴν ὁμολογίαν τῆς ἐλπίδος ἀκλινῆ, πιστὸς γὰρ ὁ ἐπαγγειλάμενος·",
+      "omittedInBase": false,
+      "translation": "let’s hold fast the confession of our hope without wavering; for he who promised is faithful."
+    },
+    {
+      "osisId": "Heb.10.24",
+      "chapter": 10,
+      "number": 24,
+      "original": "καὶ κατανοῶμεν ἀλλήλους εἰς παροξυσμὸν ἀγάπης καὶ καλῶν ἔργων,",
+      "omittedInBase": false,
+      "translation": "Let’s consider how to provoke one another to love and good works,"
+    },
+    {
+      "osisId": "Heb.10.25",
+      "chapter": 10,
+      "number": 25,
+      "original": "μὴ ἐγκαταλείποντες τὴν ἐπισυναγωγὴν ἑαυτῶν, καθὼς ἔθος τισίν, ἀλλὰ παρακαλοῦντες, καὶ τοσούτῳ μᾶλλον ὅσῳ βλέπετε ἐγγίζουσαν τὴν ἡμέραν.",
+      "omittedInBase": false,
+      "translation": "not forsaking our own assembling together, as the custom of some is, but exhorting one another, and so much the more as you see the Day approaching."
+    },
+    {
+      "osisId": "Heb.10.26",
+      "chapter": 10,
+      "number": 26,
+      "original": "Ἑκουσίως γὰρ ἁμαρτανόντων ἡμῶν μετὰ τὸ λαβεῖν τὴν ἐπίγνωσιν τῆς ἀληθείας, οὐκέτι περὶ ἁμαρτιῶν ἀπολείπεται θυσία,",
+      "omittedInBase": false,
+      "translation": "For if we sin willfully after we have received the knowledge of the truth, there remains no more a sacrifice for sins,"
+    },
+    {
+      "osisId": "Heb.10.27",
+      "chapter": 10,
+      "number": 27,
+      "original": "φοβερὰ δέ τις ἐκδοχὴ κρίσεως καὶ πυρὸς ζῆλος ἐσθίειν μέλλοντος τοὺς ὑπεναντίους.",
+      "omittedInBase": false,
+      "translation": "but a certain fearful expectation of judgment, and a fierceness of fire which will devour the adversaries."
+    },
+    {
+      "osisId": "Heb.10.28",
+      "chapter": 10,
+      "number": 28,
+      "original": "ἀθετήσας τις νόμον Μωϋσέως χωρὶς οἰκτιρμῶν ἐπὶ δυσὶν ἢ τρισὶν μάρτυσιν ἀποθνῄσκει·",
+      "omittedInBase": false,
+      "translation": "A man who disregards Moses’ law dies without compassion on the word of two or three witnesses."
+    },
+    {
+      "osisId": "Heb.10.29",
+      "chapter": 10,
+      "number": 29,
+      "original": "πόσῳ δοκεῖτε χείρονος ἀξιωθήσεται τιμωρίας ὁ τὸν υἱὸν τοῦ θεοῦ καταπατήσας, καὶ τὸ αἷμα τῆς διαθήκης κοινὸν ἡγησάμενος ἐν ᾧ ἡγιάσθη, καὶ τὸ πνεῦμα τῆς χάριτος ἐνυβρίσας.",
+      "omittedInBase": false,
+      "translation": "How much worse punishment do you think he will be judged worthy of who has trodden under foot the Son of God, and has counted the blood of the covenant with which he was sanctified an unholy thing, and has insulted the Spirit of grace?"
+    },
+    {
+      "osisId": "Heb.10.30",
+      "chapter": 10,
+      "number": 30,
+      "original": "οἴδαμεν γὰρ τὸν εἰπόντα· Ἐμοὶ ἐκδίκησις, ἐγὼ ἀνταποδώσω· καὶ πάλιν· Κρινεῖ κύριος τὸν λαὸν αὐτοῦ.",
+      "omittedInBase": false,
+      "translation": "For we know him who said, “Vengeance belongs to me;” says the Lord, “I will repay.” Again, “The Lord will judge his people.”"
+    },
+    {
+      "osisId": "Heb.10.31",
+      "chapter": 10,
+      "number": 31,
+      "original": "φοβερὸν τὸ ἐμπεσεῖν εἰς χεῖρας θεοῦ ζῶντος.",
+      "omittedInBase": false,
+      "translation": "It is a fearful thing to fall into the hands of the living God."
+    },
+    {
+      "osisId": "Heb.10.32",
+      "chapter": 10,
+      "number": 32,
+      "original": "Ἀναμιμνῄσκεσθε δὲ τὰς πρότερον ἡμέρας, ἐν αἷς φωτισθέντες πολλὴν ἄθλησιν ὑπεμείνατε παθημάτων,",
+      "omittedInBase": false,
+      "translation": "But remember the former days, in which, after you were enlightened, you endured a great struggle with sufferings;"
+    },
+    {
+      "osisId": "Heb.10.33",
+      "chapter": 10,
+      "number": 33,
+      "original": "τοῦτο μὲν ὀνειδισμοῖς τε καὶ θλίψεσιν θεατριζόμενοι, τοῦτο δὲ κοινωνοὶ τῶν οὕτως ἀναστρεφομένων γενηθέντες·",
+      "omittedInBase": false,
+      "translation": "partly, being exposed to both reproaches and oppressions; and partly, becoming partakers with those who were treated so."
+    },
+    {
+      "osisId": "Heb.10.34",
+      "chapter": 10,
+      "number": 34,
+      "original": "καὶ γὰρ τοῖς δεσμίοις συνεπαθήσατε, καὶ τὴν ἁρπαγὴν τῶν ὑπαρχόντων ὑμῶν μετὰ χαρᾶς προσεδέξασθε, γινώσκοντες ἔχειν ἑαυτοὺς κρείττονα ὕπαρξιν καὶ μένουσαν.",
+      "omittedInBase": false,
+      "translation": "For you both had compassion on me in my chains, and joyfully accepted the plundering of your possessions, knowing that you have for yourselves a better possession and an enduring one in the heavens."
+    },
+    {
+      "osisId": "Heb.10.35",
+      "chapter": 10,
+      "number": 35,
+      "original": "μὴ ἀποβάλητε οὖν τὴν παρρησίαν ὑμῶν, ἥτις ἔχει μεγάλην μισθαποδοσίαν,",
+      "omittedInBase": false,
+      "translation": "Therefore don’t throw away your boldness, which has a great reward."
+    },
+    {
+      "osisId": "Heb.10.36",
+      "chapter": 10,
+      "number": 36,
+      "original": "ὑπομονῆς γὰρ ἔχετε χρείαν ἵνα τὸ θέλημα τοῦ θεοῦ ποιήσαντες κομίσησθε τὴν ἐπαγγελίαν·",
+      "omittedInBase": false,
+      "translation": "For you need endurance so that, having done the will of God, you may receive the promise."
+    },
+    {
+      "osisId": "Heb.10.37",
+      "chapter": 10,
+      "number": 37,
+      "original": "ἔτι γὰρ μικρὸν ὅσον ὅσον, ὁ ἐρχόμενος ἥξει καὶ οὐ χρονίσει·",
+      "omittedInBase": false,
+      "translation": "“In a very little while, he who comes will come, and will not wait."
+    },
+    {
+      "osisId": "Heb.10.38",
+      "chapter": 10,
+      "number": 38,
+      "original": "ὁ δὲ δίκαιός μου ἐκ πίστεως ζήσεται, καὶ ἐὰν ὑποστείληται, οὐκ εὐδοκεῖ ἡ ψυχή μου ἐν αὐτῷ.",
+      "omittedInBase": false,
+      "translation": "But the righteous will live by faith. If he shrinks back, my soul has no pleasure in him.”"
+    },
+    {
+      "osisId": "Heb.10.39",
+      "chapter": 10,
+      "number": 39,
+      "original": "ἡμεῖς δὲ οὐκ ἐσμὲν ὑποστολῆς εἰς ἀπώλειαν, ἀλλὰ πίστεως εἰς περιποίησιν ψυχῆς.",
+      "omittedInBase": false,
+      "translation": "But we are not of those who shrink back to destruction, but of those who have faith to the saving of the soul."
+    },
+    {
+      "osisId": "Heb.11.1",
+      "chapter": 11,
+      "number": 1,
+      "original": "Ἔστιν δὲ πίστις ἐλπιζομένων ὑπόστασις, πραγμάτων ἔλεγχος οὐ βλεπομένων·",
+      "omittedInBase": false,
+      "translation": "Now faith is assurance of things hoped for, proof of things not seen."
+    },
+    {
+      "osisId": "Heb.11.2",
+      "chapter": 11,
+      "number": 2,
+      "original": "ἐν ταύτῃ γὰρ ἐμαρτυρήθησαν οἱ πρεσβύτεροι.",
+      "omittedInBase": false,
+      "translation": "For by this, the elders obtained testimony."
+    },
+    {
+      "osisId": "Heb.11.3",
+      "chapter": 11,
+      "number": 3,
+      "original": "πίστει νοοῦμεν κατηρτίσθαι τοὺς αἰῶνας ῥήματι θεοῦ, εἰς τὸ μὴ ἐκ φαινομένων τὸ βλεπόμενον γεγονέναι.",
+      "omittedInBase": false,
+      "translation": "By faith, we understand that the universe has been framed by the word of God, so that what is seen has not been made out of things which are visible."
+    },
+    {
+      "osisId": "Heb.11.4",
+      "chapter": 11,
+      "number": 4,
+      "original": "Πίστει πλείονα θυσίαν Ἅβελ παρὰ Κάϊν προσήνεγκεν τῷ θεῷ, διʼ ἧς ἐμαρτυρήθη εἶναι δίκαιος, μαρτυροῦντος ἐπὶ τοῖς δώροις αὐτοῦ τοῦ θεοῦ, καὶ διʼ αὐτῆς ἀποθανὼν ἔτι λαλεῖ.",
+      "omittedInBase": false,
+      "translation": "By faith, Abel offered to God a more excellent sacrifice than Cain, through which he had testimony given to him that he was righteous, God testifying with respect to his gifts; and through it he, being dead, still speaks."
+    },
+    {
+      "osisId": "Heb.11.5",
+      "chapter": 11,
+      "number": 5,
+      "original": "Πίστει Ἑνὼχ μετετέθη τοῦ μὴ ἰδεῖν θάνατον, καὶ οὐχ ηὑρίσκετο διότι μετέθηκεν αὐτὸν ὁ θεός· πρὸ γὰρ τῆς μεταθέσεως μεμαρτύρηται εὐαρεστηκέναι τῷ θεῷ,",
+      "omittedInBase": false,
+      "translation": "By faith, Enoch was taken away, so that he wouldn’t see death, and he was not found, because God translated him. For he has had testimony given to him that before his translation he had been well pleasing to God."
+    },
+    {
+      "osisId": "Heb.11.6",
+      "chapter": 11,
+      "number": 6,
+      "original": "χωρὶς δὲ πίστεως ἀδύνατον εὐαρεστῆσαι, πιστεῦσαι γὰρ δεῖ τὸν προσερχόμενον τῷ θεῷ ὅτι ἔστιν καὶ τοῖς ἐκζητοῦσιν αὐτὸν μισθαποδότης γίνεται.",
+      "omittedInBase": false,
+      "translation": "Without faith it is impossible to be well pleasing to him, for he who comes to God must believe that he exists, and that he is a rewarder of those who seek him."
+    },
+    {
+      "osisId": "Heb.11.7",
+      "chapter": 11,
+      "number": 7,
+      "original": "πίστει χρηματισθεὶς Νῶε περὶ τῶν μηδέπω βλεπομένων εὐλαβηθεὶς κατεσκεύασεν κιβωτὸν εἰς σωτηρίαν τοῦ οἴκου αὐτοῦ, διʼ ἧς κατέκρινεν τὸν κόσμον, καὶ τῆς κατὰ πίστιν δικαιοσύνης ἐγένετο κληρονόμος.",
+      "omittedInBase": false,
+      "translation": "By faith, Noah, being warned about things not yet seen, moved with godly fear, prepared a ship for the saving of his house, through which he condemned the world, and became heir of the righteousness which is according to faith."
+    },
+    {
+      "osisId": "Heb.11.8",
+      "chapter": 11,
+      "number": 8,
+      "original": "Πίστει καλούμενος Ἀβραὰμ ὑπήκουσεν ἐξελθεῖν εἰς τόπον ὃν ἤμελλεν λαμβάνειν εἰς κληρονομίαν, καὶ ἐξῆλθεν μὴ ἐπιστάμενος ποῦ ἔρχεται.",
+      "omittedInBase": false,
+      "translation": "By faith, Abraham, when he was called, obeyed to go out to the place which he was to receive for an inheritance. He went out, not knowing where he went."
+    },
+    {
+      "osisId": "Heb.11.9",
+      "chapter": 11,
+      "number": 9,
+      "original": "πίστει παρῴκησεν εἰς γῆν τῆς ἐπαγγελίας ὡς ἀλλοτρίαν, ἐν σκηναῖς κατοικήσας μετὰ Ἰσαὰκ καὶ Ἰακὼβ τῶν συγκληρονόμων τῆς ἐπαγγελίας τῆς αὐτῆς·",
+      "omittedInBase": false,
+      "translation": "By faith, he lived as an alien in the land of promise, as in a land not his own, dwelling in tents with Isaac and Jacob, the heirs with him of the same promise."
+    },
+    {
+      "osisId": "Heb.11.10",
+      "chapter": 11,
+      "number": 10,
+      "original": "ἐξεδέχετο γὰρ τὴν τοὺς θεμελίους ἔχουσαν πόλιν, ἧς τεχνίτης καὶ δημιουργὸς ὁ θεός.",
+      "omittedInBase": false,
+      "translation": "For he looked for the city which has the foundations, whose builder and maker is God."
+    },
+    {
+      "osisId": "Heb.11.11",
+      "chapter": 11,
+      "number": 11,
+      "original": "πίστει καὶ αὐτῇ Σάρρᾳ δύναμιν εἰς καταβολὴν σπέρματος ἔλαβεν καὶ παρὰ καιρὸν ἡλικίας, ἐπεὶ πιστὸν ἡγήσατο τὸν ἐπαγγειλάμενον·",
+      "omittedInBase": false,
+      "translation": "By faith, even Sarah herself received power to conceive, and she bore a child when she was past age, since she counted him faithful who had promised."
+    },
+    {
+      "osisId": "Heb.11.12",
+      "chapter": 11,
+      "number": 12,
+      "original": "διὸ καὶ ἀφʼ ἑνὸς ἐγεννήθησαν, καὶ ταῦτα νενεκρωμένου, καθὼς τὰ ἄστρα τοῦ οὐρανοῦ τῷ πλήθει καὶ ὡς ἡ ἄμμος ἡ παρὰ τὸ χεῖλος τῆς θαλάσσης ἡ ἀναρίθμητος.",
+      "omittedInBase": false,
+      "translation": "Therefore as many as the stars of the sky in multitude, and as innumerable as the sand which is by the sea shore, were fathered by one man, and him as good as dead."
+    },
+    {
+      "osisId": "Heb.11.13",
+      "chapter": 11,
+      "number": 13,
+      "original": "Κατὰ πίστιν ἀπέθανον οὗτοι πάντες, μὴ λαβόντες τὰς ἐπαγγελίας, ἀλλὰ πόρρωθεν αὐτὰς ἰδόντες καὶ ἀσπασάμενοι, καὶ ὁμολογήσαντες ὅτι ξένοι καὶ παρεπίδημοί εἰσιν ἐπὶ τῆς γῆς.",
+      "omittedInBase": false,
+      "translation": "These all died in faith, not having received the promises, but having seen them and embraced them from afar, and having confessed that they were strangers and pilgrims on the earth."
+    },
+    {
+      "osisId": "Heb.11.14",
+      "chapter": 11,
+      "number": 14,
+      "original": "οἱ γὰρ τοιαῦτα λέγοντες ἐμφανίζουσιν ὅτι πατρίδα ἐπιζητοῦσιν.",
+      "omittedInBase": false,
+      "translation": "For those who say such things make it clear that they are seeking a country of their own."
+    },
+    {
+      "osisId": "Heb.11.15",
+      "chapter": 11,
+      "number": 15,
+      "original": "καὶ εἰ μὲν ἐκείνης μνημονεύουσιν ἀφʼ ἧς ἐξέβησαν, εἶχον ἂν καιρὸν ἀνακάμψαι·",
+      "omittedInBase": false,
+      "translation": "If indeed they had been thinking of that country from which they went out, they would have had enough time to return."
+    },
+    {
+      "osisId": "Heb.11.16",
+      "chapter": 11,
+      "number": 16,
+      "original": "νῦν δὲ κρείττονος ὀρέγονται, τοῦτʼ ἔστιν ἐπουρανίου. διὸ οὐκ ἐπαισχύνεται αὐτοὺς ὁ θεὸς θεὸς ἐπικαλεῖσθαι αὐτῶν, ἡτοίμασεν γὰρ αὐτοῖς πόλιν.",
+      "omittedInBase": false,
+      "translation": "But now they desire a better country, that is, a heavenly one. Therefore God is not ashamed of them, to be called their God, for he has prepared a city for them."
+    },
+    {
+      "osisId": "Heb.11.17",
+      "chapter": 11,
+      "number": 17,
+      "original": "Πίστει προσενήνοχεν Ἀβραὰμ τὸν Ἰσαὰκ πειραζόμενος, καὶ τὸν μονογενῆ προσέφερεν ὁ τὰς ἐπαγγελίας ἀναδεξάμενος,",
+      "omittedInBase": false,
+      "translation": "By faith, Abraham, being tested, offered up Isaac. Yes, he who had gladly received the promises was offering up his one and only son,"
+    },
+    {
+      "osisId": "Heb.11.18",
+      "chapter": 11,
+      "number": 18,
+      "original": "πρὸς ὃν ἐλαλήθη ὅτι Ἐν Ἰσαὰκ κληθήσεταί σοι σπέρμα,",
+      "omittedInBase": false,
+      "translation": "to whom it was said, “Your offspring will be accounted as from Isaac,”"
+    },
+    {
+      "osisId": "Heb.11.19",
+      "chapter": 11,
+      "number": 19,
+      "original": "λογισάμενος ὅτι καὶ ἐκ νεκρῶν ἐγείρειν δυνατὸς ὁ θεός· ὅθεν αὐτὸν καὶ ἐν παραβολῇ ἐκομίσατο.",
+      "omittedInBase": false,
+      "translation": "concluding that God is able to raise up even from the dead. Figuratively speaking, he also did receive him back from the dead."
+    },
+    {
+      "osisId": "Heb.11.20",
+      "chapter": 11,
+      "number": 20,
+      "original": "Πίστει καὶ περὶ μελλόντων εὐλόγησεν Ἰσαὰκ τὸν Ἰακὼβ καὶ τὸν Ἠσαῦ.",
+      "omittedInBase": false,
+      "translation": "By faith, Isaac blessed Jacob and Esau, even concerning things to come."
+    },
+    {
+      "osisId": "Heb.11.21",
+      "chapter": 11,
+      "number": 21,
+      "original": "πίστει Ἰακὼβ ἀποθνῄσκων ἕκαστον τῶν υἱῶν Ἰωσὴφ εὐλόγησεν, καὶ προσεκύνησεν ἐπὶ τὸ ἄκρον τῆς ῥάβδου αὐτοῦ.",
+      "omittedInBase": false,
+      "translation": "By faith, Jacob, when he was dying, blessed each of the sons of Joseph, and worshiped, leaning on the top of his staff."
+    },
+    {
+      "osisId": "Heb.11.22",
+      "chapter": 11,
+      "number": 22,
+      "original": "πίστει Ἰωσὴφ τελευτῶν περὶ τῆς ἐξόδου τῶν υἱῶν Ἰσραὴλ ἐμνημόνευσεν, καὶ περὶ τῶν ὀστέων αὐτοῦ ἐνετείλατο.",
+      "omittedInBase": false,
+      "translation": "By faith, Joseph, when his end was near, made mention of the departure of the children of Israel, and gave instructions concerning his bones."
+    },
+    {
+      "osisId": "Heb.11.23",
+      "chapter": 11,
+      "number": 23,
+      "original": "Πίστει Μωϋσῆς γεννηθεὶς ἐκρύβη τρίμηνον ὑπὸ τῶν πατέρων αὐτοῦ, διότι εἶδον ἀστεῖον τὸ παιδίον καὶ οὐκ ἐφοβήθησαν τὸ διάταγμα τοῦ βασιλέως.",
+      "omittedInBase": false,
+      "translation": "By faith, Moses, when he was born, was hidden for three months by his parents, because they saw that he was a beautiful child, and they were not afraid of the king’s commandment."
+    },
+    {
+      "osisId": "Heb.11.24",
+      "chapter": 11,
+      "number": 24,
+      "original": "πίστει Μωϋσῆς μέγας γενόμενος ἠρνήσατο λέγεσθαι υἱὸς θυγατρὸς Φαραώ,",
+      "omittedInBase": false,
+      "translation": "By faith, Moses, when he had grown up, refused to be called the son of Pharaoh’s daughter,"
+    },
+    {
+      "osisId": "Heb.11.25",
+      "chapter": 11,
+      "number": 25,
+      "original": "μᾶλλον ἑλόμενος συγκακουχεῖσθαι τῷ λαῷ τοῦ θεοῦ ἢ πρόσκαιρον ἔχειν ἁμαρτίας ἀπόλαυσιν,",
+      "omittedInBase": false,
+      "translation": "choosing rather to share ill treatment with God’s people than to enjoy the pleasures of sin for a time,"
+    },
+    {
+      "osisId": "Heb.11.26",
+      "chapter": 11,
+      "number": 26,
+      "original": "μείζονα πλοῦτον ἡγησάμενος τῶν Αἰγύπτου θησαυρῶν τὸν ὀνειδισμὸν τοῦ Χριστοῦ, ἀπέβλεπεν γὰρ εἰς τὴν μισθαποδοσίαν.",
+      "omittedInBase": false,
+      "translation": "considering the reproach of Christ greater riches than the treasures of Egypt; for he looked to the reward."
+    },
+    {
+      "osisId": "Heb.11.27",
+      "chapter": 11,
+      "number": 27,
+      "original": "πίστει κατέλιπεν Αἴγυπτον, μὴ φοβηθεὶς τὸν θυμὸν τοῦ βασιλέως, τὸν γὰρ ἀόρατον ὡς ὁρῶν ἐκαρτέρησεν.",
+      "omittedInBase": false,
+      "translation": "By faith, he left Egypt, not fearing the wrath of the king; for he endured, as seeing him who is invisible."
+    },
+    {
+      "osisId": "Heb.11.28",
+      "chapter": 11,
+      "number": 28,
+      "original": "πίστει πεποίηκεν τὸ πάσχα καὶ τὴν πρόσχυσιν τοῦ αἵματος, ἵνα μὴ ὁ ὀλοθρεύων τὰ πρωτότοκα θίγῃ αὐτῶν.",
+      "omittedInBase": false,
+      "translation": "By faith, he kept the Passover, and the sprinkling of the blood, that the destroyer of the firstborn should not touch them."
+    },
+    {
+      "osisId": "Heb.11.29",
+      "chapter": 11,
+      "number": 29,
+      "original": "Πίστει διέβησαν τὴν Ἐρυθρὰν Θάλασσαν ὡς διὰ ξηρᾶς γῆς, ἧς πεῖραν λαβόντες οἱ Αἰγύπτιοι κατεπόθησαν.",
+      "omittedInBase": false,
+      "translation": "By faith, they passed through the Red Sea as on dry land. When the Egyptians tried to do so, they were swallowed up."
+    },
+    {
+      "osisId": "Heb.11.30",
+      "chapter": 11,
+      "number": 30,
+      "original": "πίστει τὰ τείχη Ἰεριχὼ ἔπεσαν κυκλωθέντα ἐπὶ ἑπτὰ ἡμέρας.",
+      "omittedInBase": false,
+      "translation": "By faith, the walls of Jericho fell down, after they had been encircled for seven days."
+    },
+    {
+      "osisId": "Heb.11.31",
+      "chapter": 11,
+      "number": 31,
+      "original": "πίστει Ῥαὰβ ἡ πόρνη οὐ συναπώλετο τοῖς ἀπειθήσασιν, δεξαμένη τοὺς κατασκόπους μετʼ εἰρήνης.",
+      "omittedInBase": false,
+      "translation": "By faith, Rahab the prostitute didn’t perish with those who were disobedient, having received the spies in peace."
+    },
+    {
+      "osisId": "Heb.11.32",
+      "chapter": 11,
+      "number": 32,
+      "original": "Καὶ τί ἔτι λέγω; ἐπιλείψει με γὰρ διηγούμενον ὁ χρόνος περὶ Γεδεών, Βαράκ, Σαμψών, Ἰεφθάε, Δαυίδ τε καὶ Σαμουὴλ καὶ τῶν προφητῶν,",
+      "omittedInBase": false,
+      "translation": "What more shall I say? For the time would fail me if I told of Gideon, Barak, Samson, Jephthah, David, Samuel, and the prophets,"
+    },
+    {
+      "osisId": "Heb.11.33",
+      "chapter": 11,
+      "number": 33,
+      "original": "οἳ διὰ πίστεως κατηγωνίσαντο βασιλείας, εἰργάσαντο δικαιοσύνην, ἐπέτυχον ἐπαγγελιῶν, ἔφραξαν στόματα λεόντων,",
+      "omittedInBase": false,
+      "translation": "who through faith subdued kingdoms, worked out righteousness, obtained promises, stopped the mouths of lions,"
+    },
+    {
+      "osisId": "Heb.11.34",
+      "chapter": 11,
+      "number": 34,
+      "original": "ἔσβεσαν δύναμιν πυρός, ἔφυγον στόματα μαχαίρης, ἐδυναμώθησαν ἀπὸ ἀσθενείας, ἐγενήθησαν ἰσχυροὶ ἐν πολέμῳ, παρεμβολὰς ἔκλιναν ἀλλοτρίων·",
+      "omittedInBase": false,
+      "translation": "quenched the power of fire, escaped the edge of the sword, from weakness were made strong, grew mighty in war, and caused foreign armies to flee."
+    },
+    {
+      "osisId": "Heb.11.35",
+      "chapter": 11,
+      "number": 35,
+      "original": "ἔλαβον γυναῖκες ἐξ ἀναστάσεως τοὺς νεκροὺς αὐτῶν· ἄλλοι δὲ ἐτυμπανίσθησαν, οὐ προσδεξάμενοι τὴν ἀπολύτρωσιν, ἵνα κρείττονος ἀναστάσεως τύχωσιν·",
+      "omittedInBase": false,
+      "translation": "Women received their dead by resurrection. Others were tortured, not accepting their deliverance, that they might obtain a better resurrection."
+    },
+    {
+      "osisId": "Heb.11.36",
+      "chapter": 11,
+      "number": 36,
+      "original": "ἕτεροι δὲ ἐμπαιγμῶν καὶ μαστίγων πεῖραν ἔλαβον, ἔτι δὲ δεσμῶν καὶ φυλακῆς·",
+      "omittedInBase": false,
+      "translation": "Others were tried by mocking and scourging, yes, moreover by bonds and imprisonment."
+    },
+    {
+      "osisId": "Heb.11.37",
+      "chapter": 11,
+      "number": 37,
+      "original": "ἐλιθάσθησαν, ἐπρίσθησαν, ἐν φόνῳ μαχαίρης ἀπέθανον, περιῆλθον ἐν μηλωταῖς, ἐν αἰγείοις δέρμασιν, ὑστερούμενοι, θλιβόμενοι, κακουχούμενοι,",
+      "omittedInBase": false,
+      "translation": "They were stoned. They were sawn apart. They were tempted. They were slain with the sword. They went around in sheep skins and in goat skins; being destitute, afflicted, ill-treated—"
+    },
+    {
+      "osisId": "Heb.11.38",
+      "chapter": 11,
+      "number": 38,
+      "original": "ὧν οὐκ ἦν ἄξιος ὁ κόσμος ἐπὶ ἐρημίαις πλανώμενοι καὶ ὄρεσι καὶ σπηλαίοις καὶ ταῖς ὀπαῖς τῆς γῆς·",
+      "omittedInBase": false,
+      "translation": "of whom the world was not worthy—wandering in deserts, mountains, caves, and the holes of the earth."
+    },
+    {
+      "osisId": "Heb.11.39",
+      "chapter": 11,
+      "number": 39,
+      "original": "καὶ πάντες μαρτυρηθέντες διὰ τῆς πίστεως οὐκ ἐκομίσαντο τὴν ἐπαγγελίαν,",
+      "omittedInBase": false,
+      "translation": "These all, having had testimony given to them through their faith, didn’t receive the promise,"
+    },
+    {
+      "osisId": "Heb.11.40",
+      "chapter": 11,
+      "number": 40,
+      "original": "τοῦ θεοῦ περὶ ἡμῶν κρεῖττόν τι προβλεψαμένου, ἵνα μὴ χωρὶς ἡμῶν τελειωθῶσιν.",
+      "omittedInBase": false,
+      "translation": "God having provided some better thing concerning us, so that apart from us they should not be made perfect."
+    },
+    {
+      "osisId": "Heb.12.1",
+      "chapter": 12,
+      "number": 1,
+      "original": "Τοιγαροῦν καὶ ἡμεῖς, τοσοῦτον ἔχοντες περικείμενον ἡμῖν νέφος μαρτύρων, ὄγκον ἀποθέμενοι πάντα καὶ τὴν εὐπερίστατον ἁμαρτίαν, διʼ ὑπομονῆς τρέχωμεν τὸν προκείμενον ἡμῖν ἀγῶνα,",
+      "omittedInBase": false,
+      "translation": "Therefore let’s also, seeing we are surrounded by so great a cloud of witnesses, lay aside every weight and the sin which so easily entangles us, and let’s run with perseverance the race that is set before us,"
+    },
+    {
+      "osisId": "Heb.12.2",
+      "chapter": 12,
+      "number": 2,
+      "original": "ἀφορῶντες εἰς τὸν τῆς πίστεως ἀρχηγὸν καὶ τελειωτὴν Ἰησοῦν, ὃς ἀντὶ τῆς προκειμένης αὐτῷ χαρᾶς ὑπέμεινεν σταυρὸν αἰσχύνης καταφρονήσας, ἐν δεξιᾷ τε τοῦ θρόνου τοῦ θεοῦ κεκάθικεν.",
+      "omittedInBase": false,
+      "translation": "looking to Jesus, the author and perfecter of faith, who for the joy that was set before him endured the cross, despising its shame, and has sat down at the right hand of the throne of God."
+    },
+    {
+      "osisId": "Heb.12.3",
+      "chapter": 12,
+      "number": 3,
+      "original": "Ἀναλογίσασθε γὰρ τὸν τοιαύτην ὑπομεμενηκότα ὑπὸ τῶν ἁμαρτωλῶν εἰς ἑαυτοὺς ἀντιλογίαν, ἵνα μὴ κάμητε ταῖς ψυχαῖς ὑμῶν ἐκλυόμενοι.",
+      "omittedInBase": false,
+      "translation": "For consider him who has endured such contradiction of sinners against himself, that you don’t grow weary, fainting in your souls."
+    },
+    {
+      "osisId": "Heb.12.4",
+      "chapter": 12,
+      "number": 4,
+      "original": "οὔπω μέχρις αἵματος ἀντικατέστητε πρὸς τὴν ἁμαρτίαν ἀνταγωνιζόμενοι,",
+      "omittedInBase": false,
+      "translation": "You have not yet resisted to blood, striving against sin."
+    },
+    {
+      "osisId": "Heb.12.5",
+      "chapter": 12,
+      "number": 5,
+      "original": "καὶ ἐκλέλησθε τῆς παρακλήσεως, ἥτις ὑμῖν ὡς υἱοῖς διαλέγεται, Υἱέ μου, μὴ ὀλιγώρει παιδείας κυρίου, μηδὲ ἐκλύου ὑπʼ αὐτοῦ ἐλεγχόμενος·",
+      "omittedInBase": false,
+      "translation": "You have forgotten the exhortation which reasons with you as with children, “My son, don’t take lightly the chastening of the Lord, nor faint when you are reproved by him;"
+    },
+    {
+      "osisId": "Heb.12.6",
+      "chapter": 12,
+      "number": 6,
+      "original": "ὃν γὰρ ἀγαπᾷ κύριος παιδεύει, μαστιγοῖ δὲ πάντα υἱὸν ὃν παραδέχεται.",
+      "omittedInBase": false,
+      "translation": "for whom the Lord loves, he disciplines, and chastises every son whom he receives.”"
+    },
+    {
+      "osisId": "Heb.12.7",
+      "chapter": 12,
+      "number": 7,
+      "original": "εἰς παιδείαν ὑπομένετε· ὡς υἱοῖς ὑμῖν προσφέρεται ὁ θεός· τίς γὰρ υἱὸς ὃν οὐ παιδεύει πατήρ;",
+      "omittedInBase": false,
+      "translation": "It is for discipline that you endure. God deals with you as with children, for what son is there whom his father doesn’t discipline?"
+    },
+    {
+      "osisId": "Heb.12.8",
+      "chapter": 12,
+      "number": 8,
+      "original": "εἰ δὲ χωρίς ἐστε παιδείας ἧς μέτοχοι γεγόνασι πάντες, ἄρα νόθοι καὶ οὐχ υἱοί ἐστε.",
+      "omittedInBase": false,
+      "translation": "But if you are without discipline, of which all have been made partakers, then you are illegitimate, and not children."
+    },
+    {
+      "osisId": "Heb.12.9",
+      "chapter": 12,
+      "number": 9,
+      "original": "εἶτα τοὺς μὲν τῆς σαρκὸς ἡμῶν πατέρας εἴχομεν παιδευτὰς καὶ ἐνετρεπόμεθα· οὐ πολὺ μᾶλλον ὑποταγησόμεθα τῷ πατρὶ τῶν πνευμάτων καὶ ζήσομεν;",
+      "omittedInBase": false,
+      "translation": "Furthermore, we had the fathers of our flesh to chasten us, and we paid them respect. Shall we not much rather be in subjection to the Father of spirits, and live?"
+    },
+    {
+      "osisId": "Heb.12.10",
+      "chapter": 12,
+      "number": 10,
+      "original": "οἱ μὲν γὰρ πρὸς ὀλίγας ἡμέρας κατὰ τὸ δοκοῦν αὐτοῖς ἐπαίδευον, ὁ δὲ ἐπὶ τὸ συμφέρον εἰς τὸ μεταλαβεῖν τῆς ἁγιότητος αὐτοῦ.",
+      "omittedInBase": false,
+      "translation": "For they indeed, for a few days, punished us as seemed good to them; but he for our profit, that we may be partakers of his holiness."
+    },
+    {
+      "osisId": "Heb.12.11",
+      "chapter": 12,
+      "number": 11,
+      "original": "πᾶσα δὲ παιδεία πρὸς μὲν τὸ παρὸν οὐ δοκεῖ χαρᾶς εἶναι ἀλλὰ λύπης, ὕστερον δὲ καρπὸν εἰρηνικὸν τοῖς διʼ αὐτῆς γεγυμνασμένοις ἀποδίδωσιν δικαιοσύνης.",
+      "omittedInBase": false,
+      "translation": "All chastening seems for the present to be not joyous but grievous; yet afterward it yields the peaceful fruit of righteousness to those who have been trained by it."
+    },
+    {
+      "osisId": "Heb.12.12",
+      "chapter": 12,
+      "number": 12,
+      "original": "Διὸ τὰς παρειμένας χεῖρας καὶ τὰ παραλελυμένα γόνατα ἀνορθώσατε,",
+      "omittedInBase": false,
+      "translation": "Therefore lift up the hands that hang down and the feeble knees,"
+    },
+    {
+      "osisId": "Heb.12.13",
+      "chapter": 12,
+      "number": 13,
+      "original": "καὶ τροχιὰς ὀρθὰς ποιεῖτε τοῖς ποσὶν ὑμῶν, ἵνα μὴ τὸ χωλὸν ἐκτραπῇ, ἰαθῇ δὲ μᾶλλον.",
+      "omittedInBase": false,
+      "translation": "and make straight paths for your feet, so what is lame may not be dislocated, but rather be healed."
+    },
+    {
+      "osisId": "Heb.12.14",
+      "chapter": 12,
+      "number": 14,
+      "original": "Εἰρήνην διώκετε μετὰ πάντων, καὶ τὸν ἁγιασμόν, οὗ χωρὶς οὐδεὶς ὄψεται τὸν κύριον,",
+      "omittedInBase": false,
+      "translation": "Follow after peace with all men, and the sanctification without which no man will see the Lord,"
+    },
+    {
+      "osisId": "Heb.12.15",
+      "chapter": 12,
+      "number": 15,
+      "original": "ἐπισκοποῦντες μή τις ὑστερῶν ἀπὸ τῆς χάριτος τοῦ θεοῦ, μή τις ῥίζα πικρίας ἄνω φύουσα ἐνοχλῇ καὶ διʼ αὐτῆς μιανθῶσιν πολλοί,",
+      "omittedInBase": false,
+      "translation": "looking carefully lest there be any man who falls short of the grace of God, lest any root of bitterness springing up trouble you, and many be defiled by it,"
+    },
+    {
+      "osisId": "Heb.12.16",
+      "chapter": 12,
+      "number": 16,
+      "original": "μή τις πόρνος ἢ βέβηλος ὡς Ἠσαῦ, ὃς ἀντὶ βρώσεως μιᾶς ἀπέδετο τὰ πρωτοτόκια ἑαυτοῦ.",
+      "omittedInBase": false,
+      "translation": "lest there be any sexually immoral person, or profane person, like Esau, who sold his birthright for one meal."
+    },
+    {
+      "osisId": "Heb.12.17",
+      "chapter": 12,
+      "number": 17,
+      "original": "ἴστε γὰρ ὅτι καὶ μετέπειτα θέλων κληρονομῆσαι τὴν εὐλογίαν ἀπεδοκιμάσθη, μετανοίας γὰρ τόπον οὐχ εὗρεν, καίπερ μετὰ δακρύων ἐκζητήσας αὐτήν.",
+      "omittedInBase": false,
+      "translation": "For you know that even when he afterward desired to inherit the blessing, he was rejected, for he found no place for a change of mind though he sought it diligently with tears."
+    },
+    {
+      "osisId": "Heb.12.18",
+      "chapter": 12,
+      "number": 18,
+      "original": "Οὐ γὰρ προσεληλύθατε ψηλαφωμένῳ καὶ κεκαυμένῳ πυρὶ καὶ γνόφῳ καὶ ζόφῳ καὶ θυέλλῃ",
+      "omittedInBase": false,
+      "translation": "For you have not come to a mountain that might be touched, and that burned with fire, and to blackness, darkness, storm,"
+    },
+    {
+      "osisId": "Heb.12.19",
+      "chapter": 12,
+      "number": 19,
+      "original": "καὶ σάλπιγγος ἤχῳ καὶ φωνῇ ῥημάτων, ἧς οἱ ἀκούσαντες παρῃτήσαντο μὴ προστεθῆναι αὐτοῖς λόγον·",
+      "omittedInBase": false,
+      "translation": "the sound of a trumpet, and the voice of words; which those who heard it begged that not one more word should be spoken to them,"
+    },
+    {
+      "osisId": "Heb.12.20",
+      "chapter": 12,
+      "number": 20,
+      "original": "οὐκ ἔφερον γὰρ τὸ διαστελλόμενον· Κἂν θηρίον θίγῃ τοῦ ὄρους, λιθοβοληθήσεται·",
+      "omittedInBase": false,
+      "translation": "for they could not stand that which was commanded, “If even an animal touches the mountain, it shall be stoned”."
+    },
+    {
+      "osisId": "Heb.12.21",
+      "chapter": 12,
+      "number": 21,
+      "original": "καί, οὕτω φοβερὸν ἦν τὸ φανταζόμενον, Μωϋσῆς εἶπεν· Ἔκφοβός εἰμι καὶ ἔντρομος.",
+      "omittedInBase": false,
+      "translation": "So fearful was the appearance that Moses said, “I am terrified and trembling.”"
+    },
+    {
+      "osisId": "Heb.12.22",
+      "chapter": 12,
+      "number": 22,
+      "original": "ἀλλὰ προσεληλύθατε Σιὼν ὄρει καὶ πόλει θεοῦ ζῶντος, Ἰερουσαλὴμ ἐπουρανίῳ, καὶ μυριάσιν ἀγγέλων, πανηγύρει",
+      "omittedInBase": false,
+      "translation": "But you have come to Mount Zion, and to the city of the living God, the heavenly Jerusalem, and to innumerable multitudes of angels,"
+    },
+    {
+      "osisId": "Heb.12.23",
+      "chapter": 12,
+      "number": 23,
+      "original": "καὶ ἐκκλησίᾳ πρωτοτόκων ἀπογεγραμμένων ἐν οὐρανοῖς, καὶ κριτῇ θεῷ πάντων, καὶ πνεύμασι δικαίων τετελειωμένων,",
+      "omittedInBase": false,
+      "translation": "to the festal gathering and assembly of the firstborn who are enrolled in heaven, to God the Judge of all, to the spirits of just men made perfect,"
+    },
+    {
+      "osisId": "Heb.12.24",
+      "chapter": 12,
+      "number": 24,
+      "original": "καὶ διαθήκης νέας μεσίτῃ Ἰησοῦ, καὶ αἵματι ῥαντισμοῦ κρεῖττον λαλοῦντι παρὰ τὸν Ἅβελ.",
+      "omittedInBase": false,
+      "translation": "to Jesus, the mediator of a new covenant, and to the blood of sprinkling that speaks better than that of Abel."
+    },
+    {
+      "osisId": "Heb.12.25",
+      "chapter": 12,
+      "number": 25,
+      "original": "Βλέπετε μὴ παραιτήσησθε τὸν λαλοῦντα· εἰ γὰρ ἐκεῖνοι οὐκ ἐξέφυγον ἐπὶ γῆς παραιτησάμενοι τὸν χρηματίζοντα, πολὺ μᾶλλον ἡμεῖς οἱ τὸν ἀπʼ οὐρανῶν ἀποστρεφόμενοι·",
+      "omittedInBase": false,
+      "translation": "See that you don’t refuse him who speaks. For if they didn’t escape when they refused him who warned on the earth, how much more will we not escape who turn away from him who warns from heaven,"
+    },
+    {
+      "osisId": "Heb.12.26",
+      "chapter": 12,
+      "number": 26,
+      "original": "οὗ ἡ φωνὴ τὴν γῆν ἐσάλευσεν τότε, νῦν δὲ ἐπήγγελται λέγων· Ἔτι ἅπαξ ἐγὼ σείσω οὐ μόνον τὴν γῆν ἀλλὰ καὶ τὸν οὐρανόν.",
+      "omittedInBase": false,
+      "translation": "whose voice shook the earth then, but now he has promised, saying, “Yet once more I will shake not only the earth, but also the heavens.”"
+    },
+    {
+      "osisId": "Heb.12.27",
+      "chapter": 12,
+      "number": 27,
+      "original": "τὸ δὲ Ἔτι ἅπαξ δηλοῖ τῶν σαλευομένων μετάθεσιν ὡς πεποιημένων, ἵνα μείνῃ τὰ μὴ σαλευόμενα.",
+      "omittedInBase": false,
+      "translation": "This phrase, “Yet once more” signifies the removing of those things that are shaken, as of things that have been made, that those things which are not shaken may remain."
+    },
+    {
+      "osisId": "Heb.12.28",
+      "chapter": 12,
+      "number": 28,
+      "original": "διὸ βασιλείαν ἀσάλευτον παραλαμβάνοντες ἔχωμεν χάριν, διʼ ἧς λατρεύωμεν εὐαρέστως τῷ θεῷ μετὰ εὐλαβείας καὶ δέους,",
+      "omittedInBase": false,
+      "translation": "Therefore, receiving a Kingdom that can’t be shaken, let’s have grace, through which we serve God acceptably, with reverence and awe,"
+    },
+    {
+      "osisId": "Heb.12.29",
+      "chapter": 12,
+      "number": 29,
+      "original": "καὶ γὰρ ὁ θεὸς ἡμῶν πῦρ καταναλίσκον.",
+      "omittedInBase": false,
+      "translation": "for our God is a consuming fire."
+    },
+    {
+      "osisId": "Heb.13.1",
+      "chapter": 13,
+      "number": 1,
+      "original": "Ἡ φιλαδελφία μενέτω.",
+      "omittedInBase": false,
+      "translation": "Let brotherly love continue."
+    },
+    {
+      "osisId": "Heb.13.2",
+      "chapter": 13,
+      "number": 2,
+      "original": "τῆς φιλοξενίας μὴ ἐπιλανθάνεσθε, διὰ ταύτης γὰρ ἔλαθόν τινες ξενίσαντες ἀγγέλους.",
+      "omittedInBase": false,
+      "translation": "Don’t forget to show hospitality to strangers, for in doing so, some have entertained angels without knowing it."
+    },
+    {
+      "osisId": "Heb.13.3",
+      "chapter": 13,
+      "number": 3,
+      "original": "μιμνῄσκεσθε τῶν δεσμίων ὡς συνδεδεμένοι, τῶν κακουχουμένων ὡς καὶ αὐτοὶ ὄντες ἐν σώματι.",
+      "omittedInBase": false,
+      "translation": "Remember those who are in bonds, as bound with them, and those who are ill-treated, since you are also in the body."
+    },
+    {
+      "osisId": "Heb.13.4",
+      "chapter": 13,
+      "number": 4,
+      "original": "τίμιος ὁ γάμος ἐν πᾶσιν καὶ ἡ κοίτη ἀμίαντος, πόρνους γὰρ καὶ μοιχοὺς κρινεῖ ὁ θεός.",
+      "omittedInBase": false,
+      "translation": "Let marriage be held in honor among all, and let the bed be undefiled; but God will judge the sexually immoral and adulterers."
+    },
+    {
+      "osisId": "Heb.13.5",
+      "chapter": 13,
+      "number": 5,
+      "original": "ἀφιλάργυρος ὁ τρόπος· ἀρκούμενοι τοῖς παροῦσιν· αὐτὸς γὰρ εἴρηκεν· Οὐ μή σε ἀνῶ οὐδʼ οὐ μή σε ἐγκαταλίπω·",
+      "omittedInBase": false,
+      "translation": "Be free from the love of money, content with such things as you have, for he has said, “I will in no way leave you, neither will I in any way forsake you.”"
+    },
+    {
+      "osisId": "Heb.13.6",
+      "chapter": 13,
+      "number": 6,
+      "original": "ὥστε θαρροῦντας ἡμᾶς λέγειν· Κύριος ἐμοὶ βοηθός, οὐ φοβηθήσομαι· τί ποιήσει μοι ἄνθρωπος;",
+      "omittedInBase": false,
+      "translation": "So that with good courage we say, “The Lord is my helper. I will not fear. What can man do to me?”"
+    },
+    {
+      "osisId": "Heb.13.7",
+      "chapter": 13,
+      "number": 7,
+      "original": "Μνημονεύετε τῶν ἡγουμένων ὑμῶν, οἵτινες ἐλάλησαν ὑμῖν τὸν λόγον τοῦ θεοῦ, ὧν ἀναθεωροῦντες τὴν ἔκβασιν τῆς ἀναστροφῆς μιμεῖσθε τὴν πίστιν.",
+      "omittedInBase": false,
+      "translation": "Remember your leaders, men who spoke to you the word of God, and considering the results of their conduct, imitate their faith."
+    },
+    {
+      "osisId": "Heb.13.8",
+      "chapter": 13,
+      "number": 8,
+      "original": "Ἰησοῦς Χριστὸς ἐχθὲς καὶ σήμερον ὁ αὐτός, καὶ εἰς τοὺς αἰῶνας.",
+      "omittedInBase": false,
+      "translation": "Jesus Christ is the same yesterday, today, and forever."
+    },
+    {
+      "osisId": "Heb.13.9",
+      "chapter": 13,
+      "number": 9,
+      "original": "διδαχαῖς ποικίλαις καὶ ξέναις μὴ παραφέρεσθε· καλὸν γὰρ χάριτι βεβαιοῦσθαι τὴν καρδίαν, οὐ βρώμασιν, ἐν οἷς οὐκ ὠφελήθησαν οἱ περιπατοῦντες.",
+      "omittedInBase": false,
+      "translation": "Don’t be carried away by various and strange teachings, for it is good that the heart be established by grace, not by food, through which those who were so occupied were not benefited."
+    },
+    {
+      "osisId": "Heb.13.10",
+      "chapter": 13,
+      "number": 10,
+      "original": "ἔχομεν θυσιαστήριον ἐξ οὗ φαγεῖν οὐκ ἔχουσιν ἐξουσίαν οἱ τῇ σκηνῇ λατρεύοντες.",
+      "omittedInBase": false,
+      "translation": "We have an altar from which those who serve the holy tabernacle have no right to eat."
+    },
+    {
+      "osisId": "Heb.13.11",
+      "chapter": 13,
+      "number": 11,
+      "original": "ὧν γὰρ εἰσφέρεται ζῴων τὸ αἷμα περὶ ἁμαρτίας εἰς τὰ ἅγια διὰ τοῦ ἀρχιερέως, τούτων τὰ σώματα κατακαίεται ἔξω τῆς παρεμβολῆς·",
+      "omittedInBase": false,
+      "translation": "For the bodies of those animals, whose blood is brought into the holy place by the high priest as an offering for sin, are burned outside of the camp."
+    },
+    {
+      "osisId": "Heb.13.12",
+      "chapter": 13,
+      "number": 12,
+      "original": "διὸ καὶ Ἰησοῦς, ἵνα ἁγιάσῃ διὰ τοῦ ἰδίου αἵματος τὸν λαόν, ἔξω τῆς πύλης ἔπαθεν.",
+      "omittedInBase": false,
+      "translation": "Therefore Jesus also, that he might sanctify the people through his own blood, suffered outside of the gate."
+    },
+    {
+      "osisId": "Heb.13.13",
+      "chapter": 13,
+      "number": 13,
+      "original": "τοίνυν ἐξερχώμεθα πρὸς αὐτὸν ἔξω τῆς παρεμβολῆς, τὸν ὀνειδισμὸν αὐτοῦ φέροντες.",
+      "omittedInBase": false,
+      "translation": "Let’s therefore go out to him outside of the camp, bearing his reproach."
+    },
+    {
+      "osisId": "Heb.13.14",
+      "chapter": 13,
+      "number": 14,
+      "original": "οὐ γὰρ ἔχομεν ὧδε μένουσαν πόλιν, ἀλλὰ τὴν μέλλουσαν ἐπιζητοῦμεν·",
+      "omittedInBase": false,
+      "translation": "For we don’t have here an enduring city, but we seek that which is to come."
+    },
+    {
+      "osisId": "Heb.13.15",
+      "chapter": 13,
+      "number": 15,
+      "original": "διʼ αὐτοῦ οὖν ἀναφέρωμεν θυσίαν αἰνέσεως διὰ παντὸς τῷ θεῷ, τοῦτʼ ἔστιν καρπὸν χειλέων ὁμολογούντων τῷ ὀνόματι αὐτοῦ.",
+      "omittedInBase": false,
+      "translation": "Through him, then, let’s offer up a sacrifice of praise to God continually, that is, the fruit of lips which proclaim allegiance to his name."
+    },
+    {
+      "osisId": "Heb.13.16",
+      "chapter": 13,
+      "number": 16,
+      "original": "τῆς δὲ εὐποιΐας καὶ κοινωνίας μὴ ἐπιλανθάνεσθε, τοιαύταις γὰρ θυσίαις εὐαρεστεῖται ὁ θεός.",
+      "omittedInBase": false,
+      "translation": "But don’t forget to be doing good and sharing, for with such sacrifices God is well pleased."
+    },
+    {
+      "osisId": "Heb.13.17",
+      "chapter": 13,
+      "number": 17,
+      "original": "Πείθεσθε τοῖς ἡγουμένοις ὑμῶν καὶ ὑπείκετε, αὐτοὶ γὰρ ἀγρυπνοῦσιν ὑπὲρ τῶν ψυχῶν ὑμῶν ὡς λόγον ἀποδώσοντες, ἵνα μετὰ χαρᾶς τοῦτο ποιῶσιν καὶ μὴ στενάζοντες, ἀλυσιτελὲς γὰρ ὑμῖν τοῦτο.",
+      "omittedInBase": false,
+      "translation": "Obey your leaders and submit to them, for they watch on behalf of your souls, as those who will give account, that they may do this with joy, and not with groaning, for that would be unprofitable for you."
+    },
+    {
+      "osisId": "Heb.13.18",
+      "chapter": 13,
+      "number": 18,
+      "original": "Προσεύχεσθε περὶ ἡμῶν, πειθόμεθα γὰρ ὅτι καλὴν συνείδησιν ἔχομεν, ἐν πᾶσιν καλῶς θέλοντες ἀναστρέφεσθαι.",
+      "omittedInBase": false,
+      "translation": "Pray for us, for we are persuaded that we have a good conscience, desiring to live honorably in all things."
+    },
+    {
+      "osisId": "Heb.13.19",
+      "chapter": 13,
+      "number": 19,
+      "original": "περισσοτέρως δὲ παρακαλῶ τοῦτο ποιῆσαι ἵνα τάχιον ἀποκατασταθῶ ὑμῖν.",
+      "omittedInBase": false,
+      "translation": "I strongly urge you to do this, that I may be restored to you sooner."
+    },
+    {
+      "osisId": "Heb.13.20",
+      "chapter": 13,
+      "number": 20,
+      "original": "Ὁ δὲ θεὸς τῆς εἰρήνης, ὁ ἀναγαγὼν ἐκ νεκρῶν τὸν ποιμένα τῶν προβάτων τὸν μέγαν ἐν αἵματι διαθήκης αἰωνίου, τὸν κύριον ἡμῶν Ἰησοῦν,",
+      "omittedInBase": false,
+      "translation": "Now may the God of peace, who brought again from the dead the great shepherd of the sheep with the blood of an eternal covenant, our Lord Jesus,"
+    },
+    {
+      "osisId": "Heb.13.21",
+      "chapter": 13,
+      "number": 21,
+      "original": "καταρτίσαι ὑμᾶς ἐν παντὶ ἀγαθῷ εἰς τὸ ποιῆσαι τὸ θέλημα αὐτοῦ, ποιῶν ἐν ἡμῖν τὸ εὐάρεστον ἐνώπιον αὐτοῦ διὰ Ἰησοῦ Χριστοῦ, ᾧ ἡ δόξα εἰς τοὺς αἰῶνας· ἀμήν.",
+      "omittedInBase": false,
+      "translation": "make you complete in every good work to do his will, working in you that which is well pleasing in his sight, through Jesus Christ, to whom be the glory forever and ever. Amen."
+    },
+    {
+      "osisId": "Heb.13.22",
+      "chapter": 13,
+      "number": 22,
+      "original": "Παρακαλῶ δὲ ὑμᾶς, ἀδελφοί, ἀνέχεσθε τοῦ λόγου τῆς παρακλήσεως, καὶ γὰρ διὰ βραχέων ἐπέστειλα ὑμῖν.",
+      "omittedInBase": false,
+      "translation": "But I exhort you, brothers, endure the word of exhortation; for I have written to you in few words."
+    },
+    {
+      "osisId": "Heb.13.23",
+      "chapter": 13,
+      "number": 23,
+      "original": "γινώσκετε τὸν ἀδελφὸν ἡμῶν Τιμόθεον ἀπολελυμένον, μεθʼ οὗ ἐὰν τάχιον ἔρχηται ὄψομαι ὑμᾶς.",
+      "omittedInBase": false,
+      "translation": "Know that our brother Timothy has been freed, with whom, if he comes shortly, I will see you."
+    },
+    {
+      "osisId": "Heb.13.24",
+      "chapter": 13,
+      "number": 24,
+      "original": "ἀσπάσασθε πάντας τοὺς ἡγουμένους ὑμῶν καὶ πάντας τοὺς ἁγίους. ἀσπάζονται ὑμᾶς οἱ ἀπὸ τῆς Ἰταλίας.",
+      "omittedInBase": false,
+      "translation": "Greet all of your leaders and all the saints. The Italians greet you."
+    },
+    {
+      "osisId": "Heb.13.25",
+      "chapter": 13,
+      "number": 25,
+      "original": "ἡ χάρις μετὰ πάντων ὑμῶν.",
+      "omittedInBase": false,
+      "translation": "Grace be with you all. Amen."
+    }
+  ]
+}
