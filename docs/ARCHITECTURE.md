@@ -1,0 +1,209 @@
+# DrashX architecture
+
+DrashX is a collaborative web app for writing Bible commentary. A project covers one or more books. For each verse it shows the original-language text, an English translation the project can edit, and an ordered list of commentaries. Each commentary has its own footnotes. An appendix holds articles. A book can be exported to a KDP hardcover PDF at 7 × 10 inches, the closest hardcover trim to the ArtScroll Stone Edition Chumash, with a DOCX export alongside it for editing.
+
+This document, the database, the Genesis and Matthew import, and sign-in with projects are in place. The chapter reader is not.
+
+## Stack
+
+Next.js (App Router, TypeScript) on Vercel, and Supabase for Postgres, Auth, and Realtime.
+
+Supabase is the right default. The data is relational (a verse belongs to a chapter, a commentary belongs to a verse and a project, a footnote belongs to a commentary), access is per project membership, and two people will edit the same verse at once. Postgres row-level security enforces the membership rules even if an app bug forgets a filter. Realtime covers the live updates. Auth covers email invites. The existing public site and the owner's other apps already use this pair, so the accounts and the hosting stay familiar.
+
+The old `austinmjames/drashx` app already downloads the Open Scriptures Hebrew Bible, JPS 1917 from Sefaria, and the World English Bible. This project keeps those sources. It does not keep that app's word-by-word morphology tables or its UI. Morphology can be a later table; commentary hangs on the verse. `tankahpro` and `digital-library-core` are Supabase starter kits and were not reused.
+
+## Repository
+
+```
+app/                         Next.js UI. Phase 1 is a single page.
+docs/ARCHITECTURE.md         this document
+docs/ROADMAP.md              release order and acceptance criteria
+supabase/migrations/         schema and row-level security
+supabase/tests/              local auth stub and RLS smoke test
+scripts/import-texts.ts      download, parse, write data/texts
+scripts/verify-texts.ts      offline checks (npm test)
+scripts/load-supabase.ts     optional upsert, used with --load
+scripts/catalog.ts           book list, Jewish order for the Tanakh
+data/texts/                  committed Genesis and Matthew JSON
+data/cache/                  raw downloads, gitignored
+```
+
+Reference scripture is not stored in git as SQL. The import writes JSON, and `--load` upserts it with the service role once a Supabase project exists.
+
+## Data model
+
+A **work** is a corpus: the Hebrew Bible, the New Testament, or a later non-canonical collection. Nothing in the schema assumes a fixed canon. For the Tanakh and the New Testament, books, chapters, and verses hang off the work. A verse is identified by an OSIS-style id (`Gen.1.1`, `Matt.1.1`) and by chapter, number, and an optional suffix reserved for split verses.
+
+That biblical spine is three levels deep, which is the wrong shape for a corpus such as the Talmud (work, then edition, order / seder, tractate, chapter, and further divisions). `sections` is an adjacency list on a work: `parent_id` is null at the root or points at another section of the same work, `kind` is an open token (`edition`, `order`, `tractate`, and whatever a later corpus needs), and a trigger rejects a parent cycle or a parent in another work. There is no depth limit. Sibling slug and sort order are unique. Reference texts stay world-readable. Commentary still hangs on `verses`; attaching a note to a section leaf is later work, and it does not require redesigning the outline. The table is `supabase/migrations/20261212180000_sections.sql`.
+
+`original_text` is the pointed Hebrew (vowels and cantillation kept) or the polytonic Greek. `omitted_in_base` marks a traditional verse number that the chosen critical edition does not print. SBLGNT omits Matthew 17:21, 18:11, and 23:14; the World English Bible still has them, so those rows exist with an empty Greek text and an English body. A project can comment on the omission.
+
+Base English is global, not per project:
+
+| Work | Base translation | License |
+| --- | --- | --- |
+| Hebrew Bible | JPS 1917 | public domain |
+| New Testament | World English Bible | public domain |
+
+`work_base_translations` points at that edition. `verse_translations` holds its text. Hebrew verse numbers follow the Leningrad Codex and JPS, which differ from some Protestant numbers in the Writings. That shows up when the full Tanakh is imported, not in Genesis.
+
+A **project** has a slug, an owner, and members. `project_books` says which books it includes, so one project can be a single gospel or a set. `project_verse_translations` is the editable English, copied from the base by `seed_project_book` and then left alone on later seeds so edits are not overwritten.
+
+Commentary rows belong to one verse in one project:
+
+| `kind` | What it is in the printed book |
+| --- | --- |
+| `lemma` | Numbered note. `lemma` is the quoted phrase; the body follows an em dash. |
+| `note` | Secondary note, printed with a box bullet. |
+| `callout` | Titled sidebar (the book icon, a chiasm, a short excursus). `title` is required. |
+
+`sort_order` is the reading order inside the verse. Dragging rewrites these integers in one transaction. There is no unique constraint on the order, so a reorder can pass through temporary duplicates inside the transaction.
+
+Footnotes are rows, not markdown syntax. The body may contain `{{fn:1}}`, where `1` is `sort_order` on `commentary_footnotes` or `article_footnotes`. The printed number or letter is assigned at export time, because commentary notes are numbered at the bottom of each page and article notes are lettered A, B, C per page. Storing the glyph would be wrong the moment a note moves to another page.
+
+Articles are the appendix. Section headings live in the markdown body. Book introductions and chapter introductions are their own rows; the sample's "Matthew Chapter 1" block and the closing checklist of needed introductions both need a place to live.
+
+Ids are `bigint identity`. The database is one Supabase project, and sequential ids stay smaller and more local than random UUIDs. Public URLs should use the project slug and the OSIS reference, not the numeric id. Invite tokens are random; they are not the row id.
+
+## Permissions
+
+Roles live on `project_members`:
+
+| Role | Can |
+| --- | --- |
+| owner | Everything an editor can do, plus invites, roles, and deleting the project. |
+| editor | Edit the project text, every commentary, articles, introductions, and order. |
+| viewer | Read the project. |
+
+An invite offers Edit or View. It cannot create another owner. Tokens last 14 days. `accept_project_invite(token)` checks that the signed-in account's email matches. `accept_my_invites()` accepts every open invite for the signed-in email, which is what runs after register, confirm, and log in. The app does not send the invite email. The owner copies a link (`/invite/<token>`). Signing in with the invited address also accepts it, so the link is optional. The last owner cannot be removed or demoted. `projects.owner_id` cannot be reassigned through an update.
+
+Reference texts are world-readable, including to anonymous clients. Project tables are not granted to the anonymous role at all. Members read project rows. The helper functions (`private.can_read`, `private.can_edit`, `private.is_owner`) are `security definer`, live outside the API schema, and check `auth.uid()` inside the function so a policy lookup does not recurse through row-level security. Policies call them as `(select private.can_read(project_id))` so Postgres can cache the check for the statement.
+
+`scripts/test-schema.sh` applies the migration to a local Postgres (with a small auth stub) and checks this matrix: a stranger sees scripture but not notes, a viewer cannot edit, an editor can, an automatic email invite grants edit access, the last owner cannot be removed, and deleting the project removes notes without removing scripture.
+
+Realtime is enabled for translations, commentaries, footnotes, articles, and introductions. Presence and conflict handling are a later phase; the publication is ready so those clients can subscribe.
+
+## Text sources
+
+The import is `npm run import:texts`. It writes `data/texts` and, with `--load`, upserts into Supabase. `npm test` checks the committed Genesis and Matthew files and does not need the network.
+
+| Text | Source | License |
+| --- | --- | --- |
+| Hebrew | [Open Scriptures Hebrew Bible](https://github.com/openscriptures/morphhb), Westminster Leningrad Codex | OSHB is CC BY 4.0. The Codex itself is public domain. Required attribution is in `data/texts/NOTICE.md`. |
+| Greek | [SBL Greek New Testament](https://github.com/LogosBible/SBLGNT) | CC BY 4.0. Copyright 2010 Society of Biblical Literature and Logos Bible Software. |
+| JPS 1917 | Sefaria, version "The Holy Scriptures: A New Translation (JPS 1917)" | Public domain. |
+| World English Bible | JSON text from [TehShrike/world-english-bible](https://github.com/TehShrike/world-english-bible) | The translation is public domain. |
+
+Hebrew reading text uses the qere when the file marks a ketiv/qere pair, drops the morpheme slash (`בְּ/רֵאשִׁית` becomes `בְּרֵאשִׁית`), and keeps maqqef. Cantillation stays in the database so a later reader can show or hide it.
+
+### Which Greek text matches the sample
+
+The Matthew PDF was compared, with accents ignored and editorial sigla stripped, against SBLGNT and against Nestle 1904.
+
+The sample agrees with SBLGNT against Nestle 1904 on the orthography that separates those editions: `Δαυίδ` (the PDF never has Nestle's `Δαυείδ`), `Ἀσάφ`, `Ἀμώς`, `Ὀζίας`, `Ἰωσίας`, and no `πρωτότοκον` in Matthew 1:25. Both editions are critical texts here; the sample is not a Byzantine "Asa / Amon" Greek text. The English on the facing page does say "Asa". That is the author's translation choice, not the Greek.
+
+It does not match SBLGNT everywhere. Matthew 1:3 in the PDF is `Φάρες`. SBLGNT and Nestle 1904 both print `Φαρές`. `Φάρες` is the NA28 spelling. NA28 is not openly licensed, so it is not imported. SBLGNT is the closest edition that can actually ship in this repo. A project can edit a spelling later if the owner wants the NA form; the base text stays SBLGNT.
+
+The sample's English is already an edited World English Bible, which is what the product is for. Matthew 1:1 matches the WEB. Matthew 1:2 in the PDF says "begot"; the WEB says "became the father of". Later verses mix the two. The import keeps the untouched WEB. The edited wording belongs in `project_verse_translations`.
+
+## Print export
+
+The sample PDFs are the target, not a generic commentary layout.
+
+The Matthew sample is 52 pages, each exactly 7 by 10 inches. That file happens to be the KDP hardcover trim we will use. Fonts in the file are Segoe UI and Arial, so the current book was produced by a word processor, not by TeX. The clean opening of Matthew is a facing-page pair:
+
+- Running header `MATTHEW 1/1-3`: book, then the verse range that landed on the page.
+- A full-width text block at the top. The odd page is Greek with superscript verse numbers. The even page is the project's English for the same verses.
+- A chapter introduction marked with a book icon, when the chapter opens on that page.
+- Two columns of commentary. A lemma note is the quoted phrase, an em dash, then the comment. A secondary note uses a box bullet. A callout is a short titled block.
+- Numbered footnotes in a band at the bottom of the page. The samples are scripture references. Hebrew words sit inside the English sentences.
+- The appendix is a separate single-column essay: a title, section headings, and lettered footnotes that restart each page.
+
+Pages toward the back of the file are drafts (unaccented Greek, repeated English, a notes section). The export target is the consistent facing-page pattern at the front, not every page of the file.
+
+### How the PDF will be made
+
+A page composer in the browser, printed by Playwright (headless Chromium).
+
+The header is not a normal running head. The Greek or English block at the top is exactly the verses whose commentary fitted on that page, and the header names that range. CSS flow, including Paged.js, learns the range only after the columns and the footnote band have taken their height, and the block then changes the height. That needs a measure-and-repeat loop, not a single stylesheet pass:
+
+1. Shape the commentary, the footnotes, and the original-language block in Chromium. HarfBuzz in the browser is what we want for pointed Hebrew inside an English sentence and for polytonic Greek.
+2. Pack commentary into a two-column body with a reserved footnote band, at the 7 × 10 in hardcover trim from `lib/print.ts`. The gutter follows the KDP page-count steps, and a volume under 75 or over 550 pages produces a warning so a long book is split.
+3. Set the header and the full-width Greek (odd page) or English (even page) from the verses that landed there.
+4. Measure again, because the header height changed the room below. Stop when the page breaks are stable.
+5. Print each composed page with `preferCSSPageSize`, embedding the fonts.
+
+The appendix is the same composer in a simpler mode: one column, lettered footnotes, no Greek header.
+
+DOCX is a second export for people who want to keep editing in a word processor. It carries the same text, lemmas, and footnotes. It does not promise the same page breaks. KDP should receive the PDF.
+
+### Why not the other typesetters
+
+LaTeX (LuaLaTeX, bidi, reledmac) can do footnotes and a critical text, and it is a poor fit here. The target is a word-processor page, the app is a web app, and a TeX binary is an awkward worker on Vercel. Mixed Hebrew inside English is where that stack usually spends its time.
+
+Typst is the fallback if a KDP preflight rejects the Chromium PDF (font not embedded, or a transparency it dislikes). Its footnote engine is strong and the binary is small. Its mixed right-to-left line layout is less proven than the browser's, and the sample's header depends on the same measure loop either way. Phase 9 should not start in Typst.
+
+Paged.js alone is not the plan. It is useful as a reference for footnote CSS, and it is the wrong tool for a header whose contents depend on the pagination underneath it.
+
+### Fonts and the page box
+
+Segoe UI and Arial cannot be embedded in a book we redistribute. The export will use SIL Open Font License faces: Gentium Plus for polytonic Greek and Latin, and Noto Serif Hebrew or Ezra SIL for Hebrew. If the owner wants the printed page to look like the current Word file, he can supply a font he has the right to embed. That is a decision below, not a default.
+
+The preset is `kdp-hardcover-7x10` in `lib/print.ts`.
+
+The target binding is KDP hardcover. Hardcover has five fixed trims and no custom size: 5.5 × 8.5, 6 × 9, 6.14 × 9.21, 7 × 10, and 8.25 × 11 inches. Every one of them must be 75 to 550 pages. The full-size ArtScroll Stone Edition Chumash is 8 × 9.5 inches. That size is a paperback custom trim, and KDP hardcover does not offer it. 7 × 10 is the closest hardcover trim, and it is also the size of the sample PDF.
+
+There is no bleed. KDP's minimum outside margin with no bleed is 0.25 in; the preset uses 0.5 in on the top, bottom, and outside edge. The inside gutter is KDP's hardcover minimum for the page count:
+
+| Pages | Gutter |
+| --- | --- |
+| 75–150 | 0.375 in |
+| 151–300 | 0.5 in |
+| 301–500 | 0.625 in |
+| 501–550 | 0.75 in |
+
+`hardcoverPageCountWarning` returns a warning under 75 pages and over 550. Over 550 means the book has to be split into volumes before it can be a KDP hardcover. The sample's 52 pages would warn; a real volume has to clear 75 pages.
+
+## Roadmap
+
+Release order, scope, and acceptance criteria are in [ROADMAP.md](ROADMAP.md).
+
+## Environment
+
+Copy `.env.example` to `.env.local`. The app builds and shows a "not configured" state when these are empty. Sign-in and `npm run import:texts -- --load` need:
+
+| Variable | Who can see it | Purpose |
+| --- | --- | --- |
+| `NEXT_PUBLIC_SUPABASE_URL` | Browser | `https://fhgjpkyjwnxysijcwjwl.supabase.co` |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Browser | Publishable key `sb_publishable_NNUuCzKun5a1_EhfMThzHQ_Pwcmk6Mq`. Row-level security is what limits it. |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Browser | Optional older name, used only if the publishable key is empty. |
+| `SUPABASE_SERVICE_ROLE_KEY` | The import script only | Loads verse text. Bypasses row-level security. Not required for sign-in, and not a Vercel variable for the app. |
+
+The Supabase project ref is `fhgjpkyjwnxysijcwjwl`. Apply `supabase/migrations/20261212120000_core_schema.sql` once in the SQL editor. Do not put the service role key in a `NEXT_PUBLIC_` variable.
+
+Auth uses `@supabase/ssr`. Next.js 16 refreshes the session in `proxy.ts` (the current name for middleware). Register and log in are server actions. Confirmation links land on `/auth/confirm`, which exchanges the `code` or `token_hash`.
+
+In the Supabase dashboard, Authentication → URL configuration:
+
+- Site URL: `https://drashx.com`
+- Redirect URLs: `https://drashx.com/**`, `https://www.drashx.com/**`, `https://*.vercel.app/**`, and `http://localhost:3000/**`
+
+Turn on email confirmation if you want the check-your-email step. The register action sets `emailRedirectTo` to `{origin}/auth/confirm`, and that origin has to be in the redirect list.
+
+Vercel environment variables for the app: `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. Add them for Production and Preview. Do not add the service role key to Vercel.
+
+The export worker in phase 9 will need its own runtime (Playwright plus the font files). No variable is reserved for that yet.
+
+## Decisions needed
+
+These are the choices phase 1 made so the schema and the import could exist. Each one is easy to change before phase 9, and expensive to change after the book is being typeset.
+
+1. **Greek base text.** SBLGNT, CC BY 4.0, as the closest open text to the sample. Confirm, or supply a license for NA28 if the `Φάρες` spelling and the rest of that edition should be the base instead.
+2. **Trim size.** Decided: KDP hardcover, 7 × 10 in. The Stone Chumash is 8 × 9.5, which hardcover cannot print.
+3. **Facing pages.** Odd page Greek, even page English, same verse range. Confirm that this is the rule, including when a chapter opens and when a page is only a callout.
+4. **Who may edit.** Decided: owners and editors edit everything, including order. Viewers only read. There is no separate commenter role.
+5. **One project, how many books.** The schema allows several books in one project. Confirm that a project is a volume (Matthew, or Matthew plus an appendix) rather than the whole Bible.
+6. **Cantillation.** The stored Hebrew keeps the cantillation marks. The reader can hide them later. Confirm that the database should keep them.
+7. **Fonts.** Open fonts, not Segoe. Confirm, or provide faces that may be embedded in a commercial PDF.
+8. **Public projects.** Everything is members-only. Say if a project should be readable without an account.
+9. **Repository name.** This work is in a private draft. Publishing it, and replacing `github.com/austinmjames/drashx`, should wait until you name the repository and say when the current site should move.
