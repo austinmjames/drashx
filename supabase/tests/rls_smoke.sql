@@ -377,3 +377,109 @@ begin
     raise exception 'project delete removed the book catalog';
   end if;
 end $$;
+
+-- Talmud-shaped outline: edition → order → tractate → chapter → mishnah → line.
+-- This has to work without a book, chapter, or verse row.
+set role service_role;
+
+insert into public.works (
+  slug, title, language_code, direction, license, source_url, attribution, sort_order
+) values (
+  'bavli',
+  'Babylonian Talmud',
+  'he',
+  'rtl',
+  'pending',
+  'https://example.com/bavli',
+  'Outline fixture only. No Talmud text is imported.',
+  3
+);
+
+do $$
+declare
+  work bigint;
+  edition bigint;
+  seder bigint;
+  tractate bigint;
+  chapter bigint;
+  mishnah bigint;
+  line bigint;
+  levels integer;
+begin
+  select id into work from public.works where slug = 'bavli';
+
+  insert into public.sections (work_id, parent_id, kind, slug, title, sort_order)
+  values (work, null, 'edition', 'vilna', 'Vilna', 1)
+  returning id into edition;
+
+  insert into public.sections (work_id, parent_id, kind, slug, title, sort_order)
+  values (work, edition, 'order', 'moed', 'Moed', 1)
+  returning id into seder;
+
+  insert into public.sections (work_id, parent_id, kind, slug, title, sort_order)
+  values (work, seder, 'tractate', 'shabbat', 'Shabbat', 1)
+  returning id into tractate;
+
+  insert into public.sections (work_id, parent_id, kind, slug, title, sort_order)
+  values (work, tractate, 'chapter', '1', 'Chapter 1', 1)
+  returning id into chapter;
+
+  insert into public.sections (work_id, parent_id, kind, slug, title, sort_order)
+  values (work, chapter, 'mishnah', '1', 'Mishnah 1', 1)
+  returning id into mishnah;
+
+  insert into public.sections (work_id, parent_id, kind, slug, title, sort_order)
+  values (work, mishnah, 'line', '1', 'Line 1', 1)
+  returning id into line;
+
+  with recursive chain as (
+    select id, parent_id, 1 as depth
+    from public.sections
+    where id = line
+    union all
+    select s.id, s.parent_id, chain.depth + 1
+    from public.sections s
+    join chain on s.id = chain.parent_id
+  )
+  select max(chain.depth) into levels from chain;
+
+  if levels <> 6 then
+    raise exception 'section tree depth was %, expected 6', levels;
+  end if;
+
+  begin
+    update public.sections set parent_id = line where id = edition;
+    raise exception 'section cycle was accepted';
+  exception
+    when others then
+      if sqlerrm = 'section cycle was accepted'
+        or sqlerrm not like '%section parent cycle%' then
+        raise;
+      end if;
+  end;
+
+  begin
+    update public.sections
+    set work_id = (select id from public.works where slug = 'tanakh')
+    where id = line;
+    raise exception 'cross-work section was accepted';
+  exception
+    when others then
+      if sqlerrm = 'cross-work section was accepted'
+        or sqlerrm not like '%another work%' then
+        raise;
+      end if;
+  end;
+end $$;
+
+reset role;
+set role anon;
+
+do $$
+begin
+  if (select count(*) from public.sections) <> 6 then
+    raise exception 'anonymous client cannot read the section tree';
+  end if;
+end $$;
+
+reset role;

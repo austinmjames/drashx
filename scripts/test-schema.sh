@@ -19,6 +19,8 @@ fi
 "${PSQL[@]}" -d postgres -c "drop database if exists ${DB};"
 "${PSQL[@]}" -d postgres -c "create database ${DB};"
 "${PSQL[@]}" -d "$DB" -f "$ROOT/supabase/tests/auth_stub.sql"
-"${PSQL[@]}" -d "$DB" -f "$ROOT/supabase/migrations/20261212120000_core_schema.sql"
+for migration in "$ROOT"/supabase/migrations/*.sql; do
+  "${PSQL[@]}" -d "$DB" -f "$migration"
+done
 "${PSQL[@]}" -d "$DB" -f "$ROOT/supabase/tests/rls_smoke.sql"
 echo "Schema and RLS smoke test passed."

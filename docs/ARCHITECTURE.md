@@ -17,6 +17,7 @@ The old `austinmjames/drashx` app already downloads the Open Scriptures Hebrew B
 ```
 app/                         Next.js UI. Phase 1 is a single page.
 docs/ARCHITECTURE.md         this document
+docs/ROADMAP.md              release order and acceptance criteria
 supabase/migrations/         schema and row-level security
 supabase/tests/              local auth stub and RLS smoke test
 scripts/import-texts.ts      download, parse, write data/texts
@@ -31,7 +32,9 @@ Reference scripture is not stored in git as SQL. The import writes JSON, and `--
 
 ## Data model
 
-A **work** is a corpus: the Hebrew Bible, the New Testament, or a later non-canonical collection. Books, chapters, and verses hang off the work. Nothing in the schema assumes a fixed canon. A verse is identified by an OSIS-style id (`Gen.1.1`, `Matt.1.1`) and by chapter, number, and an optional suffix reserved for split verses.
+A **work** is a corpus: the Hebrew Bible, the New Testament, or a later non-canonical collection. Nothing in the schema assumes a fixed canon. For the Tanakh and the New Testament, books, chapters, and verses hang off the work. A verse is identified by an OSIS-style id (`Gen.1.1`, `Matt.1.1`) and by chapter, number, and an optional suffix reserved for split verses.
+
+That biblical spine is three levels deep, which is the wrong shape for a corpus such as the Talmud (work, then edition, order / seder, tractate, chapter, and further divisions). `sections` is an adjacency list on a work: `parent_id` is null at the root or points at another section of the same work, `kind` is an open token (`edition`, `order`, `tractate`, and whatever a later corpus needs), and a trigger rejects a parent cycle or a parent in another work. There is no depth limit. Sibling slug and sort order are unique. Reference texts stay world-readable. Commentary still hangs on `verses`; attaching a note to a section leaf is later work, and it does not require redesigning the outline. The table is `supabase/migrations/20261212180000_sections.sql`.
 
 `original_text` is the pointed Hebrew (vowels and cantillation kept) or the polytonic Greek. `omitted_in_base` marks a traditional verse number that the chosen critical edition does not print. SBLGNT omits Matthew 17:21, 18:11, and 23:14; the World English Bible still has them, so those rows exist with an empty Greek text and an English body. A project can comment on the omission.
 
@@ -163,18 +166,7 @@ There is no bleed. KDP's minimum outside margin with no bleed is 0.25 in; the pr
 
 ## Roadmap
 
-Each phase is one focused build. Do not start a phase by rebuilding an earlier one.
-
-1. **Done.** Schema, row-level security, text import for Genesis and Matthew, this document.
-2. **Done.** Email and password auth, a project list, create a project, and invites with Edit or View. The verse editor is still ahead.
-3. **Read a chapter.** Load Genesis and Matthew into Supabase. A read-only chapter page: Hebrew right to left, Greek, and the base English. This is where cantillation display (show or hide) gets decided in the UI.
-4. **Done for membership.** Book attachment and role changes are in the project page. The chapter reader is phase 3.
-5. **Edit the English.** Per-verse editing of `project_verse_translations`, saved for members with edit rights, read-only for everyone else.
-6. **Commentaries.** Create, edit, and delete lemma notes, box notes, and callouts, with footnotes, on one verse.
-7. **Reorder and live updates.** Drag to reorder within a verse. Subscribe to the Realtime publication so a second session sees the new order and the translation edits.
-8. **Introductions and articles.** Chapter and book introductions, and the appendix editor, including `{{fn:N}}` markers.
-9. **KDP hardcover PDF for Matthew.** The page composer and Playwright, preset `kdp-hardcover-7x10`, including the gutter for the page count and the 75–550 page warning. Check the opening against the sample: header, Greek then English facing pages, two columns, bottom footnotes.
-10. **Appendix PDF and DOCX.** Lettered footnotes per page, then a DOCX export that does not claim to match the pagination.
+Release order, scope, and acceptance criteria are in [ROADMAP.md](ROADMAP.md).
 
 ## Environment
 
