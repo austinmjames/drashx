@@ -1,0 +1,379 @@
+-- Membership and row-level security checks.
+-- The migration already seeds works, translations, and books.
+
+do $$
+begin
+  if (
+    select count(*)
+    from pg_publication_tables
+    where pubname = 'supabase_realtime'
+      and schemaname = 'public'
+      and tablename in (
+        'commentaries',
+        'commentary_footnotes',
+        'project_verse_translations',
+        'articles',
+        'article_footnotes',
+        'chapter_introductions',
+        'book_introductions'
+      )
+  ) <> 7 then
+    raise exception 'realtime publication is missing a project table';
+  end if;
+  if (select count(*) from public.books where osis_code in ('Gen', 'Matt')) <> 2 then
+    raise exception 'catalog seed is missing Genesis or Matthew';
+  end if;
+end $$;
+
+insert into auth.users (id) values
+  ('11111111-1111-4111-8111-111111111111'),
+  ('22222222-2222-4222-8222-222222222222'),
+  ('44444444-4444-4444-8444-444444444444'),
+  ('55555555-5555-4555-8555-555555555555'),
+  ('66666666-6666-4666-8666-666666666666');
+
+set role service_role;
+
+insert into public.chapters (book_id, number)
+select id, 1 from public.books where osis_code = 'Gen';
+
+insert into public.verses (chapter_id, number, osis_id, original_text)
+select c.id, 1, 'Gen.1.1', 'בראשית'
+from public.chapters c
+join public.books b on b.id = c.book_id
+where b.osis_code = 'Gen';
+
+insert into public.verses (chapter_id, number, osis_id, original_text)
+select c.id, 2, 'Gen.1.2', 'והארץ'
+from public.chapters c
+join public.books b on b.id = c.book_id
+where b.osis_code = 'Gen';
+
+insert into public.verse_translations (verse_id, translation_id, body)
+select v.id, t.id, 'In the beginning God created the heaven and the earth.'
+from public.verses v
+cross join public.translations t
+where v.osis_id = 'Gen.1.1' and t.slug = 'jps-1917';
+
+insert into public.verse_translations (verse_id, translation_id, body)
+select v.id, t.id, 'And the earth was waste and void.'
+from public.verses v
+cross join public.translations t
+where v.osis_id = 'Gen.1.2' and t.slug = 'jps-1917';
+
+reset role;
+
+select set_config('request.jwt.claim.sub', '11111111-1111-4111-8111-111111111111', false);
+select set_config('request.jwt.claims', '{"email":"owner@example.com"}', false);
+set role authenticated;
+
+insert into public.projects (slug, title, owner_id)
+values ('numash', 'Numash', '11111111-1111-4111-8111-111111111111');
+
+insert into public.project_books (project_id, book_id)
+select p.id, b.id
+from public.projects p
+cross join public.books b
+where p.slug = 'numash' and b.osis_code = 'Gen';
+
+insert into public.project_invites (project_id, email, role, invited_by)
+select id, 'editor@example.com', 'editor', '11111111-1111-4111-8111-111111111111'
+from public.projects where slug = 'numash';
+
+insert into public.project_invites (project_id, email, role, invited_by)
+select id, 'viewer@example.com', 'viewer', '11111111-1111-4111-8111-111111111111'
+from public.projects where slug = 'numash';
+
+insert into public.project_invites (project_id, email, role, invited_by)
+select id, 'stranger@example.com', 'viewer', '11111111-1111-4111-8111-111111111111'
+from public.projects where slug = 'numash';
+
+insert into public.project_invites (project_id, email, role, invited_by)
+select id, 'auto@example.com', 'editor', '11111111-1111-4111-8111-111111111111'
+from public.projects where slug = 'numash';
+
+do $$
+begin
+  insert into public.project_invites (project_id, email, role, invited_by)
+  select id, 'nope@example.com', 'commenter', '11111111-1111-4111-8111-111111111111'
+  from public.projects where slug = 'numash';
+  raise exception 'commenter invite was stored';
+exception
+  when check_violation then
+    null;
+end $$;
+
+reset role;
+
+select set_config('request.jwt.claim.sub', '22222222-2222-4222-8222-222222222222', false);
+select set_config('request.jwt.claims', '{"email":"editor@example.com"}', false);
+set role authenticated;
+select public.accept_project_invite(token)
+from public.project_invites
+where email = 'editor@example.com';
+reset role;
+
+select set_config('request.jwt.claim.sub', '44444444-4444-4444-8444-444444444444', false);
+select set_config('request.jwt.claims', '{"email":"viewer@example.com"}', false);
+set role authenticated;
+select public.accept_project_invite(token)
+from public.project_invites
+where email = 'viewer@example.com';
+reset role;
+
+select set_config(
+  'smoke.stranger_token',
+  (select token from public.project_invites where email = 'stranger@example.com'),
+  false
+);
+select set_config('request.jwt.claim.sub', '55555555-5555-4555-8555-555555555555', false);
+select set_config('request.jwt.claims', '{"email":"outsider@example.com"}', false);
+set role authenticated;
+
+do $$
+begin
+  perform public.accept_project_invite(current_setting('smoke.stranger_token'));
+  raise exception 'outsider accepted a stranger invite';
+exception
+  when others then
+    if sqlerrm = 'outsider accepted a stranger invite'
+      or sqlerrm not like '%invite email does not match%' then
+      raise;
+    end if;
+end $$;
+
+do $$
+begin
+  if (select count(*) from public.projects) <> 0 then
+    raise exception 'outsider can see projects';
+  end if;
+  if (select count(*) from public.verses) <> 2 then
+    raise exception 'reference verses should stay public';
+  end if;
+end $$;
+
+reset role;
+
+select set_config('request.jwt.claim.sub', '66666666-6666-4666-8666-666666666666', false);
+select set_config('request.jwt.claims', '{"email":"auto@example.com"}', false);
+set role authenticated;
+
+do $$
+declare
+  accepted integer;
+begin
+  accepted := public.accept_my_invites();
+  if accepted <> 1 then
+    raise exception 'accept_my_invites returned %', accepted;
+  end if;
+  if (
+    select role from public.project_members
+    where user_id = '66666666-6666-4666-8666-666666666666'
+  ) <> 'editor' then
+    raise exception 'automatic invite did not grant edit access';
+  end if;
+end $$;
+
+reset role;
+
+select set_config('request.jwt.claim.sub', '22222222-2222-4222-8222-222222222222', false);
+select set_config('request.jwt.claims', '{"email":"editor@example.com"}', false);
+set role authenticated;
+
+do $$
+declare
+  inserted integer;
+  updated integer;
+begin
+  inserted := public.seed_project_book(
+    (select id from public.projects where slug = 'numash'),
+    (select id from public.books where osis_code = 'Gen')
+  );
+  if inserted <> 2 then
+    raise exception 'seed inserted % verses', inserted;
+  end if;
+  inserted := public.seed_project_book(
+    (select id from public.projects where slug = 'numash'),
+    (select id from public.books where osis_code = 'Gen')
+  );
+  if inserted <> 0 then
+    raise exception 'second seed inserted % verses', inserted;
+  end if;
+
+  update public.projects
+  set description = 'Edited by an editor'
+  where slug = 'numash';
+  get diagnostics updated = row_count;
+  if updated <> 1 then
+    raise exception 'editor could not update the project';
+  end if;
+end $$;
+
+insert into public.commentaries (
+  project_id, verse_id, author_id, sort_order, kind, lemma, body
+)
+select p.id, v.id, '22222222-2222-4222-8222-222222222222', 0, 'lemma', 'In the beginning',
+  'The opening words.{{fn:1}}'
+from public.projects p
+cross join public.verses v
+where p.slug = 'numash' and v.osis_id = 'Gen.1.1';
+
+insert into public.commentary_footnotes (commentary_id, sort_order, body)
+select c.id, 1, 'Genesis 1:1'
+from public.commentaries c
+where c.lemma = 'In the beginning';
+
+update public.project_verse_translations
+set body = 'In the beginning God created the sky and the earth.'
+where verse_id = (select id from public.verses where osis_id = 'Gen.1.1');
+
+insert into public.articles (project_id, author_id, title, sort_order, body)
+select id, '22222222-2222-4222-8222-222222222222', 'The Birth of Jesus', 0, 'Section one.{{fn:1}}'
+from public.projects where slug = 'numash';
+
+reset role;
+
+select set_config('request.jwt.claim.sub', '44444444-4444-4444-8444-444444444444', false);
+select set_config('request.jwt.claims', '{"email":"viewer@example.com"}', false);
+set role authenticated;
+
+do $$
+declare
+  updated integer;
+begin
+  if (select count(*) from public.commentaries) <> 1 then
+    raise exception 'viewer cannot read the commentary';
+  end if;
+  if (select description from public.projects where slug = 'numash') <> 'Edited by an editor' then
+    raise exception 'viewer cannot read the project';
+  end if;
+
+  update public.projects set description = 'viewer rewrite' where slug = 'numash';
+  get diagnostics updated = row_count;
+  if updated <> 0 then
+    raise exception 'viewer edited the project';
+  end if;
+
+  update public.project_verse_translations
+  set body = 'changed by a viewer'
+  where project_id = (select id from public.projects where slug = 'numash');
+  get diagnostics updated = row_count;
+  if updated <> 0 then
+    raise exception 'viewer edited the translation';
+  end if;
+
+  update public.commentaries set body = 'taken over' where lemma = 'In the beginning';
+  get diagnostics updated = row_count;
+  if updated <> 0 then
+    raise exception 'viewer rewrote a commentary';
+  end if;
+end $$;
+
+do $$
+begin
+  perform public.seed_project_book(
+    (select id from public.projects where slug = 'numash'),
+    (select id from public.books where osis_code = 'Gen')
+  );
+  raise exception 'viewer was allowed to seed';
+exception
+  when others then
+    if sqlerrm = 'viewer was allowed to seed'
+      or sqlerrm not like '%not allowed%' then
+      raise;
+    end if;
+end $$;
+
+do $$
+begin
+  insert into public.commentaries (
+    project_id, verse_id, author_id, sort_order, kind, body
+  )
+  select p.id, v.id, '44444444-4444-4444-8444-444444444444', 1, 'note', 'A viewer note.'
+  from public.projects p
+  cross join public.verses v
+  where p.slug = 'numash' and v.osis_id = 'Gen.1.1';
+  raise exception 'viewer created a commentary';
+exception
+  when insufficient_privilege then
+    null;
+end $$;
+
+do $$
+begin
+  insert into public.articles (project_id, author_id, title, sort_order, body)
+  select id, '44444444-4444-4444-8444-444444444444', 'Not allowed', 0, 'A viewer wrote an article.'
+  from public.projects where slug = 'numash';
+  raise exception 'viewer created an article';
+exception
+  when insufficient_privilege then
+    null;
+end $$;
+
+reset role;
+
+set role anon;
+
+do $$
+begin
+  if (select count(*) from public.verses) <> 2 then
+    raise exception 'anon cannot read scripture';
+  end if;
+  begin
+    perform 1 from public.commentaries;
+    raise exception 'anon can read project notes';
+  exception
+    when insufficient_privilege then
+      null;
+  end;
+end $$;
+
+reset role;
+
+select set_config('request.jwt.claim.sub', '11111111-1111-4111-8111-111111111111', false);
+select set_config('request.jwt.claims', '{"email":"owner@example.com"}', false);
+set role authenticated;
+
+do $$
+begin
+  if (
+    select body from public.project_verse_translations pvt
+    join public.verses v on v.id = pvt.verse_id
+    where v.osis_id = 'Gen.1.1'
+  ) <> 'In the beginning God created the sky and the earth.' then
+    raise exception 'editor translation edit did not stick';
+  end if;
+  if (select count(*) from public.commentary_footnotes) <> 1 then
+    raise exception 'editor footnote is missing';
+  end if;
+
+  delete from public.project_members
+  where user_id = '11111111-1111-4111-8111-111111111111';
+  raise exception 'last owner was removed';
+exception
+  when others then
+    if sqlerrm = 'last owner was removed'
+      or sqlerrm not like '%project must keep an owner%' then
+      raise;
+    end if;
+end $$;
+
+delete from public.projects where slug = 'numash';
+
+reset role;
+
+do $$
+begin
+  if (select count(*) from public.projects) <> 0 then
+    raise exception 'project delete left a project row';
+  end if;
+  if (select count(*) from public.commentaries) <> 0 then
+    raise exception 'project delete left commentaries';
+  end if;
+  if (select count(*) from public.verses) <> 2 then
+    raise exception 'project delete removed scripture';
+  end if;
+  if (select count(*) from public.books) < 66 then
+    raise exception 'project delete removed the book catalog';
+  end if;
+end $$;

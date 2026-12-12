@@ -1,0 +1,49 @@
+{
+  "generatedAt": "2026-12-12T05:26:40.097Z",
+  "works": [
+    {
+      "slug": "tanakh",
+      "title": "Hebrew Bible",
+      "languageCode": "hbo",
+      "direction": "rtl",
+      "license": "cc-by-4.0",
+      "sourceUrl": "https://github.com/openscriptures/morphhb",
+      "attribution": "Hebrew text from the Open Scriptures Hebrew Bible (CC BY 4.0), \"Original work of the Open Scriptures Hebrew Bible available at https://github.com/openscriptures/morphhb\". The underlying Westminster Leningrad Codex is in the public domain. Reading text uses qere where the source marks a ketiv/qere pair, and joins prefixed morphemes.",
+      "baseTranslation": {
+        "slug": "jps-1917",
+        "title": "The Holy Scriptures: A New Translation (JPS 1917)",
+        "languageCode": "en",
+        "license": "public-domain",
+        "sourceUrl": "https://www.sefaria.org",
+        "attribution": "English text of the Hebrew Bible is The Holy Scriptures: A New Translation (JPS 1917), which is in the public domain. Retrieved from Sefaria."
+      },
+      "books": [
+        {
+          "file": "tanakh/genesis.json"
+        }
+      ]
+    },
+    {
+      "slug": "nt",
+      "title": "New Testament",
+      "languageCode": "grc",
+      "direction": "ltr",
+      "license": "cc-by-4.0",
+      "sourceUrl": "https://github.com/LogosBible/SBLGNT",
+      "attribution": "Greek text is the SBL Greek New Testament, copyright 2010 Society of Biblical Literature and Logos Bible Software, used under CC BY 4.0. https://github.com/LogosBible/SBLGNT",
+      "baseTranslation": {
+        "slug": "web",
+        "title": "World English Bible",
+        "languageCode": "en",
+        "license": "public-domain",
+        "sourceUrl": "https://github.com/TehShrike/world-english-bible",
+        "attribution": "English text of the New Testament is the World English Bible, which is in the public domain. JSON text from https://github.com/TehShrike/world-english-bible."
+      },
+      "books": [
+        {
+          "file": "nt/matthew.json"
+        }
+      ]
+    }
+  ]
+}

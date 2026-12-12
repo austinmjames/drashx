@@ -1,0 +1,73 @@
+import Link from "next/link";
+import { redirect } from "next/navigation";
+import { Suspense } from "react";
+import { NotConfigured } from "@/app/components/not-configured";
+import { supabaseEnv } from "@/lib/supabase/env";
+import { currentUser } from "@/lib/supabase/server";
+
+export default function InvitePage({ params }: { params: Promise<{ token: string }> }) {
+  return (
+    <Suspense fallback={<main className="mx-auto w-full max-w-md px-6 py-16">Loading…</main>}>
+      <Invite params={params} />
+    </Suspense>
+  );
+}
+
+async function Invite({ params }: { params: Promise<{ token: string }> }) {
+  const { token } = await params;
+  if (!supabaseEnv().configured) {
+    return (
+      <main className="mx-auto w-full max-w-md px-6 py-16">
+        <NotConfigured />
+      </main>
+    );
+  }
+
+  const { supabase, user } = await currentUser();
+  const next = `/invite/${token}`;
+  if (!supabase || !user) {
+    return (
+      <main className="mx-auto flex w-full max-w-md flex-col gap-4 px-6 py-16">
+        <h1 className="text-2xl font-semibold">Project invite</h1>
+        <p className="text-sm leading-6">
+          Log in or register with the email address this invite was sent to. The invite is
+          accepted when that account signs in.
+        </p>
+        <p className="text-sm">
+          <Link className="underline" href={`/login?next=${encodeURIComponent(next)}`}>
+            Log in
+          </Link>
+          {" · "}
+          <Link className="underline" href={`/register?next=${encodeURIComponent(next)}`}>
+            Register
+          </Link>
+        </p>
+      </main>
+    );
+  }
+
+  const { data: projectId, error } = await supabase.rpc("accept_project_invite", {
+    p_token: token,
+  });
+  if (!error && projectId) {
+    const { data: project } = await supabase
+      .from("projects")
+      .select("slug")
+      .eq("id", projectId)
+      .maybeSingle();
+    redirect(project?.slug ? `/projects/${project.slug}` : "/projects");
+  }
+
+  await supabase.rpc("accept_my_invites");
+  return (
+    <main className="mx-auto flex w-full max-w-md flex-col gap-4 px-6 py-16">
+      <h1 className="text-2xl font-semibold">Invite</h1>
+      <p className="text-sm leading-6 text-red-700 dark:text-red-400">
+        {error?.message ?? "This invite could not be accepted."}
+      </p>
+      <Link href="/projects" className="text-sm underline">
+        Back to projects
+      </Link>
+    </main>
+  );
+}
