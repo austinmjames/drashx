@@ -90,12 +90,14 @@ Reference texts stay world-readable, so `verse_tokens` is readable by anonymous 
 
 Added Dec 12, 2026 (Austin). Small and self-contained, so it can ship any time after R2.
 
-**Scope.** A reader options menu with three settings: layout (side by side, or stacked like Sefaria's stacked reader, with the original above the translation for each verse), Hebrew vowel points (niqqud) on or off, and cantillation marks (te'amim) on or off.
+**Scope.** A reader options menu with these settings: font size, light/dark/system theme, layout (side by side, or stacked like Sefaria's stacked reader, with the original above the translation for each verse), Hebrew vowel points (niqqud) on or off, and cantillation marks (te'amim) on or off.
 
 **Acceptance.**
 
 - Side by side puts the original and the translation in two columns per verse. Stacked puts the translation directly under the original for each verse. Phones always use stacked.
 - Vowels off strips niqqud (U+05B0–U+05BC, U+05C1–U+05C2, U+05C7) for display only. Cantillation off strips the accents (U+0591–U+05AF). The two settings are independent, so a reader can keep vowels and hide cantillation. Maqaf and sof pasuq stay.
+- Font size has at least five steps (or a slider). It scales the original and the translation together, with an optional separate size for the original. Line height adjusts with it, and layout doesn't break at the largest size on a phone.
+- Theme offers Light, Dark and System (follows the device). Dark mode covers every page, not just the reader, with readable contrast for Hebrew points and cantillation (WCAG AA). The theme is applied before first paint, so there's no white flash.
 - Settings stick: in local storage for visitors, on the profile for signed-in users, and they apply across every book and chapter.
 - The stored text never changes. Stripping happens at render time, and word study (R2b) still sees the full pointed word.
 
@@ -165,6 +167,8 @@ Added Dec 12, 2026 (Austin). Ship early. It's cheap, and every public chapter pa
 - **Search Console:** www.drashx.com is verified as a Domain property (DNS TXT) or URL-prefix property (meta tag in the root layout). `sitemap.xml` is submitted. drashx.com and the www version resolve to one canonical host.
 - **Sitemap and robots:** `app/sitemap.ts` lists the home page, the book browser, every book, and every `/read/[book]/[chapter]`, split into sitemap index files if needed. `robots.txt` allows those and blocks `/app`, `/api`, `/invite`, auth pages and private project pages.
 - **Metadata:** each chapter page has a unique title and description (for example "Genesis 1 — Hebrew & English (JPS 1917) | DrashX") that use the first verse, a canonical URL, hreflang only if translations are ever localized, and Open Graph and Twitter cards with a generated OG image (`next/og`) showing the book, chapter and an opening verse.
+- **Pretty URLs:** readable, stable, shareable links: `/genesis/1`, `/genesis/1/1` or `/genesis/1#1` for a verse, `/genesis/1/1-5` for a range, `/matthew/5`; alias paths (`/bereishit/1`, `/gen/1`, `/mt/5`) redirect with a 301 to the canonical one; book browser paths like `/tanakh/torah/genesis`; projects at `/p/[project-slug]` with readable slugs instead of UUIDs; old `/read/...` links keep working through redirects.
+- **Rich link previews:** every shareable URL (chapter, verse, verse range, published commentary, project invite and the home page) unfurls in iMessage, WhatsApp, X, Facebook, Slack, Discord and LinkedIn with a branded, marketing-quality card. That means a generated OG image (DrashX logo, the verse in Hebrew or Greek and English, book and chapter) and a title and description written to invite clicks. Invite links show "Austin invited you to collaborate on [Project]" without leaking private content. Check it with each platform's preview debugger.
 - **Structured data:** JSON-LD `WebSite` with `SearchAction` (so Google can show a site search box), `BreadcrumbList` (Tanakh > Torah > Genesis > 1), and `Book`/`Chapter` where it fits.
 - **Rendering:** the first chapter and its text are server-rendered HTML, not client-only, so crawlers see the scripture. Infinite scroll updates the URL (`history.replaceState`) to the chapter in view, and each chapter keeps a real crawlable link to the next and previous one.
 - **Speed:** Core Web Vitals pass on mobile (LCP < 2.5s, CLS < 0.1, INP < 200ms). Fonts are subset and preloaded.
@@ -279,6 +283,7 @@ Added Dec 12, 2026 (Austin). After core functionality is in (R1–R6).
 
 - The hero shows the product in use (stacked reader with commentary), not stock art. There are at least four feature sections, each with a screenshot or GIF captured from the live app.
 - The page loads fast on phones, so GIFs become compressed video with poster images.
+- Social and brand presence: reserve the DrashX handle now (before launch) on X, Instagram, Facebook, Threads, YouTube, TikTok and LinkedIn, plus Bluesky. Consistent logo, banner and bio linking to drashx.com. The site footer links to them, and the JSON-LD `Organization` uses `sameAs`. Launch content: short clips of the reader and word study, a verse of the day post (could be automated from the site), and release notes. Austin creates the accounts himself, since they need his phone and email verification. DrashX Buddy drafts the bios, banners and posts.
 - The pricing page lists Free and paid tiers with what each includes, matching what L3 enforces.
 
 **Paid tiers.** Decided Dec 12, 2026 (Austin): Free includes only 1 collaborator, to push people toward subscribing. Exact prices are not set yet.
