@@ -109,7 +109,7 @@ Added Dec 12, 2026 (Austin).
 
 **Acceptance.**
 
-- Sign-up requires full name, email and password. Religion is a select (for example Jewish, Christian, Muslim, Latter-day Saint, Other, Prefer not to say) and can be changed later on the profile page.
+- Sign-up requires full name, email and password. Religion is a select with exactly these options: Jewish, Catholic, Protestant, Muslim, Latter-day Saint, None, Other. It can be changed later on the profile page, and it sets the starting library (R2e).
 - The profile page edits name and religion and shows the email. Settings holds the reader options (R2c) and, later, notification preferences.
 - The profile icon shows initials when there is no avatar. On phones the dropdown opens as a sheet.
 - Existing accounts without a name or religion are asked once after sign-in, and can skip.
@@ -126,11 +126,16 @@ Added Dec 12, 2026 (Austin).
 
 - The browser lists every category the site carries, with subcategories and books, and anyone can open any book from it whether or not it's in their library.
 - "Add to library" works on a whole category, a subcategory or one book. Hiding a book inside an added category removes just that book. Both can be undone.
-- A new account's library is the Tanakh only. Visitors see the Tanakh and can browse everything.
+- Every category is tagged with the religions it belongs to. A new account's starting library is every category tagged with their religion:
+  - None and Other: the Tanakh only.
+  - Jewish: Jewish-tagged categories (Tanakh, plus Talmud, Pirkei Avot and so on as they're loaded).
+  - Catholic, Protestant and Latter-day Saint: Tanakh (as the Old Testament) plus the New Testament and their own tagged categories. That's the deuterocanon for Catholic and the Book of Mormon plus D&C for Latter-day Saint.
+  - Muslim: only the Quran and Muslim-tagged categories. The Tanakh is left out.
+- Changing religion later offers to reset the library to that religion's defaults, and never removes books without asking. Visitors see the Tanakh and can browse everything.
 - The reader's book picker, search suggestions and infinite scroll across books follow the library order, and search still finds any book by name (with a note that it isn't in your library).
 - Categories whose text isn't loaded yet show as "coming soon" instead of being hidden.
 
-**Schema and architecture.** Add `categories` (id, parent_id, slug, name, sort) as a tree, with `works` and `books` linked to a category. The Tanakh splits into Torah, Nevi'im and Ketuvim, and the New Testament into Gospels, Acts, Epistles and Revelation. Add `user_library_items` (user_id, category_id or book_id, action include or exclude), with RLS so users see only their own rows. Each new corpus needs a text with a license we can publish: Apocrypha from KJV/WEB, the Didache, Pirkei Avot (Sefaria CC sources), the Talmud (Sefaria, William Davidson edition, CC BY-NC; check the terms), a public-domain Quran translation, and the 1830 Book of Mormon plus D&C (public domain). Corpora that don't fit book/chapter/verse (Talmud) wait on L2's `sections` tree. The browser itself and the library ship first with the Tanakh and NT, plus whatever verse-shaped corpora are loaded.
+**Schema and architecture.** Add `categories` (id, parent_id, slug, name, sort) as a tree, with `category_religions` (category_id, religion) for the tags that seed each religion's default library, with `works` and `books` linked to a category. The Tanakh splits into Torah, Nevi'im and Ketuvim, and the New Testament into Gospels, Acts, Epistles and Revelation. Add `user_library_items` (user_id, category_id or book_id, action include or exclude), with RLS so users see only their own rows. Each new corpus needs a text with a license we can publish: Apocrypha from KJV/WEB, the Didache, Pirkei Avot (Sefaria CC sources), the Talmud (Sefaria, William Davidson edition, CC BY-NC; check the terms), a public-domain Quran translation, and the 1830 Book of Mormon plus D&C (public domain). Corpora that don't fit book/chapter/verse (Talmud) wait on L2's `sections` tree. The browser itself and the library ship first with the Tanakh and NT, plus whatever verse-shaped corpora are loaded.
 
 ## R3 — Commentary and footnotes
 
