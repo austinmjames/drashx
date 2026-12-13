@@ -288,7 +288,7 @@ After R3. Collaborators talk about a commentary without changing the note that w
 
 **Schema and architecture.** Uses `project_verse_translations` and `seed_project_book`, which inserts with `on conflict do nothing`. Depends on R2 so there is a chapter to edit. The column already exists; this release is the editor.
 
-## R6 — KDP hardcover export
+## R6 — KDP hardcover export (choice of size and margins)
 
 **Scope.** Export a print-ready PDF at the KDP hardcover trim of 7 × 10 inches. The user chooses which books and chapters to include, and which of these layers to include, in any combination:
 
@@ -297,18 +297,24 @@ After R3. Collaborators talk about a commentary without changing the note that w
 - commentary and translation
 - original text, translation, and commentary (with footnotes)
 
-If the composed book is under 75 pages or over 550 pages, the export warns that it falls outside KDP hardcover limits. The inside gutter follows the page-count steps already in `lib/print.ts`.
+**Export options (Austin, Dec 13, 2026).** The user also picks:
+
+- **Book size:** any KDP hardcover trim: 5.5 × 8.5, 6 × 9, 6.14 × 9.21, 7 × 10 (default, closest to the Stone Chumash) and 8.25 × 11 inches.
+- **Margins:** **Standard** (default; the style guide's roomier book margins: 0.75 in outside, 0.75–0.85 in top and bottom, inside gutter 0.85 / 0.95 / 1.05 / 1.15 in by page-count band) or **Minimal** (KDP minimums, fewer pages and a lower print cost: 0.5 in outside, top and bottom, gutter 0.375 / 0.5 / 0.625 / 0.75 in by page-count band).
+
+The export preview shows the estimated page count for the chosen size and margins before rendering. If the composed book is under 75 pages or over 550 pages, the export warns that it falls outside KDP hardcover limits. The gutter follows the page-count steps for the chosen margin preset.
 
 **Acceptance.**
 
-- The four combinations above each produce a 7 × 10 inch PDF with no bleed.
+- The four combinations above each produce a PDF at the chosen trim size with no bleed, in both margin presets.
+- Changing the size or margins updates the page estimate, and the PDF page size and margins match the choice exactly (checked by `scripts/verify-print.ts` for every trim and preset).
 - Deselecting a book or a chapter omits it. Selecting a chapter includes its verses and, when commentary is on, the notes and footnotes for those verses.
 - A result under 75 pages warns that KDP hardcover needs at least 75. A result over 550 pages warns that the book has to be split. The warning names the page count.
 - Hebrew inside an English sentence and polytonic Greek are shaped, and the fonts are embedded.
 - Footnote numbers are assigned for the page. They are not read from a stored glyph.
-- Choosing books, chapters, and layers, and starting the export, is a desktop screen. A phone does not have to run that setup.
+- Choosing books, chapters, layers, size and margins, and starting the export, is a desktop screen. A phone does not have to run that setup.
 
-**Schema and architecture.** Reads `verses.original_text`, `project_verse_translations`, `commentaries`, and `commentary_footnotes`, limited by `project_books` and the chosen chapters. The trim, the 75–550 page warning, and the gutter table are `kdp-hardcover-7x10` in `lib/print.ts`. The page composer (measure-and-repeat in Chromium, then Playwright) is this release. Depends on R3 and R5 for the layers a full export includes. No new table is required for the first export.
+**Schema and architecture.** Reads `verses.original_text`, `project_verse_translations`, `commentaries`, and `commentary_footnotes`, limited by `project_books` and the chosen chapters. `lib/print.ts` holds one preset per KDP hardcover trim, each with Standard and Minimal margin tables and the 75–550 page warning. The current `kdp-hardcover-7x10` minimum table becomes the 7 × 10 Minimal preset. The chosen size and margins are saved per project as the default for the next export. The page composer (measure-and-repeat in Chromium, then Playwright) is this release. Depends on R3 and R5 for the layers a full export includes. No new table is required for the first export.
 
 ## Later
 
