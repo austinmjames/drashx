@@ -190,6 +190,22 @@ Added Dec 12, 2026 (Austin). Ship early. It's cheap, and every public chapter pa
 
 **Schema and architecture.** No database changes. Environment variables `NEXT_PUBLIC_GA_MEASUREMENT_ID`, `GOOGLE_SITE_VERIFICATION` and `SENTRY_DSN` go in Vercel. Search Console and Analytics are also connected to Austin's Google account in Grok Bot, so property creation, sitemap submission and reporting can be done from there.
 
+## R2h — Logo, favicon and brand basics
+
+Added Dec 12, 2026 (Austin). Early, because the social profiles, link preview cards (R2g) and marketing page (L0) all need it.
+
+**Scope.** A DrashX logo (wordmark plus a standalone mark), a favicon and app icon set, and a small brand sheet.
+
+**Acceptance.**
+
+- The logo comes in full color, one-color, and reversed versions for dark mode, as SVG plus PNG exports. The mark stays legible at 16 px.
+- Favicons: `favicon.ico` (16/32/48), `icon.svg`, `apple-touch-icon.png` (180), Android/PWA icons (192/512, maskable) and `site.webmanifest`, using the Next.js `app/icon` conventions. They're checked on light and dark browser tabs.
+- The site header, OG card template and emails use the logo. Austin picks the final logo from 3–4 concepts.
+- The brand sheet covers the colors (light and dark), the type (Gentium Plus or Noto Serif Hebrew for scripture, plus a UI font), logo clear space and minimum size. It lives in `docs/BRAND.md`.
+- Social kit: profile images and banners sized for X, Instagram, Facebook, YouTube, LinkedIn, TikTok and Bluesky.
+
+**Schema and architecture.** No database changes. Assets go in `public/brand/` and `app/` icon files.
+
 ## R3 — Commentary and footnotes
 
 **Scope.** On each verse, members with edit access write more than one commentary. Each commentary has its own footnotes. Viewers can read them and cannot change them.
