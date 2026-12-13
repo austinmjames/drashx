@@ -15,6 +15,18 @@ These stay on a desktop layout: KDP export setup, drag reorder (a phone may offe
 - At a phone width, each phone-list capability that the release adds is reachable and usable.
 - A desktop-only capability does not have to be fully usable on a phone. Project and member administration can be viewed there and is not edited there.
 
+## Every release — skeleton loaders
+
+Added Dec 12, 2026 (Austin). Every page or panel that waits on data shows a skeleton loader (gray shapes in the layout of the content that's coming) instead of a spinner or a blank screen. That includes the reader (verse-shaped lines, Hebrew right-aligned), chapters loading in the infinite scroll, word study popovers, commentary and comment threads, project lists, the book browser, notifications and the export preview.
+
+**Acceptance.**
+
+- Skeletons match the final layout closely enough that nothing jumps when content arrives (CLS stays under 0.1).
+- They use Next.js `loading.tsx` and Suspense boundaries for routes, and a shared `<Skeleton>` component for client fetches. A gentle shimmer animation is turned off under `prefers-reduced-motion`.
+- They work in light and dark themes and at phone width.
+- Content that's already cached shows immediately, with no flash of skeleton. Skeletons appear only after about 150 ms.
+- The first release that adds this retrofits the existing R1 and R2 pages.
+
 ## R1 — Welcome, account, project, invite
 
 This release.
