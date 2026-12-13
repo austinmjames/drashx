@@ -137,6 +137,23 @@ Added Dec 12, 2026 (Austin).
 
 **Schema and architecture.** Add `categories` (id, parent_id, slug, name, sort) as a tree, with `category_religions` (category_id, religion) for the tags that seed each religion's default library, with `works` and `books` linked to a category. The Tanakh splits into Torah, Nevi'im and Ketuvim, and the New Testament into Gospels, Acts, Epistles and Revelation. Add `user_library_items` (user_id, category_id or book_id, action include or exclude), with RLS so users see only their own rows. Each new corpus needs a text with a license we can publish: Apocrypha from KJV/WEB, the Didache, Pirkei Avot (Sefaria CC sources), the Talmud (Sefaria, William Davidson edition, CC BY-NC; check the terms), a public-domain Quran translation, and the 1830 Book of Mormon plus D&C (public domain). Corpora that don't fit book/chapter/verse (Talmud) wait on L2's `sections` tree. The browser itself and the library ship first with the Tanakh and NT, plus whatever verse-shaped corpora are loaded.
 
+## R2f — Legal pages and acceptance
+
+Added Dec 12, 2026 (Austin). Ship with or right after R2d (account and profile), and before inviting people outside the family.
+
+**Scope.** Privacy Policy, Terms of Service, an Acceptable Use and content policy (user commentary is user content), a copyright notice with the text attributions from `data/texts/NOTICE.md`, and a cookie notice if analytics are added. Onboarding has a required acceptance step.
+
+**Acceptance.**
+
+- `/legal/privacy`, `/legal/terms`, `/legal/acceptable-use` and `/legal/attributions` are public and linked in the footer.
+- Sign-up cannot finish without ticking "I agree to the Terms and Privacy Policy" (unticked by default). Existing accounts see a one-time acceptance screen.
+- Each acceptance records the user, the document, its version and the time. When a document's version changes, users are asked to accept again at next sign-in.
+- The terms cover: users own their commentary and grant DrashX a license to host and display it to their collaborators; project owners control access; account deletion and data export; age minimum (13+, or 16+ in the EU); no warranty on translations or lexicon data; DMCA contact.
+- The privacy policy covers what is collected (name, email, religion, which is sensitive data that is optional and used only to set the default library), Supabase and Vercel as processors, no sale of data, and how to delete an account.
+- The texts are drafted from standard templates and marked for Austin's review. They are not legal advice, and a lawyer should look before paid tiers launch.
+
+**Schema and architecture.** `legal_documents` (slug, version, published_at, body) and `legal_acceptances` (user_id, slug, version, accepted_at), with RLS so users see only their own acceptances.
+
 ## R3 — Commentary and footnotes
 
 **Scope.** On each verse, members with edit access write more than one commentary. Each commentary has its own footnotes. Viewers can read them and cannot change them.
@@ -231,6 +248,24 @@ If the composed book is under 75 pages or over 550 pages, the export warns that 
 ## Later
 
 These come after R6. R2b, the word-study popover, is part of the reader sequence above. Each item names what it needs.
+
+### L0 — Marketing homepage and paid tiers
+
+Added Dec 12, 2026 (Austin). After core functionality is in (R1–R6).
+
+**Scope.** Rebuild the welcome page as a marketing page: real screenshots and short GIFs or looping videos of the reader, word study, commentary, collaboration and the KDP export, plus clear calls to sign up. Add a pricing page once the tiers below are decided. This feeds L3 (billing).
+
+**Acceptance.**
+
+- The hero shows the product in use (stacked reader with commentary), not stock art. There are at least four feature sections, each with a screenshot or GIF captured from the live app.
+- The page loads fast on phones, so GIFs become compressed video with poster images.
+- The pricing page lists Free and paid tiers with what each includes, matching what L3 enforces.
+
+**Paid tiers.** To be decided with Austin. The starting proposal is in the "Paid tier proposal" note below and still needs his decision.
+
+- Free: reading every loaded text, word study, search, a personal library, 1 project with up to 2 collaborators, commentary, comments, and PDF export with a watermark or limited pages.
+- Pro (per project, monthly or yearly): unlimited collaborators, full KDP hardcover export (print-ready interior and cover template), clean PDF export, translation editing, intros, version history, and priority support.
+- Possible add-ons: a one-time "print this book" export purchase instead of a subscription; a team or congregation plan covering many projects.
 
 ### L1 — PDF beyond the KDP limit
 
