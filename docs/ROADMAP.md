@@ -261,7 +261,7 @@ Added Dec 12, 2026 (Austin). After core functionality is in (R1–R6).
 - The page loads fast on phones, so GIFs become compressed video with poster images.
 - The pricing page lists Free and paid tiers with what each includes, matching what L3 enforces.
 
-**Paid tiers.** To be decided with Austin. Decided Dec 12, 2026 (Austin): Free includes only 1 collaborator, to push people toward subscribing. Exact prices are not set yet.
+**Paid tiers.** Decided Dec 12, 2026 (Austin): Free includes only 1 collaborator, to push people toward subscribing. Exact prices are not set yet.
 
 - Free: reading every loaded text, word study, search, a personal library, 1 project with 1 collaborator, commentary, comments, and PDF export with a watermark or limited pages.
 - Pro (per project, monthly or yearly): unlimited collaborators, full KDP hardcover export (print-ready interior and cover template), clean PDF export, translation editing, intros, version history, and priority support.
