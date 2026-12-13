@@ -1,0 +1,841 @@
+{
+  "osis": "Phil",
+  "slug": "philippians",
+  "title": "Philippians",
+  "abbreviation": "Phil",
+  "sortOrder": 11,
+  "verses": [
+    {
+      "osisId": "Phil.1.1",
+      "chapter": 1,
+      "number": 1,
+      "original": "Παῦλος καὶ Τιμόθεος δοῦλοι Χριστοῦ Ἰησοῦ πᾶσιν τοῖς ἁγίοις ἐν Χριστῷ Ἰησοῦ τοῖς οὖσιν ἐν Φιλίπποις σὺν ἐπισκόποις καὶ διακόνοις·",
+      "omittedInBase": false,
+      "translation": "Paul and Timothy, servants of Jesus Christ; To all the saints in Christ Jesus who are at Philippi, with the overseers and servants:"
+    },
+    {
+      "osisId": "Phil.1.2",
+      "chapter": 1,
+      "number": 2,
+      "original": "χάρις ὑμῖν καὶ εἰρήνη ἀπὸ θεοῦ πατρὸς ἡμῶν καὶ κυρίου Ἰησοῦ Χριστοῦ.",
+      "omittedInBase": false,
+      "translation": "Grace to you, and peace from God our Father and the Lord Jesus Christ."
+    },
+    {
+      "osisId": "Phil.1.3",
+      "chapter": 1,
+      "number": 3,
+      "original": "Εὐχαριστῶ τῷ θεῷ μου ἐπὶ πάσῃ τῇ μνείᾳ ὑμῶν",
+      "omittedInBase": false,
+      "translation": "I thank my God whenever I remember you,"
+    },
+    {
+      "osisId": "Phil.1.4",
+      "chapter": 1,
+      "number": 4,
+      "original": "πάντοτε ἐν πάσῃ δεήσει μου ὑπὲρ πάντων ὑμῶν, μετὰ χαρᾶς τὴν δέησιν ποιούμενος,",
+      "omittedInBase": false,
+      "translation": "always in every request of mine on behalf of you all, making my requests with joy,"
+    },
+    {
+      "osisId": "Phil.1.5",
+      "chapter": 1,
+      "number": 5,
+      "original": "ἐπὶ τῇ κοινωνίᾳ ὑμῶν εἰς τὸ εὐαγγέλιον ἀπὸ τῆς πρώτης ἡμέρας ἄχρι τοῦ νῦν,",
+      "omittedInBase": false,
+      "translation": "for your partnership in furtherance of the Good News from the first day until now;"
+    },
+    {
+      "osisId": "Phil.1.6",
+      "chapter": 1,
+      "number": 6,
+      "original": "πεποιθὼς αὐτὸ τοῦτο ὅτι ὁ ἐναρξάμενος ἐν ὑμῖν ἔργον ἀγαθὸν ἐπιτελέσει ἄχρι ἡμέρας Χριστοῦ Ἰησοῦ·",
+      "omittedInBase": false,
+      "translation": "being confident of this very thing, that he who began a good work in you will complete it until the day of Jesus Christ."
+    },
+    {
+      "osisId": "Phil.1.7",
+      "chapter": 1,
+      "number": 7,
+      "original": "καθώς ἐστιν δίκαιον ἐμοὶ τοῦτο φρονεῖν ὑπὲρ πάντων ὑμῶν, διὰ τὸ ἔχειν με ἐν τῇ καρδίᾳ ὑμᾶς, ἔν τε τοῖς δεσμοῖς μου καὶ ἐν τῇ ἀπολογίᾳ καὶ βεβαιώσει τοῦ εὐαγγελίου συγκοινωνούς μου τῆς χάριτος πάντας ὑμᾶς ὄντας·",
+      "omittedInBase": false,
+      "translation": "It is even right for me to think this way on behalf of all of you, because I have you in my heart, because both in my bonds and in the defense and confirmation of the Good News, you all are partakers with me of grace."
+    },
+    {
+      "osisId": "Phil.1.8",
+      "chapter": 1,
+      "number": 8,
+      "original": "μάρτυς γάρ μου ὁ θεός, ὡς ἐπιποθῶ πάντας ὑμᾶς ἐν σπλάγχνοις Χριστοῦ Ἰησοῦ.",
+      "omittedInBase": false,
+      "translation": "For God is my witness, how I long after all of you in the tender mercies of Christ Jesus."
+    },
+    {
+      "osisId": "Phil.1.9",
+      "chapter": 1,
+      "number": 9,
+      "original": "καὶ τοῦτο προσεύχομαι ἵνα ἡ ἀγάπη ὑμῶν ἔτι μᾶλλον καὶ μᾶλλον περισσεύῃ ἐν ἐπιγνώσει καὶ πάσῃ αἰσθήσει,",
+      "omittedInBase": false,
+      "translation": "This I pray, that your love may abound yet more and more in knowledge and all discernment,"
+    },
+    {
+      "osisId": "Phil.1.10",
+      "chapter": 1,
+      "number": 10,
+      "original": "εἰς τὸ δοκιμάζειν ὑμᾶς τὰ διαφέροντα, ἵνα ἦτε εἰλικρινεῖς καὶ ἀπρόσκοποι εἰς ἡμέραν Χριστοῦ,",
+      "omittedInBase": false,
+      "translation": "so that you may approve the things that are excellent, that you may be sincere and without offense to the day of Christ,"
+    },
+    {
+      "osisId": "Phil.1.11",
+      "chapter": 1,
+      "number": 11,
+      "original": "πεπληρωμένοι καρπὸν δικαιοσύνης τὸν διὰ Ἰησοῦ Χριστοῦ εἰς δόξαν καὶ ἔπαινον θεοῦ.",
+      "omittedInBase": false,
+      "translation": "being filled with the fruits of righteousness, which are through Jesus Christ, to the glory and praise of God."
+    },
+    {
+      "osisId": "Phil.1.12",
+      "chapter": 1,
+      "number": 12,
+      "original": "Γινώσκειν δὲ ὑμᾶς βούλομαι, ἀδελφοί, ὅτι τὰ κατʼ ἐμὲ μᾶλλον εἰς προκοπὴν τοῦ εὐαγγελίου ἐλήλυθεν,",
+      "omittedInBase": false,
+      "translation": "Now I desire to have you know, brothers, that the things which happened to me have turned out rather to the progress of the Good News,"
+    },
+    {
+      "osisId": "Phil.1.13",
+      "chapter": 1,
+      "number": 13,
+      "original": "ὥστε τοὺς δεσμούς μου φανεροὺς ἐν Χριστῷ γενέσθαι ἐν ὅλῳ τῷ πραιτωρίῳ καὶ τοῖς λοιποῖς πᾶσιν,",
+      "omittedInBase": false,
+      "translation": "so that it became evident to the whole palace guard, and to all the rest, that my bonds are in Christ,"
+    },
+    {
+      "osisId": "Phil.1.14",
+      "chapter": 1,
+      "number": 14,
+      "original": "καὶ τοὺς πλείονας τῶν ἀδελφῶν ἐν κυρίῳ πεποιθότας τοῖς δεσμοῖς μου περισσοτέρως τολμᾶν ἀφόβως τὸν λόγον λαλεῖν.",
+      "omittedInBase": false,
+      "translation": "and that most of the brothers in the Lord, being confident through my bonds, are more abundantly bold to speak the word of God without fear."
+    },
+    {
+      "osisId": "Phil.1.15",
+      "chapter": 1,
+      "number": 15,
+      "original": "Τινὲς μὲν καὶ διὰ φθόνον καὶ ἔριν, τινὲς δὲ καὶ διʼ εὐδοκίαν τὸν Χριστὸν κηρύσσουσιν·",
+      "omittedInBase": false,
+      "translation": "Some indeed preach Christ even out of envy and strife, and some also out of good will."
+    },
+    {
+      "osisId": "Phil.1.16",
+      "chapter": 1,
+      "number": 16,
+      "original": "οἱ μὲν ἐξ ἀγάπης, εἰδότες ὅτι εἰς ἀπολογίαν τοῦ εὐαγγελίου κεῖμαι,",
+      "omittedInBase": false,
+      "translation": "The former insincerely preach Christ from selfish ambition, thinking that they add affliction to my chains;"
+    },
+    {
+      "osisId": "Phil.1.17",
+      "chapter": 1,
+      "number": 17,
+      "original": "οἱ δὲ ἐξ ἐριθείας τὸν Χριστὸν καταγγέλλουσιν, οὐχ ἁγνῶς, οἰόμενοι θλῖψιν ἐγείρειν τοῖς δεσμοῖς μου.",
+      "omittedInBase": false,
+      "translation": "but the latter out of love, knowing that I am appointed for the defense of the Good News."
+    },
+    {
+      "osisId": "Phil.1.18",
+      "chapter": 1,
+      "number": 18,
+      "original": "τί γάρ; πλὴν ὅτι παντὶ τρόπῳ, εἴτε προφάσει εἴτε ἀληθείᾳ, Χριστὸς καταγγέλλεται, καὶ ἐν τούτῳ χαίρω· ἀλλὰ καὶ χαρήσομαι,",
+      "omittedInBase": false,
+      "translation": "What does it matter? Only that in every way, whether in pretense or in truth, Christ is proclaimed. I rejoice in this, yes, and will rejoice."
+    },
+    {
+      "osisId": "Phil.1.19",
+      "chapter": 1,
+      "number": 19,
+      "original": "οἶδα γὰρ ὅτι τοῦτό μοι ἀποβήσεται εἰς σωτηρίαν διὰ τῆς ὑμῶν δεήσεως καὶ ἐπιχορηγίας τοῦ πνεύματος Ἰησοῦ Χριστοῦ,",
+      "omittedInBase": false,
+      "translation": "For I know that this will turn out to my salvation, through your prayers and the supply of the Spirit of Jesus Christ,"
+    },
+    {
+      "osisId": "Phil.1.20",
+      "chapter": 1,
+      "number": 20,
+      "original": "κατὰ τὴν ἀποκαραδοκίαν καὶ ἐλπίδα μου ὅτι ἐν οὐδενὶ αἰσχυνθήσομαι, ἀλλʼ ἐν πάσῃ παρρησίᾳ ὡς πάντοτε καὶ νῦν μεγαλυνθήσεται Χριστὸς ἐν τῷ σώματί μου, εἴτε διὰ ζωῆς εἴτε διὰ θανάτου.",
+      "omittedInBase": false,
+      "translation": "according to my earnest expectation and hope, that I will in no way be disappointed, but with all boldness, as always, now also Christ will be magnified in my body, whether by life or by death."
+    },
+    {
+      "osisId": "Phil.1.21",
+      "chapter": 1,
+      "number": 21,
+      "original": "ἐμοὶ γὰρ τὸ ζῆν Χριστὸς καὶ τὸ ἀποθανεῖν κέρδος.",
+      "omittedInBase": false,
+      "translation": "For to me to live is Christ, and to die is gain."
+    },
+    {
+      "osisId": "Phil.1.22",
+      "chapter": 1,
+      "number": 22,
+      "original": "εἰ δὲ τὸ ζῆν ἐν σαρκί, τοῦτό μοι καρπὸς ἔργου— καὶ τί αἱρήσομαι οὐ γνωρίζω·",
+      "omittedInBase": false,
+      "translation": "But if I live on in the flesh, this will bring fruit from my work; yet I don’t know what I will choose."
+    },
+    {
+      "osisId": "Phil.1.23",
+      "chapter": 1,
+      "number": 23,
+      "original": "συνέχομαι δὲ ἐκ τῶν δύο, τὴν ἐπιθυμίαν ἔχων εἰς τὸ ἀναλῦσαι καὶ σὺν Χριστῷ εἶναι, πολλῷ γὰρ μᾶλλον κρεῖσσον,",
+      "omittedInBase": false,
+      "translation": "But I am hard pressed between the two, having the desire to depart and be with Christ, which is far better."
+    },
+    {
+      "osisId": "Phil.1.24",
+      "chapter": 1,
+      "number": 24,
+      "original": "τὸ δὲ ἐπιμένειν ἐν τῇ σαρκὶ ἀναγκαιότερον διʼ ὑμᾶς.",
+      "omittedInBase": false,
+      "translation": "Yet to remain in the flesh is more needful for your sake."
+    },
+    {
+      "osisId": "Phil.1.25",
+      "chapter": 1,
+      "number": 25,
+      "original": "καὶ τοῦτο πεποιθὼς οἶδα ὅτι μενῶ καὶ παραμενῶ πᾶσιν ὑμῖν εἰς τὴν ὑμῶν προκοπὴν καὶ χαρὰν τῆς πίστεως,",
+      "omittedInBase": false,
+      "translation": "Having this confidence, I know that I will remain, yes, and remain with you all for your progress and joy in the faith,"
+    },
+    {
+      "osisId": "Phil.1.26",
+      "chapter": 1,
+      "number": 26,
+      "original": "ἵνα τὸ καύχημα ὑμῶν περισσεύῃ ἐν Χριστῷ Ἰησοῦ ἐν ἐμοὶ διὰ τῆς ἐμῆς παρουσίας πάλιν πρὸς ὑμᾶς.",
+      "omittedInBase": false,
+      "translation": "that your rejoicing may abound in Christ Jesus in me through my presence with you again."
+    },
+    {
+      "osisId": "Phil.1.27",
+      "chapter": 1,
+      "number": 27,
+      "original": "Μόνον ἀξίως τοῦ εὐαγγελίου τοῦ Χριστοῦ πολιτεύεσθε, ἵνα εἴτε ἐλθὼν καὶ ἰδὼν ὑμᾶς εἴτε ἀπὼν ἀκούω τὰ περὶ ὑμῶν, ὅτι στήκετε ἐν ἑνὶ πνεύματι, μιᾷ ψυχῇ συναθλοῦντες τῇ πίστει τοῦ εὐαγγελίου,",
+      "omittedInBase": false,
+      "translation": "Only let your way of life be worthy of the Good News of Christ, that whether I come and see you or am absent, I may hear of your state, that you stand firm in one spirit, with one soul striving for the faith of the Good News;"
+    },
+    {
+      "osisId": "Phil.1.28",
+      "chapter": 1,
+      "number": 28,
+      "original": "καὶ μὴ πτυρόμενοι ἐν μηδενὶ ὑπὸ τῶν ἀντικειμένων (ἥτις ἐστὶν αὐτοῖς ἔνδειξις ἀπωλείας, ὑμῶν δὲ σωτηρίας, καὶ τοῦτο ἀπὸ θεοῦ,",
+      "omittedInBase": false,
+      "translation": "and in nothing frightened by the adversaries, which is for them a proof of destruction, but to you of salvation, and that from God."
+    },
+    {
+      "osisId": "Phil.1.29",
+      "chapter": 1,
+      "number": 29,
+      "original": "ὅτι ὑμῖν ἐχαρίσθη τὸ ὑπὲρ Χριστοῦ, οὐ μόνον τὸ εἰς αὐτὸν πιστεύειν ἀλλὰ καὶ τὸ ὑπὲρ αὐτοῦ πάσχειν),",
+      "omittedInBase": false,
+      "translation": "Because it has been granted to you on behalf of Christ, not only to believe in him, but also to suffer on his behalf,"
+    },
+    {
+      "osisId": "Phil.1.30",
+      "chapter": 1,
+      "number": 30,
+      "original": "τὸν αὐτὸν ἀγῶνα ἔχοντες οἷον εἴδετε ἐν ἐμοὶ καὶ νῦν ἀκούετε ἐν ἐμοί.",
+      "omittedInBase": false,
+      "translation": "having the same conflict which you saw in me and now hear is in me."
+    },
+    {
+      "osisId": "Phil.2.1",
+      "chapter": 2,
+      "number": 1,
+      "original": "Εἴ τις οὖν παράκλησις ἐν Χριστῷ, εἴ τι παραμύθιον ἀγάπης, εἴ τις κοινωνία πνεύματος, εἴ τις σπλάγχνα καὶ οἰκτιρμοί,",
+      "omittedInBase": false,
+      "translation": "If therefore there is any exhortation in Christ, if any consolation of love, if any fellowship of the Spirit, if any tender mercies and compassion,"
+    },
+    {
+      "osisId": "Phil.2.2",
+      "chapter": 2,
+      "number": 2,
+      "original": "πληρώσατέ μου τὴν χαρὰν ἵνα τὸ αὐτὸ φρονῆτε, τὴν αὐτὴν ἀγάπην ἔχοντες, σύμψυχοι, τὸ ἓν φρονοῦντες,",
+      "omittedInBase": false,
+      "translation": "make my joy full by being like-minded, having the same love, being of one accord, of one mind;"
+    },
+    {
+      "osisId": "Phil.2.3",
+      "chapter": 2,
+      "number": 3,
+      "original": "μηδὲν κατʼ ἐριθείαν μηδὲ κατὰ κενοδοξίαν, ἀλλὰ τῇ ταπεινοφροσύνῃ ἀλλήλους ἡγούμενοι ὑπερέχοντας ἑαυτῶν,",
+      "omittedInBase": false,
+      "translation": "doing nothing through rivalry or through conceit, but in humility, each counting others better than himself;"
+    },
+    {
+      "osisId": "Phil.2.4",
+      "chapter": 2,
+      "number": 4,
+      "original": "μὴ τὰ ἑαυτῶν ἕκαστοι σκοποῦντες, ἀλλὰ καὶ τὰ ἑτέρων ἕκαστοι.",
+      "omittedInBase": false,
+      "translation": "each of you not just looking to his own things, but each of you also to the things of others."
+    },
+    {
+      "osisId": "Phil.2.5",
+      "chapter": 2,
+      "number": 5,
+      "original": "τοῦτο φρονεῖτε ἐν ὑμῖν ὃ καὶ ἐν Χριστῷ Ἰησοῦ,",
+      "omittedInBase": false,
+      "translation": "Have this in your mind, which was also in Christ Jesus,"
+    },
+    {
+      "osisId": "Phil.2.6",
+      "chapter": 2,
+      "number": 6,
+      "original": "ὃς ἐν μορφῇ θεοῦ ὑπάρχων οὐχ ἁρπαγμὸν ἡγήσατο τὸ εἶναι ἴσα θεῷ,",
+      "omittedInBase": false,
+      "translation": "who, existing in the form of God, didn’t consider equality with God a thing to be grasped,"
+    },
+    {
+      "osisId": "Phil.2.7",
+      "chapter": 2,
+      "number": 7,
+      "original": "ἀλλὰ ἑαυτὸν ἐκένωσεν μορφὴν δούλου λαβών, ἐν ὁμοιώματι ἀνθρώπων γενόμενος· καὶ σχήματι εὑρεθεὶς ὡς ἄνθρωπος",
+      "omittedInBase": false,
+      "translation": "but emptied himself, taking the form of a servant, being made in the likeness of men."
+    },
+    {
+      "osisId": "Phil.2.8",
+      "chapter": 2,
+      "number": 8,
+      "original": "ἐταπείνωσεν ἑαυτὸν γενόμενος ὑπήκοος μέχρι θανάτου, θανάτου δὲ σταυροῦ·",
+      "omittedInBase": false,
+      "translation": "And being found in human form, he humbled himself, becoming obedient to the point of death, yes, the death of the cross."
+    },
+    {
+      "osisId": "Phil.2.9",
+      "chapter": 2,
+      "number": 9,
+      "original": "διὸ καὶ ὁ θεὸς αὐτὸν ὑπερύψωσεν, καὶ ἐχαρίσατο αὐτῷ τὸ ὄνομα τὸ ὑπὲρ πᾶν ὄνομα,",
+      "omittedInBase": false,
+      "translation": "Therefore God also highly exalted him, and gave to him the name which is above every name,"
+    },
+    {
+      "osisId": "Phil.2.10",
+      "chapter": 2,
+      "number": 10,
+      "original": "ἵνα ἐν τῷ ὀνόματι Ἰησοῦ πᾶν γόνυ κάμψῃ ἐπουρανίων καὶ ἐπιγείων καὶ καταχθονίων,",
+      "omittedInBase": false,
+      "translation": "that at the name of Jesus every knee should bow, of those in heaven, those on earth, and those under the earth,"
+    },
+    {
+      "osisId": "Phil.2.11",
+      "chapter": 2,
+      "number": 11,
+      "original": "καὶ πᾶσα γλῶσσα ἐξομολογήσηται ὅτι κύριος Ἰησοῦς Χριστὸς εἰς δόξαν θεοῦ πατρός.",
+      "omittedInBase": false,
+      "translation": "and that every tongue should confess that Jesus Christ is Lord, to the glory of God the Father."
+    },
+    {
+      "osisId": "Phil.2.12",
+      "chapter": 2,
+      "number": 12,
+      "original": "Ὥστε, ἀγαπητοί μου, καθὼς πάντοτε ὑπηκούσατε, μὴ ὡς ἐν τῇ παρουσίᾳ μου μόνον ἀλλὰ νῦν πολλῷ μᾶλλον ἐν τῇ ἀπουσίᾳ μου, μετὰ φόβου καὶ τρόμου τὴν ἑαυτῶν σωτηρίαν κατεργάζεσθε,",
+      "omittedInBase": false,
+      "translation": "So then, my beloved, even as you have always obeyed, not only in my presence, but now much more in my absence, work out your own salvation with fear and trembling."
+    },
+    {
+      "osisId": "Phil.2.13",
+      "chapter": 2,
+      "number": 13,
+      "original": "θεὸς γάρ ἐστιν ὁ ἐνεργῶν ἐν ὑμῖν καὶ τὸ θέλειν καὶ τὸ ἐνεργεῖν ὑπὲρ τῆς εὐδοκίας.",
+      "omittedInBase": false,
+      "translation": "For it is God who works in you both to will and to work, for his good pleasure."
+    },
+    {
+      "osisId": "Phil.2.14",
+      "chapter": 2,
+      "number": 14,
+      "original": "Πάντα ποιεῖτε χωρὶς γογγυσμῶν καὶ διαλογισμῶν,",
+      "omittedInBase": false,
+      "translation": "Do all things without complaining and arguing,"
+    },
+    {
+      "osisId": "Phil.2.15",
+      "chapter": 2,
+      "number": 15,
+      "original": "ἵνα γένησθε ἄμεμπτοι καὶ ἀκέραιοι, τέκνα θεοῦ ἄμωμα μέσον γενεᾶς σκολιᾶς καὶ διεστραμμένης, ἐν οἷς φαίνεσθε ὡς φωστῆρες ἐν κόσμῳ",
+      "omittedInBase": false,
+      "translation": "that you may become blameless and harmless, children of God without defect in the middle of a crooked and perverse generation, among whom you are seen as lights in the world,"
+    },
+    {
+      "osisId": "Phil.2.16",
+      "chapter": 2,
+      "number": 16,
+      "original": "λόγον ζωῆς ἐπέχοντες, εἰς καύχημα ἐμοὶ εἰς ἡμέραν Χριστοῦ, ὅτι οὐκ εἰς κενὸν ἔδραμον οὐδὲ εἰς κενὸν ἐκοπίασα.",
+      "omittedInBase": false,
+      "translation": "holding up the word of life, that I may have something to boast in the day of Christ, that I didn’t run in vain nor labor in vain."
+    },
+    {
+      "osisId": "Phil.2.17",
+      "chapter": 2,
+      "number": 17,
+      "original": "ἀλλὰ εἰ καὶ σπένδομαι ἐπὶ τῇ θυσίᾳ καὶ λειτουργίᾳ τῆς πίστεως ὑμῶν, χαίρω καὶ συγχαίρω πᾶσιν ὑμῖν·",
+      "omittedInBase": false,
+      "translation": "Yes, and if I am poured out on the sacrifice and service of your faith, I rejoice, and rejoice with you all."
+    },
+    {
+      "osisId": "Phil.2.18",
+      "chapter": 2,
+      "number": 18,
+      "original": "τὸ δὲ αὐτὸ καὶ ὑμεῖς χαίρετε καὶ συγχαίρετέ μοι.",
+      "omittedInBase": false,
+      "translation": "In the same way, you also rejoice, and rejoice with me."
+    },
+    {
+      "osisId": "Phil.2.19",
+      "chapter": 2,
+      "number": 19,
+      "original": "Ἐλπίζω δὲ ἐν κυρίῳ Ἰησοῦ Τιμόθεον ταχέως πέμψαι ὑμῖν, ἵνα κἀγὼ εὐψυχῶ γνοὺς τὰ περὶ ὑμῶν.",
+      "omittedInBase": false,
+      "translation": "But I hope in the Lord Jesus to send Timothy to you soon, that I also may be cheered up when I know how you are doing."
+    },
+    {
+      "osisId": "Phil.2.20",
+      "chapter": 2,
+      "number": 20,
+      "original": "οὐδένα γὰρ ἔχω ἰσόψυχον ὅστις γνησίως τὰ περὶ ὑμῶν μεριμνήσει,",
+      "omittedInBase": false,
+      "translation": "For I have no one else like-minded, who will truly care about you."
+    },
+    {
+      "osisId": "Phil.2.21",
+      "chapter": 2,
+      "number": 21,
+      "original": "οἱ πάντες γὰρ τὰ ἑαυτῶν ζητοῦσιν, οὐ τὰ Ἰησοῦ Χριστοῦ.",
+      "omittedInBase": false,
+      "translation": "For they all seek their own, not the things of Jesus Christ."
+    },
+    {
+      "osisId": "Phil.2.22",
+      "chapter": 2,
+      "number": 22,
+      "original": "τὴν δὲ δοκιμὴν αὐτοῦ γινώσκετε, ὅτι ὡς πατρὶ τέκνον σὺν ἐμοὶ ἐδούλευσεν εἰς τὸ εὐαγγέλιον.",
+      "omittedInBase": false,
+      "translation": "But you know the proof of him, that as a child serves a father, so he served with me in furtherance of the Good News."
+    },
+    {
+      "osisId": "Phil.2.23",
+      "chapter": 2,
+      "number": 23,
+      "original": "τοῦτον μὲν οὖν ἐλπίζω πέμψαι ὡς ἂν ἀφίδω τὰ περὶ ἐμὲ ἐξαυτῆς·",
+      "omittedInBase": false,
+      "translation": "Therefore I hope to send him at once, as soon as I see how it will go with me."
+    },
+    {
+      "osisId": "Phil.2.24",
+      "chapter": 2,
+      "number": 24,
+      "original": "πέποιθα δὲ ἐν κυρίῳ ὅτι καὶ αὐτὸς ταχέως ἐλεύσομαι.",
+      "omittedInBase": false,
+      "translation": "But I trust in the Lord that I myself also will come shortly."
+    },
+    {
+      "osisId": "Phil.2.25",
+      "chapter": 2,
+      "number": 25,
+      "original": "Ἀναγκαῖον δὲ ἡγησάμην Ἐπαφρόδιτον τὸν ἀδελφὸν καὶ συνεργὸν καὶ συστρατιώτην μου, ὑμῶν δὲ ἀπόστολον καὶ λειτουργὸν τῆς χρείας μου, πέμψαι πρὸς ὑμᾶς,",
+      "omittedInBase": false,
+      "translation": "But I counted it necessary to send to you Epaphroditus, my brother, fellow worker, fellow soldier, and your apostle and servant of my need,"
+    },
+    {
+      "osisId": "Phil.2.26",
+      "chapter": 2,
+      "number": 26,
+      "original": "ἐπειδὴ ἐπιποθῶν ἦν πάντας ὑμᾶς, καὶ ἀδημονῶν διότι ἠκούσατε ὅτι ἠσθένησεν.",
+      "omittedInBase": false,
+      "translation": "since he longed for you all, and was very troubled because you had heard that he was sick."
+    },
+    {
+      "osisId": "Phil.2.27",
+      "chapter": 2,
+      "number": 27,
+      "original": "καὶ γὰρ ἠσθένησεν παραπλήσιον θανάτῳ· ἀλλὰ ὁ θεὸς ἠλέησεν αὐτόν, οὐκ αὐτὸν δὲ μόνον ἀλλὰ καὶ ἐμέ, ἵνα μὴ λύπην ἐπὶ λύπην σχῶ.",
+      "omittedInBase": false,
+      "translation": "For indeed he was sick, nearly to death, but God had mercy on him, and not on him only, but on me also, that I might not have sorrow on sorrow."
+    },
+    {
+      "osisId": "Phil.2.28",
+      "chapter": 2,
+      "number": 28,
+      "original": "σπουδαιοτέρως οὖν ἔπεμψα αὐτὸν ἵνα ἰδόντες αὐτὸν πάλιν χαρῆτε κἀγὼ ἀλυπότερος ὦ.",
+      "omittedInBase": false,
+      "translation": "I have sent him therefore the more diligently, that when you see him again, you may rejoice, and that I may be the less sorrowful."
+    },
+    {
+      "osisId": "Phil.2.29",
+      "chapter": 2,
+      "number": 29,
+      "original": "προσδέχεσθε οὖν αὐτὸν ἐν κυρίῳ μετὰ πάσης χαρᾶς, καὶ τοὺς τοιούτους ἐντίμους ἔχετε,",
+      "omittedInBase": false,
+      "translation": "Receive him therefore in the Lord with all joy, and hold such people in honor,"
+    },
+    {
+      "osisId": "Phil.2.30",
+      "chapter": 2,
+      "number": 30,
+      "original": "ὅτι διὰ τὸ ἔργον Χριστοῦ μέχρι θανάτου ἤγγισεν, παραβολευσάμενος τῇ ψυχῇ ἵνα ἀναπληρώσῃ τὸ ὑμῶν ὑστέρημα τῆς πρός με λειτουργίας.",
+      "omittedInBase": false,
+      "translation": "because for the work of Christ he came near to death, risking his life to supply that which was lacking in your service toward me."
+    },
+    {
+      "osisId": "Phil.3.1",
+      "chapter": 3,
+      "number": 1,
+      "original": "Τὸ λοιπόν, ἀδελφοί μου, χαίρετε ἐν κυρίῳ. τὰ αὐτὰ γράφειν ὑμῖν ἐμοὶ μὲν οὐκ ὀκνηρόν, ὑμῖν δὲ ἀσφαλές.",
+      "omittedInBase": false,
+      "translation": "Finally, my brothers, rejoice in the Lord! To write the same things to you, to me indeed is not tiresome, but for you it is safe."
+    },
+    {
+      "osisId": "Phil.3.2",
+      "chapter": 3,
+      "number": 2,
+      "original": "Βλέπετε τοὺς κύνας, βλέπετε τοὺς κακοὺς ἐργάτας, βλέπετε τὴν κατατομήν.",
+      "omittedInBase": false,
+      "translation": "Beware of the dogs; beware of the evil workers; beware of the false circumcision."
+    },
+    {
+      "osisId": "Phil.3.3",
+      "chapter": 3,
+      "number": 3,
+      "original": "ἡμεῖς γάρ ἐσμεν ἡ περιτομή, οἱ πνεύματι θεοῦ λατρεύοντες καὶ καυχώμενοι ἐν Χριστῷ Ἰησοῦ καὶ οὐκ ἐν σαρκὶ πεποιθότες,",
+      "omittedInBase": false,
+      "translation": "For we are the circumcision, who worship God in the Spirit, and rejoice in Christ Jesus, and have no confidence in the flesh;"
+    },
+    {
+      "osisId": "Phil.3.4",
+      "chapter": 3,
+      "number": 4,
+      "original": "καίπερ ἐγὼ ἔχων πεποίθησιν καὶ ἐν σαρκί. Εἴ τις δοκεῖ ἄλλος πεποιθέναι ἐν σαρκί, ἐγὼ μᾶλλον·",
+      "omittedInBase": false,
+      "translation": "though I myself might have confidence even in the flesh. If any other man thinks that he has confidence in the flesh, I yet more:"
+    },
+    {
+      "osisId": "Phil.3.5",
+      "chapter": 3,
+      "number": 5,
+      "original": "περιτομῇ ὀκταήμερος, ἐκ γένους Ἰσραήλ, φυλῆς Βενιαμίν, Ἑβραῖος ἐξ Ἑβραίων, κατὰ νόμον Φαρισαῖος,",
+      "omittedInBase": false,
+      "translation": "circumcised the eighth day, of the stock of Israel, of the tribe of Benjamin, a Hebrew of Hebrews; concerning the law, a Pharisee;"
+    },
+    {
+      "osisId": "Phil.3.6",
+      "chapter": 3,
+      "number": 6,
+      "original": "κατὰ ζῆλος διώκων τὴν ἐκκλησίαν, κατὰ δικαιοσύνην τὴν ἐν νόμῳ γενόμενος ἄμεμπτος.",
+      "omittedInBase": false,
+      "translation": "concerning zeal, persecuting the assembly; concerning the righteousness which is in the law, found blameless."
+    },
+    {
+      "osisId": "Phil.3.7",
+      "chapter": 3,
+      "number": 7,
+      "original": "Ἀλλὰ ἅτινα ἦν μοι κέρδη, ταῦτα ἥγημαι διὰ τὸν Χριστὸν ζημίαν.",
+      "omittedInBase": false,
+      "translation": "However, I consider those things that were gain to me as a loss for Christ."
+    },
+    {
+      "osisId": "Phil.3.8",
+      "chapter": 3,
+      "number": 8,
+      "original": "ἀλλὰ μενοῦνγε καὶ ἡγοῦμαι πάντα ζημίαν εἶναι διὰ τὸ ὑπερέχον τῆς γνώσεως Χριστοῦ Ἰησοῦ τοῦ κυρίου μου διʼ ὃν τὰ πάντα ἐζημιώθην, καὶ ἡγοῦμαι σκύβαλα ἵνα Χριστὸν κερδήσω",
+      "omittedInBase": false,
+      "translation": "Yes most certainly, and I count all things to be a loss for the excellency of the knowledge of Christ Jesus, my Lord, for whom I suffered the loss of all things, and count them nothing but refuse, that I may gain Christ"
+    },
+    {
+      "osisId": "Phil.3.9",
+      "chapter": 3,
+      "number": 9,
+      "original": "καὶ εὑρεθῶ ἐν αὐτῷ, μὴ ἔχων ἐμὴν δικαιοσύνην τὴν ἐκ νόμου ἀλλὰ τὴν διὰ πίστεως Χριστοῦ, τὴν ἐκ θεοῦ δικαιοσύνην ἐπὶ τῇ πίστει,",
+      "omittedInBase": false,
+      "translation": "and be found in him, not having a righteousness of my own, that which is of the law, but that which is through faith in Christ, the righteousness which is from God by faith,"
+    },
+    {
+      "osisId": "Phil.3.10",
+      "chapter": 3,
+      "number": 10,
+      "original": "τοῦ γνῶναι αὐτὸν καὶ τὴν δύναμιν τῆς ἀναστάσεως αὐτοῦ καὶ κοινωνίαν παθημάτων αὐτοῦ, συμμορφιζόμενος τῷ θανάτῳ αὐτοῦ,",
+      "omittedInBase": false,
+      "translation": "that I may know him, and the power of his resurrection, and the fellowship of his sufferings, becoming conformed to his death,"
+    },
+    {
+      "osisId": "Phil.3.11",
+      "chapter": 3,
+      "number": 11,
+      "original": "εἴ πως καταντήσω εἰς τὴν ἐξανάστασιν τὴν ἐκ νεκρῶν.",
+      "omittedInBase": false,
+      "translation": "if by any means I may attain to the resurrection from the dead."
+    },
+    {
+      "osisId": "Phil.3.12",
+      "chapter": 3,
+      "number": 12,
+      "original": "Οὐχ ὅτι ἤδη ἔλαβον ἢ ἤδη τετελείωμαι, διώκω δὲ εἰ καὶ καταλάβω, ἐφʼ ᾧ καὶ κατελήμφθην ὑπὸ Χριστοῦ.",
+      "omittedInBase": false,
+      "translation": "Not that I have already obtained, or am already made perfect; but I press on, that I may take hold of that for which also I was taken hold of by Christ Jesus."
+    },
+    {
+      "osisId": "Phil.3.13",
+      "chapter": 3,
+      "number": 13,
+      "original": "ἀδελφοί, ἐγὼ ἐμαυτὸν οὐ λογίζομαι κατειληφέναι· ἓν δέ, τὰ μὲν ὀπίσω ἐπιλανθανόμενος τοῖς δὲ ἔμπροσθεν ἐπεκτεινόμενος,",
+      "omittedInBase": false,
+      "translation": "Brothers, I don’t regard myself as yet having taken hold, but one thing I do: forgetting the things which are behind, and stretching forward to the things which are before,"
+    },
+    {
+      "osisId": "Phil.3.14",
+      "chapter": 3,
+      "number": 14,
+      "original": "κατὰ σκοπὸν διώκω εἰς τὸ βραβεῖον τῆς ἄνω κλήσεως τοῦ θεοῦ ἐν Χριστῷ Ἰησοῦ.",
+      "omittedInBase": false,
+      "translation": "I press on toward the goal for the prize of the high calling of God in Christ Jesus."
+    },
+    {
+      "osisId": "Phil.3.15",
+      "chapter": 3,
+      "number": 15,
+      "original": "ὅσοι οὖν τέλειοι, τοῦτο φρονῶμεν· καὶ εἴ τι ἑτέρως φρονεῖτε, καὶ τοῦτο ὁ θεὸς ὑμῖν ἀποκαλύψει·",
+      "omittedInBase": false,
+      "translation": "Let us therefore, as many as are perfect, think this way. If in anything you think otherwise, God will also reveal that to you."
+    },
+    {
+      "osisId": "Phil.3.16",
+      "chapter": 3,
+      "number": 16,
+      "original": "πλὴν εἰς ὃ ἐφθάσαμεν, τῷ αὐτῷ στοιχεῖν.",
+      "omittedInBase": false,
+      "translation": "Nevertheless, to the extent that we have already attained, let’s walk by the same rule. Let’s be of the same mind."
+    },
+    {
+      "osisId": "Phil.3.17",
+      "chapter": 3,
+      "number": 17,
+      "original": "Συμμιμηταί μου γίνεσθε, ἀδελφοί, καὶ σκοπεῖτε τοὺς οὕτω περιπατοῦντας καθὼς ἔχετε τύπον ἡμᾶς·",
+      "omittedInBase": false,
+      "translation": "Brothers, be imitators together of me, and note those who walk this way, even as you have us for an example."
+    },
+    {
+      "osisId": "Phil.3.18",
+      "chapter": 3,
+      "number": 18,
+      "original": "πολλοὶ γὰρ περιπατοῦσιν οὓς πολλάκις ἔλεγον ὑμῖν, νῦν δὲ καὶ κλαίων λέγω, τοὺς ἐχθροὺς τοῦ σταυροῦ τοῦ Χριστοῦ,",
+      "omittedInBase": false,
+      "translation": "For many walk, of whom I told you often, and now tell you even weeping, as the enemies of the cross of Christ,"
+    },
+    {
+      "osisId": "Phil.3.19",
+      "chapter": 3,
+      "number": 19,
+      "original": "ὧν τὸ τέλος ἀπώλεια, ὧν ὁ θεὸς ἡ κοιλία καὶ ἡ δόξα ἐν τῇ αἰσχύνῃ αὐτῶν, οἱ τὰ ἐπίγεια φρονοῦντες.",
+      "omittedInBase": false,
+      "translation": "whose end is destruction, whose god is the belly, and whose glory is in their shame, who think about earthly things."
+    },
+    {
+      "osisId": "Phil.3.20",
+      "chapter": 3,
+      "number": 20,
+      "original": "ἡμῶν γὰρ τὸ πολίτευμα ἐν οὐρανοῖς ὑπάρχει, ἐξ οὗ καὶ σωτῆρα ἀπεκδεχόμεθα κύριον Ἰησοῦν Χριστόν,",
+      "omittedInBase": false,
+      "translation": "For our citizenship is in heaven, from where we also wait for a Savior, the Lord Jesus Christ,"
+    },
+    {
+      "osisId": "Phil.3.21",
+      "chapter": 3,
+      "number": 21,
+      "original": "ὃς μετασχηματίσει τὸ σῶμα τῆς ταπεινώσεως ἡμῶν σύμμορφον τῷ σώματι τῆς δόξης αὐτοῦ κατὰ τὴν ἐνέργειαν τοῦ δύνασθαι αὐτὸν καὶ ὑποτάξαι αὑτῷ τὰ πάντα.",
+      "omittedInBase": false,
+      "translation": "who will change the body of our humiliation to be conformed to the body of his glory, according to the working by which he is able even to subject all things to himself."
+    },
+    {
+      "osisId": "Phil.4.1",
+      "chapter": 4,
+      "number": 1,
+      "original": "ὥστε, ἀδελφοί μου ἀγαπητοὶ καὶ ἐπιπόθητοι, χαρὰ καὶ στέφανός μου, οὕτως στήκετε ἐν κυρίῳ, ἀγαπητοί.",
+      "omittedInBase": false,
+      "translation": "Therefore, my brothers, beloved and longed for, my joy and crown, stand firm in the Lord in this way, my beloved."
+    },
+    {
+      "osisId": "Phil.4.2",
+      "chapter": 4,
+      "number": 2,
+      "original": "Εὐοδίαν παρακαλῶ καὶ Συντύχην παρακαλῶ τὸ αὐτὸ φρονεῖν ἐν κυρίῳ.",
+      "omittedInBase": false,
+      "translation": "I exhort Euodia, and I exhort Syntyche, to think the same way in the Lord."
+    },
+    {
+      "osisId": "Phil.4.3",
+      "chapter": 4,
+      "number": 3,
+      "original": "ναὶ ἐρωτῶ καὶ σέ, γνήσιε σύζυγε, συλλαμβάνου αὐταῖς, αἵτινες ἐν τῷ εὐαγγελίῳ συνήθλησάν μοι μετὰ καὶ Κλήμεντος καὶ τῶν λοιπῶν συνεργῶν μου, ὧν τὰ ὀνόματα ἐν βίβλῳ ζωῆς.",
+      "omittedInBase": false,
+      "translation": "Yes, I beg you also, true partner, help these women, for they labored with me in the Good News with Clement also, and the rest of my fellow workers, whose names are in the book of life."
+    },
+    {
+      "osisId": "Phil.4.4",
+      "chapter": 4,
+      "number": 4,
+      "original": "Χαίρετε ἐν κυρίῳ πάντοτε· πάλιν ἐρῶ, χαίρετε.",
+      "omittedInBase": false,
+      "translation": "Rejoice in the Lord always! Again I will say, “Rejoice!”"
+    },
+    {
+      "osisId": "Phil.4.5",
+      "chapter": 4,
+      "number": 5,
+      "original": "τὸ ἐπιεικὲς ὑμῶν γνωσθήτω πᾶσιν ἀνθρώποις. ὁ κύριος ἐγγύς·",
+      "omittedInBase": false,
+      "translation": "Let your gentleness be known to all men. The Lord is at hand."
+    },
+    {
+      "osisId": "Phil.4.6",
+      "chapter": 4,
+      "number": 6,
+      "original": "μηδὲν μεριμνᾶτε, ἀλλʼ ἐν παντὶ τῇ προσευχῇ καὶ τῇ δεήσει μετʼ εὐχαριστίας τὰ αἰτήματα ὑμῶν γνωριζέσθω πρὸς τὸν θεόν·",
+      "omittedInBase": false,
+      "translation": "In nothing be anxious, but in everything, by prayer and petition with thanksgiving, let your requests be made known to God."
+    },
+    {
+      "osisId": "Phil.4.7",
+      "chapter": 4,
+      "number": 7,
+      "original": "καὶ ἡ εἰρήνη τοῦ θεοῦ ἡ ὑπερέχουσα πάντα νοῦν φρουρήσει τὰς καρδίας ὑμῶν καὶ τὰ νοήματα ὑμῶν ἐν Χριστῷ Ἰησοῦ.",
+      "omittedInBase": false,
+      "translation": "And the peace of God, which surpasses all understanding, will guard your hearts and your thoughts in Christ Jesus."
+    },
+    {
+      "osisId": "Phil.4.8",
+      "chapter": 4,
+      "number": 8,
+      "original": "Τὸ λοιπόν, ἀδελφοί, ὅσα ἐστὶν ἀληθῆ, ὅσα σεμνά, ὅσα δίκαια, ὅσα ἁγνά, ὅσα προσφιλῆ, ὅσα εὔφημα, εἴ τις ἀρετὴ καὶ εἴ τις ἔπαινος, ταῦτα λογίζεσθε·",
+      "omittedInBase": false,
+      "translation": "Finally, brothers, whatever things are true, whatever things are honorable, whatever things are just, whatever things are pure, whatever things are lovely, whatever things are of good report: if there is any virtue and if there is any praise, think about these things."
+    },
+    {
+      "osisId": "Phil.4.9",
+      "chapter": 4,
+      "number": 9,
+      "original": "ἃ καὶ ἐμάθετε καὶ παρελάβετε καὶ ἠκούσατε καὶ εἴδετε ἐν ἐμοί, ταῦτα πράσσετε· καὶ ὁ θεὸς τῆς εἰρήνης ἔσται μεθʼ ὑμῶν.",
+      "omittedInBase": false,
+      "translation": "The things which you learned, received, heard, and saw in me: do these things, and the God of peace will be with you."
+    },
+    {
+      "osisId": "Phil.4.10",
+      "chapter": 4,
+      "number": 10,
+      "original": "Ἐχάρην δὲ ἐν κυρίῳ μεγάλως ὅτι ἤδη ποτὲ ἀνεθάλετε τὸ ὑπὲρ ἐμοῦ φρονεῖν, ἐφʼ ᾧ καὶ ἐφρονεῖτε ἠκαιρεῖσθε δέ.",
+      "omittedInBase": false,
+      "translation": "But I rejoice in the Lord greatly, that now at length you have revived your thought for me; in which you did indeed take thought, but you lacked opportunity."
+    },
+    {
+      "osisId": "Phil.4.11",
+      "chapter": 4,
+      "number": 11,
+      "original": "οὐχ ὅτι καθʼ ὑστέρησιν λέγω, ἐγὼ γὰρ ἔμαθον ἐν οἷς εἰμι αὐτάρκης εἶναι·",
+      "omittedInBase": false,
+      "translation": "Not that I speak because of lack, for I have learned in whatever state I am, to be content in it."
+    },
+    {
+      "osisId": "Phil.4.12",
+      "chapter": 4,
+      "number": 12,
+      "original": "οἶδα καὶ ταπεινοῦσθαι, οἶδα καὶ περισσεύειν· ἐν παντὶ καὶ ἐν πᾶσιν μεμύημαι, καὶ χορτάζεσθαι καὶ πεινᾶν, καὶ περισσεύειν καὶ ὑστερεῖσθαι·",
+      "omittedInBase": false,
+      "translation": "I know how to be humbled, and I also know how to abound. In everything and in all things I have learned the secret both to be filled and to be hungry, both to abound and to be in need."
+    },
+    {
+      "osisId": "Phil.4.13",
+      "chapter": 4,
+      "number": 13,
+      "original": "πάντα ἰσχύω ἐν τῷ ἐνδυναμοῦντί με.",
+      "omittedInBase": false,
+      "translation": "I can do all things through Christ, who strengthens me."
+    },
+    {
+      "osisId": "Phil.4.14",
+      "chapter": 4,
+      "number": 14,
+      "original": "πλὴν καλῶς ἐποιήσατε συγκοινωνήσαντές μου τῇ θλίψει.",
+      "omittedInBase": false,
+      "translation": "However you did well that you shared in my affliction."
+    },
+    {
+      "osisId": "Phil.4.15",
+      "chapter": 4,
+      "number": 15,
+      "original": "Οἴδατε δὲ καὶ ὑμεῖς, Φιλιππήσιοι, ὅτι ἐν ἀρχῇ τοῦ εὐαγγελίου, ὅτε ἐξῆλθον ἀπὸ Μακεδονίας, οὐδεμία μοι ἐκκλησία ἐκοινώνησεν εἰς λόγον δόσεως καὶ λήμψεως εἰ μὴ ὑμεῖς μόνοι,",
+      "omittedInBase": false,
+      "translation": "You yourselves also know, you Philippians, that in the beginning of the Good News, when I departed from Macedonia, no assembly shared with me in the matter of giving and receiving but you only."
+    },
+    {
+      "osisId": "Phil.4.16",
+      "chapter": 4,
+      "number": 16,
+      "original": "ὅτι καὶ ἐν Θεσσαλονίκῃ καὶ ἅπαξ καὶ δὶς εἰς τὴν χρείαν μοι ἐπέμψατε.",
+      "omittedInBase": false,
+      "translation": "For even in Thessalonica you sent once and again to my need."
+    },
+    {
+      "osisId": "Phil.4.17",
+      "chapter": 4,
+      "number": 17,
+      "original": "οὐχ ὅτι ἐπιζητῶ τὸ δόμα, ἀλλὰ ἐπιζητῶ τὸν καρπὸν τὸν πλεονάζοντα εἰς λόγον ὑμῶν.",
+      "omittedInBase": false,
+      "translation": "Not that I seek for the gift, but I seek for the fruit that increases to your account."
+    },
+    {
+      "osisId": "Phil.4.18",
+      "chapter": 4,
+      "number": 18,
+      "original": "ἀπέχω δὲ πάντα καὶ περισσεύω· πεπλήρωμαι δεξάμενος παρὰ Ἐπαφροδίτου τὰ παρʼ ὑμῶν, ὀσμὴν εὐωδίας, θυσίαν δεκτήν, εὐάρεστον τῷ θεῷ.",
+      "omittedInBase": false,
+      "translation": "But I have all things and abound. I am filled, having received from Epaphroditus the things that came from you, a sweet-smelling fragrance, an acceptable and well-pleasing sacrifice to God."
+    },
+    {
+      "osisId": "Phil.4.19",
+      "chapter": 4,
+      "number": 19,
+      "original": "ὁ δὲ θεός μου πληρώσει πᾶσαν χρείαν ὑμῶν κατὰ τὸ πλοῦτος αὐτοῦ ἐν δόξῃ ἐν Χριστῷ Ἰησοῦ.",
+      "omittedInBase": false,
+      "translation": "My God will supply every need of yours according to his riches in glory in Christ Jesus."
+    },
+    {
+      "osisId": "Phil.4.20",
+      "chapter": 4,
+      "number": 20,
+      "original": "τῷ δὲ θεῷ καὶ πατρὶ ἡμῶν ἡ δόξα εἰς τοὺς αἰῶνας τῶν αἰώνων· ἀμήν.",
+      "omittedInBase": false,
+      "translation": "Now to our God and Father be the glory forever and ever! Amen."
+    },
+    {
+      "osisId": "Phil.4.21",
+      "chapter": 4,
+      "number": 21,
+      "original": "Ἀσπάσασθε πάντα ἅγιον ἐν Χριστῷ Ἰησοῦ. ἀσπάζονται ὑμᾶς οἱ σὺν ἐμοὶ ἀδελφοί.",
+      "omittedInBase": false,
+      "translation": "Greet every saint in Christ Jesus. The brothers who are with me greet you."
+    },
+    {
+      "osisId": "Phil.4.22",
+      "chapter": 4,
+      "number": 22,
+      "original": "ἀσπάζονται ὑμᾶς πάντες οἱ ἅγιοι, μάλιστα δὲ οἱ ἐκ τῆς Καίσαρος οἰκίας.",
+      "omittedInBase": false,
+      "translation": "All the saints greet you, especially those who are of Caesar’s household."
+    },
+    {
+      "osisId": "Phil.4.23",
+      "chapter": 4,
+      "number": 23,
+      "original": "ἡ χάρις τοῦ κυρίου Ἰησοῦ Χριστοῦ μετὰ τοῦ πνεύματος ὑμῶν.",
+      "omittedInBase": false,
+      "translation": "The grace of the Lord Jesus Christ be with you all. Amen."
+    }
+  ]
+}

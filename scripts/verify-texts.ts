@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import type { BookFile, Manifest } from "./text-types";
+import { PARASHOT } from "../data/parashot";
+import type { BookFile, Manifest, TextCatalog } from "./text-types";
 
 const ROOT = process.cwd();
 const TEXTS = path.join(ROOT, "data", "texts");
@@ -113,8 +114,134 @@ function main() {
     "Every present Matthew verse needs Greek and WEB text",
   );
 
+  const expected: Record<string, number> = {
+    Gen: 1533, Exod: 1213, Lev: 859, Num: 1289, Deut: 959, Josh: 658, Judg: 618,
+    "1Sam": 811, "2Sam": 695, "1Kgs": 817, "2Kgs": 719, Isa: 1291, Jer: 1364,
+    Ezek: 1273, Hos: 197, Joel: 73, Amos: 146, Obad: 21, Jonah: 48, Mic: 105,
+    Nah: 47, Hab: 56, Zeph: 53, Hag: 38, Zech: 211, Mal: 55, Ps: 2527, Prov: 915,
+    Job: 1070, Song: 117, Ruth: 85, Lam: 154, Eccl: 222, Esth: 167, Dan: 357,
+    Ezra: 280, Neh: 405, "1Chr": 943, "2Chr": 822, Matt: 1071, Mark: 678,
+    Luke: 1150, John: 879, Acts: 1003, Rom: 433, "1Cor": 437, "2Cor": 256,
+    Gal: 149, Eph: 155, Phil: 104, Col: 95, "1Thess": 89, "2Thess": 47,
+    "1Tim": 113, "2Tim": 83, Titus: 46, Phlm: 25, Heb: 303, Jas: 108, "1Pet": 105,
+    "2Pet": 61, "1John": 105, "2John": 13, "3John": 15, Jude: 25, Rev: 405,
+  };
+  assert(Object.keys(expected).length === 66, "expected verse table should list 66 books");
+
+  const catalog = JSON.parse(readFileSync(path.join(TEXTS, "catalog.json"), "utf8")) as TextCatalog;
+  assert(catalog.books.length === 66, `catalog has ${catalog.books.length} books`);
+  const tanakhBooks = catalog.books.filter((book) => book.work === "tanakh");
+  const ntBooks = catalog.books.filter((book) => book.work === "nt");
+  assert(tanakhBooks.length === 39 && ntBooks.length === 27, "catalog should be 39 Tanakh books and 27 NT books");
+
+  const orderedFiles = manifest.works.flatMap((work) => work.books.map((book) => book.file));
+  assert(orderedFiles.length === catalog.books.length, "manifest and catalog list different books");
+  const loadedByOsis = new Map<string, BookFile>();
+  const allOmitted: string[] = [];
+  let tanakhVerses = 0;
+  let ntVerses = 0;
+  for (let index = 0; index < orderedFiles.length; index += 1) {
+    const entry = catalog.books[index];
+    const loaded = loadBook(orderedFiles[index]);
+    assert(loaded.osis === entry.osis, `${orderedFiles[index]} is ${loaded.osis}, catalog says ${entry.osis}`);
+    loadedByOsis.set(loaded.osis, loaded);
+    assert(
+      loaded.verses.length === expected[entry.osis],
+      `${entry.osis} has ${loaded.verses.length} verses, expected ${expected[entry.osis]}`,
+    );
+    assert(loaded.verses.length === entry.verses, `${entry.osis} catalog count does not match the file`);
+    const chapterNumbers = [...new Set(loaded.verses.map((item) => item.chapter))].sort((a, b) => a - b);
+    assert(
+      chapterNumbers.length > 0 && chapterNumbers.every((number, position) => number === position + 1),
+      `${entry.osis} chapters are not contiguous from 1`,
+    );
+    assert(
+      JSON.stringify(chapterNumbers) === JSON.stringify(entry.chapters),
+      `${entry.osis} catalog chapters do not match the file`,
+    );
+    for (const chapter of chapterNumbers) {
+      const numbers = loaded.verses.filter((item) => item.chapter === chapter).map((item) => item.number);
+      assert(
+        numbers[0] === 1 && numbers.every((number, position) => position === 0 || number > numbers[position - 1]),
+        `${entry.osis} ${chapter} verse numbers should start at 1 and increase`,
+      );
+    }
+    if (entry.work === "tanakh") {
+      tanakhVerses += loaded.verses.length;
+      assert(loaded.verses.every((item) => !item.omittedInBase), `${entry.osis} should not omit verses`);
+      assert(
+        loaded.verses.every(
+          (item) => item.original.length > 0 && item.translation.length > 0 && !item.original.includes("/"),
+        ),
+        `${entry.osis} needs Hebrew and JPS text, with morphemes joined`,
+      );
+    } else {
+      ntVerses += loaded.verses.length;
+      for (const item of loaded.verses) {
+        if (item.omittedInBase) {
+          allOmitted.push(item.osisId);
+          assert(item.original === "" && item.translation.length > 0, `${item.osisId} omission should keep English only`);
+        } else {
+          assert(item.original.length > 0 && item.translation.length > 0, `${item.osisId} needs Greek and WEB text`);
+        }
+      }
+    }
+  }
+
+  assert(
+    allOmitted.join(",") ===
+      [
+        "Matt.17.21", "Matt.18.11", "Matt.23.14",
+        "Mark.7.16", "Mark.9.44", "Mark.9.46", "Mark.11.26", "Mark.15.28",
+        "Luke.23.17", "John.5.4", "Acts.28.29",
+        "Rom.14.24", "Rom.14.25", "Rom.14.26",
+      ].join(","),
+    `Unexpected omissions: ${allOmitted.join(", ")}`,
+  );
+
+  const exodus = loadBook("tanakh/exodus.json");
+  assert(verse(exodus, "Exod.20.13")?.translation === "Thou shalt not murder.", "Exod 20:13 should be the murder commandment only");
+  assert(
+    verse(exodus, "Exod.20.21")?.translation.startsWith("And the people stood afar off") === true,
+    "Exod 20:21 English should match the Hebrew verse",
+  );
+  const deuteronomy = loadBook("tanakh/deuteronomy.json");
+  assert(verse(deuteronomy, "Deut.5.17")?.translation === "Thou shalt not murder.", "Deut 5:17 should be the murder commandment only");
+  assert((verse(deuteronomy, "Deut.5.33")?.translation.length ?? 0) > 0, "Deut 5:33 should have JPS text");
+  const numbers = loadBook("tanakh/numbers.json");
+  assert(verse(numbers, "Num.25.19")?.translation.includes("plague") === true, "Num 25:19 should carry the plague clause");
+  const corinthians = loadBook("nt/2-corinthians.json");
+  assert(verse(corinthians, "2Cor.13.13")?.translation.includes("grace") === true, "2 Cor 13:13 should be the grace benediction");
+  assert(!verse(corinthians, "2Cor.13.14"), "2 Cor 13:14 is the same benediction as Greek 13:13");
+  const revelation = loadBook("nt/revelation.json");
+  assert(
+    verse(revelation, "Rev.12.18")?.translation === "Then I stood on the sand of the sea.",
+    "Rev 12:18 should carry the sand sentence",
+  );
+  const thirdJohn = loadBook("nt/3-john.json");
+  assert(verse(thirdJohn, "3John.1.15")?.translation.startsWith("Peace") === true, "3 John 15 should have the greeting");
+  const acts = loadBook("nt/acts.json");
+  assert(verse(acts, "Acts.19.40")?.translation.includes("dismissed") === true, "Acts 19:40 should include the dismissal");
+  assert(!verse(acts, "Acts.19.41"), "Acts 19:41 is included in the Greek of 19:40");
+
+  assert(PARASHOT.length === 54, "expected 54 parashot");
+  for (let index = 0; index < PARASHOT.length; index += 1) {
+    const portion = PARASHOT[index];
+    const osis = portion.start.split(".")[0] ?? "";
+    const book = loadedByOsis.get(osis) ?? fail(`Parashah ${portion.slug} is not in a loaded book`);
+    const start = book.verses.findIndex((item) => item.osisId === portion.start);
+    const end = book.verses.findIndex((item) => item.osisId === portion.end);
+    assert(start >= 0 && end >= start, `${portion.slug} range ${portion.start}–${portion.end} is not in the text`);
+    const earlier = index > 0 ? PARASHOT[index - 1] : undefined;
+    if (earlier?.start.startsWith(`${osis}.`)) {
+      const next = book.verses[book.verses.findIndex((item) => item.osisId === earlier.end) + 1]?.osisId;
+      assert(next === portion.start, `${portion.slug} should start at ${next}, found ${portion.start}`);
+    }
+  }
+  assert(PARASHOT[0]?.start === "Gen.1.1" && PARASHOT.at(-1)?.end === "Deut.34.12", "parashah cycle should cover Genesis through Deuteronomy");
+
   console.log(
-    `Verified Genesis (${genesis.verses.length}) and Matthew (${matthew.verses.length}).`,
+    `Verified ${catalog.books.length} books (${tanakhVerses} Tanakh verses, ${ntVerses} NT verses).`,
   );
 }
 

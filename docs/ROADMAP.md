@@ -4,6 +4,17 @@ Releases ship in this order. Each one is usable on its own. Later items depend o
 
 Roles on a project are owner, editor, and viewer. An invite can grant Edit (`editor`) or View (`viewer`). It cannot grant owner.
 
+## Every release — phone layout
+
+Every release includes a simplified layout for a phone. On a phone the release has to cover whatever of these it adds: reading, search, a word-study tap, viewing and adding and editing commentary with basic formatting (bullets, bold, italic, underline), comments with replies and resolve, notifications, accepting an invite, and a quick edit of one verse's translation.
+
+These stay on a desktop layout: KDP export setup, drag reorder (a phone may offer move up and move down instead), bulk translation editing, book and chapter and parashah introductions, and project or member administration. On a phone, project and member administration is view-only.
+
+**Acceptance.**
+
+- At a phone width, each phone-list capability that the release adds is reachable and usable.
+- A desktop-only capability does not have to be fully usable on a phone. Project and member administration can be viewed there and is not edited there.
+
 ## R1 — Welcome, account, project, invite
 
 This release.
@@ -45,12 +56,13 @@ The parser lives in one shared module, `lib/references.ts`, which R3 uses for co
 - The search box accepts `Gen 1:1`, `gen 1`, `Mt 5:3-10`, and `1 Kgs 2:4`. A single verse jumps to that verse. A chapter jumps to the chapter. A range jumps to the first verse and shows through the last.
 - These queries resolve, and the tests in `lib/references.ts` lock them in: `bereishis 1:1` is Genesis 1:1, `בראשית א:א` is Genesis 1:1 (Hebrew numerals), and `Ματθαῖος 5:3` is Matthew 5:3. The same tests cover `Genesis`, `Gen`, and `Gn`; `B'reishit` and `Bereishit`; `Shemos` and `Shemot`; `בראשית` and `שמות`; `Kata Matthaion` and `ΚΑΤΑ ΜΑΘΘΑΙΟΝ`. Case, apostrophes, hyphens, Hebrew pointing, and Greek accents do not change the book.
 - The same box finds a book, a chapter, or a verse when the query is not only a parseable reference.
-- `npm run import:texts` writes every Tanakh book and every New Testament book, and `--load` upserts them. The committed sample is no longer limited to Genesis and Matthew.
+- `npm run import:texts -- --books all` writes every Tanakh book and every New Testament book. `npm run import:texts -- --load` upserts that committed text into Supabase in batches. It needs `NEXT_PUBLIC_SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`, and it does not re-download. The committed sample is no longer limited to Genesis and Matthew.
 - A traditional verse the critical edition omits (Matthew 17:21, 18:11, 23:14) still shows the English and an empty Greek text.
+- On a phone-width screen the original text stacks above the translation, Hebrew stays right to left, and the book picker and search box fit the width without horizontal scrolling. Scripture can be read without an account.
 
-**Schema and architecture.** Uses `works`, `books`, `chapters`, `verses`, `translations`, `work_base_translations`, and `verse_translations`. The book catalog for all 39 Tanakh books and 27 New Testament books is already seeded. The scroll needs no new table. The reader is a new route. Cantillation stays in `original_text`; the reader decides whether to show it.
+**Schema and architecture.** Uses `works`, `books`, `chapters`, `verses`, `translations`, `work_base_translations`, and `verse_translations`. The book catalog for all 39 Tanakh books and 27 New Testament books is already seeded. The scroll needs no new table. The reader is `/read/[book]/[chapter]`. Cantillation stays in `original_text`; the reader shows it. The 54 parashah boundaries are stored on `sections` in this release (`kind = parashah`, `range_start`, `range_end`) because the list is fixed and small. R3 hangs introduction commentary on those rows.
 
-Add `book_aliases` in this release, one row per name a book goes by, with a foreign key to `books`. Store the alias as written and a normalized key: case folded, punctuation removed, diacritics and Hebrew pointing stripped. The parser matches on that key. A data file in the repo is the seed, and it is what `lib/references.ts` loads in tests, so the offline tests and the database stay the same list. Reader search, commentary links, and later corpora all extend this table (or this file's format) instead of keeping a private list. L2 can point aliases at a `sections` row the same way, when a tractate needs names of its own.
+`book_aliases` is in this release, one row per name a book goes by, with a foreign key to `books`. Store the alias as written and a normalized key: case folded, punctuation removed, diacritics and Hebrew pointing stripped. The parser matches on that key. `data/book-aliases.ts` is the seed, and it is what `lib/references.ts` loads in tests, so the offline tests and the database stay the same list. Reader search, commentary links, and later corpora all extend this table (or this file's format) instead of keeping a private list. L2 can point aliases at a `sections` row the same way, when a tractate needs names of its own.
 
 Add `lib/references.ts` in this release. It parses a string into a book, an optional chapter, and an optional verse or verse range, in Arabic or Hebrew numerals. The search box is the first caller. R3 calls the same functions. Do not add a second parser later.
 
@@ -78,6 +90,10 @@ Reference texts stay world-readable, so `verse_tokens` is readable by anonymous 
 
 **Scope.** On each verse, members with edit access write more than one commentary. Each commentary has its own footnotes. Viewers can read them and cannot change them.
 
+Commentary is rich text: bullets, bold, italic, and underline. The stored body is structured JSON (a TipTap or ProseMirror document), not an HTML string, so the print export can map each mark onto the hardcover page.
+
+A book, a chapter, and a parashah can have introduction commentary. It is shown at the start of that book, chapter, or weekly portion in the reader and in the export. The parashah boundaries added in R2 are the place those introductions attach.
+
 References written in the commentary in the same shorthand as the search box (`gen 1:1`, `Gen 1:1-3`, `bereishis 1:1`, `בראשית א:א`, `Ματθαῖος 5:3`, and the other forms `lib/references.ts` accepts) are detected and turned into links. Hover or tap shows a preview of that passage, with a button that jumps to it in the reader.
 
 **Acceptance.**
@@ -88,8 +104,28 @@ References written in the commentary in the same shorthand as the search box (`g
 - Notes belong to the project. They are not visible to someone outside the project.
 - A note that says `gen 1:1` or `Gen 1:1-3` shows those words as a link. The link is the text the author typed. The parser is `lib/references.ts` from R2, not a second copy. `bereishis 1:1`, `בראשית א:א`, and `Ματθαῖος 5:3` link the same way, through `book_aliases`.
 - Hover or tap on that link opens a preview of the original text and the English for that verse or range. A button on the preview jumps to the passage in the reader. A string the parser does not recognize stays plain text.
+- An editor can apply bold, italic, underline, and a bullet list. The saved body is a TipTap or ProseMirror JSON document. The export reads those marks. It does not store an HTML blob.
+- A book introduction, a chapter introduction, and a parashah introduction appear at the start of that section in the reader and in the export. On a phone, introductions are not edited; they can be read with the section.
+- The 54 parashah boundaries from R2 are the ranges those introductions use.
 
-**Schema and architecture.** Uses `commentaries` and `commentary_footnotes`. Printed footnote numbers are assigned at export time and are not stored. Depends on R2 for the verse the notes attach to, and on `lib/references.ts` for detection and for the jump. References are found in the commentary body when it is shown. No references table is required. The preview reads `verses`, `verse_translations`, and, when the project has an edited English, `project_verse_translations`.
+**Schema and architecture.** Uses `commentaries` and `commentary_footnotes`. The commentary body becomes structured JSON with the marks above, shaped so the print composer can walk it. Printed footnote numbers are assigned at export time and are not stored. Book and chapter introductions already have tables. Parashah introductions use the `sections` rows with `kind = parashah` from R2. Depends on R2 for the verse the notes attach to, and on `lib/references.ts` for detection and for the jump. References are found in the commentary text when it is shown. No references table is required. The preview reads `verses`, `verse_translations`, and, when the project has an edited English, `project_verse_translations`.
+
+## Review — Comments on commentary
+
+After R3. Collaborators talk about a commentary without changing the note that will be printed.
+
+**Scope.** Viewers and editors comment on a commentary in threads: a comment, replies, and resolve or reopen. Comments are never exported. When someone comments on your commentary, or replies to your comment, an in-app notification appears: a bell, an unread count, and a realtime update. Email notifications come later.
+
+**Acceptance.**
+
+- A viewer and an editor can start a thread on a commentary, reply in that thread, and resolve it. A member of the project can reopen a resolved thread.
+- A resolved thread stays visible and is marked resolved. It is not deleted.
+- The PDF and DOCX exports do not include these threads.
+- The header bell shows the unread count. Opening a notification marks it read and takes you to the thread. A new comment or reply updates the count without a reload.
+- On a phone, the thread, the reply box, resolve, and the bell are usable.
+- Email is not sent in this release.
+
+**Schema and architecture.** New tables for threads, replies, and notifications, with row-level security matching project membership. Viewers can write comments and cannot edit the commentary itself. The Realtime publication includes notifications. Depends on R3, because a thread hangs on a commentary row. No change to the print composer. Email is a later release.
 
 ## R4 — Reorder, live
 
@@ -101,6 +137,7 @@ References written in the commentary in the same shorthand as the search box (`g
 - Two editors on the same verse see the updated order and text through the Realtime publication.
 - A viewer cannot reorder.
 - A reorder is one transaction. Temporary duplicate `sort_order` values during that transaction are allowed. There is no unique constraint on commentary order.
+- On a phone, move up and move down change the order. Dragging is the desktop control.
 
 **Schema and architecture.** Uses `commentaries.sort_order` and the `supabase_realtime` publication, which already includes `commentaries`. Depends on R3. No schema change is required.
 
@@ -114,6 +151,7 @@ References written in the commentary in the same shorthand as the search box (`g
 - An editor can change one verse's English and the change remains after another seed of that book.
 - A viewer sees the project's English and cannot edit it.
 - The base rows in `verse_translations` stay the untouched JPS 1917 or World English Bible.
+- On a phone, an editor can change one verse. Editing many verses at once is the desktop control.
 
 **Schema and architecture.** Uses `project_verse_translations` and `seed_project_book`, which inserts with `on conflict do nothing`. Depends on R2 so there is a chapter to edit. The column already exists; this release is the editor.
 
@@ -135,6 +173,7 @@ If the composed book is under 75 pages or over 550 pages, the export warns that 
 - A result under 75 pages warns that KDP hardcover needs at least 75. A result over 550 pages warns that the book has to be split. The warning names the page count.
 - Hebrew inside an English sentence and polytonic Greek are shaped, and the fonts are embedded.
 - Footnote numbers are assigned for the page. They are not read from a stored glyph.
+- Choosing books, chapters, and layers, and starting the export, is a desktop screen. A phone does not have to run that setup.
 
 **Schema and architecture.** Reads `verses.original_text`, `project_verse_translations`, `commentaries`, and `commentary_footnotes`, limited by `project_books` and the chosen chapters. The trim, the 75–550 page warning, and the gutter table are `kdp-hardcover-7x10` in `lib/print.ts`. The page composer (measure-and-repeat in Chromium, then Playwright) is this release. Depends on R3 and R5 for the layers a full export includes. No new table is required for the first export.
 

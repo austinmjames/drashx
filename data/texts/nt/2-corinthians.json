@@ -1,0 +1,2057 @@
+{
+  "osis": "2Cor",
+  "slug": "2-corinthians",
+  "title": "II Corinthians",
+  "abbreviation": "2Cor",
+  "sortOrder": 8,
+  "verses": [
+    {
+      "osisId": "2Cor.1.1",
+      "chapter": 1,
+      "number": 1,
+      "original": "Παῦλος ἀπόστολος Χριστοῦ Ἰησοῦ διὰ θελήματος θεοῦ καὶ Τιμόθεος ὁ ἀδελφὸς τῇ ἐκκλησίᾳ τοῦ θεοῦ τῇ οὔσῃ ἐν Κορίνθῳ, σὺν τοῖς ἁγίοις πᾶσιν τοῖς οὖσιν ἐν ὅλῃ τῇ Ἀχαΐᾳ·",
+      "omittedInBase": false,
+      "translation": "Paul, an apostle of Christ Jesus through the will of God, and Timothy our brother, to the assembly of God which is at Corinth, with all the saints who are in the whole of Achaia:"
+    },
+    {
+      "osisId": "2Cor.1.2",
+      "chapter": 1,
+      "number": 2,
+      "original": "χάρις ὑμῖν καὶ εἰρήνη ἀπὸ θεοῦ πατρὸς ἡμῶν καὶ κυρίου Ἰησοῦ Χριστοῦ.",
+      "omittedInBase": false,
+      "translation": "Grace to you and peace from God our Father and the Lord Jesus Christ."
+    },
+    {
+      "osisId": "2Cor.1.3",
+      "chapter": 1,
+      "number": 3,
+      "original": "Εὐλογητὸς ὁ θεὸς καὶ πατὴρ τοῦ κυρίου ἡμῶν Ἰησοῦ Χριστοῦ, ὁ πατὴρ τῶν οἰκτιρμῶν καὶ θεὸς πάσης παρακλήσεως,",
+      "omittedInBase": false,
+      "translation": "Blessed be the God and Father of our Lord Jesus Christ, the Father of mercies and God of all comfort;"
+    },
+    {
+      "osisId": "2Cor.1.4",
+      "chapter": 1,
+      "number": 4,
+      "original": "ὁ παρακαλῶν ἡμᾶς ἐπὶ πάσῃ τῇ θλίψει ἡμῶν, εἰς τὸ δύνασθαι ἡμᾶς παρακαλεῖν τοὺς ἐν πάσῃ θλίψει διὰ τῆς παρακλήσεως ἧς παρακαλούμεθα αὐτοὶ ὑπὸ τοῦ θεοῦ.",
+      "omittedInBase": false,
+      "translation": "who comforts us in all our affliction, that we may be able to comfort those who are in any affliction, through the comfort with which we ourselves are comforted by God."
+    },
+    {
+      "osisId": "2Cor.1.5",
+      "chapter": 1,
+      "number": 5,
+      "original": "ὅτι καθὼς περισσεύει τὰ παθήματα τοῦ Χριστοῦ εἰς ἡμᾶς, οὕτως διὰ τοῦ Χριστοῦ περισσεύει καὶ ἡ παράκλησις ἡμῶν.",
+      "omittedInBase": false,
+      "translation": "For as the sufferings of Christ abound to us, even so our comfort also abounds through Christ."
+    },
+    {
+      "osisId": "2Cor.1.6",
+      "chapter": 1,
+      "number": 6,
+      "original": "εἴτε δὲ θλιβόμεθα, ὑπὲρ τῆς ὑμῶν παρακλήσεως καὶ σωτηρίας· εἴτε παρακαλούμεθα, ὑπὲρ τῆς ὑμῶν παρακλήσεως τῆς ἐνεργουμένης ἐν ὑπομονῇ τῶν αὐτῶν παθημάτων ὧν καὶ ἡμεῖς πάσχομεν,",
+      "omittedInBase": false,
+      "translation": "But if we are afflicted, it is for your comfort and salvation. If we are comforted, it is for your comfort, which produces in you the patient enduring of the same sufferings which we also suffer."
+    },
+    {
+      "osisId": "2Cor.1.7",
+      "chapter": 1,
+      "number": 7,
+      "original": "καὶ ἡ ἐλπὶς ἡμῶν βεβαία ὑπὲρ ὑμῶν· εἰδότες ὅτι ὡς κοινωνοί ἐστε τῶν παθημάτων, οὕτως καὶ τῆς παρακλήσεως.",
+      "omittedInBase": false,
+      "translation": "Our hope for you is steadfast, knowing that, since you are partakers of the sufferings, so you are also of the comfort."
+    },
+    {
+      "osisId": "2Cor.1.8",
+      "chapter": 1,
+      "number": 8,
+      "original": "Οὐ γὰρ θέλομεν ὑμᾶς ἀγνοεῖν, ἀδελφοί, ὑπὲρ τῆς θλίψεως ἡμῶν τῆς γενομένης ἐν τῇ Ἀσίᾳ, ὅτι καθʼ ὑπερβολὴν ὑπὲρ δύναμιν ἐβαρήθημεν, ὥστε ἐξαπορηθῆναι ἡμᾶς καὶ τοῦ ζῆν·",
+      "omittedInBase": false,
+      "translation": "For we don’t desire to have you uninformed, brothers, concerning our affliction which happened to us in Asia, that we were weighed down exceedingly, beyond our power, so much that we despaired even of life."
+    },
+    {
+      "osisId": "2Cor.1.9",
+      "chapter": 1,
+      "number": 9,
+      "original": "ἀλλὰ αὐτοὶ ἐν ἑαυτοῖς τὸ ἀπόκριμα τοῦ θανάτου ἐσχήκαμεν, ἵνα μὴ πεποιθότες ὦμεν ἐφʼ ἑαυτοῖς ἀλλʼ ἐπὶ τῷ θεῷ τῷ ἐγείροντι τοὺς νεκρούς·",
+      "omittedInBase": false,
+      "translation": "Yes, we ourselves have had the sentence of death within ourselves, that we should not trust in ourselves, but in God who raises the dead,"
+    },
+    {
+      "osisId": "2Cor.1.10",
+      "chapter": 1,
+      "number": 10,
+      "original": "ὃς ἐκ τηλικούτου θανάτου ἐρρύσατο ἡμᾶς καὶ ῥύσεται, εἰς ὃν ἠλπίκαμεν ὅτι καὶ ἔτι ῥύσεται,",
+      "omittedInBase": false,
+      "translation": "who delivered us out of so great a death, and does deliver; on whom we have set our hope that he will also still deliver us;"
+    },
+    {
+      "osisId": "2Cor.1.11",
+      "chapter": 1,
+      "number": 11,
+      "original": "συνυπουργούντων καὶ ὑμῶν ὑπὲρ ἡμῶν τῇ δεήσει, ἵνα ἐκ πολλῶν προσώπων τὸ εἰς ἡμᾶς χάρισμα διὰ πολλῶν εὐχαριστηθῇ ὑπὲρ ἡμῶν.",
+      "omittedInBase": false,
+      "translation": "you also helping together on our behalf by your supplication; that, for the gift given to us by means of many, thanks may be given by many persons on your behalf."
+    },
+    {
+      "osisId": "2Cor.1.12",
+      "chapter": 1,
+      "number": 12,
+      "original": "Ἡ γὰρ καύχησις ἡμῶν αὕτη ἐστίν, τὸ μαρτύριον τῆς συνειδήσεως ἡμῶν, ὅτι ἐν ἁγιότητι καὶ εἰλικρινείᾳ τοῦ θεοῦ, οὐκ ἐν σοφίᾳ σαρκικῇ ἀλλʼ ἐν χάριτι θεοῦ, ἀνεστράφημεν ἐν τῷ κόσμῳ, περισσοτέρως δὲ πρὸς ὑμᾶς·",
+      "omittedInBase": false,
+      "translation": "For our boasting is this: the testimony of our conscience, that in holiness and sincerity of God, not in fleshly wisdom but in the grace of God we behaved ourselves in the world, and more abundantly toward you."
+    },
+    {
+      "osisId": "2Cor.1.13",
+      "chapter": 1,
+      "number": 13,
+      "original": "οὐ γὰρ ἄλλα γράφομεν ὑμῖν ἀλλʼ ἢ ἃ ἀναγινώσκετε ἢ καὶ ἐπιγινώσκετε, ἐλπίζω δὲ ὅτι ἕως τέλους ἐπιγνώσεσθε,",
+      "omittedInBase": false,
+      "translation": "For we write no other things to you than what you read or even acknowledge, and I hope you will acknowledge to the end,"
+    },
+    {
+      "osisId": "2Cor.1.14",
+      "chapter": 1,
+      "number": 14,
+      "original": "καθὼς καὶ ἐπέγνωτε ἡμᾶς ἀπὸ μέρους, ὅτι καύχημα ὑμῶν ἐσμεν καθάπερ καὶ ὑμεῖς ἡμῶν ἐν τῇ ἡμέρᾳ τοῦ κυρίου ἡμῶν Ἰησοῦ.",
+      "omittedInBase": false,
+      "translation": "as also you acknowledged us in part, that we are your boasting, even as you also are ours, in the day of our Lord Jesus."
+    },
+    {
+      "osisId": "2Cor.1.15",
+      "chapter": 1,
+      "number": 15,
+      "original": "Καὶ ταύτῃ τῇ πεποιθήσει ἐβουλόμην πρότερον πρὸς ὑμᾶς ἐλθεῖν, ἵνα δευτέραν χάριν σχῆτε,",
+      "omittedInBase": false,
+      "translation": "In this confidence, I was determined to come first to you, that you might have a second benefit,"
+    },
+    {
+      "osisId": "2Cor.1.16",
+      "chapter": 1,
+      "number": 16,
+      "original": "καὶ διʼ ὑμῶν διελθεῖν εἰς Μακεδονίαν, καὶ πάλιν ἀπὸ Μακεδονίας ἐλθεῖν πρὸς ὑμᾶς καὶ ὑφʼ ὑμῶν προπεμφθῆναι εἰς τὴν Ἰουδαίαν.",
+      "omittedInBase": false,
+      "translation": "and by you to pass into Macedonia, and again from Macedonia to come to you, and to be sent forward by you on my journey to Judea."
+    },
+    {
+      "osisId": "2Cor.1.17",
+      "chapter": 1,
+      "number": 17,
+      "original": "τοῦτο οὖν βουλόμενος μήτι ἄρα τῇ ἐλαφρίᾳ ἐχρησάμην; ἢ ἃ βουλεύομαι κατὰ σάρκα βουλεύομαι, ἵνα ᾖ παρʼ ἐμοὶ τὸ Ναὶ ναὶ καὶ τὸ Οὒ οὔ;",
+      "omittedInBase": false,
+      "translation": "When I therefore was thus determined, did I show fickleness? Or the things that I purpose, do I purpose according to the flesh, that with me there should be the “Yes, yes” and the “No, no?”"
+    },
+    {
+      "osisId": "2Cor.1.18",
+      "chapter": 1,
+      "number": 18,
+      "original": "πιστὸς δὲ ὁ θεὸς ὅτι ὁ λόγος ἡμῶν ὁ πρὸς ὑμᾶς οὐκ ἔστιν Ναὶ καὶ Οὔ.",
+      "omittedInBase": false,
+      "translation": "But as God is faithful, our word toward you was not “Yes and no.”"
+    },
+    {
+      "osisId": "2Cor.1.19",
+      "chapter": 1,
+      "number": 19,
+      "original": "ὁ τοῦ θεοῦ γὰρ υἱὸς Ἰησοῦς Χριστὸς ὁ ἐν ὑμῖν διʼ ἡμῶν κηρυχθείς, διʼ ἐμοῦ καὶ Σιλουανοῦ καὶ Τιμοθέου, οὐκ ἐγένετο Ναὶ καὶ Οὒ, ἀλλὰ Ναὶ ἐν αὐτῷ γέγονεν·",
+      "omittedInBase": false,
+      "translation": "For the Son of God, Jesus Christ, who was preached among you by us, by me, Silvanus, and Timothy, was not “Yes and no,” but in him is “Yes.”"
+    },
+    {
+      "osisId": "2Cor.1.20",
+      "chapter": 1,
+      "number": 20,
+      "original": "ὅσαι γὰρ ἐπαγγελίαι θεοῦ, ἐν αὐτῷ τὸ Ναί· διὸ καὶ διʼ αὐτοῦ τὸ Ἀμὴν τῷ θεῷ πρὸς δόξαν διʼ ἡμῶν.",
+      "omittedInBase": false,
+      "translation": "For however many are the promises of God, in him is the “Yes.” Therefore also through him is the “Amen”, to the glory of God through us."
+    },
+    {
+      "osisId": "2Cor.1.21",
+      "chapter": 1,
+      "number": 21,
+      "original": "ὁ δὲ βεβαιῶν ἡμᾶς σὺν ὑμῖν εἰς Χριστὸν καὶ χρίσας ἡμᾶς θεός,",
+      "omittedInBase": false,
+      "translation": "Now he who establishes us with you in Christ and anointed us is God,"
+    },
+    {
+      "osisId": "2Cor.1.22",
+      "chapter": 1,
+      "number": 22,
+      "original": "ὁ καὶ σφραγισάμενος ἡμᾶς καὶ δοὺς τὸν ἀρραβῶνα τοῦ πνεύματος ἐν ταῖς καρδίαις ἡμῶν.",
+      "omittedInBase": false,
+      "translation": "who also sealed us, and gave us the down payment of the Spirit in our hearts."
+    },
+    {
+      "osisId": "2Cor.1.23",
+      "chapter": 1,
+      "number": 23,
+      "original": "Ἐγὼ δὲ μάρτυρα τὸν θεὸν ἐπικαλοῦμαι ἐπὶ τὴν ἐμὴν ψυχήν, ὅτι φειδόμενος ὑμῶν οὐκέτι ἦλθον εἰς Κόρινθον.",
+      "omittedInBase": false,
+      "translation": "But I call God for a witness to my soul, that I didn’t come to Corinth to spare you."
+    },
+    {
+      "osisId": "2Cor.1.24",
+      "chapter": 1,
+      "number": 24,
+      "original": "οὐχ ὅτι κυριεύομεν ὑμῶν τῆς πίστεως, ἀλλὰ συνεργοί ἐσμεν τῆς χαρᾶς ὑμῶν, τῇ γὰρ πίστει ἑστήκατε.",
+      "omittedInBase": false,
+      "translation": "We don’t control your faith, but are fellow workers with you for your joy. For you stand firm in faith."
+    },
+    {
+      "osisId": "2Cor.2.1",
+      "chapter": 2,
+      "number": 1,
+      "original": "ἔκρινα γὰρ ἐμαυτῷ τοῦτο, τὸ μὴ πάλιν ἐν λύπῃ πρὸς ὑμᾶς ἐλθεῖν·",
+      "omittedInBase": false,
+      "translation": "But I determined this for myself, that I would not come to you again in sorrow."
+    },
+    {
+      "osisId": "2Cor.2.2",
+      "chapter": 2,
+      "number": 2,
+      "original": "εἰ γὰρ ἐγὼ λυπῶ ὑμᾶς, καὶ τίς ὁ εὐφραίνων με εἰ μὴ ὁ λυπούμενος ἐξ ἐμοῦ;",
+      "omittedInBase": false,
+      "translation": "For if I make you grieve, then who will make me glad but he who is made to grieve by me?"
+    },
+    {
+      "osisId": "2Cor.2.3",
+      "chapter": 2,
+      "number": 3,
+      "original": "καὶ ἔγραψα τοῦτο αὐτὸ ἵνα μὴ ἐλθὼν λύπην σχῶ ἀφʼ ὧν ἔδει με χαίρειν, πεποιθὼς ἐπὶ πάντας ὑμᾶς ὅτι ἡ ἐμὴ χαρὰ πάντων ὑμῶν ἐστιν.",
+      "omittedInBase": false,
+      "translation": "And I wrote this very thing to you, so that, when I came, I wouldn’t have sorrow from them of whom I ought to rejoice; having confidence in you all, that my joy would be shared by all of you."
+    },
+    {
+      "osisId": "2Cor.2.4",
+      "chapter": 2,
+      "number": 4,
+      "original": "ἐκ γὰρ πολλῆς θλίψεως καὶ συνοχῆς καρδίας ἔγραψα ὑμῖν διὰ πολλῶν δακρύων, οὐχ ἵνα λυπηθῆτε, ἀλλὰ τὴν ἀγάπην ἵνα γνῶτε ἣν ἔχω περισσοτέρως εἰς ὑμᾶς.",
+      "omittedInBase": false,
+      "translation": "For out of much affliction and anguish of heart I wrote to you with many tears, not that you should be made to grieve, but that you might know the love that I have so abundantly for you."
+    },
+    {
+      "osisId": "2Cor.2.5",
+      "chapter": 2,
+      "number": 5,
+      "original": "Εἰ δέ τις λελύπηκεν, οὐκ ἐμὲ λελύπηκεν, ἀλλὰ ἀπὸ μέρους ἵνα μὴ ἐπιβαρῶ πάντας ὑμᾶς.",
+      "omittedInBase": false,
+      "translation": "But if any has caused sorrow, he has caused sorrow, not to me, but in part (that I not press too heavily) to you all."
+    },
+    {
+      "osisId": "2Cor.2.6",
+      "chapter": 2,
+      "number": 6,
+      "original": "ἱκανὸν τῷ τοιούτῳ ἡ ἐπιτιμία αὕτη ἡ ὑπὸ τῶν πλειόνων,",
+      "omittedInBase": false,
+      "translation": "This punishment which was inflicted by the many is sufficient for such a one;"
+    },
+    {
+      "osisId": "2Cor.2.7",
+      "chapter": 2,
+      "number": 7,
+      "original": "ὥστε τοὐναντίον μᾶλλον ὑμᾶς χαρίσασθαι καὶ παρακαλέσαι, μή πως τῇ περισσοτέρᾳ λύπῃ καταποθῇ ὁ τοιοῦτος.",
+      "omittedInBase": false,
+      "translation": "so that on the contrary you should rather forgive him and comfort him, lest by any means such a one should be swallowed up with his excessive sorrow."
+    },
+    {
+      "osisId": "2Cor.2.8",
+      "chapter": 2,
+      "number": 8,
+      "original": "διὸ παρακαλῶ ὑμᾶς κυρῶσαι εἰς αὐτὸν ἀγάπην·",
+      "omittedInBase": false,
+      "translation": "Therefore I beg you to confirm your love toward him."
+    },
+    {
+      "osisId": "2Cor.2.9",
+      "chapter": 2,
+      "number": 9,
+      "original": "εἰς τοῦτο γὰρ καὶ ἔγραψα ἵνα γνῶ τὴν δοκιμὴν ὑμῶν, εἰ εἰς πάντα ὑπήκοοί ἐστε.",
+      "omittedInBase": false,
+      "translation": "For to this end I also wrote, that I might know the proof of you, whether you are obedient in all things."
+    },
+    {
+      "osisId": "2Cor.2.10",
+      "chapter": 2,
+      "number": 10,
+      "original": "ᾧ δέ τι χαρίζεσθε, κἀγώ· καὶ γὰρ ἐγὼ ὃ κεχάρισμαι, εἴ τι κεχάρισμαι, διʼ ὑμᾶς ἐν προσώπῳ Χριστοῦ,",
+      "omittedInBase": false,
+      "translation": "Now I also forgive whomever you forgive anything. For if indeed I have forgiven anything, I have forgiven that one for your sakes in the presence of Christ,"
+    },
+    {
+      "osisId": "2Cor.2.11",
+      "chapter": 2,
+      "number": 11,
+      "original": "ἵνα μὴ πλεονεκτηθῶμεν ὑπὸ τοῦ Σατανᾶ, οὐ γὰρ αὐτοῦ τὰ νοήματα ἀγνοοῦμεν.",
+      "omittedInBase": false,
+      "translation": "that no advantage may be gained over us by Satan, for we are not ignorant of his schemes."
+    },
+    {
+      "osisId": "2Cor.2.12",
+      "chapter": 2,
+      "number": 12,
+      "original": "Ἐλθὼν δὲ εἰς τὴν Τρῳάδα εἰς τὸ εὐαγγέλιον τοῦ Χριστοῦ καὶ θύρας μοι ἀνεῳγμένης ἐν κυρίῳ,",
+      "omittedInBase": false,
+      "translation": "Now when I came to Troas for the Good News of Christ, and when a door was opened to me in the Lord,"
+    },
+    {
+      "osisId": "2Cor.2.13",
+      "chapter": 2,
+      "number": 13,
+      "original": "οὐκ ἔσχηκα ἄνεσιν τῷ πνεύματί μου τῷ μὴ εὑρεῖν με Τίτον τὸν ἀδελφόν μου, ἀλλὰ ἀποταξάμενος αὐτοῖς ἐξῆλθον εἰς Μακεδονίαν.",
+      "omittedInBase": false,
+      "translation": "I had no relief for my spirit, because I didn’t find Titus, my brother, but taking my leave of them, I went out into Macedonia."
+    },
+    {
+      "osisId": "2Cor.2.14",
+      "chapter": 2,
+      "number": 14,
+      "original": "Τῷ δὲ θεῷ χάρις τῷ πάντοτε θριαμβεύοντι ἡμᾶς ἐν τῷ Χριστῷ καὶ τὴν ὀσμὴν τῆς γνώσεως αὐτοῦ φανεροῦντι διʼ ἡμῶν ἐν παντὶ τόπῳ·",
+      "omittedInBase": false,
+      "translation": "Now thanks be to God, who always leads us in triumph in Christ, and reveals through us the sweet aroma of his knowledge in every place."
+    },
+    {
+      "osisId": "2Cor.2.15",
+      "chapter": 2,
+      "number": 15,
+      "original": "ὅτι Χριστοῦ εὐωδία ἐσμὲν τῷ θεῷ ἐν τοῖς σῳζομένοις καὶ ἐν τοῖς ἀπολλυμένοις,",
+      "omittedInBase": false,
+      "translation": "For we are a sweet aroma of Christ to God, in those who are saved and in those who perish:"
+    },
+    {
+      "osisId": "2Cor.2.16",
+      "chapter": 2,
+      "number": 16,
+      "original": "οἷς μὲν ὀσμὴ ἐκ θανάτου εἰς θάνατον, οἷς δὲ ὀσμὴ ἐκ ζωῆς εἰς ζωήν. καὶ πρὸς ταῦτα τίς ἱκανός;",
+      "omittedInBase": false,
+      "translation": "to the one a stench from death to death, to the other a sweet aroma from life to life. Who is sufficient for these things?"
+    },
+    {
+      "osisId": "2Cor.2.17",
+      "chapter": 2,
+      "number": 17,
+      "original": "οὐ γάρ ἐσμεν ὡς οἱ πολλοὶ καπηλεύοντες τὸν λόγον τοῦ θεοῦ, ἀλλʼ ὡς ἐξ εἰλικρινείας, ἀλλʼ ὡς ἐκ θεοῦ κατέναντι θεοῦ ἐν Χριστῷ λαλοῦμεν.",
+      "omittedInBase": false,
+      "translation": "For we are not as so many, peddling the word of God. But as of sincerity, but as of God, in the sight of God, we speak in Christ."
+    },
+    {
+      "osisId": "2Cor.3.1",
+      "chapter": 3,
+      "number": 1,
+      "original": "Ἀρχόμεθα πάλιν ἑαυτοὺς συνιστάνειν; ἢ μὴ χρῄζομεν ὥς τινες συστατικῶν ἐπιστολῶν πρὸς ὑμᾶς ἢ ἐξ ὑμῶν;",
+      "omittedInBase": false,
+      "translation": "Are we beginning again to commend ourselves? Or do we need, as do some, letters of commendation to you or from you?"
+    },
+    {
+      "osisId": "2Cor.3.2",
+      "chapter": 3,
+      "number": 2,
+      "original": "ἡ ἐπιστολὴ ἡμῶν ὑμεῖς ἐστε, ἐγγεγραμμένη ἐν ταῖς καρδίαις ἡμῶν, γινωσκομένη καὶ ἀναγινωσκομένη ὑπὸ πάντων ἀνθρώπων·",
+      "omittedInBase": false,
+      "translation": "You are our letter, written in our hearts, known and read by all men,"
+    },
+    {
+      "osisId": "2Cor.3.3",
+      "chapter": 3,
+      "number": 3,
+      "original": "φανερούμενοι ὅτι ἐστὲ ἐπιστολὴ Χριστοῦ διακονηθεῖσα ὑφʼ ἡμῶν, ἐγγεγραμμένη οὐ μέλανι ἀλλὰ πνεύματι θεοῦ ζῶντος, οὐκ ἐν πλαξὶν λιθίναις ἀλλʼ ἐν πλαξὶν καρδίαις σαρκίναις.",
+      "omittedInBase": false,
+      "translation": "being revealed that you are a letter of Christ, served by us, written not with ink, but with the Spirit of the living God; not in tablets of stone, but in tablets that are hearts of flesh."
+    },
+    {
+      "osisId": "2Cor.3.4",
+      "chapter": 3,
+      "number": 4,
+      "original": "Πεποίθησιν δὲ τοιαύτην ἔχομεν διὰ τοῦ Χριστοῦ πρὸς τὸν θεόν.",
+      "omittedInBase": false,
+      "translation": "Such confidence we have through Christ toward God,"
+    },
+    {
+      "osisId": "2Cor.3.5",
+      "chapter": 3,
+      "number": 5,
+      "original": "οὐχ ὅτι ἀφʼ ἑαυτῶν ἱκανοί ἐσμεν λογίσασθαί τι ὡς ἐξ αὑτῶν, ἀλλʼ ἡ ἱκανότης ἡμῶν ἐκ τοῦ θεοῦ,",
+      "omittedInBase": false,
+      "translation": "not that we are sufficient of ourselves, to account anything as from ourselves; but our sufficiency is from God,"
+    },
+    {
+      "osisId": "2Cor.3.6",
+      "chapter": 3,
+      "number": 6,
+      "original": "ὃς καὶ ἱκάνωσεν ἡμᾶς διακόνους καινῆς διαθήκης, οὐ γράμματος ἀλλὰ πνεύματος, τὸ γὰρ γράμμα ἀποκτέννει, τὸ δὲ πνεῦμα ζῳοποιεῖ.",
+      "omittedInBase": false,
+      "translation": "who also made us sufficient as servants of a new covenant, not of the letter, but of the Spirit. For the letter kills, but the Spirit gives life."
+    },
+    {
+      "osisId": "2Cor.3.7",
+      "chapter": 3,
+      "number": 7,
+      "original": "Εἰ δὲ ἡ διακονία τοῦ θανάτου ἐν γράμμασιν ἐντετυπωμένη λίθοις ἐγενήθη ἐν δόξῃ, ὥστε μὴ δύνασθαι ἀτενίσαι τοὺς υἱοὺς Ἰσραὴλ εἰς τὸ πρόσωπον Μωϋσέως διὰ τὴν δόξαν τοῦ προσώπου αὐτοῦ τὴν καταργουμένην,",
+      "omittedInBase": false,
+      "translation": "But if the service of death, written engraved on stones, came with glory, so that the children of Israel could not look steadfastly on the face of Moses for the glory of his face, which was passing away,"
+    },
+    {
+      "osisId": "2Cor.3.8",
+      "chapter": 3,
+      "number": 8,
+      "original": "πῶς οὐχὶ μᾶλλον ἡ διακονία τοῦ πνεύματος ἔσται ἐν δόξῃ;",
+      "omittedInBase": false,
+      "translation": "won’t service of the Spirit be with much more glory?"
+    },
+    {
+      "osisId": "2Cor.3.9",
+      "chapter": 3,
+      "number": 9,
+      "original": "εἰ γὰρ τῇ διακονίᾳ τῆς κατακρίσεως δόξα, πολλῷ μᾶλλον περισσεύει ἡ διακονία τῆς δικαιοσύνης δόξῃ.",
+      "omittedInBase": false,
+      "translation": "For if the service of condemnation has glory, the service of righteousness exceeds much more in glory."
+    },
+    {
+      "osisId": "2Cor.3.10",
+      "chapter": 3,
+      "number": 10,
+      "original": "καὶ γὰρ οὐ δεδόξασται τὸ δεδοξασμένον ἐν τούτῳ τῷ μέρει εἵνεκεν τῆς ὑπερβαλλούσης δόξης·",
+      "omittedInBase": false,
+      "translation": "For most certainly that which has been made glorious has not been made glorious in this respect, by reason of the glory that surpasses."
+    },
+    {
+      "osisId": "2Cor.3.11",
+      "chapter": 3,
+      "number": 11,
+      "original": "εἰ γὰρ τὸ καταργούμενον διὰ δόξης, πολλῷ μᾶλλον τὸ μένον ἐν δόξῃ.",
+      "omittedInBase": false,
+      "translation": "For if that which passes away was with glory, much more that which remains is in glory."
+    },
+    {
+      "osisId": "2Cor.3.12",
+      "chapter": 3,
+      "number": 12,
+      "original": "Ἔχοντες οὖν τοιαύτην ἐλπίδα πολλῇ παρρησίᾳ χρώμεθα,",
+      "omittedInBase": false,
+      "translation": "Having therefore such a hope, we use great boldness of speech,"
+    },
+    {
+      "osisId": "2Cor.3.13",
+      "chapter": 3,
+      "number": 13,
+      "original": "καὶ οὐ καθάπερ Μωϋσῆς ἐτίθει κάλυμμα ἐπὶ τὸ πρόσωπον αὐτοῦ, πρὸς τὸ μὴ ἀτενίσαι τοὺς υἱοὺς Ἰσραὴλ εἰς τὸ τέλος τοῦ καταργουμένου.",
+      "omittedInBase": false,
+      "translation": "and not as Moses, who put a veil on his face, that the children of Israel wouldn’t look steadfastly on the end of that which was passing away."
+    },
+    {
+      "osisId": "2Cor.3.14",
+      "chapter": 3,
+      "number": 14,
+      "original": "ἀλλὰ ἐπωρώθη τὰ νοήματα αὐτῶν. ἄχρι γὰρ τῆς σήμερον ἡμέρας τὸ αὐτὸ κάλυμμα ἐπὶ τῇ ἀναγνώσει τῆς παλαιᾶς διαθήκης μένει μὴ ἀνακαλυπτόμενον, ὅτι ἐν Χριστῷ καταργεῖται,",
+      "omittedInBase": false,
+      "translation": "But their minds were hardened, for until this very day at the reading of the old covenant the same veil remains, because in Christ it passes away."
+    },
+    {
+      "osisId": "2Cor.3.15",
+      "chapter": 3,
+      "number": 15,
+      "original": "ἀλλʼ ἕως σήμερον ἡνίκα ἂν ἀναγινώσκηται Μωϋσῆς κάλυμμα ἐπὶ τὴν καρδίαν αὐτῶν κεῖται·",
+      "omittedInBase": false,
+      "translation": "But to this day, when Moses is read, a veil lies on their heart."
+    },
+    {
+      "osisId": "2Cor.3.16",
+      "chapter": 3,
+      "number": 16,
+      "original": "ἡνίκα δὲ ἐὰν ἐπιστρέψῃ πρὸς κύριον, περιαιρεῖται τὸ κάλυμμα.",
+      "omittedInBase": false,
+      "translation": "But whenever someone turns to the Lord, the veil is taken away."
+    },
+    {
+      "osisId": "2Cor.3.17",
+      "chapter": 3,
+      "number": 17,
+      "original": "ὁ δὲ κύριος τὸ πνεῦμά ἐστιν· οὗ δὲ τὸ πνεῦμα κυρίου, ἐλευθερία.",
+      "omittedInBase": false,
+      "translation": "Now the Lord is the Spirit and where the Spirit of the Lord is, there is liberty."
+    },
+    {
+      "osisId": "2Cor.3.18",
+      "chapter": 3,
+      "number": 18,
+      "original": "ἡμεῖς δὲ πάντες ἀνακεκαλυμμένῳ προσώπῳ τὴν δόξαν κυρίου κατοπτριζόμενοι τὴν αὐτὴν εἰκόνα μεταμορφούμεθα ἀπὸ δόξης εἰς δόξαν, καθάπερ ἀπὸ κυρίου πνεύματος.",
+      "omittedInBase": false,
+      "translation": "But we all, with unveiled face seeing the glory of the Lord as in a mirror, are transformed into the same image from glory to glory, even as from the Lord, the Spirit."
+    },
+    {
+      "osisId": "2Cor.4.1",
+      "chapter": 4,
+      "number": 1,
+      "original": "Διὰ τοῦτο, ἔχοντες τὴν διακονίαν ταύτην καθὼς ἠλεήθημεν, οὐκ ἐγκακοῦμεν,",
+      "omittedInBase": false,
+      "translation": "Therefore seeing we have this ministry, even as we obtained mercy, we don’t faint."
+    },
+    {
+      "osisId": "2Cor.4.2",
+      "chapter": 4,
+      "number": 2,
+      "original": "ἀλλὰ ἀπειπάμεθα τὰ κρυπτὰ τῆς αἰσχύνης, μὴ περιπατοῦντες ἐν πανουργίᾳ μηδὲ δολοῦντες τὸν λόγον τοῦ θεοῦ, ἀλλὰ τῇ φανερώσει τῆς ἀληθείας συνιστάνοντες ἑαυτοὺς πρὸς πᾶσαν συνείδησιν ἀνθρώπων ἐνώπιον τοῦ θεοῦ.",
+      "omittedInBase": false,
+      "translation": "But we have renounced the hidden things of shame, not walking in craftiness, nor handling the word of God deceitfully, but by the manifestation of the truth commending ourselves to every man’s conscience in the sight of God."
+    },
+    {
+      "osisId": "2Cor.4.3",
+      "chapter": 4,
+      "number": 3,
+      "original": "εἰ δὲ καὶ ἔστιν κεκαλυμμένον τὸ εὐαγγέλιον ἡμῶν, ἐν τοῖς ἀπολλυμένοις ἐστὶν κεκαλυμμένον,",
+      "omittedInBase": false,
+      "translation": "Even if our Good News is veiled, it is veiled in those who are dying,"
+    },
+    {
+      "osisId": "2Cor.4.4",
+      "chapter": 4,
+      "number": 4,
+      "original": "ἐν οἷς ὁ θεὸς τοῦ αἰῶνος τούτου ἐτύφλωσεν τὰ νοήματα τῶν ἀπίστων εἰς τὸ μὴ αὐγάσαι τὸν φωτισμὸν τοῦ εὐαγγελίου τῆς δόξης τοῦ Χριστοῦ, ὅς ἐστιν εἰκὼν τοῦ θεοῦ.",
+      "omittedInBase": false,
+      "translation": "in whom the god of this world has blinded the minds of the unbelieving, that the light of the Good News of the glory of Christ, who is the image of God, should not dawn on them."
+    },
+    {
+      "osisId": "2Cor.4.5",
+      "chapter": 4,
+      "number": 5,
+      "original": "οὐ γὰρ ἑαυτοὺς κηρύσσομεν ἀλλὰ Χριστὸν Ἰησοῦν κύριον, ἑαυτοὺς δὲ δούλους ὑμῶν διὰ Ἰησοῦν.",
+      "omittedInBase": false,
+      "translation": "For we don’t preach ourselves, but Christ Jesus as Lord, and ourselves as your servants for Jesus’ sake,"
+    },
+    {
+      "osisId": "2Cor.4.6",
+      "chapter": 4,
+      "number": 6,
+      "original": "ὅτι ὁ θεὸς ὁ εἰπών· Ἐκ σκότους φῶς λάμψει, ὃς ἔλαμψεν ἐν ταῖς καρδίαις ἡμῶν πρὸς φωτισμὸν τῆς γνώσεως τῆς δόξης τοῦ θεοῦ ἐν προσώπῳ Χριστοῦ.",
+      "omittedInBase": false,
+      "translation": "seeing it is God who said, “Light will shine out of darkness,” who has shone in our hearts to give the light of the knowledge of the glory of God in the face of Jesus Christ."
+    },
+    {
+      "osisId": "2Cor.4.7",
+      "chapter": 4,
+      "number": 7,
+      "original": "Ἔχομεν δὲ τὸν θησαυρὸν τοῦτον ἐν ὀστρακίνοις σκεύεσιν, ἵνα ἡ ὑπερβολὴ τῆς δυνάμεως ᾖ τοῦ θεοῦ καὶ μὴ ἐξ ἡμῶν·",
+      "omittedInBase": false,
+      "translation": "But we have this treasure in clay vessels, that the exceeding greatness of the power may be of God, and not from ourselves."
+    },
+    {
+      "osisId": "2Cor.4.8",
+      "chapter": 4,
+      "number": 8,
+      "original": "ἐν παντὶ θλιβόμενοι ἀλλʼ οὐ στενοχωρούμενοι, ἀπορούμενοι ἀλλʼ οὐκ ἐξαπορούμενοι,",
+      "omittedInBase": false,
+      "translation": "We are pressed on every side, yet not crushed; perplexed, yet not to despair;"
+    },
+    {
+      "osisId": "2Cor.4.9",
+      "chapter": 4,
+      "number": 9,
+      "original": "διωκόμενοι ἀλλʼ οὐκ ἐγκαταλειπόμενοι, καταβαλλόμενοι ἀλλʼ οὐκ ἀπολλύμενοι,",
+      "omittedInBase": false,
+      "translation": "pursued, yet not forsaken; struck down, yet not destroyed;"
+    },
+    {
+      "osisId": "2Cor.4.10",
+      "chapter": 4,
+      "number": 10,
+      "original": "πάντοτε τὴν νέκρωσιν τοῦ Ἰησοῦ ἐν τῷ σώματι περιφέροντες, ἵνα καὶ ἡ ζωὴ τοῦ Ἰησοῦ ἐν τῷ σώματι ἡμῶν φανερωθῇ·",
+      "omittedInBase": false,
+      "translation": "always carrying in the body the putting to death of the Lord Jesus, that the life of Jesus may also be revealed in our body."
+    },
+    {
+      "osisId": "2Cor.4.11",
+      "chapter": 4,
+      "number": 11,
+      "original": "ἀεὶ γὰρ ἡμεῖς οἱ ζῶντες εἰς θάνατον παραδιδόμεθα διὰ Ἰησοῦν, ἵνα καὶ ἡ ζωὴ τοῦ Ἰησοῦ φανερωθῇ ἐν τῇ θνητῇ σαρκὶ ἡμῶν.",
+      "omittedInBase": false,
+      "translation": "For we who live are always delivered to death for Jesus’ sake, that the life also of Jesus may be revealed in our mortal flesh."
+    },
+    {
+      "osisId": "2Cor.4.12",
+      "chapter": 4,
+      "number": 12,
+      "original": "ὥστε ὁ θάνατος ἐν ἡμῖν ἐνεργεῖται, ἡ δὲ ζωὴ ἐν ὑμῖν.",
+      "omittedInBase": false,
+      "translation": "So then death works in us, but life in you."
+    },
+    {
+      "osisId": "2Cor.4.13",
+      "chapter": 4,
+      "number": 13,
+      "original": "Ἔχοντες δὲ τὸ αὐτὸ πνεῦμα τῆς πίστεως, κατὰ τὸ γεγραμμένον· Ἐπίστευσα, διὸ ἐλάλησα, καὶ ἡμεῖς πιστεύομεν, διὸ καὶ λαλοῦμεν,",
+      "omittedInBase": false,
+      "translation": "But having the same spirit of faith, according to that which is written, “I believed, and therefore I spoke.” We also believe, and therefore we also speak;"
+    },
+    {
+      "osisId": "2Cor.4.14",
+      "chapter": 4,
+      "number": 14,
+      "original": "εἰδότες ὅτι ὁ ἐγείρας τὸν Ἰησοῦν καὶ ἡμᾶς σὺν Ἰησοῦ ἐγερεῖ καὶ παραστήσει σὺν ὑμῖν.",
+      "omittedInBase": false,
+      "translation": "knowing that he who raised the Lord Jesus will raise us also with Jesus, and will present us with you."
+    },
+    {
+      "osisId": "2Cor.4.15",
+      "chapter": 4,
+      "number": 15,
+      "original": "τὰ γὰρ πάντα διʼ ὑμᾶς, ἵνα ἡ χάρις πλεονάσασα διὰ τῶν πλειόνων τὴν εὐχαριστίαν περισσεύσῃ εἰς τὴν δόξαν τοῦ θεοῦ.",
+      "omittedInBase": false,
+      "translation": "For all things are for your sakes, that the grace, being multiplied through the many, may cause the thanksgiving to abound to the glory of God."
+    },
+    {
+      "osisId": "2Cor.4.16",
+      "chapter": 4,
+      "number": 16,
+      "original": "Διὸ οὐκ ἐγκακοῦμεν, ἀλλʼ εἰ καὶ ὁ ἔξω ἡμῶν ἄνθρωπος διαφθείρεται, ἀλλʼ ὁ ἔσω ἡμῶν ἀνακαινοῦται ἡμέρᾳ καὶ ἡμέρᾳ.",
+      "omittedInBase": false,
+      "translation": "Therefore we don’t faint, but though our outward man is decaying, yet our inward man is renewed day by day."
+    },
+    {
+      "osisId": "2Cor.4.17",
+      "chapter": 4,
+      "number": 17,
+      "original": "τὸ γὰρ παραυτίκα ἐλαφρὸν τῆς θλίψεως ἡμῶν καθʼ ὑπερβολὴν εἰς ὑπερβολὴν αἰώνιον βάρος δόξης κατεργάζεται ἡμῖν,",
+      "omittedInBase": false,
+      "translation": "For our light affliction, which is for the moment, works for us more and more exceedingly an eternal weight of glory,"
+    },
+    {
+      "osisId": "2Cor.4.18",
+      "chapter": 4,
+      "number": 18,
+      "original": "μὴ σκοπούντων ἡμῶν τὰ βλεπόμενα ἀλλὰ τὰ μὴ βλεπόμενα, τὰ γὰρ βλεπόμενα πρόσκαιρα, τὰ δὲ μὴ βλεπόμενα αἰώνια.",
+      "omittedInBase": false,
+      "translation": "while we don’t look at the things which are seen, but at the things which are not seen. For the things which are seen are temporal, but the things which are not seen are eternal."
+    },
+    {
+      "osisId": "2Cor.5.1",
+      "chapter": 5,
+      "number": 1,
+      "original": "Οἴδαμεν γὰρ ὅτι ἐὰν ἡ ἐπίγειος ἡμῶν οἰκία τοῦ σκήνους καταλυθῇ, οἰκοδομὴν ἐκ θεοῦ ἔχομεν οἰκίαν ἀχειροποίητον αἰώνιον ἐν τοῖς οὐρανοῖς.",
+      "omittedInBase": false,
+      "translation": "For we know that if the earthly house of our tent is dissolved, we have a building from God, a house not made with hands, eternal, in the heavens."
+    },
+    {
+      "osisId": "2Cor.5.2",
+      "chapter": 5,
+      "number": 2,
+      "original": "καὶ γὰρ ἐν τούτῳ στενάζομεν, τὸ οἰκητήριον ἡμῶν τὸ ἐξ οὐρανοῦ ἐπενδύσασθαι ἐπιποθοῦντες,",
+      "omittedInBase": false,
+      "translation": "For most certainly in this we groan, longing to be clothed with our habitation which is from heaven,"
+    },
+    {
+      "osisId": "2Cor.5.3",
+      "chapter": 5,
+      "number": 3,
+      "original": "εἴ γε καὶ ἐνδυσάμενοι οὐ γυμνοὶ εὑρεθησόμεθα.",
+      "omittedInBase": false,
+      "translation": "if indeed being clothed, we will not be found naked."
+    },
+    {
+      "osisId": "2Cor.5.4",
+      "chapter": 5,
+      "number": 4,
+      "original": "καὶ γὰρ οἱ ὄντες ἐν τῷ σκήνει στενάζομεν βαρούμενοι ἐφʼ ᾧ οὐ θέλομεν ἐκδύσασθαι ἀλλʼ ἐπενδύσασθαι, ἵνα καταποθῇ τὸ θνητὸν ὑπὸ τῆς ζωῆς.",
+      "omittedInBase": false,
+      "translation": "For indeed we who are in this tent do groan, being burdened, not that we desire to be unclothed, but that we desire to be clothed, that what is mortal may be swallowed up by life."
+    },
+    {
+      "osisId": "2Cor.5.5",
+      "chapter": 5,
+      "number": 5,
+      "original": "ὁ δὲ κατεργασάμενος ἡμᾶς εἰς αὐτὸ τοῦτο θεός, ὁ δοὺς ἡμῖν τὸν ἀρραβῶνα τοῦ πνεύματος.",
+      "omittedInBase": false,
+      "translation": "Now he who made us for this very thing is God, who also gave to us the down payment of the Spirit."
+    },
+    {
+      "osisId": "2Cor.5.6",
+      "chapter": 5,
+      "number": 6,
+      "original": "Θαρροῦντες οὖν πάντοτε καὶ εἰδότες ὅτι ἐνδημοῦντες ἐν τῷ σώματι ἐκδημοῦμεν ἀπὸ τοῦ κυρίου,",
+      "omittedInBase": false,
+      "translation": "Therefore we are always confident and know that while we are at home in the body, we are absent from the Lord;"
+    },
+    {
+      "osisId": "2Cor.5.7",
+      "chapter": 5,
+      "number": 7,
+      "original": "διὰ πίστεως γὰρ περιπατοῦμεν, οὐ διὰ εἴδους—",
+      "omittedInBase": false,
+      "translation": "for we walk by faith, not by sight."
+    },
+    {
+      "osisId": "2Cor.5.8",
+      "chapter": 5,
+      "number": 8,
+      "original": "θαρροῦμεν δὲ καὶ εὐδοκοῦμεν μᾶλλον ἐκδημῆσαι ἐκ τοῦ σώματος καὶ ἐνδημῆσαι πρὸς τὸν κύριον·",
+      "omittedInBase": false,
+      "translation": "We are courageous, I say, and are willing rather to be absent from the body and to be at home with the Lord."
+    },
+    {
+      "osisId": "2Cor.5.9",
+      "chapter": 5,
+      "number": 9,
+      "original": "διὸ καὶ φιλοτιμούμεθα, εἴτε ἐνδημοῦντες εἴτε ἐκδημοῦντες, εὐάρεστοι αὐτῷ εἶναι.",
+      "omittedInBase": false,
+      "translation": "Therefore also we make it our aim, whether at home or absent, to be well pleasing to him."
+    },
+    {
+      "osisId": "2Cor.5.10",
+      "chapter": 5,
+      "number": 10,
+      "original": "τοὺς γὰρ πάντας ἡμᾶς φανερωθῆναι δεῖ ἔμπροσθεν τοῦ βήματος τοῦ Χριστοῦ, ἵνα κομίσηται ἕκαστος τὰ διὰ τοῦ σώματος πρὸς ἃ ἔπραξεν, εἴτε ἀγαθὸν εἴτε φαῦλον.",
+      "omittedInBase": false,
+      "translation": "For we must all be revealed before the judgment seat of Christ that each one may receive the things in the body according to what he has done, whether good or bad."
+    },
+    {
+      "osisId": "2Cor.5.11",
+      "chapter": 5,
+      "number": 11,
+      "original": "Εἰδότες οὖν τὸν φόβον τοῦ κυρίου ἀνθρώπους πείθομεν, θεῷ δὲ πεφανερώμεθα· ἐλπίζω δὲ καὶ ἐν ταῖς συνειδήσεσιν ὑμῶν πεφανερῶσθαι.",
+      "omittedInBase": false,
+      "translation": "Knowing therefore the fear of the Lord, we persuade men, but we are revealed to God, and I hope that we are revealed also in your consciences."
+    },
+    {
+      "osisId": "2Cor.5.12",
+      "chapter": 5,
+      "number": 12,
+      "original": "οὐ πάλιν ἑαυτοὺς συνιστάνομεν ὑμῖν, ἀλλὰ ἀφορμὴν διδόντες ὑμῖν καυχήματος ὑπὲρ ἡμῶν, ἵνα ἔχητε πρὸς τοὺς ἐν προσώπῳ καυχωμένους καὶ μὴ ἐν καρδίᾳ.",
+      "omittedInBase": false,
+      "translation": "For we are not commending ourselves to you again, but speak as giving you occasion of boasting on our behalf, that you may have something to answer those who boast in appearance, and not in heart."
+    },
+    {
+      "osisId": "2Cor.5.13",
+      "chapter": 5,
+      "number": 13,
+      "original": "εἴτε γὰρ ἐξέστημεν, θεῷ· εἴτε σωφρονοῦμεν, ὑμῖν.",
+      "omittedInBase": false,
+      "translation": "For if we are beside ourselves, it is for God. Or if we are of sober mind, it is for you."
+    },
+    {
+      "osisId": "2Cor.5.14",
+      "chapter": 5,
+      "number": 14,
+      "original": "ἡ γὰρ ἀγάπη τοῦ Χριστοῦ συνέχει ἡμᾶς, κρίναντας τοῦτο ὅτι εἷς ὑπὲρ πάντων ἀπέθανεν· ἄρα οἱ πάντες ἀπέθανον·",
+      "omittedInBase": false,
+      "translation": "For the love of Christ constrains us; because we judge thus, that one died for all, therefore all died."
+    },
+    {
+      "osisId": "2Cor.5.15",
+      "chapter": 5,
+      "number": 15,
+      "original": "καὶ ὑπὲρ πάντων ἀπέθανεν ἵνα οἱ ζῶντες μηκέτι ἑαυτοῖς ζῶσιν ἀλλὰ τῷ ὑπὲρ αὐτῶν ἀποθανόντι καὶ ἐγερθέντι.",
+      "omittedInBase": false,
+      "translation": "He died for all, that those who live should no longer live to themselves, but to him who for their sakes died and rose again."
+    },
+    {
+      "osisId": "2Cor.5.16",
+      "chapter": 5,
+      "number": 16,
+      "original": "Ὥστε ἡμεῖς ἀπὸ τοῦ νῦν οὐδένα οἴδαμεν κατὰ σάρκα· εἰ καὶ ἐγνώκαμεν κατὰ σάρκα Χριστόν, ἀλλὰ νῦν οὐκέτι γινώσκομεν.",
+      "omittedInBase": false,
+      "translation": "Therefore we know no one after the flesh from now on. Even though we have known Christ after the flesh, yet now we know him so no more."
+    },
+    {
+      "osisId": "2Cor.5.17",
+      "chapter": 5,
+      "number": 17,
+      "original": "ὥστε εἴ τις ἐν Χριστῷ, καινὴ κτίσις· τὰ ἀρχαῖα παρῆλθεν, ἰδοὺ γέγονεν καινά·",
+      "omittedInBase": false,
+      "translation": "Therefore if anyone is in Christ, he is a new creation. The old things have passed away. Behold, all things have become new."
+    },
+    {
+      "osisId": "2Cor.5.18",
+      "chapter": 5,
+      "number": 18,
+      "original": "τὰ δὲ πάντα ἐκ τοῦ θεοῦ τοῦ καταλλάξαντος ἡμᾶς ἑαυτῷ διὰ Χριστοῦ καὶ δόντος ἡμῖν τὴν διακονίαν τῆς καταλλαγῆς,",
+      "omittedInBase": false,
+      "translation": "But all things are of God, who reconciled us to himself through Jesus Christ, and gave to us the ministry of reconciliation;"
+    },
+    {
+      "osisId": "2Cor.5.19",
+      "chapter": 5,
+      "number": 19,
+      "original": "ὡς ὅτι θεὸς ἦν ἐν Χριστῷ κόσμον καταλλάσσων ἑαυτῷ, μὴ λογιζόμενος αὐτοῖς τὰ παραπτώματα αὐτῶν, καὶ θέμενος ἐν ἡμῖν τὸν λόγον τῆς καταλλαγῆς.",
+      "omittedInBase": false,
+      "translation": "namely, that God was in Christ reconciling the world to himself, not reckoning to them their trespasses, and having committed to us the word of reconciliation."
+    },
+    {
+      "osisId": "2Cor.5.20",
+      "chapter": 5,
+      "number": 20,
+      "original": "ὑπὲρ Χριστοῦ οὖν πρεσβεύομεν ὡς τοῦ θεοῦ παρακαλοῦντος διʼ ἡμῶν· δεόμεθα ὑπὲρ Χριστοῦ, καταλλάγητε τῷ θεῷ.",
+      "omittedInBase": false,
+      "translation": "We are therefore ambassadors on behalf of Christ, as though God were entreating by us: we beg you on behalf of Christ, be reconciled to God."
+    },
+    {
+      "osisId": "2Cor.5.21",
+      "chapter": 5,
+      "number": 21,
+      "original": "τὸν μὴ γνόντα ἁμαρτίαν ὑπὲρ ἡμῶν ἁμαρτίαν ἐποίησεν, ἵνα ἡμεῖς γενώμεθα δικαιοσύνη θεοῦ ἐν αὐτῷ.",
+      "omittedInBase": false,
+      "translation": "For him who knew no sin he made to be sin on our behalf; so that in him we might become the righteousness of God."
+    },
+    {
+      "osisId": "2Cor.6.1",
+      "chapter": 6,
+      "number": 1,
+      "original": "Συνεργοῦντες δὲ καὶ παρακαλοῦμεν μὴ εἰς κενὸν τὴν χάριν τοῦ θεοῦ δέξασθαι ὑμᾶς·",
+      "omittedInBase": false,
+      "translation": "Working together, we entreat also that you do not receive the grace of God in vain,"
+    },
+    {
+      "osisId": "2Cor.6.2",
+      "chapter": 6,
+      "number": 2,
+      "original": "λέγει γάρ· Καιρῷ δεκτῷ ἐπήκουσά σου καὶ ἐν ἡμέρᾳ σωτηρίας ἐβοήθησά σοι· ἰδοὺ νῦν καιρὸς εὐπρόσδεκτος, ἰδοὺ νῦν ἡμέρα σωτηρίας·",
+      "omittedInBase": false,
+      "translation": "for he says, “At an acceptable time I listened to you. In a day of salvation I helped you.” Behold, now is the acceptable time. Behold, now is the day of salvation."
+    },
+    {
+      "osisId": "2Cor.6.3",
+      "chapter": 6,
+      "number": 3,
+      "original": "μηδεμίαν ἐν μηδενὶ διδόντες προσκοπήν, ἵνα μὴ μωμηθῇ ἡ διακονία,",
+      "omittedInBase": false,
+      "translation": "We give no occasion of stumbling in anything, that our service may not be blamed,"
+    },
+    {
+      "osisId": "2Cor.6.4",
+      "chapter": 6,
+      "number": 4,
+      "original": "ἀλλʼ ἐν παντὶ συνιστάνοντες ἑαυτοὺς ὡς θεοῦ διάκονοι· ἐν ὑπομονῇ πολλῇ, ἐν θλίψεσιν, ἐν ἀνάγκαις, ἐν στενοχωρίαις,",
+      "omittedInBase": false,
+      "translation": "but in everything commending ourselves, as servants of God, in great endurance, in afflictions, in hardships, in distresses,"
+    },
+    {
+      "osisId": "2Cor.6.5",
+      "chapter": 6,
+      "number": 5,
+      "original": "ἐν πληγαῖς, ἐν φυλακαῖς, ἐν ἀκαταστασίαις, ἐν κόποις, ἐν ἀγρυπνίαις, ἐν νηστείαις,",
+      "omittedInBase": false,
+      "translation": "in beatings, in imprisonments, in riots, in labors, in watchings, in fastings;"
+    },
+    {
+      "osisId": "2Cor.6.6",
+      "chapter": 6,
+      "number": 6,
+      "original": "ἐν ἁγνότητι, ἐν γνώσει, ἐν μακροθυμίᾳ, ἐν χρηστότητι, ἐν πνεύματι ἁγίῳ, ἐν ἀγάπῃ ἀνυποκρίτῳ,",
+      "omittedInBase": false,
+      "translation": "in pureness, in knowledge, in perseverance, in kindness, in the Holy Spirit, in sincere love,"
+    },
+    {
+      "osisId": "2Cor.6.7",
+      "chapter": 6,
+      "number": 7,
+      "original": "ἐν λόγῳ ἀληθείας, ἐν δυνάμει θεοῦ· διὰ τῶν ὅπλων τῆς δικαιοσύνης τῶν δεξιῶν καὶ ἀριστερῶν,",
+      "omittedInBase": false,
+      "translation": "in the word of truth, in the power of God; by the armor of righteousness on the right hand and on the left,"
+    },
+    {
+      "osisId": "2Cor.6.8",
+      "chapter": 6,
+      "number": 8,
+      "original": "διὰ δόξης καὶ ἀτιμίας, διὰ δυσφημίας καὶ εὐφημίας· ὡς πλάνοι καὶ ἀληθεῖς,",
+      "omittedInBase": false,
+      "translation": "by glory and dishonor, by evil report and good report; as deceivers, and yet true;"
+    },
+    {
+      "osisId": "2Cor.6.9",
+      "chapter": 6,
+      "number": 9,
+      "original": "ὡς ἀγνοούμενοι καὶ ἐπιγινωσκόμενοι, ὡς ἀποθνῄσκοντες καὶ ἰδοὺ ζῶμεν, ὡς παιδευόμενοι καὶ μὴ θανατούμενοι,",
+      "omittedInBase": false,
+      "translation": "as unknown, and yet well known; as dying, and behold, we live; as punished, and not killed;"
+    },
+    {
+      "osisId": "2Cor.6.10",
+      "chapter": 6,
+      "number": 10,
+      "original": "ὡς λυπούμενοι ἀεὶ δὲ χαίροντες, ὡς πτωχοὶ πολλοὺς δὲ πλουτίζοντες, ὡς μηδὲν ἔχοντες καὶ πάντα κατέχοντες.",
+      "omittedInBase": false,
+      "translation": "as sorrowful, yet always rejoicing; as poor, yet making many rich; as having nothing, and yet possessing all things."
+    },
+    {
+      "osisId": "2Cor.6.11",
+      "chapter": 6,
+      "number": 11,
+      "original": "Τὸ στόμα ἡμῶν ἀνέῳγεν πρὸς ὑμᾶς, Κορίνθιοι, ἡ καρδία ἡμῶν πεπλάτυνται·",
+      "omittedInBase": false,
+      "translation": "Our mouth is open to you, Corinthians. Our heart is enlarged."
+    },
+    {
+      "osisId": "2Cor.6.12",
+      "chapter": 6,
+      "number": 12,
+      "original": "οὐ στενοχωρεῖσθε ἐν ἡμῖν, στενοχωρεῖσθε δὲ ἐν τοῖς σπλάγχνοις ὑμῶν·",
+      "omittedInBase": false,
+      "translation": "You are not restricted by us, but you are restricted by your own affections."
+    },
+    {
+      "osisId": "2Cor.6.13",
+      "chapter": 6,
+      "number": 13,
+      "original": "τὴν δὲ αὐτὴν ἀντιμισθίαν, ὡς τέκνοις λέγω, πλατύνθητε καὶ ὑμεῖς.",
+      "omittedInBase": false,
+      "translation": "Now in return, I speak as to my children: you also open your hearts."
+    },
+    {
+      "osisId": "2Cor.6.14",
+      "chapter": 6,
+      "number": 14,
+      "original": "Μὴ γίνεσθε ἑτεροζυγοῦντες ἀπίστοις· τίς γὰρ μετοχὴ δικαιοσύνῃ καὶ ἀνομίᾳ, ἢ τίς κοινωνία φωτὶ πρὸς σκότος;",
+      "omittedInBase": false,
+      "translation": "Don’t be unequally yoked with unbelievers, for what fellowship do righteousness and iniquity have? Or what fellowship does light have with darkness?"
+    },
+    {
+      "osisId": "2Cor.6.15",
+      "chapter": 6,
+      "number": 15,
+      "original": "τίς δὲ συμφώνησις Χριστοῦ πρὸς Βελιάρ, ἢ τίς μερὶς πιστῷ μετὰ ἀπίστου;",
+      "omittedInBase": false,
+      "translation": "What agreement does Christ have with Belial? Or what portion does a believer have with an unbeliever?"
+    },
+    {
+      "osisId": "2Cor.6.16",
+      "chapter": 6,
+      "number": 16,
+      "original": "τίς δὲ συγκατάθεσις ναῷ θεοῦ μετὰ εἰδώλων; ἡμεῖς γὰρ ναὸς θεοῦ ἐσμεν ζῶντος· καθὼς εἶπεν ὁ θεὸς ὅτι Ἐνοικήσω ἐν αὐτοῖς καὶ ἐμπεριπατήσω, καὶ ἔσομαι αὐτῶν θεός, καὶ αὐτοὶ ἔσονταί μου λαός.",
+      "omittedInBase": false,
+      "translation": "What agreement does a temple of God have with idols? For you are a temple of the living God. Even as God said, “I will dwell in them and walk in them. I will be their God and they will be my people.”"
+    },
+    {
+      "osisId": "2Cor.6.17",
+      "chapter": 6,
+      "number": 17,
+      "original": "διὸ ἐξέλθατε ἐκ μέσου αὐτῶν, καὶ ἀφορίσθητε, λέγει κύριος, καὶ ἀκαθάρτου μὴ ἅπτεσθε· κἀγὼ εἰσδέξομαι ὑμᾶς·",
+      "omittedInBase": false,
+      "translation": "Therefore “ ‘Come out from among them, and be separate,’ says the Lord. ‘Touch no unclean thing. I will receive you."
+    },
+    {
+      "osisId": "2Cor.6.18",
+      "chapter": 6,
+      "number": 18,
+      "original": "καὶ ἔσομαι ὑμῖν εἰς πατέρα, καὶ ὑμεῖς ἔσεσθέ μοι εἰς υἱοὺς καὶ θυγατέρας, λέγει κύριος παντοκράτωρ.",
+      "omittedInBase": false,
+      "translation": "I will be to you a Father. You will be to me sons and daughters,’ says the Lord Almighty.”"
+    },
+    {
+      "osisId": "2Cor.7.1",
+      "chapter": 7,
+      "number": 1,
+      "original": "ταύτας οὖν ἔχοντες τὰς ἐπαγγελίας, ἀγαπητοί, καθαρίσωμεν ἑαυτοὺς ἀπὸ παντὸς μολυσμοῦ σαρκὸς καὶ πνεύματος, ἐπιτελοῦντες ἁγιωσύνην ἐν φόβῳ θεοῦ.",
+      "omittedInBase": false,
+      "translation": "Having therefore these promises, beloved, let’s cleanse ourselves from all defilement of flesh and spirit, perfecting holiness in the fear of God."
+    },
+    {
+      "osisId": "2Cor.7.2",
+      "chapter": 7,
+      "number": 2,
+      "original": "Χωρήσατε ἡμᾶς· οὐδένα ἠδικήσαμεν, οὐδένα ἐφθείραμεν, οὐδένα ἐπλεονεκτήσαμεν.",
+      "omittedInBase": false,
+      "translation": "Open your hearts to us. We wronged no one. We corrupted no one. We took advantage of no one."
+    },
+    {
+      "osisId": "2Cor.7.3",
+      "chapter": 7,
+      "number": 3,
+      "original": "πρὸς κατάκρισιν οὐ λέγω, προείρηκα γὰρ ὅτι ἐν ταῖς καρδίαις ἡμῶν ἐστε εἰς τὸ συναποθανεῖν καὶ συζῆν.",
+      "omittedInBase": false,
+      "translation": "I say this not to condemn you, for I have said before that you are in our hearts to die together and live together."
+    },
+    {
+      "osisId": "2Cor.7.4",
+      "chapter": 7,
+      "number": 4,
+      "original": "πολλή μοι παρρησία πρὸς ὑμᾶς, πολλή μοι καύχησις ὑπὲρ ὑμῶν· πεπλήρωμαι τῇ παρακλήσει, ὑπερπερισσεύομαι τῇ χαρᾷ ἐπὶ πάσῃ τῇ θλίψει ἡμῶν.",
+      "omittedInBase": false,
+      "translation": "Great is my boldness of speech toward you. Great is my boasting on your behalf. I am filled with comfort. I overflow with joy in all our affliction."
+    },
+    {
+      "osisId": "2Cor.7.5",
+      "chapter": 7,
+      "number": 5,
+      "original": "Καὶ γὰρ ἐλθόντων ἡμῶν εἰς Μακεδονίαν οὐδεμίαν ἔσχηκεν ἄνεσιν ἡ σὰρξ ἡμῶν, ἀλλʼ ἐν παντὶ θλιβόμενοι— ἔξωθεν μάχαι, ἔσωθεν φόβοι—",
+      "omittedInBase": false,
+      "translation": "For even when we had come into Macedonia, our flesh had no relief, but we were afflicted on every side. Fightings were outside. Fear was inside."
+    },
+    {
+      "osisId": "2Cor.7.6",
+      "chapter": 7,
+      "number": 6,
+      "original": "ἀλλʼ ὁ παρακαλῶν τοὺς ταπεινοὺς παρεκάλεσεν ἡμᾶς ὁ θεὸς ἐν τῇ παρουσίᾳ Τίτου·",
+      "omittedInBase": false,
+      "translation": "Nevertheless, he who comforts the lowly, God, comforted us by the coming of Titus,"
+    },
+    {
+      "osisId": "2Cor.7.7",
+      "chapter": 7,
+      "number": 7,
+      "original": "οὐ μόνον δὲ ἐν τῇ παρουσίᾳ αὐτοῦ, ἀλλὰ καὶ ἐν τῇ παρακλήσει ᾗ παρεκλήθη ἐφʼ ὑμῖν, ἀναγγέλλων ἡμῖν τὴν ὑμῶν ἐπιπόθησιν, τὸν ὑμῶν ὀδυρμόν, τὸν ὑμῶν ζῆλον ὑπὲρ ἐμοῦ, ὥστε με μᾶλλον χαρῆναι.",
+      "omittedInBase": false,
+      "translation": "and not by his coming only, but also by the comfort with which he was comforted in you while he told us of your longing, your mourning, and your zeal for me, so that I rejoiced still more."
+    },
+    {
+      "osisId": "2Cor.7.8",
+      "chapter": 7,
+      "number": 8,
+      "original": "ὅτι εἰ καὶ ἐλύπησα ὑμᾶς ἐν τῇ ἐπιστολῇ, οὐ μεταμέλομαι· εἰ καὶ μετεμελόμην (βλέπω ὅτι ἡ ἐπιστολὴ ἐκείνη εἰ καὶ πρὸς ὥραν ἐλύπησεν ὑμᾶς),",
+      "omittedInBase": false,
+      "translation": "For though I grieved you with my letter, I do not regret it, though I did regret it. For I see that my letter made you grieve, though just for a while."
+    },
+    {
+      "osisId": "2Cor.7.9",
+      "chapter": 7,
+      "number": 9,
+      "original": "νῦν χαίρω, οὐχ ὅτι ἐλυπήθητε, ἀλλʼ ὅτι ἐλυπήθητε εἰς μετάνοιαν, ἐλυπήθητε γὰρ κατὰ θεόν, ἵνα ἐν μηδενὶ ζημιωθῆτε ἐξ ἡμῶν.",
+      "omittedInBase": false,
+      "translation": "I now rejoice, not that you were grieved, but that you were grieved to repentance. For you were grieved in a godly way, that you might suffer loss by us in nothing."
+    },
+    {
+      "osisId": "2Cor.7.10",
+      "chapter": 7,
+      "number": 10,
+      "original": "ἡ γὰρ κατὰ θεὸν λύπη μετάνοιαν εἰς σωτηρίαν ἀμεταμέλητον ἐργάζεται· ἡ δὲ τοῦ κόσμου λύπη θάνατον κατεργάζεται.",
+      "omittedInBase": false,
+      "translation": "For godly sorrow produces repentance to salvation, which brings no regret. But the sorrow of the world produces death."
+    },
+    {
+      "osisId": "2Cor.7.11",
+      "chapter": 7,
+      "number": 11,
+      "original": "ἰδοὺ γὰρ αὐτὸ τοῦτο τὸ κατὰ θεὸν λυπηθῆναι πόσην κατειργάσατο ὑμῖν σπουδήν, ἀλλὰ ἀπολογίαν, ἀλλὰ ἀγανάκτησιν, ἀλλὰ φόβον, ἀλλὰ ἐπιπόθησιν, ἀλλὰ ζῆλον, ἀλλὰ ἐκδίκησιν· ἐν παντὶ συνεστήσατε ἑαυτοὺς ἁγνοὺς εἶναι τῷ πράγματι.",
+      "omittedInBase": false,
+      "translation": "For behold, this same thing, that you were grieved in a godly way, what earnest care it worked in you. Yes, what defense, indignation, fear, longing, zeal, and vengeance! In everything you demonstrated yourselves to be pure in the matter."
+    },
+    {
+      "osisId": "2Cor.7.12",
+      "chapter": 7,
+      "number": 12,
+      "original": "ἄρα εἰ καὶ ἔγραψα ὑμῖν, οὐχ ἕνεκεν τοῦ ἀδικήσαντος, οὐδὲ ἕνεκεν τοῦ ἀδικηθέντος, ἀλλʼ 1ἕνεκεν τοῦ φανερωθῆναι τὴν σπουδὴν ὑμῶν τὴν ὑπὲρ ἡμῶν πρὸς ὑμᾶς ἐνώπιον τοῦ θεοῦ.",
+      "omittedInBase": false,
+      "translation": "So although I wrote to you, I wrote not for his cause that did the wrong, nor for his cause that suffered the wrong, but that your earnest care for us might be revealed in you in the sight of God."
+    },
+    {
+      "osisId": "2Cor.7.13",
+      "chapter": 7,
+      "number": 13,
+      "original": "διὰ τοῦτο παρακεκλήμεθα. Ἐπὶ δὲ τῇ παρακλήσει ἡμῶν περισσοτέρως μᾶλλον ἐχάρημεν ἐπὶ τῇ χαρᾷ Τίτου, ὅτι ἀναπέπαυται τὸ πνεῦμα αὐτοῦ ἀπὸ πάντων ὑμῶν·",
+      "omittedInBase": false,
+      "translation": "Therefore we have been comforted. In our comfort we rejoiced the more exceedingly for the joy of Titus, because his spirit has been refreshed by you all."
+    },
+    {
+      "osisId": "2Cor.7.14",
+      "chapter": 7,
+      "number": 14,
+      "original": "ὅτι εἴ τι αὐτῷ ὑπὲρ ὑμῶν κεκαύχημαι, οὐ κατῃσχύνθην, ἀλλʼ ὡς πάντα ἐν ἀληθείᾳ ἐλαλήσαμεν ὑμῖν, οὕτως καὶ ἡ καύχησις ἡμῶν ἡ ἐπὶ Τίτου ἀλήθεια ἐγενήθη.",
+      "omittedInBase": false,
+      "translation": "For if in anything I have boasted to him on your behalf, I was not disappointed. But as we spoke all things to you in truth, so our glorying also which I made before Titus was found to be truth."
+    },
+    {
+      "osisId": "2Cor.7.15",
+      "chapter": 7,
+      "number": 15,
+      "original": "καὶ τὰ σπλάγχνα αὐτοῦ περισσοτέρως εἰς ὑμᾶς ἐστιν ἀναμιμνῃσκομένου τὴν πάντων ὑμῶν ὑπακοήν, ὡς μετὰ φόβου καὶ τρόμου ἐδέξασθε αὐτόν.",
+      "omittedInBase": false,
+      "translation": "His affection is more abundantly toward you, while he remembers all of your obedience, how with fear and trembling you received him."
+    },
+    {
+      "osisId": "2Cor.7.16",
+      "chapter": 7,
+      "number": 16,
+      "original": "χαίρω ὅτι ἐν παντὶ θαρρῶ ἐν ὑμῖν.",
+      "omittedInBase": false,
+      "translation": "I rejoice that in everything I am confident concerning you."
+    },
+    {
+      "osisId": "2Cor.8.1",
+      "chapter": 8,
+      "number": 1,
+      "original": "Γνωρίζομεν δὲ ὑμῖν, ἀδελφοί, τὴν χάριν τοῦ θεοῦ τὴν δεδομένην ἐν ταῖς ἐκκλησίαις τῆς Μακεδονίας,",
+      "omittedInBase": false,
+      "translation": "Moreover, brothers, we make known to you the grace of God which has been given in the assemblies of Macedonia,"
+    },
+    {
+      "osisId": "2Cor.8.2",
+      "chapter": 8,
+      "number": 2,
+      "original": "ὅτι ἐν πολλῇ δοκιμῇ θλίψεως ἡ περισσεία τῆς χαρᾶς αὐτῶν καὶ ἡ κατὰ βάθους πτωχεία αὐτῶν ἐπερίσσευσεν εἰς τὸ πλοῦτος τῆς ἁπλότητος αὐτῶν·",
+      "omittedInBase": false,
+      "translation": "how in much proof of affliction, the abundance of their joy and their deep poverty abounded to the riches of their generosity."
+    },
+    {
+      "osisId": "2Cor.8.3",
+      "chapter": 8,
+      "number": 3,
+      "original": "ὅτι κατὰ δύναμιν, μαρτυρῶ, καὶ παρὰ δύναμιν, αὐθαίρετοι",
+      "omittedInBase": false,
+      "translation": "For according to their power, I testify, yes and beyond their power, they gave of their own accord,"
+    },
+    {
+      "osisId": "2Cor.8.4",
+      "chapter": 8,
+      "number": 4,
+      "original": "μετὰ πολλῆς παρακλήσεως δεόμενοι ἡμῶν, τὴν χάριν καὶ τὴν κοινωνίαν τῆς διακονίας τῆς εἰς τοὺς ἁγίους—",
+      "omittedInBase": false,
+      "translation": "begging us with much entreaty to receive this grace and the fellowship in the service to the saints."
+    },
+    {
+      "osisId": "2Cor.8.5",
+      "chapter": 8,
+      "number": 5,
+      "original": "καὶ οὐ καθὼς ἠλπίσαμεν ἀλλʼ ἑαυτοὺς ἔδωκαν πρῶτον τῷ κυρίῳ καὶ ἡμῖν διὰ θελήματος θεοῦ,",
+      "omittedInBase": false,
+      "translation": "This was not as we had expected, but first they gave their own selves to the Lord, and to us through the will of God."
+    },
+    {
+      "osisId": "2Cor.8.6",
+      "chapter": 8,
+      "number": 6,
+      "original": "εἰς τὸ παρακαλέσαι ἡμᾶς Τίτον ἵνα καθὼς προενήρξατο οὕτως καὶ ἐπιτελέσῃ εἰς ὑμᾶς καὶ τὴν χάριν ταύτην·",
+      "omittedInBase": false,
+      "translation": "So we urged Titus, that as he had made a beginning before, so he would also complete in you this grace."
+    },
+    {
+      "osisId": "2Cor.8.7",
+      "chapter": 8,
+      "number": 7,
+      "original": "ἀλλʼ ὥσπερ ἐν παντὶ περισσεύετε, πίστει καὶ λόγῳ καὶ γνώσει καὶ πάσῃ σπουδῇ καὶ τῇ ἐξ ἡμῶν ἐν ὑμῖν ἀγάπῃ, ἵνα καὶ ἐν ταύτῃ τῇ χάριτι περισσεύητε.",
+      "omittedInBase": false,
+      "translation": "But as you abound in everything, in faith, utterance, knowledge, all earnestness, and in your love to us, see that you also abound in this grace."
+    },
+    {
+      "osisId": "2Cor.8.8",
+      "chapter": 8,
+      "number": 8,
+      "original": "Οὐ κατʼ ἐπιταγὴν λέγω ἀλλὰ διὰ τῆς ἑτέρων σπουδῆς καὶ τὸ τῆς ὑμετέρας ἀγάπης γνήσιον δοκιμάζων·",
+      "omittedInBase": false,
+      "translation": "I speak not by way of commandment, but as proving through the earnestness of others the sincerity also of your love."
+    },
+    {
+      "osisId": "2Cor.8.9",
+      "chapter": 8,
+      "number": 9,
+      "original": "γινώσκετε γὰρ τὴν χάριν τοῦ κυρίου ἡμῶν Ἰησοῦ Χριστοῦ, ὅτι διʼ ὑμᾶς ἐπτώχευσεν πλούσιος ὤν, ἵνα ὑμεῖς τῇ ἐκείνου πτωχείᾳ πλουτήσητε.",
+      "omittedInBase": false,
+      "translation": "For you know the grace of our Lord Jesus Christ, that though he was rich, yet for your sakes he became poor, that you through his poverty might become rich."
+    },
+    {
+      "osisId": "2Cor.8.10",
+      "chapter": 8,
+      "number": 10,
+      "original": "καὶ γνώμην ἐν τούτῳ δίδωμι· τοῦτο γὰρ ὑμῖν συμφέρει, οἵτινες οὐ μόνον τὸ ποιῆσαι ἀλλὰ καὶ τὸ θέλειν προενήρξασθε ἀπὸ πέρυσι·",
+      "omittedInBase": false,
+      "translation": "I give a judgment in this: for this is expedient for you who were the first to start a year ago, not only to do, but also to be willing."
+    },
+    {
+      "osisId": "2Cor.8.11",
+      "chapter": 8,
+      "number": 11,
+      "original": "νυνὶ δὲ καὶ τὸ ποιῆσαι ἐπιτελέσατε, ὅπως καθάπερ ἡ προθυμία τοῦ θέλειν οὕτως καὶ τὸ ἐπιτελέσαι ἐκ τοῦ ἔχειν.",
+      "omittedInBase": false,
+      "translation": "But now complete the doing also, that as there was the readiness to be willing, so there may be the completion also out of your ability."
+    },
+    {
+      "osisId": "2Cor.8.12",
+      "chapter": 8,
+      "number": 12,
+      "original": "εἰ γὰρ ἡ προθυμία πρόκειται, καθὸ ἐὰν ἔχῃ εὐπρόσδεκτος, οὐ καθὸ οὐκ ἔχει.",
+      "omittedInBase": false,
+      "translation": "For if the readiness is there, it is acceptable according to what you have, not according to what you don’t have."
+    },
+    {
+      "osisId": "2Cor.8.13",
+      "chapter": 8,
+      "number": 13,
+      "original": "οὐ γὰρ ἵνα ἄλλοις ἄνεσις, ὑμῖν θλῖψις· ἀλλʼ ἐξ ἰσότητος",
+      "omittedInBase": false,
+      "translation": "For this is not that others may be eased and you distressed,"
+    },
+    {
+      "osisId": "2Cor.8.14",
+      "chapter": 8,
+      "number": 14,
+      "original": "ἐν τῷ νῦν καιρῷ τὸ ὑμῶν περίσσευμα εἰς τὸ ἐκείνων ὑστέρημα, ἵνα καὶ τὸ ἐκείνων περίσσευμα γένηται εἰς τὸ ὑμῶν ὑστέρημα, ὅπως γένηται ἰσότης·",
+      "omittedInBase": false,
+      "translation": "but for equality. Your abundance at this present time supplies their lack, that their abundance also may become a supply for your lack; that there may be equality."
+    },
+    {
+      "osisId": "2Cor.8.15",
+      "chapter": 8,
+      "number": 15,
+      "original": "καθὼς γέγραπται· Ὁ τὸ πολὺ οὐκ ἐπλεόνασεν, καὶ ὁ τὸ ὀλίγον οὐκ ἠλαττόνησεν.",
+      "omittedInBase": false,
+      "translation": "As it is written, “He who gathered much had nothing left over, and he who gathered little had no lack.”"
+    },
+    {
+      "osisId": "2Cor.8.16",
+      "chapter": 8,
+      "number": 16,
+      "original": "Χάρις δὲ τῷ θεῷ τῷ διδόντι τὴν αὐτὴν σπουδὴν ὑπὲρ ὑμῶν ἐν τῇ καρδίᾳ Τίτου,",
+      "omittedInBase": false,
+      "translation": "But thanks be to God, who puts the same earnest care for you into the heart of Titus."
+    },
+    {
+      "osisId": "2Cor.8.17",
+      "chapter": 8,
+      "number": 17,
+      "original": "ὅτι τὴν μὲν παράκλησιν ἐδέξατο, σπουδαιότερος δὲ ὑπάρχων αὐθαίρετος ἐξῆλθεν πρὸς ὑμᾶς.",
+      "omittedInBase": false,
+      "translation": "For he indeed accepted our exhortation, but being himself very earnest, he went out to you of his own accord."
+    },
+    {
+      "osisId": "2Cor.8.18",
+      "chapter": 8,
+      "number": 18,
+      "original": "συνεπέμψαμεν δὲ μετʼ αὐτοῦ τὸν ἀδελφὸν οὗ ὁ ἔπαινος ἐν τῷ εὐαγγελίῳ διὰ πασῶν τῶν ἐκκλησιῶν—",
+      "omittedInBase": false,
+      "translation": "We have sent together with him the brother whose praise in the Good News is known throughout all the assemblies."
+    },
+    {
+      "osisId": "2Cor.8.19",
+      "chapter": 8,
+      "number": 19,
+      "original": "οὐ μόνον δὲ ἀλλὰ καὶ χειροτονηθεὶς ὑπὸ τῶν ἐκκλησιῶν συνέκδημος ἡμῶν σὺν τῇ χάριτι ταύτῃ τῇ διακονουμένῃ ὑφʼ ἡμῶν πρὸς τὴν αὐτοῦ τοῦ κυρίου δόξαν καὶ προθυμίαν ἡμῶν—",
+      "omittedInBase": false,
+      "translation": "Not only so, but he was also appointed by the assemblies to travel with us in this grace, which is served by us to the glory of the Lord himself, and to show our readiness."
+    },
+    {
+      "osisId": "2Cor.8.20",
+      "chapter": 8,
+      "number": 20,
+      "original": "στελλόμενοι τοῦτο μή τις ἡμᾶς μωμήσηται ἐν τῇ ἁδρότητι ταύτῃ τῇ διακονουμένῃ ὑφʼ ἡμῶν,",
+      "omittedInBase": false,
+      "translation": "We are avoiding this, that any man should blame us concerning this abundance which is administered by us."
+    },
+    {
+      "osisId": "2Cor.8.21",
+      "chapter": 8,
+      "number": 21,
+      "original": "προνοοῦμεν γὰρ καλὰ οὐ μόνον ἐνώπιον κυρίου ἀλλὰ καὶ ἐνώπιον ἀνθρώπων.",
+      "omittedInBase": false,
+      "translation": "Having regard for honorable things, not only in the sight of the Lord, but also in the sight of men."
+    },
+    {
+      "osisId": "2Cor.8.22",
+      "chapter": 8,
+      "number": 22,
+      "original": "συνεπέμψαμεν δὲ αὐτοῖς τὸν ἀδελφὸν ἡμῶν ὃν ἐδοκιμάσαμεν ἐν πολλοῖς πολλάκις σπουδαῖον ὄντα, νυνὶ δὲ πολὺ σπουδαιότερον πεποιθήσει πολλῇ τῇ εἰς ὑμᾶς.",
+      "omittedInBase": false,
+      "translation": "We have sent with them our brother, whom we have many times proved earnest in many things, but now much more earnest, by reason of the great confidence which he has in you."
+    },
+    {
+      "osisId": "2Cor.8.23",
+      "chapter": 8,
+      "number": 23,
+      "original": "εἴτε ὑπὲρ Τίτου, κοινωνὸς ἐμὸς καὶ εἰς ὑμᾶς συνεργός· εἴτε ἀδελφοὶ ἡμῶν, ἀπόστολοι ἐκκλησιῶν, δόξα Χριστοῦ.",
+      "omittedInBase": false,
+      "translation": "As for Titus, he is my partner and fellow worker for you. As for our brothers, they are the apostles of the assemblies, the glory of Christ."
+    },
+    {
+      "osisId": "2Cor.8.24",
+      "chapter": 8,
+      "number": 24,
+      "original": "τὴν οὖν ἔνδειξιν τῆς ἀγάπης ὑμῶν καὶ ἡμῶν καυχήσεως ὑπὲρ ὑμῶν εἰς αὐτοὺς ἐνδεικνύμενοι εἰς πρόσωπον τῶν ἐκκλησιῶν.",
+      "omittedInBase": false,
+      "translation": "Therefore show the proof of your love to them before the assemblies, and of our boasting on your behalf."
+    },
+    {
+      "osisId": "2Cor.9.1",
+      "chapter": 9,
+      "number": 1,
+      "original": "Περὶ μὲν γὰρ τῆς διακονίας τῆς εἰς τοὺς ἁγίους περισσόν μοί ἐστιν τὸ γράφειν ὑμῖν,",
+      "omittedInBase": false,
+      "translation": "It is indeed unnecessary for me to write to you concerning the service to the saints,"
+    },
+    {
+      "osisId": "2Cor.9.2",
+      "chapter": 9,
+      "number": 2,
+      "original": "οἶδα γὰρ τὴν προθυμίαν ὑμῶν ἣν ὑπὲρ ὑμῶν καυχῶμαι Μακεδόσιν ὅτι Ἀχαΐα παρεσκεύασται ἀπὸ πέρυσι, καὶ τὸ ὑμῶν ζῆλος ἠρέθισε τοὺς πλείονας.",
+      "omittedInBase": false,
+      "translation": "for I know your readiness, of which I boast on your behalf to those of Macedonia, that Achaia has been prepared for the past year. Your zeal has stirred up very many of them."
+    },
+    {
+      "osisId": "2Cor.9.3",
+      "chapter": 9,
+      "number": 3,
+      "original": "ἔπεμψα δὲ τοὺς ἀδελφούς, ἵνα μὴ τὸ καύχημα ἡμῶν τὸ ὑπὲρ ὑμῶν κενωθῇ ἐν τῷ μέρει τούτῳ, ἵνα καθὼς ἔλεγον παρεσκευασμένοι ἦτε,",
+      "omittedInBase": false,
+      "translation": "But I have sent the brothers that our boasting on your behalf may not be in vain in this respect, that, just as I said, you may be prepared,"
+    },
+    {
+      "osisId": "2Cor.9.4",
+      "chapter": 9,
+      "number": 4,
+      "original": "μή πως ἐὰν ἔλθωσιν σὺν ἐμοὶ Μακεδόνες καὶ εὕρωσιν ὑμᾶς ἀπαρασκευάστους καταισχυνθῶμεν ἡμεῖς, ἵνα μὴ λέγωμεν ὑμεῖς, ἐν τῇ ὑποστάσει ταύτῃ.",
+      "omittedInBase": false,
+      "translation": "lest by any means, if anyone from Macedonia comes there with me and finds you unprepared, we (to say nothing of you) would be disappointed in this confident boasting."
+    },
+    {
+      "osisId": "2Cor.9.5",
+      "chapter": 9,
+      "number": 5,
+      "original": "ἀναγκαῖον οὖν ἡγησάμην παρακαλέσαι τοὺς ἀδελφοὺς ἵνα προέλθωσιν εἰς ὑμᾶς καὶ προκαταρτίσωσι τὴν προεπηγγελμένην εὐλογίαν ὑμῶν, ταύτην ἑτοίμην εἶναι οὕτως ὡς εὐλογίαν καὶ μὴ ὡς πλεονεξίαν.",
+      "omittedInBase": false,
+      "translation": "I thought it necessary therefore to entreat the brothers that they would go before to you and arrange ahead of time the generous gift that you promised before, that the same might be ready as a matter of generosity, and not of greediness."
+    },
+    {
+      "osisId": "2Cor.9.6",
+      "chapter": 9,
+      "number": 6,
+      "original": "Τοῦτο δέ, ὁ σπείρων φειδομένως φειδομένως καὶ θερίσει, καὶ ὁ σπείρων ἐπʼ εὐλογίαις ἐπʼ εὐλογίαις καὶ θερίσει.",
+      "omittedInBase": false,
+      "translation": "Remember this: he who sows sparingly will also reap sparingly. He who sows bountifully will also reap bountifully."
+    },
+    {
+      "osisId": "2Cor.9.7",
+      "chapter": 9,
+      "number": 7,
+      "original": "ἕκαστος καθὼς προῄρηται τῇ καρδίᾳ, μὴ ἐκ λύπης ἢ ἐξ ἀνάγκης· ἱλαρὸν γὰρ δότην ἀγαπᾷ ὁ θεός.",
+      "omittedInBase": false,
+      "translation": "Let each man give according as he has determined in his heart, not grudgingly or under compulsion, for God loves a cheerful giver."
+    },
+    {
+      "osisId": "2Cor.9.8",
+      "chapter": 9,
+      "number": 8,
+      "original": "δυνατεῖ δὲ ὁ θεὸς πᾶσαν χάριν περισσεῦσαι εἰς ὑμᾶς, ἵνα ἐν παντὶ πάντοτε πᾶσαν αὐτάρκειαν ἔχοντες περισσεύητε εἰς πᾶν ἔργον ἀγαθόν·",
+      "omittedInBase": false,
+      "translation": "And God is able to make all grace abound to you, that you, always having all sufficiency in everything, may abound to every good work."
+    },
+    {
+      "osisId": "2Cor.9.9",
+      "chapter": 9,
+      "number": 9,
+      "original": "(καθὼς γέγραπται· Ἐσκόρπισεν, ἔδωκεν τοῖς πένησιν, ἡ δικαιοσύνη αὐτοῦ μένει εἰς τὸν αἰῶνα·",
+      "omittedInBase": false,
+      "translation": "As it is written, “He has scattered abroad. He has given to the poor. His righteousness remains forever.”"
+    },
+    {
+      "osisId": "2Cor.9.10",
+      "chapter": 9,
+      "number": 10,
+      "original": "ὁ δὲ ἐπιχορηγῶν σπόρον τῷ σπείροντι καὶ ἄρτον εἰς βρῶσιν χορηγήσει καὶ πληθυνεῖ τὸν σπόρον ὑμῶν καὶ αὐξήσει τὰ γενήματα τῆς δικαιοσύνης ὑμῶν·)",
+      "omittedInBase": false,
+      "translation": "Now may he who supplies seed to the sower and bread for food, supply and multiply your seed for sowing, and increase the fruits of your righteousness,"
+    },
+    {
+      "osisId": "2Cor.9.11",
+      "chapter": 9,
+      "number": 11,
+      "original": "ἐν παντὶ πλουτιζόμενοι εἰς πᾶσαν ἁπλότητα, ἥτις κατεργάζεται διʼ ἡμῶν εὐχαριστίαν τῷ θεῷ—",
+      "omittedInBase": false,
+      "translation": "you being enriched in everything to all generosity, which produces thanksgiving to God through us."
+    },
+    {
+      "osisId": "2Cor.9.12",
+      "chapter": 9,
+      "number": 12,
+      "original": "ὅτι ἡ διακονία τῆς λειτουργίας ταύτης οὐ μόνον ἐστὶν προσαναπληροῦσα τὰ ὑστερήματα τῶν ἁγίων, ἀλλὰ καὶ περισσεύουσα διὰ πολλῶν εὐχαριστιῶν τῷ θεῷ—",
+      "omittedInBase": false,
+      "translation": "For this service of giving that you perform not only makes up for lack among the saints, but abounds also through much giving of thanks to God,"
+    },
+    {
+      "osisId": "2Cor.9.13",
+      "chapter": 9,
+      "number": 13,
+      "original": "διὰ τῆς δοκιμῆς τῆς διακονίας ταύτης δοξάζοντες τὸν θεὸν ἐπὶ τῇ ὑποταγῇ τῆς ὁμολογίας ὑμῶν εἰς τὸ εὐαγγέλιον τοῦ Χριστοῦ καὶ ἁπλότητι τῆς κοινωνίας εἰς αὐτοὺς καὶ εἰς πάντας,",
+      "omittedInBase": false,
+      "translation": "seeing that through the proof given by this service, they glorify God for the obedience of your confession to the Good News of Christ and for the generosity of your contribution to them and to all,"
+    },
+    {
+      "osisId": "2Cor.9.14",
+      "chapter": 9,
+      "number": 14,
+      "original": "καὶ αὐτῶν δεήσει ὑπὲρ ὑμῶν ἐπιποθούντων ὑμᾶς διὰ τὴν ὑπερβάλλουσαν χάριν τοῦ θεοῦ ἐφʼ ὑμῖν.",
+      "omittedInBase": false,
+      "translation": "while they themselves also, with supplication on your behalf, yearn for you by reason of the exceeding grace of God in you."
+    },
+    {
+      "osisId": "2Cor.9.15",
+      "chapter": 9,
+      "number": 15,
+      "original": "χάρις τῷ θεῷ ἐπὶ τῇ ἀνεκδιηγήτῳ αὐτοῦ δωρεᾷ.",
+      "omittedInBase": false,
+      "translation": "Now thanks be to God for his unspeakable gift!"
+    },
+    {
+      "osisId": "2Cor.10.1",
+      "chapter": 10,
+      "number": 1,
+      "original": "Αὐτὸς δὲ ἐγὼ Παῦλος παρακαλῶ ὑμᾶς διὰ τῆς πραΰτητος καὶ ἐπιεικείας τοῦ Χριστοῦ, ὃς κατὰ πρόσωπον μὲν ταπεινὸς ἐν ὑμῖν, ἀπὼν δὲ θαρρῶ εἰς ὑμᾶς·",
+      "omittedInBase": false,
+      "translation": "Now I Paul, myself, entreat you by the humility and gentleness of Christ, I who in your presence am lowly among you, but being absent am bold toward you."
+    },
+    {
+      "osisId": "2Cor.10.2",
+      "chapter": 10,
+      "number": 2,
+      "original": "δέομαι δὲ τὸ μὴ παρὼν θαρρῆσαι τῇ πεποιθήσει ᾗ λογίζομαι τολμῆσαι ἐπί τινας τοὺς λογιζομένους ἡμᾶς ὡς κατὰ σάρκα περιπατοῦντας.",
+      "omittedInBase": false,
+      "translation": "Yes, I beg you that I may not, when present, show courage with the confidence with which I intend to be bold against some, who consider us to be walking according to the flesh."
+    },
+    {
+      "osisId": "2Cor.10.3",
+      "chapter": 10,
+      "number": 3,
+      "original": "ἐν σαρκὶ γὰρ περιπατοῦντες οὐ κατὰ σάρκα στρατευόμεθα—",
+      "omittedInBase": false,
+      "translation": "For though we walk in the flesh, we don’t wage war according to the flesh;"
+    },
+    {
+      "osisId": "2Cor.10.4",
+      "chapter": 10,
+      "number": 4,
+      "original": "τὰ γὰρ ὅπλα τῆς στρατείας ἡμῶν οὐ σαρκικὰ ἀλλὰ δυνατὰ τῷ θεῷ πρὸς καθαίρεσιν ὀχυρωμάτων— λογισμοὺς καθαιροῦντες",
+      "omittedInBase": false,
+      "translation": "for the weapons of our warfare are not of the flesh, but mighty before God to the throwing down of strongholds,"
+    },
+    {
+      "osisId": "2Cor.10.5",
+      "chapter": 10,
+      "number": 5,
+      "original": "καὶ πᾶν ὕψωμα ἐπαιρόμενον κατὰ τῆς γνώσεως τοῦ θεοῦ, καὶ αἰχμαλωτίζοντες πᾶν νόημα εἰς τὴν ὑπακοὴν τοῦ Χριστοῦ,",
+      "omittedInBase": false,
+      "translation": "throwing down imaginations and every high thing that is exalted against the knowledge of God and bringing every thought into captivity to the obedience of Christ,"
+    },
+    {
+      "osisId": "2Cor.10.6",
+      "chapter": 10,
+      "number": 6,
+      "original": "καὶ ἐν ἑτοίμῳ ἔχοντες ἐκδικῆσαι πᾶσαν παρακοήν, ὅταν πληρωθῇ ὑμῶν ἡ ὑπακοή.",
+      "omittedInBase": false,
+      "translation": "and being in readiness to avenge all disobedience when your obedience is made full."
+    },
+    {
+      "osisId": "2Cor.10.7",
+      "chapter": 10,
+      "number": 7,
+      "original": "Τὰ κατὰ πρόσωπον βλέπετε. εἴ τις πέποιθεν ἑαυτῷ Χριστοῦ εἶναι, τοῦτο λογιζέσθω πάλιν ἐφʼ ἑαυτοῦ ὅτι καθὼς αὐτὸς Χριστοῦ οὕτως καὶ ἡμεῖς.",
+      "omittedInBase": false,
+      "translation": "Do you look at things only as they appear in front of your face? If anyone trusts in himself that he is Christ’s, let him consider this again with himself, that even as he is Christ’s, so we also are Christ’s."
+    },
+    {
+      "osisId": "2Cor.10.8",
+      "chapter": 10,
+      "number": 8,
+      "original": "ἐάν τε γὰρ περισσότερόν τι καυχήσωμαι περὶ τῆς ἐξουσίας ἡμῶν, ἧς ἔδωκεν ὁ κύριος εἰς οἰκοδομὴν καὶ οὐκ εἰς καθαίρεσιν ὑμῶν, οὐκ αἰσχυνθήσομαι,",
+      "omittedInBase": false,
+      "translation": "For even if I boast somewhat abundantly concerning our authority, which the Lord gave for building you up, and not for casting you down, I will not be ashamed,"
+    },
+    {
+      "osisId": "2Cor.10.9",
+      "chapter": 10,
+      "number": 9,
+      "original": "ἵνα μὴ δόξω ὡς ἂν ἐκφοβεῖν ὑμᾶς διὰ τῶν ἐπιστολῶν·",
+      "omittedInBase": false,
+      "translation": "that I may not seem as if I desire to terrify you by my letters."
+    },
+    {
+      "osisId": "2Cor.10.10",
+      "chapter": 10,
+      "number": 10,
+      "original": "ὅτι Αἱ ἐπιστολαὶ μέν, φησίν, βαρεῖαι καὶ ἰσχυραί, ἡ δὲ παρουσία τοῦ σώματος ἀσθενὴς καὶ ὁ λόγος ἐξουθενημένος.",
+      "omittedInBase": false,
+      "translation": "For, “His letters”, they say, “are weighty and strong, but his bodily presence is weak, and his speech is despised.”"
+    },
+    {
+      "osisId": "2Cor.10.11",
+      "chapter": 10,
+      "number": 11,
+      "original": "τοῦτο λογιζέσθω ὁ τοιοῦτος, ὅτι οἷοί ἐσμεν τῷ λόγῳ διʼ ἐπιστολῶν ἀπόντες, τοιοῦτοι καὶ παρόντες τῷ ἔργῳ.",
+      "omittedInBase": false,
+      "translation": "Let such a person consider this, that what we are in word by letters when we are absent, such are we also in deed when we are present."
+    },
+    {
+      "osisId": "2Cor.10.12",
+      "chapter": 10,
+      "number": 12,
+      "original": "Οὐ γὰρ τολμῶμεν ἐγκρῖναι ἢ συγκρῖναι ἑαυτούς τισιν τῶν ἑαυτοὺς συνιστανόντων· ἀλλὰ αὐτοὶ ἐν ἑαυτοῖς ἑαυτοὺς μετροῦντες καὶ συγκρίνοντες ἑαυτοὺς ἑαυτοῖς οὐ συνιᾶσιν.",
+      "omittedInBase": false,
+      "translation": "For we are not bold to number or compare ourselves with some of those who commend themselves. But they themselves, measuring themselves by themselves, and comparing themselves with themselves, are without understanding."
+    },
+    {
+      "osisId": "2Cor.10.13",
+      "chapter": 10,
+      "number": 13,
+      "original": "ἡμεῖς δὲ οὐκ εἰς τὰ ἄμετρα καυχησόμεθα, ἀλλὰ κατὰ τὸ μέτρον τοῦ κανόνος οὗ ἐμέρισεν ἡμῖν ὁ θεὸς μέτρου, ἐφικέσθαι ἄχρι καὶ ὑμῶν—",
+      "omittedInBase": false,
+      "translation": "But we will not boast beyond proper limits, but within the boundaries with which God appointed to us, which reach even to you."
+    },
+    {
+      "osisId": "2Cor.10.14",
+      "chapter": 10,
+      "number": 14,
+      "original": "οὐ γὰρ ὡς μὴ ἐφικνούμενοι εἰς ὑμᾶς ὑπερεκτείνομεν ἑαυτούς, ἄχρι γὰρ καὶ ὑμῶν ἐφθάσαμεν ἐν τῷ εὐαγγελίῳ τοῦ Χριστοῦ—",
+      "omittedInBase": false,
+      "translation": "For we don’t stretch ourselves too much, as though we didn’t reach to you. For we came even as far as to you with the Good News of Christ,"
+    },
+    {
+      "osisId": "2Cor.10.15",
+      "chapter": 10,
+      "number": 15,
+      "original": "οὐκ εἰς τὰ ἄμετρα καυχώμενοι ἐν ἀλλοτρίοις κόποις, ἐλπίδα δὲ ἔχοντες αὐξανομένης τῆς πίστεως ὑμῶν ἐν ὑμῖν μεγαλυνθῆναι κατὰ τὸν κανόνα ἡμῶν εἰς περισσείαν,",
+      "omittedInBase": false,
+      "translation": "not boasting beyond proper limits in other men’s labors, but having hope that as your faith grows, we will be abundantly enlarged by you in our sphere of influence,"
+    },
+    {
+      "osisId": "2Cor.10.16",
+      "chapter": 10,
+      "number": 16,
+      "original": "εἰς τὰ ὑπερέκεινα ὑμῶν εὐαγγελίσασθαι, οὐκ ἐν ἀλλοτρίῳ κανόνι εἰς τὰ ἕτοιμα καυχήσασθαι.",
+      "omittedInBase": false,
+      "translation": "so as to preach the Good News even to the parts beyond you, not to boast in what someone else has already done."
+    },
+    {
+      "osisId": "2Cor.10.17",
+      "chapter": 10,
+      "number": 17,
+      "original": "Ὁ δὲ καυχώμενος ἐν κυρίῳ καυχάσθω·",
+      "omittedInBase": false,
+      "translation": "But “he who boasts, let him boast in the Lord.”"
+    },
+    {
+      "osisId": "2Cor.10.18",
+      "chapter": 10,
+      "number": 18,
+      "original": "οὐ γὰρ ὁ ἑαυτὸν συνιστάνων, ἐκεῖνός ἐστιν δόκιμος, ἀλλὰ ὃν ὁ κύριος συνίστησιν.",
+      "omittedInBase": false,
+      "translation": "For it isn’t he who commends himself who is approved, but whom the Lord commends."
+    },
+    {
+      "osisId": "2Cor.11.1",
+      "chapter": 11,
+      "number": 1,
+      "original": "Ὄφελον ἀνείχεσθέ μου μικρόν τι ἀφροσύνης· ἀλλὰ καὶ ἀνέχεσθέ μου.",
+      "omittedInBase": false,
+      "translation": "I wish that you would bear with me in a little foolishness, but indeed you do bear with me."
+    },
+    {
+      "osisId": "2Cor.11.2",
+      "chapter": 11,
+      "number": 2,
+      "original": "ζηλῶ γὰρ ὑμᾶς θεοῦ ζήλῳ, ἡρμοσάμην γὰρ ὑμᾶς ἑνὶ ἀνδρὶ παρθένον ἁγνὴν παραστῆσαι τῷ Χριστῷ·",
+      "omittedInBase": false,
+      "translation": "For I am jealous over you with a godly jealousy. For I married you to one husband, that I might present you as a pure virgin to Christ."
+    },
+    {
+      "osisId": "2Cor.11.3",
+      "chapter": 11,
+      "number": 3,
+      "original": "φοβοῦμαι δὲ μή πως, ὡς ὁ ὄφις ἐξηπάτησεν Εὕαν ἐν τῇ πανουργίᾳ αὐτοῦ, φθαρῇ τὰ νοήματα ὑμῶν ἀπὸ τῆς ἁπλότητος καὶ τῆς ἁγνότητος τῆς εἰς τὸν Χριστόν.",
+      "omittedInBase": false,
+      "translation": "But I am afraid that somehow, as the serpent deceived Eve in his craftiness, so your minds might be corrupted from the simplicity that is in Christ."
+    },
+    {
+      "osisId": "2Cor.11.4",
+      "chapter": 11,
+      "number": 4,
+      "original": "εἰ μὲν γὰρ ὁ ἐρχόμενος ἄλλον Ἰησοῦν κηρύσσει ὃν οὐκ ἐκηρύξαμεν, ἢ πνεῦμα ἕτερον λαμβάνετε ὃ οὐκ ἐλάβετε, ἢ εὐαγγέλιον ἕτερον ὃ οὐκ ἐδέξασθε, καλῶς ἀνέχεσθε.",
+      "omittedInBase": false,
+      "translation": "For if he who comes preaches another Jesus, whom we didn’t preach, or if you receive a different spirit, which you didn’t receive, or a different “good news”, which you didn’t accept, you put up with that well enough."
+    },
+    {
+      "osisId": "2Cor.11.5",
+      "chapter": 11,
+      "number": 5,
+      "original": "λογίζομαι γὰρ μηδὲν ὑστερηκέναι τῶν ὑπερλίαν ἀποστόλων·",
+      "omittedInBase": false,
+      "translation": "For I reckon that I am not at all behind the very best apostles."
+    },
+    {
+      "osisId": "2Cor.11.6",
+      "chapter": 11,
+      "number": 6,
+      "original": "εἰ δὲ καὶ ἰδιώτης τῷ λόγῳ, ἀλλʼ οὐ τῇ γνώσει, ἀλλʼ ἐν παντὶ φανερώσαντες ἐν πᾶσιν εἰς ὑμᾶς.",
+      "omittedInBase": false,
+      "translation": "But though I am unskilled in speech, yet I am not unskilled in knowledge. No, in every way we have been revealed to you in all things."
+    },
+    {
+      "osisId": "2Cor.11.7",
+      "chapter": 11,
+      "number": 7,
+      "original": "Ἢ ἁμαρτίαν ἐποίησα ἐμαυτὸν ταπεινῶν ἵνα ὑμεῖς ὑψωθῆτε, ὅτι δωρεὰν τὸ τοῦ θεοῦ εὐαγγέλιον εὐηγγελισάμην ὑμῖν;",
+      "omittedInBase": false,
+      "translation": "Or did I commit a sin in humbling myself that you might be exalted, because I preached to you God’s Good News free of charge?"
+    },
+    {
+      "osisId": "2Cor.11.8",
+      "chapter": 11,
+      "number": 8,
+      "original": "ἄλλας ἐκκλησίας ἐσύλησα λαβὼν ὀψώνιον πρὸς τὴν ὑμῶν διακονίαν,",
+      "omittedInBase": false,
+      "translation": "I robbed other assemblies, taking wages from them that I might serve you."
+    },
+    {
+      "osisId": "2Cor.11.9",
+      "chapter": 11,
+      "number": 9,
+      "original": "καὶ παρὼν πρὸς ὑμᾶς καὶ ὑστερηθεὶς οὐ κατενάρκησα οὐθενός· τὸ γὰρ ὑστέρημά μου προσανεπλήρωσαν οἱ ἀδελφοὶ ἐλθόντες ἀπὸ Μακεδονίας· καὶ ἐν παντὶ ἀβαρῆ ἐμαυτὸν ὑμῖν ἐτήρησα καὶ τηρήσω.",
+      "omittedInBase": false,
+      "translation": "When I was present with you and was in need, I wasn’t a burden on anyone, for the brothers, when they came from Macedonia, supplied the measure of my need. In everything I kept myself from being burdensome to you, and I will continue to do so."
+    },
+    {
+      "osisId": "2Cor.11.10",
+      "chapter": 11,
+      "number": 10,
+      "original": "ἔστιν ἀλήθεια Χριστοῦ ἐν ἐμοὶ ὅτι ἡ καύχησις αὕτη οὐ φραγήσεται εἰς ἐμὲ ἐν τοῖς κλίμασι τῆς Ἀχαΐας.",
+      "omittedInBase": false,
+      "translation": "As the truth of Christ is in me, no one will stop me from this boasting in the regions of Achaia."
+    },
+    {
+      "osisId": "2Cor.11.11",
+      "chapter": 11,
+      "number": 11,
+      "original": "διὰ τί; ὅτι οὐκ ἀγαπῶ ὑμᾶς; ὁ θεὸς οἶδεν.",
+      "omittedInBase": false,
+      "translation": "Why? Because I don’t love you? God knows."
+    },
+    {
+      "osisId": "2Cor.11.12",
+      "chapter": 11,
+      "number": 12,
+      "original": "Ὃ δὲ ποιῶ καὶ ποιήσω, ἵνα ἐκκόψω τὴν ἀφορμὴν τῶν θελόντων ἀφορμήν, ἵνα ἐν ᾧ καυχῶνται εὑρεθῶσιν καθὼς καὶ ἡμεῖς.",
+      "omittedInBase": false,
+      "translation": "But what I do, that I will do, that I may cut off occasion from those who desire an occasion, that in which they boast, they may be found even as we."
+    },
+    {
+      "osisId": "2Cor.11.13",
+      "chapter": 11,
+      "number": 13,
+      "original": "οἱ γὰρ τοιοῦτοι ψευδαπόστολοι, ἐργάται δόλιοι, μετασχηματιζόμενοι εἰς ἀποστόλους Χριστοῦ·",
+      "omittedInBase": false,
+      "translation": "For such men are false apostles, deceitful workers, masquerading as Christ’s apostles."
+    },
+    {
+      "osisId": "2Cor.11.14",
+      "chapter": 11,
+      "number": 14,
+      "original": "καὶ οὐ θαῦμα, αὐτὸς γὰρ ὁ Σατανᾶς μετασχηματίζεται εἰς ἄγγελον φωτός·",
+      "omittedInBase": false,
+      "translation": "And no wonder, for even Satan masquerades as an angel of light."
+    },
+    {
+      "osisId": "2Cor.11.15",
+      "chapter": 11,
+      "number": 15,
+      "original": "οὐ μέγα οὖν εἰ καὶ οἱ διάκονοι αὐτοῦ μετασχηματίζονται ὡς διάκονοι δικαιοσύνης, ὧν τὸ τέλος ἔσται κατὰ τὰ ἔργα αὐτῶν.",
+      "omittedInBase": false,
+      "translation": "It is no great thing therefore if his servants also masquerade as servants of righteousness, whose end will be according to their works."
+    },
+    {
+      "osisId": "2Cor.11.16",
+      "chapter": 11,
+      "number": 16,
+      "original": "Πάλιν λέγω, μή τίς με δόξῃ ἄφρονα εἶναι— εἰ δὲ μή γε, κἂν ὡς ἄφρονα δέξασθέ με, ἵνα κἀγὼ μικρόν τι καυχήσωμαι·",
+      "omittedInBase": false,
+      "translation": "I say again, let no one think me foolish. But if so, yet receive me as foolish, that I also may boast a little."
+    },
+    {
+      "osisId": "2Cor.11.17",
+      "chapter": 11,
+      "number": 17,
+      "original": "ὃ λαλῶ οὐ κατὰ κύριον λαλῶ, ἀλλʼ ὡς ἐν ἀφροσύνῃ, ἐν ταύτῃ τῇ ὑποστάσει τῆς καυχήσεως.",
+      "omittedInBase": false,
+      "translation": "That which I speak, I don’t speak according to the Lord, but as in foolishness, in this confidence of boasting."
+    },
+    {
+      "osisId": "2Cor.11.18",
+      "chapter": 11,
+      "number": 18,
+      "original": "ἐπεὶ πολλοὶ καυχῶνται κατὰ σάρκα, κἀγὼ καυχήσομαι.",
+      "omittedInBase": false,
+      "translation": "Seeing that many boast after the flesh, I will also boast."
+    },
+    {
+      "osisId": "2Cor.11.19",
+      "chapter": 11,
+      "number": 19,
+      "original": "ἡδέως γὰρ ἀνέχεσθε τῶν ἀφρόνων φρόνιμοι ὄντες·",
+      "omittedInBase": false,
+      "translation": "For you bear with the foolish gladly, being wise."
+    },
+    {
+      "osisId": "2Cor.11.20",
+      "chapter": 11,
+      "number": 20,
+      "original": "ἀνέχεσθε γὰρ εἴ τις ὑμᾶς καταδουλοῖ, εἴ τις κατεσθίει, εἴ τις λαμβάνει, εἴ τις ἐπαίρεται, εἴ τις εἰς πρόσωπον ὑμᾶς δέρει.",
+      "omittedInBase": false,
+      "translation": "For you bear with a man if he brings you into bondage, if he devours you, if he takes you captive, if he exalts himself, or if he strikes you on the face."
+    },
+    {
+      "osisId": "2Cor.11.21",
+      "chapter": 11,
+      "number": 21,
+      "original": "κατὰ ἀτιμίαν λέγω, ὡς ὅτι ἡμεῖς ἠσθενήκαμεν· ἐν ᾧ δʼ ἄν τις τολμᾷ, ἐν ἀφροσύνῃ λέγω, τολμῶ κἀγώ.",
+      "omittedInBase": false,
+      "translation": "I speak by way of disparagement, as though we had been weak. Yet in whatever way anyone is bold (I speak in foolishness), I am bold also."
+    },
+    {
+      "osisId": "2Cor.11.22",
+      "chapter": 11,
+      "number": 22,
+      "original": "Ἑβραῖοί εἰσιν; κἀγώ. Ἰσραηλῖταί εἰσιν; κἀγώ. σπέρμα Ἀβραάμ εἰσιν; κἀγώ.",
+      "omittedInBase": false,
+      "translation": "Are they Hebrews? So am I. Are they Israelites? So am I. Are they the offspring of Abraham? So am I."
+    },
+    {
+      "osisId": "2Cor.11.23",
+      "chapter": 11,
+      "number": 23,
+      "original": "διάκονοι Χριστοῦ εἰσιν; παραφρονῶν λαλῶ, ὑπὲρ ἐγώ· ἐν κόποις περισσοτέρως, ἐν φυλακαῖς περισσοτέρως, ἐν πληγαῖς ὑπερβαλλόντως, ἐν θανάτοις πολλάκις·",
+      "omittedInBase": false,
+      "translation": "Are they servants of Christ? (I speak as one beside himself.) I am more so: in labors more abundantly, in prisons more abundantly, in stripes above measure, and in deaths often."
+    },
+    {
+      "osisId": "2Cor.11.24",
+      "chapter": 11,
+      "number": 24,
+      "original": "ὑπὸ Ἰουδαίων πεντάκις τεσσεράκοντα παρὰ μίαν ἔλαβον,",
+      "omittedInBase": false,
+      "translation": "Five times I received forty stripes minus one from the Jews."
+    },
+    {
+      "osisId": "2Cor.11.25",
+      "chapter": 11,
+      "number": 25,
+      "original": "τρὶς ἐραβδίσθην, ἅπαξ ἐλιθάσθην, τρὶς ἐναυάγησα, νυχθήμερον ἐν τῷ βυθῷ πεποίηκα·",
+      "omittedInBase": false,
+      "translation": "Three times I was beaten with rods. Once I was stoned. Three times I suffered shipwreck. I have been a night and a day in the deep."
+    },
+    {
+      "osisId": "2Cor.11.26",
+      "chapter": 11,
+      "number": 26,
+      "original": "ὁδοιπορίαις πολλάκις, κινδύνοις ποταμῶν, κινδύνοις λῃστῶν, κινδύνοις ἐκ γένους, κινδύνοις ἐξ ἐθνῶν, κινδύνοις ἐν πόλει, κινδύνοις ἐν ἐρημίᾳ, κινδύνοις ἐν θαλάσσῃ, κινδύνοις ἐν ψευδαδέλφοις,",
+      "omittedInBase": false,
+      "translation": "I have been in travels often, perils of rivers, perils of robbers, perils from my countrymen, perils from the Gentiles, perils in the city, perils in the wilderness, perils in the sea, perils among false brothers;"
+    },
+    {
+      "osisId": "2Cor.11.27",
+      "chapter": 11,
+      "number": 27,
+      "original": "κόπῳ καὶ μόχθῳ, ἐν ἀγρυπνίαις πολλάκις, ἐν λιμῷ καὶ δίψει, ἐν νηστείαις πολλάκις, ἐν ψύχει καὶ γυμνότητι·",
+      "omittedInBase": false,
+      "translation": "in labor and travail, in watchings often, in hunger and thirst, in fastings often, and in cold and nakedness."
+    },
+    {
+      "osisId": "2Cor.11.28",
+      "chapter": 11,
+      "number": 28,
+      "original": "χωρὶς τῶν παρεκτὸς ἡ ἐπίστασίς μοι ἡ καθʼ ἡμέραν, ἡ μέριμνα πασῶν τῶν ἐκκλησιῶν.",
+      "omittedInBase": false,
+      "translation": "Besides those things that are outside, there is that which presses on me daily: anxiety for all the assemblies."
+    },
+    {
+      "osisId": "2Cor.11.29",
+      "chapter": 11,
+      "number": 29,
+      "original": "τίς ἀσθενεῖ, καὶ οὐκ ἀσθενῶ; τίς σκανδαλίζεται καὶ οὐκ ἐγὼ πυροῦμαι;",
+      "omittedInBase": false,
+      "translation": "Who is weak, and I am not weak? Who is caused to stumble, and I don’t burn with indignation?"
+    },
+    {
+      "osisId": "2Cor.11.30",
+      "chapter": 11,
+      "number": 30,
+      "original": "Εἰ καυχᾶσθαι δεῖ, τὰ τῆς ἀσθενείας μου καυχήσομαι.",
+      "omittedInBase": false,
+      "translation": "If I must boast, I will boast of the things that concern my weakness."
+    },
+    {
+      "osisId": "2Cor.11.31",
+      "chapter": 11,
+      "number": 31,
+      "original": "ὁ θεὸς καὶ πατὴρ τοῦ κυρίου Ἰησοῦ οἶδεν, ὁ ὢν εὐλογητὸς εἰς τοὺς αἰῶνας, ὅτι οὐ ψεύδομαι.",
+      "omittedInBase": false,
+      "translation": "The God and Father of the Lord Jesus Christ, he who is blessed forever more, knows that I don’t lie."
+    },
+    {
+      "osisId": "2Cor.11.32",
+      "chapter": 11,
+      "number": 32,
+      "original": "ἐν Δαμασκῷ ὁ ἐθνάρχης Ἁρέτα τοῦ βασιλέως ἐφρούρει τὴν πόλιν Δαμασκηνῶν πιάσαι με,",
+      "omittedInBase": false,
+      "translation": "In Damascus the governor under King Aretas guarded the Damascenes’ city, desiring to arrest me."
+    },
+    {
+      "osisId": "2Cor.11.33",
+      "chapter": 11,
+      "number": 33,
+      "original": "καὶ διὰ θυρίδος ἐν σαργάνῃ ἐχαλάσθην διὰ τοῦ τείχους καὶ ἐξέφυγον τὰς χεῖρας αὐτοῦ.",
+      "omittedInBase": false,
+      "translation": "I was let down in a basket through a window by the wall, and escaped his hands."
+    },
+    {
+      "osisId": "2Cor.12.1",
+      "chapter": 12,
+      "number": 1,
+      "original": "Καυχᾶσθαι δεῖ· οὐ συμφέρον μέν, ἐλεύσομαι δὲ εἰς ὀπτασίας καὶ ἀποκαλύψεις κυρίου.",
+      "omittedInBase": false,
+      "translation": "It is doubtless not profitable for me to boast. For I will come to visions and revelations of the Lord."
+    },
+    {
+      "osisId": "2Cor.12.2",
+      "chapter": 12,
+      "number": 2,
+      "original": "οἶδα ἄνθρωπον ἐν Χριστῷ πρὸ ἐτῶν δεκατεσσάρων— εἴτε ἐν σώματι οὐκ οἶδα, εἴτε ἐκτὸς τοῦ σώματος οὐκ οἶδα, ὁ θεὸς οἶδεν— ἁρπαγέντα τὸν τοιοῦτον ἕως τρίτου οὐρανοῦ.",
+      "omittedInBase": false,
+      "translation": "I know a man in Christ, fourteen years ago (whether in the body, I don’t know, or whether out of the body, I don’t know; God knows), such a one caught up into the third heaven."
+    },
+    {
+      "osisId": "2Cor.12.3",
+      "chapter": 12,
+      "number": 3,
+      "original": "καὶ οἶδα τὸν τοιοῦτον ἄνθρωπον— εἴτε ἐν σώματι εἴτε χωρὶς τοῦ σώματος οὐκ οἶδα, ὁ θεὸς οἶδεν—",
+      "omittedInBase": false,
+      "translation": "I know such a man (whether in the body, or outside of the body, I don’t know; God knows),"
+    },
+    {
+      "osisId": "2Cor.12.4",
+      "chapter": 12,
+      "number": 4,
+      "original": "ὅτι ἡρπάγη εἰς τὸν παράδεισον καὶ ἤκουσεν ἄρρητα ῥήματα ἃ οὐκ ἐξὸν ἀνθρώπῳ λαλῆσαι.",
+      "omittedInBase": false,
+      "translation": "how he was caught up into Paradise, and heard unspeakable words, which it is not lawful for a man to utter."
+    },
+    {
+      "osisId": "2Cor.12.5",
+      "chapter": 12,
+      "number": 5,
+      "original": "ὑπὲρ τοῦ τοιούτου καυχήσομαι, ὑπὲρ δὲ ἐμαυτοῦ οὐ καυχήσομαι εἰ μὴ ἐν ταῖς ἀσθενείαις.",
+      "omittedInBase": false,
+      "translation": "On behalf of such a one I will boast, but on my own behalf I will not boast, except in my weaknesses."
+    },
+    {
+      "osisId": "2Cor.12.6",
+      "chapter": 12,
+      "number": 6,
+      "original": "ἐὰν γὰρ θελήσω καυχήσασθαι, οὐκ ἔσομαι ἄφρων, ἀλήθειαν γὰρ ἐρῶ· φείδομαι δέ, μή τις εἰς ἐμὲ λογίσηται ὑπὲρ ὃ βλέπει με ἢ ἀκούει τι ἐξ ἐμοῦ,",
+      "omittedInBase": false,
+      "translation": "For if I would desire to boast, I will not be foolish; for I will speak the truth. But I refrain, so that no man may think more of me than that which he sees in me or hears from me."
+    },
+    {
+      "osisId": "2Cor.12.7",
+      "chapter": 12,
+      "number": 7,
+      "original": "καὶ τῇ ὑπερβολῇ τῶν ἀποκαλύψεων. διὸ ἵνα μὴ ὑπεραίρωμαι, ἐδόθη μοι σκόλοψ τῇ σαρκί, ἄγγελος Σατανᾶ, ἵνα με κολαφίζῃ, ἵνα μὴ ὑπεραίρωμαι.",
+      "omittedInBase": false,
+      "translation": "By reason of the exceeding greatness of the revelations, that I should not be exalted excessively, a thorn in the flesh was given to me: a messenger of Satan to torment me, that I should not be exalted excessively."
+    },
+    {
+      "osisId": "2Cor.12.8",
+      "chapter": 12,
+      "number": 8,
+      "original": "ὑπὲρ τούτου τρὶς τὸν κύριον παρεκάλεσα ἵνα ἀποστῇ ἀπʼ ἐμοῦ·",
+      "omittedInBase": false,
+      "translation": "Concerning this thing, I begged the Lord three times that it might depart from me."
+    },
+    {
+      "osisId": "2Cor.12.9",
+      "chapter": 12,
+      "number": 9,
+      "original": "καὶ εἴρηκέν μοι· Ἀρκεῖ σοι ἡ χάρις μου· ἡ γὰρ δύναμις ἐν ἀσθενείᾳ τελεῖται. ἥδιστα οὖν μᾶλλον καυχήσομαι ἐν ταῖς ἀσθενείαις μου, ἵνα ἐπισκηνώσῃ ἐπʼ ἐμὲ ἡ δύναμις τοῦ Χριστοῦ.",
+      "omittedInBase": false,
+      "translation": "He has said to me, “My grace is sufficient for you, for my power is made perfect in weakness.” Most gladly therefore I will rather glory in my weaknesses, that the power of Christ may rest on me."
+    },
+    {
+      "osisId": "2Cor.12.10",
+      "chapter": 12,
+      "number": 10,
+      "original": "διὸ εὐδοκῶ ἐν ἀσθενείαις, ἐν ὕβρεσιν, ἐν ἀνάγκαις, ἐν διωγμοῖς καὶ στενοχωρίαις, ὑπὲρ Χριστοῦ· ὅταν γὰρ ἀσθενῶ, τότε δυνατός εἰμι.",
+      "omittedInBase": false,
+      "translation": "Therefore I take pleasure in weaknesses, in injuries, in necessities, in persecutions, and in distresses, for Christ’s sake. For when I am weak, then am I strong."
+    },
+    {
+      "osisId": "2Cor.12.11",
+      "chapter": 12,
+      "number": 11,
+      "original": "Γέγονα ἄφρων· ὑμεῖς με ἠναγκάσατε· ἐγὼ γὰρ ὤφειλον ὑφʼ ὑμῶν συνίστασθαι. οὐδὲν γὰρ ὑστέρησα τῶν ὑπερλίαν ἀποστόλων, εἰ καὶ οὐδέν εἰμι·",
+      "omittedInBase": false,
+      "translation": "I have become foolish in boasting. You compelled me, for I ought to have been commended by you, for I am in no way inferior to the very best apostles, though I am nothing."
+    },
+    {
+      "osisId": "2Cor.12.12",
+      "chapter": 12,
+      "number": 12,
+      "original": "τὰ μὲν σημεῖα τοῦ ἀποστόλου κατειργάσθη ἐν ὑμῖν ἐν πάσῃ ὑπομονῇ, σημείοις τε καὶ τέρασιν καὶ δυνάμεσιν.",
+      "omittedInBase": false,
+      "translation": "Truly the signs of an apostle were worked among you in all perseverance, in signs and wonders and mighty works."
+    },
+    {
+      "osisId": "2Cor.12.13",
+      "chapter": 12,
+      "number": 13,
+      "original": "τί γάρ ἐστιν ὃ ἡσσώθητε ὑπὲρ τὰς λοιπὰς ἐκκλησίας, εἰ μὴ ὅτι αὐτὸς ἐγὼ οὐ κατενάρκησα ὑμῶν; χαρίσασθέ μοι τὴν ἀδικίαν ταύτην.",
+      "omittedInBase": false,
+      "translation": "For what is there in which you were made inferior to the rest of the assemblies, unless it is that I myself was not a burden to you? Forgive me this wrong."
+    },
+    {
+      "osisId": "2Cor.12.14",
+      "chapter": 12,
+      "number": 14,
+      "original": "Ἰδοὺ τρίτον τοῦτο ἑτοίμως ἔχω ἐλθεῖν πρὸς ὑμᾶς, καὶ οὐ καταναρκήσω· οὐ γὰρ ζητῶ τὰ ὑμῶν ἀλλὰ ὑμᾶς, οὐ γὰρ ὀφείλει τὰ τέκνα τοῖς γονεῦσιν θησαυρίζειν, ἀλλὰ οἱ γονεῖς τοῖς τέκνοις.",
+      "omittedInBase": false,
+      "translation": "Behold, this is the third time I am ready to come to you, and I will not be a burden to you; for I seek not your possessions, but you. For the children ought not to save up for the parents, but the parents for the children."
+    },
+    {
+      "osisId": "2Cor.12.15",
+      "chapter": 12,
+      "number": 15,
+      "original": "ἐγὼ δὲ ἥδιστα δαπανήσω καὶ ἐκδαπανηθήσομαι ὑπὲρ τῶν ψυχῶν ὑμῶν. εἰ περισσοτέρως ὑμᾶς ἀγαπῶν, ἧσσον ἀγαπῶμαι;",
+      "omittedInBase": false,
+      "translation": "I will most gladly spend and be spent for your souls. If I love you more abundantly, am I loved the less?"
+    },
+    {
+      "osisId": "2Cor.12.16",
+      "chapter": 12,
+      "number": 16,
+      "original": "ἔστω δέ, ἐγὼ οὐ κατεβάρησα ὑμᾶς· ἀλλὰ ὑπάρχων πανοῦργος δόλῳ ὑμᾶς ἔλαβον.",
+      "omittedInBase": false,
+      "translation": "Even so, I myself didn’t burden you. “But, being crafty, I caught you with deception.”"
+    },
+    {
+      "osisId": "2Cor.12.17",
+      "chapter": 12,
+      "number": 17,
+      "original": "μή τινα ὧν ἀπέσταλκα πρὸς ὑμᾶς, διʼ αὐτοῦ ἐπλεονέκτησα ὑμᾶς;",
+      "omittedInBase": false,
+      "translation": "Did I take advantage of you by anyone of those whom I have sent to you?"
+    },
+    {
+      "osisId": "2Cor.12.18",
+      "chapter": 12,
+      "number": 18,
+      "original": "παρεκάλεσα Τίτον καὶ συναπέστειλα τὸν ἀδελφόν· μήτι ἐπλεονέκτησεν ὑμᾶς Τίτος; οὐ τῷ αὐτῷ πνεύματι περιεπατήσαμεν; οὐ τοῖς αὐτοῖς ἴχνεσιν;",
+      "omittedInBase": false,
+      "translation": "I exhorted Titus, and I sent the brother with him. Did Titus take any advantage of you? Didn’t we walk in the same spirit? Didn’t we walk in the same steps?"
+    },
+    {
+      "osisId": "2Cor.12.19",
+      "chapter": 12,
+      "number": 19,
+      "original": "Πάλαι δοκεῖτε ὅτι ὑμῖν ἀπολογούμεθα; κατέναντι θεοῦ ἐν Χριστῷ λαλοῦμεν. τὰ δὲ πάντα, ἀγαπητοί, ὑπὲρ τῆς ὑμῶν οἰκοδομῆς,",
+      "omittedInBase": false,
+      "translation": "Again, do you think that we are excusing ourselves to you? In the sight of God we speak in Christ. But all things, beloved, are for your edifying."
+    },
+    {
+      "osisId": "2Cor.12.20",
+      "chapter": 12,
+      "number": 20,
+      "original": "φοβοῦμαι γὰρ μή πως ἐλθὼν οὐχ οἵους θέλω εὕρω ὑμᾶς, κἀγὼ εὑρεθῶ ὑμῖν οἷον οὐ θέλετε, μή πως ἔρις, ζῆλος, θυμοί, ἐριθεῖαι, καταλαλιαί, ψιθυρισμοί, φυσιώσεις, ἀκαταστασίαι·",
+      "omittedInBase": false,
+      "translation": "For I am afraid that by any means, when I come, I might find you not the way I want to, and that I might be found by you as you don’t desire, that by any means there would be strife, jealousy, outbursts of anger, factions, slander, whisperings, proud thoughts, or riots,"
+    },
+    {
+      "osisId": "2Cor.12.21",
+      "chapter": 12,
+      "number": 21,
+      "original": "μὴ πάλιν ἐλθόντος μου ταπεινώσῃ με ὁ θεός μου πρὸς ὑμᾶς, καὶ πενθήσω πολλοὺς τῶν προημαρτηκότων καὶ μὴ μετανοησάντων ἐπὶ τῇ ἀκαθαρσίᾳ καὶ πορνείᾳ καὶ ἀσελγείᾳ ᾗ ἔπραξαν.",
+      "omittedInBase": false,
+      "translation": "that again when I come my God would humble me before you, and I would mourn for many of those who have sinned before now, and not repented of the uncleanness, sexual immorality, and lustfulness which they committed."
+    },
+    {
+      "osisId": "2Cor.13.1",
+      "chapter": 13,
+      "number": 1,
+      "original": "Τρίτον τοῦτο ἔρχομαι πρὸς ὑμᾶς· ἐπὶ στόματος δύο μαρτύρων καὶ τριῶν σταθήσεται πᾶν ῥῆμα.",
+      "omittedInBase": false,
+      "translation": "This is the third time I am coming to you. “At the mouth of two or three witnesses shall every word be established.”"
+    },
+    {
+      "osisId": "2Cor.13.2",
+      "chapter": 13,
+      "number": 2,
+      "original": "προείρηκα καὶ προλέγω ὡς παρὼν τὸ δεύτερον καὶ ἀπὼν νῦν, τοῖς προημαρτηκόσιν καὶ τοῖς λοιποῖς πᾶσιν, ὅτι ἐὰν ἔλθω εἰς τὸ πάλιν οὐ φείσομαι,",
+      "omittedInBase": false,
+      "translation": "I have said beforehand, and I do say beforehand, as when I was present the second time, so now, being absent, I write to those who have sinned before now, and to all the rest, that, if I come again, I will not spare;"
+    },
+    {
+      "osisId": "2Cor.13.3",
+      "chapter": 13,
+      "number": 3,
+      "original": "ἐπεὶ δοκιμὴν ζητεῖτε τοῦ ἐν ἐμοὶ λαλοῦντος Χριστοῦ· ὃς εἰς ὑμᾶς οὐκ ἀσθενεῖ ἀλλὰ δυνατεῖ ἐν ὑμῖν,",
+      "omittedInBase": false,
+      "translation": "seeing that you seek a proof of Christ who speaks in me; who toward you is not weak, but is powerful in you."
+    },
+    {
+      "osisId": "2Cor.13.4",
+      "chapter": 13,
+      "number": 4,
+      "original": "καὶ γὰρ ἐσταυρώθη ἐξ ἀσθενείας, ἀλλὰ ζῇ ἐκ δυνάμεως θεοῦ. καὶ γὰρ ἡμεῖς ἀσθενοῦμεν ἐν αὐτῷ, ἀλλὰ ζήσομεν σὺν αὐτῷ ἐκ δυνάμεως θεοῦ εἰς ὑμᾶς.",
+      "omittedInBase": false,
+      "translation": "For he was crucified through weakness, yet he lives through the power of God. For we also are weak in him, but we will live with him through the power of God toward you."
+    },
+    {
+      "osisId": "2Cor.13.5",
+      "chapter": 13,
+      "number": 5,
+      "original": "Ἑαυτοὺς πειράζετε εἰ ἐστὲ ἐν τῇ πίστει, ἑαυτοὺς δοκιμάζετε· ἢ οὐκ ἐπιγινώσκετε ἑαυτοὺς ὅτι Ἰησοῦς Χριστὸς ἐν ὑμῖν; εἰ μήτι ἀδόκιμοί ἐστε.",
+      "omittedInBase": false,
+      "translation": "Examine your own selves, whether you are in the faith. Test your own selves. Or don’t you know about your own selves, that Jesus Christ is in you?—unless indeed you are disqualified."
+    },
+    {
+      "osisId": "2Cor.13.6",
+      "chapter": 13,
+      "number": 6,
+      "original": "ἐλπίζω δὲ ὅτι γνώσεσθε ὅτι ἡμεῖς οὐκ ἐσμὲν ἀδόκιμοι.",
+      "omittedInBase": false,
+      "translation": "But I hope that you will know that we aren’t disqualified."
+    },
+    {
+      "osisId": "2Cor.13.7",
+      "chapter": 13,
+      "number": 7,
+      "original": "εὐχόμεθα δὲ πρὸς τὸν θεὸν μὴ ποιῆσαι ὑμᾶς κακὸν μηδέν, οὐχ ἵνα ἡμεῖς δόκιμοι φανῶμεν, ἀλλʼ ἵνα ὑμεῖς τὸ καλὸν ποιῆτε, ἡμεῖς δὲ ὡς ἀδόκιμοι ὦμεν.",
+      "omittedInBase": false,
+      "translation": "Now I pray to God that you do no evil; not that we may appear approved, but that you may do that which is honorable, though we are as reprobate."
+    },
+    {
+      "osisId": "2Cor.13.8",
+      "chapter": 13,
+      "number": 8,
+      "original": "οὐ γὰρ δυνάμεθά τι κατὰ τῆς ἀληθείας, ἀλλὰ ὑπὲρ τῆς ἀληθείας.",
+      "omittedInBase": false,
+      "translation": "For we can do nothing against the truth, but for the truth."
+    },
+    {
+      "osisId": "2Cor.13.9",
+      "chapter": 13,
+      "number": 9,
+      "original": "χαίρομεν γὰρ ὅταν ἡμεῖς ἀσθενῶμεν, ὑμεῖς δὲ δυνατοὶ ἦτε· τοῦτο καὶ εὐχόμεθα, τὴν ὑμῶν κατάρτισιν.",
+      "omittedInBase": false,
+      "translation": "For we rejoice when we are weak and you are strong. We also pray for this: your becoming perfect."
+    },
+    {
+      "osisId": "2Cor.13.10",
+      "chapter": 13,
+      "number": 10,
+      "original": "διὰ τοῦτο ταῦτα ἀπὼν γράφω, ἵνα παρὼν μὴ ἀποτόμως χρήσωμαι κατὰ τὴν ἐξουσίαν ἣν ὁ κύριος ἔδωκέν μοι, εἰς οἰκοδομὴν καὶ οὐκ εἰς καθαίρεσιν.",
+      "omittedInBase": false,
+      "translation": "For this cause I write these things while absent, that I may not deal sharply when present, according to the authority which the Lord gave me for building up, and not for tearing down."
+    },
+    {
+      "osisId": "2Cor.13.11",
+      "chapter": 13,
+      "number": 11,
+      "original": "Λοιπόν, ἀδελφοί, χαίρετε, καταρτίζεσθε, παρακαλεῖσθε, τὸ αὐτὸ φρονεῖτε, εἰρηνεύετε, καὶ ὁ θεὸς τῆς ἀγάπης καὶ εἰρήνης ἔσται μεθʼ ὑμῶν.",
+      "omittedInBase": false,
+      "translation": "Finally, brothers, rejoice! Be perfected. Be comforted. Be of the same mind. Live in peace, and the God of love and peace will be with you."
+    },
+    {
+      "osisId": "2Cor.13.12",
+      "chapter": 13,
+      "number": 12,
+      "original": "ἀσπάσασθε ἀλλήλους ἐν ἁγίῳ φιλήματι. ἀσπάζονται ὑμᾶς οἱ ἅγιοι πάντες.",
+      "omittedInBase": false,
+      "translation": "Greet one another with a holy kiss. All the saints greet you."
+    },
+    {
+      "osisId": "2Cor.13.13",
+      "chapter": 13,
+      "number": 13,
+      "original": "ἡ χάρις τοῦ κυρίου Ἰησοῦ Χριστοῦ καὶ ἡ ἀγάπη τοῦ θεοῦ καὶ ἡ κοινωνία τοῦ ἁγίου πνεύματος μετὰ πάντων ὑμῶν.",
+      "omittedInBase": false,
+      "translation": "The grace of the Lord Jesus Christ, God’s love, and the fellowship of the Holy Spirit be with you all. Amen."
+    }
+  ]
+}

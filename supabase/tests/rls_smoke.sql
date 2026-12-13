@@ -326,6 +326,27 @@ begin
     when insufficient_privilege then
       null;
   end;
+  begin
+    perform public.accept_my_invites();
+    raise exception 'anon executed accept_my_invites';
+  exception
+    when insufficient_privilege then
+      null;
+  end;
+  begin
+    perform public.accept_project_invite('not-a-real-token');
+    raise exception 'anon executed accept_project_invite';
+  exception
+    when insufficient_privilege then
+      null;
+  end;
+  begin
+    perform public.seed_project_book(1, 1);
+    raise exception 'anon executed seed_project_book';
+  exception
+    when insufficient_privilege then
+      null;
+  end;
 end $$;
 
 reset role;

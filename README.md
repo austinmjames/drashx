@@ -7,14 +7,24 @@ Sign in, create a project, and invite people with Edit or View access. The plan 
 ## Scripts
 
 ```bash
-npm test                 # check the committed Genesis and Matthew texts
-npm run import:texts     # re-download those two books and rewrite data/texts
-npm run import:texts -- --load   # also upsert them into Supabase
-npm run test:schema      # apply the migration to a local Postgres and check RLS
+npm test                 # check the committed texts, print rules, and reference parser
+npm run import:texts -- --books all   # re-download every book and rewrite data/texts
+npm run import:texts -- --load        # upsert the committed texts into Supabase
+npm run test:schema      # apply the migrations to a local Postgres and check RLS
 npm run build
 ```
 
-`npm run import:texts -- --books Gen,Matt` is the default. `--books all` imports every book in `scripts/catalog.ts`. `--refresh` ignores `data/cache`.
+`npm run import:texts` without `--books` still refreshes Genesis and Matthew and keeps the other committed books in the manifest. `--books all` imports every book in `scripts/catalog.ts`. `--refresh` ignores `data/cache`.
+
+`--load` does not download. It upserts every book in `data/texts`, in batches of 200, then upserts `book_aliases` and the 54 parashah rows. Run it only where you mean to write scripture:
+
+```bash
+NEXT_PUBLIC_SUPABASE_URL=https://fhgjpkyjwnxysijcwjwl.supabase.co \
+SUPABASE_SERVICE_ROLE_KEY=your-service-role-key \
+npm run import:texts -- --load
+```
+
+The reader at `/read/genesis/1` uses those rows when they exist. Until then it reads the committed JSON.
 
 ## Environment
 

@@ -40,3 +40,24 @@ export type Manifest = {
   generatedAt: string;
   works: WorkManifest[];
 };
+
+/** Small index so the reader can list books without parsing every verse file. */
+export type CatalogBook = {
+  osis: string;
+  slug: string;
+  title: string;
+  abbreviation: string;
+  sortOrder: number;
+  work: "tanakh" | "nt";
+  direction: "rtl" | "ltr";
+  languageCode: string;
+  translationTitle: string;
+  /** Chapter numbers that actually occur, in order. */
+  chapters: number[];
+  verses: number;
+};
+
+export type TextCatalog = {
+  generatedAt: string;
+  books: CatalogBook[];
+};

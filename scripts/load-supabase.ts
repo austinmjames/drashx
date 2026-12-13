@@ -1,7 +1,11 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { PARASHOT } from "../data/parashot";
+import { aliasRecords } from "../lib/references";
 import type { BookFile, Manifest } from "./text-types";
+
+const BATCH = 200;
 
 function asId(data: unknown, label: string): number {
   if (typeof data !== "object" || data === null || !("id" in data)) {
@@ -82,6 +86,9 @@ export async function loadManifest(
       console.log(`Loaded ${book.title} into Supabase`);
     }
   }
+
+  await loadAliases(supabase);
+  await loadParashot(supabase);
 }
 
 async function loadBook(
@@ -131,17 +138,21 @@ async function loadBook(
   }
 
   const verseIds = new Map<string, number>();
-  for (let i = 0; i < verseRows.length; i += 400) {
-    const batch = verseRows.slice(i, i + 400);
+  for (let i = 0; i < verseRows.length; i += BATCH) {
+    const batch = verseRows.slice(i, i + BATCH);
     const saved = await supabase
       .from("verses")
       .upsert(batch, { onConflict: "osis_id" })
       .select("id, osis_id");
     await expectOk("verses", saved.error);
+    if ((saved.data ?? []).length !== batch.length) {
+      throw new Error(`verses upsert returned ${saved.data?.length ?? 0} of ${batch.length} rows`);
+    }
     for (const row of saved.data ?? []) {
       if (typeof row.osis_id !== "string") continue;
       verseIds.set(row.osis_id, asId(row, "verses"));
     }
+    console.log(`  ${book.osis} verses ${Math.min(i + BATCH, verseRows.length)}/${verseRows.length}`);
   }
 
   const translationRows = book.verses
@@ -156,10 +167,68 @@ async function loadBook(
       throw new Error("Missing verse id while loading translations");
     }
   }
-  for (let i = 0; i < translationRows.length; i += 400) {
+  for (let i = 0; i < translationRows.length; i += BATCH) {
     const saved = await supabase
       .from("verse_translations")
-      .upsert(translationRows.slice(i, i + 400), { onConflict: "verse_id,translation_id" });
+      .upsert(translationRows.slice(i, i + BATCH), { onConflict: "verse_id,translation_id" });
     await expectOk("verse_translations", saved.error);
   }
+}
+
+async function loadAliases(supabase: SupabaseClient) {
+  const { data, error } = await supabase.from("books").select("id, osis_code");
+  await expectOk("books", error);
+  const bookId = new Map<string, number>();
+  for (const row of data ?? []) {
+    if (typeof row.osis_code === "string") bookId.set(row.osis_code, asId(row, "books"));
+  }
+  const rows = aliasRecords().map((row) => ({
+    book_id: bookId.get(row.osis),
+    alias: row.alias,
+    normalized: row.normalized,
+  }));
+  for (const row of rows) {
+    if (row.book_id == null) throw new Error(`No book id for alias ${row.alias}`);
+  }
+  for (let i = 0; i < rows.length; i += BATCH) {
+    const saved = await supabase.from("book_aliases").upsert(rows.slice(i, i + BATCH), {
+      onConflict: "normalized",
+    });
+    await expectOk("book_aliases", saved.error);
+  }
+  console.log(`Loaded ${rows.length} book aliases`);
+}
+
+async function loadParashot(supabase: SupabaseClient) {
+  const { data: work, error } = await supabase.from("works").select("id").eq("slug", "tanakh").single();
+  await expectOk("works", error);
+  const workId = asId(work, "works");
+  for (const [index, portion] of PARASHOT.entries()) {
+    const existing = await supabase
+      .from("sections")
+      .select("id")
+      .eq("work_id", workId)
+      .eq("kind", "parashah")
+      .eq("slug", portion.slug)
+      .maybeSingle();
+    await expectOk("sections", existing.error);
+    const row = {
+      work_id: workId,
+      parent_id: null,
+      kind: "parashah",
+      slug: portion.slug,
+      title: portion.title,
+      sort_order: index + 1,
+      range_start: portion.start,
+      range_end: portion.end,
+    };
+    if (existing.data) {
+      const saved = await supabase.from("sections").update(row).eq("id", asId(existing.data, "sections"));
+      await expectOk("sections", saved.error);
+    } else {
+      const saved = await supabase.from("sections").insert(row);
+      await expectOk("sections", saved.error);
+    }
+  }
+  console.log(`Loaded ${PARASHOT.length} parashot`);
 }

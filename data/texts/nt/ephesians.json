@@ -1,0 +1,1249 @@
+{
+  "osis": "Eph",
+  "slug": "ephesians",
+  "title": "Ephesians",
+  "abbreviation": "Eph",
+  "sortOrder": 10,
+  "verses": [
+    {
+      "osisId": "Eph.1.1",
+      "chapter": 1,
+      "number": 1,
+      "original": "Παῦλος ἀπόστολος Χριστοῦ Ἰησοῦ διὰ θελήματος θεοῦ τοῖς ἁγίοις τοῖς οὖσιν [ἐν Ἐφέσῳ] καὶ πιστοῖς ἐν Χριστῷ Ἰησοῦ·",
+      "omittedInBase": false,
+      "translation": "Paul, an apostle of Christ Jesus through the will of God, to the saints who are at Ephesus, and the faithful in Christ Jesus:"
+    },
+    {
+      "osisId": "Eph.1.2",
+      "chapter": 1,
+      "number": 2,
+      "original": "χάρις ὑμῖν καὶ εἰρήνη ἀπὸ θεοῦ πατρὸς ἡμῶν καὶ κυρίου Ἰησοῦ Χριστοῦ.",
+      "omittedInBase": false,
+      "translation": "Grace to you and peace from God our Father and the Lord Jesus Christ."
+    },
+    {
+      "osisId": "Eph.1.3",
+      "chapter": 1,
+      "number": 3,
+      "original": "Εὐλογητὸς ὁ θεὸς καὶ πατὴρ τοῦ κυρίου ἡμῶν Ἰησοῦ Χριστοῦ, ὁ εὐλογήσας ἡμᾶς ἐν πάσῃ εὐλογίᾳ πνευματικῇ ἐν τοῖς ἐπουρανίοις ἐν Χριστῷ,",
+      "omittedInBase": false,
+      "translation": "Blessed be the God and Father of our Lord Jesus Christ, who has blessed us with every spiritual blessing in the heavenly places in Christ,"
+    },
+    {
+      "osisId": "Eph.1.4",
+      "chapter": 1,
+      "number": 4,
+      "original": "καθὼς ἐξελέξατο ἡμᾶς ἐν αὐτῷ πρὸ καταβολῆς κόσμου, εἶναι ἡμᾶς ἁγίους καὶ ἀμώμους κατενώπιον αὐτοῦ ἐν ἀγάπῃ,",
+      "omittedInBase": false,
+      "translation": "even as he chose us in him before the foundation of the world, that we would be holy and without defect before him in love,"
+    },
+    {
+      "osisId": "Eph.1.5",
+      "chapter": 1,
+      "number": 5,
+      "original": "προορίσας ἡμᾶς εἰς υἱοθεσίαν διὰ Ἰησοῦ Χριστοῦ εἰς αὐτόν, κατὰ τὴν εὐδοκίαν τοῦ θελήματος αὐτοῦ,",
+      "omittedInBase": false,
+      "translation": "having predestined us for adoption as children through Jesus Christ to himself, according to the good pleasure of his desire,"
+    },
+    {
+      "osisId": "Eph.1.6",
+      "chapter": 1,
+      "number": 6,
+      "original": "εἰς ἔπαινον δόξης τῆς χάριτος αὐτοῦ ἧς ἐχαρίτωσεν ἡμᾶς ἐν τῷ ἠγαπημένῳ,",
+      "omittedInBase": false,
+      "translation": "to the praise of the glory of his grace, by which he freely gave us favor in the Beloved,"
+    },
+    {
+      "osisId": "Eph.1.7",
+      "chapter": 1,
+      "number": 7,
+      "original": "ἐν ᾧ ἔχομεν τὴν ἀπολύτρωσιν διὰ τοῦ αἵματος αὐτοῦ, τὴν ἄφεσιν τῶν παραπτωμάτων, κατὰ τὸ πλοῦτος τῆς χάριτος αὐτοῦ",
+      "omittedInBase": false,
+      "translation": "in whom we have our redemption through his blood, the forgiveness of our trespasses, according to the riches of his grace,"
+    },
+    {
+      "osisId": "Eph.1.8",
+      "chapter": 1,
+      "number": 8,
+      "original": "ἧς ἐπερίσσευσεν εἰς ἡμᾶς ἐν πάσῃ σοφίᾳ καὶ φρονήσει",
+      "omittedInBase": false,
+      "translation": "which he made to abound toward us in all wisdom and prudence,"
+    },
+    {
+      "osisId": "Eph.1.9",
+      "chapter": 1,
+      "number": 9,
+      "original": "γνωρίσας ἡμῖν τὸ μυστήριον τοῦ θελήματος αὐτοῦ, κατὰ τὴν εὐδοκίαν αὐτοῦ ἣν προέθετο ἐν αὐτῷ",
+      "omittedInBase": false,
+      "translation": "making known to us the mystery of his will, according to his good pleasure which he purposed in him"
+    },
+    {
+      "osisId": "Eph.1.10",
+      "chapter": 1,
+      "number": 10,
+      "original": "εἰς οἰκονομίαν τοῦ πληρώματος τῶν καιρῶν, ἀνακεφαλαιώσασθαι τὰ πάντα ἐν τῷ Χριστῷ, τὰ ἐπὶ τοῖς οὐρανοῖς καὶ τὰ ἐπὶ τῆς γῆς· ἐν αὐτῷ,",
+      "omittedInBase": false,
+      "translation": "to an administration of the fullness of the times, to sum up all things in Christ, the things in the heavens and the things on the earth, in him."
+    },
+    {
+      "osisId": "Eph.1.11",
+      "chapter": 1,
+      "number": 11,
+      "original": "ἐν ᾧ καὶ ἐκληρώθημεν προορισθέντες κατὰ πρόθεσιν τοῦ τὰ πάντα ἐνεργοῦντος κατὰ τὴν βουλὴν τοῦ θελήματος αὐτοῦ,",
+      "omittedInBase": false,
+      "translation": "We were also assigned an inheritance in him, having been foreordained according to the purpose of him who does all things after the counsel of his will,"
+    },
+    {
+      "osisId": "Eph.1.12",
+      "chapter": 1,
+      "number": 12,
+      "original": "εἰς τὸ εἶναι ἡμᾶς εἰς ἔπαινον δόξης αὐτοῦ τοὺς προηλπικότας ἐν τῷ Χριστῷ·",
+      "omittedInBase": false,
+      "translation": "to the end that we should be to the praise of his glory, we who had before hoped in Christ."
+    },
+    {
+      "osisId": "Eph.1.13",
+      "chapter": 1,
+      "number": 13,
+      "original": "ἐν ᾧ καὶ ὑμεῖς ἀκούσαντες τὸν λόγον τῆς ἀληθείας, τὸ εὐαγγέλιον τῆς σωτηρίας ὑμῶν, ἐν ᾧ καὶ πιστεύσαντες ἐσφραγίσθητε τῷ πνεύματι τῆς ἐπαγγελίας τῷ ἁγίῳ,",
+      "omittedInBase": false,
+      "translation": "In him you also, having heard the word of the truth, the Good News of your salvation—in whom, having also believed, you were sealed with the promised Holy Spirit,"
+    },
+    {
+      "osisId": "Eph.1.14",
+      "chapter": 1,
+      "number": 14,
+      "original": "ὅ ἐστιν ἀρραβὼν τῆς κληρονομίας ἡμῶν, εἰς ἀπολύτρωσιν τῆς περιποιήσεως, εἰς ἔπαινον τῆς δόξης αὐτοῦ.",
+      "omittedInBase": false,
+      "translation": "who is a pledge of our inheritance, to the redemption of God’s own possession, to the praise of his glory."
+    },
+    {
+      "osisId": "Eph.1.15",
+      "chapter": 1,
+      "number": 15,
+      "original": "Διὰ τοῦτο κἀγώ, ἀκούσας τὴν καθʼ ὑμᾶς πίστιν ἐν τῷ κυρίῳ Ἰησοῦ καὶ τὴν ἀγάπην τὴν εἰς πάντας τοὺς ἁγίους,",
+      "omittedInBase": false,
+      "translation": "For this cause I also, having heard of the faith in the Lord Jesus which is among you, and the love which you have toward all the saints,"
+    },
+    {
+      "osisId": "Eph.1.16",
+      "chapter": 1,
+      "number": 16,
+      "original": "οὐ παύομαι εὐχαριστῶν ὑπὲρ ὑμῶν μνείαν ποιούμενος ἐπὶ τῶν προσευχῶν μου,",
+      "omittedInBase": false,
+      "translation": "don’t cease to give thanks for you, making mention of you in my prayers,"
+    },
+    {
+      "osisId": "Eph.1.17",
+      "chapter": 1,
+      "number": 17,
+      "original": "ἵνα ὁ θεὸς τοῦ κυρίου ἡμῶν Ἰησοῦ Χριστοῦ, ὁ πατὴρ τῆς δόξης, δώῃ ὑμῖν πνεῦμα σοφίας καὶ ἀποκαλύψεως ἐν ἐπιγνώσει αὐτοῦ,",
+      "omittedInBase": false,
+      "translation": "that the God of our Lord Jesus Christ, the Father of glory, may give to you a spirit of wisdom and revelation in the knowledge of him,"
+    },
+    {
+      "osisId": "Eph.1.18",
+      "chapter": 1,
+      "number": 18,
+      "original": "πεφωτισμένους τοὺς ὀφθαλμοὺς τῆς καρδίας ὑμῶν εἰς τὸ εἰδέναι ὑμᾶς τίς ἐστιν ἡ ἐλπὶς τῆς κλήσεως αὐτοῦ, τίς ὁ πλοῦτος τῆς δόξης τῆς κληρονομίας αὐτοῦ ἐν τοῖς ἁγίοις,",
+      "omittedInBase": false,
+      "translation": "having the eyes of your hearts enlightened, that you may know what is the hope of his calling, and what are the riches of the glory of his inheritance in the saints,"
+    },
+    {
+      "osisId": "Eph.1.19",
+      "chapter": 1,
+      "number": 19,
+      "original": "καὶ τί τὸ ὑπερβάλλον μέγεθος τῆς δυνάμεως αὐτοῦ εἰς ἡμᾶς τοὺς πιστεύοντας κατὰ τὴν ἐνέργειαν τοῦ κράτους τῆς ἰσχύος αὐτοῦ",
+      "omittedInBase": false,
+      "translation": "and what is the exceeding greatness of his power toward us who believe, according to that working of the strength of his might"
+    },
+    {
+      "osisId": "Eph.1.20",
+      "chapter": 1,
+      "number": 20,
+      "original": "ἣν ἐνήργηκεν ἐν τῷ Χριστῷ ἐγείρας αὐτὸν ἐκ νεκρῶν, καὶ καθίσας ἐν δεξιᾷ αὐτοῦ ἐν τοῖς ἐπουρανίοις",
+      "omittedInBase": false,
+      "translation": "which he worked in Christ, when he raised him from the dead and made him to sit at his right hand in the heavenly places,"
+    },
+    {
+      "osisId": "Eph.1.21",
+      "chapter": 1,
+      "number": 21,
+      "original": "ὑπεράνω πάσης ἀρχῆς καὶ ἐξουσίας καὶ δυνάμεως καὶ κυριότητος καὶ παντὸς ὀνόματος ὀνομαζομένου οὐ μόνον ἐν τῷ αἰῶνι τούτῳ ἀλλὰ καὶ ἐν τῷ μέλλοντι·",
+      "omittedInBase": false,
+      "translation": "far above all rule, authority, power, dominion, and every name that is named, not only in this age, but also in that which is to come."
+    },
+    {
+      "osisId": "Eph.1.22",
+      "chapter": 1,
+      "number": 22,
+      "original": "καὶ πάντα ὑπέταξεν ὑπὸ τοὺς πόδας αὐτοῦ, καὶ αὐτὸν ἔδωκεν κεφαλὴν ὑπὲρ πάντα τῇ ἐκκλησίᾳ,",
+      "omittedInBase": false,
+      "translation": "He put all things in subjection under his feet, and gave him to be head over all things for the assembly,"
+    },
+    {
+      "osisId": "Eph.1.23",
+      "chapter": 1,
+      "number": 23,
+      "original": "ἥτις ἐστὶν τὸ σῶμα αὐτοῦ, τὸ πλήρωμα τοῦ τὰ πάντα ἐν πᾶσιν πληρουμένου.",
+      "omittedInBase": false,
+      "translation": "which is his body, the fullness of him who fills all in all."
+    },
+    {
+      "osisId": "Eph.2.1",
+      "chapter": 2,
+      "number": 1,
+      "original": "Καὶ ὑμᾶς ὄντας νεκροὺς τοῖς παραπτώμασιν καὶ ταῖς ἁμαρτίαις ὑμῶν,",
+      "omittedInBase": false,
+      "translation": "You were made alive when you were dead in transgressions and sins,"
+    },
+    {
+      "osisId": "Eph.2.2",
+      "chapter": 2,
+      "number": 2,
+      "original": "ἐν αἷς ποτε περιεπατήσατε κατὰ τὸν αἰῶνα τοῦ κόσμου τούτου, κατὰ τὸν ἄρχοντα τῆς ἐξουσίας τοῦ ἀέρος, τοῦ πνεύματος τοῦ νῦν ἐνεργοῦντος ἐν τοῖς υἱοῖς τῆς ἀπειθείας·",
+      "omittedInBase": false,
+      "translation": "in which you once walked according to the course of this world, according to the prince of the power of the air, the spirit who now works in the children of disobedience."
+    },
+    {
+      "osisId": "Eph.2.3",
+      "chapter": 2,
+      "number": 3,
+      "original": "ἐν οἷς καὶ ἡμεῖς πάντες ἀνεστράφημέν ποτε ἐν ταῖς ἐπιθυμίαις τῆς σαρκὸς ἡμῶν, ποιοῦντες τὰ θελήματα τῆς σαρκὸς καὶ τῶν διανοιῶν, καὶ ἤμεθα τέκνα φύσει ὀργῆς ὡς καὶ οἱ λοιποί·",
+      "omittedInBase": false,
+      "translation": "We also all once lived among them in the lusts of our flesh, doing the desires of the flesh and of the mind, and were by nature children of wrath, even as the rest."
+    },
+    {
+      "osisId": "Eph.2.4",
+      "chapter": 2,
+      "number": 4,
+      "original": "ὁ δὲ θεὸς πλούσιος ὢν ἐν ἐλέει, διὰ τὴν πολλὴν ἀγάπην αὐτοῦ ἣν ἠγάπησεν ἡμᾶς,",
+      "omittedInBase": false,
+      "translation": "But God, being rich in mercy, for his great love with which he loved us,"
+    },
+    {
+      "osisId": "Eph.2.5",
+      "chapter": 2,
+      "number": 5,
+      "original": "καὶ ὄντας ἡμᾶς νεκροὺς τοῖς παραπτώμασιν συνεζωοποίησεν τῷ Χριστῷ— χάριτί ἐστε σεσῳσμένοι—",
+      "omittedInBase": false,
+      "translation": "even when we were dead through our trespasses, made us alive together with Christ—by grace you have been saved—"
+    },
+    {
+      "osisId": "Eph.2.6",
+      "chapter": 2,
+      "number": 6,
+      "original": "καὶ συνήγειρεν καὶ συνεκάθισεν ἐν τοῖς ἐπουρανίοις ἐν Χριστῷ Ἰησοῦ,",
+      "omittedInBase": false,
+      "translation": "and raised us up with him, and made us to sit with him in the heavenly places in Christ Jesus,"
+    },
+    {
+      "osisId": "Eph.2.7",
+      "chapter": 2,
+      "number": 7,
+      "original": "ἵνα ἐνδείξηται ἐν τοῖς αἰῶσιν τοῖς ἐπερχομένοις τὸ ὑπερβάλλον πλοῦτος τῆς χάριτος αὐτοῦ ἐν χρηστότητι ἐφʼ ἡμᾶς ἐν Χριστῷ Ἰησοῦ.",
+      "omittedInBase": false,
+      "translation": "that in the ages to come he might show the exceeding riches of his grace in kindness toward us in Christ Jesus;"
+    },
+    {
+      "osisId": "Eph.2.8",
+      "chapter": 2,
+      "number": 8,
+      "original": "τῇ γὰρ χάριτί ἐστε σεσῳσμένοι διὰ πίστεως· καὶ τοῦτο οὐκ ἐξ ὑμῶν, θεοῦ τὸ δῶρον·",
+      "omittedInBase": false,
+      "translation": "for by grace you have been saved through faith, and that not of yourselves; it is the gift of God,"
+    },
+    {
+      "osisId": "Eph.2.9",
+      "chapter": 2,
+      "number": 9,
+      "original": "οὐκ ἐξ ἔργων, ἵνα μή τις καυχήσηται.",
+      "omittedInBase": false,
+      "translation": "not of works, that no one would boast."
+    },
+    {
+      "osisId": "Eph.2.10",
+      "chapter": 2,
+      "number": 10,
+      "original": "αὐτοῦ γάρ ἐσμεν ποίημα, κτισθέντες ἐν Χριστῷ Ἰησοῦ ἐπὶ ἔργοις ἀγαθοῖς οἷς προητοίμασεν ὁ θεὸς ἵνα ἐν αὐτοῖς περιπατήσωμεν.",
+      "omittedInBase": false,
+      "translation": "For we are his workmanship, created in Christ Jesus for good works, which God prepared before that we would walk in them."
+    },
+    {
+      "osisId": "Eph.2.11",
+      "chapter": 2,
+      "number": 11,
+      "original": "Διὸ μνημονεύετε ὅτι ποτὲ ὑμεῖς τὰ ἔθνη ἐν σαρκί, οἱ λεγόμενοι ἀκροβυστία ὑπὸ τῆς λεγομένης περιτομῆς ἐν σαρκὶ χειροποιήτου,",
+      "omittedInBase": false,
+      "translation": "Therefore remember that once you, the Gentiles in the flesh, who are called “uncircumcision” by that which is called “circumcision” (in the flesh, made by hands),"
+    },
+    {
+      "osisId": "Eph.2.12",
+      "chapter": 2,
+      "number": 12,
+      "original": "ὅτι ἦτε τῷ καιρῷ ἐκείνῳ χωρὶς Χριστοῦ, ἀπηλλοτριωμένοι τῆς πολιτείας τοῦ Ἰσραὴλ καὶ ξένοι τῶν διαθηκῶν τῆς ἐπαγγελίας, ἐλπίδα μὴ ἔχοντες καὶ ἄθεοι ἐν τῷ κόσμῳ.",
+      "omittedInBase": false,
+      "translation": "that you were at that time separate from Christ, alienated from the commonwealth of Israel, and strangers from the covenants of the promise, having no hope and without God in the world."
+    },
+    {
+      "osisId": "Eph.2.13",
+      "chapter": 2,
+      "number": 13,
+      "original": "νυνὶ δὲ ἐν Χριστῷ Ἰησοῦ ὑμεῖς οἵ ποτε ὄντες μακρὰν ἐγενήθητε ἐγγὺς ἐν τῷ αἵματι τοῦ Χριστοῦ.",
+      "omittedInBase": false,
+      "translation": "But now in Christ Jesus you who once were far off are made near in the blood of Christ."
+    },
+    {
+      "osisId": "Eph.2.14",
+      "chapter": 2,
+      "number": 14,
+      "original": "αὐτὸς γάρ ἐστιν ἡ εἰρήνη ἡμῶν, ὁ ποιήσας τὰ ἀμφότερα ἓν καὶ τὸ μεσότοιχον τοῦ φραγμοῦ λύσας, τὴν ἔχθραν ἐν τῇ σαρκὶ αὐτοῦ,",
+      "omittedInBase": false,
+      "translation": "For he is our peace, who made both one, and broke down the middle wall of separation,"
+    },
+    {
+      "osisId": "Eph.2.15",
+      "chapter": 2,
+      "number": 15,
+      "original": "τὸν νόμον τῶν ἐντολῶν ἐν δόγμασιν καταργήσας, ἵνα τοὺς δύο κτίσῃ ἐν αὑτῷ εἰς ἕνα καινὸν ἄνθρωπον ποιῶν εἰρήνην,",
+      "omittedInBase": false,
+      "translation": "having abolished in his flesh the hostility, the law of commandments contained in ordinances, that he might create in himself one new man of the two, making peace,"
+    },
+    {
+      "osisId": "Eph.2.16",
+      "chapter": 2,
+      "number": 16,
+      "original": "καὶ ἀποκαταλλάξῃ τοὺς ἀμφοτέρους ἐν ἑνὶ σώματι τῷ θεῷ διὰ τοῦ σταυροῦ ἀποκτείνας τὴν ἔχθραν ἐν αὐτῷ·",
+      "omittedInBase": false,
+      "translation": "and might reconcile them both in one body to God through the cross, having killed the hostility through it."
+    },
+    {
+      "osisId": "Eph.2.17",
+      "chapter": 2,
+      "number": 17,
+      "original": "καὶ ἐλθὼν εὐηγγελίσατο εἰρήνην ὑμῖν τοῖς μακρὰν καὶ εἰρήνην τοῖς ἐγγύς·",
+      "omittedInBase": false,
+      "translation": "He came and preached peace to you who were far off and to those who were near."
+    },
+    {
+      "osisId": "Eph.2.18",
+      "chapter": 2,
+      "number": 18,
+      "original": "ὅτι διʼ αὐτοῦ ἔχομεν τὴν προσαγωγὴν οἱ ἀμφότεροι ἐν ἑνὶ πνεύματι πρὸς τὸν πατέρα.",
+      "omittedInBase": false,
+      "translation": "For through him we both have our access in one Spirit to the Father."
+    },
+    {
+      "osisId": "Eph.2.19",
+      "chapter": 2,
+      "number": 19,
+      "original": "ἄρα οὖν οὐκέτι ἐστὲ ξένοι καὶ πάροικοι, ἀλλὰ ἐστὲ συμπολῖται τῶν ἁγίων καὶ οἰκεῖοι τοῦ θεοῦ,",
+      "omittedInBase": false,
+      "translation": "So then you are no longer strangers and foreigners, but you are fellow citizens with the saints and of the household of God,"
+    },
+    {
+      "osisId": "Eph.2.20",
+      "chapter": 2,
+      "number": 20,
+      "original": "ἐποικοδομηθέντες ἐπὶ τῷ θεμελίῳ τῶν ἀποστόλων καὶ προφητῶν, ὄντος ἀκρογωνιαίου αὐτοῦ Χριστοῦ Ἰησοῦ,",
+      "omittedInBase": false,
+      "translation": "being built on the foundation of the apostles and prophets, Christ Jesus himself being the chief cornerstone;"
+    },
+    {
+      "osisId": "Eph.2.21",
+      "chapter": 2,
+      "number": 21,
+      "original": "ἐν ᾧ πᾶσα οἰκοδομὴ συναρμολογουμένη αὔξει εἰς ναὸν ἅγιον ἐν κυρίῳ,",
+      "omittedInBase": false,
+      "translation": "in whom the whole building, fitted together, grows into a holy temple in the Lord;"
+    },
+    {
+      "osisId": "Eph.2.22",
+      "chapter": 2,
+      "number": 22,
+      "original": "ἐν ᾧ καὶ ὑμεῖς συνοικοδομεῖσθε εἰς κατοικητήριον τοῦ θεοῦ ἐν πνεύματι.",
+      "omittedInBase": false,
+      "translation": "in whom you also are built together for a habitation of God in the Spirit."
+    },
+    {
+      "osisId": "Eph.3.1",
+      "chapter": 3,
+      "number": 1,
+      "original": "Τούτου χάριν ἐγὼ Παῦλος ὁ δέσμιος τοῦ Χριστοῦ Ἰησοῦ ὑπὲρ ὑμῶν τῶν ἐθνῶν—",
+      "omittedInBase": false,
+      "translation": "For this cause I, Paul, am the prisoner of Christ Jesus on behalf of you Gentiles,"
+    },
+    {
+      "osisId": "Eph.3.2",
+      "chapter": 3,
+      "number": 2,
+      "original": "εἴ γε ἠκούσατε τὴν οἰκονομίαν τῆς χάριτος τοῦ θεοῦ τῆς δοθείσης μοι εἰς ὑμᾶς·",
+      "omittedInBase": false,
+      "translation": "if it is so that you have heard of the administration of that grace of God which was given me toward you,"
+    },
+    {
+      "osisId": "Eph.3.3",
+      "chapter": 3,
+      "number": 3,
+      "original": "κατὰ ἀποκάλυψιν ἐγνωρίσθη μοι τὸ μυστήριον, καθὼς προέγραψα ἐν ὀλίγῳ,",
+      "omittedInBase": false,
+      "translation": "how that by revelation the mystery was made known to me, as I wrote before in few words,"
+    },
+    {
+      "osisId": "Eph.3.4",
+      "chapter": 3,
+      "number": 4,
+      "original": "πρὸς ὃ δύνασθε ἀναγινώσκοντες νοῆσαι τὴν σύνεσίν μου ἐν τῷ μυστηρίῳ τοῦ Χριστοῦ,",
+      "omittedInBase": false,
+      "translation": "by which, when you read, you can perceive my understanding in the mystery of Christ,"
+    },
+    {
+      "osisId": "Eph.3.5",
+      "chapter": 3,
+      "number": 5,
+      "original": "ὃ ἑτέραις γενεαῖς οὐκ ἐγνωρίσθη τοῖς υἱοῖς τῶν ἀνθρώπων ὡς νῦν ἀπεκαλύφθη τοῖς ἁγίοις ἀποστόλοις αὐτοῦ καὶ προφήταις ἐν πνεύματι,",
+      "omittedInBase": false,
+      "translation": "which in other generations was not made known to the children of men, as it has now been revealed to his holy apostles and prophets in the Spirit,"
+    },
+    {
+      "osisId": "Eph.3.6",
+      "chapter": 3,
+      "number": 6,
+      "original": "εἶναι τὰ ἔθνη συγκληρονόμα καὶ σύσσωμα καὶ συμμέτοχα τῆς ἐπαγγελίας ἐν Χριστῷ Ἰησοῦ διὰ τοῦ εὐαγγελίου,",
+      "omittedInBase": false,
+      "translation": "that the Gentiles are fellow heirs and fellow members of the body, and fellow partakers of his promise in Christ Jesus through the Good News,"
+    },
+    {
+      "osisId": "Eph.3.7",
+      "chapter": 3,
+      "number": 7,
+      "original": "οὗ ἐγενήθην διάκονος κατὰ τὴν δωρεὰν τῆς χάριτος τοῦ θεοῦ τῆς δοθείσης μοι κατὰ τὴν ἐνέργειαν τῆς δυνάμεως αὐτοῦ—",
+      "omittedInBase": false,
+      "translation": "of which I was made a servant according to the gift of that grace of God which was given me according to the working of his power."
+    },
+    {
+      "osisId": "Eph.3.8",
+      "chapter": 3,
+      "number": 8,
+      "original": "ἐμοὶ τῷ ἐλαχιστοτέρῳ πάντων ἁγίων ἐδόθη ἡ χάρις αὕτη— τοῖς ἔθνεσιν εὐαγγελίσασθαι τὸ ἀνεξιχνίαστον πλοῦτος τοῦ Χριστοῦ,",
+      "omittedInBase": false,
+      "translation": "To me, the very least of all saints, was this grace given, to preach to the Gentiles the unsearchable riches of Christ,"
+    },
+    {
+      "osisId": "Eph.3.9",
+      "chapter": 3,
+      "number": 9,
+      "original": "καὶ φωτίσαι πάντας τίς ἡ οἰκονομία τοῦ μυστηρίου τοῦ ἀποκεκρυμμένου ἀπὸ τῶν αἰώνων ἐν τῷ θεῷ τῷ τὰ πάντα κτίσαντι,",
+      "omittedInBase": false,
+      "translation": "and to make all men see what is the administration of the mystery which for ages has been hidden in God, who created all things through Jesus Christ,"
+    },
+    {
+      "osisId": "Eph.3.10",
+      "chapter": 3,
+      "number": 10,
+      "original": "ἵνα γνωρισθῇ νῦν ταῖς ἀρχαῖς καὶ ταῖς ἐξουσίαις ἐν τοῖς ἐπουρανίοις διὰ τῆς ἐκκλησίας ἡ πολυποίκιλος σοφία τοῦ θεοῦ,",
+      "omittedInBase": false,
+      "translation": "to the intent that now through the assembly the manifold wisdom of God might be made known to the principalities and the powers in the heavenly places,"
+    },
+    {
+      "osisId": "Eph.3.11",
+      "chapter": 3,
+      "number": 11,
+      "original": "κατὰ πρόθεσιν τῶν αἰώνων ἣν ἐποίησεν ἐν τῷ Χριστῷ Ἰησοῦ τῷ κυρίῳ ἡμῶν,",
+      "omittedInBase": false,
+      "translation": "according to the eternal purpose which he accomplished in Christ Jesus our Lord."
+    },
+    {
+      "osisId": "Eph.3.12",
+      "chapter": 3,
+      "number": 12,
+      "original": "ἐν ᾧ ἔχομεν τὴν παρρησίαν καὶ προσαγωγὴν ἐν πεποιθήσει διὰ τῆς πίστεως αὐτοῦ.",
+      "omittedInBase": false,
+      "translation": "In him we have boldness and access in confidence through our faith in him."
+    },
+    {
+      "osisId": "Eph.3.13",
+      "chapter": 3,
+      "number": 13,
+      "original": "διὸ αἰτοῦμαι μὴ ἐγκακεῖν ἐν ταῖς θλίψεσίν μου ὑπὲρ ὑμῶν, ἥτις ἐστὶν δόξα ὑμῶν.",
+      "omittedInBase": false,
+      "translation": "Therefore I ask that you may not lose heart at my troubles for you, which are your glory."
+    },
+    {
+      "osisId": "Eph.3.14",
+      "chapter": 3,
+      "number": 14,
+      "original": "Τούτου χάριν κάμπτω τὰ γόνατά μου πρὸς τὸν πατέρα,",
+      "omittedInBase": false,
+      "translation": "For this cause, I bow my knees to the Father of our Lord Jesus Christ,"
+    },
+    {
+      "osisId": "Eph.3.15",
+      "chapter": 3,
+      "number": 15,
+      "original": "ἐξ οὗ πᾶσα πατριὰ ἐν οὐρανοῖς καὶ ἐπὶ γῆς ὀνομάζεται,",
+      "omittedInBase": false,
+      "translation": "from whom every family in heaven and on earth is named,"
+    },
+    {
+      "osisId": "Eph.3.16",
+      "chapter": 3,
+      "number": 16,
+      "original": "ἵνα δῷ ὑμῖν κατὰ τὸ πλοῦτος τῆς δόξης αὐτοῦ δυνάμει κραταιωθῆναι διὰ τοῦ πνεύματος αὐτοῦ εἰς τὸν ἔσω ἄνθρωπον,",
+      "omittedInBase": false,
+      "translation": "that he would grant you, according to the riches of his glory, that you may be strengthened with power through his Spirit in the inner person,"
+    },
+    {
+      "osisId": "Eph.3.17",
+      "chapter": 3,
+      "number": 17,
+      "original": "κατοικῆσαι τὸν Χριστὸν διὰ τῆς πίστεως ἐν ταῖς καρδίαις ὑμῶν ἐν ἀγάπῃ· ἐρριζωμένοι καὶ τεθεμελιωμένοι,",
+      "omittedInBase": false,
+      "translation": "that Christ may dwell in your hearts through faith, to the end that you, being rooted and grounded in love,"
+    },
+    {
+      "osisId": "Eph.3.18",
+      "chapter": 3,
+      "number": 18,
+      "original": "ἵνα ἐξισχύσητε καταλαβέσθαι σὺν πᾶσιν τοῖς ἁγίοις τί τὸ πλάτος καὶ μῆκος καὶ ὕψος καὶ βάθος,",
+      "omittedInBase": false,
+      "translation": "may be strengthened to comprehend with all the saints what is the width and length and height and depth,"
+    },
+    {
+      "osisId": "Eph.3.19",
+      "chapter": 3,
+      "number": 19,
+      "original": "γνῶναί τε τὴν ὑπερβάλλουσαν τῆς γνώσεως ἀγάπην τοῦ Χριστοῦ, ἵνα πληρωθῆτε εἰς πᾶν τὸ πλήρωμα τοῦ θεοῦ.",
+      "omittedInBase": false,
+      "translation": "and to know Christ’s love which surpasses knowledge, that you may be filled with all the fullness of God."
+    },
+    {
+      "osisId": "Eph.3.20",
+      "chapter": 3,
+      "number": 20,
+      "original": "Τῷ δὲ δυναμένῳ ὑπὲρ πάντα ποιῆσαι ὑπερεκπερισσοῦ ὧν αἰτούμεθα ἢ νοοῦμεν κατὰ τὴν δύναμιν τὴν ἐνεργουμένην ἐν ἡμῖν,",
+      "omittedInBase": false,
+      "translation": "Now to him who is able to do exceedingly abundantly above all that we ask or think, according to the power that works in us,"
+    },
+    {
+      "osisId": "Eph.3.21",
+      "chapter": 3,
+      "number": 21,
+      "original": "αὐτῷ ἡ δόξα ἐν τῇ ἐκκλησίᾳ καὶ ἐν Χριστῷ Ἰησοῦ εἰς πάσας τὰς γενεὰς τοῦ αἰῶνος τῶν αἰώνων· ἀμήν.",
+      "omittedInBase": false,
+      "translation": "to him be the glory in the assembly and in Christ Jesus to all generations forever and ever. Amen."
+    },
+    {
+      "osisId": "Eph.4.1",
+      "chapter": 4,
+      "number": 1,
+      "original": "Παρακαλῶ οὖν ὑμᾶς ἐγὼ ὁ δέσμιος ἐν κυρίῳ ἀξίως περιπατῆσαι τῆς κλήσεως ἧς ἐκλήθητε,",
+      "omittedInBase": false,
+      "translation": "I therefore, the prisoner in the Lord, beg you to walk worthily of the calling with which you were called,"
+    },
+    {
+      "osisId": "Eph.4.2",
+      "chapter": 4,
+      "number": 2,
+      "original": "μετὰ πάσης ταπεινοφροσύνης καὶ πραΰτητος, μετὰ μακροθυμίας, ἀνεχόμενοι ἀλλήλων ἐν ἀγάπῃ,",
+      "omittedInBase": false,
+      "translation": "with all lowliness and humility, with patience, bearing with one another in love,"
+    },
+    {
+      "osisId": "Eph.4.3",
+      "chapter": 4,
+      "number": 3,
+      "original": "σπουδάζοντες τηρεῖν τὴν ἑνότητα τοῦ πνεύματος ἐν τῷ συνδέσμῳ τῆς εἰρήνης·",
+      "omittedInBase": false,
+      "translation": "being eager to keep the unity of the Spirit in the bond of peace."
+    },
+    {
+      "osisId": "Eph.4.4",
+      "chapter": 4,
+      "number": 4,
+      "original": "ἓν σῶμα καὶ ἓν πνεῦμα, καθὼς καὶ ἐκλήθητε ἐν μιᾷ ἐλπίδι τῆς κλήσεως ὑμῶν·",
+      "omittedInBase": false,
+      "translation": "There is one body and one Spirit, even as you also were called in one hope of your calling,"
+    },
+    {
+      "osisId": "Eph.4.5",
+      "chapter": 4,
+      "number": 5,
+      "original": "εἷς κύριος, μία πίστις, ἓν βάπτισμα·",
+      "omittedInBase": false,
+      "translation": "one Lord, one faith, one baptism,"
+    },
+    {
+      "osisId": "Eph.4.6",
+      "chapter": 4,
+      "number": 6,
+      "original": "εἷς θεὸς καὶ πατὴρ πάντων, ὁ ἐπὶ πάντων καὶ διὰ πάντων καὶ ἐν πᾶσιν.",
+      "omittedInBase": false,
+      "translation": "one God and Father of all, who is over all and through all, and in us all."
+    },
+    {
+      "osisId": "Eph.4.7",
+      "chapter": 4,
+      "number": 7,
+      "original": "Ἑνὶ δὲ ἑκάστῳ ἡμῶν ἐδόθη ἡ χάρις κατὰ τὸ μέτρον τῆς δωρεᾶς τοῦ Χριστοῦ.",
+      "omittedInBase": false,
+      "translation": "But to each one of us, the grace was given according to the measure of the gift of Christ."
+    },
+    {
+      "osisId": "Eph.4.8",
+      "chapter": 4,
+      "number": 8,
+      "original": "διὸ λέγει· Ἀναβὰς εἰς ὕψος ᾐχμαλώτευσεν αἰχμαλωσίαν, ἔδωκεν δόματα τοῖς ἀνθρώποις.",
+      "omittedInBase": false,
+      "translation": "Therefore he says, “When he ascended on high, he led captivity captive, and gave gifts to people.”"
+    },
+    {
+      "osisId": "Eph.4.9",
+      "chapter": 4,
+      "number": 9,
+      "original": "τὸ δὲ Ἀνέβη τί ἐστιν εἰ μὴ ὅτι καὶ κατέβη εἰς τὰ κατώτερα μέρη τῆς γῆς;",
+      "omittedInBase": false,
+      "translation": "Now this, “He ascended”, what is it but that he also first descended into the lower parts of the earth?"
+    },
+    {
+      "osisId": "Eph.4.10",
+      "chapter": 4,
+      "number": 10,
+      "original": "ὁ καταβὰς αὐτός ἐστιν καὶ ὁ ἀναβὰς ὑπεράνω πάντων τῶν οὐρανῶν, ἵνα πληρώσῃ τὰ πάντα.",
+      "omittedInBase": false,
+      "translation": "He who descended is the one who also ascended far above all the heavens, that he might fill all things."
+    },
+    {
+      "osisId": "Eph.4.11",
+      "chapter": 4,
+      "number": 11,
+      "original": "καὶ αὐτὸς ἔδωκεν τοὺς μὲν ἀποστόλους, τοὺς δὲ προφήτας, τοὺς δὲ εὐαγγελιστάς, τοὺς δὲ ποιμένας καὶ διδασκάλους,",
+      "omittedInBase": false,
+      "translation": "He gave some to be apostles; and some, prophets; and some, evangelists; and some, shepherds and teachers;"
+    },
+    {
+      "osisId": "Eph.4.12",
+      "chapter": 4,
+      "number": 12,
+      "original": "πρὸς τὸν καταρτισμὸν τῶν ἁγίων εἰς ἔργον διακονίας, εἰς οἰκοδομὴν τοῦ σώματος τοῦ Χριστοῦ,",
+      "omittedInBase": false,
+      "translation": "for the perfecting of the saints, to the work of serving, to the building up of the body of Christ,"
+    },
+    {
+      "osisId": "Eph.4.13",
+      "chapter": 4,
+      "number": 13,
+      "original": "μέχρι καταντήσωμεν οἱ πάντες εἰς τὴν ἑνότητα τῆς πίστεως καὶ τῆς ἐπιγνώσεως τοῦ υἱοῦ τοῦ θεοῦ, εἰς ἄνδρα τέλειον, εἰς μέτρον ἡλικίας τοῦ πληρώματος τοῦ Χριστοῦ,",
+      "omittedInBase": false,
+      "translation": "until we all attain to the unity of the faith and of the knowledge of the Son of God, to a full grown man, to the measure of the stature of the fullness of Christ,"
+    },
+    {
+      "osisId": "Eph.4.14",
+      "chapter": 4,
+      "number": 14,
+      "original": "ἵνα μηκέτι ὦμεν νήπιοι, κλυδωνιζόμενοι καὶ περιφερόμενοι παντὶ ἀνέμῳ τῆς διδασκαλίας ἐν τῇ κυβείᾳ τῶν ἀνθρώπων ἐν πανουργίᾳ πρὸς τὴν μεθοδείαν τῆς πλάνης,",
+      "omittedInBase": false,
+      "translation": "that we may no longer be children, tossed back and forth and carried about with every wind of doctrine, by the trickery of men, in craftiness, after the wiles of error;"
+    },
+    {
+      "osisId": "Eph.4.15",
+      "chapter": 4,
+      "number": 15,
+      "original": "ἀληθεύοντες δὲ ἐν ἀγάπῃ αὐξήσωμεν εἰς αὐτὸν τὰ πάντα, ὅς ἐστιν ἡ κεφαλή, Χριστός,",
+      "omittedInBase": false,
+      "translation": "but speaking truth in love, we may grow up in all things into him who is the head, Christ,"
+    },
+    {
+      "osisId": "Eph.4.16",
+      "chapter": 4,
+      "number": 16,
+      "original": "ἐξ οὗ πᾶν τὸ σῶμα συναρμολογούμενον καὶ συμβιβαζόμενον διὰ πάσης ἁφῆς τῆς ἐπιχορηγίας κατʼ ἐνέργειαν ἐν μέτρῳ ἑνὸς ἑκάστου μέρους τὴν αὔξησιν τοῦ σώματος ποιεῖται εἰς οἰκοδομὴν ἑαυτοῦ ἐν ἀγάπῃ.",
+      "omittedInBase": false,
+      "translation": "from whom all the body, being fitted and knit together through that which every joint supplies, according to the working in measure of each individual part, makes the body increase to the building up of itself in love."
+    },
+    {
+      "osisId": "Eph.4.17",
+      "chapter": 4,
+      "number": 17,
+      "original": "Τοῦτο οὖν λέγω καὶ μαρτύρομαι ἐν κυρίῳ, μηκέτι ὑμᾶς περιπατεῖν καθὼς καὶ τὰ ἔθνη περιπατεῖ ἐν ματαιότητι τοῦ νοὸς αὐτῶν,",
+      "omittedInBase": false,
+      "translation": "This I say therefore, and testify in the Lord, that you no longer walk as the rest of the Gentiles also walk, in the futility of their mind,"
+    },
+    {
+      "osisId": "Eph.4.18",
+      "chapter": 4,
+      "number": 18,
+      "original": "ἐσκοτωμένοι τῇ διανοίᾳ ὄντες, ἀπηλλοτριωμένοι τῆς ζωῆς τοῦ θεοῦ, διὰ τὴν ἄγνοιαν τὴν οὖσαν ἐν αὐτοῖς, διὰ τὴν πώρωσιν τῆς καρδίας αὐτῶν,",
+      "omittedInBase": false,
+      "translation": "being darkened in their understanding, alienated from the life of God because of the ignorance that is in them, because of the hardening of their hearts."
+    },
+    {
+      "osisId": "Eph.4.19",
+      "chapter": 4,
+      "number": 19,
+      "original": "οἵτινες ἀπηλγηκότες ἑαυτοὺς παρέδωκαν τῇ ἀσελγείᾳ εἰς ἐργασίαν ἀκαθαρσίας πάσης ἐν πλεονεξίᾳ.",
+      "omittedInBase": false,
+      "translation": "They, having become callous, gave themselves up to lust, to work all uncleanness with greediness."
+    },
+    {
+      "osisId": "Eph.4.20",
+      "chapter": 4,
+      "number": 20,
+      "original": "ὑμεῖς δὲ οὐχ οὕτως ἐμάθετε τὸν Χριστόν,",
+      "omittedInBase": false,
+      "translation": "But you didn’t learn Christ that way,"
+    },
+    {
+      "osisId": "Eph.4.21",
+      "chapter": 4,
+      "number": 21,
+      "original": "εἴ γε αὐτὸν ἠκούσατε καὶ ἐν αὐτῷ ἐδιδάχθητε, καθώς ἐστιν ἀλήθεια ἐν τῷ Ἰησοῦ,",
+      "omittedInBase": false,
+      "translation": "if indeed you heard him, and were taught in him, even as truth is in Jesus:"
+    },
+    {
+      "osisId": "Eph.4.22",
+      "chapter": 4,
+      "number": 22,
+      "original": "ἀποθέσθαι ὑμᾶς κατὰ τὴν προτέραν ἀναστροφὴν τὸν παλαιὸν ἄνθρωπον τὸν φθειρόμενον κατὰ τὰς ἐπιθυμίας τῆς ἀπάτης,",
+      "omittedInBase": false,
+      "translation": "that you put away, as concerning your former way of life, the old man that grows corrupt after the lusts of deceit,"
+    },
+    {
+      "osisId": "Eph.4.23",
+      "chapter": 4,
+      "number": 23,
+      "original": "ἀνανεοῦσθαι δὲ τῷ πνεύματι τοῦ νοὸς ὑμῶν,",
+      "omittedInBase": false,
+      "translation": "and that you be renewed in the spirit of your mind,"
+    },
+    {
+      "osisId": "Eph.4.24",
+      "chapter": 4,
+      "number": 24,
+      "original": "καὶ ἐνδύσασθαι τὸν καινὸν ἄνθρωπον τὸν κατὰ θεὸν κτισθέντα ἐν δικαιοσύνῃ καὶ ὁσιότητι τῆς ἀληθείας.",
+      "omittedInBase": false,
+      "translation": "and put on the new man, who in the likeness of God has been created in righteousness and holiness of truth."
+    },
+    {
+      "osisId": "Eph.4.25",
+      "chapter": 4,
+      "number": 25,
+      "original": "Διὸ ἀποθέμενοι τὸ ψεῦδος λαλεῖτε ἀλήθειαν ἕκαστος μετὰ τοῦ πλησίον αὐτοῦ, ὅτι ἐσμὲν ἀλλήλων μέλη.",
+      "omittedInBase": false,
+      "translation": "Therefore putting away falsehood, speak truth each one with his neighbor. For we are members of one another."
+    },
+    {
+      "osisId": "Eph.4.26",
+      "chapter": 4,
+      "number": 26,
+      "original": "ὀργίζεσθε καὶ μὴ ἁμαρτάνετε· ὁ ἥλιος μὴ ἐπιδυέτω ἐπὶ παροργισμῷ ὑμῶν,",
+      "omittedInBase": false,
+      "translation": "“Be angry, and don’t sin.” Don’t let the sun go down on your wrath,"
+    },
+    {
+      "osisId": "Eph.4.27",
+      "chapter": 4,
+      "number": 27,
+      "original": "μηδὲ δίδοτε τόπον τῷ διαβόλῳ.",
+      "omittedInBase": false,
+      "translation": "and don’t give place to the devil."
+    },
+    {
+      "osisId": "Eph.4.28",
+      "chapter": 4,
+      "number": 28,
+      "original": "ὁ κλέπτων μηκέτι κλεπτέτω, μᾶλλον δὲ κοπιάτω ἐργαζόμενος ταῖς ἰδίαις χερσὶν τὸ ἀγαθόν, ἵνα ἔχῃ μεταδιδόναι τῷ χρείαν ἔχοντι.",
+      "omittedInBase": false,
+      "translation": "Let him who stole steal no more; but rather let him labor, producing with his hands something that is good, that he may have something to give to him who has need."
+    },
+    {
+      "osisId": "Eph.4.29",
+      "chapter": 4,
+      "number": 29,
+      "original": "πᾶς λόγος σαπρὸς ἐκ τοῦ στόματος ὑμῶν μὴ ἐκπορευέσθω, ἀλλὰ εἴ τις ἀγαθὸς πρὸς οἰκοδομὴν τῆς χρείας, ἵνα δῷ χάριν τοῖς ἀκούουσιν.",
+      "omittedInBase": false,
+      "translation": "Let no corrupt speech proceed out of your mouth, but only what is good for building others up as the need may be, that it may give grace to those who hear."
+    },
+    {
+      "osisId": "Eph.4.30",
+      "chapter": 4,
+      "number": 30,
+      "original": "καὶ μὴ λυπεῖτε τὸ πνεῦμα τὸ ἅγιον τοῦ θεοῦ, ἐν ᾧ ἐσφραγίσθητε εἰς ἡμέραν ἀπολυτρώσεως.",
+      "omittedInBase": false,
+      "translation": "Don’t grieve the Holy Spirit of God, in whom you were sealed for the day of redemption."
+    },
+    {
+      "osisId": "Eph.4.31",
+      "chapter": 4,
+      "number": 31,
+      "original": "πᾶσα πικρία καὶ θυμὸς καὶ ὀργὴ καὶ κραυγὴ καὶ βλασφημία ἀρθήτω ἀφʼ ὑμῶν σὺν πάσῃ κακίᾳ.",
+      "omittedInBase": false,
+      "translation": "Let all bitterness, wrath, anger, outcry, and slander be put away from you, with all malice."
+    },
+    {
+      "osisId": "Eph.4.32",
+      "chapter": 4,
+      "number": 32,
+      "original": "γίνεσθε εἰς ἀλλήλους χρηστοί, εὔσπλαγχνοι, χαριζόμενοι ἑαυτοῖς καθὼς καὶ ὁ θεὸς ἐν Χριστῷ ἐχαρίσατο ὑμῖν.",
+      "omittedInBase": false,
+      "translation": "And be kind to one another, tender hearted, forgiving each other, just as God also in Christ forgave you."
+    },
+    {
+      "osisId": "Eph.5.1",
+      "chapter": 5,
+      "number": 1,
+      "original": "γίνεσθε οὖν μιμηταὶ τοῦ θεοῦ, ὡς τέκνα ἀγαπητά,",
+      "omittedInBase": false,
+      "translation": "Be therefore imitators of God, as beloved children."
+    },
+    {
+      "osisId": "Eph.5.2",
+      "chapter": 5,
+      "number": 2,
+      "original": "καὶ περιπατεῖτε ἐν ἀγάπῃ, καθὼς καὶ ὁ Χριστὸς ἠγάπησεν ἡμᾶς καὶ παρέδωκεν ἑαυτὸν ὑπὲρ ἡμῶν προσφορὰν καὶ θυσίαν τῷ θεῷ εἰς ὀσμὴν εὐωδίας.",
+      "omittedInBase": false,
+      "translation": "Walk in love, even as Christ also loved us and gave himself up for us, an offering and a sacrifice to God for a sweet-smelling fragrance."
+    },
+    {
+      "osisId": "Eph.5.3",
+      "chapter": 5,
+      "number": 3,
+      "original": "Πορνεία δὲ καὶ ἀκαθαρσία πᾶσα ἢ πλεονεξία μηδὲ ὀνομαζέσθω ἐν ὑμῖν, καθὼς πρέπει ἁγίοις,",
+      "omittedInBase": false,
+      "translation": "But sexual immorality, and all uncleanness or covetousness, let it not even be mentioned among you, as becomes saints;"
+    },
+    {
+      "osisId": "Eph.5.4",
+      "chapter": 5,
+      "number": 4,
+      "original": "καὶ αἰσχρότης καὶ μωρολογία ἢ εὐτραπελία, ἃ οὐκ ἀνῆκεν, ἀλλὰ μᾶλλον εὐχαριστία.",
+      "omittedInBase": false,
+      "translation": "nor filthiness, nor foolish talking, nor jesting, which are not appropriate, but rather giving of thanks."
+    },
+    {
+      "osisId": "Eph.5.5",
+      "chapter": 5,
+      "number": 5,
+      "original": "τοῦτο γὰρ ἴστε γινώσκοντες ὅτι πᾶς πόρνος ἢ ἀκάθαρτος ἢ πλεονέκτης, ὅ ἐστιν εἰδωλολάτρης, οὐκ ἔχει κληρονομίαν ἐν τῇ βασιλείᾳ τοῦ Χριστοῦ καὶ θεοῦ.",
+      "omittedInBase": false,
+      "translation": "Know this for sure, that no sexually immoral person, nor unclean person, nor covetous man, who is an idolater, has any inheritance in the Kingdom of Christ and God."
+    },
+    {
+      "osisId": "Eph.5.6",
+      "chapter": 5,
+      "number": 6,
+      "original": "Μηδεὶς ὑμᾶς ἀπατάτω κενοῖς λόγοις, διὰ ταῦτα γὰρ ἔρχεται ἡ ὀργὴ τοῦ θεοῦ ἐπὶ τοὺς υἱοὺς τῆς ἀπειθείας.",
+      "omittedInBase": false,
+      "translation": "Let no one deceive you with empty words. For because of these things, the wrath of God comes on the children of disobedience."
+    },
+    {
+      "osisId": "Eph.5.7",
+      "chapter": 5,
+      "number": 7,
+      "original": "μὴ οὖν γίνεσθε συμμέτοχοι αὐτῶν·",
+      "omittedInBase": false,
+      "translation": "Therefore don’t be partakers with them."
+    },
+    {
+      "osisId": "Eph.5.8",
+      "chapter": 5,
+      "number": 8,
+      "original": "ἦτε γάρ ποτε σκότος, νῦν δὲ φῶς ἐν κυρίῳ· ὡς τέκνα φωτὸς περιπατεῖτε,",
+      "omittedInBase": false,
+      "translation": "For you were once darkness, but are now light in the Lord. Walk as children of light,"
+    },
+    {
+      "osisId": "Eph.5.9",
+      "chapter": 5,
+      "number": 9,
+      "original": "ὁ γὰρ καρπὸς τοῦ φωτὸς ἐν πάσῃ ἀγαθωσύνῃ καὶ δικαιοσύνῃ καὶ ἀληθείᾳ,",
+      "omittedInBase": false,
+      "translation": "for the fruit of the Spirit is in all goodness and righteousness and truth,"
+    },
+    {
+      "osisId": "Eph.5.10",
+      "chapter": 5,
+      "number": 10,
+      "original": "δοκιμάζοντες τί ἐστιν εὐάρεστον τῷ κυρίῳ·",
+      "omittedInBase": false,
+      "translation": "proving what is well pleasing to the Lord."
+    },
+    {
+      "osisId": "Eph.5.11",
+      "chapter": 5,
+      "number": 11,
+      "original": "καὶ μὴ συγκοινωνεῖτε τοῖς ἔργοις τοῖς ἀκάρποις τοῦ σκότους, μᾶλλον δὲ καὶ ἐλέγχετε,",
+      "omittedInBase": false,
+      "translation": "Have no fellowship with the unfruitful deeds of darkness, but rather even reprove them."
+    },
+    {
+      "osisId": "Eph.5.12",
+      "chapter": 5,
+      "number": 12,
+      "original": "τὰ γὰρ κρυφῇ γινόμενα ὑπʼ αὐτῶν αἰσχρόν ἐστιν καὶ λέγειν·",
+      "omittedInBase": false,
+      "translation": "For it is a shame even to speak of the things which are done by them in secret."
+    },
+    {
+      "osisId": "Eph.5.13",
+      "chapter": 5,
+      "number": 13,
+      "original": "τὰ δὲ πάντα ἐλεγχόμενα ὑπὸ τοῦ φωτὸς φανεροῦται,",
+      "omittedInBase": false,
+      "translation": "But all things, when they are reproved, are revealed by the light, for everything that reveals is light."
+    },
+    {
+      "osisId": "Eph.5.14",
+      "chapter": 5,
+      "number": 14,
+      "original": "πᾶν γὰρ τὸ φανερούμενον φῶς ἐστιν. διὸ λέγει· Ἔγειρε, ὁ καθεύδων, καὶ ἀνάστα ἐκ τῶν νεκρῶν, καὶ ἐπιφαύσει σοι ὁ Χριστός.",
+      "omittedInBase": false,
+      "translation": "Therefore he says, “Awake, you who sleep, and arise from the dead, and Christ will shine on you.”"
+    },
+    {
+      "osisId": "Eph.5.15",
+      "chapter": 5,
+      "number": 15,
+      "original": "Βλέπετε οὖν ἀκριβῶς πῶς περιπατεῖτε, μὴ ὡς ἄσοφοι ἀλλʼ ὡς σοφοί,",
+      "omittedInBase": false,
+      "translation": "Therefore watch carefully how you walk, not as unwise, but as wise,"
+    },
+    {
+      "osisId": "Eph.5.16",
+      "chapter": 5,
+      "number": 16,
+      "original": "ἐξαγοραζόμενοι τὸν καιρόν, ὅτι αἱ ἡμέραι πονηραί εἰσιν.",
+      "omittedInBase": false,
+      "translation": "redeeming the time, because the days are evil."
+    },
+    {
+      "osisId": "Eph.5.17",
+      "chapter": 5,
+      "number": 17,
+      "original": "διὰ τοῦτο μὴ γίνεσθε ἄφρονες, ἀλλὰ συνίετε τί τὸ θέλημα τοῦ κυρίου·",
+      "omittedInBase": false,
+      "translation": "Therefore don’t be foolish, but understand what the will of the Lord is."
+    },
+    {
+      "osisId": "Eph.5.18",
+      "chapter": 5,
+      "number": 18,
+      "original": "καὶ μὴ μεθύσκεσθε οἴνῳ, ἐν ᾧ ἐστιν ἀσωτία, ἀλλὰ πληροῦσθε ἐν πνεύματι,",
+      "omittedInBase": false,
+      "translation": "Don’t be drunken with wine, in which is dissipation, but be filled with the Spirit,"
+    },
+    {
+      "osisId": "Eph.5.19",
+      "chapter": 5,
+      "number": 19,
+      "original": "λαλοῦντες ἑαυτοῖς ψαλμοῖς καὶ ὕμνοις καὶ ᾠδαῖς πνευματικαῖς, ᾄδοντες καὶ ψάλλοντες τῇ καρδίᾳ ὑμῶν τῷ κυρίῳ,",
+      "omittedInBase": false,
+      "translation": "speaking to one another in psalms, hymns, and spiritual songs; singing and making melody in your heart to the Lord;"
+    },
+    {
+      "osisId": "Eph.5.20",
+      "chapter": 5,
+      "number": 20,
+      "original": "εὐχαριστοῦντες πάντοτε ὑπὲρ πάντων ἐν ὀνόματι τοῦ κυρίου ἡμῶν Ἰησοῦ Χριστοῦ τῷ θεῷ καὶ πατρί,",
+      "omittedInBase": false,
+      "translation": "giving thanks always concerning all things in the name of our Lord Jesus Christ, to God, even the Father;"
+    },
+    {
+      "osisId": "Eph.5.21",
+      "chapter": 5,
+      "number": 21,
+      "original": "ὑποτασσόμενοι ἀλλήλοις ἐν φόβῳ Χριστοῦ.",
+      "omittedInBase": false,
+      "translation": "subjecting yourselves to one another in the fear of Christ."
+    },
+    {
+      "osisId": "Eph.5.22",
+      "chapter": 5,
+      "number": 22,
+      "original": "Αἱ γυναῖκες τοῖς ἰδίοις ἀνδράσιν ὡς τῷ κυρίῳ,",
+      "omittedInBase": false,
+      "translation": "Wives, be subject to your own husbands, as to the Lord."
+    },
+    {
+      "osisId": "Eph.5.23",
+      "chapter": 5,
+      "number": 23,
+      "original": "ὅτι ἀνήρ ἐστιν κεφαλὴ τῆς γυναικὸς ὡς καὶ ὁ Χριστὸς κεφαλὴ τῆς ἐκκλησίας, αὐτὸς σωτὴρ τοῦ σώματος.",
+      "omittedInBase": false,
+      "translation": "For the husband is the head of the wife, as Christ also is the head of the assembly, being himself the savior of the body."
+    },
+    {
+      "osisId": "Eph.5.24",
+      "chapter": 5,
+      "number": 24,
+      "original": "ἀλλὰ ὡς ἡ ἐκκλησία ὑποτάσσεται τῷ Χριστῷ, οὕτως καὶ αἱ γυναῖκες τοῖς ἀνδράσιν ἐν παντί.",
+      "omittedInBase": false,
+      "translation": "But as the assembly is subject to Christ, so let the wives also be to their own husbands in everything."
+    },
+    {
+      "osisId": "Eph.5.25",
+      "chapter": 5,
+      "number": 25,
+      "original": "Οἱ ἄνδρες, ἀγαπᾶτε τὰς γυναῖκας, καθὼς καὶ ὁ Χριστὸς ἠγάπησεν τὴν ἐκκλησίαν καὶ ἑαυτὸν παρέδωκεν ὑπὲρ αὐτῆς,",
+      "omittedInBase": false,
+      "translation": "Husbands, love your wives, even as Christ also loved the assembly, and gave himself up for it;"
+    },
+    {
+      "osisId": "Eph.5.26",
+      "chapter": 5,
+      "number": 26,
+      "original": "ἵνα αὐτὴν ἁγιάσῃ καθαρίσας τῷ λουτρῷ τοῦ ὕδατος ἐν ῥήματι,",
+      "omittedInBase": false,
+      "translation": "that he might sanctify it, having cleansed it by the washing of water with the word,"
+    },
+    {
+      "osisId": "Eph.5.27",
+      "chapter": 5,
+      "number": 27,
+      "original": "ἵνα παραστήσῃ αὐτὸς ἑαυτῷ ἔνδοξον τὴν ἐκκλησίαν, μὴ ἔχουσαν σπίλον ἢ ῥυτίδα ἤ τι τῶν τοιούτων, ἀλλʼ ἵνα ᾖ ἁγία καὶ ἄμωμος.",
+      "omittedInBase": false,
+      "translation": "that he might present the assembly to himself gloriously, not having spot or wrinkle or any such thing; but that it should be holy and without defect."
+    },
+    {
+      "osisId": "Eph.5.28",
+      "chapter": 5,
+      "number": 28,
+      "original": "οὕτως ὀφείλουσιν καὶ οἱ ἄνδρες ἀγαπᾶν τὰς ἑαυτῶν γυναῖκας ὡς τὰ ἑαυτῶν σώματα· ὁ ἀγαπῶν τὴν ἑαυτοῦ γυναῖκα ἑαυτὸν ἀγαπᾷ,",
+      "omittedInBase": false,
+      "translation": "Even so husbands also ought to love their own wives as their own bodies. He who loves his own wife loves himself."
+    },
+    {
+      "osisId": "Eph.5.29",
+      "chapter": 5,
+      "number": 29,
+      "original": "οὐδεὶς γάρ ποτε τὴν ἑαυτοῦ σάρκα ἐμίσησεν, ἀλλὰ ἐκτρέφει καὶ θάλπει αὐτήν, καθὼς καὶ ὁ Χριστὸς τὴν ἐκκλησίαν,",
+      "omittedInBase": false,
+      "translation": "For no man ever hated his own flesh; but nourishes and cherishes it, even as the Lord also does the assembly;"
+    },
+    {
+      "osisId": "Eph.5.30",
+      "chapter": 5,
+      "number": 30,
+      "original": "ὅτι μέλη ἐσμὲν τοῦ σώματος αὐτοῦ.",
+      "omittedInBase": false,
+      "translation": "because we are members of his body, of his flesh and bones."
+    },
+    {
+      "osisId": "Eph.5.31",
+      "chapter": 5,
+      "number": 31,
+      "original": "ἀντὶ τούτου καταλείψει ἄνθρωπος τὸν πατέρα καὶ τὴν μητέρα καὶ προσκολληθήσεται τῇ γυναικὶ αὐτοῦ, καὶ ἔσονται οἱ δύο εἰς σάρκα μίαν.",
+      "omittedInBase": false,
+      "translation": "“For this cause a man will leave his father and mother, and will be joined to his wife. The two will become one flesh.”"
+    },
+    {
+      "osisId": "Eph.5.32",
+      "chapter": 5,
+      "number": 32,
+      "original": "τὸ μυστήριον τοῦτο μέγα ἐστίν, ἐγὼ δὲ λέγω εἰς Χριστὸν καὶ εἰς τὴν ἐκκλησίαν.",
+      "omittedInBase": false,
+      "translation": "This mystery is great, but I speak concerning Christ and of the assembly."
+    },
+    {
+      "osisId": "Eph.5.33",
+      "chapter": 5,
+      "number": 33,
+      "original": "πλὴν καὶ ὑμεῖς οἱ καθʼ ἕνα ἕκαστος τὴν ἑαυτοῦ γυναῖκα οὕτως ἀγαπάτω ὡς ἑαυτόν, ἡ δὲ γυνὴ ἵνα φοβῆται τὸν ἄνδρα.",
+      "omittedInBase": false,
+      "translation": "Nevertheless each of you must also love his own wife even as himself; and let the wife see that she respects her husband."
+    },
+    {
+      "osisId": "Eph.6.1",
+      "chapter": 6,
+      "number": 1,
+      "original": "Τὰ τέκνα, ὑπακούετε τοῖς γονεῦσιν ὑμῶν ἐν κυρίῳ, τοῦτο γάρ ἐστιν δίκαιον·",
+      "omittedInBase": false,
+      "translation": "Children, obey your parents in the Lord, for this is right."
+    },
+    {
+      "osisId": "Eph.6.2",
+      "chapter": 6,
+      "number": 2,
+      "original": "τίμα τὸν πατέρα σου καὶ τὴν μητέρα, ἥτις ἐστὶν ἐντολὴ πρώτη ἐν ἐπαγγελίᾳ,",
+      "omittedInBase": false,
+      "translation": "“Honor your father and mother,” which is the first commandment with a promise:"
+    },
+    {
+      "osisId": "Eph.6.3",
+      "chapter": 6,
+      "number": 3,
+      "original": "ἵνα εὖ σοι γένηται καὶ ἔσῃ μακροχρόνιος ἐπὶ τῆς γῆς.",
+      "omittedInBase": false,
+      "translation": "“that it may be well with you, and you may live long on the earth.”"
+    },
+    {
+      "osisId": "Eph.6.4",
+      "chapter": 6,
+      "number": 4,
+      "original": "Καὶ οἱ πατέρες, μὴ παροργίζετε τὰ τέκνα ὑμῶν, ἀλλὰ ἐκτρέφετε αὐτὰ ἐν παιδείᾳ καὶ νουθεσίᾳ κυρίου.",
+      "omittedInBase": false,
+      "translation": "You fathers, don’t provoke your children to wrath, but nurture them in the discipline and instruction of the Lord."
+    },
+    {
+      "osisId": "Eph.6.5",
+      "chapter": 6,
+      "number": 5,
+      "original": "Οἱ δοῦλοι, ὑπακούετε τοῖς κατὰ σάρκα κυρίοις μετὰ φόβου καὶ τρόμου ἐν ἁπλότητι τῆς καρδίας ὑμῶν ὡς τῷ Χριστῷ,",
+      "omittedInBase": false,
+      "translation": "Servants, be obedient to those who according to the flesh are your masters, with fear and trembling, in singleness of your heart, as to Christ,"
+    },
+    {
+      "osisId": "Eph.6.6",
+      "chapter": 6,
+      "number": 6,
+      "original": "μὴ κατʼ ὀφθαλμοδουλίαν ὡς ἀνθρωπάρεσκοι ἀλλʼ ὡς δοῦλοι Χριστοῦ ποιοῦντες τὸ θέλημα τοῦ θεοῦ, ἐκ ψυχῆς",
+      "omittedInBase": false,
+      "translation": "not in the way of service only when eyes are on you, as men pleasers, but as servants of Christ, doing the will of God from the heart,"
+    },
+    {
+      "osisId": "Eph.6.7",
+      "chapter": 6,
+      "number": 7,
+      "original": "μετʼ εὐνοίας δουλεύοντες, ὡς τῷ κυρίῳ καὶ οὐκ ἀνθρώποις,",
+      "omittedInBase": false,
+      "translation": "with good will doing service as to the Lord, and not to men,"
+    },
+    {
+      "osisId": "Eph.6.8",
+      "chapter": 6,
+      "number": 8,
+      "original": "εἰδότες ὅτι ἕκαστος, ὃ ἂν ποιήσῃ ἀγαθόν, τοῦτο κομίσεται παρὰ κυρίου, εἴτε δοῦλος εἴτε ἐλεύθερος.",
+      "omittedInBase": false,
+      "translation": "knowing that whatever good thing each one does, he will receive the same good again from the Lord, whether he is bound or free."
+    },
+    {
+      "osisId": "Eph.6.9",
+      "chapter": 6,
+      "number": 9,
+      "original": "Καὶ οἱ κύριοι, τὰ αὐτὰ ποιεῖτε πρὸς αὐτούς, ἀνιέντες τὴν ἀπειλήν, εἰδότες ὅτι καὶ αὐτῶν καὶ ὑμῶν ὁ κύριός ἐστιν ἐν οὐρανοῖς, καὶ προσωπολημψία οὐκ ἔστιν παρʼ αὐτῷ.",
+      "omittedInBase": false,
+      "translation": "You masters, do the same things to them, and give up threatening, knowing that he who is both their Master and yours is in heaven, and there is no partiality with him."
+    },
+    {
+      "osisId": "Eph.6.10",
+      "chapter": 6,
+      "number": 10,
+      "original": "Τοῦ λοιποῦ ἐνδυναμοῦσθε ἐν κυρίῳ καὶ ἐν τῷ κράτει τῆς ἰσχύος αὐτοῦ.",
+      "omittedInBase": false,
+      "translation": "Finally, be strong in the Lord, and in the strength of his might."
+    },
+    {
+      "osisId": "Eph.6.11",
+      "chapter": 6,
+      "number": 11,
+      "original": "ἐνδύσασθε τὴν πανοπλίαν τοῦ θεοῦ πρὸς τὸ δύνασθαι ὑμᾶς στῆναι πρὸς τὰς μεθοδείας τοῦ διαβόλου·",
+      "omittedInBase": false,
+      "translation": "Put on the whole armor of God, that you may be able to stand against the wiles of the devil."
+    },
+    {
+      "osisId": "Eph.6.12",
+      "chapter": 6,
+      "number": 12,
+      "original": "ὅτι οὐκ ἔστιν ἡμῖν ἡ πάλη πρὸς αἷμα καὶ σάρκα, ἀλλὰ πρὸς τὰς ἀρχάς, πρὸς τὰς ἐξουσίας, πρὸς τοὺς κοσμοκράτορας τοῦ σκότους τούτου, πρὸς τὰ πνευματικὰ τῆς πονηρίας ἐν τοῖς ἐπουρανίοις.",
+      "omittedInBase": false,
+      "translation": "For our wrestling is not against flesh and blood, but against the principalities, against the powers, against the world’s rulers of the darkness of this age, and against the spiritual forces of wickedness in the heavenly places."
+    },
+    {
+      "osisId": "Eph.6.13",
+      "chapter": 6,
+      "number": 13,
+      "original": "διὰ τοῦτο ἀναλάβετε τὴν πανοπλίαν τοῦ θεοῦ, ἵνα δυνηθῆτε ἀντιστῆναι ἐν τῇ ἡμέρᾳ τῇ πονηρᾷ καὶ ἅπαντα κατεργασάμενοι στῆναι.",
+      "omittedInBase": false,
+      "translation": "Therefore put on the whole armor of God, that you may be able to withstand in the evil day, and having done all, to stand."
+    },
+    {
+      "osisId": "Eph.6.14",
+      "chapter": 6,
+      "number": 14,
+      "original": "στῆτε οὖν περιζωσάμενοι τὴν ὀσφὺν ὑμῶν ἐν ἀληθείᾳ, καὶ ἐνδυσάμενοι τὸν θώρακα τῆς δικαιοσύνης,",
+      "omittedInBase": false,
+      "translation": "Stand therefore, having the utility belt of truth buckled around your waist, and having put on the breastplate of righteousness,"
+    },
+    {
+      "osisId": "Eph.6.15",
+      "chapter": 6,
+      "number": 15,
+      "original": "καὶ ὑποδησάμενοι τοὺς πόδας ἐν ἑτοιμασίᾳ τοῦ εὐαγγελίου τῆς εἰρήνης,",
+      "omittedInBase": false,
+      "translation": "and having fitted your feet with the preparation of the Good News of peace,"
+    },
+    {
+      "osisId": "Eph.6.16",
+      "chapter": 6,
+      "number": 16,
+      "original": "ἐν πᾶσιν ἀναλαβόντες τὸν θυρεὸν τῆς πίστεως, ἐν ᾧ δυνήσεσθε πάντα τὰ βέλη τοῦ πονηροῦ πεπυρωμένα σβέσαι·",
+      "omittedInBase": false,
+      "translation": "above all, taking up the shield of faith, with which you will be able to quench all the fiery darts of the evil one."
+    },
+    {
+      "osisId": "Eph.6.17",
+      "chapter": 6,
+      "number": 17,
+      "original": "καὶ τὴν περικεφαλαίαν τοῦ σωτηρίου δέξασθε, καὶ τὴν μάχαιραν τοῦ πνεύματος, ὅ ἐστιν ῥῆμα θεοῦ,",
+      "omittedInBase": false,
+      "translation": "And take the helmet of salvation, and the sword of the Spirit, which is the word of God;"
+    },
+    {
+      "osisId": "Eph.6.18",
+      "chapter": 6,
+      "number": 18,
+      "original": "διὰ πάσης προσευχῆς καὶ δεήσεως, προσευχόμενοι ἐν παντὶ καιρῷ ἐν πνεύματι, καὶ εἰς αὐτὸ ἀγρυπνοῦντες ἐν πάσῃ προσκαρτερήσει καὶ δεήσει περὶ πάντων τῶν ἁγίων,",
+      "omittedInBase": false,
+      "translation": "with all prayer and requests, praying at all times in the Spirit, and being watchful to this end in all perseverance and requests for all the saints:"
+    },
+    {
+      "osisId": "Eph.6.19",
+      "chapter": 6,
+      "number": 19,
+      "original": "καὶ ὑπὲρ ἐμοῦ, ἵνα μοι δοθῇ λόγος ἐν ἀνοίξει τοῦ στόματός μου, ἐν παρρησίᾳ γνωρίσαι τὸ μυστήριον τοῦ εὐαγγελίου",
+      "omittedInBase": false,
+      "translation": "on my behalf, that utterance may be given to me in opening my mouth, to make known with boldness the mystery of the Good News,"
+    },
+    {
+      "osisId": "Eph.6.20",
+      "chapter": 6,
+      "number": 20,
+      "original": "ὑπὲρ οὗ πρεσβεύω ἐν ἁλύσει, ἵνα ἐν αὐτῷ παρρησιάσωμαι ὡς δεῖ με λαλῆσαι.",
+      "omittedInBase": false,
+      "translation": "for which I am an ambassador in chains; that in it I may speak boldly, as I ought to speak."
+    },
+    {
+      "osisId": "Eph.6.21",
+      "chapter": 6,
+      "number": 21,
+      "original": "Ἵνα δὲ εἰδῆτε καὶ ὑμεῖς τὰ κατʼ ἐμέ, τί πράσσω, πάντα γνωρίσει ὑμῖν Τυχικὸς ὁ ἀγαπητὸς ἀδελφὸς καὶ πιστὸς διάκονος ἐν κυρίῳ,",
+      "omittedInBase": false,
+      "translation": "But that you also may know my affairs, how I am doing, Tychicus, the beloved brother and faithful servant in the Lord, will make known to you all things."
+    },
+    {
+      "osisId": "Eph.6.22",
+      "chapter": 6,
+      "number": 22,
+      "original": "ὃν ἔπεμψα πρὸς ὑμᾶς εἰς αὐτὸ τοῦτο ἵνα γνῶτε τὰ περὶ ἡμῶν καὶ παρακαλέσῃ τὰς καρδίας ὑμῶν.",
+      "omittedInBase": false,
+      "translation": "I have sent him to you for this very purpose, that you may know our state and that he may comfort your hearts."
+    },
+    {
+      "osisId": "Eph.6.23",
+      "chapter": 6,
+      "number": 23,
+      "original": "Εἰρήνη τοῖς ἀδελφοῖς καὶ ἀγάπη μετὰ πίστεως ἀπὸ θεοῦ πατρὸς καὶ κυρίου Ἰησοῦ Χριστοῦ.",
+      "omittedInBase": false,
+      "translation": "Peace be to the brothers, and love with faith, from God the Father and the Lord Jesus Christ."
+    },
+    {
+      "osisId": "Eph.6.24",
+      "chapter": 6,
+      "number": 24,
+      "original": "ἡ χάρις μετὰ πάντων τῶν ἀγαπώντων τὸν κύριον ἡμῶν Ἰησοῦν Χριστὸν ἐν ἀφθαρσίᾳ.",
+      "omittedInBase": false,
+      "translation": "Grace be with all those who love our Lord Jesus Christ with incorruptible love. Amen."
+    }
+  ]
+}

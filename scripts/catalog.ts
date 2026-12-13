@@ -101,6 +101,18 @@ export const NT_BOOKS: BookSpec[] = [
 
 export const ALL_BOOKS = [...TANAKH_BOOKS, ...NT_BOOKS];
 
+/** Jewish order, matching TANAKH_BOOKS. Torah, then Nevi'im, then Ketuvim. */
+export const TANAKH_DIVISIONS = [
+  { id: "torah", title: "Torah", books: TANAKH_BOOKS.slice(0, 5) },
+  { id: "neviim", title: "Nevi'im", books: TANAKH_BOOKS.slice(5, 26) },
+  { id: "ketuvim", title: "Ketuvim", books: TANAKH_BOOKS.slice(26) },
+] as const;
+
+export const READER_DIVISIONS = [
+  ...TANAKH_DIVISIONS,
+  { id: "nt", title: "New Testament", books: NT_BOOKS },
+] as const;
+
 export function booksByOsis(codes: string[]): BookSpec[] {
   const wanted = new Set(codes);
   const found = ALL_BOOKS.filter((book) => wanted.has(book.osis));

@@ -1,0 +1,673 @@
+{
+  "osis": "2Tim",
+  "slug": "2-timothy",
+  "title": "II Timothy",
+  "abbreviation": "2Tim",
+  "sortOrder": 16,
+  "verses": [
+    {
+      "osisId": "2Tim.1.1",
+      "chapter": 1,
+      "number": 1,
+      "original": "Παῦλος ἀπόστολος Χριστοῦ Ἰησοῦ διὰ θελήματος θεοῦ κατʼ ἐπαγγελίαν ζωῆς τῆς ἐν Χριστῷ Ἰησοῦ",
+      "omittedInBase": false,
+      "translation": "Paul, an apostle of Jesus Christ through the will of God, according to the promise of the life which is in Christ Jesus,"
+    },
+    {
+      "osisId": "2Tim.1.2",
+      "chapter": 1,
+      "number": 2,
+      "original": "Τιμοθέῳ ἀγαπητῷ τέκνῳ· χάρις, ἔλεος, εἰρήνη ἀπὸ θεοῦ πατρὸς καὶ Χριστοῦ Ἰησοῦ τοῦ κυρίου ἡμῶν.",
+      "omittedInBase": false,
+      "translation": "to Timothy, my beloved child: Grace, mercy, and peace, from God the Father and Christ Jesus our Lord."
+    },
+    {
+      "osisId": "2Tim.1.3",
+      "chapter": 1,
+      "number": 3,
+      "original": "Χάριν ἔχω τῷ θεῷ, ᾧ λατρεύω ἀπὸ προγόνων ἐν καθαρᾷ συνειδήσει, ὡς ἀδιάλειπτον ἔχω τὴν περὶ σοῦ μνείαν ἐν ταῖς δεήσεσίν μου, νυκτὸς καὶ ἡμέρας",
+      "omittedInBase": false,
+      "translation": "I thank God, whom I serve as my forefathers did, with a pure conscience. How unceasing is my memory of you in my petitions, night and day"
+    },
+    {
+      "osisId": "2Tim.1.4",
+      "chapter": 1,
+      "number": 4,
+      "original": "ἐπιποθῶν σε ἰδεῖν, μεμνημένος σου τῶν δακρύων, ἵνα χαρᾶς πληρωθῶ",
+      "omittedInBase": false,
+      "translation": "longing to see you, remembering your tears, that I may be filled with joy;"
+    },
+    {
+      "osisId": "2Tim.1.5",
+      "chapter": 1,
+      "number": 5,
+      "original": "ὑπόμνησιν λαβὼν τῆς ἐν σοὶ ἀνυποκρίτου πίστεως, ἥτις ἐνῴκησεν πρῶτον ἐν τῇ μάμμῃ σου Λωΐδι καὶ τῇ μητρί σου Εὐνίκῃ, πέπεισμαι δὲ ὅτι καὶ ἐν σοί.",
+      "omittedInBase": false,
+      "translation": "having been reminded of the sincere faith that is in you, which lived first in your grandmother Lois, and your mother Eunice, and, I am persuaded, in you also."
+    },
+    {
+      "osisId": "2Tim.1.6",
+      "chapter": 1,
+      "number": 6,
+      "original": "διʼ ἣν αἰτίαν ἀναμιμνῄσκω σε ἀναζωπυρεῖν τὸ χάρισμα τοῦ θεοῦ, ὅ ἐστιν ἐν σοὶ διὰ τῆς ἐπιθέσεως τῶν χειρῶν μου·",
+      "omittedInBase": false,
+      "translation": "For this cause, I remind you that you should stir up the gift of God which is in you through the laying on of my hands."
+    },
+    {
+      "osisId": "2Tim.1.7",
+      "chapter": 1,
+      "number": 7,
+      "original": "οὐ γὰρ ἔδωκεν ἡμῖν ὁ θεὸς πνεῦμα δειλίας, ἀλλὰ δυνάμεως καὶ ἀγάπης καὶ σωφρονισμοῦ.",
+      "omittedInBase": false,
+      "translation": "For God didn’t give us a spirit of fear, but of power, love, and self-control."
+    },
+    {
+      "osisId": "2Tim.1.8",
+      "chapter": 1,
+      "number": 8,
+      "original": "Μὴ οὖν ἐπαισχυνθῇς τὸ μαρτύριον τοῦ κυρίου ἡμῶν μηδὲ ἐμὲ τὸν δέσμιον αὐτοῦ, ἀλλὰ συγκακοπάθησον τῷ εὐαγγελίῳ κατὰ δύναμιν θεοῦ,",
+      "omittedInBase": false,
+      "translation": "Therefore don’t be ashamed of the testimony of our Lord, nor of me his prisoner; but endure hardship for the Good News according to the power of God,"
+    },
+    {
+      "osisId": "2Tim.1.9",
+      "chapter": 1,
+      "number": 9,
+      "original": "τοῦ σώσαντος ἡμᾶς καὶ καλέσαντος κλήσει ἁγίᾳ, οὐ κατὰ τὰ ἔργα ἡμῶν ἀλλὰ κατὰ ἰδίαν πρόθεσιν καὶ χάριν, τὴν δοθεῖσαν ἡμῖν ἐν Χριστῷ Ἰησοῦ πρὸ χρόνων αἰωνίων,",
+      "omittedInBase": false,
+      "translation": "who saved us and called us with a holy calling, not according to our works, but according to his own purpose and grace, which was given to us in Christ Jesus before times eternal,"
+    },
+    {
+      "osisId": "2Tim.1.10",
+      "chapter": 1,
+      "number": 10,
+      "original": "φανερωθεῖσαν δὲ νῦν διὰ τῆς ἐπιφανείας τοῦ σωτῆρος ἡμῶν Ἰησοῦ Χριστοῦ, καταργήσαντος μὲν τὸν θάνατον φωτίσαντος δὲ ζωὴν καὶ ἀφθαρσίαν διὰ τοῦ εὐαγγελίου,",
+      "omittedInBase": false,
+      "translation": "but has now been revealed by the appearing of our Savior, Christ Jesus, who abolished death, and brought life and immortality to light through the Good News."
+    },
+    {
+      "osisId": "2Tim.1.11",
+      "chapter": 1,
+      "number": 11,
+      "original": "εἰς ὃ ἐτέθην ἐγὼ κῆρυξ καὶ ἀπόστολος καὶ διδάσκαλος.",
+      "omittedInBase": false,
+      "translation": "For this I was appointed as a preacher, an apostle, and a teacher of the Gentiles."
+    },
+    {
+      "osisId": "2Tim.1.12",
+      "chapter": 1,
+      "number": 12,
+      "original": "διʼ ἣν αἰτίαν καὶ ταῦτα πάσχω, ἀλλʼ οὐκ ἐπαισχύνομαι, οἶδα γὰρ ᾧ πεπίστευκα, καὶ πέπεισμαι ὅτι δυνατός ἐστιν τὴν παραθήκην μου φυλάξαι εἰς ἐκείνην τὴν ἡμέραν.",
+      "omittedInBase": false,
+      "translation": "For this cause I also suffer these things. Yet I am not ashamed, for I know him whom I have believed, and I am persuaded that he is able to guard that which I have committed to him against that day."
+    },
+    {
+      "osisId": "2Tim.1.13",
+      "chapter": 1,
+      "number": 13,
+      "original": "ὑποτύπωσιν ἔχε ὑγιαινόντων λόγων ὧν παρʼ ἐμοῦ ἤκουσας ἐν πίστει καὶ ἀγάπῃ τῇ ἐν Χριστῷ Ἰησοῦ·",
+      "omittedInBase": false,
+      "translation": "Hold the pattern of sound words which you have heard from me, in faith and love which is in Christ Jesus."
+    },
+    {
+      "osisId": "2Tim.1.14",
+      "chapter": 1,
+      "number": 14,
+      "original": "τὴν καλὴν παραθήκην φύλαξον διὰ πνεύματος ἁγίου τοῦ ἐνοικοῦντος ἐν ἡμῖν.",
+      "omittedInBase": false,
+      "translation": "That good thing which was committed to you, guard through the Holy Spirit who dwells in us."
+    },
+    {
+      "osisId": "2Tim.1.15",
+      "chapter": 1,
+      "number": 15,
+      "original": "Οἶδας τοῦτο ὅτι ἀπεστράφησάν με πάντες οἱ ἐν τῇ Ἀσίᾳ, ὧν ἐστιν Φύγελος καὶ Ἑρμογένης.",
+      "omittedInBase": false,
+      "translation": "This you know, that all who are in Asia turned away from me, of whom are Phygelus and Hermogenes."
+    },
+    {
+      "osisId": "2Tim.1.16",
+      "chapter": 1,
+      "number": 16,
+      "original": "δῴη ἔλεος ὁ κύριος τῷ Ὀνησιφόρου οἴκῳ, ὅτι πολλάκις με ἀνέψυξεν, καὶ τὴν ἅλυσίν μου οὐκ ἐπαισχύνθη·",
+      "omittedInBase": false,
+      "translation": "May the Lord grant mercy to the house of Onesiphorus, for he often refreshed me, and was not ashamed of my chain,"
+    },
+    {
+      "osisId": "2Tim.1.17",
+      "chapter": 1,
+      "number": 17,
+      "original": "ἀλλὰ γενόμενος ἐν Ῥώμῃ σπουδαίως ἐζήτησέν με καὶ εὗρεν—",
+      "omittedInBase": false,
+      "translation": "but when he was in Rome, he sought me diligently and found me"
+    },
+    {
+      "osisId": "2Tim.1.18",
+      "chapter": 1,
+      "number": 18,
+      "original": "δῴη αὐτῷ ὁ κύριος εὑρεῖν ἔλεος παρὰ κυρίου ἐν ἐκείνῃ τῇ ἡμέρᾳ— καὶ ὅσα ἐν Ἐφέσῳ διηκόνησεν, βέλτιον σὺ γινώσκεις.",
+      "omittedInBase": false,
+      "translation": "(the Lord grant to him to find the Lord’s mercy in that day); and in how many things he served at Ephesus, you know very well."
+    },
+    {
+      "osisId": "2Tim.2.1",
+      "chapter": 2,
+      "number": 1,
+      "original": "Σὺ οὖν, τέκνον μου, ἐνδυναμοῦ ἐν τῇ χάριτι τῇ ἐν Χριστῷ Ἰησοῦ,",
+      "omittedInBase": false,
+      "translation": "You therefore, my child, be strengthened in the grace that is in Christ Jesus."
+    },
+    {
+      "osisId": "2Tim.2.2",
+      "chapter": 2,
+      "number": 2,
+      "original": "καὶ ἃ ἤκουσας παρʼ ἐμοῦ διὰ πολλῶν μαρτύρων, ταῦτα παράθου πιστοῖς ἀνθρώποις, οἵτινες ἱκανοὶ ἔσονται καὶ ἑτέρους διδάξαι.",
+      "omittedInBase": false,
+      "translation": "The things which you have heard from me among many witnesses, commit the same things to faithful men, who will be able to teach others also."
+    },
+    {
+      "osisId": "2Tim.2.3",
+      "chapter": 2,
+      "number": 3,
+      "original": "συγκακοπάθησον ὡς καλὸς στρατιώτης Χριστοῦ Ἰησοῦ.",
+      "omittedInBase": false,
+      "translation": "You therefore must endure hardship as a good soldier of Christ Jesus."
+    },
+    {
+      "osisId": "2Tim.2.4",
+      "chapter": 2,
+      "number": 4,
+      "original": "οὐδεὶς στρατευόμενος ἐμπλέκεται ταῖς τοῦ βίου πραγματείαις, ἵνα τῷ στρατολογήσαντι ἀρέσῃ·",
+      "omittedInBase": false,
+      "translation": "No soldier on duty entangles himself in the affairs of life, that he may please him who enrolled him as a soldier."
+    },
+    {
+      "osisId": "2Tim.2.5",
+      "chapter": 2,
+      "number": 5,
+      "original": "ἐὰν δὲ καὶ ἀθλῇ τις, οὐ στεφανοῦται ἐὰν μὴ νομίμως ἀθλήσῃ·",
+      "omittedInBase": false,
+      "translation": "Also, if anyone competes in athletics, he isn’t crowned unless he has competed by the rules."
+    },
+    {
+      "osisId": "2Tim.2.6",
+      "chapter": 2,
+      "number": 6,
+      "original": "τὸν κοπιῶντα γεωργὸν δεῖ πρῶτον τῶν καρπῶν μεταλαμβάνειν.",
+      "omittedInBase": false,
+      "translation": "The farmer who labors must be the first to get a share of the crops."
+    },
+    {
+      "osisId": "2Tim.2.7",
+      "chapter": 2,
+      "number": 7,
+      "original": "νόει ὃ λέγω· δώσει γάρ σοι ὁ κύριος σύνεσιν ἐν πᾶσιν.",
+      "omittedInBase": false,
+      "translation": "Consider what I say, and may the Lord give you understanding in all things."
+    },
+    {
+      "osisId": "2Tim.2.8",
+      "chapter": 2,
+      "number": 8,
+      "original": "Μνημόνευε Ἰησοῦν Χριστὸν ἐγηγερμένον ἐκ νεκρῶν, ἐκ σπέρματος Δαυίδ, κατὰ τὸ εὐαγγέλιόν μου·",
+      "omittedInBase": false,
+      "translation": "Remember Jesus Christ, risen from the dead, of the offspring of David, according to my Good News,"
+    },
+    {
+      "osisId": "2Tim.2.9",
+      "chapter": 2,
+      "number": 9,
+      "original": "ἐν ᾧ κακοπαθῶ μέχρι δεσμῶν ὡς κακοῦργος. ἀλλὰ ὁ λόγος τοῦ θεοῦ οὐ δέδεται·",
+      "omittedInBase": false,
+      "translation": "in which I suffer hardship to the point of chains as a criminal. But God’s word isn’t chained."
+    },
+    {
+      "osisId": "2Tim.2.10",
+      "chapter": 2,
+      "number": 10,
+      "original": "διὰ τοῦτο πάντα ὑπομένω διὰ τοὺς ἐκλεκτούς, ἵνα καὶ αὐτοὶ σωτηρίας τύχωσιν τῆς ἐν Χριστῷ Ἰησοῦ μετὰ δόξης αἰωνίου.",
+      "omittedInBase": false,
+      "translation": "Therefore I endure all things for the chosen ones’ sake, that they also may obtain the salvation which is in Christ Jesus with eternal glory."
+    },
+    {
+      "osisId": "2Tim.2.11",
+      "chapter": 2,
+      "number": 11,
+      "original": "πιστὸς ὁ λόγος· εἰ γὰρ συναπεθάνομεν, καὶ συζήσομεν·",
+      "omittedInBase": false,
+      "translation": "This saying is trustworthy: “For if we died with him, we will also live with him."
+    },
+    {
+      "osisId": "2Tim.2.12",
+      "chapter": 2,
+      "number": 12,
+      "original": "εἰ ὑπομένομεν, καὶ συμβασιλεύσομεν· εἰ ἀρνησόμεθα, κἀκεῖνος ἀρνήσεται ἡμᾶς·",
+      "omittedInBase": false,
+      "translation": "If we endure, we will also reign with him. If we deny him, he also will deny us."
+    },
+    {
+      "osisId": "2Tim.2.13",
+      "chapter": 2,
+      "number": 13,
+      "original": "εἰ ἀπιστοῦμεν, ἐκεῖνος πιστὸς μένει· ἀρνήσασθαι ἑαυτὸν οὐ δύναται.",
+      "omittedInBase": false,
+      "translation": "If we are faithless, he remains faithful; for he can’t deny himself.”"
+    },
+    {
+      "osisId": "2Tim.2.14",
+      "chapter": 2,
+      "number": 14,
+      "original": "Ταῦτα ὑπομίμνῃσκε, διαμαρτυρόμενος ἐνώπιον τοῦ κυρίου, μὴ λογομαχεῖν, ἐπʼ οὐδὲν χρήσιμον, ἐπὶ καταστροφῇ τῶν ἀκουόντων.",
+      "omittedInBase": false,
+      "translation": "Remind them of these things, charging them in the sight of the Lord, that they don’t argue about words, to no profit, to the subverting of those who hear."
+    },
+    {
+      "osisId": "2Tim.2.15",
+      "chapter": 2,
+      "number": 15,
+      "original": "σπούδασον σεαυτὸν δόκιμον παραστῆσαι τῷ θεῷ, ἐργάτην ἀνεπαίσχυντον, ὀρθοτομοῦντα τὸν λόγον τῆς ἀληθείας.",
+      "omittedInBase": false,
+      "translation": "Give diligence to present yourself approved by God, a workman who doesn’t need to be ashamed, properly handling the Word of Truth."
+    },
+    {
+      "osisId": "2Tim.2.16",
+      "chapter": 2,
+      "number": 16,
+      "original": "τὰς δὲ βεβήλους κενοφωνίας περιΐστασο· ἐπὶ πλεῖον γὰρ προκόψουσιν ἀσεβείας,",
+      "omittedInBase": false,
+      "translation": "But shun empty chatter, for it will go further in ungodliness,"
+    },
+    {
+      "osisId": "2Tim.2.17",
+      "chapter": 2,
+      "number": 17,
+      "original": "καὶ ὁ λόγος αὐτῶν ὡς γάγγραινα νομὴν ἕξει· ὧν ἐστιν Ὑμέναιος καὶ Φίλητος,",
+      "omittedInBase": false,
+      "translation": "and those words will consume like gangrene, of whom is Hymenaeus and Philetus:"
+    },
+    {
+      "osisId": "2Tim.2.18",
+      "chapter": 2,
+      "number": 18,
+      "original": "οἵτινες περὶ τὴν ἀλήθειαν ἠστόχησαν, λέγοντες ἀνάστασιν ἤδη γεγονέναι, καὶ ἀνατρέπουσιν τήν τινων πίστιν.",
+      "omittedInBase": false,
+      "translation": "men who have erred concerning the truth, saying that the resurrection is already past, and overthrowing the faith of some."
+    },
+    {
+      "osisId": "2Tim.2.19",
+      "chapter": 2,
+      "number": 19,
+      "original": "ὁ μέντοι στερεὸς θεμέλιος τοῦ θεοῦ ἕστηκεν, ἔχων τὴν σφραγῖδα ταύτην· Ἔγνω κύριος τοὺς ὄντας αὐτοῦ, καί· Ἀποστήτω ἀπὸ ἀδικίας πᾶς ὁ ὀνομάζων τὸ ὄνομα κυρίου.",
+      "omittedInBase": false,
+      "translation": "However God’s firm foundation stands, having this seal, “The Lord knows those who are his,” and, “Let every one who names the name of the Lord depart from unrighteousness.”"
+    },
+    {
+      "osisId": "2Tim.2.20",
+      "chapter": 2,
+      "number": 20,
+      "original": "Ἐν μεγάλῃ δὲ οἰκίᾳ οὐκ ἔστιν μόνον σκεύη χρυσᾶ καὶ ἀργυρᾶ ἀλλὰ καὶ ξύλινα καὶ ὀστράκινα, καὶ ἃ μὲν εἰς τιμὴν ἃ δὲ εἰς ἀτιμίαν·",
+      "omittedInBase": false,
+      "translation": "Now in a large house there are not only vessels of gold and of silver, but also of wood and of clay. Some are for honor, and some for dishonor."
+    },
+    {
+      "osisId": "2Tim.2.21",
+      "chapter": 2,
+      "number": 21,
+      "original": "ἐὰν οὖν τις ἐκκαθάρῃ ἑαυτὸν ἀπὸ τούτων, ἔσται σκεῦος εἰς τιμήν, ἡγιασμένον, εὔχρηστον τῷ δεσπότῃ, εἰς πᾶν ἔργον ἀγαθὸν ἡτοιμασμένον.",
+      "omittedInBase": false,
+      "translation": "If anyone therefore purges himself from these, he will be a vessel for honor, sanctified, and suitable for the master’s use, prepared for every good work."
+    },
+    {
+      "osisId": "2Tim.2.22",
+      "chapter": 2,
+      "number": 22,
+      "original": "τὰς δὲ νεωτερικὰς ἐπιθυμίας φεῦγε, δίωκε δὲ δικαιοσύνην, πίστιν, ἀγάπην, εἰρήνην μετὰ τῶν ἐπικαλουμένων τὸν κύριον ἐκ καθαρᾶς καρδίας.",
+      "omittedInBase": false,
+      "translation": "Flee from youthful lusts; but pursue righteousness, faith, love, and peace with those who call on the Lord out of a pure heart."
+    },
+    {
+      "osisId": "2Tim.2.23",
+      "chapter": 2,
+      "number": 23,
+      "original": "τὰς δὲ μωρὰς καὶ ἀπαιδεύτους ζητήσεις παραιτοῦ, εἰδὼς ὅτι γεννῶσι μάχας·",
+      "omittedInBase": false,
+      "translation": "But refuse foolish and ignorant questionings, knowing that they generate strife."
+    },
+    {
+      "osisId": "2Tim.2.24",
+      "chapter": 2,
+      "number": 24,
+      "original": "δοῦλον δὲ κυρίου οὐ δεῖ μάχεσθαι, ἀλλὰ ἤπιον εἶναι πρὸς πάντας, διδακτικόν, ἀνεξίκακον,",
+      "omittedInBase": false,
+      "translation": "The Lord’s servant must not quarrel, but be gentle toward all, able to teach, patient,"
+    },
+    {
+      "osisId": "2Tim.2.25",
+      "chapter": 2,
+      "number": 25,
+      "original": "ἐν πραΰτητι παιδεύοντα τοὺς ἀντιδιατιθεμένους, μήποτε δώῃ αὐτοῖς ὁ θεὸς μετάνοιαν εἰς ἐπίγνωσιν ἀληθείας,",
+      "omittedInBase": false,
+      "translation": "in gentleness correcting those who oppose him: perhaps God may give them repentance leading to a full knowledge of the truth,"
+    },
+    {
+      "osisId": "2Tim.2.26",
+      "chapter": 2,
+      "number": 26,
+      "original": "καὶ ἀνανήψωσιν ἐκ τῆς τοῦ διαβόλου παγίδος, ἐζωγρημένοι ὑπʼ αὐτοῦ εἰς τὸ ἐκείνου θέλημα.",
+      "omittedInBase": false,
+      "translation": "and they may recover themselves out of the devil’s snare, having been taken captive by him to his will."
+    },
+    {
+      "osisId": "2Tim.3.1",
+      "chapter": 3,
+      "number": 1,
+      "original": "Τοῦτο δὲ γίνωσκε ὅτι ἐν ἐσχάταις ἡμέραις ἐνστήσονται καιροὶ χαλεποί·",
+      "omittedInBase": false,
+      "translation": "But know this: that in the last days, grievous times will come."
+    },
+    {
+      "osisId": "2Tim.3.2",
+      "chapter": 3,
+      "number": 2,
+      "original": "ἔσονται γὰρ οἱ ἄνθρωποι φίλαυτοι, φιλάργυροι, ἀλαζόνες, ὑπερήφανοι, βλάσφημοι, γονεῦσιν ἀπειθεῖς, ἀχάριστοι, ἀνόσιοι,",
+      "omittedInBase": false,
+      "translation": "For men will be lovers of self, lovers of money, boastful, arrogant, blasphemers, disobedient to parents, unthankful, unholy,"
+    },
+    {
+      "osisId": "2Tim.3.3",
+      "chapter": 3,
+      "number": 3,
+      "original": "ἄστοργοι, ἄσπονδοι, διάβολοι, ἀκρατεῖς, ἀνήμεροι, ἀφιλάγαθοι,",
+      "omittedInBase": false,
+      "translation": "without natural affection, unforgiving, slanderers, without self-control, fierce, not lovers of good,"
+    },
+    {
+      "osisId": "2Tim.3.4",
+      "chapter": 3,
+      "number": 4,
+      "original": "προδόται, προπετεῖς, τετυφωμένοι, φιλήδονοι μᾶλλον ἢ φιλόθεοι,",
+      "omittedInBase": false,
+      "translation": "traitors, headstrong, conceited, lovers of pleasure rather than lovers of God,"
+    },
+    {
+      "osisId": "2Tim.3.5",
+      "chapter": 3,
+      "number": 5,
+      "original": "ἔχοντες μόρφωσιν εὐσεβείας τὴν δὲ δύναμιν αὐτῆς ἠρνημένοι· καὶ τούτους ἀποτρέπου.",
+      "omittedInBase": false,
+      "translation": "holding a form of godliness, but having denied its power. Turn away from these, also."
+    },
+    {
+      "osisId": "2Tim.3.6",
+      "chapter": 3,
+      "number": 6,
+      "original": "ἐκ τούτων γάρ εἰσιν οἱ ἐνδύνοντες εἰς τὰς οἰκίας καὶ αἰχμαλωτίζοντες γυναικάρια σεσωρευμένα ἁμαρτίαις, ἀγόμενα ἐπιθυμίαις ποικίλαις,",
+      "omittedInBase": false,
+      "translation": "For some of these are people who creep into houses and take captive gullible women loaded down with sins, led away by various lusts,"
+    },
+    {
+      "osisId": "2Tim.3.7",
+      "chapter": 3,
+      "number": 7,
+      "original": "πάντοτε μανθάνοντα καὶ μηδέποτε εἰς ἐπίγνωσιν ἀληθείας ἐλθεῖν δυνάμενα.",
+      "omittedInBase": false,
+      "translation": "always learning, and never able to come to the knowledge of the truth."
+    },
+    {
+      "osisId": "2Tim.3.8",
+      "chapter": 3,
+      "number": 8,
+      "original": "ὃν τρόπον δὲ Ἰάννης καὶ Ἰαμβρῆς ἀντέστησαν Μωϋσεῖ, οὕτως καὶ οὗτοι ἀνθίστανται τῇ ἀληθείᾳ, ἄνθρωποι κατεφθαρμένοι τὸν νοῦν, ἀδόκιμοι περὶ τὴν πίστιν.",
+      "omittedInBase": false,
+      "translation": "Even as Jannes and Jambres opposed Moses, so these also oppose the truth, men corrupted in mind, who concerning the faith are rejected."
+    },
+    {
+      "osisId": "2Tim.3.9",
+      "chapter": 3,
+      "number": 9,
+      "original": "ἀλλʼ οὐ προκόψουσιν ἐπὶ πλεῖον, ἡ γὰρ ἄνοια αὐτῶν ἔκδηλος ἔσται πᾶσιν, ὡς καὶ ἡ ἐκείνων ἐγένετο.",
+      "omittedInBase": false,
+      "translation": "But they will proceed no further. For their folly will be evident to all men, as theirs also came to be."
+    },
+    {
+      "osisId": "2Tim.3.10",
+      "chapter": 3,
+      "number": 10,
+      "original": "Σὺ δὲ παρηκολούθησάς μου τῇ διδασκαλίᾳ, τῇ ἀγωγῇ, τῇ προθέσει, τῇ πίστει, τῇ μακροθυμίᾳ, τῇ ἀγάπῃ, τῇ ὑπομονῇ,",
+      "omittedInBase": false,
+      "translation": "But you followed my teaching, conduct, purpose, faith, patience, love, steadfastness,"
+    },
+    {
+      "osisId": "2Tim.3.11",
+      "chapter": 3,
+      "number": 11,
+      "original": "τοῖς διωγμοῖς, τοῖς παθήμασιν, οἷά μοι ἐγένετο ἐν Ἀντιοχείᾳ, ἐν Ἰκονίῳ, ἐν Λύστροις, οἵους διωγμοὺς ὑπήνεγκα· καὶ ἐκ πάντων με ἐρρύσατο ὁ κύριος.",
+      "omittedInBase": false,
+      "translation": "persecutions, and sufferings: those things that happened to me at Antioch, Iconium, and Lystra. I endured those persecutions. The Lord delivered me out of them all."
+    },
+    {
+      "osisId": "2Tim.3.12",
+      "chapter": 3,
+      "number": 12,
+      "original": "καὶ πάντες δὲ οἱ θέλοντες ζῆν εὐσεβῶς ἐν Χριστῷ Ἰησοῦ διωχθήσονται·",
+      "omittedInBase": false,
+      "translation": "Yes, and all who desire to live godly in Christ Jesus will suffer persecution."
+    },
+    {
+      "osisId": "2Tim.3.13",
+      "chapter": 3,
+      "number": 13,
+      "original": "πονηροὶ δὲ ἄνθρωποι καὶ γόητες προκόψουσιν ἐπὶ τὸ χεῖρον, πλανῶντες καὶ πλανώμενοι.",
+      "omittedInBase": false,
+      "translation": "But evil men and impostors will grow worse and worse, deceiving and being deceived."
+    },
+    {
+      "osisId": "2Tim.3.14",
+      "chapter": 3,
+      "number": 14,
+      "original": "σὺ δὲ μένε ἐν οἷς ἔμαθες καὶ ἐπιστώθης, εἰδὼς παρὰ τίνων ἔμαθες,",
+      "omittedInBase": false,
+      "translation": "But you remain in the things which you have learned and have been assured of, knowing from whom you have learned them."
+    },
+    {
+      "osisId": "2Tim.3.15",
+      "chapter": 3,
+      "number": 15,
+      "original": "καὶ ὅτι ἀπὸ βρέφους ἱερὰ γράμματα οἶδας, τὰ δυνάμενά σε σοφίσαι εἰς σωτηρίαν διὰ πίστεως τῆς ἐν Χριστῷ Ἰησοῦ·",
+      "omittedInBase": false,
+      "translation": "From infancy, you have known the holy Scriptures which are able to make you wise for salvation through faith, which is in Christ Jesus."
+    },
+    {
+      "osisId": "2Tim.3.16",
+      "chapter": 3,
+      "number": 16,
+      "original": "πᾶσα γραφὴ θεόπνευστος καὶ ὠφέλιμος πρὸς διδασκαλίαν, πρὸς ἐλεγμόν, πρὸς ἐπανόρθωσιν, πρὸς παιδείαν τὴν ἐν δικαιοσύνῃ,",
+      "omittedInBase": false,
+      "translation": "Every Scripture is God-breathed and profitable for teaching, for reproof, for correction, and for instruction in righteousness,"
+    },
+    {
+      "osisId": "2Tim.3.17",
+      "chapter": 3,
+      "number": 17,
+      "original": "ἵνα ἄρτιος ᾖ ὁ τοῦ θεοῦ ἄνθρωπος, πρὸς πᾶν ἔργον ἀγαθὸν ἐξηρτισμένος.",
+      "omittedInBase": false,
+      "translation": "that each person who belongs to God may be complete, thoroughly equipped for every good work."
+    },
+    {
+      "osisId": "2Tim.4.1",
+      "chapter": 4,
+      "number": 1,
+      "original": "Διαμαρτύρομαι ἐνώπιον τοῦ θεοῦ καὶ Χριστοῦ Ἰησοῦ, τοῦ μέλλοντος κρίνειν ζῶντας καὶ νεκρούς, καὶ τὴν ἐπιφάνειαν αὐτοῦ καὶ τὴν βασιλείαν αὐτοῦ·",
+      "omittedInBase": false,
+      "translation": "I command you therefore before God and the Lord Jesus Christ, who will judge the living and the dead at his appearing and his Kingdom:"
+    },
+    {
+      "osisId": "2Tim.4.2",
+      "chapter": 4,
+      "number": 2,
+      "original": "κήρυξον τὸν λόγον, ἐπίστηθι εὐκαίρως ἀκαίρως, ἔλεγξον, ἐπιτίμησον, παρακάλεσον, ἐν πάσῃ μακροθυμίᾳ καὶ διδαχῇ.",
+      "omittedInBase": false,
+      "translation": "preach the word; be urgent in season and out of season; reprove, rebuke, and exhort with all patience and teaching."
+    },
+    {
+      "osisId": "2Tim.4.3",
+      "chapter": 4,
+      "number": 3,
+      "original": "ἔσται γὰρ καιρὸς ὅτε τῆς ὑγιαινούσης διδασκαλίας οὐκ ἀνέξονται, ἀλλὰ κατὰ τὰς ἰδίας ἐπιθυμίας ἑαυτοῖς ἐπισωρεύσουσιν διδασκάλους κνηθόμενοι τὴν ἀκοήν,",
+      "omittedInBase": false,
+      "translation": "For the time will come when they will not listen to the sound doctrine, but having itching ears, will heap up for themselves teachers after their own lusts,"
+    },
+    {
+      "osisId": "2Tim.4.4",
+      "chapter": 4,
+      "number": 4,
+      "original": "καὶ ἀπὸ μὲν τῆς ἀληθείας τὴν ἀκοὴν ἀποστρέψουσιν, ἐπὶ δὲ τοὺς μύθους ἐκτραπήσονται.",
+      "omittedInBase": false,
+      "translation": "and will turn away their ears from the truth, and turn away to fables."
+    },
+    {
+      "osisId": "2Tim.4.5",
+      "chapter": 4,
+      "number": 5,
+      "original": "σὺ δὲ νῆφε ἐν πᾶσιν, κακοπάθησον, ἔργον ποίησον εὐαγγελιστοῦ, τὴν διακονίαν σου πληροφόρησον.",
+      "omittedInBase": false,
+      "translation": "But you be sober in all things, suffer hardship, do the work of an evangelist, and fulfill your ministry."
+    },
+    {
+      "osisId": "2Tim.4.6",
+      "chapter": 4,
+      "number": 6,
+      "original": "Ἐγὼ γὰρ ἤδη σπένδομαι, καὶ ὁ καιρὸς τῆς ἀναλύσεώς μου ἐφέστηκεν.",
+      "omittedInBase": false,
+      "translation": "For I am already being offered, and the time of my departure has come."
+    },
+    {
+      "osisId": "2Tim.4.7",
+      "chapter": 4,
+      "number": 7,
+      "original": "τὸν καλὸν ἀγῶνα ἠγώνισμαι, τὸν δρόμον τετέλεκα, τὴν πίστιν τετήρηκα·",
+      "omittedInBase": false,
+      "translation": "I have fought the good fight. I have finished the course. I have kept the faith."
+    },
+    {
+      "osisId": "2Tim.4.8",
+      "chapter": 4,
+      "number": 8,
+      "original": "λοιπὸν ἀπόκειταί μοι ὁ τῆς δικαιοσύνης στέφανος, ὃν ἀποδώσει μοι ὁ κύριος ἐν ἐκείνῃ τῇ ἡμέρᾳ, ὁ δίκαιος κριτής, οὐ μόνον δὲ ἐμοὶ ἀλλὰ καὶ πᾶσιν τοῖς ἠγαπηκόσι τὴν ἐπιφάνειαν αὐτοῦ.",
+      "omittedInBase": false,
+      "translation": "From now on, the crown of righteousness is stored up for me, which the Lord, the righteous judge, will give to me on that day; and not to me only, but also to all those who have loved his appearing."
+    },
+    {
+      "osisId": "2Tim.4.9",
+      "chapter": 4,
+      "number": 9,
+      "original": "Σπούδασον ἐλθεῖν πρός με ταχέως·",
+      "omittedInBase": false,
+      "translation": "Be diligent to come to me soon,"
+    },
+    {
+      "osisId": "2Tim.4.10",
+      "chapter": 4,
+      "number": 10,
+      "original": "Δημᾶς γάρ με ἐγκατέλιπεν ἀγαπήσας τὸν νῦν αἰῶνα, καὶ ἐπορεύθη εἰς Θεσσαλονίκην, Κρήσκης εἰς Γαλατίαν, Τίτος εἰς Δαλματίαν·",
+      "omittedInBase": false,
+      "translation": "for Demas left me, having loved this present world, and went to Thessalonica; Crescens to Galatia; and Titus to Dalmatia."
+    },
+    {
+      "osisId": "2Tim.4.11",
+      "chapter": 4,
+      "number": 11,
+      "original": "Λουκᾶς ἐστιν μόνος μετʼ ἐμοῦ. Μᾶρκον ἀναλαβὼν ἄγε μετὰ σεαυτοῦ, ἔστιν γάρ μοι εὔχρηστος εἰς διακονίαν,",
+      "omittedInBase": false,
+      "translation": "Only Luke is with me. Take Mark, and bring him with you, for he is useful to me for service."
+    },
+    {
+      "osisId": "2Tim.4.12",
+      "chapter": 4,
+      "number": 12,
+      "original": "Τυχικὸν δὲ ἀπέστειλα εἰς Ἔφεσον.",
+      "omittedInBase": false,
+      "translation": "But I sent Tychicus to Ephesus."
+    },
+    {
+      "osisId": "2Tim.4.13",
+      "chapter": 4,
+      "number": 13,
+      "original": "τὸν φαιλόνην, ὃν ἀπέλιπον ἐν Τρῳάδι παρὰ Κάρπῳ, ἐρχόμενος φέρε, καὶ τὰ βιβλία, μάλιστα τὰς μεμβράνας.",
+      "omittedInBase": false,
+      "translation": "Bring the cloak that I left at Troas with Carpus when you come, and the books, especially the parchments."
+    },
+    {
+      "osisId": "2Tim.4.14",
+      "chapter": 4,
+      "number": 14,
+      "original": "Ἀλέξανδρος ὁ χαλκεὺς πολλά μοι κακὰ ἐνεδείξατο— ἀποδώσει αὐτῷ ὁ κύριος κατὰ τὰ ἔργα αὐτοῦ—",
+      "omittedInBase": false,
+      "translation": "Alexander, the coppersmith, did much evil to me. The Lord will repay him according to his deeds,"
+    },
+    {
+      "osisId": "2Tim.4.15",
+      "chapter": 4,
+      "number": 15,
+      "original": "ὃν καὶ σὺ φυλάσσου, λίαν γὰρ ἀντέστη τοῖς ἡμετέροις λόγοις.",
+      "omittedInBase": false,
+      "translation": "of whom you also must beware; for he greatly opposed our words."
+    },
+    {
+      "osisId": "2Tim.4.16",
+      "chapter": 4,
+      "number": 16,
+      "original": "Ἐν τῇ πρώτῃ μου ἀπολογίᾳ οὐδείς μοι παρεγένετο, ἀλλὰ πάντες με ἐγκατέλιπον— μὴ αὐτοῖς λογισθείη—",
+      "omittedInBase": false,
+      "translation": "At my first defense, no one came to help me, but all left me. May it not be held against them."
+    },
+    {
+      "osisId": "2Tim.4.17",
+      "chapter": 4,
+      "number": 17,
+      "original": "ὁ δὲ κύριός μοι παρέστη καὶ ἐνεδυνάμωσέν με, ἵνα διʼ ἐμοῦ τὸ κήρυγμα πληροφορηθῇ καὶ ἀκούσωσιν πάντα τὰ ἔθνη, καὶ ἐρρύσθην ἐκ στόματος λέοντος.",
+      "omittedInBase": false,
+      "translation": "But the Lord stood by me and strengthened me, that through me the message might be fully proclaimed, and that all the Gentiles might hear. So I was delivered out of the mouth of the lion."
+    },
+    {
+      "osisId": "2Tim.4.18",
+      "chapter": 4,
+      "number": 18,
+      "original": "ῥύσεταί με ὁ κύριος ἀπὸ παντὸς ἔργου πονηροῦ καὶ σώσει εἰς τὴν βασιλείαν αὐτοῦ τὴν ἐπουράνιον· ᾧ ἡ δόξα εἰς τοὺς αἰῶνας τῶν αἰώνων, ἀμήν.",
+      "omittedInBase": false,
+      "translation": "And the Lord will deliver me from every evil work, and will preserve me for his heavenly Kingdom. To him be the glory forever and ever. Amen."
+    },
+    {
+      "osisId": "2Tim.4.19",
+      "chapter": 4,
+      "number": 19,
+      "original": "Ἄσπασαι Πρίσκαν καὶ Ἀκύλαν καὶ τὸν Ὀνησιφόρου οἶκον.",
+      "omittedInBase": false,
+      "translation": "Greet Prisca and Aquila, and the house of Onesiphorus."
+    },
+    {
+      "osisId": "2Tim.4.20",
+      "chapter": 4,
+      "number": 20,
+      "original": "Ἔραστος ἔμεινεν ἐν Κορίνθῳ, Τρόφιμον δὲ ἀπέλιπον ἐν Μιλήτῳ ἀσθενοῦντα.",
+      "omittedInBase": false,
+      "translation": "Erastus remained at Corinth, but I left Trophimus at Miletus sick."
+    },
+    {
+      "osisId": "2Tim.4.21",
+      "chapter": 4,
+      "number": 21,
+      "original": "Σπούδασον πρὸ χειμῶνος ἐλθεῖν. Ἀσπάζεταί σε Εὔβουλος καὶ Πούδης καὶ Λίνος καὶ Κλαυδία καὶ οἱ ἀδελφοὶ πάντες.",
+      "omittedInBase": false,
+      "translation": "Be diligent to come before winter. Eubulus salutes you, as do Pudens, Linus, Claudia, and all the brothers."
+    },
+    {
+      "osisId": "2Tim.4.22",
+      "chapter": 4,
+      "number": 22,
+      "original": "Ὁ κύριος μετὰ τοῦ πνεύματός σου. ἡ χάρις μεθʼ ὑμῶν.",
+      "omittedInBase": false,
+      "translation": "The Lord Jesus Christ be with your spirit. Grace be with you. Amen."
+    }
+  ]
+}
