@@ -86,6 +86,52 @@ Hebrew comes from the Open Scriptures Hebrew Bible morphology plus Brown-Driver-
 
 Reference texts stay world-readable, so `verse_tokens` is readable by anonymous clients and writable only by the import (the service role), same as `verses`.
 
+## R2c — Reader options
+
+Added Dec 12, 2026 (Austin). Small and self-contained, so it can ship any time after R2.
+
+**Scope.** A reader options menu with three settings: layout (side by side, or stacked like Sefaria's stacked reader, with the original above the translation for each verse), Hebrew vowel points (niqqud) on or off, and cantillation marks (te'amim) on or off.
+
+**Acceptance.**
+
+- Side by side puts the original and the translation in two columns per verse. Stacked puts the translation directly under the original for each verse. Phones always use stacked.
+- Vowels off strips niqqud (U+05B0–U+05BC, U+05C1–U+05C2, U+05C7) for display only. Cantillation off strips the accents (U+0591–U+05AF). The two settings are independent, so a reader can keep vowels and hide cantillation. Maqaf and sof pasuq stay.
+- Settings stick: in local storage for visitors, on the profile for signed-in users, and they apply across every book and chapter.
+- The stored text never changes. Stripping happens at render time, and word study (R2b) still sees the full pointed word.
+
+**Schema and architecture.** One `reader_prefs` JSON column on the user profile (or a `user_settings` row) for signed-in users. No change to `verses`.
+
+## R2d — Account and profile
+
+Added Dec 12, 2026 (Austin).
+
+**Scope.** Registration asks for full name, email, password and religion. A profile icon in the top bar opens a dropdown with Profile, Settings and Log out.
+
+**Acceptance.**
+
+- Sign-up requires full name, email and password. Religion is a select (for example Jewish, Christian, Muslim, Latter-day Saint, Other, Prefer not to say) and can be changed later on the profile page.
+- The profile page edits name and religion and shows the email. Settings holds the reader options (R2c) and, later, notification preferences.
+- The profile icon shows initials when there is no avatar. On phones the dropdown opens as a sheet.
+- Existing accounts without a name or religion are asked once after sign-in, and can skip.
+
+**Schema and architecture.** Add `full_name` and `religion` to `profiles` (create `profiles` if R1 kept names only in auth metadata), with RLS so users read and edit only their own row, plus the names of people they share a project with. The sign-up form writes `full_name` and `religion` into auth metadata, and a trigger copies them to `profiles`.
+
+## R2e — Book browser and personal library
+
+Added Dec 12, 2026 (Austin).
+
+**Scope.** A book browser organized as broad category, then subcategory, then book, then chapter (for example Tanakh > Torah > Genesis > 1). Each user has a library. By default it shows only the Tanakh. Users can add whole categories (New Testament, Jewish Apocrypha, Jerusalem Talmud, Babylonian Talmud, Pirkei Avot, Christian Apocrypha, Didache, Quran, Book of Mormon and Doctrine and Covenants, and so on), and can add or hide single books, so their book list and the reader's book picker show only what they want.
+
+**Acceptance.**
+
+- The browser lists every category the site carries, with subcategories and books, and anyone can open any book from it whether or not it's in their library.
+- "Add to library" works on a whole category, a subcategory or one book. Hiding a book inside an added category removes just that book. Both can be undone.
+- A new account's library is the Tanakh only. Visitors see the Tanakh and can browse everything.
+- The reader's book picker, search suggestions and infinite scroll across books follow the library order, and search still finds any book by name (with a note that it isn't in your library).
+- Categories whose text isn't loaded yet show as "coming soon" instead of being hidden.
+
+**Schema and architecture.** Add `categories` (id, parent_id, slug, name, sort) as a tree, with `works` and `books` linked to a category. The Tanakh splits into Torah, Nevi'im and Ketuvim, and the New Testament into Gospels, Acts, Epistles and Revelation. Add `user_library_items` (user_id, category_id or book_id, action include or exclude), with RLS so users see only their own rows. Each new corpus needs a text with a license we can publish: Apocrypha from KJV/WEB, the Didache, Pirkei Avot (Sefaria CC sources), the Talmud (Sefaria, William Davidson edition, CC BY-NC; check the terms), a public-domain Quran translation, and the 1830 Book of Mormon plus D&C (public domain). Corpora that don't fit book/chapter/verse (Talmud) wait on L2's `sections` tree. The browser itself and the library ship first with the Tanakh and NT, plus whatever verse-shaped corpora are loaded.
+
 ## R3 — Commentary and footnotes
 
 **Scope.** On each verse, members with edit access write more than one commentary. Each commentary has its own footnotes. Viewers can read them and cannot change them.
