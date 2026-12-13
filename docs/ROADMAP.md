@@ -230,6 +230,19 @@ References written in the commentary in the same shorthand as the search box (`g
 
 **Schema and architecture.** Uses `commentaries` and `commentary_footnotes`. The commentary body becomes structured JSON with the marks above, shaped so the print composer can walk it. Printed footnote numbers are assigned at export time and are not stored. Book and chapter introductions already have tables. Parashah introductions use the `sections` rows with `kind = parashah` from R2. Depends on R2 for the verse the notes attach to, and on `lib/references.ts` for detection and for the jump. References are found in the commentary text when it is shown. No references table is required. The preview reads `verses`, `verse_translations`, and, when the project has an edited English, `project_verse_translations`.
 
+## R3b — Share a commentary to social media
+
+After R3. Every commentary gets a share icon so authors can market their work and the site in one tap.
+
+- **Share text:** "**Genesis 1:1** | {commentary excerpt}. {Project title} | DrashX", plus a link back. The reference is bold where the platform supports it (Unicode bold for X, Threads and Bluesky, which have no markup) and plain elsewhere. The excerpt is trimmed on a word boundary to fit each platform's limit (X is 280 characters with the link counted as 23), and footnote markers and formatting are stripped.
+- **Targets:** the native share sheet on phones (Web Share API), and on desktop a menu with X, Facebook, Threads, Bluesky, LinkedIn, WhatsApp, Reddit, email, Copy text and Copy link. Instagram and TikTok have no web share links, so they get **Download image**: a square and a 9:16 story card with the logo, the verse (original and English), the excerpt and the project title.
+- **The link** opens a public share page for that one commentary (`/p/[project-slug]/genesis/1/1#c-[id]`) with a rich preview card (see R2g) showing the verse, the excerpt and the DrashX logo. It shows only the shared note and the verse, with a "Read more on DrashX" sign-up prompt, not the rest of the private project.
+- **Permissions:** shown to project members with View or Edit access. Sharing a note from a private project asks once per project: "This makes this note publicly viewable at its link." The owner can turn off sharing for the project or revoke one shared link.
+- **Tracking:** links carry UTM tags (`utm_source=x`, etc.) and a GA4 `share` event records the platform, so the marketing value is measurable (R2g).
+- Phone layout and skeleton loaders as usual.
+
+**Schema and architecture.** Add `shared_commentaries` (commentary id, public slug, created_by, created_at, revoked_at) with RLS: members can create rows for their projects, and anyone can read non-revoked rows through a SECURITY DEFINER function that returns only the shared note, verse and project title. Add a `projects.allow_sharing` boolean, default true. OG and story images come from `next/og` (`ImageResponse`). Depends on R3, R2g (pretty URLs and OG cards) and R2h (logo).
+
 ## Review — Comments on commentary
 
 After R3. Collaborators talk about a commentary without changing the note that will be printed.
