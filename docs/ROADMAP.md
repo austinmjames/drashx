@@ -154,6 +154,26 @@ Added Dec 12, 2026 (Austin). Ship with or right after R2d (account and profile),
 
 **Schema and architecture.** `legal_documents` (slug, version, published_at, body) and `legal_acceptances` (user_id, slug, version, accepted_at), with RLS so users see only their own acceptances.
 
+## R2g — SEO, analytics and monitoring
+
+Added Dec 12, 2026 (Austin). Ship early. It's cheap, and every public chapter page (about 1,189 of them) can start ranking now. Ship it alongside R2f, which supplies the cookie and privacy wording.
+
+**Scope.** Google Search Console, Google Analytics 4, Vercel Web Analytics and Speed Insights, error monitoring, and the on-page SEO the reader needs.
+
+**Acceptance.**
+
+- **Search Console:** www.drashx.com is verified as a Domain property (DNS TXT) or URL-prefix property (meta tag in the root layout). `sitemap.xml` is submitted. drashx.com and the www version resolve to one canonical host.
+- **Sitemap and robots:** `app/sitemap.ts` lists the home page, the book browser, every book, and every `/read/[book]/[chapter]`, split into sitemap index files if needed. `robots.txt` allows those and blocks `/app`, `/api`, `/invite`, auth pages and private project pages.
+- **Metadata:** each chapter page has a unique title and description (for example "Genesis 1 — Hebrew & English (JPS 1917) | DrashX") that use the first verse, a canonical URL, hreflang only if translations are ever localized, and Open Graph and Twitter cards with a generated OG image (`next/og`) showing the book, chapter and an opening verse.
+- **Structured data:** JSON-LD `WebSite` with `SearchAction` (so Google can show a site search box), `BreadcrumbList` (Tanakh > Torah > Genesis > 1), and `Book`/`Chapter` where it fits.
+- **Rendering:** the first chapter and its text are server-rendered HTML, not client-only, so crawlers see the scripture. Infinite scroll updates the URL (`history.replaceState`) to the chapter in view, and each chapter keeps a real crawlable link to the next and previous one.
+- **Speed:** Core Web Vitals pass on mobile (LCP < 2.5s, CLS < 0.1, INP < 200ms). Fonts are subset and preloaded.
+- **Analytics:** GA4 is set up with events for sign_up, login, project_created, invite_sent, commentary_saved, word_study_opened, search_used, export_started and subscription_started (L3). Vercel Web Analytics and Speed Insights are turned on. A cookie consent banner gates GA4 (consent mode v2), and the privacy policy (R2f) names Google Analytics.
+- **Errors:** Sentry (free tier) or Vercel's log drains for client and server errors, with source maps uploaded and no user content in the error payloads.
+- **Later:** Bing Webmaster Tools (it imports from Search Console), a Search Console and GA review routine (monthly: top queries, pages losing clicks, crawl errors), and public share pages for commentary that owners choose to publish (long-tail SEO, ties to L0).
+
+**Schema and architecture.** No database changes. Environment variables `NEXT_PUBLIC_GA_MEASUREMENT_ID`, `GOOGLE_SITE_VERIFICATION` and `SENTRY_DSN` go in Vercel. Search Console and Analytics are also connected to Austin's Google account in Grok Bot, so property creation, sitemap submission and reporting can be done from there.
+
 ## R3 — Commentary and footnotes
 
 **Scope.** On each verse, members with edit access write more than one commentary. Each commentary has its own footnotes. Viewers can read them and cannot change them.
