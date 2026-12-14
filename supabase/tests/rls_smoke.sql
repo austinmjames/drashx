@@ -598,6 +598,66 @@ begin
   if (select count(*) from public.sections where kind <> 'parashah') <> 6 then
     raise exception 'anonymous client cannot read the section tree';
   end if;
+  if (select count(*) from public.categories where parent_id is null) <> 12 then
+    raise exception 'anonymous client cannot read categories';
+  end if;
+  if (select count(*) from public.category_religions) <> 17 then
+    raise exception 'anonymous client cannot read category religions';
+  end if;
+  if exists (select 1 from public.books where category_id is null) then
+    raise exception 'a book is missing its category';
+  end if;
+end $$;
+
+do $$
+begin
+  perform 1 from public.user_library_items;
+  raise exception 'anonymous client read library items';
+exception
+  when insufficient_privilege then
+    null;
+end $$;
+
+reset role;
+set role service_role;
+
+insert into public.user_library_items (user_id, book_id, action)
+select '22222222-2222-4222-8222-222222222222', id, 'include'
+from public.books
+where slug = 'exodus';
+
+reset role;
+select set_config('request.jwt.claim.sub', '11111111-1111-4111-8111-111111111111', false);
+set role authenticated;
+
+insert into public.user_library_items (user_id, book_id, action)
+select '11111111-1111-4111-8111-111111111111', id, 'exclude'
+from public.books
+where slug = 'genesis';
+
+do $$
+begin
+  if (select count(*) from public.user_library_items) <> 1 then
+    raise exception 'library rows leaked across users';
+  end if;
+  if (select action from public.user_library_items) <> 'exclude' then
+    raise exception 'library row was not the caller''s own exclude';
+  end if;
+end $$;
+
+do $$
+begin
+  insert into public.user_library_items (user_id, book_id, action)
+  select '22222222-2222-4222-8222-222222222222', id, 'include'
+  from public.books
+  where slug = 'leviticus';
+  raise exception 'cross-user library insert was accepted';
+exception
+  when others then
+    if sqlerrm = 'cross-user library insert was accepted'
+      or sqlerrm not like '%row-level security%' then
+      raise;
+    end if;
 end $$;
 
 reset role;

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ReaderSkeleton } from "@/app/components/reader-skeleton";
+import { currentLibrary } from "@/lib/library-session";
 import { parseVerseQuery } from "@/lib/reader-types";
 import { findCatalogBook, loadChapter, pickerDivisions } from "@/lib/scripture";
 import { Reader } from "./reader";
@@ -47,17 +48,21 @@ async function Chapter({
   const { book, chapter } = await params;
   const query = await searchParams;
   const number = Number(chapter);
-  const loaded = await loadChapter(book, number);
+  const library = await currentLibrary();
+  const loaded = await loadChapter(book, number, library.bookSlugs);
   if (!loaded) notFound();
   const verse = typeof query.v === "string" ? query.v : undefined;
+  const inLibrary = library.bookSlugs.includes(loaded.slug);
 
   return (
     <main className="flex flex-1 flex-col">
       <Reader
         key={`${loaded.slug}-${loaded.chapter}-${verse ?? ""}`}
         initial={loaded}
-        divisions={pickerDivisions()}
+        divisions={pickerDivisions(library.bookSlugs)}
         highlight={parseVerseQuery(verse)}
+        inLibrary={inLibrary}
+        signedIn={library.signedIn}
       />
     </main>
   );

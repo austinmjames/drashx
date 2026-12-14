@@ -116,6 +116,9 @@ async function HomeActions() {
         <Link href="/read/genesis/1" className="rounded border border-zinc-300 px-4 py-2 text-sm dark:border-zinc-700">
           Read
         </Link>
+        <Link href="/browse" className="inline-flex min-h-11 items-center px-2 text-sm">
+          Browse
+        </Link>
         <span className="text-sm text-zinc-500">{user.email}</span>
       </div>
     );
@@ -137,6 +140,9 @@ async function HomeActions() {
       </Link>
       <Link href="/read/genesis/1" className="px-2 py-2 text-sm">
         Read
+      </Link>
+      <Link href="/browse" className="inline-flex min-h-11 items-center px-2 text-sm">
+        Browse
       </Link>
     </div>
   );
