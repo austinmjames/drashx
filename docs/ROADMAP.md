@@ -286,35 +286,65 @@ After R3. Collaborators talk about a commentary without changing the note that w
 - The base rows in `verse_translations` stay the untouched JPS 1917 or World English Bible.
 - On a phone, an editor can change one verse. Editing many verses at once is the desktop control.
 
+**Translation footnotes (Austin, Dec 13, 2026).** An editor can add footnotes to a verse's translation, the same way a commentary has footnotes (R3). R6 exports the translation with these footnotes.
+
+- An editor can add, edit, reorder and delete footnotes on one verse's translation, and insert a footnote marker in the verse text. The control is the same footnote editor as commentary footnotes.
+- The translation text marks footnotes with `{{fn:N}}`, where `N` is the footnote's `sort_order`, as in commentary. The displayed number is assigned when the footnote is shown, on screen per verse and in print per page.
+- A viewer sees translation footnotes and cannot add or change them.
+- Translation footnotes show in the reader under the project's English for that verse, and in the R6 export on the page that holds the verse's translation.
+- Deleting a marker from the text does not silently delete the footnote. The editor offers to remove the orphaned footnote.
+- Editing or re-seeding a verse's English does not drop its footnotes. Seeding a book from the base translation creates no footnotes.
+- On a phone, an editor can add and edit a footnote on one verse.
+
 **Schema and architecture.** Uses `project_verse_translations` and `seed_project_book`, which inserts with `on conflict do nothing`. Depends on R2 so there is a chapter to edit. The column already exists; this release is the editor.
+
+Translation footnotes get a new table, `translation_footnotes`, shaped like `commentary_footnotes`: `id`, `project_id`, `verse_id`, `sort_order` (at least 1, unique per project and verse), `body` (not blank), `updated_by` and `updated_at`, with a foreign key `(project_id, verse_id)` to `project_verse_translations` `on delete cascade`. A separate table, rather than a JSON column on `project_verse_translations`, keeps the same row model, Realtime publication and RLS rules as `commentary_footnotes`: project members read, editors write. `project_verse_translations.body` stays text and may contain `{{fn:N}}`. If R5 has already shipped without footnotes, this ships as a small follow-up (R5a) before R6.
 
 ## R6 — KDP hardcover export (choice of size and margins)
 
-**Scope.** Export a print-ready PDF at the KDP hardcover trim of 7 × 10 inches. The user chooses which books and chapters to include, and which of these layers to include, in any combination:
-
-- translation only
-- commentary only (with its footnotes)
-- commentary and translation
-- original text, translation, and commentary (with footnotes)
+**Scope.** Export a print-ready PDF at the KDP hardcover trim of 7 × 10 inches. The user chooses what to export (the original language, the translation with its footnotes, the commentary with its footnotes), the range, which verses, and the layout, as described under Export options. Any non-empty combination of the three content choices is allowed, which covers the earlier set of translation only, commentary only (with its footnotes), commentary and translation, and original text, translation and commentary (with footnotes).
 
 **Export options (Austin, Dec 13, 2026).** The user also picks:
 
 - **Book size:** any KDP hardcover trim: 5.5 × 8.5, 6 × 9, 6.14 × 9.21, 7 × 10 (default, closest to the Stone Chumash) and 8.25 × 11 inches.
 - **Margins:** **Standard** (default; the style guide's roomier book margins: 0.75 in outside, 0.75–0.85 in top and bottom, inside gutter 0.85 / 0.95 / 1.05 / 1.15 in by page-count band) or **Minimal** (KDP minimums, fewer pages and a lower print cost: 0.5 in outside, top and bottom, gutter 0.375 / 0.5 / 0.625 / 0.75 in by page-count band).
 
-The export preview shows the estimated page count for the chosen size and margins before rendering. If the composed book is under 75 pages or over 550 pages, the export warns that it falls outside KDP hardcover limits. The gutter follows the page-count steps for the chosen margin preset.
+The user also chooses what goes into the book and how it is laid out:
+
+1. **Original language:** on or off. Hebrew for the Tanakh, Greek for the New Testament.
+2. **Translation, with its footnotes:** on or off. The project's edited English (R5), with its translation footnotes (R5).
+3. **Commentary, with its footnotes:** on or off. Every commentary on the verse in its saved order (R3, R4), with each note's footnotes.
+4. **Range:** the whole project, one book, or a chapter range within a book (for example Genesis 1–11). A range that crosses books is a later convenience.
+5. **Verses:** **only verses with commentary**, which prints just the verses that have at least one commentary in the project, or **all verses** (default) in the range.
+6. **Layout:**
+   - **Stacked** (default): for each verse, the original, then the translation, then the commentary, in that order, leaving out whatever is turned off.
+   - **Facing pages, translation and original:** the translation on the left page (verso) and the original language on the right page (recto) of the same spread.
+   - **Facing pages, verses and commentary:** the verses, with their original and translation as turned on, on the left page, and all the commentary for that spread's verses on the right page.
+   - In every layout, each footnote is printed at the bottom of the page where its marker appears.
+
+**Chunks.** R6 may ship in two chunks. **R6a** ships the stacked layout with all the content, range, verse and size and margin options. **R6b** ships the two facing layouts. If the facing layouts are ready with R6a, they ship together.
+
+The export preview shows the estimated page count for the chosen size, margins, content, range, verses and layout before rendering. If the composed book is under 75 pages or over 550 pages, the export warns that it falls outside KDP hardcover limits. The gutter follows the page-count steps for the chosen margin preset.
 
 **Acceptance.**
 
-- The four combinations above each produce a PDF at the chosen trim size with no bleed, in both margin presets.
+- Every allowed combination of the three content choices, in the stacked layout, produces a PDF at the chosen trim size with no bleed, in both margin presets. With all three off, the export button is disabled and says to turn on at least one.
 - Changing the size or margins updates the page estimate, and the PDF page size and margins match the choice exactly (checked by `scripts/verify-print.ts` for every trim and preset).
-- Deselecting a book or a chapter omits it. Selecting a chapter includes its verses and, when commentary is on, the notes and footnotes for those verses.
+- The range limits the book: whole project, one book, or a chapter range (first through last chapter, inclusive). Book and chapter introductions (R3) appear at the start of the books and chapters that are included.
+- "Only verses with commentary" leaves out verses with no commentary in the project. "All verses" includes every verse in the range. When commentary is off, "only verses with commentary" still filters by whether a verse has commentary.
+- In stacked layout, each verse prints the original, then the translation with its footnote markers, then the commentary, skipping content that is off.
+- In the facing translation and original layout, every spread has the translation on the left page and the original on the right, and both pages of a spread cover the same verses, in the same order. When one side runs longer, the other side leaves space rather than moving on to later verses. The first content page of a spread is a left page; a blank page is inserted if needed.
+- In the facing verses and commentary layout, the right page holds the commentary for exactly the verses on the left page of that spread. Commentary that does not fit continues on the right page of the next spread. The left page of that next spread repeats the verses whose commentary is still continuing, so every page of commentary faces the verses it belongs to, and new verses start on the left only after that commentary is finished. A spread whose verses have no commentary has a right page that says so or is left blank, consistently.
+- Footnotes are printed at the bottom of the page that holds their marker: translation footnotes on the translation's page, commentary footnotes on the commentary's page. In the facing layouts, the left and right pages each carry their own footnote band. If footnotes push a marker to the next page, the footnote moves with it.
+- Hebrew is set right to left, both as a verse block and inside an English sentence, and polytonic Greek is shaped. The fonts are embedded.
+- A layout that needs content that is turned off is disabled in the UI with a short explanation next to it: facing translation and original needs both the translation and the original language on; facing verses and commentary needs commentary on and at least one of the original language or the translation on. If a change turns off content a chosen layout needs, the layout falls back to stacked and says why.
+- Changing the content, range, verses or layout updates the page estimate, as size and margins do. `scripts/verify-print.ts` gains checks for the layouts: each layout's page pairing (left and right pages of a facing spread name the same verse range), footnotes on the page of their marker, the disabled combinations, and an estimate that changes with content, range and layout.
+- The translation footnotes come from R5. If R6 ships before translation footnotes exist, the translation exports without them and R6 picks them up when they land.
 - A result under 75 pages warns that KDP hardcover needs at least 75. A result over 550 pages warns that the book has to be split. The warning names the page count.
-- Hebrew inside an English sentence and polytonic Greek are shaped, and the fonts are embedded.
 - Footnote numbers are assigned for the page. They are not read from a stored glyph.
-- Choosing books, chapters, layers, size and margins, and starting the export, is a desktop screen. A phone does not have to run that setup.
+- Choosing content, range, verses, layout, size and margins, and starting the export, is a desktop screen. A phone does not have to run that setup.
 
-**Schema and architecture.** Reads `verses.original_text`, `project_verse_translations`, `commentaries`, and `commentary_footnotes`, limited by `project_books` and the chosen chapters. `lib/print.ts` holds one preset per KDP hardcover trim, each with Standard and Minimal margin tables and the 75–550 page warning. The current `kdp-hardcover-7x10` minimum table becomes the 7 × 10 Minimal preset. The chosen size and margins are saved per project as the default for the next export. The page composer (measure-and-repeat in Chromium, then Playwright) is this release. Depends on R3 and R5 for the layers a full export includes. No new table is required for the first export.
+**Schema and architecture.** Reads `verses.original_text`, `project_verse_translations`, `translation_footnotes` (R5), `commentaries`, and `commentary_footnotes`, limited by `project_books` and the chosen range. `lib/print.ts` holds one preset per KDP hardcover trim, each with Standard and Minimal margin tables and the 75–550 page warning. The current `kdp-hardcover-7x10` minimum table becomes the 7 × 10 Minimal preset. `lib/print.ts` also names the three layouts (`stacked`, `facing-translation-original`, `facing-verses-commentary`) and which content each one needs. All export settings (content, range, verses, layout, size and margins) are saved per project as the default for the next export, in one `projects.export_settings` JSON column; members can read it and editors can change it. The page composer (measure-and-repeat in Chromium, then Playwright) is this release. Facing layouts compose one spread at a time, so both pages settle on the same verse range. Depends on R3 and R5 for the layers a full export includes. No new table is required for the first export.
 
 ## Later
 
