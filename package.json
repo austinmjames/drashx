@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "tsx scripts/verify-texts.ts && tsx scripts/verify-print.ts && tsx scripts/verify-references.ts && tsx scripts/verify-tokens.ts && tsx scripts/verify-hebrew-display.ts && tsx scripts/verify-sheet-motion.ts && tsx scripts/verify-word-study-card.ts && tsx scripts/verify-transliterate.ts && tsx scripts/verify-legal.ts && tsx scripts/verify-library.ts",
+    "test": "tsx scripts/verify-texts.ts && tsx scripts/verify-print.ts && tsx scripts/verify-references.ts && tsx scripts/verify-tokens.ts && tsx scripts/verify-hebrew-display.ts && tsx scripts/verify-sheet-motion.ts && tsx scripts/verify-word-study-card.ts && tsx scripts/verify-transliterate.ts && tsx scripts/verify-legal.ts && tsx scripts/verify-profile.ts && tsx scripts/verify-library.ts",
     "import:texts": "tsx scripts/import-texts.ts",
     "load:tokens": "tsx scripts/load-tokens.ts",
     "test:schema": "bash scripts/test-schema.sh"

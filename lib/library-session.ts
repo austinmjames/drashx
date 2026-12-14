@@ -10,6 +10,7 @@ import {
   type LibraryItem,
   type Religion,
 } from "@/lib/library";
+import { loadOwnProfile } from "@/lib/profile-db";
 import { supabaseEnv } from "@/lib/supabase/env";
 import { currentUser } from "@/lib/supabase/server";
 
@@ -52,18 +53,11 @@ function relationMissing(error: { code?: string; message?: string } | null): boo
   );
 }
 
-/**
- * Read religion without assuming R2d has shipped. A missing table or column
- * falls through. An explicit empty column stays empty (Tanakh only) and does
- * not revive a stale auth-metadata value.
- */
+/** Religion comes from `profiles.religion`. A blank or unreadable row stays Tanakh-only. */
 export async function readProfileReligion(supabase: Supabase, user: User): Promise<Religion | null> {
-  const metadata = isReligion(user.user_metadata?.religion) ? user.user_metadata.religion : null;
-  const { data, error } = await supabase.from("profiles").select("religion").eq("id", user.id).maybeSingle();
-  if (error) return metadata;
-  const column = (data as { religion?: unknown } | null)?.religion;
-  if (isReligion(column)) return column;
-  return null;
+  const loaded = await loadOwnProfile(supabase, user.id);
+  if (!loaded.ok) return null;
+  return loaded.profile.religion;
 }
 
 async function readLibraryRows(

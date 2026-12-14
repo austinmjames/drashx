@@ -1,12 +1,11 @@
 import Link from "next/link";
+import { ProfileMenu } from "@/app/components/profile-menu";
 import { ReferenceSearch } from "@/app/components/reference-search";
+import { loadAccountShell } from "@/lib/account-shell";
 import { currentLibrary } from "@/lib/library-session";
-import { supabaseEnv } from "@/lib/supabase/env";
-import { currentUser } from "@/lib/supabase/server";
 
 export async function SiteHeader() {
-  const configured = supabaseEnv().configured;
-  const { user } = configured ? await currentUser() : { user: null };
+  const account = await loadAccountShell();
   const library = await currentLibrary();
 
   return (
@@ -22,17 +21,12 @@ export async function SiteHeader() {
           <Link href="/read/genesis/1" className="inline-flex min-h-11 items-center">
             Read
           </Link>
-          {user ? (
+          {account.signedIn ? (
             <>
               <Link href="/projects" className="inline-flex min-h-11 items-center">
                 Projects
               </Link>
-              <span className="hidden text-zinc-500 lg:inline">{user.email}</span>
-              <form action="/auth/sign-out" method="post">
-                <button type="submit" className="inline-flex min-h-11 items-center">
-                  Log out
-                </button>
-              </form>
+              <ProfileMenu fullName={account.fullName} email={account.email} />
             </>
           ) : (
             <>

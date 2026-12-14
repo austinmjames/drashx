@@ -1,0 +1,168 @@
+"use client";
+
+import { LogOut, SlidersHorizontal, User, X } from "lucide-react";
+import Link from "next/link";
+import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
+import { ProfileInitials } from "@/app/components/account-fields";
+import { profileInitials } from "@/lib/profile";
+
+const itemClass =
+  "flex min-h-11 w-full items-center gap-3 px-3 text-left text-sm font-medium text-fg-primary hover:bg-surface-elevated focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring";
+
+function usePhone(): boolean {
+  return useSyncExternalStore(
+    (onChange) => {
+      const media = window.matchMedia("(max-width: 767px)");
+      media.addEventListener("change", onChange);
+      return () => media.removeEventListener("change", onChange);
+    },
+    () => window.matchMedia("(max-width: 767px)").matches,
+    () => true,
+  );
+}
+
+/**
+ * Profile, Settings, and Log out. Phones open a bottom sheet. Wider screens
+ * get a menu under the initials button.
+ */
+export function ProfileMenu({ fullName, email }: { fullName: string | null; email: string | null }) {
+  const phone = usePhone();
+  const [open, setOpen] = useState(false);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const titleId = useId();
+  const initials = profileInitials(fullName, email);
+  const label = fullName ? `Account menu for ${fullName}` : "Account menu";
+
+  function close() {
+    setOpen(false);
+  }
+
+  useEffect(() => {
+    if (!open) return;
+    const returnTo = triggerRef.current;
+    const root = panelRef.current;
+    const focusable = () =>
+      root
+        ? [...root.querySelectorAll<HTMLElement>("a[href], button:not([disabled])")].filter(
+            (element) => element.tabIndex !== -1,
+          )
+        : [];
+    focusable()[0]?.focus();
+    function onKey(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        close();
+        return;
+      }
+      if (event.key !== "Tab" || !root) return;
+      const items = focusable();
+      if (items.length === 0) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+    function onPointerDown(event: PointerEvent) {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      if (target.closest("[data-profile-menu]")) return;
+      close();
+    }
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onPointerDown);
+    const previousOverflow = document.body.style.overflow;
+    if (phone) document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.body.style.overflow = previousOverflow;
+      returnTo?.focus();
+    };
+  }, [open, phone]);
+
+  const actions = (
+    <div className="flex flex-col py-1">
+      <Link href="/account" className={itemClass} onClick={close}>
+        <User className="size-4" strokeWidth={1.5} aria-hidden />
+        Profile
+      </Link>
+      <Link href="/settings" className={itemClass} onClick={close}>
+        <SlidersHorizontal className="size-4" strokeWidth={1.5} aria-hidden />
+        Settings
+      </Link>
+      <form action="/auth/sign-out" method="post">
+        <button type="submit" className={itemClass}>
+          <LogOut className="size-4" strokeWidth={1.5} aria-hidden />
+          Log out
+        </button>
+      </form>
+    </div>
+  );
+
+  const panel = (
+    <div
+      ref={panelRef}
+      id="account-menu"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby={titleId}
+      data-profile-menu
+      className={
+        phone
+          ? "fixed inset-x-0 bottom-0 z-50 rounded-t-2xl border-t border-border-strong bg-surface pb-[max(0.5rem,env(safe-area-inset-bottom))] text-fg-primary"
+          : "absolute right-0 z-40 mt-2 w-56 rounded border border-border-strong bg-surface text-fg-primary"
+      }
+    >
+      <div className={phone ? "flex items-center justify-between gap-3 px-4 pt-4 pb-2" : "sr-only"}>
+        <h2 id={titleId} className="font-display text-[20px] leading-[1.35] font-semibold">
+          Account
+        </h2>
+        {phone ? (
+          <button
+            type="button"
+            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+            aria-label="Close account menu"
+            onClick={close}
+          >
+            <X className="size-4" strokeWidth={1.5} aria-hidden />
+          </button>
+        ) : null}
+      </div>
+      {actions}
+    </div>
+  );
+
+  return (
+    <div className="relative" data-profile-menu>
+      <button
+        ref={triggerRef}
+        type="button"
+        className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+        aria-expanded={open}
+        aria-controls="account-menu"
+        aria-haspopup="dialog"
+        aria-label={label}
+        onClick={() => setOpen((current) => !current)}
+      >
+        <ProfileInitials initials={initials} />
+      </button>
+      {open && phone
+        ? createPortal(
+            <>
+              <button type="button" className="fixed inset-0 z-40 bg-inverted/40" aria-label="Close account menu" onClick={close} />
+              {panel}
+            </>,
+            document.body,
+          )
+        : null}
+      {open && !phone ? panel : null}
+    </div>
+  );
+}

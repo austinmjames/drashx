@@ -727,3 +727,143 @@ begin
 end $$;
 
 reset role;
+
+-- Profiles are visible and writable only by the account that owns the row.
+-- Religion on another account must stay hidden.
+
+insert into auth.users (id, raw_user_meta_data) values
+  (
+    '77777777-7777-4777-8777-777777777777',
+    '{"full_name":"  Rivka   Cohen  ","religion":"Jewish","profile_details_seen":"true"}'::jsonb
+  ),
+  (
+    '88888888-8888-4888-8888-888888888888',
+    '{"full_name":"   ","religion":"Jedi"}'::jsonb
+  );
+
+do $$
+declare
+  row public.profiles%rowtype;
+begin
+  select * into row from public.profiles where id = '77777777-7777-4777-8777-777777777777';
+  if row.full_name is distinct from 'Rivka Cohen' then
+    raise exception 'trigger did not copy the display name, got %', row.full_name;
+  end if;
+  if row.religion is distinct from 'Jewish' then
+    raise exception 'trigger did not copy religion, got %', row.religion;
+  end if;
+  if row.details_prompted_at is null then
+    raise exception 'signup should mark the profile prompt seen';
+  end if;
+
+  select * into row from public.profiles where id = '88888888-8888-4888-8888-888888888888';
+  if row.full_name is not null or row.religion is not null then
+    raise exception 'invalid signup metadata was stored';
+  end if;
+  if row.details_prompted_at is not null then
+    raise exception 'a blank signup should still be prompted';
+  end if;
+
+  if (select count(*) from public.profiles where id = '22222222-2222-4222-8222-222222222222') <> 1 then
+    raise exception 'an existing account did not get a profile row';
+  end if;
+end $$;
+
+set role anon;
+
+do $$
+begin
+  begin
+    perform 1 from public.profiles;
+    raise exception 'anonymous client can read profiles';
+  exception
+    when insufficient_privilege then
+      null;
+  end;
+  begin
+    insert into public.profiles (id) values ('77777777-7777-4777-8777-777777777777');
+    raise exception 'anonymous client inserted a profile';
+  exception
+    when insufficient_privilege then
+      null;
+    when others then
+      if sqlerrm = 'anonymous client inserted a profile' then
+        raise;
+      end if;
+  end;
+end $$;
+
+reset role;
+
+select set_config('request.jwt.claim.sub', '22222222-2222-4222-8222-222222222222', false);
+select set_config('request.jwt.claims', '{"email":"editor@example.com"}', false);
+set role authenticated;
+
+do $$
+begin
+  if (select count(*) from public.profiles) <> 1 then
+    raise exception 'profile visibility was %', (select count(*) from public.profiles);
+  end if;
+  if (select count(*) from public.profiles where religion = 'Jewish') <> 0 then
+    raise exception 'another account religion was visible';
+  end if;
+  if (select count(*) from public.profiles where id <> (select auth.uid())) <> 0 then
+    raise exception 'editor read another profile';
+  end if;
+
+  update public.profiles
+  set full_name = 'Editor Name'
+  where id = (select auth.uid());
+  if not found then
+    raise exception 'could not update own profile';
+  end if;
+
+  update public.profiles
+  set full_name = 'Stolen'
+  where id = '77777777-7777-4777-8777-777777777777';
+  if found then
+    raise exception 'updated another profile';
+  end if;
+
+  begin
+    update public.profiles
+    set religion = 'Jedi'
+    where id = (select auth.uid());
+    raise exception 'invalid religion was stored';
+  exception
+    when check_violation then
+      null;
+  end;
+
+  begin
+    update public.profiles
+    set reader_prefs = '[]'::jsonb
+    where id = (select auth.uid());
+    raise exception 'array prefs were stored';
+  exception
+    when check_violation then
+      null;
+  end;
+
+  update public.profiles
+  set reader_prefs = '{"theme":"dark"}'::jsonb
+  where id = (select auth.uid());
+  if not found then
+    raise exception 'could not store reader prefs';
+  end if;
+
+  begin
+    update public.profiles
+    set id = '77777777-7777-4777-8777-777777777777'
+    where id = (select auth.uid());
+    raise exception 'profile id change was accepted';
+  exception
+    when others then
+      if sqlerrm = 'profile id change was accepted'
+        or sqlerrm not like '%profile id cannot be changed%' then
+        raise;
+      end if;
+  end;
+end $$;
+
+reset role;
