@@ -17,7 +17,8 @@ The old `austinmjames/drashx` app already downloads the Open Scriptures Hebrew B
 ```
 app/                         Next.js UI, including /read/[book]/[chapter]
 docs/ARCHITECTURE.md         this document
-docs/ROADMAP.md              release order and acceptance criteria
+docs/ROADMAP.md              one-line milestone index
+docs/specs/                  scope, acceptance, and schema per milestone
 lib/references.ts            shared passage parser (search now, commentary links in R3)
 data/book-aliases.ts         names each book goes by
 data/parashot.ts             54 weekly portion boundaries
@@ -179,7 +180,7 @@ There is no bleed. The user picks **Standard** or **Minimal** margins. Minimal f
 
 ## Roadmap
 
-Release order, scope, and acceptance criteria are in [ROADMAP.md](ROADMAP.md).
+The one-line index is in [ROADMAP.md](ROADMAP.md). Scope, acceptance, and schema are in [specs/](specs/).
 
 ## Environment
 
