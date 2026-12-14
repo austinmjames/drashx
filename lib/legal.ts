@@ -1,15 +1,18 @@
 /**
  * DRAFT legal copy for a lawyer to review before paid tiers launch.
  * This is not legal advice. The draft marker stays in this comment and is
- * not rendered on the page. Unknown facts are [Placeholder: ...] strings.
- * Do not invent an address, a registration number, or a contact.
+ * not rendered on the page.
  *
  * Attributions track docs/ATTRIBUTION.md and data/texts/NOTICE.md.
- * The seed in supabase/migrations must use the same version and body.
+ * Current required versions are seeded in
+ * supabase/migrations/20261214200000_legal_document_details.sql
+ * and must match documentBody().
  */
 
-export const LEGAL_VERSION = "2026-12-14";
-export const LEGAL_PUBLISHED_AT = "2026-12-14T00:00:00.000Z";
+export const LEGAL_VERSION = "2026-12-14.2";
+export const LEGAL_PUBLISHED_AT = "2026-12-14T18:00:00.000Z";
+const ATTRIBUTIONS_VERSION = "2026-12-14";
+const ATTRIBUTIONS_PUBLISHED_AT = "2026-12-14T00:00:00.000Z";
 
 /** Visible checkbox sentence. The words Terms and Privacy Policy are links. */
 export const LEGAL_CHECKBOX_TEXT = "I agree to the Terms and Privacy Policy";
@@ -36,10 +39,7 @@ export type AcceptanceRecord = {
   version: string;
 };
 
-const contact = "[Placeholder: contact email]";
-const address = "[Placeholder: postal address]";
-const entity = "[Placeholder: legal entity name, if different from Austin James]";
-const law = "[Placeholder: governing law and courts]";
+const contact = "admin@drashx.com";
 
 export const LEGAL_DOCUMENTS: LegalDocument[] = [
   {
@@ -52,8 +52,7 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
       {
         heading: "Who runs this site",
         paragraphs: [
-          "DrashX is a small collaborative Bible commentary site at https://www.drashx.com. It is run by Austin James.",
-          `${entity}. ${address}.`,
+          "DrashX is a small collaborative Bible commentary site at https://www.drashx.com. DrashX operates the site.",
         ],
       },
       {
@@ -108,14 +107,13 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
       {
         heading: "Deleting your account and a copy of your data",
         paragraphs: [
-          `You can ask us to delete your account and to send you a copy of the personal data and commentary we hold for you. Write to ${contact}. We will delete the login and the profile. We will delete or detach the commentary tied to your account, and we will tell the project owner that those notes were removed.`,
-          `We may keep a record the law requires us to keep, such as a note of the deletion request. ${address}.`,
+          `You can ask us to delete your account and to send you a copy of the personal data and commentary we hold for you. Email ${contact}. We will delete the login and the profile. We will delete or detach the commentary tied to your account, and we will tell the project owner that those notes were removed. We may keep a record the law requires us to keep, such as a note of the deletion request.`,
         ],
       },
       {
         heading: "Copyright complaints",
         paragraphs: [
-          `If you believe something on DrashX infringes a copyright you hold, write to ${contact} and ${address}. Include the page address, what the work is, and a way to reach you. This is the contact for a DMCA notice. [Placeholder: name of the designated agent, if one is appointed].`,
+          `If you believe something on DrashX infringes a copyright you hold, email ${contact}. Include the link to the page, what the work is, and a way to reach you. This is the contact for a DMCA notice.`,
         ],
       },
       {
@@ -132,7 +130,9 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
       },
       {
         heading: "Contact",
-        paragraphs: [`Questions about these terms: ${contact}. ${law}.`],
+        paragraphs: [
+          `Questions about these terms: email ${contact}. These terms are governed by the law of the State of Texas, United States. Disputes are heard in the courts located in Texas.`,
+        ],
       },
     ],
   },
@@ -146,7 +146,7 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
       {
         heading: "Who we are",
         paragraphs: [
-          `This policy says what DrashX collects. The site is https://www.drashx.com and it is run by Austin James. ${entity}. ${address}.`,
+          "This policy says what DrashX collects. The site is https://www.drashx.com. DrashX operates it.",
         ],
       },
       {
@@ -199,8 +199,8 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
       {
         heading: "Deletion and a copy of your data",
         paragraphs: [
-          `To delete your account, or to ask for a copy of your data, write to ${contact}. Name the email address on the account. We will delete the login, the profile (including religion, if you provided it), and the acceptance records, except for a note the law requires us to keep.`,
-          `Commentary you wrote is deleted or detached from shared projects, and the project owner is told the notes were removed. ${address}.`,
+          `To delete your account, or to ask for a copy of your data, email ${contact}. Name the email address on the account. We will delete the login, the profile (including religion, if you provided it), and the acceptance records, except for a note the law requires us to keep.`,
+          "Commentary you wrote is deleted or detached from shared projects, and the project owner is told the notes were removed.",
         ],
       },
       {
@@ -218,7 +218,7 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
       {
         heading: "Contact",
         paragraphs: [
-          `Privacy questions, deletion requests, and copy requests: ${contact}. ${address}. [Placeholder: EU representative, if one is appointed].`,
+          `Privacy questions, deletion requests, and copy requests: email ${contact}.`,
         ],
       },
     ],
@@ -264,8 +264,8 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
   {
     slug: "attributions",
     title: "Attributions",
-    version: LEGAL_VERSION,
-    publishedAt: LEGAL_PUBLISHED_AT,
+    version: ATTRIBUTIONS_VERSION,
+    publishedAt: ATTRIBUTIONS_PUBLISHED_AT,
     requiresAcceptance: false,
     sections: [
       {
@@ -389,23 +389,16 @@ function safeLegalNext(value: string | null | undefined) {
   return value;
 }
 
-export type LegalToken =
-  | { kind: "text"; text: string }
-  | { kind: "placeholder"; text: string }
-  | { kind: "link"; href: string; text: string };
+export type LegalToken = { kind: "text"; text: string } | { kind: "link"; href: string; text: string };
 
-const LEGAL_TOKEN = /(\[Placeholder:[^\]]+\]|https?:\/\/[^\s)]+)/g;
+const LEGAL_TOKEN = /(https?:\/\/[^\s)]+)/g;
 const TRAILING_PUNCTUATION = /[.,;:]+$/;
 
-/** Splits a paragraph into text, placeholders, and links. Sentence punctuation stays outside the href. */
+/** Splits a paragraph into text and links. Sentence punctuation stays outside the href. */
 export function tokenizeLegalText(text: string): LegalToken[] {
   const tokens: LegalToken[] = [];
   for (const part of text.split(LEGAL_TOKEN)) {
     if (!part) continue;
-    if (part.startsWith("[Placeholder:") && part.endsWith("]")) {
-      tokens.push({ kind: "placeholder", text: part });
-      continue;
-    }
     if (part.startsWith("http://") || part.startsWith("https://")) {
       const trailing = part.match(TRAILING_PUNCTUATION)?.[0] ?? "";
       const href = part.slice(0, part.length - trailing.length);
