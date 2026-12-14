@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
+import { OriginalWords, WordStudy } from "@/app/components/word-study";
 import type { PickerDivision, ReaderChapter, VerseHighlight } from "@/lib/reader-types";
 
 type LayoutMode = "both" | "original" | "translation";
@@ -160,6 +161,7 @@ export function Reader({
   const picked = divisions.flatMap((division) => division.books).find((book) => book.osis === pickerBook);
 
   return (
+    <WordStudy>
     <div ref={rootRef} className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-4 pb-16 sm:px-6">
       <div className="sticky top-16 z-20 -mx-4 mb-6 border-b border-zinc-200 bg-white/95 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6 dark:border-zinc-800 dark:bg-zinc-950/95">
         <div className="flex flex-wrap items-center gap-2">
@@ -299,13 +301,13 @@ export function Reader({
                         verse.omittedInBase ? (
                           <p className="text-sm text-zinc-500">Not in the base critical edition.</p>
                         ) : (
-                          <p
+                          <OriginalWords
+                            osisId={verse.osisId}
+                            original={verse.original}
                             dir={chapter.direction}
                             lang={chapter.direction === "rtl" ? "he" : "grc"}
                             className={`${originalClass} text-xl leading-loose ${chapter.direction === "rtl" ? "text-right" : ""}`}
-                          >
-                            {verse.original}
-                          </p>
+                          />
                         )
                       ) : null}
                       {showEnglish ? (
@@ -331,7 +333,12 @@ export function Reader({
           and Logos Bible Software. English for the New Testament: World English Bible, public
           domain.
         </p>
+        <p>
+          Word study: Open Scriptures Hebrew morphology (CC BY 4.0) with the Strong Hebrew lexicon
+          (public domain). MorphGNT (CC BY-SA 3.0) with the Dodson Greek lexicon (public domain).
+        </p>
       </footer>
     </div>
+    </WordStudy>
   );
 }

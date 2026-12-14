@@ -1,0 +1,46 @@
+import { createClient } from "@supabase/supabase-js";
+import type { LexiconToken } from "@/lib/lexicon-types";
+import { supabaseEnv } from "@/lib/supabase/env";
+
+function textOrNull(value: unknown): string | null {
+  if (typeof value !== "string") return null;
+  const trimmed = value.trim();
+  return trimmed.length > 0 ? trimmed : null;
+}
+
+export async function loadVerseTokens(osisId: string): Promise<LexiconToken[]> {
+  const { url, key, configured } = supabaseEnv();
+  if (!configured) return [];
+  const supabase = createClient(url, key, {
+    auth: { persistSession: false, autoRefreshToken: false },
+  });
+  const verse = await supabase.from("verses").select("id").eq("osis_id", osisId).maybeSingle();
+  if (verse.error) throw new Error(verse.error.message);
+  if (!verse.data) return [];
+
+  const tokens = await supabase
+    .from("verse_tokens")
+    .select(
+      "position, surface, lemma, root, prefixes, suffixes, part_of_speech, gender, number, person, tense_or_stem, gloss, lexicon_id, morph_code",
+    )
+    .eq("verse_id", verse.data.id)
+    .order("position");
+  if (tokens.error) throw new Error(tokens.error.message);
+
+  return (tokens.data ?? []).map((row) => ({
+    position: Number(row.position),
+    surface: String(row.surface ?? ""),
+    lemma: textOrNull(row.lemma),
+    root: textOrNull(row.root),
+    prefixes: textOrNull(row.prefixes),
+    suffixes: textOrNull(row.suffixes),
+    partOfSpeech: textOrNull(row.part_of_speech),
+    gender: textOrNull(row.gender),
+    number: textOrNull(row.number),
+    person: textOrNull(row.person),
+    tenseOrStem: textOrNull(row.tense_or_stem),
+    gloss: textOrNull(row.gloss),
+    lexiconId: textOrNull(row.lexicon_id),
+    morphCode: textOrNull(row.morph_code),
+  }));
+}

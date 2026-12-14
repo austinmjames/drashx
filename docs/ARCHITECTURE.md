@@ -10,7 +10,7 @@ Next.js (App Router, TypeScript) on Vercel, and Supabase for Postgres, Auth, and
 
 Supabase is the right default. The data is relational (a verse belongs to a chapter, a commentary belongs to a verse and a project, a footnote belongs to a commentary), access is per project membership, and two people will edit the same verse at once. Postgres row-level security enforces the membership rules even if an app bug forgets a filter. Realtime covers the live updates. Auth covers email invites. The existing public site and the owner's other apps already use this pair, so the accounts and the hosting stay familiar.
 
-The old `austinmjames/drashx` app already downloads the Open Scriptures Hebrew Bible, JPS 1917 from Sefaria, and the World English Bible. This project keeps those sources. It does not keep that app's word-by-word morphology tables or its UI. Morphology can be a later table; commentary hangs on the verse. `tankahpro` and `digital-library-core` are Supabase starter kits and were not reused.
+The old `austinmjames/drashx` app already downloads the Open Scriptures Hebrew Bible, JPS 1917 from Sefaria, and the World English Bible. This project keeps those sources. Word study stores one decoded row per rendered word in `verse_tokens`. Commentary still hangs on the verse. `tankahpro` and `digital-library-core` are Supabase starter kits and were not reused.
 
 ## Repository
 
@@ -26,6 +26,8 @@ supabase/tests/              local auth stub and RLS smoke test
 scripts/import-texts.ts      download, parse, write data/texts
 scripts/verify-texts.ts      offline checks (npm test)
 scripts/load-supabase.ts     optional upsert, used with --load
+scripts/load-tokens.ts       word-study upsert, with --dry-run
+docs/ATTRIBUTION.md          licenses for the text and the lexicon data
 scripts/catalog.ts           book list, Jewish order for the Tanakh
 data/texts/                  committed Tanakh and New Testament JSON
 data/cache/                  raw downloads, gitignored
@@ -42,6 +44,8 @@ That biblical spine is three levels deep, which is the wrong shape for a corpus 
 `book_aliases` is one row per name a book goes by, with the alias as written and a normalized key. `lib/references.ts` and `data/book-aliases.ts` are the list the search box uses. `--load` upserts the same rows.
 
 `original_text` is the pointed Hebrew (vowels and cantillation kept) or the polytonic Greek. `omitted_in_base` marks a traditional verse number that the chosen critical edition does not print. SBLGNT omits Matthew 17:21, 18:11, and 23:14; the World English Bible still has them, so those rows exist with an empty Greek text and an English body. A project can comment on the omission.
+
+`verse_tokens` is one row per word of that stored text, ordered by `position` from zero. The surface is the word the reader already shows, including maqqef and punctuation. Lemma, root, prefixes, suffixes, part of speech, gender, number, person, tense or stem, gloss, a Strong's id, and the raw morph code are filled only when the source has them. The popover reads this table. It does not parse morphology in the browser. Anonymous clients can select the rows. Only the service role can write them. `scripts/load-tokens.ts` upserts them. `npm run load:tokens -- --dry-run` prints the counts and does not connect.
 
 Base English is global, not per project:
 

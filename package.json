@@ -7,14 +7,16 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "tsx scripts/verify-texts.ts && tsx scripts/verify-print.ts && tsx scripts/verify-references.ts",
+    "test": "tsx scripts/verify-texts.ts && tsx scripts/verify-print.ts && tsx scripts/verify-references.ts && tsx scripts/verify-tokens.ts",
     "import:texts": "tsx scripts/import-texts.ts",
+    "load:tokens": "tsx scripts/load-tokens.ts",
     "test:schema": "bash scripts/test-schema.sh"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.120.0",
     "fast-xml-parser": "^5.12.1",
+    "lucide-react": "^1.91.0",
     "next": "16.5.1",
     "react": "19.3.1",
     "react-dom": "19.3.1"

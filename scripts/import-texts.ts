@@ -461,6 +461,8 @@ async function main() {
       "not match that sample. SBLGNT does, except for a few spellings such as",
       "Φαρές where the sample prints Φάρες. See docs/ARCHITECTURE.md.",
       "",
+      "Word-study morphology and glosses are credited in docs/ATTRIBUTION.md.",
+      "",
     ].join("\n"),
   );
   console.log(`Wrote ${path.relative(ROOT, path.join(OUT, "manifest.json"))}`);
