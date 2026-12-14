@@ -1,5 +1,6 @@
 import { type EmailOtpType } from "@supabase/supabase-js";
 import { NextResponse } from "next/server";
+import { destinationAfterSignIn } from "@/lib/legal-gate";
 import { safeNextPath } from "@/lib/slug";
 import { createClient } from "@/lib/supabase/server";
 
@@ -17,19 +18,26 @@ export async function GET(request: Request) {
 
   if (code) {
     const { error } = await supabase.auth.exchangeCodeForSession(code);
-    if (!error) {
-      await supabase.rpc("accept_my_invites");
-      return NextResponse.redirect(new URL(next, url.origin));
-    }
+    if (!error) return finish(supabase, next, url.origin);
   }
 
   if (tokenHash && type) {
     const { error } = await supabase.auth.verifyOtp({ token_hash: tokenHash, type });
-    if (!error) {
-      await supabase.rpc("accept_my_invites");
-      return NextResponse.redirect(new URL(next, url.origin));
-    }
+    if (!error) return finish(supabase, next, url.origin);
   }
 
   return NextResponse.redirect(new URL("/login?error=confirm-failed", url.origin));
+}
+
+async function finish(
+  supabase: NonNullable<Awaited<ReturnType<typeof createClient>>>,
+  next: string,
+  origin: string,
+) {
+  const { data } = await supabase.auth.getUser();
+  if (!data.user) {
+    return NextResponse.redirect(new URL("/login?error=confirm-failed", origin));
+  }
+  const destination = await destinationAfterSignIn(supabase, data.user, next);
+  return NextResponse.redirect(new URL(destination, origin));
 }

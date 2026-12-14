@@ -1,6 +1,8 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { destinationAfterSignIn, recordCurrentLegalAcceptance } from "@/lib/legal-gate";
+import { agreedToLegal, legalAcceptanceMetadata, pathAfterAcceptance } from "@/lib/legal";
 import { requestOrigin } from "@/lib/origin";
 import { safeNextPath } from "@/lib/slug";
 import { createClient } from "@/lib/supabase/server";
@@ -19,24 +21,32 @@ export async function register(formData: FormData) {
 
   const email = emailOf(formData);
   const password = passwordOf(formData);
+  const next = pathAfterAcceptance(String(formData.get("next") ?? ""));
+  const back = `/register?next=${encodeURIComponent(next)}`;
   if (!email.includes("@") || password.length < 6) {
-    redirect("/register?error=invalid");
+    redirect(`${back}&error=invalid`);
+  }
+  if (!agreedToLegal(formData)) {
+    redirect(`${back}&error=terms`);
   }
 
   const origin = await requestOrigin();
-  const next = safeNextPath(String(formData.get("next") ?? ""));
   const { data, error } = await supabase.auth.signUp({
     email,
     password,
-    options: { emailRedirectTo: `${origin}/auth/confirm?next=${encodeURIComponent(next)}` },
+    options: {
+      emailRedirectTo: `${origin}/auth/confirm?next=${encodeURIComponent(next)}`,
+      data: { legal_acceptance: legalAcceptanceMetadata() },
+    },
   });
 
   if (error) {
-    redirect(`/register?error=${encodeURIComponent(error.message)}`);
+    redirect(`${back}&error=${encodeURIComponent(error.message)}`);
   }
-  if (data.session) {
-    await supabase.rpc("accept_my_invites");
-    redirect(next);
+  if (data.session && data.user) {
+    const saved = await recordCurrentLegalAcceptance(supabase, data.user.id);
+    if (saved) redirect(`/legal/accept?error=save&next=${encodeURIComponent(next)}`);
+    redirect(await destinationAfterSignIn(supabase, data.user, next));
   }
   redirect(`/login?notice=confirm&next=${encodeURIComponent(next)}`);
 }
@@ -48,10 +58,9 @@ export async function login(formData: FormData) {
   const email = emailOf(formData);
   const password = passwordOf(formData);
   const next = safeNextPath(String(formData.get("next") ?? ""));
-  const { error } = await supabase.auth.signInWithPassword({ email, password });
-  if (error) {
+  const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+  if (error || !data.user) {
     redirect(`/login?error=credentials&next=${encodeURIComponent(next)}`);
   }
-  await supabase.rpc("accept_my_invites");
-  redirect(next);
+  redirect(await destinationAfterSignIn(supabase, data.user, next));
 }

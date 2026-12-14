@@ -1,23 +1,12 @@
 import Link from "next/link";
-import { Suspense } from "react";
 import { register } from "@/app/actions/auth";
+import { LegalAgreement } from "@/app/components/legal-agreement";
+import { LegalFormError } from "@/app/components/legal-form-error";
 import { NotConfigured } from "@/app/components/not-configured";
 import { safeNextPath } from "@/lib/slug";
 import { supabaseEnv } from "@/lib/supabase/env";
 
-export default function RegisterPage({
-  searchParams,
-}: {
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
-}) {
-  return (
-    <Suspense fallback={<main className="mx-auto w-full max-w-md px-6 py-16">Loading…</main>}>
-      <RegisterForm searchParams={searchParams} />
-    </Suspense>
-  );
-}
-
-async function RegisterForm({
+export default async function RegisterPage({
   searchParams,
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
@@ -35,7 +24,10 @@ async function RegisterForm({
           Use a real email and a password of at least 6 characters.
         </p>
       ) : null}
-      {error && error !== "invalid" && error !== "not-configured" ? (
+      {error === "terms" ? (
+        <LegalFormError>Tick the box to agree to the Terms and Privacy Policy.</LegalFormError>
+      ) : null}
+      {error && error !== "invalid" && error !== "not-configured" && error !== "terms" ? (
         <p className="text-sm text-red-700 dark:text-red-400">{error}</p>
       ) : null}
       <form action={register} className="flex flex-col gap-4">
@@ -47,7 +39,7 @@ async function RegisterForm({
             type="email"
             required
             autoComplete="email"
-            className="rounded border border-zinc-300 px-3 py-2 dark:border-zinc-700 dark:bg-zinc-950"
+            className="min-h-11 rounded border border-zinc-300 px-3 py-2 dark:border-zinc-700 dark:bg-zinc-950"
           />
         </label>
         <label className="flex flex-col gap-1 text-sm">
@@ -58,22 +50,27 @@ async function RegisterForm({
             required
             minLength={6}
             autoComplete="new-password"
-            className="rounded border border-zinc-300 px-3 py-2 dark:border-zinc-700 dark:bg-zinc-950"
+            className="min-h-11 rounded border border-zinc-300 px-3 py-2 dark:border-zinc-700 dark:bg-zinc-950"
           />
         </label>
+        <LegalAgreement />
         <button
           type="submit"
-          className="rounded bg-zinc-900 px-4 py-2 text-sm text-white dark:bg-zinc-100 dark:text-zinc-900"
+          className="inline-flex min-h-11 items-center justify-center rounded-md bg-foreground px-4 text-sm font-medium text-background focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
         >
           Create account
         </button>
       </form>
       <p className="text-sm leading-6 text-zinc-600 dark:text-zinc-400">
         If email confirmation is on, you will get a message before you can log in. An invite
-        addressed to this email is accepted when the account is confirmed.
+        addressed to this email is accepted after you agree to the current Terms and Privacy
+        Policy.
       </p>
       <p className="text-sm">
-        <Link href={`/login?next=${encodeURIComponent(next)}`} className="underline">
+        <Link
+          href={`/login?next=${encodeURIComponent(next)}`}
+          className="inline-flex min-h-11 items-center underline"
+        >
           Already registered? Log in
         </Link>
       </p>
