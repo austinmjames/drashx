@@ -27,7 +27,6 @@ function usePhone(): boolean {
  * A phone opens this as a bottom sheet. Wider screens get a popover.
  */
 export function ReaderOptions() {
-  const prefs = useReaderPrefs();
   const phone = usePhone();
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -111,6 +110,43 @@ export function ReaderOptions() {
         </button>
       </div>
 
+      <ReaderOptionsFields />
+    </div>
+  );
+
+  return (
+    <div className="relative" data-reader-options>
+      <button
+        ref={triggerRef}
+        type="button"
+        className={`${control} text-fg-primary`}
+        aria-expanded={open}
+        aria-controls="reader-options"
+        aria-haspopup="dialog"
+        onClick={() => setOpen((current) => !current)}
+      >
+        <SlidersHorizontal className="size-4" strokeWidth={1.5} aria-hidden />
+        Options
+      </button>
+      {open && phone
+        ? createPortal(
+            <>
+              <button type="button" className="fixed inset-0 z-40 bg-inverted/40" aria-label="Close options" onClick={close} />
+              {panel}
+            </>,
+            document.body,
+          )
+        : null}
+      {open && !phone ? panel : null}
+    </div>
+  );
+}
+
+/** The same controls as the reader menu, inline on the settings page. */
+export function ReaderOptionsFields() {
+  const prefs = useReaderPrefs();
+  return (
+    <div>
       <StepControl
         label="Font size"
         step={prefs.fontStep}
@@ -176,33 +212,6 @@ export function ReaderOptions() {
         ]}
         onChange={(show) => updateReaderPrefs({ show })}
       />
-    </div>
-  );
-
-  return (
-    <div className="relative" data-reader-options>
-      <button
-        ref={triggerRef}
-        type="button"
-        className={`${control} text-fg-primary`}
-        aria-expanded={open}
-        aria-controls="reader-options"
-        aria-haspopup="dialog"
-        onClick={() => setOpen((current) => !current)}
-      >
-        <SlidersHorizontal className="size-4" strokeWidth={1.5} aria-hidden />
-        Options
-      </button>
-      {open && phone
-        ? createPortal(
-            <>
-              <button type="button" className="fixed inset-0 z-40 bg-inverted/40" aria-label="Close options" onClick={close} />
-              {panel}
-            </>,
-            document.body,
-          )
-        : null}
-      {open && !phone ? panel : null}
     </div>
   );
 }

@@ -1,6 +1,8 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { pathAfterAcceptance, pendingAcceptances, type AcceptanceRecord } from "./lib/legal";
+import { needsDetailsPrompt, pathAfterProfilePrompt } from "./lib/profile";
+import { loadOwnProfile } from "./lib/profile-db";
 import { supabaseEnv } from "./lib/supabase/env";
 
 function legalExempt(pathname: string) {
@@ -11,6 +13,18 @@ function legalExempt(pathname: string) {
     pathname.startsWith("/auth") ||
     pathname.startsWith("/api")
   );
+}
+
+function profileExempt(pathname: string) {
+  return pathname === "/account/details" || pathname.startsWith("/account/details/");
+}
+
+function redirectKeepingCookies(response: NextResponse, url: URL) {
+  const redirect = NextResponse.redirect(url);
+  for (const cookie of response.headers.getSetCookie()) {
+    redirect.headers.append("set-cookie", cookie);
+  }
+  return redirect;
 }
 
 export async function proxy(request: NextRequest) {
@@ -46,17 +60,24 @@ export async function proxy(request: NextRequest) {
   if (error) return response;
 
   const pending = pendingAcceptances((rows ?? []) as AcceptanceRecord[]);
-  if (pending.length === 0) return response;
-
-  const acceptUrl = request.nextUrl.clone();
-  acceptUrl.pathname = "/legal/accept";
-  acceptUrl.search = "";
-  acceptUrl.searchParams.set("next", pathAfterAcceptance(`${pathname}${search}`));
-  const redirect = NextResponse.redirect(acceptUrl);
-  for (const cookie of response.headers.getSetCookie()) {
-    redirect.headers.append("set-cookie", cookie);
+  if (pending.length > 0) {
+    const acceptUrl = request.nextUrl.clone();
+    acceptUrl.pathname = "/legal/accept";
+    acceptUrl.search = "";
+    acceptUrl.searchParams.set("next", pathAfterAcceptance(`${pathname}${search}`));
+    return redirectKeepingCookies(response, acceptUrl);
   }
-  return redirect;
+
+  if (profileExempt(pathname)) return response;
+
+  const profile = await loadOwnProfile(supabase, data.user.id);
+  if (!profile.ok || !needsDetailsPrompt(profile.profile)) return response;
+
+  const detailsUrl = request.nextUrl.clone();
+  detailsUrl.pathname = "/account/details";
+  detailsUrl.search = "";
+  detailsUrl.searchParams.set("next", pathAfterProfilePrompt(pathAfterAcceptance(`${pathname}${search}`)));
+  return redirectKeepingCookies(response, detailsUrl);
 }
 
 export const config = {

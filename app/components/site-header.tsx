@@ -1,11 +1,10 @@
 import Link from "next/link";
+import { ProfileMenu } from "@/app/components/profile-menu";
 import { ReferenceSearch } from "@/app/components/reference-search";
-import { supabaseEnv } from "@/lib/supabase/env";
-import { currentUser } from "@/lib/supabase/server";
+import { loadAccountShell } from "@/lib/account-shell";
 
 export async function SiteHeader() {
-  const configured = supabaseEnv().configured;
-  const { user } = configured ? await currentUser() : { user: null };
+  const account = await loadAccountShell();
 
   return (
     <header className="sticky top-0 z-30 border-b border-zinc-200 bg-white/95 backdrop-blur dark:border-zinc-800 dark:bg-zinc-950/95">
@@ -16,13 +15,10 @@ export async function SiteHeader() {
         <ReferenceSearch />
         <nav className="flex shrink-0 items-center gap-3 text-sm">
           <Link href="/read/genesis/1">Read</Link>
-          {user ? (
+          {account.signedIn ? (
             <>
               <Link href="/projects">Projects</Link>
-              <span className="hidden text-zinc-500 lg:inline">{user.email}</span>
-              <form action="/auth/sign-out" method="post">
-                <button type="submit">Log out</button>
-              </form>
+              <ProfileMenu fullName={account.fullName} email={account.email} />
             </>
           ) : (
             <>

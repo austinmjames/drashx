@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { destinationAfterSignIn, recordCurrentLegalAcceptance } from "@/lib/legal-gate";
 import { agreedToLegal, legalAcceptanceMetadata, pathAfterAcceptance } from "@/lib/legal";
 import { requestOrigin } from "@/lib/origin";
+import { normalizeFullName, profileSignupData, religionFromForm } from "@/lib/profile";
 import { safeNextPath } from "@/lib/slug";
 import { createClient } from "@/lib/supabase/server";
 
@@ -29,6 +30,14 @@ export async function register(formData: FormData) {
   if (!agreedToLegal(formData)) {
     redirect(`${back}&error=terms`);
   }
+  const name = normalizeFullName(formData.get("full_name"));
+  if ("error" in name) {
+    redirect(`${back}&error=${name.error === "long" ? "long" : "name"}`);
+  }
+  const religion = religionFromForm(formData.get("religion"));
+  if ("error" in religion) {
+    redirect(`${back}&error=religion`);
+  }
 
   const origin = await requestOrigin();
   const { data, error } = await supabase.auth.signUp({
@@ -36,7 +45,10 @@ export async function register(formData: FormData) {
     password,
     options: {
       emailRedirectTo: `${origin}/auth/confirm?next=${encodeURIComponent(next)}`,
-      data: { legal_acceptance: legalAcceptanceMetadata() },
+      data: {
+        legal_acceptance: legalAcceptanceMetadata(),
+        ...profileSignupData(name.name, religion.religion),
+      },
     },
   });
 
