@@ -300,6 +300,35 @@ After R3. Collaborators talk about a commentary without changing the note that w
 
 Translation footnotes get a new table, `translation_footnotes`, shaped like `commentary_footnotes`: `id`, `project_id`, `verse_id`, `sort_order` (at least 1, unique per project and verse), `body` (not blank), `updated_by` and `updated_at`, with a foreign key `(project_id, verse_id)` to `project_verse_translations` `on delete cascade`. A separate table, rather than a JSON column on `project_verse_translations`, keeps the same row model, Realtime publication and RLS rules as `commentary_footnotes`: project members read, editors write. `project_verse_translations.body` stays text and may contain `{{fn:N}}`. If R5 has already shipped without footnotes, this ships as a small follow-up (R5a) before R6.
 
+## R5b — Front and back matter pages
+
+Added Dec 13, 2026 (Austin, 6:42 PM). After R5 and before R6, which prints these pages. This is where the custom pages are written. R6 decides how they are printed.
+
+**Scope.** A project has an ordered list of front matter pages, printed before the commentary, and back matter pages, printed after it. Examples are an author page, a translator's prologue, a commentary prologue, an explanation of the method, a dedication, acknowledgments, and appendix articles. Each page has a title, a type and its own rich text.
+
+**Relationship to existing items.**
+
+- **Appendix articles.** The schema already has `articles` and `article_footnotes` (ARCHITECTURE.md: "Articles are the appendix"), but no release writes or prints them yet. The appendix becomes one kind of back matter. `project_pages` rows with `kind = appendix` are the appendix articles, so there is one editor and one list for everything at the end of the book. Any existing article rows are copied into `project_pages` as back matter in their `sort_order`, with their footnotes. After that, `articles` is no longer written to and can be dropped in a later migration.
+- **Introductions.** Book, chapter and parashah introductions (R3) stay where they are, attached to their book, chapter or parashah and printed at the start of that section. A front matter page of type "commentary introduction" or "translator's introduction" is a whole-book essay and is separate from them. Both use the same editor.
+- **Editor.** Pages use the same TipTap editor and JSON document format as commentary (R3), extended with the marks and nodes listed below, so the print composer walks one document format.
+
+**Page types.** Title page, copyright, dedication, author / about the author, preface / prologue, translator's introduction, commentary introduction, how to use this book, abbreviations, acknowledgments, appendix / article, glossary, bibliography, index (placeholder) and custom. A type suggests a section (title page, copyright and dedication default to front; acknowledgments, appendix, glossary, bibliography and index default to back) and a default heading, but an editor can move any page to the other section.
+
+**Acceptance.**
+
+- An editor can add a page to the front or back matter, choosing its type, and can rename, change the type of, move between front and back, reorder, and delete pages. Deleting asks for confirmation. On a desktop pages are dragged to reorder; on a phone, move up and move down.
+- Each page can be switched on or off for the export (`include_in_export`), and a page that is off stays saved and editable.
+- The editor supports headings (two levels under the page title), bold, italic, underline, bulleted and numbered lists, block quotes, footnotes, images, and Hebrew and Greek text. A run of Hebrew or Greek can be marked with its language, and a paragraph can be set right to left. Hebrew is right to left and Greek left to right, on screen and in print.
+- Footnotes on a page use the same footnote editor and `{{fn:N}}` markers as commentary and translation footnotes.
+- Images are uploaded by an editor (JPEG or PNG), stored per project, and need alt text. The export warns about an image whose resolution is below 300 dpi at its printed size.
+- A viewer can read every page and cannot add, edit, reorder or delete one. Someone outside the project cannot read them.
+- The pages can be read from a "Book pages" list on the project, in their export order, split into Front matter and Back matter.
+- Writing and ordering pages is a desktop screen. On a phone, pages can be read, and small text edits and move up and move down are allowed.
+- **Paid tiers.** When L3 starts enforcing plans, front and back matter pages follow the rule for intros (L0): authoring them is Pro. A Free project keeps the generated title and copyright pages in its export, and can read pages it already has, but cannot add or edit custom pages. A lapsed subscription never deletes pages. Until L3 ships, every project can author them, as with R1–R6 in general.
+- Phone layout and skeleton loaders as usual.
+
+**Schema and architecture.** Add `project_pages`: `id`, `project_id` (references `projects` on delete cascade), `section` (`front` or `back`), `position` (order within the section), `kind` (one of the page types above), `title`, `content` (TipTap JSON), `include_in_export` (boolean, default true), `start_on_recto` (boolean, default true), `source_article_id` (nullable, set when a row was copied from `articles`), `updated_by` and `updated_at`. There is no unique constraint on `position`, as with commentary order. Add `project_page_footnotes` (`page_id`, `sort_order`, `body`), shaped like `commentary_footnotes`, so footnotes stay rows and printed letters or numbers are assigned at export. Images go in a private Supabase Storage bucket `project-pages`, under the project id, with policies that let members read and editors write; the JSON stores the storage path, not a public URL. RLS: members read, editors (and owners) write, using `private.can_read` and `private.can_edit`. Both tables join the Realtime publication. Depends on R3 for the editor and footnote model. `scripts/test-schema.sh` gains the viewer and editor checks for `project_pages`.
+
 ## R6 — KDP hardcover export (choice of size and margins)
 
 **Scope.** Export a print-ready PDF at the KDP hardcover trim of 7 × 10 inches. The user chooses what to export (the original language, the translation with its footnotes, the commentary with its footnotes), the range, which verses, and the layout, as described under Export options. Any non-empty combination of the three content choices is allowed, which covers the earlier set of translation only, commentary only (with its footnotes), commentary and translation, and original text, translation and commentary (with footnotes).
@@ -322,7 +351,16 @@ The user also chooses what goes into the book and how it is laid out:
    - **Facing pages, verses and commentary:** the verses, with their original and translation as turned on, on the left page, and all the commentary for that spread's verses on the right page.
    - In every layout, each footnote is printed at the bottom of the page where its marker appears.
 
-**Chunks.** R6 may ship in two chunks. **R6a** ships the stacked layout with all the content, range, verse and size and margin options. **R6b** ships the two facing layouts. If the facing layouts are ready with R6a, they ship together.
+**Front and back matter (Austin, Dec 13, 2026).** R6 prints the pages written in R5b. The export setup lists the front matter and back matter pages in order, each with an include checkbox that starts from the page's `include_in_export` and applies to this export only, unless the editor chooses to save it.
+
+- **Generated pages.** The title page and the copyright page are generated from editable fields: title, subtitle, author or authors, translator, edition, publisher, year, copyright holder, ISBN, and a free-text rights and acknowledgments line. The fields are saved with the project's export settings. If an editor has written a page of type title page or copyright, that page replaces the generated one. The title page carries no page number. The copyright page is its verso.
+- **Page numbers.** Front matter is numbered in lowercase roman numerals (i, ii, iii …). The body starts again at arabic 1 on its first page. Back matter continues the arabic numbering after the body.
+- **Openings.** Each front or back matter page starts on a recto (right-hand page) by default, with a chapter-style opening: the page title set as a chapter heading. A blank verso is inserted when needed. An editor can turn the recto start off for one page.
+- **Table of contents.** An optional generated table of contents in the front matter, after the copyright page, lists the included front matter pages after it, each book and chapter in the body, and the included back matter pages, with their page numbers.
+- **Layout.** Front and back matter pages are set in one column. Their footnotes are lettered A, B, C per page, as ARCHITECTURE.md already sets for appendix articles.
+- **Order.** Front matter: title page, copyright, then the included front matter pages in their order, with the table of contents after the copyright page when it is on. Then the body. Then the included back matter pages in their order.
+
+**Chunks.** R6 may ship in two chunks. **R6a** ships the stacked layout with all the content, range, verse and size and margin options. **R6b** ships the two facing layouts. If the facing layouts are ready with R6a, they ship together. The front and back matter pages ship with R6a, or as **R6c** if they are not ready then.
 
 The export preview shows the estimated page count for the chosen size, margins, content, range, verses and layout before rendering. If the composed book is under 75 pages or over 550 pages, the export warns that it falls outside KDP hardcover limits. The gutter follows the page-count steps for the chosen margin preset.
 
@@ -340,11 +378,17 @@ The export preview shows the estimated page count for the chosen size, margins, 
 - A layout that needs content that is turned off is disabled in the UI with a short explanation next to it: facing translation and original needs both the translation and the original language on; facing verses and commentary needs commentary on and at least one of the original language or the translation on. If a change turns off content a chosen layout needs, the layout falls back to stacked and says why.
 - Changing the content, range, verses or layout updates the page estimate, as size and margins do. `scripts/verify-print.ts` gains checks for the layouts: each layout's page pairing (left and right pages of a facing spread name the same verse range), footnotes on the page of their marker, the disabled combinations, and an estimate that changes with content, range and layout.
 - The translation footnotes come from R5. If R6 ships before translation footnotes exist, the translation exports without them and R6 picks them up when they land.
+- The export includes the generated title and copyright pages with the saved fields, including the ISBN, unless a custom title or copyright page replaces them. Each included front and back matter page is printed in its order and section, and an excluded page is left out.
+- Front matter pages carry lowercase roman numerals, the body's first page is arabic 1, and back matter continues the arabic numbers.
+- Each front or back matter page opens on a recto with a chapter-style heading unless its recto start is off, and a blank page is inserted where needed.
+- With the table of contents on, it lists the included pages, books and chapters with the page numbers they actually land on, checked after pagination settles.
+- Headings, lists, block quotes, images, footnotes and Hebrew (right to left) and Greek in front and back matter pages print as written. Page footnotes are lettered A, B, C and restart on each page.
+- The page estimate includes the front and back matter that is turned on. `scripts/verify-print.ts` gains checks for roman and arabic numbering, recto openings, the table of contents page numbers, and included and excluded pages.
 - A result under 75 pages warns that KDP hardcover needs at least 75. A result over 550 pages warns that the book has to be split. The warning names the page count.
 - Footnote numbers are assigned for the page. They are not read from a stored glyph.
 - Choosing content, range, verses, layout, size and margins, and starting the export, is a desktop screen. A phone does not have to run that setup.
 
-**Schema and architecture.** Reads `verses.original_text`, `project_verse_translations`, `translation_footnotes` (R5), `commentaries`, and `commentary_footnotes`, limited by `project_books` and the chosen range. `lib/print.ts` holds one preset per KDP hardcover trim, each with Standard and Minimal margin tables and the 75–550 page warning. The current `kdp-hardcover-7x10` minimum table becomes the 7 × 10 Minimal preset. `lib/print.ts` also names the three layouts (`stacked`, `facing-translation-original`, `facing-verses-commentary`) and which content each one needs. All export settings (content, range, verses, layout, size and margins) are saved per project as the default for the next export, in one `projects.export_settings` JSON column; members can read it and editors can change it. The page composer (measure-and-repeat in Chromium, then Playwright) is this release. Facing layouts compose one spread at a time, so both pages settle on the same verse range. Depends on R3 and R5 for the layers a full export includes. No new table is required for the first export.
+**Schema and architecture.** Reads `verses.original_text`, `project_verse_translations`, `translation_footnotes` (R5), `commentaries`, and `commentary_footnotes`, limited by `project_books` and the chosen range. `lib/print.ts` holds one preset per KDP hardcover trim, each with Standard and Minimal margin tables and the 75–550 page warning. The current `kdp-hardcover-7x10` minimum table becomes the 7 × 10 Minimal preset. `lib/print.ts` also names the three layouts (`stacked`, `facing-translation-original`, `facing-verses-commentary`) and which content each one needs. Front and back matter come from `project_pages`, `project_page_footnotes` and the `project-pages` image bucket (R5b). All export settings (content, range, verses, layout, size and margins, the title and copyright fields, the table of contents option, and per-export page choices) are saved per project as the default for the next export, in one `projects.export_settings` JSON column; members can read it and editors can change it. The page composer (measure-and-repeat in Chromium, then Playwright) is this release. Facing layouts compose one spread at a time, so both pages settle on the same verse range. Depends on R3 and R5 for the layers a full export includes, and on R5b for front and back matter, which adds its own tables.
 
 ## Later
 
@@ -371,7 +415,7 @@ Added Dec 12, 2026 (Austin). After core functionality is in (R1–R6).
 
 ### L1 — PDF beyond the KDP limit
 
-**Scope.** A PDF for a book that cannot be a KDP hardcover: under 75 pages, or over 550. Same choices as R6 for layers and for books and chapters. This is the long-book path, not a second trim pretending to be hardcover.
+**Scope.** A PDF for a book that cannot be a KDP hardcover: under 75 pages, or over 550. Same choices as R6 for content, range, layout and front and back matter. This is the long-book path, not a second trim pretending to be hardcover.
 
 **Acceptance.**
 
