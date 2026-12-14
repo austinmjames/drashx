@@ -6,6 +6,7 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useLayoutEffect,
   useRef,
   useState,
   useSyncExternalStore,
@@ -13,8 +14,21 @@ import {
   type RefObject,
 } from "react";
 import { createPortal } from "react-dom";
+import { Skeleton } from "@/app/components/skeleton";
+import { useOverlayScroll } from "@/app/components/use-overlay-scroll";
+import { useReaderPrefs } from "@/app/components/use-reader-prefs";
+import { displayHebrew } from "@/lib/hebrew-display";
 import { tokenHasEntry, type LexiconToken } from "@/lib/lexicon-types";
 import { renderedWords } from "@/lib/rendered-words";
+import { formatAffix, grammarLine, studyAffixes, type CardSource } from "@/lib/word-study-card";
+import { segmentSurface, type DisplaySegment } from "@/lib/transliterate";
+import {
+  isTap,
+  pointerVelocity,
+  resolveSheetDetent,
+  sheetLayout,
+  type SheetDetent,
+} from "@/lib/sheet-motion";
 
 type Lang = "he" | "grc";
 
@@ -59,14 +73,16 @@ function loadTokens(osisId: string): Promise<LexiconToken[]> {
   return request;
 }
 
-function useNarrowScreen(): boolean {
+function useSheetMode(): boolean {
   return useSyncExternalStore(
     (onChange) => {
-      const media = window.matchMedia("(max-width: 639px)");
-      media.addEventListener("change", onChange);
-      return () => media.removeEventListener("change", onChange);
+      const queries = [window.matchMedia("(max-width: 767px)"), window.matchMedia("(pointer: coarse)")];
+      for (const query of queries) query.addEventListener("change", onChange);
+      return () => {
+        for (const query of queries) query.removeEventListener("change", onChange);
+      };
     },
-    () => window.matchMedia("(max-width: 639px)").matches,
+    () => window.matchMedia("(max-width: 767px)").matches || window.matchMedia("(pointer: coarse)").matches,
     () => true,
   );
 }
@@ -79,7 +95,8 @@ export function WordStudy({ children }: { children: ReactNode }) {
   const [active, setActive] = useState<ActiveWord | null>(null);
   const popoverRef = useRef<HTMLDivElement | null>(null);
   const closeTimer = useRef<number | null>(null);
-  const narrow = useNarrowScreen();
+  const sheet = useSheetMode();
+  const triggerRef = useRef<HTMLElement | null>(null);
 
   const cancelClose = useCallback(() => {
     if (closeTimer.current != null) window.clearTimeout(closeTimer.current);
@@ -97,30 +114,72 @@ export function WordStudy({ children }: { children: ReactNode }) {
   }, [cancelClose]);
 
   useEffect(() => {
+    if (active) {
+      const current = document.activeElement;
+      if (current instanceof HTMLElement && current.closest("[data-word-study]")) triggerRef.current = current;
+      return;
+    }
+    triggerRef.current?.focus();
+  }, [active]);
+
+  useEffect(() => {
     if (!active) return;
     function onKey(event: KeyboardEvent) {
       if (event.key === "Escape") close();
     }
+    document.addEventListener("keydown", onKey);
+    if (!sheet) {
+      function onPointerDown(event: PointerEvent) {
+        const target = event.target;
+        if (!(target instanceof Element)) return;
+        if (target.closest("[data-word-study], [data-word-popover]")) return;
+        close();
+      }
+      document.addEventListener("pointerdown", onPointerDown);
+      return () => {
+        document.removeEventListener("keydown", onKey);
+        document.removeEventListener("pointerdown", onPointerDown);
+      };
+    }
+
+    let tracking = false;
+    let startX = 0;
+    let startY = 0;
+    let distance = 0;
     function onPointerDown(event: PointerEvent) {
       const target = event.target;
       if (!(target instanceof Element)) return;
       if (target.closest("[data-word-study], [data-word-popover]")) return;
-      close();
+      tracking = true;
+      distance = 0;
+      startX = event.clientX;
+      startY = event.clientY;
     }
-    document.addEventListener("keydown", onKey);
+    function onPointerMove(event: PointerEvent) {
+      if (!tracking) return;
+      distance = Math.max(distance, Math.hypot(event.clientX - startX, event.clientY - startY));
+    }
+    function onPointerUp() {
+      if (tracking && isTap(distance)) close();
+      tracking = false;
+    }
     document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("pointermove", onPointerMove);
+    document.addEventListener("pointerup", onPointerUp);
     return () => {
       document.removeEventListener("keydown", onKey);
       document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("pointermove", onPointerMove);
+      document.removeEventListener("pointerup", onPointerUp);
     };
-  }, [active, close]);
+  }, [active, close, sheet]);
 
   useEffect(() => {
-    if (!active || narrow) return;
+    if (!active || sheet) return;
     const onScroll = () => close();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, [active, narrow, close]);
+  }, [active, sheet, close]);
 
   useEffect(() => () => cancelClose(), [cancelClose]);
 
@@ -135,9 +194,7 @@ export function WordStudy({ children }: { children: ReactNode }) {
   return (
     <WordStudyContext.Provider value={api}>
       {children}
-      {active ? (
-        <WordPopover key={active.osisId} word={active} narrow={narrow} popoverRef={popoverRef} />
-      ) : null}
+      {active ? <WordPopover word={active} sheet={sheet} popoverRef={popoverRef} /> : null}
     </WordStudyContext.Provider>
   );
 }
@@ -162,14 +219,24 @@ export function OriginalWords({
   className: string;
 }) {
   const words = renderedWords(original);
+  const prefs = useReaderPrefs();
   return (
     <p dir={dir} lang={lang} className={className}>
-      {words.map((word, position) => (
-        <span key={position}>
-          {position > 0 ? " " : null}
-          <WordButton osisId={osisId} position={position} word={word} lang={lang} />
-        </span>
-      ))}
+      {words.map((word, position) => {
+        const stripped = lang === "he" ? displayHebrew(word, prefs) : word;
+        return (
+          <span key={position}>
+            {position > 0 ? " " : null}
+            <WordButton
+              osisId={osisId}
+              position={position}
+              word={word}
+              shown={stripped.length > 0 ? stripped : word}
+              lang={lang}
+            />
+          </span>
+        );
+      })}
     </p>
   );
 }
@@ -178,11 +245,13 @@ function WordButton({
   osisId,
   position,
   word,
+  shown,
   lang,
 }: {
   osisId: string;
   position: number;
   word: string;
+  shown: string;
   lang: Lang;
 }) {
   const study = useWordStudy();
@@ -208,7 +277,7 @@ function WordButton({
       lang={lang}
       aria-expanded={selected}
       aria-controls={selected ? "word-study-popover" : undefined}
-      className={`inline cursor-pointer border-0 bg-transparent p-0 text-inherit font-[inherit] text-[length:inherit] leading-[inherit] touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-500 ${selected ? "rounded-sm bg-zinc-200 dark:bg-zinc-800" : ""}`}
+      className={`inline cursor-pointer border-0 bg-transparent p-0 text-inherit font-[inherit] text-[length:inherit] leading-[inherit] touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring ${selected ? "rounded-sm bg-highlight-selection" : ""}`}
       onPointerEnter={(event) => {
         if (event.pointerType !== "mouse") return;
         openFrom(event.currentTarget);
@@ -243,34 +312,338 @@ function WordButton({
         study.close();
       }}
     >
-      {/* Vowels and cantillation can change later inside this span. The button stays the word. */}
-      <span>{word}</span>
+      {/* The span follows vowel and cantillation settings. The popover keeps `word`. */}
+      <span>{shown}</span>
     </button>
   );
 }
 
-const FIELDS: Array<{ key: keyof LexiconToken; label: string; source: boolean }> = [
-  { key: "lemma", label: "Lemma", source: true },
-  { key: "root", label: "Root", source: true },
-  { key: "prefixes", label: "Prefixes", source: true },
-  { key: "suffixes", label: "Suffixes", source: true },
-  { key: "partOfSpeech", label: "Part of speech", source: false },
-  { key: "gender", label: "Gender", source: false },
-  { key: "number", label: "Number", source: false },
-  { key: "person", label: "Person", source: false },
-  { key: "tenseOrStem", label: "Tense / stem", source: false },
-  { key: "gloss", label: "Gloss", source: false },
-  { key: "lexiconId", label: "Strong's", source: false },
-  { key: "morphCode", label: "Morph", source: false },
-];
+function cardSource(lang: Lang, token: LexiconToken): CardSource {
+  return {
+    lang,
+    morphCode: token.morphCode,
+    partOfSpeech: token.partOfSpeech,
+    tenseOrStem: token.tenseOrStem,
+    person: token.person,
+    gender: token.gender,
+    number: token.number,
+    prefixes: token.prefixes,
+    suffixes: token.suffixes,
+  };
+}
+
+function StudyCard({
+  word,
+  token,
+  status,
+  close,
+  section = "all",
+}: {
+  word: ActiveWord;
+  token: LexiconToken | null;
+  status: "loading" | "ready" | "error";
+  close?: ReactNode;
+  section?: "all" | "header" | "details";
+}) {
+  const source = token ? cardSource(word.lang, token) : null;
+  const grammar = source ? grammarLine(source) : null;
+  const affixes = source ? studyAffixes(source) : [];
+  const script = { lang: word.lang, dir: word.lang === "he" ? ("rtl" as const) : ("ltr" as const) };
+  const segments = segmentSurface(word.surface, token?.prefixes ?? null, token?.suffixes ?? null, word.lang);
+  const showHeader = section !== "details";
+  const showDetails = section !== "header";
+
+  return (
+    <div className="flex min-w-0 flex-col gap-1 break-words">
+      {showHeader ? (
+        <>
+          <div className="flex items-start justify-between gap-2">
+            <p {...script} className="min-w-0 text-[22px] leading-tight">
+              <SegmentedText segments={segments} />
+            </p>
+            {close}
+          </div>
+          <SegmentedTransliteration segments={segments} />
+          {token?.gloss ? <p className="text-sm leading-snug">{token.gloss}</p> : null}
+        </>
+      ) : null}
+      {showDetails ? (
+        <>
+          {status === "loading" ? <EntrySkeleton /> : null}
+          {status === "error" ? <p className="text-[13px] leading-snug text-fg-secondary">The lexicon entry could not be loaded.</p> : null}
+          {status === "ready" && !tokenHasEntry(token) ? (
+            <p className="text-[13px] leading-snug text-fg-secondary">No lexicon entry for this word.</p>
+          ) : null}
+          {grammar ? <p className="text-[13px] leading-snug">{grammar}</p> : null}
+          {affixes.map((affix) => (
+            <p key={`${affix.role}-${affix.form}-${affix.description}`} className="text-[13px] leading-snug">
+              {formatAffix(affix.role, affix.form, affix.description)}
+            </p>
+          ))}
+          {token && (token.lemma || token.root || token.lexiconId) ? (
+            <p className="text-[11px] leading-[1.4] text-fg-secondary">
+              {token.lemma ? (
+                <bdi lang={word.lang} dir={script.dir}>
+                  {token.lemma}
+                </bdi>
+              ) : null}
+              {token.lemma && token.root ? " · " : null}
+              {token.root ? (
+                <bdi lang={word.lang} dir={script.dir}>
+                  {token.root}
+                </bdi>
+              ) : null}
+              {(token.lemma || token.root) && token.lexiconId ? " · " : null}
+              {token.lexiconId}
+            </p>
+          ) : null}
+        </>
+      ) : null}
+    </div>
+  );
+}
+
+function SegmentedText({ segments }: { segments: DisplaySegment[] }) {
+  return segments.map((segment, index) =>
+    segment.role === "stem" ? (
+      <b key={index} className="font-bold">
+        {segment.text}
+      </b>
+    ) : (
+      <span key={index}>{segment.text}</span>
+    ),
+  );
+}
+
+function SegmentedTransliteration({ segments }: { segments: DisplaySegment[] }) {
+  const parts = segments.filter((segment) => segment.transliteration.length > 0);
+  if (parts.length === 0) return null;
+  return (
+    <p dir="ltr" className="text-[13px] leading-snug text-fg-secondary">
+      {parts.map((segment, index) => (
+        <span key={index}>
+          {index > 0 ? "-" : null}
+          {segment.role === "stem" ? <b className="font-bold text-fg-primary">{segment.transliteration}</b> : segment.transliteration}
+        </span>
+      ))}
+    </p>
+  );
+}
+
+function WordSheet({
+  word,
+  status,
+  token,
+}: {
+  word: ActiveWord;
+  status: "loading" | "ready" | "error";
+  token: LexiconToken | null;
+}) {
+  const study = useWordStudy();
+  const sheetRef = useRef<HTMLDivElement>(null);
+  const scrollerRef = useRef<HTMLDivElement>(null);
+  const [detent, setDetent] = useState<"medium" | "full">("medium");
+  const [dragY, setDragY] = useState(0);
+  const [dragging, setDragging] = useState(false);
+  const [closing, setClosing] = useState(false);
+  const [viewport, setViewport] = useState(() => ({
+    height: window.innerHeight,
+    safeTop: 0,
+  }));
+  const [contentHeight, setContentHeight] = useState<number | null>(null);
+  const detentRef = useRef(detent);
+  useEffect(() => {
+    detentRef.current = detent;
+  }, [detent]);
+  useOverlayScroll(scrollerRef);
+
+  useEffect(() => {
+    sheetRef.current?.focus();
+  }, []);
+
+  useLayoutEffect(() => {
+    function readSafeTop() {
+      const probe = document.createElement("div");
+      probe.style.cssText =
+        "position:fixed;top:0;padding-top:env(safe-area-inset-top);visibility:hidden;pointer-events:none;";
+      document.body.appendChild(probe);
+      const value = Number.parseFloat(window.getComputedStyle(probe).paddingTop) || 0;
+      probe.remove();
+      return value;
+    }
+    function measure() {
+      setViewport({ height: window.innerHeight, safeTop: readSafeTop() });
+      setContentHeight(scrollerRef.current ? scrollerRef.current.scrollHeight : null);
+    }
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [status, word.surface, word.position, word.osisId]);
+
+  const closeStudy = study.close;
+  const requestClose = useCallback(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      closeStudy();
+      return;
+    }
+    setDragging(false);
+    setDragY(0);
+    setClosing(true);
+  }, [closeStudy]);
+
+  const layout = sheetLayout(viewport.height, viewport.safeTop, contentHeight);
+  const resting = detent === "full" ? 0 : layout.mediumOffset;
+  const translate = closing ? layout.full + 32 : Math.max(-28, resting + (dragging ? dragY : 0));
+
+  const finishDrag = useCallback(
+    (deltaY: number, samples: Array<{ y: number; t: number }>) => {
+      setDragging(false);
+      setDragY(0);
+      const next: SheetDetent = resolveSheetDetent(detentRef.current, deltaY, pointerVelocity(samples));
+      if (next === "closed") requestClose();
+      else setDetent(next);
+    },
+    [requestClose],
+  );
+
+  function onHandlePointerDown(event: React.PointerEvent<HTMLDivElement>) {
+    if (closing) return;
+    if (event.target instanceof Element && event.target.closest("button")) return;
+    const handle = event.currentTarget;
+    handle.setPointerCapture(event.pointerId);
+    handle.dataset.dragging = "true";
+    setDragging(true);
+    setDragY(0);
+    const samples = [{ y: event.clientY, t: event.timeStamp }];
+    function onMove(move: PointerEvent) {
+      samples.push({ y: move.clientY, t: move.timeStamp });
+      if (samples.length > 6) samples.shift();
+      setDragY(move.clientY - event.clientY);
+    }
+    function onUp(end: PointerEvent) {
+      handle.removeEventListener("pointermove", onMove);
+      handle.removeEventListener("pointerup", onUp);
+      handle.removeEventListener("pointercancel", onUp);
+      delete handle.dataset.dragging;
+      const last = samples[samples.length - 1];
+      finishDrag((last?.y ?? end.clientY) - event.clientY, samples);
+    }
+    handle.addEventListener("pointermove", onMove);
+    handle.addEventListener("pointerup", onUp);
+    handle.addEventListener("pointercancel", onUp);
+  }
+
+  useEffect(() => {
+    const node = scrollerRef.current;
+    if (!node) return;
+    const scroller = node;
+    let startY = 0;
+    let pulling = false;
+    let samples: Array<{ y: number; t: number }> = [];
+    function onDown(event: PointerEvent) {
+      if (scroller.scrollTop > 0) return;
+      startY = event.clientY;
+      pulling = false;
+      samples = [{ y: event.clientY, t: event.timeStamp }];
+    }
+    function onMove(event: PointerEvent) {
+      if (scroller.scrollTop > 0 && !pulling) return;
+      const delta = event.clientY - startY;
+      if (!pulling) {
+        if (delta < 8) return;
+        pulling = true;
+        scroller.setPointerCapture(event.pointerId);
+        setDragging(true);
+      }
+      if (event.cancelable) event.preventDefault();
+      samples.push({ y: event.clientY, t: event.timeStamp });
+      if (samples.length > 6) samples.shift();
+      setDragY(delta);
+    }
+    function onUp() {
+      if (!pulling) return;
+      const last = samples[samples.length - 1];
+      pulling = false;
+      finishDrag((last?.y ?? startY) - startY, samples);
+    }
+    scroller.addEventListener("pointerdown", onDown);
+    scroller.addEventListener("pointermove", onMove);
+    scroller.addEventListener("pointerup", onUp);
+    scroller.addEventListener("pointercancel", onUp);
+    return () => {
+      scroller.removeEventListener("pointerdown", onDown);
+      scroller.removeEventListener("pointermove", onMove);
+      scroller.removeEventListener("pointerup", onUp);
+      scroller.removeEventListener("pointercancel", onUp);
+    };
+  }, [finishDrag, status, word.osisId, word.position]);
+
+  return (
+    <>
+      {detent === "full" && !closing ? (
+        <button
+          type="button"
+          className="fixed inset-0 z-30 bg-inverted/25"
+          aria-label="Close lexicon"
+          onClick={requestClose}
+        />
+      ) : null}
+      <div
+        ref={sheetRef}
+        id="word-study-popover"
+        role="dialog"
+        aria-modal={detent === "full"}
+        aria-label={`Lexicon entry for ${word.surface}`}
+        data-word-popover
+        data-sheet-detent={closing ? "closed" : detent}
+        tabIndex={-1}
+        className="fixed inset-x-0 z-40 flex flex-col rounded-t-2xl border border-border-strong bg-surface text-sm text-fg-primary shadow-lg outline-none"
+        style={{
+          top: layout.topInset,
+          bottom: 0,
+          transform: `translateY(${translate}px)`,
+          transition: dragging ? "none" : "transform 340ms cubic-bezier(0.32, 0.72, 0, 1)",
+          paddingBottom: "env(safe-area-inset-bottom)",
+        }}
+        onTransitionEnd={(event) => {
+          if (event.target === event.currentTarget && event.propertyName === "transform" && closing) study.close();
+        }}
+      >
+        <div data-sheet-handle className="relative shrink-0 touch-none px-4 pt-2" onPointerDown={onHandlePointerDown}>
+          <div className="mx-auto mb-2 h-[5px] w-9 rounded-full bg-fg-secondary" aria-hidden />
+          <StudyCard
+            word={word}
+            token={token}
+            status={status}
+            section="header"
+            close={
+              <button
+                type="button"
+                className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded text-fg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+                aria-label="Close"
+                onPointerDown={(event) => event.stopPropagation()}
+                onClick={requestClose}
+              >
+                <X className="size-4" strokeWidth={1.5} aria-hidden />
+              </button>
+            }
+          />
+        </div>
+        <div ref={scrollerRef} className="dx-scroll min-h-0 flex-1 overflow-auto overscroll-contain px-4 pt-1 pb-4">
+          <StudyCard word={word} token={token} status={status} section="details" />
+        </div>
+      </div>
+    </>
+  );
+}
 
 function WordPopover({
   word,
-  narrow,
+  sheet,
   popoverRef,
 }: {
   word: ActiveWord;
-  narrow: boolean;
+  sheet: boolean;
   popoverRef: RefObject<HTMLDivElement | null>;
 }) {
   const study = useWordStudy();
@@ -297,7 +670,15 @@ function WordPopover({
   }, [word.osisId]);
 
   const token = tokens?.find((item) => item.position === word.position) ?? null;
-  const place = popoverStyle(word.rect, narrow);
+  const place = popoverStyle(word.rect, sheet);
+  useOverlayScroll(popoverRef, !sheet);
+
+  if (sheet) {
+    return createPortal(
+      <WordSheet word={word} status={status} token={token} />,
+      document.body,
+    );
+  }
 
   const dialog = (
     <div
@@ -307,7 +688,7 @@ function WordPopover({
       aria-label={`Lexicon entry for ${word.surface}`}
       data-word-popover
       style={place.style}
-      className={`fixed z-40 border-zinc-200 bg-white text-sm text-zinc-900 shadow-lg dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 ${narrow ? "inset-x-0 bottom-0 max-h-[70vh] overflow-auto border-t p-4 pb-[max(1rem,env(safe-area-inset-bottom))]" : "max-h-80 w-80 overflow-auto rounded border p-4"}`}
+      className="dx-scroll fixed z-40 max-h-80 w-[320px] max-w-[calc(100vw-16px)] overflow-auto rounded border border-border-strong bg-surface p-3 text-sm text-fg-primary shadow-lg"
       onPointerEnter={(event) => {
         if (event.pointerType === "mouse") study.cancelClose();
       }}
@@ -315,20 +696,21 @@ function WordPopover({
         if (event.pointerType === "mouse") study.scheduleClose();
       }}
     >
-      <div className="mb-3 flex items-start justify-between gap-3">
-        <p lang={word.lang} dir={word.lang === "he" ? "rtl" : "ltr"} className="text-2xl leading-snug">
-          {word.surface}
-        </p>
-        <button type="button" className="rounded p-1 text-zinc-500" aria-label="Close" onClick={() => study.close()}>
-          <X className="size-4" aria-hidden />
-        </button>
-      </div>
-      {status === "loading" ? <EntrySkeleton /> : null}
-      {status === "error" ? <p className="text-zinc-500">The lexicon entry could not be loaded.</p> : null}
-      {status === "ready" && !tokenHasEntry(token) ? (
-        <p className="text-zinc-500">No lexicon entry for this word.</p>
-      ) : null}
-      {status === "ready" && tokenHasEntry(token) && token ? <EntryFields token={token} lang={word.lang} /> : null}
+      <StudyCard
+        word={word}
+        token={token}
+        status={status}
+        close={
+          <button
+            type="button"
+            className="inline-flex size-8 shrink-0 items-center justify-center rounded text-fg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+            aria-label="Close"
+            onClick={() => study.close()}
+          >
+            <X className="size-4" strokeWidth={1.5} aria-hidden />
+          </button>
+        }
+      />
     </div>
   );
 
@@ -338,30 +720,10 @@ function WordPopover({
 function EntrySkeleton() {
   return (
     <div className="flex flex-col gap-2" aria-busy="true" aria-label="Loading lexicon entry">
-      <div className="h-4 w-3/4 animate-pulse rounded bg-zinc-200 dark:bg-zinc-800" />
-      <div className="h-4 w-full animate-pulse rounded bg-zinc-200 dark:bg-zinc-800" />
-      <div className="h-4 w-2/3 animate-pulse rounded bg-zinc-200 dark:bg-zinc-800" />
+      <Skeleton className="h-4 w-3/4" />
+      <Skeleton className="h-4 w-full" />
+      <Skeleton className="h-4 w-2/3" />
     </div>
-  );
-}
-
-function EntryFields({ token, lang }: { token: LexiconToken; lang: Lang }) {
-  return (
-    <dl className="flex flex-col gap-2">
-      {FIELDS.map((field) => {
-        const value = token[field.key];
-        if (typeof value !== "string" || value.length === 0) return null;
-        const script = field.source
-          ? { lang, dir: lang === "he" ? ("rtl" as const) : ("ltr" as const) }
-          : undefined;
-        return (
-          <div key={field.key} className="grid grid-cols-[7.5rem_1fr] gap-2">
-            <dt className="text-zinc-500">{field.label}</dt>
-            <dd {...script}>{value}</dd>
-          </div>
-        );
-      })}
-    </dl>
   );
 }
 

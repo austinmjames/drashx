@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { greekFont, hebrewFont } from "@/lib/fonts";
+import { ReaderSkeleton } from "@/app/components/reader-skeleton";
 import { parseVerseQuery } from "@/lib/reader-types";
 import { findCatalogBook, loadChapter, pickerDivisions } from "@/lib/scripture";
 import { Reader } from "./reader";
@@ -25,7 +25,13 @@ export default function ReadPage({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   return (
-    <Suspense fallback={<main className="mx-auto w-full max-w-6xl px-6 py-16">Loading the chapter…</main>}>
+    <Suspense
+      fallback={
+        <main className="flex flex-1 flex-col">
+          <ReaderSkeleton />
+        </main>
+      }
+    >
       <Chapter params={params} searchParams={searchParams} />
     </Suspense>
   );
@@ -52,8 +58,6 @@ async function Chapter({
         initial={loaded}
         divisions={pickerDivisions()}
         highlight={parseVerseQuery(verse)}
-        hebrewClass={hebrewFont.className}
-        greekClass={greekFont.className}
       />
     </main>
   );

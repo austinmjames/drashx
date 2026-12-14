@@ -1,0 +1,135 @@
+/**
+ * Reader settings for visitors and for signed-in users.
+ * `profiles` does not exist yet, so there is no `reader_prefs` column.
+ * Both kinds of reader keep these settings in localStorage until that column
+ * arrives. Nothing here writes scripture.
+ */
+
+export const READER_PREFS_STORAGE_KEY = "drashx-reader-prefs";
+const LEGACY_SHOW_KEY = "drashx-reader-layout";
+
+export const FONT_SCALES = [0.875, 1, 1.125, 1.25, 1.4375] as const;
+
+export const FONT_STEP_LABELS = ["Compact", "Default", "Comfortable", "Large", "Extra large"] as const;
+
+export type FontStep = 0 | 1 | 2 | 3 | 4;
+export type ThemePreference = "light" | "dark" | "system";
+export type ReaderLayout = "side" | "stacked";
+export type ReaderShow = "both" | "original" | "translation";
+
+export type ReaderPrefs = {
+  theme: ThemePreference;
+  layout: ReaderLayout;
+  show: ReaderShow;
+  fontStep: FontStep;
+  /** Null matches the reading size. */
+  originalFontStep: FontStep | null;
+  vowels: boolean;
+  cantillation: boolean;
+};
+
+export const DEFAULT_READER_PREFS: ReaderPrefs = {
+  theme: "system",
+  layout: "side",
+  show: "both",
+  fontStep: 1,
+  originalFontStep: null,
+  vowels: true,
+  cantillation: true,
+};
+
+const THEMES = new Set<ThemePreference>(["light", "dark", "system"]);
+const LAYOUTS = new Set<ReaderLayout>(["side", "stacked"]);
+const SHOWS = new Set<ReaderShow>(["both", "original", "translation"]);
+
+function isFontStep(value: unknown): value is FontStep {
+  return value === 0 || value === 1 || value === 2 || value === 3 || value === 4;
+}
+
+function parsePrefs(raw: string | null, legacyShow: string | null): ReaderPrefs {
+  let parsed: unknown = null;
+  if (raw) {
+    try {
+      parsed = JSON.parse(raw);
+    } catch {
+      parsed = null;
+    }
+  }
+  const record = typeof parsed === "object" && parsed !== null ? (parsed as Record<string, unknown>) : {};
+  const legacy = legacyShow === "original" || legacyShow === "translation" || legacyShow === "both" ? legacyShow : null;
+  const show = SHOWS.has(record.show as ReaderShow) ? (record.show as ReaderShow) : (legacy ?? DEFAULT_READER_PREFS.show);
+  return {
+    theme: THEMES.has(record.theme as ThemePreference) ? (record.theme as ThemePreference) : DEFAULT_READER_PREFS.theme,
+    layout: LAYOUTS.has(record.layout as ReaderLayout) ? (record.layout as ReaderLayout) : DEFAULT_READER_PREFS.layout,
+    show,
+    fontStep: isFontStep(record.fontStep) ? record.fontStep : DEFAULT_READER_PREFS.fontStep,
+    originalFontStep: isFontStep(record.originalFontStep) ? record.originalFontStep : null,
+    vowels: typeof record.vowels === "boolean" ? record.vowels : DEFAULT_READER_PREFS.vowels,
+    cantillation: typeof record.cantillation === "boolean" ? record.cantillation : DEFAULT_READER_PREFS.cantillation,
+  };
+}
+
+let cacheRaw = "";
+let cache = DEFAULT_READER_PREFS;
+
+export function getReaderPrefs(): ReaderPrefs {
+  if (typeof window === "undefined") return DEFAULT_READER_PREFS;
+  const raw = window.localStorage.getItem(READER_PREFS_STORAGE_KEY);
+  const legacy = window.localStorage.getItem(LEGACY_SHOW_KEY);
+  const signature = `${raw ?? ""}\n${legacy ?? ""}`;
+  if (signature === cacheRaw) return cache;
+  cacheRaw = signature;
+  cache = parsePrefs(raw, legacy);
+  return cache;
+}
+
+export function readerPrefsSnapshot(): ReaderPrefs {
+  return getReaderPrefs();
+}
+
+function emit() {
+  window.dispatchEvent(new Event("drashx-reader-prefs"));
+}
+
+export function subscribeReaderPrefs(onChange: () => void) {
+  window.addEventListener("drashx-reader-prefs", onChange);
+  window.addEventListener("storage", onChange);
+  return () => {
+    window.removeEventListener("drashx-reader-prefs", onChange);
+    window.removeEventListener("storage", onChange);
+  };
+}
+
+export function prefsAreDark(prefs: ReaderPrefs, prefersDark: boolean): boolean {
+  if (prefs.theme === "dark") return true;
+  if (prefs.theme === "light") return false;
+  return prefersDark;
+}
+
+export function applyReaderPrefs(prefs: ReaderPrefs) {
+  const root = document.documentElement;
+  const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+  const dark = prefsAreDark(prefs, prefersDark);
+  root.classList.toggle("dark", dark);
+  root.style.colorScheme = dark ? "dark" : "light";
+  const reading = FONT_SCALES[prefs.fontStep];
+  const original = prefs.originalFontStep == null ? reading : FONT_SCALES[prefs.originalFontStep];
+  root.style.setProperty("--reader-scale", String(reading));
+  root.style.setProperty("--reader-original-scale", String(original));
+}
+
+export function updateReaderPrefs(patch: Partial<ReaderPrefs>) {
+  const next = { ...getReaderPrefs(), ...patch };
+  cache = next;
+  cacheRaw = `${JSON.stringify(next)}\n${window.localStorage.getItem(LEGACY_SHOW_KEY) ?? ""}`;
+  window.localStorage.setItem(READER_PREFS_STORAGE_KEY, JSON.stringify(next));
+  applyReaderPrefs(next);
+  emit();
+}
+
+/** Blocking head script. Theme and type size are set before first paint. */
+export function readerPrefsInitScript(): string {
+  const key = JSON.stringify(READER_PREFS_STORAGE_KEY);
+  const scales = JSON.stringify(FONT_SCALES);
+  return `(function(){try{var key=${key};var scales=${scales};var raw=localStorage.getItem(key);var prefs=null;if(raw){try{prefs=JSON.parse(raw);}catch(e){prefs=null;}}var theme=prefs&&(prefs.theme==="light"||prefs.theme==="dark"||prefs.theme==="system")?prefs.theme:"system";var dark=theme==="dark"||(theme==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches);var root=document.documentElement;root.classList.toggle("dark",dark);root.style.colorScheme=dark?"dark":"light";function step(value,fallback){return Number.isInteger(value)&&value>=0&&value<scales.length?value:fallback;}var font=step(prefs&&prefs.fontStep,1);var separate=prefs&&Number.isInteger(prefs.originalFontStep)?prefs.originalFontStep:font;root.style.setProperty("--reader-scale",String(scales[font]));root.style.setProperty("--reader-original-scale",String(scales[separate]));}catch(e){}})();`;
+}

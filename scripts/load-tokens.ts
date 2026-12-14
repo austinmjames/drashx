@@ -8,6 +8,12 @@
  * Dry-run prints row counts and does not connect to Supabase.
  * The real run upserts in batches. It does not download a second copy of the
  * lexicons when they can be read from git history at d6a76a5.
+ *
+ * Gloss text keeps the spaces that sit against inline Strong's <def> tags.
+ * Rows loaded before that fix stored words run together (thefirst, tocreate).
+ * The reader repairs those at display time. Run this script again to store
+ * the spaced glosses. A few entries whose glued form is also an English word
+ * (apart for "a part") are corrected only by that reload.
  */
 
 import { execFileSync } from "node:child_process";

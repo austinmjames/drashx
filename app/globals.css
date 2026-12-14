@@ -1,28 +1,227 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-canvas: #ffffff;
+  --bg-rail: #fafafa;
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: #f4f4f5;
+  --bg-inverted: #18181b;
+  --text-primary: #18181b;
+  --text-inverted: #ffffff;
+  --text-secondary: #71717a;
+  --text-secondary-elevated: #52525b;
+  --border-subtle: #e4e4e7;
+  --border-strong: #d4d4d8;
+  --border-control: #71717a;
+  --highlight-selection: rgba(24, 24, 27, 0.1);
+  --highlight-active-verse: #18181b;
+  --focus-ring: #18181b;
+  --status-confirm: #16a34a;
+  --status-warning: #d97706;
+  --status-error: #dc2626;
+  --print-black: #000000;
+  --reader-scale: 1;
+  --reader-original-scale: 1;
+  --scrollbar-thumb: color-mix(in srgb, var(--text-primary) 35%, transparent);
+  --scrollbar-thumb-active: color-mix(in srgb, var(--text-primary) 55%, transparent);
+  color-scheme: light;
+}
+
+.dark {
+  --bg-canvas: #09090b;
+  --bg-rail: #18181b;
+  --bg-surface: #18181b;
+  --bg-surface-elevated: #27272a;
+  --bg-inverted: #ffffff;
+  --text-primary: #ffffff;
+  --text-inverted: #18181b;
+  --text-secondary: #a1a1aa;
+  --text-secondary-elevated: #a1a1aa;
+  --border-subtle: #27272a;
+  --border-strong: #3f3f46;
+  --border-control: #71717a;
+  --highlight-selection: rgba(255, 255, 255, 0.14);
+  --highlight-active-verse: #ffffff;
+  --focus-ring: #ffffff;
+  color-scheme: dark;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-canvas: var(--bg-canvas);
+  --color-rail: var(--bg-rail);
+  --color-surface: var(--bg-surface);
+  --color-surface-elevated: var(--bg-surface-elevated);
+  --color-inverted: var(--bg-inverted);
+  --color-fg-primary: var(--text-primary);
+  --color-fg-inverted: var(--text-inverted);
+  --color-fg-secondary: var(--text-secondary);
+  --color-fg-secondary-elevated: var(--text-secondary-elevated);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+  --color-border-control: var(--border-control);
+  --color-highlight-selection: var(--highlight-selection);
+  --color-highlight-active-verse: var(--highlight-active-verse);
+  --color-focus-ring: var(--focus-ring);
+  --color-status-confirm: var(--status-confirm);
+  --color-status-warning: var(--status-warning);
+  --color-status-error: var(--status-error);
+  --font-display: var(--font-arimo), sans-serif;
+  --font-sans: var(--font-geist), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), monospace;
+  --font-hebrew: var(--font-noto-hebrew), serif;
+  --font-greek: var(--font-noto-serif), "Gentium Plus", serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-geist), system-ui, sans-serif;
+}
+
+.scripture-he {
+  font-family: var(--font-noto-hebrew), serif;
+  font-size: calc(22px * var(--reader-original-scale, 1));
+  font-weight: 400;
+  line-height: 2;
+  overflow-wrap: break-word;
+}
+
+.scripture-grc {
+  font-family: var(--font-noto-serif), "Gentium Plus", serif;
+  font-size: calc(18px * var(--reader-original-scale, 1));
+  font-weight: 400;
+  line-height: 1.85;
+  overflow-wrap: break-word;
+}
+
+.scripture-en {
+  font-family: var(--font-geist), system-ui, sans-serif;
+  font-size: calc(16px * var(--reader-scale, 1));
+  font-weight: 400;
+  line-height: 1.65;
+  overflow-wrap: break-word;
+}
+
+.skeleton-slot {
+  opacity: 0;
+  animation: skeleton-in 1ms linear 150ms forwards;
+}
+
+.skeleton-bar {
+  display: block;
+  height: 100%;
+  width: 100%;
+  border-radius: inherit;
+  background: var(--bg-surface-elevated);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .skeleton-bar {
+    animation: skeleton-pulse 1.5s ease-in-out 150ms infinite;
+  }
+}
+
+@keyframes skeleton-in {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes skeleton-pulse {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/*
+ * Overlay scrollbars for a fine pointer. Touch devices are left alone so
+ * they keep native momentum scrolling and their own overlay bars.
+ * The 10px slot stays constant; a transparent border makes the idle thumb
+ * about 6px, and hover or drag fills the slot (about 10px).
+ */
+@media (hover: hover) and (pointer: fine) {
+  .dx-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+    scrollbar-gutter: stable;
+  }
+
+  .dx-scroll[data-scrolling] {
+    scrollbar-color: var(--scrollbar-thumb) transparent;
+  }
+
+  .dx-scroll[data-scrolling]:hover {
+    scrollbar-color: var(--scrollbar-thumb-active) transparent;
+  }
+
+  .dx-scroll::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  .dx-scroll::-webkit-scrollbar-button {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  .dx-scroll::-webkit-scrollbar-track,
+  .dx-scroll::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
+  .dx-scroll::-webkit-scrollbar-thumb {
+    border: 2px solid transparent;
+    border-radius: 999px;
+    background-clip: padding-box;
+    background-color: transparent;
+    transition: background-color 240ms ease-out, border-width 120ms ease-out;
+  }
+
+  .dx-scroll[data-scrolling]::-webkit-scrollbar-thumb {
+    background-color: var(--scrollbar-thumb);
+  }
+
+  .dx-scroll[data-scrolling]::-webkit-scrollbar-thumb:hover,
+  .dx-scroll[data-scrolling]::-webkit-scrollbar-thumb:active {
+    border-width: 0;
+    background-color: var(--scrollbar-thumb-active);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: reduce) {
+  .dx-scroll,
+  .dx-scroll[data-scrolling],
+  .dx-scroll[data-scrolling]:hover {
+    scrollbar-color: var(--scrollbar-thumb) transparent;
+  }
+
+  .dx-scroll::-webkit-scrollbar-thumb,
+  .dx-scroll[data-scrolling]::-webkit-scrollbar-thumb {
+    background-color: var(--scrollbar-thumb);
+    transition: none;
+  }
+
+  .dx-scroll::-webkit-scrollbar-thumb:hover,
+  .dx-scroll::-webkit-scrollbar-thumb:active,
+  .dx-scroll[data-scrolling]::-webkit-scrollbar-thumb:hover,
+  .dx-scroll[data-scrolling]::-webkit-scrollbar-thumb:active {
+    border-width: 0;
+    background-color: var(--scrollbar-thumb-active);
+    transition: none;
+  }
 }
 
 .sr-only {

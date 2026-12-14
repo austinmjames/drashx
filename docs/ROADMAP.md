@@ -112,6 +112,9 @@ Added Dec 12, 2026 (Austin). Small and self-contained, so it can ship any time a
 - Theme offers Light, Dark and System (follows the device). Dark mode covers every page, not just the reader, with readable contrast for Hebrew points and cantillation (WCAG AA). The theme is applied before first paint, so there's no white flash.
 - Settings stick: in local storage for visitors, on the profile for signed-in users, and they apply across every book and chapter.
 - The stored text never changes. Stripping happens at render time, and word study (R2b) still sees the full pointed word.
+- On a mouse or trackpad, scrollbars are thin and rounded, use the monochrome foreground, and fade out about a second after scrolling stops. A phone keeps the system scrollbar.
+- On a phone, the word-study sheet has a grabber and rests at a medium height. Dragging it up fills the screen, and dragging or flicking it down dismisses it. Scrolling the reader leaves the sheet open.
+- The word-study card stays compact: the word, its lemma, the gloss, one plain-English grammar line, and a prefix or suffix note only when that affix is present. The word and the transliteration under it mark the stem in bold and the prefixes and suffixes in regular type.
 
 **Schema and architecture.** One `reader_prefs` JSON column on the user profile (or a `user_settings` row) for signed-in users. No change to `verses`.
 
