@@ -1,0 +1,4 @@
+#!/bin/sh
+[ -z "$VERCEL_GIT_PREVIOUS_SHA" ] && exit 1
+git diff --quiet "$VERCEL_GIT_PREVIOUS_SHA" HEAD -- . ':(exclude)docs' && exit 0
+exit 1

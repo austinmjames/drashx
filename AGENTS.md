@@ -18,9 +18,33 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 # AGENTS.md — DrashX UI/UX, Interaction & Frontend Engineering Contract
 
-> **Scope:** Authoritative frontend, UI/UX, responsive layout (Phone, Tablet, PC), accessibility, and print-export specification for the public site across Roadmap releases `R1–R6`, `Review`, and `L0–L3`.
+> **Scope:** Authoritative frontend, UI/UX, responsive layout (Phone, Tablet, PC), accessibility, and print-export specification for the public site. Work is tracked in the one-line milestone index at `docs/ROADMAP.md` (milestones `1`, `2`, `2b`, `2c`, `3`, `4`, `5`, `6`, `7`). Scope, acceptance, and schema for an `#ID` are in that milestone's file under `docs/specs/`. Older names (`R1`–`R6`, `Review`, `L0`–`L6`) remain the section names inside those specs.
 > **Stack:** Next.js (App Router), Tailwind CSS v4, TypeScript, Supabase (Auth, Postgres, RLS, Realtime), and `next/og` (ships with Next.js). Planned, not installed: TipTap/ProseMirror, Lucide (`lucide-react`), `next-themes`, Playwright.
 > **Site host:** `NEXT_PUBLIC_SITE_URL`, default `https://www.drashx.com`. No host redirect for now. Switching the canonical host to the apex (`https://drashx.com`) is deferred.
+
+## Roadmap index, specs, and pull requests
+
+`docs/ROADMAP.md` is only the slim one-line index, sorted by milestone (`1`, `2`, `2b`, `2c`, `3`, `4`, `5`, `6`, `7`), then priority (`p1`–`p5`), then `#ID`:
+
+`[milestone][p1|p2|p3|p4|p5] [Backlog|Planned|In Progress|Done:YYYY-MM-DD] #ID (xCount): Title`
+
+Items finished more than 14 days earlier move to the `SHIPPED:` block at the bottom and are not re-added. Do not scan GitHub issues, pull request threads, or other repo activity to decide status or priority. Track that only in this index.
+
+Detailed Scope, Acceptance, and Schema live in one file per milestone:
+
+- `docs/specs/m1-mvp.md`
+- `docs/specs/m2-fast-follows.md`
+- `docs/specs/m2b-marketing-seo.md`
+- `docs/specs/m2c-public-launch.md`
+- `docs/specs/m3-library-update.md`
+- `docs/specs/m4-speed-performance.md`
+- `docs/specs/m5-pro-features.md`
+- `docs/specs/m6-texts-translations.md`
+- `docs/specs/m7-mobile-offline.md`
+
+When implementing an `#ID`, read only its matching `docs/specs/m<milestone>-*.md` file.
+
+Pull request descriptions and comments stay under five concise bullet lines: the `#ID`, the files changed, and the test or build verification.
 
 ---
 
