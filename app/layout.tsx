@@ -3,6 +3,7 @@ import { Arimo, Geist, Geist_Mono } from "next/font/google";
 import { Suspense } from "react";
 import { PageScrollbar } from "./components/page-scrollbar";
 import { ReaderPrefsSync } from "./components/reader-prefs-sync";
+import { SiteFooter } from "./components/site-footer";
 import { SiteHeader } from "./components/site-header";
 import { greekFont, hebrewFont } from "@/lib/fonts";
 import { readerPrefsInitScript } from "@/lib/reader-prefs";
@@ -50,6 +51,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <SiteHeader />
         </Suspense>
         {children}
+        <SiteFooter />
       </body>
     </html>
   );

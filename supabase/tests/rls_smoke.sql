@@ -116,6 +116,64 @@ end $$;
 
 reset role;
 
+-- An outside invite stays open until the current legal documents are accepted.
+select set_config('request.jwt.claim.sub', '22222222-2222-4222-8222-222222222222', false);
+select set_config('request.jwt.claims', '{"email":"editor@example.com"}', false);
+set role authenticated;
+
+do $$
+declare
+  accepted integer;
+begin
+  accepted := public.accept_my_invites();
+  if accepted <> 0 then
+    raise exception 'accept_my_invites ran before legal acceptance: %', accepted;
+  end if;
+
+  begin
+    perform public.accept_project_invite(i.token)
+    from public.project_invites i
+    where i.email = 'editor@example.com';
+    raise exception 'invite accepted before legal acceptance';
+  exception
+    when others then
+      if sqlerrm = 'invite accepted before legal acceptance'
+        or sqlerrm not like '%legal acceptance required%' then
+        raise;
+      end if;
+  end;
+
+  if (
+    select i.accepted_at
+    from public.project_invites i
+    where i.email = 'editor@example.com'
+  ) is not null then
+    raise exception 'editor invite was marked accepted before legal acceptance';
+  end if;
+end $$;
+
+reset role;
+set role service_role;
+
+insert into public.legal_acceptances (user_id, slug, version)
+select u.id, d.slug, d.version
+from (
+  values
+    ('22222222-2222-4222-8222-222222222222'::uuid),
+    ('44444444-4444-4444-8444-444444444444'::uuid),
+    ('66666666-6666-4666-8666-666666666666'::uuid)
+) as u(id)
+cross join public.legal_documents d
+where d.requires_acceptance
+  and (d.slug, d.published_at) in (
+    select latest.slug, max(latest.published_at)
+    from public.legal_documents latest
+    where latest.requires_acceptance
+    group by latest.slug
+  );
+
+reset role;
+
 select set_config('request.jwt.claim.sub', '22222222-2222-4222-8222-222222222222', false);
 select set_config('request.jwt.claims', '{"email":"editor@example.com"}', false);
 set role authenticated;
@@ -540,6 +598,72 @@ begin
   if (select count(*) from public.sections where kind <> 'parashah') <> 6 then
     raise exception 'anonymous client cannot read the section tree';
   end if;
+end $$;
+
+reset role;
+
+-- Legal pages are public. Acceptance rows are visible only to the person who accepted.
+set role anon;
+
+do $$
+begin
+  if (select count(*) from public.legal_documents) <> 4 then
+    raise exception 'anonymous client cannot read legal documents';
+  end if;
+  begin
+    perform 1 from public.legal_acceptances;
+    raise exception 'anonymous client can read legal acceptances';
+  exception
+    when insufficient_privilege then
+      null;
+  end;
+  begin
+    insert into public.legal_acceptances (user_id, slug, version)
+    select '22222222-2222-4222-8222-222222222222', slug, version
+    from public.legal_documents
+    where slug = 'terms';
+    raise exception 'anonymous client inserted an acceptance';
+  exception
+    when insufficient_privilege then
+      null;
+    when others then
+      if sqlerrm = 'anonymous client inserted an acceptance' then
+        raise;
+      end if;
+  end;
+end $$;
+
+reset role;
+
+select set_config('request.jwt.claim.sub', '22222222-2222-4222-8222-222222222222', false);
+select set_config('request.jwt.claims', '{"email":"editor@example.com"}', false);
+set role authenticated;
+
+do $$
+begin
+  if (select count(*) from public.legal_acceptances) <> 3 then
+    raise exception 'editor acceptance visibility was %', (select count(*) from public.legal_acceptances);
+  end if;
+  if (
+    select count(*)
+    from public.legal_acceptances
+    where user_id <> (select auth.uid())
+  ) <> 0 then
+    raise exception 'editor read another user acceptance';
+  end if;
+  begin
+    insert into public.legal_acceptances (user_id, slug, version)
+    select '66666666-6666-4666-8666-666666666666', slug, version
+    from public.legal_documents
+    where slug = 'terms';
+    raise exception 'editor inserted another user acceptance';
+  exception
+    when others then
+      if sqlerrm = 'editor inserted another user acceptance'
+        or sqlerrm not like '%row-level security%' then
+        raise;
+      end if;
+  end;
 end $$;
 
 reset role;

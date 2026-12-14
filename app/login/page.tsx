@@ -34,7 +34,7 @@ async function LoginForm({
       {notice === "confirm" ? (
         <p className="text-sm leading-6 text-zinc-600 dark:text-zinc-400">
           Check your email and confirm the account, then log in. Open invites for that address
-          are accepted when you do.
+          are accepted after you agree to the current Terms and Privacy Policy.
         </p>
       ) : null}
       {error === "credentials" ? (

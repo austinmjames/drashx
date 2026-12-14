@@ -5,8 +5,8 @@
  */
 export function Skeleton({ className = "" }: { className?: string }) {
   return (
-    <span className={`skeleton-slot block ${className}`} aria-hidden>
+    <div className={`skeleton-slot rounded-md ${className}`} aria-hidden>
       <span className="skeleton-bar" />
-    </span>
+    </div>
   );
 }

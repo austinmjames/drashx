@@ -53,6 +53,8 @@
   --color-surface: var(--bg-surface);
   --color-surface-elevated: var(--bg-surface-elevated);
   --color-inverted: var(--bg-inverted);
+  --color-foreground: var(--text-primary);
+  --color-background: var(--bg-canvas);
   --color-fg-primary: var(--text-primary);
   --color-fg-inverted: var(--text-inverted);
   --color-fg-secondary: var(--text-secondary);
