@@ -1,12 +1,24 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Arimo, Geist, Geist_Mono } from "next/font/google";
 import { Suspense } from "react";
+import { PageScrollbar } from "./components/page-scrollbar";
+import { ReaderPrefsSync } from "./components/reader-prefs-sync";
 import { SiteFooter } from "./components/site-footer";
 import { SiteHeader } from "./components/site-header";
+import { greekFont, hebrewFont } from "@/lib/fonts";
+import { readerPrefsInitScript } from "@/lib/reader-prefs";
+import { siteUrl } from "@/lib/site-url";
 import "./globals.css";
 
+const arimo = Arimo({
+  variable: "--font-arimo",
+  subsets: ["latin"],
+  weight: "600",
+  display: "swap",
+});
+
 const geistSans = Geist({
-  variable: "--font-geist-sans",
+  variable: "--font-geist",
   subsets: ["latin"],
 });
 
@@ -16,6 +28,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl()),
   title: "DrashX",
   description:
     "Collaborative Bible commentary: original-language text, an editable English translation, and notes that export to a print book.",
@@ -25,10 +38,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      suppressHydrationWarning
+      className={`${arimo.variable} ${geistSans.variable} ${geistMono.variable} ${hebrewFont.variable} ${greekFont.variable} dx-scroll h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
-        <Suspense fallback={<div className="h-14 border-b border-zinc-200 dark:border-zinc-800" />}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: readerPrefsInitScript() }} />
+      </head>
+      <body className="flex min-h-full flex-col bg-canvas text-fg-primary">
+        <ReaderPrefsSync />
+        <PageScrollbar />
+        <Suspense fallback={<div className="h-14 border-b border-border-subtle bg-canvas" />}>
           <SiteHeader />
         </Suspense>
         {children}

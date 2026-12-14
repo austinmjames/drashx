@@ -1,6 +1,6 @@
 # DrashX architecture
 
-DrashX is a collaborative web app for writing Bible commentary. A project covers one or more books. For each verse it shows the original-language text, an English translation the project can edit, and an ordered list of commentaries. Each commentary has its own footnotes. An appendix holds articles. A book can be exported to a KDP hardcover PDF at 7 × 10 inches, the closest hardcover trim to the ArtScroll Stone Edition Chumash, with a DOCX export alongside it for editing.
+DrashX is a collaborative web app for writing Bible commentary. A project covers one or more books. For each verse it shows the original-language text, an English translation the project can edit, and an ordered list of commentaries. Each commentary has its own footnotes. An appendix holds articles. A book can be exported to a KDP hardcover PDF. The user chooses the trim and the margin preset. The trims are 5.5 × 8.5, 6 × 9, 6.14 × 9.21, 7 × 10, and 8.25 × 11 inches. 7 × 10 is the default, the closest hardcover trim to the ArtScroll Stone Edition Chumash. The margin presets are Standard and Minimal.
 
 This document, the database, the full Tanakh and New Testament import, sign-in with projects, and the chapter reader are in place. Commentary editing is not.
 
@@ -143,7 +143,7 @@ A page composer in the browser, printed by Playwright (headless Chromium).
 The header is not a normal running head. The Greek or English block at the top is exactly the verses whose commentary fitted on that page, and the header names that range. CSS flow, including Paged.js, learns the range only after the columns and the footnote band have taken their height, and the block then changes the height. That needs a measure-and-repeat loop, not a single stylesheet pass:
 
 1. Shape the commentary, the footnotes, and the original-language block in Chromium. HarfBuzz in the browser is what we want for pointed Hebrew inside an English sentence and for polytonic Greek.
-2. Pack commentary into a two-column body with a reserved footnote band, at the 7 × 10 in hardcover trim from `lib/print.ts`. The gutter follows the KDP page-count steps, and a volume under 75 or over 550 pages produces a warning so a long book is split.
+2. Pack commentary into a two-column body with a reserved footnote band, at the trim and margin preset the user chose. 7 × 10 inches and the Minimal gutter in `lib/print.ts` are the defaults. A volume under 75 or over 550 pages produces a warning so a long book is split.
 3. Set the header and the full-width Greek (odd page) or English (even page) from the verses that landed there.
 4. Measure again, because the header height changed the room below. Stop when the page breaks are stable.
 5. Print each composed page with `preferCSSPageSize`, embedding the fonts.
@@ -164,11 +164,9 @@ Paged.js alone is not the plan. It is useful as a reference for footnote CSS, an
 
 Segoe UI and Arial cannot be embedded in a book we redistribute. The export will use SIL Open Font License faces: Gentium Plus for polytonic Greek and Latin, and Noto Serif Hebrew or Ezra SIL for Hebrew. If the owner wants the printed page to look like the current Word file, he can supply a font he has the right to embed. That is a decision below, not a default.
 
-The preset is `kdp-hardcover-7x10` in `lib/print.ts`.
+The export lets the user choose the trim and the margins. Hardcover has five fixed trims and no custom size: 5.5 × 8.5, 6 × 9, 6.14 × 9.21, 7 × 10, and 8.25 × 11 inches. Every one of them must be 75 to 550 pages. The full-size ArtScroll Stone Edition Chumash is 8 × 9.5 inches. That size is a paperback custom trim, and KDP hardcover does not offer it. 7 × 10 is the default, the closest hardcover trim, and it is also the size of the sample PDF.
 
-The target binding is KDP hardcover. Hardcover has five fixed trims and no custom size: 5.5 × 8.5, 6 × 9, 6.14 × 9.21, 7 × 10, and 8.25 × 11 inches. Every one of them must be 75 to 550 pages. The full-size ArtScroll Stone Edition Chumash is 8 × 9.5 inches. That size is a paperback custom trim, and KDP hardcover does not offer it. 7 × 10 is the closest hardcover trim, and it is also the size of the sample PDF.
-
-There is no bleed. KDP's minimum outside margin with no bleed is 0.25 in; the preset uses 0.5 in on the top, bottom, and outside edge. The inside gutter is KDP's hardcover minimum for the page count:
+There is no bleed. The user picks **Standard** or **Minimal** margins. Minimal for the default 7 × 10 trim is `kdp-hardcover-7x10` in `lib/print.ts`: outside, top, and bottom 0.5 in (KDP's floor with no bleed is 0.25 in), and the inside gutter below. Standard is the roomier preset: 0.75 in outside, 0.75–0.85 in top and bottom, and an inside gutter of 0.85 in (75–150 pages), 0.95 in (151–300), 1.05 in (301–500), and 1.15 in (501–550). The Minimal gutter for 7 × 10 is:
 
 | Pages | Gutter |
 | --- | --- |
@@ -193,6 +191,7 @@ Copy `.env.example` to `.env.local`. The app builds and shows a "not configured"
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Browser | Publishable key `sb_publishable_NNUuCzKun5a1_EhfMThzHQ_Pwcmk6Mq`. Row-level security is what limits it. |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Browser | Optional older name, used only if the publishable key is empty. |
 | `SUPABASE_SERVICE_ROLE_KEY` | The import script only | Loads verse text. Bypasses row-level security. Not required for sign-in, and not a Vercel variable for the app. |
+| `NEXT_PUBLIC_SITE_URL` | Browser | Canonical site origin. Defaults to `https://www.drashx.com` when unset. |
 
 The Supabase project ref is `fhgjpkyjwnxysijcwjwl`. Apply `supabase/migrations/20261212120000_core_schema.sql` once in the SQL editor. Do not put the service role key in a `NEXT_PUBLIC_` variable.
 
@@ -200,12 +199,12 @@ Auth uses `@supabase/ssr`. Next.js 16 refreshes the session in `proxy.ts` (the c
 
 In the Supabase dashboard, Authentication → URL configuration:
 
-- Site URL: `https://drashx.com`
-- Redirect URLs: `https://drashx.com/**`, `https://www.drashx.com/**`, `https://*.vercel.app/**`, and `http://localhost:3000/**`
+- Site URL: `NEXT_PUBLIC_SITE_URL`, default `https://www.drashx.com`. There is no redirect between www and the apex. Switching the canonical host to `https://drashx.com` is deferred.
+- Redirect URLs: the configured site origin, `https://www.drashx.com/**`, `https://drashx.com/**`, `https://*.vercel.app/**`, and `http://localhost:3000/**`
 
 Turn on email confirmation if you want the check-your-email step. The register action sets `emailRedirectTo` to `{origin}/auth/confirm`, and that origin has to be in the redirect list.
 
-Vercel environment variables for the app: `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. Add them for Production and Preview. Do not add the service role key to Vercel.
+Vercel environment variables for the app: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, and, when the host is not the default, `NEXT_PUBLIC_SITE_URL`. Add them for Production and Preview. Do not add the service role key to Vercel.
 
 The export worker in phase 9 will need its own runtime (Playwright plus the font files). No variable is reserved for that yet.
 
@@ -214,7 +213,7 @@ The export worker in phase 9 will need its own runtime (Playwright plus the font
 These are the choices phase 1 made so the schema and the import could exist. Each one is easy to change before phase 9, and expensive to change after the book is being typeset.
 
 1. **Greek base text.** SBLGNT, CC BY 4.0, as the closest open text to the sample. Confirm, or supply a license for NA28 if the `Φάρες` spelling and the rest of that edition should be the base instead.
-2. **Trim size.** Decided: KDP hardcover, 7 × 10 in. The Stone Chumash is 8 × 9.5, which hardcover cannot print.
+2. **Trim and margins.** The user chooses the KDP hardcover trim and Standard or Minimal margins. 7 × 10 in is the default. The Stone Chumash is 8 × 9.5, which hardcover cannot print.
 3. **Facing pages.** Odd page Greek, even page English, same verse range. Confirm that this is the rule, including when a chapter opens and when a page is only a callout.
 4. **Who may edit.** Decided: owners and editors edit everything, including order. Viewers only read. There is no separate commenter role.
 5. **One project, how many books.** The schema allows several books in one project. Confirm that a project is a volume (Matthew, or Matthew plus an appendix) rather than the whole Bible.

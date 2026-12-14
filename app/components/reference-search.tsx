@@ -1,7 +1,8 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
+import { useOverlayScroll } from "@/app/components/use-overlay-scroll";
 import {
   referenceHref,
   referenceLabel,
@@ -12,9 +13,11 @@ import {
 export function ReferenceSearch() {
   const router = useRouter();
   const listId = useId();
+  const listRef = useRef<HTMLUListElement>(null);
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
   const hits = query.trim() ? searchReferences(query) : [];
+  useOverlayScroll(listRef, open && hits.length > 0);
 
   function go(hit: ParsedReference) {
     setQuery(referenceLabel(hit));
@@ -55,7 +58,8 @@ export function ReferenceSearch() {
         <ul
           id={listId}
           role="listbox"
-          className="absolute z-50 mt-1 max-h-72 w-full overflow-auto rounded border border-zinc-200 bg-white shadow-lg dark:border-zinc-700 dark:bg-zinc-950"
+          ref={listRef}
+          className="dx-scroll absolute z-50 mt-1 max-h-72 w-full overflow-auto rounded border border-zinc-200 bg-white shadow-lg dark:border-zinc-700 dark:bg-zinc-950"
         >
           {hits.map((hit) => (
             <li key={`${hit.osis}-${hit.chapter ?? "book"}-${hit.verseStart ?? ""}`}>

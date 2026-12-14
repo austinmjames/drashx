@@ -3,6 +3,7 @@ import path from "node:path";
 import { tokenHasEntry } from "../lib/lexicon-types";
 import { decodeGreekMorph, decodeHebrewMorph } from "../lib/morph";
 import { renderedWords } from "../lib/rendered-words";
+import { repairGlossSpacing } from "../lib/gloss-spacing";
 import { parseDodsonXml, parseHebrewStrongXml } from "./lexicon-sources";
 import { parseOshbReadings } from "./parse-sources";
 import {
@@ -175,6 +176,31 @@ function main() {
   assert(hebrewLexicon.get("H1254")?.root === "בָּרָא", "primitive root uses the entry lemma");
   assert(hebrewLexicon.get("H7225")?.root === "רֹאשׁ", `H7225 root ${hebrewLexicon.get("H7225")?.root}`);
   assert(hebrewLexicon.get("H853")?.root == null, "a source that does not begin with from is not a root");
+
+  const spacedLexicon = parseHebrewStrongXml(`<?xml version="1.0" encoding="utf-8"?>
+<lexicon>
+  <entry id="H9001">
+    <w>רֵאשִׁית</w>
+    <meaning>the <def>first</def>, in place, time, order or rank (specifically, a <def>firstfruit</def>)</meaning>
+  </entry>
+  <entry id="H9002">
+    <w>בָּרָא</w>
+    <meaning>(absolutely) to <def>create</def>; (qualified) to <def>cut down</def> (a wood), <def>select</def>, <def>feed</def> (as formative processes)</meaning>
+  </entry>
+</lexicon>`);
+  const firstGloss = "the first, in place, time, order or rank (specifically, a firstfruit)";
+  const createGloss = "(absolutely) to create; (qualified) to cut down (a wood), select, feed (as formative processes)";
+  assert(spacedLexicon.get("H9001")?.gloss === firstGloss, `spaced first gloss ${spacedLexicon.get("H9001")?.gloss}`);
+  assert(spacedLexicon.get("H9002")?.gloss === createGloss, `spaced create gloss ${spacedLexicon.get("H9002")?.gloss}`);
+  const gluedFirst = "thefirst, in place, time, order or rank (specifically, afirstfruit)";
+  const gluedCreate = "(absolutely) tocreate; (qualified) tocut down(a wood),select,feed(as formative processes)";
+  assert(repairGlossSpacing(gluedFirst) === firstGloss, "render-time repair of thefirst");
+  assert(repairGlossSpacing(gluedCreate) === createGloss, "render-time repair of tocreate");
+  assert(repairGlossSpacing(repairGlossSpacing(gluedFirst)) === firstGloss, "gloss repair is idempotent");
+  assert(repairGlossSpacing(firstGloss) === firstGloss, "already spaced gloss stays");
+  assert(repairGlossSpacing("stout(-hearted)") === "stout(-hearted)", "optional Strong's suffix keeps its parenthesis");
+  assert(repairGlossSpacing("apart") === "apart", "a gloss that is also an English word is not split");
+  assert(repairGlossSpacing(null) === null, "missing gloss stays empty");
 
   const genesisFile = JSON.parse(
     readFileSync(path.join(process.cwd(), "data", "texts", "tanakh", "genesis.json"), "utf8"),

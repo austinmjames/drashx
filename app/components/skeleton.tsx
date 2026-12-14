@@ -1,20 +1,12 @@
-"use client";
-
-import { useEffect, useState } from "react";
-
-/** Layout-matched placeholder. The tint waits 150ms so a fast response does not flash. */
+/**
+ * Layout placeholder. The box occupies space immediately and appears after
+ * 150ms, so a fast response does not flash. Shimmer is off when the user
+ * prefers reduced motion.
+ */
 export function Skeleton({ className = "" }: { className?: string }) {
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const timeout = window.setTimeout(() => setVisible(true), 150);
-    return () => window.clearTimeout(timeout);
-  }, []);
-
   return (
-    <div
-      aria-hidden="true"
-      className={`rounded-md ${visible ? "bg-foreground/10 motion-safe:animate-pulse" : ""} ${className}`}
-    />
+    <div className={`skeleton-slot rounded-md ${className}`} aria-hidden>
+      <span className="skeleton-bar" />
+    </div>
   );
 }

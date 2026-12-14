@@ -7,7 +7,9 @@ const parser = new XMLParser({
   ignoreAttributes: false,
   attributeNamePrefix: "@_",
   textNodeName: "#text",
-  trimValues: true,
+  // Keep the spaces that sit against inline <def> tags. trimValues would
+  // turn "the <def>first</def>" into "thefirst". clean() collapses whitespace.
+  trimValues: false,
   parseTagValue: false,
   parseAttributeValue: false,
   removeNSPrefix: true,
