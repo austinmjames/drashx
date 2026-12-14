@@ -4,6 +4,7 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { PARASHOT } from "@/data/parashot";
 import type { PickerDivision, ReaderChapter, ReaderVerse } from "@/lib/reader-types";
 import { supabaseEnv } from "@/lib/supabase/env";
+import { libraryPickerGroups, neighborBookSlug } from "@/lib/library";
 import { READER_DIVISIONS } from "@/scripts/catalog";
 import type { BookFile, CatalogBook, TextCatalog } from "@/scripts/text-types";
 
@@ -38,8 +39,24 @@ export function findCatalogBook(bookParam: string): CatalogBook | null {
   );
 }
 
-export function pickerDivisions(): PickerDivision[] {
-  const byOsis = new Map(catalog().books.map((book) => [book.osis, book]));
+export function pickerDivisions(librarySlugs?: readonly string[]): PickerDivision[] {
+  const books = catalog().books;
+  if (librarySlugs) {
+    const bySlug = new Map(books.map((book) => [book.slug, book]));
+    return libraryPickerGroups(librarySlugs)
+      .map((group) => ({
+        id: group.id,
+        title: group.title,
+        books: group.books.flatMap((book) => {
+          const row = bySlug.get(book.slug);
+          if (!row || row.chapters.length === 0) return [];
+          return [{ osis: book.osis, slug: book.slug, title: book.title, chapters: row.chapters.length }];
+        }),
+      }))
+      .filter((group) => group.books.length > 0);
+  }
+
+  const byOsis = new Map(books.map((book) => [book.osis, book]));
   return READER_DIVISIONS.map((division) => ({
     id: division.id,
     title: division.title,
@@ -55,9 +72,10 @@ export function pickerDivisions(): PickerDivision[] {
   }));
 }
 
-function neighbors(book: CatalogBook, chapter: number) {
+function neighbors(book: CatalogBook, chapter: number, librarySlugs: readonly string[]) {
   const books = catalog().books;
-  const bookIndex = books.findIndex((item) => item.osis === book.osis);
+  const bySlug = new Map(books.map((item) => [item.slug, item]));
+  const canon = books.map((item) => item.slug);
   const chapterIndex = book.chapters.indexOf(chapter);
   const pointer = (item: CatalogBook, number: number) => ({
     slug: item.slug,
@@ -65,19 +83,19 @@ function neighbors(book: CatalogBook, chapter: number) {
     title: item.title,
     osis: item.osis,
   });
+  const adjacentBook = (direction: "prev" | "next") => {
+    const slug = neighborBookSlug(book.slug, direction, librarySlugs, canon);
+    const item = slug ? bySlug.get(slug) : undefined;
+    if (!item) return null;
+    const number = direction === "prev" ? (item.chapters.at(-1) ?? 1) : (item.chapters[0] ?? 1);
+    return pointer(item, number);
+  };
 
-  const prev =
-    chapterIndex > 0
-      ? pointer(book, book.chapters[chapterIndex - 1])
-      : bookIndex > 0
-        ? pointer(books[bookIndex - 1], books[bookIndex - 1].chapters.at(-1) ?? 1)
-        : null;
+  const prev = chapterIndex > 0 ? pointer(book, book.chapters[chapterIndex - 1]) : adjacentBook("prev");
   const next =
     chapterIndex >= 0 && chapterIndex < book.chapters.length - 1
       ? pointer(book, book.chapters[chapterIndex + 1])
-      : bookIndex >= 0 && bookIndex < books.length - 1
-        ? pointer(books[bookIndex + 1], books[bookIndex + 1].chapters[0] ?? 1)
-        : null;
+      : adjacentBook("next");
   return { prev, next };
 }
 
@@ -176,7 +194,11 @@ async function chapterFromDatabase(
   );
 }
 
-export async function loadChapter(bookParam: string, chapter: number): Promise<ReaderChapter | null> {
+export async function loadChapter(
+  bookParam: string,
+  chapter: number,
+  librarySlugs?: readonly string[],
+): Promise<ReaderChapter | null> {
   if (!Number.isInteger(chapter) || chapter < 1) return null;
   const book = findCatalogBook(bookParam);
   if (!book || !book.chapters.includes(chapter)) return null;
@@ -199,7 +221,8 @@ export async function loadChapter(bookParam: string, chapter: number): Promise<R
     }
   }
 
-  const { prev, next } = neighbors(book, chapter);
+  const order = librarySlugs ?? catalog().books.map((item) => item.slug);
+  const { prev, next } = neighbors(book, chapter, order);
   return {
     osis: book.osis,
     slug: book.slug,

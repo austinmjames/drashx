@@ -2,31 +2,46 @@ import Link from "next/link";
 import { ProfileMenu } from "@/app/components/profile-menu";
 import { ReferenceSearch } from "@/app/components/reference-search";
 import { loadAccountShell } from "@/lib/account-shell";
+import { currentLibrary } from "@/lib/library-session";
 
 export async function SiteHeader() {
   const account = await loadAccountShell();
+  const library = await currentLibrary();
 
   return (
     <header className="sticky top-0 z-30 border-b border-zinc-200 bg-white/95 backdrop-blur dark:border-zinc-800 dark:bg-zinc-950/95">
-      <div className="mx-auto flex w-full max-w-6xl items-center gap-3 px-4 py-3 sm:px-6">
-        <Link href="/" className="shrink-0 text-sm tracking-[0.18em]">
+      <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3 md:px-6">
+        <Link href="/" className="inline-flex min-h-11 shrink-0 items-center text-sm tracking-[0.18em]">
           DRASHX
         </Link>
-        <ReferenceSearch />
-        <nav className="flex shrink-0 items-center gap-3 text-sm">
-          <Link href="/read/genesis/1">Read</Link>
+        <nav className="order-2 flex min-w-0 flex-1 flex-wrap items-center justify-end gap-x-3 text-sm md:order-3 md:flex-none">
+          <Link href="/browse" className="inline-flex min-h-11 items-center">
+            Library
+          </Link>
+          <Link href="/read/genesis/1" className="inline-flex min-h-11 items-center">
+            Read
+          </Link>
           {account.signedIn ? (
             <>
-              <Link href="/projects">Projects</Link>
+              <Link href="/projects" className="inline-flex min-h-11 items-center">
+                Projects
+              </Link>
               <ProfileMenu fullName={account.fullName} email={account.email} />
             </>
           ) : (
             <>
-              <Link href="/login">Log in</Link>
-              <Link href="/register">Register</Link>
+              <Link href="/login" className="inline-flex min-h-11 items-center">
+                Log in
+              </Link>
+              <Link href="/register" className="inline-flex min-h-11 items-center">
+                Register
+              </Link>
             </>
           )}
         </nav>
+        <div className="order-3 w-full min-w-0 md:order-2 md:w-auto md:flex-1">
+          <ReferenceSearch librarySlugs={library.bookSlugs} signedIn={library.signedIn} />
+        </div>
       </div>
     </header>
   );

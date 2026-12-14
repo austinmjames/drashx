@@ -1,9 +1,11 @@
 "use client";
 
 import { AlertTriangle } from "lucide-react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { LibraryToggle } from "@/app/components/library-toggle";
 import { ReaderOptions } from "@/app/components/reader-options";
 import { useOverlayScroll } from "@/app/components/use-overlay-scroll";
 import { Skeleton } from "@/app/components/skeleton";
@@ -20,10 +22,14 @@ export function Reader({
   initial,
   divisions,
   highlight,
+  inLibrary = true,
+  signedIn = false,
 }: {
   initial: ReaderChapter;
   divisions: PickerDivision[];
   highlight: VerseHighlight | null;
+  inLibrary?: boolean;
+  signedIn?: boolean;
 }) {
   const router = useRouter();
   const prefs = useReaderPrefs();
@@ -222,6 +228,9 @@ export function Reader({
                       </div>
                     ) : (
                       <div className="flex flex-col gap-4">
+                        {divisions.length === 0 ? (
+                          <p className="text-sm leading-6 text-fg-secondary">No loaded books are in your library yet.</p>
+                        ) : null}
                         {divisions.map((division) => (
                           <div key={division.id}>
                             <p className="mb-2 text-xs tracking-wide text-fg-secondary">{division.title}</p>
@@ -239,6 +248,12 @@ export function Reader({
                             </div>
                           </div>
                         ))}
+                        <Link
+                          href="/browse"
+                          className="inline-flex min-h-11 items-center text-sm text-fg-secondary underline-offset-4 hover:underline"
+                        >
+                          Browse the library
+                        </Link>
                       </div>
                     )}
                   </div>
@@ -249,6 +264,18 @@ export function Reader({
         </div>
 
         {notice ? <p className="mb-6 text-sm text-fg-secondary">{notice}</p> : null}
+        {inLibrary ? null : (
+          <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-sm text-fg-secondary">Not in your library</p>
+            <LibraryToggle
+              target="book"
+              slug={initial.slug}
+              included={false}
+              signedIn={signedIn}
+              returnPath={`/read/${initial.slug}/${initial.chapter}`}
+            />
+          </div>
+        )}
         {pending === "prev" ? (
           <div ref={prevSkeletonRef}>
             <BatchSkeleton />

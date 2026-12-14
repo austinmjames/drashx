@@ -1,3 +1,4 @@
+import { currentLibrary } from "@/lib/library-session";
 import { loadChapter } from "@/lib/scripture";
 
 export async function GET(
@@ -9,7 +10,8 @@ export async function GET(
   if (!Number.isInteger(number)) {
     return Response.json({ error: "Not found" }, { status: 404 });
   }
-  const loaded = await loadChapter(book, number);
+  const library = await currentLibrary();
+  const loaded = await loadChapter(book, number, library.bookSlugs);
   if (!loaded) return Response.json({ error: "Not found" }, { status: 404 });
   return Response.json(loaded);
 }

@@ -1,0 +1,9 @@
+[
+  {
+    "id": "G01",
+    "title": "Library category tree",
+    "file": "app/browse/[[...path]]/page.tsx",
+    "release": "R2e",
+    "status": "open"
+  }
+]
