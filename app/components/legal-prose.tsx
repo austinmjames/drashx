@@ -28,18 +28,11 @@ function LinkedAddress({ href, text }: { href: string; text: string }) {
   );
 }
 
-/** Renders a legal paragraph, with placeholders marked and addresses linked. */
+/** Renders a legal paragraph with its web addresses linked. */
 export function LegalProse({ text }: { text: string }) {
   return (
     <>
       {tokenizeLegalText(text).map((token, index) => {
-        if (token.kind === "placeholder") {
-          return (
-            <span key={index} className="underline decoration-foreground/40">
-              {token.text}
-            </span>
-          );
-        }
         if (token.kind === "link") {
           return <LinkedAddress key={index} href={token.href} text={token.text} />;
         }

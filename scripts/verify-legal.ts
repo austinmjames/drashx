@@ -1,4 +1,5 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
+import path from "node:path";
 import {
   LEGAL_CHECKBOX_TEXT,
   LEGAL_DOCUMENTS,
@@ -123,7 +124,14 @@ function main() {
     "an attribution href still ends with punctuation",
   );
 
-  const migration = readFileSync("supabase/migrations/20261214193000_legal_acceptance.sql", "utf8");
+  const originalMigration = readFileSync(
+    "supabase/migrations/20261214193000_legal_acceptance.sql",
+    "utf8",
+  );
+  const detailsMigration = readFileSync(
+    "supabase/migrations/20261214200000_legal_document_details.sql",
+    "utf8",
+  );
   const phrases: Record<string, string[]> = {
     terms: [
       "You own the commentary",
@@ -136,9 +144,10 @@ function main() {
       "no warranty on the translations or the lexicon data",
       "DMCA",
       "delete your account",
-      "[Placeholder: contact email]",
-      "[Placeholder: postal address]",
-      "[Placeholder: governing law and courts]",
+      "admin@drashx.com",
+      "DrashX operates the site",
+      "State of Texas, United States",
+      "courts located in Texas",
     ],
     privacy: [
       "Supabase Auth",
@@ -150,10 +159,10 @@ function main() {
       "do not sell personal data",
       "unless you consent",
       "delete your account",
-      "[Placeholder: contact email]",
-      "[Placeholder: EU representative, if one is appointed]",
+      "admin@drashx.com",
+      "DrashX operates it",
     ],
-    "acceptable-use": ["user content", "Invite only people"],
+    "acceptable-use": ["user content", "Invite only people", "admin@drashx.com"],
     attributions: [
       "Open Scriptures Hebrew Bible",
       "CC BY 4.0",
@@ -172,10 +181,14 @@ function main() {
     const body = documentBody(doc);
     assert(!body.includes("DRAFT"), `${doc.slug} renders the draft marker`);
     assert(!body.includes("not legal advice"), `${doc.slug} renders the lawyer note`);
+    assert(!body.includes("Austin James"), `${doc.slug} names Austin James`);
+    assert(!body.includes("[Placeholder"), `${doc.slug} still has a placeholder`);
+    assert(!/postal address|mailing address|designated agent|EU representative/i.test(body), `${doc.slug} still mentions a removed detail`);
     assert(!/\bLLC\b|\bInc\.?\b|\bEIN\b|Companies House/.test(body), `${doc.slug} invents a registration`);
     for (const phrase of phrases[doc.slug] ?? []) {
       assert(body.includes(phrase), `${doc.slug} is missing “${phrase}”`);
     }
+    const migration = doc.requiresAcceptance ? detailsMigration : originalMigration;
     assert(migration.includes(`'${doc.slug}'`), `migration is missing ${doc.slug}`);
     assert(migration.includes(`'${doc.version}'`), `migration is missing version ${doc.version}`);
     assert(
@@ -184,11 +197,40 @@ function main() {
     );
   }
 
-  assert(migration.includes("legal acceptance required"), "invite gate exception is missing");
+  assert(originalMigration.includes("legal acceptance required"), "invite gate exception is missing");
   assert(
-    migration.includes("if not public.has_current_legal_acceptance(caller) then"),
+    originalMigration.includes("if not public.has_current_legal_acceptance(caller) then"),
     "invite functions do not check acceptance",
   );
+  assert(
+    requiredDocuments().every((doc) => doc.version === "2026-12-14.2"),
+    "required documents were not bumped to 2026-12-14.2",
+  );
+
+  const forbidden = ["[Placeholder", "Austin James"];
+  const hits = sourceFiles(".").filter((file) => {
+    const text = readFileSync(file, "utf8");
+    return forbidden.some((needle) => text.includes(needle));
+  });
+  assert(hits.length === 0, `forbidden legal text remains in ${hits.join(", ")}`);
+}
+
+function sourceFiles(dir: string): string[] {
+  const skip = new Set(["node_modules", ".next", ".git", "data"]);
+  const files: string[] = [];
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    if (skip.has(entry.name)) continue;
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      files.push(...sourceFiles(full));
+      continue;
+    }
+    if (full === "scripts/verify-legal.ts") continue;
+    if (full === "supabase/migrations/20261214193000_legal_acceptance.sql") continue;
+    if (!/\.(ts|tsx|sql|md|css|mjs|json)$/.test(entry.name)) continue;
+    files.push(full);
+  }
+  return files;
 }
 
 main();
