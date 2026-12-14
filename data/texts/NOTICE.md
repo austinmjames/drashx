@@ -12,3 +12,5 @@ Nestle 1904 was compared with the print sample and was not imported.
 It is public domain, but its orthography (Δαυείδ, Ἰωσείας, Ὀζείας) does
 not match that sample. SBLGNT does, except for a few spellings such as
 Φαρές where the sample prints Φάρες. See docs/ARCHITECTURE.md.
+
+Word-study morphology and glosses are credited in docs/ATTRIBUTION.md.

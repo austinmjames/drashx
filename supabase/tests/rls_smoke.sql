@@ -23,6 +23,12 @@ begin
   if (select count(*) from public.books where osis_code in ('Gen', 'Matt')) <> 2 then
     raise exception 'catalog seed is missing Genesis or Matthew';
   end if;
+  if not exists (
+    select 1 from pg_indexes
+    where schemaname = 'public' and indexname = 'verse_tokens_verse_id_position_idx'
+  ) then
+    raise exception 'verse_tokens is missing the verse and position index';
+  end if;
 end $$;
 
 insert into auth.users (id) values
@@ -60,6 +66,11 @@ select v.id, t.id, 'And the earth was waste and void.'
 from public.verses v
 cross join public.translations t
 where v.osis_id = 'Gen.1.2' and t.slug = 'jps-1917';
+
+insert into public.verse_tokens (verse_id, position, surface, lemma, gloss, morph_code)
+select id, 0, 'בראשית', 'ראשית', 'beginning', 'HNcfsa'
+from public.verses
+where osis_id = 'Gen.1.1';
 
 reset role;
 
@@ -244,6 +255,9 @@ begin
   if (select count(*) from public.commentaries) <> 1 then
     raise exception 'viewer cannot read the commentary';
   end if;
+  if (select count(*) from public.verse_tokens) <> 1 then
+    raise exception 'viewer cannot read word study tokens';
+  end if;
   if (select description from public.projects where slug = 'numash') <> 'Edited by an editor' then
     raise exception 'viewer cannot read the project';
   end if;
@@ -267,6 +281,17 @@ begin
   if updated <> 0 then
     raise exception 'viewer rewrote a commentary';
   end if;
+
+  begin
+    insert into public.verse_tokens (verse_id, position, surface)
+    select id, 2, 'א'
+    from public.verses
+    where osis_id = 'Gen.1.1';
+    raise exception 'viewer inserted a word study token';
+  exception
+    when insufficient_privilege then
+      null;
+  end;
 end $$;
 
 do $$
@@ -319,6 +344,19 @@ begin
   if (select count(*) from public.verses) <> 2 then
     raise exception 'anon cannot read scripture';
   end if;
+  if (select gloss from public.verse_tokens where surface = 'בראשית') <> 'beginning' then
+    raise exception 'anon cannot read word study tokens';
+  end if;
+  begin
+    insert into public.verse_tokens (verse_id, position, surface)
+    select id, 1, 'ב'
+    from public.verses
+    where osis_id = 'Gen.1.1';
+    raise exception 'anon inserted a word study token';
+  exception
+    when insufficient_privilege then
+      null;
+  end;
   begin
     perform 1 from public.commentaries;
     raise exception 'anon can read project notes';
@@ -498,7 +536,8 @@ set role anon;
 
 do $$
 begin
-  if (select count(*) from public.sections) <> 6 then
+  -- The migration also seeds the 54 parashot. The six rows here are the test tree.
+  if (select count(*) from public.sections where kind <> 'parashah') <> 6 then
     raise exception 'anonymous client cannot read the section tree';
   end if;
 end $$;

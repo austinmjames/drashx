@@ -35,18 +35,39 @@ function elementText(node: OrderedNode, tag: string): string {
   return text;
 }
 
-/** Reading text of one OSHB verse: qere instead of ketiv, prefixes joined, maqqef kept. */
-export function hebrewVerseText(verseNode: OrderedNode): string {
-  const parts: string[] = [];
+export type HebrewMorpheme = {
+  /** Pointed text, still containing "/" between morphemes. */
+  text: string;
+  lemma: string | null;
+  morph: string | null;
+};
+
+export type HebrewReadingWord = {
+  surface: string;
+  morphemes: HebrewMorpheme[];
+};
+
+/**
+ * Reading text of one OSHB verse: qere instead of ketiv, prefixes joined, maqqef kept.
+ * `words` are the same pieces `text` is built from, in order.
+ */
+export function hebrewVerseReading(verseNode: OrderedNode): {
+  text: string;
+  words: HebrewReadingWord[];
+} {
+  const words: HebrewReadingWord[] = [];
   let glue = false;
 
-  const emit = (word: string) => {
-    const clean = word.replaceAll("/", "").trim();
+  const emit = (raw: string, lemma: string | null, morph: string | null) => {
+    const clean = raw.replaceAll("/", "").trim();
     if (!clean) return;
-    if (glue && parts.length > 0) {
-      parts[parts.length - 1] += clean;
+    const morpheme: HebrewMorpheme = { text: raw.trim(), lemma, morph };
+    if (glue && words.length > 0) {
+      const last = words[words.length - 1];
+      last.surface += clean;
+      last.morphemes.push(morpheme);
     } else {
-      parts.push(clean);
+      words.push({ surface: clean, morphemes: [morpheme] });
     }
     glue = false;
   };
@@ -55,19 +76,19 @@ export function hebrewVerseText(verseNode: OrderedNode): string {
     for (const node of nodes) {
       if ("w" in node) {
         if (attr(node, "type") === "x-ketiv") continue;
-        emit(elementText(node, "w"));
+        emit(elementText(node, "w"), attr(node, "lemma") ?? null, attr(node, "morph") ?? null);
         continue;
       }
       if ("seg" in node) {
         const segType = attr(node, "type");
         const segText = elementText(node, "seg");
         if (segType === "x-maqqef") {
-          if (parts.length > 0) parts[parts.length - 1] += "־";
+          if (words.length > 0) words[words.length - 1].surface += "־";
           glue = true;
         } else if ((segType === "x-sof-pasuq" || segType === "x-paseq") && segText) {
-          if (parts.length > 0) parts[parts.length - 1] += segText;
+          if (words.length > 0) words[words.length - 1].surface += segText;
         } else if (segText) {
-          emit(segText);
+          emit(segText, null, null);
         }
         continue;
       }
@@ -82,12 +103,19 @@ export function hebrewVerseText(verseNode: OrderedNode): string {
   };
 
   walk(asNodes(verseNode.verse));
-  return parts.join(" ").replace(/\s+/g, " ").trim();
+  return {
+    text: words.map((word) => word.surface).join(" ").replace(/\s+/g, " ").trim(),
+    words,
+  };
 }
 
-export function parseOshbVerses(xml: string, osis: string): Map<string, string> {
+export function hebrewVerseText(verseNode: OrderedNode): string {
+  return hebrewVerseReading(verseNode).text;
+}
+
+export function parseOshbReadings(xml: string, osis: string): Map<string, HebrewReadingWord[]> {
   const root = asNodes(parser.parse(xml));
-  const verses = new Map<string, string>();
+  const verses = new Map<string, HebrewReadingWord[]>();
 
   const visit = (nodes: OrderedNode[]) => {
     for (const node of nodes) {
@@ -95,10 +123,10 @@ export function parseOshbVerses(xml: string, osis: string): Map<string, string> 
         const id = attr(node, "osisID");
         if (id?.startsWith(`${osis}.`)) {
           const key = id.slice(osis.length + 1);
-          const text = hebrewVerseText(node);
-          if (!text) throw new Error(`Empty Hebrew verse ${id}`);
+          const reading = hebrewVerseReading(node);
+          if (!reading.text) throw new Error(`Empty Hebrew verse ${id}`);
           if (verses.has(key)) throw new Error(`Duplicate Hebrew verse ${id}`);
-          verses.set(key, text);
+          verses.set(key, reading.words);
         }
       }
       for (const [key, value] of Object.entries(node)) {
@@ -110,6 +138,15 @@ export function parseOshbVerses(xml: string, osis: string): Map<string, string> 
 
   visit(root);
   if (verses.size === 0) throw new Error(`No verses parsed from OSHB ${osis}`);
+  return verses;
+}
+
+export function parseOshbVerses(xml: string, osis: string): Map<string, string> {
+  const readings = parseOshbReadings(xml, osis);
+  const verses = new Map<string, string>();
+  for (const [key, words] of readings) {
+    verses.set(key, words.map((word) => word.surface).join(" ").replace(/\s+/g, " ").trim());
+  }
   return verses;
 }
 
