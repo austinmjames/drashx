@@ -3,6 +3,8 @@
 import { redirect } from "next/navigation";
 import { agreedToLegal, pathAfterAcceptance } from "@/lib/legal";
 import { recordCurrentLegalAcceptance } from "@/lib/legal-gate";
+import { needsDetailsPrompt, pathAfterProfilePrompt } from "@/lib/profile";
+import { loadOwnProfile } from "@/lib/profile-db";
 import { createClient } from "@/lib/supabase/server";
 
 export async function acceptLegal(formData: FormData) {
@@ -24,5 +26,9 @@ export async function acceptLegal(formData: FormData) {
   if (saved) redirect(`${back}&error=save`);
 
   await supabase.rpc("accept_my_invites");
+  const profile = await loadOwnProfile(supabase, data.user.id);
+  if (profile.ok && needsDetailsPrompt(profile.profile)) {
+    redirect(`/account/details?next=${encodeURIComponent(pathAfterProfilePrompt(next))}`);
+  }
   redirect(next);
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Arimo, Geist, Geist_Mono } from "next/font/google";
 import { Suspense } from "react";
+import { AccountPrefsSync } from "./components/account-prefs-sync";
 import { PageScrollbar } from "./components/page-scrollbar";
 import { ReaderPrefsSync } from "./components/reader-prefs-sync";
 import { SiteFooter } from "./components/site-footer";
@@ -46,6 +47,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="flex min-h-full flex-col bg-canvas text-fg-primary">
         <ReaderPrefsSync />
+        <Suspense fallback={null}>
+          <AccountPrefsSync />
+        </Suspense>
         <PageScrollbar />
         <Suspense fallback={<div className="h-14 border-b border-border-subtle bg-canvas" />}>
           <SiteHeader />

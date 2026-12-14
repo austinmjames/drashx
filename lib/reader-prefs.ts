@@ -1,8 +1,7 @@
 /**
- * Reader settings for visitors and for signed-in users.
- * `profiles` does not exist yet, so there is no `reader_prefs` column.
- * Both kinds of reader keep these settings in localStorage until that column
- * arrives. Nothing here writes scripture.
+ * Reader settings. Visitors keep them in localStorage. A signed-in account
+ * also stores the same object on `profiles.reader_prefs`. Nothing here writes
+ * scripture.
  */
 
 export const READER_PREFS_STORAGE_KEY = "drashx-reader-prefs";
@@ -119,11 +118,36 @@ export function applyReaderPrefs(prefs: ReaderPrefs) {
 }
 
 export function updateReaderPrefs(patch: Partial<ReaderPrefs>) {
-  const next = { ...getReaderPrefs(), ...patch };
-  cache = next;
-  cacheRaw = `${JSON.stringify(next)}\n${window.localStorage.getItem(LEGACY_SHOW_KEY) ?? ""}`;
-  window.localStorage.setItem(READER_PREFS_STORAGE_KEY, JSON.stringify(next));
-  applyReaderPrefs(next);
+  writeReaderPrefs({ ...getReaderPrefs(), ...patch });
+}
+
+/** A stored profile value, or null when the account has no saved settings. */
+export function readerPrefsFromStored(value: unknown): ReaderPrefs | null {
+  if (value == null) return null;
+  if (typeof value !== "object" || Array.isArray(value)) return null;
+  return parsePrefs(JSON.stringify(value), null);
+}
+
+export function sameReaderPrefs(a: ReaderPrefs, b: ReaderPrefs): boolean {
+  return JSON.stringify(a) === JSON.stringify(b);
+}
+
+/**
+ * Signed-in sync. A saved account object replaces this browser. An account
+ * with nothing saved yet keeps the browser settings and should upload them.
+ */
+export function resolveAccountPrefs(local: ReaderPrefs, remote: ReaderPrefs | null) {
+  if (!remote) return { prefs: local, useRemote: false, shouldUpload: true };
+  return { prefs: remote, useRemote: true, shouldUpload: false };
+}
+
+export function writeReaderPrefs(prefs: ReaderPrefs) {
+  if (typeof window === "undefined") return;
+  const json = JSON.stringify(prefs);
+  cache = prefs;
+  cacheRaw = `${json}\n${window.localStorage.getItem(LEGACY_SHOW_KEY) ?? ""}`;
+  window.localStorage.setItem(READER_PREFS_STORAGE_KEY, json);
+  applyReaderPrefs(prefs);
   emit();
 }
 

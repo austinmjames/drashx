@@ -6,6 +6,8 @@ import {
   pendingAcceptances,
   type AcceptanceRecord,
 } from "@/lib/legal";
+import { needsDetailsPrompt, pathAfterProfilePrompt } from "@/lib/profile";
+import { loadOwnProfile } from "@/lib/profile-db";
 
 export type AcceptanceGate = "current" | "pending" | "unavailable";
 
@@ -60,6 +62,10 @@ export async function destinationAfterSignIn(
   const gate = await loadAcceptanceGate(supabase, user.id);
   if (gate.state === "pending") {
     return `/legal/accept?next=${encodeURIComponent(destination)}`;
+  }
+  const profile = await loadOwnProfile(supabase, user.id);
+  if (profile.ok && needsDetailsPrompt(profile.profile)) {
+    return `/account/details?next=${encodeURIComponent(pathAfterProfilePrompt(destination))}`;
   }
   await supabase.rpc("accept_my_invites");
   return destination;
