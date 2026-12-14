@@ -107,7 +107,7 @@ Added Dec 12, 2026 (Austin). Small and self-contained, so it can ship any time a
 **Acceptance.**
 
 - Side by side puts the original and the translation in two columns per verse. Stacked puts the translation directly under the original for each verse. Phones always use stacked.
-- Vowels off strips niqqud (U+05B0–U+05BC, U+05C1–U+05C2, U+05C7) for display only. Cantillation off strips the accents (U+0591–U+05AF). The two settings are independent, so a reader can keep vowels and hide cantillation. Maqaf and sof pasuq stay.
+- Vowels off strips niqqud (U+05B0–U+05BC, U+05C1–U+05C2, U+05C7) for display only. Cantillation off strips the accents (U+0591–U+05AF) and also meteg (U+05BD) and rafe (U+05BF). The two settings are independent, so a reader can keep vowels and hide cantillation. Maqaf and sof pasuq stay.
 - Font size has at least five steps (or a slider). It scales the original and the translation together, with an optional separate size for the original. Line height adjusts with it, and layout doesn't break at the largest size on a phone.
 - Theme offers Light, Dark and System (follows the device). Dark mode covers every page, not just the reader, with readable contrast for Hebrew points and cantillation (WCAG AA). The theme is applied before first paint, so there's no white flash.
 - Settings stick: in local storage for visitors, on the profile for signed-in users, and they apply across every book and chapter.
@@ -176,7 +176,7 @@ Added Dec 12, 2026 (Austin). Ship early. It's cheap, and every public chapter pa
 
 **Acceptance.**
 
-- **Search Console:** www.drashx.com is verified as a Domain property (DNS TXT) or URL-prefix property (meta tag in the root layout). `sitemap.xml` is submitted. drashx.com and the www version resolve to one canonical host.
+- **Search Console:** www.drashx.com is verified as a Domain property (DNS TXT) or URL-prefix property (meta tag in the root layout). `sitemap.xml` is submitted. Production is www.drashx.com for now. Switching the canonical host to the apex (drashx.com) is deferred.
 - **Sitemap and robots:** `app/sitemap.ts` lists the home page, the book browser, every book, and every `/read/[book]/[chapter]`, split into sitemap index files if needed. `robots.txt` allows those and blocks `/app`, `/api`, `/invite`, auth pages and private project pages.
 - **Metadata:** each chapter page has a unique title and description (for example "Genesis 1 — Hebrew & English (JPS 1917) | DrashX") that use the first verse, a canonical URL, hreflang only if translations are ever localized, and Open Graph and Twitter cards with a generated OG image (`next/og`) showing the book, chapter and an opening verse.
 - **Pretty URLs:** readable, stable, shareable links: `/genesis/1`, `/genesis/1/1` or `/genesis/1#1` for a verse, `/genesis/1/1-5` for a range, `/matthew/5`; alias paths (`/bereishit/1`, `/gen/1`, `/mt/5`) redirect with a 301 to the canonical one; book browser paths like `/tanakh/torah/genesis`; projects at `/p/[project-slug]` with readable slugs instead of UUIDs; old `/read/...` links keep working through redirects.
