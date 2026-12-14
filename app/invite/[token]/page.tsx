@@ -2,6 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { NotConfigured } from "@/app/components/not-configured";
+import { loadAcceptanceGate } from "@/lib/legal-gate";
 import { supabaseEnv } from "@/lib/supabase/env";
 import { currentUser } from "@/lib/supabase/server";
 
@@ -31,7 +32,7 @@ async function Invite({ params }: { params: Promise<{ token: string }> }) {
         <h1 className="text-2xl font-semibold">Project invite</h1>
         <p className="text-sm leading-6">
           Log in or register with the email address this invite was sent to. The invite is
-          accepted when that account signs in.
+          accepted after that account agrees to the current Terms and Privacy Policy.
         </p>
         <p className="text-sm">
           <Link className="underline" href={`/login?next=${encodeURIComponent(next)}`}>
@@ -46,9 +47,17 @@ async function Invite({ params }: { params: Promise<{ token: string }> }) {
     );
   }
 
+  const gate = await loadAcceptanceGate(supabase, user.id);
+  if (gate.state === "pending") {
+    redirect(`/legal/accept?next=${encodeURIComponent(next)}`);
+  }
+
   const { data: projectId, error } = await supabase.rpc("accept_project_invite", {
     p_token: token,
   });
+  if (error?.message?.includes("legal acceptance required")) {
+    redirect(`/legal/accept?next=${encodeURIComponent(next)}`);
+  }
   if (!error && projectId) {
     const { data: project } = await supabase
       .from("projects")
