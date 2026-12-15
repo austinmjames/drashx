@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ChevronDown, CircleHelp, Scale, Settings2, UserRound, type LucideIcon } from "lucide-react";
 import { Suspense, type ReactNode } from "react";
 import { loadAccountShell } from "@/lib/account-shell";
+import { LegalSettings } from "./legal-settings";
 import SettingsLoading from "./loading";
 
 export const metadata: Metadata = {
@@ -50,9 +51,7 @@ async function SettingsBody() {
           </p>
         </SettingsSection>
         <SettingsSection title="Legal" icon={Scale}>
-          <p className="text-sm leading-relaxed">
-            You can find the terms, privacy policy, acceptable use policy, and attributions in the site footer.
-          </p>
+          <LegalSettings />
         </SettingsSection>
       </div>
     </main>
