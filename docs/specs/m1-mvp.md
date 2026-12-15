@@ -14,7 +14,7 @@ Roles on a project are owner, editor, and viewer. An invite can grant Edit (`edi
 
 Every release includes a simplified layout for a phone. On a phone the release has to cover whatever of these it adds: reading, search, a word-study tap, viewing and adding and editing commentary with basic formatting (bullets, bold, italic, underline), comments with replies and resolve, notifications, accepting an invite, and a quick edit of one verse's translation.
 
-These stay on a desktop layout: KDP export setup, drag reorder (a phone may offer move up and move down instead), bulk translation editing, book and chapter and parashah introductions, and project or member administration. On a phone, project and member administration is view-only.
+These stay on a desktop layout: KDP export setup, drag reorder (a phone may offer move up and move down instead), bulk translation editing, book and chapter and parashah introductions, and project or member administration. On a phone, signed-in users can create a basic project with a name and book selection. Existing project settings and member administration remain view-only.
 
 **Acceptance.**
 
@@ -52,7 +52,7 @@ This release.
 - A logged-out visit to `/` explains DrashX: reading the Hebrew Tanakh and the Greek New Testament with an English translation, writing verse-by-verse commentary with footnotes, inviting collaborators with View or Edit access, and exporting a print-ready KDP hardcover. Register and Log in are on the page. Any Hebrew sample is right to left.
 - A logged-in visit to `/` includes a link to that person's projects.
 - Register and log in work with email and password. Confirmation links land on `/auth/confirm`.
-- A signed-in user can create a project and open it from the project list.
+- A signed-in user can create a project on phone, tablet, or desktop and open it from the project list.
 - The project owner can invite an email as View or Edit. Accepting the invite adds that role. An invite cannot create another owner. The last owner cannot be removed.
 
 **Schema and architecture.** Uses `projects`, `project_members`, `project_invites`, `accept_project_invite`, and `accept_my_invites` from `supabase/migrations/20261212120000_core_schema.sql`. Auth is Supabase email and password, refreshed in `proxy.ts`. No new table is required for this behavior. The app builds and shows a not-configured notice when the Supabase environment variables are empty.

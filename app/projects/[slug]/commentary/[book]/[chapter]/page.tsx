@@ -1,3 +1,5 @@
+import { ChevronDown, FilePenLine, Languages, Save, Trash2 } from "lucide-react";
+import { accountButtonClass, accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
 import { Fragment, Suspense, type ReactNode } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -12,8 +14,8 @@ import { commentaryContext, commentaryHref, type CommentaryRoute } from "./conte
 type Footnote = { sort_order: number; body: string };
 type Entry = { id: number; verse_id: number; end_verse_id: number | null; kind: string; title: string | null; body: string; body_doc: CommentaryNode | null; commentary_footnotes: Footnote[] };
 type Introduction = { title?: string; body: string; body_doc: CommentaryNode | null };
-const control = "min-h-11 rounded border border-border-subtle bg-canvas px-3 py-2";
-const summary = "min-h-11 cursor-pointer py-3 underline";
+const control = accountSecondaryButtonClass;
+const summary = `${control} w-fit max-w-full cursor-pointer list-none py-2 text-left [&::-webkit-details-marker]:hidden`;
 const ascending = (a: Footnote, b: Footnote) => a.sort_order - b.sort_order;
 
 function Text({ text, anchor, notes }: { text: string; anchor: string; notes: Footnote[] }) {
@@ -68,26 +70,29 @@ function Editor({ action, kind, osis, section, entry, order, style, title, body,
   style?: string; end?: number; title?: string; body?: string; label: string;
 }) {
   const footnote = kind.endsWith("-footnote");
-  return <details className={kind === "project" || kind === "book" || kind === "chapter" || kind === "parashah" ? "hidden lg:block" : undefined}>
-    <summary className={summary}>{label}</summary>
-    <form action={action} className="grid min-w-0 gap-2">
+  return <details className={kind === "project" || kind === "book" || kind === "chapter" || kind === "parashah" ? "group hidden lg:block" : "group"}>
+    <summary className={summary}>
+      <FilePenLine aria-hidden="true" className="size-4 shrink-0" /> {label}
+      <ChevronDown aria-hidden="true" className="size-4 shrink-0 group-open:rotate-180" />
+    </summary>
+    <form action={action} className="mt-2 grid min-w-0 gap-2">
       <input type="hidden" name="kind" value={kind} />
       {osis && <input type="hidden" name="osis" value={osis} />}
       {section && <input type="hidden" name="section" value={section} />}
       {entry != null && <input type="hidden" name="id" value={entry} />}
       {kind === "commentary" && <label className="grid gap-1">Style
-        <select className={control} name="style" defaultValue={style ?? "lemma"}><option value="lemma">Lemma note</option><option value="note">Box note</option><option value="callout">Callout</option></select>
+        <select className={accountControlClass} name="style" defaultValue={style ?? "lemma"}><option value="lemma">Lemma note</option><option value="note">Box note</option><option value="callout">Callout</option></select>
       </label>}
       {kind === "commentary" && <label className="grid gap-1">Passage end verse (optional, same chapter)
-        <input type="number" min={1} className={control} name="end" defaultValue={end} />
+        <input type="number" min={1} className={accountControlClass} name="end" defaultValue={end} />
       </label>}
-      {(kind === "commentary" || kind === "book") && <label className="grid gap-1">Title <input className={control} name="title" defaultValue={title} maxLength={200} /></label>}
-      {footnote && <label className="grid gap-1">Footnote number <input className={control} type="number" name="order" defaultValue={order} readOnly={body != null} min={1} max={9999} required /></label>}
-      <label className="grid gap-1">{footnote ? "Footnote" : "Text"}<textarea className={control} name="body" rows={3} maxLength={20000} defaultValue={body} required /></label>
+      {(kind === "commentary" || kind === "book") && <label className="grid gap-1">Title <input className={accountControlClass} name="title" defaultValue={title} maxLength={200} /></label>}
+      {footnote && <label className="grid gap-1">Footnote number <input className={accountControlClass} type="number" name="order" defaultValue={order} readOnly={body != null} min={1} max={9999} required /></label>}
+      <label className="grid gap-1">{footnote ? "Footnote" : "Text"}<textarea className={`${accountControlClass} min-h-24 py-2`} name="body" rows={3} maxLength={20000} defaultValue={body} required /></label>
       {!footnote && <p className="text-sm text-fg-secondary">Use **bold**, *italic*, __underline__, and start bullet lines with “- ”. Link a commentary footnote with {"{{fn:1}}"}.</p>}
       <div className="flex flex-wrap gap-2">
-        <button className={control} type="submit">Save</button>
-        {body != null && <button className={control} type="submit" formNoValidate name="operation" value="delete">Delete</button>}
+        <button className={accountButtonClass} type="submit"><Save aria-hidden="true" className="size-4" /> Save</button>
+        {body != null && <button className={control} type="submit" formNoValidate name="operation" value="delete"><Trash2 aria-hidden="true" className="size-4" /> Delete</button>}
       </div>
     </form>
   </details>;
@@ -164,6 +169,11 @@ async function ProjectCommentary({ params, searchParams }: { params: Promise<Com
         {verse.original && <p lang={loaded.direction === "rtl" ? "he" : "grc"} dir={loaded.direction} className={loaded.direction === "rtl" ? "scripture-he break-words" : "scripture-grc break-words"}>{verse.original}</p>}
         <p className="scripture-en break-words"><Text text={english} anchor={verse.osisId} notes={notes} />{remaining.map((note) => <sup key={note.sort_order}> <a aria-label={`Footnote ${note.sort_order}`} href={`#${verse.osisId}-fn-${note.sort_order}`}>{note.sort_order}</a></sup>)}</p>
         <Footnotes notes={notes} anchor={verse.osisId} />
+        {canEdit && verseId && (
+          <Link className={control} href={`/projects/${encodeURIComponent(route.slug)}/english/${loaded.slug}/${number}?edit=${verseId}#verse-${verseId}`}>
+            <Languages aria-hidden="true" className="size-4 shrink-0" /> Edit translation
+          </Link>
+        )}
         {canEdit && verseId && [...notes, null].map((note) => <Editor key={note?.sort_order ?? "new"} action={notesForm} kind="translation-footnote" osis={verse.osisId} order={note?.sort_order} body={note?.body} label={note ? `Edit translation footnote ${note.sort_order}` : "Add translation footnote"} />)}
         {((comments?.data ?? []) as Entry[]).filter((entry) => entry.verse_id === verseId).map((entry) => <section key={entry.id} className="space-y-2 rounded border border-border-subtle p-3">
           <h3 className="font-semibold">{entry.title || "Commentary"}{entry.end_verse_id != null && <span className="text-sm text-fg-secondary"> · Verses {verse.number}–{verseRows?.find((row) => row.id === entry.end_verse_id)?.number ?? verse.number}</span>}</h3>
