@@ -10,7 +10,7 @@ export function MobileNavigation({ signedIn }: { signedIn: boolean }) {
     { label: "Home", href: "/", match: ["/"], icon: House },
     { label: "Read", href: "/read/genesis/1", match: ["/read", "/browse"], icon: BookOpen },
     { label: "Projects", href: "/projects", match: ["/projects"], icon: FolderOpen },
-    { label: "Account", href: signedIn ? "/account" : "/login", match: ["/account", "/settings", "/login", "/register"], icon: UserRound },
+    { label: "Account", href: signedIn ? "/account" : "/login", match: ["/account", "/profile", "/settings", "/login", "/register"], icon: UserRound },
   ];
   return (
     <nav aria-label="Mobile navigation" className="dx-mobile-navigation fixed inset-x-0 bottom-0 z-20 bg-md-surface-container pb-[env(safe-area-inset-bottom)] shadow-[0_-1px_0_var(--border-subtle)] md:hidden">

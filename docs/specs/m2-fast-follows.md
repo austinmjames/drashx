@@ -131,13 +131,15 @@ These were not separate items in the previous roadmap. Each one is backlog.
 
 ## #055 — Public profile pages for every user
 
-`[2][p3] [Backlog] #055 (x1): Public profile pages for every user`
+`[2][p3] [Done] #055 (x1): Public profile pages for every user`
 
 **Scope.** Create public-facing user profile routes and page views accessible to all users.
 
+**Shipped.** Each user can publish or unpublish a shareable Profile. It is private by default and separate from Account. The profile can show a chosen name, bio, status, image, primary language, interests, author and organization websites, and individually opted-in religion, denomination and selected project titles. It does not share account fields or private project links. Social discovery and bookstore-specific controls remain separate.
+
 ## #056 — About, organization, website, and bookstore
 
-`[2][p3] [Backlog] #056 (x1): About, organization, website, and bookstore`
+`[2][p3] [In Progress] #056 (x1): About, organization, website, and bookstore`
 
 **Scope.** Add editable profile fields for About, Organization name, Website, and Bookstore link (such as an Amazon Author URL) in Profile settings and render them on public user profiles.
 

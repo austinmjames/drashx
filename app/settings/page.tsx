@@ -33,7 +33,7 @@ async function SettingsBody() {
       <div className="space-y-3">
         <SettingsSection title="Profile" icon={UserRound}>
           {account.signedIn ? (
-            <p className="text-sm leading-relaxed">Your public profile is separate from your private sign-in details.</p>
+            <Link href="/profile" className={settingsLink}>Edit public profile</Link>
           ) : (
             <p className="text-sm leading-relaxed">Sign in to create or edit your profile.</p>
           )}

@@ -1,0 +1,17 @@
+import assert from "node:assert/strict";
+import { emptyDraft, httpsProfileUrl, profileInterests, profilePreview } from "../lib/public-profile";
+import { profileLanguages, profileTradition } from "../lib/profile-options";
+assert.deepEqual(profileLanguages.slice(0,3).map(([,name])=>name),["English","Hebrew","Arabic"]);
+const other=profileLanguages.slice(3).map(([,name])=>name);
+assert.deepEqual(other,[...other].sort((a,b)=>a.localeCompare(b,"en")));
+assert.equal(profileInterests.length,18);
+assert.equal(new Set(profileInterests.map(([key])=>key)).size,18);
+assert.equal(profileInterests.some(([key])=>key==="interfaith"),true);
+assert.deepEqual(profileTradition("Judaism","","Other","Custom community"),{religion:"Judaism",denomination:"Custom community"});
+assert.equal(profileTradition("Judaism","","Baptist",""),null);
+assert.deepEqual(profileTradition("Other","My religion","Other","My denomination"),{religion:"My religion",denomination:"My denomination"});
+assert.equal(httpsProfileUrl("javascript:alert(1)"),null);
+assert.equal(httpsProfileUrl("https://name:password@example.test"),null);
+const preview=profilePreview({...emptyDraft,religion:"Judaism",denomination:"Orthodox",project_titles:["Hidden title"]});
+assert.equal(preview.religion,"");assert.equal(preview.denomination,"");assert.deepEqual(preview.projects,[]);
+console.log("Verified private profile controls, dependent religion options, interests and language ordering.");

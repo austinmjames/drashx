@@ -697,8 +697,10 @@ set role anon;
 
 do $$
 begin
-  if (select count(*) from public.legal_documents) <> 7 then
-    raise exception 'anonymous client cannot read legal documents';
+  if (select count(distinct slug) from public.legal_documents) <> 4 or not exists (
+    select 1 from public.legal_documents where slug = 'privacy' and version = '2026-12-15.1'
+  ) then
+    raise exception 'anonymous client cannot read the public legal documents';
   end if;
   begin
     perform 1 from public.legal_acceptances;

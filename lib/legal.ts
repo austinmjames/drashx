@@ -10,6 +10,8 @@
  */
 
 export const LEGAL_VERSION = "2026-12-14.2";
+export const PRIVACY_VERSION = "2026-12-15.1";
+const PRIVACY_PUBLISHED_AT = "2026-12-15T15:37:00.000Z";
 export const LEGAL_PUBLISHED_AT = "2026-12-14T18:00:00.000Z";
 const ATTRIBUTIONS_VERSION = "2026-12-14";
 const ATTRIBUTIONS_PUBLISHED_AT = "2026-12-14T00:00:00.000Z";
@@ -139,8 +141,8 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
   {
     slug: "privacy",
     title: "Privacy Policy",
-    version: LEGAL_VERSION,
-    publishedAt: LEGAL_PUBLISHED_AT,
+    version: PRIVACY_VERSION,
+    publishedAt: PRIVACY_PUBLISHED_AT,
     requiresAcceptance: true,
     sections: [
       {
@@ -152,28 +154,30 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
       {
         heading: "What we collect",
         paragraphs: [
-          "We collect only what we need to run an account, a project, and the legal record of what you accepted.",
+          "We collect information to operate your account and projects, provide optional public profiles, and record what you accepted.",
         ],
         bullets: [
-          "Your email address and your password. Supabase Auth stores them. Do not send us your password by email.",
+          "Your sign-in email and a protected password hash held by Supabase Auth. These aren’t part of your public profile. Do not send us your password by email.",
           "Your name, if you choose to give it.",
-          "Your religion, if you choose to give it. You can leave it unset.",
+          "Optional profile details you choose to enter, such as a public name, profile image, bio, status, language, websites, interests, religion, denomination, and selected project titles.",
           "The legal documents you accept, the version, and the time.",
           "Project membership, the email addresses you invite, commentary, and translation edits saved in a project.",
           "Ordinary host logs, such as a request time and an IP address, that Vercel keeps to run and protect the site.",
         ],
       },
       {
-        heading: "Religion",
+        heading: "Public profiles and optional beliefs",
         paragraphs: [
-          "Religion is optional. It is sensitive personal data. If you provide it, we use it only to set the default library of books on your account. We do not use it for advertising, and we do not sell it.",
-          "You can leave religion blank and still use the site. You can ask us to delete a religion you already stored.",
+          "Your profile is private until you choose to publish it. Anyone with a published profile link can see its public details. Your sign-in email and private account name are not included; choose a separate public display name.",
+          "Religion and denomination are optional and can be sensitive personal data. We show either only if you publish your profile and explicitly turn on its own visibility setting. We do not copy religion you previously supplied for your private account, use these beliefs for advertising, or sell them.",
+          "Only project titles you select and choose to display appear; the profile does not grant access to project contents, member lists, or private project links.",
+          "You can turn off fields or unpublish at any time in Profile. That removes them from the public DrashX page, but we cannot recall copies other people have made.",
         ],
       },
       {
         heading: "Why we collect it",
         paragraphs: [
-          "We use this information to create your account, to keep you signed in, to show a project to the people the owner invited, to remember which terms you accepted, and, if you gave a religion, to choose the starting library.",
+          "We use this information to create your account, keep you signed in, show projects to their members, record your acceptances, and display the public profile details you choose to publish.",
         ],
       },
       {
@@ -199,7 +203,7 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
       {
         heading: "Deletion and a copy of your data",
         paragraphs: [
-          `To delete your account, or to ask for a copy of your data, email ${contact}. Name the email address on the account. We will delete the login, the profile (including religion, if you provided it), and the acceptance records, except for a note the law requires us to keep.`,
+          `To delete your account, or to ask for a copy of your data, email ${contact}. Name the email address on the account. We will delete the login, the profile (including drafts, uploaded profile image, and optional religion or denomination), and the acceptance records, except for a note the law requires us to keep.`,
           "Commentary you wrote is deleted or detached from shared projects, and the project owner is told the notes were removed.",
         ],
       },
