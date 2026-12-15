@@ -7,6 +7,7 @@
   --bg-surface: #ffffff;
   --bg-surface-elevated: #f4f4f5;
   --bg-inverted: #18181b;
+  --bg-scrim: #000000;
   --text-primary: #18181b;
   --text-inverted: #ffffff;
   --text-secondary: #71717a;
@@ -53,6 +54,7 @@
   --color-surface: var(--bg-surface);
   --color-surface-elevated: var(--bg-surface-elevated);
   --color-inverted: var(--bg-inverted);
+  --color-scrim: var(--bg-scrim);
   --color-foreground: var(--text-primary);
   --color-background: var(--bg-canvas);
   --color-fg-primary: var(--text-primary);

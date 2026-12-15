@@ -596,7 +596,7 @@ function WordSheet({
       {detent === "full" && !closing ? (
         <button
           type="button"
-          className="fixed inset-0 z-30 bg-inverted/25"
+          className="fixed inset-0 z-30 bg-scrim/40"
           aria-label="Close lexicon"
           onClick={requestClose}
         />

@@ -102,7 +102,7 @@ async function Browse({ params }: { params: Promise<{ path?: string[] }> }) {
         <h1 className="font-display text-[28px] leading-[1.25] font-semibold text-balance">{title}</h1>
         {target.kind === "index" ? (
           <p className="max-w-2xl text-sm leading-6 text-fg-secondary">
-            Open any book. Your library starts with the Tanakh, and you can add or hide what you read.
+            Open any book in the catalog, or add the texts you read to your library.
           </p>
         ) : null}
       </header>
