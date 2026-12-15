@@ -26,5 +26,5 @@ export async function commentaryContext(params: CommentaryRoute) {
     supabase.from("chapters").select("id").eq("book_id", book.id).eq("number", number).maybeSingle(),
   ]);
   if (!attached || !chapter) notFound();
-  return { supabase, user, project, book, chapter, catalog, number, canEdit: ["owner", "editor"].includes(membership.role) };
+  return { supabase, user, project, book, chapter, catalog, number, isOwner: membership.role === "owner", canEdit: ["owner", "editor"].includes(membership.role) };
 }
