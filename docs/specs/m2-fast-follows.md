@@ -191,6 +191,6 @@ These were not separate items in the previous roadmap. Each one is backlog.
 
 ## #065 — Remove inline shortcut hint labels
 
-`[2][p4] [Backlog] #065 (x1): Remove inline shortcut hint labels`
+`[2][p4] [Done] #065 (x1): Remove inline shortcut hint labels`
 
-**Scope.** Remove inline keyboard shortcut hint labels from UI components (such as "change layout using ctrl shift P") now that shortcuts are documented in Need Help.
+**Shipped.** Reader options no longer repeats the keyboard hints next to Theme and Layout. Both shortcuts still work and are documented in the Keyboard Shortcut Guide under Settings → Need Help.
