@@ -3,6 +3,8 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requestOrigin } from "@/lib/origin";
+import { projectCreationHref, projectPassageHref } from "@/lib/project-passage";
+import { projectCreationPassage } from "@/lib/project-creation-passage";
 import { slugify } from "@/lib/slug";
 import { createClient } from "@/lib/supabase/server";
 
@@ -14,48 +16,25 @@ async function requireEditorClient() {
   return { supabase, userId: data.user.id };
 }
 
-function bookIds(formData: FormData) {
-  return formData
-    .getAll("bookId")
-    .map((value) => Number(value))
-    .filter((id) => Number.isSafeInteger(id) && id > 0);
-}
-
 export async function createProject(formData: FormData) {
   const { supabase, userId } = await requireEditorClient();
   const title = String(formData.get("title") ?? "").trim();
   const description = String(formData.get("description") ?? "").trim();
-  const selected = bookIds(formData);
-  if (!title || selected.length === 0) redirect("/projects/new?error=invalid");
+  const from = projectCreationPassage(formData.get("book"), formData.get("chapter"), formData.get("v"));
+  if (!title) redirect(projectCreationHref({ ...from, error: "invalid" }));
 
   const base = slugify(title);
-  let project: { id: number; slug: string } | null = null;
   for (let attempt = 0; attempt < 6; attempt += 1) {
     const slug = attempt === 0 ? base : `${base}-${attempt + 1}`;
-    const { data, error } = await supabase
-      .from("projects")
-      .insert({ slug, title, description, owner_id: userId })
-      .select("id, slug")
-      .single();
-    if (!error && data) {
-      project = { id: Number(data.id), slug: data.slug as string };
-      break;
+    // Keep owner-membership creation in the existing insert trigger.
+    const { error } = await supabase.from("projects").insert({ slug, title, description, owner_id: userId });
+    if (!error) {
+      revalidatePath("/projects");
+      redirect(from ? projectPassageHref(slug, from.book, from.chapter, from.verse) : `/projects/${slug}?created=1`);
     }
-    if (error?.code !== "23505") redirect("/projects/new?error=save");
+    if (error.code !== "23505") break;
   }
-  if (!project) redirect("/projects/new?error=save");
-  const created = project;
-
-  const { error: bookError } = await supabase
-    .from("project_books")
-    .insert(selected.map((bookId) => ({ project_id: created.id, book_id: bookId })));
-  if (bookError) redirect(`/projects/${created.slug}?error=books`);
-
-  for (const bookId of selected) {
-    await supabase.rpc("seed_project_book", { p_project_id: created.id, p_book_id: bookId });
-  }
-  revalidatePath("/projects");
-  redirect(`/projects/${created.slug}`);
+  redirect(projectCreationHref({ ...from, error: "save" }));
 }
 
 export async function updateProject(formData: FormData) {
@@ -63,8 +42,7 @@ export async function updateProject(formData: FormData) {
   const slug = String(formData.get("slug") ?? "");
   const title = String(formData.get("title") ?? "").trim();
   const description = String(formData.get("description") ?? "").trim();
-  const selected = bookIds(formData);
-  if (!title || selected.length === 0) redirect(`/projects/${slug}?error=invalid`);
+  if (!title) redirect(`/projects/${slug}?error=invalid`);
 
   const { data: project } = await supabase
     .from("projects")
@@ -80,15 +58,6 @@ export async function updateProject(formData: FormData) {
     .select("id");
   if (error || !updated?.length) redirect(`/projects/${slug}?error=forbidden`);
 
-  await supabase.from("project_books").delete().eq("project_id", project.id);
-  const { error: bookError } = await supabase
-    .from("project_books")
-    .insert(selected.map((bookId) => ({ project_id: project.id, book_id: bookId })));
-  if (bookError) redirect(`/projects/${slug}?error=books`);
-
-  for (const bookId of selected) {
-    await supabase.rpc("seed_project_book", { p_project_id: project.id, p_book_id: bookId });
-  }
   revalidatePath(`/projects/${slug}`);
   redirect(`/projects/${slug}`);
 }

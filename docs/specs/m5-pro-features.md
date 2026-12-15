@@ -14,7 +14,7 @@ Phone layout (#001) and skeleton loaders (#002) still apply. Their acceptance is
 
 **Paid tiers.** Decided Dec 12, 2026 (Austin): Free includes only 1 collaborator, to push people toward subscribing. Exact prices are not set yet.
 
-- Free: reading every loaded text, word study, search, a personal library, 1 project with 1 collaborator, commentary, comments, and PDF export with a watermark or limited pages.
+- Free: reading every loaded text, word study and search, 1 project with 1 collaborator, commentary, comments, and PDF export with a watermark or limited pages.
 - Pro (per project, monthly or yearly): unlimited collaborators, full KDP hardcover export (print-ready interior and cover template), clean PDF export, translation editing, intros, version history, and priority support.
 - Possible add-ons: a one-time "print this book" export purchase instead of a subscription; a team or congregation plan covering many projects.
 

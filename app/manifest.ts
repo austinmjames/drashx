@@ -2,18 +2,16 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
+    id: "/",
     name: "DrashX",
     short_name: "DrashX",
+    description: "A workspace for scripture, commentary, and bookmaking.",
     start_url: "/",
     scope: "/",
     display: "standalone",
-    background_color: "#FFFFFF",
-    theme_color: "#FFFFFF",
     icons: [
       { src: "/brand/dx-app-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
-      { src: "/brand/dx-dark.png", sizes: "512x512", type: "image/png", purpose: "any" },
-      { src: "/brand/dx-app-192.png", sizes: "192x192", type: "image/png", purpose: "maskable" },
-      { src: "/brand/dx-dark.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
+      { src: "/brand/dx-app-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
     ],
   };
 }

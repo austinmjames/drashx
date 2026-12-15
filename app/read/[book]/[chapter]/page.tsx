@@ -1,10 +1,14 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
+import { JsonLd } from "@/app/components/json-ld";
+import { absoluteUrl, bookData, breadcrumbsData, chapterSeo, publicMetadata } from "@/lib/public-seo";
 import { ReaderSkeleton } from "@/app/components/reader-skeleton";
-import { currentLibrary } from "@/lib/library-session";
+import { StudioShell } from "@/app/projects/[slug]/commentary/[book]/[chapter]/studio-shell";
+import { projectPassageHref } from "@/lib/project-passage";
+import { currentProjectResume } from "@/lib/project-resume";
 import { parseVerseQuery } from "@/lib/reader-types";
-import { findCatalogBook, loadChapter, pickerDivisions } from "@/lib/scripture";
+import { loadChapter, pickerDivisions } from "@/lib/scripture";
 import { Reader } from "./reader";
 
 export async function generateMetadata({
@@ -13,9 +17,9 @@ export async function generateMetadata({
   params: Promise<{ book: string; chapter: string }>;
 }): Promise<Metadata> {
   const { book, chapter } = await params;
-  const catalogBook = findCatalogBook(book);
-  const title = catalogBook ? `${catalogBook.title} ${chapter}` : "Read";
-  return { title: `${title} · DrashX` };
+  const seo = chapterSeo(book, chapter);
+  if (!seo) notFound();
+  return publicMetadata(seo.title, seo.description, seo.path, seo.image, `${seo.heading} reading preview`);
 }
 
 export default function ReadPage({
@@ -47,23 +51,31 @@ async function Chapter({
 }) {
   const { book, chapter } = await params;
   const query = await searchParams;
-  const number = Number(chapter);
-  const library = await currentLibrary();
-  const loaded = await loadChapter(book, number, library.bookSlugs);
-  if (!loaded) notFound();
+  const seo = chapterSeo(book, chapter);
+  if (!seo) notFound();
+  const number = seo.chapter;
   const verse = typeof query.v === "string" ? query.v : undefined;
-  const inLibrary = library.bookSlugs.includes(loaded.slug);
+  const highlight = parseVerseQuery(verse);
+  const resume = await currentProjectResume();
+  if (resume) redirect(projectPassageHref(resume.project.slug, seo.book.slug, number, highlight?.start));
+  const loaded = await loadChapter(book, number);
+  if (!loaded) notFound();
 
   return (
     <main className="flex flex-1 flex-col">
-      <Reader
+      <JsonLd value={breadcrumbsData(seo.crumbs)} />
+      <JsonLd value={{
+        "@context": "https://schema.org", "@type": "Chapter", name: seo.heading,
+        url: absoluteUrl(seo.path), position: number, description: seo.description,
+        inLanguage: [seo.book.languageCode, "en"],
+        isPartOf: bookData(seo.book.title, seo.crumbs.at(-2)?.path ?? "/browse", seo.book.languageCode),
+      }} />
+      <StudioShell key={`${loaded.slug}-${loaded.chapter}-${verse ?? ""}`} reader={<Reader
         key={`${loaded.slug}-${loaded.chapter}-${verse ?? ""}`}
         initial={loaded}
-        divisions={pickerDivisions(library.bookSlugs)}
-        highlight={parseVerseQuery(verse)}
-        inLibrary={inLibrary}
-        signedIn={library.signedIn}
-      />
+        divisions={pickerDivisions()}
+        highlight={highlight}
+      />} />
     </main>
   );
 }

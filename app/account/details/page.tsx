@@ -5,7 +5,6 @@ import {
   accountButtonClass,
   accountControlClass,
   accountSecondaryButtonClass,
-  ReligionSelect,
 } from "@/app/components/account-fields";
 import { LegalFormError } from "@/app/components/legal-form-error";
 import { NotConfigured } from "@/app/components/not-configured";
@@ -45,7 +44,6 @@ export default async function AccountDetailsPage({
     account.prefsReady &&
     !needsDetailsPrompt({
       fullName: account.fullName,
-      religion: account.religion,
       detailsPromptedAt: account.detailsPromptedAt,
     })
   ) {
@@ -57,9 +55,7 @@ export default async function AccountDetailsPage({
       <header className="flex flex-col gap-3">
         <h1 className="font-display text-[28px] leading-[1.25] font-semibold">Your account</h1>
         <p className="text-base leading-[1.65]">
-          Add a display name if this account does not have one. Religion is optional and private. It
-          is used only to choose your starting library. Leave it blank for the Tanakh. You can skip
-          and set these later on your profile.
+          Add a display name for your profile, or skip and set it later.
         </p>
       </header>
       {!account.prefsReady ? <LegalFormError>Your profile is not available yet.</LegalFormError> : null}
@@ -82,7 +78,6 @@ export default async function AccountDetailsPage({
             className={accountControlClass}
           />
         </label>
-        <ReligionSelect id="details-religion" defaultValue={account.religion} />
         <button type="submit" className={accountButtonClass}>
           Save profile
         </button>

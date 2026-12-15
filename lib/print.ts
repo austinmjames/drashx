@@ -73,3 +73,21 @@ export function hardcoverMargins(pageCount: number) {
     warning: hardcoverPageCountWarning(pageCount),
   };
 }
+
+export const DEFAULT_HARDCOVER_TRIM_INDEX = 3;
+export type HardcoverMarginPreset = "standard" | "minimal";
+
+/** No-bleed trim and mirrored page margins for the chosen settings. */
+export function hardcoverPreset(trimIndex: number, preset: HardcoverMarginPreset, pageCount: number) {
+  const trim = KDP_HARDCOVER_TRIMS[trimIndex];
+  if (!trim) throw new RangeError("Choose a supported hardcover trim.");
+  const band = pageCount <= 150 ? 0 : pageCount <= 300 ? 1 : pageCount <= 500 ? 2 : 3;
+  return {
+    ...trim,
+    bleedIn: 0,
+    outsideIn: preset === "standard" ? 0.75 : KDP_HARDCOVER_OUTSIDE_IN,
+    topIn: preset === "standard" ? 0.75 : KDP_HARDCOVER_OUTSIDE_IN,
+    bottomIn: preset === "standard" ? 0.85 : KDP_HARDCOVER_OUTSIDE_IN,
+    gutterIn: preset === "standard" ? [0.85, 0.95, 1.05, 1.15][band] : kdpHardcoverGutterIn(pageCount),
+  };
+}

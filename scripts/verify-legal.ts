@@ -132,6 +132,26 @@ function main() {
     "supabase/migrations/20261214200000_legal_document_details.sql",
     "utf8",
   );
+  const attributionMigration = readFileSync(
+    "supabase/migrations/20261215053000_remove_attributions_project_record.sql",
+    "utf8",
+  );
+  const projectRecordPattern = seededBody(attributionMigration, "project_record");
+  const effectiveAttributionBody = seededBody(originalMigration, "legal_attributions").replace(
+    new RegExp(projectRecordPattern),
+    "$1",
+  );
+  assert(
+    !/Project record|austinmjames/i.test(documentBody(attribution)),
+    "the project record still appears on the attributions page",
+  );
+  assert(
+    (seededBody(originalMigration, "legal_attributions") + "\n").replace(
+      new RegExp(projectRecordPattern),
+      "$1",
+    ) === documentBody(attribution) + "\n",
+    "the hosted seed with its terminal newline must keep every other attribution",
+  );
   const phrases: Record<string, string[]> = {
     terms: [
       "You own the commentary",
@@ -173,7 +193,6 @@ function main() {
       "MorphGNT",
       "CC BY-SA 3.0",
       "Dodson",
-      "docs/ATTRIBUTION.md",
     ],
   };
 
@@ -192,7 +211,9 @@ function main() {
     assert(migration.includes(`'${doc.slug}'`), `migration is missing ${doc.slug}`);
     assert(migration.includes(`'${doc.version}'`), `migration is missing version ${doc.version}`);
     assert(
-      seededBody(migration, acceptanceSeedTag(doc.slug)) === body,
+      (doc.slug === "attributions"
+        ? effectiveAttributionBody
+        : seededBody(migration, acceptanceSeedTag(doc.slug))) === body,
       `${doc.slug} seed does not match the page`,
     );
   }
