@@ -1,7 +1,7 @@
 import { ArrowLeft, FolderPlus } from "lucide-react";
 import { accountButtonClass, accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
 import { LegalFormError } from "@/app/components/legal-form-error";
-import { Skeleton } from "@/app/components/skeleton";
+import { ProjectLoading } from "@/app/components/project-loading";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
@@ -18,7 +18,7 @@ export default function NewProjectPage({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   return (
-    <Suspense fallback={<main className="mx-auto flex w-full max-w-2xl flex-col gap-6 px-4 py-8 sm:px-6 sm:py-16" aria-busy="true"><Skeleton className="h-11 w-40" /><Skeleton className="h-20 w-full" /><Skeleton className="h-24 w-full" /></main>}>
+    <Suspense fallback={<ProjectLoading view="create" />}>
       <NewProject searchParams={searchParams} />
     </Suspense>
   );

@@ -1,6 +1,6 @@
 import { RememberProject } from "@/app/components/remember-project";
 import { projectResumeCookie } from "@/lib/project-resume";
-import { Skeleton } from "@/app/components/skeleton";
+import { ProjectLoading } from "@/app/components/project-loading";
 import { RedirectSuccessToast } from "@/app/components/action-toast";
 import { StatusNotice } from "@/app/components/status-notice";
 import { BookOpen, FileDown, Pencil } from "lucide-react";
@@ -31,7 +31,7 @@ export default function ProjectPage({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   return (
-    <Suspense fallback={<main className="mx-auto grid w-full max-w-2xl gap-4 px-6 py-16" aria-busy="true"><Skeleton className="h-10 w-48" /><Skeleton className="h-12 w-40 rounded-full" /><Skeleton className="h-36 w-full rounded-2xl" /></main>}>
+    <Suspense fallback={<ProjectLoading view="detail" />}>
       <ProjectDetail params={params} searchParams={searchParams} />
     </Suspense>
   );

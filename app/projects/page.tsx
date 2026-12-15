@@ -1,6 +1,6 @@
 import { FolderPlus } from "lucide-react";
 import { accountButtonClass } from "@/app/components/account-fields";
-import { Skeleton } from "@/app/components/skeleton";
+import { ProjectLoading } from "@/app/components/project-loading";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
@@ -10,7 +10,7 @@ import { currentUser } from "@/lib/supabase/server";
 
 export default function ProjectsPage() {
   return (
-    <Suspense fallback={<main className="mx-auto flex w-full max-w-2xl flex-col gap-6 px-4 py-8 sm:px-6 sm:py-16" aria-busy="true"><Skeleton className="h-11 w-full" /><Skeleton className="h-20 w-full" /></main>}>
+    <Suspense fallback={<ProjectLoading view="list" />}>
       <ProjectList />
     </Suspense>
   );

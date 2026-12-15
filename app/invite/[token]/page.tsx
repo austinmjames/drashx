@@ -1,3 +1,4 @@
+import { ProjectLoading } from "@/app/components/project-loading";
 import { StatusNotice } from "@/app/components/status-notice";
 import { accountButtonClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
 import { LogIn, UserPlus } from "lucide-react";
@@ -11,7 +12,7 @@ import { currentUser } from "@/lib/supabase/server";
 
 export default function InvitePage({ params }: { params: Promise<{ token: string }> }) {
   return (
-    <Suspense fallback={<main className="mx-auto w-full max-w-md px-6 py-16">Loading…</main>}>
+    <Suspense fallback={<ProjectLoading view="invite" />}>
       <Invite params={params} />
     </Suspense>
   );
