@@ -125,6 +125,7 @@ async function ProjectDetail({
         </Link>
         <h1 className="text-2xl font-semibold">{project.title}</h1>
         <p className="text-sm capitalize text-zinc-500">{role}</p>
+        <Link href={`/projects/${project.slug}/book-pages`} className="inline-flex min-h-11 items-center self-start underline">Book pages</Link>
         {!canEdit && project.description ? (
           <p className="text-sm leading-6">{project.description}</p>
         ) : null}
