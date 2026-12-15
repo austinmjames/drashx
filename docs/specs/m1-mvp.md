@@ -120,40 +120,40 @@ Hebrew comes from the Open Scriptures Hebrew Bible morphology plus Brown-Driver-
 
 Reference texts stay world-readable, so `verse_tokens` is readable by anonymous clients and writable only by the import (the service role), same as `verses`.
 
-## #008 — Book browser and personal library
+## #008 — Open text browser
 
-`[1][p2] [Done:2026-12-14] #008 (x1): Book browser and personal library`
+`[1][p2] [Done:2026-12-15] #008 (x1): Open text browser`
 
-## R2e — Book browser and personal library
+## R2e — Open text browser
 
-Added Dec 12, 2026 (Austin).
-
-**Scope.** A book browser organized as broad category, then subcategory, then book, then chapter (for example Tanakh > Torah > Genesis > 1). Each user has a library. By default it shows only the Tanakh. Users can add whole categories (New Testament, Jewish Apocrypha, Jerusalem Talmud, Babylonian Talmud, Pirkei Avot, Christian Apocrypha, Didache, Quran, Book of Mormon and Doctrine and Covenants, and so on), and can add or hide single books, so their book list and the reader's book picker show only what they want.
+**Scope.** Everyone can browse or search all available verse-shaped texts without signing in, adding books, or choosing a religion. Keep category → subcategory → book → chapter navigation and a separate destination for works organized by section.
 
 **Acceptance.**
 
-- The browser lists every category the site carries, with subcategories and books, and anyone can open any book from it whether or not it's in their library.
-- "Add to library" works on a whole category, a subcategory or one book. Hiding a book inside an added category removes just that book. Both can be undone.
-- Every category is tagged with the religions it belongs to. A new account's starting library is every category tagged with their religion:
-  - None and Other: the Tanakh only.
-  - Jewish: Jewish-tagged categories (Tanakh, plus Talmud, Pirkei Avot and so on as they're loaded).
-  - Catholic, Protestant and Latter-day Saint: Tanakh (as the Old Testament) plus the New Testament and their own tagged categories. That's the deuterocanon for Catholic and the Book of Mormon plus D&C for Latter-day Saint.
-  - Muslim: only the Quran and Muslim-tagged categories. The Tanakh is left out.
-- Changing religion later offers to reset the library to that religion's defaults, and never removes books without asking. Visitors see the Tanakh and can browse everything.
-- The reader's book picker, search suggestions and infinite scroll across books follow the library order, and search still finds any book by name (with a note that it isn't in your library).
-- Categories whose text isn't loaded yet show as "coming soon" instead of being hidden.
+- The reader chapter picker and reference search find every available book. The picker links to Browse texts; a separate Library destination is not needed.
+- The catalog lists available collections, opens any published book, and keeps canonical browse links. Unloaded collections do not occupy the main list; existing links to them show an honest empty state.
+- No personal-library toggle, filter, reset prompt, or religion-dependent access remains in discovery. Existing stored preferences are retained but ignored by the UI.
+- Match the catalog hierarchy with icon-led rows, working keyboard navigation, adequate tap targets, and responsive breadcrumbs.
 
-**Schema and architecture.** Add `categories` (id, parent_id, slug, name, sort) as a tree, with `category_religions` (category_id, religion) for the tags that seed each religion's default library, with `works` and `books` linked to a category. The Tanakh splits into Torah, Nevi'im and Ketuvim, and the New Testament into Gospels, Acts, Epistles and Revelation. Add `user_library_items` (user_id, category_id or book_id, action include or exclude), with RLS so users see only their own rows. Each new corpus needs a text with a license we can publish: Apocrypha from KJV/WEB, the Didache, Pirkei Avot (Sefaria CC sources), the Talmud (Sefaria, William Davidson edition, CC BY-NC; check the terms), a public-domain Quran translation, and the 1830 Book of Mormon plus D&C (public domain). Corpora that don't fit book/chapter/verse (Talmud) wait on L2's `sections` tree. The browser itself and the library ship first with the Tanakh and NT, plus whatever verse-shaped corpora are loaded.
+**Schema and architecture.** Retain the catalog category tree and all existing rows. No schema or backfill is required to make browsing public; legacy preference storage is neither read nor written by the public browser.
+
+## #082 — Switch reader projects without preselecting books
+
+`[1][p1] [Done:2026-12-15] #082 (x1): Switch reader projects without preselecting books`
+
+**Acceptance.** The signed-in reader switches between public text and authorized projects without losing the current passage. Create an empty project on desktop or phone, then read or edit any available book according to membership. Existing project data and old book selections are preserved; export uses an explicit book selection instead (#024). Private project content cannot appear in the public reader.
 
 ## #013 — Commentary, footnotes, and introductions
 
-`[1][p1] [Planned] #013 (x1): Commentary, footnotes, and introductions`
+`[1][p1] [In Progress] #013 (x1): Commentary, footnotes, and introductions`
 
 ## #014 — Sidenotes with icons and placement
 
 `[1][p2] [Planned] #014 (x1): Sidenotes with icons and placement`
 
 ## R3 — Commentary and footnotes
+
+**Status.** Verse commentary, rich text, and brace-style footnotes are live; introductions, rich reference previews, and remaining acceptance checks are open.
 
 **Scope.** On each verse, members with edit access write more than one commentary. Each commentary has its own footnotes. Viewers can read them and cannot change them.
 
@@ -192,7 +192,7 @@ References written in the commentary in the same shorthand as the search box (`g
 
 ## #016 — Comment threads with resolve and reopen
 
-`[1][p2] [Planned] #016 (x1): Comment threads with resolve and reopen`
+`[1][p2] [In Progress] #016 (x1): Comment threads with resolve and reopen`
 
 ## #017 — Header notification center with unread badge
 
@@ -202,15 +202,15 @@ Merged (x2) with: Add a Notification Center button to the global header displayi
 
 ## Review — Comments on commentary
 
-After R3. Collaborators talk about a commentary without changing the note that will be printed.
+Private replies with avatars and resolution are live; the notification center is separate (#017). Collaborators talk about a commentary without changing the printed note.
 
 **Scope.** Viewers and editors comment on a commentary in threads: a comment, replies, and resolve or reopen. Comments are never exported. When someone comments on your commentary, or replies to your comment, an in-app notification appears: a bell, an unread count, and a realtime update. Email notifications come later.
 
 **Acceptance.**
 
-- A viewer and an editor can start a thread on a commentary, reply in that thread, and resolve it. A member of the project can reopen a resolved thread.
+- A viewer or editor can reply on a commentary. Only the reply author edits; the reply author or project owner can delete; only the commentary author resolves or reopens a reply.
 - A resolved thread stays visible and is marked resolved. It is not deleted.
-- The PDF and DOCX exports do not include these threads.
+- PDF exports do not include private replies. DOCX export is out of scope.
 - The header bell shows the unread count. Opening a notification marks it read and takes you to the thread. A new comment or reply updates the count without a reload.
 - On a phone, the thread, the reply box, resolve, and the bell are usable.
 - Email is not sent in this release.
@@ -237,19 +237,19 @@ After R3. Collaborators talk about a commentary without changing the note that w
 
 ## #019 — Edit project English without reseed loss
 
-`[1][p2] [Planned] #019 (x1): Edit project English without reseed loss`
+`[1][p2] [Done:2026-12-15] #019 (x1): Edit project English without reseed loss`
 
 ## #020 — Footnotes on project verse translations
 
-`[1][p2] [Planned] #020 (x1): Footnotes on project verse translations`
+`[1][p2] [In Progress] #020 (x1): Footnotes on project verse translations`
 
 ## R5 — Edit the project's translation
 
-**Scope.** The project's English starts as a copy of JPS 1917 or the World English Bible and can then be edited verse by verse. Later imports do not overwrite those edits.
+**Scope.** The project reads JPS 1917 or the World English Bible until an editor changes a verse inline. Later imports do not overwrite those edits.
 
 **Acceptance.**
 
-- Adding a book to a project seeds `project_verse_translations` from the work's base translation.
+- No book selection or eager seed is required before reading or editing. An override is written for each changed verse.
 - An editor can change one verse's English and the change remains after another seed of that book.
 - A viewer sees the project's English and cannot edit it.
 - The base rows in `verse_translations` stay the untouched JPS 1917 or World English Bible.
@@ -354,9 +354,11 @@ Added Dec 13, 2026 (Austin, 6:48 PM). After R5b, which creates the pages that ar
 
 ## #024 — KDP hardcover export with trim choices
 
-`[1][p1] [Planned] #024 (x1): KDP hardcover export with trim choices`
+`[1][p1] [In Progress] #024 (x1): KDP hardcover export with trim choices`
 
 ## R6 — KDP hardcover export (choice of size and margins)
+
+**Status.** The stacked export PR is open. It must be reconciled with #082 and tested before rollout.
 
 **Scope.** Export a print-ready PDF at the KDP hardcover trim of 7 × 10 inches. The user chooses what to export (the original language, the translation with its footnotes, the commentary with its footnotes), the range, which verses, and the layout, as described under Export options. Any non-empty combination of the three content choices is allowed, which covers the earlier set of translation only, commentary only (with its footnotes), commentary and translation, and original text, translation and commentary (with footnotes).
 
@@ -370,7 +372,7 @@ The user also chooses what goes into the book and how it is laid out:
 1. **Original language:** on or off. Hebrew for the Tanakh, Greek for the New Testament.
 2. **Translation, with its footnotes:** on or off. The project's edited English (R5), with its translation footnotes (R5).
 3. **Commentary, with its footnotes:** on or off. Every commentary on the verse in its saved order (R3, R4), with each note's footnotes.
-4. **Range:** the whole project, one book, or a chapter range within a book (for example Genesis 1–11). A range that crosses books is a later convenience.
+4. **Range:** explicitly selected books, one book, or a chapter range within a book (for example Genesis 1–11). The picker lists all available books. Carry forward legacy saved picks but never silently expand an empty selection to the whole catalog.
 5. **Verses:** **only verses with commentary**, which prints just the verses that have at least one commentary in the project, or **all verses** (default) in the range.
 6. **Layout:**
    - **Stacked** (default): for each verse, the original, then the translation, then the commentary, in that order, leaving out whatever is turned off.
@@ -511,7 +513,7 @@ The export preview shows the estimated page count for the chosen size, margins, 
 - Footnote numbers are assigned for the page. They are not read from a stored glyph.
 - Choosing content, range, verses, layout, size and margins, and starting the export, is a desktop screen. A phone does not have to run that setup.
 
-**Schema and architecture.** Reads `verses.original_text`, `project_verse_translations`, `translation_footnotes` (R5), `commentaries`, and `commentary_footnotes`, limited by `project_books` and the chosen range, and sidenotes from `commentaries` rows with `kind = sidenote` (R3). `lib/print.ts` holds one preset per KDP hardcover trim, each with Standard and Minimal margin tables and the 75–550 page warning. The current `kdp-hardcover-7x10` minimum table becomes the 7 × 10 Minimal preset. `lib/print.ts` also names the four layouts (`stacked`, `facing-translation-original`, `facing-verses-commentary`, `facing-study-pages`) and which content each one needs. Front and back matter come from `project_pages`, `project_page_footnotes` and the `project-pages` image bucket (R5b). References come from `page_references` and the `pageReference` nodes (R5c), and the export checks for broken rows (`page_id` null or in another project) before composing; the composer keeps a map from each printed page id to its start page and letter for the second pass. All export settings (content, range, verses, layout, the commentary overflow mode, sidenotes, the commentary, footnote and verse column counts, size and margins, the title and copyright fields, the table of contents option, and the Include appendix, Include front matter and Include back matter switches) are saved per project as the default for the next export, in one `projects.export_settings` JSON column; members can read it and editors can change it. Page selection and order are not stored there; they live in `project_pages.include_in_export` and `project_pages.position`, which the dialog reads and writes. The page composer (measure-and-repeat in Chromium, then Playwright) is this release. Facing layouts compose one spread at a time, so both pages settle on the same verse range. Depends on R3 and R5 for the layers a full export includes, on R5b for front and back matter, which adds its own tables, and on R5c for page references.
+**Schema and architecture.** Reads `verses.original_text`, `project_verse_translations`, `translation_footnotes` (R5), `commentaries`, and `commentary_footnotes`, limited by the explicit export selection and range, never by project membership in a book, and sidenotes from `commentaries` rows with `kind = sidenote` (R3). `lib/print.ts` holds one preset per KDP hardcover trim, each with Standard and Minimal margin tables and the 75–550 page warning. The current `kdp-hardcover-7x10` minimum table becomes the 7 × 10 Minimal preset. `lib/print.ts` also names the four layouts (`stacked`, `facing-translation-original`, `facing-verses-commentary`, `facing-study-pages`) and which content each one needs. Front and back matter come from `project_pages`, `project_page_footnotes` and the `project-pages` image bucket (R5b). References come from `page_references` and the `pageReference` nodes (R5c), and the export checks for broken rows (`page_id` null or in another project) before composing; the composer keeps a map from each printed page id to its start page and letter for the second pass. All export settings (content, range, verses, layout, the commentary overflow mode, sidenotes, the commentary, footnote and verse column counts, size and margins, the title and copyright fields, the table of contents option, and the Include appendix, Include front matter and Include back matter switches) are saved per project as the default for the next export, in one `projects.export_settings` JSON column; members can read it and editors can change it. Page selection and order are not stored there; they live in `project_pages.include_in_export` and `project_pages.position`, which the dialog reads and writes. The page composer (measure-and-repeat in Chromium, then Playwright) is this release. Facing layouts compose one spread at a time, so both pages settle on the same verse range. Depends on R3 and R5 for the layers a full export includes, on R5b for front and back matter, which adds its own tables, and on R5c for page references.
 
 ## #029 — PDF export outside KDP page limits
 

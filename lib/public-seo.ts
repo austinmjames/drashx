@@ -37,7 +37,7 @@ function bookCrumbs(slug: string): Crumb[] {
 }
 
 export function browseCrumbs(target: Exclude<BrowseTarget, { kind: "missing" }>): Crumb[] {
-  const root = { name: "Book browser", path: "/browse" };
+  const root = { name: "Browse texts", path: "/browse" };
   if (target.kind === "index") return [root];
   if (target.kind === "book") return [root, ...bookCrumbs(target.book.slug)];
   const parent = { name: target.category.name, path: browsePath([target.category.slug]) };
@@ -59,7 +59,7 @@ export function chapterSeo(bookParam: string, chapterParam: string | number) {
   const title = `${heading} — ${original} & English (${translation}) | DrashX`;
   const description = truncateText(`Read ${heading} in ${original} and English (${translation}).${excerpt ? ` ${excerpt}` : ""}`, 190);
   const image = `/share/${book.slug}/${chapter}/card.png`;
-  const crumbs = [{ name: "Book browser", path: "/browse" }, ...bookCrumbs(book.slug), { name: heading, path }];
+  const crumbs = [{ name: "Browse texts", path: "/browse" }, ...bookCrumbs(book.slug), { name: heading, path }];
   return { book, chapter, heading, original, translation, excerpt, path, title, description, image, crumbs };
 }
 

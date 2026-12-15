@@ -28,30 +28,30 @@ Added Dec 12, 2026 (Austin). Small and self-contained, so it can ship any time a
 
 **Schema and architecture.** One `reader_prefs` JSON column on the user profile (or a `user_settings` row) for signed-in users. No change to `verses`.
 
-## #007 — Registration, religion, and profile menu
+## #007 — Registration and profile menu
 
-`[2][p2] [Done:2026-12-14] #007 (x1): Registration, religion, and profile menu`
+`[2][p2] [Done:2026-12-14] #007 (x1): Registration and profile menu`
 
 ## R2d — Account and profile
 
 Added Dec 12, 2026 (Austin).
 
-**Scope.** Registration asks for full name, email, password and religion. A profile icon in the top bar opens a dropdown with Profile, Settings and Log out.
+**Scope.** Registration asks for full name, email and password. A profile icon in the top bar opens a dropdown with Profile, Settings and Log out.
 
 **Acceptance.**
 
-- Sign-up requires full name, email and password. Religion is a select with exactly these options: Jewish, Catholic, Protestant, Muslim, Latter-day Saint, None, Other. It can be changed later on the profile page, and it sets the starting library (R2e).
-- The profile page edits name and religion and shows the email. Settings holds the reader options (R2c) and, later, notification preferences.
+- Sign-up requires full name, email, and password. The public catalog does not ask for or use religion.
+- The profile page edits the display name and shows the email. Settings holds the reader options (R2c) and, later, notification preferences.
 - The profile icon shows initials when there is no avatar. On phones the dropdown opens as a sheet.
-- Existing accounts without a name or religion are asked once after sign-in, and can skip.
+- Existing accounts without a display name are asked once after sign-in, and can skip.
 
-**Schema and architecture.** Add `full_name` and `religion` to `profiles` (create `profiles` if R1 kept names only in auth metadata), with RLS so users read and edit only their own row, plus the names of people they share a project with. The sign-up form writes `full_name` and `religion` into auth metadata, and a trigger copies them to `profiles`.
+**Schema and architecture.** Add `full_name` and `religion` to `profiles` (create `profiles` if R1 kept names only in auth metadata), with RLS so users read and edit only their own row, plus the names of people they share a project with. The sign-up form writes `full_name` into auth metadata and a trigger copies it to `profiles`. Legacy religion values remain private and are not overwritten by a display name change.
 
 ## #039 — iOS-style black and white UI refresh
 
-`[2][p2] [Planned] #039 (x1): iOS-style black and white UI refresh`
+`[2][p2] [In Progress] #039 (x1): iOS-style black and white UI refresh`
 
-**Status.** Planned. Specified, not built.
+**Status.** Home, account entry, pricing, legal, reader, mobile navigation and project studio have shipped initial passes. Continue the published-route audit before marking the rollout complete.
 
 **Scope.** iOS-style black and white UI refresh: settings sliders, icon-driven pill controls, mobile-only layout options, word card sections titled Pronunciation, Structure, Gloss, References.
 
@@ -62,6 +62,12 @@ Added Dec 12, 2026 (Austin).
 - Layout options that apply only on a phone stay on the phone layout.
 - Word card sections are titled Pronunciation, Structure, Gloss, and References.
 - The refresh stays black and white. It does not add a decorative hue.
+
+## #083 — Review design and remove redundant UI every 20 main merges
+
+`[2][p2] [In Progress] #083 (x1): Review design and remove redundant UI every 20 main merges`
+
+**Acceptance.** Review core and changed flows after each batch of 20 merged main PRs, in addition to normal release checks. Check phone/tablet/desktop, dark and light, keyboard and focus, tap targets, zoom/overflow, reduced motion, and Hebrew RTL. Track defects, fix and retest them, and remove duplicate controls or steps without deleting user data or cutting necessary routes. Maintain the [changelog](../CHANGELOG.md) for GrokBot.
 
 ## Added requests
 

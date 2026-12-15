@@ -1,0 +1,32 @@
+# DrashX changelog
+
+Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [ROADMAP.md](ROADMAP.md) and the linked milestone specs. This log separates production releases from work that still needs a release or follow-up. Add entries newest first, with PR links, what changed, and how it was verified. Do not include private deployment credentials or user data.
+
+## December 15, 2026
+
+### Reader, project studio, and QA
+
+- [#120](https://github.com/austinmjames/drashx/pull/120): Added a visible Project label on narrow reader screens; removed the extra clock-based database probe on successful chapter reads while preserving committed-text fallback. Fixed a homepage lint error. Verified main build, keyboard focus restoration, and viewport checks from 320 to 1280px.
+- [#119](https://github.com/austinmjames/drashx/pull/119): Switch between public reading and an authorized project without losing the passage. Open, search, and browse all available books; no book setup before creating or using a project. Kept existing project/book data and scoped write permissions. Verified phone/desktop fixtures, database role checks, and the live production deployment. Migration: `20261215150000_project_reader_all_books.sql`. Export selection is still open.
+- [#118](https://github.com/austinmjames/drashx/pull/118): The verse card opens commentary independently of its inline edit control. The pencil edits translation in place. Commentary has title/body/footnote controls and an Advanced gear for type and ending verse. Verified phone/tablet/desktop paths and production.
+- [#117](https://github.com/austinmjames/drashx/pull/117), [#114](https://github.com/austinmjames/drashx/pull/114), [#113](https://github.com/austinmjames/drashx/pull/113): Shipped an explicit hierarchical Hebrew-first book picker and zero defaults. The required creation step was subsequently removed by #119; reuse the hierarchy for explicit export selection rather than restoring the creation step.
+- [#116](https://github.com/austinmjames/drashx/pull/116): Added labeled iOS-style phone tabs, active states, and safe-area spacing. Verified the commentary drawer still opens and the main deployment passed.
+- [#115](https://github.com/austinmjames/drashx/pull/115): Shipped desktop scripture/commentary panes and a phone slide-over, rich commentary, gray brace footnote markers, and inline project English. Added private avatar/initials replies: only the reply author can edit; the author or project owner can delete; only the commentary author can resolve/reopen. Verified role fixtures and launch. Migration: `20261215140000_project_reader_studio.sql`.
+- [#111](https://github.com/austinmjames/drashx/pull/111) and [#110](https://github.com/austinmjames/drashx/pull/110): Fixed a project creation sequencing failure without loosening access. Prominent labeled notices now use red error, green success, and orange warning icons. Verified mobile creation and did not change production database permissions.
+- [#109](https://github.com/austinmjames/drashx/pull/109) and [#107](https://github.com/austinmjames/drashx/pull/107): Refreshed reader/chapter picker and browsing; enabled basic project creation and per-verse edits on phones without moving bulk or member administration off desktop. Verified responsive flows, keyboard behavior, and live deployments.
+- [#91](https://github.com/austinmjames/drashx/pull/91) and [#90](https://github.com/austinmjames/drashx/pull/90): Shipped the original layered commentary/footnote persistence and project English overrides with reseed protection; verified role-scoped database behavior before release.
+
+### Public pages, navigation, and text coverage
+- Simplified the public catalog to one list of available collections and removed personal-library controls, reset prompts, and redundant signup/profile fields. Existing text links and stored legacy data are preserved. Public browsing no longer reads account library preferences.
+
+- [#112](https://github.com/austinmjames/drashx/pull/112): Unified pricing, legal, and shared shell styling. Existing prices, terms, and consent behavior did not change. Verified responsive links/layouts and production.
+- [#108](https://github.com/austinmjames/drashx/pull/108) and [#106](https://github.com/austinmjames/drashx/pull/106): Shipped the Apple-inspired landing page, supplied responsive DX mark, favicon and touch icon, plus shared icon-led login/registration. Product preview panels are illustrative, not live video captures.
+- [#99](https://github.com/austinmjames/drashx/pull/99): Added nested section reader infrastructure. Production migration verified; additional corpus imports were not part of the release.
+- QA cadence: full QA and iOS design review after every 20 PRs merged to main. Review duplicate destinations, unnecessary form fields, and misleading access controls. A full audit does not replace targeted release verification.
+
+### Still open
+- Align the public privacy copy with retired library personalization in a separately reviewed legal update. This catalog change does not amend the legal text or trigger re-acceptance.
+
+- [#93](https://github.com/austinmjames/drashx/pull/93): Reconcile stacked export against the new reader. Export must require explicit book choices from the available catalog, keep legacy saved picks, and never default an empty selection to the full catalog. Facing layouts and further print acceptance are separate.
+- [#19](https://github.com/austinmjames/drashx/pull/19): Update and test the User Guide against the shipped reader, catalog, and project flow before publishing; do not teach the retired picker.
+- Continue the remaining site-wide design review. Public corpus imports, expanded release media/brand distribution, and the remaining advanced commentary/export acceptance are separate work.
