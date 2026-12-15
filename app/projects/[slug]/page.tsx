@@ -1,3 +1,4 @@
+import { StatusNotice } from "@/app/components/status-notice";
 import { FilePenLine, Languages } from "lucide-react";
 import { accountSecondaryButtonClass } from "@/app/components/account-fields";
 import Link from "next/link";
@@ -132,6 +133,22 @@ async function ProjectDetail({
         ) : null}
       </div>
 
+      {error ? (
+        <StatusNotice tone={error === "books" || error === "seed" ? "warning" : "error"}>
+          {error === "forbidden"
+            ? "You do not have edit access for that change."
+            : error === "invalid"
+              ? "Keep a name and at least one book."
+              : error === "books"
+                ? "The project exists, but its books couldn’t be set up."
+                : error === "seed"
+                  ? "The project and books were saved, but some starting translations couldn’t be loaded."
+                  : "The change could not be saved. Try again."}
+        </StatusNotice>
+      ) : query.created === "1" && canEdit ? (
+        <StatusNotice tone="success">Project created. Pick a book to start writing.</StatusNotice>
+      ) : null}
+
       {attached.length > 0 && (
         <section aria-labelledby="project-writing" className="flex flex-col gap-3">
           <h2 id="project-writing" className="font-display text-lg font-semibold">{canEdit ? "Write by book" : "Read by book"}</h2>
@@ -162,15 +179,7 @@ async function ProjectDetail({
         <p className="text-sm text-fg-secondary md:hidden">Project and member settings are read-only on phones.</p>
       ) : null}
 
-      {error ? (
-        <p className="text-sm text-red-700 dark:text-red-400">
-          {error === "forbidden"
-            ? "You do not have edit access for that change."
-            : error === "invalid"
-              ? "Keep a name and at least one book."
-              : error}
-        </p>
-      ) : null}
+
 
       {canEdit ? (
         <form action={updateProject} className="hidden flex-col gap-4 md:flex">
