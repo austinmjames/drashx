@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { BookOpen, Library } from "lucide-react";
+import { ArrowLeft, BookOpen, ChevronRight, Compass, Layers, Library, LibraryBig } from "lucide-react";
+import { accountSecondaryButtonClass } from "@/app/components/account-fields";
+import { JsonLd } from "@/app/components/json-ld";
+import { bookData, browseCrumbs, breadcrumbsData, chapterSeo, publicMetadata } from "@/lib/public-seo";
 import { LibraryReset } from "@/app/components/library-reset";
 import { LibraryToggle } from "@/app/components/library-toggle";
 import {
@@ -20,8 +23,12 @@ import {
   type FlatCategory,
 } from "@/lib/library";
 import { currentLibrary } from "@/lib/library-session";
+import { SECTION_INDEX } from "@/lib/section-reader";
 import { findCatalogBook } from "@/lib/scripture";
 import LoadingBrowse from "./loading";
+
+const group = "overflow-hidden rounded-2xl border border-border-strong bg-surface-elevated divide-y divide-border-strong";
+const rowLink = "flex min-h-11 min-w-0 items-center gap-2 rounded-xl px-2 py-1.5 text-sm font-medium hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring";
 
 export async function generateMetadata({
   params,
@@ -31,7 +38,17 @@ export async function generateMetadata({
   const { path } = await params;
   const target = resolveBrowsePath(path);
   if (target.kind === "missing") notFound();
-  return { title: `${browseTitle(target, null)} · DrashX` };
+  const title = target.kind === "index" ? "Book browser" : browseTitle(target, null);
+  const chapter = target.kind === "book" ? chapterSeo(target.book.slug, 1) : null;
+  return publicMetadata(
+    `${title} | DrashX`,
+    target.kind === "index" ? "Browse the Hebrew Tanakh and Greek New Testament by book and chapter."
+      : target.kind === "book" ? `Browse the chapters of ${title} and read alongside an English translation.`
+      : `Browse books in ${title} on DrashX.`,
+    currentPath(target),
+    chapter?.image,
+    chapter ? `${chapter.heading} reading preview` : undefined,
+  );
 }
 
 export default async function BrowsePage({ params }: { params: Promise<{ path?: string[] }> }) {
@@ -47,37 +64,56 @@ export default async function BrowsePage({ params }: { params: Promise<{ path?: 
 async function Browse({ params }: { params: Promise<{ path?: string[] }> }) {
   const { path } = await params;
   const target = resolveBrowsePath(path);
+  if (target.kind === "missing") notFound();
   const library = await currentLibrary();
   const title = browseTitle(target, library.religion);
   const here = currentPath(target);
+  const book = target.kind === "book" ? findCatalogBook(target.book.slug) : null;
+  const trail = crumbs(target, library.religion);
+  const parent = trail.at(-2);
 
   return (
     <main className="mx-auto flex w-full min-w-0 max-w-3xl flex-1 flex-col gap-8 overflow-x-clip px-4 py-8 md:px-6">
-      {/* DS-GAP(G01): the library tree is not a shared primitive yet */}
-      <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-fg-secondary">
-        {crumbs(target, library.religion).map((crumb, index, all) => (
-          <span key={crumb.href} className="inline-flex items-center gap-2">
-            {index === all.length - 1 ? (
-              <span className="text-fg-primary">{crumb.label}</span>
-            ) : (
-              <Link href={crumb.href} className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">
-                {crumb.label}
-              </Link>
-            )}
-            {index < all.length - 1 ? <span aria-hidden="true">/</span> : null}
-          </span>
-        ))}
-      </nav>
+      <JsonLd value={breadcrumbsData(browseCrumbs(target))} />
+      {book && <JsonLd value={bookData(book.title, here, book.languageCode)} />}
+      {parent && (
+        <nav aria-label="Breadcrumb">
+          <Link href={parent.href} className={`${accountSecondaryButtonClass} max-w-full md:hidden`}>
+            <ArrowLeft aria-hidden="true" className="size-4 shrink-0" />
+            <span className="min-w-0 truncate">{parent.label}</span>
+          </Link>
+          <ol className="hidden flex-wrap items-center gap-1 text-sm text-fg-secondary md:flex">
+            {trail.map((crumb, index) => (
+              <li key={crumb.href} className="inline-flex max-w-full items-center gap-1">
+                {index > 0 && <ChevronRight aria-hidden="true" className="size-4 shrink-0" />}
+                {crumb.href === here ? (
+                  <span aria-current="page" className="text-fg-primary">{crumb.label}</span>
+                ) : (
+                  <Link href={crumb.href} className={rowLink}>{crumb.label}</Link>
+                )}
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )}
 
       <header className="flex flex-col gap-3">
-        <Library aria-hidden="true" strokeWidth={1.5} size={20} />
+        <Library aria-hidden="true" strokeWidth={1.5} className="size-7" />
         <h1 className="font-display text-[28px] leading-[1.25] font-semibold text-balance">{title}</h1>
         {target.kind === "index" ? (
           <p className="max-w-2xl text-sm leading-6 text-fg-secondary">
-            Open any book. Your library starts with the Tanakh, and you can add or hide what you read.
+            Open any book in the catalog, or add the texts you read to your library.
           </p>
         ) : null}
       </header>
+
+      {target.kind === "index" && (
+        <nav aria-label="Library sections" className="flex flex-wrap gap-2 rounded-[1.5rem] border border-border-strong bg-surface-elevated p-2">
+          <a className={accountSecondaryButtonClass} href="#your-library"><LibraryBig aria-hidden="true" className="size-4" /> Your library</a>
+          <a className={accountSecondaryButtonClass} href="#all-categories"><Compass aria-hidden="true" className="size-4" /> All categories</a>
+          <Link className={accountSecondaryButtonClass} href={SECTION_INDEX}><Layers aria-hidden="true" className="size-4" /> Works by section</Link>
+        </nav>
+      )}
 
       {library.offer ? <LibraryReset religion={library.offer} /> : null}
 
@@ -113,25 +149,27 @@ function Index({
   const outline = libraryOutline(library.religion, library.items);
   return (
     <div className="flex flex-col gap-10">
-      <section className="flex flex-col gap-3">
+      <section id="your-library" className="flex scroll-mt-40 flex-col gap-3">
         <h2 className="font-display text-[20px] leading-[1.35] font-semibold">Your library</h2>
         {outline.length === 0 ? (
           <p className="text-sm leading-6 text-fg-secondary">No loaded books are in your library yet.</p>
         ) : (
-          <ul className="flex flex-col border-t border-border-subtle">
+          <ul className={group}>
             {outline.map((group) => (
-              <li key={group.id} className="border-b border-border-subtle">
+              <li key={group.id} className="px-2">
                 <Link
                   href={browsePath(group.path)}
-                  className="flex min-h-11 items-center justify-between gap-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+                  className={rowLink}
                 >
-                  <span>
+                  <LibraryBig aria-hidden="true" className="size-4 shrink-0" />
+                  <span className="min-w-0 flex-1 wrap-anywhere">
                     {categoryTitle(group.categorySlug, library.religion)}
                     {group.path.length > 1 ? ` · ${group.title}` : ""}
                   </span>
                   <span className="shrink-0 text-fg-secondary">
                     {group.comingSoon ? "Coming soon" : `${group.books.length}`}
                   </span>
+                  <ChevronRight aria-hidden="true" className="size-4 shrink-0 text-fg-secondary" />
                 </Link>
               </li>
             ))}
@@ -139,19 +177,21 @@ function Index({
         )}
       </section>
 
-      <section className="flex flex-col gap-3">
+      <section id="all-categories" className="flex scroll-mt-40 flex-col gap-3">
         <h2 className="font-display text-[20px] leading-[1.35] font-semibold">All categories</h2>
-        <ul className="flex flex-col gap-4">
+        <ul className={group}>
           {rootCategories().map((category) => {
             const included = categoryIncluded(category.slug, library.religion, library.items);
             return (
-              <li key={category.slug} className="flex flex-col gap-2 border-b border-border-subtle pb-4 sm:flex-row sm:items-center sm:justify-between">
-                <div className="flex min-w-0 flex-col">
+              <li key={category.slug} className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 p-2">
+                <div className="flex min-w-0 flex-1 flex-col">
                   <Link
                     href={browsePath([category.slug])}
-                    className="inline-flex min-h-11 items-center text-sm font-medium underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+                    className={rowLink}
                   >
-                    {categoryTitle(category.slug, library.religion)}
+                    <Layers aria-hidden="true" className="size-4 shrink-0" />
+                    <span className="min-w-0 flex-1 wrap-anywhere">{categoryTitle(category.slug, library.religion)}</span>
+                    <ChevronRight aria-hidden="true" className="size-4 shrink-0 text-fg-secondary" />
                   </Link>
                   {categoryHasText(category.slug) ? null : (
                     <p className="text-[13px] leading-[1.5] text-fg-secondary">Coming soon</p>
@@ -208,14 +248,16 @@ function CategoryView({
         signedIn={library.signedIn}
         returnPath={returnPath}
       />
-      <ul className="flex flex-col border-t border-border-subtle">
+      <ul className={group}>
         {children.map((child) => (
-          <li key={child.slug} className="flex flex-col gap-2 border-b border-border-subtle py-2 sm:flex-row sm:items-center sm:justify-between">
+          <li key={child.slug} className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 p-2">
             <Link
               href={browsePath([category.slug, child.slug])}
-              className="inline-flex min-h-11 items-center text-sm font-medium underline-offset-4 hover:underline"
+              className={`${rowLink} flex-1`}
             >
-              {child.name}
+              <Layers aria-hidden="true" className="size-4 shrink-0" />
+              <span className="min-w-0 flex-1 wrap-anywhere">{child.name}</span>
+              <ChevronRight aria-hidden="true" className="size-4 shrink-0 text-fg-secondary" />
             </Link>
             <LibraryToggle
               target="category"
@@ -249,20 +291,21 @@ function BookList({
         signedIn={library.signedIn}
         returnPath={returnPath}
       />
-      <ul className="flex flex-col gap-3">
+      <ul className={group}>
         {category.books.map((slug) => {
           const book = findCatalogBook(slug);
           const included = bookIncluded(slug, library.religion, library.items);
           const parent = category.parentSlug;
           const href = parent ? browsePath([parent, category.slug, slug]) : browsePath([category.slug, slug]);
           return (
-            <li key={slug} className="flex flex-col gap-2 border-b border-border-subtle pb-3 sm:flex-row sm:items-center sm:justify-between">
-              <Link href={href} className="inline-flex min-h-11 items-center gap-2 text-sm font-medium">
+            <li key={slug} className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 p-2">
+              <Link href={href} className={`${rowLink} flex-1`}>
                 <BookOpen aria-hidden="true" strokeWidth={1.5} size={16} className="shrink-0" />
-                <span>{book?.title ?? slug}</span>
-                {included ? null : (
-                  <span className="text-[13px] font-normal text-fg-secondary">Not in your library</span>
-                )}
+                <span className="min-w-0 flex-1 wrap-anywhere">
+                  {book?.title ?? slug}
+                  {!included && <span className="block text-xs font-normal text-fg-secondary-elevated">Not in your library</span>}
+                </span>
+                <ChevronRight aria-hidden="true" className="size-4 shrink-0 text-fg-secondary" />
               </Link>
               <LibraryToggle
                 target="book"
@@ -309,12 +352,12 @@ function BookChapters({
       {chapters.length === 0 ? (
         <p className="text-sm leading-6 text-fg-secondary">Coming soon</p>
       ) : (
-        <ol className="grid grid-cols-[repeat(auto-fill,minmax(2.75rem,1fr))] gap-2">
+        <ol aria-label="Chapters" className="grid grid-cols-[repeat(auto-fill,minmax(2.75rem,1fr))] gap-2 rounded-2xl border border-border-strong bg-surface-elevated p-2">
           {chapters.map((number) => (
             <li key={number}>
               <Link
                 href={readPath(bookSlug, number)}
-                className="inline-flex min-h-11 w-full items-center justify-center rounded border border-border-control text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+                className="inline-flex min-h-11 w-full items-center justify-center rounded-xl border border-border-control bg-surface text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
               >
                 <span className="sr-only">{bookTitle} </span>
                 {number}

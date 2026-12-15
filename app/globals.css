@@ -7,6 +7,7 @@
   --bg-surface: #ffffff;
   --bg-surface-elevated: #f4f4f5;
   --bg-inverted: #18181b;
+  --bg-scrim: #000000;
   --text-primary: #18181b;
   --text-inverted: #ffffff;
   --text-secondary: #71717a;
@@ -53,6 +54,7 @@
   --color-surface: var(--bg-surface);
   --color-surface-elevated: var(--bg-surface-elevated);
   --color-inverted: var(--bg-inverted);
+  --color-scrim: var(--bg-scrim);
   --color-foreground: var(--text-primary);
   --color-background: var(--bg-canvas);
   --color-fg-primary: var(--text-primary);
@@ -236,4 +238,25 @@ body {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) and (width < 768px) {
+  .studio-commentary-sheet[open] {
+    animation: studio-commentary-enter 190ms ease-out;
+  }
+  @keyframes studio-commentary-enter {
+    from { transform: translateX(100%); }
+    to { transform: translateX(0); }
+  }
+}
+
+/* Reserve the floating destination bar without reducing the scrollable content. */
+@media (width < 768px) {
+  .dx-mobile-nav-layout {
+    padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
+  }
+
+  .dx-mobile-nav-layout:has(:is(input:not([type=checkbox], [type=radio], [type=range], [type=button], [type=submit]), textarea, [contenteditable="true"]):focus) .dx-mobile-navigation {
+    visibility: hidden;
+  }
 }

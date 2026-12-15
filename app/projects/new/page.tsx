@@ -1,8 +1,14 @@
+import { ArrowLeft } from "lucide-react";
+import { accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
+import { LegalFormError } from "@/app/components/legal-form-error";
+import { Skeleton } from "@/app/components/skeleton";
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { createProject } from "@/app/actions/projects";
 import { NotConfigured } from "@/app/components/not-configured";
-import { BookPicker, type CatalogBook } from "@/app/projects/book-picker";
+import type { CatalogBook } from "@/app/projects/book-picker";
+import { ProjectBookChoices } from "./project-book-choices";
 import { supabaseEnv } from "@/lib/supabase/env";
 import { currentUser } from "@/lib/supabase/server";
 
@@ -12,7 +18,7 @@ export default function NewProjectPage({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   return (
-    <Suspense fallback={<main className="mx-auto w-full max-w-2xl px-6 py-16">Loading…</main>}>
+    <Suspense fallback={<main className="mx-auto flex w-full max-w-2xl flex-col gap-6 px-4 py-8 sm:px-6 sm:py-16" aria-busy="true"><Skeleton className="h-11 w-40" /><Skeleton className="h-20 w-full" /><Skeleton className="h-24 w-full" /></main>}>
       <NewProject searchParams={searchParams} />
     </Suspense>
   );
@@ -49,39 +55,26 @@ async function NewProject({
   }));
 
   return (
-    <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 px-6 py-16">
-      <h1 className="text-2xl font-semibold">New project</h1>
-      {params.error === "invalid" ? (
-        <p className="text-sm text-red-700 dark:text-red-400">Add a name and choose at least one book.</p>
-      ) : null}
-      {params.error === "save" ? (
-        <p className="text-sm text-red-700 dark:text-red-400">The project could not be saved.</p>
-      ) : null}
-      <form action={createProject} className="flex flex-col gap-4">
-        <label className="flex flex-col gap-1 text-sm">
-          Name
-          <input
-            name="title"
-            required
-            className="rounded border border-zinc-300 px-3 py-2 dark:border-zinc-700 dark:bg-zinc-950"
-          />
-        </label>
-        <label className="flex flex-col gap-1 text-sm">
-          Description
-          <textarea
-            name="description"
-            rows={3}
-            className="rounded border border-zinc-300 px-3 py-2 dark:border-zinc-700 dark:bg-zinc-950"
-          />
-        </label>
-        <BookPicker books={catalog} selected={["Gen", "Matt"]} />
-        <button
-          type="submit"
-          className="w-fit rounded bg-zinc-900 px-4 py-2 text-sm text-white dark:bg-zinc-100 dark:text-zinc-900"
-        >
-          Create project
-        </button>
-      </form>
+    <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-5 px-4 py-8 sm:px-6 sm:py-16">
+      <Link href="/projects" className={`${accountSecondaryButtonClass} w-fit`}>
+        <ArrowLeft aria-hidden="true" className="size-4" /> Back to projects
+      </Link>
+      <h1 className="font-display text-[28px] font-semibold">New project</h1>
+      {params.error === "invalid" ? <LegalFormError>Add a name and choose at least one book.</LegalFormError> : null}
+      {params.error === "save" ? <LegalFormError>The project could not be saved. Please try again.</LegalFormError> : null}
+      {catalog.length ? (
+        <form action={createProject} className="flex flex-col gap-4">
+          <label className="grid gap-1 text-sm font-medium">
+            Project name
+            <input name="title" required className={accountControlClass} />
+          </label>
+          <label className="grid gap-1 text-sm font-medium">
+            Description (optional)
+            <textarea name="description" rows={3} className={`${accountControlClass} py-2`} />
+          </label>
+          <ProjectBookChoices books={catalog} />
+        </form>
+      ) : <LegalFormError>No books are available right now. Try again in a moment.</LegalFormError>}
     </main>
   );
 }

@@ -1,0 +1,93 @@
+import { StatusNotice } from "@/app/components/status-notice";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { connection } from "next/server";
+import { Suspense } from "react";
+import { ChevronRight } from "lucide-react";
+import { parseSectionPage, readSection, sectionReaderHref } from "@/lib/section-reader";
+import LoadingSections from "../../loading";
+
+type Params = { work: string; segments?: string[] };
+type Query = { page?: string | string[] };
+
+const tapLink = "inline-flex min-h-11 min-w-0 items-center py-2 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring";
+
+export const metadata: Metadata = { title:"Read sections · DrashX" };
+
+export default function WorkSectionPage({params,searchParams}: {params: Promise<Params>; searchParams: Promise<Query>}) {
+  return <Suspense fallback={<LoadingSections/>}><WorkSection params={params} searchParams={searchParams}/></Suspense>;
+}
+
+async function WorkSection({params,searchParams}: {params: Promise<Params>; searchParams: Promise<Query>}) {
+  await connection();
+  const {work,segments=[]} = await params;
+  const page = parseSectionPage((await searchParams).page);
+  if (!page) notFound();
+  const result = await readSection(work,segments,page);
+  if (result.kind === "missing") notFound();
+  if (result.kind !== "ok") return (
+    <main className="mx-auto grid w-full max-w-3xl gap-4 px-4 py-8 md:px-6">
+      <Link className={tapLink} href={sectionReaderHref()}>Section reader</Link>
+      <h1 className="text-2xl font-semibold">Section unavailable</h1>
+      <StatusNotice tone={result.kind === "unconfigured" ? "warning" : "error"}>{result.kind === "unconfigured" ? "The section library is not configured." : "This section could not be loaded. Try again later."}</StatusNotice>
+    </main>
+  );
+  const crumbs = [
+    {title:"Section reader",href:sectionReaderHref()},
+    {title:result.work.title,href:sectionReaderHref(work)},
+    ...result.trail.map((step,index)=>({title:step.title,href:sectionReaderHref(work,segments.slice(0,index+1))})),
+  ];
+  return (
+    <main className="mx-auto flex w-full min-w-0 max-w-3xl flex-col gap-6 px-4 py-8 [overflow-wrap:anywhere] md:px-6">
+      <nav aria-label="Breadcrumbs" className="text-sm text-fg-secondary">
+        <ol className="flex flex-wrap items-center gap-x-2">
+          {crumbs.map((crumb,index) => (
+            <li className="inline-flex min-w-0 max-w-full items-center gap-2" key={crumb.href}>
+              {index > 0 && <ChevronRight aria-hidden="true" size={14} className="shrink-0" />}
+              {index === crumbs.length - 1 ? <span aria-current="page" className="text-fg-primary">{crumb.title}</span> :
+                <Link className={tapLink} href={crumb.href}>{crumb.title}</Link>}
+            </li>
+          ))}
+        </ol>
+      </nav>
+      <header>
+        {result.node && <p className="text-sm capitalize text-fg-secondary">{result.node.kind.replaceAll("-"," ")}</p>}
+        <h1 className="font-display text-[28px] font-semibold">{result.node?.title ?? result.work.title}</h1>
+      </header>
+      {result.texts.length ? (
+        <article aria-label="Section text" className="grid gap-6">
+          {result.texts.map(text => {
+            const baseLanguage = text.language_code.split("-")[0];
+            const lang = baseLanguage === "he" || baseLanguage === "grc" ? baseLanguage : text.language_code;
+            const direction = baseLanguage === "he" ? "rtl" : baseLanguage === "grc" ? "ltr" : text.direction;
+            return <section key={text.language_code} lang={lang} dir={direction} className="min-w-0">
+              <p className={`whitespace-pre-wrap ${lang === "he" ? "scripture-he" : lang === "grc" ? "scripture-grc" : "scripture-en"}`}>{text.body}</p>
+            </section>;
+          })}
+        </article>
+      ) : result.node && !result.children.length ? <p>No text has been added to this section yet.</p> : null}
+      {result.children.length > 0 && (
+        <section aria-labelledby="nested-sections">
+          <h2 id="nested-sections" className="mb-2 text-xl font-semibold">Sections</h2>
+          <ul className="divide-y divide-border-subtle border-y border-border-subtle">
+            {result.children.map(child => (
+              <li key={child.id}>
+                <Link className={`${tapLink} flex w-full justify-between gap-3`} href={sectionReaderHref(work,[...segments,child.slug])}>
+                  <span>{child.title}</span><ChevronRight size={16} className="shrink-0" aria-hidden="true" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+          {(page > 1 || result.hasNext) && <nav aria-label="Section list pages" className="mt-3 flex flex-wrap gap-4">
+            {page > 1 && <Link className={tapLink} rel="prev" href={sectionReaderHref(work,segments,page-1)}>Previous sections</Link>}
+            {result.hasNext && <Link className={tapLink} rel="next" href={sectionReaderHref(work,segments,page+1)}>Next sections</Link>}
+          </nav>}
+        </section>
+      )}
+      {result.texts.length > 0 && <footer className="text-sm text-fg-secondary">
+        {result.work.attribution} {result.work.license}
+      </footer>}
+    </main>
+  );
+}

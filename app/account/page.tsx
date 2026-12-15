@@ -1,7 +1,7 @@
+import { StatusNotice } from "@/app/components/status-notice";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { CheckCircle2 } from "lucide-react";
 import { saveProfile } from "@/app/actions/profile";
 import {
   accountButtonClass,
@@ -56,10 +56,7 @@ export default async function ProfilePage({
         <LegalFormError>Your profile is not available yet.</LegalFormError>
       ) : null}
       {saved ? (
-        <p className="flex items-center gap-2 text-sm" role="status">
-          <CheckCircle2 className="size-4 text-status-confirm" strokeWidth={1.5} aria-hidden />
-          Profile saved.
-        </p>
+        <StatusNotice tone="success">Profile saved.</StatusNotice>
       ) : null}
       {message ? <LegalFormError>{message}</LegalFormError> : null}
       {error === "not-configured" ? <NotConfigured /> : null}
@@ -90,7 +87,7 @@ export default async function ProfilePage({
       </form>
       <div className="flex flex-col gap-2">
         <Link href="/settings" className={accountSecondaryButtonClass}>
-          Reader settings
+          Settings
         </Link>
         <form action="/auth/sign-out" method="post">
           <button type="submit" className={`${accountSecondaryButtonClass} w-full`}>

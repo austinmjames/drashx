@@ -1,3 +1,4 @@
+import { StatusNotice } from "@/app/components/status-notice";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
@@ -34,15 +35,14 @@ async function Invite({ params }: { params: Promise<{ token: string }> }) {
           Log in or register with the email address this invite was sent to. The invite is
           accepted after that account agrees to the current Terms and Privacy Policy.
         </p>
-        <p className="text-sm">
-          <Link className="underline" href={`/login?next=${encodeURIComponent(next)}`}>
+        <div className="flex flex-wrap items-center gap-x-4 text-sm">
+          <Link className="inline-flex min-h-11 min-w-11 items-center underline" href={`/login?next=${encodeURIComponent(next)}`}>
             Log in
           </Link>
-          {" · "}
-          <Link className="underline" href={`/register?next=${encodeURIComponent(next)}`}>
+          <Link className="inline-flex min-h-11 min-w-11 items-center underline" href={`/register?next=${encodeURIComponent(next)}`}>
             Register
           </Link>
-        </p>
+        </div>
       </main>
     );
   }
@@ -71,10 +71,8 @@ async function Invite({ params }: { params: Promise<{ token: string }> }) {
   return (
     <main className="mx-auto flex w-full max-w-md flex-col gap-4 px-6 py-16">
       <h1 className="text-2xl font-semibold">Invite</h1>
-      <p className="text-sm leading-6 text-red-700 dark:text-red-400">
-        {error?.message ?? "This invite could not be accepted."}
-      </p>
-      <Link href="/projects" className="text-sm underline">
+      <StatusNotice tone="error">This invite could not be accepted. Check that you’re signed in with the invited email, or ask the project owner for a fresh link.</StatusNotice>
+      <Link href="/projects" className="inline-flex min-h-11 w-fit items-center text-sm underline">
         Back to projects
       </Link>
     </main>

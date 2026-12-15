@@ -1,5 +1,7 @@
 "use client";
 
+import { StatusNotice } from "@/app/components/status-notice";
+
 import { useRouter } from "next/navigation";
 import { useId, useRef, useState } from "react";
 import { useOverlayScroll } from "@/app/components/use-overlay-scroll";
@@ -69,6 +71,7 @@ export function ReferenceSearch({
         value={query}
         onChange={(event) => {
           setQuery(event.target.value);
+          setNote(null);
           setOpen(true);
         }}
         onFocus={() => setOpen(true)}
@@ -82,11 +85,11 @@ export function ReferenceSearch({
         className="min-h-11 w-full rounded border border-zinc-300 bg-white px-3 py-2 text-sm dark:border-zinc-700 dark:bg-zinc-950"
       />
       {note ? (
-        <p role="alert" className="absolute z-50 mt-1 text-[13px] text-fg-secondary">
-          {note}
-        </p>
+        <div className="absolute z-50 mt-1 w-full">
+          <StatusNotice tone="error">{note}</StatusNotice>
+        </div>
       ) : null}
-      {open && hits.length > 0 ? (
+      {open && hits.length > 0 && !note ? (
         <ul
           id={listId}
           role="listbox"
