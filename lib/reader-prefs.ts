@@ -128,6 +128,30 @@ export function readerPrefsFromStored(value: unknown): ReaderPrefs | null {
   return parsePrefs(JSON.stringify(value), null);
 }
 
+/** Validate a complete API write without silently replacing invalid input. */
+export function parseReaderPrefsInput(value: unknown): ReaderPrefs | null {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return null;
+  const row = value as Record<string, unknown>;
+  const keys = Object.keys(DEFAULT_READER_PREFS);
+  if (Object.keys(row).length !== keys.length || !keys.every((key) => Object.prototype.hasOwnProperty.call(row, key))) return null;
+  if (!THEMES.has(row.theme as ThemePreference)
+    || !LAYOUTS.has(row.layout as ReaderLayout)
+    || !SHOWS.has(row.show as ReaderShow)
+    || !isFontStep(row.fontStep)
+    || (row.originalFontStep !== null && !isFontStep(row.originalFontStep))
+    || typeof row.vowels !== "boolean"
+    || typeof row.cantillation !== "boolean") return null;
+  return {
+    theme: row.theme as ThemePreference,
+    layout: row.layout as ReaderLayout,
+    show: row.show as ReaderShow,
+    fontStep: row.fontStep,
+    originalFontStep: row.originalFontStep,
+    vowels: row.vowels,
+    cantillation: row.cantillation,
+  };
+}
+
 export function sameReaderPrefs(a: ReaderPrefs, b: ReaderPrefs): boolean {
   return JSON.stringify(a) === JSON.stringify(b);
 }

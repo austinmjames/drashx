@@ -1,0 +1,156 @@
+import { projectBookTaxonomy } from "@/app/projects/new/project-book-taxonomy";
+import { currentUser } from "@/lib/supabase/server";
+import type { ExportBook, ExportOptions } from "./project-export-options";
+
+type DB = NonNullable<Awaited<ReturnType<typeof currentUser>>["supabase"]>;
+type Result = { data: unknown; error: { code?: string } | null };
+type Footnote = { sort_order: number; body: string };
+export type PrintNote = { id: number; kind: string; title: string | null; lemma: string | null; body: string; body_doc?: unknown; commentary_footnotes: Footnote[] };
+export type PrintVerse = { label: string; original: string; translation: string; notes: PrintNote[]; footnotes: Footnote[] };
+export type PrintIntro = { title?: string; body: string; body_doc?: unknown };
+export type PrintChapter = { book: ExportBook; number: number; verses: PrintVerse[]; bookIntro?: PrintIntro; chapterIntro?: PrintIntro };
+export type PrintMatter = { id: number; section: "front" | "back"; kind: string; position: number; title: string; content: unknown; start_on_recto: boolean; project_page_footnotes: Footnote[] };
+export type ExportData = { title: string; chapters: PrintChapter[]; matter: PrintMatter[]; projectIntro?: PrintIntro; notices: string[] };
+
+function data<T>(result: Result): T {
+  if (result.error) throw new Error("Project data could not be read. Try again.");
+  return result.data as T;
+}
+
+function optional<T>(result: Result, fallback: T): T {
+  if (result.error && ["42P01", "42703", "PGRST200", "PGRST204", "PGRST205"].includes(result.error.code ?? "")) return fallback;
+  return data<T>(result);
+}
+
+type BookJoin = {
+  id: number; title: string; slug: string; osis_code: string; sort_order: number; work_id: number;
+  works: { title: string; language_code: string; sort_order: number };
+  chapters: { number: number }[];
+};
+
+export async function loadExportProject(slug: string) {
+  const { supabase, user } = await currentUser();
+  if (!supabase || !user) return { kind: "auth" } as const;
+  // Project RLS rejects nonmembers; check the concrete role again before allowing a settings write.
+  let projectResult: Result = await supabase.from("projects").select("id,title,export_settings").eq("slug", slug).maybeSingle();
+  const hasSettings = !["42703","PGRST204"].includes(projectResult.error?.code ?? "");
+  if (!hasSettings) projectResult = await supabase.from("projects").select("id,title").eq("slug", slug).maybeSingle();
+  const project = data<{ id: number; title: string; export_settings?: unknown } | null>(projectResult);
+  if (!project) return { kind: "missing" } as const;
+  const member = data<{ role: string } | null>(await supabase.from("project_members").select("role").eq("project_id", project.id).eq("user_id", user.id).maybeSingle());
+  if (!member) return { kind: "missing" } as const;
+  const [catalog, legacy] = await Promise.all([
+    supabase.from("books").select("id,title,slug,osis_code,sort_order,work_id,works!inner(title,language_code,sort_order),chapters!inner(number)"),
+    supabase.from("project_books").select("book_id").eq("project_id", project.id),
+  ]);
+  const available = data<BookJoin[]>(catalog);
+  const books = available.map(b => ({
+    id: b.id, title: b.title, sort: b.works.sort_order * 1000 + b.sort_order, work: b.work_id,
+    language: b.works.language_code,
+    chapterCount: (b.chapters ?? []).reduce((max, chapter) => Math.max(max, chapter.number), 0),
+  })).filter(book => book.chapterCount > 0).sort((a,b) => a.sort - b.sort || a.id - b.id);
+  const ids = new Set(books.map(b => b.id));
+  const taxonomy = projectBookTaxonomy(available.filter(b => ids.has(b.id)).map(b => ({
+    id: b.id, title: b.title, slug: b.slug, osisCode: b.osis_code, sortOrder: b.sort_order, workId: b.work_id, workTitle: b.works.title,
+  })));
+  const legacyIds = data<{ book_id: number }[]>(legacy).map(row => row.book_id).filter(id => ids.has(id));
+  return { kind: "ok", supabase, project, books, taxonomy, legacyIds, canEdit: hasSettings && (member.role === "owner" || member.role === "editor") } as const;
+}
+
+type NoteRow = PrintNote & { verse_id: number; sort_order: number };
+type VerseRow = {
+  id: number; number: number; suffix: string; original_text: string;
+  verse_translations: { translation_id: number; body: string }[];
+};
+type EditedRow = { verse_id: number; body: string; is_edited: boolean };
+type VerseFootnote = Footnote & { verse_id: number };
+
+async function getChapter(db: DB, project: number, chapter: { id: number; number: number; book: ExportBook }, baseId: number | undefined, options: ExportOptions): Promise<PrintChapter> {
+  const verses = data<VerseRow[]>(
+    await db.from("verses").select("id,number,suffix,original_text,verse_translations(translation_id,body)")
+      .eq("chapter_id", chapter.id).order("number").order("suffix"),
+  );
+  const ids = verses.map(v => v.id);
+  if (!ids.length) return { book: chapter.book, number: chapter.number, verses: [] };
+  const [noteResult, editResult, footnoteResult] = await Promise.all([
+    options.commentary || options.annotatedOnly ? db.from("commentaries").select("*,commentary_footnotes(sort_order,body)")
+      .eq("project_id", project).in("verse_id", ids).order("sort_order").order("id") : Promise.resolve({data: [], error: null}),
+    options.translation ? db.from("project_verse_translations").select("verse_id,body,is_edited")
+      .eq("project_id", project).in("verse_id", ids).eq("is_edited", true) : Promise.resolve({data: [], error: null}),
+    options.translation ? db.from("project_verse_translation_footnotes").select("verse_id,sort_order,body")
+      .eq("project_id", project).in("verse_id", ids).order("sort_order") : Promise.resolve({data: [], error: null}),
+  ]);
+  const notes = data<NoteRow[]>(noteResult);
+  const edited = new Map(optional<EditedRow[]>(editResult, []).map(r => [r.verse_id, r.body]));
+  const footnotes = optional<VerseFootnote[]>(footnoteResult, []);
+  const notesByVerse = new Map<number, PrintNote[]>();
+  const footnotesByVerse = new Map<number, Footnote[]>();
+  for (const note of notes) notesByVerse.set(note.verse_id, [...(notesByVerse.get(note.verse_id) ?? []), note]);
+  for (const note of footnotes) footnotesByVerse.set(note.verse_id, [...(footnotesByVerse.get(note.verse_id) ?? []), note]);
+  return {
+    book: chapter.book, number: chapter.number,
+    verses: verses.filter(v => !options.annotatedOnly || notesByVerse.has(v.id)).map(v => ({
+      label: `${v.number}${v.suffix}`, original: v.original_text,
+      translation: edited.get(v.id) ?? v.verse_translations?.find(t => t.translation_id === baseId)?.body ?? "",
+      notes: (notesByVerse.get(v.id) ?? []).filter(n => options.sidenotes || n.kind !== "sidenote"),
+      footnotes: footnotesByVerse.get(v.id) ?? [],
+    })),
+  };
+}
+
+export async function loadExportData(db: DB, project: {id: number; title: string}, books: ExportBook[], options: ExportOptions): Promise<ExportData> {
+  const selected = new Set(options.range === "project" ? options.bookIds : [options.book]);
+  const picked = books.filter(b => selected.has(b.id));
+  const workIds = [...new Set(picked.map(b => b.work))];
+  let base = new Map<number, number>();
+  const chapters: {id: number; number: number; book: ExportBook}[] = [];
+  if (picked.length) {
+    const results = await Promise.all([
+      db.from("work_base_translations").select("work_id,translation_id").in("work_id", workIds),
+      ...picked.map(async book => {
+        let query = db.from("chapters").select("id,number").eq("book_id", book.id).order("number");
+        if (options.range === "chapters") query = query.gte("number", options.start).lte("number", options.end);
+        return {book, chapterRows: data<{id: number;number: number}[]>(await query)};
+      }),
+    ] as const);
+    base = new Map(data<{work_id: number;translation_id: number}[]>(results[0]).map(r => [r.work_id,r.translation_id]));
+    for (const r of results.slice(1) as {book: ExportBook; chapterRows: {id: number;number: number}[]}[]) {
+      for (const c of r.chapterRows) chapters.push({...c,book:r.book});
+    }
+  }
+
+  const getOptionalData = async () => {
+    const empty = {data: [], error: null};
+    const [bookIntro, chapterIntro, projectIntro, matter] = await Promise.all([
+      options.commentary ? db.from("book_introductions").select("*").eq("project_id", project.id) : empty,
+      options.commentary ? db.from("chapter_introductions").select("*").eq("project_id", project.id) : empty,
+      options.commentary ? db.from("project_introductions").select("body,body_doc").eq("project_id", project.id) : empty,
+      options.front || options.back || options.appendix ? db.from("project_pages")
+        .select("id,section,kind,position,title,content,start_on_recto,project_page_footnotes(sort_order,body)")
+        .eq("project_id", project.id).eq("include_in_export", true).order("position").order("id") : empty,
+    ]);
+    return {
+      bookIntro: new Map(data<(PrintIntro & {book_id: number})[]>(bookIntro).map(i => [i.book_id, i])),
+      chapterIntro: new Map(data<(PrintIntro & {chapter_id: number})[]>(chapterIntro).map(i => [i.chapter_id, i])),
+      projectIntro: optional<PrintIntro[]>(projectIntro, [])[0],
+      matter: optional<PrintMatter[]>(matter, []).filter(p => p.kind === "appendix" ? options.appendix : p.section === "front" ? options.front : options.back),
+      ...(matter.error && ["42P01","PGRST200","PGRST205"].includes(matter.error.code ?? "") ? { notice: "Saved book pages are not available in this workspace yet. Only generated front matter is included." } : {}),
+    };
+  };
+  const optionalData = await getOptionalData();
+  const printed: PrintChapter[] = [];
+  const seenBooks = new Set<number>();
+  for(let i = 0; i < chapters.length; i += 12) {
+    const slice = chapters.slice(i, i + 12);
+    const group = await Promise.all(slice.map(c => getChapter(db, project.id, c, base.get(c.book.work), options)));
+    const { bookIntro, chapterIntro } = optionalData;
+    for(const [index, c] of group.entries()) {
+      if (!c.verses.length) continue;
+      if (!seenBooks.has(c.book.id)) c.bookIntro = bookIntro.get(c.book.id);
+      c.chapterIntro = chapterIntro.get(slice[index].id);
+      seenBooks.add(c.book.id);
+      printed.push(c);
+    }
+  }
+  return { title: project.title, chapters: printed, matter: optionalData.matter, projectIntro: optionalData.projectIntro, notices: optionalData.notice ? [optionalData.notice] : [] };
+}

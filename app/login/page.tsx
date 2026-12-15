@@ -1,3 +1,7 @@
+import { LogIn, UserPlus } from "lucide-react";
+import { accountButtonClass, accountControlClass } from "@/app/components/account-fields";
+import { LegalFormError } from "@/app/components/legal-form-error";
+import { Skeleton } from "@/app/components/skeleton";
 import Link from "next/link";
 import { Suspense } from "react";
 import { login } from "@/app/actions/auth";
@@ -11,7 +15,7 @@ export default function LoginPage({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   return (
-    <Suspense fallback={<main className="mx-auto w-full max-w-md px-6 py-16">Loading…</main>}>
+    <Suspense fallback={<main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-6 px-4 py-8 sm:px-6 sm:py-16" aria-busy="true"><Skeleton className="h-9 w-28" /><Skeleton className="h-16 w-full" /><Skeleton className="h-16 w-full" /><Skeleton className="h-11 w-full" /></main>}>
       <LoginForm searchParams={searchParams} />
     </Suspense>
   );
@@ -28,57 +32,50 @@ async function LoginForm({
   const next = safeNextPath(typeof params.next === "string" ? params.next : null);
 
   return (
-    <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-6 px-6 py-16">
-      <h1 className="text-2xl font-semibold">Log in</h1>
+    <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-6 px-4 py-8 sm:px-6 sm:py-16">
+      <h1 className="font-display text-[28px] leading-[1.25] font-semibold">Log in</h1>
       {!supabaseEnv().configured ? <NotConfigured /> : null}
       {notice === "confirm" ? (
-        <p className="text-sm leading-6 text-zinc-600 dark:text-zinc-400">
+        <p className="text-sm leading-6 text-fg-secondary">
           Check your email and confirm the account, then log in. Open invites for that address
           are accepted after you agree to the current Terms and Privacy Policy.
         </p>
       ) : null}
       {error === "credentials" ? (
-        <p className="text-sm text-red-700 dark:text-red-400">
-          That email and password did not match.
-        </p>
+        <LegalFormError>That email and password did not match.</LegalFormError>
       ) : null}
       {error === "confirm-failed" ? (
-        <p className="text-sm text-red-700 dark:text-red-400">
-          That confirmation link did not work. Log in if you already confirmed, or register again.
-        </p>
+        <LegalFormError>That confirmation link did not work. Log in if you already confirmed, or register again.</LegalFormError>
       ) : null}
       <form action={login} className="flex flex-col gap-4">
         <input type="hidden" name="next" value={next} />
-        <label className="flex flex-col gap-1 text-sm">
+        <label className="flex flex-col gap-1 text-sm font-medium">
           Email
           <input
             name="email"
             type="email"
             required
             autoComplete="email"
-            className="rounded border border-zinc-300 px-3 py-2 dark:border-zinc-700 dark:bg-zinc-950"
+            className={accountControlClass}
           />
         </label>
-        <label className="flex flex-col gap-1 text-sm">
+        <label className="flex flex-col gap-1 text-sm font-medium">
           Password
           <input
             name="password"
             type="password"
             required
             autoComplete="current-password"
-            className="rounded border border-zinc-300 px-3 py-2 dark:border-zinc-700 dark:bg-zinc-950"
+            className={accountControlClass}
           />
         </label>
-        <button
-          type="submit"
-          className="rounded bg-zinc-900 px-4 py-2 text-sm text-white dark:bg-zinc-100 dark:text-zinc-900"
-        >
-          Log in
+        <button type="submit" className={accountButtonClass}>
+          <LogIn aria-hidden="true" className="size-4" /> Log in
         </button>
       </form>
       <p className="text-sm">
-        <Link href={`/register?next=${encodeURIComponent(next)}`} className="underline">
-          Create an account
+        <Link href={`/register?next=${encodeURIComponent(next)}`} className="inline-flex min-h-11 items-center gap-2 underline underline-offset-4">
+          <UserPlus aria-hidden="true" className="size-4" /> Create an account
         </Link>
       </p>
     </main>

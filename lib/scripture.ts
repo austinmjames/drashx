@@ -13,7 +13,6 @@ const parashahByStart = new Map(PARASHOT.map((portion) => [portion.start, portio
 const bookCache = new Map<string, BookFile>();
 
 let catalogCache: TextCatalog | null = null;
-let verseProbe: { at: number; has: boolean } | null = null;
 
 function catalog(): TextCatalog {
   if (catalogCache) return catalogCache;
@@ -28,6 +27,15 @@ function readBookFile(book: CatalogBook): BookFile {
   const parsed = JSON.parse(readFileSync(path.join(TEXTS, relative), "utf8")) as BookFile;
   bookCache.set(relative, parsed);
   return parsed;
+}
+
+/** SEO reads only committed public source text, never a user's project or library. */
+export function publicBooks(): readonly CatalogBook[] {
+  return catalog().books;
+}
+
+export function publicOpeningVerse(book: CatalogBook, chapter: number) {
+  return readBookFile(book).verses.find((verse) => verse.chapter === chapter) ?? null;
 }
 
 export function findCatalogBook(bookParam: string): CatalogBook | null {
@@ -128,25 +136,20 @@ function publicClient(): SupabaseClient | null {
 }
 
 async function databaseHasVerses(supabase: SupabaseClient): Promise<boolean> {
-  if (verseProbe && Date.now() - verseProbe.at < 30_000) return verseProbe.has;
-  const { count, error } = await supabase
-    .from("verses")
-    .select("id", { count: "exact", head: true });
-  const has = !error && (count ?? 0) > 0;
-  verseProbe = { at: Date.now(), has };
-  return has;
+  // The probe only explains a file fallback. Avoid a full-table count and
+  // per-process clock reads in the normal chapter prerender path.
+  const { data, error } = await supabase.from("verses").select("id").limit(1);
+  return !error && (data?.length ?? 0) > 0;
 }
 
 type TranslationJoin = { body?: string; translation_id?: number } | { body?: string; translation_id?: number }[];
 
 function translationBody(value: TranslationJoin | null, translationId: number | null): string {
   const rows = Array.isArray(value) ? value : value ? [value] : [];
-  const defaultBody = translationId == null
+  const preferred = translationId == null
     ? undefined
     : rows.find((row) => row.translation_id === translationId)?.body?.trim();
-  if (defaultBody) return defaultBody;
-
-  return rows.find((row) => row.body?.trim())?.body?.trim() ?? "";
+  return preferred || rows.find((row) => row.body?.trim())?.body?.trim() || "";
 }
 
 async function chapterFromDatabase(
@@ -154,7 +157,7 @@ async function chapterFromDatabase(
   chapter: number,
 ): Promise<ReaderVerse[] | null> {
   const supabase = publicClient();
-  if (!supabase || !(await databaseHasVerses(supabase))) return null;
+  if (!supabase) return null;
 
   const { data: bookRow, error: bookError } = await supabase
     .from("books")
