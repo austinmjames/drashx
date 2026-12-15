@@ -7,9 +7,10 @@ import type { ReaderProject } from "@/lib/project-passage";
 export const currentReaderProjects = cache(async (): Promise<ReaderProject[]> => {
   const { supabase, user } = await currentUser();
   if (!supabase || !user) return [];
-  const { data: membership } = await supabase.from("project_members").select("project_id").eq("user_id", user.id);
+  const { data: membership } = await supabase.from("project_members").select("project_id,role").eq("user_id", user.id);
   if (!membership?.length) return [];
-  const { data: projects } = await supabase.from("projects").select("slug,title")
+  const roles = new Map(membership.map(({ project_id, role }) => [project_id, role]));
+  const { data: projects } = await supabase.from("projects").select("id,slug,title")
     .in("id", membership.map(({ project_id }) => project_id)).order("title").order("slug");
-  return (projects ?? []).map(({ slug, title }) => ({ slug: String(slug), title: String(title) }));
+  return (projects ?? []).map(({ id, slug, title }) => ({ slug: String(slug), title: String(title), role: String(roles.get(id) ?? "viewer") }));
 });

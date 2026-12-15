@@ -8,6 +8,8 @@ import { Suspense } from "react";
 import { createProject } from "@/app/actions/projects";
 import { NotConfigured } from "@/app/components/not-configured";
 import { supabaseEnv } from "@/lib/supabase/env";
+import { projectCreationHref } from "@/lib/project-passage";
+import { projectCreationPassage } from "@/lib/project-creation-passage";
 import { currentUser } from "@/lib/supabase/server";
 
 export default function NewProjectPage({
@@ -36,7 +38,8 @@ async function NewProject({
     );
   }
   const { user } = await currentUser();
-  if (!user) redirect("/login?next=/projects/new");
+  const from = projectCreationPassage(params.book, params.chapter, params.v);
+  if (!user) redirect(`/login?next=${encodeURIComponent(projectCreationHref(from))}`);
 
   return (
     <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-5 px-4 py-8 sm:px-6 sm:py-16">
@@ -47,6 +50,11 @@ async function NewProject({
       {params.error === "invalid" ? <LegalFormError>Enter a project name.</LegalFormError> : null}
       {params.error === "save" ? <LegalFormError>The project could not be saved. Please try again.</LegalFormError> : null}
         <form action={createProject} className="flex flex-col gap-4">
+          {from && <>
+            <input type="hidden" name="book" value={from.book} />
+            <input type="hidden" name="chapter" value={from.chapter} />
+            {from.verse && <input type="hidden" name="v" value={from.verse} />}
+          </>}
           <label className="grid gap-1 text-sm font-medium">
             Project name
             <input name="title" required className={accountControlClass} />

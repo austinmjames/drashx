@@ -10,6 +10,7 @@ import { NotConfigured } from "./components/not-configured";
 import { Skeleton } from "./components/skeleton";
 import { greekFont, hebrewFont } from "@/lib/fonts";
 import { homeDescription, publicMetadata, websiteData } from "@/lib/public-seo";
+import { currentProjectResume } from "@/lib/project-resume";
 import { supabaseEnv } from "@/lib/supabase/env";
 import { currentUser } from "@/lib/supabase/server";
 
@@ -44,8 +45,8 @@ export default function Home() {
             <Suspense fallback={<Skeleton className="h-11 w-36" />}>
               <ProjectAction />
             </Suspense>
-            <Link href="/read/genesis/1" className={accountSecondaryButtonClass}>
-              <BookOpen aria-hidden="true" className="size-4" /> Open the reader
+            <Link href="/browse" className={accountSecondaryButtonClass}>
+              <BookOpen aria-hidden="true" className="size-4" /> Browse texts
             </Link>
           </div>
           <figure className="mt-3 w-full max-w-5xl overflow-hidden rounded-t-[1.5rem] border border-b-0 border-border-strong bg-surface text-left shadow-xl shadow-foreground/5 sm:mt-7 sm:rounded-t-[2.25rem]">
@@ -140,11 +141,11 @@ export default function Home() {
 }
 
 async function ProjectAction() {
-  const { user } = supabaseEnv().configured ? await currentUser() : { user: null };
-
-  return (
-    <Link href={user ? "/projects/new" : "/register?next=%2Fprojects%2Fnew"} className={accountButtonClass}>
-      <FolderPlus aria-hidden="true" className="size-4" /> Start a project
-    </Link>
-  );
+  const [{ user }, resume] = await Promise.all([currentUser(), currentProjectResume()]);
+  const Icon = resume ? FilePenLine : FolderPlus;
+  const label = resume ? (resume.project.role === "viewer" ? "Open project" : "Start writing") : "Start a project";
+  const href = resume?.href ?? (user ? "/projects/new" : "/register?next=%2Fprojects%2Fnew");
+  return <Link href={href} prefetch={false} className={accountButtonClass}>
+    <Icon aria-hidden="true" className="size-4" /> {label}
+  </Link>;
 }
