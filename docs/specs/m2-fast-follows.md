@@ -75,9 +75,9 @@ These were not separate items in the previous roadmap. Each one is backlog.
 
 ## #042 — Highlight the word until card closes
 
-`[2][p2] [Backlog] #042 (x1): Highlight the word until card closes`
+`[2][p2] [Done] #042 (x1): Highlight the word until card closes`
 
-**Scope.** When selecting a word to get the word card, highlight the word in the text until the word card is dismissed.
+**Shipped.** The word that opens the lexicon has a neutral background until the card closes. Dismissal returns keyboard focus without reopening the card or overriding focus placed elsewhere. Verse selection remains separate.
 
 ## #047 — Four collapsible settings accordion sections
 
