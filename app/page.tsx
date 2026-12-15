@@ -106,7 +106,7 @@ export default function Home() {
           <section id="write" className={panel} aria-labelledby="write-title">
             <FilePenLine aria-hidden="true" className="mb-5 size-8" strokeWidth={1.5} />
             <h2 id="write-title" className="text-balance text-3xl leading-tight font-semibold tracking-tight sm:text-4xl">Write where the verse lives.</h2>
-            <p className="mt-3 leading-relaxed text-fg-secondary-elevated">Keep commentary and footnotes attached to the verse they explain. Refine a project's English without changing the base text.</p>
+            <p className="mt-3 leading-relaxed text-fg-secondary-elevated">Keep commentary and footnotes attached to the verse they explain. Refine a project&apos;s English without changing the base text.</p>
             <div className={`${windowCard} mt-6 grid divide-y divide-border-strong`}>
               <p className="flex items-center gap-3 p-4"><FilePenLine aria-hidden="true" className="size-5 shrink-0" /> <span>Add commentary</span></p>
               <p className="flex items-center gap-3 p-4"><Languages aria-hidden="true" className="size-5 shrink-0" /> <span>Edit project translation</span></p>
