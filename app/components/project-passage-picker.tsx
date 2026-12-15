@@ -23,7 +23,7 @@ export function ProjectPassagePicker({ projects, project, book, chapter, verse }
       className={`${accountSecondaryButtonClass} min-w-11 max-w-48 px-2`}
       onClick={() => { modal.current?.showModal(); setOpen(true); }}>
       <FolderOpen className="size-4 shrink-0" aria-hidden="true" strokeWidth={1.5} />
-      <span className={project ? "min-w-0 truncate" : "hidden truncate sm:inline"}>{active?.title ?? "Project"}</span>
+      <span className="min-w-0 truncate">{active?.title ?? "Project"}</span>
       <ChevronDown aria-hidden="true" className="size-3.5 shrink-0" strokeWidth={1.5} />
     </button>
     <dialog ref={modal} id={id} aria-labelledby={`${id}-label`} onClose={() => setOpen(false)}
