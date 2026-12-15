@@ -1,5 +1,6 @@
 "use client";
 
+import { StatusNotice } from "@/app/components/status-notice";
 import { Check, LibraryBig, Minus, Plus } from "lucide-react";
 import Link from "next/link";
 import { useActionState } from "react";
@@ -44,9 +45,7 @@ export function LibraryToggle({
         {included ? "Remove from library" : "Add to library"}
       </button>
       {message ? (
-        <p role="alert" className="text-[13px] leading-[1.5] text-fg-secondary">
-          {message}
-        </p>
+        <StatusNotice tone="error">{message}</StatusNotice>
       ) : null}
     </form>
   );
