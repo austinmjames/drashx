@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BookOpen, BookOpenText, FilePenLine, FolderPlus, Languages, ScanText, UsersRound } from "lucide-react";
+import { BookOpen, BookOpenText, FilePenLine, FolderPlus, Pencil, ScanText, UsersRound } from "lucide-react";
 import { accountSecondaryButtonClass } from "@/app/components/account-fields";
 import type { Metadata } from "next";
 
@@ -17,7 +17,7 @@ const sections = [
     icon: BookOpen,
     steps: [
       "Use the search field in the header to find a book, chapter, or verse. Try Genesis 1:1 or John 1:1, then choose the matching result.",
-      "Choose Library in the top navigation on desktop or the bottom tab bar on a phone. Browse to a book and pick a chapter. Scroll to continue into the next chapter.",
+      "In the reader, open the book and chapter button, then choose Browse texts. Pick a collection, book, and chapter. You do not need an account or a personal library to read.",
     ],
   },
   {
@@ -32,15 +32,15 @@ const sections = [
     title: "Create a project",
     icon: FolderPlus,
     steps: [
-      "Sign in on a phone, tablet, or computer and open Projects. Choose New project, enter a name, and add at least one book or a category. Nothing is selected by default.",
-      "Use Add another to add more books or categories. Choose Create project when you’re ready. Projects you create and ones you join appear together.",
+      "Sign in on a phone, tablet, or computer and open Projects. Choose New project, enter a name, and choose Create project. No book selection is required.",
+      "In the reader, open the Project switcher to choose one of your projects or return to Public reader. DrashX keeps your current passage when you switch.",
     ],
   },
   {
     title: "Edit the English translation",
-    icon: Languages,
+    icon: Pencil,
     steps: [
-      "Open a book in your project and tap the translation edit icon beside a verse. With Edit access, change the wording or use Add footnote, then choose Save translation.",
+      "Open a book in your project and select the pencil beside its English text. With Edit access, the translation becomes editable right there. Change the wording or use Add footnote, then choose Save translation.",
       "Your changes apply only to that project. Choose Reset to base English to undo an edit. The base translation and the original Hebrew or Greek are unchanged.",
     ],
   },
@@ -48,8 +48,8 @@ const sections = [
     title: "Write and discuss commentary",
     icon: FilePenLine,
     steps: [
-      "Select a verse in the project reader. Commentary appears in the right pane on a larger screen or in a slide-over on a phone. Editors can add or edit a note, and use the arrow buttons to reorder notes.",
-      "Use the formatting toolbar and Add footnote while writing. Footnote markers appear in gray braces. Project members can post replies without changing the commentary itself.",
+      "Tap or click anywhere on a verse card to open commentary on the right, or in a slide-over on a phone. Editors can add or edit commentary and use the arrow buttons to reorder notes.",
+      "Enter a title if you want one, write your commentary, and use Add footnote as needed. The Advanced gear lets you change Type from Default to Boxed or Callout, or set an ending verse for a passage. Callouts need a title. Project members can post replies without changing the commentary itself.",
       "A reply’s author can edit or delete it. A project owner can also delete it. Only the commentary author can resolve a reply.",
     ],
   },
