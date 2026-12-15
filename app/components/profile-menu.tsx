@@ -8,7 +8,7 @@ import { ProfileInitials } from "@/app/components/account-fields";
 import { profileInitials } from "@/lib/profile";
 
 const itemClass =
-  "flex min-h-11 w-full items-center gap-3 px-3 text-left text-sm font-medium text-fg-primary hover:bg-surface-elevated focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring";
+  "flex min-h-11 w-full items-center gap-3 px-3 text-left text-sm font-medium text-fg-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring";
 
 function usePhone(): boolean {
   return useSyncExternalStore(
@@ -116,8 +116,8 @@ export function ProfileMenu({ fullName, email }: { fullName: string | null; emai
       data-profile-menu
       className={
         phone
-          ? "fixed inset-x-0 bottom-0 z-50 rounded-t-2xl border-t border-border-strong bg-surface pb-[max(0.5rem,env(safe-area-inset-bottom))] text-fg-primary"
-          : "absolute right-0 z-40 mt-2 w-56 rounded border border-border-strong bg-surface text-fg-primary"
+          ? "fixed inset-x-0 bottom-0 z-50 rounded-t-2xl bg-md-dialog pb-[max(0.5rem,env(safe-area-inset-bottom))] text-fg-primary"
+          : "absolute right-0 z-40 mt-2 w-56 rounded-2xl bg-md-dialog ring-1 ring-border-subtle text-fg-primary"
       }
     >
       <div className={phone ? "flex items-center justify-between gap-3 px-4 pt-4 pb-2" : "sr-only"}>
@@ -149,6 +149,7 @@ export function ProfileMenu({ fullName, email }: { fullName: string | null; emai
         aria-controls="account-menu"
         aria-haspopup="dialog"
         aria-label={label}
+        title={label}
         onClick={() => setOpen((current) => !current)}
       >
         <ProfileInitials initials={initials} />

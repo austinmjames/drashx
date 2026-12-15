@@ -1,5 +1,7 @@
 "use client";
 
+import { StatusNotice } from "@/app/components/status-notice";
+
 import { X } from "lucide-react";
 import {
   createContext,
@@ -42,10 +44,11 @@ type ActiveWord = {
 
 type WordStudyApi = {
   active: ActiveWord | null;
-  open: (word: ActiveWord) => void;
+  open: (word: ActiveWord, trigger: HTMLElement) => void;
   close: () => void;
   scheduleClose: () => void;
   cancelClose: () => void;
+  restoringFocus: () => boolean;
 };
 
 const WordStudyContext = createContext<WordStudyApi | null>(null);
@@ -97,6 +100,7 @@ export function WordStudy({ children }: { children: ReactNode }) {
   const closeTimer = useRef<number | null>(null);
   const sheet = useSheetMode();
   const triggerRef = useRef<HTMLElement | null>(null);
+  const restoringFocus = useRef(false);
 
   const cancelClose = useCallback(() => {
     if (closeTimer.current != null) window.clearTimeout(closeTimer.current);
@@ -114,12 +118,16 @@ export function WordStudy({ children }: { children: ReactNode }) {
   }, [cancelClose]);
 
   useEffect(() => {
-    if (active) {
-      const current = document.activeElement;
-      if (current instanceof HTMLElement && current.closest("[data-word-study]")) triggerRef.current = current;
-      return;
+    if (active) return;
+    const trigger = triggerRef.current;
+    triggerRef.current = null;
+    if (!trigger?.isConnected || document.activeElement !== document.body) return;
+    restoringFocus.current = true;
+    try {
+      trigger.focus({ preventScroll: true });
+    } finally {
+      restoringFocus.current = false;
     }
-    triggerRef.current?.focus();
   }, [active]);
 
   useEffect(() => {
@@ -185,10 +193,14 @@ export function WordStudy({ children }: { children: ReactNode }) {
 
   const api: WordStudyApi = {
     active,
-    open: setActive,
+    open: (word, trigger) => {
+      triggerRef.current = trigger;
+      setActive(word);
+    },
     close,
     scheduleClose,
     cancelClose,
+    restoringFocus: () => restoringFocus.current,
   };
 
   return (
@@ -266,7 +278,7 @@ function WordButton({
       surface: word,
       lang,
       rect: element.getBoundingClientRect(),
-    });
+    }, element);
   }
 
   return (
@@ -277,7 +289,7 @@ function WordButton({
       lang={lang}
       aria-expanded={selected}
       aria-controls={selected ? "word-study-popover" : undefined}
-      className={`inline cursor-pointer border-0 bg-transparent p-0 text-inherit font-[inherit] text-[length:inherit] leading-[inherit] touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring ${selected ? "rounded-sm bg-highlight-selection" : ""}`}
+      className={`inline cursor-pointer border-0 p-0 text-inherit font-[inherit] text-[length:inherit] leading-[inherit] touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring ${selected ? "rounded-sm bg-highlight-selection" : "bg-transparent"}`}
       onPointerEnter={(event) => {
         if (event.pointerType !== "mouse") return;
         openFrom(event.currentTarget);
@@ -297,7 +309,7 @@ function WordButton({
         else openFrom(element);
       }}
       onFocus={(event) => {
-        if (!event.currentTarget.matches(":focus-visible")) return;
+        if (study.restoringFocus() || !event.currentTarget.matches(":focus-visible")) return;
         openFrom(event.currentTarget);
       }}
       onBlur={(event) => {
@@ -369,7 +381,7 @@ function StudyCard({
       {showDetails ? (
         <>
           {status === "loading" ? <EntrySkeleton /> : null}
-          {status === "error" ? <p className="text-[13px] leading-snug text-fg-secondary">The lexicon entry could not be loaded.</p> : null}
+          {status === "error" ? <StatusNotice tone="error">The lexicon entry could not be loaded.</StatusNotice> : null}
           {status === "ready" && !tokenHasEntry(token) ? (
             <p className="text-[13px] leading-snug text-fg-secondary">No lexicon entry for this word.</p>
           ) : null}
@@ -596,7 +608,7 @@ function WordSheet({
       {detent === "full" && !closing ? (
         <button
           type="button"
-          className="fixed inset-0 z-30 bg-inverted/25"
+          className="fixed inset-0 z-30 bg-scrim/40"
           aria-label="Close lexicon"
           onClick={requestClose}
         />
@@ -610,7 +622,7 @@ function WordSheet({
         data-word-popover
         data-sheet-detent={closing ? "closed" : detent}
         tabIndex={-1}
-        className="fixed inset-x-0 z-40 flex flex-col rounded-t-2xl border border-border-strong bg-surface text-sm text-fg-primary shadow-lg outline-none"
+        className="fixed inset-x-0 z-40 flex flex-col rounded-t-[1.75rem] bg-md-dialog text-sm text-fg-primary shadow-lg outline-none"
         style={{
           top: layout.topInset,
           bottom: 0,
@@ -701,7 +713,7 @@ function WordPopover({
       aria-label={`Lexicon entry for ${word.surface}`}
       data-word-popover
       style={place.style}
-      className="dx-scroll fixed z-40 max-h-80 w-[320px] max-w-[calc(100vw-16px)] overflow-auto rounded-2xl border border-border-strong bg-surface p-3 text-sm text-fg-primary shadow-lg"
+      className="dx-scroll fixed z-40 max-h-80 w-[320px] max-w-[calc(100vw-16px)] overflow-auto rounded-[1.5rem] bg-md-dialog p-3 text-sm ring-1 ring-border-subtle text-fg-primary shadow-lg"
       onPointerEnter={(event) => {
         if (event.pointerType === "mouse") study.cancelClose();
       }}
@@ -716,7 +728,7 @@ function WordPopover({
         close={
           <button
             type="button"
-            className="inline-flex size-8 shrink-0 items-center justify-center rounded-full text-fg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+            className="inline-flex size-11 shrink-0 items-center justify-center rounded-full text-fg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
             aria-label="Close"
             onClick={() => study.close()}
           >

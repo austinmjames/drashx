@@ -1,37 +1,39 @@
 [1][p1] [Planned] #001 (x1): Phone layout for every added capability
-[1][p1] [Planned] #002 (x1): Skeleton loaders instead of blank screens
+[1][p1] [In Progress] #002 (x1): Skeleton loaders instead of blank screens
 [1][p1] [Done:2026-12-12] #003 (x1): Welcome, accounts, projects, and invites
 [1][p1] [Done:2026-12-12] #004 (x1): Continuous Tanakh and New Testament reader
 [1][p1] [Done:2026-12-14] #005 (x1): Hebrew and Greek word study popover
-[1][p1] [Planned] #013 (x1): Commentary, footnotes, and introductions
-[1][p1] [Planned] #024 (x1): KDP hardcover export with trim choices
-[1][p1] [Backlog] #040 (x1): Remove Austinmjames from attributions data
-[1][p2] [Done:2026-12-14] #008 (x1): Book browser and personal library
+[1][p1] [In Progress] #013 (x1): Commentary, footnotes, and introductions
+[1][p1] [In Progress] #024 (x1): KDP hardcover export with trim choices
+[1][p1] [Done:2026-12-15] #082 (x1): One scripture reader with selectable verses and project context
+[1][p1] [Done] #040 (x1): Remove the personal project record from attributions
+[1][p2] [Done:2026-12-15] #008 (x1): Open text browser
 [1][p2] [Planned] #014 (x1): Sidenotes with icons and placement
-[1][p2] [Planned] #016 (x1): Comment threads with resolve and reopen
+[1][p2] [In Progress] #016 (x1): Comment threads with resolve and reopen
 [1][p2] [Planned] #017 (x2): Header notification center with unread badge
 [1][p2] [Planned] #018 (x1): Reorder commentaries live across sessions
-[1][p2] [Planned] #019 (x1): Edit project English without reseed loss
-[1][p2] [Planned] #020 (x1): Footnotes on project verse translations
+[1][p2] [Done:2026-12-15] #019 (x1): Edit project English without reseed loss
+[1][p2] [In Progress] #020 (x1): Footnotes on project verse translations
 [1][p2] [Planned] #021 (x1): Front and back matter pages
 [1][p2] [Planned] #022 (x1): References to appendix and book pages
 [1][p2] [Planned] #023 (x1): Broken reference marks and resolver
 [1][p2] [Backlog] #041 (x1): Mute Hebrew prefixes and suffixes on cards
-[1][p2] [Backlog] #043 (x1): Render default translation before fallbacks
+[1][p2] [Done] #043 (x1): Render default translation before fallbacks
 [1][p2] [Backlog] #044 (x1): Notification list of ten comment snippets
 [1][p2] [Backlog] #045 (x1): Filter notifications by status and user
 [1][p2] [Backlog] #046 (x1): Open verse, article, or page from notification
 [1][p3] [Planned] #029 (x1): PDF export outside KDP page limits
 [2][p2] [Done:2026-12-14] #006 (x1): Reader font, theme, and script options
-[2][p2] [Done:2026-12-14] #007 (x1): Registration, religion, and profile menu
-[2][p2] [Planned] #039 (x1): iOS-style black and white UI refresh
-[2][p2] [Backlog] #042 (x1): Highlight the word until card closes
+[2][p2] [Done:2026-12-14] #007 (x1): Registration and profile menu
+[2][p2] [In Progress] #039 (x1): Material 3 redesign across published routes
+[2][p2] [In Progress] #083 (x1): Review Material 3 and remove redundant UI every 20 main merges
+[2][p2] [Done] #042 (x1): Highlight the word until card closes
 [2][p2] [Backlog] #047 (x1): Four collapsible settings accordion sections
 [2][p2] [Backlog] #048 (x1): Keep reader settings inside the reader
 [2][p2] [Backlog] #049 (x1): Save account settings through backend APIs
 [2][p2] [Backlog] #050 (x1): Store mobile and desktop settings separately
 [2][p2] [Backlog] #051 (x1): Policies and attributions inside Legal settings
-[2][p2] [Backlog] #052 (x1): Show locked Pro controls to free users
+[2][p2] [In Progress] #052 (x1): Show locked Pro controls to free users
 [2][p3] [Backlog] #053 (x1): Word card tabs for info and references
 [2][p3] [Backlog] #054 (x1): View all notifications history page
 [2][p3] [Backlog] #055 (x1): Public profile pages for every user
@@ -41,19 +43,19 @@
 [2][p3] [Backlog] #059 (x1): Follow and unfollow from public profiles
 [2][p3] [Backlog] #060 (x1): Invite a user to a project from profile
 [2][p3] [Backlog] #061 (x1): Rename original-size toggle to translation size
-[2][p4] [Backlog] #062 (x1): Static user guide for core workflows
-[2][p4] [Backlog] #063 (x1): Static keyboard shortcut guide page
-[2][p4] [Backlog] #064 (x1): Link both guides from Need Help
+[2][p4] [Done:2026-12-15] #062 (x1): Static user guide for core workflows
+[2][p4] [Done:2026-12-15] #063 (x1): Static keyboard shortcut guide page
+[2][p4] [Done:2026-12-15] #064 (x1): Link both guides from Need Help
 [2][p4] [Backlog] #065 (x1): Remove inline shortcut hint labels
 [2b][p2] [Planned] #010 (x1): SEO, analytics, previews, and monitoring
-[2b][p2] [Planned] #012 (x1): Logo, favicon, and brand basics
-[2b][p2] [Planned] #025 (x1): Marketing homepage with product captures
+[2b][p2] [Done] #012 (x1): Logo, favicon, and brand basics
+[2b][p2] [In Progress] #025 (x1): Marketing homepage with product captures
 [2b][p2] [Planned] #026 (x2): Reserve handles and footer social links
 [2b][p3] [Planned] #015 (x1): Share commentary to social platforms
 [2c][p2] [Done:2026-12-14] #009 (x1): Legal pages and acceptance records
 [2c][p3] [Planned] #027 (x1): Launch clips, verse posts, and notes
 [3][p2] [Planned] #030 (x1): Import verse-shaped corpora still unloaded
-[3][p3] [Planned] #031 (x1): Talmud-style sections of any depth
+[3][p3] [In Progress] #031 (x1): Talmud-style sections of any depth
 [4][p2] [Planned] #011 (x1): Meet mobile Core Web Vitals budgets
 [5][p2] [Planned] #028 (x1): Free and Pro tiers and pricing page
 [5][p2] [Planned] #032 (x1): Pro subscription billed per project

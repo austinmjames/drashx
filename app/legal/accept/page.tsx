@@ -1,7 +1,8 @@
+import { accountButtonClass } from "@/app/components/account-fields";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { Scale } from "lucide-react";
+import { Check, ChevronRight, FileText, Scale } from "lucide-react";
 import { acceptLegal } from "@/app/actions/legal";
 import { LegalAgreement } from "@/app/components/legal-agreement";
 import { LegalFormError } from "@/app/components/legal-form-error";
@@ -53,14 +54,16 @@ export default async function AcceptLegalPage({
           Read the current documents, then tick the box. Project invites wait until this is done.
         </p>
       </header>
-      <ul className="flex flex-col">
+      <ul className="divide-y divide-border-strong overflow-hidden rounded-2xl bg-md-surface-container">
         {documents.map((doc) => (
           <li key={doc.slug}>
             <Link
               href={`/legal/${doc.slug}`}
-              className="inline-flex min-h-11 items-center text-sm underline underline-offset-4"
+              className="flex min-h-11 items-center gap-2 px-3 py-2 text-sm underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
             >
-              {doc.title} · version {doc.version}
+              <FileText aria-hidden="true" className="size-4 shrink-0" />
+              <span className="min-w-0 flex-1">{doc.title} · version {doc.version}</span>
+              <ChevronRight aria-hidden="true" className="size-4 shrink-0" />
             </Link>
           </li>
         ))}
@@ -77,9 +80,9 @@ export default async function AcceptLegalPage({
         <LegalAgreement />
         <button
           type="submit"
-          className="inline-flex min-h-11 items-center justify-center rounded-md bg-foreground px-4 text-sm font-medium text-background focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+          className={accountButtonClass}
         >
-          Accept terms
+          <Check aria-hidden="true" className="size-4" /> Accept terms
         </button>
       </form>
     </main>
