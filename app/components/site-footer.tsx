@@ -11,7 +11,7 @@ const links = [
 
 export function SiteFooter() {
   return (
-    <footer className="mt-auto border-t border-border-subtle bg-rail">
+    <footer className="mt-auto bg-md-surface-container">
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 px-4 py-4 md:flex-row md:items-center md:justify-between md:px-6">
         <p className="text-sm text-fg-secondary">© 2026 DrashX</p>
         <nav aria-label="Footer" className="grid grid-cols-2 gap-1 sm:flex sm:flex-wrap">

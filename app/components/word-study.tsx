@@ -612,7 +612,7 @@ function WordSheet({
         data-word-popover
         data-sheet-detent={closing ? "closed" : detent}
         tabIndex={-1}
-        className="fixed inset-x-0 z-40 flex flex-col rounded-t-[1.75rem] border border-border-strong bg-surface text-sm text-fg-primary shadow-lg outline-none"
+        className="fixed inset-x-0 z-40 flex flex-col rounded-t-[1.75rem] bg-md-dialog text-sm text-fg-primary shadow-lg outline-none"
         style={{
           top: layout.topInset,
           bottom: 0,
@@ -703,7 +703,7 @@ function WordPopover({
       aria-label={`Lexicon entry for ${word.surface}`}
       data-word-popover
       style={place.style}
-      className="dx-scroll fixed z-40 max-h-80 w-[320px] max-w-[calc(100vw-16px)] overflow-auto rounded-[1.5rem] border border-border-strong bg-surface p-3 text-sm text-fg-primary shadow-lg"
+      className="dx-scroll fixed z-40 max-h-80 w-[320px] max-w-[calc(100vw-16px)] overflow-auto rounded-[1.5rem] bg-md-dialog p-3 text-sm ring-1 ring-border-subtle text-fg-primary shadow-lg"
       onPointerEnter={(event) => {
         if (event.pointerType === "mouse") study.cancelClose();
       }}

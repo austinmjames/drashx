@@ -54,7 +54,7 @@ export default async function AcceptLegalPage({
           Read the current documents, then tick the box. Project invites wait until this is done.
         </p>
       </header>
-      <ul className="divide-y divide-border-strong overflow-hidden rounded-2xl border border-border-strong bg-surface-elevated">
+      <ul className="divide-y divide-border-strong overflow-hidden rounded-2xl bg-md-surface-container">
         {documents.map((doc) => (
           <li key={doc.slug}>
             <Link

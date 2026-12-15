@@ -9,7 +9,7 @@ import { browsePath, categoryHasText, childCategories, readPath, resolveBrowsePa
 import { SECTION_INDEX } from "@/lib/section-reader";
 import { findCatalogBook } from "@/lib/scripture";
 
-const group = "divide-y divide-border-strong rounded-2xl border border-border-strong bg-surface-elevated p-1.5";
+const group = "divide-y divide-border-strong rounded-2xl bg-md-surface-container p-1.5";
 const rowLink = "flex min-h-11 min-w-0 items-center gap-2 rounded-xl px-2 py-1.5 text-sm font-medium hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring";
 type Params = { params: Promise<{ path?: string[] }> };
 type Target = Exclude<ReturnType<typeof resolveBrowsePath>, { kind: "missing" }>;
@@ -65,7 +65,7 @@ export default async function BrowsePage({ params }: Params) {
         </ol>
       </nav>}
       <header className="grid gap-3">
-        <Library aria-hidden="true" strokeWidth={1.5} className="size-7" />
+        <span className="inline-flex size-12 items-center justify-center rounded-2xl bg-md-secondary-container text-md-on-secondary-container"><Library aria-hidden="true" strokeWidth={1.5} className="size-6" /></span>
         <h1 className="font-display text-[28px] leading-[1.25] font-semibold text-balance">{titleFor(target)}</h1>
         {target.kind === "index" && <p className="text-sm leading-6 text-fg-secondary">Choose a collection, book, and chapter to start reading.</p>}
       </header>
@@ -82,7 +82,7 @@ export default async function BrowsePage({ params }: Params) {
           return entry ? [{ href: browsePath([target.category.slug, target.subcategory.slug, slug]), name: entry.title }] : [];
         })} />}
       {target.kind === "book" && (book?.chapters.length ? (
-        <ol aria-label="Chapters" className="grid grid-cols-[repeat(auto-fill,minmax(2.75rem,1fr))] gap-2 rounded-2xl border border-border-strong bg-surface-elevated p-2">
+        <ol aria-label="Chapters" className="grid grid-cols-[repeat(auto-fill,minmax(2.75rem,1fr))] gap-2 rounded-2xl bg-md-surface-container p-2">
           {book.chapters.map((number) => <li key={number}>
             <Link href={readPath(book.slug, number)}
               className="inline-flex min-h-11 w-full items-center justify-center rounded-xl border border-border-control bg-surface text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring">

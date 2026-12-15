@@ -22,6 +22,10 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 - [#91](https://github.com/austinmjames/drashx/pull/91) and [#90](https://github.com/austinmjames/drashx/pull/90): Shipped the original layered commentary/footnote persistence and project English overrides with reseed protection; verified role-scoped database behavior before release.
 
 ### Public pages, navigation, and text coverage
+
+- The Material 3 audit now checks for fewer steps, clearer action hierarchy, and contextually useful controls. Removed a repeated project hint and hid unavailable reorder actions.
+- Applied Material 3 surfaces to pricing, legal/acceptance, invites, text discovery, word study, footer, and status notices without changing legal copy, billing, or permissions. The homepage’s existing design is unchanged.
+- Moved Supabase session initialization to the actual request boundary so authenticated prefetches no longer emit the prerender timing warning.
 - Replaced the homepage’s illustrative reader frame with desktop and dark-mode phone product screenshots, captured against isolated fictional commentary. A restrained blue tint frames the images only. Reader view settings and familiar commentary controls use icons with hover and accessible labels.
 - [#121](https://github.com/austinmjames/drashx/pull/121): Simplified the public catalog to one list of available collections and removed personal-library controls, reset prompts, and redundant signup/profile fields. Existing text links and stored legacy data are preserved. Public browsing no longer reads account library preferences.
 

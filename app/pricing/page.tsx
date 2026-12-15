@@ -44,12 +44,12 @@ export default function PricingPage() {
   return (
     <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-8 px-4 py-10 sm:px-6 md:py-16">
       <header className="grid justify-items-center gap-4 text-center">
-        <Tag aria-hidden="true" className="size-8" strokeWidth={1.5} />
+        <span className="inline-flex size-14 items-center justify-center rounded-[1.15rem] bg-md-primary-container text-md-on-primary-container"><Tag aria-hidden="true" className="size-7" strokeWidth={1.5} /></span>
         <h1 className="text-balance text-4xl font-semibold tracking-tight sm:text-6xl">Pricing</h1>
         <p className="max-w-prose text-pretty text-base leading-relaxed text-fg-secondary">
           Compare the planned Free and Pro tiers for reading, collaborative commentary, and making books.
         </p>
-        <p className="rounded-full border border-border-strong bg-surface-elevated px-4 py-2 text-sm font-semibold">Pricing coming soon</p>
+        <p className="rounded-full bg-md-secondary-container px-4 py-2 text-sm font-medium text-md-on-secondary-container">Pricing coming soon</p>
       </header>
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6">
@@ -57,12 +57,12 @@ export default function PricingPage() {
           <section
             key={plan.id}
             aria-labelledby={plan.id + "-plan"}
-            className="flex min-w-0 flex-col gap-5 rounded-[1.75rem] border border-border-strong bg-surface-elevated p-5 md:p-6"
+            className={`flex min-w-0 flex-col gap-5 rounded-3xl p-5 md:p-6 ${plan.id === "free" ? "bg-md-surface-container" : "bg-md-primary-container text-md-on-primary-container"}`}
           >
             <header className="flex flex-col gap-2">
               {plan.id === "free" ? <BookOpen aria-hidden="true" className="size-6" strokeWidth={1.5} /> : <Gem aria-hidden="true" className="size-6" strokeWidth={1.5} />}
               <h2 id={plan.id + "-plan"} className="text-2xl font-semibold">{plan.name}</h2>
-              <p className="leading-relaxed text-fg-secondary-elevated">{plan.summary}</p>
+              <p className={`leading-relaxed ${plan.id === "free" ? "text-fg-secondary-elevated" : ""}`}>{plan.summary}</p>
             </header>
             <ul className="grid gap-3 border-t border-border-strong pt-5" role="list">
               {plan.features.map((feature) => (
