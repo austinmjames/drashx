@@ -1,3 +1,4 @@
+import { LogIn, UserPlus } from "lucide-react";
 import Link from "next/link";
 import { register } from "@/app/actions/auth";
 import { accountButtonClass, accountControlClass, ReligionSelect } from "@/app/components/account-fields";
@@ -73,7 +74,7 @@ export default async function RegisterPage({
         <ReligionSelect id="register-religion" />
         <LegalAgreement />
         <button type="submit" className={accountButtonClass}>
-          Create account
+          <UserPlus aria-hidden="true" className="size-4" /> Create account
         </button>
       </form>
       <p className="text-sm leading-6 text-fg-secondary">
@@ -84,9 +85,9 @@ export default async function RegisterPage({
       <p className="text-sm">
         <Link
           href={`/login?next=${encodeURIComponent(next)}`}
-          className="inline-flex min-h-11 items-center underline"
+          className="inline-flex min-h-11 items-center gap-2 underline underline-offset-4"
         >
-          Already registered? Log in
+          <LogIn aria-hidden="true" className="size-4" /> Already registered? Log in
         </Link>
       </p>
     </main>
