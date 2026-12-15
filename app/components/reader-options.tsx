@@ -142,8 +142,7 @@ export function ReaderOptions() {
   );
 }
 
-/** The same controls as the reader menu, inline on the settings page. */
-export function ReaderOptionsFields() {
+function ReaderOptionsFields() {
   const prefs = useReaderPrefs();
   const phone = usePhone();
   const originalStep = prefs.originalFontStep ?? prefs.fontStep;
