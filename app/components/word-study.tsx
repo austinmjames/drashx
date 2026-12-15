@@ -1,5 +1,7 @@
 "use client";
 
+import { StatusNotice } from "@/app/components/status-notice";
+
 import { X } from "lucide-react";
 import {
   createContext,
@@ -352,6 +354,7 @@ function StudyCard({
   const segments = segmentSurface(word.surface, token?.prefixes ?? null, token?.suffixes ?? null, word.lang);
   const showHeader = section !== "details";
   const showDetails = section !== "header";
+  const references = token && (token.lemma || token.root || token.lexiconId);
 
   return (
     <div className="flex min-w-0 flex-col gap-1 break-words">
@@ -363,43 +366,55 @@ function StudyCard({
             </p>
             {close}
           </div>
-          <SegmentedTransliteration segments={segments} />
-          {token?.gloss ? <p className="text-sm leading-snug">{token.gloss}</p> : null}
         </>
       ) : null}
       {showDetails ? (
         <>
           {status === "loading" ? <EntrySkeleton /> : null}
-          {status === "error" ? <p className="text-[13px] leading-snug text-fg-secondary">The lexicon entry could not be loaded.</p> : null}
+          {status === "error" ? <StatusNotice tone="error">The lexicon entry could not be loaded.</StatusNotice> : null}
           {status === "ready" && !tokenHasEntry(token) ? (
             <p className="text-[13px] leading-snug text-fg-secondary">No lexicon entry for this word.</p>
           ) : null}
-          {grammar ? <p className="text-[13px] leading-snug">{grammar}</p> : null}
-          {affixes.map((affix) => (
-            <p key={`${affix.role}-${affix.form}-${affix.description}`} className="text-[13px] leading-snug">
-              {formatAffix(affix.role, affix.form, affix.description)}
-            </p>
-          ))}
-          {token && (token.lemma || token.root || token.lexiconId) ? (
-            <p className="text-[11px] leading-[1.4] text-fg-secondary">
-              {token.lemma ? (
-                <bdi lang={word.lang} dir={script.dir}>
-                  {token.lemma}
-                </bdi>
-              ) : null}
-              {token.lemma && token.root ? " · " : null}
-              {token.root ? (
-                <bdi lang={word.lang} dir={script.dir}>
-                  {token.root}
-                </bdi>
-              ) : null}
-              {(token.lemma || token.root) && token.lexiconId ? " · " : null}
-              {token.lexiconId}
-            </p>
+          {status !== "loading" ? (
+            <>
+              <CardSection title="Pronunciation">
+                <SegmentedTransliteration segments={segments} />
+              </CardSection>
+              <CardSection title="Structure">
+                {grammar ? <p>{grammar}</p> : null}
+                {affixes.map((affix) => (
+                  <p key={`${affix.role}-${affix.form}-${affix.description}`}>
+                    {formatAffix(affix.role, affix.form, affix.description)}
+                  </p>
+                ))}
+                {!grammar && affixes.length === 0 ? <p className="text-fg-secondary">Not available.</p> : null}
+              </CardSection>
+              <CardSection title="Gloss">
+                <p className={token?.gloss ? "" : "text-fg-secondary"}>{token?.gloss || "Not available."}</p>
+              </CardSection>
+              <CardSection title="References">
+                {references ? (
+                  <ul className="space-y-1 text-fg-secondary">
+                    {token.lemma ? <li>Lemma: <bdi lang={word.lang} dir={script.dir}>{token.lemma}</bdi></li> : null}
+                    {token.root ? <li>Root: <bdi lang={word.lang} dir={script.dir}>{token.root}</bdi></li> : null}
+                    {token.lexiconId ? <li>{/^[HG]\d+$/i.test(token.lexiconId) ? "Strong’s" : "Lexicon"}: {token.lexiconId}</li> : null}
+                  </ul>
+                ) : <p className="text-fg-secondary">Not available.</p>}
+              </CardSection>
+            </>
           ) : null}
         </>
       ) : null}
     </div>
+  );
+}
+
+function CardSection({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section className="mt-2 space-y-1 border-t border-border-control pt-2 text-[13px] leading-snug">
+      <h3 className="font-semibold text-fg-primary">{title}</h3>
+      {children}
+    </section>
   );
 }
 
@@ -410,14 +425,14 @@ function SegmentedText({ segments }: { segments: DisplaySegment[] }) {
         {segment.text}
       </b>
     ) : (
-      <span key={index}>{segment.text}</span>
+      <span key={index} className="text-fg-secondary">{segment.text}</span>
     ),
   );
 }
 
 function SegmentedTransliteration({ segments }: { segments: DisplaySegment[] }) {
   const parts = segments.filter((segment) => segment.transliteration.length > 0);
-  if (parts.length === 0) return null;
+  if (parts.length === 0) return <p className="text-fg-secondary">Not available.</p>;
   return (
     <p dir="ltr" className="text-[13px] leading-snug text-fg-secondary">
       {parts.map((segment, index) => (
@@ -583,7 +598,7 @@ function WordSheet({
       {detent === "full" && !closing ? (
         <button
           type="button"
-          className="fixed inset-0 z-30 bg-inverted/25"
+          className="fixed inset-0 z-30 bg-scrim/40"
           aria-label="Close lexicon"
           onClick={requestClose}
         />
@@ -597,7 +612,7 @@ function WordSheet({
         data-word-popover
         data-sheet-detent={closing ? "closed" : detent}
         tabIndex={-1}
-        className="fixed inset-x-0 z-40 flex flex-col rounded-t-2xl border border-border-strong bg-surface text-sm text-fg-primary shadow-lg outline-none"
+        className="fixed inset-x-0 z-40 flex flex-col rounded-t-[1.75rem] bg-md-dialog text-sm text-fg-primary shadow-lg outline-none"
         style={{
           top: layout.topInset,
           bottom: 0,
@@ -619,7 +634,7 @@ function WordSheet({
             close={
               <button
                 type="button"
-                className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded text-fg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+                className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full text-fg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                 aria-label="Close"
                 onPointerDown={(event) => event.stopPropagation()}
                 onClick={requestClose}
@@ -688,7 +703,7 @@ function WordPopover({
       aria-label={`Lexicon entry for ${word.surface}`}
       data-word-popover
       style={place.style}
-      className="dx-scroll fixed z-40 max-h-80 w-[320px] max-w-[calc(100vw-16px)] overflow-auto rounded border border-border-strong bg-surface p-3 text-sm text-fg-primary shadow-lg"
+      className="dx-scroll fixed z-40 max-h-80 w-[320px] max-w-[calc(100vw-16px)] overflow-auto rounded-[1.5rem] bg-md-dialog p-3 text-sm ring-1 ring-border-subtle text-fg-primary shadow-lg"
       onPointerEnter={(event) => {
         if (event.pointerType === "mouse") study.cancelClose();
       }}
@@ -703,7 +718,7 @@ function WordPopover({
         close={
           <button
             type="button"
-            className="inline-flex size-8 shrink-0 items-center justify-center rounded text-fg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+            className="inline-flex size-11 shrink-0 items-center justify-center rounded-full text-fg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
             aria-label="Close"
             onClick={() => study.close()}
           >
