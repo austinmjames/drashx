@@ -20,10 +20,11 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 - [#91](https://github.com/austinmjames/drashx/pull/91) and [#90](https://github.com/austinmjames/drashx/pull/90): Shipped the original layered commentary/footnote persistence and project English overrides with reseed protection; verified role-scoped database behavior before release.
 
 ### Public pages, navigation, and text coverage
+- Replaced the homepage’s illustrative reader frame with desktop and dark-mode phone product screenshots, captured against isolated fictional commentary. A restrained blue tint frames the images only. Reader view settings and familiar commentary controls use icons with hover and accessible labels.
 - [#121](https://github.com/austinmjames/drashx/pull/121): Simplified the public catalog to one list of available collections and removed personal-library controls, reset prompts, and redundant signup/profile fields. Existing text links and stored legacy data are preserved. Public browsing no longer reads account library preferences.
 
 - [#112](https://github.com/austinmjames/drashx/pull/112): Unified pricing, legal, and shared shell styling. Existing prices, terms, and consent behavior did not change. Verified responsive links/layouts and production.
-- [#108](https://github.com/austinmjames/drashx/pull/108) and [#106](https://github.com/austinmjames/drashx/pull/106): Shipped the Apple-inspired landing page, supplied responsive DX mark, favicon and touch icon, plus shared icon-led login/registration. Product preview panels are illustrative, not live video captures.
+- [#108](https://github.com/austinmjames/drashx/pull/108) and [#106](https://github.com/austinmjames/drashx/pull/106): Shipped the Apple-inspired landing page, supplied responsive DX mark, favicon and touch icon, plus shared icon-led login/registration. The initial illustrative reader panel was later replaced by real screenshots.
 - [#99](https://github.com/austinmjames/drashx/pull/99): Added nested section reader infrastructure. Production migration verified; additional corpus imports were not part of the release.
 - QA cadence: full QA and iOS design review after every 20 PRs merged to main. Review duplicate destinations, unnecessary form fields, and misleading access controls. A full audit does not replace targeted release verification.
 

@@ -74,6 +74,7 @@ After R3. Every commentary gets a share icon so authors can market their work an
 ## #025 — Marketing homepage with product captures
 
 `[2b][p2] [In Progress] #025 (x1): Marketing homepage with product captures`
+**Status.** Real desktop reader and phone commentary screenshots now use fictional sample notes. Additional feature captures and video are separate follow-ups.
 
 ## #026 — Reserve handles and footer social links
 

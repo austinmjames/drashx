@@ -119,14 +119,15 @@ export function ReaderOptions() {
       <button
         ref={triggerRef}
         type="button"
-        className={`${control} text-fg-primary`}
+        className={`${control} min-w-11 px-0 text-fg-primary`}
         aria-expanded={open}
         aria-controls="reader-options"
         aria-haspopup="dialog"
+        aria-label="Reader options"
+        title="Reader options"
         onClick={() => setOpen((current) => !current)}
       >
-        <SlidersHorizontal className="mr-1.5 size-4" strokeWidth={1.5} aria-hidden />
-        Options
+        <SlidersHorizontal className="size-4" strokeWidth={1.5} aria-hidden />
       </button>
       {open && phone
         ? createPortal(

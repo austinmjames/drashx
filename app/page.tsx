@@ -1,6 +1,7 @@
 import {
-  ArrowDownRight, ArrowRight, BookOpen, FilePenLine, FolderPlus, Languages, ScanText, UsersRound,
+  ArrowDownRight, ArrowRight, BookOpen, FilePenLine, FolderPlus, ScanText, UsersRound,
 } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 import { JsonLd } from "./components/json-ld";
@@ -49,25 +50,14 @@ export default function Home() {
               <BookOpen aria-hidden="true" className="size-4" /> Browse texts
             </Link>
           </div>
-          <figure className="mt-3 w-full max-w-5xl overflow-hidden rounded-t-[1.5rem] border border-b-0 border-border-strong bg-surface text-left shadow-xl shadow-foreground/5 sm:mt-7 sm:rounded-t-[2.25rem]">
-            <figcaption className="flex flex-wrap items-center justify-between gap-2 border-b border-border-strong px-4 py-3 text-sm font-medium sm:px-6">
-              <span className="inline-flex items-center gap-2"><BookOpen aria-hidden="true" className="size-4" /> Genesis 1</span>
-              <span className="inline-flex items-center gap-2 text-fg-secondary"><Languages aria-hidden="true" className="size-4" /> Hebrew + English</span>
+          <figure className="marketing-preview mt-4 grid w-full max-w-5xl gap-3 rounded-t-[1.7rem] border border-b-0 p-2.5 pb-0 text-left sm:mt-8 sm:rounded-t-[2.25rem] sm:p-5 sm:pb-0">
+            <figcaption className="inline-flex items-center gap-2 px-2 text-xs font-semibold text-fg-secondary-elevated">
+              <span aria-hidden="true" className="marketing-preview-dot size-2 rounded-full" /> Inside DrashX · Sample project
             </figcaption>
-            <div className="grid gap-0 md:grid-cols-[1.4fr_1fr]">
-              <div className="grid gap-3 px-4 py-6 sm:px-8 sm:py-8">
-                <p className="text-xs font-semibold tracking-wider text-fg-secondary">GENESIS 1:1</p>
-                <blockquote className={`${hebrewFont.className} text-[clamp(1.25rem,3vw,2.3rem)] leading-relaxed`} lang="he" dir="rtl">
-                  בְּרֵאשִׁ֖ית בָּרָ֣א אֱלֹהִ֑ים אֵ֥ת הַשָּׁמַ֖יִם וְאֵ֥ת הָאָֽרֶץ׃
-                </blockquote>
-                <p className="leading-relaxed text-fg-primary">In the beginning God created the heaven and the earth.</p>
-                <span className="text-xs text-fg-secondary">English: JPS 1917</span>
-              </div>
-              <div className="grid content-start gap-3 border-t border-border-strong bg-surface-elevated px-4 py-4 sm:px-6 md:border-t-0 md:border-s md:py-8">
-                <span className="inline-flex items-center gap-2 text-sm font-semibold"><FilePenLine aria-hidden="true" className="size-4" /> Sample commentary</span>
-                <p className="text-sm leading-relaxed text-fg-secondary-elevated">How does the opening phrase shape the way we read what follows?</p>
-              </div>
-            </div>
+            <Image src="/marketing/reader-desktop.webp" width={1800} height={1088}
+              sizes="(max-width: 720px) calc(100vw - 56px), 1000px" fetchPriority="high"
+              alt="DrashX desktop reader with Genesis in Hebrew and English, a gray selected verse, and sample commentary with a numbered footnote."
+              className="h-auto w-full rounded-t-2xl border border-b-0 border-border-strong shadow-xl sm:rounded-t-3xl" />
           </figure>
         </div>
       </section>
@@ -104,20 +94,26 @@ export default function Home() {
             </figure>
             <Link href="/read/genesis/1" className={`${accountSecondaryButtonClass} mt-5`}>Try word study <ArrowDownRight aria-hidden="true" className="size-4" /></Link>
           </section>
-          <section id="write" className={panel} aria-labelledby="write-title">
-            <FilePenLine aria-hidden="true" className="mb-5 size-8" strokeWidth={1.5} />
-            <h2 id="write-title" className="text-balance text-3xl leading-tight font-semibold tracking-tight sm:text-4xl">Write where the verse lives.</h2>
-            <p className="mt-3 leading-relaxed text-fg-secondary-elevated">Keep commentary and footnotes attached to the verse they explain. Refine a project&apos;s English without changing the base text.</p>
-            <div className={`${windowCard} mt-6 grid divide-y divide-border-strong`}>
-              <p className="flex items-center gap-3 p-4"><FilePenLine aria-hidden="true" className="size-5 shrink-0" /> <span>Add commentary</span></p>
-              <p className="flex items-center gap-3 p-4"><Languages aria-hidden="true" className="size-5 shrink-0" /> <span>Edit project translation</span></p>
+          <section id="write" className={`${panel} md:col-span-2 md:grid md:grid-cols-[minmax(0,1fr)_minmax(0,23rem)] md:items-center md:gap-8`} aria-labelledby="write-title">
+            <div className="max-w-lg">
+              <FilePenLine aria-hidden="true" className="mb-5 size-8" strokeWidth={1.5} />
+              <h2 id="write-title" className="text-balance text-3xl leading-tight font-semibold tracking-tight sm:text-5xl">Write where the verse lives.</h2>
+              <p className="mt-3 leading-relaxed text-fg-secondary-elevated sm:text-lg">Keep commentary and footnotes attached to the verse they explain. Refine a project&apos;s English without changing the base text.</p>
+              <p className="mt-5 flex items-center gap-2 text-sm font-medium"><FilePenLine aria-hidden="true" className="size-4 shrink-0" /> Select a verse to open its commentary.</p>
             </div>
+            <figure className="marketing-preview mt-6 grid justify-items-center gap-3 rounded-[1.5rem] border px-3 py-4 sm:px-5 md:mt-0">
+              <Image src="/marketing/commentary-phone.webp" width={780} height={1480}
+                sizes="(max-width: 420px) 70vw, 290px"
+                alt="Dark-mode phone screenshot of the commentary slide-over, with a sample note on Genesis and a brace-style footnote."
+                className="h-auto w-full max-w-[18rem] rounded-[1.35rem] border border-border-strong shadow-lg" />
+              <figcaption className="text-xs font-semibold text-fg-secondary-elevated">Commentary on a phone · Sample project</figcaption>
+            </figure>
           </section>
-          <section id="collaborate" className={panel} aria-labelledby="collaborate-title">
+          <section id="collaborate" className={`${panel} md:col-span-2`} aria-labelledby="collaborate-title">
             <UsersRound aria-hidden="true" className="mb-5 size-8" strokeWidth={1.5} />
             <h2 id="collaborate-title" className="text-balance text-3xl leading-tight font-semibold tracking-tight sm:text-4xl">Make room for another reader.</h2>
             <p className="mt-3 leading-relaxed text-fg-secondary-elevated">Invite collaborators into a project. Give them permission to read your work or edit it alongside you.</p>
-            <div className={`${windowCard} mt-6 grid divide-y divide-border-strong`}>
+            <div className={`${windowCard} mt-6 grid divide-y divide-border-strong sm:grid-cols-2 sm:divide-x sm:divide-y-0`}>
               <p className="flex items-center gap-3 p-4"><BookOpen aria-hidden="true" className="size-5 shrink-0" /> <span>Viewer · Read the project</span></p>
               <p className="flex items-center gap-3 p-4"><FilePenLine aria-hidden="true" className="size-5 shrink-0" /> <span>Editor · Add and edit notes</span></p>
             </div>

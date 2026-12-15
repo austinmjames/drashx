@@ -22,6 +22,9 @@
   --status-warning: #d97706;
   --status-error: #dc2626;
   --print-black: #000000;
+  --marketing-preview-surface: #eaf3ff;
+  --marketing-preview-border: #d7e8fa;
+  --marketing-preview-dot: #2666ad;
   --reader-scale: 1;
   --reader-original-scale: 1;
   --scrollbar-thumb: color-mix(in srgb, var(--text-primary) 35%, transparent);
@@ -45,6 +48,9 @@
   --highlight-selection: rgba(255, 255, 255, 0.14);
   --highlight-active-verse: #ffffff;
   --focus-ring: #ffffff;
+  --marketing-preview-surface: #111e31;
+  --marketing-preview-border: #294364;
+  --marketing-preview-dot: #79b7ff;
   color-scheme: dark;
 }
 
@@ -259,4 +265,14 @@ body {
   .dx-mobile-nav-layout:has(:is(input:not([type=checkbox], [type=radio], [type=range], [type=button], [type=submit]), textarea, [contenteditable="true"]):focus) .dx-mobile-navigation {
     visibility: hidden;
   }
+}
+
+/* Decorative tint only for the homepage product captures. */
+.marketing-preview {
+  background: var(--marketing-preview-surface);
+  border-color: var(--marketing-preview-border);
+}
+
+.marketing-preview-dot {
+  background: var(--marketing-preview-dot);
 }
