@@ -89,7 +89,7 @@ async function ProjectDetail({
   const { data: works } = await supabase.from("works").select("id, title, sort_order").order("sort_order");
   const { data: books } = await supabase
     .from("books")
-    .select("id, title, osis_code, sort_order, work_id")
+    .select("id, title, osis_code, sort_order, work_id, slug")
     .order("sort_order");
   const catalog: CatalogBook[] = (books ?? []).map((book) => ({
     id: book.id as number,
@@ -171,6 +171,20 @@ async function ProjectDetail({
         <ul className="text-sm leading-6">
           {attached.map((book) => (
             <li key={book.id}>{book.title}</li>
+          ))}
+        </ul>
+      </section>
+
+      <section aria-label="Project English" className="flex flex-col gap-2">
+        <h2 className="text-sm font-medium">Project English</h2>
+        <ul className="flex flex-col gap-1">
+          {(books ?? []).filter((book) => selectedIds.has(book.id)).map((book) => (
+            <li key={book.id}>
+              <Link className="inline-flex min-h-11 items-center text-sm underline"
+                href={`/projects/${project.slug}/english/${book.slug}/1`}>
+                Read {book.title}
+              </Link>
+            </li>
           ))}
         </ul>
       </section>
