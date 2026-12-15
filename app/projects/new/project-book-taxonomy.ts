@@ -37,7 +37,8 @@ export function projectBookTaxonomy(books: (CatalogBook & { slug: string })[]): 
         return [leaf(book)];
       }),
     ];
-    return { key: node.slug, title: node.name, ...bilingual[node.slug], ids: children.flatMap(child => child.ids), children };
+    const label = bilingual[node.slug];
+    return { key: node.slug, title: label?.title ?? node.name, hebrew: label?.hebrew, ids: children.flatMap(child => child.ids), children };
   }
   const roots = LIBRARY_ROOTS.map(category).filter(root => root.ids.length);
   const otherWorks = new Map<number, BookChoiceNode>();
