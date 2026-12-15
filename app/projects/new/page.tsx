@@ -8,6 +8,7 @@ import { Suspense } from "react";
 import { createProject } from "@/app/actions/projects";
 import { NotConfigured } from "@/app/components/not-configured";
 import type { CatalogBook } from "@/app/projects/book-picker";
+import { projectBookTaxonomy } from "./project-book-taxonomy";
 import { ProjectBookChoices } from "./project-book-choices";
 import { supabaseEnv } from "@/lib/supabase/env";
 import { currentUser } from "@/lib/supabase/server";
@@ -43,10 +44,11 @@ async function NewProject({
   const { data: works } = await supabase.from("works").select("id, title, sort_order").order("sort_order");
   const { data: books } = await supabase
     .from("books")
-    .select("id, title, osis_code, sort_order, work_id")
+    .select("id, slug, title, osis_code, sort_order, work_id")
     .order("sort_order");
-  const catalog: CatalogBook[] = (books ?? []).map((book) => ({
+  const catalog: (CatalogBook & { slug: string })[] = (books ?? []).map((book) => ({
     id: book.id as number,
+    slug: book.slug as string,
     title: book.title as string,
     osisCode: book.osis_code as string,
     sortOrder: book.sort_order as number,
@@ -72,7 +74,7 @@ async function NewProject({
             Description (optional)
             <textarea name="description" rows={3} className={`${accountControlClass} py-2`} />
           </label>
-          <ProjectBookChoices books={catalog} />
+          <ProjectBookChoices roots={projectBookTaxonomy(catalog)} />
         </form>
       ) : <LegalFormError>No books are available right now. Try again in a moment.</LegalFormError>}
     </main>
