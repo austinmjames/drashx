@@ -34,13 +34,15 @@ Added Dec 12, 2026 (Austin). Ship early. It's cheap, and every public chapter pa
 
 ## #012 — Logo, favicon, and brand basics
 
-`[2b][p2] [Planned] #012 (x1): Logo, favicon, and brand basics`
+`[2b][p2] [In Progress] #012 (x1): Logo, favicon, and brand basics`
 
 ## R2h — Logo, favicon and brand basics
 
 Added Dec 12, 2026 (Austin). Early, because the social profiles, link preview cards (R2g) and marketing page (L0) all need it.
 
-**Scope.** A DrashX logo (wordmark plus a standalone mark), a favicon and app icon set, and a small brand sheet.
+**Status.** The DX header mark, favicon, and touch icon are live; complete remaining asset distribution and brand sheet separately.
+
+**Scope.** A standalone DrashX DX monogram (no wordmark in product surfaces), a favicon and app icon set, and a small brand sheet.
 
 **Acceptance.**
 
@@ -71,7 +73,7 @@ After R3. Every commentary gets a share icon so authors can market their work an
 
 ## #025 — Marketing homepage with product captures
 
-`[2b][p2] [Planned] #025 (x1): Marketing homepage with product captures`
+`[2b][p2] [In Progress] #025 (x1): Marketing homepage with product captures`
 
 ## #026 — Reserve handles and footer social links
 
@@ -94,6 +96,6 @@ Added Dec 12, 2026 (Austin). After core functionality is in (R1–R6).
 
 **Paid tiers.** Decided Dec 12, 2026 (Austin): Free includes only 1 collaborator, to push people toward subscribing. Exact prices are not set yet.
 
-- Free: reading every loaded text, word study, search, a personal library, 1 project with 1 collaborator, commentary, comments, and PDF export with a watermark or limited pages.
+- Free: reading every loaded text, word study and search, 1 project with 1 collaborator, commentary, comments, and PDF export with a watermark or limited pages.
 - Pro (per project, monthly or yearly): unlimited collaborators, full KDP hardcover export (print-ready interior and cover template), clean PDF export, translation editing, intros, version history, and priority support.
 - Possible add-ons: a one-time "print this book" export purchase instead of a subscription; a team or congregation plan covering many projects.

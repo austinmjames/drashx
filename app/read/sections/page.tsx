@@ -23,14 +23,14 @@ async function SectionWorks() {
   const result = await listSectionWorks();
   return (
     <main className="mx-auto flex w-full min-w-0 max-w-3xl flex-col gap-6 px-4 py-8 md:px-6">
-      <Link href="/browse" className={`${accountSecondaryButtonClass} w-fit`}><ArrowLeft aria-hidden="true" className="size-4" /> Library</Link>
+      <Link href="/browse" className={`${accountSecondaryButtonClass} w-fit`}><ArrowLeft aria-hidden="true" className="size-4" /> Browse texts</Link>
       <header className="grid gap-2">
         <BookOpen aria-hidden="true" size={20} strokeWidth={1.5}/>
         <h1 className="font-display text-[28px] font-semibold">Section reader</h1>
         <p className="text-sm leading-6 text-fg-secondary">Browse editions, tractates, and other reading outlines beyond chapters and verses.</p>
       </header>
-      {result.kind === "unconfigured" ? <StatusNotice tone="warning">The section library is not configured.</StatusNotice> :
-        result.kind === "unavailable" ? <StatusNotice tone="error">The section library is unavailable. Try again later.</StatusNotice> :
+      {result.kind === "unconfigured" ? <StatusNotice tone="warning">The section catalog is not configured.</StatusNotice> :
+        result.kind === "unavailable" ? <StatusNotice tone="error">The section catalog is unavailable. Try again later.</StatusNotice> :
         result.works.length ? (
           <ul className="divide-y divide-border-strong rounded-2xl border border-border-strong bg-surface-elevated p-1.5">
             {result.works.map(work => (

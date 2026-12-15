@@ -1,7 +1,7 @@
 import { LogIn, UserPlus } from "lucide-react";
 import Link from "next/link";
 import { register } from "@/app/actions/auth";
-import { accountButtonClass, accountControlClass, ReligionSelect } from "@/app/components/account-fields";
+import { accountButtonClass, accountControlClass } from "@/app/components/account-fields";
 import { LegalAgreement } from "@/app/components/legal-agreement";
 import { LegalFormError } from "@/app/components/legal-form-error";
 import { NotConfigured } from "@/app/components/not-configured";
@@ -23,11 +23,9 @@ export default async function RegisterPage({
         ? "Enter your full name."
         : error === "long"
           ? "Use a full name of 80 characters or fewer."
-          : error === "religion"
-            ? "Choose a religion from the list, or leave it blank."
-            : error && error !== "not-configured" && error !== "terms"
-              ? error
-              : null;
+          : error && error !== "not-configured" && error !== "terms"
+            ? error
+            : null;
 
   return (
     <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-6 px-4 py-8 sm:px-6 sm:py-16">
@@ -71,7 +69,6 @@ export default async function RegisterPage({
             className={accountControlClass}
           />
         </label>
-        <ReligionSelect id="register-religion" />
         <LegalAgreement />
         <button type="submit" className={accountButtonClass}>
           <UserPlus aria-hidden="true" className="size-4" /> Create account
