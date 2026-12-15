@@ -1,4 +1,4 @@
-import { StatusNotice } from "@/app/components/status-notice";
+import { RedirectSuccessToast } from "@/app/components/action-toast";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -54,7 +54,7 @@ export default async function ProfilePage({
         <LegalFormError>Your profile is not available yet.</LegalFormError>
       ) : null}
       {saved ? (
-        <StatusNotice tone="success">Profile saved.</StatusNotice>
+        <RedirectSuccessToast message="Profile saved." parameter="saved" />
       ) : null}
       {message ? <LegalFormError>{message}</LegalFormError> : null}
       {error === "not-configured" ? <NotConfigured /> : null}

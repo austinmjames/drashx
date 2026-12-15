@@ -5,6 +5,7 @@ import type { BookChoiceNode } from "@/app/projects/new/project-book-taxonomy";
 import { useEffect, useRef, useState } from "react";
 import { Download, Eye, Save } from "lucide-react";
 import { accountButtonClass, accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
+import { showActionToast } from "@/app/components/action-toast";
 import { Skeleton } from "@/app/components/skeleton";
 import { KDP_HARDCOVER_TRIMS } from "@/lib/print";
 import { EXPORT_FIELDS, type ExportBook, type ExportOptions } from "@/lib/project-export-options";
@@ -52,7 +53,7 @@ export function ExportStudio({options, books, taxonomy, canEdit, endpoint}: {opt
       }
       const result = await response.json();
       if (!response.ok) { setMessage(result.error || "The request failed."); return; }
-      if (intent === "save") { setMessage("Project defaults saved."); return; }
+      if (intent === "save") { showActionToast("Project defaults saved."); return; }
       if (urlRef.current) URL.revokeObjectURL(urlRef.current);
       urlRef.current = undefined;
       setPreview({count:result.pageCount,warning:result.warning,notices:result.notices ?? [],settings});

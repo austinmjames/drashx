@@ -60,7 +60,7 @@ export function StudioShell({ initial = null, reader, panels, project }: {
       <div className={`mx-auto grid w-full min-w-0 max-w-7xl grid-cols-1 items-start md:gap-3 lg:gap-5 ${project || selected ? "md:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)]" : ""}`}>
         <section aria-label="Scripture reader" className="min-w-0">{reader}</section>
         {!mobile && (project || selected) && (
-          <aside aria-label="Commentary panel" className="hidden min-w-0 self-start rounded-3xl bg-md-surface-container md:sticky md:top-[calc(var(--site-header-height,5rem)+1rem)] md:me-4 md:block md:max-h-[calc(100dvh-var(--site-header-height,5rem)-2rem)] md:overflow-y-auto md:overscroll-contain">
+          <aside aria-label="Commentary panel" className="studio-commentary-surface hidden min-w-0 self-start rounded-3xl bg-md-surface-container md:sticky md:top-[calc(var(--site-header-height,5rem)+1rem)] md:me-4 md:block md:max-h-[calc(100dvh-var(--site-header-height,5rem)-2rem)] md:overflow-y-auto md:overscroll-contain">
             <div className="grid gap-3 p-4 lg:p-5">
               <h2 className="flex items-center gap-2 border-b border-border-strong pb-3 text-sm font-semibold">{titleContent}</h2>
               {panel}
@@ -69,7 +69,7 @@ export function StudioShell({ initial = null, reader, panels, project }: {
         )}
         <dialog ref={sheet} aria-labelledby={title} onClose={() => setOpen(false)}
           onClick={(e) => { if (e.target === e.currentTarget) sheet.current?.close(); }}
-          className="studio-commentary-sheet fixed inset-y-0 right-0 left-auto m-0 h-[100dvh] max-h-none w-[min(100%,30rem)] max-w-full overflow-y-auto overscroll-contain rounded-s-3xl bg-md-dialog p-0 text-fg-primary shadow-xl backdrop:bg-scrim/45 md:hidden">
+          className="studio-commentary-surface studio-commentary-sheet fixed inset-y-0 right-0 left-auto m-0 h-[100dvh] max-h-none w-[min(100%,30rem)] max-w-full overflow-y-auto overscroll-contain rounded-s-3xl bg-md-dialog p-0 text-fg-primary shadow-xl backdrop:bg-scrim/45 md:hidden">
           {mobile && <div className="grid min-h-full content-start gap-3">
             <div className="sticky top-0 z-10 flex items-center justify-between gap-3 bg-md-dialog px-4 py-2">
               <h2 id={title} className="inline-flex items-center gap-2 font-semibold">{titleContent}</h2>

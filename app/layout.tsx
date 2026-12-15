@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Arimo, Geist, Geist_Mono, Roboto } from "next/font/google";
 import { Suspense } from "react";
+import { ActionToastViewport } from "./components/action-toast";
 import { AccountPrefsSync } from "./components/account-prefs-sync";
 import { PageScrollbar } from "./components/page-scrollbar";
 import { ReaderPrefsSync } from "./components/reader-prefs-sync";
@@ -50,6 +51,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="dx-mobile-nav-layout flex min-h-full flex-col bg-canvas text-fg-primary">
         <ReaderPrefsSync />
+        <ActionToastViewport />
         <Suspense fallback={null}>
           <AccountPrefsSync />
         </Suspense>

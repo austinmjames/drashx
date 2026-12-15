@@ -5,6 +5,10 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 ## December 15, 2026
 
 ### Reader, project studio, and QA
+
+- Added drag-to-reorder for commentary on a verse, with keyboard arrows and existing menu actions as alternatives. The server applies each order atomically and keeps it scoped to the authorized project and verse.
+- Make reply writes discoverable with a visible Post reply action and Save reply for edits. Successful changes show a brief bottom toast, including on the phone’s commentary panel, rather than a persistent success box.
+- Commentary can expand to fill its pane without losing the draft. Formatting and Add footnote remain at the top; desktop scripture remains visible.
 - [#124](https://github.com/austinmjames/drashx/pull/124): Began the site-wide Material 3 application redesign with paired light/dark color roles, Roboto UI typography, filled/tonal buttons, a Material app bar and navigation, and revised reader, project, account and settings surfaces. Commentary actions moved into the card overflow; replies stay private in compact threads. The homepage redesign is intentionally last, with its existing content and captures intact.
 - [#19](https://github.com/austinmjames/drashx/pull/19): Published the User Guide for the shared reader, top-bar project menu, same-passage creation, translation editing and commentary permissions. Help-menu links remain separate.
 - The home page shows Start writing to reopen the last authorized project and passage in this browser. View-only members see Open project; people without a project see Start a project.
