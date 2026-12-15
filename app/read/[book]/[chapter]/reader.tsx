@@ -1,10 +1,9 @@
 "use client";
 
-import { AlertTriangle } from "lucide-react";
+import { AlertTriangle, ArrowLeft, BookOpen, ChevronDown, LibraryBig, X } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { LibraryToggle } from "@/app/components/library-toggle";
 import { ReaderOptions } from "@/app/components/reader-options";
 import { useOverlayScroll } from "@/app/components/use-overlay-scroll";
@@ -16,7 +15,7 @@ import type { PickerDivision, ReaderChapter, VerseHighlight } from "@/lib/reader
 const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 const toolbarButton =
-  "inline-flex min-h-11 items-center rounded border border-border-control px-3 text-sm font-medium text-fg-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-border-control bg-surface px-3 text-sm font-medium text-fg-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring";
 
 export function Reader({
   initial,
@@ -54,10 +53,22 @@ export function Reader({
   const seenPrevSkeleton = useRef(0);
   const lastScroll = useRef(0);
   const rootRef = useRef<HTMLDivElement>(null);
-  const pickerRef = useRef<HTMLDivElement>(null);
-  const pickerSheetRef = useRef<HTMLDivElement>(null);
+  const pickerRef = useRef<HTMLDialogElement>(null);
+  const pickerId = useId();
+  const pickerTitle = useId();
   useOverlayScroll(pickerRef, pickerOpen);
-  useOverlayScroll(pickerSheetRef, pickerOpen);
+
+  function openPicker() {
+    const dialog = pickerRef.current;
+    if (!dialog || dialog.open) return;
+    dialog.showModal();
+    setPickerOpen(true);
+  }
+
+  function closePicker() {
+    pickerRef.current?.close();
+    setPickerOpen(false);
+  }
 
   useEffect(() => {
     chaptersRef.current = chapters;
@@ -176,92 +187,86 @@ export function Reader({
         <p className="sr-only" aria-live="polite">
           {pending ? "Loading the chapter." : ""}
         </p>
-        <div className="sticky top-[var(--site-header-height,7.5625rem)] z-20 md:top-[var(--site-header-height,4.3125rem)] -mx-4 mb-6 border-b border-border-subtle bg-canvas/95 px-4 py-3 backdrop-blur md:-mx-6 md:px-6">
-          <div className="flex flex-wrap items-center gap-2">
+        <div className="sticky top-[var(--site-header-height,7.5625rem)] z-20 -mx-4 mb-6 bg-canvas px-4 py-2 supports-backdrop-filter:bg-canvas/90 supports-backdrop-filter:backdrop-blur-md md:top-[var(--site-header-height,4.3125rem)] md:-mx-6 md:px-6 [@media(prefers-reduced-transparency:reduce)]:bg-canvas [@media(prefers-reduced-transparency:reduce)]:backdrop-blur-none">
+          <div className="flex min-w-0 items-center gap-2 rounded-[1.5rem] border border-border-strong bg-surface-elevated p-1.5">
             <button
               type="button"
               className={`${toolbarButton} min-w-0 max-w-full`}
+              aria-haspopup="dialog"
+              aria-controls={pickerId}
               aria-expanded={pickerOpen}
-              onClick={() => setPickerOpen((open) => !open)}
+              onClick={openPicker}
             >
+              <BookOpen aria-hidden="true" className="size-4 shrink-0" strokeWidth={1.65} />
               <span className="truncate">{current.title} {current.chapter}</span>
+              <ChevronDown aria-hidden="true" className="size-4 shrink-0" strokeWidth={1.65} />
             </button>
-            <div className="ml-auto">
+            <div className="ms-auto shrink-0">
               <ReaderOptions />
             </div>
           </div>
-          {pickerOpen
-            ? createPortal(
-                <div ref={pickerRef} className="dx-scroll fixed inset-0 z-50 overflow-auto bg-canvas p-4 md:bg-inverted/40">
-                  <div ref={pickerSheetRef} className="dx-scroll mx-auto flex max-h-[100dvh] w-full max-w-lg flex-col gap-3 overflow-auto bg-surface p-4 md:mt-24 md:max-h-[70vh] md:rounded md:border md:border-border-strong md:shadow-lg">
-                    <div className="flex items-center justify-between">
-                      <p className="text-sm font-medium">Books</p>
-                      <button type="button" className={`${toolbarButton} px-3`} onClick={() => setPickerOpen(false)}>
-                        Close
-                      </button>
-                    </div>
-                    {picked ? (
-                      <div className="flex flex-col gap-3">
-                        <button
-                          type="button"
-                          className="min-h-11 self-start text-sm text-fg-secondary"
-                          onClick={() => setPickerBook("")}
-                        >
-                          All books
-                        </button>
-                        <p className="text-sm font-medium">{picked.title}</p>
-                        <div className="grid grid-cols-4 gap-2 sm:grid-cols-8">
-                          {Array.from({ length: picked.chapters }, (_, index) => index + 1).map((number) => (
-                            <button
-                              key={number}
-                              type="button"
-                              className="min-h-11 rounded border border-border-strong text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
-                              onClick={() => {
-                                setPickerOpen(false);
-                                router.push(`/read/${picked.slug}/${number}`);
-                              }}
-                            >
-                              {number}
-                            </button>
-                          ))}
-                        </div>
-                      </div>
-                    ) : (
-                      <div className="flex flex-col gap-4">
-                        {divisions.length === 0 ? (
-                          <p className="text-sm leading-6 text-fg-secondary">No loaded books are in your library yet.</p>
-                        ) : null}
-                        {divisions.map((division) => (
-                          <div key={division.id}>
-                            <p className="mb-2 text-xs tracking-wide text-fg-secondary">{division.title}</p>
-                            <div className="grid grid-cols-2 gap-2">
-                              {division.books.map((book) => (
-                                <button
-                                  key={book.osis}
-                                  type="button"
-                                  className="min-h-11 rounded border border-border-strong px-2 text-left text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
-                                  onClick={() => setPickerBook(book.osis)}
-                                >
-                                  {book.title}
-                                </button>
-                              ))}
-                            </div>
-                          </div>
-                        ))}
-                        <Link
-                          href="/browse"
-                          className="inline-flex min-h-11 items-center text-sm text-fg-secondary underline-offset-4 hover:underline"
-                        >
-                          Browse the library
-                        </Link>
-                      </div>
-                    )}
-                  </div>
-                </div>,
-                document.body,
-              )
-            : null}
         </div>
+        <dialog
+          ref={pickerRef}
+          id={pickerId}
+          aria-labelledby={pickerTitle}
+          onClose={() => setPickerOpen(false)}
+          onClick={(event) => { if (event.target === event.currentTarget) closePicker(); }}
+          className="dx-scroll fixed inset-x-0 top-auto bottom-0 m-0 max-h-[85dvh] w-full max-w-full overflow-auto overscroll-contain rounded-t-[1.75rem] border border-border-strong bg-surface p-0 text-fg-primary shadow-xl backdrop:bg-scrim/45 md:inset-0 md:m-auto md:h-fit md:max-h-[75dvh] md:max-w-lg md:rounded-[1.75rem]"
+        >
+          <div className="grid gap-3 p-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:p-5">
+            <div aria-hidden="true" className="mx-auto h-1 w-8 rounded-full bg-fg-secondary md:hidden" />
+            <header className="flex items-center justify-between gap-3">
+              <h2 id={pickerTitle} className="font-display text-xl font-semibold">{picked ? picked.title : "Choose a book"}</h2>
+              <button type="button" className={`${toolbarButton} min-w-11 px-0`} aria-label="Close chapter picker" onClick={closePicker}>
+                <X aria-hidden="true" className="size-4" strokeWidth={1.65} />
+              </button>
+            </header>
+            {picked ? (
+              <div className="grid gap-3">
+                <button type="button" className={`${toolbarButton} w-fit`} onClick={() => setPickerBook("")}>
+                  <ArrowLeft aria-hidden="true" className="size-4" strokeWidth={1.65} /> All books
+                </button>
+                <div className="grid grid-cols-[repeat(auto-fit,minmax(44px,1fr))] gap-2 rounded-2xl bg-surface-elevated p-2" aria-label="Chapters">
+                  {Array.from({ length: picked.chapters }, (_, index) => index + 1).map((number) => (
+                    <button
+                      key={number}
+                      type="button"
+                      aria-label={`Chapter ${number}`}
+                      aria-current={picked.slug === current.slug && number === current.chapter ? "page" : undefined}
+                      className="min-h-11 rounded-xl border border-border-control bg-surface text-sm font-medium aria-[current=page]:bg-inverted aria-[current=page]:text-fg-inverted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+                      onClick={() => {
+                        closePicker();
+                        router.push(`/read/${picked.slug}/${number}`);
+                      }}
+                    >
+                      {number}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ) : (
+              <div className="grid gap-4">
+                {divisions.length === 0 && <p className="text-sm leading-6 text-fg-secondary">No loaded books are in your library yet.</p>}
+                {divisions.map((division) => (
+                  <section key={division.id} className="grid gap-2 rounded-2xl bg-surface-elevated p-3">
+                    <h3 className="text-sm font-semibold text-fg-secondary-elevated">{division.title}</h3>
+                    <div className="grid grid-cols-2 gap-2">
+                      {division.books.map((book) => (
+                        <button key={book.osis} type="button" className={`${toolbarButton} min-w-0 justify-start wrap-anywhere text-left`} onClick={() => setPickerBook(book.osis)}>
+                          {book.title}
+                        </button>
+                      ))}
+                    </div>
+                  </section>
+                ))}
+                <Link href="/browse" className={`${toolbarButton} w-fit`}>
+                  <LibraryBig aria-hidden="true" className="size-4" strokeWidth={1.65} /> Browse the library
+                </Link>
+              </div>
+            )}
+          </div>
+        </dialog>
 
         {notice ? <p className="mb-6 text-sm text-fg-secondary">{notice}</p> : null}
         {inLibrary ? null : (
@@ -292,8 +297,8 @@ export function Reader({
             className="mb-10"
           >
             <header className="mb-4 scroll-mt-[calc(var(--site-header-height,7.5625rem)+5rem)] md:scroll-mt-[calc(var(--site-header-height,4.3125rem)+5rem)]">
-              <p className="text-xs tracking-[0.16em] text-fg-secondary">{chapter.workTitle}</p>
-              <h2 className="font-display text-[20px] leading-[1.35] font-semibold">
+              <p className="text-xs font-semibold tracking-[0.12em] uppercase text-fg-secondary">{chapter.workTitle}</p>
+              <h2 className="font-display text-3xl leading-tight font-semibold tracking-tight">
                 {chapter.title} {chapter.chapter}
               </h2>
             </header>

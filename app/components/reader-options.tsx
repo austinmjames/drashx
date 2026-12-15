@@ -131,7 +131,7 @@ export function ReaderOptions() {
       {open && phone
         ? createPortal(
             <>
-              <button type="button" className="fixed inset-0 z-40 bg-inverted/40" aria-label="Close options" onClick={close} />
+              <button type="button" className="fixed inset-0 z-40 bg-scrim/45" aria-label="Close options" onClick={close} />
               {panel}
             </>,
             document.body,
