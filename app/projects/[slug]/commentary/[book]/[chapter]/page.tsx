@@ -148,7 +148,7 @@ function ReplyCard({ action, reply, commentary, verse, me, isOwner, initials }:
     {reply.resolved_at && <span className="inline-flex items-center gap-1 text-xs font-semibold"><Check aria-hidden="true" className="size-4 text-status-confirm" /> Resolved</span>}
     <p className="whitespace-pre-wrap wrap-anywhere text-sm">{reply.body}</p>
     {canEdit && <details>
-      <summary className={summary}><Pencil aria-hidden="true" className="size-4" /> Edit reply</summary>
+      <summary className={`${summary} min-w-11 justify-center px-0`} aria-label="Edit reply" title="Edit reply"><Pencil aria-hidden="true" className="size-4" /></summary>
       <StudioActionForm action={action} className="mt-2">
         <StudioFields verse={verse} entry={commentary.id} op="edit-reply" />
         <input type="hidden" name="reply" value={reply.id} />
@@ -162,15 +162,14 @@ function ReplyCard({ action, reply, commentary, verse, me, isOwner, initials }:
         <StudioFields verse={verse} entry={commentary.id} op="resolve-reply" />
         <input type="hidden" name="reply" value={reply.id} />
         <input type="hidden" name="resolution" value={reply.resolved_at ? "reopen" : "resolve"} />
-        <button type="submit" className={control}>
+        <button type="submit" className={`${control} min-w-11 px-0`} aria-label={reply.resolved_at ? "Reopen reply" : "Resolve reply"} title={reply.resolved_at ? "Reopen reply" : "Resolve reply"}>
           {reply.resolved_at ? <RotateCcw aria-hidden="true" className="size-4" /> : <Check aria-hidden="true" className="size-4" />}
-          {reply.resolved_at ? "Reopen reply" : "Resolve reply"}
         </button>
       </StudioActionForm>}
       {canDelete && <StudioActionForm action={action} confirm="Delete this reply?">
         <StudioFields verse={verse} entry={commentary.id} op="delete-reply" />
         <input type="hidden" name="reply" value={reply.id} />
-        <button type="submit" className={control}><Trash2 aria-hidden="true" className="size-4" /> Delete reply</button>
+        <button type="submit" className={`${control} min-w-11 px-0`} aria-label="Delete reply" title="Delete reply"><Trash2 aria-hidden="true" className="size-4" /></button>
       </StudioActionForm>}
     </div>}
   </li>;
@@ -267,13 +266,17 @@ async function ProjectCommentary({ params, searchParams }: { params: Promise<Com
                     className={`${control} min-w-11 px-0 disabled:opacity-40`}><Icon aria-hidden="true" className="size-4" /></button>
                 </StudioActionForm>;
               })}
+              <StudioActionForm action={studio} confirm="Delete this commentary and its replies?">
+                <StudioFields verse={verseId} entry={entry.id} op="delete" />
+                <button type="submit" className={`${control} min-w-11 px-0`} aria-label="Delete commentary" title="Delete commentary"><Trash2 aria-hidden="true" className="size-4" /></button>
+              </StudioActionForm>
             </div>
             <StudioEditor action={studio} op="commentary" verse={verseId} entry={entry.id} document={doc}
               title={entry.title ?? undefined} style={entry.kind} end={verseRows?.find(row => row.id === entry.end_verse_id)?.number}
               footnotes={entry.commentary_footnotes} label="Edit commentary" />
           </div>}
           <details className="group grid gap-2 border-t border-border-subtle pt-2">
-            <summary className={summary}><MessageCircle aria-hidden="true" className="size-4" /> Replies ({replies.length})</summary>
+            <summary className={summary} aria-label={`Replies (${replies.length})`} title="Replies"><MessageCircle aria-hidden="true" className="size-4" /> <span aria-hidden="true">{replies.length}</span></summary>
             <ul className="my-2 grid gap-2">
               {replies.map(reply => <ReplyCard key={reply.id} reply={reply} commentary={entry} action={studio}
                 verse={verseId} me={user.id} isOwner={isOwner} initials={avatarIds.get(reply.author_id)} />)}
@@ -286,10 +289,7 @@ async function ProjectCommentary({ params, searchParams }: { params: Promise<Com
               <button type="submit" className={`${accountButtonClass} w-fit`}><MessageCircle aria-hidden="true" className="size-4" /> Post reply</button>
             </StudioActionForm>
           </details>
-          {canEdit && <StudioActionForm action={studio} confirm="Delete this commentary and its replies?">
-            <StudioFields verse={verseId} entry={entry.id} op="delete" />
-            <button type="submit" className={`${control} w-fit`}><Trash2 aria-hidden="true" className="size-4" /> Delete commentary</button>
-          </StudioActionForm>}
+
         </article>;
       })}
     </>;

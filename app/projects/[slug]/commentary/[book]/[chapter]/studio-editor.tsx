@@ -106,10 +106,10 @@ export function StudioEditor({ children, ...props }: EditorProps & { children?: 
         onClick={toggle}>
         <Pencil aria-hidden="true" className="size-4" strokeWidth={1.5} />
       </button>
-    </div> : <button type="button" aria-expanded={expanded} aria-label={props.label}
-      className={`${accountSecondaryButtonClass} w-fit`} onClick={toggle}>
-      <FilePenLine aria-hidden="true" className="size-4 shrink-0" />
-      {props.label}<ChevronDown aria-hidden="true" className={`size-4 ${expanded ? "rotate-180" : ""}`} />
+    </div> : <button type="button" aria-expanded={expanded} aria-label={props.label} title={props.label}
+      className={`${accountSecondaryButtonClass} w-fit ${props.entry != null ? "min-w-11 px-0" : ""}`} onClick={toggle}>
+      {props.entry != null ? <Pencil aria-hidden="true" className="size-4" /> : <><FilePenLine aria-hidden="true" className="size-4 shrink-0" />
+        {props.label}<ChevronDown aria-hidden="true" className={`size-4 ${expanded ? "rotate-180" : ""}`} /></>}
     </button>}
     {opened && (!translation || expanded) && <div hidden={!expanded} data-verse-action>
       <StudioEditorForm {...props} onResult={result} onCancel={translation ? () => { setState(undefined); close(); } : undefined} />

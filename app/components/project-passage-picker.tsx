@@ -59,7 +59,7 @@ export function ProjectPassagePicker({ projects }: { projects: ReaderProject[] }
 
   return <div ref={root} className="relative shrink-0">
     <button ref={trigger} type="button" aria-label={label} aria-haspopup="dialog" aria-controls={id}
-      aria-expanded={open} title={active?.title ?? "Projects"}
+      aria-expanded={open} title={label}
       className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1 rounded-full px-1.5 hover:bg-surface-elevated focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
       onClick={() => setOpen(current => !current)}>
       <FolderOpen className="size-5 shrink-0" aria-hidden="true" strokeWidth={1.5} />
