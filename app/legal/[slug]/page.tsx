@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Scale } from "lucide-react";
-import { LegalProse } from "@/app/components/legal-prose";
+import { LegalDocumentSections } from "@/app/components/legal-document-sections";
 import { LEGAL_DOCUMENTS, documentBySlug } from "@/lib/legal";
 
 export function generateStaticParams() {
@@ -38,27 +38,7 @@ export default async function LegalDocumentPage({
         <h1 className="text-[28px] font-semibold leading-[1.25]">{doc.title}</h1>
         <p className="text-sm text-foreground/70">Version {doc.version}</p>
       </header>
-      <article className="flex flex-col gap-8">
-        {doc.sections.map((section) => (
-          <section key={section.heading} className="flex flex-col gap-3">
-            <h2 className="text-xl font-semibold leading-snug">{section.heading}</h2>
-            {section.paragraphs.map((paragraph) => (
-              <p key={paragraph} className="text-base leading-[1.65] break-words">
-                <LegalProse text={paragraph} />
-              </p>
-            ))}
-            {section.bullets ? (
-              <ul className="flex list-disc flex-col gap-2 ps-5 text-base leading-[1.65]">
-                {section.bullets.map((bullet) => (
-                  <li key={bullet} className="break-words">
-                    <LegalProse text={bullet} />
-                  </li>
-                ))}
-              </ul>
-            ) : null}
-          </section>
-        ))}
-      </article>
+      <LegalDocumentSections document={doc} />
     </main>
   );
 }

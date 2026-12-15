@@ -1,0 +1,30 @@
+import "server-only";
+import { notFound, redirect } from "next/navigation";
+import { findCatalogBook } from "@/lib/scripture";
+import { currentUser } from "@/lib/supabase/server";
+
+export type CommentaryRoute = { slug: string; book: string; chapter: string };
+export const commentaryHref = ({ slug, book, chapter }: CommentaryRoute) =>
+  `/projects/${encodeURIComponent(slug)}/commentary/${encodeURIComponent(book)}/${encodeURIComponent(chapter)}`;
+
+export async function commentaryContext(params: CommentaryRoute) {
+  const { supabase, user } = await currentUser();
+  if (!supabase || !user) redirect(`/login?next=${encodeURIComponent(commentaryHref(params))}`);
+  const catalog = findCatalogBook(params.book);
+  const number = Number(params.chapter);
+  if (!catalog || !catalog.chapters.includes(number)) notFound();
+  const { data: project } = await supabase.from("projects").select("id,title")
+    .eq("slug", params.slug).maybeSingle();
+  if (!project) notFound();
+  const [{ data: membership }, { data: book }] = await Promise.all([
+    supabase.from("project_members").select("role").eq("project_id", project.id).eq("user_id", user.id).maybeSingle(),
+    supabase.from("books").select("id,work_id").eq("osis_code", catalog.osis).maybeSingle(),
+  ]);
+  if (!membership || !book) notFound();
+  const [{ data: attached }, { data: chapter }] = await Promise.all([
+    supabase.from("project_books").select("book_id").eq("project_id", project.id).eq("book_id", book.id).maybeSingle(),
+    supabase.from("chapters").select("id").eq("book_id", book.id).eq("number", number).maybeSingle(),
+  ]);
+  if (!attached || !chapter) notFound();
+  return { supabase, user, project, book, chapter, catalog, number, canEdit: ["owner", "editor"].includes(membership.role) };
+}

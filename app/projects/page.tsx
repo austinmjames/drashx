@@ -49,7 +49,7 @@ async function ProjectList() {
         <h1 className="text-2xl font-semibold">Projects</h1>
         <Link
           href="/projects/new"
-          className="rounded bg-zinc-900 px-3 py-2 text-sm text-white dark:bg-zinc-100 dark:text-zinc-900"
+          className="hidden min-h-11 items-center rounded bg-zinc-900 px-3 md:inline-flex py-2 text-sm text-white dark:bg-zinc-100 dark:text-zinc-900"
         >
           New project
         </Link>
@@ -62,7 +62,7 @@ async function ProjectList() {
         <ul className="flex flex-col gap-3">
           {(projects ?? []).map((project) => (
             <li key={project.id} className="rounded border border-zinc-200 p-4 dark:border-zinc-800">
-              <Link href={`/projects/${project.slug}`} className="font-medium underline">
+              <Link href={`/projects/${project.slug}`} className="inline-flex min-h-11 min-w-11 max-w-full items-center font-medium underline [overflow-wrap:anywhere]">
                 {project.title}
               </Link>
               <p className="mt-1 text-sm capitalize text-zinc-500">

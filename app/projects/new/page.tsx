@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { createProject } from "@/app/actions/projects";
@@ -51,13 +52,17 @@ async function NewProject({
   return (
     <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 px-6 py-16">
       <h1 className="text-2xl font-semibold">New project</h1>
+      <div className="flex flex-col gap-3 md:hidden">
+        <p className="text-sm text-fg-secondary">Create projects on a tablet or desktop.</p>
+        <Link href="/projects" className="inline-flex min-h-11 w-fit items-center underline">Back to projects</Link>
+      </div>
       {params.error === "invalid" ? (
-        <p className="text-sm text-red-700 dark:text-red-400">Add a name and choose at least one book.</p>
+        <p className="hidden text-sm text-red-700 md:block dark:text-red-400">Add a name and choose at least one book.</p>
       ) : null}
       {params.error === "save" ? (
-        <p className="text-sm text-red-700 dark:text-red-400">The project could not be saved.</p>
+        <p className="hidden text-sm text-red-700 md:block dark:text-red-400">The project could not be saved.</p>
       ) : null}
-      <form action={createProject} className="flex flex-col gap-4">
+      <form action={createProject} className="hidden flex-col gap-4 md:flex">
         <label className="flex flex-col gap-1 text-sm">
           Name
           <input
