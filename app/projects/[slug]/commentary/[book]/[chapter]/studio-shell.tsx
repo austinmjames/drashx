@@ -2,6 +2,8 @@
 
 import { FilePenLine, MessageCircle, X } from "lucide-react";
 import { createContext, useContext, useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { ProjectPassagePicker } from "@/app/components/project-passage-picker";
+import type { ReaderProject } from "@/lib/project-passage";
 import { accountSecondaryButtonClass } from "@/app/components/account-fields";
 
 const query = "(max-width: 767px)";
@@ -14,8 +16,9 @@ function subscribe(cb: () => void) {
 const screen = () => window.matchMedia(query).matches;
 const Selection = createContext<{ id: string; select: (id: string) => void }>({ id: "", select: () => {} });
 
-export function StudioShell({ initial, reader, panels }: {
+export function StudioShell({ initial, reader, panels, projects, project, book, chapter, numbers }: {
   initial: string; reader: ReactNode; panels: Record<string, ReactNode>;
+  projects: ReaderProject[]; project: string; book: string; chapter: number; numbers: Record<string, number>;
 }) {
   const [selected, setSelected] = useState(initial);
   const [visited, setVisited] = useState(() => new Set([initial]));
@@ -38,15 +41,24 @@ export function StudioShell({ initial, reader, panels }: {
     if (!mobile && sheet.current?.open) sheet.current.close();
   }, [mobile]);
 
+  const projectPicker = <ProjectPassagePicker projects={projects} project={project} book={book} chapter={chapter} verse={numbers[selected]} />;
+
   return (
     <Selection.Provider value={{ id: selected, select }}>
       <div className="grid min-w-0 grid-cols-1 items-start gap-5 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:gap-8">
         <section aria-label="Scripture reader" className="min-w-0">
+          <div className="mb-3 flex justify-start md:hidden">{projectPicker}</div>
           {reader}
         </section>
         {!mobile && (
           <aside aria-label="Commentary panel" className="hidden min-w-0 self-start rounded-3xl border border-border-strong bg-surface-elevated md:sticky md:top-[calc(var(--site-header-height,5rem)+1rem)] md:block md:max-h-[calc(100dvh-var(--site-header-height,5rem)-2rem)] md:overflow-y-auto md:overscroll-contain">
-            <div className="grid gap-3 p-4 lg:p-5">{panel}</div>
+            <div className="grid gap-3 p-4 lg:p-5">
+              <div className="flex min-w-0 flex-wrap items-center justify-between gap-2 border-b border-border-strong pb-3">
+                <span className="inline-flex items-center gap-2 text-sm font-semibold"><FilePenLine aria-hidden="true" className="size-4" /> Commentary</span>
+                {projectPicker}
+              </div>
+              {panel}
+            </div>
           </aside>
         )}
         <dialog ref={sheet} aria-labelledby={title}

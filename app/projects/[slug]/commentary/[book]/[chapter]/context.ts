@@ -21,10 +21,8 @@ export async function commentaryContext(params: CommentaryRoute) {
     supabase.from("books").select("id,work_id").eq("osis_code", catalog.osis).maybeSingle(),
   ]);
   if (!membership || !book) notFound();
-  const [{ data: attached }, { data: chapter }] = await Promise.all([
-    supabase.from("project_books").select("book_id").eq("project_id", project.id).eq("book_id", book.id).maybeSingle(),
-    supabase.from("chapters").select("id").eq("book_id", book.id).eq("number", number).maybeSingle(),
-  ]);
-  if (!attached || !chapter) notFound();
+  const { data: chapter } = await supabase.from("chapters").select("id")
+    .eq("book_id", book.id).eq("number", number).maybeSingle();
+  if (!chapter) notFound();
   return { supabase, user, project, book, chapter, catalog, number, isOwner: membership.role === "owner", canEdit: ["owner", "editor"].includes(membership.role) };
 }
