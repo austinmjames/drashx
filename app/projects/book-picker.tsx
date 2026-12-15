@@ -39,14 +39,15 @@ export function BookPicker({
           <p className="text-xs tracking-wide text-zinc-500">{title}</p>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
             {group.map((book) => (
-              <label key={book.id} className="flex items-center gap-2 text-sm">
+              <label key={book.id} className="flex min-h-11 min-w-0 cursor-pointer items-center gap-2 rounded-xl border border-border-control bg-surface px-2 py-1.5 text-sm">
                 <input
                   type="checkbox"
+                  className="size-4 shrink-0"
                   name="bookId"
                   value={book.id}
                   defaultChecked={chosen.has(book.osisCode)}
                 />
-                {book.title}
+                <span className="min-w-0 wrap-anywhere">{book.title}</span>
               </label>
             ))}
           </div>

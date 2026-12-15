@@ -1,3 +1,5 @@
+import { FilePenLine, Languages } from "lucide-react";
+import { accountSecondaryButtonClass } from "@/app/components/account-fields";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
@@ -118,7 +120,7 @@ async function ProjectDetail({
   const error = typeof query.error === "string" ? query.error : "";
 
   return (
-    <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-8 px-6 py-16">
+    <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-8 px-4 py-8 sm:px-6 sm:py-16">
       <div className="flex flex-col gap-2">
         <Link href="/projects" className="inline-flex min-h-11 w-fit items-center text-sm underline">
           All projects
@@ -129,6 +131,32 @@ async function ProjectDetail({
           <p className={`break-words text-sm leading-6 ${canEdit ? "md:hidden" : ""}`}>{project.description}</p>
         ) : null}
       </div>
+
+      {attached.length > 0 && (
+        <section aria-labelledby="project-writing" className="flex flex-col gap-3">
+          <h2 id="project-writing" className="font-display text-lg font-semibold">{canEdit ? "Write by book" : "Read by book"}</h2>
+          <ul className="grid gap-3">
+            {attached.map((book) => {
+              const bookSlug = (books ?? []).find((row) => row.id === book.id)?.slug;
+              return (
+                <li key={book.id} className="grid gap-2 rounded-2xl border border-border-strong bg-surface-elevated p-3">
+                  <h3 className="min-w-0 wrap-anywhere text-sm font-semibold">{book.title}</h3>
+                  <div className="flex flex-wrap gap-2">
+                    <Link className={accountSecondaryButtonClass} href={`/projects/${encodeURIComponent(slug)}/commentary/${encodeURIComponent(book.osisCode)}/1`} aria-label={`Commentary for ${book.title}`}>
+                      <FilePenLine aria-hidden="true" className="size-4 shrink-0" /> Commentary
+                    </Link>
+                    {bookSlug && (
+                      <Link className={accountSecondaryButtonClass} href={`/projects/${encodeURIComponent(slug)}/english/${encodeURIComponent(bookSlug)}/1`} aria-label={`${canEdit ? "Edit translation" : "Read translation"} for ${book.title}`}>
+                        <Languages aria-hidden="true" className="size-4 shrink-0" /> {canEdit ? "Edit translation" : "Translation"}
+                      </Link>
+                    )}
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
 
       {canEdit ? (
         <p className="text-sm text-fg-secondary md:hidden">Project and member settings are read-only on phones.</p>
@@ -175,20 +203,6 @@ async function ProjectDetail({
         </ul>
       </section>
 
-      <section aria-label="Project English" className="flex flex-col gap-2">
-        <h2 className="text-sm font-medium">Project English</h2>
-        <ul className="flex flex-col gap-1">
-          {(books ?? []).filter((book) => selectedIds.has(book.id)).map((book) => (
-            <li key={book.id}>
-              <Link className="inline-flex min-h-11 items-center text-sm underline"
-                href={`/projects/${project.slug}/english/${book.slug}/1`}>
-                Read {book.title}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
-
       <section className="flex flex-col gap-3">
         <h2 className="text-sm font-medium">People</h2>
         <ul className="flex flex-col gap-3">
@@ -225,17 +239,6 @@ async function ProjectDetail({
           })}
         </ul>
       </section>
-
-      {attached.length > 0 && (
-        <section className="flex flex-col gap-2">
-          <h2 className="text-sm font-medium">Project commentary</h2>
-          {attached.map((book) => (
-            <Link key={book.id} className="inline-flex min-h-11 items-center underline" href={`/projects/${slug}/commentary/${book.osisCode}/1`}>
-              Read {book.title} with project commentary
-            </Link>
-          ))}
-        </section>
-      )}
 
       {isOwner ? (
         <section className="flex flex-col gap-4">

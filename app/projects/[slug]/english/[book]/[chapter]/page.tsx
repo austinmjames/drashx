@@ -1,3 +1,5 @@
+import { ChevronDown, Languages, RotateCcw, Save } from "lucide-react";
+import { accountButtonClass, accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
@@ -25,7 +27,7 @@ export default function ProjectEnglishPage(props: Props) {
   );
 }
 
-const control = "inline-flex min-h-11 items-center justify-center rounded border border-border-control px-3 text-sm font-medium";
+const control = accountSecondaryButtonClass;
 
 async function Chapter({ params, searchParams }: Props) {
   const { slug, book, chapter } = await params;
@@ -108,18 +110,21 @@ async function Chapter({ params, searchParams }: Props) {
             <p className="mt-2 whitespace-pre-wrap" lang="en">{verse.english || "No base English is available."}</p>
             {verse.is_edited ? <p className="mt-1 text-xs">Project edit</p> : null}
             {canEdit ? (
-              <details className="mt-2">
-                <summary className="min-h-11 cursor-pointer py-3 text-sm font-medium">Edit English</summary>
-                <form action={save} className="flex flex-col gap-2">
+              <details className="group mt-2" open={query.edit === String(verse.verse_id) || undefined}>
+                <summary className={`${control} w-fit cursor-pointer list-none [&::-webkit-details-marker]:hidden`}>
+                  <Languages aria-hidden="true" className="size-4" /> Edit English
+                  <ChevronDown aria-hidden="true" className="size-4 group-open:rotate-180" />
+                </summary>
+                <form action={save} className="mt-2 flex flex-col gap-2">
                   <input type="hidden" name="verseId" value={verse.verse_id} />
                   <label className="flex flex-col gap-1 text-sm">
                     English translation
                     <textarea name="body" lang="en" rows={3} required defaultValue={verse.english}
-                      className="w-full rounded border border-border-control bg-canvas px-3 py-2" />
+                      className={`${accountControlClass} min-h-24 py-2`} />
                   </label>
                   <div className="flex flex-wrap gap-2">
-                    <button name="intent" value="save" className={control}>Save translation</button>
-                    {verse.is_edited ? <button name="intent" value="reset" formNoValidate className={control}>Reset to base English</button> : null}
+                    <button name="intent" value="save" className={accountButtonClass}><Save aria-hidden="true" className="size-4" /> Save translation</button>
+                    {verse.is_edited ? <button name="intent" value="reset" formNoValidate className={control}><RotateCcw aria-hidden="true" className="size-4" /> Reset to base English</button> : null}
                   </div>
                 </form>
               </details>

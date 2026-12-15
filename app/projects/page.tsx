@@ -1,3 +1,6 @@
+import { FolderPlus } from "lucide-react";
+import { accountButtonClass } from "@/app/components/account-fields";
+import { Skeleton } from "@/app/components/skeleton";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
@@ -7,7 +10,7 @@ import { currentUser } from "@/lib/supabase/server";
 
 export default function ProjectsPage() {
   return (
-    <Suspense fallback={<main className="mx-auto w-full max-w-2xl px-6 py-16">Loading…</main>}>
+    <Suspense fallback={<main className="mx-auto flex w-full max-w-2xl flex-col gap-6 px-4 py-8 sm:px-6 sm:py-16" aria-busy="true"><Skeleton className="h-11 w-full" /><Skeleton className="h-20 w-full" /></main>}>
       <ProjectList />
     </Suspense>
   );
@@ -16,7 +19,7 @@ export default function ProjectsPage() {
 async function ProjectList() {
   if (!supabaseEnv().configured) {
     return (
-      <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 px-6 py-16">
+      <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 px-4 py-8 sm:px-6 sm:py-16">
         <h1 className="text-2xl font-semibold">Projects</h1>
         <NotConfigured />
       </main>
@@ -44,14 +47,14 @@ async function ProjectList() {
   );
 
   return (
-    <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 px-6 py-16">
-      <div className="flex items-center justify-between gap-4">
+    <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 px-4 py-8 sm:px-6 sm:py-16">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-semibold">Projects</h1>
         <Link
           href="/projects/new"
-          className="hidden min-h-11 items-center rounded bg-zinc-900 px-3 md:inline-flex py-2 text-sm text-white dark:bg-zinc-100 dark:text-zinc-900"
+          className={accountButtonClass}
         >
-          New project
+          <FolderPlus aria-hidden="true" className="size-4" /> New project
         </Link>
       </div>
       {(projects ?? []).length === 0 ? (
