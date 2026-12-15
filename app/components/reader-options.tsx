@@ -170,7 +170,6 @@ function ReaderOptionsFields() {
 
       <Choice
         label="Theme"
-        hint="Ctrl or ⌘ Shift L"
         value={prefs.theme}
         options={[
           ["light", "Light", Sun],
@@ -192,7 +191,6 @@ function ReaderOptionsFields() {
       ) : (
         <Choice
           label="Layout"
-          hint="Ctrl or ⌘ Shift P"
           value={prefs.layout}
           options={[
             ["side", "Side by side", Columns2],
@@ -291,13 +289,11 @@ function SwitchRow({
 
 function Choice<T extends string>({
   label,
-  hint,
   value,
   options,
   onChange,
 }: {
   label: string;
-  hint?: string;
   value: T;
   options: Array<[T, string, typeof Sun?]>;
   onChange: (value: T) => void;
@@ -305,11 +301,10 @@ function Choice<T extends string>({
   const labelId = useId();
   return (
     <div className="mb-4" role="group" aria-labelledby={labelId}>
-      <div className="mb-2 flex items-baseline justify-between gap-3">
+      <div className="mb-2">
         <span id={labelId} className="text-sm font-medium">
           {label}
         </span>
-        {hint ? <span className="font-mono text-[11px] leading-[1.2] text-fg-secondary">{hint}</span> : null}
       </div>
       <div className="inline-flex max-w-full flex-wrap gap-1 rounded-3xl bg-surface-elevated p-1">
         {options.map(([option, text, Icon]) => (

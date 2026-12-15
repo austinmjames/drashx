@@ -5,6 +5,7 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 ## December 15, 2026
 
 ### Reader, project studio, and QA
+- Removed the duplicate keyboard shortcut labels next to Theme and Layout in Reader options. Both shortcuts still work; the Keyboard Shortcut Guide remains in Settings → Need Help.
 - Chapter Introductions can contain multiple pinned articles with optional titles, a full-page rich-text editor, and private project notes and replies. Authors can attach a selected quote to a note. Existing chapter introductions are preserved; stacked PDF exports the ordered articles without private notes.
 - Touching a verse number no longer draws a box around it, including after the mobile commentary sheet returns focus. The gray verse highlight remains; keyboard navigation still shows a focus indicator.
 - [#104](https://github.com/austinmjames/drashx/pull/104): Added a single collapsed Pro preview in project details instead of seven upgrade cards. It distinguishes tools available now from planned features, with one plan comparison link. Pricing now explains that the proposed tiers do not restrict current access. No checkout, entitlement, or role changes.

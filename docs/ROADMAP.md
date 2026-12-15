@@ -47,7 +47,7 @@
 [2][p4] [Done:2026-12-15] #062 (x1): Static user guide for core workflows
 [2][p4] [Done:2026-12-15] #063 (x1): Static keyboard shortcut guide page
 [2][p4] [Done:2026-12-15] #064 (x1): Link both guides from Need Help
-[2][p4] [Backlog] #065 (x1): Remove inline shortcut hint labels
+[2][p4] [Done] #065 (x1): Remove inline shortcut hint labels
 [2b][p2] [Planned] #010 (x1): SEO, analytics, previews, and monitoring
 [2b][p2] [Done] #012 (x1): Logo, favicon, and brand basics
 [2b][p2] [In Progress] #025 (x1): Marketing homepage with product captures
