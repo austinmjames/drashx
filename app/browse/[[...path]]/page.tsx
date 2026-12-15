@@ -3,6 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { BookOpen, Library } from "lucide-react";
+import { JsonLd } from "@/app/components/json-ld";
+import { bookData, browseCrumbs, breadcrumbsData, chapterSeo, publicMetadata } from "@/lib/public-seo";
 import { LibraryReset } from "@/app/components/library-reset";
 import { LibraryToggle } from "@/app/components/library-toggle";
 import {
@@ -20,6 +22,7 @@ import {
   type FlatCategory,
 } from "@/lib/library";
 import { currentLibrary } from "@/lib/library-session";
+import { SECTION_INDEX } from "@/lib/section-reader";
 import { findCatalogBook } from "@/lib/scripture";
 import LoadingBrowse from "./loading";
 
@@ -31,7 +34,17 @@ export async function generateMetadata({
   const { path } = await params;
   const target = resolveBrowsePath(path);
   if (target.kind === "missing") notFound();
-  return { title: `${browseTitle(target, null)} · DrashX` };
+  const title = target.kind === "index" ? "Book browser" : browseTitle(target, null);
+  const chapter = target.kind === "book" ? chapterSeo(target.book.slug, 1) : null;
+  return publicMetadata(
+    `${title} | DrashX`,
+    target.kind === "index" ? "Browse the Hebrew Tanakh and Greek New Testament by book and chapter."
+      : target.kind === "book" ? `Browse the chapters of ${title} and read alongside an English translation.`
+      : `Browse books in ${title} on DrashX.`,
+    currentPath(target),
+    chapter?.image,
+    chapter ? `${chapter.heading} reading preview` : undefined,
+  );
 }
 
 export default async function BrowsePage({ params }: { params: Promise<{ path?: string[] }> }) {
@@ -47,12 +60,16 @@ export default async function BrowsePage({ params }: { params: Promise<{ path?: 
 async function Browse({ params }: { params: Promise<{ path?: string[] }> }) {
   const { path } = await params;
   const target = resolveBrowsePath(path);
+  if (target.kind === "missing") notFound();
   const library = await currentLibrary();
   const title = browseTitle(target, library.religion);
   const here = currentPath(target);
+  const book = target.kind === "book" ? findCatalogBook(target.book.slug) : null;
 
   return (
     <main className="mx-auto flex w-full min-w-0 max-w-3xl flex-1 flex-col gap-8 overflow-x-clip px-4 py-8 md:px-6">
+      <JsonLd value={breadcrumbsData(browseCrumbs(target))} />
+      {book && <JsonLd value={bookData(book.title, here, book.languageCode)} />}
       {/* DS-GAP(G01): the library tree is not a shared primitive yet */}
       <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-fg-secondary">
         {crumbs(target, library.religion).map((crumb, index, all) => (
@@ -78,6 +95,12 @@ async function Browse({ params }: { params: Promise<{ path?: string[] }> }) {
           </p>
         ) : null}
       </header>
+
+      {target.kind === "index" && (
+        <Link href={SECTION_INDEX} className="inline-flex min-h-11 w-fit items-center underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring">
+          Browse works by section
+        </Link>
+      )}
 
       {library.offer ? <LibraryReset religion={library.offer} /> : null}
 

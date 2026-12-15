@@ -120,13 +120,13 @@ async function ProjectDetail({
   return (
     <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-8 px-6 py-16">
       <div className="flex flex-col gap-2">
-        <Link href="/projects" className="text-sm underline">
+        <Link href="/projects" className="inline-flex min-h-11 w-fit items-center text-sm underline">
           All projects
         </Link>
-        <h1 className="text-2xl font-semibold">{project.title}</h1>
+        <h1 className="break-words text-2xl font-semibold">{project.title}</h1>
         <p className="text-sm capitalize text-zinc-500">{role}</p>
-        {!canEdit && project.description ? (
-          <p className="text-sm leading-6">{project.description}</p>
+        {project.description ? (
+          <p className={`break-words text-sm leading-6 ${canEdit ? "md:hidden" : ""}`}>{project.description}</p>
         ) : null}
       </div>
 
@@ -135,6 +135,9 @@ async function ProjectDetail({
           Export hardcover PDF
         </Link>
       )}
+      {canEdit ? (
+        <p className="text-sm text-fg-secondary md:hidden">Project and member settings are read-only on phones.</p>
+      ) : null}
 
       {error ? (
         <p className="text-sm text-red-700 dark:text-red-400">
@@ -147,7 +150,7 @@ async function ProjectDetail({
       ) : null}
 
       {canEdit ? (
-        <form action={updateProject} className="flex flex-col gap-4">
+        <form action={updateProject} className="hidden flex-col gap-4 md:flex">
           <input type="hidden" name="slug" value={project.slug} />
           <label className="flex flex-col gap-1 text-sm">
             Name
@@ -167,16 +170,15 @@ async function ProjectDetail({
             Save
           </button>
         </form>
-      ) : (
-        <section className="flex flex-col gap-2">
-          <h2 className="text-sm font-medium">Books</h2>
-          <ul className="text-sm leading-6">
-            {attached.map((book) => (
-              <li key={book.id}>{book.title}</li>
-            ))}
-          </ul>
-        </section>
-      )}
+      ) : null}
+      <section className={`flex flex-col gap-2 ${canEdit ? "md:hidden" : ""}`}>
+        <h2 className="text-sm font-medium">Books</h2>
+        <ul className="text-sm leading-6">
+          {attached.map((book) => (
+            <li key={book.id}>{book.title}</li>
+          ))}
+        </ul>
+      </section>
 
       <section className="flex flex-col gap-3">
         <h2 className="text-sm font-medium">People</h2>
@@ -193,7 +195,7 @@ async function ProjectDetail({
                 </span>
                 {isOwner && memberRole !== "owner" ? (
                   <>
-                    <form action={changeMemberRole} className="flex items-center gap-2">
+                    <form action={changeMemberRole} className="hidden items-center gap-2 md:flex">
                       <input type="hidden" name="slug" value={project.slug} />
                       <input type="hidden" name="userId" value={memberId} />
                       <select name="role" defaultValue={memberRole} className={fieldClass}>
@@ -202,7 +204,7 @@ async function ProjectDetail({
                       </select>
                       <button type="submit">Change</button>
                     </form>
-                    <form action={removeMember}>
+                    <form action={removeMember} className="hidden md:block">
                       <input type="hidden" name="slug" value={project.slug} />
                       <input type="hidden" name="userId" value={memberId} />
                       <button type="submit">Remove</button>
@@ -215,16 +217,27 @@ async function ProjectDetail({
         </ul>
       </section>
 
+      {attached.length > 0 && (
+        <section className="flex flex-col gap-2">
+          <h2 className="text-sm font-medium">Project commentary</h2>
+          {attached.map((book) => (
+            <Link key={book.id} className="inline-flex min-h-11 items-center underline" href={`/projects/${slug}/commentary/${book.osisCode}/1`}>
+              Read {book.title} with project commentary
+            </Link>
+          ))}
+        </section>
+      )}
+
       {isOwner ? (
         <section className="flex flex-col gap-4">
-          <h2 className="text-sm font-medium">Invite</h2>
-          <p className="text-sm leading-6 text-zinc-600 dark:text-zinc-400">
+          <h2 className="text-sm font-medium">Invites</h2>
+          <p className="hidden text-sm leading-6 text-zinc-600 md:block dark:text-zinc-400">
             No email is sent. Copy the link and give it to them, or wait until they register or
             log in with this address. The invite is accepted automatically when that email signs in.
           </p>
-          <form action={inviteMember} className="flex flex-col gap-3 sm:flex-row sm:items-end">
+          <form action={inviteMember} className="hidden flex-wrap items-end gap-3 md:flex">
             <input type="hidden" name="slug" value={project.slug} />
-            <label className="flex flex-1 flex-col gap-1 text-sm">
+            <label className="flex min-w-0 flex-1 flex-col gap-1 text-sm">
               Email
               <input name="email" type="email" required className={fieldClass} />
             </label>
@@ -240,7 +253,7 @@ async function ProjectDetail({
             </button>
           </form>
           {invited ? (
-            <div className="flex flex-col gap-2 rounded border border-zinc-200 p-3 dark:border-zinc-800">
+            <div className="hidden flex-col gap-2 rounded border border-zinc-200 p-3 md:flex dark:border-zinc-800">
               <p className="text-sm">Give them this link:</p>
               <input readOnly value={invited} className={fieldClass} />
               <CopyLink url={invited} />
@@ -248,11 +261,11 @@ async function ProjectDetail({
           ) : null}
           <ul className="flex flex-col gap-2">
             {(invites ?? []).map((invite) => (
-              <li key={invite.id} className="flex items-center justify-between gap-3 text-sm">
-                <span>
+              <li key={invite.id} className="flex min-w-0 items-center justify-between gap-3 text-sm">
+                <span className="min-w-0 [overflow-wrap:anywhere]">
                   {invite.email} · {invite.role === "editor" ? "Edit" : "View"}
                 </span>
-                <form action={revokeInvite}>
+                <form action={revokeInvite} className="hidden shrink-0 md:block">
                   <input type="hidden" name="slug" value={project.slug} />
                   <input type="hidden" name="inviteId" value={String(invite.id)} />
                   <button type="submit">Revoke</button>

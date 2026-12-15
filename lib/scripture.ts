@@ -30,6 +30,15 @@ function readBookFile(book: CatalogBook): BookFile {
   return parsed;
 }
 
+/** SEO reads only committed public source text, never a user's project or library. */
+export function publicBooks(): readonly CatalogBook[] {
+  return catalog().books;
+}
+
+export function publicOpeningVerse(book: CatalogBook, chapter: number) {
+  return readBookFile(book).verses.find((verse) => verse.chapter === chapter) ?? null;
+}
+
 export function findCatalogBook(bookParam: string): CatalogBook | null {
   const needle = bookParam.trim().toLowerCase();
   return (

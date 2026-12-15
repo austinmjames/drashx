@@ -90,7 +90,7 @@ export default async function ProfilePage({
       </form>
       <div className="flex flex-col gap-2">
         <Link href="/settings" className={accountSecondaryButtonClass}>
-          Reader settings
+          Settings
         </Link>
         <form action="/auth/sign-out" method="post">
           <button type="submit" className={`${accountSecondaryButtonClass} w-full`}>
