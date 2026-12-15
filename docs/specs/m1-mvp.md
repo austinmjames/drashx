@@ -537,11 +537,11 @@ The export preview shows the estimated page count for the chosen size, margins, 
 
 These were not separate items in the previous roadmap. Each one is backlog.
 
-## #040 — Remove Austinmjames from attributions data
+## #040 — Remove the personal project record from attributions
 
-`[1][p1] [Backlog] #040 (x1): Remove Austinmjames from attributions data`
+`[1][p1] [Done] #040 (x1): Remove the personal project record from attributions`
 
-**Scope.** Remove the project record from the attributions data/view that exposes the personal GitHub username "Austinmjames".
+**Shipped.** Remove the redundant personal project record from the public Attributions page and its seeded database record while retaining every third-party credit, license, and acceptance requirement.
 
 ## #041 — Mute Hebrew prefixes and suffixes on cards
 

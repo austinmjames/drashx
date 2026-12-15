@@ -5,6 +5,7 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 ## December 15, 2026
 
 ### Reader, project studio, and QA
+- [#18](https://github.com/austinmjames/drashx/pull/18): Removed the redundant personal project record from Attributions, both on the page and in the existing non-acceptance database document. Preserved third-party credit and license text, the document version, and legal acceptance requirements. Migration: `20261215053000_remove_attributions_project_record.sql`.
 - [#105](https://github.com/austinmjames/drashx/pull/105): Keep a neutral highlight on the selected word until the lexicon card or phone sheet is dismissed. Returning focus does not reopen the card or take focus from another control. Includes desktop light/dark and phone interaction coverage.
 - [#22](https://github.com/austinmjames/drashx/pull/22): The shared reader now uses the configured base translation first and falls back per verse when it is blank or missing. Regression coverage exercises precedence, partial coverage, whitespace, and no available translation. Restored the roadmap, milestone 1 spec, and changelog accidentally emptied in #20.
 - [#20](https://github.com/austinmjames/drashx/pull/20): Shipped matching Material 3 loading placeholders for Projects list, detail, creation, and Invite; aligned Browse. Verified slow-response fixtures at 390px and 1280px. Other loading surfaces remain in #002.
