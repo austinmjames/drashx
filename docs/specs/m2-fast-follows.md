@@ -177,13 +177,13 @@ These were not separate items in the previous roadmap. Each one is backlog.
 
 ## #063 — Static keyboard shortcut guide page
 
-`[2][p4] [Backlog] #063 (x1): Static keyboard shortcut guide page`
+`[2][p4] [Done:2026-12-15] #063 (x1): Static keyboard shortcut guide page`
 
 **Scope.** Create a static/markdown Keyboard Shortcut Guide documentation page listing all application shortcuts.
 
 ## #064 — Link both guides from Need Help
 
-`[2][p4] [Backlog] #064 (x1): Link both guides from Need Help`
+`[2][p4] [Done:2026-12-15] #064 (x1): Link both guides from Need Help`
 
 **Scope.** Link the User Guide and Keyboard Shortcut Guide inside the collapsible "Need Help" section in Settings.
 

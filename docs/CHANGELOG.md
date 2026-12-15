@@ -5,8 +5,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 ## December 15, 2026
 
 ### Reader, project studio, and QA
+- [#21](https://github.com/austinmjames/drashx/pull/21): Published the keyboard shortcut guide and linked both guides from Settings → Need Help. Verified the listed theme/layout keyboard chords against the shipped interface.
 
-- Added drag-to-reorder for commentary on a verse, with keyboard arrows and existing menu actions as alternatives. The server applies each order atomically and keeps it scoped to the authorized project and verse.
+- [#126](https://github.com/austinmjames/drashx/pull/126): Added drag-to-reorder for commentary on a verse, with keyboard arrows and existing menu actions as alternatives. The server applies each order atomically and keeps it scoped to the authorized project and verse.
 - Make reply writes discoverable with a visible Post reply action and Save reply for edits. Successful changes show a brief bottom toast, including on the phone’s commentary panel, rather than a persistent success box.
 - Commentary can expand to fill its pane without losing the draft. Formatting and Add footnote remain at the top; desktop scripture remains visible.
 - [#124](https://github.com/austinmjames/drashx/pull/124): Began the site-wide Material 3 application redesign with paired light/dark color roles, Roboto UI typography, filled/tonal buttons, a Material app bar and navigation, and revised reader, project, account and settings surfaces. Commentary actions moved into the card overflow; replies stay private in compact threads. The homepage redesign is intentionally last, with its existing content and captures intact.
@@ -28,7 +29,7 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 ### Public pages, navigation, and text coverage
 
 - The Material 3 audit now checks for fewer steps, clearer action hierarchy, and contextually useful controls. Removed a repeated project hint and hid unavailable reorder actions.
-- Applied Material 3 surfaces to pricing, legal/acceptance, invites, text discovery, word study, footer, and status notices without changing legal copy, billing, or permissions. The homepage’s existing design is unchanged.
+- [#125](https://github.com/austinmjames/drashx/pull/125): Applied Material 3 surfaces to pricing, legal/acceptance, invites, text discovery, word study, footer, and status notices without changing legal copy, billing, or permissions. The homepage’s existing design is unchanged.
 - Moved Supabase session initialization to the actual request boundary so authenticated prefetches no longer emit the prerender timing warning.
 - Replaced the homepage’s illustrative reader frame with desktop and dark-mode phone product screenshots, captured against isolated fictional commentary. A restrained blue tint frames the images only. Reader view settings and familiar commentary controls use icons with hover and accessible labels.
 - [#121](https://github.com/austinmjames/drashx/pull/121): Simplified the public catalog to one list of available collections and removed personal-library controls, reset prompts, and redundant signup/profile fields. Existing text links and stored legacy data are preserved. Public browsing no longer reads account library preferences.
@@ -46,5 +47,4 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 - Align the public privacy copy with retired library personalization in a separately reviewed legal update. This catalog change does not amend the legal text or trigger re-acceptance.
 
 - Facing layouts, additional print acceptance, and larger bookmaking features remain separate from the stacked export.
-- Help-menu links and the keyboard shortcut guide are separate work (#063 and #064).
 - Continue the remaining site-wide design review. Public corpus imports, expanded release media/brand distribution, and the remaining advanced commentary/export acceptance are separate work.

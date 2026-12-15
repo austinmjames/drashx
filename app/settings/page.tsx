@@ -46,9 +46,10 @@ async function SettingsBody() {
           )}
         </SettingsSection>
         <SettingsSection title="Need Help" icon={CircleHelp}>
-          <p className="text-sm leading-relaxed">
-            Open a chapter and choose Options to change how scripture is displayed. Use the reader search to jump to a verse, or select a Hebrew or Greek word to open word study.
-          </p>
+          <div className="flex flex-wrap gap-2">
+            <Link href="/help/user-guide" className={settingsLink}>User Guide</Link>
+            <Link href="/help/keyboard-shortcuts" className={settingsLink}>Keyboard shortcuts</Link>
+          </div>
         </SettingsSection>
         <SettingsSection title="Legal" icon={Scale}>
           <LegalSettings />
