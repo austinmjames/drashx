@@ -1,5 +1,5 @@
 import { loadExportData, loadExportProject } from "@/lib/project-export-data";
-import { parseExportOptions } from "@/lib/project-export-options";
+import { hasPrintableChapter, parseExportOptions } from "@/lib/project-export-options";
 import { sectionsForPrint } from "@/lib/project-export-content";
 import { composeProjectPdf, ExportCapacityError } from "@/lib/project-export-pdf";
 
@@ -36,10 +36,7 @@ export async function POST(request: Request, {params}: {params: Promise<{slug: s
       return error || !data ? reply({error:"Defaults could not be saved."},409) : reply({saved:true});
     }
     const project = await loadExportData(access.supabase,access.project,access.books,options);
-    project.chapters = project.chapters.filter(chapter =>
-      (options.commentary && (chapter.bookIntro || chapter.chapterIntro)) ||
-      chapter.verses.some(verse => (options.original && verse.original) || (options.translation && verse.translation) || (options.commentary && verse.notes.length)),
-    );
+    project.chapters = project.chapters.filter(chapter => hasPrintableChapter(chapter, options));
     if (!project.chapters.length) return reply({error:"No printable verses or notes match this range and selection."},422);
     const result = await composeProjectPdf(sectionsForPrint(project,options),options);
     if (!result.pdf) return reply({pageCount:result.pageCount,warning:result.warning,notices:project.notices});

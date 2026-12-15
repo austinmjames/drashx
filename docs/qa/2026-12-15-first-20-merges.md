@@ -19,6 +19,6 @@
 - Settings showed **Edit profile** under Profile and **Manage account** under Account, but both opened the same screen. The owner clarified the distinction: Account is the one destination for private name, email and password settings. Public Profile is separate; do not redirect that section to private account details.
 - Preserve the gray selected-verse background, keyboard-only number outline, and single project reader. Keep the compact disclosure for planned Pro features instead of adding upgrade prompts to working controls.
 
-**Follow-up:** The export preview did not count Chapter Introductions in chapters with no otherwise printable verses or verse notes. The issue is tracked separately and is not a completed fix in this report.
+**Follow-up:** The export preview did not count Chapter Introductions in chapters with no otherwise printable verses or verse notes. The follow-up keeps chapters with printable introductions, including when the annotated-only filter removes all verse rows. The regression covers article-only, empty, and commentary-disabled exports.
 
 The next scheduled batch starts with merge 21. Book pages is a separate release and is not included in this range.

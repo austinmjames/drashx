@@ -77,3 +77,16 @@ export function parseExportOptions(value: unknown, books: ExportBook[], restorin
     fields: Object.fromEntries(EXPORT_FIELDS.map(key => [key, (meta[key] as string).trim()])) as ExportFields,
   };
 }
+
+
+export function hasPrintableChapter(chapter: {
+  bookIntro?: unknown;
+  chapterIntro?: unknown;
+  chapterIntros?: readonly unknown[];
+  verses: readonly {original: string; translation: string; notes: readonly unknown[]}[];
+}, options: Pick<ExportOptions, "commentary" | "original" | "translation">): boolean {
+  return Boolean(options.commentary && (chapter.bookIntro || chapter.chapterIntro || chapter.chapterIntros?.length)) ||
+    chapter.verses.some(verse => Boolean(
+      (options.original && verse.original) || (options.translation && verse.translation) || (options.commentary && verse.notes.length),
+    ));
+}

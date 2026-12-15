@@ -5,6 +5,7 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 ## December 15, 2026
 
 ### Reader, project studio, and QA
+- Fixed an export edge case found in the first audit: a chapter with a pinned introduction no longer disappears from a commentary-only PDF when no verses have notes. Private introduction review notes are still excluded.
 - Added a separate, opt-in public Profile. It supports a display name, image, bio, status, primary language, author and organization sites, individually disclosed religion/denomination, selected project titles, and 18 selectable study interests. Religious dropdowns support dependent traditions and custom entries. Updated only the Privacy Policy version to explain publication and redaction; Account identity and project contents stay private.
 - Separated the private Account screen from public Profile settings. Account shows the sign-in email and full name and offers a password change that requires the current password. Removed the duplicate account destination from Settings.
 - Removed the duplicate keyboard shortcut labels next to Theme and Layout in Reader options. Both shortcuts still work; the Keyboard Shortcut Guide remains in Settings → Need Help.
