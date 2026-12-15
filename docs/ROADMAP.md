@@ -14,7 +14,7 @@
 [1][p2] [Planned] #018 (x1): Reorder commentaries live across sessions
 [1][p2] [Done:2026-12-15] #019 (x1): Edit project English without reseed loss
 [1][p2] [In Progress] #020 (x1): Footnotes on project verse translations
-[1][p2] [Planned] #021 (x1): Front and back matter pages
+[1][p2] [In Progress] #021 (x1): Front and back matter pages
 [1][p2] [Planned] #022 (x1): References to appendix and book pages
 [1][p2] [Planned] #023 (x1): Broken reference marks and resolver
 [1][p2] [Backlog] #041 (x1): Mute Hebrew prefixes and suffixes on cards

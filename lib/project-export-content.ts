@@ -46,7 +46,8 @@ function richHtml(node: RichNode, text: (value: string) => string, depth = 0): s
   }
   const children = (Array.isArray(node.content) ? node.content : []).map(child => richHtml(child, text, depth + 1)).join("");
   const tag = node.type === "heading" ? "h3" : node.type && Object.hasOwn(tags, node.type) ? tags[node.type as keyof typeof tags] : undefined;
-  return tag ? `<${tag}>${children}</${tag}>` : children;
+  const direction = tag === "p" && node.attrs?.dir === "rtl" ? ' dir="rtl"' : "";
+  return tag ? `<${tag}${direction}>${children}</${tag}>` : children;
 }
 
 function prose(body: string, doc: unknown, footnotes: Note[] = []): PrintBlock[] {
@@ -84,16 +85,26 @@ export function sectionsForPrint(data: ExportData, options: ExportOptions): Prin
     options.translation && sources.has("grc") && "Base English for the New Testament: World English Bible, public domain.",
   ].filter((credit): credit is string => Boolean(credit)).map(credit => ({ html: `<p>${escapePrint(credit)}</p>`, notes: [] }));
   const sections: PrintSection[] = [
-    title ? {...matter(title), folio:"none", startOnRecto:true} : {
-      title:f.title || data.title, folio:"none", startOnRecto:true,
+    ...(!title ? [{
+      title:f.title || data.title, folio:"none" as const, startOnRecto:true,
       blocks:[{html:`<div class="title-page"><h1>${isolatedText(f.title || data.title)}</h1>${[f.subtitle,f.author,f.translator && `Translated by ${f.translator}`,f.edition,f.publisher,f.year].filter(Boolean).map(t=>`<p>${isolatedText(t)}</p>`).join("")}</div>`,notes:[]}],
-    },
-    copyright ? {...matter(copyright), folio:"none", startOnRecto:false, blocks:[...matter(copyright).blocks,...credits]} : {
-      title:"Copyright", folio:"none", startOnRecto:false,
+    }] : []),
+    ...(!copyright ? [{
+      title:"Copyright", folio:"none" as const, startOnRecto:false,
       blocks:[{html:`<h1>Copyright</h1>${[[f.year,f.copyrightHolder].filter(Boolean).join(" "),f.isbn && `ISBN ${f.isbn}`,f.rights].filter(Boolean).map(t=>`<p>${isolatedText(t)}</p>`).join("")}`,notes:[]},...credits],
-    },
-    ...front.filter(p=>p !== title && p !== copyright).map(matter),
+    }] : []),
+    ...front.map(p => {
+      const section = matter(p);
+      if (p === title) return { ...section, folio: "none" as const };
+      if (p === copyright) return { ...section, folio: "none" as const, blocks: [...section.blocks, ...credits] };
+      return section;
+    }),
   ];
+  if (title && !copyright) {
+    const [generatedCopyright] = sections.splice(0, 1);
+    const titlePosition = front.indexOf(title);
+    sections.splice(titlePosition + 1, 0, generatedCopyright);
+  }
   if (options.commentary && data.projectIntro) {
     sections.push({title:data.projectIntro.title || "Introduction",folio:"roman",startOnRecto:true,blocks:introduction(data.projectIntro,"Introduction")});
   }

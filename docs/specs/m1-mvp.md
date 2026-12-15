@@ -273,7 +273,9 @@ Translation footnotes get a new table, `translation_footnotes`, shaped like `com
 
 ## #021 — Front and back matter pages
 
-`[1][p2] [Planned] #021 (x1): Front and back matter pages`
+`[1][p2] [In Progress] #021 (x1): Front and back matter pages`
+
+**First release.** The project Book pages workspace supports ordered text pages, footnotes, reader navigation, and the stacked hardcover PDF. The first editor uses a plain-text formatting entry; shared rich-text controls, image uploads, and image print checks remain open.
 
 ## R5b — Front and back matter pages
 

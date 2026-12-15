@@ -4,7 +4,7 @@ import { projectResumeCookie } from "@/lib/project-resume";
 import { ProjectLoading } from "@/app/components/project-loading";
 import { RedirectSuccessToast } from "@/app/components/action-toast";
 import { StatusNotice } from "@/app/components/status-notice";
-import { BookOpen, FileDown, Pencil } from "lucide-react";
+import { BookOpen, FileDown, Files, Pencil } from "lucide-react";
 import { accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
@@ -120,6 +120,9 @@ async function ProjectDetail({
         <div className="flex flex-wrap gap-2">
           <Link className={accountSecondaryButtonClass} href={projectPassageHref(slug, "genesis", 1)}>
             <BookOpen aria-hidden="true" className="size-4 shrink-0" /> Open project reader
+          </Link>
+          <Link href={`/projects/${slug}/book-pages`} className={accountSecondaryButtonClass}>
+            <Files aria-hidden="true" className="size-4" /> Book pages
           </Link>
           <Link href={`/projects/${slug}/export`} className={`${accountSecondaryButtonClass} hidden md:inline-flex`}>
             <FileDown aria-hidden="true" className="size-4" /> Export PDF
