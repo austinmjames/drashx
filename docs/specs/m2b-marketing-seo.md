@@ -34,13 +34,13 @@ Added Dec 12, 2026 (Austin). Ship early. It's cheap, and every public chapter pa
 
 ## #012 — Logo, favicon, and brand basics
 
-`[2b][p2] [In Progress] #012 (x1): Logo, favicon, and brand basics`
+`[2b][p2] [Done] #012 (x1): Logo, favicon, and brand basics`
 
 ## R2h — Logo, favicon and brand basics
 
 Added Dec 12, 2026 (Austin). Early, because the social profiles, link preview cards (R2g) and marketing page (L0) all need it.
 
-**Status.** The DX header mark, favicon, and touch icon are live; complete remaining asset distribution and brand sheet separately.
+**Shipped.** The existing monochrome DX header mark, favicon, and touch icon now have matching 192px and 512px app icons, a web app manifest, and [brand usage notes](../BRAND.md). Homepage redesign and offline reading are separate.
 
 **Scope.** A standalone DrashX DX monogram (no wordmark in product surfaces), a favicon and app icon set, and a small brand sheet.
 

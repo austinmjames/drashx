@@ -48,7 +48,7 @@
 [2][p4] [Done:2026-12-15] #064 (x1): Link both guides from Need Help
 [2][p4] [Backlog] #065 (x1): Remove inline shortcut hint labels
 [2b][p2] [Planned] #010 (x1): SEO, analytics, previews, and monitoring
-[2b][p2] [In Progress] #012 (x1): Logo, favicon, and brand basics
+[2b][p2] [Done] #012 (x1): Logo, favicon, and brand basics
 [2b][p2] [In Progress] #025 (x1): Marketing homepage with product captures
 [2b][p2] [Planned] #026 (x2): Reserve handles and footer social links
 [2b][p3] [Planned] #015 (x1): Share commentary to social platforms
