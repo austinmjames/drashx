@@ -47,25 +47,25 @@ Added Dec 12, 2026 (Austin).
 
 **Schema and architecture.** Add `full_name` and `religion` to `profiles` (create `profiles` if R1 kept names only in auth metadata), with RLS so users read and edit only their own row, plus the names of people they share a project with. The sign-up form writes `full_name` into auth metadata and a trigger copies it to `profiles`. Legacy religion values remain private and are not overwritten by a display name change.
 
-## #039 — iOS-style black and white UI refresh
+## #039 — Material 3 redesign across published routes
 
-`[2][p2] [In Progress] #039 (x1): iOS-style black and white UI refresh`
+`[2][p2] [In Progress] #039 (x1): Material 3 redesign across published routes`
 
-**Status.** Home, account entry, pricing, legal, reader, mobile navigation and project studio have shipped initial passes. Continue the published-route audit before marking the rollout complete.
+**Status.** The Material 3 rollout replaces the earlier iOS design. Update the functional app first. Redesign the standalone marketing homepage last, after the other listed work is complete.
 
-**Scope.** iOS-style black and white UI refresh: settings sliders, icon-driven pill controls, mobile-only layout options, word card sections titled Pronunciation, Structure, Gloss, References.
+**Scope.** Apply Material 3 light and dark roles, typography, shapes, state layers, and icon-led controls to the shared shell and every application surface. Preserve existing access controls, deep links, Hebrew/Greek typography, mobile stacked scripture, and commentary editing.
 
 **Acceptance.**
 
-- Settings use sliders.
-- Controls that are pills are icon-driven.
-- Layout options that apply only on a phone stay on the phone layout.
-- Word card sections are titled Pronunciation, Structure, Gloss, and References.
-- The refresh stays black and white. It does not add a decorative hue.
+- Top app bar: DX icon, passage search, project dropdown, and desktop Profile.
+- Use filled primary buttons, tonal secondary actions, and native icon controls where familiar, with visible keyboard focus and touch-sized targets.
+- Use distinct surface containers for navigation, lists, cards, menus and dialogs. Avoid applying accent blue to reading content.
+- Verify every published route in light/dark at phone, tablet, and desktop widths, including working flows and accessible names. Keep verse selection as neutral gray only.
+- Update marketing pages and their screenshots in the last homepage release; preserve the current page until then.
 
-## #083 — Review design and remove redundant UI every 20 main merges
+## #083 — Review Material 3 and remove redundant UI every 20 main merges
 
-`[2][p2] [In Progress] #083 (x1): Review design and remove redundant UI every 20 main merges`
+`[2][p2] [In Progress] #083 (x1): Review Material 3 and remove redundant UI every 20 main merges`
 
 **Acceptance.** Review core and changed flows after each batch of 20 merged main PRs, in addition to normal release checks. Check phone/tablet/desktop, dark and light, keyboard and focus, tap targets, zoom/overflow, reduced motion, and Hebrew RTL. Track defects, fix and retest them, and remove duplicate controls or steps without deleting user data or cutting necessary routes. Maintain the [changelog](../CHANGELOG.md) for GrokBot.
 

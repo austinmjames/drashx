@@ -5,6 +5,7 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 ## December 15, 2026
 
 ### Reader, project studio, and QA
+- Began the site-wide Material 3 application redesign with paired light/dark color roles, Roboto UI typography, filled/tonal buttons, a Material app bar and navigation, and revised reader, project, account and settings surfaces. Commentary actions moved into the card overflow; replies stay private in compact threads. The homepage redesign is intentionally last, with its existing content and captures intact.
 - [#19](https://github.com/austinmjames/drashx/pull/19): Published the User Guide for the shared reader, top-bar project menu, same-passage creation, translation editing and commentary permissions. Help-menu links remain separate.
 - The home page shows Start writing to reopen the last authorized project and passage in this browser. View-only members see Open project; people without a project see Start a project.
 - Simplified the top bar to the DX mark, verse search, and an icon-led projects dropdown with switching and creation. Desktop retains a separate Profile icon for account options. Reader chapter and view settings stay in their own toolbar.

@@ -1,8 +1,9 @@
 import { RememberProject } from "@/app/components/remember-project";
 import { projectResumeCookie } from "@/lib/project-resume";
+import { Skeleton } from "@/app/components/skeleton";
 import { StatusNotice } from "@/app/components/status-notice";
 import { BookOpen, Pencil } from "lucide-react";
-import { accountSecondaryButtonClass } from "@/app/components/account-fields";
+import { accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
@@ -19,8 +20,7 @@ import { NotConfigured } from "@/app/components/not-configured";
 import { supabaseEnv } from "@/lib/supabase/env";
 import { currentUser } from "@/lib/supabase/server";
 
-const fieldClass =
-  "rounded border border-zinc-300 px-3 py-2 text-sm dark:border-zinc-700 dark:bg-zinc-950";
+const fieldClass = accountControlClass;
 
 export default function ProjectPage({
   params,
@@ -30,7 +30,7 @@ export default function ProjectPage({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   return (
-    <Suspense fallback={<main className="mx-auto w-full max-w-2xl px-6 py-16">Loading…</main>}>
+    <Suspense fallback={<main className="mx-auto grid w-full max-w-2xl gap-4 px-6 py-16" aria-busy="true"><Skeleton className="h-10 w-48" /><Skeleton className="h-12 w-40 rounded-full" /><Skeleton className="h-36 w-full rounded-2xl" /></main>}>
       <ProjectDetail params={params} searchParams={searchParams} />
     </Suspense>
   );
@@ -100,7 +100,7 @@ async function ProjectDetail({
           All projects
         </Link>
         <h1 className="break-words text-2xl font-semibold">{project.title}</h1>
-        <p className="text-sm capitalize text-zinc-500">{role}</p>
+        <p className="text-sm capitalize text-fg-secondary">{role}</p>
         {project.description ? (
           <p className={`break-words text-sm leading-6 ${canEdit ? "md:hidden" : ""}`}>{project.description}</p>
         ) : null}

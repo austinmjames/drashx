@@ -1,5 +1,6 @@
 "use client";
 
+import { Search } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 import { useId, useRef, useState } from "react";
 import { useOverlayScroll } from "@/app/components/use-overlay-scroll";
@@ -37,6 +38,7 @@ export function ReferenceSearch() {
       <label className="sr-only" htmlFor={`${listId}-input`}>
         Jump to a passage
       </label>
+      <Search aria-hidden="true" className="pointer-events-none absolute start-3.5 top-3.5 size-5 text-fg-secondary" />
       <input
         id={`${listId}-input`}
         value={query}
@@ -65,7 +67,7 @@ export function ReferenceSearch() {
           id={listId}
           role="listbox"
           ref={listRef}
-          className="dx-scroll absolute z-50 mt-1 max-h-72 w-full overflow-auto rounded-2xl border border-border-strong bg-surface shadow-lg"
+          className="dx-scroll absolute z-50 mt-1 max-h-72 w-full overflow-auto rounded-2xl bg-md-dialog p-1 shadow-lg ring-1 ring-border-subtle"
         >
           {hits.map((hit) => (
               <li

@@ -4,7 +4,7 @@ import { projectPassageHref } from "@/lib/project-passage";
 import { Reader } from "@/app/read/[book]/[chapter]/reader";
 import { parseVerseQuery } from "@/lib/reader-types";
 import { StatusNotice } from "@/app/components/status-notice";
-import { ArrowDown, ArrowUp, Check, ChevronDown, FilePenLine, MessageCircle, Pencil, RotateCcw, Save, Trash2, UserRound } from "lucide-react";
+import { ArrowDown, ArrowUp, Check, ChevronDown, FilePenLine, MessageCircle, Pencil, RotateCcw, Save, Send, Trash2, UserRound } from "lucide-react";
 import { accountButtonClass, accountControlClass, accountSecondaryButtonClass, ProfileInitials } from "@/app/components/account-fields";
 import { Fragment, Suspense, type ReactNode } from "react";
 import { notFound } from "next/navigation";
@@ -12,6 +12,7 @@ import { ReaderSkeleton } from "@/app/components/reader-skeleton";
 import { commentaryDocument, type CommentaryNode } from "@/lib/commentary-document";
 import { parseReference } from "@/lib/references";
 import { loadChapter, pickerDivisions } from "@/lib/scripture";
+import { CommentaryCard } from "./commentary-card";
 import { ReferencePreview } from "./reference-preview";
 import { writeCommentary } from "./actions";
 import { StudioActionForm, StudioEditor } from "./studio-editor";
@@ -20,10 +21,12 @@ import { mutateStudio, type StudioResult } from "./studio-actions";
 import { commentaryReaderContext, type CommentaryRoute } from "./context";
 
 type Footnote = { sort_order: number; body: string };
-type Reply = { id: number; author_id: string; body: string; resolved_at: string | null };
+type Reply = { id: number; author_id: string; body: string; created_at: string; resolved_at: string | null };
 type Entry = { id: number; author_id: string; project_commentary_discussions: Reply[]; verse_id: number; end_verse_id: number | null; kind: string; title: string | null; body: string; body_doc: CommentaryNode | null; commentary_footnotes: Footnote[] };
 type Introduction = { title?: string; body: string; body_doc: CommentaryNode | null };
 const control = accountSecondaryButtonClass;
+const menuRow = "flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-start text-sm font-medium hover:bg-surface-elevated focus-visible:outline-2 focus-visible:outline-focus-ring disabled:opacity-45";
+const replyControl = "inline-flex size-11 shrink-0 items-center justify-center rounded-full text-fg-secondary-elevated hover:bg-surface-elevated focus-visible:outline-2 focus-visible:outline-focus-ring";
 const summary = `${control} w-fit max-w-full cursor-pointer list-none py-2 text-left [&::-webkit-details-marker]:hidden`;
 const ascending = (a: Footnote, b: Footnote) => a.sort_order - b.sort_order;
 
@@ -143,35 +146,43 @@ function ReplyCard({ action, reply, commentary, verse, me, isOwner, initials }:
   const canEdit = reply.author_id === me;
   const canDelete = canEdit || isOwner;
   const canResolve = commentary.author_id === me;
-  return <li className="grid min-w-0 gap-2 rounded-xl border border-border-strong bg-surface-elevated p-2.5">
-    <Avatar id={reply.author_id} me={me} initials={initials} />
-    {reply.resolved_at && <span className="inline-flex items-center gap-1 text-xs font-semibold"><Check aria-hidden="true" className="size-4 text-status-confirm" /> Resolved</span>}
-    <p className="whitespace-pre-wrap wrap-anywhere text-sm">{reply.body}</p>
-    {canEdit && <details>
-      <summary className={`${summary} min-w-11 justify-center px-0`} aria-label="Edit reply" title="Edit reply"><Pencil aria-hidden="true" className="size-4" /></summary>
-      <StudioActionForm action={action} className="mt-2">
-        <StudioFields verse={verse} entry={commentary.id} op="edit-reply" />
-        <input type="hidden" name="reply" value={reply.id} />
-        <label className="grid gap-1 text-sm">Reply text<textarea name="comment" rows={3} required maxLength={4000}
-          defaultValue={reply.body} className={`${accountControlClass} py-2`} /></label>
-        <button className={`${accountButtonClass} w-fit`} type="submit"><Save aria-hidden="true" className="size-4" /> Save reply</button>
-      </StudioActionForm>
-    </details>}
-    {(canDelete || canResolve) && <div className="flex flex-wrap gap-2">
-      {canResolve && <StudioActionForm action={action}>
-        <StudioFields verse={verse} entry={commentary.id} op="resolve-reply" />
-        <input type="hidden" name="reply" value={reply.id} />
-        <input type="hidden" name="resolution" value={reply.resolved_at ? "reopen" : "resolve"} />
-        <button type="submit" className={`${control} min-w-11 px-0`} aria-label={reply.resolved_at ? "Reopen reply" : "Resolve reply"} title={reply.resolved_at ? "Reopen reply" : "Resolve reply"}>
-          {reply.resolved_at ? <RotateCcw aria-hidden="true" className="size-4" /> : <Check aria-hidden="true" className="size-4" />}
-        </button>
-      </StudioActionForm>}
-      {canDelete && <StudioActionForm action={action} confirm="Delete this reply?">
-        <StudioFields verse={verse} entry={commentary.id} op="delete-reply" />
-        <input type="hidden" name="reply" value={reply.id} />
-        <button type="submit" className={`${control} min-w-11 px-0`} aria-label="Delete reply" title="Delete reply"><Trash2 aria-hidden="true" className="size-4" /></button>
-      </StudioActionForm>}
-    </div>}
+  const posted = reply.created_at && new Date(reply.created_at);
+  return <li className="grid min-w-0 gap-1 border-b border-border-subtle py-2 last:border-b-0">
+    <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+      <Avatar id={reply.author_id} me={me} initials={initials} />
+      {posted && Number.isFinite(posted.getTime()) && <time dateTime={reply.created_at} className="text-xs text-fg-secondary">· {new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", timeZone: "UTC" }).format(posted)}</time>}
+      {reply.resolved_at && <span className="inline-flex items-center gap-1 text-xs font-semibold text-fg-secondary">
+        <Check aria-hidden="true" className="size-4 text-status-confirm" /> Resolved
+      </span>}
+    </div>
+    <div className="ms-10 grid min-w-0 gap-1">
+      <p className="whitespace-pre-wrap wrap-anywhere text-sm">{reply.body}</p>
+      {(canEdit || canDelete || canResolve) && <div className="flex min-w-0 flex-wrap items-start gap-1">
+        {canEdit && <details className="max-w-full">
+          <summary className={`${replyControl} cursor-pointer list-none [&::-webkit-details-marker]:hidden`} aria-label="Edit reply" title="Edit reply"><Pencil aria-hidden="true" className="size-4" /></summary>
+          <StudioActionForm action={action}>
+            <StudioFields verse={verse} entry={commentary.id} op="edit-reply" />
+            <input type="hidden" name="reply" value={reply.id} />
+            <label className="grid gap-1 text-sm">Reply text<textarea name="comment" rows={3} required maxLength={4000}
+              defaultValue={reply.body} className={`${accountControlClass} py-2`} /></label>
+            <button className={`${accountButtonClass} w-fit`} type="submit"><Save aria-hidden="true" className="size-4" /> Save reply</button>
+          </StudioActionForm>
+        </details>}
+        {canResolve && <StudioActionForm action={action}>
+          <StudioFields verse={verse} entry={commentary.id} op="resolve-reply" />
+          <input type="hidden" name="reply" value={reply.id} />
+          <input type="hidden" name="resolution" value={reply.resolved_at ? "reopen" : "resolve"} />
+          <button type="submit" className={replyControl} aria-label={reply.resolved_at ? "Reopen reply" : "Resolve reply"} title={reply.resolved_at ? "Reopen reply" : "Resolve reply"}>
+            {reply.resolved_at ? <RotateCcw aria-hidden="true" className="size-4" /> : <Check aria-hidden="true" className="size-4" />}
+          </button>
+        </StudioActionForm>}
+        {canDelete && <StudioActionForm action={action} confirm="Delete this reply?">
+          <StudioFields verse={verse} entry={commentary.id} op="delete-reply" />
+          <input type="hidden" name="reply" value={reply.id} />
+          <button type="submit" className={replyControl} aria-label="Delete reply" title="Delete reply"><Trash2 aria-hidden="true" className="size-4" /></button>
+        </StudioActionForm>}
+      </div>}
+    </div>
   </li>;
 }
 
@@ -219,7 +230,7 @@ async function ProjectCommentary({ params, searchParams }: { params: Promise<Com
   const verseIds = [...ids.values()];
   const sectionIds = (sections?.data ?? []).map(({ id }) => id);
   const [comments, translations, translationsNotes, portions, profiles] = await Promise.all([
-    verseIds.length ? supabase.from("commentaries").select("id,author_id,verse_id,end_verse_id,kind,title,body,body_doc,commentary_footnotes(sort_order,body),project_commentary_discussions(id,author_id,body,resolved_at)").eq("project_id", project.id).in("verse_id", verseIds).order("sort_order").order("id") : null,
+    verseIds.length ? supabase.from("commentaries").select("id,author_id,verse_id,end_verse_id,kind,title,body,body_doc,commentary_footnotes(sort_order,body),project_commentary_discussions(id,author_id,body,created_at,resolved_at)").eq("project_id", project.id).in("verse_id", verseIds).order("sort_order").order("id") : null,
     verseIds.length ? supabase.from("project_verse_translations").select("verse_id,body,is_edited").eq("project_id", project.id).in("verse_id", verseIds) : null,
     verseIds.length ? supabase.from("project_verse_translation_footnotes").select("verse_id,sort_order,body").eq("project_id", project.id).in("verse_id", verseIds) : null,
     sectionIds.length ? supabase.from("parashah_introductions").select("section_id,body,body_doc").eq("project_id", project.id).in("section_id", sectionIds) : null,
@@ -247,50 +258,52 @@ async function ProjectCommentary({ params, searchParams }: { params: Promise<Com
         const replies = [...(entry.project_commentary_discussions ?? [])].sort((a, b) => a.id - b.id);
         const doc = entry.body_doc ?? commentaryDocument(entry.body);
         const anchor = `commentary-${entry.id}`;
-        return <article key={entry.id} id={anchor} className="grid min-w-0 gap-3 rounded-2xl border border-border-strong bg-surface p-3 sm:p-4">
-          <Avatar id={entry.author_id} me={user.id} initials={avatarIds.get(entry.author_id)} />
-          <h3 className="wrap-anywhere font-semibold">{entry.title || "Commentary"}
+        return <CommentaryCard key={entry.id} id={anchor}
+          avatar={<Avatar id={entry.author_id} me={user.id} initials={avatarIds.get(entry.author_id)} />}
+          heading={<h3 className="wrap-anywhere font-semibold">{entry.title || "Commentary"}
             {entry.end_verse_id != null && <span className="text-sm text-fg-secondary"> · Verses {verse.number}–{verseRows?.find(row => row.id === entry.end_verse_id)?.number ?? verse.number}</span>}
-          </h3>
-          <Rich node={doc} anchor={anchor} notes={entry.commentary_footnotes} project={route.slug} />
-          <Footnotes notes={entry.commentary_footnotes} anchor={anchor} />
-          {canEdit && <div className="grid gap-2">
-            <div className="flex flex-wrap gap-2">
-              {[-1, 1].map(delta => {
-                const label = delta < 0 ? "Move commentary up" : "Move commentary down";
-                const Icon = delta < 0 ? ArrowUp : ArrowDown;
-                return <StudioActionForm key={delta} action={studio}>
-                  <StudioFields verse={verseId} entry={entry.id} op="move" />
-                  <input type="hidden" name="delta" value={delta} />
-                  <button type="submit" aria-label={label} title={label} disabled={delta < 0 ? index === 0 : index === entries.length - 1}
-                    className={`${control} min-w-11 px-0 disabled:opacity-40`}><Icon aria-hidden="true" className="size-4" /></button>
-                </StudioActionForm>;
-              })}
-              <StudioActionForm action={studio} confirm="Delete this commentary and its replies?">
-                <StudioFields verse={verseId} entry={entry.id} op="delete" />
-                <button type="submit" className={`${control} min-w-11 px-0`} aria-label="Delete commentary" title="Delete commentary"><Trash2 aria-hidden="true" className="size-4" /></button>
-              </StudioActionForm>
-            </div>
-            <StudioEditor action={studio} op="commentary" verse={verseId} entry={entry.id} document={doc}
-              title={entry.title ?? undefined} style={entry.kind} end={verseRows?.find(row => row.id === entry.end_verse_id)?.number}
-              footnotes={entry.commentary_footnotes} label="Edit commentary" />
-          </div>}
-          <details className="group grid gap-2 border-t border-border-subtle pt-2">
-            <summary className={summary} aria-label={`Replies (${replies.length})`} title="Replies"><MessageCircle aria-hidden="true" className="size-4" /> <span aria-hidden="true">{replies.length}</span></summary>
-            <ul className="my-2 grid gap-2">
+          </h3>}
+          body={<><Rich node={doc} anchor={anchor} notes={entry.commentary_footnotes} project={route.slug} />
+            <Footnotes notes={entry.commentary_footnotes} anchor={anchor} /></>}
+          editor={canEdit ? {
+            action: studio, op: "commentary", verse: verseId, entry: entry.id, document: doc,
+            title: entry.title ?? undefined, style: entry.kind, end: verseRows?.find(row => row.id === entry.end_verse_id)?.number,
+            footnotes: entry.commentary_footnotes, label: "Edit commentary",
+          } : undefined}
+          actions={canEdit && <>
+            {[-1, 1].map(delta => {
+              const label = delta < 0 ? "Move commentary up" : "Move commentary down";
+              const Icon = delta < 0 ? ArrowUp : ArrowDown;
+              return <StudioActionForm key={delta} action={studio}>
+                <StudioFields verse={verseId} entry={entry.id} op="move" />
+                <input type="hidden" name="delta" value={delta} />
+                <button type="submit" disabled={delta < 0 ? index === 0 : index === entries.length - 1}
+                  className={menuRow}><Icon aria-hidden="true" className="size-4 shrink-0" /> {label}</button>
+              </StudioActionForm>;
+            })}
+            <StudioActionForm action={studio} confirm="Delete this commentary and its replies?">
+              <StudioFields verse={verseId} entry={entry.id} op="delete" />
+              <button type="submit" className={menuRow}><Trash2 aria-hidden="true" className="size-4 shrink-0" /> Delete commentary</button>
+            </StudioActionForm>
+          </>}
+          replies={<details className="group grid gap-2 border-t border-border-subtle pt-2">
+            <summary className="flex min-h-11 w-fit cursor-pointer list-none items-center gap-1.5 rounded-full px-2 text-sm text-fg-secondary-elevated hover:bg-surface-elevated focus-visible:outline-2 focus-visible:outline-focus-ring [&::-webkit-details-marker]:hidden" aria-label={`Replies (${replies.length})`} title="Replies">
+              <MessageCircle aria-hidden="true" className="size-4" /> <span aria-hidden="true">{replies.length}</span>
+            </summary>
+            {replies.length > 0 && <ul aria-label="Replies" className="mb-2 grid gap-1">
               {replies.map(reply => <ReplyCard key={reply.id} reply={reply} commentary={entry} action={studio}
                 verse={verseId} me={user.id} isOwner={isOwner} initials={avatarIds.get(reply.author_id)} />)}
-            </ul>
-            <StudioActionForm action={studio} reset className="grid gap-2">
+            </ul>}
+            <StudioActionForm action={studio} reset className="mt-2">
               <StudioFields verse={verseId} entry={entry.id} op="comment" />
-              <label className="grid gap-1 text-sm">Write a reply
-                <textarea name="comment" rows={2} required maxLength={4000} className={`${accountControlClass} py-2`} />
-              </label>
-              <button type="submit" className={`${accountButtonClass} w-fit`}><MessageCircle aria-hidden="true" className="size-4" /> Post reply</button>
+              <div className="flex min-w-0 items-end gap-2">
+                <label className="min-w-0 flex-1"><span className="sr-only">Write a reply</span>
+                  <textarea name="comment" rows={2} required maxLength={4000} placeholder="Write a reply…" className={`${accountControlClass} resize-y py-2`} />
+                </label>
+                <button type="submit" aria-label="Post reply" title="Post reply" className={`${accountButtonClass} min-w-11 px-0`}><Send aria-hidden="true" className="size-4" /></button>
+              </div>
             </StudioActionForm>
-          </details>
-
-        </article>;
+          </details>} />;
       })}
     </>;
     const translation = <p lang="en" className="scripture-en whitespace-pre-wrap wrap-anywhere">

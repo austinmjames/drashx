@@ -59,7 +59,7 @@ async function SettingsBody() {
 }
 
 const settingsLink =
-  "inline-flex min-h-11 items-center rounded-full border border-border-control px-4 text-sm font-medium underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring";
+  "inline-flex min-h-11 items-center rounded-full bg-md-secondary-container px-4 text-sm font-medium text-md-on-secondary-container hover:bg-md-tonal-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring";
 
 function SettingsSection({
   title,
@@ -73,8 +73,8 @@ function SettingsSection({
   children: ReactNode;
 }) {
   return (
-    <details open={initiallyOpen} className="group rounded-3xl border border-border-control bg-surface">
-      <summary className="flex min-h-11 cursor-pointer list-none items-center gap-3 rounded-full bg-surface-elevated px-4 py-2 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring [&::-webkit-details-marker]:hidden">
+    <details open={initiallyOpen} className="group rounded-2xl bg-md-surface-container">
+      <summary className="flex min-h-12 cursor-pointer list-none items-center gap-3 rounded-2xl bg-md-surface-container hover:bg-md-surface-high px-4 py-2 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring [&::-webkit-details-marker]:hidden">
         <Icon className="size-4 shrink-0" strokeWidth={1.5} aria-hidden />
         <span className="flex-1">{title}</span>
         <ChevronDown className="size-4 shrink-0 group-open:rotate-180" strokeWidth={1.5} aria-hidden />

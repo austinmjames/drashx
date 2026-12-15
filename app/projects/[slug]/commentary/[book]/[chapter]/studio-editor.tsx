@@ -62,7 +62,7 @@ export function StudioActionForm({ action, children, confirm, reset = false, cla
 
 type EditorProps = { action: Action; verse: number; op: "translation" | "commentary"; title?: string;
   entry?: number; document?: CommentaryNode; value?: string; style?: string; end?: number;
-  footnotes: StudioFootnote[]; label: string; open?: boolean; edited?: boolean };
+  footnotes: StudioFootnote[]; label: string; open?: boolean; edited?: boolean; hideTrigger?: boolean; onDismiss?: (result?: StudioResult) => void };
 
 export function StudioEditor({ children, ...props }: EditorProps & { children?: ReactNode }) {
   const [expanded, setExpanded] = useState(Boolean(props.open));
@@ -79,9 +79,10 @@ export function StudioEditor({ children, ...props }: EditorProps & { children?: 
     }
   }, [expanded]);
 
-  function close() {
+  function close(value?: StudioResult) {
     if (translation) restoreFocus.current = true;
     setExpanded(false);
+    props.onDismiss?.(value);
   }
 
   function toggle() {
@@ -94,12 +95,12 @@ export function StudioEditor({ children, ...props }: EditorProps & { children?: 
     setState(value);
     if (value.ok) {
       setOpened(false);
-      close();
+      close(value);
     }
   }
 
   return <div className="min-w-0">
-    {translation ? !expanded && <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-1">
+    {!props.hideTrigger && (translation ? !expanded && <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-1">
       {children}
       <button ref={trigger} type="button" aria-label={props.label} title={props.label}
         className="inline-flex size-11 items-center justify-center rounded-full text-fg-secondary-elevated hover:bg-surface-elevated focus-visible:outline-2 focus-visible:outline-focus-ring"
@@ -110,15 +111,15 @@ export function StudioEditor({ children, ...props }: EditorProps & { children?: 
       className={`${accountSecondaryButtonClass} w-fit ${props.entry != null ? "min-w-11 px-0" : ""}`} onClick={toggle}>
       {props.entry != null ? <Pencil aria-hidden="true" className="size-4" /> : <><FilePenLine aria-hidden="true" className="size-4 shrink-0" />
         {props.label}<ChevronDown aria-hidden="true" className={`size-4 ${expanded ? "rotate-180" : ""}`} /></>}
-    </button>}
+    </button>)}
     {opened && (!translation || expanded) && <div hidden={!expanded} data-verse-action>
-      <StudioEditorForm {...props} onResult={result} onCancel={translation ? () => { setState(undefined); close(); } : undefined} />
+      <StudioEditorForm {...props} onResult={result} onCancel={translation || props.hideTrigger ? () => { setState(undefined); close(); } : undefined} />
     </div>}
     {state && <div className="mt-2"><StatusNotice tone={state.ok ? "success" : "error"}>{state.message}</StatusNotice></div>}
   </div>;
 }
 
-function StudioEditorForm({ action, verse, op, title, entry, document, value, style, end, footnotes, edited, onResult, onCancel }:
+function StudioEditorForm({ action, verse, op, title, entry, document, value, style, end, footnotes, edited, hideTrigger, onResult, onCancel }:
   EditorProps & { onResult: (result: StudioResult) => void; onCancel?: () => void }) {
   const translation = op === "translation";
   const [pending, transition] = useTransition();
@@ -128,10 +129,12 @@ function StudioEditorForm({ action, verse, op, title, entry, document, value, st
   const advanced = useRef<HTMLDetailsElement>(null);
   const [notes, setNotes] = useState(footnotes);
   const textBox = useRef<HTMLTextAreaElement>(null);
+  const titleBox = useRef<HTMLInputElement>(null);
   const router = useRouter();
   useEffect(() => {
     if (translation) textBox.current?.focus({ preventScroll: true });
-  }, [translation]);
+    else if (hideTrigger) titleBox.current?.focus({ preventScroll: true });
+  }, [hideTrigger, translation]);
 
   const editor = useEditor({
     extensions, immediatelyRender: false, editable: !translation,
@@ -196,7 +199,7 @@ function StudioEditorForm({ action, verse, op, title, entry, document, value, st
             </label>
           ) : <>
             <label className="grid gap-1 text-sm font-medium">Title
-              <input name="title" maxLength={200} defaultValue={title} required={noteType === "callout"}
+              <input ref={titleBox} name="title" maxLength={200} defaultValue={title} required={noteType === "callout"}
                 placeholder={noteType === "callout" ? "Required for callouts" : "Optional"} className={accountControlClass} />
             </label>
             <span id={commentaryLabel} className="text-sm font-medium">Commentary</span>

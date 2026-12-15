@@ -202,7 +202,7 @@ Merged (x2) with: Add a Notification Center button to the global header displayi
 
 ## Review — Comments on commentary
 
-Private replies with avatars and resolution are live; the notification center is separate (#017). Collaborators talk about a commentary without changing the printed note.
+Private replies use compact avatar-led threads and action icons. The commentary overflow menu owns editing, reordering, and deletion; 2nd Opinion will join it only once that separate feature is available. The notification center is separate (#017). Collaborators talk about a commentary without changing the printed note.
 
 **Scope.** Viewers and editors comment on a commentary in threads: a comment, replies, and resolve or reopen. Comments are never exported. When someone comments on your commentary, or replies to your comment, an in-app notification appears: a bell, an unread count, and a realtime update. Email notifications come later.
 

@@ -2,59 +2,88 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --bg-canvas: #ffffff;
-  --bg-rail: #fafafa;
+  --bg-canvas: #faf9ff;
+  --bg-rail: #eeeff7;
   --bg-surface: #ffffff;
-  --bg-surface-elevated: #f4f4f5;
-  --bg-inverted: #18181b;
+  --bg-surface-elevated: #f0f2fa;
+  --bg-inverted: #2d3038;
   --bg-scrim: #000000;
-  --text-primary: #18181b;
-  --text-inverted: #ffffff;
-  --text-secondary: #71717a;
-  --text-secondary-elevated: #52525b;
-  --border-subtle: #e4e4e7;
-  --border-strong: #d4d4d8;
-  --border-control: #71717a;
-  --highlight-selection: rgba(24, 24, 27, 0.1);
-  --highlight-active-verse: #18181b;
-  --focus-ring: #18181b;
+  --text-primary: #191b23;
+  --text-inverted: #f3f2fb;
+  --text-secondary: #424754;
+  --text-secondary-elevated: #3a404e;
+  --border-subtle: #dce1eb;
+  --border-strong: #c4cad8;
+  --border-control: #737b8b;
+  --highlight-selection: #e7e7eb;
+  --highlight-active-verse: #424754;
+  --focus-ring: #285da8;
   --status-confirm: #16a34a;
   --status-warning: #d97706;
   --status-error: #dc2626;
   --print-black: #000000;
-  --marketing-preview-surface: #eaf3ff;
-  --marketing-preview-border: #d7e8fa;
-  --marketing-preview-dot: #2666ad;
+  --marketing-preview-surface: #dce9ff;
+  --marketing-preview-border: #c5d6f4;
+  --marketing-preview-dot: #285da8;
   --reader-scale: 1;
   --reader-original-scale: 1;
   --scrollbar-thumb: color-mix(in srgb, var(--text-primary) 35%, transparent);
   --scrollbar-thumb-active: color-mix(in srgb, var(--text-primary) 55%, transparent);
   color-scheme: light;
+  --md-sys-color-primary: #285da8;
+  --md-sys-color-on-primary: #ffffff;
+  --md-sys-color-primary-container: #dce9ff;
+  --md-sys-color-on-primary-container: #001a40;
+  --md-sys-color-secondary-container: #dfe8fa;
+  --md-sys-color-on-secondary-container: #17243a;
+  --md-sys-color-surface-container: #eceff8;
+  --md-sys-color-surface-high: #e6e9f3;
+  --md-sys-color-dialog-surface: #edf1fb;
 }
 
 .dark {
-  --bg-canvas: #09090b;
-  --bg-rail: #18181b;
-  --bg-surface: #18181b;
-  --bg-surface-elevated: #27272a;
-  --bg-inverted: #ffffff;
-  --text-primary: #ffffff;
-  --text-inverted: #18181b;
-  --text-secondary: #a1a1aa;
-  --text-secondary-elevated: #a1a1aa;
-  --border-subtle: #27272a;
-  --border-strong: #3f3f46;
-  --border-control: #71717a;
-  --highlight-selection: rgba(255, 255, 255, 0.14);
-  --highlight-active-verse: #ffffff;
-  --focus-ring: #ffffff;
-  --marketing-preview-surface: #111e31;
-  --marketing-preview-border: #294364;
-  --marketing-preview-dot: #79b7ff;
+  --bg-canvas: #12131a;
+  --bg-rail: #21252e;
+  --bg-surface: #1c2029;
+  --bg-surface-elevated: #282d38;
+  --bg-inverted: #e4e6f1;
+  --text-primary: #e4e6f1;
+  --text-inverted: #242731;
+  --text-secondary: #c3c8d7;
+  --text-secondary-elevated: #d2d7e6;
+  --border-subtle: #3a4050;
+  --border-strong: #4e5668;
+  --border-control: #8e97ab;
+  --highlight-selection: #35363b;
+  --highlight-active-verse: #d2d7e6;
+  --focus-ring: #acc7ff;
+  --marketing-preview-surface: #203759;
+  --marketing-preview-border: #415c86;
+  --marketing-preview-dot: #acc7ff;
   color-scheme: dark;
+  --md-sys-color-primary: #acc7ff;
+  --md-sys-color-on-primary: #002e66;
+  --md-sys-color-primary-container: #21467d;
+  --md-sys-color-on-primary-container: #dce9ff;
+  --md-sys-color-secondary-container: #37445b;
+  --md-sys-color-on-secondary-container: #dbe7ff;
+  --md-sys-color-surface-container: #222735;
+  --md-sys-color-surface-high: #2d3443;
+  --md-sys-color-dialog-surface: #282f3d;
 }
 
 @theme inline {
+  --color-md-primary: var(--md-sys-color-primary);
+  --color-md-on-primary: var(--md-sys-color-on-primary);
+  --color-md-primary-container: var(--md-sys-color-primary-container);
+  --color-md-on-primary-container: var(--md-sys-color-on-primary-container);
+  --color-md-secondary-container: var(--md-sys-color-secondary-container);
+  --color-md-on-secondary-container: var(--md-sys-color-on-secondary-container);
+  --color-md-surface-container: var(--md-sys-color-surface-container);
+  --color-md-surface-high: var(--md-sys-color-surface-high);
+  --color-md-dialog: var(--md-sys-color-dialog-surface);
+  --color-md-primary-hover: color-mix(in srgb, var(--md-sys-color-on-primary) 10%, var(--md-sys-color-primary));
+  --color-md-tonal-hover: color-mix(in srgb, var(--md-sys-color-on-secondary-container) 8%, var(--md-sys-color-secondary-container));
   --color-canvas: var(--bg-canvas);
   --color-rail: var(--bg-rail);
   --color-surface: var(--bg-surface);
@@ -76,8 +105,8 @@
   --color-status-confirm: var(--status-confirm);
   --color-status-warning: var(--status-warning);
   --color-status-error: var(--status-error);
-  --font-display: var(--font-arimo), sans-serif;
-  --font-sans: var(--font-geist), system-ui, sans-serif;
+  --font-display: var(--font-roboto), system-ui, sans-serif;
+  --font-sans: var(--font-roboto), system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), monospace;
   --font-hebrew: var(--font-noto-hebrew), serif;
   --font-greek: var(--font-noto-serif), "Gentium Plus", serif;
@@ -86,7 +115,7 @@
 body {
   background: var(--bg-canvas);
   color: var(--text-primary);
-  font-family: var(--font-geist), system-ui, sans-serif;
+  font-family: var(--font-roboto), system-ui, sans-serif;
 }
 
 .scripture-he {
@@ -106,7 +135,7 @@ body {
 }
 
 .scripture-en {
-  font-family: var(--font-geist), system-ui, sans-serif;
+  font-family: var(--font-roboto), system-ui, sans-serif;
   font-size: calc(16px * var(--reader-scale, 1));
   font-weight: 400;
   line-height: 1.65;
@@ -256,7 +285,7 @@ body {
   }
 }
 
-/* Reserve the floating destination bar without reducing the scrollable content. */
+/* Reserve the Material navigation bar without reducing the scrollable content. */
 @media (width < 768px) {
   .dx-mobile-nav-layout {
     padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
@@ -275,4 +304,58 @@ body {
 
 .marketing-preview-dot {
   background: var(--marketing-preview-dot);
+}
+
+
+/* Keep the existing marketing design until the application rollout is finished. */
+.dx-home-legacy {
+  background: var(--bg-canvas);
+  --bg-canvas: #ffffff;
+  font-family: var(--font-geist), system-ui, sans-serif;
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: #f4f4f5;
+  --text-primary: #18181b;
+  --text-secondary: #71717a;
+  --text-secondary-elevated: #52525b;
+  --border-subtle: #e4e4e7;
+  --border-strong: #d4d4d8;
+  --border-control: #71717a;
+  --focus-ring: #18181b;
+  --marketing-preview-surface: #eaf3ff;
+  --marketing-preview-border: #d7e8fa;
+  --marketing-preview-dot: #2666ad;
+  --md-sys-color-primary: #18181b;
+  --md-sys-color-on-primary: #ffffff;
+  --md-sys-color-secondary-container: #ffffff;
+  --md-sys-color-on-secondary-container: #18181b;
+}
+.dark .dx-home-legacy {
+  --bg-canvas: #09090b;
+  --bg-surface: #18181b;
+  --bg-surface-elevated: #27272a;
+  --text-primary: #ffffff;
+  --text-secondary: #a1a1aa;
+  --text-secondary-elevated: #a1a1aa;
+  --border-subtle: #27272a;
+  --border-strong: #3f3f46;
+  --border-control: #71717a;
+  --focus-ring: #ffffff;
+  --marketing-preview-surface: #111e31;
+  --marketing-preview-border: #294364;
+  --marketing-preview-dot: #79b7ff;
+  --md-sys-color-primary: #ffffff;
+  --md-sys-color-on-primary: #09090b;
+  --md-sys-color-secondary-container: #18181b;
+  --md-sys-color-on-secondary-container: #ffffff;
+}
+.dx-home-legacy .font-display {
+  font-family: var(--font-arimo), sans-serif;
+}
+.dx-home-legacy a.bg-md-primary,
+.dx-home-legacy a.bg-md-secondary-container {
+  min-height: 2.75rem;
+  padding-inline: 1rem;
+}
+.dx-home-legacy a.bg-md-secondary-container {
+  border: 1px solid var(--border-control);
 }
