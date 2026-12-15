@@ -32,8 +32,8 @@ export const viewport: Viewport = { viewportFit: "cover" };
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
   title: "DrashX",
-  ...(process.env.GOOGLE_SITE_VERIFICATION
-    ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } }
+  ...((process.env.GOOGLE_SITE_VERIFICATION || "RWHuu2KQgsJlR3iEq59d2mAznwvjUYv575kNmgsq-vc")
+    ? { verification: { google: (process.env.GOOGLE_SITE_VERIFICATION || "RWHuu2KQgsJlR3iEq59d2mAznwvjUYv575kNmgsq-vc") } }
     : {}),
   description:
     "Collaborative Bible commentary: original-language text, an editable English translation, and notes that export to a print book.",
