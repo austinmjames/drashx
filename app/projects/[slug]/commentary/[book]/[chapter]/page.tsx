@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { introHref, introList, legacyIntroFallback } from "./introductions/data";
 import { RememberProject } from "@/app/components/remember-project";
 import { projectResumeCookie } from "@/lib/project-resume";
 import { projectPassageHref } from "@/lib/project-passage";
@@ -220,13 +222,15 @@ async function ProjectCommentary({ params, searchParams }: { params: Promise<Com
   const notesForm = writeCommentary.bind(null, route);
   const studio = mutateStudio.bind(null, route);
   const names = loaded.verses.flatMap((verse) => verse.parashah ? [verse.parashah] : []);
-  const [{ data: verseRows }, projectIntro, bookIntro, chapterIntro, sections] = await Promise.all([
+  const [{ data: verseRows }, projectIntro, bookIntro, articles, sections] = await Promise.all([
     supabase.from("verses").select("id,osis_id,number").eq("chapter_id", chapter.id),
     supabase.from("project_introductions").select("body,body_doc").eq("project_id", project.id).maybeSingle(),
     number === 1 ? supabase.from("book_introductions").select("title,body,body_doc").eq("project_id", project.id).eq("book_id", book.id).maybeSingle() : null,
-    supabase.from("chapter_introductions").select("body,body_doc").eq("project_id", project.id).eq("chapter_id", chapter.id).maybeSingle(),
+    introList(supabase, project.id, chapter.id),
     names.length ? supabase.from("sections").select("id,title").eq("work_id", book.work_id).eq("kind", "parashah").in("title", names) : null,
   ]);
+  const chapterIntro = legacyIntroFallback(articles.error?.code) ? await supabase.from("chapter_introductions")
+    .select("body,body_doc").eq("project_id", project.id).eq("chapter_id", chapter.id).maybeSingle() : null;
   const ids = new Map((verseRows ?? []).map((row) => [row.osis_id, row.id]));
   const verseIds = [...ids.values()];
   const sectionIds = (sections?.data ?? []).map(({ id }) => id);
@@ -329,20 +333,33 @@ async function ProjectCommentary({ params, searchParams }: { params: Promise<Com
   const parsed = parseVerseQuery(v);
   const initial = loaded.verses.find(row => parsed ? row.number === parsed.start : String(ids.get(row.osisId)) === (requestedVerse ?? edit));
   const selection = initial ? { id: initial.osisId, book: loaded.slug, chapter: number, verse: initial.number, title: loaded.title } : null;
-  const hasIntros = projectIntro.data || bookIntro?.data || chapterIntro.data || canEdit;
+  const hasIntros = projectIntro.data || bookIntro?.data || canEdit;
   return <main className="flex w-full min-w-0 flex-1 flex-col">
     <RememberProject cookie={projectResumeCookie(user.id)} project={route.slug} book={loaded.slug} chapter={number} verse={initial?.number} />
     {(error || loadedError) && <div className="mx-auto w-full max-w-7xl px-4 py-2"><StatusNotice tone={error ? "error" : "warning"}>{error || "Some project content could not be loaded."}</StatusNotice></div>}
     <StudioShell key={`${route.slug}-${loaded.slug}-${number}-${initial?.osisId ?? ""}`} initial={selection} panels={panels} project={route.slug} reader={
       <Reader initial={loaded} divisions={pickerDivisions()} highlight={parsed} project={route.slug} english={englishNodes} verseStart={verseStart}
-        introduction={hasIntros && <details className="group mb-5">
-          <summary className={summary}><FilePenLine aria-hidden="true" className="size-4" /> Introductions <ChevronDown aria-hidden="true" className="size-4 group-open:rotate-180" /></summary>
+        introduction={<>
+          {(Boolean(articles.data?.length) || Boolean(chapterIntro?.data) || canEdit) && <section id="chapter-introductions" aria-labelledby="chapter-introductions-heading" className="mb-5 grid scroll-mt-24 gap-3 rounded-2xl bg-md-surface-container p-3 sm:p-4">
+            <header className="flex flex-wrap items-center justify-between gap-2">
+              <h2 id="chapter-introductions-heading" className="font-semibold">Chapter Introductions</h2>
+              {canEdit && !articles.error && <Link className={control} href={introHref(route,"new")}><FilePenLine aria-hidden="true" className="size-4"/> Add article</Link>}
+            </header>
+            {articles.data?.length ? <ul className="grid gap-1">{articles.data.map((item, i)=><li key={item.id}>
+              <Link className="flex min-h-11 items-center gap-2 rounded-xl px-2 py-2 font-medium underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-focus-ring" href={introHref(route,item.id)}>
+                {item.title || `Untitled introduction ${i+1}`}
+              </Link>
+            </li>)}</ul> : chapterIntro?.data ? <Intro intro={chapterIntro.data} action={notesForm} kind="chapter" label="Chapter introduction" canEdit={canEdit} project={route.slug}/> :
+            <p className="text-sm text-fg-secondary">{articles.error ? "Articles are not available yet." : "No articles pinned to this chapter yet."}</p>}
+          </section>}
+          {hasIntros && <details className="group mb-5">
+          <summary className={summary}><FilePenLine aria-hidden="true" className="size-4" /> Project and book introductions <ChevronDown aria-hidden="true" className="size-4 group-open:rotate-180" /></summary>
           <div className="grid gap-2 pt-2">
             <Intro intro={projectIntro.data} action={notesForm} kind="project" label="Project introduction" canEdit={canEdit} project={route.slug} />
             {number === 1 && <Intro intro={bookIntro?.data ?? null} action={notesForm} kind="book" label="Book introduction" canEdit={canEdit} project={route.slug} />}
-            <Intro intro={chapterIntro.data} action={notesForm} kind="chapter" label="Chapter introduction" canEdit={canEdit} project={route.slug} />
           </div>
         </details>}
+        </>}
       />
     } />
   </main>;

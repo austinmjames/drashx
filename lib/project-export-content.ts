@@ -46,7 +46,10 @@ function richHtml(node: RichNode, text: (value: string) => string, depth = 0): s
   }
   const children = (Array.isArray(node.content) ? node.content : []).map(child => richHtml(child, text, depth + 1)).join("");
   const tag = node.type === "heading" ? "h3" : node.type && Object.hasOwn(tags, node.type) ? tags[node.type as keyof typeof tags] : undefined;
-  return tag ? `<${tag}>${children}</${tag}>` : children;
+  const orderedStyle = node.attrs?.listStyle === "lower-alpha" ? "a" : node.attrs?.listStyle === "upper-alpha" ? "A" : "1";
+  const start = Number(node.attrs?.start);
+  const ordered = tag === "ol" ? ` type="${orderedStyle}" start="${Number.isInteger(start) && start > 0 && start < 10000 ? start : 1}"` : "";
+  return tag ? `<${tag}${ordered}>${children}</${tag}>` : children;
 }
 
 function prose(body: string, doc: unknown, footnotes: Note[] = []): PrintBlock[] {
@@ -103,7 +106,11 @@ export function sectionsForPrint(data: ExportData, options: ExportOptions): Prin
     const direction = language === "he" ? "rtl" : "ltr";
     const blocks: PrintBlock[] = [{html:`<h1>${escapePrint(chapter.book.title)} ${chapter.number}</h1>`,notes:[]}];
     if (chapter.bookIntro && options.commentary) blocks.push(...introduction(chapter.bookIntro,"Book introduction"));
-    if (chapter.chapterIntro && options.commentary) blocks.push(...introduction(chapter.chapterIntro,"Chapter introduction"));
+    if (options.commentary) {
+      for (const article of chapter.chapterIntros ?? (chapter.chapterIntro ? [chapter.chapterIntro] : [])) {
+        blocks.push(...introduction(article,"Chapter introduction"));
+      }
+    }
     for (const verse of chapter.verses) {
       const notes: string[] = [];
       const texts = [

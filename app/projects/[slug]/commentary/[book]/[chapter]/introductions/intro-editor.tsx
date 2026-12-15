@@ -1,0 +1,84 @@
+"use client";
+
+import { EditorContent, useEditor, useEditorState } from "@tiptap/react";
+import OrderedList from "@tiptap/extension-ordered-list";
+import StarterKit from "@tiptap/starter-kit";
+import { Bold, Heading2, Heading3, Italic, List, ListOrdered, Underline } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { useId, useState, useTransition, type FormEvent } from "react";
+import { accountButtonClass, accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
+import { StatusNotice } from "@/app/components/status-notice";
+import { showActionToast } from "@/app/components/action-toast";
+import type { IntroNode } from "@/lib/chapter-intro-document";
+
+const StyledNumbers = OrderedList.extend({
+  addAttributes() {
+    return { ...this.parent?.(), listStyle: { default: "decimal",
+      parseHTML: e => e.style.listStyleType || "decimal",
+      renderHTML: ({ listStyle }) => ({ style: `list-style-type:${listStyle}` }),
+    } };
+  },
+});
+const extensions = [StarterKit.configure({heading:{ levels:[2,3] }, orderedList:false, blockquote:false, code:false, codeBlock:false, link:false, strike:false, horizontalRule:false}), StyledNumbers];
+type Result = { error?: string; href?: string };
+
+export function IntroEditor({ title, document, save, onCancel }: { title: string; document?: IntroNode; save: (d:FormData)=>Promise<Result>; onCancel?:()=>void }) {
+  const router = useRouter();
+  const label = useId();
+  const [pending, transition] = useTransition();
+  const [error, setError] = useState("");
+  const editor = useEditor({extensions, immediatelyRender:false, content:document,
+    editorProps:{attributes:{role:"textbox","aria-labelledby":label,"aria-multiline":"true",
+      class:"min-h-[55dvh] bg-canvas px-4 py-5 leading-relaxed [overflow-wrap:anywhere] focus:outline-none [&_h2]:my-3 [&_h2]:text-2xl [&_h2]:font-semibold [&_h3]:my-3 [&_h3]:text-xl [&_h3]:font-semibold [&_ul]:list-disc [&_ol]:list-decimal [&_ol]:ps-7 [&_ul]:ps-7 [&_p+p]:mt-3"}},
+  });
+  const formats = useEditorState({editor, selector: ({editor:e}) => ({
+    bold:e?.isActive("bold")??false, italic:e?.isActive("italic")??false, underline:e?.isActive("underline")??false,
+    h2:e?.isActive("heading",{level:2})??false, h3:e?.isActive("heading",{level:3})??false,
+    bullet:e?.isActive("bulletList")??false, list:e?.isActive("orderedList")??false,
+    style:String(e?.getAttributes("orderedList").listStyle ?? "decimal"),
+  })});
+  const tools = [
+    {name:"Heading",Icon:Heading2,on:formats?.h2,go:()=>editor?.chain().focus().toggleHeading({level:2}).run()},
+    {name:"Subheading",Icon:Heading3,on:formats?.h3,go:()=>editor?.chain().focus().toggleHeading({level:3}).run()},
+    {name:"Bold",Icon:Bold,on:formats?.bold,go:()=>editor?.chain().focus().toggleBold().run()},
+    {name:"Italic",Icon:Italic,on:formats?.italic,go:()=>editor?.chain().focus().toggleItalic().run()},
+    {name:"Underline",Icon:Underline,on:formats?.underline,go:()=>editor?.chain().focus().toggleUnderline().run()},
+    {name:"Bulleted list",Icon:List,on:formats?.bullet,go:()=>editor?.chain().focus().toggleBulletList().run()},
+    {name:"Ordered list",Icon:ListOrdered,on:formats?.list,go:()=>editor?.chain().focus().toggleOrderedList().run()},
+  ];
+  function submit(e:FormEvent<HTMLFormElement>) {
+    e.preventDefault(); if (!editor) return;
+    const data = new FormData(e.currentTarget);
+    data.set("document",JSON.stringify(editor.getJSON())); setError("");
+    transition(async()=>{
+      try {
+        const result = await save(data);
+        if (result.href) { showActionToast("Article saved."); router.push(result.href); router.refresh(); onCancel?.(); }
+        else setError(result.error ?? "The article could not be saved.");
+      } catch { setError("The article could not be saved."); }
+    });
+  }
+  return <form onSubmit={submit} className="grid min-w-0 gap-4">
+    <label className="grid gap-1 text-sm font-medium">Title (optional)<input name="title" maxLength={200} className={accountControlClass} defaultValue={title}/></label>
+    <div id={label} className="text-sm font-medium">Article text</div>
+    <div className="rounded-2xl border border-border-control focus-within:ring-2 focus-within:ring-focus-ring">
+      <div role="group" aria-label="Formatting controls" className="sticky top-[var(--site-header-height,5rem)] z-10 flex flex-wrap items-center gap-1 rounded-t-2xl bg-md-surface-container p-1">
+        {tools.map(({name,Icon,on,go})=><button key={name} type="button" disabled={!editor || pending} title={name} aria-label={name} aria-pressed={Boolean(on)}
+          className="inline-flex size-11 items-center justify-center rounded-full aria-pressed:bg-md-secondary-container focus-visible:outline-2 focus-visible:outline-focus-ring"
+          onMouseDown={e=>e.preventDefault()} onClick={go}><Icon aria-hidden="true" className="size-5"/></button>)}
+        <select aria-label="Ordered list style" className={accountControlClass} value={formats?.style ?? "decimal"} disabled={!editor || pending} onChange={e=>{
+          const style=e.target.value;
+          let command=editor?.chain().focus();
+          if (!formats?.list) command=command?.toggleOrderedList();
+          command?.updateAttributes("orderedList",{listStyle:style}).run();
+        }}><option value="decimal">1, 2, 3</option><option value="lower-alpha">a, b, c</option><option value="upper-alpha">A, B, C</option></select>
+      </div>
+      <EditorContent editor={editor}/>
+    </div>
+    {error && <StatusNotice tone="error">{error}</StatusNotice>}
+    <div className="flex flex-wrap gap-2">
+      <button type="submit" className={accountButtonClass} disabled={pending || !editor}>{pending ? "Saving…" : "Save article"}</button>
+      {onCancel && <button type="button" onClick={onCancel} className={accountSecondaryButtonClass}>Cancel</button>}
+    </div>
+  </form>;
+}
