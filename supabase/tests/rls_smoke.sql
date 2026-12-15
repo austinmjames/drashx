@@ -564,6 +564,17 @@ begin
     raise exception 'section tree depth was %, expected 6', levels;
   end if;
 
+  insert into public.section_texts (section_id, language_code, direction, body)
+  values (line, 'he', 'rtl', 'טקסט לדוגמה'), (line, 'en', 'ltr', 'Fixture section text');
+
+  begin
+    update public.sections set work_id = (select id from public.works where slug = 'tanakh'), sort_order = 9000
+    where id = edition;
+    raise exception 'moving a parent orphaned a section in its old work';
+  exception
+    when foreign_key_violation then null;
+  end;
+
   begin
     update public.sections set parent_id = line where id = edition;
     raise exception 'section cycle was accepted';
@@ -598,6 +609,25 @@ begin
   if (select count(*) from public.sections where kind <> 'parashah') <> 6 then
     raise exception 'anonymous client cannot read the section tree';
   end if;
+  if jsonb_array_length(public.read_section_path(
+    (select id from public.works where slug = 'bavli'), array['vilna','moed','shabbat','1','1','1']
+  )) <> 6 then
+    raise exception 'anonymous section breadcrumb path lost levels';
+  end if;
+  if public.read_section_path(
+    (select id from public.works where slug = 'bavli'), array['vilna','shabbat','1']
+  ) <> '[]'::jsonb then
+    raise exception 'partial or nonparent section path was accepted';
+  end if;
+  if (select count(*) from public.section_texts) <> 2 then
+    raise exception 'anonymous client cannot read both section languages';
+  end if;
+  begin
+    update public.section_texts set body = 'Invalid anonymous write';
+    raise exception 'anonymous client modified section content';
+  exception
+    when insufficient_privilege then null;
+  end;
   if (select count(*) from public.categories where parent_id is null) <> 12 then
     raise exception 'anonymous client cannot read categories';
   end if;

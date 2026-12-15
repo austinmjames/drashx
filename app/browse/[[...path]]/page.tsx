@@ -22,6 +22,7 @@ import {
   type FlatCategory,
 } from "@/lib/library";
 import { currentLibrary } from "@/lib/library-session";
+import { SECTION_INDEX } from "@/lib/section-reader";
 import { findCatalogBook } from "@/lib/scripture";
 import LoadingBrowse from "./loading";
 
@@ -94,6 +95,12 @@ async function Browse({ params }: { params: Promise<{ path?: string[] }> }) {
           </p>
         ) : null}
       </header>
+
+      {target.kind === "index" && (
+        <Link href={SECTION_INDEX} className="inline-flex min-h-11 w-fit items-center underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring">
+          Browse works by section
+        </Link>
+      )}
 
       {library.offer ? <LibraryReset religion={library.offer} /> : null}
 
