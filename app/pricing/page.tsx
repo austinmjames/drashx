@@ -1,6 +1,7 @@
+import { accountSecondaryButtonClass } from "@/app/components/account-fields";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Check } from "lucide-react";
+import { ArrowRight, BookOpen, Check, Gem, LibraryBig, Tag } from "lucide-react";
 
 const description =
   "Compare the planned DrashX Free and Pro tiers for scripture study, collaborative commentary, and print-ready books.";
@@ -41,13 +42,14 @@ const plans = [
 
 export default function PricingPage() {
   return (
-    <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-8 px-4 py-10 md:px-6 md:py-16">
-      <header className="flex flex-col gap-3">
-        <h1 className="text-3xl font-semibold tracking-tight md:text-5xl">Pricing</h1>
-        <p className="max-w-prose text-base leading-relaxed text-fg-secondary">
+    <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-8 px-4 py-10 sm:px-6 md:py-16">
+      <header className="grid justify-items-center gap-4 text-center">
+        <Tag aria-hidden="true" className="size-8" strokeWidth={1.5} />
+        <h1 className="text-balance text-4xl font-semibold tracking-tight sm:text-6xl">Pricing</h1>
+        <p className="max-w-prose text-pretty text-base leading-relaxed text-fg-secondary">
           Compare the planned Free and Pro tiers for reading, collaborative commentary, and making books.
         </p>
-        <p className="font-semibold">Pricing coming soon</p>
+        <p className="rounded-full border border-border-strong bg-surface-elevated px-4 py-2 text-sm font-semibold">Pricing coming soon</p>
       </header>
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6">
@@ -55,13 +57,14 @@ export default function PricingPage() {
           <section
             key={plan.id}
             aria-labelledby={plan.id + "-plan"}
-            className="flex min-w-0 flex-col gap-5 rounded-xl border border-border-strong p-5 md:p-6"
+            className="flex min-w-0 flex-col gap-5 rounded-[1.75rem] border border-border-strong bg-surface-elevated p-5 md:p-6"
           >
             <header className="flex flex-col gap-2">
+              {plan.id === "free" ? <BookOpen aria-hidden="true" className="size-6" strokeWidth={1.5} /> : <Gem aria-hidden="true" className="size-6" strokeWidth={1.5} />}
               <h2 id={plan.id + "-plan"} className="text-2xl font-semibold">{plan.name}</h2>
-              <p className="leading-relaxed text-fg-secondary">{plan.summary}</p>
+              <p className="leading-relaxed text-fg-secondary-elevated">{plan.summary}</p>
             </header>
-            <ul className="grid gap-3 border-t border-border-subtle pt-5" role="list">
+            <ul className="grid gap-3 border-t border-border-strong pt-5" role="list">
               {plan.features.map((feature) => (
                 <li key={feature} className="flex min-w-0 items-start gap-3">
                   <Check aria-hidden="true" className="mt-1 size-4 shrink-0" strokeWidth={1.5} />
@@ -73,11 +76,8 @@ export default function PricingPage() {
         ))}
       </div>
 
-      <Link
-        href="/browse"
-        className="inline-flex min-h-11 items-center self-start rounded-md border border-border-control px-4 text-sm font-medium underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
-      >
-        Browse the texts
+      <Link href="/browse" className={`${accountSecondaryButtonClass} self-center`}>
+        <LibraryBig aria-hidden="true" className="size-4" /> Browse the texts <ArrowRight aria-hidden="true" className="size-4" />
       </Link>
     </main>
   );

@@ -7,7 +7,7 @@ import { ReferenceSearch } from "@/app/components/reference-search";
 import { loadAccountShell } from "@/lib/account-shell";
 import { currentLibrary } from "@/lib/library-session";
 
-const navLink = "inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 rounded-full px-2 text-sm font-medium text-fg-primary hover:bg-surface-elevated focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring";
+const navLink = "inline-flex min-h-11 min-w-11 shrink-0 flex-col items-center justify-center gap-0.5 rounded-xl px-2 text-[11px] leading-tight font-medium lg:flex-row lg:gap-1.5 lg:rounded-full lg:text-sm text-fg-primary hover:bg-surface-elevated focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring";
 
 export async function SiteHeader() {
   const account = await loadAccountShell();
@@ -20,25 +20,25 @@ export async function SiteHeader() {
         <Link href="/" aria-label="DrashX home" className="inline-flex min-h-11 min-w-11 shrink-0 items-center rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"><DxMonogram className="h-6 w-9" /></Link>
         <nav aria-label="Main navigation" className="order-2 flex min-w-0 flex-1 flex-wrap items-center justify-end gap-x-2 text-sm md:order-3 md:flex-none md:gap-x-3">
           <Link href="/browse" aria-label="Library" className={navLink}>
-              <LibraryBig aria-hidden="true" className="size-[18px]" strokeWidth={1.65} /><span className="hidden lg:inline">Library</span>
+              <LibraryBig aria-hidden="true" className="size-[18px]" strokeWidth={1.65} /><span>Library</span>
           </Link>
           <Link href="/read/genesis/1" aria-label="Read" className={navLink}>
-              <BookOpen aria-hidden="true" className="size-[18px]" strokeWidth={1.65} /><span className="hidden lg:inline">Read</span>
+              <BookOpen aria-hidden="true" className="size-[18px]" strokeWidth={1.65} /><span>Read</span>
           </Link>
           {account.signedIn ? (
             <>
               <Link href="/projects" aria-label="Projects" className={navLink}>
-              <FolderOpen aria-hidden="true" className="size-[18px]" strokeWidth={1.65} /><span className="hidden lg:inline">Projects</span>
+              <FolderOpen aria-hidden="true" className="size-[18px]" strokeWidth={1.65} /><span>Projects</span>
               </Link>
               <ProfileMenu fullName={account.fullName} email={account.email} />
             </>
           ) : (
             <>
               <Link href="/login" aria-label="Log in" className={navLink}>
-              <LogIn aria-hidden="true" className="size-[18px]" strokeWidth={1.65} /><span className="hidden lg:inline">Log in</span>
+              <LogIn aria-hidden="true" className="size-[18px]" strokeWidth={1.65} /><span>Log in</span>
               </Link>
               <Link href="/register" aria-label="Register" className={navLink}>
-              <UserPlus aria-hidden="true" className="size-[18px]" strokeWidth={1.65} /><span className="hidden lg:inline">Register</span>
+              <UserPlus aria-hidden="true" className="size-[18px]" strokeWidth={1.65} /><span>Register</span>
               </Link>
             </>
           )}
