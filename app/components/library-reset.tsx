@@ -1,5 +1,7 @@
 "use client";
 
+import { StatusNotice } from "@/app/components/status-notice";
+
 import { useState } from "react";
 import { keepLibrary, resetLibraryToReligion } from "@/app/actions/library";
 
@@ -19,7 +21,7 @@ export function LibraryReset({ religion }: { religion: string }) {
   }
 
   return (
-    <section className="flex flex-col gap-3 rounded-md border border-border-control p-4">
+    <section className="flex flex-col gap-3 rounded-2xl border border-border-control p-4">
       <p className="text-sm leading-6 text-fg-primary">
         Your religion is now {religion}. Reset library to that default?
       </p>
@@ -47,9 +49,7 @@ export function LibraryReset({ religion }: { religion: string }) {
         </button>
       </div>
       {message ? (
-        <p role="alert" className="text-[13px] leading-[1.5] text-fg-secondary">
-          {message}
-        </p>
+        <StatusNotice tone="error">{message}</StatusNotice>
       ) : null}
     </section>
   );

@@ -1,6 +1,6 @@
 # Milestone 3 — library update
 
-Catalog expansion adding books and collections driven by early usage. The book browser and personal library already shipped as #008.
+Catalog expansion adding books and collections driven by early usage. The open text browser shipped as #008. It lists available texts without personal-library setup.
 
 Phone layout (#001) and skeleton loaders (#002) still apply. Their acceptance is an invariant in AGENTS.md.
 
@@ -10,15 +10,15 @@ Phone layout (#001) and skeleton loaders (#002) still apply. Their acceptance is
 
 **Acceptance.**
 
-- Categories whose text isn't loaded yet show as "coming soon" instead of being hidden.
+- Only collections with available verse-shaped text appear in the main catalog. Previously published empty links can still show an honest empty state.
 
 **Schema and architecture.**
 
-**Schema and architecture.** Add `categories` (id, parent_id, slug, name, sort) as a tree, with `category_religions` (category_id, religion) for the tags that seed each religion's default library, with `works` and `books` linked to a category. The Tanakh splits into Torah, Nevi'im and Ketuvim, and the New Testament into Gospels, Acts, Epistles and Revelation. Add `user_library_items` (user_id, category_id or book_id, action include or exclude), with RLS so users see only their own rows. Each new corpus needs a text with a license we can publish: Apocrypha from KJV/WEB, the Didache, Pirkei Avot (Sefaria CC sources), the Talmud (Sefaria, William Davidson edition, CC BY-NC; check the terms), a public-domain Quran translation, and the 1830 Book of Mormon plus D&C (public domain). Corpora that don't fit book/chapter/verse (Talmud) wait on L2's `sections` tree. The browser itself and the library ship first with the Tanakh and NT, plus whatever verse-shaped corpora are loaded.
+**Schema and architecture.** Add `categories` (id, parent_id, slug, name, sort) as a tree, with `works` and `books` linked to a category. The Tanakh splits into Torah, Nevi'im and Ketuvim, and the New Testament into Gospels, Acts, Epistles and Revelation. Retain stored legacy preference rows; they do not filter discovery. Each new corpus needs a text with a license we can publish: Apocrypha from KJV/WEB, the Didache, Pirkei Avot (Sefaria CC sources), the Talmud (Sefaria, William Davidson edition, CC BY-NC; check the terms), a public-domain Quran translation, and the 1830 Book of Mormon plus D&C (public domain). Corpora that don't fit book/chapter/verse (Talmud) wait on L2's `sections` tree. The browser ships first with the Tanakh and NT, plus whatever verse-shaped corpora are loaded.
 
 ## #031 — Talmud-style sections of any depth
 
-`[3][p3] [Planned] #031 (x1): Talmud-style sections of any depth`
+`[3][p3] [In Progress] #031 (x1): Talmud-style sections of any depth`
 
 ## Later
 

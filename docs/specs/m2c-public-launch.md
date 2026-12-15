@@ -20,7 +20,7 @@ Added Dec 12, 2026 (Austin). Ship with or right after R2d (account and profile),
 - Sign-up cannot finish without ticking "I agree to the Terms and Privacy Policy" (unticked by default). Existing accounts see a one-time acceptance screen.
 - Each acceptance records the user, the document, its version and the time. When a document's version changes, users are asked to accept again at next sign-in.
 - The terms cover: users own their commentary and grant DrashX a license to host and display it to their collaborators; project owners control access; account deletion and data export; age minimum (13+, or 16+ in the EU); no warranty on translations or lexicon data; DMCA contact.
-- The privacy policy covers what is collected (name, email, religion, which is sensitive data that is optional and used only to set the default library), Supabase and Vercel as processors, no sale of data, and how to delete an account.
+- The privacy policy covers what is collected (name and email) and how historical sensitive profile data was handled before the open catalog, Supabase and Vercel as processors, no sale of data, and how to delete an account.
 - The texts are drafted from standard templates and marked for Austin's review. They are not legal advice, and a lawyer should look before paid tiers launch.
 
 **Schema and architecture.** `legal_documents` (slug, version, published_at, body) and `legal_acceptances` (user_id, slug, version, accepted_at), with RLS so users see only their own acceptances.

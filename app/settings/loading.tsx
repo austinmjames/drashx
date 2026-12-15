@@ -10,8 +10,6 @@ export default function SettingsLoading() {
         <div className="space-y-3 rounded-3xl border border-border-subtle p-4">
           <Skeleton className="h-8 w-28 rounded-full" />
           <Skeleton className="h-11 w-24 rounded-full" />
-          <Skeleton className="h-6 w-32" />
-          <Skeleton className="h-32 w-full" />
         </div>
         <Skeleton className="h-11 w-full rounded-full" />
         <Skeleton className="h-11 w-full rounded-full" />

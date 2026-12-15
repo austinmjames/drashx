@@ -55,11 +55,11 @@ function main() {
   assert(needsDetailsPrompt(null), "a missing profile should be asked");
   assert(needsDetailsPrompt(empty), "a legacy account with no name or religion should be asked");
   assert(
-    needsDetailsPrompt({ fullName: "Rivka Cohen", religion: null, detailsPromptedAt: null }),
-    "a legacy account with no religion should be asked once",
+    !needsDetailsPrompt({ fullName: "Rivka Cohen", detailsPromptedAt: null }),
+    "a display name is sufficient without a religion",
   );
   assert(
-    !needsDetailsPrompt({ fullName: "Rivka Cohen", religion: "Jewish", detailsPromptedAt: null }),
+    !needsDetailsPrompt({ fullName: "Rivka Cohen", detailsPromptedAt: null }),
     "a complete profile should not be asked",
   );
   assert(
@@ -67,13 +67,13 @@ function main() {
     "skip must not ask again",
   );
   assert(
-    !needsDetailsPrompt({ fullName: "Rivka Cohen", religion: null, detailsPromptedAt: "2026-12-14T00:00:00.000Z" }),
+    !needsDetailsPrompt({ fullName: "Rivka Cohen", detailsPromptedAt: "2026-12-14T00:00:00.000Z" }),
     "a saved blank religion must not ask again",
   );
 
-  const blank = profileSignupData("Rivka Cohen", null);
-  assert(blank.full_name === "Rivka Cohen" && blank.religion === "" && blank.profile_details_seen === true, "blank signup metadata changed");
-  assert(profileSignupData("Rivka Cohen", "Muslim").religion === "Muslim", "signup metadata dropped the religion");
+  const signup = profileSignupData("Rivka Cohen");
+  assert(signup.full_name === "Rivka Cohen" && signup.profile_details_seen === true, "signup metadata changed");
+  assert(!("religion" in signup), "signup must not collect a legacy library preference");
 
   assert(profileInitials("Rivka Cohen", null) === "RC", "two-word initials changed");
   assert(profileInitials("Rivka", "other@example.com") === "RI", "a single name should not fall through to the email");
@@ -98,14 +98,12 @@ function main() {
   assert(readerPrefsFromStored({ theme: "nope" })?.theme === "system", "an unknown theme was kept");
 
   const register = readFileSync("app/register/page.tsx", "utf8");
-  const religionField = readFileSync("app/components/account-fields.tsx", "utf8");
   assert(register.includes('name="full_name"'), "registration does not ask for a full name");
   assert(register.includes("required"), "registration dropped a required field");
   assert(register.includes("<LegalAgreement />"), "registration dropped the legal acceptance box");
-  assert(religionField.includes("Leave blank"), "religion cannot be left blank");
-  assert(!religionField.includes("required"), "religion was marked required");
-  assert(religionField.includes("RELIGIONS.map"), "religion options are not the shared list");
-  assert(religionField.includes("Blank starts with the Tanakh"), "the blank-library note is missing");
+  assert(!register.includes("ReligionSelect"), "registration still prompts for a legacy library preference");
+  const profileAction = readFileSync("app/actions/profile.ts", "utf8");
+  assert(!profileAction.includes("religion:"), "profile saves must not overwrite stored legacy religion");
 
   const auth = readFileSync("app/actions/auth.ts", "utf8");
   assert(auth.includes("agreedToLegal"), "registration no longer checks the legal box");
