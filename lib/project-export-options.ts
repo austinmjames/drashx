@@ -4,7 +4,7 @@ import {
   type HardcoverMarginPreset,
 } from "./print";
 
-export type ExportBook = { id: number; title: string; chapterCount: number; sort: number; work: number; language: string };
+export type ExportBook = { id: number; title: string; osis?: string; chapterCount: number; sort: number; work: number; language: string };
 export const EXPORT_FIELDS = ["title", "subtitle", "author", "translator", "edition", "publisher", "year", "copyrightHolder", "isbn", "rights"] as const;
 export type ExportFields = Record<typeof EXPORT_FIELDS[number], string>;
 
@@ -81,11 +81,13 @@ export function parseExportOptions(value: unknown, books: ExportBook[], restorin
 
 export function hasPrintableChapter(chapter: {
   bookIntro?: unknown;
+  bookIntros?: readonly unknown[];
   chapterIntro?: unknown;
   chapterIntros?: readonly unknown[];
+  parshahIntros?: readonly unknown[];
   verses: readonly {original: string; translation: string; notes: readonly unknown[]}[];
 }, options: Pick<ExportOptions, "commentary" | "original" | "translation">): boolean {
-  return Boolean(options.commentary && (chapter.bookIntro || chapter.chapterIntro || chapter.chapterIntros?.length)) ||
+  return Boolean(options.commentary && (chapter.bookIntro || chapter.bookIntros?.length || chapter.chapterIntro || chapter.chapterIntros?.length || chapter.parshahIntros?.length)) ||
     chapter.verses.some(verse => Boolean(
       (options.original && verse.original) || (options.translation && verse.translation) || (options.commentary && verse.notes.length),
     ));

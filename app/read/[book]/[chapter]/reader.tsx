@@ -4,9 +4,10 @@ import { StatusNotice } from "@/app/components/status-notice";
 import { ArrowLeft, BookOpen, ChevronDown, LibraryBig, X } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { projectPassageHref, publicPassageHref } from "@/lib/project-passage";
-import { VerseCard } from "@/app/projects/[slug]/commentary/[book]/[chapter]/studio-shell";
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { PROJECT_READER_SELECTION, projectPassageHref, publicPassageHref } from "@/lib/project-passage";
+import { IntroductionsButton, VerseCard, useChapterRegistration } from "@/app/projects/[slug]/commentary/[book]/[chapter]/studio-shell";
+import { loadAdjacentProjectChapter } from "@/app/projects/[slug]/commentary/[book]/[chapter]/chapter-batch";
 import { ReaderOptions } from "@/app/components/reader-options";
 import { useOverlayScroll } from "@/app/components/use-overlay-scroll";
 import { Skeleton } from "@/app/components/skeleton";
@@ -25,6 +26,7 @@ export function Reader({
   highlight,
   project,
   introduction,
+  hasIntroductions=false,
   verseStart = {},
   english = {},
 }: {
@@ -33,10 +35,13 @@ export function Reader({
   highlight: VerseHighlight | null;
   project?: string;
   introduction?: ReactNode;
+  hasIntroductions?: boolean;
   verseStart?: Record<string, ReactNode>;
   english?: Record<string, ReactNode>;
 }) {
   const router = useRouter();
+  const registerChapter=useChapterRegistration();
+  const [adjacent,setAdjacent]=useState<Record<string,Awaited<ReturnType<typeof loadAdjacentProjectChapter>>>>({});
   const prefs = useReaderPrefs();
   const [chapters, setChapters] = useState<ReaderChapter[]>([initial]);
   const [pickerOpen, setPickerOpen] = useState(false);
@@ -55,7 +60,7 @@ export function Reader({
   const prevSkeletonRef = useRef<HTMLDivElement>(null);
   const chaptersRef = useRef(chapters);
   const loading = useRef({ prev: false, next: false });
-  const scrollAdjust = useRef<number | null>(null);
+  const scrollAdjust = useRef<{key:string; top:number}|null>(null);
   const seenPrevSkeleton = useRef(0);
   const lastScroll = useRef(0);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -88,9 +93,13 @@ export function Reader({
 
   useIsoLayoutEffect(() => {
     if (scrollAdjust.current == null) return;
-    const delta = document.documentElement.scrollHeight - scrollAdjust.current;
-    scrollAdjust.current = null;
-    if (delta !== 0) window.scrollTo(0, window.scrollY + delta);
+    const {key,top}=scrollAdjust.current;
+    scrollAdjust.current=null;
+    const anchor=rootRef.current?.querySelector<HTMLElement>(`[data-reader-key="${CSS.escape(key)}"]`);
+    if(anchor) {
+      const delta=anchor.getBoundingClientRect().top-top;
+      if(delta) window.scrollBy(0,delta);
+    }
   }, [chapters, pending]);
 
   useIsoLayoutEffect(() => {
@@ -100,7 +109,7 @@ export function Reader({
     if (height > previous) window.scrollBy(0, height - previous);
   }, [pending]);
 
-  async function load(direction: "prev" | "next") {
+  const load=useCallback(async(direction: "prev" | "next")=>{
     if (loading.current[direction]) return;
     const list = chaptersRef.current;
     const edge = direction === "next" ? list[list.length - 1] : list[0];
@@ -111,10 +120,23 @@ export function Reader({
     setPending(direction);
     setError(null);
     try {
-      const response = await fetch(`/api/read/${target.slug}/${target.chapter}`);
-      if (!response.ok) throw new Error("Could not load that chapter.");
-      const chapter = (await response.json()) as ReaderChapter;
-      if (direction === "prev") scrollAdjust.current = document.documentElement.scrollHeight;
+      let chapter:ReaderChapter;
+      if(project){
+        const data=await loadAdjacentProjectChapter({slug:project,book:target.slug,chapter:String(target.chapter)});
+        chapter=data.chapter;
+        const key=`${chapter.slug}:${chapter.chapter}`;
+        registerChapter(key,{panels:data.panels,introductionPanel:data.introductionPanel});
+        setAdjacent(before=>({...before,[key]:data}));
+      }else{
+        const response=await fetch(`/api/read/${target.slug}/${target.chapter}`);
+        if(!response.ok) throw new Error("Could not load that chapter.");
+        chapter=await response.json() as ReaderChapter;
+      }
+      if(direction==="prev"){
+        const key=`${edge.slug}:${edge.chapter}`;
+        const anchor=rootRef.current?.querySelector<HTMLElement>(`[data-reader-key="${CSS.escape(key)}"]`);
+        if(anchor)scrollAdjust.current={key,top:anchor.getBoundingClientRect().top};
+      }
       setChapters((current) => {
         if (current.some((item) => item.slug === chapter.slug && item.chapter === chapter.chapter)) {
           return current;
@@ -127,16 +149,16 @@ export function Reader({
       loading.current[direction] = false;
       setPending((current) => (current === direction ? null : current));
     }
-  }
+  },[project,registerChapter]);
 
   useEffect(() => {
     const root = rootRef.current;
-    if (project || !root) return;
+    if (!root) return;
     const onScroll = () => {
       if (!root.isConnected || root.closest("[hidden]") || root.getClientRects().length === 0) return;
       const nodes = root.querySelectorAll<HTMLElement>("[data-reader-chapter]");
       const ownsLocation = [...nodes].some(
-        (node) => window.location.pathname === `/read/${node.dataset.slug}/${node.dataset.chapter}`,
+        (node) => window.location.pathname === (project ? projectPassageHref(project,node.dataset.slug??"",Number(node.dataset.chapter)) : `/read/${node.dataset.slug}/${node.dataset.chapter}`),
       );
       if (!ownsLocation) return;
 
@@ -155,8 +177,11 @@ export function Reader({
       const chapter = current.dataset.chapter;
       const title = current.dataset.title;
       if (!slug || !chapter || !title) return;
-      const path = `/read/${slug}/${chapter}`;
-      if (window.location.pathname !== path) window.history.replaceState(window.history.state, "", path);
+      const path=project?projectPassageHref(project,slug,Number(chapter)):`/read/${slug}/${chapter}`;
+      if(window.location.pathname!==path){
+        window.history.replaceState(window.history.state,"",path);
+        if(project)window.dispatchEvent(new CustomEvent(PROJECT_READER_SELECTION,{detail:{book:slug,chapter:Number(chapter),pathname:path,requested:null}}));
+      }
       setVisible((item) =>
         item.slug === slug && item.chapter === Number(chapter) ? item : { slug, chapter: Number(chapter), title },
       );
@@ -164,11 +189,11 @@ export function Reader({
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, [initial.chapter, initial.slug, project]);
+  }, [initial.chapter, initial.slug, project, load]);
 
   useEffect(() => {
     const nodeBottom = bottomRef.current;
-    if (project || !nodeBottom) return;
+    if (!nodeBottom) return;
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -180,7 +205,16 @@ export function Reader({
     );
     observer.observe(nodeBottom);
     return () => observer.disconnect();
-  }, [project]);
+  }, [load]);
+
+  useEffect(()=>{
+    if(!project || !topRef.current) return;
+    const observer=new IntersectionObserver(entries=>{
+      if(entries.some(entry=>entry.isIntersecting))void load("prev");
+    },{rootMargin:"80px 0px 0px"});
+    observer.observe(topRef.current);
+    return ()=>observer.disconnect();
+  },[project,load]);
 
   const current = visible;
   const picked = divisions.flatMap((division) => division.books).find((book) => book.osis === pickerBook);
@@ -190,7 +224,7 @@ export function Reader({
 
   return (
     <WordStudy>
-      <div ref={rootRef} className={`mx-auto flex w-full flex-1 flex-col px-4 pb-16 md:px-6 ${shell}`}>
+      <div ref={rootRef} className={`mx-auto flex w-full flex-1 flex-col px-4 pb-16 md:px-6 [overflow-anchor:none] ${shell}`}>
         <p className="sr-only" aria-live="polite">
           {pending ? "Loading the chapter." : ""}
         </p>
@@ -275,7 +309,6 @@ export function Reader({
           </div>
         </dialog>
 
-        {introduction}
         {notice ? <p className="mb-6 text-sm text-fg-secondary">{notice}</p> : null}
 
         {pending === "prev" ? (
@@ -285,11 +318,15 @@ export function Reader({
         ) : null}
         <div ref={topRef} className="h-px" aria-hidden />
         {chapters.map((chapter) => {
-          const Heading = chapter.slug === initial.slug && chapter.chapter === initial.chapter ? "h1" : "h2";
+          const first=chapter.slug===initial.slug&&chapter.chapter===initial.chapter;
+          const Heading=first?"h1":"h2";
+          const key=`${chapter.slug}:${chapter.chapter}`;
+          const extra=adjacent[key];
           return (
           <section
             key={`${chapter.slug}-${chapter.chapter}`}
             data-reader-chapter
+            data-reader-key={key}
             data-slug={chapter.slug}
             data-chapter={chapter.chapter}
             data-title={chapter.title}
@@ -301,6 +338,8 @@ export function Reader({
                 {chapter.title} {chapter.chapter}
               </Heading>
             </header>
+            {(first?hasIntroductions:Boolean(extra?.introductionPanel)) ? <IntroductionsButton chapter={key}/> : first?introduction:extra?.fallbackIntro}
+            {extra?.notice && <StatusNotice tone="warning">{extra.notice}</StatusNotice>}
             <div className="flex flex-col">
               {chapter.verses.map((verse) => {
                 const marked =
@@ -314,7 +353,7 @@ export function Reader({
                 const scriptClass = chapter.direction === "rtl" ? "scripture-he text-right" : "scripture-grc";
                 return (
                   <div key={verse.osisId}>
-                    {verseStart[verse.osisId]}
+                    {(first?verseStart:extra?.verseStart)?.[verse.osisId]}
                     <VerseCard passage={{ id: verse.osisId, book: chapter.slug, chapter: chapter.chapter, verse: verse.number, title: chapter.title }} marked={marked}>
                       {verse.parashah && <p className="mb-2 text-xs tracking-wide text-fg-secondary">Parashah · {verse.parashah}</p>}
                       <div className={`min-w-0 ${sideBySide ? `flex flex-col gap-3 ${project ? "lg:grid lg:grid-cols-2 lg:gap-5" : "md:grid md:grid-cols-2 md:gap-6"}` : "flex flex-col gap-3"}`}>
@@ -329,7 +368,7 @@ export function Reader({
                             className={scriptClass}
                           />
                         ))}
-                        {showEnglish && (english[verse.osisId] ?? <p lang="en" className="scripture-en">{verse.translation}</p>)}
+                        {showEnglish && ((first?english:extra?.english)?.[verse.osisId] ?? <p lang="en" className="scripture-en">{verse.translation}</p>)}
                       </div>
                     </VerseCard>
                   </div>
@@ -340,8 +379,8 @@ export function Reader({
           );
         })}
         {project && <nav aria-label="Adjacent chapters" className="flex flex-wrap gap-2">
-          {initial.prev && <Link className={toolbarButton} href={chapterHref(initial.prev.slug, initial.prev.chapter)}>Previous chapter</Link>}
-          {initial.next && <Link className={toolbarButton} href={chapterHref(initial.next.slug, initial.next.chapter)}>Next chapter</Link>}
+          {chapters[0]?.prev && <button type="button" disabled={pending==="prev"} className={toolbarButton} onClick={()=>void load("prev")}>Load previous chapter</button>}
+          {chapters.at(-1)?.next && <button type="button" disabled={pending==="next"} className={toolbarButton} onClick={()=>void load("next")}>Load next chapter</button>}
         </nav>}
         {pending === "next" ? <BatchSkeleton /> : null}
         <div ref={bottomRef} className="h-px" aria-hidden />

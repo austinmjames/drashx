@@ -8,13 +8,13 @@ import { Skeleton } from "@/app/components/skeleton";
 import { StatusNotice } from "@/app/components/status-notice";
 import type { IntroNode } from "@/lib/chapter-intro-document";
 import { commentaryDocument } from "@/lib/commentary-document";
-import { commentaryContext, commentaryHref, type CommentaryRoute } from "../../context";
+import { commentaryContext, type CommentaryRoute } from "../../context";
 import { addIntroNote, deleteIntro, saveIntro } from "../actions";
-import { getIntro, type Note } from "../data";
+import { getIntro, resolveIntroTabs, choicesFor, introsBack, type Note } from "../data";
 import { IntroArticle } from "../intro-article";
 import { IntroEditor } from "../intro-editor";
 
-export const metadata: Metadata = {title:"Chapter Introductions · DrashX",robots:{index:false,follow:false}};
+export const metadata: Metadata = {title:"Introductions · DrashX",robots:{index:false,follow:false}};
 
 function Prose({ node }: { node:IntroNode }) {
   const children=node.content?.map((item,index)=><Prose key={index} node={item}/>);
@@ -30,30 +30,37 @@ function Prose({ node }: { node:IntroNode }) {
     default:return <Fragment>{children}</Fragment>;
   }
 }
-async function Content({ params }: {params:Promise<CommentaryRoute & {article:string}>}) {
+async function Content({ params,searchParams }: {params:Promise<CommentaryRoute & {article:string}>;searchParams:Promise<{scope?:string;mode?:string}>}) {
   const {article,...route}=await params;
   const ctx=await commentaryContext(route);
-  const back=commentaryHref(route)+"#chapter-introductions";
+  const tabs=await resolveIntroTabs(ctx);
+  const query=await searchParams;
+  const requested=query.scope??"chapter";
+  let back=introsBack(route,requested);
   const isNew=article==="new";
   const id=Number(article);
   if(isNew && !ctx.canEdit || !isNew && (!Number.isSafeInteger(id)||id<1)) notFound();
   let child:ReactNode;
   if(isNew) {
-    child=<><h1 className="text-3xl font-semibold">New chapter introduction</h1><IntroEditor title="" save={saveIntro.bind(null,route,null)}/></>;
+    const choice=choicesFor(tabs).find(scope=>scope.key===requested);
+    if(!choice)notFound();
+    child=<><h1 className="text-3xl font-semibold">New introduction</h1><p className="text-fg-secondary">{choice.label}</p><IntroEditor title="" save={saveIntro.bind(null,route,null,choice.key)}/></>;
   } else {
-    const {data,error}=await getIntro(ctx,id);
-    if(error || !data) notFound();
+    const loaded=await getIntro(ctx,id,tabs);
+    if(!loaded)notFound();
+    const {article:data,choice}=loaded;
+    back=introsBack(route,choice.key);
     const notes=await ctx.supabase.from("chapter_intro_notes")
       .select("id,parent_id,author_id,quote,body,created_at").eq("article_id",id).order("id").returns<Note[]>();
     const fallback=commentaryDocument(data.body) as IntroNode;
     child=<>{notes.error&&<StatusNotice tone="warning">Private notes could not be loaded.</StatusNotice>}
-      <IntroArticle article={{...data,body_doc:data.body_doc??fallback}} notes={notes.data??[]} me={ctx.user.id}
-        save={ctx.canEdit?saveIntro.bind(null,route,id):undefined} remove={ctx.canEdit?deleteIntro.bind(null,route,id):undefined}
+      <IntroArticle article={{...data,body_doc:data.body_doc??fallback}} notes={notes.data??[]} me={ctx.user.id} initialEdit={ctx.canEdit&&query.mode==="edit"}
+        save={ctx.canEdit?saveIntro.bind(null,route,id,choice.key):undefined} remove={ctx.canEdit?deleteIntro.bind(null,route,id):undefined}
         addNote={addIntroNote.bind(null,route,id)}><Prose node={data.body_doc??fallback}/></IntroArticle></>;
   }
   return <main className="mx-auto flex w-full max-w-6xl min-w-0 flex-1 flex-col gap-5 px-4 py-6 md:px-8">
     <div className="flex flex-wrap items-center gap-3">
-      <Link href={back} className={accountSecondaryButtonClass}><ArrowLeft aria-hidden="true" className="size-4"/> Chapter Introductions</Link>
+      <Link href={back} className={accountSecondaryButtonClass}><ArrowLeft aria-hidden="true" className="size-4"/> Introductions</Link>
       <span className="text-sm text-fg-secondary">{ctx.catalog.title} {ctx.number}</span>
     </div>
     {child}

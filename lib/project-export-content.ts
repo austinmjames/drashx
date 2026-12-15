@@ -97,16 +97,18 @@ export function sectionsForPrint(data: ExportData, options: ExportOptions): Prin
     },
     ...front.filter(p=>p !== title && p !== copyright).map(matter),
   ];
-  if (options.commentary && data.projectIntro) {
-    sections.push({title:data.projectIntro.title || "Introduction",folio:"roman",startOnRecto:true,blocks:introduction(data.projectIntro,"Introduction")});
+  if (options.commentary) for (const article of data.projectIntros ?? (data.projectIntro ? [data.projectIntro] : [])) {
+    sections.push({title:article.title || "Introduction",folio:"roman",startOnRecto:true,blocks:introduction(article,"Introduction")});
   }
   const seenNotes = new Set<number>();
   for (const chapter of data.chapters) {
     const language = chapter.book.language === "he" ? "he" : "grc";
     const direction = language === "he" ? "rtl" : "ltr";
     const blocks: PrintBlock[] = [{html:`<h1>${escapePrint(chapter.book.title)} ${chapter.number}</h1>`,notes:[]}];
-    if (chapter.bookIntro && options.commentary) blocks.push(...introduction(chapter.bookIntro,"Book introduction"));
+
     if (options.commentary) {
+      for (const article of chapter.bookIntros ?? (chapter.bookIntro ? [chapter.bookIntro] : [])) blocks.push(...introduction(article,"Book introduction"));
+      for (const article of chapter.parshahIntros??[]) blocks.push(...introduction(article,"Parshah introduction"));
       for (const article of chapter.chapterIntros ?? (chapter.chapterIntro ? [chapter.chapterIntro] : [])) {
         blocks.push(...introduction(article,"Chapter introduction"));
       }

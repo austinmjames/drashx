@@ -1,3 +1,4 @@
+import { parshahNames } from "./introduction-scope";
 import { projectBookTaxonomy } from "@/app/projects/new/project-book-taxonomy";
 import { currentUser } from "@/lib/supabase/server";
 import { hasPrintableChapter, type ExportBook, type ExportOptions } from "./project-export-options";
@@ -8,9 +9,9 @@ type Footnote = { sort_order: number; body: string };
 export type PrintNote = { id: number; kind: string; title: string | null; lemma: string | null; body: string; body_doc?: unknown; commentary_footnotes: Footnote[] };
 export type PrintVerse = { label: string; original: string; translation: string; notes: PrintNote[]; footnotes: Footnote[] };
 export type PrintIntro = { title?: string; body: string; body_doc?: unknown };
-export type PrintChapter = { book: ExportBook; number: number; verses: PrintVerse[]; bookIntro?: PrintIntro; chapterIntro?: PrintIntro; chapterIntros?: PrintIntro[] };
+export type PrintChapter = { book: ExportBook; number: number; verses: PrintVerse[]; bookIntro?: PrintIntro; bookIntros?: PrintIntro[]; chapterIntro?: PrintIntro; chapterIntros?: PrintIntro[]; parshahIntros?: PrintIntro[] };
 export type PrintMatter = { id: number; section: "front" | "back"; kind: string; position: number; title: string; content: unknown; start_on_recto: boolean; project_page_footnotes: Footnote[] };
-export type ExportData = { title: string; chapters: PrintChapter[]; matter: PrintMatter[]; projectIntro?: PrintIntro; notices: string[] };
+export type ExportData = { title: string; chapters: PrintChapter[]; matter: PrintMatter[]; projectIntro?: PrintIntro; projectIntros?: PrintIntro[]; notices: string[] };
 
 function data<T>(result: Result): T {
   if (result.error) throw new Error("Project data could not be read. Try again.");
@@ -45,7 +46,7 @@ export async function loadExportProject(slug: string) {
   ]);
   const available = data<BookJoin[]>(catalog);
   const books = available.map(b => ({
-    id: b.id, title: b.title, sort: b.works.sort_order * 1000 + b.sort_order, work: b.work_id,
+    id: b.id, osis: b.osis_code, title: b.title, sort: b.works.sort_order * 1000 + b.sort_order, work: b.work_id,
     language: b.works.language_code,
     chapterCount: (b.chapters ?? []).reduce((max, chapter) => Math.max(max, chapter.number), 0),
   })).filter(book => book.chapterCount > 0).sort((a,b) => a.sort - b.sort || a.id - b.id);
@@ -128,17 +129,30 @@ export async function loadExportData(db: DB, project: {id: number; title: string
       options.front || options.back || options.appendix ? db.from("project_pages")
         .select("id,section,kind,position,title,content,start_on_recto,project_page_footnotes(sort_order,body)")
         .eq("project_id", project.id).eq("include_in_export", true).order("position").order("id") : empty,
-      options.commentary ? db.from("chapter_intro_articles").select("chapter_id,title,body,body_doc").eq("project_id",project.id).order("id") : empty,
+      options.commentary ? db.from("chapter_intro_articles").select("scope,book_id,chapter_id,section_id,title,body,body_doc,sections(title)").eq("project_id",project.id).order("position").order("id") : empty,
     ]);
-    const chapterIntros = articles.error ? null : new Map<number,PrintIntro[]>();
-    if (chapterIntros) for (const item of data<(PrintIntro & {chapter_id:number})[]>(articles)) {
-      const group = chapterIntros.get(item.chapter_id) ?? [];
-      group.push(item);
-      chapterIntros.set(item.chapter_id,group);
+    const scoped = !articles.error;
+    type ScopedIntro = PrintIntro & {scope:string;chapter_id:number|null;book_id:number|null;section_id:number|null;sections?:{title:string}|null};
+    const newer = scoped ? data<ScopedIntro[]>(articles) : [];
+    if (articles.error) optional(articles, []);
+    const legacyArticles = !scoped && options.commentary ? await db.from("chapter_intro_articles")
+      .select("chapter_id,title,body,body_doc").eq("project_id",project.id).order("id") : null;
+    const groupBy=(list:(PrintIntro&{chapter_id?:number|null;book_id?:number|null})[], field:"chapter_id"|"book_id")=>{
+      const map=new Map<number,PrintIntro[]>();
+      for(const entry of list){const value=entry[field];if(value!=null)map.set(value,[...(map.get(value)??[]),entry]);}
+      return map;
+    };
+    const parshahIntros=new Map<string,PrintIntro[]>();
+    for(const article of newer) if(article.scope==="parashah"&&article.sections?.title){
+      const label=article.sections.title;
+      parshahIntros.set(label,[...(parshahIntros.get(label)??[]),{...article,title:article.title||label+" introduction"}]);
     }
-    else optional(articles, []);
     return {
-      chapterIntros,
+      parshahIntros,
+      projectIntros:scoped?newer.filter(item=>item.scope==="project"):undefined,
+      bookIntros:scoped?groupBy(newer.filter(item=>item.scope==="book"),"book_id"):undefined,
+      chapterIntros:scoped?groupBy(newer.filter(item=>item.scope==="chapter"),"chapter_id"):
+        legacyArticles&&!legacyArticles.error?groupBy(data<(PrintIntro&{chapter_id:number})[]>(legacyArticles),"chapter_id"):null,
       bookIntro: new Map(data<(PrintIntro & {book_id: number})[]>(bookIntro).map(i => [i.book_id, i])),
       chapterIntro: new Map(data<(PrintIntro & {chapter_id: number})[]>(chapterIntro).map(i => [i.chapter_id, i])),
       projectIntro: optional<PrintIntro[]>(projectIntro, [])[0],
@@ -149,18 +163,25 @@ export async function loadExportData(db: DB, project: {id: number; title: string
   const optionalData = await getOptionalData();
   const printed: PrintChapter[] = [];
   const seenBooks = new Set<number>();
+  const seenPortions = new Set<string>();
   for(let i = 0; i < chapters.length; i += 12) {
     const slice = chapters.slice(i, i + 12);
     const group = await Promise.all(slice.map(c => getChapter(db, project.id, c, base.get(c.book.work), options)));
     const { bookIntro, chapterIntro } = optionalData;
     for(const [index, c] of group.entries()) {
-      if (!seenBooks.has(c.book.id)) c.bookIntro = bookIntro.get(c.book.id);
+      if (!seenBooks.has(c.book.id)) {
+        if(optionalData.bookIntros)c.bookIntros=optionalData.bookIntros.get(c.book.id)??[];
+        else c.bookIntro=bookIntro.get(c.book.id);
+      }
       if (optionalData.chapterIntros) c.chapterIntros = optionalData.chapterIntros.get(slice[index].id) ?? [];
       else c.chapterIntro = chapterIntro.get(slice[index].id);
+      const portions=parshahNames(c.book.osis??"",c.number).filter(label=>!seenPortions.has(label)&&optionalData.parshahIntros.has(label));
+      c.parshahIntros=portions.flatMap(label=>optionalData.parshahIntros.get(label)??[]);
       if (!hasPrintableChapter(c, options)) continue;
+      portions.forEach(label=>seenPortions.add(label));
       seenBooks.add(c.book.id);
       printed.push(c);
     }
   }
-  return { title: project.title, chapters: printed, matter: optionalData.matter, projectIntro: optionalData.projectIntro, notices: optionalData.notice ? [optionalData.notice] : [] };
+  return { title: project.title, chapters: printed, matter: optionalData.matter, projectIntro: optionalData.projectIntro, projectIntros: optionalData.projectIntros, notices: optionalData.notice ? [optionalData.notice] : [] };
 }
