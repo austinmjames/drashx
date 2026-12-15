@@ -7,7 +7,6 @@ import {
   profileSignupData,
   religionFromForm,
 } from "@/lib/profile";
-import { readerPrefsFromStored } from "@/lib/reader-prefs";
 import { createClient } from "@/lib/supabase/server";
 
 function detailsBack(next: string, error: string) {
@@ -95,22 +94,4 @@ export async function skipProfileDetails(formData: FormData) {
     },
   });
   redirect(next);
-}
-
-/** Writes the canonical reader settings for the signed-in account. */
-export async function saveReaderPrefs(prefs: unknown) {
-  const parsed = readerPrefsFromStored(prefs);
-  if (!parsed) return;
-  const supabase = await createClient();
-  if (!supabase) return;
-  const { data } = await supabase.auth.getUser();
-  if (!data.user) return;
-
-  const existing = await supabase.from("profiles").select("id").eq("id", data.user.id).maybeSingle();
-  if (existing.error) return;
-  if (!existing.data) {
-    await supabase.from("profiles").insert({ id: data.user.id, reader_prefs: parsed });
-    return;
-  }
-  await supabase.from("profiles").update({ reader_prefs: parsed }).eq("id", data.user.id);
 }

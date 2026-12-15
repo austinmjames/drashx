@@ -176,15 +176,15 @@ export function Reader({
         <p className="sr-only" aria-live="polite">
           {pending ? "Loading the chapter." : ""}
         </p>
-        <div className="sticky top-14 z-20 -mx-4 mb-6 border-b border-border-subtle bg-canvas/95 px-4 py-3 backdrop-blur md:-mx-6 md:px-6">
+        <div className="sticky top-[var(--site-header-height,7.5625rem)] z-20 md:top-[var(--site-header-height,4.3125rem)] -mx-4 mb-6 border-b border-border-subtle bg-canvas/95 px-4 py-3 backdrop-blur md:-mx-6 md:px-6">
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
-              className={toolbarButton}
+              className={`${toolbarButton} min-w-0 max-w-full`}
               aria-expanded={pickerOpen}
               onClick={() => setPickerOpen((open) => !open)}
             >
-              {current.title} {current.chapter}
+              <span className="truncate">{current.title} {current.chapter}</span>
             </button>
             <div className="ml-auto">
               <ReaderOptions />
@@ -291,7 +291,7 @@ export function Reader({
             data-title={chapter.title}
             className="mb-10"
           >
-            <header className="mb-4 scroll-mt-32">
+            <header className="mb-4 scroll-mt-[calc(var(--site-header-height,7.5625rem)+5rem)] md:scroll-mt-[calc(var(--site-header-height,4.3125rem)+5rem)]">
               <p className="text-xs tracking-[0.16em] text-fg-secondary">{chapter.workTitle}</p>
               <h2 className="font-display text-[20px] leading-[1.35] font-semibold">
                 {chapter.title} {chapter.chapter}
@@ -312,7 +312,7 @@ export function Reader({
                   <article
                     key={verse.osisId}
                     id={verse.osisId}
-                    className={`scroll-mt-32 border-b border-border-subtle py-4 ${marked ? "border-l-2 border-l-highlight-active-verse bg-highlight-selection" : ""}`}
+                    className={`scroll-mt-[calc(var(--site-header-height,7.5625rem)+5rem)] md:scroll-mt-[calc(var(--site-header-height,4.3125rem)+5rem)] border-b border-border-subtle py-4 ${marked ? "border-l-2 border-l-highlight-active-verse bg-highlight-selection" : ""}`}
                   >
                     {verse.parashah ? (
                       <p className="mb-2 text-xs tracking-wide text-fg-secondary">Parashah · {verse.parashah}</p>

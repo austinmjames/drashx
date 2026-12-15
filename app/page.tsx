@@ -1,9 +1,13 @@
+import { JsonLd } from "./components/json-ld";
+import { homeDescription, publicMetadata, websiteData } from "@/lib/public-seo";
 import Link from "next/link";
 import { Suspense } from "react";
 import { NotConfigured } from "./components/not-configured";
 import { greekFont, hebrewFont } from "@/lib/fonts";
 import { supabaseEnv } from "@/lib/supabase/env";
 import { currentUser } from "@/lib/supabase/server";
+
+export const metadata = publicMetadata("DrashX | Read and write Bible commentary", homeDescription, "/");
 
 const points = [
   {
@@ -27,6 +31,7 @@ const points = [
 export default function Home() {
   return (
     <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-14 px-6 py-14 sm:py-20">
+      <JsonLd value={websiteData()} />
       <header className="flex flex-col gap-5">
         <p className="text-xs tracking-[0.22em] text-zinc-500">A Biblical commentary workshop</p>
         <h1 className="max-w-xl text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
