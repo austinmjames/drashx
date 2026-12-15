@@ -1,6 +1,7 @@
 "use client";
 
-import { AlertTriangle, ArrowLeft, BookOpen, ChevronDown, LibraryBig, X } from "lucide-react";
+import { StatusNotice } from "@/app/components/status-notice";
+import { ArrowLeft, BookOpen, ChevronDown, LibraryBig, X } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
@@ -357,10 +358,7 @@ export function Reader({
         {pending === "next" ? <BatchSkeleton /> : null}
         <div ref={bottomRef} className="h-px" aria-hidden />
         {error ? (
-          <p className="mt-4 flex items-center gap-2 text-sm text-fg-primary" role="alert">
-            <AlertTriangle className="size-4 shrink-0 text-status-error" strokeWidth={1.5} aria-hidden />
-            {error}
-          </p>
+          <div className="mt-4"><StatusNotice tone="error">{error}</StatusNotice></div>
         ) : null}
         <footer className="mt-10 flex flex-col gap-2 text-[13px] leading-[1.5] text-fg-secondary">
           <p>

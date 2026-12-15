@@ -1,5 +1,7 @@
 "use client";
 
+import { StatusNotice } from "@/app/components/status-notice";
+
 import { X } from "lucide-react";
 import {
   createContext,
@@ -369,7 +371,7 @@ function StudyCard({
       {showDetails ? (
         <>
           {status === "loading" ? <EntrySkeleton /> : null}
-          {status === "error" ? <p className="text-[13px] leading-snug text-fg-secondary">The lexicon entry could not be loaded.</p> : null}
+          {status === "error" ? <StatusNotice tone="error">The lexicon entry could not be loaded.</StatusNotice> : null}
           {status === "ready" && !tokenHasEntry(token) ? (
             <p className="text-[13px] leading-snug text-fg-secondary">No lexicon entry for this word.</p>
           ) : null}
