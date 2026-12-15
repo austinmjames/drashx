@@ -3,8 +3,8 @@
 import { Node as EditorNode, type JSONContent } from "@tiptap/core";
 import { EditorContent, useEditor, useEditorState } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
-import { Bold, Braces, ChevronDown, FilePenLine, Italic, Languages, List, Save, Underline } from "lucide-react";
-import { useRef, useState, useTransition, type FormEvent, type ReactNode } from "react";
+import { Bold, Braces, ChevronDown, FilePenLine, Italic, List, Pencil, Save, Settings, Underline, X } from "lucide-react";
+import { useEffect, useId, useRef, useState, useTransition, type FormEvent, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { accountButtonClass, accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
 import { Skeleton } from "@/app/components/skeleton";
@@ -64,40 +64,81 @@ type EditorProps = { action: Action; verse: number; op: "translation" | "comment
   entry?: number; document?: CommentaryNode; value?: string; style?: string; end?: number;
   footnotes: StudioFootnote[]; label: string; open?: boolean; edited?: boolean };
 
-export function StudioEditor(props: EditorProps) {
+export function StudioEditor({ children, ...props }: EditorProps & { children?: ReactNode }) {
   const [expanded, setExpanded] = useState(Boolean(props.open));
+  const [opened, setOpened] = useState(Boolean(props.open));
   const [state, setState] = useState<StudioResult>();
+  const trigger = useRef<HTMLButtonElement>(null);
+  const restoreFocus = useRef(false);
   const translation = props.op === "translation";
-  const Icon = translation ? Languages : FilePenLine;
+
+  useEffect(() => {
+    if (!expanded && restoreFocus.current) {
+      restoreFocus.current = false;
+      trigger.current?.focus({ preventScroll: true });
+    }
+  }, [expanded]);
+
+  function close() {
+    if (translation) restoreFocus.current = true;
+    setExpanded(false);
+  }
+
+  function toggle() {
+    setState(undefined);
+    setOpened(true);
+    setExpanded(!expanded);
+  }
+
+  function result(value: StudioResult) {
+    setState(value);
+    if (value.ok) {
+      setOpened(false);
+      close();
+    }
+  }
+
   return <div className="min-w-0">
-    <button type="button" aria-expanded={expanded} aria-label={props.label}
-      className={translation && !expanded
-        ? "absolute end-0 top-0 inline-flex size-11 items-center justify-center rounded-full text-fg-secondary hover:bg-surface-elevated focus-visible:outline-2 focus-visible:outline-focus-ring"
-        : `${accountSecondaryButtonClass} w-fit`}
-      onClick={() => { setExpanded(!expanded); setState(undefined); }}>
-      <Icon aria-hidden="true" className="size-4 shrink-0" />
-      {(!translation || expanded) && <>{props.label}<ChevronDown aria-hidden="true" className={`size-4 ${expanded ? "rotate-180" : ""}`} /></>}
-    </button>
-    {expanded && <StudioEditorForm {...props} onResult={result => { setState(result); if (result.ok) setExpanded(false); }} />}
+    {translation ? !expanded && <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-1">
+      {children}
+      <button ref={trigger} type="button" aria-label={props.label} title={props.label}
+        className="inline-flex size-11 items-center justify-center rounded-full text-fg-secondary-elevated hover:bg-surface-elevated focus-visible:outline-2 focus-visible:outline-focus-ring"
+        onClick={toggle}>
+        <Pencil aria-hidden="true" className="size-4" strokeWidth={1.5} />
+      </button>
+    </div> : <button type="button" aria-expanded={expanded} aria-label={props.label}
+      className={`${accountSecondaryButtonClass} w-fit`} onClick={toggle}>
+      <FilePenLine aria-hidden="true" className="size-4 shrink-0" />
+      {props.label}<ChevronDown aria-hidden="true" className={`size-4 ${expanded ? "rotate-180" : ""}`} />
+    </button>}
+    {opened && (!translation || expanded) && <div hidden={!expanded} data-verse-action>
+      <StudioEditorForm {...props} onResult={result} onCancel={translation ? () => { setState(undefined); close(); } : undefined} />
+    </div>}
     {state && <div className="mt-2"><StatusNotice tone={state.ok ? "success" : "error"}>{state.message}</StatusNotice></div>}
   </div>;
 }
 
-function StudioEditorForm({ action, verse, op, title, entry, document, value, style, end, footnotes, edited, onResult }:
-  EditorProps & { onResult: (result: StudioResult) => void }) {
+function StudioEditorForm({ action, verse, op, title, entry, document, value, style, end, footnotes, edited, onResult, onCancel }:
+  EditorProps & { onResult: (result: StudioResult) => void; onCancel?: () => void }) {
   const translation = op === "translation";
   const [pending, transition] = useTransition();
   const [text, setText] = useState(value ?? "");
+  const [noteType, setNoteType] = useState(style ?? "lemma");
+  const commentaryLabel = useId();
+  const advanced = useRef<HTMLDetailsElement>(null);
   const [notes, setNotes] = useState(footnotes);
   const textBox = useRef<HTMLTextAreaElement>(null);
   const router = useRouter();
+  useEffect(() => {
+    if (translation) textBox.current?.focus({ preventScroll: true });
+  }, [translation]);
 
   const editor = useEditor({
     extensions, immediatelyRender: false, editable: !translation,
     content: document ? studioEditorDocument(document) as JSONContent : undefined,
-    editorProps: { attributes: { role: "textbox", "aria-label": "Commentary text", "aria-multiline": "true",
+    editorProps: { attributes: { role: "textbox", "aria-labelledby": commentaryLabel, "aria-multiline": "true",
       class: `${accountControlClass} min-h-32 py-3 [overflow-wrap:anywhere] [&_ul]:list-disc [&_ul]:ps-5 [&_p+p]:mt-2` } },
-  }, [translation]);
+  }, [commentaryLabel, translation]);
   const formats = useEditorState({ editor, selector: ({ editor }) => ({
     bold: Boolean(editor?.isActive("bold")), italic: Boolean(editor?.isActive("italic")),
     underline: Boolean(editor?.isActive("underline")), list: Boolean(editor?.isActive("bulletList")),
@@ -146,27 +187,19 @@ function StudioEditorForm({ action, verse, op, title, entry, document, value, st
   }
 
   return <>
-      <form onSubmit={submit} className="mt-2 grid min-w-0 gap-3 rounded-2xl border border-border-strong bg-surface p-3">
+      <form onSubmit={submit} className={translation ? "grid min-w-0 gap-3" : "mt-2 grid min-w-0 gap-3 rounded-2xl border border-border-strong bg-surface p-3"}>
         <fieldset disabled={pending} className="grid min-w-0 gap-3">
           {translation ? (
             <label className="grid gap-1 text-sm font-medium">English translation
               <textarea ref={textBox} name="translation" rows={4} maxLength={20000} required value={text}
-                onChange={e => setText(e.target.value)} className={`${accountControlClass} py-2`} />
+                onChange={e => setText(e.target.value)} className={`${accountControlClass} scripture-en py-2`} />
             </label>
           ) : <>
-            <div className="grid gap-2 sm:grid-cols-2">
-              <label className="grid gap-1 text-sm">Style
-                <select name="style" defaultValue={style ?? "lemma"} className={accountControlClass}>
-                  <option value="lemma">Lemma note</option><option value="note">Box note</option><option value="callout">Callout</option>
-                </select>
-              </label>
-              <label className="grid gap-1 text-sm">Title (optional except for callouts)
-                <input name="title" maxLength={200} defaultValue={title} className={accountControlClass} />
-              </label>
-            </div>
-            <label className="grid gap-1 text-sm">End verse (optional)
-              <input name="end" type="number" min={1} defaultValue={end} className={accountControlClass} />
+            <label className="grid gap-1 text-sm font-medium">Title
+              <input name="title" maxLength={200} defaultValue={title} required={noteType === "callout"}
+                placeholder={noteType === "callout" ? "Required for callouts" : "Optional"} className={accountControlClass} />
             </label>
+            <span id={commentaryLabel} className="text-sm font-medium">Commentary</span>
             <div aria-label="Formatting controls" role="group" className="flex flex-wrap gap-1 rounded-2xl bg-surface-elevated p-1">
               {tools.map(({ label: name, icon: FormatIcon, active, toggle }) =>
                 <button key={name} type="button" disabled={!editor} aria-label={name} aria-pressed={active ?? false} title={name}
@@ -186,9 +219,35 @@ function StudioEditorForm({ action, verse, op, title, entry, document, value, st
                 onChange={e => setNotes(rows => rows.map(item => item.sort_order === note.sort_order ? { ...item, body: e.target.value } : item))} />
             </label>
           ))}
-          <button type="submit" className={`${accountButtonClass} w-fit`} disabled={!translation && !editor}>
-            <Save aria-hidden="true" className="size-4" /> {translation ? "Save translation" : "Save commentary"}
-          </button>
+          {!translation && <details ref={advanced} className="group">
+            <summary className={`${accountSecondaryButtonClass} w-fit cursor-pointer list-none [&::-webkit-details-marker]:hidden`}>
+              <Settings aria-hidden="true" className="size-4" strokeWidth={1.5} /> Advanced
+              <ChevronDown aria-hidden="true" className="size-4 group-open:rotate-180" strokeWidth={1.5} />
+            </summary>
+            <div className="mt-2 grid min-w-0 gap-2 rounded-xl bg-surface-elevated p-2 sm:grid-cols-2">
+              <label className="grid min-w-0 gap-1 text-sm font-medium">Type
+                <span className="relative w-fit max-w-full">
+                  <select name="style" value={noteType} onChange={event => setNoteType(event.target.value)}
+                    className={`${accountControlClass} w-auto max-w-full appearance-none rounded-full ps-3 pe-9 text-sm`}>
+                    <option value="lemma">Default</option><option value="note">Boxed</option><option value="callout">Callout</option>
+                  </select>
+                  <ChevronDown aria-hidden="true" className="pointer-events-none absolute end-3 top-1/2 size-3.5 -translate-y-1/2" strokeWidth={1.5} />
+                </span>
+              </label>
+              <label className="grid min-w-0 gap-1 text-sm font-medium">Ending verse
+                <input name="end" type="number" min={1} defaultValue={end} placeholder="Optional"
+                  className={accountControlClass} onInvalid={() => { if (advanced.current) advanced.current.open = true; }} />
+              </label>
+            </div>
+          </details>}
+          <div className="flex flex-wrap gap-2">
+            <button type="submit" className={`${accountButtonClass} w-fit`} disabled={!translation && !editor}>
+              <Save aria-hidden="true" className="size-4" /> {translation ? "Save translation" : "Save commentary"}
+            </button>
+            {onCancel && <button type="button" className={accountSecondaryButtonClass} onClick={onCancel}>
+              <X aria-hidden="true" className="size-4" /> Cancel
+            </button>}
+          </div>
         </fieldset>
       </form>
       {translation && edited && <StudioActionForm action={action} confirm="Reset this verse to the base English translation?" className="mt-2">
