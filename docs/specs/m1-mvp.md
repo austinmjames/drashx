@@ -275,9 +275,9 @@ Translation footnotes get a new table, `translation_footnotes`, shaped like `com
 
 `[1][p2] [Planned] #021 (x1): Front and back matter pages`
 
-## Chapter Introductions
+## Introductions and continuous project reading
 
-An introduction is a project-private article pinned before its chapter’s verses. Owners and editors can add, edit, and delete multiple articles; titles are optional. The full-page editor supports headings, bold, italic, underline, bullets, and numbered or lettered lists. Project members can make a private note about the whole article or a selected quote and reply to that note. Replies and notes never print. The stacked hardcover export includes articles in the same order; project, book, and parashah introductions stay separate.
+An introduction is a project-private article pinned before its chapter’s verses. Owners and editors can add, edit, and delete multiple articles; titles are optional. The full-page editor supports headings, bold, italic, underline, bullets, and numbered or lettered lists. Project members can make a private note about the whole article or a selected quote and reply to that note. Replies and notes never print. One Introductions button at every chapter heading opens the same side panel as commentary. Tabs separate Project, Book, Chapter, and Parshah in Torah, including portions already underway. Owners and editors can preview, add, edit, delete, and reorder within each scope. Project reading can load earlier and later chapters without leaving the page. The stacked hardcover export uses the saved article order; private review notes never print.
 
 ## R5b — Front and back matter pages
 

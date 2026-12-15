@@ -2,9 +2,10 @@
 
 import { FilePenLine, FolderPlus, X } from "lucide-react";
 import Link from "next/link";
-import { createContext, useContext, useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { accountButtonClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
 import { useOverlayScroll } from "@/app/components/use-overlay-scroll";
+import { IntroPanel, type IntroPanelTab } from "./introductions/intro-panel";
 import { PROJECT_READER_SELECTION, projectCreationHref } from "@/lib/project-passage";
 
 export type ReaderSelection = { id: string; book: string; chapter: number; verse: number; title: string };
@@ -16,20 +17,32 @@ function subscribe(cb: () => void) {
   return () => m.removeEventListener("change", cb);
 }
 const screen = () => window.matchMedia(query).matches;
+export type IntroductionPanelData = { tabs:IntroPanelTab[]; initial?:string; canEdit:boolean; move:(id:number,delta:-1|1|null,target:number|null)=>Promise<{error?:string}>; remove:(id:number)=>Promise<{error?:string}> };
+type ChapterRegistration = { panels:Record<string,ReactNode>; introductionPanel?:IntroductionPanelData };
+const RegisterChapter = createContext<(key:string,value:ChapterRegistration)=>void>(()=>{});
+export const useChapterRegistration = () => useContext(RegisterChapter);
+const IntroNavigation = createContext<(chapter:string,tab:string)=>void>(()=>{});
 const Selection = createContext<{ selected: ReaderSelection | null; select: (passage: ReaderSelection) => void }>({ selected: null, select: () => {} });
 
-export function StudioShell({ initial = null, reader, panels, project }: {
+export function StudioShell({ initial = null, reader, panels, project, introductions, initialKey }: {
   initial?: ReaderSelection | null; reader: ReactNode; panels?: Record<string, ReactNode>; project?: string;
+  introductions?:IntroductionPanelData; initialKey?:string;
+
 }) {
   const [selected, setSelected] = useState(initial);
   const [visited, setVisited] = useState(() => new Set(initial ? [initial.id] : []));
+  const [intro,setIntro]=useState<{chapter:string;tab:string}|null>(introductions?.initial?{chapter:initialKey??"",tab:introductions.initial}:null);
+  const [adjacent,setAdjacent]=useState<Record<string,ChapterRegistration>>({});
+  const registerChapter=useCallback((key:string,value:ChapterRegistration)=>setAdjacent(before=>({...before,[key]:value})),[]);
+  const activeIntro=intro?(intro.chapter===initialKey?introductions:adjacent[intro.chapter]?.introductionPanel):undefined;
+  const allPanels:Record<string,ReactNode>|undefined=panels?{...Object.assign({},...Object.values(adjacent).map(c=>c.panels)),...panels}:undefined;
   const [open, setOpen] = useState(false);
   const mobile = useSyncExternalStore(subscribe, screen, desktop);
   const sheet = useRef<HTMLDialogElement>(null);
   const readerShell = useRef<HTMLDivElement>(null);
   const title = useId();
   useOverlayScroll(sheet, open);
-  const panel = !selected ? <p className="text-sm text-fg-secondary">Select a verse to open commentary.</p> : panels ? Object.entries(panels).filter(([id]) => visited.has(id)).map(([id, content]) => (
+  const panel = !selected ? <p className="text-sm text-fg-secondary">Select a verse to open commentary.</p> : allPanels ? Object.entries(allPanels).filter(([id]) => visited.has(id)).map(([id, content]) => (
     <div key={id} hidden={id !== selected?.id}><div className="grid min-w-0 gap-3">{content}</div></div>
   )) : (
     <div className="grid gap-3">
@@ -41,19 +54,35 @@ export function StudioShell({ initial = null, reader, panels, project }: {
     </div>
   );
 
-  function select(passage: ReaderSelection) {
-    setSelected(passage);
-    window.dispatchEvent(new CustomEvent(PROJECT_READER_SELECTION, { detail: { ...passage, pathname: window.location.pathname, requested: new URLSearchParams(window.location.search).get("v") } }));
-    setVisited(previous => previous.has(passage.id) ? previous : new Set([...previous, passage.id]));
+  function openPanel() {
     if (mobile && sheet.current && !sheet.current.open) {
       sheet.current.showModal();
       setOpen(true);
     }
   }
+  function openIntro(chapter:string,tab:string) {
+    setIntro({chapter,tab});
+    openPanel();
+  }
+  function select(passage: ReaderSelection) {
+    setIntro(null);
+    setSelected(passage);
+    window.dispatchEvent(new CustomEvent(PROJECT_READER_SELECTION, { detail: { ...passage, pathname: window.location.pathname, requested: new URLSearchParams(window.location.search).get("v") } }));
+    setVisited(previous => previous.has(passage.id) ? previous : new Set([...previous, passage.id]));
+    openPanel();
+  }
 
   useEffect(() => {
     if (!mobile && sheet.current?.open) sheet.current.close();
-  }, [mobile]);
+    if (!mobile || !introductions?.initial) return;
+    const frame=requestAnimationFrame(()=>{
+      if (sheet.current && !sheet.current.open) {
+        sheet.current.showModal();
+        setOpen(true);
+      }
+    });
+    return ()=>cancelAnimationFrame(frame);
+  }, [mobile,introductions?.initial]);
 
   useEffect(() => {
     // A dialog can restore focus with :focus-visible after a tap, notably on iOS.
@@ -67,16 +96,25 @@ export function StudioShell({ initial = null, reader, panels, project }: {
     };
   }, []);
 
-  const titleContent = <><FilePenLine aria-hidden="true" className="size-4" /> Commentary</>;
+  const heading = intro ? "Introductions" : "Commentary";
+  const titleContent = <><FilePenLine aria-hidden="true" className="size-4" /> {heading}</>;
+  const contents = <><div hidden={Boolean(intro)}>{panel}</div>
+    {intro && activeIntro && <IntroPanel tabs={activeIntro.tabs} current={intro.tab} onSelect={tab=>setIntro({chapter:intro.chapter,tab})} canEdit={activeIntro.canEdit} move={activeIntro.move} remove={activeIntro.remove}/>}
+  </>;
   return (
-    <Selection.Provider value={{ selected, select }}>
+    <RegisterChapter.Provider value={registerChapter}><IntroNavigation.Provider value={openIntro}><Selection.Provider value={{ selected, select }}>
       <div ref={readerShell} className={`mx-auto grid w-full min-w-0 max-w-7xl grid-cols-1 items-start md:gap-3 lg:gap-5 ${project || selected ? "md:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)]" : ""}`}>
         <section aria-label="Scripture reader" className="min-w-0">{reader}</section>
         {!mobile && (project || selected) && (
-          <aside aria-label="Commentary panel" className="studio-commentary-surface hidden min-w-0 self-start rounded-3xl bg-md-surface-container md:sticky md:top-[calc(var(--site-header-height,5rem)+1rem)] md:me-4 md:block md:max-h-[calc(100dvh-var(--site-header-height,5rem)-2rem)] md:overflow-y-auto md:overscroll-contain">
+          <aside aria-label={`${heading} panel`} className="studio-commentary-surface hidden min-w-0 self-start rounded-3xl bg-md-surface-container md:sticky md:top-[calc(var(--site-header-height,5rem)+1rem)] md:me-4 md:block md:max-h-[calc(100dvh-var(--site-header-height,5rem)-2rem)] md:overflow-y-auto md:overscroll-contain">
             <div className="grid gap-3 p-4 lg:p-5">
-              <h2 className="flex items-center gap-2 border-b border-border-strong pb-3 text-sm font-semibold">{titleContent}</h2>
-              {panel}
+              <div className="flex items-center justify-between gap-2 border-b border-border-strong pb-2">
+                <h2 className="flex items-center gap-2 text-sm font-semibold">{titleContent}</h2>
+                {intro&&<button type="button" aria-label="Close introductions" title="Close introductions" className="inline-flex size-11 items-center justify-center rounded-full hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring" onClick={()=>{setIntro(null);document.querySelector<HTMLElement>(`[data-introduction-trigger="${CSS.escape(intro.chapter)}"]`)?.focus();}}>
+                  <X aria-hidden="true" className="size-4"/>
+                </button>}
+              </div>
+              {contents}
             </div>
           </aside>
         )}
@@ -86,16 +124,24 @@ export function StudioShell({ initial = null, reader, panels, project }: {
           {mobile && <div className="grid min-h-full content-start gap-3">
             <div className="sticky top-0 z-10 flex items-center justify-between gap-3 bg-md-dialog px-4 py-2">
               <h2 id={title} className="inline-flex items-center gap-2 font-semibold">{titleContent}</h2>
-              <button type="button" aria-label="Close commentary" onClick={() => sheet.current?.close()} className={`${accountSecondaryButtonClass} min-w-11 px-0`}>
+              <button type="button" aria-label={`Close ${heading.toLowerCase()}`} onClick={() => sheet.current?.close()} className={`${accountSecondaryButtonClass} min-w-11 px-0`}>
                 <X aria-hidden="true" className="size-4" />
               </button>
             </div>
-            <div className="grid gap-3 px-4 pb-[max(1rem,env(safe-area-inset-bottom))]">{panel}</div>
+            <div className="grid gap-3 px-4 pb-[max(1rem,env(safe-area-inset-bottom))]">{contents}</div>
           </div>}
         </dialog>
       </div>
-    </Selection.Provider>
+    </Selection.Provider></IntroNavigation.Provider></RegisterChapter.Provider>
   );
+}
+
+export function IntroductionsButton({chapter}: {chapter:string}) {
+  const open = useContext(IntroNavigation);
+  return <button id={`introductions-${chapter.replace(":","-")}`} type="button" data-introduction-trigger={chapter} onClick={()=>open(chapter,"chapter")}
+    className={`${accountSecondaryButtonClass} mb-4 w-fit scroll-mt-24`}>
+    <FilePenLine aria-hidden="true" className="size-4"/> Introductions
+  </button>;
 }
 
 export function VerseCard({ passage, marked, children }: { passage: ReaderSelection; marked: boolean; children: ReactNode }) {

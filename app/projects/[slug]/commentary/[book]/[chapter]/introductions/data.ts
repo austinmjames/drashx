@@ -1,22 +1,52 @@
 import "server-only";
 import type { IntroNode } from "@/lib/chapter-intro-document";
+import { introductionTabs, parshahNames, type IntroductionTab, type ScopeChoice, type IntroductionKind } from "@/lib/introduction-scope";
 import { commentaryContext, commentaryHref, type CommentaryRoute } from "../context";
 
-export const introHref = (route: CommentaryRoute, id: number | "new") => commentaryHref(route) + "/introductions/" + id;
-export type Article = { id: number; title: string | null; body: string; body_doc: IntroNode | null };
-export type Note = { id: number; parent_id: number | null; author_id: string | null; quote: string | null; body: string; created_at: string };
-type DB = Awaited<ReturnType<typeof commentaryContext>>["supabase"];
+export const introHref = (route: CommentaryRoute, id: number | "new", scope = "chapter") =>
+  commentaryHref(route) + "/introductions/" + id + (id === "new" ? "?scope=" + encodeURIComponent(scope) : "");
+export const introsBack = (route:CommentaryRoute, key:string) => commentaryHref(route) + "?intro=" + encodeURIComponent(key) + "#introductions-" + encodeURIComponent(route.book+"-"+route.chapter);
+export type Position = { scope:IntroductionKind; book_id:number|null; chapter_id:number|null; section_id:number|null; position:number };
+export type Article = { id:number; title:string|null; body:string; body_doc:IntroNode|null } & Position;
+export type IntroEntry = { id:number; title:string|null; body:string } & Position;
+export type Note = { id:number; parent_id:number|null; author_id:string|null; quote:string|null; body:string; created_at:string };
+type Ctx = Awaited<ReturnType<typeof commentaryContext>>;
+type DB = Ctx["supabase"];
 
-export async function introList(db: DB, project: number, chapter: number) {
-  return db.from("chapter_intro_articles").select("id,title").eq("project_id", project).eq("chapter_id", chapter).order("id");
+export const fitsScope=(row:Position, choice:ScopeChoice)=> row.scope===choice.kind &&
+  row.chapter_id===choice.chapter_id && row.book_id===choice.book_id && row.section_id===choice.section_id;
+export const choicesFor=(tabs:IntroductionTab[])=>tabs.flatMap(tab=>tab.choices);
+
+export async function resolveIntroTabs(ctx:Ctx) {
+  let portions:{id:number;title:string}[]=[];
+  const names=parshahNames(ctx.catalog.osis,ctx.number);
+  if(names.length) {
+      const match=await ctx.supabase.from("sections").select("id,title").eq("kind","parashah").eq("work_id",ctx.book.work_id).in("title",names);
+      portions=(match.data??[]).sort((a,b)=>names.indexOf(a.title)-names.indexOf(b.title));
+  }
+  return introductionTabs(ctx.catalog.osis,ctx.catalog.title,ctx.book.id,ctx.chapter.id,portions);
 }
 
-export async function getIntro(ctx: Awaited<ReturnType<typeof commentaryContext>>, id: number) {
-  return ctx.supabase.from("chapter_intro_articles").select("id,title,body,body_doc")
-    .eq("id", id).eq("project_id", ctx.project.id).eq("chapter_id", ctx.chapter.id)
-    .maybeSingle().returns<Article | null>();
+export async function introList(db:DB, project:number, tabs:IntroductionTab[]) {
+  const targets=choicesFor(tabs);
+  const result=await db.from("chapter_intro_articles").select("id,title,body,scope,book_id,chapter_id,section_id,position")
+    .eq("project_id",project).or(targets.map(({kind,book_id,chapter_id,section_id})=>
+      kind==="project"?"scope.eq.project":
+        kind==="book"?`and(scope.eq.book,book_id.eq.${book_id})`:
+        kind==="chapter"?`and(scope.eq.chapter,chapter_id.eq.${chapter_id})`:
+        `and(scope.eq.parashah,section_id.eq.${section_id})`).join(","))
+    .order("position").order("id").returns<IntroEntry[]>();
+  return result;
 }
 
-export function legacyIntroFallback(code?: string) {
-  return ["42P01", "PGRST205"].includes(code ?? "");
+export async function getIntro(ctx:Ctx, id:number, tabs?:IntroductionTab[]) {
+  const article=await ctx.supabase.from("chapter_intro_articles").select("id,title,body,body_doc,scope,book_id,chapter_id,section_id,position")
+    .eq("id",id).eq("project_id",ctx.project.id).maybeSingle().returns<Article|null>();
+  if(article.error||!article.data)return null;
+  const row=article.data;
+  const choice=choicesFor(tabs??await resolveIntroTabs(ctx)).find(candidate=>fitsScope(row,candidate));
+  return choice?{ article:row,choice }:null;
+}
+export function legacyIntroFallback(code?:string) {
+  return ["42P01","42703","PGRST204","PGRST205"].includes(code??"");
 }

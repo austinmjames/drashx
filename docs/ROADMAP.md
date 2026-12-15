@@ -4,7 +4,7 @@
 [1][p1] [Done:2026-12-12] #004 (x1): Continuous Tanakh and New Testament reader
 [1][p1] [Done:2026-12-14] #005 (x1): Hebrew and Greek word study popover
 [1][p1] [In Progress] #013 (x1): Commentary, footnotes, and introductions
-  - Chapter Introductions: pinned chapter articles, full-page editor, and private review threads.
+  - Introductions: scoped side panel, pinned articles, full-page editing, private review threads, and continuous chapters in the project reader.
 [1][p1] [In Progress] #024 (x1): KDP hardcover export with trim choices
 [1][p1] [Done:2026-12-15] #082 (x1): One scripture reader with selectable verses and project context
 [1][p1] [Done] #040 (x1): Remove the personal project record from attributions

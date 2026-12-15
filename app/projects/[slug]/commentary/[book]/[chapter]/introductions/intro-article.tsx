@@ -38,11 +38,11 @@ function NoteForm({save, parent, quote, done}: {save:Save; parent?:number; quote
   </form>;
 }
 
-export function IntroArticle({article, children, notes, me, save, remove, addNote}: {
-  article: Article; children:ReactNode; notes:Note[]; me:string; save?:Save; remove?:()=>Promise<Result>; addNote:Save;
+export function IntroArticle({article, children, notes, me, save, remove, addNote, initialEdit=false}: {
+  initialEdit?:boolean; article: Article; children:ReactNode; notes:Note[]; me:string; save?:Save; remove?:()=>Promise<Result>; addNote:Save;
 }) {
   const router=useRouter();
-  const [edit,setEdit]=useState(false);
+  const [edit,setEdit]=useState(initialEdit);
   const [error,setError]=useState("");
   const [pending,start]=useTransition();
   const [quote,setQuote]=useState("");

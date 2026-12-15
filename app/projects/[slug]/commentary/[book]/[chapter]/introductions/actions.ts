@@ -3,24 +3,31 @@
 import { revalidatePath } from "next/cache";
 import { normalizeIntroDocument } from "@/lib/chapter-intro-document";
 import { commentaryContext, commentaryHref, type CommentaryRoute } from "../context";
-import { introHref, getIntro } from "./data";
+import { introHref, introsBack, getIntro, resolveIntroTabs, choicesFor, introList } from "./data";
 
 function idOf(value: FormDataEntryValue | null) {
   const id = Number(value);
   return Number.isSafeInteger(id) && id > 0 ? id : null;
 }
 
-export async function saveIntro(route: CommentaryRoute, existing: number | null, input: FormData) {
+export async function saveIntro(route: CommentaryRoute, existing: number | null, key:string, input: FormData) {
   const ctx = await commentaryContext(route);
   if (!ctx.canEdit) return { error: "Only project editors can change articles." };
   const title = String(input.get("title") ?? "").trim();
   const parsed = normalizeIntroDocument(String(input.get("document") ?? ""));
   if (!parsed || title.length > 200) return { error: "Enter article text up to 20,000 characters and an optional title up to 200." };
+  const tabs=await resolveIntroTabs(ctx);
+  const scope=choicesFor(tabs).find(choice=>choice.key===key);
+  if(!scope || (existing && !(await getIntro(ctx,existing,tabs))))return {error:"This introduction is not available."};
   const table = ctx.supabase.from("chapter_intro_articles");
   const values = { title: title || null, body: parsed.body, body_doc: parsed.document };
+  const listing=existing?null:await introList(ctx.supabase,ctx.project.id,tabs);
+  if(listing?.error)return {error:"Introduction order could not be read."};
+  const order=(listing?.data??[]).filter(a=>a.scope===scope.kind && a.book_id===scope.book_id && a.chapter_id===scope.chapter_id && a.section_id===scope.section_id);
+  const position=(order.at(-1)?.position??-1)+1;
   const row = existing
-    ? await table.update(values).eq("project_id", ctx.project.id).eq("chapter_id", ctx.chapter.id).eq("id", existing).select("id").maybeSingle()
-    : await table.insert({ ...values, project_id: ctx.project.id, chapter_id: ctx.chapter.id }).select("id").single();
+    ? await table.update(values).eq("project_id", ctx.project.id).eq("id", existing).select("id").maybeSingle()
+    : await table.insert({ ...values, project_id:ctx.project.id,scope:scope.kind,book_id:scope.book_id,chapter_id:scope.chapter_id,section_id:scope.section_id,position }).select("id").single();
   if (row.error || !row.data) return { error: "The article could not be saved." };
   revalidatePath(commentaryHref(route));
   revalidatePath(introHref(route, row.data.id));
@@ -30,17 +37,19 @@ export async function saveIntro(route: CommentaryRoute, existing: number | null,
 export async function deleteIntro(route: CommentaryRoute, id: number) {
   const ctx = await commentaryContext(route);
   if (!ctx.canEdit) return { error: "Only project editors can delete articles." };
+  const loaded=await getIntro(ctx,id);
+  if(!loaded)return {error:"This introduction is not available."};
   const result = await ctx.supabase.from("chapter_intro_articles").delete().eq("id", id)
-    .eq("project_id", ctx.project.id).eq("chapter_id", ctx.chapter.id).select("id").maybeSingle();
+    .eq("project_id", ctx.project.id).select("id").maybeSingle();
   if (result.error || !result.data) return { error: "The article could not be deleted." };
   revalidatePath(commentaryHref(route));
-  return { href: commentaryHref(route) + "#chapter-introductions" };
+  return { href:introsBack(route,loaded.choice.key) };
 }
 
 export async function addIntroNote(route: CommentaryRoute, id: number, input: FormData) {
   const ctx = await commentaryContext(route);
   const article = await getIntro(ctx, id);
-  if (article.error || !article.data) return { error: "This article is unavailable." };
+  if (!article) return { error: "This article is unavailable." };
   const body = String(input.get("body") ?? "").trim();
   const quote = String(input.get("quote") ?? "").trim();
   const parent = idOf(input.get("parent"));
@@ -55,4 +64,14 @@ export async function addIntroNote(route: CommentaryRoute, id: number, input: Fo
   if (result.error) return { error: "Your note could not be saved." };
   revalidatePath(introHref(route, id));
   return { href: introHref(route, id) };
+}
+
+
+export async function moveIntro(route:CommentaryRoute,id:number,delta:-1|1|null,target:number|null) {
+  const ctx=await commentaryContext(route);
+  if(!ctx.canEdit || !(await getIntro(ctx,id)))return {error:"Only project editors can reorder introductions."};
+  const result=await ctx.supabase.rpc("move_intro_article",{p_id:id,p_step:delta,p_target:target});
+  if(result.error)return {error:"The introduction could not be moved."};
+  revalidatePath(commentaryHref(route));
+  return {};
 }
