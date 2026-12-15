@@ -137,11 +137,11 @@ Reference texts stay world-readable, so `verse_tokens` is readable by anonymous 
 
 **Schema and architecture.** Retain the catalog category tree and all existing rows. No schema or backfill is required to make browsing public; legacy preference storage is neither read nor written by the public browser.
 
-## #082 — Switch reader projects without preselecting books
+## #082 — One scripture reader with selectable verses and project context
 
-`[1][p1] [Done:2026-12-15] #082 (x1): Switch reader projects without preselecting books`
+`[1][p1] [Done:2026-12-15] #082 (x1): One scripture reader with selectable verses and project context`
 
-**Acceptance.** The signed-in reader switches between public text and authorized projects without losing the current passage. Create an empty project on desktop or phone, then read or edit any available book according to membership. Existing project data and old book selections are preserved; export uses an explicit book selection instead (#024). Private project content cannot appear in the public reader.
+**Acceptance.** The shared scripture reader opens an authorized project without losing the passage. The same reader displays base text when there is no project; selecting a verse opens commentary with a Create project button that returns to the selected passage after creation. The verse stream has no borders or separators; selection only adds a gray background. The site header groups the DX mark, verse search, and a Project dropdown; desktop also offers Profile with Settings and Log out. With a writable project, the homepage offers Start writing and restores the last authorized project and passage in that browser. Viewers get Open project; people without a project get Start a project. Create an empty project on desktop or phone, then read or edit any available book according to membership. Existing project data and old book selections are preserved; export uses an explicit book selection instead (#024). Private project content cannot appear in the public reader.
 
 ## #013 — Commentary, footnotes, and introductions
 

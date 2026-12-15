@@ -3,6 +3,8 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requestOrigin } from "@/lib/origin";
+import { projectCreationHref, projectPassageHref } from "@/lib/project-passage";
+import { projectCreationPassage } from "@/lib/project-creation-passage";
 import { slugify } from "@/lib/slug";
 import { createClient } from "@/lib/supabase/server";
 
@@ -18,7 +20,8 @@ export async function createProject(formData: FormData) {
   const { supabase, userId } = await requireEditorClient();
   const title = String(formData.get("title") ?? "").trim();
   const description = String(formData.get("description") ?? "").trim();
-  if (!title) redirect("/projects/new?error=invalid");
+  const from = projectCreationPassage(formData.get("book"), formData.get("chapter"), formData.get("v"));
+  if (!title) redirect(projectCreationHref({ ...from, error: "invalid" }));
 
   const base = slugify(title);
   for (let attempt = 0; attempt < 6; attempt += 1) {
@@ -27,11 +30,11 @@ export async function createProject(formData: FormData) {
     const { error } = await supabase.from("projects").insert({ slug, title, description, owner_id: userId });
     if (!error) {
       revalidatePath("/projects");
-      redirect(`/projects/${slug}?created=1`);
+      redirect(from ? projectPassageHref(slug, from.book, from.chapter, from.verse) : `/projects/${slug}?created=1`);
     }
     if (error.code !== "23505") break;
   }
-  redirect("/projects/new?error=save");
+  redirect(projectCreationHref({ ...from, error: "save" }));
 }
 
 export async function updateProject(formData: FormData) {

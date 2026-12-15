@@ -5,6 +5,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 ## December 15, 2026
 
 ### Reader, project studio, and QA
+- The home page shows Start writing to reopen the last authorized project and passage in this browser. View-only members see Open project; people without a project see Start a project.
+- Simplified the top bar to the DX mark, verse search, and an icon-led projects dropdown with switching and creation. Desktop retains a separate Profile icon for account options. Reader chapter and view settings stay in their own toolbar.
+- Unified the scripture and commentary reader: both use the same chapter picker, preferences and Hebrew/Greek presentation. Selecting a verse applies only a subtle gray background and opens commentary. The inline pencil stays next to English for authorized editors. The separate Public reader option is gone; existing passage links work, and users without a project can create one from the selected verse.
 
 - [#120](https://github.com/austinmjames/drashx/pull/120): Added a visible Project label on narrow reader screens; removed the extra clock-based database probe on successful chapter reads while preserving committed-text fallback. Fixed a homepage lint error. Verified main build, keyboard focus restoration, and viewport checks from 320 to 1280px.
 - [#119](https://github.com/austinmjames/drashx/pull/119): Switch between public reading and an authorized project without losing the passage. Open, search, and browse all available books; no book setup before creating or using a project. Kept existing project/book data and scoped write permissions. Verified phone/desktop fixtures, database role checks, and the live production deployment. Migration: `20261215150000_project_reader_all_books.sql`. Export selection is still open.
@@ -17,7 +20,7 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 - [#91](https://github.com/austinmjames/drashx/pull/91) and [#90](https://github.com/austinmjames/drashx/pull/90): Shipped the original layered commentary/footnote persistence and project English overrides with reseed protection; verified role-scoped database behavior before release.
 
 ### Public pages, navigation, and text coverage
-- Simplified the public catalog to one list of available collections and removed personal-library controls, reset prompts, and redundant signup/profile fields. Existing text links and stored legacy data are preserved. Public browsing no longer reads account library preferences.
+- [#121](https://github.com/austinmjames/drashx/pull/121): Simplified the public catalog to one list of available collections and removed personal-library controls, reset prompts, and redundant signup/profile fields. Existing text links and stored legacy data are preserved. Public browsing no longer reads account library preferences.
 
 - [#112](https://github.com/austinmjames/drashx/pull/112): Unified pricing, legal, and shared shell styling. Existing prices, terms, and consent behavior did not change. Verified responsive links/layouts and production.
 - [#108](https://github.com/austinmjames/drashx/pull/108) and [#106](https://github.com/austinmjames/drashx/pull/106): Shipped the Apple-inspired landing page, supplied responsive DX mark, favicon and touch icon, plus shared icon-led login/registration. Product preview panels are illustrative, not live video captures.

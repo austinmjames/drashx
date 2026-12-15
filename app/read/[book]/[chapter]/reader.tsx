@@ -4,9 +4,9 @@ import { StatusNotice } from "@/app/components/status-notice";
 import { ArrowLeft, BookOpen, ChevronDown, LibraryBig, X } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
-import { ProjectPassagePicker } from "@/app/components/project-passage-picker";
-import type { ReaderProject } from "@/lib/project-passage";
+import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { projectPassageHref, publicPassageHref } from "@/lib/project-passage";
+import { VerseCard } from "@/app/projects/[slug]/commentary/[book]/[chapter]/studio-shell";
 import { ReaderOptions } from "@/app/components/reader-options";
 import { useOverlayScroll } from "@/app/components/use-overlay-scroll";
 import { Skeleton } from "@/app/components/skeleton";
@@ -23,12 +23,18 @@ export function Reader({
   initial,
   divisions,
   highlight,
-  projects,
+  project,
+  introduction,
+  verseStart = {},
+  english = {},
 }: {
   initial: ReaderChapter;
   divisions: PickerDivision[];
   highlight: VerseHighlight | null;
-  projects: ReaderProject[];
+  project?: string;
+  introduction?: ReactNode;
+  verseStart?: Record<string, ReactNode>;
+  english?: Record<string, ReactNode>;
 }) {
   const router = useRouter();
   const prefs = useReaderPrefs();
@@ -125,7 +131,7 @@ export function Reader({
 
   useEffect(() => {
     const root = rootRef.current;
-    if (!root) return;
+    if (project || !root) return;
     const onScroll = () => {
       if (!root.isConnected || root.closest("[hidden]") || root.getClientRects().length === 0) return;
       const nodes = root.querySelectorAll<HTMLElement>("[data-reader-chapter]");
@@ -158,11 +164,11 @@ export function Reader({
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, [initial.chapter, initial.slug]);
+  }, [initial.chapter, initial.slug, project]);
 
   useEffect(() => {
     const nodeBottom = bottomRef.current;
-    if (!nodeBottom) return;
+    if (project || !nodeBottom) return;
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -174,12 +180,13 @@ export function Reader({
     );
     observer.observe(nodeBottom);
     return () => observer.disconnect();
-  }, []);
+  }, [project]);
 
   const current = visible;
   const picked = divisions.flatMap((division) => division.books).find((book) => book.osis === pickerBook);
   const sideBySide = prefs.layout === "side" && prefs.show === "both";
-  const shell = sideBySide ? "lg:max-w-[1120px]" : "md:max-w-[720px]";
+  const shell = project ? "" : sideBySide ? "lg:max-w-[1120px]" : "md:max-w-[720px]";
+  const chapterHref = (book: string, chapter: number) => project ? projectPassageHref(project, book, chapter) : publicPassageHref(book, chapter);
 
   return (
     <WordStudy>
@@ -202,7 +209,6 @@ export function Reader({
               <ChevronDown aria-hidden="true" className="size-4 shrink-0" strokeWidth={1.65} />
             </button>
             <div className="ms-auto flex min-w-0 shrink-0 items-center gap-1">
-              {projects.length > 0 && <ProjectPassagePicker projects={projects} book={current.slug} chapter={current.chapter} verse={activeHighlight?.start} />}
               <ReaderOptions />
             </div>
           </div>
@@ -238,7 +244,7 @@ export function Reader({
                       className="min-h-11 rounded-xl border border-border-control bg-surface text-sm font-medium aria-[current=page]:bg-inverted aria-[current=page]:text-fg-inverted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                       onClick={() => {
                         closePicker();
-                        router.push(`/read/${picked.slug}/${number}`);
+                        router.push(chapterHref(picked.slug, number));
                       }}
                     >
                       {number}
@@ -269,6 +275,7 @@ export function Reader({
           </div>
         </dialog>
 
+        {introduction}
         {notice ? <p className="mb-6 text-sm text-fg-secondary">{notice}</p> : null}
 
         {pending === "prev" ? (
@@ -277,7 +284,9 @@ export function Reader({
           </div>
         ) : null}
         <div ref={topRef} className="h-px" aria-hidden />
-        {chapters.map((chapter) => (
+        {chapters.map((chapter) => {
+          const Heading = chapter.slug === initial.slug && chapter.chapter === initial.chapter ? "h1" : "h2";
+          return (
           <section
             key={`${chapter.slug}-${chapter.chapter}`}
             data-reader-chapter
@@ -288,9 +297,9 @@ export function Reader({
           >
             <header className="mb-4 scroll-mt-[calc(var(--site-header-height,7.5625rem)+5rem)] md:scroll-mt-[calc(var(--site-header-height,4.3125rem)+5rem)]">
               <p className="text-xs font-semibold tracking-[0.12em] uppercase text-fg-secondary">{chapter.workTitle}</p>
-              <h2 className="font-display text-3xl leading-tight font-semibold tracking-tight">
+              <Heading className="font-display text-3xl leading-tight font-semibold tracking-tight">
                 {chapter.title} {chapter.chapter}
-              </h2>
+              </Heading>
             </header>
             <div className="flex flex-col">
               {chapter.verses.map((verse) => {
@@ -304,46 +313,36 @@ export function Reader({
                 const showEnglish = prefs.show !== "original";
                 const scriptClass = chapter.direction === "rtl" ? "scripture-he text-right" : "scripture-grc";
                 return (
-                  <article
-                    key={verse.osisId}
-                    id={verse.osisId}
-                    className={`scroll-mt-[calc(var(--site-header-height,7.5625rem)+5rem)] md:scroll-mt-[calc(var(--site-header-height,4.3125rem)+5rem)] border-b border-border-subtle py-4 ${marked ? "border-l-2 border-l-highlight-active-verse bg-highlight-selection" : ""}`}
-                  >
-                    {verse.parashah ? (
-                      <p className="mb-2 text-xs tracking-wide text-fg-secondary">Parashah · {verse.parashah}</p>
-                    ) : null}
-                    <div className="flex gap-3">
-                      <a
-                        href={`#${verse.osisId}`}
-                        className="inline-flex min-h-11 w-11 shrink-0 items-start pt-1 font-mono text-[11px] leading-[1.2] text-fg-secondary"
-                      >
-                        {verse.number}
-                      </a>
-                      <div
-                        className={`min-w-0 flex-1 ${sideBySide ? "flex flex-col gap-3 md:grid md:grid-cols-2 md:gap-6" : "flex flex-col gap-3"}`}
-                      >
-                        {showOriginal ? (
-                          verse.omittedInBase ? (
-                            <p className="text-sm text-fg-secondary">Not in the base critical edition.</p>
-                          ) : (
-                            <OriginalWords
-                              osisId={verse.osisId}
-                              original={verse.original}
-                              dir={chapter.direction}
-                              lang={chapter.direction === "rtl" ? "he" : "grc"}
-                              className={scriptClass}
-                            />
-                          )
-                        ) : null}
-                        {showEnglish ? <p className="scripture-en">{verse.translation}</p> : null}
+                  <div key={verse.osisId}>
+                    {verseStart[verse.osisId]}
+                    <VerseCard passage={{ id: verse.osisId, book: chapter.slug, chapter: chapter.chapter, verse: verse.number, title: chapter.title }} marked={marked}>
+                      {verse.parashah && <p className="mb-2 text-xs tracking-wide text-fg-secondary">Parashah · {verse.parashah}</p>}
+                      <div className={`min-w-0 ${sideBySide ? `flex flex-col gap-3 ${project ? "lg:grid lg:grid-cols-2 lg:gap-5" : "md:grid md:grid-cols-2 md:gap-6"}` : "flex flex-col gap-3"}`}>
+                        {showOriginal && (verse.omittedInBase ? (
+                          <p className="text-sm text-fg-secondary">Not in the base critical edition.</p>
+                        ) : (
+                          <OriginalWords
+                            osisId={verse.osisId}
+                            original={verse.original}
+                            dir={chapter.direction}
+                            lang={chapter.direction === "rtl" ? "he" : "grc"}
+                            className={scriptClass}
+                          />
+                        ))}
+                        {showEnglish && (english[verse.osisId] ?? <p lang="en" className="scripture-en">{verse.translation}</p>)}
                       </div>
-                    </div>
-                  </article>
+                    </VerseCard>
+                  </div>
                 );
               })}
             </div>
           </section>
-        ))}
+          );
+        })}
+        {project && <nav aria-label="Adjacent chapters" className="flex flex-wrap gap-2">
+          {initial.prev && <Link className={toolbarButton} href={chapterHref(initial.prev.slug, initial.prev.chapter)}>Previous chapter</Link>}
+          {initial.next && <Link className={toolbarButton} href={chapterHref(initial.next.slug, initial.next.chapter)}>Next chapter</Link>}
+        </nav>}
         {pending === "next" ? <BatchSkeleton /> : null}
         <div ref={bottomRef} className="h-px" aria-hidden />
         {error ? (

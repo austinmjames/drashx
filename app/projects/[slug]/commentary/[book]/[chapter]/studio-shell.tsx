@@ -1,11 +1,13 @@
 "use client";
 
-import { FilePenLine, MessageCircle, X } from "lucide-react";
+import { FilePenLine, FolderPlus, X } from "lucide-react";
+import Link from "next/link";
 import { createContext, useContext, useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
-import { ProjectPassagePicker } from "@/app/components/project-passage-picker";
-import type { ReaderProject } from "@/lib/project-passage";
-import { accountSecondaryButtonClass } from "@/app/components/account-fields";
+import { accountButtonClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
+import { useOverlayScroll } from "@/app/components/use-overlay-scroll";
+import { PROJECT_READER_SELECTION, projectCreationHref } from "@/lib/project-passage";
 
+export type ReaderSelection = { id: string; book: string; chapter: number; verse: number; title: string };
 const query = "(max-width: 767px)";
 const desktop = () => false;
 function subscribe(cb: () => void) {
@@ -14,59 +16,63 @@ function subscribe(cb: () => void) {
   return () => m.removeEventListener("change", cb);
 }
 const screen = () => window.matchMedia(query).matches;
-const Selection = createContext<{ id: string; select: (id: string) => void }>({ id: "", select: () => {} });
+const Selection = createContext<{ selected: ReaderSelection | null; select: (passage: ReaderSelection) => void }>({ selected: null, select: () => {} });
 
-export function StudioShell({ initial, reader, panels, projects, project, book, chapter, numbers }: {
-  initial: string; reader: ReactNode; panels: Record<string, ReactNode>;
-  projects: ReaderProject[]; project: string; book: string; chapter: number; numbers: Record<string, number>;
+export function StudioShell({ initial = null, reader, panels, project }: {
+  initial?: ReaderSelection | null; reader: ReactNode; panels?: Record<string, ReactNode>; project?: string;
 }) {
   const [selected, setSelected] = useState(initial);
-  const [visited, setVisited] = useState(() => new Set([initial]));
+  const [visited, setVisited] = useState(() => new Set(initial ? [initial.id] : []));
+  const [open, setOpen] = useState(false);
   const mobile = useSyncExternalStore(subscribe, screen, desktop);
   const sheet = useRef<HTMLDialogElement>(null);
   const title = useId();
-  const panel = Object.entries(panels).filter(([id]) => visited.has(id)).map(([id, content]) => (
-    <div key={id} hidden={id !== selected}>
-      <div className="grid min-w-0 gap-3">{content}</div>
+  useOverlayScroll(sheet, open);
+  const panel = !selected ? <p className="text-sm text-fg-secondary">Select a verse to open commentary.</p> : panels ? Object.entries(panels).filter(([id]) => visited.has(id)).map(([id, content]) => (
+    <div key={id} hidden={id !== selected?.id}><div className="grid min-w-0 gap-3">{content}</div></div>
+  )) : (
+    <div className="grid gap-3">
+      <h2 className="font-display text-xl font-semibold">{selected.title} {selected.chapter}:{selected.verse}</h2>
+      <p className="text-sm text-fg-secondary">Start a project to write commentary and edit the translation.</p>
+      <Link href={projectCreationHref(selected)} onClick={() => sheet.current?.close()} className={`${accountButtonClass} w-fit`}>
+        <FolderPlus aria-hidden="true" className="size-4" /> Create project
+      </Link>
     </div>
-  ));
+  );
 
-  function select(id: string) {
-    setSelected(id);
-    setVisited(previous => previous.has(id) ? previous : new Set([...previous, id]));
-    if (mobile && sheet.current && !sheet.current.open) sheet.current.showModal();
+  function select(passage: ReaderSelection) {
+    setSelected(passage);
+    window.dispatchEvent(new CustomEvent(PROJECT_READER_SELECTION, { detail: { ...passage, pathname: window.location.pathname, requested: new URLSearchParams(window.location.search).get("v") } }));
+    setVisited(previous => previous.has(passage.id) ? previous : new Set([...previous, passage.id]));
+    if (mobile && sheet.current && !sheet.current.open) {
+      sheet.current.showModal();
+      setOpen(true);
+    }
   }
 
   useEffect(() => {
     if (!mobile && sheet.current?.open) sheet.current.close();
   }, [mobile]);
 
-  const projectPicker = <ProjectPassagePicker projects={projects} project={project} book={book} chapter={chapter} verse={numbers[selected]} />;
-
+  const titleContent = <><FilePenLine aria-hidden="true" className="size-4" /> Commentary</>;
   return (
-    <Selection.Provider value={{ id: selected, select }}>
-      <div className="grid min-w-0 grid-cols-1 items-start gap-5 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:gap-8">
-        <section aria-label="Scripture reader" className="min-w-0">
-          <div className="mb-3 flex justify-start md:hidden">{projectPicker}</div>
-          {reader}
-        </section>
-        {!mobile && (
-          <aside aria-label="Commentary panel" className="hidden min-w-0 self-start rounded-3xl border border-border-strong bg-surface-elevated md:sticky md:top-[calc(var(--site-header-height,5rem)+1rem)] md:block md:max-h-[calc(100dvh-var(--site-header-height,5rem)-2rem)] md:overflow-y-auto md:overscroll-contain">
+    <Selection.Provider value={{ selected, select }}>
+      <div className={`mx-auto grid w-full min-w-0 max-w-7xl grid-cols-1 items-start md:gap-3 lg:gap-5 ${project || selected ? "md:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)]" : ""}`}>
+        <section aria-label="Scripture reader" className="min-w-0">{reader}</section>
+        {!mobile && (project || selected) && (
+          <aside aria-label="Commentary panel" className="hidden min-w-0 self-start rounded-3xl border border-border-strong bg-surface-elevated md:sticky md:top-[calc(var(--site-header-height,5rem)+1rem)] md:me-4 md:block md:max-h-[calc(100dvh-var(--site-header-height,5rem)-2rem)] md:overflow-y-auto md:overscroll-contain">
             <div className="grid gap-3 p-4 lg:p-5">
-              <div className="flex min-w-0 flex-wrap items-center justify-between gap-2 border-b border-border-strong pb-3">
-                <span className="inline-flex items-center gap-2 text-sm font-semibold"><FilePenLine aria-hidden="true" className="size-4" /> Commentary</span>
-                {projectPicker}
-              </div>
+              <h2 className="flex items-center gap-2 border-b border-border-strong pb-3 text-sm font-semibold">{titleContent}</h2>
               {panel}
             </div>
           </aside>
         )}
-        <dialog ref={sheet} aria-labelledby={title}
+        <dialog ref={sheet} aria-labelledby={title} onClose={() => setOpen(false)}
           onClick={(e) => { if (e.target === e.currentTarget) sheet.current?.close(); }}
           className="studio-commentary-sheet fixed inset-y-0 right-0 left-auto m-0 h-[100dvh] max-h-none w-[min(100%,30rem)] max-w-full overflow-y-auto overscroll-contain rounded-s-3xl border border-border-strong bg-surface-elevated p-0 text-fg-primary shadow-xl backdrop:bg-scrim/45 md:hidden">
           {mobile && <div className="grid min-h-full content-start gap-3">
             <div className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-border-strong bg-surface px-4 py-2">
-              <h2 id={title} className="inline-flex items-center gap-2 font-semibold"><FilePenLine aria-hidden="true" className="size-4" /> Commentary</h2>
+              <h2 id={title} className="inline-flex items-center gap-2 font-semibold">{titleContent}</h2>
               <button type="button" aria-label="Close commentary" onClick={() => sheet.current?.close()} className={`${accountSecondaryButtonClass} min-w-11 px-0`}>
                 <X aria-hidden="true" className="size-4" />
               </button>
@@ -79,29 +85,27 @@ export function StudioShell({ initial, reader, panels, projects, project, book, 
   );
 }
 
-export function VerseCard({ id, label, children }: { id: string; label: string; children: ReactNode }) {
+export function VerseCard({ passage, marked, children }: { passage: ReaderSelection; marked: boolean; children: ReactNode }) {
   const selection = useContext(Selection);
-  const active = selection.id === id;
+  const active = selection.selected?.id === passage.id;
   const trigger = useRef<HTMLButtonElement>(null);
-  return <article id={id} aria-labelledby={`${id}-commentary-trigger`}
-    className={`grid cursor-pointer scroll-mt-32 gap-3 rounded-2xl border p-3 transition-colors motion-reduce:transition-none sm:p-4 ${active ? "border-border-control bg-surface" : "border-border-subtle hover:border-border-strong hover:bg-surface-elevated"}`}
+  return <article id={passage.id} aria-labelledby={`${passage.id}-commentary-trigger`}
+    className={`scroll-mt-[calc(var(--site-header-height,7.5625rem)+5rem)] md:scroll-mt-[calc(var(--site-header-height,4.3125rem)+5rem)] cursor-pointer py-4 ${active || (marked && !selection.selected) ? "bg-highlight-selection" : ""}`}
     onClick={event => {
       const target = event.target;
       if (!(target instanceof Element) || target.closest("a, button, input, select, textarea, label, summary, form, [role=button], [contenteditable], [data-verse-action]")) return;
       if (window.getSelection()?.toString()) return;
-      // Focus the native trigger so the phone dialog can restore focus on close.
       trigger.current?.focus({ preventScroll: true });
-      selection.select(id);
+      selection.select(passage);
     }}>
-    <div className="flex min-h-11 items-center justify-between gap-2">
-      <span className="font-mono text-xs font-semibold text-fg-secondary-elevated">Verse {label}</span>
-      <button ref={trigger} id={`${id}-commentary-trigger`} type="button" aria-pressed={active}
-        aria-label={`Open commentary for verse ${label}`}
-        className="inline-flex size-11 shrink-0 items-center justify-center rounded-full text-fg-secondary-elevated hover:bg-surface-elevated focus-visible:outline-2 focus-visible:outline-focus-ring"
-        onClick={() => selection.select(id)}>
-        <MessageCircle aria-hidden="true" className="size-4" strokeWidth={1.5} />
+    <div className="relative">
+      <button ref={trigger} id={`${passage.id}-commentary-trigger`} type="button" aria-pressed={active}
+        aria-label={`Open commentary for verse ${passage.verse}`}
+        className="absolute start-0 top-0 inline-flex size-11 items-start justify-start rounded-xl pt-1 ps-1 font-mono text-[11px] leading-[1.2] text-fg-secondary hover:bg-surface-elevated focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus-ring"
+        onClick={() => selection.select(passage)}>
+        {passage.verse}
       </button>
+      <div className="min-w-0 ps-14">{children}</div>
     </div>
-    {children}
   </article>;
 }
