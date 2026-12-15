@@ -1,6 +1,6 @@
 import { projectBookTaxonomy } from "@/app/projects/new/project-book-taxonomy";
 import { currentUser } from "@/lib/supabase/server";
-import type { ExportBook, ExportOptions } from "./project-export-options";
+import { hasPrintableChapter, type ExportBook, type ExportOptions } from "./project-export-options";
 
 type DB = NonNullable<Awaited<ReturnType<typeof currentUser>>["supabase"]>;
 type Result = { data: unknown; error: { code?: string } | null };
@@ -154,10 +154,10 @@ export async function loadExportData(db: DB, project: {id: number; title: string
     const group = await Promise.all(slice.map(c => getChapter(db, project.id, c, base.get(c.book.work), options)));
     const { bookIntro, chapterIntro } = optionalData;
     for(const [index, c] of group.entries()) {
-      if (!c.verses.length) continue;
       if (!seenBooks.has(c.book.id)) c.bookIntro = bookIntro.get(c.book.id);
       if (optionalData.chapterIntros) c.chapterIntros = optionalData.chapterIntros.get(slice[index].id) ?? [];
       else c.chapterIntro = chapterIntro.get(slice[index].id);
+      if (!hasPrintableChapter(c, options)) continue;
       seenBooks.add(c.book.id);
       printed.push(c);
     }

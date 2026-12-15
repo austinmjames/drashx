@@ -1,3 +1,5 @@
+import { defaultsForExport, hasPrintableChapter } from "../lib/project-export-options";
+import { sectionsForPrint } from "../lib/project-export-content";
 import {
   KDP_HARDCOVER_TRIMS,
   PRINT_PRESET,
@@ -48,3 +50,13 @@ for (const [index, trim] of KDP_HARDCOVER_TRIMS.entries()) {
 }
 
 console.log("Verified five KDP hardcover trims, both margin presets and all gutter bands.");
+
+
+const chapter = { book:{ id:1,title:"Genesis",chapterCount:1,sort:1,work:1,language:"he" }, number:1,
+  chapterIntros:[{ title:"Audit introduction", body:"Article without a verse note." }], verses:[] };
+const settings = { ...defaultsForExport("Audit", [1]), original:false, translation:false, commentary:true, annotatedOnly:true };
+assert(hasPrintableChapter(chapter, settings), "article-only chapter should export");
+assert(!hasPrintableChapter(chapter, {...settings, commentary:false}), "no article when commentary is excluded");
+assert(!hasPrintableChapter({...chapter,chapterIntros:[]}, settings), "empty chapter should not export");
+const sections = sectionsForPrint({title:"Audit",chapters:[chapter],matter:[],notices:[]},settings);
+assert(sections.some(s=>s.blocks.some(b=>b.html.includes("Audit introduction"))), "chapter article included in output");
