@@ -209,6 +209,17 @@ async function ProjectDetail({
         </ul>
       </section>
 
+      {attached.length > 0 && (
+        <section className="flex flex-col gap-2">
+          <h2 className="text-sm font-medium">Project commentary</h2>
+          {attached.map((book) => (
+            <Link key={book.id} className="inline-flex min-h-11 items-center underline" href={`/projects/${slug}/commentary/${book.osisCode}/1`}>
+              Read {book.title} with project commentary
+            </Link>
+          ))}
+        </section>
+      )}
+
       {isOwner ? (
         <section className="flex flex-col gap-4">
           <h2 className="text-sm font-medium">Invite</h2>
