@@ -5,9 +5,12 @@ export default function LoadingBrowse() {
     <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-4 px-4 py-8 md:px-6">
       <Skeleton className="h-8 w-48" />
       <Skeleton className="h-4 w-64" />
-      {Array.from({ length: 8 }, (_, index) => (
-        <Skeleton key={index} className="h-11 w-full" />
-      ))}
+      <Skeleton className="h-12 w-full rounded-2xl" />
+      <div className="grid gap-2 rounded-2xl border border-border-strong bg-surface-elevated p-3">
+        {Array.from({ length: 6 }, (_, index) => (
+          <Skeleton key={index} className="h-11 w-full" />
+        ))}
+      </div>
     </main>
   );
 }
