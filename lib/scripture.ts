@@ -141,8 +141,12 @@ type TranslationJoin = { body?: string; translation_id?: number } | { body?: str
 
 function translationBody(value: TranslationJoin | null, translationId: number | null): string {
   const rows = Array.isArray(value) ? value : value ? [value] : [];
-  const match = rows.find((row) => translationId == null || row.translation_id === translationId);
-  return match?.body?.trim() ?? rows[0]?.body?.trim() ?? "";
+  const defaultBody = translationId == null
+    ? undefined
+    : rows.find((row) => row.translation_id === translationId)?.body?.trim();
+  if (defaultBody) return defaultBody;
+
+  return rows.find((row) => row.body?.trim())?.body?.trim() ?? "";
 }
 
 async function chapterFromDatabase(
