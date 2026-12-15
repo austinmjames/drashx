@@ -5,7 +5,8 @@ import { ArrowLeft, BookOpen, ChevronDown, LibraryBig, X } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
-import { LibraryToggle } from "@/app/components/library-toggle";
+import { ProjectPassagePicker } from "@/app/components/project-passage-picker";
+import type { ReaderProject } from "@/lib/project-passage";
 import { ReaderOptions } from "@/app/components/reader-options";
 import { useOverlayScroll } from "@/app/components/use-overlay-scroll";
 import { Skeleton } from "@/app/components/skeleton";
@@ -22,14 +23,12 @@ export function Reader({
   initial,
   divisions,
   highlight,
-  inLibrary = true,
-  signedIn = false,
+  projects,
 }: {
   initial: ReaderChapter;
   divisions: PickerDivision[];
   highlight: VerseHighlight | null;
-  inLibrary?: boolean;
-  signedIn?: boolean;
+  projects: ReaderProject[];
 }) {
   const router = useRouter();
   const prefs = useReaderPrefs();
@@ -202,7 +201,8 @@ export function Reader({
               <span className="truncate">{current.title} {current.chapter}</span>
               <ChevronDown aria-hidden="true" className="size-4 shrink-0" strokeWidth={1.65} />
             </button>
-            <div className="ms-auto shrink-0">
+            <div className="ms-auto flex min-w-0 shrink-0 items-center gap-1">
+              {projects.length > 0 && <ProjectPassagePicker projects={projects} book={current.slug} chapter={current.chapter} verse={activeHighlight?.start} />}
               <ReaderOptions />
             </div>
           </div>
@@ -248,7 +248,7 @@ export function Reader({
               </div>
             ) : (
               <div className="grid gap-4">
-                {divisions.length === 0 && <p className="text-sm leading-6 text-fg-secondary">No loaded books are in your library yet.</p>}
+                {divisions.length === 0 && <p className="text-sm leading-6 text-fg-secondary">There are no loaded books yet.</p>}
                 {divisions.map((division) => (
                   <section key={division.id} className="grid gap-2 rounded-2xl bg-surface-elevated p-3">
                     <h3 className="text-sm font-semibold text-fg-secondary-elevated">{division.title}</h3>
@@ -262,7 +262,7 @@ export function Reader({
                   </section>
                 ))}
                 <Link href="/browse" className={`${toolbarButton} w-fit`}>
-                  <LibraryBig aria-hidden="true" className="size-4" strokeWidth={1.65} /> Browse the library
+                  <LibraryBig aria-hidden="true" className="size-4" strokeWidth={1.65} /> Browse texts
                 </Link>
               </div>
             )}
@@ -270,18 +270,7 @@ export function Reader({
         </dialog>
 
         {notice ? <p className="mb-6 text-sm text-fg-secondary">{notice}</p> : null}
-        {inLibrary ? null : (
-          <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-sm text-fg-secondary">Not in your library</p>
-            <LibraryToggle
-              target="book"
-              slug={initial.slug}
-              included={false}
-              signedIn={signedIn}
-              returnPath={`/read/${initial.slug}/${initial.chapter}`}
-            />
-          </div>
-        )}
+
         {pending === "prev" ? (
           <div ref={prevSkeletonRef}>
             <BatchSkeleton />
