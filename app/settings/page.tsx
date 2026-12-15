@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ChevronDown, CircleHelp, Scale, Settings2, UserRound, type LucideIcon } from "lucide-react";
 import { Suspense, type ReactNode } from "react";
-import { ReaderOptionsFields } from "@/app/components/reader-options";
 import { loadAccountShell } from "@/lib/account-shell";
 import SettingsLoading from "./loading";
 
@@ -27,9 +26,7 @@ async function SettingsBody() {
       <header className="flex flex-col gap-3">
         <h1 className="font-display text-[28px] leading-[1.25] font-semibold">Settings</h1>
         <p className="text-base leading-[1.65]">
-          {account.signedIn
-            ? "Reader options are saved on this account and in this browser."
-            : "Reader options are saved in this browser. Sign in to keep them on your account."}
+          Manage your profile and account, or find help and legal information.
         </p>
       </header>
       <div className="space-y-3">
@@ -46,16 +43,10 @@ async function SettingsBody() {
           ) : (
             <Link href="/account" className={settingsLink}>Manage account</Link>
           )}
-          <section aria-labelledby="reader-settings-title" className="mt-3">
-            <h3 id="reader-settings-title" className="mb-4 font-display text-xl font-semibold">
-              Reader options
-            </h3>
-            <ReaderOptionsFields />
-          </section>
         </SettingsSection>
         <SettingsSection title="Need Help" icon={CircleHelp}>
           <p className="text-sm leading-relaxed">
-            To jump to a verse, enter a reference such as Genesis 1:1 in the reader search. Select a Hebrew or Greek word to open word study.
+            Open a chapter and choose Options to change how scripture is displayed. Use the reader search to jump to a verse, or select a Hebrew or Greek word to open word study.
           </p>
         </SettingsSection>
         <SettingsSection title="Legal" icon={Scale}>
