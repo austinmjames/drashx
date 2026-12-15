@@ -1,6 +1,7 @@
 import { RememberProject } from "@/app/components/remember-project";
 import { projectResumeCookie } from "@/lib/project-resume";
 import { Skeleton } from "@/app/components/skeleton";
+import { RedirectSuccessToast } from "@/app/components/action-toast";
 import { StatusNotice } from "@/app/components/status-notice";
 import { BookOpen, FileDown, Pencil } from "lucide-react";
 import { accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
@@ -112,7 +113,7 @@ async function ProjectDetail({
             : error === "invalid" ? "Enter a project name." : "The change could not be saved. Try again."}
         </StatusNotice>
       ) : query.created === "1" && canEdit ? (
-        <StatusNotice tone="success">Project created. Open the reader to start writing.</StatusNotice>
+        <RedirectSuccessToast message="Project created." parameter="created" />
       ) : null}
       <section className="grid justify-items-start gap-2">
         <div className="flex flex-wrap gap-2">

@@ -157,7 +157,7 @@ Reference texts stay world-readable, so `verse_tokens` is readable by anonymous 
 
 **Scope.** On each verse, members with edit access write more than one commentary. Each commentary has its own footnotes. Viewers can read them and cannot change them.
 
-Commentary is rich text: bullets, bold, italic, and underline. The stored body is structured JSON (a TipTap or ProseMirror document), not an HTML string, so the print export can map each mark onto the hardcover page.
+Commentary is rich text: bullets, bold, italic, and underline. Expand an editor to fill its current commentary pane; formatting and Add footnote remain pinned at the top without discarding the draft. The stored body is structured JSON (a TipTap or ProseMirror document), not an HTML string, so the print export can map each mark onto the hardcover page.
 
 A book, a chapter, and a parashah can have introduction commentary. It is shown at the start of that book, chapter, or weekly portion in the reader and in the export. The parashah boundaries added in R2 are the place those introductions attach.
 
@@ -202,7 +202,7 @@ Merged (x2) with: Add a Notification Center button to the global header displayi
 
 ## Review — Comments on commentary
 
-Private replies use compact avatar-led threads and action icons. The commentary overflow menu owns editing, reordering, and deletion; 2nd Opinion will join it only once that separate feature is available. The notification center is separate (#017). Collaborators talk about a commentary without changing the printed note.
+Private replies use compact avatar-led threads and action icons. Post reply and Save reply are labeled actions; success shows briefly at the bottom. The commentary overflow menu owns editing, reordering, and deletion; 2nd Opinion will join it only once that separate feature is available. The notification center is separate (#017). Collaborators talk about a commentary without changing the printed note.
 
 **Scope.** Viewers and editors comment on a commentary in threads: a comment, replies, and resolve or reopen. Comments are never exported. When someone comments on your commentary, or replies to your comment, an in-app notification appears: a bell, an unread count, and a realtime update. Email notifications come later.
 
@@ -223,11 +223,11 @@ Private replies use compact avatar-led threads and action icons. The commentary 
 
 ## R4 — Reorder, live
 
-**Scope.** Drag commentaries into a new order inside one verse. A second open session sees the new order without a reload.
+**Scope.** Drag commentaries into a new order inside one verse. Phone and desktop dragging, keyboard movement and the overflow move actions are supported. Live updates in another session are a remaining requirement.
 
 **Acceptance.**
 
-- An editor can drag notes on one verse and the saved order matches the drop.
+- An editor can drag notes on one verse and the saved order matches the drop. A grip supports pointer and touch; keyboard arrows and menu actions provide alternatives.
 - Two editors on the same verse see the updated order and text through the Realtime publication.
 - A viewer cannot reorder.
 - A reorder is one transaction. Temporary duplicate `sort_order` values during that transaction are allowed. There is no unique constraint on commentary order.

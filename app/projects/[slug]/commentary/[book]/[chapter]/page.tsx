@@ -12,6 +12,7 @@ import { ReaderSkeleton } from "@/app/components/reader-skeleton";
 import { commentaryDocument, type CommentaryNode } from "@/lib/commentary-document";
 import { parseReference } from "@/lib/references";
 import { loadChapter, pickerDivisions } from "@/lib/scripture";
+import { CommentaryOrder } from "./commentary-order";
 import { CommentaryCard } from "./commentary-card";
 import { ReferencePreview } from "./reference-preview";
 import { writeCommentary } from "./actions";
@@ -160,10 +161,10 @@ function ReplyCard({ action, reply, commentary, verse, me, isOwner, initials }:
       {(canEdit || canDelete || canResolve) && <div className="flex min-w-0 flex-wrap items-start gap-1">
         {canEdit && <details className="max-w-full">
           <summary className={`${replyControl} cursor-pointer list-none [&::-webkit-details-marker]:hidden`} aria-label="Edit reply" title="Edit reply"><Pencil aria-hidden="true" className="size-4" /></summary>
-          <StudioActionForm action={action}>
+          <StudioActionForm action={action} closeOnSave>
             <StudioFields verse={verse} entry={commentary.id} op="edit-reply" />
             <input type="hidden" name="reply" value={reply.id} />
-            <label className="grid gap-1 text-sm">Reply text<textarea name="comment" rows={3} required maxLength={4000}
+            <label className="grid gap-1 text-sm">Reply text<textarea name="comment" aria-label="Reply text" rows={3} required maxLength={4000}
               defaultValue={reply.body} className={`${accountControlClass} py-2`} /></label>
             <button className={`${accountButtonClass} w-fit`} type="submit"><Save aria-hidden="true" className="size-4" /> Save reply</button>
           </StudioActionForm>
@@ -254,11 +255,11 @@ async function ProjectCommentary({ params, searchParams }: { params: Promise<Com
       <h2 className="font-display text-xl font-semibold">{loaded.title} {number}:{verse.number}</h2>
       {!entries.length && <p className="text-sm text-fg-secondary">No commentary on this verse yet.</p>}
       {canEdit && verseId && <StudioEditor key={`new-${verseId}`} action={studio} op="commentary" verse={verseId} footnotes={[]} label="Add commentary" />}
-      {verseId && entries.map((entry, index) => {
+      {verseId && entries.length > 0 && <CommentaryOrder verse={verseId} canEdit={canEdit} action={studio} items={entries.map((entry, index) => {
         const replies = [...(entry.project_commentary_discussions ?? [])].sort((a, b) => a.id - b.id);
         const doc = entry.body_doc ?? commentaryDocument(entry.body);
         const anchor = `commentary-${entry.id}`;
-        return <CommentaryCard key={entry.id} id={anchor}
+        return { id: entry.id, content: <CommentaryCard orderId={entry.id} id={anchor}
           avatar={<Avatar id={entry.author_id} me={user.id} initials={avatarIds.get(entry.author_id)} />}
           heading={<h3 className="wrap-anywhere font-semibold">{entry.title || "Commentary"}
             {entry.end_verse_id != null && <span className="text-sm text-fg-secondary"> · Verses {verse.number}–{verseRows?.find(row => row.id === entry.end_verse_id)?.number ?? verse.number}</span>}
@@ -296,15 +297,15 @@ async function ProjectCommentary({ params, searchParams }: { params: Promise<Com
             </ul>}
             <StudioActionForm action={studio} reset className="mt-2">
               <StudioFields verse={verseId} entry={entry.id} op="comment" />
-              <div className="flex min-w-0 items-end gap-2">
-                <label className="min-w-0 flex-1"><span className="sr-only">Write a reply</span>
-                  <textarea name="comment" rows={2} required maxLength={4000} placeholder="Write a reply…" className={`${accountControlClass} resize-y py-2`} />
+              <div className="grid min-w-0 gap-2">
+                <label className="grid min-w-0 gap-1 text-sm font-medium">Write a reply
+                  <textarea name="comment" rows={2} required maxLength={4000} className={`${accountControlClass} resize-y py-2`} />
                 </label>
-                <button type="submit" aria-label="Post reply" title="Post reply" className={`${accountButtonClass} min-w-11 px-0`}><Send aria-hidden="true" className="size-4" /></button>
+                <button type="submit" className={`${accountButtonClass} w-fit justify-self-end`}><Send aria-hidden="true" className="size-4" /> Post reply</button>
               </div>
             </StudioActionForm>
-          </details>} />;
-      })}
+          </details>} /> };
+      })} />}
     </>;
     const translation = <p lang="en" className="scripture-en whitespace-pre-wrap wrap-anywhere">
       <Text text={english} anchor={verse.osisId} notes={notes} project={route.slug} />

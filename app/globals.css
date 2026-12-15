@@ -21,6 +21,8 @@
   --status-confirm: #147d35;
   --status-warning: #9c4e00;
   --status-error: #b81720;
+  --md-toast-confirm: #90e7a2;
+  --md-toast-error: #ffb4ab;
   --print-black: #000000;
   --marketing-preview-surface: #dce9ff;
   --marketing-preview-border: #c5d6f4;
@@ -60,6 +62,8 @@
   --status-confirm: #72d98e;
   --status-warning: #ffb86b;
   --status-error: #ffb4ab;
+  --md-toast-confirm: #147d35;
+  --md-toast-error: #b81720;
   --marketing-preview-surface: #203759;
   --marketing-preview-border: #415c86;
   --marketing-preview-dot: #acc7ff;
@@ -361,4 +365,25 @@ body {
 }
 .dx-home-legacy a.bg-md-secondary-container {
   border: 1px solid var(--border-control);
+}
+
+
+.studio-commentary-surface:has([data-studio-expanded-editor]:not([hidden])) {
+  overflow: hidden;
+}
+
+@media (width >= 768px) {
+  aside.studio-commentary-surface:has([data-studio-expanded-editor]:not([hidden])) {
+    height: calc(100dvh - var(--site-header-height, 5rem) - 2rem);
+  }
+}
+
+[data-studio-expanded-editor]:not([hidden]) {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--md-sys-color-dialog-surface);
+  isolation: isolate;
 }

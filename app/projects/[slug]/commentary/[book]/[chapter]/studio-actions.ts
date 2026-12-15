@@ -61,6 +61,18 @@ export async function mutateStudio(route: CommentaryRoute, form: FormData): Prom
         message = resolvedAt ? "Reply resolved." : "Reply reopened.";
       }
     }
+  } else if (op === "reorder") {
+    const raw = field("order");
+    let order: unknown;
+    try { order = raw.length <= 12000 ? JSON.parse(raw) : null; } catch { order = null; }
+    if (!Array.isArray(order) || order.length < 2 || order.length > 500 ||
+      !order.every(id => Number.isSafeInteger(id) && id > 0) || new Set(order).size !== order.length) {
+      return error("Choose a valid commentary order.");
+    }
+    const outcome = await supabase.rpc("studio_reorder_commentary", { p_project: project.id, p_verse: verseId, p_order: order });
+    if (outcome.error?.code === "22023") return error("The notes changed. Refresh before reordering.");
+    failed = Boolean(outcome.error);
+    message = "Commentary order saved.";
   } else if (op === "move") {
     const delta = Number(field("delta"));
     if (!entry || (delta !== -1 && delta !== 1)) return error("Choose a note and direction.");

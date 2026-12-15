@@ -3,11 +3,12 @@
 import { Node as EditorNode, type JSONContent } from "@tiptap/core";
 import { EditorContent, useEditor, useEditorState } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
-import { Bold, Braces, ChevronDown, FilePenLine, Italic, List, Pencil, Save, Settings, Underline, X } from "lucide-react";
+import { Bold, Braces, ChevronDown, FilePenLine, Italic, List, Maximize2, Minimize2, Pencil, Save, Settings, Underline, X } from "lucide-react";
 import { useEffect, useId, useRef, useState, useTransition, type FormEvent, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { accountButtonClass, accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
 import { Skeleton } from "@/app/components/skeleton";
+import { showActionToast } from "@/app/components/action-toast";
 import { StatusNotice } from "@/app/components/status-notice";
 import { studioEditorDocument, type StudioFootnote } from "@/lib/studio-document";
 import type { CommentaryNode } from "@/lib/commentary-document";
@@ -33,8 +34,8 @@ const extensions = [StarterKit.configure({
   orderedList: false, strike: false, link: false, hardBreak: false,
 }), FootnoteReference];
 
-export function StudioActionForm({ action, children, confirm, reset = false, className }: {
-  action: Action; children: ReactNode; confirm?: string; reset?: boolean; className?: string;
+export function StudioActionForm({ action, children, confirm, reset = false, closeOnSave = false, className }: {
+  action: Action; children: ReactNode; confirm?: string; reset?: boolean; closeOnSave?: boolean; className?: string;
 }) {
   const [state, setState] = useState<StudioResult>();
   const [pending, transition] = useTransition();
@@ -48,15 +49,18 @@ export function StudioActionForm({ action, children, confirm, reset = false, cla
     transition(async () => {
       try {
         const result = await action(data);
-        setState(result);
-        if (result.ok) { if (reset) form.reset(); router.refresh(); }
+        if (result.ok) {
+          if (reset) form.reset();
+          if (closeOnSave) { const details = form.closest("details"); details?.removeAttribute("open"); details?.querySelector("summary")?.focus(); }
+          showActionToast(result.message);
+          router.refresh();
+        } else setState(result);
       } catch { setState({ ok: false, message: "The change could not be saved. Try again." }); }
     });
   }
   return <form onSubmit={submit} className={className}>
     <fieldset disabled={pending} className="grid min-w-0 gap-2">{children}</fieldset>
     {state && !state.ok && <div className="mt-2"><StatusNotice tone="error">{state.message}</StatusNotice></div>}
-    <span className="sr-only" role="status">{state?.ok ? state.message : ""}</span>
   </form>;
 }
 
@@ -67,6 +71,7 @@ type EditorProps = { action: Action; verse: number; op: "translation" | "comment
 export function StudioEditor({ children, ...props }: EditorProps & { children?: ReactNode }) {
   const [expanded, setExpanded] = useState(Boolean(props.open));
   const [opened, setOpened] = useState(Boolean(props.open));
+  const [fullPanel, setFullPanel] = useState(false);
   const [state, setState] = useState<StudioResult>();
   const trigger = useRef<HTMLButtonElement>(null);
   const restoreFocus = useRef(false);
@@ -82,6 +87,7 @@ export function StudioEditor({ children, ...props }: EditorProps & { children?: 
   function close(value?: StudioResult) {
     if (translation) restoreFocus.current = true;
     setExpanded(false);
+    setFullPanel(false);
     props.onDismiss?.(value);
   }
 
@@ -92,11 +98,12 @@ export function StudioEditor({ children, ...props }: EditorProps & { children?: 
   }
 
   function result(value: StudioResult) {
-    setState(value);
     if (value.ok) {
+      showActionToast(value.message);
+      setState(undefined);
       setOpened(false);
       close(value);
-    }
+    } else setState(value);
   }
 
   return <div className="min-w-0">
@@ -112,15 +119,20 @@ export function StudioEditor({ children, ...props }: EditorProps & { children?: 
       {props.entry != null ? <Pencil aria-hidden="true" className="size-4" /> : <><FilePenLine aria-hidden="true" className="size-4 shrink-0" />
         {props.label}<ChevronDown aria-hidden="true" className={`size-4 ${expanded ? "rotate-180" : ""}`} /></>}
     </button>)}
-    {opened && (!translation || expanded) && <div hidden={!expanded} data-verse-action>
-      <StudioEditorForm {...props} onResult={result} onCancel={translation || props.hideTrigger ? () => { setState(undefined); close(); } : undefined} />
+    {opened && (!translation || expanded) && <div hidden={!expanded} data-verse-action
+      data-studio-expanded-editor={fullPanel ? "" : undefined}
+      role={fullPanel ? "region" : undefined} aria-label={fullPanel ? "Expanded commentary editor" : undefined}
+      className={fullPanel ? "p-3 sm:p-4" : undefined}
+      onKeyDown={event => { if (fullPanel && event.key === "Escape") { event.preventDefault(); event.stopPropagation(); setFullPanel(false); } }}>
+      <StudioEditorForm {...props} fullPanel={fullPanel} toggleFullPanel={() => setFullPanel(value => !value)}
+        onResult={result} onCancel={translation || props.hideTrigger || fullPanel ? () => { setState(undefined); setOpened(false); close(); } : undefined} />
+      {state && <div className="my-2"><StatusNotice tone="error">{state.message}</StatusNotice></div>}
     </div>}
-    {state && <div className="mt-2"><StatusNotice tone={state.ok ? "success" : "error"}>{state.message}</StatusNotice></div>}
   </div>;
 }
 
-function StudioEditorForm({ action, verse, op, title, entry, document, value, style, end, footnotes, edited, hideTrigger, onResult, onCancel }:
-  EditorProps & { onResult: (result: StudioResult) => void; onCancel?: () => void }) {
+function StudioEditorForm({ action, verse, op, title, entry, document, value, style, end, footnotes, edited, hideTrigger, fullPanel, toggleFullPanel, onResult, onCancel }:
+  EditorProps & { fullPanel: boolean; toggleFullPanel: () => void; onResult: (result: StudioResult) => void; onCancel?: () => void }) {
   const translation = op === "translation";
   const [pending, transition] = useTransition();
   const [text, setText] = useState(value ?? "");
@@ -189,8 +201,13 @@ function StudioEditorForm({ action, verse, op, title, entry, document, value, st
     });
   }
 
+  const ExpandIcon = fullPanel ? Minimize2 : Maximize2;
+  const expandLabel = fullPanel ? "Restore editor size" : "Expand commentary editor";
+  const footnoteButton = <button type="button" title="Add footnote" className={`${accountSecondaryButtonClass} w-fit ${translation ? "" : "px-3"}`} disabled={!translation && !editor}
+    onMouseDown={event => event.preventDefault()} onClick={addFootnote}><Braces aria-hidden="true" className="size-4" /> Add footnote</button>;
+
   return <>
-      <form onSubmit={submit} className={translation ? "grid min-w-0 gap-3" : "mt-2 grid min-w-0 gap-3 rounded-2xl border border-border-strong bg-surface p-3"}>
+      <form onSubmit={submit} className={translation || fullPanel ? "grid min-w-0 gap-3" : "mt-2 grid min-w-0 gap-3 rounded-2xl border border-border-strong bg-surface p-3"}>
         <fieldset disabled={pending} className="grid min-w-0 gap-3">
           {translation ? (
             <label className="grid gap-1 text-sm font-medium">English translation
@@ -198,23 +215,24 @@ function StudioEditorForm({ action, verse, op, title, entry, document, value, st
                 onChange={e => setText(e.target.value)} className={`${accountControlClass} scripture-en py-2`} />
             </label>
           ) : <>
+            <div data-commentary-toolbar aria-label="Formatting controls" role="group" className={`sticky z-10 flex flex-wrap items-center gap-1 rounded-2xl bg-md-dialog p-1 ${fullPanel ? "top-0" : "top-16 md:top-4"}`}>
+              {tools.map(({ label: name, icon: FormatIcon, active, toggle }) =>
+                <button key={name} type="button" disabled={!editor} aria-label={name} aria-pressed={active ?? false} title={name}
+                  className={`${accountSecondaryButtonClass} min-w-12 px-0 aria-pressed:bg-md-primary aria-pressed:text-md-on-primary`}
+                  onMouseDown={event => event.preventDefault()} onClick={toggle}><FormatIcon aria-hidden="true" className="size-4" /></button>)}
+              {footnoteButton}
+              <button type="button" aria-label={expandLabel} title={expandLabel} aria-pressed={fullPanel}
+                className={`${accountSecondaryButtonClass} ms-auto min-w-12 px-0`}
+                onMouseDown={event => event.preventDefault()} onClick={toggleFullPanel}><ExpandIcon aria-hidden="true" className="size-4" /></button>
+            </div>
             <label className="grid gap-1 text-sm font-medium">Title
               <input ref={titleBox} name="title" maxLength={200} defaultValue={title} required={noteType === "callout"}
                 placeholder={noteType === "callout" ? "Required for callouts" : "Optional"} className={accountControlClass} />
             </label>
             <span id={commentaryLabel} className="text-sm font-medium">Commentary</span>
-            <div aria-label="Formatting controls" role="group" className="flex flex-wrap gap-1 rounded-2xl bg-surface-elevated p-1">
-              {tools.map(({ label: name, icon: FormatIcon, active, toggle }) =>
-                <button key={name} type="button" disabled={!editor} aria-label={name} aria-pressed={active ?? false} title={name}
-                  className={`${accountSecondaryButtonClass} min-w-11 px-0 aria-pressed:bg-inverted aria-pressed:text-fg-inverted`}
-                  onMouseDown={event => event.preventDefault()} onClick={toggle}><FormatIcon aria-hidden="true" className="size-4" /></button>)}
-            </div>
-            {editor ? <EditorContent editor={editor} className="min-w-0" /> : <Skeleton className="h-32 w-full" />}
+            {editor ? <EditorContent editor={editor} className={`min-w-0 ${fullPanel ? "[&_.tiptap]:min-h-[44dvh]" : ""}`} /> : <Skeleton className="h-32 w-full" />}
           </>}
-          <button type="button" className={`${accountSecondaryButtonClass} w-fit`} disabled={!translation && !editor}
-            onMouseDown={event => event.preventDefault()} onClick={addFootnote}>
-            <Braces aria-hidden="true" className="size-4" /> Add footnote
-          </button>
+          {translation && footnoteButton}
           {notes.map(note => (
             <label key={note.sort_order} className="grid gap-1 rounded-xl bg-surface-elevated p-2 text-sm font-medium">
               <span>Footnote <span className="rounded bg-surface px-1 font-mono">{`{${note.sort_order}}`}</span></span>
@@ -243,7 +261,7 @@ function StudioEditorForm({ action, verse, op, title, entry, document, value, st
               </label>
             </div>
           </details>}
-          <div className="flex flex-wrap gap-2">
+          <div className={`flex flex-wrap gap-2 ${fullPanel ? "sticky bottom-0 z-10 bg-md-dialog py-2" : ""}`}>
             <button type="submit" className={`${accountButtonClass} w-fit`} disabled={!translation && !editor}>
               <Save aria-hidden="true" className="size-4" /> {translation ? "Save translation" : "Save commentary"}
             </button>
