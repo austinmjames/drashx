@@ -30,6 +30,17 @@
 [2b][p2] [In Progress] #010 (x1): SEO, analytics, previews, and monitoring
 [2b][p2] [Planned] #026 (x2): Reserve handles and footer social links
 [2b][p3] [Planned] #015 (x1): Share commentary to social platforms
+[2b][p1] [Planned] #091 (x1): SEO: Crawlable previous and next chapter links (GitHub #138)
+[2b][p1] [Planned] #092 (x1): SEO: Complete sitemap with lastmod and all public pages (GitHub #139)
+[2b][p1] [Planned] #093 (x1): SEO: Indexable public profile pages (GitHub #140)
+[2b][p1] [Planned] #094 (x1): SEO: Public commentary pages that can be indexed (GitHub #141)
+[2b][p1] [Planned] #095 (x1): Analytics: GA4 + Vercel Web Analytics/Speed Insights (GitHub #142)
+[2b][p1] [Planned] #096 (x1): SEO: Search Console verification meta tag (GitHub #143)
+[2b][p2] [Planned] #097 (x1): SEO: Homepage Organization and FAQ structured data (GitHub #144)
+[2b][p2] [Planned] #098 (x1): SEO: Verse permalinks with unique titles and share cards (GitHub #145)
+[2b][p2] [Planned] #099 (x1): SEO: Public changelog for release notes (GitHub #146)
+[2b][p2] [Planned] #100 (x1): SEO: noindex meta on private and auth pages (GitHub #147)
+[2b][p2] [Planned] #101 (x1): SEO: Richer book pages and internal linking (GitHub #148)
 [2c][p3] [Planned] #027 (x1): Launch clips, verse posts, and notes
 [3][p2] [Planned] #030 (x1): Import verse-shaped corpora still unloaded
 [3][p3] [In Progress] #031 (x1): Talmud-style sections of any depth
