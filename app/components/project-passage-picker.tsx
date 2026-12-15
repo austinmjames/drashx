@@ -1,53 +1,88 @@
 "use client";
 
-import { BookOpen, Check, ChevronDown, FolderOpen, X } from "lucide-react";
+import { Check, ChevronDown, FolderOpen, FolderPlus, LayoutList } from "lucide-react";
 import Link from "next/link";
-import { useId, useRef, useState } from "react";
-import { accountSecondaryButtonClass } from "@/app/components/account-fields";
-import { useOverlayScroll } from "@/app/components/use-overlay-scroll";
-import { projectPassageHref, publicPassageHref, type ReaderProject } from "@/lib/project-passage";
+import { usePathname, useSearchParams } from "next/navigation";
+import { useEffect, useId, useRef, useState } from "react";
+import { PROJECT_READER_SELECTION, projectCreationHref, projectPassageHref, type ReaderProject } from "@/lib/project-passage";
+import { parseVerseQuery } from "@/lib/reader-types";
 
-export function ProjectPassagePicker({ projects, project, book, chapter, verse }: {
-  projects: ReaderProject[]; project?: string; book: string; chapter: number; verse?: number;
-}) {
+type Passage = { book: string; chapter: number; verse?: number };
+type Selected = Passage & { pathname: string; requested: string | null };
+const choice = "flex min-h-11 min-w-0 items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium hover:bg-surface-elevated focus-visible:outline-2 focus-visible:outline-focus-ring";
+
+/** One project destination, available wherever the site header is shown. */
+export function ProjectPassagePicker({ projects }: { projects: ReaderProject[] }) {
+  const pathname = usePathname() ?? "";
+  const query = useSearchParams();
   const [open, setOpen] = useState(false);
-  const modal = useRef<HTMLDialogElement>(null);
+  const [selected, setSelected] = useState<Selected | null>(null);
   const id = useId();
-  useOverlayScroll(modal, open);
-  const active = projects.find(item => item.slug === project);
-  const choice = "flex min-h-11 min-w-0 items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium hover:bg-surface-elevated focus-visible:outline-2 focus-visible:outline-focus-ring";
-  const label = active?.title ?? "Public reader";
-  return <>
-    <button type="button" aria-label={`Switch project, current: ${label}`} aria-haspopup="dialog"
-      aria-controls={id} aria-expanded={open} title={label}
-      className={`${accountSecondaryButtonClass} min-w-11 max-w-48 px-2`}
-      onClick={() => { modal.current?.showModal(); setOpen(true); }}>
-      <FolderOpen className="size-4 shrink-0" aria-hidden="true" strokeWidth={1.5} />
-      <span className="min-w-0 truncate">{active?.title ?? "Project"}</span>
-      <ChevronDown aria-hidden="true" className="size-3.5 shrink-0" strokeWidth={1.5} />
+  const root = useRef<HTMLDivElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const projectSlug = /^\/projects\/([^/]+)/.exec(pathname)?.[1];
+  const active = projects.find(item => item.slug === projectSlug);
+  const route = /^(?:\/read|\/projects\/[^/]+\/commentary)\/([^/]+)\/(\d+)$/.exec(pathname);
+  const current = selected?.pathname === pathname && selected.requested === query.get("v") ? selected : route
+    ? { book: route[1], chapter: Number(route[2]), verse: parseVerseQuery(query.get("v") ?? undefined)?.start }
+    : undefined;
+  const label = active ? `Project menu, current: ${active.title}` : "Project menu";
+
+  useEffect(() => {
+    function select(event: Event) { setSelected((event as CustomEvent<Selected>).detail); }
+    window.addEventListener(PROJECT_READER_SELECTION, select);
+    return () => window.removeEventListener(PROJECT_READER_SELECTION, select);
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    panel.current?.querySelector<HTMLElement>("a[aria-current], a")?.focus();
+    function dismiss(event: Event) {
+      if (event.target instanceof Node && !root.current?.contains(event.target)) setOpen(false);
+    }
+    function escape(event: KeyboardEvent) {
+      if (event.key !== "Escape") return;
+      event.preventDefault();
+      setOpen(false);
+      trigger.current?.focus();
+    }
+    document.addEventListener("pointerdown", dismiss);
+    document.addEventListener("focusin", dismiss);
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.removeEventListener("pointerdown", dismiss);
+      document.removeEventListener("focusin", dismiss);
+      document.removeEventListener("keydown", escape);
+    };
+  }, [open]);
+
+  return <div ref={root} className="relative shrink-0">
+    <button ref={trigger} type="button" aria-label={label} aria-haspopup="dialog" aria-controls={id}
+      aria-expanded={open} title={label}
+      className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1 rounded-full px-1.5 hover:bg-surface-elevated focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+      onClick={() => setOpen(current => !current)}>
+      <FolderOpen className="size-5 shrink-0" aria-hidden="true" strokeWidth={1.5} />
+      <ChevronDown className="size-3 shrink-0" aria-hidden="true" strokeWidth={1.5} />
     </button>
-    <dialog ref={modal} id={id} aria-labelledby={`${id}-label`} onClose={() => setOpen(false)}
-      onClick={event => { if (event.currentTarget === event.target) modal.current?.close(); }}
-      className="dx-scroll fixed inset-x-0 top-auto bottom-0 m-0 max-h-[78dvh] w-full max-w-full overflow-auto overscroll-contain rounded-t-[1.75rem] border border-border-strong bg-surface p-0 text-fg-primary shadow-xl backdrop:bg-scrim/45 md:inset-0 md:m-auto md:h-fit md:max-w-md md:rounded-[1.75rem]">
-      <div className="grid gap-2 p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
-        <div className="flex items-center justify-between gap-3 px-2">
-          <h2 id={`${id}-label`} className="font-display text-lg font-semibold">Switch project</h2>
-          <button type="button" aria-label="Close project switcher" onClick={() => modal.current?.close()}
-            className={`${accountSecondaryButtonClass} min-w-11 px-0`}><X className="size-4" aria-hidden="true" /></button>
-        </div>
-        <Link href={publicPassageHref(book, chapter, verse)} aria-current={!project ? "page" : undefined}
-          className={choice} onClick={() => modal.current?.close()}>
-          <BookOpen className="size-4 shrink-0" aria-hidden="true" strokeWidth={1.5} /> <span className="min-w-0 flex-1">Public reader</span>
-          {!project && <Check className="size-4 shrink-0" aria-hidden="true" />}
+    {open && <div ref={panel} id={id} role="dialog" aria-labelledby={`${id}-label`}
+      className="dx-scroll absolute end-0 top-full z-40 mt-2 grid max-h-[min(65dvh,24rem)] w-[min(18rem,calc(100vw-2rem))] gap-1 overflow-auto overscroll-contain rounded-2xl border border-border-strong bg-surface p-2 shadow-xl">
+      <h2 id={`${id}-label`} className="px-3 pt-2 text-xs font-semibold text-fg-secondary">Projects</h2>
+      {projects.map(item => <Link key={item.slug}
+        href={current ? projectPassageHref(item.slug, current.book, current.chapter, current.verse) : projectPassageHref(item.slug, "genesis", 1)}
+        aria-current={item.slug === projectSlug ? "page" : undefined} className={choice} onClick={() => setOpen(false)}>
+        <FolderOpen className="size-4 shrink-0" aria-hidden="true" strokeWidth={1.5} />
+        <span className="min-w-0 flex-1 wrap-anywhere">{item.title}</span>
+        {item.slug === projectSlug && <Check className="size-4 shrink-0" aria-hidden="true" />}
+      </Link>)}
+      <div className="grid gap-1 border-t border-border-subtle pt-1">
+        <Link href={projectCreationHref(current)} className={choice} onClick={() => setOpen(false)}>
+          <FolderPlus className="size-4 shrink-0" aria-hidden="true" strokeWidth={1.5} /> Create project
         </Link>
-        {projects.length > 0 && <p className="border-t border-border-subtle px-3 pt-2 text-xs font-semibold text-fg-secondary">My projects</p>}
-        {projects.map(item => <Link key={item.slug} href={projectPassageHref(item.slug, book, chapter, verse)}
-          aria-current={item.slug === project ? "page" : undefined} className={choice} onClick={() => modal.current?.close()}>
-          <FolderOpen className="size-4 shrink-0" aria-hidden="true" strokeWidth={1.5} />
-          <span className="min-w-0 flex-1 wrap-anywhere">{item.title}</span>
-          {item.slug === project && <Check className="size-4 shrink-0" aria-hidden="true" />}
-        </Link>)}
+        <Link href="/projects" className={choice} onClick={() => setOpen(false)}>
+          <LayoutList className="size-4 shrink-0" aria-hidden="true" strokeWidth={1.5} /> All projects
+        </Link>
       </div>
-    </dialog>
-  </>;
+    </div>}
+  </div>;
 }

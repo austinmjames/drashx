@@ -149,6 +149,7 @@ export function ProfileMenu({ fullName, email }: { fullName: string | null; emai
         aria-controls="account-menu"
         aria-haspopup="dialog"
         aria-label={label}
+        title={label}
         onClick={() => setOpen((current) => !current)}
       >
         <ProfileInitials initials={initials} />

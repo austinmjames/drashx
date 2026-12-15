@@ -1,3 +1,5 @@
+import { RememberProject } from "@/app/components/remember-project";
+import { projectResumeCookie } from "@/lib/project-resume";
 import { StatusNotice } from "@/app/components/status-notice";
 import { BookOpen, Pencil } from "lucide-react";
 import { accountSecondaryButtonClass } from "@/app/components/account-fields";
@@ -92,6 +94,7 @@ async function ProjectDetail({
 
   return (
     <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-8 px-4 py-8 sm:px-6 sm:py-16">
+      <RememberProject cookie={projectResumeCookie(user.id)} project={project.slug} />
       <div className="flex flex-col gap-2">
         <Link href="/projects" className="inline-flex min-h-11 w-fit items-center text-sm underline">
           All projects

@@ -5,7 +5,7 @@
 [1][p1] [Done:2026-12-14] #005 (x1): Hebrew and Greek word study popover
 [1][p1] [In Progress] #013 (x1): Commentary, footnotes, and introductions
 [1][p1] [In Progress] #024 (x1): KDP hardcover export with trim choices
-[1][p1] [Done:2026-12-15] #082 (x1): Switch reader projects without preselecting books
+[1][p1] [Done:2026-12-15] #082 (x1): One scripture reader with selectable verses and project context
 [1][p1] [Backlog] #040 (x1): Remove Austinmjames from attributions data
 [1][p2] [Done:2026-12-15] #008 (x1): Open text browser
 [1][p2] [Planned] #014 (x1): Sidenotes with icons and placement

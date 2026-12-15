@@ -33,7 +33,7 @@ const sections = [
     icon: FolderPlus,
     steps: [
       "Sign in on a phone, tablet, or computer and open Projects. Choose New project, enter a name, and choose Create project. No book selection is required.",
-      "In the reader, open the Project switcher to choose one of your projects or return to Public reader. DrashX keeps your current passage when you switch.",
+      "Use the folder icon next to verse search to switch projects without losing your passage. If you have no project yet, select a verse and choose Create project in the commentary pane. From the home page, Start writing reopens your last writable project in this browser.",
     ],
   },
   {
