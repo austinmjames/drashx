@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useLayoutEffect, useRef } from "react";
-import { saveReaderPrefs } from "@/app/actions/profile";
 import {
   getReaderPrefs,
   resolveAccountPrefs,
@@ -13,7 +12,18 @@ import {
 
 const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
-let appliedAccountPrefs = false;
+async function saveAccountPrefs(prefs: ReaderPrefs) {
+  await fetch("/api/account/settings", {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    credentials: "same-origin",
+    keepalive: true,
+    body: JSON.stringify(prefs),
+  }).catch(() => {
+    // Local preferences stay usable if the account is offline or signed out.
+    // The next local change sends the entire settings object again.
+  });
+}
 
 /**
  * One pass per page load. A saved account replaces this browser before paint.
@@ -21,6 +31,7 @@ let appliedAccountPrefs = false;
  * Later edits are written back. A missing profile table does not mount this.
  */
 export function ReaderPrefsAccountSync({ remote }: { remote: ReaderPrefs | null }) {
+  const appliedAccountPrefs = useRef(false);
   const queue = useRef({ latest: null as ReaderPrefs | null, writing: false });
 
   const enqueue = useCallback((prefs: ReaderPrefs) => {
@@ -34,7 +45,7 @@ export function ReaderPrefsAccountSync({ remote }: { remote: ReaderPrefs | null 
         while (state.latest) {
           const next = state.latest;
           state.latest = null;
-          await saveReaderPrefs(next);
+          await saveAccountPrefs(next);
         }
       } finally {
         state.writing = false;
@@ -46,8 +57,8 @@ export function ReaderPrefsAccountSync({ remote }: { remote: ReaderPrefs | null 
   }, []);
 
   useIsoLayoutEffect(() => {
-    if (appliedAccountPrefs) return;
-    appliedAccountPrefs = true;
+    if (appliedAccountPrefs.current) return;
+    appliedAccountPrefs.current = true;
     const decision = resolveAccountPrefs(getReaderPrefs(), remote);
     if (decision.useRemote && !sameReaderPrefs(getReaderPrefs(), decision.prefs)) {
       writeReaderPrefs(decision.prefs);

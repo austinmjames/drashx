@@ -31,6 +31,9 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
   title: "DrashX",
+  ...(process.env.GOOGLE_SITE_VERIFICATION
+    ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } }
+    : {}),
   description:
     "Collaborative Bible commentary: original-language text, an editable English translation, and notes that export to a print book.",
 };

@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 const links = [
+  { href: "/pricing", label: "Pricing" },
   { href: "/legal/terms", label: "Terms of Service" },
   { href: "/legal/privacy", label: "Privacy Policy" },
   { href: "/legal/acceptable-use", label: "Acceptable Use" },
@@ -12,7 +13,7 @@ export function SiteFooter() {
     <footer className="mt-auto border-t border-foreground/15">
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 px-4 py-4 md:flex-row md:items-center md:justify-between md:px-6">
         <p className="text-sm text-foreground/70">© 2026 DrashX</p>
-        <nav aria-label="Legal" className="flex flex-col md:flex-row md:flex-wrap">
+        <nav aria-label="Footer" className="flex flex-col md:flex-row md:flex-wrap">
           {links.map((link) => (
             <Link
               key={link.href}

@@ -24,4 +24,5 @@ for migration in "$ROOT"/supabase/migrations/*.sql; do
 done
 "${PSQL[@]}" -d "$DB" -f "$ROOT/supabase/tests/rls_smoke.sql"
 "${PSQL[@]}" -d "$DB" -f "$ROOT/supabase/tests/project_pages.sql"
+"${PSQL[@]}" -d "$DB" -f "$ROOT/supabase/tests/commentary_rls.sql"
 echo "Schema and RLS smoke test passed."
