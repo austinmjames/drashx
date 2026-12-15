@@ -26,21 +26,21 @@ const sections = [
   {
     title: "Create a project",
     steps: [
-      "Sign in and open Projects. Choose New project, enter a name, and select one or more books for your workspace.",
+      "On a tablet or computer, sign in and open Projects. Choose New project, enter a name, and select one or more books for your workspace. On a phone, project and member settings are read-only.",
       "Create the project, then open it from the Projects list. Projects you create and projects you’ve joined appear in that list.",
     ],
   },
   {
     title: "Edit the English translation",
     steps: [
-      "Project translation editing is planned and not yet available. For now, the reader displays the base English translation.",
-      "A future project edit will change the English for that project only. It won’t overwrite the base translation or the original Hebrew or Greek.",
+      "Open a book under Project English in your project, then choose Edit English under a verse. If you have Edit access, change the wording and choose Save translation.",
+      "Your changes apply only to that project. Choose Reset to base English to undo an edit. The base translation and the original Hebrew or Greek are unchanged.",
     ],
   },
   {
     title: "Invite a collaborator",
     steps: [
-      "As the project owner, open the project’s Invite section and enter your collaborator’s email address. Choose View for read-only access or Edit to let them make changes.",
+      "As the project owner, open the project’s Invites section on a tablet or computer and enter your collaborator’s email address. Choose View for read-only access or Edit to let them make changes.",
       "Choose Create link, then copy and share the link yourself. DrashX doesn’t send an email. The invitation is accepted when your collaborator signs in with the invited email address.",
     ],
   },
