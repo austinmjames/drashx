@@ -33,7 +33,7 @@ async function SettingsBody() {
       <div className="space-y-3">
         <SettingsSection title="Profile" icon={UserRound}>
           {account.signedIn ? (
-            <Link href="/account" className={settingsLink}>Edit profile</Link>
+            <p className="text-sm leading-relaxed">Your public profile is separate from your private sign-in details.</p>
           ) : (
             <p className="text-sm leading-relaxed">Sign in to create or edit your profile.</p>
           )}
@@ -60,7 +60,7 @@ async function SettingsBody() {
 }
 
 const settingsLink =
-  "inline-flex min-h-11 items-center rounded-full bg-md-secondary-container px-4 text-sm font-medium text-md-on-secondary-container hover:bg-md-tonal-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring";
+  "inline-flex min-h-11 items-center gap-2 rounded-full bg-md-secondary-container px-4 text-sm font-medium text-md-on-secondary-container hover:bg-md-tonal-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring";
 
 function SettingsSection({
   title,

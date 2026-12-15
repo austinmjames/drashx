@@ -5,6 +5,7 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 ## December 15, 2026
 
 ### Reader, project studio, and QA
+- Separated the private Account screen from public Profile settings. Account shows the sign-in email and full name and offers a password change that requires the current password. Removed the duplicate account destination from Settings.
 - Removed the duplicate keyboard shortcut labels next to Theme and Layout in Reader options. Both shortcuts still work; the Keyboard Shortcut Guide remains in Settings → Need Help.
 - Chapter Introductions can contain multiple pinned articles with optional titles, a full-page rich-text editor, and private project notes and replies. Authors can attach a selected quote to a note. Existing chapter introductions are preserved; stacked PDF exports the ordered articles without private notes.
 - Touching a verse number no longer draws a box around it, including after the mobile commentary sheet returns focus. The gray verse highlight remains; keyboard navigation still shows a focus indicator.

@@ -91,7 +91,7 @@ export function ProfileMenu({ fullName, email }: { fullName: string | null; emai
     <div className="flex flex-col py-1">
       <Link href="/account" className={itemClass} onClick={close}>
         <User className="size-4" strokeWidth={1.5} aria-hidden />
-        Profile
+        Account
       </Link>
       <Link href="/settings" className={itemClass} onClick={close}>
         <SlidersHorizontal className="size-4" strokeWidth={1.5} aria-hidden />
