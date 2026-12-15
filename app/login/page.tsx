@@ -56,7 +56,7 @@ async function LoginForm({
             type="email"
             required
             autoComplete="email"
-            className="rounded border border-zinc-300 px-3 py-2 dark:border-zinc-700 dark:bg-zinc-950"
+            className="min-h-11 rounded border border-zinc-300 px-3 py-2 text-base dark:border-zinc-700 dark:bg-zinc-950"
           />
         </label>
         <label className="flex flex-col gap-1 text-sm">
@@ -66,18 +66,18 @@ async function LoginForm({
             type="password"
             required
             autoComplete="current-password"
-            className="rounded border border-zinc-300 px-3 py-2 dark:border-zinc-700 dark:bg-zinc-950"
+            className="min-h-11 rounded border border-zinc-300 px-3 py-2 text-base dark:border-zinc-700 dark:bg-zinc-950"
           />
         </label>
         <button
           type="submit"
-          className="rounded bg-zinc-900 px-4 py-2 text-sm text-white dark:bg-zinc-100 dark:text-zinc-900"
+          className="min-h-11 rounded bg-zinc-900 px-4 py-2 text-sm text-white dark:bg-zinc-100 dark:text-zinc-900"
         >
           Log in
         </button>
       </form>
       <p className="text-sm">
-        <Link href={`/register?next=${encodeURIComponent(next)}`} className="underline">
+        <Link href={`/register?next=${encodeURIComponent(next)}`} className="inline-flex min-h-11 items-center underline">
           Create an account
         </Link>
       </p>
