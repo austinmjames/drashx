@@ -11,7 +11,7 @@ import { loadChapter } from "@/lib/scripture";
 import { ReferencePreview } from "./reference-preview";
 import { writeCommentary } from "./actions";
 import { StudioActionForm, StudioEditor } from "./studio-editor";
-import { StudioShell, VerseSelect } from "./studio-shell";
+import { StudioShell, VerseCard } from "./studio-shell";
 import { mutateStudio, type StudioResult } from "./studio-actions";
 import { commentaryContext, commentaryHref, type CommentaryRoute } from "./context";
 
@@ -274,24 +274,25 @@ async function ProjectCommentary({ params, searchParams }: { params: Promise<Com
         </article>;
       })}
     </>;
-    return <article key={verse.osisId} id={verse.osisId} className="grid scroll-mt-32 gap-3 border-t border-border-strong py-4">
+    const translation = <p lang="en" className="scripture-en whitespace-pre-wrap wrap-anywhere">
+      <Text text={english} anchor={verse.osisId} notes={notes} />
+      {remaining.map(note => <FootnoteMarker key={note.sort_order} number={note.sort_order} anchor={verse.osisId} />)}
+    </p>;
+    return <div key={verse.osisId} className="my-3 grid gap-3">
       {verseId && <span id={`verse-${verseId}`} className="scroll-mt-32" />}
       {section && <Intro intro={portion} action={notesForm} kind="parashah" label={`${section.title} introduction`} section={section.title} canEdit={canEdit} />}
-      <div className="flex flex-wrap items-center gap-2"><VerseSelect id={verse.osisId} label={`${verse.number}`} /></div>
-      {verse.original && <p lang={loaded.direction === "rtl" ? "he" : "grc"} dir={loaded.direction}
-        className={loaded.direction === "rtl" ? "scripture-he wrap-anywhere" : "scripture-grc wrap-anywhere"}>{verse.original}</p>}
-      <div className="relative grid min-w-0 gap-2">
-        <p lang="en" className={`scripture-en whitespace-pre-wrap wrap-anywhere ${canEdit && verseId ? "min-h-11 pe-12" : ""}`}>
-          <Text text={english} anchor={verse.osisId} notes={notes} />
-          {remaining.map(note => <FootnoteMarker key={note.sort_order} number={note.sort_order} anchor={verse.osisId} />)}
-        </p>
-        {canEdit && verseId && <StudioEditor key={verseId} action={studio} op="translation" verse={verseId}
+      <VerseCard id={verse.osisId} label={String(verse.number)}>
+        {verse.original && <p lang={loaded.direction === "rtl" ? "he" : "grc"} dir={loaded.direction}
+          className={loaded.direction === "rtl" ? "scripture-he wrap-anywhere" : "scripture-grc wrap-anywhere"}>{verse.original}</p>}
+        {canEdit && verseId ? <StudioEditor key={verseId} action={studio} op="translation" verse={verseId}
           value={english} footnotes={notes} edited={projectEnglish?.is_edited}
           open={edit === String(verseId) || (edit === "first" && loaded.verses[0]?.osisId === verse.osisId)}
-          label={`Edit translation for verse ${verse.number}`} />}
+          label={`Edit translation for verse ${verse.number}`}>
+          {translation}
+        </StudioEditor> : translation}
         <Footnotes notes={notes} anchor={verse.osisId} />
-      </div>
-    </article>;
+      </VerseCard>
+    </div>;
   });
   const initial = loaded.verses.find(v => String(ids.get(v.osisId)) === (requestedVerse ?? edit))?.osisId ?? loaded.verses[0]?.osisId ?? "";
   return <main className="mx-auto w-full max-w-7xl space-y-5 px-4 py-6 sm:px-6">

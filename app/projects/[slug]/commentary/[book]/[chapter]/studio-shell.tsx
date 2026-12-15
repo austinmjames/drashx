@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronRight, FilePenLine, X } from "lucide-react";
+import { FilePenLine, MessageCircle, X } from "lucide-react";
 import { createContext, useContext, useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { accountSecondaryButtonClass } from "@/app/components/account-fields";
 
@@ -18,13 +18,19 @@ export function StudioShell({ initial, reader, panels }: {
   initial: string; reader: ReactNode; panels: Record<string, ReactNode>;
 }) {
   const [selected, setSelected] = useState(initial);
+  const [visited, setVisited] = useState(() => new Set([initial]));
   const mobile = useSyncExternalStore(subscribe, screen, desktop);
   const sheet = useRef<HTMLDialogElement>(null);
   const title = useId();
-  const panel = panels[selected];
+  const panel = Object.entries(panels).filter(([id]) => visited.has(id)).map(([id, content]) => (
+    <div key={id} hidden={id !== selected}>
+      <div className="grid min-w-0 gap-3">{content}</div>
+    </div>
+  ));
 
   function select(id: string) {
     setSelected(id);
+    setVisited(previous => previous.has(id) ? previous : new Set([...previous, id]));
     if (mobile && sheet.current && !sheet.current.open) sheet.current.showModal();
   }
 
@@ -61,11 +67,29 @@ export function StudioShell({ initial, reader, panels }: {
   );
 }
 
-export function VerseSelect({ id, label }: { id: string; label: string }) {
+export function VerseCard({ id, label, children }: { id: string; label: string; children: ReactNode }) {
   const selection = useContext(Selection);
-  return <button type="button" aria-pressed={selection.id === id} aria-label={`Commentary for verse ${label}`}
-    className={`${accountSecondaryButtonClass} w-fit aria-pressed:border-inverted aria-pressed:bg-inverted aria-pressed:text-fg-inverted`}
-    onClick={() => selection.select(id)}>
-    Verse {label}<ChevronRight aria-hidden="true" className="size-4" />
-  </button>;
+  const active = selection.id === id;
+  const trigger = useRef<HTMLButtonElement>(null);
+  return <article id={id} aria-labelledby={`${id}-commentary-trigger`}
+    className={`grid cursor-pointer scroll-mt-32 gap-3 rounded-2xl border p-3 transition-colors motion-reduce:transition-none sm:p-4 ${active ? "border-border-control bg-surface" : "border-border-subtle hover:border-border-strong hover:bg-surface-elevated"}`}
+    onClick={event => {
+      const target = event.target;
+      if (!(target instanceof Element) || target.closest("a, button, input, select, textarea, label, summary, form, [role=button], [contenteditable], [data-verse-action]")) return;
+      if (window.getSelection()?.toString()) return;
+      // Focus the native trigger so the phone dialog can restore focus on close.
+      trigger.current?.focus({ preventScroll: true });
+      selection.select(id);
+    }}>
+    <div className="flex min-h-11 items-center justify-between gap-2">
+      <span className="font-mono text-xs font-semibold text-fg-secondary-elevated">Verse {label}</span>
+      <button ref={trigger} id={`${id}-commentary-trigger`} type="button" aria-pressed={active}
+        aria-label={`Open commentary for verse ${label}`}
+        className="inline-flex size-11 shrink-0 items-center justify-center rounded-full text-fg-secondary-elevated hover:bg-surface-elevated focus-visible:outline-2 focus-visible:outline-focus-ring"
+        onClick={() => selection.select(id)}>
+        <MessageCircle aria-hidden="true" className="size-4" strokeWidth={1.5} />
+      </button>
+    </div>
+    {children}
+  </article>;
 }
