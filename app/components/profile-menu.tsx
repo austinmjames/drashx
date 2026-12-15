@@ -89,6 +89,10 @@ export function ProfileMenu({ fullName, email }: { fullName: string | null; emai
 
   const actions = (
     <div className="flex flex-col py-1">
+      <Link href="/profile" className={itemClass} onClick={close}>
+        <User className="size-4" strokeWidth={1.5} aria-hidden />
+        Profile
+      </Link>
       <Link href="/account" className={itemClass} onClick={close}>
         <User className="size-4" strokeWidth={1.5} aria-hidden />
         Account
