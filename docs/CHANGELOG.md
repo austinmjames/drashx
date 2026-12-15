@@ -5,6 +5,7 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 ## December 15, 2026
 
 ### Reader, project studio, and QA
+- [#104](https://github.com/austinmjames/drashx/pull/104): Added a single collapsed Pro preview in project details instead of seven upgrade cards. It distinguishes tools available now from planned features, with one plan comparison link. Pricing now explains that the proposed tiers do not restrict current access. No checkout, entitlement, or role changes.
 - [#101](https://github.com/austinmjames/drashx/pull/101): Added the web app manifest and 192px/512px icons using the same supplied DX mark already in the header, favicon, and touch icon. Documented which assets to use. No homepage redesign or offline-reading changes.
 - [#18](https://github.com/austinmjames/drashx/pull/18): Removed the redundant personal project record from Attributions, both on the page and in the existing non-acceptance database document. Preserved third-party credit and license text, the document version, and legal acceptance requirements. Migration: `20261215053000_remove_attributions_project_record.sql`.
 - [#105](https://github.com/austinmjames/drashx/pull/105): Keep a neutral highlight on the selected word until the lexicon card or phone sheet is dismissed. Returning focus does not reopen the card or take focus from another control. Includes desktop light/dark and phone interaction coverage.

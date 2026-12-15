@@ -33,7 +33,7 @@
 [2][p2] [Backlog] #049 (x1): Save account settings through backend APIs
 [2][p2] [Backlog] #050 (x1): Store mobile and desktop settings separately
 [2][p2] [Backlog] #051 (x1): Policies and attributions inside Legal settings
-[2][p2] [Backlog] #052 (x1): Show locked Pro controls to free users
+[2][p2] [In Progress] #052 (x1): Show locked Pro controls to free users
 [2][p3] [Backlog] #053 (x1): Word card tabs for info and references
 [2][p3] [Backlog] #054 (x1): View all notifications history page
 [2][p3] [Backlog] #055 (x1): Public profile pages for every user

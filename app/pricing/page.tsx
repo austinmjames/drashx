@@ -1,3 +1,4 @@
+import { proPlanFeatures } from "@/lib/plan-preview";
 import { accountSecondaryButtonClass } from "@/app/components/account-fields";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -17,8 +18,7 @@ const plans = [
     name: "Free",
     summary: "For studying scripture and writing with one collaborator.",
     features: [
-      "Read and search every loaded text",
-      "Word study and access to all available texts",
+      "Read, search, and study every available text",
       "One project with one collaborator",
       "Commentary and comments",
       "PDF export with a watermark or a page limit",
@@ -28,15 +28,7 @@ const plans = [
     id: "pro",
     name: "Pro",
     summary: "Per project, with monthly or yearly billing planned.",
-    features: [
-      "Everything in Free",
-      "Unlimited collaborators",
-      "Full KDP hardcover export with a print-ready interior and cover template",
-      "Clean PDF export",
-      "Project translation editing",
-      "Introductions and version history",
-      "Priority support",
-    ],
+    features: ["Everything in Free", ...proPlanFeatures.map(({ name }) => name)],
   },
 ] as const;
 
@@ -47,7 +39,7 @@ export default function PricingPage() {
         <span className="inline-flex size-14 items-center justify-center rounded-[1.15rem] bg-md-primary-container text-md-on-primary-container"><Tag aria-hidden="true" className="size-7" strokeWidth={1.5} /></span>
         <h1 className="text-balance text-4xl font-semibold tracking-tight sm:text-6xl">Pricing</h1>
         <p className="max-w-prose text-pretty text-base leading-relaxed text-fg-secondary">
-          Compare the planned Free and Pro tiers for reading, collaborative commentary, and making books.
+          These tiers are planned, not in effect. Project translation editing and current PDF exports remain available to members with the appropriate project access.
         </p>
         <p className="rounded-full bg-md-secondary-container px-4 py-2 text-sm font-medium text-md-on-secondary-container">Pricing coming soon</p>
       </header>

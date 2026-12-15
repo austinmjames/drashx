@@ -111,9 +111,11 @@ These were not separate items in the previous roadmap. Each one is backlog.
 
 ## #052 — Show locked Pro controls to free users
 
-`[2][p2] [Backlog] #052 (x1): Show locked Pro controls to free users`
+`[2][p2] [In Progress] #052 (x1): Show locked Pro controls to free users`
 
 **Scope.** Render all Pro features and controls in the UI for free-tier users in a visible but locked/disabled state that triggers an upgrade prompt on interaction.
+
+**Shipped preview.** Each project has one compact Pro disclosure and one plan link, with working translation editing and PDF export distinguished from planned features. Availability follows current project permissions. Per-control gating and checkout have not shipped.
 
 ## #053 — Word card tabs for info and references
 

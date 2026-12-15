@@ -1,3 +1,4 @@
+import { ProFeaturePrompts } from "@/app/projects/pro-feature-prompts";
 import { RememberProject } from "@/app/components/remember-project";
 import { projectResumeCookie } from "@/lib/project-resume";
 import { ProjectLoading } from "@/app/components/project-loading";
@@ -130,8 +131,6 @@ async function ProjectDetail({
         <p className="text-sm text-fg-secondary md:hidden">Project and member settings are read-only on phones.</p>
       ) : null}
 
-
-
       {canEdit ? (
         <form action={updateProject} className="hidden flex-col gap-4 md:flex">
           <input type="hidden" name="slug" value={project.slug} />
@@ -237,6 +236,7 @@ async function ProjectDetail({
           </ul>
         </section>
       ) : null}
+      <ProFeaturePrompts />
     </main>
   );
 }
