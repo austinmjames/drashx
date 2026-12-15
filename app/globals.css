@@ -239,3 +239,13 @@ body {
   white-space: nowrap;
   border: 0;
 }
+
+@media (prefers-reduced-motion: no-preference) and (width < 768px) {
+  .studio-commentary-sheet[open] {
+    animation: studio-commentary-enter 190ms ease-out;
+  }
+  @keyframes studio-commentary-enter {
+    from { transform: translateX(100%); }
+    to { transform: translateX(0); }
+  }
+}
