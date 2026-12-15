@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
+import { ProjectListSkeleton } from "@/app/projects/project-skeleton";
 import { NotConfigured } from "@/app/components/not-configured";
 import { supabaseEnv } from "@/lib/supabase/env";
 import { currentUser } from "@/lib/supabase/server";
 
 export default function ProjectsPage() {
   return (
-    <Suspense fallback={<main className="mx-auto w-full max-w-2xl px-6 py-16">Loading…</main>}>
+    <Suspense fallback={<ProjectListSkeleton />}>
       <ProjectList />
     </Suspense>
   );

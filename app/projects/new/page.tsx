@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { createProject } from "@/app/actions/projects";
+import { ProjectFormSkeleton } from "@/app/projects/project-skeleton";
 import { NotConfigured } from "@/app/components/not-configured";
 import { BookPicker, type CatalogBook } from "@/app/projects/book-picker";
 import { supabaseEnv } from "@/lib/supabase/env";
@@ -12,7 +13,7 @@ export default function NewProjectPage({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   return (
-    <Suspense fallback={<main className="mx-auto w-full max-w-2xl px-6 py-16">Loading…</main>}>
+    <Suspense fallback={<ProjectFormSkeleton newProject />}>
       <NewProject searchParams={searchParams} />
     </Suspense>
   );

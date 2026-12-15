@@ -21,7 +21,7 @@ import {
 } from "@/lib/library";
 import { currentLibrary } from "@/lib/library-session";
 import { findCatalogBook } from "@/lib/scripture";
-import LoadingBrowse from "./loading";
+import { BrowseSkeleton } from "@/app/components/browse-skeleton";
 
 export async function generateMetadata({
   params,
@@ -36,9 +36,10 @@ export async function generateMetadata({
 
 export default async function BrowsePage({ params }: { params: Promise<{ path?: string[] }> }) {
   const { path } = await params;
-  if (resolveBrowsePath(path).kind === "missing") notFound();
+  const target = resolveBrowsePath(path);
+  if (target.kind === "missing") notFound();
   return (
-    <Suspense fallback={<LoadingBrowse />}>
+    <Suspense fallback={<BrowseSkeleton kind={target.kind} />}>
       <Browse params={params} />
     </Suspense>
   );

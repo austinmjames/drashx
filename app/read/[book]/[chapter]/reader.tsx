@@ -8,7 +8,7 @@ import { createPortal } from "react-dom";
 import { LibraryToggle } from "@/app/components/library-toggle";
 import { ReaderOptions } from "@/app/components/reader-options";
 import { useOverlayScroll } from "@/app/components/use-overlay-scroll";
-import { Skeleton } from "@/app/components/skeleton";
+import { ChapterSkeleton } from "@/app/components/reader-skeleton";
 import { useReaderPrefs } from "@/app/components/use-reader-prefs";
 import { OriginalWords, WordStudy } from "@/app/components/word-study";
 import type { PickerDivision, ReaderChapter, VerseHighlight } from "@/lib/reader-types";
@@ -278,7 +278,7 @@ export function Reader({
         )}
         {pending === "prev" ? (
           <div ref={prevSkeletonRef}>
-            <BatchSkeleton />
+            <ChapterSkeleton rows={2} direction={initial.direction} sideBySide={sideBySide} show={prefs.show} />
           </div>
         ) : null}
         <div ref={topRef} className="h-px" aria-hidden />
@@ -349,7 +349,7 @@ export function Reader({
             </div>
           </section>
         ))}
-        {pending === "next" ? <BatchSkeleton /> : null}
+        {pending === "next" ? <ChapterSkeleton rows={2} direction={initial.direction} sideBySide={sideBySide} show={prefs.show} /> : null}
         <div ref={bottomRef} className="h-px" aria-hidden />
         {error ? (
           <p className="mt-4 flex items-center gap-2 text-sm text-fg-primary" role="alert">
@@ -372,16 +372,5 @@ export function Reader({
         </footer>
       </div>
     </WordStudy>
-  );
-}
-
-function BatchSkeleton() {
-  return (
-    <div aria-hidden className="mb-8 flex flex-col gap-3">
-      <Skeleton className="h-3 w-24" />
-      <Skeleton className="h-7 w-48" />
-      <Skeleton className="h-10 w-full" />
-      <Skeleton className="h-6 w-5/6" />
-    </div>
   );
 }

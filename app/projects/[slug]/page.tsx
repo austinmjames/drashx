@@ -10,6 +10,7 @@ import {
 } from "@/app/actions/projects";
 import { BookPicker, type CatalogBook } from "@/app/projects/book-picker";
 import { CopyLink } from "@/app/components/copy-link";
+import { ProjectFormSkeleton } from "@/app/projects/project-skeleton";
 import { NotConfigured } from "@/app/components/not-configured";
 import { supabaseEnv } from "@/lib/supabase/env";
 import { currentUser } from "@/lib/supabase/server";
@@ -25,7 +26,7 @@ export default function ProjectPage({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   return (
-    <Suspense fallback={<main className="mx-auto w-full max-w-2xl px-6 py-16">Loading…</main>}>
+    <Suspense fallback={<ProjectFormSkeleton />}>
       <ProjectDetail params={params} searchParams={searchParams} />
     </Suspense>
   );
