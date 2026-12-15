@@ -240,6 +240,16 @@ body {
   border: 0;
 }
 
+@media (prefers-reduced-motion: no-preference) and (width < 768px) {
+  .studio-commentary-sheet[open] {
+    animation: studio-commentary-enter 190ms ease-out;
+  }
+  @keyframes studio-commentary-enter {
+    from { transform: translateX(100%); }
+    to { transform: translateX(0); }
+  }
+}
+
 /* Reserve the floating destination bar without reducing the scrollable content. */
 @media (width < 768px) {
   .dx-mobile-nav-layout {

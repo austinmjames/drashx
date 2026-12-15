@@ -1,6 +1,6 @@
 import { StatusNotice } from "@/app/components/status-notice";
-import { ChevronDown, FilePenLine, Languages, Save, Trash2 } from "lucide-react";
-import { accountButtonClass, accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
+import { ArrowDown, ArrowUp, Check, ChevronDown, FilePenLine, MessageCircle, Pencil, RotateCcw, Save, Trash2, UserRound } from "lucide-react";
+import { accountButtonClass, accountControlClass, accountSecondaryButtonClass, ProfileInitials } from "@/app/components/account-fields";
 import { Fragment, Suspense, type ReactNode } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -10,10 +10,14 @@ import { parseReference, referenceHref } from "@/lib/references";
 import { loadChapter } from "@/lib/scripture";
 import { ReferencePreview } from "./reference-preview";
 import { writeCommentary } from "./actions";
+import { StudioActionForm, StudioEditor } from "./studio-editor";
+import { StudioShell, VerseSelect } from "./studio-shell";
+import { mutateStudio, type StudioResult } from "./studio-actions";
 import { commentaryContext, commentaryHref, type CommentaryRoute } from "./context";
 
 type Footnote = { sort_order: number; body: string };
-type Entry = { id: number; verse_id: number; end_verse_id: number | null; kind: string; title: string | null; body: string; body_doc: CommentaryNode | null; commentary_footnotes: Footnote[] };
+type Reply = { id: number; author_id: string; body: string; resolved_at: string | null };
+type Entry = { id: number; author_id: string; project_commentary_discussions: Reply[]; verse_id: number; end_verse_id: number | null; kind: string; title: string | null; body: string; body_doc: CommentaryNode | null; commentary_footnotes: Footnote[] };
 type Introduction = { title?: string; body: string; body_doc: CommentaryNode | null };
 const control = accountSecondaryButtonClass;
 const summary = `${control} w-fit max-w-full cursor-pointer list-none py-2 text-left [&::-webkit-details-marker]:hidden`;
@@ -24,9 +28,9 @@ function Text({ text, anchor, notes }: { text: string; anchor: string; notes: Fo
   return chunks.map((chunk, index) => {
     const marker = /^\{\{fn:(\d+)\}\}$/.exec(chunk);
     if (marker && notes.some((note) => note.sort_order === Number(marker[1]))) {
-      return <sup key={index}><a href={`#${anchor}-fn-${Number(marker[1])}`} aria-label={`Footnote ${Number(marker[1])}`}>{Number(marker[1])}</a></sup>;
+      return <FootnoteMarker key={index} anchor={anchor} number={Number(marker[1])} />;
     }
-    if (marker) return chunk;
+    if (marker) return <span key={index} className="rounded bg-surface-elevated px-1 font-mono text-sm">{`{${marker[1]}}`}</span>;
     const segments: ReactNode[] = [];
     let cursor = 0;
     for (const match of chunk.matchAll(/(?:[1-3]\s*)?[\p{L}\p{M}]+(?:\s+[\p{L}\p{M}]+){0,2}\s+[\d\u05d0-\u05ea׳״]+:[\d\u05d0-\u05ea׳״]+(?:[-–][\d\u05d0-\u05ea׳״]+)?/gu)) {
@@ -109,24 +113,84 @@ function Intro({ intro, action, kind, label, section, canEdit }: { intro: Introd
   </div>;
 }
 
+function FootnoteMarker({ anchor, number }: { anchor: string; number: number }) {
+  return <a href={`#${anchor}-fn-${number}`} aria-label={`Footnote ${number}`}
+    className="mx-0.5 whitespace-nowrap rounded bg-surface-elevated px-1 font-mono text-sm font-semibold focus-visible:outline-2 focus-visible:outline-focus-ring">{`{${number}}`}</a>;
+}
+
+function Avatar({ id, me, initials }: { id: string; me: string; initials?: string }) {
+  return <div className="flex items-center gap-2 text-xs font-semibold text-fg-secondary">
+    {initials ? <ProfileInitials initials={initials} /> :
+      <span className="inline-flex size-8 items-center justify-center rounded-full bg-surface-elevated"><UserRound className="size-4" aria-hidden="true" /></span>}
+    <span>{id === me ? "You" : "Project collaborator"}</span>
+  </div>;
+}
+
+type StudioAction = (form: FormData) => Promise<StudioResult>;
+function StudioFields({ verse, entry, op }: { verse: number; entry: number; op: string }) {
+  return <>
+    <input type="hidden" name="op" value={op} /><input type="hidden" name="verse" value={verse} />
+    <input type="hidden" name="entry" value={entry} />
+  </>;
+}
+
+function ReplyCard({ action, reply, commentary, verse, me, isOwner, initials }:
+  { action: StudioAction; reply: Reply; commentary: Entry; verse: number; me: string; isOwner: boolean; initials?: string }) {
+  const canEdit = reply.author_id === me;
+  const canDelete = canEdit || isOwner;
+  const canResolve = commentary.author_id === me;
+  return <li className="grid min-w-0 gap-2 rounded-xl border border-border-strong bg-surface-elevated p-2.5">
+    <Avatar id={reply.author_id} me={me} initials={initials} />
+    {reply.resolved_at && <span className="inline-flex items-center gap-1 text-xs font-semibold"><Check aria-hidden="true" className="size-4 text-status-confirm" /> Resolved</span>}
+    <p className="whitespace-pre-wrap wrap-anywhere text-sm">{reply.body}</p>
+    {canEdit && <details>
+      <summary className={summary}><Pencil aria-hidden="true" className="size-4" /> Edit reply</summary>
+      <StudioActionForm action={action} className="mt-2">
+        <StudioFields verse={verse} entry={commentary.id} op="edit-reply" />
+        <input type="hidden" name="reply" value={reply.id} />
+        <label className="grid gap-1 text-sm">Reply text<textarea name="comment" rows={3} required maxLength={4000}
+          defaultValue={reply.body} className={`${accountControlClass} py-2`} /></label>
+        <button className={`${accountButtonClass} w-fit`} type="submit"><Save aria-hidden="true" className="size-4" /> Save reply</button>
+      </StudioActionForm>
+    </details>}
+    {(canDelete || canResolve) && <div className="flex flex-wrap gap-2">
+      {canResolve && <StudioActionForm action={action}>
+        <StudioFields verse={verse} entry={commentary.id} op="resolve-reply" />
+        <input type="hidden" name="reply" value={reply.id} />
+        <input type="hidden" name="resolution" value={reply.resolved_at ? "reopen" : "resolve"} />
+        <button type="submit" className={control}>
+          {reply.resolved_at ? <RotateCcw aria-hidden="true" className="size-4" /> : <Check aria-hidden="true" className="size-4" />}
+          {reply.resolved_at ? "Reopen reply" : "Resolve reply"}
+        </button>
+      </StudioActionForm>}
+      {canDelete && <StudioActionForm action={action} confirm="Delete this reply?">
+        <StudioFields verse={verse} entry={commentary.id} op="delete-reply" />
+        <input type="hidden" name="reply" value={reply.id} />
+        <button type="submit" className={control}><Trash2 aria-hidden="true" className="size-4" /> Delete reply</button>
+      </StudioActionForm>}
+    </div>}
+  </li>;
+}
+
 function Footnotes({ notes, anchor }: { notes: Footnote[]; anchor: string }) {
   if (!notes.length) return null;
   return <ol aria-label="Footnotes" className="space-y-1 text-sm text-fg-secondary">{[...notes].sort(ascending).map((note) =>
-    <li key={note.sort_order} id={`${anchor}-fn-${note.sort_order}`} className="scroll-mt-24 break-words"><span className="font-semibold">{note.sort_order}.</span> {note.body}</li>
+    <li key={note.sort_order} id={`${anchor}-fn-${note.sort_order}`} className="scroll-mt-24 break-words"><span className="rounded bg-surface-elevated px-1 font-mono font-semibold">{`{${note.sort_order}}`}</span> {note.body}</li>
   )}</ol>;
 }
 
-export default function ProjectCommentaryPage(props: { params: Promise<CommentaryRoute>; searchParams: Promise<{ error?: string }> }) {
+export default function ProjectCommentaryPage(props: { params: Promise<CommentaryRoute>; searchParams: Promise<{ error?: string; edit?: string; verse?: string }> }) {
   return <Suspense fallback={<main aria-busy="true"><ReaderSkeleton /></main>}><ProjectCommentary {...props} /></Suspense>;
 }
 
-async function ProjectCommentary({ params, searchParams }: { params: Promise<CommentaryRoute>; searchParams: Promise<{ error?: string }> }) {
+async function ProjectCommentary({ params, searchParams }: { params: Promise<CommentaryRoute>; searchParams: Promise<{ error?: string; edit?: string; verse?: string }> }) {
   const route = await params;
-  const { error } = await searchParams;
-  const { supabase, project, book, chapter, catalog, number, canEdit } = await commentaryContext(route);
+  const { error, edit, verse: requestedVerse } = await searchParams;
+  const { supabase, user, project, book, chapter, catalog, number, canEdit, isOwner } = await commentaryContext(route);
   const loaded = await loadChapter(catalog.osis, number, [catalog.slug]);
   if (!loaded) notFound();
   const notesForm = writeCommentary.bind(null, route);
+  const studio = mutateStudio.bind(null, route);
   const names = loaded.verses.flatMap((verse) => verse.parashah ? [verse.parashah] : []);
   const [{ data: verseRows }, projectIntro, bookIntro, chapterIntro, sections] = await Promise.all([
     supabase.from("verses").select("id,osis_id,number").eq("chapter_id", chapter.id),
@@ -138,53 +202,113 @@ async function ProjectCommentary({ params, searchParams }: { params: Promise<Com
   const ids = new Map((verseRows ?? []).map((row) => [row.osis_id, row.id]));
   const verseIds = [...ids.values()];
   const sectionIds = (sections?.data ?? []).map(({ id }) => id);
-  const [comments, translations, translationsNotes, portions] = await Promise.all([
-    verseIds.length ? supabase.from("commentaries").select("id,verse_id,end_verse_id,kind,title,body,body_doc,commentary_footnotes(sort_order,body)").eq("project_id", project.id).in("verse_id", verseIds).order("sort_order").order("id") : null,
-    verseIds.length ? supabase.from("project_verse_translations").select("verse_id,body").eq("project_id", project.id).in("verse_id", verseIds) : null,
+  const [comments, translations, translationsNotes, portions, profiles] = await Promise.all([
+    verseIds.length ? supabase.from("commentaries").select("id,author_id,verse_id,end_verse_id,kind,title,body,body_doc,commentary_footnotes(sort_order,body),project_commentary_discussions(id,author_id,body,resolved_at)").eq("project_id", project.id).in("verse_id", verseIds).order("sort_order").order("id") : null,
+    verseIds.length ? supabase.from("project_verse_translations").select("verse_id,body,is_edited").eq("project_id", project.id).in("verse_id", verseIds) : null,
     verseIds.length ? supabase.from("project_verse_translation_footnotes").select("verse_id,sort_order,body").eq("project_id", project.id).in("verse_id", verseIds) : null,
     sectionIds.length ? supabase.from("parashah_introductions").select("section_id,body,body_doc").eq("project_id", project.id).in("section_id", sectionIds) : null,
+    supabase.rpc("studio_member_icons", { p_project: project.id }),
   ]);
   const loadedError = [projectIntro, bookIntro, chapterIntro, comments, translations, translationsNotes, portions].some((result) => result?.error);
-  return <main className="mx-auto w-full max-w-4xl space-y-5 px-4 py-6 sm:px-6">
-    <Link href={`/projects/${route.slug}`} className="inline-flex min-h-11 items-center underline">{project.title}</Link>
-    <h1 className="font-display text-2xl font-semibold">{loaded.title} {number} commentary</h1>
-    <nav aria-label="Chapters" className="flex flex-wrap gap-5">
+  const avatarIds = new Map<string, string>((profiles.data ?? []).map((profile: { user_id: string; initials: string }) => [profile.user_id, profile.initials]));
+  const panels: Record<string, ReactNode> = {};
+  const rows = loaded.verses.map((verse) => {
+    const verseId = ids.get(verse.osisId) as number | undefined;
+    const notes = (translationsNotes?.data ?? []).filter((note) => note.verse_id === verseId);
+    const projectEnglish = (translations?.data ?? []).find((entry) => entry.verse_id === verseId);
+    const english = projectEnglish?.body ?? verse.translation;
+    const remaining = notes.filter((note) => !english.includes(`{{fn:${note.sort_order}}}`));
+    const section = sections?.data?.find((row) => row.title === verse.parashah);
+    const portion = portions?.data?.find((row) => row.section_id === section?.id) ?? null;
+    const entries = ((comments?.data ?? []) as unknown as Entry[]).filter((entry) => entry.verse_id === verseId);
+    panels[verse.osisId] = <>
+      <h2 className="font-display text-xl font-semibold">{loaded.title} {number}:{verse.number}</h2>
+      {!entries.length && <p className="text-sm text-fg-secondary">No commentary on this verse yet.</p>}
+      {canEdit && verseId && <StudioEditor key={`new-${verseId}`} action={studio} op="commentary" verse={verseId} footnotes={[]} label="Add commentary" />}
+      {verseId && entries.map((entry, index) => {
+        const replies = [...(entry.project_commentary_discussions ?? [])].sort((a, b) => a.id - b.id);
+        const doc = entry.body_doc ?? commentaryDocument(entry.body);
+        const anchor = `commentary-${entry.id}`;
+        return <article key={entry.id} id={anchor} className="grid min-w-0 gap-3 rounded-2xl border border-border-strong bg-surface p-3 sm:p-4">
+          <Avatar id={entry.author_id} me={user.id} initials={avatarIds.get(entry.author_id)} />
+          <h3 className="wrap-anywhere font-semibold">{entry.title || "Commentary"}
+            {entry.end_verse_id != null && <span className="text-sm text-fg-secondary"> · Verses {verse.number}–{verseRows?.find(row => row.id === entry.end_verse_id)?.number ?? verse.number}</span>}
+          </h3>
+          <Rich node={doc} anchor={anchor} notes={entry.commentary_footnotes} />
+          <Footnotes notes={entry.commentary_footnotes} anchor={anchor} />
+          {canEdit && <div className="grid gap-2">
+            <div className="flex flex-wrap gap-2">
+              {[-1, 1].map(delta => {
+                const label = delta < 0 ? "Move commentary up" : "Move commentary down";
+                const Icon = delta < 0 ? ArrowUp : ArrowDown;
+                return <StudioActionForm key={delta} action={studio}>
+                  <StudioFields verse={verseId} entry={entry.id} op="move" />
+                  <input type="hidden" name="delta" value={delta} />
+                  <button type="submit" aria-label={label} title={label} disabled={delta < 0 ? index === 0 : index === entries.length - 1}
+                    className={`${control} min-w-11 px-0 disabled:opacity-40`}><Icon aria-hidden="true" className="size-4" /></button>
+                </StudioActionForm>;
+              })}
+            </div>
+            <StudioEditor action={studio} op="commentary" verse={verseId} entry={entry.id} document={doc}
+              title={entry.title ?? undefined} style={entry.kind} end={verseRows?.find(row => row.id === entry.end_verse_id)?.number}
+              footnotes={entry.commentary_footnotes} label="Edit commentary" />
+          </div>}
+          <details className="group grid gap-2 border-t border-border-subtle pt-2">
+            <summary className={summary}><MessageCircle aria-hidden="true" className="size-4" /> Replies ({replies.length})</summary>
+            <ul className="my-2 grid gap-2">
+              {replies.map(reply => <ReplyCard key={reply.id} reply={reply} commentary={entry} action={studio}
+                verse={verseId} me={user.id} isOwner={isOwner} initials={avatarIds.get(reply.author_id)} />)}
+            </ul>
+            <StudioActionForm action={studio} reset className="grid gap-2">
+              <StudioFields verse={verseId} entry={entry.id} op="comment" />
+              <label className="grid gap-1 text-sm">Write a reply
+                <textarea name="comment" rows={2} required maxLength={4000} className={`${accountControlClass} py-2`} />
+              </label>
+              <button type="submit" className={`${accountButtonClass} w-fit`}><MessageCircle aria-hidden="true" className="size-4" /> Post reply</button>
+            </StudioActionForm>
+          </details>
+          {canEdit && <StudioActionForm action={studio} confirm="Delete this commentary and its replies?">
+            <StudioFields verse={verseId} entry={entry.id} op="delete" />
+            <button type="submit" className={`${control} w-fit`}><Trash2 aria-hidden="true" className="size-4" /> Delete commentary</button>
+          </StudioActionForm>}
+        </article>;
+      })}
+    </>;
+    return <article key={verse.osisId} id={verse.osisId} className="grid scroll-mt-32 gap-3 border-t border-border-strong py-4">
+      {verseId && <span id={`verse-${verseId}`} className="scroll-mt-32" />}
+      {section && <Intro intro={portion} action={notesForm} kind="parashah" label={`${section.title} introduction`} section={section.title} canEdit={canEdit} />}
+      <div className="flex flex-wrap items-center gap-2"><VerseSelect id={verse.osisId} label={`${verse.number}`} /></div>
+      {verse.original && <p lang={loaded.direction === "rtl" ? "he" : "grc"} dir={loaded.direction}
+        className={loaded.direction === "rtl" ? "scripture-he wrap-anywhere" : "scripture-grc wrap-anywhere"}>{verse.original}</p>}
+      <div className="relative grid min-w-0 gap-2">
+        <p lang="en" className={`scripture-en whitespace-pre-wrap wrap-anywhere ${canEdit && verseId ? "min-h-11 pe-12" : ""}`}>
+          <Text text={english} anchor={verse.osisId} notes={notes} />
+          {remaining.map(note => <FootnoteMarker key={note.sort_order} number={note.sort_order} anchor={verse.osisId} />)}
+        </p>
+        {canEdit && verseId && <StudioEditor key={verseId} action={studio} op="translation" verse={verseId}
+          value={english} footnotes={notes} edited={projectEnglish?.is_edited}
+          open={edit === String(verseId) || (edit === "first" && loaded.verses[0]?.osisId === verse.osisId)}
+          label={`Edit translation for verse ${verse.number}`} />}
+        <Footnotes notes={notes} anchor={verse.osisId} />
+      </div>
+    </article>;
+  });
+  const initial = loaded.verses.find(v => String(ids.get(v.osisId)) === (requestedVerse ?? edit))?.osisId ?? loaded.verses[0]?.osisId ?? "";
+  return <main className="mx-auto w-full max-w-7xl space-y-5 px-4 py-6 sm:px-6">
+    <Link href={`/projects/${encodeURIComponent(route.slug)}`} className={control}>Back to {project.title}</Link>
+    <h1 className="font-display text-3xl font-semibold tracking-tight">{loaded.title} {number}</h1>
+    <p className="text-sm text-fg-secondary">Project reader. Select a verse to see its commentary.</p>
+    <nav aria-label="Chapters" className="flex flex-wrap gap-2">
       {loaded.prev && <Link className={control} href={commentaryHref({ ...route, book: loaded.prev.slug, chapter: String(loaded.prev.chapter) })}>Previous chapter</Link>}
       {loaded.next && <Link className={control} href={commentaryHref({ ...route, book: loaded.next.slug, chapter: String(loaded.next.chapter) })}>Next chapter</Link>}
       <Link className={control} href={`/read/${loaded.slug}/${number}`}>Open public reader</Link>
     </nav>
     {(error || loadedError) && <StatusNotice tone={error ? "error" : "warning"}>{error || "Some project content could not be loaded."}</StatusNotice>}
-    <Intro intro={projectIntro.data} action={notesForm} kind="project" label="Project introduction" canEdit={canEdit} />
-    {number === 1 && <Intro intro={bookIntro?.data ?? null} action={notesForm} kind="book" label="Book introduction" canEdit={canEdit} />}
-    <Intro intro={chapterIntro.data} action={notesForm} kind="chapter" label="Chapter introduction" canEdit={canEdit} />
-    {loaded.verses.map((verse) => {
-      const verseId = ids.get(verse.osisId);
-      const notes = (translationsNotes?.data ?? []).filter((note) => note.verse_id === verseId);
-      const english = (translations?.data ?? []).find((entry) => entry.verse_id === verseId)?.body ?? verse.translation;
-      const remaining = notes.filter((note) => !english.includes(`{{fn:${note.sort_order}}}`));
-      const section = sections?.data?.find((row) => row.title === verse.parashah);
-      const portion = portions?.data?.find((row) => row.section_id === section?.id) ?? null;
-      return <article key={verse.osisId} id={verse.osisId} className="scroll-mt-24 space-y-3 border-t border-border-subtle py-4">
-        {section && <Intro intro={portion} action={notesForm} kind="parashah" label={`${section.title} introduction`} section={section.title} canEdit={canEdit} />}
-        <h2 className="text-sm font-semibold">Verse {verse.number}</h2>
-        {verse.original && <p lang={loaded.direction === "rtl" ? "he" : "grc"} dir={loaded.direction} className={loaded.direction === "rtl" ? "scripture-he break-words" : "scripture-grc break-words"}>{verse.original}</p>}
-        <p className="scripture-en break-words"><Text text={english} anchor={verse.osisId} notes={notes} />{remaining.map((note) => <sup key={note.sort_order}> <a aria-label={`Footnote ${note.sort_order}`} href={`#${verse.osisId}-fn-${note.sort_order}`}>{note.sort_order}</a></sup>)}</p>
-        <Footnotes notes={notes} anchor={verse.osisId} />
-        {canEdit && verseId && (
-          <Link className={control} href={`/projects/${encodeURIComponent(route.slug)}/english/${loaded.slug}/${number}?edit=${verseId}#verse-${verseId}`}>
-            <Languages aria-hidden="true" className="size-4 shrink-0" /> Edit translation
-          </Link>
-        )}
-        {canEdit && verseId && [...notes, null].map((note) => <Editor key={note?.sort_order ?? "new"} action={notesForm} kind="translation-footnote" osis={verse.osisId} order={note?.sort_order} body={note?.body} label={note ? `Edit translation footnote ${note.sort_order}` : "Add translation footnote"} />)}
-        {((comments?.data ?? []) as Entry[]).filter((entry) => entry.verse_id === verseId).map((entry) => <section key={entry.id} className="space-y-2 rounded border border-border-subtle p-3">
-          <h3 className="font-semibold">{entry.title || "Commentary"}{entry.end_verse_id != null && <span className="text-sm text-fg-secondary"> · Verses {verse.number}–{verseRows?.find((row) => row.id === entry.end_verse_id)?.number ?? verse.number}</span>}</h3>
-          <Rich node={entry.body_doc ?? commentaryDocument(entry.body)} anchor={`commentary-${entry.id}`} notes={entry.commentary_footnotes} />
-          <Footnotes notes={entry.commentary_footnotes} anchor={`commentary-${entry.id}`} />
-          {canEdit && <><Editor action={notesForm} kind="commentary" osis={verse.osisId} entry={entry.id} style={entry.kind} end={verseRows?.find((row) => row.id === entry.end_verse_id)?.number} title={entry.title ?? undefined} body={entry.body} label="Edit commentary" />
-            {[...entry.commentary_footnotes, null].map((note) => <Editor key={note?.sort_order ?? "new"} action={notesForm} kind="commentary-footnote" osis={verse.osisId} entry={entry.id} order={note?.sort_order} body={note?.body} label={note ? `Edit commentary footnote ${note.sort_order}` : "Add commentary footnote"} />)}</>}
-        </section>)}
-        {canEdit && verseId && <Editor action={notesForm} kind="commentary" osis={verse.osisId} label="Add commentary" />}
-      </article>;
-    })}
+    <StudioShell initial={initial} panels={panels} reader={<>
+      <Intro intro={projectIntro.data} action={notesForm} kind="project" label="Project introduction" canEdit={canEdit} />
+      {number === 1 && <Intro intro={bookIntro?.data ?? null} action={notesForm} kind="book" label="Book introduction" canEdit={canEdit} />}
+      <Intro intro={chapterIntro.data} action={notesForm} kind="chapter" label="Chapter introduction" canEdit={canEdit} />
+      {rows}
+    </>} />
   </main>;
 }

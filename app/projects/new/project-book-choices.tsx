@@ -1,8 +1,8 @@
 "use client";
 
-import { ArrowLeft, BookOpen, ChevronRight, LibraryBig, Plus, X } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
-import { accountSecondaryButtonClass } from "@/app/components/account-fields";
+import { ArrowLeft, BookOpen, ChevronRight, FolderPlus, LibraryBig, Plus, X } from "lucide-react";
+import { useEffect, useId, useRef, useState } from "react";
+import { accountButtonClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
 import type { CatalogBook } from "../book-picker";
 
 type Choice = { key: string; title: string; books: number[] };
@@ -13,6 +13,7 @@ export function ProjectBookChoices({ books }: { books: CatalogBook[] }) {
   const [picking, setPicking] = useState(true);
   const [workId, setWorkId] = useState<number | null>(null);
   const [announcement, setAnnouncement] = useState("");
+  const minimumHint = useId();
   const focusNext = useRef(false);
   const addAnother = useRef<HTMLButtonElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
@@ -48,11 +49,12 @@ export function ProjectBookChoices({ books }: { books: CatalogBook[] }) {
   }
 
   return (
+    <>
     <fieldset className="min-w-0 rounded-2xl border border-border-strong bg-surface-elevated p-3 sm:p-4">
       <legend className="px-1 text-sm font-semibold">Project books</legend>
       <div className="grid gap-3">
-        <p className="text-sm text-fg-secondary-elevated">
-          {selectedIds.size ? `${selectedIds.size} ${selectedIds.size === 1 ? "book" : "books"} selected` : "Add a category or choose individual books."}
+        <p id={minimumHint} className="text-sm text-fg-secondary-elevated">
+          {selectedIds.size ? `${selectedIds.size} ${selectedIds.size === 1 ? "book" : "books"} selected` : "Add at least one book or an entire category to create your project."}
         </p>
         <span role="status" className="sr-only">{announcement}</span>
         {Array.from(selectedIds, id => <input type="hidden" key={id} name="bookId" value={id} />)}
@@ -99,5 +101,10 @@ export function ProjectBookChoices({ books }: { books: CatalogBook[] }) {
         )}
       </div>
     </fieldset>
+    <button type="submit" disabled={!selectedIds.size} aria-describedby={minimumHint}
+      className={`${accountButtonClass} w-full disabled:opacity-50 sm:w-fit`}>
+      <FolderPlus aria-hidden="true" className="size-4" /> Create project
+    </button>
+    </>
   );
 }

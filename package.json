@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "tsx scripts/verify-texts.ts && tsx scripts/verify-print.ts && tsx scripts/verify-references.ts && tsx scripts/verify-tokens.ts && tsx scripts/verify-hebrew-display.ts && tsx scripts/verify-sheet-motion.ts && tsx scripts/verify-word-study-card.ts && tsx scripts/verify-transliterate.ts && tsx scripts/verify-legal.ts && tsx scripts/verify-profile.ts && tsx scripts/verify-library.ts",
+    "test": "tsx scripts/verify-texts.ts && tsx scripts/verify-print.ts && tsx scripts/verify-references.ts && tsx scripts/verify-tokens.ts && tsx scripts/verify-hebrew-display.ts && tsx scripts/verify-sheet-motion.ts && tsx scripts/verify-word-study-card.ts && tsx scripts/verify-transliterate.ts && tsx scripts/verify-legal.ts && tsx scripts/verify-profile.ts && tsx scripts/verify-library.ts && tsx scripts/verify-studio-document.ts",
     "import:texts": "tsx scripts/import-texts.ts",
     "load:tokens": "tsx scripts/load-tokens.ts",
     "test:schema": "bash scripts/test-schema.sh"
@@ -15,6 +15,10 @@
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.120.0",
+    "@tiptap/core": "^3.35.2",
+    "@tiptap/pm": "^3.35.2",
+    "@tiptap/react": "^3.35.2",
+    "@tiptap/starter-kit": "^3.35.2",
     "fast-xml-parser": "^5.12.1",
     "lucide-react": "^1.91.0",
     "next": "16.5.1",

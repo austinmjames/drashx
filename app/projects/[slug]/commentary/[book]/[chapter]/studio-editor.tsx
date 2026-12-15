@@ -1,0 +1,200 @@
+"use client";
+
+import { Node as EditorNode, type JSONContent } from "@tiptap/core";
+import { EditorContent, useEditor, useEditorState } from "@tiptap/react";
+import StarterKit from "@tiptap/starter-kit";
+import { Bold, Braces, ChevronDown, FilePenLine, Italic, Languages, List, Save, Underline } from "lucide-react";
+import { useRef, useState, useTransition, type FormEvent, type ReactNode } from "react";
+import { useRouter } from "next/navigation";
+import { accountButtonClass, accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
+import { Skeleton } from "@/app/components/skeleton";
+import { StatusNotice } from "@/app/components/status-notice";
+import { studioEditorDocument, type StudioFootnote } from "@/lib/studio-document";
+import type { CommentaryNode } from "@/lib/commentary-document";
+import type { StudioResult } from "./studio-actions";
+
+type Action = (data: FormData) => Promise<StudioResult>;
+const FootnoteReference = EditorNode.create({
+  name: "footnoteReference",
+  group: "inline",
+  inline: true,
+  atom: true,
+  addAttributes() {
+    return { number: { default: 1, parseHTML: e => Number(e.getAttribute("data-footnote")) } };
+  },
+  parseHTML() { return [{ tag: "span[data-footnote]" }]; },
+  renderText({ node }) { return `{${node.attrs.number}}`; },
+  renderHTML({ node }) {
+    return ["span", { "data-footnote": node.attrs.number, class: "mx-0.5 whitespace-nowrap rounded bg-surface-elevated px-1 font-mono text-sm" }, `{${node.attrs.number}}`];
+  },
+});
+const extensions = [StarterKit.configure({
+  blockquote: false, code: false, codeBlock: false, heading: false, horizontalRule: false,
+  orderedList: false, strike: false, link: false, hardBreak: false,
+}), FootnoteReference];
+
+export function StudioActionForm({ action, children, confirm, reset = false, className }: {
+  action: Action; children: ReactNode; confirm?: string; reset?: boolean; className?: string;
+}) {
+  const [state, setState] = useState<StudioResult>();
+  const [pending, transition] = useTransition();
+  const router = useRouter();
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (confirm && !window.confirm(confirm)) return;
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    setState(undefined);
+    transition(async () => {
+      try {
+        const result = await action(data);
+        setState(result);
+        if (result.ok) { if (reset) form.reset(); router.refresh(); }
+      } catch { setState({ ok: false, message: "The change could not be saved. Try again." }); }
+    });
+  }
+  return <form onSubmit={submit} className={className}>
+    <fieldset disabled={pending} className="grid min-w-0 gap-2">{children}</fieldset>
+    {state && !state.ok && <div className="mt-2"><StatusNotice tone="error">{state.message}</StatusNotice></div>}
+    <span className="sr-only" role="status">{state?.ok ? state.message : ""}</span>
+  </form>;
+}
+
+type EditorProps = { action: Action; verse: number; op: "translation" | "commentary"; title?: string;
+  entry?: number; document?: CommentaryNode; value?: string; style?: string; end?: number;
+  footnotes: StudioFootnote[]; label: string; open?: boolean; edited?: boolean };
+
+export function StudioEditor(props: EditorProps) {
+  const [expanded, setExpanded] = useState(Boolean(props.open));
+  const [state, setState] = useState<StudioResult>();
+  const translation = props.op === "translation";
+  const Icon = translation ? Languages : FilePenLine;
+  return <div className="min-w-0">
+    <button type="button" aria-expanded={expanded} aria-label={props.label}
+      className={translation && !expanded
+        ? "absolute end-0 top-0 inline-flex size-11 items-center justify-center rounded-full text-fg-secondary hover:bg-surface-elevated focus-visible:outline-2 focus-visible:outline-focus-ring"
+        : `${accountSecondaryButtonClass} w-fit`}
+      onClick={() => { setExpanded(!expanded); setState(undefined); }}>
+      <Icon aria-hidden="true" className="size-4 shrink-0" />
+      {(!translation || expanded) && <>{props.label}<ChevronDown aria-hidden="true" className={`size-4 ${expanded ? "rotate-180" : ""}`} /></>}
+    </button>
+    {expanded && <StudioEditorForm {...props} onResult={result => { setState(result); if (result.ok) setExpanded(false); }} />}
+    {state && <div className="mt-2"><StatusNotice tone={state.ok ? "success" : "error"}>{state.message}</StatusNotice></div>}
+  </div>;
+}
+
+function StudioEditorForm({ action, verse, op, title, entry, document, value, style, end, footnotes, edited, onResult }:
+  EditorProps & { onResult: (result: StudioResult) => void }) {
+  const translation = op === "translation";
+  const [pending, transition] = useTransition();
+  const [text, setText] = useState(value ?? "");
+  const [notes, setNotes] = useState(footnotes);
+  const textBox = useRef<HTMLTextAreaElement>(null);
+  const router = useRouter();
+
+  const editor = useEditor({
+    extensions, immediatelyRender: false, editable: !translation,
+    content: document ? studioEditorDocument(document) as JSONContent : undefined,
+    editorProps: { attributes: { role: "textbox", "aria-label": "Commentary text", "aria-multiline": "true",
+      class: `${accountControlClass} min-h-32 py-3 [overflow-wrap:anywhere] [&_ul]:list-disc [&_ul]:ps-5 [&_p+p]:mt-2` } },
+  }, [translation]);
+  const formats = useEditorState({ editor, selector: ({ editor }) => ({
+    bold: Boolean(editor?.isActive("bold")), italic: Boolean(editor?.isActive("italic")),
+    underline: Boolean(editor?.isActive("underline")), list: Boolean(editor?.isActive("bulletList")),
+  }) });
+  const tools = [
+    { label: "Bold", icon: Bold, active: formats?.bold, toggle: () => editor?.chain().focus().toggleBold().run() },
+    { label: "Italic", icon: Italic, active: formats?.italic, toggle: () => editor?.chain().focus().toggleItalic().run() },
+    { label: "Underline", icon: Underline, active: formats?.underline, toggle: () => editor?.chain().focus().toggleUnderline().run() },
+    { label: "Bulleted list", icon: List, active: formats?.list, toggle: () => editor?.chain().focus().toggleBulletList().run() },
+  ];
+
+  function addFootnote() {
+    const used = [...notes.map(n => n.sort_order), ...Array.from(text.matchAll(/\{\{fn:(\d{1,4})\}\}/g), m => Number(m[1])),
+      ...Array.from((editor?.getText() ?? "").matchAll(/\{(\d{1,4})\}/g), m => Number(m[1]))];
+    const number = Math.max(0, ...used) + 1;
+    if (number > 9999 || notes.length >= 100) return;
+    if (translation) {
+      const marker = `{{fn:${number}}}`;
+      const field = textBox.current;
+      const at = field?.selectionEnd ?? text.length;
+      setText(text.slice(0, at) + marker + text.slice(at));
+      requestAnimationFrame(() => field?.setSelectionRange(at + marker.length, at + marker.length));
+    } else if (editor) {
+      editor.chain().focus(editor.state.selection.to)
+        .insertContent({ type: "footnoteReference", attrs: { number } }).run();
+    }
+    setNotes(previous => [...previous, { sort_order: number, body: "" }]);
+  }
+
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    data.set("op", op);
+    data.set("verse", String(verse));
+    if (entry != null) data.set("entry", String(entry));
+    data.set("footnotes", JSON.stringify(notes));
+    if (!translation) data.set("document", JSON.stringify(editor?.getJSON() ?? {}));
+    transition(async () => {
+      try {
+        const result = await action(data);
+        onResult(result);
+        if (result.ok) router.refresh();
+      } catch { onResult({ ok: false, message: "The change could not be saved. Try again." }); }
+    });
+  }
+
+  return <>
+      <form onSubmit={submit} className="mt-2 grid min-w-0 gap-3 rounded-2xl border border-border-strong bg-surface p-3">
+        <fieldset disabled={pending} className="grid min-w-0 gap-3">
+          {translation ? (
+            <label className="grid gap-1 text-sm font-medium">English translation
+              <textarea ref={textBox} name="translation" rows={4} maxLength={20000} required value={text}
+                onChange={e => setText(e.target.value)} className={`${accountControlClass} py-2`} />
+            </label>
+          ) : <>
+            <div className="grid gap-2 sm:grid-cols-2">
+              <label className="grid gap-1 text-sm">Style
+                <select name="style" defaultValue={style ?? "lemma"} className={accountControlClass}>
+                  <option value="lemma">Lemma note</option><option value="note">Box note</option><option value="callout">Callout</option>
+                </select>
+              </label>
+              <label className="grid gap-1 text-sm">Title (optional except for callouts)
+                <input name="title" maxLength={200} defaultValue={title} className={accountControlClass} />
+              </label>
+            </div>
+            <label className="grid gap-1 text-sm">End verse (optional)
+              <input name="end" type="number" min={1} defaultValue={end} className={accountControlClass} />
+            </label>
+            <div aria-label="Formatting controls" role="group" className="flex flex-wrap gap-1 rounded-2xl bg-surface-elevated p-1">
+              {tools.map(({ label: name, icon: FormatIcon, active, toggle }) =>
+                <button key={name} type="button" disabled={!editor} aria-label={name} aria-pressed={active ?? false} title={name}
+                  className={`${accountSecondaryButtonClass} min-w-11 px-0 aria-pressed:bg-inverted aria-pressed:text-fg-inverted`}
+                  onMouseDown={event => event.preventDefault()} onClick={toggle}><FormatIcon aria-hidden="true" className="size-4" /></button>)}
+            </div>
+            {editor ? <EditorContent editor={editor} className="min-w-0" /> : <Skeleton className="h-32 w-full" />}
+          </>}
+          <button type="button" className={`${accountSecondaryButtonClass} w-fit`} disabled={!translation && !editor}
+            onMouseDown={event => event.preventDefault()} onClick={addFootnote}>
+            <Braces aria-hidden="true" className="size-4" /> Add footnote
+          </button>
+          {notes.map(note => (
+            <label key={note.sort_order} className="grid gap-1 rounded-xl bg-surface-elevated p-2 text-sm font-medium">
+              <span>Footnote <span className="rounded bg-surface px-1 font-mono">{`{${note.sort_order}}`}</span></span>
+              <textarea rows={2} required maxLength={12000} className={`${accountControlClass} py-2`} value={note.body}
+                onChange={e => setNotes(rows => rows.map(item => item.sort_order === note.sort_order ? { ...item, body: e.target.value } : item))} />
+            </label>
+          ))}
+          <button type="submit" className={`${accountButtonClass} w-fit`} disabled={!translation && !editor}>
+            <Save aria-hidden="true" className="size-4" /> {translation ? "Save translation" : "Save commentary"}
+          </button>
+        </fieldset>
+      </form>
+      {translation && edited && <StudioActionForm action={action} confirm="Reset this verse to the base English translation?" className="mt-2">
+        <input type="hidden" name="op" value="reset-translation" />
+        <input type="hidden" name="verse" value={verse} />
+        <button type="submit" className={`${accountSecondaryButtonClass} w-fit`}>Reset to base English</button>
+      </StudioActionForm>}
+  </>;
+}

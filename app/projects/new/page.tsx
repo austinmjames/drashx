@@ -1,5 +1,5 @@
-import { ArrowLeft, FolderPlus } from "lucide-react";
-import { accountButtonClass, accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
+import { ArrowLeft } from "lucide-react";
+import { accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
 import { LegalFormError } from "@/app/components/legal-form-error";
 import { Skeleton } from "@/app/components/skeleton";
 import Link from "next/link";
@@ -73,9 +73,6 @@ async function NewProject({
             <textarea name="description" rows={3} className={`${accountControlClass} py-2`} />
           </label>
           <ProjectBookChoices books={catalog} />
-          <button type="submit" className={`${accountButtonClass} w-full sm:w-fit`}>
-            <FolderPlus aria-hidden="true" className="size-4" /> Create project
-          </button>
         </form>
       ) : <LegalFormError>No books are available right now. Try again in a moment.</LegalFormError>}
     </main>
