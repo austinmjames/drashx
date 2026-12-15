@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
 import { JsonLd } from "@/app/components/json-ld";
 import { absoluteUrl, bookData, breadcrumbsData, chapterSeo, publicMetadata } from "@/lib/public-seo";
 import { ReaderSkeleton } from "@/app/components/reader-skeleton";
-import { currentLibrary } from "@/lib/library-session";
+import { StudioShell } from "@/app/projects/[slug]/commentary/[book]/[chapter]/studio-shell";
+import { projectPassageHref } from "@/lib/project-passage";
+import { currentProjectResume } from "@/lib/project-resume";
 import { parseVerseQuery } from "@/lib/reader-types";
 import { loadChapter, pickerDivisions } from "@/lib/scripture";
 import { Reader } from "./reader";
@@ -52,11 +54,12 @@ async function Chapter({
   const seo = chapterSeo(book, chapter);
   if (!seo) notFound();
   const number = seo.chapter;
-  const library = await currentLibrary();
-  const loaded = await loadChapter(book, number, library.bookSlugs);
-  if (!loaded) notFound();
   const verse = typeof query.v === "string" ? query.v : undefined;
-  const inLibrary = library.bookSlugs.includes(loaded.slug);
+  const highlight = parseVerseQuery(verse);
+  const resume = await currentProjectResume();
+  if (resume) redirect(projectPassageHref(resume.project.slug, seo.book.slug, number, highlight?.start));
+  const loaded = await loadChapter(book, number);
+  if (!loaded) notFound();
 
   return (
     <main className="flex flex-1 flex-col">
@@ -67,14 +70,12 @@ async function Chapter({
         inLanguage: [seo.book.languageCode, "en"],
         isPartOf: bookData(seo.book.title, seo.crumbs.at(-2)?.path ?? "/browse", seo.book.languageCode),
       }} />
-      <Reader
+      <StudioShell key={`${loaded.slug}-${loaded.chapter}-${verse ?? ""}`} reader={<Reader
         key={`${loaded.slug}-${loaded.chapter}-${verse ?? ""}`}
         initial={loaded}
-        divisions={pickerDivisions(library.bookSlugs)}
-        highlight={parseVerseQuery(verse)}
-        inLibrary={inLibrary}
-        signedIn={library.signedIn}
-      />
+        divisions={pickerDivisions()}
+        highlight={highlight}
+      />} />
     </main>
   );
 }

@@ -287,12 +287,6 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
           "Dodson. Greek glosses and Strong's numbers, matched from the MorphGNT lemma, are from the lexicon John Jeffrey Dodson released into the public domain in 2010. The XML used here is the biblicalhumanities conversion, dedicated CC0 1.0, at https://github.com/biblicalhumanities/Dodson-Greek-Lexicon. Where a lemma matches more than one Dodson entry, the gloss is left empty.",
         ],
       },
-      {
-        heading: "Project record",
-        paragraphs: [
-          "The same credits are kept in the project record at https://github.com/austinmjames/drashx/blob/main/docs/ATTRIBUTION.md and in https://github.com/austinmjames/drashx/blob/main/data/texts/NOTICE.md.",
-        ],
-      },
     ],
   },
 ];

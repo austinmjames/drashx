@@ -97,8 +97,8 @@ export function ReaderOptions() {
       data-reader-options
       className={
         phone
-          ? "dx-scroll fixed inset-x-0 bottom-0 z-50 max-h-[85vh] overflow-auto rounded-t-2xl border-t border-border-strong bg-surface p-4 pb-[max(1rem,env(safe-area-inset-bottom))] text-fg-primary"
-          : "dx-scroll absolute right-0 z-40 mt-2 max-h-[70vh] w-80 overflow-auto rounded-2xl border border-border-strong bg-surface p-4 text-fg-primary shadow-lg"
+          ? "dx-scroll fixed inset-x-0 bottom-0 z-50 max-h-[85vh] overflow-auto rounded-t-2xl bg-md-dialog p-4 pb-[max(1rem,env(safe-area-inset-bottom))] text-fg-primary"
+          : "dx-scroll absolute right-0 z-40 mt-2 max-h-[70vh] w-80 overflow-auto rounded-2xl bg-md-dialog ring-1 ring-border-subtle p-4 text-fg-primary shadow-lg"
       }
     >
       <div className="mb-3 flex items-center justify-between gap-3">
@@ -119,19 +119,20 @@ export function ReaderOptions() {
       <button
         ref={triggerRef}
         type="button"
-        className={`${control} text-fg-primary`}
+        className={`${control} min-w-11 px-0 text-fg-primary`}
         aria-expanded={open}
         aria-controls="reader-options"
         aria-haspopup="dialog"
+        aria-label="Reader options"
+        title="Reader options"
         onClick={() => setOpen((current) => !current)}
       >
-        <SlidersHorizontal className="mr-1.5 size-4" strokeWidth={1.5} aria-hidden />
-        Options
+        <SlidersHorizontal className="size-4" strokeWidth={1.5} aria-hidden />
       </button>
       {open && phone
         ? createPortal(
             <>
-              <button type="button" className="fixed inset-0 z-40 bg-inverted/40" aria-label="Close options" onClick={close} />
+              <button type="button" className="fixed inset-0 z-40 bg-scrim/45" aria-label="Close options" onClick={close} />
               {panel}
             </>,
             document.body,

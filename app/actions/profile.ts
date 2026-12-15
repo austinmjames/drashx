@@ -5,7 +5,6 @@ import {
   normalizeFullName,
   pathAfterProfilePrompt,
   profileSignupData,
-  religionFromForm,
 } from "@/lib/profile";
 import { createClient } from "@/lib/supabase/server";
 
@@ -36,16 +35,11 @@ export async function saveProfile(formData: FormData) {
     const code = name.error === "long" ? "long" : "name";
     redirect(onDetails ? detailsBack(next, code) : `/account?error=${code}`);
   }
-  const religion = religionFromForm(formData.get("religion"));
-  if ("error" in religion) {
-    redirect(onDetails ? detailsBack(next, "religion") : "/account?error=religion");
-  }
 
   const { error } = await supabase.from("profiles").upsert(
     {
       id: data.user.id,
       full_name: name.name,
-      religion: religion.religion,
       details_prompted_at: new Date().toISOString(),
     },
     { onConflict: "id" },
@@ -59,7 +53,7 @@ export async function saveProfile(formData: FormData) {
   await supabase.auth.updateUser({
     data: {
       ...current,
-      ...profileSignupData(name.name, religion.religion),
+      ...profileSignupData(name.name),
     },
   });
 

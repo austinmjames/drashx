@@ -28,40 +28,46 @@ Added Dec 12, 2026 (Austin). Small and self-contained, so it can ship any time a
 
 **Schema and architecture.** One `reader_prefs` JSON column on the user profile (or a `user_settings` row) for signed-in users. No change to `verses`.
 
-## #007 — Registration, religion, and profile menu
+## #007 — Registration and profile menu
 
-`[2][p2] [Done:2026-12-14] #007 (x1): Registration, religion, and profile menu`
+`[2][p2] [Done:2026-12-14] #007 (x1): Registration and profile menu`
 
 ## R2d — Account and profile
 
 Added Dec 12, 2026 (Austin).
 
-**Scope.** Registration asks for full name, email, password and religion. A profile icon in the top bar opens a dropdown with Profile, Settings and Log out.
+**Scope.** Registration asks for full name, email and password. A profile icon in the top bar opens a dropdown with Profile, Settings and Log out.
 
 **Acceptance.**
 
-- Sign-up requires full name, email and password. Religion is a select with exactly these options: Jewish, Catholic, Protestant, Muslim, Latter-day Saint, None, Other. It can be changed later on the profile page, and it sets the starting library (R2e).
-- The profile page edits name and religion and shows the email. Settings holds the reader options (R2c) and, later, notification preferences.
+- Sign-up requires full name, email, and password. The public catalog does not ask for or use religion.
+- The profile page edits the display name and shows the email. Settings holds the reader options (R2c) and, later, notification preferences.
 - The profile icon shows initials when there is no avatar. On phones the dropdown opens as a sheet.
-- Existing accounts without a name or religion are asked once after sign-in, and can skip.
+- Existing accounts without a display name are asked once after sign-in, and can skip.
 
-**Schema and architecture.** Add `full_name` and `religion` to `profiles` (create `profiles` if R1 kept names only in auth metadata), with RLS so users read and edit only their own row, plus the names of people they share a project with. The sign-up form writes `full_name` and `religion` into auth metadata, and a trigger copies them to `profiles`.
+**Schema and architecture.** Add `full_name` and `religion` to `profiles` (create `profiles` if R1 kept names only in auth metadata), with RLS so users read and edit only their own row, plus the names of people they share a project with. The sign-up form writes `full_name` into auth metadata and a trigger copies it to `profiles`. Legacy religion values remain private and are not overwritten by a display name change.
 
-## #039 — iOS-style black and white UI refresh
+## #039 — Material 3 redesign across published routes
 
-`[2][p2] [Planned] #039 (x1): iOS-style black and white UI refresh`
+`[2][p2] [In Progress] #039 (x1): Material 3 redesign across published routes`
 
-**Status.** Planned. Specified, not built.
+**Status.** The Material 3 rollout replaces the earlier iOS design. Update the functional app first. Redesign the standalone marketing homepage last, after the other listed work is complete.
 
-**Scope.** iOS-style black and white UI refresh: settings sliders, icon-driven pill controls, mobile-only layout options, word card sections titled Pronunciation, Structure, Gloss, References.
+**Scope.** Apply Material 3 light and dark roles, typography, shapes, state layers, and icon-led controls to the shared shell and every application surface. Preserve existing access controls, deep links, Hebrew/Greek typography, mobile stacked scripture, and commentary editing.
 
 **Acceptance.**
 
-- Settings use sliders.
-- Controls that are pills are icon-driven.
-- Layout options that apply only on a phone stay on the phone layout.
-- Word card sections are titled Pronunciation, Structure, Gloss, and References.
-- The refresh stays black and white. It does not add a decorative hue.
+- Top app bar: DX icon, passage search, project dropdown, and desktop Profile.
+- Use filled primary buttons, tonal secondary actions, and native icon controls where familiar, with visible keyboard focus and touch-sized targets.
+- Use distinct surface containers for navigation, lists, cards, menus and dialogs. Avoid applying accent blue to reading content.
+- Verify every published route in light/dark at phone, tablet, and desktop widths, including working flows and accessible names. Keep verse selection as neutral gray only.
+- Update marketing pages and their screenshots in the last homepage release; preserve the current page until then.
+
+## #083 — Review Material 3 and remove redundant UI every 20 main merges
+
+`[2][p2] [In Progress] #083 (x1): Review Material 3 and remove redundant UI every 20 main merges`
+
+**Acceptance.** Review core and changed flows after each batch of 20 merged main PRs, in addition to normal release checks. Check phone/tablet/desktop, dark and light, keyboard and focus, tap targets, zoom/overflow, reduced motion, and Hebrew RTL. Track defects, fix and retest them, and remove duplicate controls or steps without deleting user data or cutting necessary routes. Maintain the [changelog](../CHANGELOG.md) for GrokBot.
 
 ## Added requests
 
@@ -69,9 +75,9 @@ These were not separate items in the previous roadmap. Each one is backlog.
 
 ## #042 — Highlight the word until card closes
 
-`[2][p2] [Backlog] #042 (x1): Highlight the word until card closes`
+`[2][p2] [Done] #042 (x1): Highlight the word until card closes`
 
-**Scope.** When selecting a word to get the word card, highlight the word in the text until the word card is dismissed.
+**Shipped.** The word that opens the lexicon has a neutral background until the card closes. Dismissal returns keyboard focus without reopening the card or overriding focus placed elsewhere. Verse selection remains separate.
 
 ## #047 — Four collapsible settings accordion sections
 
@@ -105,9 +111,11 @@ These were not separate items in the previous roadmap. Each one is backlog.
 
 ## #052 — Show locked Pro controls to free users
 
-`[2][p2] [Backlog] #052 (x1): Show locked Pro controls to free users`
+`[2][p2] [In Progress] #052 (x1): Show locked Pro controls to free users`
 
 **Scope.** Render all Pro features and controls in the UI for free-tier users in a visible but locked/disabled state that triggers an upgrade prompt on interaction.
+
+**Shipped preview.** Each project has one compact Pro disclosure and one plan link, with working translation editing and PDF export distinguished from planned features. Availability follows current project permissions. Per-control gating and checkout have not shipped.
 
 ## #053 — Word card tabs for info and references
 
@@ -165,19 +173,19 @@ These were not separate items in the previous roadmap. Each one is backlog.
 
 ## #062 — Static user guide for core workflows
 
-`[2][p4] [Backlog] #062 (x1): Static user guide for core workflows`
+`[2][p4] [Done:2026-12-15] #062 (x1): Static user guide for core workflows`
 
 **Scope.** Create a static/markdown User Guide documentation page covering core reader and workspace workflows.
 
 ## #063 — Static keyboard shortcut guide page
 
-`[2][p4] [Backlog] #063 (x1): Static keyboard shortcut guide page`
+`[2][p4] [Done:2026-12-15] #063 (x1): Static keyboard shortcut guide page`
 
 **Scope.** Create a static/markdown Keyboard Shortcut Guide documentation page listing all application shortcuts.
 
 ## #064 — Link both guides from Need Help
 
-`[2][p4] [Backlog] #064 (x1): Link both guides from Need Help`
+`[2][p4] [Done:2026-12-15] #064 (x1): Link both guides from Need Help`
 
 **Scope.** Link the User Guide and Keyboard Shortcut Guide inside the collapsible "Need Help" section in Settings.
 

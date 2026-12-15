@@ -7,7 +7,7 @@ export type CommentaryRoute = { slug: string; book: string; chapter: string };
 export const commentaryHref = ({ slug, book, chapter }: CommentaryRoute) =>
   `/projects/${encodeURIComponent(slug)}/commentary/${encodeURIComponent(book)}/${encodeURIComponent(chapter)}`;
 
-export async function commentaryContext(params: CommentaryRoute) {
+export async function commentaryReaderContext(params: CommentaryRoute) {
   const { supabase, user } = await currentUser();
   if (!supabase || !user) redirect(`/login?next=${encodeURIComponent(commentaryHref(params))}`);
   const catalog = findCatalogBook(params.book);
@@ -20,11 +20,15 @@ export async function commentaryContext(params: CommentaryRoute) {
     supabase.from("project_members").select("role").eq("project_id", project.id).eq("user_id", user.id).maybeSingle(),
     supabase.from("books").select("id,work_id").eq("osis_code", catalog.osis).maybeSingle(),
   ]);
-  if (!membership || !book) notFound();
-  const [{ data: attached }, { data: chapter }] = await Promise.all([
-    supabase.from("project_books").select("book_id").eq("project_id", project.id).eq("book_id", book.id).maybeSingle(),
-    supabase.from("chapters").select("id").eq("book_id", book.id).eq("number", number).maybeSingle(),
-  ]);
-  if (!attached || !chapter) notFound();
-  return { supabase, user, project, book, chapter, catalog, number, canEdit: ["owner", "editor"].includes(membership.role) };
+  if (!membership) notFound();
+  const chapter = book ? (await supabase.from("chapters").select("id")
+    .eq("book_id", book.id).eq("number", number).maybeSingle()).data : null;
+  return { supabase, user, project, book, chapter, catalog, number, isOwner: membership.role === "owner", canEdit: ["owner", "editor"].includes(membership.role) };
+}
+
+/** Editing requires a stored source verse as well as project membership. */
+export async function commentaryContext(params: CommentaryRoute) {
+  const ctx = await commentaryReaderContext(params);
+  if (!ctx.book || !ctx.chapter) notFound();
+  return { ...ctx, book: ctx.book, chapter: ctx.chapter };
 }

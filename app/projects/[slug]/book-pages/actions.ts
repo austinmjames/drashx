@@ -59,5 +59,5 @@ export async function changeBookPages(slug: string, form: FormData) {
   } else redirect(path + "?error=invalid");
 
   revalidatePath(path);
-  redirect(failed ? path + "?error=save" : path);
+  redirect(path + (failed ? "?error=save" : "?saved=1"));
 }

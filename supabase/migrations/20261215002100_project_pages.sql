@@ -25,7 +25,7 @@ create table public.project_page_footnotes (
 
 insert into public.project_pages(project_id, section, position, kind, title, content, source_article_id, updated_by, updated_at)
 select project_id,'back', (row_number() over(partition by project_id order by sort_order,id)-1)::integer,
- 'appendix', left(title,160),
+ 'appendix', left(btrim(title),160),
  jsonb_build_object('type','doc','content',jsonb_build_array(
    jsonb_build_object('type','paragraph','content',jsonb_build_array(jsonb_build_object('type','text','text',body))))),
  id,author_id,updated_at
