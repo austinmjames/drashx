@@ -26,6 +26,7 @@ export function StudioShell({ initial = null, reader, panels, project }: {
   const [open, setOpen] = useState(false);
   const mobile = useSyncExternalStore(subscribe, screen, desktop);
   const sheet = useRef<HTMLDialogElement>(null);
+  const readerShell = useRef<HTMLDivElement>(null);
   const title = useId();
   useOverlayScroll(sheet, open);
   const panel = !selected ? <p className="text-sm text-fg-secondary">Select a verse to open commentary.</p> : panels ? Object.entries(panels).filter(([id]) => visited.has(id)).map(([id, content]) => (
@@ -54,10 +55,22 @@ export function StudioShell({ initial = null, reader, panels, project }: {
     if (!mobile && sheet.current?.open) sheet.current.close();
   }, [mobile]);
 
+  useEffect(() => {
+    // A dialog can restore focus with :focus-visible after a tap, notably on iOS.
+    const usePointer = () => readerShell.current?.setAttribute("data-verse-input", "pointer");
+    const useKeyboard = () => readerShell.current?.removeAttribute("data-verse-input");
+    document.addEventListener("pointerdown", usePointer, true);
+    document.addEventListener("keydown", useKeyboard, true);
+    return () => {
+      document.removeEventListener("pointerdown", usePointer, true);
+      document.removeEventListener("keydown", useKeyboard, true);
+    };
+  }, []);
+
   const titleContent = <><FilePenLine aria-hidden="true" className="size-4" /> Commentary</>;
   return (
     <Selection.Provider value={{ selected, select }}>
-      <div className={`mx-auto grid w-full min-w-0 max-w-7xl grid-cols-1 items-start md:gap-3 lg:gap-5 ${project || selected ? "md:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)]" : ""}`}>
+      <div ref={readerShell} className={`mx-auto grid w-full min-w-0 max-w-7xl grid-cols-1 items-start md:gap-3 lg:gap-5 ${project || selected ? "md:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)]" : ""}`}>
         <section aria-label="Scripture reader" className="min-w-0">{reader}</section>
         {!mobile && (project || selected) && (
           <aside aria-label="Commentary panel" className="studio-commentary-surface hidden min-w-0 self-start rounded-3xl bg-md-surface-container md:sticky md:top-[calc(var(--site-header-height,5rem)+1rem)] md:me-4 md:block md:max-h-[calc(100dvh-var(--site-header-height,5rem)-2rem)] md:overflow-y-auto md:overscroll-contain">
@@ -101,7 +114,7 @@ export function VerseCard({ passage, marked, children }: { passage: ReaderSelect
     <div className="relative">
       <button ref={trigger} id={`${passage.id}-commentary-trigger`} type="button" aria-pressed={active}
         aria-label={`Open commentary for verse ${passage.verse}`}
-        className="absolute start-0 top-0 inline-flex size-11 items-start justify-start rounded-xl pt-1 ps-1 font-mono text-[11px] leading-[1.2] text-fg-secondary hover:bg-surface-elevated focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus-ring"
+        className="verse-commentary-trigger absolute start-0 top-0 inline-flex size-11 items-start justify-start rounded-xl pt-1 ps-1 font-mono text-[11px] leading-[1.2] text-fg-secondary"
         onClick={() => selection.select(passage)}>
         {passage.verse}
       </button>

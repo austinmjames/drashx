@@ -387,3 +387,16 @@ body {
   background: var(--md-sys-color-dialog-surface);
   isolation: isolate;
 }
+
+
+/* Touch/pointer selection colors the verse, never the number's hit area. */
+.verse-commentary-trigger {
+  -webkit-tap-highlight-color: transparent;
+}
+.verse-commentary-trigger:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 1px;
+}
+[data-verse-input="pointer"] .verse-commentary-trigger:focus {
+  outline: none;
+}
