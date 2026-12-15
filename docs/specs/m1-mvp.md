@@ -275,6 +275,10 @@ Translation footnotes get a new table, `translation_footnotes`, shaped like `com
 
 `[1][p2] [Planned] #021 (x1): Front and back matter pages`
 
+## Chapter Introductions
+
+An introduction is a project-private article pinned before its chapter’s verses. Owners and editors can add, edit, and delete multiple articles; titles are optional. The full-page editor supports headings, bold, italic, underline, bullets, and numbered or lettered lists. Project members can make a private note about the whole article or a selected quote and reply to that note. Replies and notes never print. The stacked hardcover export includes articles in the same order; project, book, and parashah introductions stay separate.
+
 ## R5b — Front and back matter pages
 
 Added Dec 13, 2026 (Austin, 6:42 PM). After R5 and before R6, which prints these pages. This is where the custom pages are written. R6 decides how they are printed.

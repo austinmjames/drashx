@@ -8,7 +8,7 @@ type Footnote = { sort_order: number; body: string };
 export type PrintNote = { id: number; kind: string; title: string | null; lemma: string | null; body: string; body_doc?: unknown; commentary_footnotes: Footnote[] };
 export type PrintVerse = { label: string; original: string; translation: string; notes: PrintNote[]; footnotes: Footnote[] };
 export type PrintIntro = { title?: string; body: string; body_doc?: unknown };
-export type PrintChapter = { book: ExportBook; number: number; verses: PrintVerse[]; bookIntro?: PrintIntro; chapterIntro?: PrintIntro };
+export type PrintChapter = { book: ExportBook; number: number; verses: PrintVerse[]; bookIntro?: PrintIntro; chapterIntro?: PrintIntro; chapterIntros?: PrintIntro[] };
 export type PrintMatter = { id: number; section: "front" | "back"; kind: string; position: number; title: string; content: unknown; start_on_recto: boolean; project_page_footnotes: Footnote[] };
 export type ExportData = { title: string; chapters: PrintChapter[]; matter: PrintMatter[]; projectIntro?: PrintIntro; notices: string[] };
 
@@ -121,15 +121,24 @@ export async function loadExportData(db: DB, project: {id: number; title: string
 
   const getOptionalData = async () => {
     const empty = {data: [], error: null};
-    const [bookIntro, chapterIntro, projectIntro, matter] = await Promise.all([
+    const [bookIntro, chapterIntro, projectIntro, matter, articles] = await Promise.all([
       options.commentary ? db.from("book_introductions").select("*").eq("project_id", project.id) : empty,
       options.commentary ? db.from("chapter_introductions").select("*").eq("project_id", project.id) : empty,
       options.commentary ? db.from("project_introductions").select("body,body_doc").eq("project_id", project.id) : empty,
       options.front || options.back || options.appendix ? db.from("project_pages")
         .select("id,section,kind,position,title,content,start_on_recto,project_page_footnotes(sort_order,body)")
         .eq("project_id", project.id).eq("include_in_export", true).order("position").order("id") : empty,
+      options.commentary ? db.from("chapter_intro_articles").select("chapter_id,title,body,body_doc").eq("project_id",project.id).order("id") : empty,
     ]);
+    const chapterIntros = articles.error ? null : new Map<number,PrintIntro[]>();
+    if (chapterIntros) for (const item of data<(PrintIntro & {chapter_id:number})[]>(articles)) {
+      const group = chapterIntros.get(item.chapter_id) ?? [];
+      group.push(item);
+      chapterIntros.set(item.chapter_id,group);
+    }
+    else optional(articles, []);
     return {
+      chapterIntros,
       bookIntro: new Map(data<(PrintIntro & {book_id: number})[]>(bookIntro).map(i => [i.book_id, i])),
       chapterIntro: new Map(data<(PrintIntro & {chapter_id: number})[]>(chapterIntro).map(i => [i.chapter_id, i])),
       projectIntro: optional<PrintIntro[]>(projectIntro, [])[0],
@@ -147,7 +156,8 @@ export async function loadExportData(db: DB, project: {id: number; title: string
     for(const [index, c] of group.entries()) {
       if (!c.verses.length) continue;
       if (!seenBooks.has(c.book.id)) c.bookIntro = bookIntro.get(c.book.id);
-      c.chapterIntro = chapterIntro.get(slice[index].id);
+      if (optionalData.chapterIntros) c.chapterIntros = optionalData.chapterIntros.get(slice[index].id) ?? [];
+      else c.chapterIntro = chapterIntro.get(slice[index].id);
       seenBooks.add(c.book.id);
       printed.push(c);
     }
