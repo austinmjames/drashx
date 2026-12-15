@@ -1,6 +1,6 @@
 "use client";
 
-import { Monitor, Moon, SlidersHorizontal, Sun, X } from "lucide-react";
+import { Columns2, Languages, Monitor, Moon, Rows2, SlidersHorizontal, Sun, Type, X } from "lucide-react";
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { useOverlayScroll } from "@/app/components/use-overlay-scroll";
@@ -8,7 +8,7 @@ import { useReaderPrefs } from "@/app/components/use-reader-prefs";
 import { FONT_STEP_LABELS, updateReaderPrefs, type FontStep } from "@/lib/reader-prefs";
 
 const control =
-  "inline-flex min-h-11 items-center justify-center rounded border border-border-control px-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring disabled:pointer-events-none disabled:opacity-[0.45]";
+  "inline-flex min-h-11 items-center justify-center rounded-full border border-border-control px-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring disabled:pointer-events-none disabled:opacity-[0.45]";
 
 function usePhone(): boolean {
   return useSyncExternalStore(
@@ -97,8 +97,8 @@ export function ReaderOptions() {
       data-reader-options
       className={
         phone
-          ? "dx-scroll fixed inset-x-0 bottom-0 z-50 max-h-[85vh] overflow-auto rounded-t-2xl border-t border-border-strong bg-surface p-4 pb-[max(1rem,env(safe-area-inset-bottom))] text-fg-primary"
-          : "dx-scroll absolute right-0 z-40 mt-2 max-h-[70vh] w-80 overflow-auto rounded border border-border-strong bg-surface p-4 text-fg-primary shadow-lg"
+          ? "dx-scroll fixed inset-x-0 bottom-0 z-50 max-h-[85vh] overflow-auto rounded-t-2xl bg-md-dialog p-4 pb-[max(1rem,env(safe-area-inset-bottom))] text-fg-primary"
+          : "dx-scroll absolute right-0 z-40 mt-2 max-h-[70vh] w-80 overflow-auto rounded-2xl bg-md-dialog ring-1 ring-border-subtle p-4 text-fg-primary shadow-lg"
       }
     >
       <div className="mb-3 flex items-center justify-between gap-3">
@@ -119,19 +119,20 @@ export function ReaderOptions() {
       <button
         ref={triggerRef}
         type="button"
-        className={`${control} text-fg-primary`}
+        className={`${control} min-w-11 px-0 text-fg-primary`}
         aria-expanded={open}
         aria-controls="reader-options"
         aria-haspopup="dialog"
+        aria-label="Reader options"
+        title="Reader options"
         onClick={() => setOpen((current) => !current)}
       >
         <SlidersHorizontal className="size-4" strokeWidth={1.5} aria-hidden />
-        Options
       </button>
       {open && phone
         ? createPortal(
             <>
-              <button type="button" className="fixed inset-0 z-40 bg-inverted/40" aria-label="Close options" onClick={close} />
+              <button type="button" className="fixed inset-0 z-40 bg-scrim/45" aria-label="Close options" onClick={close} />
               {panel}
             </>,
             document.body,
@@ -142,28 +143,29 @@ export function ReaderOptions() {
   );
 }
 
-/** The same controls as the reader menu, inline on the settings page. */
-export function ReaderOptionsFields() {
+function ReaderOptionsFields() {
   const prefs = useReaderPrefs();
+  const phone = usePhone();
+  const originalStep = prefs.originalFontStep ?? prefs.fontStep;
   return (
     <div>
       <StepControl
-        label="Font size"
-        step={prefs.fontStep}
-        onChange={(fontStep) => updateReaderPrefs({ fontStep })}
+        label="Original size"
+        step={originalStep}
+        onChange={(step) =>
+          updateReaderPrefs(prefs.originalFontStep == null ? { fontStep: step } : { originalFontStep: step })
+        }
       />
 
       <SwitchRow
-        label="Separate original size"
+        label="Different Translation Size"
         checked={prefs.originalFontStep != null}
-        onChange={(checked) => updateReaderPrefs({ originalFontStep: checked ? prefs.fontStep : null })}
+        onChange={(checked) =>
+          updateReaderPrefs(checked ? { originalFontStep: originalStep } : { fontStep: originalStep, originalFontStep: null })
+        }
       />
       {prefs.originalFontStep != null ? (
-        <StepControl
-          label="Original size"
-          step={prefs.originalFontStep}
-          onChange={(originalFontStep) => updateReaderPrefs({ originalFontStep })}
-        />
+        <StepControl label="Translation size" step={prefs.fontStep} onChange={(fontStep) => updateReaderPrefs({ fontStep })} />
       ) : null}
 
       <Choice
@@ -178,19 +180,27 @@ export function ReaderOptionsFields() {
         onChange={(theme) => updateReaderPrefs({ theme })}
       />
 
-      <Choice
-        label="Layout"
-        hint="Ctrl or ⌘ Shift P"
-        value={prefs.layout}
-        options={[
-          ["side", "Side by side"],
-          ["stacked", "Stacked"],
-        ]}
-        onChange={(layout) => updateReaderPrefs({ layout })}
-      />
-      <p className="mb-4 text-[13px] leading-[1.5] text-fg-secondary md:hidden">
-        On a phone the original stays above the English.
-      </p>
+      {phone ? (
+        <div className="mb-4 rounded-2xl bg-surface-elevated p-3">
+          <div className="flex items-center gap-2 text-sm font-medium">
+            <Rows2 className="size-4" strokeWidth={1.5} aria-hidden /> Stacked layout
+          </div>
+          <p className="mt-1 text-[13px] leading-[1.5] text-fg-secondary-elevated">
+            On a phone the original stays above the English.
+          </p>
+        </div>
+      ) : (
+        <Choice
+          label="Layout"
+          hint="Ctrl or ⌘ Shift P"
+          value={prefs.layout}
+          options={[
+            ["side", "Side by side", Columns2],
+            ["stacked", "Stacked", Rows2],
+          ]}
+          onChange={(layout) => updateReaderPrefs({ layout })}
+        />
+      )}
 
       <SwitchRow label="Vowels" checked={prefs.vowels} onChange={(vowels) => updateReaderPrefs({ vowels })} />
       <SwitchRow
@@ -206,9 +216,9 @@ export function ReaderOptionsFields() {
         label="Show"
         value={prefs.show}
         options={[
-          ["both", "Both"],
-          ["original", "Original"],
-          ["translation", "English"],
+          ["both", "Both", Languages],
+          ["original", "Original", Type],
+          ["translation", "English", Languages],
         ]}
         onChange={(show) => updateReaderPrefs({ show })}
       />
@@ -234,26 +244,17 @@ function StepControl({
         </span>
         <span className="text-[13px] text-fg-secondary">{FONT_STEP_LABELS[step]}</span>
       </div>
-      <div className="flex gap-2">
-        <button
-          type="button"
-          className={`${control} min-w-11 flex-1 text-fg-primary`}
-          aria-label={`Smaller ${label.toLowerCase()}`}
-          disabled={step === 0}
-          onClick={() => onChange((step - 1) as FontStep)}
-        >
-          Smaller
-        </button>
-        <button
-          type="button"
-          className={`${control} min-w-11 flex-1 text-fg-primary`}
-          aria-label={`Larger ${label.toLowerCase()}`}
-          disabled={step === 4}
-          onClick={() => onChange((step + 1) as FontStep)}
-        >
-          Larger
-        </button>
-      </div>
+      <input
+        type="range"
+        min={0}
+        max={FONT_STEP_LABELS.length - 1}
+        step={1}
+        value={step}
+        aria-labelledby={labelId}
+        aria-valuetext={FONT_STEP_LABELS[step]}
+        className="h-11 w-full cursor-pointer accent-fg-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+        onChange={(event) => onChange(Number(event.currentTarget.value) as FontStep)}
+      />
     </div>
   );
 }
@@ -310,7 +311,7 @@ function Choice<T extends string>({
         </span>
         {hint ? <span className="font-mono text-[11px] leading-[1.2] text-fg-secondary">{hint}</span> : null}
       </div>
-      <div className="flex flex-wrap gap-2">
+      <div className="inline-flex max-w-full flex-wrap gap-1 rounded-3xl bg-surface-elevated p-1">
         {options.map(([option, text, Icon]) => (
           <button
             key={option}

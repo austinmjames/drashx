@@ -1,3 +1,10 @@
+import { RememberProject } from "@/app/components/remember-project";
+import { projectResumeCookie } from "@/lib/project-resume";
+import { ProjectLoading } from "@/app/components/project-loading";
+import { RedirectSuccessToast } from "@/app/components/action-toast";
+import { StatusNotice } from "@/app/components/status-notice";
+import { BookOpen, FileDown, Pencil } from "lucide-react";
+import { accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
@@ -8,14 +15,13 @@ import {
   revokeInvite,
   updateProject,
 } from "@/app/actions/projects";
-import { BookPicker, type CatalogBook } from "@/app/projects/book-picker";
+import { projectPassageHref } from "@/lib/project-passage";
 import { CopyLink } from "@/app/components/copy-link";
 import { NotConfigured } from "@/app/components/not-configured";
 import { supabaseEnv } from "@/lib/supabase/env";
 import { currentUser } from "@/lib/supabase/server";
 
-const fieldClass =
-  "rounded border border-zinc-300 px-3 py-2 text-sm dark:border-zinc-700 dark:bg-zinc-950";
+const fieldClass = accountControlClass;
 
 export default function ProjectPage({
   params,
@@ -25,7 +31,7 @@ export default function ProjectPage({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   return (
-    <Suspense fallback={<main className="mx-auto w-full max-w-2xl px-6 py-16">Loading…</main>}>
+    <Suspense fallback={<ProjectLoading view="detail" />}>
       <ProjectDetail params={params} searchParams={searchParams} />
     </Suspense>
   );
@@ -71,36 +77,6 @@ async function ProjectDetail({
   const canEdit = role === "owner" || role === "editor";
   const isOwner = role === "owner";
 
-  const { data: links } = await supabase
-    .from("project_books")
-    .select("book_id")
-    .eq("project_id", project.id);
-  const selectedIds = new Set((links ?? []).map((link) => link.book_id as number));
-
-  if (canEdit) {
-    for (const bookId of selectedIds) {
-      await supabase.rpc("seed_project_book", {
-        p_project_id: project.id,
-        p_book_id: bookId,
-      });
-    }
-  }
-
-  const { data: works } = await supabase.from("works").select("id, title, sort_order").order("sort_order");
-  const { data: books } = await supabase
-    .from("books")
-    .select("id, title, osis_code, sort_order, work_id")
-    .order("sort_order");
-  const catalog: CatalogBook[] = (books ?? []).map((book) => ({
-    id: book.id as number,
-    title: book.title as string,
-    osisCode: book.osis_code as string,
-    sortOrder: book.sort_order as number,
-    workId: book.work_id as number,
-    workTitle: (works ?? []).find((work) => work.id === book.work_id)?.title ?? "Books",
-  }));
-  const attached = catalog.filter((book) => selectedIds.has(book.id));
-
   const { data: members } = await supabase
     .from("project_members")
     .select("user_id, role")
@@ -118,30 +94,46 @@ async function ProjectDetail({
   const error = typeof query.error === "string" ? query.error : "";
 
   return (
-    <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-8 px-6 py-16">
+    <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-8 px-4 py-8 sm:px-6 sm:py-16">
+      <RememberProject cookie={projectResumeCookie(user.id)} project={project.slug} />
       <div className="flex flex-col gap-2">
-        <Link href="/projects" className="text-sm underline">
+        <Link href="/projects" className="inline-flex min-h-11 w-fit items-center text-sm underline">
           All projects
         </Link>
-        <h1 className="text-2xl font-semibold">{project.title}</h1>
-        <p className="text-sm capitalize text-zinc-500">{role}</p>
-        {!canEdit && project.description ? (
-          <p className="text-sm leading-6">{project.description}</p>
+        <h1 className="break-words text-2xl font-semibold">{project.title}</h1>
+        <p className="text-sm capitalize text-fg-secondary">{role}</p>
+        {project.description ? (
+          <p className={`break-words text-sm leading-6 ${canEdit ? "md:hidden" : ""}`}>{project.description}</p>
         ) : null}
       </div>
 
       {error ? (
-        <p className="text-sm text-red-700 dark:text-red-400">
-          {error === "forbidden"
-            ? "You do not have edit access for that change."
-            : error === "invalid"
-              ? "Keep a name and at least one book."
-              : error}
-        </p>
+        <StatusNotice tone="error">
+          {error === "forbidden" ? "You do not have edit access for that change."
+            : error === "invalid" ? "Enter a project name." : "The change could not be saved. Try again."}
+        </StatusNotice>
+      ) : query.created === "1" && canEdit ? (
+        <RedirectSuccessToast message="Project created." parameter="created" />
       ) : null}
+      <section className="grid justify-items-start gap-2">
+        <div className="flex flex-wrap gap-2">
+          <Link className={accountSecondaryButtonClass} href={projectPassageHref(slug, "genesis", 1)}>
+            <BookOpen aria-hidden="true" className="size-4 shrink-0" /> Open project reader
+          </Link>
+          <Link href={`/projects/${slug}/export`} className={`${accountSecondaryButtonClass} hidden md:inline-flex`}>
+            <FileDown aria-hidden="true" className="size-4" /> Export PDF
+          </Link>
+        </div>
+      </section>
 
       {canEdit ? (
-        <form action={updateProject} className="flex flex-col gap-4">
+        <p className="text-sm text-fg-secondary md:hidden">Project and member settings are read-only on phones.</p>
+      ) : null}
+
+
+
+      {canEdit ? (
+        <form action={updateProject} className="hidden flex-col gap-4 md:flex">
           <input type="hidden" name="slug" value={project.slug} />
           <label className="flex flex-col gap-1 text-sm">
             Name
@@ -156,22 +148,11 @@ async function ProjectDetail({
               className={fieldClass}
             />
           </label>
-          <BookPicker books={catalog} selected={attached.map((book) => book.osisCode)} />
-          <button type="submit" className="w-fit rounded border border-zinc-300 px-3 py-2 text-sm dark:border-zinc-700">
-            Save
+          <button type="submit" className={`${accountSecondaryButtonClass} w-fit`}>
+            <Pencil aria-hidden="true" className="size-4" /> Save project details
           </button>
         </form>
-      ) : (
-        <section className="flex flex-col gap-2">
-          <h2 className="text-sm font-medium">Books</h2>
-          <ul className="text-sm leading-6">
-            {attached.map((book) => (
-              <li key={book.id}>{book.title}</li>
-            ))}
-          </ul>
-        </section>
-      )}
-
+      ) : null}
       <section className="flex flex-col gap-3">
         <h2 className="text-sm font-medium">People</h2>
         <ul className="flex flex-col gap-3">
@@ -187,7 +168,7 @@ async function ProjectDetail({
                 </span>
                 {isOwner && memberRole !== "owner" ? (
                   <>
-                    <form action={changeMemberRole} className="flex items-center gap-2">
+                    <form action={changeMemberRole} className="hidden items-center gap-2 md:flex">
                       <input type="hidden" name="slug" value={project.slug} />
                       <input type="hidden" name="userId" value={memberId} />
                       <select name="role" defaultValue={memberRole} className={fieldClass}>
@@ -196,7 +177,7 @@ async function ProjectDetail({
                       </select>
                       <button type="submit">Change</button>
                     </form>
-                    <form action={removeMember}>
+                    <form action={removeMember} className="hidden md:block">
                       <input type="hidden" name="slug" value={project.slug} />
                       <input type="hidden" name="userId" value={memberId} />
                       <button type="submit">Remove</button>
@@ -211,14 +192,14 @@ async function ProjectDetail({
 
       {isOwner ? (
         <section className="flex flex-col gap-4">
-          <h2 className="text-sm font-medium">Invite</h2>
-          <p className="text-sm leading-6 text-zinc-600 dark:text-zinc-400">
+          <h2 className="text-sm font-medium">Invites</h2>
+          <p className="hidden text-sm leading-6 text-zinc-600 md:block dark:text-zinc-400">
             No email is sent. Copy the link and give it to them, or wait until they register or
             log in with this address. The invite is accepted automatically when that email signs in.
           </p>
-          <form action={inviteMember} className="flex flex-col gap-3 sm:flex-row sm:items-end">
+          <form action={inviteMember} className="hidden flex-wrap items-end gap-3 md:flex">
             <input type="hidden" name="slug" value={project.slug} />
-            <label className="flex flex-1 flex-col gap-1 text-sm">
+            <label className="flex min-w-0 flex-1 flex-col gap-1 text-sm">
               Email
               <input name="email" type="email" required className={fieldClass} />
             </label>
@@ -234,7 +215,7 @@ async function ProjectDetail({
             </button>
           </form>
           {invited ? (
-            <div className="flex flex-col gap-2 rounded border border-zinc-200 p-3 dark:border-zinc-800">
+            <div className="hidden flex-col gap-2 rounded border border-zinc-200 p-3 md:flex dark:border-zinc-800">
               <p className="text-sm">Give them this link:</p>
               <input readOnly value={invited} className={fieldClass} />
               <CopyLink url={invited} />
@@ -242,11 +223,11 @@ async function ProjectDetail({
           ) : null}
           <ul className="flex flex-col gap-2">
             {(invites ?? []).map((invite) => (
-              <li key={invite.id} className="flex items-center justify-between gap-3 text-sm">
-                <span>
+              <li key={invite.id} className="flex min-w-0 items-center justify-between gap-3 text-sm">
+                <span className="min-w-0 [overflow-wrap:anywhere]">
                   {invite.email} · {invite.role === "editor" ? "Edit" : "View"}
                 </span>
-                <form action={revokeInvite}>
+                <form action={revokeInvite} className="hidden shrink-0 md:block">
                   <input type="hidden" name="slug" value={project.slug} />
                   <input type="hidden" name="inviteId" value={String(invite.id)} />
                   <button type="submit">Revoke</button>

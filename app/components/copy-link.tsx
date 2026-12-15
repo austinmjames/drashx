@@ -1,15 +1,18 @@
 "use client";
 
+import { Copy } from "lucide-react";
+import { accountSecondaryButtonClass } from "./account-fields";
+
 export function CopyLink({ url }: { url: string }) {
   return (
     <button
       type="button"
-      className="rounded border border-zinc-300 px-3 py-1.5 text-sm dark:border-zinc-700"
+      className={accountSecondaryButtonClass}
       onClick={() => {
         void navigator.clipboard.writeText(url);
       }}
     >
-      Copy link
+      <Copy aria-hidden="true" className="size-4" /> Copy link
     </button>
   );
 }

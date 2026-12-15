@@ -139,11 +139,18 @@ function main() {
   const projectRecordPattern = seededBody(attributionMigration, "project_record");
   const effectiveAttributionBody = seededBody(originalMigration, "legal_attributions").replace(
     new RegExp(projectRecordPattern),
-    "",
+    "$1",
   );
   assert(
-    !documentBody(attribution).includes("Project record"),
+    !/Project record|austinmjames/i.test(documentBody(attribution)),
     "the project record still appears on the attributions page",
+  );
+  assert(
+    (seededBody(originalMigration, "legal_attributions") + "\n").replace(
+      new RegExp(projectRecordPattern),
+      "$1",
+    ) === documentBody(attribution) + "\n",
+    "the hosted seed with its terminal newline must keep every other attribution",
   );
   const phrases: Record<string, string[]> = {
     terms: [
