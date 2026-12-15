@@ -1,3 +1,4 @@
+import { StatusNotice } from "@/app/components/status-notice";
 import { ChevronDown, Languages, RotateCcw, Save } from "lucide-react";
 import { accountButtonClass, accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
 import Link from "next/link";
@@ -54,7 +55,7 @@ async function Chapter({ params, searchParams }: Props) {
   if (error) {
     return <main className="mx-auto w-full max-w-3xl p-6">
       <Link className={control} href={projectPath}>Back to project</Link>
-      <p className="mt-4" role="alert">Couldn’t load the project’s English. Try again in a moment.</p>
+      <div className="mt-4"><StatusNotice tone="error">Couldn’t load the project’s English. Try again in a moment.</StatusNotice></div>
     </main>;
   }
   const verses = (data ?? []) as Verse[];
@@ -101,7 +102,7 @@ async function Chapter({ params, searchParams }: Props) {
         {prev ? <Link className={control} href={chapterPath(prev)}>Previous chapter</Link> : null}
         {next ? <Link className={control} href={chapterPath(next)}>Next chapter</Link> : null}
       </nav>
-      {status ? <p role="status">{status}</p> : null}
+      {status ? <StatusNotice tone={query.result === "failed" ? "error" : query.result === "blank" ? "warning" : "success"}>{status}</StatusNotice> : null}
       <ol className="flex flex-col gap-3">
         {verses.map((verse) => (
           <li id={`verse-${verse.verse_id}`} className="scroll-mt-20 break-words rounded border border-border-control p-4" key={verse.verse_id}>

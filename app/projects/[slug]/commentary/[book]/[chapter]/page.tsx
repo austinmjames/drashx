@@ -1,3 +1,4 @@
+import { StatusNotice } from "@/app/components/status-notice";
 import { ChevronDown, FilePenLine, Languages, Save, Trash2 } from "lucide-react";
 import { accountButtonClass, accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
 import { Fragment, Suspense, type ReactNode } from "react";
@@ -152,7 +153,7 @@ async function ProjectCommentary({ params, searchParams }: { params: Promise<Com
       {loaded.next && <Link className={control} href={commentaryHref({ ...route, book: loaded.next.slug, chapter: String(loaded.next.chapter) })}>Next chapter</Link>}
       <Link className={control} href={`/read/${loaded.slug}/${number}`}>Open public reader</Link>
     </nav>
-    {(error || loadedError) && <p role="alert">{error || "Some project content could not be loaded."}</p>}
+    {(error || loadedError) && <StatusNotice tone={error ? "error" : "warning"}>{error || "Some project content could not be loaded."}</StatusNotice>}
     <Intro intro={projectIntro.data} action={notesForm} kind="project" label="Project introduction" canEdit={canEdit} />
     {number === 1 && <Intro intro={bookIntro?.data ?? null} action={notesForm} kind="book" label="Book introduction" canEdit={canEdit} />}
     <Intro intro={chapterIntro.data} action={notesForm} kind="chapter" label="Chapter introduction" canEdit={canEdit} />
