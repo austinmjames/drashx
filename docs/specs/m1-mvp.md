@@ -358,7 +358,7 @@ Added Dec 13, 2026 (Austin, 6:48 PM). After R5b, which creates the pages that ar
 
 ## R6 — KDP hardcover export (choice of size and margins)
 
-**Status.** The stacked export PR is open. It must be reconciled with #082 and tested before rollout.
+**Status.** The stacked PDF stage uses explicit catalog selection and keeps earlier saved picks. Facing layouts and the remaining bookmaking acceptance stay open.
 
 **Scope.** Export a print-ready PDF at the KDP hardcover trim of 7 × 10 inches. The user chooses what to export (the original language, the translation with its footnotes, the commentary with its footnotes), the range, which verses, and the layout, as described under Export options. Any non-empty combination of the three content choices is allowed, which covers the earlier set of translation only, commentary only (with its footnotes), commentary and translation, and original text, translation and commentary (with footnotes).
 

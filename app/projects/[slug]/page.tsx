@@ -2,7 +2,7 @@ import { RememberProject } from "@/app/components/remember-project";
 import { projectResumeCookie } from "@/lib/project-resume";
 import { Skeleton } from "@/app/components/skeleton";
 import { StatusNotice } from "@/app/components/status-notice";
-import { BookOpen, Pencil } from "lucide-react";
+import { BookOpen, FileDown, Pencil } from "lucide-react";
 import { accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
@@ -115,9 +115,14 @@ async function ProjectDetail({
         <StatusNotice tone="success">Project created. Open the reader to start writing.</StatusNotice>
       ) : null}
       <section className="grid justify-items-start gap-2">
-        <Link className={accountSecondaryButtonClass} href={projectPassageHref(slug, "genesis", 1)}>
-          <BookOpen aria-hidden="true" className="size-4 shrink-0" /> Open project reader
-        </Link>
+        <div className="flex flex-wrap gap-2">
+          <Link className={accountSecondaryButtonClass} href={projectPassageHref(slug, "genesis", 1)}>
+            <BookOpen aria-hidden="true" className="size-4 shrink-0" /> Open project reader
+          </Link>
+          <Link href={`/projects/${slug}/export`} className={`${accountSecondaryButtonClass} hidden md:inline-flex`}>
+            <FileDown aria-hidden="true" className="size-4" /> Export PDF
+          </Link>
+        </div>
         <p className="text-sm text-fg-secondary">Search for any available book in the reader.</p>
       </section>
 

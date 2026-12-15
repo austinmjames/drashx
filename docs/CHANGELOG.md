@@ -5,7 +5,7 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 ## December 15, 2026
 
 ### Reader, project studio, and QA
-- Began the site-wide Material 3 application redesign with paired light/dark color roles, Roboto UI typography, filled/tonal buttons, a Material app bar and navigation, and revised reader, project, account and settings surfaces. Commentary actions moved into the card overflow; replies stay private in compact threads. The homepage redesign is intentionally last, with its existing content and captures intact.
+- [#124](https://github.com/austinmjames/drashx/pull/124): Began the site-wide Material 3 application redesign with paired light/dark color roles, Roboto UI typography, filled/tonal buttons, a Material app bar and navigation, and revised reader, project, account and settings surfaces. Commentary actions moved into the card overflow; replies stay private in compact threads. The homepage redesign is intentionally last, with its existing content and captures intact.
 - [#19](https://github.com/austinmjames/drashx/pull/19): Published the User Guide for the shared reader, top-bar project menu, same-passage creation, translation editing and commentary permissions. Help-menu links remain separate.
 - The home page shows Start writing to reopen the last authorized project and passage in this browser. View-only members see Open project; people without a project see Start a project.
 - Simplified the top bar to the DX mark, verse search, and an icon-led projects dropdown with switching and creation. Desktop retains a separate Profile icon for account options. Reader chapter and view settings stay in their own toolbar.
@@ -30,9 +30,13 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 - [#99](https://github.com/austinmjames/drashx/pull/99): Added nested section reader infrastructure. Production migration verified; additional corpus imports were not part of the release.
 - QA cadence: full QA and iOS design review after every 20 PRs merged to main. Review duplicate destinations, unnecessary form fields, and misleading access controls. A full audit does not replace targeted release verification.
 
+### Export
+
+- [#93](https://github.com/austinmjames/drashx/pull/93): Stacked KDP PDF export now chooses published books and ranges explicitly at export. Older book picks are preserved as defaults when available; an empty set cannot silently become the whole canon. Added responsive Material controls and validated the five trim sizes and a browser-assisted preview from a book not previously attached to the project. This release does not add facing layouts.
+
 ### Still open
 - Align the public privacy copy with retired library personalization in a separately reviewed legal update. This catalog change does not amend the legal text or trigger re-acceptance.
 
-- [#93](https://github.com/austinmjames/drashx/pull/93): Reconcile stacked export against the new reader. Export must require explicit book choices from the available catalog, keep legacy saved picks, and never default an empty selection to the full catalog. Facing layouts and further print acceptance are separate.
+- Facing layouts, additional print acceptance, and larger bookmaking features remain separate from the stacked export.
 - Help-menu links and the keyboard shortcut guide are separate work (#063 and #064).
 - Continue the remaining site-wide design review. Public corpus imports, expanded release media/brand distribution, and the remaining advanced commentary/export acceptance are separate work.
