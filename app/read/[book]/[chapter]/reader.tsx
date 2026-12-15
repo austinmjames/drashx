@@ -1,14 +1,15 @@
 "use client";
 
-import { AlertTriangle } from "lucide-react";
+import { StatusNotice } from "@/app/components/status-notice";
+import { ArrowLeft, BookOpen, ChevronDown, LibraryBig, X } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
-import { LibraryToggle } from "@/app/components/library-toggle";
+import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { projectPassageHref, publicPassageHref } from "@/lib/project-passage";
+import { VerseCard } from "@/app/projects/[slug]/commentary/[book]/[chapter]/studio-shell";
 import { ReaderOptions } from "@/app/components/reader-options";
 import { useOverlayScroll } from "@/app/components/use-overlay-scroll";
-import { ChapterSkeleton } from "@/app/components/reader-skeleton";
+import { Skeleton } from "@/app/components/skeleton";
 import { useReaderPrefs } from "@/app/components/use-reader-prefs";
 import { OriginalWords, WordStudy } from "@/app/components/word-study";
 import type { PickerDivision, ReaderChapter, VerseHighlight } from "@/lib/reader-types";
@@ -16,20 +17,24 @@ import type { PickerDivision, ReaderChapter, VerseHighlight } from "@/lib/reader
 const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 const toolbarButton =
-  "inline-flex min-h-11 items-center rounded border border-border-control px-3 text-sm font-medium text-fg-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring";
+  "inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-md-secondary-container px-4 text-sm font-medium text-md-on-secondary-container hover:bg-md-tonal-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring";
 
 export function Reader({
   initial,
   divisions,
   highlight,
-  inLibrary = true,
-  signedIn = false,
+  project,
+  introduction,
+  verseStart = {},
+  english = {},
 }: {
   initial: ReaderChapter;
   divisions: PickerDivision[];
   highlight: VerseHighlight | null;
-  inLibrary?: boolean;
-  signedIn?: boolean;
+  project?: string;
+  introduction?: ReactNode;
+  verseStart?: Record<string, ReactNode>;
+  english?: Record<string, ReactNode>;
 }) {
   const router = useRouter();
   const prefs = useReaderPrefs();
@@ -54,10 +59,22 @@ export function Reader({
   const seenPrevSkeleton = useRef(0);
   const lastScroll = useRef(0);
   const rootRef = useRef<HTMLDivElement>(null);
-  const pickerRef = useRef<HTMLDivElement>(null);
-  const pickerSheetRef = useRef<HTMLDivElement>(null);
+  const pickerRef = useRef<HTMLDialogElement>(null);
+  const pickerId = useId();
+  const pickerTitle = useId();
   useOverlayScroll(pickerRef, pickerOpen);
-  useOverlayScroll(pickerSheetRef, pickerOpen);
+
+  function openPicker() {
+    const dialog = pickerRef.current;
+    if (!dialog || dialog.open) return;
+    dialog.showModal();
+    setPickerOpen(true);
+  }
+
+  function closePicker() {
+    pickerRef.current?.close();
+    setPickerOpen(false);
+  }
 
   useEffect(() => {
     chaptersRef.current = chapters;
@@ -114,7 +131,7 @@ export function Reader({
 
   useEffect(() => {
     const root = rootRef.current;
-    if (!root) return;
+    if (project || !root) return;
     const onScroll = () => {
       if (!root.isConnected || root.closest("[hidden]") || root.getClientRects().length === 0) return;
       const nodes = root.querySelectorAll<HTMLElement>("[data-reader-chapter]");
@@ -147,11 +164,11 @@ export function Reader({
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, [initial.chapter, initial.slug]);
+  }, [initial.chapter, initial.slug, project]);
 
   useEffect(() => {
     const nodeBottom = bottomRef.current;
-    if (!nodeBottom) return;
+    if (project || !nodeBottom) return;
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -163,12 +180,13 @@ export function Reader({
     );
     observer.observe(nodeBottom);
     return () => observer.disconnect();
-  }, []);
+  }, [project]);
 
   const current = visible;
   const picked = divisions.flatMap((division) => division.books).find((book) => book.osis === pickerBook);
   const sideBySide = prefs.layout === "side" && prefs.show === "both";
-  const shell = sideBySide ? "lg:max-w-[1120px]" : "md:max-w-[720px]";
+  const shell = project ? "" : sideBySide ? "lg:max-w-[1120px]" : "md:max-w-[720px]";
+  const chapterHref = (book: string, chapter: number) => project ? projectPassageHref(project, book, chapter) : publicPassageHref(book, chapter);
 
   return (
     <WordStudy>
@@ -176,113 +194,99 @@ export function Reader({
         <p className="sr-only" aria-live="polite">
           {pending ? "Loading the chapter." : ""}
         </p>
-        <div className="sticky top-14 z-20 -mx-4 mb-6 border-b border-border-subtle bg-canvas/95 px-4 py-3 backdrop-blur md:-mx-6 md:px-6">
-          <div className="flex flex-wrap items-center gap-2">
+        <div className="sticky top-[var(--site-header-height,7.5625rem)] z-20 -mx-4 mb-6 bg-canvas px-4 py-2 md:top-[var(--site-header-height,4.3125rem)] md:-mx-6 md:px-6">
+          <div className="flex min-w-0 items-center gap-2 rounded-2xl bg-md-surface-container p-1.5">
             <button
               type="button"
-              className={toolbarButton}
+              className={`${toolbarButton} min-w-0 max-w-full`}
+              aria-haspopup="dialog"
+              aria-controls={pickerId}
               aria-expanded={pickerOpen}
-              onClick={() => setPickerOpen((open) => !open)}
+              onClick={openPicker}
             >
-              {current.title} {current.chapter}
+              <BookOpen aria-hidden="true" className="size-4 shrink-0" strokeWidth={1.65} />
+              <span className="truncate">{current.title} {current.chapter}</span>
+              <ChevronDown aria-hidden="true" className="size-4 shrink-0" strokeWidth={1.65} />
             </button>
-            <div className="ml-auto">
+            <div className="ms-auto flex min-w-0 shrink-0 items-center gap-1">
               <ReaderOptions />
             </div>
           </div>
-          {pickerOpen
-            ? createPortal(
-                <div ref={pickerRef} className="dx-scroll fixed inset-0 z-50 overflow-auto bg-canvas p-4 md:bg-inverted/40">
-                  <div ref={pickerSheetRef} className="dx-scroll mx-auto flex max-h-[100dvh] w-full max-w-lg flex-col gap-3 overflow-auto bg-surface p-4 md:mt-24 md:max-h-[70vh] md:rounded md:border md:border-border-strong md:shadow-lg">
-                    <div className="flex items-center justify-between">
-                      <p className="text-sm font-medium">Books</p>
-                      <button type="button" className={`${toolbarButton} px-3`} onClick={() => setPickerOpen(false)}>
-                        Close
-                      </button>
-                    </div>
-                    {picked ? (
-                      <div className="flex flex-col gap-3">
-                        <button
-                          type="button"
-                          className="min-h-11 self-start text-sm text-fg-secondary"
-                          onClick={() => setPickerBook("")}
-                        >
-                          All books
-                        </button>
-                        <p className="text-sm font-medium">{picked.title}</p>
-                        <div className="grid grid-cols-4 gap-2 sm:grid-cols-8">
-                          {Array.from({ length: picked.chapters }, (_, index) => index + 1).map((number) => (
-                            <button
-                              key={number}
-                              type="button"
-                              className="min-h-11 rounded border border-border-strong text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
-                              onClick={() => {
-                                setPickerOpen(false);
-                                router.push(`/read/${picked.slug}/${number}`);
-                              }}
-                            >
-                              {number}
-                            </button>
-                          ))}
-                        </div>
-                      </div>
-                    ) : (
-                      <div className="flex flex-col gap-4">
-                        {divisions.length === 0 ? (
-                          <p className="text-sm leading-6 text-fg-secondary">No loaded books are in your library yet.</p>
-                        ) : null}
-                        {divisions.map((division) => (
-                          <div key={division.id}>
-                            <p className="mb-2 text-xs tracking-wide text-fg-secondary">{division.title}</p>
-                            <div className="grid grid-cols-2 gap-2">
-                              {division.books.map((book) => (
-                                <button
-                                  key={book.osis}
-                                  type="button"
-                                  className="min-h-11 rounded border border-border-strong px-2 text-left text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
-                                  onClick={() => setPickerBook(book.osis)}
-                                >
-                                  {book.title}
-                                </button>
-                              ))}
-                            </div>
-                          </div>
-                        ))}
-                        <Link
-                          href="/browse"
-                          className="inline-flex min-h-11 items-center text-sm text-fg-secondary underline-offset-4 hover:underline"
-                        >
-                          Browse the library
-                        </Link>
-                      </div>
-                    )}
-                  </div>
-                </div>,
-                document.body,
-              )
-            : null}
         </div>
-
-        {notice ? <p className="mb-6 text-sm text-fg-secondary">{notice}</p> : null}
-        {inLibrary ? null : (
-          <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-sm text-fg-secondary">Not in your library</p>
-            <LibraryToggle
-              target="book"
-              slug={initial.slug}
-              included={false}
-              signedIn={signedIn}
-              returnPath={`/read/${initial.slug}/${initial.chapter}`}
-            />
+        <dialog
+          ref={pickerRef}
+          id={pickerId}
+          aria-labelledby={pickerTitle}
+          onClose={() => setPickerOpen(false)}
+          onClick={(event) => { if (event.target === event.currentTarget) closePicker(); }}
+          className="dx-scroll fixed inset-x-0 top-auto bottom-0 m-0 max-h-[85dvh] w-full max-w-full overflow-auto overscroll-contain rounded-t-[1.75rem] bg-md-dialog p-0 text-fg-primary shadow-xl backdrop:bg-scrim/45 md:inset-0 md:m-auto md:h-fit md:max-h-[75dvh] md:max-w-lg md:rounded-[1.75rem]"
+        >
+          <div className="grid gap-3 p-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:p-5">
+            <div aria-hidden="true" className="mx-auto h-1 w-8 rounded-full bg-fg-secondary md:hidden" />
+            <header className="flex items-center justify-between gap-3">
+              <h2 id={pickerTitle} className="font-display text-xl font-semibold">{picked ? picked.title : "Choose a book"}</h2>
+              <button type="button" className={`${toolbarButton} min-w-11 px-0`} aria-label="Close chapter picker" onClick={closePicker}>
+                <X aria-hidden="true" className="size-4" strokeWidth={1.65} />
+              </button>
+            </header>
+            {picked ? (
+              <div className="grid gap-3">
+                <button type="button" className={`${toolbarButton} w-fit`} onClick={() => setPickerBook("")}>
+                  <ArrowLeft aria-hidden="true" className="size-4" strokeWidth={1.65} /> All books
+                </button>
+                <div className="grid grid-cols-[repeat(auto-fit,minmax(44px,1fr))] gap-2 rounded-2xl bg-surface-elevated p-2" aria-label="Chapters">
+                  {Array.from({ length: picked.chapters }, (_, index) => index + 1).map((number) => (
+                    <button
+                      key={number}
+                      type="button"
+                      aria-label={`Chapter ${number}`}
+                      aria-current={picked.slug === current.slug && number === current.chapter ? "page" : undefined}
+                      className="min-h-11 rounded-xl border border-border-control bg-surface text-sm font-medium aria-[current=page]:bg-md-primary-container aria-[current=page]:text-md-on-primary-container focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+                      onClick={() => {
+                        closePicker();
+                        router.push(chapterHref(picked.slug, number));
+                      }}
+                    >
+                      {number}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ) : (
+              <div className="grid gap-4">
+                {divisions.length === 0 && <p className="text-sm leading-6 text-fg-secondary">There are no loaded books yet.</p>}
+                {divisions.map((division) => (
+                  <section key={division.id} className="grid gap-2 rounded-2xl bg-surface-elevated p-3">
+                    <h3 className="text-sm font-semibold text-fg-secondary-elevated">{division.title}</h3>
+                    <div className="grid grid-cols-2 gap-2">
+                      {division.books.map((book) => (
+                        <button key={book.osis} type="button" className={`${toolbarButton} min-w-0 justify-start wrap-anywhere text-left`} onClick={() => setPickerBook(book.osis)}>
+                          {book.title}
+                        </button>
+                      ))}
+                    </div>
+                  </section>
+                ))}
+                <Link href="/browse" className={`${toolbarButton} w-fit`}>
+                  <LibraryBig aria-hidden="true" className="size-4" strokeWidth={1.65} /> Browse texts
+                </Link>
+              </div>
+            )}
           </div>
-        )}
+        </dialog>
+
+        {introduction}
+        {notice ? <p className="mb-6 text-sm text-fg-secondary">{notice}</p> : null}
+
         {pending === "prev" ? (
           <div ref={prevSkeletonRef}>
-            <ChapterSkeleton rows={2} direction={initial.direction} sideBySide={sideBySide} show={prefs.show} />
+            <BatchSkeleton />
           </div>
         ) : null}
         <div ref={topRef} className="h-px" aria-hidden />
-        {chapters.map((chapter) => (
+        {chapters.map((chapter) => {
+          const Heading = chapter.slug === initial.slug && chapter.chapter === initial.chapter ? "h1" : "h2";
+          return (
           <section
             key={`${chapter.slug}-${chapter.chapter}`}
             data-reader-chapter
@@ -291,11 +295,11 @@ export function Reader({
             data-title={chapter.title}
             className="mb-10"
           >
-            <header className="mb-4 scroll-mt-32">
-              <p className="text-xs tracking-[0.16em] text-fg-secondary">{chapter.workTitle}</p>
-              <h2 className="font-display text-[20px] leading-[1.35] font-semibold">
+            <header className="mb-4 scroll-mt-[calc(var(--site-header-height,7.5625rem)+5rem)] md:scroll-mt-[calc(var(--site-header-height,4.3125rem)+5rem)]">
+              <p className="text-xs font-semibold tracking-[0.12em] uppercase text-fg-secondary">{chapter.workTitle}</p>
+              <Heading className="font-display text-3xl leading-tight font-semibold tracking-tight">
                 {chapter.title} {chapter.chapter}
-              </h2>
+              </Heading>
             </header>
             <div className="flex flex-col">
               {chapter.verses.map((verse) => {
@@ -309,53 +313,40 @@ export function Reader({
                 const showEnglish = prefs.show !== "original";
                 const scriptClass = chapter.direction === "rtl" ? "scripture-he text-right" : "scripture-grc";
                 return (
-                  <article
-                    key={verse.osisId}
-                    id={verse.osisId}
-                    className={`scroll-mt-32 border-b border-border-subtle py-4 ${marked ? "border-l-2 border-l-highlight-active-verse bg-highlight-selection" : ""}`}
-                  >
-                    {verse.parashah ? (
-                      <p className="mb-2 text-xs tracking-wide text-fg-secondary">Parashah · {verse.parashah}</p>
-                    ) : null}
-                    <div className="flex gap-3">
-                      <a
-                        href={`#${verse.osisId}`}
-                        className="inline-flex min-h-11 w-11 shrink-0 items-start pt-1 font-mono text-[11px] leading-[1.2] text-fg-secondary"
-                      >
-                        {verse.number}
-                      </a>
-                      <div
-                        className={`min-w-0 flex-1 ${sideBySide ? "flex flex-col gap-3 md:grid md:grid-cols-2 md:gap-6" : "flex flex-col gap-3"}`}
-                      >
-                        {showOriginal ? (
-                          verse.omittedInBase ? (
-                            <p className="text-sm text-fg-secondary">Not in the base critical edition.</p>
-                          ) : (
-                            <OriginalWords
-                              osisId={verse.osisId}
-                              original={verse.original}
-                              dir={chapter.direction}
-                              lang={chapter.direction === "rtl" ? "he" : "grc"}
-                              className={scriptClass}
-                            />
-                          )
-                        ) : null}
-                        {showEnglish ? <p className="scripture-en">{verse.translation}</p> : null}
+                  <div key={verse.osisId}>
+                    {verseStart[verse.osisId]}
+                    <VerseCard passage={{ id: verse.osisId, book: chapter.slug, chapter: chapter.chapter, verse: verse.number, title: chapter.title }} marked={marked}>
+                      {verse.parashah && <p className="mb-2 text-xs tracking-wide text-fg-secondary">Parashah · {verse.parashah}</p>}
+                      <div className={`min-w-0 ${sideBySide ? `flex flex-col gap-3 ${project ? "lg:grid lg:grid-cols-2 lg:gap-5" : "md:grid md:grid-cols-2 md:gap-6"}` : "flex flex-col gap-3"}`}>
+                        {showOriginal && (verse.omittedInBase ? (
+                          <p className="text-sm text-fg-secondary">Not in the base critical edition.</p>
+                        ) : (
+                          <OriginalWords
+                            osisId={verse.osisId}
+                            original={verse.original}
+                            dir={chapter.direction}
+                            lang={chapter.direction === "rtl" ? "he" : "grc"}
+                            className={scriptClass}
+                          />
+                        ))}
+                        {showEnglish && (english[verse.osisId] ?? <p lang="en" className="scripture-en">{verse.translation}</p>)}
                       </div>
-                    </div>
-                  </article>
+                    </VerseCard>
+                  </div>
                 );
               })}
             </div>
           </section>
-        ))}
-        {pending === "next" ? <ChapterSkeleton rows={2} direction={initial.direction} sideBySide={sideBySide} show={prefs.show} /> : null}
+          );
+        })}
+        {project && <nav aria-label="Adjacent chapters" className="flex flex-wrap gap-2">
+          {initial.prev && <Link className={toolbarButton} href={chapterHref(initial.prev.slug, initial.prev.chapter)}>Previous chapter</Link>}
+          {initial.next && <Link className={toolbarButton} href={chapterHref(initial.next.slug, initial.next.chapter)}>Next chapter</Link>}
+        </nav>}
+        {pending === "next" ? <BatchSkeleton /> : null}
         <div ref={bottomRef} className="h-px" aria-hidden />
         {error ? (
-          <p className="mt-4 flex items-center gap-2 text-sm text-fg-primary" role="alert">
-            <AlertTriangle className="size-4 shrink-0 text-status-error" strokeWidth={1.5} aria-hidden />
-            {error}
-          </p>
+          <div className="mt-4"><StatusNotice tone="error">{error}</StatusNotice></div>
         ) : null}
         <footer className="mt-10 flex flex-col gap-2 text-[13px] leading-[1.5] text-fg-secondary">
           <p>
@@ -372,5 +363,16 @@ export function Reader({
         </footer>
       </div>
     </WordStudy>
+  );
+}
+
+function BatchSkeleton() {
+  return (
+    <div aria-hidden className="mb-8 flex flex-col gap-3">
+      <Skeleton className="h-3 w-24" />
+      <Skeleton className="h-7 w-48" />
+      <Skeleton className="h-10 w-full" />
+      <Skeleton className="h-6 w-5/6" />
+    </div>
   );
 }

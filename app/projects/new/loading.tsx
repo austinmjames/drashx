@@ -1,5 +1,5 @@
-import { ProjectFormSkeleton } from "../project-skeleton";
+import { ProjectLoading } from "@/app/components/project-loading";
 
-export default function LoadingNewProject() {
-  return <ProjectFormSkeleton newProject />;
+export default function Loading() {
+  return <ProjectLoading view="create" />;
 }

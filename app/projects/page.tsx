@@ -1,14 +1,16 @@
+import { FolderPlus } from "lucide-react";
+import { accountButtonClass } from "@/app/components/account-fields";
+import { ProjectLoading } from "@/app/components/project-loading";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
-import { ProjectListSkeleton } from "@/app/projects/project-skeleton";
 import { NotConfigured } from "@/app/components/not-configured";
 import { supabaseEnv } from "@/lib/supabase/env";
 import { currentUser } from "@/lib/supabase/server";
 
 export default function ProjectsPage() {
   return (
-    <Suspense fallback={<ProjectListSkeleton />}>
+    <Suspense fallback={<ProjectLoading view="list" />}>
       <ProjectList />
     </Suspense>
   );
@@ -17,7 +19,7 @@ export default function ProjectsPage() {
 async function ProjectList() {
   if (!supabaseEnv().configured) {
     return (
-      <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 px-6 py-16">
+      <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 px-4 py-8 sm:px-6 sm:py-16">
         <h1 className="text-2xl font-semibold">Projects</h1>
         <NotConfigured />
       </main>
@@ -45,28 +47,28 @@ async function ProjectList() {
   );
 
   return (
-    <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 px-6 py-16">
-      <div className="flex items-center justify-between gap-4">
+    <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 px-4 py-8 sm:px-6 sm:py-16">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-semibold">Projects</h1>
         <Link
           href="/projects/new"
-          className="rounded bg-zinc-900 px-3 py-2 text-sm text-white dark:bg-zinc-100 dark:text-zinc-900"
+          className={accountButtonClass}
         >
-          New project
+          <FolderPlus aria-hidden="true" className="size-4" /> New project
         </Link>
       </div>
       {(projects ?? []).length === 0 ? (
-        <p className="text-sm leading-6 text-zinc-600 dark:text-zinc-400">
+        <p className="text-sm leading-6 text-fg-secondary">
           You are not in a project yet. Create one, or open an invite link sent by an owner.
         </p>
       ) : (
         <ul className="flex flex-col gap-3">
           {(projects ?? []).map((project) => (
-            <li key={project.id} className="rounded border border-zinc-200 p-4 dark:border-zinc-800">
-              <Link href={`/projects/${project.slug}`} className="font-medium underline">
+            <li key={project.id} className="rounded-[1.25rem] bg-md-surface-container p-4">
+              <Link href={`/projects/${project.slug}`} className="inline-flex min-h-12 min-w-12 max-w-full items-center rounded-lg font-medium text-md-primary [overflow-wrap:anywhere] hover:underline focus-visible:outline-2 focus-visible:outline-focus-ring">
                 {project.title}
               </Link>
-              <p className="mt-1 text-sm capitalize text-zinc-500">
+              <p className="mt-1 text-sm capitalize text-fg-secondary">
                 {roleByProject.get(project.id as number)}
               </p>
               {project.description ? (
