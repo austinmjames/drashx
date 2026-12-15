@@ -1,3 +1,4 @@
+import { ProjectProgress, type ProjectProgressData } from "./project-progress";
 import { ProFeaturePrompts } from "@/app/projects/pro-feature-prompts";
 import { RememberProject } from "@/app/components/remember-project";
 import { projectResumeCookie } from "@/lib/project-resume";
@@ -61,7 +62,7 @@ async function ProjectDetail({
 
   const { data: project } = await supabase
     .from("projects")
-    .select("id, slug, title, description, owner_id")
+    .select("id, slug, title, description, created_at")
     .eq("slug", slug)
     .maybeSingle();
   if (!project) notFound();
@@ -78,18 +79,14 @@ async function ProjectDetail({
   const canEdit = role === "owner" || role === "editor";
   const isOwner = role === "owner";
 
-  const { data: members } = await supabase
-    .from("project_members")
-    .select("user_id, role")
-    .eq("project_id", project.id);
-  const { data: invites } = isOwner
-    ? await supabase
-        .from("project_invites")
-        .select("id, email, role, token, expires_at")
-        .eq("project_id", project.id)
-        .is("accepted_at", null)
-        .order("created_at", { ascending: false })
-    : { data: [] };
+  const [{ data: members }, { data: invites }, { data: progress, error: progressError }] = await Promise.all([
+    supabase.from("project_members").select("user_id, role").eq("project_id", project.id),
+    isOwner
+      ? supabase.from("project_invites").select("id, email, role, token, expires_at")
+          .eq("project_id", project.id).is("accepted_at", null).order("created_at", { ascending: false })
+      : Promise.resolve({ data: [] }),
+    supabase.rpc("project_progress", { p_project_id: project.id }),
+  ]);
 
   const invited = typeof query.invited === "string" ? query.invited : "";
   const error = typeof query.error === "string" ? query.error : "";
@@ -126,6 +123,12 @@ async function ProjectDetail({
           </Link>
         </div>
       </section>
+
+      <ProjectProgress
+        progress={progressError ? null : progress as ProjectProgressData | null}
+        startedAt={project.created_at}
+        slug={project.slug}
+      />
 
       {canEdit ? (
         <p className="text-sm text-fg-secondary md:hidden">Project and member settings are read-only on phones.</p>
