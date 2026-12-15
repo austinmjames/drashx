@@ -14,9 +14,9 @@ export async function SiteHeader() {
 
   return (
     <>
-      <header className="sticky top-0 z-30 border-b border-border-subtle bg-canvas pt-[env(safe-area-inset-top)] supports-backdrop-filter:bg-canvas/90 supports-backdrop-filter:backdrop-blur-md md:pt-0 [@media(prefers-reduced-transparency:reduce)]:bg-canvas [@media(prefers-reduced-transparency:reduce)]:backdrop-blur-none">
+      <header className="sticky top-0 z-30 bg-md-surface-container pt-[env(safe-area-inset-top)] md:pt-0">
         <SiteHeaderSize />
-        <div className="mx-auto flex w-full max-w-6xl items-center gap-2 px-3 py-2 sm:gap-3 md:px-6 md:py-3">
+        <div className="mx-auto flex min-h-16 w-full max-w-6xl items-center gap-2 px-3 py-2 sm:gap-3 md:px-6">
           <Link href="/" aria-label="DrashX home" className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring">
             <DxMonogram className="h-6 w-9" />
           </Link>

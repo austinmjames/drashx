@@ -58,17 +58,17 @@ async function ProjectList() {
         </Link>
       </div>
       {(projects ?? []).length === 0 ? (
-        <p className="text-sm leading-6 text-zinc-600 dark:text-zinc-400">
+        <p className="text-sm leading-6 text-fg-secondary">
           You are not in a project yet. Create one, or open an invite link sent by an owner.
         </p>
       ) : (
         <ul className="flex flex-col gap-3">
           {(projects ?? []).map((project) => (
-            <li key={project.id} className="rounded border border-zinc-200 p-4 dark:border-zinc-800">
-              <Link href={`/projects/${project.slug}`} className="inline-flex min-h-11 min-w-11 max-w-full items-center font-medium underline [overflow-wrap:anywhere]">
+            <li key={project.id} className="rounded-[1.25rem] bg-md-surface-container p-4">
+              <Link href={`/projects/${project.slug}`} className="inline-flex min-h-12 min-w-12 max-w-full items-center rounded-lg font-medium text-md-primary [overflow-wrap:anywhere] hover:underline focus-visible:outline-2 focus-visible:outline-focus-ring">
                 {project.title}
               </Link>
-              <p className="mt-1 text-sm capitalize text-zinc-500">
+              <p className="mt-1 text-sm capitalize text-fg-secondary">
                 {roleByProject.get(project.id as number)}
               </p>
               {project.description ? (

@@ -17,7 +17,7 @@ import type { PickerDivision, ReaderChapter, VerseHighlight } from "@/lib/reader
 const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 const toolbarButton =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-border-control bg-surface px-3 text-sm font-medium text-fg-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring";
+  "inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-md-secondary-container px-4 text-sm font-medium text-md-on-secondary-container hover:bg-md-tonal-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring";
 
 export function Reader({
   initial,
@@ -194,8 +194,8 @@ export function Reader({
         <p className="sr-only" aria-live="polite">
           {pending ? "Loading the chapter." : ""}
         </p>
-        <div className="sticky top-[var(--site-header-height,7.5625rem)] z-20 -mx-4 mb-6 bg-canvas px-4 py-2 supports-backdrop-filter:bg-canvas/90 supports-backdrop-filter:backdrop-blur-md md:top-[var(--site-header-height,4.3125rem)] md:-mx-6 md:px-6 [@media(prefers-reduced-transparency:reduce)]:bg-canvas [@media(prefers-reduced-transparency:reduce)]:backdrop-blur-none">
-          <div className="flex min-w-0 items-center gap-2 rounded-[1.5rem] border border-border-strong bg-surface-elevated p-1.5">
+        <div className="sticky top-[var(--site-header-height,7.5625rem)] z-20 -mx-4 mb-6 bg-canvas px-4 py-2 md:top-[var(--site-header-height,4.3125rem)] md:-mx-6 md:px-6">
+          <div className="flex min-w-0 items-center gap-2 rounded-2xl bg-md-surface-container p-1.5">
             <button
               type="button"
               className={`${toolbarButton} min-w-0 max-w-full`}
@@ -219,7 +219,7 @@ export function Reader({
           aria-labelledby={pickerTitle}
           onClose={() => setPickerOpen(false)}
           onClick={(event) => { if (event.target === event.currentTarget) closePicker(); }}
-          className="dx-scroll fixed inset-x-0 top-auto bottom-0 m-0 max-h-[85dvh] w-full max-w-full overflow-auto overscroll-contain rounded-t-[1.75rem] border border-border-strong bg-surface p-0 text-fg-primary shadow-xl backdrop:bg-scrim/45 md:inset-0 md:m-auto md:h-fit md:max-h-[75dvh] md:max-w-lg md:rounded-[1.75rem]"
+          className="dx-scroll fixed inset-x-0 top-auto bottom-0 m-0 max-h-[85dvh] w-full max-w-full overflow-auto overscroll-contain rounded-t-[1.75rem] bg-md-dialog p-0 text-fg-primary shadow-xl backdrop:bg-scrim/45 md:inset-0 md:m-auto md:h-fit md:max-h-[75dvh] md:max-w-lg md:rounded-[1.75rem]"
         >
           <div className="grid gap-3 p-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:p-5">
             <div aria-hidden="true" className="mx-auto h-1 w-8 rounded-full bg-fg-secondary md:hidden" />
@@ -241,7 +241,7 @@ export function Reader({
                       type="button"
                       aria-label={`Chapter ${number}`}
                       aria-current={picked.slug === current.slug && number === current.chapter ? "page" : undefined}
-                      className="min-h-11 rounded-xl border border-border-control bg-surface text-sm font-medium aria-[current=page]:bg-inverted aria-[current=page]:text-fg-inverted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+                      className="min-h-11 rounded-xl border border-border-control bg-surface text-sm font-medium aria-[current=page]:bg-md-primary-container aria-[current=page]:text-md-on-primary-container focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                       onClick={() => {
                         closePicker();
                         router.push(chapterHref(picked.slug, number));

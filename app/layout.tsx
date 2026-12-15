@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Arimo, Geist, Geist_Mono } from "next/font/google";
+import { Arimo, Geist, Geist_Mono, Roboto } from "next/font/google";
 import { Suspense } from "react";
 import { AccountPrefsSync } from "./components/account-prefs-sync";
 import { PageScrollbar } from "./components/page-scrollbar";
@@ -11,17 +11,15 @@ import { readerPrefsInitScript } from "@/lib/reader-prefs";
 import { siteUrl } from "@/lib/site-url";
 import "./globals.css";
 
-const arimo = Arimo({
-  variable: "--font-arimo",
+const roboto = Roboto({
+  variable: "--font-roboto",
   subsets: ["latin"],
-  weight: "600",
   display: "swap",
 });
 
-const geistSans = Geist({
-  variable: "--font-geist",
-  subsets: ["latin"],
-});
+// The current homepage keeps its existing typography until its final redesign.
+const arimo = Arimo({ variable: "--font-arimo", subsets: ["latin"], weight: "600", display: "swap", preload: false });
+const geist = Geist({ variable: "--font-geist", subsets: ["latin"], display: "swap", preload: false });
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
@@ -45,7 +43,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${arimo.variable} ${geistSans.variable} ${geistMono.variable} ${hebrewFont.variable} ${greekFont.variable} dx-scroll h-full antialiased`}
+      className={`${roboto.variable} ${arimo.variable} ${geist.variable} ${geistMono.variable} ${hebrewFont.variable} ${greekFont.variable} dx-scroll h-full antialiased`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: readerPrefsInitScript() }} />

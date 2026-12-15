@@ -30,7 +30,7 @@ const windowCard = "rounded-2xl border border-border-strong bg-surface text-fg-p
 
 export default function Home() {
   return (
-    <main id="main" className="flex w-full flex-1 flex-col">
+    <main id="main" className="dx-home-legacy flex w-full flex-1 flex-col">
       <JsonLd value={websiteData()} />
       <section aria-labelledby="drashx-hero" className="border-b border-border-subtle bg-surface-elevated">
         <div className={`${shell} grid justify-items-center gap-5 pt-10 text-center sm:gap-6 sm:pt-16 lg:pt-20`}>

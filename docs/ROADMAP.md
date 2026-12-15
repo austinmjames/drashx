@@ -25,8 +25,8 @@
 [1][p3] [Planned] #029 (x1): PDF export outside KDP page limits
 [2][p2] [Done:2026-12-14] #006 (x1): Reader font, theme, and script options
 [2][p2] [Done:2026-12-14] #007 (x1): Registration and profile menu
-[2][p2] [In Progress] #039 (x1): iOS-style black and white UI refresh
-[2][p2] [In Progress] #083 (x1): Review design and remove redundant UI every 20 main merges
+[2][p2] [In Progress] #039 (x1): Material 3 redesign across published routes
+[2][p2] [In Progress] #083 (x1): Review Material 3 and remove redundant UI every 20 main merges
 [2][p2] [Backlog] #042 (x1): Highlight the word until card closes
 [2][p2] [Backlog] #047 (x1): Four collapsible settings accordion sections
 [2][p2] [Backlog] #048 (x1): Keep reader settings inside the reader
