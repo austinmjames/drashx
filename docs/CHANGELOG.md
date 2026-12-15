@@ -23,6 +23,7 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ### Public pages, navigation, and text coverage
 
+- The Material 3 audit now checks for fewer steps, clearer action hierarchy, and contextually useful controls. Removed a repeated project hint and hid unavailable reorder actions.
 - Applied Material 3 surfaces to pricing, legal/acceptance, invites, text discovery, word study, footer, and status notices without changing legal copy, billing, or permissions. The homepage’s existing design is unchanged.
 - Moved Supabase session initialization to the actual request boundary so authenticated prefetches no longer emit the prerender timing warning.
 - Replaced the homepage’s illustrative reader frame with desktop and dark-mode phone product screenshots, captured against isolated fictional commentary. A restrained blue tint frames the images only. Reader view settings and familiar commentary controls use icons with hover and accessible labels.

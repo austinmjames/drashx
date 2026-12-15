@@ -123,7 +123,6 @@ async function ProjectDetail({
             <FileDown aria-hidden="true" className="size-4" /> Export PDF
           </Link>
         </div>
-        <p className="text-sm text-fg-secondary">Search for any available book in the reader.</p>
       </section>
 
       {canEdit ? (

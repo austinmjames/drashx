@@ -22,3 +22,15 @@ DrashX uses [Material Design 3](https://m3.material.io/) for the application. Th
 | Marketing homepage | Last. Keep the existing copy, layout and captures until all other listed work is finished. Then capture real Material 3 fixtures again. |
 
 Before shipping, compare 320/375/390px, tablet, and desktop in light and dark. Check zoom, no horizontal overflow, proper script direction, accessible names, 4.5:1 text contrast, keyboard focus/restoration, and reduced motion. Keep per-PR verification; run the broader QA/design review after every 20 merges to main.
+
+
+## Simplification pass
+
+For every audited route, start with the job the person came to do. Check for:
+
+- More than one destination to perform the same action, avoidable steps, or buttons that cannot do anything in the current state.
+- Competing primary actions. Use one clear filled action, quieter tonal actions, and overflow for less frequent actions; prefer fewer unnecessary labels, not fewer accessible names.
+- Tooltips, borders, or help text that merely repeat what the page already makes clear. Keep guidance when it helps a first-time reader or prevents a mistake.
+- A proposed removal that would make a feature harder to find on phones, or lose keyboard access, a safe undo, a direct link, or a permission boundary.
+
+Record a before-and-after check for each change and test real behavior, not just whether the page fits. Defer the marketing homepage until the other listed work is complete.

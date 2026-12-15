@@ -272,13 +272,13 @@ async function ProjectCommentary({ params, searchParams }: { params: Promise<Com
           } : undefined}
           actions={canEdit && <>
             {[-1, 1].map(delta => {
+              if (delta < 0 ? index === 0 : index === entries.length - 1) return null;
               const label = delta < 0 ? "Move commentary up" : "Move commentary down";
               const Icon = delta < 0 ? ArrowUp : ArrowDown;
               return <StudioActionForm key={delta} action={studio}>
                 <StudioFields verse={verseId} entry={entry.id} op="move" />
                 <input type="hidden" name="delta" value={delta} />
-                <button type="submit" disabled={delta < 0 ? index === 0 : index === entries.length - 1}
-                  className={menuRow}><Icon aria-hidden="true" className="size-4 shrink-0" /> {label}</button>
+                <button type="submit" className={menuRow}><Icon aria-hidden="true" className="size-4 shrink-0" /> {label}</button>
               </StudioActionForm>;
             })}
             <StudioActionForm action={studio} confirm="Delete this commentary and its replies?">
