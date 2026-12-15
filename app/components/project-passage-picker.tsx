@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, ChevronDown, FolderOpen, FolderPlus, LayoutList } from "lucide-react";
+import { Check, ChevronDown, FileText, FolderOpen, FolderPlus, LayoutList } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
@@ -76,6 +76,11 @@ export function ProjectPassagePicker({ projects }: { projects: ReaderProject[] }
         {item.slug === projectSlug && <Check className="size-4 shrink-0" aria-hidden="true" />}
       </Link>)}
       <div className="grid gap-1 border-t border-border-subtle pt-1">
+        {active && pathname !== `/projects/${active.slug}` ? (
+          <Link href={`/projects/${encodeURIComponent(active.slug)}`} className={choice} onClick={() => setOpen(false)}>
+            <FileText className="size-4 shrink-0" aria-hidden="true" strokeWidth={1.5} /> Project details
+          </Link>
+        ) : null}
         <Link href={projectCreationHref(current)} className={choice} onClick={() => setOpen(false)}>
           <FolderPlus className="size-4 shrink-0" aria-hidden="true" strokeWidth={1.5} /> Create project
         </Link>
