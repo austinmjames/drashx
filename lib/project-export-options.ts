@@ -1,0 +1,74 @@
+import {
+  DEFAULT_HARDCOVER_TRIM_INDEX,
+  KDP_HARDCOVER_TRIMS,
+  type HardcoverMarginPreset,
+} from "./print";
+
+export type ExportBook = { id: number; title: string; chapterCount: number; sort: number; work: number; language: string };
+export const EXPORT_FIELDS = ["title", "subtitle", "author", "translator", "edition", "publisher", "year", "copyrightHolder", "isbn", "rights"] as const;
+export type ExportFields = Record<typeof EXPORT_FIELDS[number], string>;
+
+export type ExportOptions = {
+  trim: number;
+  margins: HardcoverMarginPreset;
+  original: boolean;
+  translation: boolean;
+  commentary: boolean;
+  annotatedOnly: boolean;
+  range: "project" | "book" | "chapters";
+  book: number;
+  start: number;
+  end: number;
+  verseColumns: 1 | 2;
+  commentaryColumns: 1 | 2;
+  footnoteColumns: 1 | 2;
+  sidenotes: boolean;
+  front: boolean;
+  back: boolean;
+  appendix: boolean;
+  fields: ExportFields;
+};
+
+export function defaultsForExport(title: string, books: ExportBook[]): ExportOptions {
+  return {
+    trim: DEFAULT_HARDCOVER_TRIM_INDEX, margins: "standard",
+    original: true, translation: true, commentary: true, annotatedOnly: false,
+    range: "project", book: books[0]?.id ?? 0, start: 1, end: 1,
+    verseColumns: 1, commentaryColumns: 2, footnoteColumns: 2, sidenotes: true,
+    front: true, back: true, appendix: true,
+    fields: { title, subtitle: "", author: "", translator: "", edition: "", publisher: "", year: "", copyrightHolder: "", isbn: "", rights: "" },
+  };
+}
+
+export function parseExportOptions(value: unknown, books: ExportBook[]): ExportOptions | string {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return "Choose export settings.";
+  const input = value as Record<string, unknown>;
+  const bool = ["original", "translation", "commentary", "annotatedOnly", "sidenotes", "front", "back", "appendix"] as const;
+  if (bool.some(key => typeof input[key] !== "boolean")) return "Choose valid content options.";
+  if (!input.original && !input.translation && !input.commentary) return "Turn on at least one content option.";
+  if (!Number.isInteger(input.trim) || !KDP_HARDCOVER_TRIMS[input.trim as number]) return "Choose a hardcover trim.";
+  if (input.margins !== "standard" && input.margins !== "minimal") return "Choose a margin preset.";
+  if (input.range !== "project" && input.range !== "book" && input.range !== "chapters") return "Choose a range.";
+  if (input.range !== "project" && !books.some(book => book.id === input.book)) return "Choose a book from this project.";
+  if (input.range === "chapters") {
+    const limit = books.find(book => book.id === input.book)?.chapterCount ?? 0;
+    if (!Number.isInteger(input.start) || !Number.isInteger(input.end) || (input.start as number) < 1 ||
+        (input.end as number) > limit || (input.start as number) > (input.end as number)) return "Enter a valid first and last chapter.";
+  }
+  if (["verseColumns", "commentaryColumns", "footnoteColumns"].some(key => input[key] !== 1 && input[key] !== 2)) return "Choose one or two columns.";
+  if (!input.fields || typeof input.fields !== "object" || Array.isArray(input.fields)) return "Enter valid title-page fields.";
+  const meta = input.fields as Record<string, unknown>;
+  if (EXPORT_FIELDS.some(key => typeof meta[key] !== "string" || meta[key].length > (key === "rights" ? 2000 : 250))) return "Shorten the title or copyright fields.";
+  return {
+    trim: input.trim as number, margins: input.margins,
+    original: input.original as boolean, translation: input.translation as boolean, commentary: input.commentary as boolean,
+    annotatedOnly: input.annotatedOnly as boolean, range: input.range,
+    book: typeof input.book === "number" ? input.book : 0,
+    start: typeof input.start === "number" ? input.start : 1,
+    end: typeof input.end === "number" ? input.end : 1,
+    verseColumns: input.original && input.translation ? input.verseColumns as 1 | 2 : 1,
+    commentaryColumns: input.commentaryColumns as 1 | 2, footnoteColumns: input.footnoteColumns as 1 | 2,
+    sidenotes: input.sidenotes as boolean, front: input.front as boolean, back: input.back as boolean, appendix: input.appendix as boolean,
+    fields: Object.fromEntries(EXPORT_FIELDS.map(key => [key, (meta[key] as string).trim()])) as ExportFields,
+  };
+}

@@ -130,6 +130,12 @@ async function ProjectDetail({
         ) : null}
       </div>
 
+      {attached.length > 0 && (
+        <Link href={`/projects/${slug}/export`} className="hidden min-h-11 w-fit items-center rounded-full border border-border-control px-4 text-sm md:inline-flex">
+          Export hardcover PDF
+        </Link>
+      )}
+
       {error ? (
         <p className="text-sm text-red-700 dark:text-red-400">
           {error === "forbidden"
