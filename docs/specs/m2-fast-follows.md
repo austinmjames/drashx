@@ -171,7 +171,7 @@ These were not separate items in the previous roadmap. Each one is backlog.
 
 ## #062 — Static user guide for core workflows
 
-`[2][p4] [Backlog] #062 (x1): Static user guide for core workflows`
+`[2][p4] [Done:2026-12-15] #062 (x1): Static user guide for core workflows`
 
 **Scope.** Create a static/markdown User Guide documentation page covering core reader and workspace workflows.
 

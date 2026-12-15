@@ -43,7 +43,7 @@
 [2][p3] [Backlog] #059 (x1): Follow and unfollow from public profiles
 [2][p3] [Backlog] #060 (x1): Invite a user to a project from profile
 [2][p3] [Backlog] #061 (x1): Rename original-size toggle to translation size
-[2][p4] [Backlog] #062 (x1): Static user guide for core workflows
+[2][p4] [Done:2026-12-15] #062 (x1): Static user guide for core workflows
 [2][p4] [Backlog] #063 (x1): Static keyboard shortcut guide page
 [2][p4] [Backlog] #064 (x1): Link both guides from Need Help
 [2][p4] [Backlog] #065 (x1): Remove inline shortcut hint labels

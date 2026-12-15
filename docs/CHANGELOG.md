@@ -5,6 +5,7 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 ## December 15, 2026
 
 ### Reader, project studio, and QA
+- [#19](https://github.com/austinmjames/drashx/pull/19): Published the User Guide for the shared reader, top-bar project menu, same-passage creation, translation editing and commentary permissions. Help-menu links remain separate.
 - The home page shows Start writing to reopen the last authorized project and passage in this browser. View-only members see Open project; people without a project see Start a project.
 - Simplified the top bar to the DX mark, verse search, and an icon-led projects dropdown with switching and creation. Desktop retains a separate Profile icon for account options. Reader chapter and view settings stay in their own toolbar.
 - Unified the scripture and commentary reader: both use the same chapter picker, preferences and Hebrew/Greek presentation. Selecting a verse applies only a subtle gray background and opens commentary. The inline pencil stays next to English for authorized editors. The separate Public reader option is gone; existing passage links work, and users without a project can create one from the selected verse.
@@ -32,5 +33,5 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 - Align the public privacy copy with retired library personalization in a separately reviewed legal update. This catalog change does not amend the legal text or trigger re-acceptance.
 
 - [#93](https://github.com/austinmjames/drashx/pull/93): Reconcile stacked export against the new reader. Export must require explicit book choices from the available catalog, keep legacy saved picks, and never default an empty selection to the full catalog. Facing layouts and further print acceptance are separate.
-- [#19](https://github.com/austinmjames/drashx/pull/19): Update and test the User Guide against the shipped reader, catalog, and project flow before publishing; do not teach the retired picker.
+- Help-menu links and the keyboard shortcut guide are separate work (#063 and #064).
 - Continue the remaining site-wide design review. Public corpus imports, expanded release media/brand distribution, and the remaining advanced commentary/export acceptance are separate work.
