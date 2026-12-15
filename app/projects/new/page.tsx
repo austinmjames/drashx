@@ -1,10 +1,15 @@
+import { ArrowLeft, FolderPlus } from "lucide-react";
+import { accountButtonClass, accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
+import { LegalFormError } from "@/app/components/legal-form-error";
+import { Skeleton } from "@/app/components/skeleton";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { createProject } from "@/app/actions/projects";
 import { NotConfigured } from "@/app/components/not-configured";
-import { BookPicker, type CatalogBook } from "@/app/projects/book-picker";
 import { supabaseEnv } from "@/lib/supabase/env";
+import { projectCreationHref } from "@/lib/project-passage";
+import { projectCreationPassage } from "@/lib/project-creation-passage";
 import { currentUser } from "@/lib/supabase/server";
 
 export default function NewProjectPage({
@@ -13,7 +18,7 @@ export default function NewProjectPage({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   return (
-    <Suspense fallback={<main className="mx-auto w-full max-w-2xl px-6 py-16">Loading…</main>}>
+    <Suspense fallback={<main className="mx-auto flex w-full max-w-2xl flex-col gap-6 px-4 py-8 sm:px-6 sm:py-16" aria-busy="true"><Skeleton className="h-11 w-40" /><Skeleton className="h-20 w-full" /><Skeleton className="h-24 w-full" /></main>}>
       <NewProject searchParams={searchParams} />
     </Suspense>
   );
@@ -32,61 +37,35 @@ async function NewProject({
       </main>
     );
   }
-  const { supabase, user } = await currentUser();
-  if (!supabase || !user) redirect("/login?next=/projects/new");
-
-  const { data: works } = await supabase.from("works").select("id, title, sort_order").order("sort_order");
-  const { data: books } = await supabase
-    .from("books")
-    .select("id, title, osis_code, sort_order, work_id")
-    .order("sort_order");
-  const catalog: CatalogBook[] = (books ?? []).map((book) => ({
-    id: book.id as number,
-    title: book.title as string,
-    osisCode: book.osis_code as string,
-    sortOrder: book.sort_order as number,
-    workId: book.work_id as number,
-    workTitle: (works ?? []).find((work) => work.id === book.work_id)?.title ?? "Books",
-  }));
+  const { user } = await currentUser();
+  const from = projectCreationPassage(params.book, params.chapter, params.v);
+  if (!user) redirect(`/login?next=${encodeURIComponent(projectCreationHref(from))}`);
 
   return (
-    <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 px-6 py-16">
-      <h1 className="text-2xl font-semibold">New project</h1>
-      <div className="flex flex-col gap-3 md:hidden">
-        <p className="text-sm text-fg-secondary">Create projects on a tablet or desktop.</p>
-        <Link href="/projects" className="inline-flex min-h-11 w-fit items-center underline">Back to projects</Link>
-      </div>
-      {params.error === "invalid" ? (
-        <p className="hidden text-sm text-red-700 md:block dark:text-red-400">Add a name and choose at least one book.</p>
-      ) : null}
-      {params.error === "save" ? (
-        <p className="hidden text-sm text-red-700 md:block dark:text-red-400">The project could not be saved.</p>
-      ) : null}
-      <form action={createProject} className="hidden flex-col gap-4 md:flex">
-        <label className="flex flex-col gap-1 text-sm">
-          Name
-          <input
-            name="title"
-            required
-            className="rounded border border-zinc-300 px-3 py-2 dark:border-zinc-700 dark:bg-zinc-950"
-          />
-        </label>
-        <label className="flex flex-col gap-1 text-sm">
-          Description
-          <textarea
-            name="description"
-            rows={3}
-            className="rounded border border-zinc-300 px-3 py-2 dark:border-zinc-700 dark:bg-zinc-950"
-          />
-        </label>
-        <BookPicker books={catalog} selected={["Gen", "Matt"]} />
-        <button
-          type="submit"
-          className="w-fit rounded bg-zinc-900 px-4 py-2 text-sm text-white dark:bg-zinc-100 dark:text-zinc-900"
-        >
-          Create project
-        </button>
-      </form>
+    <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-5 px-4 py-8 sm:px-6 sm:py-16">
+      <Link href="/projects" className={`${accountSecondaryButtonClass} w-fit`}>
+        <ArrowLeft aria-hidden="true" className="size-4" /> Back to projects
+      </Link>
+      <h1 className="font-display text-[28px] font-semibold">New project</h1>
+      {params.error === "invalid" ? <LegalFormError>Enter a project name.</LegalFormError> : null}
+      {params.error === "save" ? <LegalFormError>The project could not be saved. Please try again.</LegalFormError> : null}
+        <form action={createProject} className="flex flex-col gap-4">
+          {from && <>
+            <input type="hidden" name="book" value={from.book} />
+            <input type="hidden" name="chapter" value={from.chapter} />
+            {from.verse && <input type="hidden" name="v" value={from.verse} />}
+          </>}
+          <label className="grid gap-1 text-sm font-medium">
+            Project name
+            <input name="title" required className={accountControlClass} />
+          </label>
+          <label className="grid gap-1 text-sm font-medium">
+            Description (optional)
+            <textarea name="description" rows={3} className={`${accountControlClass} py-2`} />
+          </label>
+          <p className="text-sm text-fg-secondary">Use any available book in your project. Choose what to include when you export.</p>
+          <button className={`${accountButtonClass} w-fit`} type="submit"><FolderPlus aria-hidden="true" className="size-4" /> Create project</button>
+        </form>
     </main>
   );
 }

@@ -10,7 +10,7 @@ import { KDP_HARDCOVER_TRIMS, hardcoverPreset } from "../lib/print";
 async function main() {
   const genesis = {id:1,title:"Genesis",chapterCount:50,sort:1,work:1,language:"he"};
   const matthew = {id:2,title:"Matthew",chapterCount:28,sort:2,work:2,language:"grc"};
-  const options = defaultsForExport("Test Book",[genesis,matthew]);
+  const options = defaultsForExport("Test Book", [genesis.id, matthew.id]);
   const chapters: ExportData["chapters"] = [
     {book:genesis,number:1,verses:[{
       label:"1",original:"בְּרֵאשִׁית בָּרָא אֱלֹהִים",translation:"In the beginning {{fn:7}}.",
@@ -32,6 +32,9 @@ async function main() {
   };
   assert.equal(parseExportOptions({...options,original:false,commentary:false,translation:false},[genesis]),"Turn on at least one content option.");
   assert.equal(parseExportOptions({...options,range:"chapters",book:1,start:40,end:55},[genesis]),"Enter a valid first and last chapter.");
+  assert.equal(parseExportOptions({...options,bookIds:[]},[genesis,matthew]), "Choose the books you want to export.");
+  assert.equal(parseExportOptions({...options,bookIds:[999]},[genesis,matthew]), "Choose the books you want to export.");
+  assert.deepEqual(parseExportOptions(options,[genesis,matthew]),options);
   let sections = sectionsForPrint(data, options);
   assert.equal(sections.length, 5);
   assert.ok(sections[3].blocks.some(b=>b.html.includes('dir="rtl"')));

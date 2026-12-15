@@ -57,7 +57,7 @@ Base English is global, not per project:
 
 `work_base_translations` points at that edition. `verse_translations` holds its text. Hebrew verse numbers follow the Leningrad Codex and JPS, which differ from some Protestant numbers in the Writings. That shows up when the full Tanakh is imported, not in Genesis.
 
-A **project** has a slug, an owner, and members. `project_books` says which books it includes, so one project can be a single gospel or a set. `project_verse_translations` is the editable English, copied from the base by `seed_project_book` and then left alone on later seeds so edits are not overwritten.
+A **project** has a slug, an owner, and members. Membership controls access to project writing, not which public book can be opened. Historical `project_books` rows are preserved for compatibility with export preferences, but are not a reader gate. Project English uses the base unless there is a saved override; existing overrides are preserved across reseeds.
 
 Commentary rows belong to one verse in one project:
 

@@ -1,3 +1,4 @@
+import { projectBookTaxonomy } from "@/app/projects/new/project-book-taxonomy";
 import { currentUser } from "@/lib/supabase/server";
 import type { ExportBook, ExportOptions } from "./project-export-options";
 
@@ -22,8 +23,8 @@ function optional<T>(result: Result, fallback: T): T {
 }
 
 type BookJoin = {
-  id: number; title: string; sort_order: number; work_id: number;
-  works: { language_code: string; sort_order: number };
+  id: number; title: string; slug: string; osis_code: string; sort_order: number; work_id: number;
+  works: { title: string; language_code: string; sort_order: number };
   chapters: { number: number }[];
 };
 
@@ -38,13 +39,22 @@ export async function loadExportProject(slug: string) {
   if (!project) return { kind: "missing" } as const;
   const member = data<{ role: string } | null>(await supabase.from("project_members").select("role").eq("project_id", project.id).eq("user_id", user.id).maybeSingle());
   if (!member) return { kind: "missing" } as const;
-  const links = data<{ books: BookJoin }[]>(await supabase.from("project_books").select("books!inner(id,title,sort_order,work_id,works!inner(language_code,sort_order),chapters(number))").eq("project_id", project.id));
-  const books = links.map(({books: b}) => ({
+  const [catalog, legacy] = await Promise.all([
+    supabase.from("books").select("id,title,slug,osis_code,sort_order,work_id,works!inner(title,language_code,sort_order),chapters!inner(number)"),
+    supabase.from("project_books").select("book_id").eq("project_id", project.id),
+  ]);
+  const available = data<BookJoin[]>(catalog);
+  const books = available.map(b => ({
     id: b.id, title: b.title, sort: b.works.sort_order * 1000 + b.sort_order, work: b.work_id,
     language: b.works.language_code,
     chapterCount: (b.chapters ?? []).reduce((max, chapter) => Math.max(max, chapter.number), 0),
-  })).sort((a,b) => a.sort - b.sort || a.id - b.id);
-  return { kind: "ok", supabase, project, books, canEdit: hasSettings && (member.role === "owner" || member.role === "editor") } as const;
+  })).filter(book => book.chapterCount > 0).sort((a,b) => a.sort - b.sort || a.id - b.id);
+  const ids = new Set(books.map(b => b.id));
+  const taxonomy = projectBookTaxonomy(available.filter(b => ids.has(b.id)).map(b => ({
+    id: b.id, title: b.title, slug: b.slug, osisCode: b.osis_code, sortOrder: b.sort_order, workId: b.work_id, workTitle: b.works.title,
+  })));
+  const legacyIds = data<{ book_id: number }[]>(legacy).map(row => row.book_id).filter(id => ids.has(id));
+  return { kind: "ok", supabase, project, books, taxonomy, legacyIds, canEdit: hasSettings && (member.role === "owner" || member.role === "editor") } as const;
 }
 
 type NoteRow = PrintNote & { verse_id: number; sort_order: number };
@@ -89,7 +99,8 @@ async function getChapter(db: DB, project: number, chapter: { id: number; number
 }
 
 export async function loadExportData(db: DB, project: {id: number; title: string}, books: ExportBook[], options: ExportOptions): Promise<ExportData> {
-  const picked = options.range === "project" ? books : books.filter(b => b.id === options.book);
+  const selected = new Set(options.range === "project" ? options.bookIds : [options.book]);
+  const picked = books.filter(b => selected.has(b.id));
   const workIds = [...new Set(picked.map(b => b.work))];
   let base = new Map<number, number>();
   const chapters: {id: number; number: number; book: ExportBook}[] = [];

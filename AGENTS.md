@@ -44,6 +44,8 @@ Detailed Scope, Acceptance, and Schema live in one file per milestone:
 
 When implementing an `#ID`, read only its matching `docs/specs/m<milestone>-*.md` file.
 
+Keep `docs/CHANGELOG.md` current for GrokBot: capture shipped behavior, linked PRs, verification, and any handoff. Mark open work as open and reconcile matching roadmap/spec entries. Run a full QA and Material 3 design review every 20 main merges in addition to per-release checks.
+
 Pull request descriptions and comments stay under five concise bullet lines: the `#ID`, the files changed, and the test or build verification.
 
 ---
@@ -52,7 +54,7 @@ Pull request descriptions and comments stay under five concise bullet lines: the
 
 Violating a product rule below fails review. Do not improvise around these. The no-hex rule is a ratchet: it blocks new violations and does not fail CI on code that already exists.
 
-1. **Strict Monochrome UI:** Zero decorative colors and zero brand red anywhere on surfaces, headers, buttons, borders, or badges. Semantic colors (`--status-confirm`, `--status-warning`, `--status-error`) are permitted **only** on `16px` (`1.5px` stroke) Lucide status icons. Never use colored background fills or colored text for toasts, banners, or status pills. Highlights and diffs are monochrome: specify them with weight, underline, or a tint from tokens, not a hue.
+1. **Material 3:** Use the [Material 3 design system](https://m3.material.io/) for application surfaces, controls, type, and navigation. Blue is primary; use paired on-colors and softer container roles instead of decorating every control. Keep the DX monogram and the verse-selection background neutral. Semantic status colors remain icon-only with text labels. Keep the existing marketing homepage design until the rest of the listed work is finished.
 2. **No new raw colors in components (ratchet):** Do not add raw hex literals, `rgb()`/`hsl()`, Tailwind palette utilities (`bg-zinc-*`, `text-red-*`, `bg-green-*`), or component-local `dark:` color overrides in `app/` components. Consume semantic CSS variables / `@theme inline` utilities. This is a baseline, not a hard CI failure on existing code: a pull request may not add new violations. Exempt `next/og` image routes, print CSS, and `app/globals.css`.
 3. **Brand mark (R2h):** The brand is the DX monogram only (`DxMonogram`). Do not add a wordmark, and do not render one in a header, lockup, email, or OG image. Use Dark DX on light surfaces (`#FFFFFF`/`#FAFAFA`) and White DX on dark surfaces (`#09090B`/`#18181B`). Clear space: `0.25x` height; minimum sizes: `16px` favicon, `20px` UI header, `0.25in` print.
 4. **No Casual Social Mechanics:** Never build "like" buttons, upvote counters, or youth-group framing. DrashX is a scholarly peer-to-peer reading, commentary, and bookmaking workspace.
@@ -72,83 +74,14 @@ Violating a product rule below fails review. Do not improvise around these. The 
 Define semantic tokens once under `:root` and `.dark`, and map them via `@theme inline` so utilities (`bg-canvas`, `text-fg-primary`, `border-border-control`, etc.) flip automatically on `.dark` without `dark:` utility duplication.
 
 ### Token Rules & Contrast Guardrails
-- **Light Elevated Secondary Text:** `--text-secondary` (`#71717A`) falls to `4.40:1` on `--bg-surface-elevated` (`#F4F4F5`). Always use `text-fg-secondary-elevated` (`#52525B`, `7.03:1`) for metadata/labels rendered atop light elevated backgrounds.
-- **Interactive Control Borders (WCAG 1.4.11):** `--border-subtle` and `--border-strong` are decorative (`1.00:1–1.91:1`). Always use `--border-control` (`#71717A`, `>=3.08:1` on every Light and Dark surface) on inputs, checkboxes, switches, and outline pill buttons.
-- **Dark Elevated Divider Ban:** Never apply `--border-subtle` (`#27272A`) on Dark `--bg-surface-elevated` (`#27272A`)—it is `1.00:1` (invisible). Use `--border-strong` (`#3F3F46`) for decorative edges or `--border-control` (`#71717A`) for controls.
-- **Icon-Only Status Tokens:** `--status-confirm`, `--status-warning`, and `--status-error` clear `3.0:1` for graphical icons on inverted monochrome toasts (`#18181B` in Light, `#FFFFFF` in Dark) but must never color text or fills.
-- **Monochrome highlights and diffs:** Selection, the active verse, and text diffs use weight, underline, or a tint from tokens (`--highlight-selection`, `--highlight-active-verse`). Do not give them a hue. Hex in the token block below belongs in `app/globals.css`, which is exempt from the no-hex ratchet.
 
-```css
-/* app/globals.css */
-@import "tailwindcss";
-@custom-variant dark (&:where(.dark, .dark *));
+- See [the design rollout](docs/DESIGN.md) and the live tokens in `app/globals.css`. Use the corresponding on-color for filled roles and neutral surface roles for large reading areas.
+- Normal text and control text must clear 4.5:1 against their assigned surface; interactive outlines and meaningful icons require at least 3:1. Decorative borders are not required to convey meaning.
+- Reading selection stays neutral, with no outer border or mandatory indicator hue. Only semantic status icons use red, green, or orange.
+- Keep prominent or unfamiliar actions labeled. Familiar actions can lead with icons, with an accessible name and a hover hint. Do not rely on hover for touch or keyboard use.
+- Use Material 3 state layers and surface hierarchy instead of decorative Apple-style glass.
 
-:root {
-  --bg-canvas: #ffffff;
-  --bg-rail: #fafafa;
-  --bg-surface: #ffffff;
-  --bg-surface-elevated: #f4f4f5;
-  --bg-inverted: #18181b;
-  --text-primary: #18181b;
-  --text-inverted: #ffffff;
-  --text-secondary: #71717a;
-  --text-secondary-elevated: #52525b;
-  --border-subtle: #e4e4e7;
-  --border-strong: #d4d4d8;
-  --border-control: #71717a;
-  --highlight-selection: rgba(24, 24, 27, 0.10);
-  --highlight-active-verse: #18181b;
-  --focus-ring: #18181b;
-  --status-confirm: #16a34a;
-  --status-warning: #d97706;
-  --status-error: #dc2626;
-  --print-black: #000000;
-}
 
-.dark {
-  --bg-canvas: #09090b;
-  --bg-rail: #18181b;
-  --bg-surface: #18181b;
-  --bg-surface-elevated: #27272a;
-  --bg-inverted: #ffffff;
-  --text-primary: #ffffff;
-  --text-inverted: #18181b;
-  --text-secondary: #a1a1aa;
-  --text-secondary-elevated: #a1a1aa;
-  --border-subtle: #27272a;
-  --border-strong: #3f3f46;
-  --border-control: #71717a;
-  --highlight-selection: rgba(255, 255, 255, 0.14);
-  --highlight-active-verse: #ffffff;
-  --focus-ring: #ffffff;
-}
-
-@theme inline {
-  --color-canvas: var(--bg-canvas);
-  --color-rail: var(--bg-rail);
-  --color-surface: var(--bg-surface);
-  --color-surface-elevated: var(--bg-surface-elevated);
-  --color-inverted: var(--bg-inverted);
-  --color-fg-primary: var(--text-primary);
-  --color-fg-inverted: var(--text-inverted);
-  --color-fg-secondary: var(--text-secondary);
-  --color-fg-secondary-elevated: var(--text-secondary-elevated);
-  --color-border-subtle: var(--border-subtle);
-  --color-border-strong: var(--border-strong);
-  --color-border-control: var(--border-control);
-  --color-highlight-selection: var(--highlight-selection);
-  --color-highlight-active-verse: var(--highlight-active-verse);
-  --color-focus-ring: var(--focus-ring);
-  --color-status-confirm: var(--status-confirm);
-  --color-status-warning: var(--status-warning);
-  --color-status-error: var(--status-error);
-  --font-display: var(--font-arimo), sans-serif;
-  --font-sans: var(--font-geist), system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), monospace;
-  --font-hebrew: var(--font-noto-hebrew), serif;
-  --font-greek: var(--font-noto-serif), "Gentium Plus", serif;
-}
-```
 
 ---
 
@@ -252,14 +185,9 @@ Define semantic tokens once under `:root` and `.dark`, and map them via `@theme 
 
 ### Search (`lib/references.ts`), Registration & Personal Library (R2, R2d, R2e, R2f)
 - `lib/references.ts` resolves English names/abbreviations (`Gen 1:1`, `Gn`, `1 Kgs 2:4`, `Mt 5:3-10`), Sephardi/Ashkenazi transliterations (`Bereishit`, `Bereishis`, `B'reishit`, `Shemos`), Greek transliterations (`Kata Matthaion`), native Hebrew/Greek (`בראשית`, `ΚΑΤΑ ΜΑΘΘΑΙΟΝ`), and Arabic or Hebrew numerals (`בראשית א:א`, including `ט״ו` = 15, `ט״ז` = 16), ignoring case, punctuation, apostrophes, hyphens, pointing, and accents.
-- Non-reference queries search books, chapters, and verses. Matches outside the user's library remain openable with a `"Not in your library"` chip and one-tap **Add to library** pill.
-- **Registration:** Require Full Name, Email, Password, Religion (exact 7 options: `Jewish`, `Catholic`, `Protestant`, `Muslim`, `Latter-day Saint`, `None`, `Other`), and an **unticked-by-default** legal checkbox recording `(user_id, slug, version, accepted_at)` in `legal_acceptances`. Re-prompt on legal version bump; show a skippable one-time prompt for legacy accounts missing name/religion.
-- **Default Library Seeding (`category_religions` -> `user_library_items`):**
-  - `None` / `Other`: Tanakh only (also default for visitors).
-  - `Jewish`: Tanakh + Jewish-tagged corpora as loaded (Talmud, Pirkei Avot, Jewish Apocrypha).
-  - `Catholic` / `Protestant` / `Latter-day Saint`: Tanakh (labeled Old Testament) + New Testament + tradition-tagged corpora (Deuterocanon for Catholic; Book of Mormon + D&C for LDS).
-  - `Muslim`: Quran + Muslim-tagged corpora (Tanakh omitted by default).
-  - Changing religion later *offers* a reset and never silently removes books. Show unloaded categories as `"Coming soon"`.
+- Reference search and the reader apply to all published texts. Use one public Browse texts route, not a separate Library tab or membership toggles. List loaded collections and retain useful direct routes.
+- **Registration:** Require Full Name, Email, Password, and an **unticked-by-default** legal checkbox recording `(user_id, slug, version, accepted_at)` in `legal_acceptances`. Re-prompt on legal version bump; show a skippable one-time prompt to legacy accounts missing a display name. Do not ask for religion to access texts.
+- **Project context:** Reuse one scripture reader. Select a verse to open commentary; add only a neutral gray selection background, with no verse borders or dividers. Offer Create project in commentary when there is no project, and restore that passage after creation. Allow switching projects without changing the passage. Do not require book selection to create a project; choose an explicit range and books during export. Preserve legacy selections and all authorization checks.
 
 ### Word Study Popover (R2b)
 - Trigger on pointer hover or touch tap without navigating away. Read anonymous-readable `verse_tokens` directly (no browser-side morphology parsing).

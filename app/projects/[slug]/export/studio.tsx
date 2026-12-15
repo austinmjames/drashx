@@ -1,17 +1,21 @@
 "use client";
 
+import { ExportBookSelection } from "./book-selection";
+import type { BookChoiceNode } from "@/app/projects/new/project-book-taxonomy";
 import { useEffect, useRef, useState } from "react";
 import { Download, Eye, Save } from "lucide-react";
+import { accountButtonClass, accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
 import { Skeleton } from "@/app/components/skeleton";
 import { KDP_HARDCOVER_TRIMS } from "@/lib/print";
 import { EXPORT_FIELDS, type ExportBook, type ExportOptions } from "@/lib/project-export-options";
 
-const input = "min-h-11 w-full rounded-xl border border-border-control bg-surface px-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring";
-const button = "inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-border-control px-4 font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring disabled:opacity-55";
+const input = accountControlClass;
+const button = `${accountSecondaryButtonClass} disabled:opacity-55`;
+const primary = `${accountButtonClass} disabled:opacity-55`;
 const keys = { title:"Title",subtitle:"Subtitle",author:"Author(s)",translator:"Translator",edition:"Edition",publisher:"Publisher",year:"Year",copyrightHolder:"Copyright holder",isbn:"ISBN",rights:"Rights and acknowledgments" };
 type Preview = { url?: string; count: number; warning?: string; notices: string[]; settings: string };
 
-export function ExportStudio({options, books, canEdit, endpoint}: {options: ExportOptions; books: ExportBook[]; canEdit: boolean; endpoint: string}) {
+export function ExportStudio({options, books, taxonomy, canEdit, endpoint}: {options: ExportOptions; books: ExportBook[]; taxonomy: BookChoiceNode[]; canEdit: boolean; endpoint: string}) {
   const [values,setValues] = useState(options);
   const [preview,setPreview] = useState<Preview>();
   const [pending,setPending] = useState<"save"|"preview">();
@@ -19,9 +23,9 @@ export function ExportStudio({options, books, canEdit, endpoint}: {options: Expo
   const urlRef = useRef<string|undefined>(undefined);
   const requestRef = useRef<AbortController|undefined>(undefined);
   useEffect(() => () => { if (urlRef.current) URL.revokeObjectURL(urlRef.current); requestRef.current?.abort(); },[]);
-  const book = books.find(b => b.id === values.book) ?? books[0];
+  const book = books.find(b => b.id === values.book);
   const validContent = values.original || values.translation || values.commentary;
-  const validRange = values.range !== "chapters" || (values.start >= 1 && values.end >= values.start && values.end <= book.chapterCount);
+  const validRange = values.range === "project" ? values.bookIds.length > 0 : Boolean(book && (values.range !== "chapters" || (values.start >= 1 && values.end >= values.start && values.end <= book.chapterCount)));
   const current = preview?.settings === JSON.stringify(values);
   const set = <K extends keyof ExportOptions>(key: K, value: ExportOptions[K]) => {
     setValues(before => ({...before,[key]:value}));
@@ -74,15 +78,17 @@ export function ExportStudio({options, books, canEdit, endpoint}: {options: Expo
         </label>
         <label className="grid gap-1">Range
           <select className={input} value={values.range} onChange={e=>set("range",e.target.value as ExportOptions["range"])}>
-            <option value="project">Whole project</option><option value="book">One book</option><option value="chapters">Chapter range</option>
+            <option value="project">Selected books</option><option value="book">One book</option><option value="chapters">Chapter range</option>
           </select>
         </label>
+        {values.range === "project" && <ExportBookSelection roots={taxonomy} ids={values.bookIds} onChange={ids=>set("bookIds",ids)} />}
         {values.range !== "project" && <label className="grid gap-1">Book
-          <select className={input} value={book.id} onChange={e=>{ const id=Number(e.target.value); setValues(v=>({...v,book:id,start:1,end:1}));setMessage(""); }}>
+          <select className={input} value={book?.id ?? 0} onChange={e=>{ const id=Number(e.target.value); setValues(v=>({...v,book:id,start:1,end:1}));setMessage(""); }}>
+            <option value={0}>Choose a book</option>
             {books.map(b=><option key={b.id} value={b.id}>{b.title}</option>)}
           </select>
         </label>}
-        {values.range === "chapters" && <div className="grid grid-cols-2 gap-3">
+        {values.range === "chapters" && book && <div className="grid grid-cols-2 gap-3">
           <label className="grid gap-1">First chapter<input className={input} type="number" min="1" max={book.chapterCount} value={values.start || ""} onChange={e=>set("start",Number(e.target.value))}/></label>
           <label className="grid gap-1">Last chapter<input className={input} type="number" min="1" max={book.chapterCount} value={values.end || ""} onChange={e=>set("end",Number(e.target.value))}/></label>
         </div>}
@@ -112,9 +118,9 @@ export function ExportStudio({options, books, canEdit, endpoint}: {options: Expo
         </details>
       </fieldset>
       {!validContent && <p role="status">Turn on at least one content option.</p>}
-      {!validRange && <p role="status">Enter a valid first and last chapter.</p>}
+      {!validRange && <p role="status">{values.range === "project" ? "Choose the books you want to export." : !book ? "Choose a book to export." : "Enter a valid first and last chapter."}</p>}
       <div className="flex flex-wrap gap-2">
-        <button type="button" className={button} disabled={!!pending || !validContent || !validRange} onClick={()=>void request("preview")}><Eye size={16} aria-hidden/>Build preview</button>
+        <button type="button" className={primary} disabled={!!pending || !validContent || !validRange} onClick={()=>void request("preview")}><Eye size={16} aria-hidden/>Build preview</button>
         {canEdit && <button type="button" className={button} disabled={!!pending || !validContent || !validRange} onClick={()=>void request("save")}><Save size={16} aria-hidden/>Save defaults</button>}
       </div>
       <p aria-live="polite">{message}</p>
