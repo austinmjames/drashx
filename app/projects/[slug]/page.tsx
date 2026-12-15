@@ -9,6 +9,7 @@ import {
   updateProject,
 } from "@/app/actions/projects";
 import { BookPicker, type CatalogBook } from "@/app/projects/book-picker";
+import { ProFeaturePrompts } from "@/app/projects/pro-feature-prompts";
 import { CopyLink } from "@/app/components/copy-link";
 import { NotConfigured } from "@/app/components/not-configured";
 import { supabaseEnv } from "@/lib/supabase/env";
@@ -259,6 +260,7 @@ async function ProjectDetail({
           </ul>
         </section>
       ) : null}
+      <ProFeaturePrompts />
     </main>
   );
 }
