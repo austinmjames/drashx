@@ -46,6 +46,7 @@ type WordStudyApi = {
   close: () => void;
   scheduleClose: () => void;
   cancelClose: () => void;
+  restoringFocus: () => boolean;
 };
 
 const WordStudyContext = createContext<WordStudyApi | null>(null);
@@ -97,6 +98,7 @@ export function WordStudy({ children }: { children: ReactNode }) {
   const closeTimer = useRef<number | null>(null);
   const sheet = useSheetMode();
   const triggerRef = useRef<HTMLElement | null>(null);
+  const restoringFocus = useRef(false);
 
   const cancelClose = useCallback(() => {
     if (closeTimer.current != null) window.clearTimeout(closeTimer.current);
@@ -119,7 +121,15 @@ export function WordStudy({ children }: { children: ReactNode }) {
       if (current instanceof HTMLElement && current.closest("[data-word-study]")) triggerRef.current = current;
       return;
     }
-    triggerRef.current?.focus();
+    const trigger = triggerRef.current;
+    triggerRef.current = null;
+    if (!trigger?.isConnected) return;
+    restoringFocus.current = true;
+    try {
+      trigger.focus({ preventScroll: true });
+    } finally {
+      restoringFocus.current = false;
+    }
   }, [active]);
 
   useEffect(() => {
@@ -189,6 +199,7 @@ export function WordStudy({ children }: { children: ReactNode }) {
     close,
     scheduleClose,
     cancelClose,
+    restoringFocus: () => restoringFocus.current,
   };
 
   return (
@@ -277,7 +288,7 @@ function WordButton({
       lang={lang}
       aria-expanded={selected}
       aria-controls={selected ? "word-study-popover" : undefined}
-      className={`inline cursor-pointer border-0 bg-transparent p-0 text-inherit font-[inherit] text-[length:inherit] leading-[inherit] touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring ${selected ? "rounded-sm bg-highlight-selection" : ""}`}
+      className={`inline cursor-pointer border-0 p-0 text-inherit font-[inherit] text-[length:inherit] leading-[inherit] touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring ${selected ? "rounded-sm bg-highlight-selection" : "bg-transparent"}`}
       onPointerEnter={(event) => {
         if (event.pointerType !== "mouse") return;
         openFrom(event.currentTarget);
@@ -297,7 +308,7 @@ function WordButton({
         else openFrom(element);
       }}
       onFocus={(event) => {
-        if (!event.currentTarget.matches(":focus-visible")) return;
+        if (study.restoringFocus() || !event.currentTarget.matches(":focus-visible")) return;
         openFrom(event.currentTarget);
       }}
       onBlur={(event) => {
