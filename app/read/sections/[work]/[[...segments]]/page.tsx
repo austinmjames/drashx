@@ -70,7 +70,7 @@ async function WorkSection({params,searchParams}: {params: Promise<Params>; sear
       {result.children.length > 0 && (
         <section aria-labelledby="nested-sections">
           <h2 id="nested-sections" className="mb-2 text-xl font-semibold">Sections</h2>
-          <ul className="divide-y divide-border-subtle border-y border-border-subtle">
+          <ul className="divide-y divide-border-subtle rounded-2xl bg-md-surface-container p-2">
             {result.children.map(child => (
               <li key={child.id}>
                 <Link className={`${tapLink} flex w-full justify-between gap-3`} href={sectionReaderHref(work,[...segments,child.slug])}>

@@ -32,7 +32,7 @@ async function SectionWorks() {
       {result.kind === "unconfigured" ? <StatusNotice tone="warning">The section catalog is not configured.</StatusNotice> :
         result.kind === "unavailable" ? <StatusNotice tone="error">The section catalog is unavailable. Try again later.</StatusNotice> :
         result.works.length ? (
-          <ul className="divide-y divide-border-strong rounded-2xl border border-border-strong bg-surface-elevated p-1.5">
+          <ul className="divide-y divide-border-strong rounded-2xl bg-md-surface-container p-1.5">
             {result.works.map(work => (
               <li key={work.id}>
                 <Link className="flex min-h-11 min-w-0 items-center gap-3 rounded-xl px-2 py-2 [overflow-wrap:anywhere] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring" href={sectionReaderHref(work.slug)}>

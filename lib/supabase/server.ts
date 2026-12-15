@@ -1,5 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
+import { connection } from "next/server";
 import { cache } from "react";
 import { supabaseEnv } from "./env";
 
@@ -7,6 +8,8 @@ export async function createClient() {
   const { url, key, configured } = supabaseEnv();
   if (!configured) return null;
 
+  // Session expiry is request-time data, including during a link prefetch.
+  await connection();
   const cookieStore = await cookies();
   return createServerClient(url, key, {
     cookies: {
