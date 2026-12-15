@@ -1,3 +1,5 @@
+import { currentReaderProjects } from "@/lib/reader-projects";
+import { publicPassageHref } from "@/lib/project-passage";
 import { StatusNotice } from "@/app/components/status-notice";
 import { ArrowDown, ArrowUp, Check, ChevronDown, FilePenLine, MessageCircle, Pencil, RotateCcw, Save, Trash2, UserRound } from "lucide-react";
 import { accountButtonClass, accountControlClass, accountSecondaryButtonClass, ProfileInitials } from "@/app/components/account-fields";
@@ -11,7 +13,7 @@ import { loadChapter } from "@/lib/scripture";
 import { ReferencePreview } from "./reference-preview";
 import { writeCommentary } from "./actions";
 import { StudioActionForm, StudioEditor } from "./studio-editor";
-import { StudioShell, VerseSelect } from "./studio-shell";
+import { StudioShell, VerseCard } from "./studio-shell";
 import { mutateStudio, type StudioResult } from "./studio-actions";
 import { commentaryContext, commentaryHref, type CommentaryRoute } from "./context";
 
@@ -179,15 +181,15 @@ function Footnotes({ notes, anchor }: { notes: Footnote[]; anchor: string }) {
   )}</ol>;
 }
 
-export default function ProjectCommentaryPage(props: { params: Promise<CommentaryRoute>; searchParams: Promise<{ error?: string; edit?: string; verse?: string }> }) {
+export default function ProjectCommentaryPage(props: { params: Promise<CommentaryRoute>; searchParams: Promise<{ error?: string; edit?: string; verse?: string; v?: string }> }) {
   return <Suspense fallback={<main aria-busy="true"><ReaderSkeleton /></main>}><ProjectCommentary {...props} /></Suspense>;
 }
 
-async function ProjectCommentary({ params, searchParams }: { params: Promise<CommentaryRoute>; searchParams: Promise<{ error?: string; edit?: string; verse?: string }> }) {
+async function ProjectCommentary({ params, searchParams }: { params: Promise<CommentaryRoute>; searchParams: Promise<{ error?: string; edit?: string; verse?: string; v?: string }> }) {
   const route = await params;
-  const { error, edit, verse: requestedVerse } = await searchParams;
+  const { error, edit, verse: requestedVerse, v } = await searchParams;
   const { supabase, user, project, book, chapter, catalog, number, canEdit, isOwner } = await commentaryContext(route);
-  const loaded = await loadChapter(catalog.osis, number, [catalog.slug]);
+  const [loaded, projects] = await Promise.all([loadChapter(catalog.osis, number), currentReaderProjects()]);
   if (!loaded) notFound();
   const notesForm = writeCommentary.bind(null, route);
   const studio = mutateStudio.bind(null, route);
@@ -216,7 +218,7 @@ async function ProjectCommentary({ params, searchParams }: { params: Promise<Com
     const verseId = ids.get(verse.osisId) as number | undefined;
     const notes = (translationsNotes?.data ?? []).filter((note) => note.verse_id === verseId);
     const projectEnglish = (translations?.data ?? []).find((entry) => entry.verse_id === verseId);
-    const english = projectEnglish?.body ?? verse.translation;
+    const english = projectEnglish?.is_edited ? projectEnglish.body : verse.translation;
     const remaining = notes.filter((note) => !english.includes(`{{fn:${note.sort_order}}}`));
     const section = sections?.data?.find((row) => row.title === verse.parashah);
     const portion = portions?.data?.find((row) => row.section_id === section?.id) ?? null;
@@ -274,37 +276,40 @@ async function ProjectCommentary({ params, searchParams }: { params: Promise<Com
         </article>;
       })}
     </>;
-    return <article key={verse.osisId} id={verse.osisId} className="grid scroll-mt-32 gap-3 border-t border-border-strong py-4">
+    const translation = <p lang="en" className="scripture-en whitespace-pre-wrap wrap-anywhere">
+      <Text text={english} anchor={verse.osisId} notes={notes} />
+      {remaining.map(note => <FootnoteMarker key={note.sort_order} number={note.sort_order} anchor={verse.osisId} />)}
+    </p>;
+    return <div key={verse.osisId} id={`verse-number-${verse.number}`} className="my-3 grid scroll-mt-40 gap-3">
       {verseId && <span id={`verse-${verseId}`} className="scroll-mt-32" />}
       {section && <Intro intro={portion} action={notesForm} kind="parashah" label={`${section.title} introduction`} section={section.title} canEdit={canEdit} />}
-      <div className="flex flex-wrap items-center gap-2"><VerseSelect id={verse.osisId} label={`${verse.number}`} /></div>
-      {verse.original && <p lang={loaded.direction === "rtl" ? "he" : "grc"} dir={loaded.direction}
-        className={loaded.direction === "rtl" ? "scripture-he wrap-anywhere" : "scripture-grc wrap-anywhere"}>{verse.original}</p>}
-      <div className="relative grid min-w-0 gap-2">
-        <p lang="en" className={`scripture-en whitespace-pre-wrap wrap-anywhere ${canEdit && verseId ? "min-h-11 pe-12" : ""}`}>
-          <Text text={english} anchor={verse.osisId} notes={notes} />
-          {remaining.map(note => <FootnoteMarker key={note.sort_order} number={note.sort_order} anchor={verse.osisId} />)}
-        </p>
-        {canEdit && verseId && <StudioEditor key={verseId} action={studio} op="translation" verse={verseId}
+      <VerseCard id={verse.osisId} label={String(verse.number)}>
+        {verse.original && <p lang={loaded.direction === "rtl" ? "he" : "grc"} dir={loaded.direction}
+          className={loaded.direction === "rtl" ? "scripture-he wrap-anywhere" : "scripture-grc wrap-anywhere"}>{verse.original}</p>}
+        {canEdit && verseId ? <StudioEditor key={verseId} action={studio} op="translation" verse={verseId}
           value={english} footnotes={notes} edited={projectEnglish?.is_edited}
           open={edit === String(verseId) || (edit === "first" && loaded.verses[0]?.osisId === verse.osisId)}
-          label={`Edit translation for verse ${verse.number}`} />}
+          label={`Edit translation for verse ${verse.number}`}>
+          {translation}
+        </StudioEditor> : translation}
         <Footnotes notes={notes} anchor={verse.osisId} />
-      </div>
-    </article>;
+      </VerseCard>
+    </div>;
   });
-  const initial = loaded.verses.find(v => String(ids.get(v.osisId)) === (requestedVerse ?? edit))?.osisId ?? loaded.verses[0]?.osisId ?? "";
+  const verseNumber = v && /^[1-9][0-9]{0,3}$/.test(v) ? Number(v) : undefined;
+  const initial = loaded.verses.find(row => verseNumber != null ? row.number === verseNumber : String(ids.get(row.osisId)) === (requestedVerse ?? edit))?.osisId ?? loaded.verses[0]?.osisId ?? "";
   return <main className="mx-auto w-full max-w-7xl space-y-5 px-4 py-6 sm:px-6">
-    <Link href={`/projects/${encodeURIComponent(route.slug)}`} className={control}>Back to {project.title}</Link>
+    <Link href={`/projects/${encodeURIComponent(route.slug)}`} className={`${control} max-w-full`}><span className="min-w-0 truncate">Back to {project.title}</span></Link>
     <h1 className="font-display text-3xl font-semibold tracking-tight">{loaded.title} {number}</h1>
     <p className="text-sm text-fg-secondary">Project reader. Select a verse to see its commentary.</p>
     <nav aria-label="Chapters" className="flex flex-wrap gap-2">
       {loaded.prev && <Link className={control} href={commentaryHref({ ...route, book: loaded.prev.slug, chapter: String(loaded.prev.chapter) })}>Previous chapter</Link>}
       {loaded.next && <Link className={control} href={commentaryHref({ ...route, book: loaded.next.slug, chapter: String(loaded.next.chapter) })}>Next chapter</Link>}
-      <Link className={control} href={`/read/${loaded.slug}/${number}`}>Open public reader</Link>
+      <Link className={control} href={publicPassageHref(loaded.slug, number, verseNumber)}>Open public reader</Link>
     </nav>
     {(error || loadedError) && <StatusNotice tone={error ? "error" : "warning"}>{error || "Some project content could not be loaded."}</StatusNotice>}
-    <StudioShell initial={initial} panels={panels} reader={<>
+    <StudioShell initial={initial} panels={panels} projects={projects} project={route.slug} book={loaded.slug} chapter={number}
+      numbers={Object.fromEntries(loaded.verses.map(verse => [verse.osisId, verse.number]))} reader={<>
       <Intro intro={projectIntro.data} action={notesForm} kind="project" label="Project introduction" canEdit={canEdit} />
       {number === 1 && <Intro intro={bookIntro?.data ?? null} action={notesForm} kind="book" label="Book introduction" canEdit={canEdit} />}
       <Intro intro={chapterIntro.data} action={notesForm} kind="chapter" label="Chapter introduction" canEdit={canEdit} />

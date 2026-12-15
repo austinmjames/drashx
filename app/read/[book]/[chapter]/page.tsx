@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { JsonLd } from "@/app/components/json-ld";
 import { absoluteUrl, bookData, breadcrumbsData, chapterSeo, publicMetadata } from "@/lib/public-seo";
 import { ReaderSkeleton } from "@/app/components/reader-skeleton";
-import { currentLibrary } from "@/lib/library-session";
+import { currentReaderProjects } from "@/lib/reader-projects";
 import { parseVerseQuery } from "@/lib/reader-types";
 import { loadChapter, pickerDivisions } from "@/lib/scripture";
 import { Reader } from "./reader";
@@ -52,11 +52,9 @@ async function Chapter({
   const seo = chapterSeo(book, chapter);
   if (!seo) notFound();
   const number = seo.chapter;
-  const library = await currentLibrary();
-  const loaded = await loadChapter(book, number, library.bookSlugs);
+  const [loaded, projects] = await Promise.all([loadChapter(book, number), currentReaderProjects()]);
   if (!loaded) notFound();
   const verse = typeof query.v === "string" ? query.v : undefined;
-  const inLibrary = library.bookSlugs.includes(loaded.slug);
 
   return (
     <main className="flex flex-1 flex-col">
@@ -70,10 +68,9 @@ async function Chapter({
       <Reader
         key={`${loaded.slug}-${loaded.chapter}-${verse ?? ""}`}
         initial={loaded}
-        divisions={pickerDivisions(library.bookSlugs)}
+        divisions={pickerDivisions()}
         highlight={parseVerseQuery(verse)}
-        inLibrary={inLibrary}
-        signedIn={library.signedIn}
+        projects={projects}
       />
     </main>
   );

@@ -18,7 +18,7 @@ const plans = [
     summary: "For studying scripture and writing with one collaborator.",
     features: [
       "Read and search every loaded text",
-      "Word study and a personal library",
+      "Word study and access to all available texts",
       "One project with one collaborator",
       "Commentary and comments",
       "PDF export with a watermark or a page limit",

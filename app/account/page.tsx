@@ -8,7 +8,6 @@ import {
   accountControlClass,
   accountSecondaryButtonClass,
   ProfileInitials,
-  ReligionSelect,
 } from "@/app/components/account-fields";
 import { LegalFormError } from "@/app/components/legal-form-error";
 import { NotConfigured } from "@/app/components/not-configured";
@@ -44,7 +43,6 @@ export default async function ProfilePage({
   if (!account.signedIn) redirect("/login?next=/account");
 
   const fullName = account.fullName;
-  const religion = account.religion;
 
   return (
     <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-6 px-4 py-8 sm:px-6 sm:py-16">
@@ -75,7 +73,6 @@ export default async function ProfilePage({
             className={accountControlClass}
           />
         </label>
-        <ReligionSelect id="profile-religion" defaultValue={religion} />
         <div className="flex flex-col gap-1">
           <span className="text-sm font-medium">Email</span>
           <p className="text-base leading-[1.65]">{account.email}</p>

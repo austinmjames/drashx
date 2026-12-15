@@ -81,3 +81,48 @@ begin
 end;
 $$;
 rollback;
+
+-- A project with no selected books can read and edit the loaded canon.
+begin;
+insert into public.projects (slug, title, owner_id)
+values ('all-books-test', 'Unrestricted reader fixture', '11111111-1111-4111-8111-111111111111');
+select set_config('drashx.fixture_project_id', (select id::text from public.projects where slug = 'all-books-test'), true);
+select set_config('drashx.fixture_verse_id', (select id::text from public.verses where osis_id = 'Gen.1.1'), true);
+insert into public.project_members (project_id, user_id, role)
+values (current_setting('drashx.fixture_project_id')::bigint, '44444444-4444-4444-8444-444444444444', 'viewer');
+select set_config('request.jwt.claim.sub', '11111111-1111-4111-8111-111111111111', true);
+set local role authenticated;
+select public.studio_save_translation(current_setting('drashx.fixture_project_id')::bigint,
+  'genesis', 1, current_setting('drashx.fixture_verse_id')::bigint, 'Project text without book selection', '[]');
+select public.studio_save_commentary(current_setting('drashx.fixture_project_id')::bigint,
+  current_setting('drashx.fixture_verse_id')::bigint, null, 'lemma', null, 'Project note without book selection',
+  '{"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"Project note without book selection"}]}]}', null, '[]');
+
+select set_config('request.jwt.claim.sub', '44444444-4444-4444-8444-444444444444', true);
+do $$
+declare p bigint := current_setting('drashx.fixture_project_id')::bigint;
+begin
+  if exists (select 1 from public.project_books where project_id = p) then
+    raise exception 'Reading or editing selected a book for publication';
+  end if;
+  if not exists (select 1 from public.project_english_chapter(p, 'genesis', 1)
+      where english = 'Project text without book selection' and is_edited) then
+    raise exception 'Viewer could not read the unrestricted project translation';
+  end if;
+  if not exists (select 1 from public.commentaries where project_id = p and body = 'Project note without book selection') then
+    raise exception 'Viewer could not read unrestricted project commentary';
+  end if;
+end;
+$$;
+
+select set_config('request.jwt.claim.sub', '22222222-2222-4222-8222-222222222222', true);
+do $$
+declare p bigint := current_setting('drashx.fixture_project_id')::bigint;
+begin
+  if exists (select 1 from public.project_english_chapter(p, 'genesis', 1))
+      or exists (select 1 from public.commentaries where project_id = p) then
+    raise exception 'Project content is visible outside its membership';
+  end if;
+end;
+$$;
+rollback;

@@ -1,5 +1,5 @@
 import { StatusNotice } from "@/app/components/status-notice";
-import { FilePenLine, Languages } from "lucide-react";
+import { BookOpen, Pencil } from "lucide-react";
 import { accountSecondaryButtonClass } from "@/app/components/account-fields";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
@@ -11,7 +11,7 @@ import {
   revokeInvite,
   updateProject,
 } from "@/app/actions/projects";
-import { BookPicker, type CatalogBook } from "@/app/projects/book-picker";
+import { projectPassageHref } from "@/lib/project-passage";
 import { CopyLink } from "@/app/components/copy-link";
 import { NotConfigured } from "@/app/components/not-configured";
 import { supabaseEnv } from "@/lib/supabase/env";
@@ -74,36 +74,6 @@ async function ProjectDetail({
   const canEdit = role === "owner" || role === "editor";
   const isOwner = role === "owner";
 
-  const { data: links } = await supabase
-    .from("project_books")
-    .select("book_id")
-    .eq("project_id", project.id);
-  const selectedIds = new Set((links ?? []).map((link) => link.book_id as number));
-
-  if (canEdit) {
-    for (const bookId of selectedIds) {
-      await supabase.rpc("seed_project_book", {
-        p_project_id: project.id,
-        p_book_id: bookId,
-      });
-    }
-  }
-
-  const { data: works } = await supabase.from("works").select("id, title, sort_order").order("sort_order");
-  const { data: books } = await supabase
-    .from("books")
-    .select("id, title, osis_code, sort_order, work_id, slug")
-    .order("sort_order");
-  const catalog: CatalogBook[] = (books ?? []).map((book) => ({
-    id: book.id as number,
-    title: book.title as string,
-    osisCode: book.osis_code as string,
-    sortOrder: book.sort_order as number,
-    workId: book.work_id as number,
-    workTitle: (works ?? []).find((work) => work.id === book.work_id)?.title ?? "Books",
-  }));
-  const attached = catalog.filter((book) => selectedIds.has(book.id));
-
   const { data: members } = await supabase
     .from("project_members")
     .select("user_id, role")
@@ -134,46 +104,19 @@ async function ProjectDetail({
       </div>
 
       {error ? (
-        <StatusNotice tone={error === "books" || error === "seed" ? "warning" : "error"}>
-          {error === "forbidden"
-            ? "You do not have edit access for that change."
-            : error === "invalid"
-              ? "Keep a name and at least one book."
-              : error === "books"
-                ? "The project exists, but its books couldn’t be set up."
-                : error === "seed"
-                  ? "The project and books were saved, but some starting translations couldn’t be loaded."
-                  : "The change could not be saved. Try again."}
+        <StatusNotice tone="error">
+          {error === "forbidden" ? "You do not have edit access for that change."
+            : error === "invalid" ? "Enter a project name." : "The change could not be saved. Try again."}
         </StatusNotice>
       ) : query.created === "1" && canEdit ? (
-        <StatusNotice tone="success">Project created. Pick a book to start writing.</StatusNotice>
+        <StatusNotice tone="success">Project created. Open the reader to start writing.</StatusNotice>
       ) : null}
-
-      {attached.length > 0 && (
-        <section aria-labelledby="project-writing" className="flex flex-col gap-3">
-          <h2 id="project-writing" className="font-display text-lg font-semibold">{canEdit ? "Write by book" : "Read by book"}</h2>
-          <ul className="grid gap-3">
-            {attached.map((book) => {
-              const bookSlug = (books ?? []).find((row) => row.id === book.id)?.slug;
-              return (
-                <li key={book.id} className="grid gap-2 rounded-2xl border border-border-strong bg-surface-elevated p-3">
-                  <h3 className="min-w-0 wrap-anywhere text-sm font-semibold">{book.title}</h3>
-                  <div className="flex flex-wrap gap-2">
-                    <Link className={accountSecondaryButtonClass} href={`/projects/${encodeURIComponent(slug)}/commentary/${encodeURIComponent(book.osisCode)}/1`} aria-label={`Commentary for ${book.title}`}>
-                      <FilePenLine aria-hidden="true" className="size-4 shrink-0" /> Commentary
-                    </Link>
-                    {bookSlug && (
-                      <Link className={accountSecondaryButtonClass} href={`/projects/${encodeURIComponent(slug)}/english/${encodeURIComponent(bookSlug)}/1`} aria-label={`${canEdit ? "Edit translation" : "Read translation"} for ${book.title}`}>
-                        <Languages aria-hidden="true" className="size-4 shrink-0" /> {canEdit ? "Edit translation" : "Translation"}
-                      </Link>
-                    )}
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-      )}
+      <section className="grid justify-items-start gap-2">
+        <Link className={accountSecondaryButtonClass} href={projectPassageHref(slug, "genesis", 1)}>
+          <BookOpen aria-hidden="true" className="size-4 shrink-0" /> Open project reader
+        </Link>
+        <p className="text-sm text-fg-secondary">Search for any available book in the reader.</p>
+      </section>
 
       {canEdit ? (
         <p className="text-sm text-fg-secondary md:hidden">Project and member settings are read-only on phones.</p>
@@ -197,21 +140,11 @@ async function ProjectDetail({
               className={fieldClass}
             />
           </label>
-          <BookPicker books={catalog} selected={attached.map((book) => book.osisCode)} />
-          <button type="submit" className="w-fit rounded border border-zinc-300 px-3 py-2 text-sm dark:border-zinc-700">
-            Save
+          <button type="submit" className={`${accountSecondaryButtonClass} w-fit`}>
+            <Pencil aria-hidden="true" className="size-4" /> Save project details
           </button>
         </form>
       ) : null}
-      <section className={`flex flex-col gap-2 ${canEdit ? "md:hidden" : ""}`}>
-        <h2 className="text-sm font-medium">Books</h2>
-        <ul className="text-sm leading-6">
-          {attached.map((book) => (
-            <li key={book.id}>{book.title}</li>
-          ))}
-        </ul>
-      </section>
-
       <section className="flex flex-col gap-3">
         <h2 className="text-sm font-medium">People</h2>
         <ul className="flex flex-col gap-3">

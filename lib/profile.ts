@@ -1,9 +1,8 @@
 import { safeNextPath } from "@/lib/slug";
 
 /**
- * Account profile. Religion is optional sensitive data. A blank value and
- * the choices None and Other all start on the Tanakh only. R2e reads
- * `startingLibrary` when it seeds `user_library_items`.
+ * Legacy religion values are parsed for existing records; public text access
+ * and new profile forms do not use them.
  */
 
 export const RELIGIONS = [
@@ -76,13 +75,12 @@ export function startingLibrary(religion: Religion | null): StartingLibrary {
 
 /**
  * Legacy accounts are asked once. A person who already saved or skipped
- * (`detailsPromptedAt`) is not asked again, even when religion stays blank.
- * A profile that already has both a name and a religion is not asked.
+ * (`detailsPromptedAt`) or already has a display name is not asked again.
  */
-export function needsDetailsPrompt(profile: ProfileDetails | null): boolean {
+export function needsDetailsPrompt(profile: Pick<ProfileDetails, "fullName" | "detailsPromptedAt"> | null): boolean {
   if (!profile) return true;
   if (profile.detailsPromptedAt) return false;
-  return profile.fullName == null || profile.religion == null;
+  return profile.fullName == null;
 }
 
 export function pathAfterProfilePrompt(next: string | null | undefined): string {
@@ -98,10 +96,9 @@ export function pathAfterProfilePrompt(next: string | null | undefined): string 
 }
 
 /** Copied into auth metadata at sign-up. The profile trigger reads these keys. */
-export function profileSignupData(fullName: string, religion: Religion | null) {
+export function profileSignupData(fullName: string) {
   return {
     full_name: fullName,
-    religion: religion ?? "",
     profile_details_seen: true,
   };
 }

@@ -44,6 +44,8 @@ Detailed Scope, Acceptance, and Schema live in one file per milestone:
 
 When implementing an `#ID`, read only its matching `docs/specs/m<milestone>-*.md` file.
 
+Keep `docs/CHANGELOG.md` current for GrokBot: capture shipped behavior, linked PRs, verification, and any handoff. Mark open work as open and reconcile matching roadmap/spec entries. Run a full QA and design review every 20 main merges in addition to per-release checks.
+
 Pull request descriptions and comments stay under five concise bullet lines: the `#ID`, the files changed, and the test or build verification.
 
 ---
@@ -252,14 +254,9 @@ Define semantic tokens once under `:root` and `.dark`, and map them via `@theme 
 
 ### Search (`lib/references.ts`), Registration & Personal Library (R2, R2d, R2e, R2f)
 - `lib/references.ts` resolves English names/abbreviations (`Gen 1:1`, `Gn`, `1 Kgs 2:4`, `Mt 5:3-10`), Sephardi/Ashkenazi transliterations (`Bereishit`, `Bereishis`, `B'reishit`, `Shemos`), Greek transliterations (`Kata Matthaion`), native Hebrew/Greek (`בראשית`, `ΚΑΤΑ ΜΑΘΘΑΙΟΝ`), and Arabic or Hebrew numerals (`בראשית א:א`, including `ט״ו` = 15, `ט״ז` = 16), ignoring case, punctuation, apostrophes, hyphens, pointing, and accents.
-- Non-reference queries search books, chapters, and verses. Matches outside the user's library remain openable with a `"Not in your library"` chip and one-tap **Add to library** pill.
-- **Registration:** Require Full Name, Email, Password, Religion (exact 7 options: `Jewish`, `Catholic`, `Protestant`, `Muslim`, `Latter-day Saint`, `None`, `Other`), and an **unticked-by-default** legal checkbox recording `(user_id, slug, version, accepted_at)` in `legal_acceptances`. Re-prompt on legal version bump; show a skippable one-time prompt for legacy accounts missing name/religion.
-- **Default Library Seeding (`category_religions` -> `user_library_items`):**
-  - `None` / `Other`: Tanakh only (also default for visitors).
-  - `Jewish`: Tanakh + Jewish-tagged corpora as loaded (Talmud, Pirkei Avot, Jewish Apocrypha).
-  - `Catholic` / `Protestant` / `Latter-day Saint`: Tanakh (labeled Old Testament) + New Testament + tradition-tagged corpora (Deuterocanon for Catholic; Book of Mormon + D&C for LDS).
-  - `Muslim`: Quran + Muslim-tagged corpora (Tanakh omitted by default).
-  - Changing religion later *offers* a reset and never silently removes books. Show unloaded categories as `"Coming soon"`.
+- Reference search and the reader apply to all published texts. Use one public Browse texts route, not a separate Library tab or membership toggles. List loaded collections and retain useful direct routes.
+- **Registration:** Require Full Name, Email, Password, and an **unticked-by-default** legal checkbox recording `(user_id, slug, version, accepted_at)` in `legal_acceptances`. Re-prompt on legal version bump; show a skippable one-time prompt to legacy accounts missing a display name. Do not ask for religion to access texts.
+- **Project context:** Allow switching projects in the reader without changing the passage. Do not require book selection to create a project; choose an explicit range and books during export. Preserve legacy selections and all authorization checks.
 
 ### Word Study Popover (R2b)
 - Trigger on pointer hover or touch tap without navigating away. Read anonymous-readable `verse_tokens` directly (no browser-side morphology parsing).
