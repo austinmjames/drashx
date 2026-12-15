@@ -6,11 +6,15 @@ export default function SettingsLoading() {
       <Skeleton className="h-8 w-32" />
       <Skeleton className="h-6 w-full" />
       <div className="flex flex-col gap-3">
-        <Skeleton className="h-16 w-full" />
-        <Skeleton className="h-11 w-full" />
-        <Skeleton className="h-16 w-full" />
-        <Skeleton className="h-11 w-full" />
-        <Skeleton className="h-11 w-full" />
+        <Skeleton className="h-11 w-full rounded-full" />
+        <div className="space-y-3 rounded-3xl border border-border-subtle p-4">
+          <Skeleton className="h-8 w-28 rounded-full" />
+          <Skeleton className="h-11 w-24 rounded-full" />
+          <Skeleton className="h-6 w-32" />
+          <Skeleton className="h-32 w-full" />
+        </div>
+        <Skeleton className="h-11 w-full rounded-full" />
+        <Skeleton className="h-11 w-full rounded-full" />
       </div>
     </main>
   );
