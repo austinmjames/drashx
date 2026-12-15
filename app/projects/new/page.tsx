@@ -1,4 +1,4 @@
-import { ArrowLeft, BookOpen, ChevronDown, FolderPlus } from "lucide-react";
+import { ArrowLeft, FolderPlus } from "lucide-react";
 import { accountButtonClass, accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
 import { LegalFormError } from "@/app/components/legal-form-error";
 import { Skeleton } from "@/app/components/skeleton";
@@ -7,7 +7,8 @@ import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { createProject } from "@/app/actions/projects";
 import { NotConfigured } from "@/app/components/not-configured";
-import { BookPicker, type CatalogBook } from "@/app/projects/book-picker";
+import type { CatalogBook } from "@/app/projects/book-picker";
+import { ProjectBookChoices } from "./project-book-choices";
 import { supabaseEnv } from "@/lib/supabase/env";
 import { currentUser } from "@/lib/supabase/server";
 
@@ -53,9 +54,6 @@ async function NewProject({
     workTitle: (works ?? []).find((work) => work.id === book.work_id)?.title ?? "Books",
   }));
 
-  const starterBooks = catalog.filter((book) => book.osisCode === "Gen" || book.osisCode === "Matt");
-  const initialBooks = starterBooks.length ? starterBooks : catalog.slice(0, 1);
-
   return (
     <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-5 px-4 py-8 sm:px-6 sm:py-16">
       <Link href="/projects" className={`${accountSecondaryButtonClass} w-fit`}>
@@ -74,15 +72,7 @@ async function NewProject({
             Description (optional)
             <textarea name="description" rows={3} className={`${accountControlClass} py-2`} />
           </label>
-          <details className="group rounded-2xl border border-border-strong bg-surface-elevated px-3">
-            <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring [&::-webkit-details-marker]:hidden">
-              <BookOpen aria-hidden="true" className="size-4 shrink-0" />
-              Choose books
-              <ChevronDown aria-hidden="true" className="ml-auto size-4 shrink-0 group-open:rotate-180" />
-            </summary>
-            <div className="pb-3"><BookPicker books={catalog} selected={initialBooks.map((book) => book.osisCode)} /></div>
-          </details>
-          <p className="text-sm text-fg-secondary">Starts with {initialBooks.map((book) => book.title).join(" and ")} unless you change the selection.</p>
+          <ProjectBookChoices books={catalog} />
           <button type="submit" className={`${accountButtonClass} w-full sm:w-fit`}>
             <FolderPlus aria-hidden="true" className="size-4" /> Create project
           </button>
