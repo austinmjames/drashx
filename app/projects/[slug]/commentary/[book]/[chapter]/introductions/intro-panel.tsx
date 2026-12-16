@@ -13,8 +13,8 @@ export type IntroPanelTab = IntroductionTab & { entries:{key:string; title:strin
 type Move = (id:number, delta:-1|1|null,target:number|null)=>Promise<{error?:string}>;
 const arrowClass="inline-flex size-11 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-focus-ring hover:bg-md-surface-high";
 
-export function IntroPanel({ tabs, current, onSelect, canEdit, move, remove }: {
-  tabs:IntroPanelTab[];current:string;onSelect:(key:string)=>void;canEdit:boolean;move:Move;remove:(id:number)=>Promise<{error?:string}>;
+export function IntroPanel({ tabs, current, onSelect, onNavigate, canEdit, move, remove }: {
+  tabs:IntroPanelTab[];current:string;onSelect:(key:string)=>void;onNavigate?:()=>void;canEdit:boolean;move:Move;remove:(id:number)=>Promise<{error?:string}>;
 }) {
   const id=useId();
   const refs=useRef<Array<HTMLButtonElement|null>>([]);
@@ -66,7 +66,7 @@ export function IntroPanel({ tabs, current, onSelect, canEdit, move, remove }: {
       {tab.entries.map(group=><section key={group.key} className="grid min-w-0 gap-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h3 className="font-semibold">{group.title}</h3>
-          {canEdit&&<Link href={group.add} className={accountSecondaryButtonClass}><FilePenLine aria-hidden="true" className="size-4"/> Add article</Link>}
+          {canEdit&&<Link href={group.add} onNavigate={onNavigate} className={accountSecondaryButtonClass}><FilePenLine aria-hidden="true" className="size-4"/> Add article</Link>}
         </div>
         {group.articles.length===0?<p className="text-sm text-fg-secondary">No articles yet.</p>:
           <ol className="grid gap-1">
@@ -75,10 +75,10 @@ export function IntroPanel({ tabs, current, onSelect, canEdit, move, remove }: {
               onDrop={e=>{if(!canEdit)return;const origin=Number(e.dataTransfer.getData(`application/x-drashx-intro-${group.key}`));
                 if(!Number.isSafeInteger(origin)||origin<=0||origin===item.id)return;e.preventDefault();reorder(origin,null,item.id);}}
               className="flex min-w-0 flex-wrap items-center gap-1 rounded-xl bg-canvas px-2">
-              <Link href={item.href} className="inline-flex min-h-11 min-w-0 flex-1 items-center break-words rounded-lg px-1 text-sm font-medium hover:underline focus-visible:outline-2 focus-visible:outline-focus-ring">{item.title}</Link>
+              <Link href={item.href} onNavigate={onNavigate} className="inline-flex min-h-11 min-w-0 flex-1 items-center break-words rounded-lg px-1 text-sm font-medium hover:underline focus-visible:outline-2 focus-visible:outline-focus-ring">{item.title}</Link>
               {canEdit&&
                 <div className="flex shrink-0 flex-wrap">
-                  <Link href={item.href+"?mode=edit"} className={arrowClass} title="Edit article" aria-label={`Edit ${item.title}`}><Pencil className="size-4" aria-hidden="true"/></Link>
+                  <Link href={item.href+"?mode=edit"} onNavigate={onNavigate} className={arrowClass} title="Edit article" aria-label={`Edit ${item.title}`}><Pencil className="size-4" aria-hidden="true"/></Link>
                   <button type="button" className={arrowClass} disabled={pending} title="Delete article" aria-label={`Delete ${item.title}`} onClick={()=>erase(item.id)}><Trash2 className="size-4" aria-hidden="true"/></button>
                   {group.articles.length>1&&<>
 
@@ -93,7 +93,7 @@ export function IntroPanel({ tabs, current, onSelect, canEdit, move, remove }: {
               <details className="w-full min-w-0 px-1 pb-2">
                 <summary className="min-h-11 cursor-pointer py-3 text-sm text-fg-secondary-elevated">Preview</summary>
                 <p className="whitespace-pre-wrap break-words text-sm">{item.preview}</p>
-                <Link href={item.href} className="inline-flex min-h-11 items-center text-sm font-medium underline">Read article and notes</Link>
+                <Link href={item.href} onNavigate={onNavigate} className="inline-flex min-h-11 items-center text-sm font-medium underline">Read article and notes</Link>
               </details>
             </li>)}
           </ol>}

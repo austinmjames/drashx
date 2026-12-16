@@ -140,7 +140,7 @@ export function StudioShell({ initial = null, reader, panels, project, introduct
   const heading = intro ? "Introductions" : "Commentary";
   const titleContent = <><FilePenLine aria-hidden="true" className="size-4" /> {heading}</>;
   const contents = <><div hidden={Boolean(intro)}>{panel}</div>
-    {intro && activeIntro && <IntroPanel tabs={activeIntro.tabs} current={intro.tab} onSelect={tab=>setIntro({chapter:intro.chapter,tab})} canEdit={activeIntro.canEdit} move={activeIntro.move} remove={activeIntro.remove}/>}
+    {intro && activeIntro && <IntroPanel tabs={activeIntro.tabs} current={intro.tab} onSelect={tab=>setIntro({chapter:intro.chapter,tab})} onNavigate={mobile ? () => sheet.current?.close() : undefined} canEdit={activeIntro.canEdit} move={activeIntro.move} remove={activeIntro.remove}/>}
   </>;
   return (
     <RegisterChapter.Provider value={registerChapter}><IntroNavigation.Provider value={openIntro}><Selection.Provider value={{ selected, select }}>
