@@ -59,6 +59,15 @@ async function main() {
     assert(Math.abs(Number(media[1])-spec.widthIn*72)<1.3 && Math.abs(Number(media[2])-spec.heightIn*72)<1.3,"PDF media box matches its trim");
     if (process.argv[2]) await writeFile(`${process.argv[2]}/drashx-kdp-${trim}.pdf`,result.pdf);
   }
+  const long = [...Array(551)].map((_,index) => ({ title:`Chapter ${index + 1}`, chapter:index + 1, folio:"arabic" as const, startOnRecto:false, blocks:[{html:"<p>Long book fixture</p>",notes:[]}] }));
+  const longResult = await composeProjectPdf(long,options,true);
+  assert.equal(longResult.pageCount,551);
+  assert.match(longResult.warning ?? "", /at most 550/);
+  assert.ok(longResult.pdf?.subarray(0,4).toString()==="%PDF");
+  const eligible = await composeProjectPdf(long.slice(0,75),options);
+  assert.equal(eligible.pageCount,75);
+  assert.equal(eligible.warning,null);
+  assert.ok(eligible.pdf?.subarray(0,4).toString()==="%PDF");
   console.log("Actual Chromium PDF verified for all five KDP trims.");
 }
 main().catch(error=>{console.error(error); process.exitCode=1});

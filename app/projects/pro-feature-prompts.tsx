@@ -1,9 +1,23 @@
 import Link from "next/link";
-import { ArrowRight, ChevronDown, LockKeyhole } from "lucide-react";
+import { ArrowRight, ChevronDown, LockKeyhole, Star } from "lucide-react";
 import { accountSecondaryButtonClass } from "@/app/components/account-fields";
 import { proPlanFeatures } from "@/lib/plan-preview";
 
-export function ProFeaturePrompts() {
+export function ProFeaturePrompts({ complimentaryPro = false }: { complimentaryPro?: boolean }) {
+  if (complimentaryPro) {
+    return (
+      <section aria-label="Project plan" className="flex items-start gap-3 rounded-2xl bg-md-surface-container px-4 py-3">
+        <Star aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-fg-primary" />
+        <div className="min-w-0">
+          <h2 className="text-sm font-medium">Complimentary Pro</h2>
+          <p className="mt-1 text-sm leading-relaxed text-fg-secondary-elevated">
+            Unlimited collaborators and access to Pro tools as they become available, at no charge.
+          </p>
+        </div>
+      </section>
+    );
+  }
+
   return (
     <details className="group rounded-2xl bg-md-surface-container">
       <summary className="flex min-h-12 cursor-pointer list-none items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring [&::-webkit-details-marker]:hidden">

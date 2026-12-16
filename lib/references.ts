@@ -1,3 +1,4 @@
+import { readerHebrewAlias } from "@/lib/reader-names";
 import { BOOK_ALIAS_NAMES } from "@/data/book-aliases";
 import { ALL_BOOKS, type BookSpec } from "@/scripts/catalog";
 
@@ -63,6 +64,7 @@ function buildAliases(): AliasRow[] {
     add(book.osis, book.title);
     add(book.osis, book.osis);
     add(book.osis, book.slug);
+    if (readerHebrewAlias[book.slug]) add(book.osis, readerHebrewAlias[book.slug]);
     for (const alias of BOOK_ALIAS_NAMES[book.osis] ?? []) add(book.osis, alias);
   }
   for (const osis of Object.keys(BOOK_ALIAS_NAMES)) {

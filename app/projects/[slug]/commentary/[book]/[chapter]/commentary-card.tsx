@@ -3,7 +3,7 @@
 import { Ellipsis, MessageCircleQuestion, Pencil } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, type ComponentProps, type ReactNode } from "react";
-import { CommentaryDragHandle } from "./commentary-order";
+import { CommentaryMoveButtons } from "./commentary-order";
 import { StudioEditor } from "./studio-editor";
 
 const menuItem = "flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-start text-sm font-medium hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring";
@@ -51,11 +51,11 @@ export function CommentaryCard({ id, orderId, avatar, heading, body, replies, ac
     };
   }, [open]);
 
-  return <article id={id} className="grid min-w-0 gap-3 rounded-2xl bg-md-dialog ring-1 ring-border-subtle p-3 sm:p-4">
+  return <article id={id} tabIndex={-1} className="grid min-w-0 gap-2 rounded-2xl bg-md-dialog ring-1 ring-border-subtle px-3 pb-2 pt-1.5 sm:px-4">
     <header className="flex min-w-0 items-center justify-between gap-2">
       {avatar}
-      <div className="flex shrink-0 items-center gap-1"><CommentaryDragHandle id={orderId} />
-      {((editor && actions) || opinionHref) && <div ref={wrap} className="relative shrink-0">
+      <div className="flex shrink-0 items-center"><CommentaryMoveButtons id={orderId} />
+      {(editor || actions || opinionHref) && <div ref={wrap} className="relative shrink-0">
         <button ref={control} type="button" aria-label="Commentary options" title="Commentary options" aria-haspopup="dialog" aria-controls={popupId} aria-expanded={open}
           className="inline-flex size-11 items-center justify-center rounded-full text-fg-secondary-elevated hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"
           onClick={() => setOpen(value => !value)}><Ellipsis aria-hidden="true" className="size-5" /></button>

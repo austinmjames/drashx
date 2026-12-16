@@ -1,4 +1,6 @@
 "use client";
+import { TranslationLockDialog } from "./translation-lock-dialog";
+import type { ProjectTranslationBase } from "@/lib/project-translation-base";
 
 import { Node as EditorNode, type JSONContent } from "@tiptap/core";
 import { EditorContent, useEditor, useEditorState } from "@tiptap/react";
@@ -11,7 +13,11 @@ import { Skeleton } from "@/app/components/skeleton";
 import { showActionToast } from "@/app/components/action-toast";
 import { StatusNotice } from "@/app/components/status-notice";
 import { studioEditorDocument, type StudioFootnote } from "@/lib/studio-document";
+import type { CommentaryPlacement } from "@/lib/commentary-placement";
 import type { CommentaryNode } from "@/lib/commentary-document";
+import { ArticleReferencePicker } from "./article-reference-picker";
+import { parseArticleReference } from "@/lib/article-reference";
+import type { findCommentaryArticles } from "./article-reference-actions";
 import type { StudioResult } from "./studio-actions";
 
 type Action = (data: FormData) => Promise<StudioResult>;
@@ -29,10 +35,22 @@ const FootnoteReference = EditorNode.create({
     return ["span", { "data-footnote": node.attrs.number, class: "mx-0.5 whitespace-nowrap rounded bg-surface-elevated px-1 font-mono text-sm" }, `{${node.attrs.number}}`];
   },
 });
+export const ArticleReferenceNode = EditorNode.create({
+  name: "articleReference",
+  group: "inline",
+  inline: true,
+  atom: true,
+  addAttributes: () => ({ articleId: { default: null }, label: { default: "" } }),
+  renderText({ node }) { return parseArticleReference(node.attrs)?.label ?? "Article reference"; },
+  renderHTML({ node }) {
+    return ["span", { class: "mx-0.5 rounded bg-md-secondary-container px-1 text-md-on-secondary-container" },
+      parseArticleReference(node.attrs)?.label ?? "Article reference"];
+  },
+});
 const extensions = [StarterKit.configure({
   blockquote: false, code: false, codeBlock: false, heading: false, horizontalRule: false,
   orderedList: false, strike: false, link: false, hardBreak: false,
-}), FootnoteReference];
+}), FootnoteReference, ArticleReferenceNode];
 
 export function StudioActionForm({ action, children, confirm, reset = false, closeOnSave = false, className }: {
   action: Action; children: ReactNode; confirm?: string; reset?: boolean; closeOnSave?: boolean; className?: string;
@@ -64,14 +82,18 @@ export function StudioActionForm({ action, children, confirm, reset = false, clo
   </form>;
 }
 
-type EditorProps = { action: Action; verse: number; op: "translation" | "commentary"; title?: string;
-  entry?: number; document?: CommentaryNode; value?: string; style?: string; end?: number;
-  footnotes: StudioFootnote[]; label: string; open?: boolean; edited?: boolean; hideTrigger?: boolean; onDismiss?: (result?: StudioResult) => void };
+type EditorProps = {translationBase?: ProjectTranslationBase; firstEditEdition?: string; action: Action; searchArticles?: (query:string) => ReturnType<typeof findCommentaryArticles>; verse: number; op: "translation" | "commentary"; title?: string;
+  entry?: number; document?: CommentaryNode; value?: string; style?: string; end?: number; endChoices?: {value: number; label: string}[];
+  footnotes: StudioFootnote[]; label: string; open?: boolean; edited?: boolean; hideTrigger?: boolean; lockFullPanel?: boolean; placement?: CommentaryPlacement; positionNeedsChoice?: boolean; composerHeader?: ReactNode; onPositionConflict?: () => void; onDismiss?: (result?: StudioResult) => void };
 
 export function StudioEditor({ children, ...props }: EditorProps & { children?: ReactNode }) {
-  const [expanded, setExpanded] = useState(Boolean(props.open));
-  const [opened, setOpened] = useState(Boolean(props.open));
-  const [fullPanel, setFullPanel] = useState(false);
+  const requiresConfirmation = props.op === "translation" && Boolean(props.firstEditEdition);
+  const [confirmLock,setConfirmLock] = useState(Boolean(props.open && requiresConfirmation));
+  const rootRef = useRef<HTMLDivElement>(null);
+  const focusTranslation = useRef(false);
+  const [expanded, setExpanded] = useState(Boolean(props.open && !requiresConfirmation));
+  const [opened, setOpened] = useState(Boolean(props.open && !requiresConfirmation));
+  const [fullPanel, setFullPanel] = useState(Boolean(props.open && props.lockFullPanel));
   const [state, setState] = useState<StudioResult>();
   const trigger = useRef<HTMLButtonElement>(null);
   const restoreFocus = useRef(false);
@@ -81,6 +103,10 @@ export function StudioEditor({ children, ...props }: EditorProps & { children?: 
     if (!expanded && restoreFocus.current) {
       restoreFocus.current = false;
       trigger.current?.focus({ preventScroll: true });
+    }
+    if (expanded && focusTranslation.current) {
+      focusTranslation.current = false;
+      rootRef.current?.querySelector<HTMLTextAreaElement>("textarea[name=translation]")?.focus({ preventScroll: true });
     }
   }, [expanded]);
 
@@ -92,6 +118,10 @@ export function StudioEditor({ children, ...props }: EditorProps & { children?: 
   }
 
   function toggle() {
+    if (!expanded && requiresConfirmation) {
+      setConfirmLock(true);
+      return;
+    }
     setState(undefined);
     setOpened(true);
     setExpanded(!expanded);
@@ -103,10 +133,13 @@ export function StudioEditor({ children, ...props }: EditorProps & { children?: 
       setState(undefined);
       setOpened(false);
       close(value);
-    } else setState(value);
+    } else {setState(value);if(props.lockFullPanel) showActionToast(value.message,"error");if(value.positionConflict) props.onPositionConflict?.();}
   }
 
-  return <div className="min-w-0">
+  return <div ref={rootRef} className="min-w-0">
+    {confirmLock && props.firstEditEdition && <TranslationLockDialog edition={props.firstEditEdition}
+      onCancel={() => {setConfirmLock(false);requestAnimationFrame(() => trigger.current?.focus());}}
+      onContinue={() => {setConfirmLock(false);focusTranslation.current=true;setState(undefined);setOpened(true);setExpanded(true);}} />}
     {!props.hideTrigger && (translation ? !expanded && <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-1">
       {children}
       <button ref={trigger} type="button" aria-label={props.label} title={props.label}
@@ -121,20 +154,22 @@ export function StudioEditor({ children, ...props }: EditorProps & { children?: 
     </button>)}
     {opened && (!translation || expanded) && <div hidden={!expanded} data-verse-action
       data-studio-expanded-editor={fullPanel ? "" : undefined}
-      role={fullPanel ? "region" : undefined} aria-label={fullPanel ? "Expanded commentary editor" : undefined}
+      role={fullPanel ? "region" : undefined} aria-label={fullPanel ? (props.lockFullPanel ? "Add commentary editor" : "Expanded commentary editor") : undefined}
       className={fullPanel ? "p-3 sm:p-4" : undefined}
-      onKeyDown={event => { if (fullPanel && event.key === "Escape") { event.preventDefault(); event.stopPropagation(); setFullPanel(false); } }}>
+      onKeyDown={event => { if (fullPanel && event.key === "Escape") { event.preventDefault(); event.stopPropagation(); if(props.lockFullPanel) event.currentTarget.querySelector<HTMLButtonElement>("[data-studio-cancel]")?.click(); else setFullPanel(false); } }}>
+      {props.composerHeader}
       <StudioEditorForm {...props} fullPanel={fullPanel} toggleFullPanel={() => setFullPanel(value => !value)}
         onResult={result} onCancel={translation || props.hideTrigger || fullPanel ? () => { setState(undefined); setOpened(false); close(); } : undefined} />
-      {state && <div className="my-2"><StatusNotice tone="error">{state.message}</StatusNotice></div>}
+      {state && (!state.positionConflict || props.positionNeedsChoice) && <div className="my-2"><StatusNotice tone="error">{state.message}</StatusNotice></div>}
     </div>}
   </div>;
 }
 
-function StudioEditorForm({ action, verse, op, title, entry, document, value, style, end, footnotes, edited, hideTrigger, fullPanel, toggleFullPanel, onResult, onCancel }:
+function StudioEditorForm({ action, searchArticles, verse, op, title, entry, document, value, style, end, endChoices, footnotes, edited, hideTrigger, fullPanel, translationBase, lockFullPanel, positionNeedsChoice, placement, toggleFullPanel, onResult, onCancel }:
   EditorProps & { fullPanel: boolean; toggleFullPanel: () => void; onResult: (result: StudioResult) => void; onCancel?: () => void }) {
   const translation = op === "translation";
   const [pending, transition] = useTransition();
+  const submitting=useRef(false);
   const [text, setText] = useState(value ?? "");
   const [noteType, setNoteType] = useState(style ?? "lemma");
   const commentaryLabel = useId();
@@ -148,10 +183,12 @@ function StudioEditorForm({ action, verse, op, title, entry, document, value, st
     else if (hideTrigger) titleBox.current?.focus({ preventScroll: true });
   }, [hideTrigger, translation]);
 
+  const referenceSelection = useRef<{ from: number; to: number } | null>(null);
   const editor = useEditor({
     extensions, immediatelyRender: false, editable: !translation,
     content: document ? studioEditorDocument(document) as JSONContent : undefined,
-    editorProps: { attributes: { role: "textbox", "aria-labelledby": commentaryLabel, "aria-multiline": "true",
+    // Delegate spelling suggestions to the browser and its selected dictionaries.
+    editorProps: { attributes: { role: "textbox", "aria-labelledby": commentaryLabel, "aria-multiline": "true", spellcheck: "true",
       class: `${accountControlClass} min-h-32 py-3 [overflow-wrap:anywhere] [&_ul]:list-disc [&_ul]:ps-5 [&_p+p]:mt-2` } },
   }, [commentaryLabel, translation]);
   const formats = useEditorState({ editor, selector: ({ editor }) => ({
@@ -187,7 +224,15 @@ function StudioEditorForm({ action, verse, op, title, entry, document, value, st
     event.preventDefault();
     const form = event.currentTarget;
     const data = new FormData(form);
+    if(submitting.current || positionNeedsChoice) return;
     data.set("op", op);
+    if (placement && !translation && entry == null) {
+      data.set("placement","anchored");
+      data.set("previous",placement.previous?.toString() ?? "");
+      data.set("next",placement.next?.toString() ?? "");
+    }
+    submitting.current=true;
+    if (translation && translationBase) data.set("translationBase", translationBase);
     data.set("verse", String(verse));
     if (entry != null) data.set("entry", String(entry));
     data.set("footnotes", JSON.stringify(notes));
@@ -197,7 +242,7 @@ function StudioEditorForm({ action, verse, op, title, entry, document, value, st
         const result = await action(data);
         onResult(result);
         if (result.ok) router.refresh();
-      } catch { onResult({ ok: false, message: "The change could not be saved. Try again." }); }
+      } catch { onResult({ ok: false, message: "The change could not be saved. Try again." }); } finally {submitting.current=false;}
     });
   }
 
@@ -221,12 +266,20 @@ function StudioEditorForm({ action, verse, op, title, entry, document, value, st
                   className={`${accountSecondaryButtonClass} min-w-12 px-0 aria-pressed:bg-md-primary aria-pressed:text-md-on-primary`}
                   onMouseDown={event => event.preventDefault()} onClick={toggle}><FormatIcon aria-hidden="true" className="size-4" /></button>)}
               {footnoteButton}
-              <button type="button" aria-label={expandLabel} title={expandLabel} aria-pressed={fullPanel}
+              {editor && searchArticles && <ArticleReferencePicker search={searchArticles}
+                prepare={() => { const { from, to } = editor.state.selection; referenceSelection.current = { from, to }; }}
+                insert={reference => {
+                  const current = referenceSelection.current ?? editor.state.selection;
+                  editor.chain().focus().insertContentAt(current, [
+                    { type: "articleReference", attrs: reference }, { type: "text", text: " " },
+                  ]).run();
+                }} />}
+              {!lockFullPanel && <button type="button" aria-label={expandLabel} title={expandLabel} aria-pressed={fullPanel}
                 className={`${accountSecondaryButtonClass} ms-auto min-w-12 px-0`}
-                onMouseDown={event => event.preventDefault()} onClick={toggleFullPanel}><ExpandIcon aria-hidden="true" className="size-4" /></button>
+                onMouseDown={event => event.preventDefault()} onClick={toggleFullPanel}><ExpandIcon aria-hidden="true" className="size-4" /></button>}
             </div>
             <label className="grid gap-1 text-sm font-medium">Title
-              <input ref={titleBox} name="title" maxLength={200} defaultValue={title} required={noteType === "callout"}
+              <input ref={titleBox} name="title" spellCheck maxLength={200} defaultValue={title} required={noteType === "callout"}
                 placeholder={noteType === "callout" ? "Required for callouts" : "Optional"} className={accountControlClass} />
             </label>
             <span id={commentaryLabel} className="text-sm font-medium">Commentary</span>
@@ -256,16 +309,24 @@ function StudioEditorForm({ action, verse, op, title, entry, document, value, st
                 </span>
               </label>
               <label className="grid min-w-0 gap-1 text-sm font-medium">Ending verse
-                <input name="end" type="number" min={1} defaultValue={end} placeholder="Optional"
-                  className={accountControlClass} onInvalid={() => { if (advanced.current) advanced.current.open = true; }} />
+                {endChoices ? <select name="end" defaultValue={end ?? ""} className={accountControlClass}>
+                  <option value="">Optional</option>
+                  {endChoices.map(choice => <option key={choice.value} value={choice.value}>{choice.label}</option>)}
+                </select> : <input name="end" type="number" min={1} defaultValue={end} placeholder="Optional"
+                  className={accountControlClass} onInvalid={() => { if (advanced.current) advanced.current.open = true; }} />}
               </label>
             </div>
           </details>}
           <div className={`flex flex-wrap gap-2 ${fullPanel ? "sticky bottom-0 z-10 bg-md-dialog py-2" : ""}`}>
-            <button type="submit" className={`${accountButtonClass} w-fit`} disabled={!translation && !editor}>
-              <Save aria-hidden="true" className="size-4" /> {translation ? "Save translation" : "Save commentary"}
+            <button type="submit" className={`${accountButtonClass} w-fit`} disabled={positionNeedsChoice || (!translation && !editor)}>
+              <Save aria-hidden="true" className="size-4" /> {pending ? "Saving…" : translation ? "Save translation" : "Save commentary"}
             </button>
-            {onCancel && <button type="button" className={accountSecondaryButtonClass} onClick={onCancel}>
+            {onCancel && <button type="button" data-studio-cancel className={accountSecondaryButtonClass} onClick={() => {
+              if (submitting.current) return;
+              if (lockFullPanel && (titleBox.current?.value.trim() || editor?.getText().trim() || notes.length) &&
+                  !window.confirm("Discard this commentary draft?")) return;
+              onCancel();
+            }}>
               <X aria-hidden="true" className="size-4" /> Cancel
             </button>}
           </div>
@@ -273,6 +334,7 @@ function StudioEditorForm({ action, verse, op, title, entry, document, value, st
       </form>
       {translation && edited && <StudioActionForm action={action} confirm="Reset this verse to the base English translation?" className="mt-2">
         <input type="hidden" name="op" value="reset-translation" />
+        {translationBase && <input type="hidden" name="translationBase" value={translationBase} /> }
         <input type="hidden" name="verse" value={verse} />
         <button type="submit" className={`${accountSecondaryButtonClass} w-fit`}>Reset to base English</button>
       </StudioActionForm>}

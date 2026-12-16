@@ -6,6 +6,7 @@ import {
   pathAfterProfilePrompt,
   profileSignupData,
 } from "@/lib/profile";
+import { SETTINGS_ACCOUNT_HREF, settingsAccountHref } from "@/lib/settings-account";
 import { createClient } from "@/lib/supabase/server";
 
 function detailsBack(next: string, error: string) {
@@ -16,24 +17,24 @@ function detailsBack(next: string, error: string) {
 }
 
 export async function saveProfile(formData: FormData) {
-  const returnTo = String(formData.get("return") ?? "account");
+  const returnTo = String(formData.get("return") ?? "settings-account");
   const next = pathAfterProfilePrompt(String(formData.get("next") ?? ""));
   const onDetails = returnTo === "details";
 
   const supabase = await createClient();
   if (!supabase) {
-    redirect(onDetails ? detailsBack(next, "not-configured") : "/account?error=not-configured");
+    redirect(onDetails ? detailsBack(next, "not-configured") : settingsAccountHref({ error: "not-configured", accountSaveFailed: "1" }));
   }
   const { data } = await supabase.auth.getUser();
   if (!data.user) {
-    const back = onDetails ? `/account/details?next=${encodeURIComponent(next)}` : "/account";
+    const back = onDetails ? `/account/details?next=${encodeURIComponent(next)}` : SETTINGS_ACCOUNT_HREF;
     redirect(`/login?next=${encodeURIComponent(back)}`);
   }
 
   const name = normalizeFullName(formData.get("full_name"));
   if ("error" in name) {
     const code = name.error === "long" ? "long" : "name";
-    redirect(onDetails ? detailsBack(next, code) : `/account?error=${code}`);
+    redirect(onDetails ? detailsBack(next, code) : settingsAccountHref({ error: code, accountSaveFailed: "1" }));
   }
 
   const { error } = await supabase.from("profiles").upsert(
@@ -45,7 +46,7 @@ export async function saveProfile(formData: FormData) {
     { onConflict: "id" },
   );
   if (error) {
-    redirect(onDetails ? detailsBack(next, "save") : "/account?error=save");
+    redirect(onDetails ? detailsBack(next, "save") : settingsAccountHref({ error: "save", accountSaveFailed: "1" }));
   }
 
   const metadata = data.user.user_metadata;
@@ -58,7 +59,7 @@ export async function saveProfile(formData: FormData) {
   });
 
   if (onDetails) redirect(next);
-  redirect("/account?saved=1");
+  redirect(settingsAccountHref({ saved: "1" }));
 }
 
 export async function skipProfileDetails(formData: FormData) {

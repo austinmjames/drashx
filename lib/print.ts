@@ -56,7 +56,7 @@ export function hardcoverPageCountWarning(pageCount: number): string | null {
     return `This volume is ${pageCount} pages. KDP hardcover needs at least ${KDP_HARDCOVER_PAGE_MIN} pages.`;
   }
   if (issue === "long") {
-    return `This volume is ${pageCount} pages. KDP hardcover allows at most ${KDP_HARDCOVER_PAGE_MAX} pages, so split it into volumes.`;
+    return `This volume is ${pageCount} pages. KDP hardcover allows at most ${KDP_HARDCOVER_PAGE_MAX} pages. Split it into volumes for KDP hardcover.`;
   }
   return null;
 }

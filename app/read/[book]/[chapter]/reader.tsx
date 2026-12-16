@@ -1,56 +1,74 @@
 "use client";
 
-import { StatusNotice } from "@/app/components/status-notice";
-import { ArrowLeft, BookOpen, ChevronDown, LibraryBig, X } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { PROJECT_READER_SELECTION, projectPassageHref, publicPassageHref } from "@/lib/project-passage";
+import { displayedVerseAddresses, projectVerseLabel, resolvesEnglishNumbering, verseNumberingName, type VerseNumbering } from "@/lib/verse-numbering";
+import { StatusNotice } from "@/app/components/status-notice";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { PROJECT_READER_SELECTION, READER_VISIBLE_REFERENCE, projectPassageHref, publicPassageHref } from "@/lib/project-passage";
 import { IntroductionsButton, VerseCard, useChapterRegistration } from "@/app/projects/[slug]/commentary/[book]/[chapter]/studio-shell";
 import { loadAdjacentProjectChapter } from "@/app/projects/[slug]/commentary/[book]/[chapter]/chapter-batch";
-import { ReaderOptions } from "@/app/components/reader-options";
-import { useOverlayScroll } from "@/app/components/use-overlay-scroll";
+import { hebrewBibleName, readerBookName, type ReaderNaming } from "@/lib/reader-names";
+import { PublicVerseTranslation } from "@/app/components/public-translation-choice";
 import { Skeleton } from "@/app/components/skeleton";
 import { useReaderPrefs } from "@/app/components/use-reader-prefs";
 import { OriginalWords, WordStudy } from "@/app/components/word-study";
-import type { PickerDivision, ReaderChapter, VerseHighlight } from "@/lib/reader-types";
+import type { ChapterPointer, ReaderChapter, VerseHighlight } from "@/lib/reader-types";
 
 const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 const toolbarButton =
   "inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-md-secondary-container px-4 text-sm font-medium text-md-on-secondary-container hover:bg-md-tonal-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring";
 
+function PublicChapterLinks({ chapter }: { chapter: ReaderChapter }) {
+  const renderLink = (target: ChapterPointer, direction: "prev" | "next") => {
+    const Icon = direction === "prev" ? ChevronLeft : ChevronRight;
+    return (
+      <Link href={publicPassageHref(target.slug, target.chapter)} rel={direction} prefetch={false}
+        className={`${toolbarButton} min-w-11 max-w-full text-start`}>
+        {direction === "prev" && <Icon aria-hidden="true" className="size-4 shrink-0" />}
+        <span><span className="sr-only">{direction === "prev" ? "Previous chapter: " : "Next chapter: "}</span>{target.title} {target.chapter}</span>
+        {direction === "next" && <Icon aria-hidden="true" className="size-4 shrink-0" />}
+      </Link>
+    );
+  };
+
+  if (!chapter.prev && !chapter.next) return null;
+  return (
+    <nav aria-label={`Chapters around ${chapter.title} ${chapter.chapter}`} className="mt-2 flex flex-wrap gap-2">
+      {chapter.prev && renderLink(chapter.prev, "prev")}
+      {chapter.next && renderLink(chapter.next, "next")}
+    </nav>
+  );
+}
+
 export function Reader({
   initial,
-  divisions,
+  naming = "neutral",
   highlight,
   project,
+  numbering = "hebrew",
   introduction,
   hasIntroductions=false,
   verseStart = {},
   english = {},
 }: {
   initial: ReaderChapter;
-  divisions: PickerDivision[];
+  naming?: ReaderNaming;
   highlight: VerseHighlight | null;
   project?: string;
+  numbering?: VerseNumbering;
   introduction?: ReactNode;
   hasIntroductions?: boolean;
   verseStart?: Record<string, ReactNode>;
   english?: Record<string, ReactNode>;
 }) {
-  const router = useRouter();
   const registerChapter=useChapterRegistration();
   const [adjacent,setAdjacent]=useState<Record<string,Awaited<ReturnType<typeof loadAdjacentProjectChapter>>>>({});
   const prefs = useReaderPrefs();
   const [chapters, setChapters] = useState<ReaderChapter[]>([initial]);
-  const [pickerOpen, setPickerOpen] = useState(false);
-  const [pickerBook, setPickerBook] = useState(initial.osis);
-  const [visible, setVisible] = useState({
-    slug: initial.slug,
-    chapter: initial.chapter,
-    title: initial.title,
-  });
+  const [activeChapterKey, setActiveChapterKey] = useState(`${initial.slug}:${initial.chapter}`);
+  const activeChapter = chapters.find(chapter => `${chapter.slug}:${chapter.chapter}` === activeChapterKey) ?? initial;
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState<"prev" | "next" | null>(null);
   const [activeHighlight, setActiveHighlight] = useState(highlight);
@@ -63,24 +81,8 @@ export function Reader({
   const scrollAdjust = useRef<{key:string; top:number}|null>(null);
   const seenPrevSkeleton = useRef(0);
   const lastScroll = useRef(0);
+  const lastVisibleNumber = useRef("");
   const rootRef = useRef<HTMLDivElement>(null);
-  const pickerRef = useRef<HTMLDialogElement>(null);
-  const pickerId = useId();
-  const pickerTitle = useId();
-  useOverlayScroll(pickerRef, pickerOpen);
-
-  function openPicker() {
-    const dialog = pickerRef.current;
-    if (!dialog || dialog.open) return;
-    dialog.showModal();
-    setPickerOpen(true);
-  }
-
-  function closePicker() {
-    pickerRef.current?.close();
-    setPickerOpen(false);
-  }
-
   useEffect(() => {
     chaptersRef.current = chapters;
   }, [chapters]);
@@ -168,28 +170,38 @@ export function Reader({
       const top = topRef.current?.getBoundingClientRect().top ?? -1;
       if (goingUp && top > -40 && top < 240) void load("prev");
 
+      const header = Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--site-header-height"));
+      const threshold = (Number.isFinite(header) ? header : 72) + 16;
       let current = nodes[0];
       for (const node of nodes) {
-        if (node.getBoundingClientRect().top < 160) current = node;
+        if (node.getBoundingClientRect().top < threshold) current = node;
       }
       if (!current) return;
       const slug = current.dataset.slug;
       const chapter = current.dataset.chapter;
       const title = current.dataset.title;
       if (!slug || !chapter || !title) return;
+      setActiveChapterKey(`${slug}:${chapter}`);
       const path=project?projectPassageHref(project,slug,Number(chapter)):`/read/${slug}/${chapter}`;
-      if(window.location.pathname!==path){
-        window.history.replaceState(window.history.state,"",path);
-        if(project)window.dispatchEvent(new CustomEvent(PROJECT_READER_SELECTION,{detail:{book:slug,chapter:Number(chapter),pathname:path,requested:null}}));
+      const displayChapter = numbering === "english"
+        ? Number([...current.querySelectorAll<HTMLElement>("[data-numbered-chapter]")]
+            .findLast(element => element.getBoundingClientRect().top < threshold)?.dataset.numberedChapter ?? current.dataset.initialDisplayChapter ?? chapter)
+        : Number(chapter);
+      const visibleNumber = `${path}:${displayChapter}`;
+      const pathChanged = window.location.pathname !== path;
+      if(pathChanged){
+        // Use the Navigation API patch without passing Next’s internal state.
+        window.history.replaceState(null,"",path);
+        window.dispatchEvent(new CustomEvent(PROJECT_READER_SELECTION,{detail:{book:slug,chapter:Number(chapter),pathname:path,requested:null,displayChapter}}));
+      } else if (numbering === "english" && lastVisibleNumber.current !== visibleNumber) {
+        window.dispatchEvent(new CustomEvent(READER_VISIBLE_REFERENCE,{detail:{book:slug,chapter:Number(chapter),pathname:path,displayChapter}}));
       }
-      setVisible((item) =>
-        item.slug === slug && item.chapter === Number(chapter) ? item : { slug, chapter: Number(chapter), title },
-      );
+      lastVisibleNumber.current = visibleNumber;
       if (slug !== initial.slug || Number(chapter) !== initial.chapter) setActiveHighlight(null);
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, [initial.chapter, initial.slug, project, load]);
+  }, [initial.chapter, initial.slug, numbering, project, load]);
 
   useEffect(() => {
     const nodeBottom = bottomRef.current;
@@ -216,99 +228,15 @@ export function Reader({
     return ()=>observer.disconnect();
   },[project,load]);
 
-  const current = visible;
-  const picked = divisions.flatMap((division) => division.books).find((book) => book.osis === pickerBook);
   const sideBySide = prefs.layout === "side" && prefs.show === "both";
   const shell = project ? "" : sideBySide ? "lg:max-w-[1120px]" : "md:max-w-[720px]";
-  const chapterHref = (book: string, chapter: number) => project ? projectPassageHref(project, book, chapter) : publicPassageHref(book, chapter);
 
   return (
-    <WordStudy>
-      <div ref={rootRef} className={`mx-auto flex w-full flex-1 flex-col px-4 pb-16 md:px-6 [overflow-anchor:none] ${shell}`}>
+    <WordStudy project={project} naming={naming} numbering={numbering}>
+      <div ref={rootRef} className={`mx-auto flex w-full flex-1 flex-col px-4 pb-16 pt-4 md:px-6 [overflow-anchor:none] ${shell}`}>
         <p className="sr-only" aria-live="polite">
           {pending ? "Loading the chapter." : ""}
         </p>
-        <div className="sticky top-[var(--site-header-height,7.5625rem)] z-20 -mx-4 mb-6 bg-canvas px-4 py-2 md:top-[var(--site-header-height,4.3125rem)] md:-mx-6 md:px-6">
-          <div className="flex min-w-0 items-center gap-2 rounded-2xl bg-md-surface-container p-1.5">
-            <button
-              type="button"
-              className={`${toolbarButton} min-w-0 max-w-full`}
-              aria-haspopup="dialog"
-              aria-controls={pickerId}
-              aria-expanded={pickerOpen}
-              onClick={openPicker}
-            >
-              <BookOpen aria-hidden="true" className="size-4 shrink-0" strokeWidth={1.65} />
-              <span className="truncate">{current.title} {current.chapter}</span>
-              <ChevronDown aria-hidden="true" className="size-4 shrink-0" strokeWidth={1.65} />
-            </button>
-            <div className="ms-auto flex min-w-0 shrink-0 items-center gap-1">
-              <ReaderOptions />
-            </div>
-          </div>
-        </div>
-        <dialog
-          ref={pickerRef}
-          id={pickerId}
-          aria-labelledby={pickerTitle}
-          onClose={() => setPickerOpen(false)}
-          onClick={(event) => { if (event.target === event.currentTarget) closePicker(); }}
-          className="dx-scroll fixed inset-x-0 top-auto bottom-0 m-0 max-h-[85dvh] w-full max-w-full overflow-auto overscroll-contain rounded-t-[1.75rem] bg-md-dialog p-0 text-fg-primary shadow-xl backdrop:bg-scrim/45 md:inset-0 md:m-auto md:h-fit md:max-h-[75dvh] md:max-w-lg md:rounded-[1.75rem]"
-        >
-          <div className="grid gap-3 p-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:p-5">
-            <div aria-hidden="true" className="mx-auto h-1 w-8 rounded-full bg-fg-secondary md:hidden" />
-            <header className="flex items-center justify-between gap-3">
-              <h2 id={pickerTitle} className="font-display text-xl font-semibold">{picked ? picked.title : "Choose a book"}</h2>
-              <button type="button" className={`${toolbarButton} min-w-11 px-0`} aria-label="Close chapter picker" onClick={closePicker}>
-                <X aria-hidden="true" className="size-4" strokeWidth={1.65} />
-              </button>
-            </header>
-            {picked ? (
-              <div className="grid gap-3">
-                <button type="button" className={`${toolbarButton} w-fit`} onClick={() => setPickerBook("")}>
-                  <ArrowLeft aria-hidden="true" className="size-4" strokeWidth={1.65} /> All books
-                </button>
-                <div className="grid grid-cols-[repeat(auto-fit,minmax(44px,1fr))] gap-2 rounded-2xl bg-surface-elevated p-2" aria-label="Chapters">
-                  {Array.from({ length: picked.chapters }, (_, index) => index + 1).map((number) => (
-                    <button
-                      key={number}
-                      type="button"
-                      aria-label={`Chapter ${number}`}
-                      aria-current={picked.slug === current.slug && number === current.chapter ? "page" : undefined}
-                      className="min-h-11 rounded-xl border border-border-control bg-surface text-sm font-medium aria-[current=page]:bg-md-primary-container aria-[current=page]:text-md-on-primary-container focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
-                      onClick={() => {
-                        closePicker();
-                        router.push(chapterHref(picked.slug, number));
-                      }}
-                    >
-                      {number}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            ) : (
-              <div className="grid gap-4">
-                {divisions.length === 0 && <p className="text-sm leading-6 text-fg-secondary">There are no loaded books yet.</p>}
-                {divisions.map((division) => (
-                  <section key={division.id} className="grid gap-2 rounded-2xl bg-surface-elevated p-3">
-                    <h3 className="text-sm font-semibold text-fg-secondary-elevated">{division.title}</h3>
-                    <div className="grid grid-cols-2 gap-2">
-                      {division.books.map((book) => (
-                        <button key={book.osis} type="button" className={`${toolbarButton} min-w-0 justify-start wrap-anywhere text-left`} onClick={() => setPickerBook(book.osis)}>
-                          {book.title}
-                        </button>
-                      ))}
-                    </div>
-                  </section>
-                ))}
-                <Link href="/browse" className={`${toolbarButton} w-fit`}>
-                  <LibraryBig aria-hidden="true" className="size-4" strokeWidth={1.65} /> Browse texts
-                </Link>
-              </div>
-            )}
-          </div>
-        </dialog>
-
         {notice ? <p className="mb-6 text-sm text-fg-secondary">{notice}</p> : null}
 
         {pending === "prev" ? (
@@ -322,6 +250,11 @@ export function Reader({
           const Heading=first?"h1":"h2";
           const key=`${chapter.slug}:${chapter.chapter}`;
           const extra=adjacent[key];
+          const alternate = numbering === "english" && resolvesEnglishNumbering(chapter.osis);
+          const displayChapters = alternate ? [...new Set(chapter.verses.flatMap(verse =>
+            displayedVerseAddresses(numbering, chapter.osis, {chapter: chapter.chapter, verse: verse.number}).map(address => address.chapter),
+          ))] : [chapter.chapter];
+          const firstDisplayChapter = displayChapters[0] ?? chapter.chapter;
           return (
           <section
             key={`${chapter.slug}-${chapter.chapter}`}
@@ -329,19 +262,25 @@ export function Reader({
             data-reader-key={key}
             data-slug={chapter.slug}
             data-chapter={chapter.chapter}
-            data-title={chapter.title}
+            data-title={readerBookName(naming, chapter.slug, chapter.title)}
+            data-initial-display-chapter={firstDisplayChapter}
             className="mb-10"
           >
-            <header className="mb-4 scroll-mt-[calc(var(--site-header-height,7.5625rem)+5rem)] md:scroll-mt-[calc(var(--site-header-height,4.3125rem)+5rem)]">
-              <p className="text-xs font-semibold tracking-[0.12em] uppercase text-fg-secondary">{chapter.workTitle}</p>
+            <header className="mb-4 scroll-mt-[calc(var(--site-header-height,7.5625rem)+1rem)] md:scroll-mt-[calc(var(--site-header-height,4.3125rem)+1rem)]">
+              {chapter.chapter === 1 && <p className="text-xs font-semibold tracking-[0.12em] uppercase text-fg-secondary">{chapter.direction === "rtl" ? hebrewBibleName(naming) : chapter.workTitle}</p>}
               <Heading className="font-display text-3xl leading-tight font-semibold tracking-tight">
-                {chapter.title} {chapter.chapter}
+                {readerBookName(naming, chapter.slug, chapter.title)} {displayChapters.length > 1 ? `${firstDisplayChapter}–${displayChapters.at(-1)}` : firstDisplayChapter}
               </Heading>
+              {alternate && <p className="mt-1 text-xs text-fg-secondary">{verseNumberingName(numbering)}</p>}
+              {!project && first && <PublicChapterLinks chapter={chapter} />}
             </header>
             {(first?hasIntroductions:Boolean(extra?.introductionPanel)) ? <IntroductionsButton chapter={key}/> : first?introduction:extra?.fallbackIntro}
             {extra?.notice && <StatusNotice tone="warning">{extra.notice}</StatusNotice>}
             <div className="flex flex-col">
               {chapter.verses.map((verse) => {
+                const canonical = {chapter: chapter.chapter, verse: verse.number};
+                const displayedChapter = alternate ? displayedVerseAddresses(numbering, chapter.osis, canonical)[0]?.chapter : undefined;
+                const displayLabel = alternate ? projectVerseLabel(numbering, chapter.osis, canonical) : undefined;
                 const marked =
                   activeHighlight != null &&
                   chapter.slug === initial.slug &&
@@ -352,9 +291,9 @@ export function Reader({
                 const showEnglish = prefs.show !== "original";
                 const scriptClass = chapter.direction === "rtl" ? "scripture-he text-right" : "scripture-grc";
                 return (
-                  <div key={verse.osisId}>
+                  <div key={verse.osisId} data-numbered-chapter={displayedChapter}>
                     {(first?verseStart:extra?.verseStart)?.[verse.osisId]}
-                    <VerseCard passage={{ id: verse.osisId, book: chapter.slug, chapter: chapter.chapter, verse: verse.number, title: chapter.title }} marked={marked}>
+                    <VerseCard passage={{ id: verse.osisId, book: chapter.slug, chapter: chapter.chapter, verse: verse.number, title: readerBookName(naming, chapter.slug, chapter.title) }} displayLabel={displayLabel} marked={marked} permalink={!project && (verse.original.trim() || verse.translation.trim()) ? `${publicPassageHref(chapter.slug, chapter.chapter)}/${verse.number}` : undefined}>
                       {verse.parashah && <p className="mb-2 text-xs tracking-wide text-fg-secondary">Parashah · {verse.parashah}</p>}
                       <div className={`min-w-0 ${sideBySide ? `flex flex-col gap-3 ${project ? "lg:grid lg:grid-cols-2 lg:gap-5" : "md:grid md:grid-cols-2 md:gap-6"}` : "flex flex-col gap-3"}`}>
                         {showOriginal && (verse.omittedInBase ? (
@@ -368,7 +307,9 @@ export function Reader({
                             className={scriptClass}
                           />
                         ))}
-                        {showEnglish && ((first?english:extra?.english)?.[verse.osisId] ?? <p lang="en" className="scripture-en">{verse.translation}</p>)}
+                        {showEnglish && ((first?english:extra?.english)?.[verse.osisId] ?? <PublicVerseTranslation book={chapter.slug} project={project} alternatives={verse.publicTranslationTexts} choices={chapter.publicTranslationChoices}>
+                          <p lang="en" className="scripture-en">{verse.translation}</p>
+                        </PublicVerseTranslation>)}
                       </div>
                     </VerseCard>
                   </div>

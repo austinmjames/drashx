@@ -2,7 +2,11 @@
 
 import { Columns2, Languages, Monitor, Moon, Rows2, SlidersHorizontal, Sun, Type, X } from "lucide-react";
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
+import { usePathname } from "next/navigation";
+import { readerLocation } from "@/lib/reader-navigation";
 import { createPortal } from "react-dom";
+import { PublicTranslationSelector } from "@/app/components/public-translation-choice";
+import type { ReaderChapter } from "@/lib/reader-types";
 import { useOverlayScroll } from "@/app/components/use-overlay-scroll";
 import { useReaderPrefs } from "@/app/components/use-reader-prefs";
 import { FONT_STEP_LABELS, updateReaderPrefs, type FontStep } from "@/lib/reader-prefs";
@@ -26,7 +30,16 @@ function usePhone(): boolean {
  * Font size, theme, side-by-side or stacked layout, and Hebrew pointing.
  * A phone opens this as a bottom sheet. Wider screens get a popover.
  */
-export function ReaderOptions() {
+export function ReaderHeaderOptions() {
+  const path = usePathname() ?? "";
+  const location = readerLocation(path);
+  if (!location) return null;
+  const { book, project } = location;
+  const translationTitle = book.categorySlug === "torah" || book.categorySlug === "neviim" || book.categorySlug === "ketuvim" ? "JPS 1917" : "World English Bible";
+  return <ReaderOptions project={project} chapter={{slug:book.slug,translationTitle,publicTranslationChoices:[{slug:"asv-1901",title:"American Standard Version (1901)"}]}} />;
+}
+
+export function ReaderOptions({ chapter, project }: { project?: string; chapter?: Pick<ReaderChapter, "slug" | "translationTitle" | "publicTranslationChoices"> }) {
   const phone = usePhone();
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -43,7 +56,7 @@ export function ReaderOptions() {
     const root = panelRef.current;
     const focusable = () =>
       root
-        ? [...root.querySelectorAll<HTMLElement>("button:not([disabled]), [href], input:not([disabled])")].filter(
+        ? [...root.querySelectorAll<HTMLElement>("button:not([disabled]), [href], input:not([disabled]), select:not([disabled])")].filter(
             (element) => element.tabIndex !== -1,
           )
         : [];
@@ -110,6 +123,9 @@ export function ReaderOptions() {
         </button>
       </div>
 
+      {chapter?.publicTranslationChoices?.length ? (
+        <PublicTranslationSelector project={project} book={chapter.slug} defaultTitle={chapter.translationTitle} choices={chapter.publicTranslationChoices} />
+      ) : null}
       <ReaderOptionsFields />
     </div>
   );

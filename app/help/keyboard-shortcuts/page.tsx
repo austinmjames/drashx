@@ -21,6 +21,13 @@ const shortcutGroups = [
     ],
   },
   {
+    title: "Word study",
+    shortcuts: [
+      { keys: [["Down Arrow"]], action: "Open Word study from a focused word and move focus into its card." },
+      { keys: [["Left Arrow"], ["Right Arrow"]], action: "Switch tabs when Info or References is focused." },
+    ],
+  },
+  {
     title: "Open panels",
     shortcuts: [
       {

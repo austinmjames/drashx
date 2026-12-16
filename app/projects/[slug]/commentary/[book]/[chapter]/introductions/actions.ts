@@ -14,20 +14,30 @@ export async function saveIntro(route: CommentaryRoute, existing: number | null,
   const ctx = await commentaryContext(route);
   if (!ctx.canEdit) return { error: "Only project editors can change articles." };
   const title = String(input.get("title") ?? "").trim();
+  if (!title || title.length > 200) return { error: "Enter a title of 1–200 characters." };
+  const hideTitle = input.get("hideTitle") === "on";
   const parsed = normalizeIntroDocument(String(input.get("document") ?? ""));
-  if (!parsed || title.length > 200) return { error: "Enter article text up to 20,000 characters and an optional title up to 200." };
+  if (!parsed) return { error: "Enter article text up to 20,000 characters." };
   const tabs=await resolveIntroTabs(ctx);
   const scope=choicesFor(tabs).find(choice=>choice.key===key);
   if(!scope || (existing && !(await getIntro(ctx,existing,tabs))))return {error:"This introduction is not available."};
   const table = ctx.supabase.from("chapter_intro_articles");
-  const values = { title: title || null, body: parsed.body, body_doc: parsed.document };
+  const values = { title, body: parsed.body, body_doc: parsed.document };
   const listing=existing?null:await introList(ctx.supabase,ctx.project.id,tabs);
   if(listing?.error)return {error:"Introduction order could not be read."};
   const order=(listing?.data??[]).filter(a=>a.scope===scope.kind && a.book_id===scope.book_id && a.chapter_id===scope.chapter_id && a.section_id===scope.section_id);
   const position=(order.at(-1)?.position??-1)+1;
-  const row = existing
-    ? await table.update(values).eq("project_id", ctx.project.id).eq("id", existing).select("id").maybeSingle()
-    : await table.insert({ ...values, project_id:ctx.project.id,scope:scope.kind,book_id:scope.book_id,chapter_id:scope.chapter_id,section_id:scope.section_id,position }).select("id").single();
+  const write = (withVisibility: boolean) => {
+    const saved = withVisibility ? { ...values, hide_title: hideTitle } : values;
+    return existing
+      ? table.update(saved).eq("project_id", ctx.project.id).eq("id", existing).select("id").maybeSingle()
+      : table.insert({ ...saved, project_id:ctx.project.id,scope:scope.kind,book_id:scope.book_id,chapter_id:scope.chapter_id,section_id:scope.section_id,position }).select("id").single();
+  };
+  let row = await write(true);
+  if (["42703", "PGRST204"].includes(row.error?.code ?? "")) {
+    if (hideTitle) return { error: "Hiding article titles isn’t available in this workspace yet." };
+    row = await write(false);
+  }
   if (row.error || !row.data) return { error: "The article could not be saved." };
   revalidatePath(commentaryHref(route));
   revalidatePath(introHref(route, row.data.id));
@@ -48,6 +58,7 @@ export async function deleteIntro(route: CommentaryRoute, id: number) {
 
 export async function addIntroNote(route: CommentaryRoute, id: number, input: FormData) {
   const ctx = await commentaryContext(route);
+  if (!ctx.access.allows("add_replies")) return { error: "You do not have access to add a note or reply." };
   const article = await getIntro(ctx, id);
   if (!article) return { error: "This article is unavailable." };
   const body = String(input.get("body") ?? "").trim();

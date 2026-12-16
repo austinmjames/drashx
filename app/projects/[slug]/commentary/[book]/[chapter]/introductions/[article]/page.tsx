@@ -56,7 +56,7 @@ async function Content({ params,searchParams }: {params:Promise<CommentaryRoute 
     child=<>{notes.error&&<StatusNotice tone="warning">Private notes could not be loaded.</StatusNotice>}
       <IntroArticle article={{...data,body_doc:data.body_doc??fallback}} notes={notes.data??[]} me={ctx.user.id} initialEdit={ctx.canEdit&&query.mode==="edit"}
         save={ctx.canEdit?saveIntro.bind(null,route,id,choice.key):undefined} remove={ctx.canEdit?deleteIntro.bind(null,route,id):undefined}
-        addNote={addIntroNote.bind(null,route,id)}><Prose node={data.body_doc??fallback}/></IntroArticle></>;
+        addNote={ctx.access.allows("add_replies") ? addIntroNote.bind(null,route,id) : undefined}><Prose node={data.body_doc??fallback}/></IntroArticle></>;
   }
   return <main className="mx-auto flex w-full max-w-6xl min-w-0 flex-1 flex-col gap-5 px-4 py-6 md:px-8">
     <div className="flex flex-wrap items-center gap-3">

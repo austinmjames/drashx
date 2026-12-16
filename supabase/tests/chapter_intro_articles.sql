@@ -6,10 +6,10 @@ insert into auth.users(id) values
  ('84cccccc-cccc-4ccc-cccc-cccccccccccc');
 insert into public.projects(slug,title,owner_id) values
  ('chapter-article-fixture','Article fixture','84aaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa');
-insert into public.project_members(project_id,user_id,role)
-select id,'84bbbbbb-bbbb-4bbb-bbbb-bbbbbbbbbbbb'::uuid,'viewer' from public.projects where slug='chapter-article-fixture';
+insert into public.project_members(project_id,user_id,role,access_level)
+select id,'84bbbbbb-bbbb-4bbb-bbbb-bbbbbbbbbbbb'::uuid,'viewer','reply_only' from public.projects where slug='chapter-article-fixture';
 insert into public.chapter_intro_articles(project_id,chapter_id,title,body)
-select p.id,c.id,null,'First pinned article' from public.projects p cross join lateral (select id from public.chapters order by id limit 1) c
+select p.id,c.id,'First','First pinned article' from public.projects p cross join lateral (select id from public.chapters order by id limit 1) c
 where p.slug='chapter-article-fixture';
 
 set local role authenticated;

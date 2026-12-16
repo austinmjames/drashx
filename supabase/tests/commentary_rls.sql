@@ -2,12 +2,12 @@
 begin;
 insert into public.projects (slug, title, owner_id)
 values ('commentary-fixture', 'Commentary fixture', '11111111-1111-4111-8111-111111111111');
-insert into public.project_members (project_id, user_id, role)
-select id, member_id, role from public.projects
+insert into public.project_members (project_id, user_id, role, access_level)
+select id, member_id, role, level from public.projects
 cross join (values
-  ('22222222-2222-4222-8222-222222222222'::uuid, 'editor'),
-  ('44444444-4444-4444-8444-444444444444'::uuid, 'viewer')
-) as actors(member_id, role)
+  ('22222222-2222-4222-8222-222222222222'::uuid, 'editor', null::text),
+  ('44444444-4444-4444-8444-444444444444'::uuid, 'viewer', 'reply_only')
+) as actors(member_id, role, level)
 where slug = 'commentary-fixture';
 select set_config('drashx.commentary_fixture', id::text, true)
 from public.projects where slug = 'commentary-fixture';
@@ -21,7 +21,7 @@ select current_setting('drashx.commentary_fixture')::bigint, id, 1, 'Translation
 from public.verses where osis_id = 'Gen.1.1';
 update public.project_introductions set body = 'Updated introduction';
 
--- A real two-note reorder and a viewer posting/updating their own reply.
+-- A real two-note reorder and a consultant posting/updating their own reply.
 insert into public.commentaries(project_id, verse_id, author_id, sort_order, kind, title, body)
 select current_setting('drashx.commentary_fixture')::bigint, id, auth.uid(), n.ordinal, 'lemma', n.title, n.title
 from public.verses cross join (values (0, 'First note'), (1, 'Second note')) n(ordinal, title)
@@ -45,7 +45,7 @@ update public.project_commentary_discussions set body='Edited fixture reply' whe
 do $$
 begin
   if not exists (select 1 from public.project_commentary_discussions where author_id=auth.uid() and body='Edited fixture reply') then
-    raise exception 'viewer could not edit their own reply';
+    raise exception 'consultant could not edit their own reply';
   end if;
 end $$;
 

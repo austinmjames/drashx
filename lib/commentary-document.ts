@@ -1,5 +1,6 @@
+import type { ArticleReference } from "./article-reference";
 type Mark = { type: "bold" | "italic" | "underline" };
-export type CommentaryNode = { type: string; text?: string; marks?: Mark[]; content?: CommentaryNode[] };
+export type CommentaryNode = { type: string; text?: string; attrs?: ArticleReference; marks?: Mark[]; content?: CommentaryNode[] };
 
 export function commentaryDocument(body: string): CommentaryNode {
   const content: CommentaryNode[] = [];

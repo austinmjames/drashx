@@ -49,11 +49,15 @@ export async function saveProfileDraft(form:FormData) {
       .eq("slug","privacy").eq("version",PRIVACY_VERSION).maybeSingle();
     if(agreement.error||!agreement.data)fail("privacy");
   }
-  const {error}=await supabase.from("public_profile_drafts").upsert({
+  const fields = {
     user_id:user.id,public_name,handle:handle||null,bio,status,religion,show_religion:form.has("show_religion"),
     author_url,organization_name,organization_url,project_titles,show_projects:form.has("show_projects"),denomination,show_denomination:form.has("show_denomination"),interests,primary_language,published,publication_consent_at:published?new Date().toISOString():null,
     ...(image_data!==undefined?{image_data}:{}),
-  },{onConflict:"user_id"});
+  };
+  const withDiscovery = await supabase.from("public_profile_drafts")
+    .upsert({...fields,search_discoverable:published && form.has("search_discoverable")},{onConflict:"user_id"});
+  const {error} = !form.has("search_discoverable") && ["42703","PGRST204"].includes(withDiscovery.error?.code ?? "")
+    ? await supabase.from("public_profile_drafts").upsert(fields,{onConflict:"user_id"}) : withDiscovery;
   if(error)fail(error.code==="23505"?"handle":"save");
   redirect("/profile?saved=1");
 }

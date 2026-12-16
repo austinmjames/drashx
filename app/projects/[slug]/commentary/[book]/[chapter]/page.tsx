@@ -1,26 +1,33 @@
+import { loadAccountShell } from "@/lib/account-shell";
 import { Suspense } from "react";
 import { RememberProject } from "@/app/components/remember-project";
+import { RedirectSuccessToast } from "@/app/components/action-toast";
 import { StatusNotice } from "@/app/components/status-notice";
 import { ReaderSkeleton } from "@/app/components/reader-skeleton";
 import { Reader } from "@/app/read/[book]/[chapter]/reader";
-import { pickerDivisions } from "@/lib/scripture";
 import { StudioShell } from "./studio-shell";
+import { LiveCommentaryOrder } from "./order-live";
 import { loadProjectChapterContent, type ChapterQuery } from "./chapter-content";
 import type { CommentaryRoute } from "./context";
 
 export default function ProjectCommentaryPage(props:{params:Promise<CommentaryRoute>;searchParams:Promise<ChapterQuery>}) {
-  return <Suspense fallback={<main aria-busy="true"><ReaderSkeleton /></main>}><ProjectCommentary {...props}/></Suspense>;
+  return <Suspense fallback={<main className="flex w-full min-w-0 flex-1 flex-col"><ReaderSkeleton project /></main>}><ProjectCommentary {...props}/></Suspense>;
 }
 async function ProjectCommentary({params,searchParams}:{params:Promise<CommentaryRoute>;searchParams:Promise<ChapterQuery>}) {
   const [route,query]=await Promise.all([params,searchParams]);
-  const data=await loadProjectChapterContent(route,query);
+  const [data, account] = await Promise.all([loadProjectChapterContent(route,query),loadAccountShell()]);
+  const requestedCommentary = typeof query.commentary === "string" && /^[1-9]\d{0,14}$/.test(query.commentary) ? query.commentary : undefined;
   return <main className="flex w-full min-w-0 flex-1 flex-col">
     <RememberProject cookie={data.cookie} project={route.slug} book={data.chapter.slug} chapter={data.chapter.chapter} verse={data.selection?.verse} continuous/>
+    {query.created === "1" ? <RedirectSuccessToast message="Project created." parameter="created" /> : null}
     {data.notice&&<div className="mx-auto w-full max-w-7xl px-4 py-2"><StatusNotice tone={query.error?"error":"warning"}>{data.notice}</StatusNotice></div>}
-    <StudioShell key={`${route.slug}-${data.chapter.slug}-${data.chapter.chapter}`} initial={data.selection} panels={data.panels} project={route.slug}
+    <LiveCommentaryOrder key={data.projectId} projectId={data.projectId}>
+    <StudioShell key={`${route.slug}-${data.chapter.slug}-${data.chapter.chapter}-${data.numbering}-${data.highlight?.start ?? ""}-${data.highlight?.end ?? ""}-${requestedCommentary ?? ""}`} initial={data.selection} panels={data.panels} project={route.slug}
+      focusCommentary={requestedCommentary}
       introductions={data.introductionPanel} initialKey={`${data.chapter.slug}:${data.chapter.chapter}`} reader={
-      <Reader initial={data.chapter} divisions={pickerDivisions()} highlight={data.highlight} project={route.slug}
-        english={data.english} verseStart={data.verseStart} introduction={data.fallbackIntro} hasIntroductions={Boolean(data.introductionPanel)}/>
+      <Reader naming={account.readerNaming} initial={data.chapter} highlight={data.highlight} project={route.slug}
+        numbering={data.numbering} english={data.english} verseStart={data.verseStart} introduction={data.fallbackIntro} hasIntroductions={Boolean(data.introductionPanel)}/>
     }/>
+    </LiveCommentaryOrder>
   </main>;
 }

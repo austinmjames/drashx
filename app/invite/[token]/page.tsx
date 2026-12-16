@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { ProjectLoading } from "@/app/components/project-loading";
 import { StatusNotice } from "@/app/components/status-notice";
 import { accountButtonClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
@@ -9,6 +10,8 @@ import { NotConfigured } from "@/app/components/not-configured";
 import { loadAcceptanceGate } from "@/lib/legal-gate";
 import { supabaseEnv } from "@/lib/supabase/env";
 import { currentUser } from "@/lib/supabase/server";
+
+export const metadata: Metadata = { title: "Project invite · DrashX", robots: { index: false, follow: false } };
 
 export default function InvitePage({ params }: { params: Promise<{ token: string }> }) {
   return (

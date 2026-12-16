@@ -523,7 +523,7 @@ The export preview shows the estimated page count for the chosen size, margins, 
 
 ## #029 — PDF export outside KDP page limits
 
-`[1][p3] [Planned] #029 (x1): PDF export outside KDP page limits`
+`[1][p3] [In Progress] #029 (x1): PDF export outside KDP page limits`
 
 ### L1 — PDF beyond the KDP limit
 

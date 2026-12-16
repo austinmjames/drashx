@@ -39,7 +39,7 @@ function NoteForm({save, parent, quote, done}: {save:Save; parent?:number; quote
 }
 
 export function IntroArticle({article, children, notes, me, save, remove, addNote, initialEdit=false}: {
-  initialEdit?:boolean; article: Article; children:ReactNode; notes:Note[]; me:string; save?:Save; remove?:()=>Promise<Result>; addNote:Save;
+  initialEdit?:boolean; article: Article; children:ReactNode; notes:Note[]; me:string; save?:Save; remove?:()=>Promise<Result>; addNote?:Save;
 }) {
   const router=useRouter();
   const [edit,setEdit]=useState(initialEdit);
@@ -71,7 +71,7 @@ export function IntroArticle({article, children, notes, me, save, remove, addNot
       }catch{setError("The article could not be deleted.");}
     });
   }
-  if(edit && save)return <IntroEditor title={article.title??""} document={article.body_doc??undefined} save={save} onCancel={()=>setEdit(false)}/>;
+  if(edit && save)return <IntroEditor title={article.title??""} hideTitle={article.hide_title} document={article.body_doc??undefined} save={save} onCancel={()=>setEdit(false)}/>;
   const roots=notes.filter(n=>n.parent_id===null);
   return <div className="grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(17rem,0.55fr)]">
     <div className="grid min-w-0 content-start gap-4">
@@ -87,14 +87,14 @@ export function IntroArticle({article, children, notes, me, save, remove, addNot
     </div>
     <aside ref={notePane} aria-label="Private notes" className="grid min-w-0 content-start gap-4 rounded-2xl bg-md-surface-container p-4">
       <h2 className="font-semibold">Private notes</h2>
-      <p className="text-sm text-fg-secondary-elevated">Select a passage to attach it to a note. Only project members can see notes and replies.</p>
-      <button type="button" className={`${accountButtonClass} w-fit`} onPointerDown={()=>{pointerQuote.current=selectedQuote();}} onMouseDown={e=>e.preventDefault()} onClick={startNote}><MessageSquarePlus aria-hidden="true" className="size-4"/> New note</button>
-      {writing && <NoteForm save={addNote} quote={quote} done={()=>setWriting(false)}/>}
+      <p className="text-sm text-fg-secondary-elevated">{addNote && "Select a passage to attach it to a note. "}Only project members can see notes and replies.</p>
+      {addNote && <button type="button" className={`${accountButtonClass} w-fit`} onPointerDown={()=>{pointerQuote.current=selectedQuote();}} onMouseDown={e=>e.preventDefault()} onClick={startNote}><MessageSquarePlus aria-hidden="true" className="size-4"/> New note</button>}
+      {addNote && writing && <NoteForm save={addNote} quote={quote} done={()=>setWriting(false)}/>}
       {roots.map(note=><section key={note.id} className="grid gap-3 rounded-xl bg-canvas p-3">
         {note.quote && <blockquote className="border-s-2 border-border-control ps-3 text-sm">{note.quote}</blockquote>}
         <p className="whitespace-pre-wrap break-words text-sm"><span className="block font-medium">{note.author_id===me?"You":"Project member"}</span>{note.body}</p>
         {notes.filter(n=>n.parent_id===note.id).map(reply=><p key={reply.id} className="whitespace-pre-wrap break-words border-s border-border-control ps-3 text-sm"><span className="block font-medium">{reply.author_id===me?"You":"Project member"}</span>{reply.body}</p>)}
-        <details><summary className="min-h-11 cursor-pointer py-2 text-sm">Reply to note</summary><NoteForm save={addNote} parent={note.id}/></details>
+        {addNote && <details><summary className="min-h-11 cursor-pointer py-2 text-sm">Reply to note</summary><NoteForm save={addNote} parent={note.id}/></details>}
       </section>)}
     </aside>
   </div>;

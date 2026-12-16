@@ -63,8 +63,10 @@ begin
     or genesis->'covered' is distinct from '3'::jsonb
     or genesis->'total' is distinct from '6'::jsonb
     or genesis->'translated' is distinct from '1'::jsonb
+    or genesis->'worked' is distinct from '3'::jsonb
     or matthew->'covered' is distinct from '0'::jsonb
     or matthew->'total' is distinct from '1'::jsonb
+    or matthew->'worked' is distinct from '1'::jsonb
     or matthew->'translated' is distinct from '1'::jsonb then
     raise exception 'Incorrect member coverage or replies: %', stats;
   end if;

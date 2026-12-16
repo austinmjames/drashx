@@ -21,10 +21,12 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
   const query=await searchParams;
   const {supabase,user}=await currentUser();
   if(!supabase||!user)redirect("/login?next=/profile");
-  const [draftResult,projects]=await Promise.all([
-    supabase.from("public_profile_drafts").select("public_name,handle,bio,status,religion,show_religion,denomination,show_denomination,interests,primary_language,published,publication_consent_at,author_url,organization_name,organization_url,project_titles,show_projects,image_data").eq("user_id",user.id).maybeSingle().returns<ProfileDraft|null>(),
-    supabase.from("projects").select("id,title").eq("owner_id",user.id).order("title").limit(100),
+  const fields = "public_name,handle,bio,status,religion,show_religion,denomination,show_denomination,interests,primary_language,published,publication_consent_at,author_url,organization_name,organization_url,project_titles,show_projects,image_data";
+  const [draftResult, projects] = await Promise.all([
+    supabase.from("public_profile_drafts").select(fields).eq("user_id",user.id).maybeSingle().returns<ProfileDraft|null>(),
+    supabase.from("projects").select("id,title").eq("owner_id",user.id).order("id"),
   ]);
+  const discovery = await supabase.from("public_profile_drafts").select("search_discoverable").eq("user_id",user.id).maybeSingle();
   const d=draftResult.data??emptyDraft;
   const preview=profilePreview(d);
   const errors:Record<string,string> = {
@@ -85,6 +87,10 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
           </fieldset>
           <div className="grid gap-2 rounded-2xl bg-md-surface-container p-4">
             <label className="flex min-h-11 items-center gap-2 font-medium"><input type="checkbox" name="published" defaultChecked={d.published}/> Publish profile</label>
+            {!discovery.error && <label className="flex min-h-11 items-center gap-2 text-sm">
+              <input type="checkbox" name="search_discoverable" defaultChecked={discovery.data?.search_discoverable ?? false}/>
+              Show my published profile in search
+            </label>}
             <p className="text-sm text-fg-secondary-elevated">Anyone with the profile link can see the published fields. Check the Preview before saving.</p>
           </div>
           <button type="submit" className={`${accountButtonClass} w-fit`}>Save profile</button>

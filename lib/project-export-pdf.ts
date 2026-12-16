@@ -58,6 +58,7 @@ sup{font-size:8.5pt;line-height:0;margin-left:1pt}
 h1,h2,h3,h4,p,ul,ol,blockquote{margin:0 0 5pt}
 h1{font-size:21pt;line-height:26pt;margin-bottom:12pt}
 h3{font-size:12pt}
+h2.article-section-title{font-size:14pt;line-height:19pt;margin:8pt 0 5pt}
 .title-page{padding-top:.75in;text-align:center}
 .verse{display:grid;grid-template-columns:25pt minmax(0,1fr);gap:3pt;margin-bottom:4pt}
 .verse-number{font-size:9pt}
@@ -112,9 +113,9 @@ h3{font-size:12pt}
           if (section.startOnRecto && physical % 2 !== 0) helpers.make(section,true,true);
           let page = helpers.make(section,true);
           for (const block of section.blocks) {
-            const placement = {place() {
+            const placement = {place(withLead = true) {
               const content = document.createElement("div");
-              content.innerHTML = block.html;
+              content.innerHTML = (withLead ? block.lead ?? "" : "") + block.html;
               const noteNodes = block.notes.map((note,i) => {
                 const ordinal = page.notes.childElementCount+1;
                 const glyph = section.chapter ? String(ordinal) : helpers.alpha(ordinal);
@@ -144,13 +145,18 @@ h3{font-size:12pt}
               return true;
             }};
             if (!placement.place()) {
-              if (page.flow.childElementCount === 0) {
-                throw new Error("A paragraph or its footnotes are too long for one page. Shorten it or choose a larger trim.");
+              const oversized = "A paragraph or its footnotes are too long for one page. Shorten it or choose a larger trim.";
+              if (page.flow.childElementCount > 0) page = helpers.make(section,false);
+              if (!placement.place()) {
+                if (!block.lead) throw new Error(oversized);
+                // Keep the scope heading with the first article when possible. If a
+                // full-page paragraph needs all the space, do not make the export fail.
+                page.flow.innerHTML = block.lead;
+                page = helpers.make(section,false);
+                if (!placement.place(false)) throw new Error(oversized);
               }
-              page = helpers.make(section,false);
-              if (!placement.place()) throw new Error("A paragraph or its footnotes are too long for one page. Shorten it or choose a larger trim.");
             }
-            if (physical > 900) throw new Error("This export is more than 550 pages. Split it into smaller chapter ranges.");
+            if (physical > 900) throw new Error("This export is more than 900 pages. Split it into smaller chapter ranges.");
           }
         }
         return physical;

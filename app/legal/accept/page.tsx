@@ -13,6 +13,7 @@ import { supabaseEnv } from "@/lib/supabase/env";
 import { currentUser } from "@/lib/supabase/server";
 
 export const metadata: Metadata = {
+  robots: { index: false, follow: false },
   title: "Accept the terms · DrashX",
   description: "Accept the current Terms of Service and Privacy Policy to continue.",
 };

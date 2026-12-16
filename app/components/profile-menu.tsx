@@ -31,7 +31,8 @@ export function ProfileMenu({ fullName, email }: { fullName: string | null; emai
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
-  const titleId = useId();
+  const menuId = useId();
+  const titleId = `${menuId}-title`;
   const initials = profileInitials(fullName, email);
   const label = fullName ? `Account menu for ${fullName}` : "Account menu";
 
@@ -76,14 +77,16 @@ export function ProfileMenu({ fullName, email }: { fullName: string | null; emai
       close();
     }
     document.addEventListener("keydown", onKey);
-    document.addEventListener("pointerdown", onPointerDown);
+    // On phones the backdrop owns the complete tap; removing it on pointerdown
+    // can send the following click to a link behind the sheet.
+    if (!phone) document.addEventListener("pointerdown", onPointerDown);
     const previousOverflow = document.body.style.overflow;
     if (phone) document.body.style.overflow = "hidden";
     return () => {
       document.removeEventListener("keydown", onKey);
       document.removeEventListener("pointerdown", onPointerDown);
       document.body.style.overflow = previousOverflow;
-      returnTo?.focus();
+      returnTo?.focus({ preventScroll: true });
     };
   }, [open, phone]);
 
@@ -92,10 +95,6 @@ export function ProfileMenu({ fullName, email }: { fullName: string | null; emai
       <Link href="/profile" className={itemClass} onClick={close}>
         <User className="size-4" strokeWidth={1.5} aria-hidden />
         Profile
-      </Link>
-      <Link href="/account" className={itemClass} onClick={close}>
-        <User className="size-4" strokeWidth={1.5} aria-hidden />
-        Account
       </Link>
       <Link href="/settings" className={itemClass} onClick={close}>
         <SlidersHorizontal className="size-4" strokeWidth={1.5} aria-hidden />
@@ -113,7 +112,7 @@ export function ProfileMenu({ fullName, email }: { fullName: string | null; emai
   const panel = (
     <div
       ref={panelRef}
-      id="account-menu"
+      id={menuId}
       role="dialog"
       aria-modal="true"
       aria-labelledby={titleId}
@@ -126,7 +125,7 @@ export function ProfileMenu({ fullName, email }: { fullName: string | null; emai
     >
       <div className={phone ? "flex items-center justify-between gap-3 px-4 pt-4 pb-2" : "sr-only"}>
         <h2 id={titleId} className="font-display text-[20px] leading-[1.35] font-semibold">
-          Account
+          Profile menu
         </h2>
         {phone ? (
           <button
@@ -150,7 +149,7 @@ export function ProfileMenu({ fullName, email }: { fullName: string | null; emai
         type="button"
         className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
         aria-expanded={open}
-        aria-controls="account-menu"
+        aria-controls={menuId}
         aria-haspopup="dialog"
         aria-label={label}
         title={label}
@@ -161,7 +160,7 @@ export function ProfileMenu({ fullName, email }: { fullName: string | null; emai
       {open && phone
         ? createPortal(
             <>
-              <button type="button" className="fixed inset-0 z-40 bg-inverted/40" aria-label="Close account menu" onClick={close} />
+              <div aria-hidden="true" className="fixed inset-0 z-40 bg-inverted/40" onClick={close} />
               {panel}
             </>,
             document.body,

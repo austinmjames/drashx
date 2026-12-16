@@ -1,4 +1,6 @@
 import { cache } from "react";
+import { connection } from "next/server";
+import { readerNaming, type ReaderNaming } from "@/lib/reader-names";
 import { loadOwnProfile } from "@/lib/profile-db";
 import type { Religion } from "@/lib/profile";
 import type { ReaderPrefs } from "@/lib/reader-prefs";
@@ -7,6 +9,7 @@ import { currentUser } from "@/lib/supabase/server";
 
 export type AccountShell = {
   signedIn: boolean;
+  readerNaming: ReaderNaming;
   email: string | null;
   fullName: string | null;
   religion: Religion | null;
@@ -17,8 +20,10 @@ export type AccountShell = {
 };
 
 export const loadAccountShell = cache(async (): Promise<AccountShell> => {
+  await connection();
   const empty: AccountShell = {
     signedIn: false,
+    readerNaming: "neutral",
     email: null,
     fullName: null,
     religion: null,
@@ -31,9 +36,13 @@ export const loadAccountShell = cache(async (): Promise<AccountShell> => {
   const { supabase, user } = await currentUser();
   if (!supabase || !user) return empty;
 
-  const loaded = await loadOwnProfile(supabase, user.id);
+  const [loaded, tradition] = await Promise.all([
+    loadOwnProfile(supabase, user.id),
+    supabase.from("public_profile_drafts").select("religion").eq("user_id", user.id).maybeSingle(),
+  ]);
   return {
     signedIn: true,
+    readerNaming: readerNaming(tradition.data?.religion, loaded.ok ? loaded.profile.religion : null),
     email: user.email ?? null,
     fullName: loaded.ok ? loaded.profile.fullName : null,
     religion: loaded.ok ? loaded.profile.religion : null,

@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { isTranslationSlug, publicTranslationText } from "@/lib/public-translation-choice";
 import { loadChapter } from "@/lib/scripture";
 
 const text = (translation_id: number, body: string) => ({ translation_id, body });
@@ -27,6 +28,10 @@ async function main() {
         return Response.json({ id: 1 });
       case "work_base_translations":
         return Response.json({ translation_id: 1 });
+      case "translations":
+        assert.equal(url.searchParams.get("license"), "eq.public-domain");
+        assert.equal(url.searchParams.get("language_code"), "eq.en");
+        return Response.json([{ id: 1, slug: "default", title: "Default" }, { id: 2, slug: "alternate", title: "Alternate" }]);
       case "verses":
         if (options?.method === "HEAD") {
           return new Response(null, { headers: { "content-range": "*/5" } });
@@ -46,6 +51,11 @@ async function main() {
   try {
     const chapter = await loadChapter("genesis", 1);
     assert.equal(chapter?.source, "database");
+    assert.deepEqual(chapter.publicTranslationChoices?.filter(edition => edition.slug !== "asv"), [{ slug: "alternate", title: "Alternate" }]);
+    assert.equal(publicTranslationText(chapter.verses[0].publicTranslationTexts, "alternate"), "Fallback");
+    assert.equal(publicTranslationText(chapter.verses[1].publicTranslationTexts, "alternate"), undefined);
+    assert.equal(isTranslationSlug("hello/world"), false);
+    assert.equal(publicTranslationText({ alternate: "Body" }, "constructor"), undefined);
     assert.deepEqual(chapter.verses.map((verse) => verse.translation), [
       "Default",
       "Default only",

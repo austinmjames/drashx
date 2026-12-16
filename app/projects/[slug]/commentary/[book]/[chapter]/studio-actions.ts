@@ -1,18 +1,26 @@
 "use server";
+import { parseArticleReference } from "@/lib/article-reference";
+import type { CommentaryNode } from "@/lib/commentary-document";
+import { parseCommentaryPlacement } from "@/lib/commentary-placement";
+import { parseProjectTranslationBase } from "@/lib/project-translation-base";
 
 import { revalidatePath } from "next/cache";
+import { canChangeProjectPost, canDeleteProjectCommentary, canReorderProjectCommentary } from "@/lib/project-post-access";
 import { normalizeStudioDocument, studioFootnotes } from "@/lib/studio-document";
 import { commentaryContext, commentaryHref, type CommentaryRoute } from "./context";
 
-export type StudioResult = { ok: boolean; message: string };
+export type StudioResult = { ok: boolean; message: string; positionConflict?: boolean; commentaryId?: number };
 
 export async function mutateStudio(route: CommentaryRoute, form: FormData): Promise<StudioResult> {
-  const { supabase, user, project, chapter, canEdit, isOwner, catalog, number } = await commentaryContext(route);
+  const { supabase, user, project, chapter, access, catalog, number } = await commentaryContext(route);
   const error = (message: string): StudioResult => ({ ok: false, message });
   const field = (key: string) => String(form.get(key) ?? "").trim();
   const op = field("op");
   const verseId = Number(field("verse"));
   const entry = Number(field("entry")) || null;
+  const suppliedBase = field("translationBase");
+  const translationBase = parseProjectTranslationBase(suppliedBase);
+  if (suppliedBase && !translationBase) return error("Reopen the translation editor and try again.");
   if (!Number.isSafeInteger(verseId) || verseId < 1 || (entry !== null && (!Number.isSafeInteger(entry) || entry < 1))) {
     return error("Choose a verse and try again.");
   }
@@ -20,20 +28,28 @@ export async function mutateStudio(route: CommentaryRoute, form: FormData): Prom
   const { data: verse } = await supabase.from("verses").select("id,number").eq("id", verseId).eq("chapter_id", chapter.id).maybeSingle();
   if (!verse) return error("This verse is not available in the project.");
   const replyOps = ["comment", "edit-reply", "delete-reply", "resolve-reply"];
-  if (!replyOps.includes(op) && !canEdit) return error("Only project owners and editors can change the text.");
+  const commentaryOnVerse = (id: number) => supabase.from("commentaries").select("id,author_id")
+    .eq("id", id).eq("project_id", project.id).eq("verse_id", verseId).maybeSingle();
+  async function canReorder() {
+    if (access.isAdmin) return true;
+    if (!access.allows("edit_commentary")) return false;
+    const { data } = await supabase.from("commentaries").select("author_id").eq("project_id", project.id).eq("verse_id", verseId);
+    return canReorderProjectCommentary(access, (data ?? []).map(row => row.author_id), user.id);
+  }
 
+  let commentaryId: number | undefined;
   let failed = false;
   let message = "";
   if (replyOps.includes(op)) {
     if (!entry) return error("Choose a commentary first.");
-    const { data: note } = await supabase.from("commentaries").select("id,author_id")
-      .eq("id", entry).eq("project_id", project.id).eq("verse_id", verseId).maybeSingle();
+    const { data: note } = await commentaryOnVerse(entry);
     if (!note) return error("That commentary is no longer available.");
     const body = field("comment");
     if (op === "comment" || op === "edit-reply") {
       if (!body || body.length > 4000) return error("Enter a reply of up to 4,000 characters.");
     }
     if (op === "comment") {
+      if (!access.allows("add_replies")) return error("You do not have access to post replies.");
       const result = await supabase.from("project_commentary_discussions").insert({ commentary_id: entry, author_id: user.id, body });
       failed = Boolean(result.error);
       message = "Reply posted.";
@@ -44,17 +60,17 @@ export async function mutateStudio(route: CommentaryRoute, form: FormData): Prom
         .eq("id", replyId).eq("commentary_id", entry).maybeSingle();
       if (!reply) return error("That reply is no longer available.");
       if (op === "edit-reply") {
-        if (reply.author_id !== user.id) return error("Only the reply author can edit it.");
+        if (!canChangeProjectPost(access, "edit_replies", reply.author_id, user.id)) return error("Only the reply author or a project admin can edit it.");
         const result = await supabase.from("project_commentary_discussions").update({ body }).eq("id", replyId).select("id");
         failed = Boolean(result.error || !result.data?.length);
         message = "Reply updated.";
       } else if (op === "delete-reply") {
-        if (reply.author_id !== user.id && !isOwner) return error("Only the reply author or project owner can delete it.");
+        if (!canChangeProjectPost(access, "delete_replies", reply.author_id, user.id)) return error("Only the reply author or a project admin can delete it.");
         const result = await supabase.from("project_commentary_discussions").delete().eq("id", replyId).select("id");
         failed = Boolean(result.error || !result.data?.length);
         message = "Reply deleted.";
       } else {
-        if (note.author_id !== user.id) return error("Only the commentary author can resolve replies.");
+        if (!canChangeProjectPost(access, "resolve_replies", note.author_id, user.id)) return error("Only the commentary author or a project admin can resolve replies.");
         const resolvedAt = field("resolution") === "reopen" ? null : new Date().toISOString();
         const result = await supabase.from("project_commentary_discussions").update({ resolved_at: resolvedAt }).eq("id", replyId).select("id");
         failed = Boolean(result.error || !result.data?.length);
@@ -62,6 +78,7 @@ export async function mutateStudio(route: CommentaryRoute, form: FormData): Prom
       }
     }
   } else if (op === "reorder") {
+    if (!await canReorder()) return error("Only a project admin can reorder commentary by multiple authors.");
     const raw = field("order");
     let order: unknown;
     try { order = raw.length <= 12000 ? JSON.parse(raw) : null; } catch { order = null; }
@@ -74,6 +91,7 @@ export async function mutateStudio(route: CommentaryRoute, form: FormData): Prom
     failed = Boolean(outcome.error);
     message = "Commentary order saved.";
   } else if (op === "move") {
+    if (!await canReorder()) return error("Only a project admin can reorder commentary by multiple authors.");
     const delta = Number(field("delta"));
     if (!entry || (delta !== -1 && delta !== 1)) return error("Choose a note and direction.");
     const outcome = await supabase.rpc("studio_move_commentary", { p_project: project.id, p_verse: verseId, p_entry: entry, p_delta: delta });
@@ -81,11 +99,24 @@ export async function mutateStudio(route: CommentaryRoute, form: FormData): Prom
     message = "Commentary order saved.";
   } else if (op === "delete") {
     if (!entry) return error("Choose the note to delete.");
+    const { data: note } = await commentaryOnVerse(entry);
+    if (!note || !canChangeProjectPost(access, "delete_commentary", note.author_id, user.id)) {
+      return error("Only the commentary author or a project admin can delete it.");
+    }
+    if (!access.isAdmin) {
+      const { data: others, error: replyError } = await supabase.from("project_commentary_discussions")
+        .select("author_id").eq("commentary_id", entry).neq("author_id", user.id).limit(1);
+      if (replyError) return error("The commentary replies could not be checked. Try again.");
+      if (!canDeleteProjectCommentary(access, note.author_id, user.id, (others ?? []).map(row => row.author_id))) {
+        return error("A project admin must delete commentary with replies from other authors.");
+      }
+    }
     const result = await supabase.from("commentaries").delete().eq("id", entry).eq("project_id", project.id).eq("verse_id", verseId).select("id");
     failed = Boolean(result.error || !result.data?.length);
     message = "Commentary deleted.";
   } else if (op === "reset-translation") {
-    const outcome = await supabase.rpc("save_project_english", { p_project_id: project.id,
+    if (!access.allows("edit_translation")) return error("You do not have access to edit the translation.");
+    const outcome = translationBase ? await supabase.rpc("studio_save_translation_base", { p_project: project.id, p_book: catalog.slug, p_chapter: number, p_verse: verseId, p_body: null, p_notes: [], p_edition: translationBase }) : await supabase.rpc("save_project_english", { p_project_id: project.id,
       p_book_slug: catalog.slug, p_chapter: number, p_verse_id: verseId, p_body: null });
     failed = Boolean(outcome.error);
     message = "Translation reset to base English.";
@@ -93,18 +124,47 @@ export async function mutateStudio(route: CommentaryRoute, form: FormData): Prom
     const footnotes = studioFootnotes(form.get("footnotes"));
     if (!footnotes) return error("Check the footnotes. Each needs a number and text.");
     if (op === "translation") {
+      if (!access.allows("edit_translation")) return error("You do not have access to edit the translation.");
       const body = field("translation");
       if (!body || body.length > 20000) return error("Enter English text of up to 20,000 characters.");
-      const outcome = await supabase.rpc("studio_save_translation", { p_project: project.id, p_book: catalog.slug,
-        p_chapter: number, p_verse: verseId, p_body: body, p_notes: footnotes });
+      const args = { p_project: project.id, p_book: catalog.slug, p_chapter: number, p_verse: verseId, p_body: body, p_notes: footnotes };
+      const outcome = translationBase ? await supabase.rpc("studio_save_translation_base", {...args,p_edition:translationBase}) : await supabase.rpc("studio_save_translation", args);
+      if (outcome.error?.code === "40001") return error("The base translation changed. Copy your draft, then reopen the editor.");
       failed = Boolean(outcome.error);
       message = "Translation saved.";
     } else {
-      const value = normalizeStudioDocument(field("document"));
+      if (entry) {
+        const { data: note } = await commentaryOnVerse(entry);
+        if (!note || !canChangeProjectPost(access, "edit_commentary", note.author_id, user.id)) {
+          return error("Only the commentary author or a project admin can edit it.");
+        }
+      } else if (!access.allows("add_commentary")) return error("You do not have access to add commentary.");
+      let value = normalizeStudioDocument(field("document"));
       const style = field("style");
       const title = field("title");
       if (!value || !["lemma", "note", "callout"].includes(style) || (style === "callout" && !title) || title.length > 200) {
         return error("Enter commentary text. Callouts also need a title.");
+      }
+      const references: NonNullable<CommentaryNode["attrs"]>[] = [];
+      function collect(node: CommentaryNode) {
+        if (node.type === "articleReference" && node.attrs) references.push(node.attrs);
+        node.content?.forEach(collect);
+      }
+      collect(value.document);
+      if (references.length) {
+        const ids = [...new Set(references.map(item => item.articleId))];
+        if (ids.length > 50 || references.length > 100) return error("Use no more than 50 different article references in one note.");
+        const { data: validArticles, error: lookupError } = await supabase.from("chapter_intro_articles").select("id,title")
+          .eq("project_id", project.id).in("id", ids);
+        if (lookupError || validArticles?.length !== ids.length) return error("An article reference is no longer available in this project. Remove it and try again.");
+        const names = new Map(validArticles.map(row => [row.id, row.title?.trim() || "Untitled article"]));
+        for (const reference of references) {
+          const checked = parseArticleReference({ articleId: reference.articleId, label: names.get(reference.articleId) });
+          if (!checked) return error("Choose a valid project article.");
+          reference.label = checked.label;
+        }
+        value = normalizeStudioDocument(JSON.stringify(value.document));
+        if (!value) return error("Check the article references in this note.");
       }
       let end: number | null = null;
       if (field("end")) {
@@ -114,8 +174,21 @@ export async function mutateStudio(route: CommentaryRoute, form: FormData): Prom
         if (!data) return error("The end verse is not available.");
         end = data.id;
       }
-      const outcome = await supabase.rpc("studio_save_commentary", { p_project: project.id, p_verse: verseId, p_entry: entry,
-        p_style: style, p_title: title, p_body: value.body, p_document: value.document, p_end: end, p_notes: footnotes });
+      const args = { p_project: project.id, p_verse: verseId,
+        p_style: style, p_title: title, p_body: value.body, p_document: value.document, p_end: end, p_notes: footnotes };
+      const placementRequested = form.has("placement");
+      const placement = placementRequested && entry == null && field("placement") === "anchored" ? parseCommentaryPlacement(form) : null;
+      if (placementRequested && !placement) return error("Choose a valid position for your commentary.");
+      const outcome = placement
+        ? await supabase.rpc("studio_insert_commentary", { ...args, p_previous: placement.previous, p_next: placement.next })
+        : await supabase.rpc("studio_save_commentary", { ...args, p_entry: entry });
+      if (placement && outcome.error?.code === "40001") return {
+        ok: false, message: "The note order changed while you were writing. Choose a new position to keep your draft.", positionConflict: true,
+      };
+      if (placement && ["PGRST202", "42883"].includes(outcome.error?.code ?? "")) {
+        return error("Saving at a chosen position is not available yet. Your draft is still here.");
+      }
+      if (placement && !outcome.error && typeof outcome.data === "number" && Number.isSafeInteger(outcome.data)) commentaryId = outcome.data;
       failed = Boolean(outcome.error);
       message = "Commentary saved.";
     }
@@ -123,5 +196,5 @@ export async function mutateStudio(route: CommentaryRoute, form: FormData): Prom
   if (failed) return error("The change could not be saved. Check your access and try again.");
   revalidatePath(commentaryHref(route));
   revalidatePath(`/projects/${encodeURIComponent(route.slug)}/english/${catalog.slug}/${number}`);
-  return { ok: true, message };
+  return { ok: true, message, commentaryId };
 }

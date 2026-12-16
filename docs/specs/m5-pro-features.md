@@ -36,6 +36,10 @@ From front and back matter (#021): - **Paid tiers.** When L3 starts enforcing pl
 
 **Schema and architecture.** Needs a subscription row keyed by `project_id`, plus the billing provider. Nothing in the current migrations stores a plan or a price. Depends on `projects` and on an owner who can purchase. Build this only after the export in R6 is real enough to charge for.
 
+### Complimentary owner entitlement
+
+A trusted app-metadata grant can cover all projects the account owns, without charging or changing project membership. New owned projects inherit this grant. This is separate from global administrative permissions or paid per-project billing; a project the account merely edits or views does not become Pro. Until paid plans ship, collaborator invitations stay uncapped for everyone and all existing project permissions apply. The owner sees the grant in Project Details when configured; unbuilt features remain marked as planned. Future paid rules must combine the project subscription with any verified entitlement of that project's owner. Do not use user-editable metadata or an email allowlist for this decision.
+
 ## Added requests
 
 These were not separate items in the previous roadmap. Each one is backlog.

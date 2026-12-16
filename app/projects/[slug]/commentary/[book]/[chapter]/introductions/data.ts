@@ -7,7 +7,7 @@ export const introHref = (route: CommentaryRoute, id: number | "new", scope = "c
   commentaryHref(route) + "/introductions/" + id + (id === "new" ? "?scope=" + encodeURIComponent(scope) : "");
 export const introsBack = (route:CommentaryRoute, key:string) => commentaryHref(route) + "?intro=" + encodeURIComponent(key) + "#introductions-" + encodeURIComponent(route.book+"-"+route.chapter);
 export type Position = { scope:IntroductionKind; book_id:number|null; chapter_id:number|null; section_id:number|null; position:number };
-export type Article = { id:number; title:string|null; body:string; body_doc:IntroNode|null } & Position;
+export type Article = { id:number; title:string|null; body:string; body_doc:IntroNode|null; hide_title?:boolean } & Position;
 export type IntroEntry = { id:number; title:string|null; body:string } & Position;
 export type Note = { id:number; parent_id:number|null; author_id:string|null; quote:string|null; body:string; created_at:string };
 type Ctx = Awaited<ReturnType<typeof commentaryContext>>;
@@ -40,8 +40,11 @@ export async function introList(db:DB, project:number, tabs:IntroductionTab[]) {
 }
 
 export async function getIntro(ctx:Ctx, id:number, tabs?:IntroductionTab[]) {
-  const article=await ctx.supabase.from("chapter_intro_articles").select("id,title,body,body_doc,scope,book_id,chapter_id,section_id,position")
+  const fields = "id,title,body,body_doc,scope,book_id,chapter_id,section_id,position";
+  const query = (columns: string) => ctx.supabase.from("chapter_intro_articles").select(columns)
     .eq("id",id).eq("project_id",ctx.project.id).maybeSingle().returns<Article|null>();
+  let article = await query(fields + ",hide_title");
+  if (["42703", "PGRST204"].includes(article.error?.code ?? "")) article = await query(fields);
   if(article.error||!article.data)return null;
   const row=article.data;
   const choice=choicesFor(tabs??await resolveIntroTabs(ctx)).find(candidate=>fitsScope(row,candidate));

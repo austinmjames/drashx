@@ -1,6 +1,8 @@
+import { loadAccountShell } from "@/lib/account-shell";
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
+import { PublicBreadcrumbs } from "@/app/components/public-breadcrumbs";
 import { JsonLd } from "@/app/components/json-ld";
 import { absoluteUrl, bookData, breadcrumbsData, chapterSeo, publicMetadata } from "@/lib/public-seo";
 import { ReaderSkeleton } from "@/app/components/reader-skeleton";
@@ -8,7 +10,7 @@ import { StudioShell } from "@/app/projects/[slug]/commentary/[book]/[chapter]/s
 import { projectPassageHref } from "@/lib/project-passage";
 import { currentProjectResume } from "@/lib/project-resume";
 import { parseVerseQuery } from "@/lib/reader-types";
-import { loadChapter, pickerDivisions } from "@/lib/scripture";
+import { loadChapter } from "@/lib/scripture";
 import { Reader } from "./reader";
 
 export async function generateMetadata({
@@ -58,7 +60,7 @@ async function Chapter({
   const highlight = parseVerseQuery(verse);
   const resume = await currentProjectResume();
   if (resume) redirect(projectPassageHref(resume.project.slug, seo.book.slug, number, highlight?.start));
-  const loaded = await loadChapter(book, number);
+  const [loaded, account] = await Promise.all([loadChapter(book, number),loadAccountShell()]);
   if (!loaded) notFound();
 
   return (
@@ -70,10 +72,11 @@ async function Chapter({
         inLanguage: [seo.book.languageCode, "en"],
         isPartOf: bookData(seo.book.title, seo.crumbs.at(-2)?.path ?? "/browse", seo.book.languageCode),
       }} />
+      <div className="mx-auto w-full min-w-0 max-w-7xl px-4 pt-1 md:px-6"><PublicBreadcrumbs trail={seo.crumbs} /></div>
       <StudioShell key={`${loaded.slug}-${loaded.chapter}-${verse ?? ""}`} reader={<Reader
         key={`${loaded.slug}-${loaded.chapter}-${verse ?? ""}`}
+        naming={account.readerNaming}
         initial={loaded}
-        divisions={pickerDivisions()}
         highlight={highlight}
       />} />
     </main>
