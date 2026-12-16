@@ -61,7 +61,7 @@ const fixture = createServer((req, res) => {
   }
   return send([]);
 });
-fixture.listen(0, "127.0.0.1");
+fixture.listen(Number(process.env.DRASHX_FIXTURE_API_PORT) || 0, "127.0.0.1");
 await once(fixture, "listening");
 const port = process.env.DRASHX_TEST_PORT ?? "4392";
 const base = `http://127.0.0.1:${port}`;
@@ -90,18 +90,18 @@ try {
   assert.ok(calls.includes("1") && calls.includes("2"));
 
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH ?? (await chromiumBundle.executablePath()), args: chromiumBundle.args });
-  for (const width of [390, 1280]) {
+  for (const [width, isProject, colorScheme] of [[390, false, "light"], [390, true, "dark"], [1280, true, "light"], [1280, false, "dark"]]) {
     const mobile = width < 768;
-    const page = await browser.newPage({ viewport: { width, height: 850 }, isMobile: mobile, hasTouch: mobile, reducedMotion: "reduce" });
-    if (!mobile) {
+    const page = await browser.newPage({ viewport: { width, height: 850 }, isMobile: mobile, hasTouch: mobile, reducedMotion: "reduce", colorScheme });
+    if (isProject) {
       const encode = data => Buffer.from(JSON.stringify(data)).toString("base64url");
       const expires_at = Math.floor(Date.now() / 1000) + 3600;
       const access_token = [encode({ alg: "HS256" }), encode({ sub: userId, exp: expires_at }), "fixture"].join(".");
       await page.context().addCookies([{ url: base, name: "sb-127-auth-token", value: `base64-${encode({ access_token, expires_at, refresh_token: "fixture", user })}` }]);
     }
-    const path = mobile ? "/read/genesis" : "/projects/translation-fixture/commentary/genesis";
+    const path = isProject ? "/projects/translation-fixture/commentary/genesis" : "/read/genesis";
     const panel = page.getByRole("dialog", { name: "Reader options" });
-    const selector = panel.getByRole("combobox", { name: mobile ? "Translation edition" : "Compare translation", exact: true });
+    const selector = panel.getByRole("combobox", { name: isProject ? "Compare translation" : "Translation edition", exact: true });
     const verse = (chapter, number) => page.locator(`[id="Gen.${chapter}.${number}"]`);
     const open = async () => {
       await page.getByRole("button", { name: "Reader options", exact: true }).click();
@@ -110,22 +110,68 @@ try {
     await page.goto(`${base}${path}/1`);
     await verse(1, 3).getByText("Base genesis 1, verse 3", { exact: true }).waitFor();
     await open();
+    const languages = panel.getByRole("group", { name: "Languages", exact: true });
+    const hebrew = panel.getByRole("group", { name: "Hebrew options", exact: true });
+    const vowels = hebrew.getByRole("switch", { name: "Vowels", exact: true });
+    const cantillation = hebrew.getByRole("switch", { name: "Cantillation marks", exact: true });
+    await hebrew.waitFor();
+    assert((await languages.boundingBox()).y < (await selector.boundingBox()).y);
+    assert((await panel.getByRole("group", { name: "Layout", exact: true }).boundingBox()).y < (await selector.boundingBox()).y);
+    for (const toggle of [vowels, cantillation]) {
+      await toggle.press("Space");
+      assert.equal(await toggle.getAttribute("aria-checked"), "false");
+      const metrics = await toggle.evaluate(el => {
+        const track = el.querySelector("[data-reader-switch-track]");
+        const thumb = el.querySelector("[data-reader-switch-thumb]");
+        const panel = el.closest("[data-reader-options]");
+        function luminance(color) {
+          const channels = color.match(/[\d.]+/g).slice(0, 3).map(x => Number(x) / 255)
+            .map(x => x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4);
+          return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+        }
+        const ratio = (a, b) => (Math.max(luminance(a), luminance(b)) + 0.05) / (Math.min(luminance(a), luminance(b)) + 0.05);
+        const t = getComputedStyle(track), u = getComputedStyle(thumb);
+        return {
+          thumb: ratio(u.backgroundColor, t.backgroundColor),
+          edge: ratio(t.borderTopColor, getComputedStyle(panel).backgroundColor),
+          height: el.getBoundingClientRect().height,
+          offSymbol: !!thumb.querySelector("svg.lucide-minus"),
+        };
+      });
+      assert(metrics.thumb >= 3 && metrics.edge >= 3 && metrics.height >= 44 && metrics.offSymbol, JSON.stringify(metrics));
+    }
+    if (process.env.DRASHX_OPTIONS_SHOTS) await panel.screenshot({ path: `${process.env.DRASHX_OPTIONS_SHOTS}/reader-options-${width}-${colorScheme}.png` });
+    await languages.getByRole("button", { name: "English", exact: true }).click();
+    assert.equal(await hebrew.count(), 0);
+    await languages.getByRole("button", { name: "Hebrew", exact: true }).click();
+    await hebrew.waitFor();
+    assert.equal(await vowels.getAttribute("aria-checked"), "false");
+    assert.equal(await cantillation.getAttribute("aria-checked"), "false");
     assert.equal(await selector.inputValue(), "");
+    await selector.selectOption("asv");
+    assert.equal(await languages.getByRole("button", { name: "Both", exact: true }).getAttribute("aria-pressed"), "true");
+    await panel.getByRole("button", { name: "Close options" }).click();
+    await verse(1, 1).getByText(genesis.verses[0].publicTranslationTexts.asv, { exact: true }).waitFor();
+    if (isProject) await verse(1, 1).getByText("My project revision", { exact: true }).waitFor();
+    await open();
+    assert.equal(await selector.inputValue(), "asv");
     await selector.selectOption("second");
     await panel.getByRole("button", { name: "Close options" }).click();
     await verse(1, 3).getByText("Alternate genesis 1, verse 3", { exact: true }).waitFor();
     await verse(1, 2).getByText("Base genesis 1, verse 2", { exact: true }).waitFor();
-    await verse(1, 2).getByText(mobile ? "Default text shown. Not available in Second English (fixture)." : "This verse isn’t available in this edition.", { exact: true }).waitFor();
+    await verse(1, 2).getByText(isProject ? "This verse isn’t available in this edition." : "Default text shown. Not available in Second English (fixture).", { exact: true }).waitFor();
     assert.equal(await verse(1, 1).getByText(/Default text shown/).count(), 0);
-    await verse(1, 1).getByText(mobile ? "Alternate genesis 1, verse 1" : "My project revision", { exact: true }).waitFor();
-    if (!mobile) {
+    await verse(1, 1).getByText(isProject ? "My project revision" : "Alternate genesis 1, verse 1", { exact: true }).waitFor();
+    if (isProject) {
       assert.equal(await verse(1, 3).getByText("Unedited seeded row", { exact: true }).count(), 0);
       await verse(1, 3).getByText("Base genesis 1, verse 3", { exact: true }).waitFor();
       await verse(1, 1).getByText("Alternate genesis 1, verse 1", { exact: true }).waitFor();
       await verse(1, 1).getByText("Edited", { exact: true }).waitFor();
-      await verse(1, 3).getByRole("button", { name: "Edit translation for verse 3", exact: true }).click();
-      assert.equal(await verse(1, 3).getByRole("textbox", { name: "English translation", exact: true }).inputValue(),
-        "Base genesis 1, verse 3");
+      if (!mobile) {
+        await verse(1, 3).getByRole("button", { name: "Edit translation for verse 3", exact: true }).click();
+        assert.equal(await verse(1, 3).getByRole("textbox", { name: "English translation", exact: true }).inputValue(),
+          "Base genesis 1, verse 3");
+      }
       await page.goto(`${base}${path}/1`);
       await verse(1, 3).getByText("Alternate genesis 1, verse 3", { exact: true }).waitFor();
       assert.equal(await page.evaluate(() => localStorage.getItem("drashx-public-translation:genesis")), null);
@@ -142,14 +188,19 @@ try {
     await panel.getByRole("button", { name: "Close options" }).click();
     await verse(2, 1).getByText("Base genesis 2, verse 1", { exact: true }).waitFor();
 
-    const unrelated = `${base}${path.replace(/genesis$/, "exodus")}/1`;
-    await page.goto(unrelated);
+    // Matthew intentionally crosses collections, so an automatically loaded
+    // adjacent book cannot change the active test chapter while the menu opens.
+    const unrelated = isProject ? "/projects/translation-fixture/commentary/matthew/1" : "/read/matthew/1";
+    await page.goto(base + unrelated);
+    await page.getByPlaceholder("Matthew 1", { exact: true }).waitFor();
     await open();
-    // A bundled ASV is allowed if added later, but the alternate Genesis-only DB edition must never appear in Exodus.
+    await selector.locator("option[value=asv]").waitFor({ state: "attached" });
     assert.equal(await panel.getByRole("option", { name: "Second English (fixture)" }).count(), 0);
-    if (!exodus.publicTranslationChoices?.length) assert.equal(await selector.count(), 0);
+    const greek = panel.getByRole("group", { name: "Languages", exact: true });
+    await greek.getByRole("button", { name: "Original", exact: true }).click();
+    assert.equal(await hebrew.count(), 0);
     await page.close();
-    console.log(`Public edition options, fallback and project override verified at ${width}px.`);
+    console.log(`${isProject ? "Project" : "Public"} reader at ${width}px ${colorScheme}: edition, comparison, Hebrew visibility and switch contrast passed.`);
   }
 } finally {
   await browser?.close();

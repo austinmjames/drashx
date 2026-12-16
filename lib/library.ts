@@ -284,10 +284,22 @@ export function libraryOutline(
   return [...loaded, ...comingSoon];
 }
 
+/** A scroll boundary is the top-level corpus, not the profile's religion. */
+export function readerCollectionForBook(slug: string): string | null {
+  const book = bookRef(slug);
+  return book ? categoryChain(book.categorySlug).at(-1) ?? null : null;
+}
+
+export function sameReaderCollection(first: string, second: string): boolean {
+  if (first === second) return true;
+  const collection = readerCollectionForBook(first);
+  return collection !== null && collection === readerCollectionForBook(second);
+}
+
 /**
- * Next or previous book in library order. A book opened from outside the
- * library still steps to the nearest library book, and does not enter
- * another book that was left out.
+ * Next or previous library book inside the current top-level collection.
+ * An explicitly opened book outside the user's library may still step to
+ * another available book in the same collection.
  */
 export function neighborBookSlug(
   current: string,
@@ -295,18 +307,19 @@ export function neighborBookSlug(
   librarySlugs: readonly string[],
   canonSlugs: readonly string[],
 ): string | null {
-  const index = librarySlugs.indexOf(current);
+  const available = librarySlugs.filter(slug => sameReaderCollection(current, slug));
+  const index = available.indexOf(current);
   if (index >= 0) {
     const step = direction === "next" ? index + 1 : index - 1;
-    return librarySlugs[step] ?? null;
+    return available[step] ?? null;
   }
   const at = canonSlugs.indexOf(current);
   if (at < 0) return null;
   if (direction === "next") {
-    return librarySlugs.find((slug) => canonSlugs.indexOf(slug) > at) ?? null;
+    return available.find((slug) => canonSlugs.indexOf(slug) > at) ?? null;
   }
   let previous: string | null = null;
-  for (const slug of librarySlugs) {
+  for (const slug of available) {
     if (canonSlugs.indexOf(slug) < at) previous = slug;
   }
   return previous;

@@ -60,11 +60,12 @@ export function PublicVerseTranslation({ book, project, alternatives, choices, c
   </div> : children;
 }
 
-export function PublicTranslationSelector({ book, project, defaultTitle, choices }: {
+export function PublicTranslationSelector({ book, project, defaultTitle, choices, onChoose }: {
   book: string;
   project?: string;
   defaultTitle: string;
   choices: PublicTranslationChoice[];
+  onChoose?: (edition: string | null) => void;
 }) {
   const [selected, setSelected] = usePublicTranslation(book, project);
   const id = useId();
@@ -74,7 +75,11 @@ export function PublicTranslationSelector({ book, project, defaultTitle, choices
       <label htmlFor={id}>{project ? "Compare translation" : "Translation edition"}</label>
       <select id={id} aria-describedby={`${id}-hint`} className="min-h-11 min-w-0 rounded-xl border border-border-control bg-surface px-3 text-base text-fg-primary focus-visible:outline-2 focus-visible:outline-focus-ring"
         value={choices.some(choice => choice.slug === selected) ? selected! : ""}
-        onChange={event => setSelected(event.target.value || null)}>
+        onChange={event => {
+          const edition = event.target.value || null;
+          setSelected(edition);
+          onChoose?.(edition);
+        }}>
         <option value="">{project ? "No comparison" : `${defaultTitle} (default)`}</option>
         {choices.map(choice => <option key={choice.slug} value={choice.slug}>{choice.title}</option>)}
       </select>

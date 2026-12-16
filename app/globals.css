@@ -276,6 +276,13 @@ body {
   border: 0;
 }
 
+/* The 30rem commentary drawer is edge-to-edge at phone widths. */
+@media (width <= 30rem) {
+  .studio-commentary-sheet {
+    border-radius: 0;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) and (width < 768px) {
   .studio-commentary-sheet[open] {
     animation: studio-commentary-enter 190ms ease-out;
@@ -333,4 +340,24 @@ body {
 }
 [data-verse-input="pointer"] .verse-commentary-trigger:focus {
   outline: none;
+}
+
+@media (forced-colors: active) {
+  [data-reader-switch-track] {
+    forced-color-adjust: none;
+    border-color: CanvasText;
+    background: Canvas;
+  }
+  [data-reader-switch-thumb] {
+    background: CanvasText;
+    color: Canvas;
+  }
+  [role="switch"][aria-checked="true"] [data-reader-switch-track] {
+    border-color: Highlight;
+    background: Highlight;
+  }
+  [role="switch"][aria-checked="true"] [data-reader-switch-thumb] {
+    background: HighlightText;
+    color: Highlight;
+  }
 }

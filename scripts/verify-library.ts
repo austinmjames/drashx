@@ -148,7 +148,10 @@ function main() {
   assert(neighborBookSlug("malachi", "next", tanakh, canon) === "psalms", "Nevi'im should flow into Ketuvim");
   assert(neighborBookSlug("2-chronicles", "next", tanakh, canon) === null, "scroll should not enter the New Testament");
   assert(neighborBookSlug("matthew", "next", tanakh, canon) === null, "Matthew should not pull in Mark");
-  assert(neighborBookSlug("matthew", "prev", tanakh, canon) === "2-chronicles", "an outside book steps back into the library");
+  assert(neighborBookSlug("matthew", "prev", tanakh, canon) === null, "an outside book cannot step backwards across the corpus boundary");
+  assert(neighborBookSlug("matthew", "prev", canon, canon) === null, "Matthew 1 cannot scroll backwards into Chronicles");
+  assert(neighborBookSlug("2-chronicles", "next", canon, canon) === null, "Chronicles cannot scroll into the New Testament");
+  assert(neighborBookSlug("matthew", "next", canon, canon) === "mark", "the Gospels still scroll within the New Testament");
 
   assert(resolveBrowsePath(undefined).kind === "index", "the library index is /browse");
   assert(resolveBrowsePath(["tanakh"]).kind === "category", "Tanakh is a category");
