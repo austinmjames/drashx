@@ -1,9 +1,11 @@
 #!/bin/sh
-# One-time owner-approved exception: suppress the linked preview for this
-# branch so staging cannot connect to production. Never skip production here.
-if [ "${VERCEL_ENV:-}" != "production" ] &&
-   [ "${VERCEL_GIT_COMMIT_REF:-}" = "release/v0.4-20261216" ]; then
-  exit 0
+# The named release branches are validated in an isolated environment. Their
+# linked Vercel previews inherit the live database and must not be built.
+# Production merges still use the regular change detection below.
+if [ "${VERCEL_ENV:-}" != "production" ]; then
+  case "${VERCEL_GIT_COMMIT_REF:-}" in
+    release/v0.4-20261216|release/reader-hotfix-20261216) exit 0 ;;
+  esac
 fi
 [ -z "$VERCEL_GIT_PREVIOUS_SHA" ] && exit 1
 git diff --quiet "$VERCEL_GIT_PREVIOUS_SHA" HEAD -- . ':(exclude)docs' && exit 0

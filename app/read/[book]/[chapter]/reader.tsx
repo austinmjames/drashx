@@ -3,12 +3,14 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { displayedVerseAddresses, projectVerseLabel, resolvesEnglishNumbering, verseNumberingName, type VerseNumbering } from "@/lib/verse-numbering";
+import { sameReaderCollection } from "@/lib/library";
 import { StatusNotice } from "@/app/components/status-notice";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { PROJECT_READER_SELECTION, READER_VISIBLE_REFERENCE, projectPassageHref, publicPassageHref } from "@/lib/project-passage";
 import { IntroductionsButton, VerseCard, useChapterRegistration } from "@/app/projects/[slug]/commentary/[book]/[chapter]/studio-shell";
 import { loadAdjacentProjectChapter } from "@/app/projects/[slug]/commentary/[book]/[chapter]/chapter-batch";
 import { hebrewBibleName, readerBookName, type ReaderNaming } from "@/lib/reader-names";
+import { registerChapterDisplayOptions } from "@/app/components/reader-display-options";
 import { PublicVerseTranslation } from "@/app/components/public-translation-choice";
 import { Skeleton } from "@/app/components/skeleton";
 import { useReaderPrefs } from "@/app/components/use-reader-prefs";
@@ -67,8 +69,6 @@ export function Reader({
   const [adjacent,setAdjacent]=useState<Record<string,Awaited<ReturnType<typeof loadAdjacentProjectChapter>>>>({});
   const prefs = useReaderPrefs();
   const [chapters, setChapters] = useState<ReaderChapter[]>([initial]);
-  const [activeChapterKey, setActiveChapterKey] = useState(`${initial.slug}:${initial.chapter}`);
-  const activeChapter = chapters.find(chapter => `${chapter.slug}:${chapter.chapter}` === activeChapterKey) ?? initial;
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState<"prev" | "next" | null>(null);
   const [activeHighlight, setActiveHighlight] = useState(highlight);
@@ -85,7 +85,8 @@ export function Reader({
   const rootRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     chaptersRef.current = chapters;
-  }, [chapters]);
+    return registerChapterDisplayOptions(project, chapters);
+  }, [chapters, project]);
 
   useEffect(() => {
     if (!activeHighlight) return;
@@ -112,11 +113,11 @@ export function Reader({
   }, [pending]);
 
   const load=useCallback(async(direction: "prev" | "next")=>{
-    if (loading.current[direction]) return;
+    if (loading.current[direction] || rootRef.current?.closest("[data-studio-sheet-active]")) return;
     const list = chaptersRef.current;
     const edge = direction === "next" ? list[list.length - 1] : list[0];
     const target = direction === "next" ? edge?.next : edge?.prev;
-    if (!edge || !target) return;
+    if (!edge || !target || !sameReaderCollection(edge.slug, target.slug)) return;
     if (list.some((item) => item.slug === target.slug && item.chapter === target.chapter)) return;
     loading.current[direction] = true;
     setPending(direction);
@@ -126,6 +127,7 @@ export function Reader({
       if(project){
         const data=await loadAdjacentProjectChapter({slug:project,book:target.slug,chapter:String(target.chapter)});
         chapter=data.chapter;
+        if (rootRef.current?.closest("[data-studio-sheet-active]") || !sameReaderCollection(edge.slug, chapter.slug)) return;
         const key=`${chapter.slug}:${chapter.chapter}`;
         registerChapter(key,{panels:data.panels,introductionPanel:data.introductionPanel});
         setAdjacent(before=>({...before,[key]:data}));
@@ -133,6 +135,7 @@ export function Reader({
         const response=await fetch(`/api/read/${target.slug}/${target.chapter}`);
         if(!response.ok) throw new Error("Could not load that chapter.");
         chapter=await response.json() as ReaderChapter;
+        if (rootRef.current?.closest("[data-studio-sheet-active]") || !sameReaderCollection(edge.slug, chapter.slug)) return;
       }
       if(direction==="prev"){
         const key=`${edge.slug}:${edge.chapter}`;
@@ -157,7 +160,7 @@ export function Reader({
     const root = rootRef.current;
     if (!root) return;
     const onScroll = () => {
-      if (!root.isConnected || root.closest("[hidden]") || root.getClientRects().length === 0) return;
+      if (!root.isConnected || root.closest("[hidden], [data-studio-sheet-active]") || root.getClientRects().length === 0) return;
       const nodes = root.querySelectorAll<HTMLElement>("[data-reader-chapter]");
       const ownsLocation = [...nodes].some(
         (node) => window.location.pathname === (project ? projectPassageHref(project,node.dataset.slug??"",Number(node.dataset.chapter)) : `/read/${node.dataset.slug}/${node.dataset.chapter}`),
@@ -172,7 +175,7 @@ export function Reader({
 
       const header = Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--site-header-height"));
       const threshold = (Number.isFinite(header) ? header : 72) + 16;
-      let current = nodes[0];
+      let current: HTMLElement | undefined;
       for (const node of nodes) {
         if (node.getBoundingClientRect().top < threshold) current = node;
       }
@@ -181,7 +184,6 @@ export function Reader({
       const chapter = current.dataset.chapter;
       const title = current.dataset.title;
       if (!slug || !chapter || !title) return;
-      setActiveChapterKey(`${slug}:${chapter}`);
       const path=project?projectPassageHref(project,slug,Number(chapter)):`/read/${slug}/${chapter}`;
       const displayChapter = numbering === "english"
         ? Number([...current.querySelectorAll<HTMLElement>("[data-numbered-chapter]")]

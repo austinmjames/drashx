@@ -42,6 +42,7 @@ export function StudioShell({ initial = null, reader, panels, project, introduct
   const mobile = useSyncExternalStore(subscribe, screen, desktop);
   const sheet = useRef<HTMLDialogElement>(null);
   const readerShell = useRef<HTMLDivElement>(null);
+  const sheetReturn = useRef<{ url: string; y: number; key?: string; top?: number; focus: HTMLElement | null } | null>(null);
   const title = useId();
   useOverlayScroll(sheet, open);
   const panel = !selected ? <p className="text-sm text-fg-secondary">Select a verse to open commentary.</p> : allPanels ? Object.entries(allPanels).filter(([id]) => visited.has(id)).map(([id, content]) => (
@@ -56,11 +57,40 @@ export function StudioShell({ initial = null, reader, panels, project, introduct
     </div>
   );
 
-  function openPanel() {
-    if (mobile && sheet.current && !sheet.current.open) {
-      sheet.current.showModal();
-      setOpen(true);
-    }
+  const openPanel = useCallback(() => {
+    const shell = readerShell.current;
+    const dialog = sheet.current;
+    if (!mobile || !shell || !dialog || dialog.open) return;
+    const focus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const chapter = focus?.closest<HTMLElement>("[data-reader-key]");
+    sheetReturn.current = {
+      url: window.location.href, y: window.scrollY, key: chapter?.dataset.readerKey,
+      top: chapter?.getBoundingClientRect().top, focus,
+    };
+    // Freeze URL and continuation observers while the keyboard and modal
+    // can resize/scroll the page behind this sheet.
+    shell.setAttribute("data-studio-sheet-active", "");
+    dialog.showModal();
+    setOpen(true);
+  }, [mobile, setOpen]);
+
+  function onSheetClose() {
+    setOpen(false);
+    const anchor = sheetReturn.current;
+    const shell = readerShell.current;
+    sheetReturn.current = null;
+    requestAnimationFrame(() => {
+      if (!shell?.isConnected || sheet.current?.open) return;
+      if (anchor && window.location.href === anchor.url) {
+        if (anchor.focus?.isConnected && shell.contains(anchor.focus)) anchor.focus.focus({ preventScroll: true });
+        const chapter = anchor.key ? shell.querySelector<HTMLElement>(`[data-reader-key="${CSS.escape(anchor.key)}"]`) : null;
+        const top = chapter && anchor.top !== undefined
+          ? window.scrollY + chapter.getBoundingClientRect().top - anchor.top : anchor.y;
+        if (Math.abs(top - window.scrollY) > 1) window.scrollTo({ top, behavior: "instant" });
+      }
+      // Ignore any scroll event emitted by the native focus restoration.
+      requestAnimationFrame(() => { if (!sheet.current?.open) shell.removeAttribute("data-studio-sheet-active"); });
+    });
   }
   function openIntro(chapter:string,tab:string) {
     setIntro({chapter,tab});
@@ -82,26 +112,18 @@ export function StudioShell({ initial = null, reader, panels, project, introduct
         ? sheet.current?.querySelector<HTMLElement>(`[id="${anchor}"]`)
         : readerShell.current?.querySelector<HTMLElement>(`aside [id="${anchor}"]`);
       if (!target) return;
-      if (mobile && sheet.current && !sheet.current.open) {
-        sheet.current.showModal();
-        setOpen(true);
-      }
+      if (mobile) openPanel();
       target.scrollIntoView({block:"nearest"});
     });
     return () => cancelAnimationFrame(frame);
-  },[focusCommentary,initial,mobile]);
+  },[focusCommentary,initial,mobile,openPanel]);
 
   useEffect(() => {
     if (!mobile && sheet.current?.open) sheet.current.close();
     if (!mobile || !introductions?.initial) return;
-    const frame=requestAnimationFrame(()=>{
-      if (sheet.current && !sheet.current.open) {
-        sheet.current.showModal();
-        setOpen(true);
-      }
-    });
+    const frame=requestAnimationFrame(openPanel);
     return ()=>cancelAnimationFrame(frame);
-  }, [mobile,introductions?.initial]);
+  }, [mobile,introductions?.initial,openPanel]);
 
   useEffect(() => {
     // A dialog can restore focus with :focus-visible after a tap, notably on iOS.
@@ -137,7 +159,7 @@ export function StudioShell({ initial = null, reader, panels, project, introduct
             </div>
           </aside>
         )}
-        <dialog ref={sheet} aria-labelledby={title} onClose={() => setOpen(false)}
+        <dialog ref={sheet} aria-labelledby={title} onClose={onSheetClose}
           onClick={(e) => { if (e.target === e.currentTarget) sheet.current?.close(); }}
           className="studio-commentary-surface studio-commentary-sheet fixed inset-y-0 right-0 left-auto m-0 h-[100dvh] max-h-none w-[min(100%,30rem)] max-w-full overflow-y-auto overscroll-contain rounded-s-3xl bg-md-dialog p-0 text-fg-primary shadow-xl backdrop:bg-scrim/45 md:hidden">
           {mobile && <div className="grid min-h-full content-start gap-2">

@@ -1,12 +1,12 @@
 "use client";
 
-import { Columns2, Languages, Monitor, Moon, Rows2, SlidersHorizontal, Sun, Type, X } from "lucide-react";
+import { Check, Columns2, Languages, Minus, Monitor, Moon, Rows2, SlidersHorizontal, Sun, Type, X } from "lucide-react";
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
 import { readerLocation } from "@/lib/reader-navigation";
 import { createPortal } from "react-dom";
 import { PublicTranslationSelector } from "@/app/components/public-translation-choice";
-import type { ReaderChapter } from "@/lib/reader-types";
+import { useChapterDisplayOptions, type ChapterDisplayOptions } from "@/app/components/reader-display-options";
 import { useOverlayScroll } from "@/app/components/use-overlay-scroll";
 import { useReaderPrefs } from "@/app/components/use-reader-prefs";
 import { FONT_STEP_LABELS, updateReaderPrefs, type FontStep } from "@/lib/reader-prefs";
@@ -33,13 +33,11 @@ function usePhone(): boolean {
 export function ReaderHeaderOptions() {
   const path = usePathname() ?? "";
   const location = readerLocation(path);
-  if (!location) return null;
-  const { book, project } = location;
-  const translationTitle = book.categorySlug === "torah" || book.categorySlug === "neviim" || book.categorySlug === "ketuvim" ? "JPS 1917" : "World English Bible";
-  return <ReaderOptions project={project} chapter={{slug:book.slug,translationTitle,publicTranslationChoices:[{slug:"asv-1901",title:"American Standard Version (1901)"}]}} />;
+  const chapter = useChapterDisplayOptions(path);
+  return location ? <ReaderOptions chapter={chapter} project={location.project} /> : null;
 }
 
-export function ReaderOptions({ chapter, project }: { project?: string; chapter?: Pick<ReaderChapter, "slug" | "translationTitle" | "publicTranslationChoices"> }) {
+function ReaderOptions({ chapter, project }: { project?: string; chapter: ChapterDisplayOptions | null }) {
   const phone = usePhone();
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -123,10 +121,7 @@ export function ReaderOptions({ chapter, project }: { project?: string; chapter?
         </button>
       </div>
 
-      {chapter?.publicTranslationChoices?.length ? (
-        <PublicTranslationSelector project={project} book={chapter.slug} defaultTitle={chapter.translationTitle} choices={chapter.publicTranslationChoices} />
-      ) : null}
-      <ReaderOptionsFields />
+      <ReaderOptionsFields chapter={chapter} project={project} />
     </div>
   );
 
@@ -159,12 +154,57 @@ export function ReaderOptions({ chapter, project }: { project?: string; chapter?
   );
 }
 
-function ReaderOptionsFields() {
+function ReaderOptionsFields({ chapter, project }: { chapter: ChapterDisplayOptions | null; project?: string }) {
   const prefs = useReaderPrefs();
   const phone = usePhone();
   const originalStep = prefs.originalFontStep ?? prefs.fontStep;
   return (
     <div>
+      <Choice
+        label="Languages"
+        value={prefs.show}
+        options={[
+          ["both", "Both", Languages],
+          ["original", chapter?.hasHebrew ? "Hebrew" : "Original", Type],
+          ["translation", "English", Languages],
+        ]}
+        onChange={(show) => updateReaderPrefs({ show })}
+      />
+
+      {phone ? (
+        <div className="mb-4 rounded-2xl bg-surface-elevated p-3" role="group" aria-label="Layout">
+          <div className="flex items-center gap-2 text-sm font-medium">
+            <Rows2 className="size-4" strokeWidth={1.5} aria-hidden /> Stacked layout
+          </div>
+          <p className="mt-1 text-[13px] leading-[1.5] text-fg-secondary-elevated">
+            When both languages are shown, the original stays above the English.
+          </p>
+        </div>
+      ) : (
+        <Choice
+          label="Layout"
+          value={prefs.layout}
+          options={[
+            ["side", "Side by side", Columns2],
+            ["stacked", "Stacked", Rows2],
+          ]}
+          onChange={(layout) => updateReaderPrefs({ layout })}
+        />
+      )}
+
+      {chapter && (chapter.publicTranslationChoices.length ? (
+        <PublicTranslationSelector project={project} book={chapter.slug} defaultTitle={chapter.translationTitle}
+          choices={chapter.publicTranslationChoices}
+          onChoose={edition => { if (edition && prefs.show === "original") updateReaderPrefs({ show: "both" }); }} />
+      ) : <p className="mb-4 text-sm text-fg-secondary">No alternate English edition is available for this chapter.</p>)}
+
+      {chapter?.hasHebrew && prefs.show !== "translation" && <fieldset className="mb-4 min-w-0">
+        <legend className="mb-1.5 text-sm font-semibold">Hebrew options</legend>
+        <SwitchRow label="Vowels" checked={prefs.vowels} onChange={(vowels) => updateReaderPrefs({ vowels })} />
+        <SwitchRow label="Cantillation marks" checked={prefs.cantillation} onChange={(cantillation) => updateReaderPrefs({ cantillation })} />
+        <p className="text-[13px] leading-[1.5] text-fg-secondary">These settings affect display only. Maqaf and sof pasuq stay visible.</p>
+      </fieldset>}
+
       <StepControl
         label="Original size"
         step={originalStep}
@@ -174,7 +214,7 @@ function ReaderOptionsFields() {
       />
 
       <SwitchRow
-        label="Different Translation Size"
+        label="Different translation size"
         checked={prefs.originalFontStep != null}
         onChange={(checked) =>
           updateReaderPrefs(checked ? { originalFontStep: originalStep } : { fontStep: originalStep, originalFontStep: null })
@@ -193,48 +233,6 @@ function ReaderOptionsFields() {
           ["system", "System", Monitor],
         ]}
         onChange={(theme) => updateReaderPrefs({ theme })}
-      />
-
-      {phone ? (
-        <div className="mb-4 rounded-2xl bg-surface-elevated p-3">
-          <div className="flex items-center gap-2 text-sm font-medium">
-            <Rows2 className="size-4" strokeWidth={1.5} aria-hidden /> Stacked layout
-          </div>
-          <p className="mt-1 text-[13px] leading-[1.5] text-fg-secondary-elevated">
-            On a phone the original stays above the English.
-          </p>
-        </div>
-      ) : (
-        <Choice
-          label="Layout"
-          value={prefs.layout}
-          options={[
-            ["side", "Side by side", Columns2],
-            ["stacked", "Stacked", Rows2],
-          ]}
-          onChange={(layout) => updateReaderPrefs({ layout })}
-        />
-      )}
-
-      <SwitchRow label="Vowels" checked={prefs.vowels} onChange={(vowels) => updateReaderPrefs({ vowels })} />
-      <SwitchRow
-        label="Cantillation"
-        checked={prefs.cantillation}
-        onChange={(cantillation) => updateReaderPrefs({ cantillation })}
-      />
-      <p className="mb-4 text-[13px] leading-[1.5] text-fg-secondary">
-        Maqaf and sof pasuq stay. The stored text does not change.
-      </p>
-
-      <Choice
-        label="Show"
-        value={prefs.show}
-        options={[
-          ["both", "Both", Languages],
-          ["original", "Original", Type],
-          ["translation", "English", Languages],
-        ]}
-        onChange={(show) => updateReaderPrefs({ show })}
       />
     </div>
   );
@@ -291,13 +289,12 @@ function SwitchRow({
       onClick={() => onChange(!checked)}
     >
       <span>{label}</span>
-      <span
-        className={`relative h-6 w-11 shrink-0 rounded-full border border-border-control ${checked ? "bg-inverted" : "bg-surface"}`}
-        aria-hidden
-      >
-        <span
-          className={`absolute top-0.5 size-5 rounded-full bg-canvas ${checked ? "left-5" : "left-0.5"}`}
-        />
+      <span data-reader-switch-track aria-hidden="true"
+        className={`relative h-7 w-12 shrink-0 rounded-full border-2 ${checked ? "border-md-primary bg-md-primary" : "border-border-control bg-surface"}`}>
+        <span data-reader-switch-thumb
+          className={`absolute top-0.5 grid size-5 place-items-center rounded-full ${checked ? "end-0.5 bg-md-on-primary text-md-primary" : "start-0.5 bg-fg-secondary text-surface"}`}>
+          {checked ? <Check className="size-3.5" strokeWidth={2.5} /> : <Minus className="size-3.5" strokeWidth={2.5} />}
+        </span>
       </span>
     </button>
   );

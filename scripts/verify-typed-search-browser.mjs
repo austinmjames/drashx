@@ -10,8 +10,9 @@ const accounts={
   "10000000-0000-4000-8000-000000000001":"Judaism",
   "10000000-0000-4000-8000-000000000002":"Christianity",
   "10000000-0000-4000-8000-000000000003":"Islam",
+  "10000000-0000-4000-8000-000000000004":"Christianity",
 };
-const [jewish,christian,other]=Object.keys(accounts);
+const [jewish,christian,other,editor]=Object.keys(accounts);
 const makeUser=id=>({id,email:"sample@example.test",aud:"authenticated",role:"authenticated",created_at:"2026-01-01",app_metadata:{},user_metadata:{}});
 const enc=v=>Buffer.from(JSON.stringify(v)).toString("base64url");
 function session(id){
@@ -19,11 +20,12 @@ function session(id){
   return "base64-"+enc({access_token:[enc({alg:"HS256"}),enc({sub:id,exp}),"fixture"].join("."),refresh_token:"fixture",expires_at:exp,user:makeUser(id)});
 }
 const project={id:10,slug:"search-fixture",title:"Search fixture",owner_id:jewish,created_at:"2026-01-01"};
+const savedMatt=[];
 const api=createServer(async(req,res)=>{
   const path=new URL(req.url,"http://localhost");
   let id;
   try{id=JSON.parse(Buffer.from(req.headers.authorization.split(".")[1],"base64url")).sub;}catch{}
-  const authorized=id===jewish;
+  const authorized=id===jewish||id===editor;
   const params=path.searchParams;
   const n=Number(params.get("number")?.slice(3)) || Number(params.get("chapter_id")?.slice(3)) || 1;
   function send(data,status=200){
@@ -35,13 +37,29 @@ const api=createServer(async(req,res)=>{
     case "profiles": return send(accounts[id]?[{id,full_name:"Fixture Account",details_prompted_at:"2026-01-01"}]:[]);
     case "legal_acceptances": return send(["terms","privacy","acceptable-use"].map(slug=>({slug,version:slug==="privacy"?"2026-12-15.1":"2026-12-14.2"})));
     case "public_profile_drafts": return send(accounts[id]?[{religion:accounts[id],search_discoverable:false}]:[]);
-    case "project_members": return send(authorized?[{project_id:10,user_id:id,role:"viewer"}]:[]);
+    case "project_members": return send(authorized?[{project_id:10,user_id:id,role:id===editor?"editor":"viewer"}]:[]);
     case "projects": return send(authorized?[project]:[]);
-    case "books": return send([params.get("slug")==="eq.genesis"||params.get("osis_code")==="eq.Gen"?{id:1,work_id:1}:null].filter(Boolean));
-    case "chapters": return send([{id:n,number:n}]);
-    case "verses": return send(Array.from({length:25},(_,i)=>({id:n*100+i+1,number:i+1,osis_id:`Gen.${n}.${i+1}`,original_text:"בראשית",verse_translations:[{body:"Sample verse text "+(i+1),translation_id:1}]})));
+    case "books":
+      return send([params.get("slug")==="eq.genesis"||params.get("osis_code")==="eq.Gen"?{id:1,work_id:1}:
+        params.get("slug")==="eq.matthew"||params.get("osis_code")==="eq.Matt"?{id:2,work_id:2}:null].filter(Boolean));
+    case "chapters": return send([{id:params.get("book_id")==="eq.2"?400+n:n,number:n}]);
+    case "verses": {
+      const matt=n>400, chapter=matt?n-400:n;
+      const rows=Array.from({length:25},(_,i)=>({id:n*100+i+1,number:i+1,
+        osis_id:`${matt?"Matt":"Gen"}.${chapter}.${i+1}`,original_text:matt?"βίβλος":"בראשית",verse_translations:[{body:"Sample verse text "+(i+1),translation_id:1}]}));
+      return send(rows.filter(v=>!params.has("id")||params.get("id")==="eq."+v.id));
+    }
     case "work_base_translations": return send([{translation_id:1}]);
-    case "commentaries": return send(authorized?[{id:22,verse_id:101,title:"Fixture commentary",kind:"note",body:"The matching private commentary.",author_id:id,project_commentary_discussions:[],commentary_footnotes:[]}]:[]);
+    case "commentaries": return send(authorized?[{id:22,verse_id:101,title:"Fixture commentary",kind:"note",body:"The matching private commentary.",author_id:id,project_commentary_discussions:[],commentary_footnotes:[]},...savedMatt]:[]);
+    case "studio_insert_commentary": {
+      const chunks=[];
+      for await(const chunk of req) chunks.push(chunk);
+      const data=JSON.parse(Buffer.concat(chunks));
+      if(id!==editor||data.p_project!==10||data.p_verse!==40101)return send({message:"wrong project or verse"},400);
+      savedMatt.push({id:42,verse_id:40101,title:data.p_title,kind:data.p_style,body:data.p_body,body_doc:data.p_document,
+        author_id:editor,project_commentary_discussions:[],commentary_footnotes:[]});
+      return send(42);
+    }
     case "chapter_intro_articles": return send(authorized?[{id:18,scope:"chapter",book_id:null,section_id:null,chapter_id:1,project_id:10,title:"Fixture article",body:"The matching private article.",body_doc:null,position:0}]:[]);
     case "search_public_profiles": return send([{handle:"sample-reader",public_name:"Sample Reader"}]);
     case "search_project_writing": {
@@ -81,7 +99,17 @@ try {
     await page.goto(base);
     const search=page.getByRole("search",{name:"DrashX search"});
     const input=search.getByRole("combobox",{name:"Search DrashX"});
-    const type=search.getByRole("combobox",{name:"Search type"});
+    const type=search.getByRole("button",{name:/^Search type:/});
+    const typeMenu=search.getByRole("menu",{name:"Search type",exact:true});
+    const pickSearchType=async name=>{
+      if(width<768) await type.tap(); else await type.click();
+      await typeMenu.waitFor();
+      const option=typeMenu.getByRole("menuitemradio",{name,exact:true});
+      if(width<768) await option.tap(); else await option.click();
+      await typeMenu.waitFor({state:"hidden"});
+      assert.equal(await type.getAttribute("aria-label"),"Search type: "+name);
+      assert.equal((await type.textContent()).trim(),name==="All" ? "All" : "");
+    };
     await page.getByPlaceholder("Search DrashX",{exact:true}).waitFor();
     await page.goto(base+"/browse");
     if(id===jewish || id===christian) {
@@ -107,8 +135,50 @@ try {
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
 
     assert.equal(await search.count(),1);
-    assert.deepEqual(await type.locator("option").allTextContents(),["Search all","Verse","Article","Commentary","Users"]);
     assert(await type.evaluate(el=>el.offsetWidth>=44 && el.offsetHeight>=44));
+    await type.focus();
+    await type.press("ArrowDown");
+    await typeMenu.waitFor();
+    const choices=typeMenu.getByRole("menuitemradio");
+    assert.deepEqual(await choices.allTextContents(),["All","Verse","Article","Commentary","Users"]);
+    assert(await choices.evaluateAll(rows=>rows.every((row,index)=>row.getBoundingClientRect().height>=44 && (index===0 || row.querySelector("svg")))));
+    assert(await typeMenu.evaluate(el=>parseFloat(getComputedStyle(el).borderRadius)>=12));
+    if(process.env.DRASHX_SEARCH_SHOTS && (width===390 || width===768)) await page.screenshot({path:process.env.DRASHX_SEARCH_SHOTS+"/search-type-"+width+".png"});
+    assert.equal(await choices.nth(0).getAttribute("aria-checked"),"true");
+    assert(await choices.nth(0).evaluate(el=>el===document.activeElement));
+    await page.keyboard.press("ArrowDown");
+    assert(await choices.nth(1).evaluate(el=>el===document.activeElement));
+    await page.keyboard.press("Enter");
+    await typeMenu.waitFor({state:"hidden"});
+    assert.equal(await type.getAttribute("aria-label"),"Search type: Verse");
+    assert.equal((await type.textContent()).trim(),"");
+    await type.press("ArrowUp");
+    await typeMenu.waitFor();
+    assert.equal(await choices.nth(1).getAttribute("aria-checked"),"true");
+    await page.keyboard.press("Escape");
+    await typeMenu.waitFor({state:"hidden"});
+    assert(await type.evaluate(el=>el===document.activeElement));
+    await pickSearchType("All");
+    const spacing=await input.evaluate(el=>{
+      const icon=el.previousElementSibling.getBoundingClientRect();
+      const selector=el.previousElementSibling.previousElementSibling.getBoundingClientRect();
+      return { iconVisible:icon.width>0, fromSelector:icon.left-selector.right, toText:el.getBoundingClientRect().left-icon.right, padding:parseFloat(getComputedStyle(el).paddingInlineStart) };
+    });
+    if(width<360) assert(!spacing.iconVisible && spacing.padding>=8,JSON.stringify(spacing));
+    else assert(spacing.iconVisible && spacing.fromSelector>=8 && spacing.toText>=6,JSON.stringify(spacing));
+    if(width>=768) {
+      const library=search.getByRole("button",{name:"Browse books and chapters"});
+      await library.hover();
+      const field=await search.locator("[data-search-field]").boundingBox();
+      const hover=await library.boundingBox();
+      const tooltip=await search.getByText("Browse books and chapters",{exact:true}).boundingBox();
+      assert(hover.x-field.x-field.width>=8 && tooltip.y>=field.y+field.height);
+      if(process.env.DRASHX_SEARCH_SHOTS && width===1280) await page.screenshot({path:process.env.DRASHX_SEARCH_SHOTS+"/library-hover.png"});
+      await library.click();
+      await search.getByRole("dialog").waitFor();
+      await page.keyboard.press("Escape");
+      await search.getByRole("dialog").waitFor({state:"hidden"});
+    }
     const start=id===jewish?"/projects/search-fixture/commentary":"/read";
     await page.goto(base+start+"/genesis/1");
     await page.getByPlaceholder(book+" 1",{exact:true}).waitFor();
@@ -161,7 +231,7 @@ try {
     await input.press("ArrowDown");
     await input.press("Enter");
     await page.waitForURL(/genesis\/1\?v=1/);
-    await type.selectOption("verse");
+    await pickSearchType("Verse");
     await input.fill("mercy");
     await options.nth(3).waitFor();
     assert.equal(await options.count(),4);
@@ -169,13 +239,13 @@ try {
     await search.getByRole("status").filter({hasText:"No matches found."}).waitFor();
     await input.press("Escape");
     if (id===jewish){
-      await type.selectOption("article");
+      await pickSearchType("Article");
       await input.fill("fixture");
       await options.getByText("Fixture article",{exact:true}).click();
       await page.waitForURL("**/introductions/18");
       await page.getByText("Fixture article",{exact:true}).waitFor();
       await page.getByPlaceholder("Search DrashX",{exact:true}).waitFor();
-      await type.selectOption("commentary");
+      await pickSearchType("Commentary");
       await input.fill("fixture");
       await options.getByText("Fixture commentary",{exact:true}).click();
       await page.waitForURL(/commentary=22#commentary-22/);
@@ -184,7 +254,7 @@ try {
       await commentary.getByRole("button",{name:"Close commentary"}).click();
       await commentary.waitFor({state:"hidden"});
     }
-    await type.selectOption("users");
+    await pickSearchType("Users");
     await input.fill("sample");
     await options.getByText("Sample Reader",{exact:true}).waitFor();
     assert.equal(await options.count(),1);
@@ -192,6 +262,96 @@ try {
     await ctx.close();
     console.log(width+"px "+theme+": one search, live passage, typed ranking, naming, reader controls and keyboard/touch verified.");
   }
+  // Run the exact reported sequence without first highlighting a suggestion.
+  const mobile=await browser.newContext({viewport:{width:390,height:830},hasTouch:true,isMobile:true});
+  await mobile.addCookies([{name:"sb-127-auth-token",value:session(editor),url:base}]);
+  const phone=await mobile.newPage();
+  phone.setDefaultTimeout(15000);
+  await phone.goto(base+"/projects/search-fixture/commentary/genesis/1");
+  const query=phone.getByRole("combobox",{name:"Search DrashX"});
+  await query.fill("Matthew 1");
+  await query.press("Enter");
+  await phone.waitForURL("**/projects/search-fixture/commentary/matthew/1");
+  await phone.getByPlaceholder("Matthew 1",{exact:true}).waitFor();
+  const root=phone.locator("[data-reader-key='matthew:1']");
+  await root.waitFor();
+  const verse=root.getByRole("button",{name:"Open commentary for verse 1",exact:true});
+  await verse.scrollIntoViewIfNeeded();
+  await verse.tap();
+  const sheet=phone.getByRole("dialog",{name:"Commentary",exact:true});
+  await sheet.getByRole("button",{name:"Add commentary",exact:true}).click();
+  await sheet.getByRole("textbox",{name:"Commentary",exact:true}).fill("A synthetic reader note");
+  await sheet.getByRole("button",{name:"Save commentary",exact:true}).click();
+  await sheet.getByText("A synthetic reader note",{exact:true}).waitFor();
+  // Model a viewport change/scroll event while leaving the mobile keyboard and sheet.
+  await phone.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
+  await sheet.getByRole("button",{name:"Close commentary",exact:true}).click();
+  await sheet.waitFor({state:"hidden"});
+  await phone.waitForFunction(()=>!document.querySelector("[data-studio-sheet-active]"));
+  await phone.getByPlaceholder("Matthew 1",{exact:true}).waitFor();
+  assert.equal(new URL(phone.url()).pathname,"/projects/search-fixture/commentary/matthew/1");
+  assert.equal(await phone.locator("[data-reader-chapter][data-slug='2-chronicles']").count(),0);
+  assert.equal(savedMatt.length,1);
+  await verse.tap();
+  await sheet.waitFor();
+  await phone.keyboard.press("Escape");
+  await sheet.waitFor({state:"hidden"});
+  await phone.waitForFunction(()=>!document.querySelector("[data-studio-sheet-active]"));
+  assert.equal(new URL(phone.url()).pathname,"/projects/search-fixture/commentary/matthew/1");
+  await query.fill("Genesis 1");
+  await query.evaluate(input=>input.form.requestSubmit());
+  await phone.waitForURL("**/projects/search-fixture/commentary/genesis/1");
+  await mobile.close();
+  console.log("Mobile Enter opened Matthew, and saving/closing commentary kept it on Matthew.");
+
+  for (const width of [320, 390, 480, 600, 1280]) {
+    const touch = width < 768;
+    const page = await browser.newPage({ viewport: { width, height: 830 }, hasTouch: touch, isMobile: touch,
+      colorScheme: width === 390 || width === 600 ? "dark" : "light", reducedMotion: "reduce" });
+    await page.goto(base + "/read/2-chronicles/36");
+    const verse = page.locator("[data-reader-key='2-chronicles:36']").getByRole("button", { name: "Open commentary for verse 2", exact: true });
+    if (touch) await verse.tap(); else await verse.click();
+    const panel = touch ? page.getByRole("dialog", { name: "Commentary", exact: true })
+      : page.getByRole("complementary", { name: "Commentary panel", exact: true });
+    await panel.waitFor();
+    const shape = await panel.evaluate(el => {
+      const style = getComputedStyle(el), box = el.getBoundingClientRect();
+      return { radii: [style.borderTopLeftRadius, style.borderTopRightRadius, style.borderBottomRightRadius, style.borderBottomLeftRadius],
+        x: box.x, width: box.width, height: box.height, viewportWidth: window.innerWidth, viewportHeight: window.innerHeight };
+    });
+    if (width <= 480) {
+      assert.deepEqual(shape.radii, ["0px", "0px", "0px", "0px"]);
+      assert.equal(shape.x, 0);
+      assert.equal(shape.width, shape.viewportWidth);
+      assert.equal(shape.height, shape.viewportHeight);
+    } else {
+      assert.ok(parseFloat(shape.radii[0]) > 0 && parseFloat(shape.radii[3]) > 0);
+      if (touch) assert.ok(shape.x > 0 && shape.width < shape.viewportWidth);
+    }
+    if (touch) {
+      await panel.getByRole("button", { name: "Close commentary" }).tap();
+      await panel.waitFor({ state: "hidden" });
+    }
+    await page.close();
+  }
+  console.log("Commentary is square and edge-to-edge at 320, 390 and 480px, with rounded inset surfaces at 600 and 1280px.");
+
+  const boundaries=await browser.newPage({viewport:{width:390,height:820},hasTouch:true});
+  await boundaries.goto(base+"/read/matthew/1");
+  const matt=boundaries.locator("[data-reader-key='matthew:1']");
+  await matt.waitFor();
+  assert.equal(await matt.locator("a[rel=prev]").count(),0);
+  assert.equal(await matt.locator("a[rel=next]").getAttribute("href"),"/read/matthew/2");
+  assert.equal(await boundaries.locator("[data-reader-chapter][data-slug='2-chronicles']").count(),0);
+  await boundaries.goto(base+"/read/2-chronicles/36");
+  const chron=boundaries.locator("[data-reader-key='2-chronicles:36']");
+  await chron.waitFor();
+  assert.equal(await chron.locator("a[rel=next]").count(),0);
+  await boundaries.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
+  assert.equal(await boundaries.locator("[data-reader-chapter][data-slug='matthew']").count(),0);
+  await boundaries.close();
+  console.log("Both directions stop at the collection boundary without blocking chapter navigation.");
+
   const scrollPage=await browser.newPage({viewport:{width:390,height:790},hasTouch:true});
   await scrollPage.goto(base+"/read/genesis/1");
   await scrollPage.locator("[data-reader-chapter][data-chapter='1']").waitFor();

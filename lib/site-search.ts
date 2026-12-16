@@ -11,7 +11,7 @@ export type SearchHit = {
   displayReference?: string;
 };
 export const searchTypeLabels: Record<SearchType, string> = {
-  all:"Search all", verse:"Verse", article:"Article", commentary:"Commentary", users:"Users",
+  all:"All", verse:"Verse", article:"Article", commentary:"Commentary", users:"Users",
 };
 export function rankSearch(hits: readonly SearchHit[], type: SearchType): SearchHit[] {
   const seen = new Set<string>();

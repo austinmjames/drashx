@@ -1,6 +1,6 @@
 "use client";
 
-import { BookOpen, FileText, MessageSquare, Search, ListFilter, Users } from "lucide-react";
+import { BookOpen, Check, ChevronDown, FileText, MessageSquare, Search, Users } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { ReaderBrowser, browserChoice as choice, type BrowsePosition } from "@/app/components/reader-browser";
@@ -14,8 +14,9 @@ import { typedProjectReference } from "@/lib/project-numbered-reference";
 import { referenceHref, referenceLabel, searchReferences } from "@/lib/references";
 import { rankSearch, searchTypes, searchTypeLabels, type SearchHit, type SearchType } from "@/lib/site-search";
 
-const panel = "dx-scroll absolute start-0 top-full z-50 mt-2 max-h-[min(65dvh,24rem)] w-[max(100%,min(15rem,calc(100vw-4.5rem)))] overflow-auto overscroll-contain rounded-2xl bg-md-dialog p-2 shadow-xl ring-1 ring-border-subtle";
-const typeIcon = {all: ListFilter, verse: BookOpen, article: FileText, commentary: MessageSquare, users: Users};
+const panelSurface = "dx-scroll absolute start-0 top-full z-50 mt-2 max-h-[min(65dvh,24rem)] overflow-auto overscroll-contain rounded-2xl bg-md-dialog p-2 shadow-xl ring-1 ring-border-subtle";
+const panel = `${panelSurface} w-[max(100%,min(15rem,calc(100vw-4.5rem)))]`;
+const typeIcon = {verse: BookOpen, article: FileText, commentary: MessageSquare, users: Users};
 type Visible = { book: string; chapter: number; pathname: string; displayChapter?: number; verse?: number };
 
 export function ReferenceSearch({ chapters, numberingByProject, naming = "neutral" }: { chapters: ChapterIndex; numberingByProject: Record<string, VerseNumbering>; naming?: ReaderNaming }) {
@@ -38,9 +39,12 @@ export function ReferenceSearch({ chapters, numberingByProject, naming = "neutra
   const root = useRef<HTMLFormElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
+  const typeTrigger = useRef<HTMLButtonElement>(null);
+  const typeMenu = useRef<HTMLDivElement>(null);
+  const [typeOpen, setTypeOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [type, setType] = useState<SearchType>("all");
-  const TypeIcon = typeIcon[type];
+  const TypeIcon = type === "all" ? null : typeIcon[type];
   const [searchOpen, setSearchOpen] = useState(false);
   const [cursor, setCursor] = useState(-1);
   const [browse, setBrowse] = useState<(BrowsePosition & { pathname: string }) | null>(null);
@@ -71,10 +75,11 @@ export function ReferenceSearch({ chapters, numberingByProject, naming = "neutra
     const reference = `${name} ${hit.displayReference ?? `${hit.chapter}${hit.verse ? ":" + hit.verse : ""}`}`;
     return hit.kind === "verse" ? {...hit,title:reference} : {...hit,detail:reference};
   })],type);
-  const showPanel = !navigation && searchOpen && text.length > 0;
+  const showPanel = !navigation && !typeOpen && searchOpen && text.length > 0;
   const showHits = showPanel && hits.length > 0;
   const pending = showPanel && text.length >= 2 && !matches;
   useOverlayScroll(listRef, showHits);
+  useOverlayScroll(typeMenu, typeOpen);
 
   useEffect(() => {
     if (!searchOpen || text.length < 2 || navigation) return;
@@ -113,17 +118,43 @@ export function ReferenceSearch({ chapters, numberingByProject, naming = "neutra
   },[cursor,showHits]);
 
   useEffect(() => {
-    if (!navigation && !searchOpen) return;
+    if (!navigation && !searchOpen && !typeOpen) return;
     function dismiss(event: PointerEvent) {
       if (event.target instanceof Node && !root.current?.contains(event.target)) {
-        setBrowse(null);setSearchOpen(false);
+        setBrowse(null);setSearchOpen(false);setTypeOpen(false);
       }
     }
     document.addEventListener("pointerdown",dismiss);
     return () => document.removeEventListener("pointerdown",dismiss);
-  },[navigation,searchOpen]);
+  },[navigation,searchOpen,typeOpen]);
 
+  useEffect(() => {
+    if (typeOpen) typeMenu.current?.querySelector<HTMLElement>('[aria-checked="true"]')?.focus();
+  }, [typeOpen]);
+
+  function closeTypes() {
+    setTypeOpen(false);
+    typeTrigger.current?.focus();
+  }
+  function toggleTypes() {
+    if (typeOpen) { closeTypes(); return; }
+    setBrowse(null);
+    setSearchOpen(false);
+    setTypeOpen(true);
+  }
+  function chooseType(next: SearchType) {
+    setType(next);
+    setCursor(-1);
+    closeTypes();
+    if (text) setSearchOpen(true);
+  }
   function closeBrowser() { setBrowse(null); trigger.current?.focus(); }
+  function submitSearch() {
+    if (navigation || typeOpen) return;
+    const target = hits[cursor < 0 ? 0 : cursor] ?? (cursor >= 0 ? hits[0] : undefined);
+    if (target) go(target);
+    else { setSearchOpen(true); input.current?.focus({ preventScroll: true }); }
+  }
   function go(hit: SearchHit) {
     setQuery("");setSearchOpen(false);setBrowse(null);setCursor(-1);input.current?.blur();
     router.push(hit.href);
@@ -133,53 +164,92 @@ export function ReferenceSearch({ chapters, numberingByProject, naming = "neutra
     <form ref={root} role="search" aria-label="DrashX search" className="relative w-full min-w-0"
       onBlur={event => {
         if (!(event.relatedTarget instanceof Node) || root.current?.contains(event.relatedTarget)) return;
-        setSearchOpen(false);setBrowse(null);
+        setSearchOpen(false);setBrowse(null);setTypeOpen(false);
       }}
       onKeyDown={event => {
-        if (event.key === "Escape" && navigation) {event.preventDefault();closeBrowser();}
+        if (event.key !== "Escape") return;
+        if (typeOpen) { event.preventDefault(); closeTypes(); }
+        else if (navigation) {event.preventDefault();closeBrowser();}
       }}
       onSubmit={event => {
         event.preventDefault();
-        if (!navigation && hits[cursor < 0 ? 0 : cursor]) go(hits[cursor < 0 ? 0 : cursor]);
-        else {setSearchOpen(true);input.current?.focus();}
+        submitSearch();
       }}>
       <label className="sr-only" htmlFor={`${id}-input`}>Search DrashX</label>
-      <div className="flex min-h-11 w-full min-w-0 items-center gap-1 rounded-full border border-border-control bg-surface focus-within:border-focus-ring focus-within:ring-1 focus-within:ring-focus-ring">
-        <label className="relative grid h-11 w-12 shrink-0 place-items-center rounded-s-full border-e border-border-subtle focus-within:outline-2 focus-within:outline-focus-ring sm:w-auto">
-          <span className="sr-only">Search type</span>
-          <TypeIcon aria-hidden="true" className={`size-4 sm:hidden ${type === "all" ? "text-fg-secondary" : "text-md-primary"}`} />
-          <select value={type} title={"Search type: "+searchTypeLabels[type]} className="absolute inset-0 h-full min-h-11 w-full min-w-11 cursor-pointer opacity-0 sm:static sm:w-auto sm:rounded-s-full sm:bg-surface sm:px-2 sm:text-xs sm:text-fg-primary sm:opacity-100"
-            onChange={event => {setType(event.target.value as SearchType);setCursor(-1);setBrowse(null); if (text) setSearchOpen(true);}}>
-            {searchTypes.map(option => <option key={option} value={option}>{searchTypeLabels[option]}</option>)}
-          </select>
-        </label>
-        <Search aria-hidden="true" className="pointer-events-none hidden size-4 shrink-0 text-fg-secondary lg:block" />
-        <input ref={input} id={`${id}-input`} role="combobox" value={query} maxLength={120}
-          placeholder={label || "Search DrashX"}
-          aria-autocomplete="list" aria-expanded={showHits}
-          aria-controls={showHits ? `${id}-results` : undefined}
-          aria-activedescendant={showHits && cursor >= 0 && hits[cursor] ? `${id}-result-${cursor}` : undefined}
-          aria-describedby={label ? `${id}-location` : undefined}
-          autoCapitalize="off" autoComplete="off" spellCheck={false}
-          className="min-h-11 min-w-0 flex-1 truncate bg-transparent py-2 pe-1.5 text-base text-fg-primary outline-none placeholder:text-fg-secondary sm:text-sm"
-          onChange={event=>{setQuery(event.target.value);setCursor(-1);setSearchOpen(true);}}
-          onFocus={()=>{setBrowse(null);setSearchOpen(true);}}
-          onKeyDown={event=>{
-            if (event.key==="Escape") {event.preventDefault();setQuery("");setSearchOpen(false);setCursor(-1);}
-            else if (hits.length && (event.key==="ArrowDown" || event.key==="ArrowUp")) {
-              event.preventDefault();setSearchOpen(true);
-              const step=event.key==="ArrowDown" ? 1 : -1;
-              setCursor(previous=>previous<0 ? (step===1 ? 0 : hits.length-1) : (previous+step+hits.length)%hits.length);
-            }
-          }}/>
-        {label && <span className="sr-only" id={`${id}-location`}>Current passage: {label}</span>}
-        <button ref={trigger} type="button" className={`${choice} hidden min-w-11 shrink-0 items-center justify-center rounded-full md:inline-flex`}
-          aria-label="Browse books and chapters" title="Browse books and chapters" aria-haspopup="dialog" aria-expanded={!!navigation}
-          aria-controls={navigation ? `${id}-browser` : undefined}
-          onClick={()=>{setSearchOpen(false);setQuery("");setCursor(-1);setBrowse(navigation ? null : {pathname,level:browserStart(displayedBook?.slug, naming)});}}>
-          <BookOpen aria-hidden="true" className="size-4"/>
-        </button>
+      <div className="flex min-w-0 items-center gap-2">
+        <div data-search-field className="flex min-h-11 min-w-0 flex-1 items-center rounded-full border border-border-control bg-surface focus-within:border-focus-ring focus-within:ring-1 focus-within:ring-focus-ring">
+          <button ref={typeTrigger} type="button"
+            aria-label={`Search type: ${searchTypeLabels[type]}`}
+            aria-haspopup="menu" aria-expanded={typeOpen}
+            aria-controls={typeOpen ? `${id}-types` : undefined}
+            className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-1 rounded-s-full border-e border-border-subtle px-2 text-xs font-medium text-fg-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus-ring sm:px-3"
+            onClick={toggleTypes}
+            onKeyDown={event => {
+              if (!typeOpen && (event.key === "ArrowDown" || event.key === "ArrowUp")) {
+                event.preventDefault(); toggleTypes();
+              }
+            }}>
+            {TypeIcon ? <TypeIcon aria-hidden="true" className="size-4 text-md-primary" /> : <span>All</span>}
+            <ChevronDown aria-hidden="true" className="size-3 text-fg-secondary" />
+          </button>
+          <Search aria-hidden="true" className="pointer-events-none ms-2 me-1.5 hidden size-4 shrink-0 text-fg-secondary min-[360px]:block sm:ms-3 sm:me-2" />
+          <input ref={input} id={`${id}-input`} role="combobox" value={query} maxLength={120}
+            placeholder={label || "Search DrashX"}
+            aria-autocomplete="list" aria-expanded={showHits}
+            aria-controls={showHits ? `${id}-results` : undefined}
+            aria-activedescendant={showHits && cursor >= 0 && hits[cursor] ? `${id}-result-${cursor}` : undefined}
+            aria-describedby={label ? `${id}-location` : undefined}
+            enterKeyHint="search" autoCapitalize="off" autoComplete="off" spellCheck={false}
+            className="min-h-11 min-w-0 flex-1 truncate bg-transparent py-2 ps-2 pe-2.5 text-base min-[360px]:ps-0 text-fg-primary outline-none placeholder:text-fg-secondary md:text-sm"
+            onChange={event=>{setQuery(event.target.value);setCursor(-1);setSearchOpen(true);}}
+            onFocus={()=>{setBrowse(null);setTypeOpen(false);setSearchOpen(true);}}
+            onKeyDown={event=>{
+              if (event.key === "Enter" && !event.nativeEvent.isComposing && event.keyCode !== 229) {
+                event.preventDefault();
+                submitSearch();
+              } else if (event.key==="Escape") {event.preventDefault();setQuery("");setSearchOpen(false);setCursor(-1);}
+              else if (hits.length && (event.key==="ArrowDown" || event.key==="ArrowUp")) {
+                event.preventDefault();setSearchOpen(true);
+                const step=event.key==="ArrowDown" ? 1 : -1;
+                setCursor(previous=>previous<0 ? (step===1 ? 0 : hits.length-1) : (previous+step+hits.length)%hits.length);
+              }
+            }}/>
+          {/* A real submit control lets mobile keyboards submit the form without narrowing the field. */}
+          <button type="submit" tabIndex={-1} className="sr-only">Submit search</button>
+          {label && <span className="sr-only" id={`${id}-location`}>Current passage: {label}</span>}
+        </div>
+        <div className="group/library relative hidden shrink-0 md:flex">
+          <button ref={trigger} type="button" className={`${choice} inline-flex min-w-11 items-center justify-center`}
+            aria-label="Browse books and chapters" aria-haspopup="dialog" aria-expanded={!!navigation}
+            aria-controls={navigation ? `${id}-browser` : undefined}
+            onClick={()=>{setTypeOpen(false);setSearchOpen(false);setQuery("");setCursor(-1);setBrowse(navigation ? null : {pathname,level:browserStart(displayedBook?.slug, naming)});}}>
+            <BookOpen aria-hidden="true" className="size-4"/>
+          </button>
+          {!navigation && <span aria-hidden="true" className="pointer-events-none absolute end-0 top-full z-40 mt-2 hidden whitespace-nowrap rounded-lg bg-md-dialog px-2 py-1 text-xs text-fg-primary shadow-md ring-1 ring-border-subtle group-hover/library:block group-has-[:focus-visible]/library:block">Browse books and chapters</span>}
+        </div>
       </div>
+      {typeOpen && <div ref={typeMenu} id={`${id}-types`} role="menu" aria-label="Search type"
+        className={`${panelSurface} grid w-48 max-w-full gap-0.5`}
+        onKeyDown={event => {
+          const items = [...event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="menuitemradio"]')];
+          const current = items.indexOf(document.activeElement as HTMLButtonElement);
+          if (event.key === "Tab") { closeTypes(); return; }
+          const next = event.key === "Home" ? 0 : event.key === "End" ? items.length - 1
+            : event.key === "ArrowDown" ? (current + 1) % items.length
+            : event.key === "ArrowUp" ? (current + items.length - 1) % items.length : null;
+          if (next !== null) { event.preventDefault(); items[next]?.focus(); }
+        }}>
+        {searchTypes.map(option => {
+          const Icon = option === "all" ? null : typeIcon[option];
+          return <button key={option} type="button" role="menuitemradio" aria-checked={type === option} tabIndex={-1}
+            className={`${choice} flex items-center gap-2.5 px-2.5 text-start aria-checked:bg-md-primary-container aria-checked:text-md-on-primary-container`}
+            onClick={() => chooseType(option)}>
+            {Icon ? <Icon aria-hidden="true" className="size-4 shrink-0" /> : <span aria-hidden="true" className="size-4 shrink-0" />}
+            <span className="flex-1">{searchTypeLabels[option]}</span>
+            {type === option && <Check aria-hidden="true" className="size-4 shrink-0" />}
+          </button>;
+        })}
+      </div>}
       <span className="sr-only" role="status">{showHits ? `${hits.length} ${hits.length === 1 ? "match" : "matches"}` : ""}</span>
       {showPanel && (showHits ? (
         <ul id={`${id}-results`} role="listbox" aria-label="Search results" ref={listRef} className={panel}>
