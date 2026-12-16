@@ -56,7 +56,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <AccountPrefsSync />
         </Suspense>
         <PageScrollbar />
-        <Suspense fallback={<div className="h-14 border-b border-border-subtle bg-canvas" />}>
+        <Suspense fallback={<div aria-hidden="true" className="h-[calc(4rem+env(safe-area-inset-top))] bg-md-surface-container md:h-16" />}>
           <SiteHeader />
         </Suspense>
         {children}

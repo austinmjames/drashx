@@ -29,7 +29,7 @@ assert(kdpHardcoverGutterIn(200) === 0.5, "gutter through 300 pages");
 assert(kdpHardcoverGutterIn(400) === 0.625, "gutter through 500 pages");
 assert(kdpHardcoverGutterIn(520) === 0.75, "gutter through 550 pages");
 assert(hardcoverPageCountWarning(74)?.includes("at least 75") === true, "short volume warning");
-assert(hardcoverPageCountWarning(551)?.includes("split") === true, "long volume warning");
+assert(hardcoverPageCountWarning(551)?.includes("at most 550") === true, "long volume warning");
 assert(hardcoverPageCountWarning(200) === null, "a legal volume has no warning");
 assert(hardcoverMargins(200).outsideIn === 0.5, "outside margin");
 assert(hardcoverMargins(200).bleedIn === 0, "text interior has no bleed");

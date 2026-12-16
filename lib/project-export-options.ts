@@ -1,3 +1,4 @@
+import { DEFAULT_VERSE_NUMBERING, exportLastChapter, parseVerseNumbering, type VerseNumbering } from "./verse-numbering";
 import {
   DEFAULT_HARDCOVER_TRIM_INDEX,
   KDP_HARDCOVER_TRIMS,
@@ -15,9 +16,11 @@ export type ExportOptions = {
   translation: boolean;
   commentary: boolean;
   annotatedOnly: boolean;
+  articlePlacement: "inline" | "separate";
   range: "project" | "book" | "chapters";
   book: number;
   bookIds: number[];
+  numbering?: "project" | VerseNumbering;
   start: number;
   end: number;
   verseColumns: 1 | 2;
@@ -33,15 +36,15 @@ export type ExportOptions = {
 export function defaultsForExport(title: string, bookIds: number[] = []): ExportOptions {
   return {
     trim: DEFAULT_HARDCOVER_TRIM_INDEX, margins: "standard",
-    original: true, translation: true, commentary: true, annotatedOnly: false,
-    range: "project", book: 0, bookIds, start: 1, end: 1,
+    original: true, translation: true, commentary: true, annotatedOnly: false, articlePlacement: "inline",
+    numbering: "project", range: "project", book: 0, bookIds, start: 1, end: 1,
     verseColumns: 1, commentaryColumns: 2, footnoteColumns: 2, sidenotes: true,
     front: true, back: true, appendix: true,
     fields: { title, subtitle: "", author: "", translator: "", edition: "", publisher: "", year: "", copyrightHolder: "", isbn: "", rights: "" },
   };
 }
 
-export function parseExportOptions(value: unknown, books: ExportBook[], restoring = false): ExportOptions | string {
+export function parseExportOptions(value: unknown, books: ExportBook[], restoring = false, projectNumbering = DEFAULT_VERSE_NUMBERING): ExportOptions | string {
   if (!value || typeof value !== "object" || Array.isArray(value)) return "Choose export settings.";
   const input = value as Record<string, unknown>;
   const bool = ["original", "translation", "commentary", "annotatedOnly", "sidenotes", "front", "back", "appendix"] as const;
@@ -50,12 +53,18 @@ export function parseExportOptions(value: unknown, books: ExportBook[], restorin
   if (!Number.isInteger(input.trim) || !KDP_HARDCOVER_TRIMS[input.trim as number]) return "Choose a hardcover trim.";
   if (input.margins !== "standard" && input.margins !== "minimal") return "Choose a margin preset.";
   if (input.range !== "project" && input.range !== "book" && input.range !== "chapters") return "Choose a range.";
+  // Exports and saved defaults from before this option stay inline.
+  const articlePlacement = input.articlePlacement === undefined ? "inline" : input.articlePlacement;
+  if (articlePlacement !== "inline" && articlePlacement !== "separate") return "Choose how to place articles.";
   const available = new Set(books.map(book => book.id));
   const bookIds = Array.isArray(input.bookIds) ? [...new Set(input.bookIds.filter((id): id is number => typeof id === "number" && available.has(id)))] : [];
   if (!restoring && input.range === "project" && (!bookIds.length || bookIds.length !== (Array.isArray(input.bookIds) ? input.bookIds.length : 0))) return "Choose the books you want to export.";
   if (!restoring && input.range !== "project" && (typeof input.book !== "number" || !available.has(input.book))) return "Choose a book to export.";
+  const numbering = input.numbering == null || input.numbering === "project" ? "project" : parseVerseNumbering(input.numbering);
+  if (!numbering) return "Choose a verse numbering.";
   if (input.range === "chapters") {
-    const limit = books.find(book => book.id === input.book)?.chapterCount ?? 0;
+    const book = books.find(book => book.id === input.book);
+    const limit = book ? exportLastChapter(numbering === "project" ? projectNumbering : numbering, book.osis ?? "", book.chapterCount) : 0;
     if (!Number.isInteger(input.start) || !Number.isInteger(input.end) || (input.start as number) < 1 ||
         (input.end as number) > limit || (input.start as number) > (input.end as number)) return "Enter a valid first and last chapter.";
   }
@@ -64,9 +73,9 @@ export function parseExportOptions(value: unknown, books: ExportBook[], restorin
   const meta = input.fields as Record<string, unknown>;
   if (EXPORT_FIELDS.some(key => typeof meta[key] !== "string" || meta[key].length > (key === "rights" ? 2000 : 250))) return "Shorten the title or copyright fields.";
   return {
-    trim: input.trim as number, margins: input.margins,
+    trim: input.trim as number, margins: input.margins, numbering,
     original: input.original as boolean, translation: input.translation as boolean, commentary: input.commentary as boolean,
-    annotatedOnly: input.annotatedOnly as boolean, range: input.range,
+    annotatedOnly: input.annotatedOnly as boolean, articlePlacement, range: input.range,
     book: typeof input.book === "number" && available.has(input.book) ? input.book : 0,
     bookIds,
     start: typeof input.start === "number" ? input.start : 1,
@@ -84,10 +93,10 @@ export function hasPrintableChapter(chapter: {
   bookIntros?: readonly unknown[];
   chapterIntro?: unknown;
   chapterIntros?: readonly unknown[];
-  parshahIntros?: readonly unknown[];
+  parshahArticleGroups?: readonly unknown[];
   verses: readonly {original: string; translation: string; notes: readonly unknown[]}[];
 }, options: Pick<ExportOptions, "commentary" | "original" | "translation">): boolean {
-  return Boolean(options.commentary && (chapter.bookIntro || chapter.bookIntros?.length || chapter.chapterIntro || chapter.chapterIntros?.length || chapter.parshahIntros?.length)) ||
+  return Boolean(options.commentary && (chapter.bookIntro || chapter.bookIntros?.length || chapter.chapterIntro || chapter.chapterIntros?.length || chapter.parshahArticleGroups?.length)) ||
     chapter.verses.some(verse => Boolean(
       (options.original && verse.original) || (options.translation && verse.translation) || (options.commentary && verse.notes.length),
     ));

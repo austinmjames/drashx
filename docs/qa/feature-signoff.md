@@ -1,0 +1,9 @@
+# Design and safety sign-off for every feature
+
+A working feature is not ship-ready until the interaction, safety boundaries, and integration pass review.
+
+- **Start with the intended task.** Write down the actual entry point, the user’s goal, and what must stay the same. Complete it end to end in the app, not just through a unit test. Include guest, allowed member, and read-only behavior when relevant.
+- **Make the path simpler.** Look for duplicate destinations, unclear labels, avoidable taps, excess chrome, and actions users cannot take in context. Keep one clear primary action. Use Material 3 roles and concise visible labels; reserve icon-only UI for familiar actions with accessible names. Fix what the review finds and rerun it.
+- **Exercise real layouts and states.** Review phone (320–390px), tablet, desktop, light/dark, keyboard, focus return, zoom, touch targets, and Hebrew RTL/Greek LTR where applicable. Check loading, empty, error, cancellation, and save/reload states. Use disposable fixtures and authentic screenshots; do not expose anyone’s writing or account details.
+- **Verify the boundaries.** Check authorization at the server and database, not only in the interface. Project and account data remain private unless explicitly published. Review data access, user settings, and external links, and validate least-privilege behavior with legitimate role fixtures. Never test against a production user without separate authorization. Record migrations and independent approvals.
+- **Record and rerun.** Save findings, fixes, and the exact source tested. For each 10 a.m. or 5 p.m. Central release, rerun combined build, migration, representative browser, and production verification. Carry unready work forward; public release notes reflect only what is verified live. Do not close a follow-up just to make the cutoff.

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { LogIn, UserPlus } from "lucide-react";
 import Link from "next/link";
 import { register } from "@/app/actions/auth";
@@ -7,6 +8,8 @@ import { LegalFormError } from "@/app/components/legal-form-error";
 import { NotConfigured } from "@/app/components/not-configured";
 import { safeNextPath } from "@/lib/slug";
 import { supabaseEnv } from "@/lib/supabase/env";
+
+export const metadata: Metadata = { title: "Register · DrashX", robots: { index: false, follow: false } };
 
 export default async function RegisterPage({
   searchParams,

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { LogIn, UserPlus } from "lucide-react";
 import { accountButtonClass, accountControlClass } from "@/app/components/account-fields";
 import { LegalFormError } from "@/app/components/legal-form-error";
@@ -8,6 +9,8 @@ import { login } from "@/app/actions/auth";
 import { NotConfigured } from "@/app/components/not-configured";
 import { safeNextPath } from "@/lib/slug";
 import { supabaseEnv } from "@/lib/supabase/env";
+
+export const metadata: Metadata = { title: "Log in · DrashX", robots: { index: false, follow: false } };
 
 export default function LoginPage({
   searchParams,

@@ -1,5 +1,8 @@
 "use client";
 
+import type { ReaderNaming } from "@/lib/reader-names";
+import type { VerseNumbering } from "@/lib/verse-numbering";
+import { WordStudyTabs } from "@/app/components/word-study-tabs";
 import { StatusNotice } from "@/app/components/status-notice";
 
 import { X } from "lucide-react";
@@ -40,10 +43,14 @@ type ActiveWord = {
   surface: string;
   lang: Lang;
   rect: DOMRect;
+  focusCard?: boolean;
 };
 
 type WordStudyApi = {
   active: ActiveWord | null;
+  project?: string;
+  naming?: ReaderNaming;
+  numbering?: VerseNumbering;
   open: (word: ActiveWord, trigger: HTMLElement) => void;
   close: () => void;
   scheduleClose: () => void;
@@ -94,7 +101,7 @@ function finePointer(): boolean {
   return window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 }
 
-export function WordStudy({ children }: { children: ReactNode }) {
+export function WordStudy({ children, project, naming, numbering }: { children: ReactNode; project?: string; naming?: ReaderNaming; numbering?: VerseNumbering }) {
   const [active, setActive] = useState<ActiveWord | null>(null);
   const popoverRef = useRef<HTMLDivElement | null>(null);
   const closeTimer = useRef<number | null>(null);
@@ -193,6 +200,7 @@ export function WordStudy({ children }: { children: ReactNode }) {
 
   const api: WordStudyApi = {
     active,
+    project, naming, numbering,
     open: (word, trigger) => {
       triggerRef.current = trigger;
       setActive(word);
@@ -206,7 +214,7 @@ export function WordStudy({ children }: { children: ReactNode }) {
   return (
     <WordStudyContext.Provider value={api}>
       {children}
-      {active ? <WordPopover word={active} sheet={sheet} popoverRef={popoverRef} /> : null}
+      {active ? <WordPopover key={`${active.osisId}:${active.position}`} word={active} sheet={sheet} popoverRef={popoverRef} /> : null}
     </WordStudyContext.Provider>
   );
 }
@@ -270,7 +278,7 @@ function WordButton({
   const ref = useRef<HTMLButtonElement>(null);
   const selected = study.active?.osisId === osisId && study.active.position === position;
 
-  function openFrom(element: HTMLElement) {
+  function openFrom(element: HTMLElement, focusCard = false) {
     study.cancelClose();
     study.open({
       osisId,
@@ -278,6 +286,7 @@ function WordButton({
       surface: word,
       lang,
       rect: element.getBoundingClientRect(),
+      focusCard,
     }, element);
   }
 
@@ -298,11 +307,11 @@ function WordButton({
         if (event.pointerType !== "mouse") return;
         study.scheduleClose();
       }}
-      onClick={() => {
+      onClick={event => {
         const element = ref.current;
         if (!element) return;
-        if (finePointer()) {
-          openFrom(element);
+        if (event.detail === 0 || finePointer()) {
+          openFrom(element, event.detail === 0);
           return;
         }
         if (selected) study.close();
@@ -319,6 +328,11 @@ function WordButton({
         study.close();
       }}
       onKeyDown={(event) => {
+        if (event.key === "ArrowDown") {
+          event.preventDefault();
+          openFrom(event.currentTarget, true);
+          return;
+        }
         if (event.key !== "Escape") return;
         event.preventDefault();
         study.close();
@@ -402,7 +416,7 @@ function StudyCard({
               <CardSection title="Gloss">
                 <p className={token?.gloss ? "" : "text-fg-secondary"}>{token?.gloss || "Not available."}</p>
               </CardSection>
-              <CardSection title="References">
+              <CardSection title="Lexicon IDs">
                 {references ? (
                   <ul className="space-y-1 text-fg-secondary">
                     {token.lemma ? <li>Lemma: <bdi lang={word.lang} dir={script.dir}>{token.lemma}</bdi></li> : null}
@@ -501,8 +515,14 @@ function WordSheet({
       setContentHeight(scrollerRef.current ? scrollerRef.current.scrollHeight : null);
     }
     measure();
+    const observer = new ResizeObserver(measure);
+    const content = scrollerRef.current?.firstElementChild;
+    if (content) observer.observe(content);
     window.addEventListener("resize", measure);
-    return () => window.removeEventListener("resize", measure);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", measure);
+    };
   }, [status, word.surface, word.position, word.osisId]);
 
   const closeStudy = study.close;
@@ -655,7 +675,8 @@ function WordSheet({
           />
         </div>
         <div ref={scrollerRef} className="dx-scroll min-h-0 flex-1 overflow-auto overscroll-contain px-4 pt-1 pb-4">
-          <StudyCard word={word} token={token} status={status} section="details" />
+          <WordStudyTabs osis={word.osisId} position={word.position} project={study.project} naming={study.naming} numbering={study.numbering} onFollow={study.close}
+            info={<StudyCard word={word} token={token} status={status} section="details" />} />
         </div>
       </div>
     </>
@@ -718,13 +739,14 @@ function WordPopover({
         if (event.pointerType === "mouse") study.cancelClose();
       }}
       onPointerLeave={(event) => {
-        if (event.pointerType === "mouse") study.scheduleClose();
+        if (event.pointerType === "mouse" && !event.currentTarget.contains(document.activeElement)) study.scheduleClose();
       }}
     >
       <StudyCard
         word={word}
         token={token}
         status={status}
+        section="header"
         close={
           <button
             type="button"
@@ -736,6 +758,9 @@ function WordPopover({
           </button>
         }
       />
+      <WordStudyTabs osis={word.osisId} position={word.position} project={study.project} naming={study.naming} numbering={study.numbering} onFollow={study.close} focus={word.focusCard}
+        info={<StudyCard word={word} token={token} status={status} section="details" />} />
+
     </div>
   );
 

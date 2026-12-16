@@ -24,6 +24,7 @@ export type ProfileDraft = {
   interests: string[];
   primary_language: string;
   published: boolean;
+  search_discoverable?: boolean;
   publication_consent_at: string | null;
   author_url: string;
   organization_name: string;

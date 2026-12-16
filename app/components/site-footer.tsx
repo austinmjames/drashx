@@ -1,8 +1,10 @@
-import { BookOpenText, FileText, Scale, Shield, Tag } from "lucide-react";
+import { AtSign, BookOpenText, FileText, MessageCircle, Scale, ScrollText, Shield, Tag } from "lucide-react";
 import Link from "next/link";
+import { siteSocials } from "@/lib/site-socials";
 
 const links = [
   { href: "/pricing", label: "Pricing", icon: Tag },
+  { href: "/changelog", label: "Changelog", icon: ScrollText },
   { href: "/legal/terms", label: "Terms of Service", icon: Scale },
   { href: "/legal/privacy", label: "Privacy Policy", icon: Shield },
   { href: "/legal/acceptable-use", label: "Acceptable Use", icon: FileText },
@@ -13,7 +15,18 @@ export function SiteFooter() {
   return (
     <footer className="mt-auto bg-md-surface-container">
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 px-4 py-4 md:flex-row md:items-center md:justify-between md:px-6">
-        <p className="text-sm text-fg-secondary">© 2026 DrashX</p>
+        <div className="flex items-center gap-2">
+          <p className="text-sm text-fg-secondary">© 2026 DrashX</p>
+          <nav aria-label="Community links" className="flex gap-1">
+            {siteSocials.map(({ id, label, href }) => {
+              const Icon = id === "x" ? AtSign : MessageCircle;
+              return <a key={id} href={href} aria-label={label} title={label}
+                className="inline-flex size-11 items-center justify-center rounded-full text-fg-secondary hover:bg-md-surface-high hover:text-fg-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring">
+                <Icon aria-hidden="true" className="size-5" strokeWidth={1.5} />
+              </a>;
+            })}
+          </nav>
+        </div>
         <nav aria-label="Footer" className="grid grid-cols-2 gap-1 sm:flex sm:flex-wrap">
           {links.map((link) => (
             <Link

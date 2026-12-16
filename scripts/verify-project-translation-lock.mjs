@@ -1,0 +1,171 @@
+// Real reader and public API against disposable two-edition Supabase fixtures.
+import assert from "node:assert/strict";
+import { createServer } from "node:http";
+import { spawn } from "node:child_process";
+import { once } from "node:events";
+import chromiumBundle from "@sparticuz/chromium";
+import { chromium } from "playwright-core";
+
+const userId = "00000000-0000-4000-8000-000000007011";
+const user = { id: userId, email: "edition-reader@example.test", aud: "authenticated", role: "authenticated", user_metadata: {}, app_metadata: {} };
+const project = { id: 12, slug: "translation-fixture", title: "Translation fixture", owner_id: userId, created_at: "2026-01-01T00:00:00Z" };
+const books = [{ id: 1, slug: "genesis", osis_code: "Gen", work_id: 1 }, { id: 2, slug: "exodus", osis_code: "Exod", work_id: 1 }];
+const calls = [];
+let policy = null;
+let edits = [];
+let saves = 0;
+const fixture = createServer(async (req, res) => {
+  const url = new URL(req.url, "http://localhost");
+  const entity = url.pathname.split("/").at(-1);
+  const query = url.searchParams;
+  const eq = key => query.get(key)?.replace(/^eq\./, "");
+  function send(data, status = 200) {
+    if (req.headers.accept?.includes("object") && Array.isArray(data)) data = data[0] ?? null;
+    res.writeHead(status, { "Content-Type": "application/json" }).end(JSON.stringify(data));
+  }
+  if (entity === "user") return send(user);
+  if (entity === "legal_acceptances") return send(["terms", "privacy", "acceptable-use"].map(slug => ({ slug, version: slug === "privacy" ? "2026-12-15.1" : "2026-12-14.2" })));
+  if (entity === "profiles") return send([{ id: userId, full_name: "Fixture", details_prompted_at: "2026-01-01", reader_prefs: null }]);
+  if (entity === "projects") return send([project]);
+  if (entity === "project_members") return send([{ role: "owner", user_id: userId, project_id: project.id }]);
+  if (entity === "books") return send(books.filter(book => eq("slug") === book.slug || eq("osis_code") === book.osis_code));
+  if (entity === "chapters") {
+    const number = Number(eq("number"));
+    return send([{ id: Number(eq("book_id")) * 100 + number, number }]);
+  }
+  if (entity === "work_base_translations") return send([{ translation_id: 1, translations: { title: "Base English" } }]);
+  if (entity === "translations" && eq("slug")) return send([{ id: 1, title: "Base English" }]);
+  if (entity === "translations") {
+    const id = eq("verse_translations.verses.chapters.book_id");
+    calls.push(id);
+    assert.equal(eq("license"), "public-domain");
+    assert.equal(eq("language_code"), "en");
+    assert.equal(query.get("verse_translations.limit"), "1");
+    return send(id === "1" ? [{ id: 1, slug: "base", title: "Base English" }, { id: 2, slug: "second", title: "Second English (fixture)" }]
+      : [{ id: 1, slug: "base", title: "Base English" }]);
+  }
+  if (entity === "verses" && eq("chapter_id")) {
+    const id = Number(eq("chapter_id"));
+    const book = books.find(item => item.id === Math.floor(id / 100));
+    const chapter = id % 100;
+    if (!book) return send([]);
+    return send(Array.from({ length: 26 }, (_, i) => ({
+      id: id * 100 + i + 1, number: i + 1, osis_id: `${book.osis_code}.${chapter}.${i + 1}`,
+      original_text: "בְּרֵאשִׁית",
+      verse_translations: [
+        { translation_id: 1, body: `Base ${book.slug} ${chapter}, verse ${i + 1}` },
+        ...(book.id === 1 && i !== 1 ? [{ translation_id: 2, body: `Alternate ${book.slug} ${chapter}, verse ${i + 1}` }] : []),
+      ],
+    })).filter(row => !eq("id") || row.id === Number(eq("id"))));
+  }
+  if (entity === "project_progress") return send({ commentaries: 0, unresolvedReplies: 0, books: [] });
+  if (entity === "project_translation_settings") return send(policy ? [policy] : []);
+  if (entity === "choose_project_translation" || entity === "studio_save_translation_base") {
+    const chunks = [];
+    for await (const chunk of req) chunks.push(chunk);
+    const input = JSON.parse(Buffer.concat(chunks).toString("utf8"));
+    assert.equal(input.p_project, project.id);
+    if (entity === "choose_project_translation") {
+      if (policy?.locked_at) return send(false);
+      policy = { edition: input.p_edition, locked_at: null };
+      return send(true);
+    }
+    assert.equal(input.p_edition, policy?.edition ?? "standard");
+    assert.equal(input.p_verse, 10101);
+    if (input.p_body !== null) {
+      policy = { edition: input.p_edition, locked_at: new Date().toISOString() };
+      saves++;
+    }
+    edits = input.p_body === null ? [] : [{ verse_id: input.p_verse, body: input.p_body, is_edited: true }];
+    return send(null);
+  }
+  if (entity === "project_verse_translations") return send(edits);
+  return send([]);
+});
+fixture.listen(Number(process.env.DRASHX_FIXTURE_API_PORT) || 0, "127.0.0.1");
+await once(fixture, "listening");
+const port = process.env.DRASHX_TEST_PORT ?? "4392";
+const base = `http://127.0.0.1:${port}`;
+const next = spawn(process.execPath, ["node_modules/next/dist/bin/next", process.env.DRASHX_TEST_START ?? "dev", "-H", "127.0.0.1", "-p", port], {
+  env: { ...process.env, NEXT_TELEMETRY_DISABLED: "1", NEXT_PUBLIC_SUPABASE_URL: `http://127.0.0.1:${fixture.address().port}`, NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "fixture" },
+  stdio: ["ignore", "inherit", "inherit"],
+});
+let browser;
+try {
+  let ready = false;
+  for (let i = 0; i < 120 && !ready; i++) {
+    try { ready = (await fetch(base, { signal: AbortSignal.timeout(20000) })).ok; }
+    catch { await new Promise(resolve => setTimeout(resolve, 200)); }
+  }
+  assert.ok(ready);
+  browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH ?? (await chromiumBundle.executablePath()), args: chromiumBundle.args });
+  for (const width of [390, 1280]) {
+    policy = null;
+    edits = [];
+    saves = 0;
+    const page = await browser.newPage({ viewport: { width, height: 850 }, hasTouch: width < 768, isMobile: width < 768, reducedMotion:"reduce" });
+    page.setDefaultTimeout(15_000);
+    const encode = data => Buffer.from(JSON.stringify(data)).toString("base64url");
+    const expires_at = Math.floor(Date.now() / 1000) + 3600;
+    const access_token = [encode({ alg: "HS256" }), encode({ sub: userId, exp: expires_at }), "fixture"].join(".");
+    await page.context().addCookies([{ url: base, name: "sb-127-auth-token", value: `base64-${encode({ access_token, expires_at, refresh_token: "fixture", user })}` }]);
+    const details = `${base}/projects/${project.slug}`;
+    await page.goto(details);
+    const picker = page.getByRole("combobox", { name: "Base edition" });
+    await picker.selectOption("asv-1901");
+    await page.getByRole("button", { name: "Save base translation" }).click();
+    await page.getByText("Base translation saved.", { exact: true }).waitFor();
+    assert.equal(policy.edition, "asv-1901");
+    await page.goto(details + "/commentary/genesis/1");
+    const verse = page.locator('[id="Gen.1.1"]');
+    const pencil = verse.getByRole("button", { name: "Edit translation for verse 1", exact: true });
+    const field = verse.getByRole("textbox", { name: "English translation", exact: true });
+    const modal = page.getByRole("dialog", { name: /first edit locks/ });
+    await verse.getByText(/In the beginning God created/).waitFor();
+    await pencil.click();
+    await modal.waitFor();
+    const dialogBox = await modal.boundingBox();
+    assert.ok(dialogBox && dialogBox.x >= 0 && dialogBox.x + dialogBox.width <= width);
+    assert.equal(await modal.getByRole("button", { name: "Cancel", exact: true }).evaluate(button => button === document.activeElement), true);
+    await page.keyboard.press("Escape");
+    await modal.waitFor({ state: "hidden" });
+    assert.equal(await field.isVisible(), false);
+    await page.waitForFunction(() => document.activeElement?.getAttribute("aria-label") === "Edit translation for verse 1");
+    assert.equal(policy.locked_at, null);
+    assert.equal(saves, 0);
+    await page.goto(details + "/commentary/genesis/1?edit=first");
+    await modal.waitFor();
+    await modal.getByRole("button", { name: "Cancel", exact: true }).click();
+    await modal.waitFor({ state: "hidden" });
+    assert.equal(policy.locked_at, null);
+    await pencil.click();
+    await modal.getByRole("button", { name: "Continue editing" }).click();
+    assert.match(await field.inputValue(), /^In the beginning God created/);
+    assert.equal(policy.locked_at, null);
+    await verse.getByRole("button", { name: "Cancel", exact: true }).click();
+    assert.equal(saves, 0);
+    await pencil.click();
+    await modal.getByRole("button", { name: "Continue editing" }).click();
+    await field.fill("A project-specific translation.");
+    await verse.getByRole("button", { name: "Save translation", exact: true }).click();
+    await field.waitFor({ state: "hidden" });
+    await verse.getByText("A project-specific translation.", { exact: true }).waitFor();
+    assert.ok(policy.locked_at);
+    assert.equal(saves, 1);
+    await page.goto(details + "/commentary/genesis/1");
+    await verse.getByText("A project-specific translation.", { exact: true }).waitFor();
+    await pencil.click();
+    await field.waitFor();
+    assert.equal(await modal.count(), 0);
+    await page.goto(details);
+    await page.getByText("Locked after the first saved edit.", { exact: false }).waitFor();
+    assert.equal(await picker.count(), 0);
+    await page.close();
+    console.log(`${width}px: choice, first-edit dialog, Cancel, saved lock and subsequent edits passed.`);
+  }
+} finally {
+  await browser?.close();
+  next.kill();
+  fixture.closeAllConnections();
+  fixture.close();
+}

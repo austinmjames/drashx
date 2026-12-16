@@ -1,8 +1,11 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { bundledEdition } from "@/lib/bundled-translation-editions";
+import { standardTranslationSlug } from "@/lib/project-translation-base";
 import { PARASHOT } from "@/data/parashot";
 import type { PickerDivision, ReaderChapter, ReaderVerse } from "@/lib/reader-types";
+import { isTranslationSlug, type PublicTranslationChoice } from "@/lib/public-translation-choice";
 import { supabaseEnv } from "@/lib/supabase/env";
 import { libraryPickerGroups, neighborBookSlug } from "@/lib/library";
 import { READER_DIVISIONS } from "@/scripts/catalog";
@@ -36,6 +39,42 @@ export function publicBooks(): readonly CatalogBook[] {
 
 export function publicOpeningVerse(book: CatalogBook, chapter: number) {
   return readBookFile(book).verses.find((verse) => verse.chapter === chapter) ?? null;
+}
+
+/** The committed public translation, independent of any writing project. */
+export function publicReferenceVerse(book: CatalogBook, chapter: number, verse: number) {
+  return book.chapters.includes(chapter)
+    ? readBookFile(book).verses.find(item => item.chapter === chapter && item.number === verse) ?? null
+    : null;
+}
+
+const searchableText = (value: string) => value.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().replace(/\s+/g," ").trim();
+
+const verseSearchCache = new Map<string,{normalized:string;detail:string;chapter:number;verse:number}[]>();
+export function searchPublicVerseText(query: string, limit = 4) {
+  const needle = searchableText(query);
+  if (!/[\p{L}]/u.test(needle) || needle.length < 3) return [];
+  const results: {book:string;chapter:number;verse:number;title:string;detail:string}[] = [];
+  const hebrew = /[\p{Script=Hebrew}]/u.test(needle);
+  const greek = /[\p{Script=Greek}]/u.test(needle);
+  for (const book of publicBooks()) {
+    if (hebrew && book.direction !== "rtl" || greek && book.languageCode !== "grc") continue;
+    const key = `${book.slug}:${hebrew || greek ? "original" : "english"}`;
+    let index = verseSearchCache.get(key);
+    if (!index) {
+      index = readBookFile(book).verses.map(verse => {
+        const text = (hebrew || greek) ? verse.original : verse.translation;
+        return {normalized:searchableText(text),detail:text.slice(0,180),chapter:verse.chapter,verse:verse.number};
+      });
+      verseSearchCache.set(key,index);
+    }
+    for (const verse of index) {
+      if (!verse.normalized.includes(needle)) continue;
+      results.push({book:book.slug,chapter:verse.chapter,verse:verse.verse,title:book.title,detail:verse.detail});
+      if (results.length >= limit) return results;
+    }
+  }
+  return results;
 }
 
 export function findCatalogBook(bookParam: string): CatalogBook | null {
@@ -155,7 +194,8 @@ function translationBody(value: TranslationJoin | null, translationId: number | 
 async function chapterFromDatabase(
   book: CatalogBook,
   chapter: number,
-): Promise<ReaderVerse[] | null> {
+  projectStandard: boolean,
+): Promise<{ verses: ReaderVerse[]; choices: PublicTranslationChoice[]; baseTitle?: string } | null> {
   const supabase = publicClient();
   if (!supabase) return null;
 
@@ -174,37 +214,58 @@ async function chapterFromDatabase(
     .maybeSingle();
   if (chapterError || !chapterRow) return null;
 
-  const { data: base } = await supabase
-    .from("work_base_translations")
-    .select("translation_id")
-    .eq("work_id", bookRow.work_id)
-    .maybeSingle();
-
-  const { data: rows, error } = await supabase
-    .from("verses")
-    .select("osis_id, number, original_text, omitted_in_base, verse_translations(body, translation_id)")
-    .eq("chapter_id", chapterRow.id)
-    .order("number");
+  const [{ data: base }, { data: rows, error }, { data: editions }, pinned] = await Promise.all([
+    supabase.from("work_base_translations").select("translation_id,translations(title)")
+      .eq("work_id", bookRow.work_id).maybeSingle(),
+    supabase.from("verses")
+      .select("osis_id, number, original_text, omitted_in_base, verse_translations(body, translation_id)")
+      .eq("chapter_id", chapterRow.id).order("number"),
+    supabase.from("translations")
+      .select("id,slug,title,verse_translations!inner(verses!inner(chapters!inner()))")
+      .eq("license", "public-domain").eq("language_code", "en")
+      .eq("verse_translations.verses.chapters.book_id", bookRow.id)
+      .limit(1, { referencedTable: "verse_translations" }).order("title"),
+    projectStandard ? supabase.from("translations").select("id,title").eq("slug", standardTranslationSlug(book.work)).maybeSingle() : null,
+  ]);
   if (error || !rows || rows.length === 0) return null;
 
-  return rows.map((row) =>
-    withParashah({
+  const preferredId = projectStandard ? pinned?.data?.id : base?.translation_id;
+  const baseId = preferredId == null ? null : Number(preferredId);
+  const committed = projectStandard ? new Map(readBookFile(book).verses.filter(v => v.chapter === chapter).map(v => [v.osisId, v.translation])) : null;
+  const byId = new Map<number, PublicTranslationChoice>();
+  for (const edition of editions ?? []) {
+    const id = Number(edition.id);
+    if (id === baseId || edition.title === book.translationTitle || !Number.isSafeInteger(id) || !isTranslationSlug(edition.slug) ||
+        typeof edition.title !== "string" || !edition.title.trim()) continue;
+    byId.set(id, { slug: edition.slug, title: edition.title.trim() });
+  }
+  const verses = rows.map((row) => {
+    const translations = Array.isArray(row.verse_translations) ? row.verse_translations : [];
+    const alternatives = Object.fromEntries(translations.flatMap(translation => {
+      const edition = byId.get(Number(translation.translation_id));
+      const body = translation.body?.trim();
+      return edition && body ? [[edition.slug, body]] : [];
+    }));
+    return withParashah({
       osisId: String(row.osis_id),
       number: Number(row.number),
       original: String(row.original_text ?? ""),
-      translation: translationBody(
-        row.verse_translations as TranslationJoin | null,
-        base?.translation_id == null ? null : Number(base.translation_id),
-      ),
+      translation: projectStandard
+        ? translations.find(translation => translation.translation_id === baseId)?.body?.trim() || committed?.get(row.osis_id) || ""
+        : translationBody(row.verse_translations as TranslationJoin | null, baseId),
+      ...(Object.keys(alternatives).length ? { publicTranslationTexts: alternatives } : {}),
       omittedInBase: Boolean(row.omitted_in_base),
-    }),
-  );
+    });
+  });
+  const joinedBase = Array.isArray(base?.translations) ? base.translations[0] : base?.translations;
+  return { verses, choices: [...byId.values()], baseTitle: (projectStandard ? pinned?.data?.title?.trim() ?? book.translationTitle : joinedBase?.title?.trim()) || undefined };
 }
 
 export async function loadChapter(
   bookParam: string,
   chapter: number,
   librarySlugs?: readonly string[],
+  projectStandard = false,
 ): Promise<ReaderChapter | null> {
   if (!Number.isInteger(chapter) || chapter < 1) return null;
   const book = findCatalogBook(bookParam);
@@ -213,7 +274,8 @@ export async function loadChapter(
   const { configured } = supabaseEnv();
   let source: ReaderChapter["source"] = "files";
   let notice: string | null = null;
-  let verses = await chapterFromDatabase(book, chapter);
+  const loaded = await chapterFromDatabase(book, chapter, projectStandard);
+  let verses = loaded?.verses ?? null;
   if (verses) {
     source = "database";
   } else {
@@ -228,6 +290,17 @@ export async function loadChapter(
     }
   }
 
+  const bundle = bundledEdition(book);
+  const choices = loaded?.choices ?? [];
+  if (bundle) {
+    const { edition, bodies } = bundle;
+    if (!choices.some(choice => choice.slug === edition.slug)) choices.push(edition);
+    verses = verses.map(verse => {
+      const bundled = bodies.get(verse.osisId);
+      if (!bundled || verse.publicTranslationTexts?.[edition.slug]) return verse;
+      return { ...verse, publicTranslationTexts: { ...verse.publicTranslationTexts, [edition.slug]: bundled } };
+    });
+  }
   const order = librarySlugs ?? catalog().books.map((item) => item.slug);
   const { prev, next } = neighbors(book, chapter, order);
   return {
@@ -237,7 +310,8 @@ export async function loadChapter(
     chapter,
     direction: book.direction,
     languageCode: book.languageCode,
-    translationTitle: book.translationTitle,
+    translationTitle: loaded?.baseTitle ?? book.translationTitle,
+    ...(choices.length ? { publicTranslationChoices: choices } : {}),
     workTitle: book.work === "tanakh" ? "Hebrew Bible" : "New Testament",
     source,
     notice,

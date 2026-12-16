@@ -1,5 +1,7 @@
 import "server-only";
 import { notFound, redirect } from "next/navigation";
+import { projectAccessFor } from "@/lib/project-access";
+import { loadProjectMembership } from "@/lib/project-membership";
 import { findCatalogBook } from "@/lib/scripture";
 import { currentUser } from "@/lib/supabase/server";
 
@@ -16,14 +18,15 @@ export async function commentaryReaderContext(params: CommentaryRoute) {
   const { data: project } = await supabase.from("projects").select("id,title")
     .eq("slug", params.slug).maybeSingle();
   if (!project) notFound();
-  const [{ data: membership }, { data: book }] = await Promise.all([
-    supabase.from("project_members").select("role").eq("project_id", project.id).eq("user_id", user.id).maybeSingle(),
+  const [{ membership }, { data: book }] = await Promise.all([
+    loadProjectMembership(supabase, project.id, user.id),
     supabase.from("books").select("id,work_id").eq("osis_code", catalog.osis).maybeSingle(),
   ]);
   if (!membership) notFound();
+  const access = projectAccessFor(membership);
   const chapter = book ? (await supabase.from("chapters").select("id")
     .eq("book_id", book.id).eq("number", number).maybeSingle()).data : null;
-  return { supabase, user, project, book, chapter, catalog, number, isOwner: membership.role === "owner", canEdit: ["owner", "editor"].includes(membership.role) };
+  return { supabase, user, project, book, chapter, catalog, number, access, isOwner: membership.role === "owner", canEdit: access.canEditProject };
 }
 
 /** Editing requires a stored source verse as well as project membership. */

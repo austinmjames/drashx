@@ -24,9 +24,6 @@
   --md-toast-confirm: #90e7a2;
   --md-toast-error: #ffb4ab;
   --print-black: #000000;
-  --marketing-preview-surface: #dce9ff;
-  --marketing-preview-border: #c5d6f4;
-  --marketing-preview-dot: #285da8;
   --reader-scale: 1;
   --reader-original-scale: 1;
   --scrollbar-thumb: color-mix(in srgb, var(--text-primary) 35%, transparent);
@@ -64,9 +61,6 @@
   --status-error: #ffb4ab;
   --md-toast-confirm: #147d35;
   --md-toast-error: #b81720;
-  --marketing-preview-surface: #203759;
-  --marketing-preview-border: #415c86;
-  --marketing-preview-dot: #acc7ff;
   color-scheme: dark;
   --md-sys-color-primary: #acc7ff;
   --md-sys-color-on-primary: #002e66;
@@ -303,82 +297,22 @@ body {
   }
 }
 
-/* Decorative tint only for the homepage product captures. */
-.marketing-preview {
-  background: var(--marketing-preview-surface);
-  border-color: var(--marketing-preview-border);
+/* Use the existing semantic color pairing for the marketing frame as well. */
+.dx-home-frame {
+  background: var(--md-sys-color-primary-container);
 }
 
-.marketing-preview-dot {
-  background: var(--marketing-preview-dot);
-}
-
-
-/* Keep the existing marketing design until the application rollout is finished. */
-.dx-home-legacy {
-  background: var(--bg-canvas);
-  --bg-canvas: #ffffff;
-  font-family: var(--font-geist), system-ui, sans-serif;
-  --bg-surface: #ffffff;
-  --bg-surface-elevated: #f4f4f5;
-  --text-primary: #18181b;
-  --text-secondary: #71717a;
-  --text-secondary-elevated: #52525b;
-  --border-subtle: #e4e4e7;
-  --border-strong: #d4d4d8;
-  --border-control: #71717a;
-  --focus-ring: #18181b;
-  --marketing-preview-surface: #eaf3ff;
-  --marketing-preview-border: #d7e8fa;
-  --marketing-preview-dot: #2666ad;
-  --md-sys-color-primary: #18181b;
-  --md-sys-color-on-primary: #ffffff;
-  --md-sys-color-secondary-container: #ffffff;
-  --md-sys-color-on-secondary-container: #18181b;
-}
-.dark .dx-home-legacy {
-  --bg-canvas: #09090b;
-  --bg-surface: #18181b;
-  --bg-surface-elevated: #27272a;
-  --text-primary: #ffffff;
-  --text-secondary: #a1a1aa;
-  --text-secondary-elevated: #a1a1aa;
-  --border-subtle: #27272a;
-  --border-strong: #3f3f46;
-  --border-control: #71717a;
-  --focus-ring: #ffffff;
-  --marketing-preview-surface: #111e31;
-  --marketing-preview-border: #294364;
-  --marketing-preview-dot: #79b7ff;
-  --md-sys-color-primary: #ffffff;
-  --md-sys-color-on-primary: #09090b;
-  --md-sys-color-secondary-container: #18181b;
-  --md-sys-color-on-secondary-container: #ffffff;
-}
-.dx-home-legacy .font-display {
-  font-family: var(--font-arimo), sans-serif;
-}
-.dx-home-legacy a.bg-md-primary,
-.dx-home-legacy a.bg-md-secondary-container {
-  min-height: 2.75rem;
-  padding-inline: 1rem;
-}
-.dx-home-legacy a.bg-md-secondary-container {
-  border: 1px solid var(--border-control);
-}
-
-
-.studio-commentary-surface:has([data-studio-expanded-editor]:not([hidden])) {
+.studio-commentary-surface:has([data-studio-expanded-editor]:not([hidden], [hidden] *)) {
   overflow: hidden;
 }
 
 @media (width >= 768px) {
-  aside.studio-commentary-surface:has([data-studio-expanded-editor]:not([hidden])) {
+  aside.studio-commentary-surface:has([data-studio-expanded-editor]:not([hidden], [hidden] *)) {
     height: calc(100dvh - var(--site-header-height, 5rem) - 2rem);
   }
 }
 
-[data-studio-expanded-editor]:not([hidden]) {
+[data-studio-expanded-editor]:not([hidden], [hidden] *) {
   position: absolute;
   inset: 0;
   z-index: 25;

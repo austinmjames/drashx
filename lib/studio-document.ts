@@ -1,3 +1,4 @@
+import { parseArticleReference } from "./article-reference";
 import type { CommentaryNode } from "./commentary-document";
 
 export type StudioFootnote = { sort_order: number; body: string };
@@ -10,6 +11,11 @@ export function normalizeStudioDocument(raw: string): { document: CommentaryNode
     function clean(value: unknown, depth: number, parent?: string): CommentaryNode {
       if (!value || typeof value !== "object" || depth > 10) throw Error("Invalid node");
       const node = value as Record<string, unknown>;
+      if (node.type === "articleReference") {
+        const attrs = parseArticleReference(node.attrs);
+        if (parent !== "paragraph" || !attrs) throw Error("Invalid article reference");
+        return { type: "articleReference", attrs };
+      }
       if (node.type === "footnoteReference") {
         if (parent !== "paragraph") throw Error("Invalid footnote placement");
         const attrs = node.attrs as { number?: unknown } | undefined;
@@ -35,12 +41,13 @@ export function normalizeStudioDocument(raw: string): { document: CommentaryNode
     const document = clean(JSON.parse(raw), 0);
     function plain(node: CommentaryNode): string {
       if (node.type === "text") return node.text ?? "";
+      if (node.type === "articleReference") return node.attrs?.label ?? "";
       if (node.type === "paragraph") return node.content?.map(plain).join("") ?? "";
       if (node.type === "listItem") return "- " + (node.content?.map(plain).join("\n") ?? "");
       return node.content?.map(plain).join("\n") ?? "";
     }
     const body = plain(document).trim();
-    const spoken = (n: CommentaryNode): string => n.type === "text" ? (n.text ?? "").replace(marker, "") : (n.content ?? []).map(spoken).join("");
+    const spoken = (n: CommentaryNode): string => n.type === "text" ? (n.text ?? "").replace(marker, "") : n.type === "articleReference" ? n.attrs?.label ?? "" : (n.content ?? []).map(spoken).join("");
     if (!body || body.length > 20_000 || !spoken(document).trim()) return null;
     return { document, body };
   } catch { return null; }

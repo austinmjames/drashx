@@ -1,3 +1,13 @@
+import { bundledEdition } from "@/lib/bundled-translation-editions";
+import { projectTranslationBaseLabel, readProjectTranslationSettings, workingTranslation } from "@/lib/project-translation-base";
+import { loadAccountShell } from "@/lib/account-shell";
+import { readerBookName } from "@/lib/reader-names";
+import { readProjectVerseNumbering } from "@/lib/project-verse-numbering";
+import { projectVerseLabel, resolvesEnglishNumbering, type VerseNumbering } from "@/lib/verse-numbering";
+import Link from "next/link";
+import { findCommentaryArticles } from "./article-reference-actions";
+import { parseArticleReference, projectArticleReferenceHref } from "@/lib/article-reference";
+import { PublicVerseTranslation } from "@/app/components/public-translation-choice";
 import type { ReaderChapter, VerseHighlight } from "@/lib/reader-types";
 import type { IntroductionPanelData, ReaderSelection } from "./studio-shell";
 import { introductionTabs, parshahNames } from "@/lib/introduction-scope";
@@ -6,14 +16,18 @@ import { introHref, introList, legacyIntroFallback, fitsScope } from "./introduc
 import { projectResumeCookie } from "@/lib/project-resume";
 import { projectPassageHref } from "@/lib/project-passage";
 import { parseVerseQuery } from "@/lib/reader-types";
-import { ArrowDown, ArrowUp, Check, ChevronDown, FilePenLine, MessageCircle, Pencil, RotateCcw, Save, Send, Trash2, UserRound } from "lucide-react";
+import { Check, ChevronDown, FilePenLine, MessageCircle, Pencil, RotateCcw, Save, Send, Trash2, UserRound } from "lucide-react";
 import { accountButtonClass, accountControlClass, accountSecondaryButtonClass, ProfileInitials } from "@/app/components/account-fields";
 import { Fragment, type ReactNode } from "react";
 import { notFound } from "next/navigation";
+import { canChangeProjectPost, canDeleteProjectCommentary, canReorderProjectCommentary } from "@/lib/project-post-access";
+import type { projectAccessFor } from "@/lib/project-access";
 import { commentaryDocument, type CommentaryNode } from "@/lib/commentary-document";
 import { parseReference } from "@/lib/references";
 import { loadChapter } from "@/lib/scripture";
 import { CommentaryOrder } from "./commentary-order";
+import { readCommentaryOrder } from "./order-read";
+import { CommentaryBody } from "./commentary-body";
 import { CommentaryCard } from "./commentary-card";
 import { ReferencePreview } from "./reference-preview";
 import { writeCommentary } from "./actions";
@@ -61,6 +75,11 @@ function Text({ text, anchor, notes, project }: { text: string; anchor: string; 
 }
 
 function Rich({ node, anchor, notes = [], project }: { node: CommentaryNode; anchor: string; notes?: Footnote[]; project: string }) {
+  if (node.type === "articleReference") {
+    const reference = parseArticleReference(node.attrs);
+    return reference ? <Link href={projectArticleReferenceHref(project, reference.articleId)} prefetch={false}
+      className="font-medium text-md-primary underline decoration-1 underline-offset-4 focus-visible:outline-2 focus-visible:outline-focus-ring">{reference.label}</Link> : null;
+  }
   if (node.type === "text") {
     let value: ReactNode = <Text text={node.text ?? ""} anchor={anchor} notes={notes} project={project} />;
     for (const mark of node.marks ?? []) {
@@ -75,6 +94,12 @@ function Rich({ node, anchor, notes = [], project }: { node: CommentaryNode; anc
   if (node.type === "bulletList") return <ul className="list-disc space-y-1 ps-5">{children}</ul>;
   if (node.type === "listItem") return <li>{children}</li>;
   return <div className="space-y-2">{children}</div>;
+}
+
+function commentaryExcerpt(node: CommentaryNode): string {
+  if (node.type === "articleReference") return parseArticleReference(node.attrs)?.label ?? "";
+  if (node.type === "text") return (node.text ?? "").replace(/\{\{fn:\d+\}\}/g, "");
+  return (node.content ?? []).map(commentaryExcerpt).join(node.type === "paragraph" ? "" : " ");
 }
 
 type Action = (formData: FormData) => Promise<void>;
@@ -142,11 +167,11 @@ function StudioFields({ verse, entry, op }: { verse: number; entry: number; op: 
   </>;
 }
 
-function ReplyCard({ action, reply, commentary, verse, me, isOwner, initials }:
-  { action: StudioAction; reply: Reply; commentary: Entry; verse: number; me: string; isOwner: boolean; initials?: string }) {
-  const canEdit = reply.author_id === me;
-  const canDelete = canEdit || isOwner;
-  const canResolve = commentary.author_id === me;
+function ReplyCard({ action, reply, commentary, verse, me, access, initials }:
+  { action: StudioAction; reply: Reply; commentary: Entry; verse: number; me: string; access: ReturnType<typeof projectAccessFor>; initials?: string }) {
+  const canEdit = canChangeProjectPost(access, "edit_replies", reply.author_id, me);
+  const canDelete = canChangeProjectPost(access, "delete_replies", reply.author_id, me);
+  const canResolve = canChangeProjectPost(access, "resolve_replies", commentary.author_id, me);
   const posted = reply.created_at && new Date(reply.created_at);
   return <li className="grid min-w-0 gap-1 border-b border-border-subtle py-2 last:border-b-0">
     <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
@@ -194,36 +219,43 @@ function Footnotes({ notes, anchor }: { notes: Footnote[]; anchor: string }) {
   )}</ol>;
 }
 
-export type ChapterQuery = { error?:string; edit?:string; verse?:string; v?:string; intro?:string };
+export type ChapterQuery = { created?:string; error?:string; edit?:string; verse?:string; v?:string; intro?:string; commentary?:string };
 type ChapterContent = {
-  chapter:ReaderChapter;highlight:VerseHighlight|null;selection:ReaderSelection|null;
+  projectId:number;
+  chapter:ReaderChapter;numbering:VerseNumbering;highlight:VerseHighlight|null;selection:ReaderSelection|null;
   panels:Record<string,ReactNode>;english:Record<string,ReactNode>;verseStart:Record<string,ReactNode>;
   introductionPanel?:IntroductionPanelData;fallbackIntro?:ReactNode;notice:string|null;cookie:string;
 };
 export async function loadProjectChapterContent(route:CommentaryRoute, query:ChapterQuery={}):Promise<ChapterContent> {
   const { error, edit, verse: requestedVerse, v, intro: introScope } = query;
-  const { supabase, user, project, book, chapter, catalog, number, canEdit, isOwner } = await commentaryReaderContext(route);
-  const loaded = await loadChapter(catalog.osis, number);
+  const { supabase, user, project, book, chapter, catalog, number, canEdit, access } = await commentaryReaderContext(route);
+  const settings = await readProjectTranslationSettings(supabase, project.id);
+  const [loaded, account, {value: numbering}] = await Promise.all([loadChapter(catalog.osis, number, undefined, settings !== null),loadAccountShell(),readProjectVerseNumbering(supabase,project.id)]);
   if (!loaded) notFound();
+  const bundle = settings?.edition === "asv-1901" ? bundledEdition(catalog) : null;
+  const displayTitle = readerBookName(account.readerNaming,loaded.slug,loaded.title);
+  const alternate = numbering === "english" && resolvesEnglishNumbering(loaded.osis);
+  const verseLabel = (verse: number) => projectVerseLabel(numbering, loaded.osis, {chapter: number, verse});
   if (!book || !chapter) {
     const highlight = parseVerseQuery(v);
     const initial = loaded.verses.find(row => row.number === highlight?.start);
-    const selection = initial ? { id: initial.osisId, book: loaded.slug, chapter: number, verse: initial.number, title: loaded.title } : null;
+    const selection = initial ? { id: initial.osisId, book: loaded.slug, chapter: number, verse: initial.number, title: displayTitle } : null;
     const panels = Object.fromEntries(loaded.verses.map(row => [row.osisId,
       <p key={row.osisId} className="text-sm text-fg-secondary">Commentary and translation editing are not available for this chapter yet.</p>,
     ]));
-    return {chapter:loaded,highlight,selection,panels,english:{},verseStart:{},
+    return {projectId:project.id,chapter:loaded,numbering,highlight,selection,panels,english:{},verseStart:{},
       introductionPanel:undefined,fallbackIntro:undefined,notice:error??null,cookie:projectResumeCookie(user.id)};
 
   }
   const notesForm = writeCommentary.bind(null, route);
   const studio = mutateStudio.bind(null, route);
+  const searchArticles = (access.allows("add_commentary") || access.allows("edit_commentary")) ? findCommentaryArticles.bind(null, route) : undefined;
   const names = parshahNames(catalog.osis,number);
   const [{ data: verseRows }, sections] = await Promise.all([
     supabase.from("verses").select("id,osis_id,number").eq("chapter_id", chapter.id),
     names.length ? supabase.from("sections").select("id,title").eq("work_id", book.work_id).eq("kind", "parashah").in("title", names) : null,
   ]);
-  const tabs=introductionTabs(catalog.osis,loaded.title,book.id,chapter.id,
+  const tabs=introductionTabs(catalog.osis,displayTitle,book.id,chapter.id,
     [...(sections?.data??[])].sort((a,b)=>names.indexOf(a.title)-names.indexOf(b.title)));
   const articles=await introList(supabase,project.id,tabs);
   const fallback=legacyIntroFallback(articles.error?.code);
@@ -251,56 +283,57 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
     const verseId = ids.get(verse.osisId) as number | undefined;
     const notes = (translationsNotes?.data ?? []).filter((note) => note.verse_id === verseId);
     const projectEnglish = (translations?.data ?? []).find((entry) => entry.verse_id === verseId);
-    const english = projectEnglish?.is_edited ? projectEnglish.body : verse.translation;
+    const base = settings?.edition ?? "standard";
+    const edited = projectEnglish?.is_edited ? projectEnglish.body : undefined;
+    const alternateBase = bundle?.bodies.get(verse.osisId);
+    const english = workingTranslation(base, verse.translation, alternateBase, edited);
+    const standardFallback = base === "asv-1901" && !alternateBase && edited === undefined;
     const remaining = notes.filter((note) => !english.includes(`{{fn:${note.sort_order}}}`));
     const section = sections?.data?.find((row) => row.title === verse.parashah);
     const portion = portions?.data?.find((row) => row.section_id === section?.id) ?? null;
     const entries = ((comments?.data ?? []) as unknown as Entry[]).filter((entry) => entry.verse_id === verseId);
+    const endChoices = alternate ? loaded.verses.filter(row => row.number >= verse.number).map(row => ({value: row.number, label: verseLabel(row.number)})) : undefined;
+    const canReorder = canReorderProjectCommentary(access, entries.map(entry => entry.author_id), user.id);
     panels[verse.osisId] = <>
-      <h2 className="font-display text-xl font-semibold">{loaded.title} {number}:{verse.number}</h2>
+      <h2 className="font-display text-xl font-semibold">{displayTitle} {verseLabel(verse.number)}</h2>
       {!entries.length && <p className="text-sm text-fg-secondary">No commentary on this verse yet.</p>}
-      {canEdit && verseId && <StudioEditor key={`new-${verseId}`} action={studio} op="commentary" verse={verseId} footnotes={[]} label="Add commentary" />}
-      {verseId && entries.length > 0 && <CommentaryOrder verse={verseId} canEdit={canEdit} action={studio} items={entries.map((entry, index) => {
+      {verseId && (access.allows("add_commentary") || entries.length > 0) && <CommentaryOrder verse={verseId} canEdit={canReorder} canAdd={access.allows("add_commentary")} endChoices={endChoices} action={studio} searchArticles={searchArticles} readOrder={readCommentaryOrder.bind(null, route, verseId)} items={entries.map(entry => {
+        const endVerse = verseRows?.find(row => row.id === entry.end_verse_id)?.number ?? verse.number;
         const replies = [...(entry.project_commentary_discussions ?? [])].sort((a, b) => a.id - b.id);
+        const canEditNote = canChangeProjectPost(access, "edit_commentary", entry.author_id, user.id);
+        const canDeleteNote = canDeleteProjectCommentary(access, entry.author_id, user.id, replies.map(reply => reply.author_id));
         const doc = entry.body_doc ?? commentaryDocument(entry.body);
         const anchor = `commentary-${entry.id}`;
         return { id: entry.id, content: <CommentaryCard orderId={entry.id} id={anchor}
           avatar={<Avatar id={entry.author_id} me={user.id} initials={avatarIds.get(entry.author_id)} />}
-          heading={<h3 className="wrap-anywhere font-semibold">{entry.title || "Commentary"}
-            {entry.end_verse_id != null && <span className="text-sm text-fg-secondary"> · Verses {verse.number}–{verseRows?.find(row => row.id === entry.end_verse_id)?.number ?? verse.number}</span>}
-          </h3>}
-          body={<><Rich node={doc} anchor={anchor} notes={entry.commentary_footnotes} project={route.slug} />
-            <Footnotes notes={entry.commentary_footnotes} anchor={anchor} /></>}
-          editor={canEdit ? {
-            action: studio, op: "commentary", verse: verseId, entry: entry.id, document: doc,
+          heading={entry.title?.trim() || entry.end_verse_id != null ? <div>
+            {entry.title?.trim() && <h3 className="wrap-anywhere font-semibold">{entry.title.trim()}</h3>}
+            {entry.end_verse_id != null && <p className="text-sm text-fg-secondary">Verses {alternate ? verseLabel(verse.number) : verse.number}–{alternate ? verseLabel(endVerse) : endVerse}</p>}
+          </div> : null}
+          body={<CommentaryBody excerpt={commentaryExcerpt(doc).trim()}>
+            <Rich node={doc} anchor={anchor} notes={entry.commentary_footnotes} project={route.slug} />
+            <Footnotes notes={entry.commentary_footnotes} anchor={anchor} />
+          </CommentaryBody>}
+          editor={canEditNote ? {
+            action: studio, searchArticles, op: "commentary", verse: verseId, entry: entry.id, document: doc,
             title: entry.title ?? undefined, style: entry.kind, end: verseRows?.find(row => row.id === entry.end_verse_id)?.number,
-            footnotes: entry.commentary_footnotes, label: "Edit commentary",
+            footnotes: entry.commentary_footnotes, endChoices, label: "Edit commentary",
           } : undefined}
-          actions={canEdit && <>
-            {[-1, 1].map(delta => {
-              if (delta < 0 ? index === 0 : index === entries.length - 1) return null;
-              const label = delta < 0 ? "Move commentary up" : "Move commentary down";
-              const Icon = delta < 0 ? ArrowUp : ArrowDown;
-              return <StudioActionForm key={delta} action={studio}>
-                <StudioFields verse={verseId} entry={entry.id} op="move" />
-                <input type="hidden" name="delta" value={delta} />
-                <button type="submit" className={menuRow}><Icon aria-hidden="true" className="size-4 shrink-0" /> {label}</button>
-              </StudioActionForm>;
-            })}
+          actions={canDeleteNote && <>
             <StudioActionForm action={studio} confirm="Delete this commentary and its replies?">
               <StudioFields verse={verseId} entry={entry.id} op="delete" />
               <button type="submit" className={menuRow}><Trash2 aria-hidden="true" className="size-4 shrink-0" /> Delete commentary</button>
             </StudioActionForm>
           </>}
-          replies={<details className="group grid gap-2 border-t border-border-subtle pt-2">
+          replies={(replies.length > 0 || access.allows("add_replies")) && <details className="group grid gap-1 border-t border-border-subtle pt-0.5">
             <summary className="flex min-h-11 w-fit cursor-pointer list-none items-center gap-1.5 rounded-full px-2 text-sm text-fg-secondary-elevated hover:bg-surface-elevated focus-visible:outline-2 focus-visible:outline-focus-ring [&::-webkit-details-marker]:hidden" aria-label={`Replies (${replies.length})`} title="Replies">
               <MessageCircle aria-hidden="true" className="size-4" /> <span aria-hidden="true">{replies.length}</span>
             </summary>
             {replies.length > 0 && <ul aria-label="Replies" className="mb-2 grid gap-1">
               {replies.map(reply => <ReplyCard key={reply.id} reply={reply} commentary={entry} action={studio}
-                verse={verseId} me={user.id} isOwner={isOwner} initials={avatarIds.get(reply.author_id)} />)}
+                verse={verseId} me={user.id} access={access} initials={avatarIds.get(reply.author_id)} />)}
             </ul>}
-            <StudioActionForm action={studio} reset className="mt-2">
+            {access.allows("add_replies") && <StudioActionForm action={studio} reset className="mt-2">
               <StudioFields verse={verseId} entry={entry.id} op="comment" />
               <div className="grid min-w-0 gap-2">
                 <label className="grid min-w-0 gap-1 text-sm font-medium">Write a reply
@@ -308,32 +341,43 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
                 </label>
                 <button type="submit" className={`${accountButtonClass} w-fit justify-self-end`}><Send aria-hidden="true" className="size-4" /> Post reply</button>
               </div>
-            </StudioActionForm>
+            </StudioActionForm>}
           </details>} /> };
       })} />}
     </>;
-    const translation = <p lang="en" className="scripture-en whitespace-pre-wrap wrap-anywhere">
-      <Text text={english} anchor={verse.osisId} notes={notes} project={route.slug} />
-      {remaining.map(note => <FootnoteMarker key={note.sort_order} number={note.sort_order} anchor={verse.osisId} />)}
-    </p>;
+    const translation = <PublicVerseTranslation book={loaded.slug} project={route.slug}
+      alternatives={verse.publicTranslationTexts} choices={loaded.publicTranslationChoices}
+      >
+      <p lang="en" className="scripture-en whitespace-pre-wrap wrap-anywhere">
+        <Text text={english} anchor={verse.osisId} notes={notes} project={route.slug} />
+        {remaining.map(note => <FootnoteMarker key={note.sort_order} number={note.sort_order} anchor={verse.osisId} />)}
+      </p>
+      {standardFallback && <p className="text-xs text-fg-secondary">Standard base shown. This verse is unavailable in ASV.</p>}
+    </PublicVerseTranslation>;
     verseStart[verse.osisId] = <>
       <span id={`verse-number-${verse.number}`} className="block scroll-mt-40" />
       {verseId && <span id={`verse-${verseId}`} className="block scroll-mt-40" />}
       {fallback && section && (portion || canEdit) && <Intro intro={portion} action={notesForm} kind="parashah" label={`${section.title} introduction`} section={section.title} canEdit={canEdit} project={route.slug} />}
     </>;
     englishNodes[verse.osisId] = <div className="grid min-w-0 gap-2">
-      {canEdit && verseId ? <StudioEditor key={verseId} action={studio} op="translation" verse={verseId}
-        value={english} footnotes={notes} edited={projectEnglish?.is_edited}
+      {access.allows("edit_translation") && verseId ? <StudioEditor key={verseId} action={studio} op="translation" verse={verseId}
+        value={english} translationBase={settings?.edition} firstEditEdition={settings && !settings.locked ? projectTranslationBaseLabel(settings.edition) : undefined} footnotes={notes} edited={projectEnglish?.is_edited}
         open={edit === String(verseId) || (edit === "first" && loaded.verses[0]?.osisId === verse.osisId)}
-        label={`Edit translation for verse ${verse.number}`}>
+        label={`Edit translation for verse ${alternate ? verseLabel(verse.number) : verse.number}`}>
         {translation}
       </StudioEditor> : translation}
+      {projectEnglish?.is_edited === true && (
+        <span data-edited-translation role="note" aria-label="Edited translation" title="This translation was edited in this project."
+          className="w-fit rounded-full bg-md-secondary-container px-2 py-0.5 text-xs font-medium text-md-on-secondary-container">
+          Edited
+        </span>
+      )}
       <Footnotes notes={notes} anchor={verse.osisId} />
     </div>;
   }
   const parsed = parseVerseQuery(v);
   const initial = loaded.verses.find(row => parsed ? row.number === parsed.start : String(ids.get(row.osisId)) === (requestedVerse ?? edit));
-  const selection = initial ? { id: initial.osisId, book: loaded.slug, chapter: number, verse: initial.number, title: loaded.title } : null;
+  const selection = initial ? { id: initial.osisId, book: loaded.slug, chapter: number, verse: initial.number, title: displayTitle } : null;
   const panelTabs=tabs.map(tab=>({...tab,entries:tab.choices.map(choice=>({
     key:choice.key,title:choice.label,add:introHref(route,"new",choice.key),
     articles:(articles.data??[]).filter(item=>fitsScope(item,choice)).map((item,i)=>({
@@ -350,6 +394,6 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
       <Intro intro={chapterIntro?.data??null} action={notesForm} kind="chapter" label="Chapter introduction" canEdit={canEdit} project={route.slug} />
     </div>
   </details>:undefined;
-  return {chapter:loaded,highlight:parsed,selection,panels,english:englishNodes,verseStart,
+  return {projectId:project.id,chapter:loaded,numbering,highlight:parsed,selection,panels,english:englishNodes,verseStart,
     introductionPanel,fallbackIntro,notice:error||(loadedError?"Some project content could not be loaded.":null),cookie:projectResumeCookie(user.id)};
 }

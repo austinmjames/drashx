@@ -14,14 +14,20 @@ const nextConfig: NextConfig = {
   // The reader falls back to these files when Supabase has no verses.
   outputFileTracingIncludes: {
     "/projects/\\[slug\\]/export/pdf": [
+      "./data/texts/**/*", "./data/translation-editions/**/*",
       "./node_modules/@sparticuz/chromium/bin/*.br",
       "./node_modules/@fontsource/noto-serif*/files/*-400-normal.woff2",
       "./node_modules/@fontsource/noto-serif/files/*-700-normal.woff2",
       "./node_modules/@fontsource/noto-serif*/package.json",
     ],
-    "/read/[book]/[chapter]": ["./data/texts/**/*"],
-    "/api/read/[book]/[chapter]": ["./data/texts/**/*"],
+    "/read/\\[book\\]/\\[chapter\\]": ["./data/texts/**/*", "./data/translation-editions/**/*"],
+    "/api/read/\\[book\\]/\\[chapter\\]": ["./data/texts/**/*", "./data/translation-editions/**/*"],
+    "/projects/\\[slug\\]/commentary/\\[book\\]/\\[chapter\\]": ["./data/texts/**/*", "./data/translation-editions/**/*"],
+    "/api/search": ["./data/texts/**/*"],
+    "/api/read/tokens/[osis]/references": ["./data/texts/**/*"],
     "/share/[book]/[chapter]/card.png": ["./data/texts/**/*"],
+    "/read/[book]/[chapter]/[verse]": ["./data/texts/**/*"],
+    "/share/[book]/[chapter]/[verse]/card.png": ["./data/texts/**/*"],
   },
   turbopack: {
     rules: {

@@ -41,14 +41,24 @@ export function ActionToastViewport() {
   );
 }
 
-/** One-shot success from a server redirect; leave unrelated URL state intact. */
-export function RedirectSuccessToast({ message, parameter }: { message: string; parameter: string }) {
+type RedirectToastProps = { message: string; parameter: string; value?: string };
+
+/** Consume only the flash marker; preserve field errors, passage parameters and anchors. */
+function RedirectToast({ message, parameter, value = "1", tone }: RedirectToastProps & { tone: Toast["tone"] }) {
   useEffect(() => {
     const url = new URL(window.location.href);
-    if (url.searchParams.get(parameter) !== "1") return;
-    showActionToast(message);
+    if (url.searchParams.get(parameter) !== value) return;
+    showActionToast(message, tone);
     url.searchParams.delete(parameter);
     window.history.replaceState(window.history.state, "", `${url.pathname}${url.search}${url.hash}`);
-  }, [message, parameter]);
+  }, [message, parameter, tone, value]);
   return null;
+}
+
+export function RedirectSuccessToast(props: RedirectToastProps) {
+  return <RedirectToast {...props} tone="success" />;
+}
+
+export function RedirectErrorToast(props: RedirectToastProps) {
+  return <RedirectToast {...props} tone="error" />;
 }

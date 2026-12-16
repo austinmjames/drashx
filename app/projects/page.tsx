@@ -5,6 +5,8 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { NotConfigured } from "@/app/components/not-configured";
+import { PROJECT_ACCESS_LABELS, projectAccessFor } from "@/lib/project-access";
+import { loadOwnProjectMemberships } from "@/lib/project-membership";
 import { supabaseEnv } from "@/lib/supabase/env";
 import { currentUser } from "@/lib/supabase/server";
 
@@ -30,10 +32,7 @@ async function ProjectList() {
   if (!supabase || !user) redirect("/login?next=/projects");
   await supabase.rpc("accept_my_invites");
 
-  const { data: memberships } = await supabase
-    .from("project_members")
-    .select("role, project_id")
-    .eq("user_id", user.id);
+  const memberships = await loadOwnProjectMemberships(supabase, user.id);
   const ids = (memberships ?? []).map((row) => row.project_id as number);
   const { data: projects } = ids.length
     ? await supabase
@@ -43,7 +42,7 @@ async function ProjectList() {
         .order("updated_at", { ascending: false })
     : { data: [] };
   const roleByProject = new Map(
-    (memberships ?? []).map((row) => [row.project_id as number, row.role as string]),
+    memberships.map((row) => [row.project_id as number, PROJECT_ACCESS_LABELS[projectAccessFor(row).level]]),
   );
 
   return (

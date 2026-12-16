@@ -1,21 +1,29 @@
 import { Skeleton } from "@/app/components/skeleton";
 
-/** Matches the reader: a toolbar, a chapter heading, and verse rows. */
-export function ReaderSkeleton() {
-  return (
-    <div className="mx-auto flex w-full max-w-3xl flex-col px-4 py-4 md:px-6" aria-busy="true" aria-label="Loading the chapter">
-      <div className="mb-6 flex justify-between gap-2 rounded-[1.5rem] border border-border-strong bg-surface-elevated p-1.5"><Skeleton className="h-11 w-32 !rounded-full" /><Skeleton className="h-11 w-24 !rounded-full" /></div>
-      <Skeleton className="mb-2 h-3 w-24" />
-      <Skeleton className="mb-6 h-9 w-48" />
-      {Array.from({ length: 6 }, (_, index) => (
-        <div key={index} className="flex gap-3 border-b border-border-subtle py-4">
-          <Skeleton className="mt-1 h-4 w-6" />
-          <div className="flex min-w-0 flex-1 flex-col gap-3">
-            <Skeleton className="h-10 w-full" />
-            <Skeleton className="h-6 w-5/6" />
-          </div>
-        </div>
-      ))}
-    </div>
-  );
+function ReadingColumn({ project }: { project: boolean }) {
+  return <div className={`mx-auto flex w-full min-w-0 flex-col px-4 pb-16 md:px-6 ${project ? "" : "md:max-w-[720px]"}`}>
+    <div className="mb-2 flex justify-end py-1"><Skeleton className="size-11 !rounded-full" /></div>
+    <Skeleton className="mb-1 h-3 w-24" />
+    <Skeleton className="mb-4 h-9 w-48" />
+    {project && <Skeleton className="h-11 w-32 !rounded-full" />}
+    {Array.from({ length: 6 }, (_, index) => <div key={index} className="relative py-4">
+      <Skeleton className="absolute start-1 top-5 h-3 w-4" />
+      <div className="flex min-w-0 flex-col gap-4 ps-14">
+        <Skeleton className="ms-auto h-9 w-full max-w-[34rem]" />
+        <Skeleton className="h-5 w-5/6" />
+      </div>
+    </div>)}
+  </div>;
+}
+
+export function ReaderSkeleton({ project = false }: { project?: boolean }) {
+  return <div role="status" aria-busy="true" aria-label={project ? "Loading the project reader" : "Loading the chapter"}
+    className={project ? "mx-auto grid w-full min-w-0 max-w-7xl grid-cols-1 items-start md:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)] md:gap-3 lg:gap-5" : "w-full"}>
+    <ReadingColumn project={project} />
+    {project && <div data-project-commentary-placeholder aria-hidden="true"
+      className="hidden min-w-0 self-start rounded-3xl bg-md-surface-container p-4 md:me-4 md:grid md:gap-3 lg:p-5">
+      <Skeleton className="mb-2 h-4 w-28" />
+      <Skeleton className="h-4 w-3/4" />
+    </div>}
+  </div>;
 }

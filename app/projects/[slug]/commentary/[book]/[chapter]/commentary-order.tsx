@@ -1,144 +1,195 @@
 "use client";
 
-import { GripVertical } from "lucide-react";
-import { createContext, useContext, useEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
-import { showActionToast } from "@/app/components/action-toast";
+import { ArrowDown, ArrowUp, Plus } from "lucide-react";
+import { createContext, useContext, useEffect, useRef, useState, Fragment, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
+import { accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
+import { commentaryGaps, placementKey, placementLabel, type CommentaryPlacement } from "@/lib/commentary-placement";
+import type { findCommentaryArticles } from "./article-reference-actions";
+import { StudioEditor } from "./studio-editor";
+import { showActionToast } from "@/app/components/action-toast";
+import { consistentOrder } from "@/lib/commentary-order-realtime";
+import { useLiveCommentaryOrder } from "./order-live";
 import type { StudioResult } from "./studio-actions";
 
-type DragHandle = {
-  saving: boolean;
-  start: (id: number, event: PointerEvent<HTMLButtonElement>) => void;
-  move: (event: PointerEvent<HTMLButtonElement>) => void;
-  end: (event: PointerEvent<HTMLButtonElement>) => void;
-  cancel: () => void;
-  key: (id: number, event: KeyboardEvent<HTMLButtonElement>) => void;
-};
-const DragContext = createContext<DragHandle | null>(null);
-type Drag = { id: number; pointer: number; startX: number; startY: number; x: number; y: number; target: number | null; moved: boolean };
-type Note = { id: number; content: ReactNode };
+type Step = -1 | 1;
+const OrderContext = createContext<{ ids: number[]; saving: boolean; move: (id: number, step: Step) => void } | null>(null);
 
-export function CommentaryOrder({ items, verse, canEdit, action }: {
-  items: Note[]; verse: number; canEdit: boolean; action: (form: FormData) => Promise<StudioResult>;
+function CommentaryInsertButton({ index, count, placement, saving, onInsert }: {
+  index: number; count: number; placement: CommentaryPlacement; saving: boolean;
+  onInsert: (placement: CommentaryPlacement, target: HTMLButtonElement) => void;
 }) {
-  const [change, setChange] = useState<{ before: string; ids: number[] }>();
-  const [held, setHeld] = useState<{ from: number; target: number | null }>();
+    const label = placementLabel(index, count);
+    const button = <button type="button" title={label} aria-label={label} data-commentary-insert={placementKey(placement)}
+      disabled={saving} onClick={event => onInsert(placement, event.currentTarget)}
+      className={count ? "relative z-[1] inline-flex size-11 shrink-0 items-center justify-center rounded-full text-md-primary focus-visible:outline-2 focus-visible:outline-focus-ring disabled:opacity-45" : `${accountSecondaryButtonClass} w-fit`}>
+      {count ? <span className="inline-flex size-6 items-center justify-center rounded-full bg-md-secondary-container text-md-on-secondary-container [@media(hover:hover)_and_(pointer:fine)]:opacity-0 [@media(hover:hover)_and_(pointer:fine)]:group-hover/insert:opacity-100 [@media(hover:hover)_and_(pointer:fine)]:group-focus-within/insert:opacity-100">
+        <Plus aria-hidden="true" className="size-4" />
+      </span> : <><Plus aria-hidden="true" className="size-4" /> Add commentary</>}
+    </button>;
+    return count ? <div data-commentary-gap className="group/insert relative flex h-6 items-center justify-center">{button}</div> : button;
+  }
+
+export function CommentaryOrder({ items, verse, canEdit, canAdd = canEdit, endChoices, action, readOrder, searchArticles }: {
+  searchArticles?: (query:string) => ReturnType<typeof findCommentaryArticles>;
+  items: { id: number; content: ReactNode }[]; verse: number; canEdit: boolean; canAdd?: boolean; endChoices?: {value:number; label:string}[]; action: (form: FormData) => Promise<StudioResult>; readOrder: () => Promise<number[] | null>;
+}) {
+  const [local, setLocal] = useState<{ base: string; ids: number[] }>();
   const [saving, setSaving] = useState(false);
+  const [draft, setDraft] = useState<CommentaryPlacement>();
+  const [positionNeedsChoice, setPositionNeedsChoice] = useState(false);
+  const origin = useRef<HTMLButtonElement>(null);
+  const positionChoice = useRef<HTMLSelectElement>(null);
+  const savedId = useRef<number | undefined>(undefined);
+  const pending = useRef(false);
   const list = useRef<HTMLDivElement>(null);
-  const drag = useRef<Drag | null>(null);
-  const frame = useRef<number>(0);
   const router = useRouter();
-  const original = items.map(n => n.id);
+  const original = items.map(item => item.id);
   const signature = original.join(",");
-  const ordered = change?.before === signature ? change.ids : original;
-  const byId = new Map(items.map(n => [n.id, n.content]));
-  useEffect(() => () => cancelAnimationFrame(frame.current), []);
+  const ids = local?.base === signature ? local.ids : original;
+  const byId = new Map(items.map(item => [item.id, item.content]));
+  const gaps = commentaryGaps(ids);
+  const activeGap = draft ? gaps.findIndex(gap => placementKey(gap) === placementKey(draft)) : -1;
+  const needsChoice = Boolean(draft && (positionNeedsChoice || activeGap < 0));
 
-  function cancel() {
-    cancelAnimationFrame(frame.current);
-    drag.current = null;
-    setHeld(undefined);
+  useEffect(() => {
+    if (needsChoice) positionChoice.current?.focus({ preventScroll: true });
+  }, [needsChoice]);
+
+  useEffect(() => {
+    if (savedId.current == null) return;
+    const target = list.current?.querySelector<HTMLElement>(`#commentary-${savedId.current}`);
+    if (!target) return;
+    savedId.current = undefined;
+    target.focus({ preventScroll: true });
+    target.scrollIntoView({ block: "nearest" });
+  }, [signature]);
+
+  function addAt(placement: CommentaryPlacement, button: HTMLButtonElement) {
+    origin.current = button;
+    setPositionNeedsChoice(false);
+    setDraft(placement);
   }
 
-  function detectTarget(d: Drag) {
-    const card = document.elementFromPoint(d.x, d.y)?.closest<HTMLElement>("[data-commentary-order-item]");
-    const value = list.current?.contains(card ?? null) && card ? Number(card.dataset.commentaryOrderItem) : null;
-    if (d.target === value) return;
-    d.target = value;
-    setHeld({ from: d.id, target: d.target });
-  }
-
-  function scrollNearEdge() {
-    const d = drag.current;
-    if (!d) return;
-    if (d.moved) {
-      const box = list.current?.closest<HTMLElement>("dialog, aside");
-      const bounds = box?.getBoundingClientRect();
-      if (box && bounds) {
-        const margin = Math.min(70, bounds.height / 4);
-        if (d.y < bounds.top + margin) box.scrollBy(0, -12);
-        else if (d.y > bounds.bottom - margin) box.scrollBy(0, 12);
+  function finish(result?: StudioResult) {
+    if (result?.commentaryId) savedId.current = result.commentaryId;
+    setDraft(undefined);
+    requestAnimationFrame(() => {
+      if (document.activeElement === document.body) {
+        const original = origin.current;
+        if (original?.isConnected) original.focus({ preventScroll: true });
+        else list.current?.querySelector<HTMLButtonElement>("[data-commentary-insert]")?.focus({ preventScroll: true });
       }
-      detectTarget(d);
+    });
+  }
+
+  const subscribe = useLiveCommentaryOrder();
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    let active = true;
+    let generation = 0;
+    const unsubscribe = subscribe(changedVerse => {
+      if (changedVerse !== null && changedVerse !== verse) return;
+      if (timer !== undefined) clearTimeout(timer);
+      const request = ++generation;
+      async function reconcile() {
+        if (!active || request !== generation) return;
+        if (pending.current) { timer = setTimeout(reconcile, 200); return; }
+        try {
+          const order = await readOrder();
+          if (!active || request !== generation || pending.current || !order
+            || !consistentOrder(signature ? signature.split(",").map(Number) : [], order)) return;
+          setLocal({ base: signature, ids: order });
+        } catch { /* The visible list still works on disconnect or expired membership. */ }
+      }
+      timer = setTimeout(reconcile, 200);
+    });
+    return () => {
+      active = false;
+      if (timer !== undefined) clearTimeout(timer);
+      unsubscribe();
+    };
+  }, [readOrder, signature, subscribe, verse]);
+
+  async function move(id: number, step: Step) {
+    const index = ids.indexOf(id), target = index + step;
+    if (!canEdit || pending.current || index < 0 || ids[target] === undefined) return;
+    const card = list.current?.querySelector(`[data-commentary-order-item="${id}"]`);
+    const focused = card?.contains(document.activeElement);
+    const next = ids.slice();
+    [next[index], next[target]] = [next[target], next[index]];
+    function restoreFocus() {
+      if (!focused) return;
+      requestAnimationFrame(() => {
+        if (!card?.isConnected || (document.activeElement !== document.body && !card.contains(document.activeElement))) return;
+        const enabled = (delta: number) => card.querySelector<HTMLButtonElement>(`[data-commentary-move="${delta}"]:not(:disabled)`);
+        const button = enabled(step) ?? enabled(-step);
+        button?.focus({ preventScroll: true });
+        button?.scrollIntoView({ block: "nearest" });
+      });
     }
-    frame.current = requestAnimationFrame(scrollNearEdge);
-  }
-
-  function start(id: number, event: PointerEvent<HTMLButtonElement>) {
-    if (saving || drag.current || event.button !== 0) return;
-    const { clientX: x, clientY: y, pointerId: pointer } = event;
-    drag.current = { id, pointer, startX: x, startY: y, x, y, moved: false, target: id };
-    event.currentTarget.setPointerCapture(pointer);
-    frame.current = requestAnimationFrame(scrollNearEdge);
-  }
-
-  function move(event: PointerEvent<HTMLButtonElement>) {
-    const d = drag.current;
-    if (!d || d.pointer !== event.pointerId) return;
-    d.x = event.clientX;
-    d.y = event.clientY;
-    if (!d.moved && Math.hypot(d.x - d.startX, d.y - d.startY) < 8) return;
-    if (!d.moved) { d.moved = true; setHeld({ from: d.id, target: d.target }); }
-    detectTarget(d);
-  }
-
-  async function save(from: number, to: number, keyboard: boolean) {
-    const oldIndex = ordered.indexOf(from);
-    const newIndex = ordered.indexOf(to);
-    if (saving || oldIndex < 0 || newIndex < 0 || oldIndex === newIndex) return;
-    const ids = ordered.slice();
-    ids.splice(oldIndex, 1);
-    ids.splice(newIndex, 0, from);
+    pending.current = true;
     setSaving(true);
-    setChange({ before: signature, ids });
-    if (keyboard) requestAnimationFrame(() => list.current?.querySelector<HTMLElement>(`[data-drag-handle="${from}"]`)?.focus());
+    setLocal({ base: signature, ids: next });
+    restoreFocus();
     const form = new FormData();
-    form.set("op", "reorder");
+    form.set("op", "move");
+    form.set("entry", String(id));
     form.set("verse", String(verse));
-    form.set("order", JSON.stringify(ids));
+    form.set("delta", String(step));
     try {
       const result = await action(form);
-      if (!result.ok) { setChange(undefined); showActionToast(result.message, "error"); return; }
+      if (!result.ok) {
+        setLocal(undefined);
+        restoreFocus();
+        showActionToast(result.message, "error");
+        return;
+      }
       showActionToast(result.message);
       router.refresh();
     } catch {
-      setChange(undefined);
+      setLocal(undefined);
+      restoreFocus();
       showActionToast("Commentary order couldn’t be saved.", "error");
-    } finally { setSaving(false); }
+    } finally { pending.current = false; setSaving(false); }
   }
-
-  function end(event: PointerEvent<HTMLButtonElement>) {
-    const d = drag.current;
-    if (!d || d.pointer !== event.pointerId) return;
-    cancel();
-    if (d.moved && d.target !== null) void save(d.id, d.target, false);
-  }
-
-  function key(id: number, event: KeyboardEvent<HTMLButtonElement>) {
-    if (event.key !== "ArrowUp" && event.key !== "ArrowDown") return;
-    event.preventDefault();
-    const index = ordered.indexOf(id) + (event.key === "ArrowUp" ? -1 : 1);
-    if (ordered[index] != null) void save(id, ordered[index], true);
-  }
-
-  return <DragContext.Provider value={canEdit && items.length > 1 ? { saving, start, move, end, cancel, key } : null}>
-    <div ref={list} className="grid min-w-0 gap-3" aria-label="Commentary notes" aria-busy={saving}>
-      {ordered.map(id => <div key={id} data-commentary-order-item={id}
-        className={`min-w-0 rounded-2xl ${held?.from === id ? "opacity-65" : held?.target === id ? "ring-2 ring-md-primary" : ""}`}>
-        {byId.get(id)}
-      </div>)}
+  return <OrderContext.Provider value={canEdit && ids.length > 1 ? { ids, saving, move } : null}>
+    <div ref={list} inert={Boolean(draft)} aria-label="Commentary notes" aria-busy={saving} className={canAdd ? "grid min-w-0" : "grid min-w-0 gap-3"}>
+      {canAdd && <CommentaryInsertButton index={0} count={ids.length} placement={gaps[0]} saving={saving} onInsert={addAt} />}
+      {ids.map((id, index) => <Fragment key={id}>
+        <div data-commentary-order-item={id} className="min-w-0">{byId.get(id)}</div>
+        {canAdd && <CommentaryInsertButton index={index + 1} count={ids.length} placement={gaps[index + 1]} saving={saving} onInsert={addAt} />}
+      </Fragment>)}
     </div>
-  </DragContext.Provider>;
+    {draft && <StudioEditor key={verse} action={action} op="commentary" searchArticles={searchArticles} endChoices={endChoices} verse={verse} footnotes={[]} label="Add commentary"
+      open hideTrigger lockFullPanel placement={draft} positionNeedsChoice={needsChoice} onDismiss={finish}
+      onPositionConflict={() => { setPositionNeedsChoice(true); router.refresh(); }}
+      composerHeader={<div className="mb-3 grid gap-2">
+        <h3 className="text-xl font-semibold">Add commentary</h3>
+        {needsChoice ? <label className="grid gap-1 text-sm font-medium">Choose a new position
+          <select ref={positionChoice} className={accountControlClass} value="" onChange={event => {
+            const chosen = gaps.find(gap => placementKey(gap) === event.target.value);
+            if (chosen) { setDraft(chosen); setPositionNeedsChoice(false); }
+          }}>
+            <option value="" disabled>Choose a position</option>
+            {gaps.map((gap, index) => <option key={placementKey(gap)} value={placementKey(gap)}>{placementLabel(index, ids.length)}</option>)}
+          </select>
+        </label> : ids.length > 0 && <p className="text-sm text-fg-secondary">{placementLabel(activeGap, ids.length).replace("Add commentary ", "Insert ")}</p>}
+      </div>} />}
+  </OrderContext.Provider>;
 }
 
-export function CommentaryDragHandle({ id }: { id: number }) {
-  const context = useContext(DragContext);
-  if (!context) return null;
-  return <button type="button" data-drag-handle={id} aria-label="Reorder commentary" title="Drag to reorder or use the Up and Down arrow keys"
-    aria-keyshortcuts="ArrowUp ArrowDown" aria-disabled={context.saving}
-    className="inline-flex size-11 touch-none select-none cursor-grab items-center justify-center rounded-full text-fg-secondary-elevated hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring active:cursor-grabbing aria-disabled:opacity-45"
-    onPointerDown={event => context.start(id,event)} onPointerMove={context.move} onPointerUp={context.end}
-    onPointerCancel={context.cancel} onLostPointerCapture={context.cancel} onKeyDown={event => context.key(id,event)}>
-    <GripVertical aria-hidden="true" className="size-5" />
-  </button>;
+export function CommentaryMoveButtons({ id }: { id: number }) {
+  const order = useContext(OrderContext);
+  if (!order) return null;
+  const index = order.ids.indexOf(id);
+  return ([-1, 1] as const).map(step => {
+    const Icon = step === -1 ? ArrowUp : ArrowDown;
+    const label = step === -1 ? "Move commentary up" : "Move commentary down";
+    const boundary = order.ids[index + step] === undefined;
+    return <button key={step} type="button" title={label} aria-label={label} data-commentary-move={step}
+      disabled={boundary} aria-disabled={boundary || order.saving}
+      className="inline-flex size-11 items-center justify-center rounded-full text-fg-secondary-elevated hover:enabled:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring aria-disabled:opacity-40"
+      onClick={() => order.move(id, step)}><Icon aria-hidden="true" className="size-4" /></button>;
+  });
 }

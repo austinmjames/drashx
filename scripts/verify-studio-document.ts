@@ -17,3 +17,14 @@ assert.equal(normalizeStudioDocument('{"type":"doc","content":[{"type":"paragrap
 assert.deepEqual(studioFootnotes(JSON.stringify([{ sort_order: 4, body: " A footnote " }])), [{ sort_order: 4, body: "A footnote" }]);
 assert.equal(studioFootnotes(JSON.stringify([{ sort_order: 1, body: "a" }, { sort_order: 1, body: "b" }])), null);
 console.log("Studio rich text and footnote round-trip passed.");
+
+const citation = { type: "doc", content: [{ type: "paragraph", content: [
+  { type: "text", text: "See " },
+  { type: "articleReference", attrs: { articleId: 81, label: "Creation overview" } },
+] }] };
+assert.equal(normalizeStudioDocument(JSON.stringify(citation))?.body, "See Creation overview");
+assert.deepEqual(studioEditorDocument(normalizeStudioDocument(JSON.stringify(citation))!.document), citation);
+assert.equal(normalizeStudioDocument(JSON.stringify({ type: "doc", content: [{ type: "paragraph", content: [
+  { type: "articleReference", attrs: { articleId: -1, label: "Invalid reference" } },
+] }] })), null);
+console.log("Article references retain their labels and stable IDs.");

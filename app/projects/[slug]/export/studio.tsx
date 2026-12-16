@@ -2,21 +2,23 @@
 
 import { ExportBookSelection } from "./book-selection";
 import type { BookChoiceNode } from "@/app/projects/new/project-book-taxonomy";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { Download, Eye, Save } from "lucide-react";
 import { accountButtonClass, accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
 import { showActionToast } from "@/app/components/action-toast";
 import { Skeleton } from "@/app/components/skeleton";
 import { KDP_HARDCOVER_TRIMS } from "@/lib/print";
+import { exportLastChapter, VERSE_NUMBERINGS, verseNumberingName, type VerseNumbering } from "@/lib/verse-numbering";
 import { EXPORT_FIELDS, type ExportBook, type ExportOptions } from "@/lib/project-export-options";
 
 const input = accountControlClass;
 const button = `${accountSecondaryButtonClass} disabled:opacity-55`;
 const primary = `${accountButtonClass} disabled:opacity-55`;
 const keys = { title:"Title",subtitle:"Subtitle",author:"Author(s)",translator:"Translator",edition:"Edition",publisher:"Publisher",year:"Year",copyrightHolder:"Copyright holder",isbn:"ISBN",rights:"Rights and acknowledgments" };
-type Preview = { url?: string; count: number; warning?: string; notices: string[]; settings: string };
+type Preview = { url?: string; filename?: string; count: number; warning?: string; notices: string[]; settings: string };
 
-export function ExportStudio({options, books, taxonomy, canEdit, endpoint}: {options: ExportOptions; books: ExportBook[]; taxonomy: BookChoiceNode[]; canEdit: boolean; endpoint: string}) {
+export function ExportStudio({options, books, projectNumbering, taxonomy, canEdit, endpoint}: {options: ExportOptions; books: ExportBook[]; projectNumbering: VerseNumbering; taxonomy: BookChoiceNode[]; canEdit: boolean; endpoint: string}) {
+  const numberingId = useId();
   const [values,setValues] = useState(options);
   const [preview,setPreview] = useState<Preview>();
   const [pending,setPending] = useState<"save"|"preview">();
@@ -25,8 +27,10 @@ export function ExportStudio({options, books, taxonomy, canEdit, endpoint}: {opt
   const requestRef = useRef<AbortController|undefined>(undefined);
   useEffect(() => () => { if (urlRef.current) URL.revokeObjectURL(urlRef.current); requestRef.current?.abort(); },[]);
   const book = books.find(b => b.id === values.book);
+  const effectiveNumbering = !values.numbering || values.numbering === "project" ? projectNumbering : values.numbering;
+  const maxChapter = book ? exportLastChapter(effectiveNumbering, book.osis ?? "", book.chapterCount) : 0;
   const validContent = values.original || values.translation || values.commentary;
-  const validRange = values.range === "project" ? values.bookIds.length > 0 : Boolean(book && (values.range !== "chapters" || (values.start >= 1 && values.end >= values.start && values.end <= book.chapterCount)));
+  const validRange = values.range === "project" ? values.bookIds.length > 0 : Boolean(book && (values.range !== "chapters" || (values.start >= 1 && values.end >= values.start && values.end <= maxChapter)));
   const current = preview?.settings === JSON.stringify(values);
   const set = <K extends keyof ExportOptions>(key: K, value: ExportOptions[K]) => {
     setValues(before => ({...before,[key]:value}));
@@ -38,36 +42,43 @@ export function ExportStudio({options, books, taxonomy, canEdit, endpoint}: {opt
     ["back","Include saved back matter"], ["appendix","Include appendix articles"],
   ] as const;
   async function request(intent: "save"|"preview") {
-    if (!validContent || !validRange || pending) return;
+    if (!validContent || !validRange || requestRef.current) return;
     setPending(intent); setMessage("");
     const settings = JSON.stringify(values);
     const controller = new AbortController();
     requestRef.current = controller;
+    function fail(text: string) {
+      setMessage(text);
+      if (intent === "save") showActionToast(text, "error");
+    }
     try {
       const response = await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({intent,options:values}),signal:controller.signal});
       if (response.headers.get("content-type")?.startsWith("application/pdf")) {
         if (urlRef.current) URL.revokeObjectURL(urlRef.current);
         urlRef.current = URL.createObjectURL(await response.blob());
-        setPreview({url:urlRef.current,count:Number(response.headers.get("X-DrashX-Pages")),notices:JSON.parse(decodeURIComponent(response.headers.get("X-DrashX-Export-Notices") ?? "[]")),settings});
+        const warning = response.headers.get("X-DrashX-KDP-Warning");
+        const filename = /filename="([a-z0-9-]+\.pdf)"/i.exec(response.headers.get("Content-Disposition") ?? "")?.[1];
+        setPreview({url:urlRef.current,filename,warning:warning ? decodeURIComponent(warning) : undefined,count:Number(response.headers.get("X-DrashX-Pages")),notices:JSON.parse(decodeURIComponent(response.headers.get("X-DrashX-Export-Notices") ?? "[]")),settings});
         return;
       }
       const result = await response.json();
-      if (!response.ok) { setMessage(result.error || "The request failed."); return; }
+      if (!response.ok) { fail(result.error || "The request failed."); return; }
       if (intent === "save") { showActionToast("Project defaults saved."); return; }
       if (urlRef.current) URL.revokeObjectURL(urlRef.current);
       urlRef.current = undefined;
       setPreview({count:result.pageCount,warning:result.warning,notices:result.notices ?? [],settings});
     } catch (error) {
-      if (!(error instanceof Error && error.name === "AbortError")) setMessage("The request did not finish. Try again.");
+      if (!(error instanceof Error && error.name === "AbortError")) fail("The request did not finish. Try again.");
     } finally {
-      setPending(undefined);
+      if (requestRef.current === controller) requestRef.current = undefined;
+      if (!controller.signal.aborted) setPending(undefined);
     }
   }
   return <div className="grid min-w-0 gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
     <section aria-labelledby="export-settings" className="flex min-w-0 flex-col gap-5">
       <h2 id="export-settings" className="text-xl font-semibold">Book setup</h2>
-      <fieldset disabled={!!pending} className="grid gap-4">
-        <label className="grid gap-1">Hardcover trim
+      <fieldset disabled={!!pending} aria-busy={pending === "save"} className="grid gap-4">
+        <label className="grid gap-1">Trim size
           <select className={input} value={values.trim} onChange={e=>set("trim",Number(e.target.value))}>
             {KDP_HARDCOVER_TRIMS.map((trim,i)=><option key={i} value={i}>{trim.widthIn} × {trim.heightIn} in</option>)}
           </select>
@@ -77,6 +88,15 @@ export function ExportStudio({options, books, taxonomy, canEdit, endpoint}: {opt
             <option value="standard">Standard</option><option value="minimal">Minimal</option>
           </select>
         </label>
+        <div className="grid gap-1">
+          <label htmlFor={numberingId} className="text-sm font-medium">Verse numbering</label>
+          <select id={numberingId} className={input} value={values.numbering ?? "project"} aria-describedby={`${numberingId}-help`}
+            onChange={event => set("numbering", event.target.value as ExportOptions["numbering"])}>
+            <option value="project">Use project setting</option>
+            {VERSE_NUMBERINGS.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}
+          </select>
+          <span id={`${numberingId}-help`} className="text-sm text-fg-secondary">Project: {verseNumberingName(projectNumbering)}. Chapter ranges follow the selected numbering.</span>
+        </div>
         <label className="grid gap-1">Range
           <select className={input} value={values.range} onChange={e=>set("range",e.target.value as ExportOptions["range"])}>
             <option value="project">Selected books</option><option value="book">One book</option><option value="chapters">Chapter range</option>
@@ -90,8 +110,8 @@ export function ExportStudio({options, books, taxonomy, canEdit, endpoint}: {opt
           </select>
         </label>}
         {values.range === "chapters" && book && <div className="grid grid-cols-2 gap-3">
-          <label className="grid gap-1">First chapter<input className={input} type="number" min="1" max={book.chapterCount} value={values.start || ""} onChange={e=>set("start",Number(e.target.value))}/></label>
-          <label className="grid gap-1">Last chapter<input className={input} type="number" min="1" max={book.chapterCount} value={values.end || ""} onChange={e=>set("end",Number(e.target.value))}/></label>
+          <label className="grid gap-1">First chapter<input className={input} type="number" min="1" max={maxChapter} value={values.start || ""} onChange={e=>set("start",Number(e.target.value))}/></label>
+          <label className="grid gap-1">Last chapter<input className={input} type="number" min="1" max={maxChapter} value={values.end || ""} onChange={e=>set("end",Number(e.target.value))}/></label>
         </div>}
         <div>
           <p className="font-medium">Content and book pages</p>
@@ -99,10 +119,18 @@ export function ExportStudio({options, books, taxonomy, canEdit, endpoint}: {opt
             <input type="checkbox" checked={values[key]} disabled={key === "sidenotes" && !values.commentary} onChange={e=>set(key,e.target.checked)}/>{label}
           </label>)}
         </div>
-        <div>
-          <p className="font-medium">Layout: Stacked</p>
-          <p className="text-sm text-fg-secondary">Facing pages are not available in this release.</p>
-        </div>
+        <label className="grid gap-1">Article placement
+          <select className={input} value={values.articlePlacement} disabled={!values.commentary}
+            aria-describedby="article-placement-help"
+            onChange={e=>set("articlePlacement",e.target.value === "separate" ? "separate" : "inline")}>
+            <option value="inline">Inline with commentary</option>
+            <option value="separate">On separate pages before each section</option>
+          </select>
+          <small id="article-placement-help" className="text-fg-secondary">{values.commentary
+            ? "Applies to book, Torah portion, and chapter articles. Project articles stay in the front matter."
+            : "Turn on commentary to include articles."}</small>
+        </label>
+        <p className="font-medium">Column layout</p>
         {([["verseColumns","Verse columns"],["commentaryColumns","Commentary columns"],["footnoteColumns","Footnote columns"]] as const).map(([key,label]) =>
           <label key={key} className="grid gap-1">{label}
             <select className={input} value={key === "verseColumns" && (!values.original || !values.translation) ? 1 : values[key]}
@@ -121,10 +149,10 @@ export function ExportStudio({options, books, taxonomy, canEdit, endpoint}: {opt
       {!validContent && <p role="status">Turn on at least one content option.</p>}
       {!validRange && <p role="status">{values.range === "project" ? "Choose the books you want to export." : !book ? "Choose a book to export." : "Enter a valid first and last chapter."}</p>}
       <div className="flex flex-wrap gap-2">
-        <button type="button" className={primary} disabled={!!pending || !validContent || !validRange} onClick={()=>void request("preview")}><Eye size={16} aria-hidden/>Build preview</button>
-        {canEdit && <button type="button" className={button} disabled={!!pending || !validContent || !validRange} onClick={()=>void request("save")}><Save size={16} aria-hidden/>Save defaults</button>}
+        <button type="button" className={primary} disabled={!!pending || !validContent || !validRange} onClick={()=>void request("preview")}><Eye size={16} aria-hidden/>{pending === "preview" ? "Building preview…" : "Build preview"}</button>
+        {canEdit && <button type="button" className={button} disabled={!!pending || !validContent || !validRange} onClick={()=>void request("save")}><Save size={16} aria-hidden/>{pending === "save" ? "Saving defaults…" : "Save defaults"}</button>}
       </div>
-      <p aria-live="polite">{message}</p>
+      {message && <p aria-live="polite" className="text-sm text-fg-secondary">{message}</p>}
     </section>
     <section aria-labelledby="export-preview" className="min-w-0" aria-busy={pending==="preview"}>
       <h2 id="export-preview" className="mb-4 text-xl font-semibold">PDF preview</h2>
@@ -135,8 +163,8 @@ export function ExportStudio({options, books, taxonomy, canEdit, endpoint}: {opt
           {preview.warning && <p role="status" className="rounded-xl border border-border-control p-3">{preview.warning}</p>}
           {preview.notices.map(notice=><p key={notice} className="text-fg-secondary">{notice}</p>)}
           {preview.url && <>
-            <a className={`${button} w-fit`} href={preview.url} download="drashx-kdp-hardcover.pdf"><Download size={16} aria-hidden/>Download PDF</a>
-            <iframe src={preview.url} className="h-[65vh] w-full rounded-xl border border-border-control" title="KDP hardcover print preview"/>
+            <a className={`${button} w-fit`} href={preview.url} download={preview.filename ?? (preview.warning ? "drashx-print.pdf" : "drashx-kdp-hardcover.pdf")}><Download size={16} aria-hidden/>{preview.warning ? "Download standard PDF" : "Download KDP hardcover PDF"}</a>
+            <iframe src={preview.url} className="h-[65vh] w-full rounded-xl border border-border-control" title={preview.warning ? "Standard PDF preview" : "KDP hardcover print preview"}/>
           </>}
         </div>}
     </section>

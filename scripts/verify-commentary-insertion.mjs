@@ -1,0 +1,211 @@
+// Actual reader/editor fixture with disposable positional saves and a stale-position response.
+import assert from "node:assert/strict";
+import { createServer } from "node:http";
+import { spawn } from "node:child_process";
+import { once } from "node:events";
+import { setTimeout as sleep } from "node:timers/promises";
+import bundled from "@sparticuz/chromium";
+import { chromium } from "playwright-core";
+
+const editor = "00000000-0000-4000-8000-000000000811";
+const viewer = "00000000-0000-4000-8000-000000000822";
+const project = { id: 9, slug: "reader-fixture", title: "Reader fixture", owner_id: editor, created_at: "2026-01-01" };
+const user = id => ({ id, email: "reader@example.test", aud: "authenticated", role: "authenticated", app_metadata: {}, user_metadata: {}, created_at: "2026-01-01" });
+const enc = data => Buffer.from(JSON.stringify(data)).toString("base64url");
+function session(id) {
+  const expires = Math.floor(Date.now() / 1000) + 3600;
+  const access = [enc({ alg: "HS256", typ: "JWT" }), enc({ exp: expires, sub: id }), "fixture"].join(".");
+  return "base64-" + enc({ access_token: access, refresh_token: "fixture", expires_at: expires, user: user(id) });
+}
+const notes = [
+  { id:101, verse_id:1, title:"One", body:"First existing note." },
+  { id:102, verse_id:1, title:"Two", body:"Second existing note." },
+].map(note => ({ ...note, author_id: editor, kind: "lemma", body_doc: null, commentary_footnotes: [], project_commentary_discussions: [] }));
+const inserts = [];
+const sampleArticles = [
+  { id: 81, project_id: 9, scope: "chapter", chapter_id: 1, book_id: null, section_id: null, title: "Creation overview", body: "This is the fixture article.", body_doc: null, position: 0 },
+  { id: 82, project_id: 88, scope: "chapter", chapter_id: 1, book_id: null, section_id: null, title: "Creation outside the project", body: "Fixture project only.", body_doc: null, position: 0 },
+];
+let rejectNext = false;
+const fixture = createServer(async (req, res) => {
+  const path = new URL(req.url, "http://localhost");
+  let id;
+  try { id = JSON.parse(Buffer.from(req.headers.authorization.split(".")[1], "base64url")).sub; } catch {}
+  const role = id === editor ? "owner" : id === viewer ? "viewer" : null;
+  function send(data, status = 200) {
+    if (req.headers.accept?.includes("object") && Array.isArray(data)) data = data[0] ?? null;
+    res.writeHead(status, { "Content-Type": "application/json" }).end(JSON.stringify(data));
+  }
+  switch (path.pathname.split("/").at(-1)) {
+    case "user": return role ? send(user(id)) : send({ message: "Sign in required" }, 401);
+    case "profiles": return send(role ? [{ id, full_name: role, details_prompted_at: "2026-01-01" }] : []);
+    case "legal_acceptances": return send(["terms", "privacy", "acceptable-use"].map(slug => ({ slug, version: slug === "privacy" ? "2026-12-15.1" : "2026-12-14.2" })));
+    case "projects": return send(role ? [project] : []);
+    case "project_members": await sleep(450); return send(role ? [{ project_id: project.id, user_id: id, role, projects: project }] : []);
+    case "books": return send([{ id: 1, slug: "genesis", work_id: 1, osis_code: "Gen", title: "Genesis" }]);
+    case "chapters": return send([{ id: 1, number: 1, book_id: 1 }]);
+    case "chapter_intro_articles": {
+      const projectId = path.searchParams.get("project_id");
+      if (!projectId || projectId !== "eq.9") return send([]);
+      const title = path.searchParams.get("title")?.replace(/^ilike\.%|%$/g, "").toLowerCase();
+      const idQuery = path.searchParams.get("id");
+      return send(sampleArticles.filter(article => article.project_id === 9 && (!title || article.title.toLowerCase().includes(title))
+        && (!idQuery || idQuery === "eq." + article.id || idQuery === "in.(" + article.id + ")")));
+    }
+    case "verses": return send(Array.from({ length: 31 }, (_, i) => ({ id: i + 1, number: i + 1, osis_id: "Gen.1." + (i + 1), original_text: "בראשית", verse_translations: [{ translation_id: 1, body: "Verse " + (i + 1) }] })).filter(row => !path.searchParams.has("id") || path.searchParams.get("id") === "eq." + row.id));
+    case "work_base_translations": return send([{ translation_id: 1 }]);
+    case "project_verse_translations": return send(role ? [{ verse_id: 1, body: "Edited verse", is_edited: true }, { verse_id: 2, body: "Reset verse", is_edited: false }] : []);
+    case "commentaries": return send(role ? notes : []);
+    case "studio_insert_commentary": {
+      const chunks = [];
+      for await (const part of req) chunks.push(part);
+      const data = JSON.parse(Buffer.concat(chunks));
+      if (role !== "owner" || data.p_project !== project.id) return send({ code: "42501", message: "Denied" }, 403);
+      const here = notes.filter(note => note.verse_id === data.p_verse);
+      const at = data.p_previous === null ? 0 : here.findIndex(note => note.id === data.p_previous) + 1;
+      inserts.push(data);
+      if (rejectNext) { rejectNext = false; return send({ code: "40001", message: "Position changed" }, 409); }
+      if ((data.p_previous !== null && at === 0) || (here[at]?.id ?? null) !== data.p_next) return send({ code: "40001", message: "Position changed" }, 409);
+      const id = 106 + inserts.length;
+      const end = notes.findIndex(note => note.verse_id === data.p_verse) + here.length;
+      const index = here[at] ? notes.indexOf(here[at]) : here.length ? end : notes.length;
+      notes.splice(index, 0, { id, verse_id: data.p_verse, body:data.p_body, title:data.p_title, kind:data.p_style, author_id:editor,
+        body_doc:data.p_document, commentary_footnotes: data.p_notes ?? [], project_commentary_discussions:[] });
+      return send(id);
+    }
+    default: return send([]);
+  }
+});
+fixture.listen(Number(process.env.DRASHX_TEST_API_PORT) || 0, "127.0.0.1");
+await once(fixture, "listening");
+const port = process.env.DRASHX_TEST_PORT ?? "4356", base = "http://127.0.0.1:" + port;
+const next = spawn(process.execPath, ["node_modules/next/dist/bin/next", process.env.DRASHX_TEST_START ?? "dev", "-H", "127.0.0.1", "-p", port], {
+  env: { ...process.env, NEXT_TELEMETRY_DISABLED: "1", NEXT_PUBLIC_SUPABASE_URL: "http://127.0.0.1:" + fixture.address().port, NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "fixture" },
+  stdio: ["ignore", "inherit", "inherit"],
+});
+let browser;
+try {
+  let ready = false;
+  for (let i = 0; i < 100 && !ready; i++) {
+    try { ready = (await fetch(base, { signal: AbortSignal.timeout(15_000) })).ok; } catch { await sleep(200); }
+  }
+  assert.ok(ready);
+  browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH ?? (await bundled.executablePath()), args: bundled.args });
+  const route = base + "/projects/" + project.slug + "/commentary/genesis/1";
+  for (const [width, id] of [[390, editor], [1280, editor], [1280, viewer]]) {
+    const context = await browser.newContext({ viewport: { width, height: 900 }, hasTouch: width < 768 });
+    await context.addCookies([{ name: "sb-127-auth-token", value: session(id), url: base }]);
+    const page = await context.newPage();
+    page.setDefaultTimeout(12000);
+    const pageErrors=[];
+    page.on("pageerror", error => pageErrors.push(error.message));
+    await page.goto(route);
+    if (width < 768) await page.locator("dialog.studio-commentary-sheet h2[id]").waitFor({ state: "attached" });
+    const verse = number => page.getByRole("button", { name: "Open commentary for verse " + number, exact:true }).click();
+    const visibleList = () => page.locator("[data-commentary-order-item]:visible").evaluateAll(items => items.map(item => Number(item.dataset.commentaryOrderItem)));
+    if (id === viewer) {
+      await verse(1);
+      assert.equal(await page.locator("[data-commentary-insert]:visible").count(), 0);
+      assert.ok((await visibleList()).length > 0);
+      assert.equal(await page.getByRole("button",{name:"Reference article",exact:true}).count(),0);
+      await page.getByRole("link",{name:"Creation overview",exact:true}).click();
+      await page.getByRole("heading",{name:"Creation overview",exact:true}).waitFor();
+      const response = await page.goto(base+"/projects/reader-fixture/articles/82");
+      assert.equal(response?.status(),404);
+      assert.match(response?.headers()["cache-control"]??"",/private.*no-store/);
+      await page.getByText("This page could not be found.",{exact:true}).waitFor();
+      assert.equal(await page.getByText("Creation outside the project",{exact:true}).count(),0);
+      assert.deepEqual(pageErrors,[]);
+      console.log("Viewer reads a known same-project article but cannot access a foreign article ID.");
+      await context.close();
+      continue;
+    }
+    const editorPane = page.getByRole("region", { name: "Add commentary editor" });
+    const scope = width < 768 ? page.getByRole("dialog", { name: "Commentary" }) : page.getByRole("complementary", { name: "Commentary panel" });
+    const save = () => editorPane.getByRole("button", { name: "Save commentary" }).click();
+    async function compose(button, body) {
+      const box = await button.boundingBox();
+      assert.ok(box.width >= 44 && box.height >= 44);
+      if (width >= 768) { await button.focus(); await button.press("Enter"); }
+      else await button.tap();
+      await editorPane.waitFor();
+      const panel = await editorPane.boundingBox(), shell = await scope.boundingBox();
+      assert.ok(panel.width >= shell.width - 2 && panel.height >= shell.height - 2);
+      assert.equal(await editorPane.getByRole("button", { name: "Restore editor size" }).count(), 0);
+      assert.equal(await editorPane.getByRole("group", { name: "Formatting controls" }).count(), 1);
+      await editorPane.getByRole("textbox", { name: "Commentary", exact:true }).fill(body);
+    }
+    async function saved(expected, reference = false) {
+      await editorPane.waitFor({ state: "hidden" });
+      const latest = inserts.at(-1);
+      assert.deepEqual([latest.p_previous, latest.p_next], expected);
+      if (reference) {
+        assert.match(latest.p_body, /Creation overview/);
+        assert.match(JSON.stringify(latest.p_document), /"articleReference"/);
+        await page.getByRole("link", { name: "Creation overview", exact: true }).waitFor();
+      } else await page.getByText(latest.p_body, { exact:true }).waitFor();
+    }
+    async function insertArticle() {
+      await editorPane.getByRole("button", { name: "Reference article" }).click();
+      const combobox = editorPane.getByRole("combobox", { name: "Find an article in this project" });
+      await combobox.fill("Creation");
+      const list = editorPane.getByRole("listbox", { name: "Matching articles" });
+      const match = list.getByRole("option", { name: /Creation overview/ });
+      await match.waitFor();
+      assert.equal(await list.getByRole("option").count(), 1);
+      if (width < 768) await match.tap();
+      else await combobox.press("Enter");
+      await combobox.waitFor({ state: "hidden" });
+      await editorPane.getByRole("textbox", { name: "Commentary", exact: true }).getByText("Creation overview").waitFor();
+    }
+    await verse(1);
+    const insertionRow = page.locator("[data-commentary-gap]:visible").nth(1);
+    const row = await insertionRow.boundingBox();
+    const target = await insertionRow.getByRole("button").boundingBox();
+    assert.ok(row && row.height <= 26 && target && target.width >= 44 && target.height >= 44,
+      `Compact spacing should retain a 44 px target (${JSON.stringify({row,target})})`);
+    if (width < 768) { await page.getByRole("button", { name: "Close commentary", exact: true }).click(); await verse(2); }
+    if (width < 768) {
+      await compose(page.getByRole("button", { name: "Add commentary", exact:true }), "My first note");
+      await insertArticle();
+      await save();
+      await saved([null, null], true);
+      const inVerse = notes.find(note => note.verse_id === 2);
+      assert.deepEqual(await visibleList(), [inVerse.id]);
+      await compose(page.getByRole("button", { name: "Add commentary after the last note" }), "Cancel note");
+      page.once("dialog", dialog => dialog.dismiss());
+      await editorPane.getByRole("button", { name: "Cancel" }).click();
+      assert.equal(await editorPane.getByRole("textbox",{name:"Commentary",exact:true}).textContent(), "Cancel note");
+      page.once("dialog", dialog => dialog.accept());
+      await editorPane.getByRole("button", { name: "Cancel" }).click();
+      await editorPane.waitFor({state:"hidden"});
+    } else {
+      assert.deepEqual(await visibleList(), [101, 102]);
+      await compose(page.getByRole("button", { name: "Add commentary before the first note" }), "At the top");
+      await save(); await saved([null, 101]);
+      await compose(page.getByRole("button", { name: "Add commentary between notes 2 and 3" }), "In the middle");
+      await insertArticle();
+      await save(); await saved([101, 102], true);
+      await compose(page.getByRole("button", { name: "Add commentary after the last note" }), "At the bottom");
+      rejectNext = true;
+      await save();
+      const newPosition = editorPane.getByRole("combobox",{name:"Choose a new position"});
+      await newPosition.waitFor();
+      assert.equal(await editorPane.getByRole("textbox",{name:"Commentary",exact:true}).textContent(), "At the bottom");
+      assert.ok(await editorPane.getByRole("button",{name:"Save commentary"}).isDisabled());
+      await newPosition.selectOption("102-end");
+      await save(); await saved([102, null]);
+      const savedOrder = notes.filter(note => note.verse_id === 1).map(note => note.id);
+      await page.reload();
+      await verse(1);
+      assert.deepEqual(await visibleList(), savedOrder);
+      const link = page.getByRole("link", { name:"Creation overview", exact: true });
+      assert.equal(await link.getAttribute("href"), "/projects/reader-fixture/articles/81");
+      await link.click();
+      await page.getByRole("heading", { name:"Creation overview", exact: true }).waitFor();
+    }
+    assert.deepEqual(pageErrors,[]);
+    console.log(width + "px: full-pane editor, insertion targets, save and draft handling verified");
+    await context.close();
+  }
+} finally { await browser?.close(); next.kill(); fixture.closeAllConnections(); fixture.close(); }

@@ -1,0 +1,65 @@
+import { LEGAL_DOCUMENTS } from "@/lib/legal";
+import { absoluteUrl, publicSitemapPaths } from "@/lib/public-seo";
+import { publicBooks } from "@/lib/scripture";
+
+const namespace = "http://www.sitemaps.org/schemas/sitemap/0.9";
+const urlLimit = 1_000;
+type Entry = { path: string; lastmod: string };
+
+export const sitemapFiles = [
+  "/sitemap-pages.xml", "/sitemap-tanakh.xml", "/sitemap-new-testament.xml",
+] as const;
+type SitemapFile = (typeof sitemapFiles)[number];
+
+// Only significant page, catalog, or library changes should move these dates.
+// Legal dates come from each document version, not from the time of a request.
+const pageDates = {
+  "/": "2026-12-15",
+  "/pricing": "2026-12-15",
+  "/changelog": "2026-12-15",
+  "/help/user-guide": "2026-12-15",
+  "/help/keyboard-shortcuts": "2026-12-15",
+  "/read/sections": "2026-12-15",
+} as const;
+const browseLastmod = "2026-12-15";
+const chapterLastmod = "2026-12-15";
+
+export function sitemapEntries(file: SitemapFile): Entry[] {
+  if (file === "/sitemap-pages.xml") {
+    const staticPages = Object.entries(pageDates).map(([path, lastmod]) => ({ path, lastmod }));
+    const legal = LEGAL_DOCUMENTS.map(doc => ({ path: `/legal/${doc.slug}`, lastmod: doc.publishedAt }));
+    const browse = publicSitemapPaths().filter(path => path === "/browse" || path.startsWith("/browse/"))
+      .map(path => ({ path, lastmod: browseLastmod }));
+    return [...staticPages, ...legal, ...browse];
+  }
+  const work = file === "/sitemap-tanakh.xml" ? "tanakh" : "nt";
+  return publicBooks().filter(book => book.work === work).flatMap(book => book.chapters.map(chapter => ({
+    path: `/read/${book.slug}/${chapter}`,
+    lastmod: chapterLastmod,
+  })));
+}
+
+function xml(value: string) {
+  return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&apos;");
+}
+
+function xmlResponse(body: string) {
+  return new Response('<?xml version="1.0" encoding="UTF-8"?>\n' + body, {
+    headers: { "Content-Type": "application/xml; charset=utf-8" },
+  });
+}
+
+export function sitemapIndexResponse() {
+  return xmlResponse(`<sitemapindex xmlns="${namespace}">\n${sitemapFiles.map(file =>
+    `  <sitemap><loc>${xml(absoluteUrl(file))}</loc></sitemap>`).join("\n")}\n</sitemapindex>\n`);
+}
+
+export function sitemapResponse(file: SitemapFile) {
+  const entries = sitemapEntries(file);
+  if (entries.length > urlLimit) {
+    throw new Error(`Split ${file} before adding more public URLs (limit ${urlLimit}).`);
+  }
+  return xmlResponse(`<urlset xmlns="${namespace}">\n${entries.map(({ path, lastmod }) =>
+    `  <url><loc>${xml(absoluteUrl(path))}</loc><lastmod>${xml(lastmod)}</lastmod></url>`).join("\n")}\n</urlset>\n`);
+}

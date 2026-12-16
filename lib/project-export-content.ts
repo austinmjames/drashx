@@ -1,7 +1,8 @@
+import { parseArticleReference } from "./article-reference";
 import type { ExportData, PrintIntro } from "./project-export-data";
 import type { ExportOptions } from "./project-export-options";
 
-export type PrintBlock = { html: string; notes: string[]; verse?: string };
+export type PrintBlock = { html: string; notes: string[]; verse?: string; lead?: string };
 export type PrintSection = { title: string; folio: "none" | "roman" | "arabic"; startOnRecto: boolean; chapter?: number; blocks: PrintBlock[] };
 
 const markTags = {bold:"strong",italic:"em",underline:"u"} as const;
@@ -35,6 +36,7 @@ function richHtml(node: RichNode, text: (value: string) => string, depth = 0): s
   if (!node || typeof node !== "object" || depth > 40) return "";
   if (node.type === "pageReference") throw new Error("A book page reference needs to be resolved before exporting.");
   if (node.type === "image") throw new Error("A selected book page contains an image. Image export is not supported yet.");
+  if (node.type === "articleReference") return escapePrint(parseArticleReference(node.attrs)?.label ?? "Article reference");
   if (node.type === "hardBreak") return "<br>";
   if (node.type === "text" && typeof node.text === "string") {
     let content = text(node.text);
@@ -66,7 +68,17 @@ function prose(body: string, doc: unknown, footnotes: Note[] = []): PrintBlock[]
 }
 
 function introduction(intro: PrintIntro, fallback: string): PrintBlock[] {
-  return [{html: `<h3>${isolatedText(intro.title || fallback)}</h3>`,notes:[]}, ...prose(intro.body, intro.body_doc)];
+  const blocks = prose(intro.body, intro.body_doc);
+  return intro.hide_title ? blocks : [{html: `<h3>${isolatedText(intro.title || fallback)}</h3>`,notes:[]}, ...blocks];
+}
+
+function articleGroup(title: string, articles: PrintIntro[], fallback: string, standalone: boolean): PrintBlock[] {
+  const blocks = articles.flatMap(article => introduction(article, fallback));
+  if (!blocks.length) return [];
+  const tag = standalone ? "h1" : "h2";
+  const heading = `<${tag} class="article-section-title">${isolatedText(title)}</${tag}>`;
+  const [first, ...rest] = blocks;
+  return [{...first, lead: heading}, ...rest];
 }
 
 export function sectionsForPrint(data: ExportData, options: ExportOptions): PrintSection[] {
@@ -97,20 +109,35 @@ export function sectionsForPrint(data: ExportData, options: ExportOptions): Prin
     },
     ...front.filter(p=>p !== title && p !== copyright).map(matter),
   ];
-  if (options.commentary) for (const article of data.projectIntros ?? (data.projectIntro ? [data.projectIntro] : [])) {
-    sections.push({title:article.title || "Introduction",folio:"roman",startOnRecto:true,blocks:introduction(article,"Introduction")});
+  if (options.commentary) {
+    const projectArticles = data.projectIntros ?? (data.projectIntro ? [data.projectIntro] : []);
+    const title = "Project introduction";
+    const blocks = articleGroup(title, projectArticles, "Introduction", true);
+    if (blocks.length) sections.push({title, folio:"roman", startOnRecto:true, blocks});
   }
   const seenNotes = new Set<number>();
   for (const chapter of data.chapters) {
     const language = chapter.book.language === "he" ? "he" : "grc";
     const direction = language === "he" ? "rtl" : "ltr";
     const blocks: PrintBlock[] = [{html:`<h1>${escapePrint(chapter.book.title)} ${chapter.number}</h1>`,notes:[]}];
+    let hasStandaloneArticles = false;
 
     if (options.commentary) {
-      for (const article of chapter.bookIntros ?? (chapter.bookIntro ? [chapter.bookIntro] : [])) blocks.push(...introduction(article,"Book introduction"));
-      for (const article of chapter.parshahIntros??[]) blocks.push(...introduction(article,"Parshah introduction"));
-      for (const article of chapter.chapterIntros ?? (chapter.chapterIntro ? [chapter.chapterIntro] : [])) {
-        blocks.push(...introduction(article,"Chapter introduction"));
+      const groups = [
+        {title:chapter.book.title, articles:chapter.bookIntros ?? (chapter.bookIntro ? [chapter.bookIntro] : []), fallback:"Book introduction"},
+        ...(chapter.parshahArticleGroups ?? []).map(group => ({...group, fallback:"Parshah introduction"})),
+        {title:`Chapter ${chapter.number}`, articles:chapter.chapterIntros ?? (chapter.chapterIntro ? [chapter.chapterIntro] : []), fallback:"Chapter introduction"},
+      ];
+      const separate = options.articlePlacement === "separate";
+      for (const group of groups) {
+        const articles = articleGroup(group.title, group.articles, group.fallback, separate);
+        if (!articles.length) continue;
+        if (separate) {
+          sections.push({title:group.title, folio:"arabic", startOnRecto:false, blocks:articles});
+          hasStandaloneArticles = true;
+        } else {
+          blocks.push(...articles);
+        }
       }
     }
     for (const verse of chapter.verses) {
@@ -121,7 +148,7 @@ export function sectionsForPrint(data: ExportData, options: ExportOptions): Prin
       ].filter(Boolean);
       if (texts.length) blocks.push({html:`<div class="verse"><span class="verse-number">${escapePrint(verse.label)}</span><div class="${options.verseColumns === 2 && texts.length === 2 ? 'parallel' : 'scripture'}">${texts.join("")}</div></div>`,notes,verse:verse.label});
       if (!options.commentary || !verse.notes.length) continue;
-      const label = `${seenNotes.has(chapter.book.id) ? "" : chapter.book.title + " "}${chapter.number}:${verse.label}`;
+      const label = `${seenNotes.has(chapter.book.id) ? "" : chapter.book.title + " "}${verse.reference ?? `${chapter.number}:${verse.label}`}`;
       seenNotes.add(chapter.book.id);
       blocks.push({html:`<h4 class="reference">${escapePrint(label)}</h4>`,notes:[],verse:verse.label});
       for (const note of verse.notes) {
@@ -133,7 +160,10 @@ export function sectionsForPrint(data: ExportData, options: ExportOptions): Prin
         }
       }
     }
-    sections.push({title:chapter.book.title, folio:"arabic",startOnRecto:false,chapter:chapter.number,blocks});
+    // An articles-only chapter does not need an empty scripture page.
+    if (blocks.length > 1 || !hasStandaloneArticles) {
+      sections.push({title:chapter.book.title, folio:"arabic",startOnRecto:false,chapter:chapter.number,blocks});
+    }
   }
   return [...sections,...back.map(matter)];
 }
