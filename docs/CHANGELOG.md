@@ -5,6 +5,7 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 ## December 16, 2026
 
 ### Prepared for release
+- Prepared a public RSS feed backed by reviewed changelog entries. Isolated staging and production release are still pending. (#243)
 - Fixed the Add commentary editor opening above a scrolled list. Cancel restores the list position and focus; the original insertion position is preserved. Awaiting isolated staging and release. (#245)
 
 ## December 15, 2026

@@ -1,5 +1,18 @@
-// Public, verified releases only. Do not import the engineering changelog here.
+// Public, verified releases only. Both the changelog and RSS use these entries.
+// Keep published version IDs stable; they are the public links and feed IDs.
 export const publicReleases = [
+  {
+    version: "v0.4",
+    date: "2026-12-16",
+    displayDate: "December 16, 2026",
+    title: "Find passages faster and prepare your manuscript for print",
+    summary: "Browse books by religion, write and translate in your project, and choose how your work appears in print.",
+    highlights: [
+      "Find verses, articles, commentary, and public profiles from one search bar.",
+      "Keep translation edits in your project and choose how to number verses.",
+      "Export articles inline or on separate pages before each section.",
+    ],
+  },
   {
     version: "v0.3",
     date: "2026-12-15",
