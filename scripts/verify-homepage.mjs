@@ -45,11 +45,11 @@ try {
   for(let i=0;i<80&&!ready;i++) {try {ready=(await fetch(base)).ok;}catch{await sleep(150);}}
   assert(ready);
   browser=await chromium.launch({executablePath:await chromiumBinary.executablePath(),args:chromiumBinary.args});
-  for(const [width,theme,user,label,href,resume] of [
-    [320,"dark",null,"Start a project","/register?next=%2Fprojects%2Fnew"],
-    [390,"light",users[0],"Start writing","/projects/sample-journal/commentary/exodus/2?v=3#verse-number-3","sample-journal~exodus~2~3"],
-    [768,"dark",users[1],"Open project","/projects/sample-journal/commentary/genesis/1","not-a-member~exodus~2~3"],
-    [1280,"light",users[2],"Start a project","/projects/new"],
+  for(const [width,theme,user,readerHeading,resume] of [
+    [320,"dark",null,null],
+    [390,"light",users[0],"Exodus 2","sample-journal~exodus~2~3"],
+    [768,"dark",users[1],"Genesis 1","not-a-member~exodus~2~3"],
+    [1280,"light",users[2],"Genesis 1"],
   ]) {
     const context=await browser.newContext({viewport:{width,height:900},hasTouch:width<768,colorScheme:theme,reducedMotion:"reduce"});
     if(user) {
@@ -59,15 +59,24 @@ try {
     }
     const page=await context.newPage();
     await page.addInitScript(theme=>{localStorage.setItem("drashx-reader-prefs",JSON.stringify({theme}));},theme);
-    const failures=[];page.on("pageerror",e=>failures.push(e.message));
+    const failures=[], mediaRequests=[];
+    page.on("pageerror",e=>failures.push(e.message));
+    page.on("request",request=>{if(/commentary-demo\.(webm|mp4)$/.test(request.url()))mediaRequests.push(request.url());});
     await page.goto(base);
+    if(user) {
+      await page.getByRole("main").getByRole("heading",{level:1,name:readerHeading,exact:true}).waitFor({timeout:10000});
+      console.log(width+"px: signed-in reader landing preserved ("+user.role+").");
+      await context.clearCookies();
+      await page.goto(base);
+    }
     const main=page.getByRole("main");
-    assert.equal(await main.getByRole("heading",{level:1}).textContent(),"Read deeply. Write together.");
-    const ctas=main.getByRole("link",{name:label,exact:true});
+    assert.equal(await main.getByRole("heading",{level:1}).textContent(),"Write Bible commentary beside the text.");
+    assert(await main.getByText("For biblical authors and translators",{exact:true}).isVisible());
+    const ctas=main.getByRole("link",{name:"Start a project",exact:true});
     await ctas.first().waitFor();
     assert.equal(await ctas.count(),2);
     for (const cta of await ctas.all()) {
-      assert.equal(await cta.getAttribute("href"),href);
+      assert.equal(await cta.getAttribute("href"),"/register?next=%2Fprojects%2Fnew");
       assert(await cta.evaluate(el=>el.getBoundingClientRect().height>=44));
     }
     const img=main.getByRole("img");
@@ -96,18 +105,38 @@ try {
     await page.keyboard.press("Enter");
     assert(await details.first().evaluate(el=>el.open));
     assert(await details.first().locator("p").isVisible());
-    const secondary=main.getByRole("link",{name:"Browse texts"});
+    const secondary=main.getByRole("link",{name:"Browse texts",exact:true});
     assert.equal(await secondary.getAttribute("href"),"/browse");
     assert.equal(await main.getByRole("link",{name:"User Guide"}).getAttribute("href"),"/help/user-guide");
+    const footer=page.getByRole("contentinfo").getByRole("navigation",{name:"Footer"});
+    for(const [label,href] of [["Email support","mailto:support@drashx.com"],["Pricing","/pricing"],["Privacy Policy","/legal/privacy"],["Terms of Service","/legal/terms"]]) {
+      assert.equal(await footer.getByRole("link",{name:label,exact:true}).getAttribute("href"),href);
+    }
+    const demo=main.getByRole("region",{name:"See commentary in action"});
+    assert(await demo.getByText("In this silent sample",{exact:false}).isVisible());
+    const video=demo.locator("video");
+    await video.scrollIntoViewIfNeeded();
+    assert.equal(await video.getAttribute("preload"),"none");
+    assert.equal(await video.getAttribute("autoplay"),null);
+    assert(await video.evaluate(el=>el.controls&&el.paused));
+    assert.deepEqual(mediaRequests,[],"no video bytes before playback");
+    if(width===390||width===1280){
+      await video.focus();
+      await page.keyboard.press("Space");
+      await page.waitForFunction(()=>{const v=document.querySelector("video");return v.currentTime>0&&v.videoWidth===1060;});
+      assert(mediaRequests.length>0);
+      await page.keyboard.press("Space");
+      await page.waitForFunction(()=>document.querySelector("video").paused);
+    }
     assert.deepEqual(failures,[]);
     await ctas.first().blur();
     if(process.env.DRASHX_HOME_SHOTS)await page.screenshot({path:process.env.DRASHX_HOME_SHOTS+"/homepage-"+width+".png",fullPage:true});
     await context.close();
-    console.log(width+"px "+theme+": visual asset, accessibility, and "+label+" path verified.");
+    console.log(width+"px "+theme+": visual asset, accessibility, and guest path verified.");
   }
   const guest=await browser.newPage();
   await guest.goto(base);
-  await guest.getByRole("main").getByRole("link",{name:"Browse texts"}).click();
+  await guest.getByRole("main").getByRole("link",{name:"Browse texts",exact:true}).click();
   await guest.waitForURL("**/browse");
   await guest.getByRole("heading",{name:"Browse texts",exact:true}).waitFor();
   console.log("Guest Browse texts works through the rendered route.");

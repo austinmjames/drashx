@@ -59,13 +59,13 @@ function MarketingHome() {
         <div className={`${shell} grid gap-8 lg:grid-cols-[minmax(0,0.84fr)_minmax(0,1.16fr)] lg:items-center lg:gap-10`}>
           <div className="min-w-0">
             <p className="mb-4 inline-flex min-h-8 max-w-full items-center gap-2 rounded-full bg-md-secondary-container px-3 py-1 text-sm font-medium text-md-on-secondary-container">
-              <Layers3 aria-hidden="true" className="size-4 shrink-0" /> A workspace for Bible study
+              <Layers3 aria-hidden="true" className="size-4 shrink-0" /> For biblical authors and translators
             </p>
             <h1 id="drashx-hero" className="font-display text-balance text-[clamp(2.55rem,4.85vw,4rem)] leading-[1.03] font-semibold tracking-[-0.045em]">
-              Read deeply. Write together.
+              Write Bible commentary beside the text.
             </h1>
             <p className="mt-5 max-w-[34rem] text-pretty text-base leading-7 text-fg-secondary-elevated sm:text-lg sm:leading-8">
-              Study Scripture in Hebrew and Greek, then turn what you find into verse-by-verse commentary in your own project.
+              Study Scripture in Hebrew and Greek, write verse-by-verse commentary, and refine English translations in your own project.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-2 sm:gap-3">
               <Suspense fallback={<ProjectActionPlaceholder />}><ProjectAction /></Suspense>
@@ -112,6 +112,34 @@ function MarketingHome() {
             </li>
           ))}
         </ul>
+      </section>
+
+      <section className={`${shell} pb-12 sm:pb-16`} aria-labelledby="demo-title">
+        <div className="grid gap-5 rounded-[1.75rem] bg-md-surface-container p-4 sm:p-7 lg:grid-cols-[minmax(0,0.65fr)_minmax(0,1.35fr)] lg:items-center lg:gap-8">
+          <div>
+            <h2 id="demo-title" className="font-display text-balance text-2xl font-semibold tracking-tight sm:text-3xl">
+              See commentary in action
+            </h2>
+            <p id="demo-description" className="mt-3 max-w-prose text-pretty leading-7 text-fg-secondary-elevated">
+              In this silent sample, selecting Genesis 1:1 opens its commentary beside the verse.
+            </p>
+          </div>
+          <video
+            aria-labelledby="demo-title"
+            aria-describedby="demo-description"
+            controls
+            playsInline
+            preload="none"
+            poster="/marketing/commentary-demo-poster.webp"
+            width={1060}
+            height={618}
+            className="aspect-[1060/618] w-full rounded-2xl border border-border-subtle bg-surface"
+          >
+            <source src="/marketing/commentary-demo.webm" type="video/webm" />
+            <source src="/marketing/commentary-demo.mp4" type="video/mp4" />
+            This browser cannot play the demo.
+          </video>
+        </div>
       </section>
 
       <section className={`${shell} pb-12 sm:pb-16`} aria-labelledby="faq-title">
