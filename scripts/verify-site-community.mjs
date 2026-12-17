@@ -7,7 +7,7 @@ import { chromium } from "playwright-core";
 
 const port = process.env.DRASHX_TEST_PORT ?? "4366";
 const base = "http://127.0.0.1:" + port;
-const server = spawn(process.execPath, ["node_modules/next/dist/bin/next", "start", "-H", "127.0.0.1", "-p", port], {
+const server = process.env.DRASHX_EXTERNAL_TEST_SERVER === "1" ? null : spawn(process.execPath, ["node_modules/next/dist/bin/next", "start", "-H", "127.0.0.1", "-p", port], {
   env: { ...process.env, NEXT_TELEMETRY_DISABLED: "1" }, stdio: ["ignore", "inherit", "inherit"],
 });
 const expected = ["https://x.com/MyDrashX", "https://discord.gg/336rnYwdDz"];
@@ -31,8 +31,17 @@ try {
     const x = footer.getByRole("link", { name: "DrashX on X", exact: true });
     const discord = footer.getByRole("link", { name: "DrashX on Discord", exact: true });
     await discord.waitFor();
+    await page.waitForFunction(expected => document.documentElement.classList.contains("dark") === expected, colorScheme === "dark");
+    assert.deepEqual(
+      await Promise.all([x, discord].map(link => link.locator("svg").getAttribute("viewBox"))),
+      ["0 0 1200 1227", "0 0 126.644 96"],
+    );
     assert.deepEqual([await x.getAttribute("href"), await discord.getAttribute("href")], expected);
     for (const link of [x, discord]) {
+      const mark = link.locator("svg");
+      assert.equal(await mark.getAttribute("aria-hidden"), "true");
+      assert.equal(await mark.locator("path").evaluate(el => getComputedStyle(el).fill),
+        colorScheme === "dark" ? "rgb(255, 255, 255)" : "rgb(0, 0, 0)");
       const box = await link.boundingBox();
       assert.ok(box.width >= 44 && box.height >= 44);
     }
@@ -78,5 +87,5 @@ try {
   await context.close();
 } finally {
   await browser?.close();
-  server.kill();
+  server?.kill();
 }

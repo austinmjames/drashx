@@ -161,6 +161,8 @@ Reference texts stay world-readable, so `verse_tokens` is readable by anonymous 
 
 Commentary is rich text: bullets, bold, italic, and underline. Expand an editor to fill its current commentary pane; formatting and Add footnote remain pinned at the top without discarding the draft. The stored body is structured JSON (a TipTap or ProseMirror document), not an HTML string, so the print export can map each mark onto the hardcover page.
 
+**#245 — Inserting from a scrolled list.** Any add-commentary control opens the full editor at the visible top of the current pane, even after scrolling through several long notes. The editor scrolls independently. Cancel returns to the original control and list position without changing the verse or adding a note.
+
 A book, a chapter, and a parashah can have introduction commentary. It is shown at the start of that book, chapter, or weekly portion in the reader and in the export. The parashah boundaries added in R2 are the place those introductions attach.
 
 References written in the commentary in the same shorthand as the search box (`gen 1:1`, `Gen 1:1-3`, `bereishis 1:1`, `בראשית א:א`, `Ματθαῖος 5:3`, and the other forms `lib/references.ts` accepts) are detected and turned into links. Hover or tap shows a preview of that passage, with a button that jumps to it in the reader.

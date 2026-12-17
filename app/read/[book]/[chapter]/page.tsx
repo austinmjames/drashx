@@ -8,7 +8,9 @@ import { absoluteUrl, bookData, breadcrumbsData, chapterSeo, publicMetadata } fr
 import { ReaderSkeleton } from "@/app/components/reader-skeleton";
 import { StudioShell } from "@/app/projects/[slug]/commentary/[book]/[chapter]/studio-shell";
 import { projectPassageHref } from "@/lib/project-passage";
-import { currentProjectResume } from "@/lib/project-resume";
+import { currentProjectResume, readerResumeCookie } from "@/lib/project-resume";
+import { parseResumeVerse } from "@/lib/reader-resume";
+import { currentUser } from "@/lib/supabase/server";
 import { parseVerseQuery } from "@/lib/reader-types";
 import { loadChapter } from "@/lib/scripture";
 import { Reader } from "./reader";
@@ -58,9 +60,10 @@ async function Chapter({
   const number = seo.chapter;
   const verse = typeof query.v === "string" ? query.v : undefined;
   const highlight = parseVerseQuery(verse);
-  const resume = await currentProjectResume();
+  const openingSavedPosition = typeof query.resume === "string" && /^(0|[1-9]\d{0,3})$/.test(query.resume);
+  const resume = openingSavedPosition ? null : await currentProjectResume();
   if (resume) redirect(projectPassageHref(resume.project.slug, seo.book.slug, number, highlight?.start));
-  const [loaded, account] = await Promise.all([loadChapter(book, number),loadAccountShell()]);
+  const [loaded, account, { user }] = await Promise.all([loadChapter(book, number),loadAccountShell(),currentUser()]);
   if (!loaded) notFound();
 
   return (
@@ -78,6 +81,8 @@ async function Chapter({
         naming={account.readerNaming}
         initial={loaded}
         highlight={highlight}
+        resumeVerse={parseResumeVerse(query.resume)}
+        positionCookie={user ? readerResumeCookie(user.id) : undefined}
       />} />
     </main>
   );

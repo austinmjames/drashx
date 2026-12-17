@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowDown, ArrowUp, Plus } from "lucide-react";
-import { createContext, useContext, useEffect, useRef, useState, Fragment, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState, Fragment, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
 import { commentaryGaps, placementKey, placementLabel, type CommentaryPlacement } from "@/lib/commentary-placement";
@@ -39,6 +39,7 @@ export function CommentaryOrder({ items, verse, canEdit, canAdd = canEdit, endCh
   const [draft, setDraft] = useState<CommentaryPlacement>();
   const [positionNeedsChoice, setPositionNeedsChoice] = useState(false);
   const origin = useRef<HTMLButtonElement>(null);
+  const listPosition = useRef<{ surface: HTMLElement; top: number }>(null);
   const positionChoice = useRef<HTMLSelectElement>(null);
   const savedId = useRef<number | undefined>(undefined);
   const pending = useRef(false);
@@ -51,6 +52,16 @@ export function CommentaryOrder({ items, verse, canEdit, canAdd = canEdit, endCh
   const gaps = commentaryGaps(ids);
   const activeGap = draft ? gaps.findIndex(gap => placementKey(gap) === placementKey(draft)) : -1;
   const needsChoice = Boolean(draft && (positionNeedsChoice || activeGap < 0));
+  const composing = Boolean(draft);
+
+  useLayoutEffect(() => {
+    const position = listPosition.current;
+    if (!position) return;
+    // The full editor is positioned against this scroll container. Locking
+    // its overflow does not reset a list that has already been scrolled.
+    position.surface.scrollTo({ top: composing ? 0 : position.top, behavior: "instant" });
+    if (!composing) listPosition.current = null;
+  }, [composing]);
 
   useEffect(() => {
     if (needsChoice) positionChoice.current?.focus({ preventScroll: true });
@@ -67,6 +78,8 @@ export function CommentaryOrder({ items, verse, canEdit, canAdd = canEdit, endCh
 
   function addAt(placement: CommentaryPlacement, button: HTMLButtonElement) {
     origin.current = button;
+    const surface = button.closest<HTMLElement>(".studio-commentary-surface");
+    listPosition.current = surface ? { surface, top: surface.scrollTop } : null;
     setPositionNeedsChoice(false);
     setDraft(placement);
   }

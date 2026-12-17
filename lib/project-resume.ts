@@ -2,6 +2,7 @@ import "server-only";
 import { createHash } from "node:crypto";
 import { cookies } from "next/headers";
 import { cache } from "react";
+import { parseReaderPosition, readerPositionHref } from "@/lib/reader-resume";
 import { projectPassageHref } from "@/lib/project-passage";
 import { currentReaderProjects } from "@/lib/reader-projects";
 import { findCatalogBook } from "@/lib/scripture";
@@ -26,4 +27,26 @@ export const currentProjectResume = cache(async () => {
     }
   }
   return { project, href: projectPassageHref(project.slug, "genesis", 1) };
+});
+
+export function readerResumeCookie(userId: string) {
+  return projectResumeCookie(userId).replace("dx-project-", "dx-reader-");
+}
+
+export const currentReaderResumeHref = cache(async () => {
+  const { user } = await currentUser();
+  if (!user) return null;
+  const position = parseReaderPosition((await cookies()).get(readerResumeCookie(user.id))?.value ?? "");
+  if (position && findCatalogBook(position.book)?.chapters.includes(position.chapter)) {
+    if (!position.project || (await currentReaderProjects()).some(project => project.slug === position.project)) {
+      return readerPositionHref(position);
+    }
+  }
+  const fallback = await currentProjectResume();
+  if (fallback) {
+    const url = new URL(fallback.href, "https://drashx.com");
+    const v = url.searchParams.get("v");
+    return `${url.pathname}?resume=${v ?? "0"}`;
+  }
+  return "/read/genesis/1?resume=0";
 });

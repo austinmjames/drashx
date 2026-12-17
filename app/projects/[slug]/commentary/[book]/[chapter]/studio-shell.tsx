@@ -185,7 +185,7 @@ export function IntroductionsButton({chapter}: {chapter:string}) {
   </button>;
 }
 
-export function VerseCard({ passage, marked, children, displayLabel, permalink }: { passage: ReaderSelection; displayLabel?: string; permalink?: string; marked: boolean; children: ReactNode }) {
+export function VerseCard({ passage, marked, children, displayLabel, permalink, resumeAnchor }: { resumeAnchor?: string; passage: ReaderSelection; displayLabel?: string; permalink?: string; marked: boolean; children: ReactNode }) {
   const selection = useContext(Selection);
   const active = selection.selected?.id === passage.id;
   const trigger = useRef<HTMLButtonElement>(null);
@@ -198,6 +198,7 @@ export function VerseCard({ passage, marked, children, displayLabel, permalink }
       trigger.current?.focus({ preventScroll: true });
       selection.select(passage);
     }}>
+    <span id={resumeAnchor} aria-hidden="true" className="relative -top-4 block h-0 scroll-mt-[calc(var(--site-header-height,7.5625rem)+1rem)] md:scroll-mt-[calc(var(--site-header-height,4.3125rem)+1rem)]" />
     <div className="relative">
       <button ref={trigger} id={`${passage.id}-commentary-trigger`} type="button" aria-pressed={active}
         aria-label={`Open commentary for verse ${displayLabel ?? passage.verse}`}

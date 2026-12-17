@@ -220,7 +220,7 @@ function Footnotes({ notes, anchor }: { notes: Footnote[]; anchor: string }) {
   )}</ol>;
 }
 
-export type ChapterQuery = { created?:string; error?:string; edit?:string; verse?:string; v?:string; intro?:string; commentary?:string };
+export type ChapterQuery = { created?:string; error?:string; edit?:string; verse?:string; v?:string; intro?:string; commentary?:string; resume?:string };
 type ChapterContent = {
   projectId:number;
   chapter:ReaderChapter;numbering:VerseNumbering;highlight:VerseHighlight|null;selection:ReaderSelection|null;

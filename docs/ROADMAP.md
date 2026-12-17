@@ -1,6 +1,7 @@
 [1][p1] [In Progress] #001 (x1): Phone layout for every added capability
 [1][p1] [In Progress] #002 (x1): Skeleton loaders instead of blank screens
 [1][p1] [In Progress] #013 (x1): Commentary, footnotes, and introductions
+[1][p1] [In Progress] #245 (x1): Open the full Commentary editor from a scrolled list (GitHub #245)
   - Introductions: scoped side panel, pinned articles, full-page editing, private review threads, and continuous chapters in the project reader.
 [1][p1] [In Progress] #024 (x1): KDP hardcover export with trim choices
 [1][p2] [Planned] #014 (x1): Sidenotes with icons and placement

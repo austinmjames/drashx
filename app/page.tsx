@@ -1,13 +1,15 @@
 import { ArrowRight, BookOpen, ChevronDown, FilePenLine, FolderPlus, Layers3, UsersRound } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { redirect } from "next/navigation";
+import { ReaderSkeleton } from "./components/reader-skeleton";
 import { Suspense } from "react";
 import { JsonLd } from "./components/json-ld";
 import { accountButtonClass, accountSecondaryButtonClass } from "./components/account-fields";
 import { NotConfigured } from "./components/not-configured";
 import { Skeleton } from "./components/skeleton";
 import { homeDescription, organizationData, publicMetadata, websiteData } from "@/lib/public-seo";
-import { currentProjectResume } from "@/lib/project-resume";
+import { currentProjectResume, currentReaderResumeHref } from "@/lib/project-resume";
 import { supabaseEnv } from "@/lib/supabase/env";
 import { currentUser } from "@/lib/supabase/server";
 
@@ -36,6 +38,18 @@ const features = [
 ] as const;
 
 export default function Home() {
+  return <Suspense fallback={<main id="main" className="flex flex-1 flex-col"><ReaderSkeleton /></main>}>
+    <HomeEntry />
+  </Suspense>;
+}
+
+async function HomeEntry() {
+  const resume = await currentReaderResumeHref();
+  if (resume) redirect(resume);
+  return <MarketingHome />;
+}
+
+function MarketingHome() {
   return (
     <main id="main" className="dx-home flex w-full flex-1 flex-col bg-canvas">
       <JsonLd value={websiteData()} />

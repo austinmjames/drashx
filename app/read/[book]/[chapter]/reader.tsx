@@ -3,6 +3,7 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { displayedVerseAddresses, projectVerseLabel, resolvesEnglishNumbering, verseNumberingName, type VerseNumbering } from "@/lib/verse-numbering";
+import { readerPositionAge, readerPositionAnchor, serializeReaderPosition } from "@/lib/reader-resume";
 import { sameReaderCollection } from "@/lib/library";
 import { StatusNotice } from "@/app/components/status-notice";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
@@ -49,6 +50,8 @@ export function Reader({
   naming = "neutral",
   highlight,
   project,
+  resumeVerse,
+  positionCookie,
   numbering = "hebrew",
   introduction,
   hasIntroductions=false,
@@ -59,6 +62,8 @@ export function Reader({
   naming?: ReaderNaming;
   highlight: VerseHighlight | null;
   project?: string;
+  resumeVerse?: number;
+  positionCookie?: string;
   numbering?: VerseNumbering;
   introduction?: ReactNode;
   hasIntroductions?: boolean;
@@ -83,6 +88,8 @@ export function Reader({
   const lastScroll = useRef(0);
   const lastVisibleNumber = useRef("");
   const rootRef = useRef<HTMLDivElement>(null);
+  const lastSavedPosition = useRef("");
+  const settlingResume = useRef(false);
   useEffect(() => {
     chaptersRef.current = chapters;
     return registerChapterDisplayOptions(project, chapters);
@@ -93,6 +100,44 @@ export function Reader({
     const verse = initial.verses.find((item) => item.number === activeHighlight.start);
     document.getElementById(verse?.osisId ?? "")?.scrollIntoView({ block: "start" });
   }, [activeHighlight, initial.verses]);
+
+  useEffect(() => {
+    if (highlight || !resumeVerse) return;
+    const verse = initial.verses.find(item => item.number === resumeVerse);
+    if (!verse) return;
+    let stopped = false;
+    let frame = 0;
+    settlingResume.current = true;
+    const align = () => {
+      if (stopped) return;
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        if (!stopped) document.getElementById(verse.osisId)?.scrollIntoView({ block: "start", behavior: "instant" });
+      });
+    };
+    // A near-the-bottom verse can be temporarily unreachable while the
+    // streamed layout is still growing. Re-align on those initial size changes.
+    const observer = new ResizeObserver(align);
+    observer.observe(document.body);
+    if (rootRef.current) observer.observe(rootRef.current);
+    const stop = () => {
+      stopped = true;
+      settlingResume.current = false;
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+    };
+    const timeout = window.setTimeout(stop, 2000);
+    const inputs = ["wheel", "touchstart", "pointerdown", "keydown"] as const;
+    for (const event of inputs) window.addEventListener(event, stop, { passive: true, once: true });
+    align();
+    // Fonts can move verses after the first paint on a cold mobile load.
+    void document.fonts.ready.then(align);
+    return () => {
+      window.clearTimeout(timeout);
+      stop();
+      for (const event of inputs) window.removeEventListener(event, stop);
+    };
+  }, [highlight, initial.verses, resumeVerse]);
 
   useIsoLayoutEffect(() => {
     if (scrollAdjust.current == null) return;
@@ -159,7 +204,9 @@ export function Reader({
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return;
+    let frame = 0;
     const onScroll = () => {
+      frame = 0;
       if (!root.isConnected || root.closest("[hidden], [data-studio-sheet-active]") || root.getClientRects().length === 0) return;
       const nodes = root.querySelectorAll<HTMLElement>("[data-reader-chapter]");
       const ownsLocation = [...nodes].some(
@@ -178,6 +225,25 @@ export function Reader({
       let current: HTMLElement | undefined;
       for (const node of nodes) {
         if (node.getBoundingClientRect().top < threshold) current = node;
+      }
+      const visible = current ?? [...nodes].find(node => node.getBoundingClientRect().bottom > threshold);
+      if (positionCookie && !settlingResume.current && visible?.dataset.slug && visible.dataset.chapter) {
+        // Track the line just inside the reading area, below sticky chrome and
+        // scroll margin. Use the verse's text card rather than any front matter.
+        const readingLine = threshold + 20;
+        const item = current ? [...visible.querySelectorAll<HTMLElement>("[data-reading-verse] > article")]
+          .find(node => {
+            const rect = node.getBoundingClientRect();
+            return rect.bottom > readingLine && rect.top <= readingLine;
+          })?.parentElement : undefined;
+        const value = serializeReaderPosition({
+          project, book: visible.dataset.slug, chapter: Number(visible.dataset.chapter),
+          verse: item ? Number(item.dataset.readingVerse) : undefined,
+        });
+        if (value !== lastSavedPosition.current) {
+          document.cookie = `${positionCookie}=${value}; Path=/; Max-Age=${readerPositionAge}; SameSite=Lax${location.protocol === "https:" ? "; Secure" : ""}`;
+          lastSavedPosition.current = value;
+        }
       }
       if (!current) return;
       const slug = current.dataset.slug;
@@ -201,9 +267,14 @@ export function Reader({
       lastVisibleNumber.current = visibleNumber;
       if (slug !== initial.slug || Number(chapter) !== initial.chapter) setActiveHighlight(null);
     };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, [initial.chapter, initial.slug, numbering, project, load]);
+    const requestScroll = () => { if (!frame) frame = requestAnimationFrame(onScroll); };
+    requestScroll();
+    window.addEventListener("scroll", requestScroll, { passive: true });
+    return () => {
+      if (frame) cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", requestScroll);
+    };
+  }, [initial.chapter, initial.slug, numbering, project, positionCookie, load]);
 
   useEffect(() => {
     const nodeBottom = bottomRef.current;
@@ -293,9 +364,9 @@ export function Reader({
                 const showEnglish = prefs.show !== "original";
                 const scriptClass = chapter.direction === "rtl" ? "scripture-he text-right" : "scripture-grc";
                 return (
-                  <div key={verse.osisId} data-numbered-chapter={displayedChapter}>
+                  <div key={verse.osisId} data-numbered-chapter={displayedChapter} data-reading-verse={verse.number}>
                     {(first?verseStart:extra?.verseStart)?.[verse.osisId]}
-                    <VerseCard passage={{ id: verse.osisId, book: chapter.slug, chapter: chapter.chapter, verse: verse.number, title: readerBookName(naming, chapter.slug, chapter.title) }} displayLabel={displayLabel} marked={marked} permalink={!project && (verse.original.trim() || verse.translation.trim()) ? `${publicPassageHref(chapter.slug, chapter.chapter)}/${verse.number}` : undefined}>
+                    <VerseCard resumeAnchor={readerPositionAnchor(chapter.slug, chapter.chapter, verse.number)} passage={{ id: verse.osisId, book: chapter.slug, chapter: chapter.chapter, verse: verse.number, title: readerBookName(naming, chapter.slug, chapter.title) }} displayLabel={displayLabel} marked={marked} permalink={!project && (verse.original.trim() || verse.translation.trim()) ? `${publicPassageHref(chapter.slug, chapter.chapter)}/${verse.number}` : undefined}>
                       {verse.parashah && <p className="mb-2 text-xs tracking-wide text-fg-secondary">Parashah · {verse.parashah}</p>}
                       <div className={`min-w-0 ${sideBySide ? `flex flex-col gap-3 ${project ? "lg:grid lg:grid-cols-2 lg:gap-5" : "md:grid md:grid-cols-2 md:gap-6"}` : "flex flex-col gap-3"}`}>
                         {showOriginal && (verse.omittedInBase ? (
