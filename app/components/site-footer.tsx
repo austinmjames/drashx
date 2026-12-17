@@ -1,4 +1,4 @@
-import { BookOpenText, FileText, Scale, ScrollText, Shield, Tag } from "lucide-react";
+import { BookOpenText, FileText, Mail, Scale, ScrollText, Shield, Tag } from "lucide-react";
 import Link from "next/link";
 import { siteSocials } from "@/lib/site-socials";
 
@@ -9,6 +9,7 @@ const socialMarks = {
 } as const;
 
 const links = [
+  { href: "mailto:support@drashx.com", label: "Email support", icon: Mail },
   { href: "/pricing", label: "Pricing", icon: Tag },
   { href: "/changelog", label: "Changelog", icon: ScrollText },
   { href: "/legal/terms", label: "Terms of Service", icon: Scale },
