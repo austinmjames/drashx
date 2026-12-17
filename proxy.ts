@@ -3,6 +3,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { pathAfterAcceptance, pendingAcceptances, type AcceptanceRecord } from "./lib/legal";
 import { needsDetailsPrompt, pathAfterProfilePrompt } from "./lib/profile";
 import { loadOwnProfile } from "./lib/profile-db";
+import { releaseFeedPath } from "./lib/release-rss";
 import { supabaseEnv } from "./lib/supabase/env";
 
 function legalExempt(pathname: string) {
@@ -28,6 +29,7 @@ function redirectKeepingCookies(response: NextResponse, url: URL) {
 }
 
 export async function proxy(request: NextRequest) {
+  if (request.nextUrl.pathname === releaseFeedPath) return NextResponse.next();
   const { url, key, configured } = supabaseEnv();
   if (!configured) return NextResponse.next();
 
