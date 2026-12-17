@@ -7,6 +7,7 @@ import { PageScrollbar } from "./components/page-scrollbar";
 import { ReaderPrefsSync } from "./components/reader-prefs-sync";
 import { SiteFooter } from "./components/site-footer";
 import { SiteHeader } from "./components/site-header";
+import { SkipToMain } from "./components/skip-to-main";
 import { greekFont, hebrewFont } from "@/lib/fonts";
 import { readerPrefsInitScript } from "@/lib/reader-prefs";
 import { siteUrl } from "@/lib/site-url";
@@ -50,6 +51,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: readerPrefsInitScript() }} />
       </head>
       <body className="dx-mobile-nav-layout flex min-h-full flex-col bg-canvas text-fg-primary">
+        <SkipToMain />
         <ReaderPrefsSync />
         <ActionToastViewport />
         <Suspense fallback={null}>

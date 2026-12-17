@@ -361,3 +361,28 @@ body {
     color: Highlight;
   }
 }
+
+/* Hidden until keyboard focus, above the sticky reader controls. */
+.dx-skip-link {
+  position: fixed;
+  inset-block-start: calc(env(safe-area-inset-top) + .5rem);
+  inset-inline-start: .5rem;
+  z-index: 70;
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  padding-inline: 1rem;
+  border-radius: 1.5rem;
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+  font-weight: 600;
+  transform: translateY(calc(-100% - env(safe-area-inset-top) - 1rem));
+}
+.dx-skip-link:focus {
+  transform: none;
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+[data-skip-destination] {
+  scroll-margin-block-start: calc(4rem + env(safe-area-inset-top));
+}
