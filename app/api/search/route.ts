@@ -7,7 +7,7 @@ import { readProjectVerseNumbering } from "@/lib/project-verse-numbering";
 import { projectPassageHref } from "@/lib/project-passage";
 import { referenceHref } from "@/lib/references";
 import { displayedVerseAddresses, projectVerseLabel, type VerseNumbering } from "@/lib/verse-numbering";
-import { rankSearch, searchTypes, type SearchHit, type SearchType } from "@/lib/site-search";
+import { rankSearch, resolveSearchQuery, searchTypes, type SearchHit, type SearchType } from "@/lib/site-search";
 
 const reply = (results: SearchHit[], status = 200) => Response.json({results},{status,headers:{"Cache-Control":"private, no-store","X-Robots-Tag":"noindex","Vary":"Cookie"}});
 const slugPattern = /^[a-z0-9-]{1,100}$/;
@@ -19,9 +19,8 @@ export async function POST(request: Request) {
   try {
     const body=await readSmallJson(request,1500) as {q?:unknown;type?:unknown;project?:unknown};
     if (typeof body.q!=="string" || body.q.length>120 || !searchTypes.includes(body.type as SearchType)) return reply([],400);
-    q=body.q.trim();
-    type=body.type as SearchType;
-    project=typeof body.project==="string" && slugPattern.test(body.project) ? body.project : undefined;
+    ({query:q,type}=resolveSearchQuery(body.q,body.type as SearchType));
+    project=type!=="users" && typeof body.project==="string" && slugPattern.test(body.project) ? body.project : undefined;
   } catch (error) {return reply([],error instanceof RequestBodyTooLarge ? 413 : 400);}
   if (q.length<2) return reply([]);
   const results: SearchHit[]=[];

@@ -302,7 +302,7 @@ export function Reader({
   },[project,load]);
 
   const sideBySide = prefs.layout === "side" && prefs.show === "both";
-  const shell = project ? "" : sideBySide ? "lg:max-w-[1120px]" : "md:max-w-[720px]";
+  const shell = sideBySide ? "md:max-w-[162ch]" : "md:max-w-[82ch]";
 
   return (
     <WordStudy project={project} naming={naming} numbering={numbering}>
