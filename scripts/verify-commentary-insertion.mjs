@@ -38,6 +38,7 @@ const fixture = createServer(async (req, res) => {
   }
   switch (path.pathname.split("/").at(-1)) {
     case "user": return role ? send(user(id)) : send({ message: "Sign in required" }, 401);
+    case "read_public_profile": return send(null);
     case "profiles": return send(role ? [{ id, full_name: role, details_prompted_at: "2026-01-01" }] : []);
     case "legal_acceptances": return send(["terms", "privacy", "acceptable-use"].map(slug => ({ slug, version: slug === "privacy" ? "2026-12-15.1" : "2026-12-14.2" })));
     case "projects": return send(role ? [project] : []);
@@ -83,6 +84,19 @@ const next = spawn(process.execPath, ["node_modules/next/dist/bin/next", process
   env: { ...process.env, NEXT_TELEMETRY_DISABLED: "1", NEXT_PUBLIC_SUPABASE_URL: "http://127.0.0.1:" + fixture.address().port, NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "fixture" },
   stdio: ["ignore", "inherit", "inherit"],
 });
+async function testKeyboardSkip(page) {
+  const skip = page.getByRole("link", { name: "Skip to main content", exact: true });
+  await page.keyboard.press("Tab");
+  assert.equal(await skip.evaluate(el => el === document.activeElement), true);
+  const box = await skip.boundingBox();
+  assert.ok(box && box.y >= 0 && box.height >= 44, "Skip link appears within the viewport on keyboard focus");
+  await page.keyboard.press("Enter");
+  await page.waitForFunction(() => document.activeElement?.matches("main, [role='main']"));
+  assert.equal(await page.getByRole("main").count(), 1);
+  await page.keyboard.press("Tab");
+  assert.equal(await page.evaluate(() => !!document.activeElement?.closest("main, [role='main']")), true, await page.evaluate(() => location.pathname + ": " + document.activeElement?.tagName + " " + document.activeElement?.getAttribute("href") + " " + document.activeElement?.getAttribute("aria-label")));
+}
+
 let browser;
 try {
   let ready = false;
@@ -91,6 +105,25 @@ try {
   }
   assert.ok(ready);
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH ?? (await bundled.executablePath()), args: bundled.args });
+  for (const [width, colorScheme] of [[320, "light"], [1280, "dark"]]) {
+    const context = await browser.newContext({ viewport: { width, height: 900 }, colorScheme });
+    const page = await context.newPage();
+    for (const path of ["/help/user-guide", "/read/genesis/1"]) {
+      await page.goto(base + path);
+      await page.locator("main a[href]:visible, main button:visible").first().waitFor();
+      await testKeyboardSkip(page);
+    }
+    for (const path of ["/nothing-here-5am-fixture", "/people/no-public-profile-fixture"]) {
+      await page.goto(base + path);
+      const heading = page.getByRole("heading", { level: 1, name: "We couldn’t find that page", exact: true });
+      await heading.waitFor();
+      assert.equal(await page.getByRole("link", { name: "DrashX home", exact: true }).getAttribute("href"), "/");
+      assert.equal(await page.getByRole("link", { name: "Browse texts", exact: true }).getAttribute("href"), "/browse");
+      await page.waitForFunction(() => /noindex/i.test(document.querySelector("meta[name=robots]")?.content ?? ""));
+      await testKeyboardSkip(page);
+    }
+    await context.close();
+  }
   const route = base + "/projects/" + project.slug + "/commentary/genesis/1";
   for (const [width, id] of [[390, editor], [1280, editor], [1280, viewer]]) {
     const context = await browser.newContext({ viewport: { width, height: 900 }, hasTouch: width < 768, reducedMotion: "reduce" });
@@ -100,6 +133,8 @@ try {
     const pageErrors=[];
     page.on("pageerror", error => pageErrors.push(error.message));
     await page.goto(route);
+    await page.getByRole("button", { name: "Open commentary for verse 1", exact: true }).waitFor();
+    await testKeyboardSkip(page);
     if (width < 768) await page.locator("dialog.studio-commentary-sheet h2[id]").waitFor({ state: "attached" });
     const verse = number => page.getByRole("button", { name: "Open commentary for verse " + number, exact:true }).click();
     const visibleList = () => page.locator("[data-commentary-order-item]:visible").evaluateAll(items => items.map(item => Number(item.dataset.commentaryOrderItem)));
