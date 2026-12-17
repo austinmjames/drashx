@@ -27,6 +27,13 @@ async function verify() {
     assert.equal(entry.link, new URL("/changelog#" + release.version, siteUrl()).href);
     assert.equal(entry.guid["#text"], entry.link);
     assert.equal(entry.title, release.title);
+    if ("publishedAt" in release) {
+      assert.equal(Date.parse(entry.pubDate), Date.parse(release.publishedAt));
+      assert.ok(entry.title.includes(release.version));
+      assert.equal(new Intl.DateTimeFormat("en-US", {
+        timeZone:"America/Chicago", weekday:"long", hour:"numeric", minute:"2-digit",
+      }).format(new Date(entry.pubDate)), "Thursday 12:00 PM");
+    }
   }
 
   const fixture = {

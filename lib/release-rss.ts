@@ -4,6 +4,7 @@ export const releaseFeedType = "application/rss+xml";
 type ReleaseEntry = {
   version: string;
   date: string;
+  publishedAt?: string;
   title: string;
   summary: string;
   highlights: readonly string[];
@@ -33,7 +34,7 @@ export function renderReleaseFeed(releases: readonly ReleaseEntry[], origin: str
       <title>${escapeXml(release.title)}</title>
       <link>${escapeXml(link.href)}</link>
       <guid isPermaLink="true">${escapeXml(link.href)}</guid>
-      <pubDate>${new Date(`${release.date}T00:00:00Z`).toUTCString()}</pubDate>
+      <pubDate>${new Date(release.publishedAt ?? `${release.date}T00:00:00Z`).toUTCString()}</pubDate>
       <description>${escapeXml(description)}</description>
     </item>`;
   });
