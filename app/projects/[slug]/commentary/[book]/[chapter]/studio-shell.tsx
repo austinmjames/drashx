@@ -1,6 +1,6 @@
 "use client";
 
-import { FilePenLine, FolderPlus, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, FilePenLine, FolderPlus } from "lucide-react";
 import Link from "next/link";
 import { Link2 } from "lucide-react";
 import { createContext, useCallback, useContext, useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
@@ -39,6 +39,7 @@ export function StudioShell({ initial = null, reader, panels, project, introduct
   const activeIntro=intro?(intro.chapter===initialKey?introductions:adjacent[intro.chapter]?.introductionPanel):undefined;
   const allPanels:Record<string,ReactNode>|undefined=panels?{...Object.assign({},...Object.values(adjacent).map(c=>c.panels)),...panels}:undefined;
   const [open, setOpen] = useState(false);
+  const [desktopOpen, setDesktopOpen] = useState(true);
   const mobile = useSyncExternalStore(subscribe, screen, desktop);
   const sheet = useRef<HTMLDialogElement>(null);
   const readerShell = useRef<HTMLDivElement>(null);
@@ -93,10 +94,12 @@ export function StudioShell({ initial = null, reader, panels, project, introduct
     });
   }
   function openIntro(chapter:string,tab:string) {
+    setDesktopOpen(true);
     setIntro({chapter,tab});
     openPanel();
   }
   function select(passage: ReaderSelection) {
+    setDesktopOpen(true);
     setIntro(null);
     setSelected(passage);
     window.dispatchEvent(new CustomEvent(PROJECT_READER_SELECTION, { detail: { ...passage, pathname: window.location.pathname, requested: new URLSearchParams(window.location.search).get("v") } }));
@@ -138,24 +141,29 @@ export function StudioShell({ initial = null, reader, panels, project, introduct
   }, []);
 
   const heading = intro ? "Introductions" : "Commentary";
+  const desktopPaneName = intro ? "articles" : "commentary";
   const titleContent = <><FilePenLine aria-hidden="true" className="size-4" /> {heading}</>;
   const contents = <><div hidden={Boolean(intro)}>{panel}</div>
     {intro && activeIntro && <IntroPanel tabs={activeIntro.tabs} current={intro.tab} onSelect={tab=>setIntro({chapter:intro.chapter,tab})} onNavigate={mobile ? () => sheet.current?.close() : undefined} canEdit={activeIntro.canEdit} move={activeIntro.move} remove={activeIntro.remove}/>}
   </>;
   return (
     <RegisterChapter.Provider value={registerChapter}><IntroNavigation.Provider value={openIntro}><Selection.Provider value={{ selected, select }}>
-      <div ref={readerShell} className={`mx-auto grid w-full min-w-0 max-w-7xl grid-cols-1 items-start md:gap-3 lg:gap-5 ${project || selected ? "md:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)]" : ""}`}>
+      <div ref={readerShell} data-reader-workspace className={`grid w-full min-w-0 grid-cols-1 items-start md:gap-3 lg:gap-5 ${project || selected ? (desktopOpen ? "md:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)]" : "md:grid-cols-[minmax(0,1fr)_3.75rem]") : ""}`}>
         <section aria-label="Scripture reader" className="min-w-0">{reader}</section>
         {!mobile && (project || selected) && (
-          <aside aria-label={`${heading} panel`} className="studio-commentary-surface hidden min-w-0 self-start rounded-3xl bg-md-surface-container md:sticky md:top-[calc(var(--site-header-height,5rem)+1rem)] md:me-4 md:block md:max-h-[calc(100dvh-var(--site-header-height,5rem)-2rem)] md:overflow-y-auto md:overscroll-contain">
-            <div className="grid gap-2 p-3 lg:p-4">
-              <div className="flex items-center justify-between gap-2 border-b border-border-strong pb-2">
-                <h2 className="flex items-center gap-2 text-sm font-semibold">{titleContent}</h2>
-                {intro&&<button type="button" aria-label="Close introductions" title="Close introductions" className="inline-flex size-11 items-center justify-center rounded-full hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring" onClick={()=>{setIntro(null);document.querySelector<HTMLElement>(`[data-introduction-trigger="${CSS.escape(intro.chapter)}"]`)?.focus();}}>
-                  <X aria-hidden="true" className="size-4"/>
-                </button>}
+          <aside aria-label={`${heading} panel`} className={`studio-commentary-surface hidden min-w-0 self-start md:sticky md:top-[calc(var(--site-header-height,5rem)+1rem)] md:me-4 md:block md:max-h-[calc(100dvh-var(--site-header-height,5rem)-2rem)] md:overflow-y-auto md:overscroll-contain ${desktopOpen ? "rounded-3xl bg-md-surface-container" : ""}`}>
+            <div className={desktopOpen ? "grid gap-2 p-3 lg:p-4" : ""}>
+              <div className={`flex items-center justify-between gap-2 ${desktopOpen ? "border-b border-border-strong pb-2" : ""}`}>
+                <h2 className={desktopOpen ? "flex items-center gap-2 text-sm font-semibold" : "sr-only"}>{titleContent}</h2>
+                <button type="button" aria-label={`${desktopOpen ? "Hide" : "Show"} ${desktopPaneName}`}
+                  aria-expanded={desktopOpen} aria-controls={`${title}-desktop-pane`}
+                  title={`${desktopOpen ? "Hide" : "Show"} ${desktopPaneName}`}
+                  className="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-md-secondary-container text-md-on-secondary-container hover:bg-md-surface-high hover:text-fg-primary focus-visible:outline-2 focus-visible:outline-focus-ring"
+                  onClick={()=>setDesktopOpen(previous=>!previous)}>
+                  {desktopOpen ? <ChevronRight aria-hidden="true" className="size-5" /> : <ChevronLeft aria-hidden="true" className="size-5" />}
+                </button>
               </div>
-              {contents}
+              <div id={`${title}-desktop-pane`} hidden={!desktopOpen}>{contents}</div>
             </div>
           </aside>
         )}
@@ -163,11 +171,11 @@ export function StudioShell({ initial = null, reader, panels, project, introduct
           onClick={(e) => { if (e.target === e.currentTarget) sheet.current?.close(); }}
           className="studio-commentary-surface studio-commentary-sheet fixed inset-y-0 right-0 left-auto m-0 h-[100dvh] max-h-none w-[min(100%,30rem)] max-w-full overflow-y-auto overscroll-contain rounded-s-3xl bg-md-dialog p-0 text-fg-primary shadow-xl backdrop:bg-scrim/45 md:hidden">
           {mobile && <div className="grid min-h-full content-start gap-2">
-            <div className="sticky top-0 z-10 flex items-center justify-between gap-3 bg-md-dialog px-4 py-2">
-              <h2 id={title} className="inline-flex items-center gap-2 font-semibold">{titleContent}</h2>
-              <button type="button" aria-label={`Close ${heading.toLowerCase()}`} onClick={() => sheet.current?.close()} className={`${accountSecondaryButtonClass} min-w-11 px-0`}>
-                <X aria-hidden="true" className="size-4" />
+            <div className="sticky top-0 z-10 flex items-center gap-2 bg-md-dialog px-3 py-2">
+              <button type="button" aria-label="Back to reader" onClick={() => sheet.current?.close()} className={`${accountSecondaryButtonClass} min-w-11 px-0`}>
+                <ChevronLeft aria-hidden="true" className="size-5" />
               </button>
+              <h2 id={title} className="inline-flex items-center gap-2 font-semibold">{titleContent}</h2>
             </div>
             <div className="grid gap-2 px-3 pb-[max(1rem,env(safe-area-inset-bottom))]">{contents}</div>
           </div>}

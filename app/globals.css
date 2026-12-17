@@ -276,6 +276,13 @@ body {
   border: 0;
 }
 
+/* Reader tools align with the full-width workspace; marketing navigation stays centered. */
+@media (width >= 768px) {
+  body:has([data-reader-workspace]) .dx-site-header-frame {
+    max-width: none;
+  }
+}
+
 /* The 30rem commentary drawer is edge-to-edge at phone widths. */
 @media (width <= 30rem) {
   .studio-commentary-sheet {

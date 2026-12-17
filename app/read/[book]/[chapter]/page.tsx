@@ -75,7 +75,7 @@ async function Chapter({
         inLanguage: [seo.book.languageCode, "en"],
         isPartOf: bookData(seo.book.title, seo.crumbs.at(-2)?.path ?? "/browse", seo.book.languageCode),
       }} />
-      <div className="mx-auto w-full min-w-0 max-w-7xl px-4 pt-1 md:px-6"><PublicBreadcrumbs trail={seo.crumbs} /></div>
+      <div className="w-full min-w-0 px-4 pt-1 md:px-6"><PublicBreadcrumbs trail={seo.crumbs} /></div>
       <StudioShell key={`${loaded.slug}-${loaded.chapter}-${verse ?? ""}`} reader={<Reader
         key={`${loaded.slug}-${loaded.chapter}-${verse ?? ""}`}
         naming={account.readerNaming}

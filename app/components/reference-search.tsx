@@ -12,11 +12,12 @@ import { displayedVerseAddresses, type VerseNumbering } from "@/lib/verse-number
 import { readerBookName, type ReaderNaming } from "@/lib/reader-names";
 import { typedProjectReference } from "@/lib/project-numbered-reference";
 import { referenceHref, referenceLabel, searchReferences } from "@/lib/references";
-import { rankSearch, searchTypes, searchTypeLabels, type SearchHit, type SearchType } from "@/lib/site-search";
+import { rankSearch, resolveSearchQuery, searchTypes, searchTypeLabels, type SearchHit, type SearchType } from "@/lib/site-search";
 
 const panelSurface = "dx-scroll absolute start-0 top-full z-50 mt-2 max-h-[min(65dvh,24rem)] overflow-auto overscroll-contain rounded-2xl bg-md-dialog p-2 shadow-xl ring-1 ring-border-subtle";
 const panel = `${panelSurface} w-[max(100%,min(15rem,calc(100vw-4.5rem)))]`;
 const typeIcon = {verse: BookOpen, article: FileText, commentary: MessageSquare, users: Users};
+const groupLabels: Record<SearchHit["kind"], string> = {verse:"Verse", article:"Articles", commentary:"Commentary", users:"Users"};
 type Visible = { book: string; chapter: number; pathname: string; displayChapter?: number; verse?: number };
 
 export function ReferenceSearch({ chapters, numberingByProject, naming = "neutral" }: { chapters: ChapterIndex; numberingByProject: Record<string, VerseNumbering>; naming?: ReaderNaming }) {
@@ -35,7 +36,7 @@ export function ReferenceSearch({ chapters, numberingByProject, naming = "neutra
     ? displayedVerseAddresses(numbering,displayedBook.osis,{chapter,verse:passage?.verse ?? 1})[0]?.chapter ?? chapter : undefined);
   const label = displayedBook && displayChapter ? `${readerBookName(naming, displayedBook.slug, displayedBook.title)} ${displayChapter}` : "";
   const id = useId();
-  const listRef = useRef<HTMLUListElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
   const root = useRef<HTMLFormElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -51,8 +52,9 @@ export function ReferenceSearch({ chapters, numberingByProject, naming = "neutra
   const [remote, setRemote] = useState<{ key: string; results: SearchHit[]; failed?: boolean } | null>(null);
   const navigation = browse?.pathname === pathname ? browse : null;
   const text = query.trim();
+  const {query: term, type: effectiveType, peopleShortcut} = resolveSearchQuery(text,type);
   const key = JSON.stringify([text, type, project ?? "", numbering]);
-  const typed = text && (type === "all" || type === "verse") ? typedProjectReference(text,numbering) : null;
+  const typed = text && (effectiveType === "all" || effectiveType === "verse") ? typedProjectReference(text,numbering) : null;
   const local: SearchHit[] = typed ? typed.targets.flatMap((target,index) => {
     const number = target.chapter ?? 1;
     if (!chapters[target.slug]?.includes(number)) return [];
@@ -61,7 +63,7 @@ export function ReferenceSearch({ chapters, numberingByProject, naming = "neutra
     const variant = typed.targets.length > 1 ? ` (part ${index + 1} of ${typed.targets.length})` : "";
     const href = project ? projectPassageHref(project,target.slug,number,target.verseStart ?? undefined,target.verseEnd ?? undefined) : referenceHref(target);
     return [{kind:"verse",title:title+variant,href,detail:typed.explicitHebrew?"Hebrew Bible numbering":undefined}];
-  }) : text && (type === "all" || type === "verse") ? searchReferences(text,4).flatMap(ref => {
+  }) : text && (effectiveType === "all" || effectiveType === "verse") ? searchReferences(text,4).flatMap(ref => {
     const number = ref.chapter ?? 1;
     if (!chapters[ref.slug]?.includes(number)) return [];
     return [{kind:"verse",title:referenceLabel({...ref,title:readerBookName(naming,ref.slug,ref.title)}),
@@ -74,21 +76,21 @@ export function ReferenceSearch({ chapters, numberingByProject, naming = "neutra
     const name = readerBookName(naming,book.slug,book.title);
     const reference = `${name} ${hit.displayReference ?? `${hit.chapter}${hit.verse ? ":" + hit.verse : ""}`}`;
     return hit.kind === "verse" ? {...hit,title:reference} : {...hit,detail:reference};
-  })],type);
+  })],effectiveType);
   const showPanel = !navigation && !typeOpen && searchOpen && text.length > 0;
   const showHits = showPanel && hits.length > 0;
-  const pending = showPanel && text.length >= 2 && !matches;
+  const pending = showPanel && term.length >= 2 && !matches;
   useOverlayScroll(listRef, showHits);
   useOverlayScroll(typeMenu, typeOpen);
 
   useEffect(() => {
-    if (!searchOpen || text.length < 2 || navigation) return;
+    if (!searchOpen || term.length < 2 || navigation) return;
     const controller = new AbortController();
     const timer = window.setTimeout(async () => {
       try {
         const response = await fetch("/api/search",{
           method:"POST", headers:{"Content-Type":"application/json"},
-          body:JSON.stringify({q:text,type,project}),signal:controller.signal,cache:"no-store",
+          body:JSON.stringify({q:text,type,project:effectiveType==="users" ? undefined : project}),signal:controller.signal,cache:"no-store",
         });
         if (!response.ok) throw new Error("Search unavailable");
         const data = await response.json() as {results:SearchHit[]};
@@ -98,7 +100,7 @@ export function ReferenceSearch({ chapters, numberingByProject, naming = "neutra
       }
     }, 160);
     return () => {window.clearTimeout(timer);controller.abort();};
-  },[key,navigation,project,searchOpen,text,type]);
+  },[effectiveType,key,navigation,project,searchOpen,term,text,type]);
 
   useEffect(() => {
     function update(event: Event) {
@@ -114,7 +116,7 @@ export function ReferenceSearch({ chapters, numberingByProject, naming = "neutra
   }, []);
 
   useEffect(() => {
-    if (showHits && cursor >= 0) listRef.current?.querySelectorAll("li")[cursor]?.scrollIntoView({ block:"nearest" });
+    if (showHits && cursor >= 0) listRef.current?.querySelectorAll('[role="option"]')[cursor]?.scrollIntoView({ block:"nearest" });
   },[cursor,showHits]);
 
   useEffect(() => {
@@ -252,17 +254,27 @@ export function ReferenceSearch({ chapters, numberingByProject, naming = "neutra
       </div>}
       <span className="sr-only" role="status">{showHits ? `${hits.length} ${hits.length === 1 ? "match" : "matches"}` : ""}</span>
       {showPanel && (showHits ? (
-        <ul id={`${id}-results`} role="listbox" aria-label="Search results" ref={listRef} className={panel}>
-          {hits.map((hit,index) => <li key={hit.href} id={`${id}-result-${index}`} role="option" aria-selected={index===cursor}
-            className={`${choice} flex cursor-pointer items-center gap-2 px-2 py-1.5 aria-selected:bg-md-primary-container aria-selected:text-md-on-primary-container`}
-            onPointerDown={event => {if(event.pointerType === "mouse") event.preventDefault();}} onClick={()=>go(hit)}>
-            <span className="min-w-0 flex-1"><span className="block truncate font-medium">{hit.title}</span>
-              {hit.detail && <span className="line-clamp-1 text-xs text-fg-secondary">{hit.detail}</span>}</span>
-            <span className="shrink-0 text-xs text-fg-secondary">{hit.kind==="users" ? "User" : searchTypeLabels[hit.kind]}</span>
-          </li>)}
-        </ul>
+        <div id={`${id}-results`} role="listbox" aria-label="Search results" ref={listRef} className={panel}>
+          {searchTypes.slice(1).map(kind => {
+            if (kind === "all") return null;
+            const options = hits.flatMap((hit,index) => hit.kind === kind ? [{hit,index}] : []);
+            if (!options.length) return null;
+            const heading = `${id}-group-${kind}`;
+            return <div key={kind} role="group" aria-labelledby={heading} className="grid gap-0.5 not-first:mt-2">
+              <div id={heading} className="mx-2 border-b border-border-subtle pb-1 text-xs font-semibold text-fg-secondary">
+                {groupLabels[kind]}
+              </div>
+              {options.map(({hit,index}) => <div key={hit.href} id={`${id}-result-${index}`} role="option" aria-selected={index===cursor}
+                className={`${choice} flex cursor-pointer items-center gap-2 px-2 py-1.5 aria-selected:bg-md-primary-container aria-selected:text-md-on-primary-container`}
+                onPointerDown={event => {if(event.pointerType === "mouse") event.preventDefault();}} onClick={()=>go(hit)}>
+                <span className="min-w-0 flex-1"><span className="block truncate font-medium">{hit.title}</span>
+                  {hit.detail && <span className="line-clamp-1 text-xs text-fg-secondary">{hit.detail}</span>}</span>
+              </div>)}
+            </div>;
+          })}
+        </div>
       ) : <p role="status" className={`${panel} px-3 py-2 text-sm text-fg-secondary`}>
-        {pending ? "Searching…" : text.length < 2 ? "Type at least two characters."
+        {pending ? "Searching…" : term.length < 2 ? (peopleShortcut ? "Type at least two characters after @ to find people." : "Type at least two characters.")
           : matches?.failed ? "Search is temporarily unavailable."
           : (!project && (type==="article" || type==="commentary")) ? "Open a project to search its writing." : "No matches found."}
       </p>)}

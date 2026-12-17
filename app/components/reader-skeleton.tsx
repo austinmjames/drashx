@@ -17,8 +17,8 @@ function ReadingColumn({ project }: { project: boolean }) {
 }
 
 export function ReaderSkeleton({ project = false }: { project?: boolean }) {
-  return <div role="status" aria-busy="true" aria-label={project ? "Loading the project reader" : "Loading the chapter"}
-    className={project ? "mx-auto grid w-full min-w-0 max-w-7xl grid-cols-1 items-start md:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)] md:gap-3 lg:gap-5" : "w-full"}>
+  return <div role="status" aria-busy="true" data-reader-workspace aria-label={project ? "Loading the project reader" : "Loading the chapter"}
+    className={project ? "mx-auto grid w-full min-w-0 grid-cols-1 items-start md:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)] md:gap-3 lg:gap-5" : "w-full"}>
     <ReadingColumn project={project} />
     {project && <div data-project-commentary-placeholder aria-hidden="true"
       className="hidden min-w-0 self-start rounded-3xl bg-md-surface-container p-4 md:me-4 md:grid md:gap-3 lg:p-5">

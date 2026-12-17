@@ -2,6 +2,7 @@ import { ArrowRight, BookOpen, ChevronDown, FilePenLine, FolderPlus, Layers3, Us
 import Image from "next/image";
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { HomeBookPreview } from "./components/home-book-preview";
 import { ReaderSkeleton } from "./components/reader-skeleton";
 import { Suspense } from "react";
 import { JsonLd } from "./components/json-ld";
@@ -141,6 +142,8 @@ function MarketingHome() {
           </video>
         </div>
       </section>
+
+      <HomeBookPreview className={shell} />
 
       <section className={`${shell} pb-12 sm:pb-16`} aria-labelledby="faq-title">
         <h2 id="faq-title" className="font-display text-3xl font-semibold tracking-[-0.03em]">Common questions</h2>
