@@ -1,10 +1,9 @@
 #!/bin/sh
-# The named release branches are validated in an isolated environment. Their
-# linked Vercel previews inherit the live database and must not be built.
-# Production merges still use the regular change detection below.
+# Linked previews inherit the live database. Validate release/* separately
+# on isolated staging. Vercel treats exit 0 as skip and exit 1 as build.
 if [ "${VERCEL_ENV:-}" != "production" ]; then
   case "${VERCEL_GIT_COMMIT_REF:-}" in
-    release/v0.4-20261216|release/reader-hotfix-20261216|release/article-panel-taps-20261216|release/admin-confirm-verse-posts-20261216) exit 0 ;;
+    release/*) exit 0 ;;
   esac
 fi
 [ -z "$VERCEL_GIT_PREVIOUS_SHA" ] && exit 1

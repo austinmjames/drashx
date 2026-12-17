@@ -2,6 +2,11 @@
 
 Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [ROADMAP.md](ROADMAP.md) and the linked milestone specs. This log separates production releases from work that still needs a release or follow-up. Add entries newest first, with PR links, what changed, and how it was verified. Do not include private deployment credentials or user data.
 
+## December 16, 2026
+
+### Pending workflow change
+- [Release checks](https://github.com/austinmjames/drashx/compare/main...release/workflow-efficiency) now cover post permissions and Vercel skip decisions. All 24 checks passed locally with three workers. Linked non-production builds skip `release/*`. Continue testing each release on isolated staging.
+
 ## December 15, 2026
 
 ### Prepared for release
