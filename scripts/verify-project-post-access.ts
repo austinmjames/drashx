@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { projectAccessFor } from "../lib/project-access";
-import { canChangeProjectPost, canDeleteProjectCommentary, canReorderProjectCommentary } from "../lib/project-post-access";
+import { canChangeProjectPost, canEditOwnProjectPost, canEditVersePost, canDeleteProjectCommentary, canReorderProjectCommentary } from "../lib/project-post-access";
 
 const author = "author", other = "other";
 const editor = projectAccessFor({ role: "editor", access_level: "full_editor" });
@@ -10,19 +10,26 @@ const consultant = projectAccessFor({ role: "viewer", access_level: "reply_only"
 const viewer = projectAccessFor({ role: "viewer", access_level: "read_only" });
 const custom = projectAccessFor({ role: "viewer", access_level: "custom", permissions: ["edit_translation", "resolve_replies"] });
 
-assert.equal(canChangeProjectPost(editor, "edit_commentary", author, author), true);
-assert.equal(canChangeProjectPost(editor, "edit_commentary", other, author), false);
+assert.equal(canEditOwnProjectPost(editor, author, author), true);
+assert.equal(canEditOwnProjectPost(editor, other, author), false);
 assert.equal(canChangeProjectPost(editor, "resolve_replies", author, author), true);
 assert.equal(canChangeProjectPost(editor, "resolve_replies", other, author), false);
-assert.equal(canChangeProjectPost(consultant, "edit_replies", author, author), true);
-assert.equal(canChangeProjectPost(consultant, "edit_replies", other, author), false);
+assert.equal(canEditOwnProjectPost(consultant, author, author), true);
+assert.equal(canEditOwnProjectPost(consultant, other, author), false);
 assert.equal(canChangeProjectPost(consultant, "resolve_replies", author, author), false);
-assert.equal(canChangeProjectPost(viewer, "edit_replies", author, author), false);
+assert.equal(canEditOwnProjectPost(viewer, author, author), true);
+assert.equal(canEditOwnProjectPost(custom, author, author), true);
+assert.equal(canEditOwnProjectPost(owner, other, author), false);
+assert.equal(canEditVersePost(admin, other, author), true);
+assert.equal(canEditVersePost(owner, other, author), true);
+assert.equal(canEditVersePost(viewer, other, author), false);
+assert.equal(canEditVersePost(projectAccessFor(null), author, author), false);
+assert.equal(canEditOwnProjectPost(projectAccessFor(null), author, author), false);
 assert.equal(custom.allows("edit_translation"), true);
 assert.equal(custom.allows("add_commentary"), false);
 assert.equal(canChangeProjectPost(custom, "resolve_replies", author, author), true);
 assert.equal(canChangeProjectPost(custom, "resolve_replies", other, author), false);
-assert.equal(canChangeProjectPost(admin, "edit_replies", other, author), true);
+assert.equal(canEditOwnProjectPost(admin, other, author), false);
 assert.equal(canChangeProjectPost(admin, "resolve_replies", other, author), true);
 assert.equal(canChangeProjectPost(owner, "delete_replies", other, author), true);
 assert.equal(canDeleteProjectCommentary(editor, author, author, []), true);

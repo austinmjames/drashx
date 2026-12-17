@@ -1,3 +1,4 @@
+import { ConfirmableReplyEdit } from "./other-author-edit-dialog";
 import { bundledEdition } from "@/lib/bundled-translation-editions";
 import { projectTranslationBaseLabel, readProjectTranslationSettings, workingTranslation } from "@/lib/project-translation-base";
 import { loadAccountShell } from "@/lib/account-shell";
@@ -16,11 +17,11 @@ import { introHref, introList, legacyIntroFallback, fitsScope } from "./introduc
 import { projectResumeCookie } from "@/lib/project-resume";
 import { projectPassageHref } from "@/lib/project-passage";
 import { parseVerseQuery } from "@/lib/reader-types";
-import { Check, ChevronDown, FilePenLine, MessageCircle, Pencil, RotateCcw, Save, Send, Trash2, UserRound } from "lucide-react";
+import { Check, ChevronDown, FilePenLine, MessageCircle, RotateCcw, Save, Send, Trash2, UserRound } from "lucide-react";
 import { accountButtonClass, accountControlClass, accountSecondaryButtonClass, ProfileInitials } from "@/app/components/account-fields";
 import { Fragment, type ReactNode } from "react";
 import { notFound } from "next/navigation";
-import { canChangeProjectPost, canDeleteProjectCommentary, canReorderProjectCommentary } from "@/lib/project-post-access";
+import { canChangeProjectPost, canEditVersePost, canDeleteProjectCommentary, canReorderProjectCommentary } from "@/lib/project-post-access";
 import type { projectAccessFor } from "@/lib/project-access";
 import { commentaryDocument, type CommentaryNode } from "@/lib/commentary-document";
 import { parseReference } from "@/lib/references";
@@ -169,7 +170,7 @@ function StudioFields({ verse, entry, op }: { verse: number; entry: number; op: 
 
 function ReplyCard({ action, reply, commentary, verse, me, access, initials }:
   { action: StudioAction; reply: Reply; commentary: Entry; verse: number; me: string; access: ReturnType<typeof projectAccessFor>; initials?: string }) {
-  const canEdit = canChangeProjectPost(access, "edit_replies", reply.author_id, me);
+  const canEdit = canEditVersePost(access, reply.author_id, me);
   const canDelete = canChangeProjectPost(access, "delete_replies", reply.author_id, me);
   const canResolve = canChangeProjectPost(access, "resolve_replies", commentary.author_id, me);
   const posted = reply.created_at && new Date(reply.created_at);
@@ -184,16 +185,16 @@ function ReplyCard({ action, reply, commentary, verse, me, access, initials }:
     <div className="ms-10 grid min-w-0 gap-1">
       <p className="whitespace-pre-wrap wrap-anywhere text-sm">{reply.body}</p>
       {(canEdit || canDelete || canResolve) && <div className="flex min-w-0 flex-wrap items-start gap-1">
-        {canEdit && <details className="max-w-full">
-          <summary className={`${replyControl} cursor-pointer list-none [&::-webkit-details-marker]:hidden`} aria-label="Edit reply" title="Edit reply"><Pencil aria-hidden="true" className="size-4" /></summary>
+        {canEdit && <ConfirmableReplyEdit requiresConfirmation={reply.author_id !== me} controlClass={replyControl}>
           <StudioActionForm action={action} closeOnSave>
             <StudioFields verse={verse} entry={commentary.id} op="edit-reply" />
             <input type="hidden" name="reply" value={reply.id} />
+            {reply.author_id !== me && <input type="hidden" name="adminEditConfirmed" value="1" />}
             <label className="grid gap-1 text-sm">Reply text<textarea name="comment" aria-label="Reply text" rows={3} required maxLength={4000}
               defaultValue={reply.body} className={`${accountControlClass} py-2`} /></label>
             <button className={`${accountButtonClass} w-fit`} type="submit"><Save aria-hidden="true" className="size-4" /> Save reply</button>
           </StudioActionForm>
-        </details>}
+        </ConfirmableReplyEdit>}
         {canResolve && <StudioActionForm action={action}>
           <StudioFields verse={verse} entry={commentary.id} op="resolve-reply" />
           <input type="hidden" name="reply" value={reply.id} />
@@ -300,7 +301,7 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
       {verseId && (access.allows("add_commentary") || entries.length > 0) && <CommentaryOrder verse={verseId} canEdit={canReorder} canAdd={access.allows("add_commentary")} endChoices={endChoices} action={studio} searchArticles={searchArticles} readOrder={readCommentaryOrder.bind(null, route, verseId)} items={entries.map(entry => {
         const endVerse = verseRows?.find(row => row.id === entry.end_verse_id)?.number ?? verse.number;
         const replies = [...(entry.project_commentary_discussions ?? [])].sort((a, b) => a.id - b.id);
-        const canEditNote = canChangeProjectPost(access, "edit_commentary", entry.author_id, user.id);
+        const canEditNote = canEditVersePost(access, entry.author_id, user.id);
         const canDeleteNote = canDeleteProjectCommentary(access, entry.author_id, user.id, replies.map(reply => reply.author_id));
         const doc = entry.body_doc ?? commentaryDocument(entry.body);
         const anchor = `commentary-${entry.id}`;
@@ -317,7 +318,7 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
           editor={canEditNote ? {
             action: studio, searchArticles, op: "commentary", verse: verseId, entry: entry.id, document: doc,
             title: entry.title ?? undefined, style: entry.kind, end: verseRows?.find(row => row.id === entry.end_verse_id)?.number,
-            footnotes: entry.commentary_footnotes, endChoices, label: "Edit commentary",
+            footnotes: entry.commentary_footnotes, endChoices, label: "Edit commentary", adminEditConfirmed: entry.author_id !== user.id,
           } : undefined}
           actions={canDeleteNote && <>
             <StudioActionForm action={studio} confirm="Delete this commentary and its replies?">

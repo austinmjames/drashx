@@ -5,7 +5,7 @@ import { parseCommentaryPlacement } from "@/lib/commentary-placement";
 import { parseProjectTranslationBase } from "@/lib/project-translation-base";
 
 import { revalidatePath } from "next/cache";
-import { canChangeProjectPost, canDeleteProjectCommentary, canReorderProjectCommentary } from "@/lib/project-post-access";
+import { canChangeProjectPost, canEditVersePost, canDeleteProjectCommentary, canReorderProjectCommentary } from "@/lib/project-post-access";
 import { normalizeStudioDocument, studioFootnotes } from "@/lib/studio-document";
 import { commentaryContext, commentaryHref, type CommentaryRoute } from "./context";
 
@@ -60,8 +60,9 @@ export async function mutateStudio(route: CommentaryRoute, form: FormData): Prom
         .eq("id", replyId).eq("commentary_id", entry).maybeSingle();
       if (!reply) return error("That reply is no longer available.");
       if (op === "edit-reply") {
-        if (!canChangeProjectPost(access, "edit_replies", reply.author_id, user.id)) return error("Only the reply author or a project admin can edit it.");
-        const result = await supabase.from("project_commentary_discussions").update({ body }).eq("id", replyId).select("id");
+        if (!canEditVersePost(access, reply.author_id, user.id)) return error("Only the reply author or an admin can edit it.");
+        if (reply.author_id !== user.id && field("adminEditConfirmed") !== "1") return error("Confirm that you want to edit another author’s reply.");
+        const result = await supabase.from("project_commentary_discussions").update({ body }).eq("id", replyId).eq("commentary_id", entry).eq("author_id", reply.author_id).select("id");
         failed = Boolean(result.error || !result.data?.length);
         message = "Reply updated.";
       } else if (op === "delete-reply") {
@@ -135,9 +136,10 @@ export async function mutateStudio(route: CommentaryRoute, form: FormData): Prom
     } else {
       if (entry) {
         const { data: note } = await commentaryOnVerse(entry);
-        if (!note || !canChangeProjectPost(access, "edit_commentary", note.author_id, user.id)) {
-          return error("Only the commentary author or a project admin can edit it.");
+        if (!note || !canEditVersePost(access, note.author_id, user.id)) {
+          return error("Only the commentary author or an admin can edit it.");
         }
+        if (note.author_id !== user.id && field("adminEditConfirmed") !== "1") return error("Confirm that you want to edit another author’s commentary.");
       } else if (!access.allows("add_commentary")) return error("You do not have access to add commentary.");
       let value = normalizeStudioDocument(field("document"));
       const style = field("style");

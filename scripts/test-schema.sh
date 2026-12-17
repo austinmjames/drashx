@@ -37,4 +37,5 @@ done
 "${PSQL[@]}" -d "$DB" -f "$ROOT/supabase/tests/project_translation_base_with_roles.sql"
 "${PSQL[@]}" -d "$DB" -f "$ROOT/supabase/tests/project_progress_article_coverage.sql"
 "${PSQL[@]}" -d "$DB" -f "$ROOT/supabase/tests/studio_insert_commentary.sql"
+"${PSQL[@]}" -d "$DB" -f "$ROOT/supabase/tests/revoke_collaborator_access.sql"
 echo "Schema and RLS smoke test passed."

@@ -98,6 +98,7 @@ export function projectAccessFor(membership: { role?: unknown; access_level?: un
   return {
     level,
     permissions,
+    isMember: membership !== null,
     isOwner: level === "owner",
     isAdmin: level === "owner" || level === "admin",
     canEditProject: canEditProjectSettings(membership?.role, membership?.access_level),
