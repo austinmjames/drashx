@@ -2,6 +2,11 @@
 
 Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [ROADMAP.md](ROADMAP.md) and the linked milestone specs. This log separates production releases from work that still needs a release or follow-up. Add entries newest first, with PR links, what changed, and how it was verified. Do not include private deployment credentials or user data.
 
+## December 16, 2026
+
+### Prepared for release
+- Fixed the Add commentary editor opening above a scrolled list. Cancel restores the list position and focus; the original insertion position is preserved. Awaiting isolated staging and release. (#245)
+
 ## December 15, 2026
 
 ### Prepared for release

@@ -1,5 +1,8 @@
 import { loadAccountShell } from "@/lib/account-shell";
 import { Suspense } from "react";
+import { parseResumeVerse } from "@/lib/reader-resume";
+import { readerResumeCookie } from "@/lib/project-resume";
+import { currentUser } from "@/lib/supabase/server";
 import { RememberProject } from "@/app/components/remember-project";
 import { RedirectSuccessToast } from "@/app/components/action-toast";
 import { StatusNotice } from "@/app/components/status-notice";
@@ -15,7 +18,7 @@ export default function ProjectCommentaryPage(props:{params:Promise<CommentaryRo
 }
 async function ProjectCommentary({params,searchParams}:{params:Promise<CommentaryRoute>;searchParams:Promise<ChapterQuery>}) {
   const [route,query]=await Promise.all([params,searchParams]);
-  const [data, account] = await Promise.all([loadProjectChapterContent(route,query),loadAccountShell()]);
+  const [data, account, {user}] = await Promise.all([loadProjectChapterContent(route,query),loadAccountShell(),currentUser()]);
   const requestedCommentary = typeof query.commentary === "string" && /^[1-9]\d{0,14}$/.test(query.commentary) ? query.commentary : undefined;
   return <main className="flex w-full min-w-0 flex-1 flex-col">
     <RememberProject cookie={data.cookie} project={route.slug} book={data.chapter.slug} chapter={data.chapter.chapter} verse={data.selection?.verse} continuous/>
@@ -26,6 +29,7 @@ async function ProjectCommentary({params,searchParams}:{params:Promise<Commentar
       focusCommentary={requestedCommentary}
       introductions={data.introductionPanel} initialKey={`${data.chapter.slug}:${data.chapter.chapter}`} reader={
       <Reader naming={account.readerNaming} initial={data.chapter} highlight={data.highlight} project={route.slug}
+        resumeVerse={parseResumeVerse(query.resume)} positionCookie={user ? readerResumeCookie(user.id) : undefined}
         numbering={data.numbering} english={data.english} verseStart={data.verseStart} introduction={data.fallbackIntro} hasIntroductions={Boolean(data.introductionPanel)}/>
     }/>
     </LiveCommentaryOrder>

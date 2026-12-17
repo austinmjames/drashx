@@ -18,8 +18,8 @@ function session(id) {
   return "base64-" + enc({ access_token: access, refresh_token: "fixture", expires_at: expires, user: user(id) });
 }
 const notes = [
-  { id:101, verse_id:1, title:"One", body:"First existing note." },
-  { id:102, verse_id:1, title:"Two", body:"Second existing note." },
+  { id:101, verse_id:1, title:"One", body:"First existing note. ".repeat(100) },
+  { id:102, verse_id:1, title:"Two", body:"Second existing note. ".repeat(100) },
 ].map(note => ({ ...note, author_id: editor, kind: "lemma", body_doc: null, commentary_footnotes: [], project_commentary_discussions: [] }));
 const inserts = [];
 const sampleArticles = [
@@ -93,7 +93,7 @@ try {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH ?? (await bundled.executablePath()), args: bundled.args });
   const route = base + "/projects/" + project.slug + "/commentary/genesis/1";
   for (const [width, id] of [[390, editor], [1280, editor], [1280, viewer]]) {
-    const context = await browser.newContext({ viewport: { width, height: 900 }, hasTouch: width < 768 });
+    const context = await browser.newContext({ viewport: { width, height: 900 }, hasTouch: width < 768, reducedMotion: "reduce" });
     await context.addCookies([{ name: "sb-127-auth-token", value: session(id), url: base }]);
     const page = await context.newPage();
     page.setDefaultTimeout(12000);
@@ -164,6 +164,43 @@ try {
     const target = await insertionRow.getByRole("button").boundingBox();
     assert.ok(row && row.height <= 26 && target && target.width >= 44 && target.height >= 44,
       `Compact spacing should retain a 44 px target (${JSON.stringify({row,target})})`);
+    // The add control can be far below the first screen on a busy verse.
+    // On open, its full-panel editor must cover the current viewport, not scroll away above it.
+    await scope.getByRole("button", { name: "View more", exact: true }).first().click();
+    await scope.getByRole("button", { name: "View more", exact: true }).first().click();
+    const scrolledInsert = scope.getByRole("button", { name: "Add commentary after the last note" });
+    await scrolledInsert.scrollIntoViewIfNeeded();
+    if (width >= 768) await scrolledInsert.focus();
+    const before = await scope.evaluate(el => el.scrollTop);
+    assert.ok(before > 100, `Long fixture must scroll before insertion (got ${before})`);
+    const priorInserts = inserts.length;
+    if (width < 768) await scrolledInsert.tap();
+    else await scrolledInsert.press("Enter");
+    await editorPane.waitFor();
+    const visibleEditor = await editorPane.evaluate(el => {
+      const panel = el.closest(".studio-commentary-surface");
+      const bounds = panel.getBoundingClientRect();
+      const top = Math.max(bounds.top + 12, 12);
+      const hit = document.elementFromPoint(bounds.left + bounds.width / 2, top);
+      return { scrollTop: panel.scrollTop, editorAtTop: el.contains(hit) };
+    });
+    assert.deepEqual(visibleEditor, { scrollTop: 0, editorAtTop: true }, "Editor must replace the scrolled list visibly");
+    const commentaryText = editorPane.getByRole("textbox", { name: "Commentary", exact: true });
+    await commentaryText.fill("Long editor text. ".repeat(300));
+    const canScroll = await editorPane.evaluate(el => {
+      const end = el.scrollHeight - el.clientHeight;
+      el.scrollTop = end;
+      const down = el.scrollTop;
+      el.scrollTop = 0;
+      return end > 0 && down > 0 && el.scrollTop === 0;
+    });
+    assert.ok(canScroll, "The editor must scroll independently in both directions");
+    page.once("dialog", dialog => dialog.accept());
+    await editorPane.getByRole("button", { name: "Cancel", exact: true }).click();
+    await editorPane.waitFor({ state: "hidden" });
+    await page.waitForFunction(() => document.activeElement?.getAttribute("aria-label") === "Add commentary after the last note");
+    assert.ok(Math.abs(await scope.evaluate(el => el.scrollTop) - before) <= 2);
+    assert.equal(inserts.length, priorInserts);
     if (width < 768) { await page.getByRole("button", { name: "Close commentary", exact: true }).click(); await verse(2); }
     if (width < 768) {
       await compose(page.getByRole("button", { name: "Add commentary", exact:true }), "My first note");
