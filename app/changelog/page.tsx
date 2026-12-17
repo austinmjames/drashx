@@ -36,7 +36,7 @@ export default function ChangelogPage() {
             <article aria-labelledby={release.version} className="grid gap-3 rounded-3xl bg-md-surface-container p-5 sm:p-7">
               <p className="flex flex-wrap items-center gap-3 text-sm text-fg-secondary">
                 <span className="rounded-full bg-md-secondary-container px-3 py-1 font-semibold text-md-on-secondary-container">{release.version}</span>
-                <time dateTime={release.date}>{release.displayDate}</time>
+                <time dateTime={"publishedAt" in release ? release.publishedAt : release.date}>{release.displayDate}</time>
               </p>
               <h2 id={release.version} className="text-2xl font-semibold">{release.title}</h2>
               <p>{release.summary}</p>
