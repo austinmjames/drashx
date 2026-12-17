@@ -82,7 +82,7 @@ export function StudioActionForm({ action, children, confirm, reset = false, clo
   </form>;
 }
 
-type EditorProps = {translationBase?: ProjectTranslationBase; firstEditEdition?: string; action: Action; searchArticles?: (query:string) => ReturnType<typeof findCommentaryArticles>; verse: number; op: "translation" | "commentary"; title?: string;
+type EditorProps = {adminEditConfirmed?: boolean; translationBase?: ProjectTranslationBase; firstEditEdition?: string; action: Action; searchArticles?: (query:string) => ReturnType<typeof findCommentaryArticles>; verse: number; op: "translation" | "commentary"; title?: string;
   entry?: number; document?: CommentaryNode; value?: string; style?: string; end?: number; endChoices?: {value: number; label: string}[];
   footnotes: StudioFootnote[]; label: string; open?: boolean; edited?: boolean; hideTrigger?: boolean; lockFullPanel?: boolean; placement?: CommentaryPlacement; positionNeedsChoice?: boolean; composerHeader?: ReactNode; onPositionConflict?: () => void; onDismiss?: (result?: StudioResult) => void };
 
@@ -165,7 +165,7 @@ export function StudioEditor({ children, ...props }: EditorProps & { children?: 
   </div>;
 }
 
-function StudioEditorForm({ action, searchArticles, verse, op, title, entry, document, value, style, end, endChoices, footnotes, edited, hideTrigger, fullPanel, translationBase, lockFullPanel, positionNeedsChoice, placement, toggleFullPanel, onResult, onCancel }:
+function StudioEditorForm({ action, adminEditConfirmed, searchArticles, verse, op, title, entry, document, value, style, end, endChoices, footnotes, edited, hideTrigger, fullPanel, translationBase, lockFullPanel, positionNeedsChoice, placement, toggleFullPanel, onResult, onCancel }:
   EditorProps & { fullPanel: boolean; toggleFullPanel: () => void; onResult: (result: StudioResult) => void; onCancel?: () => void }) {
   const translation = op === "translation";
   const [pending, transition] = useTransition();
@@ -224,6 +224,7 @@ function StudioEditorForm({ action, searchArticles, verse, op, title, entry, doc
     event.preventDefault();
     const form = event.currentTarget;
     const data = new FormData(form);
+    if (adminEditConfirmed) data.set("adminEditConfirmed", "1");
     if(submitting.current || positionNeedsChoice) return;
     data.set("op", op);
     if (placement && !translation && entry == null) {

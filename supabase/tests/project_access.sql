@@ -50,16 +50,69 @@ do $$ begin
     then raise exception 'Custom translation update failed'; end if;
 end $$;
 select set_config('request.jwt.claim.sub','55555555-5555-4555-8555-555555555555',true);
-update public.commentaries set body='Moderated commentary' where title='Permission note';
-update public.project_commentary_discussions set body='Moderated reply',resolved_at=null where body='Consultant edit';
-do $$ begin
-  if not exists(select 1 from public.commentaries where body='Moderated commentary')
-    or not exists(select 1 from public.project_commentary_discussions where body='Moderated reply' and resolved_at is null)
-    then raise exception 'Project admin moderation failed'; end if;
+do $$ declare
+ note_id bigint:=(select id from public.commentaries where title='Permission note');
+ pid bigint:=current_setting('drashx.access_fixture')::bigint;
+ v bigint:=(select id from public.verses where osis_id='Gen.1.1');
+ other_id bigint;
+begin
+ perform public.studio_save_commentary(pid,v,note_id,'lemma','Permission note','Admin revised commentary','{"type":"doc"}',null,'[]');
+ update public.project_commentary_discussions set body='Admin revised reply', resolved_at=null where body='Consultant edit';
+ if not exists(select 1 from public.commentaries where id=note_id and body='Admin revised commentary'
+   and author_id='22222222-2222-4222-8222-222222222222') then raise exception 'Admin edit changed or failed to preserve commentary authorship'; end if;
+ if not exists(select 1 from public.project_commentary_discussions where body='Admin revised reply' and resolved_at is null
+   and author_id='44444444-4444-4444-8444-444444444444') then raise exception 'Admin reply editing or original attribution failed'; end if;
+ other_id:=public.studio_save_commentary(pid,v,null,'lemma','Admin own note','Admin authored','{"type":"doc"}',null,'[]');
+ perform public.studio_reorder_commentary(pid,v,array[other_id,note_id]);
+ if (select array_agg(id order by sort_order,id) from public.commentaries where project_id=pid and verse_id=v)
+   is distinct from array[other_id,note_id] then raise exception 'Admin mixed-author reorder failed'; end if;
 end $$;
+
+reset role;
+-- The existing author can still edit after a role change. Create is separate.
+update public.project_members set role='viewer',access_level='read_only',permissions='{}'
+where project_id=current_setting('drashx.access_fixture')::bigint
+  and user_id in ('22222222-2222-4222-8222-222222222222','44444444-4444-4444-8444-444444444444');
+set local role authenticated;
+select set_config('request.jwt.claim.sub','22222222-2222-4222-8222-222222222222',true);
+do $$ declare
+ pid bigint:=current_setting('drashx.access_fixture')::bigint;
+ v bigint:=(select id from public.verses where osis_id='Gen.1.1');
+ n bigint:=(select id from public.commentaries where project_id=pid and title='Permission note');
+ f jsonb:='[{"sort_order":1,"body":"Owned footnote"}]';
+begin
+ perform public.studio_save_commentary(pid,v,n,'lemma','Permission note','Edited by original author','{"type":"doc"}',null,f);
+ perform public.studio_save_commentary(pid,v,n,'lemma','Permission note','Edited by original author','{"type":"doc"}',null,
+   '[{"sort_order":1,"body":"Updated owned footnote"}]');
+ if not exists (select 1 from public.commentaries where id=n and body='Edited by original author') or not exists (
+   select 1 from public.commentary_footnotes where commentary_id=n and body='Updated owned footnote'
+ ) then raise exception 'Existing commentary edit or footnotes failed'; end if;
+ begin
+   perform public.studio_save_commentary(pid,v,null,'lemma','Not authorized','Not authorized','{"type":"doc"}',null,'[]');
+   raise exception 'Viewer unexpectedly can post a new commentary';
+ exception when insufficient_privilege then null; end;
+end $$;
+select set_config('request.jwt.claim.sub','44444444-4444-4444-8444-444444444444',true);
+update public.project_commentary_discussions set body='Edited after role change' where body='Admin revised reply';
+do $$ begin
+ if not exists(select 1 from public.project_commentary_discussions where body='Edited after role change')
+   then raise exception 'Existing reply edit failed after role change'; end if;
+end $$;
+reset role;
+select set_config('request.jwt.claim.sub','',true);
+delete from public.project_members
+where project_id=current_setting('drashx.access_fixture')::bigint and user_id='22222222-2222-4222-8222-222222222222';
+set local role authenticated;
+select set_config('request.jwt.claim.sub','22222222-2222-4222-8222-222222222222',true);
+do $$ begin
+ if private.can_edit_verse_post(current_setting('drashx.access_fixture')::bigint,(select auth.uid()))
+   or exists(select 1 from public.commentaries where title='Permission note')
+   then raise exception 'Former collaborator retains commentary access'; end if;
+end $$;
+select set_config('request.jwt.claim.sub','55555555-5555-4555-8555-555555555555',true);
 delete from public.commentaries where title='Permission note';
 do $$ begin
-  if exists(select 1 from public.project_commentary_discussions where body='Moderated reply')
+  if exists(select 1 from public.project_commentary_discussions where body='Edited after role change')
     then raise exception 'Admin thread removal failed'; end if;
 end $$;
 rollback;

@@ -4,6 +4,7 @@ import { Ellipsis, MessageCircleQuestion, Pencil } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, type ComponentProps, type ReactNode } from "react";
 import { CommentaryMoveButtons } from "./commentary-order";
+import { OtherAuthorEditDialog } from "./other-author-edit-dialog";
 import { StudioEditor } from "./studio-editor";
 
 const menuItem = "flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-start text-sm font-medium hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring";
@@ -22,6 +23,7 @@ export function CommentaryCard({ id, orderId, avatar, heading, body, replies, ac
   opinionHref?: string;
 }) {
   const [open, setOpen] = useState(false);
+  const [confirmEdit, setConfirmEdit] = useState(false);
   const [editing, setEditing] = useState(false);
   const control = useRef<HTMLButtonElement>(null);
   const wrap = useRef<HTMLDivElement>(null);
@@ -61,7 +63,7 @@ export function CommentaryCard({ id, orderId, avatar, heading, body, replies, ac
           onClick={() => setOpen(value => !value)}><Ellipsis aria-hidden="true" className="size-5" /></button>
         {open && <div ref={popup} id={popupId} role="dialog" aria-label="Commentary actions"
           className="absolute end-0 top-full z-20 mt-1 grid w-52 max-w-[75vw] gap-1 rounded-2xl bg-md-dialog ring-1 ring-border-subtle p-1.5 shadow-lg">
-          {editor && <button type="button" className={menuItem} onClick={() => { setOpen(false); setEditing(true); }}>
+          {editor && <button type="button" className={menuItem} onClick={() => { setOpen(false); if (editor.adminEditConfirmed) setConfirmEdit(true); else setEditing(true); }}>
             <Pencil aria-hidden="true" className="size-4 shrink-0" /> Edit commentary
           </button>}
           {opinionHref && <Link href={opinionHref} className={menuItem} onClick={() => setOpen(false)}>
@@ -71,6 +73,9 @@ export function CommentaryCard({ id, orderId, avatar, heading, body, replies, ac
         </div>}
       </div>}</div>
     </header>
+    {confirmEdit && <OtherAuthorEditDialog kind="commentary"
+      onCancel={() => { setConfirmEdit(false); requestAnimationFrame(() => control.current?.focus()); }}
+      onContinue={() => { setConfirmEdit(false); setEditing(true); }} />}
     {heading}
     {editing && editor ? <StudioEditor {...editor} open hideTrigger onDismiss={() => {
       setEditing(false);
