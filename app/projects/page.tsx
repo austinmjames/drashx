@@ -5,20 +5,23 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { NotConfigured } from "@/app/components/not-configured";
+import { RedirectSuccessToast } from "@/app/components/action-toast";
 import { PROJECT_ACCESS_LABELS, projectAccessFor } from "@/lib/project-access";
 import { loadOwnProjectMemberships } from "@/lib/project-membership";
 import { supabaseEnv } from "@/lib/supabase/env";
 import { currentUser } from "@/lib/supabase/server";
 
-export default function ProjectsPage() {
+export default function ProjectsPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   return (
     <Suspense fallback={<ProjectLoading view="list" />}>
-      <ProjectList />
+      <ProjectList searchParams={searchParams} />
     </Suspense>
   );
 }
 
-async function ProjectList() {
+async function ProjectList({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  // Claude (#278): confirmation after leaving a project.
+  const { left } = await searchParams;
   if (!supabaseEnv().configured) {
     return (
       <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 px-4 py-8 sm:px-6 sm:py-16">
@@ -47,6 +50,7 @@ async function ProjectList() {
 
   return (
     <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 px-4 py-8 sm:px-6 sm:py-16">
+      {left === "1" ? <RedirectSuccessToast message="You left the project. Your contributions stay." parameter="left" /> : null}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-semibold">Projects</h1>
         <Link

@@ -168,6 +168,26 @@ export async function changeMemberRole(formData: FormData) {
   redirect(`${path}?accessSaved=1#project-people`);
 }
 
+/**
+ * Claude (#278): a non-owner member leaves and keeps all of their contributions.
+ * The leave_project function re-checks membership and refuses owners server-side;
+ * it has no option to remove work.
+ */
+export async function leaveProject(formData: FormData) {
+  const { supabase } = await requireEditorClient();
+  const slug = formData.get("slug");
+  if (typeof slug !== "string" || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) redirect("/projects");
+  const path = `/projects/${slug}`;
+  const { data: project } = await supabase.from("projects").select("id").eq("slug", slug).maybeSingle();
+  if (!project) redirect("/projects?error=missing");
+
+  const { error } = await supabase.rpc("leave_project", { p_project_id: project.id });
+  if (error) redirect(`${path}?leaveError=${error.message === "owners must transfer ownership before leaving" ? "owner" : "failed"}#project-leave`);
+  revalidatePath("/projects");
+  revalidatePath(path);
+  redirect("/projects?left=1");
+}
+
 export async function removeMember(formData: FormData) {
   const { supabase, userId: ownerId, projectId, path } = await requireAccessOwner(formData);
   const userId = String(formData.get("userId") ?? "");

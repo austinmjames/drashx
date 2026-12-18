@@ -18,6 +18,7 @@ import {
   changeMemberRole,
   inviteMember,
   removeMember,
+  leaveProject,
   revokeInvite,
   renameProject,
   updateProjectDescription,
@@ -26,6 +27,7 @@ import {
 import { hasComplimentaryProjectPro } from "@/lib/project-plan";
 import { PROJECT_ACCESS_LABELS, projectAccessFor } from "@/lib/project-access";
 import { loadProjectMembership } from "@/lib/project-membership";
+import { OWNER_LEAVE_MESSAGE, leaveErrorMessage } from "@/lib/leave-project";
 import { projectPassageHref } from "@/lib/project-passage";
 import { CopyLink } from "@/app/components/copy-link";
 import { NotConfigured } from "@/app/components/not-configured";
@@ -112,6 +114,8 @@ async function ProjectDetail({
     : error === "invalid" ? "Enter a project name."
     : error === "description" ? "The description could not be saved. Try again."
     : "The change could not be saved. Try again.";
+  // Claude (#278): leave-project state.
+  const leaveNotice = leaveErrorMessage(query.leaveError);
   const memberError = error === "role" || error === "member-save";
   const memberMessage = error === "role" ? "Choose a valid access level." : "Could not change this collaborator’s access. Refresh and try again.";
 
@@ -254,6 +258,26 @@ async function ProjectDetail({
             );
           })}
         </ul>
+        {/* Claude (#278): Leave project. Owners must transfer ownership first (#236). */}
+        <div id="project-leave" className="grid scroll-mt-24 gap-2">
+          {leaveNotice ? <StatusNotice tone="error">{leaveNotice}</StatusNotice> : null}
+          {leaveNotice ? <RedirectErrorToast message={leaveNotice} parameter="leaveError" /> : null}
+          {isOwner ? (
+            (members ?? []).length > 1 ? <p className="text-sm leading-6 text-fg-secondary">{OWNER_LEAVE_MESSAGE}</p> : null
+          ) : (
+            <details className="rounded-2xl bg-md-surface-container">
+              <summary className="min-h-11 cursor-pointer rounded-2xl px-3 py-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-focus-ring">Leave project</summary>
+              <div className="grid gap-3 px-3 pb-3 text-sm leading-6">
+                <p>You’ll lose access to this project. Your commentary, replies, articles and translation edits stay in the manuscript with your name on them.</p>
+                <form action={leaveProject}>
+                  <input type="hidden" name="slug" value={project.slug} />
+                  <PendingSubmitButton pendingLabel="Leaving project…"
+                    className="min-h-11 rounded-lg px-3 font-medium text-status-error hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring">Leave project</PendingSubmitButton>
+                </form>
+              </div>
+            </details>
+          )}
+        </div>
       </section>
 
       {isOwner ? (
