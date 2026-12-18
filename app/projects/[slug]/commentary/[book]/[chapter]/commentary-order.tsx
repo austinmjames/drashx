@@ -13,6 +13,21 @@ import { useLiveCommentaryOrder } from "./order-live";
 import type { StudioResult } from "./studio-actions";
 
 type Step = -1 | 1;
+
+/**
+ * Bring `target` into view by scrolling only the commentary pane. Unlike
+ * `scrollIntoView`, this never scrolls ancestors such as the window, which on
+ * mobile moved the reader behind the commentary sheet after saving (#275).
+ */
+function revealWithinPane(target: HTMLElement) {
+  const pane = target.closest<HTMLElement>(".studio-commentary-surface");
+  if (!pane) return;
+  const paneBox = pane.getBoundingClientRect();
+  const box = target.getBoundingClientRect();
+  if (box.top < paneBox.top) pane.scrollTop += box.top - paneBox.top;
+  else if (box.bottom > paneBox.bottom) pane.scrollTop += Math.min(box.bottom - paneBox.bottom, box.top - paneBox.top);
+}
+
 const OrderContext = createContext<{ ids: number[]; saving: boolean; move: (id: number, step: Step) => void } | null>(null);
 
 function CommentaryInsertButton({ index, count, placement, saving, onInsert }: {
@@ -73,7 +88,7 @@ export function CommentaryOrder({ items, verse, canEdit, canAdd = canEdit, endCh
     if (!target) return;
     savedId.current = undefined;
     target.focus({ preventScroll: true });
-    target.scrollIntoView({ block: "nearest" });
+    revealWithinPane(target);
   }, [signature]);
 
   function addAt(placement: CommentaryPlacement, button: HTMLButtonElement) {
@@ -138,7 +153,7 @@ export function CommentaryOrder({ items, verse, canEdit, canAdd = canEdit, endCh
         const enabled = (delta: number) => card.querySelector<HTMLButtonElement>(`[data-commentary-move="${delta}"]:not(:disabled)`);
         const button = enabled(step) ?? enabled(-step);
         button?.focus({ preventScroll: true });
-        button?.scrollIntoView({ block: "nearest" });
+        if (button) revealWithinPane(button);
       });
     }
     pending.current = true;

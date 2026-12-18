@@ -2,6 +2,11 @@
 
 Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [ROADMAP.md](ROADMAP.md) and the linked milestone specs. This log separates production releases from work that still needs a release or follow-up. Add entries newest first, with PR links, what changed, and how it was verified. Do not include private deployment credentials or user data.
 
+## December 18, 2026
+
+### Prepared for release
+- Mobile commentary: after posting or moving a note, the pane now reveals the note by scrolling only the commentary pane, so the reader behind the sheet no longer moves up a chapter. Typecheck and lint pass. Still open: the Edit/Delete failure is not reproduced, and a physical iPhone/WebKit pass on isolated staging is required before release. (#275)
+
 ## December 17, 2026
 
 ### Prepared for release
