@@ -27,7 +27,7 @@ import {
 import { hasComplimentaryProjectPro } from "@/lib/project-plan";
 import { PROJECT_ACCESS_LABELS, projectAccessFor } from "@/lib/project-access";
 import { loadProjectMembership } from "@/lib/project-membership";
-import { OWNER_LEAVE_MESSAGE, leaveErrorMessage, leaveRemoveWorkEnabled, parseLeavePreview } from "@/lib/leave-project";
+import { OWNER_LEAVE_MESSAGE, leaveErrorMessage } from "@/lib/leave-project";
 import { projectPassageHref } from "@/lib/project-passage";
 import { CopyLink } from "@/app/components/copy-link";
 import { NotConfigured } from "@/app/components/not-configured";
@@ -114,12 +114,8 @@ async function ProjectDetail({
     : error === "invalid" ? "Enter a project name."
     : error === "description" ? "The description could not be saved. Try again."
     : "The change could not be saved. Try again.";
-  // Claude (#278): leave-project state. The remove-my-work preview is read-only (dry run).
+  // Claude (#278): leave-project state.
   const leaveNotice = leaveErrorMessage(query.leaveError);
-  const removeWorkEnabled = leaveRemoveWorkEnabled();
-  const leavePreview = !isOwner && removeWorkEnabled
-    ? parseLeavePreview((await supabase.rpc("leave_project", { p_project_id: project.id, p_remove_work: true, p_dry_run: true })).data)
-    : null;
   const memberError = error === "role" || error === "member-save";
   const memberMessage = error === "role" ? "Choose a valid access level." : "Could not change this collaborator’s access. Refresh and try again.";
 
@@ -275,32 +271,9 @@ async function ProjectDetail({
                 <p>You’ll lose access to this project. Your commentary, replies, articles and translation edits stay in the manuscript with your name on them.</p>
                 <form action={leaveProject}>
                   <input type="hidden" name="slug" value={project.slug} />
-                  <input type="hidden" name="mode" value="keep" />
                   <PendingSubmitButton pendingLabel="Leaving project…"
                     className="min-h-11 rounded-lg px-3 font-medium text-status-error hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring">Leave project</PendingSubmitButton>
                 </form>
-                {leavePreview ? (
-                  <details className="rounded-xl bg-surface">
-                    <summary className="min-h-11 cursor-pointer rounded-xl px-3 py-3 font-medium focus-visible:outline-2 focus-visible:outline-focus-ring">Leave and remove my work</summary>
-                    <form action={leaveProject} className="grid gap-3 px-3 pb-3">
-                      <input type="hidden" name="slug" value={project.slug} />
-                      <input type="hidden" name="mode" value="remove" />
-                      <p>This can’t be undone. It removes only work recorded as yours, and never the project or anyone else’s work.</p>
-                      <ul className="grid list-disc gap-1 ps-5">
-                        <li>{leavePreview.commentariesRemoved} commentary notes and {leavePreview.repliesRemoved} replies removed.</li>
-                        <li>{leavePreview.commentariesPlaceholdered + leavePreview.introNotesPlaceholdered} notes that others replied to are replaced with a neutral placeholder so their replies stay.</li>
-                        <li>{leavePreview.introNotesRemoved} introduction notes removed.</li>
-                        <li>Not removed: {leavePreview.translationsNotRemoved} translation verses you last edited, and all introduction articles, because the earlier authors aren’t recorded.</li>
-                      </ul>
-                      <label className="flex min-h-11 items-start gap-3">
-                        <input type="checkbox" name="confirmRemove" value="yes" required className="mt-1 size-5 shrink-0" />
-                        <span>I understand this permanently removes my work listed above.</span>
-                      </label>
-                      <PendingSubmitButton pendingLabel="Leaving and removing work…"
-                        className="min-h-11 w-fit rounded-lg px-3 font-medium text-status-error hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring">Leave and remove my work</PendingSubmitButton>
-                    </form>
-                  </details>
-                ) : null}
               </div>
             </details>
           )}

@@ -5,7 +5,7 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 ## December 18, 2026
 
 ### Prepared for release
-- Added Leave project for accepted non-owner members (#278). Leaving keeps all contributions and attribution. A separate **Leave and remove my work** option previews and removes only recorded personal commentary, replies and introduction notes; notes others replied to become a neutral placeholder, and translation text and introduction articles are reported as not removed because authorship isn't recorded. Owners cannot leave until an ownership transfer is accepted (#236). The remove option is off until `DRASHX_ENABLE_LEAVE_REMOVE_WORK=1`, pending the policy wording in #281. Adds migration `20261218003500_leave_project.sql`, which is not yet applied anywhere; schema tests pass on a local disposable database. Hosted staging, mobile and desktop checks are still required.
+- Added Leave project for accepted non-owner members (#278, first slice). Leaving revokes access and keeps all contributions and attribution; the database function has no option to remove work, and a regression test enforces that. Owners cannot leave until an ownership transfer is accepted (#236). "Leave and remove my work" is not included; it waits on the policy wording in #281 and on recording authorship for articles and translations. Adds migration `20261218003500_leave_project.sql`, which is not applied anywhere; schema tests pass on a local disposable database. Hosted staging, mobile and desktop checks and the build are still required.
 
 ## December 17, 2026
 
