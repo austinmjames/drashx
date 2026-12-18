@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { emptyDraft, httpsProfileUrl, profileInterests, profilePreview } from "../lib/public-profile";
+import { emptyDraft, httpsProfileUrl, profileInterests, profilePreview, publicProfileHref } from "../lib/public-profile";
 import { profileLanguages, profileTradition } from "../lib/profile-options";
 assert.deepEqual(profileLanguages.slice(0,3).map(([,name])=>name),["English","Hebrew","Arabic"]);
 const other=profileLanguages.slice(3).map(([,name])=>name);
@@ -14,4 +14,8 @@ assert.equal(httpsProfileUrl("javascript:alert(1)"),null);
 assert.equal(httpsProfileUrl("https://name:password@example.test"),null);
 const preview=profilePreview({...emptyDraft,religion:"Judaism",denomination:"Orthodox",project_titles:["Hidden title"]});
 assert.equal(preview.religion,"");assert.equal(preview.denomination,"");assert.deepEqual(preview.projects,[]);
+assert.equal(publicProfileHref({...emptyDraft, handle:"draft-author"}),null);
+assert.equal(publicProfileHref({...emptyDraft, handle:"draft-author", published:true}),null);
+assert.equal(publicProfileHref({...emptyDraft, handle:"austin-writes", published:true, publication_consent_at:"2026-12-17"}),"/people/austin-writes");
+assert.equal(publicProfileHref({...emptyDraft, handle:"invalid/handle", published:true, publication_consent_at:"2026-12-17"}),null);
 console.log("Verified private profile controls, dependent religion options, interests and language ordering.");

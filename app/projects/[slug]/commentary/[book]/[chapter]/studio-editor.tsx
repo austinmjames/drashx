@@ -8,6 +8,7 @@ import StarterKit from "@tiptap/starter-kit";
 import { Bold, Braces, ChevronDown, FilePenLine, Italic, List, Maximize2, Minimize2, Pencil, Save, Settings, Underline, X } from "lucide-react";
 import { useEffect, useId, useRef, useState, useTransition, type FormEvent, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
+import { useCommentaryRefresh } from "./commentary-refresh";
 import { accountButtonClass, accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
 import { Skeleton } from "@/app/components/skeleton";
 import { showActionToast } from "@/app/components/action-toast";
@@ -16,6 +17,7 @@ import { studioEditorDocument, type StudioFootnote } from "@/lib/studio-document
 import type { CommentaryPlacement } from "@/lib/commentary-placement";
 import type { CommentaryNode } from "@/lib/commentary-document";
 import { ArticleReferencePicker } from "./article-reference-picker";
+import { referenceIconButton, ReferenceToolContents } from "./reference-toolbar-icons";
 import { parseArticleReference } from "@/lib/article-reference";
 import type { findCommentaryArticles } from "./article-reference-actions";
 import type { StudioResult } from "./studio-actions";
@@ -58,6 +60,7 @@ export function StudioActionForm({ action, children, confirm, reset = false, clo
   const [state, setState] = useState<StudioResult>();
   const [pending, transition] = useTransition();
   const router = useRouter();
+  const refreshCommentary = useCommentaryRefresh();
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (confirm && !window.confirm(confirm)) return;
@@ -71,7 +74,9 @@ export function StudioActionForm({ action, children, confirm, reset = false, clo
           if (reset) form.reset();
           if (closeOnSave) { const details = form.closest("details"); details?.removeAttribute("open"); details?.querySelector("summary")?.focus(); }
           showActionToast(result.message);
-          router.refresh();
+          if (refreshCommentary) {
+            await refreshCommentary().catch(() => showActionToast("Saved. Reload this page to refresh the commentary.", "error"));
+          } else router.refresh();
         } else setState(result);
       } catch { setState({ ok: false, message: "The change could not be saved. Try again." }); }
     });
@@ -168,6 +173,7 @@ export function StudioEditor({ children, ...props }: EditorProps & { children?: 
 function StudioEditorForm({ action, adminEditConfirmed, searchArticles, verse, op, title, entry, document, value, style, end, endChoices, footnotes, edited, hideTrigger, fullPanel, translationBase, lockFullPanel, positionNeedsChoice, placement, toggleFullPanel, onResult, onCancel }:
   EditorProps & { fullPanel: boolean; toggleFullPanel: () => void; onResult: (result: StudioResult) => void; onCancel?: () => void }) {
   const translation = op === "translation";
+  const refreshCommentary = useCommentaryRefresh();
   const [pending, transition] = useTransition();
   const submitting=useRef(false);
   const [text, setText] = useState(value ?? "");
@@ -242,15 +248,24 @@ function StudioEditorForm({ action, adminEditConfirmed, searchArticles, verse, o
       try {
         const result = await action(data);
         onResult(result);
-        if (result.ok) router.refresh();
+        if (result.ok) {
+          if (refreshCommentary && !translation) {
+            await refreshCommentary().catch(() => showActionToast("Saved. Reload this page to refresh the commentary.", "error"));
+          } else router.refresh();
+        }
       } catch { onResult({ ok: false, message: "The change could not be saved. Try again." }); } finally {submitting.current=false;}
     });
   }
 
   const ExpandIcon = fullPanel ? Minimize2 : Maximize2;
   const expandLabel = fullPanel ? "Restore editor size" : "Expand commentary editor";
-  const footnoteButton = <button type="button" title="Add footnote" className={`${accountSecondaryButtonClass} w-fit ${translation ? "" : "px-3"}`} disabled={!translation && !editor}
-    onMouseDown={event => event.preventDefault()} onClick={addFootnote}><Braces aria-hidden="true" className="size-4" /> Add footnote</button>;
+  const footnoteButton = <button type="button" aria-label="Add footnote"
+    title={translation ? "Add footnote" : undefined}
+    className={translation ? `${accountSecondaryButtonClass} w-fit` : referenceIconButton}
+    disabled={!translation && !editor} onMouseDown={event => event.preventDefault()} onClick={addFootnote}>
+    {translation ? <><Braces aria-hidden="true" className="size-4" /> Add footnote</>
+      : <ReferenceToolContents kind="footnote" label="Add footnote" />}
+  </button>;
 
   return <>
       <form onSubmit={submit} className={translation || fullPanel ? "grid min-w-0 gap-3" : "mt-2 grid min-w-0 gap-3 rounded-2xl border border-border-strong bg-surface p-3"}>

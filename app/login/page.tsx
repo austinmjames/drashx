@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
-import { LogIn, UserPlus } from "lucide-react";
-import { accountButtonClass, accountControlClass } from "@/app/components/account-fields";
+import { UserPlus } from "lucide-react";
 import { LegalFormError } from "@/app/components/legal-form-error";
 import { Skeleton } from "@/app/components/skeleton";
 import Link from "next/link";
 import { Suspense } from "react";
-import { login } from "@/app/actions/auth";
+import { LoginFields } from "./login-fields";
 import { NotConfigured } from "@/app/components/not-configured";
 import { safeNextPath } from "@/lib/slug";
 import { supabaseEnv } from "@/lib/supabase/env";
@@ -44,38 +43,10 @@ async function LoginForm({
           are accepted after you agree to the current Terms and Privacy Policy.
         </p>
       ) : null}
-      {error === "credentials" ? (
-        <LegalFormError>That email and password did not match.</LegalFormError>
-      ) : null}
       {error === "confirm-failed" ? (
         <LegalFormError>That confirmation link did not work. Log in if you already confirmed, or register again.</LegalFormError>
       ) : null}
-      <form action={login} className="flex flex-col gap-4">
-        <input type="hidden" name="next" value={next} />
-        <label className="flex flex-col gap-1 text-sm font-medium">
-          Email
-          <input
-            name="email"
-            type="email"
-            required
-            autoComplete="email"
-            className={accountControlClass}
-          />
-        </label>
-        <label className="flex flex-col gap-1 text-sm font-medium">
-          Password
-          <input
-            name="password"
-            type="password"
-            required
-            autoComplete="current-password"
-            className={accountControlClass}
-          />
-        </label>
-        <button type="submit" className={accountButtonClass}>
-          <LogIn aria-hidden="true" className="size-4" /> Log in
-        </button>
-      </form>
+      <LoginFields next={next} initialError={error === "credentials" ? "credentials" : null} />
       <p className="text-sm">
         <Link href={`/register?next=${encodeURIComponent(next)}`} className="inline-flex min-h-11 items-center gap-2 underline underline-offset-4">
           <UserPlus aria-hidden="true" className="size-4" /> Create an account

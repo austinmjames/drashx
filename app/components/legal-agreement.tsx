@@ -1,7 +1,10 @@
 import Link from "next/link";
 
 /** Unticked agreement control. The visible sentence is the required agreement. */
-export function LegalAgreement() {
+export function LegalAgreement({ checked, onCheckedChange }: {
+  checked?: boolean;
+  onCheckedChange?: (checked: boolean) => void;
+} = {}) {
   return (
     <div className="flex flex-col gap-2">
       <label className="flex min-h-11 items-start gap-3 py-1 text-sm leading-6">
@@ -10,6 +13,8 @@ export function LegalAgreement() {
           type="checkbox"
           value="yes"
           required
+          checked={checked}
+          onChange={onCheckedChange ? (event) => onCheckedChange(event.target.checked) : undefined}
           className="mt-1 size-4 shrink-0 accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
         />
         <span>

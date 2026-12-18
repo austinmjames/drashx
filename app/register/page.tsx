@@ -1,13 +1,10 @@
 import type { Metadata } from "next";
-import { LogIn, UserPlus } from "lucide-react";
+import { LogIn } from "lucide-react";
 import Link from "next/link";
-import { register } from "@/app/actions/auth";
-import { accountButtonClass, accountControlClass } from "@/app/components/account-fields";
-import { LegalAgreement } from "@/app/components/legal-agreement";
-import { LegalFormError } from "@/app/components/legal-form-error";
 import { NotConfigured } from "@/app/components/not-configured";
-import { safeNextPath } from "@/lib/slug";
 import { supabaseEnv } from "@/lib/supabase/env";
+import { signupNextPath, signupResultFromQuery } from "@/lib/signup-retry";
+import { RegistrationForm } from "./registration-form";
 
 export const metadata: Metadata = { title: "Register · DrashX", robots: { index: false, follow: false } };
 
@@ -17,66 +14,14 @@ export default async function RegisterPage({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const params = await searchParams;
-  const error = typeof params.error === "string" ? params.error : "";
-  const next = safeNextPath(typeof params.next === "string" ? params.next : null);
-  const message =
-    error === "invalid"
-      ? "Use a real email and a password of at least 6 characters."
-      : error === "name"
-        ? "Enter your full name."
-        : error === "long"
-          ? "Use a full name of 80 characters or fewer."
-          : error && error !== "not-configured" && error !== "terms"
-            ? error
-            : null;
+  const next = signupNextPath(params.next);
+  const configured = supabaseEnv().configured;
 
   return (
     <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-6 px-4 py-8 sm:px-6 sm:py-16">
       <h1 className="font-display text-[28px] leading-[1.25] font-semibold">Register</h1>
-      {!supabaseEnv().configured ? <NotConfigured /> : null}
-      {error === "terms" ? (
-        <LegalFormError>Tick the box to agree to the Terms and Privacy Policy.</LegalFormError>
-      ) : null}
-      {message ? <LegalFormError>{message}</LegalFormError> : null}
-      <form action={register} className="flex flex-col gap-4">
-        <input type="hidden" name="next" value={next} />
-        <label className="flex flex-col gap-1 text-sm font-medium">
-          Full name
-          <input
-            name="full_name"
-            type="text"
-            required
-            autoComplete="name"
-            maxLength={80}
-            className={accountControlClass}
-          />
-        </label>
-        <label className="flex flex-col gap-1 text-sm font-medium">
-          Email
-          <input
-            name="email"
-            type="email"
-            required
-            autoComplete="email"
-            className={accountControlClass}
-          />
-        </label>
-        <label className="flex flex-col gap-1 text-sm font-medium">
-          Password
-          <input
-            name="password"
-            type="password"
-            required
-            minLength={6}
-            autoComplete="new-password"
-            className={accountControlClass}
-          />
-        </label>
-        <LegalAgreement />
-        <button type="submit" className={accountButtonClass}>
-          <UserPlus aria-hidden="true" className="size-4" /> Create account
-        </button>
-      </form>
+      {!configured ? <NotConfigured /> : null}
+      <RegistrationForm next={next} configured={configured} initial={signupResultFromQuery(params.error)}/>
       <p className="text-sm leading-6 text-fg-secondary">
         If email confirmation is on, you will get a message before you can log in. An invite
         addressed to this email is accepted after you agree to the current Terms and Privacy

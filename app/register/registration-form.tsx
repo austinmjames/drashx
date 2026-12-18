@@ -1,0 +1,99 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import { UserPlus } from "lucide-react";
+import { useEffect, useRef, useState, useTransition, type FormEvent } from "react";
+import { register, registerAttempt } from "@/app/actions/auth";
+import { accountButtonClass, accountControlClass } from "@/app/components/account-fields";
+import { LegalAgreement } from "@/app/components/legal-agreement";
+import { LegalFormError } from "@/app/components/legal-form-error";
+import { StatusNotice } from "@/app/components/status-notice";
+import type { SignupResult } from "@/lib/signup-retry";
+
+const messages = {
+  invalid: "Enter a valid email and a password of at least 6 characters.",
+  terms: "Tick the box to agree to the Terms and Privacy Policy.",
+  name: "Enter your full name.",
+  long: "Use a full name of 80 characters or fewer.",
+  unavailable: "We couldn’t complete signup. Try again in a moment.",
+  throttle: "Too many requests right now. Check your inbox and spam for an earlier confirmation before trying again in a few minutes.",
+  delivery: "We couldn’t send the confirmation email. Check that your address is correct and try again later.",
+} as const;
+
+export function RegistrationForm({ next, configured, initial }: { next: string; configured: boolean; initial: SignupResult }) {
+  const [result, setResult] = useState(initial);
+  const [seconds, setSeconds] = useState(initial.kind === "cooldown" ? initial.seconds : 0);
+  const router = useRouter();
+  const [navigating, setNavigating] = useState(false);
+  const [pending, start] = useTransition();
+  const submitting = useRef(false);
+  const notice = useRef<HTMLDivElement>(null);
+  const deadline = useRef(0);
+  useEffect(() => {
+    if (result.kind !== "cooldown") return;
+    const end = deadline.current || Date.now() + result.seconds * 1000;
+    deadline.current = end;
+    const timer = window.setInterval(() => {
+      const remaining = Math.max(0, Math.ceil((end - Date.now()) / 1000));
+      setSeconds(remaining);
+      if (!remaining) window.clearInterval(timer);
+    }, 250);
+    return () => window.clearInterval(timer);
+  }, [result]);
+  useEffect(() => {
+    if (result.kind !== "idle" && configured) notice.current?.focus({ preventScroll: true });
+  }, [result, configured]);
+
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!configured || submitting.current || navigating || seconds > 0) return;
+    submitting.current = true;
+    const data = new FormData(event.currentTarget);
+    start(async () => {
+      try {
+        const response = await registerAttempt(data);
+        if (response.kind === "navigate") {
+          setNavigating(true);
+          router.replace(response.href);
+          return;
+        }
+        const wait = response.kind === "cooldown" ? response.seconds : 0;
+        deadline.current = wait ? Date.now() + wait * 1000 : 0;
+        setSeconds(wait);
+        setResult(response);
+      } catch {
+        setResult({ kind: "unavailable" });
+      } finally {
+        submitting.current = false;
+      }
+    });
+  }
+
+  return <form action={register} onSubmit={submit} className="flex flex-col gap-4">
+    <input type="hidden" name="next" value={next} />
+    <div tabIndex={-1} ref={notice} className={result.kind === "idle" ? "hidden" : undefined}>
+      {result.kind === "cooldown" ? <StatusNotice tone="warning">
+        Check your inbox and spam for an earlier confirmation. If there’s no email, wait for the retry button before trying again.
+        {seconds === 0 && <span role="status" className="block">You can try again now.</span>}
+      </StatusNotice> : result.kind !== "idle" && configured ? <LegalFormError>{messages[result.kind]}</LegalFormError> : null}
+    </div>
+    <label className="flex flex-col gap-1 text-sm font-medium">
+      Full name
+      <input name="full_name" autoComplete="name" required maxLength={80} className={accountControlClass} />
+    </label>
+    <label className="flex flex-col gap-1 text-sm font-medium">
+      Email
+      <input name="email" type="email" autoComplete="email" required className={accountControlClass} />
+    </label>
+    <label className="flex flex-col gap-1 text-sm font-medium">
+      Password
+      <input name="password" type="password" autoComplete="new-password" required minLength={6} className={accountControlClass} />
+    </label>
+    <LegalAgreement />
+    <button type="submit" disabled={!configured || pending || navigating || seconds > 0} aria-busy={pending || navigating || undefined}
+      className={`${accountButtonClass} disabled:cursor-not-allowed disabled:opacity-70`}>
+      <UserPlus aria-hidden="true" className="size-4" />
+      {pending || navigating ? "Creating account…" : seconds > 0 ? <>Try again in <span aria-hidden="true">{seconds}s</span><span className="sr-only">after the cooldown</span></> : "Create account"}
+    </button>
+  </form>;
+}

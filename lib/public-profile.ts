@@ -48,6 +48,13 @@ export function httpsProfileUrl(input:string): string | null {
   }catch{return null;}
 }
 
+/** Link to the real public page only after the saved profile has consent. */
+export function publicProfileHref(draft: Pick<ProfileDraft, "published" | "publication_consent_at" | "handle">): string | null {
+  const { published, publication_consent_at, handle } = draft;
+  return published && publication_consent_at && handle && /^[a-z][a-z0-9-]{2,29}$/.test(handle)
+    ? `/people/${encodeURIComponent(handle)}` : null;
+}
+
 /** Only explicitly chosen public fields belong to a published response. */
 export function profilePreview(d:ProfileDraft) {
   return {

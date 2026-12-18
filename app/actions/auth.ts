@@ -6,6 +6,7 @@ import { agreedToLegal, legalAcceptanceMetadata, pathAfterAcceptance } from "@/l
 import { requestOrigin } from "@/lib/origin";
 import { normalizeFullName, profileSignupData } from "@/lib/profile";
 import { safeNextPath } from "@/lib/slug";
+import { signupFailure, signupNextPath, type SignupResult } from "@/lib/signup-retry";
 import { createClient } from "@/lib/supabase/server";
 
 function emailOf(formData: FormData) {
@@ -16,23 +17,22 @@ function passwordOf(formData: FormData) {
   return String(formData.get("password") ?? "");
 }
 
-export async function register(formData: FormData) {
+export async function registerAttempt(formData: FormData): Promise<SignupResult | { kind: "navigate"; href: string }> {
   const supabase = await createClient();
-  if (!supabase) redirect("/register?error=not-configured");
+  if (!supabase) return { kind: "unavailable" };
 
   const email = emailOf(formData);
   const password = passwordOf(formData);
-  const next = pathAfterAcceptance(String(formData.get("next") ?? ""));
-  const back = `/register?next=${encodeURIComponent(next)}`;
+  const next = signupNextPath(pathAfterAcceptance(String(formData.get("next") ?? "")));
   if (!email.includes("@") || password.length < 6) {
-    redirect(`${back}&error=invalid`);
+    return { kind: "invalid" };
   }
   if (!agreedToLegal(formData)) {
-    redirect(`${back}&error=terms`);
+    return { kind: "terms" };
   }
   const name = normalizeFullName(formData.get("full_name"));
   if ("error" in name) {
-    redirect(`${back}&error=${name.error === "long" ? "long" : "name"}`);
+    return { kind: name.error === "long" ? "long" : "name" };
   }
 
   const origin = await requestOrigin();
@@ -49,26 +49,37 @@ export async function register(formData: FormData) {
   });
 
   if (error) {
-    redirect(`${back}&error=${encodeURIComponent(error.message)}`);
+    return signupFailure(error);
   }
   if (data.session && data.user) {
     const saved = await recordCurrentLegalAcceptance(supabase, data.user.id);
-    if (saved) redirect(`/legal/accept?error=save&next=${encodeURIComponent(next)}`);
-    redirect(await destinationAfterSignIn(supabase, data.user, next));
+    if (saved) return { kind: "navigate", href: `/legal/accept?error=save&next=${encodeURIComponent(next)}` };
+    return { kind: "navigate", href: await destinationAfterSignIn(supabase, data.user, next) };
   }
-  redirect(`/login?notice=confirm&next=${encodeURIComponent(next)}`);
+  return { kind: "navigate", href: `/register/check-email?next=${encodeURIComponent(next)}` };
 }
 
-export async function login(formData: FormData) {
+/** Progressive fallback: safe codes, with no email, password, or raw provider text in the URL. */
+export async function register(formData: FormData) {
+  const result = await registerAttempt(formData);
+  const next = signupNextPath(pathAfterAcceptance(String(formData.get("next") ?? "")));
+  if (result.kind === "navigate") redirect(result.href);
+  const params = new URLSearchParams({ next, error: result.kind === "cooldown" ? "throttle" : result.kind });
+  redirect(`/register?${params}`);
+}
+
+export type LoginError = "credentials" | "unavailable" | null;
+
+export async function login(_previous: LoginError, formData: FormData): Promise<LoginError> {
   const supabase = await createClient();
-  if (!supabase) redirect("/login?error=not-configured");
+  if (!supabase) return "unavailable";
 
   const email = emailOf(formData);
   const password = passwordOf(formData);
   const next = safeNextPath(String(formData.get("next") ?? ""));
   const { data, error } = await supabase.auth.signInWithPassword({ email, password });
   if (error || !data.user) {
-    redirect(`/login?error=credentials&next=${encodeURIComponent(next)}`);
+    return "credentials";
   }
   redirect(await destinationAfterSignIn(supabase, data.user, next));
 }
