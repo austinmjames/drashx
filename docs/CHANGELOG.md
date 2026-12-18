@@ -2,6 +2,11 @@
 
 Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [ROADMAP.md](ROADMAP.md) and the linked milestone specs. This log separates production releases from work that still needs a release or follow-up. Add entries newest first, with PR links, what changed, and how it was verified. Do not include private deployment credentials or user data.
 
+## December 18, 2026
+
+### Prepared for release
+- Added Leave project for accepted non-owner members (#278). Leaving keeps all contributions and attribution. A separate **Leave and remove my work** option previews and removes only recorded personal commentary, replies and introduction notes; notes others replied to become a neutral placeholder, and translation text and introduction articles are reported as not removed because authorship isn't recorded. Owners cannot leave until an ownership transfer is accepted (#236). The remove option is off until `DRASHX_ENABLE_LEAVE_REMOVE_WORK=1`, pending the policy wording in #281. Adds migration `20261218003500_leave_project.sql`, which is not yet applied anywhere; schema tests pass on a local disposable database. Hosted staging, mobile and desktop checks are still required.
+
 ## December 17, 2026
 
 ### Prepared for release
