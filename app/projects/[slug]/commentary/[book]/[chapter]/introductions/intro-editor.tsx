@@ -36,7 +36,6 @@ export function IntroEditor({ title, hideTitle = false, document, save, onCancel
     bold:e?.isActive("bold")??false, italic:e?.isActive("italic")??false, underline:e?.isActive("underline")??false,
     h2:e?.isActive("heading",{level:2})??false, h3:e?.isActive("heading",{level:3})??false,
     bullet:e?.isActive("bulletList")??false, list:e?.isActive("orderedList")??false,
-    style:String(e?.getAttributes("orderedList").listStyle ?? "decimal"),
   })});
   const tools = [
     {name:"Heading",Icon:Heading2,on:formats?.h2,go:()=>editor?.chain().focus().toggleHeading({level:2}).run()},
@@ -79,12 +78,6 @@ export function IntroEditor({ title, hideTitle = false, document, save, onCancel
         {tools.map(({name,Icon,on,go})=><button key={name} type="button" disabled={!editor || pending} title={name} aria-label={name} aria-pressed={Boolean(on)}
           className="inline-flex size-11 items-center justify-center rounded-full aria-pressed:bg-md-secondary-container focus-visible:outline-2 focus-visible:outline-focus-ring"
           onMouseDown={e=>e.preventDefault()} onClick={go}><Icon aria-hidden="true" className="size-5"/></button>)}
-        <select aria-label="Ordered list style" className={accountControlClass} value={formats?.style ?? "decimal"} disabled={!editor || pending} onChange={e=>{
-          const style=e.target.value;
-          let command=editor?.chain().focus();
-          if (!formats?.list) command=command?.toggleOrderedList();
-          command?.updateAttributes("orderedList",{listStyle:style}).run();
-        }}><option value="decimal">1, 2, 3</option><option value="lower-alpha">a, b, c</option><option value="upper-alpha">A, B, C</option></select>
       </div>
       <EditorContent editor={editor}/>
     </div>

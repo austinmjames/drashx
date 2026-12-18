@@ -196,7 +196,11 @@ export async function mutateStudio(route: CommentaryRoute, form: FormData): Prom
     }
   } else return error("This editing action is not supported.");
   if (failed) return error("The change could not be saved. Check your access and try again.");
-  revalidatePath(commentaryHref(route));
-  revalidatePath(`/projects/${encodeURIComponent(route.slug)}/english/${catalog.slug}/${number}`);
+  // Commentary is read at request time. Refresh only the affected verse
+  // panel; refreshing the whole reader can replace its continuously loaded chapter.
+  if (op === "translation" || op === "reset-translation") {
+    revalidatePath(commentaryHref(route));
+    revalidatePath(`/projects/${encodeURIComponent(route.slug)}/english/${catalog.slug}/${number}`);
+  }
   return { ok: true, message, commentaryId };
 }

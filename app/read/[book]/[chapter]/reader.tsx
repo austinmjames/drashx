@@ -95,16 +95,17 @@ export function Reader({
     return registerChapterDisplayOptions(project, chapters);
   }, [chapters, project]);
 
+  // Server refreshes recreate the verse array even if the passage did not
+  // change. Scroll only when the actual destination changes, not after saves.
+  const highlightedVerseId = activeHighlight ? initial.verses.find(item => item.number === activeHighlight.start)?.osisId : undefined;
+  const resumeVerseId = !highlight && resumeVerse ? initial.verses.find(item => item.number === resumeVerse)?.osisId : undefined;
   useEffect(() => {
-    if (!activeHighlight) return;
-    const verse = initial.verses.find((item) => item.number === activeHighlight.start);
-    document.getElementById(verse?.osisId ?? "")?.scrollIntoView({ block: "start" });
-  }, [activeHighlight, initial.verses]);
+    if (!highlightedVerseId || rootRef.current?.closest("[data-studio-sheet-active]")) return;
+    document.getElementById(highlightedVerseId)?.scrollIntoView({ block: "start" });
+  }, [highlightedVerseId]);
 
   useEffect(() => {
-    if (highlight || !resumeVerse) return;
-    const verse = initial.verses.find(item => item.number === resumeVerse);
-    if (!verse) return;
+    if (!resumeVerseId || rootRef.current?.closest("[data-studio-sheet-active]")) return;
     let stopped = false;
     let frame = 0;
     settlingResume.current = true;
@@ -112,7 +113,9 @@ export function Reader({
       if (stopped) return;
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
-        if (!stopped) document.getElementById(verse.osisId)?.scrollIntoView({ block: "start", behavior: "instant" });
+        if (!stopped && !rootRef.current?.closest("[data-studio-sheet-active]")) {
+          document.getElementById(resumeVerseId)?.scrollIntoView({ block: "start", behavior: "instant" });
+        }
       });
     };
     // A near-the-bottom verse can be temporarily unreachable while the
@@ -137,7 +140,7 @@ export function Reader({
       stop();
       for (const event of inputs) window.removeEventListener(event, stop);
     };
-  }, [highlight, initial.verses, resumeVerse]);
+  }, [resumeVerseId]);
 
   useIsoLayoutEffect(() => {
     if (scrollAdjust.current == null) return;
@@ -222,11 +225,18 @@ export function Reader({
 
       const header = Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--site-header-height"));
       const threshold = (Number.isFinite(header) ? header : 72) + 16;
+      // A heading above the reading line is not enough: the whole chapter
+      // may already be offscreen. In the gap, use the next visible chapter,
+      // including just after compensation for a prepended chapter.
       let current: HTMLElement | undefined;
+      let nextVisible: HTMLElement | undefined;
       for (const node of nodes) {
-        if (node.getBoundingClientRect().top < threshold) current = node;
+        const bounds = node.getBoundingClientRect();
+        if (bounds.bottom <= threshold) continue;
+        if (bounds.top <= threshold) current = node;
+        else { nextVisible = node; break; }
       }
-      const visible = current ?? [...nodes].find(node => node.getBoundingClientRect().bottom > threshold);
+      const visible = current ?? nextVisible;
       if (positionCookie && !settlingResume.current && visible?.dataset.slug && visible.dataset.chapter) {
         // Track the line just inside the reading area, below sticky chrome and
         // scroll margin. Use the verse's text card rather than any front matter.
@@ -245,15 +255,15 @@ export function Reader({
           lastSavedPosition.current = value;
         }
       }
-      if (!current) return;
-      const slug = current.dataset.slug;
-      const chapter = current.dataset.chapter;
-      const title = current.dataset.title;
+      if (!visible) return;
+      const slug = visible.dataset.slug;
+      const chapter = visible.dataset.chapter;
+      const title = visible.dataset.title;
       if (!slug || !chapter || !title) return;
       const path=project?projectPassageHref(project,slug,Number(chapter)):`/read/${slug}/${chapter}`;
       const displayChapter = numbering === "english"
-        ? Number([...current.querySelectorAll<HTMLElement>("[data-numbered-chapter]")]
-            .findLast(element => element.getBoundingClientRect().top < threshold)?.dataset.numberedChapter ?? current.dataset.initialDisplayChapter ?? chapter)
+        ? Number([...visible.querySelectorAll<HTMLElement>("[data-numbered-chapter]")]
+            .findLast(element => element.getBoundingClientRect().top < threshold)?.dataset.numberedChapter ?? visible.dataset.initialDisplayChapter ?? chapter)
         : Number(chapter);
       const visibleNumber = `${path}:${displayChapter}`;
       const pathChanged = window.location.pathname !== path;

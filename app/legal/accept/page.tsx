@@ -1,10 +1,8 @@
-import { accountButtonClass } from "@/app/components/account-fields";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { Check, ChevronRight, FileText, Scale } from "lucide-react";
-import { acceptLegal } from "@/app/actions/legal";
-import { LegalAgreement } from "@/app/components/legal-agreement";
+import { ChevronRight, FileText, Scale } from "lucide-react";
+import { LegalAcceptanceForm } from "./legal-acceptance-form";
 import { LegalFormError } from "@/app/components/legal-form-error";
 import { NotConfigured } from "@/app/components/not-configured";
 import { pathAfterAcceptance, requiredDocuments } from "@/lib/legal";
@@ -76,16 +74,7 @@ export default async function AcceptLegalPage({
         <LegalFormError>The acceptance could not be saved. Try again.</LegalFormError>
       ) : null}
       {error === "not-configured" ? <NotConfigured /> : null}
-      <form action={acceptLegal} className="flex flex-col gap-4">
-        <input type="hidden" name="next" value={next} />
-        <LegalAgreement />
-        <button
-          type="submit"
-          className={accountButtonClass}
-        >
-          <Check aria-hidden="true" className="size-4" /> Accept terms
-        </button>
-      </form>
+      <LegalAcceptanceForm next={next} />
     </main>
   );
 }

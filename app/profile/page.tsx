@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Eye } from "lucide-react";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { currentUser } from "@/lib/supabase/server";
-import { emptyDraft, profileInterests, profilePreview, type ProfileDraft } from "@/lib/public-profile";
+import { emptyDraft, profileInterests, profilePreview, publicProfileHref, type ProfileDraft } from "@/lib/public-profile";
 import { accountButtonClass, accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
 import { RedirectSuccessToast } from "@/app/components/action-toast";
 import { StatusNotice } from "@/app/components/status-notice";
@@ -29,6 +30,7 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
   const discovery = await supabase.from("public_profile_drafts").select("search_discoverable").eq("user_id",user.id).maybeSingle();
   const d=draftResult.data??emptyDraft;
   const preview=profilePreview(d);
+  const publicHref = draftResult.error ? null : publicProfileHref(d);
   const errors:Record<string,string> = {
     fields:"Check the length of each field and use a lowercase URL handle.",
     website:"Enter an HTTPS website without sign-in credentials.",
@@ -46,7 +48,12 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
   return <main className="mx-auto grid w-full max-w-5xl min-w-0 flex-1 content-start gap-5 px-4 py-8 sm:px-6">
     <header className="grid gap-2">
       <Link href="/settings" className={`${accountSecondaryButtonClass} w-fit`}>Settings</Link>
-      <h1 className="text-3xl font-semibold">Profile</h1>
+      <div className="flex flex-wrap items-center gap-3">
+        <h1 className="text-3xl font-semibold">Profile</h1>
+        {publicHref ? <Link className={accountSecondaryButtonClass} href={publicHref} prefetch={false}>
+          <Eye className="size-4" aria-hidden="true" strokeWidth={1.5} /> View public profile
+        </Link> : !draftResult.error && !d.published ? <span className="text-sm text-fg-secondary">Not published</span> : null}
+      </div>
       <p className="max-w-prose text-sm text-fg-secondary">Choose what you want to show. Nothing is public until you publish. Your private account name, email, and project contents aren’t included.</p>
     </header>
     {query.saved==="1" && <RedirectSuccessToast message="Profile saved." parameter="saved"/>}
@@ -98,10 +105,9 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
         <aside aria-label="Preview" className="grid min-w-0 content-start gap-3">
           <p className="text-sm text-fg-secondary-elevated">Preview of saved profile fields</p>
           <ProfileCard preview={preview}/>
-          {d.published && d.handle && <div className="flex flex-wrap gap-2">
-            <Link className={accountSecondaryButtonClass} href={`/people/${d.handle}`}>View public profile</Link>
-            <form action={unpublishProfile}><button className={accountSecondaryButtonClass}>Unpublish profile</button></form>
-          </div>}
+          {d.published && <form action={unpublishProfile}>
+            <button className={accountSecondaryButtonClass}>Unpublish profile</button>
+          </form>}
         </aside>
       </div>}
     </main>;

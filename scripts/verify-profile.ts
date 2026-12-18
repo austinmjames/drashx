@@ -97,7 +97,9 @@ function main() {
   assert(readerPrefsFromStored(["dark"]) === null, "an array of prefs was accepted");
   assert(readerPrefsFromStored({ theme: "nope" })?.theme === "system", "an unknown theme was kept");
 
-  const register = readFileSync("app/register/page.tsx", "utf8");
+  const registerPage = readFileSync("app/register/page.tsx", "utf8");
+  assert(registerPage.includes("<RegistrationForm "), "registration no longer uses its validated form");
+  const register = readFileSync("app/register/registration-form.tsx", "utf8");
   assert(register.includes('name="full_name"'), "registration does not ask for a full name");
   assert(register.includes("required"), "registration dropped a required field");
   assert(register.includes("<LegalAgreement />"), "registration dropped the legal acceptance box");

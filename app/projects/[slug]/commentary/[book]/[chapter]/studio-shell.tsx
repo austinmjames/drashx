@@ -7,6 +7,8 @@ import { createContext, useCallback, useContext, useEffect, useId, useRef, useSt
 import { accountButtonClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
 import { useOverlayScroll } from "@/app/components/use-overlay-scroll";
 import { IntroPanel, type IntroPanelTab } from "./introductions/intro-panel";
+import { readProjectVersePanel } from "./chapter-batch";
+import { CommentaryRefresh } from "./commentary-refresh";
 import { PROJECT_READER_SELECTION, projectCreationHref } from "@/lib/project-passage";
 
 export type ReaderSelection = { id: string; book: string; chapter: number; verse: number; title: string };
@@ -38,6 +40,17 @@ export function StudioShell({ initial = null, reader, panels, project, introduct
   const registerChapter=useCallback((key:string,value:ChapterRegistration)=>setAdjacent(before=>({...before,[key]:value})),[]);
   const activeIntro=intro?(intro.chapter===initialKey?introductions:adjacent[intro.chapter]?.introductionPanel):undefined;
   const allPanels:Record<string,ReactNode>|undefined=panels?{...Object.assign({},...Object.values(adjacent).map(c=>c.panels)),...panels}:undefined;
+  const [updatedPanels,setUpdatedPanels]=useState<Record<string,ReactNode>>({});
+  const panelRequests = useRef<Record<string,number>>({});
+  async function reloadPanel(passage: ReaderSelection) {
+    if (!project) return;
+    const generation = (panelRequests.current[passage.id] ?? 0) + 1;
+    panelRequests.current[passage.id] = generation;
+    const result = await readProjectVersePanel({slug:project,book:passage.book,chapter:String(passage.chapter)},passage.id);
+    if (panelRequests.current[passage.id] === generation && result) {
+      setUpdatedPanels(before => ({...before,[passage.id]:result}));
+    }
+  }
   const [open, setOpen] = useState(false);
   const [desktopOpen, setDesktopOpen] = useState(true);
   const mobile = useSyncExternalStore(subscribe, screen, desktop);
@@ -47,7 +60,11 @@ export function StudioShell({ initial = null, reader, panels, project, introduct
   const title = useId();
   useOverlayScroll(sheet, open);
   const panel = !selected ? <p className="text-sm text-fg-secondary">Select a verse to open commentary.</p> : allPanels ? Object.entries(allPanels).filter(([id]) => visited.has(id)).map(([id, content]) => (
-    <div key={id} hidden={id !== selected?.id}><div className="grid min-w-0 gap-2">{content}</div></div>
+    <div key={id} hidden={id !== selected?.id}>
+      <CommentaryRefresh.Provider value={project && selected?.id === id ? () => reloadPanel(selected) : null}>
+        <div className="grid min-w-0 gap-2">{updatedPanels[id] ?? content}</div>
+      </CommentaryRefresh.Provider>
+    </div>
   )) : (
     <div className="grid gap-3">
       <h2 className="font-display text-xl font-semibold">{selected.title} {selected.chapter}:{selected.verse}</h2>

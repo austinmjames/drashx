@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { Link2 } from "lucide-react";
-import { accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
+import { accountControlClass } from "@/app/components/account-fields";
+import { referenceIconButton, ReferenceToolContents } from "./reference-toolbar-icons";
 import type { ArticleReference } from "@/lib/article-reference";
 import type { findCommentaryArticles } from "./article-reference-actions";
 
@@ -47,12 +47,12 @@ export function ArticleReferencePicker({ search, insert, prepare }: {
     trigger.current?.focus();
   }
   return <div className="relative min-w-0">
-    <button ref={trigger} type="button" aria-expanded={open} aria-controls={id}
-      className={accountSecondaryButtonClass}
+    <button ref={trigger} type="button" aria-label="Reference article" aria-expanded={open} aria-controls={id}
+      className={referenceIconButton}
       onClick={() => {
         if (open) close();
         else { prepare(); setResult(undefined); setQuery(""); setCursor(0); setOpen(true); }
-      }}><Link2 aria-hidden="true" className="size-4" /> Reference article</button>
+      }}><ReferenceToolContents kind="article" label="Reference article" tooltip={!open} /></button>
     {open && <div id={id} className="z-10 grid w-full max-w-sm gap-1 rounded-2xl bg-md-dialog p-2 ring-1 ring-border-subtle sm:min-w-64"
       onBlur={event => {
         if (event.relatedTarget instanceof Node && !event.currentTarget.parentElement?.contains(event.relatedTarget)) setOpen(false);

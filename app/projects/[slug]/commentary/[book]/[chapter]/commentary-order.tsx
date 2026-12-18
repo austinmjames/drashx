@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
 import { commentaryGaps, placementKey, placementLabel, type CommentaryPlacement } from "@/lib/commentary-placement";
 import type { findCommentaryArticles } from "./article-reference-actions";
+import { useCommentaryRefresh } from "./commentary-refresh";
 import { StudioEditor } from "./studio-editor";
 import { showActionToast } from "@/app/components/action-toast";
 import { consistentOrder } from "@/lib/commentary-order-realtime";
@@ -45,6 +46,7 @@ export function CommentaryOrder({ items, verse, canEdit, canAdd = canEdit, endCh
   const pending = useRef(false);
   const list = useRef<HTMLDivElement>(null);
   const router = useRouter();
+  const refreshCommentary = useCommentaryRefresh();
   const original = items.map(item => item.id);
   const signature = original.join(",");
   const ids = local?.base === signature ? local.ids : original;
@@ -73,7 +75,17 @@ export function CommentaryOrder({ items, verse, canEdit, canAdd = canEdit, endCh
     if (!target) return;
     savedId.current = undefined;
     target.focus({ preventScroll: true });
-    target.scrollIntoView({ block: "nearest" });
+    // scrollIntoView() also scrolls ancestor viewports, including the reader
+    // behind the mobile sheet. Reveal the saved note in this pane only.
+    const surface = target.closest<HTMLElement>(".studio-commentary-surface");
+    if (!surface) return;
+    const bounds = surface.getBoundingClientRect();
+    const targetBounds = target.getBoundingClientRect();
+    const sticky = surface.querySelector<HTMLElement>(":scope > div > div.sticky");
+    const start = Math.max(bounds.top, sticky?.getBoundingClientRect().bottom ?? bounds.top);
+    if (targetBounds.top < start || targetBounds.bottom > bounds.bottom) {
+      surface.scrollBy({ top: targetBounds.top - start, behavior: "instant" });
+    }
   }, [signature]);
 
   function addAt(placement: CommentaryPlacement, button: HTMLButtonElement) {
@@ -159,7 +171,8 @@ export function CommentaryOrder({ items, verse, canEdit, canAdd = canEdit, endCh
         return;
       }
       showActionToast(result.message);
-      router.refresh();
+      if (refreshCommentary) await refreshCommentary().catch(() => showActionToast("Saved. Reload this page to refresh the commentary.", "error"));
+      else router.refresh();
     } catch {
       setLocal(undefined);
       restoreFocus();
@@ -176,7 +189,11 @@ export function CommentaryOrder({ items, verse, canEdit, canAdd = canEdit, endCh
     </div>
     {draft && <StudioEditor key={verse} action={action} op="commentary" searchArticles={searchArticles} endChoices={endChoices} verse={verse} footnotes={[]} label="Add commentary"
       open hideTrigger lockFullPanel placement={draft} positionNeedsChoice={needsChoice} onDismiss={finish}
-      onPositionConflict={() => { setPositionNeedsChoice(true); router.refresh(); }}
+      onPositionConflict={() => {
+        setPositionNeedsChoice(true);
+        if (refreshCommentary) void refreshCommentary().catch(() => showActionToast("Couldn’t update the order. Try again.", "error"));
+        else router.refresh();
+      }}
       composerHeader={<div className="mb-3 grid gap-2">
         <h3 className="text-xl font-semibold">Add commentary</h3>
         {needsChoice ? <label className="grid gap-1 text-sm font-medium">Choose a new position

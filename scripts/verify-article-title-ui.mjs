@@ -72,6 +72,11 @@ try {
     assert.equal(await hidden.isChecked(),false);
     const body=page.getByRole("textbox",{name:"Article text"});
     await body.fill("Article body, retained in every export.");
+    const numbered = page.getByRole("button",{name:"Ordered list",exact:true});
+    assert.equal(await page.getByRole("combobox",{name:"Ordered list style"}).count(),0);
+    await numbered.press("Enter");
+    await body.locator("ol > li").waitFor();
+    assert.equal(await numbered.getAttribute("aria-pressed"),"true");
     const save=page.getByRole("button",{name:"Save article"});
     const count=writes;
     assert.equal(await heading.evaluate(input=>input.checkValidity()),false);
@@ -92,10 +97,23 @@ try {
     await page.getByRole("heading",{name:"Creation notes "+width,exact:true}).waitFor();
     assert.equal(rows.at(-1).hide_title,true);
     assert.equal(rows.at(-1).title,"Creation notes "+width);
+    const storedList = rows.at(-1).body_doc.content.find(node=>node.type==="orderedList");
+    assert.equal(storedList.attrs.listStyle,"decimal");
+    Object.assign(storedList.attrs,{listStyle:width===390?"lower-alpha":"upper-alpha", start:3});
     await page.reload();
     await page.getByRole("button",{name:"Edit article",exact:true}).click();
     assert.equal(await hidden.isChecked(),true);
-    console.log(`${width}px: required title, default unchecked, and saved visibility passed.`);
+    const reopenedList = body.locator("ol");
+    assert.equal(await reopenedList.getAttribute("start"),"3");
+    assert.equal(await reopenedList.evaluate(node=>getComputedStyle(node).listStyleType),storedList.attrs.listStyle);
+    const writeCount = writes;
+    await save.click();
+    await page.waitForFunction(()=>!document.querySelector("[contenteditable=true]"));
+    assert.equal(writes,writeCount+1);
+    const resavedList = rows.at(-1).body_doc.content.find(node=>node.type==="orderedList");
+    assert.equal(resavedList.attrs.start,3);
+    assert.equal(resavedList.attrs.listStyle,storedList.attrs.listStyle);
+    console.log(`${width}px: title visibility plus accessible numbered and preserved lettered lists passed.`);
     await page.close();
   }
 } finally { await browser?.close(); server.kill(); fixture.closeAllConnections(); fixture.close(); }

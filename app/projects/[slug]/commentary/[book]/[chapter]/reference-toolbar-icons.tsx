@@ -1,0 +1,19 @@
+import { FileSymlink } from "lucide-react";
+import { accountSecondaryButtonClass } from "@/app/components/account-fields";
+
+export const referenceIconButton = `${accountSecondaryButtonClass} group/reference relative size-11 shrink-0 p-0`;
+
+export function ReferenceToolContents({ kind, label, tooltip = true }: {
+  kind: "footnote" | "article"; label: string; tooltip?: boolean;
+}) {
+  return <>
+    {kind === "article" ? <FileSymlink className="size-4" aria-hidden="true" /> :
+      <span aria-hidden="true" className="relative px-0.5 pe-1.5 text-base leading-none font-semibold">
+        A<sup className="absolute start-[0.72rem] top-0 text-[0.6rem] leading-none">1</sup>
+      </span>}
+    {tooltip && <span aria-hidden="true"
+      className="pointer-events-none absolute start-0 top-full z-20 mt-1 hidden w-max max-w-40 rounded-md bg-md-dialog px-2 py-1 text-xs leading-tight text-fg-primary shadow-md ring-1 ring-border-subtle group-focus-visible/reference:block [@media(hover:hover)]:group-hover/reference:block">
+      {label}
+    </span>}
+  </>;
+}
