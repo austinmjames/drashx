@@ -6,14 +6,16 @@ import { Node as EditorNode, type JSONContent } from "@tiptap/core";
 import { EditorContent, useEditor, useEditorState } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import { Bold, Braces, ChevronDown, FilePenLine, Italic, List, Maximize2, Minimize2, Pencil, Save, Settings, Underline, X } from "lucide-react";
-import { useEffect, useId, useRef, useState, useTransition, type FormEvent, type ReactNode } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState, useTransition, type FormEvent, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { useCommentaryRefresh } from "./commentary-refresh";
 import { accountButtonClass, accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
 import { Skeleton } from "@/app/components/skeleton";
 import { showActionToast } from "@/app/components/action-toast";
+import { isolateWritingPane } from "@/lib/focus-writing";
 import { StatusNotice } from "@/app/components/status-notice";
-import { studioEditorDocument, type StudioFootnote } from "@/lib/studio-document";
+import { commentaryDraftStorage, discardCommentaryDraft, keepCommentaryDraft, recoverCommentaryDraft, type CommentaryDraft, type CommentaryDraftScope } from "@/lib/commentary-draft";
+import { normalizeStudioDocument, studioEditorDocument, type StudioFootnote } from "@/lib/studio-document";
 import type { CommentaryPlacement } from "@/lib/commentary-placement";
 import type { CommentaryNode } from "@/lib/commentary-document";
 import { ArticleReferencePicker } from "./article-reference-picker";
@@ -87,7 +89,7 @@ export function StudioActionForm({ action, children, confirm, reset = false, clo
   </form>;
 }
 
-type EditorProps = {adminEditConfirmed?: boolean; translationBase?: ProjectTranslationBase; firstEditEdition?: string; action: Action; searchArticles?: (query:string) => ReturnType<typeof findCommentaryArticles>; verse: number; op: "translation" | "commentary"; title?: string;
+type EditorProps = {draftScope?: CommentaryDraftScope; draftBaseline?: string; adminEditConfirmed?: boolean; translationBase?: ProjectTranslationBase; firstEditEdition?: string; action: Action; searchArticles?: (query:string) => ReturnType<typeof findCommentaryArticles>; verse: number; op: "translation" | "commentary"; title?: string;
   entry?: number; document?: CommentaryNode; value?: string; style?: string; end?: number; endChoices?: {value: number; label: string}[];
   footnotes: StudioFootnote[]; label: string; open?: boolean; edited?: boolean; hideTrigger?: boolean; lockFullPanel?: boolean; placement?: CommentaryPlacement; positionNeedsChoice?: boolean; composerHeader?: ReactNode; onPositionConflict?: () => void; onDismiss?: (result?: StudioResult) => void };
 
@@ -95,6 +97,7 @@ export function StudioEditor({ children, ...props }: EditorProps & { children?: 
   const requiresConfirmation = props.op === "translation" && Boolean(props.firstEditEdition);
   const [confirmLock,setConfirmLock] = useState(Boolean(props.open && requiresConfirmation));
   const rootRef = useRef<HTMLDivElement>(null);
+  const editorRegion = useRef<HTMLDivElement>(null);
   const focusTranslation = useRef(false);
   const [expanded, setExpanded] = useState(Boolean(props.open && !requiresConfirmation));
   const [opened, setOpened] = useState(Boolean(props.open && !requiresConfirmation));
@@ -114,6 +117,13 @@ export function StudioEditor({ children, ...props }: EditorProps & { children?: 
       rootRef.current?.querySelector<HTMLTextAreaElement>("textarea[name=translation]")?.focus({ preventScroll: true });
     }
   }, [expanded]);
+
+  useLayoutEffect(() => {
+    if (!opened || !expanded || !fullPanel) return;
+    const region = editorRegion.current;
+    const pane = region?.closest<HTMLElement>(".studio-commentary-surface");
+    if (region && pane) return isolateWritingPane(region, pane);
+  }, [opened, expanded, fullPanel]);
 
   function close(value?: StudioResult) {
     if (translation) restoreFocus.current = true;
@@ -157,7 +167,7 @@ export function StudioEditor({ children, ...props }: EditorProps & { children?: 
       {props.entry != null ? <Pencil aria-hidden="true" className="size-4" /> : <><FilePenLine aria-hidden="true" className="size-4 shrink-0" />
         {props.label}<ChevronDown aria-hidden="true" className={`size-4 ${expanded ? "rotate-180" : ""}`} /></>}
     </button>)}
-    {opened && (!translation || expanded) && <div hidden={!expanded} data-verse-action
+    {opened && (!translation || expanded) && <div ref={editorRegion} hidden={!expanded} data-verse-action
       data-studio-expanded-editor={fullPanel ? "" : undefined}
       role={fullPanel ? "region" : undefined} aria-label={fullPanel ? (props.lockFullPanel ? "Add commentary editor" : "Expanded commentary editor") : undefined}
       className={fullPanel ? "p-3 sm:p-4" : undefined}
@@ -170,7 +180,7 @@ export function StudioEditor({ children, ...props }: EditorProps & { children?: 
   </div>;
 }
 
-function StudioEditorForm({ action, adminEditConfirmed, searchArticles, verse, op, title, entry, document, value, style, end, endChoices, footnotes, edited, hideTrigger, fullPanel, translationBase, lockFullPanel, positionNeedsChoice, placement, toggleFullPanel, onResult, onCancel }:
+function StudioEditorForm({ action, adminEditConfirmed, searchArticles, verse, op, title, entry, document, value, style, end, endChoices, footnotes, edited, hideTrigger, fullPanel, translationBase, lockFullPanel, positionNeedsChoice, placement, draftScope, draftBaseline, toggleFullPanel, onResult, onCancel }:
   EditorProps & { fullPanel: boolean; toggleFullPanel: () => void; onResult: (result: StudioResult) => void; onCancel?: () => void }) {
   const translation = op === "translation";
   const refreshCommentary = useCommentaryRefresh();
@@ -183,6 +193,13 @@ function StudioEditorForm({ action, adminEditConfirmed, searchArticles, verse, o
   const [notes, setNotes] = useState(footnotes);
   const textBox = useRef<HTMLTextAreaElement>(null);
   const titleBox = useRef<HTMLInputElement>(null);
+  const formRef = useRef<HTMLFormElement>(null);
+  const [localDraftScope] = useState(() => draftScope);
+  const [localDraftBaseline] = useState(() => draftBaseline);
+  const [draftReady, setDraftReady] = useState(false);
+  const [recovered, setRecovered] = useState<CommentaryDraft | null>(null);
+  const [draftVersion, touchDraft] = useState(0);
+  const [showOlder, setShowOlder] = useState(false);
   const router = useRouter();
   useEffect(() => {
     if (translation) textBox.current?.focus({ preventScroll: true });
@@ -197,6 +214,76 @@ function StudioEditorForm({ action, adminEditConfirmed, searchArticles, verse, o
     editorProps: { attributes: { role: "textbox", "aria-labelledby": commentaryLabel, "aria-multiline": "true", spellcheck: "true",
       class: `${accountControlClass} min-h-32 py-3 [overflow-wrap:anywhere] [&_ul]:list-disc [&_ul]:ps-5 [&_p+p]:mt-2` } },
   }, [commentaryLabel, translation]);
+  useEffect(() => {
+    if (!localDraftScope || translation) return;
+    const timer = window.setTimeout(() => {
+      const storage = commentaryDraftStorage();
+      const draft = storage ? recoverCommentaryDraft(storage,localDraftScope) : null;
+      setRecovered(draft);
+      setDraftReady(true);
+    },0);
+    return () => window.clearTimeout(timer);
+  },[localDraftScope,translation]);
+
+  useEffect(() => {
+    if (!localDraftScope || translation || !editor) return;
+    const mark = () => touchDraft(value => value + 1);
+    editor.on("update",mark);
+    return () => {editor.off("update",mark);};
+  },[localDraftScope,editor,translation]);
+
+  useEffect(() => {
+    if (!draftReady || !localDraftScope || !localDraftBaseline || !draftVersion || recovered || translation || !editor) return;
+    const save = () => {
+      if (!formRef.current || submitting.current) return;
+      const endField = formRef.current.elements.namedItem("end");
+      const endValue = endField instanceof HTMLInputElement || endField instanceof HTMLSelectElement ? endField.value : "";
+      const storage = commentaryDraftStorage();
+      if (!storage) return;
+      keepCommentaryDraft(storage,localDraftScope,{
+        baseline:localDraftBaseline,title:titleBox.current?.value ?? "",style:noteType,end:endValue,
+        footnotes:notes,document:editor.getJSON(),
+      });
+    };
+    save();
+    window.addEventListener("pagehide",save);
+    return () => window.removeEventListener("pagehide",save);
+  },[draftReady,localDraftScope,localDraftBaseline,draftVersion,recovered,translation,editor,noteType,notes]);
+
+  const normalizedDraft = recovered ? normalizeStudioDocument(JSON.stringify(recovered.document)) : null;
+  function dropDraft() {
+    const storage = commentaryDraftStorage();
+    if (localDraftScope && storage) discardCommentaryDraft(storage,localDraftScope);
+    setRecovered(null);
+    setShowOlder(false);
+  }
+  function restoreDraft() {
+    if (!recovered || !editor || recovered.baseline !== draftBaseline) return;
+    if (normalizedDraft) editor.commands.setContent(studioEditorDocument(normalizedDraft.document) as JSONContent);
+    if (titleBox.current) titleBox.current.value = recovered.title;
+    if (["lemma","note","callout"].includes(recovered.style)) setNoteType(recovered.style);
+    if (advanced.current) {
+      const field = advanced.current.querySelector<HTMLInputElement | HTMLSelectElement>("[name=end]");
+      if (field && (!endChoices || recovered.end === "" || endChoices.some(choice => String(choice.value) === recovered.end)))
+        field.value = recovered.end;
+    }
+    const used = new Set<number>();
+    const restoredNotes = recovered.footnotes.flatMap(value => {
+      if (!value || typeof value !== "object") return [];
+      const note = value as Partial<StudioFootnote>;
+      const n = note.sort_order;
+      if (typeof n !== "number" || !Number.isInteger(n) || n < 1 || n > 9999 || used.has(n) ||
+        typeof note.body !== "string" || note.body.length > 12000) return [];
+      used.add(n);
+      return [{sort_order:n,body:note.body}];
+    });
+    setNotes(restoredNotes);
+    setRecovered(null);
+    setShowOlder(false);
+    touchDraft(value => value + 1);
+    requestAnimationFrame(() => editor.commands.focus());
+  }
+
   const formats = useEditorState({ editor, selector: ({ editor }) => ({
     bold: Boolean(editor?.isActive("bold")), italic: Boolean(editor?.isActive("italic")),
     underline: Boolean(editor?.isActive("underline")), list: Boolean(editor?.isActive("bulletList")),
@@ -247,6 +334,10 @@ function StudioEditorForm({ action, adminEditConfirmed, searchArticles, verse, o
     transition(async () => {
       try {
         const result = await action(data);
+        if (result.ok) {
+          const storage = commentaryDraftStorage();
+          if (localDraftScope && storage) discardCommentaryDraft(storage,localDraftScope);
+        }
         onResult(result);
         if (result.ok) {
           if (refreshCommentary && !translation) {
@@ -268,8 +359,22 @@ function StudioEditorForm({ action, adminEditConfirmed, searchArticles, verse, o
   </button>;
 
   return <>
-      <form onSubmit={submit} className={translation || fullPanel ? "grid min-w-0 gap-3" : "mt-2 grid min-w-0 gap-3 rounded-2xl border border-border-strong bg-surface p-3"}>
-        <fieldset disabled={pending} className="grid min-w-0 gap-3">
+      {recovered && <StatusNotice tone="warning">
+        <div className="grid gap-2">
+          <p>{recovered.baseline === draftBaseline ? "An unsaved draft is available in this tab." : "The saved note changed. Review the older draft before using it."}</p>
+          <div className="flex flex-wrap gap-2">
+            {recovered.baseline === draftBaseline
+              ? <button type="button" disabled={!editor} className={accountSecondaryButtonClass} onClick={restoreDraft}>Recover draft</button>
+              : <button type="button" className={accountSecondaryButtonClass} aria-expanded={showOlder} onClick={() => setShowOlder(value=>!value)}>Review draft text</button>}
+            <button type="button" className={accountSecondaryButtonClass} onClick={dropDraft}>Discard draft</button>
+          </div>
+          {showOlder && <label className="grid gap-1">Recovered draft text
+            <textarea className={`${accountControlClass} py-2`} readOnly rows={5} value={[recovered.title,normalizedDraft?.body].filter(Boolean).join("\n\n")} />
+          </label>}
+        </div>
+      </StatusNotice>}
+      <form ref={formRef} onSubmit={submit} onChange={draftScope ? () => touchDraft(value=>value+1) : undefined} className={translation || fullPanel ? "grid min-w-0 gap-3" : "mt-2 grid min-w-0 gap-3 rounded-2xl border border-border-strong bg-surface p-3"}>
+        <fieldset disabled={pending || Boolean(recovered)} inert={Boolean(recovered)} className="grid min-w-0 gap-3">
           {translation ? (
             <label className="grid gap-1 text-sm font-medium">English translation
               <textarea ref={textBox} name="translation" rows={4} maxLength={20000} required value={text}
@@ -341,6 +446,7 @@ function StudioEditorForm({ action, adminEditConfirmed, searchArticles, verse, o
               if (submitting.current) return;
               if (lockFullPanel && (titleBox.current?.value.trim() || editor?.getText().trim() || notes.length) &&
                   !window.confirm("Discard this commentary draft?")) return;
+              dropDraft();
               onCancel();
             }}>
               <X aria-hidden="true" className="size-4" /> Cancel

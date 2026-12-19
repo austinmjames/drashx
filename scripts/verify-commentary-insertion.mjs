@@ -7,6 +7,7 @@ import { setTimeout as sleep } from "node:timers/promises";
 import bundled from "@sparticuz/chromium";
 import { chromium } from "playwright-core";
 
+const focusOnly = process.argv.includes("--focus-writing");
 const latePrepend = process.argv.includes("--late-prepend");
 const boundaryOnly = latePrepend || process.argv.includes("--boundary");
 let releasePrevious;
@@ -271,7 +272,7 @@ try {
       await context.close();
     }
   } else {
-  for (const [width, colorScheme] of [[320, "light"], [1280, "dark"]]) {
+  if (!focusOnly) for (const [width, colorScheme] of [[320, "light"], [1280, "dark"]]) {
     const context = await browser.newContext({ viewport: { width, height: 900 }, colorScheme });
     const page = await context.newPage();
     for (const path of ["/help/user-guide", "/read/genesis/1"]) {
@@ -284,7 +285,7 @@ try {
       const heading = page.getByRole("heading", { level: 1, name: "We couldn’t find that page", exact: true });
       await heading.waitFor();
       assert.equal(await page.getByRole("main").getByRole("link", { name: "DrashX home", exact: true }).getAttribute("href"), "/");
-      assert.equal(await page.getByRole("link", { name: "Browse texts", exact: true }).getAttribute("href"), "/browse");
+      assert.equal(await page.getByRole("main").getByRole("link", { name: "Browse texts", exact: true }).getAttribute("href"), "/browse");
       await page.waitForFunction(() => /noindex/i.test(document.querySelector("meta[name=robots]")?.content ?? ""));
       await testKeyboardSkip(page);
     }
@@ -300,7 +301,17 @@ try {
     page.on("pageerror", error => pageErrors.push(error.message));
     await page.goto(route);
     await page.getByRole("button", { name: "Open commentary for verse 1", exact: true }).waitFor();
-    await testKeyboardSkip(page);
+    if (!focusOnly) await testKeyboardSkip(page);
+    else {
+      // Wait for the reader client effect without waiting for long-lived realtime requests.
+      await page.waitForFunction(() => {
+        const workspace = document.querySelector("[data-reader-workspace]");
+        if (!workspace) return false;
+        document.dispatchEvent(new Event("pointerdown"));
+        return workspace.getAttribute("data-verse-input") === "pointer";
+      });
+      await page.keyboard.press("Shift");
+    }
     if (width < 768) await page.locator("dialog.studio-commentary-sheet h2[id]").waitFor({ state: "attached" });
     const verse = number => page.getByRole("button", { name: "Open commentary for verse " + number, exact:true }).click();
     const visibleList = () => page.locator("[data-commentary-order-item]:visible").evaluateAll(items => items.map(item => Number(item.dataset.commentaryOrderItem)));
@@ -334,6 +345,9 @@ try {
       assert.ok(panel.width >= shell.width - 2 && panel.height >= shell.height - 2);
       assert.equal(await editorPane.getByRole("button", { name: "Restore editor size" }).count(), 0);
       assert.equal(await editorPane.getByRole("group", { name: "Formatting controls" }).count(), 1);
+      const obscured = await scope.evaluate(s => Array.from(s.querySelectorAll("[data-commentary-order-item] button")).map(button => Boolean(button.closest("[inert]"))));
+      assert.ok(obscured.length === 0 || obscured.every(Boolean));
+      if (width >= 768) assert(!await page.getByRole("region", {name:"Scripture reader"}).evaluate(el=>Boolean(el.closest("[inert]"))));
       await editorPane.getByRole("textbox", { name: "Commentary", exact:true }).fill(body);
     }
     async function saved(expected, reference = false) {
@@ -359,7 +373,84 @@ try {
       await combobox.waitFor({ state: "hidden" });
       await editorPane.getByRole("textbox", { name: "Commentary", exact: true }).getByText("Creation overview").waitFor();
     }
+    const pendingDraftKey = "drashx:commentary-draft:v1:" + editor + ":9:3:new";
+    async function reloadDraft() {
+      await page.reload();
+      if (width < 768) await page.locator("dialog.studio-commentary-sheet h2[id]").waitFor({state:"attached"});
+      await verse(3);
+      const first = page.getByRole("button", {name:"Add commentary",exact:true});
+      if (width < 768) await first.tap(); else await first.click();
+      await editorPane.waitFor();
+    }
+    await verse(3);
+    await compose(page.getByRole("button",{name:"Add commentary",exact:true}),"Unsaved אור · λόγος");
+    await editorPane.getByRole("textbox",{name:"Title",exact:true}).fill("Draft title");
+    await page.waitForFunction(key=>window.sessionStorage.getItem(key)?.includes("Draft title"),pendingDraftKey);
+    await reloadDraft();
+    const recover = editorPane.getByRole("button",{name:"Recover draft",exact:true});
+    await recover.waitFor();
+    const recoveryBox = await recover.boundingBox();
+    assert.ok(recoveryBox && recoveryBox.height>=44);
+    assert.equal(await editorPane.getByRole("textbox",{name:"Commentary",exact:true}).textContent(),"");
+    await recover.click();
+    await editorPane.getByRole("textbox",{name:"Commentary",exact:true}).getByText("Unsaved אור · λόγος",{exact:true}).waitFor();
+    assert.equal(await editorPane.getByRole("textbox",{name:"Title",exact:true}).inputValue(),"Draft title");
+    page.once("dialog", dialog => dialog.accept());
+    await editorPane.getByRole("button",{name:"Cancel",exact:true}).click();
+    await editorPane.waitFor({state:"hidden"});
+    assert.equal(await page.evaluate(key=>sessionStorage.getItem(key),pendingDraftKey),null);
+    if (width < 768) await page.getByRole("button",{name:"Back to reader",exact:true}).click();
     await verse(1);
+    const note = scope.locator("#commentary-101");
+    const hiddenNote = scope.locator("#commentary-102");
+    await note.getByRole("button", { name: "Commentary options" }).click();
+    await scope.getByRole("button", { name: "Edit commentary", exact: true }).click();
+    const content = note.getByRole("textbox", { name: "Commentary", exact: true });
+    const draft = "Still writing • בראשית • λόγος";
+    await content.fill(draft);
+    const expand = note.getByRole("button", { name: "Expand commentary editor" });
+    if (width < 768) await expand.tap();
+    else await expand.press("Enter");
+    const focusPane = scope.getByRole("region", { name: "Expanded commentary editor" });
+    await focusPane.waitFor();
+    assert.equal(await focusPane.getByRole("textbox", { name: "Commentary", exact: true }).textContent(), draft);
+    assert.equal(await hiddenNote.evaluate(el => Boolean(el.closest("[inert]"))), true);
+    const hiddenControl = hiddenNote.locator('button[aria-label="Commentary options"]');
+    assert.equal(await hiddenControl.evaluate(el => {
+      el.focus();
+      return el === document.activeElement;
+    }), false);
+    if (width >= 768) {
+      const scripture = page.getByRole("region", { name: "Scripture reader" });
+      assert.equal(await scripture.evaluate(el => Boolean(el.closest("[inert]"))), false);
+      await scripture.getByRole("button", { name: "Open commentary for verse 1", exact: true }).focus();
+      assert.equal(await scripture.evaluate(el => el.contains(document.activeElement)), true);
+    }
+    // A newly inserted adjacent control should also stay out of the focus order.
+    await hiddenNote.evaluate(el => {
+      const action = document.createElement("button");
+      action.dataset.fixtureLateAction = "";
+      action.textContent = "Fixture late action";
+      el.closest("[data-commentary-order-item]").after(action);
+    });
+    const lateAction = scope.locator("[data-fixture-late-action]");
+    await page.waitForFunction(() => Array.from(document.querySelectorAll("[data-fixture-late-action]")).some(el => el.inert));
+    assert.equal(await lateAction.evaluate(el => el.inert), true);
+    const restore = focusPane.getByRole("button", { name: "Restore editor size" });
+    if (width < 768) await restore.tap();
+    else await restore.press("Escape");
+    await focusPane.waitFor({ state: "hidden" });
+    assert.equal(await content.textContent(), draft);
+    assert.equal(await hiddenNote.evaluate(el => Boolean(el.closest("[inert]"))), false);
+    assert.equal(await hiddenControl.evaluate(el => {
+      el.focus({ preventScroll: true });
+      return el === document.activeElement;
+    }), true);
+    assert.equal(await lateAction.evaluate(el => el.inert), false);
+    await lateAction.evaluate(el => el.remove());
+    const previousSaveCount = inserts.length;
+    await note.getByRole("button", { name: "Cancel", exact: true }).click();
+    assert.equal(inserts.length, previousSaveCount);
     const insertionRow = page.locator("[data-commentary-gap]:visible").nth(1);
     const row = await insertionRow.boundingBox();
     const target = await insertionRow.getByRole("button").boundingBox();
@@ -476,8 +567,11 @@ try {
       await newPosition.waitFor();
       assert.equal(await editorPane.getByRole("textbox",{name:"Commentary",exact:true}).textContent(), "At the bottom");
       assert.ok(await editorPane.getByRole("button",{name:"Save commentary"}).isDisabled());
+      const currentKey = "drashx:commentary-draft:v1:"+editor+":9:1:new";
+      assert.match(await page.evaluate(key=>sessionStorage.getItem(key),currentKey),/At the bottom/);
       await newPosition.selectOption("102-end");
       await save(); await saved([102, null]);
+      assert.equal(await page.evaluate(key=>sessionStorage.getItem(key),currentKey),null);
       const savedOrder = notes.filter(note => note.verse_id === 1).map(note => note.id);
       await page.reload();
       await verse(1);

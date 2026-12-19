@@ -1,5 +1,7 @@
 "use client";
 
+import { clearCommentaryDraftsOnSignOut } from "@/lib/commentary-draft";
+
 import { LogOut, SlidersHorizontal, User, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
@@ -100,7 +102,7 @@ export function ProfileMenu({ fullName, email }: { fullName: string | null; emai
         <SlidersHorizontal className="size-4" strokeWidth={1.5} aria-hidden />
         Settings
       </Link>
-      <form action="/auth/sign-out" method="post">
+      <form action="/auth/sign-out" method="post" onSubmit={clearCommentaryDraftsOnSignOut}>
         <button type="submit" className={itemClass}>
           <LogOut className="size-4" strokeWidth={1.5} aria-hidden />
           Log out

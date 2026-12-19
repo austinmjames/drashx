@@ -1,0 +1,24 @@
+import assert from "node:assert/strict";
+import { discardCommentaryDraft, keepCommentaryDraft, recoverCommentaryDraft } from "../lib/commentary-draft";
+const values = new Map<string,string>();
+const storage = { getItem: (key: string) => values.get(key) ?? null, setItem: (key: string, val: string) => {values.set(key,val);}, removeItem: (key: string) => {values.delete(key);} };
+const scope = {accountId:"10000000-0000-4000-8000-000000000001",projectId:10,verseId:20,entryId:null};
+const draft = {baseline:"base-1",title:"First note",style:"commentary",end:"",document:{type:"doc",content:[{type:"paragraph",content:[{type:"text",text:"בְּרֵאשִׁית · λόγος"}]}]},footnotes:[]};
+const now = 1_800_000_000_000;
+assert(keepCommentaryDraft(storage,scope,draft,now));
+assert.deepEqual(recoverCommentaryDraft(storage,scope,now+1),draft);
+for(const other of [{...scope,accountId:"10000000-0000-4000-8000-000000000002"},{...scope,projectId:11},{...scope,verseId:21},{...scope,entryId:22}])
+  assert.equal(recoverCommentaryDraft(storage,other,now),null);
+assert.equal(keepCommentaryDraft(storage,{...scope,accountId:"someone"},draft,now),false);
+assert.equal(keepCommentaryDraft(storage,scope,{...draft,title:"a".repeat(201)},now),false);
+assert.equal(keepCommentaryDraft(storage,scope,{...draft,document:{type:"doc",content:["א".repeat(90000)]}},now),false);
+assert.deepEqual(recoverCommentaryDraft(storage,scope,now),draft,"a failed local update must not erase the previous draft");
+assert.equal(recoverCommentaryDraft(storage,scope,now+86_400_001),null);
+assert.equal(values.size,0);
+assert(keepCommentaryDraft(storage,scope,draft,now));
+discardCommentaryDraft(storage,scope);
+assert.equal(recoverCommentaryDraft(storage,scope,now),null);
+const blocked = {getItem:()=>{throw Error();},setItem:()=>{throw Error();},removeItem:()=>{throw Error();}};
+assert.equal(keepCommentaryDraft(blocked,scope,draft,now),false);
+assert.equal(recoverCommentaryDraft(blocked,scope,now),null);
+console.log("Draft primitive: scoped isolation, Unicode, expiry, discard and unavailable storage passed.");
