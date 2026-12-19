@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { ConfirmableReplyEdit } from "./other-author-edit-dialog";
 import { bundledEdition } from "@/lib/bundled-translation-editions";
 import { projectTranslationBaseLabel, readProjectTranslationSettings, workingTranslation } from "@/lib/project-translation-base";
@@ -298,7 +299,7 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
     panels[verse.osisId] = <>
       <h2 className="font-display text-xl font-semibold">{displayTitle} {verseLabel(verse.number)}</h2>
       {!entries.length && <p className="text-sm text-fg-secondary">No commentary on this verse yet.</p>}
-      {verseId && (access.allows("add_commentary") || entries.length > 0) && <CommentaryOrder verse={verseId} canEdit={canReorder} canAdd={access.allows("add_commentary")} endChoices={endChoices} action={studio} searchArticles={searchArticles} readOrder={readCommentaryOrder.bind(null, route, verseId)} items={entries.map(entry => {
+      {verseId && (access.allows("add_commentary") || entries.length > 0) && <CommentaryOrder draftIdentity={access.allows("add_commentary") ? {accountId:user.id,projectId:project.id} : undefined} verse={verseId} canEdit={canReorder} canAdd={access.allows("add_commentary")} endChoices={endChoices} action={studio} searchArticles={searchArticles} readOrder={readCommentaryOrder.bind(null, route, verseId)} items={entries.map(entry => {
         const endVerse = verseRows?.find(row => row.id === entry.end_verse_id)?.number ?? verse.number;
         const replies = [...(entry.project_commentary_discussions ?? [])].sort((a, b) => a.id - b.id);
         const canEditNote = canEditVersePost(access, entry.author_id, user.id);
@@ -317,6 +318,8 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
           </CommentaryBody>}
           editor={canEditNote ? {
             action: studio, searchArticles, op: "commentary", verse: verseId, entry: entry.id, document: doc,
+            draftScope: {accountId:user.id,projectId:project.id,verseId,entryId:entry.id},
+            draftBaseline: createHash("sha256").update(JSON.stringify([entry.title,entry.kind,entry.end_verse_id,doc,entry.commentary_footnotes])).digest("hex"),
             title: entry.title ?? undefined, style: entry.kind, end: verseRows?.find(row => row.id === entry.end_verse_id)?.number,
             footnotes: entry.commentary_footnotes, endChoices, label: "Edit commentary", adminEditConfirmed: entry.author_id !== user.id,
           } : undefined}

@@ -1,0 +1,7 @@
+# Commentary draft recovery (#155)
+
+For an author with permission, reopen the same commentary editor after refreshing the tab. Recovery is explicit. A new note uses the currently selected fresh insertion position; a draft never saves automatically to the project. An edited note whose saved revision changed offers read-only draft text instead of overwriting the newer note. Save success, confirmed discard and normal sign-out remove the local draft. Failed saves do not. Completely closing the tab or disabling browser storage can make the draft unavailable; there is no cross-device or cloud recovery. The first implementation covers commentary, not translation or article editors.
+
+The recovery area is contextual, uses the existing status and button components, and suspends the editor while its recovery decision is open. Test a phone/touch and desktop/keyboard refresh, title and Hebrew/Greek restoration, clearing after save and discard, continued stale-position handling, viewer authorization and private article isolation. Existing note/footnote formatting stays in the same sanitizer pipeline. No new schema or third-party package.
+
+Run `node --import tsx scripts/verify-commentary-draft.ts` and the production-mode `scripts/verify-commentary-insertion.mjs` fixture with its API port matching the optimized build. The release candidate stays separate until this feature’s exact combined checks pass.
