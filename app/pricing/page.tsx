@@ -39,7 +39,7 @@ export default function PricingPage() {
         <span className="inline-flex size-14 items-center justify-center rounded-[1.15rem] bg-md-primary-container text-md-on-primary-container"><Tag aria-hidden="true" className="size-7" strokeWidth={1.5} /></span>
         <h1 className="text-balance text-4xl font-semibold tracking-tight sm:text-6xl">Pricing</h1>
         <p className="max-w-prose text-pretty text-base leading-relaxed text-fg-secondary">
-          These tiers are planned, not in effect. Collaboration is currently uncapped. Introductions, translation editing, and current PDF exports remain available to members with the appropriate project access.
+          These tiers are planned, not in effect. Collaboration is currently uncapped. Articles, translation editing, and current PDF exports remain available to members with the appropriate project access.
         </p>
         <p className="rounded-full bg-md-secondary-container px-4 py-2 text-sm font-medium text-md-on-secondary-container">Pricing coming soon</p>
       </header>

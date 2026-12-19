@@ -108,6 +108,9 @@ function main() {
     linked.some((token) => token.kind === "text" && token.text === "."),
     "trailing punctuation was swallowed by the link",
   );
+  const mail = tokenizeLegalText("Email support@drashx.com.");
+  assert(mail.some((token) => token.kind === "link" && token.href === "mailto:support@drashx.com"), "legal support address is not linked");
+  assert(mail.some((token) => token.kind === "text" && token.text === "."), "email link swallowed sentence punctuation");
   const attribution = documentBySlug("attributions");
   if (!attribution) throw new Error("attributions document is missing");
   const attributionLinks = tokenizeLegalText(documentBody(attribution)).filter(
@@ -165,7 +168,7 @@ function main() {
       "no warranty on the translations or the lexicon data",
       "DMCA",
       "delete your account",
-      "admin@drashx.com",
+      "support@drashx.com",
       "DrashX operates the site",
       "State of Texas, United States",
       "courts located in Texas",
@@ -182,10 +185,10 @@ function main() {
       "do not sell personal data",
       "unless you consent",
       "delete your account",
-      "admin@drashx.com",
+      "support@drashx.com",
       "DrashX operates it",
     ],
-    "acceptable-use": ["user content", "Invite only people", "admin@drashx.com"],
+    "acceptable-use": ["user content", "Invite only people", "support@drashx.com"],
     attributions: [
       "Open Scriptures Hebrew Bible",
       "CC BY 4.0",
@@ -216,8 +219,8 @@ function main() {
     assert(
       (doc.slug === "attributions"
         ? effectiveAttributionBody
-        : seededBody(migration, acceptanceSeedTag(doc.slug))) === body,
-      `${doc.slug} seed does not match the page`,
+        : seededBody(migration, acceptanceSeedTag(doc.slug)).replaceAll("admin@drashx.com", "support@drashx.com")) === body,
+      `${doc.slug} differs from the unchanged historical seed beyond the public contact address`,
     );
   }
 

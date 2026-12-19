@@ -80,7 +80,7 @@ try {
     page.setDefaultTimeout(10_000);
     const open = async () => {
       if (width < 768) await page.locator("dialog.studio-commentary-sheet h2[id]").waitFor({ state: "attached" });
-      await page.getByRole("button", { name: "Open commentary for verse 1", exact: true }).click();
+      await page.getByRole("button", { name: "Open commentary for Genesis 1:1", exact: true }).click();
     };
     await page.goto(base + "/projects/" + project.slug + "/commentary/genesis/1?v=1", { waitUntil: "commit" });
     const loading = page.getByRole("status", { name: "Loading the project reader" });

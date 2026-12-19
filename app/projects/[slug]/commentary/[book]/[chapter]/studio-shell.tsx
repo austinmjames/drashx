@@ -157,7 +157,7 @@ export function StudioShell({ initial = null, reader, panels, project, introduct
     };
   }, []);
 
-  const heading = intro ? "Introductions" : "Commentary";
+  const heading = intro ? "Articles" : "Commentary";
   const desktopPaneName = intro ? "articles" : "commentary";
   const titleContent = <><FilePenLine aria-hidden="true" className="size-4" /> {heading}</>;
   const contents = <><div hidden={Boolean(intro)}>{panel}</div>
@@ -206,7 +206,7 @@ export function IntroductionsButton({chapter}: {chapter:string}) {
   const open = useContext(IntroNavigation);
   return <button id={`introductions-${chapter.replace(":","-")}`} type="button" data-introduction-trigger={chapter} onClick={()=>open(chapter,"chapter")}
     className={`${accountSecondaryButtonClass} mb-4 w-fit scroll-mt-24`}>
-    <FilePenLine aria-hidden="true" className="size-4"/> Introductions
+    <FilePenLine aria-hidden="true" className="size-4"/> Articles
   </button>;
 }
 
@@ -226,7 +226,7 @@ export function VerseCard({ passage, marked, children, displayLabel, permalink, 
     <span id={resumeAnchor} aria-hidden="true" className="relative -top-4 block h-0 scroll-mt-[calc(var(--site-header-height,7.5625rem)+1rem)] md:scroll-mt-[calc(var(--site-header-height,4.3125rem)+1rem)]" />
     <div className="relative">
       <button ref={trigger} id={`${passage.id}-commentary-trigger`} type="button" aria-pressed={active}
-        aria-label={`Open commentary for verse ${displayLabel ?? passage.verse}`}
+        aria-label={`Open commentary for ${passage.title} ${displayLabel ?? `${passage.chapter}:${passage.verse}`}`}
         className="verse-commentary-trigger absolute start-0 top-0 inline-flex min-h-11 w-12 items-start justify-start rounded-xl pt-1 ps-1 text-start font-mono text-[11px] leading-[1.2] text-fg-secondary"
         onClick={() => selection.select(passage)}>
         {displayLabel ?? passage.verse}

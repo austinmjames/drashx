@@ -31,10 +31,10 @@ function CommentaryInsertButton({ index, count, placement, saving, onInsert }: {
     return count ? <div data-commentary-gap className="group/insert relative flex h-6 items-center justify-center">{button}</div> : button;
   }
 
-export function CommentaryOrder({ items, verse, canEdit, canAdd = canEdit, endChoices, action, readOrder, searchArticles, draftIdentity }: {
+export function CommentaryOrder({ items, verse, targetReference, canEdit, canAdd = canEdit, endChoices, action, readOrder, searchArticles, draftIdentity }: {
   draftIdentity?: {accountId:string;projectId:number};
   searchArticles?: (query:string) => ReturnType<typeof findCommentaryArticles>;
-  items: { id: number; content: ReactNode }[]; verse: number; canEdit: boolean; canAdd?: boolean; endChoices?: {value:number; label:string}[]; action: (form: FormData) => Promise<StudioResult>; readOrder: () => Promise<number[] | null>;
+  items: { id: number; content: ReactNode }[]; verse: number; targetReference: string; canEdit: boolean; canAdd?: boolean; endChoices?: {value:number; label:string}[]; action: (form: FormData) => Promise<StudioResult>; readOrder: () => Promise<number[] | null>;
 }) {
   const [local, setLocal] = useState<{ base: string; ids: number[] }>();
   const [saving, setSaving] = useState(false);
@@ -188,7 +188,7 @@ export function CommentaryOrder({ items, verse, canEdit, canAdd = canEdit, endCh
         {canAdd && <CommentaryInsertButton index={index + 1} count={ids.length} placement={gaps[index + 1]} saving={saving} onInsert={addAt} />}
       </Fragment>)}
     </div>
-    {draft && <StudioEditor key={verse} draftScope={draftIdentity ? {...draftIdentity,verseId:verse,entryId:null} : undefined} draftBaseline="new-note" action={action} op="commentary" searchArticles={searchArticles} endChoices={endChoices} verse={verse} footnotes={[]} label="Add commentary"
+    {draft && <StudioEditor key={verse} draftScope={draftIdentity ? {...draftIdentity,verseId:verse,entryId:null} : undefined} draftBaseline="new-note" action={action} op="commentary" targetReference={targetReference} searchArticles={searchArticles} endChoices={endChoices} verse={verse} footnotes={[]} label="Add commentary"
       open hideTrigger lockFullPanel placement={draft} positionNeedsChoice={needsChoice} onDismiss={finish}
       onPositionConflict={() => {
         setPositionNeedsChoice(true);

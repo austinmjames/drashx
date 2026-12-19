@@ -52,9 +52,9 @@ const fixture = createServer(async (req, res) => {
     case "books": return send([{ id: 1, slug: "genesis", work_id: 1, osis_code: "Gen", title: "Genesis" }]);
     case "chapters":
       if (previousGate && path.searchParams.get("number") === "eq.1") { previousRequested = true; await previousGate; }
-      return send((boundaryOnly ? [1, 2, 3] : [1])
+      return send((boundaryOnly ? [1, 2, 3] : [1, 2])
       .map(number => ({ id: number, number, book_id: 1 }))
-      .filter(row => !path.searchParams.has("number") || path.searchParams.get("number") === "eq." + row.number));
+      .filter(row => ["id","number","book_id"].every(key => !path.searchParams.has(key) || path.searchParams.get(key) === "eq." + row[key])));
     case "chapter_intro_articles": {
       const projectId = path.searchParams.get("project_id");
       if (!projectId || projectId !== "eq.9") return send([]);
@@ -71,7 +71,11 @@ const fixture = createServer(async (req, res) => {
         })));
         return send(rows.filter(row => ["id","chapter_id","osis_id","number"].every(key => !path.searchParams.has(key) || path.searchParams.get(key)==="eq."+row[key])));
       }
-      return send(Array.from({ length: 31 }, (_, i) => ({ id: i + 1, number: i + 1, osis_id: "Gen.1." + (i + 1), original_text: "בראשית", verse_translations: [{ translation_id: 1, body: "Verse " + (i + 1) }] })).filter(row => !path.searchParams.has("id") || path.searchParams.get("id") === "eq." + row.id));
+      const chapter = path.searchParams.get("chapter_id") === "eq.2" ? 2 : 1;
+      return send(Array.from({ length: chapter === 1 ? 31 : 25 }, (_, i) => ({
+        id: (chapter - 1) * 100 + i + 1, number: i + 1, osis_id: "Gen." + chapter + "." + (i + 1),
+        original_text: "בראשית", verse_translations: [{ translation_id: 1, body: "Verse " + (i + 1) }],
+      })).filter(row => !path.searchParams.has("id") || path.searchParams.get("id") === "eq." + row.id));
     }
     case "work_base_translations": return send([{ translation_id: 1 }]);
     case "project_verse_translations": return send(role ? [{ verse_id: 1, body: "Edited verse", is_edited: true }, { verse_id: 2, body: "Reset verse", is_edited: false }] : []);
@@ -136,6 +140,7 @@ async function testKeyboardSkip(page) {
   assert.equal(await page.evaluate(() => !!document.activeElement?.closest("main, [role='main']")), true, await page.evaluate(() => location.pathname + ": " + document.activeElement?.tagName + " " + document.activeElement?.getAttribute("href") + " " + document.activeElement?.getAttribute("aria-label")));
 }
 
+const passageLabelsOnly = process.env.DRASHX_PASSAGE_LABELS_ONLY === "1";
 let browser;
 try {
   let ready = false;
@@ -163,7 +168,7 @@ try {
       } else if (!latePrepend) {
         await chapter(1).waitFor({ state:"attached", timeout:15000 });
       }
-      const verse = chapter(2).getByRole("button",{name:"Open commentary for verse 2",exact:true});
+      const verse = chapter(2).getByRole("button",{name:"Open commentary for Genesis 2:2",exact:true});
       await verse.waitFor();
       await chapter(2).evaluate(el=>window.scrollTo({top:window.scrollY+el.getBoundingClientRect().top+80,behavior:"instant"}));
       await page.waitForURL(url => url.pathname===chapterPath(2));
@@ -272,7 +277,7 @@ try {
       await context.close();
     }
   } else {
-  if (!focusOnly) for (const [width, colorScheme] of [[320, "light"], [1280, "dark"]]) {
+  if (!focusOnly && !passageLabelsOnly) for (const [width, colorScheme] of [[320, "light"], [1280, "dark"]]) {
     const context = await browser.newContext({ viewport: { width, height: 900 }, colorScheme });
     const page = await context.newPage();
     for (const path of ["/help/user-guide", "/read/genesis/1"]) {
@@ -300,8 +305,8 @@ try {
     const pageErrors=[];
     page.on("pageerror", error => pageErrors.push(error.message));
     await page.goto(route);
-    await page.getByRole("button", { name: "Open commentary for verse 1", exact: true }).waitFor();
-    if (!focusOnly) await testKeyboardSkip(page);
+    await page.getByRole("button", { name: "Open commentary for Genesis 1:1", exact: true }).waitFor();
+    if (!focusOnly && !passageLabelsOnly) await testKeyboardSkip(page);
     else {
       // Wait for the reader client effect without waiting for long-lived realtime requests.
       await page.waitForFunction(() => {
@@ -313,13 +318,18 @@ try {
       await page.keyboard.press("Shift");
     }
     if (width < 768) await page.locator("dialog.studio-commentary-sheet h2[id]").waitFor({ state: "attached" });
-    const verse = number => page.getByRole("button", { name: "Open commentary for verse " + number, exact:true }).click();
+    const verse = number => page.getByRole("button", { name: "Open commentary for Genesis 1:" + number, exact:true }).click();
     const visibleList = () => page.locator("[data-commentary-order-item]:visible").evaluateAll(items => items.map(item => Number(item.dataset.commentaryOrderItem)));
     if (id === viewer) {
       await verse(1);
       assert.equal(await page.locator("[data-commentary-insert]:visible").count(), 0);
       assert.ok((await visibleList()).length > 0);
       assert.equal(await page.getByRole("button",{name:"Reference article",exact:true}).count(),0);
+      if (passageLabelsOnly) {
+        assert.equal(await page.getByRole("button", { name:/^Edit translation for/ }).count(), 0);
+        await context.close();
+        continue;
+      }
       await page.getByRole("link",{name:"Creation overview",exact:true}).click();
       await page.getByRole("heading",{name:"Creation overview",exact:true}).waitFor();
       const response = await page.goto(base+"/projects/reader-fixture/articles/82");
@@ -335,12 +345,13 @@ try {
     const editorPane = page.getByRole("region", { name: "Add commentary editor" });
     const scope = width < 768 ? page.getByRole("dialog", { name: "Commentary" }) : page.getByRole("complementary", { name: "Commentary panel" });
     const save = () => editorPane.getByRole("button", { name: "Save commentary" }).click();
-    async function compose(button, body) {
+    async function compose(button, body, target = "Genesis 1:1") {
       const box = await button.boundingBox();
       assert.ok(box.width >= 44 && box.height >= 44);
       if (width >= 768) { await button.focus(); await button.press("Enter"); }
       else await button.tap();
       await editorPane.waitFor();
+      assert.equal(await editorPane.evaluate(el => document.getElementById(el.getAttribute("aria-describedby"))?.innerText), "For " + target);
       const panel = await editorPane.boundingBox(), shell = await scope.boundingBox();
       assert.ok(panel.width >= shell.width - 2 && panel.height >= shell.height - 2);
       assert.equal(await editorPane.getByRole("button", { name: "Restore editor size" }).count(), 0);
@@ -373,6 +384,40 @@ try {
       await combobox.waitFor({ state: "hidden" });
       await editorPane.getByRole("textbox", { name: "Commentary", exact: true }).getByText("Creation overview").waitFor();
     }
+    // Two chapter-one verses in a continuous reader must have different names.
+    await page.getByRole("button", { name:"Load next chapter", exact:true }).click();
+    for (const chapter of [1, 2]) {
+      for (const action of ["Open commentary for", "Edit translation for"]) {
+        const button = page.getByRole("button", { name:`${action} Genesis ${chapter}:1`, exact:true });
+        await button.waitFor();
+        assert.equal(await button.count(), 1);
+      }
+    }
+    await page.goto(route);
+    if (width < 768) await page.locator("dialog.studio-commentary-sheet h2[id]").waitFor({state:"attached"});
+    const firstVerse = page.getByRole("button", { name:"Open commentary for Genesis 1:1", exact:true });
+    if (width < 768) await firstVerse.tap(); else { await firstVerse.focus(); await firstVerse.press("Enter"); }
+    const originalCard = scope.locator("#commentary-101");
+    await originalCard.getByRole("button", { name:"Commentary options", exact:true }).click();
+    await originalCard.getByRole("button", { name:"Edit commentary", exact:true }).click();
+    const editPane = scope.getByRole("region", { name:"Edit commentary editor", exact:true });
+    assert.equal(await editPane.evaluate(el => document.getElementById(el.getAttribute("aria-describedby"))?.innerText), "For Genesis 1:1");
+    await editPane.getByRole("button", { name:"Cancel", exact:true }).click();
+    await editPane.waitFor({state:"hidden"});
+    await page.waitForFunction(() => document.activeElement?.getAttribute("aria-label") === "Commentary options");
+    if (passageLabelsOnly) {
+      await scope.getByRole("button", { name:"Add commentary before the first note", exact:true }).click();
+      await editorPane.waitFor();
+      assert.equal(await editorPane.evaluate(el => document.getElementById(el.getAttribute("aria-describedby"))?.innerText), "For Genesis 1:1");
+      await editorPane.getByRole("button", {name:"Cancel",exact:true}).click();
+      await editorPane.waitFor({state:"hidden"});
+      assert.equal(inserts.length,0);
+      assert.deepEqual(pageErrors,[]);
+      console.log(width + "px: distinct chapter references; add/edit targets and focus verified");
+      await context.close();
+      continue;
+    }
+    if (width < 768) await page.getByRole("button", {name:"Back to reader", exact:true}).click();
     const pendingDraftKey = "drashx:commentary-draft:v1:" + editor + ":9:3:new";
     async function reloadDraft() {
       await page.reload();
@@ -383,7 +428,7 @@ try {
       await editorPane.waitFor();
     }
     await verse(3);
-    await compose(page.getByRole("button",{name:"Add commentary",exact:true}),"Unsaved אור · λόγος");
+    await compose(page.getByRole("button",{name:"Add commentary",exact:true}),"Unsaved אור · λόγος","Genesis 1:3");
     await editorPane.getByRole("textbox",{name:"Title",exact:true}).fill("Draft title");
     await page.waitForFunction(key=>window.sessionStorage.getItem(key)?.includes("Draft title"),pendingDraftKey);
     await reloadDraft();
@@ -423,7 +468,7 @@ try {
     if (width >= 768) {
       const scripture = page.getByRole("region", { name: "Scripture reader" });
       assert.equal(await scripture.evaluate(el => Boolean(el.closest("[inert]"))), false);
-      await scripture.getByRole("button", { name: "Open commentary for verse 1", exact: true }).focus();
+      await scripture.getByRole("button", { name: "Open commentary for Genesis 1:1", exact: true }).focus();
       assert.equal(await scripture.evaluate(el => el.contains(document.activeElement)), true);
     }
     // A newly inserted adjacent control should also stay out of the focus order.
@@ -495,7 +540,7 @@ try {
     assert.equal(inserts.length, priorInserts);
     if (width < 768) {
       await page.getByRole("button", { name: "Back to reader", exact: true }).tap();
-      const trigger = page.getByRole("button", { name: "Open commentary for verse 2", exact:true });
+      const trigger = page.getByRole("button", { name: "Open commentary for Genesis 1:2", exact:true });
       await trigger.scrollIntoViewIfNeeded();
       await trigger.tap();
     }
@@ -509,7 +554,7 @@ try {
       };
     });
     if (width < 768) {
-      await compose(page.getByRole("button", { name: "Add commentary", exact:true }), "My first note");
+      await compose(page.getByRole("button", { name: "Add commentary", exact:true }), "My first note","Genesis 1:2");
       await insertArticle();
       await save();
       await saved([null, null], true);
@@ -518,7 +563,7 @@ try {
       assert.deepEqual(await page.evaluate(() => ({ pathname: location.pathname, y: scrollY })), sheetPassage);
       const inVerse = notes.find(note => note.verse_id === 2);
       assert.deepEqual(await visibleList(), [inVerse.id]);
-      await compose(page.getByRole("button", { name: "Add commentary after the last note" }), "Cancel note");
+      await compose(page.getByRole("button", { name: "Add commentary after the last note" }), "Cancel note","Genesis 1:2");
       page.once("dialog", dialog => dialog.dismiss());
       await editorPane.getByRole("button", { name: "Cancel" }).click();
       assert.equal(await editorPane.getByRole("textbox",{name:"Commentary",exact:true}).textContent(), "Cancel note");
@@ -529,7 +574,7 @@ try {
       await scope.waitFor({state:"hidden"});
       await page.waitForFunction(() => !document.querySelector("[data-studio-sheet-active]"));
       assert.deepEqual(await page.evaluate(() => ({ pathname: location.pathname, y: scrollY })), sheetPassage);
-      await page.getByRole("button", { name: "Open commentary for verse 2", exact:true }).tap();
+      await page.getByRole("button", { name: "Open commentary for Genesis 1:2", exact:true }).tap();
       await scope.waitFor();
       assert.deepEqual(await visibleList(), [inVerse.id]);
       const card = scope.locator("#commentary-" + inVerse.id);

@@ -20,11 +20,11 @@ export async function saveIntro(route: CommentaryRoute, existing: number | null,
   if (!parsed) return { error: "Enter article text up to 20,000 characters." };
   const tabs=await resolveIntroTabs(ctx);
   const scope=choicesFor(tabs).find(choice=>choice.key===key);
-  if(!scope || (existing && !(await getIntro(ctx,existing,tabs))))return {error:"This introduction is not available."};
+  if(!scope || (existing && !(await getIntro(ctx,existing,tabs))))return {error:"This article is not available."};
   const table = ctx.supabase.from("chapter_intro_articles");
   const values = { title, body: parsed.body, body_doc: parsed.document };
   const listing=existing?null:await introList(ctx.supabase,ctx.project.id,tabs);
-  if(listing?.error)return {error:"Introduction order could not be read."};
+  if(listing?.error)return {error:"Article order could not be read."};
   const order=(listing?.data??[]).filter(a=>a.scope===scope.kind && a.book_id===scope.book_id && a.chapter_id===scope.chapter_id && a.section_id===scope.section_id);
   const position=(order.at(-1)?.position??-1)+1;
   const write = (withVisibility: boolean) => {
@@ -48,7 +48,7 @@ export async function deleteIntro(route: CommentaryRoute, id: number) {
   const ctx = await commentaryContext(route);
   if (!ctx.canEdit) return { error: "Only project editors can delete articles." };
   const loaded=await getIntro(ctx,id);
-  if(!loaded)return {error:"This introduction is not available."};
+  if(!loaded)return {error:"This article is not available."};
   const result = await ctx.supabase.from("chapter_intro_articles").delete().eq("id", id)
     .eq("project_id", ctx.project.id).select("id").maybeSingle();
   if (result.error || !result.data) return { error: "The article could not be deleted." };
@@ -80,9 +80,9 @@ export async function addIntroNote(route: CommentaryRoute, id: number, input: Fo
 
 export async function moveIntro(route:CommentaryRoute,id:number,delta:-1|1|null,target:number|null) {
   const ctx=await commentaryContext(route);
-  if(!ctx.canEdit || !(await getIntro(ctx,id)))return {error:"Only project editors can reorder introductions."};
+  if(!ctx.canEdit || !(await getIntro(ctx,id)))return {error:"Only project editors can reorder articles."};
   const result=await ctx.supabase.rpc("move_intro_article",{p_id:id,p_step:delta,p_target:target});
-  if(result.error)return {error:"The introduction could not be moved."};
+  if(result.error)return {error:"The article could not be moved."};
   revalidatePath(commentaryHref(route));
   return {};
 }

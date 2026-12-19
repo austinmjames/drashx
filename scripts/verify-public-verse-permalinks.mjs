@@ -25,7 +25,7 @@ try{
     const context=await browser.newContext({viewport:{width,height:900},hasTouch:width<768,colorScheme});
     const page=await context.newPage();await page.goto(base+"/read/genesis/1?v=1#Gen.1.1");
     const article=page.locator('[id="Gen.1.1"]');await article.waitFor();
-    const commentary=article.getByRole("button",{name:"Open commentary for verse 1",exact:true});
+    const commentary=article.getByRole("button",{name:"Open commentary for Genesis 1:1",exact:true});
     const permalink=article.getByRole("link",{name:"Permalink for Genesis 1:1",exact:true});
     for(const control of [commentary,permalink]){const box=await control.boundingBox();assert(box?.height>=44&&box.width>=44);}
     if(width<768){

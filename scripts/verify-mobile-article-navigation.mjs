@@ -26,10 +26,10 @@ try {
   const choices = [
     { link: "Staging sample article" },
     { link: "Read article and notes", preview: true },
-    { link: "Edit Staging sample article" },
+    { link: "Edit Staging sample article", options: true },
     { link: "Add article" },
   ];
-  for (const { link, preview } of choices) {
+  for (const { link, preview, options } of choices) {
     await page.goto(new URL(path, origin).href);
     let finishResponse;
     const slowResponse = new Promise(resolve => { finishResponse = resolve; });
@@ -41,9 +41,10 @@ try {
       await route.continue();
     });
     try {
-      await page.getByRole("button", { name: "Introductions", exact: true }).first().tap();
-      const panel = page.getByRole("dialog", { name: "Introductions", exact: true });
+      await page.getByRole("button", { name: "Articles", exact: true }).first().tap();
+      const panel = page.getByRole("dialog", { name: "Articles", exact: true });
       await panel.waitFor();
+      if (options) await panel.getByRole("button", { name: "Options for Staging sample article", exact: true }).tap();
       if (preview) await panel.getByText("Preview", { exact: true }).first().tap();
       await panel.getByRole("link", { name: link, exact: true }).first().tap();
 

@@ -116,13 +116,14 @@ try {
     const search=phone.getByRole("combobox",{name:"Search DrashX"});
     await search.evaluate(el=>el.blur());
     await phone.getByPlaceholder("Yoel 2",{exact:true}).waitFor();
-    const verse=phone.locator("article[id='Joel.3.1']").getByRole("button",{name:"Open commentary for verse 2:28",exact:true});
+    const verse=phone.locator("article[id='Joel.3.1']").getByRole("button",{name:"Open commentary for Yoel 2:28",exact:true});
+    await phone.locator("article[id='Joel.3.1']").getByRole("button",{name:"Edit translation for Yoel 2:28",exact:true}).waitFor();
     assert(await verse.evaluate(button=>button.offsetWidth>=44&&button.offsetHeight>=44));
     await verse.tap();
     const dialog=phone.getByRole("dialog",{name:"Commentary"});
     await dialog.getByRole("heading",{name:"Yoel 2:28",exact:true}).waitFor();
     await dialog.getByText("Fixture commentary",{exact:true}).waitFor();
-    await dialog.getByRole("button",{name:"Close commentary"}).click();
+    await dialog.getByRole("button",{name:"Back to reader"}).click();
     await search.fill("Joel 2:28");
     const hit=phone.getByRole("option",{name:/Yoel 2:28/}).first();
     await hit.waitFor();
@@ -149,7 +150,7 @@ try {
     assert.equal(await desktop.getByRole("button",{name:"Save verse numbering"}).count(),0);
     await desktop.goto(canonical);
     await desktop.getByPlaceholder("Joel 2",{exact:true}).waitFor();
-    await desktop.locator("article[id='Joel.3.1']").getByRole("button",{name:"Open commentary for verse 2:28",exact:true}).waitFor();
+    await desktop.locator("article[id='Joel.3.1']").getByRole("button",{name:"Open commentary for Joel 2:28",exact:true}).waitFor();
     await desktop.goto(base+"/projects/search-fixture/export");
     const exportNumbering=desktop.getByRole("combobox",{name:/^Verse numbering/});
     await exportNumbering.waitFor().catch(async error => {console.error(await desktop.locator("main").innerText());throw error;});

@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowDown, ArrowUp, FilePenLine, GripVertical, Pencil, Trash2 } from "lucide-react";
-import { useId, useRef, useState, useTransition, type KeyboardEvent } from "react";
+import { ArrowDown, ArrowUp, Ellipsis, FilePenLine, Pencil, Trash2 } from "lucide-react";
+import { useEffect, useId, useRef, useState, useTransition, type KeyboardEvent, type MouseEvent } from "react";
 import { useRouter } from "next/navigation";
 import { accountSecondaryButtonClass } from "@/app/components/account-fields";
 import { StatusNotice } from "@/app/components/status-notice";
@@ -12,6 +12,58 @@ import type { IntroductionTab } from "@/lib/introduction-scope";
 export type IntroPanelTab = IntroductionTab & { entries:{key:string; title:string; add:string; articles:{id:number; title:string; href:string; preview:string}[]}[] };
 type Move = (id:number, delta:-1|1|null,target:number|null)=>Promise<{error?:string}>;
 const arrowClass="inline-flex size-11 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-focus-ring hover:bg-md-surface-high";
+
+const menuItem="inline-flex min-h-11 items-center gap-2 rounded-xl px-3 text-start text-sm font-medium hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring";
+
+function ArticleOptions({title, href, pending, onNavigate, onDelete}: {
+  title:string; href:string; pending:boolean; onNavigate?:()=>void; onDelete:()=>void;
+}) {
+  const id=useId();
+  const [open,setOpen]=useState(false);
+  const wrap=useRef<HTMLDivElement>(null);
+  const trigger=useRef<HTMLButtonElement>(null);
+  const edit=useRef<HTMLAnchorElement>(null);
+
+  useEffect(()=>{
+    if(!open)return;
+    edit.current?.focus({preventScroll:true});
+    function dismiss(event:Event){
+      if(event.target instanceof Node && !wrap.current?.contains(event.target))setOpen(false);
+    }
+    function escape(event:globalThis.KeyboardEvent){
+      if(event.key!=="Escape")return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      setOpen(false);
+      trigger.current?.focus();
+    }
+    document.addEventListener("pointerdown",dismiss);
+    document.addEventListener("focusin",dismiss);
+    document.addEventListener("keydown",escape,true);
+    return ()=>{
+      document.removeEventListener("pointerdown",dismiss);
+      document.removeEventListener("focusin",dismiss);
+      document.removeEventListener("keydown",escape,true);
+    };
+  },[open]);
+
+  return <div ref={wrap} className="relative shrink-0">
+    <button ref={trigger} type="button" className={arrowClass} aria-label={`Options for ${title}`} title="Article options"
+      aria-expanded={open} aria-controls={open?id:undefined} aria-haspopup="dialog" onClick={()=>setOpen(value=>!value)}>
+      <Ellipsis aria-hidden="true" className="size-5"/>
+    </button>
+    {open&&<div id={id} role="dialog" aria-label="Article actions"
+      className="absolute end-0 top-full z-20 mt-1 grid w-44 max-w-[75vw] gap-1 rounded-2xl bg-md-dialog p-1.5 shadow-lg ring-1 ring-border-subtle">
+      <Link ref={edit} href={href+"?mode=edit"} onNavigate={()=>{setOpen(false);onNavigate?.();}} className={menuItem} aria-label={`Edit ${title}`}>
+        <Pencil aria-hidden="true" className="size-4 shrink-0"/> Edit article
+      </Link>
+      <button type="button" className={menuItem} disabled={pending} aria-label={`Delete ${title}`}
+        onClick={()=>{setOpen(false);trigger.current?.focus();onDelete();}}>
+        <Trash2 aria-hidden="true" className="size-4 shrink-0"/> Delete article
+      </button>
+    </div>}
+  </div>;
+}
 
 export function IntroPanel({ tabs, current, onSelect, onNavigate, canEdit, move, remove }: {
   tabs:IntroPanelTab[];current:string;onSelect:(key:string)=>void;onNavigate?:()=>void;canEdit:boolean;move:Move;remove:(id:number)=>Promise<{error?:string}>;
@@ -32,27 +84,31 @@ export function IntroPanel({ tabs, current, onSelect, onNavigate, canEdit, move,
     if(next===null)return;
     e.preventDefault();select(next);refs.current[next]?.focus();
   }
-  function reorder(id:number,direction:-1|1|null,target:number|null){
+  function reorder(event:MouseEvent<HTMLButtonElement>,id:number,direction:-1|1){
     if(pending)return;
+    // A boundary move can remove the pressed arrow after refresh. Keep keyboard
+    // focus on a stable control in the same keyed row.
+    if(event.detail===0)event.currentTarget.closest("li")?.querySelector("a")?.focus({preventScroll:true});
     setError("");
     start(async()=>{
-      try{const result=await move(id,direction,target);
+      try{const result=await move(id,direction,null);
         if(result.error)setError(result.error);
-        else{showActionToast("Introduction order saved.");router.refresh();}
-      }catch{setError("The introduction could not be moved.");}
+        else{showActionToast("Article order saved.");router.refresh();}
+      }catch{setError("The article could not be moved.");}
     });
   }
   function erase(id:number){
     if(pending||!window.confirm("Delete this article and its private notes?"))return;
+    setError("");
     start(async()=>{
       try{const result=await remove(id);
         if(result.error)setError(result.error);
-        else{showActionToast("Introduction deleted.");router.refresh();}
-      }catch{setError("The introduction could not be deleted.");}
+        else{showActionToast("Article deleted.");router.refresh();}
+      }catch{setError("The article could not be deleted.");}
     });
   }
   return <div className="grid min-w-0 gap-3">
-    <div role="tablist" aria-label="Introduction categories" className="flex flex-wrap gap-1 rounded-2xl bg-canvas p-1">
+    <div role="tablist" aria-label="Article categories" className="flex flex-wrap gap-1 rounded-2xl bg-canvas p-1">
       {tabs.map((item,i)=><button ref={el=>{refs.current[i]=el;}} role="tab" type="button" key={item.kind}
         id={`${id}-tab-${i}`} aria-selected={index===i} aria-controls={`${id}-panel`} tabIndex={index===i?0:-1}
         onKeyDown={e=>key(e,i)} onClick={()=>select(i)}
@@ -62,6 +118,7 @@ export function IntroPanel({ tabs, current, onSelect, onNavigate, canEdit, move,
     </div>
     {error&&<StatusNotice tone="error">{error}</StatusNotice>}
     <section role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-tab-${index}`} className="grid gap-4">
+      {tab.kind==="project"&&<p className="text-sm text-fg-secondary">When included in a PDF, project articles appear before the first book, on pages numbered i, ii, iii.</p>}
       {tab.entries.length===0&&<p className="text-sm text-fg-secondary">No Parshah is available for this chapter.</p>}
       {tab.entries.map(group=><section key={group.key} className="grid min-w-0 gap-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -71,24 +128,13 @@ export function IntroPanel({ tabs, current, onSelect, onNavigate, canEdit, move,
         {group.articles.length===0?<p className="text-sm text-fg-secondary">No articles yet.</p>:
           <ol className="grid gap-1">
             {group.articles.map((item,i)=><li key={item.id}
-              onDragOver={e=>{if(canEdit&&e.dataTransfer.types.includes(`application/x-drashx-intro-${group.key}`))e.preventDefault();}}
-              onDrop={e=>{if(!canEdit)return;const origin=Number(e.dataTransfer.getData(`application/x-drashx-intro-${group.key}`));
-                if(!Number.isSafeInteger(origin)||origin<=0||origin===item.id)return;e.preventDefault();reorder(origin,null,item.id);}}
               className="flex min-w-0 flex-wrap items-center gap-1 rounded-xl bg-canvas px-2">
-              <Link href={item.href} onNavigate={onNavigate} className="inline-flex min-h-11 min-w-0 flex-1 items-center break-words rounded-lg px-1 text-sm font-medium hover:underline focus-visible:outline-2 focus-visible:outline-focus-ring">{item.title}</Link>
+              <Link href={item.href} onNavigate={onNavigate} className="inline-flex min-h-11 min-w-0 flex-1 items-center rounded-lg px-1 text-sm font-medium hover:underline focus-visible:outline-2 focus-visible:outline-focus-ring"><span className="min-w-0 wrap-anywhere">{item.title}</span></Link>
               {canEdit&&
-                <div className="flex shrink-0 flex-wrap">
-                  <Link href={item.href+"?mode=edit"} onNavigate={onNavigate} className={arrowClass} title="Edit article" aria-label={`Edit ${item.title}`}><Pencil className="size-4" aria-hidden="true"/></Link>
-                  <button type="button" className={arrowClass} disabled={pending} title="Delete article" aria-label={`Delete ${item.title}`} onClick={()=>erase(item.id)}><Trash2 className="size-4" aria-hidden="true"/></button>
-                  {group.articles.length>1&&<>
-
-                  <span aria-hidden="true" title="Drag to reorder" draggable={!pending} className="hidden size-11 cursor-grab items-center justify-center md:inline-flex"
-                    onDragStart={e=>{e.dataTransfer.setData(`application/x-drashx-intro-${group.key}`,String(item.id));e.dataTransfer.effectAllowed="move";}}>
-                    <GripVertical className="size-4"/>
-                  </span>
-                  {i>0&&<button type="button" className={arrowClass} disabled={pending} title="Move up" aria-label={`Move ${item.title} up`} onClick={()=>reorder(item.id,-1,null)}><ArrowUp className="size-4" aria-hidden="true"/></button>}
-                  {i<group.articles.length-1&&<button type="button" className={arrowClass} disabled={pending} title="Move down" aria-label={`Move ${item.title} down`} onClick={()=>reorder(item.id,1,null)}><ArrowDown className="size-4" aria-hidden="true"/></button>}
-                  </>}
+                <div className="flex shrink-0 items-center">
+                  {i>0&&<button type="button" className={arrowClass} disabled={pending} title="Move up" aria-label={`Move ${item.title} up`} onClick={event=>reorder(event,item.id,-1)}><ArrowUp className="size-4" aria-hidden="true"/></button>}
+                  {i<group.articles.length-1&&<button type="button" className={arrowClass} disabled={pending} title="Move down" aria-label={`Move ${item.title} down`} onClick={event=>reorder(event,item.id,1)}><ArrowDown className="size-4" aria-hidden="true"/></button>}
+                  <ArticleOptions title={item.title} href={item.href} pending={pending} onNavigate={onNavigate} onDelete={()=>erase(item.id)}/>
                 </div>}
               <details className="w-full min-w-0 px-1 pb-2">
                 <summary className="min-h-11 cursor-pointer py-3 text-sm text-fg-secondary-elevated">Preview</summary>
