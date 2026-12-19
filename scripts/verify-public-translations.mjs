@@ -168,7 +168,7 @@ try {
       await verse(1, 1).getByText("Alternate genesis 1, verse 1", { exact: true }).waitFor();
       await verse(1, 1).getByText("Edited", { exact: true }).waitFor();
       if (!mobile) {
-        await verse(1, 3).getByRole("button", { name: "Edit translation for verse 3", exact: true }).click();
+        await verse(1, 3).getByRole("button", { name: "Edit translation for Genesis 1:3", exact: true }).click();
         assert.equal(await verse(1, 3).getByRole("textbox", { name: "English translation", exact: true }).inputValue(),
           "Base genesis 1, verse 3");
       }

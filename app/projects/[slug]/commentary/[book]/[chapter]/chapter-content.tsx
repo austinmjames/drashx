@@ -295,11 +295,12 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
     const portion = portions?.data?.find((row) => row.section_id === section?.id) ?? null;
     const entries = ((comments?.data ?? []) as unknown as Entry[]).filter((entry) => entry.verse_id === verseId);
     const endChoices = alternate ? loaded.verses.filter(row => row.number >= verse.number).map(row => ({value: row.number, label: verseLabel(row.number)})) : undefined;
+    const targetReference = `${displayTitle} ${verseLabel(verse.number)}`;
     const canReorder = canReorderProjectCommentary(access, entries.map(entry => entry.author_id), user.id);
     panels[verse.osisId] = <>
-      <h2 className="font-display text-xl font-semibold">{displayTitle} {verseLabel(verse.number)}</h2>
+      <h2 className="font-display text-xl font-semibold">{targetReference}</h2>
       {!entries.length && <p className="text-sm text-fg-secondary">No commentary on this verse yet.</p>}
-      {verseId && (access.allows("add_commentary") || entries.length > 0) && <CommentaryOrder draftIdentity={access.allows("add_commentary") ? {accountId:user.id,projectId:project.id} : undefined} verse={verseId} canEdit={canReorder} canAdd={access.allows("add_commentary")} endChoices={endChoices} action={studio} searchArticles={searchArticles} readOrder={readCommentaryOrder.bind(null, route, verseId)} items={entries.map(entry => {
+      {verseId && (access.allows("add_commentary") || entries.length > 0) && <CommentaryOrder draftIdentity={access.allows("add_commentary") ? {accountId:user.id,projectId:project.id} : undefined} verse={verseId} targetReference={targetReference} canEdit={canReorder} canAdd={access.allows("add_commentary")} endChoices={endChoices} action={studio} searchArticles={searchArticles} readOrder={readCommentaryOrder.bind(null, route, verseId)} items={entries.map(entry => {
         const endVerse = verseRows?.find(row => row.id === entry.end_verse_id)?.number ?? verse.number;
         const replies = [...(entry.project_commentary_discussions ?? [])].sort((a, b) => a.id - b.id);
         const canEditNote = canEditVersePost(access, entry.author_id, user.id);
@@ -317,7 +318,7 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
             <Footnotes notes={entry.commentary_footnotes} anchor={anchor} />
           </CommentaryBody>}
           editor={canEditNote ? {
-            action: studio, searchArticles, op: "commentary", verse: verseId, entry: entry.id, document: doc,
+            action: studio, searchArticles, op: "commentary", verse: verseId, targetReference, entry: entry.id, document: doc,
             draftScope: {accountId:user.id,projectId:project.id,verseId,entryId:entry.id},
             draftBaseline: createHash("sha256").update(JSON.stringify([entry.title,entry.kind,entry.end_verse_id,doc,entry.commentary_footnotes])).digest("hex"),
             title: entry.title ?? undefined, style: entry.kind, end: verseRows?.find(row => row.id === entry.end_verse_id)?.number,
@@ -367,7 +368,7 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
       {access.allows("edit_translation") && verseId ? <StudioEditor key={verseId} action={studio} op="translation" verse={verseId}
         value={english} translationBase={settings?.edition} firstEditEdition={settings && !settings.locked ? projectTranslationBaseLabel(settings.edition) : undefined} footnotes={notes} edited={projectEnglish?.is_edited}
         open={edit === String(verseId) || (edit === "first" && loaded.verses[0]?.osisId === verse.osisId)}
-        label={`Edit translation for verse ${alternate ? verseLabel(verse.number) : verse.number}`}>
+        targetReference={targetReference} label={`Edit translation for ${targetReference}`}>
         {translation}
       </StudioEditor> : translation}
       {projectEnglish?.is_edited === true && (
@@ -385,13 +386,13 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
   const panelTabs=tabs.map(tab=>({...tab,entries:tab.choices.map(choice=>({
     key:choice.key,title:choice.label,add:introHref(route,"new",choice.key),
     articles:(articles.data??[]).filter(item=>fitsScope(item,choice)).map((item,i)=>({
-      id:item.id,title:item.title||`Untitled introduction ${i+1}`,href:introHref(route,item.id),preview:item.body.length>500?item.body.slice(0,500)+"…":item.body,
+      id:item.id,title:item.title||`Untitled article ${i+1}`,href:introHref(route,item.id),preview:item.body.length>500?item.body.slice(0,500)+"…":item.body,
     })),
   }))}));
   const requested=tabs.some(tab=>tab.kind===introScope || tab.choices.some(choice=>choice.key===introScope))?introScope:undefined;
   const introductionPanel=!articles.error?{tabs:panelTabs,initial:requested,canEdit,move:moveIntro.bind(null,route),remove:deleteIntro.bind(null,route)}:undefined;
   const fallbackIntro=fallback ? <details className="group mb-5">
-    <summary className={summary}><FilePenLine aria-hidden="true" className="size-4" /> Introductions <ChevronDown aria-hidden="true" className="size-4 group-open:rotate-180" /></summary>
+    <summary className={summary}><FilePenLine aria-hidden="true" className="size-4" /> Articles <ChevronDown aria-hidden="true" className="size-4 group-open:rotate-180" /></summary>
     <div className="grid gap-2 pt-2">
       <Intro intro={projectIntro?.data??null} action={notesForm} kind="project" label="Project introduction" canEdit={canEdit} project={route.slug} />
       <Intro intro={bookIntro?.data??null} action={notesForm} kind="book" label="Book introduction" canEdit={canEdit && number===1} project={route.slug} />

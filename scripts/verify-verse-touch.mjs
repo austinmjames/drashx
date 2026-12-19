@@ -14,7 +14,7 @@ try {
       viewport: { width, height: 844 }, colorScheme, hasTouch: true, isMobile: true,
     });
     await page.goto(new URL("/read/genesis/1", base).href);
-    const verse = page.getByRole("button", { name: "Open commentary for verse 1", exact: true });
+    const verse = page.getByRole("button", { name: "Open commentary for Genesis 1:1", exact: true });
     const article = page.locator("article").filter({ has: verse });
     const numberStyles = () => verse.evaluate(el => {
       const style = getComputedStyle(el);
@@ -36,7 +36,7 @@ try {
     await devtools.send("CSS.enable");
     const { root } = await devtools.send("DOM.getDocument");
     const { nodeId } = await devtools.send("DOM.querySelector", {
-      nodeId: root.nodeId, selector: 'button[aria-label="Open commentary for verse 1"]',
+      nodeId: root.nodeId, selector: 'button[aria-label="Open commentary for Genesis 1:1"]',
     });
     await devtools.send("CSS.forcePseudoState", { nodeId, forcedPseudoClasses: ["focus", "focus-visible"] });
     assert.deepEqual(await numberStyles(), ["none", "rgba(0, 0, 0, 0)", "rgba(0, 0, 0, 0)"]);

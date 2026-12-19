@@ -14,6 +14,7 @@ function LinkedAddress({ href, text }: { href: string; text: string }) {
     </span>
   ));
   const className = "underline underline-offset-4";
+  if (href.startsWith("mailto:")) return <a href={href} className={className}>{body}</a>;
   if (href.startsWith("/")) {
     return (
       <Link href={href} className={className}>
@@ -28,7 +29,7 @@ function LinkedAddress({ href, text }: { href: string; text: string }) {
   );
 }
 
-/** Renders a legal paragraph with its web addresses linked. */
+/** Renders a legal paragraph with its contact and web addresses linked. */
 export function LegalProse({ text }: { text: string }) {
   return (
     <>

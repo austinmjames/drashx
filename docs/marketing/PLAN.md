@@ -2,7 +2,7 @@
 
 Goal: grow DrashX (https://www.drashx.com) with $0 spend, run by the AI assistant on a small weekly usage budget.
 Every public post and outbound message is drafted for Austin to approve with one tap. Nothing is auto-posted or auto-sent.
-The public brand is "DrashX". Never name the owner publicly. Contact: admin@drashx.com.
+The public brand is "DrashX". Never name the owner publicly. Contact: support@drashx.com.
 Start date: Sat Dec 19, 2026.
 
 Product in one sentence: collaborative Bible commentary and translation authoring. Hebrew (OSHB/WLC) and Greek (SBLGNT) sit beside an editable English translation seeded from JPS 1917 and WEB, with commentary, footnotes, projects by category or book, Material 3 design and mobile support. KDP book export is in progress.

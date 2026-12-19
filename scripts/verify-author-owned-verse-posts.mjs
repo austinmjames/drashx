@@ -18,7 +18,7 @@ async function openFixture(width, email, password) {
   await page.locator("input[type=password]").fill(password);
   await page.getByRole("button", { name: "Log in", exact: true }).click();
   await page.waitForURL(u => u.pathname === fixturePath);
-  await page.getByRole("button", { name: "Open commentary for verse 1", exact: true }).click();
+  await page.getByRole("button", { name: "Open commentary for Matthew 1:1", exact: true }).click();
   const card = (name) => page.locator('article[id^="commentary-"]').filter({ has: page.getByRole("heading", { name, exact: true }) });
   const mine = card("Collaborator QA note"), theirs = card("Owner QA note");
   await mine.waitFor();

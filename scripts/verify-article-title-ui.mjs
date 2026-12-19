@@ -12,6 +12,8 @@ const user = { id: owner, email: "article-fixture@example.test", role: "authenti
 const project = { id: 6, slug: "article-fixture", title: "Article fixture", owner_id: owner };
 const rows = [];
 let writes = 0;
+let moves = 0;
+const articleControls = process.argv.includes("--controls");
 const fixture = createServer(async (req,res) => {
   const url = new URL(req.url, "http://localhost");
   const eq = name => url.searchParams.get(name)?.replace(/^eq\./, "");
@@ -27,6 +29,18 @@ const fixture = createServer(async (req,res) => {
     case "project_members": return send([{ role:"owner", project_id:6, user_id:owner }]);
     case "books": return send([{ id:1, slug:"genesis", work_id:1, osis_code:"Gen" }]);
     case "chapters": return send([{ id:1, number:1 }]);
+    case "move_intro_article": {
+      const parts = [];
+      for await (const chunk of req) parts.push(chunk);
+      const params = JSON.parse(Buffer.concat(parts));
+      assert.equal(params.p_target, null, "only step-based reorder is exposed");
+      const current = rows.find(row => row.id === params.p_id);
+      const other = rows.find(row => row.position === current.position + params.p_step);
+      assert.ok(other, "movement stays inside the section");
+      [current.position, other.position] = [other.position, current.position];
+      moves++;
+      return send(null);
+    }
     case "chapter_intro_articles":
       if (req.method === "POST" || req.method === "PATCH") {
         const parts = [];
@@ -39,11 +53,11 @@ const fixture = createServer(async (req,res) => {
         const record=rows.find(row=>row.id===Number(eq("id")));
         Object.assign(record,body);return send([record]);
       }
-      return send(rows.filter(row=>!eq("id")||row.id===Number(eq("id"))));
+      return send(rows.filter(row=>!eq("id")||row.id===Number(eq("id"))).sort((a,b)=>a.position-b.position));
     default: return send([]);
   }
 });
-fixture.listen(0,"127.0.0.1");
+fixture.listen(Number(process.env.DRASHX_TEST_API_PORT)||0,"127.0.0.1");
 await once(fixture,"listening");
 const port=process.env.DRASHX_TEST_PORT??"4568";
 const base=`http://127.0.0.1:${port}`;
@@ -66,6 +80,65 @@ try {
     const page=await browser.newPage({viewport:{width,height:870},isMobile:width<768,hasTouch:width<768});
     await page.context().addCookies([{url:base,name:"sb-127-auth-token",value:`base64-${encode({access_token,expires_at,refresh_token:"fixture",user})}`}]);
     const route=`${base}/projects/${project.slug}/commentary/genesis/1/introductions`;
+    if(articleControls){
+      const seed = (id,title,position)=>({id,title,position,body:"A private draft",scope:"chapter",chapter_id:1,book_id:null,section_id:null,hide_title:false});
+      rows.splice(0,rows.length,seed(101,"First article",0),seed(102,"Second article with a long title that should wrap if necessary",1));
+      const chapter = route.replace(/\/introductions$/,"");
+      await page.goto(chapter);
+      if(width<768)await page.locator("dialog.studio-commentary-sheet h2[id]").waitFor({state:"attached"});
+      const open = page.getByRole("button",{name:"Articles",exact:true}).first();
+      if(width<768)await open.tap(); else await open.press("Enter");
+      const sheet=width<768?page.getByRole("dialog",{name:"Articles",exact:true}):page.getByRole("complementary",{name:"Articles panel"});
+      const tabs=sheet.getByRole("tablist",{name:"Article categories",exact:true});
+      await tabs.waitFor();
+      const chapterTab=tabs.getByRole("tab",{name:"Chapter",exact:true});
+      assert.equal(await chapterTab.getAttribute("aria-selected"),"true");
+      await chapterTab.press("Home");
+      await sheet.getByText("When included in a PDF, project articles appear before the first book, on pages numbered i, ii, iii.",{exact:true}).waitFor();
+      await tabs.getByRole("tab",{name:"Project",exact:true}).press("ArrowRight");
+      await tabs.getByRole("tab",{name:"Book",exact:true}).press("ArrowRight");
+      assert.equal(await chapterTab.getAttribute("aria-selected"),"true");
+      assert.equal(await sheet.locator("[draggable=true]").count(),0);
+      const options=sheet.getByRole("button",{name:"Options for First article",exact:true});
+      const optionsBox=await options.boundingBox();
+      assert.ok(optionsBox.width>=44&&optionsBox.height>=44);
+      const actions=sheet.getByRole("dialog",{name:"Article actions"});
+      const edit=actions.getByRole("link",{name:"Edit First article",exact:true});
+      const remove=actions.getByRole("button",{name:"Delete First article",exact:true});
+      assert.equal(await actions.count(),0);
+      if(width<768)await options.tap(); else await options.press("Enter");
+      await edit.waitFor();
+      await page.waitForFunction(()=>document.activeElement?.getAttribute("aria-label")==="Edit First article");
+      const popupBox=await actions.boundingBox();
+      assert.ok(popupBox.x>=0&&popupBox.x+popupBox.width<=width,"popup remains on screen");
+      await edit.press("Escape");
+      await actions.waitFor({state:"hidden"});
+      await page.waitForFunction(()=>document.activeElement?.getAttribute("aria-label")==="Options for First article");
+      if(width<768)assert.equal(await sheet.evaluate(el=>el.matches(":modal")),true,"Escape closes only the article actions");
+      await options.click();
+      await remove.waitFor();
+      page.once("dialog",dialog=>dialog.dismiss());
+      await remove.click();
+      assert.equal(rows.length,2);
+      const move=sheet.getByRole("button",{name:"Move First article down",exact:true});
+      const startingMoves=moves;
+      if(width<768)await move.tap();else await move.press("Enter");
+      await sheet.getByRole("button",{name:"Move First article up",exact:true}).waitFor();
+      assert.equal(moves,startingMoves+1);
+      if(width>=768)await page.waitForFunction(()=>document.activeElement?.textContent?.trim()==="First article");
+      assert.equal(await sheet.getByRole("listitem").first().getByRole("link").first().innerText(),rows.find(row=>row.position===0).title);
+      await options.click();
+      await edit.click();
+      await page.waitForURL(url=>url.pathname.endsWith("/introductions/101"));
+      await page.getByRole("textbox",{name:"Title",exact:true}).waitFor();
+      assert.equal(await page.getByRole("textbox",{name:"Title",exact:true}).inputValue(),"First article");
+      if(width<768)assert.equal(await page.locator("dialog:modal").count(),0);
+      await page.getByRole("link",{name:"Back to articles",exact:true}).click();
+      await page.waitForURL(url=>url.pathname===new URL(chapter).pathname);
+      await page.close();
+      console.log(width+"px: article navigation, compact actions, Escape focus, cancel and step reorder verified");
+      continue;
+    }
     await page.goto(route+"/new");
     const heading=page.getByRole("textbox",{name:"Title",exact:true});
     const hidden=page.getByRole("checkbox",{name:"Hide title",exact:true});

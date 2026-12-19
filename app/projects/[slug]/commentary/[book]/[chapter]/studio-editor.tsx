@@ -91,7 +91,7 @@ export function StudioActionForm({ action, children, confirm, reset = false, clo
 
 type EditorProps = {draftScope?: CommentaryDraftScope; draftBaseline?: string; adminEditConfirmed?: boolean; translationBase?: ProjectTranslationBase; firstEditEdition?: string; action: Action; searchArticles?: (query:string) => ReturnType<typeof findCommentaryArticles>; verse: number; op: "translation" | "commentary"; title?: string;
   entry?: number; document?: CommentaryNode; value?: string; style?: string; end?: number; endChoices?: {value: number; label: string}[];
-  footnotes: StudioFootnote[]; label: string; open?: boolean; edited?: boolean; hideTrigger?: boolean; lockFullPanel?: boolean; placement?: CommentaryPlacement; positionNeedsChoice?: boolean; composerHeader?: ReactNode; onPositionConflict?: () => void; onDismiss?: (result?: StudioResult) => void };
+  footnotes: StudioFootnote[]; label: string; targetReference: string; open?: boolean; edited?: boolean; hideTrigger?: boolean; lockFullPanel?: boolean; placement?: CommentaryPlacement; positionNeedsChoice?: boolean; composerHeader?: ReactNode; onPositionConflict?: () => void; onDismiss?: (result?: StudioResult) => void };
 
 export function StudioEditor({ children, ...props }: EditorProps & { children?: ReactNode }) {
   const requiresConfirmation = props.op === "translation" && Boolean(props.firstEditEdition);
@@ -106,6 +106,7 @@ export function StudioEditor({ children, ...props }: EditorProps & { children?: 
   const trigger = useRef<HTMLButtonElement>(null);
   const restoreFocus = useRef(false);
   const translation = props.op === "translation";
+  const targetId = useId();
 
   useEffect(() => {
     if (!expanded && restoreFocus.current) {
@@ -169,10 +170,13 @@ export function StudioEditor({ children, ...props }: EditorProps & { children?: 
     </button>)}
     {opened && (!translation || expanded) && <div ref={editorRegion} hidden={!expanded} data-verse-action
       data-studio-expanded-editor={fullPanel ? "" : undefined}
-      role={fullPanel ? "region" : undefined} aria-label={fullPanel ? (props.lockFullPanel ? "Add commentary editor" : "Expanded commentary editor") : undefined}
+      role="region"
+      aria-label={translation ? "Translation editor" : props.entry == null ? "Add commentary editor" : fullPanel ? "Expanded commentary editor" : "Edit commentary editor"}
+      aria-describedby={targetId}
       className={fullPanel ? "p-3 sm:p-4" : undefined}
       onKeyDown={event => { if (fullPanel && event.key === "Escape") { event.preventDefault(); event.stopPropagation(); if(props.lockFullPanel) event.currentTarget.querySelector<HTMLButtonElement>("[data-studio-cancel]")?.click(); else setFullPanel(false); } }}>
       {props.composerHeader}
+      <p id={targetId} className="mb-2 font-medium text-fg-secondary">For {props.targetReference}</p>
       <StudioEditorForm {...props} fullPanel={fullPanel} toggleFullPanel={() => setFullPanel(value => !value)}
         onResult={result} onCancel={translation || props.hideTrigger || fullPanel ? () => { setState(undefined); setOpened(false); close(); } : undefined} />
       {state && (!state.positionConflict || props.positionNeedsChoice) && <div className="my-2"><StatusNotice tone="error">{state.message}</StatusNotice></div>}

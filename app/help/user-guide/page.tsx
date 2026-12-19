@@ -1,3 +1,4 @@
+import { PUBLIC_SUPPORT_EMAIL, PUBLIC_SUPPORT_MAILTO } from "@/lib/public-support";
 import Link from "next/link";
 import { BookOpen, BookOpenText, ChartBar, FileDown, FilePenLine, FolderPlus, NotebookText, Pencil, ScanText, UserRound, UsersRound } from "lucide-react";
 import { accountSecondaryButtonClass } from "@/app/components/account-fields";
@@ -67,11 +68,11 @@ const sections = [
     ],
   },
   {
-    title: "Write introductions",
+    title: "Write articles",
     icon: NotebookText,
     steps: [
-      "Choose Introductions at the top of a chapter. Switch between Project, the current book, Chapter, and Parshah where applicable.",
-      "Editors can add and reorder articles, with required titles and a full-page editor for headings, lists, and other formatting. Select a passage to attach it to a private note; notes and replies stay in the project and do not appear in the PDF. Select Hide title to leave the title out of the PDF without removing it from the project.",
+      "Choose Articles at the top of a chapter. Switch between Project, the current book, Chapter, and Parshah where applicable.",
+      "Editors can add articles and reorder them using the up and down arrows. Use the … button to edit or delete an article. Articles have required titles and a full-page editor for headings, lists, and other formatting. Select a passage to attach it to a private note; notes and replies stay in the project and do not appear in the PDF. Select Hide title to leave the title out of the PDF without removing it from the project.",
     ],
   },
   {
@@ -121,6 +122,10 @@ export default function UserGuidePage() {
           </ol>
         </section>
       ))}
+      <section className="grid gap-2 rounded-2xl border border-border-strong bg-surface p-4 sm:p-5">
+        <h2 className="text-xl font-semibold">Need help?</h2>
+        <p>Email <a href={PUBLIC_SUPPORT_MAILTO} className="inline-flex min-h-11 items-center underline underline-offset-4">{PUBLIC_SUPPORT_EMAIL}</a> for questions or feedback.</p>
+      </section>
       <Link href="/settings" className={`${accountSecondaryButtonClass} w-fit`}>Back to Settings</Link>
     </main>
   );

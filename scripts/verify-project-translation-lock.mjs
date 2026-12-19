@@ -118,7 +118,7 @@ try {
     assert.equal(policy.edition, "asv-1901");
     await page.goto(details + "/commentary/genesis/1");
     const verse = page.locator('[id="Gen.1.1"]');
-    const pencil = verse.getByRole("button", { name: "Edit translation for verse 1", exact: true });
+    const pencil = verse.getByRole("button", { name: "Edit translation for Genesis 1:1", exact: true });
     const field = verse.getByRole("textbox", { name: "English translation", exact: true });
     const modal = page.getByRole("dialog", { name: /first edit locks/ });
     await verse.getByText(/In the beginning God created/).waitFor();
@@ -130,7 +130,7 @@ try {
     await page.keyboard.press("Escape");
     await modal.waitFor({ state: "hidden" });
     assert.equal(await field.isVisible(), false);
-    await page.waitForFunction(() => document.activeElement?.getAttribute("aria-label") === "Edit translation for verse 1");
+    await page.waitForFunction(() => document.activeElement?.getAttribute("aria-label") === "Edit translation for Genesis 1:1");
     assert.equal(policy.locked_at, null);
     assert.equal(saves, 0);
     await page.goto(details + "/commentary/genesis/1?edit=first");

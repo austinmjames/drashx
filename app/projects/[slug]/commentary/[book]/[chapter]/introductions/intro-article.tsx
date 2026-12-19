@@ -76,7 +76,7 @@ export function IntroArticle({article, children, notes, me, save, remove, addNot
   return <div className="grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(17rem,0.55fr)]">
     <div className="grid min-w-0 content-start gap-4">
       <header className="flex flex-wrap items-center justify-between gap-2">
-        <h1 className="min-w-0 break-words text-3xl font-semibold">{article.title || "Untitled introduction"}</h1>
+        <h1 className="min-w-0 break-words text-3xl font-semibold">{article.title || "Untitled article"}</h1>
         <div className="flex gap-1">
           {save && <button type="button" className={accountSecondaryButtonClass} title="Edit article" aria-label="Edit article" onClick={()=>setEdit(true)}><Pencil aria-hidden="true" className="size-4"/></button>}
           {remove && <button type="button" className={accountSecondaryButtonClass} title="Delete article" aria-label="Delete article" disabled={pending} onClick={erase}><Trash2 aria-hidden="true" className="size-4"/></button>}

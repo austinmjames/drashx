@@ -1,3 +1,4 @@
+import { PUBLIC_SUPPORT_EMAIL as contact, PUBLIC_SUPPORT_MAILTO } from "./public-support";
 /**
  * DRAFT legal copy for a lawyer to review before paid tiers launch.
  * This is not legal advice. The draft marker stays in this comment and is
@@ -41,7 +42,6 @@ export type AcceptanceRecord = {
   version: string;
 };
 
-const contact = "admin@drashx.com";
 
 export const LEGAL_DOCUMENTS: LegalDocument[] = [
   {
@@ -389,7 +389,7 @@ function safeLegalNext(value: string | null | undefined) {
 
 export type LegalToken = { kind: "text"; text: string } | { kind: "link"; href: string; text: string };
 
-const LEGAL_TOKEN = /(https?:\/\/[^\s)]+)/g;
+const LEGAL_TOKEN = /(https?:\/\/[^\s)]+|\bsupport@drashx\.com\b)/g;
 const TRAILING_PUNCTUATION = /[.,;:]+$/;
 
 /** Splits a paragraph into text and links. Sentence punctuation stays outside the href. */
@@ -397,6 +397,10 @@ export function tokenizeLegalText(text: string): LegalToken[] {
   const tokens: LegalToken[] = [];
   for (const part of text.split(LEGAL_TOKEN)) {
     if (!part) continue;
+    if (part === contact) {
+      tokens.push({ kind: "link", href: PUBLIC_SUPPORT_MAILTO, text: contact });
+      continue;
+    }
     if (part.startsWith("http://") || part.startsWith("https://")) {
       const trailing = part.match(TRAILING_PUNCTUATION)?.[0] ?? "";
       const href = part.slice(0, part.length - trailing.length);

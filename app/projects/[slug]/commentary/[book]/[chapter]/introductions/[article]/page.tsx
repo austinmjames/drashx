@@ -14,7 +14,7 @@ import { getIntro, resolveIntroTabs, choicesFor, introsBack, type Note } from ".
 import { IntroArticle } from "../intro-article";
 import { IntroEditor } from "../intro-editor";
 
-export const metadata: Metadata = {title:"Introductions · DrashX",robots:{index:false,follow:false}};
+export const metadata: Metadata = {title:"Articles · DrashX",robots:{index:false,follow:false}};
 
 function Prose({ node }: { node:IntroNode }) {
   const children=node.content?.map((item,index)=><Prose key={index} node={item}/>);
@@ -44,7 +44,7 @@ async function Content({ params,searchParams }: {params:Promise<CommentaryRoute 
   if(isNew) {
     const choice=choicesFor(tabs).find(scope=>scope.key===requested);
     if(!choice)notFound();
-    child=<><h1 className="text-3xl font-semibold">New introduction</h1><p className="text-fg-secondary">{choice.label}</p><IntroEditor title="" save={saveIntro.bind(null,route,null,choice.key)}/></>;
+    child=<><h1 className="text-3xl font-semibold">New article</h1><p className="text-fg-secondary">{choice.label}</p><IntroEditor title="" save={saveIntro.bind(null,route,null,choice.key)}/></>;
   } else {
     const loaded=await getIntro(ctx,id,tabs);
     if(!loaded)notFound();
@@ -60,7 +60,7 @@ async function Content({ params,searchParams }: {params:Promise<CommentaryRoute 
   }
   return <main className="mx-auto flex w-full max-w-6xl min-w-0 flex-1 flex-col gap-5 px-4 py-6 md:px-8">
     <div className="flex flex-wrap items-center gap-3">
-      <Link href={back} className={accountSecondaryButtonClass}><ArrowLeft aria-hidden="true" className="size-4"/> Introductions</Link>
+      <Link href={back} className={accountSecondaryButtonClass}><ArrowLeft aria-hidden="true" className="size-4"/> Back to articles</Link>
       <span className="text-sm text-fg-secondary">{ctx.catalog.title} {ctx.number}</span>
     </div>
     {child}

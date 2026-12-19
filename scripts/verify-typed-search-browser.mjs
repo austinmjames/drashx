@@ -275,7 +275,7 @@ try {
   await phone.getByPlaceholder("Matthew 1",{exact:true}).waitFor();
   const root=phone.locator("[data-reader-key='matthew:1']");
   await root.waitFor();
-  const verse=root.getByRole("button",{name:"Open commentary for verse 1",exact:true});
+  const verse=root.getByRole("button",{name:"Open commentary for Matthew 1:1",exact:true});
   await verse.scrollIntoViewIfNeeded();
   await verse.tap();
   const sheet=phone.getByRole("dialog",{name:"Commentary",exact:true});
@@ -309,7 +309,7 @@ try {
     const page = await browser.newPage({ viewport: { width, height: 830 }, hasTouch: touch, isMobile: touch,
       colorScheme: width === 390 || width === 600 ? "dark" : "light", reducedMotion: "reduce" });
     await page.goto(base + "/read/2-chronicles/36");
-    const verse = page.locator("[data-reader-key='2-chronicles:36']").getByRole("button", { name: "Open commentary for verse 2", exact: true });
+    const verse = page.locator("[data-reader-key='2-chronicles:36']").getByRole("button", { name: /^Open commentary for .* 36:2$/ });
     if (touch) await verse.tap(); else await verse.click();
     const panel = touch ? page.getByRole("dialog", { name: "Commentary", exact: true })
       : page.getByRole("complementary", { name: "Commentary panel", exact: true });
