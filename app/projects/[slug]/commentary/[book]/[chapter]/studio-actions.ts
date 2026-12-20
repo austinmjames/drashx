@@ -117,8 +117,11 @@ export async function mutateStudio(route: CommentaryRoute, form: FormData): Prom
     message = "Commentary deleted.";
   } else if (op === "reset-translation") {
     if (!access.allows("edit_translation")) return error("You do not have access to edit the translation.");
-    const outcome = translationBase ? await supabase.rpc("studio_save_translation_base", { p_project: project.id, p_book: catalog.slug, p_chapter: number, p_verse: verseId, p_body: null, p_notes: [], p_edition: translationBase }) : await supabase.rpc("save_project_english", { p_project_id: project.id,
-      p_book_slug: catalog.slug, p_chapter: number, p_verse_id: verseId, p_body: null });
+    const outcome = await supabase.rpc("studio_save_translation_exact", {
+      p_project: project.id, p_book: catalog.slug, p_chapter: number, p_verse: verseId,
+      p_body: null, p_notes: [], p_edition: translationBase ?? null,
+    });
+    if (outcome.error?.code === "40001") return error("The base translation changed. Reopen the editor and try again.");
     failed = Boolean(outcome.error);
     message = "Translation reset to base English.";
   } else if (op === "translation" || op === "commentary") {
@@ -129,7 +132,7 @@ export async function mutateStudio(route: CommentaryRoute, form: FormData): Prom
       const body = field("translation");
       if (!body || body.length > 20000) return error("Enter English text of up to 20,000 characters.");
       const args = { p_project: project.id, p_book: catalog.slug, p_chapter: number, p_verse: verseId, p_body: body, p_notes: footnotes };
-      const outcome = translationBase ? await supabase.rpc("studio_save_translation_base", {...args,p_edition:translationBase}) : await supabase.rpc("studio_save_translation", args);
+      const outcome = await supabase.rpc("studio_save_translation_exact", {...args,p_edition:translationBase ?? null});
       if (outcome.error?.code === "40001") return error("The base translation changed. Copy your draft, then reopen the editor.");
       failed = Boolean(outcome.error);
       message = "Translation saved.";

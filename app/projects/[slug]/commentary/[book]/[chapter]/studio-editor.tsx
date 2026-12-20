@@ -5,7 +5,7 @@ import type { ProjectTranslationBase } from "@/lib/project-translation-base";
 import { Node as EditorNode, type JSONContent } from "@tiptap/core";
 import { EditorContent, useEditor, useEditorState } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
-import { Bold, Braces, ChevronDown, FilePenLine, Italic, List, Maximize2, Minimize2, Pencil, Save, Settings, Underline, X } from "lucide-react";
+import { Bold, ChevronDown, FilePenLine, Italic, List, Maximize2, Minimize2, Pencil, Save, Settings, Underline, X } from "lucide-react";
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useTransition, type FormEvent, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { useCommentaryRefresh } from "./commentary-refresh";
@@ -21,6 +21,7 @@ import { commentaryDraftStorage, discardCommentaryDraft, keepCommentaryDraft, re
 import { normalizeStudioDocument, unpackStudioEditorDocument, type StudioFootnote } from "@/lib/studio-document";
 import { ManuscriptFootnoteControls } from "@/app/components/manuscript-footnote-controls";
 import { FootnoteReference, replaceFootnoteDocument } from "@/app/components/manuscript-footnote-node";
+import { openTranslationFootnotes, packTranslationFootnotes, translationBodyLimit } from "@/lib/translation-footnotes";
 import { packCommentaryFootnotes } from "@/lib/manuscript-footnotes";
 import type { CommentaryPlacement } from "@/lib/commentary-placement";
 import type { CommentaryNode } from "@/lib/commentary-document";
@@ -43,6 +44,17 @@ export const ArticleReferenceNode = EditorNode.create({
       parseArticleReference(node.attrs)?.label ?? "Article reference"];
   },
 });
+const translationKit = StarterKit.configure({
+  blockquote: false, bold: false, bulletList: false, code: false, codeBlock: false,
+  heading: false, horizontalRule: false, italic: false, link: false, listItem: false,
+  listKeymap: false, orderedList: false, strike: false, underline: false,
+});
+const translationFootnoteRemoval = "drashx-translation-footnote-removal";
+const translationExtensions = [translationKit, FootnoteReference.configure({
+  confirmRemoval: (editor, count, apply) => editor.view.dom.dispatchEvent(
+    new CustomEvent(translationFootnoteRemoval, { detail: { count, apply } }),
+  ),
+})];
 const extensions = [StarterKit.configure({
   blockquote: false, code: false, codeBlock: false, heading: false, horizontalRule: false,
   orderedList: false, strike: false, link: false, hardBreak: false,
@@ -91,7 +103,6 @@ export function StudioEditor({ children, ...props }: EditorProps & { children?: 
   const [confirmLock,setConfirmLock] = useState(Boolean(props.open && requiresConfirmation));
   const rootRef = useRef<HTMLDivElement>(null);
   const editorRegion = useRef<HTMLDivElement>(null);
-  const focusTranslation = useRef(false);
   const [expanded, setExpanded] = useState(Boolean(props.open && !requiresConfirmation));
   const [opened, setOpened] = useState(Boolean(props.open && !requiresConfirmation));
   const [fullPanel, setFullPanel] = useState(Boolean(props.open && props.lockFullPanel));
@@ -105,10 +116,6 @@ export function StudioEditor({ children, ...props }: EditorProps & { children?: 
     if (!expanded && restoreFocus.current) {
       restoreFocus.current = false;
       trigger.current?.focus({ preventScroll: true });
-    }
-    if (expanded && focusTranslation.current) {
-      focusTranslation.current = false;
-      rootRef.current?.querySelector<HTMLTextAreaElement>("textarea[name=translation]")?.focus({ preventScroll: true });
     }
   }, [expanded]);
 
@@ -148,7 +155,7 @@ export function StudioEditor({ children, ...props }: EditorProps & { children?: 
   return <div ref={rootRef} className="min-w-0">
     {confirmLock && props.firstEditEdition && <TranslationLockDialog edition={props.firstEditEdition}
       onCancel={() => {setConfirmLock(false);requestAnimationFrame(() => trigger.current?.focus());}}
-      onContinue={() => {setConfirmLock(false);focusTranslation.current=true;setState(undefined);setOpened(true);setExpanded(true);}} />}
+      onContinue={() => {setConfirmLock(false);setState(undefined);setOpened(true);setExpanded(true);}} />}
     {!props.hideTrigger && (translation ? !expanded && <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-1">
       {children}
       <button ref={trigger} type="button" aria-label={props.label} title={props.label}
@@ -183,15 +190,20 @@ function StudioEditorForm({ action, adminEditConfirmed, searchArticles, verse, o
   const refreshCommentary = useCommentaryRefresh();
   const [pending, transition] = useTransition();
   const submitting=useRef(false);
-  const [text, setText] = useState(value ?? "");
   const [noteType, setNoteType] = useState(style ?? "lemma");
   const commentaryLabel = useId();
   const advanced = useRef<HTMLDetailsElement>(null);
   const [initialDraft] = useState(() => document && !translation
     ? unpackStudioEditorDocument(document, footnotes) : null);
-  const [notes, setNotes] = useState(() => translation ? footnotes : initialDraft?.unlinked ?? footnotes);
+  const [initialTranslation] = useState(() => translation ? openTranslationFootnotes(value ?? "", footnotes) : null);
+  const [notes, setNotes] = useState(() => initialTranslation?.unlinked ?? initialDraft?.unlinked ?? footnotes);
   const [footnoteError, setFootnoteError] = useState("");
-  const textBox = useRef<HTMLTextAreaElement>(null);
+  const removeDialog = useRef<HTMLDialogElement>(null);
+  const removeCancel = useRef<HTMLButtonElement>(null);
+  const [removal, setRemoval] = useState<{ count: number; apply: () => void } | null>(null);
+  const removeCount = removal?.count ?? 1;
+  const removeTitle = useId();
+  const removeDescription = useId();
   const titleBox = useRef<HTMLInputElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
   const recovery = useRef<HTMLDivElement>(null);
@@ -203,9 +215,8 @@ function StudioEditorForm({ action, adminEditConfirmed, searchArticles, verse, o
   const [showOlder, setShowOlder] = useState(false);
   const router = useRouter();
   useLayoutEffect(() => {
-    if (translation) {
-      textBox.current?.focus({ preventScroll: true });
-    } else if (recovered) {
+    if (translation) return;
+    if (recovered) {
       const notice = recovery.current;
       focusInCommentaryPane(notice?.querySelector("button:not(:disabled)") ?? null, notice, true);
     } else if (hideTrigger) {
@@ -226,12 +237,33 @@ function StudioEditorForm({ action, adminEditConfirmed, searchArticles, verse, o
 
   const referenceSelection = useRef<{ from: number; to: number } | null>(null);
   const editor = useEditor({
-    extensions, immediatelyRender: false, editable: !translation,
-    content: initialDraft?.document as JSONContent | undefined,
+    extensions: translation ? translationExtensions : extensions,
+    immediatelyRender: false,
+    content: (initialTranslation?.document ?? initialDraft?.document) as JSONContent | undefined,
     // Delegate spelling suggestions to the browser and its selected dictionaries.
     editorProps: { attributes: { role: "textbox", "aria-labelledby": commentaryLabel, "aria-multiline": "true", spellcheck: "true", dir: "auto",
-      class: `${accountControlClass} min-h-32 py-3 [overflow-wrap:anywhere] [&_ul]:list-disc [&_ul]:ps-5 [&_p+p]:mt-2` } },
+      class: `${accountControlClass} min-h-32 py-3 [overflow-wrap:anywhere] ${translation ? "scripture-en whitespace-pre-wrap" : "[&_ul]:list-disc [&_ul]:ps-5 [&_p+p]:mt-2"}` } },
   }, [commentaryLabel, translation]);
+  useEffect(() => {
+    if (!translation || !editor) return;
+    const surface = editor.view.dom;
+    function requestConfirmation(event: Event) {
+      const detail = (event as CustomEvent<{ count: number; apply: () => void }>).detail;
+      setRemoval(current => current ?? detail);
+    }
+    surface.addEventListener(translationFootnoteRemoval, requestConfirmation);
+    surface.focus({preventScroll:true});
+    return () => surface.removeEventListener(translationFootnoteRemoval, requestConfirmation);
+  }, [editor, translation]);
+  useEffect(() => {
+    if (translation && editor) editor.setEditable(!pending, false);
+  }, [editor, pending, translation]);
+  useLayoutEffect(() => {
+    const dialog = removeDialog.current;
+    if (!removal || !dialog || dialog.open || submitting.current) return;
+    dialog.showModal();
+    removeCancel.current?.focus();
+  }, [removal]);
   useEffect(() => {
     if (!localDraftScope || translation) return;
     const timer = window.setTimeout(() => {
@@ -326,19 +358,8 @@ function StudioEditorForm({ action, adminEditConfirmed, searchArticles, verse, o
     { label: "Bulleted list", icon: List, active: formats?.list, toggle: () => editor?.chain().focus().toggleBulletList().run() },
   ];
 
-  function addFootnote() {
-    const used = [...notes.map(n => n.sort_order), ...Array.from(text.matchAll(/\{\{fn:(\d{1,4})\}\}/g), m => Number(m[1])),
-      ...Array.from((editor?.getText() ?? "").matchAll(/\{(\d{1,4})\}/g), m => Number(m[1]))];
-    const number = Math.max(0, ...used) + 1;
-    if (number > 9999 || notes.length >= 100) return;
-    if (translation) {
-      const marker = `{{fn:${number}}}`;
-      const field = textBox.current;
-      const at = field?.selectionEnd ?? text.length;
-      setText(text.slice(0, at) + marker + text.slice(at));
-      requestAnimationFrame(() => field?.setSelectionRange(at + marker.length, at + marker.length));
-    }
-    setNotes(previous => [...previous, { sort_order: number, body: "" }]);
+  function askRemove(count: number, apply: () => void) {
+    setRemoval(current => current ?? { count, apply });
   }
 
   function submit(event: FormEvent<HTMLFormElement>) {
@@ -357,9 +378,22 @@ function StudioEditorForm({ action, adminEditConfirmed, searchArticles, verse, o
     if (translation && translationBase) data.set("translationBase", translationBase);
     data.set("verse", String(verse));
     if (entry != null) data.set("entry", String(entry));
-    if (translation) data.set("footnotes", JSON.stringify(notes));
-    else {
-      if (!editor) return;
+    if (!editor || removeDialog.current?.open) return;
+    if (translation) {
+      try {
+        const packed = packTranslationFootnotes(editor.getJSON(), notes);
+        if (!packed.body.replace(/\{\{fn:[1-9]\d{0,3}\}\}/g, "").trim() || packed.body.trim().length > translationBodyLimit) {
+          setFootnoteError("Enter English text of up to 20,000 characters.");
+          editor.commands.focus();
+          return;
+        }
+        data.set("translation", packed.body);
+        data.set("footnotes", JSON.stringify(packed.notes));
+      } catch {
+        setFootnoteError("Check the footnotes. Each needs text, and a verse can have at most 100.");
+        return;
+      }
+    } else {
       try {
         const packed = packCommentaryFootnotes(editor.getJSON(), notes);
         data.set("footnotes", JSON.stringify(packed.notes));
@@ -386,11 +420,6 @@ function StudioEditorForm({ action, adminEditConfirmed, searchArticles, verse, o
 
   const ExpandIcon = fullPanel ? Minimize2 : Maximize2;
   const expandLabel = fullPanel ? "Restore editor size" : "Expand commentary editor";
-  const translationFootnoteButton = <button type="button" aria-label="Add footnote" title="Add footnote"
-    className={`${accountSecondaryButtonClass} w-fit`} onMouseDown={event => event.preventDefault()} onClick={addFootnote}>
-    <Braces aria-hidden="true" className="size-4" /> Add footnote
-  </button>;
-
   function renderForm({button,list}: {button?:ReactNode; list?:ReactNode}) { return <>
       {recovered && <StatusNotice tone="warning">
         <div ref={recovery} className="grid gap-2">
@@ -409,10 +438,12 @@ function StudioEditorForm({ action, adminEditConfirmed, searchArticles, verse, o
       <form data-dx-authoring-editor ref={formRef} onSubmit={submit} onChange={draftScope ? () => touchDraft(value=>value+1) : undefined} className={translation || fullPanel ? "grid min-w-0 gap-3" : "mt-2 grid min-w-0 gap-3 rounded-2xl border border-border-strong bg-surface p-3"}>
         <fieldset disabled={pending || Boolean(recovered)} inert={Boolean(recovered)} className="grid min-w-0 gap-3">
           {translation ? (
-            <label className="grid gap-1 text-sm font-medium">English translation
-              <textarea ref={textBox} name="translation" rows={4} maxLength={20000} required value={text}
-                onChange={e => setText(e.target.value)} className={`${accountControlClass} scripture-en py-2`} />
-            </label>
+            <div className="grid min-w-0 gap-1">
+              <div className="flex items-center justify-between gap-2">
+                <span id={commentaryLabel} className="text-sm font-medium">English translation</span>{button}
+              </div>
+              {editor ? <EditorContent editor={editor} /> : <Skeleton className="h-32 w-full" />}
+            </div>
           ) : <>
             <label className="grid gap-1 text-sm font-medium">Title
               <input ref={titleBox} name="title" spellCheck dir="auto" maxLength={200} defaultValue={title} required={noteType === "callout"}
@@ -442,15 +473,8 @@ function StudioEditorForm({ action, adminEditConfirmed, searchArticles, verse, o
             </div>
             {editor ? <EditorContent editor={editor} className={`min-w-0 ${fullPanel ? "[&_.tiptap]:min-h-[44dvh]" : ""}`} /> : <Skeleton className="h-32 w-full" />}
           </>}
-          {translation ? translationFootnoteButton : list}
+          {list}
           {footnoteError && <StatusNotice tone="error">{footnoteError}</StatusNotice>}
-          {translation && notes.map(note => (
-            <label key={note.sort_order} className="grid gap-1 rounded-xl bg-surface-elevated p-2 text-sm font-medium">
-              <span>Footnote <span className="rounded bg-surface px-1 font-mono">{`{${note.sort_order}}`}</span></span>
-              <textarea rows={2} required maxLength={12000} className={`${accountControlClass} py-2`} value={note.body}
-                onChange={e => setNotes(rows => rows.map(item => item.sort_order === note.sort_order ? { ...item, body: e.target.value } : item))} />
-            </label>
-          ))}
           {!translation && <details ref={advanced} className="group">
             <summary className={`${accountSecondaryButtonClass} w-fit cursor-pointer list-none [&::-webkit-details-marker]:hidden`}>
               <Settings aria-hidden="true" className="size-4" strokeWidth={1.5} /> Advanced
@@ -476,7 +500,7 @@ function StudioEditorForm({ action, adminEditConfirmed, searchArticles, verse, o
             </div>
           </details>}
           <div className={`flex flex-wrap gap-2 ${fullPanel ? "sticky bottom-0 z-10 bg-md-dialog py-2" : ""}`}>
-            <button type="submit" className={`${accountButtonClass} w-fit`} disabled={positionNeedsChoice || (!translation && !editor)}>
+            <button type="submit" className={`${accountButtonClass} w-fit`} disabled={positionNeedsChoice || !editor}>
               <Save aria-hidden="true" className="size-4" /> {pending ? "Saving…" : translation ? "Save translation" : "Save commentary"}
             </button>
             {onCancel && <button type="button" data-studio-cancel className={accountSecondaryButtonClass} onClick={() => {
@@ -499,7 +523,26 @@ function StudioEditorForm({ action, adminEditConfirmed, searchArticles, verse, o
       </StudioActionForm>}
   </>;
   }
-  return translation ? renderForm({}) : <ManuscriptFootnoteControls editor={editor} disabled={pending || Boolean(recovered)}
+  return <><ManuscriptFootnoteControls editor={editor} disabled={pending || Boolean(recovered)}
     icon={<ReferenceToolContents kind="footnote" label="Add footnote" />} buttonClass={referenceIconButton}
-    unlinked={notes} changeUnlinked={rows=>{setNotes(rows);touchDraft(value=>value+1);}} render={renderForm} />;
+    unlinked={notes} changeUnlinked={rows=>{setNotes(rows);touchDraft(value=>value+1);}} render={renderForm}
+    confirmUnlinkedRemoval={translation ? apply => askRemove(1, apply) : undefined} />
+    {translation && <dialog ref={removeDialog} aria-labelledby={removeTitle} aria-describedby={removeDescription}
+      onKeyDown={event=>{if(event.key==="Escape") event.stopPropagation();}}
+      onClose={()=>setRemoval(null)}
+      className="m-auto w-[min(25rem,calc(100%-2rem))] max-h-[85dvh] overflow-auto rounded-2xl border border-border-control bg-md-dialog p-5 text-fg-primary backdrop:bg-black/50">
+      <div className="grid gap-3">
+        <h2 id={removeTitle} className="text-lg font-semibold">{removeCount === 1 ? "Delete this footnote?" : `Delete these ${removeCount} footnotes?`}</h2>
+        <p id={removeDescription} className="text-sm text-fg-secondary">This removes the footnote from the translation and the Footnotes list.</p>
+        <div className="flex flex-wrap justify-end gap-2">
+          <button ref={removeCancel} type="button" className={accountSecondaryButtonClass} onClick={()=>removeDialog.current?.close()}>Cancel</button>
+          <button type="button" className={accountButtonClass} onClick={()=>{
+            removeDialog.current?.close();
+            removal?.apply();
+            if (globalThis.document.activeElement === globalThis.document.body) editor?.view.dom.focus({preventScroll:true});
+          }}>Delete</button>
+        </div>
+      </div>
+    </dialog>}
+  </>;
 }
