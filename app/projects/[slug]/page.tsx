@@ -1,3 +1,4 @@
+import { PageBackLink, pageBackTitleRowClass } from "@/app/components/page-back-link";
 import { readProjectTranslationSettings } from "@/lib/project-translation-base";
 import { TranslationSettings } from "./translation-settings";
 import { PendingSubmitButton } from "@/app/components/pending-submit-button";
@@ -9,7 +10,7 @@ import { ProFeaturePrompts } from "@/app/projects/pro-feature-prompts";
 import { ProjectLoading } from "@/app/components/project-loading";
 import { RedirectErrorToast, RedirectSuccessToast } from "@/app/components/action-toast";
 import { StatusNotice } from "@/app/components/status-notice";
-import { ArrowLeft, BookOpen, ChevronDown, FileDown, FolderOpen, History, Lock, Settings2, Shield, Trash2, UserPlus, Users } from "lucide-react";
+import { BookOpen, ChevronDown, FileDown, FolderOpen, History, Lock, Settings2, Shield, Trash2, UserPlus, Users } from "lucide-react";
 import { accountButtonClass, accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
@@ -129,13 +130,12 @@ async function ProjectDetail({
   return (
     <main className="mx-auto flex w-full min-w-0 max-w-4xl flex-1 flex-col gap-5 px-4 py-5 sm:gap-6 sm:px-6 sm:py-8">
       <header className="grid min-w-0 gap-3">
-        <Link href="/projects" className="inline-flex min-h-11 w-fit items-center gap-2 rounded-lg px-2 text-sm font-medium text-fg-secondary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring">
-          <ArrowLeft aria-hidden="true" className="size-4 shrink-0 rtl:rotate-180" />
-          All projects
-        </Link>
         <div className="flex min-w-0 flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-start sm:justify-between">
           <div className="min-w-0 flex-1">
-            <h1 dir="auto" className="text-2xl font-semibold [overflow-wrap:anywhere]">{project.title}</h1>
+            <div className={pageBackTitleRowClass}>
+              <PageBackLink href="/projects" label="Back to projects" />
+              <h1 dir="auto" className="text-2xl font-semibold [overflow-wrap:anywhere]">{project.title}</h1>
+            </div>
             <p className="mt-1 text-xs font-medium text-fg-secondary">{isOwner ? "Project owner" : PROJECT_ACCESS_LABELS[level]}</p>
           </div>
           <div className="flex flex-wrap items-center gap-2">

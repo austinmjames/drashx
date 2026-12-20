@@ -1,6 +1,6 @@
+import { PageBackLink, pageBackTitleRowClass } from "@/app/components/page-back-link";
 import { StatusNotice } from "@/app/components/status-notice";
-import { accountSecondaryButtonClass } from "@/app/components/account-fields";
-import { ArrowLeft, Layers } from "lucide-react";
+import { Layers } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { connection } from "next/server";
@@ -23,10 +23,12 @@ async function SectionWorks() {
   const result = await listSectionWorks();
   return (
     <main className="mx-auto flex w-full min-w-0 max-w-3xl flex-col gap-6 px-4 py-8 md:px-6">
-      <Link href="/browse" className={`${accountSecondaryButtonClass} w-fit`}><ArrowLeft aria-hidden="true" className="size-4" /> Browse texts</Link>
       <header className="grid gap-2">
         <BookOpen aria-hidden="true" size={20} strokeWidth={1.5}/>
-        <h1 className="font-display text-[28px] font-semibold">Section reader</h1>
+        <div className={pageBackTitleRowClass}>
+          <PageBackLink href="/browse" label="Back to Browse texts" />
+          <h1 className="font-display text-[28px] font-semibold">Section reader</h1>
+        </div>
         <p className="text-sm leading-6 text-fg-secondary">Browse editions, tractates, and other reading outlines beyond chapters and verses.</p>
       </header>
       {result.kind === "unconfigured" ? <StatusNotice tone="warning">The section catalog is not configured.</StatusNotice> :

@@ -1,10 +1,10 @@
+import { PageBackLink, pageBackTitleRowClass } from "@/app/components/page-back-link";
 import { PendingSubmitButton } from "@/app/components/pending-submit-button";
 import { RedirectErrorToast } from "@/app/components/action-toast";
-import { ArrowLeft, FolderPlus } from "lucide-react";
-import { accountButtonClass, accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
+import { FolderPlus } from "lucide-react";
+import { accountButtonClass, accountControlClass } from "@/app/components/account-fields";
 import { LegalFormError } from "@/app/components/legal-form-error";
 import { ProjectLoading } from "@/app/components/project-loading";
-import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { createProject } from "@/app/actions/projects";
@@ -45,10 +45,10 @@ async function NewProject({
 
   return (
     <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-5 px-4 py-8 sm:px-6 sm:py-16">
-      <Link href="/projects" className={`${accountSecondaryButtonClass} w-fit`}>
-        <ArrowLeft aria-hidden="true" className="size-4" /> Back to projects
-      </Link>
-      <h1 className="font-display text-[28px] font-semibold">New project</h1>
+      <div className={pageBackTitleRowClass}>
+        <PageBackLink href="/projects" label="Back to projects" />
+        <h1 className="font-display text-[28px] font-semibold">New project</h1>
+      </div>
       {params.error === "invalid" ? <LegalFormError>Enter a project name.</LegalFormError> : null}
       {params.error === "save" ? <LegalFormError>The project could not be saved. Please try again.</LegalFormError> : null}
       {params.error === "save" && params.saveFailed === "1"
