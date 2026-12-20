@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Scale } from "lucide-react";
 import { LegalDocumentSections } from "@/app/components/legal-document-sections";
+import { InformationPageHeading, informationLinkClass } from "@/app/components/information-page-heading";
 import { LEGAL_DOCUMENTS, documentBySlug } from "@/lib/legal";
 import { currentPrivacyPublication, preparedPrivacyCutover } from "@/lib/privacy-publication";
 import { createClient } from "@/lib/supabase/server";
@@ -52,16 +53,14 @@ function LegalPage({ document: doc }: { document: NonNullable<ReturnType<typeof 
   const Icon = iconBySlug[doc.slug];
 
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-8 px-4 py-8 sm:px-6 sm:py-12">
-      <header className="grid gap-3 rounded-3xl bg-md-surface-container p-5 sm:p-7">
-        <span className="inline-flex size-12 items-center justify-center rounded-2xl bg-md-secondary-container text-md-on-secondary-container"><Icon aria-hidden="true" strokeWidth={1.5} className="size-6" /></span>
-        <h1 className="font-display text-3xl leading-tight font-semibold tracking-tight sm:text-4xl">{doc.title}</h1>
+    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-4 px-4 py-5 sm:px-6 sm:py-8">
+      <InformationPageHeading title={doc.title} icon={<Icon strokeWidth={1.5} />}>
         <p className="text-sm text-fg-secondary-elevated">Version {doc.version}</p>
-      </header>
-      <nav aria-label="Other legal documents" className="flex flex-wrap gap-2">
+      </InformationPageHeading>
+      <nav aria-label="Other legal documents" className="flex flex-wrap gap-x-3 gap-y-0 border-b border-border-subtle pb-1">
         {LEGAL_DOCUMENTS.filter((item) => item.slug !== doc.slug).map((item) => (
-          <Link key={item.slug} href={`/legal/${item.slug}`} className="inline-flex min-h-12 items-center gap-1.5 rounded-full bg-md-secondary-container px-4 text-sm font-medium text-md-on-secondary-container hover:bg-md-tonal-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring">
-            {item.title}<ChevronRight aria-hidden="true" className="size-4" strokeWidth={1.5} />
+          <Link key={item.slug} href={`/legal/${item.slug}`} className={informationLinkClass}>
+            {item.title}<ChevronRight aria-hidden="true" className="size-4 shrink-0 rtl:rotate-180" strokeWidth={1.5} />
           </Link>
         ))}
       </nav>

@@ -48,7 +48,7 @@ export function ExportBookSelection({ roots, books, coverage, naming, ids, onCha
         <label className="flex max-w-full items-center gap-1.5 rounded-lg border border-border-control bg-canvas ps-2 text-fg-secondary focus-within:ring-2 focus-within:ring-focus-ring">
           <Filter aria-hidden="true" className="size-4 shrink-0" />
           <span className="sr-only">Filter available books</span>
-          <select className="min-h-11 max-w-full rounded-e-lg bg-transparent pe-1 text-sm text-fg-primary focus:outline-none"
+          <select className="dx-select-filter min-h-11 max-w-full rounded-e-lg bg-transparent pe-1 text-sm text-fg-primary focus:outline-none"
             value={activeFilter} aria-describedby={`${uid}-filter-help`}
             onChange={event => setFilter(event.target.value as ExportBookFilter)}>
             {EXPORT_BOOK_FILTERS.filter(option => coverage || option.value === "all").map(option =>

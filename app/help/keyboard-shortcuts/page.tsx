@@ -1,4 +1,5 @@
 import { Keyboard } from "lucide-react";
+import { InformationPageHeading } from "@/app/components/information-page-heading";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -48,15 +49,13 @@ const shortcutGroups = [
 
 export default function KeyboardShortcutsPage() {
   return (
-    <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8 sm:px-6 sm:py-12">
-      <header className="grid gap-3 rounded-3xl bg-md-surface-container p-5 sm:p-7">
-        <span className="inline-flex size-12 items-center justify-center rounded-2xl bg-md-secondary-container text-md-on-secondary-container"><Keyboard aria-hidden="true" className="size-6" /></span>
-        <h1 className="text-3xl font-semibold leading-tight">Keyboard Shortcut Guide</h1>
-        <p className="leading-relaxed">
+    <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-5 sm:px-6 sm:py-8">
+      <InformationPageHeading title="Keyboard Shortcut Guide" icon={<Keyboard strokeWidth={1.5} />}>
+        <p className="text-sm leading-relaxed text-fg-secondary">
           Use Ctrl on Windows and Linux, or Command on Mac. Press keys joined by + together.
         </p>
-      </header>
-      <div className="mt-8 space-y-8">
+      </InformationPageHeading>
+      <div className="mt-5 space-y-6">
         {shortcutGroups.map(({ title, shortcuts }) => (
           <section key={title} className="space-y-3">
             <h2 className="text-xl font-semibold">{title}</h2>
