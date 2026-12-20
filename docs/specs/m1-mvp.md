@@ -247,6 +247,8 @@ Private replies use compact avatar-led threads and action icons. Post reply and 
 
 `[1][p2] [In Progress] #020 (x1): Footnotes on project verse translations`
 
+Translation footnotes use the compact commentary add/edit dialog and collapsible list. Confirm removal, renumber in text order, and save the text and notes together. Preserve older unlinked notes unless explicitly removed.
+
 ## R5 — Edit the project's translation
 
 **Scope.** The project reads JPS 1917 or the World English Bible until an editor changes a verse inline. Later imports do not overwrite those edits.

@@ -6,6 +6,7 @@ import { normalizeIntroDocument, introFootnotes } from "../lib/chapter-intro-doc
 import { packCommentaryFootnotes } from "../lib/manuscript-footnotes";
 import { sectionsForPrint } from "../lib/project-export-content";
 import { defaultsForExport } from "../lib/project-export-options";
+import { openTranslationFootnotes, packTranslationFootnotes } from "../lib/translation-footnotes";
 import type { JSONContent } from "@tiptap/core";
 
 const paragraph = (content: JSONContent[]) => ({type:"paragraph",content});
@@ -57,3 +58,19 @@ assert.deepEqual(footnoteEntries(schema.nodeFromJSON(doc([text("A"),marker("Two"
   {pos:2,number:1,body:"Two"},{pos:4,number:2,body:"Three"},
 ]);
 console.log("Verified article and commentary numbering, ordered note storage, legacy preservation, validation, and print rendering.");
+
+const translated = openTranslationFootnotes("One{{fn:5}}\n\nTwo{{fn:2}}", notes);
+const orderedTranslation = packTranslationFootnotes(translated.document as JSONContent, translated.unlinked);
+assert.deepEqual(orderedTranslation, { body: "One{{fn:1}}\n\nTwo{{fn:2}}", notes:[
+  {sort_order:1,body:"First"},{sort_order:2,body:"Second"},{sort_order:3,body:"Legacy unlinked"},
+] });
+const editedTranslation = (translated.document as JSONContent).content!;
+editedTranslation[0].content!.splice(1, 1);
+const afterRemoval = packTranslationFootnotes(translated.document as JSONContent, translated.unlinked);
+assert.equal(afterRemoval.body, "One\n\nTwo{{fn:1}}");
+assert.deepEqual(studioFootnotes(JSON.stringify(afterRemoval.notes)), [
+  {sort_order:1,body:"Second"},{sort_order:2,body:"Legacy unlinked"},
+]);
+assert.deepEqual(openTranslationFootnotes(afterRemoval.body, afterRemoval.notes).unlinked, [afterRemoval.notes[1]]);
+assert.deepEqual(packTranslationFootnotes(doc([text("Now a plain translation.")]), []), {body:"Now a plain translation.",notes:[]});
+console.log("Verified translation line breaks, sequential numbering, delete-and-save, and legacy retention.");
