@@ -8,7 +8,7 @@ import { sameReaderCollection } from "@/lib/library";
 import { StatusNotice } from "@/app/components/status-notice";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { PROJECT_READER_SELECTION, READER_VISIBLE_REFERENCE, projectPassageHref, publicPassageHref } from "@/lib/project-passage";
-import { IntroductionsButton, VerseCard, useChapterRegistration } from "@/app/projects/[slug]/commentary/[book]/[chapter]/studio-shell";
+import { ChapterArticleActions, VerseCard, useChapterRegistration } from "@/app/projects/[slug]/commentary/[book]/[chapter]/studio-shell";
 import { loadAdjacentProjectChapter } from "@/app/projects/[slug]/commentary/[book]/[chapter]/chapter-batch";
 import { hebrewBibleName, readerBookName, type ReaderNaming } from "@/lib/reader-names";
 import { registerChapterDisplayOptions } from "@/app/components/reader-display-options";
@@ -236,12 +236,17 @@ export function Reader({
         if (bounds.top <= threshold) current = node;
         else { nextVisible = node; break; }
       }
-      const visible = current ?? nextVisible;
+      // Prepending a chapter can leave only a few pixels of its previous
+      // neighbor at the reading line. Don't let that sliver replace the
+      // chapter the reader can actually see below it.
+      const previousTail = current && nextVisible && nextVisible.getBoundingClientRect().top < window.innerHeight
+        && current.getBoundingClientRect().bottom - threshold < 24;
+      const visible = previousTail ? nextVisible : current ?? nextVisible;
       if (positionCookie && !settlingResume.current && visible?.dataset.slug && visible.dataset.chapter) {
         // Track the line just inside the reading area, below sticky chrome and
         // scroll margin. Use the verse's text card rather than any front matter.
         const readingLine = threshold + 20;
-        const item = current ? [...visible.querySelectorAll<HTMLElement>("[data-reading-verse] > article")]
+        const item = visible === current ? [...visible.querySelectorAll<HTMLElement>("[data-reading-verse] > article")]
           .find(node => {
             const rect = node.getBoundingClientRect();
             return rect.bottom > readingLine && rect.top <= readingLine;
@@ -271,7 +276,9 @@ export function Reader({
         // Use the Navigation API patch without passing Next’s internal state.
         window.history.replaceState(null,"",path);
         window.dispatchEvent(new CustomEvent(PROJECT_READER_SELECTION,{detail:{book:slug,chapter:Number(chapter),pathname:path,requested:null,displayChapter}}));
-      } else if (numbering === "english" && lastVisibleNumber.current !== visibleNumber) {
+      } else if (lastVisibleNumber.current !== visibleNumber) {
+        // A passage jump can already have the correct URL while the shared
+        // header's routing hook still reflects the earlier scroll-only path.
         window.dispatchEvent(new CustomEvent(READER_VISIBLE_REFERENCE,{detail:{book:slug,chapter:Number(chapter),pathname:path,displayChapter}}));
       }
       lastVisibleNumber.current = visibleNumber;
@@ -338,6 +345,8 @@ export function Reader({
             displayedVerseAddresses(numbering, chapter.osis, {chapter: chapter.chapter, verse: verse.number}).map(address => address.chapter),
           ))] : [chapter.chapter];
           const firstDisplayChapter = displayChapters[0] ?? chapter.chapter;
+          const chapterLabel = `${readerBookName(naming, chapter.slug, chapter.title)} ${displayChapters.length > 1 ? `${firstDisplayChapter}–${displayChapters.at(-1)}` : firstDisplayChapter}`;
+          const showArticleActions = first ? hasIntroductions : Boolean(extra?.introductionPanel);
           return (
           <section
             key={`${chapter.slug}-${chapter.chapter}`}
@@ -349,15 +358,17 @@ export function Reader({
             data-initial-display-chapter={firstDisplayChapter}
             className="mb-10"
           >
-            <header className="mb-4 scroll-mt-[calc(var(--site-header-height,7.5625rem)+1rem)] md:scroll-mt-[calc(var(--site-header-height,4.3125rem)+1rem)]">
+            <header id={showArticleActions ? `introductions-${chapter.slug}-${chapter.chapter}` : undefined}
+              className="mb-4 scroll-mt-[calc(var(--site-header-height,7.5625rem)+1rem)] md:scroll-mt-[calc(var(--site-header-height,4.3125rem)+1rem)]">
               {chapter.chapter === 1 && <p className="text-xs font-semibold tracking-[0.12em] uppercase text-fg-secondary">{chapter.direction === "rtl" ? hebrewBibleName(naming) : chapter.workTitle}</p>}
-              <Heading className="font-display text-3xl leading-tight font-semibold tracking-tight">
-                {readerBookName(naming, chapter.slug, chapter.title)} {displayChapters.length > 1 ? `${firstDisplayChapter}–${displayChapters.at(-1)}` : firstDisplayChapter}
-              </Heading>
+              <div className="flex min-w-0 items-center gap-2">
+                <Heading className="min-w-0 font-display text-3xl leading-tight font-semibold tracking-tight [overflow-wrap:anywhere]">{chapterLabel}</Heading>
+                {showArticleActions && <ChapterArticleActions chapter={key} label={chapterLabel} />}
+              </div>
               {alternate && <p className="mt-1 text-xs text-fg-secondary">{verseNumberingName(numbering)}</p>}
               {!project && first && <PublicChapterLinks chapter={chapter} />}
             </header>
-            {(first?hasIntroductions:Boolean(extra?.introductionPanel)) ? <IntroductionsButton chapter={key}/> : first?introduction:extra?.fallbackIntro}
+            {!showArticleActions && (first ? introduction : extra?.fallbackIntro)}
             {extra?.notice && <StatusNotice tone="warning">{extra.notice}</StatusNotice>}
             <div className="flex flex-col">
               {chapter.verses.map((verse) => {

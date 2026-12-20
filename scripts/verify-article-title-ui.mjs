@@ -86,7 +86,35 @@ try {
       const chapter = route.replace(/\/introductions$/,"");
       await page.goto(chapter);
       if(width<768)await page.locator("dialog.studio-commentary-sheet h2[id]").waitFor({state:"attached"});
-      const open = page.getByRole("button",{name:"Articles",exact:true}).first();
+      const verseHeading = page.getByRole("heading", { name: "Genesis 1", exact: true }).first();
+      const add = page.getByRole("link", { name: "Add article to Genesis 1", exact: true });
+      await add.waitFor();
+      const addBox = await add.boundingBox(), headingBox = await verseHeading.boundingBox();
+      assert.ok(addBox && headingBox && addBox.width >= 44 && addBox.height >= 44);
+      assert.ok(addBox.x >= headingBox.x + headingBox.width && addBox.y < headingBox.y + headingBox.height && headingBox.y < addBox.y + addBox.height);
+      assert.equal(await add.getAttribute("href"), new URL(route+"/new?scope=chapter").pathname+"?scope=chapter");
+      assert.equal(await add.getAttribute("title"),"Add article to Genesis 1");
+      assert.equal((await add.innerText()).trim(),"");
+      const writesBeforeAdd = writes;
+      await page.evaluate(()=>{
+        const form = document.createElement("form");
+        form.dataset.dxAuthoringEditor = "";
+        form.id = "unsaved-fixture-form";
+        document.body.append(form);
+      });
+      page.once("dialog", async dialog => {
+        assert.match(dialog.message(),/Unsaved changes/);
+        await dialog.dismiss();
+      });
+      if(width<768)await add.tap(); else await add.press("Enter");
+      assert.equal(new URL(page.url()).pathname, new URL(chapter).pathname);
+      await page.locator("#unsaved-fixture-form").evaluate(form=>form.remove());
+      if(width<768)await add.tap(); else await add.press("Enter");
+      await page.waitForURL(url=>url.pathname.endsWith("/introductions/new") && url.searchParams.get("scope")==="chapter");
+      await page.getByRole("heading",{name:"New article",exact:true}).waitFor();
+      assert.equal(writes,writesBeforeAdd,"Opening the editor must not create an article");
+      await page.goto(chapter);
+      const open = page.getByRole("button",{name:/^Articles for /}).first();
       if(width<768)await open.tap(); else await open.press("Enter");
       const sheet=width<768?page.getByRole("dialog",{name:"Articles",exact:true}):page.getByRole("complementary",{name:"Articles panel"});
       const tabs=sheet.getByRole("tablist",{name:"Article categories",exact:true});
