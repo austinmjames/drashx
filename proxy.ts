@@ -1,6 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
-import { pathAfterAcceptance, pendingAcceptances, type AcceptanceRecord } from "./lib/legal";
+import { pathAfterAcceptance } from "./lib/legal";
+import { loadAcceptanceGate } from "./lib/legal-gate";
 import { needsDetailsPrompt, pathAfterProfilePrompt } from "./lib/profile";
 import { loadOwnProfile } from "./lib/profile-db";
 import { releaseFeedPath } from "./lib/release-rss";
@@ -55,14 +56,10 @@ export async function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
   if (!data.user || legalExempt(pathname)) return response;
 
-  const { data: rows, error } = await supabase
-    .from("legal_acceptances")
-    .select("slug, version")
-    .eq("user_id", data.user.id);
-  if (error) return response;
-
-  const pending = pendingAcceptances((rows ?? []) as AcceptanceRecord[]);
-  if (pending.length > 0) {
+  // Match the acceptance page's authoritative published document versions.
+  // An unavailable publication gets the same recovery page, not stale access.
+  const gate = await loadAcceptanceGate(supabase, data.user.id);
+  if (gate.state !== "current") {
     const acceptUrl = request.nextUrl.clone();
     acceptUrl.pathname = "/legal/accept";
     acceptUrl.search = "";
