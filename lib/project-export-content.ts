@@ -2,10 +2,14 @@ import { exportCreditLabel } from "./export-credits";
 import { footnoteNode, readFootnoteBody } from "./manuscript-footnotes";
 import { parseArticleReference } from "./article-reference";
 import type { ExportData, PrintIntro } from "./project-export-data";
-import type { ExportOptions } from "./project-export-options";
+import { effectiveVerseLayout, type ExportOptions } from "./project-export-options";
 
 export type PrintBlock = { html: string; notes: string[]; verse?: string; lead?: string };
-export type PrintSection = { title: string; folio: "none" | "roman" | "arabic"; startOnRecto: boolean; chapter?: number; blocks: PrintBlock[] };
+export type PrintFacingRow = { left?: PrintBlock; right?: PrintBlock; verse?: string };
+export type PrintSection = {
+  title: string; folio: "none" | "roman" | "arabic"; startOnRecto: boolean; chapter?: number; blocks: PrintBlock[];
+  facing?: { rows: PrintFacingRow[] };
+};
 
 const markTags = {bold:"strong",italic:"em",underline:"u"} as const;
 const tags = { paragraph: "p", blockquote: "blockquote", bulletList: "ul", orderedList: "ol", listItem: "li" } as const;
@@ -135,10 +139,25 @@ export function sectionsForPrint(data: ExportData, options: ExportOptions): Prin
     if (blocks.length) sections.push({title, folio:"roman", startOnRecto:true, blocks});
   }
   const seenNotes = new Set<number>();
+  const layout = effectiveVerseLayout(options);
+  const facing = layout === "original-left" || layout === "translation-left";
+  const originalOnLeft = layout === "original-left";
+  const verseHtml = (label: string, html: string, parallel = false) =>
+    `<div class="verse"><span class="verse-number">${escapePrint(label)}</span><div class="${parallel?"parallel":"scripture"}">${html}</div></div>`;
   for (const chapter of data.chapters) {
-    const language = chapter.book.language === "he" ? "he" : "grc";
-    const direction = language === "he" ? "rtl" : "ltr";
-    const blocks: PrintBlock[] = [{html:`<h1>${escapePrint(chapter.book.title)} ${chapter.number}</h1>`,notes:[]}];
+    const rawLanguage = chapter.book.language.toLowerCase();
+    const language = /^[a-z]{2,3}(?:-[a-z0-9]{2,8})*$/.test(rawLanguage) ? rawLanguage : "und";
+    const direction = ["he","ar","fa","ur","yi"].includes(language.split("-")[0]) ? "rtl" : "ltr";
+    const title = `${escapePrint(chapter.book.title)} ${chapter.number}`;
+    const heading: PrintBlock = {html:`<h1>${title}</h1>`,notes:[]};
+    const blocks: PrintBlock[] = facing ? [] : [heading];
+    const rows: PrintFacingRow[] = [];
+    const addFacing = (original?: PrintBlock, english?: PrintBlock, verse?: string) => rows.push(originalOnLeft
+      ? {left:original,right:english,verse} : {left:english,right:original,verse});
+    const addCommentary = (block:PrintBlock) => {
+      if (facing) addFacing(undefined,block,block.verse);
+      else blocks.push(block);
+    };
     let hasStandaloneArticles = false;
 
     if (options.commentary) {
@@ -155,33 +174,47 @@ export function sectionsForPrint(data: ExportData, options: ExportOptions): Prin
           sections.push({title:group.title, folio:"arabic", startOnRecto:false, blocks:articles});
           hasStandaloneArticles = true;
         } else {
+          if (facing && !blocks.length) blocks.push(heading);
           blocks.push(...articles);
         }
       }
     }
     for (const verse of chapter.verses) {
       const notes: string[] = [];
-      const texts = [
-        options.original && verse.original ? `<p class="original" lang="${language}" dir="${direction}">${escapePrint(verse.original)}</p>` : "",
-        options.translation && verse.translation ? `<p>${formatter(verse.footnotes, notes)(verse.translation)}</p>` : "",
-      ].filter(Boolean);
-      if (texts.length) blocks.push({html:`<div class="verse"><span class="verse-number">${escapePrint(verse.label)}</span><div class="${options.verseColumns === 2 && texts.length === 2 ? 'parallel' : 'scripture'}">${texts.join("")}</div></div>`,notes,verse:verse.label});
+      const original = options.original && verse.original ? `<p class="original" lang="${language}" dir="${direction}">${escapePrint(verse.original)}</p>` : "";
+      const english = options.translation && verse.translation ? `<p lang="en" dir="ltr">${formatter(verse.footnotes, notes)(verse.translation)}</p>` : "";
+      if (original || english) {
+        if (facing) addFacing(
+          {html:verseHtml(verse.label,original),notes:[],verse:verse.label},
+          {html:verseHtml(verse.label,english),notes,verse:verse.label},
+          verse.label,
+        );
+        else blocks.push({html:verseHtml(verse.label,original+english,layout==="parallel"&&Boolean(original&&english)),notes,verse:verse.label});
+      }
       if (!options.commentary || !verse.notes.length) continue;
       const label = `${seenNotes.has(chapter.book.id) ? "" : chapter.book.title + " "}${verse.reference ?? `${chapter.number}:${verse.label}`}`;
       seenNotes.add(chapter.book.id);
-      blocks.push({html:`<h4 class="reference">${escapePrint(label)}</h4>`,notes:[],verse:verse.label});
+      addCommentary({html:`<h4 class="reference">${escapePrint(label)}</h4>`,notes:[],verse:verse.label});
       for (const note of verse.notes) {
         const parts = prose(note.body, note.body_doc, note.commentary_footnotes ?? []);
         const label = note.lemma || note.title;
         const prefix = label ? `<strong>${isolatedText(label)}</strong>` : note.kind === "note" ? "□" : "";
         for (const [index, part] of parts.entries()) {
-          blocks.push({...part,verse:verse.label,html:`<div class="commentary${note.kind === "sidenote" ? " sidenote" : ""}">${index === 0 && prefix ? `<span>${prefix}</span>` : ""}${part.html}</div>`});
+          addCommentary({...part,verse:verse.label,html:`<div class="commentary${note.kind === "sidenote" ? " sidenote" : ""}">${index === 0 && prefix ? `<span>${prefix}</span>` : ""}${part.html}</div>`});
         }
       }
     }
     // An articles-only chapter does not need an empty scripture page.
-    if (blocks.length > 1 || !hasStandaloneArticles) {
-      sections.push({title:chapter.book.title, folio:"arabic",startOnRecto:false,chapter:chapter.number,blocks});
+    if (facing && rows.length) {
+      // Article preludes are ordinary pages. Scripture starts on a true even/odd spread.
+      const opener = (label:string):PrintBlock => ({html:`<h1>${title}</h1><p class="facing-language">${label}</p>`,notes:[]});
+      if (blocks.length) sections.push({title:chapter.book.title, folio:"arabic",startOnRecto:false,chapter:chapter.number,blocks});
+      const left = opener(originalOnLeft?"Original language":"English translation");
+      const right = opener(originalOnLeft?"English translation":"Original language");
+      sections.push({title:chapter.book.title,folio:"arabic",startOnRecto:false,chapter:chapter.number,blocks:[],
+        facing:{rows:[{left,right},...rows]}});
+    } else if (blocks.length > (facing ? 0 : 1) || !hasStandaloneArticles) {
+      sections.push({title:chapter.book.title, folio:"arabic",startOnRecto:false,chapter:chapter.number,blocks:blocks.length?blocks:[heading]});
     }
   }
   return [...sections,...back.map(matter)];

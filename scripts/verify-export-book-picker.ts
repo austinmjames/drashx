@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { displayExportBook, exportBookMatches, namedExportTaxonomy, parseExportBookCoverage } from "../lib/export-book-picker";
+import { displayExportBook, exportBookGroups, exportBookMatches, namedExportTaxonomy, parseExportBookCoverage } from "../lib/export-book-picker";
 import { defaultsForExport, parseExportOptions } from "../lib/project-export-options";
 import type { BookChoiceNode } from "../app/projects/new/project-book-taxonomy";
 const books=[
@@ -31,6 +31,14 @@ assert.equal(jewish[0].children[0].children[0].title,"Bereishit");
 assert.equal(displayExportBook(books[0],"christian"),"Genesis");
 assert.equal(displayExportBook(books[0],"jewish"),"Bereishit");
 assert.deepEqual(roots[0].ids,[1,2,3]);
+const idsFor = (query:string, filter:import("../lib/export-book-picker").ExportBookFilter="worked") =>
+  exportBookGroups(roots,books,"christian",filter,coverage,query).flatMap(group=>group.books.map(book=>book.id));
+assert.deepEqual(idsFor(""),[1,2,4]);
+assert.deepEqual(idsFor("bereishit"),[1]);
+assert.deepEqual(idsFor("בְּרֵאשִׁית"),[1]);
+assert.deepEqual(idsFor("LEVI"),[]);
+assert.deepEqual(idsFor("LEVI","all"),[3]);
+assert.deepEqual(idsFor("matt","translated"),[4]);
 const catalog=books.map((book,sort)=>({...book,sort,chapterCount:10,work:1,language:"he"}));
 const options=defaultsForExport("Synthetic",[1]);
 const named=parseExportOptions({...options,bookNaming:"christian"},catalog);

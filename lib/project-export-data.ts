@@ -98,7 +98,10 @@ async function getChapter(db: DB, project: number, chapter: { id: number; number
   const footnotes = optional<VerseFootnote[]>(footnoteResult, []);
   const notesByVerse = new Map<number, PrintNote[]>();
   const footnotesByVerse = new Map<number, Footnote[]>();
-  for (const note of notes) notesByVerse.set(note.verse_id, [...(notesByVerse.get(note.verse_id) ?? []), note]);
+  for (const note of notes) {
+    if (!options.sidenotes && note.kind === "sidenote") continue;
+    notesByVerse.set(note.verse_id, [...(notesByVerse.get(note.verse_id) ?? []), note]);
+  }
   for (const note of footnotes) footnotesByVerse.set(note.verse_id, [...(footnotesByVerse.get(note.verse_id) ?? []), note]);
   return {
     book: chapter.book, number: chapter.number,
@@ -107,7 +110,7 @@ async function getChapter(db: DB, project: number, chapter: { id: number; number
       translation: workingTranslation(edition, v.verse_translations?.find(t => t.translation_id === baseId)?.body ||
         (canonicalBook ? publicReferenceVerse(canonicalBook, chapter.number, v.number)?.translation ?? "" : ""),
         bundle?.get(v.osis_id ?? ""), edited.get(v.id)),
-      notes: (notesByVerse.get(v.id) ?? []).filter(n => options.sidenotes || n.kind !== "sidenote"),
+      notes: notesByVerse.get(v.id) ?? [],
       footnotes: footnotesByVerse.get(v.id) ?? [],
     })),
   };
