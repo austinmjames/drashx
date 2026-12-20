@@ -74,7 +74,7 @@ export function ProjectNavigation({ slug, mayWrite, mayManage, canPublish, accou
   function renderLinks(which:"compact"|"wide") {
     const isResearch = research===which;
     const iconsOnly = which==="wide" && wideCompact;
-    const text = iconsOnly ? "sr-only" : undefined;
+    const text = iconsOnly ? "sr-only" : "dx-nav-label";
     function tooltipEvents(label: string) {
       if (!iconsOnly) return {};
       const show = ({currentTarget}: {currentTarget: HTMLElement}) => {

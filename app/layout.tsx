@@ -9,6 +9,8 @@ import { PageScrollbar } from "./components/page-scrollbar";
 import { ReaderPrefsSync } from "./components/reader-prefs-sync";
 import { SiteFooter } from "./components/site-footer";
 import { SiteHeader } from "./components/site-header";
+import { GlobalNavigation } from "./components/global-navigation";
+import { GlobalNavigationPlaceholder } from "./components/global-navigation-client";
 import { SkipToMain } from "./components/skip-to-main";
 import { greekFont, hebrewFont } from "@/lib/fonts";
 import { readerPrefsInitScript } from "@/lib/reader-prefs";
@@ -69,7 +71,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Suspense fallback={<div aria-hidden="true" className="h-[calc(4rem+env(safe-area-inset-top))] bg-md-surface-container md:h-16" />}>
           <SiteHeader />
         </Suspense>
-        {children}
+        <div className="flex min-w-0 flex-1 flex-col xl:flex-row">
+          <Suspense fallback={<Suspense fallback={null}><GlobalNavigationPlaceholder /></Suspense>}><GlobalNavigation /></Suspense>
+          <div className="flex min-w-0 flex-1 flex-col">{children}</div>
+        </div>
         <Suspense fallback={<SiteFooter metrics={false} />}><FooterWithVerifiedMetrics /></Suspense>
       </body>
     </html>

@@ -181,7 +181,7 @@ export function ProfileMenu({ fullName, email, rail = false, compact = false }: 
         }}
       >
         <ProfileInitials initials={initials} />
-        {rail && !compact && <span>Account</span>}
+        {rail && !compact && <span className="dx-nav-label">Account</span>}
       </button>
       {open && phone
         ? createPortal(

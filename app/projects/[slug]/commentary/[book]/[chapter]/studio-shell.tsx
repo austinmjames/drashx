@@ -247,7 +247,7 @@ export function VerseCard({ passage, marked, children, displayLabel, permalink, 
   const selection = useContext(Selection);
   const active = selection.selected?.id === passage.id;
   const trigger = useRef<HTMLButtonElement>(null);
-  return <article id={passage.id} aria-labelledby={`${passage.id}-commentary-trigger`}
+  return <article id={passage.id} data-studio-verse-card aria-labelledby={`${passage.id}-commentary-trigger`}
     className={`scroll-mt-[calc(var(--site-header-height,7.5625rem)+1rem)] md:scroll-mt-[calc(var(--site-header-height,4.3125rem)+1rem)] cursor-pointer py-4 ${active || (marked && !selection.selected) ? "bg-highlight-selection" : ""}`}
     onClick={event => {
       const target = event.target;

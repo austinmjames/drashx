@@ -377,12 +377,19 @@ select:not([multiple]):not([size]):not([data-native-select="custom"])[aria-inval
   }
 }
 
-/* Only suppress site-wide controls when the authorized project shell exists. */
-body:has(.dx-project-layout) [data-site-only-navigation] {
+/* The authorized project shell takes precedence over a stale global
+   project list, but Next's cached inactive routes are display:none.
+   An inactive project layout must not suppress the current global rail. */
+body:has(.dx-project-layout:not([hidden], [hidden] *, [style*="display: none"], [style*="display:none"])) [data-global-navigation] {
   display: none;
 }
 
-body:not(:has(.dx-project-layout)) [data-project-books-trigger] {
+/* Only suppress site-wide controls when a navigation shell exists. */
+body:has(:is(.dx-project-layout:not([hidden], [hidden] *, [style*="display: none"], [style*="display:none"]),[data-global-navigation])) [data-site-only-navigation] {
+  display: none;
+}
+
+body:not(:has(:is(.dx-project-layout:not([hidden], [hidden] *, [style*="display: none"], [style*="display:none"]),[data-global-navigation]))) [data-project-books-trigger] {
   display: none;
 }
 
@@ -392,7 +399,7 @@ body:not(:has(.dx-project-layout)) [data-project-books-trigger] {
     padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
   }
 
-  .dx-mobile-nav-layout:has(.dx-project-layout) {
+  .dx-mobile-nav-layout:has(:is(.dx-project-layout:not([hidden], [hidden] *, [style*="display: none"], [style*="display:none"]),[data-global-navigation])) {
     padding-bottom: env(safe-area-inset-bottom);
   }
 
@@ -402,10 +409,11 @@ body:not(:has(.dx-project-layout)) [data-project-books-trigger] {
 }
 
 @media (width < 1280px) {
-  .dx-mobile-nav-layout:has(.dx-project-layout) {
+  .dx-mobile-nav-layout:has(:is(.dx-project-layout:not([hidden], [hidden] *, [style*="display: none"], [style*="display:none"]),[data-global-navigation])) {
     padding-bottom: calc(3.5rem + env(safe-area-inset-bottom));
   }
 
+  body:has([data-global-nav-mobile]):has(:is(input:not([type=checkbox], [type=radio], [type=range], [type=button], [type=submit]), textarea, [contenteditable="true"]):focus) [data-global-nav-mobile],
   .dx-project-layout:has(:is(input:not([type=checkbox], [type=radio], [type=range], [type=button], [type=submit]), textarea, [contenteditable="true"]):focus) [data-project-navigation="compact"] {
     visibility: hidden;
   }
@@ -447,6 +455,24 @@ body:not(:has(.dx-project-layout)) [data-project-books-trigger] {
 }
 [data-verse-input="pointer"] .verse-commentary-trigger:focus {
   outline: none;
+}
+
+/* The rail favors quieter labels without reducing icon contrast. */
+.dx-nav-label {
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+[aria-current="page"] .dx-nav-label {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+/* Desktop verse controls stay in the layout and keyboard tab order. Touch
+   readers keep a visible, discoverable edit affordance. */
+@media (min-width: 768px) and (hover: hover) and (pointer: fine) {
+  [data-studio-verse-card]:not(:hover) [data-translation-edit-trigger]:not(:focus-visible) {
+    opacity: 0;
+  }
 }
 
 @media (forced-colors: active) {
