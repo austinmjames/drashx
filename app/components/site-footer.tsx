@@ -1,5 +1,6 @@
 import { BookOpenText, FileText, Mail, Scale, ScrollText, Shield, Tag } from "lucide-react";
 import Link from "next/link";
+import { AnalyticsPreferences } from "./analytics-preferences";
 import { PUBLIC_SUPPORT_MAILTO } from "@/lib/public-support";
 import { siteSocials } from "@/lib/site-socials";
 
@@ -19,7 +20,7 @@ const links = [
   { href: "/legal/attributions", label: "Attributions", icon: BookOpenText },
 ] as const;
 
-export function SiteFooter() {
+export function SiteFooter({ metrics = false }: { metrics?: boolean } = {}) {
   return (
     <footer className="mt-auto bg-md-surface-container">
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 px-4 py-4 md:flex-row md:items-center md:justify-between md:px-6">
@@ -38,6 +39,7 @@ export function SiteFooter() {
           </nav>
         </div>
         <nav aria-label="Footer" className="grid grid-cols-2 gap-1 sm:flex sm:flex-wrap">
+          {metrics && <AnalyticsPreferences />}
           {links.map((link) => (
             <Link
               key={link.href}

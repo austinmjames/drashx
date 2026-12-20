@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Arimo, Geist, Geist_Mono, Roboto } from "next/font/google";
 import { Suspense } from "react";
+import { AnalyticsConsent } from "./components/analytics-preferences";
+import { analyticsSettings } from "@/lib/analytics-config";
 import { ActionToastViewport } from "./components/action-toast";
 import { AccountPrefsSync } from "./components/account-prefs-sync";
 import { PageScrollbar } from "./components/page-scrollbar";
@@ -41,6 +43,7 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
+  const metrics = analyticsSettings() !== null;
   return (
     <html
       lang="en"
@@ -62,7 +65,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <SiteHeader />
         </Suspense>
         {children}
-        <SiteFooter />
+        <SiteFooter metrics={metrics} />
+        {metrics && <Suspense fallback={null}><AnalyticsConsent /></Suspense>}
       </body>
     </html>
   );
