@@ -5,6 +5,9 @@ import { notFound } from "next/navigation";
 import { Scale } from "lucide-react";
 import { LegalDocumentSections } from "@/app/components/legal-document-sections";
 import { LEGAL_DOCUMENTS, documentBySlug } from "@/lib/legal";
+import { currentPrivacyPublication, preparedPrivacyCutover } from "@/lib/privacy-publication";
+import { createClient } from "@/lib/supabase/server";
+import { Suspense } from "react";
 
 export function generateStaticParams() {
   return LEGAL_DOCUMENTS.map((doc) => ({ slug: doc.slug }));
@@ -32,7 +35,19 @@ export default async function LegalDocumentPage({
   const { slug } = await params;
   const doc = documentBySlug(slug);
   if (!doc) notFound();
+  if (doc.slug === "privacy" && preparedPrivacyCutover) {
+    return <Suspense fallback={null}><VerifiedPrivacyNotice /></Suspense>;
+  }
+  return <LegalPage document={doc} />;
+}
 
+async function VerifiedPrivacyNotice() {
+  const doc = await currentPrivacyPublication(await createClient());
+  if (!doc) return <main className="mx-auto max-w-3xl px-4 py-12"><p role="alert">The current privacy notice is temporarily unavailable. Please try again shortly.</p></main>;
+  return <LegalPage document={doc} />;
+}
+
+function LegalPage({ document: doc }: { document: NonNullable<ReturnType<typeof documentBySlug>> }) {
   const iconBySlug = { terms: Scale, privacy: Shield, "acceptable-use": FileText, attributions: BookOpenText } as const;
   const Icon = iconBySlug[doc.slug];
 

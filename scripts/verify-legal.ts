@@ -10,6 +10,8 @@ import {
   documentBySlug,
   invitesAllowed,
   legalAcceptanceMetadata,
+  legalAgreementIsCurrent,
+  legalAgreementRevision,
   pathAfterAcceptance,
   pendingAcceptances,
   tokenizeLegalText,
@@ -79,6 +81,12 @@ function main() {
   assert(!agreedToLegal(empty), "a missing checkbox is not agreement");
   assert(agreedToLegal(accepted), "agree=yes is agreement");
   assert(!agreedToLegal(htmlDefault), "a bare on value is not the agreement token");
+  assert(!legalAgreementIsCurrent(accepted), "an unversioned form must not claim current acceptance");
+  accepted.set("legal_revision", legalAgreementRevision());
+  assert(legalAgreementIsCurrent(accepted), "current form must be accepted");
+  assert(!legalAgreementIsCurrent(accepted, bumped), "stale form must not accept updated privacy");
+  accepted.append("legal_revision", legalAgreementRevision());
+  assert(!legalAgreementIsCurrent(accepted), "ambiguous versions must be rejected");
 
   const metadata = { legal_acceptance: legalAcceptanceMetadata("2026-12-14T12:00:00.000Z") };
   assert(

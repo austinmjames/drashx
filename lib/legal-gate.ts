@@ -1,42 +1,49 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import {
   acceptanceRecordsFromMetadata,
-  legalAcceptanceMetadata,
   pathAfterAcceptance,
   pendingAcceptances,
   type AcceptanceRecord,
+  type LegalDocument,
 } from "@/lib/legal";
 import { needsDetailsPrompt, pathAfterProfilePrompt } from "@/lib/profile";
 import { loadOwnProfile } from "@/lib/profile-db";
+import { currentAgreementDocuments, legacyPrivacyVersion } from "@/lib/privacy-publication";
 
 export type AcceptanceGate = "current" | "pending" | "unavailable";
 
-export async function loadAcceptanceGate(supabase: SupabaseClient, userId: string) {
+export async function loadAcceptanceGate(supabase: SupabaseClient, userId: string, resolved?: LegalDocument[] | null) {
+  const documents = resolved === undefined ? await currentAgreementDocuments(supabase) : resolved;
+  if (!documents) return { state: "unavailable" as const, pending: [], documents };
   const { data, error } = await supabase
     .from("legal_acceptances")
     .select("slug, version")
     .eq("user_id", userId);
 
   if (error) {
-    return { state: "unavailable" as const, pending: [] as ReturnType<typeof pendingAcceptances> };
+    return { state: "unavailable" as const, pending: [], documents };
   }
 
   const rows = (data ?? []) as AcceptanceRecord[];
-  const pending = pendingAcceptances(rows);
+  const pending = pendingAcceptances(rows, documents);
   return {
     state: (pending.length === 0 ? "current" : "pending") as AcceptanceGate,
-    pending,
+    pending, documents,
   };
 }
 
 /** Writes the current required versions. Returns an error message, or null. */
-export async function recordCurrentLegalAcceptance(supabase: SupabaseClient, userId: string) {
+export async function recordCurrentLegalAcceptance(
+  supabase: SupabaseClient,
+  userId: string,
+  agreed: AcceptanceRecord[],
+) {
   const acceptedAt = new Date().toISOString();
-  const rows = legalAcceptanceMetadata(acceptedAt).map((row) => ({
+  const rows = agreed.map((row) => ({
     user_id: userId,
     slug: row.slug,
     version: row.version,
-    accepted_at: row.accepted_at,
+    accepted_at: acceptedAt,
   }));
   const { error } = await supabase.from("legal_acceptances").upsert(rows, {
     onConflict: "user_id,slug,version",
@@ -56,10 +63,15 @@ export async function destinationAfterSignIn(
   next: string,
 ) {
   const destination = pathAfterAcceptance(next);
-  if (acceptanceRecordsFromMetadata(user.user_metadata)) {
-    await recordCurrentLegalAcceptance(supabase, user.id);
+  const documents = await currentAgreementDocuments(supabase);
+  // Existing deployments support legacy signup recovery. No new privacy
+  // agreement is ever inferred from editable auth metadata after cutover.
+  const legacy = documents?.some(doc => doc.slug === "privacy" && doc.version === legacyPrivacyVersion);
+  const signupAcceptance = legacy ? acceptanceRecordsFromMetadata(user.user_metadata) : null;
+  if (signupAcceptance) {
+    await recordCurrentLegalAcceptance(supabase, user.id, signupAcceptance);
   }
-  const gate = await loadAcceptanceGate(supabase, user.id);
+  const gate = await loadAcceptanceGate(supabase, user.id, documents);
   if (gate.state === "pending") {
     return `/legal/accept?next=${encodeURIComponent(destination)}`;
   }
@@ -67,6 +79,6 @@ export async function destinationAfterSignIn(
   if (profile.ok && needsDetailsPrompt(profile.profile)) {
     return `/account/details?next=${encodeURIComponent(pathAfterProfilePrompt(destination))}`;
   }
-  await supabase.rpc("accept_my_invites");
+  if (gate.state === "current") await supabase.rpc("accept_my_invites");
   return destination;
 }

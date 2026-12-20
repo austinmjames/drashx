@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { LogIn } from "lucide-react";
 import Link from "next/link";
 import { NotConfigured } from "@/app/components/not-configured";
+import { legalAgreementRevision } from "@/lib/legal";
+import { currentAgreementDocuments } from "@/lib/privacy-publication";
+import { createClient } from "@/lib/supabase/server";
 import { supabaseEnv } from "@/lib/supabase/env";
 import { signupNextPath, signupResultFromQuery } from "@/lib/signup-retry";
 import { RegistrationForm } from "./registration-form";
@@ -16,12 +19,14 @@ export default async function RegisterPage({
   const params = await searchParams;
   const next = signupNextPath(params.next);
   const configured = supabaseEnv().configured;
+  const documents = await currentAgreementDocuments(await createClient());
 
   return (
     <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-6 px-4 py-8 sm:px-6 sm:py-16">
       <h1 className="font-display text-[28px] leading-[1.25] font-semibold">Register</h1>
       {!configured ? <NotConfigured /> : null}
-      <RegistrationForm next={next} configured={configured} initial={signupResultFromQuery(params.error)}/>
+      {documents ? <RegistrationForm next={next} configured={configured} revision={legalAgreementRevision(documents)} initial={signupResultFromQuery(params.error)}/>
+        : <p role="alert">Registration is temporarily unavailable while we verify the current privacy notice.</p>}
       <p className="text-sm leading-6 text-fg-secondary">
         If email confirmation is on, you will get a message before you can log in. An invite
         addressed to this email is accepted after you agree to the current Terms and Privacy

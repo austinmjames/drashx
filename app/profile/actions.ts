@@ -4,7 +4,8 @@ import { redirect } from "next/navigation";
 import sharp from "sharp";
 import { currentUser } from "@/lib/supabase/server";
 import { languageLabel, profileTradition } from "@/lib/profile-options";
-import { PRIVACY_VERSION } from "@/lib/legal";
+import { currentPrivacyPublication, legacyPrivacyVersion } from "@/lib/privacy-publication";
+import { profilePublicationIntent, matchesPublicationChoice, profileColumnUnavailable } from "@/lib/profile-publication-intent.mjs";
 import { httpsProfileUrl, interestKeys } from "@/lib/public-profile";
 
 const fail = (code:string):never => redirect("/profile?error="+code);
@@ -42,23 +43,45 @@ export async function saveProfileDraft(form:FormData) {
       if(image_data.length>180000)fail("image");
     }catch{fail("image");}
   }
-  const published=form.has("published");
-  if(published){
-    if(!public_name||!handle)fail("publish");
+  const profileRows = supabase.from("public_profile_drafts");
+  const withDiscovery = await profileRows.select("published,search_discoverable,updated_at")
+    .eq("user_id",user.id).maybeSingle();
+  const hasDiscovery = !profileColumnUnavailable(withDiscovery.error, "search_discoverable");
+  if (!hasDiscovery && form.has("search_discoverable")) return fail("privacy");
+  const current = hasDiscovery ? withDiscovery : await profileRows
+    .select("published,updated_at").eq("user_id",user.id).maybeSingle();
+  if (current.error) return fail("save");
+  const previous = current.data ? {
+    ...current.data,
+    search_discoverable: !!("search_discoverable" in current.data && current.data.search_discoverable),
+  } : null;
+  const intent = profilePublicationIntent(previous, form.has("published"), form.has("search_discoverable"));
+  if (intent.published && (!public_name || !handle)) return fail("publish");
+  const privacy = intent.expansion ? await currentPrivacyPublication(supabase) : null;
+  if (intent.expansion) {
+    if (!privacy || !matchesPublicationChoice(form, privacy.version)) return fail("privacy");
     const agreement=await supabase.from("legal_acceptances").select("slug").eq("user_id",user.id)
-      .eq("slug","privacy").eq("version",PRIVACY_VERSION).maybeSingle();
-    if(agreement.error||!agreement.data)fail("privacy");
+      .eq("slug","privacy").eq("version",privacy.version).maybeSingle();
+    if(agreement.error||!agreement.data) return fail("privacy");
   }
   const fields = {
     user_id:user.id,public_name,handle:handle||null,bio,status,religion,show_religion:form.has("show_religion"),
-    author_url,organization_name,organization_url,project_titles,show_projects:form.has("show_projects"),denomination,show_denomination:form.has("show_denomination"),interests,primary_language,published,publication_consent_at:published?new Date().toISOString():null,
+    author_url,organization_name,organization_url,project_titles,show_projects:form.has("show_projects"),
+    denomination,show_denomination:form.has("show_denomination"),interests,primary_language,
+    published:intent.published,
+    ...(hasDiscovery ? {search_discoverable:intent.discoverable} : {}),
+    ...(!intent.published ? {publication_consent_at:null} : intent.firstPublication ? {publication_consent_at:new Date().toISOString()} : {}),
     ...(image_data!==undefined?{image_data}:{}),
   };
-  const withDiscovery = await supabase.from("public_profile_drafts")
-    .upsert({...fields,search_discoverable:published && form.has("search_discoverable")},{onConflict:"user_id"});
-  const {error} = !form.has("search_discoverable") && ["42703","PGRST204"].includes(withDiscovery.error?.code ?? "")
-    ? await supabase.from("public_profile_drafts").upsert(fields,{onConflict:"user_id"}) : withDiscovery;
-  if(error)fail(error.code==="23505"?"handle":"save");
+  // UPDATE avoids the BEFORE INSERT publication transition that an UPSERT
+  // would trigger on an ordinary save. A stale profile is never republished.
+  const write = (payload:typeof fields & {publication_privacy_version?:string}) => previous
+    ? profileRows.update(payload).eq("user_id",user.id).eq("updated_at",previous.updated_at).select("user_id").maybeSingle()
+    : profileRows.insert(payload).select("user_id").maybeSingle();
+  const saved = await write(privacy ? {...fields,publication_privacy_version:privacy.version} : fields);
+  const result = privacy?.version === legacyPrivacyVersion && profileColumnUnavailable(saved.error,"publication_privacy_version")
+    ? await write(fields) : saved;
+  if(result.error || !result.data) return fail(result.error?.code==="23505"?"handle":"save");
   redirect("/profile?saved=1");
 }
 
