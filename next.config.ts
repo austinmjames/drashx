@@ -16,6 +16,8 @@ const nextConfig: NextConfig = {
     "/projects/\\[slug\\]/export/pdf": [
       "./data/texts/**/*", "./data/translation-editions/**/*",
       "./node_modules/@sparticuz/chromium/bin/*.br",
+      // Playwright looks up its browser registry at runtime; trace it with this function.
+      "./node_modules/playwright-core/browsers.json",
       "./node_modules/@fontsource/noto-serif*/files/*-400-normal.woff2",
       "./node_modules/@fontsource/noto-serif/files/*-700-normal.woff2",
       "./node_modules/@fontsource/noto-serif*/package.json",
