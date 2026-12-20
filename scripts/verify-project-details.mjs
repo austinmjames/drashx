@@ -17,12 +17,13 @@ const actors = {
 const project = { id: 1, slug: "fixture-project", title: "Fixture Project", description: "Fixture description", owner_id: actors.owner, created_at: "2026-12-13T12:00:00Z" };
 const memberships = new Map([["owner", "owner"], ["editor", "editor"], ["viewer", "viewer"]]);
 const progress = {
-  commentaries: 6, unresolvedReplies: 2,
+  commentaries: 6, unresolvedReplies: 2, articleCount: 3, originalWordCount: 306,
   books: [
     { id: 1, slug: "genesis", title: "Genesis", work: "tanakh", chapter: 1, total: 100, covered: 27, translated: 13 },
     { id: 2, slug: "matthew", title: "Matthew", work: "nt", chapter: 1, total: 33, covered: 0, translated: 0 },
   ],
 };
+let estimateFixture = "normal";
 const pending = [];
 const writes = { title: 0, description: 0, invite: 0, revoke: 0 };
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -54,7 +55,12 @@ const fixture = createServer(async (req, res) => {
     if (entity === "profiles") return send([{ id: actors[actor], full_name: "Fixture collaborator", details_prompted_at: "2026-01-01", reader_prefs: null }]);
     if (entity === "legal_acceptances") return send(["terms", "privacy", "acceptable-use"].map(slug => ({ slug, version: slug === "privacy" ? "2026-12-15.1" : "2026-12-14.2" })));
     if (entity === "project_members") return send(role ? [{ role, project_id: 1, user_id: actors[actor] }] : []);
-    if (entity === "project_progress") { assert.ok(role); return send(progress); }
+    if (entity === "project_progress") {
+      assert.ok(role);
+      if (estimateFixture === "blank") return send({...progress,articleCount:0,originalWordCount:0});
+      if (estimateFixture === "old") return send({commentaries:progress.commentaries,unresolvedReplies:progress.unresolvedReplies,books:progress.books});
+      return send(progress);
+    }
     if (entity === "projects") {
       if (!role) return send([]);
       if (req.method !== "PATCH") return send([project]);
@@ -189,6 +195,48 @@ try {
     assert.equal(await viewerNav.getByRole("button",{name:/My private notebook|Ownership transfer/}).count(),0);
     assert(await viewerNav.getByRole("button",{name:/Resource browser/}).isDisabled());
     console.log("Verified mobile, tablet and desktop navigation, disabled roadmap entries, project access, mobile export link and keyboard dismissal.");
+  } else if (process.argv.includes("--page-estimate-only")) {
+    const phone = await page("owner", 390);
+    await phone.goto(details);
+    await phone.getByRole("heading", {name:"Project progress"}).waitFor({timeout:10000}).catch(error => {console.error("Estimate fixture route:",new URL(phone.url()).pathname); throw error;});
+    const grid = phone.locator("section[aria-labelledby=project-progress] dl");
+    const read = (label) => grid.locator("div").filter({has:phone.getByText(label, {exact:true})}).locator("dd").first().innerText();
+    assert.equal(await read("Articles"),"3");
+    assert.equal(await read("Estimated pages"),"~2");
+    const help = phone.locator("summary").filter({has:phone.getByText("How estimated pages are calculated", {exact:true})});
+    await help.evaluate(summary => summary.scrollIntoView({block:"center", behavior:"instant"}));
+    await phone.waitForFunction(() => {
+      const summary = [...document.querySelectorAll("summary")].find(el => el.textContent?.includes("How estimated pages are calculated"));
+      const rect = summary?.getBoundingClientRect();
+      return history.state?.__NA && rect && Object.keys(summary).some(key=>key.startsWith("__reactFiber")) && summary.contains(document.elementFromPoint(rect.x+rect.width/2,rect.y+rect.height/2));
+    });
+    await phone.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    await help.tap();
+    await phone.getByText(/A 6 × 10-inch book/).waitFor();
+    const hit = await help.boundingBox();
+    assert(hit && hit.width >= 44 && hit.height >= 44);
+    assert.ok(await phone.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
+    await phone.close();
+
+    const desktop = await page("viewer", 1280, true);
+    await desktop.goto(details);
+    const keyHelp = desktop.getByText("How estimated pages are calculated", {exact:true}).locator("..");
+    await keyHelp.focus();
+    await desktop.keyboard.press("Enter");
+    await desktop.getByText(/A 6 × 10-inch book/).waitFor();
+    assert.ok(await desktop.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
+    const stats = desktop.locator("section[aria-labelledby=project-progress] dl");
+    const desktopRead = (label) => stats.locator("div").filter({has:desktop.getByText(label, {exact:true})}).locator("dd").first().innerText();
+    estimateFixture="blank";
+    await desktop.reload();
+    assert.equal(await desktopRead("Articles"),"0");
+    assert.equal(await desktopRead("Estimated pages"),"0");
+    estimateFixture="old";
+    await desktop.reload();
+    assert.equal(await desktopRead("Articles"),"Unavailable");
+    assert.equal(await desktopRead("Estimated pages"),"Unavailable");
+    assert.equal(await keyHelp.count(),0);
+    console.log("Project estimate passed on the real phone and desktop pages, including touch, keyboard, blank and older database responses.");
   } else {
   const toast = (tab, text) => tab.locator("[data-action-toast]").filter({ hasText: text });
   const submit = async (tab, label, busy) => {

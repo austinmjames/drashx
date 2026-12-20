@@ -1,8 +1,9 @@
 "use client";
 
-import { ChevronDown, ChevronRight } from "lucide-react";
+import { ChevronDown, ChevronRight, CircleHelp } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
+import { estimateWordsPerPage, originalProgressTotals } from "@/lib/project-page-estimate";
 import { projectPassageHref } from "@/lib/project-passage";
 import { accountControlClass } from "@/app/components/account-fields";
 
@@ -20,6 +21,8 @@ type BookProgress = {
 };
 
 export type ProjectProgressData = {
+  articleCount?: number;
+  originalWordCount?: number;
   commentaries: number;
   unresolvedReplies: number;
   books: BookProgress[];
@@ -49,6 +52,7 @@ export function ProjectProgress({ progress, slug, startedAt }: {
   const date = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "UTC" })
     .format(new Date(startedAt));
   const covered = progress?.books.reduce((sum, book) => sum + book.covered, 0) ?? 0;
+  const {articles, pages} = originalProgressTotals(progress);
   const [sortOrder, setSortOrder] = useState<"canon" | "progress">("canon");
   const activeBooks = progress?.books.filter(book => book.translated > 0 || book.covered > 0 || book.hasArticles) ?? [];
   const works = new Map<string, BookProgress[]>();
@@ -65,18 +69,40 @@ export function ProjectProgress({ progress, slug, startedAt }: {
   return (
     <section aria-labelledby="project-progress" className="space-y-4">
       <h2 id="project-progress" className="text-xl font-medium">Project progress</h2>
-      <dl className="grid grid-cols-2 gap-2 rounded-3xl bg-md-surface-container p-4 sm:grid-cols-4">
+      <dl className="grid grid-cols-2 gap-2 rounded-3xl bg-md-surface-container p-4 sm:grid-cols-3">
         {([
           ["Started", <time key="started" dateTime={startedAt}>{date}</time>],
           ["Verses covered", progress ? formatNumber.format(covered) : "Unavailable"],
           ["Commentary entries", progress ? formatNumber.format(progress.commentaries) : "Unavailable"],
           ["Unresolved replies", progress ? formatNumber.format(progress.unresolvedReplies) : "Unavailable"],
+          ["Articles", articles === null ? "Unavailable" : formatNumber.format(articles)],
         ] as const).map(([label, value]) => (
           <div key={label} className="px-2 py-1">
             <dt className="text-sm text-fg-secondary">{label}</dt>
             <dd className="mt-1 break-words text-lg font-medium tabular-nums">{value}</dd>
           </div>
         ))}
+        <div className="px-2 py-1">
+          <dt className="text-sm text-fg-secondary">Estimated pages</dt>
+          <dd className="mt-1 break-words text-lg font-medium tabular-nums">
+            {pages === null ? "Unavailable" : pages === 0 ? "0" : `~${formatNumber.format(pages)}`}
+          </dd>
+          {pages !== null && (
+            <dd className="mt-1">
+              <details>
+                <summary className="flex min-h-11 w-fit min-w-11 cursor-pointer list-none items-center justify-center rounded-full outline-focus-ring focus-visible:outline-2 [&::-webkit-details-marker]:hidden">
+                  <CircleHelp aria-hidden="true" className="size-5" />
+                  <span className="sr-only">How estimated pages are calculated</span>
+                </summary>
+                <p className="text-sm text-fg-secondary">
+                  A 6 × 10-inch book at about {estimateWordsPerPage} words per page, rounded up. Counts article
+                  and commentary text and edited verse translations. Excludes untouched verses, replies and
+                  other print matter. Formatting can change the final length.
+                </p>
+              </details>
+            </dd>
+          )}
+        </div>
       </dl>
       {!progress ? (
         <p className="text-sm text-fg-secondary">Coverage and reply counts could not load. Refresh to try again.</p>
