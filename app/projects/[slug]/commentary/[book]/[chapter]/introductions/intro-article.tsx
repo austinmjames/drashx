@@ -6,6 +6,7 @@ import { MessageSquarePlus, Pencil, Trash2 } from "lucide-react";
 import { accountButtonClass, accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
 import { StatusNotice } from "@/app/components/status-notice";
 import { showActionToast } from "@/app/components/action-toast";
+import type { WritingGoalScope } from "@/lib/writing-goal";
 import { IntroEditor } from "./intro-editor";
 import type { Article, Note } from "./data";
 
@@ -38,8 +39,8 @@ function NoteForm({save, parent, quote, done}: {save:Save; parent?:number; quote
   </form>;
 }
 
-export function IntroArticle({article, children, notes, me, save, remove, addNote, initialEdit=false}: {
-  initialEdit?:boolean; article: Article; children:ReactNode; notes:Note[]; me:string; save?:Save; remove?:()=>Promise<Result>; addNote?:Save;
+export function IntroArticle({article, children, notes, me, goalScope, save, remove, addNote, initialEdit=false}: {
+  initialEdit?:boolean; goalScope:WritingGoalScope; article: Article; children:ReactNode; notes:Note[]; me:string; save?:Save; remove?:()=>Promise<Result>; addNote?:Save;
 }) {
   const router=useRouter();
   const [edit,setEdit]=useState(initialEdit);
@@ -71,7 +72,7 @@ export function IntroArticle({article, children, notes, me, save, remove, addNot
       }catch{setError("The article could not be deleted.");}
     });
   }
-  if(edit && save)return <IntroEditor title={article.title??""} hideTitle={article.hide_title} document={article.body_doc??undefined} save={save} onCancel={()=>setEdit(false)}/>;
+  if(edit && save)return <IntroEditor goalScope={goalScope} title={article.title??""} hideTitle={article.hide_title} document={article.body_doc??undefined} save={save} onCancel={()=>setEdit(false)}/>;
   const roots=notes.filter(n=>n.parent_id===null);
   return <div className="grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(17rem,0.55fr)]">
     <div className="grid min-w-0 content-start gap-4">

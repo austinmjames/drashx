@@ -140,6 +140,7 @@ async function testKeyboardSkip(page) {
   assert.equal(await page.evaluate(() => !!document.activeElement?.closest("main, [role='main']")), true, await page.evaluate(() => location.pathname + ": " + document.activeElement?.tagName + " " + document.activeElement?.getAttribute("href") + " " + document.activeElement?.getAttribute("aria-label")));
 }
 
+const writingGoalsOnly = process.argv.includes("--writing-goals");
 const passageLabelsOnly = process.env.DRASHX_PASSAGE_LABELS_ONLY === "1";
 let browser;
 try {
@@ -277,7 +278,7 @@ try {
       await context.close();
     }
   } else {
-  if (!focusOnly && !passageLabelsOnly) for (const [width, colorScheme] of [[320, "light"], [1280, "dark"]]) {
+  if (!focusOnly && !passageLabelsOnly && !writingGoalsOnly) for (const [width, colorScheme] of [[320, "light"], [1280, "dark"]]) {
     const context = await browser.newContext({ viewport: { width, height: 900 }, colorScheme });
     const page = await context.newPage();
     for (const path of ["/help/user-guide", "/read/genesis/1"]) {
@@ -298,7 +299,7 @@ try {
   }
   const route = base + "/projects/" + project.slug + "/commentary/genesis/1";
   for (const [width, id] of [[390, editor], [1280, editor], [1280, viewer]]) {
-    const context = await browser.newContext({ viewport: { width, height: 900 }, hasTouch: width < 768, reducedMotion: "reduce" });
+    const context = await browser.newContext({ viewport: { width, height: 900 }, hasTouch: width < 768, reducedMotion: "reduce", colorScheme: width < 768 ? "light" : "dark" });
     await context.addCookies([{ name: "sb-127-auth-token", value: session(id), url: base }]);
     const page = await context.newPage();
     page.setDefaultTimeout(12000);
@@ -306,7 +307,7 @@ try {
     page.on("pageerror", error => pageErrors.push(error.message));
     await page.goto(route);
     await page.getByRole("button", { name: "Open commentary for Genesis 1:1", exact: true }).waitFor();
-    if (!focusOnly && !passageLabelsOnly) await testKeyboardSkip(page);
+    if (!focusOnly && !passageLabelsOnly && !writingGoalsOnly) await testKeyboardSkip(page);
     else {
       // Wait for the reader client effect without waiting for long-lived realtime requests.
       await page.waitForFunction(() => {
@@ -325,6 +326,14 @@ try {
       assert.equal(await page.locator("[data-commentary-insert]:visible").count(), 0);
       assert.ok((await visibleList()).length > 0);
       assert.equal(await page.getByRole("button",{name:"Reference article",exact:true}).count(),0);
+      if (writingGoalsOnly) {
+        assert.equal(await page.getByText("Writing goal", {exact:true}).count(), 0);
+        await page.goto(route + "/introductions/new?scope=chapter");
+        await page.getByRole("heading", {name:"We couldn’t find that page",exact:true}).waitFor();
+        assert.equal(await page.getByText("Writing goal", {exact:true}).count(), 0);
+        await context.close();
+        continue;
+      }
       if (passageLabelsOnly) {
         assert.equal(await page.getByRole("button", { name:/^Edit translation for/ }).count(), 0);
         await context.close();
@@ -429,6 +438,55 @@ try {
     }
     await verse(3);
     await compose(page.getByRole("button",{name:"Add commentary",exact:true}),"Unsaved אור · λόγος","Genesis 1:3");
+    if (writingGoalsOnly) {
+      const count = editorPane.locator("[data-writing-word-count]");
+      const goal = editorPane.getByText("Writing goal", {exact:true});
+      const findCount = expected => count.and(page.getByText(expected,{exact:true})).waitFor();
+      await findCount("3 words");
+      const target = await goal.boundingBox();
+      assert(target && target.height >= 44);
+      if (width < 768) await goal.tap(); else { await goal.focus(); await goal.press("Enter"); }
+      const goalInput = editorPane.getByRole("textbox",{name:"Target words per commentary note"});
+      await goalInput.fill("2.5");
+      await goalInput.press("Enter");
+      await editorPane.getByRole("alert").getByText("Enter a whole number from 1 to 100,000.").waitFor();
+      await goalInput.fill("3");
+      await goalInput.press("Enter");
+      await findCount("3 / 3 words");
+      await editorPane.getByText("Goal reached",{exact:true}).waitFor();
+      assert.equal(await goal.evaluate(e=>document.activeElement===e),true);
+      assert.equal(inserts.some(row=>row.p_verse===3),false);
+      await goal.click();
+      await goalInput.fill("4");
+      await goalInput.press("Escape");
+      assert.equal(await goal.evaluate(e=>e.parentElement.open),false);
+      assert.equal(await editorPane.isVisible(),true);
+      await editorPane.getByRole("textbox",{name:"Title",exact:true}).fill("Draft title");
+      await findCount("3 / 3 words");
+      await page.waitForFunction(key=>window.sessionStorage.getItem(key)?.includes("Draft title"),pendingDraftKey);
+      await reloadDraft();
+      await editorPane.getByRole("button",{name:"Recover draft",exact:true}).click();
+      await findCount("3 / 3 words");
+      await goal.click();
+      await editorPane.getByRole("button",{name:"Clear goal",exact:true}).click();
+      await findCount("3 words");
+      const separate = await context.newPage();
+      await separate.goto(route+"/introductions/new?scope=chapter");
+      const article = separate.getByRole("textbox",{name:"Article text",exact:true});
+      await article.fill("Another אור λόγος");
+      await separate.getByText("3 words",{exact:true}).waitFor();
+      await separate.getByText("Writing goal",{exact:true}).click();
+      await separate.getByRole("textbox",{name:"Target words per article"}).fill("5");
+      await separate.getByRole("button",{name:"Set goal",exact:true}).click();
+      await separate.getByText("3 / 5 words",{exact:true}).waitFor();
+      assert.equal(await separate.evaluate(()=>document.documentElement.scrollWidth > innerWidth),false);
+      await separate.close();
+      await findCount("3 words");
+      assert.deepEqual(pageErrors,[]);
+      console.log(width+"px: writing counts, private separate goals and commentary draft recovery passed");
+      await context.close();
+      continue;
+    }
     await editorPane.getByRole("textbox",{name:"Title",exact:true}).fill("Draft title");
     await page.waitForFunction(key=>window.sessionStorage.getItem(key)?.includes("Draft title"),pendingDraftKey);
     await reloadDraft();
