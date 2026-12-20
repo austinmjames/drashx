@@ -109,14 +109,14 @@ export async function updateProjectVerseNumbering(slug: string, formData: FormDa
   const href = `/projects/${encodeURIComponent(slug)}`;
   const { supabase, userId } = await requireEditorClient();
   const numbering = parseVerseNumbering(formData.get("numbering"));
-  if (!numbering) redirect(`${href}?numberingError=invalid`);
+  if (!numbering) redirect(`${href}?tab=settings&numberingError=invalid`);
   const { data: project } = await supabase.from("projects").select("id,owner_id").eq("slug", slug).maybeSingle();
-  if (!project || project.owner_id !== userId) redirect(`${href}?numberingError=forbidden`);
+  if (!project || project.owner_id !== userId) redirect(`${href}?tab=settings&numberingError=forbidden`);
   const { data, error } = await supabase.from("project_verse_numbering")
     .upsert({ project_id: project.id, numbering }).select("project_id").maybeSingle();
-  if (error || !data) redirect(`${href}?numberingError=save`);
+  if (error || !data) redirect(`${href}?tab=settings&numberingError=save`);
   revalidatePath("/", "layout");
-  redirect(`${href}?numberingSaved=1`);
+  redirect(`${href}?tab=settings&numberingSaved=1`);
 }
 
 export async function inviteMember(formData: FormData) {
@@ -125,30 +125,30 @@ export async function inviteMember(formData: FormData) {
   const access = parseProjectAccess(formData, { allowAdmin: granularAccess });
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || !access
     || (!granularAccess && access.access_level !== "read_only" && access.access_level !== "full_editor")) {
-    redirect(`${path}?inviteError=invalid&inviteFailed=1#project-invites`);
+    redirect(`${path}?tab=people&inviteError=invalid&inviteFailed=1#project-invites`);
   }
 
   const { data: invite, error } = await supabase.from("project_invites")
     .insert({ project_id: projectId, email, invited_by: userId, ...(granularAccess ? access : { role: access.role }) })
     .select("id").single();
-  if (error?.code === "23505") redirect(`${path}?inviteError=duplicate&inviteFailed=1#project-invites`);
-  if (error || !invite) redirect(`${path}?inviteError=create&inviteFailed=1#project-invites`);
+  if (error?.code === "23505") redirect(`${path}?tab=people&inviteError=duplicate&inviteFailed=1#project-invites`);
+  if (error || !invite) redirect(`${path}?tab=people&inviteError=create&inviteFailed=1#project-invites`);
 
   revalidatePath(path);
-  redirect(`${path}?inviteCreated=1#project-invites`);
+  redirect(`${path}?tab=people&inviteCreated=1#project-invites`);
 }
 
 export async function revokeInvite(formData: FormData) {
   const { supabase, projectId, path } = await requireAccessOwner(formData);
   const inviteId = String(formData.get("inviteId") ?? "");
-  if (!/^[1-9]\d*$/.test(inviteId)) redirect(`${path}?inviteError=revoke&inviteFailed=1#project-invites`);
+  if (!/^[1-9]\d*$/.test(inviteId)) redirect(`${path}?tab=people&inviteError=revoke&inviteFailed=1#project-invites`);
 
   const { data: revoked, error } = await supabase.from("project_invites").delete()
     .eq("id", inviteId).eq("project_id", projectId).is("accepted_at", null).select("id").maybeSingle();
-  if (error || !revoked) redirect(`${path}?inviteError=revoke&inviteFailed=1#project-invites`);
+  if (error || !revoked) redirect(`${path}?tab=people&inviteError=revoke&inviteFailed=1#project-invites`);
 
   revalidatePath(path);
-  redirect(`${path}?inviteRevoked=1#project-invites`);
+  redirect(`${path}?tab=people&inviteRevoked=1#project-invites`);
 }
 
 export async function changeMemberRole(formData: FormData) {
@@ -157,25 +157,25 @@ export async function changeMemberRole(formData: FormData) {
   const access = parseProjectAccess(formData, { allowAdmin: granularAccess });
   if (!userId || userId === ownerId || !access
     || (!granularAccess && access.access_level !== "read_only" && access.access_level !== "full_editor")) {
-    redirect(`${path}?error=role&memberFailed=1#project-people`);
+    redirect(`${path}?tab=people&error=role&memberFailed=1#project-people`);
   }
 
   const { data, error } = await supabase.from("project_members")
     .update(granularAccess ? access : { role: access.role })
     .eq("project_id", projectId).eq("user_id", userId).neq("role", "owner").select("user_id").maybeSingle();
-  if (error || !data) redirect(`${path}?error=member-save&memberFailed=1#project-people`);
+  if (error || !data) redirect(`${path}?tab=people&error=member-save&memberFailed=1#project-people`);
   revalidatePath(path);
-  redirect(`${path}?accessSaved=1#project-people`);
+  redirect(`${path}?tab=people&accessSaved=1#project-people`);
 }
 
 export async function removeMember(formData: FormData) {
   const { supabase, userId: ownerId, projectId, path } = await requireAccessOwner(formData);
   const userId = String(formData.get("userId") ?? "");
-  if (!userId || userId === ownerId) redirect(`${path}?error=member-save&memberFailed=1#project-people`);
+  if (!userId || userId === ownerId) redirect(`${path}?tab=people&error=member-save&memberFailed=1#project-people`);
 
   const { data, error } = await supabase.from("project_members").delete()
     .eq("project_id", projectId).eq("user_id", userId).neq("role", "owner").select("user_id").maybeSingle();
-  if (error || !data) redirect(`${path}?error=member-save&memberFailed=1#project-people`);
+  if (error || !data) redirect(`${path}?tab=people&error=member-save&memberFailed=1#project-people`);
   revalidatePath(path);
-  redirect(`${path}?memberRemoved=1#project-people`);
+  redirect(`${path}?tab=people&memberRemoved=1#project-people`);
 }

@@ -9,7 +9,7 @@ import { ProFeaturePrompts } from "@/app/projects/pro-feature-prompts";
 import { ProjectLoading } from "@/app/components/project-loading";
 import { RedirectErrorToast, RedirectSuccessToast } from "@/app/components/action-toast";
 import { StatusNotice } from "@/app/components/status-notice";
-import { ArrowLeft, BookOpen, ChevronDown, FileDown, Settings2, UserPlus, Users } from "lucide-react";
+import { ArrowLeft, BookOpen, ChevronDown, FileDown, FolderOpen, History, Lock, Settings2, Shield, Trash2, UserPlus, Users } from "lucide-react";
 import { accountButtonClass, accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
@@ -33,6 +33,13 @@ import { supabaseEnv } from "@/lib/supabase/env";
 import { currentUser } from "@/lib/supabase/server";
 
 const fieldClass = accountControlClass;
+const projectSections = [
+  { id: "details", label: "Basic details", icon: FolderOpen },
+  { id: "people", label: "Manage users", icon: Users },
+  { id: "settings", label: "Settings", icon: Settings2 },
+] as const;
+const tabClass = "inline-flex min-h-11 min-w-0 items-center justify-center gap-1.5 rounded-full px-2 text-center text-xs font-medium focus-visible:outline-2 focus-visible:outline-focus-ring sm:gap-2 sm:px-4 sm:text-sm";
+
 const sectionToggleClass = "flex min-h-12 cursor-pointer list-none items-center gap-3 rounded-2xl px-4 py-2 text-sm font-medium focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus-ring [&::-webkit-details-marker]:hidden";
 
 type MemberSummary = { user_id: string; role: string; access_level?: unknown; permissions?: unknown };
@@ -61,6 +68,7 @@ async function ProjectDetail({
 }) {
   const { slug } = await params;
   const query = await searchParams;
+  const activeSection = projectSections.find(section => section.id === query.tab)?.id ?? "details";
   if (!supabaseEnv().configured) {
     return (
       <main className="mx-auto w-full max-w-2xl px-6 py-16">
@@ -84,16 +92,17 @@ async function ProjectDetail({
   if (!membership) notFound();
 
   const role = membership.role as string;
-  const { level, canEditProject: canEdit, isOwner } = projectAccessFor(membership);
+  const { level, canEditProject: canEdit, isOwner, allows } = projectAccessFor(membership);
+  const mayWrite = allows("add_commentary") || allows("edit_translation");
 
   const [{ data: members }, { data: invites, error: inviteLoadError }, { data: progress, error: progressError }, { data: memberIcons }] = await Promise.all([
-    supabase.from("project_members").select(granularAccess ? "user_id, role, access_level, permissions" : "user_id, role").eq("project_id", project.id).overrideTypes<MemberSummary[], { merge: false }>(),
-    isOwner
+    activeSection === "people" ? supabase.from("project_members").select(granularAccess ? "user_id, role, access_level, permissions" : "user_id, role").eq("project_id", project.id).overrideTypes<MemberSummary[], { merge: false }>() : Promise.resolve({ data: [] }),
+    isOwner && activeSection === "people"
       ? supabase.from("project_invites").select(granularAccess ? "id, email, role, token, expires_at, access_level" : "id, email, role, token, expires_at")
           .eq("project_id", project.id).is("accepted_at", null).order("created_at", { ascending: false }).overrideTypes<InviteSummary[], { merge: false }>()
       : Promise.resolve({ data: [], error: null }),
-    supabase.rpc("project_progress", { p_project_id: project.id }),
-    isOwner ? supabase.rpc("studio_member_icons", { p_project: project.id }) : Promise.resolve({ data: [] }),
+    activeSection === "details" ? supabase.rpc("project_progress", { p_project_id: project.id }) : Promise.resolve({ data: null, error: null }),
+    isOwner && activeSection === "people" ? supabase.rpc("studio_member_icons", { p_project: project.id }) : Promise.resolve({ data: [] }),
   ]);
   const initials = new Map((memberIcons ?? []).map((member: { user_id: string; initials: string }) => [member.user_id, member.initials]));
 
@@ -106,8 +115,9 @@ async function ProjectDetail({
     : null
   );
   const openInvites = Boolean(inviteNotice || query.inviteCreated === "1" || query.inviteRevoked === "1");
-  const translationSettings = await readProjectTranslationSettings(supabase,project.id);
-  const numbering = await readProjectVerseNumbering(supabase, project.id);
+  const [translationSettings, numbering] = activeSection === "settings"
+    ? await Promise.all([readProjectTranslationSettings(supabase, project.id), readProjectVerseNumbering(supabase, project.id)])
+    : [null, null];
   const error = typeof query.error === "string" ? query.error : "";
   const projectError = error === "forbidden" ? "You do not have edit access for that change."
     : error === "invalid" ? "Enter a project name."
@@ -130,11 +140,11 @@ async function ProjectDetail({
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <Link className={accountButtonClass} href={projectPassageHref(slug, "genesis", 1)}>
-              <BookOpen aria-hidden="true" className="size-4 shrink-0" /> Open reader
+              <BookOpen aria-hidden="true" className="size-4 shrink-0" /> Open editor
             </Link>
             <div className="hidden md:block">
               <Link href={`/projects/${slug}/export`} className={accountSecondaryButtonClass}>
-                <FileDown aria-hidden="true" className="size-4 shrink-0" /> Export PDF
+                <FileDown aria-hidden="true" className="size-4 shrink-0" /> Export
               </Link>
             </div>
           </div>
@@ -142,6 +152,19 @@ async function ProjectDetail({
         {project.description ? <p dir="auto" className="max-w-prose whitespace-pre-wrap text-sm leading-6 text-fg-secondary [overflow-wrap:anywhere]">{project.description}</p> : null}
       </header>
 
+      <nav aria-label="Project details sections" className="grid grid-cols-[1.1fr_1.15fr_0.85fr] gap-1 rounded-2xl bg-md-surface-container p-1 sm:flex sm:w-fit sm:rounded-full">
+        {projectSections.map(({ id, label, icon: Icon }) => (
+          <Link key={id} href={`/projects/${encodeURIComponent(slug)}?tab=${id}`} scroll={false}
+            aria-current={activeSection === id ? "page" : undefined}
+            className={`${tabClass} ${activeSection === id ? "bg-md-secondary-container text-md-on-secondary-container" : "text-fg-secondary hover:bg-md-surface-high"}`}>
+            <Icon aria-hidden="true" className="size-4 shrink-0" />
+            <span>{label}</span>
+          </Link>
+        ))}
+      </nav>
+
+      {activeSection === "details" ? (
+        <section id="project-details" aria-label="Basic details" className="grid min-w-0 gap-4">
       {error && !memberError ? (
         <StatusNotice tone="error">{projectError}</StatusNotice>
       ) : query.renamed === "1" && canEdit ? (
@@ -158,17 +181,13 @@ async function ProjectDetail({
         slug={project.slug}
       />
 
-      <details
-        open={Boolean((error && !memberError) || query.translation || query.numberingError || query.numberingSaved) || undefined}
-        className="group/settings rounded-2xl bg-md-surface-container"
-      >
-        <summary className={sectionToggleClass}>
-          <Settings2 aria-hidden="true" className="size-5 shrink-0" />
-          <span className="flex-1">Project settings</span>
-          <ChevronDown aria-hidden="true" className="size-4 shrink-0 group-open/settings:rotate-180" />
-        </summary>
-        <div className="grid min-w-0 gap-5 border-t border-border-subtle px-4 pb-4 pt-4">
-          {canEdit ? (
+          {canEdit && <details open={Boolean(error && !memberError) || undefined} className="group rounded-2xl bg-md-surface-container">
+            <summary className={sectionToggleClass}>
+              <FolderOpen aria-hidden="true" className="size-5 shrink-0" />
+              <span className="flex-1">Edit project details</span>
+              <ChevronDown aria-hidden="true" className="size-4 shrink-0 group-open:rotate-180" />
+            </summary>
+            <div className="border-t border-border-subtle p-4">
             <div className="grid min-w-0 gap-4 sm:grid-cols-2">
               <form action={renameProject} className="flex min-w-0 flex-col items-start gap-3">
                 <input type="hidden" name="slug" value={project.slug} />
@@ -187,10 +206,19 @@ async function ProjectDetail({
                 <PendingSubmitButton pendingLabel="Saving description…" className={accountSecondaryButtonClass}>Save description</PendingSubmitButton>
               </form>
             </div>
-          ) : null}
+            </div>
+          </details>}
+          <ProFeaturePrompts complimentaryPro={hasComplimentaryProjectPro(user, project.owner_id, role)} />
+        </section>
+      ) : null}
+
+      {activeSection === "settings" ? (
+        <section id="project-settings" aria-labelledby="project-settings-heading" className="grid min-w-0 scroll-mt-24 gap-4">
+          <h2 id="project-settings-heading" className="text-lg font-medium">Settings</h2>
+          <div className="rounded-2xl bg-md-surface-container p-4">
           <div className="grid min-w-0 gap-5 sm:grid-cols-2">
             {translationSettings && <TranslationSettings slug={slug} settings={translationSettings} owner={isOwner} result={query.translation} />}
-            <section aria-labelledby="numbering-title" className="grid content-start gap-2">
+            {numbering ? <section aria-labelledby="numbering-title" className="grid content-start gap-2">
               <h2 id="numbering-title" className="font-semibold">Verse numbering</h2>
               <p id="numbering-description" className="text-sm text-fg-secondary">Shared by everyone in this project. Changing it won’t move your writing or break saved links.</p>
               {query.numberingError && <StatusNotice tone="error">{query.numberingError === "forbidden"
@@ -202,10 +230,26 @@ async function ProjectDetail({
                 </select>
                 <PendingSubmitButton className={accountSecondaryButtonClass} pendingLabel="Saving verse numbering…">Save verse numbering</PendingSubmitButton>
               </form> : <p className="text-sm">{verseNumberingName(numbering.value)}</p>}
-            </section>
+            </section> : null}
           </div>
-        </div>
-      </details>
+          </div>
+          {(mayWrite || isOwner) && <ul className="divide-y divide-border-subtle overflow-hidden rounded-2xl bg-md-surface-container">
+            {[
+              ...(mayWrite ? [{label:"Revision history",Icon:History}] : []),
+              ...(isOwner ? [{label:"Transfer ownership",Icon:Shield},{label:"Delete project",Icon:Trash2}] : []),
+            ].map(({label,Icon})=><li key={label}>
+              <button type="button" disabled title={`${label} unavailable`} aria-label={`${label} unavailable`}
+                className="flex min-h-12 w-full cursor-not-allowed items-center gap-3 px-4 py-2 text-start text-sm text-fg-secondary">
+                <Icon aria-hidden="true" className="size-4 shrink-0"/>
+                <span className="flex-1">{label}</span>
+                <Lock aria-hidden="true" className="size-3.5 shrink-0"/>
+              </button>
+            </li>)}
+          </ul>}
+        </section>
+      ) : null}
+
+      {activeSection === "people" ? <div className="grid min-w-0 gap-4">
       <section id="project-people" aria-labelledby="project-people-heading" className="flex scroll-mt-24 flex-col gap-2">
         <h2 id="project-people-heading" className="flex items-center gap-2 text-sm font-semibold"><Users aria-hidden="true" className="size-5 shrink-0" /> People</h2>
         {memberError ? (
@@ -312,7 +356,7 @@ async function ProjectDetail({
           </div>
         </details>
       ) : null}
-      <ProFeaturePrompts complimentaryPro={hasComplimentaryProjectPro(user, project.owner_id, role)} />
+      </div> : null}
     </main>
   );
 }

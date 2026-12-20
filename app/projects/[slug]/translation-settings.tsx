@@ -10,14 +10,14 @@ async function chooseTranslation(slug: string, form: FormData) {
   "use server";
   const href = `/projects/${encodeURIComponent(slug)}`;
   const choice = parseProjectTranslationBase(form.get("edition"));
-  if (!choice) redirect(href + "?translation=error#project-translation");
+  if (!choice) redirect(href + "?tab=settings&translation=error#project-translation");
   const { supabase, user } = await currentUser();
   if (!supabase || !user) redirect("/login?next=" + encodeURIComponent(href));
   const { data: project } = await supabase.from("projects").select("id").eq("slug", slug).maybeSingle();
   if (!project) redirect("/projects");
   const { data, error } = await supabase.rpc("choose_project_translation", { p_project: project.id, p_edition: choice });
   revalidatePath(href);
-  redirect(href + `?translation=${error ? "error" : data ? "saved" : "locked"}#project-translation`);
+  redirect(href + `?tab=settings&translation=${error ? "error" : data ? "saved" : "locked"}#project-translation`);
 }
 
 export function TranslationSettings({ slug, settings, owner, result }: {

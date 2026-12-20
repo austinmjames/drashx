@@ -143,11 +143,11 @@ try {
   owner.setDefaultTimeout(15_000);
   const editor = await page("editor", 1280, true);
   editor.setDefaultTimeout(15_000);
-  await editor.goto(details);
+  await editor.goto(details + "?tab=people");
   const editorPeople = editor.getByRole("region",{name:"People"});
-  await editorPeople.getByText("Editor (you)",{exact:true}).waitFor();
+  await editorPeople.getByText("You",{exact:true}).waitFor();
   assert.equal(await editorPeople.getByText("Manage access",{exact:false}).count(),0);
-  await owner.goto(details);
+  await owner.goto(details + "?tab=people");
   const people = owner.getByRole("region",{name:"People"});
   const row = people.getByRole("listitem").filter({has: owner.getByText("Editor",{exact:true}).and(owner.locator("span"))});
   await row.locator("summary").tap();
@@ -159,7 +159,7 @@ try {
   assert.equal(await row.count(),0);
   assert.ok(await people.getByText("Viewer",{exact:true}).and(owner.locator("span")).isVisible());
   await editor.reload();
-  await editor.getByText("This page could not be found.",{exact:true}).waitFor();
+  await editor.getByRole("heading",{name:"We couldn’t find that page",exact:true}).waitFor();
   assert.equal(await editor.getByRole("heading",{name:project.title,exact:true}).count(),0);
   console.log("Owner removal updated the mobile roster and the former editor lost desktop project access.");
 } finally {
