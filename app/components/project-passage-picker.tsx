@@ -1,7 +1,7 @@
 "use client";
 
 import { Check, ChevronDown, Ellipsis, FolderOpen, FolderPlus, LayoutList } from "lucide-react";
-import Link from "next/link";
+import { GuardedWorkspaceLink } from "./guarded-workspace-link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { PROJECT_READER_SELECTION, projectCreationHref, projectPassageHref, type ReaderProject } from "@/lib/project-passage";
@@ -74,29 +74,29 @@ export function ProjectPassagePicker({ projects }: { projects: ReaderProject[] }
         const detailLabel = `View details for ${item.title}${(titleCounts.get(item.title) ?? 0) > 1 ? ` (${item.slug})` : ""}`;
         return (
           <div key={item.slug} className="flex min-w-0 items-center gap-1">
-            <Link
+            <GuardedWorkspaceLink
               href={current ? projectPassageHref(item.slug, current.book, current.chapter, current.verse) : projectPassageHref(item.slug, "genesis", 1)}
-              aria-current={item.slug === projectSlug ? "page" : undefined} className={`${choice} flex-1`} onClick={() => setOpen(false)}>
+              aria-current={item.slug === projectSlug ? "page" : undefined} className={`${choice} flex-1`} onNavigate={() => setOpen(false)}>
               <FolderOpen className="size-4 shrink-0" aria-hidden="true" strokeWidth={1.5} />
               <span className="min-w-0 flex-1 wrap-anywhere">{item.title}</span>
               {item.slug === projectSlug && <Check className="size-4 shrink-0" aria-hidden="true" />}
-            </Link>
-            <Link href={`/projects/${encodeURIComponent(item.slug)}`}
+            </GuardedWorkspaceLink>
+            <GuardedWorkspaceLink href={`/projects/${encodeURIComponent(item.slug)}`}
               aria-label={detailLabel} title={detailLabel}
               className={`${choice} min-w-11 shrink-0 justify-center rounded-full px-0`}
-              onClick={() => setOpen(false)}>
+              onNavigate={() => setOpen(false)}>
               <Ellipsis className="size-5" aria-hidden="true" />
-            </Link>
+            </GuardedWorkspaceLink>
           </div>
         );
       })}
       <div className="grid gap-1 border-t border-border-subtle pt-1">
-        <Link href={projectCreationHref(current)} className={choice} onClick={() => setOpen(false)}>
+        <GuardedWorkspaceLink href={projectCreationHref(current)} className={choice} onNavigate={() => setOpen(false)}>
           <FolderPlus className="size-4 shrink-0" aria-hidden="true" strokeWidth={1.5} /> Create project
-        </Link>
-        <Link href="/projects" className={choice} onClick={() => setOpen(false)}>
+        </GuardedWorkspaceLink>
+        <GuardedWorkspaceLink href="/projects" className={choice} onNavigate={() => setOpen(false)}>
           <LayoutList className="size-4 shrink-0" aria-hidden="true" strokeWidth={1.5} /> All projects
-        </Link>
+        </GuardedWorkspaceLink>
       </div>
     </div>}
   </div>;

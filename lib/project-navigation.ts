@@ -1,6 +1,6 @@
 import { projectPassageHref } from "./project-passage";
 
-export type ProjectDestinationId = "reader" | "articles" | "research" | "library" | "resources" | "notebook" | "overview" | "export";
+export type ProjectDestinationId = "reader" | "articles" | "research" | "resources" | "notebook" | "overview" | "export";
 export type ProjectDestination = {
   id: ProjectDestinationId;
   label: string;
@@ -30,7 +30,6 @@ export function projectNavigationGroups({slug, pathname, articlesOpen = false, v
   ];
   if (canPublish) primary.push({id:"export",label:"Export",href:root+"/export",current:pathname===root+"/export"});
   const research: ProjectDestination[] = [
-    {id:"library",label:"Texts",href:"/browse"},
     {id:"resources",label:"Resources"},
   ];
   if (mayWrite) research.push({id:"notebook",label:"Notebook"});

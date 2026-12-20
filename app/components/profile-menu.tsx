@@ -3,7 +3,7 @@
 import { clearCommentaryDraftsOnSignOut } from "@/lib/commentary-draft";
 
 import { LogOut, SlidersHorizontal, User, X } from "lucide-react";
-import Link from "next/link";
+import { confirmWorkspaceNavigation, GuardedWorkspaceLink } from "./guarded-workspace-link";
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { ProfileInitials } from "@/app/components/account-fields";
@@ -28,9 +28,10 @@ function usePhone(): boolean {
  * Profile, Settings, and Log out. Phones open a bottom sheet. Wider screens
  * get a menu under the initials button.
  */
-export function ProfileMenu({ fullName, email }: { fullName: string | null; email: string | null }) {
+export function ProfileMenu({ fullName, email, rail = false, compact = false }: { fullName: string | null; email: string | null; rail?: boolean; compact?: boolean }) {
   const phone = usePhone();
   const [open, setOpen] = useState(false);
+  const [railPosition, setRailPosition] = useState<{ top: number; left?: number; right?: number }>();
   const triggerRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const menuId = useId();
@@ -94,15 +95,18 @@ export function ProfileMenu({ fullName, email }: { fullName: string | null; emai
 
   const actions = (
     <div className="flex flex-col py-1">
-      <Link href="/profile" className={itemClass} onClick={close}>
+      <GuardedWorkspaceLink href="/profile" className={itemClass} onNavigate={close}>
         <User className="size-4" strokeWidth={1.5} aria-hidden />
         Profile
-      </Link>
-      <Link href="/settings" className={itemClass} onClick={close}>
+      </GuardedWorkspaceLink>
+      <GuardedWorkspaceLink href="/settings" className={itemClass} onNavigate={close}>
         <SlidersHorizontal className="size-4" strokeWidth={1.5} aria-hidden />
         Settings
-      </Link>
-      <form action="/auth/sign-out" method="post" onSubmit={clearCommentaryDraftsOnSignOut}>
+      </GuardedWorkspaceLink>
+      <form action="/auth/sign-out" method="post" onSubmit={event => {
+        if (!confirmWorkspaceNavigation()) { event.preventDefault(); return; }
+        clearCommentaryDraftsOnSignOut();
+      }}>
         <button type="submit" className={itemClass}>
           <LogOut className="size-4" strokeWidth={1.5} aria-hidden />
           Log out
@@ -119,10 +123,17 @@ export function ProfileMenu({ fullName, email }: { fullName: string | null; emai
       aria-modal="true"
       aria-labelledby={titleId}
       data-profile-menu
+      style={!phone && rail ? railPosition : undefined}
+      onKeyDown={event => {
+        if (event.key !== "Escape") return;
+        event.preventDefault();
+        event.stopPropagation();
+        close();
+      }}
       className={
         phone
           ? "fixed inset-x-0 bottom-0 z-50 rounded-t-2xl bg-md-dialog pb-[max(0.5rem,env(safe-area-inset-bottom))] text-fg-primary"
-          : "absolute right-0 z-40 mt-2 w-56 rounded-2xl bg-md-dialog ring-1 ring-border-subtle text-fg-primary"
+          : `${rail ? "fixed" : "absolute right-0 mt-2"} z-40 w-56 rounded-2xl bg-md-dialog ring-1 ring-border-subtle text-fg-primary`
       }
     >
       <div className={phone ? "flex items-center justify-between gap-3 px-4 pt-4 pb-2" : "sr-only"}>
@@ -149,15 +160,28 @@ export function ProfileMenu({ fullName, email }: { fullName: string | null; emai
       <button
         ref={triggerRef}
         type="button"
-        className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+        className={rail ? "inline-flex min-h-14 w-full items-center justify-center gap-0.5 rounded-xl px-1 py-1.5 text-[11px] font-medium hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring flex-col" : "inline-flex min-h-11 min-w-11 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"}
         aria-expanded={open}
         aria-controls={menuId}
         aria-haspopup="dialog"
         aria-label={label}
-        title={label}
-        onClick={() => setOpen((current) => !current)}
+        title={rail && compact ? undefined : label}
+        onClick={event => {
+          if (rail && !phone && !open) {
+            const anchor = event.currentTarget;
+            const rect = anchor.getBoundingClientRect();
+            const workspaceRail = anchor.closest("[data-project-rail]")?.getBoundingClientRect();
+            const rtl = getComputedStyle(anchor).direction === "rtl";
+            const top = Math.max(8, Math.min(rect.top, window.innerHeight - 168));
+            setRailPosition(workspaceRail ? {
+              top, ...(rtl ? {right: window.innerWidth - workspaceRail.left + 8} : {left: workspaceRail.right + 8}),
+            } : {top: Math.min(rect.bottom + 8, window.innerHeight - 168), right: 8});
+          }
+          setOpen(current => !current);
+        }}
       >
         <ProfileInitials initials={initials} />
+        {rail && !compact && <span>Account</span>}
       </button>
       {open && phone
         ? createPortal(
@@ -168,7 +192,7 @@ export function ProfileMenu({ fullName, email }: { fullName: string | null; emai
             document.body,
           )
         : null}
-      {open && !phone ? panel : null}
+      {open && !phone ? rail ? createPortal(panel, document.body) : panel : null}
     </div>
   );
 }

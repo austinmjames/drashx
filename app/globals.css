@@ -300,10 +300,23 @@ body {
   }
 }
 
+/* Only suppress site-wide controls when the authorized project shell exists. */
+body:has(.dx-project-layout) [data-site-only-navigation] {
+  display: none;
+}
+
+body:not(:has(.dx-project-layout)) [data-project-books-trigger] {
+  display: none;
+}
+
 /* Reserve the Material navigation bar without reducing the scrollable content. */
 @media (width < 768px) {
   .dx-mobile-nav-layout {
     padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
+  }
+
+  .dx-mobile-nav-layout:has(.dx-project-layout) {
+    padding-bottom: env(safe-area-inset-bottom);
   }
 
   .dx-mobile-nav-layout:has(:is(input:not([type=checkbox], [type=radio], [type=range], [type=button], [type=submit]), textarea, [contenteditable="true"]):focus) .dx-mobile-navigation {

@@ -1,5 +1,6 @@
 import { Suspense, type ReactNode } from "react";
 import { Skeleton } from "@/app/components/skeleton";
+import { loadAccountShell } from "@/lib/account-shell";
 import { currentUser } from "@/lib/supabase/server";
 import { loadProjectMembership } from "@/lib/project-membership";
 import { projectAccessFor } from "@/lib/project-access";
@@ -23,8 +24,11 @@ async function AuthorizedProjectNavigation({params,children}:{
   if (!project) return bare();
   const {membership} = await loadProjectMembership(supabase,project.id,user.id);
   if (!membership) return bare();
+  // Record the same authorization the project pages require before changing shell navigation.
+  if (!membership) return bare();
   const access = projectAccessFor(membership);
+  const account = await loadAccountShell();
   return <ProjectNavigation slug={project.slug} title={project.title}
     mayWrite={access.allows("add_commentary") || access.allows("edit_translation")}
-    mayManage={access.isOwner} canPublish>{children}</ProjectNavigation>;
+    mayManage={access.isOwner} canPublish account={{fullName: account.fullName, email: account.email}}>{children}</ProjectNavigation>;
 }
