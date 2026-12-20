@@ -111,6 +111,7 @@ try {
     await page.context().addCookies([{ url: base, name: "sb-127-auth-token", value: `base64-${encode({ access_token, expires_at, refresh_token: "fixture", user })}` }]);
     const details = `${base}/projects/${project.slug}`;
     await page.goto(details);
+    await page.getByText("Project settings", {exact:true}).click();
     const picker = page.getByRole("combobox", { name: "Base edition" });
     await picker.selectOption("asv-1901");
     await page.getByRole("button", { name: "Save base translation" }).click();
@@ -158,6 +159,7 @@ try {
     await field.waitFor();
     assert.equal(await modal.count(), 0);
     await page.goto(details);
+    await page.getByText("Project settings", {exact:true}).click();
     await page.getByText("Locked after the first saved edit.", { exact: false }).waitFor();
     assert.equal(await picker.count(), 0);
     await page.close();

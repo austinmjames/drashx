@@ -9,8 +9,8 @@ import { ProFeaturePrompts } from "@/app/projects/pro-feature-prompts";
 import { ProjectLoading } from "@/app/components/project-loading";
 import { RedirectErrorToast, RedirectSuccessToast } from "@/app/components/action-toast";
 import { StatusNotice } from "@/app/components/status-notice";
-import { BookOpen, ChevronDown, FileDown, Pencil, UserPlus } from "lucide-react";
-import { accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
+import { ArrowLeft, BookOpen, ChevronDown, FileDown, Settings2, UserPlus, Users } from "lucide-react";
+import { accountButtonClass, accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
@@ -33,6 +33,7 @@ import { supabaseEnv } from "@/lib/supabase/env";
 import { currentUser } from "@/lib/supabase/server";
 
 const fieldClass = accountControlClass;
+const sectionToggleClass = "flex min-h-12 cursor-pointer list-none items-center gap-3 rounded-2xl px-4 py-2 text-sm font-medium focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus-ring [&::-webkit-details-marker]:hidden";
 
 type MemberSummary = { user_id: string; role: string; access_level?: unknown; permissions?: unknown };
 type InviteSummary = { id: number; email: string; role: string; token: string; expires_at: string; access_level?: unknown };
@@ -116,17 +117,30 @@ async function ProjectDetail({
   const memberMessage = error === "role" ? "Choose a valid access level." : "Could not change this collaborator’s access. Refresh and try again.";
 
   return (
-    <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-8 px-4 py-8 sm:px-6 sm:py-16">
-      <div className="flex flex-col gap-2">
-        <Link href="/projects" className="inline-flex min-h-11 w-fit items-center text-sm underline">
+    <main className="mx-auto flex w-full min-w-0 max-w-4xl flex-1 flex-col gap-5 px-4 py-5 sm:gap-6 sm:px-6 sm:py-8">
+      <header className="grid min-w-0 gap-3">
+        <Link href="/projects" className="inline-flex min-h-11 w-fit items-center gap-2 rounded-lg px-2 text-sm font-medium text-fg-secondary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring">
+          <ArrowLeft aria-hidden="true" className="size-4 shrink-0 rtl:rotate-180" />
           All projects
         </Link>
-        <h1 className="break-words text-2xl font-semibold">{project.title}</h1>
-        <p className="text-sm text-fg-secondary">{PROJECT_ACCESS_LABELS[level]}{isOwner ? " · Project owner" : ""}</p>
-        {project.description ? (
-          <p className={`break-words text-sm leading-6 ${canEdit ? "md:hidden" : ""}`}>{project.description}</p>
-        ) : null}
-      </div>
+        <div className="flex min-w-0 flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-start sm:justify-between">
+          <div className="min-w-0 flex-1">
+            <h1 dir="auto" className="text-2xl font-semibold [overflow-wrap:anywhere]">{project.title}</h1>
+            <p className="mt-1 text-xs font-medium text-fg-secondary">{isOwner ? "Project owner" : PROJECT_ACCESS_LABELS[level]}</p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <Link className={accountButtonClass} href={projectPassageHref(slug, "genesis", 1)}>
+              <BookOpen aria-hidden="true" className="size-4 shrink-0" /> Open reader
+            </Link>
+            <div className="hidden md:block">
+              <Link href={`/projects/${slug}/export`} className={accountSecondaryButtonClass}>
+                <FileDown aria-hidden="true" className="size-4 shrink-0" /> Export PDF
+              </Link>
+            </div>
+          </div>
+        </div>
+        {project.description ? <p dir="auto" className="max-w-prose whitespace-pre-wrap text-sm leading-6 text-fg-secondary [overflow-wrap:anywhere]">{project.description}</p> : null}
+      </header>
 
       {error && !memberError ? (
         <StatusNotice tone="error">{projectError}</StatusNotice>
@@ -138,84 +152,69 @@ async function ProjectDetail({
         <RedirectSuccessToast message="Project created." parameter="created" />
       ) : null}
       {error && query.saveFailed === "1" ? <RedirectErrorToast message={projectError} parameter="saveFailed" /> : null}
-      {canEdit ? (
-        <details key={project.title} open={error === "invalid" || error === "save" ? true : undefined} className="w-fit max-w-full rounded-2xl bg-md-surface-container">
-          <summary className="flex min-h-12 cursor-pointer list-none items-center gap-2 rounded-2xl px-4 py-2 text-sm font-medium focus-visible:outline-2 focus-visible:outline-focus-ring [&::-webkit-details-marker]:hidden">
-            <Pencil aria-hidden="true" className="size-4 shrink-0" /> Rename project
-          </summary>
-          <form action={renameProject} className="flex w-[min(20rem,calc(100vw-2rem))] max-w-full flex-col gap-3 p-4 pt-1">
-            <input type="hidden" name="slug" value={project.slug} />
-            <label className="flex flex-col gap-1 text-sm">
-              Project name
-              <input name="title" required defaultValue={project.title} className={fieldClass} />
-            </label>
-            <PendingSubmitButton pendingLabel="Saving name…" className={`${accountSecondaryButtonClass} w-fit`}>Save name</PendingSubmitButton>
-          </form>
-        </details>
-      ) : null}
-      <section className="grid justify-items-start gap-2">
-        <div className="flex flex-wrap gap-2">
-          <Link className={accountSecondaryButtonClass} href={projectPassageHref(slug, "genesis", 1)}>
-            <BookOpen aria-hidden="true" className="size-4 shrink-0" /> Open project reader
-          </Link>
-          <div className="hidden md:block">
-            <Link href={`/projects/${slug}/export`} className={accountSecondaryButtonClass}>
-              <FileDown aria-hidden="true" className="size-4" /> Export PDF
-            </Link>
-          </div>
-        </div>
-      </section>
-
       <ProjectProgress
         progress={progressError ? null : progress as ProjectProgressData | null}
         startedAt={project.created_at}
         slug={project.slug}
       />
 
-      {canEdit ? (
-        <p className="text-sm text-fg-secondary md:hidden">The project description is read-only on phones.</p>
-      ) : null}
-
-      {canEdit ? (
-        <form action={updateProjectDescription} className="hidden flex-col gap-4 md:flex">
-          <input type="hidden" name="slug" value={project.slug} />
-          <label className="flex flex-col gap-1 text-sm">
-            Description
-            <textarea
-              name="description"
-              rows={3}
-              defaultValue={project.description}
-              className={fieldClass}
-            />
-          </label>
-          <PendingSubmitButton pendingLabel="Saving description…" className={`${accountSecondaryButtonClass} w-fit`}>
-            <Pencil aria-hidden="true" className="size-4" /> Save description
-          </PendingSubmitButton>
-        </form>
-      ) : null}
-      {translationSettings && <TranslationSettings slug={slug} settings={translationSettings} owner={isOwner} result={query.translation} />}
-      <section aria-labelledby="numbering-title" className="grid gap-3">
-        <h2 id="numbering-title" className="text-sm font-medium">Verse numbering</h2>
-        <p id="numbering-description" className="text-sm text-fg-secondary">Shared by everyone in this project. Changing it won’t move your writing or break saved links.</p>
-        {query.numberingError && <StatusNotice tone="error">{query.numberingError === "forbidden"
-          ? "Only the project owner can change verse numbering." : "Verse numbering could not be saved. Try again."}</StatusNotice>}
-        {query.numberingSaved === "1" && <RedirectSuccessToast message="Verse numbering saved." parameter="numberingSaved" />}
-        {isOwner && numbering.available ? <form action={updateProjectVerseNumbering.bind(null, project.slug)} className="grid justify-items-start gap-2">
-          <select aria-labelledby="numbering-title" aria-describedby="numbering-description" name="numbering" className={fieldClass} defaultValue={numbering.value}>
-            {VERSE_NUMBERINGS.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}
-          </select>
-          <PendingSubmitButton className={`${accountSecondaryButtonClass} w-fit`} pendingLabel="Saving verse numbering…">Save verse numbering</PendingSubmitButton>
-        </form> : <p className="text-sm">{verseNumberingName(numbering.value)}</p>}
-      </section>
-      <section id="project-people" aria-labelledby="project-people-heading" className="flex scroll-mt-24 flex-col gap-3">
-        <h2 id="project-people-heading" className="text-sm font-medium">People</h2>
+      <details
+        open={Boolean((error && !memberError) || query.translation || query.numberingError || query.numberingSaved) || undefined}
+        className="group/settings rounded-2xl bg-md-surface-container"
+      >
+        <summary className={sectionToggleClass}>
+          <Settings2 aria-hidden="true" className="size-5 shrink-0" />
+          <span className="flex-1">Project settings</span>
+          <ChevronDown aria-hidden="true" className="size-4 shrink-0 group-open/settings:rotate-180" />
+        </summary>
+        <div className="grid min-w-0 gap-5 border-t border-border-subtle px-4 pb-4 pt-4">
+          {canEdit ? (
+            <div className="grid min-w-0 gap-4 sm:grid-cols-2">
+              <form action={renameProject} className="flex min-w-0 flex-col items-start gap-3">
+                <input type="hidden" name="slug" value={project.slug} />
+                <label className="grid w-full gap-1 text-sm font-medium">
+                  Project name
+                  <input name="title" required defaultValue={project.title} className={fieldClass} />
+                </label>
+                <PendingSubmitButton pendingLabel="Saving name…" className={accountSecondaryButtonClass}>Save name</PendingSubmitButton>
+              </form>
+              <form action={updateProjectDescription} className="flex min-w-0 flex-col items-start gap-3">
+                <input type="hidden" name="slug" value={project.slug} />
+                <div className="grid w-full gap-1">
+                  <label htmlFor="project-description" className="text-sm font-medium">Description</label>
+                  <textarea id="project-description" name="description" rows={2} defaultValue={project.description} className={`${fieldClass} py-2`} />
+                </div>
+                <PendingSubmitButton pendingLabel="Saving description…" className={accountSecondaryButtonClass}>Save description</PendingSubmitButton>
+              </form>
+            </div>
+          ) : null}
+          <div className="grid min-w-0 gap-5 sm:grid-cols-2">
+            {translationSettings && <TranslationSettings slug={slug} settings={translationSettings} owner={isOwner} result={query.translation} />}
+            <section aria-labelledby="numbering-title" className="grid content-start gap-2">
+              <h2 id="numbering-title" className="font-semibold">Verse numbering</h2>
+              <p id="numbering-description" className="text-sm text-fg-secondary">Shared by everyone in this project. Changing it won’t move your writing or break saved links.</p>
+              {query.numberingError && <StatusNotice tone="error">{query.numberingError === "forbidden"
+                ? "Only the project owner can change verse numbering." : "Verse numbering could not be saved. Try again."}</StatusNotice>}
+              {query.numberingSaved === "1" && <RedirectSuccessToast message="Verse numbering saved." parameter="numberingSaved" />}
+              {isOwner && numbering.available ? <form action={updateProjectVerseNumbering.bind(null, project.slug)} className="grid justify-items-start gap-2">
+                <select aria-labelledby="numbering-title" aria-describedby="numbering-description" name="numbering" className={fieldClass} defaultValue={numbering.value}>
+                  {VERSE_NUMBERINGS.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}
+                </select>
+                <PendingSubmitButton className={accountSecondaryButtonClass} pendingLabel="Saving verse numbering…">Save verse numbering</PendingSubmitButton>
+              </form> : <p className="text-sm">{verseNumberingName(numbering.value)}</p>}
+            </section>
+          </div>
+        </div>
+      </details>
+      <section id="project-people" aria-labelledby="project-people-heading" className="flex scroll-mt-24 flex-col gap-2">
+        <h2 id="project-people-heading" className="flex items-center gap-2 text-sm font-semibold"><Users aria-hidden="true" className="size-5 shrink-0" /> People</h2>
         {memberError ? (
           <StatusNotice tone="error">{memberMessage}</StatusNotice>
         ) : null}
         {query.memberFailed === "1" && memberError ? <RedirectErrorToast message={memberMessage} parameter="memberFailed" /> : null}
         {query.accessSaved === "1" && isOwner ? <RedirectSuccessToast message="Access updated." parameter="accessSaved" /> : null}
         {query.memberRemoved === "1" && isOwner ? <RedirectSuccessToast message="Collaborator removed." parameter="memberRemoved" /> : null}
-        <ul className="grid gap-2">
+        <ul className="divide-y divide-border-subtle overflow-hidden rounded-2xl bg-md-surface-container">
           {(members ?? []).map((member) => {
             const memberAccess = projectAccessFor(member);
             const memberId = member.user_id;
@@ -223,15 +222,13 @@ async function ProjectDetail({
             const label = PROJECT_ACCESS_LABELS[memberAccess.level];
             const memberLabel = `${initials.get(memberId) || "Collaborator"} · ${memberId.slice(0, 8)}`;
             return (
-              <li key={memberId} className="grid min-w-0 gap-2 rounded-2xl bg-md-surface-container p-3 text-sm">
-                <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                  <span>{label}{memberAccess.isOwner ? " · Project owner" : ""}{isSelf ? " (you)" : ""}</span>
-                  {isOwner && !isSelf ? <span className="text-fg-secondary">{memberLabel}</span> : null}
-                </div>
+              <li key={memberId} className="min-w-0 text-sm">
                 {isOwner && memberAccess.level !== "owner" ? (
-                  <details className="rounded-xl bg-surface">
-                    <summary className="min-h-11 cursor-pointer rounded-xl px-3 py-3 font-medium focus-visible:outline-2 focus-visible:outline-focus-ring">
-                      Manage access<span className="sr-only"> for {memberLabel}</span>
+                  <details className="group/member">
+                    <summary className="flex min-h-12 cursor-pointer list-none items-center gap-3 px-3 py-2 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus-ring hover:bg-md-surface-high [&::-webkit-details-marker]:hidden">
+                      <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">{memberLabel}<span className="sr-only">: Manage access</span></span>
+                      <span className="rounded-full bg-md-secondary-container px-2 py-1 text-xs font-medium text-md-on-secondary-container">{label}</span>
+                      <ChevronDown aria-hidden="true" className="size-4 shrink-0 group-open/member:rotate-180" />
                     </summary>
                     <div className="grid gap-3 px-3 pb-3">
                       <form action={changeMemberRole} className="grid gap-3">
@@ -249,7 +246,12 @@ async function ProjectDetail({
                       </form>
                     </div>
                   </details>
-                ) : null}
+                ) : (
+                  <div className="flex min-h-12 items-center gap-3 px-3 py-2">
+                    <span className="min-w-0 flex-1 font-medium">{isSelf ? "You" : memberAccess.isOwner ? "Project owner" : "Collaborator"}{isSelf && memberAccess.isOwner ? " · Project owner" : ""}</span>
+                    <span className="rounded-full bg-md-secondary-container px-2 py-1 text-xs font-medium text-md-on-secondary-container">{label}</span>
+                  </div>
+                )}
               </li>
             );
           })}
@@ -257,8 +259,8 @@ async function ProjectDetail({
       </section>
 
       {isOwner ? (
-        <details id="project-invites" open={openInvites || undefined} className="group scroll-mt-24 rounded-3xl bg-md-surface-container">
-          <summary className="flex min-h-12 cursor-pointer list-none items-center gap-3 rounded-3xl px-5 py-3 font-medium focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus-ring [&::-webkit-details-marker]:hidden">
+        <details id="project-invites" open={openInvites || undefined} className="group scroll-mt-24 rounded-2xl bg-md-surface-container">
+          <summary className={sectionToggleClass}>
             <UserPlus aria-hidden="true" className="size-5 shrink-0" />
             <span className="flex-1">Invite collaborators</span>
             <ChevronDown aria-hidden="true" className="size-5 shrink-0 group-open:rotate-180" />

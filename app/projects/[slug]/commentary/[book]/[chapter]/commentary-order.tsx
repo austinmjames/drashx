@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowDown, ArrowUp, Plus } from "lucide-react";
+import { ArrowDown, ArrowUp, FilePenLine, Plus } from "lucide-react";
 import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState, Fragment, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
@@ -20,16 +20,17 @@ function CommentaryInsertButton({ index, count, placement, saving, onInsert }: {
   index: number; count: number; placement: CommentaryPlacement; saving: boolean;
   onInsert: (placement: CommentaryPlacement, target: HTMLButtonElement) => void;
 }) {
-    const label = placementLabel(index, count);
-    const button = <button type="button" title={label} aria-label={label} data-commentary-insert={placementKey(placement)}
+  const label = placementLabel(index, count);
+  return <div data-commentary-gap className="flex h-6 items-center justify-center">
+    <button type="button" title={label} aria-label={label} data-commentary-insert={placementKey(placement)}
       disabled={saving} onClick={event => onInsert(placement, event.currentTarget)}
-      className={count ? "relative z-[1] inline-flex size-11 shrink-0 items-center justify-center rounded-full text-md-primary focus-visible:outline-2 focus-visible:outline-focus-ring disabled:opacity-45" : `${accountSecondaryButtonClass} w-fit`}>
-      {count ? <span className="inline-flex size-6 items-center justify-center rounded-full bg-md-secondary-container text-md-on-secondary-container [@media(hover:hover)_and_(pointer:fine)]:opacity-0 [@media(hover:hover)_and_(pointer:fine)]:group-hover/insert:opacity-100 [@media(hover:hover)_and_(pointer:fine)]:group-focus-within/insert:opacity-100">
-        <Plus aria-hidden="true" className="size-4" />
-      </span> : <><Plus aria-hidden="true" className="size-4" /> Add commentary</>}
-    </button>;
-    return count ? <div data-commentary-gap className="group/insert relative flex h-6 items-center justify-center">{button}</div> : button;
-  }
+      className="group relative z-[1] inline-flex size-11 shrink-0 items-center justify-center rounded-full text-md-primary focus-visible:outline-2 focus-visible:outline-focus-ring disabled:opacity-45">
+      <span className="inline-flex size-6 items-center justify-center rounded-full border border-border-strong bg-surface-elevated transition-colors motion-reduce:transition-none group-hover:bg-md-secondary-container">
+        <Plus aria-hidden="true" className="size-3.5" />
+      </span>
+    </button>
+  </div>;
+}
 
 export function CommentaryOrder({ items, verse, targetReference, canEdit, canAdd = canEdit, endChoices, action, readOrder, searchArticles, draftIdentity }: {
   draftIdentity?: {accountId:string;projectId:number};
@@ -104,7 +105,7 @@ export function CommentaryOrder({ items, verse, targetReference, canEdit, canAdd
       if (document.activeElement === document.body) {
         const original = origin.current;
         if (original?.isConnected) original.focus({ preventScroll: true });
-        else list.current?.querySelector<HTMLButtonElement>("[data-commentary-insert]")?.focus({ preventScroll: true });
+        else list.current?.querySelector<HTMLButtonElement>("[data-commentary-add]")?.focus({ preventScroll: true });
       }
     });
   }
@@ -182,7 +183,13 @@ export function CommentaryOrder({ items, verse, targetReference, canEdit, canAdd
   }
   return <OrderContext.Provider value={canEdit && ids.length > 1 ? { ids, saving, move } : null}>
     <div ref={list} inert={Boolean(draft)} aria-label="Commentary notes" aria-busy={saving} className={canAdd ? "grid min-w-0" : "grid min-w-0 gap-3"}>
-      {canAdd && <CommentaryInsertButton index={0} count={ids.length} placement={gaps[0]} saving={saving} onInsert={addAt} />}
+      {canAdd && <button type="button" data-commentary-add
+        title={ids.length ? "Add a note after the existing commentary" : undefined}
+        className={`${accountSecondaryButtonClass} mb-2 w-fit`}
+        disabled={saving} onClick={event => addAt(gaps[ids.length], event.currentTarget)}>
+        <Plus aria-hidden="true" className="size-4" /> Add commentary
+      </button>}
+      {canAdd && ids.length > 0 && <CommentaryInsertButton index={0} count={ids.length} placement={gaps[0]} saving={saving} onInsert={addAt} />}
       {ids.map((id, index) => <Fragment key={id}>
         <div data-commentary-order-item={id} className="min-w-0">{byId.get(id)}</div>
         {canAdd && <CommentaryInsertButton index={index + 1} count={ids.length} placement={gaps[index + 1]} saving={saving} onInsert={addAt} />}
@@ -195,8 +202,10 @@ export function CommentaryOrder({ items, verse, targetReference, canEdit, canAdd
         if (refreshCommentary) void refreshCommentary().catch(() => showActionToast("Couldn’t update the order. Try again.", "error"));
         else router.refresh();
       }}
-      composerHeader={<div className="mb-3 grid gap-2">
-        <h3 className="text-xl font-semibold">Add commentary</h3>
+      composerHeader={<div className="mb-2 grid gap-2">
+        <h3 className="flex items-center gap-2 text-lg font-semibold">
+          <FilePenLine aria-hidden="true" className="size-5 shrink-0 text-md-primary" /> New commentary
+        </h3>
         {needsChoice ? <label className="grid gap-1 text-sm font-medium">Choose a new position
           <select ref={positionChoice} className={accountControlClass} value="" onChange={event => {
             const chosen = gaps.find(gap => placementKey(gap) === event.target.value);
