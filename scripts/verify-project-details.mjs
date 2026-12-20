@@ -1,5 +1,6 @@
 // Uses disposable project, auth and invite fixtures with the real Next pages/actions.
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { createServer } from "node:http";
 import { spawn } from "node:child_process";
 import { once } from "node:events";
@@ -104,7 +105,7 @@ const fixture = createServer(async (req, res) => {
     return send({ message: String(error) }, 500);
   }
 });
-fixture.listen(0, "127.0.0.1");
+fixture.listen(Number(process.env.DRASHX_TEST_API_PORT) || 0, "127.0.0.1");
 await once(fixture, "listening");
 const port = process.env.DRASHX_TEST_PORT ?? "4403";
 const base = `http://127.0.0.1:${port}`;
@@ -127,6 +128,68 @@ try {
     if (actor) await tab.context().addCookies([{ name: "sb-127-auth-token", value: token(actor), url: base }]);
     return tab;
   };
+  if (process.argv.includes("--project-nav-only")) {
+    for (const width of [390, 768, 1280]) {
+      const tab = await page("owner", width, width >= 1280);
+      await tab.goto(details);
+      const control = tab.locator(width >= 1280 ? '[data-project-navigation="wide"] summary' : '[data-project-navigation="compact"] summary');
+      await control.waitFor();
+      const nav = tab.getByRole("navigation",{name:"In this project"});
+      if (width < 1280) {
+        assert.equal(await nav.count(),0);
+        const hit = await control.boundingBox();
+        assert(hit && hit.height >= 44);
+        if (width <= 390) await control.tap(); else { await control.focus(); await control.press("Enter"); }
+      }
+      await nav.waitFor();
+      assert(await nav.getByRole("button",{name:/Resource browser/}).isDisabled());
+      assert(await nav.getByRole("button",{name:/My private notebook/}).isDisabled());
+      assert.equal(await nav.getByRole("link",{name:"Export and preview"}).getAttribute("href"),"/projects/fixture-project/export");
+      assert.equal(await nav.getByRole("link",{name:"Project overview"}).getAttribute("aria-current"),"page");
+      assert.ok(await tab.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      await nav.getByRole("link",{name:"Export and preview"}).focus();
+      await tab.keyboard.press("Escape");
+      assert.equal(await nav.count(),0);
+      assert.equal(await control.evaluate(e=>e===document.activeElement),true);
+      await control.click();
+      await nav.getByRole("link",{name:"People"}).click();
+      await tab.waitForURL("**/#project-people", {timeout:3000}).catch(()=>tab.waitForFunction(()=>location.hash==="#project-people"));
+      if (width <= 390) {
+        const bottom = tab.getByRole("navigation",{name:"Mobile navigation"});
+        assert.equal(await bottom.getByRole("link",{name:"Home",exact:true}).count(),0);
+        const read = bottom.getByRole("link",{name:"Read: resume reading",exact:true});
+        assert.equal(await read.getAttribute("href"),"/");
+        const library = bottom.getByRole("button",{name:"Browse scripture library",exact:true});
+        const libraryHit = await library.boundingBox();
+        assert(libraryHit && libraryHit.width >= 44 && libraryHit.height >= 44);
+        await library.tap();
+        const dialog = tab.getByRole("dialog",{name:"All religions",exact:true});
+        await dialog.waitFor();
+        await tab.keyboard.press("Escape");
+        await dialog.waitFor({state:"hidden"});
+        await tab.waitForFunction(() => document.activeElement?.getAttribute("aria-label") === "Browse scripture library");
+        assert.ok(await tab.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+        const scope = createHash("sha256").update(actors.owner).digest("hex").slice(0,16);
+        await tab.context().addCookies([{name:`dx-reader-${scope}`,value:"~matthew~1~3",url:base}]);
+        await read.tap();
+        await tab.waitForURL(url=>url.pathname === "/read/matthew/1" && url.searchParams.get("resume") === "3");
+      }
+      if (width === 1280) {
+        const top = tab.getByRole("navigation",{name:"Workspace destinations"});
+        assert.equal(await top.getByRole("link",{name:"Read",exact:true}).getAttribute("href"),"/");
+        assert.equal(await top.getByRole("link",{name:"Projects",exact:true}).getAttribute("href"),"/projects");
+        assert.equal(await tab.getByRole("link",{name:"Browse scripture library",exact:true}).getAttribute("href"),"/browse");
+      }
+      await tab.close();
+    }
+    const viewerTab = await page("viewer", 1280);
+    await viewerTab.goto(details);
+    const viewerNav = viewerTab.getByRole("navigation",{name:"In this project"});
+    await viewerNav.waitFor();
+    assert.equal(await viewerNav.getByRole("button",{name:/My private notebook|Ownership transfer/}).count(),0);
+    assert(await viewerNav.getByRole("button",{name:/Resource browser/}).isDisabled());
+    console.log("Verified mobile, tablet and desktop navigation, disabled roadmap entries, project access, mobile export link and keyboard dismissal.");
+  } else {
   const toast = (tab, text) => tab.locator("[data-action-toast]").filter({ hasText: text });
   const submit = async (tab, label, busy) => {
     await tab.getByRole("button", { name: label, exact: true }).click();
@@ -148,7 +211,12 @@ try {
   assert.match(await book(phone, "genesis").innerText(), /27% commentary\s+13% translation/);
   assert.match(await book(phone, "matthew").innerText(), /0% commentary\s+0% translation/);
   assert.ok(await phone.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
-  assert.equal(await phone.locator('a[href="/projects/fixture-project/export"]').isVisible(), false, "Desktop-only export should not show on phone");
+  const mobileProjectMenu = phone.locator('[data-project-navigation="compact"] summary');
+  const mobileProjectNav = phone.getByRole("navigation", { name: "In this project" });
+  assert.equal(await mobileProjectNav.count(), 0, "Project menu starts collapsed on phones");
+  await mobileProjectMenu.tap();
+  assert.equal(await mobileProjectNav.getByRole("link", { name: "Export and preview" }).getAttribute("href"), "/projects/fixture-project/export");
+  await mobileProjectMenu.tap();
   await phone.getByText("Rename project", { exact: true }).tap();
   await phone.getByLabel("Project name", { exact: true }).fill("Cannot save");
   await submit(phone, "Save name", "Saving name…");
@@ -211,6 +279,7 @@ try {
   assert.equal(await viewer.getByRole("button", { name: "Save description", exact: true }).count(), 0);
   assert.deepEqual(writes, { title: 2, description: 1, invite: 3, revoke: 1 });
   console.log("Project Details, progress, no duplicate saves, access checks, and the mobile invite lifecycle passed at 390px and 1280px.");
+  }
 } finally {
   await browser?.close();
   next.kill();

@@ -467,6 +467,18 @@ try {
       await reloadDraft();
       await editorPane.getByRole("button",{name:"Recover draft",exact:true}).click();
       await findCount("3 / 3 words");
+      if (process.argv.includes("--commentary-templates")) {
+        const body = editorPane.getByRole("textbox",{name:"Commentary", exact:true});
+        await editorPane.getByText("Use a template", {exact:true}).click();
+        await editorPane.getByRole("combobox",{name:"Commentary template",exact:true}).selectOption("word-study");
+        await editorPane.getByRole("button",{name:"Add outline",exact:true}).click();
+        await body.locator("strong").getByText("Word or phrase",{exact:true}).waitFor();
+        assert.match(await body.textContent(), /^Unsaved אור · λόγος/);
+        assert.equal(await editorPane.getByRole("textbox",{name:"Title",exact:true}).inputValue(),"Draft title");
+        await body.press("Control+z");
+        assert.equal(await body.textContent(),"Unsaved אור · λόγος");
+        await findCount("3 / 3 words");
+      }
       await goal.click();
       await editorPane.getByRole("button",{name:"Clear goal",exact:true}).click();
       await findCount("3 words");
