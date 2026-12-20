@@ -6,7 +6,7 @@ import { Fragment, Suspense, type ReactNode } from "react";
 import { accountSecondaryButtonClass } from "@/app/components/account-fields";
 import { Skeleton } from "@/app/components/skeleton";
 import { StatusNotice } from "@/app/components/status-notice";
-import type { IntroNode } from "@/lib/chapter-intro-document";
+import { introFootnotes, type IntroNode } from "@/lib/chapter-intro-document";
 import { commentaryDocument } from "@/lib/commentary-document";
 import { commentaryContext, type CommentaryRoute } from "../../context";
 import { addIntroNote, deleteIntro, saveIntro } from "../actions";
@@ -22,6 +22,7 @@ function Prose({ node }: { node:IntroNode }) {
     case "text":return (node.marks??[]).reduce<ReactNode>((n,m)=>m.type==="bold"?<strong>{n}</strong>:
       m.type==="italic"?<em>{n}</em>:m.type==="underline"?<u>{n}</u>:n,node.text??"");
     case "hardBreak":return <br/>;
+    case "footnoteReference":return node.attrs?.number ? <sup className="px-0.5 font-medium">{`{${node.attrs.number}}`}</sup> : null;
     case "paragraph":return <p>{children}</p>;
     case "heading":return node.attrs?.level===3?<h3 className="text-xl font-semibold">{children}</h3>:<h2 className="text-2xl font-semibold">{children}</h2>;
     case "bulletList":return <ul className="list-disc ps-7">{children}</ul>;
@@ -50,13 +51,17 @@ async function Content({ params,searchParams }: {params:Promise<CommentaryRoute 
     if(!loaded)notFound();
     const {article:data,choice}=loaded;
     back=introsBack(route,choice.key);
+    const footnotes=introFootnotes(data.body_doc);
     const notes=await ctx.supabase.from("chapter_intro_notes")
       .select("id,parent_id,author_id,quote,body,created_at").eq("article_id",id).order("id").returns<Note[]>();
     const fallback=commentaryDocument(data.body) as IntroNode;
     child=<>{notes.error&&<StatusNotice tone="warning">Private notes could not be loaded.</StatusNotice>}
       <IntroArticle article={{...data,body_doc:data.body_doc??fallback}} notes={notes.data??[]} me={ctx.user.id} initialEdit={ctx.canEdit&&query.mode==="edit"}
         save={ctx.canEdit?saveIntro.bind(null,route,id,choice.key):undefined} remove={ctx.canEdit?deleteIntro.bind(null,route,id):undefined}
-        addNote={ctx.access.allows("add_replies") ? addIntroNote.bind(null,route,id) : undefined}><Prose node={data.body_doc??fallback}/></IntroArticle></>;
+        addNote={ctx.access.allows("add_replies") ? addIntroNote.bind(null,route,id) : undefined}><Prose node={data.body_doc??fallback}/>
+        {footnotes.length>0 && <details><summary className="cursor-pointer text-sm font-medium">Footnotes ({footnotes.length})</summary>
+          <ol className="mt-2 grid gap-2">{footnotes.map(note=><li key={note.number} className="whitespace-pre-wrap text-sm"><span className="me-2 font-mono">{`{${note.number}}`}</span>{note.body}</li>)}</ol>
+        </details>}</IntroArticle></>;
   }
   return <main className="mx-auto flex w-full max-w-6xl min-w-0 flex-1 flex-col gap-5 px-4 py-6 md:px-8">
     <div className="flex flex-wrap items-center gap-3">

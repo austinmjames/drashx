@@ -18,7 +18,10 @@ import { showActionToast } from "@/app/components/action-toast";
 import { isolateWritingPane } from "@/lib/focus-writing";
 import { StatusNotice } from "@/app/components/status-notice";
 import { commentaryDraftStorage, discardCommentaryDraft, keepCommentaryDraft, recoverCommentaryDraft, type CommentaryDraft, type CommentaryDraftScope } from "@/lib/commentary-draft";
-import { normalizeStudioDocument, studioEditorDocument, type StudioFootnote } from "@/lib/studio-document";
+import { normalizeStudioDocument, unpackStudioEditorDocument, type StudioFootnote } from "@/lib/studio-document";
+import { ManuscriptFootnoteControls } from "@/app/components/manuscript-footnote-controls";
+import { FootnoteReference, replaceFootnoteDocument } from "@/app/components/manuscript-footnote-node";
+import { packCommentaryFootnotes } from "@/lib/manuscript-footnotes";
 import type { CommentaryPlacement } from "@/lib/commentary-placement";
 import type { CommentaryNode } from "@/lib/commentary-document";
 import { ArticleReferencePicker } from "./article-reference-picker";
@@ -28,20 +31,6 @@ import type { findCommentaryArticles } from "./article-reference-actions";
 import type { StudioResult } from "./studio-actions";
 
 type Action = (data: FormData) => Promise<StudioResult>;
-const FootnoteReference = EditorNode.create({
-  name: "footnoteReference",
-  group: "inline",
-  inline: true,
-  atom: true,
-  addAttributes() {
-    return { number: { default: 1, parseHTML: e => Number(e.getAttribute("data-footnote")) } };
-  },
-  parseHTML() { return [{ tag: "span[data-footnote]" }]; },
-  renderText({ node }) { return `{${node.attrs.number}}`; },
-  renderHTML({ node }) {
-    return ["span", { "data-footnote": node.attrs.number, class: "mx-0.5 whitespace-nowrap rounded bg-surface-elevated px-1 font-mono text-sm" }, `{${node.attrs.number}}`];
-  },
-});
 export const ArticleReferenceNode = EditorNode.create({
   name: "articleReference",
   group: "inline",
@@ -198,7 +187,10 @@ function StudioEditorForm({ action, adminEditConfirmed, searchArticles, verse, o
   const [noteType, setNoteType] = useState(style ?? "lemma");
   const commentaryLabel = useId();
   const advanced = useRef<HTMLDetailsElement>(null);
-  const [notes, setNotes] = useState(footnotes);
+  const [initialDraft] = useState(() => document && !translation
+    ? unpackStudioEditorDocument(document, footnotes) : null);
+  const [notes, setNotes] = useState(() => translation ? footnotes : initialDraft?.unlinked ?? footnotes);
+  const [footnoteError, setFootnoteError] = useState("");
   const textBox = useRef<HTMLTextAreaElement>(null);
   const titleBox = useRef<HTMLInputElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
@@ -235,7 +227,7 @@ function StudioEditorForm({ action, adminEditConfirmed, searchArticles, verse, o
   const referenceSelection = useRef<{ from: number; to: number } | null>(null);
   const editor = useEditor({
     extensions, immediatelyRender: false, editable: !translation,
-    content: document ? studioEditorDocument(document) as JSONContent : undefined,
+    content: initialDraft?.document as JSONContent | undefined,
     // Delegate spelling suggestions to the browser and its selected dictionaries.
     editorProps: { attributes: { role: "textbox", "aria-labelledby": commentaryLabel, "aria-multiline": "true", spellcheck: "true",
       class: `${accountControlClass} min-h-32 py-3 [overflow-wrap:anywhere] [&_ul]:list-disc [&_ul]:ps-5 [&_p+p]:mt-2` } },
@@ -266,9 +258,12 @@ function StudioEditorForm({ action, adminEditConfirmed, searchArticles, verse, o
       const endValue = endField instanceof HTMLInputElement || endField instanceof HTMLSelectElement ? endField.value : "";
       const storage = commentaryDraftStorage();
       if (!storage) return;
+      let packed: ReturnType<typeof packCommentaryFootnotes>;
+      try { packed = packCommentaryFootnotes(editor.getJSON(), notes); }
+      catch { return; }
       keepCommentaryDraft(storage,localDraftScope,{
         baseline:localDraftBaseline,title:titleBox.current?.value ?? "",style:noteType,end:endValue,
-        footnotes:notes,document:editor.getJSON(),
+        footnotes:packed.notes,document:packed.document,
       });
     };
     save();
@@ -285,7 +280,7 @@ function StudioEditorForm({ action, adminEditConfirmed, searchArticles, verse, o
   }
   function restoreDraft() {
     if (!recovered || !editor || recovered.baseline !== draftBaseline) return;
-    if (normalizedDraft) editor.commands.setContent(studioEditorDocument(normalizedDraft.document) as JSONContent);
+
     if (titleBox.current) titleBox.current.value = recovered.title;
     if (["lemma","note","callout"].includes(recovered.style)) setNoteType(recovered.style);
     if (advanced.current) {
@@ -303,7 +298,12 @@ function StudioEditorForm({ action, adminEditConfirmed, searchArticles, verse, o
       used.add(n);
       return [{sort_order:n,body:note.body}];
     });
-    setNotes(restoredNotes);
+    if (normalizedDraft) {
+      const restored = unpackStudioEditorDocument(normalizedDraft.document, restoredNotes);
+      editor.chain().command(({tr}) => { tr.setMeta(replaceFootnoteDocument, true); return true; })
+        .setContent(restored.document as JSONContent).run();
+      setNotes(restored.unlinked);
+    }
     setRecovered(null);
     setShowOlder(false);
     touchDraft(value => value + 1);
@@ -337,9 +337,6 @@ function StudioEditorForm({ action, adminEditConfirmed, searchArticles, verse, o
       const at = field?.selectionEnd ?? text.length;
       setText(text.slice(0, at) + marker + text.slice(at));
       requestAnimationFrame(() => field?.setSelectionRange(at + marker.length, at + marker.length));
-    } else if (editor) {
-      editor.chain().focus(editor.state.selection.to)
-        .insertContent({ type: "footnoteReference", attrs: { number } }).run();
     }
     setNotes(previous => [...previous, { sort_order: number, body: "" }]);
   }
@@ -356,12 +353,20 @@ function StudioEditorForm({ action, adminEditConfirmed, searchArticles, verse, o
       data.set("previous",placement.previous?.toString() ?? "");
       data.set("next",placement.next?.toString() ?? "");
     }
-    submitting.current=true;
+    setFootnoteError("");
     if (translation && translationBase) data.set("translationBase", translationBase);
     data.set("verse", String(verse));
     if (entry != null) data.set("entry", String(entry));
-    data.set("footnotes", JSON.stringify(notes));
-    if (!translation) data.set("document", JSON.stringify(editor?.getJSON() ?? {}));
+    if (translation) data.set("footnotes", JSON.stringify(notes));
+    else {
+      if (!editor) return;
+      try {
+        const packed = packCommentaryFootnotes(editor.getJSON(), notes);
+        data.set("footnotes", JSON.stringify(packed.notes));
+        data.set("document", JSON.stringify(packed.document));
+      } catch { setFootnoteError("Check the footnotes. Each needs text, and a document can have at most 100."); return; }
+    }
+    submitting.current=true;
     transition(async () => {
       try {
         const result = await action(data);
@@ -381,15 +386,12 @@ function StudioEditorForm({ action, adminEditConfirmed, searchArticles, verse, o
 
   const ExpandIcon = fullPanel ? Minimize2 : Maximize2;
   const expandLabel = fullPanel ? "Restore editor size" : "Expand commentary editor";
-  const footnoteButton = <button type="button" aria-label="Add footnote"
-    title={translation ? "Add footnote" : undefined}
-    className={translation ? `${accountSecondaryButtonClass} w-fit` : referenceIconButton}
-    disabled={!translation && !editor} onMouseDown={event => event.preventDefault()} onClick={addFootnote}>
-    {translation ? <><Braces aria-hidden="true" className="size-4" /> Add footnote</>
-      : <ReferenceToolContents kind="footnote" label="Add footnote" />}
+  const translationFootnoteButton = <button type="button" aria-label="Add footnote" title="Add footnote"
+    className={`${accountSecondaryButtonClass} w-fit`} onMouseDown={event => event.preventDefault()} onClick={addFootnote}>
+    <Braces aria-hidden="true" className="size-4" /> Add footnote
   </button>;
 
-  return <>
+  function renderForm({button,list}: {button?:ReactNode; list?:ReactNode}) { return <>
       {recovered && <StatusNotice tone="warning">
         <div ref={recovery} className="grid gap-2">
           <p>{recovered.baseline === draftBaseline ? "An unsaved draft is available in this tab." : "The saved note changed. Review the older draft before using it."}</p>
@@ -417,7 +419,7 @@ function StudioEditorForm({ action, adminEditConfirmed, searchArticles, verse, o
                 <button key={name} type="button" disabled={!editor} aria-label={name} aria-pressed={active ?? false} title={name}
                   className={`${accountSecondaryButtonClass} min-w-12 px-0 aria-pressed:bg-md-primary aria-pressed:text-md-on-primary`}
                   onMouseDown={event => event.preventDefault()} onClick={toggle}><FormatIcon aria-hidden="true" className="size-4" /></button>)}
-              {footnoteButton}
+              {button}
               {editor && searchArticles && <ArticleReferencePicker search={searchArticles}
                 prepare={() => { const { from, to } = editor.state.selection; referenceSelection.current = { from, to }; }}
                 insert={reference => {
@@ -438,8 +440,9 @@ function StudioEditorForm({ action, adminEditConfirmed, searchArticles, verse, o
             {editor && <WritingWordCount count={wordCount} />}
             {editor ? <EditorContent editor={editor} className={`min-w-0 ${fullPanel ? "[&_.tiptap]:min-h-[44dvh]" : ""}`} /> : <Skeleton className="h-32 w-full" />}
           </>}
-          {translation && footnoteButton}
-          {notes.map(note => (
+          {translation ? translationFootnoteButton : list}
+          {footnoteError && <StatusNotice tone="error">{footnoteError}</StatusNotice>}
+          {translation && notes.map(note => (
             <label key={note.sort_order} className="grid gap-1 rounded-xl bg-surface-elevated p-2 text-sm font-medium">
               <span>Footnote <span className="rounded bg-surface px-1 font-mono">{`{${note.sort_order}}`}</span></span>
               <textarea rows={2} required maxLength={12000} className={`${accountControlClass} py-2`} value={note.body}
@@ -493,4 +496,8 @@ function StudioEditorForm({ action, adminEditConfirmed, searchArticles, verse, o
         <button type="submit" className={`${accountSecondaryButtonClass} w-fit`}>Reset to base English</button>
       </StudioActionForm>}
   </>;
+  }
+  return translation ? renderForm({}) : <ManuscriptFootnoteControls editor={editor} disabled={pending || Boolean(recovered)}
+    icon={<ReferenceToolContents kind="footnote" label="Add footnote" />} buttonClass={referenceIconButton}
+    unlinked={notes} changeUnlinked={rows=>{setNotes(rows);touchDraft(value=>value+1);}} render={renderForm} />;
 }

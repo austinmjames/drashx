@@ -1,0 +1,59 @@
+import assert from "node:assert/strict";
+import { footnoteEntries } from "../app/components/manuscript-footnote-node";
+import { Schema } from "@tiptap/pm/model";
+import { normalizeStudioDocument, unpackStudioEditorDocument, studioFootnotes } from "../lib/studio-document";
+import { normalizeIntroDocument, introFootnotes } from "../lib/chapter-intro-document";
+import { packCommentaryFootnotes } from "../lib/manuscript-footnotes";
+import { sectionsForPrint } from "../lib/project-export-content";
+import { defaultsForExport } from "../lib/project-export-options";
+import type { JSONContent } from "@tiptap/core";
+
+const paragraph = (content: JSONContent[]) => ({type:"paragraph",content});
+const text = (value: string) => ({type:"text",text:value});
+const marker = (body: string) => ({type:"footnoteReference",attrs:{number:99,body,key:"temp"}});
+const doc = (content: JSONContent[]) => ({type:"doc",content:[paragraph(content)]});
+const notes = [{sort_order:2,body:"Second"},{sort_order:5,body:"First"},{sort_order:9,body:"Legacy unlinked"}];
+const legacy = doc([text("First{{fn:5}} text {{fn:2}} unresolved {{fn:81}}")]);
+const legacyParsed = normalizeStudioDocument(JSON.stringify(legacy))!;
+assert.ok(legacyParsed);
+const restored=unpackStudioEditorDocument(legacyParsed.document, notes);
+const expanded=restored.document as JSONContent;
+assert.deepEqual(restored.unlinked,[notes[2]]);
+assert.equal(expanded.content?.[0].content?.at(-1)?.text,"{81}");
+const existing=expanded.content![0].content!;
+const edited=doc([existing[0],existing[1],marker("Inserted"),existing[2],marker("First"),existing[4],existing[5]]);
+const stored=packCommentaryFootnotes(edited, restored.unlinked);
+assert.deepEqual(studioFootnotes(JSON.stringify(stored.notes)),[
+  {sort_order:1,body:"First"},{sort_order:2,body:"Inserted"},{sort_order:3,body:"First"},{sort_order:4,body:"Legacy unlinked"},
+]);
+const saved=normalizeStudioDocument(JSON.stringify(stored.document))!;
+assert.equal(saved.body,"First{{fn:1}}{{fn:2}} text {{fn:3}} unresolved {81}");
+assert.deepEqual(unpackStudioEditorDocument(saved.document, stored.notes).unlinked, [{sort_order:4,body:"Legacy unlinked"}]);
+assert.throws(()=>packCommentaryFootnotes(doc([text("Body"),marker("")])));
+assert.throws(()=>packCommentaryFootnotes(doc([text("Body"),...Array.from({length:101},()=>marker("Body"))])));
+
+const article=normalizeIntroDocument(JSON.stringify({type:"doc",content:[
+  {type:"heading",attrs:{level:2},content:[text("Intro"),marker("First <unsafe>")]},
+  paragraph([text("Paragraph"),marker("Second"),marker("First <unsafe>")]),
+]}))!;
+assert.equal(article.body,"Intro\nParagraph");
+assert.deepEqual(introFootnotes(article.document),[{number:1,body:"First <unsafe>"},{number:2,body:"Second"},{number:3,body:"First <unsafe>"}]);
+assert.deepEqual(article.document.content?.[0].content?.[1].attrs,{number:1, body:"First <unsafe>"});
+assert.equal(normalizeIntroDocument(JSON.stringify(doc([text("Text"),marker(" ")]))),null);
+assert.equal(normalizeIntroDocument(JSON.stringify(doc([marker("Footnote alone")]))),null);
+
+const sections=sectionsForPrint({title:"Test", chapters:[], matter:[], notices:[],
+  projectIntros:[{title:"Example",body:article.body,body_doc:article.document}]},
+  {...defaultsForExport("Test",[]),commentary:true});
+const blocks=sections.flatMap(section=>section.blocks);
+assert.deepEqual(blocks.flatMap(block=>block.notes),["First &lt;unsafe&gt;","Second","First &lt;unsafe&gt;"]);
+assert.equal(blocks.map(block=>block.html).join("").match(/data-note=/g)?.length,3);
+
+const schema = new Schema({nodes:{
+  doc:{content:"paragraph+"},paragraph:{content:"inline*"},text:{group:"inline"},
+  footnoteReference:{group:"inline",inline:true,attrs:{number:{default:99},key:{default:"id"},body:{default:"abc"}}},
+}});
+assert.deepEqual(footnoteEntries(schema.nodeFromJSON(doc([text("A"),marker("Two"),text("B"),marker("Three")]))).map(({pos,number,body})=>({pos,number,body})),[
+  {pos:2,number:1,body:"Two"},{pos:4,number:2,body:"Three"},
+]);
+console.log("Verified article and commentary numbering, ordered note storage, legacy preservation, validation, and print rendering.");
