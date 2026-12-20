@@ -1,3 +1,4 @@
+import { exportCreditLabel } from "./export-credits";
 import { footnoteNode, readFootnoteBody } from "./manuscript-footnotes";
 import { parseArticleReference } from "./article-reference";
 import type { ExportData, PrintIntro } from "./project-export-data";
@@ -99,20 +100,31 @@ export function sectionsForPrint(data: ExportData, options: ExportOptions): Prin
   const title = front.find(p => p.kind === "title" || p.kind === "title_page");
   const copyright = front.find(p => p.kind === "copyright");
   const sources = new Set(data.chapters.map(chapter => chapter.book.language));
-  const credits = [
+  const sourceCredits = [
     options.original && sources.has("he") && "Hebrew text: Open Scriptures Hebrew Bible, CC BY 4.0 (creativecommons.org/licenses/by/4.0; github.com/openscriptures/morphhb). The reading text joins prefixed morphemes and uses qere where marked.",
     options.original && sources.has("grc") && "Greek text: SBL Greek New Testament, copyright 2010 Society of Biblical Literature and Logos Bible Software, CC BY 4.0 (creativecommons.org/licenses/by/4.0; github.com/LogosBible/SBLGNT).",
     options.translation && sources.has("he") && "Base English for the Hebrew Bible: JPS 1917, public domain.",
     options.translation && sources.has("grc") && "Base English for the New Testament: World English Bible, public domain.",
   ].filter((credit): credit is string => Boolean(credit)).map(credit => ({ html: `<p>${escapePrint(credit)}</p>`, notes: [] }));
+  const contributed = options.credits?.map(credit => `${exportCreditLabel(credit)}: ${credit.name}`);
+  const titleText = f.title || data.title;
+  const titleMain = (lines: string[]): PrintBlock => ({
+    html: `<div class="title-page"><h1>${isolatedText(titleText)}</h1>${lines.filter(Boolean).map(line => `<p>${isolatedText(line)}</p>`).join("")}</div>`, notes:[],
+  });
+  const titleLine = (text: string): PrintBlock => ({
+    html: `<p style="text-align:center;overflow-wrap:anywhere">${isolatedText(text)}</p>`, notes:[],
+  });
   const sections: PrintSection[] = [
-    title ? {...matter(title), folio:"none", startOnRecto:true} : {
-      title:f.title || data.title, folio:"none", startOnRecto:true,
-      blocks:[{html:`<div class="title-page"><h1>${isolatedText(f.title || data.title)}</h1>${[f.subtitle,f.author,f.translator && `Translated by ${f.translator}`,f.edition,f.publisher,f.year].filter(Boolean).map(t=>`<p>${isolatedText(t)}</p>`).join("")}</div>`,notes:[]}],
+    title ? {...matter(title), folio:"none", startOnRecto:true, blocks:[...matter(title).blocks,
+      ...(contributed ?? []).map(credit => ({html:`<p>${isolatedText(credit)}</p>`,notes:[]}))]} : {
+      title:titleText, folio:"none", startOnRecto:true,
+      blocks: contributed
+        ? [titleMain([f.subtitle]), ...[...contributed,f.edition,f.year].filter(Boolean).map(titleLine)]
+        : [titleMain([f.subtitle,f.author,f.translator && `Translated by ${f.translator}`,f.edition,f.publisher,f.year])],
     },
-    copyright ? {...matter(copyright), folio:"none", startOnRecto:false, blocks:[...matter(copyright).blocks,...credits]} : {
+    copyright ? {...matter(copyright), folio:"none", startOnRecto:false, blocks:[...matter(copyright).blocks,...sourceCredits]} : {
       title:"Copyright", folio:"none", startOnRecto:false,
-      blocks:[{html:`<h1>Copyright</h1>${[[f.year,f.copyrightHolder].filter(Boolean).join(" "),f.isbn && `ISBN ${f.isbn}`,f.rights].filter(Boolean).map(t=>`<p>${isolatedText(t)}</p>`).join("")}`,notes:[]},...credits],
+      blocks:[{html:`<h1>Copyright</h1>${[[f.year,f.copyrightHolder].filter(Boolean).join(" "),f.isbn && `ISBN ${f.isbn}`,f.rights].filter(Boolean).map(t=>`<p>${isolatedText(t)}</p>`).join("")}`,notes:[]},...sourceCredits],
     },
     ...front.filter(p=>p !== title && p !== copyright).map(matter),
   ];
