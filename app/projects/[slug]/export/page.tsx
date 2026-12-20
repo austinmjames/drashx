@@ -6,7 +6,7 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { Skeleton } from "@/app/components/skeleton";
-import { loadExportProject } from "@/lib/project-export-data";
+import { loadExportArticlePicker, loadExportProject } from "@/lib/project-export-data";
 import { loadAccountShell } from "@/lib/account-shell";
 import { parseExportBookCoverage } from "@/lib/export-book-picker";
 import { defaultsForExport, parseExportOptions } from "@/lib/project-export-options";
@@ -27,8 +27,9 @@ async function ProjectExport({params}: {params: Promise<{slug: string}>}) {
   const access = await loadExportProject(slug);
   if (access.kind === "auth") redirect(`/login?next=${encodeURIComponent(`/projects/${slug}/export`)}`);
   if (access.kind === "missing") notFound();
-  const [account, coverageResponse] = await Promise.all([
+  const [account, coverageResponse, articlePicker] = await Promise.all([
     loadAccountShell(), access.supabase.rpc("project_progress",{p_project_id:access.project.id}),
+    loadExportArticlePicker(access.supabase,access.project.id,access.books).catch(()=>null),
   ]);
   const coverage = coverageResponse.error ? null : parseExportBookCoverage(coverageResponse.data);
   const defaults = defaultsForExport(access.project.title, access.legacyIds);
@@ -52,6 +53,6 @@ async function ProjectExport({params}: {params: Promise<{slug: string}>}) {
     </div>
     {access.books.length ? <ExportStudio options={typeof saved === "string" ? defaults : saved} books={access.books}
       coverage={coverage} readerNaming={account.readerNaming} projectNumbering={access.numbering} taxonomy={access.taxonomy}
-      canEdit={access.canEdit} endpoint={`/projects/${slug}/export/pdf`}/> : <p>No books are available to export yet.</p>}
+      articlePicker={articlePicker} canEdit={access.canEdit} endpoint={`/projects/${slug}/export/pdf`}/> : <p>No books are available to export yet.</p>}
   </main>;
 }

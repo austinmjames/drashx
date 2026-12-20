@@ -9,6 +9,7 @@ import { loadProjectMembership } from "./project-membership";
 import { parshahNames } from "./introduction-scope";
 import { projectBookTaxonomy } from "@/app/projects/new/project-book-taxonomy";
 import { currentUser } from "@/lib/supabase/server";
+import { collectArticleTargets, type ExportArticle } from "./export-article-selection";
 import { hasPrintableChapter, type ExportBook, type ExportOptions } from "./project-export-options";
 
 type DB = NonNullable<Awaited<ReturnType<typeof currentUser>>["supabase"]>;
@@ -16,7 +17,7 @@ type Result = { data: unknown; error: { code?: string } | null };
 type Footnote = { sort_order: number; body: string };
 export type PrintNote = { id: number; kind: string; title: string | null; lemma: string | null; body: string; body_doc?: unknown; commentary_footnotes: Footnote[] };
 export type PrintVerse = { label: string; reference?: string; original: string; translation: string; notes: PrintNote[]; footnotes: Footnote[] };
-export type PrintIntro = { title?: string; hide_title?: boolean; body: string; body_doc?: unknown };
+export type PrintIntro = { key?: string; title?: string; hide_title?: boolean; body: string; body_doc?: unknown };
 export type PrintArticleGroup = { title: string; articles: PrintIntro[] };
 export type PrintChapter = { book: ExportBook; number: number; verses: PrintVerse[]; bookIntro?: PrintIntro; bookIntros?: PrintIntro[]; chapterIntro?: PrintIntro; chapterIntros?: PrintIntro[]; parshahArticleGroups?: PrintArticleGroup[] };
 export type PrintMatter = { id: number; section: "front" | "back"; kind: string; position: number; title: string; content: unknown; start_on_recto: boolean; project_page_footnotes: Footnote[] };
@@ -145,55 +146,30 @@ export async function loadExportData(db: DB, project: {id: number; title: string
     }
   }
 
-  const getOptionalData = async () => {
-    const empty = {data: [], error: null};
-    const articleFields = "scope,book_id,chapter_id,section_id,title,body,body_doc,sections(title)";
-    const scopedArticles = (fields: string) => db.from("chapter_intro_articles").select(fields)
-      .eq("project_id",project.id).order("position").order("id");
-    const readArticles = async (): Promise<Result> => {
-      const withVisibility = await scopedArticles(articleFields + ",hide_title");
-      return ["42703", "PGRST204"].includes(withVisibility.error?.code ?? "")
-        ? await scopedArticles(articleFields) : withVisibility;
-    };
-    const [bookIntro, chapterIntro, projectIntro, matter, articles] = await Promise.all([
-      options.commentary ? db.from("book_introductions").select("*").eq("project_id", project.id) : empty,
-      options.commentary ? db.from("chapter_introductions").select("*").eq("project_id", project.id) : empty,
-      options.commentary ? db.from("project_introductions").select("body,body_doc").eq("project_id", project.id) : empty,
-      options.front || options.back || options.appendix ? db.from("project_pages")
-        .select("id,section,kind,position,title,content,start_on_recto,project_page_footnotes(sort_order,body)")
-        .eq("project_id", project.id).eq("include_in_export", true).order("position").order("id") : empty,
-      options.commentary ? readArticles() : empty,
-    ]);
-    const scoped = !articles.error;
-    type ScopedIntro = PrintIntro & {scope:string;chapter_id:number|null;book_id:number|null;section_id:number|null;sections?:{title:string}|null};
-    const newer = scoped ? data<ScopedIntro[]>(articles) : [];
-    if (articles.error) optional(articles, []);
-    const legacyArticles = !scoped && options.commentary ? await db.from("chapter_intro_articles")
-      .select("chapter_id,title,body,body_doc").eq("project_id",project.id).order("id") : null;
-    const groupBy=(list:(PrintIntro&{chapter_id?:number|null;book_id?:number|null})[], field:"chapter_id"|"book_id")=>{
-      const map=new Map<number,PrintIntro[]>();
-      for(const entry of list){const value=entry[field];if(value!=null)map.set(value,[...(map.get(value)??[]),entry]);}
-      return map;
-    };
-    const parshahIntros=new Map<string,PrintIntro[]>();
-    for(const article of newer) if(article.scope==="parashah"&&article.sections?.title){
-      const label=article.sections.title;
-      parshahIntros.set(label,[...(parshahIntros.get(label)??[]),{...article,title:article.title||label+" introduction"}]);
+  const [articleSource, matter] = await Promise.all([
+    loadExportArticles(db, project.id),
+    options.front || options.back ? db.from("project_pages")
+      .select("id,section,kind,position,title,content,start_on_recto,project_page_footnotes(sort_order,body)")
+      .eq("project_id", project.id).eq("include_in_export", true).order("position").order("id") : {data:[],error:null},
+  ]);
+  const included = new Set(options.excludedArticles ?? []);
+  const articles = articleSource.filter(article => !included.has(article.key));
+  const printedMatter = optional<PrintMatter[]>(matter, []);
+  const notice = matter.error && ["42P01","PGRST200","PGRST205"].includes(matter.error.code ?? "")
+    ? "Saved book pages are not available in this workspace yet. Only generated front matter is included." : undefined;
+  const bookArticles = new Map<number, PrintIntro[]>();
+  const chapterArticles = new Map<number, PrintIntro[]>();
+  const portionArticles = new Map<string, PrintIntro[]>();
+  for (const article of articles) {
+    if (article.scope === "book" && article.book_id != null) {
+      bookArticles.set(article.book_id, [...(bookArticles.get(article.book_id) ?? []), article]);
+    } else if (article.scope === "chapter" && article.chapter_id != null) {
+      chapterArticles.set(article.chapter_id, [...(chapterArticles.get(article.chapter_id) ?? []), article]);
+    } else if (article.scope === "parashah" && article.sections?.title) {
+      const label = article.sections.title;
+      portionArticles.set(label, [...(portionArticles.get(label) ?? []), {...article,title:article.title || label + " introduction"}]);
     }
-    return {
-      parshahIntros,
-      projectIntros:scoped?newer.filter(item=>item.scope==="project"):undefined,
-      bookIntros:scoped?groupBy(newer.filter(item=>item.scope==="book"),"book_id"):undefined,
-      chapterIntros:scoped?groupBy(newer.filter(item=>item.scope==="chapter"),"chapter_id"):
-        legacyArticles&&!legacyArticles.error?groupBy(data<(PrintIntro&{chapter_id:number})[]>(legacyArticles),"chapter_id"):null,
-      bookIntro: new Map(data<(PrintIntro & {book_id: number})[]>(bookIntro).map(i => [i.book_id, i])),
-      chapterIntro: new Map(data<(PrintIntro & {chapter_id: number})[]>(chapterIntro).map(i => [i.chapter_id, i])),
-      projectIntro: optional<PrintIntro[]>(projectIntro, [])[0],
-      matter: optional<PrintMatter[]>(matter, []).filter(p => p.kind === "appendix" ? options.appendix : p.section === "front" ? options.front : options.back),
-      ...(matter.error && ["42P01","PGRST200","PGRST205"].includes(matter.error.code ?? "") ? { notice: "Saved book pages are not available in this workspace yet. Only generated front matter is included." } : {}),
-    };
-  };
-  const optionalData = await getOptionalData();
+  }
   const printed: PrintChapter[] = [];
   const seenBooks = new Set<number>();
   const seenPortions = new Set<string>();
@@ -204,16 +180,11 @@ export async function loadExportData(db: DB, project: {id: number; title: string
       const baseId = book ? pinned.get(standardTranslationSlug(book.work)) : base.get(c.book.work);
       return getChapter(db, project.id, c, baseId, options, edition, settings !== null);
     }));
-    const { bookIntro, chapterIntro } = optionalData;
     for(const [index, c] of group.entries()) {
-      if (!seenBooks.has(c.book.id)) {
-        if(optionalData.bookIntros)c.bookIntros=optionalData.bookIntros.get(c.book.id)??[];
-        else c.bookIntro=bookIntro.get(c.book.id);
-      }
-      if (optionalData.chapterIntros) c.chapterIntros = optionalData.chapterIntros.get(slice[index].id) ?? [];
-      else c.chapterIntro = chapterIntro.get(slice[index].id);
-      const portions=parshahNames(c.book.osis??"",c.number).filter(label=>!seenPortions.has(label)&&optionalData.parshahIntros.has(label));
-      c.parshahArticleGroups = portions.map(title => ({ title, articles: optionalData.parshahIntros.get(title) ?? [] }));
+      if (!seenBooks.has(c.book.id)) c.bookIntros = bookArticles.get(c.book.id) ?? [];
+      c.chapterIntros = chapterArticles.get(slice[index].id) ?? [];
+      const portions=parshahNames(c.book.osis??"",c.number).filter(label=>!seenPortions.has(label)&&portionArticles.has(label));
+      c.parshahArticleGroups = portions.map(title => ({ title, articles: portionArticles.get(title) ?? [] }));
       if (!hasPrintableChapter(c, options)) continue;
       portions.forEach(label=>seenPortions.add(label));
       seenBooks.add(c.book.id);
@@ -221,7 +192,85 @@ export async function loadExportData(db: DB, project: {id: number; title: string
     }
   }
   const grouping = numbering === "english" ? groupEnglishExport(printed, range) : null;
-  const notices = optionalData.notice ? [optionalData.notice] : [];
+  const notices = notice ? [notice] : [];
   if (grouping?.withheld) notices.push("Some verses retain Hebrew numbering because this numbering system does not provide an exact match.");
-  return { title: project.title, chapters: grouping?.chapters ?? printed, matter: optionalData.matter, projectIntro: optionalData.projectIntro, projectIntros: optionalData.projectIntros, notices };
+  return { title: project.title, chapters: grouping?.chapters ?? printed, matter: printedMatter, projectIntros: articles.filter(article => article.scope === "project"), notices };
+}
+
+type ScopedArticle = PrintIntro & {
+  key: string; id?: number; scope: string; book_id?: number | null; chapter_id?: number | null;
+  sections?: {title:string} | null; chapters?: {number:number;book_id:number} | null;
+};
+const articlePageSize = 200;
+const missingSchema = (result: Result) => !!result.error &&
+  ["42P01","42703","PGRST200","PGRST204","PGRST205"].includes(result.error.code ?? "");
+
+async function readPages<T>(query: (start:number,end:number)=>PromiseLike<Result>): Promise<T[]> {
+  const rows: T[] = [];
+  for (let from = 0; ; from += articlePageSize) {
+    const page = data<T[]>(await query(from,from+articlePageSize-1));
+    rows.push(...page);
+    if (page.length < articlePageSize) return rows;
+  }
+}
+
+async function loadExportArticles(db: DB, project: number): Promise<ScopedArticle[]> {
+  type NewArticle = Omit<ScopedArticle, "key"> & {id:number};
+  const base = "id,scope,book_id,chapter_id,title,body,body_doc,sections(title),chapters(number,book_id)";
+  const modern = (fields:string,start:number,end:number) => db.from("chapter_intro_articles").select(fields)
+    .eq("project_id",project).order("position").order("id").range(start,end);
+  const all = async <T>(first: Result, next: (start:number,end:number)=>PromiseLike<Result>) =>
+    readPages<T>((start,end)=>start===0?Promise.resolve(first):next(start,end));
+  const visible = await modern(base+",hide_title",0,articlePageSize-1);
+  const useVisibility = !missingSchema(visible);
+  const selectedFields = useVisibility ? base+",hide_title" : base;
+  const newer = useVisibility ? visible : await modern(base,0,articlePageSize-1);
+  if (!missingSchema(newer)) {
+    return (await all<NewArticle>(newer,(a,b)=>modern(selectedFields,a,b)))
+      .map(row=>({...row,key:`article:${row.id}`}));
+  }
+  // Pre-scope databases may have only chapter articles and older introductions.
+  const chapterQuery = (a:number,b:number) => db.from("chapter_intro_articles")
+    .select("id,chapter_id,title,body,body_doc,chapters(number,book_id)").eq("project_id",project).order("id").range(a,b);
+  const chapter = await chapterQuery(0,articlePageSize-1);
+  const [chapterRows, bookRows, projectRows] = await Promise.all([
+    missingSchema(chapter)
+      ? readPages<PrintIntro & {chapter_id:number;chapters:ScopedArticle["chapters"]}>((a,b)=>db.from("chapter_introductions")
+        .select("chapter_id,body,body_doc,chapters(number,book_id)").eq("project_id",project).order("chapter_id").range(a,b))
+        .then(rows=>rows.map(row=>({...row,scope:"chapter",key:`legacy-chapter:${row.chapter_id}` })))
+      : all<NewArticle>(chapter,chapterQuery).then(rows=>rows.map(row=>({...row,scope:"chapter",key:`article:${row.id}` }))),
+    readPages<PrintIntro & {book_id:number}>((a,b)=>db.from("book_introductions").select("book_id,title,body,body_doc")
+      .eq("project_id",project).order("book_id").range(a,b)),
+    db.from("project_introductions").select("body,body_doc").eq("project_id",project),
+  ]);
+  return [
+    ...optional<PrintIntro[]>(projectRows, []).map(row=>({...row,scope:"project",key:"legacy-project"})),
+    ...bookRows.map(row=>({...row,scope:"book",key:`legacy-book:${row.book_id}`})),
+    ...chapterRows,
+  ];
+}
+
+export async function loadExportArticlePicker(db: DB, project: number, books: ExportBook[]) {
+  const articles = await loadExportArticles(db, project);
+  const titles = new Map(books.map(book=>[book.id,book.title]));
+  const targets = new Set<number>();
+  for (const article of articles) collectArticleTargets(article.body_doc, targets);
+  let referencesComplete = true;
+  if (articles.some(article=>article.id)) try {
+    for(let from=0; ; from+=articlePageSize) {
+      const result = await db.from("commentaries").select("body_doc").eq("project_id",project)
+        .not("body_doc","is",null).order("id").range(from,from+articlePageSize-1);
+      const rows = data<{body_doc:unknown}[]>(result);
+      for (const row of rows) collectArticleTargets(row.body_doc, targets);
+      if (rows.length < articlePageSize) break;
+    }
+  } catch { referencesComplete = false; }
+  const rows: ExportArticle[] = articles.map(row=>{
+    const scope = row.scope === "project" ? "Project"
+      : row.scope === "book" ? titles.get(row.book_id ?? 0) ?? "Book"
+      : row.scope === "parashah" ? row.sections?.title ?? "Parshah"
+      : row.chapters ? `${titles.get(row.chapters.book_id) ?? "Chapter"} ${row.chapters.number}` : "Chapter";
+    return {key:row.key, title:row.title || "Untitled article", scope, referenced:!!row.id && targets.has(row.id)};
+  });
+  return {rows,referencesComplete};
 }

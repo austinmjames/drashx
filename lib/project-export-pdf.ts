@@ -157,10 +157,22 @@ h2.article-section-title{font-size:14pt;line-height:19pt;margin:8pt 0 5pt}
         placeFacing(section:PrintSection,spread:Spread,row:PrintFacingRow) {
           const l = this.append(spread.left,section,row.left,true,true);
           const r = this.append(spread.right,section,row.right,true,true);
-          // Keep the next verse's baseline together even with English-page commentary.
+          // The two facing pages are one pagination decision. Reserve the
+          // taller annotation footer on both sides before testing the pair.
+          const notes = [spread.left.notes, spread.right.notes] as const;
+          const previousNoteHeights = notes.map(node => node.style.minHeight);
+          if (row.left?.notes.length || row.right?.notes.length) {
+            notes.forEach(node => { node.style.minHeight = ""; });
+            const noteHeight = Math.max(...notes.map(node => node.getBoundingClientRect().height));
+            notes.forEach(node => { node.style.minHeight = `${noteHeight}px`; });
+          }
           const height = Math.max(l.content.getBoundingClientRect().height,r.content.getBoundingClientRect().height);
           l.content.style.minHeight = r.content.style.minHeight = `${height}px`;
-          if (!this.fits(spread.left) || !this.fits(spread.right)) { l.undo(); r.undo(); return false; }
+          if (!this.fits(spread.left) || !this.fits(spread.right)) {
+            l.undo(); r.undo();
+            notes.forEach((node, i) => { node.style.minHeight = previousNoteHeights[i]; });
+            return false;
+          }
           this.range(spread.left,section,row.verse);
           this.range(spread.right,section,row.verse);
           return true;

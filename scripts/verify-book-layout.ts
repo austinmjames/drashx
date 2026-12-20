@@ -45,11 +45,12 @@ for(const layout of ["original-left","translation-left"] as const){
   assert.match(rows[0][originalSide]?.html??"",/Original language/);
   assert.match(rows[0][englishSide]?.html??"",/English translation/);
   assert.match(rows[1][originalSide]?.html??"",/בראשית &amp; test/);
-  assert.deepEqual(rows[1][originalSide]?.notes,[]);
+  assert.deepEqual(rows[1][originalSide]?.notes,["English-side footnote"]);
+  assert.match(rows[1][originalSide]?.html??"",/<span class="verse-number">1<sup data-note="0"><\/sup><\/span>/);
   assert.deepEqual(rows[1][englishSide]?.notes,["English-side footnote"]);
   assert.match(rows[3][englishSide]?.html??"",/Commentary body/);
-  assert.equal(rows[3][originalSide],undefined);
+  assert.deepEqual(rows[3][originalSide],rows[3][englishSide]);
   assert.deepEqual(rows[3][englishSide]?.notes,["Commentary-side footnote"]);
   assert.equal(rows[4].verse,"2");
 }
-console.log("Book layout parsing, legacy compatibility, same-page and facing placement, direction and footnote ownership passed.");
+console.log("Book layout parsing, legacy compatibility, same-page and facing placement, direction and shared annotations passed.");

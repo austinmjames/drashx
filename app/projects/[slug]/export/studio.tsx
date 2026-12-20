@@ -4,6 +4,8 @@ import { ExportCreditsFields } from "./credits-fields";
 import { BookLayoutPreview } from "./book-layout-preview";
 import { ExportBookSelection } from "./book-selection";
 import type { BookChoiceNode } from "@/app/projects/new/project-book-taxonomy";
+import { ExportArticleSelection } from "./article-selection";
+import type { ExportArticle } from "@/lib/export-article-selection";
 import { useEffect, useId, useRef, useState } from "react";
 import { BookOpen, ChevronDown, Download, Eye, FileText, Languages, PanelsTopLeft, Save, UsersRound, type LucideIcon } from "lucide-react";
 import { accountButtonClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
@@ -24,16 +26,16 @@ const primary = `${accountButtonClass} disabled:opacity-55`;
 const keys = { title:"Title",subtitle:"Subtitle",edition:"Edition",year:"Year",copyrightHolder:"Copyright holder",isbn:"ISBN",rights:"Rights and acknowledgments" } as const;
 const fields = "grid min-w-0 gap-3 sm:grid-cols-2 2xl:grid-cols-3";
 const field = "grid min-w-0 content-start gap-1 text-sm font-medium";
-type Step = "books" | "text" | "layout" | "pages" | "credits";
+type Step = "books" | "articles" | "text" | "layout" | "pages" | "credits";
 const flagLabels = [
   ["original","Original language"], ["translation","English translation and footnotes"],
   ["commentary","Commentary and footnotes"], ["annotatedOnly","Only verses with commentary"],
-  ["sidenotes","Sidenotes"], ["front","Front matter"], ["back","Back matter"], ["appendix","Appendices"],
+  ["sidenotes","Sidenotes"], ["front","Front matter"], ["back","Back matter"],
 ] as const;
 type LayoutFlag = typeof flagLabels[number][0];
 const layoutHelp: Partial<Record<LayoutFlag,string>> = {
   front:"Include saved opening pages, such as a preface. The title page, copyright page, and project articles keep their normal placement.",
-  back:"Include saved closing pages, such as a glossary, bibliography, or acknowledgments.",
+  back:"Include saved closing pages, such as appendices, a glossary, bibliography, or acknowledgments.",
   sidenotes:"Include commentary marked as a sidenote. These print in a shaded box.",
 };
 
@@ -58,14 +60,15 @@ function ExportSection({label, icon: Icon, detail, open, onToggle, children}:{
 }
 type Preview = { url?: string; filename?: string; count: number; warning?: string; notices: string[]; settings: string };
 
-export function ExportStudio({options, books, projectNumbering, taxonomy, coverage, readerNaming, canEdit, endpoint}: {
+export function ExportStudio({options, books, projectNumbering, taxonomy, coverage, readerNaming, canEdit, endpoint, articlePicker}: {
   options:ExportOptions; books:(ExportBook & {slug:string})[]; projectNumbering:VerseNumbering;
-  taxonomy:BookChoiceNode[]; coverage:ExportBookCoverage|null; readerNaming:ReaderNaming; canEdit:boolean; endpoint:string;
+  taxonomy:BookChoiceNode[]; coverage:ExportBookCoverage|null; readerNaming:ReaderNaming; canEdit:boolean; endpoint:string; articlePicker?:{rows:ExportArticle[];referencesComplete:boolean}|null;
 }) {
   const numberingId = useId();
   const placementId = useId();
   const [values,setValues] = useState(options);
   const [active, setActive] = useState<Step | null>("books");
+  const selectedArticleCount = articlePicker?.rows.filter(article=>!values.excludedArticles?.includes(article.key)).length;
   const bothLanguages = values.original && values.translation;
   const verseLayout = effectiveVerseLayout(values);
   const facing = verseLayout==="original-left"||verseLayout==="translation-left";
@@ -159,6 +162,11 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
           </div>
           {values.range === "project" && <ExportBookSelection roots={taxonomy} books={books} coverage={coverage} naming={naming} ids={values.bookIds} onChange={ids=>set("bookIds",ids)}/>}
         </ExportSection>
+        <ExportSection label="Articles to export" icon={FileText} detail={selectedArticleCount!==undefined?`${selectedArticleCount} selected`:undefined} open={active==="articles"} onToggle={show("articles")}>
+          {articlePicker ? <ExportArticleSelection articles={articlePicker.rows} referencesComplete={articlePicker.referencesComplete}
+            excluded={values.excludedArticles??[]} onChange={keys=>set("excludedArticles",keys.length?keys:undefined)}/> :
+            <p className="text-sm text-fg-secondary">Articles couldn’t be loaded. Reload this page to change which articles export.</p>}
+        </ExportSection>
         <ExportSection label="Text settings" icon={Languages} open={active==="text"} onToggle={show("text")}>
           <div className={fields}>
             <div className={field}>
@@ -170,10 +178,10 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
               </select>
               <span id={`${numberingId}-help`} className="text-xs font-normal text-fg-secondary">Project: {verseNumberingName(projectNumbering)}. Chapter ranges follow this setting.</span>
             </div>
-            {values.commentary && <label className={field}>Article placement
+            {selectedArticleCount !== 0 && <label className={field}>Article placement
               <select className={input} value={values.articlePlacement} aria-describedby="article-placement-help"
                 onChange={e=>set("articlePlacement",e.target.value==="separate"?"separate":"inline")}>
-                <option value="inline">Inline with commentary</option><option value="separate">Separate pages</option>
+                <option value="inline">Inline with chapter text</option><option value="separate">Separate pages</option>
               </select>
               <small id="article-placement-help" className="font-normal text-fg-secondary">Project articles stay in the front matter.</small>
             </label>}
@@ -189,10 +197,10 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
             }}>
               {VERSE_LAYOUTS.map(layout=><option key={layout.value} value={layout.value}>{layout.label}</option>)}
             </select>
-            {facing && <small id={`${placementId}-help`} className="font-normal text-fg-secondary">The two languages share the same passage across facing pages. Commentary and footnotes print on the English page.</small>}
+            {facing && <small id={`${placementId}-help`} className="font-normal text-fg-secondary">The two languages share the same passage across facing pages. Enabled commentary, footnotes, and sidenotes print on both pages.</small>}
           </div>}
           <BookLayoutPreview original={values.original} translation={values.translation} commentary={values.commentary}
-            front={values.front} back={values.back} appendix={values.appendix}
+            front={values.front} back={values.back} appendix={values.back}
             sidenotes={values.commentary&&values.sidenotes} commentaryColumns={values.commentaryColumns}
             footnoteColumns={values.footnoteColumns} verseLayout={verseLayout} originalDirection={originalDirection}/>
           <div className={fields}>
@@ -224,7 +232,7 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
                 <option value={1}>One</option><option value={2}>Two</option>
               </select>
             </label>}
-            {(values.translation||values.commentary||values.front||values.back||values.appendix)&&<label className={field}>Footnote columns
+            {(values.translation||values.commentary||values.front||values.back)&&<label className={field}>Footnote columns
               <select className={input} value={values.footnoteColumns} onChange={e=>set("footnoteColumns",Number(e.target.value) as 1|2)}>
                 <option value={1}>One</option><option value={2}>Two</option>
               </select>

@@ -95,10 +95,10 @@ function articleGroup(title: string, articles: PrintIntro[], fallback: string, s
 
 export function sectionsForPrint(data: ExportData, options: ExportOptions): PrintSection[] {
   const f = options.fields;
-  const front = data.matter.filter(p => p.section === "front");
-  const back = data.matter.filter(p => p.section === "back");
+  const front = options.front ? data.matter.filter(p => p.section === "front" && p.kind !== "appendix") : [];
+  const back = options.back ? data.matter.filter(p => p.section === "back" || p.kind === "appendix") : [];
   const matter = (p: ExportData["matter"][number]): PrintSection => ({
-    title:p.title, folio:p.section === "front" ? "roman" : "arabic", startOnRecto:p.start_on_recto,
+    title:p.title, folio:p.section === "front" && p.kind !== "appendix" ? "roman" : "arabic", startOnRecto:p.start_on_recto,
     blocks:[{html:`<h1>${isolatedText(p.title)}</h1>`,notes:[]},...prose("",p.content,p.project_page_footnotes)],
   });
   const title = front.find(p => p.kind === "title" || p.kind === "title_page");
@@ -132,7 +132,7 @@ export function sectionsForPrint(data: ExportData, options: ExportOptions): Prin
     },
     ...front.filter(p=>p !== title && p !== copyright).map(matter),
   ];
-  if (options.commentary) {
+  {
     const projectArticles = data.projectIntros ?? (data.projectIntro ? [data.projectIntro] : []);
     const title = "Project introduction";
     const blocks = articleGroup(title, projectArticles, "Introduction", true);
@@ -142,8 +142,8 @@ export function sectionsForPrint(data: ExportData, options: ExportOptions): Prin
   const layout = effectiveVerseLayout(options);
   const facing = layout === "original-left" || layout === "translation-left";
   const originalOnLeft = layout === "original-left";
-  const verseHtml = (label: string, html: string, parallel = false) =>
-    `<div class="verse"><span class="verse-number">${escapePrint(label)}</span><div class="${parallel?"parallel":"scripture"}">${html}</div></div>`;
+  const verseHtml = (label: string, html: string, parallel = false, cues = "") =>
+    `<div class="verse"><span class="verse-number">${escapePrint(label)}${cues}</span><div class="${parallel?"parallel":"scripture"}">${html}</div></div>`;
   for (const chapter of data.chapters) {
     const rawLanguage = chapter.book.language.toLowerCase();
     const language = /^[a-z]{2,3}(?:-[a-z0-9]{2,8})*$/.test(rawLanguage) ? rawLanguage : "und";
@@ -155,12 +155,14 @@ export function sectionsForPrint(data: ExportData, options: ExportOptions): Prin
     const addFacing = (original?: PrintBlock, english?: PrintBlock, verse?: string) => rows.push(originalOnLeft
       ? {left:original,right:english,verse} : {left:english,right:original,verse});
     const addCommentary = (block:PrintBlock) => {
-      if (facing) addFacing(undefined,block,block.verse);
+      // Both physical pages carry the same annotations, so their reading order
+      // and page-local footnote numbering stay synchronized.
+      if (facing) addFacing(block,block,block.verse);
       else blocks.push(block);
     };
     let hasStandaloneArticles = false;
 
-    if (options.commentary) {
+    {
       const groups = [
         {title:chapter.book.title, articles:chapter.bookIntros ?? (chapter.bookIntro ? [chapter.bookIntro] : []), fallback:"Book introduction"},
         ...(chapter.parshahArticleGroups ?? []).map(group => ({...group, fallback:"Parshah introduction"})),
@@ -184,18 +186,25 @@ export function sectionsForPrint(data: ExportData, options: ExportOptions): Prin
       const original = options.original && verse.original ? `<p class="original" lang="${language}" dir="${direction}">${escapePrint(verse.original)}</p>` : "";
       const english = options.translation && verse.translation ? `<p lang="en" dir="ltr">${formatter(verse.footnotes, notes)(verse.translation)}</p>` : "";
       if (original || english) {
-        if (facing) addFacing(
-          {html:verseHtml(verse.label,original),notes:[],verse:verse.label},
-          {html:verseHtml(verse.label,english),notes,verse:verse.label},
-          verse.label,
-        );
-        else blocks.push({html:verseHtml(verse.label,original+english,layout==="parallel"&&Boolean(original&&english)),notes,verse:verse.label});
+        if (facing) {
+          // Translation footnotes are shared across the spread. The translation
+          // keeps its inline references; the original page points to the same
+          // notes from the verse label without modifying the original text.
+          const cues = notes.map((_, i) => `<sup data-note="${i}"></sup>`).join("");
+          addFacing(
+            {html:verseHtml(verse.label,original,false,cues),notes,verse:verse.label},
+            {html:verseHtml(verse.label,english),notes,verse:verse.label},
+            verse.label,
+          );
+        } else blocks.push({html:verseHtml(verse.label,original+english,layout==="parallel"&&Boolean(original&&english)),notes,verse:verse.label});
       }
-      if (!options.commentary || !verse.notes.length) continue;
+      if (!options.commentary) continue;
+      const verseNotes = options.sidenotes ? verse.notes : verse.notes.filter(note => note.kind !== "sidenote");
+      if (!verseNotes.length) continue;
       const label = `${seenNotes.has(chapter.book.id) ? "" : chapter.book.title + " "}${verse.reference ?? `${chapter.number}:${verse.label}`}`;
       seenNotes.add(chapter.book.id);
       addCommentary({html:`<h4 class="reference">${escapePrint(label)}</h4>`,notes:[],verse:verse.label});
-      for (const note of verse.notes) {
+      for (const note of verseNotes) {
         const parts = prose(note.body, note.body_doc, note.commentary_footnotes ?? []);
         const label = note.lemma || note.title;
         const prefix = label ? `<strong>${isolatedText(label)}</strong>` : note.kind === "note" ? "□" : "";
