@@ -283,6 +283,27 @@ body {
   }
 }
 
+@media (width < 768px) {
+  html[data-studio-reader-locked] {
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+
+  html[data-studio-reader-locked] body {
+    position: fixed;
+    top: var(--studio-reader-locked-y, 0px);
+    left: var(--studio-reader-locked-x, 0px);
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .studio-commentary-sheet {
+    top: var(--studio-sheet-top, 0px);
+    bottom: auto;
+    height: var(--studio-sheet-height, 100dvh);
+  }
+}
+
 /* The 30rem commentary drawer is edge-to-edge at phone widths. */
 @media (width <= 30rem) {
   .studio-commentary-sheet {
