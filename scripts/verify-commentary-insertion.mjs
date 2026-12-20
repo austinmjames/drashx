@@ -658,11 +658,13 @@ try {
       await card.getByText(edited,{exact:true}).waitFor();
       assert.equal(inVerse.body, edited);
       await options.tap();
-      page.once("dialog", dialog => dialog.dismiss());
-      await card.getByRole("button", {name:"Delete commentary"}).tap();
+      await card.getByRole("button", {name:"Delete commentary",exact:true}).tap();
+      const confirmDelete = page.getByRole("dialog", {name:"Delete commentary?",exact:true});
+      await confirmDelete.getByRole("button", {name:"Cancel",exact:true}).tap();
       assert.ok(notes.some(note => note.id === inVerse.id));
-      page.once("dialog", dialog => dialog.accept());
-      await card.getByRole("button", {name:"Delete commentary"}).tap();
+      await options.tap();
+      await card.getByRole("button", {name:"Delete commentary",exact:true}).tap();
+      await confirmDelete.getByRole("button", {name:"Delete commentary",exact:true}).tap();
       await card.waitFor({state:"detached"});
       assert.ok(!notes.some(note => note.id === inVerse.id));
       await scope.getByRole("button", {name:"Add commentary",exact:true}).waitFor();

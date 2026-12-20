@@ -4,7 +4,7 @@
 # Production merges still use the regular change detection below.
 if [ "${VERCEL_ENV:-}" != "production" ]; then
   case "${VERCEL_GIT_COMMIT_REF:-}" in
-    release/v0.4-20261216|release/reader-hotfix-20261216|release/article-panel-taps-20261216|release/admin-confirm-verse-posts-20261216|release/late-reader-20261216|release/late-rss-20261217|release/late-access-20261217|release/homepage-20261217|release/weekly-rss-20261217|release/reader-workspace-20261217|release/mobile-commentary-polish-20261218|release/marketing-rss-authoring-20261219|release/articles-accessibility-support-20261219|release/pdf-preview-trace-20261219|release/writing-goals-20261219|release/nav-templates-20261219|release/project-estimate-20261219) exit 0 ;;
+    release/v0.4-20261216|release/reader-hotfix-20261216|release/article-panel-taps-20261216|release/admin-confirm-verse-posts-20261216|release/late-reader-20261216|release/late-rss-20261217|release/late-access-20261217|release/homepage-20261217|release/weekly-rss-20261217|release/reader-workspace-20261217|release/mobile-commentary-polish-20261218|release/marketing-rss-authoring-20261219|release/articles-accessibility-support-20261219|release/pdf-preview-trace-20261219|release/writing-goals-20261219|release/nav-templates-20261219|release/project-estimate-20261219|release/commentary-actions-20261219) exit 0 ;;
   esac
 fi
 [ -z "$VERCEL_GIT_PREVIOUS_SHA" ] && exit 1
