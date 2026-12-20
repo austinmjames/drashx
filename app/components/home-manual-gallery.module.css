@@ -1,0 +1,12 @@
+.frame {
+  position: relative;
+  inline-size: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+@media (min-width: 640px) {
+  .frame {
+    aspect-ratio: 16 / 9;
+  }
+}

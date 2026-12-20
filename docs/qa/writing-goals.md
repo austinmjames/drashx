@@ -1,4 +1,5 @@
 # Writing goals and word counts (#162)
+Historical release checklist. Goal controls were removed from the editors in #304; live word counts remain.
 
 Commentary and introduction/article editors show a live count for the current body. The title field, linked article labels, and footnote markers and bodies do not count; headings and list prose inside an article do. Counts use native Unicode word segmentation without making network requests. They are intentionally not announced on every keystroke.
 

@@ -79,7 +79,7 @@ try {
       assert.equal(await cta.getAttribute("href"),"/register?next=%2Fprojects%2Fnew");
       assert(await cta.evaluate(el=>el.getBoundingClientRect().height>=44));
     }
-    const img=main.getByRole("img");
+    const img=main.getByRole("region",{name:"Write Bible commentary beside the text.",exact:true}).getByRole("img");
     await img.waitFor();
     assert.equal(await img.count(),1,"the screenshot alternate must not be in the accessibility tree");
     await img.evaluate(el=>el.decode());

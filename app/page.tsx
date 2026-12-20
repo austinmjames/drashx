@@ -1,8 +1,9 @@
-import { ArrowRight, BookOpen, ChevronDown, FilePenLine, FolderPlus, Layers3, UsersRound } from "lucide-react";
+import { ArrowRight, BookOpen, ChevronDown, FilePenLine, FolderPlus, Layers3 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { HomeBookPreview } from "./components/home-book-preview";
+import { HomeManualGallery, type HomeGallerySlide } from "./components/home-manual-gallery";
+import { HomeBookCovers } from "./components/home-book-covers";
 import { ReaderSkeleton } from "./components/reader-skeleton";
 import { Suspense } from "react";
 import { JsonLd } from "./components/json-ld";
@@ -32,11 +33,22 @@ const faqData = {
 };
 
 const shell = "mx-auto w-full max-w-6xl px-4 sm:px-8";
-const features = [
-  {icon:BookOpen, title:"Read the original", body:"Read Hebrew and Greek alongside English. Open word study from the passage to explore what a word means and where else it appears."},
-  {icon:FilePenLine, title:"Write at the verse", body:"Attach commentary and footnotes to the verse they explain. Try your own English wording without changing the base translation."},
-  {icon:UsersRound, title:"Invite another reader", body:"Share a project with collaborators. Give them access to read or edit, and keep the discussion with the text."},
-] as const;
+const features: readonly HomeGallerySlide[] = [
+  {title:"Read the original",caption:"Compare the original language with English while keeping the passage and its commentary in view.",
+    image:{src:"/marketing/gallery/tour-reader-desktop.webp",width:1440,height:730,alt:"Genesis in Hebrew and English next to verse-linked sample comments."}},
+  {title:"Write at the verse",caption:"On a phone, open a verse’s commentary in its own panel. Your notes stay linked to that verse.",
+    image:{src:"/marketing/gallery/tour-commentary-mobile.webp",width:780,height:1270,alt:"Mobile commentary panel for Genesis 1:1 in a sample project."}},
+  {title:"Write a longer article",caption:"Give a chapter its own article, with headings and lists alongside your verse notes.",
+    image:{src:"/marketing/gallery/tour-article-desktop.webp",width:1440,height:725,alt:"Article editor showing a sample Genesis chapter introduction and its formatting toolbar."}},
+];
+const exportLayouts: readonly HomeGallerySlide[] = [
+  {title:"Matthew Numash Final",caption:"A cropped excerpt from the Matthew Numash manuscript, with Greek and English openings, commentary columns, and an inset chapter note.",
+    image:{src:"/marketing/gallery/matthew-numash-opening-detail.webp",width:1048,height:312,alt:"Two cropped Matthew pages, one with Greek and one with English, each above two columns of commentary."}},
+  {title:"Parallel text",caption:"A sample DrashX export places the original and English side by side, with verse-linked commentary below. Hebrew: Open Scriptures Hebrew Bible (CC BY 4.0). English: JPS 1917 (public domain).",
+    image:{src:"/marketing/gallery/parallel-text.webp",width:672,height:547,alt:"Cropped Genesis export showing Hebrew and English in parallel and a boxed reading note."}},
+  {title:"Standalone articles",caption:"A sample DrashX export starts a chapter article on its own page, then continues with the passage and commentary.",
+    image:{src:"/marketing/gallery/separate-article-spread.webp",width:1064,height:449,alt:"Two cropped export pages: a chapter article on the left and the verse with commentary on the right."}},
+];
 
 export default function Home() {
   return <Suspense fallback={<main id="main" className="flex flex-1 flex-col"><ReaderSkeleton /></main>}>
@@ -95,25 +107,9 @@ function MarketingHome() {
         </div>
       </section>
 
-      <section className={`${shell} py-12 sm:py-16 lg:py-20`} aria-labelledby="workflow-title">
-        <header className="max-w-xl">
-          <h2 id="workflow-title" className="font-display text-balance text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">From passage to project</h2>
-          <p className="mt-3 text-pretty leading-7 text-fg-secondary-elevated">
-            Read on your own, or build something you can share. The verse stays at the center of both.
-          </p>
-        </header>
-        <ul className="mt-6 grid gap-3 md:grid-cols-3 sm:gap-4">
-          {features.map(({icon:Icon,title,body}) => (
-            <li key={title} className="min-w-0 rounded-[1.5rem] bg-md-surface-container p-5 sm:p-6">
-              <span className="inline-flex size-11 items-center justify-center rounded-xl bg-md-secondary-container text-md-on-secondary-container">
-                <Icon aria-hidden="true" className="size-5" strokeWidth={1.7} />
-              </span>
-              <h3 className="mt-4 font-display text-lg font-semibold">{title}</h3>
-              <p className="mt-2 text-sm leading-6 text-fg-secondary-elevated">{body}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <HomeManualGallery title="From passage to project"
+        introduction="See how DrashX keeps the text and your writing together, on desktop and on your phone."
+        className={`${shell} py-12 sm:py-16 lg:py-20`} slides={features} />
 
       <section className={`${shell} pb-12 sm:pb-16`} aria-labelledby="demo-title">
         <div className="grid gap-5 rounded-[1.75rem] bg-md-surface-container p-4 sm:p-7 lg:grid-cols-[minmax(0,0.65fr)_minmax(0,1.35fr)] lg:items-center lg:gap-8">
@@ -143,7 +139,11 @@ function MarketingHome() {
         </div>
       </section>
 
-      <HomeBookPreview className={shell} />
+      <HomeManualGallery title="See what a book can look like"
+        introduction="Browse a real manuscript excerpt and two layout examples made with the DrashX PDF exporter."
+        className={`${shell} pb-12 sm:pb-16`} slides={exportLayouts}>
+        <HomeBookCovers />
+      </HomeManualGallery>
 
       <section className={`${shell} pb-12 sm:pb-16`} aria-labelledby="faq-title">
         <h2 id="faq-title" className="font-display text-3xl font-semibold tracking-[-0.03em]">Common questions</h2>
