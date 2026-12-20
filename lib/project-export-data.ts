@@ -55,7 +55,7 @@ export async function loadExportProject(slug: string) {
   ]);
   const available = data<BookJoin[]>(catalog);
   const books = available.map(b => ({
-    id: b.id, osis: b.osis_code, title: b.title, sort: b.works.sort_order * 1000 + b.sort_order, work: b.work_id,
+    id: b.id, slug: b.slug, osis: b.osis_code, title: b.title, sort: b.works.sort_order * 1000 + b.sort_order, work: b.work_id,
     language: b.works.language_code,
     chapterCount: (b.chapters ?? []).reduce((max, chapter) => Math.max(max, chapter.number), 0),
   })).filter(book => book.chapterCount > 0).sort((a,b) => a.sort - b.sort || a.id - b.id);

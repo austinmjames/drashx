@@ -1,3 +1,5 @@
+import { loadAccountShell } from "@/lib/account-shell";
+import { displayExportBook } from "@/lib/export-book-picker";
 import { isJsonRequest, readSmallJson, RequestBodyTooLarge } from "@/lib/request-json";
 import { loadExportData, loadExportProject } from "@/lib/project-export-data";
 import { hasPrintableChapter, parseExportOptions } from "@/lib/project-export-options";
@@ -18,7 +20,7 @@ export async function POST(request: Request, {params}: {params: Promise<{slug: s
   }
   let body: {intent?: unknown; options?: unknown};
   try {
-    body = await readSmallJson(request,16000) as typeof body;
+    body = await readSmallJson(request,48000) as typeof body;
     if (!body || typeof body !== "object" || !["save","preview"].includes(String(body.intent))) throw new Error();
   } catch (error) {
     if (error instanceof RequestBodyTooLarge) return reply({error:"Export settings are too large."},413);
@@ -34,7 +36,9 @@ export async function POST(request: Request, {params}: {params: Promise<{slug: s
       const {data,error} = await access.supabase.from("projects").update({export_settings:options}).eq("id",access.project.id).select("id").maybeSingle();
       return error || !data ? reply({error:"Defaults could not be saved."},409) : reply({saved:true});
     }
-    const project = await loadExportData(access.supabase,access.project,access.books,options,options.numbering === "project" || !options.numbering ? access.numbering : options.numbering);
+    const naming = options.bookNaming ?? (await loadAccountShell()).readerNaming;
+    const books = access.books.map(book=>({...book,title:displayExportBook(book,naming)}));
+    const project = await loadExportData(access.supabase,access.project,books,options,options.numbering === "project" || !options.numbering ? access.numbering : options.numbering);
     project.chapters = project.chapters.filter(chapter => hasPrintableChapter(chapter, options));
     if (!project.chapters.length) return reply({error:"No printable verses or notes match this range and selection."},422);
     const result = await composeProjectPdf(sectionsForPrint(project,options),options,true);

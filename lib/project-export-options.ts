@@ -1,3 +1,5 @@
+import type { ReaderNaming } from "./reader-names";
+import { parseExportCredits, type ExportCredit } from "./export-credits";
 import { DEFAULT_VERSE_NUMBERING, exportLastChapter, parseVerseNumbering, type VerseNumbering } from "./verse-numbering";
 import {
   DEFAULT_HARDCOVER_TRIM_INDEX,
@@ -20,6 +22,7 @@ export type ExportOptions = {
   range: "project" | "book" | "chapters";
   book: number;
   bookIds: number[];
+  bookNaming?: ReaderNaming;
   numbering?: "project" | VerseNumbering;
   start: number;
   end: number;
@@ -31,6 +34,8 @@ export type ExportOptions = {
   back: boolean;
   appendix: boolean;
   fields: ExportFields;
+  // Absent means older settings. An explicit empty list clears inherited credits.
+  credits?: ExportCredit[];
 };
 
 export function defaultsForExport(title: string, bookIds: number[] = []): ExportOptions {
@@ -60,6 +65,8 @@ export function parseExportOptions(value: unknown, books: ExportBook[], restorin
   const bookIds = Array.isArray(input.bookIds) ? [...new Set(input.bookIds.filter((id): id is number => typeof id === "number" && available.has(id)))] : [];
   if (!restoring && input.range === "project" && (!bookIds.length || bookIds.length !== (Array.isArray(input.bookIds) ? input.bookIds.length : 0))) return "Choose the books you want to export.";
   if (!restoring && input.range !== "project" && (typeof input.book !== "number" || !available.has(input.book))) return "Choose a book to export.";
+  const bookNaming = input.bookNaming;
+  if (bookNaming !== undefined && bookNaming !== "neutral" && bookNaming !== "jewish" && bookNaming !== "christian") return "Choose valid book names.";
   const numbering = input.numbering == null || input.numbering === "project" ? "project" : parseVerseNumbering(input.numbering);
   if (!numbering) return "Choose a verse numbering.";
   if (input.range === "chapters") {
@@ -71,6 +78,8 @@ export function parseExportOptions(value: unknown, books: ExportBook[], restorin
   if (["verseColumns", "commentaryColumns", "footnoteColumns"].some(key => input[key] !== 1 && input[key] !== 2)) return "Choose one or two columns.";
   if (!input.fields || typeof input.fields !== "object" || Array.isArray(input.fields)) return "Enter valid title-page fields.";
   const meta = input.fields as Record<string, unknown>;
+  const credits = input.credits === undefined ? undefined : parseExportCredits(input.credits);
+  if (credits === null) return "Enter a name and role for each credit, or remove the unfinished row.";
   if (EXPORT_FIELDS.some(key => typeof meta[key] !== "string" || meta[key].length > (key === "rights" ? 2000 : 250))) return "Shorten the title or copyright fields.";
   return {
     trim: input.trim as number, margins: input.margins, numbering,
@@ -78,11 +87,13 @@ export function parseExportOptions(value: unknown, books: ExportBook[], restorin
     annotatedOnly: input.annotatedOnly as boolean, articlePlacement, range: input.range,
     book: typeof input.book === "number" && available.has(input.book) ? input.book : 0,
     bookIds,
+    ...(bookNaming !== undefined ? {bookNaming} : {}),
     start: typeof input.start === "number" ? input.start : 1,
     end: typeof input.end === "number" ? input.end : 1,
     verseColumns: input.original && input.translation ? input.verseColumns as 1 | 2 : 1,
     commentaryColumns: input.commentaryColumns as 1 | 2, footnoteColumns: input.footnoteColumns as 1 | 2,
     sidenotes: input.sidenotes as boolean, front: input.front as boolean, back: input.back as boolean, appendix: input.appendix as boolean,
+    ...(credits && { credits }),
     fields: Object.fromEntries(EXPORT_FIELDS.map(key => [key, (meta[key] as string).trim()])) as ExportFields,
   };
 }
