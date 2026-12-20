@@ -1,4 +1,5 @@
-import { CircleUserRound } from "lucide-react";
+import { CircleUserRound, LibraryBig } from "lucide-react";
+import { GuardedWorkspaceLink } from "./guarded-workspace-link";
 import { MobileNavigation } from "./mobile-navigation";
 import { DxMonogram } from "./dx-monogram";
 import Link from "next/link";
@@ -25,8 +26,16 @@ export async function SiteHeader() {
           <Link href="/" aria-label="DrashX home" className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring">
             <DxMonogram className="h-6 w-9" />
           </Link>
+          {account.signedIn && <nav aria-label="Workspace destinations" className="hidden shrink-0 items-center gap-1 xl:flex">
+            <GuardedWorkspaceLink href="/" className="inline-flex min-h-11 items-center rounded-full px-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-focus-ring" prefetch={false}>Read</GuardedWorkspaceLink>
+            <GuardedWorkspaceLink href="/projects" className="inline-flex min-h-11 items-center rounded-full px-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-focus-ring" prefetch={false}>Projects</GuardedWorkspaceLink>
+          </nav>}
           <div className="min-w-0 flex-1"><ReferenceSearch naming={account.readerNaming} chapters={chapters} numberingByProject={numberingByProject} /></div>
           <nav aria-label="Top navigation" className="flex shrink-0 items-center gap-1">
+            <GuardedWorkspaceLink href="/browse" prefetch={false} aria-label="Browse scripture library" title="Scripture library"
+              className="hidden min-h-11 min-w-11 items-center justify-center rounded-full hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring md:inline-flex">
+              <LibraryBig className="size-5" aria-hidden="true" />
+            </GuardedWorkspaceLink>
             <ReaderHeaderOptions />
             <ProjectPassagePicker projects={projects} />
             <div className="hidden md:block">

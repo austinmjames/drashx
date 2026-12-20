@@ -1,7 +1,8 @@
 "use client";
 
-import { BookOpen, FolderOpen, House, UserRound } from "lucide-react";
+import { BookOpen, FolderOpen, House, LibraryBig, UserRound } from "lucide-react";
 import Link from "next/link";
+import { confirmWorkspaceNavigation, GuardedWorkspaceLink } from "./guarded-workspace-link";
 import { usePathname, useRouter } from "next/navigation";
 import { useId, useLayoutEffect, useRef, useState } from "react";
 import { displayedVerseAddresses, type VerseNumbering } from "@/lib/verse-numbering";
@@ -56,7 +57,7 @@ export function MobileNavigation({ signedIn, chapters, numberingByProject, namin
   }
 
   const routes = [
-    { label: "Home", href: "/", match: ["/"], icon: House },
+    ...(!signedIn ? [{ label: "Home", href: "/", match: ["/"], icon: House }] : []),
     { label: "Read", match: ["/read", "/browse"], icon: BookOpen },
     { label: "Projects", href: "/projects", match: ["/projects"], icon: FolderOpen },
     { label: "Account", href: signedIn ? SETTINGS_ACCOUNT_HREF : "/login", match: ["/account", "/profile", "/settings", "/login", "/register"], icon: UserRound },
@@ -64,7 +65,7 @@ export function MobileNavigation({ signedIn, chapters, numberingByProject, namin
   return (
     <>
       <nav aria-label="Mobile navigation" className="dx-mobile-navigation fixed inset-x-0 bottom-0 z-20 bg-md-surface-container pb-[env(safe-area-inset-bottom)] shadow-[0_-1px_0_var(--border-subtle)] md:hidden">
-        <ul className="mx-auto grid w-full max-w-lg grid-cols-4 px-1 py-1">
+        <ul className={`mx-auto grid w-full max-w-lg px-1 py-1 ${signedIn ? "grid-cols-3" : "grid-cols-4"}`}>
           {routes.map(({ label, href, match, icon: Icon }) => {
             const current = label === "Read" ? open || !!route || pathname.startsWith("/browse") || pathname.startsWith("/read")
               : (label !== "Projects" || !route) && match.some(root => pathname === root || (root !== "/" && pathname.startsWith(root + "/")));
@@ -74,6 +75,22 @@ export function MobileNavigation({ signedIn, chapters, numberingByProject, namin
                 <Icon aria-hidden="true" className="size-5 shrink-0" strokeWidth={current ? 2.2 : 1.65} />
               </span>
             );
+            if (label === "Read" && signedIn) return <li key={label} className="flex min-w-0 items-stretch">
+              <GuardedWorkspaceLink href="/" prefetch={false} aria-current={current && !open ? "page" : undefined}
+                className={className+" min-w-0 flex-1"} aria-label="Read: resume reading">
+                <span className={`inline-flex h-8 w-full max-w-14 items-center justify-center rounded-full ${current && !open ? "bg-md-secondary-container text-md-on-secondary-container" : "group-hover:bg-md-surface-high"}`}>
+                  <BookOpen aria-hidden="true" className="size-5 shrink-0" />
+                </span>Read
+              </GuardedWorkspaceLink>
+              <button ref={read} type="button" aria-label="Browse scripture library" aria-haspopup="dialog"
+                aria-controls={id} aria-expanded={open}
+                className="flex min-w-11 flex-col items-center justify-center gap-1 rounded-xl px-0.5 text-center text-xs font-medium leading-tight text-fg-secondary focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus-ring"
+                onClick={() => setBrowser({pathname,position:{level:browserStart(undefined,naming)}})}>
+                <span className={`inline-flex h-8 w-9 items-center justify-center rounded-full ${open ? "bg-md-secondary-container text-md-on-secondary-container" : ""}`}>
+                  <LibraryBig aria-hidden="true" className="size-5 shrink-0" />
+                </span>Library
+              </button>
+            </li>;
             return (
               <li key={label} className="min-w-0">
                 {href ? (
@@ -103,7 +120,7 @@ export function MobileNavigation({ signedIn, chapters, numberingByProject, namin
               move={position => setBrowser({ position, pathname })}
               select={(book, chapter) => {
                 const target = numberedChapterDestination(project, book, chapter, numbering);
-                if (target) { close();router.push(target); }
+                if (target && confirmWorkspaceNavigation()) { close();router.push(target); }
               }}
               close={close} />
           </div>

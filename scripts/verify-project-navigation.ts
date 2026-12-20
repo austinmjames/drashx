@@ -1,0 +1,23 @@
+import assert from "node:assert/strict";
+import {projectNavigationGroups} from "../lib/project-navigation";
+
+const slug="current-project";
+const root="/projects/"+slug;
+const args={slug,pathname:root,mayWrite:true,mayManage:true,canPublish:true};
+const items=(options:Partial<typeof args>&{articlesOpen?:boolean;verse?:string}={})=>projectNavigationGroups({...args,...options}).flatMap(group=>group.destinations);
+assert(items().find(item=>item.id==="overview")?.current);
+assert.equal(items().find(item=>item.id==="export")?.href,root+"/export");
+assert.equal(items().find(item=>item.id==="people")?.href,root+"#project-people");
+assert(items().some(item=>item.id==="notebook" && !item.href));
+assert(items().some(item=>item.id==="resources" && !item.href));
+assert(!items({mayManage:false,mayWrite:false}).some(item=>["ownership","notebook","history"].includes(item.id)));
+assert(!items({canPublish:false}).some(item=>item.id==="export"));
+const same=root+"/commentary/matthew/3";
+assert.equal(items({pathname:same}).find(item=>item.id==="articles")?.href,same+"?intro=project");
+assert.equal(items({pathname:same,verse:"7-9"}).find(item=>item.id==="articles")?.href,same+"?v=7-9&intro=project");
+assert.equal(items({pathname:same,articlesOpen:true,verse:"7"}).find(item=>item.id==="reader")?.href,same+"?v=7");
+assert.equal(items({pathname:same,verse:"7&intro=other"}).find(item=>item.id==="reader")?.href,same);
+assert(items({pathname:same,articlesOpen:true}).find(item=>item.id==="articles")?.current);
+assert(!items({pathname:same,articlesOpen:true}).find(item=>item.id==="reader")?.current);
+assert(!items({pathname:"/projects/other/commentary/matthew/3"}).some(item=>item.href?.startsWith("/projects/other")));
+console.log("Verified project scope, permissions, stable navigation and inactive roadmap destinations.");

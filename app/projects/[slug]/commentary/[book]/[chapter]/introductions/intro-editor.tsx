@@ -68,7 +68,7 @@ export function IntroEditor({ title, hideTitle = false, document, save, onCancel
       } catch { setError("The article could not be saved."); }
     });
   }
-  return <form onSubmit={submit} className="grid min-w-0 gap-4">
+  return <form data-dx-authoring-editor onSubmit={submit} className="grid min-w-0 gap-4">
     <label className="grid gap-1 text-sm font-medium">Title<input name="title" required pattern={".*\\S.*"} spellCheck maxLength={200} className={accountControlClass} defaultValue={title}/></label>
     <div className="grid gap-0.5">
       <label className="inline-flex min-h-11 w-fit items-center gap-3 text-sm font-medium">

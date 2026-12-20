@@ -3,6 +3,7 @@ import { TranslationLockDialog } from "./translation-lock-dialog";
 import type { ProjectTranslationBase } from "@/lib/project-translation-base";
 
 import { Node as EditorNode, type JSONContent } from "@tiptap/core";
+import { closeHistory } from "@tiptap/pm/history";
 import { EditorContent, useEditor, useEditorState } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import { Bold, Braces, ChevronDown, FilePenLine, Italic, List, Maximize2, Minimize2, Pencil, Save, Settings, Underline, X } from "lucide-react";
@@ -20,6 +21,8 @@ import { commentaryDraftStorage, discardCommentaryDraft, keepCommentaryDraft, re
 import { normalizeStudioDocument, studioEditorDocument, type StudioFootnote } from "@/lib/studio-document";
 import type { CommentaryPlacement } from "@/lib/commentary-placement";
 import type { CommentaryNode } from "@/lib/commentary-document";
+import { commentaryTemplateBlocks } from "@/lib/commentary-templates";
+import { CommentaryTemplatePicker } from "./commentary-template-picker";
 import { ArticleReferencePicker } from "./article-reference-picker";
 import { referenceIconButton, ReferenceToolContents } from "./reference-toolbar-icons";
 import { parseArticleReference } from "@/lib/article-reference";
@@ -381,7 +384,7 @@ function StudioEditorForm({ action, adminEditConfirmed, searchArticles, verse, o
           </label>}
         </div>
       </StatusNotice>}
-      <form ref={formRef} onSubmit={submit} onChange={draftScope ? () => touchDraft(value=>value+1) : undefined} className={translation || fullPanel ? "grid min-w-0 gap-3" : "mt-2 grid min-w-0 gap-3 rounded-2xl border border-border-strong bg-surface p-3"}>
+      <form data-dx-authoring-editor ref={formRef} onSubmit={submit} onChange={draftScope ? () => touchDraft(value=>value+1) : undefined} className={translation || fullPanel ? "grid min-w-0 gap-3" : "mt-2 grid min-w-0 gap-3 rounded-2xl border border-border-strong bg-surface p-3"}>
         <fieldset disabled={pending || Boolean(recovered)} inert={Boolean(recovered)} className="grid min-w-0 gap-3">
           {translation ? (
             <label className="grid gap-1 text-sm font-medium">English translation
@@ -413,6 +416,17 @@ function StudioEditorForm({ action, adminEditConfirmed, searchArticles, verse, o
             </label>
             <span id={commentaryLabel} className="text-sm font-medium">Commentary</span>
             {editor && localDraftScope && <WritingGoal scope={{ ...localDraftScope, kind: "commentary" }} count={wordCount} />}
+            {editor && <CommentaryTemplatePicker insert={id => {
+              const blocks = commentaryTemplateBlocks(id);
+              if (!blocks) return false;
+              const { doc } = editor.state;
+              const empty = doc.childCount === 1 && doc.firstChild?.type.name === "paragraph" && !doc.firstChild.content.size;
+              const destination = empty ? { from: 0, to: doc.content.size } : doc.content.size;
+              const inserted = editor.chain().command(({ tr }) => { closeHistory(tr); return true; })
+                .insertContentAt(destination, blocks).focus("end").run();
+              if (inserted) editor.view.dispatch(closeHistory(editor.state.tr));
+              return inserted;
+            }} />}
             {editor ? <EditorContent editor={editor} className={`min-w-0 ${fullPanel ? "[&_.tiptap]:min-h-[44dvh]" : ""}`} /> : <Skeleton className="h-32 w-full" />}
           </>}
           {translation && footnoteButton}
