@@ -48,6 +48,7 @@ type ActiveWord = {
 
 type WordStudyApi = {
   active: ActiveWord | null;
+  sheet: boolean;
   project?: string;
   naming?: ReaderNaming;
   numbering?: VerseNumbering;
@@ -157,35 +158,42 @@ export function WordStudy({ children, project, naming, numbering }: { children: 
       };
     }
 
-    let tracking = false;
+    let outsidePointer: number | null = null;
     let startX = 0;
     let startY = 0;
     let distance = 0;
     function onPointerDown(event: PointerEvent) {
       const target = event.target;
-      if (!(target instanceof Element)) return;
+      if (!(target instanceof Element) || !event.isPrimary || event.button !== 0) return;
+      outsidePointer = null;
       if (target.closest("[data-word-study], [data-word-popover]")) return;
-      tracking = true;
+      outsidePointer = event.pointerId;
       distance = 0;
       startX = event.clientX;
       startY = event.clientY;
     }
     function onPointerMove(event: PointerEvent) {
-      if (!tracking) return;
+      if (event.pointerId !== outsidePointer) return;
       distance = Math.max(distance, Math.hypot(event.clientX - startX, event.clientY - startY));
     }
-    function onPointerUp() {
-      if (tracking && isTap(distance)) close();
-      tracking = false;
+    function onPointerUp(event: PointerEvent) {
+      if (event.pointerId !== outsidePointer) return;
+      outsidePointer = null;
+      if (isTap(distance)) close();
+    }
+    function onPointerCancel(event: PointerEvent) {
+      if (event.pointerId === outsidePointer) outsidePointer = null;
     }
     document.addEventListener("pointerdown", onPointerDown);
     document.addEventListener("pointermove", onPointerMove);
     document.addEventListener("pointerup", onPointerUp);
+    document.addEventListener("pointercancel", onPointerCancel);
     return () => {
       document.removeEventListener("keydown", onKey);
       document.removeEventListener("pointerdown", onPointerDown);
       document.removeEventListener("pointermove", onPointerMove);
       document.removeEventListener("pointerup", onPointerUp);
+      document.removeEventListener("pointercancel", onPointerCancel);
     };
   }, [active, close, sheet]);
 
@@ -199,7 +207,7 @@ export function WordStudy({ children, project, naming, numbering }: { children: 
   useEffect(() => () => cancelClose(), [cancelClose]);
 
   const api: WordStudyApi = {
-    active,
+    active, sheet,
     project, naming, numbering,
     open: (word, trigger) => {
       triggerRef.current = trigger;
@@ -300,17 +308,17 @@ function WordButton({
       aria-controls={selected ? "word-study-popover" : undefined}
       className={`inline cursor-pointer border-0 p-0 text-inherit font-[inherit] text-[length:inherit] leading-[inherit] touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring ${selected ? "rounded-sm bg-highlight-selection" : "bg-transparent"}`}
       onPointerEnter={(event) => {
-        if (event.pointerType !== "mouse") return;
+        if (study.sheet || event.pointerType !== "mouse" || !finePointer()) return;
         openFrom(event.currentTarget);
       }}
       onPointerLeave={(event) => {
-        if (event.pointerType !== "mouse") return;
+        if (study.sheet || event.pointerType !== "mouse" || !finePointer()) return;
         study.scheduleClose();
       }}
       onClick={event => {
         const element = ref.current;
         if (!element) return;
-        if (event.detail === 0 || finePointer()) {
+        if (event.detail === 0 || (!study.sheet && finePointer())) {
           openFrom(element, event.detail === 0);
           return;
         }
@@ -318,7 +326,7 @@ function WordButton({
         else openFrom(element);
       }}
       onFocus={(event) => {
-        if (study.restoringFocus() || !event.currentTarget.matches(":focus-visible")) return;
+        if (study.sheet || study.restoringFocus() || !event.currentTarget.matches(":focus-visible")) return;
         openFrom(event.currentTarget);
       }}
       onBlur={(event) => {
@@ -552,7 +560,7 @@ function WordSheet({
   );
 
   function onHandlePointerDown(event: React.PointerEvent<HTMLDivElement>) {
-    if (closing) return;
+    if (closing || !event.isPrimary || event.button !== 0) return;
     if (event.target instanceof Element && event.target.closest("button")) return;
     const handle = event.currentTarget;
     handle.setPointerCapture(event.pointerId);
@@ -561,15 +569,22 @@ function WordSheet({
     setDragY(0);
     const samples = [{ y: event.clientY, t: event.timeStamp }];
     function onMove(move: PointerEvent) {
+      if (move.pointerId !== event.pointerId) return;
       samples.push({ y: move.clientY, t: move.timeStamp });
       if (samples.length > 6) samples.shift();
       setDragY(move.clientY - event.clientY);
     }
     function onUp(end: PointerEvent) {
+      if (end.pointerId !== event.pointerId) return;
       handle.removeEventListener("pointermove", onMove);
       handle.removeEventListener("pointerup", onUp);
       handle.removeEventListener("pointercancel", onUp);
       delete handle.dataset.dragging;
+      if (end.type === "pointercancel") {
+        setDragging(false);
+        setDragY(0);
+        return;
+      }
       const last = samples[samples.length - 1];
       finishDrag((last?.y ?? end.clientY) - event.clientY, samples);
     }
@@ -583,16 +598,19 @@ function WordSheet({
     if (!node) return;
     const scroller = node;
     let startY = 0;
+    let activePointer: number | null = null;
     let pulling = false;
     let samples: Array<{ y: number; t: number }> = [];
     function onDown(event: PointerEvent) {
-      if (scroller.scrollTop > 0) return;
+      if (!event.isPrimary || event.button !== 0 || scroller.scrollTop > 0 || activePointer !== null) return;
+      if (event.target instanceof Element && event.target.closest("button, a, input, select, textarea, [role=tab]")) return;
+      activePointer = event.pointerId;
       startY = event.clientY;
       pulling = false;
       samples = [{ y: event.clientY, t: event.timeStamp }];
     }
     function onMove(event: PointerEvent) {
-      if (scroller.scrollTop > 0 && !pulling) return;
+      if (event.pointerId !== activePointer || (scroller.scrollTop > 0 && !pulling)) return;
       const delta = event.clientY - startY;
       if (!pulling) {
         if (delta < 8) return;
@@ -605,21 +623,32 @@ function WordSheet({
       if (samples.length > 6) samples.shift();
       setDragY(delta);
     }
-    function onUp() {
+    function onUp(event: PointerEvent) {
+      if (event.pointerId !== activePointer) return;
+      activePointer = null;
       if (!pulling) return;
       const last = samples[samples.length - 1];
       pulling = false;
       finishDrag((last?.y ?? startY) - startY, samples);
     }
+    function onCancel(event: PointerEvent) {
+      if (event.pointerId !== activePointer) return;
+      activePointer = null;
+      if (!pulling) return;
+      pulling = false;
+      setDragging(false);
+      setDragY(0);
+    }
     scroller.addEventListener("pointerdown", onDown);
     scroller.addEventListener("pointermove", onMove);
-    scroller.addEventListener("pointerup", onUp);
-    scroller.addEventListener("pointercancel", onUp);
+    // Mouse release can occur outside the scroller before capture begins.
+    window.addEventListener("pointerup", onUp);
+    window.addEventListener("pointercancel", onCancel);
     return () => {
       scroller.removeEventListener("pointerdown", onDown);
       scroller.removeEventListener("pointermove", onMove);
-      scroller.removeEventListener("pointerup", onUp);
-      scroller.removeEventListener("pointercancel", onUp);
+      window.removeEventListener("pointerup", onUp);
+      window.removeEventListener("pointercancel", onCancel);
     };
   }, [finishDrag, status, word.osisId, word.position]);
 
