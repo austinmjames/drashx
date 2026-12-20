@@ -102,7 +102,7 @@ function main() {
   const register = readFileSync("app/register/registration-form.tsx", "utf8");
   assert(register.includes('name="full_name"'), "registration does not ask for a full name");
   assert(register.includes("required"), "registration dropped a required field");
-  assert(register.includes("<LegalAgreement />"), "registration dropped the legal acceptance box");
+  assert(register.includes("<LegalAgreement revision={revision} />"), "registration dropped the legal acceptance box");
   assert(!register.includes("ReligionSelect"), "registration still prompts for a legacy library preference");
   const profileAction = readFileSync("app/actions/profile.ts", "utf8");
   assert(!profileAction.includes("religion:"), "profile saves must not overwrite stored legacy religion");

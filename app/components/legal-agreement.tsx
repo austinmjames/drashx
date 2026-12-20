@@ -1,12 +1,14 @@
 import Link from "next/link";
 
 /** Unticked agreement control. The visible sentence is the required agreement. */
-export function LegalAgreement({ checked, onCheckedChange }: {
+export function LegalAgreement({ checked, onCheckedChange, revision }: {
   checked?: boolean;
   onCheckedChange?: (checked: boolean) => void;
-} = {}) {
+  revision: string;
+}) {
   return (
     <div className="flex flex-col gap-2">
+      <input type="hidden" name="legal_revision" value={revision} />
       <label className="flex min-h-11 items-start gap-3 py-1 text-sm leading-6">
         <input
           name="agree"

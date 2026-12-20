@@ -13,6 +13,7 @@ import type { SignupResult } from "@/lib/signup-retry";
 const messages = {
   invalid: "Enter a valid email and a password of at least 6 characters.",
   terms: "Tick the box to agree to the Terms and Privacy Policy.",
+  "policy-changed": "Refresh this page and review the updated policy before creating your account.",
   name: "Enter your full name.",
   long: "Use a full name of 80 characters or fewer.",
   unavailable: "We couldn’t complete signup. Try again in a moment.",
@@ -20,7 +21,7 @@ const messages = {
   delivery: "We couldn’t send the confirmation email. Check that your address is correct and try again later.",
 } as const;
 
-export function RegistrationForm({ next, configured, initial }: { next: string; configured: boolean; initial: SignupResult }) {
+export function RegistrationForm({ next, configured, initial, revision }: { next: string; configured: boolean; initial: SignupResult; revision: string }) {
   const [result, setResult] = useState(initial);
   const [seconds, setSeconds] = useState(initial.kind === "cooldown" ? initial.seconds : 0);
   const router = useRouter();
@@ -89,7 +90,7 @@ export function RegistrationForm({ next, configured, initial }: { next: string; 
       Password
       <input name="password" type="password" autoComplete="new-password" required minLength={6} className={accountControlClass} />
     </label>
-    <LegalAgreement />
+    <LegalAgreement revision={revision} />
     <button type="submit" disabled={!configured || pending || navigating || seconds > 0} aria-busy={pending || navigating || undefined}
       className={`${accountButtonClass} disabled:cursor-not-allowed disabled:opacity-70`}>
       <UserPlus aria-hidden="true" className="size-4" />

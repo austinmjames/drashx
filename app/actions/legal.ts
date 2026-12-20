@@ -1,10 +1,11 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { agreedToLegal, pathAfterAcceptance } from "@/lib/legal";
+import { agreedToLegal, legalAcceptanceMetadata, legalAgreementIsCurrent, pathAfterAcceptance } from "@/lib/legal";
 import { recordCurrentLegalAcceptance } from "@/lib/legal-gate";
 import { needsDetailsPrompt, pathAfterProfilePrompt } from "@/lib/profile";
 import { loadOwnProfile } from "@/lib/profile-db";
+import { currentAgreementDocuments } from "@/lib/privacy-publication";
 import { createClient } from "@/lib/supabase/server";
 
 export async function acceptLegal(formData: FormData) {
@@ -22,7 +23,10 @@ export async function acceptLegal(formData: FormData) {
     redirect(`/login?next=${encodeURIComponent(back)}`);
   }
 
-  const saved = await recordCurrentLegalAcceptance(supabase, data.user.id);
+  const documents = await currentAgreementDocuments(supabase);
+  if (!documents) redirect(`${back}&error=unavailable`);
+  if (!legalAgreementIsCurrent(formData, documents)) redirect(`${back}&error=policy-changed`);
+  const saved = await recordCurrentLegalAcceptance(supabase, data.user.id, legalAcceptanceMetadata(undefined, documents));
   if (saved) redirect(`${back}&error=save`);
 
   await supabase.rpc("accept_my_invites");

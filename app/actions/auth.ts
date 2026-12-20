@@ -2,7 +2,8 @@
 
 import { redirect } from "next/navigation";
 import { destinationAfterSignIn, recordCurrentLegalAcceptance } from "@/lib/legal-gate";
-import { agreedToLegal, legalAcceptanceMetadata, pathAfterAcceptance } from "@/lib/legal";
+import { agreedToLegal, legalAgreementIsCurrent, legalAcceptanceMetadata, pathAfterAcceptance } from "@/lib/legal";
+import { currentAgreementDocuments } from "@/lib/privacy-publication";
 import { requestOrigin } from "@/lib/origin";
 import { normalizeFullName, profileSignupData } from "@/lib/profile";
 import { safeNextPath } from "@/lib/slug";
@@ -30,11 +31,15 @@ export async function registerAttempt(formData: FormData): Promise<SignupResult 
   if (!agreedToLegal(formData)) {
     return { kind: "terms" };
   }
+  const documents = await currentAgreementDocuments(supabase);
+  if (!documents) return { kind: "unavailable" };
+  if (!legalAgreementIsCurrent(formData, documents)) return { kind: "policy-changed" };
   const name = normalizeFullName(formData.get("full_name"));
   if ("error" in name) {
     return { kind: name.error === "long" ? "long" : "name" };
   }
 
+  const accepted = legalAcceptanceMetadata(undefined, documents);
   const origin = await requestOrigin();
   const { data, error } = await supabase.auth.signUp({
     email,
@@ -42,7 +47,7 @@ export async function registerAttempt(formData: FormData): Promise<SignupResult 
     options: {
       emailRedirectTo: `${origin}/auth/confirm?next=${encodeURIComponent(next)}`,
       data: {
-        legal_acceptance: legalAcceptanceMetadata(),
+        legal_acceptance: accepted,
         ...profileSignupData(name.name),
       },
     },
@@ -52,7 +57,7 @@ export async function registerAttempt(formData: FormData): Promise<SignupResult 
     return signupFailure(error);
   }
   if (data.session && data.user) {
-    const saved = await recordCurrentLegalAcceptance(supabase, data.user.id);
+    const saved = await recordCurrentLegalAcceptance(supabase, data.user.id, accepted);
     if (saved) return { kind: "navigate", href: `/legal/accept?error=save&next=${encodeURIComponent(next)}` };
     return { kind: "navigate", href: await destinationAfterSignIn(supabase, data.user, next) };
   }

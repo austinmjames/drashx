@@ -5,7 +5,7 @@ import { ChevronRight, FileText, Scale } from "lucide-react";
 import { LegalAcceptanceForm } from "./legal-acceptance-form";
 import { LegalFormError } from "@/app/components/legal-form-error";
 import { NotConfigured } from "@/app/components/not-configured";
-import { pathAfterAcceptance, requiredDocuments } from "@/lib/legal";
+import { legalAgreementRevision, pathAfterAcceptance } from "@/lib/legal";
 import { loadAcceptanceGate } from "@/lib/legal-gate";
 import { supabaseEnv } from "@/lib/supabase/env";
 import { currentUser } from "@/lib/supabase/server";
@@ -42,7 +42,7 @@ export default async function AcceptLegalPage({
   const gate = await loadAcceptanceGate(supabase, user.id);
   if (gate.state === "current") redirect(next);
 
-  const documents = gate.state === "pending" ? gate.pending : requiredDocuments();
+  const documents = gate.pending;
 
   return (
     <main className="mx-auto flex w-full max-w-xl flex-1 flex-col gap-6 px-4 py-8 sm:px-6 sm:py-12">
@@ -70,11 +70,16 @@ export default async function AcceptLegalPage({
       {error === "terms" ? (
         <LegalFormError>Tick the box to accept the Terms and Privacy Policy.</LegalFormError>
       ) : null}
+      {error === "policy-changed" ? (
+        <LegalFormError>The documents changed while this page was open. Review the current versions before accepting.</LegalFormError>
+      ) : null}
       {error === "save" ? (
         <LegalFormError>The acceptance could not be saved. Try again.</LegalFormError>
       ) : null}
       {error === "not-configured" ? <NotConfigured /> : null}
-      <LegalAcceptanceForm next={next} />
+      {gate.state === "pending" && gate.documents ? (
+        <LegalAcceptanceForm next={next} revision={legalAgreementRevision(gate.documents)} />
+      ) : <LegalFormError>The current agreement couldn’t be verified. Try again shortly.</LegalFormError>}
     </main>
   );
 }

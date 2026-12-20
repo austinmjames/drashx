@@ -1,0 +1,22 @@
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { confirmAnalyticsPublication as permit } from "../../lib/analytics-publication-proof.mjs";
+import { reviewedAnalyticsPublication } from "../../lib/analytics-policy-manifest.mjs";
+import { effectivePrivacyPublication } from "./effective-privacy-publication.mjs";
+const rendered={version:"2026-12-20.1",publishedAt:"2026-12-20T08:00:00.000Z",title:"Privacy Policy",body:"Synthetic exact disclosure"};
+const reviewed={version:rendered.version,publishedAt:rendered.publishedAt,title:rendered.title,
+  sha256:createHash("sha256").update(rendered.body).digest("hex")};
+const row={slug:"privacy",version:rendered.version,published_at:rendered.publishedAt,title:rendered.title,body:rendered.body,requires_acceptance:true};
+let calls=0;
+const load=(rows, manifests)=>{calls++; return effectivePrivacyPublication(rows,manifests,Date.parse("2026-12-20T08:01:00Z"));};
+assert.equal(reviewedAnalyticsPublication?.version,"2026-12-20.1");
+assert.equal(reviewedAnalyticsPublication?.sha256,"83162539713910cae278c6ee89c044bc9d5a5c51d7a578404296107c0262f7c2","production reviewed notice matches staged approved wording");
+assert.equal(await permit([row],{rendered,reviewed:null,load}),false);
+assert.equal(await permit([row],{rendered:{...rendered,body:"Edited disclosure"},reviewed,load}),false);
+assert.equal(calls,0);
+assert.equal(await permit([row],{rendered,reviewed,load}),true);
+assert.equal(await permit([{...row,body:"Different database disclosure"}],{rendered,reviewed,load}),false);
+assert.equal(await permit([{...row,published_at:"2026-12-20T11:00:00.000Z"}],{rendered,reviewed,load}),false);
+assert.equal(await permit(null,{rendered,reviewed,load}),false);
+assert.equal(await permit([{...row,version:"2026-12-15.1"}],{rendered,reviewed,load}),false);
+console.log("Analytics publication proof requires matching rendered and database notices, and shuts off on rollback.");

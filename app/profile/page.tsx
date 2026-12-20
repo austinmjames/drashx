@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ChevronDown, Eye, Globe2, Heart, Link2, LockKeyhole, Pencil, Save, Shield, UserRound } from "lucide-react";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
+import { currentPrivacyPublication } from "@/lib/privacy-publication";
 import { currentUser } from "@/lib/supabase/server";
 import { emptyDraft, profileInterests, profilePreview, publicProfileHref, type ProfileDraft } from "@/lib/public-profile";
 import { accountButtonClass, accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
@@ -32,10 +33,11 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
   const {supabase,user}=await currentUser();
   if(!supabase||!user)redirect("/login?next=/profile");
   const fields = "public_name,handle,bio,status,religion,show_religion,denomination,show_denomination,interests,primary_language,published,publication_consent_at,author_url,organization_name,organization_url,project_titles,show_projects,image_data";
-  const [draftResult, projects, discovery] = await Promise.all([
+  const [draftResult, projects, discovery, privacy] = await Promise.all([
     supabase.from("public_profile_drafts").select(fields).eq("user_id",user.id).maybeSingle().returns<ProfileDraft|null>(),
     supabase.from("projects").select("id,title").eq("owner_id",user.id).order("id"),
     supabase.from("public_profile_drafts").select("search_discoverable").eq("user_id",user.id).maybeSingle(),
+    currentPrivacyPublication(supabase),
   ]);
   const d=draftResult.data??emptyDraft;
   const preview=profilePreview(d);
@@ -94,7 +96,7 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
           </section>
           <section aria-labelledby="privacy-heading" className={`${section} grid gap-1 p-3 sm:p-4`}>
             <h2 id="privacy-heading" className="flex items-center gap-2 text-base font-semibold"><Shield aria-hidden="true" className="size-4" /> Privacy</h2>
-            <label className={`${check} font-medium`}><input type="checkbox" name="published" defaultChecked={d.published}/> Publish profile</label>
+            <label className={`${check} font-medium`}>{privacy && <input type="hidden" name="profile_privacy_version" value={privacy.version}/>}<input type="checkbox" name="published" defaultChecked={d.published}/> Publish profile</label>
             {!discovery.error && <label className={check}><input type="checkbox" name="search_discoverable" defaultChecked={discovery.data?.search_discoverable ?? false}/> Show my published profile in search</label>}
             <p className="text-sm text-fg-secondary-elevated">If published, anyone with the link can see your public fields. Saving applies these choices.</p>
           </section>

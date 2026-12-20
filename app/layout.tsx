@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Arimo, Geist, Geist_Mono, Roboto } from "next/font/google";
 import { Suspense } from "react";
+import { AnalyticsConsent } from "./components/analytics-preferences";
+import { analyticsSettings } from "@/lib/analytics-config";
 import { ActionToastViewport } from "./components/action-toast";
 import { AccountPrefsSync } from "./components/account-prefs-sync";
 import { PageScrollbar } from "./components/page-scrollbar";
@@ -40,6 +42,12 @@ export const metadata: Metadata = {
     "Collaborative Bible commentary: original-language text, an editable English translation, and notes that export to a print book.",
 };
 
+async function FooterWithVerifiedMetrics() {
+  const settings = analyticsSettings();
+  const metrics = settings ? await settings.policyIsCurrent() : false;
+  return <><SiteFooter metrics={metrics} />{metrics && <AnalyticsConsent />}</>;
+}
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
@@ -62,7 +70,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <SiteHeader />
         </Suspense>
         {children}
-        <SiteFooter />
+        <Suspense fallback={<SiteFooter metrics={false} />}><FooterWithVerifiedMetrics /></Suspense>
       </body>
     </html>
   );

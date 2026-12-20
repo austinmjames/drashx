@@ -344,8 +344,18 @@ export function agreedToLegal(formData: FormData) {
   return formData.get("agree") === "yes";
 }
 
-export function legalAcceptanceMetadata(acceptedAt = new Date().toISOString()) {
-  return requiredDocuments().map((doc) => ({
+/** Binds the checkbox submission to the exact versions on the rendered form. */
+export function legalAgreementRevision(documents: LegalDocument[] = LEGAL_DOCUMENTS) {
+  return requiredDocuments(documents).map(({ slug, version }) => `${slug}:${version}`).join("|");
+}
+
+export function legalAgreementIsCurrent(formData: FormData, documents: LegalDocument[] = LEGAL_DOCUMENTS) {
+  const revisions = formData.getAll("legal_revision");
+  return revisions.length === 1 && revisions[0] === legalAgreementRevision(documents);
+}
+
+export function legalAcceptanceMetadata(acceptedAt = new Date().toISOString(), documents = LEGAL_DOCUMENTS) {
+  return requiredDocuments(documents).map((doc) => ({
     slug: doc.slug,
     version: doc.version,
     accepted_at: acceptedAt,

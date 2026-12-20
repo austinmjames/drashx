@@ -21,12 +21,12 @@ function AcceptanceButton({ agreed }: { agreed: boolean }) {
   );
 }
 
-export function LegalAcceptanceForm({ next }: { next: string }) {
+export function LegalAcceptanceForm({ next, revision }: { next: string; revision: string }) {
   const [agreed, setAgreed] = useState(false);
   return (
     <form action={acceptLegal} className="flex flex-col gap-4">
       <input type="hidden" name="next" value={next} />
-      <LegalAgreement checked={agreed} onCheckedChange={setAgreed} />
+      <LegalAgreement revision={revision} checked={agreed} onCheckedChange={setAgreed} />
       <AcceptanceButton agreed={agreed} />
     </form>
   );
