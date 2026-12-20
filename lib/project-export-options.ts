@@ -1,3 +1,4 @@
+import { parseArticleExclusions } from "./export-article-selection";
 import type { ReaderNaming } from "./reader-names";
 import { parseExportCredits, type ExportCredit } from "./export-credits";
 import { DEFAULT_VERSE_NUMBERING, exportLastChapter, parseVerseNumbering, type VerseNumbering } from "./verse-numbering";
@@ -41,7 +42,8 @@ export type ExportOptions = {
   sidenotes: boolean;
   front: boolean;
   back: boolean;
-  appendix: boolean;
+  // Exclusions keep newly created articles selected, even with a saved preset.
+  excludedArticles?: string[];
   fields: ExportFields;
   // Absent means older settings. An explicit empty list clears inherited credits.
   credits?: ExportCredit[];
@@ -58,7 +60,7 @@ export function defaultsForExport(title: string, bookIds: number[] = []): Export
     original: true, translation: true, commentary: true, annotatedOnly: false, articlePlacement: "inline",
     numbering: "project", range: "project", book: 0, bookIds, start: 1, end: 1,
     verseColumns: 1, commentaryColumns: 2, footnoteColumns: 2, sidenotes: true,
-    front: true, back: true, appendix: true,
+    front: true, back: true,
     fields: { title, subtitle: "", author: "", translator: "", edition: "", publisher: "", year: "", copyrightHolder: "", isbn: "", rights: "" },
   };
 }
@@ -66,7 +68,7 @@ export function defaultsForExport(title: string, bookIds: number[] = []): Export
 export function parseExportOptions(value: unknown, books: ExportBook[], restoring = false, projectNumbering = DEFAULT_VERSE_NUMBERING): ExportOptions | string {
   if (!value || typeof value !== "object" || Array.isArray(value)) return "Choose export settings.";
   const input = value as Record<string, unknown>;
-  const bool = ["original", "translation", "commentary", "annotatedOnly", "sidenotes", "front", "back", "appendix"] as const;
+  const bool = ["original", "translation", "commentary", "annotatedOnly", "sidenotes", "front", "back"] as const;
   if (bool.some(key => typeof input[key] !== "boolean")) return "Choose valid content options.";
   if (!input.original && !input.translation && !input.commentary) return "Turn on at least one content option.";
   if (!Number.isInteger(input.trim) || !KDP_HARDCOVER_TRIMS[input.trim as number]) return "Choose a hardcover trim.";
@@ -95,6 +97,8 @@ export function parseExportOptions(value: unknown, books: ExportBook[], restorin
   const bothLanguages = input.original === true && input.translation === true;
   if (!input.fields || typeof input.fields !== "object" || Array.isArray(input.fields)) return "Enter valid title-page fields.";
   const meta = input.fields as Record<string, unknown>;
+  const excludedArticles = input.excludedArticles === undefined ? undefined : parseArticleExclusions(input.excludedArticles);
+  if (excludedArticles === null) return "Choose a valid set of articles.";
   const credits = input.credits === undefined ? undefined : parseExportCredits(input.credits);
   if (credits === null) return "Enter a name and role for each credit, or remove the unfinished row.";
   if (EXPORT_FIELDS.some(key => typeof meta[key] !== "string" || meta[key].length > (key === "rights" ? 2000 : 250))) return "Shorten the title or copyright fields.";
@@ -110,7 +114,8 @@ export function parseExportOptions(value: unknown, books: ExportBook[], restorin
     verseColumns: bothLanguages && (explicitLayout ? explicitLayout === "parallel" : input.verseColumns === 2) ? 2 : 1,
     ...(bothLanguages && explicitLayout ? {verseLayout:explicitLayout} : {}),
     commentaryColumns: input.commentaryColumns as 1 | 2, footnoteColumns: input.footnoteColumns as 1 | 2,
-    sidenotes: input.commentary === true && input.sidenotes === true, front: input.front as boolean, back: input.back as boolean, appendix: input.appendix as boolean,
+    sidenotes: input.commentary === true && input.sidenotes === true, front: input.front as boolean, back: input.back as boolean,
+    ...(excludedArticles?.length ? {excludedArticles} : {}),
     ...(credits && { credits }),
     fields: Object.fromEntries(EXPORT_FIELDS.map(key => [key, (meta[key] as string).trim()])) as ExportFields,
   };
@@ -125,7 +130,7 @@ export function hasPrintableChapter(chapter: {
   parshahArticleGroups?: readonly unknown[];
   verses: readonly {original: string; translation: string; notes: readonly unknown[]}[];
 }, options: Pick<ExportOptions, "commentary" | "original" | "translation">): boolean {
-  return Boolean(options.commentary && (chapter.bookIntro || chapter.bookIntros?.length || chapter.chapterIntro || chapter.chapterIntros?.length || chapter.parshahArticleGroups?.length)) ||
+  return Boolean(chapter.bookIntro || chapter.bookIntros?.length || chapter.chapterIntro || chapter.chapterIntros?.length || chapter.parshahArticleGroups?.length) ||
     chapter.verses.some(verse => Boolean(
       (options.original && verse.original) || (options.translation && verse.translation) || (options.commentary && verse.notes.length),
     ));
