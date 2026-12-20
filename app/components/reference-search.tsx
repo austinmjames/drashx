@@ -1,6 +1,6 @@
 "use client";
 
-import { BookOpen, Check, ChevronDown, FileText, MessageSquare, Search, Users } from "lucide-react";
+import { BookOpen, Check, ChevronDown, FileText, MessageSquare, Users } from "lucide-react";
 import { usePathname, useRouter, useSelectedLayoutSegments } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { ReaderBrowser, browserChoice as choice, type BrowsePosition } from "@/app/components/reader-browser";
@@ -204,7 +204,6 @@ export function ReferenceSearch({ chapters, numberingByProject, naming = "neutra
             {TypeIcon ? <TypeIcon aria-hidden="true" className="size-4 text-md-primary" /> : <span>All</span>}
             <ChevronDown aria-hidden="true" className="size-3 text-fg-secondary" />
           </button>
-          <Search aria-hidden="true" className="pointer-events-none ms-2 me-1.5 hidden size-4 shrink-0 text-fg-secondary min-[360px]:block sm:ms-3 sm:me-2" />
           <input ref={input} id={`${id}-input`} role="combobox" value={query} maxLength={120}
             placeholder={label || "Search DrashX"}
             aria-autocomplete="list" aria-expanded={showHits}
@@ -212,7 +211,7 @@ export function ReferenceSearch({ chapters, numberingByProject, naming = "neutra
             aria-activedescendant={showHits && cursor >= 0 && hits[cursor] ? `${id}-result-${cursor}` : undefined}
             aria-describedby={label ? `${id}-location` : undefined}
             enterKeyHint="search" autoCapitalize="off" autoComplete="off" spellCheck={false}
-            className="min-h-11 min-w-0 flex-1 truncate bg-transparent py-2 ps-2 pe-2.5 text-base min-[360px]:ps-0 text-fg-primary outline-none placeholder:text-fg-secondary md:text-sm"
+            className="min-h-11 min-w-0 flex-1 truncate bg-transparent py-2 ps-2 pe-2.5 text-base sm:ps-3 text-fg-primary outline-none placeholder:text-fg-secondary md:text-sm"
             onChange={event=>{setQuery(event.target.value);setCursor(-1);setSearchOpen(true);}}
             onFocus={()=>{setBrowse(null);setTypeOpen(false);setSearchOpen(true);}}
             onKeyDown={event=>{
