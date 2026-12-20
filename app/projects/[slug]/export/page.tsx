@@ -1,6 +1,5 @@
-import { ArrowLeft, FileDown, LibraryBig, Lock } from "lucide-react";
-import { accountSecondaryButtonClass } from "@/app/components/account-fields";
-import Link from "next/link";
+import { PageBackLink, pageBackTitleRowClass } from "@/app/components/page-back-link";
+import { FileDown, LibraryBig, Lock } from "lucide-react";
 import { notFound, redirect } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
@@ -39,10 +38,12 @@ async function ProjectExport({params}: {params: Promise<{slug: string}>}) {
     access.books, true, access.numbering,
   );
   return <main className="mx-auto flex w-full max-w-[96rem] flex-1 flex-col gap-6 px-4 py-8 md:px-6">
-    <Link className={`${accountSecondaryButtonClass} w-fit`} href={`/projects/${slug}`}><ArrowLeft aria-hidden="true" className="size-4" /> Back to project</Link>
     <div>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h1 className="flex items-center gap-2 text-2xl font-semibold"><FileDown aria-hidden="true" className="size-5" /> Export</h1>
+        <div className={pageBackTitleRowClass}>
+          <PageBackLink href={`/projects/${slug}`} label="Back to project" />
+          <h1 className="flex items-center gap-2 text-2xl font-semibold"><FileDown aria-hidden="true" className="size-5" /> Export</h1>
+        </div>
         <button type="button" disabled aria-label="Editions unavailable" title="Editions unavailable"
           className="relative inline-flex min-h-11 items-center gap-2 rounded-full border border-border-subtle px-3 text-sm text-fg-secondary opacity-65">
           <LibraryBig aria-hidden="true" className="size-4" /> Editions <Lock aria-hidden="true" className="size-3"/>

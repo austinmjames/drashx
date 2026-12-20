@@ -1,4 +1,5 @@
 "use client";
+import { PageBackLink, pageBackTitleRowClass } from "@/app/components/page-back-link";
 
 import { useRef, useState, useTransition, type FormEvent, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
@@ -38,8 +39,8 @@ function NoteForm({save, parent, quote, done}: {save:Save; parent?:number; quote
   </form>;
 }
 
-export function IntroArticle({article, children, notes, me, save, remove, addNote, initialEdit=false}: {
-  initialEdit?:boolean; article: Article; children:ReactNode; notes:Note[]; me:string; save?:Save; remove?:()=>Promise<Result>; addNote?:Save;
+export function IntroArticle({article, children, notes, me, save, remove, addNote, initialEdit=false, backHref}: {
+  initialEdit?:boolean; backHref?:string; article: Article; children:ReactNode; notes:Note[]; me:string; save?:Save; remove?:()=>Promise<Result>; addNote?:Save;
 }) {
   const router=useRouter();
   const [edit,setEdit]=useState(initialEdit);
@@ -71,12 +72,17 @@ export function IntroArticle({article, children, notes, me, save, remove, addNot
       }catch{setError("The article could not be deleted.");}
     });
   }
-  if(edit && save)return <IntroEditor title={article.title??""} hideTitle={article.hide_title} document={article.body_doc??undefined} save={save} onCancel={()=>setEdit(false)}/>;
+  if(edit && save)return <>{backHref && <div className={pageBackTitleRowClass}>
+    <PageBackLink href={backHref} label="Back to articles" /><h1 className="text-3xl font-semibold">Edit article</h1>
+  </div>}<IntroEditor title={article.title??""} hideTitle={article.hide_title} document={article.body_doc??undefined} save={save} onCancel={()=>setEdit(false)}/></>;
   const roots=notes.filter(n=>n.parent_id===null);
   return <div className="grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(17rem,0.55fr)]">
     <div className="grid min-w-0 content-start gap-4">
       <header className="flex flex-wrap items-center justify-between gap-2">
-        <h1 className="min-w-0 break-words text-3xl font-semibold">{article.title || "Untitled article"}</h1>
+        <div className={backHref ? pageBackTitleRowClass : "min-w-0"}>
+          {backHref && <PageBackLink href={backHref} label="Back to articles" />}
+          <h1 className="min-w-0 break-words text-3xl font-semibold">{article.title || "Untitled article"}</h1>
+        </div>
         <div className="flex gap-1">
           {save && <button type="button" className={accountSecondaryButtonClass} title="Edit article" aria-label="Edit article" onClick={()=>setEdit(true)}><Pencil aria-hidden="true" className="size-4"/></button>}
           {remove && <button type="button" className={accountSecondaryButtonClass} title="Delete article" aria-label="Delete article" disabled={pending} onClick={erase}><Trash2 aria-hidden="true" className="size-4"/></button>}

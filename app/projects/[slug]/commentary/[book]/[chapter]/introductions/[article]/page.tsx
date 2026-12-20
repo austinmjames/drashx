@@ -1,9 +1,7 @@
+import { PageBackLink, pageBackTitleRowClass } from "@/app/components/page-back-link";
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
 import { notFound } from "next/navigation";
 import { Fragment, Suspense, type ReactNode } from "react";
-import { accountSecondaryButtonClass } from "@/app/components/account-fields";
 import { Skeleton } from "@/app/components/skeleton";
 import { StatusNotice } from "@/app/components/status-notice";
 import { introFootnotes, type IntroNode } from "@/lib/chapter-intro-document";
@@ -45,7 +43,8 @@ async function Content({ params,searchParams }: {params:Promise<CommentaryRoute 
   if(isNew) {
     const choice=choicesFor(tabs).find(scope=>scope.key===requested);
     if(!choice)notFound();
-    child=<><h1 className="text-3xl font-semibold">New article</h1><p className="text-fg-secondary">{choice.label}</p><IntroEditor title="" save={saveIntro.bind(null,route,null,choice.key)}/></>;
+    child=<><div className={pageBackTitleRowClass}><PageBackLink href={back} label="Back to articles" />
+      <h1 className="text-3xl font-semibold">New article</h1></div><p className="text-fg-secondary">{choice.label}</p><IntroEditor title="" save={saveIntro.bind(null,route,null,choice.key)}/></>;
   } else {
     const loaded=await getIntro(ctx,id,tabs);
     if(!loaded)notFound();
@@ -56,7 +55,7 @@ async function Content({ params,searchParams }: {params:Promise<CommentaryRoute 
       .select("id,parent_id,author_id,quote,body,created_at").eq("article_id",id).order("id").returns<Note[]>();
     const fallback=commentaryDocument(data.body) as IntroNode;
     child=<>{notes.error&&<StatusNotice tone="warning">Private notes could not be loaded.</StatusNotice>}
-      <IntroArticle article={{...data,body_doc:data.body_doc??fallback}} notes={notes.data??[]} me={ctx.user.id} initialEdit={ctx.canEdit&&query.mode==="edit"}
+      <IntroArticle backHref={back} article={{...data,body_doc:data.body_doc??fallback}} notes={notes.data??[]} me={ctx.user.id} initialEdit={ctx.canEdit&&query.mode==="edit"}
         save={ctx.canEdit?saveIntro.bind(null,route,id,choice.key):undefined} remove={ctx.canEdit?deleteIntro.bind(null,route,id):undefined}
         addNote={ctx.access.allows("add_replies") ? addIntroNote.bind(null,route,id) : undefined}><Prose node={data.body_doc??fallback}/>
         {footnotes.length>0 && <details><summary className="cursor-pointer text-sm font-medium">Footnotes ({footnotes.length})</summary>
@@ -64,10 +63,7 @@ async function Content({ params,searchParams }: {params:Promise<CommentaryRoute 
         </details>}</IntroArticle></>;
   }
   return <main className="mx-auto flex w-full max-w-6xl min-w-0 flex-1 flex-col gap-5 px-4 py-6 md:px-8">
-    <div className="flex flex-wrap items-center gap-3">
-      <Link href={back} className={accountSecondaryButtonClass}><ArrowLeft aria-hidden="true" className="size-4"/> Back to articles</Link>
-      <span className="text-sm text-fg-secondary">{ctx.catalog.title} {ctx.number}</span>
-    </div>
+    <p className="text-sm text-fg-secondary">{ctx.catalog.title} {ctx.number}</p>
     {child}
   </main>;
 }

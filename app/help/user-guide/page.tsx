@@ -1,7 +1,6 @@
+import { PageBackLink, pageBackTitleRowClass } from "@/app/components/page-back-link";
 import { PUBLIC_SUPPORT_EMAIL, PUBLIC_SUPPORT_MAILTO } from "@/lib/public-support";
-import Link from "next/link";
 import { BookOpen, BookOpenText, ChartBar, FileDown, FilePenLine, FolderPlus, NotebookText, Pencil, ScanText, UserRound, UsersRound } from "lucide-react";
-import { accountSecondaryButtonClass } from "@/app/components/account-fields";
 import type { Metadata } from "next";
 
 const description =
@@ -107,7 +106,10 @@ export default function UserGuidePage() {
     <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-8 px-4 py-8 sm:px-6 sm:py-12">
       <header className="grid gap-3 rounded-[1.75rem] border border-border-strong bg-surface-elevated p-5 sm:p-7">
         <BookOpenText aria-hidden="true" className="size-7" strokeWidth={1.5} />
-        <h1 className="font-display text-3xl leading-tight font-semibold tracking-tight sm:text-4xl">User Guide</h1>
+        <div className={pageBackTitleRowClass}>
+          <PageBackLink href="/settings" label="Back to Settings" />
+          <h1 className="font-display text-3xl leading-tight font-semibold tracking-tight sm:text-4xl">User Guide</h1>
+        </div>
         <p className="max-w-prose leading-relaxed text-fg-secondary-elevated">
           Read scripture, study the original languages, and set up a workspace with collaborators.
         </p>
@@ -126,7 +128,6 @@ export default function UserGuidePage() {
         <h2 className="text-xl font-semibold">Need help?</h2>
         <p>Email <a href={PUBLIC_SUPPORT_MAILTO} className="inline-flex min-h-11 items-center underline underline-offset-4">{PUBLIC_SUPPORT_EMAIL}</a> for questions or feedback.</p>
       </section>
-      <Link href="/settings" className={`${accountSecondaryButtonClass} w-fit`}>Back to Settings</Link>
     </main>
   );
 }

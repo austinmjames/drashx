@@ -1,6 +1,7 @@
+import { PageBackLink, pageBackTitleRowClass } from "@/app/components/page-back-link";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, ChevronDown, Eye, Globe2, Heart, Link2, LockKeyhole, Pencil, Save, Shield, UserRound } from "lucide-react";
+import { ChevronDown, Eye, Globe2, Heart, Link2, LockKeyhole, Pencil, Save, Shield, UserRound } from "lucide-react";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { currentUser } from "@/lib/supabase/server";
@@ -57,12 +58,12 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
   const handleHint = "profile-handle-help";
   return <main className="mx-auto grid w-full max-w-6xl min-w-0 flex-1 content-start gap-4 px-3 py-5 sm:px-6 sm:py-7">
     <header className="grid gap-2 border-b border-border-subtle pb-3">
-      <Link href="/settings" className="inline-flex min-h-11 w-fit items-center gap-2 rounded-full pe-3 text-sm font-medium text-fg-secondary focus-visible:outline-2 focus-visible:outline-focus-ring">
-        <ArrowLeft aria-hidden="true" className="size-4" /> Settings
-      </Link>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex min-w-0 flex-wrap items-center gap-2.5">
-          <h1 className="text-2xl font-semibold">Profile</h1>
+          <div className={pageBackTitleRowClass}>
+            <PageBackLink href="/settings" label="Back to Settings" />
+            <h1 className="text-2xl font-semibold">Profile</h1>
+          </div>
           {!draftResult.error && <span className="inline-flex items-center gap-1.5 rounded-full bg-md-secondary-container px-2.5 py-1 text-xs font-medium text-md-on-secondary-container">
             {published ? <Globe2 aria-hidden="true" className="size-3.5" /> : <LockKeyhole aria-hidden="true" className="size-3.5" />}
             {published ? "Public" : "Not published"}

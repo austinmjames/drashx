@@ -1,3 +1,4 @@
+import { PageBackLink, pageBackTitleRowClass } from "@/app/components/page-back-link";
 import type { Metadata } from "next";
 import { ProjectLoading } from "@/app/components/project-loading";
 import { StatusNotice } from "@/app/components/status-notice";
@@ -76,11 +77,11 @@ async function Invite({ params }: { params: Promise<{ token: string }> }) {
   await supabase.rpc("accept_my_invites");
   return (
     <main className="mx-auto flex w-full max-w-md flex-col gap-4 px-6 py-16">
-      <h1 className="text-2xl font-semibold">Invite</h1>
+      <div className={pageBackTitleRowClass}>
+        <PageBackLink href="/projects" label="Back to projects" />
+        <h1 className="text-2xl font-semibold">Invite</h1>
+      </div>
       <StatusNotice tone="error">This invite could not be accepted. Check that you’re signed in with the invited email, or ask the project owner for a fresh link.</StatusNotice>
-      <Link href="/projects" className={`${accountSecondaryButtonClass} w-fit`}>
-        Back to projects
-      </Link>
     </main>
   );
 }

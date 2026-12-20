@@ -1,4 +1,5 @@
 "use client";
+import { PageBackChevron, pageBackControlClass } from "@/app/components/page-back-link";
 
 import { ChevronLeft, ChevronRight, FilePenLine, FolderPlus } from "lucide-react";
 import Link from "next/link";
@@ -189,8 +190,8 @@ export function StudioShell({ initial = null, reader, panels, project, introduct
           className="studio-commentary-surface studio-commentary-sheet fixed inset-y-0 right-0 left-auto m-0 h-[100dvh] max-h-none w-[min(100%,30rem)] max-w-full overflow-y-auto overscroll-contain rounded-s-3xl bg-md-dialog p-0 text-fg-primary shadow-xl backdrop:bg-scrim/45 md:hidden">
           {mobile && <div className="grid min-h-full content-start gap-2">
             <div className="sticky top-0 z-10 flex items-center gap-2 bg-md-dialog px-3 py-2">
-              <button type="button" aria-label="Back to reader" onClick={() => sheet.current?.close()} className={`${accountSecondaryButtonClass} min-w-11 px-0`}>
-                <ChevronLeft aria-hidden="true" className="size-5" />
+              <button type="button" aria-label="Back to reader" title="Back to reader" onClick={() => sheet.current?.close()} className={pageBackControlClass}>
+                <PageBackChevron />
               </button>
               <h2 id={title} className="inline-flex items-center gap-2 font-semibold">{titleContent}</h2>
             </div>

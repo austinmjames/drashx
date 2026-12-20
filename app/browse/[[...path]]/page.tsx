@@ -1,10 +1,11 @@
+import { PageBackLink } from "@/app/components/page-back-link";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { loadAccountShell } from "@/lib/account-shell";
 import { traditions, traditionForNaming, traditionView, type TraditionView } from "@/lib/tradition-browse";
 import { notFound } from "next/navigation";
-import { ArrowLeft, BookOpen, ChevronRight, Layers, Library } from "lucide-react";
+import { BookOpen, ChevronRight, Layers, Library } from "lucide-react";
 import { accountSecondaryButtonClass } from "@/app/components/account-fields";
 import { PublicBreadcrumbs } from "@/app/components/public-breadcrumbs";
 import { JsonLd } from "@/app/components/json-ld";
@@ -68,11 +69,7 @@ export default async function BrowsePage({ params, searchParams }: Params) {
     <main className="mx-auto flex w-full min-w-0 max-w-3xl flex-1 flex-col gap-6 px-4 py-8 md:px-6">
       <JsonLd value={breadcrumbsData(trail)} />
       {book && <JsonLd value={bookData(book.title, here, book.languageCode)} />}
-      {target.kind === "book" ? <PublicBreadcrumbs trail={trail} /> : parent && <nav aria-label="Breadcrumb">
-        <Link href={parent.path} className={`${accountSecondaryButtonClass} max-w-full md:hidden`}>
-          <ArrowLeft aria-hidden="true" className="size-4 shrink-0" />
-          <span className="min-w-0 truncate">{parent.name}</span>
-        </Link>
+      {target.kind === "book" ? <PublicBreadcrumbs trail={trail} /> : parent && <nav aria-label="Breadcrumb" className="hidden md:block">
         <ol className="hidden flex-wrap items-center gap-1 text-sm text-fg-secondary md:flex">
           {trail.map(({ path, name }, index) => <li key={path} className="inline-flex max-w-full items-center gap-1">
             {index > 0 && <ChevronRight aria-hidden="true" className="size-4 shrink-0" />}
@@ -83,7 +80,10 @@ export default async function BrowsePage({ params, searchParams }: Params) {
       </nav>}
       <header className="grid gap-3">
         <span className="inline-flex size-12 items-center justify-center rounded-2xl bg-md-secondary-container text-md-on-secondary-container"><Library aria-hidden="true" strokeWidth={1.5} className="size-6" /></span>
-        <h1 className="font-display text-[28px] leading-[1.25] font-semibold text-balance">{titleFor(target)}</h1>
+        <div className="flex min-w-0 items-center gap-1">
+          {target.kind !== "book" && parent && <PageBackLink href={parent.path} label={`Back to ${parent.name}`} className="-ms-2 md:hidden" />}
+          <h1 className="font-display text-[28px] leading-[1.25] font-semibold text-balance">{titleFor(target)}</h1>
+        </div>
         {seo?.intro && <p className="max-w-prose text-sm leading-6 text-fg-secondary">{seo.intro}</p>}
         {seo && <p className="text-sm text-fg-secondary">{seo.original} and English · {seo.translation}</p>}
         {target.kind === "index" && <p className="text-sm leading-6 text-fg-secondary">Browse collections by religion. Shared books open the same text.</p>}
@@ -148,9 +148,7 @@ function TraditionPage({view}: {view: TraditionView}) {
   const book = seo?.book;
   const parent = trail.at(-2);
   return <main className="mx-auto flex w-full min-w-0 max-w-3xl flex-1 flex-col gap-5 px-4 py-8 md:px-6">
-    <nav aria-label="Breadcrumb">
-      {parent && <Link href={parent.path} className={`${accountSecondaryButtonClass} max-w-full md:hidden`}>
-        <ArrowLeft aria-hidden="true" className="size-4 shrink-0"/>{parent.name}</Link>}
+    <nav aria-label="Breadcrumb" className="hidden md:block">
       <ol className="hidden flex-wrap items-center gap-1 text-sm text-fg-secondary md:flex">
         {trail.map(({name,path}, index) => <li key={path} className="inline-flex max-w-full items-center gap-1">
           {index > 0 && <ChevronRight aria-hidden="true" className="size-4 shrink-0"/>}
@@ -158,7 +156,10 @@ function TraditionPage({view}: {view: TraditionView}) {
         </li>)}
       </ol>
     </nav>
-    <h1 className="font-display text-[28px] leading-[1.25] font-semibold text-balance">{view.title}</h1>
+    <div className="flex min-w-0 items-center gap-1">
+      {parent && <PageBackLink href={parent.path} label={`Back to ${parent.name}`} className="-ms-2 md:hidden" />}
+      <h1 className="font-display text-[28px] leading-[1.25] font-semibold text-balance">{view.title}</h1>
+    </div>
     {seo?.intro && <p className="max-w-prose text-sm leading-6 text-fg-secondary">{seo.intro}</p>}
     <TraditionFilter active={view.tradition.id} />
     {book ? <ol aria-label="Chapters" className="grid grid-cols-[repeat(auto-fill,minmax(2.75rem,1fr))] gap-2 rounded-2xl bg-md-surface-container p-2">
