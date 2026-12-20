@@ -7,6 +7,7 @@ import { GuardedWorkspaceLink } from "@/app/components/guarded-workspace-link";
 import { Link2 } from "lucide-react";
 import { createContext, useCallback, useContext, useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { accountButtonClass } from "@/app/components/account-fields";
+import { bindMobileStudioModal } from "@/app/components/mobile-studio-modal";
 import { useOverlayScroll } from "@/app/components/use-overlay-scroll";
 import { IntroPanel, type IntroPanelTab } from "./introductions/intro-panel";
 import { readProjectVersePanel } from "./chapter-batch";
@@ -62,6 +63,8 @@ export function StudioShell({ initial = null, reader, panels, project, introduct
   const sheet = useRef<HTMLDialogElement>(null);
   const readerShell = useRef<HTMLDivElement>(null);
   const sheetReturn = useRef<{ url: string; y: number; key?: string; top?: number; focus: HTMLElement | null } | null>(null);
+  const releaseScroll = useRef<(() => void) | null>(null);
+  useEffect(() => () => releaseScroll.current?.(), []);
   const title = useId();
   useOverlayScroll(sheet, open);
   const panel = !selected ? <p className="text-sm text-fg-secondary">Select a verse to open commentary.</p> : allPanels ? Object.entries(allPanels).filter(([id]) => visited.has(id)).map(([id, content]) => (
@@ -84,20 +87,27 @@ export function StudioShell({ initial = null, reader, panels, project, introduct
     const shell = readerShell.current;
     const dialog = sheet.current;
     if (!mobile || !shell || !dialog || dialog.open) return;
+    releaseScroll.current?.();
+    releaseScroll.current = null;
     const focus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const chapter = focus?.closest<HTMLElement>("[data-reader-key]");
+    const anchor = { url: window.location.href, x: window.scrollX, y: window.scrollY };
     sheetReturn.current = {
-      url: window.location.href, y: window.scrollY, key: chapter?.dataset.readerKey,
+      ...anchor, key: chapter?.dataset.readerKey,
       top: chapter?.getBoundingClientRect().top, focus,
     };
     // Freeze URL and continuation observers while the keyboard and modal
     // can resize/scroll the page behind this sheet.
     shell.setAttribute("data-studio-sheet-active", "");
     dialog.showModal();
+    releaseScroll.current = bindMobileStudioModal(dialog, anchor);
     setOpen(true);
   }, [mobile, setOpen]);
 
   function onSheetClose() {
+    if (sheet.current?.open) return;
+    releaseScroll.current?.();
+    releaseScroll.current = null;
     setOpen(false);
     const anchor = sheetReturn.current;
     const shell = readerShell.current;
@@ -197,7 +207,7 @@ export function StudioShell({ initial = null, reader, panels, project, introduct
         )}
         <dialog ref={sheet} aria-labelledby={title} onClose={onSheetClose}
           onClick={(e) => { if (e.target === e.currentTarget) sheet.current?.close(); }}
-          className="studio-commentary-surface studio-commentary-sheet fixed inset-y-0 right-0 left-auto m-0 h-[100dvh] max-h-none w-[min(100%,30rem)] max-w-full overflow-y-auto overscroll-contain rounded-s-3xl bg-md-dialog p-0 text-fg-primary shadow-xl backdrop:bg-scrim/45 md:hidden">
+          className="studio-commentary-surface studio-commentary-sheet fixed right-0 left-auto m-0 max-h-none w-[min(100%,30rem)] max-w-full overflow-y-auto overscroll-contain rounded-s-3xl bg-md-dialog p-0 text-fg-primary shadow-xl backdrop:bg-scrim/45 md:hidden">
           {mobile && <div className="grid min-h-full content-start gap-2">
             <div className="sticky top-0 z-10 flex items-center gap-2 bg-md-dialog px-3 py-2">
               <button type="button" aria-label="Back to reader" title="Back to reader" onClick={() => sheet.current?.close()} className={pageBackControlClass}>
