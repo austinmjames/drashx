@@ -324,6 +324,16 @@ body:not(:has(.dx-project-layout)) [data-project-books-trigger] {
   }
 }
 
+@media (width < 1280px) {
+  .dx-mobile-nav-layout:has(.dx-project-layout) {
+    padding-bottom: calc(3.5rem + env(safe-area-inset-bottom));
+  }
+
+  .dx-project-layout:has(:is(input:not([type=checkbox], [type=radio], [type=range], [type=button], [type=submit]), textarea, [contenteditable="true"]):focus) [data-project-navigation="compact"] {
+    visibility: hidden;
+  }
+}
+
 /* Use the existing semantic color pairing for the marketing frame as well. */
 .dx-home-frame {
   background: var(--md-sys-color-primary-container);

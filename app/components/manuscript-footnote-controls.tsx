@@ -10,9 +10,10 @@ import { footnoteBodyLimit, footnoteLimit, footnoteNode, readFootnoteBody } from
 type Target = { insertAt: number } | { key: string } | { unlinked: number };
 const listIcon = "inline-flex size-11 shrink-0 items-center justify-center rounded-full text-fg-secondary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring disabled:opacity-50";
 type Unlinked = {sort_order: number; body: string};
-export function ManuscriptFootnoteControls({ editor, icon, buttonClass, disabled, unlinked = [], changeUnlinked, render }:{
+export function ManuscriptFootnoteControls({ editor, icon, buttonClass, disabled, unlinked = [], changeUnlinked, confirmUnlinkedRemoval, render }:{
   editor: Editor | null; icon: React.ReactNode; buttonClass: string; disabled?: boolean;
   unlinked?: Unlinked[]; changeUnlinked?: (rows: Unlinked[]) => void;
+  confirmUnlinkedRemoval?: (apply: () => void) => void;
   render: (controls: { button: React.ReactNode; list: React.ReactNode }) => React.ReactNode;
 }) {
   const id = useId();
@@ -76,8 +77,11 @@ export function ManuscriptFootnoteControls({ editor, icon, buttonClass, disabled
         <button type="button" disabled={disabled} aria-label={`Edit unlinked footnote ${row.sort_order}`} title="Edit unlinked footnote"
           className={listIcon} onClick={event=>open({unlinked:row.sort_order},row.body,event.currentTarget)}><FilePenLine aria-hidden="true" className="size-4"/></button>
         <button type="button" disabled={disabled} aria-label={`Delete unlinked footnote ${row.sort_order}`} title="Delete unlinked footnote"
-          className={listIcon} onClick={()=>{if (window.confirm("Delete this footnote?"))
-            changeUnlinked?.(unlinked.filter(note=>note.sort_order!==row.sort_order));}}><Trash2 aria-hidden="true" className="size-4"/></button>
+          className={listIcon} onClick={()=>{
+            const apply = () => changeUnlinked?.(unlinked.filter(note=>note.sort_order!==row.sort_order));
+            if (confirmUnlinkedRemoval) confirmUnlinkedRemoval(apply);
+            else if (window.confirm("Delete this footnote?")) apply();
+          }}><Trash2 aria-hidden="true" className="size-4"/></button>
       </div>)}
     </div>}
   </details> : null;

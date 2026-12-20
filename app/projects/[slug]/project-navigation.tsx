@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import {
-  ArrowLeft, ChevronDown, FileDown, Files, FolderOpen, Library, Lock,
-  NotebookPen, PanelLeft, PanelTop, Search, SquarePen, type LucideIcon,
+  ArrowLeft, FileDown, Files, FolderOpen, Library, Lock,
+  Menu, NotebookPen, PanelLeft, Search, SquarePen, X, type LucideIcon,
 } from "lucide-react";
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
@@ -21,8 +21,8 @@ const icons: Record<ProjectDestinationId,LucideIcon> = {
   notebook:NotebookPen, overview:FolderOpen, export:FileDown,
 };
 
-export function ProjectNavigation({ slug, title, mayWrite, mayManage, canPublish, account, children }: {
-  slug:string; title:string; mayWrite:boolean; mayManage:boolean; canPublish:boolean; account:{fullName:string|null; email:string|null}; children:ReactNode;
+export function ProjectNavigation({ slug, mayWrite, mayManage, canPublish, account, children }: {
+  slug:string; mayWrite:boolean; mayManage:boolean; canPublish:boolean; account:{fullName:string|null; email:string|null}; children:ReactNode;
 }) {
   const pathname = usePathname();
   const query = useSearchParams();
@@ -89,7 +89,7 @@ export function ProjectNavigation({ slug, title, mayWrite, mayManage, canPublish
     }
     const group = isResearch?secondary:primary;
     return <nav aria-label={isResearch?"Project research":"In this project"} id={`${menusId}-${which}`}
-      className="dx-scroll max-h-[65dvh] min-w-0 overflow-y-auto overscroll-contain border-t border-border-subtle p-1.5 xl:max-h-[calc(100dvh-var(--site-header-height,5rem)-3rem)]">
+      className={`dx-scroll max-h-[60dvh] min-w-0 overflow-y-auto overscroll-contain p-1.5 ${which === "compact" ? "rounded-2xl border border-border-subtle bg-md-surface-container shadow-lg" : "border-t border-border-subtle xl:max-h-[calc(100dvh-var(--site-header-height,5rem)-3rem)]"}`}>
       <ul className={`grid min-w-0 gap-1 ${isResearch?"grid-cols-3":"grid-cols-6"} xl:grid-cols-1`}>
         {isResearch && <li className="min-w-0" {...tooltipEvents("Back to project navigation")}>
           <button type="button" ref={which==="compact"?compactBack:wideBack} aria-label="Back to project navigation"
@@ -129,16 +129,17 @@ export function ProjectNavigation({ slug, title, mayWrite, mayManage, canPublish
   }
   return <div className="dx-project-layout w-full min-w-0 flex-1 xl:flex xl:min-h-[calc(100dvh-var(--site-header-height,5rem))]">
     <details ref={menu} data-project-navigation="compact"
-      className="group shrink-0 border-b border-border-subtle bg-md-surface-container xl:hidden"
+      className="group fixed inset-x-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-20 pointer-events-none flex flex-col items-start xl:hidden"
       onKeyDown={event=>escape(event,"compact")}
       onToggle={event=>{if(!event.currentTarget.open&&research==="compact")back("compact",false);}}>
       <summary ref={compact} aria-label="Project navigation" title="Project navigation"
-        className="flex min-h-11 cursor-pointer list-none items-center gap-2 px-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-focus-ring [&::-webkit-details-marker]:hidden">
-        <PanelTop aria-hidden="true" className="size-5 shrink-0"/>
-        <span dir="auto" className="min-w-0 flex-1 truncate">{title}</span>
-        <ChevronDown aria-hidden="true" className="size-4 shrink-0 group-open:rotate-180"/>
+        className="pointer-events-auto flex size-11 cursor-pointer list-none items-center justify-center rounded-full border border-border-subtle bg-md-surface-container text-fg-primary shadow-md focus-visible:outline-2 focus-visible:outline-focus-ring [&::-webkit-details-marker]:hidden">
+        <Menu aria-hidden="true" className="size-5 group-open:hidden"/>
+        <X aria-hidden="true" className="hidden size-5 group-open:block"/>
       </summary>
-      {renderLinks("compact")}
+      <div className="pointer-events-auto absolute inset-x-0 bottom-full mb-2 max-w-sm">
+        {renderLinks("compact")}
+      </div>
     </details>
     {/* Stretch the rail surface with the page; only the controls need to stick. */}
     <div data-project-rail className="hidden shrink-0 self-stretch border-e border-border-subtle bg-md-surface-container xl:block">

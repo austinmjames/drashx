@@ -1,4 +1,4 @@
-import { Node } from "@tiptap/core";
+import { Node, type Editor } from "@tiptap/core";
 import { isHistoryTransaction } from "@tiptap/pm/history";
 import { Fragment, Slice, type Node as ProseNode, type NodeType } from "@tiptap/pm/model";
 import { Plugin } from "@tiptap/pm/state";
@@ -32,7 +32,10 @@ export function copyFootnoteSlice(slice: Slice, type: NodeType) {
   return new Slice(visit(slice.content), slice.openStart, slice.openEnd);
 }
 
-export const FootnoteReference = Node.create({
+type ConfirmFootnoteRemoval = (editor: Editor, count: number, apply: () => void) => void;
+
+export const FootnoteReference = Node.create<{ confirmRemoval?: ConfirmFootnoteRemoval }>({
+  addOptions: () => ({}),
   name: footnoteNode,
   group: "inline",
   inline: true,
@@ -52,6 +55,8 @@ export const FootnoteReference = Node.create({
   },
   addProseMirrorPlugins() {
     const type = this.type;
+    const editor = this.editor;
+    const confirmRemoval = this.options.confirmRemoval;
     return [new Plugin({
       props: { transformPasted: slice => copyFootnoteSlice(slice, type) },
       filterTransaction(tr, previous) {
@@ -64,7 +69,16 @@ export const FootnoteReference = Node.create({
         }
         const retained = new Set(next.map(note => note.key));
         const removed = prior.filter(note => !retained.has(note.key)).length;
-        return !removed || Boolean(globalThis.confirm?.(removed === 1 ? "Delete this footnote?" : `Delete these ${removed} footnotes?`));
+        if (!removed) return true;
+        if (!confirmRemoval) return Boolean(globalThis.confirm?.(removed === 1 ? "Delete this footnote?" : `Delete these ${removed} footnotes?`));
+        // Wait until ProseMirror has finished processing the rejected edit.
+        queueMicrotask(() => {
+          if (!editor.isDestroyed && editor.state.doc.eq(tr.before)) confirmRemoval(editor, removed, () => {
+            if (!editor.isDestroyed && editor.state.doc.eq(tr.before))
+              editor.view.dispatch(tr.setMeta(replaceFootnoteDocument, true));
+          });
+        });
+        return false;
       },
       appendTransaction(transactions, _old, state) {
         if (!transactions.some(tr => tr.docChanged)) return null;
