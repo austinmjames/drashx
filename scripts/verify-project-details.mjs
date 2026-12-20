@@ -154,18 +154,27 @@ try {
         if (width <= 390) await control.tap(); else { await control.focus(); await control.press("Enter"); }
       }
       await nav.waitFor();
-      assert(await nav.getByRole("button",{name:/Resource browser/}).isDisabled());
-      assert(await nav.getByRole("button",{name:/My private notebook/}).isDisabled());
-      assert.equal(await nav.getByRole("link",{name:"Export and preview"}).getAttribute("href"),"/projects/fixture-project/export");
-      assert.equal(await nav.getByRole("link",{name:"Project overview"}).getAttribute("aria-current"),"page");
+      assert.equal(await nav.getByRole("link",{name:"Export",exact:true}).getAttribute("href"),"/projects/fixture-project/export");
+      assert.equal(await nav.getByRole("link",{name:"Project",exact:true}).getAttribute("aria-current"),"page");
+      assert.equal(await nav.getByRole("link",{name:"People",exact:true}).count(),0);
+      await nav.getByRole("button",{name:"Research",exact:true}).click();
+      const research=tab.getByRole("navigation",{name:"Project research"});
+      assert.equal(await research.getByRole("link",{name:"Texts",exact:true}).getAttribute("href"),"/browse");
+      assert(await research.getByRole("button",{name:"Resources unavailable"}).isDisabled());
+      assert(await research.getByRole("button",{name:"Notebook unavailable"}).isDisabled());
+      assert.equal(await research.getByText("Coming soon",{exact:false}).count(),0);
+      await tab.keyboard.press("Escape");
+      await nav.getByRole("button",{name:"Research",exact:true}).waitFor();
+      assert.equal(await nav.getByRole("button",{name:"Research",exact:true}).evaluate(el=>el===document.activeElement),true);
       assert.ok(await tab.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-      await nav.getByRole("link",{name:"Export and preview"}).focus();
+      await nav.getByRole("link",{name:"Export",exact:true}).focus();
       await tab.keyboard.press("Escape");
       assert.equal(await nav.count(),0);
       assert.equal(await control.evaluate(e=>e===document.activeElement),true);
       await control.click();
-      await nav.getByRole("link",{name:"People"}).click();
-      await tab.waitForURL("**/#project-people", {timeout:3000}).catch(()=>tab.waitForFunction(()=>location.hash==="#project-people"));
+      await nav.getByRole("link",{name:"Project",exact:true}).click();
+      await tab.getByRole("navigation",{name:"Project details sections"}).getByRole("link",{name:"Manage users"}).click();
+      await tab.waitForFunction(()=>new URLSearchParams(location.search).get("tab")==="people");
       if (width <= 390) {
         const bottom = tab.getByRole("navigation",{name:"Mobile navigation"});
         assert.equal(await bottom.getByRole("link",{name:"Home",exact:true}).count(),0);
@@ -192,14 +201,19 @@ try {
         assert.equal(await top.getByRole("link",{name:"Projects",exact:true}).getAttribute("href"),"/projects");
         assert.equal(await tab.getByRole("link",{name:"Browse scripture library",exact:true}).getAttribute("href"),"/browse");
       }
+      await tab.goto(details+"#project-people");
+      await tab.waitForFunction(()=>new URLSearchParams(location.search).get("tab")==="people"&&location.hash==="#project-people");
+      await tab.getByRole("heading",{name:"People",exact:true}).waitFor();
       await tab.close();
     }
     const viewerTab = await page("viewer", 1280);
     await viewerTab.goto(details);
     const viewerNav = viewerTab.getByRole("navigation",{name:"In this project"});
     await viewerNav.waitFor();
-    assert.equal(await viewerNav.getByRole("button",{name:/My private notebook|Ownership transfer/}).count(),0);
-    assert(await viewerNav.getByRole("button",{name:/Resource browser/}).isDisabled());
+    await viewerNav.getByRole("button",{name:"Research",exact:true}).click();
+    const viewerResearch=viewerTab.getByRole("navigation",{name:"Project research"});
+    assert.equal(await viewerResearch.getByRole("button",{name:"Notebook unavailable"}).count(),0);
+    assert(await viewerResearch.getByRole("button",{name:"Resources unavailable"}).isDisabled());
     console.log("Verified mobile, tablet and desktop navigation, disabled roadmap entries, project access, mobile export link and keyboard dismissal.");
   } else if (process.argv.includes("--page-estimate-only")) {
     const phone = await page("owner", 390);
@@ -265,23 +279,31 @@ try {
   assert.match(await book(phone, "genesis").innerText(), /27% commentary\s+13% translation/);
   assert.match(await book(phone, "matthew").innerText(), /0% commentary\s+0% translation/);
   assert.ok(await phone.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
+  const phoneSections = phone.getByRole("navigation", { name: "Project details sections" });
+  assert.equal(await phoneSections.getByRole("link", { name: "Basic details" }).getAttribute("aria-current"), "page");
+  assert.equal(await phone.getByRole("region", { name: "People", exact: true }).count(), 0);
+  await phoneSections.getByRole("link", { name: "Manage users" }).tap();
   const people = phone.getByRole("region", { name: "People", exact: true });
+  await people.waitFor();
+  assert.equal(await phone.getByRole("heading", { name: "Project progress" }).count(), 0);
   const member = people.locator("summary").filter({ hasText: "ED" });
   assert.ok(await member.isVisible());
   assert.equal(await people.getByRole("button", { name: "Save access" }).count(), 0);
   await member.tap();
   await people.getByRole("button", { name: "Save access" }).waitFor();
   await member.tap();
+  await phoneSections.getByRole("link", { name: "Basic details" }).tap();
+  await phone.getByRole("heading", { name: "Project progress" }).waitFor();
   const mobileProjectMenu = phone.locator('[data-project-navigation="compact"] summary');
   const mobileProjectNav = phone.getByRole("navigation", { name: "In this project" });
   assert.equal(await mobileProjectNav.count(), 0, "Project menu starts collapsed on phones");
   await mobileProjectMenu.tap();
-  assert.equal(await mobileProjectNav.getByRole("link", { name: "Export and preview" }).getAttribute("href"), "/projects/fixture-project/export");
+  assert.equal(await mobileProjectNav.getByRole("link", { name: "Export" }).getAttribute("href"), "/projects/fixture-project/export");
   await mobileProjectMenu.tap();
-  assert.equal(await phone.getByRole("main").getByRole("link", { name: "Open reader", exact: true }).getAttribute("href"), "/projects/fixture-project/commentary/genesis/1");
-  assert.equal(await phone.getByRole("main").getByRole("link", { name: "Export PDF", exact: true }).count(), 0);
+  assert.equal(await phone.getByRole("main").getByRole("link", { name: "Open editor", exact: true }).getAttribute("href"), "/projects/fixture-project/commentary/genesis/1");
+  assert.equal(await phone.getByRole("main").getByRole("link", { name: "Export", exact: true }).count(), 0);
   assert.ok(await phone.getByLabel("Project name", { exact: true }).isHidden());
-  const settingsToggle = phone.locator("summary").filter({ hasText: "Project settings" });
+  const settingsToggle = phone.locator("summary").filter({ hasText: "Edit project details" });
   await settingsToggle.evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }));
   await settingsToggle.tap();
   await phone.getByLabel("Description", { exact: true }).waitFor();
@@ -298,6 +320,7 @@ try {
   await toast(phone, "Project renamed.").waitFor();
   assert.equal(new URL(phone.url()).pathname, "/projects/fixture-project");
   await phone.getByRole("button", { name: "Project menu, current: Updated Project" }).waitFor();
+  await phoneSections.getByRole("link", { name: "Manage users" }).tap();
   await phone.getByText("Invite collaborators", { exact: true }).tap();
   const invite = async address => {
     await phone.getByLabel("Email", { exact: true }).fill(address);
@@ -318,6 +341,9 @@ try {
   assert.equal(await phone.getByLabel("Invite link", { exact: true }).inputValue(), base + "/invite/fixture-token-2");
   await submit(phone, "Revoke invite for spare@example.test", "Revoking invite…");
   await toast(phone, "Invite revoked.").waitFor();
+  assert.equal(new URL(phone.url()).searchParams.get("tab"), "people");
+  await phone.reload();
+  await phone.getByRole("region", { name: "People" }).waitFor();
   assert.equal(await phone.getByRole("button", { name: "Revoke invite for spare@example.test" }).count(), 0);
   const guest = await page(null, 390);
   await guest.goto(firstLink);
@@ -334,27 +360,40 @@ try {
   await invitee.getByRole("heading", { name: "Updated Project", exact: true }).waitFor();
   assert.ok(await invitee.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   assert.ok(await invitee.getByLabel("Project name", { exact: true }).isHidden());
-  const sectionToggle = invitee.locator("summary").filter({ hasText: "Project settings" });
+  const sectionToggle = invitee.locator("summary").filter({ hasText: "Edit project details" });
   await sectionToggle.focus();
   await sectionToggle.press("Enter");
   await invitee.getByLabel("Project name", { exact: true }).waitFor();
   assert.equal(await invitee.getByText("Invite collaborators", { exact: true }).count(), 0);
-  assert.equal(await invitee.getByRole("main").getByRole("link", { name: "Export PDF", exact: true }).getAttribute("href"), "/projects/fixture-project/export");
+  assert.equal(await invitee.getByRole("main").getByRole("link", { name: "Export", exact: true }).getAttribute("href"), "/projects/fixture-project/export");
   await invitee.locator("textarea[name=description]").fill("Updated description");
   await submit(invitee, "Save description", "Saving description…");
   await toast(invitee, "Description saved.").waitFor();
   const narrow = await page("owner", 320);
   await narrow.goto(details);
-  const narrowSettings = narrow.locator("summary").filter({ hasText: "Project settings" });
-  await narrowSettings.evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }));
+  const narrowSettings = narrow.getByRole("navigation", { name: "Project details sections" }).getByRole("link", {name: "Settings", exact: true });
   await narrowSettings.tap();
-  await narrow.getByLabel("Project name", { exact: true }).waitFor();
+  await narrow.getByRole("heading", { name: "Settings", exact: true }).waitFor();
+  assert.equal(new URL(narrow.url()).searchParams.get("tab"), "settings");
+  for (const label of ["Revision history", "Transfer ownership", "Delete project"]) {
+    const control = narrow.getByRole("button", { name: `${label} unavailable`, exact: true });
+    assert.equal(await control.isDisabled(), true);
+    assert.equal(await control.innerText(), label);
+    assert.equal(await narrow.getByRole("link", { name: label, exact: true }).count(), 0);
+  }
   assert.ok(await narrow.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await narrow.goto(details + "?tab=people#project-people");
+  await narrow.getByRole("heading", { name: "People", exact: true }).waitFor();
   await narrow.close();
   const viewer = await page("viewer", 1280, true);
   await viewer.goto(details);
   await viewer.getByRole("heading", { name: "Project progress" }).waitFor();
-  await viewer.getByText("Project settings", { exact: true }).click();
+  const viewerSettings = viewer.getByRole("navigation", { name: "Project details sections" }).getByRole("link", { name: "Settings", exact: true });
+  await viewerSettings.press("Enter");
+  await viewer.getByRole("heading", { name: "Settings", exact: true }).waitFor();
+  assert.equal(await viewer.getByText("Revision history", { exact: true }).count(), 0);
+  assert.equal(await viewer.getByText("Transfer ownership", { exact: true }).count(), 0);
+  assert.equal(await viewer.getByText("Delete project", { exact: true }).count(), 0);
   assert.equal(await viewer.getByLabel("Project name", { exact: true }).count(), 0);
   assert.equal(await viewer.getByRole("combobox", { name: "Verse numbering", exact: true }).count(), 0);
   assert.equal(await viewer.getByText("Invite collaborators", { exact: true }).count(), 0);

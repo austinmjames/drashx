@@ -102,8 +102,7 @@ try {
     const owner=await browser.newContext({viewport:{width:390,height:880},hasTouch:true,colorScheme:"dark"});
     await owner.addCookies([{name:"sb-127-auth-token",value:session(jewish),url:base}]);
     const phone=await owner.newPage();phone.setDefaultTimeout(18000);
-    await phone.goto(base+"/projects/search-fixture");
-    await phone.getByText("Project settings", {exact:true}).tap();
+    await phone.goto(base+"/projects/search-fixture?tab=settings");
     const control=phone.getByRole("combobox",{name:"Verse numbering"});
     await control.waitFor();
     assert.equal(await control.inputValue(),"hebrew");

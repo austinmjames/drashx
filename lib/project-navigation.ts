@@ -1,14 +1,16 @@
-import {projectPassageHref} from "./project-passage";
+import { projectPassageHref } from "./project-passage";
 
+export type ProjectDestinationId = "reader" | "articles" | "research" | "library" | "resources" | "notebook" | "overview" | "export";
 export type ProjectDestination = {
-  id: string;
+  id: ProjectDestinationId;
   label: string;
   href?: string;
   current?: boolean;
+  group?: "research";
 };
 export type ProjectNavigationGroup = { label: string; destinations: ProjectDestination[] };
 
-export function projectNavigationGroups({slug, pathname, articlesOpen = false, verse, mayWrite, mayManage, canPublish}: {
+export function projectNavigationGroups({slug, pathname, articlesOpen = false, verse, mayWrite, canPublish}: {
   slug: string; pathname: string; articlesOpen?: boolean; verse?: string | null; mayWrite: boolean; mayManage: boolean; canPublish: boolean;
 }): ProjectNavigationGroup[] {
   const root = "/projects/" + encodeURIComponent(slug);
@@ -20,25 +22,17 @@ export function projectNavigationGroups({slug, pathname, articlesOpen = false, v
   const readerHref = passage.size ? reader+"?"+passage : reader;
   passage.set("intro", "project");
   const editingArticle = pathname.includes("/introductions/") || pathname.startsWith(root + "/articles/");
-  return [
-    {label:"Write", destinations:[
-      {id:"reader",label:"Reader",href:readerHref,current:readerRoute && !articlesOpen},
-      {id:"articles",label:"Articles",href:reader+"?"+passage,current:editingArticle || (readerRoute && articlesOpen)},
-      ...(mayWrite ? [{id:"history",label:"Revision history"}] : []),
-    ]},
-    {label:"Research", destinations:[
-      {id:"library",label:"Scripture library",href:"/browse"},
-      {id:"resources",label:"Resource browser"},
-      ...(mayWrite ? [{id:"notebook",label:"My private notebook"}] : []),
-    ]},
-    {label:"Manage", destinations:[
-      {id:"overview",label:"Project overview",href:root,current:pathname===root},
-      {id:"people",label:"People",href:root+"#project-people"},
-      ...(mayManage ? [{id:"ownership",label:"Ownership transfer"}] : []),
-    ]},
-    ...(canPublish ? [{label:"Publish",destinations:[
-      {id:"export",label:"Export and preview",href:root+"/export",current:pathname===root+"/export"},
-      {id:"editions",label:"Published editions"},
-    ]}] : []),
+  const primary: ProjectDestination[] = [
+    {id:"reader",label:"Editor",href:readerHref,current:readerRoute && !articlesOpen},
+    {id:"articles",label:"Articles",href:reader+"?"+passage,current:editingArticle || (readerRoute && articlesOpen)},
+    {id:"research",label:"Research",group:"research"},
+    {id:"overview",label:"Project",href:root,current:pathname===root},
   ];
+  if (canPublish) primary.push({id:"export",label:"Export",href:root+"/export",current:pathname===root+"/export"});
+  const research: ProjectDestination[] = [
+    {id:"library",label:"Texts",href:"/browse"},
+    {id:"resources",label:"Resources"},
+  ];
+  if (mayWrite) research.push({id:"notebook",label:"Notebook"});
+  return [{label:"Project destinations",destinations:primary},{label:"Research",destinations:research}];
 }
