@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { BookOpen, Rss, ScrollText } from "lucide-react";
-import { accountSecondaryButtonClass } from "@/app/components/account-fields";
+import { InformationPageHeading, informationLinkClass } from "@/app/components/information-page-heading";
 import { publicReleases } from "@/data/public-releases";
 import { releaseFeedPath, releaseFeedType } from "@/lib/release-rss";
 import { publicMetadata } from "@/lib/public-seo";
@@ -23,13 +23,11 @@ export const metadata = {
 
 export default function ChangelogPage() {
   return (
-    <main id="main" className="mx-auto grid w-full min-w-0 max-w-3xl flex-1 content-start gap-8 px-4 py-10 sm:px-6 sm:py-14">
-      <header className="grid gap-3">
-        <span className="grid size-12 place-items-center rounded-2xl bg-md-secondary-container text-md-on-secondary-container"><ScrollText aria-hidden="true" className="size-6" /></span>
-        <h1 className="font-display text-4xl font-semibold tracking-tight sm:text-5xl">What’s new in DrashX</h1>
-        <p className="max-w-prose leading-relaxed text-fg-secondary">Release notes for the Scripture reader, writing projects, and commentary.</p>
-        <a href={releaseFeedPath} className={`${accountSecondaryButtonClass} min-h-11 w-fit`}><Rss aria-hidden="true" className="size-4" /> Subscribe via RSS</a>
-      </header>
+    <main id="main" className="mx-auto grid w-full min-w-0 max-w-3xl flex-1 content-start gap-5 px-4 py-5 sm:px-6 sm:py-8">
+      <InformationPageHeading title="What’s new in DrashX" icon={<ScrollText strokeWidth={1.5} />}>
+        <p className="max-w-prose text-sm leading-relaxed text-fg-secondary">Release notes for the Scripture reader, writing projects, and commentary.</p>
+        <a href={releaseFeedPath} className={`${informationLinkClass} w-fit`}><Rss aria-hidden="true" className="size-4 shrink-0" /> Subscribe via RSS</a>
+      </InformationPageHeading>
       <ol aria-label="Releases" className="grid gap-4">
         {publicReleases.map(release => (
           <li key={release.version}>
@@ -47,7 +45,7 @@ export default function ChangelogPage() {
           </li>
         ))}
       </ol>
-      <Link href="/browse" className={`${accountSecondaryButtonClass} w-fit`}><BookOpen aria-hidden="true" className="size-4" /> Browse texts</Link>
+      <Link href="/browse" className={`${informationLinkClass} w-fit`}><BookOpen aria-hidden="true" className="size-4" /> Browse texts</Link>
     </main>
   );
 }

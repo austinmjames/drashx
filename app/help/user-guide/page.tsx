@@ -1,4 +1,4 @@
-import { PageBackLink, pageBackTitleRowClass } from "@/app/components/page-back-link";
+import { InformationPageHeading } from "@/app/components/information-page-heading";
 import { PUBLIC_SUPPORT_EMAIL, PUBLIC_SUPPORT_MAILTO } from "@/lib/public-support";
 import { BookOpen, BookOpenText, ChartBar, FileDown, FilePenLine, FolderPlus, NotebookText, Pencil, ScanText, UserRound, UsersRound } from "lucide-react";
 import type { Metadata } from "next";
@@ -103,17 +103,12 @@ const sections = [
 
 export default function UserGuidePage() {
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-8 px-4 py-8 sm:px-6 sm:py-12">
-      <header className="grid gap-3 rounded-[1.75rem] border border-border-strong bg-surface-elevated p-5 sm:p-7">
-        <BookOpenText aria-hidden="true" className="size-7" strokeWidth={1.5} />
-        <div className={pageBackTitleRowClass}>
-          <PageBackLink href="/settings" label="Back to Settings" />
-          <h1 className="font-display text-3xl leading-tight font-semibold tracking-tight sm:text-4xl">User Guide</h1>
-        </div>
-        <p className="max-w-prose leading-relaxed text-fg-secondary-elevated">
+    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-5 px-4 py-5 sm:px-6 sm:py-8">
+      <InformationPageHeading title="User Guide" icon={<BookOpenText strokeWidth={1.5} />} back={{ href: "/settings", label: "Back to Settings" }}>
+        <p className="max-w-prose text-sm leading-relaxed text-fg-secondary-elevated">
           Read scripture, study the original languages, and set up a workspace with collaborators.
         </p>
-      </header>
+      </InformationPageHeading>
       {sections.map(({ title, steps, icon: Icon }) => (
         <section key={title} className="flex min-w-0 flex-col gap-3 rounded-2xl border border-border-strong bg-surface p-4 sm:p-5">
           <h2 className="flex items-center gap-2 text-xl leading-snug font-semibold"><Icon aria-hidden="true" className="size-5 shrink-0" strokeWidth={1.5} /> {title}</h2>

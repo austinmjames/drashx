@@ -42,7 +42,7 @@ export function ExportArticleSelection({articles, excluded, onChange, references
     className="flex max-w-full items-center gap-1 rounded-lg border border-border-control bg-canvas ps-2 text-fg-secondary focus-within:ring-2 focus-within:ring-focus-ring">
     <Filter aria-hidden="true" className="size-4 shrink-0"/>
     <span className="sr-only">Filter {name} articles</span>
-    <select className="min-h-11 max-w-full rounded-e-lg bg-transparent text-sm text-fg-primary focus:outline-none"
+    <select className="dx-select-filter min-h-11 max-w-full rounded-e-lg bg-transparent text-sm text-fg-primary focus:outline-none"
       value={value} onChange={event=>change(event.target.value as ArticleFilter)}>
       {ARTICLE_FILTERS.map(item=><option key={item.value} value={item.value}>{item.label}</option>)}
     </select>

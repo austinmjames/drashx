@@ -6,6 +6,15 @@ import { once } from "node:events";
 import { setTimeout as sleep } from "node:timers/promises";
 import chromiumBinary from "@sparticuz/chromium";
 import { chromium } from "playwright-core";
+import { documentBySlug, documentBody } from "../lib/legal.ts";
+import { reviewedAnalyticsPublication as notice, reviewedAnalyticsDisclosure as disclosure } from "../lib/analytics-policy-manifest.mjs";
+
+// Fixture matches the currently published reviewed privacy policy; no real account or event.
+const legacy = documentBySlug("privacy");
+const privacy = { ...legacy, version:notice.version, publishedAt:notice.publishedAt, title:notice.title,
+  sections:legacy.sections.map(item=>item.heading==="Cookies and analytics"?{...item,paragraphs:["A Supabase cookie is necessary to keep you signed in.",disclosure]}:item) };
+const privacyBody=documentBody(privacy);
+assert.equal(createHash("sha256").update(privacyBody).digest("hex"),notice.sha256);
 
 const users=[
   {id:"10000000-0000-4000-8000-000000000001",role:"owner"},
@@ -25,18 +34,19 @@ const api=createServer(async(req,res)=>{
   const user=users.find(x=>x.id===id);
   let data=[];
   if (route==="profiles" && user) data=[{id,full_name:"Fixture",details_prompted_at:"2026-01-01"}];
-  if (route==="legal_acceptances" && user) data=["terms","privacy","acceptable-use"].map(slug=>({slug,version:slug==="privacy"?"2026-12-15.1":"2026-12-14.2"}));
+  if (route==="legal_documents") data=[{slug:"privacy",version:notice.version,published_at:notice.publishedAt,title:notice.title,body:privacyBody,requires_acceptance:true}];
+  if (route==="legal_acceptances" && user) data=["terms","privacy","acceptable-use"].map(slug=>({slug,version:slug==="privacy"?notice.version:"2026-12-14.2"}));
   if (route==="project_members" && user?.role) data=[{project_id:15,user_id:id,role:user.role}];
   if (route==="projects" && user?.role) data=[{id:15,slug:"sample-journal",title:"Sample Journal",owner_id:users[0].id}];
   if (route==="user") data=user?createUser(user):{message:"Unauthorized"};
   if (req.headers.accept?.includes("object")&&Array.isArray(data)) data=data[0]??null;
   res.writeHead(route==="user"&&!user?401:200,{"Content-Type":"application/json"}).end(JSON.stringify(data));
 });
-const apiPort=Number(process.env.DRASHX_FIXTURE_API_PORT??31785);
+const apiPort=Number(process.env.DRASHX_FIXTURE_API_PORT??4567);
 api.listen(apiPort,"127.0.0.1");await once(api,"listening");
 const port=process.env.DRASHX_TEST_PORT??"4557", base="http://127.0.0.1:"+port;
 const app=spawn(process.execPath,["node_modules/next/dist/bin/next","start","-H","127.0.0.1","-p",port],{
-  env:{...process.env,NEXT_TELEMETRY_DISABLED:"1",NEXT_PUBLIC_SUPABASE_URL:"http://127.0.0.1:"+apiPort,NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:"fixture"},
+  env:{...process.env,NEXT_TELEMETRY_DISABLED:"1",DRASHX_PUBLIC_METRICS_ENABLED:"0",NEXT_PUBLIC_SUPABASE_URL:"http://127.0.0.1:"+apiPort,NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:"fixture"},
   stdio:["ignore","inherit","inherit"],
 });
 let browser;
@@ -61,7 +71,7 @@ try {
     await page.addInitScript(theme=>{localStorage.setItem("drashx-reader-prefs",JSON.stringify({theme}));},theme);
     const failures=[], mediaRequests=[];
     page.on("pageerror",e=>failures.push(e.message));
-    page.on("request",request=>{if(/commentary-demo\.(webm|mp4)$/.test(request.url()))mediaRequests.push(request.url());});
+    page.on("request",request=>{if(/(?:\/marketing\/|%2Fmarketing%2F)/i.test(request.url()))mediaRequests.push(request.url());});
     await page.goto(base);
     if(user) {
       await page.getByRole("main").getByRole("heading",{level:1,name:readerHeading,exact:true}).waitFor({timeout:10000});
@@ -79,11 +89,9 @@ try {
       assert.equal(await cta.getAttribute("href"),"/register?next=%2Fprojects%2Fnew");
       assert(await cta.evaluate(el=>el.getBoundingClientRect().height>=44));
     }
-    const img=main.getByRole("region",{name:"Write Bible commentary beside the text.",exact:true}).getByRole("img");
-    await img.waitFor();
-    assert.equal(await img.count(),1,"the screenshot alternate must not be in the accessibility tree");
-    await img.evaluate(el=>el.decode());
-    assert.match(await img.getAttribute("src"),width<640?/commentary-phone/:/reader-desktop/);
+    assert.equal(await main.locator("img,video,figure,[data-book-preview]").count(),0,"homepage must have no screenshots or book previews");
+    const featureRegion=main.getByRole("region",{name:"What you can do"});
+    for(const title of ["Read","Write","Publish"])assert(await featureRegion.getByRole("heading",{name:title,exact:true}).isVisible());
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     assert.equal(await main.getByRole("navigation",{name:"Explore DrashX features"}).count(),0);
     await ctas.first().focus();
@@ -112,27 +120,14 @@ try {
     for(const [label,href] of [["Email support","mailto:support@drashx.com"],["Pricing","/pricing"],["Privacy Policy","/legal/privacy"],["Terms of Service","/legal/terms"]]) {
       assert.equal(await footer.getByRole("link",{name:label,exact:true}).getAttribute("href"),href);
     }
-    const demo=main.getByRole("region",{name:"See commentary in action"});
-    assert(await demo.getByText("In this silent sample",{exact:false}).isVisible());
-    const video=demo.locator("video");
-    await video.scrollIntoViewIfNeeded();
-    assert.equal(await video.getAttribute("preload"),"none");
-    assert.equal(await video.getAttribute("autoplay"),null);
-    assert(await video.evaluate(el=>el.controls&&el.paused));
-    assert.deepEqual(mediaRequests,[],"no video bytes before playback");
-    if(width===390||width===1280){
-      await video.focus();
-      await page.keyboard.press("Space");
-      await page.waitForFunction(()=>{const v=document.querySelector("video");return v.currentTime>0&&v.videoWidth===1060;});
-      assert(mediaRequests.length>0);
-      await page.keyboard.press("Space");
-      await page.waitForFunction(()=>document.querySelector("video").paused);
-    }
+    assert.equal(await main.getByRole("heading",{name:"See commentary in action"}).count(),0);
+    assert.equal(await main.getByRole("heading",{name:"See what a book can look like"}).count(),0);
+    assert.deepEqual(mediaRequests,[],"no marketing image or video requests");
     assert.deepEqual(failures,[]);
     await ctas.first().blur();
     if(process.env.DRASHX_HOME_SHOTS)await page.screenshot({path:process.env.DRASHX_HOME_SHOTS+"/homepage-"+width+".png",fullPage:true});
     await context.close();
-    console.log(width+"px "+theme+": visual asset, accessibility, and guest path verified.");
+    console.log(width+"px "+theme+": no marketing media, accessibility, and guest path verified.");
   }
   const guest=await browser.newPage();
   await guest.goto(base);

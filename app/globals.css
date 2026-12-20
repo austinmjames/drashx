@@ -15,6 +15,7 @@
   --border-subtle: #dce1eb;
   --border-strong: #c4cad8;
   --border-control: #737b8b;
+  --dx-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23424754' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   --highlight-selection: #e7e7eb;
   --highlight-active-verse: #424754;
   --focus-ring: #285da8;
@@ -53,6 +54,7 @@
   --border-subtle: #3a4050;
   --border-strong: #4e5668;
   --border-control: #8e97ab;
+  --dx-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c3c8d7' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   --highlight-selection: #35363b;
   --highlight-active-verse: #d2d7e6;
   --focus-ring: #acc7ff;
@@ -117,6 +119,60 @@ body {
   background: var(--bg-canvas);
   color: var(--text-primary);
   font-family: var(--font-roboto), system-ui, sans-serif;
+}
+
+
+/* Native single-choice selects retain the platform picker and keyboard
+   semantics, with one theme-aware chevron and logical spacing. Embedded
+   filter selects use the parent label's border and focus treatment. */
+select:not([multiple]):not([size]):not([data-native-select="custom"]) {
+  --dx-select-end-padding: 2.25rem;
+  --dx-select-icon-inset: 0.75rem;
+  appearance: none;
+  min-block-size: 2.75rem;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  padding-inline-end: var(--dx-select-end-padding);
+  background-image: var(--dx-select-chevron);
+  background-size: 1rem 1rem;
+  background-position: right var(--dx-select-icon-inset) center;
+  background-repeat: no-repeat;
+  text-overflow: ellipsis;
+}
+
+/* Explicit dir attributes also work when a Hebrew field lives in an English
+   page (some CSS compilers rewrite :dir into a language-only selector). */
+select:not([multiple]):not([size]):not([data-native-select="custom"]):is([dir="rtl"], [dir="rtl"] *) {
+  background-position: left var(--dx-select-icon-inset) center;
+}
+
+select:not([multiple]):not([size]):not([data-native-select="custom"]):is([dir="ltr"], [dir="rtl"] [dir="ltr"] *) {
+  background-position: right var(--dx-select-icon-inset) center;
+}
+
+select:not([multiple]):not([size]):not([data-native-select="custom"]).dx-select-filter {
+  --dx-select-end-padding: 1.625rem;
+  --dx-select-icon-inset: 0.375rem;
+}
+
+select:not([multiple]):not([size]):not([data-native-select="custom"]):not(.dx-select-filter) {
+  border-radius: 0.5rem;
+}
+
+select:not([multiple]):not([size]):not([data-native-select="custom"]):disabled {
+  cursor: not-allowed;
+}
+
+select:not([multiple]):not([size]):not([data-native-select="custom"])[aria-invalid="true"] {
+  border-color: var(--status-error);
+}
+
+@media (forced-colors: active) {
+  select:not([multiple]):not([size]):not([data-native-select="custom"]) {
+    appearance: auto;
+    background-image: none;
+    padding-inline-end: 0.625rem;
+  }
 }
 
 .scripture-he {

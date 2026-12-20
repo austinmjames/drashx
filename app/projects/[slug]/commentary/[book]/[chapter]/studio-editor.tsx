@@ -482,13 +482,10 @@ function StudioEditorForm({ action, adminEditConfirmed, searchArticles, verse, o
             </summary>
             <div className="mt-2 grid min-w-0 gap-2 rounded-xl bg-surface-elevated p-2 sm:grid-cols-2">
               <label className="grid min-w-0 gap-1 text-sm font-medium">Type
-                <span className="relative w-fit max-w-full">
-                  <select name="style" value={noteType} onChange={event => setNoteType(event.target.value)}
-                    className={`${accountControlClass} w-auto max-w-full appearance-none rounded-full ps-3 pe-9 text-sm`}>
-                    <option value="lemma">Default</option><option value="note">Boxed</option><option value="callout">Callout</option>
-                  </select>
-                  <ChevronDown aria-hidden="true" className="pointer-events-none absolute end-3 top-1/2 size-3.5 -translate-y-1/2" strokeWidth={1.5} />
-                </span>
+                <select name="style" value={noteType} onChange={event => setNoteType(event.target.value)}
+                  className={`${accountControlClass} text-sm`}>
+                  <option value="lemma">Default</option><option value="note">Boxed</option><option value="callout">Callout</option>
+                </select>
               </label>
               <label className="grid min-w-0 gap-1 text-sm font-medium">Ending verse
                 {endChoices ? <select name="end" defaultValue={end ?? ""} className={accountControlClass}>
