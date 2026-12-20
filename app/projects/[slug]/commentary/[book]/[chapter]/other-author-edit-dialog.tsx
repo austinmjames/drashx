@@ -1,5 +1,6 @@
 "use client";
 
+import { focusInCommentaryPane } from "./commentary-pane-focus";
 import { Pencil } from "lucide-react";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { accountButtonClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
@@ -39,7 +40,9 @@ export function ConfirmableReplyEdit({ requiresConfirmation, controlClass, child
   const details = useRef<HTMLDetailsElement>(null);
   const summary = useRef<HTMLElement>(null);
   return <>
-    <details ref={details} className="max-w-full">
+    <details ref={details} className="max-w-full" onToggle={event => {
+      if (event.currentTarget.open) focusInCommentaryPane(event.currentTarget.querySelector("textarea"));
+    }}>
       <summary ref={summary} className={`${controlClass} cursor-pointer list-none [&::-webkit-details-marker]:hidden`}
         aria-label="Edit reply" title="Edit reply" onClick={event => {
           if (!requiresConfirmation || details.current?.open) return;
@@ -53,7 +56,7 @@ export function ConfirmableReplyEdit({ requiresConfirmation, controlClass, child
       onContinue={() => {
         setConfirm(false);
         if (details.current) details.current.open = true;
-        requestAnimationFrame(() => details.current?.querySelector("textarea")?.focus());
+
       }} />}
   </>;
 }

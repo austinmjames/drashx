@@ -10,6 +10,7 @@ import { Bold, Braces, ChevronDown, FilePenLine, Italic, List, Maximize2, Minimi
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useTransition, type FormEvent, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { useCommentaryRefresh } from "./commentary-refresh";
+import { focusInCommentaryPane } from "./commentary-pane-focus";
 import { accountButtonClass, accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
 import { Skeleton } from "@/app/components/skeleton";
 import { WritingGoal } from "@/app/components/writing-goal";
@@ -61,8 +62,8 @@ const extensions = [StarterKit.configure({
   orderedList: false, strike: false, link: false, hardBreak: false,
 }), FootnoteReference, ArticleReferenceNode];
 
-export function StudioActionForm({ action, children, confirm, reset = false, closeOnSave = false, className }: {
-  action: Action; children: ReactNode; confirm?: string; reset?: boolean; closeOnSave?: boolean; className?: string;
+export function StudioActionForm({ action, children, confirm, reset = false, closeOnSave = false, className, onSaved }: {
+  action: Action; children: ReactNode; confirm?: string; reset?: boolean; closeOnSave?: boolean; className?: string; onSaved?: () => void;
 }) {
   const [state, setState] = useState<StudioResult>();
   const [pending, transition] = useTransition();
@@ -79,7 +80,8 @@ export function StudioActionForm({ action, children, confirm, reset = false, clo
         const result = await action(data);
         if (result.ok) {
           if (reset) form.reset();
-          if (closeOnSave) { const details = form.closest("details"); details?.removeAttribute("open"); details?.querySelector("summary")?.focus(); }
+          if (closeOnSave) { const details = form.closest("details"); details?.removeAttribute("open"); focusInCommentaryPane(details?.querySelector("summary") ?? null); }
+          onSaved?.();
           showActionToast(result.message);
           if (refreshCommentary) {
             await refreshCommentary().catch(() => showActionToast("Saved. Reload this page to refresh the commentary.", "error"));
@@ -203,6 +205,7 @@ function StudioEditorForm({ action, adminEditConfirmed, searchArticles, verse, o
   const textBox = useRef<HTMLTextAreaElement>(null);
   const titleBox = useRef<HTMLInputElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
+  const recovery = useRef<HTMLDivElement>(null);
   const [localDraftScope] = useState(() => draftScope);
   const [localDraftBaseline] = useState(() => draftBaseline);
   const [draftReady, setDraftReady] = useState(false);
@@ -210,10 +213,27 @@ function StudioEditorForm({ action, adminEditConfirmed, searchArticles, verse, o
   const [draftVersion, touchDraft] = useState(0);
   const [showOlder, setShowOlder] = useState(false);
   const router = useRouter();
-  useEffect(() => {
-    if (translation) textBox.current?.focus({ preventScroll: true });
-    else if (hideTrigger) titleBox.current?.focus({ preventScroll: true });
-  }, [hideTrigger, translation]);
+  useLayoutEffect(() => {
+    if (translation) {
+      textBox.current?.focus({ preventScroll: true });
+    } else if (recovered) {
+      const notice = recovery.current;
+      focusInCommentaryPane(notice?.querySelector("button:not(:disabled)") ?? null, notice, true);
+    } else if (hideTrigger) {
+      const input = titleBox.current;
+      if (entry == null) {
+        input?.focus({ preventScroll: true });
+        return;
+      }
+      focusInCommentaryPane(input, input?.closest("label") ?? input, true);
+      // The editor’s initial client layout can change height after it mounts.
+      // Settle the reveal once more, but never steal focus from a user action.
+      const frame = requestAnimationFrame(() => {
+        if (globalThis.document.activeElement === input) focusInCommentaryPane(input, input?.closest("label") ?? input, true);
+      });
+      return () => cancelAnimationFrame(frame);
+    }
+  }, [entry, hideTrigger, recovered, translation]);
 
   const referenceSelection = useRef<{ from: number; to: number } | null>(null);
   const editor = useEditor({
@@ -371,7 +391,7 @@ function StudioEditorForm({ action, adminEditConfirmed, searchArticles, verse, o
 
   return <>
       {recovered && <StatusNotice tone="warning">
-        <div className="grid gap-2">
+        <div ref={recovery} className="grid gap-2">
           <p>{recovered.baseline === draftBaseline ? "An unsaved draft is available in this tab." : "The saved note changed. Review the older draft before using it."}</p>
           <div className="flex flex-wrap gap-2">
             {recovered.baseline === draftBaseline

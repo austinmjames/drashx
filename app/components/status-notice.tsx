@@ -14,7 +14,7 @@ export function StatusNotice({ tone, children }: { tone: keyof typeof variants; 
       <Icon aria-hidden="true" strokeWidth={1.5} className={`mt-0.5 size-4 shrink-0 ${color}`} />
       <div className="min-w-0">
         <p className="font-semibold">{label}</p>
-        <p className="mt-1 wrap-anywhere">{children}</p>
+        <div className="mt-1 wrap-anywhere">{children}</div>
       </div>
     </div>
   );
