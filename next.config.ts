@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 import { nonIndexableRoutes } from "./lib/indexing-routes";
 
 const nextConfig: NextConfig = {
-  serverExternalPackages: ["playwright-core", "@sparticuz/chromium"],
+  serverExternalPackages: ["playwright-core", "@sparticuz/chromium", "pg"],
   async headers() {
     return nonIndexableRoutes.map((path) => ({
       source: `${path}/:rest*`,
