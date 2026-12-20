@@ -144,7 +144,7 @@ try {
     for (const width of [390, 768, 1280]) {
       const tab = await page("owner", width, width >= 1280);
       await tab.goto(details);
-      const control = tab.locator(width >= 1280 ? '[data-project-navigation="wide"] summary' : '[data-project-navigation="compact"] summary');
+      const control = tab.locator(width >= 1280 ? '[data-project-navigation="wide"] button[aria-label="Compact project sidebar"]' : '[data-project-navigation="compact"] summary');
       await control.waitFor();
       const nav = tab.getByRole("navigation",{name:"In this project"});
       if (width < 1280) {
@@ -159,7 +159,7 @@ try {
       assert.equal(await nav.getByRole("link",{name:"People",exact:true}).count(),0);
       await nav.getByRole("button",{name:"Research",exact:true}).click();
       const research=tab.getByRole("navigation",{name:"Project research"});
-      assert.equal(await research.getByRole("link",{name:"Texts",exact:true}).getAttribute("href"),"/browse");
+      assert.equal(await research.getByRole("link",{name:"Texts",exact:true}).count(),0);
       assert(await research.getByRole("button",{name:"Resources unavailable"}).isDisabled());
       assert(await research.getByRole("button",{name:"Notebook unavailable"}).isDisabled());
       assert.equal(await research.getByText("Coming soon",{exact:false}).count(),0);
@@ -169,37 +169,47 @@ try {
       assert.ok(await tab.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
       await nav.getByRole("link",{name:"Export",exact:true}).focus();
       await tab.keyboard.press("Escape");
-      assert.equal(await nav.count(),0);
+      if (width < 1280) {
+        assert.equal(await nav.count(),0);
+      } else {
+        assert.equal(await nav.getByRole("listitem").count(),6);
+        assert.equal(await control.getAttribute("aria-pressed"),"true");
+      }
       assert.equal(await control.evaluate(e=>e===document.activeElement),true);
       await control.click();
+      assert.equal(await nav.getByRole("button",{name:/^Account menu/}).count(),1);
       await nav.getByRole("link",{name:"Project",exact:true}).click();
       await tab.getByRole("navigation",{name:"Project details sections"}).getByRole("link",{name:"Manage users"}).click();
       await tab.waitForFunction(()=>new URLSearchParams(location.search).get("tab")==="people");
+      const header=tab.getByRole("navigation",{name:"Top navigation"});
+      assert.equal(await tab.getByRole("navigation",{name:"Workspace destinations"}).count(),0);
+      assert.equal(await tab.getByRole("navigation",{name:"Mobile navigation"}).count(),0);
+      assert.equal(await header.getByRole("link",{name:"Browse scripture library",exact:true}).count(),0);
+      assert.equal(await header.getByRole("button",{name:/^Account menu/}).count(),0);
+      const books=header.getByRole("button",{name:"Browse books",exact:true});
+      const hit=await books.boundingBox();
+      assert(hit && hit.width>=44 && hit.height>=44);
+      await books.click();
+      const dialog=tab.getByRole("dialog",{name:"All religions",exact:true});
+      await dialog.waitFor();
+      await tab.keyboard.press("Escape");
+      await dialog.waitFor({state:"hidden"});
+      await tab.waitForFunction(()=>document.activeElement?.getAttribute("aria-label")==="Browse books");
+      await tab.goto(base+"/projects");
       if (width <= 390) {
-        const bottom = tab.getByRole("navigation",{name:"Mobile navigation"});
+        const bottom=tab.getByRole("navigation",{name:"Mobile navigation"});
         assert.equal(await bottom.getByRole("link",{name:"Home",exact:true}).count(),0);
-        const read = bottom.getByRole("link",{name:"Read: resume reading",exact:true});
+        const read=bottom.getByRole("link",{name:"Read: resume reading",exact:true});
         assert.equal(await read.getAttribute("href"),"/");
-        const library = bottom.getByRole("button",{name:"Browse scripture library",exact:true});
-        const libraryHit = await library.boundingBox();
-        assert(libraryHit && libraryHit.width >= 44 && libraryHit.height >= 44);
-        await library.tap();
-        const dialog = tab.getByRole("dialog",{name:"All religions",exact:true});
-        await dialog.waitFor();
-        await tab.keyboard.press("Escape");
-        await dialog.waitFor({state:"hidden"});
-        await tab.waitForFunction(() => document.activeElement?.getAttribute("aria-label") === "Browse scripture library");
-        assert.ok(await tab.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-        const scope = createHash("sha256").update(actors.owner).digest("hex").slice(0,16);
+        const scope=createHash("sha256").update(actors.owner).digest("hex").slice(0,16);
         await tab.context().addCookies([{name:`dx-reader-${scope}`,value:"~matthew~1~3",url:base}]);
-        await read.tap();
-        await tab.waitForURL(url=>url.pathname === "/read/matthew/1" && url.searchParams.get("resume") === "3");
-      }
-      if (width === 1280) {
-        const top = tab.getByRole("navigation",{name:"Workspace destinations"});
+        await read.press("Enter");
+        await tab.waitForURL(url=>url.pathname==="/read/matthew/1"&&url.searchParams.get("resume")==="3");
+      } else if (width === 1280) {
+        const top=tab.getByRole("navigation",{name:"Workspace destinations"});
         assert.equal(await top.getByRole("link",{name:"Read",exact:true}).getAttribute("href"),"/");
         assert.equal(await top.getByRole("link",{name:"Projects",exact:true}).getAttribute("href"),"/projects");
-        assert.equal(await tab.getByRole("link",{name:"Browse scripture library",exact:true}).getAttribute("href"),"/browse");
+        assert.equal(await header.getByRole("link",{name:"Browse scripture library",exact:true}).getAttribute("href"),"/browse");
       }
       await tab.goto(details+"#project-people");
       await tab.waitForFunction(()=>new URLSearchParams(location.search).get("tab")==="people"&&location.hash==="#project-people");

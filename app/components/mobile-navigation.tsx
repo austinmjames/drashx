@@ -12,12 +12,14 @@ import { useOverlayScroll } from "@/app/components/use-overlay-scroll";
 import { SETTINGS_ACCOUNT_HREF } from "@/lib/settings-account";
 import { browserStart, numberedChapterDestination, numberedChapterIndex, readerLocation, type ChapterIndex } from "@/lib/reader-navigation";
 
-export function MobileNavigation({ signedIn, chapters, numberingByProject, naming }: {
+export function MobileNavigation({ signedIn, chapters, numberingByProject, naming, placement = "site" }: {
   signedIn: boolean;
+  placement?: "site" | "project-header";
   naming?: ReaderNaming;
   chapters: ChapterIndex;
   numberingByProject: Record<string, VerseNumbering>;
 }) {
+  const projectHeader = placement === "project-header";
   const router = useRouter();
   const pathname = usePathname() ?? "";
   const route = readerLocation(pathname);
@@ -41,12 +43,13 @@ export function MobileNavigation({ signedIn, chapters, numberingByProject, namin
       return;
     }
     if (!dialog.open) dialog.showModal();
+    if (projectHeader) return;
     const desktop = window.matchMedia("(min-width: 768px)");
     const closeOnDesktop = () => { if (desktop.matches && dialog.open) dialog.close(); };
     closeOnDesktop();
     desktop.addEventListener("change", closeOnDesktop);
     return () => desktop.removeEventListener("change", closeOnDesktop);
-  }, [open]);
+  }, [open, projectHeader]);
 
   function close() {
     sheet.current?.close();
@@ -64,7 +67,12 @@ export function MobileNavigation({ signedIn, chapters, numberingByProject, namin
   ];
   return (
     <>
-      <nav aria-label="Mobile navigation" className="dx-mobile-navigation fixed inset-x-0 bottom-0 z-20 bg-md-surface-container pb-[env(safe-area-inset-bottom)] shadow-[0_-1px_0_var(--border-subtle)] md:hidden">
+      {projectHeader ? <button ref={read} type="button" aria-label="Browse books" title="Browse books"
+        data-project-books-trigger aria-haspopup="dialog" aria-controls={id} aria-expanded={open}
+        className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"
+        onClick={() => setBrowser({pathname,position:{level:browserStart(undefined,naming)}})}>
+        <LibraryBig aria-hidden="true" className="size-5" />
+      </button> : <nav aria-label="Mobile navigation" data-site-only-navigation className="dx-mobile-navigation fixed inset-x-0 bottom-0 z-20 bg-md-surface-container pb-[env(safe-area-inset-bottom)] shadow-[0_-1px_0_var(--border-subtle)] md:hidden">
         <ul className={`mx-auto grid w-full max-w-lg px-1 py-1 ${signedIn ? "grid-cols-3" : "grid-cols-4"}`}>
           {routes.map(({ label, href, match, icon: Icon }) => {
             const current = label === "Read" ? open || !!route || pathname.startsWith("/browse") || pathname.startsWith("/read")
@@ -104,7 +112,7 @@ export function MobileNavigation({ signedIn, chapters, numberingByProject, namin
             );
           })}
         </ul>
-      </nav>
+      </nav>}
       <dialog ref={sheet} id={id} aria-labelledby={`${id}-title`}
         onClick={event => { if (event.target === event.currentTarget) close(); }}
         onCancel={event => {
@@ -112,7 +120,7 @@ export function MobileNavigation({ signedIn, chapters, numberingByProject, namin
           close();
         }}
         onClose={() => { if (!sheet.current?.open) setBrowser(null); }}
-        className="dx-scroll fixed inset-x-0 top-auto bottom-0 m-0 max-h-[min(82dvh,35rem)] w-full max-w-full overflow-auto overscroll-contain rounded-t-[1.75rem] bg-md-dialog p-0 text-fg-primary shadow-xl backdrop:bg-scrim/45 md:hidden">
+        className={`dx-scroll fixed inset-x-0 top-auto bottom-0 m-0 max-h-[min(82dvh,35rem)] w-full max-w-full overflow-auto overscroll-contain rounded-t-[1.75rem] bg-md-dialog p-0 text-fg-primary shadow-xl backdrop:bg-scrim/45 ${projectHeader ? "md:inset-0 md:m-auto md:w-[min(32rem,calc(100%-2rem))] md:rounded-3xl" : "md:hidden"}`}>
         {open && (
           <div className="px-3 pt-2 pb-[max(1rem,env(safe-area-inset-bottom))]">
             <ReaderBrowser naming={naming} chapters={numberedChapterIndex(chapters,numbering)} titleId={`${id}-title`} position={browser.position}

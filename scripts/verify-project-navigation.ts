@@ -9,7 +9,7 @@ assert(items().find(item=>item.id==="overview")?.current);
 assert.equal(items().find(item=>item.id==="export")?.href,root+"/export");
 const primary=projectNavigationGroups(args)[0].destinations;
 assert.deepEqual(primary.map(item=>item.label),["Editor","Articles","Research","Project","Export"]);
-assert.deepEqual(projectNavigationGroups(args)[1].destinations.map(item=>item.label),["Texts","Resources","Notebook"]);
+assert.deepEqual(projectNavigationGroups(args)[1].destinations.map(item=>item.label),["Resources","Notebook"]);
 assert.equal(items().find(item=>item.id==="research")?.group,"research");
 assert(!items().some(item=>["People","Ownership transfer","Revision history","Published editions"].includes(item.label)));
 assert(items().some(item=>item.id==="notebook" && !item.href));
