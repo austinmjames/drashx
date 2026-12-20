@@ -519,7 +519,7 @@ try {
     const note = scope.locator("#commentary-101");
     const hiddenNote = scope.locator("#commentary-102");
     await note.getByRole("button", { name: "Commentary options" }).click();
-    await scope.getByRole("button", { name: "Edit commentary", exact: true }).click();
+    await page.getByRole("dialog", {name:"Commentary actions",exact:true}).getByRole("button", { name: "Edit commentary", exact: true }).click();
     const content = note.getByRole("textbox", { name: "Commentary", exact: true });
     const draft = "Still writing • בראשית • λόγος";
     await content.fill(draft);
@@ -650,7 +650,13 @@ try {
       const card = scope.locator("#commentary-" + inVerse.id);
       const options = card.getByRole("button", {name:"Commentary options"});
       await options.tap();
-      await card.getByRole("button", {name:"Edit commentary"}).tap();
+      const actions = page.getByRole("dialog", {name:"Commentary actions",exact:true});
+      const edit = actions.getByRole("button", {name:"Edit commentary",exact:true});
+      await edit.evaluate(button => button.addEventListener("pointerdown", () => {
+        // A focus transition before click must not unmount the selected action.
+        document.body.dispatchEvent(new FocusEvent("focusin", {bubbles:true}));
+      }, {capture:true,once:true}));
+      await edit.tap();
       const edited = "Updated by the mobile edit control.";
       await card.getByRole("textbox", {name:"Commentary",exact:true}).fill(edited);
       await card.getByRole("button", {name:"Save commentary"}).tap();
@@ -658,12 +664,12 @@ try {
       await card.getByText(edited,{exact:true}).waitFor();
       assert.equal(inVerse.body, edited);
       await options.tap();
-      await card.getByRole("button", {name:"Delete commentary",exact:true}).tap();
+      await page.getByRole("dialog", {name:"Commentary actions",exact:true}).getByRole("button", {name:"Delete commentary",exact:true}).tap();
       const confirmDelete = page.getByRole("dialog", {name:"Delete commentary?",exact:true});
       await confirmDelete.getByRole("button", {name:"Cancel",exact:true}).tap();
       assert.ok(notes.some(note => note.id === inVerse.id));
       await options.tap();
-      await card.getByRole("button", {name:"Delete commentary",exact:true}).tap();
+      await page.getByRole("dialog", {name:"Commentary actions",exact:true}).getByRole("button", {name:"Delete commentary",exact:true}).tap();
       await confirmDelete.getByRole("button", {name:"Delete commentary",exact:true}).tap();
       await card.waitFor({state:"detached"});
       assert.ok(!notes.some(note => note.id === inVerse.id));

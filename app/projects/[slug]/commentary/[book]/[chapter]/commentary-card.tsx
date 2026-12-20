@@ -29,8 +29,7 @@ export function CommentaryCard({ id, orderId, avatar, heading, body, replies, de
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [editing, setEditing] = useState(false);
   const control = useRef<HTMLButtonElement>(null);
-  const wrap = useRef<HTMLDivElement>(null);
-  const popup = useRef<HTMLDivElement>(null);
+  const popup = useRef<HTMLDialogElement>(null);
   const popupId = useId();
   const deleteTitle = useId();
   const deleting = useRef<HTMLDialogElement>(null);
@@ -48,68 +47,58 @@ export function CommentaryCard({ id, orderId, avatar, heading, body, replies, de
     return () => { if (dialog.open) dialog.close(); };
   }, [confirmDelete]);
 
+  function closeActions(restoreFocus = false) {
+    popup.current?.close();
+    setOpen(false);
+    if (restoreFocus) requestAnimationFrame(() => focusInCommentaryPane(control.current));
+  }
+
   useLayoutEffect(() => {
     if (!open) return;
     const menu = popup.current;
     const trigger = control.current;
-    const surface = menu?.closest<HTMLElement>(".studio-commentary-surface");
-    if (!menu || !trigger || !surface) return;
-    const pane = surface.getBoundingClientRect();
-    const header = surface.querySelector<HTMLElement>(":scope > div > div.sticky");
-    const triggerRect = trigger.getBoundingClientRect();
-    const above = triggerRect.top - Math.max(pane.top, header?.getBoundingClientRect().bottom ?? pane.top);
-    const below = Math.min(pane.bottom, window.innerHeight) - triggerRect.bottom;
-    if (below < menu.offsetHeight + 8 && above > below) {
-      menu.style.top = "auto";
-      menu.style.bottom = "calc(100% + .25rem)";
-      menu.style.marginTop = "0";
-    }
-    focusInCommentaryPane(menu.querySelector("button:not([disabled]), a[href]"), menu);
-  }, [open]);
-
-  useEffect(() => {
-    if (!open) return;
-    function dismiss(event: Event) {
-      if (event.target instanceof Node && !wrap.current?.contains(event.target)) setOpen(false);
-    }
-    function escape(event: KeyboardEvent) {
-      if (event.key !== "Escape") return;
-      event.preventDefault();
-      event.stopImmediatePropagation();
-      setOpen(false);
-      focusInCommentaryPane(control.current);
-    }
-    document.addEventListener("focusin", dismiss);
-    document.addEventListener("pointerdown", dismiss);
-    document.addEventListener("keydown", escape, true);
-    return () => {
-      document.removeEventListener("focusin", dismiss);
-      document.removeEventListener("pointerdown", dismiss);
-      document.removeEventListener("keydown", escape, true);
-    };
+    if (!menu || !trigger) return;
+    // A native dialog is in the browser’s top layer, outside the pane’s
+    // clipping and stacking contexts. Do not dismiss before an action’s
+    // click on a focus or pointer-down event.
+    const anchor = trigger.getBoundingClientRect();
+    menu.showModal();
+    const box = menu.getBoundingClientRect();
+    const gap = 6, edge = 8;
+    const viewportWidth = window.innerWidth, viewportHeight = window.innerHeight;
+    const below = anchor.bottom + gap;
+    const y = below + box.height <= viewportHeight - edge ? below : anchor.top - box.height - gap;
+    menu.style.left = `${Math.max(edge, Math.min(anchor.right - box.width, viewportWidth - box.width - edge))}px`;
+    menu.style.top = `${Math.max(edge, Math.min(y, viewportHeight - box.height - edge))}px`;
+    menu.querySelector<HTMLElement>("button:not([disabled]), a[href]")?.focus({ preventScroll: true });
+    return () => { if (menu.open) menu.close(); };
   }, [open]);
 
   return <article id={id} tabIndex={-1} className="grid min-w-0 gap-2 rounded-2xl bg-md-dialog ring-1 ring-border-subtle px-3 pb-2 pt-1.5 sm:px-4">
     <header className="flex min-w-0 items-center justify-between gap-2">
       {avatar}
       <div className="flex shrink-0 items-center"><CommentaryMoveButtons id={orderId} />
-      {(editor || deleteAction || opinionHref) && <div ref={wrap} className="relative shrink-0">
+      {(editor || deleteAction || opinionHref) && <div className="shrink-0">
         <button ref={control} type="button" aria-label="Commentary options" title="Commentary options" aria-haspopup="dialog" aria-controls={popupId} aria-expanded={open}
           className="inline-flex size-11 items-center justify-center rounded-full text-fg-secondary-elevated hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"
-          onClick={() => setOpen(value => !value)}><Ellipsis aria-hidden="true" className="size-5" /></button>
-        {open && <div ref={popup} id={popupId} role="dialog" aria-label="Commentary actions"
-          className="absolute end-0 top-full z-20 mt-1 grid w-52 max-w-[75vw] gap-1 rounded-2xl bg-md-dialog ring-1 ring-border-subtle p-1.5 shadow-lg">
-          {editor && <button type="button" className={menuItem} onClick={() => { setOpen(false); if (editor.adminEditConfirmed) setConfirmEdit(true); else setEditing(true); }}>
+          onClick={() => setOpen(true)}><Ellipsis aria-hidden="true" className="size-5" /></button>
+        {open && <dialog ref={popup} id={popupId} aria-label="Commentary actions"
+          className="fixed inset-auto m-0 w-52 max-w-[calc(100vw-1rem)] max-h-[calc(100dvh-1rem)] overflow-auto rounded-2xl bg-md-dialog p-0 text-fg-primary shadow-lg ring-1 ring-border-subtle backdrop:bg-transparent"
+          onCancel={event => { event.preventDefault(); closeActions(true); }}
+          onClick={event => { if (event.target === event.currentTarget) closeActions(true); }}>
+          <div className="grid gap-1 p-1.5">
+          {editor && <button type="button" className={menuItem} onClick={() => { closeActions(); if (editor.adminEditConfirmed) setConfirmEdit(true); else setEditing(true); }}>
             <Pencil aria-hidden="true" className="size-4 shrink-0" /> Edit commentary
           </button>}
-          {opinionHref && <Link href={opinionHref} className={menuItem} onClick={() => setOpen(false)}>
+          {opinionHref && <Link href={opinionHref} className={menuItem} onClick={() => closeActions()}>
             <MessageCircleQuestion aria-hidden="true" className="size-4 shrink-0" /> Get a 2nd Opinion
           </Link>}
           {deleteAction && <button type="button" className={menuItem} onClick={() => {
-            setOpen(false);
+            closeActions();
             setConfirmDelete(true);
           }}><Trash2 aria-hidden="true" className="size-4 shrink-0" /> Delete commentary</button>}
-        </div>}
+          </div>
+        </dialog>}
       </div>}</div>
     </header>
     {confirmDelete && deleteAction && <dialog ref={deleting} aria-labelledby={deleteTitle}
