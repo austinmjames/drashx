@@ -1,3 +1,8 @@
+import {documentBySlug,documentBody} from "../lib/legal.ts";
+import {reviewedAnalyticsPublication as notice,reviewedAnalyticsDisclosure as disclosure} from "../lib/analytics-policy-manifest.mjs";
+const legacy=documentBySlug("privacy");
+const current={...legacy,version:notice.version,publishedAt:notice.publishedAt,title:notice.title,sections:legacy.sections.map(x=>x.heading==="Cookies and analytics"?{...x,paragraphs:["A Supabase cookie is necessary to keep you signed in.",disclosure]}:x)};
+const fixturePublication=[{slug:"privacy",version:notice.version,published_at:notice.publishedAt,title:notice.title,body:documentBody(current),requires_acceptance:true}];
 // Uses disposable project, auth and invite fixtures with the real Next pages/actions.
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
@@ -53,7 +58,8 @@ const fixture = createServer(async (req, res) => {
   try {
     if (entity === "user") return send({ id: actors[actor], email: email(actor), aud: "authenticated", app_metadata: {}, user_metadata: {}, created_at: "2026-01-01" });
     if (entity === "profiles") return send([{ id: actors[actor], full_name: "Fixture collaborator", details_prompted_at: "2026-01-01", reader_prefs: null }]);
-    if (entity === "legal_acceptances") return send(["terms", "privacy", "acceptable-use"].map(slug => ({ slug, version: slug === "privacy" ? "2026-12-15.1" : "2026-12-14.2" })));
+    if (entity === "legal_documents") return send(fixturePublication);
+    if (entity === "legal_acceptances") return send(["terms", "privacy", "acceptable-use"].map(slug => ({ slug, version: slug === "privacy" ? notice.version : "2026-12-14.2" })));
     if (entity === "project_members") {
       if (!role) return send([]);
       return send(url.searchParams.has("user_id") ? [{ role, project_id: 1, user_id: actors[actor] }]
@@ -155,7 +161,7 @@ try {
       }
       await nav.waitFor();
       assert.equal(await nav.getByRole("link",{name:"Export",exact:true}).getAttribute("href"),"/projects/fixture-project/export");
-      assert.equal(await nav.getByRole("link",{name:"Project",exact:true}).getAttribute("aria-current"),"page");
+      assert.equal(await nav.getByRole("link",{name:"Projects",exact:true}).getAttribute("aria-current"),"page");
       assert.equal(await nav.getByRole("link",{name:"People",exact:true}).count(),0);
       await nav.getByRole("button",{name:"Research",exact:true}).click();
       const research=tab.getByRole("navigation",{name:"Project research"});
@@ -178,7 +184,9 @@ try {
       assert.equal(await control.evaluate(e=>e===document.activeElement),true);
       await control.click();
       assert.equal(await nav.getByRole("button",{name:/^Account menu/}).count(),1);
-      await nav.getByRole("link",{name:"Project",exact:true}).click();
+      await nav.getByRole("link",{name:"Projects",exact:true}).click();
+      await tab.waitForURL(url=>url.pathname==="/projects");
+      await tab.goto(details);
       await tab.getByRole("navigation",{name:"Project details sections"}).getByRole("link",{name:"Manage users"}).click();
       await tab.waitForFunction(()=>new URLSearchParams(location.search).get("tab")==="people");
       const header=tab.getByRole("navigation",{name:"Top navigation"});
@@ -196,21 +204,22 @@ try {
       await dialog.waitFor({state:"hidden"});
       await tab.waitForFunction(()=>document.activeElement?.getAttribute("aria-label")==="Browse books");
       await tab.goto(base+"/projects");
-      if (width <= 390) {
-        const bottom=tab.getByRole("navigation",{name:"Mobile navigation"});
-        assert.equal(await bottom.getByRole("link",{name:"Home",exact:true}).count(),0);
-        const read=bottom.getByRole("link",{name:"Read: resume reading",exact:true});
-        assert.equal(await read.getAttribute("href"),"/");
-        const scope=createHash("sha256").update(actors.owner).digest("hex").slice(0,16);
-        await tab.context().addCookies([{name:`dx-reader-${scope}`,value:"~matthew~1~3",url:base}]);
-        await read.press("Enter");
-        await tab.waitForURL(url=>url.pathname==="/read/matthew/1"&&url.searchParams.get("resume")==="3");
-      } else if (width === 1280) {
-        const top=tab.getByRole("navigation",{name:"Workspace destinations"});
-        assert.equal(await top.getByRole("link",{name:"Read",exact:true}).getAttribute("href"),"/");
-        assert.equal(await top.getByRole("link",{name:"Projects",exact:true}).getAttribute("href"),"/projects");
-        assert.equal(await header.getByRole("link",{name:"Browse scripture library",exact:true}).getAttribute("href"),"/browse");
+      if (width < 1280) {
+        const mobileTrigger=tab.locator("details[data-global-nav-mobile] summary");
+        await mobileTrigger.waitFor();
+        await tab.waitForFunction(()=>{const node=document.querySelector("details[data-global-nav-mobile]");return node && Object.keys(node).some(k=>k.startsWith("__reactFiber"));});
+        await mobileTrigger.press("Enter");
+        // The initial pathname effect can close a menu opened before hydration.
+        if(!(await tab.locator("details[data-global-nav-mobile]").evaluate(el=>el.open))) await mobileTrigger.press("Enter");
       }
+      const workspace=tab.getByRole("navigation",{name:"Workspace navigation"}).filter({visible:true});
+      await workspace.waitFor();
+      assert.equal(await workspace.getByRole("link",{name:"Projects",exact:true}).getAttribute("href"),"/projects");
+      assert.equal(await workspace.getByRole("link",{name:"Read",exact:true}).getAttribute("href"),"/");
+      const scope=createHash("sha256").update(actors.owner).digest("hex").slice(0,16);
+      await tab.context().addCookies([{name:`dx-reader-${scope}`,value:"~matthew~1~3",url:base}]);
+      await workspace.getByRole("link",{name:"Read",exact:true}).press("Enter");
+      await tab.waitForURL(url=>url.pathname==="/read/matthew/1"&&url.searchParams.get("resume")==="3");
       await tab.goto(details+"#project-people");
       await tab.waitForFunction(()=>new URLSearchParams(location.search).get("tab")==="people"&&location.hash==="#project-people");
       await tab.getByRole("heading",{name:"People",exact:true}).waitFor();

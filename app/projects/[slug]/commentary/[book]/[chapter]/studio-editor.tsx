@@ -158,7 +158,7 @@ export function StudioEditor({ children, ...props }: EditorProps & { children?: 
       onContinue={() => {setConfirmLock(false);setState(undefined);setOpened(true);setExpanded(true);}} />}
     {!props.hideTrigger && (translation ? !expanded && <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-1">
       {children}
-      <button ref={trigger} type="button" aria-label={props.label} title={props.label}
+      <button ref={trigger} type="button" data-translation-edit-trigger aria-label={props.label} title={props.label}
         className="inline-flex size-11 items-center justify-center rounded-full text-fg-secondary-elevated hover:bg-surface-elevated focus-visible:outline-2 focus-visible:outline-focus-ring"
         onClick={toggle}>
         <Pencil aria-hidden="true" className="size-4" strokeWidth={1.5} />

@@ -1,3 +1,8 @@
+import {documentBySlug,documentBody} from "../lib/legal.ts";
+import {reviewedAnalyticsPublication as notice,reviewedAnalyticsDisclosure as disclosure} from "../lib/analytics-policy-manifest.mjs";
+const legacy=documentBySlug("privacy");
+const current={...legacy,version:notice.version,publishedAt:notice.publishedAt,title:notice.title,sections:legacy.sections.map(x=>x.heading==="Cookies and analytics"?{...x,paragraphs:["A Supabase cookie is necessary to keep you signed in.",disclosure]}:x)};
+const fixturePublication=[{slug:"privacy",version:notice.version,published_at:notice.publishedAt,title:notice.title,body:documentBody(current),requires_acceptance:true}];
 // Real reader and public API against disposable two-edition Supabase fixtures.
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
@@ -24,7 +29,8 @@ const fixture = createServer(async (req, res) => {
     res.writeHead(status, { "Content-Type": "application/json" }).end(JSON.stringify(data));
   }
   if (entity === "user") return send(user);
-  if (entity === "legal_acceptances") return send(["terms", "privacy", "acceptable-use"].map(slug => ({ slug, version: slug === "privacy" ? "2026-12-15.1" : "2026-12-14.2" })));
+  if (entity === "legal_documents") return send(fixturePublication);
+    if (entity === "legal_acceptances") return send(["terms", "privacy", "acceptable-use"].map(slug => ({ slug, version: slug === "privacy" ? notice.version : "2026-12-14.2" })));
   if (entity === "profiles") return send([{ id: userId, full_name: "Fixture", details_prompted_at: "2026-01-01", reader_prefs: null }]);
   if (entity === "projects") return send([project]);
   if (entity === "project_members") return send([{ role: "owner", user_id: userId, project_id: project.id }]);
@@ -60,7 +66,7 @@ const fixture = createServer(async (req, res) => {
   }
   if (entity === "project_progress") return send({ commentaries: 0, unresolvedReplies: 0, books: [] });
   if (entity === "project_translation_settings") return send(policy ? [policy] : []);
-  if (entity === "choose_project_translation" || entity === "studio_save_translation_base") {
+  if (entity === "choose_project_translation" || entity === "studio_save_translation_exact") {
     const chunks = [];
     for await (const chunk of req) chunks.push(chunk);
     const input = JSON.parse(Buffer.concat(chunks).toString("utf8"));
@@ -72,6 +78,9 @@ const fixture = createServer(async (req, res) => {
     }
     assert.equal(input.p_edition, policy?.edition ?? "standard");
     assert.equal(input.p_verse, 10101);
+    assert.equal(input.p_book, "genesis");
+    assert.equal(input.p_chapter, 1);
+    assert.deepEqual(input.p_notes, []);
     if (input.p_body !== null) {
       policy = { edition: input.p_edition, locked_at: new Date().toISOString() };
       saves++;
@@ -122,6 +131,36 @@ try {
     const field = verse.getByRole("textbox", { name: "English translation", exact: true });
     const modal = page.getByRole("dialog", { name: /first edit locks/ });
     await verse.getByText(/In the beginning God created/).waitFor();
+    const neighbor = page.locator('[id="Gen.1.2"]');
+    const neighborPencil = neighbor.locator('[data-translation-edit-trigger]');
+    const opacity = el => el.evaluate(node => getComputedStyle(node).opacity);
+    await pencil.waitFor();
+    await neighborPencil.waitFor();
+    if (width >= 768) {
+      await page.mouse.move(0, 0);
+      assert.equal(await opacity(pencil), "0");
+      assert.equal(await opacity(neighborPencil), "0");
+      const boxBefore = await pencil.boundingBox();
+      await verse.hover();
+      assert.equal(await opacity(pencil), "1");
+      assert.equal(await opacity(neighborPencil), "0");
+      assert.deepEqual(await pencil.boundingBox(), boxBefore, "hover leaves edit position unchanged");
+      await neighbor.hover();
+      await page.waitForFunction(()=>{
+        const first=document.getElementById("Gen.1.1"), second=document.getElementById("Gen.1.2");
+        return !first?.matches(":hover") && second?.matches(":hover") && getComputedStyle(first.querySelector("[data-translation-edit-trigger]")).opacity==="0";
+      });
+      assert.equal(await opacity(neighborPencil), "1");
+      await page.mouse.move(0,0);
+      await verse.getByRole("button", {name: /^Open commentary for/}).focus();
+      await page.keyboard.press("Tab");
+      await pencil.focus();
+      assert.equal(await opacity(pencil), "1", "keyboard focus reveals edit");
+      assert.equal(await opacity(neighborPencil), "0");
+    } else {
+      assert.equal(await opacity(pencil), "1");
+      assert.equal(await opacity(neighborPencil), "1");
+    }
     await pencil.click();
     await modal.waitFor();
     const dialogBox = await modal.boundingBox();
@@ -140,7 +179,7 @@ try {
     assert.equal(policy.locked_at, null);
     await pencil.click();
     await modal.getByRole("button", { name: "Continue editing" }).click();
-    assert.match(await field.inputValue(), /^In the beginning God created/);
+    assert.match(await field.innerText(), /^In the beginning God created/);
     assert.equal(policy.locked_at, null);
     await verse.getByRole("button", { name: "Cancel", exact: true }).click();
     assert.equal(saves, 0);

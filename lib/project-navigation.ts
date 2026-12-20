@@ -26,7 +26,7 @@ export function projectNavigationGroups({slug, pathname, articlesOpen = false, v
     {id:"reader",label:"Editor",href:readerHref,current:readerRoute && !articlesOpen},
     {id:"articles",label:"Articles",href:reader+"?"+passage,current:editingArticle || (readerRoute && articlesOpen)},
     {id:"research",label:"Research",group:"research"},
-    {id:"overview",label:"Project",href:root,current:pathname===root},
+    {id:"overview",label:"Projects",href:"/projects",current:pathname===root},
   ];
   if (canPublish) primary.push({id:"export",label:"Export",href:root+"/export",current:pathname===root+"/export"});
   const research: ProjectDestination[] = [
