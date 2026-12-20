@@ -11,6 +11,14 @@ export type ExportBook = { id: number; title: string; osis?: string; chapterCoun
 export const EXPORT_FIELDS = ["title", "subtitle", "author", "translator", "edition", "publisher", "year", "copyrightHolder", "isbn", "rights"] as const;
 export type ExportFields = Record<typeof EXPORT_FIELDS[number], string>;
 
+export const VERSE_LAYOUTS = [
+  {value:"stacked",label:"Stacked on each page"},
+  {value:"parallel",label:"Side by side on each page"},
+  {value:"original-left",label:"Original on left page · English on right"},
+  {value:"translation-left",label:"English on left page · Original on right"},
+] as const;
+export type VerseLayout = typeof VERSE_LAYOUTS[number]["value"];
+
 export type ExportOptions = {
   trim: number;
   margins: HardcoverMarginPreset;
@@ -27,6 +35,7 @@ export type ExportOptions = {
   start: number;
   end: number;
   verseColumns: 1 | 2;
+  verseLayout?: VerseLayout;
   commentaryColumns: 1 | 2;
   footnoteColumns: 1 | 2;
   sidenotes: boolean;
@@ -37,6 +46,11 @@ export type ExportOptions = {
   // Absent means older settings. An explicit empty list clears inherited credits.
   credits?: ExportCredit[];
 };
+
+export function effectiveVerseLayout(options: Pick<ExportOptions,"original"|"translation"|"verseColumns"|"verseLayout">): VerseLayout {
+  if (!options.original || !options.translation) return "stacked";
+  return options.verseLayout ?? (options.verseColumns === 2 ? "parallel" : "stacked");
+}
 
 export function defaultsForExport(title: string, bookIds: number[] = []): ExportOptions {
   return {
@@ -76,6 +90,9 @@ export function parseExportOptions(value: unknown, books: ExportBook[], restorin
         (input.end as number) > limit || (input.start as number) > (input.end as number)) return "Enter a valid first and last chapter.";
   }
   if (["verseColumns", "commentaryColumns", "footnoteColumns"].some(key => input[key] !== 1 && input[key] !== 2)) return "Choose one or two columns.";
+  const explicitLayout = VERSE_LAYOUTS.find(layout=>layout.value === input.verseLayout)?.value;
+  if (input.verseLayout !== undefined && !explicitLayout) return "Choose a language layout.";
+  const bothLanguages = input.original === true && input.translation === true;
   if (!input.fields || typeof input.fields !== "object" || Array.isArray(input.fields)) return "Enter valid title-page fields.";
   const meta = input.fields as Record<string, unknown>;
   const credits = input.credits === undefined ? undefined : parseExportCredits(input.credits);
@@ -84,15 +101,16 @@ export function parseExportOptions(value: unknown, books: ExportBook[], restorin
   return {
     trim: input.trim as number, margins: input.margins, numbering,
     original: input.original as boolean, translation: input.translation as boolean, commentary: input.commentary as boolean,
-    annotatedOnly: input.annotatedOnly as boolean, articlePlacement, range: input.range,
+    annotatedOnly: input.commentary === true && input.annotatedOnly === true, articlePlacement, range: input.range,
     book: typeof input.book === "number" && available.has(input.book) ? input.book : 0,
     bookIds,
     ...(bookNaming !== undefined ? {bookNaming} : {}),
     start: typeof input.start === "number" ? input.start : 1,
     end: typeof input.end === "number" ? input.end : 1,
-    verseColumns: input.original && input.translation ? input.verseColumns as 1 | 2 : 1,
+    verseColumns: bothLanguages && (explicitLayout ? explicitLayout === "parallel" : input.verseColumns === 2) ? 2 : 1,
+    ...(bothLanguages && explicitLayout ? {verseLayout:explicitLayout} : {}),
     commentaryColumns: input.commentaryColumns as 1 | 2, footnoteColumns: input.footnoteColumns as 1 | 2,
-    sidenotes: input.sidenotes as boolean, front: input.front as boolean, back: input.back as boolean, appendix: input.appendix as boolean,
+    sidenotes: input.commentary === true && input.sidenotes === true, front: input.front as boolean, back: input.back as boolean, appendix: input.appendix as boolean,
     ...(credits && { credits }),
     fields: Object.fromEntries(EXPORT_FIELDS.map(key => [key, (meta[key] as string).trim()])) as ExportFields,
   };

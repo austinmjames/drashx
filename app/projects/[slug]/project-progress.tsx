@@ -1,10 +1,11 @@
 "use client";
 
-import { ChevronDown, ChevronRight, CircleHelp } from "lucide-react";
+import { ChevronDown, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { estimateWordsPerPage, originalProgressTotals } from "@/lib/project-page-estimate";
 import { projectPassageHref } from "@/lib/project-passage";
+import { HelpPopover } from "@/app/components/help-popover";
 import { accountControlClass } from "@/app/components/account-fields";
 
 type BookProgress = {
@@ -83,25 +84,17 @@ export function ProjectProgress({ progress, slug, startedAt }: {
           </div>
         ))}
         <div className="px-2 py-1">
-          <dt className="text-sm text-fg-secondary">Estimated pages</dt>
+          <dt className="flex items-center gap-1 text-sm text-fg-secondary">
+            Estimated pages
+            {pages !== null && <HelpPopover label="How estimated pages are calculated">
+              A 6 × 10-inch book at about {estimateWordsPerPage} words per page, rounded up. Counts article
+              and commentary text and edited verse translations. Excludes untouched verses, replies and
+              other print matter. Formatting can change the final length.
+            </HelpPopover>}
+          </dt>
           <dd className="mt-1 break-words text-lg font-medium tabular-nums">
             {pages === null ? "Unavailable" : pages === 0 ? "0" : `~${formatNumber.format(pages)}`}
           </dd>
-          {pages !== null && (
-            <dd className="mt-1">
-              <details>
-                <summary className="flex min-h-11 w-fit min-w-11 cursor-pointer list-none items-center justify-center rounded-full outline-focus-ring focus-visible:outline-2 [&::-webkit-details-marker]:hidden">
-                  <CircleHelp aria-hidden="true" className="size-5" />
-                  <span className="sr-only">How estimated pages are calculated</span>
-                </summary>
-                <p className="text-sm text-fg-secondary">
-                  A 6 × 10-inch book at about {estimateWordsPerPage} words per page, rounded up. Counts article
-                  and commentary text and edited verse translations. Excludes untouched verses, replies and
-                  other print matter. Formatting can change the final length.
-                </p>
-              </details>
-            </dd>
-          )}
         </div>
       </dl>
       {!progress ? (

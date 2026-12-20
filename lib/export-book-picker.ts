@@ -2,10 +2,10 @@ import type { BookChoiceNode } from "../app/projects/new/project-book-taxonomy";
 import { hebrewBibleName, readerBookName, type ReaderNaming } from "./reader-names";
 
 export const EXPORT_BOOK_FILTERS = [
-  { value: "worked", label: "Commentary or translation edits" },
+  { value: "worked", label: "Edited" },
   { value: "commentary", label: "Commentary" },
-  { value: "translated", label: "Translation edits" },
-  { value: "all", label: "All books" },
+  { value: "translated", label: "Translated" },
+  { value: "all", label: "All" },
 ] as const;
 export type ExportBookFilter = typeof EXPORT_BOOK_FILTERS[number]["value"];
 export type ExportBookCoverage = Record<number, { commentary: boolean; translated: boolean }>;
@@ -56,4 +56,37 @@ export function namedExportTaxonomy(
       hebrew:naming==="jewish"?node.hebrew:undefined};
   };
   return roots.flatMap(node=>{const result=visit(node);return result?[result]:[];});
+}
+
+const searchWords = (value: string) => value
+  .normalize("NFKD").replace(/\p{Mark}/gu, "").toLocaleLowerCase()
+  .replace(/[^\p{Letter}\p{Number}]+/gu, " ").trim();
+
+export function exportBookGroups(
+  roots: BookChoiceNode[], books: CatalogName[], naming: ReaderNaming,
+  filter: ExportBookFilter, coverage: ExportBookCoverage | null, query: string,
+) {
+  const aliases = new Map<number, string>();
+  function collectAliases(node: BookChoiceNode) {
+    if (!node.children.length && node.hebrew) for (const id of node.ids) aliases.set(id, node.hebrew);
+    node.children.forEach(collectAliases);
+  }
+  roots.forEach(collectAliases);
+  const tokens = searchWords(query).split(" ").filter(Boolean);
+  const eligible = new Set(books.filter(book => {
+    if (!exportBookMatches(book.id, filter, coverage)) return false;
+    const words = searchWords([displayExportBook(book, naming), book.title, book.slug,
+      readerBookName("jewish", book.slug, book.title), aliases.get(book.id) ?? ""].join(" "));
+    return tokens.every(token => words.includes(token));
+  }).map(book => book.id));
+  const seen = new Set<number>();
+  const groups = namedExportTaxonomy(roots, books, naming, id => eligible.has(id)).flatMap(root => {
+    const ids = new Set(root.ids);
+    const items = books.filter(book => ids.has(book.id) && !seen.has(book.id));
+    items.forEach(book => seen.add(book.id));
+    return items.length ? [{ key: root.key, title: root.title, books: items }] : [];
+  });
+  const remaining = books.filter(book => eligible.has(book.id) && !seen.has(book.id));
+  if (remaining.length) groups.push({ key: "other-export-books", title: "Other books", books: remaining });
+  return groups;
 }

@@ -3,7 +3,7 @@ import { join } from "node:path";
 import serverChromium from "@sparticuz/chromium";
 import { chromium } from "playwright-core";
 import { hardcoverPageCountWarning, hardcoverPreset } from "./print";
-import type { PrintSection } from "./project-export-content";
+import type { PrintBlock, PrintFacingRow, PrintSection } from "./project-export-content";
 import type { ExportOptions } from "./project-export-options";
 
 const fontFaces = [
@@ -70,6 +70,8 @@ h2.article-section-title{font-size:14pt;line-height:19pt;margin:8pt 0 5pt}
 .commentary{columns:${options.commentaryColumns};column-gap:12pt;margin-bottom:4pt}
 .sidenote{background:#eee;border:.5pt solid #666;padding:5pt}
 .reference{border-top:.5pt solid #000;padding-top:3pt}
+.facing-line{display:flow-root;min-width:0}
+.facing-language{font-size:9pt;text-transform:uppercase;margin-bottom:12pt}
 </style><body><span style="position:absolute;visibility:hidden"><b>Latin</b> <bdi lang="he">עִבְרִית</bdi> <bdi lang="grc">ἄνθρωπος</bdi></span><main id="pages"></main></body></html>`,{waitUntil:"load",timeout:15000});
       await page.evaluate(async () => { await document.fonts.ready; });
       const pageCount = await page.evaluate(input => {
@@ -109,54 +111,97 @@ h2.article-section-title{font-size:14pt;line-height:19pt;margin:8pt 0 5pt}
           return {flow, notes, range, first:"", last:""};
         },
         };
+        type Sheet = ReturnType<typeof helpers.make>;
+        const oversized = "A paragraph or its footnotes are too long for one page. Shorten it or choose a larger trim.";
+        // Browser-executed helpers are object methods so this callback remains
+        // self-contained when Playwright serializes it after compilation.
+        type Spread = {left: Sheet; right: Sheet};
+        const ops = {
+        limit() {
+          if (physical > 900) throw new Error("This export is more than 900 pages. Split it into smaller chapter ranges.");
+        },
+        append(sheet: Sheet, section: PrintSection, block?: PrintBlock, withLead = true, facing = false) {
+          const content = document.createElement("div");
+          if (facing) content.className = "facing-line";
+          if (block) content.innerHTML = (withLead ? block.lead ?? "" : "") + block.html;
+          const noteNodes = (block?.notes ?? []).map((note,i) => {
+            const ordinal = sheet.notes.childElementCount+1;
+            const glyph = section.chapter ? String(ordinal) : helpers.alpha(ordinal);
+            const item = document.createElement("div");
+            item.className="footnote";
+            const index = document.createElement("sup");
+            index.textContent=glyph;
+            const body = document.createElement("span");
+            body.innerHTML=note;
+            item.append(index," ",body);
+            const marker = content.querySelector(`[data-note="${i}"]`);
+            if (marker) marker.textContent = glyph;
+            sheet.notes.append(item);
+            return item;
+          });
+          sheet.flow.append(content);
+          return {content, undo() { content.remove(); noteNodes.forEach(node=>node.remove()); }};
+        },
+        range(sheet:Sheet,section:PrintSection,verse?:string) {
+          if (!verse) return;
+          sheet.first ||= verse;
+          sheet.last = verse;
+          sheet.range.textContent = `${section.chapter}/${sheet.first}${sheet.first === sheet.last ? "" : "-" + sheet.last}`;
+        },
+        fits(sheet:Sheet) { return sheet.flow.scrollHeight <= sheet.flow.clientHeight + 1; },
+        newSpread(section:PrintSection,opening:boolean):Spread {
+          const left=helpers.make(section,opening), right=helpers.make(section,opening);
+          this.limit();
+          return {left,right};
+        },
+        placeFacing(section:PrintSection,spread:Spread,row:PrintFacingRow) {
+          const l = this.append(spread.left,section,row.left,true,true);
+          const r = this.append(spread.right,section,row.right,true,true);
+          // Keep the next verse's baseline together even with English-page commentary.
+          const height = Math.max(l.content.getBoundingClientRect().height,r.content.getBoundingClientRect().height);
+          l.content.style.minHeight = r.content.style.minHeight = `${height}px`;
+          if (!this.fits(spread.left) || !this.fits(spread.right)) { l.undo(); r.undo(); return false; }
+          this.range(spread.left,section,row.verse);
+          this.range(spread.right,section,row.verse);
+          return true;
+        },
+        placeBlock(section:PrintSection,sheet:Sheet,block:PrintBlock,withLead=true) {
+          const inserted = this.append(sheet,section,block,withLead);
+          if (!this.fits(sheet)) { inserted.undo(); return false; }
+          this.range(sheet,section,block.verse);
+          return true;
+        },
+        };
         for (const section of input) {
+          if (section.facing) {
+            // In a left-bound book, even physical pages are on the left and
+            // odd pages on the right. Insert an unnumbered recto if needed.
+            if (physical % 2 === 0) helpers.make(section,true,true);
+            let spread = ops.newSpread(section,true);
+            for (const row of section.facing.rows) {
+              if (!ops.placeFacing(section,spread,row)) {
+                if (!spread.left.flow.childElementCount && !spread.right.flow.childElementCount) throw new Error(oversized);
+                spread = ops.newSpread(section,false);
+                if (!ops.placeFacing(section,spread,row)) throw new Error(oversized);
+              }
+            }
+            continue;
+          }
           if (section.startOnRecto && physical % 2 !== 0) helpers.make(section,true,true);
           let page = helpers.make(section,true);
           for (const block of section.blocks) {
-            const placement = {place(withLead = true) {
-              const content = document.createElement("div");
-              content.innerHTML = (withLead ? block.lead ?? "" : "") + block.html;
-              const noteNodes = block.notes.map((note,i) => {
-                const ordinal = page.notes.childElementCount+1;
-                const glyph = section.chapter ? String(ordinal) : helpers.alpha(ordinal);
-                const item = document.createElement("div");
-                item.className="footnote";
-                const index = document.createElement("sup");
-                index.textContent=glyph;
-                const body = document.createElement("span");
-                body.innerHTML=note;
-                item.append(index," ",body);
-                const marker = content.querySelector(`[data-note="${i}"]`);
-                if (marker) marker.textContent = glyph;
-                page.notes.append(item);
-                return item;
-              });
-              page.flow.append(content);
-              if (page.flow.scrollHeight > page.flow.clientHeight + 1) {
-                content.remove();
-                noteNodes.forEach(node=>node.remove());
-                return false;
-              }
-              if (block.verse) {
-                page.first ||= block.verse;
-                page.last = block.verse;
-                page.range.textContent = `${section.chapter}/${page.first}${page.first === page.last ? "" : "-" + page.last}`;
-              }
-              return true;
-            }};
-            if (!placement.place()) {
-              const oversized = "A paragraph or its footnotes are too long for one page. Shorten it or choose a larger trim.";
+            if (!ops.placeBlock(section,page,block)) {
               if (page.flow.childElementCount > 0) page = helpers.make(section,false);
-              if (!placement.place()) {
+              if (!ops.placeBlock(section,page,block)) {
                 if (!block.lead) throw new Error(oversized);
                 // Keep the scope heading with the first article when possible. If a
-                // full-page paragraph needs all the space, do not make the export fail.
+                // full-page paragraph needs all the space, don't fail the export.
                 page.flow.innerHTML = block.lead;
                 page = helpers.make(section,false);
-                if (!placement.place(false)) throw new Error(oversized);
+                if (!ops.placeBlock(section,page,block,false)) throw new Error(oversized);
               }
             }
-            if (physical > 900) throw new Error("This export is more than 900 pages. Split it into smaller chapter ranges.");
+            ops.limit();
           }
         }
         return physical;
