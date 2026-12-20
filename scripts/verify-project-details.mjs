@@ -20,7 +20,7 @@ const progress = {
   commentaries: 6, unresolvedReplies: 2, articleCount: 3, originalWordCount: 306,
   books: [
     { id: 1, slug: "genesis", title: "Genesis", work: "tanakh", chapter: 1, total: 100, covered: 27, translated: 13 },
-    { id: 2, slug: "matthew", title: "Matthew", work: "nt", chapter: 1, total: 33, covered: 0, translated: 0 },
+    { id: 2, slug: "matthew", title: "Matthew", work: "nt", chapter: 1, total: 33, covered: 0, translated: 0, hasArticles: true },
   ],
 };
 let estimateFixture = "normal";
@@ -54,7 +54,12 @@ const fixture = createServer(async (req, res) => {
     if (entity === "user") return send({ id: actors[actor], email: email(actor), aud: "authenticated", app_metadata: {}, user_metadata: {}, created_at: "2026-01-01" });
     if (entity === "profiles") return send([{ id: actors[actor], full_name: "Fixture collaborator", details_prompted_at: "2026-01-01", reader_prefs: null }]);
     if (entity === "legal_acceptances") return send(["terms", "privacy", "acceptable-use"].map(slug => ({ slug, version: slug === "privacy" ? "2026-12-15.1" : "2026-12-14.2" })));
-    if (entity === "project_members") return send(role ? [{ role, project_id: 1, user_id: actors[actor] }] : []);
+    if (entity === "project_members") {
+      if (!role) return send([]);
+      return send(url.searchParams.has("user_id") ? [{ role, project_id: 1, user_id: actors[actor] }]
+        : Array.from(memberships, ([member, role]) => ({ role, project_id: 1, user_id: actors[member] })));
+    }
+    if (entity === "studio_member_icons") return send(role === "owner" ? [{ user_id: actors.editor, initials: "ED" }] : []);
     if (entity === "project_progress") {
       assert.ok(role);
       if (estimateFixture === "blank") return send({...progress,articleCount:0,originalWordCount:0});
@@ -131,6 +136,7 @@ try {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH ?? (await bundled.executablePath()), args: bundled.args });
   const page = async (actor, width, dark = false) => {
     const tab = await browser.newPage({ viewport: { width, height: 850 }, colorScheme: dark ? "dark" : "light", hasTouch: width < 500, isMobile: width < 500 });
+    tab.setDefaultTimeout(9000);
     if (actor) await tab.context().addCookies([{ name: "sb-127-auth-token", value: token(actor), url: base }]);
     return tab;
   };
@@ -254,18 +260,31 @@ try {
   }));
   await phone.goto(details);
   await phone.getByRole("heading", { name: "Project progress" }).waitFor();
-  assert.match(await phone.locator("section[aria-labelledby=project-progress] dl").innerText(), /Translation complete\s+9.7%\s+13 \/ 133 verses edited/);
+  assert.match(await phone.locator("section[aria-labelledby=project-progress] dl").innerText(), /Articles\s+3\s+Estimated pages\s+~2/);
   await phone.getByText("Book coverage", { exact: true }).tap();
   assert.match(await book(phone, "genesis").innerText(), /27% commentary\s+13% translation/);
   assert.match(await book(phone, "matthew").innerText(), /0% commentary\s+0% translation/);
   assert.ok(await phone.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
+  const people = phone.getByRole("region", { name: "People", exact: true });
+  const member = people.locator("summary").filter({ hasText: "ED" });
+  assert.ok(await member.isVisible());
+  assert.equal(await people.getByRole("button", { name: "Save access" }).count(), 0);
+  await member.tap();
+  await people.getByRole("button", { name: "Save access" }).waitFor();
+  await member.tap();
   const mobileProjectMenu = phone.locator('[data-project-navigation="compact"] summary');
   const mobileProjectNav = phone.getByRole("navigation", { name: "In this project" });
   assert.equal(await mobileProjectNav.count(), 0, "Project menu starts collapsed on phones");
   await mobileProjectMenu.tap();
   assert.equal(await mobileProjectNav.getByRole("link", { name: "Export and preview" }).getAttribute("href"), "/projects/fixture-project/export");
   await mobileProjectMenu.tap();
-  await phone.getByText("Rename project", { exact: true }).tap();
+  assert.equal(await phone.getByRole("main").getByRole("link", { name: "Open reader", exact: true }).getAttribute("href"), "/projects/fixture-project/commentary/genesis/1");
+  assert.equal(await phone.getByRole("main").getByRole("link", { name: "Export PDF", exact: true }).count(), 0);
+  assert.ok(await phone.getByLabel("Project name", { exact: true }).isHidden());
+  const settingsToggle = phone.locator("summary").filter({ hasText: "Project settings" });
+  await settingsToggle.evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }));
+  await settingsToggle.tap();
+  await phone.getByLabel("Description", { exact: true }).waitFor();
   await phone.getByLabel("Project name", { exact: true }).fill("Cannot save");
   await submit(phone, "Save name", "Saving name…");
   await toast(phone, "The change could not be saved. Try again.").waitFor();
@@ -282,7 +301,7 @@ try {
   await phone.getByText("Invite collaborators", { exact: true }).tap();
   const invite = async address => {
     await phone.getByLabel("Email", { exact: true }).fill(address);
-    await phone.getByRole("combobox", { name: "Access", exact: true }).selectOption("editor");
+    await phone.getByRole("combobox", { name: "Access level", exact: true }).selectOption("full_editor");
     await submit(phone, "Create link", "Creating link…");
   };
   await invite(email("invitee"));
@@ -307,22 +326,37 @@ try {
   await guest.waitForURL(url => url.pathname === "/login");
   const outsider = await page("outsider", 390);
   await outsider.goto(details);
-  await outsider.getByText("This page could not be found.", { exact: true }).waitFor();
+  await outsider.getByRole("heading", { name: "We couldn’t find that page", exact: true }).waitFor();
   assert.equal(await outsider.getByRole("heading", { name: "Project progress" }).count(), 0);
   const invitee = await page("invitee", 1280, true);
   await invitee.goto(firstLink);
   await invitee.waitForURL(details);
   await invitee.getByRole("heading", { name: "Updated Project", exact: true }).waitFor();
-  assert.ok(await invitee.getByText("Rename project", { exact: true }).isVisible());
+  assert.ok(await invitee.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  assert.ok(await invitee.getByLabel("Project name", { exact: true }).isHidden());
+  const sectionToggle = invitee.locator("summary").filter({ hasText: "Project settings" });
+  await sectionToggle.focus();
+  await sectionToggle.press("Enter");
+  await invitee.getByLabel("Project name", { exact: true }).waitFor();
   assert.equal(await invitee.getByText("Invite collaborators", { exact: true }).count(), 0);
-  assert.ok(await invitee.locator('a[href="/projects/fixture-project/export"]').isVisible());
+  assert.equal(await invitee.getByRole("main").getByRole("link", { name: "Export PDF", exact: true }).getAttribute("href"), "/projects/fixture-project/export");
   await invitee.locator("textarea[name=description]").fill("Updated description");
   await submit(invitee, "Save description", "Saving description…");
   await toast(invitee, "Description saved.").waitFor();
+  const narrow = await page("owner", 320);
+  await narrow.goto(details);
+  const narrowSettings = narrow.locator("summary").filter({ hasText: "Project settings" });
+  await narrowSettings.evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }));
+  await narrowSettings.tap();
+  await narrow.getByLabel("Project name", { exact: true }).waitFor();
+  assert.ok(await narrow.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await narrow.close();
   const viewer = await page("viewer", 1280, true);
   await viewer.goto(details);
   await viewer.getByRole("heading", { name: "Project progress" }).waitFor();
-  assert.equal(await viewer.getByText("Rename project", { exact: true }).count(), 0);
+  await viewer.getByText("Project settings", { exact: true }).click();
+  assert.equal(await viewer.getByLabel("Project name", { exact: true }).count(), 0);
+  assert.equal(await viewer.getByRole("combobox", { name: "Verse numbering", exact: true }).count(), 0);
   assert.equal(await viewer.getByText("Invite collaborators", { exact: true }).count(), 0);
   assert.equal(await viewer.getByRole("button", { name: "Save description", exact: true }).count(), 0);
   assert.deepEqual(writes, { title: 2, description: 1, invite: 3, revoke: 1 });

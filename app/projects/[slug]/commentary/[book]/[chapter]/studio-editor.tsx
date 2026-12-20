@@ -166,7 +166,7 @@ export function StudioEditor({ children, ...props }: EditorProps & { children?: 
       role="region"
       aria-label={translation ? "Translation editor" : props.entry == null ? "Add commentary editor" : fullPanel ? "Expanded commentary editor" : "Edit commentary editor"}
       aria-describedby={targetId}
-      className={fullPanel ? "p-3 sm:p-4" : undefined}
+      className={fullPanel ? "p-3 sm:p-4 [&>*]:mx-auto [&>*]:max-w-3xl" : undefined}
       onKeyDown={event => { if (fullPanel && event.key === "Escape") { event.preventDefault(); event.stopPropagation(); if(props.lockFullPanel) event.currentTarget.querySelector<HTMLButtonElement>("[data-studio-cancel]")?.click(); else setFullPanel(false); } }}>
       {props.composerHeader}
       <p id={targetId} className="mb-2 font-medium text-fg-secondary">For {props.targetReference}</p>
@@ -229,7 +229,7 @@ function StudioEditorForm({ action, adminEditConfirmed, searchArticles, verse, o
     extensions, immediatelyRender: false, editable: !translation,
     content: initialDraft?.document as JSONContent | undefined,
     // Delegate spelling suggestions to the browser and its selected dictionaries.
-    editorProps: { attributes: { role: "textbox", "aria-labelledby": commentaryLabel, "aria-multiline": "true", spellcheck: "true",
+    editorProps: { attributes: { role: "textbox", "aria-labelledby": commentaryLabel, "aria-multiline": "true", spellcheck: "true", dir: "auto",
       class: `${accountControlClass} min-h-32 py-3 [overflow-wrap:anywhere] [&_ul]:list-disc [&_ul]:ps-5 [&_p+p]:mt-2` } },
   }, [commentaryLabel, translation]);
   useEffect(() => {
@@ -414,6 +414,14 @@ function StudioEditorForm({ action, adminEditConfirmed, searchArticles, verse, o
                 onChange={e => setText(e.target.value)} className={`${accountControlClass} scripture-en py-2`} />
             </label>
           ) : <>
+            <label className="grid gap-1 text-sm font-medium">Title
+              <input ref={titleBox} name="title" spellCheck dir="auto" maxLength={200} defaultValue={title} required={noteType === "callout"}
+                placeholder={noteType === "callout" ? "Required for callouts" : "Optional"} className={accountControlClass} />
+            </label>
+            <div className="flex min-w-0 flex-wrap items-baseline justify-between gap-x-2">
+              <span id={commentaryLabel} className="text-sm font-medium">Commentary</span>
+              {editor && <WritingWordCount count={wordCount} />}
+            </div>
             <div data-commentary-toolbar aria-label="Formatting controls" role="group" className={`sticky z-10 flex flex-wrap items-center gap-1 rounded-2xl bg-md-dialog p-1 ${fullPanel ? "top-0" : "top-16 md:top-4"}`}>
               {tools.map(({ label: name, icon: FormatIcon, active, toggle }) =>
                 <button key={name} type="button" disabled={!editor} aria-label={name} aria-pressed={active ?? false} title={name}
@@ -432,12 +440,6 @@ function StudioEditorForm({ action, adminEditConfirmed, searchArticles, verse, o
                 className={`${accountSecondaryButtonClass} ms-auto min-w-12 px-0`}
                 onMouseDown={event => event.preventDefault()} onClick={toggleFullPanel}><ExpandIcon aria-hidden="true" className="size-4" /></button>}
             </div>
-            <label className="grid gap-1 text-sm font-medium">Title
-              <input ref={titleBox} name="title" spellCheck maxLength={200} defaultValue={title} required={noteType === "callout"}
-                placeholder={noteType === "callout" ? "Required for callouts" : "Optional"} className={accountControlClass} />
-            </label>
-            <span id={commentaryLabel} className="text-sm font-medium">Commentary</span>
-            {editor && <WritingWordCount count={wordCount} />}
             {editor ? <EditorContent editor={editor} className={`min-w-0 ${fullPanel ? "[&_.tiptap]:min-h-[44dvh]" : ""}`} /> : <Skeleton className="h-32 w-full" />}
           </>}
           {translation ? translationFootnoteButton : list}

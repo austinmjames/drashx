@@ -3,10 +3,11 @@
 import { EditorContent, useEditor, useEditorState } from "@tiptap/react";
 import OrderedList from "@tiptap/extension-ordered-list";
 import StarterKit from "@tiptap/starter-kit";
-import { Bold, Heading2, Heading3, Italic, List, ListOrdered, Underline } from "lucide-react";
+import { Bold, Heading2, Heading3, Italic, List, ListOrdered, Save, Underline, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useId, useMemo, useState, useTransition, type FormEvent } from "react";
 import { accountButtonClass, accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
+import { HelpPopover } from "@/app/components/help-popover";
 import { StatusNotice } from "@/app/components/status-notice";
 import { showActionToast } from "@/app/components/action-toast";
 import { WritingWordCount } from "@/app/components/writing-word-count";
@@ -31,13 +32,12 @@ type Result = { error?: string; href?: string };
 export function IntroEditor({ title, hideTitle = false, document, save, onCancel }: { title: string; hideTitle?: boolean; document?: IntroNode; save: (d:FormData)=>Promise<Result>; onCancel?:()=>void }) {
   const router = useRouter();
   const label = useId();
-  const visibilityHelp = useId();
   const [pending, transition] = useTransition();
   const [error, setError] = useState("");
   const [initialDocument] = useState(() => document ? numberedArticleEditorDocument(document) : undefined);
   const editor = useEditor({extensions, immediatelyRender:false, content:initialDocument,
-    editorProps:{attributes:{role:"textbox","aria-labelledby":label,"aria-multiline":"true",spellcheck:"true",
-      class:"min-h-[55dvh] bg-canvas px-4 py-5 leading-relaxed [overflow-wrap:anywhere] focus:outline-none [&_h2]:my-3 [&_h2]:text-2xl [&_h2]:font-semibold [&_h3]:my-3 [&_h3]:text-xl [&_h3]:font-semibold [&_ul]:list-disc [&_ol]:list-decimal [&_ol]:ps-7 [&_ul]:ps-7 [&_p+p]:mt-3"}},
+    editorProps:{attributes:{role:"textbox","aria-labelledby":label,"aria-multiline":"true",spellcheck:"true",dir:"auto",
+      class:"mx-auto min-h-[50dvh] max-w-[76ch] bg-canvas px-3 py-4 leading-relaxed sm:px-4 sm:py-5 [overflow-wrap:anywhere] focus:outline-none [&_h2]:my-3 [&_h2]:text-2xl [&_h2]:font-semibold [&_h3]:my-3 [&_h3]:text-xl [&_h3]:font-semibold [&_ul]:list-disc [&_ol]:list-decimal [&_ol]:ps-7 [&_ul]:ps-7 [&_p+p]:mt-3"}},
   });
   const prose = useEditorState({ editor, selector: ({ editor }) => editor?.state.doc });
   const wordCount = useMemo(() => editor
@@ -76,16 +76,25 @@ export function IntroEditor({ title, hideTitle = false, document, save, onCancel
   return <ManuscriptFootnoteControls editor={editor} disabled={pending} buttonClass={referenceIconButton}
     icon={<ReferenceToolContents kind="footnote" label="Add footnote" />}
     render={({button,list})=><form data-dx-authoring-editor onSubmit={submit} className="grid min-w-0 gap-4">
-    <label className="grid gap-1 text-sm font-medium">Title<input name="title" required pattern={".*\\S.*"} spellCheck maxLength={200} className={accountControlClass} defaultValue={title}/></label>
-    <div className="grid gap-0.5">
-      <label className="inline-flex min-h-11 w-fit items-center gap-3 text-sm font-medium">
-        <input type="checkbox" name="hideTitle" defaultChecked={hideTitle} aria-describedby={visibilityHelp} className="size-5 accent-md-primary" />
-        Hide title
+    <div className="grid min-w-0 gap-2 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
+      <label className="grid min-w-0 gap-1 text-sm font-medium">Title
+        <input name="title" dir="auto" required pattern={".*\\S.*"} spellCheck maxLength={200}
+          className={accountControlClass} defaultValue={title}/>
       </label>
-      <p id={visibilityHelp} className="text-sm text-fg-secondary">Leave the heading out of the PDF. The title stays visible in the project.</p>
+      <div className="flex items-center gap-2">
+        <label className="inline-flex min-h-11 w-fit items-center gap-2 text-sm">
+          <input type="checkbox" name="hideTitle" defaultChecked={hideTitle} className="size-5 accent-md-primary" />
+          Hide title in PDF
+        </label>
+        <HelpPopover label="About hiding the article title">
+          Leave the heading out of the PDF. The title stays visible in the project.
+        </HelpPopover>
+      </div>
     </div>
-    <div id={label} className="text-sm font-medium">Article text</div>
-    {editor && <WritingWordCount count={wordCount} />}
+    <div className="flex min-w-0 flex-wrap items-baseline justify-between gap-x-2">
+      <div id={label} className="text-sm font-medium">Article text</div>
+      {editor && <WritingWordCount count={wordCount} />}
+    </div>
     <div className="rounded-2xl border border-border-control focus-within:ring-2 focus-within:ring-focus-ring">
       <div role="group" aria-label="Formatting controls" className="sticky top-[var(--site-header-height,5rem)] z-10 flex flex-wrap items-center gap-1 rounded-t-2xl bg-md-surface-container p-1">
         {tools.map(({name,Icon,on,go})=><button key={name} type="button" disabled={!editor || pending} title={name} aria-label={name} aria-pressed={Boolean(on)}
@@ -97,9 +106,13 @@ export function IntroEditor({ title, hideTitle = false, document, save, onCancel
     </div>
     {list}
     {error && <StatusNotice tone="error">{error}</StatusNotice>}
-    <div className="flex flex-wrap gap-2">
-      <button type="submit" className={accountButtonClass} disabled={pending || !editor}>{pending ? "Saving…" : "Save article"}</button>
-      {onCancel && <button type="button" onClick={onCancel} className={accountSecondaryButtonClass}>Cancel</button>}
+    <div className="flex flex-wrap gap-2 rounded-xl border border-border-subtle bg-canvas p-2 md:sticky md:bottom-0 md:z-10">
+      <button type="submit" className={accountButtonClass} disabled={pending || !editor}>
+        <Save aria-hidden="true" className="size-4"/>{pending ? "Saving…" : "Save article"}
+      </button>
+      {onCancel && <button type="button" onClick={onCancel} className={accountSecondaryButtonClass}>
+        <X aria-hidden="true" className="size-4"/> Cancel
+      </button>}
     </div>
   </form>} />;
 }

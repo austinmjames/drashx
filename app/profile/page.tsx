@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Eye } from "lucide-react";
+import { ArrowLeft, ChevronDown, Eye, Globe2, Heart, Link2, LockKeyhole, Pencil, Save, Shield, UserRound } from "lucide-react";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { currentUser } from "@/lib/supabase/server";
@@ -11,23 +11,31 @@ import { StatusNotice } from "@/app/components/status-notice";
 import { Skeleton } from "@/app/components/skeleton";
 import { saveProfileDraft, unpublishProfile } from "./actions";
 import { TraditionFields } from "./tradition-fields";
+import { ProfileForm } from "./profile-form";
 import { ProfileCard } from "./profile-card";
 import { profileLanguages } from "@/lib/profile-options";
 
 export const metadata: Metadata = { title:"Profile · DrashX", robots:{index:false,follow:false} };
 const field = accountControlClass;
-const label = "grid gap-1 text-sm font-medium";
+const label = "grid min-w-0 gap-1 text-sm font-medium";
+const check = "flex min-h-11 min-w-0 items-center gap-2.5 text-sm";
+const section = "min-w-0 rounded-2xl bg-md-surface-container ring-1 ring-border-subtle";
+const summary = "flex min-h-11 cursor-pointer list-none items-center gap-2 px-3 py-2 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-focus-ring [&::-webkit-details-marker]:hidden";
+
+function SectionArrow() {
+  return <ChevronDown aria-hidden="true" className="ms-auto size-4 shrink-0 group-open:rotate-180" />;
+}
 
 async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:string; saved?:string; unpublished?:string}>}) {
   const query=await searchParams;
   const {supabase,user}=await currentUser();
   if(!supabase||!user)redirect("/login?next=/profile");
   const fields = "public_name,handle,bio,status,religion,show_religion,denomination,show_denomination,interests,primary_language,published,publication_consent_at,author_url,organization_name,organization_url,project_titles,show_projects,image_data";
-  const [draftResult, projects] = await Promise.all([
+  const [draftResult, projects, discovery] = await Promise.all([
     supabase.from("public_profile_drafts").select(fields).eq("user_id",user.id).maybeSingle().returns<ProfileDraft|null>(),
     supabase.from("projects").select("id,title").eq("owner_id",user.id).order("id"),
+    supabase.from("public_profile_drafts").select("search_discoverable").eq("user_id",user.id).maybeSingle(),
   ]);
-  const discovery = await supabase.from("public_profile_drafts").select("search_discoverable").eq("user_id",user.id).maybeSingle();
   const d=draftResult.data??emptyDraft;
   const preview=profilePreview(d);
   const publicHref = draftResult.error ? null : publicProfileHref(d);
@@ -45,68 +53,104 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
     unpublish:"The profile could not be unpublished.",
   };
 
-  return <main className="mx-auto grid w-full max-w-5xl min-w-0 flex-1 content-start gap-5 px-4 py-8 sm:px-6">
-    <header className="grid gap-2">
-      <Link href="/settings" className={`${accountSecondaryButtonClass} w-fit`}>Settings</Link>
-      <div className="flex flex-wrap items-center gap-3">
-        <h1 className="text-3xl font-semibold">Profile</h1>
-        {publicHref ? <Link className={accountSecondaryButtonClass} href={publicHref} prefetch={false}>
-          <Eye className="size-4" aria-hidden="true" strokeWidth={1.5} /> View public profile
-        </Link> : !draftResult.error && !d.published ? <span className="text-sm text-fg-secondary">Not published</span> : null}
+  const published = Boolean(publicHref);
+  const handleHint = "profile-handle-help";
+  return <main className="mx-auto grid w-full max-w-6xl min-w-0 flex-1 content-start gap-4 px-3 py-5 sm:px-6 sm:py-7">
+    <header className="grid gap-2 border-b border-border-subtle pb-3">
+      <Link href="/settings" className="inline-flex min-h-11 w-fit items-center gap-2 rounded-full pe-3 text-sm font-medium text-fg-secondary focus-visible:outline-2 focus-visible:outline-focus-ring">
+        <ArrowLeft aria-hidden="true" className="size-4" /> Settings
+      </Link>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex min-w-0 flex-wrap items-center gap-2.5">
+          <h1 className="text-2xl font-semibold">Profile</h1>
+          {!draftResult.error && <span className="inline-flex items-center gap-1.5 rounded-full bg-md-secondary-container px-2.5 py-1 text-xs font-medium text-md-on-secondary-container">
+            {published ? <Globe2 aria-hidden="true" className="size-3.5" /> : <LockKeyhole aria-hidden="true" className="size-3.5" />}
+            {published ? "Public" : "Not published"}
+          </span>}
+        </div>
+        {!draftResult.error && (publicHref
+          ? <Link className={accountSecondaryButtonClass} href={publicHref} prefetch={false}><Eye className="size-4" aria-hidden="true" /> View public profile</Link>
+          : <a href="#profile-preview" className={accountSecondaryButtonClass}><Eye className="size-4" aria-hidden="true" /> Preview saved profile</a>)}
       </div>
-      <p className="max-w-prose text-sm text-fg-secondary">Choose what you want to show. Nothing is public until you publish. Your private account name, email, and project contents aren’t included.</p>
+      <p className="max-w-prose text-sm text-fg-secondary">Edit what others can see. Your account name, email, and project contents stay private.</p>
     </header>
     {query.saved==="1" && <RedirectSuccessToast message="Profile saved." parameter="saved"/>}
     {query.unpublished==="1" && <RedirectSuccessToast message="Profile unpublished." parameter="unpublished"/>}
     {query.error && errors[query.error] && <StatusNotice tone="error">{errors[query.error]}</StatusNotice>}
     {draftResult.error ? <StatusNotice tone="warning">Profile drafts aren’t available yet.</StatusNotice> :
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
-        <form action={saveProfileDraft} className="grid min-w-0 gap-4">
-          <fieldset className="grid min-w-0 gap-3 rounded-2xl bg-md-surface-container p-4">
-            <legend className="px-2 font-medium">Public identity</legend>
-            <label className={label}>Display name<input name="public_name" className={field} defaultValue={d.public_name} maxLength={80}/></label>
-            <label className={label}>Profile handle<input name="handle" className={field} defaultValue={d.handle??""} maxLength={30} placeholder="e.g. austin-writes" autoCapitalize="none"/></label>
-            <label className={label}>Bio<textarea name="bio" className={field} defaultValue={d.bio} maxLength={2000} rows={4}/></label>
-            <label className={label}>Status update<input name="status" className={field} defaultValue={d.status} maxLength={160}/></label>
-            <label className={label}>Profile image<input name="image" type="file" accept="image/jpeg,image/png,image/webp" className={field}/></label>
-            <p className="text-xs text-fg-secondary-elevated">JPEG, PNG, or WebP under 700 KB. Photo metadata is removed.</p>
-            <label className={label}>Primary language<select name="primary_language" className={field} defaultValue={d.primary_language}>
-              <option value="">Prefer not to say</option>{profileLanguages.map(([code,name])=><option key={code} value={code}>{name}</option>)}
-            </select></label>
-            {d.image_data && <label className="flex min-h-11 items-center gap-2 text-sm"><input type="checkbox" name="remove_image"/> Remove image</label>}
-          </fieldset>
-          <fieldset className="grid min-w-0 gap-3 rounded-2xl bg-md-surface-container p-4">
-            <legend className="px-2 font-medium">Websites</legend>
-            <label className={label}>Author page<input name="author_url" type="url" placeholder="https://" className={field} defaultValue={d.author_url} maxLength={300}/></label>
-            <label className={label}>Organization name<input name="organization_name" className={field} defaultValue={d.organization_name} maxLength={120}/></label>
-            <label className={label}>Organization website<input name="organization_url" type="url" placeholder="https://" className={field} defaultValue={d.organization_url} maxLength={300}/></label>
-          </fieldset>
-          <fieldset className="grid min-w-0 gap-3 rounded-2xl bg-md-surface-container p-4">
-            <legend className="px-2 font-medium">Optional visibility</legend>
-            <TraditionFields religion={d.religion} denomination={d.denomination} showReligion={d.show_religion} showDenomination={d.show_denomination}/>
-            <label className="flex min-h-11 items-center gap-2 text-sm"><input type="checkbox" name="show_projects" defaultChecked={d.show_projects}/> Show selected project titles when published</label>
-            <p className="text-sm text-fg-secondary-elevated">Choose up to six projects you own. Only their titles appear, not links, members, or contents.</p>
-            {(projects.data??[]).map(p=><label key={p.id} className="flex min-h-11 items-center gap-2 text-sm break-words"><input type="checkbox" name="project" value={p.id} defaultChecked={d.project_titles.includes(p.title)}/>{p.title}</label>)}
-          </fieldset>
-          <fieldset className="grid min-w-0 gap-3 rounded-2xl bg-md-surface-container p-4 sm:grid-cols-2">
-            <legend className="px-2 font-medium">Areas of interest</legend>
-            {profileInterests.map(([key,name])=><label key={key} className="flex min-h-11 items-center gap-2 text-sm"><input type="checkbox" name="interest" value={key} defaultChecked={d.interests.includes(key)}/>{name}</label>)}
-          </fieldset>
-          <div className="grid gap-2 rounded-2xl bg-md-surface-container p-4">
-            <label className="flex min-h-11 items-center gap-2 font-medium"><input type="checkbox" name="published" defaultChecked={d.published}/> Publish profile</label>
-            {!discovery.error && <label className="flex min-h-11 items-center gap-2 text-sm">
-              <input type="checkbox" name="search_discoverable" defaultChecked={discovery.data?.search_discoverable ?? false}/>
-              Show my published profile in search
-            </label>}
-            <p className="text-sm text-fg-secondary-elevated">Anyone with the profile link can see the published fields. Check the Preview before saving.</p>
+      <div className="grid min-w-0 gap-5 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+        <ProfileForm action={saveProfileDraft}>
+          <section aria-labelledby="identity-heading" className={`${section} grid gap-3 p-3 sm:p-4`}>
+            <h2 id="identity-heading" className="flex items-center gap-2 text-base font-semibold"><UserRound aria-hidden="true" className="size-4" /> Public identity</h2>
+            <div className="grid min-w-0 gap-3 sm:grid-cols-2">
+              <label className={label}>Display name<input name="public_name" autoComplete="nickname" className={field} defaultValue={d.public_name} maxLength={80}/></label>
+              <label className={label}>Profile handle
+                <input name="handle" aria-describedby={handleHint} className={field} defaultValue={d.handle??""} maxLength={30} placeholder="e.g. austin-writes" autoCapitalize="none"/>
+                <span id={handleHint} className="text-xs font-normal text-fg-secondary-elevated">Part of your public profile link.</span>
+              </label>
+            </div>
+            <label className={label}>Bio<textarea name="bio" className={`${field} py-2`} defaultValue={d.bio} maxLength={2000} rows={3}/></label>
+          </section>
+          <section aria-labelledby="privacy-heading" className={`${section} grid gap-1 p-3 sm:p-4`}>
+            <h2 id="privacy-heading" className="flex items-center gap-2 text-base font-semibold"><Shield aria-hidden="true" className="size-4" /> Privacy</h2>
+            <label className={`${check} font-medium`}><input type="checkbox" name="published" defaultChecked={d.published}/> Publish profile</label>
+            {!discovery.error && <label className={check}><input type="checkbox" name="search_discoverable" defaultChecked={discovery.data?.search_discoverable ?? false}/> Show my published profile in search</label>}
+            <p className="text-sm text-fg-secondary-elevated">If published, anyone with the link can see your public fields. Saving applies these choices.</p>
+          </section>
+          <details id="profile-more" open={["image","language"].includes(query.error??"") || undefined} className={`${section} group`}>
+            <summary className={summary}><Pencil aria-hidden="true" className="size-4 shrink-0" /> More profile details <SectionArrow /></summary>
+            <div className="grid min-w-0 gap-3 border-t border-border-subtle px-3 py-3 sm:grid-cols-2 sm:px-4">
+              <label className={label}>Status update<input name="status" className={field} defaultValue={d.status} maxLength={160}/></label>
+              <label className={label}>Primary language<select name="primary_language" className={field} defaultValue={d.primary_language}>
+                <option value="">Prefer not to say</option>{profileLanguages.map(([code,name])=><option key={code} value={code}>{name}</option>)}
+              </select></label>
+              <label className={`${label} sm:col-span-2`}>Profile image
+                <input name="image" type="file" accept="image/jpeg,image/png,image/webp" className={`${field} py-2`}/>
+                <span className="text-xs font-normal text-fg-secondary-elevated">JPEG, PNG, or WebP under 700 KB. Photo metadata is removed.</span>
+              </label>
+              {d.image_data && <label className={check}><input type="checkbox" name="remove_image"/> Remove image</label>}
+            </div>
+          </details>
+          <details open={query.error==="website" || undefined} className={`${section} group`}>
+            <summary className={summary}><Link2 aria-hidden="true" className="size-4 shrink-0" /> Websites <SectionArrow /></summary>
+            <div className="grid min-w-0 gap-3 border-t border-border-subtle px-3 py-3 sm:grid-cols-2 sm:px-4">
+              <label className={label}>Author website<input name="author_url" type="url" placeholder="https://" className={field} defaultValue={d.author_url} maxLength={300}/></label>
+              <label className={label}>Organization name<input name="organization_name" className={field} defaultValue={d.organization_name} maxLength={120}/></label>
+              <label className={label}>Organization website<input name="organization_url" type="url" placeholder="https://" className={field} defaultValue={d.organization_url} maxLength={300}/></label>
+            </div>
+          </details>
+          <details open={["tradition","projects"].includes(query.error??"") || undefined} className={`${section} group`}>
+            <summary className={summary}><Shield aria-hidden="true" className="size-4 shrink-0" /> Religion and project visibility <SectionArrow /></summary>
+            <div className="grid min-w-0 gap-3 border-t border-border-subtle px-3 py-3 sm:px-4">
+              <TraditionFields religion={d.religion} denomination={d.denomination} showReligion={d.show_religion} showDenomination={d.show_denomination}/>
+              <fieldset className="grid min-w-0 border-t border-border-subtle pt-2">
+                <legend className="pe-2 text-sm font-medium">Project titles</legend>
+                <label className={check}><input type="checkbox" name="show_projects" defaultChecked={d.show_projects}/> Show selected project titles when published</label>
+                {(projects.data??[]).length > 0 && <><p className="text-sm text-fg-secondary-elevated">Choose up to six projects you own. Only their titles are shown.</p>
+                  {(projects.data??[]).map(p=><label key={p.id} className={check}><input className="shrink-0" type="checkbox" name="project" value={p.id} defaultChecked={d.project_titles.includes(p.title)}/><span className="wrap-anywhere">{p.title}</span></label>)}</>}
+              </fieldset>
+            </div>
+          </details>
+          <details className={`${section} group`}>
+            <summary className={summary}><Heart aria-hidden="true" className="size-4 shrink-0" /> Areas of interest <SectionArrow /></summary>
+            <fieldset className="grid min-w-0 gap-x-3 border-t border-border-subtle px-3 py-2 sm:grid-cols-2 sm:px-4">
+              <legend className="sr-only">Areas of interest</legend>
+              {profileInterests.map(([key,name])=><label key={key} className={check}><input className="shrink-0" type="checkbox" name="interest" value={key} defaultChecked={d.interests.includes(key)}/>{name}</label>)}
+            </fieldset>
+          </details>
+          <div className="flex flex-wrap items-center gap-2">
+            <button type="submit" className={accountButtonClass}><Save aria-hidden="true" className="size-4" /> Save profile</button>
+            <a href="#profile-preview" className="inline-flex min-h-11 items-center rounded-full px-3 text-sm font-medium text-fg-secondary focus-visible:outline-2 focus-visible:outline-focus-ring lg:hidden">Preview saved profile</a>
           </div>
-          <button type="submit" className={`${accountButtonClass} w-fit`}>Save profile</button>
-        </form>
-        <aside aria-label="Preview" className="grid min-w-0 content-start gap-3">
-          <p className="text-sm text-fg-secondary-elevated">Preview of saved profile fields</p>
+        </ProfileForm>
+        <aside id="profile-preview" aria-labelledby="preview-heading" className="grid min-w-0 scroll-mt-28 content-start gap-3 lg:sticky lg:top-[calc(var(--site-header-height,5rem)+1rem)] lg:self-start">
+          <div>
+            <h2 id="preview-heading" className="flex items-center gap-2 text-base font-semibold"><Eye aria-hidden="true" className="size-4" /> Saved preview</h2>
+            <p className="text-sm text-fg-secondary">Unsaved changes aren’t shown here.</p>
+          </div>
           <ProfileCard preview={preview}/>
           {d.published && <form action={unpublishProfile}>
-            <button className={accountSecondaryButtonClass}>Unpublish profile</button>
+            <button type="submit" className={accountSecondaryButtonClass}><LockKeyhole aria-hidden="true" className="size-4" /> Unpublish profile</button>
           </form>}
         </aside>
       </div>}
