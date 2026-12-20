@@ -1,11 +1,12 @@
 "use client";
 import { PageBackChevron, pageBackControlClass } from "@/app/components/page-back-link";
 
-import { ChevronLeft, ChevronRight, FilePenLine, FolderPlus } from "lucide-react";
+import { ChevronLeft, ChevronRight, FilePenLine, FilePlus2, Files, FolderPlus } from "lucide-react";
 import Link from "next/link";
+import { GuardedWorkspaceLink } from "@/app/components/guarded-workspace-link";
 import { Link2 } from "lucide-react";
 import { createContext, useCallback, useContext, useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
-import { accountButtonClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
+import { accountButtonClass } from "@/app/components/account-fields";
 import { useOverlayScroll } from "@/app/components/use-overlay-scroll";
 import { IntroPanel, type IntroPanelTab } from "./introductions/intro-panel";
 import { readProjectVersePanel } from "./chapter-batch";
@@ -25,7 +26,10 @@ export type IntroductionPanelData = { tabs:IntroPanelTab[]; initial?:string; can
 type ChapterRegistration = { panels:Record<string,ReactNode>; introductionPanel?:IntroductionPanelData };
 const RegisterChapter = createContext<(key:string,value:ChapterRegistration)=>void>(()=>{});
 export const useChapterRegistration = () => useContext(RegisterChapter);
-const IntroNavigation = createContext<(chapter:string,tab:string)=>void>(()=>{});
+const IntroNavigation = createContext<{
+  open: (chapter: string, tab: string) => void;
+  chapterActions: (chapter: string) => { addHref?: string; hasArticles: boolean };
+}>({ open: () => {}, chapterActions: () => ({ hasArticles: false }) });
 const Selection = createContext<{ selected: ReaderSelection | null; select: (passage: ReaderSelection) => void }>({ selected: null, select: () => {} });
 
 export function StudioShell({ initial = null, reader, panels, project, introductions, initialKey, focusCommentary }: {
@@ -164,8 +168,14 @@ export function StudioShell({ initial = null, reader, panels, project, introduct
   const contents = <><div hidden={Boolean(intro)}>{panel}</div>
     {intro && activeIntro && <IntroPanel tabs={activeIntro.tabs} current={intro.tab} onSelect={tab=>setIntro({chapter:intro.chapter,tab})} onNavigate={mobile ? () => sheet.current?.close() : undefined} canEdit={activeIntro.canEdit} move={activeIntro.move} remove={activeIntro.remove}/>}
   </>;
+  function chapterActions(chapter: string) {
+    const data = chapter === initialKey ? introductions : adjacent[chapter]?.introductionPanel;
+    const group = data?.tabs.find(tab => tab.kind === "chapter")?.entries[0];
+    return { addHref: data?.canEdit ? group?.add : undefined, hasArticles: Boolean(group?.articles.length) };
+  }
+
   return (
-    <RegisterChapter.Provider value={registerChapter}><IntroNavigation.Provider value={openIntro}><Selection.Provider value={{ selected, select }}>
+    <RegisterChapter.Provider value={registerChapter}><IntroNavigation.Provider value={{ open: openIntro, chapterActions }}><Selection.Provider value={{ selected, select }}>
       <div ref={readerShell} data-reader-workspace className={`grid w-full min-w-0 grid-cols-1 items-start md:gap-3 lg:gap-5 ${project || selected ? (desktopOpen ? "md:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)]" : "md:grid-cols-[minmax(0,1fr)_3.75rem]") : ""}`}>
         <section aria-label="Scripture reader" className="min-w-0">{reader}</section>
         {!mobile && (project || selected) && (
@@ -203,12 +213,24 @@ export function StudioShell({ initial = null, reader, panels, project, introduct
   );
 }
 
-export function IntroductionsButton({chapter}: {chapter:string}) {
-  const open = useContext(IntroNavigation);
-  return <button id={`introductions-${chapter.replace(":","-")}`} type="button" data-introduction-trigger={chapter} onClick={()=>open(chapter,"chapter")}
-    className={`${accountSecondaryButtonClass} mb-4 w-fit scroll-mt-24`}>
-    <FilePenLine aria-hidden="true" className="size-4"/> Articles
-  </button>;
+const chapterArticleAction = "inline-flex size-11 shrink-0 items-center justify-center rounded-full hover:bg-md-surface-high hover:text-fg-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring";
+
+export function ChapterArticleActions({ chapter, label }: { chapter: string; label: string }) {
+  const { open, chapterActions } = useContext(IntroNavigation);
+  const { addHref, hasArticles } = chapterActions(chapter);
+  if (!addHref && !hasArticles) return null;
+  const listLabel = `Articles for ${label}`;
+  const addLabel = `Add article to ${label}`;
+  return <div className="ms-auto flex shrink-0 items-center">
+    {addHref && <GuardedWorkspaceLink href={addHref} prefetch={false}
+      aria-label={addLabel} title={addLabel} className={`${chapterArticleAction} text-md-primary`}>
+      <FilePlus2 aria-hidden="true" className="size-5" strokeWidth={1.75} />
+    </GuardedWorkspaceLink>}
+    {hasArticles && <button type="button" data-introduction-trigger={chapter}
+      aria-label={listLabel} title={listLabel} onClick={() => open(chapter, "chapter")} className={`${chapterArticleAction} scroll-mt-24 text-fg-secondary`}>
+      <Files aria-hidden="true" className="size-5" strokeWidth={1.75} />
+    </button>}
+  </div>;
 }
 
 export function VerseCard({ passage, marked, children, displayLabel, permalink, resumeAnchor }: { resumeAnchor?: string; passage: ReaderSelection; displayLabel?: string; permalink?: string; marked: boolean; children: ReactNode }) {

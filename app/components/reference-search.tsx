@@ -1,7 +1,7 @@
 "use client";
 
 import { BookOpen, Check, ChevronDown, FileText, MessageSquare, Search, Users } from "lucide-react";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname, useRouter, useSelectedLayoutSegments } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { ReaderBrowser, browserChoice as choice, type BrowsePosition } from "@/app/components/reader-browser";
 import { useOverlayScroll } from "@/app/components/use-overlay-scroll";
@@ -23,6 +23,9 @@ type Visible = { book: string; chapter: number; pathname: string; displayChapter
 export function ReferenceSearch({ chapters, numberingByProject, naming = "neutral" }: { chapters: ChapterIndex; numberingByProject: Record<string, VerseNumbering>; naming?: ReaderNaming }) {
   const router = useRouter();
   const routePathname = usePathname() ?? "";
+  // A real destination changes the router tree; continuous scrolling only
+  // replaces the URL. Scope an unfinished search to the mounted destination.
+  const destination = JSON.stringify(useSelectedLayoutSegments());
   const [visible, setVisible] = useState<Visible | null>(null);
   const passage = readerLocation(routePathname) && visible && typeof window !== "undefined" && visible.pathname === window.location.pathname ? visible : null;
   const pathname = passage?.pathname ?? routePathname;
@@ -43,7 +46,10 @@ export function ReferenceSearch({ chapters, numberingByProject, naming = "neutra
   const typeTrigger = useRef<HTMLButtonElement>(null);
   const typeMenu = useRef<HTMLDivElement>(null);
   const [typeOpen, setTypeOpen] = useState(false);
-  const [query, setQuery] = useState("");
+  const [draft, setDraft] = useState({ destination, text: "" });
+  if (draft.destination !== destination) setDraft({ destination, text: "" });
+  const query = draft.destination === destination ? draft.text : "";
+  const setQuery = (text: string) => setDraft({ destination, text });
   const [type, setType] = useState<SearchType>("all");
   const TypeIcon = type === "all" ? null : typeIcon[type];
   const [searchOpen, setSearchOpen] = useState(false);
@@ -105,7 +111,11 @@ export function ReferenceSearch({ chapters, numberingByProject, naming = "neutra
   useEffect(() => {
     function update(event: Event) {
       const detail = (event as CustomEvent<Visible>).detail;
-      if (detail?.pathname === window.location.pathname && bookRef(detail.book) && detail.chapter > 0) setVisible(detail);
+      if (!detail || detail.pathname !== window.location.pathname) return;
+      const location = readerLocation(detail.pathname);
+      // A queued verse selection from the outgoing reader can carry the new
+      // browser URL. It is not the location of the newly mounted chapter.
+      if (location?.book.slug === detail.book && location.chapter === detail.chapter) setVisible(detail);
     }
     window.addEventListener(PROJECT_READER_SELECTION, update);
     window.addEventListener(READER_VISIBLE_REFERENCE, update);
