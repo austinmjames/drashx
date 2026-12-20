@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { BookOpenText, Info, Languages, ListTree } from "lucide-react";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { StatusNotice } from "@/app/components/status-notice";
 import { projectVerseLabel, type VerseNumbering } from "@/lib/verse-numbering";
@@ -11,7 +12,14 @@ import type { WordReferencePage } from "@/lib/word-references";
 
 type Tab = "info" | "references";
 const tabs: Tab[] = ["info", "references"];
-const segment = "min-h-11 flex-1 rounded-full px-3 text-sm font-medium text-fg-secondary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring aria-selected:bg-md-secondary-container aria-selected:text-md-on-secondary-container aria-pressed:bg-md-secondary-container aria-pressed:text-md-on-secondary-container";
+const compactControl = "inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 px-2.5 text-xs font-medium text-fg-secondary hover:bg-md-surface-high hover:text-fg-primary focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-focus-ring";
+const primaryTabClass = `${compactControl} rounded-t-lg border-b-2 border-transparent aria-selected:border-md-primary aria-selected:text-md-primary`;
+const languageButtonClass = `${compactControl} rounded-lg aria-pressed:bg-md-secondary-container aria-pressed:text-md-on-secondary-container`;
+const tabLabels = { info: { label: "Info", Icon: Info }, references: { label: "References", Icon: ListTree } };
+const languages = [
+  { value: "translation", label: "English", Icon: BookOpenText },
+  { value: "original", label: "Original", Icon: Languages },
+] as const;
 
 export function WordStudyTabs({ info, osis, position, project, naming, numbering, onFollow, focus = false }: {
   info: ReactNode;
@@ -38,11 +46,12 @@ export function WordStudyTabs({ info, osis, position, project, naming, numbering
 
   return (
     <div className="min-w-0">
-      <div role="tablist" aria-label="Word study" className="sticky top-0 z-10 flex gap-1 rounded-full bg-md-dialog p-1 ring-1 ring-border-subtle">
-        {tabs.map((tab, index) => (
-          <button key={tab} type="button" ref={node => { controls.current[tab] = node; }}
+      <div role="tablist" aria-label="Word study" className="sticky top-0 z-10 flex flex-wrap items-center gap-x-1 border-b border-border-subtle bg-md-dialog">
+        {tabs.map((tab, index) => {
+          const { label, Icon } = tabLabels[tab];
+          return <button key={tab} type="button" ref={node => { controls.current[tab] = node; }}
             id={`${id}-${tab}-tab`} role="tab" tabIndex={active === tab ? 0 : -1}
-            aria-selected={active === tab} aria-controls={`${id}-${tab}-panel`} className={segment}
+            aria-selected={active === tab} aria-controls={`${id}-${tab}-panel`} className={primaryTabClass}
             onClick={() => choose(tab)}
             onKeyDown={event => {
               const target = event.key === "Home" ? tabs[0] : event.key === "End" ? tabs[1]
@@ -50,11 +59,11 @@ export function WordStudyTabs({ info, osis, position, project, naming, numbering
               if (!target) return;
               event.preventDefault();
               choose(target);
-              controls.current[target]?.focus();
+              controls.current[target]?.focus({ preventScroll: true });
             }}>
-            {tab === "info" ? "Info" : "References"}
-          </button>
-        ))}
+            <Icon aria-hidden="true" className="size-4 shrink-0" strokeWidth={1.75} /> {label}
+          </button>;
+        })}
       </div>
       <div id={`${id}-info-panel`} role="tabpanel" aria-labelledby={`${id}-info-tab`} tabIndex={active === "info" ? 0 : -1} hidden={active !== "info"}>{info}</div>
       <div id={`${id}-references-panel`} role="tabpanel" aria-labelledby={`${id}-references-tab`} hidden={active !== "references"}>
@@ -101,10 +110,10 @@ function WordReferences({ osis, position, project, naming = "neutral", numbering
       <p className="text-xs leading-relaxed text-fg-secondary">Matches from the Bible text indexed so far. Translation snippets use the bundled public edition.</p>
       {page?.indexed && page.matches.length > 0 && (
         <>
-          <div role="group" aria-label="Reference text" className="flex gap-1 rounded-full border border-border-subtle">
-            {(["translation", "original"] as const).map(item => (
-              <button key={item} type="button" aria-pressed={language === item} className={segment} onClick={() => setLanguage(item)}>
-                {item === "translation" ? "Translation" : "Original"}
+          <div role="group" aria-label="Reference text" className="flex flex-wrap items-center justify-start gap-x-1">
+            {languages.map(({ value, label, Icon }) => (
+              <button key={value} type="button" aria-pressed={language === value} className={languageButtonClass} onClick={() => setLanguage(value)}>
+                <Icon aria-hidden="true" className="size-4 shrink-0" strokeWidth={1.75} /> {label}
               </button>
             ))}
           </div>
