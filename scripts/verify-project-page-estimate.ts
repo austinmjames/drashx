@@ -1,0 +1,11 @@
+import assert from "node:assert/strict";
+import {originalProgressTotals} from "../lib/project-page-estimate";
+assert.deepEqual(originalProgressTotals(null), {articles:null,pages:null});
+assert.deepEqual(originalProgressTotals({}), {articles:null,pages:null});
+assert.deepEqual(originalProgressTotals({articleCount:0,originalWordCount:0}), {articles:0,pages:0});
+assert.deepEqual(originalProgressTotals({articleCount:1,originalWordCount:300}), {articles:1,pages:1});
+assert.deepEqual(originalProgressTotals({articleCount:1,originalWordCount:338}), {articles:1,pages:2});
+assert.deepEqual(originalProgressTotals({articleCount:-1,originalWordCount:1.2}), {articles:null,pages:null});
+assert.deepEqual(originalProgressTotals({articleCount:"2",originalWordCount:Infinity}), {articles:null,pages:null});
+assert.deepEqual(originalProgressTotals({articleCount:7}), {articles:7,pages:null});
+console.log("Accurate rounding, blank projects and staged-compatibility fallback verified.");
