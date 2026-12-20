@@ -6,11 +6,13 @@ import { Node as EditorNode, type JSONContent } from "@tiptap/core";
 import { EditorContent, useEditor, useEditorState } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import { Bold, Braces, ChevronDown, FilePenLine, Italic, List, Maximize2, Minimize2, Pencil, Save, Settings, Underline, X } from "lucide-react";
-import { useEffect, useId, useLayoutEffect, useRef, useState, useTransition, type FormEvent, type ReactNode } from "react";
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useTransition, type FormEvent, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { useCommentaryRefresh } from "./commentary-refresh";
 import { accountButtonClass, accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
 import { Skeleton } from "@/app/components/skeleton";
+import { WritingGoal } from "@/app/components/writing-goal";
+import { commentaryWordCount } from "@/lib/writing-word-count";
 import { showActionToast } from "@/app/components/action-toast";
 import { isolateWritingPane } from "@/lib/focus-writing";
 import { StatusNotice } from "@/app/components/status-notice";
@@ -288,6 +290,8 @@ function StudioEditorForm({ action, adminEditConfirmed, searchArticles, verse, o
     requestAnimationFrame(() => editor.commands.focus());
   }
 
+  const prose = useEditorState({ editor, selector: ({ editor }) => editor?.state.doc });
+  const wordCount = useMemo(() => prose && !translation ? commentaryWordCount(prose.toJSON()) : 0, [prose, translation]);
   const formats = useEditorState({ editor, selector: ({ editor }) => ({
     bold: Boolean(editor?.isActive("bold")), italic: Boolean(editor?.isActive("italic")),
     underline: Boolean(editor?.isActive("underline")), list: Boolean(editor?.isActive("bulletList")),
@@ -408,6 +412,7 @@ function StudioEditorForm({ action, adminEditConfirmed, searchArticles, verse, o
                 placeholder={noteType === "callout" ? "Required for callouts" : "Optional"} className={accountControlClass} />
             </label>
             <span id={commentaryLabel} className="text-sm font-medium">Commentary</span>
+            {editor && localDraftScope && <WritingGoal scope={{ ...localDraftScope, kind: "commentary" }} count={wordCount} />}
             {editor ? <EditorContent editor={editor} className={`min-w-0 ${fullPanel ? "[&_.tiptap]:min-h-[44dvh]" : ""}`} /> : <Skeleton className="h-32 w-full" />}
           </>}
           {translation && footnoteButton}
