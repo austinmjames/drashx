@@ -20,7 +20,7 @@ async function AuthorizedProjectNavigation({params,children}:{
   const [{slug},{supabase,user}] = await Promise.all([params,currentUser()]);
   const bare = () => <div className="flex min-w-0 flex-1 flex-col">{children}</div>;
   if (!supabase || !user) return bare();
-  const {data:project} = await supabase.from("projects").select("id,slug,title").eq("slug",slug).maybeSingle();
+  const {data:project} = await supabase.from("projects").select("id,slug").eq("slug",slug).maybeSingle();
   if (!project) return bare();
   const {membership} = await loadProjectMembership(supabase,project.id,user.id);
   if (!membership) return bare();
@@ -28,7 +28,7 @@ async function AuthorizedProjectNavigation({params,children}:{
   if (!membership) return bare();
   const access = projectAccessFor(membership);
   const account = await loadAccountShell();
-  return <ProjectNavigation slug={project.slug} title={project.title}
+  return <ProjectNavigation slug={project.slug}
     mayWrite={access.allows("add_commentary") || access.allows("edit_translation")}
     mayManage={access.isOwner} canPublish account={{fullName: account.fullName, email: account.email}}>{children}</ProjectNavigation>;
 }
