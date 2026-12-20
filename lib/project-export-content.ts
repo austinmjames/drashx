@@ -1,3 +1,4 @@
+import { footnoteNode, readFootnoteBody } from "./manuscript-footnotes";
 import { parseArticleReference } from "./article-reference";
 import type { ExportData, PrintIntro } from "./project-export-data";
 import type { ExportOptions } from "./project-export-options";
@@ -32,11 +33,17 @@ function formatter(footnotes: Note[], notes: string[]) {
   }).join("");
 }
 
-function richHtml(node: RichNode, text: (value: string) => string, depth = 0): string {
+function richHtml(node: RichNode, text: (value: string) => string, notes: string[], depth = 0): string {
   if (!node || typeof node !== "object" || depth > 40) return "";
   if (node.type === "pageReference") throw new Error("A book page reference needs to be resolved before exporting.");
   if (node.type === "image") throw new Error("A selected book page contains an image. Image export is not supported yet.");
   if (node.type === "articleReference") return escapePrint(parseArticleReference(node.attrs)?.label ?? "Article reference");
+  if (node.type === footnoteNode) {
+    const body = readFootnoteBody(node.attrs?.body);
+    if (!body) return "";
+    const index = notes.push(isolatedText(body)) - 1;
+    return `<sup data-note="${index}"></sup>`;
+  }
   if (node.type === "hardBreak") return "<br>";
   if (node.type === "text" && typeof node.text === "string") {
     let content = text(node.text);
@@ -46,7 +53,7 @@ function richHtml(node: RichNode, text: (value: string) => string, depth = 0): s
     }
     return content;
   }
-  const children = (Array.isArray(node.content) ? node.content : []).map(child => richHtml(child, text, depth + 1)).join("");
+  const children = (Array.isArray(node.content) ? node.content : []).map(child => richHtml(child, text, notes, depth + 1)).join("");
   const tag = node.type === "heading" ? "h3" : node.type && Object.hasOwn(tags, node.type) ? tags[node.type as keyof typeof tags] : undefined;
   const orderedStyle = node.attrs?.listStyle === "lower-alpha" ? "a" : node.attrs?.listStyle === "upper-alpha" ? "A" : "1";
   const start = Number(node.attrs?.start);
@@ -58,7 +65,7 @@ function prose(body: string, doc: unknown, footnotes: Note[] = []): PrintBlock[]
   if (doc && typeof doc === "object" && (doc as RichNode).type === "doc" && Array.isArray((doc as RichNode).content)) {
     return (doc as RichNode).content!.map(node => {
       const notes: string[] = [];
-      return {html: richHtml(node, formatter(footnotes, notes)), notes};
+      return {html: richHtml(node, formatter(footnotes, notes), notes), notes};
     }).filter(block => block.html);
   }
   return body.trim().split(/\n\s*\n/u).filter(Boolean).map(paragraph => {

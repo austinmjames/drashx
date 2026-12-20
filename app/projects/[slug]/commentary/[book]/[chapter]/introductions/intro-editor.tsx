@@ -12,6 +12,10 @@ import { showActionToast } from "@/app/components/action-toast";
 import { WritingWordCount } from "@/app/components/writing-word-count";
 import { commentaryWordCount } from "@/lib/writing-word-count";
 import type { IntroNode } from "@/lib/chapter-intro-document";
+import { numberedArticleEditorDocument } from "@/lib/manuscript-footnotes";
+import { FootnoteReference } from "@/app/components/manuscript-footnote-node";
+import { ManuscriptFootnoteControls } from "@/app/components/manuscript-footnote-controls";
+import { referenceIconButton, ReferenceToolContents } from "../reference-toolbar-icons";
 
 const StyledNumbers = OrderedList.extend({
   addAttributes() {
@@ -21,7 +25,7 @@ const StyledNumbers = OrderedList.extend({
     } };
   },
 });
-const extensions = [StarterKit.configure({heading:{ levels:[2,3] }, orderedList:false, blockquote:false, code:false, codeBlock:false, link:false, strike:false, horizontalRule:false}), StyledNumbers];
+const extensions = [StarterKit.configure({heading:{ levels:[2,3] }, orderedList:false, blockquote:false, code:false, codeBlock:false, link:false, strike:false, horizontalRule:false}), StyledNumbers, FootnoteReference];
 type Result = { error?: string; href?: string };
 
 export function IntroEditor({ title, hideTitle = false, document, save, onCancel }: { title: string; hideTitle?: boolean; document?: IntroNode; save: (d:FormData)=>Promise<Result>; onCancel?:()=>void }) {
@@ -30,7 +34,8 @@ export function IntroEditor({ title, hideTitle = false, document, save, onCancel
   const visibilityHelp = useId();
   const [pending, transition] = useTransition();
   const [error, setError] = useState("");
-  const editor = useEditor({extensions, immediatelyRender:false, content:document,
+  const [initialDocument] = useState(() => document ? numberedArticleEditorDocument(document) : undefined);
+  const editor = useEditor({extensions, immediatelyRender:false, content:initialDocument,
     editorProps:{attributes:{role:"textbox","aria-labelledby":label,"aria-multiline":"true",spellcheck:"true",
       class:"min-h-[55dvh] bg-canvas px-4 py-5 leading-relaxed [overflow-wrap:anywhere] focus:outline-none [&_h2]:my-3 [&_h2]:text-2xl [&_h2]:font-semibold [&_h3]:my-3 [&_h3]:text-xl [&_h3]:font-semibold [&_ul]:list-disc [&_ol]:list-decimal [&_ol]:ps-7 [&_ul]:ps-7 [&_p+p]:mt-3"}},
   });
@@ -68,7 +73,9 @@ export function IntroEditor({ title, hideTitle = false, document, save, onCancel
       } catch { setError("The article could not be saved."); }
     });
   }
-  return <form data-dx-authoring-editor onSubmit={submit} className="grid min-w-0 gap-4">
+  return <ManuscriptFootnoteControls editor={editor} disabled={pending} buttonClass={referenceIconButton}
+    icon={<ReferenceToolContents kind="footnote" label="Add footnote" />}
+    render={({button,list})=><form data-dx-authoring-editor onSubmit={submit} className="grid min-w-0 gap-4">
     <label className="grid gap-1 text-sm font-medium">Title<input name="title" required pattern={".*\\S.*"} spellCheck maxLength={200} className={accountControlClass} defaultValue={title}/></label>
     <div className="grid gap-0.5">
       <label className="inline-flex min-h-11 w-fit items-center gap-3 text-sm font-medium">
@@ -84,13 +91,15 @@ export function IntroEditor({ title, hideTitle = false, document, save, onCancel
         {tools.map(({name,Icon,on,go})=><button key={name} type="button" disabled={!editor || pending} title={name} aria-label={name} aria-pressed={Boolean(on)}
           className="inline-flex size-11 items-center justify-center rounded-full aria-pressed:bg-md-secondary-container focus-visible:outline-2 focus-visible:outline-focus-ring"
           onMouseDown={e=>e.preventDefault()} onClick={go}><Icon aria-hidden="true" className="size-5"/></button>)}
+        {button}
       </div>
       <EditorContent editor={editor}/>
     </div>
+    {list}
     {error && <StatusNotice tone="error">{error}</StatusNotice>}
     <div className="flex flex-wrap gap-2">
       <button type="submit" className={accountButtonClass} disabled={pending || !editor}>{pending ? "Saving…" : "Save article"}</button>
       {onCancel && <button type="button" onClick={onCancel} className={accountSecondaryButtonClass}>Cancel</button>}
     </div>
-  </form>;
+  </form>} />;
 }

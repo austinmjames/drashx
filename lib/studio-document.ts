@@ -53,7 +53,14 @@ export function normalizeStudioDocument(raw: string): { document: CommentaryNode
   } catch { return null; }
 }
 
-export function studioEditorDocument(node: CommentaryNode): object {
+export function studioEditorDocument(node: CommentaryNode, notes?: StudioFootnote[]): object {
+  return unpackStudioEditorDocument(node, notes).document;
+}
+
+export function unpackStudioEditorDocument(node: CommentaryNode, notes?: StudioFootnote[]) {
+  const rows = new Map(notes?.map(note => [note.sort_order, note.body]));
+  const used = new Set<number>();
+  let occurrence = 0;
   function expand(value: CommentaryNode): object[] {
     if (value.type !== "text") return [{ ...value, ...(value.content ? { content: value.content.flatMap(expand) } : {}) }];
     const input = value.text ?? "";
@@ -61,13 +68,20 @@ export function studioEditorDocument(node: CommentaryNode): object {
     const parts: object[] = [];
     for (const m of input.matchAll(marker)) {
       if (m.index > cursor) parts.push({ ...value, text: input.slice(cursor, m.index) });
-      parts.push({ type: "footnoteReference", attrs: { number: Number(m[1]) } });
+      const original = Number(m[1]);
+      if (notes === undefined) parts.push({ type: "footnoteReference", attrs: { number: original } });
+      else if (rows.has(original)) {
+        used.add(original);
+        const number = ++occurrence;
+        parts.push({ type: "footnoteReference", attrs: { number, key: `saved-${number}`, body: rows.get(original) } });
+      } else parts.push({ ...value, text: `{${original}}` });
       cursor = m.index + m[0].length;
     }
     if (cursor < input.length) parts.push({ ...value, text: input.slice(cursor) });
     return parts;
   }
-  return expand(node)[0];
+  const document = expand(node)[0];
+  return { document, unlinked: (notes ?? []).filter(note=>!used.has(note.sort_order)).sort((a,b)=>a.sort_order-b.sort_order) };
 }
 
 export function studioFootnotes(raw: FormDataEntryValue | null): StudioFootnote[] | null {
