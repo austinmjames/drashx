@@ -18,7 +18,7 @@ const greek = john.filter(verse => ["John.1.1", "John.1.14"].includes(verse.osis
 const rows = (values, offset) => values.map((verse, index) => ({ id: index + offset, osis_id: verse.osisId, original_text: verse.original }));
 const indexed = [...rows(hebrew, 1), ...rows(greek, 500)];
 const requested = [];
-const fixture = createServer((req, res) => {
+const fixture = createServer(async (req, res) => {
   const url = new URL(req.url, "http://localhost");
   const entity = url.pathname.split("/").at(-1);
   const query = url.searchParams;
@@ -29,23 +29,28 @@ const fixture = createServer((req, res) => {
   }
   if (entity === "user") return send(user);
   if (entity === "legal_acceptances") return send(["terms", "privacy", "acceptable-use"].map(slug => ({ slug, version: slug === "privacy" ? "2026-12-15.1" : "2026-12-14.2" })));
-  if (entity === "profiles") return send([{ id: userId, full_name: "Fixture", details_prompted_at: "2026-01-01", reader_prefs: null }]);
+  if (entity === "profiles") return send([{ id: userId, full_name: "Fixture", details_prompted_at: "2026-01-01", reader_prefs:{theme:"system",layout:"side",show:"both",fontStep:1,originalFontStep:null,vowels:true,cantillation:true} }]);
   if (entity === "projects") return send([project]);
   if (entity === "project_members") return send([{ role: "owner", user_id: userId, project_id: project.id }]);
-  if (entity === "verses" && query.get("select")?.includes("verse_tokens!inner")) {
-    const language = eq("chapters.books.works.language_code");
-    requested.push({ language, strong: query.get("verse_tokens.or"), lemma: eq("verse_tokens.lemma") });
-    const after = Number(query.get("id")?.replace(/^gt\./, "") ?? 0);
-    const hebrewQuery = language === "hbo" && query.get("verse_tokens.or")?.includes("lexicon_id.eq.H430");
-    const greekQuery = language === "grc" && eq("verse_tokens.lemma") === "λόγος";
-    return send((hebrewQuery ? indexed.filter(row => row.id < 500) : greekQuery ? indexed.filter(row => row.id >= 500) : [])
-      .filter(row => row.id > after).slice(0, Number(query.get("limit"))));
+  if (entity === "reader_word_reference_page") {
+    const chunks = [];
+    for await (const part of req) chunks.push(part);
+    const {p_language:language,p_kind:kind,p_term:term,p_after:after} = JSON.parse(Buffer.concat(chunks));
+    requested.push({language,kind,term});
+    const hebrewQuery = language === "hbo" && kind === "strong" && term === "H430";
+    const compoundQuery = language === "hbo" && kind === "lexicon" && term === "H1961 · H216";
+    const greekQuery = language === "grc" && kind === "lemma" && term === "λόγος";
+    return send((hebrewQuery ? indexed.filter(row => row.id < 500) :
+      compoundQuery ? indexed.filter(row => row.osis_id === "Gen.1.3") :
+      greekQuery ? indexed.filter(row => row.id >= 500) : []).filter(row=>row.id>after).slice(0,21));
   }
   if (entity === "verses" && eq("osis_id")) return send(indexed.filter(item => item.osis_id === eq("osis_id")));
   if (entity === "verse_tokens") {
     const id = Number(eq("verse_id"));
+    const isReportedVerse = indexed.some(row=>row.id===id && row.osis_id==="Gen.1.3");
     return send(id >= 500 ? [{ position: 5, surface: "λόγος", lemma: "λόγος", gloss: "word" }]
-      : [{ position: 2, surface: "אֱלֹהִים", lexicon_id: "H430", lemma: "אֱלֹהִים", gloss: "God" }]);
+      : [{ position: 2, surface: "אֱלֹהִים", lexicon_id: "H430", lemma: "אֱלֹהִים", gloss: "God" },
+        ...(isReportedVerse ? [{position:4,surface:"וַיְהִי־אוֹר",lexicon_id:"H1961 · H216"}] : [])]);
   }
   return send([]);
 });
@@ -74,6 +79,10 @@ try {
   const later = await (await fetch(base + "/api/read/tokens/Gen.1.1/references?position=2&after=20")).json();
   assert.equal(later.matches.length, 4);
   assert.equal(later.next, null);
+  const compound = await (await fetch(base + "/api/read/tokens/Gen.1.3/references?position=4")).json();
+  assert.equal(compound.matches.length,1);
+  assert.equal(compound.matches[0].osisId,"Gen.1.3");
+  assert.ok(requested.some(row=>row.kind==="lexicon" && row.term==="H1961 · H216"));
   const greekRows = await (await fetch(base + "/api/read/tokens/John.1.1/references?position=5")).json();
   assert.deepEqual(greekRows.matches.map(hit => [hit.osisId, hit.lang]), [["John.1.1", "grc"], ["John.1.14", "grc"]]);
   assert.equal((await fetch(base + "/api/read/tokens/Gen.1.1/references?position=x")).status, 404);
@@ -93,7 +102,7 @@ try {
       await page.context().addCookies([{ url: base, name: "sb-127-auth-token", value: `base64-${encode({ access_token, expires_at, refresh_token: "fixture", user })}` }]);
     }
     const route = mobile ? "/read/genesis/1" : "/projects/references-fixture/commentary/genesis/1";
-    await page.goto(base + route);
+    await page.goto(base + route, {waitUntil:"networkidle"});
     const word = page.locator('[id="Gen.1.1"] button[data-word-study]').nth(2);
     const card = page.getByRole("dialog", { name: /Lexicon entry/ });
     const info = card.getByRole("tab", { name: "Info", exact: true });
@@ -105,13 +114,21 @@ try {
     await card.getByText("Pronunciation", { exact: true }).waitFor();
     assert.equal(await word.getAttribute("aria-expanded"), "true");
     if (mobile) await references.tap(); else await info.press("ArrowRight");
-    await card.getByRole("link", { name: "Genesis 1:1", exact: true }).waitFor();
+    const referenceList = card.getByRole("tabpanel", { name: "References" });
+    const firstLink = referenceList.getByRole("link").first();
+    try { await firstLink.waitFor(); }
+    catch(error) { console.error({width, card:await card.first().evaluateAll(items=>items.map(item=>item.textContent)), url:page.url(), failures}); throw error; }
     assert.equal(await references.getAttribute("aria-selected"), "true");
     assert.ok(await card.getByText(genesis[0].translation, { exact: true }).isVisible());
+    if (!mobile) {
+      const box = await card.boundingBox();
+      assert.ok(box && box.width <= 321, "Desktop word card must render at its constrained width.");
+      assert.equal(await card.evaluate(el=>getComputedStyle(el).position), "fixed");
+    }
     const original = card.getByRole("button", { name: "Original", exact: true });
     if (mobile) await original.tap(); else await original.click();
     await card.locator('p[lang="he"][dir="rtl"]').first().waitFor();
-    const link = card.getByRole("link", { name: "Genesis 1:2", exact: true });
+    const link = referenceList.getByRole("link").nth(1);
     const destination = mobile ? "/read/genesis/1?v=2" : "/projects/references-fixture/commentary/genesis/1?v=2#verse-number-2";
     assert.equal(await link.getAttribute("href"), destination);
     const more = card.getByRole("button", { name: "Load more references" });
@@ -132,7 +149,7 @@ try {
     await page.close();
     console.log(`Real reader word Info/References, focus and language control verified at ${width}px.`);
   }
-  assert.ok(requested.some(item => item.language === "grc" && item.lemma === "λόγος"));
+  assert.ok(requested.some(item => item.language === "grc" && item.kind === "lemma" && item.term === "λόγος"));
 } finally {
   await browser?.close();
   next.kill();

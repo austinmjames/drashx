@@ -17,34 +17,20 @@ export async function loadWordReferences(osis: string, position: number, after: 
   if (!token) return unavailable;
   const supabase = createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
 
-  // Start from verses so repeated matches in one verse are not repeated in the results.
-  // Only the public text and token tables participate; project edits never enter snippets.
-  let query = supabase.from("verses")
-    .select("id,osis_id,original_text,verse_tokens!inner(),chapters!inner(books!inner(works!inner()))")
-    .eq("chapters.books.works.language_code", book.languageCode)
-    .gt("id", after).order("id").limit(size + 1);
+  // PostgREST's nested token join scans enough rows to hit the statement timeout
+  // for sparse matches. Use the indexed read-only lookup, returning one row per verse.
   const strong = token.lexiconId;
-  if (strong && /^[HG]\d{1,6}$/.test(strong)) {
-    // Source tokens merged by a maqqef can contain multiple IDs separated by this delimiter.
-    query = query.or(
-      `lexicon_id.eq.${strong},lexicon_id.like.${strong} · *,lexicon_id.like.* · ${strong},lexicon_id.like.* · ${strong} · *`,
-      { referencedTable: "verse_tokens" },
-    );
-  } else if (strong) {
-    query = query.eq("verse_tokens.lexicon_id", strong);
-  } else if (token.lemma) {
-    query = query.eq("verse_tokens.lemma", token.lemma);
-  } else if (token.surface) {
-    query = query.eq("verse_tokens.surface", token.surface);
-  } else {
-    return unavailable;
-  }
-
-  const { data, error } = await query;
+  const term = strong ?? token.lemma ?? token.surface;
+  if (!term || term.length > 512) return unavailable;
+  const expectedStrong = book.languageCode === "hbo" ? /^H[0-9]{1,6}$/u : /^G[0-9]{1,6}$/u;
+  const kind = strong ? (expectedStrong.test(strong) ? "strong" : "lexicon") : token.lemma ? "lemma" : "surface";
+  const {data, error} = await supabase.rpc("reader_word_reference_page", {
+    p_kind:kind, p_term:term, p_language:book.languageCode, p_after:after,
+  });
   if (error) throw new Error("Could not load indexed word occurrences.");
   const rows = data ?? [];
   const matches: WordReference[] = [];
-  for (const row of rows.slice(0, size)) {
+  for (const row of (rows as {id:number;osis_id:string;original_text:string}[]).slice(0, size)) {
     const parts = /^([A-Za-z0-9]+)\.(\d+)\.(\d+)$/.exec(String(row.osis_id));
     if (!parts) continue;
     const matchBook = findCatalogBook(parts[1]);
