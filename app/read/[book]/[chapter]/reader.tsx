@@ -18,6 +18,16 @@ import { useReaderPrefs } from "@/app/components/use-reader-prefs";
 import { OriginalWords, WordStudy } from "@/app/components/word-study";
 import type { ChapterPointer, ReaderChapter, VerseHighlight } from "@/lib/reader-types";
 
+type BatchDirection = "prev" | "next";
+const nearChapter = 120;
+const maxChapterLead = 1440;
+
+function nextChapterLead(viewport: number) {
+  const network = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+  if (network?.saveData || network?.effectiveType === "slow-2g" || network?.effectiveType === "2g") return nearChapter;
+  return Math.min(maxChapterLead, Math.max(800, Math.round(viewport * 1.35)));
+}
+
 const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 const toolbarButton =
@@ -74,26 +84,28 @@ export function Reader({
   const [adjacent,setAdjacent]=useState<Record<string,Awaited<ReturnType<typeof loadAdjacentProjectChapter>>>>({});
   const prefs = useReaderPrefs();
   const [chapters, setChapters] = useState<ReaderChapter[]>([initial]);
-  const [error, setError] = useState<string | null>(null);
-  const [pending, setPending] = useState<"prev" | "next" | null>(null);
+  const [errors, setErrors] = useState({ prev: false, next: false });
+  const [pending, setPending] = useState({ prev: false, next: false });
+  const [nextNear, setNextNear] = useState(false);
   const [activeHighlight, setActiveHighlight] = useState(highlight);
   const notice = initial.notice;
   const topRef = useRef<HTMLDivElement>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
-  const prevSkeletonRef = useRef<HTMLDivElement>(null);
   const chaptersRef = useRef(chapters);
+  const loadedKeys = useRef(new Set([`${initial.slug}:${initial.chapter}`]));
   const loading = useRef({ prev: false, next: false });
+  const stalled = useRef({ prev: false, next: false });
   const scrollAdjust = useRef<{key:string; top:number}|null>(null);
-  const seenPrevSkeleton = useRef(0);
   const lastScroll = useRef(0);
+  const readingForward = useRef(true);
   const lastVisibleNumber = useRef("");
   const rootRef = useRef<HTMLDivElement>(null);
   const lastSavedPosition = useRef("");
   const settlingResume = useRef(false);
-  useEffect(() => {
+  useIsoLayoutEffect(() => {
     chaptersRef.current = chapters;
-    return registerChapterDisplayOptions(project, chapters);
-  }, [chapters, project]);
+  }, [chapters]);
+  useEffect(() => registerChapterDisplayOptions(project, chapters), [chapters, project]);
 
   // Server refreshes recreate the verse array even if the passage did not
   // change. Scroll only when the actual destination changes, not after saves.
@@ -149,27 +161,30 @@ export function Reader({
     const anchor=rootRef.current?.querySelector<HTMLElement>(`[data-reader-key="${CSS.escape(key)}"]`);
     if(anchor) {
       const delta=anchor.getBoundingClientRect().top-top;
-      if(delta) window.scrollBy(0,delta);
+      if(delta) window.scrollBy({top:delta,behavior:"instant"});
     }
-  }, [chapters, pending]);
+  }, [chapters, pending, errors]);
 
-  useIsoLayoutEffect(() => {
-    const height = prevSkeletonRef.current?.offsetHeight ?? 0;
-    const previous = seenPrevSkeleton.current;
-    seenPrevSkeleton.current = height;
-    if (height > previous) window.scrollBy(0, height - previous);
-  }, [pending]);
-
-  const load=useCallback(async(direction: "prev" | "next")=>{
-    if (loading.current[direction] || rootRef.current?.closest("[data-studio-sheet-active]")) return;
+  const load=useCallback(async(direction: BatchDirection, retry = false)=>{
+    if (loading.current[direction] || (!retry && stalled.current[direction])
+      || rootRef.current?.closest("[data-studio-sheet-active]")) return;
     const list = chaptersRef.current;
     const edge = direction === "next" ? list[list.length - 1] : list[0];
     const target = direction === "next" ? edge?.next : edge?.prev;
     if (!edge || !target || !sameReaderCollection(edge.slug, target.slug)) return;
-    if (list.some((item) => item.slug === target.slug && item.chapter === target.chapter)) return;
+    const targetKey = `${target.slug}:${target.chapter}`;
+    if (loadedKeys.current.has(targetKey)) return;
+    const holdPreviousAnchor = () => {
+      if (direction !== "prev") return;
+      const key = `${edge.slug}:${edge.chapter}`;
+      const anchor = rootRef.current?.querySelector<HTMLElement>(`[data-reader-key="${CSS.escape(key)}"]`);
+      if (anchor) scrollAdjust.current = { key, top: anchor.getBoundingClientRect().top };
+    };
     loading.current[direction] = true;
-    setPending(direction);
-    setError(null);
+    stalled.current[direction] = false;
+    holdPreviousAnchor();
+    setPending(current => ({ ...current, [direction]: true }));
+    if (retry) setErrors(current => ({ ...current, [direction]: false }));
     try {
       let chapter:ReaderChapter;
       if(project){
@@ -185,24 +200,45 @@ export function Reader({
         chapter=await response.json() as ReaderChapter;
         if (rootRef.current?.closest("[data-studio-sheet-active]") || !sameReaderCollection(edge.slug, chapter.slug)) return;
       }
-      if(direction==="prev"){
-        const key=`${edge.slug}:${edge.chapter}`;
-        const anchor=rootRef.current?.querySelector<HTMLElement>(`[data-reader-key="${CSS.escape(key)}"]`);
-        if(anchor)scrollAdjust.current={key,top:anchor.getBoundingClientRect().top};
-      }
+      // Keep each successful adjacent load for the lifetime of this reader.
+      // Mark it before React commits so observer callbacks cannot reissue it.
+      loadedKeys.current.add(targetKey);
+      loadedKeys.current.add(`${chapter.slug}:${chapter.chapter}`);
       setChapters((current) => {
         if (current.some((item) => item.slug === chapter.slug && item.chapter === chapter.chapter)) {
           return current;
         }
         return direction === "next" ? [...current, chapter] : [chapter, ...current];
       });
-    } catch (caught: unknown) {
-      setError(caught instanceof Error ? caught.message : "Could not load that chapter.");
+    } catch {
+      // A true failure stays put until the reader explicitly retries. Scroll
+      // callbacks must not keep starting the same failed request.
+      stalled.current[direction] = true;
+      setErrors(current => ({ ...current, [direction]: true }));
     } finally {
+      // Keep the existing chapter at the same screen position as the previous
+      // placeholder is replaced by content, a retry, or nothing.
+      holdPreviousAnchor();
       loading.current[direction] = false;
-      setPending((current) => (current === direction ? null : current));
+      setPending(current => ({ ...current, [direction]: false }));
     }
   },[project,registerChapter]);
+
+  const maybeWarmNext = useCallback(() => {
+    const root = rootRef.current;
+    const marker = bottomRef.current;
+    if (!root?.isConnected || !marker || !readingForward.current
+      || root.closest("[hidden], [data-studio-sheet-active]")) return;
+    const viewport = window.innerHeight;
+    if (marker.getBoundingClientRect().top > viewport + nextChapterLead(viewport)) return;
+    const edge = chaptersRef.current.at(-1);
+    if (!edge?.next || !sameReaderCollection(edge.slug, edge.next.slug)) return;
+    const node = root.querySelector<HTMLElement>(`[data-reader-key="${CSS.escape(`${edge.slug}:${edge.chapter}`)}"]`);
+    // A warm chapter below the viewport becomes the new edge. Don't chain
+    // requests into it until the user reaches that chapter.
+    if (!node || node.getBoundingClientRect().top >= viewport - 80) return;
+    void load("next");
+  }, [load]);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -218,8 +254,11 @@ export function Reader({
       if (!ownsLocation) return;
 
       const y = window.scrollY;
-      const goingUp = y < lastScroll.current - 8;
+      const delta = y - lastScroll.current;
+      const goingUp = delta < -8;
+      if (Math.abs(delta) > 8) readingForward.current = !goingUp;
       lastScroll.current = y;
+      if (!goingUp) maybeWarmNext();
       const top = topRef.current?.getBoundingClientRect().top ?? -1;
       if (goingUp && top > -40 && top < 240) void load("prev");
 
@@ -291,23 +330,26 @@ export function Reader({
       if (frame) cancelAnimationFrame(frame);
       window.removeEventListener("scroll", requestScroll);
     };
-  }, [initial.chapter, initial.slug, numbering, project, positionCookie, load]);
+  }, [initial.chapter, initial.slug, numbering, project, positionCookie, load, maybeWarmNext]);
 
   useEffect(() => {
-    const nodeBottom = bottomRef.current;
-    if (!nodeBottom) return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          if (entry.target === nodeBottom) void load("next");
-        }
-      },
-      { rootMargin: "480px 0px" },
-    );
-    observer.observe(nodeBottom);
-    return () => observer.disconnect();
-  }, [load]);
+    const marker = bottomRef.current;
+    if (!marker) return;
+    const warm = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) maybeWarmNext();
+    }, {rootMargin: `0px 0px ${maxChapterLead}px 0px`});
+    const near = new IntersectionObserver(entries => {
+      const visible = Boolean(entries.at(-1)?.isIntersecting);
+      setNextNear(visible);
+      if (visible) maybeWarmNext();
+    }, {rootMargin: `0px 0px ${nearChapter}px 0px`});
+    warm.observe(marker);
+    near.observe(marker);
+    return () => {
+      warm.disconnect();
+      near.disconnect();
+    };
+  }, [maybeWarmNext]);
 
   useEffect(()=>{
     if(!project || !topRef.current) return;
@@ -320,20 +362,33 @@ export function Reader({
 
   const sideBySide = prefs.layout === "side" && prefs.show === "both";
   const shell = sideBySide ? "md:max-w-[162ch]" : "md:max-w-[82ch]";
+  const verseLayout = sideBySide ? `flex flex-col gap-3 ${project ? "lg:grid lg:grid-cols-2 lg:gap-5" : "md:grid md:grid-cols-2 md:gap-6"}` : "flex flex-col gap-3";
+  const nextLoadingInView = pending.next && nextNear;
+  const batch = (direction: BatchDirection) => {
+    if (direction === "next" && !nextNear) return null;
+    const label = direction === "prev" ? "previous" : "next";
+    return pending[direction] ? (
+      <div aria-busy="true" data-reader-loading={direction}>
+        <BatchSkeleton verseLayout={verseLayout} show={prefs.show} />
+      </div>
+    ) : errors[direction] ? (
+      <div className="grid justify-items-start gap-2 pb-4" data-reader-load-error={direction}>
+        <StatusNotice tone="error">Could not load the {label} chapter.</StatusNotice>
+        <button type="button" className={toolbarButton} onClick={() => void load(direction, true)}>Retry {label} chapter</button>
+      </div>
+    ) : null;
+  };
 
   return (
     <WordStudy project={project} naming={naming} numbering={numbering}>
       <div ref={rootRef} className={`mx-auto flex w-full flex-1 flex-col px-4 pb-16 pt-4 md:px-6 [overflow-anchor:none] ${shell}`}>
-        <p className="sr-only" aria-live="polite">
-          {pending ? "Loading the chapter." : ""}
+        <p className="sr-only" role="status">
+          {pending.prev && nextLoadingInView ? "Loading adjacent chapters."
+            : pending.prev ? "Loading the previous chapter." : nextLoadingInView ? "Loading the next chapter." : ""}
         </p>
         {notice ? <p className="mb-6 text-sm text-fg-secondary">{notice}</p> : null}
 
-        {pending === "prev" ? (
-          <div ref={prevSkeletonRef}>
-            <BatchSkeleton />
-          </div>
-        ) : null}
+        {batch("prev")}
         <div ref={topRef} className="h-px" aria-hidden />
         {chapters.map((chapter) => {
           const first=chapter.slug===initial.slug&&chapter.chapter===initial.chapter;
@@ -389,7 +444,7 @@ export function Reader({
                     {(first?verseStart:extra?.verseStart)?.[verse.osisId]}
                     <VerseCard resumeAnchor={readerPositionAnchor(chapter.slug, chapter.chapter, verse.number)} passage={{ id: verse.osisId, book: chapter.slug, chapter: chapter.chapter, verse: verse.number, title: readerBookName(naming, chapter.slug, chapter.title) }} displayLabel={displayLabel} marked={marked} permalink={!project && (verse.original.trim() || verse.translation.trim()) ? `${publicPassageHref(chapter.slug, chapter.chapter)}/${verse.number}` : undefined}>
                       {verse.parashah && <p className="mb-2 text-xs tracking-wide text-fg-secondary">Parashah · {verse.parashah}</p>}
-                      <div className={`min-w-0 ${sideBySide ? `flex flex-col gap-3 ${project ? "lg:grid lg:grid-cols-2 lg:gap-5" : "md:grid md:grid-cols-2 md:gap-6"}` : "flex flex-col gap-3"}`}>
+                      <div className={`min-w-0 ${verseLayout}`}>
                         {showOriginal && (verse.omittedInBase ? (
                           <p className="text-sm text-fg-secondary">Not in the base critical edition.</p>
                         ) : (
@@ -413,15 +468,8 @@ export function Reader({
           </section>
           );
         })}
-        {project && <nav aria-label="Adjacent chapters" className="flex flex-wrap gap-2">
-          {chapters[0]?.prev && <button type="button" disabled={pending==="prev"} className={toolbarButton} onClick={()=>void load("prev")}>Load previous chapter</button>}
-          {chapters.at(-1)?.next && <button type="button" disabled={pending==="next"} className={toolbarButton} onClick={()=>void load("next")}>Load next chapter</button>}
-        </nav>}
-        {pending === "next" ? <BatchSkeleton /> : null}
         <div ref={bottomRef} className="h-px" aria-hidden />
-        {error ? (
-          <div className="mt-4"><StatusNotice tone="error">{error}</StatusNotice></div>
-        ) : null}
+        {batch("next")}
         <footer className="mt-10 flex flex-col gap-2 text-[13px] leading-[1.5] text-fg-secondary">
           <p>
             Hebrew: Open Scriptures Hebrew Bible, CC BY 4.0. English for the Tanakh: JPS 1917, public domain.
@@ -440,13 +488,19 @@ export function Reader({
   );
 }
 
-function BatchSkeleton() {
+function BatchSkeleton({ verseLayout, show }: { verseLayout: string; show: "both" | "original" | "translation" }) {
   return (
-    <div aria-hidden className="mb-8 flex flex-col gap-3">
-      <Skeleton className="h-3 w-24" />
-      <Skeleton className="h-7 w-48" />
-      <Skeleton className="h-10 w-full" />
-      <Skeleton className="h-6 w-5/6" />
+    <div aria-hidden="true" className="mb-10">
+      <Skeleton className="mb-4 h-9 w-48 max-w-full" />
+      {[0, 1, 2].map(index => (
+        <div key={index} className="relative py-4 ps-14" data-reader-skeleton-verse>
+          <Skeleton className="absolute start-1 top-5 h-3 w-4" />
+          <div className={`min-w-0 ${verseLayout}`}>
+            {show !== "translation" && <Skeleton className="h-7 w-full max-w-[34rem] justify-self-end" />}
+            {show !== "original" && <Skeleton className={`h-5 ${index === 1 ? "w-3/4" : "w-5/6"}`} />}
+          </div>
+        </div>
+      ))}
     </div>
   );
 }
