@@ -140,7 +140,14 @@ async function testKeyboardSkip(page) {
   assert.equal(await page.evaluate(() => !!document.activeElement?.closest("main, [role='main']")), true, await page.evaluate(() => location.pathname + ": " + document.activeElement?.tagName + " " + document.activeElement?.getAttribute("href") + " " + document.activeElement?.getAttribute("aria-label")));
 }
 
-const writingGoalsOnly = process.argv.includes("--writing-goals");
+const editorCleanupOnly = process.argv.includes("--editor-simplified");
+if (editorCleanupOnly) {
+  notes[0].body = "Observation\nCompare the original wording.";
+  notes[0].body_doc = {type:"doc",content:[
+    {type:"paragraph",content:[{type:"text",text:"Observation",marks:[{type:"bold"}]}]},
+    {type:"paragraph",content:[{type:"text",text:"Compare the original wording."}]},
+  ]};
+}
 const passageLabelsOnly = process.env.DRASHX_PASSAGE_LABELS_ONLY === "1";
 let browser;
 try {
@@ -278,7 +285,7 @@ try {
       await context.close();
     }
   } else {
-  if (!focusOnly && !passageLabelsOnly && !writingGoalsOnly) for (const [width, colorScheme] of [[320, "light"], [1280, "dark"]]) {
+  if (!focusOnly && !passageLabelsOnly && !editorCleanupOnly) for (const [width, colorScheme] of [[320, "light"], [1280, "dark"]]) {
     const context = await browser.newContext({ viewport: { width, height: 900 }, colorScheme });
     const page = await context.newPage();
     for (const path of ["/help/user-guide", "/read/genesis/1"]) {
@@ -307,7 +314,7 @@ try {
     page.on("pageerror", error => pageErrors.push(error.message));
     await page.goto(route);
     await page.getByRole("button", { name: "Open commentary for Genesis 1:1", exact: true }).waitFor();
-    if (!focusOnly && !passageLabelsOnly && !writingGoalsOnly) await testKeyboardSkip(page);
+    if (!focusOnly && !passageLabelsOnly && !editorCleanupOnly) await testKeyboardSkip(page);
     else {
       // Wait for the reader client effect without waiting for long-lived realtime requests.
       await page.waitForFunction(() => {
@@ -326,7 +333,7 @@ try {
       assert.equal(await page.locator("[data-commentary-insert]:visible").count(), 0);
       assert.ok((await visibleList()).length > 0);
       assert.equal(await page.getByRole("button",{name:"Reference article",exact:true}).count(),0);
-      if (writingGoalsOnly) {
+      if (editorCleanupOnly) {
         assert.equal(await page.getByText("Writing goal", {exact:true}).count(), 0);
         await page.goto(route + "/introductions/new?scope=chapter");
         await page.getByRole("heading", {name:"We couldn’t find that page",exact:true}).waitFor();
@@ -408,9 +415,17 @@ try {
     if (width < 768) await firstVerse.tap(); else { await firstVerse.focus(); await firstVerse.press("Enter"); }
     const originalCard = scope.locator("#commentary-101");
     await originalCard.getByRole("button", { name:"Commentary options", exact:true }).click();
-    await originalCard.getByRole("button", { name:"Edit commentary", exact:true }).click();
+    await page.getByRole("dialog", { name:"Commentary actions", exact:true }).getByRole("button", { name:"Edit commentary", exact:true }).click();
     const editPane = scope.getByRole("region", { name:"Edit commentary editor", exact:true });
     assert.equal(await editPane.evaluate(el => document.getElementById(el.getAttribute("aria-describedby"))?.innerText), "For Genesis 1:1");
+    if (editorCleanupOnly) {
+      const body = editPane.getByRole("textbox", {name:"Commentary",exact:true});
+      await body.locator("strong").getByText("Observation",{exact:true}).waitFor();
+      await body.getByText("Compare the original wording.",{exact:true}).waitFor();
+      const reading=editPane.locator("[data-writing-word-count]");
+      try{ await reading.and(page.getByText("5 words",{exact:true})).waitFor({timeout:3000}); }
+      catch{ console.log("count rendered for saved draft: "+await reading.textContent()); throw Error("Saved note count did not initialize"); }
+    }
     await editPane.getByRole("button", { name:"Cancel", exact:true }).click();
     await editPane.waitFor({state:"hidden"});
     await page.waitForFunction(() => document.activeElement?.getAttribute("aria-label") === "Commentary options");
@@ -438,68 +453,41 @@ try {
     }
     await verse(3);
     await compose(page.getByRole("button",{name:"Add commentary",exact:true}),"Unsaved אור · λόγος","Genesis 1:3");
-    if (writingGoalsOnly) {
+    if (editorCleanupOnly) {
       const count = editorPane.locator("[data-writing-word-count]");
-      const goal = editorPane.getByText("Writing goal", {exact:true});
+      const legacyGoalKey = "drashx:writing-goal:v1:" + editor + ":9:commentary";
+      await page.evaluate(key=>window.localStorage.setItem(key,"3"),legacyGoalKey);
+      const expectSimplified = async location => {
+        assert.equal(await location.getByText("Writing goal",{exact:true}).count(),0);
+        assert.equal(await location.getByText("Use a template",{exact:true}).count(),0);
+      };
       const findCount = expected => count.and(page.getByText(expected,{exact:true})).waitFor();
       await findCount("3 words");
-      const target = await goal.boundingBox();
-      assert(target && target.height >= 44);
-      if (width < 768) await goal.tap(); else { await goal.focus(); await goal.press("Enter"); }
-      const goalInput = editorPane.getByRole("textbox",{name:"Target words per commentary note"});
-      await goalInput.fill("2.5");
-      await goalInput.press("Enter");
-      await editorPane.getByRole("alert").getByText("Enter a whole number from 1 to 100,000.").waitFor();
-      await goalInput.fill("3");
-      await goalInput.press("Enter");
-      await findCount("3 / 3 words");
-      await editorPane.getByText("Goal reached",{exact:true}).waitFor();
-      assert.equal(await goal.evaluate(e=>document.activeElement===e),true);
+      await expectSimplified(editorPane);
       assert.equal(inserts.some(row=>row.p_verse===3),false);
-      await goal.click();
-      await goalInput.fill("4");
-      await goalInput.press("Escape");
-      assert.equal(await goal.evaluate(e=>e.parentElement.open),false);
-      assert.equal(await editorPane.isVisible(),true);
       await editorPane.getByRole("textbox",{name:"Title",exact:true}).fill("Draft title");
-      await findCount("3 / 3 words");
+      await findCount("3 words");
       await page.waitForFunction(key=>window.sessionStorage.getItem(key)?.includes("Draft title"),pendingDraftKey);
       await reloadDraft();
       await editorPane.getByRole("button",{name:"Recover draft",exact:true}).click();
-      await findCount("3 / 3 words");
-      if (process.argv.includes("--commentary-templates")) {
-        const body = editorPane.getByRole("textbox",{name:"Commentary", exact:true});
-        await editorPane.getByText("Use a template", {exact:true}).click();
-        await editorPane.getByRole("combobox",{name:"Commentary template",exact:true}).selectOption("word-study");
-        await editorPane.getByRole("button",{name:"Add outline",exact:true}).click();
-        await body.locator("strong").getByText("Word or phrase",{exact:true}).waitFor();
-        assert.match(await body.textContent(), /^Unsaved אור · λόγος/);
-        assert.equal(await editorPane.getByRole("textbox",{name:"Title",exact:true}).inputValue(),"Draft title");
-        await body.press("Control+z");
-        assert.equal(await body.textContent(),"Unsaved אור · λόγος");
-        await findCount("3 / 3 words");
-      }
-      await goal.click();
-      await editorPane.getByRole("button",{name:"Clear goal",exact:true}).click();
       await findCount("3 words");
+      assert.equal(await editorPane.getByRole("textbox",{name:"Title",exact:true}).inputValue(),"Draft title");
+      await expectSimplified(editorPane);
+      assert.equal(await page.evaluate(key=>window.localStorage.getItem(key),legacyGoalKey),"3");
+
       const separate = await context.newPage();
-      await separate.goto(route+"/introductions/new?scope=chapter");
+      await separate.goto(route+"/introductions/new?scope=chapter",{timeout:90000,waitUntil:"domcontentloaded"});
       const article = separate.getByRole("textbox",{name:"Article text",exact:true});
       await article.fill("Another אור λόγος");
       await separate.getByText("3 words",{exact:true}).waitFor();
-      await separate.getByText("Writing goal",{exact:true}).click();
-      await separate.getByRole("textbox",{name:"Target words per article"}).fill("5");
-      await separate.getByRole("button",{name:"Set goal",exact:true}).click();
-      await separate.getByText("3 / 5 words",{exact:true}).waitFor();
+      await expectSimplified(separate);
       assert.equal(await separate.evaluate(()=>document.documentElement.scrollWidth > innerWidth),false);
       await separate.close();
-      await findCount("3 words");
       assert.deepEqual(pageErrors,[]);
-      console.log(width+"px: writing counts, private separate goals and commentary draft recovery passed");
+      console.log(width+"px: commentary and article counts, saved formatting, draft recovery, and no goal or template controls");
       await context.close();
       continue;
-    }
-    await editorPane.getByRole("textbox",{name:"Title",exact:true}).fill("Draft title");
+    }    await editorPane.getByRole("textbox",{name:"Title",exact:true}).fill("Draft title");
     await page.waitForFunction(key=>window.sessionStorage.getItem(key)?.includes("Draft title"),pendingDraftKey);
     await reloadDraft();
     const recover = editorPane.getByRole("button",{name:"Recover draft",exact:true});

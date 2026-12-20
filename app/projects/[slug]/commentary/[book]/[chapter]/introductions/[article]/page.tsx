@@ -41,11 +41,10 @@ async function Content({ params,searchParams }: {params:Promise<CommentaryRoute 
   const id=Number(article);
   if(isNew && !ctx.canEdit || !isNew && (!Number.isSafeInteger(id)||id<1)) notFound();
   let child:ReactNode;
-  const goalScope = { accountId: ctx.user.id, projectId: ctx.project.id, kind: "article" } as const;
   if(isNew) {
     const choice=choicesFor(tabs).find(scope=>scope.key===requested);
     if(!choice)notFound();
-    child=<><h1 className="text-3xl font-semibold">New article</h1><p className="text-fg-secondary">{choice.label}</p><IntroEditor goalScope={goalScope} title="" save={saveIntro.bind(null,route,null,choice.key)}/></>;
+    child=<><h1 className="text-3xl font-semibold">New article</h1><p className="text-fg-secondary">{choice.label}</p><IntroEditor title="" save={saveIntro.bind(null,route,null,choice.key)}/></>;
   } else {
     const loaded=await getIntro(ctx,id,tabs);
     if(!loaded)notFound();
@@ -55,7 +54,7 @@ async function Content({ params,searchParams }: {params:Promise<CommentaryRoute 
       .select("id,parent_id,author_id,quote,body,created_at").eq("article_id",id).order("id").returns<Note[]>();
     const fallback=commentaryDocument(data.body) as IntroNode;
     child=<>{notes.error&&<StatusNotice tone="warning">Private notes could not be loaded.</StatusNotice>}
-      <IntroArticle goalScope={goalScope} article={{...data,body_doc:data.body_doc??fallback}} notes={notes.data??[]} me={ctx.user.id} initialEdit={ctx.canEdit&&query.mode==="edit"}
+      <IntroArticle article={{...data,body_doc:data.body_doc??fallback}} notes={notes.data??[]} me={ctx.user.id} initialEdit={ctx.canEdit&&query.mode==="edit"}
         save={ctx.canEdit?saveIntro.bind(null,route,id,choice.key):undefined} remove={ctx.canEdit?deleteIntro.bind(null,route,id):undefined}
         addNote={ctx.access.allows("add_replies") ? addIntroNote.bind(null,route,id) : undefined}><Prose node={data.body_doc??fallback}/></IntroArticle></>;
   }

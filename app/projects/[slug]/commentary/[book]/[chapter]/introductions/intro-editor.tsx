@@ -9,9 +9,8 @@ import { useId, useMemo, useState, useTransition, type FormEvent } from "react";
 import { accountButtonClass, accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
 import { StatusNotice } from "@/app/components/status-notice";
 import { showActionToast } from "@/app/components/action-toast";
-import { WritingGoal } from "@/app/components/writing-goal";
+import { WritingWordCount } from "@/app/components/writing-word-count";
 import { commentaryWordCount } from "@/lib/writing-word-count";
-import type { WritingGoalScope } from "@/lib/writing-goal";
 import type { IntroNode } from "@/lib/chapter-intro-document";
 
 const StyledNumbers = OrderedList.extend({
@@ -25,7 +24,7 @@ const StyledNumbers = OrderedList.extend({
 const extensions = [StarterKit.configure({heading:{ levels:[2,3] }, orderedList:false, blockquote:false, code:false, codeBlock:false, link:false, strike:false, horizontalRule:false}), StyledNumbers];
 type Result = { error?: string; href?: string };
 
-export function IntroEditor({ title, hideTitle = false, document, save, onCancel, goalScope }: { goalScope: WritingGoalScope; title: string; hideTitle?: boolean; document?: IntroNode; save: (d:FormData)=>Promise<Result>; onCancel?:()=>void }) {
+export function IntroEditor({ title, hideTitle = false, document, save, onCancel }: { title: string; hideTitle?: boolean; document?: IntroNode; save: (d:FormData)=>Promise<Result>; onCancel?:()=>void }) {
   const router = useRouter();
   const label = useId();
   const visibilityHelp = useId();
@@ -36,7 +35,8 @@ export function IntroEditor({ title, hideTitle = false, document, save, onCancel
       class:"min-h-[55dvh] bg-canvas px-4 py-5 leading-relaxed [overflow-wrap:anywhere] focus:outline-none [&_h2]:my-3 [&_h2]:text-2xl [&_h2]:font-semibold [&_h3]:my-3 [&_h3]:text-xl [&_h3]:font-semibold [&_ul]:list-disc [&_ol]:list-decimal [&_ol]:ps-7 [&_ul]:ps-7 [&_p+p]:mt-3"}},
   });
   const prose = useEditorState({ editor, selector: ({ editor }) => editor?.state.doc });
-  const wordCount = useMemo(() => prose ? commentaryWordCount(prose.toJSON()) : 0, [prose]);
+  const wordCount = useMemo(() => editor
+    ? commentaryWordCount((prose ?? editor.state.doc).toJSON()) : 0, [editor, prose]);
   const formats = useEditorState({editor, selector: ({editor:e}) => ({
     bold:e?.isActive("bold")??false, italic:e?.isActive("italic")??false, underline:e?.isActive("underline")??false,
     h2:e?.isActive("heading",{level:2})??false, h3:e?.isActive("heading",{level:3})??false,
@@ -78,7 +78,7 @@ export function IntroEditor({ title, hideTitle = false, document, save, onCancel
       <p id={visibilityHelp} className="text-sm text-fg-secondary">Leave the heading out of the PDF. The title stays visible in the project.</p>
     </div>
     <div id={label} className="text-sm font-medium">Article text</div>
-    {editor && <WritingGoal scope={goalScope} count={wordCount} />}
+    {editor && <WritingWordCount count={wordCount} />}
     <div className="rounded-2xl border border-border-control focus-within:ring-2 focus-within:ring-focus-ring">
       <div role="group" aria-label="Formatting controls" className="sticky top-[var(--site-header-height,5rem)] z-10 flex flex-wrap items-center gap-1 rounded-t-2xl bg-md-surface-container p-1">
         {tools.map(({name,Icon,on,go})=><button key={name} type="button" disabled={!editor || pending} title={name} aria-label={name} aria-pressed={Boolean(on)}
