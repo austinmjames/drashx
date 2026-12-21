@@ -43,10 +43,10 @@ export async function loadExportProject(slug: string) {
   const { supabase, user } = await currentUser();
   if (!supabase || !user) return { kind: "auth" } as const;
   // Project RLS rejects nonmembers; check the concrete role again before allowing a settings write.
-  let projectResult: Result = await supabase.from("projects").select("id,title,export_settings").eq("slug", slug).maybeSingle();
+  let projectResult: Result = await supabase.from("projects").select("id,title,owner_id,export_settings").eq("slug", slug).maybeSingle();
   const hasSettings = !["42703","PGRST204"].includes(projectResult.error?.code ?? "");
-  if (!hasSettings) projectResult = await supabase.from("projects").select("id,title").eq("slug", slug).maybeSingle();
-  const project = data<{ id: number; title: string; export_settings?: unknown } | null>(projectResult);
+  if (!hasSettings) projectResult = await supabase.from("projects").select("id,title,owner_id").eq("slug", slug).maybeSingle();
+  const project = data<{ id: number; title: string; owner_id: string; export_settings?: unknown } | null>(projectResult);
   if (!project) return { kind: "missing" } as const;
   const { membership: member } = await loadProjectMembership(supabase, project.id, user.id);
   if (!member) return { kind: "missing" } as const;
@@ -66,7 +66,7 @@ export async function loadExportProject(slug: string) {
   })));
   const legacyIds = data<{ book_id: number }[]>(legacy).map(row => row.book_id).filter(id => ids.has(id));
   const numbering = (await readProjectVerseNumbering(supabase, project.id)).value;
-  return { kind: "ok", supabase, project, books, taxonomy, legacyIds, numbering, canEdit: hasSettings && projectAccessFor(member).canEditProject } as const;
+  return { kind: "ok", supabase, user, role: member.role, project, books, taxonomy, legacyIds, numbering, canEdit: hasSettings && projectAccessFor(member).canEditProject } as const;
 }
 
 type NoteRow = PrintNote & { verse_id: number; sort_order: number };

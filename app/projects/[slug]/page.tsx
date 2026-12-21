@@ -11,10 +11,11 @@ import { VERSE_NUMBERINGS, verseNumberingName } from "@/lib/verse-numbering";
 import { AccessFields } from "./access-fields";
 import { ProjectProgress, type ProjectProgressData } from "./project-progress";
 import { ProFeaturePrompts } from "@/app/projects/pro-feature-prompts";
+import { LockedProControl } from "@/app/components/locked-pro-control";
 import { ProjectLoading } from "@/app/components/project-loading";
 import { RedirectErrorToast, RedirectSuccessToast } from "@/app/components/action-toast";
 import { StatusNotice } from "@/app/components/status-notice";
-import { BookOpen, ChevronDown, FileDown, FolderOpen, History, Lock, Settings2, Shield, Trash2, UserPlus, Users } from "lucide-react";
+import { BookOpen, ChevronDown, FileDown, FolderOpen, Lock, Settings2, Shield, Trash2, UserPlus, Users } from "lucide-react";
 import { accountButtonClass, accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
@@ -215,6 +216,7 @@ async function ProjectDetail({
             </div>
           </details>}
           <ProFeaturePrompts complimentaryPro={hasComplimentaryProjectPro(user, project.owner_id, role)} />
+          <LockedProControl label="Priority support" complimentaryPro={hasComplimentaryProjectPro(user, project.owner_id, role)} layout="button" />
         </section>
       ) : null}
 
@@ -239,10 +241,8 @@ async function ProjectDetail({
           </div>
           </div>
           {(mayWrite || isOwner) && <ul className="divide-y divide-border-subtle overflow-hidden rounded-2xl bg-md-surface-container">
-            {[
-              ...(mayWrite ? [{label:"Revision history",Icon:History}] : []),
-              ...(isOwner ? [{label:"Transfer ownership",Icon:Shield},{label:"Delete project",Icon:Trash2}] : []),
-            ].map(({label,Icon})=><li key={label}>
+            {mayWrite && <li><LockedProControl label="Revision history" complimentaryPro={hasComplimentaryProjectPro(user, project.owner_id, role)} /></li>}
+            {(isOwner ? [{label:"Transfer ownership",Icon:Shield},{label:"Delete project",Icon:Trash2}] : []).map(({label,Icon})=><li key={label}>
               <button type="button" disabled title={`${label} unavailable`} aria-label={`${label} unavailable`}
                 className="flex min-h-12 w-full cursor-not-allowed items-center gap-3 px-4 py-2 text-start text-sm text-fg-secondary">
                 <Icon aria-hidden="true" className="size-4 shrink-0"/>
