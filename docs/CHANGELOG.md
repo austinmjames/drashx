@@ -5,7 +5,7 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 ## December 21, 2026
 
 ### Prepared for release
-- Planned Pro controls for revision history, the cover template, and priority support stay visible and locked. Opening one explains that Pro is not available yet and that current tools remain usable. Complimentary Pro owners see that the feature is planned. Translation editing and current PDF export stay available. (#49)
+- Planned Pro controls for revision history, the cover template, and priority support stay visible and locked. Opening one explains that Pro is not available yet and that current tools remain usable. Complimentary Pro owners see that the feature is planned. Translation editing and current PDF export stay available. (#49, #409)
 
 ## December 17, 2026
 
