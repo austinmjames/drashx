@@ -63,7 +63,7 @@ const sections = [
       "After you move a note, the order is saved for the project. Collaborators with that verse open see the new order when their connection receives the update.",
       "Use Expand commentary editor for more writing room. Formatting and footnotes stay at the top, and spelling suggestions follow your browser or keyboard settings. In Advanced you can pick a style or set an ending verse. Callouts need a title.",
       "Use Reference article while writing commentary to find an article in the current project and link to it without copying its text.",
-      "Open Replies to discuss a note. Editors and Consultants can change or delete only their own eligible posts. The original commentary author can resolve replies when permitted, and Admins can moderate any thread in the project.",
+      "Open Replies to discuss a note. If you cannot edit someone else’s note, Suggest edit sends a proposed replacement and leaves the saved note unchanged until its author or an admin accepts it. Editors and Consultants can change or delete only their own eligible posts. The original commentary author can resolve replies when permitted, and Admins can moderate any thread in the project.",
     ],
   },
   {

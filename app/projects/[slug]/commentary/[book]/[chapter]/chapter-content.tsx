@@ -26,6 +26,8 @@ import { accountButtonClass, accountControlClass, accountSecondaryButtonClass, P
 import { Fragment, type ReactNode } from "react";
 import { notFound } from "next/navigation";
 import { canChangeProjectPost, canEditVersePost, canDeleteProjectCommentary, canReorderProjectCommentary } from "@/lib/project-post-access";
+import { canSuggestCommentary, commentaryPlainText } from "@/lib/suggested-edit";
+import { SuggestedEdits } from "./suggested-edits";
 import type { projectAccessFor } from "@/lib/project-access";
 import { commentaryDocument, type CommentaryNode } from "@/lib/commentary-document";
 import { parseReference } from "@/lib/references";
@@ -42,7 +44,8 @@ import { commentaryReaderContext, type CommentaryRoute } from "./context";
 
 type Footnote = { sort_order: number; body: string };
 type Reply = { id: number; author_id: string; body: string; created_at: string; resolved_at: string | null; mention_targets?: unknown };
-type Entry = { id: number; author_id: string; project_commentary_discussions: Reply[]; verse_id: number; end_verse_id: number | null; kind: string; title: string | null; body: string; body_doc: CommentaryNode | null; commentary_footnotes: Footnote[] };
+type Entry = { id: number; author_id: string; project_commentary_discussions: Reply[]; verse_id: number; end_verse_id: number | null; kind: string; title: string | null; body: string; body_doc: CommentaryNode | null; commentary_footnotes: Footnote[]; updated_at: string };
+type SuggestionRow = { id: number; commentary_id: number; author_id: string; proposed_body: string; proposed_document: CommentaryNode | null };
 type Introduction = { title?: string; body: string; body_doc: CommentaryNode | null };
 const control = accountSecondaryButtonClass;
 const summary = `${control} w-fit max-w-full cursor-pointer list-none py-2 text-left [&::-webkit-details-marker]:hidden`;
@@ -239,7 +242,7 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
   const sectionIds = (sections?.data ?? []).map(({ id }) => id);
   async function loadComments(){
     if(!verseIds.length)return null;
-    const fetch=(mentions:boolean)=>supabase.from("commentaries").select(`id,author_id,verse_id,end_verse_id,kind,title,body,body_doc,commentary_footnotes(sort_order,body),project_commentary_discussions(id,author_id,body,created_at,resolved_at${mentions?",mention_targets":""})`).eq("project_id",project.id).in("verse_id",verseIds).order("sort_order").order("id");
+    const fetch=(mentions:boolean)=>supabase.from("commentaries").select(`id,author_id,verse_id,end_verse_id,kind,title,body,body_doc,updated_at,commentary_footnotes(sort_order,body),project_commentary_discussions(id,author_id,body,created_at,resolved_at${mentions?",mention_targets":""})`).eq("project_id",project.id).in("verse_id",verseIds).order("sort_order").order("id");
     const result=await fetch(true);return result.error&&["42703","PGRST204"].includes(result.error.code)?fetch(false):result;
   }
   const [comments,candidates, translations, translationsNotes, portions, profiles] = await Promise.all([
@@ -250,6 +253,11 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
     supabase.rpc("studio_member_icons", { p_project: project.id }),
   ]);
   const mentionCandidates: MentionTarget[]=!candidates.error&&Array.isArray(candidates.data)?candidates.data.flatMap(value=>parseMentionTargets([value])??[]):[];
+  const noteIds = ((comments?.data ?? []) as unknown as Entry[]).map((entry) => entry.id);
+  const suggestionResult = noteIds.length
+    ? await supabase.from("commentary_suggested_edits").select("id,commentary_id,author_id,proposed_body,proposed_document").eq("project_id", project.id).eq("status", "pending").in("commentary_id", noteIds).order("id")
+    : null;
+  const suggestions = suggestionResult && !suggestionResult.error ? (suggestionResult.data ?? []) as SuggestionRow[] : [];
   const loadedError = [projectIntro, bookIntro, chapterIntro, comments, translations, translationsNotes, portions].some((result) => result?.error) || (articles.error && !fallback);
   const avatarIds = new Map<string, string>((profiles.data ?? []).map((profile: { user_id: string; initials: string }) => [profile.user_id, profile.initials]));
   const panels: Record<string, ReactNode> = {};
@@ -298,6 +306,19 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
             title: entry.title ?? undefined, style: entry.kind, end: verseRows?.find(row => row.id === entry.end_verse_id)?.number,
             footnotes: entry.commentary_footnotes, endChoices, label: "Edit commentary", adminEditConfirmed: entry.author_id !== user.id,
           } : undefined}
+          suggestionEditor={!canEditNote && canSuggestCommentary(access) ? {
+            action: studio, searchArticles, op: "suggest", verse: verseId, targetReference, entry: entry.id, document: doc,
+            draftScope: {accountId:user.id,projectId:project.id,verseId,entryId:entry.id},
+            title: entry.title ?? undefined, style: entry.kind, end: verseRows?.find(row => row.id === entry.end_verse_id)?.number,
+            footnotes: entry.commentary_footnotes, endChoices, label: "Suggest edit",
+          } : undefined}
+          suggestions={<SuggestedEdits verse={verseId} entry={entry.id} actorId={user.id} canReview={canEditNote} action={studio}
+            suggestions={suggestions.filter(item => item.commentary_id === entry.id).map(item => ({
+              id: item.id,
+              authorId: item.author_id,
+              currentText: commentaryPlainText(doc).trim(),
+              proposedText: commentaryPlainText(item.proposed_document ?? commentaryDocument(item.proposed_body)).trim(),
+            }))} />}
           deleteAction={canDeleteNote ? { action: studio, verse: verseId } : undefined}
           replies={(replies.length > 0 || access.allows("add_replies")) && <details data-commentary-thread className="group/thread grid gap-1 border-t border-border-subtle pt-0.5">
             <summary className="flex min-h-11 w-full cursor-pointer list-none items-center gap-1.5 rounded-lg px-2 text-sm text-fg-secondary-elevated hover:bg-surface-elevated focus-visible:outline-2 focus-visible:outline-focus-ring [&::-webkit-details-marker]:hidden" aria-label={`Replies (${replies.length})`} title="Replies">
