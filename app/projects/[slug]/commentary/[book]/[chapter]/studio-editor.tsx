@@ -85,7 +85,7 @@ export function StudioActionForm({ action, children, confirm, reset = false, clo
           onSaved?.();
           showActionToast(result.message);
           if (refreshCommentary) {
-            await refreshCommentary().catch(() => showActionToast("Saved. Reload this page to refresh the commentary.", "error"));
+            await refreshCommentary().catch(() => showActionToast("Saved. Reload this page to refresh the commentary.", "error", { action: { label: "Reload", onClick: () => window.location.reload() } }));
           } else router.refresh();
         } else setState(result);
       } catch { setState({ ok: false, message: "The change could not be saved. Try again." }); }
@@ -411,7 +411,7 @@ function StudioEditorForm({ action, adminEditConfirmed, searchArticles, verse, o
         onResult(result);
         if (result.ok) {
           if (refreshCommentary && !translation) {
-            await refreshCommentary().catch(() => showActionToast("Saved. Reload this page to refresh the commentary.", "error"));
+            await refreshCommentary().catch(() => showActionToast("Saved. Reload this page to refresh the commentary.", "error", { action: { label: "Reload", onClick: () => window.location.reload() } }));
           } else router.refresh();
         }
       } catch { onResult({ ok: false, message: "The change could not be saved. Try again." }); } finally {submitting.current=false;}
