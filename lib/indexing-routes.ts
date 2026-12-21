@@ -1,7 +1,7 @@
 // Prevent indexing all private/auth routes, including redirects and handlers.
 export const nonIndexableRoutes = [
   "/account", "/api", "/app", "/auth", "/invite", "/legal/accept",
-  "/login", "/p", "/projects", "/register", "/settings",
+  "/bookmarks", "/login", "/p", "/projects", "/register", "/settings",
 ] as const;
 
 
