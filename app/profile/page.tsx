@@ -6,7 +6,7 @@ import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { currentPrivacyPublication } from "@/lib/privacy-publication";
 import { currentUser } from "@/lib/supabase/server";
-import { emptyDraft, profileInterests, profilePreview, publicProfileHref, type ProfileDraft } from "@/lib/public-profile";
+import { emptyDraft, profileInterests, publicProfileHref, type ProfileDraft } from "@/lib/public-profile";
 import { accountButtonClass, accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
 import { RedirectSuccessToast } from "@/app/components/action-toast";
 import { StatusNotice } from "@/app/components/status-notice";
@@ -14,12 +14,12 @@ import { Skeleton } from "@/app/components/skeleton";
 import { saveProfileDraft, unpublishProfile } from "./actions";
 import { TraditionFields } from "./tradition-fields";
 import { ProfileForm } from "./profile-form";
-import { ProfileCard } from "./profile-card";
-import { profileLanguages } from "@/lib/profile-options";
+import { siteUrl } from "@/lib/site-url";
+import { ProfileLanguageField } from "./profile-language-field";
 
 export const metadata: Metadata = { title:"Profile · DrashX", robots:{index:false,follow:false} };
 const field = accountControlClass;
-const label = "grid min-w-0 gap-1 text-sm font-medium";
+const label = "grid min-w-0 content-start gap-1 text-sm font-medium";
 const check = "flex min-h-11 min-w-0 items-center gap-2.5 text-sm";
 const section = "min-w-0 rounded-2xl bg-md-surface-container ring-1 ring-border-subtle";
 const summary = "flex min-h-11 cursor-pointer list-none items-center gap-2 px-3 py-2 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-focus-ring [&::-webkit-details-marker]:hidden";
@@ -40,7 +40,6 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
     currentPrivacyPublication(supabase),
   ]);
   const d=draftResult.data??emptyDraft;
-  const preview=profilePreview(d);
   const publicHref = draftResult.error ? null : publicProfileHref(d);
   const errors:Record<string,string> = {
     fields:"Check the length of each field and use a lowercase URL handle.",
@@ -58,6 +57,9 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
 
   const published = Boolean(publicHref);
   const handleHint = "profile-handle-help";
+  const urlPrefix=new URL(siteUrl()).hostname+"/people/";
+  const profileProjectList=(projects.data??[]).map(p=>({id:Number(p.id),title:String(p.title)}));
+  const initialPanel = ["image","language"].includes(query.error??"")?"details":query.error==="website"?"websites":["tradition","projects"].includes(query.error??"")?"visibility":query.error==="privacy"?"privacy":"identity";
   return <main className="mx-auto grid w-full max-w-6xl min-w-0 flex-1 content-start gap-4 px-3 py-5 sm:px-6 sm:py-7">
     <header className="grid gap-2 border-b border-border-subtle pb-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -73,7 +75,7 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
         </div>
         {!draftResult.error && (publicHref
           ? <Link className={accountSecondaryButtonClass} href={publicHref} prefetch={false}><Eye className="size-4" aria-hidden="true" /> View public profile</Link>
-          : <a href="#profile-preview" className={accountSecondaryButtonClass}><Eye className="size-4" aria-hidden="true" /> Preview saved profile</a>)}
+          : <a href="#profile-preview" className={accountSecondaryButtonClass}><Eye className="size-4" aria-hidden="true" /> Live preview</a>)}
       </div>
       <p className="max-w-prose text-sm text-fg-secondary">Edit what others can see. Your account name, email, and project contents stay private.</p>
     </header>
@@ -81,32 +83,36 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
     {query.unpublished==="1" && <RedirectSuccessToast message="Profile unpublished." parameter="unpublished"/>}
     {query.error && errors[query.error] && <StatusNotice tone="error">{errors[query.error]}</StatusNotice>}
     {draftResult.error ? <StatusNotice tone="warning">Profile drafts aren’t available yet.</StatusNotice> :
-      <div className="grid min-w-0 gap-5 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
-        <ProfileForm action={saveProfileDraft}>
-          <section aria-labelledby="identity-heading" className={`${section} grid gap-3 p-3 sm:p-4`}>
-            <h2 id="identity-heading" className="flex items-center gap-2 text-base font-semibold"><UserRound aria-hidden="true" className="size-4" /> Public identity</h2>
+      <ProfileForm action={saveProfileDraft} unpublishAction={unpublishProfile} initial={{...d,search_discoverable:discovery.data?.search_discoverable??false}} projects={profileProjectList}>
+          <details name="profile-panel" open={initialPanel==="identity"} className={`${section} group`}>
+            <summary className={summary}><UserRound aria-hidden="true" className="size-4 shrink-0" /> Public identity <SectionArrow/></summary>
+            <div className="grid min-w-0 gap-3 border-t border-border-subtle p-3 sm:p-4">
             <div className="grid min-w-0 gap-3 sm:grid-cols-2">
               <label className={label}>Display name<input name="public_name" autoComplete="nickname" className={field} defaultValue={d.public_name} maxLength={80}/></label>
-              <label className={label}>Profile handle
-                <input name="handle" aria-describedby={handleHint} className={field} defaultValue={d.handle??""} maxLength={30} placeholder="e.g. austin-writes" autoCapitalize="none"/>
-                <span id={handleHint} className="text-xs font-normal text-fg-secondary-elevated">Part of your public profile link.</span>
+              <label className={label}>Username
+                <span className="flex min-h-12 min-w-0 items-center rounded-lg border border-border-control bg-surface px-3 focus-within:ring-2 focus-within:ring-focus-ring">
+                  <span aria-hidden="true" className="shrink-0 text-xs font-normal text-fg-secondary">{urlPrefix}</span>
+                  <input name="handle" aria-describedby={handleHint} className="min-w-0 flex-1 border-0 bg-transparent py-2 text-base text-fg-primary outline-none" defaultValue={d.handle??""} maxLength={30} placeholder="username" autoCapitalize="none"/>
+                </span>
+                <span id={handleHint} className="text-xs font-normal text-fg-secondary-elevated">Your profile address: {urlPrefix}username</span>
               </label>
             </div>
             <label className={label}>Bio<textarea name="bio" className={`${field} py-2`} defaultValue={d.bio} maxLength={2000} rows={3}/></label>
-          </section>
-          <section aria-labelledby="privacy-heading" className={`${section} grid gap-1 p-3 sm:p-4`}>
-            <h2 id="privacy-heading" className="flex items-center gap-2 text-base font-semibold"><Shield aria-hidden="true" className="size-4" /> Privacy</h2>
+            </div>
+          </details>
+          <details name="profile-panel" open={initialPanel==="privacy"} className={`${section} group`}>
+            <summary className={summary}><Shield aria-hidden="true" className="size-4 shrink-0" /> Privacy <SectionArrow/></summary>
+            <div className="grid gap-1 border-t border-border-subtle p-3 sm:p-4">
             <label className={`${check} font-medium`}>{privacy && <input type="hidden" name="profile_privacy_version" value={privacy.version}/>}<input type="checkbox" name="published" defaultChecked={d.published}/> Publish profile</label>
             {!discovery.error && <label className={check}><input type="checkbox" name="search_discoverable" defaultChecked={discovery.data?.search_discoverable ?? false}/> Show my published profile in search</label>}
             <p className="text-sm text-fg-secondary-elevated">If published, anyone with the link can see your public fields. Saving applies these choices.</p>
-          </section>
-          <details id="profile-more" open={["image","language"].includes(query.error??"") || undefined} className={`${section} group`}>
+            </div>
+          </details>
+          <details name="profile-panel" id="profile-more" open={initialPanel==="details"} className={`${section} group`}>
             <summary className={summary}><Pencil aria-hidden="true" className="size-4 shrink-0" /> More profile details <SectionArrow /></summary>
             <div className="grid min-w-0 gap-3 border-t border-border-subtle px-3 py-3 sm:grid-cols-2 sm:px-4">
               <label className={label}>Status update<input name="status" className={field} defaultValue={d.status} maxLength={160}/></label>
-              <label className={label}>Primary language<select name="primary_language" className={field} defaultValue={d.primary_language}>
-                <option value="">Prefer not to say</option>{profileLanguages.map(([code,name])=><option key={code} value={code}>{name}</option>)}
-              </select></label>
+              <ProfileLanguageField initial={d.primary_language}/>
               <label className={`${label} sm:col-span-2`}>Profile image
                 <input name="image" type="file" accept="image/jpeg,image/png,image/webp" className={`${field} py-2`}/>
                 <span className="text-xs font-normal text-fg-secondary-elevated">JPEG, PNG, or WebP under 700 KB. Photo metadata is removed.</span>
@@ -114,7 +120,7 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
               {d.image_data && <label className={check}><input type="checkbox" name="remove_image"/> Remove image</label>}
             </div>
           </details>
-          <details open={query.error==="website" || undefined} className={`${section} group`}>
+          <details name="profile-panel" open={initialPanel==="websites"} className={`${section} group`}>
             <summary className={summary}><Link2 aria-hidden="true" className="size-4 shrink-0" /> Websites <SectionArrow /></summary>
             <div className="grid min-w-0 gap-3 border-t border-border-subtle px-3 py-3 sm:grid-cols-2 sm:px-4">
               <label className={label}>Author website<input name="author_url" type="url" placeholder="https://" className={field} defaultValue={d.author_url} maxLength={300}/></label>
@@ -122,7 +128,7 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
               <label className={label}>Organization website<input name="organization_url" type="url" placeholder="https://" className={field} defaultValue={d.organization_url} maxLength={300}/></label>
             </div>
           </details>
-          <details open={["tradition","projects"].includes(query.error??"") || undefined} className={`${section} group`}>
+          <details name="profile-panel" open={initialPanel==="visibility"} className={`${section} group`}>
             <summary className={summary}><Shield aria-hidden="true" className="size-4 shrink-0" /> Religion and project visibility <SectionArrow /></summary>
             <div className="grid min-w-0 gap-3 border-t border-border-subtle px-3 py-3 sm:px-4">
               <TraditionFields religion={d.religion} denomination={d.denomination} showReligion={d.show_religion} showDenomination={d.show_denomination}/>
@@ -134,7 +140,7 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
               </fieldset>
             </div>
           </details>
-          <details className={`${section} group`}>
+          <details name="profile-panel" className={`${section} group`}>
             <summary className={summary}><Heart aria-hidden="true" className="size-4 shrink-0" /> Areas of interest <SectionArrow /></summary>
             <fieldset className="grid min-w-0 gap-x-3 border-t border-border-subtle px-3 py-2 sm:grid-cols-2 sm:px-4">
               <legend className="sr-only">Areas of interest</legend>
@@ -143,20 +149,9 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
           </details>
           <div className="flex flex-wrap items-center gap-2">
             <button type="submit" className={accountButtonClass}><Save aria-hidden="true" className="size-4" /> Save profile</button>
-            <a href="#profile-preview" className="inline-flex min-h-11 items-center rounded-full px-3 text-sm font-medium text-fg-secondary focus-visible:outline-2 focus-visible:outline-focus-ring lg:hidden">Preview saved profile</a>
+            <a href="#profile-preview" className="inline-flex min-h-11 items-center rounded-full px-3 text-sm font-medium text-fg-secondary focus-visible:outline-2 focus-visible:outline-focus-ring lg:hidden">Live preview</a>
           </div>
-        </ProfileForm>
-        <aside id="profile-preview" aria-labelledby="preview-heading" className="grid min-w-0 scroll-mt-28 content-start gap-3 lg:sticky lg:top-[calc(var(--site-header-height,5rem)+1rem)] lg:self-start">
-          <div>
-            <h2 id="preview-heading" className="flex items-center gap-2 text-base font-semibold"><Eye aria-hidden="true" className="size-4" /> Saved preview</h2>
-            <p className="text-sm text-fg-secondary">Unsaved changes aren’t shown here.</p>
-          </div>
-          <ProfileCard preview={preview}/>
-          {d.published && <form action={unpublishProfile}>
-            <button type="submit" className={accountSecondaryButtonClass}><LockKeyhole aria-hidden="true" className="size-4" /> Unpublish profile</button>
-          </form>}
-        </aside>
-      </div>}
+      </ProfileForm>}
     </main>;
 }
 

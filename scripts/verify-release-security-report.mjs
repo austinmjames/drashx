@@ -1,0 +1,13 @@
+import assert from "node:assert/strict";
+import {dependencyGate,secretGate} from "../lib/release-security-report.mjs";
+const report={auditReportVersion:2,metadata:{vulnerabilities:{info:0,low:1,moderate:2,high:3,critical:0}}};
+assert.equal(dependencyGate(report).passed,true);
+assert.equal(dependencyGate({...report,error:{code:"OFFLINE"}}).passed,false);
+assert.equal(dependencyGate({}).passed,false);
+assert.equal(dependencyGate({...report,metadata:{vulnerabilities:{...report.metadata.vulnerabilities,critical:1}}}).passed,false);
+assert.equal(dependencyGate({...report,metadata:{vulnerabilities:{...report.metadata.vulnerabilities,critical:"0"}}}).passed,false);
+assert.deepEqual(secretGate([],0),{passed:true,findings:0});
+assert.equal(secretGate([],2).passed,false);assert.equal(secretGate(null,0).passed,false);
+const hidden=secretGate([{Secret:"fixture-secret-do-not-print"}],1);
+assert.equal(hidden.passed,false);assert(!JSON.stringify(hidden).includes("fixture-secret"));
+console.log("Security report gates fail closed on missing scans, errors, critical dependencies and secret findings; raw secrets never printed.");

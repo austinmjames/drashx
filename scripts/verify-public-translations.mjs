@@ -1,3 +1,9 @@
+import {documentBySlug,documentBody} from "../lib/legal.ts";
+import {reviewedAnalyticsPublication as notice,reviewedAnalyticsDisclosure as disclosure} from "../lib/analytics-policy-manifest.mjs";
+const legacy=documentBySlug("privacy");
+const current={...legacy,version:notice.version,publishedAt:notice.publishedAt,title:notice.title,sections:legacy.sections.map(x=>x.heading==="Cookies and analytics"?{...x,paragraphs:["A Supabase cookie is necessary to keep you signed in.",disclosure]}:x)};
+const fixturePublication=[{slug:"privacy",version:notice.version,published_at:notice.publishedAt,title:notice.title,body:documentBody(current),requires_acceptance:true}];
+import {selectMenuValue,readMenuValue} from "./select-menu-test-helper.mjs";
 // Real reader and public API against disposable two-edition Supabase fixtures.
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
@@ -21,7 +27,8 @@ const fixture = createServer((req, res) => {
     res.writeHead(status, { "Content-Type": "application/json" }).end(JSON.stringify(data));
   }
   if (entity === "user") return send(user);
-  if (entity === "legal_acceptances") return send(["terms", "privacy", "acceptable-use"].map(slug => ({ slug, version: slug === "privacy" ? "2026-12-15.1" : "2026-12-14.2" })));
+  if (entity === "legal_documents")return send(fixturePublication);
+  if (entity === "legal_acceptances") return send(["terms", "privacy", "acceptable-use"].map(slug => ({ slug, version: slug === "privacy" ? notice.version : "2026-12-14.2" })));
   if (entity === "profiles") return send([{ id: userId, full_name: "Fixture", details_prompted_at: "2026-01-01", reader_prefs: null }]);
   if (entity === "projects") return send([project]);
   if (entity === "project_members") return send([{ role: "owner", user_id: userId, project_id: project.id }]);
@@ -147,15 +154,15 @@ try {
     await hebrew.waitFor();
     assert.equal(await vowels.getAttribute("aria-checked"), "false");
     assert.equal(await cantillation.getAttribute("aria-checked"), "false");
-    assert.equal(await selector.inputValue(), "");
-    await selector.selectOption("asv");
+    assert.equal(await readMenuValue(selector), "");
+    await selectMenuValue(selector,"asv");
     assert.equal(await languages.getByRole("button", { name: "Both", exact: true }).getAttribute("aria-pressed"), "true");
     await panel.getByRole("button", { name: "Close options" }).click();
     await verse(1, 1).getByText(genesis.verses[0].publicTranslationTexts.asv, { exact: true }).waitFor();
     if (isProject) await verse(1, 1).getByText("My project revision", { exact: true }).waitFor();
     await open();
-    assert.equal(await selector.inputValue(), "asv");
-    await selector.selectOption("second");
+    assert.equal(await readMenuValue(selector), "asv");
+    await selectMenuValue(selector,"second");
     await panel.getByRole("button", { name: "Close options" }).click();
     await verse(1, 3).getByText("Alternate genesis 1, verse 3", { exact: true }).waitFor();
     await verse(1, 2).getByText("Base genesis 1, verse 2", { exact: true }).waitFor();
@@ -169,7 +176,7 @@ try {
       await verse(1, 1).getByText("Edited", { exact: true }).waitFor();
       if (!mobile) {
         await verse(1, 3).getByRole("button", { name: "Edit translation for Genesis 1:3", exact: true }).click();
-        assert.equal(await verse(1, 3).getByRole("textbox", { name: "English translation", exact: true }).inputValue(),
+        assert.equal(await verse(1, 3).getByRole("textbox", { name: "English translation", exact: true }).evaluate(el=>el instanceof HTMLTextAreaElement?el.value:el.textContent?.trim()),
           "Base genesis 1, verse 3");
       }
       await page.goto(`${base}${path}/1`);
@@ -183,8 +190,8 @@ try {
     await page.goto(`${base}${path}/2`);
     await verse(2, 1).getByText("Alternate genesis 2, verse 1", { exact: true }).waitFor();
     await open();
-    assert.equal(await selector.inputValue(), "second");
-    await selector.selectOption("");
+    assert.equal(await readMenuValue(selector), "second");
+    await selectMenuValue(selector,"");
     await panel.getByRole("button", { name: "Close options" }).click();
     await verse(2, 1).getByText("Base genesis 2, verse 1", { exact: true }).waitFor();
 
@@ -194,7 +201,7 @@ try {
     await page.goto(base + unrelated);
     await page.getByPlaceholder("Matthew 1", { exact: true }).waitFor();
     await open();
-    await selector.locator("option[value=asv]").waitFor({ state: "attached" });
+    await panel.locator("select[aria-label] option[value=asv]").waitFor({ state: "attached" });
     assert.equal(await panel.getByRole("option", { name: "Second English (fixture)" }).count(), 0);
     const greek = panel.getByRole("group", { name: "Languages", exact: true });
     await greek.getByRole("button", { name: "Original", exact: true }).click();

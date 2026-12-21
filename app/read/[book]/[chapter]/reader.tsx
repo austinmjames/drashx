@@ -6,6 +6,7 @@ import { displayedVerseAddresses, projectVerseLabel, resolvesEnglishNumbering, v
 import { readerPositionAge, readerPositionAnchor, serializeReaderPosition } from "@/lib/reader-resume";
 import { sameReaderCollection } from "@/lib/library";
 import { StatusNotice } from "@/app/components/status-notice";
+import { pageTitleRowClass } from "@/app/components/page-back-link";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { PROJECT_READER_SELECTION, READER_VISIBLE_REFERENCE, projectPassageHref, publicPassageHref } from "@/lib/project-passage";
 import { ChapterArticleActions, VerseCard, useChapterRegistration } from "@/app/projects/[slug]/commentary/[book]/[chapter]/studio-shell";
@@ -32,23 +33,24 @@ const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayout
 
 const toolbarButton =
   "inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-md-secondary-container px-4 text-sm font-medium text-md-on-secondary-container hover:bg-md-tonal-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring";
+const chapterNavigationButton =
+  "inline-flex size-11 shrink-0 items-center justify-center rounded-full text-fg-secondary hover:bg-md-tonal-hover hover:text-fg-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring";
 
-function PublicChapterLinks({ chapter }: { chapter: ReaderChapter }) {
+function PublicChapterLinks({ chapter, naming }: { chapter: ReaderChapter; naming: ReaderNaming }) {
   const renderLink = (target: ChapterPointer, direction: "prev" | "next") => {
     const Icon = direction === "prev" ? ChevronLeft : ChevronRight;
+    const label = `${direction === "prev" ? "Previous" : "Next"} chapter: ${readerBookName(naming,target.slug,target.title)} ${target.chapter}`;
     return (
       <Link href={publicPassageHref(target.slug, target.chapter)} rel={direction} prefetch={false}
-        className={`${toolbarButton} min-w-11 max-w-full text-start`}>
-        {direction === "prev" && <Icon aria-hidden="true" className="size-4 shrink-0" />}
-        <span><span className="sr-only">{direction === "prev" ? "Previous chapter: " : "Next chapter: "}</span>{target.title} {target.chapter}</span>
-        {direction === "next" && <Icon aria-hidden="true" className="size-4 shrink-0" />}
+        aria-label={label} title={label} className={chapterNavigationButton}>
+        <Icon aria-hidden="true" className="size-5" />
       </Link>
     );
   };
 
   if (!chapter.prev && !chapter.next) return null;
   return (
-    <nav aria-label={`Chapters around ${chapter.title} ${chapter.chapter}`} className="mt-2 flex flex-wrap gap-2">
+    <nav aria-label={`Chapters around ${readerBookName(naming,chapter.slug,chapter.title)} ${chapter.chapter}`} className="flex shrink-0 items-center gap-1">
       {chapter.prev && renderLink(chapter.prev, "prev")}
       {chapter.next && renderLink(chapter.next, "next")}
     </nav>
@@ -416,12 +418,14 @@ export function Reader({
             <header id={showArticleActions ? `introductions-${chapter.slug}-${chapter.chapter}` : undefined}
               className="mb-4 scroll-mt-[calc(var(--site-header-height,7.5625rem)+1rem)] md:scroll-mt-[calc(var(--site-header-height,4.3125rem)+1rem)]">
               {chapter.chapter === 1 && <p className="text-xs font-semibold tracking-[0.12em] uppercase text-fg-secondary">{chapter.direction === "rtl" ? hebrewBibleName(naming) : chapter.workTitle}</p>}
-              <div className="flex min-w-0 items-center gap-2">
-                <Heading className="min-w-0 font-display text-3xl leading-tight font-semibold tracking-tight [overflow-wrap:anywhere]">{chapterLabel}</Heading>
-                {showArticleActions && <ChapterArticleActions chapter={key} label={chapterLabel} />}
+              <div className={`${pageTitleRowClass} justify-between`}>
+                <div className="flex min-w-0 flex-1 items-center gap-2">
+                  <Heading className="min-w-0 flex-1 font-display text-3xl leading-tight font-semibold tracking-tight [overflow-wrap:anywhere]">{chapterLabel}</Heading>
+                  {showArticleActions && <ChapterArticleActions chapter={key} label={chapterLabel} />}
+                </div>
+                {!project && first && <PublicChapterLinks chapter={chapter} naming={naming} />}
               </div>
               {alternate && <p className="mt-1 text-xs text-fg-secondary">{verseNumberingName(numbering)}</p>}
-              {!project && first && <PublicChapterLinks chapter={chapter} />}
             </header>
             {!showArticleActions && (first ? introduction : extra?.fallbackIntro)}
             {extra?.notice && <StatusNotice tone="warning">{extra.notice}</StatusNotice>}

@@ -1,6 +1,8 @@
 "use client";
 
 import { ExportCreditsFields } from "./credits-fields";
+import { SelectMenu } from "@/app/components/select-menu";
+import { ExportLanguageLayout } from "./language-layout-controls";
 import { BookLayoutPreview } from "./book-layout-preview";
 import { ExportBookSelection } from "./book-selection";
 import type { BookChoiceNode } from "@/app/projects/new/project-book-taxonomy";
@@ -14,7 +16,7 @@ import { showActionToast } from "@/app/components/action-toast";
 import { Skeleton } from "@/app/components/skeleton";
 import { KDP_HARDCOVER_TRIMS } from "@/lib/print";
 import { exportLastChapter, VERSE_NUMBERINGS, verseNumberingName, type VerseNumbering } from "@/lib/verse-numbering";
-import { effectiveVerseLayout, VERSE_LAYOUTS, type ExportBook, type ExportOptions, type VerseLayout } from "@/lib/project-export-options";
+import { effectiveVerseLayout, type ExportBook, type ExportOptions } from "@/lib/project-export-options";
 import { displayExportBook, type ExportBookCoverage } from "@/lib/export-book-picker";
 import { type ReaderNaming } from "@/lib/reader-names";
 import { legacyExportCredits, parseExportCredits } from "@/lib/export-credits";
@@ -28,7 +30,6 @@ const fields = "grid min-w-0 gap-3 sm:grid-cols-2 2xl:grid-cols-3";
 const field = "grid min-w-0 content-start gap-1 text-sm font-medium";
 type Step = "books" | "articles" | "text" | "layout" | "pages" | "credits";
 const flagLabels = [
-  ["original","Original language"], ["translation","English translation and footnotes"],
   ["commentary","Commentary and footnotes"], ["annotatedOnly","Only verses with commentary"],
   ["sidenotes","Sidenotes"], ["front","Front matter"], ["back","Back matter"],
 ] as const;
@@ -65,13 +66,10 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
   taxonomy:BookChoiceNode[]; coverage:ExportBookCoverage|null; readerNaming:ReaderNaming; canEdit:boolean; endpoint:string; articlePicker?:{rows:ExportArticle[];referencesComplete:boolean}|null;
 }) {
   const numberingId = useId();
-  const placementId = useId();
   const [values,setValues] = useState(options);
   const [active, setActive] = useState<Step | null>("books");
   const selectedArticleCount = articlePicker?.rows.filter(article=>!values.excludedArticles?.includes(article.key)).length;
-  const bothLanguages = values.original && values.translation;
   const verseLayout = effectiveVerseLayout(values);
-  const facing = verseLayout==="original-left"||verseLayout==="translation-left";
   const naming = values.bookNaming ?? readerNaming;
   const credits = values.credits ?? legacyExportCredits(values.fields);
   const validCredits = parseExportCredits(credits) !== null;
@@ -133,28 +131,21 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
       <fieldset disabled={!!pending} aria-busy={pending === "save"} className="grid min-w-0 gap-2">
         <ExportSection label="Books to export" icon={BookOpen} detail={values.range==="project"?`${values.bookIds.length} selected`:undefined} open={active==="books"} onToggle={show("books")}>
           <div className={fields}>
-            <label className={field}>Export range
-              <select className={input} value={values.range} onChange={e=>set("range",e.target.value as ExportOptions["range"])}>
-                <option value="project">Selected books</option><option value="book">One book</option><option value="chapters">Chapter range</option>
-              </select>
-            </label>
-            <label className={field}>Book names
-              <select className={input} value={values.bookNaming??"reader"} onChange={event=>{
-                const value=event.target.value as ReaderNaming | "reader";
-                set("bookNaming",value==="reader"?undefined:value);
-              }}>
-                <option value="reader">Use reader settings</option>
-                <option value="christian">Christian · Old Testament</option>
-                <option value="jewish">Jewish · Tanakh</option>
-                <option value="neutral">Neutral · Hebrew Bible</option>
-              </select>
-            </label>
-            {values.range !== "project" && <label className={field}>Book
-              <select className={input} value={book?.id??0} onChange={e=>{const id=Number(e.target.value);setValues(v=>({...v,book:id,start:1,end:1}));setMessage("");}}>
-                <option value={0}>Choose a book</option>
-                {books.map(b=><option key={b.id} value={b.id}>{displayExportBook(b,naming)}</option>)}
-              </select>
-            </label>}
+            <div className={field}><span>Export range</span>
+              <SelectMenu fullWidth label="Export range" value={values.range}
+                options={[{value:"project",label:"Selected books"},{value:"book",label:"One book"},{value:"chapters",label:"Chapter range"}] as const}
+                onChange={value=>set("range",value)}/>
+            </div>
+            <div className={field}><span>Book names</span>
+              <SelectMenu fullWidth label="Book names" value={values.bookNaming??"reader"}
+                options={[{value:"reader",label:"Use reader settings"},{value:"christian",label:"Christian · Old Testament"},{value:"jewish",label:"Jewish · Tanakh"},{value:"neutral",label:"Neutral · Hebrew Bible"}] as const}
+                onChange={value=>set("bookNaming",value==="reader"?undefined:value)}/>
+            </div>
+            {values.range !== "project" && <div className={field}><span>Book</span>
+              <SelectMenu fullWidth label="Book" value={String(book?.id??0)}
+                options={[{value:"0",label:"Choose a book"},...books.map(b=>({value:String(b.id),label:displayExportBook(b,naming)}))]}
+                onChange={value=>{setValues(v=>({...v,book:Number(value),start:1,end:1}));setMessage("");}}/>
+            </div>}
             {values.range === "chapters" && book && <>
               <label className={field}>First chapter<input className={input} type="number" min="1" max={maxChapter} value={values.start||""} onChange={e=>set("start",Number(e.target.value))}/></label>
               <label className={field}>Last chapter<input className={input} type="number" min="1" max={maxChapter} value={values.end||""} onChange={e=>set("end",Number(e.target.value))}/></label>
@@ -170,39 +161,28 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
         <ExportSection label="Text settings" icon={Languages} open={active==="text"} onToggle={show("text")}>
           <div className={fields}>
             <div className={field}>
-              <label htmlFor={numberingId}>Verse numbering</label>
-              <select id={numberingId} className={input} value={values.numbering??"project"} aria-describedby={`${numberingId}-help`}
-                onChange={event=>set("numbering",event.target.value as ExportOptions["numbering"])}>
-                <option value="project">Use project setting</option>
-                {VERSE_NUMBERINGS.map(option=><option key={option.value} value={option.value}>{option.label}</option>)}
-              </select>
+              <span>Verse numbering</span>
+              <SelectMenu fullWidth label="Verse numbering" value={values.numbering??"project"} descriptionId={`${numberingId}-help`}
+                options={[{value:"project",label:"Use project setting"},...VERSE_NUMBERINGS] as const}
+                onChange={value=>set("numbering",value)}/>
               <span id={`${numberingId}-help`} className="text-xs font-normal text-fg-secondary">Project: {verseNumberingName(projectNumbering)}. Chapter ranges follow this setting.</span>
             </div>
-            {selectedArticleCount !== 0 && <label className={field}>Article placement
-              <select className={input} value={values.articlePlacement} aria-describedby="article-placement-help"
-                onChange={e=>set("articlePlacement",e.target.value==="separate"?"separate":"inline")}>
-                <option value="inline">Inline with chapter text</option><option value="separate">Separate pages</option>
-              </select>
+            {selectedArticleCount !== 0 && <div className={field}><span>Article placement</span>
+              <SelectMenu fullWidth label="Article placement" value={values.articlePlacement} descriptionId="article-placement-help"
+                options={[{value:"inline",label:"Inline with chapter text"},{value:"separate",label:"Separate pages"}] as const}
+                onChange={value=>set("articlePlacement",value)}/>
               <small id="article-placement-help" className="font-normal text-fg-secondary">Project articles stay in the front matter.</small>
-            </label>}
+            </div>}
           </div>
         </ExportSection>
         <ExportSection label="Book Layout" icon={PanelsTopLeft} open={active==="layout"} onToggle={show("layout")}>
-          {bothLanguages && <div className={`${field} sm:max-w-md`}>
-            <label htmlFor={placementId}>Language placement</label>
-            <select id={placementId} aria-describedby={facing?`${placementId}-help`:undefined} className={input} value={verseLayout} onChange={e=>{
-              const chosen=e.target.value as VerseLayout;
-              setValues(before=>({...before,verseLayout:chosen,verseColumns:chosen==="parallel"?2:1}));
-              setMessage("");
-            }}>
-              {VERSE_LAYOUTS.map(layout=><option key={layout.value} value={layout.value}>{layout.label}</option>)}
-            </select>
-            {facing && <small id={`${placementId}-help`} className="font-normal text-fg-secondary">The two languages share the same passage across facing pages. Enabled commentary, footnotes, and sidenotes print on both pages.</small>}
-          </div>}
           <BookLayoutPreview original={values.original} translation={values.translation} commentary={values.commentary}
             front={values.front} back={values.back} appendix={values.back}
             sidenotes={values.commentary&&values.sidenotes} commentaryColumns={values.commentaryColumns}
             footnoteColumns={values.footnoteColumns} verseLayout={verseLayout} originalDirection={originalDirection}/>
+          <ExportLanguageLayout original={values.original} translation={values.translation} commentary={values.commentary} layout={verseLayout}
+            onTextChange={(original,translation)=>{setValues(before=>({...before,original,translation}));setMessage("");}}
+            onLayoutChange={chosen=>{setValues(before=>({...before,verseLayout:chosen,verseColumns:chosen==="parallel"?2:1}));setMessage("");}}/>
           <div className={fields}>
             {flagLabels.filter(([key])=>values.commentary || (key!=="annotatedOnly"&&key!=="sidenotes")).map(([key,label])=>{
               const help=layoutHelp[key];
@@ -217,26 +197,24 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
             })}
           </div>
           <div className={fields}>
-            <label className={field}>Trim size
-              <select className={input} value={values.trim} onChange={e=>set("trim",Number(e.target.value))}>
-                {KDP_HARDCOVER_TRIMS.map((trim,i)=><option key={i} value={i}>{trim.widthIn} × {trim.heightIn} in</option>)}
-              </select>
-            </label>
-            <label className={field}>No-bleed margins
-              <select className={input} value={values.margins} onChange={e=>set("margins",e.target.value as ExportOptions["margins"])}>
-                <option value="standard">Standard</option><option value="minimal">Minimal</option>
-              </select>
-            </label>
-            {values.commentary&&<label className={field}>Commentary columns
-              <select className={input} value={values.commentaryColumns} onChange={e=>set("commentaryColumns",Number(e.target.value) as 1|2)}>
-                <option value={1}>One</option><option value={2}>Two</option>
-              </select>
-            </label>}
-            {(values.translation||values.commentary||values.front||values.back)&&<label className={field}>Footnote columns
-              <select className={input} value={values.footnoteColumns} onChange={e=>set("footnoteColumns",Number(e.target.value) as 1|2)}>
-                <option value={1}>One</option><option value={2}>Two</option>
-              </select>
-            </label>}
+            <div className={field}><span>Trim size</span>
+              <SelectMenu fullWidth label="Trim size" value={String(values.trim)}
+                options={KDP_HARDCOVER_TRIMS.map((trim,i)=>({value:String(i),label:`${trim.widthIn} × ${trim.heightIn} in`}))}
+                onChange={value=>set("trim",Number(value))}/>
+            </div>
+            <div className={field}><span>No-bleed margins</span>
+              <SelectMenu fullWidth label="No-bleed margins" value={values.margins}
+                options={[{value:"standard",label:"Standard"},{value:"minimal",label:"Minimal"}] as const}
+                onChange={value=>set("margins",value)}/>
+            </div>
+            {values.commentary&&<div className={field}><span>Commentary columns</span>
+              <SelectMenu fullWidth label="Commentary columns" value={String(values.commentaryColumns)}
+                options={[{value:"1",label:"One"},{value:"2",label:"Two"}]} onChange={value=>set("commentaryColumns",Number(value) as 1|2)}/>
+            </div>}
+            {(values.translation||values.commentary||values.front||values.back)&&<div className={field}><span>Footnote columns</span>
+              <SelectMenu fullWidth label="Footnote columns" value={String(values.footnoteColumns)}
+                options={[{value:"1",label:"One"},{value:"2",label:"Two"}]} onChange={value=>set("footnoteColumns",Number(value) as 1|2)}/>
+            </div>}
           </div>
         </ExportSection>
         <ExportSection label="Title and copyright" icon={FileText} open={active==="pages"} onToggle={show("pages")}>

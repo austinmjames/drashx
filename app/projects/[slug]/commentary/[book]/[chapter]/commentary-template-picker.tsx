@@ -2,7 +2,8 @@
 
 import { ChevronDown, LayoutTemplate } from "lucide-react";
 import { useId, useRef, useState } from "react";
-import { accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
+import { accountSecondaryButtonClass } from "@/app/components/account-fields";
+import { SelectMenu } from "@/app/components/select-menu";
 import { commentaryTemplates } from "@/lib/commentary-templates";
 
 export function CommentaryTemplatePicker({ insert }: { insert: (id: string) => boolean }) {
@@ -27,12 +28,9 @@ export function CommentaryTemplatePicker({ insert }: { insert: (id: string) => b
       <ChevronDown aria-hidden="true" className="size-4 group-open:rotate-180" />
     </summary>
     <div className="mt-2 grid min-w-0 gap-2 rounded-xl bg-surface-elevated p-3">
-      <label className="grid min-w-0 gap-1 text-sm font-medium">Commentary template
-        <select value={template.id} onChange={event => { event.stopPropagation(); setSelected(event.target.value); }}
-          className={accountControlClass} aria-describedby={help}>
-          {commentaryTemplates.map(item => <option key={item.id} value={item.id}>{item.title}</option>)}
-        </select>
-      </label>
+      <div className="grid min-w-0 gap-1 text-sm font-medium"><span>Commentary template</span>
+        <SelectMenu label="Commentary template" fullWidth value={template.id} descriptionId={help} options={commentaryTemplates.map(item=>({value:item.id,label:item.title}))} onChange={setSelected}/>
+      </div>
       <p id={help} className="text-sm text-fg-secondary">{template.summary} Adds an outline below your draft.</p>
       <button type="button" className={`${accountSecondaryButtonClass} w-fit`} onClick={() => { if (insert(template.id)) close(); }}>
         Add outline

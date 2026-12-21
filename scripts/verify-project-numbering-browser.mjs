@@ -1,3 +1,9 @@
+import {documentBySlug,documentBody} from "../lib/legal.ts";
+import {reviewedAnalyticsPublication as notice,reviewedAnalyticsDisclosure as disclosure} from "../lib/analytics-policy-manifest.mjs";
+const legacy=documentBySlug("privacy");
+const current={...legacy,version:notice.version,publishedAt:notice.publishedAt,title:notice.title,sections:legacy.sections.map(x=>x.heading==="Cookies and analytics"?{...x,paragraphs:["A Supabase cookie is necessary to keep you signed in.",disclosure]}:x)};
+const fixturePublication=[{slug:"privacy",version:notice.version,published_at:notice.publishedAt,title:notice.title,body:documentBody(current),requires_acceptance:true}];
+import {selectMenuValue,readMenuValue} from "./select-menu-test-helper.mjs";
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
 import { spawn } from "node:child_process";
@@ -39,7 +45,8 @@ const api=createServer(async(req,res)=>{
   switch(path.pathname.split("/").at(-1)){
     case "user": return accounts[id]?send(makeUser(id)):send({message:"Not signed in"},401);
     case "profiles": return send(accounts[id]?[{id,full_name:"Fixture Account",details_prompted_at:"2026-01-01"}]:[]);
-    case "legal_acceptances": return send(["terms","privacy","acceptable-use"].map(slug=>({slug,version:slug==="privacy"?"2026-12-15.1":"2026-12-14.2"})));
+    case "legal_documents": return send(fixturePublication);
+    case "legal_acceptances": return send(["terms","privacy","acceptable-use"].map(slug=>({slug,version:slug==="privacy"?notice.version:"2026-12-14.2"})));
     case "public_profile_drafts": return send(accounts[id]?[{religion:accounts[id],search_discoverable:false}]:[]);
     case "project_members": return send(authorized?[{project_id:10,user_id:id,role}]:[]);
     case "projects": return send(authorized?[project]:[]);
@@ -105,12 +112,12 @@ try {
     await phone.goto(base+"/projects/search-fixture?tab=settings");
     const control=phone.getByRole("combobox",{name:"Verse numbering"});
     await control.waitFor();
-    assert.equal(await control.inputValue(),"hebrew");
-    await control.selectOption("english");
+    assert.equal(await readMenuValue(control),"hebrew");
+    await selectMenuValue(control,"english");
     await phone.getByRole("button",{name:"Save verse numbering"}).tap();
     await phone.getByText("Verse numbering saved.",{exact:true}).waitFor();
     assert.equal(numbering,"english");
-    assert.equal(await control.inputValue(),"english");
+    assert.equal(await readMenuValue(control),"english");
     const canonical=base+"/projects/search-fixture/commentary/joel/3?v=1#verse-number-1";
     await phone.goto(canonical);
     const search=phone.getByRole("combobox",{name:"Search DrashX"});
@@ -118,7 +125,9 @@ try {
     await phone.getByPlaceholder("Yoel 2",{exact:true}).waitFor();
     const verse=phone.locator("article[id='Joel.3.1']").getByRole("button",{name:"Open commentary for Yoel 2:28",exact:true});
     await phone.locator("article[id='Joel.3.1']").getByRole("button",{name:"Edit translation for Yoel 2:28",exact:true}).waitFor();
-    assert(await verse.evaluate(button=>button.offsetWidth>=44&&button.offsetHeight>=44));
+    await verse.waitFor();
+    const targetSize=await verse.evaluate(button=>({width:button.offsetWidth,height:button.offsetHeight,rootFont:getComputedStyle(document.documentElement).fontSize}));
+    assert(targetSize.width>=44&&targetSize.height>=44,`Commentary target size: ${JSON.stringify(targetSize)}`);
     await verse.tap();
     const dialog=phone.getByRole("dialog",{name:"Commentary"});
     await dialog.getByRole("heading",{name:"Yoel 2:28",exact:true}).waitFor();
@@ -130,7 +139,7 @@ try {
     await search.press("ArrowDown");
     await search.press("Enter");
     await phone.waitForURL(/joel\/3\?v=1#verse-number-1$/);
-    const read=phone.getByRole("navigation",{name:"Mobile navigation"}).getByRole("button",{name:"Read",exact:true});
+    const read=phone.getByRole("button",{name:"Browse books",exact:true});
     await read.tap();
     const picker=phone.getByRole("dialog");
     await picker.getByRole("button",{name:"Tanakh",exact:true}).tap();
@@ -145,20 +154,21 @@ try {
     const viewer=await browser.newContext({viewport:{width:1280,height:900}});
     await viewer.addCookies([{name:"sb-127-auth-token",value:session(christian),url:base}]);
     const desktop=await viewer.newPage();desktop.setDefaultTimeout(18000);
-    await desktop.goto(base+"/projects/search-fixture");
+    await desktop.goto(base+"/projects/search-fixture?tab=settings");
     await desktop.getByText("Standard English Bible numbering",{exact:true}).waitFor();
     assert.equal(await desktop.getByRole("button",{name:"Save verse numbering"}).count(),0);
     await desktop.goto(canonical);
     await desktop.getByPlaceholder("Joel 2",{exact:true}).waitFor();
     await desktop.locator("article[id='Joel.3.1']").getByRole("button",{name:"Open commentary for Joel 2:28",exact:true}).waitFor();
     await desktop.goto(base+"/projects/search-fixture/export");
-    const exportNumbering=desktop.getByRole("combobox",{name:/^Verse numbering/});
-    await exportNumbering.waitFor().catch(async error => {console.error(await desktop.locator("main").innerText());throw error;});
-    assert.equal(await exportNumbering.inputValue(),"project");
-    await desktop.getByRole("combobox",{name:/^Range/}).selectOption("chapters");
-    await desktop.getByRole("combobox",{name:/^Book$/}).selectOption("1");
+    await selectMenuValue(desktop.getByRole("combobox",{name:"Export range",exact:true}),"chapters");
+    await selectMenuValue(desktop.getByRole("combobox",{name:"Book",exact:true}),"1");
     await desktop.getByLabel("First chapter").fill("2");
     await desktop.getByLabel("Last chapter").fill("2");
+    await desktop.getByText("Text settings",{exact:true}).click();
+    const exportNumbering=desktop.getByRole("combobox",{name:"Verse numbering",exact:true});
+    await exportNumbering.waitFor();
+    assert.equal(await readMenuValue(exportNumbering),"project");
     async function pdf(file) {
       const [response]=await Promise.all([desktop.waitForResponse(r=>r.url().endsWith("/export/pdf")&&r.request().method()==="POST"),
         desktop.getByRole("button",{name:"Build preview"}).click()]);
@@ -173,11 +183,11 @@ try {
     assert.match(inherited,/SPIRIT BOUNDARY TEXT/);
     assert.match(inherited,/Chapter 2/);
     assert.match(inherited,/Fixture article/);
-    await desktop.getByRole("combobox",{name:/Article placement/}).selectOption("separate");
+    await selectMenuValue(desktop.getByRole("combobox",{name:/Article placement/}),"separate");
     const separate=await pdf("separate.pdf");
     const sheet=separate.split("\f");
     assert(sheet.findIndex(text=>text.includes("Fixture article"))<sheet.findIndex(text=>text.includes("SPIRIT BOUNDARY TEXT")));
-    await exportNumbering.selectOption("hebrew");
+    await selectMenuValue(exportNumbering,"hebrew");
     const override=await pdf("override.pdf");
     assert.doesNotMatch(override,/SPIRIT BOUNDARY TEXT/);
     assert.equal(numbering,"english","export overrides must not change the project");

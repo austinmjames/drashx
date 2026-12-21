@@ -1,5 +1,6 @@
 "use client";
 
+import { SelectMenu } from "@/app/components/select-menu";
 import { Plus, X } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
@@ -46,15 +47,11 @@ export function ExportCreditsFields({ credits, onChange }: {
                   value={credit.name} className={input} maxLength={EXPORT_CREDIT_NAME_LIMIT}
                   onChange={e => update(index, { ...credit, name: e.target.value })} />
               </label>
-              <label className="grid min-w-0 gap-1 text-xs font-medium">Role
-                <select value={credit.role} className={input}
-                  onChange={e => {
-                    const role = e.target.value as ExportCreditRole;
-                    update(index, { name: credit.name, role, ...(role === "other" && { customRole: "" }) });
-                  }}>
-                  {roles.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-                </select>
-              </label>
+              <div className="grid min-w-0 gap-1 text-xs font-medium"><span>Role</span>
+                <SelectMenu fullWidth label={`Credit ${index + 1} role`} value={credit.role}
+                  options={roles.map(([value,label])=>({value,label}))}
+                  onChange={role=>update(index,{name:credit.name,role,...(role==="other"&&{customRole:""})})}/>
+              </div>
               <button type="button" aria-label={`Remove credit ${index + 1}`} title="Remove credit"
                 className="inline-flex size-11 items-center justify-center self-end rounded-full text-fg-secondary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"
                 onClick={() => {

@@ -1,6 +1,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
+import { accountSecondaryButtonClass } from "@/app/components/account-fields";
+import { FormSelectMenu } from "@/app/components/select-menu";
 import { PendingSubmitButton } from "@/app/components/pending-submit-button";
 import { StatusNotice } from "@/app/components/status-notice";
 import { PROJECT_TRANSLATION_BASES, parseProjectTranslationBase, projectTranslationBaseLabel, type ProjectTranslationSettings } from "@/lib/project-translation-base";
@@ -27,12 +28,11 @@ export function TranslationSettings({ slug, settings, owner, result }: {
     <h2 id="project-translation-title" className="font-semibold">Project base translation</h2>
     {settings.locked || !owner ? <p className="text-sm">{projectTranslationBaseLabel(settings.edition)}</p> :
       <form action={chooseTranslation.bind(null, slug)} className="grid gap-3">
-        <label className="grid gap-1 text-sm">
-          Base edition
-          <select className={accountControlClass} name="edition" defaultValue={settings.edition} aria-describedby="project-translation-help">
-            {PROJECT_TRANSLATION_BASES.map(edition => <option key={edition.key} value={edition.key}>{edition.label}</option>)}
-          </select>
-        </label>
+        <div className="grid gap-1 text-sm">
+          <span>Base edition</span>
+          <FormSelectMenu key={settings.edition} label="Base edition" name="edition" fullWidth initial={settings.edition} descriptionId="project-translation-help"
+            options={PROJECT_TRANSLATION_BASES.map(edition=>({value:edition.key,label:edition.label}))}/>
+        </div>
         <PendingSubmitButton pendingLabel="Saving translation…" className={`${accountSecondaryButtonClass} w-fit`}>Save base translation</PendingSubmitButton>
       </form>}
     <p id="project-translation-help" className="text-sm text-fg-secondary">

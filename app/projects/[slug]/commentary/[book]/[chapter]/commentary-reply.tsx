@@ -1,0 +1,95 @@
+"use client";
+
+import { Check, Ellipsis, Pencil, Save, Trash2, X } from "lucide-react";
+import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { accountButtonClass, accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
+import { focusInCommentaryPane } from "./commentary-pane-focus";
+import { OtherAuthorEditDialog } from "./other-author-edit-dialog";
+import { StudioActionForm } from "./studio-editor";
+import type { StudioResult } from "./studio-actions";
+
+const iconButton = "inline-flex size-11 shrink-0 items-center justify-center rounded-full text-fg-secondary-elevated hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring";
+const menuItem = "flex min-h-11 w-full items-center gap-2 rounded-xl px-3 text-start text-sm font-medium hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring";
+
+export function CommentaryReply({ avatar, time, body, resolved, canEdit, canDelete, canResolve, adminEdit, verse, entry, reply, action }: {
+  avatar: ReactNode; time?: ReactNode; body: string; resolved: boolean; canEdit: boolean; canDelete: boolean; canResolve: boolean; adminEdit: boolean;
+  verse: number; entry: number; reply: number; action: (form: FormData) => Promise<StudioResult>;
+}) {
+  const [open, setOpen] = useState(false);
+  const [editing, setEditing] = useState(false);
+  const [confirmEdit, setConfirmEdit] = useState(false);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const popup = useRef<HTMLDialogElement>(null);
+  const input = useRef<HTMLTextAreaElement>(null);
+  const popupId = useId();
+
+  function fields(op: string) {
+    return <><input type="hidden" name="op" value={op} /><input type="hidden" name="verse" value={verse} />
+      <input type="hidden" name="entry" value={entry} /><input type="hidden" name="reply" value={reply} /></>;
+  }
+  function closeMenu(restore = false) {
+    popup.current?.close();
+    setOpen(false);
+    if (restore) requestAnimationFrame(() => focusInCommentaryPane(trigger.current));
+  }
+  function closeEdit() {
+    setEditing(false);
+    requestAnimationFrame(() => focusInCommentaryPane(trigger.current));
+  }
+  useEffect(() => { if (editing) focusInCommentaryPane(input.current); }, [editing]);
+  useLayoutEffect(() => {
+    if (!open || !trigger.current || !popup.current) return;
+    const anchor = trigger.current.getBoundingClientRect(), menu = popup.current;
+    menu.showModal();
+    const box = menu.getBoundingClientRect(), edge = 8, gap = 6;
+    const below = anchor.bottom + gap;
+    const y = below + box.height <= innerHeight - edge ? below : anchor.top - box.height - gap;
+    menu.style.left = `${Math.max(edge, Math.min(anchor.right - box.width, innerWidth - box.width - edge))}px`;
+    menu.style.top = `${Math.max(edge, Math.min(y, innerHeight - box.height - edge))}px`;
+    menu.querySelector<HTMLElement>("button:not(:disabled)")?.focus({ preventScroll: true });
+    return () => { if (menu.open) menu.close(); };
+  }, [open]);
+
+  return <li data-commentary-reply={reply} className="grid min-w-0 gap-1 border-b border-border-subtle py-1 last:border-b-0">
+    <div className="flex min-w-0 items-center justify-between gap-1">
+      <div className="flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-1">{avatar}{time}</div>
+      <div className="flex shrink-0 items-center">
+        {canResolve ? <StudioActionForm action={action}>
+          {fields("resolve-reply")}
+          <input type="hidden" name="resolution" value={resolved ? "reopen" : "resolve"} />
+          <button type="submit" data-reply-action={resolved ? "resolved" : "hover"} aria-pressed={resolved}
+            className={`${iconButton} ${resolved ? "bg-md-secondary-container text-status-confirm" : ""}`}
+            aria-label={resolved ? "Reopen reply" : "Resolve reply"} title={resolved ? "Resolved · reopen reply" : "Resolve reply"}>
+            <Check aria-hidden="true" className="size-4" />
+          </button>
+        </StudioActionForm> : resolved ? <span className="inline-flex size-11 items-center justify-center text-status-confirm" title="Resolved" aria-label="Resolved"><Check aria-hidden="true" className="size-4" /></span> : null}
+        {(canEdit || canDelete) && <button ref={trigger} type="button" data-reply-action="hover" aria-expanded={open} aria-haspopup="dialog" aria-controls={popupId}
+          aria-label="Reply options" title="Reply options" className={iconButton} onClick={() => setOpen(true)}><Ellipsis aria-hidden="true" className="size-5" /></button>}
+      </div>
+    </div>
+    {editing ? <StudioActionForm action={action} onSaved={closeEdit} className="ms-10 min-w-0">
+      {fields("edit-reply")}
+      {adminEdit && <input type="hidden" name="adminEditConfirmed" value="1" />}
+      <label className="grid min-w-0 gap-1 text-sm">Reply text<textarea ref={input} name="comment" rows={3} required maxLength={4000} defaultValue={body} className={`${accountControlClass} resize-y py-2`} /></label>
+      <div className="flex flex-wrap gap-1">
+        <button className={`${accountButtonClass} w-fit`} type="submit"><Save aria-hidden="true" className="size-4" /> Save reply</button>
+        <button className={accountSecondaryButtonClass} type="button" onClick={closeEdit}><X aria-hidden="true" className="size-4" /> Cancel</button>
+      </div>
+    </StudioActionForm> : <p className="ms-10 whitespace-pre-wrap wrap-anywhere text-sm">{body}</p>}
+    {open && <dialog ref={popup} id={popupId} aria-label="Reply actions"
+      className="fixed inset-auto m-0 w-44 max-w-[calc(100vw-1rem)] max-h-[calc(100dvh-1rem)] overflow-auto rounded-2xl bg-md-dialog p-1.5 text-fg-primary shadow-lg ring-1 ring-border-subtle backdrop:bg-transparent"
+      onCancel={event => { event.preventDefault(); closeMenu(true); }} onClick={event => { if (event.target === event.currentTarget) closeMenu(true); }}>
+      <div className="grid gap-1">
+        {canEdit && <button type="button" className={menuItem} onClick={() => { closeMenu(); if (adminEdit) setConfirmEdit(true); else setEditing(true); }}>
+          <Pencil aria-hidden="true" className="size-4" /> Edit reply
+        </button>}
+        {canDelete && <StudioActionForm action={action} confirm="Delete this reply?" onSaved={() => closeMenu()}>
+          {fields("delete-reply")}
+          <button type="submit" className={`${menuItem} text-status-error`}><Trash2 aria-hidden="true" className="size-4" /> Delete reply</button>
+        </StudioActionForm>}
+      </div>
+    </dialog>}
+    {confirmEdit && <OtherAuthorEditDialog kind="reply" onCancel={() => { setConfirmEdit(false); requestAnimationFrame(() => focusInCommentaryPane(trigger.current)); }}
+      onContinue={() => { setConfirmEdit(false); setEditing(true); }} />}
+  </li>;
+}

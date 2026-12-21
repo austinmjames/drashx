@@ -6,7 +6,7 @@ import { languageLabel } from "@/lib/profile-options";
 type Preview = ReturnType<typeof profilePreview>;
 const profileLink = "inline-flex min-h-11 min-w-0 max-w-full items-center gap-2 rounded-full bg-md-secondary-container px-3 py-2 text-sm font-medium text-md-on-secondary-container hover:bg-md-tonal-hover focus-visible:outline-2 focus-visible:outline-focus-ring";
 
-export function ProfileCard({preview, publicHeading=false,privateHeading=false}: {preview:Preview; publicHeading?:boolean;privateHeading?:boolean}) {
+export function ProfileCard({preview, publicHeading=false,privateHeading=false,localImage}: {preview:Preview; publicHeading?:boolean;privateHeading?:boolean;localImage?:string|null}) {
   const author=httpsProfileUrl(preview.authorUrl), organization=httpsProfileUrl(preview.organizationUrl);
   const name=preview.name||"Display name";
   const interests = preview.interests.filter(key=>Object.hasOwn(interestLabels,key));
@@ -20,8 +20,8 @@ export function ProfileCard({preview, publicHeading=false,privateHeading=false}:
   return <article aria-label={publicHeading?"Public profile":"Profile preview"}
     className="grid min-w-0 self-start gap-4 rounded-2xl bg-md-surface-container p-4 ring-1 ring-border-subtle [overflow-wrap:anywhere] sm:p-5">
     <header className="flex min-w-0 items-center gap-3">
-      {preview.image?.startsWith("data:image/webp;base64,")
-        ? <Image src={preview.image} alt="" width={64} height={64} unoptimized className="size-14 shrink-0 rounded-full object-cover sm:size-16"/>
+      {localImage?.startsWith("blob:")||preview.image?.startsWith("data:image/webp;base64,")
+        ? <Image src={localImage?.startsWith("blob:")?localImage:preview.image!} alt="" width={64} height={64} unoptimized className="size-14 shrink-0 rounded-full object-cover sm:size-16"/>
         : <span aria-hidden="true" className="inline-flex size-14 shrink-0 items-center justify-center rounded-full bg-md-primary-container text-md-on-primary-container sm:size-16"><UserRound className="size-6" /></span>}
       <div className="min-w-0">
         <Heading className={`${publicHeading ? "text-2xl sm:text-3xl" : "text-xl"} font-semibold`}>{name}</Heading>

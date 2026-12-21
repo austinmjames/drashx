@@ -1,13 +1,18 @@
 import type { NextConfig } from "next";
 import { nonIndexableRoutes } from "./lib/indexing-routes";
+import { browserSecurityHeaders } from "./lib/security-headers.mjs";
 
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
   serverExternalPackages: ["playwright-core", "@sparticuz/chromium", "pg"],
   async headers() {
-    return nonIndexableRoutes.map((path) => ({
-      source: `${path}/:rest*`,
-      headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
-    }));
+    return [
+      { source: "/:path*", headers: browserSecurityHeaders() },
+      ...nonIndexableRoutes.map((path) => ({
+        source: `${path}/:rest*`,
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      })),
+    ];
   },
   cacheComponents: true,
   partialPrefetching: true,

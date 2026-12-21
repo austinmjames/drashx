@@ -1,3 +1,4 @@
+import {selectMenuValue} from "./select-menu-test-helper.mjs";
 import {documentBySlug,documentBody} from "../lib/legal.ts";
 import {reviewedAnalyticsPublication as notice,reviewedAnalyticsDisclosure as disclosure} from "../lib/analytics-policy-manifest.mjs";
 const legacy=documentBySlug("privacy");
@@ -121,7 +122,7 @@ try {
     const details = `${base}/projects/${project.slug}`;
     await page.goto(details + "?tab=settings");
     const picker = page.getByRole("combobox", { name: "Base edition" });
-    await picker.selectOption("asv-1901");
+    await selectMenuValue(picker,"asv-1901");
     await page.getByRole("button", { name: "Save base translation" }).click();
     await page.getByText("Base translation saved.", { exact: true }).waitFor();
     assert.equal(policy.edition, "asv-1901");

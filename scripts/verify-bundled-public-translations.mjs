@@ -1,3 +1,4 @@
+import {selectMenuValue,readMenuValue} from "./select-menu-test-helper.mjs";
 // Run with the curated ASV files installed; no credentials or database required.
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
@@ -38,8 +39,8 @@ try {
       await page.getByRole("button", { name: "Reader options", exact: true }).click();
       const panel = page.getByRole("dialog", { name: "Reader options", exact: true });
       const select = panel.getByRole("combobox", { name: "Translation edition", exact: true });
-      assert.equal(await select.inputValue(), "");
-      await select.selectOption("asv");
+      assert.equal(await readMenuValue(select), "");
+      await selectMenuValue(select,"asv");
       await panel.getByRole("button", { name: "Close options" }).click();
     };
     await page.goto(base + "/read/genesis/1");

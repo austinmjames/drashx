@@ -6,11 +6,26 @@ insert into public.legal_acceptances(user_id,slug,version) values
  ('55aaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa','privacy','2026-12-15.1'),
  ('55bbbbbb-bbbb-4bbb-bbbb-bbbbbbbbbbbb','privacy','2026-12-15.1'),
  ('55cccccc-cccc-4ccc-accc-cccccccccccc','privacy','2026-12-15.1');
-insert into public.public_profile_drafts(user_id,handle,public_name,published,publication_consent_at,search_discoverable,religion) values
- ('55aaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa','find-public','Find Public',true,now(),true,'Private tradition'),
- ('55bbbbbb-bbbb-4bbb-bbbb-bbbbbbbbbbbb','find-linkonly','Find Link Only',true,now(),false,'Other'),
- ('55cccccc-cccc-4ccc-accc-cccccccccccc','find-private','Find Private',false,null,true,'Other'),
- ('55dddddd-dddd-4ddd-addd-dddddddddddd','find-noconsent','Find Not Consented',true,now(),true,'Other');
+set local role authenticated;
+select set_config('request.jwt.claim.sub','55aaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa',true);
+insert into public.public_profile_drafts(user_id,handle,public_name,published,publication_consent_at,publication_privacy_version,search_discoverable,religion)
+values('55aaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa','find-public','Find Public',true,now(),'2026-12-15.1',true,'Private tradition');
+select set_config('request.jwt.claim.sub','55bbbbbb-bbbb-4bbb-bbbb-bbbbbbbbbbbb',true);
+insert into public.public_profile_drafts(user_id,handle,public_name,published,publication_consent_at,publication_privacy_version,search_discoverable,religion)
+values('55bbbbbb-bbbb-4bbb-bbbb-bbbbbbbbbbbb','find-linkonly','Find Link Only',true,now(),'2026-12-15.1',false,'Other');
+select set_config('request.jwt.claim.sub','55cccccc-cccc-4ccc-accc-cccccccccccc',true);
+insert into public.public_profile_drafts(user_id,handle,public_name,published,religion)
+values('55cccccc-cccc-4ccc-accc-cccccccccccc','find-private','Find Private',false,'Other');
+select set_config('request.jwt.claim.sub','55dddddd-dddd-4ddd-addd-dddddddddddd',true);
+do $$begin
+ begin
+  insert into public.public_profile_drafts(user_id,handle,public_name,published,publication_consent_at,publication_privacy_version,search_discoverable,religion)
+  values('55dddddd-dddd-4ddd-addd-dddddddddddd','find-noconsent','Find Not Consented',true,now(),'2026-12-15.1',true,'Other');
+  raise exception 'Unconsented directory profile was published';
+ exception when insufficient_privilege then null;
+ end;
+end $$;
+reset role;
 insert into public.projects(slug,title,owner_id) values
  ('search-fixture','Allowed project','55aaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa'),
  ('hidden-fixture','Hidden project','55cccccc-cccc-4ccc-accc-cccccccccccc');

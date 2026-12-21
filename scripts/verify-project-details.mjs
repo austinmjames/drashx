@@ -1,3 +1,4 @@
+import {selectMenuValue} from "./select-menu-test-helper.mjs";
 import {documentBySlug,documentBody} from "../lib/legal.ts";
 import {reviewedAnalyticsPublication as notice,reviewedAnalyticsDisclosure as disclosure} from "../lib/analytics-policy-manifest.mjs";
 const legacy=documentBySlug("privacy");
@@ -343,7 +344,7 @@ try {
   await phone.getByText("Invite collaborators", { exact: true }).tap();
   const invite = async address => {
     await phone.getByLabel("Email", { exact: true }).fill(address);
-    await phone.getByRole("combobox", { name: "Access level", exact: true }).selectOption("full_editor");
+    await selectMenuValue(phone.getByRole("combobox", { name: "Access level", exact: true }),"full_editor");
     await submit(phone, "Create link", "Creating link…");
   };
   await invite(email("invitee"));

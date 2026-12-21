@@ -1,9 +1,8 @@
 "use client";
 
 import { useId, useState } from "react";
-import { accountControlClass } from "@/app/components/account-fields";
+import { SelectMenu } from "@/app/components/select-menu";
 import {
-  isProjectAccessLevel,
   PROJECT_ACCESS_LABELS,
   PROJECT_ACCESS_LEVELS,
   PROJECT_PERMISSION_KEYS,
@@ -31,15 +30,10 @@ export function AccessFields({ initial = "full_editor", selected = [], granularA
   return (
     <div className="grid min-w-0 gap-3">
       <div className="grid gap-1">
-        <label htmlFor={id} className="text-sm font-medium">Access level</label>
-        <select id={id} name="accessLevel" value={level} aria-describedby={`${id}-description`} className={accountControlClass}
-          onChange={(event) => {
-            if (isProjectAccessLevel(event.currentTarget.value)) setLevel(event.currentTarget.value);
-          }}>
-          {(granularAccess ? PROJECT_ACCESS_LEVELS : ["full_editor", "read_only"] as const).map((item) => (
-            <option key={item} value={item}>{PROJECT_ACCESS_LABELS[item]}</option>
-          ))}
-        </select>
+        <span className="text-sm font-medium">Access level</span>
+        <SelectMenu name="accessLevel" label="Access level" fullWidth descriptionId={`${id}-description`} value={level}
+          options={(granularAccess ? PROJECT_ACCESS_LEVELS : ["full_editor", "read_only"] as const).map(item=>({value:item,label:PROJECT_ACCESS_LABELS[item]}))}
+          onChange={setLevel}/>
         <p id={`${id}-description`} className="text-sm text-fg-secondary">{accessDescriptions[level]}</p>
       </div>
       {level === "custom" && granularAccess ? (

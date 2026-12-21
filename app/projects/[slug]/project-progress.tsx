@@ -6,7 +6,7 @@ import { useState } from "react";
 import { estimateWordsPerPage, originalProgressTotals } from "@/lib/project-page-estimate";
 import { projectPassageHref } from "@/lib/project-passage";
 import { HelpPopover } from "@/app/components/help-popover";
-import { accountControlClass } from "@/app/components/account-fields";
+import { SelectMenu } from "@/app/components/select-menu";
 
 type BookProgress = {
   id: number;
@@ -108,15 +108,11 @@ export function ProjectProgress({ progress, slug, startedAt }: {
           <div className="space-y-4 px-3 pb-4 sm:px-4">
             {activeBooks.length > 0 ? (
               <>
-                <label className="grid grid-cols-[auto_minmax(0,11rem)] items-center justify-start gap-2 px-2 text-sm font-medium">
-                  Sort by
-                  <select className={accountControlClass} value={sortOrder}
-                    aria-describedby="book-coverage-sort-help"
-                    onChange={event => setSortOrder(event.target.value === "progress" ? "progress" : "canon")}>
-                    <option value="canon">Canon order</option>
-                    <option value="progress">Progress</option>
-                  </select>
-                </label>
+                <div className="grid grid-cols-[auto_minmax(0,11rem)] items-center justify-start gap-2 px-2 text-sm font-medium">
+                  <span>Sort by</span>
+                  <SelectMenu label="Sort by" fullWidth value={sortOrder} descriptionId="book-coverage-sort-help"
+                    options={[{value:"canon",label:"Canon order"},{value:"progress",label:"Progress"}]} onChange={setSortOrder}/>
+                </div>
                 <p id="book-coverage-sort-help" className="px-2 text-sm text-fg-secondary">
                   {sortOrder === "canon"
                     ? "Only books with a saved translation edit, an article, or commentary are shown."

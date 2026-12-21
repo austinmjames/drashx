@@ -9,11 +9,16 @@ values('47aaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa','Chosen Handle','qa-public','Chris
 do $$ begin
  if public.read_public_profile('qa-public') is not null then raise exception 'Private draft returned publicly'; end if;
 end $$;
-update public.public_profile_drafts set published=true,publication_consent_at=now();
 do $$ begin
+ begin
+  update public.public_profile_drafts set published=true,publication_consent_at=now();
+  raise exception 'Publication without privacy acceptance succeeded';
+ exception when insufficient_privilege then null;
+ end;
  if public.read_public_profile('qa-public') is not null then raise exception 'Profile visible before privacy acceptance'; end if;
 end $$;
 insert into public.legal_acceptances(user_id,slug,version) values ('47aaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa','privacy','2026-12-15.1');
+update public.public_profile_drafts set published=true,publication_consent_at=now(),publication_privacy_version='2026-12-15.1';
 select set_config('request.jwt.claim.sub','47bbbbbb-bbbb-4bbb-bbbb-bbbbbbbbbbbb',true);
 do $$ declare pub jsonb; begin
  if exists(select 1 from public.public_profile_drafts where handle='qa-public') then raise exception 'Other member can see draft'; end if;

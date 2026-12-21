@@ -31,6 +31,7 @@ done
 "${PSQL[@]}" -d "$DB" -f "$ROOT/supabase/tests/unified_introduction_scopes.sql"
 "${PSQL[@]}" -d "$DB" -f "$ROOT/supabase/tests/project_progress.sql"
 "${PSQL[@]}" -d "$DB" -f "$ROOT/supabase/tests/typed_reader_search.sql"
+"${PSQL[@]}" -d "$DB" -f "$ROOT/supabase/tests/project_commentary_search.sql"
 "${PSQL[@]}" -d "$DB" -f "$ROOT/supabase/tests/project_verse_numbering.sql"
 "${PSQL[@]}" -d "$DB" -f "$ROOT/supabase/tests/project_access.sql"
 "${PSQL[@]}" -d "$DB" -f "$ROOT/supabase/tests/project_translation_base.sql"
