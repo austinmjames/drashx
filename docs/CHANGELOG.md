@@ -5,7 +5,7 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 ## December 21, 2026
 
 ### Prepared for release
-- Profile settings call the biography About and add a bookstore link beside the author and organization websites. Published profiles show those links. Website values must be HTTP or HTTPS without credentials. The bookstore column needs its migration before saves can store the new link. (#67)
+- Profile settings call the biography About and add a bookstore link beside the author and organization websites. Published profiles show those links. Website values must be HTTP or HTTPS without credentials. The bookstore column needs its migration before saves can store the new link. (#67, #408)
 
 ## December 17, 2026
 
