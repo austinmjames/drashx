@@ -2,6 +2,11 @@
 
 Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [ROADMAP.md](ROADMAP.md) and the linked milestone specs. This log separates production releases from work that still needs a release or follow-up. Add entries newest first, with PR links, what changed, and how it was verified. Do not include private deployment credentials or user data.
 
+## December 21, 2026
+
+### Open
+- Public profile pages at `/people/[handle]` now emit a unique title, bio description, canonical URL, Open Graph and Twitter cards, and Person JSON-LD when the owner has published. Unpublished or missing handles stay noindex. Sitemap listing of profiles is still open because anonymous clients cannot list published handles without a new database function. (#140)
+
 ## December 17, 2026
 
 ### Prepared for release

@@ -6,6 +6,7 @@ import { findCatalogBook, publicBooks, publicOpeningVerse, publicReferenceVerse 
 import { siteUrl } from "@/lib/site-url";
 import { traditionPathForBook, type TraditionView } from "@/lib/tradition-browse";
 import { readerBookName } from "@/lib/reader-names";
+import { httpsProfileUrl, type PublishedProfile } from "@/lib/public-profile";
 
 export const homeDescription = "Read the Hebrew Tanakh and Greek New Testament alongside English translations, and write collaborative Bible commentary.";
 export const readerImage = "/share/card.png";
@@ -169,6 +170,41 @@ export function organizationData() {
 export function websiteData() {
   return {
     "@context": "https://schema.org", "@type": "WebSite", name: "DrashX", url: absoluteUrl("/"),
+  };
+}
+
+const publicHandle = /^[a-z][a-z0-9-]{2,29}$/;
+
+/** Metadata for a consented public profile. The caller must already have a published row. */
+export function profileSeo(profile: Pick<PublishedProfile, "public_name" | "handle" | "bio">) {
+  if (!profile.handle || !publicHandle.test(profile.handle)) return null;
+  const name = profile.public_name.trim();
+  if (!name) return null;
+  const path = `/people/${profile.handle}`;
+  const bio = profile.bio.replace(/\s+/gu, " ").trim();
+  return {
+    path,
+    name,
+    title: `${name} · DrashX`,
+    description: truncateText(bio || `Public profile of ${name} on DrashX.`, 190),
+  };
+}
+
+export function unpublishedProfileMetadata(): Metadata {
+  return { title: "Public profile · DrashX", robots: { index: false, follow: true } };
+}
+
+export function personData(profile: PublishedProfile) {
+  const seo = profileSeo(profile);
+  if (!seo) return null;
+  const author = httpsProfileUrl(profile.author_url);
+  return {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: seo.name,
+    url: absoluteUrl(seo.path),
+    description: seo.description,
+    ...(author ? { sameAs: [author] } : {}),
   };
 }
 
