@@ -7,6 +7,7 @@ import { MessageSquarePlus, Pencil, Trash2 } from "lucide-react";
 import { accountButtonClass, accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
 import { StatusNotice } from "@/app/components/status-notice";
 import { showActionToast } from "@/app/components/action-toast";
+import { confirmWorkspaceNavigation } from "@/app/components/guarded-workspace-link";
 import { IntroEditor } from "./intro-editor";
 import type { Article, Note } from "./data";
 
@@ -39,8 +40,8 @@ function NoteForm({save, parent, quote, done}: {save:Save; parent?:number; quote
   </form>;
 }
 
-export function IntroArticle({article, children, notes, me, save, remove, addNote, initialEdit=false, backHref}: {
-  initialEdit?:boolean; backHref?:string; article: Article; children:ReactNode; notes:Note[]; me:string; save?:Save; remove?:()=>Promise<Result>; addNote?:Save;
+export function IntroArticle({article, children, notes, me, save, remove, addNote, initialEdit=false, backHref, manager=false}: {
+  initialEdit?:boolean; backHref?:string; manager?:boolean; article: Article; children:ReactNode; notes:Note[]; me:string; save?:Save; remove?:()=>Promise<Result>; addNote?:Save;
 }) {
   const router=useRouter();
   const [edit,setEdit]=useState(initialEdit);
@@ -73,8 +74,8 @@ export function IntroArticle({article, children, notes, me, save, remove, addNot
     });
   }
   if(edit && save)return <>{backHref && <div className={pageBackTitleRowClass}>
-    <PageBackLink href={backHref} label="Back to articles" /><h1 className="text-3xl font-semibold">Edit article</h1>
-  </div>}<IntroEditor title={article.title??""} hideTitle={article.hide_title} document={article.body_doc??undefined} save={save} onCancel={()=>setEdit(false)}/></>;
+    <PageBackLink href={backHref} label="Back to articles" guarded={manager}/><h1 className="text-3xl font-semibold">Edit article</h1>
+  </div>}<IntroEditor title={article.title??""} hideTitle={article.hide_title} document={article.body_doc??undefined} save={save} onSaved={()=>setEdit(false)} onCancel={()=>{if(manager&&backHref){if(confirmWorkspaceNavigation())router.push(backHref);}else setEdit(false);}}/></>;
   const roots=notes.filter(n=>n.parent_id===null);
   return <div className="grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(17rem,0.55fr)]">
     <div className="grid min-w-0 content-start gap-4">

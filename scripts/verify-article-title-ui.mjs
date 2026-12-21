@@ -6,6 +6,11 @@ import { once } from "node:events";
 import { setTimeout as sleep } from "node:timers/promises";
 import bundled from "@sparticuz/chromium";
 import { chromium } from "playwright-core";
+import {documentBySlug,documentBody} from "../lib/legal.ts";
+import {reviewedAnalyticsPublication as notice,reviewedAnalyticsDisclosure as disclosure} from "../lib/analytics-policy-manifest.mjs";
+const legacyPrivacy=documentBySlug("privacy");
+const currentPrivacy={...legacyPrivacy,version:notice.version,publishedAt:notice.publishedAt,title:notice.title,sections:legacyPrivacy.sections.map(section=>section.heading==="Cookies and analytics"?{...section,paragraphs:["A Supabase cookie is necessary to keep you signed in.",disclosure]}:section)};
+const privacyFixture=[{slug:"privacy",version:notice.version,published_at:notice.publishedAt,title:notice.title,body:documentBody(currentPrivacy),requires_acceptance:true}];
 
 const owner = "00000000-0000-4000-8000-000000000981";
 const user = { id: owner, email: "article-fixture@example.test", role: "authenticated", aud: "authenticated", app_metadata:{}, user_metadata:{} };
@@ -24,7 +29,8 @@ const fixture = createServer(async (req,res) => {
   switch (url.pathname.split("/").at(-1)) {
     case "user": return req.headers.authorization?.split(".").length === 3 ? send(user) : send({message:"Sign in required"},401);
     case "profiles": return send([{ id:owner, full_name:"Article Writer", details_prompted_at:"2026-01-01" }]);
-    case "legal_acceptances": return send(["terms","privacy","acceptable-use"].map(slug=>({slug,version: slug==="privacy"?"2026-12-15.1":"2026-12-14.2"})));
+    case "legal_documents": return send(privacyFixture);
+    case "legal_acceptances": return send(["terms","privacy","acceptable-use"].map(slug=>({slug,version: slug==="privacy"?notice.version:"2026-12-14.2"})));
     case "projects": return send([project]);
     case "project_members": return send([{ role:"owner", project_id:6, user_id:owner }]);
     case "books": return send([{ id:1, slug:"genesis", work_id:1, osis_code:"Gen" }]);
@@ -80,6 +86,29 @@ try {
     const page=await browser.newPage({viewport:{width,height:870},isMobile:width<768,hasTouch:width<768});
     await page.context().addCookies([{url:base,name:"sb-127-auth-token",value:`base64-${encode({access_token,expires_at,refresh_token:"fixture",user})}`}]);
     const route=`${base}/projects/${project.slug}/commentary/genesis/1/introductions`;
+    if(process.argv.includes("--guarded-back")){
+      rows.splice(0,rows.length,{id:101,title:"Existing clean article",position:0,body:"Original content",body_doc:{type:"doc",content:[{type:"paragraph",content:[{type:"text",text:"Original content"}]}]},scope:"chapter",chapter_id:1,book_id:null,section_id:null,hide_title:false});
+      const manager=base+"/projects/"+project.slug+"/articles";
+      const edit=route+"/101?mode=edit&from=manager";
+      const form=page.locator("form[data-dx-authoring-editor]");
+      const title=page.getByRole("textbox",{name:"Title",exact:true});
+      const hidden=page.getByRole("checkbox",{name:"Hide title in PDF",exact:true});
+      const body=page.getByRole("textbox",{name:"Article text",exact:true});
+      const back=page.getByRole("link",{name:"Back to articles",exact:true});
+      const baseline=()=>page.waitForFunction(()=>document.querySelector("form[data-dx-authoring-editor]")?.getAttribute("data-dx-authoring-dirty")==="false");
+      const dirty=()=>page.waitForFunction(()=>document.querySelector("form[data-dx-authoring-editor]")?.getAttribute("data-dx-authoring-dirty")==="true");
+      const cleanBack=async()=>{let prompts=0;const confirm=async d=>{prompts++;await d.accept();};page.on("dialog",confirm);await back.click();await page.waitForURL(url=>url.pathname===new URL(manager).pathname);page.off("dialog",confirm);assert.equal(prompts,0,"a clean editor must not display a discard warning");};
+      const count=writes;await page.goto(edit);await form.waitFor();await baseline();await cleanBack();
+      await page.goto(edit);await form.waitFor();await baseline();
+      await title.fill("Changed title");await dirty();await title.fill("Existing clean article");await baseline();
+      await hidden.check();await dirty();await hidden.uncheck();await baseline();
+      await body.fill("Changed content");await dirty();const keptDraft=await body.innerText();assert.match(keptDraft,/Changed content/);let prompts=0;page.once("dialog",async d=>{assert.match(d.message(),/Unsaved changes/);prompts++;await d.dismiss();});await back.click();assert.equal(prompts,1);assert.equal(await body.innerText(),keptDraft);
+      page.once("dialog",d=>d.accept());await back.click();await page.waitForURL(url=>url.pathname===new URL(manager).pathname);
+      await page.goto(route+"/new?scope=chapter&from=manager");await form.waitFor();await baseline();await cleanBack();
+      assert.equal(writes,count,"cancel and clean back must never save");assert.equal(rows[0].body,"Original content");
+      console.log(width+"px: untouched existing/new editors leave without confirm, title/visibility revert clean, dirty body cancel retains draft, confirmed back does not save.");
+      await page.close();continue;
+    }
     if(articleControls){
       const seed = (id,title,position)=>({id,title,position,body:"A private draft",scope:"chapter",chapter_id:1,book_id:null,section_id:null,hide_title:false});
       rows.splice(0,rows.length,seed(101,"First article",0),seed(102,"Second article with a long title that should wrap if necessary",1));

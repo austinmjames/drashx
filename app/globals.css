@@ -403,12 +403,19 @@ body:not(:has(:is(.dx-project-layout:not([hidden], [hidden] *, [style*="display:
 
 @media (width < 1280px) {
   .dx-mobile-nav-layout:has(:is(.dx-project-layout:not([hidden], [hidden] *, [style*="display: none"], [style*="display:none"]),[data-global-navigation])) {
-    padding-bottom: calc(3.5rem + env(safe-area-inset-bottom));
+    padding-bottom: calc(3.75rem + env(safe-area-inset-bottom));
   }
+
+  body:has([data-mobile-workspace-bar]) { padding-bottom: calc(3.75rem + env(safe-area-inset-bottom)); }
+  html:has([data-mobile-workspace-bar]) { scroll-padding-bottom: calc(3.75rem + env(safe-area-inset-bottom)); }
+  /* A pointer may blur a field before its click reaches the next control.
+     Do not reveal the fixed bar over that target during the same interaction. */
+  [data-mobile-workspace-bar] { transition: visibility 0s 200ms; }
 
   body:has([data-global-nav-mobile]):has(:is(input:not([type=checkbox], [type=radio], [type=range], [type=button], [type=submit]), textarea, [contenteditable="true"]):focus) [data-global-nav-mobile],
   .dx-project-layout:has(:is(input:not([type=checkbox], [type=radio], [type=range], [type=button], [type=submit]), textarea, [contenteditable="true"]):focus) [data-project-navigation="compact"] {
     visibility: hidden;
+    transition-delay: 0s;
   }
 }
 
@@ -557,4 +564,32 @@ body:not(:has(:is(.dx-project-layout:not([hidden], [hidden] *, [style*="display:
     opacity: 0;
     pointer-events: none;
   }
+}
+
+/* On signed-in phones, retain the desktop controls but expose their actions via a single context sheet. */
+@media (width < 768px) {
+  body:has([data-mobile-header-overflow]) [data-mobile-header-direct] { display: none; }
+  [data-header-navigation]:has([data-mobile-header-overflow]) { gap: 0; }
+  body:has([data-mobile-header-overflow]) [data-search-field]:not(:focus-within) [data-mobile-search-type="all"] { display: none; }
+  body:has([data-mobile-header-overflow]) [data-search-field] input { padding-inline-start: 0.75rem; }
+}
+
+/* Decorative badge palettes: every foreground works with every light inset fill. */
+.dx-project-badge { color: var(--badge-ink); }
+.dx-project-badge[data-badge-fill="blue"] { --badge-fill: #cfddff; }
+.dx-project-badge[data-badge-fill="violet"] { --badge-fill: #e9ddff; }
+.dx-project-badge[data-badge-fill="teal"] { --badge-fill: #c1eadf; }
+.dx-project-badge[data-badge-fill="gold"] { --badge-fill: #f4e2b7; }
+.dx-project-badge[data-badge-fill="slate"] { --badge-fill: #e1e6ef; }
+.dx-project-badge[data-badge-ink="navy"] { --badge-ink: #173659; }
+.dx-project-badge[data-badge-ink="plum"] { --badge-ink: #482556; }
+.dx-project-badge[data-badge-ink="forest"] { --badge-ink: #15473d; }
+.dx-project-badge[data-badge-ink="umber"] { --badge-ink: #55361d; }
+.dx-project-badge[data-badge-ink="charcoal"] { --badge-ink: #2b3342; }
+
+
+@media (width < 768px) {
+  /* The reader sheet covers the header; expose only its own project menu. */
+  body:has([data-studio-sheet-active]) [data-project-context="mobile"] { visibility: hidden; }
+  .studio-commentary-sheet:has([data-studio-expanded-editor]:not([hidden], [hidden] *)) [data-studio-project-context] { visibility: hidden; }
 }

@@ -139,6 +139,7 @@ try {
     await search.press("ArrowDown");
     await search.press("Enter");
     await phone.waitForURL(/joel\/3\?v=1#verse-number-1$/);
+    await phone.getByRole("button",{name:"Page options",exact:true}).tap();
     const read=phone.getByRole("button",{name:"Browse books",exact:true});
     await read.tap();
     const picker=phone.getByRole("dialog");

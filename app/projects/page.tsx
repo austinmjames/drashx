@@ -1,3 +1,5 @@
+import { ProjectBadge } from "@/app/components/project-badge";
+import { currentReaderProjects } from "@/lib/reader-projects";
 import { FolderPlus } from "lucide-react";
 import { accountButtonClass } from "@/app/components/account-fields";
 import { ProjectLoading } from "@/app/components/project-loading";
@@ -34,13 +36,14 @@ async function ProjectList() {
 
   const memberships = await loadOwnProjectMemberships(supabase, user.id);
   const ids = (memberships ?? []).map((row) => row.project_id as number);
-  const { data: projects } = ids.length
-    ? await supabase
+  const [{ data: projects }, directory] = await Promise.all([ids.length
+    ? supabase
         .from("projects")
         .select("id, slug, title, description")
         .in("id", ids)
         .order("updated_at", { ascending: false })
-    : { data: [] };
+    : { data: [] }, currentReaderProjects()]);
+  const badges = new Map(directory.map(project => [project.slug, project.badge]));
   const roleByProject = new Map(
     memberships.map((row) => [row.project_id as number, PROJECT_ACCESS_LABELS[projectAccessFor(row).level]]),
   );
@@ -64,8 +67,9 @@ async function ProjectList() {
         <ul className="flex flex-col gap-3">
           {(projects ?? []).map((project) => (
             <li key={project.id} className="rounded-[1.25rem] bg-md-surface-container p-4">
-              <Link href={`/projects/${project.slug}`} className="inline-flex min-h-12 min-w-12 max-w-full items-center rounded-lg font-medium text-md-primary [overflow-wrap:anywhere] hover:underline focus-visible:outline-2 focus-visible:outline-focus-ring">
-                {project.title}
+              <Link href={`/projects/${project.slug}`} className="inline-flex min-h-12 min-w-12 max-w-full items-center gap-2 rounded-lg font-medium text-md-primary [overflow-wrap:anywhere] hover:underline focus-visible:outline-2 focus-visible:outline-focus-ring">
+                <ProjectBadge slug={project.slug} badge={badges.get(project.slug)} />
+                <bdi className="min-w-0">{project.title}</bdi>
               </Link>
               <p className="mt-1 text-sm capitalize text-fg-secondary">
                 {roleByProject.get(project.id as number)}

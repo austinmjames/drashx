@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { BookOpenText, ChevronRight, Keyboard, Mail, ScrollText, Tag } from "lucide-react";
+import { PUBLIC_SUPPORT_MAILTO } from "@/lib/public-support";
+import { verifiedAnalyticsControls } from "@/lib/analytics-controls";
 import { loadAccountShell } from "@/lib/account-shell";
 import { accountResult, settingsAccountLoginHref, type AccountSearchParams } from "@/lib/settings-account";
 import { NotConfigured } from "@/app/components/not-configured";
@@ -24,7 +27,7 @@ export default function SettingsPage({ searchParams }: { searchParams: Promise<A
 }
 
 async function SettingsBody({ searchParams }: { searchParams: Promise<AccountSearchParams> }) {
-  const [account, params] = await Promise.all([loadAccountShell(), searchParams]);
+  const [account, params, metrics] = await Promise.all([loadAccountShell(), searchParams, verifiedAnalyticsControls()]);
   const result = accountResult(params);
   const accountOpen = params.section === "account" || Boolean(result.error || result.saved || result.password);
   const initial: SettingsSectionId = result.password || params.section === "security" ? "security" : accountOpen ? "account" : params.section === "help" || params.section === "legal" ? params.section : "account";
@@ -40,11 +43,16 @@ async function SettingsBody({ searchParams }: { searchParams: Promise<AccountSea
           </div>
         )}
         security={account.signedIn?<SecuritySettings params={params}/>:<Link href={settingsAccountLoginHref()} className={settingsLink}>Log in to change your password</Link>}
-        help={<div className="flex flex-wrap gap-2"><Link href="/help/user-guide" className={settingsLink}>User Guide</Link><Link href="/help/keyboard-shortcuts" className={settingsLink}>Keyboard shortcuts</Link></div>}
-        legal={<LegalSettings />}
+        help={<HelpSettings />}
+        legal={<LegalSettings analytics={account.signedIn&&metrics} />}
       />
     </main>
   );
 }
 
 const settingsLink = "inline-flex min-h-11 items-center gap-2 rounded-full bg-md-secondary-container px-4 text-sm font-medium text-md-on-secondary-container hover:bg-md-tonal-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring";
+
+function HelpSettings(){
+  const tools=[{href:"/help/user-guide",label:"User Guide",icon:BookOpenText},{href:"/help/keyboard-shortcuts",label:"Keyboard shortcuts",icon:Keyboard},{href:PUBLIC_SUPPORT_MAILTO,label:"Email support",icon:Mail},{href:"/changelog",label:"Changelog",icon:ScrollText},{href:"/pricing",label:"Pricing",icon:Tag}];
+  return <ul className="divide-y divide-border-subtle">{tools.map(({href,label,icon:Icon})=><li key={href}><Link href={href} className="flex min-h-11 items-center gap-3 rounded-lg px-2 py-2 text-sm hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><Icon className="size-4 shrink-0 text-fg-secondary" aria-hidden="true"/><span className="flex-1">{label}</span><ChevronRight className="size-4 shrink-0 text-fg-secondary rtl:rotate-180" aria-hidden="true"/></Link></li>)}</ul>;
+}

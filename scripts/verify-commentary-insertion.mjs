@@ -24,6 +24,8 @@ const previousGate = latePrepend ? new Promise(resolve => { releasePrevious = re
 const editor = "00000000-0000-4000-8000-000000000811";
 const viewer = "00000000-0000-4000-8000-000000000822";
 const project = { id: 9, slug: "reader-fixture", title: "Reader fixture", owner_id: editor, created_at: "2026-01-01" };
+const paneSwitcher=process.argv.includes("--pane-project-switcher");
+const second={...project,id:10,slug:"second-reader-fixture",title:"Second reader fixture"};
 const user = id => ({ id, email: "reader@example.test", aud: "authenticated", role: "authenticated", app_metadata: {}, user_metadata: {}, created_at: "2026-01-01" });
 const enc = data => Buffer.from(JSON.stringify(data)).toString("base64url");
 function session(id) {
@@ -47,6 +49,7 @@ const sampleArticles = [
   { id: 82, project_id: 88, scope: "chapter", chapter_id: 1, book_id: null, section_id: null, title: "Creation outside the project", body: "Fixture project only.", body_doc: null, position: 0 },
 ];
 let rejectNext = false;
+let paneSaveGate=null;
 const fixture = createServer(async (req, res) => {
   const path = new URL(req.url, "http://localhost");
   let id;
@@ -62,8 +65,8 @@ const fixture = createServer(async (req, res) => {
     case "profiles": return send(role ? [{ id, full_name: role, details_prompted_at: "2026-01-01" }] : []);
     case "legal_documents": return send([{slug:"privacy",version:notice.version,published_at:notice.publishedAt,title:notice.title,body:documentBody(current),requires_acceptance:true}]);
     case "legal_acceptances": return send(["terms", "privacy", "acceptable-use"].map(slug => ({ slug, version: slug === "privacy" ? notice.version : "2026-12-14.2" })));
-    case "projects": return send(role ? [project] : []);
-    case "project_members": await sleep(450); return send(role ? [{ project_id: project.id, user_id: id, role, projects: project }] : []);
+    case "projects": return send(role?[project,...(paneSwitcher&&role==="owner"?[second]:[])].filter(x=>!path.searchParams.has("slug")||path.searchParams.get("slug")==="eq."+x.slug):[]);
+    case "project_members": await sleep(450); return send(role?[project,...(paneSwitcher&&role==="owner"?[second]:[])].filter(x=>!path.searchParams.has("project_id")||path.searchParams.get("project_id")==="eq."+x.id).map(x=>({project_id:x.id,user_id:id,role,projects:x})):[]);
     case "books": return send([{ id: 1, slug: "genesis", work_id: 1, osis_code: "Gen", title: "Genesis" }]);
     case "chapters":
       if (previousGate && path.searchParams.get("number") === "eq.1") { previousRequested = true; await previousGate; }
@@ -95,7 +98,7 @@ const fixture = createServer(async (req, res) => {
     case "work_base_translations": return send([{ translation_id: 1 }]);
     case "project_verse_translations": return send(role ? [{ verse_id: 1, body: "Edited verse", is_edited: true }, { verse_id: 2, body: "Reset verse", is_edited: false }] : []);
     case "commentaries": {
-      if (!role) return send([]);
+      if (!role||path.searchParams.get("project_id")==="eq.10") return send([]);
       const match = path.searchParams.get("id");
       if (req.method === "DELETE") {
         if (role !== "owner") return send({code:"42501",message:"Denied"},403);
@@ -139,6 +142,7 @@ const fixture = createServer(async (req, res) => {
       return send(note.id);
     }
     case "studio_insert_commentary": {
+      if(paneSaveGate)await paneSaveGate;
       const chunks = [];
       for await (const part of req) chunks.push(part);
       const data = JSON.parse(Buffer.concat(chunks));
@@ -195,7 +199,40 @@ try {
   }
   assert.ok(ready);
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH ?? (await bundled.executablePath()), args: bundled.args });
-  if(process.argv.includes("--panel-initial-focus")){
+  if(paneSwitcher){
+    for(const width of [320,390]){
+      const startCount=inserts.length;const context=await browser.newContext({viewport:{width,height:850},hasTouch:true,isMobile:true,reducedMotion:"reduce"});
+      await context.addCookies([{name:"sb-127-auth-token",value:session(editor),url:base}]);const page=await context.newPage();page.setDefaultTimeout(15000);
+      await page.goto(base+"/projects/reader-fixture/commentary/genesis/1?v=1");
+      await page.getByRole("button",{name:"Open commentary for Genesis 1:1",exact:true}).tap();
+      const pane=page.getByRole("dialog",{name:"Commentary",exact:true});await pane.waitFor();
+      const trigger=pane.locator("[data-studio-project-context]").getByRole("button",{name:"Project menu, current: Reader fixture",exact:true});await trigger.tap();
+      const menu=page.getByRole("dialog",{name:"Projects",exact:true});await menu.waitFor();assert.equal(await menu.getByRole("link",{name:"Reader fixture",exact:true}).getAttribute("aria-current"),"page");
+      assert.match(await menu.getByRole("link",{name:"Second reader fixture",exact:true}).getAttribute("href"),/second-reader-fixture\/commentary\/genesis\/1\?v=1/);
+      await page.keyboard.press("Escape");await menu.waitFor({state:"hidden"});assert(await pane.isVisible());assert(await trigger.evaluate(el=>el===document.activeElement));
+      await pane.getByRole("button",{name:/^Add commentary/}).first().tap();
+      const composer=pane.getByRole("region",{name:"Add commentary editor"});await composer.waitFor();const title=composer.getByLabel("Title",{exact:true});await title.fill("Keep this unsaved draft");
+      const writerTrigger=composer.getByRole("button",{name:"Project menu, current: Reader fixture",exact:true}).or(trigger).filter({visible:true});await writerTrigger.click();await menu.waitFor();
+      const secondLink=menu.getByRole("link",{name:"Second reader fixture",exact:true});const before=page.url();
+      page.once("dialog",d=>{assert.match(d.message(),/Unsaved changes/);d.dismiss();});await secondLink.click();assert.equal(page.url(),before);assert.equal(await title.inputValue(),"Keep this unsaved draft");assert(await menu.isVisible());
+      page.once("dialog",d=>d.accept());await secondLink.click();await page.waitForURL(/second-reader-fixture\/commentary\/genesis\/1/);assert.equal(new URL(page.url()).searchParams.get("v"),"1");assert.equal(inserts.length,startCount);
+      if(width===320){
+        await page.goto(base+"/projects/reader-fixture/commentary/genesis/1?v=2");await page.getByRole("button",{name:"Open commentary for Genesis 1:2",exact:true}).tap();
+        const savingPane=page.getByRole("dialog",{name:"Commentary",exact:true});await savingPane.waitFor();await savingPane.getByRole("button",{name:/^Add commentary/}).first().tap();const savingEditor=savingPane.getByRole("region",{name:"Add commentary editor"});await savingEditor.waitFor();await savingEditor.getByLabel("Title",{exact:true}).fill("Synthetic pending save");await savingEditor.getByRole("textbox",{name:"Commentary",exact:true}).fill("Synthetic pending body");
+        let release;paneSaveGate=new Promise(resolve=>{release=resolve;});try{
+          await savingEditor.getByRole("button",{name:"Save commentary",exact:true}).click();await savingEditor.locator('[data-dx-authoring-editor][aria-busy="true"]').waitFor();
+          const busyTrigger=savingEditor.getByRole("button",{name:"Project menu, current: Reader fixture",exact:true}).or(savingPane.locator("[data-studio-project-context]").getByRole("button",{name:"Project menu, current: Reader fixture",exact:true})).filter({visible:true});await busyTrigger.click();await menu.waitFor();
+          const location=page.url();const confirmations=[];const unexpected=d=>{confirmations.push(d.message());d.dismiss();};page.on("dialog",unexpected);await menu.getByRole("link",{name:"Second reader fixture",exact:true}).click();await menu.getByText("Wait for your current save to finish.",{exact:true}).waitFor();assert.equal(page.url(),location);assert.deepEqual(confirmations,[]);page.off("dialog",unexpected);
+        }finally{release();paneSaveGate=null;}
+        await savingEditor.waitFor({state:"hidden"});assert.equal(inserts.length,startCount+1);
+      }
+      await page.goto(base+"/projects/reader-fixture/commentary/genesis/1/introductions/81?mode=edit");
+      await page.getByRole("button",{name:"Project menu, current: Reader fixture",exact:true}).filter({visible:true}).click();await menu.waitFor();
+      assert.equal(await menu.getByRole("link",{name:"Second reader fixture",exact:true}).getAttribute("href"),"/projects/second-reader-fixture/articles");
+      await page.keyboard.press("Escape");await menu.waitFor({state:"hidden"});await context.close();
+      console.log(width,"pane project switching, nested Escape, canceled draft navigation, exact passage and article manager destination PASS");
+    }
+  } else if(process.argv.includes("--panel-initial-focus")){
     for(const width of [320,390]){
       const context=await browser.newContext({viewport:{width,height:850},hasTouch:true,isMobile:true,reducedMotion:"reduce"});
       await context.addCookies([{name:"sb-127-auth-token",value:session(editor),url:base}]);
@@ -205,6 +242,7 @@ try {
       const check=async(title)=>{
         const panel=page.getByRole("dialog",{name:title,exact:true});await panel.waitFor();
         const header=panel.locator("[data-studio-sheet-heading]");
+        assert(await panel.locator("[data-studio-project-context]").getByRole("button",{name:"Project menu, current: Reader fixture",exact:true}).isVisible());
         const back=panel.getByRole("button",{name:"Back to reader",exact:true});
         assert.equal(await header.evaluate(el=>el===document.activeElement),true);
         assert.equal(await back.evaluate(el=>el.matches(":focus-visible")),false);
@@ -215,6 +253,13 @@ try {
         await page.keyboard.press("Enter");await panel.waitFor({state:"hidden"});
       };
       await verse.tap();await check("Commentary");
+      await verse.tap();const writingPanel=page.getByRole("dialog",{name:"Commentary",exact:true});await writingPanel.waitFor();
+      await writingPanel.getByRole("button",{name:/^Add commentary/}).first().click();
+      const composer=writingPanel.getByRole("region",{name:"Add commentary editor"});await composer.waitFor();
+      if(await composer.getAttribute("data-studio-expanded-editor")!==null)assert(await composer.locator("[data-studio-expanded-project-context]").getByRole("button",{name:"Project menu, current: Reader fixture",exact:true}).isVisible());
+      else assert(await writingPanel.locator("[data-studio-project-context]").isVisible());
+      await composer.getByRole("button",{name:"Cancel",exact:true}).click();await composer.waitFor({state:"hidden"});
+      await writingPanel.getByRole("button",{name:"Back to reader"}).click();await writingPanel.waitFor({state:"hidden"});
       await page.getByRole("button",{name:/^Articles for Genesis 1$/}).tap();await check("Articles");
       await verse.focus();await page.keyboard.press("Enter");await check("Commentary");
       assert.equal(await verse.evaluate(el=>el===document.activeElement),true);

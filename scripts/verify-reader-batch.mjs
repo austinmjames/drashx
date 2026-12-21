@@ -100,7 +100,7 @@ try {
     assert.equal(await page.locator('[id="Gen.1.2"] [data-edited-translation]').count(), 0);
     const header = page.locator("header").first();
     const search = header.getByRole("combobox", { name: "Jump to a passage" });
-    const projectMenu = header.getByRole("button", { name: /Project menu/ });
+    const projectMenu = page.getByRole("button", { name: /Project menu/ }).filter({visible:true});
     const books = header.getByRole("button", { name: "Browse books and chapters" });
     for (const button of [projectMenu, books]) {
       const box = await button.boundingBox();

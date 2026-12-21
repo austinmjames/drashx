@@ -2,7 +2,10 @@ import type { Metadata, Viewport } from "next";
 import { Arimo, Geist, Geist_Mono, Roboto } from "next/font/google";
 import { Suspense } from "react";
 import { AnalyticsConsent } from "./components/analytics-preferences";
-import { analyticsSettings } from "@/lib/analytics-config";
+import { verifiedAnalyticsControls } from "@/lib/analytics-controls";
+import { WorkspaceFooter } from "./components/workspace-footer";
+import { headers } from "next/headers";
+import { currentUser } from "@/lib/supabase/server";
 import { ActionToastViewport } from "./components/action-toast";
 import { AccountPrefsSync } from "./components/account-prefs-sync";
 import { PageScrollbar } from "./components/page-scrollbar";
@@ -45,9 +48,8 @@ export const metadata: Metadata = {
 };
 
 async function FooterWithVerifiedMetrics() {
-  const settings = analyticsSettings();
-  const metrics = settings ? await settings.policyIsCurrent() : false;
-  return <><SiteFooter metrics={metrics} />{metrics && <AnalyticsConsent />}</>;
+  const [metrics,{user},requestHeaders]=await Promise.all([verifiedAnalyticsControls(),currentUser(),headers()]);
+  return <><WorkspaceFooter signedIn={Boolean(user)} initialPath={requestHeaders.get("x-drashx-navigation-path")??"/"}><SiteFooter metrics={metrics}/></WorkspaceFooter>{metrics && <AnalyticsConsent />}</>;
 }
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -75,7 +77,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Suspense fallback={<Suspense fallback={null}><GlobalNavigationPlaceholder /></Suspense>}><GlobalNavigation /></Suspense>
           <div className="flex min-w-0 flex-1 flex-col">{children}</div>
         </div>
-        <Suspense fallback={<SiteFooter metrics={false} />}><FooterWithVerifiedMetrics /></Suspense>
+        <Suspense fallback={null}><FooterWithVerifiedMetrics /></Suspense>
       </body>
     </html>
   );

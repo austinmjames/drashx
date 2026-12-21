@@ -1,0 +1,18 @@
+import { Fragment, type ReactNode } from "react";
+import type { IntroNode } from "@/lib/chapter-intro-document";
+
+export function ArticleProse({ node }: { node:IntroNode }) {
+  const children=node.content?.map((item,index)=><ArticleProse key={index} node={item}/>);
+  switch(node.type) {
+    case "text":return (node.marks??[]).reduce<ReactNode>((n,m)=>m.type==="bold"?<strong>{n}</strong>:
+      m.type==="italic"?<em>{n}</em>:m.type==="underline"?<u>{n}</u>:n,node.text??"");
+    case "hardBreak":return <br/>;
+    case "footnoteReference":return node.attrs?.number ? <sup className="px-0.5 font-medium">{`{${node.attrs.number}}`}</sup> : null;
+    case "paragraph":return <p>{children}</p>;
+    case "heading":return node.attrs?.level===3?<h3 className="text-xl font-semibold">{children}</h3>:<h2 className="text-2xl font-semibold">{children}</h2>;
+    case "bulletList":return <ul className="list-disc ps-7">{children}</ul>;
+    case "orderedList":return <ol className="ps-7" type={node.attrs?.listStyle==="lower-alpha"?"a":node.attrs?.listStyle==="upper-alpha"?"A":"1"} start={node.attrs?.start}>{children}</ol>;
+    case "listItem":return <li>{children}</li>;
+    default:return <Fragment>{children}</Fragment>;
+  }
+}

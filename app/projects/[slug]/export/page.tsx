@@ -1,3 +1,5 @@
+import { ProjectBadge } from "@/app/components/project-badge";
+import { currentReaderProjects } from "@/lib/reader-projects";
 import { PageBackLink, pageBackTitleRowClass } from "@/app/components/page-back-link";
 import { FileDown, LibraryBig, Lock } from "lucide-react";
 import { notFound, redirect } from "next/navigation";
@@ -23,7 +25,8 @@ async function ProjectExport({params}: {params: Promise<{slug: string}>}) {
   // Supabase computes session expiry; defer it to an actual request.
   await connection();
   const {slug} = await params;
-  const access = await loadExportProject(slug);
+  const [access,directory] = await Promise.all([loadExportProject(slug),currentReaderProjects()]);
+  const badge=directory.find(project=>project.slug===slug)?.badge;
   if (access.kind === "auth") redirect(`/login?next=${encodeURIComponent(`/projects/${slug}/export`)}`);
   if (access.kind === "missing") notFound();
   const [account, coverageResponse, articlePicker] = await Promise.all([
@@ -49,7 +52,7 @@ async function ProjectExport({params}: {params: Promise<{slug: string}>}) {
           <LibraryBig aria-hidden="true" className="size-4" /> Editions <Lock aria-hidden="true" className="size-3"/>
         </button>
       </div>
-      <p className="text-fg-secondary">{access.project.title}</p>
+      <p className="flex min-w-0 items-center gap-2 text-fg-secondary"><ProjectBadge slug={slug} badge={badge}/><bdi className="min-w-0 wrap-anywhere">{access.project.title}</bdi></p>
       <p className="text-fg-secondary">Choose your content and layout, then preview a KDP hardcover or download a standard PDF if it falls outside the hardcover page limits.</p>
     </div>
     {access.books.length ? <ExportStudio options={typeof saved === "string" ? defaults : saved} books={access.books}

@@ -1,20 +1,24 @@
 import { CircleUserRound, LibraryBig } from "lucide-react";
 import { GuardedWorkspaceLink } from "./guarded-workspace-link";
+import { MobileHeaderActions } from "./mobile-header-actions";
 import { MobileNavigation } from "./mobile-navigation";
 import { DxMonogram } from "./dx-monogram";
 import Link from "next/link";
 import { ProfileMenu } from "@/app/components/profile-menu";
-import { ProjectPassagePicker } from "@/app/components/project-passage-picker";
 import { SiteHeaderSize } from "@/app/components/site-header-size";
 import { ReaderHeaderOptions } from "@/app/components/reader-options";
 import { ReferenceSearch } from "@/app/components/reference-search";
 import { loadAccountShell } from "@/lib/account-shell";
+import { currentUser } from "@/lib/supabase/server";
+import { currentProjectResume, projectResumeCookie } from "@/lib/project-resume";
+import { headers } from "next/headers";
+import { WorkspaceProjectHeader } from "./workspace-project-context";
 import { currentReaderProjects } from "@/lib/reader-projects";
 import { publicBooks } from "@/lib/scripture";
 
 export async function SiteHeader() {
   const chapters = Object.fromEntries(publicBooks().map(book => [book.slug, book.chapters]));
-  const [account, projects] = await Promise.all([loadAccountShell(), currentReaderProjects()]);
+  const [account, projects,{user},resume,requestHeaders] = await Promise.all([loadAccountShell(), currentReaderProjects(),currentUser(),currentProjectResume(),headers()]);
 
   const numberingByProject = Object.fromEntries(projects.map(p => [p.slug, p.numbering ?? "hebrew"] as const));
 
@@ -31,14 +35,14 @@ export async function SiteHeader() {
             <GuardedWorkspaceLink href="/projects" className="inline-flex min-h-11 items-center rounded-full px-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-focus-ring" prefetch={false}>Projects</GuardedWorkspaceLink>
           </nav>}
           <div className="min-w-0 flex-1"><ReferenceSearch naming={account.readerNaming} chapters={chapters} numberingByProject={numberingByProject} /></div>
-          <nav aria-label="Top navigation" className="flex shrink-0 items-center gap-1">
+          <nav aria-label="Top navigation" data-header-navigation className="flex shrink-0 items-center gap-1">
             <GuardedWorkspaceLink href="/browse" prefetch={false} data-site-only-navigation aria-label="Browse scripture library" title="Scripture library"
               className="hidden min-h-11 min-w-11 items-center justify-center rounded-full hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring md:inline-flex">
               <LibraryBig className="size-5" aria-hidden="true" />
             </GuardedWorkspaceLink>
             <MobileNavigation placement="project-header" naming={account.readerNaming} signedIn={account.signedIn} chapters={chapters} numberingByProject={numberingByProject} />
             <ReaderHeaderOptions />
-            <ProjectPassagePicker projects={projects} />
+            {account.signedIn && <MobileHeaderActions />}
             <div data-site-only-navigation className="hidden md:block">
               {account.signedIn ? <ProfileMenu fullName={account.fullName} email={account.email} />
               : <Link href="/login" aria-label="Log in" title="Log in" className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring">
@@ -47,8 +51,8 @@ export async function SiteHeader() {
             </div>
           </nav>
         </div>
+        {user&&<WorkspaceProjectHeader projects={projects} resumeSlug={resume?.project.slug??null} resumeHref={resume?.href??null} storageKey={projectResumeCookie(user.id)+":rail"} initialPath={requestHeaders.get("x-drashx-navigation-path")??"/"}/>}
       </header>
-      <MobileNavigation naming={account.readerNaming} signedIn={account.signedIn} chapters={chapters} numberingByProject={numberingByProject} />
     </>
   );
 }
