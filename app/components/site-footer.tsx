@@ -1,4 +1,4 @@
-import { BookOpenText, FileText, Mail, Scale, ScrollText, Shield, Tag } from "lucide-react";
+import { BookOpen, BookOpenText, FileText, Mail, Scale, ScrollText, Shield, Tag } from "lucide-react";
 import Link from "next/link";
 import { AnalyticsPreferences } from "./analytics-preferences";
 import { PUBLIC_SUPPORT_MAILTO } from "@/lib/public-support";
@@ -14,6 +14,7 @@ const links = [
   { href: PUBLIC_SUPPORT_MAILTO, label: "Email support", icon: Mail },
   { href: "/pricing", label: "Pricing", icon: Tag },
   { href: "/changelog", label: "Changelog", icon: ScrollText },
+  { href: "/verse", label: "Verse of the day", icon: BookOpen },
   { href: "/legal/terms", label: "Terms of Service", icon: Scale },
   { href: "/legal/privacy", label: "Privacy Policy", icon: Shield },
   { href: "/legal/acceptable-use", label: "Acceptable Use", icon: FileText },
