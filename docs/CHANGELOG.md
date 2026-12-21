@@ -2,6 +2,11 @@
 
 Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [ROADMAP.md](ROADMAP.md) and the linked milestone specs. This log separates production releases from work that still needs a release or follow-up. Add entries newest first, with PR links, what changed, and how it was verified. Do not include private deployment credentials or user data.
 
+## December 21, 2026
+
+### Prepared for release
+- Project owners can create a revocable single-use collaborator link beside email invites. The recipient signs in and explicitly accepts; a used or revoked link no longer shows its token. Migration `supabase/migrations/20261221180000_single_use_invite_links.sql` is not applied yet. (#418)
+
 ## December 17, 2026
 
 ### Prepared for release

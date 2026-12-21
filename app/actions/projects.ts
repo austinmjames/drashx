@@ -138,14 +138,60 @@ export async function inviteMember(formData: FormData) {
   redirect(`${path}?tab=people&inviteCreated=1#project-invites`);
 }
 
+export async function acceptInviteLink(formData: FormData) {
+  const token = String(formData.get("token") ?? "");
+  if (token.length < 16 || token.length > 128) redirect("/projects");
+  const supabase = await createClient();
+  if (!supabase) redirect("/login?error=not-configured");
+  const { data: userData } = await supabase.auth.getUser();
+  if (!userData.user) redirect(`/login?next=${encodeURIComponent(`/invite/${token}`)}`);
+
+  const { data: projectId, error } = await supabase.rpc("accept_project_invite", { p_token: token });
+  if (error?.message?.includes("legal acceptance required")) {
+    redirect(`/legal/accept?next=${encodeURIComponent(`/invite/${token}`)}`);
+  }
+  if (!error && projectId) {
+    const { data: project } = await supabase.from("projects").select("slug").eq("id", projectId).maybeSingle();
+    redirect(project?.slug ? `/projects/${project.slug}` : "/projects");
+  }
+  redirect(`/invite/${encodeURIComponent(token)}?inviteError=accept`);
+}
+
+export async function createSingleUseInvite(formData: FormData) {
+  const { supabase, projectId, path, granularAccess } = await requireAccessOwner(formData);
+  const access = parseProjectAccess(formData, { allowAdmin: granularAccess });
+  if (!access || (!granularAccess && access.access_level !== "read_only" && access.access_level !== "full_editor")) {
+    redirect(`${path}?tab=people&inviteError=invalid-link&inviteFailed=1#project-invites`);
+  }
+
+  const { data: token, error } = await supabase.rpc("create_project_invite_link", {
+    p_project_id: projectId,
+    p_role: access.role,
+    p_access_level: granularAccess ? access.access_level : null,
+    p_permissions: granularAccess ? access.permissions : [],
+  });
+  if (error || typeof token !== "string" || token.length < 16) {
+    redirect(`${path}?tab=people&inviteError=create-link&inviteFailed=1#project-invites`);
+  }
+
+  revalidatePath(path);
+  redirect(`${path}?tab=people&inviteCreated=link#project-invites`);
+}
+
 export async function revokeInvite(formData: FormData) {
   const { supabase, projectId, path } = await requireAccessOwner(formData);
   const inviteId = String(formData.get("inviteId") ?? "");
   if (!/^[1-9]\d*$/.test(inviteId)) redirect(`${path}?tab=people&inviteError=revoke&inviteFailed=1#project-invites`);
 
-  const { data: revoked, error } = await supabase.from("project_invites").delete()
-    .eq("id", inviteId).eq("project_id", projectId).is("accepted_at", null).select("id").maybeSingle();
-  if (error || !revoked) redirect(`${path}?tab=people&inviteError=revoke&inviteFailed=1#project-invites`);
+  const kind = String(formData.get("inviteKind") ?? "email");
+  if (kind === "link") {
+    const { error } = await supabase.rpc("revoke_project_invite_link", { p_invite_id: Number(inviteId) });
+    if (error) redirect(`${path}?tab=people&inviteError=revoke&inviteFailed=1#project-invites`);
+  } else {
+    const { data: revoked, error } = await supabase.from("project_invites").delete()
+      .eq("id", inviteId).eq("project_id", projectId).is("accepted_at", null).select("id").maybeSingle();
+    if (error || !revoked) redirect(`${path}?tab=people&inviteError=revoke&inviteFailed=1#project-invites`);
+  }
 
   revalidatePath(path);
   redirect(`${path}?tab=people&inviteRevoked=1#project-invites`);

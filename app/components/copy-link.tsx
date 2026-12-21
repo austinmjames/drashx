@@ -5,7 +5,7 @@ import { useState } from "react";
 import { accountControlClass, accountSecondaryButtonClass } from "./account-fields";
 import { showActionToast } from "./action-toast";
 
-export function CopyLink({ path, email }: { path: string; email: string }) {
+export function CopyLink({ path, email }: { path: string; email?: string }) {
   const [manualLink, setManualLink] = useState("");
 
   async function copy() {
@@ -21,7 +21,7 @@ export function CopyLink({ path, email }: { path: string; email: string }) {
 
   return (
     <div className={manualLink ? "grid min-w-0 grow gap-2" : ""}>
-      <button type="button" className={`${accountSecondaryButtonClass} w-fit`} onClick={() => void copy()} aria-label={`Copy invite link for ${email}`}>
+      <button type="button" className={`${accountSecondaryButtonClass} w-fit`} onClick={() => void copy()} aria-label={email ? `Copy invite link for ${email}` : "Copy single-use invite link"}>
         <Copy aria-hidden="true" className="size-4" /> Copy link
       </button>
       {manualLink ? (

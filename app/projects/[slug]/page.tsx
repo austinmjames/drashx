@@ -21,6 +21,7 @@ import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
 import {
   changeMemberRole,
+  createSingleUseInvite,
   inviteMember,
   removeMember,
   revokeInvite,
@@ -48,7 +49,17 @@ const tabClass = "inline-flex min-h-11 min-w-0 items-center justify-center gap-1
 const sectionToggleClass = "flex min-h-12 cursor-pointer list-none items-center gap-3 rounded-2xl px-4 py-2 text-sm font-medium focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus-ring [&::-webkit-details-marker]:hidden";
 
 type MemberSummary = { user_id: string; role: string; access_level?: unknown; permissions?: unknown };
-type InviteSummary = { id: number; email: string; role: string; token: string; expires_at: string; access_level?: unknown };
+type InviteSummary = {
+  id: number;
+  email: string | null;
+  role: string;
+  token: string | null;
+  expires_at: string;
+  access_level?: unknown;
+  invite_kind?: string | null;
+  revoked_at?: string | null;
+  accepted_at?: string | null;
+};
 
 export default function ProjectPage({
   params,
@@ -103,25 +114,42 @@ async function ProjectDetail({
   const [{ data: members }, { data: invites, error: inviteLoadError }, { data: progress, error: progressError }, { data: memberIcons }, directory] = await Promise.all([
     activeSection === "people" ? supabase.from("project_members").select(granularAccess ? "user_id, role, access_level, permissions" : "user_id, role").eq("project_id", project.id).overrideTypes<MemberSummary[], { merge: false }>() : Promise.resolve({ data: [] }),
     isOwner && activeSection === "people"
-      ? supabase.from("project_invites").select(granularAccess ? "id, email, role, token, expires_at, access_level" : "id, email, role, token, expires_at")
-          .eq("project_id", project.id).is("accepted_at", null).order("created_at", { ascending: false }).overrideTypes<InviteSummary[], { merge: false }>()
-      : Promise.resolve({ data: [], error: null }),
+      ? supabase.from("project_invites").select(granularAccess
+          ? "id, email, role, token, expires_at, access_level, invite_kind, revoked_at, accepted_at"
+          : "id, email, role, token, expires_at, invite_kind, revoked_at, accepted_at")
+          .eq("project_id", project.id).order("created_at", { ascending: false }).overrideTypes<InviteSummary[], { merge: false }>()
+      : Promise.resolve({ data: [] as InviteSummary[], error: null }),
     activeSection === "details" ? supabase.rpc("project_progress", { p_project_id: project.id }) : Promise.resolve({ data: null, error: null }),
     isOwner && activeSection === "people" ? supabase.rpc("studio_member_icons", { p_project: project.id }) : Promise.resolve({ data: [] }),
     currentReaderProjectDirectory(),
   ]);
+  let inviteLoad = { data: invites, error: inviteLoadError };
+  if (inviteLoad.error && isOwner && activeSection === "people") {
+    inviteLoad = await supabase.from("project_invites")
+      .select(granularAccess ? "id, email, role, token, expires_at, access_level" : "id, email, role, token, expires_at")
+      .eq("project_id", project.id).is("accepted_at", null).order("created_at", { ascending: false })
+      .overrideTypes<InviteSummary[], { merge: false }>();
+  }
+  const loadedInvites = inviteLoad.data;
+  const loadedInviteError = inviteLoad.error;
   const badge=directory.projects.find(item=>item.slug===project.slug)?.badge;
   const initials = new Map((memberIcons ?? []).map((member: { user_id: string; initials: string }) => [member.user_id, member.initials]));
 
+  const inviteRows = loadedInvites ?? [];
+  const linkInvitesReady = !loadedInviteError && inviteRows.every((invite) => invite.invite_kind !== undefined);
+  const pendingInvites = inviteRows.filter((invite) => !invite.accepted_at && !invite.revoked_at);
+  const closedLinkInvites = inviteRows.filter((invite) => invite.invite_kind === "link" && (invite.accepted_at || invite.revoked_at));
   const inviteError = typeof query.inviteError === "string" ? query.inviteError : "";
   const inviteNotice = (
     inviteError === "invalid" ? "Enter a valid email address and choose an access level."
+    : inviteError === "invalid-link" ? "Choose an access level for the single-use link."
     : inviteError === "duplicate" ? "That email already has a pending invite. Copy its link below, or revoke it to create a new one."
     : inviteError === "revoke" ? "This invite could not be revoked. It may have already been accepted or removed."
     : inviteError === "create" ? "Could not create the invite link. Try again."
+    : inviteError === "create-link" ? "Could not create the single-use link. Try again."
     : null
   );
-  const openInvites = Boolean(inviteNotice || query.inviteCreated === "1" || query.inviteRevoked === "1");
+  const openInvites = Boolean(inviteNotice || query.inviteCreated === "1" || query.inviteCreated === "link" || query.inviteRevoked === "1");
   const [translationSettings, numbering] = activeSection === "settings"
     ? await Promise.all([readProjectTranslationSettings(supabase, project.id), readProjectVerseNumbering(supabase, project.id)])
     : [null, null];
@@ -316,13 +344,14 @@ async function ProjectDetail({
           </summary>
           <div className="grid gap-4 px-5 pb-5 pt-1">
             <p className="text-sm leading-6 text-fg-secondary">
-              Create a link, then send it yourself. They’ll need to sign in with the email address you enter.
+              Email invites need that address. A single-use link has no recipient: anyone who opens an unused link can sign in and accept it once.
             </p>
             {inviteNotice ? <StatusNotice tone="error">{inviteNotice}</StatusNotice> : null}
             {inviteNotice && query.inviteFailed === "1"
               ? <RedirectErrorToast message={inviteNotice} parameter="inviteFailed" /> : null}
-            {inviteLoadError ? <StatusNotice tone="error">Could not load pending invites. Refresh to try again.</StatusNotice> : null}
+            {loadedInviteError ? <StatusNotice tone="error">Could not load pending invites. Refresh to try again.</StatusNotice> : null}
             {query.inviteCreated === "1" ? <RedirectSuccessToast message="Invite link created." parameter="inviteCreated" /> : null}
+            {query.inviteCreated === "link" ? <RedirectSuccessToast message="Single-use link created." parameter="inviteCreated" /> : null}
             {query.inviteRevoked === "1" ? <RedirectSuccessToast message="Invite revoked." parameter="inviteRevoked" /> : null}
             <form action={inviteMember} className="grid gap-3">
               <input type="hidden" name="slug" value={project.slug} />
@@ -333,28 +362,56 @@ async function ProjectDetail({
               <AccessFields granularAccess={granularAccess} />
               <PendingSubmitButton pendingLabel="Creating link…" className={`${accountSecondaryButtonClass} w-fit`}>Create link</PendingSubmitButton>
             </form>
-            {invites?.length ? (
+            {linkInvitesReady ? (
+              <form action={createSingleUseInvite} className="grid gap-3 border-t border-border-subtle pt-4">
+                <input type="hidden" name="slug" value={project.slug} />
+                <p className="text-sm font-medium">Single-use link</p>
+                <p className="text-sm leading-6 text-fg-secondary">
+                  Create a link without an email. It expires in 14 days, works once, and stops working if you revoke it. Membership is not publication credit.
+                </p>
+                <AccessFields granularAccess={granularAccess} />
+                <PendingSubmitButton pendingLabel="Creating single-use link…" className={`${accountSecondaryButtonClass} w-fit`}>Create single-use link</PendingSubmitButton>
+              </form>
+            ) : null}
+            {pendingInvites.length ? (
               <ul aria-label="Pending invitations" className="grid gap-2">
-                {invites.map((invite) => (
+                {pendingInvites.map((invite) => {
+                  const linkInvite = invite.invite_kind === "link";
+                  const inviteName = linkInvite ? "Single-use link" : invite.email || "Invite";
+                  return (
                     <li key={invite.id} className="grid gap-2 rounded-2xl bg-surface p-3 text-sm">
                       <div className="min-w-0 [overflow-wrap:anywhere]">
-                        <p className="font-medium">{invite.email}</p>
+                        <p className="font-medium">{inviteName}</p>
                         <p className="text-fg-secondary">
-                          {PROJECT_ACCESS_LABELS[projectAccessFor(invite).level]} · Expires{" "}
+                          Pending · {PROJECT_ACCESS_LABELS[projectAccessFor(invite).level]} · Expires{" "}
                           <time dateTime={invite.expires_at}>
                             {new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "UTC" }).format(new Date(invite.expires_at))}
                           </time>
                         </p>
                       </div>
                       <div className="flex flex-wrap items-center gap-2">
-                        <CopyLink path={`/invite/${encodeURIComponent(invite.token)}`} email={invite.email} />
+                        {invite.token ? <CopyLink path={`/invite/${encodeURIComponent(invite.token)}`} email={linkInvite ? undefined : invite.email ?? undefined} /> : null}
                         <form action={revokeInvite}>
                           <input type="hidden" name="slug" value={project.slug} />
                           <input type="hidden" name="inviteId" value={String(invite.id)} />
-                          <PendingSubmitButton pendingLabel="Revoking invite…" aria-label={`Revoke invite for ${invite.email}`} className="min-h-12 rounded-full px-4 font-medium text-md-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring">Revoke</PendingSubmitButton>
+                          <input type="hidden" name="inviteKind" value={linkInvite ? "link" : "email"} />
+                          <PendingSubmitButton pendingLabel="Revoking invite…" aria-label={`Revoke invite for ${inviteName}`} className="min-h-12 rounded-full px-4 font-medium text-md-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring">Revoke</PendingSubmitButton>
                         </form>
                       </div>
                     </li>
+                  );
+                })}
+              </ul>
+            ) : null}
+            {closedLinkInvites.length ? (
+              <ul aria-label="Used or revoked single-use links" className="grid gap-2">
+                {closedLinkInvites.map((invite) => (
+                  <li key={invite.id} className="rounded-2xl bg-surface p-3 text-sm">
+                    <p className="font-medium">Single-use link</p>
+                    <p className="text-fg-secondary">
+                      {invite.revoked_at ? "Revoked" : "Claimed"} · {PROJECT_ACCESS_LABELS[projectAccessFor(invite).level]}
+                    </p>
+                  </li>
                 ))}
               </ul>
             ) : null}
