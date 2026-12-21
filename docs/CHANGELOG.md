@@ -2,6 +2,11 @@
 
 Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [ROADMAP.md](ROADMAP.md) and the linked milestone specs. This log separates production releases from work that still needs a release or follow-up. Add entries newest first, with PR links, what changed, and how it was verified. Do not include private deployment credentials or user data.
 
+## December 21, 2026
+
+### Prepared for release
+- Profile settings call the biography About and add a bookstore link beside the author and organization websites. Published profiles show those links. Website values must be HTTP or HTTPS without credentials. The bookstore column needs its migration before saves can store the new link. (#67)
+
 ## December 17, 2026
 
 ### Prepared for release

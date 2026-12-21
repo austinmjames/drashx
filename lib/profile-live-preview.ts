@@ -14,7 +14,7 @@ export function liveProfileDraft(form:FormData,saved:ProfileDraft,projects:reado
     show_religion:form.has("show_religion"),show_denomination:form.has("show_denomination"),
     interests:[...new Set(form.getAll("interest").map(String))].filter(key=>interestKeys.has(key)),
     project_titles:projects.filter(p=>selected.has(p.id)).map(p=>p.title).slice(0,6),show_projects:form.has("show_projects"),
-    author_url:text("author_url"),organization_name:text("organization_name"),organization_url:text("organization_url"),
+    author_url:text("author_url"),organization_name:text("organization_name"),organization_url:text("organization_url"),bookstore_url:text("bookstore_url"),
     published:form.has("published"),search_discoverable:form.has("published")&&form.has("search_discoverable"),
     image_data:form.has("remove_image")?null:saved.image_data,
   };

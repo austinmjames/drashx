@@ -36,11 +36,13 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
   const {supabase,user}=await currentUser();
   if(!supabase||!user)redirect("/login?next=/profile");
   const fields = "public_name,handle,bio,status,religion,show_religion,denomination,show_denomination,interests,primary_language,published,publication_consent_at,author_url,organization_name,organization_url,project_titles,show_projects,image_data,updated_at";
-  const [withDiscovery, projects, privacy] = await Promise.all([
-    supabase.from("public_profile_drafts").select(`${fields},search_discoverable`).eq("user_id",user.id).maybeSingle(),
+  const [withExtras, projects, privacy] = await Promise.all([
+    supabase.from("public_profile_drafts").select(`${fields},search_discoverable,bookstore_url`).eq("user_id",user.id).maybeSingle(),
     supabase.from("projects").select("id,title").eq("owner_id",user.id).order("id"),
     currentPrivacyPublication(supabase),
   ]);
+  const hasBookstore=!profileColumnUnavailable(withExtras.error,"bookstore_url");
+  const withDiscovery=hasBookstore?withExtras:await supabase.from("public_profile_drafts").select(`${fields},search_discoverable`).eq("user_id",user.id).maybeSingle();
   const hasDiscovery=!profileColumnUnavailable(withDiscovery.error,"search_discoverable");
   const draftResult=hasDiscovery?withDiscovery:await supabase.from("public_profile_drafts").select(fields).eq("user_id",user.id).maybeSingle();
   const snapshot=!draftResult.error&&!projects.error?profileEditorSnapshot(draftResult.data,hasDiscovery):null;
@@ -48,7 +50,7 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
   const publicHref = snapshot?publicProfileHref(d):null;
   const errors:Record<string,string> = {
     fields:"Check the length of each field and use a lowercase URL handle.",
-    website:"Enter an HTTPS website without sign-in credentials.",
+    website:"Enter an HTTP or HTTPS website without sign-in credentials.",
     projects:"Choose up to six projects that you own.",
     image:"Choose a JPEG, PNG, or WebP picture under 700 KB.",
     save:"The profile could not be saved.",
@@ -104,7 +106,7 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
                 <span id={handleHint} className="text-xs font-normal text-fg-secondary-elevated">Your profile address: {urlPrefix}username</span>
               </label>
             </div>
-            <label className={label}>Bio<textarea name="bio" className={`${field} py-2`} defaultValue={d.bio} maxLength={2000} rows={3}/></label>
+            <label className={label}>About<textarea name="bio" className={`${field} py-2`} defaultValue={d.bio} maxLength={2000} rows={3}/></label>
             </div>
           </details>
           <details name="profile-panel" open={initialPanel==="privacy"} className={`${section} group`}>
@@ -133,6 +135,7 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
               <label className={label}>Author website<input name="author_url" type="url" placeholder="https://" className={field} defaultValue={d.author_url} maxLength={300}/></label>
               <label className={label}>Organization name<input name="organization_name" className={field} defaultValue={d.organization_name} maxLength={120}/></label>
               <label className={label}>Organization website<input name="organization_url" type="url" placeholder="https://" className={field} defaultValue={d.organization_url} maxLength={300}/></label>
+              {hasBookstore && <label className={label}>Bookstore link<input name="bookstore_url" type="url" placeholder="https://" className={field} defaultValue={d.bookstore_url} maxLength={300}/></label>}
             </div>
           </details>
           <details name="profile-panel" open={initialPanel==="visibility"} className={`${section} group`}>

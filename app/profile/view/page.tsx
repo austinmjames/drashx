@@ -15,7 +15,11 @@ const fields="public_name,handle,bio,status,religion,show_religion,denomination,
 async function OwnerProfile({searchParams}:{searchParams:Promise<{saved?:string;unpublished?:string}>}){
   const {supabase,user}=await currentUser();
   if(!supabase||!user)redirect("/login?next=/profile/view");
-  const [result,query]=await Promise.all([supabase.from("public_profile_drafts").select(fields).eq("user_id",user.id).maybeSingle().returns<ProfileDraft|null>(),searchParams]);
+  const queryPromise=searchParams;
+  let result=await supabase.from("public_profile_drafts").select(`${fields},bookstore_url`).eq("user_id",user.id).maybeSingle().returns<ProfileDraft|null>();
+  if(result.error && (result.error.code==="42703"||result.error.code==="PGRST204") && result.error.message.includes("bookstore_url"))
+    result=await supabase.from("public_profile_drafts").select(fields).eq("user_id",user.id).maybeSingle().returns<ProfileDraft|null>();
+  const query=await queryPromise;
   const href=result.error?null:publicProfileHref(result.data??emptyDraft);
   if(href)redirect(href+(query.saved==="1"?"?saved=1":""));
   return <main className="mx-auto grid w-full max-w-3xl min-w-0 flex-1 content-start gap-3 px-4 py-6 sm:px-6">

@@ -8,7 +8,7 @@ import { currentUser } from "@/lib/supabase/server";
 import { languageLabel, profileTradition } from "@/lib/profile-options";
 import { currentPrivacyPublication, legacyPrivacyVersion } from "@/lib/privacy-publication";
 import { profilePublicationIntent, matchesPublicationChoice, profileColumnUnavailable } from "@/lib/profile-publication-intent.mjs";
-import { httpsProfileUrl, interestKeys } from "@/lib/public-profile";
+import { interestKeys, profileWebUrl } from "@/lib/public-profile";
 
 const fail = (code:string):never => redirect("/profile?error="+code);
 function refreshSavedProfile(oldHandle?:string|null,newHandle?:string|null){
@@ -29,8 +29,8 @@ export async function saveProfileDraft(form:FormData) {
   const interests=[...new Set(form.getAll("interest").map(String))];
   if(public_name.length>80 || (handle&&!/^[a-z][a-z0-9-]{2,29}$/.test(handle)) || bio.length>2000 ||
     status.length>160 || religion.length>80 || denomination.length>100 || organization_name.length>120 || interests.some(key=>!interestKeys.has(key))) fail("fields");
-  const author_url=httpsProfileUrl(text("author_url")), organization_url=httpsProfileUrl(text("organization_url"));
-  if(author_url===null||organization_url===null) fail("website");
+  const author_url=profileWebUrl(text("author_url")), organization_url=profileWebUrl(text("organization_url")), bookstore_url=profileWebUrl(text("bookstore_url"));
+  if(author_url===null||organization_url===null||bookstore_url===null) fail("website");
   const selected=[...new Set(form.getAll("project").map(Number))];
   if(selected.length>6||selected.some(id=>!Number.isSafeInteger(id)||id<1))fail("projects");
   const projects=selected.length ? await supabase.from("projects").select("id,title").eq("owner_id",user.id).in("id",selected).order("id") : null;
@@ -50,11 +50,15 @@ export async function saveProfileDraft(form:FormData) {
     }catch{fail("image");}
   }
   const profileRows = supabase.from("public_profile_drafts");
-  const withDiscovery = await profileRows.select("published,search_discoverable,updated_at,handle")
+  const withDiscovery = await profileRows.select("published,search_discoverable,bookstore_url,updated_at,handle")
     .eq("user_id",user.id).maybeSingle();
-  const hasDiscovery = !profileColumnUnavailable(withDiscovery.error, "search_discoverable");
+  const hasBookstore = !profileColumnUnavailable(withDiscovery.error, "bookstore_url");
+  const discoverySource = hasBookstore ? withDiscovery : await profileRows.select("published,search_discoverable,updated_at,handle")
+    .eq("user_id",user.id).maybeSingle();
+  const hasDiscovery = !profileColumnUnavailable(discoverySource.error, "search_discoverable");
   if (!hasDiscovery && form.has("search_discoverable")) return fail("privacy");
-  const current = hasDiscovery ? withDiscovery : await profileRows
+  if (!hasBookstore && bookstore_url) return fail("save");
+  const current = hasDiscovery ? discoverySource : await profileRows
     .select("published,updated_at,handle").eq("user_id",user.id).maybeSingle();
   if (current.error) return fail("save");
   if(!profileRevisionMatches(form,current.data)){refreshSavedProfile(current.data?.handle);return fail("stale");}
@@ -74,6 +78,7 @@ export async function saveProfileDraft(form:FormData) {
   const fields = {
     user_id:user.id,public_name,handle:handle||null,bio,status,religion,show_religion:form.has("show_religion"),
     author_url,organization_name,organization_url,project_titles,show_projects:form.has("show_projects"),
+    ...(hasBookstore ? {bookstore_url} : {}),
     denomination,show_denomination:form.has("show_denomination"),interests,primary_language,
     published:intent.published,
     ...(hasDiscovery ? {search_discoverable:intent.discoverable} : {}),

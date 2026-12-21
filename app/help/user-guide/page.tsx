@@ -88,7 +88,7 @@ const sections = [
     icon: UserRound,
     steps: [
       "Open Settings and expand Account to see your sign-in email, edit your full name, or change your password. Password changes require your current password. On a phone, the Account tab opens this section directly.",
-      "Choose Profile from your profile icon menu to edit what other people can see. On a phone, that menu is at the top of Settings. Your private account details are separate from your public profile.",
+      "Choose Profile from your profile icon menu to edit what other people can see, including About, organization, website, and bookstore links. On a phone, that menu is at the top of Settings. Your private account details are separate from your public profile.",
     ],
   },
   {

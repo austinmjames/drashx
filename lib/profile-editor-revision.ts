@@ -14,7 +14,9 @@ export function profileEditorSnapshot(value:unknown,hasDiscovery:boolean):Profil
    (r.publication_consent_at!==null&&typeof r.publication_consent_at!=="string")||!strings(r.interests)||!strings(r.project_titles)||
    typeof r.updated_at!=="string"||!Number.isFinite(Date.parse(r.updated_at))||(hasDiscovery&&typeof r.search_discoverable!=="boolean"))return null;
  const {updated_at,...draft}=r;
- return {draft:{...draft,search_discoverable:hasDiscovery?r.search_discoverable:false} as ProfileDraft,revision:updated_at};
+ const bookstore_url=typeof r.bookstore_url==="string"?r.bookstore_url:r.bookstore_url==null?"":null;
+ if(bookstore_url===null)return null;
+ return {draft:{...draft,bookstore_url,search_discoverable:hasDiscovery?r.search_discoverable:false} as ProfileDraft,revision:updated_at};
 }
 export function profileRevisionMatches(form:FormData,current:{updated_at?:unknown}|null){
  const submitted=form.getAll("profile_revision");if(submitted.length!==1||typeof submitted[0]!=="string")return false;
