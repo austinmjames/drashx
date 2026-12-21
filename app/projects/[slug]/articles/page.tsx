@@ -16,6 +16,7 @@ import { managerContext, managerList, managerEditorHref } from "./manager-data";
 import { publicBooks } from "@/lib/scripture";
 import { ArticleLocation } from "./article-location";
 import { ArticleActions } from "./article-actions";
+import { importWordManuscript } from "./import-actions";
 export const metadata:Metadata={title:"Articles · DrashX",robots:{index:false,follow:false}};
 const control="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-md-secondary-container text-md-on-secondary-container hover:bg-md-tonal-hover focus-visible:outline-2 focus-visible:outline-focus-ring";
 
@@ -49,6 +50,13 @@ async function ArticleManager({params,searchParams}:{params:Promise<{slug:string
       </div>
       {ctx.canEdit&&<Link href={introHref({slug,book:"genesis",chapter:"1"},"new","project")+"&from=manager"} prefetch={false} aria-label="New project article" title="New project article" className={control}><FilePlus2 aria-hidden="true" className="size-5"/></Link>}
     </header>
+    {ctx.canEdit&&<form action={importWordManuscript.bind(null, slug)} className="grid gap-2 rounded-2xl bg-md-surface-container p-3">
+      <label className="grid gap-1 text-sm font-medium">Import Word manuscript
+        <input name="manuscript" type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required className="text-sm"/>
+      </label>
+      <p className="text-sm text-fg-secondary">Imports paragraph text as project articles. Hebrew and Greek stay in the order stored in the document.</p>
+      <button className="inline-flex min-h-11 w-fit items-center rounded-full bg-md-secondary-container px-4 text-sm font-medium text-md-on-secondary-container" type="submit">Import manuscript</button>
+    </form>}
     {!listing ? <StatusNotice tone="error">Articles could not be loaded. Please reload and try again.</StatusNotice> :
       <div className="grid min-w-0 gap-3 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.5fr)]">
         <section aria-label="Project articles" className={`${selected?"hidden md:block":""} min-w-0 rounded-2xl border border-border-subtle bg-md-surface-container p-2`}>
