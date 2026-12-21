@@ -5,7 +5,7 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 ## December 21, 2026
 
 ### Prepared for release
-- Project settings can export one project book as USFM or USX and preview a USFM or USX import. Import saves only verses that already exist in the project, and only for members who can edit translations. (#191)
+- Project settings can export one project book as USFM or USX and preview a USFM or USX import. Import saves only verses that already exist in the project, and only for members who can edit translations. (#191, #411)
 
 ## December 17, 2026
 
