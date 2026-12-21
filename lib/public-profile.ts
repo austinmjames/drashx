@@ -29,6 +29,7 @@ export type ProfileDraft = {
   author_url: string;
   organization_name: string;
   organization_url: string;
+  bookstore_url: string;
   project_titles: string[];
   show_projects: boolean;
   image_data: string | null;
@@ -36,17 +37,21 @@ export type ProfileDraft = {
 
 export const emptyDraft: ProfileDraft = {
   public_name:"",handle:null,bio:"",status:"",religion:"",show_religion:false,denomination:"",show_denomination:false,interests:[],primary_language:"",published:false,publication_consent_at:null,
-  author_url:"",organization_name:"",organization_url:"",project_titles:[],show_projects:false,image_data:null,
+  author_url:"",organization_name:"",organization_url:"",bookstore_url:"",project_titles:[],show_projects:false,image_data:null,
 };
 
-export function httpsProfileUrl(input:string): string | null {
+/** Accept an empty value or an HTTP/HTTPS URL with no credentials. */
+export function profileWebUrl(input:string): string | null {
   if(!input)return "";
   if(input.length>300)return null;
   try{
     const url=new URL(input);
-    return url.protocol==="https:" && !url.username && !url.password && url.href.length<=300 ? url.href : null;
+    return (url.protocol==="https:" || url.protocol==="http:") && !url.username && !url.password && url.href.length<=300 ? url.href : null;
   }catch{return null;}
 }
+
+/** @deprecated Use profileWebUrl. Kept for existing profile URL checks. */
+export const httpsProfileUrl = profileWebUrl;
 
 /** Link to the real public page only after the saved profile has consent. */
 export function publicProfileHref(draft: Pick<ProfileDraft, "published" | "publication_consent_at" | "handle">): string | null {
@@ -60,14 +65,14 @@ export function profilePreview(d:ProfileDraft) {
   return {
     name:d.public_name,handle:d.handle,bio:d.bio,status:d.status,image:d.image_data,
     religion:d.show_religion ? d.religion : "",denomination:d.show_denomination?d.denomination:"",interests:d.interests,primaryLanguage:d.primary_language,projects:d.show_projects ? d.project_titles : [],
-    authorUrl:d.author_url,organization:d.organization_name,organizationUrl:d.organization_url,
+    authorUrl:d.author_url,organization:d.organization_name,organizationUrl:d.organization_url,bookstoreUrl:d.bookstore_url??"",
   };
 }
 
 
-export type PublishedProfile = Pick<ProfileDraft, "public_name"|"handle"|"bio"|"status"|"image_data"|"author_url"|"organization_name"|"organization_url"|"religion"|"denomination"|"project_titles"|"interests"|"primary_language">;
+export type PublishedProfile = Pick<ProfileDraft, "public_name"|"handle"|"bio"|"status"|"image_data"|"author_url"|"organization_name"|"organization_url"|"bookstore_url"|"religion"|"denomination"|"project_titles"|"interests"|"primary_language">;
 export function publishedPreview(page:PublishedProfile) {
-  return profilePreview({...emptyDraft,...page,show_religion:true,show_denomination:true,show_projects:true});
+  return profilePreview({...emptyDraft,...page,bookstore_url:typeof page.bookstore_url==="string"?page.bookstore_url:"",show_religion:true,show_denomination:true,show_projects:true});
 }
 
 
@@ -76,6 +81,7 @@ export function isPublishedProfile(value:unknown): value is PublishedProfile {
   const p=value as Record<string,unknown>;
   const text=["public_name","handle","bio","status","author_url","organization_name","organization_url","religion","denomination","primary_language"];
   return text.every(key=>typeof p[key]==="string") &&
+    (p.bookstore_url===undefined||typeof p.bookstore_url==="string") &&
     (p.image_data===null||typeof p.image_data==="string") &&
     Array.isArray(p.project_titles)&&p.project_titles.every(v=>typeof v==="string") &&
     Array.isArray(p.interests)&&p.interests.every(v=>typeof v==="string");

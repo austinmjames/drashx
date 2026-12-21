@@ -143,6 +143,8 @@ These were not separate items in the previous roadmap. Each one is backlog.
 
 **Scope.** Add editable profile fields for About, Organization name, Website, and Bookstore link (such as an Amazon Author URL) in Profile settings and render them on public user profiles.
 
+**Shipped.** Profile settings label the existing biography About, keep organization name and website fields, and add a bookstore link. Website and bookstore values must be HTTP or HTTPS without credentials. Published profiles show those links.
+
 ## #057 — Custom avatar color and icon builder
 
 `[2][p3] [Backlog] #057 (x1): Custom avatar color and icon builder`

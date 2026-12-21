@@ -1,13 +1,13 @@
 import Image from "next/image";
 import { BookOpen, Building2, Globe2, Languages, Link2, UserRound } from "lucide-react";
-import { httpsProfileUrl, interestLabels, type profilePreview } from "@/lib/public-profile";
+import { interestLabels, profileWebUrl, type profilePreview } from "@/lib/public-profile";
 import { languageLabel } from "@/lib/profile-options";
 
 type Preview = ReturnType<typeof profilePreview>;
 const profileLink = "inline-flex min-h-11 min-w-0 max-w-full items-center gap-2 rounded-full bg-md-secondary-container px-3 py-2 text-sm font-medium text-md-on-secondary-container hover:bg-md-tonal-hover focus-visible:outline-2 focus-visible:outline-focus-ring";
 
 export function ProfileCard({preview, publicHeading=false,privateHeading=false,localImage}: {preview:Preview; publicHeading?:boolean;privateHeading?:boolean;localImage?:string|null}) {
-  const author=httpsProfileUrl(preview.authorUrl), organization=httpsProfileUrl(preview.organizationUrl);
+  const author=profileWebUrl(preview.authorUrl), organization=profileWebUrl(preview.organizationUrl), bookstore=profileWebUrl(preview.bookstoreUrl);
   const name=preview.name||"Display name";
   const interests = preview.interests.filter(key=>Object.hasOwn(interestLabels,key));
   const details = [
@@ -32,14 +32,15 @@ export function ProfileCard({preview, publicHeading=false,privateHeading=false,l
       {preview.status&&<p className="text-sm font-medium">{preview.status}</p>}
       {preview.bio&&<p className="whitespace-pre-wrap leading-relaxed">{preview.bio}</p>}
     </div>}
-    {(details.length>0 || author || organization || preview.organization) && <div className="grid min-w-0 gap-2 border-t border-border-subtle pt-3">
+    {(details.length>0 || author || organization || preview.organization || bookstore) && <div className="grid min-w-0 gap-2 border-t border-border-subtle pt-3">
       {details.length>0 && <dl className="grid min-w-0 gap-2 text-sm sm:grid-cols-2">
         {details.map(({label,text,Icon})=><div key={label} className="flex min-w-0 items-start gap-2">
           <Icon aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-fg-secondary-elevated" /><div className="min-w-0"><dt className="text-xs text-fg-secondary-elevated">{label}</dt><dd>{text}</dd></div>
         </div>)}
       </dl>}
-      {(author || organization || preview.organization) && <div className="flex min-w-0 flex-wrap items-center gap-2">
+      {(author || organization || preview.organization || bookstore) && <div className="flex min-w-0 flex-wrap items-center gap-2">
         {author&&<a href={author} rel="ugc nofollow noreferrer" className={profileLink}><Link2 aria-hidden="true" className="size-4 shrink-0" /> Author website</a>}
+        {bookstore&&<a href={bookstore} rel="ugc nofollow noreferrer" className={profileLink}><BookOpen aria-hidden="true" className="size-4 shrink-0" /> Bookstore</a>}
         {organization
           ? <a href={organization} rel="ugc nofollow noreferrer" className={profileLink}><Building2 aria-hidden="true" className="size-4 shrink-0" /><span className="min-w-0">{preview.organization||"Organization website"}</span></a>
           : preview.organization ? <p className="inline-flex min-w-0 items-center gap-2 text-sm"><Building2 aria-hidden="true" className="size-4 shrink-0" /><span className="min-w-0">{preview.organization}</span></p> : null}

@@ -22,7 +22,7 @@
 [2][p2] [In Progress] #052 (x1): Show locked Pro controls to free users
 [2][p3] [Backlog] #053 (x1): Word card tabs for info and references
 [2][p3] [Backlog] #054 (x1): View all notifications history page
-[2][p3] [In Progress] #056 (x1): About, organization, website, and bookstore
+[2][p3] [Done:2026-12-21] #056 (x1): About, organization, website, and bookstore
 [2][p3] [Backlog] #057 (x1): Custom avatar color and icon builder
 [2][p3] [Backlog] #058 (x1): Block users from their public profile
 [2][p3] [Backlog] #059 (x1): Follow and unfollow from public profiles

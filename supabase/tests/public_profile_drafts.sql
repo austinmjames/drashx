@@ -28,11 +28,20 @@ do $$ declare pub jsonb; begin
  if pub ? 'user_id' or pub ? 'full_name' or pub ? 'email' or pub ? 'publication_consent_at' then raise exception 'Account data leaked'; end if;
 end $$;
 select set_config('request.jwt.claim.sub','47aaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa',true);
-update public.public_profile_drafts set show_religion=true,show_denomination=false,show_projects=true;
+update public.public_profile_drafts set show_religion=true,show_denomination=false,show_projects=true,
+  author_url='http://author.example.test', bookstore_url='https://books.example.test/author';
+do $$ begin
+  begin
+    update public.public_profile_drafts set bookstore_url='javascript:alert(1)';
+    raise exception 'Unsafe bookstore URL was accepted';
+  exception when check_violation then null;
+  end;
+end $$;
 set local role anon;
 do $$ declare pub jsonb; begin
  pub:=public.read_public_profile('qa-public');
  if pub->>'religion' <> 'Christianity' or pub->>'denomination' <> '' or pub->'project_titles' <> '["An explicit title"]'::jsonb then raise exception 'Opt-in controls were not independent'; end if;
+ if pub->>'author_url' <> 'http://author.example.test' or pub->>'bookstore_url' <> 'https://books.example.test/author' then raise exception 'Public profile omitted website or bookstore'; end if;
  if has_table_privilege('anon','public.public_profile_drafts','select') then raise exception 'Anon has draft grants'; end if;
 end $$;
 set local role authenticated;
