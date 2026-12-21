@@ -5,7 +5,7 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 ## December 21, 2026
 
 ### Prepared for release
-- While editing a project translation, the editor can suggest earlier edited translations of the same original-language source in that project. Using a suggestion fills the open draft and does not save until the translator saves. (#189)
+- While editing a project translation, the editor can suggest earlier edited translations of the same original-language source in that project. Using a suggestion fills the open draft and does not save until the translator saves. (#189, #410)
 
 ## December 17, 2026
 
