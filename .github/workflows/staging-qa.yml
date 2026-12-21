@@ -1,0 +1,47 @@
+name: Protected staging QA
+on:
+  workflow_dispatch:
+    inputs:
+      stage_url:
+        description: Exact protected staging deployment URL (no token or query)
+        required: true
+        type: string
+      expected_commit:
+        description: Expected deployed Git commit (40 hexadecimal characters)
+        required: true
+        type: string
+  schedule:
+    - cron: '17 */3 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: protected-staging-qa
+  cancel-in-progress: false
+
+jobs:
+  staging-qa:
+    if: github.repository == 'austinmjames/drashx' && github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || vars.DRASHX_UNATTENDED_QA_ENABLED == 'true')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: staging-qa
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: node scripts/verify-staging-qa-identity.mjs
+      - name: Verify protected staging (synthetic account only)
+        env:
+          DRASHX_QA_STAGE_URL: ${{ inputs.stage_url || vars.DRASHX_STAGING_QA_URL }}
+          DRASHX_QA_EXPECTED_COMMIT: ${{ inputs.expected_commit }}
+          DRASHX_QA_EMAIL: ${{ secrets.DRASHX_STAGING_QA_EMAIL }}
+          DRASHX_QA_PASSWORD: ${{ secrets.DRASHX_STAGING_QA_PASSWORD }}
+        run: node scripts/verify-unattended-staging.mjs

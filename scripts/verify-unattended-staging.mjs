@@ -1,0 +1,104 @@
+// Local or GitHub-hosted execution. No static bypass URL, no secrets printed.
+// Vercel Trusted Sources validates short-lived OIDC tokens issued to this exact workflow.
+import assert from "node:assert/strict";
+import {chromium} from "playwright-core";
+import bundled from "@sparticuz/chromium";
+import {stagingQaTarget,matchingStagingQaIdentity,stagingQaAudience,validStagingQaClaims} from "../lib/staging-qa-identity.mjs";
+const target=stagingQaTarget(process.env.DRASHX_QA_STAGE_URL??"");
+if(!target)throw Error("Staging URL is missing or outside the dedicated protected project");
+const expected=process.env.DRASHX_QA_EXPECTED_COMMIT||null;
+if(expected&&!/^[a-f0-9]{40}$/.test(expected))throw Error("Expected SHA must be a full Git commit");
+if(process.env.GITHUB_EVENT_NAME==="workflow_dispatch"&&!expected)throw Error("Manual dispatch requires exact deployment commit");
+const email=process.env.DRASHX_QA_EMAIL,password=process.env.DRASHX_QA_PASSWORD;
+if(email!=="qa-writer@drashx-staging.example.invalid"||!password)throw Error("Synthetic staging account secrets required");
+let step="OIDC authentication",browser;
+try{
+ const issuer=new URL(process.env.ACTIONS_ID_TOKEN_REQUEST_URL??"https://invalid.invalid");
+ if(issuer.protocol!=="https:"||!(issuer.hostname==="token.actions.githubusercontent.com"||issuer.hostname.endsWith(".actions.githubusercontent.com"))||issuer.username||issuer.password||!process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN)throw Error("Missing trusted GitHub OIDC environment");
+ issuer.searchParams.set("audience",stagingQaAudience);
+ const issued=await fetch(issuer,{headers:{Authorization:`Bearer ${process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN}`,Accept:"application/json"},redirect:"error",signal:AbortSignal.timeout(8000)});
+ if(!issued.ok)throw Error("OIDC token unavailable");
+ const {value:token}=await issued.json();if(typeof token!=="string"||token.length>16000||!validStagingQaClaims(token))throw Error("OIDC token claims mismatch");
+ const auth={"x-vercel-trusted-oidc-idp-token":token};
+ step="verify exact staging identity";
+ const identityResponse=await fetch(new URL("/api/staging-qa/identity",target),{headers:auth,redirect:"error",cache:"no-store",signal:AbortSignal.timeout(10000)});
+ if(!identityResponse.ok)throw Error("Staging identity not available");
+ const identity=await identityResponse.json();if(!matchingStagingQaIdentity(identity,expected,target))throw Error("Wrong stage/deployed commit");
+ console.log("Verified dedicated staging deployment commit:",identity.commit);
+ const origin=target.origin;
+ browser=await chromium.launch({executablePath:await bundled.executablePath(),args:bundled.args});
+ for(const width of [390,1280]){
+  step=`${width} isolated browser`;
+  const ctx=await browser.newContext({viewport:{width,height:850},isMobile:width<768,hasTouch:width<768,serviceWorkers:"block"});
+  // Do not let Playwright replay the credential on an external redirect.
+  await ctx.route("**/*",async route=>{
+   if(new URL(route.request().url()).origin!==origin)return route.abort();
+   try{
+    const response=await route.fetch({headers:{...route.request().headers(),...auth},maxRedirects:0,timeout:15000});
+    await route.fulfill({response});
+   }catch{
+    // Browser transport exceptions can expose headers; fail the request without logging them.
+    await route.abort().catch(()=>{});
+   }
+  });
+  const page=await ctx.newPage();page.setDefaultTimeout(16000);const faults=[];page.on("pageerror",()=>faults.push("browser error"));
+  const project="staging-reader-qa";
+  let createdTitle=null;
+  async function deleteOwnFixture(pane,stamp){
+   const card=pane.locator("[data-commentary-card]").filter({has:page.getByText(stamp,{exact:true})});
+   if(await card.count()!==1)throw Error("Synthetic note not uniquely identified");
+   if(width>=768)await card.hover();
+   await card.getByRole("button",{name:"Commentary options",exact:true}).click();
+   await page.getByRole("dialog",{name:"Commentary actions"}).getByRole("button",{name:"Delete commentary",exact:true}).click();
+   await page.getByRole("dialog",{name:"Delete commentary?"}).getByRole("button",{name:"Delete commentary",exact:true}).click();
+   await card.waitFor({state:"detached"});
+  }
+  async function openNote(){const verse=page.getByRole("button",{name:/Open commentary for .*1:1/}).first();await verse.waitFor();await verse.click();const pane=width<768?page.getByRole("dialog",{name:"Commentary"}):page.getByRole("complementary",{name:"Commentary panel"});await pane.waitFor();return pane;}
+  async function searchPassage(text){const search=page.getByRole("combobox",{name:"Search DrashX"});await search.fill(text);await search.press("Enter");await page.waitForURL(url=>url.origin===origin&&url.pathname===`/projects/${project}/commentary/matthew/1`);}
+  async function options(){const overflow=page.getByRole("button",{name:"Page options",exact:true});if(await overflow.isVisible())await overflow.click();await page.getByRole("button",{name:"Reader options",exact:true}).click();return page.getByRole("dialog",{name:"Reader options"});}
+  try{
+   step=`${width} authenticate synthetic writer`;await page.goto(origin+"/login");await page.getByLabel("Email",{exact:true}).fill(email);await page.getByLabel("Password",{exact:true}).fill(password);await page.getByRole("button",{name:"Log in",exact:true}).click();await page.waitForURL(url=>url.origin===origin&&url.pathname!=="/login");
+   step=`${width} project passage search`;await page.goto(origin+`/projects/${project}/commentary/genesis/1`);await searchPassage("Matthew 1");
+   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+   step=`${width} search type and reader options`;const input=page.getByRole("combobox",{name:"Search DrashX"});await input.focus();const types=page.getByRole("button",{name:/Search type:/});await types.click();const menu=page.getByRole("menu",{name:"Search type"});await menu.waitFor();assert(await menu.getByRole("menuitemradio",{name:"All",exact:true}).isVisible());await page.keyboard.press("Escape");await input.blur();
+   const settings=await options();await settings.waitFor();assert(await settings.getByText("Languages",{exact:true}).isVisible());await page.keyboard.press("Escape");await settings.waitFor({state:"hidden"});
+   step=`${width} open and close commentary`;let pane=await openNote();if(width<768){const box=await pane.boundingBox();assert(box&&Math.abs(box.x)<1&&box.width>=width-1);assert.equal(await pane.evaluate(el=>getComputedStyle(el).borderTopLeftRadius),"0px");await pane.getByRole("button",{name:"Back to reader",exact:true}).click();await pane.waitFor({state:"hidden"});assert(page.url().includes(`/projects/${project}/commentary/matthew/1`));pane=await openNote();}
+   step=`${width} synthetic author write/save`;const stamp=`QA smoke ${Date.now()} ${width}`;createdTitle=stamp;
+   const add=pane.getByRole("button",{name:"Add commentary",exact:true}).first();await add.click();const editor=pane.locator("[data-dx-authoring-editor]");await editor.waitFor();const title=editor.getByLabel("Title",{exact:true});if(await title.count())await title.fill(stamp);else await pane.getByLabel("Title",{exact:true}).fill(stamp);const body=editor.getByRole("textbox",{name:"Commentary",exact:true});await body.fill(stamp);await editor.getByRole("button",{name:"Save commentary",exact:true}).click();let card=pane.locator("[data-commentary-card]").filter({hasText:stamp});await card.waitFor();
+   if(width<768){await pane.getByRole("button",{name:"Back to reader",exact:true}).click();assert(page.url().includes(`/projects/${project}/commentary/matthew/1`));pane=await openNote();card=pane.locator("[data-commentary-card]").filter({hasText:stamp});await card.waitFor();}
+   step=`${width} synthetic cleanup`;await deleteOwnFixture(pane,stamp);createdTitle=null;
+   step=`${width} translator affordance without writing`;if(width<768)await pane.getByRole("button",{name:"Back to reader",exact:true}).click();
+   // First long-press may be the new mobile affordance, or the previously visible pencil.
+   const edit=page.getByRole("button",{name:/Edit translation for .*1:1/}).first();
+   const verse=page.locator("[data-studio-verse-card]").first();
+   if(width>=768){await verse.hover();await edit.click();}
+   else if(await verse.locator("[data-translation-press-target]").count()){
+    const translation=verse.locator("[data-translation-press-target]");
+    await translation.scrollIntoViewIfNeeded();
+    const bounds=await translation.boundingBox();assert(bounds);
+    const session=await ctx.newCDPSession(page);
+    await session.send("Input.dispatchTouchEvent",{type:"touchStart",touchPoints:[{x:bounds.x+Math.min(20,bounds.width/2),y:bounds.y+10}]});
+    const actions=verse.getByRole("group",{name:"Translation actions"});await actions.waitFor();
+    await session.send("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});await session.detach();
+    await actions.getByRole("button",{name:"Edit",exact:true}).click();
+   }else{await edit.click();}
+   const translationEditor=verse.locator("[data-dx-authoring-editor]");
+   const lock=page.getByRole("dialog",{name:/first edit locks this project/i});
+   await translationEditor.or(lock).first().waitFor();
+   if(await lock.isVisible())await lock.getByRole("button",{name:"Continue editing",exact:true}).click();
+   await translationEditor.waitFor();await translationEditor.getByRole("button",{name:"Cancel",exact:true}).click();
+   await translationEditor.waitFor({state:"detached"});
+   assert.deepEqual(faults,[]);console.log(`${width}: protected sign-in/search/commentary/save/cleanup and reader/translation controls PASS`);
+  }finally{if(createdTitle){
+    try{
+      // Recovery stays inside the exact authorized staging project and removes only the unique generated note.
+      await page.goto(origin+`/projects/${project}/commentary/matthew/1`);
+      const recoveryPane=await openNote();
+      const recoveryCard=recoveryPane.locator("[data-commentary-card]").filter({has:page.getByText(createdTitle,{exact:true})});
+      if(await recoveryCard.count()===1)await deleteOwnFixture(recoveryPane,createdTitle);
+      else if(await recoveryCard.count()>1)throw Error("Ambiguous QA note");
+    }catch{console.error("Synthetic QA note may remain; inspect the dedicated staging project only.");}
+   }await ctx.close();}
+ }
+}catch{console.error(`Protected staging QA failed at: ${step}. Sensitive transport/browser diagnostics suppressed.`);process.exitCode=1;}
+finally{await browser?.close();}
