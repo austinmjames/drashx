@@ -11,6 +11,7 @@ import { VERSE_NUMBERINGS, verseNumberingName } from "@/lib/verse-numbering";
 import { AccessFields } from "./access-fields";
 import { ProjectProgress, type ProjectProgressData } from "./project-progress";
 import { ProFeaturePrompts } from "@/app/projects/pro-feature-prompts";
+import { TranslationExchange } from "./translation-exchange";
 import { ProjectLoading } from "@/app/components/project-loading";
 import { RedirectErrorToast, RedirectSuccessToast } from "@/app/components/action-toast";
 import { StatusNotice } from "@/app/components/status-notice";
@@ -122,9 +123,17 @@ async function ProjectDetail({
     : null
   );
   const openInvites = Boolean(inviteNotice || query.inviteCreated === "1" || query.inviteRevoked === "1");
-  const [translationSettings, numbering] = activeSection === "settings"
-    ? await Promise.all([readProjectTranslationSettings(supabase, project.id), readProjectVerseNumbering(supabase, project.id)])
-    : [null, null];
+  const [translationSettings, numbering, projectBooks] = activeSection === "settings"
+    ? await Promise.all([
+      readProjectTranslationSettings(supabase, project.id),
+      readProjectVerseNumbering(supabase, project.id),
+      supabase.from("project_books").select("books!inner(slug,title,sort_order)").eq("project_id", project.id),
+    ])
+    : [null, null, null];
+  const exchangeBooks = (projectBooks?.data ?? []).flatMap((row) => {
+    const book = Array.isArray(row.books) ? row.books[0] : row.books;
+    return book && typeof book.slug === "string" && typeof book.title === "string" ? [{ slug: book.slug, title: book.title, sort: Number(book.sort_order) || 0 }] : [];
+  }).sort((a, b) => a.sort - b.sort).map(({ slug: bookSlug, title }) => ({ slug: bookSlug, title }));
   const error = typeof query.error === "string" ? query.error : "";
   const projectError = error === "forbidden" ? "You do not have edit access for that change."
     : error === "invalid" ? "Enter a project name."
@@ -251,6 +260,7 @@ async function ProjectDetail({
               </button>
             </li>)}
           </ul>}
+          <TranslationExchange slug={project.slug} books={exchangeBooks} canImport={allows("edit_translation")} />
         </section>
       ) : null}
 
