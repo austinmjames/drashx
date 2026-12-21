@@ -11,8 +11,8 @@ export type ProjectDestination = {
 };
 export type ProjectNavigationGroup = { label: string; destinations: ProjectDestination[] };
 
-export function projectNavigationGroups({slug, pathname, articlesOpen = false, verse, canPublish, resumeHref, reviewAttention}: {
-  slug: string | null; pathname: string; articlesOpen?: boolean; verse?: string | null; mayWrite?: boolean; mayManage?: boolean; canPublish: boolean; resumeHref?: string | null; reviewAttention?: number|null;
+export function projectNavigationGroups({slug, pathname, articlesOpen = false, verse, canPublish, resumeHref, reviewAttention, reviewProject}: {
+  slug: string | null; pathname: string; articlesOpen?: boolean; verse?: string | null; mayWrite?: boolean; mayManage?: boolean; canPublish: boolean; resumeHref?: string | null; reviewAttention?: number|null; reviewProject?: string | null;
 }): ProjectNavigationGroup[] {
   const root = slug ? "/projects/" + encodeURIComponent(slug) : null;
   const readerRoute = !!root && pathname.startsWith(root + "/commentary/") &&
@@ -29,7 +29,7 @@ export function projectNavigationGroups({slug, pathname, articlesOpen = false, v
     {id:"reader",label:"Editor",href:readerHref,current:readerRoute && !articlesOpen},
     {id:"articles",label:"Articles",href:articleHref,current:!!root && (pathname===root+"/articles" || editingArticle || (readerRoute && articlesOpen))},
     {id:"research",label:"Research",group:"research",current:pathname.startsWith("/browse")||pathname.startsWith("/read")},
-    ...(typeof reviewAttention==="number"?[{id:"review" as const,label:"Review",href:"/review",current:pathname==="/review",badge:reviewAttention}]:[]),
+    ...(typeof reviewAttention==="number"?[{id:"review" as const,label:"Review",href:reviewProject?`/review?project=${encodeURIComponent(reviewProject)}`:"/review",current:pathname==="/review",badge:reviewAttention}]:[]),
     {id:"overview",label:"Projects",href:"/projects",current:pathname==="/projects"||pathname==="/projects/new"||pathname===root},
     {id:"export",label:"Export",href:root&&canPublish ? root+"/export" : undefined,current:!!root&&pathname===root+"/export"},
   ];

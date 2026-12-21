@@ -97,6 +97,7 @@ delete from public.project_commentary_discussions where id=current_setting('revi
 select set_config('request.jwt.claim.sub','22222222-2222-4222-8222-222222222222',true);
 do $$ begin
  if (select unresolved from public.personal_review_summary())<>1 or exists(select from public.review_reply_receipts where reply_id=current_setting('review.reply')::bigint) then raise exception 'deleted reply still in queue'; end if;
+ if (select coalesce(sum(attention),0) from public.personal_review_project_counts())<>(select attention from public.personal_review_summary()) then raise exception 'project review counts do not match the aggregate badge'; end if;
 end $$;
 reset role;
 set local role anon;

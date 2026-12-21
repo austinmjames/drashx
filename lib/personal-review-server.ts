@@ -13,3 +13,12 @@ export const currentReviewSummary=cache(async():Promise<ReviewSummary|null>=>{
  const {supabase,user}=await currentUser();if(!supabase||!user)return null;
  const {data,error}=await supabase.rpc("personal_review_summary");return error?null:decodeReviewSummary(data);
 });
+export const reviewProjectCounts=cache(async():Promise<Record<string,number>>=>{
+ const {supabase,user}=await currentUser();if(!supabase||!user)return {};
+ const {data,error}=await supabase.rpc("personal_review_project_counts");
+ if(error||!Array.isArray(data))return {};
+ return Object.fromEntries(data.flatMap((row:{project_slug?:unknown;attention?:unknown})=>{
+  const attention=typeof row.attention==="number"?row.attention:typeof row.attention==="string"&&/^\d+$/.test(row.attention)?Number(row.attention):NaN;
+  return typeof row.project_slug==="string"&&Number.isSafeInteger(attention)&&attention>0?[[row.project_slug,attention]]:[];
+ }));
+});

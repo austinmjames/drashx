@@ -12,6 +12,15 @@ export function projectResumeCookie(userId: string) {
   return `dx-project-${createHash("sha256").update(userId).digest("hex").slice(0, 16)}`;
 }
 
+/** Cookie-backed project only. A missing cookie is not treated as a selection. */
+export const currentSelectedProjectSlug = cache(async () => {
+  const [{ user }, projects] = await Promise.all([currentUser(), currentReaderProjects()]);
+  if (!user || !projects.length) return null;
+  const raw = (await cookies()).get(projectResumeCookie(user.id))?.value ?? "";
+  const match = /^([a-z0-9-]{1,64})~/.exec(raw);
+  return match && projects.some(project => project.slug === match[1]) ? match[1] : null;
+});
+
 export const currentProjectResume = cache(async () => {
   const [{ user }, projects] = await Promise.all([currentUser(), currentReaderProjects()]);
   if (!user || !projects.length) return null;

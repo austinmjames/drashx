@@ -20,18 +20,20 @@ type ContextProps={projects:readonly ReaderProject[];resumeSlug:string|null;resu
 export function useWorkspaceProject({projects,resumeSlug,storageKey,initialPath}:ContextProps){
  const live=usePathname(),ready=useSyncExternalStore(subscribeHydration,hydrated,serverHydrated);
  const pathname=ready?(live??initialPath):initialPath;
+ const search=useSearchParams();
  const stored=useSyncExternalStore(subscribeWorkspaceStorage,()=>readWorkspaceStorage(storageKey+":project"),emptyWorkspaceStorage);
  const routeProject=projects.find(p=>pathname===`/projects/${encodeURIComponent(p.slug)}`||pathname.startsWith(`/projects/${encodeURIComponent(p.slug)}/`));
- const selected=routeProject??projects.find(p=>p.slug===stored)??projects.find(p=>p.slug===resumeSlug)??projects[0];
- useEffect(()=>{if(routeProject)writeWorkspaceStorage(storageKey+":project",routeProject.slug);},[routeProject,storageKey]);
+ const reviewProject=pathname==="/review"?projects.find(p=>p.slug===(search.get("project")??"")):undefined;
+ const selected=routeProject??reviewProject??projects.find(p=>p.slug===stored)??projects.find(p=>p.slug===resumeSlug)??projects[0];
+ useEffect(()=>{if(routeProject)writeWorkspaceStorage(storageKey+":project",routeProject.slug);else if(reviewProject)writeWorkspaceStorage(storageKey+":project",reviewProject.slug);},[routeProject,reviewProject,storageKey]);
  return {pathname,selected};
 }
 type Passage={book:string;chapter:number;verse?:number};
 type Selection=Passage&{pathname:string;requested:string|null};
 const choice="flex min-h-11 min-w-0 items-center gap-2 rounded-xl px-3 py-2 text-sm text-fg-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring";
 const iconClass="size-5 shrink-0";
-export function ProjectContextControl({projects,selected,pathname,resumeSlug,resumeHref,variant,compact=false}:{
- projects:readonly ReaderProject[];selected?:ReaderProject;pathname:string;resumeSlug:string|null;resumeHref:string|null;variant:"mobile"|"rail"|"pane";compact?:boolean;
+export function ProjectContextControl({projects,selected,pathname,resumeSlug,resumeHref,variant,compact=false,reviewCounts={}}:{
+ projects:readonly ReaderProject[];selected?:ReaderProject;pathname:string;resumeSlug:string|null;resumeHref:string|null;variant:"mobile"|"rail"|"pane";compact?:boolean;reviewCounts?:Record<string,number>;
 }){
  const query=useSearchParams(),[open,setOpen]=useState(false),[visiblePassage,setVisiblePassage]=useState<Selection|null>(null);
  const id=useId(),dialog=useRef<HTMLDialogElement>(null),trigger=useRef<HTMLButtonElement>(null),heading=useRef<HTMLHeadingElement>(null);
@@ -51,18 +53,18 @@ export function ProjectContextControl({projects,selected,pathname,resumeSlug,res
  if(!selected)return <div className={root} data-project-context={variant}><GuardedWorkspaceLink href={projectCreationHref(current)} prefetch={false} title="Create project" aria-label="Create project" className={style}>{badge}<span className={text}>Create project</span></GuardedWorkspaceLink></div>;
  const names=new Map<string,number>();for(const p of projects)names.set(p.title,(names.get(p.title)??0)+1);
  const articleWorkspace=/^\/projects\/[^/]+\/(?:articles(?:\/|$)|commentary\/[^/]+\/\d+\/introductions(?:\/|$))/.test(pathname);
- const projectHref=(item:ReaderProject)=>articleWorkspace?`/projects/${encodeURIComponent(item.slug)}/articles`:current?projectPassageHref(item.slug,current.book,current.chapter,current.verse):item.slug===resumeSlug&&resumeHref?.startsWith(`/projects/${encodeURIComponent(item.slug)}/commentary/`)?resumeHref:projectPassageHref(item.slug,"genesis",1);
+ const projectHref=(item:ReaderProject)=>pathname==="/review"?`/review?project=${encodeURIComponent(item.slug)}`:articleWorkspace?`/projects/${encodeURIComponent(item.slug)}/articles`:current?projectPassageHref(item.slug,current.book,current.chapter,current.verse):item.slug===resumeSlug&&resumeHref?.startsWith(`/projects/${encodeURIComponent(item.slug)}/commentary/`)?resumeHref:projectPassageHref(item.slug,"genesis",1);
  return <div className={root} data-project-context={variant}>
   <button ref={trigger} type="button" title={label} aria-label={label} aria-haspopup="dialog" aria-expanded={open} aria-controls={id} className={style} onClick={()=>setOpen(true)}>{variant==="rail"?<span className="flex items-center gap-0.5">{badge}{!compact&&<ChevronDown className="size-3 shrink-0 text-fg-secondary" aria-hidden="true"/>}</span>:badge}<span className={text}>{selected.title}</span>{variant!=="rail"&&<ChevronDown className="size-3.5 shrink-0 text-fg-secondary" aria-hidden="true"/>}</button>
   <dialog ref={dialog} id={id} aria-labelledby={id+"-title"} className={`dx-scroll fixed m-0 max-h-[75dvh] overflow-auto overscroll-contain bg-md-dialog p-2 text-fg-primary shadow-xl ${variant!=="rail"?"backdrop:bg-scrim/45 inset-x-0 bottom-0 top-auto mx-auto w-full max-w-lg rounded-t-3xl pb-[max(0.75rem,env(safe-area-inset-bottom))]":"backdrop:bg-transparent inset-auto w-[min(20rem,calc(100vw-7rem))] rounded-2xl border border-border-subtle"}`}
    onKeyDown={e=>{if(e.key==="Escape")e.stopPropagation();}} onCancel={e=>{e.preventDefault();e.stopPropagation();close();}} onClose={()=>setOpen(false)} onClick={e=>{if(e.target===e.currentTarget){const r=e.currentTarget.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close();}}}>
    <header className="flex items-center justify-between gap-2 px-3"><h2 ref={heading} id={id+"-title"} tabIndex={-1} className="text-base font-semibold outline-none">Projects</h2><button type="button" aria-label="Close projects" onClick={()=>close()} className="grid size-11 place-items-center rounded-full hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><X className={iconClass} aria-hidden="true"/></button></header>
    <div className="grid gap-1">{projects.map(item=><div key={item.slug} className="flex min-w-0 items-center gap-1">
-    <GuardedWorkspaceLink href={projectHref(item)} prefetch={false} aria-current={item.slug===selected.slug?"page":undefined} className={choice+" flex-1 aria-[current=page]:bg-md-secondary-container"} onNavigate={()=>close(false)}><ProjectBadge slug={item.slug} badge={item.badge}/><span className="min-w-0 flex-1 wrap-anywhere">{item.title}</span>{item.slug===selected.slug&&<Check className="size-4 shrink-0" aria-hidden="true"/>}</GuardedWorkspaceLink>
+    <GuardedWorkspaceLink href={projectHref(item)} prefetch={false} aria-current={item.slug===selected.slug?"page":undefined} aria-label={reviewCounts[item.slug]?`${item.title}, ${reviewCounts[item.slug]} items need review`:undefined} className={choice+" flex-1 aria-[current=page]:bg-md-secondary-container"} onNavigate={()=>close(false)}><ProjectBadge slug={item.slug} badge={item.badge}/><span className="min-w-0 flex-1 wrap-anywhere">{item.title}</span>{!!reviewCounts[item.slug]&&<span aria-hidden="true" className="rounded-full bg-md-primary px-1.5 text-[11px] font-medium text-md-on-primary">{reviewCounts[item.slug]>99?"99+":reviewCounts[item.slug]}</span>}{item.slug===selected.slug&&<Check className="size-4 shrink-0" aria-hidden="true"/>}</GuardedWorkspaceLink>
     <GuardedWorkspaceLink href={`/projects/${encodeURIComponent(item.slug)}`} title={`View details for ${item.title}`} aria-label={`View details for ${item.title}${(names.get(item.title)??0)>1?` (${item.slug})`:""}`} className={choice+" min-w-11 justify-center px-0"} prefetch={false} onNavigate={()=>close(false)}><Ellipsis className={iconClass} aria-hidden="true"/></GuardedWorkspaceLink>
    </div>)}</div>
    <div className="mt-1 grid gap-1 border-t border-border-subtle pt-1"><GuardedWorkspaceLink href="/projects" prefetch={false} className={choice} onNavigate={()=>close(false)}><LayoutList className={iconClass} aria-hidden="true"/> Manage projects</GuardedWorkspaceLink><GuardedWorkspaceLink href={projectCreationHref(current)} prefetch={false} className={choice} onNavigate={()=>close(false)}><FolderPlus className={iconClass} aria-hidden="true"/> Create project</GuardedWorkspaceLink></div>
   </dialog>
  </div>;
 }
-export function WorkspaceProjectHeader(props:ContextProps){const {pathname,selected}=useWorkspaceProject(props);return <ProjectContextControl {...props} pathname={pathname} selected={selected} variant="mobile"/>;}
+export function WorkspaceProjectHeader(props:ContextProps&{reviewCounts?:Record<string,number>}){const {pathname,selected}=useWorkspaceProject(props);return <ProjectContextControl {...props} pathname={pathname} selected={selected} variant="mobile" reviewCounts={props.reviewCounts}/>;}
