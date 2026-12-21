@@ -1,4 +1,5 @@
 "use client";
+import { TranslationEditAffordance } from "./translation-edit-affordance";
 import { TranslationLockDialog } from "./translation-lock-dialog";
 import type { ProjectTranslationBase } from "@/lib/project-translation-base";
 
@@ -157,14 +158,7 @@ export function StudioEditor({ children, ...props }: EditorProps & { children?: 
     {confirmLock && props.firstEditEdition && <TranslationLockDialog edition={props.firstEditEdition}
       onCancel={() => {setConfirmLock(false);requestAnimationFrame(() => trigger.current?.focus());}}
       onContinue={() => {setConfirmLock(false);setState(undefined);setOpened(true);setExpanded(true);}} />}
-    {!props.hideTrigger && (translation ? !expanded && <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-1">
-      {children}
-      <button ref={trigger} type="button" data-translation-edit-trigger aria-label={props.label} title={props.label}
-        className="inline-flex size-11 items-center justify-center rounded-full text-fg-secondary-elevated hover:bg-surface-elevated focus-visible:outline-2 focus-visible:outline-focus-ring"
-        onClick={toggle}>
-        <Pencil aria-hidden="true" className="size-4" strokeWidth={1.5} />
-      </button>
-    </div> : <button type="button" aria-expanded={expanded} aria-label={props.label} title={props.label}
+    {!props.hideTrigger && (translation ? !expanded && <TranslationEditAffordance label={props.label} onEdit={toggle} triggerRef={trigger}>{children}</TranslationEditAffordance> : <button type="button" aria-expanded={expanded} aria-label={props.label} title={props.label}
       className={`${accountSecondaryButtonClass} w-fit ${props.entry != null ? "min-w-11 px-0" : ""}`} onClick={toggle}>
       {props.entry != null ? <Pencil aria-hidden="true" className="size-4" /> : <><FilePenLine aria-hidden="true" className="size-4 shrink-0" />
         {props.label}<ChevronDown aria-hidden="true" className={`size-4 ${expanded ? "rotate-180" : ""}`} /></>}

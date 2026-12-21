@@ -6,7 +6,7 @@ import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { currentPrivacyPublication } from "@/lib/privacy-publication";
 import { currentUser } from "@/lib/supabase/server";
-import { emptyDraft, profileInterests, publicProfileHref, type ProfileDraft } from "@/lib/public-profile";
+import { emptyDraft, profileInterests, publicProfileHref } from "@/lib/public-profile";
 import { accountButtonClass, accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
 import { RedirectSuccessToast } from "@/app/components/action-toast";
 import { StatusNotice } from "@/app/components/status-notice";
@@ -16,6 +16,9 @@ import { TraditionFields } from "./tradition-fields";
 import { ProfileForm } from "./profile-form";
 import { siteUrl } from "@/lib/site-url";
 import { ProfileLanguageField } from "./profile-language-field";
+import { ProfilePreviewJump } from "./profile-preview-jump";
+import { profileEditorSnapshot } from "@/lib/profile-editor-revision";
+import { profileColumnUnavailable } from "@/lib/profile-publication-intent.mjs";
 
 export const metadata: Metadata = { title:"Profile · DrashX", robots:{index:false,follow:false} };
 const field = accountControlClass;
@@ -32,21 +35,24 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
   const query=await searchParams;
   const {supabase,user}=await currentUser();
   if(!supabase||!user)redirect("/login?next=/profile");
-  const fields = "public_name,handle,bio,status,religion,show_religion,denomination,show_denomination,interests,primary_language,published,publication_consent_at,author_url,organization_name,organization_url,project_titles,show_projects,image_data";
-  const [draftResult, projects, discovery, privacy] = await Promise.all([
-    supabase.from("public_profile_drafts").select(fields).eq("user_id",user.id).maybeSingle().returns<ProfileDraft|null>(),
+  const fields = "public_name,handle,bio,status,religion,show_religion,denomination,show_denomination,interests,primary_language,published,publication_consent_at,author_url,organization_name,organization_url,project_titles,show_projects,image_data,updated_at";
+  const [withDiscovery, projects, privacy] = await Promise.all([
+    supabase.from("public_profile_drafts").select(`${fields},search_discoverable`).eq("user_id",user.id).maybeSingle(),
     supabase.from("projects").select("id,title").eq("owner_id",user.id).order("id"),
-    supabase.from("public_profile_drafts").select("search_discoverable").eq("user_id",user.id).maybeSingle(),
     currentPrivacyPublication(supabase),
   ]);
-  const d=draftResult.data??emptyDraft;
-  const publicHref = draftResult.error ? null : publicProfileHref(d);
+  const hasDiscovery=!profileColumnUnavailable(withDiscovery.error,"search_discoverable");
+  const draftResult=hasDiscovery?withDiscovery:await supabase.from("public_profile_drafts").select(fields).eq("user_id",user.id).maybeSingle();
+  const snapshot=!draftResult.error&&!projects.error?profileEditorSnapshot(draftResult.data,hasDiscovery):null;
+  const d=snapshot?.draft??emptyDraft;
+  const publicHref = snapshot?publicProfileHref(d):null;
   const errors:Record<string,string> = {
     fields:"Check the length of each field and use a lowercase URL handle.",
     website:"Enter an HTTPS website without sign-in credentials.",
     projects:"Choose up to six projects that you own.",
     image:"Choose a JPEG, PNG, or WebP picture under 700 KB.",
     save:"The profile could not be saved.",
+    stale:"Your profile changed since this editor was opened. No changes were saved. The latest saved values are below; review them before editing.",
     tradition:"Choose a religion and denomination, or enter your own under Other.",
     language:"Choose an available primary language.",
     publish:"Enter a display name and handle before publishing.",
@@ -68,22 +74,23 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
             <PageBackLink href="/profile/view" label="Back to Profile" />
             <h1 className="text-2xl font-semibold">Profile</h1>
           </div>
-          {!draftResult.error && <span className="inline-flex items-center gap-1.5 rounded-full bg-md-secondary-container px-2.5 py-1 text-xs font-medium text-md-on-secondary-container">
+          {snapshot && <span className="inline-flex items-center gap-1.5 rounded-full bg-md-secondary-container px-2.5 py-1 text-xs font-medium text-md-on-secondary-container">
             {published ? <Globe2 aria-hidden="true" className="size-3.5" /> : <LockKeyhole aria-hidden="true" className="size-3.5" />}
             {published ? "Public" : "Not published"}
           </span>}
         </div>
-        {!draftResult.error && (publicHref
+        {snapshot && (publicHref
           ? <Link className={accountSecondaryButtonClass} href={publicHref} prefetch={false}><Eye className="size-4" aria-hidden="true" /> View public profile</Link>
-          : <a href="#profile-preview" className={accountSecondaryButtonClass}><Eye className="size-4" aria-hidden="true" /> Live preview</a>)}
+          : <ProfilePreviewJump className={accountSecondaryButtonClass}><Eye className="size-4" aria-hidden="true" /> Live preview</ProfilePreviewJump>)}
       </div>
       <p className="max-w-prose text-sm text-fg-secondary">Edit what others can see. Your account name, email, and project contents stay private.</p>
     </header>
     {query.saved==="1" && <RedirectSuccessToast message="Profile saved." parameter="saved"/>}
     {query.unpublished==="1" && <RedirectSuccessToast message="Profile unpublished." parameter="unpublished"/>}
     {query.error && errors[query.error] && <StatusNotice tone="error">{errors[query.error]}</StatusNotice>}
-    {draftResult.error ? <StatusNotice tone="warning">Profile drafts aren’t available yet.</StatusNotice> :
-      <ProfileForm action={saveProfileDraft} unpublishAction={unpublishProfile} initial={{...d,search_discoverable:discovery.data?.search_discoverable??false}} projects={profileProjectList}>
+    {!snapshot ? <StatusNotice tone="warning">Your saved profile could not be loaded. Reload this page before editing; no changes were made.</StatusNotice> :
+      <ProfileForm key={snapshot.revision} action={saveProfileDraft} unpublishAction={unpublishProfile} initial={d} projects={profileProjectList}>
+          <input type="hidden" name="profile_revision" value={snapshot.revision}/>
           <details name="profile-panel" open={initialPanel==="identity"} className={`${section} group`}>
             <summary className={summary}><UserRound aria-hidden="true" className="size-4 shrink-0" /> Public identity <SectionArrow/></summary>
             <div className="grid min-w-0 gap-3 border-t border-border-subtle p-3 sm:p-4">
@@ -104,7 +111,7 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
             <summary className={summary}><Shield aria-hidden="true" className="size-4 shrink-0" /> Privacy <SectionArrow/></summary>
             <div className="grid gap-1 border-t border-border-subtle p-3 sm:p-4">
             <label className={`${check} font-medium`}>{privacy && <input type="hidden" name="profile_privacy_version" value={privacy.version}/>}<input type="checkbox" name="published" defaultChecked={d.published}/> Publish profile</label>
-            {!discovery.error && <label className={check}><input type="checkbox" name="search_discoverable" defaultChecked={discovery.data?.search_discoverable ?? false}/> Show my published profile in search</label>}
+            {hasDiscovery && <label className={check}><input type="checkbox" name="search_discoverable" defaultChecked={d.search_discoverable ?? false}/> Show my published profile in search</label>}
             <p className="text-sm text-fg-secondary-elevated">If published, anyone with the link can see your public fields. Saving applies these choices.</p>
             </div>
           </details>
@@ -149,7 +156,7 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
           </details>
           <div className="flex flex-wrap items-center gap-2">
             <button type="submit" className={accountButtonClass}><Save aria-hidden="true" className="size-4" /> Save profile</button>
-            <a href="#profile-preview" className="inline-flex min-h-11 items-center rounded-full px-3 text-sm font-medium text-fg-secondary focus-visible:outline-2 focus-visible:outline-focus-ring lg:hidden">Live preview</a>
+            <ProfilePreviewJump className="inline-flex min-h-11 items-center rounded-full px-3 text-sm font-medium text-fg-secondary focus-visible:outline-2 focus-visible:outline-focus-ring lg:hidden">Live preview</ProfilePreviewJump>
           </div>
       </ProfileForm>}
     </main>;

@@ -51,7 +51,7 @@ const sections = [
     title: "Edit the English translation",
     icon: Pencil,
     steps: [
-      "Open a book in your project and select the pencil beside its English text. With Editor or Admin access, or Custom access that allows translation edits, you can edit it right there. Change the wording or use Add footnote, then choose Save translation.",
+      "Open a book in your project and select the pencil beside its English text on desktop, or long-press a translation on a touch screen and select Edit. With Editor or Admin access, or Custom access that allows translation edits, you can edit it right there. Change the wording or use Add footnote, then choose Save translation.",
       "The first saved translation edit locks the chosen base edition for the project. The first-edit prompt lets you continue or cancel; simply opening the editor does not lock it. Edits stay in the project, and Reset to base English restores the base wording without unlocking the edition.",
     ],
   },
