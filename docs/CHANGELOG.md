@@ -5,7 +5,7 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 ## December 21, 2026
 
 ### Prepared for release
-- Research panels show two scripture chapters side by side. Linked panels follow the same chapter and verse, and unlinked panels move independently. (#176)
+- Research panels show two scripture chapters side by side. Linked panels follow the same chapter and verse, and unlinked panels move independently. (#176, #412)
 
 ## December 17, 2026
 
