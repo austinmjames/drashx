@@ -2,6 +2,11 @@
 
 Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [ROADMAP.md](ROADMAP.md) and the linked milestone specs. This log separates production releases from work that still needs a release or follow-up. Add entries newest first, with PR links, what changed, and how it was verified. Do not include private deployment credentials or user data.
 
+## December 21, 2026
+
+### Prepared for release
+- Project translators can review a chapter in a back-translation workspace. The original text, saved project translation, and a translator-written back-translation stay separate, and viewers can read saved review text. Migration `supabase/migrations/20261221183000_project_back_translations.sql` is not applied yet. (#190)
+
 ## December 17, 2026
 
 ### Prepared for release
