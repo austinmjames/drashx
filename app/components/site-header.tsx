@@ -11,6 +11,7 @@ import { ReferenceSearch } from "@/app/components/reference-search";
 import { loadAccountShell } from "@/lib/account-shell";
 import { currentUser } from "@/lib/supabase/server";
 import { currentProjectResume, projectResumeCookie } from "@/lib/project-resume";
+import { reviewProjectCounts } from "@/lib/personal-review-server";
 import { headers } from "next/headers";
 import { WorkspaceProjectHeader } from "./workspace-project-context";
 import { currentReaderProjects } from "@/lib/reader-projects";
@@ -51,7 +52,7 @@ export async function SiteHeader() {
             </div>
           </nav>
         </div>
-        {user&&<WorkspaceProjectHeader projects={projects} resumeSlug={resume?.project.slug??null} resumeHref={resume?.href??null} storageKey={projectResumeCookie(user.id)+":rail"} initialPath={requestHeaders.get("x-drashx-navigation-path")??"/"}/>}
+        {user&&<WorkspaceProjectHeader projects={projects} resumeSlug={resume?.project.slug??null} resumeHref={resume?.href??null} storageKey={projectResumeCookie(user.id)+":rail"} initialPath={requestHeaders.get("x-drashx-navigation-path")??"/"} reviewCounts={await reviewProjectCounts()}/>}
       </header>
     </>
   );

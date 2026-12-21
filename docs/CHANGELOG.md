@@ -2,6 +2,11 @@
 
 Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [ROADMAP.md](ROADMAP.md) and the linked milestone specs. This log separates production releases from work that still needs a release or follow-up. Add entries newest first, with PR links, what changed, and how it was verified. Do not include private deployment credentials or user data.
 
+## December 21, 2026
+
+### Prepared for release
+- Review now uses the main project selector and stays on the active project. The extra Review project menu is gone, and each project in the switcher can show its own review count. Opening Review no longer loads every project at once. (#401)
+
 ## December 17, 2026
 
 ### Prepared for release

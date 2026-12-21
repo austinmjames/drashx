@@ -14,6 +14,12 @@ export function parseReviewQuery(input:Record<string,unknown>):ReviewQuery {
  return {mode:input.mode==="mentions"?"mentions":"unresolved",...(project?{project}:{}),...(before&&beforeId?{before,beforeId}:{})};
 }
 export function reviewHref(query:ReviewQuery,anchor?:number){const params=new URLSearchParams();if(query.mode!=="unresolved")params.set("mode",query.mode);if(query.project)params.set("project",query.project);if(query.before&&query.beforeId){params.set("before",query.before);params.set("beforeId",String(query.beforeId));}return "/review"+(params.size?"?"+params:"")+(anchor&&validReviewId(anchor)?`#review-reply-${anchor}`:"");}
+/** Review stays on the active project. A different legacy project query does not change that project. */
+export function reviewProjectScope(requested:string|undefined,active:string|null,accessible:readonly string[]){
+ if(active&&accessible.includes(active))return {project:active,redirect:Boolean(requested&&requested!==active)};
+ if(requested&&accessible.includes(requested))return {project:requested,redirect:false};
+ return {project:null,redirect:false};
+}
 export function safeReviewReturn(raw:unknown){if(typeof raw!=="string"||raw.length>500)return undefined;try{const url=new URL(raw,"https://drashx.com");if(url.origin!=="https://drashx.com"||url.pathname!=="/review"||!raw.startsWith("/review"))return undefined;const match=/^#review-reply-(\d{1,15})$/.exec(url.hash);return reviewHref(parseReviewQuery(Object.fromEntries(url.searchParams)),match?validReviewId(match[1])??undefined:undefined);}catch{return undefined;}}
 export function reviewTargetHref(row:Pick<ReviewRow,"reply_id"|"project_slug"|"book_slug"|"chapter_number"|"verse_number"|"commentary_id">,back:ReviewQuery){
  if(!slug.test(row.project_slug)||!slug.test(row.book_slug)||!validReviewId(row.reply_id)||!validReviewId(row.commentary_id)||!validReviewId(row.chapter_number)||!validReviewId(row.verse_number))return null;

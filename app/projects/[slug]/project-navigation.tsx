@@ -23,8 +23,8 @@ const icons: Record<ProjectDestinationId,LucideIcon> = {
   notebook:NotebookPen, overview:FolderOpen, export:FileDown,
 };
 
-export function ProjectNavigation({ projects, resumeSlug, resumeHref, storageKey, ownerPublicHref, initialPath, reviewAttention }: {
-  projects: readonly ReaderProject[]; resumeSlug:string|null; resumeHref:string|null; storageKey:string; ownerPublicHref:string|null; initialPath:string; reviewAttention:number|null;
+export function ProjectNavigation({ projects, resumeSlug, resumeHref, storageKey, ownerPublicHref, initialPath, reviewAttention, reviewCounts }: {
+  projects: readonly ReaderProject[]; resumeSlug:string|null; resumeHref:string|null; storageKey:string; ownerPublicHref:string|null; initialPath:string; reviewAttention:number|null; reviewCounts:Record<string,number>;
 }) {
   const {pathname,selected}=useWorkspaceProject({projects,resumeSlug,resumeHref,storageKey,initialPath});
   const query=useSearchParams(),router=useRouter();
@@ -58,7 +58,7 @@ export function ProjectNavigation({ projects, resumeSlug, resumeHref, storageKey
       window.removeEventListener("scroll", hide, true);
     };
   }, []);
-  const [primary,secondary] = projectNavigationGroups({slug,pathname,articlesOpen:query.has("intro"),verse:query.get("v"),canPublish:!!slug,resumeHref:slug===resumeSlug?resumeHref:null,reviewAttention});
+  const [primary,secondary] = projectNavigationGroups({slug,pathname,articlesOpen:query.has("intro"),verse:query.get("v"),canPublish:!!slug,resumeHref:slug===resumeSlug?resumeHref:null,reviewAttention,reviewProject:slug});
 
   function back(restore = true) {
     setTooltip(null);
@@ -142,7 +142,7 @@ export function ProjectNavigation({ projects, resumeSlug, resumeHref, storageKey
             desktop.current?.focus();
           }
         }}>
-        <ProjectContextControl projects={projects} selected={selected} pathname={pathname} resumeSlug={resumeSlug} resumeHref={resumeHref} variant="rail" compact={wideCompact}/>
+        <ProjectContextControl projects={projects} selected={selected} pathname={pathname} resumeSlug={resumeSlug} resumeHref={resumeHref} variant="rail" compact={wideCompact} reviewCounts={reviewCounts}/>
         <button ref={desktop} type="button" aria-label="Compact workspace sidebar" aria-pressed={wideCompact}
           title={wideCompact?"Expand workspace sidebar":"Collapse workspace sidebar"}
           className="flex min-h-11 w-full shrink-0 items-center justify-center px-2 focus-visible:outline-2 focus-visible:outline-focus-ring"
