@@ -33,6 +33,7 @@ import { referenceIconButton, ReferenceToolContents } from "./reference-toolbar-
 import { parseArticleReference } from "@/lib/article-reference";
 import type { findCommentaryArticles } from "./article-reference-actions";
 import type { StudioResult } from "./studio-actions";
+import { TranslationMemory } from "./translation-memory";
 
 type Action = (data: FormData) => Promise<StudioResult>;
 export const ArticleReferenceNode = EditorNode.create({
@@ -97,7 +98,7 @@ export function StudioActionForm({ action, children, confirm, reset = false, clo
   </form>;
 }
 
-type EditorProps = {draftScope?: CommentaryDraftScope; draftBaseline?: string; adminEditConfirmed?: boolean; translationBase?: ProjectTranslationBase; firstEditEdition?: string; action: Action; searchArticles?: (query:string) => ReturnType<typeof findCommentaryArticles>; verse: number; op: "translation" | "commentary"; title?: string;
+type EditorProps = {projectSlug?: string; draftScope?: CommentaryDraftScope; draftBaseline?: string; adminEditConfirmed?: boolean; translationBase?: ProjectTranslationBase; firstEditEdition?: string; action: Action; searchArticles?: (query:string) => ReturnType<typeof findCommentaryArticles>; verse: number; op: "translation" | "commentary"; title?: string;
   entry?: number; document?: CommentaryNode; value?: string; style?: string; end?: number; endChoices?: {value: number; label: string}[];
   footnotes: StudioFootnote[]; label: string; targetReference: string; open?: boolean; edited?: boolean; hideTrigger?: boolean; lockFullPanel?: boolean; placement?: CommentaryPlacement; positionNeedsChoice?: boolean; composerHeader?: ReactNode; onPositionConflict?: () => void; onDismiss?: (result?: StudioResult) => void };
 
@@ -182,7 +183,7 @@ export function StudioEditor({ children, ...props }: EditorProps & { children?: 
   </div>;
 }
 
-function StudioEditorForm({ action, adminEditConfirmed, searchArticles, verse, op, title, entry, document, value, style, end, endChoices, footnotes, edited, hideTrigger, fullPanel, translationBase, lockFullPanel, positionNeedsChoice, placement, draftScope, draftBaseline, toggleFullPanel, onResult, onCancel }:
+function StudioEditorForm({ projectSlug, action, adminEditConfirmed, searchArticles, verse, op, title, entry, document, value, style, end, endChoices, footnotes, edited, hideTrigger, fullPanel, translationBase, lockFullPanel, positionNeedsChoice, placement, draftScope, draftBaseline, toggleFullPanel, onResult, onCancel }:
   EditorProps & { fullPanel: boolean; toggleFullPanel: () => void; onResult: (result: StudioResult) => void; onCancel?: () => void }) {
   const translation = op === "translation";
   const refreshCommentary = useCommentaryRefresh();
@@ -459,6 +460,11 @@ function StudioEditorForm({ action, adminEditConfirmed, searchArticles, verse, o
                 <span id={commentaryLabel} className="text-sm font-medium">English translation</span>{button}
               </div>
               {editor ? <EditorContent editor={editor} /> : <Skeleton className="h-32 w-full" />}
+              {projectSlug && editor && <TranslationMemory key={`${projectSlug}:${verse}`} project={projectSlug} verse={verse} onApply={(translation) => {
+                const opened = openTranslationFootnotes(translation, []);
+                editor.commands.setContent(opened.document as JSONContent, { emitUpdate: true });
+                setNotes(opened.unlinked);
+              }} />}
             </div>
           ) : <>
             <label className="grid gap-1 text-sm font-medium">Title

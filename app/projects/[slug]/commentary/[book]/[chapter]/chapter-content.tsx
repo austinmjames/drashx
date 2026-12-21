@@ -333,7 +333,7 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
       {fallback && section && (portion || canEdit) && <Intro intro={portion} action={notesForm} kind="parashah" label={`${section.title} introduction`} section={section.title} canEdit={canEdit} project={route.slug} />}
     </>;
     englishNodes[verse.osisId] = <div className="grid min-w-0 gap-2">
-      {access.allows("edit_translation") && verseId ? <StudioEditor key={verseId} action={studio} op="translation" verse={verseId}
+      {access.allows("edit_translation") && verseId ? <StudioEditor key={verseId} projectSlug={route.slug} action={studio} op="translation" verse={verseId}
         value={english} translationBase={settings?.edition} firstEditEdition={settings && !settings.locked ? projectTranslationBaseLabel(settings.edition) : undefined} footnotes={notes} edited={projectEnglish?.is_edited}
         open={edit === String(verseId) || (edit === "first" && loaded.verses[0]?.osisId === verse.osisId)}
         targetReference={targetReference} label={`Edit translation for ${targetReference}`}>
