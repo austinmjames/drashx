@@ -29,4 +29,4 @@ Added Dec 12, 2026 (Austin). Ship with or right after R2d (account and profile),
 
 `[2c][p3] [Planned] #027 (x1): Launch clips, verse posts, and notes`
 
-**Scope.** From the marketing homepage (milestone 2b, #025): Launch content: short clips of the reader and word study, a verse of the day post (could be automated from the site), and release notes.
+**Scope.** From the marketing homepage (milestone 2b, #025): Launch content: short clips of the reader and word study, and a verse of the day post (could be automated from the site). Public release notes already ship at `/changelog` from `data/public-releases.ts` (GitHub #146). Do not add a second release-notes page.

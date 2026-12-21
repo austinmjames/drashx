@@ -2,7 +2,7 @@
 
 DrashX is a collaborative web app for writing Bible commentary. A project covers one or more books. For each verse it shows the original-language text, an English translation the project can edit, and an ordered list of commentaries. Each commentary has its own footnotes. An appendix holds articles. A book can be exported to a KDP hardcover PDF. The user chooses the trim and the margin preset. The trims are 5.5 × 8.5, 6 × 9, 6.14 × 9.21, 7 × 10, and 8.25 × 11 inches. 7 × 10 is the default, the closest hardcover trim to the ArtScroll Stone Edition Chumash. The margin presets are Standard and Minimal.
 
-This document, the database, the full Tanakh and New Testament import, sign-in with projects, and the chapter reader are in place. Commentary editing is not.
+This document, the database, the full Tanakh and New Testament import, sign-in with projects and invites, the chapter reader with word study, commentary and article editing, project English editing, and the PDF export studio are in place. The public release version is the newest entry in `data/public-releases.ts`. Work still open is tracked in `docs/ROADMAP.md`.
 
 ## Stack
 
@@ -81,11 +81,12 @@ Roles live on `project_members`:
 
 | Role | Can |
 | --- | --- |
-| owner | Everything an editor can do, plus invites, roles, and deleting the project. |
-| editor | Edit the project text, every commentary, articles, introductions, and order. |
-| viewer | Read the project. |
+| Admin | Manage the project, invites, and other people’s posts where the access rules allow. |
+| Editor | Add commentary and edit or remove their own eligible posts. |
+| Consultant | Reply on commentary. |
+| Viewer | Read the project. |
 
-An invite offers Edit or View. It cannot create another owner. Tokens last 14 days. `accept_project_invite(token)` checks that the signed-in account's email matches. `accept_my_invites()` accepts every open invite for the signed-in email, which is what runs after register, confirm, and log in. The app does not send the invite email. The owner copies a link (`/invite/<token>`). Signing in with the invited address also accepts it, so the link is optional. The last owner cannot be removed or demoted. `projects.owner_id` cannot be reassigned through an update.
+An invite offers Editor or Viewer. It cannot create another owner. Tokens last 14 days. `accept_project_invite(token)` checks that the signed-in account's email matches. `accept_my_invites()` accepts every open invite for the signed-in email, which is what runs after register, confirm, and log in. The app does not send the invite email. The owner copies a link (`/invite/<token>`). Signing in with the invited address also accepts it, so the link is optional. The last owner cannot be removed or demoted. `projects.owner_id` cannot be reassigned through an update.
 
 Reference texts are world-readable, including to anonymous clients. Project tables are not granted to the anonymous role at all. Members read project rows. The helper functions (`private.can_read`, `private.can_edit`, `private.is_owner`) are `security definer`, live outside the API schema, and check `auth.uid()` inside the function so a policy lookup does not recurse through row-level security. Policies call them as `(select private.can_read(project_id))` so Postgres can cache the check for the statement.
 

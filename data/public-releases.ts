@@ -1,5 +1,7 @@
 // Public, verified releases only. Both the changelog and RSS use these entries.
 // Keep published version IDs stable; they are the public links and feed IDs.
+// The first entry is the current public version. package.json uses the same
+// number with a patch suffix, so v0.5 is 0.5.0.
 export const publicReleases = [
   {
     version: "v0.5",
