@@ -2,6 +2,11 @@
 
 Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [ROADMAP.md](ROADMAP.md) and the linked milestone specs. This log separates production releases from work that still needs a release or follow-up. Add entries newest first, with PR links, what changed, and how it was verified. Do not include private deployment credentials or user data.
 
+## December 21, 2026
+
+### Prepared for release
+- Confirmed consented public page views reached GA4. The property recorded 8 page views on December 20 for Home, Browse, Public Reader, and User Guide. Realtime was empty at the later check, and the sender still omits session and engagement fields that the current privacy disclosure does not describe. (#388)
+
 ## December 17, 2026
 
 ### Prepared for release
