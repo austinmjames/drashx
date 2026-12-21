@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { BookOpen, FolderOpen, LibraryBig, LogIn, Menu, PanelLeft, Settings2, UserRound, X } from "lucide-react";
-import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react";
 import { GuardedWorkspaceLink } from "./guarded-workspace-link";
 
 
@@ -26,12 +26,20 @@ const tile = "inline-flex min-h-14 min-w-11 w-full flex-col items-center justify
 export function GlobalNavigationPlaceholder() {
   const pathname = usePathname() ?? "/";
   // Do not show a second rail while a project-specific route authorizes.
-  if (pathname === "/" || projectSlug(pathname)) return null;
+  if (pathname === "/") return null;
   return <div data-global-navigation aria-hidden="true" className="hidden w-[5.25rem] shrink-0 self-stretch border-e border-border-subtle bg-md-surface-container xl:block" />;
 }
 
-export function GlobalNavigationClient({ account, projectSlugs }: { account: Account; projectSlugs: readonly string[] }) {
-  const pathname = usePathname() ?? "/";
+// A streamed layout may hydrate after a client-side navigation. Render its
+// original server snapshot first, then follow the live router pathname.
+const subscribeHydration = () => () => {};
+const clientHydrated = () => true;
+const serverHydrated = () => false;
+
+export function GlobalNavigationClient({ account, projectSlugs, initialPath }: { account: Account; projectSlugs: readonly string[]; initialPath: string }) {
+  const routerPath = usePathname();
+  const hydrated = useSyncExternalStore(subscribeHydration, clientHydrated, serverHydrated);
+  const pathname = hydrated ? routerPath ?? initialPath : initialPath;
   const menu = useRef<HTMLDetailsElement>(null);
   const trigger = useRef<HTMLElement>(null);
   const [compact, setCompact] = useState(false);

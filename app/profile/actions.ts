@@ -1,5 +1,7 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
+import { profileRevisionMatches } from "@/lib/profile-editor-revision";
 import { redirect } from "next/navigation";
 import sharp from "sharp";
 import { currentUser } from "@/lib/supabase/server";
@@ -9,6 +11,10 @@ import { profilePublicationIntent, matchesPublicationChoice, profileColumnUnavai
 import { httpsProfileUrl, interestKeys } from "@/lib/public-profile";
 
 const fail = (code:string):never => redirect("/profile?error="+code);
+function refreshSavedProfile(oldHandle?:string|null,newHandle?:string|null){
+  revalidatePath("/profile");revalidatePath("/profile/view");
+  for(const handle of new Set([oldHandle,newHandle]))if(handle&&/^[a-z][a-z0-9-]{2,29}$/.test(handle))revalidatePath(`/people/${handle}`);
+}
 
 export async function saveProfileDraft(form:FormData) {
   const { supabase, user }=await currentUser();
@@ -44,13 +50,14 @@ export async function saveProfileDraft(form:FormData) {
     }catch{fail("image");}
   }
   const profileRows = supabase.from("public_profile_drafts");
-  const withDiscovery = await profileRows.select("published,search_discoverable,updated_at")
+  const withDiscovery = await profileRows.select("published,search_discoverable,updated_at,handle")
     .eq("user_id",user.id).maybeSingle();
   const hasDiscovery = !profileColumnUnavailable(withDiscovery.error, "search_discoverable");
   if (!hasDiscovery && form.has("search_discoverable")) return fail("privacy");
   const current = hasDiscovery ? withDiscovery : await profileRows
-    .select("published,updated_at").eq("user_id",user.id).maybeSingle();
+    .select("published,updated_at,handle").eq("user_id",user.id).maybeSingle();
   if (current.error) return fail("save");
+  if(!profileRevisionMatches(form,current.data)){refreshSavedProfile(current.data?.handle);return fail("stale");}
   const previous = current.data ? {
     ...current.data,
     search_discoverable: !!("search_discoverable" in current.data && current.data.search_discoverable),
@@ -81,7 +88,12 @@ export async function saveProfileDraft(form:FormData) {
   const saved = await write(privacy ? {...fields,publication_privacy_version:privacy.version} : fields);
   const result = privacy?.version === legacyPrivacyVersion && profileColumnUnavailable(saved.error,"publication_privacy_version")
     ? await write(fields) : saved;
-  if(result.error || !result.data) return fail(result.error?.code==="23505"?"handle":"save");
+  if(!result.error&&!result.data){refreshSavedProfile(previous?.handle);return fail("stale");}
+  if(result.error){
+    if(result.error.code==="23505"&&!previous){const newer=await profileRows.select("handle").eq("user_id",user.id).maybeSingle();if(newer.data){refreshSavedProfile(newer.data.handle);return fail("stale");}}
+    return fail(result.error.code==="23505"?"handle":"save");
+  }
+  refreshSavedProfile(previous?.handle,handle);
   redirect("/profile/view?saved=1");
 }
 
@@ -89,7 +101,9 @@ export async function saveProfileDraft(form:FormData) {
 export async function unpublishProfile() {
   const {supabase,user}=await currentUser();
   if(!supabase||!user)redirect("/login?next=/profile");
+  const handle=await supabase.from("public_profile_drafts").select("handle").eq("user_id",user.id).maybeSingle();
+  if(handle.error)fail("unpublish");
   const {error}=await supabase.from("public_profile_drafts").update({published:false,publication_consent_at:null}).eq("user_id",user.id);
-  if(error)fail("unpublish");
+  if(error)fail("unpublish");refreshSavedProfile(handle.data?.handle);
   redirect("/profile/view?unpublished=1");
 }

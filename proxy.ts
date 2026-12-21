@@ -29,12 +29,20 @@ function redirectKeepingCookies(response: NextResponse, url: URL) {
   return redirect;
 }
 
+// A stable route snapshot for the streamed navigation island. Overwrite any
+// incoming value; this is presentation metadata, never an authorization input.
+function forwardNavigationPath(request: NextRequest) {
+  const headers = new Headers(request.headers);
+  headers.set("x-drashx-navigation-path", request.nextUrl.pathname);
+  return NextResponse.next({ request: { headers } });
+}
+
 export async function proxy(request: NextRequest) {
   if (request.nextUrl.pathname === releaseFeedPath) return NextResponse.next();
   const { url, key, configured } = supabaseEnv();
-  if (!configured) return NextResponse.next();
+  if (!configured) return forwardNavigationPath(request);
 
-  let response = NextResponse.next({ request });
+  let response = forwardNavigationPath(request);
   const supabase = createServerClient(url, key, {
     cookies: {
       getAll() {
@@ -44,7 +52,7 @@ export async function proxy(request: NextRequest) {
         for (const { name, value } of cookiesToSet) {
           request.cookies.set(name, value);
         }
-        response = NextResponse.next({ request });
+        response = forwardNavigationPath(request);
         for (const { name, value, options } of cookiesToSet) {
           response.cookies.set(name, value, options);
         }

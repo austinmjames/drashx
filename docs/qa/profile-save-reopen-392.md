@@ -1,0 +1,5 @@
+# Profile editor persistence regression (#392)
+
+Austin reported that persisted public/preview fields were correct but Edit reopened blank/older values, and tapping Live preview could reset selections. With the existing optimized build, a disposable synthetic published-profile scenario reproduced the stale editor: after saving `Saved Fixture Author` and verifying the public page, clicking Edit rendered the old `Fixture Author` input. No real user profile was read or changed.
+
+Repair: invalidate editor, owner preview and affected public handle routes after save/unpublish; key the uncontrolled form and child selectors by the real stored `updated_at`; require an exact revision loaded with the form so a stale tab cannot overwrite newer data, including a save racing another update. A missing/malformed/failed draft or project read exposes no save form. Live preview uses a non-submitting scroll-only button, not a hash navigation. Deliberately cleared fields remain valid, and publishing consent logic is unchanged. Reopen the latest saved form after a rejected stale save.

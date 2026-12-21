@@ -195,7 +195,32 @@ try {
   }
   assert.ok(ready);
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH ?? (await bundled.executablePath()), args: bundled.args });
-  if (process.argv.includes("--position-conflict")) {
+  if(process.argv.includes("--panel-initial-focus")){
+    for(const width of [320,390]){
+      const context=await browser.newContext({viewport:{width,height:850},hasTouch:true,isMobile:true,reducedMotion:"reduce"});
+      await context.addCookies([{name:"sb-127-auth-token",value:session(editor),url:base}]);
+      const page=await context.newPage();page.setDefaultTimeout(15000);
+      await page.goto(base+"/projects/reader-fixture/commentary/genesis/1");
+      const verse=page.getByRole("button",{name:"Open commentary for Genesis 1:1",exact:true});
+      const check=async(title)=>{
+        const panel=page.getByRole("dialog",{name:title,exact:true});await panel.waitFor();
+        const header=panel.locator("[data-studio-sheet-heading]");
+        const back=panel.getByRole("button",{name:"Back to reader",exact:true});
+        assert.equal(await header.evaluate(el=>el===document.activeElement),true);
+        assert.equal(await back.evaluate(el=>el.matches(":focus-visible")),false);
+        assert.equal(await back.evaluate(el=>getComputedStyle(el).outlineStyle),"none");
+        await page.keyboard.press("Tab");
+        assert.equal(await back.evaluate(el=>el===document.activeElement&&el.matches(":focus-visible")),true);
+        assert.equal(await back.evaluate(el=>parseFloat(getComputedStyle(el).outlineWidth)>=2),true);
+        await page.keyboard.press("Enter");await panel.waitFor({state:"hidden"});
+      };
+      await verse.tap();await check("Commentary");
+      await page.getByRole("button",{name:/^Articles for Genesis 1$/}).tap();await check("Articles");
+      await verse.focus();await page.keyboard.press("Enter");await check("Commentary");
+      assert.equal(await verse.evaluate(el=>el===document.activeElement),true);
+      console.log(width,"touch Commentary/Articles neutral Back, keyboard focus and restoration PASS");await context.close();
+    }
+  } else if (process.argv.includes("--position-conflict")) {
     for(const [width,forcedColors] of [[390,"none"],[1280,"none"],[1280,"active"]]){
       notes.splice(2);inserts.length=0;
       const context=await browser.newContext({viewport:{width,height:850},hasTouch:width<768,isMobile:width<768,forcedColors,reducedMotion:"reduce"});

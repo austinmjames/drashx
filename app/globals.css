@@ -377,13 +377,6 @@ select:not([multiple]):not([size]):not([data-native-select="custom"])[aria-inval
   }
 }
 
-/* The authorized project shell takes precedence over a stale global
-   project list, but Next's cached inactive routes are display:none.
-   An inactive project layout must not suppress the current global rail. */
-body:has(.dx-project-layout:not([hidden], [hidden] *, [style*="display: none"], [style*="display:none"])) [data-global-navigation] {
-  display: none;
-}
-
 /* Only suppress site-wide controls when a navigation shell exists. */
 body:has(:is(.dx-project-layout:not([hidden], [hidden] *, [style*="display: none"], [style*="display:none"]),[data-global-navigation])) [data-site-only-navigation] {
   display: none;
@@ -468,12 +461,39 @@ body:not(:has(:is(.dx-project-layout:not([hidden], [hidden] *, [style*="display:
 }
 
 /* Desktop verse controls stay in the layout and keyboard tab order. Touch
-   readers keep a visible, discoverable edit affordance. */
+   readers reveal contextual actions on long-press; keyboard focus remains visible. */
 @media (min-width: 768px) and (hover: hover) and (pointer: fine) {
   [data-studio-verse-card]:not(:hover) [data-translation-edit-trigger]:not(:focus-visible) {
     opacity: 0;
   }
 }
+
+@media (max-width: 767px), (hover: none), (pointer: coarse) {
+  [data-translation-affordance] {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  [data-translation-press-target] {
+    -webkit-touch-callout: none;
+  }
+  [data-translation-affordance] [data-translation-edit-trigger]:not(:focus-visible) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  [data-translation-affordance] [data-translation-edit-trigger]:focus-visible {
+    position: absolute;
+    top: 0;
+    inset-inline-end: 0;
+    z-index: 20;
+    background: var(--md-surface-container);
+  }
+}
+
 
 @media (forced-colors: active) {
   [data-reader-switch-track] {

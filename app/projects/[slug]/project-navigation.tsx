@@ -3,33 +3,49 @@
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import {
-  ArrowLeft, FileDown, Files, FolderOpen, Library, Lock,
-  Menu, NotebookPen, PanelLeft, Search, Settings2, SquarePen, UserRound, X, type LucideIcon,
+  ArrowLeft, BookOpen, FileDown, Files, FolderOpen, Library, Lock,
+  Menu, NotebookPen, PanelLeft, Search, Settings, SquarePen, UserRound, X, type LucideIcon,
 } from "lucide-react";
-import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react";
 import { createPortal } from "react-dom";
 import { confirmWorkspaceNavigation } from "@/app/components/guarded-workspace-link";
 import { projectNavigationGroups, type ProjectDestinationId } from "@/lib/project-navigation";
 
 type RailTooltip = { label: string; top: number; left?: number; right?: number };
 
-const tile = "relative inline-flex min-h-14 w-full min-w-0 flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1.5 text-[11px] font-medium leading-tight text-fg-primary focus-visible:outline-2 focus-visible:outline-focus-ring";
+const tile = "relative inline-flex min-h-14 w-full min-w-0 flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1.5 text-[11px] font-normal leading-tight text-fg-secondary focus-visible:outline-2 focus-visible:outline-focus-ring";
 const active = " hover:bg-md-surface-high aria-[current=page]:bg-md-secondary-container";
 const icons: Record<ProjectDestinationId,LucideIcon> = {
-  reader:SquarePen, articles:Files, research:Search, resources:Library,
+  reader:SquarePen, articles:Files, research:Search, texts:BookOpen, resources:Library,
   notebook:NotebookPen, overview:FolderOpen, export:FileDown,
 };
 
-export function ProjectNavigation({ slug, mayWrite, mayManage, canPublish, children }: {
-  slug:string; mayWrite:boolean; mayManage:boolean; canPublish:boolean; children:ReactNode;
+const memoryStorage=new Map<string,string>();
+function readStorage(key: string) {try {return localStorage.getItem(key) ?? memoryStorage.get(key) ?? "";} catch {return memoryStorage.get(key) ?? "";}}
+function writeStorage(key:string,value:string) {memoryStorage.set(key,value);try {localStorage.setItem(key,value);}catch { /* client preference only */ }window.dispatchEvent(new Event("dx-workspace-rail"));}
+function subscribeStorage(listener:()=>void){window.addEventListener("dx-workspace-rail",listener);window.addEventListener("storage",listener);return()=>{window.removeEventListener("dx-workspace-rail",listener);window.removeEventListener("storage",listener);};}
+const emptyStorage=()=>"";
+const subscribeHydration=()=>()=>{};
+const clientHydrated=()=>true;
+const serverHydrated=()=>false;
+export function ProjectNavigation({ projects, resumeSlug, resumeHref, storageKey, ownerPublicHref, initialPath }: {
+  projects: readonly {slug:string}[]; resumeSlug:string|null; resumeHref:string|null; storageKey:string; ownerPublicHref:string|null; initialPath:string;
 }) {
-  const pathname = usePathname();
+  const routerPath=usePathname();
+  const hydrated=useSyncExternalStore(subscribeHydration,clientHydrated,serverHydrated);
+  const pathname=hydrated?(routerPath??initialPath):initialPath;
   const query = useSearchParams();
   const router = useRouter();
+  const storedProject=useSyncExternalStore(subscribeStorage,()=>readStorage(storageKey+":project"),emptyStorage);
+  const storedCompact=useSyncExternalStore(subscribeStorage,()=>readStorage(storageKey+":compact"),emptyStorage);
+  const routeProject=projects.find(project=>pathname===`/projects/${encodeURIComponent(project.slug)}`||pathname.startsWith(`/projects/${encodeURIComponent(project.slug)}/`));
+  const selected=routeProject??projects.find(project=>project.slug===storedProject)??projects.find(project=>project.slug===resumeSlug)??projects[0];
+  const slug=selected?.slug??null;
+  useEffect(()=>{if(routeProject)writeStorage(storageKey+":project",routeProject.slug);},[routeProject,storageKey]);
   // Keep former People/Settings bookmarks working now that their panels
   // are route-backed tabs. Unknown fragments and explicit tabs are untouched.
   useEffect(()=>{
-    if(pathname!=="/projects/"+encodeURIComponent(slug)||query.has("tab"))return;
+    if(!slug||pathname!=="/projects/"+encodeURIComponent(slug)||query.has("tab"))return;
     const hash=window.location.hash;
     const tab=hash==="#project-people"||hash==="#project-invites"?"people":
       hash==="#project-settings"||hash==="#project-translation"?"settings":null;
@@ -46,7 +62,8 @@ export function ProjectNavigation({ slug, mayWrite, mayManage, canPublish, child
   const compactBack = useRef<HTMLButtonElement>(null);
   const wideBack = useRef<HTMLButtonElement>(null);
   const [research,setResearch] = useState<"compact"|"wide"|null>(null);
-  const [wideCompact, setWideCompact] = useState(false);
+  const wideCompact=storedCompact==="1";
+  const setWideCompact=(value:boolean)=>writeStorage(storageKey+":compact",value?"1":"0");
   const [tooltip, setTooltip] = useState<RailTooltip | null>(null);
   useEffect(() => {
     const hide = () => setTooltip(null);
@@ -57,7 +74,7 @@ export function ProjectNavigation({ slug, mayWrite, mayManage, canPublish, child
       window.removeEventListener("scroll", hide, true);
     };
   }, []);
-  const [primary,secondary] = projectNavigationGroups({slug,pathname,articlesOpen:query.has("intro"),verse:query.get("v"),mayWrite,mayManage,canPublish});
+  const [primary,secondary] = projectNavigationGroups({slug,pathname,articlesOpen:query.has("intro"),verse:query.get("v"),canPublish:!!slug,resumeHref:slug===resumeSlug?resumeHref:null});
 
   function back(which:"compact"|"wide",restore = true) {
     setTooltip(null);
@@ -87,11 +104,11 @@ export function ProjectNavigation({ slug, mayWrite, mayManage, canPublish, child
       return { onMouseEnter: show, onMouseLeave: hide, onFocus: show, onBlur: hide };
     }
     const group = isResearch?secondary:primary;
-    return <nav aria-label={isResearch?"Project research":"In this project"} id={`${menusId}-${which}`}
-      className={`dx-scroll max-h-[60dvh] min-w-0 overflow-y-auto overscroll-contain p-1.5 ${which === "compact" ? "rounded-2xl border border-border-subtle bg-md-surface-container shadow-lg" : "border-t border-border-subtle xl:max-h-[calc(100dvh-var(--site-header-height,5rem)-3rem)]"}`}>
-      <ul className={`grid min-w-0 gap-1 ${isResearch?"grid-cols-3":"grid-cols-4"} xl:grid-cols-1`}>
-        {isResearch && <li className="min-w-0" {...tooltipEvents("Back to project navigation")}>
-          <button type="button" ref={which==="compact"?compactBack:wideBack} aria-label="Back to project navigation"
+    return <nav aria-label={isResearch?"Research navigation":"Workspace navigation"} id={`${menusId}-${which}`}
+      className={`dx-scroll max-h-[60dvh] min-w-0 overflow-y-auto overscroll-contain p-1.5 ${which === "compact" ? "rounded-2xl border border-border-subtle bg-md-surface-container shadow-lg" : "border-t border-border-subtle xl:flex xl:min-h-0 xl:flex-1 xl:flex-col xl:max-h-none xl:overflow-hidden"}`}>
+      <ul className={`grid min-w-0 gap-1 grid-cols-4 xl:grid-cols-1 xl:content-start xl:overflow-y-auto xl:min-h-0 xl:flex-1`}>
+        {isResearch && <li className="min-w-0" {...tooltipEvents("Back to workspace navigation")}>
+          <button type="button" ref={which==="compact"?compactBack:wideBack} aria-label="Back to workspace navigation"
             className={tile+active} onClick={()=>back(which)}>
             <ArrowLeft className="size-5 shrink-0" aria-hidden="true"/><span className={text}>Back</span>
           </button>
@@ -107,7 +124,7 @@ export function ProjectNavigation({ slug, mayWrite, mayManage, canPublish, child
                 back(which,false);
                 if(which==="compact"&&menu.current)menu.current.open=false;
               }}>{content}</Link>
-              : destination.group ? <button type="button" className={tile+active} aria-expanded={false}
+              : destination.group ? <button type="button" className={tile+active} aria-current={destination.current?"page":undefined} aria-expanded={false}
                 ref={which==="compact"?compactResearchButton:wideResearchButton} aria-controls={`${menusId}-${which}`}
                 onClick={()=>{
                   setTooltip(null);
@@ -120,27 +137,24 @@ export function ProjectNavigation({ slug, mayWrite, mayManage, canPublish, child
                 </button>}
           </li>;
         })}
-        {!isResearch && <li className="min-w-0" {...tooltipEvents("Settings")}>
-          <Link href="/settings" prefetch={false} className={tile+active} onNavigate={event=>{
-            if(!confirmWorkspaceNavigation()){event.preventDefault();return;}
-            back(which,false); if(which==="compact"&&menu.current)menu.current.open=false;
-          }}><Settings2 className="size-5" aria-hidden="true"/><span className={text}>Settings</span></Link>
-        </li>}
         {!isResearch && <li className="min-w-0" {...tooltipEvents("Profile")}>
-          <Link href="/profile/view" prefetch={false} className={tile+active} onNavigate={event=>{
+          <Link href="/profile/view" prefetch={false} aria-current={pathname.startsWith("/profile")||pathname===ownerPublicHref?"page":undefined} className={tile+active} onNavigate={event=>{
             if(!confirmWorkspaceNavigation()){event.preventDefault();return;}
             back(which,false); if(which==="compact"&&menu.current)menu.current.open=false;
           }}><UserRound className="size-5" aria-hidden="true"/><span className={text}>Profile</span></Link>
         </li>}
+        {!isResearch && which==="compact" && <li className="min-w-0"><Link href="/settings" prefetch={false} aria-current={pathname.startsWith("/settings")?"page":undefined} className={tile+active} onNavigate={event=>{if(!confirmWorkspaceNavigation()){event.preventDefault();return;}back(which,false);if(menu.current)menu.current.open=false;}}><Settings className="size-5" aria-hidden="true"/><span className={text}>Settings</span></Link></li>}
       </ul>
+      {which==="wide" && <div className="mt-auto shrink-0 border-t border-border-subtle pt-1" {...tooltipEvents("Settings")}><Link href="/settings" prefetch={false} aria-current={pathname.startsWith("/settings")?"page":undefined} className={tile+active} onNavigate={event=>{if(!confirmWorkspaceNavigation()){event.preventDefault();return;}back(which,false);}}><Settings className="size-5" aria-hidden="true"/><span className={text}>Settings</span></Link></div>}
     </nav>;
   }
-  return <div className="dx-project-layout w-full min-w-0 flex-1 xl:flex xl:min-h-[calc(100dvh-var(--site-header-height,5rem))]">
-    <details ref={menu} data-project-navigation="compact"
+  if(pathname==="/")return null;
+  return <>
+    <details ref={menu} data-global-navigation data-global-nav-mobile data-project-navigation="compact"
       className="group fixed inset-x-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-20 pointer-events-none flex flex-col items-start xl:hidden"
       onKeyDown={event=>escape(event,"compact")}
       onToggle={event=>{if(!event.currentTarget.open&&research==="compact")back("compact",false);}}>
-      <summary ref={compact} aria-label="Project navigation" title="Project navigation"
+      <summary ref={compact} aria-label="Workspace navigation" title="Workspace navigation"
         className="pointer-events-auto flex size-11 cursor-pointer list-none items-center justify-center rounded-full border border-border-subtle bg-md-surface-container text-fg-primary shadow-md focus-visible:outline-2 focus-visible:outline-focus-ring [&::-webkit-details-marker]:hidden">
         <Menu aria-hidden="true" className="size-5 group-open:hidden"/>
         <X aria-hidden="true" className="hidden size-5 group-open:block"/>
@@ -149,10 +163,10 @@ export function ProjectNavigation({ slug, mayWrite, mayManage, canPublish, child
         {renderLinks("compact")}
       </div>
     </details>
-    {/* Stretch the rail surface with the page; only the controls need to stick. */}
-    <div data-project-rail className="hidden shrink-0 self-stretch border-e border-border-subtle bg-md-surface-container xl:block">
+    {/* Reserve the rail width in the document, but keep controls fixed to the viewport. */}
+    <div data-global-navigation data-project-rail className={`hidden shrink-0 self-stretch xl:block ${wideCompact ? "w-14" : "w-[5.25rem]"}`}>
       <div data-project-navigation="wide" data-collapsed={wideCompact}
-        className={`sticky top-[var(--site-header-height,5rem)] ${wideCompact ? "w-14" : "w-[5.25rem]"}`}
+        className={`fixed bottom-0 start-0 top-[var(--site-header-height,5rem)] z-20 flex flex-col border-e border-border-subtle bg-md-surface-container ${wideCompact ? "w-14" : "w-[5.25rem]"}`}
         onKeyDown={event=>{
           if (event.key!=="Escape") return;
           event.stopPropagation();
@@ -163,10 +177,10 @@ export function ProjectNavigation({ slug, mayWrite, mayManage, canPublish, child
             desktop.current?.focus();
           }
         }}>
-        <button ref={desktop} type="button" aria-label="Compact project sidebar" aria-pressed={wideCompact}
-          title={wideCompact?"Expand project sidebar":"Collapse project sidebar"}
-          className="flex min-h-11 w-full items-center justify-center px-2 focus-visible:outline-2 focus-visible:outline-focus-ring"
-          onClick={()=>{setTooltip(null);setWideCompact(value=>!value);}}>
+        <button ref={desktop} type="button" aria-label="Compact workspace sidebar" aria-pressed={wideCompact}
+          title={wideCompact?"Expand workspace sidebar":"Collapse workspace sidebar"}
+          className="flex min-h-11 w-full shrink-0 items-center justify-center px-2 focus-visible:outline-2 focus-visible:outline-focus-ring"
+          onClick={()=>{setTooltip(null);setWideCompact(!wideCompact);}}>
           <PanelLeft aria-hidden="true" className="size-5 shrink-0"/>
         </button>
         {renderLinks("wide")}
@@ -177,6 +191,5 @@ export function ProjectNavigation({ slug, mayWrite, mayManage, canPublish, child
         )}
       </div>
     </div>
-    <div className="flex min-w-0 flex-1 flex-col">{children}</div>
-  </div>;
+  </>;
 }

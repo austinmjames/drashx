@@ -20,6 +20,7 @@ const calls = [];
 let policy = null;
 let edits = [];
 let saves = 0;
+let fixtureRole = "owner";
 const fixture = createServer(async (req, res) => {
   const url = new URL(req.url, "http://localhost");
   const entity = url.pathname.split("/").at(-1);
@@ -34,7 +35,7 @@ const fixture = createServer(async (req, res) => {
     if (entity === "legal_acceptances") return send(["terms", "privacy", "acceptable-use"].map(slug => ({ slug, version: slug === "privacy" ? notice.version : "2026-12-14.2" })));
   if (entity === "profiles") return send([{ id: userId, full_name: "Fixture", details_prompted_at: "2026-01-01", reader_prefs: null }]);
   if (entity === "projects") return send([project]);
-  if (entity === "project_members") return send([{ role: "owner", user_id: userId, project_id: project.id }]);
+  if (entity === "project_members") return send([{ role: fixtureRole, user_id: userId, project_id: project.id }]);
   if (entity === "books") return send(books.filter(book => eq("slug") === book.slug || eq("osis_code") === book.osis_code));
   if (entity === "chapters") {
     const number = Number(eq("number"));
@@ -110,6 +111,7 @@ try {
   assert.ok(ready);
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH ?? (await chromiumBundle.executablePath()), args: chromiumBundle.args });
   for (const width of [390, 1280]) {
+    fixtureRole="owner";
     policy = null;
     edits = [];
     saves = 0;
@@ -135,8 +137,14 @@ try {
     const neighbor = page.locator('[id="Gen.1.2"]');
     const neighborPencil = neighbor.locator('[data-translation-edit-trigger]');
     const opacity = el => el.evaluate(node => getComputedStyle(node).opacity);
-    await pencil.waitFor();
-    await neighborPencil.waitFor();
+    await pencil.waitFor({state:"attached"});
+    await neighborPencil.waitFor({state:"attached"});
+    const target=verse.locator("[data-translation-press-target]");
+    const actions=verse.getByRole("group",{name:"Translation actions"});
+    const session=width<768?await page.context().newCDPSession(page):null;
+    const touch=async(type,points)=>session.send("Input.dispatchTouchEvent",{type,touchPoints:points});
+    const hold=async()=>{await target.scrollIntoViewIfNeeded();const box=await target.boundingBox();assert(box);const p={x:box.x+Math.min(20,box.width/2),y:box.y+10};await touch("touchStart",[p]);await actions.waitFor();await touch("touchEnd",[]);};
+    const edit=async()=>{if(width>=768){await pencil.click();return;}await hold();await actions.getByRole("button",{name:"Edit",exact:true}).tap();};
     if (width >= 768) {
       await page.mouse.move(0, 0);
       assert.equal(await opacity(pencil), "0");
@@ -159,10 +167,14 @@ try {
       assert.equal(await opacity(pencil), "1", "keyboard focus reveals edit");
       assert.equal(await opacity(neighborPencil), "0");
     } else {
-      assert.equal(await opacity(pencil), "1");
-      assert.equal(await opacity(neighborPencil), "1");
+      assert((await pencil.boundingBox()).width<=1);
+      assert((await neighborPencil.boundingBox()).width<=1);
+      await target.scrollIntoViewIfNeeded();let box=await target.boundingBox();assert(box);let pt={x:box.x+20,y:box.y+10};
+      await touch("touchStart",[pt]);await touch("touchMove",[{x:pt.x,y:pt.y+40}]);await page.waitForTimeout(650);await touch("touchCancel",[]);assert.equal(await actions.count(),0);
+      await hold();await actions.getByRole("button",{name:"Cancel",exact:true}).tap();await actions.waitFor({state:"hidden"});assert.equal(await modal.count(),0);assert.equal(saves,0);
+      await target.tap({position:{x:20,y:10}});const commentary=page.getByRole("dialog",{name:"Commentary",exact:true});await commentary.waitFor();await commentary.getByRole("button",{name:"Back to reader",exact:true}).tap();await commentary.waitFor({state:"hidden"});
     }
-    await pencil.click();
+    await edit();
     await modal.waitFor();
     const dialogBox = await modal.boundingBox();
     assert.ok(dialogBox && dialogBox.x >= 0 && dialogBox.x + dialogBox.width <= width);
@@ -178,13 +190,13 @@ try {
     await modal.getByRole("button", { name: "Cancel", exact: true }).click();
     await modal.waitFor({ state: "hidden" });
     assert.equal(policy.locked_at, null);
-    await pencil.click();
+    await edit();
     await modal.getByRole("button", { name: "Continue editing" }).click();
     assert.match(await field.innerText(), /^In the beginning God created/);
     assert.equal(policy.locked_at, null);
     await verse.getByRole("button", { name: "Cancel", exact: true }).click();
     assert.equal(saves, 0);
-    await pencil.click();
+    await edit();
     await modal.getByRole("button", { name: "Continue editing" }).click();
     await field.fill("A project-specific translation.");
     await verse.getByRole("button", { name: "Save translation", exact: true }).click();
@@ -194,12 +206,13 @@ try {
     assert.equal(saves, 1);
     await page.goto(details + "/commentary/genesis/1");
     await verse.getByText("A project-specific translation.", { exact: true }).waitFor();
-    await pencil.click();
+    await edit();
     await field.waitFor();
     assert.equal(await modal.count(), 0);
     await page.goto(details + "?tab=settings");
     await page.getByText("Locked after the first saved edit.", { exact: false }).waitFor();
     assert.equal(await picker.count(), 0);
+    if(width<768){fixtureRole="viewer";await page.goto(details+"/commentary/genesis/1");await verse.getByText("A project-specific translation.",{exact:true}).waitFor();assert.equal(await verse.locator("[data-translation-press-target]").count(),0);assert.equal(await pencil.count(),0);}
     await page.close();
     console.log(`${width}px: choice, first-edit dialog, Cancel, saved lock and subsequent edits passed.`);
   }
