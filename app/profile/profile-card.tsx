@@ -6,7 +6,7 @@ import { languageLabel } from "@/lib/profile-options";
 type Preview = ReturnType<typeof profilePreview>;
 const profileLink = "inline-flex min-h-11 min-w-0 max-w-full items-center gap-2 rounded-full bg-md-secondary-container px-3 py-2 text-sm font-medium text-md-on-secondary-container hover:bg-md-tonal-hover focus-visible:outline-2 focus-visible:outline-focus-ring";
 
-export function ProfileCard({preview, publicHeading=false}: {preview:Preview; publicHeading?:boolean}) {
+export function ProfileCard({preview, publicHeading=false,privateHeading=false}: {preview:Preview; publicHeading?:boolean;privateHeading?:boolean}) {
   const author=httpsProfileUrl(preview.authorUrl), organization=httpsProfileUrl(preview.organizationUrl);
   const name=preview.name||"Display name";
   const interests = preview.interests.filter(key=>Object.hasOwn(interestLabels,key));
@@ -15,8 +15,8 @@ export function ProfileCard({preview, publicHeading=false}: {preview:Preview; pu
     { label:"Religion", text:preview.religion, Icon:Globe2 },
     { label:"Denomination or tradition", text:preview.denomination, Icon:Globe2 },
   ].filter(item=>item.text);
-  const Heading = publicHeading ? "h1" : "h3";
-  const SectionHeading = publicHeading ? "h2" : "h4";
+  const Heading = publicHeading ? "h1" : privateHeading ? "h2" : "h3";
+  const SectionHeading = publicHeading ? "h2" : privateHeading ? "h3" : "h4";
   return <article aria-label={publicHeading?"Public profile":"Profile preview"}
     className="grid min-w-0 self-start gap-4 rounded-2xl bg-md-surface-container p-4 ring-1 ring-border-subtle [overflow-wrap:anywhere] sm:p-5">
     <header className="flex min-w-0 items-center gap-3">

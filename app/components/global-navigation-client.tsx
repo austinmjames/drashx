@@ -1,12 +1,12 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { BookOpen, FolderOpen, LibraryBig, LogIn, Menu, PanelLeft, X } from "lucide-react";
+import { BookOpen, FolderOpen, LibraryBig, LogIn, Menu, PanelLeft, Settings2, UserRound, X } from "lucide-react";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { GuardedWorkspaceLink } from "./guarded-workspace-link";
-import { ProfileMenu } from "./profile-menu";
 
-type Account = { signedIn: boolean; fullName: string | null; email: string | null };
+
+type Account = { signedIn: boolean; ownerPublicHref: string | null };
 
 function projectSlug(pathname: string) {
   const match = /^\/projects\/([^/]+)(?:\/|$)/.exec(pathname);
@@ -42,6 +42,8 @@ export function GlobalNavigationClient({ account, projectSlugs }: { account: Acc
     { label: "Read", href: account.signedIn ? "/" : "/read", icon: BookOpen, current: pathname.startsWith("/read") },
     { label: "Research", href: "/browse", icon: LibraryBig, current: pathname.startsWith("/browse") },
     ...(account.signedIn ? [{ label: "Projects", href: "/projects", icon: FolderOpen, current: pathname.startsWith("/projects") }] : []),
+    ...(account.signedIn ? [{label:"Profile",href:"/profile/view",icon:UserRound,current:pathname.startsWith("/profile")||pathname===account.ownerPublicHref}] : []),
+    { label: "Settings", href: "/settings", icon: Settings2, current: pathname.startsWith("/settings") },
   ];
 
   function close() {
@@ -61,12 +63,9 @@ export function GlobalNavigationClient({ account, projectSlugs }: { account: Acc
             <Icon className="size-5 shrink-0" aria-hidden="true"/><span className={iconsOnly?"sr-only":"dx-nav-label"}>{label}</span>
           </GuardedWorkspaceLink>
         </li>)}
-        <li className="min-w-0">
-          {account.signedIn ? <ProfileMenu fullName={account.fullName} email={account.email} rail compact={iconsOnly} /> :
-            <GuardedWorkspaceLink href="/login" prefetch={false} onNavigate={close} aria-current={pathname==="/login"?"page":undefined} title={iconsOnly?"Log in":undefined} className={tile}>
-              <LogIn className="size-5 shrink-0" aria-hidden="true"/><span className={iconsOnly?"sr-only":"dx-nav-label"}>Log in</span>
-            </GuardedWorkspaceLink>}
-        </li>
+        {!account.signedIn&&<li className="min-w-0"><GuardedWorkspaceLink href="/login" prefetch={false} onNavigate={close} aria-current={pathname==="/login"?"page":undefined} title={iconsOnly?"Log in":undefined} className={tile}>
+          <LogIn className="size-5 shrink-0" aria-hidden="true"/><span className={iconsOnly?"sr-only":"dx-nav-label"}>Log in</span>
+        </GuardedWorkspaceLink></li>}
       </ul>
     </nav>;
   }

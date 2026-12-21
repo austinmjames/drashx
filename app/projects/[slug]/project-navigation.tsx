@@ -4,12 +4,11 @@ import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import {
   ArrowLeft, FileDown, Files, FolderOpen, Library, Lock,
-  Menu, NotebookPen, PanelLeft, Search, SquarePen, X, type LucideIcon,
+  Menu, NotebookPen, PanelLeft, Search, Settings2, SquarePen, UserRound, X, type LucideIcon,
 } from "lucide-react";
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { confirmWorkspaceNavigation } from "@/app/components/guarded-workspace-link";
-import { ProfileMenu } from "@/app/components/profile-menu";
 import { projectNavigationGroups, type ProjectDestinationId } from "@/lib/project-navigation";
 
 type RailTooltip = { label: string; top: number; left?: number; right?: number };
@@ -21,8 +20,8 @@ const icons: Record<ProjectDestinationId,LucideIcon> = {
   notebook:NotebookPen, overview:FolderOpen, export:FileDown,
 };
 
-export function ProjectNavigation({ slug, mayWrite, mayManage, canPublish, account, children }: {
-  slug:string; mayWrite:boolean; mayManage:boolean; canPublish:boolean; account:{fullName:string|null; email:string|null}; children:ReactNode;
+export function ProjectNavigation({ slug, mayWrite, mayManage, canPublish, children }: {
+  slug:string; mayWrite:boolean; mayManage:boolean; canPublish:boolean; children:ReactNode;
 }) {
   const pathname = usePathname();
   const query = useSearchParams();
@@ -90,7 +89,7 @@ export function ProjectNavigation({ slug, mayWrite, mayManage, canPublish, accou
     const group = isResearch?secondary:primary;
     return <nav aria-label={isResearch?"Project research":"In this project"} id={`${menusId}-${which}`}
       className={`dx-scroll max-h-[60dvh] min-w-0 overflow-y-auto overscroll-contain p-1.5 ${which === "compact" ? "rounded-2xl border border-border-subtle bg-md-surface-container shadow-lg" : "border-t border-border-subtle xl:max-h-[calc(100dvh-var(--site-header-height,5rem)-3rem)]"}`}>
-      <ul className={`grid min-w-0 gap-1 ${isResearch?"grid-cols-3":"grid-cols-6"} xl:grid-cols-1`}>
+      <ul className={`grid min-w-0 gap-1 ${isResearch?"grid-cols-3":"grid-cols-4"} xl:grid-cols-1`}>
         {isResearch && <li className="min-w-0" {...tooltipEvents("Back to project navigation")}>
           <button type="button" ref={which==="compact"?compactBack:wideBack} aria-label="Back to project navigation"
             className={tile+active} onClick={()=>back(which)}>
@@ -121,8 +120,17 @@ export function ProjectNavigation({ slug, mayWrite, mayManage, canPublish, accou
                 </button>}
           </li>;
         })}
-        {!isResearch && <li className="min-w-0" {...tooltipEvents("Account")}>
-          <ProfileMenu fullName={account.fullName} email={account.email} rail compact={iconsOnly} />
+        {!isResearch && <li className="min-w-0" {...tooltipEvents("Settings")}>
+          <Link href="/settings" prefetch={false} className={tile+active} onNavigate={event=>{
+            if(!confirmWorkspaceNavigation()){event.preventDefault();return;}
+            back(which,false); if(which==="compact"&&menu.current)menu.current.open=false;
+          }}><Settings2 className="size-5" aria-hidden="true"/><span className={text}>Settings</span></Link>
+        </li>}
+        {!isResearch && <li className="min-w-0" {...tooltipEvents("Profile")}>
+          <Link href="/profile/view" prefetch={false} className={tile+active} onNavigate={event=>{
+            if(!confirmWorkspaceNavigation()){event.preventDefault();return;}
+            back(which,false); if(which==="compact"&&menu.current)menu.current.open=false;
+          }}><UserRound className="size-5" aria-hidden="true"/><span className={text}>Profile</span></Link>
         </li>}
       </ul>
     </nav>;

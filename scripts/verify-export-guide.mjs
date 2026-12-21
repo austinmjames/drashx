@@ -81,7 +81,7 @@ try {
     const errors = [];
     page.on("pageerror", error => errors.push(error.message));
     await page.goto(base + "/settings");
-    const help = page.locator("summary", { hasText: "Need Help" });
+    const help = page.getByRole("tab", { name: "Help", exact: true });
     await help.press("Enter");
     await page.getByRole("link", { name: "User Guide", exact: true }).click();
     await page.getByRole("heading", { name: "User Guide", exact: true }).waitFor();

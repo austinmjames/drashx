@@ -178,12 +178,12 @@ try {
       if (width < 1280) {
         assert.equal(await nav.count(),0);
       } else {
-        assert.equal(await nav.getByRole("listitem").count(),6);
+        assert.equal(await nav.getByRole("listitem").count(),7);
         assert.equal(await control.getAttribute("aria-pressed"),"true");
       }
       assert.equal(await control.evaluate(e=>e===document.activeElement),true);
       await control.click();
-      assert.equal(await nav.getByRole("button",{name:/^Account menu/}).count(),1);
+      assert.equal(await nav.getByRole("link",{name:"Profile",exact:true}).getAttribute("href"),"/profile/view");
       await nav.getByRole("link",{name:"Projects",exact:true}).click();
       await tab.waitForURL(url=>url.pathname==="/projects");
       await tab.goto(details);

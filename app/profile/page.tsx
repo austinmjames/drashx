@@ -63,7 +63,7 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex min-w-0 flex-wrap items-center gap-2.5">
           <div className={pageBackTitleRowClass}>
-            <PageBackLink href="/settings" label="Back to Settings" />
+            <PageBackLink href="/profile/view" label="Back to Profile" />
             <h1 className="text-2xl font-semibold">Profile</h1>
           </div>
           {!draftResult.error && <span className="inline-flex items-center gap-1.5 rounded-full bg-md-secondary-container px-2.5 py-1 text-xs font-medium text-md-on-secondary-container">

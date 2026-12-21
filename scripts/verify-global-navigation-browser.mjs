@@ -24,6 +24,9 @@ function session(id){
   return "base64-"+enc({access_token:[enc({alg:"HS256"}),enc({sub:id,exp}),"fixture"].join("."),refresh_token:"fixture",expires_at:exp,user:makeUser(id)});
 }
 let numbering;
+let ownerPublished=false;
+let ownerBio="Synthetic private draft";
+let profileWrites=0;
 let needsDetails=false;
 const project={id:10,slug:"search-fixture",title:"Search fixture",owner_id:jewish,created_at:"2026-01-01"};
 const api=createServer(async(req,res)=>{
@@ -43,7 +46,15 @@ const api=createServer(async(req,res)=>{
     case "profiles": return send(accounts[id]?[{id,full_name:"Fixture Account",details_prompted_at:needsDetails?null:"2026-01-01"}]:[]);
     case "legal_documents": return send(fixturePublication);
     case "legal_acceptances": return send(["terms","privacy","acceptable-use"].map(slug=>({slug,version:slug==="privacy"?"2026-12-20.1":"2026-12-14.2"})));
-    case "public_profile_drafts": return send(accounts[id]?[{public_name:"Fixture Author",handle:null,bio:"",status:"",religion:accounts[id],show_religion:false,denomination:"",show_denomination:false,interests:[],primary_language:"",published:false,publication_consent_at:null,author_url:"",organization_name:"",organization_url:"",project_titles:[],show_projects:false,image_data:null,search_discoverable:false}]:[]);
+    case "public_profile_drafts": {
+      if(req.method==="PATCH"){
+        assert.equal(id,jewish);assert.equal(params.get("user_id"),"eq."+jewish);
+        const chunks=[];for await(const chunk of req)chunks.push(chunk);
+        const row=JSON.parse(Buffer.concat(chunks));assert.equal(row.published,false);assert.equal(row.publication_consent_at,null);assert.equal(row.search_discoverable,false);
+        profileWrites++;ownerBio=row.bio;return send([{user_id:id}]);
+      }
+      return send(accounts[id]?[{public_name:"Fixture Author",handle:id===jewish?"fixture-author":null,bio:id===jewish?ownerBio:"",status:"",religion:accounts[id],show_religion:false,denomination:"",show_denomination:false,interests:[],primary_language:"",published:id===jewish&&ownerPublished,publication_consent_at:id===jewish&&ownerPublished?"2026-01-01":null,author_url:"",organization_name:"",organization_url:"",project_titles:[],show_projects:false,image_data:null,search_discoverable:false,updated_at:"2026-01-01"}]:[]);
+    }
     case "project_members": return send(authorized?[{project_id:10,user_id:id,role}]:[]);
     case "projects": return send(authorized&&(!params.has("slug")||params.get("slug")==="eq."+project.slug)?[project]:[]);
     case "project_verse_numbering": {
@@ -75,7 +86,7 @@ const api=createServer(async(req,res)=>{
     case "commentaries": return send(authorized?[{id:22,verse_id:301,title:"Fixture commentary",kind:"note",body:"The matching private commentary.",author_id:id,project_commentary_discussions:[],commentary_footnotes:[]}]:[]);
     case "chapter_intro_articles": return send(authorized?[{id:18,scope:"chapter",book_id:null,section_id:null,chapter_id:3,project_id:10,title:"Fixture article",body:"The matching private article.",body_doc:null,position:0}]:[]);
     case "accept_project_invite": return send(null);
-    case "read_public_profile": return send({public_name:"Fixture Author",handle:"fixture-author",bio:"Synthetic author biography",status:"",image_data:null,author_url:"",organization_name:"",organization_url:"",religion:"Judaism",denomination:"",project_titles:[],interests:[],primary_language:"en"});
+    case "read_public_profile": return send(ownerPublished?{public_name:"Fixture Author",handle:"fixture-author",bio:"Synthetic author biography",status:"",image_data:null,author_url:"",organization_name:"",organization_url:"",religion:"Judaism",denomination:"",project_titles:[],interests:[],primary_language:"en"}:null);
     case "search_public_profiles": return send([{handle:"sample-reader",public_name:"Sample Reader"}]);
     case "search_project_writing": {
       const chunks=[];
@@ -105,6 +116,7 @@ try {
 let ready=false;for(let i=0;i<60&&!ready;i++){try{ready=(await fetch(base+"/login",{signal:AbortSignal.timeout(5000)})).ok;}catch{await sleep(200);}}assert(ready);
 browser=await chromium.launch({executablePath:await bundled.executablePath(),args:bundled.args});
 for(const [width,colorScheme] of [[320,"light"],[390,"dark"],[1280,"light"]]){
+ ownerPublished=false;ownerBio="Synthetic private draft";profileWrites=0;
  const c=await browser.newContext({viewport:{width,height:860},hasTouch:width<768,isMobile:width<768,colorScheme,serviceWorkers:"block"});
  await c.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
  const p=await c.newPage();p.setDefaultTimeout(12000);
@@ -130,10 +142,34 @@ for(const [width,colorScheme] of [[320,"light"],[390,"dark"],[1280,"light"]]){
  if(width<1280){await p.locator("details[data-global-nav-mobile] summary").press("Enter");await p.getByRole("navigation",{name:"Workspace navigation"}).filter({visible:true}).waitFor();assert.equal(await p.getByRole("link",{name:"Projects",exact:true}).count(),0);await p.keyboard.press("Escape");}
  await c.addCookies([{name:"sb-127-auth-token",value:session(jewish),url:base}]);
  for(const path of ["/projects","/projects/new","/settings","/profile"]){await p.goto(base+path);await check("global");}
+ await p.goto(base+"/settings");await check("global");
+ const tabs=p.getByRole("tablist",{name:"Settings sections"});await tabs.waitFor();
+ const nameField=p.getByLabel("Full name",{exact:true});await nameField.waitFor();await nameField.fill("Unsubmitted text");
+ const accountTab=tabs.getByRole("tab",{name:"Account"});await accountTab.focus();await accountTab.press("ArrowRight");
+ assert.equal(await tabs.getByRole("tab",{name:"Help"}).getAttribute("aria-selected"),"true");
+ await p.getByRole("link",{name:"User Guide",exact:true}).waitFor();assert.equal(await nameField.isVisible(),false);
+ await tabs.getByRole("tab",{name:"Legal"}).click();await p.getByRole("tabpanel",{name:"Legal"}).getByRole("link",{name:"Privacy Policy",exact:true}).waitFor();
+ await accountTab.click();assert.equal(await nameField.inputValue(),"Unsubmitted text");
+ await p.getByRole("main").getByRole("button",{name:"Log out",exact:true}).waitFor();
+ assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+ await p.goto(base+"/profile/view");await p.getByText(/Private preview/).waitFor();await p.getByText("Synthetic private draft",{exact:true}).waitFor();
+ assert.equal(await p.getByText("sample@example.test",{exact:true}).count(),0);
+ await p.getByRole("link",{name:"Edit",exact:true}).click();await p.getByLabel("Display name",{exact:true}).waitFor();
+ await p.getByRole("link",{name:"Back to Profile",exact:true}).click();await p.getByText(/Private preview/).waitFor();
+ await p.getByRole("link",{name:"Edit",exact:true}).click();await p.waitForURL(url=>url.pathname==="/profile");await p.locator('textarea[name="bio"]').fill("Updated synthetic private draft");await p.getByRole("button",{name:"Save profile",exact:true}).click();await p.waitForURL(url=>url.pathname==="/profile/view");await p.getByText("Updated synthetic private draft",{exact:true}).waitFor();assert.equal(profileWrites,1);assert.equal(ownerPublished,false);
+ const guest=await browser.newContext({viewport:{width,height:860}});await guest.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
+ const other=await guest.newPage();other.setDefaultTimeout(12000);await other.goto(base+"/people/fixture-author");assert.equal(await other.getByText("Synthetic private draft",{exact:true}).count(),0);assert.equal(await other.getByRole("link",{name:"Edit",exact:true}).count(),0);
+ ownerPublished=true;await p.goto(base+"/profile/view");await p.waitForURL(url=>url.pathname==="/people/fixture-author");await p.getByRole("heading",{name:"Fixture Author",exact:true}).waitFor();await p.getByRole("link",{name:"Edit",exact:true}).waitFor();
+ await other.goto(base+"/people/fixture-author");await other.getByRole("heading",{name:"Fixture Author",exact:true}).waitFor();assert.equal(await other.getByRole("link",{name:"Edit",exact:true}).count(),0);
+ await guest.addCookies([{name:"sb-127-auth-token",value:session(christian),url:base}]);await other.reload();await other.getByRole("heading",{name:"Fixture Author",exact:true}).waitFor();assert.equal(await other.getByRole("link",{name:"Edit",exact:true}).count(),0);
+ await guest.close();ownerPublished=false;
  await p.goto(base+"/projects/search-fixture");await p.getByRole("heading",{name:"Search fixture",exact:true}).waitFor();await check("project");
  await p.reload();await check("project");
  if(width<1280){await p.locator('details[data-project-navigation="compact"] summary').press("Enter");}
- const projectsLink=p.getByRole("navigation",{name:"In this project"}).filter({visible:true}).getByRole("link",{name:"Projects",exact:true});
+ const pn=p.getByRole("navigation",{name:"In this project"}).filter({visible:true});
+ assert.equal(await pn.getByRole("link",{name:"Settings",exact:true}).getAttribute("href"),"/settings");
+ assert.equal(await pn.getByRole("link",{name:"Profile",exact:true}).getAttribute("href"),"/profile/view");
+ const projectsLink=pn.getByRole("link",{name:"Projects",exact:true});
  assert.equal(await projectsLink.getAttribute("href"),"/projects");
  const projectNav=p.getByRole("navigation",{name:"In this project"}).filter({visible:true});
  const navStyle=link=>link.locator(".dx-nav-label").evaluate(el=>({color:getComputedStyle(el).color,weight:getComputedStyle(el).fontWeight}));
