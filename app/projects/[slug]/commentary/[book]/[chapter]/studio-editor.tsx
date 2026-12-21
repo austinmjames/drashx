@@ -97,7 +97,7 @@ export function StudioActionForm({ action, children, confirm, reset = false, clo
   </form>;
 }
 
-type EditorProps = {draftScope?: CommentaryDraftScope; draftBaseline?: string; adminEditConfirmed?: boolean; translationBase?: ProjectTranslationBase; firstEditEdition?: string; action: Action; searchArticles?: (query:string) => ReturnType<typeof findCommentaryArticles>; verse: number; op: "translation" | "commentary"; title?: string;
+type EditorProps = {draftScope?: CommentaryDraftScope; draftBaseline?: string; adminEditConfirmed?: boolean; translationBase?: ProjectTranslationBase; firstEditEdition?: string; action: Action; searchArticles?: (query:string) => ReturnType<typeof findCommentaryArticles>; verse: number; op: "translation" | "commentary" | "suggest"; title?: string;
   entry?: number; document?: CommentaryNode; value?: string; style?: string; end?: number; endChoices?: {value: number; label: string}[];
   footnotes: StudioFootnote[]; label: string; targetReference: string; open?: boolean; edited?: boolean; hideTrigger?: boolean; lockFullPanel?: boolean; placement?: CommentaryPlacement; positionNeedsChoice?: boolean; composerHeader?: ReactNode; onPositionConflict?: () => void; onDismiss?: (result?: StudioResult) => void };
 
@@ -368,7 +368,7 @@ function StudioEditorForm({ action, adminEditConfirmed, searchArticles, verse, o
     const data = new FormData(form);
     if (adminEditConfirmed) data.set("adminEditConfirmed", "1");
     if(submitting.current || positionNeedsChoice) return;
-    data.set("op", op);
+    data.set("op", op === "suggest" ? "suggest-commentary" : op);
     if (placement && !translation && entry == null) {
       data.set("placement","anchored");
       data.set("previous",placement.previous?.toString() ?? "");

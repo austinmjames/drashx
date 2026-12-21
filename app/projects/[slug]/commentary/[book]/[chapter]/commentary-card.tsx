@@ -12,7 +12,7 @@ import { accountSecondaryButtonClass } from "@/app/components/account-fields";
 const menuItem = "flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-start text-sm font-medium hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring";
 type NoteEditor = Omit<ComponentProps<typeof StudioEditor>, "children" | "open" | "hideTrigger" | "onDismiss">;
 
-export function CommentaryCard({ id, orderId, avatar, heading, body, replies, deleteAction, editor, opinionHref }: {
+export function CommentaryCard({ id, orderId, avatar, heading, body, replies, deleteAction, editor, suggestionEditor, suggestions, opinionHref }: {
   id: string;
   orderId: number;
   avatar: ReactNode;
@@ -21,6 +21,8 @@ export function CommentaryCard({ id, orderId, avatar, heading, body, replies, de
   replies: ReactNode;
   deleteAction?: { action: NoteEditor["action"]; verse: number };
   editor?: NoteEditor;
+  suggestionEditor?: NoteEditor;
+  suggestions?: ReactNode;
   /** Only set when 2nd Opinion ships and this note/project is eligible. */
   opinionHref?: string;
 }) {
@@ -28,6 +30,7 @@ export function CommentaryCard({ id, orderId, avatar, heading, body, replies, de
   const [confirmEdit, setConfirmEdit] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [editing, setEditing] = useState(false);
+  const [suggesting, setSuggesting] = useState(false);
   const control = useRef<HTMLButtonElement>(null);
   const popup = useRef<HTMLDialogElement>(null);
   const popupId = useId();
@@ -78,7 +81,7 @@ export function CommentaryCard({ id, orderId, avatar, heading, body, replies, de
     <header className="flex min-w-0 items-center justify-between gap-2">
       {avatar}
       <div data-commentary-card-actions className="flex shrink-0 items-center"><CommentaryMoveButtons id={orderId} />
-      {(editor || deleteAction || opinionHref) && <div className="shrink-0">
+      {(editor || suggestionEditor || deleteAction || opinionHref) && <div className="shrink-0">
         <button ref={control} type="button" aria-label="Commentary options" title="Commentary options" aria-haspopup="dialog" aria-controls={popupId} aria-expanded={open}
           className="inline-flex size-11 items-center justify-center rounded-full text-fg-secondary-elevated hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"
           onClick={() => setOpen(true)}><Ellipsis aria-hidden="true" className="size-5" /></button>
@@ -89,6 +92,9 @@ export function CommentaryCard({ id, orderId, avatar, heading, body, replies, de
           <div className="grid gap-1 p-1.5">
           {editor && <button type="button" className={menuItem} onClick={() => { closeActions(); if (editor.adminEditConfirmed) setConfirmEdit(true); else setEditing(true); }}>
             <Pencil aria-hidden="true" className="size-4 shrink-0" /> Edit commentary
+          </button>}
+          {suggestionEditor && <button type="button" className={menuItem} onClick={() => { closeActions(); setSuggesting(true); }}>
+            <Pencil aria-hidden="true" className="size-4 shrink-0" /> Suggest edit
           </button>}
           {opinionHref && <Link href={opinionHref} className={menuItem} onClick={() => closeActions()}>
             <MessageCircleQuestion aria-hidden="true" className="size-4 shrink-0" /> Get a 2nd Opinion
@@ -123,7 +129,11 @@ export function CommentaryCard({ id, orderId, avatar, heading, body, replies, de
     {editing && editor ? <StudioEditor {...editor} open hideTrigger onDismiss={() => {
       setEditing(false);
       requestAnimationFrame(() => focusInCommentaryPane(control.current));
+    }} /> : suggesting && suggestionEditor ? <StudioEditor {...suggestionEditor} open hideTrigger onDismiss={() => {
+      setSuggesting(false);
+      requestAnimationFrame(() => focusInCommentaryPane(control.current));
     }} /> : body}
+    {suggestions}
     {replies}
   </article>;
 }

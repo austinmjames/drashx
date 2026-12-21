@@ -7,6 +7,7 @@ import { parseProjectTranslationBase } from "@/lib/project-translation-base";
 
 import { revalidatePath } from "next/cache";
 import { canChangeProjectPost, canEditVersePost, canDeleteProjectCommentary, canReorderProjectCommentary } from "@/lib/project-post-access";
+import { canSuggestCommentary } from "@/lib/suggested-edit";
 import { normalizeStudioDocument, studioFootnotes } from "@/lib/studio-document";
 import { commentaryContext, commentaryHref, type CommentaryRoute } from "./context";
 
@@ -29,6 +30,7 @@ export async function mutateStudio(route: CommentaryRoute, form: FormData): Prom
   const { data: verse } = await supabase.from("verses").select("id,number").eq("id", verseId).eq("chapter_id", chapter.id).maybeSingle();
   if (!verse) return error("This verse is not available in the project.");
   const replyOps = ["comment", "edit-reply", "delete-reply", "resolve-reply"];
+  const suggestionOps = ["suggest-commentary", "accept-suggestion", "reject-suggestion", "withdraw-suggestion"];
   const commentaryOnVerse = (id: number) => supabase.from("commentaries").select("id,author_id")
     .eq("id", id).eq("project_id", project.id).eq("verse_id", verseId).maybeSingle();
   async function canReorder() {
@@ -41,7 +43,76 @@ export async function mutateStudio(route: CommentaryRoute, form: FormData): Prom
   let commentaryId: number | undefined;
   let failed = false;
   let message = "";
-  if (replyOps.includes(op)) {
+  if (suggestionOps.includes(op)) {
+    if (!entry) return error("Choose a commentary first.");
+    const { data: note } = await supabase.from("commentaries")
+      .select("id,author_id,kind,title,body,body_doc,end_verse_id,updated_at")
+      .eq("id", entry).eq("project_id", project.id).eq("verse_id", verseId).maybeSingle();
+    if (!note) return error("That commentary is no longer available.");
+    if (op === "suggest-commentary") {
+      if (!canSuggestCommentary(access)) return error("You do not have access to suggest an edit.");
+      if (canEditVersePost(access, note.author_id, user.id)) return error("Edit this commentary directly.");
+      const value = normalizeStudioDocument(field("document"));
+      const footnotes = studioFootnotes(form.get("footnotes"));
+      if (!value) return error("Enter the suggested commentary text.");
+      if (!footnotes) return error("Check the footnotes. Each needs a number and text.");
+      const result = await supabase.from("commentary_suggested_edits").insert({
+        project_id: project.id,
+        commentary_id: entry,
+        author_id: user.id,
+        base_updated_at: note.updated_at,
+        proposed_body: value.body,
+        proposed_document: value.document,
+        proposed_notes: footnotes,
+      });
+      if (result.error?.code === "42P01" || result.error?.code === "PGRST205") {
+        return error("Suggested edits are not available yet.");
+      }
+      failed = Boolean(result.error);
+      message = "Suggestion saved.";
+    } else {
+      const suggestionId = Number(field("suggestion"));
+      if (!Number.isSafeInteger(suggestionId) || suggestionId < 1) return error("Choose a suggestion.");
+      const { data: suggestion } = await supabase.from("commentary_suggested_edits")
+        .select("id,author_id,status,base_updated_at,proposed_body,proposed_document,proposed_notes")
+        .eq("id", suggestionId).eq("commentary_id", entry).eq("project_id", project.id).maybeSingle();
+      if (!suggestion || suggestion.status !== "pending") return error("That suggestion is no longer pending.");
+      if (op === "withdraw-suggestion") {
+        if (suggestion.author_id !== user.id) return error("Only the person who suggested this edit can withdraw it.");
+        const result = await supabase.from("commentary_suggested_edits").update({ status: "withdrawn" }).eq("id", suggestionId).eq("status", "pending").select("id");
+        failed = Boolean(result.error || !result.data?.length);
+        message = "Suggestion withdrawn.";
+      } else {
+        if (!canEditVersePost(access, note.author_id, user.id)) return error("Only the commentary author or an admin can review this suggestion.");
+        if (op === "reject-suggestion") {
+          const result = await supabase.from("commentary_suggested_edits").update({ status: "rejected" }).eq("id", suggestionId).eq("status", "pending").select("id");
+          failed = Boolean(result.error || !result.data?.length);
+          message = "Suggestion rejected.";
+        } else if (new Date(note.updated_at).getTime() !== new Date(suggestion.base_updated_at).getTime()) {
+          const result = await supabase.from("commentary_suggested_edits").update({ status: "stale" }).eq("id", suggestionId).eq("status", "pending").select("id");
+          failed = Boolean(result.error || !result.data?.length);
+          message = "The commentary changed. Ask for a new suggestion.";
+          if (!failed) return { ok: false, message };
+        } else {
+          const outcome = await supabase.rpc("studio_save_commentary", {
+            p_project: project.id,
+            p_verse: verseId,
+            p_entry: entry,
+            p_style: note.kind,
+            p_title: note.title ?? "",
+            p_body: suggestion.proposed_body,
+            p_document: suggestion.proposed_document,
+            p_end: note.end_verse_id,
+            p_notes: suggestion.proposed_notes ?? [],
+          });
+          if (outcome.error) return error("The suggestion could not be applied. The commentary is unchanged.");
+          const result = await supabase.from("commentary_suggested_edits").update({ status: "accepted" }).eq("id", suggestionId).eq("status", "pending").select("id");
+          failed = Boolean(result.error || !result.data?.length);
+          message = "Suggestion accepted.";
+        }
+      }
+    }
+  } else if (replyOps.includes(op)) {
     if (!entry) return error("Choose a commentary first.");
     const { data: note } = await commentaryOnVerse(entry);
     if (!note) return error("That commentary is no longer available.");
