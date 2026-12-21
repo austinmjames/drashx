@@ -14,6 +14,7 @@ import { useOverlayScroll } from "@/app/components/use-overlay-scroll";
 import { IntroPanel, type IntroPanelTab } from "./introductions/intro-panel";
 import { readProjectVersePanel } from "./chapter-batch";
 import { CommentaryRefresh } from "./commentary-refresh";
+import { VerseMarks } from "@/app/components/verse-marks";
 import { PROJECT_READER_SELECTION, projectCreationHref } from "@/lib/project-passage";
 
 export type ReaderSelection = { id: string; book: string; chapter: number; verse: number; title: string };
@@ -270,12 +271,15 @@ export function VerseCard({ passage, marked, children, displayLabel, permalink, 
         onClick={() => selection.select(passage)}>
         {displayLabel ?? passage.verse}
       </button>
-      {permalink && <Link href={permalink} prefetch={false}
-        aria-label={`Permalink for ${passage.title} ${passage.chapter}:${passage.verse}`} title="Open verse permalink"
-        className="absolute end-0 top-0 inline-flex size-11 items-center justify-center rounded-full text-fg-secondary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring">
-        <Link2 aria-hidden="true" className="size-4"/>
-      </Link>}
-      <div className={`min-w-0 ps-14 ${permalink ? "pe-12" : ""}`}>{children}</div>
+      <div className="absolute end-0 top-0 flex items-center">
+        <VerseMarks osisId={passage.id} returnPath={permalink ?? `/read/${passage.book}/${passage.chapter}?v=${passage.verse}`} />
+        {permalink && <Link href={permalink} prefetch={false}
+          aria-label={`Permalink for ${passage.title} ${passage.chapter}:${passage.verse}`} title="Open verse permalink"
+          className="inline-flex size-11 items-center justify-center rounded-full text-fg-secondary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring">
+          <Link2 aria-hidden="true" className="size-4"/>
+        </Link>}
+      </div>
+      <div className="min-w-0 ps-14 pe-24">{children}</div>
     </div>
   </article>;
 }
