@@ -4,11 +4,12 @@ import { BookOpen, FolderOpen, House, LibraryBig, UserRound } from "lucide-react
 import Link from "next/link";
 import { confirmWorkspaceNavigation, GuardedWorkspaceLink } from "./guarded-workspace-link";
 import { usePathname, useRouter } from "next/navigation";
-import { useId, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { displayedVerseAddresses, type VerseNumbering } from "@/lib/verse-numbering";
 import type { ReaderNaming } from "@/lib/reader-names";
 import { ReaderBrowser, type BrowsePosition } from "@/app/components/reader-browser";
 import { useOverlayScroll } from "@/app/components/use-overlay-scroll";
+import { MOBILE_HEADER_ACTION, restoreHeaderControlFocus } from "./mobile-header-actions";
 import { SETTINGS_ACCOUNT_HREF } from "@/lib/settings-account";
 import { browserStart, numberedChapterDestination, numberedChapterIndex, readerLocation, type ChapterIndex } from "@/lib/reader-navigation";
 
@@ -34,6 +35,7 @@ export function MobileNavigation({ signedIn, chapters, numberingByProject, namin
   const [browser, setBrowser] = useState<{ pathname: string; position: BrowsePosition } | null>(null);
   const open = browser?.pathname === pathname;
   useOverlayScroll(sheet, open);
+  useEffect(()=>{if(!projectHeader||!signedIn)return;const launch=(event:Event)=>{if((event as CustomEvent).detail==="books")setBrowser({pathname,position:{level:browserStart(undefined,naming)}});};window.addEventListener(MOBILE_HEADER_ACTION,launch);return()=>window.removeEventListener(MOBILE_HEADER_ACTION,launch);},[projectHeader,signedIn,pathname,naming]);
 
   useLayoutEffect(() => {
     const dialog = sheet.current;
@@ -55,7 +57,7 @@ export function MobileNavigation({ signedIn, chapters, numberingByProject, namin
     sheet.current?.close();
     setBrowser(null);
     requestAnimationFrame(() => {
-      if (!sheet.current?.open) read.current?.focus({ preventScroll: true });
+      if (!sheet.current?.open) restoreHeaderControlFocus(read.current);
     });
   }
 
@@ -68,7 +70,7 @@ export function MobileNavigation({ signedIn, chapters, numberingByProject, namin
   return (
     <>
       {projectHeader ? <button ref={read} type="button" aria-label="Browse books" title="Browse books"
-        data-project-books-trigger aria-haspopup="dialog" aria-controls={id} aria-expanded={open}
+        data-project-books-trigger data-mobile-header-direct aria-haspopup="dialog" aria-controls={id} aria-expanded={open}
         className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"
         onClick={() => setBrowser({pathname,position:{level:browserStart(undefined,naming)}})}>
         <LibraryBig aria-hidden="true" className="size-5" />

@@ -1,7 +1,9 @@
+import { safeReviewReturn,validReviewId } from "@/lib/personal-review";
 import { loadAccountShell } from "@/lib/account-shell";
+import { currentReaderProjects } from "@/lib/reader-projects";
 import { Suspense } from "react";
 import { parseResumeVerse } from "@/lib/reader-resume";
-import { readerResumeCookie } from "@/lib/project-resume";
+import { currentProjectResume, readerResumeCookie } from "@/lib/project-resume";
 import { currentUser } from "@/lib/supabase/server";
 import { RememberProject } from "@/app/components/remember-project";
 import { RedirectSuccessToast } from "@/app/components/action-toast";
@@ -18,15 +20,17 @@ export default function ProjectCommentaryPage(props:{params:Promise<CommentaryRo
 }
 async function ProjectCommentary({params,searchParams}:{params:Promise<CommentaryRoute>;searchParams:Promise<ChapterQuery>}) {
   const [route,query]=await Promise.all([params,searchParams]);
-  const [data, account, {user}] = await Promise.all([loadProjectChapterContent(route,query),loadAccountShell(),currentUser()]);
+  const [data, account, {user},projects,resume] = await Promise.all([loadProjectChapterContent(route,query),loadAccountShell(),currentUser(),currentReaderProjects(),currentProjectResume()]);
   const requestedCommentary = typeof query.commentary === "string" && /^[1-9]\d{0,14}$/.test(query.commentary) ? query.commentary : undefined;
+  const requestedReply=requestedCommentary?validReviewId(query.reply):null;
+  const reviewReturn=requestedReply?safeReviewReturn(query.reviewReturn):undefined;
   return <main className="flex w-full min-w-0 flex-1 flex-col">
     <RememberProject cookie={data.cookie} project={route.slug} book={data.chapter.slug} chapter={data.chapter.chapter} verse={data.selection?.verse} continuous/>
     {query.created === "1" ? <RedirectSuccessToast message="Project created." parameter="created" /> : null}
     {data.notice&&<div className="mx-auto w-full max-w-7xl px-4 py-2"><StatusNotice tone={query.error?"error":"warning"}>{data.notice}</StatusNotice></div>}
     <LiveCommentaryOrder key={data.projectId} projectId={data.projectId}>
-    <StudioShell key={`${route.slug}-${data.chapter.slug}-${data.chapter.chapter}-${data.numbering}-${data.highlight?.start ?? ""}-${data.highlight?.end ?? ""}-${requestedCommentary ?? ""}`} initial={data.selection} panels={data.panels} project={route.slug}
-      focusCommentary={requestedCommentary}
+    <StudioShell key={`${route.slug}-${data.chapter.slug}-${data.chapter.chapter}-${data.numbering}-${data.highlight?.start ?? ""}-${data.highlight?.end ?? ""}-${requestedCommentary ?? ""}-${requestedReply??""}`} initial={data.selection} panels={data.panels} project={route.slug} projectIdentity={projects.find(item=>item.slug===route.slug)} projectDirectory={projects} resumeSlug={resume?.project.slug??null} resumeHref={resume?.href??null}
+      focusCommentary={requestedCommentary} focusReply={requestedReply??undefined} reviewReturn={reviewReturn}
       introductions={data.introductionPanel} initialKey={`${data.chapter.slug}:${data.chapter.chapter}`} reader={
       <Reader naming={account.readerNaming} initial={data.chapter} highlight={data.highlight} project={route.slug}
         resumeVerse={parseResumeVerse(query.resume)} positionCookie={user ? readerResumeCookie(user.id) : undefined}

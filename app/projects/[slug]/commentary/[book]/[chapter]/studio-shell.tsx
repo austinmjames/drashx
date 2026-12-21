@@ -1,4 +1,6 @@
 "use client";
+import type { ReaderProject } from "@/lib/project-passage";
+import { StudioProjectTitle, StudioProjectSwitcher } from "@/app/components/studio-project-title";
 import { PageBackChevron, pageBackControlClass } from "@/app/components/page-back-link";
 
 import { ChevronLeft, ChevronRight, FilePenLine, FilePlus2, Files, FolderPlus } from "lucide-react";
@@ -33,9 +35,9 @@ const IntroNavigation = createContext<{
 }>({ open: () => {}, chapterActions: () => ({ hasArticles: false }) });
 const Selection = createContext<{ selected: ReaderSelection | null; select: (passage: ReaderSelection) => void }>({ selected: null, select: () => {} });
 
-export function StudioShell({ initial = null, reader, panels, project, introductions, initialKey, focusCommentary }: {
-  initial?: ReaderSelection | null; reader: ReactNode; panels?: Record<string, ReactNode>; project?: string;
-  focusCommentary?: string;
+export function StudioShell({ initial = null, reader, panels, project, projectIdentity, projectDirectory=[], resumeSlug=null, resumeHref=null, introductions, initialKey, focusCommentary, focusReply, reviewReturn }: {
+  initial?: ReaderSelection | null; reader: ReactNode; panels?: Record<string, ReactNode>; project?: string;projectIdentity?:ReaderProject;projectDirectory?:readonly ReaderProject[];resumeSlug?:string|null;resumeHref?:string|null;
+  focusCommentary?: string;focusReply?:number;reviewReturn?:string;
   introductions?:IntroductionPanelData; initialKey?:string;
 
 }) {
@@ -151,10 +153,11 @@ export function StudioShell({ initial = null, reader, panels, project, introduct
         : readerShell.current?.querySelector<HTMLElement>(`aside [id="${anchor}"]`);
       if (!target) return;
       if (mobile) openPanel();
+      if(focusReply){const thread=target.querySelector<HTMLDetailsElement>("details[data-commentary-thread]");const reply=thread?.querySelector<HTMLElement>(`[data-commentary-reply="${focusReply}"]`);if(thread&&reply){thread.open=true;reply.scrollIntoView({block:"center"});reply.focus({preventScroll:true});return;}}
       target.scrollIntoView({block:"nearest"});
     });
     return () => cancelAnimationFrame(frame);
-  },[focusCommentary,initial,mobile,openPanel]);
+  },[focusCommentary,focusReply,initial,mobile,openPanel]);
 
   useEffect(() => {
     if (!mobile && sheet.current?.open) sheet.current.close();
@@ -188,14 +191,14 @@ export function StudioShell({ initial = null, reader, panels, project, introduct
   }
 
   return (
-    <RegisterChapter.Provider value={registerChapter}><IntroNavigation.Provider value={{ open: openIntro, chapterActions }}><Selection.Provider value={{ selected, select }}>
+    <StudioProjectTitle.Provider value={projectIdentity?{selected:projectIdentity,projects:projectDirectory,resumeSlug,resumeHref}:undefined}><RegisterChapter.Provider value={registerChapter}><IntroNavigation.Provider value={{ open: openIntro, chapterActions }}><Selection.Provider value={{ selected, select }}>
       <div ref={readerShell} data-reader-workspace className={`grid w-full min-w-0 grid-cols-1 items-start md:gap-3 lg:gap-5 ${project || selected ? (desktopOpen ? "md:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)]" : "md:grid-cols-[minmax(0,1fr)_3.75rem]") : ""}`}>
         <section aria-label="Scripture reader" className="min-w-0">{reader}</section>
         {!mobile && (project || selected) && (
           <aside aria-label={`${heading} panel`} className={`studio-commentary-surface hidden min-w-0 self-start md:sticky md:top-[calc(var(--site-header-height,5rem)+1rem)] md:me-4 md:block md:max-h-[calc(100dvh-var(--site-header-height,5rem)-2rem)] md:overflow-y-auto md:overscroll-contain ${desktopOpen ? "rounded-3xl bg-md-surface-container" : ""}`}>
             <div className={desktopOpen ? "grid gap-2 p-3 lg:p-4" : ""}>
               <div className={`flex items-center justify-between gap-2 ${desktopOpen ? "border-b border-border-strong pb-2" : ""}`}>
-                <h2 className={desktopOpen ? "flex items-center gap-2 text-sm font-semibold" : "sr-only"}>{titleContent}</h2>
+                <div className="flex min-w-0 items-center gap-1">{desktopOpen&&reviewReturn&&<GuardedWorkspaceLink href={reviewReturn} prefetch={false} aria-label="Return to review queue" title="Return to review queue" className="grid size-11 shrink-0 place-items-center rounded-full hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><ChevronLeft className="size-5" aria-hidden="true"/></GuardedWorkspaceLink>}<h2 className={desktopOpen ? "flex items-center gap-2 text-sm font-semibold" : "sr-only"}>{titleContent}</h2></div>
                 <button type="button" aria-label={`${desktopOpen ? "Hide" : "Show"} ${desktopPaneName}`}
                   aria-expanded={desktopOpen} aria-controls={`${title}-desktop-pane`}
                   title={`${desktopOpen ? "Hide" : "Show"} ${desktopPaneName}`}
@@ -212,17 +215,17 @@ export function StudioShell({ initial = null, reader, panels, project, introduct
           onClick={(e) => { if (e.target === e.currentTarget) sheet.current?.close(); }}
           className="studio-commentary-surface studio-commentary-sheet fixed right-0 left-auto m-0 max-h-none w-[min(100%,30rem)] max-w-full overflow-y-auto overscroll-contain rounded-s-3xl bg-md-dialog p-0 text-fg-primary shadow-xl backdrop:bg-scrim/45 md:hidden">
           {mobile && <div className="grid min-h-full content-start gap-2">
-            <div className="sticky top-0 z-10 flex items-center gap-2 bg-md-dialog px-3 py-2">
-              <h2 id={title} data-studio-sheet-heading tabIndex={-1} autoFocus className="order-2 inline-flex items-center gap-2 font-semibold outline-none">{titleContent}</h2>
-              <button type="button" aria-label="Back to reader" title="Back to reader" onClick={() => sheet.current?.close()} className={`order-1 ${pageBackControlClass}`}>
-                <PageBackChevron />
-              </button>
+            <div className="sticky top-0 z-10 grid gap-0 bg-md-dialog px-3 py-2"><div className="flex items-center gap-2">
+              <h2 id={title} data-studio-sheet-heading tabIndex={-1} autoFocus className="order-2 min-w-0 flex-1 inline-flex items-center gap-2 font-semibold outline-none">{titleContent}</h2>
+              {reviewReturn?<GuardedWorkspaceLink href={reviewReturn} prefetch={false} aria-label="Return to review queue" title="Return to review queue" onNavigate={()=>sheet.current?.close()} className={`order-1 ${pageBackControlClass}`}><PageBackChevron/></GuardedWorkspaceLink>:<button type="button" aria-label="Back to reader" title="Back to reader" onClick={() => sheet.current?.close()} className={`order-1 ${pageBackControlClass}`}><PageBackChevron /></button>}
+              </div>
+              {projectIdentity&&<div data-studio-project-context className="ps-12 min-w-0"><StudioProjectSwitcher/></div>}
             </div>
             <div className="grid gap-2 px-3 pb-[max(1rem,env(safe-area-inset-bottom))]">{contents}</div>
           </div>}
         </dialog>
       </div>
-    </Selection.Provider></IntroNavigation.Provider></RegisterChapter.Provider>
+    </Selection.Provider></IntroNavigation.Provider></RegisterChapter.Provider></StudioProjectTitle.Provider>
   );
 }
 

@@ -32,6 +32,7 @@ const progress = {
 let estimateFixture = "normal";
 const pending = [];
 const writes = { title: 0, description: 0, invite: 0, revoke: 0 };
+let badgeRow=null,badgeSchemaReady=true;let badgeWrites=0;
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 const encode = value => Buffer.from(JSON.stringify(value)).toString("base64url");
 const exp = Math.floor(Date.now() / 1000) + 3600;
@@ -86,6 +87,14 @@ const fixture = createServer(async (req, res) => {
       if (update.title === "Cannot save") return send({ code: "XX000", message: "Fixture rejected the save" }, 500);
       Object.assign(project, update);
       return send([{ id: 1 }]);
+    }
+    if(entity==="project_badges"){
+      if(!badgeSchemaReady)return send({code:"PGRST205",message:"Synthetic older schema"},404);
+      if(req.method==="GET")return send(role&&badgeRow?[badgeRow]:[]);
+      if(role!=="owner")return send({code:"42501",message:"Owner required"},403);
+      if(req.method==="POST"){const input=await read();assert.equal(input.project_id,1);badgeRow=input;badgeWrites++;return send([input]);}
+      if(req.method==="DELETE"){badgeRow=null;badgeWrites++;return send([]);}
+      return send({message:"Unsupported fixture badge action"},405);
     }
     if (entity === "project_invites") {
       assert.equal(role, "owner");
@@ -147,22 +156,44 @@ try {
     if (actor) await tab.context().addCookies([{ name: "sb-127-auth-token", value: token(actor), url: base }]);
     return tab;
   };
-  if (process.argv.includes("--project-nav-only")) {
+  if(process.argv.includes("--project-badge")){
+    for(const [width,dark] of [[320,false],[390,true],[1280,false]]){
+      badgeRow=null;badgeSchemaReady=true;badgeWrites=0;
+      const owner=await page("owner",width,dark);await owner.goto(details+"?tab=settings");
+      const box=owner.locator("details").filter({has:owner.locator("summary").filter({hasText:"Project icon"})});await box.waitFor();await box.locator("summary").click();
+      const choose=async name=>{const radio=box.getByRole("radio",{name,exact:true});await box.locator("label").filter({has:owner.getByRole("radio",{name,exact:true})}).click();assert(await radio.isChecked());};
+      const preview=box.locator('[aria-label="Project icon preview"] [data-project-badge]');
+      await choose("Paper");await choose("Gold");await choose("Scales");await choose("Forest");
+      assert.equal(await preview.getAttribute("data-badge-fill"),"gold");assert.equal(await preview.getAttribute("data-badge-ink"),"forest");
+      assert(await owner.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));const previewBox=await preview.boundingBox();assert(previewBox&&previewBox.y>=0&&previewBox.y+previewBox.height<850,"live badge preview remains visible");
+      if(process.env.DRASHX_BADGE_SHOTS)await owner.screenshot({path:process.env.DRASHX_BADGE_SHOTS+`/badge-editor-${width}.png`});
+      await box.getByRole("button",{name:"Save icon",exact:true}).click();await box.getByText("Project icon saved.",{exact:true}).waitFor();
+      assert.equal(badgeWrites,1);assert.deepEqual(badgeRow,{project_id:1,shape:"paper",fill:"gold",symbol:"scales",ink:"forest",letter:null});
+      const context=owner.locator("[data-project-context]:visible"),activeBadge=context.locator('button[aria-haspopup="dialog"] [data-project-badge]');await context.locator('button[aria-haspopup="dialog"] [data-project-badge][data-badge-fill="gold"][data-badge-ink="forest"]').waitFor();
+      await context.getByRole("button",{name:"Project menu, current: Fixture Project",exact:true}).click();
+      const menu=owner.getByRole("dialog",{name:"Projects",exact:true});await menu.getByRole("link",{name:"Fixture Project",exact:true}).locator('[data-badge-fill="gold"][data-badge-ink="forest"]').waitFor();await owner.keyboard.press("Escape");
+      await owner.goto(base+"/projects");await owner.getByRole("link",{name:"Fixture Project",exact:true}).locator('[data-badge-fill="gold"]').waitFor();
+      await owner.goto(details+"?tab=settings");await box.locator("summary").click();await choose("Letter");await box.getByLabel("Letter or number").fill("א");await box.getByRole("button",{name:"Save icon",exact:true}).click();await box.getByText("Project icon saved.",{exact:true}).waitFor();assert.equal(badgeRow.letter,"א");assert.equal(badgeWrites,2);
+      await owner.reload();await activeBadge.getByText("א",{exact:true}).waitFor();
+      const viewer=await page("viewer",width,dark);await viewer.goto(details+"?tab=settings");await viewer.locator('[data-project-context]:visible button[aria-haspopup="dialog"] [data-project-badge]').getByText("א",{exact:true}).waitFor();assert.equal(await viewer.locator("summary").filter({hasText:"Project icon"}).count(),0);await viewer.close();
+      const outside=await page("outsider",width,dark);await outside.goto(base+"/projects");assert.equal(await outside.locator("[data-project-context]:visible [data-project-badge]").count(),0);assert.equal(await outside.getByText("Fixture Project",{exact:true}).count(),0);await outside.close();
+      await box.locator("summary").click();await box.getByRole("button",{name:"Reset to automatic",exact:true}).click();await box.getByText("Automatic project icon restored.",{exact:true}).waitFor();assert.equal(badgeRow,null);assert.equal(badgeWrites,3);await owner.reload();await activeBadge.waitFor();assert.equal(await activeBadge.getAttribute("data-badge-fill"),null);
+      badgeSchemaReady=false;await owner.reload();await activeBadge.waitFor();assert.equal(await owner.locator("summary").filter({hasText:"Project icon"}).count(),0);await owner.close();
+      console.log(width,dark?"dark":"light","custom project badge preview, save/letter/reset, selector + menu + list, member visibility and older schema PASS");
+    }
+    process.exitCode=0;
+  } else if (process.argv.includes("--project-nav-only")) {
     for (const width of [390, 768, 1280]) {
       const tab = await page("owner", width, width >= 1280);
       await tab.goto(details);
-      const control = tab.locator(width >= 1280 ? '[data-project-navigation="wide"] button[aria-label="Compact workspace sidebar"]' : '[data-project-navigation="compact"] summary');
-      await control.waitFor();
-      const nav = tab.getByRole("navigation",{name:"Workspace navigation"});
-      if (width < 1280) {
-        assert.equal(await nav.count(),0);
-        const hit = await control.boundingBox();
-        assert(hit && hit.height >= 44);
-        if (width <= 390) await control.tap(); else { await control.focus(); await control.press("Enter"); }
-      }
-      await nav.waitFor();
-      assert.equal(await nav.getByRole("link",{name:"Export",exact:true}).getAttribute("href"),"/projects/fixture-project/export");
-      assert.equal(await nav.getByRole("link",{name:"Projects",exact:true}).getAttribute("aria-current"),"page");
+      const control = width>=1280?tab.locator('[data-project-navigation="wide"] button[aria-label="Compact workspace sidebar"]'):tab.getByRole("button",{name:"More",exact:true});
+      const nav = tab.getByRole("navigation",{name:"Workspace navigation"});await nav.waitFor();await control.waitFor();
+      const utility=width<1280?tab.getByRole("navigation",{name:"More navigation"}):nav;
+      if(width<1280){const hit=await control.boundingBox();assert(hit&&hit.height>=44);await control.click();await utility.waitFor();}
+      assert.equal(await utility.getByRole("link",{name:"Export",exact:true}).getAttribute("href"),"/projects/fixture-project/export");
+      assert.equal(await utility.getByRole("link",{name:"Profile",exact:true}).getAttribute("href"),"/profile/view");
+      if(width<1280)await tab.getByRole("button",{name:"Close navigation"}).click();
+      await tab.getByRole("button",{name:/^Project menu, current:/}).filter({visible:true}).waitFor();
       assert.equal(await nav.getByRole("link",{name:"People",exact:true}).count(),0);
       await nav.getByRole("button",{name:"Research",exact:true}).click();
       const research=tab.getByRole("navigation",{name:"Research navigation"});
@@ -172,21 +203,11 @@ try {
       assert.equal(await research.getByText("Coming soon",{exact:false}).count(),0);
       await tab.keyboard.press("Escape");
       await nav.getByRole("button",{name:"Research",exact:true}).waitFor();
-      assert.equal(await nav.getByRole("button",{name:"Research",exact:true}).evaluate(el=>el===document.activeElement),true);
-      assert.ok(await tab.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-      await nav.getByRole("link",{name:"Export",exact:true}).focus();
-      await tab.keyboard.press("Escape");
-      if (width < 1280) {
-        assert.equal(await nav.count(),0);
-      } else {
-        assert.equal(await nav.getByRole("listitem").count(),6);
-        assert(await nav.getByRole("link",{name:"Settings",exact:true}).isVisible());
-        assert.equal(await control.getAttribute("aria-pressed"),"true");
-      }
-      assert.equal(await control.evaluate(e=>e===document.activeElement),true);
-      await control.click();
-      assert.equal(await nav.getByRole("link",{name:"Profile",exact:true}).getAttribute("href"),"/profile/view");
-      await nav.getByRole("link",{name:"Projects",exact:true}).click();
+      await tab.waitForFunction(()=>document.activeElement?.textContent.trim()==="Research");
+      assert.ok(await tab.evaluate(()=>document.documentElement.scrollWidth <= innerWidth));
+      if(width>=1280){await nav.getByRole("link",{name:"Export",exact:true}).focus();await tab.keyboard.press("Escape");assert.equal(await nav.getByRole("listitem").count(),5);assert(await nav.getByRole("link",{name:"Settings",exact:true}).isVisible());assert.equal(await control.getAttribute("aria-pressed"),"true");assert.equal(await control.evaluate(e=>e===document.activeElement),true);await control.click();}
+      else {await control.click();await utility.waitFor();await tab.keyboard.press("Escape");await utility.waitFor({state:"hidden"});await tab.waitForFunction(()=>document.activeElement?.textContent.trim()==="More");}
+      await tab.getByRole("button",{name:/^Project menu, current:/}).filter({visible:true}).click();await tab.getByRole("dialog",{name:"Projects",exact:true}).getByRole("link",{name:"Manage projects",exact:true}).click();
       await tab.waitForURL(url=>url.pathname==="/projects");
       await tab.goto(details);
       await tab.getByRole("navigation",{name:"Project details sections"}).getByRole("link",{name:"Manage users"}).click();
@@ -196,7 +217,8 @@ try {
       assert.equal(await tab.getByRole("navigation",{name:"Mobile navigation"}).count(),0);
       assert.equal(await header.getByRole("link",{name:"Browse scripture library",exact:true}).count(),0);
       assert.equal(await header.getByRole("button",{name:/^Account menu/}).count(),0);
-      const books=header.getByRole("button",{name:"Browse books",exact:true});
+      if(width<768)await header.getByRole("button",{name:"Page options",exact:true}).click();
+      const books=(width<768?tab.getByRole("dialog",{name:"Page options"}):header).getByRole("button",{name:"Browse books",exact:true});
       const hit=await books.boundingBox();
       assert(hit && hit.width>=44 && hit.height>=44);
       await books.click();
@@ -204,23 +226,15 @@ try {
       await dialog.waitFor();
       await tab.keyboard.press("Escape");
       await dialog.waitFor({state:"hidden"});
-      await tab.waitForFunction(()=>document.activeElement?.getAttribute("aria-label")==="Browse books");
+      await tab.waitForFunction(label=>document.activeElement?.getAttribute("aria-label")===label,width<768?"Page options":"Browse books");
       await tab.goto(base+"/projects");
-      if (width < 1280) {
-        const mobileTrigger=tab.locator("details[data-global-nav-mobile] summary");
-        await mobileTrigger.waitFor();
-        await tab.waitForFunction(()=>{const node=document.querySelector("details[data-global-nav-mobile]");return node && Object.keys(node).some(k=>k.startsWith("__reactFiber"));});
-        await mobileTrigger.press("Enter");
-        // The initial pathname effect can close a menu opened before hydration.
-        if(!(await tab.locator("details[data-global-nav-mobile]").evaluate(el=>el.open))) await mobileTrigger.press("Enter");
-      }
       const workspace=tab.getByRole("navigation",{name:"Workspace navigation"}).filter({visible:true});
       await workspace.waitFor();
-      assert.equal(await workspace.getByRole("link",{name:"Projects",exact:true}).getAttribute("href"),"/projects");
+      await tab.getByRole("button",{name:/^Project menu, current:/}).filter({visible:true}).waitFor();
       assert.match(await workspace.getByRole("link",{name:"Editor",exact:true}).getAttribute("href"),/^\/projects\/fixture-project\/commentary\//);
       const scope=createHash("sha256").update(actors.owner).digest("hex").slice(0,16);
       await tab.context().addCookies([{name:`dx-project-${scope}`,value:"fixture-project~matthew~1~3",url:base}]);
-      await tab.reload();if(width<1280)await tab.locator("details[data-global-nav-mobile] summary").click();await workspace.waitFor();
+      await tab.reload();await workspace.waitFor();
       await workspace.getByRole("link",{name:"Editor",exact:true}).press("Enter");
       await tab.waitForURL(url=>url.pathname==="/projects/fixture-project/commentary/matthew/1"&&url.searchParams.get("v")==="3");
       await tab.goto(details+"#project-people");
@@ -316,12 +330,11 @@ try {
   await member.tap();
   await phoneSections.getByRole("link", { name: "Basic details" }).tap();
   await phone.getByRole("heading", { name: "Project progress" }).waitFor();
-  const mobileProjectMenu = phone.locator('[data-project-navigation="compact"] summary');
   const mobileProjectNav = phone.getByRole("navigation", { name: "Workspace navigation" });
-  assert.equal(await mobileProjectNav.count(), 0, "Project menu starts collapsed on phones");
-  await mobileProjectMenu.tap();
-  assert.equal(await mobileProjectNav.getByRole("link", { name: "Export" }).getAttribute("href"), "/projects/fixture-project/export");
-  await mobileProjectMenu.tap();
+  await mobileProjectNav.waitFor();
+  await mobileProjectNav.getByRole("button",{name:"More",exact:true}).tap();
+  assert.equal(await phone.getByRole("navigation",{name:"More navigation"}).getByRole("link", { name: "Export" }).getAttribute("href"), "/projects/fixture-project/export");
+  await phone.getByRole("button",{name:"Close navigation"}).tap();
   assert.equal(await phone.getByRole("main").getByRole("link", { name: "Open editor", exact: true }).getAttribute("href"), "/projects/fixture-project/commentary/genesis/1");
   assert.equal(await phone.getByRole("main").getByRole("link", { name: "Export", exact: true }).count(), 0);
   assert.ok(await phone.getByLabel("Project name", { exact: true }).isHidden());
@@ -341,7 +354,7 @@ try {
   await submit(phone, "Save name", "Saving name…");
   await toast(phone, "Project renamed.").waitFor();
   assert.equal(new URL(phone.url()).pathname, "/projects/fixture-project");
-  await phone.getByRole("button", { name: "Project menu, current: Updated Project" }).waitFor();
+  await phone.getByRole("button",{name:"Project menu, current: Updated Project",exact:true}).filter({visible:true}).tap();await phone.getByRole("dialog",{name:"Projects",exact:true}).getByRole("link",{name:"Updated Project",exact:true}).waitFor();await phone.keyboard.press("Escape");
   await phoneSections.getByRole("link", { name: "Manage users" }).tap();
   await phone.getByText("Invite collaborators", { exact: true }).tap();
   const invite = async address => {

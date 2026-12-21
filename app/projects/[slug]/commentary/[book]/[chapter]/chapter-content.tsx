@@ -6,6 +6,8 @@ import { projectTranslationBaseLabel, readProjectTranslationSettings, workingTra
 import { loadAccountShell } from "@/lib/account-shell";
 import { readerBookName } from "@/lib/reader-names";
 import { readProjectVerseNumbering } from "@/lib/project-verse-numbering";
+import { MentionTextarea } from "./mention-textarea";
+import { parseMentionTargets, type MentionTarget } from "@/lib/personal-review";
 import { projectVerseLabel, resolvesEnglishNumbering, type VerseNumbering } from "@/lib/verse-numbering";
 import Link from "next/link";
 import { findCommentaryArticles } from "./article-reference-actions";
@@ -39,7 +41,7 @@ import { mutateStudio, type StudioResult } from "./studio-actions";
 import { commentaryReaderContext, type CommentaryRoute } from "./context";
 
 type Footnote = { sort_order: number; body: string };
-type Reply = { id: number; author_id: string; body: string; created_at: string; resolved_at: string | null };
+type Reply = { id: number; author_id: string; body: string; created_at: string; resolved_at: string | null; mention_targets?: unknown };
 type Entry = { id: number; author_id: string; project_commentary_discussions: Reply[]; verse_id: number; end_verse_id: number | null; kind: string; title: string | null; body: string; body_doc: CommentaryNode | null; commentary_footnotes: Footnote[] };
 type Introduction = { title?: string; body: string; body_doc: CommentaryNode | null };
 const control = accountSecondaryButtonClass;
@@ -168,8 +170,8 @@ function StudioFields({ verse, entry, op }: { verse: number; entry: number; op: 
   </>;
 }
 
-function ReplyCard({ action, reply, commentary, verse, me, access, initials }:
-  { action: StudioAction; reply: Reply; commentary: Entry; verse: number; me: string; access: ReturnType<typeof projectAccessFor>; initials?: string }) {
+function ReplyCard({ action, reply, commentary, verse, me, access, initials, mentionCandidates }:
+  { action: StudioAction; reply: Reply; commentary: Entry; verse: number; me: string; access: ReturnType<typeof projectAccessFor>; initials?: string; mentionCandidates:readonly MentionTarget[] }) {
   const canEdit = canEditVersePost(access, reply.author_id, me);
   const canDelete = canChangeProjectPost(access, "delete_replies", reply.author_id, me);
   const canResolve = canChangeProjectPost(access, "resolve_replies", commentary.author_id, me);
@@ -177,7 +179,7 @@ function ReplyCard({ action, reply, commentary, verse, me, access, initials }:
   return <CommentaryReply avatar={<Avatar id={reply.author_id} me={me} initials={initials} />}
     time={posted && Number.isFinite(posted.getTime()) ? <time dateTime={reply.created_at} className="text-xs text-fg-secondary">· {new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", timeZone: "UTC" }).format(posted)}</time> : undefined}
     body={reply.body} resolved={Boolean(reply.resolved_at)} canEdit={canEdit} canDelete={canDelete} canResolve={canResolve}
-    adminEdit={reply.author_id !== me} verse={verse} entry={commentary.id} reply={reply.id} action={action} />;
+    adminEdit={reply.author_id !== me} verse={verse} entry={commentary.id} reply={reply.id} action={action} mentionTargets={parseMentionTargets(reply.mention_targets)??[]} mentionCandidates={mentionCandidates} />;
 }
 
 function Footnotes({ notes, anchor }: { notes: Footnote[]; anchor: string }) {
@@ -187,7 +189,7 @@ function Footnotes({ notes, anchor }: { notes: Footnote[]; anchor: string }) {
   )}</ol>;
 }
 
-export type ChapterQuery = { created?:string; error?:string; edit?:string; verse?:string; v?:string; intro?:string; commentary?:string; resume?:string };
+export type ChapterQuery = { created?:string; error?:string; edit?:string; verse?:string; v?:string; intro?:string; commentary?:string; reply?:string; reviewReturn?:string; resume?:string };
 type ChapterContent = {
   projectId:number;
   chapter:ReaderChapter;numbering:VerseNumbering;highlight:VerseHighlight|null;selection:ReaderSelection|null;
@@ -235,13 +237,19 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
   const ids = new Map((verseRows ?? []).map((row) => [row.osis_id, row.id]));
   const verseIds = [...ids.values()];
   const sectionIds = (sections?.data ?? []).map(({ id }) => id);
-  const [comments, translations, translationsNotes, portions, profiles] = await Promise.all([
-    verseIds.length ? supabase.from("commentaries").select("id,author_id,verse_id,end_verse_id,kind,title,body,body_doc,commentary_footnotes(sort_order,body),project_commentary_discussions(id,author_id,body,created_at,resolved_at)").eq("project_id", project.id).in("verse_id", verseIds).order("sort_order").order("id") : null,
+  async function loadComments(){
+    if(!verseIds.length)return null;
+    const fetch=(mentions:boolean)=>supabase.from("commentaries").select(`id,author_id,verse_id,end_verse_id,kind,title,body,body_doc,commentary_footnotes(sort_order,body),project_commentary_discussions(id,author_id,body,created_at,resolved_at${mentions?",mention_targets":""})`).eq("project_id",project.id).in("verse_id",verseIds).order("sort_order").order("id");
+    const result=await fetch(true);return result.error&&["42703","PGRST204"].includes(result.error.code)?fetch(false):result;
+  }
+  const [comments,candidates, translations, translationsNotes, portions, profiles] = await Promise.all([
+    loadComments(),supabase.rpc("review_mention_candidates",{p_project:project.id}),
     verseIds.length ? supabase.from("project_verse_translations").select("verse_id,body,is_edited").eq("project_id", project.id).in("verse_id", verseIds) : null,
     verseIds.length ? supabase.from("project_verse_translation_footnotes").select("verse_id,sort_order,body").eq("project_id", project.id).in("verse_id", verseIds) : null,
     fallback && sectionIds.length ? supabase.from("parashah_introductions").select("section_id,body,body_doc").eq("project_id", project.id).in("section_id", sectionIds) : null,
     supabase.rpc("studio_member_icons", { p_project: project.id }),
   ]);
+  const mentionCandidates: MentionTarget[]=!candidates.error&&Array.isArray(candidates.data)?candidates.data.flatMap(value=>parseMentionTargets([value])??[]):[];
   const loadedError = [projectIntro, bookIntro, chapterIntro, comments, translations, translationsNotes, portions].some((result) => result?.error) || (articles.error && !fallback);
   const avatarIds = new Map<string, string>((profiles.data ?? []).map((profile: { user_id: string; initials: string }) => [profile.user_id, profile.initials]));
   const panels: Record<string, ReactNode> = {};
@@ -298,14 +306,12 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
             </summary>
             {replies.length > 0 && <ul aria-label="Replies" className="mb-2 grid gap-1">
               {replies.map(reply => <ReplyCard key={reply.id} reply={reply} commentary={entry} action={studio}
-                verse={verseId} me={user.id} access={access} initials={avatarIds.get(reply.author_id)} />)}
+                verse={verseId} me={user.id} access={access} initials={avatarIds.get(reply.author_id)} mentionCandidates={mentionCandidates} />)}
             </ul>}
             {access.allows("add_replies") && <StudioActionForm action={studio} reset className="mt-1">
               <StudioFields verse={verseId} entry={entry.id} op="comment" />
               <div className="flex min-w-0 items-end gap-1.5">
-                <label className="min-w-0 flex-1"><span className="sr-only">Write a reply</span>
-                  <textarea name="comment" rows={2} required maxLength={4000} placeholder="Write a reply…" className={`${accountControlClass} resize-y py-2 text-sm`} />
-                </label>
+                <div className="min-w-0 flex-1">{mentionCandidates.length?<MentionTextarea label="Write a reply" placeholder="Write a reply…" candidates={mentionCandidates}/>:<textarea aria-label="Write a reply" name="comment" rows={2} required maxLength={4000} placeholder="Write a reply…" className={`${accountControlClass} resize-y py-2 text-sm`} />}</div>
                 <button type="submit" aria-label="Post reply" title="Post reply" className={`${accountButtonClass} size-11 shrink-0 px-0`}><Send aria-hidden="true" className="size-4" /></button>
               </div>
             </StudioActionForm>}

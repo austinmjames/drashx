@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Shield, X } from "lucide-react";
+import { ChevronRight, Shield, X } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import {
@@ -68,7 +68,7 @@ export function AnalyticsConsent() {
   </aside>;
 }
 
-export function AnalyticsPreferences() {
+export function AnalyticsPreferences({row=false}:{row?:boolean} = {}) {
   const choice = useAnalyticsPreference();
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -76,9 +76,9 @@ export function AnalyticsPreferences() {
   const [error, setError] = useState("");
   return <>
     <button ref={trigger} type="button" aria-haspopup="dialog"
-      className="inline-flex min-h-11 min-w-0 items-center gap-2 rounded-full px-2 text-start text-sm underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring md:px-3"
+      className={row?"flex min-h-11 w-full min-w-0 items-center gap-3 rounded-lg px-2 py-2 text-start text-sm hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring":"inline-flex min-h-11 min-w-0 items-center gap-2 rounded-full px-2 text-start text-sm underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring md:px-3"}
       onClick={() => { setError(""); dialog.current?.showModal(); }}>
-      <Shield aria-hidden="true" className="size-4 shrink-0"/><span>Analytics preferences</span>
+      <Shield aria-hidden="true" className="size-4 shrink-0"/><span className={row?"flex-1":undefined}>Analytics preferences</span>{row&&<ChevronRight className="size-4 shrink-0 text-fg-secondary rtl:rotate-180" aria-hidden="true"/>}
     </button>
     <dialog ref={dialog} aria-labelledby={headingId} onClose={() => trigger.current?.focus({preventScroll:true})}
       className="fixed inset-0 m-auto w-[min(26rem,calc(100%-2rem))] rounded-2xl bg-md-dialog p-4 text-fg-primary shadow-xl ring-1 ring-border-subtle backdrop:bg-scrim/45">

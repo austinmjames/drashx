@@ -1,3 +1,6 @@
+import { ProjectBadge } from "@/app/components/project-badge";
+import { currentReaderProjectDirectory } from "@/lib/reader-projects";
+import { ProjectBadgeSettings } from "./project-badge-settings";
 import { FormSelectMenu } from "@/app/components/select-menu";
 import { PageBackLink, pageBackTitleRowClass } from "@/app/components/page-back-link";
 import { readProjectTranslationSettings } from "@/lib/project-translation-base";
@@ -97,7 +100,7 @@ async function ProjectDetail({
   const { level, canEditProject: canEdit, isOwner, allows } = projectAccessFor(membership);
   const mayWrite = allows("add_commentary") || allows("edit_translation");
 
-  const [{ data: members }, { data: invites, error: inviteLoadError }, { data: progress, error: progressError }, { data: memberIcons }] = await Promise.all([
+  const [{ data: members }, { data: invites, error: inviteLoadError }, { data: progress, error: progressError }, { data: memberIcons }, directory] = await Promise.all([
     activeSection === "people" ? supabase.from("project_members").select(granularAccess ? "user_id, role, access_level, permissions" : "user_id, role").eq("project_id", project.id).overrideTypes<MemberSummary[], { merge: false }>() : Promise.resolve({ data: [] }),
     isOwner && activeSection === "people"
       ? supabase.from("project_invites").select(granularAccess ? "id, email, role, token, expires_at, access_level" : "id, email, role, token, expires_at")
@@ -105,7 +108,9 @@ async function ProjectDetail({
       : Promise.resolve({ data: [], error: null }),
     activeSection === "details" ? supabase.rpc("project_progress", { p_project_id: project.id }) : Promise.resolve({ data: null, error: null }),
     isOwner && activeSection === "people" ? supabase.rpc("studio_member_icons", { p_project: project.id }) : Promise.resolve({ data: [] }),
+    currentReaderProjectDirectory(),
   ]);
+  const badge=directory.projects.find(item=>item.slug===project.slug)?.badge;
   const initials = new Map((memberIcons ?? []).map((member: { user_id: string; initials: string }) => [member.user_id, member.initials]));
 
   const inviteError = typeof query.inviteError === "string" ? query.inviteError : "";
@@ -135,7 +140,7 @@ async function ProjectDetail({
           <div className="min-w-0 flex-1">
             <div className={pageBackTitleRowClass}>
               <PageBackLink href="/projects" label="Back to projects" />
-              <h1 dir="auto" className="text-2xl font-semibold [overflow-wrap:anywhere]">{project.title}</h1>
+              <h1 dir="auto" className="flex min-w-0 items-center gap-2 text-2xl font-semibold [overflow-wrap:anywhere]"><ProjectBadge slug={project.slug} badge={badge}/><bdi>{project.title}</bdi></h1>
             </div>
             <p className="mt-1 text-xs font-medium text-fg-secondary">{isOwner ? "Project owner" : PROJECT_ACCESS_LABELS[level]}</p>
           </div>
@@ -216,6 +221,7 @@ async function ProjectDetail({
       {activeSection === "settings" ? (
         <section id="project-settings" aria-labelledby="project-settings-heading" className="grid min-w-0 scroll-mt-24 gap-4">
           <h2 id="project-settings-heading" className="text-lg font-medium">Settings</h2>
+          {isOwner&&directory.badgesReady&&<ProjectBadgeSettings slug={project.slug} saved={badge}/>}
           <div className="rounded-2xl bg-md-surface-container p-4">
           <div className="grid min-w-0 gap-5 sm:grid-cols-2">
             {translationSettings && <TranslationSettings slug={slug} settings={translationSettings} owner={isOwner} result={query.translation} />}

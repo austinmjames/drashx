@@ -1,0 +1,20 @@
+import assert from "node:assert/strict";
+import { articleScopeLabel,managerArticleId,projectArticlesHref,parseArticleMove,type ManagerArticle } from "../lib/article-manager";
+const base:ManagerArticle={id:1,title:"Synthetic",scope:"project",book_id:null,chapter_id:null,section_id:null,position:0,chapters:null,sections:null};
+assert.equal(projectArticlesHref("example-project",12),"/projects/example-project/articles?article=12");
+assert.equal(projectArticlesHref("x/y"),"/projects/x%2Fy/articles");
+for(const value of ["0","-1","1.5","9999999999999999999","1&other",null,1,["1"]])assert.equal(managerArticleId(value),null);
+assert.equal(managerArticleId("1"),1);
+const books=new Map([[1,{id:1,slug:"genesis",title:"Genesis",osis_code:"Gen"}]]);
+assert.equal(articleScopeLabel(base,books),"Project");
+assert.equal(articleScopeLabel({...base,scope:"book",book_id:1},books),"Genesis");
+assert.equal(articleScopeLabel({...base,scope:"chapter",chapter_id:3,chapters:{number:4,book_id:1}},books),"Genesis 4");
+assert.equal(articleScopeLabel({...base,scope:"parashah",section_id:2,sections:{title:"Bereshit",kind:"parashah",range_start:"Gen.1.1"}},books),"Bereshit");
+assert.equal(articleScopeLabel({...base,scope:"parashah",section_id:2,sections:{title:"invalid",kind:"other",range_start:"Gen.1.1"}},books),"Portion");
+function form(values:Record<string,string|undefined>){const f=new FormData();for(const [k,v] of Object.entries(values))if(v!==undefined)f.set(k,v);return f;}
+assert.deepEqual(parseArticleMove(form({scope:"project"})),{scope:"project"});
+assert.deepEqual(parseArticleMove(form({scope:"book",book:"genesis"})),{scope:"book",book:"genesis"});
+assert.deepEqual(parseArticleMove(form({scope:"chapter",book:"genesis",chapter:"2"})),{scope:"chapter",book:"genesis",chapter:2});
+assert.deepEqual(parseArticleMove(form({scope:"parashah",section:"3"})),{scope:"parashah",section:3});
+for(const values of [{scope:"unknown"},{scope:"book",book:"../"},{scope:"chapter",book:"genesis",chapter:"0"},{scope:"parashah",section:"99999999999999999"}])assert.equal(parseArticleMove(form(values)),null);
+console.log("Article manager scope labels and strict selected IDs passed.");

@@ -1,4 +1,5 @@
 "use client";
+import { StudioProjectTitle, StudioProjectSwitcher } from "@/app/components/studio-project-title";
 import { TranslationEditAffordance } from "./translation-edit-affordance";
 import { TranslationLockDialog } from "./translation-lock-dialog";
 import type { ProjectTranslationBase } from "@/lib/project-translation-base";
@@ -7,7 +8,7 @@ import { Node as EditorNode, type JSONContent } from "@tiptap/core";
 import { EditorContent, useEditor, useEditorState } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import { Bold, ChevronDown, FilePenLine, Italic, List, Maximize2, Minimize2, Pencil, Save, Settings, Underline, X } from "lucide-react";
-import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useTransition, type FormEvent, type ReactNode } from "react";
+import { useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useTransition, type FormEvent, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { useCommentaryRefresh } from "./commentary-refresh";
 import { focusInCommentaryPane } from "./commentary-pane-focus";
@@ -101,6 +102,7 @@ type EditorProps = {draftScope?: CommentaryDraftScope; draftBaseline?: string; a
   footnotes: StudioFootnote[]; label: string; targetReference: string; open?: boolean; edited?: boolean; hideTrigger?: boolean; lockFullPanel?: boolean; placement?: CommentaryPlacement; positionNeedsChoice?: boolean; composerHeader?: ReactNode; onPositionConflict?: () => void; onDismiss?: (result?: StudioResult) => void };
 
 export function StudioEditor({ children, ...props }: EditorProps & { children?: ReactNode }) {
+  const projectIdentity=useContext(StudioProjectTitle);
   const requiresConfirmation = props.op === "translation" && Boolean(props.firstEditEdition);
   const [confirmLock,setConfirmLock] = useState(Boolean(props.open && requiresConfirmation));
   const rootRef = useRef<HTMLDivElement>(null);
@@ -170,6 +172,7 @@ export function StudioEditor({ children, ...props }: EditorProps & { children?: 
       aria-describedby={targetId}
       className={fullPanel ? "p-3 sm:p-4 [&>*]:mx-auto [&>*]:max-w-3xl" : undefined}
       onKeyDown={event => { if (fullPanel && event.key === "Escape") { event.preventDefault(); event.stopPropagation(); if(props.lockFullPanel) event.currentTarget.querySelector<HTMLButtonElement>("[data-studio-cancel]")?.click(); else setFullPanel(false); } }}>
+      {fullPanel&&projectIdentity&&<div data-studio-expanded-project-context className="mb-1 min-w-0 md:hidden"><StudioProjectSwitcher/></div>}
       {props.composerHeader}
       <p id={targetId} className="mb-2 font-medium text-fg-secondary">For {props.targetReference}</p>
       <StudioEditorForm {...props} fullPanel={fullPanel} toggleFullPanel={() => setFullPanel(value => !value)}
@@ -448,7 +451,7 @@ function StudioEditorForm({ action, adminEditConfirmed, searchArticles, verse, o
           </label>}
         </div>
       </StatusNotice>}
-      <form data-dx-authoring-editor ref={formRef} onSubmit={submit} onChange={draftScope ? () => touchDraft(value=>value+1) : undefined} className={translation || fullPanel ? "grid min-w-0 gap-3" : "mt-2 grid min-w-0 gap-3 rounded-2xl border border-border-strong bg-surface p-3"}>
+      <form data-dx-authoring-editor aria-busy={pending} ref={formRef} onSubmit={submit} onChange={draftScope ? () => touchDraft(value=>value+1) : undefined} className={translation || fullPanel ? "grid min-w-0 gap-3" : "mt-2 grid min-w-0 gap-3 rounded-2xl border border-border-strong bg-surface p-3"}>
         <fieldset disabled={pending || Boolean(recovered)} inert={Boolean(recovered)} className="grid min-w-0 gap-3">
           {translation ? (
             <div className="grid min-w-0 gap-1">

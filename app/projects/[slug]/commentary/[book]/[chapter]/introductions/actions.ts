@@ -1,5 +1,6 @@
 "use server";
 
+import { projectArticlesHref } from "@/lib/article-manager";
 import { revalidatePath } from "next/cache";
 import { normalizeIntroDocument } from "@/lib/chapter-intro-document";
 import { commentaryContext, commentaryHref, type CommentaryRoute } from "../context";
@@ -41,6 +42,7 @@ export async function saveIntro(route: CommentaryRoute, existing: number | null,
   if (row.error || !row.data) return { error: "The article could not be saved." };
   revalidatePath(commentaryHref(route));
   revalidatePath(introHref(route, row.data.id));
+  revalidatePath(projectArticlesHref(route.slug));
   return { href: introHref(route, row.data.id) };
 }
 
@@ -53,6 +55,7 @@ export async function deleteIntro(route: CommentaryRoute, id: number) {
     .eq("project_id", ctx.project.id).select("id").maybeSingle();
   if (result.error || !result.data) return { error: "The article could not be deleted." };
   revalidatePath(commentaryHref(route));
+  revalidatePath(projectArticlesHref(route.slug));
   return { href:introsBack(route,loaded.choice.key) };
 }
 
@@ -85,4 +88,16 @@ export async function moveIntro(route:CommentaryRoute,id:number,delta:-1|1|null,
   if(result.error)return {error:"The article could not be moved."};
   revalidatePath(commentaryHref(route));
   return {};
+}
+
+
+export async function saveManagerIntro(route:CommentaryRoute,existing:number|null,key:string,input:FormData) {
+  const result=await saveIntro(route,existing,key,input);
+  const match=result.href?.match(/\/introductions\/([1-9]\d*)$/);
+  const id=match?Number(match[1]):null;
+  return result.href?{href:projectArticlesHref(route.slug,id??undefined)}:result;
+}
+export async function deleteManagerIntro(route:CommentaryRoute,id:number) {
+  const result=await deleteIntro(route,id);
+  return result.href?{href:projectArticlesHref(route.slug)}:result;
 }

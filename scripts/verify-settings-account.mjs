@@ -127,8 +127,9 @@ try {
     assert.equal(await page.getByRole("main").getByRole("button",{name:"Log out",exact:true}).count(),1);
     // On touch screens the nav is suppressed while an input has keyboard focus.
     await fields.blur();
-    if(width<1280) await page.locator("details[data-global-nav-mobile] summary").click();
-    const nav=page.getByRole("navigation",{name:"Workspace navigation"}).filter({visible:true});
+    const workspace=page.getByRole("navigation",{name:"Workspace navigation"}).filter({visible:true});
+    if(width<1280) await workspace.getByRole("button",{name:"More"}).click();
+    const nav=width<1280?page.getByRole("navigation",{name:"More navigation"}):workspace;
     await nav.getByRole("link",{name:"Profile",exact:true}).click();
     await page.getByText(/Private preview/).waitFor();
     await page.getByRole("link",{name:"Edit",exact:true}).click();

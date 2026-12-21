@@ -53,7 +53,7 @@ export function ProfileForm({ action, unpublishAction, children, initial, projec
     };
   },[schedule]);
   return <div className="grid min-w-0 gap-5 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
-    <form ref={form} action={action} id="profile-editor" className="grid min-w-0 content-start gap-3 scroll-mt-28"
+    <form ref={form} action={action} id="profile-editor" className="grid min-w-0 content-start gap-3 scroll-mt-[calc(var(--site-header-height,5rem)+0.5rem)]"
       onInput={schedule} onChange={schedule}
       onInvalidCapture={event=>{
         if(invalid.current||!(event.target instanceof HTMLElement))return;
@@ -61,7 +61,7 @@ export function ProfileForm({ action, unpublishAction, children, initial, projec
         const section=event.target.closest("details");
         if(section)section.open=true;
       }}>{children}</form>
-    <aside id="profile-preview" aria-labelledby="preview-heading" className="grid min-w-0 scroll-mt-28 content-start gap-3 lg:sticky lg:top-[calc(var(--site-header-height,5rem)+1rem)] lg:self-start">
+    <aside id="profile-preview" aria-labelledby="preview-heading" className="grid min-w-0 scroll-mt-[calc(var(--site-header-height,5rem)+0.5rem)] content-start gap-3 lg:sticky lg:top-[calc(var(--site-header-height,5rem)+1rem)] lg:self-start">
       <div>
         <h2 id="preview-heading" className="flex items-center gap-2 text-base font-semibold"><Eye aria-hidden="true" className="size-4"/> Live preview</h2>
         <p className="text-sm text-fg-secondary">Unsaved edits stay private. Publication and search changes only apply when you save.</p>

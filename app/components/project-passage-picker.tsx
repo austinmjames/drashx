@@ -2,6 +2,7 @@
 
 import { Check, ChevronDown, Ellipsis, FolderOpen, FolderPlus, LayoutList } from "lucide-react";
 import { GuardedWorkspaceLink } from "./guarded-workspace-link";
+import { MOBILE_HEADER_ACTION, restoreHeaderControlFocus } from "./mobile-header-actions";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { PROJECT_READER_SELECTION, projectCreationHref, projectPassageHref, type ReaderProject } from "@/lib/project-passage";
@@ -37,6 +38,7 @@ export function ProjectPassagePicker({ projects }: { projects: ReaderProject[] }
     return () => window.removeEventListener(PROJECT_READER_SELECTION, select);
   }, []);
 
+  useEffect(()=>{const launch=(e:Event)=>{if((e as CustomEvent).detail==="projects")setOpen(true);};window.addEventListener(MOBILE_HEADER_ACTION,launch);return()=>window.removeEventListener(MOBILE_HEADER_ACTION,launch);},[]);
   useEffect(() => {
     if (!open) return;
     (panel.current?.querySelector<HTMLElement>("a[aria-current]") ?? panel.current?.querySelector<HTMLElement>("a"))?.focus();
@@ -47,7 +49,7 @@ export function ProjectPassagePicker({ projects }: { projects: ReaderProject[] }
       if (event.key !== "Escape") return;
       event.preventDefault();
       setOpen(false);
-      trigger.current?.focus();
+      restoreHeaderControlFocus(trigger.current);
     }
     document.addEventListener("pointerdown", dismiss);
     document.addEventListener("focusin", dismiss);
@@ -60,7 +62,7 @@ export function ProjectPassagePicker({ projects }: { projects: ReaderProject[] }
   }, [open]);
 
   return <div ref={root} className="relative shrink-0">
-    <button ref={trigger} type="button" aria-label={label} aria-haspopup="dialog" aria-controls={id}
+    <button ref={trigger} data-mobile-header-direct type="button" aria-label={label} aria-haspopup="dialog" aria-controls={id}
       aria-expanded={open} title={label}
       className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1 rounded-full px-1.5 hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
       onClick={() => setOpen(current => !current)}>

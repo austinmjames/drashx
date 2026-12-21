@@ -1,17 +1,18 @@
 import { projectPassageHref } from "./project-passage";
 
-export type ProjectDestinationId = "reader" | "articles" | "research" | "texts" | "resources" | "notebook" | "overview" | "export";
+export type ProjectDestinationId = "reader" | "articles" | "research" | "review" | "texts" | "resources" | "notebook" | "overview" | "export";
 export type ProjectDestination = {
   id: ProjectDestinationId;
   label: string;
   href?: string;
   current?: boolean;
   group?: "research";
+  badge?: number;
 };
 export type ProjectNavigationGroup = { label: string; destinations: ProjectDestination[] };
 
-export function projectNavigationGroups({slug, pathname, articlesOpen = false, verse, canPublish, resumeHref}: {
-  slug: string | null; pathname: string; articlesOpen?: boolean; verse?: string | null; mayWrite?: boolean; mayManage?: boolean; canPublish: boolean; resumeHref?: string | null;
+export function projectNavigationGroups({slug, pathname, articlesOpen = false, verse, canPublish, resumeHref, reviewAttention}: {
+  slug: string | null; pathname: string; articlesOpen?: boolean; verse?: string | null; mayWrite?: boolean; mayManage?: boolean; canPublish: boolean; resumeHref?: string | null; reviewAttention?: number|null;
 }): ProjectNavigationGroup[] {
   const root = slug ? "/projects/" + encodeURIComponent(slug) : null;
   const readerRoute = !!root && pathname.startsWith(root + "/commentary/") &&
@@ -22,14 +23,13 @@ export function projectNavigationGroups({slug, pathname, articlesOpen = false, v
   if (readerRoute && verse && /^[1-9]\d{0,3}(?:-[1-9]\d{0,3})?$/.test(verse)) passage.set("v", verse);
   passage.delete("intro");
   const readerHref = url ? url.pathname+(passage.size?"?"+passage:"") : undefined;
-  passage.set("intro","project");
-  // Keep the existing article panel until the separate project-wide article manager is shipped.
-  const articleHref = url ? url.pathname+"?"+passage : undefined;
+  const articleHref = root ? root+"/articles" : undefined;
   const editingArticle = !!root && pathname.startsWith(root + "/") && (pathname.includes("/introductions/") || pathname.startsWith(root + "/articles/"));
   const primary: ProjectDestination[] = [
     {id:"reader",label:"Editor",href:readerHref,current:readerRoute && !articlesOpen},
     {id:"articles",label:"Articles",href:articleHref,current:!!root && (pathname===root+"/articles" || editingArticle || (readerRoute && articlesOpen))},
     {id:"research",label:"Research",group:"research",current:pathname.startsWith("/browse")||pathname.startsWith("/read")},
+    ...(typeof reviewAttention==="number"?[{id:"review" as const,label:"Review",href:"/review",current:pathname==="/review",badge:reviewAttention}]:[]),
     {id:"overview",label:"Projects",href:"/projects",current:pathname==="/projects"||pathname==="/projects/new"||pathname===root},
     {id:"export",label:"Export",href:root&&canPublish ? root+"/export" : undefined,current:!!root&&pathname===root+"/export"},
   ];

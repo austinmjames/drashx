@@ -1,6 +1,7 @@
 "use client";
 
 import { EditorContent, useEditor, useEditorState } from "@tiptap/react";
+import type { Node as ProseMirrorNode } from "@tiptap/pm/model";
 import OrderedList from "@tiptap/extension-ordered-list";
 import StarterKit from "@tiptap/starter-kit";
 import { Bold, Heading2, Heading3, Italic, List, ListOrdered, Save, Underline, X } from "lucide-react";
@@ -29,17 +30,24 @@ const StyledNumbers = OrderedList.extend({
 const extensions = [StarterKit.configure({heading:{ levels:[2,3] }, orderedList:false, blockquote:false, code:false, codeBlock:false, link:false, strike:false, horizontalRule:false}), StyledNumbers, FootnoteReference];
 type Result = { error?: string; href?: string };
 
-export function IntroEditor({ title, hideTitle = false, document, save, onCancel }: { title: string; hideTitle?: boolean; document?: IntroNode; save: (d:FormData)=>Promise<Result>; onCancel?:()=>void }) {
+export function IntroEditor({ title, hideTitle = false, document, save, onCancel, onSaved }: { title: string; hideTitle?: boolean; document?: IntroNode; save: (d:FormData)=>Promise<Result>; onCancel?:()=>void; onSaved?:()=>void }) {
   const router = useRouter();
   const label = useId();
   const [pending, transition] = useTransition();
   const [error, setError] = useState("");
+  const [draftTitle,setDraftTitle]=useState(title);
+  const [draftHideTitle,setDraftHideTitle]=useState(hideTitle);
+  const [baselineProse,setBaselineProse]=useState<ProseMirrorNode|null>(null);
   const [initialDocument] = useState(() => document ? numberedArticleEditorDocument(document) : undefined);
   const editor = useEditor({extensions, immediatelyRender:false, content:initialDocument,
+    onCreate:({editor:created})=>setBaselineProse(created.state.doc),
     editorProps:{attributes:{role:"textbox","aria-labelledby":label,"aria-multiline":"true",spellcheck:"true",dir:"auto",
       class:"mx-auto min-h-[50dvh] max-w-[76ch] bg-canvas px-3 py-4 leading-relaxed sm:px-4 sm:py-5 [overflow-wrap:anywhere] focus:outline-none [&_h2]:my-3 [&_h2]:text-2xl [&_h2]:font-semibold [&_h3]:my-3 [&_h3]:text-xl [&_h3]:font-semibold [&_ul]:list-disc [&_ol]:list-decimal [&_ol]:ps-7 [&_ul]:ps-7 [&_p+p]:mt-3"}},
   });
   const prose = useEditorState({ editor, selector: ({ editor }) => editor?.state.doc });
+  // Compare normalized editor nodes, so initial document hydration and selection changes
+  // do not mark the article dirty. Formatting and footnotes are part of the document.
+  const dirty=draftTitle!==title||draftHideTitle!==hideTitle||Boolean(editor&&(!baselineProse||!(prose??editor.state.doc).eq(baselineProse)));
   const wordCount = useMemo(() => editor
     ? commentaryWordCount((prose ?? editor.state.doc).toJSON()) : 0, [editor, prose]);
   const formats = useEditorState({editor, selector: ({editor:e}) => ({
@@ -68,22 +76,22 @@ export function IntroEditor({ title, hideTitle = false, document, save, onCancel
     transition(async()=>{
       try {
         const result = await save(data);
-        if (result.href) { showActionToast("Article saved."); router.push(result.href); router.refresh(); onCancel?.(); }
+        if (result.href) { showActionToast("Article saved."); router.push(result.href); router.refresh(); if(onSaved)onSaved();else onCancel?.(); }
         else setError(result.error ?? "The article could not be saved.");
       } catch { setError("The article could not be saved."); }
     });
   }
   return <ManuscriptFootnoteControls editor={editor} disabled={pending} buttonClass={referenceIconButton}
     icon={<ReferenceToolContents kind="footnote" label="Add footnote" />}
-    render={({button,list})=><form data-dx-authoring-editor onSubmit={submit} className="grid min-w-0 gap-4">
+    render={({button,list})=><form data-dx-authoring-editor data-dx-authoring-dirty={dirty} aria-busy={pending} onSubmit={submit} className="grid min-w-0 gap-4">
     <div className="grid min-w-0 gap-2 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
       <label className="grid min-w-0 gap-1 text-sm font-medium">Title
         <input name="title" dir="auto" required pattern={".*\\S.*"} spellCheck maxLength={200}
-          className={accountControlClass} defaultValue={title}/>
+          className={accountControlClass} value={draftTitle} onChange={event=>setDraftTitle(event.target.value)}/>
       </label>
       <div className="flex items-center gap-2">
         <label className="inline-flex min-h-11 w-fit items-center gap-2 text-sm">
-          <input type="checkbox" name="hideTitle" defaultChecked={hideTitle} className="size-5 accent-md-primary" />
+          <input type="checkbox" name="hideTitle" checked={draftHideTitle} onChange={event=>setDraftHideTitle(event.target.checked)} className="size-5 accent-md-primary" />
           Hide title in PDF
         </label>
         <HelpPopover label="About hiding the article title">

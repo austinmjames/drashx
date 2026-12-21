@@ -6,14 +6,16 @@ import { accountButtonClass, accountControlClass, accountSecondaryButtonClass } 
 import { focusInCommentaryPane } from "./commentary-pane-focus";
 import { OtherAuthorEditDialog } from "./other-author-edit-dialog";
 import { StudioActionForm } from "./studio-editor";
+import { MentionTextarea } from "./mention-textarea";
+import type { MentionTarget } from "@/lib/personal-review";
 import type { StudioResult } from "./studio-actions";
 
 const iconButton = "inline-flex size-11 shrink-0 items-center justify-center rounded-full text-fg-secondary-elevated hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring";
 const menuItem = "flex min-h-11 w-full items-center gap-2 rounded-xl px-3 text-start text-sm font-medium hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring";
 
-export function CommentaryReply({ avatar, time, body, resolved, canEdit, canDelete, canResolve, adminEdit, verse, entry, reply, action }: {
+export function CommentaryReply({ avatar, time, body, resolved, canEdit, canDelete, canResolve, adminEdit, verse, entry, reply, action, mentionTargets=[], mentionCandidates=[] }: {
   avatar: ReactNode; time?: ReactNode; body: string; resolved: boolean; canEdit: boolean; canDelete: boolean; canResolve: boolean; adminEdit: boolean;
-  verse: number; entry: number; reply: number; action: (form: FormData) => Promise<StudioResult>;
+  verse: number; entry: number; reply: number; mentionTargets?:readonly MentionTarget[]; mentionCandidates?:readonly MentionTarget[]; action: (form: FormData) => Promise<StudioResult>;
 }) {
   const [open, setOpen] = useState(false);
   const [editing, setEditing] = useState(false);
@@ -50,7 +52,7 @@ export function CommentaryReply({ avatar, time, body, resolved, canEdit, canDele
     return () => { if (menu.open) menu.close(); };
   }, [open]);
 
-  return <li data-commentary-reply={reply} className="grid min-w-0 gap-1 border-b border-border-subtle py-1 last:border-b-0">
+  return <li data-commentary-reply={reply} tabIndex={-1} className="grid min-w-0 gap-1 border-b border-border-subtle py-1 last:border-b-0">
     <div className="flex min-w-0 items-center justify-between gap-1">
       <div className="flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-1">{avatar}{time}</div>
       <div className="flex shrink-0 items-center">
@@ -70,7 +72,7 @@ export function CommentaryReply({ avatar, time, body, resolved, canEdit, canDele
     {editing ? <StudioActionForm action={action} onSaved={closeEdit} className="ms-10 min-w-0">
       {fields("edit-reply")}
       {adminEdit && <input type="hidden" name="adminEditConfirmed" value="1" />}
-      <label className="grid min-w-0 gap-1 text-sm">Reply text<textarea ref={input} name="comment" rows={3} required maxLength={4000} defaultValue={body} className={`${accountControlClass} resize-y py-2`} /></label>
+      <div className="grid min-w-0 gap-1 text-sm"><span>Reply text</span>{mentionCandidates.length?<MentionTextarea label="Reply text" rows={3} initialBody={body} initialTargets={mentionTargets} candidates={mentionCandidates} inputRef={input}/>:<textarea ref={input} name="comment" rows={3} required maxLength={4000} defaultValue={body} aria-label="Reply text" className={`${accountControlClass} resize-y py-2`} />}</div>
       <div className="flex flex-wrap gap-1">
         <button className={`${accountButtonClass} w-fit`} type="submit"><Save aria-hidden="true" className="size-4" /> Save reply</button>
         <button className={accountSecondaryButtonClass} type="button" onClick={closeEdit}><X aria-hidden="true" className="size-4" /> Cancel</button>

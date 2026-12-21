@@ -1,4 +1,5 @@
 "use server";
+import { parseMentionTargets, mentionsInBody } from "@/lib/personal-review";
 import { parseArticleReference } from "@/lib/article-reference";
 import type { CommentaryNode } from "@/lib/commentary-document";
 import { parseCommentaryPlacement } from "@/lib/commentary-placement";
@@ -48,9 +49,14 @@ export async function mutateStudio(route: CommentaryRoute, form: FormData): Prom
     if (op === "comment" || op === "edit-reply") {
       if (!body || body.length > 4000) return error("Enter a reply of up to 4,000 characters.");
     }
+    let mentionTargets:ReturnType<typeof parseMentionTargets>|undefined;
+    if((op==="comment"||op==="edit-reply")&&form.has("mentionTargets")){
+      const raw=field("mentionTargets");try{mentionTargets=raw.length<=4000?parseMentionTargets(JSON.parse(raw)):null;}catch{mentionTargets=null;}
+      if(!mentionTargets||mentionsInBody(body,mentionTargets).length!==mentionTargets.length)return error("Choose tagged project members again.");
+    }
     if (op === "comment") {
       if (!access.allows("add_replies")) return error("You do not have access to post replies.");
-      const result = await supabase.from("project_commentary_discussions").insert({ commentary_id: entry, author_id: user.id, body });
+      const result = await supabase.from("project_commentary_discussions").insert({ commentary_id: entry, author_id: user.id, body, ...(mentionTargets?{mention_targets:mentionTargets}:{}) });
       failed = Boolean(result.error);
       message = "Reply posted.";
     } else {
@@ -62,7 +68,7 @@ export async function mutateStudio(route: CommentaryRoute, form: FormData): Prom
       if (op === "edit-reply") {
         if (!canEditVersePost(access, reply.author_id, user.id)) return error("Only the reply author or an admin can edit it.");
         if (reply.author_id !== user.id && field("adminEditConfirmed") !== "1") return error("Confirm that you want to edit another author’s reply.");
-        const result = await supabase.from("project_commentary_discussions").update({ body }).eq("id", replyId).eq("commentary_id", entry).eq("author_id", reply.author_id).select("id");
+        const result = await supabase.from("project_commentary_discussions").update({ body, ...(mentionTargets?{mention_targets:mentionTargets}:{}) }).eq("id", replyId).eq("commentary_id", entry).eq("author_id", reply.author_id).select("id");
         failed = Boolean(result.error || !result.data?.length);
         message = "Reply updated.";
       } else if (op === "delete-reply") {
@@ -205,5 +211,6 @@ export async function mutateStudio(route: CommentaryRoute, form: FormData): Prom
     revalidatePath(commentaryHref(route));
     revalidatePath(`/projects/${encodeURIComponent(route.slug)}/english/${catalog.slug}/${number}`);
   }
+  if(replyOps.includes(op))revalidatePath("/review");
   return { ok: true, message, commentaryId };
 }

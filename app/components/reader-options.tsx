@@ -3,6 +3,7 @@
 import { Check, Columns2, Languages, Minus, Monitor, Moon, Rows2, SlidersHorizontal, Sun, Type, X } from "lucide-react";
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
+import { MOBILE_HEADER_ACTION, restoreHeaderControlFocus } from "./mobile-header-actions";
 import { readerLocation } from "@/lib/reader-navigation";
 import { createPortal } from "react-dom";
 import { PublicTranslationSelector } from "@/app/components/public-translation-choice";
@@ -47,6 +48,7 @@ function ReaderOptions({ chapter, project }: { project?: string; chapter: Chapte
   function close() {
     setOpen(false);
   }
+  useEffect(()=>{const launch=(e:Event)=>{if((e as CustomEvent).detail==="reader")setOpen(true);};window.addEventListener(MOBILE_HEADER_ACTION,launch);return()=>window.removeEventListener(MOBILE_HEADER_ACTION,launch);},[]);
 
   useEffect(() => {
     if (!open) return;
@@ -92,7 +94,7 @@ function ReaderOptions({ chapter, project }: { project?: string; chapter: Chapte
       document.removeEventListener("keydown", onKey);
       document.removeEventListener("pointerdown", onPointerDown);
       document.body.style.overflow = previousOverflow;
-      returnTo?.focus();
+      restoreHeaderControlFocus(returnTo);
     };
   }, [open, phone]);
 
@@ -129,6 +131,7 @@ function ReaderOptions({ chapter, project }: { project?: string; chapter: Chapte
     <div className="relative" data-reader-options>
       <button
         ref={triggerRef}
+        data-mobile-header-direct
         type="button"
         className={`${control} min-w-11 px-0 text-fg-primary`}
         aria-expanded={open}
