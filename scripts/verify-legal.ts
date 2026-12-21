@@ -148,6 +148,7 @@ function main() {
     "utf8",
   );
   const profilePrivacyMigration = readFileSync("supabase/migrations/20261215170000_public_profile_drafts.sql","utf8");
+  const termsMigration = readFileSync("supabase/migrations/20261221160000_public_commentary_pages.sql","utf8");
   const projectRecordPattern = seededBody(attributionMigration, "project_record");
   const effectiveAttributionBody = seededBody(originalMigration, "legal_attributions").replace(
     new RegExp(projectRecordPattern),
@@ -168,6 +169,8 @@ function main() {
     terms: [
       "You own the commentary",
       "license to host",
+      "project owner publishes",
+      "unpublish a public commentary page",
       "invite",
       "at least 13",
       "at least 16",
@@ -221,7 +224,7 @@ function main() {
     for (const phrase of phrases[doc.slug] ?? []) {
       assert(body.includes(phrase), `${doc.slug} is missing “${phrase}”`);
     }
-    const migration = doc.slug === "privacy" ? profilePrivacyMigration : doc.requiresAcceptance ? detailsMigration : originalMigration;
+    const migration = doc.slug === "privacy" ? profilePrivacyMigration : doc.slug === "terms" ? termsMigration : doc.requiresAcceptance ? detailsMigration : originalMigration;
     assert(migration.includes(`'${doc.slug}'`), `migration is missing ${doc.slug}`);
     assert(migration.includes(`'${doc.version}'`), `migration is missing version ${doc.version}`);
     assert(
@@ -238,8 +241,8 @@ function main() {
     "invite functions do not check acceptance",
   );
   assert(
-    requiredDocuments().every((doc) => doc.version === (doc.slug === "privacy" ? "2026-12-15.1" : "2026-12-14.2")),
-    "only the privacy version was expected to change",
+    requiredDocuments().every((doc) => doc.version === (doc.slug === "privacy" ? "2026-12-15.1" : doc.slug === "terms" ? "2026-12-21.1" : "2026-12-14.2")),
+    "only the privacy and terms versions were expected to change",
   );
 
   const forbidden = ["[Placeholder", "Austin James"];

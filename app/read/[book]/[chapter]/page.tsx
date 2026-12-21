@@ -13,6 +13,7 @@ import { parseResumeVerse } from "@/lib/reader-resume";
 import { currentUser } from "@/lib/supabase/server";
 import { parseVerseQuery } from "@/lib/reader-types";
 import { loadChapter } from "@/lib/scripture";
+import { loadPublishedCommentaryLinks } from "@/lib/load-published-commentary";
 import { Reader } from "./reader";
 
 export async function generateMetadata({
@@ -63,7 +64,7 @@ async function Chapter({
   const openingSavedPosition = typeof query.resume === "string" && /^(0|[1-9]\d{0,3})$/.test(query.resume);
   const resume = openingSavedPosition ? null : await currentProjectResume();
   if (resume) redirect(projectPassageHref(resume.project.slug, seo.book.slug, number, highlight?.start));
-  const [loaded, account, { user }] = await Promise.all([loadChapter(book, number),loadAccountShell(),currentUser()]);
+  const [loaded, account, { user }, published] = await Promise.all([loadChapter(book, number),loadAccountShell(),currentUser(),loadPublishedCommentaryLinks(seo.book.slug, number)]);
   if (!loaded) notFound();
 
   return (
@@ -76,6 +77,12 @@ async function Chapter({
         isPartOf: bookData(seo.book.title, seo.crumbs.at(-2)?.path ?? "/browse", seo.book.languageCode),
       }} />
       <div className="w-full min-w-0 px-4 pt-1 md:px-6"><PublicBreadcrumbs trail={seo.crumbs} /></div>
+      {published.length > 0 && <nav aria-label="Published commentary" className="w-full min-w-0 px-4 py-2 md:px-6">
+        <h2 className="text-sm font-medium text-fg-secondary">Published commentary</h2>
+        <ul className="mt-1 grid gap-1">
+          {published.map(item => <li key={item.href}><a href={item.href} className="inline-flex min-h-11 items-center text-sm font-medium text-md-primary">{item.title}</a></li>)}
+        </ul>
+      </nav>}
       <StudioShell key={`${loaded.slug}-${loaded.chapter}-${verse ?? ""}`} reader={<Reader
         key={`${loaded.slug}-${loaded.chapter}-${verse ?? ""}`}
         naming={account.readerNaming}

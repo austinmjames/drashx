@@ -37,6 +37,8 @@ import { writeCommentary } from "./actions";
 import { StudioActionForm, StudioEditor } from "./studio-editor";
 import { mutateStudio, type StudioResult } from "./studio-actions";
 import { commentaryReaderContext, type CommentaryRoute } from "./context";
+import { PublishCommentaryControl } from "@/app/components/publish-commentary-control";
+import { publishCommentaryPage, unpublishCommentaryPage } from "./publish-actions";
 
 type Footnote = { sort_order: number; body: string };
 type Reply = { id: number; author_id: string; body: string; created_at: string; resolved_at: string | null };
@@ -196,7 +198,7 @@ type ChapterContent = {
 };
 export async function loadProjectChapterContent(route:CommentaryRoute, query:ChapterQuery={}):Promise<ChapterContent> {
   const { error, edit, verse: requestedVerse, v, intro: introScope } = query;
-  const { supabase, user, project, book, chapter, catalog, number, canEdit, access } = await commentaryReaderContext(route);
+  const { supabase, user, project, book, chapter, catalog, number, canEdit, access, isOwner } = await commentaryReaderContext(route);
   const settings = await readProjectTranslationSettings(supabase, project.id);
   const [loaded, account, {value: numbering}] = await Promise.all([loadChapter(catalog.osis, number, undefined, settings !== null),loadAccountShell(),readProjectVerseNumbering(supabase,project.id)]);
   if (!loaded) notFound();
@@ -235,13 +237,15 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
   const ids = new Map((verseRows ?? []).map((row) => [row.osis_id, row.id]));
   const verseIds = [...ids.values()];
   const sectionIds = (sections?.data ?? []).map(({ id }) => id);
-  const [comments, translations, translationsNotes, portions, profiles] = await Promise.all([
+  const [comments, translations, translationsNotes, portions, profiles, published] = await Promise.all([
     verseIds.length ? supabase.from("commentaries").select("id,author_id,verse_id,end_verse_id,kind,title,body,body_doc,commentary_footnotes(sort_order,body),project_commentary_discussions(id,author_id,body,created_at,resolved_at)").eq("project_id", project.id).in("verse_id", verseIds).order("sort_order").order("id") : null,
     verseIds.length ? supabase.from("project_verse_translations").select("verse_id,body,is_edited").eq("project_id", project.id).in("verse_id", verseIds) : null,
     verseIds.length ? supabase.from("project_verse_translation_footnotes").select("verse_id,sort_order,body").eq("project_id", project.id).in("verse_id", verseIds) : null,
     fallback && sectionIds.length ? supabase.from("parashah_introductions").select("section_id,body,body_doc").eq("project_id", project.id).in("section_id", sectionIds) : null,
     supabase.rpc("studio_member_icons", { p_project: project.id }),
+    isOwner ? supabase.from("published_commentary").select("kind,source_id").eq("project_id", project.id).eq("kind", "commentary").is("unpublished_at", null) : null,
   ]);
+  const publishedNotes = new Set(((published?.data ?? []) as { source_id: number }[]).map(row => row.source_id));
   const loadedError = [projectIntro, bookIntro, chapterIntro, comments, translations, translationsNotes, portions].some((result) => result?.error) || (articles.error && !fallback);
   const avatarIds = new Map<string, string>((profiles.data ?? []).map((profile: { user_id: string; initials: string }) => [profile.user_id, profile.initials]));
   const panels: Record<string, ReactNode> = {};
@@ -291,6 +295,7 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
             footnotes: entry.commentary_footnotes, endChoices, label: "Edit commentary", adminEditConfirmed: entry.author_id !== user.id,
           } : undefined}
           deleteAction={canDeleteNote ? { action: studio, verse: verseId } : undefined}
+          publishControls={isOwner ? <PublishCommentaryControl noun="commentary" published={publishedNotes.has(entry.id)} publish={publishCommentaryPage.bind(null, route, "commentary", entry.id)} unpublish={unpublishCommentaryPage.bind(null, route, "commentary", entry.id)} /> : undefined}
           replies={(replies.length > 0 || access.allows("add_replies")) && <details data-commentary-thread className="group/thread grid gap-1 border-t border-border-subtle pt-0.5">
             <summary className="flex min-h-11 w-full cursor-pointer list-none items-center gap-1.5 rounded-lg px-2 text-sm text-fg-secondary-elevated hover:bg-surface-elevated focus-visible:outline-2 focus-visible:outline-focus-ring [&::-webkit-details-marker]:hidden" aria-label={`Replies (${replies.length})`} title="Replies">
               <MessageCircle aria-hidden="true" className="size-4" /> <span aria-hidden="true">{replies.length ? `${replies.length} ${replies.length === 1 ? "reply" : "replies"}` : "Reply"}</span>

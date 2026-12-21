@@ -39,8 +39,8 @@ function NoteForm({save, parent, quote, done}: {save:Save; parent?:number; quote
   </form>;
 }
 
-export function IntroArticle({article, children, notes, me, save, remove, addNote, initialEdit=false, backHref}: {
-  initialEdit?:boolean; backHref?:string; article: Article; children:ReactNode; notes:Note[]; me:string; save?:Save; remove?:()=>Promise<Result>; addNote?:Save;
+export function IntroArticle({article, children, notes, me, save, remove, addNote, initialEdit=false, backHref, publishControls}: {
+  initialEdit?:boolean; backHref?:string; article: Article; children:ReactNode; notes:Note[]; me:string; save?:Save; remove?:()=>Promise<Result>; addNote?:Save; publishControls?:ReactNode;
 }) {
   const router=useRouter();
   const [edit,setEdit]=useState(initialEdit);
@@ -90,6 +90,7 @@ export function IntroArticle({article, children, notes, me, save, remove, addNot
       </header>
       {error && <StatusNotice tone="error">{error}</StatusNotice>}
       <article ref={content} className="space-y-3 leading-relaxed [overflow-wrap:anywhere]">{children}</article>
+      {publishControls}
     </div>
     <aside ref={notePane} aria-label="Private notes" className="grid min-w-0 content-start gap-4 rounded-2xl bg-md-surface-container p-4">
       <h2 className="font-semibold">Private notes</h2>

@@ -34,7 +34,7 @@
 [2b][p1] [Planned] #091 (x1): SEO: Crawlable previous and next chapter links (GitHub #138)
 [2b][p1] [Planned] #092 (x1): SEO: Complete sitemap with lastmod and all public pages (GitHub #139)
 [2b][p1] [Planned] #093 (x1): SEO: Indexable public profile pages (GitHub #140)
-[2b][p1] [Planned] #094 (x1): SEO: Public commentary pages that can be indexed (GitHub #141)
+[2b][p1] [In Progress] #094 (x1): SEO: Public commentary pages that can be indexed (GitHub #141)
 [2b][p1] [Planned] #095 (x1): Analytics: GA4 + Vercel Web Analytics/Speed Insights (GitHub #142)
 [2b][p1] [Planned] #096 (x1): SEO: Search Console verification meta tag (GitHub #143)
 [2b][p2] [Planned] #097 (x1): SEO: Homepage Organization and FAQ structured data (GitHub #144)

@@ -10,6 +10,8 @@ import { commentaryContext, type CommentaryRoute } from "../../context";
 import { addIntroNote, deleteIntro, saveIntro } from "../actions";
 import { getIntro, resolveIntroTabs, choicesFor, introsBack, type Note } from "../data";
 import { IntroArticle } from "../intro-article";
+import { PublishCommentaryControl } from "@/app/components/publish-commentary-control";
+import { publishCommentaryPage, unpublishCommentaryPage } from "../../publish-actions";
 import { IntroEditor } from "../intro-editor";
 
 export const metadata: Metadata = {title:"Articles · DrashX",robots:{index:false,follow:false}};
@@ -53,11 +55,13 @@ async function Content({ params,searchParams }: {params:Promise<CommentaryRoute 
     const footnotes=introFootnotes(data.body_doc);
     const notes=await ctx.supabase.from("chapter_intro_notes")
       .select("id,parent_id,author_id,quote,body,created_at").eq("article_id",id).order("id").returns<Note[]>();
+    const published=ctx.isOwner ? await ctx.supabase.from("published_commentary").select("id").eq("project_id",ctx.project.id).eq("kind","introduction").eq("source_id",id).is("unpublished_at",null).maybeSingle() : null;
     const fallback=commentaryDocument(data.body) as IntroNode;
     child=<>{notes.error&&<StatusNotice tone="warning">Private notes could not be loaded.</StatusNotice>}
       <IntroArticle backHref={back} article={{...data,body_doc:data.body_doc??fallback}} notes={notes.data??[]} me={ctx.user.id} initialEdit={ctx.canEdit&&query.mode==="edit"}
         save={ctx.canEdit?saveIntro.bind(null,route,id,choice.key):undefined} remove={ctx.canEdit?deleteIntro.bind(null,route,id):undefined}
-        addNote={ctx.access.allows("add_replies") ? addIntroNote.bind(null,route,id) : undefined}><Prose node={data.body_doc??fallback}/>
+        addNote={ctx.access.allows("add_replies") ? addIntroNote.bind(null,route,id) : undefined}
+        publishControls={ctx.isOwner ? <PublishCommentaryControl noun="introduction" published={!!published?.data} publish={publishCommentaryPage.bind(null,route,"introduction",id)} unpublish={unpublishCommentaryPage.bind(null,route,"introduction",id)} /> : undefined}><Prose node={data.body_doc??fallback}/>
         {footnotes.length>0 && <details><summary className="cursor-pointer text-sm font-medium">Footnotes ({footnotes.length})</summary>
           <ol className="mt-2 grid gap-2">{footnotes.map(note=><li key={note.number} className="whitespace-pre-wrap text-sm"><span className="me-2 font-mono">{`{${note.number}}`}</span>{note.body}</li>)}</ol>
         </details>}</IntroArticle></>;

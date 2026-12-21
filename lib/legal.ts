@@ -11,9 +11,11 @@ import { PUBLIC_SUPPORT_EMAIL as contact, PUBLIC_SUPPORT_MAILTO } from "./public
  */
 
 export const LEGAL_VERSION = "2026-12-14.2";
+export const TERMS_VERSION = "2026-12-21.1";
 export const PRIVACY_VERSION = "2026-12-15.1";
 const PRIVACY_PUBLISHED_AT = "2026-12-15T15:37:00.000Z";
 export const LEGAL_PUBLISHED_AT = "2026-12-14T18:00:00.000Z";
+const TERMS_PUBLISHED_AT = "2026-12-21T16:00:00.000Z";
 const ATTRIBUTIONS_VERSION = "2026-12-14";
 const ATTRIBUTIONS_PUBLISHED_AT = "2026-12-14T00:00:00.000Z";
 
@@ -47,8 +49,8 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
   {
     slug: "terms",
     title: "Terms of Service",
-    version: LEGAL_VERSION,
-    publishedAt: LEGAL_PUBLISHED_AT,
+    version: TERMS_VERSION,
+    publishedAt: TERMS_PUBLISHED_AT,
     requiresAcceptance: true,
     sections: [
       {
@@ -74,8 +76,8 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
         heading: "Your content",
         paragraphs: [
           "You own the commentary, notes, and translation edits you write. DrashX does not take ownership of them.",
-          "You give DrashX a license to host that content, to store it, and to display it to you and to the collaborators on the same project. The license is only so we can run the project, including a print export the project produces. It is not a license to sell your commentary, and it is not a license to show the project to the public.",
-          "You can delete your own notes. When a note is deleted from the site, this license ends for that note, except for a copy a collaborator has already printed.",
+          "You give DrashX a license to host that content, to store it, and to display it to you and to the collaborators on the same project. The license is also so we can run the project, including a print export the project produces, and so we can show a commentary note or introduction on a public page after the project owner publishes that item. It is not a license to sell your commentary. Unpublished project writing stays limited to the project.",
+          "You can delete your own notes. When a note is deleted from the site, this license ends for that note, except for a copy a collaborator has already printed. The owner can unpublish a public commentary page. Unpublishing removes the DrashX page, but we cannot recall copies other people have made.",
         ],
       },
       {
