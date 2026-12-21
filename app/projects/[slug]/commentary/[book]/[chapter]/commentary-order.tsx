@@ -3,7 +3,7 @@
 import { ArrowDown, ArrowUp, FilePenLine, Plus } from "lucide-react";
 import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState, Fragment, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
-import { accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
+import { SelectMenu } from "@/app/components/select-menu";
 import { commentaryGaps, placementKey, placementLabel, type CommentaryPlacement } from "@/lib/commentary-placement";
 import type { findCommentaryArticles } from "./article-reference-actions";
 import { useCommentaryRefresh } from "./commentary-refresh";
@@ -21,10 +21,10 @@ function CommentaryInsertButton({ index, count, placement, saving, onInsert }: {
   onInsert: (placement: CommentaryPlacement, target: HTMLButtonElement) => void;
 }) {
   const label = placementLabel(index, count);
-  return <div data-commentary-gap className="flex h-6 items-center justify-center">
+  return <div data-commentary-gap className="flex h-11 items-center justify-center md:h-6">
     <button type="button" title={label} aria-label={label} data-commentary-insert={placementKey(placement)}
       disabled={saving} onClick={event => onInsert(placement, event.currentTarget)}
-      className="group relative z-[1] inline-flex size-11 shrink-0 items-center justify-center rounded-full text-md-primary focus-visible:outline-2 focus-visible:outline-focus-ring disabled:opacity-45">
+      className="group dx-commentary-gap-action relative z-[1] inline-flex size-11 shrink-0 items-center justify-center rounded-full text-md-primary focus-visible:outline-2 focus-visible:outline-focus-ring disabled:opacity-45">
       <span className="inline-flex size-6 items-center justify-center rounded-full border border-border-strong bg-surface-elevated transition-colors motion-reduce:transition-none group-hover:bg-md-secondary-container">
         <Plus aria-hidden="true" className="size-3.5" />
       </span>
@@ -43,7 +43,7 @@ export function CommentaryOrder({ items, verse, targetReference, canEdit, canAdd
   const [positionNeedsChoice, setPositionNeedsChoice] = useState(false);
   const origin = useRef<HTMLButtonElement>(null);
   const listPosition = useRef<{ surface: HTMLElement; top: number }>(null);
-  const positionChoice = useRef<HTMLSelectElement>(null);
+  const positionChoice = useRef<HTMLDivElement>(null);
   const savedId = useRef<number | undefined>(undefined);
   const pending = useRef(false);
   const list = useRef<HTMLDivElement>(null);
@@ -67,8 +67,21 @@ export function CommentaryOrder({ items, verse, targetReference, canEdit, canAdd
     if (!composing) listPosition.current = null;
   }, [composing]);
 
-  useEffect(() => {
-    if (needsChoice) positionChoice.current?.focus({ preventScroll: true });
+  useLayoutEffect(() => {
+    if (!needsChoice) return;
+    // A conflict can arrive while React is committing the asynchronous
+    // save and refreshing the pane. Focus after the choice is rendered and
+    // after the current focus restoration settles, but never on every render.
+    const focusChoice=()=>{
+      const controls=positionChoice.current?.querySelectorAll<HTMLElement>("button[role=combobox],select");
+      Array.from(controls??[]).find(control=>control.getClientRects().length>0)?.focus({preventScroll:true});
+    };
+    focusChoice();
+    let second=0;
+    const first=requestAnimationFrame(()=>{second=requestAnimationFrame(()=>{
+      if(!positionChoice.current?.contains(document.activeElement))focusChoice();
+    });});
+    return()=>{cancelAnimationFrame(first);cancelAnimationFrame(second);};
   }, [needsChoice]);
 
   useEffect(() => {
@@ -185,9 +198,10 @@ export function CommentaryOrder({ items, verse, targetReference, canEdit, canAdd
     <div ref={list} inert={Boolean(draft)} aria-label="Commentary notes" aria-busy={saving} className={canAdd ? "grid min-w-0" : "grid min-w-0 gap-3"}>
       {canAdd && <button type="button" data-commentary-add
         title={ids.length ? "Add a note after the existing commentary" : undefined}
-        className={`${accountSecondaryButtonClass} mb-2 w-fit`}
+        aria-label="Add commentary"
+        className="mb-1 inline-flex min-h-11 w-fit items-center gap-1.5 rounded-lg px-2 text-sm font-medium text-md-primary hover:bg-md-secondary-container focus-visible:outline-2 focus-visible:outline-focus-ring disabled:opacity-45"
         disabled={saving} onClick={event => addAt(gaps[ids.length], event.currentTarget)}>
-        <Plus aria-hidden="true" className="size-4" /> Add commentary
+        <Plus aria-hidden="true" className="size-5" /> <span>Add commentary</span>
       </button>}
       {canAdd && ids.length > 0 && <CommentaryInsertButton index={0} count={ids.length} placement={gaps[0]} saving={saving} onInsert={addAt} />}
       {ids.map((id, index) => <Fragment key={id}>
@@ -206,15 +220,10 @@ export function CommentaryOrder({ items, verse, targetReference, canEdit, canAdd
         <h3 className="flex items-center gap-2 text-lg font-semibold">
           <FilePenLine aria-hidden="true" className="size-5 shrink-0 text-md-primary" /> New commentary
         </h3>
-        {needsChoice ? <label className="grid gap-1 text-sm font-medium">Choose a new position
-          <select ref={positionChoice} className={accountControlClass} value="" onChange={event => {
-            const chosen = gaps.find(gap => placementKey(gap) === event.target.value);
-            if (chosen) { setDraft(chosen); setPositionNeedsChoice(false); }
-          }}>
-            <option value="" disabled>Choose a position</option>
-            {gaps.map((gap, index) => <option key={placementKey(gap)} value={placementKey(gap)}>{placementLabel(index, ids.length)}</option>)}
-          </select>
-        </label> : ids.length > 0 && <p className="text-sm text-fg-secondary">{placementLabel(activeGap, ids.length).replace("Add commentary ", "Insert ")}</p>}
+        {needsChoice ? <div ref={positionChoice} className="grid gap-1 text-sm font-medium"><span>Choose a new position</span>
+          <SelectMenu label="Choose a new position" fullWidth placeholder="Choose a position" value="" options={gaps.map((gap,index)=>({value:placementKey(gap),label:placementLabel(index,ids.length)}))}
+            onChange={value=>{const chosen=gaps.find(gap=>placementKey(gap)===value);if(chosen){setDraft(chosen);setPositionNeedsChoice(false);}}}/>
+        </div> : ids.length > 0 && <p className="text-sm text-fg-secondary">{placementLabel(activeGap, ids.length).replace("Add commentary ", "Insert ")}</p>}
       </div>} />}
   </OrderContext.Provider>;
 }

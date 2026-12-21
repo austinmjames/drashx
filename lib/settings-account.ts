@@ -16,7 +16,7 @@ export function accountResult(params: AccountSearchParams) {
 
 export function settingsAccountHref(params: AccountSearchParams = {}) {
   const { error, saved, password, accountSaveFailed } = accountResult(params);
-  const query = new URLSearchParams({ section: "account" });
+  const query = new URLSearchParams({ section: password ? "security" : "account" });
   if (error) query.set("error", error);
   if (saved) query.set("saved", saved);
   if (password) query.set("password", password);

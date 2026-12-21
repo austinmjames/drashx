@@ -1,6 +1,7 @@
 "use client";
 
 import { Check, Filter, Library, ListChecks, Plus, Search, Trash2, X } from "lucide-react";
+import { SelectMenu } from "@/app/components/select-menu";
 import { useId, useMemo, useRef, useState } from "react";
 import type { BookChoiceNode } from "@/app/projects/new/project-book-taxonomy";
 import {
@@ -45,16 +46,9 @@ export function ExportBookSelection({ roots, books, coverage, naming, ids, onCha
         <h3 id={`${uid}-available`} className="flex items-center gap-2 text-sm font-semibold">
           <Library aria-hidden="true" className="size-4 shrink-0" /> Book picker
         </h3>
-        <label className="flex max-w-full items-center gap-1.5 rounded-lg border border-border-control bg-canvas ps-2 text-fg-secondary focus-within:ring-2 focus-within:ring-focus-ring">
-          <Filter aria-hidden="true" className="size-4 shrink-0" />
-          <span className="sr-only">Filter available books</span>
-          <select className="dx-select-filter min-h-11 max-w-full rounded-e-lg bg-transparent pe-1 text-sm text-fg-primary focus:outline-none"
-            value={activeFilter} aria-describedby={`${uid}-filter-help`}
-            onChange={event => setFilter(event.target.value as ExportBookFilter)}>
-            {EXPORT_BOOK_FILTERS.filter(option => coverage || option.value === "all").map(option =>
-              <option key={option.value} value={option.value}>{option.label}</option>)}
-          </select>
-        </label>
+        <SelectMenu label="Filter available books" descriptionId={`${uid}-filter-help`} value={activeFilter}
+          options={EXPORT_BOOK_FILTERS.filter(option=>coverage||option.value==="all")} onChange={setFilter}
+          icon={<Filter aria-hidden="true" className="size-4 shrink-0 text-fg-secondary"/>}/>
       </div>
       <p className="sr-only" id={`${uid}-filter-help`}>Edited means books with commentary or translation edits in this project.</p>
       <label className="mb-2 flex min-w-0 items-center gap-2 rounded-lg border border-border-control bg-canvas px-2.5 text-fg-secondary focus-within:ring-2 focus-within:ring-focus-ring">

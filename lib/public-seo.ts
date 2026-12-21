@@ -4,6 +4,8 @@ import type { Metadata } from "next";
 import { bookRefs, browsePath, categoryChain, categoryBySlug, readPath, type BrowseTarget } from "@/lib/library";
 import { findCatalogBook, publicBooks, publicOpeningVerse, publicReferenceVerse } from "@/lib/scripture";
 import { siteUrl } from "@/lib/site-url";
+import { traditionPathForBook, type TraditionView } from "@/lib/tradition-browse";
+import { readerBookName } from "@/lib/reader-names";
 
 export const homeDescription = "Read the Hebrew Tanakh and Greek New Testament alongside English translations, and write collaborative Bible commentary.";
 export const readerImage = "/share/card.png";
@@ -75,6 +77,46 @@ export function relatedBooks(slug: string) {
     const path = bookCrumbs(book.slug).at(-1)?.path;
     return path ? [{href:path,name:book.title}] : [];
   });
+}
+
+
+// Shared texts keep one canonical URL, while a reader browsing within a
+// religion sees its own book names, breadcrumb paths and ordering.
+export function traditionBookSeo(view: TraditionView) {
+  const seo = view.book && bookSeo(view.book.slug);
+  if (!seo) return null;
+  const canonical = bookCrumbs(seo.book.slug).at(-1)?.path;
+  if (!canonical) return null;
+  const ordered: string[] = [];
+  const walk = (sections: typeof view.tradition.sections) => {
+    for (const section of sections) {
+      if (section.book) ordered.push(section.book.slug);
+      if (section.books) ordered.push(...section.books.map(book=>book.slug));
+      if (section.sections) walk(section.sections);
+    }
+  };
+  walk(view.tradition.sections);
+  const books = ordered.flatMap(slug => {
+    const book=findCatalogBook(slug);
+    return book?.chapters.length && book.work===seo.book.work ? [book] : [];
+  });
+  const at=books.findIndex(book=>book.slug===seo.book.slug);
+  const ownPath=traditionPathForBook(view.tradition.id,seo.book.slug);
+  const parent=ownPath?.slice(0,-1).join("/");
+  const neighbors=[books[at-1],books[at+1]].filter((book):book is NonNullable<typeof book>=>Boolean(book));
+  const extra=books.filter(book=>book.slug!==seo.book.slug&&!neighbors.some(item=>item.slug===book.slug)
+    && traditionPathForBook(view.tradition.id,book.slug)?.slice(0,-1).join("/")===parent).slice(0,2);
+  const related=[...neighbors,...extra].flatMap(book=>{
+    const path=traditionPathForBook(view.tradition.id,book.slug);
+    return path?[{href:browsePath(path),name:readerBookName(view.tradition.naming,book.slug,book.title)}]:[];
+  });
+  const trail=[{name:"Browse texts",path:"/browse?tradition=all"},...view.trail.map(step=>({name:step.label,path:browsePath(step.path)}))];
+  const count=seo.book.chapters.length;
+  const span=count===1?"1 chapter":`${count} chapters`;
+  return {...seo,canonical,trail,related,
+    title:`${view.title} — ${seo.original} & English, ${span} | DrashX`,
+    description:truncateText(`Read ${view.title} in ${seo.original} and English (${seo.translation}). ${seo.intro??`Browse ${span} and read alongside an English translation.`}`,190),
+  };
 }
 
 export function chapterSeo(bookParam: string, chapterParam: string | number) {

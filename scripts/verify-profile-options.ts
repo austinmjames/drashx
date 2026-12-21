@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { emptyDraft, httpsProfileUrl, profileInterests, profilePreview, publicProfileHref } from "../lib/public-profile";
 import { profileLanguages, profileTradition } from "../lib/profile-options";
+assert.equal(profileLanguages.length,184);
+assert.equal(new Set(profileLanguages.map(([code])=>code)).size,184);
 assert.deepEqual(profileLanguages.slice(0,3).map(([,name])=>name),["English","Hebrew","Arabic"]);
 const other=profileLanguages.slice(3).map(([,name])=>name);
 assert.deepEqual(other,[...other].sort((a,b)=>a.localeCompare(b,"en")));

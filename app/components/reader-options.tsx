@@ -55,7 +55,7 @@ function ReaderOptions({ chapter, project }: { project?: string; chapter: Chapte
     const focusable = () =>
       root
         ? [...root.querySelectorAll<HTMLElement>("button:not([disabled]), [href], input:not([disabled]), select:not([disabled])")].filter(
-            (element) => element.tabIndex !== -1,
+            (element) => element.tabIndex !== -1 && element.getClientRects().length > 0,
           )
         : [];
     focusable()[0]?.focus();

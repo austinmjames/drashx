@@ -519,3 +519,22 @@ body:not(:has(:is(.dx-project-layout:not([hidden], [hidden] *, [style*="display:
 [data-skip-destination] {
   scroll-margin-block-start: calc(4rem + env(safe-area-inset-top));
 }
+
+
+/* Quiet the desktop commentary list without moving its controls. Keyboard
+   focus reveals the same affordances; touch and coarse pointers keep them. */
+@media (min-width: 768px) and (hover: hover) and (pointer: fine) {
+  [data-commentary-gap]:not(:hover, :focus-within) .dx-commentary-gap-action,
+  [data-commentary-card]:not(:hover, :focus-within) [data-commentary-card-actions]:not(:has([aria-expanded="true"])) {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+
+@media (min-width: 768px) and (hover: hover) and (pointer: fine) {
+  [data-commentary-reply]:not(:hover, :focus-within) [data-reply-action="hover"]:not([aria-expanded="true"]) {
+    opacity: 0;
+    pointer-events: none;
+  }
+}

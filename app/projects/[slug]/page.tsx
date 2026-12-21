@@ -1,3 +1,4 @@
+import { FormSelectMenu } from "@/app/components/select-menu";
 import { PageBackLink, pageBackTitleRowClass } from "@/app/components/page-back-link";
 import { readProjectTranslationSettings } from "@/lib/project-translation-base";
 import { TranslationSettings } from "./translation-settings";
@@ -225,9 +226,7 @@ async function ProjectDetail({
                 ? "Only the project owner can change verse numbering." : "Verse numbering could not be saved. Try again."}</StatusNotice>}
               {query.numberingSaved === "1" && <RedirectSuccessToast message="Verse numbering saved." parameter="numberingSaved" />}
               {isOwner && numbering.available ? <form action={updateProjectVerseNumbering.bind(null, project.slug)} className="grid justify-items-start gap-2">
-                <select aria-labelledby="numbering-title" aria-describedby="numbering-description" name="numbering" className={fieldClass} defaultValue={numbering.value}>
-                  {VERSE_NUMBERINGS.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}
-                </select>
+                <FormSelectMenu key={numbering.value} label="Verse numbering" descriptionId="numbering-description" name="numbering" fullWidth initial={numbering.value} options={VERSE_NUMBERINGS}/>
                 <PendingSubmitButton className={accountSecondaryButtonClass} pendingLabel="Saving verse numbering…">Save verse numbering</PendingSubmitButton>
               </form> : <p className="text-sm">{verseNumberingName(numbering.value)}</p>}
             </section> : null}

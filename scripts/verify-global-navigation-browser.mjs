@@ -1,3 +1,4 @@
+import {selectMenuValue,readMenuValue} from "./select-menu-test-helper.mjs";
 import {documentBySlug,documentBody} from "../lib/legal.ts";
 import {reviewedAnalyticsPublication as notice,reviewedAnalyticsDisclosure as disclosure} from "../lib/analytics-policy-manifest.mjs";
 const legacy=documentBySlug("privacy");
@@ -24,6 +25,7 @@ function session(id){
   return "base64-"+enc({access_token:[enc({alg:"HS256"}),enc({sub:id,exp}),"fixture"].join("."),refresh_token:"fixture",expires_at:exp,user:makeUser(id)});
 }
 let numbering;
+let fixtureEdition="standard";
 let ownerPublished=false;
 let ownerBio="Synthetic private draft";
 let profileWrites=0;
@@ -57,6 +59,11 @@ const api=createServer(async(req,res)=>{
     }
     case "project_members": return send(authorized?[{project_id:10,user_id:id,role}]:[]);
     case "projects": return send(authorized&&(!params.has("slug")||params.get("slug")==="eq."+project.slug)?[project]:[]);
+    case "project_translation_settings": return send(authorized?[{edition:fixtureEdition,locked_at:null}]:[]);
+    case "choose_project_translation": {
+      assert.equal(role,"owner");const chunks=[];for await(const chunk of req)chunks.push(chunk);
+      const row=JSON.parse(Buffer.concat(chunks));assert.equal(row.p_project,10);assert(["standard","asv-1901"].includes(row.p_edition));fixtureEdition=row.p_edition;return send(true);
+    }
     case "project_verse_numbering": {
       if (req.method==="POST") {
         if(role!=="owner") return send({code:"42501"},403);
@@ -72,7 +79,7 @@ const api=createServer(async(req,res)=>{
     }
     case "books": return send([{id:1,work_id:1,slug:"joel",title:"Joel",osis_code:"Joel",sort_order:29,works:{title:"Hebrew Bible",language_code:"he",sort_order:1},chapters:[1,2,3,4].map(number=>({number}))}]);
     case "project_books": return send([{book_id:1}]);
-    case "project_progress": return send({books:[{id:1,covered:2,translated:1}]});
+    case "project_progress": return send(process.argv.includes("--project-menus")?{books:[{id:1,slug:"joel",title:"Joel",work:"tanakh",chapter:1,total:20,covered:2,translated:1},{id:2,slug:"genesis",title:"Genesis",work:"tanakh",chapter:1,total:10,covered:5,translated:4}],commentaries:5,unresolvedReplies:0}: {books:[{id:1,covered:2,translated:1}]});
     case "chapters": {
       if(params.has("number")&&params.get("number").startsWith("eq.")) return send([{id:n,number:n}]);
       const bounds = [...params.getAll("number")];
@@ -115,7 +122,79 @@ let browser;
 try {
 let ready=false;for(let i=0;i<60&&!ready;i++){try{ready=(await fetch(base+"/login",{signal:AbortSignal.timeout(5000)})).ok;}catch{await sleep(200);}}assert(ready);
 browser=await chromium.launch({executablePath:await bundled.executablePath(),args:bundled.args});
-for(const [width,colorScheme] of [[320,"light"],[390,"dark"],[1280,"light"]]){
+if(process.argv.includes("--project-menus")){
+  for(const width of [320,390,1280]){
+    numbering="hebrew";fixtureEdition="standard";
+    const c=await browser.newContext({viewport:{width,height:860},isMobile:width<768,hasTouch:width<768,colorScheme:width===390?"dark":"light"});
+    await c.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
+    await c.addCookies([{name:"sb-127-auth-token",value:session(jewish),url:base}]);
+    const p=await c.newPage();p.setDefaultTimeout(15000);
+    const formValue=async(control,name)=>control.evaluate((el,n)=>new FormData(el.closest("form")).get(n),name);
+    await p.goto(base+"/projects/search-fixture?tab=settings");
+    const verse=p.getByRole("combobox",{name:"Verse numbering",exact:true});
+    await verse.waitFor();await selectMenuValue(verse,"english");assert.equal(await formValue(verse,"numbering"),"english");
+    await p.getByRole("button",{name:"Save verse numbering"}).click();await p.getByText("Verse numbering saved.",{exact:true}).waitFor();assert.equal(numbering,"english");
+    const edition=p.getByRole("combobox",{name:"Base edition",exact:true});await selectMenuValue(edition,"asv-1901");assert.equal(await formValue(edition,"edition"),"asv-1901");
+    await p.getByRole("button",{name:"Save base translation"}).click();await p.getByText("Base translation saved.",{exact:true}).waitFor();assert.equal(fixtureEdition,"asv-1901");
+    await p.goto(base+"/projects/search-fixture?tab=people");
+    await p.getByText("Invite collaborators",{exact:true}).click();
+    const invite=p.locator("form").filter({has:p.getByRole("button",{name:"Create link",exact:true})});const access=invite.getByRole("combobox",{name:"Access level",exact:true});await selectMenuValue(access,"custom");assert.equal(await formValue(access,"accessLevel"),"custom");await invite.getByText("Custom permissions",{exact:true}).waitFor();
+    await p.goto(base+"/projects/search-fixture");
+    await p.getByText("Book coverage",{exact:true}).click();const sort=p.getByRole("combobox",{name:"Sort by",exact:true});await selectMenuValue(sort,"progress");assert.equal(await readMenuValue(sort),"progress");
+    const ranked=await p.locator("[data-book-slug]").evaluateAll(rows=>rows.map(row=>row.dataset.bookSlug));assert.deepEqual(ranked,["genesis","joel"]);
+    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await c.close();console.log(width,"project menus, form values, owner saves, custom access, sort PASS");
+  }
+} else if(process.argv.includes("--profile-live")) {
+  for(const width of [390,1280]){
+    ownerPublished=false;ownerBio="Synthetic private draft";profileWrites=0;
+    const c=await browser.newContext({viewport:{width,height:860},isMobile:width<768,hasTouch:width<768});
+    await c.route("**/*",r=>new URL(r.request().url()).origin===base||r.request().url().startsWith("blob:")?r.continue():r.abort());
+    await c.addCookies([{name:"sb-127-auth-token",value:session(jewish),url:base}]);
+    const p=await c.newPage();p.setDefaultTimeout(12000);
+    const errors=[];p.on("pageerror",e=>errors.push(e.message));
+    await p.addInitScript(()=>{Intl.DisplayNames=class { of(){return undefined;} };});
+    await p.goto(base+"/profile");
+    const form=p.locator("#profile-editor"), preview=p.getByRole("article",{name:"Profile preview"});
+    await form.waitFor();
+    const panel=label=>form.locator("details").filter({has:p.locator("summary").filter({hasText:label})});
+    const open=async label=>{const box=panel(label);if(await box.getAttribute("open")!=="" )await box.locator("summary").click();assert.equal(await form.locator('details[name="profile-panel"][open]').count(),1);return box;};
+    assert.equal(await panel("Public identity").getAttribute("open"),"");
+    const name=form.getByLabel("Display name",{exact:true}), handle=form.locator('input[name="handle"]');
+    await p.waitForFunction(()=>{const e=document.querySelector('#profile-editor input[name="public_name"]');return e&&Object.keys(e).some(k=>k.startsWith("__reactFiber"));});
+    if(width>=768){const a=await name.boundingBox(),b=await handle.evaluate(e=>e.parentElement.getBoundingClientRect().toJSON());assert(Math.abs(a.y-b.y)<2&&Math.abs(a.height-b.height)<2,JSON.stringify({a,b}));}
+    await name.fill("Preview Alice");await handle.fill("preview-alice");try{await form.locator('textarea[name="bio"]').fill("Edited private preview bio");}catch(e){console.log("PROFILE EDIT DIAGNOSTIC",await form.locator("details").evaluateAll(els=>els.map(e=>({open:e.open,text:e.querySelector("summary")?.textContent}))),await p.locator("body").innerText());throw e;}
+    await preview.getByRole("heading",{name:"Preview Alice",exact:true}).waitFor();await preview.getByText("@preview-alice",{exact:true}).waitFor();await preview.getByText("Edited private preview bio",{exact:true}).waitFor();
+    assert.equal(profileWrites,0);
+    const privacy=await open("Privacy");await privacy.getByLabel("Publish profile",{exact:true}).check();await privacy.getByLabel("Show my published profile in search",{exact:true}).check();
+    await p.getByText("Public and searchable after saving.",{exact:true}).waitFor();assert.equal(profileWrites,0);
+    await privacy.getByLabel("Publish profile",{exact:true}).uncheck();await privacy.getByLabel("Show my published profile in search",{exact:true}).uncheck();
+    await p.getByText("Private unless you choose to publish.",{exact:true}).waitFor();
+    const details=await open("More profile details");
+    const language=details.getByRole("combobox",{name:"Primary language",exact:true});
+    await language.focus();await language.press("ArrowDown");await language.press("s");await language.press("p");await language.press("a");await language.press("Enter");
+    try{await preview.getByText("Spanish",{exact:true}).waitFor();}catch(e){console.log("LANGUAGE DIAGNOSTIC",await details.locator('select[name="primary_language"]').inputValue(),await language.innerText(),await preview.innerText());throw e;}assert.equal(await details.locator('select[name="primary_language"]').inputValue(),"es");
+    const file=details.locator('input[type=file]');await file.setInputFiles({name:"tiny.png",mimeType:"image/png",buffer:Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a9p8AAAAASUVORK5CYII=","base64")});
+    await preview.locator('img[src^="blob:"]').waitFor();
+    await details.getByLabel("Status update").fill("Updated status");await preview.getByText("Updated status",{exact:true}).waitFor();
+    await preview.locator('img[src^="blob:"]').waitFor();await file.setInputFiles([]);await preview.locator('img[src^="blob:"]').waitFor({state:"detached"});
+    const visibility=await open("Religion and project visibility");
+    const religion=visibility.getByRole("combobox",{name:"Religion",exact:true});await religion.click();await p.getByRole("listbox",{name:"Religion",exact:true}).getByRole("option",{name:"Christianity",exact:true}).click();
+    assert.equal(await preview.getByText("Christianity",{exact:true}).count(),0);
+    await visibility.getByLabel("Show religion when published",{exact:true}).check();await preview.getByText("Christianity",{exact:true}).waitFor();
+    const denom=visibility.getByRole("combobox",{name:"Denomination or tradition",exact:true});await denom.click();await p.getByRole("listbox",{name:"Denomination or tradition",exact:true}).getByRole("option",{name:"Baptist",exact:true}).click();
+    await visibility.getByLabel("Show denomination when published",{exact:true}).check();await preview.getByText("Baptist",{exact:true}).waitFor();
+    await visibility.getByLabel("Show religion when published",{exact:true}).uncheck();await preview.getByText("Christianity",{exact:true}).waitFor({state:"detached"});
+    const websites=await open("Websites");await websites.getByLabel("Author website",{exact:true}).fill("invalid");
+    await open("Public identity");assert.equal(await name.inputValue(),"Preview Alice");assert.equal(await handle.inputValue(),"preview-alice");
+    await form.getByRole("button",{name:"Save profile"}).click();await websites.waitFor();assert.equal(await websites.getAttribute("open"),"");assert.equal(profileWrites,0);
+    await websites.getByLabel("Author website",{exact:true}).fill("https://example.test");
+    await form.getByRole("button",{name:"Save profile"}).click();await p.waitForURL(url=>url.pathname==="/profile/view");
+    await p.getByText(/Private preview\. Only you/).waitFor();await p.getByRole("article",{name:"Profile preview",exact:true}).getByText("Edited private preview bio",{exact:true}).waitFor();assert.equal(profileWrites,1);assert.equal(ownerPublished,false);
+    assert.deepEqual(errors,[],"profile hydration must not depend on browser ICU labels");
+    console.log(width,"exclusive accordions, real-time private profile, language/religion, image, validation, save PASS");
+    await c.close();
+  }
+} else for(const [width,colorScheme] of [[320,"light"],[390,"dark"],[1280,"light"]]){
  ownerPublished=false;ownerBio="Synthetic private draft";profileWrites=0;
  const c=await browser.newContext({viewport:{width,height:860},hasTouch:width<768,isMobile:width<768,colorScheme,serviceWorkers:"block"});
  await c.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
@@ -146,8 +225,8 @@ for(const [width,colorScheme] of [[320,"light"],[390,"dark"],[1280,"light"]]){
  const tabs=p.getByRole("tablist",{name:"Settings sections"});await tabs.waitFor();
  const nameField=p.getByLabel("Full name",{exact:true});await nameField.waitFor();await nameField.fill("Unsubmitted text");
  const accountTab=tabs.getByRole("tab",{name:"Account"});await accountTab.focus();await accountTab.press("ArrowRight");
- assert.equal(await tabs.getByRole("tab",{name:"Help"}).getAttribute("aria-selected"),"true");
- await p.getByRole("link",{name:"User Guide",exact:true}).waitFor();assert.equal(await nameField.isVisible(),false);
+ assert.equal(await tabs.getByRole("tab",{name:"Security"}).getAttribute("aria-selected"),"true");
+ await tabs.getByRole("tab",{name:"Help"}).click();await p.getByRole("link",{name:"User Guide",exact:true}).waitFor();assert.equal(await nameField.isVisible(),false);
  await tabs.getByRole("tab",{name:"Legal"}).click();await p.getByRole("tabpanel",{name:"Legal"}).getByRole("link",{name:"Privacy Policy",exact:true}).waitFor();
  await accountTab.click();assert.equal(await nameField.inputValue(),"Unsubmitted text");
  await p.getByRole("main").getByRole("button",{name:"Log out",exact:true}).waitFor();
@@ -156,7 +235,7 @@ for(const [width,colorScheme] of [[320,"light"],[390,"dark"],[1280,"light"]]){
  assert.equal(await p.getByText("sample@example.test",{exact:true}).count(),0);
  await p.getByRole("link",{name:"Edit",exact:true}).click();await p.getByLabel("Display name",{exact:true}).waitFor();
  await p.getByRole("link",{name:"Back to Profile",exact:true}).click();await p.getByText(/Private preview/).waitFor();
- await p.getByRole("link",{name:"Edit",exact:true}).click();await p.waitForURL(url=>url.pathname==="/profile");await p.locator('textarea[name="bio"]').fill("Updated synthetic private draft");await p.getByRole("button",{name:"Save profile",exact:true}).click();await p.waitForURL(url=>url.pathname==="/profile/view");await p.getByText("Updated synthetic private draft",{exact:true}).waitFor();assert.equal(profileWrites,1);assert.equal(ownerPublished,false);
+ await p.getByRole("link",{name:"Edit",exact:true}).click();await p.waitForURL(url=>url.pathname==="/profile");await p.locator('textarea[name="bio"]').fill("Updated synthetic private draft");await p.getByRole("button",{name:"Save profile",exact:true}).click();await p.waitForURL(url=>url.pathname==="/profile/view");await p.getByText(/Private preview\. Only you/).waitFor();await p.getByRole("article",{name:"Profile preview",exact:true}).getByText("Updated synthetic private draft",{exact:true}).waitFor();assert.equal(profileWrites,1);assert.equal(ownerPublished,false);
  const guest=await browser.newContext({viewport:{width,height:860}});await guest.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
  const other=await guest.newPage();other.setDefaultTimeout(12000);await other.goto(base+"/people/fixture-author");assert.equal(await other.getByText("Synthetic private draft",{exact:true}).count(),0);assert.equal(await other.getByRole("link",{name:"Edit",exact:true}).count(),0);
  ownerPublished=true;await p.goto(base+"/profile/view");await p.waitForURL(url=>url.pathname==="/people/fixture-author");await p.getByRole("heading",{name:"Fixture Author",exact:true}).waitFor();await p.getByRole("link",{name:"Edit",exact:true}).waitFor();

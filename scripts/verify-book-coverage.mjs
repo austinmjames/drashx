@@ -1,3 +1,9 @@
+import {documentBySlug,documentBody} from "../lib/legal.ts";
+import {reviewedAnalyticsPublication as notice,reviewedAnalyticsDisclosure as disclosure} from "../lib/analytics-policy-manifest.mjs";
+const legacy=documentBySlug("privacy");
+const current={...legacy,version:notice.version,publishedAt:notice.publishedAt,title:notice.title,sections:legacy.sections.map(x=>x.heading==="Cookies and analytics"?{...x,paragraphs:["A Supabase cookie is necessary to keep you signed in.",disclosure]}:x)};
+const fixturePublication=[{slug:"privacy",version:notice.version,published_at:notice.publishedAt,title:notice.title,body:documentBody(current),requires_acceptance:true}];
+import {selectMenuValue,readMenuValue} from "./select-menu-test-helper.mjs";
 // Runs on the actual project page and serves only disposable fixture records.
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
@@ -30,7 +36,8 @@ const api = createServer(async (req,res) => {
   switch(path.pathname.split("/").at(-1)) {
     case "user": return send(user);
     case "profiles": return send([{id,full_name:"Fixture",details_prompted_at:"2026-01-01"}]);
-    case "legal_acceptances": return send(["terms","privacy","acceptable-use"].map(slug=>({slug,version:slug==="privacy"?"2026-12-15.1":"2026-12-14.2"})));
+    case "legal_documents": return send(fixturePublication);
+    case "legal_acceptances": return send(["terms","privacy","acceptable-use"].map(slug=>({slug,version:slug==="privacy"?notice.version:"2026-12-14.2"})));
     case "projects": return send([path.searchParams.get("slug")==="eq.coverage-empty"?empty:active]);
     case "project_members": return send([{user_id:id,role:"owner"}]);
     case "project_progress": {
@@ -72,12 +79,12 @@ try {
     assert.equal(await page.getByText("Translation complete",{exact:true}).count(),0);
     const sort=panel.getByRole("combobox",{name:"Sort by"});
     const slugs=()=>panel.locator("[data-book-slug]").evaluateAll(rows=>rows.map(row=>row.dataset.bookSlug));
-    assert.equal(await sort.inputValue(),"canon");
+    assert.equal(await readMenuValue(sort),"canon");
     assert.deepEqual(await slugs(),["genesis","exodus","joshua","matthew"]);
-    await sort.selectOption("progress");
+    await selectMenuValue(sort,"progress");
     await panel.getByText("5% overall verse progress",{exact:true}).waitFor();
     assert.deepEqual(await slugs(),["matthew","genesis","exodus","joshua"]);
-    await sort.selectOption("canon");
+    await selectMenuValue(sort,"canon");
     await panel.getByRole("heading",{name:"Hebrew Bible",exact:true}).waitFor();
     assert.deepEqual(await slugs(),["genesis","exodus","joshua","matthew"]);
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));

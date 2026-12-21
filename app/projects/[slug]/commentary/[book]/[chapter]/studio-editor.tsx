@@ -12,6 +12,7 @@ import { useCommentaryRefresh } from "./commentary-refresh";
 import { focusInCommentaryPane } from "./commentary-pane-focus";
 import { accountButtonClass, accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
 import { Skeleton } from "@/app/components/skeleton";
+import { SelectMenu } from "@/app/components/select-menu";
 import { WritingWordCount } from "@/app/components/writing-word-count";
 import { commentaryWordCount } from "@/lib/writing-word-count";
 import { showActionToast } from "@/app/components/action-toast";
@@ -191,6 +192,7 @@ function StudioEditorForm({ action, adminEditConfirmed, searchArticles, verse, o
   const [pending, transition] = useTransition();
   const submitting=useRef(false);
   const [noteType, setNoteType] = useState(style ?? "lemma");
+  const [endVerse,setEndVerse] = useState(endChoices?.some(choice=>choice.value===end)?String(end):"");
   const commentaryLabel = useId();
   const advanced = useRef<HTMLDetailsElement>(null);
   const [initialDraft] = useState(() => document && !translation
@@ -317,8 +319,9 @@ function StudioEditorForm({ action, adminEditConfirmed, searchArticles, verse, o
     if (["lemma","note","callout"].includes(recovered.style)) setNoteType(recovered.style);
     if (advanced.current) {
       const field = advanced.current.querySelector<HTMLInputElement | HTMLSelectElement>("[name=end]");
-      if (field && (!endChoices || recovered.end === "" || endChoices.some(choice => String(choice.value) === recovered.end)))
-        field.value = recovered.end;
+      if (endChoices) {
+        if(recovered.end===""||endChoices.some(choice=>String(choice.value)===recovered.end))setEndVerse(recovered.end);
+      } else if(field)field.value=recovered.end;
     }
     const used = new Set<number>();
     const restoredNotes = recovered.footnotes.flatMap(value => {
@@ -418,6 +421,22 @@ function StudioEditorForm({ action, adminEditConfirmed, searchArticles, verse, o
     });
   }
 
+  function revealAdvanced(details: HTMLDetailsElement) {
+    if (!details.open || !fullPanel) return;
+    const scroller = details.closest<HTMLElement>("[data-studio-expanded-editor]");
+    if (!scroller) return;
+    // Reveal only inside the editor; scrolling the reader behind it would
+    // lose the author's place. The actions stay in flow after these fields.
+    const bounds = scroller.getBoundingClientRect();
+    const fields = details.getBoundingClientRect();
+    const toolbar = scroller.querySelector<HTMLElement>("[data-commentary-toolbar]");
+    const top = Math.max(bounds.top, toolbar?.getBoundingClientRect().bottom ?? bounds.top) + 8;
+    const bottom = Math.min(bounds.bottom, window.innerHeight) - 8;
+    if (fields.bottom > bottom) {
+      scroller.scrollBy({ top: Math.min(fields.bottom - bottom, Math.max(0, fields.top - top)), behavior: "instant" });
+    }
+  }
+
   const ExpandIcon = fullPanel ? Minimize2 : Maximize2;
   const expandLabel = fullPanel ? "Restore editor size" : "Expand commentary editor";
   function renderForm({button,list}: {button?:ReactNode; list?:ReactNode}) { return <>
@@ -475,28 +494,28 @@ function StudioEditorForm({ action, adminEditConfirmed, searchArticles, verse, o
           </>}
           {list}
           {footnoteError && <StatusNotice tone="error">{footnoteError}</StatusNotice>}
-          {!translation && <details ref={advanced} className="group">
+          {!translation && <details ref={advanced} className="group" onToggle={event => revealAdvanced(event.currentTarget)}>
             <summary className={`${accountSecondaryButtonClass} w-fit cursor-pointer list-none [&::-webkit-details-marker]:hidden`}>
               <Settings aria-hidden="true" className="size-4" strokeWidth={1.5} /> Advanced
               <ChevronDown aria-hidden="true" className="size-4 group-open:rotate-180" strokeWidth={1.5} />
             </summary>
             <div className="mt-2 grid min-w-0 gap-2 rounded-xl bg-surface-elevated p-2 sm:grid-cols-2">
-              <label className="grid min-w-0 gap-1 text-sm font-medium">Type
-                <select name="style" value={noteType} onChange={event => setNoteType(event.target.value)}
-                  className={`${accountControlClass} text-sm`}>
-                  <option value="lemma">Default</option><option value="note">Boxed</option><option value="callout">Callout</option>
-                </select>
-              </label>
-              <label className="grid min-w-0 gap-1 text-sm font-medium">Ending verse
-                {endChoices ? <select name="end" defaultValue={end ?? ""} className={accountControlClass}>
-                  <option value="">Optional</option>
-                  {endChoices.map(choice => <option key={choice.value} value={choice.value}>{choice.label}</option>)}
-                </select> : <input name="end" type="number" min={1} defaultValue={end} placeholder="Optional"
-                  className={accountControlClass} onInvalid={() => { if (advanced.current) advanced.current.open = true; }} />}
-              </label>
+              <div className="grid min-w-0 gap-1 text-sm font-medium"><span>Type</span>
+                <SelectMenu fullWidth name="style" label="Type" value={noteType}
+                  options={[{value:"lemma",label:"Default"},{value:"note",label:"Boxed"},{value:"callout",label:"Callout"}]}
+                  onChange={value=>{setNoteType(value);touchDraft(v=>v+1);}}/>
+              </div>
+              {endChoices?<div className="grid min-w-0 gap-1 text-sm font-medium"><span>Ending verse</span>
+                <SelectMenu fullWidth name="end" label="Ending verse" value={endVerse}
+                  options={[{value:"",label:"Optional"},...endChoices.map(choice=>({value:String(choice.value),label:choice.label}))]}
+                  onChange={value=>{setEndVerse(value);touchDraft(v=>v+1);}}/>
+              </div>:<label className="grid min-w-0 gap-1 text-sm font-medium">Ending verse
+                <input name="end" type="number" min={1} defaultValue={end} placeholder="Optional"
+                  className={accountControlClass} onInvalid={() => { if (advanced.current) advanced.current.open = true; }} />
+              </label>}
             </div>
           </details>}
-          <div className={`flex flex-wrap gap-2 ${fullPanel ? "sticky bottom-0 z-10 bg-md-dialog py-2" : ""}`}>
+          <div data-studio-editor-actions className={`flex flex-wrap gap-2 ${fullPanel ? "py-2" : ""}`}>
             <button type="submit" className={`${accountButtonClass} w-fit`} disabled={positionNeedsChoice || !editor}>
               <Save aria-hidden="true" className="size-4" /> {pending ? "Saving…" : translation ? "Save translation" : "Save commentary"}
             </button>

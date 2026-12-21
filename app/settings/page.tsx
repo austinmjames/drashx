@@ -5,7 +5,7 @@ import { loadAccountShell } from "@/lib/account-shell";
 import { accountResult, settingsAccountLoginHref, type AccountSearchParams } from "@/lib/settings-account";
 import { NotConfigured } from "@/app/components/not-configured";
 import { supabaseEnv } from "@/lib/supabase/env";
-import { AccountSettings } from "./account-settings";
+import { AccountSettings, SecuritySettings } from "./account-settings";
 import { LegalSettings } from "./legal-settings";
 import SettingsLoading from "./loading";
 import { SettingsSegments, type SettingsSectionId } from "./settings-segments";
@@ -27,10 +27,10 @@ async function SettingsBody({ searchParams }: { searchParams: Promise<AccountSea
   const [account, params] = await Promise.all([loadAccountShell(), searchParams]);
   const result = accountResult(params);
   const accountOpen = params.section === "account" || Boolean(result.error || result.saved || result.password);
-  const initial: SettingsSectionId = accountOpen ? "account" : params.section === "help" || params.section === "legal" ? params.section : "account";
+  const initial: SettingsSectionId = result.password || params.section === "security" ? "security" : accountOpen ? "account" : params.section === "help" || params.section === "legal" ? params.section : "account";
 
   return (
-    <main className="mx-auto flex w-full max-w-xl flex-1 flex-col gap-4 px-4 py-6 sm:px-6 sm:py-10">
+    <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-4 px-4 py-6 sm:px-6 sm:py-10">
       <header><h1 className="font-display text-xl font-semibold sm:text-2xl">Settings</h1></header>
       <SettingsSegments initial={initial} signedIn={account.signedIn}
         account={account.signedIn ? <AccountSettings account={account} params={params} /> : (
@@ -39,6 +39,7 @@ async function SettingsBody({ searchParams }: { searchParams: Promise<AccountSea
             <Link href={settingsAccountLoginHref()} className={`${settingsLink} w-fit`}>Log in</Link>
           </div>
         )}
+        security={account.signedIn?<SecuritySettings params={params}/>:<Link href={settingsAccountLoginHref()} className={settingsLink}>Log in to change your password</Link>}
         help={<div className="flex flex-wrap gap-2"><Link href="/help/user-guide" className={settingsLink}>User Guide</Link><Link href="/help/keyboard-shortcuts" className={settingsLink}>Keyboard shortcuts</Link></div>}
         legal={<LegalSettings />}
       />

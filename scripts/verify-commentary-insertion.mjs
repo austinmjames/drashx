@@ -1,3 +1,4 @@
+import {selectMenuValue} from "./select-menu-test-helper.mjs";
 // Actual reader/editor fixture with disposable positional saves and a stale-position response.
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
@@ -7,6 +8,13 @@ import { setTimeout as sleep } from "node:timers/promises";
 import bundled from "@sparticuz/chromium";
 import { chromium } from "playwright-core";
 
+import {documentBySlug,documentBody} from "../lib/legal.ts";
+import {reviewedAnalyticsPublication as notice,reviewedAnalyticsDisclosure as disclosure} from "../lib/analytics-policy-manifest.mjs";
+const legacy=documentBySlug("privacy");
+const current={...legacy,version:notice.version,publishedAt:notice.publishedAt,title:notice.title,sections:legacy.sections.map(x=>x.heading==="Cookies and analytics"?{...x,paragraphs:["A Supabase cookie is necessary to keep you signed in.",disclosure]}:x)};
+const advancedOnly=process.argv.includes("--advanced-layout");
+const hoverOnly=process.argv.includes("--hover-controls");
+const replyOnly=process.argv.includes("--reply-layout");
 const focusOnly = process.argv.includes("--focus-writing");
 const latePrepend = process.argv.includes("--late-prepend");
 const boundaryOnly = latePrepend || process.argv.includes("--boundary");
@@ -28,6 +36,12 @@ const notes = [
   { id:102, verse_id:1, title:"Two", body:"Second existing note. ".repeat(100) },
 ].map(note => ({ ...note, author_id: editor, kind: "lemma", body_doc: null, commentary_footnotes: [], project_commentary_discussions: [] }));
 const inserts = [];
+let replySequence=500;
+const replyRows=()=>notes.flatMap(note=>note.project_commentary_discussions);
+if(replyOnly) notes[0].project_commentary_discussions=[
+  {id:301,author_id:editor,body:"My sample reply",created_at:"2026-12-20T00:00:00Z",resolved_at:null},
+  {id:302,author_id:viewer,body:"Other resolved reply",created_at:"2026-12-20T00:00:00Z",resolved_at:"2026-12-20T01:00:00Z"},
+];
 const sampleArticles = [
   { id: 81, project_id: 9, scope: "chapter", chapter_id: 1, book_id: null, section_id: null, title: "Creation overview", body: "This is the fixture article.", body_doc: null, position: 0 },
   { id: 82, project_id: 88, scope: "chapter", chapter_id: 1, book_id: null, section_id: null, title: "Creation outside the project", body: "Fixture project only.", body_doc: null, position: 0 },
@@ -46,7 +60,8 @@ const fixture = createServer(async (req, res) => {
     case "user": return role ? send(user(id)) : send({ message: "Sign in required" }, 401);
     case "read_public_profile": return send(null);
     case "profiles": return send(role ? [{ id, full_name: role, details_prompted_at: "2026-01-01" }] : []);
-    case "legal_acceptances": return send(["terms", "privacy", "acceptable-use"].map(slug => ({ slug, version: slug === "privacy" ? "2026-12-15.1" : "2026-12-14.2" })));
+    case "legal_documents": return send([{slug:"privacy",version:notice.version,published_at:notice.publishedAt,title:notice.title,body:documentBody(current),requires_acceptance:true}]);
+    case "legal_acceptances": return send(["terms", "privacy", "acceptable-use"].map(slug => ({ slug, version: slug === "privacy" ? notice.version : "2026-12-14.2" })));
     case "projects": return send(role ? [project] : []);
     case "project_members": await sleep(450); return send(role ? [{ project_id: project.id, user_id: id, role, projects: project }] : []);
     case "books": return send([{ id: 1, slug: "genesis", work_id: 1, osis_code: "Gen", title: "Genesis" }]);
@@ -75,7 +90,7 @@ const fixture = createServer(async (req, res) => {
       return send(Array.from({ length: chapter === 1 ? 31 : 25 }, (_, i) => ({
         id: (chapter - 1) * 100 + i + 1, number: i + 1, osis_id: "Gen." + chapter + "." + (i + 1),
         original_text: "בראשית", verse_translations: [{ translation_id: 1, body: "Verse " + (i + 1) }],
-      })).filter(row => !path.searchParams.has("id") || path.searchParams.get("id") === "eq." + row.id));
+      })).filter(row => ["id","number"].every(key => !path.searchParams.has(key) || path.searchParams.get(key) === "eq." + row[key])));
     }
     case "work_base_translations": return send([{ translation_id: 1 }]);
     case "project_verse_translations": return send(role ? [{ verse_id: 1, body: "Edited verse", is_edited: true }, { verse_id: 2, body: "Reset verse", is_edited: false }] : []);
@@ -89,6 +104,29 @@ const fixture = createServer(async (req, res) => {
         return send(index === -1 ? [] : [{id:notes.splice(index,1)[0].id}]);
       }
       return send(match ? notes.filter(note => match === "eq." + note.id) : notes);
+    }
+    case "project_commentary_discussions": {
+      if (!role) return send([]);
+      const eqId=path.searchParams.get("id");
+      const target=replyRows().find(row=>eqId==="eq."+row.id);
+      if(req.method==="GET") return send(target?[target]:[]);
+      if(role!=="owner")return send({code:"42501",message:"Denied"},403);
+      if(req.method==="DELETE"){
+        const note=notes.find(n=>n.project_commentary_discussions.includes(target));
+        if(!note)return send([]);
+        note.project_commentary_discussions=note.project_commentary_discussions.filter(r=>r!==target);
+        return send([{id:target.id}]);
+      }
+      const chunks=[];for await(const c of req)chunks.push(c);
+      const data=JSON.parse(Buffer.concat(chunks));
+      if(req.method==="POST"){
+        const note=notes.find(n=>n.id===data.commentary_id);
+        if(!note)return send({code:"42501"},403);
+        note.project_commentary_discussions.push({id:++replySequence,body:data.body,author_id:editor,created_at:"2026-12-20T00:00:00Z",resolved_at:null});
+        return send([]);
+      }
+      if(req.method==="PATCH"&&target){Object.assign(target,data);return send([{id:target.id}]);}
+      return send([]);
     }
     case "studio_save_commentary": {
       const chunks = [];
@@ -157,7 +195,176 @@ try {
   }
   assert.ok(ready);
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH ?? (await bundled.executablePath()), args: bundled.args });
-  if (boundaryOnly) {
+  if (process.argv.includes("--position-conflict")) {
+    for(const [width,forcedColors] of [[390,"none"],[1280,"none"],[1280,"active"]]){
+      notes.splice(2);inserts.length=0;
+      const context=await browser.newContext({viewport:{width,height:850},hasTouch:width<768,isMobile:width<768,forcedColors,reducedMotion:"reduce"});
+      await context.addCookies([{name:"sb-127-auth-token",value:session(editor),url:base}]);
+      const page=await context.newPage();page.setDefaultTimeout(15000);
+      await page.goto(base+"/projects/reader-fixture/commentary/genesis/1");
+      await page.locator("[data-reader-workspace]:not([aria-busy])").waitFor();
+      await page.getByRole("button",{name:"Open commentary for Genesis 1:1",exact:true}).click();
+      const panel=width<768?page.getByRole("dialog",{name:"Commentary"}):page.getByRole("complementary",{name:"Commentary panel"});
+      await panel.getByRole("button",{name:"Add commentary",exact:true}).click();
+      const region=panel.getByRole("region",{name:"Add commentary editor"});
+      const draft="Retain this positional draft";
+      await region.getByRole("textbox",{name:"Commentary",exact:true}).fill(draft);
+      rejectNext=true;
+      const save=region.getByRole("button",{name:"Save commentary",exact:true});await save.click();
+      const menu=region.getByRole("combobox",{name:"Choose a new position",exact:true});await menu.waitFor();
+      assert.equal(await region.getByRole("textbox",{name:"Commentary",exact:true}).textContent(),draft);
+      assert(await save.isDisabled());await page.waitForFunction(()=>document.activeElement?.getAttribute("aria-label")==="Choose a new position");assert.equal(await menu.evaluate(el=>el===document.activeElement),true);
+      if(forcedColors==="none"){
+        assert.match(await menu.innerText(),/Choose a position/);
+        await menu.click();await page.getByRole("listbox",{name:"Choose a new position"}).waitFor();
+        if(width>=768){await page.keyboard.press("Escape");assert.equal(await menu.getAttribute("aria-expanded"),"false");assert(await region.isVisible());await menu.press("End");await menu.press("Enter");}
+        else await page.getByRole("option",{name:"Add commentary after the last note",exact:true}).tap();
+      }else await selectMenuValue(menu,"102-end");
+      await save.click();await region.waitFor({state:"hidden"});assert.equal(inserts.at(-1).p_previous,102);assert.equal(inserts.at(-1).p_next,null);assert.equal(notes.at(-1).body,draft);
+      console.log(width,forcedColors,"stale position menu, preserved draft, focus, escape, save PASS");await context.close();
+    }
+  } else if (replyOnly) {
+    for (const width of [390,1280]) {
+      const context=await browser.newContext({viewport:{width,height:900},hasTouch:width<768,isMobile:width<768,reducedMotion:"reduce"});
+      await context.addCookies([{name:"sb-127-auth-token",value:session(editor),url:base}]);
+      const page=await context.newPage();page.setDefaultTimeout(15000);
+      notes[0].project_commentary_discussions=[
+        {id:301,author_id:editor,body:"My sample reply",created_at:"2026-12-20T00:00:00Z",resolved_at:null},
+        {id:302,author_id:viewer,body:"Other resolved reply",created_at:"2026-12-20T00:00:00Z",resolved_at:"2026-12-20T01:00:00Z"},
+      ];
+      await page.goto(base+"/projects/reader-fixture/commentary/genesis/1");
+      await page.locator("[data-reader-workspace]:not([aria-busy])").waitFor();
+      await page.getByRole("button",{name:"Open commentary for Genesis 1:1",exact:true}).click();
+      const panel=width<768?page.getByRole("dialog",{name:"Commentary"}):page.getByRole("complementary",{name:"Commentary panel"});
+      const thread=panel.locator("[data-commentary-thread]").first(), summary=thread.locator("summary");
+      await summary.click();
+      const mine=thread.locator('[data-commentary-reply="301"]'), other=thread.locator('[data-commentary-reply="302"]');
+      await mine.waitFor();
+      const options=mine.getByRole("button",{name:"Reply options"}), resolve=mine.getByRole("button",{name:"Resolve reply",exact:true});
+      const opacity=el=>el.evaluate(e=>getComputedStyle(e).opacity);
+      await page.mouse.move(2,2);await summary.evaluate(e=>e.blur());
+      assert.equal(await opacity(other.getByRole("button",{name:"Reopen reply"})),"1");
+      assert.equal(await opacity(options),width>=768?"0":"1");
+      assert.equal(await opacity(resolve),width>=768?"0":"1");
+      if(width>=768){await options.focus();assert.equal(await opacity(options),"1");await options.press("Enter");}else await options.tap();
+      const menu=page.getByRole("dialog",{name:"Reply actions"});
+      await menu.getByRole("button",{name:"Edit reply"}).click();
+      await mine.getByRole("textbox",{name:"Reply text"}).fill("Updated scratch reply");
+      await mine.getByRole("button",{name:"Save reply"}).click();
+      await mine.getByText("Updated scratch reply",{exact:true}).waitFor();
+      assert.equal(await thread.getAttribute("open"),"");
+      if(width>=768)await mine.hover();
+      await mine.getByRole("button",{name:"Resolve reply",exact:true}).click();
+      await mine.getByRole("button",{name:"Reopen reply",exact:true}).waitFor();
+      await page.mouse.move(2,2);assert.equal(await opacity(mine.getByRole("button",{name:"Reopen reply"})),"1");
+      await mine.getByRole("button",{name:"Reopen reply"}).click();
+      await mine.getByRole("button",{name:"Resolve reply",exact:true}).waitFor();
+      if(width>=768)await other.hover();
+      await other.getByRole("button",{name:"Reply options"}).click();
+      await menu.getByRole("button",{name:"Edit reply"}).click();
+      await page.getByRole("dialog",{name:"Edit someone else’s reply?"}).getByRole("button",{name:"Cancel"}).click();
+      assert.equal(await other.getByRole("textbox",{name:"Reply text"}).count(),0);
+      await thread.getByRole("textbox",{name:"Write a reply"}).fill("Posted scratch reply");
+      await thread.getByRole("button",{name:"Post reply"}).click();
+      await thread.getByText("Posted scratch reply",{exact:true}).waitFor();
+      assert.equal(await thread.getByRole("textbox",{name:"Write a reply"}).inputValue(),"");
+      const added=thread.locator("[data-commentary-reply]").filter({hasText:"Posted scratch reply"});
+      if(width>=768)await added.hover();
+      await added.getByRole("button",{name:"Reply options"}).click();
+      page.once("dialog",d=>d.accept());
+      await menu.getByRole("button",{name:"Delete reply"}).click();
+      await added.waitFor({state:"detached"});
+      assert.equal(await thread.getAttribute("open"),"");
+      await summary.click();assert.equal(await thread.getAttribute("open"),null);
+      await summary.click();await mine.getByText("Updated scratch reply").waitFor();
+      console.log(width,"reply thread open/close, hover/focus, resolved status, edit, post and delete PASS");
+      await context.close();
+    }
+  } else if (hoverOnly) {
+    for (const width of [390,1280]) {
+      const context=await browser.newContext({viewport:{width,height:900},hasTouch:width<768,isMobile:width<768,reducedMotion:"reduce"});
+      await context.addCookies([{name:"sb-127-auth-token",value:session(editor),url:base}]);
+      const page=await context.newPage();page.setDefaultTimeout(15000);
+      await page.goto(base+"/projects/reader-fixture/commentary/genesis/1");
+      await page.locator("[data-reader-workspace]:not([aria-busy])").waitFor();
+      await page.getByRole("button",{name:"Open commentary for Genesis 1:1",exact:true}).click();
+      const panel=width<768?page.getByRole("dialog",{name:"Commentary"}):page.getByRole("complementary",{name:"Commentary panel"});
+      const card=panel.locator("[data-commentary-card]").first(), menu=card.getByRole("button",{name:"Commentary options"});
+      const controls=card.locator("[data-commentary-card-actions]");
+      const gap=panel.locator("[data-commentary-gap]").nth(1), add=gap.locator("button");
+      await card.waitFor();
+      const opacity=el=>el.evaluate(e=>getComputedStyle(e).opacity);
+      await page.mouse.move(2,2);
+      if(width>=768){
+        assert.equal(await opacity(controls),"0");assert.equal(await opacity(add),"0");
+        const before=await card.boundingBox();
+        await card.hover();assert.equal(await opacity(controls),"1");
+        assert.deepEqual(await card.boundingBox(),before);
+        await menu.click();await page.getByRole("dialog",{name:"Commentary actions"}).waitFor();
+        await page.keyboard.press("Escape");assert.equal(await menu.evaluate(e=>e===document.activeElement),true);
+        await menu.evaluate(e=>e.blur());await page.mouse.move(2,2);
+        await add.focus();assert.equal(await opacity(add),"1");
+        await add.evaluate(e=>e.blur());await gap.hover();assert.equal(await opacity(add),"1");
+      }else{
+        assert.equal(await opacity(controls),"1");assert.equal(await opacity(add),"1");
+      }
+      if(width>=768)await add.click();else await add.tap();
+      const region=panel.getByRole("region",{name:"Add commentary editor"});
+      await region.getByText("Insert between notes 1 and 2",{exact:true}).waitFor();
+      await region.getByRole("button",{name:"Cancel",exact:true}).click();await region.waitFor({state:"hidden"});
+      await panel.getByRole("button",{name:"Add commentary",exact:true}).click();
+      await region.getByText("Insert after the last note",{exact:true}).waitFor();
+      await region.getByRole("button",{name:"Cancel",exact:true}).click();await region.waitFor({state:"hidden"});
+      console.log(width,"hover/focus, touch controls, compact add, positions PASS");
+      await context.close();
+    }
+  } else if (advancedOnly) {
+    for (const [width,height] of [[390,650],[1280,720],[1280,900]]) {
+      const context=await browser.newContext({viewport:{width,height},hasTouch:width<768,reducedMotion:"reduce"});
+      await context.addCookies([{name:"sb-127-auth-token",value:session(editor),url:base}]);
+      const page=await context.newPage();
+      page.setDefaultTimeout(15000);
+      await page.goto(base+"/projects/reader-fixture/commentary/genesis/1");
+      await page.locator("[data-reader-workspace]:not([aria-busy])").waitFor();
+      const verse=page.getByRole("button",{name:"Open commentary for Genesis 1:1",exact:true});
+      await verse.click();
+      const panel=width<768?page.getByRole("dialog",{name:"Commentary"}):page.getByRole("complementary",{name:"Commentary panel"});
+      const beforeNote=panel.getByRole("button",{name:"Add commentary before the first note",exact:true});
+      if(width>=768){await beforeNote.focus();await beforeNote.press("Enter");}else await beforeNote.click();
+      const region=panel.getByRole("region",{name:"Add commentary editor"});
+      await region.getByRole("textbox",{name:"Title"}).fill("Advanced layout "+width+" "+height);
+      await region.getByRole("textbox",{name:"Commentary",exact:true}).fill("Draft with advanced controls.");
+      const advanced=region.locator("summary").filter({hasText:"Advanced"});
+      const scrollY=await page.evaluate(()=>window.scrollY);
+      if(width<768) await advanced.tap();else {await advanced.focus();await advanced.press("Enter");}
+      const type=region.getByRole("combobox",{name:"Type",exact:true});
+      const nativeType=region.locator('select[name="style"]');
+      const end=region.locator('[name="end"]');
+      await type.waitFor();
+      await page.waitForFunction(()=>{const e=document.querySelector('[data-studio-expanded-editor] details[open] [name="end"]');if(!e)return false;const r=e.getBoundingClientRect(), s=e.closest("[data-studio-expanded-editor]").getBoundingClientRect();return r.bottom<=Math.min(s.bottom,innerHeight)+1&&r.top>=s.top;});
+      const geometry=await region.evaluate(el=>{const details=el.querySelector('details:has([name="style"])'),footer=el.querySelector("[data-studio-editor-actions]");return {fields:details.getBoundingClientRect().bottom,footer:footer.getBoundingClientRect().top,position:getComputedStyle(footer).position};});
+      assert(geometry.fields<=geometry.footer,JSON.stringify(geometry));
+      assert.notEqual(geometry.position,"sticky");
+      assert.equal(await page.evaluate(()=>window.scrollY),scrollY,"reader remains in place");
+      if(width>=768){await advanced.press("Tab");assert.equal(await type.evaluate(e=>e===document.activeElement),true);await type.press("Tab");assert.equal(await end.evaluate(e=>e===document.activeElement),true);}
+      await type.click();await page.getByRole("listbox",{name:"Type",exact:true}).getByRole("option",{name:"Boxed",exact:true}).click();if(await end.evaluate(e=>e.tagName==="SELECT")){await region.getByRole("combobox",{name:"Ending verse"}).click();await page.getByRole("listbox",{name:"Ending verse"}).getByRole("option",{name:"2",exact:true}).click();}else await end.fill("2");
+      await advanced.click();await advanced.click();
+      assert.equal(await nativeType.inputValue(),"note");assert.equal(await end.inputValue(),"2");
+      const before=inserts.length;
+      await region.getByRole("button",{name:"Save commentary",exact:true}).click();
+      await region.waitFor({state:"hidden"});
+      assert.equal(inserts.length,before+1);assert.equal(inserts.at(-1).p_style,"note");assert.equal(inserts.at(-1).p_end,2);
+      if(width>=768){await beforeNote.focus();await beforeNote.press("Enter");}else await beforeNote.click();
+      await region.getByRole("textbox",{name:"Commentary",exact:true}).fill("Cancel this draft");
+      await region.locator("summary").filter({hasText:"Advanced"}).click();
+      page.once("dialog",d=>d.accept());
+      await region.getByRole("button",{name:"Cancel",exact:true}).click();
+      await region.waitFor({state:"hidden"});
+      assert.equal(inserts.length,before+1);
+      console.log(width,height,"Advanced fields visible, non-overlapping, keyboard/tap, save and cancel PASS");
+      await context.close();
+    }
+  } else if (boundaryOnly) {
     for (const [width, start] of latePrepend ? [[1280,2]] : [[1280,2],[1280,1],[390,2]]) {
       const context = await browser.newContext({ viewport:{width,height:900}, hasTouch:width<768, reducedMotion:"reduce" });
       await context.addCookies([{name:"sb-127-auth-token",value:session(editor),url:base}]);
@@ -285,7 +492,7 @@ try {
       await context.close();
     }
   } else {
-  if (!focusOnly && !passageLabelsOnly && !editorCleanupOnly) for (const [width, colorScheme] of [[320, "light"], [1280, "dark"]]) {
+  if (!replyOnly && !hoverOnly && !advancedOnly && !focusOnly && !passageLabelsOnly && !editorCleanupOnly) for (const [width, colorScheme] of [[320, "light"], [1280, "dark"]]) {
     const context = await browser.newContext({ viewport: { width, height: 900 }, colorScheme });
     const page = await context.newPage();
     for (const path of ["/help/user-guide", "/read/genesis/1"]) {
@@ -304,6 +511,7 @@ try {
     }
     await context.close();
   }
+  if (!replyOnly && !hoverOnly && !advancedOnly) {
   const route = base + "/projects/" + project.slug + "/commentary/genesis/1";
   for (const [width, id] of [[390, editor], [1280, editor], [1280, viewer]]) {
     const context = await browser.newContext({ viewport: { width, height: 900 }, hasTouch: width < 768, reducedMotion: "reduce", colorScheme: width < 768 ? "light" : "dark" });
@@ -700,7 +908,7 @@ try {
       assert.ok(await editorPane.getByRole("button",{name:"Save commentary"}).isDisabled());
       const currentKey = "drashx:commentary-draft:v1:"+editor+":9:1:new";
       assert.match(await page.evaluate(key=>sessionStorage.getItem(key),currentKey),/At the bottom/);
-      await newPosition.selectOption("102-end");
+      await selectMenuValue(newPosition,"102-end");
       await save(); await saved([102, null]);
       assert.equal(await page.evaluate(key=>sessionStorage.getItem(key),currentKey),null);
       const savedOrder = notes.filter(note => note.verse_id === 1).map(note => note.id);
@@ -715,6 +923,7 @@ try {
     assert.deepEqual(pageErrors,[]);
     console.log(width + "px: full-pane editor, insertion targets, save and draft handling verified");
     await context.close();
+  }
   }
   }
 } finally { await browser?.close(); next.kill(); fixture.closeAllConnections(); fixture.close(); }

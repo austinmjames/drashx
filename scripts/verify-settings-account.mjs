@@ -99,19 +99,25 @@ try {
     executablePath: process.env.CHROMIUM_PATH ?? (await bundled.executablePath()),
     args: bundled.args,
   });
-  for (const width of [390, 1280]) {
+  for (const width of [320, 390, 1280]) {
     reset();
     const page = await browser.newPage({ viewport: { width, height: 850 }, isMobile: width < 768, hasTouch: width < 768 });
     await page.context().addCookies([{ url: base, name: "sb-127-auth-token", value: `base64-${encode(session(false))}` }]);
     await page.goto(base + "/settings");
     const account = page.locator("#account");
     const fields = account.getByLabel("Full name", { exact: true });
-    const password = account.getByRole("button", { name: "Change password", exact: true });
+    const security=page.locator("#security");
+    const password = security.getByRole("button", { name: "Change password", exact: true });
     await fields.waitFor();
     assert.equal(await fields.inputValue(), "Private Reader");
     assert.ok(await account.getByText(email, { exact: true }).isVisible());
-    assert.ok(await password.isVisible());
+    assert.equal(await password.isVisible(),false);
     const tabs=page.getByRole("tablist",{name:"Settings sections"});
+    assert.equal(await tabs.getByRole("tab").count(),4);
+    await page.waitForFunction(width=>document.querySelector('[role=tablist][aria-label="Settings sections"]')?.getAttribute("aria-orientation")===(width>=1024?"vertical":"horizontal"),width);
+    if(width>=1024){const l=await tabs.boundingBox(),r=await page.getByRole("tabpanel",{name:"Account",exact:true}).boundingBox();assert(l&&r&&l.x+l.width<r.x);}
+    await tabs.getByRole("tab",{name:"Security"}).click();assert.ok(await password.isVisible());assert.equal(await fields.isVisible(),false);
+    await tabs.getByRole("tab",{name:"Account"}).click();
     await fields.fill("Unsaved local name");
     await tabs.getByRole("tab",{name:"Help"}).click();
     assert.equal(await fields.isVisible(),false);
@@ -152,23 +158,24 @@ try {
     assert.equal(fullName, "Updated Private Reader");
     await page.waitForFunction(expected => document.querySelector("#account input[name=full_name]")?.value === expected, fullName);
 
+    await tabs.getByRole("tab",{name:"Security"}).click();
     const submitPassword = async (current, next, again) => {
-      await account.getByLabel("Current password", { exact: true }).fill(current);
-      await account.getByLabel("New password", { exact: true }).fill(next);
-      await account.getByLabel("Confirm new password", { exact: true }).fill(again);
+      await security.getByLabel("Current password", { exact: true }).fill(current);
+      await security.getByLabel("New password", { exact: true }).fill(next);
+      await security.getByLabel("Confirm new password", { exact: true }).fill(again);
       await password.evaluate(button => button.scrollIntoView({ block: "center" }));
       await password.click();
     };
     await submitPassword(oldPassword, newPassword, "Fixture-mismatch-491!");
-    await account.getByText("The new passwords don’t match.", { exact: true }).waitFor();
+    await security.getByText("The new passwords don’t match.", { exact: true }).waitFor();
     await page.locator("[data-action-toast][role=alert]").getByText("The new passwords don’t match.", { exact: true }).waitFor();
     assert.deepEqual(credentialChecks, []);
     await submitPassword("not-the-password", newPassword, newPassword);
-    await account.getByText(/Your current password could not be verified/).waitFor();
+    await security.getByText(/Your current password could not be verified/).waitFor();
     assert.deepEqual(credentialChecks, ["not-the-password"]);
     assert.equal(passwordUpdates, 0);
     await submitPassword(oldPassword, newPassword, newPassword);
-    const passwordPending = account.getByRole("button", { name: "Changing password…", exact: true });
+    const passwordPending = security.getByRole("button", { name: "Changing password…", exact: true });
     await passwordPending.waitFor();
     assert.ok(await passwordPending.isDisabled());
     await passwordPending.evaluate(button => button.click());
@@ -176,7 +183,8 @@ try {
     assert.equal(passwordUpdates, 1);
     assert.deepEqual(credentialChecks, ["not-the-password", oldPassword]);
     assert.equal(new URL(page.url()).hash, "#password");
-    assert.ok(await fields.isVisible());
+    assert.equal(await fields.isVisible(),false);
+    await tabs.getByRole("tab",{name:"Account"}).click();assert.ok(await fields.isVisible());
     await page.close();
     console.log(`Private Account segments, profile menu, validation, and password verification passed at ${width}px.`);
   }

@@ -1,6 +1,7 @@
 "use client";
 
-import { Check, FileText, Filter, Link2, ListChecks, Plus, Search, Trash2, X } from "lucide-react";
+import { FileText, Filter, Link2, ListChecks, Plus, Search, Trash2, X } from "lucide-react";
+import { SelectMenu } from "@/app/components/select-menu";
 import { useId, useRef, useState } from "react";
 import { accountButtonClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
 import { ARTICLE_FILTERS, filterExportArticles, type ArticleFilter, type ExportArticle } from "@/lib/export-article-selection";
@@ -23,7 +24,8 @@ export function ExportArticleSelection({articles, excluded, onChange, references
   const [selectedFilter,setSelectedFilter] = useState<ArticleFilter>("all");
   const excludedKeys = new Set(excluded);
   const selected = articles.filter(article=>!excludedKeys.has(article.key));
-  const choices = filterExportArticles(articles,availableFilter,query);
+  const available = articles.filter(article=>excludedKeys.has(article.key));
+  const choices = filterExportArticles(available,availableFilter,query);
   const chosen = filterExportArticles(selected,selectedFilter);
   const remove = (rows:ExportArticle[]) => onChange([...new Set([...excluded,...rows.map(row=>row.key)])]);
 
@@ -38,15 +40,9 @@ export function ExportArticleSelection({articles, excluded, onChange, references
       requestAnimationFrame(()=>{ if (!opener.isConnected) fallback.current?.focus(); });
     }
   }
-  const filter = (name:string, value:ArticleFilter, change:(value:ArticleFilter)=>void) => <label
-    className="flex max-w-full items-center gap-1 rounded-lg border border-border-control bg-canvas ps-2 text-fg-secondary focus-within:ring-2 focus-within:ring-focus-ring">
-    <Filter aria-hidden="true" className="size-4 shrink-0"/>
-    <span className="sr-only">Filter {name} articles</span>
-    <select className="dx-select-filter min-h-11 max-w-full rounded-e-lg bg-transparent text-sm text-fg-primary focus:outline-none"
-      value={value} onChange={event=>change(event.target.value as ArticleFilter)}>
-      {ARTICLE_FILTERS.map(item=><option key={item.value} value={item.value}>{item.label}</option>)}
-    </select>
-  </label>;
+  const filter = (name:string, value:ArticleFilter, change:(value:ArticleFilter)=>void) =>
+    <SelectMenu label={`Filter ${name} articles`} value={value} options={ARTICLE_FILTERS} onChange={change}
+      icon={<Filter aria-hidden="true" className="size-4 shrink-0 text-fg-secondary"/>}/>;
   const label = (article:ExportArticle) => <>
     <span className="min-w-0 flex-1 break-words text-start">
       <span className="block font-medium">{article.title}</span>
@@ -56,7 +52,7 @@ export function ExportArticleSelection({articles, excluded, onChange, references
   </>;
   if (!articles.length) return <p className="text-sm text-fg-secondary">This project doesn’t have any articles yet.</p>;
   return <>
-    <p className="text-xs text-fg-secondary">All articles are selected by default. Only articles that match the export range are printed. References are checked across this project.</p>
+    <p className="text-xs text-fg-secondary">All articles are selected by default. Removed articles return to the picker. Only articles that match the export range are printed. References are checked across this project.</p>
     {!referencesComplete && <p className="text-sm text-fg-secondary">Some references couldn’t be checked. Review links before leaving articles out.</p>}
     <div className="grid min-w-0 items-start gap-3 md:grid-cols-2">
       <section className={panel} aria-labelledby={`${uid}-picker`}>
@@ -69,15 +65,17 @@ export function ExportArticleSelection({articles, excluded, onChange, references
           <input ref={fallback} type="search" value={query} onChange={event=>setQuery(event.target.value)} placeholder="Find an article"
             className="min-h-11 min-w-0 flex-1 bg-transparent text-base text-fg-primary outline-none sm:text-sm"/>
         </label>
-        {choices.length ? <ul className="max-h-[19rem] overflow-y-auto overscroll-contain p-0.5">{choices.map(article=>{
-          const picked = !excludedKeys.has(article.key);
-          return <li key={article.key}><button type="button" aria-pressed={picked} aria-label={`${article.title}, ${article.scope}`}
-            title={picked?"Exclude from PDF":"Include in PDF"} className={`${button} w-full justify-start py-1.5 ${picked?"bg-md-secondary-container text-md-on-secondary-container":""}`}
-            onClick={event=>picked?exclude([article],event.currentTarget):onChange(excluded.filter(key=>key!==article.key))}>
-            {picked ? <Check aria-hidden="true" className="size-4 shrink-0"/> : <Plus aria-hidden="true" className="size-4 shrink-0"/>}
+        {choices.length ? <ul className="max-h-[19rem] overflow-y-auto overscroll-contain p-0.5">{choices.map(article=>
+          <li key={article.key}><button type="button" aria-label={`Add ${article.title}, ${article.scope} to export`}
+            title="Include in PDF" className={`${button} w-full justify-start py-1.5`}
+            onClick={()=>{
+              onChange(excluded.filter(key=>key!==article.key));
+              requestAnimationFrame(()=>fallback.current?.focus({preventScroll:true}));
+            }}>
+            <Plus aria-hidden="true" className="size-4 shrink-0"/>
             {label(article)}
-          </button></li>;
-        })}</ul> : <p className="p-2 text-sm text-fg-secondary">No matching articles.</p>}
+          </button></li>
+        )}</ul> : <p className="p-2 text-sm text-fg-secondary">{available.length?"No matching available articles.":"All articles are selected."}</p>}
       </section>
       <section className={panel} aria-labelledby={`${uid}-selected`}>
         <div className="mb-2 flex min-h-11 flex-wrap items-center justify-between gap-2">

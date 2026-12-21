@@ -1,0 +1,5 @@
+# Compact public reader and Browse headings (#356)
+
+Preserved the PC worktree handoff and rebased the four relevant files on current main. Browse and Section reader use a shared compact title row, meaningful inline icons, and an icon-first Works by section link with accessible name and full 44px target on narrow screens. Public chapter navigation is adjacent to the heading as previous/next chevrons, with rel relationships, title, localized accessible chapter destination and correct canonical href; no duplicate links. Signed-in continuous loading and project article controls unchanged.
+
+Actual optimized local app browser tests at 320/390/1280 in light and dark modes cover Browse root, canonical and tradition book pages, section reader, first/middle/last Genesis chapters including crossing into Exodus; visible focus and touch target, no horizontal overflow, correct reading order and Hebrew RTL. A synthetic Judaism profile verifies Bereishit 50 → Shemot 1 destination naming while preserving the canonical Exodus URL. No hosted changes.

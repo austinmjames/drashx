@@ -1,4 +1,4 @@
-import { PageBackLink, pageBackTitleRowClass } from "@/app/components/page-back-link";
+import { PageBackLink, pageTitleRowClass } from "@/app/components/page-back-link";
 import { StatusNotice } from "@/app/components/status-notice";
 import { Layers } from "lucide-react";
 import type { Metadata } from "next";
@@ -24,10 +24,10 @@ async function SectionWorks() {
   return (
     <main className="mx-auto flex w-full min-w-0 max-w-3xl flex-col gap-6 px-4 py-8 md:px-6">
       <header className="grid gap-2">
-        <BookOpen aria-hidden="true" size={20} strokeWidth={1.5}/>
-        <div className={pageBackTitleRowClass}>
+        <div className={pageTitleRowClass}>
           <PageBackLink href="/browse" label="Back to Browse texts" />
-          <h1 className="font-display text-[28px] font-semibold">Section reader</h1>
+          <BookOpen aria-hidden="true" size={20} strokeWidth={1.5} className="shrink-0 text-fg-secondary" />
+          <h1 className="min-w-0 font-display text-[28px] font-semibold">Section reader</h1>
         </div>
         <p className="text-sm leading-6 text-fg-secondary">Browse editions, tractates, and other reading outlines beyond chapters and verses.</p>
       </header>
