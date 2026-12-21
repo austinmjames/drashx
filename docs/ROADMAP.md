@@ -39,7 +39,7 @@
 [2b][p1] [Planned] #096 (x1): SEO: Search Console verification meta tag (GitHub #143)
 [2b][p2] [Planned] #097 (x1): SEO: Homepage Organization and FAQ structured data (GitHub #144)
 [2b][p2] [Planned] #098 (x1): SEO: Verse permalinks with unique titles and share cards (GitHub #145)
-[2b][p2] [Planned] #099 (x1): SEO: Public changelog for release notes (GitHub #146)
+[2b][p2] [Done:2026-12-16] #099 (x1): SEO: Public changelog for release notes (GitHub #146)
 [2b][p2] [In Progress] #243 (x1): Publish a DrashX release RSS feed GrokBot can update (GitHub #243)
 [2b][p2] [Planned] #100 (x1): SEO: noindex meta on private and auth pages (GitHub #147)
 [2b][p2] [Planned] #101 (x1): SEO: Richer book pages and internal linking (GitHub #148)

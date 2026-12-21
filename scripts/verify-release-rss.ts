@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { XMLParser, XMLValidator } from "fast-xml-parser";
 import { GET } from "../app/changelog/rss.xml/route";
+import { readFileSync } from "node:fs";
 import { publicReleases } from "../data/public-releases";
 import { releaseFeedType, renderReleaseFeed } from "../lib/release-rss";
 import { siteUrl } from "../lib/site-url";
@@ -15,6 +16,9 @@ async function verify() {
   assert.equal(XMLValidator.validate(body), true);
   const { channel } = parser.parse(body).rss;
   assert.equal(channel["atom:link"]["@_href"], new URL("/changelog/rss.xml", siteUrl()).href);
+  const latest = publicReleases[0]?.version ?? "";
+  const packageVersion = (JSON.parse(readFileSync("package.json", "utf8")) as { version: string }).version;
+  assert.equal(packageVersion, latest.replace(/^v/, "") + ".0", "package.json must match the newest public release");
   assert.equal(channel.item.length, publicReleases.length);
   assert.equal(new Set(publicReleases.map(({ version }) => version)).size, publicReleases.length);
   const releases = [...publicReleases].sort((a, b) => b.date.localeCompare(a.date));
