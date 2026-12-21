@@ -2,6 +2,11 @@
 
 Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [ROADMAP.md](ROADMAP.md) and the linked milestone specs. This log separates production releases from work that still needs a release or follow-up. Add entries newest first, with PR links, what changed, and how it was verified. Do not include private deployment credentials or user data.
 
+## December 21, 2026
+
+### Prepared for release
+- Added a public verse of the day page chosen from the committed texts. The same UTC date always opens the same verse, and the page links to that verse in the reader. (#73)
+
 ## December 17, 2026
 
 ### Prepared for release
