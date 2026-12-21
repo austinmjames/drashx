@@ -191,6 +191,34 @@ select:not([multiple]):not([size]):not([data-native-select="custom"])[aria-inval
   overflow-wrap: break-word;
 }
 
+.interlinear-verse {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  column-gap: 0.7em;
+  row-gap: 0.7em;
+}
+
+.interlinear-unit {
+  display: inline-flex;
+  max-width: min(100%, 12rem);
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+}
+
+.interlinear-gloss {
+  margin-top: 0.15rem;
+  max-width: 100%;
+  font-family: var(--font-geist), system-ui, sans-serif;
+  font-size: calc(13px * var(--reader-scale, 1));
+  font-weight: 400;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+
 .scripture-en {
   font-family: var(--font-roboto), system-ui, sans-serif;
   font-size: calc(16px * var(--reader-scale, 1));

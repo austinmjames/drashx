@@ -201,6 +201,10 @@ function ReaderOptionsFields({ chapter, project }: { chapter: ChapterDisplayOpti
           onChoose={edition => { if (edition && prefs.show === "original") updateReaderPrefs({ show: "both" }); }} />
       ) : <p className="mb-4 text-sm text-fg-secondary">No alternate English edition is available for this chapter.</p>)}
 
+      {prefs.show !== "translation" && (
+        <SwitchRow label="Interlinear glosses" checked={prefs.interlinear} onChange={(interlinear) => updateReaderPrefs({ interlinear })} />
+      )}
+
       {chapter?.hasHebrew && prefs.show !== "translation" && <fieldset className="mb-4 min-w-0">
         <legend className="mb-1.5 text-sm font-semibold">Hebrew options</legend>
         <SwitchRow label="Vowels" checked={prefs.vowels} onChange={(vowels) => updateReaderPrefs({ vowels })} />

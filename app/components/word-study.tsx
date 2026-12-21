@@ -24,6 +24,7 @@ import { useOverlayScroll } from "@/app/components/use-overlay-scroll";
 import { useReaderPrefs } from "@/app/components/use-reader-prefs";
 import { displayHebrew } from "@/lib/hebrew-display";
 import { tokenHasEntry, type LexiconToken } from "@/lib/lexicon-types";
+import { chapterTokenKey, compactInterlinearGloss, interlinearWords } from "@/lib/interlinear";
 import { renderedWords } from "@/lib/rendered-words";
 import { formatAffix, grammarLine, studyAffixes, type CardSource } from "@/lib/word-study-card";
 import { segmentSurface, type DisplaySegment } from "@/lib/transliterate";
@@ -63,6 +64,30 @@ const WordStudyContext = createContext<WordStudyApi | null>(null);
 
 const resolvedTokens = new Map<string, LexiconToken[]>();
 const pendingTokens = new Map<string, Promise<LexiconToken[]>>();
+const resolvedChapters = new Map<string, Record<string, LexiconToken[]>>();
+const pendingChapters = new Map<string, Promise<Record<string, LexiconToken[]>>>();
+
+function loadChapterTokenMap(book: string, chapter: number): Promise<Record<string, LexiconToken[]>> {
+  const key = `${book}.${chapter}`;
+  const ready = resolvedChapters.get(key);
+  if (ready) return Promise.resolve(ready);
+  const pending = pendingChapters.get(key);
+  if (pending) return pending;
+  const request = fetch(`/api/read/chapter-tokens/${encodeURIComponent(book)}/${chapter}`)
+    .then(async (response) => {
+      if (!response.ok) throw new Error("Could not load lexicon entries.");
+      const body = (await response.json()) as { verses?: Record<string, LexiconToken[]> };
+      const verses = body.verses ?? {};
+      resolvedChapters.set(key, verses);
+      for (const [osisId, tokens] of Object.entries(verses)) resolvedTokens.set(osisId, tokens);
+      return verses;
+    })
+    .finally(() => {
+      pendingChapters.delete(key);
+    });
+  pendingChapters.set(key, request);
+  return request;
+}
 
 function loadTokens(osisId: string): Promise<LexiconToken[]> {
   const ready = resolvedTokens.get(osisId);
@@ -248,24 +273,83 @@ export function OriginalWords({
 }) {
   const words = renderedWords(original);
   const prefs = useReaderPrefs();
+  const chapterKey = chapterTokenKey(osisId);
+  const tokenBook = chapterKey?.book;
+  const tokenChapter = chapterKey?.chapter;
+  const [chapterTokens, setChapterTokens] = useState<Record<string, LexiconToken[]> | null>(
+    () => (tokenBook && tokenChapter ? resolvedChapters.get(`${tokenBook}.${tokenChapter}`) ?? null : null),
+  );
+  const [glossError, setGlossError] = useState(false);
+
+  useEffect(() => {
+    if (!prefs.interlinear || !tokenBook || !tokenChapter) return;
+    let cancelled = false;
+    loadChapterTokenMap(tokenBook, tokenChapter)
+      .then((verses) => {
+        if (cancelled) return;
+        setGlossError(false);
+        setChapterTokens(verses);
+      })
+      .catch(() => {
+        if (!cancelled) setGlossError(true);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [prefs.interlinear, tokenBook, tokenChapter]);
+
+  if (!prefs.interlinear) {
+    return (
+      <p dir={dir} lang={lang} className={className}>
+        {words.map((word, position) => {
+          const stripped = lang === "he" ? displayHebrew(word, prefs) : word;
+          return (
+            <span key={position}>
+              {position > 0 ? " " : null}
+              <WordButton
+                osisId={osisId}
+                position={position}
+                word={word}
+                shown={stripped.length > 0 ? stripped : word}
+                lang={lang}
+              />
+            </span>
+          );
+        })}
+      </p>
+    );
+  }
+
+  const aligned = interlinearWords(original, chapterTokens?.[osisId] ?? []);
+  const waiting = chapterTokens == null && !glossError;
   return (
-    <p dir={dir} lang={lang} className={className}>
-      {words.map((word, position) => {
-        const stripped = lang === "he" ? displayHebrew(word, prefs) : word;
-        return (
-          <span key={position}>
-            {position > 0 ? " " : null}
-            <WordButton
-              osisId={osisId}
-              position={position}
-              word={word}
-              shown={stripped.length > 0 ? stripped : word}
-              lang={lang}
-            />
-          </span>
-        );
-      })}
-    </p>
+    <div dir={dir} lang={lang} className={className}>
+      <div className="interlinear-verse">
+        {aligned.map((item) => {
+          const stripped = lang === "he" ? displayHebrew(item.word, prefs) : item.word;
+          const gloss = compactInterlinearGloss(item.gloss);
+          return (
+            <span key={item.position} className="interlinear-unit">
+              <WordButton
+                osisId={osisId}
+                position={item.position}
+                word={item.word}
+                shown={stripped.length > 0 ? stripped : item.word}
+                lang={lang}
+              />
+              {waiting ? (
+                <Skeleton className="mt-1 h-3 w-10" />
+              ) : (
+                <span lang="en" dir="ltr" className="interlinear-gloss">
+                  {gloss ?? "No gloss"}
+                </span>
+              )}
+            </span>
+          );
+        })}
+      </div>
+      {glossError ? <p className="mt-1 text-[13px] leading-[1.5] text-fg-secondary">Glosses could not be loaded.</p> : null}
+    </div>
   );
 }
 
