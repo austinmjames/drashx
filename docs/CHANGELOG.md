@@ -2,6 +2,11 @@
 
 Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [ROADMAP.md](ROADMAP.md) and the linked milestone specs. This log separates production releases from work that still needs a release or follow-up. Add entries newest first, with PR links, what changed, and how it was verified. Do not include private deployment credentials or user data.
 
+## December 21, 2026
+
+### Prepared for release
+- Confirmed Search Console ownership for https://www.drashx.com/. The homepage serves the Google verification tag, the sitemap is submitted, and the homepage is indexed. Added a check that the root layout keeps emitting that tag. (#143)
+
 ## December 17, 2026
 
 ### Prepared for release

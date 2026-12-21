@@ -36,7 +36,7 @@
 [2b][p1] [Planned] #093 (x1): SEO: Indexable public profile pages (GitHub #140)
 [2b][p1] [Planned] #094 (x1): SEO: Public commentary pages that can be indexed (GitHub #141)
 [2b][p1] [Planned] #095 (x1): Analytics: GA4 + Vercel Web Analytics/Speed Insights (GitHub #142)
-[2b][p1] [Planned] #096 (x1): SEO: Search Console verification meta tag (GitHub #143)
+[2b][p1] [In Progress] #096 (x1): SEO: Search Console verification meta tag (GitHub #143)
 [2b][p2] [Planned] #097 (x1): SEO: Homepage Organization and FAQ structured data (GitHub #144)
 [2b][p2] [Planned] #098 (x1): SEO: Verse permalinks with unique titles and share cards (GitHub #145)
 [2b][p2] [Planned] #099 (x1): SEO: Public changelog for release notes (GitHub #146)
