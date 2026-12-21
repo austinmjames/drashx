@@ -20,6 +20,7 @@ const pageDates = {
   "/help/user-guide": "2026-12-15",
   "/help/keyboard-shortcuts": "2026-12-15",
   "/read/sections": "2026-12-15",
+  "/read/panels": "2026-12-21",
 } as const;
 const browseLastmod = "2026-12-15";
 const chapterLastmod = "2026-12-15";
