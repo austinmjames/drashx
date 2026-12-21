@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import robots from "../app/robots";
 import { sitemapEntries, sitemapFiles, sitemapIndexResponse, sitemapResponse } from "../lib/sitemap";
 import { LEGAL_DOCUMENTS } from "../lib/legal";
@@ -17,6 +18,7 @@ for (const path of ["/pricing", "/help/user-guide", "/help/keyboard-shortcuts", 
 }
 assert.equal(sitemapIndexResponse().headers.get("Content-Type"), "application/xml; charset=utf-8");
 for (const file of sitemapFiles) assert.equal(sitemapResponse(file).status, 200);
+assert.match(readFileSync("lib/sitemap.ts", "utf8"), /sitemap-commentary\.xml/);
 assert.equal(new Set(paths).size, paths.length, "sitemap paths must be unique");
 assert(paths.includes("/browse/tanakh/torah/genesis"));
 assert(paths.includes("/read/matthew/5"));

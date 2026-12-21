@@ -12,7 +12,7 @@ import { accountSecondaryButtonClass } from "@/app/components/account-fields";
 const menuItem = "flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-start text-sm font-medium hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring";
 type NoteEditor = Omit<ComponentProps<typeof StudioEditor>, "children" | "open" | "hideTrigger" | "onDismiss">;
 
-export function CommentaryCard({ id, orderId, avatar, heading, body, replies, deleteAction, editor, opinionHref }: {
+export function CommentaryCard({ id, orderId, avatar, heading, body, replies, deleteAction, editor, opinionHref, publishControls }: {
   id: string;
   orderId: number;
   avatar: ReactNode;
@@ -23,6 +23,7 @@ export function CommentaryCard({ id, orderId, avatar, heading, body, replies, de
   editor?: NoteEditor;
   /** Only set when 2nd Opinion ships and this note/project is eligible. */
   opinionHref?: string;
+  publishControls?: ReactNode;
 }) {
   const [open, setOpen] = useState(false);
   const [confirmEdit, setConfirmEdit] = useState(false);
@@ -124,6 +125,7 @@ export function CommentaryCard({ id, orderId, avatar, heading, body, replies, de
       setEditing(false);
       requestAnimationFrame(() => focusInCommentaryPane(control.current));
     }} /> : body}
+    {publishControls}
     {replies}
   </article>;
 }

@@ -51,7 +51,8 @@ function xmlResponse(body: string) {
 }
 
 export function sitemapIndexResponse() {
-  return xmlResponse(`<sitemapindex xmlns="${namespace}">\n${sitemapFiles.map(file =>
+  const files = [...sitemapFiles, "/sitemap-commentary.xml"];
+  return xmlResponse(`<sitemapindex xmlns="${namespace}">\n${files.map(file =>
     `  <sitemap><loc>${xml(absoluteUrl(file))}</loc></sitemap>`).join("\n")}\n</sitemapindex>\n`);
 }
 

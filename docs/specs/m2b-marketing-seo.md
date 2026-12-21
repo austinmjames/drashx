@@ -102,6 +102,12 @@ Added Dec 12, 2026 (Austin). After core functionality is in (R1–R6).
 - Possible add-ons: a one-time "print this book" export purchase instead of a subscription; a team or congregation plan covering many projects.
 
 
+## #094 — Public commentary pages
+
+`[2b][p1] [In Progress] #094 (x1): SEO: Public commentary pages that can be indexed (GitHub #141)`
+
+The project owner can publish one commentary note or introduction. The public page is read-only, uses `/commentary/[project-slug]/[book]/[chapter]/[slug]`, and stays hidden until that publication. Replies and unpublished project writing are not included. The matching public chapter page links the published item, and the commentary sitemap lists it.
+
 ## #243 — Public release RSS
 
 GrokBot can propose one concise entry in `data/public-releases.ts` through the normal reviewed release workflow. Use only verified production changes and public copy; never copy the engineering changelog or private ticket details. Use an unused stable, URL-safe version ID, ISO date (`YYYY-MM-DD`), display date, plain-text title and summary, and short highlights. Add the newest entry first. The public changelog and RSS are rendered from this file; neither a draft nor a branch publishes a release. Check the feed entry and its changelog anchor on the verified build. Do not enable any separate social posting.
