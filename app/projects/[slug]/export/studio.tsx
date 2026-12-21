@@ -21,6 +21,7 @@ import { displayExportBook, type ExportBookCoverage } from "@/lib/export-book-pi
 import { type ReaderNaming } from "@/lib/reader-names";
 import { legacyExportCredits, parseExportCredits } from "@/lib/export-credits";
 import type { ReactNode } from "react";
+import { LockedProControl } from "@/app/components/locked-pro-control";
 
 const input = "min-h-11 w-full min-w-0 rounded-lg border border-border-control bg-surface px-3 py-2 text-sm text-fg-primary focus-visible:outline-2 focus-visible:outline-focus-ring";
 const button = `${accountSecondaryButtonClass} disabled:opacity-55`;
@@ -61,9 +62,9 @@ function ExportSection({label, icon: Icon, detail, open, onToggle, children}:{
 }
 type Preview = { url?: string; filename?: string; count: number; warning?: string; notices: string[]; settings: string };
 
-export function ExportStudio({options, books, projectNumbering, taxonomy, coverage, readerNaming, canEdit, endpoint, articlePicker}: {
+export function ExportStudio({options, books, projectNumbering, taxonomy, coverage, readerNaming, canEdit, endpoint, articlePicker, complimentaryPro = false}: {
   options:ExportOptions; books:(ExportBook & {slug:string})[]; projectNumbering:VerseNumbering;
-  taxonomy:BookChoiceNode[]; coverage:ExportBookCoverage|null; readerNaming:ReaderNaming; canEdit:boolean; endpoint:string; articlePicker?:{rows:ExportArticle[];referencesComplete:boolean}|null;
+  taxonomy:BookChoiceNode[]; coverage:ExportBookCoverage|null; readerNaming:ReaderNaming; canEdit:boolean; endpoint:string; articlePicker?:{rows:ExportArticle[];referencesComplete:boolean}|null; complimentaryPro?:boolean;
 }) {
   const numberingId = useId();
   const [values,setValues] = useState(options);
@@ -211,6 +212,7 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
               <SelectMenu fullWidth label="Commentary columns" value={String(values.commentaryColumns)}
                 options={[{value:"1",label:"One"},{value:"2",label:"Two"}]} onChange={value=>set("commentaryColumns",Number(value) as 1|2)}/>
             </div>}
+            <div className="flex min-h-11 items-center"><LockedProControl label="Cover template" complimentaryPro={complimentaryPro} layout="button" /></div>
             {(values.translation||values.commentary||values.front||values.back)&&<div className={field}><span>Footnote columns</span>
               <SelectMenu fullWidth label="Footnote columns" value={String(values.footnoteColumns)}
                 options={[{value:"1",label:"One"},{value:"2",label:"Two"}]} onChange={value=>set("footnoteColumns",Number(value) as 1|2)}/>

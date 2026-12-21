@@ -19,7 +19,7 @@
 [2][p2] [In Progress] #039 (x1): Material 3 redesign across published routes (replaces the iOS black-and-white refresh)
 [2][p2] [In Progress] #083 (x1): Review Material 3 and remove redundant UI every 20 main merges
 [2][p2] [Backlog] #050 (x1): Store mobile and desktop settings separately
-[2][p2] [In Progress] #052 (x1): Show locked Pro controls to free users
+[2][p2] [Done:2026-12-21] #052 (x1): Show locked Pro controls to free users
 [2][p3] [Backlog] #053 (x1): Word card tabs for info and references
 [2][p3] [Backlog] #054 (x1): View all notifications history page
 [2][p3] [In Progress] #056 (x1): About, organization, website, and bookstore

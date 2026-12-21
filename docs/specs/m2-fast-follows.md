@@ -117,6 +117,8 @@ These were not separate items in the previous roadmap. Each one is backlog.
 
 **Shipped preview.** Each project has one compact Pro disclosure and one plan link, with working translation editing and PDF export distinguished from planned features. Availability follows current project permissions. Per-control gating and checkout have not shipped.
 
+**Shipped controls.** Planned Pro controls for revision history, the cover template, and priority support stay visible and locked. Free users who open one see that Pro is not available yet and that current tools stay usable. Complimentary Pro owners see that the feature is planned. Translation editing and current PDF export stay available. There is no payment flow.
+
 ## #053 — Word card tabs for info and references
 
 `[2][p3] [Backlog] #053 (x1): Word card tabs for info and references`

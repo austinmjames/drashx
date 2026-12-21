@@ -12,6 +12,7 @@ import { loadAccountShell } from "@/lib/account-shell";
 import { parseExportBookCoverage } from "@/lib/export-book-picker";
 import { defaultsForExport, parseExportOptions } from "@/lib/project-export-options";
 import { ExportStudio } from "./studio";
+import { hasComplimentaryProjectPro } from "@/lib/project-plan";
 
 export const metadata: Metadata = { title:"PDF export · DrashX", robots:{index:false,follow:false} };
 
@@ -57,6 +58,7 @@ async function ProjectExport({params}: {params: Promise<{slug: string}>}) {
     </div>
     {access.books.length ? <ExportStudio options={typeof saved === "string" ? defaults : saved} books={access.books}
       coverage={coverage} readerNaming={account.readerNaming} projectNumbering={access.numbering} taxonomy={access.taxonomy}
-      articlePicker={articlePicker} canEdit={access.canEdit} endpoint={`/projects/${slug}/export/pdf`}/> : <p>No books are available to export yet.</p>}
+      articlePicker={articlePicker} canEdit={access.canEdit} endpoint={`/projects/${slug}/export/pdf`}
+      complimentaryPro={hasComplimentaryProjectPro(access.user, access.project.owner_id, access.role)}/> : <p>No books are available to export yet.</p>}
   </main>;
 }
