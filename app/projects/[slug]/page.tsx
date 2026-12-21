@@ -222,6 +222,7 @@ async function ProjectDetail({
         <section id="project-settings" aria-labelledby="project-settings-heading" className="grid min-w-0 scroll-mt-24 gap-4">
           <h2 id="project-settings-heading" className="text-lg font-medium">Settings</h2>
           {isOwner&&directory.badgesReady&&<ProjectBadgeSettings slug={project.slug} saved={badge}/>}
+          <p className="text-sm"><Link href={`/projects/${slug}/back-translation`} className="font-medium text-md-primary">Open back-translation workspace</Link></p>
           <div className="rounded-2xl bg-md-surface-container p-4">
           <div className="grid min-w-0 gap-5 sm:grid-cols-2">
             {translationSettings && <TranslationSettings slug={slug} settings={translationSettings} owner={isOwner} result={query.translation} />}
