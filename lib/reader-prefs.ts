@@ -25,6 +25,8 @@ export type ReaderPrefs = {
   originalFontStep: FontStep | null;
   vowels: boolean;
   cantillation: boolean;
+  /** Show the stored gloss under each original-language word. */
+  interlinear: boolean;
 };
 
 export const DEFAULT_READER_PREFS: ReaderPrefs = {
@@ -35,6 +37,7 @@ export const DEFAULT_READER_PREFS: ReaderPrefs = {
   originalFontStep: null,
   vowels: true,
   cantillation: true,
+  interlinear: false,
 };
 
 const THEMES = new Set<ThemePreference>(["light", "dark", "system"]);
@@ -65,6 +68,7 @@ function parsePrefs(raw: string | null, legacyShow: string | null): ReaderPrefs 
     originalFontStep: isFontStep(record.originalFontStep) ? record.originalFontStep : null,
     vowels: typeof record.vowels === "boolean" ? record.vowels : DEFAULT_READER_PREFS.vowels,
     cantillation: typeof record.cantillation === "boolean" ? record.cantillation : DEFAULT_READER_PREFS.cantillation,
+    interlinear: typeof record.interlinear === "boolean" ? record.interlinear : DEFAULT_READER_PREFS.interlinear,
   };
 }
 
@@ -133,14 +137,19 @@ export function parseReaderPrefsInput(value: unknown): ReaderPrefs | null {
   if (!value || typeof value !== "object" || Array.isArray(value)) return null;
   const row = value as Record<string, unknown>;
   const keys = Object.keys(DEFAULT_READER_PREFS);
-  if (Object.keys(row).length !== keys.length || !keys.every((key) => Object.prototype.hasOwnProperty.call(row, key))) return null;
+  const legacyKeys = keys.filter((key) => key !== "interlinear");
+  const present = Object.keys(row);
+  const legacyOnly = present.length === legacyKeys.length && legacyKeys.every((key) => Object.prototype.hasOwnProperty.call(row, key));
+  const complete = present.length === keys.length && keys.every((key) => Object.prototype.hasOwnProperty.call(row, key));
+  if (!legacyOnly && !complete) return null;
   if (!THEMES.has(row.theme as ThemePreference)
     || !LAYOUTS.has(row.layout as ReaderLayout)
     || !SHOWS.has(row.show as ReaderShow)
     || !isFontStep(row.fontStep)
     || (row.originalFontStep !== null && !isFontStep(row.originalFontStep))
     || typeof row.vowels !== "boolean"
-    || typeof row.cantillation !== "boolean") return null;
+    || typeof row.cantillation !== "boolean"
+    || (complete && typeof row.interlinear !== "boolean")) return null;
   return {
     theme: row.theme as ThemePreference,
     layout: row.layout as ReaderLayout,
@@ -149,6 +158,7 @@ export function parseReaderPrefsInput(value: unknown): ReaderPrefs | null {
     originalFontStep: row.originalFontStep,
     vowels: row.vowels,
     cantillation: row.cantillation,
+    interlinear: complete ? row.interlinear === true : false,
   };
 }
 

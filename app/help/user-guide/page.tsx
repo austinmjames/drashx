@@ -25,7 +25,7 @@ const sections = [
     icon: ScanText,
     steps: [
       "Read Hebrew or Greek alongside the English translation. Your selected religion in Profile changes reader labels, not the texts or the passages: Judaism uses Tanakh and names like Bereishit; Christianity uses Old Testament and Genesis; otherwise you see Hebrew Bible and Genesis.",
-      "Scroll up or down to keep reading. When you’re not typing, the search field shows the chapter at the top of the reader. Reader options are in the top bar. Choose your languages and layout first. Hebrew options appear only while Hebrew is displayed. Compare translation shows another available English edition without changing your project or saved edits.",
+      "Scroll up or down to keep reading. When you’re not typing, the search field shows the chapter at the top of the reader. Reader options are in the top bar. Choose your languages and layout first. Interlinear glosses can sit under each original-language word. Hebrew options appear only while Hebrew is displayed. Compare translation shows another available English edition without changing your project or saved edits.",
       "Tap or click a word in the original text to open its study card. When data is available, the card gives the transliteration, grammatical details, and a definition. On a phone it opens from the bottom of the screen.",
       "Choose References on the word card to see indexed verse matches from the same language. Switch between Original and Translation, choose Load more references if available, or open a verse without leaving your current project. Reference snippets use the public translation.",
     ],
