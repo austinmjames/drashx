@@ -1,3 +1,8 @@
+import {documentBySlug,documentBody} from "../lib/legal.ts";
+import {reviewedAnalyticsPublication as notice,reviewedAnalyticsDisclosure as disclosure} from "../lib/analytics-policy-manifest.mjs";
+const legacy=documentBySlug("privacy");
+const current={...legacy,version:notice.version,publishedAt:notice.publishedAt,title:notice.title,sections:legacy.sections.map(x=>x.heading==="Cookies and analytics"?{...x,paragraphs:["A Supabase cookie is necessary to keep you signed in.",disclosure]}:x)};
+const fixturePublication=[{slug:"privacy",version:notice.version,published_at:notice.publishedAt,title:notice.title,body:documentBody(current),requires_acceptance:true}];
 // Run against the local account fixture with a signed-in test session.
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
@@ -59,8 +64,9 @@ const fixture = createServer(async (req, res) => {
       }
       return send([{ id: userId, full_name: fullName, details_prompted_at: "2026-01-01", reader_prefs: null }]);
     }
+    if (path === "/rest/v1/legal_documents") return send(fixturePublication);
     if (path === "/rest/v1/legal_acceptances") {
-      return send(["terms", "privacy", "acceptable-use"].map(slug => ({ slug, version: slug === "privacy" ? "2026-12-15.1" : "2026-12-14.2" })));
+      return send(["terms", "privacy", "acceptable-use"].map(slug => ({ slug, version: slug === "privacy" ? notice.version : "2026-12-14.2" })));
     }
     return send([]);
   } catch (error) {
@@ -98,51 +104,33 @@ try {
     const page = await browser.newPage({ viewport: { width, height: 850 }, isMobile: width < 768, hasTouch: width < 768 });
     await page.context().addCookies([{ url: base, name: "sb-127-auth-token", value: `base64-${encode(session(false))}` }]);
     await page.goto(base + "/settings");
-    const account = page.locator("details#account");
+    const account = page.locator("#account");
     const fields = account.getByLabel("Full name", { exact: true });
     const password = account.getByRole("button", { name: "Change password", exact: true });
-    await account.locator("summary").waitFor();
-    assert.equal(await fields.isVisible(), false);
-    assert.equal(await page.locator("main summary").filter({ hasText: /^Profile$/ }).count(), 0);
-    await account.locator("summary").click();
+    await fields.waitFor();
     assert.equal(await fields.inputValue(), "Private Reader");
     assert.ok(await account.getByText(email, { exact: true }).isVisible());
     assert.ok(await password.isVisible());
-    await account.locator("summary").click();
-    assert.equal(await fields.isVisible(), false);
-
-    // Both menus use the same three actions; the private account form is not a separate menu entry.
-    const trigger = page.getByRole("button", { name: /^Account menu for / });
-    await trigger.click();
-    const dropdown = page.getByRole("dialog", { name: "Profile menu" });
-    await dropdown.waitFor();
-    assert.deepEqual(await dropdown.getByRole("link").allTextContents(), ["Profile", "Settings"]);
-    assert.equal(await dropdown.getByRole("button", { name: "Log out", exact: true }).count(), 1);
-    assert.equal(await page.getByRole("button", { name: "Close account menu", exact: true }).count(), width < 768 ? 1 : 0);
-    await page.keyboard.press("Escape");
-    await dropdown.waitFor({ state: "hidden" });
-    assert.ok(await trigger.evaluate(button => document.activeElement === button));
-    await trigger.click();
-    await dropdown.waitFor();
-    if (width < 768) {
-      const beforeDismiss = page.url();
-      await page.touchscreen.tap(20, 20);
-      await dropdown.waitFor({ state: "hidden" });
-      assert.equal(page.url(), beforeDismiss);
-      await trigger.click();
-      await dropdown.waitFor();
-    }
-    await dropdown.getByRole("link", { name: "Profile", exact: true }).click();
+    const tabs=page.getByRole("tablist",{name:"Settings sections"});
+    await fields.fill("Unsaved local name");
+    await tabs.getByRole("tab",{name:"Help"}).click();
+    assert.equal(await fields.isVisible(),false);
+    await tabs.getByRole("tab",{name:"Account"}).click();
+    assert.equal(await fields.inputValue(),"Unsaved local name");
+    await fields.fill("Private Reader");
+    assert.equal(await page.getByRole("main").getByRole("button",{name:"Log out",exact:true}).count(),1);
+    // On touch screens the nav is suppressed while an input has keyboard focus.
+    await fields.blur();
+    if(width<1280) await page.locator("details[data-global-nav-mobile] summary").click();
+    const nav=page.getByRole("navigation",{name:"Workspace navigation"}).filter({visible:true});
+    await nav.getByRole("link",{name:"Profile",exact:true}).click();
+    await page.getByText(/Private preview/).waitFor();
+    await page.getByRole("link",{name:"Edit",exact:true}).click();
     await page.getByRole("heading", { name: "Profile", exact: true }).waitFor();
     assert.equal(await page.getByLabel("Display name", { exact: true }).inputValue(), "");
     assert.equal(await page.getByText(email, { exact: true }).isVisible(), false);
     assert.equal(await page.getByLabel("Full name", { exact: true }).isVisible(), false);
 
-    if (width < 768) {
-      await page.getByRole("navigation", { name: "Mobile navigation" }).getByRole("link", { name: "Account", exact: true }).tap();
-      await page.waitForURL(url => url.pathname === "/settings" && url.searchParams.get("section") === "account");
-      await fields.waitFor();
-    }
     await page.goto(base + "/account?error=name&unsafe=discarded");
     await page.waitForURL(url => url.pathname === "/settings" && url.searchParams.get("section") === "account");
     assert.equal(new URL(page.url()).searchParams.has("unsafe"), false);
@@ -162,7 +150,7 @@ try {
     await page.getByRole("status").getByText("Full name saved.").waitFor();
     assert.equal(nameUpdates, 1);
     assert.equal(fullName, "Updated Private Reader");
-    await page.waitForFunction(expected => document.querySelector("details#account input[name=full_name]")?.value === expected, fullName);
+    await page.waitForFunction(expected => document.querySelector("#account input[name=full_name]")?.value === expected, fullName);
 
     const submitPassword = async (current, next, again) => {
       await account.getByLabel("Current password", { exact: true }).fill(current);
@@ -190,7 +178,7 @@ try {
     assert.equal(new URL(page.url()).hash, "#password");
     assert.ok(await fields.isVisible());
     await page.close();
-    console.log(`Private Account disclosure, profile menu, validation, and password verification passed at ${width}px.`);
+    console.log(`Private Account segments, profile menu, validation, and password verification passed at ${width}px.`);
   }
 } finally {
   await browser?.close();

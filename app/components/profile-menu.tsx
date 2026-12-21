@@ -95,14 +95,14 @@ export function ProfileMenu({ fullName, email, rail = false, compact = false }: 
 
   const actions = (
     <div className="flex flex-col py-1">
-      <GuardedWorkspaceLink href="/profile" className={itemClass} onNavigate={close}>
+      <GuardedWorkspaceLink href="/profile/view" className={itemClass} onNavigate={close}>
         <User className="size-4" strokeWidth={1.5} aria-hidden />
         Profile
       </GuardedWorkspaceLink>
-      <GuardedWorkspaceLink href="/settings" className={itemClass} onNavigate={close}>
+      {!rail && <GuardedWorkspaceLink href="/settings" className={itemClass} onNavigate={close}>
         <SlidersHorizontal className="size-4" strokeWidth={1.5} aria-hidden />
         Settings
-      </GuardedWorkspaceLink>
+      </GuardedWorkspaceLink>}
       <form action="/auth/sign-out" method="post" onSubmit={event => {
         if (!confirmWorkspaceNavigation()) { event.preventDefault(); return; }
         clearCommentaryDraftsOnSignOut();

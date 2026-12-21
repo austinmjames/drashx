@@ -82,7 +82,7 @@ export async function saveProfileDraft(form:FormData) {
   const result = privacy?.version === legacyPrivacyVersion && profileColumnUnavailable(saved.error,"publication_privacy_version")
     ? await write(fields) : saved;
   if(result.error || !result.data) return fail(result.error?.code==="23505"?"handle":"save");
-  redirect("/profile?saved=1");
+  redirect("/profile/view?saved=1");
 }
 
 
@@ -91,5 +91,5 @@ export async function unpublishProfile() {
   if(!supabase||!user)redirect("/login?next=/profile");
   const {error}=await supabase.from("public_profile_drafts").update({published:false,publication_consent_at:null}).eq("user_id",user.id);
   if(error)fail("unpublish");
-  redirect("/profile?unpublished=1");
+  redirect("/profile/view?unpublished=1");
 }

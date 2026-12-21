@@ -75,7 +75,7 @@ try {
       assert.equal(await publicPage.locator("main article").textContent(), settingsText);
       await publicPage.close();
     }
-    await page.locator("main summary").getByText("Need Help", { exact: true }).click();
+    await page.getByRole("tab",{name:"Help",exact:true}).click();
     await page.getByRole("link", { name: "Keyboard shortcuts", exact: true }).click();
     await page.getByRole("heading", { name: "Keyboard Shortcut Guide" }).waitFor();
     await page.getByRole("heading", { name: "Word study", exact: true }).waitFor();

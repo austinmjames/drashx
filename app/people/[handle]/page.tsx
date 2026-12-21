@@ -1,16 +1,28 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { Pencil } from "lucide-react";
+import { currentUser } from "@/lib/supabase/server";
+import { RedirectSuccessToast } from "@/app/components/action-toast";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { supabaseEnv } from "@/lib/supabase/env";
-import { isPublishedProfile, publishedPreview } from "@/lib/public-profile";
+import { isPublishedProfile, publishedPreview, publicProfileHref } from "@/lib/public-profile";
 import { ProfileCard } from "@/app/profile/profile-card";
 import { Skeleton } from "@/app/components/skeleton";
 
 export const metadata: Metadata={title:"Public profile · DrashX",robots:{index:false,follow:true}};
 
-async function PublicProfile({params}:{params:Promise<{handle:string}>}) {
+async function OwnerEdit({handle,saved}:{handle:string;saved:boolean}){
+  const {supabase,user}=await currentUser();
+  if(!supabase||!user)return null;
+  // Match the signed-in owner's own consented handle, never a caller-supplied user id.
+  const own=await supabase.from("public_profile_drafts").select("handle,published,publication_consent_at").eq("user_id",user.id).maybeSingle();
+  if(own.error||!own.data||publicProfileHref(own.data)!==`/people/${encodeURIComponent(handle)}`)return null;
+  return <div className="flex justify-end pb-2">{saved&&<RedirectSuccessToast message="Profile saved." parameter="saved"/>}<Link href="/profile" prefetch={false} className="inline-flex min-h-11 items-center gap-2 rounded-full px-3 text-sm font-medium text-md-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><Pencil className="size-4" aria-hidden="true"/>Edit</Link></div>;
+}
+async function PublicProfile({params,searchParams}:{params:Promise<{handle:string}>;searchParams:Promise<{saved?:string}>}) {
   const {handle}=await params;
   if(!/^[a-z][a-z0-9-]{2,29}$/.test(handle))notFound();
   await connection();
@@ -19,7 +31,7 @@ async function PublicProfile({params}:{params:Promise<{handle:string}>}) {
   if(!db)notFound();
   const {data,error}=await db.rpc("read_public_profile",{p_handle:handle});
   if(error||!isPublishedProfile(data))notFound();
-  return <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8 sm:px-6"><ProfileCard preview={publishedPreview(data)} publicHeading/></main>;
+  return <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8 sm:px-6"><Suspense fallback={null}><OwnerEdit handle={handle} saved={(await searchParams).saved==="1"}/></Suspense><ProfileCard preview={publishedPreview(data)} publicHeading/></main>;
 }
 
 export default function Page(props:Parameters<typeof PublicProfile>[0]){
