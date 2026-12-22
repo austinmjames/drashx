@@ -7,12 +7,12 @@ import { JsonLd } from "./components/json-ld";
 import { accountButtonClass, accountSecondaryButtonClass } from "./components/account-fields";
 import { NotConfigured } from "./components/not-configured";
 import { Skeleton } from "./components/skeleton";
-import { homeDescription, organizationData, publicMetadata, websiteData } from "@/lib/public-seo";
+import { homeDescription, homeTitle, homeShareAlt, homeShareImage, organizationData, publicMetadata, websiteData } from "@/lib/public-seo";
 import { currentProjectResume, currentReaderResumeHref } from "@/lib/project-resume";
 import { supabaseEnv } from "@/lib/supabase/env";
 import { currentUser } from "@/lib/supabase/server";
 
-export const metadata = publicMetadata("DrashX | Read and write Bible commentary", homeDescription, "/");
+export const metadata = publicMetadata(homeTitle, homeDescription, "/", homeShareImage, homeShareAlt);
 
 const faq = [
   { question:"What is DrashX?", answer:"DrashX is a Bible-study workspace for reading Scripture, writing verse-by-verse commentary, and editing English translations in your own projects." },

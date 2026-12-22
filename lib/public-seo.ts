@@ -7,7 +7,10 @@ import { siteUrl } from "@/lib/site-url";
 import { traditionPathForBook, type TraditionView } from "@/lib/tradition-browse";
 import { readerBookName } from "@/lib/reader-names";
 
-export const homeDescription = "Read the Hebrew Tanakh and Greek New Testament alongside English translations, and write collaborative Bible commentary.";
+export const homeTitle = "DrashX | Bible Research & Collaborative Commentary";
+export const homeDescription = "Research Scripture in Hebrew and Greek, collaborate on verse-by-verse commentary, refine translations, and export print-ready manuscripts.";
+export const homeShareImage = "/share/home-v3.png";
+export const homeShareAlt = "DrashX: Turn your biblical notes into publishable books. Research, collaborate, and export.";
 export const readerImage = "/share/card.png";
 
 export function absoluteUrl(path: string): string {
