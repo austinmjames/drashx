@@ -1,0 +1,11 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+const article=readFileSync("app/projects/[slug]/articles/article-actions.tsx","utf8");
+assert.match(article,/aria-busy=\{active==="up"\|\|undefined\}/);
+assert.match(article,/aria-busy=\{active==="down"\|\|undefined\}/);
+assert.match(article,/<button ref=\{confirmButton\}[^>]*aria-busy=\{active==="delete"\|\|undefined\}[^>]*onClick=\{\(\)=>act\("delete"\)\}/);
+assert.doesNotMatch(article,/<button ref=\{trigger\}[^>]*aria-busy/);
+assert.match(article,/if\(!pending&&!running.current\)close\(\)/);
+assert.match(article,/if\(confirm&&error&&!pending\)confirmButton.current\?\.focus/);
+assert.match(article,/finally\{running.current=false;setActive\(null\);\}/);
+console.log("Scoped pending aria-busy checks passed");

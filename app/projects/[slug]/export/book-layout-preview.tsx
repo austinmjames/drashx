@@ -144,7 +144,7 @@ export function BookLayoutPreview(props: BookLayoutPreviewProps) {
     <div className="flex items-center justify-center gap-2" role="group" aria-label="Preview pages">
       <button type="button" aria-label="Previous spread" aria-disabled={index === 0} className={control}
         onClick={() => turn(-1)}>
-        <ChevronLeft aria-hidden="true" className="size-4" />
+        <ChevronLeft aria-hidden="true" className="size-4 rtl:rotate-180" />
       </button>
       <p role="status" className="min-w-0 flex-1 text-center text-xs leading-snug text-fg-secondary">
         <span className="block font-semibold text-fg-primary">{spreadLabels[spread]} · pages {leftPage}–{rightPage}</span>
@@ -153,7 +153,7 @@ export function BookLayoutPreview(props: BookLayoutPreviewProps) {
       </p>
       <button type="button" aria-label="Next spread" aria-disabled={index === spreads.length - 1} className={control}
         onClick={() => turn(1)}>
-        <ChevronRight aria-hidden="true" className="size-4" />
+        <ChevronRight aria-hidden="true" className="size-4 rtl:rotate-180" />
       </button>
     </div>
   </figure>;

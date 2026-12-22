@@ -11,6 +11,7 @@ const prefs = {
   theme: "dark", layout: "stacked", show: "both", fontStep: 2,
   originalFontStep: null, vowels: true, cantillation: false,
 };
+const coverage={showCommentary:true,showTranslation:true,commentaryColor:"default",translationColor:"default"};
 const rows = new Map([[other, { id: other, reader_prefs: { ...prefs, theme: "light" }, full_name: "Other" }]]);
 const encode = (value) => Buffer.from(JSON.stringify(value)).toString("base64url");
 const expiresAt = Math.floor(Date.now() / 1000) + 3600;
@@ -95,7 +96,14 @@ try {
   const loaded = await request("GET");
   assert.equal(loaded.status, 200);
   assert.match(loaded.headers.get("cache-control"), /no-store/);
-  assert.deepEqual(await loaded.json(), { readerPrefs: { ...prefs, fontStep: 3 } });
+  assert.deepEqual(await loaded.json(), { readerPrefs: { ...prefs, fontStep: 3,coverage } });
+  const custom={...coverage,showCommentary:false,translationColor:"gold"};
+  assert.equal((await request("PUT",{body:{...prefs,coverage:custom}})).status,200);
+  assert.equal((await request("PUT",{body:{...prefs,coverage:{...custom,commentaryColor:"gold"}}})).status,400);
+  assert.equal((await request("PUT",{body:{...prefs,coverage:{...custom,translationColor:"url(bad)"}}})).status,400);
+  // Cached older clients must not erase newer coverage selections.
+  assert.equal((await request("PUT",{body:{...prefs,fontStep:4}})).status,200);
+  assert.deepEqual(await (await request("GET")).json(),{readerPrefs:{...prefs,fontStep:4,coverage:custom}});
   assert.equal(rows.get(owner).full_name, "Keep this name");
   assert.equal(rows.get(other).reader_prefs.theme, "light");
   console.log("Account settings HTTP checks passed.");

@@ -135,18 +135,21 @@ function WordReferences({ osis, position, project, naming = "neutral", numbering
 
         </>
       )}
-      {page?.next != null && <button type="button" disabled={loading} onClick={more}
+      {page?.next != null && !failed && <button type="button" disabled={loading} onClick={more}
             className="min-h-11 w-fit rounded-full px-3 font-semibold text-md-primary focus-visible:outline-2 focus-visible:outline-focus-ring">
             {loading ? "Loading references…" : "Load more references"}
           </button>}
       {loading && !page ? <p role="status" className="text-fg-secondary">Loading references…</p> : null}
-      {failed ? <div>
-        <StatusNotice tone="error">References could not be loaded.</StatusNotice>
-        {!page && <button type="button" className="min-h-11 px-2 text-md-primary" onClick={() => {
-          setFailed(false);
-          setLoading(true);
-          setAttempt(previous => previous + 1);
-        }}>Try again</button>}
+      {failed ? <div className="grid gap-1">
+        <StatusNotice tone="error">{page ? "More references could not be loaded." : "References could not be loaded."}</StatusNotice>
+        <button type="button" disabled={loading}
+          className="min-h-11 w-fit rounded-full px-3 font-semibold text-md-primary focus-visible:outline-2 focus-visible:outline-focus-ring disabled:opacity-45"
+          onClick={() => {
+            if (page?.next != null) { void more(); return; }
+            setFailed(false);
+            setLoading(true);
+            setAttempt(previous => previous + 1);
+          }}>Try again</button>
       </div> : null}
       {page && !page.indexed ? <p className="text-fg-secondary">This word has no indexed references yet.</p> : null}
       {page?.indexed && page.matches.length === 0 && !page.next ? <p className="text-fg-secondary">No matches in the indexed text.</p> : null}

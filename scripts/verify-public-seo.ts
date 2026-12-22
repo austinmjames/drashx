@@ -27,10 +27,12 @@ assert.equal(paths.filter((path) => /^\/read\/[^/]+\/\d+$/.test(path)).length, p
 
 const rules = robots().rules;
 const { disallow } = Array.isArray(rules) ? rules[0] : rules;
-assert(Array.isArray(disallow) && disallow.includes("/projects") && disallow.includes("/invite"));
-assert(!paths.some((path) => Array.isArray(disallow) && disallow.some((privatePath) =>
-  path === privatePath || path.startsWith(`${privatePath}/`),
-)));
+assert(Array.isArray(disallow) && disallow.includes("/projects/") && disallow.includes("/invite/"));
+const blocked = (url: string) => disallow.some(rule => rule.endsWith("$") ? url === rule.slice(0, -1) : url.startsWith(rule));
+assert(!paths.some(blocked), "sitemap pages must be crawlable under actual robots prefix rules");
+for (const url of ["/p", "/p/example", "/p?x=y", "/admin", "/admin/support", "/profile/view", "/review?mode=mentions"]) assert(blocked(url), url);
+for (const url of ["/pricing", "/people/sample", "/apple-icon.png", "/login", "/register"]) assert(!blocked(url), url);
+
 
 const genesis = chapterSeo("Gen", "01");
 assert.equal(genesis?.path, "/read/genesis/1");

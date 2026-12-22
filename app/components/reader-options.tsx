@@ -10,6 +10,7 @@ import { PublicTranslationSelector } from "@/app/components/public-translation-c
 import { useChapterDisplayOptions, type ChapterDisplayOptions } from "@/app/components/reader-display-options";
 import { useOverlayScroll } from "@/app/components/use-overlay-scroll";
 import { useReaderPrefs } from "@/app/components/use-reader-prefs";
+import { COVERAGE_COLORS,COVERAGE_LABELS,chooseCoverageColor,resolveCoverageColor,type CoverageLane,type ReaderCoveragePrefs } from "@/lib/reader-coverage";
 import { FONT_STEP_LABELS, updateReaderPrefs, type FontStep } from "@/lib/reader-prefs";
 
 const control =
@@ -227,6 +228,16 @@ function ReaderOptionsFields({ chapter, project }: { chapter: ChapterDisplayOpti
         <StepControl label="Translation size" step={prefs.fontStep} onChange={(fontStep) => updateReaderPrefs({ fontStep })} />
       ) : null}
 
+      {project&&<fieldset className="mb-4 min-w-0">
+        <legend className="mb-2 text-sm font-semibold">Project coverage</legend>
+        <p className="mb-3 text-[13px] leading-[1.5] text-fg-secondary">Continuous margin lines show saved work. Gaps show untouched verses.</p>
+        <SwitchRow label="Commentary coverage" checked={prefs.coverage.showCommentary}
+          onChange={showCommentary=>updateReaderPrefs({coverage:{...prefs.coverage,showCommentary}})} />
+        {prefs.coverage.showCommentary&&<CoverageSwatches lane="commentary" prefs={prefs.coverage}/>}
+        <SwitchRow label="Edited translation coverage" checked={prefs.coverage.showTranslation}
+          onChange={showTranslation=>updateReaderPrefs({coverage:{...prefs.coverage,showTranslation}})} />
+        {prefs.coverage.showTranslation&&<CoverageSwatches lane="translation" prefs={prefs.coverage}/>}
+      </fieldset>}
       <Choice
         label="Theme"
         value={prefs.theme}
@@ -239,6 +250,26 @@ function ReaderOptionsFields({ chapter, project }: { chapter: ChapterDisplayOpti
       />
     </div>
   );
+}
+
+function CoverageSwatches({lane,prefs}:{lane:CoverageLane;prefs:ReaderCoveragePrefs}){
+  const heading=lane==="commentary"?"Commentary color":"Translation color";
+  const selected=lane==="commentary"?prefs.commentaryColor:prefs.translationColor;
+  return <div role="group" aria-label={heading} className="mb-3">
+    <div className="flex items-center justify-between gap-2">
+      <p className="text-xs text-fg-secondary">{heading} · {selected==="default"?COVERAGE_LABELS[resolveCoverageColor(lane,selected)]:COVERAGE_LABELS[selected]}</p>
+      <button type="button" aria-label={heading+": Default"} aria-pressed={selected==="default"}
+        onClick={()=>updateReaderPrefs({coverage:chooseCoverageColor(prefs,lane,"default")})}
+        className={`min-h-11 rounded-full px-3 text-xs font-semibold focus-visible:outline-2 focus-visible:outline-focus-ring ${selected==="default"?"bg-md-secondary-container text-md-on-secondary-container":"text-md-primary hover:bg-md-surface-high"}`}>Default</button>
+    </div>
+    <div className="flex min-w-0 flex-wrap items-center gap-1">
+      {COVERAGE_COLORS.map(color=><button key={color} type="button" aria-label={heading+": "+COVERAGE_LABELS[color]} aria-pressed={selected===color}
+        title={COVERAGE_LABELS[color]} onClick={()=>updateReaderPrefs({coverage:chooseCoverageColor(prefs,lane,color)})}
+        className="grid size-11 shrink-0 place-items-center rounded-full hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring">
+        <span data-coverage-color={color} className={`dx-coverage-swatch grid size-6 place-items-center rounded-full ${selected===color?"ring-2 ring-focus-ring ring-offset-2 ring-offset-md-dialog":""}`} aria-hidden="true"/>
+      </button>)}
+    </div>
+  </div>;
 }
 
 function StepControl({

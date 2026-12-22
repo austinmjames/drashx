@@ -21,10 +21,16 @@ export const currentReaderProjectDirectory = cache(async (): Promise<{ projects:
   const { data: projects } = await supabase.from("projects").select("id,slug,title")
     .in("id", membership.map(({ project_id }) => project_id)).order("title").order("slug");
   const ids = projects?.map(p => p.id) ?? [];
-  const [{ data }, badges] = ids.length ? await Promise.all([
+  const [{ data }, badges, attention] = ids.length ? await Promise.all([
     supabase.from("project_verse_numbering").select("project_id,numbering").in("project_id", ids),
     supabase.from("project_badges").select("project_id,shape,fill,symbol,ink,letter").in("project_id", ids),
-  ]) : [{ data: [] }, { data: [], error: null }];
+    supabase.rpc("personal_review_project_attention"),
+  ]) : [{ data: [] }, { data: [], error: null }, { data: [], error: null }];
+  const counts = new Map<number,number>();
+  if (!attention.error && Array.isArray(attention.data)) for (const row of attention.data) {
+    const id=Number(row.project_id),n=Number(row.attention);
+    if(ids.includes(id)&&Number.isSafeInteger(n)&&n>=0)counts.set(id,n);
+  }
   const numbering = new Map((data ?? []).map(row => [row.project_id, parseVerseNumbering(row.numbering)]));
   const appearance = new Map<number, ProjectBadgeStyle>();
   for (const row of badges.data ?? []) {
@@ -35,6 +41,7 @@ export const currentReaderProjectDirectory = cache(async (): Promise<{ projects:
     projects: (projects ?? []).map(({ id, slug, title }) => ({
       slug: String(slug), numbering: numbering.get(id) ?? "hebrew", title: String(title),
       role: String(roles.get(id) ?? "viewer"), badge: appearance.get(id),
+      reviewAttention: attention.error ? undefined : counts.get(id) ?? 0,
     })),
     badgesReady: ids.length > 0 && !badges.error,
   };

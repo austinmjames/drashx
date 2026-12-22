@@ -9,6 +9,7 @@ import {
 } from "@/lib/analytics-preference-store";
 import { analyticsNoticeVersion, publicAnalyticsPage, type AnalyticsChoice } from "@/lib/analytics-privacy";
 import { accountSecondaryButtonClass } from "./account-fields";
+import { StatusNotice } from "./status-notice";
 
 const pendingSnapshot = (): AnalyticsChoiceSnapshot | null => null;
 function useAnalyticsPreference() {
@@ -64,7 +65,7 @@ export function AnalyticsConsent() {
     <AnalyticsChoices onChoose={next => {
       setError(setAnalyticsChoice(next) ? "" : "Your choice couldn’t be saved. Analytics is off.");
     }}/>
-    {error && <p role="status" className="text-sm text-fg-secondary">{error}</p>}
+    {error && <StatusNotice tone="error">{error}</StatusNotice>}
   </aside>;
 }
 
@@ -97,7 +98,7 @@ export function AnalyticsPreferences({row=false}:{row?:boolean} = {}) {
         if (setAnalyticsChoice(next)) dialog.current?.close();
         else setError("Your preference couldn’t be saved. Analytics is off in this tab.");
       }}/>}
-      {error && <p role="status" className="mt-2 text-sm text-fg-secondary">{error}</p>}
+      {error && <div className="mt-2"><StatusNotice tone="error">{error}</StatusNotice></div>}
     </dialog>
   </>;
 }

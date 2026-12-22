@@ -6,7 +6,7 @@ import { projectTranslationBaseLabel, readProjectTranslationSettings, workingTra
 import { loadAccountShell } from "@/lib/account-shell";
 import { readerBookName } from "@/lib/reader-names";
 import { readProjectVerseNumbering } from "@/lib/project-verse-numbering";
-import { MentionTextarea } from "./mention-textarea";
+import { ReplyComposer } from "./reply-composer";
 import { parseMentionTargets, type MentionTarget } from "@/lib/personal-review";
 import { projectVerseLabel, resolvesEnglishNumbering, type VerseNumbering } from "@/lib/verse-numbering";
 import Link from "next/link";
@@ -21,7 +21,7 @@ import { introHref, introList, legacyIntroFallback, fitsScope } from "./introduc
 import { projectResumeCookie } from "@/lib/project-resume";
 import { projectPassageHref } from "@/lib/project-passage";
 import { parseVerseQuery } from "@/lib/reader-types";
-import { ChevronDown, FilePenLine, MessageCircle, Save, Send, Trash2, UserRound } from "lucide-react";
+import { ChevronDown, FilePenLine, MessageCircle, Save, Trash2, UserRound } from "lucide-react";
 import { accountButtonClass, accountControlClass, accountSecondaryButtonClass, ProfileInitials } from "@/app/components/account-fields";
 import { Fragment, type ReactNode } from "react";
 import { notFound } from "next/navigation";
@@ -189,11 +189,13 @@ function Footnotes({ notes, anchor }: { notes: Footnote[]; anchor: string }) {
   )}</ol>;
 }
 
+type ChapterCoverage = import("@/lib/reader-coverage").ChapterCoverage;
+
 export type ChapterQuery = { created?:string; error?:string; edit?:string; verse?:string; v?:string; intro?:string; commentary?:string; reply?:string; reviewReturn?:string; resume?:string };
 type ChapterContent = {
   projectId:number;
   chapter:ReaderChapter;numbering:VerseNumbering;highlight:VerseHighlight|null;selection:ReaderSelection|null;
-  panels:Record<string,ReactNode>;english:Record<string,ReactNode>;verseStart:Record<string,ReactNode>;
+  panels:Record<string,ReactNode>;coverage:ChapterCoverage;english:Record<string,ReactNode>;verseStart:Record<string,ReactNode>;
   introductionPanel?:IntroductionPanelData;fallbackIntro?:ReactNode;notice:string|null;cookie:string;
 };
 export async function loadProjectChapterContent(route:CommentaryRoute, query:ChapterQuery={}):Promise<ChapterContent> {
@@ -213,7 +215,7 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
     const panels = Object.fromEntries(loaded.verses.map(row => [row.osisId,
       <p key={row.osisId} className="text-sm text-fg-secondary">Commentary and translation editing are not available for this chapter yet.</p>,
     ]));
-    return {projectId:project.id,chapter:loaded,numbering,highlight,selection,panels,english:{},verseStart:{},
+    return {projectId:project.id,chapter:loaded,numbering,highlight,selection,panels,coverage:{},english:{},verseStart:{},
       introductionPanel:undefined,fallbackIntro:undefined,notice:error??null,cookie:projectResumeCookie(user.id)};
 
   }
@@ -253,6 +255,7 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
   const loadedError = [projectIntro, bookIntro, chapterIntro, comments, translations, translationsNotes, portions].some((result) => result?.error) || (articles.error && !fallback);
   const avatarIds = new Map<string, string>((profiles.data ?? []).map((profile: { user_id: string; initials: string }) => [profile.user_id, profile.initials]));
   const panels: Record<string, ReactNode> = {};
+  const coverage: ChapterCoverage = {};
   const englishNodes: Record<string, ReactNode> = {};
   const verseStart: Record<string, ReactNode> = {};
   for (const verse of loaded.verses) {
@@ -268,6 +271,7 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
     const section = sections?.data?.find((row) => row.title === verse.parashah);
     const portion = portions?.data?.find((row) => row.section_id === section?.id) ?? null;
     const entries = ((comments?.data ?? []) as unknown as Entry[]).filter((entry) => entry.verse_id === verseId);
+    if (verseId) coverage[verse.osisId] = { verseId, commentaryCount: entries.length, edited: projectEnglish?.is_edited === true };
     const endChoices = alternate ? loaded.verses.filter(row => row.number >= verse.number).map(row => ({value: row.number, label: verseLabel(row.number)})) : undefined;
     const targetReference = `${displayTitle} ${verseLabel(verse.number)}`;
     const canReorder = canReorderProjectCommentary(access, entries.map(entry => entry.author_id), user.id);
@@ -310,10 +314,7 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
             </ul>}
             {access.allows("add_replies") && <StudioActionForm action={studio} reset className="mt-1">
               <StudioFields verse={verseId} entry={entry.id} op="comment" />
-              <div className="flex min-w-0 items-end gap-1.5">
-                <div className="min-w-0 flex-1">{mentionCandidates.length?<MentionTextarea label="Write a reply" placeholder="Write a reply…" candidates={mentionCandidates}/>:<textarea aria-label="Write a reply" name="comment" rows={2} required maxLength={4000} placeholder="Write a reply…" className={`${accountControlClass} resize-y py-2 text-sm`} />}</div>
-                <button type="submit" aria-label="Post reply" title="Post reply" className={`${accountButtonClass} size-11 shrink-0 px-0`}><Send aria-hidden="true" className="size-4" /></button>
-              </div>
+              <ReplyComposer candidates={mentionCandidates} />
             </StudioActionForm>}
           </details>} /> };
       })} />}
@@ -339,12 +340,6 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
         targetReference={targetReference} label={`Edit translation for ${targetReference}`}>
         {translation}
       </StudioEditor> : translation}
-      {projectEnglish?.is_edited === true && (
-        <span data-edited-translation role="note" aria-label="Edited translation" title="This translation was edited in this project."
-          className="w-fit rounded-full bg-md-secondary-container px-2 py-0.5 text-xs font-medium text-md-on-secondary-container">
-          Edited
-        </span>
-      )}
       <Footnotes notes={notes} anchor={verse.osisId} />
     </div>;
   }
@@ -367,6 +362,6 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
       <Intro intro={chapterIntro?.data??null} action={notesForm} kind="chapter" label="Chapter introduction" canEdit={canEdit} project={route.slug} />
     </div>
   </details>:undefined;
-  return {projectId:project.id,chapter:loaded,numbering,highlight:parsed,selection,panels,english:englishNodes,verseStart,
+  return {projectId:project.id,chapter:loaded,numbering,highlight:parsed,selection,panels,coverage,english:englishNodes,verseStart,
     introductionPanel,fallbackIntro,notice:error||(loadedError?"Some project content could not be loaded.":null),cookie:projectResumeCookie(user.id)};
 }

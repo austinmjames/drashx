@@ -15,8 +15,8 @@ const userId = "00000000-0000-4000-8000-000000000101";
 const email = "private-reader@example.test";
 const oldPassword = "Fixture-current-159!";
 const newPassword = "Fixture-replacement-761!";
-let fullName, credentialChecks, passwordUpdates, nameUpdates;
-const reset = () => { fullName = "Private Reader"; credentialChecks = []; passwordUpdates = 0; nameUpdates = 0; };
+let fullName, revision, credentialChecks, passwordUpdates, nameUpdates;
+const reset = () => { fullName = "Private Reader"; revision = "2026-01-01T00:00:00.000Z"; credentialChecks = []; passwordUpdates = 0; nameUpdates = 0; };
 reset();
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 const expires = Math.floor(Date.now() / 1000) + 3600;
@@ -27,7 +27,7 @@ const session = verified => ({
   user: { id: userId, email, aud: "authenticated", role: "authenticated", app_metadata: {}, user_metadata: {}, created_at: "2026-01-01" },
 });
 const fixture = createServer(async (req, res) => {
-  const path = new URL(req.url, "http://localhost").pathname;
+  const request = new URL(req.url, "http://localhost"), path = request.pathname;
   const chunks = [];
   for await (const chunk of req) chunks.push(chunk);
   const body = chunks.length ? JSON.parse(Buffer.concat(chunks)) : {};
@@ -54,15 +54,17 @@ const fixture = createServer(async (req, res) => {
       return send(session(false).user);
     }
     if (path === "/rest/v1/profiles") {
-      if (req.method === "POST" && typeof body.full_name === "string") {
-        assert.equal(body.id, userId);
+      if (req.method === "PATCH" && typeof body.full_name === "string") {
+        assert.equal(request.searchParams.get("id"), "eq."+userId);
+        if(request.searchParams.get("updated_at")!=="eq."+revision || request.searchParams.get("full_name")!=="eq."+fullName)return send([]);
         assert.equal(body.public_name, undefined);
         nameUpdates++;
         await wait(700);
         fullName = body.full_name;
-        return send(null, 201);
+        revision = new Date(Date.parse(revision)+1000).toISOString();
+        return send([{full_name:fullName,updated_at:revision}]);
       }
-      return send([{ id: userId, full_name: fullName, details_prompted_at: "2026-01-01", reader_prefs: null }]);
+      return send([{ id: userId, full_name: fullName, updated_at:revision, details_prompted_at: "2026-01-01", reader_prefs: null }]);
     }
     if (path === "/rest/v1/legal_documents") return send(fixturePublication);
     if (path === "/rest/v1/legal_acceptances") {
@@ -106,10 +108,12 @@ try {
     await page.goto(base + "/settings");
     const account = page.locator("#account");
     const fields = account.getByLabel("Full name", { exact: true });
+    const pencil = account.getByRole("button",{name:"Edit full name",exact:true});
     const security=page.locator("#security");
     const password = security.getByRole("button", { name: "Change password", exact: true });
-    await fields.waitFor();
-    assert.equal(await fields.inputValue(), "Private Reader");
+    await pencil.waitFor();
+    assert.equal(await fields.count(), 0);
+    assert.ok(await account.getByText("Private Reader",{exact:true}).isVisible());
     assert.ok(await account.getByText(email, { exact: true }).isVisible());
     assert.equal(await password.isVisible(),false);
     const tabs=page.getByRole("tablist",{name:"Settings sections"});
@@ -118,15 +122,13 @@ try {
     if(width>=1024){const l=await tabs.boundingBox(),r=await page.getByRole("tabpanel",{name:"Account",exact:true}).boundingBox();assert(l&&r&&l.x+l.width<r.x);}
     await tabs.getByRole("tab",{name:"Security"}).click();assert.ok(await password.isVisible());assert.equal(await fields.isVisible(),false);
     await tabs.getByRole("tab",{name:"Account"}).click();
-    await fields.fill("Unsaved local name");
+    await pencil.click();await fields.fill("Unsaved local name");
     await tabs.getByRole("tab",{name:"Help"}).click();
     assert.equal(await fields.isVisible(),false);
     await tabs.getByRole("tab",{name:"Account"}).click();
-    assert.equal(await fields.inputValue(),"Unsaved local name");
-    await fields.fill("Private Reader");
+    await pencil.waitFor();assert.ok(await account.getByText("Unsaved local name",{exact:true}).isVisible());
+    await account.getByRole("button",{name:"Undo full name change",exact:true}).click();await account.getByText("Private Reader",{exact:true}).waitFor();assert.equal(fullName,"Private Reader");assert.equal(nameUpdates,2);
     assert.equal(await page.getByRole("main").getByRole("button",{name:"Log out",exact:true}).count(),1);
-    // On touch screens the nav is suppressed while an input has keyboard focus.
-    await fields.blur();
     const workspace=page.getByRole("navigation",{name:"Workspace navigation"}).filter({visible:true});
     if(width<1280) await workspace.getByRole("button",{name:"More"}).click();
     const nav=width<1280?page.getByRole("navigation",{name:"More navigation"}):workspace;
@@ -143,21 +145,19 @@ try {
     assert.equal(new URL(page.url()).searchParams.has("unsafe"), false);
     await account.getByText("Enter your full name.", { exact: true }).waitFor();
 
-    await fields.fill("   ");
-    await account.getByRole("button", { name: "Save full name" }).click();
-    await page.locator("[data-action-toast][role=alert]").getByText("Enter your full name.", { exact: true }).waitFor();
-    await account.getByText("Enter your full name.", { exact: true }).waitFor();
+    await page.goto(base+"/settings");
+    await pencil.click();await fields.fill("   ");
+    await account.getByRole("button", { name: "Done editing full name" }).click();
+    await account.getByRole("alert").getByText("Enter your full name.", { exact: true }).waitFor();
     assert.equal(fullName, "Private Reader");
     await fields.fill("Updated Private Reader");
-    await account.getByRole("button", { name: "Save full name" }).click();
-    const namePending = account.getByRole("button", { name: "Saving name…", exact: true });
-    await namePending.waitFor();
-    assert.ok(await namePending.isDisabled());
-    await namePending.evaluate(button => button.click());
-    await page.getByRole("status").getByText("Full name saved.").waitFor();
-    assert.equal(nameUpdates, 1);
+    const done=account.getByRole("button",{name:"Done editing full name"});
+    await done.click();await account.getByRole("status").getByText("Saving…").waitFor();
+    assert.ok(await done.isDisabled());await done.evaluate(button=>button.click());
+    await account.getByRole("status").getByText("Full name saved.").waitFor();
+    assert.equal(nameUpdates, 3);
     assert.equal(fullName, "Updated Private Reader");
-    await page.waitForFunction(expected => document.querySelector("#account input[name=full_name]")?.value === expected, fullName);
+    await pencil.waitFor();await account.getByText(fullName,{exact:true}).waitFor();
 
     await tabs.getByRole("tab",{name:"Security"}).click();
     const submitPassword = async (current, next, again) => {
@@ -185,7 +185,7 @@ try {
     assert.deepEqual(credentialChecks, ["not-the-password", oldPassword]);
     assert.equal(new URL(page.url()).hash, "#password");
     assert.equal(await fields.isVisible(),false);
-    await tabs.getByRole("tab",{name:"Account"}).click();assert.ok(await fields.isVisible());
+    await tabs.getByRole("tab",{name:"Account"}).click();await pencil.waitFor();assert.equal(await fields.count(),0);
     await page.close();
     console.log(`Private Account segments, profile menu, validation, and password verification passed at ${width}px.`);
   }

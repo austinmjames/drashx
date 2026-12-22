@@ -13,6 +13,7 @@ import { BookOpen, ChevronDown, Download, Eye, FileText, Languages, PanelsTopLef
 import { accountButtonClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
 import { HelpPopover } from "@/app/components/help-popover";
 import { showActionToast } from "@/app/components/action-toast";
+import { StatusNotice } from "@/app/components/status-notice";
 import { Skeleton } from "@/app/components/skeleton";
 import { KDP_HARDCOVER_TRIMS } from "@/lib/print";
 import { exportLastChapter, VERSE_NUMBERINGS, verseNumberingName, type VerseNumbering } from "@/lib/verse-numbering";
@@ -98,8 +99,8 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
     const controller = new AbortController();
     requestRef.current = controller;
     function fail(text: string) {
+      // Single inline error surface avoids duplicating persistent error toast + inline text (#429 / #332).
       setMessage(text);
-      if (intent === "save") showActionToast(text, "error");
     }
     try {
       const response = await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({intent,options:values}),signal:controller.signal});
@@ -238,7 +239,7 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
         <button type="button" className={primary} disabled={!!pending||!validContent||!validRange||!validCredits} onClick={()=>void request("preview")}><Eye size={16} aria-hidden/>{pending==="preview"?"Building preview…":"Build preview"}</button>
         {canEdit && <button type="button" className={button} disabled={!!pending||!validContent||!validRange||!validCredits} onClick={()=>void request("save")}><Save size={16} aria-hidden/>{pending==="save"?"Saving defaults…":"Save defaults"}</button>}
       </div>
-      {message && <p aria-live="polite" className="text-sm text-fg-secondary">{message}</p>}
+      {message && <StatusNotice tone="error">{message}</StatusNotice>}
     </section>
     <section aria-labelledby="export-preview" className="min-w-0 self-start rounded-2xl border border-border-subtle bg-surface p-4 xl:sticky xl:top-[calc(var(--site-header-height,5rem)+1rem)]" aria-busy={pending==="preview"}>
       <h2 id="export-preview" className="mb-4 text-xl font-semibold">PDF preview</h2>

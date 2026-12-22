@@ -1,0 +1,17 @@
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {inviteAccountSwitchPath} from "../lib/invite-sign-out";
+const token="a".repeat(64);
+const path="/invite/"+token;
+assert.equal(inviteAccountSwitchPath(path),path);
+for(const unsafe of ["//evil.test","/\\evil.test","/invite/a","/invite/"+token+"/other","/invite/"+token+"?next=//evil.test","/settings","https://evil.test/invite/"+token])assert.equal(inviteAccountSwitchPath(unsafe),null);
+const route=readFileSync("app/auth/sign-out/route.ts","utf8");
+assert.match(route,/form\?\.has\("inviteNext"\)&&!invite/);
+assert.match(route,/signOut\(\{scope:"local"\}\)/);
+assert.match(route,/target.searchParams.set\("next",invite\)/);
+assert.match(route,/NextResponse.redirect\(target,303\)/);
+const form=readFileSync("app/invite/[token]/switch-account-form.tsx","utf8");
+assert.match(form,/confirmWorkspaceNavigation\(\)/);
+assert.match(form,/clearCommentaryDraftsOnSignOut\(\)/);
+assert.match(form,/disabled=\{pending\}/);
+console.log("Invitation switch is scoped to local sign-out and a single safe invitation.");

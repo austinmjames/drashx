@@ -2,6 +2,11 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
+  --coverage-blue: #647b9b;
+  --coverage-slate: #777e89;
+  --coverage-teal: #608980;
+  --coverage-violet: #816e99;
+  --coverage-gold: #927b47;
   --bg-canvas: #faf9ff;
   --bg-rail: #eeeff7;
   --bg-surface: #ffffff;
@@ -42,6 +47,11 @@
 }
 
 .dark {
+  --coverage-blue: #768eae;
+  --coverage-slate: #8a94a5;
+  --coverage-teal: #6ca495;
+  --coverage-violet: #a38bb8;
+  --coverage-gold: #b49b61;
   --bg-canvas: #12131a;
   --bg-rail: #21252e;
   --bg-surface: #1c2029;
@@ -172,6 +182,16 @@ select:not([multiple]):not([size]):not([data-native-select="custom"])[aria-inval
     appearance: auto;
     background-image: none;
     padding-inline-end: 0.625rem;
+  }
+}
+
+/* The writing workspace already divides the viewport between Scripture and
+   commentary. Do not center a narrow reading-only measure inside that pane.
+   Keep the focused/public reader's comfortable measure, and cap very wide
+   workspaces rather than letting every verse span an ultrawide monitor. */
+@media (min-width: 768px) {
+  [data-reader-workspace][data-project-panel-open="true"] [data-reader-content][data-reader-layout="stacked"] {
+    max-inline-size: min(100%, 124ch);
   }
 }
 
@@ -457,6 +477,10 @@ body:not(:has(:is(.dx-project-layout:not([hidden], [hidden] *, [style*="display:
   outline: none;
 }
 
+/* Do not reserve a hidden scrollbar gutter in the icon rail: the icons
+   must remain aligned with the project badge and edge control. */
+[data-project-navigation="wide"] nav.dx-scroll { scrollbar-gutter:auto; }
+
 /* The rail favors quieter labels without reducing icon contrast. */
 .dx-nav-label {
   color: var(--text-secondary);
@@ -592,4 +616,20 @@ body:not(:has(:is(.dx-project-layout:not([hidden], [hidden] *, [style*="display:
   /* The reader sheet covers the header; expose only its own project menu. */
   body:has([data-studio-sheet-active]) [data-project-context="mobile"] { visibility: hidden; }
   .studio-commentary-sheet:has([data-studio-expanded-editor]:not([hidden], [hidden] *)) [data-studio-project-context] { visibility: hidden; }
+}
+
+/* Coverage uses separate leading-gutter lanes without adding height or card chrome. */
+[data-coverage-color="blue"] { --coverage-ink: var(--coverage-blue); }
+[data-coverage-color="slate"] { --coverage-ink: var(--coverage-slate); }
+[data-coverage-color="teal"] { --coverage-ink: var(--coverage-teal); }
+[data-coverage-color="violet"] { --coverage-ink: var(--coverage-violet); }
+[data-coverage-color="gold"] { --coverage-ink: var(--coverage-gold); }
+.dx-verse-coverage-rail { position: absolute; inset-block: 0; inline-size: 2px; background: var(--coverage-ink); pointer-events: none; }
+.dx-verse-coverage-commentary { inset-inline-start: -10px; }
+.dx-verse-coverage-translation { inset-inline-start: -5px; }
+.dx-coverage-swatch { background: var(--coverage-ink); }
+@media (forced-colors: active) {
+  .dx-verse-coverage-commentary { background: CanvasText; forced-color-adjust: none; }
+  .dx-verse-coverage-translation { inline-size: 3px; background: transparent; border-inline: 1px solid CanvasText; forced-color-adjust: none; }
+  .dx-coverage-swatch { border: 1px solid CanvasText; }
 }

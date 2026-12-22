@@ -2,7 +2,7 @@
 
 Core reader, word cards, commentary, project collaboration, and the header notification center.
 
-Releases ship in this order. Each one is usable on its own. Later items depend on the schema and the pages named under them. The database and the print rules are described in [ARCHITECTURE.md](ARCHITECTURE.md).
+Releases ship in this order. Each one is usable on its own. Later items depend on the schema and the pages named under them. The database and the print rules are described in [ARCHITECTURE.md](../ARCHITECTURE.md).
 
 Roles on a project are owner, editor, and viewer. An invite can grant Edit (`editor`) or View (`viewer`). It cannot grant owner.
 
@@ -555,7 +555,7 @@ These were not separate items in the previous roadmap. Each one is backlog.
 
 `[1][p2] [Backlog] #041 (x1): Mute Hebrew prefixes and suffixes on cards`
 
-**Scope.** Update word card component styling so Hebrew prefixes and suffixes render in a muted color (such as gray) to visually separate them from the root word, while keeping bold font weight on the English transliteration.
+**Scope.** Use regular-weight pointed Hebrew throughout the word-card heading to protect vowel readability. Distinguish prefix/suffix using an accessible muted tone and the stem using stronger foreground contrast. Preserve Unicode combining marks, RTL and explicit structure descriptions. Use readable contrast-led transliteration. See the [one-page style guide](../STYLE-GUIDE.md) and GitHub #24/#23.
 
 ## #043 — Render default translation before fallbacks
 

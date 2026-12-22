@@ -7,6 +7,7 @@ import { readProjectVerseNumbering } from "@/lib/project-verse-numbering";
 import { projectPassageHref } from "@/lib/project-passage";
 import { referenceHref } from "@/lib/references";
 import { displayedVerseAddresses, projectVerseLabel, type VerseNumbering } from "@/lib/verse-numbering";
+import { findParashahMatches, parashahSearchHit } from "@/lib/parashah-search";
 import { rankSearch, resolveSearchQuery, searchTypes, type SearchHit, type SearchType } from "@/lib/site-search";
 
 const reply = (results: SearchHit[], status = 200) => Response.json({results},{status,headers:{"Cache-Control":"private, no-store","X-Robots-Tag":"noindex","Vary":"Cookie"}});
@@ -40,7 +41,9 @@ export async function POST(request: Request) {
   }
   if (type==="all" || type==="verse") {
     const typed=typedProjectReference(q,numbering);
-    if (typed) {
+    const portions=typed?.reference.chapter?{primary:[],secondary:[]}:findParashahMatches(q);
+    results.push(...portions.primary.map(row=>parashahSearchHit(row,project,numbering)));
+    if (typed && !portions.primary.length) {
       const {reference,targets,explicitHebrew} = typed;
       const book=findCatalogBook(reference.slug);
       if (book) for (const [index,target] of targets.entries()) {
@@ -57,11 +60,12 @@ export async function POST(request: Request) {
             : referenceHref(target),
           detail:sample?.translation.slice(0,180)});
       }
-    } else for (const verse of searchPublicVerseText(q)) {
+    } else if (!portions.primary.length) for (const verse of searchPublicVerseText(q)) {
       const book = findCatalogBook(verse.book);
       const displayReference = book ? projectVerseLabel(numbering,book.osis,{chapter:verse.chapter,verse:verse.verse}) : undefined;
       results.push({...verse,kind:"verse",displayReference,href:chapterDestination(project,verse.book,verse.chapter,verse.verse)});
     }
+    results.push(...portions.secondary.map(row=>parashahSearchHit(row,project,numbering)));
   }
   const writing = Boolean(project && ["all","article","commentary"].includes(type));
   const people = type==="all" || type==="users";

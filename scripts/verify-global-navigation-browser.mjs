@@ -32,7 +32,7 @@ let profileWrites=0;
 let ownerUpdatedAt="2026-01-01T00:00:00Z";
 let needsDetails=false;
 const roundtrip=process.argv.includes("--profile-roundtrip");
-const contextFixture=process.argv.includes("--mobile-parity");
+const contextFixture=process.argv.includes("--mobile-parity")||process.argv.includes("--sidebar-edge");
 const initialProfile=()=>({public_name:"Fixture Author",handle:"fixture-author",bio:"",status:"",religion:"",show_religion:false,denomination:"",show_denomination:false,interests:[],primary_language:"",published:true,publication_consent_at:"2026-01-01T00:00:00Z",author_url:"",organization_name:"",organization_url:"",project_titles:[],show_projects:false,image_data:null,search_discoverable:false,updated_at:"2026-01-01T00:00:00Z"});
 let savedProfile=initialProfile(),revisionCounter=0;let profileReadError=false;
 
@@ -52,7 +52,7 @@ const api=createServer(async(req,res)=>{
   }
   switch(path.pathname.split("/").at(-1)){
     case "user": return accounts[id]?send(makeUser(id)):send({message:"Not signed in"},401);
-    case "profiles": return send(accounts[id]?[{id,full_name:"Fixture Account",details_prompted_at:needsDetails?null:"2026-01-01"}]:[]);
+    case "profiles": return send(accounts[id]?[{id,full_name:"Fixture Account",updated_at:"2026-01-01T00:00:00Z",details_prompted_at:needsDetails?null:"2026-01-01"}]:[]);
     case "legal_documents": return send(fixturePublication);
     case "legal_acceptances": return send(["terms","privacy","acceptable-use"].map(slug=>({slug,version:slug==="privacy"?"2026-12-20.1":"2026-12-14.2"})));
     case "public_profile_drafts": {
@@ -91,6 +91,7 @@ const api=createServer(async(req,res)=>{
       return send(authorized && numbering ? [{project_id:10,numbering}] : []);
     }
     case "books": return send([{id:1,work_id:1,slug:"joel",title:"Joel",osis_code:"Joel",sort_order:29,works:{title:"Hebrew Bible",language_code:"he",sort_order:1},chapters:[1,2,3,4].map(number=>({number}))}]);
+    case "personal_review_summary": return process.argv.includes("--sidebar-edge")&&authorized?send([{unresolved:1,mentions:0,unread:1,attention:1}]):send([]);
     case "project_books": return send([{book_id:1}]);
     case "project_progress": return send(process.argv.includes("--project-menus")?{books:[{id:1,slug:"joel",title:"Joel",work:"tanakh",chapter:1,total:20,covered:2,translated:1},{id:2,slug:"genesis",title:"Genesis",work:"tanakh",chapter:1,total:10,covered:5,translated:4}],commentaries:5,unresolvedReplies:0}: {books:[{id:1,covered:2,translated:1}]});
     case "chapters": {
@@ -135,7 +136,36 @@ let browser;
 try {
 let ready=false;for(let i=0;i<60&&!ready;i++){try{ready=(await fetch(base+"/login",{signal:AbortSignal.timeout(5000)})).ok;}catch{await sleep(200);}}assert(ready);
 browser=await chromium.launch({executablePath:await bundled.executablePath(),args:bundled.args});
-if(roundtrip){
+if(process.argv.includes("--sidebar-edge")){
+ for(const [width,theme,forced,userId] of [[1280,"light","none",jewish],[1440,"dark","none",jewish],[1280,"light","active",jewish],[1280,"light","none",null],[390,"light","none",jewish]]){
+  const context=await browser.newContext({viewport:{width,height:860},colorScheme:theme,forcedColors:forced,isMobile:width<768,hasTouch:width<768});
+  await context.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
+  if(userId)await context.addCookies([{name:"sb-127-auth-token",value:session(userId),url:base}]);
+  const p=await context.newPage();p.setDefaultTimeout(15000);
+  await p.goto(base+(userId?"/projects/search-fixture":"/read/genesis/1"));
+  const nav=p.getByRole("navigation",{name:"Workspace navigation",exact:true}).filter({visible:true});await nav.waitFor();
+  const edge=p.locator("[data-sidebar-edge-toggle]:visible");
+  if(width<1280){assert.equal(await edge.count(),0);assert(await nav.getByRole("button",{name:"More",exact:true}).isVisible());await context.close();console.log("Phone bottom navigation unchanged PASS");continue;}
+  await edge.waitFor();assert.equal(await edge.getAttribute("aria-label"),"Expand sidebar");assert.equal(await edge.getAttribute("aria-expanded"),"false");
+  const rail=userId?p.locator('[data-project-navigation="wide"]'):p.locator('aside[data-global-navigation]');
+  const shape=async()=>({rail:await rail.boundingBox(),edge:await edge.boundingBox()});
+  const collapsed=await shape();assert(collapsed.rail&&collapsed.edge&&collapsed.rail.width===56&&collapsed.edge.width>=44&&collapsed.edge.height>=44);
+  assert(Math.abs(collapsed.edge.x+collapsed.edge.width/2-(collapsed.rail.x+collapsed.rail.width))<=2,"chevron sits on outer rail edge");
+  const firstIcon=await nav.getByRole("link",{name:userId?"Editor":"Read",exact:true}).locator("svg").first().boundingBox();assert(firstIcon&&Math.abs(firstIcon.x+firstIcon.width/2-(collapsed.rail.x+collapsed.rail.width/2))<=2,"collapsed destination icon centered");
+  assert.equal(await nav.locator("[data-sidebar-edge-toggle]").count(),0);assert.equal(await p.getByRole("button",{name:"Compact workspace sidebar"}).count(),0);
+  if(process.env.DRASHX_NAV_SHOTS)await p.screenshot({path:process.env.DRASHX_NAV_SHOTS+`/collapsed-${width}-${theme}-${forced}-${Boolean(userId)}.png`});
+  await edge.focus();await edge.press("Enter");await p.waitForFunction(()=>document.querySelector("[data-sidebar-edge-toggle]")?.getAttribute("aria-expanded")==="true");
+  const expanded=await shape();assert(expanded.rail&&expanded.rail.width===208&&expanded.edge);assert(Math.abs(expanded.edge.x+expanded.edge.width/2-(expanded.rail.x+expanded.rail.width))<=2);
+  const link=nav.getByRole("link",{name:userId?"Editor":"Read",exact:true});assert(await link.locator(".dx-nav-label").isVisible());assert.equal(await link.evaluate(el=>getComputedStyle(el).flexDirection),"row");
+  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  if(userId){const review=nav.getByRole("link",{name:/Review, 1 items need review/});await review.waitFor();assert(await review.getByText("1",{exact:true}).isVisible());await p.evaluate(()=>document.documentElement.dir="rtl");const rtl=await shape();assert(rtl.rail&&rtl.edge&&Math.abs(rtl.edge.x+rtl.edge.width/2-rtl.rail.x)<=2,"RTL chevron follows outer boundary");await p.evaluate(()=>document.documentElement.dir="ltr");}
+  if(process.env.DRASHX_NAV_SHOTS)await p.screenshot({path:process.env.DRASHX_NAV_SHOTS+`/expanded-${width}-${theme}-${forced}-${Boolean(userId)}.png`});
+  if(userId){await p.getByRole("button",{name:/Project menu, current:/}).filter({visible:true}).click();const menu=p.getByRole("dialog",{name:"Projects",exact:true});await menu.waitFor();const box=await menu.boundingBox();assert(box&&box.x>=0&&box.x+box.width<=width);await p.keyboard.press("Escape");await menu.waitFor({state:"hidden"});}
+  await nav.getByRole("link",{name:"Settings",exact:true}).click();await p.waitForURL(url=>url.pathname==="/settings");assert.equal(await edge.getAttribute("aria-expanded"),"true","intentional expansion survives route navigation");
+  await edge.focus();await edge.press("Enter");assert.equal(await edge.getAttribute("aria-expanded"),"false");await edge.click();await p.reload();await edge.waitFor();assert.equal(await edge.getAttribute("aria-expanded"),"false","fresh page starts collapsed");
+  await context.close();console.log(width,theme,forced,userId?"member":"guest","edge-only toggle, collapsed default, horizontal labels, project menu, navigation and no overflow PASS");
+ }
+}else if(roundtrip){
  for(const width of process.env.DRASHX_PROFILE_WIDTH?[Number(process.env.DRASHX_PROFILE_WIDTH)]:[320,390,1280]){
   savedProfile=initialProfile();revisionCounter=0;profileWrites=0;profileReadError=false;
   const c=await browser.newContext({viewport:{width,height:860},isMobile:width<768,hasTouch:width<768});await c.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort());await c.addCookies([{name:"sb-127-auth-token",value:session(jewish),url:base}]);const p=await c.newPage(),stale=await c.newPage();const errors=[];for(const tab of [p,stale]){tab.setDefaultTimeout(15000);tab.on("pageerror",e=>errors.push(e.message));}
@@ -304,12 +334,13 @@ if(roundtrip){
  for(const path of ["/projects","/projects/new","/settings","/profile"]){await p.goto(base+path);await check("global");}
  await p.goto(base+"/settings");await check("global");
  const tabs=p.getByRole("tablist",{name:"Settings sections"});await tabs.waitFor();
- const nameField=p.getByLabel("Full name",{exact:true});await nameField.waitFor();await nameField.fill("Unsubmitted text");
+ const pencil=p.getByRole("button",{name:"Edit full name",exact:true});await pencil.waitFor();
+ await pencil.click();const nameField=p.getByLabel("Full name",{exact:true});await nameField.waitFor();await nameField.fill("Unsubmitted text");await nameField.press("Escape");await pencil.waitFor();
  const accountTab=tabs.getByRole("tab",{name:"Account"});await accountTab.focus();await accountTab.press("ArrowRight");
  assert.equal(await tabs.getByRole("tab",{name:"Security"}).getAttribute("aria-selected"),"true");
  await tabs.getByRole("tab",{name:"Help"}).click();await p.getByRole("link",{name:"User Guide",exact:true}).waitFor();assert.equal(await nameField.isVisible(),false);
  await tabs.getByRole("tab",{name:"Legal"}).click();await p.getByRole("tabpanel",{name:"Legal"}).getByRole("link",{name:"Privacy Policy",exact:true}).waitFor();
- await accountTab.click();assert.equal(await nameField.inputValue(),"Unsubmitted text");
+ await accountTab.click();await pencil.waitFor();assert.equal(await nameField.count(),0);await pencil.click();assert.equal(await nameField.inputValue(),"Fixture Account");await nameField.press("Escape");
  await p.getByRole("main").getByRole("button",{name:"Log out",exact:true}).waitFor();
  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
  await p.goto(base+"/profile/view");await p.getByText(/Private preview/).waitFor();await p.getByText("Synthetic private draft",{exact:true}).waitFor();

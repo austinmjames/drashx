@@ -84,7 +84,7 @@ export function RegistrationForm({ next, configured, initial, revision }: { next
     </label>
     <label className="flex flex-col gap-1 text-sm font-medium">
       Email
-      <input name="email" type="email" autoComplete="email" required className={accountControlClass} />
+      <input name="email" type="email" autoComplete="email" autoCapitalize="none" autoCorrect="off" spellCheck={false} required className={accountControlClass} />
     </label>
     <label className="flex flex-col gap-1 text-sm font-medium">
       Password

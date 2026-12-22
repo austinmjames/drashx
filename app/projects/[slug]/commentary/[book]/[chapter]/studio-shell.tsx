@@ -13,6 +13,7 @@ import { bindMobileStudioModal } from "@/app/components/mobile-studio-modal";
 import { useOverlayScroll } from "@/app/components/use-overlay-scroll";
 import { IntroPanel, type IntroPanelTab } from "./introductions/intro-panel";
 import { readProjectVersePanel } from "./chapter-batch";
+import {resolveCoverageColor,type ReaderCoveragePrefs} from "@/lib/reader-coverage";
 import { CommentaryRefresh } from "./commentary-refresh";
 import { PROJECT_READER_SELECTION, projectCreationHref } from "@/lib/project-passage";
 
@@ -33,6 +34,7 @@ const IntroNavigation = createContext<{
   open: (chapter: string, tab: string) => void;
   chapterActions: (chapter: string) => { addHref?: string; hasArticles: boolean };
 }>({ open: () => {}, chapterActions: () => ({ hasArticles: false }) });
+const FreshCommentary = createContext<Readonly<Record<string,number>>>({});
 const Selection = createContext<{ selected: ReaderSelection | null; select: (passage: ReaderSelection) => void }>({ selected: null, select: () => {} });
 
 export function StudioShell({ initial = null, reader, panels, project, projectIdentity, projectDirectory=[], resumeSlug=null, resumeHref=null, introductions, initialKey, focusCommentary, focusReply, reviewReturn }: {
@@ -48,7 +50,10 @@ export function StudioShell({ initial = null, reader, panels, project, projectId
   const registerChapter=useCallback((key:string,value:ChapterRegistration)=>setAdjacent(before=>({...before,[key]:value})),[]);
   const activeIntro=intro?(intro.chapter===initialKey?introductions:adjacent[intro.chapter]?.introductionPanel):undefined;
   const allPanels:Record<string,ReactNode>|undefined=panels?{...Object.assign({},...Object.values(adjacent).map(c=>c.panels)),...panels}:undefined;
-  const [updatedPanels,setUpdatedPanels]=useState<Record<string,ReactNode>>({});
+  const [updatedPanels,setUpdatedPanels]=useState<Record<string,{baseline:ReactNode;panel:ReactNode;count?:number}>>({});
+  const freshCommentary = Object.fromEntries(Object.entries(updatedPanels)
+    .filter(([id, entry]) => entry.count !== undefined && entry.baseline === allPanels?.[id])
+    .map(([id, entry]) => [id, entry.count!]));
   const panelRequests = useRef<Record<string,number>>({});
   async function reloadPanel(passage: ReaderSelection) {
     if (!project) return;
@@ -56,7 +61,7 @@ export function StudioShell({ initial = null, reader, panels, project, projectId
     panelRequests.current[passage.id] = generation;
     const result = await readProjectVersePanel({slug:project,book:passage.book,chapter:String(passage.chapter)},passage.id);
     if (panelRequests.current[passage.id] === generation && result) {
-      setUpdatedPanels(before => ({...before,[passage.id]:result}));
+      setUpdatedPanels(before => ({...before,[passage.id]:{baseline:allPanels?.[passage.id],panel:result.panel,count:result.commentaryCount}}));
     }
   }
   const [open, setOpen] = useState(false);
@@ -72,7 +77,7 @@ export function StudioShell({ initial = null, reader, panels, project, projectId
   const panel = !selected ? <p className="text-sm text-fg-secondary">Select a verse to open commentary.</p> : allPanels ? Object.entries(allPanels).filter(([id]) => visited.has(id)).map(([id, content]) => (
     <div key={id} hidden={id !== selected?.id}>
       <CommentaryRefresh.Provider value={project && selected?.id === id ? () => reloadPanel(selected) : null}>
-        <div className="grid min-w-0 gap-2">{updatedPanels[id] ?? content}</div>
+        <div className="grid min-w-0 gap-2">{(updatedPanels[id] && updatedPanels[id].baseline === content) ? updatedPanels[id].panel : content}</div>
       </CommentaryRefresh.Provider>
     </div>
   )) : (
@@ -192,19 +197,19 @@ export function StudioShell({ initial = null, reader, panels, project, projectId
 
   return (
     <StudioProjectTitle.Provider value={projectIdentity?{selected:projectIdentity,projects:projectDirectory,resumeSlug,resumeHref}:undefined}><RegisterChapter.Provider value={registerChapter}><IntroNavigation.Provider value={{ open: openIntro, chapterActions }}><Selection.Provider value={{ selected, select }}>
-      <div ref={readerShell} data-reader-workspace className={`grid w-full min-w-0 grid-cols-1 items-start md:gap-3 lg:gap-5 ${project || selected ? (desktopOpen ? "md:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)]" : "md:grid-cols-[minmax(0,1fr)_3.75rem]") : ""}`}>
-        <section aria-label="Scripture reader" className="min-w-0">{reader}</section>
+      <div ref={readerShell} data-reader-workspace data-project-panel-open={project && desktopOpen ? "true" : undefined} className={`grid w-full min-w-0 grid-cols-1 items-start md:gap-3 lg:gap-5 ${project || selected ? (desktopOpen ? "md:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)]" : "md:grid-cols-[minmax(0,1fr)_3.75rem]") : ""}`}>
+        <section aria-label="Scripture reader" className="min-w-0"><FreshCommentary.Provider value={freshCommentary}>{reader}</FreshCommentary.Provider></section>
         {!mobile && (project || selected) && (
           <aside aria-label={`${heading} panel`} className={`studio-commentary-surface hidden min-w-0 self-start md:sticky md:top-[calc(var(--site-header-height,5rem)+1rem)] md:me-4 md:block md:max-h-[calc(100dvh-var(--site-header-height,5rem)-2rem)] md:overflow-y-auto md:overscroll-contain ${desktopOpen ? "rounded-3xl bg-md-surface-container" : ""}`}>
             <div className={desktopOpen ? "grid gap-2 p-3 lg:p-4" : ""}>
               <div className={`flex items-center justify-between gap-2 ${desktopOpen ? "border-b border-border-strong pb-2" : ""}`}>
-                <div className="flex min-w-0 items-center gap-1">{desktopOpen&&reviewReturn&&<GuardedWorkspaceLink href={reviewReturn} prefetch={false} aria-label="Return to review queue" title="Return to review queue" className="grid size-11 shrink-0 place-items-center rounded-full hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><ChevronLeft className="size-5" aria-hidden="true"/></GuardedWorkspaceLink>}<h2 className={desktopOpen ? "flex items-center gap-2 text-sm font-semibold" : "sr-only"}>{titleContent}</h2></div>
+                <div className="flex min-w-0 items-center gap-1">{desktopOpen&&reviewReturn&&<GuardedWorkspaceLink href={reviewReturn} prefetch={false} aria-label="Return to review queue" title="Return to review queue" className="grid size-11 shrink-0 place-items-center rounded-full hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><ChevronLeft className="size-5 rtl:rotate-180" aria-hidden="true"/></GuardedWorkspaceLink>}<h2 className={desktopOpen ? "flex items-center gap-2 text-sm font-semibold" : "sr-only"}>{titleContent}</h2></div>
                 <button type="button" aria-label={`${desktopOpen ? "Hide" : "Show"} ${desktopPaneName}`}
                   aria-expanded={desktopOpen} aria-controls={`${title}-desktop-pane`}
                   title={`${desktopOpen ? "Hide" : "Show"} ${desktopPaneName}`}
                   className="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-md-secondary-container text-md-on-secondary-container hover:bg-md-surface-high hover:text-fg-primary focus-visible:outline-2 focus-visible:outline-focus-ring"
                   onClick={()=>setDesktopOpen(previous=>!previous)}>
-                  {desktopOpen ? <ChevronRight aria-hidden="true" className="size-5" /> : <ChevronLeft aria-hidden="true" className="size-5" />}
+                  {desktopOpen ? <ChevronRight aria-hidden="true" className="size-5 rtl:rotate-180" /> : <ChevronLeft aria-hidden="true" className="size-5 rtl:rotate-180" />}
                 </button>
               </div>
               <div id={`${title}-desktop-pane`} hidden={!desktopOpen}>{contents}</div>
@@ -249,12 +254,13 @@ export function ChapterArticleActions({ chapter, label }: { chapter: string; lab
   </div>;
 }
 
-export function VerseCard({ passage, marked, children, displayLabel, permalink, resumeAnchor }: { resumeAnchor?: string; passage: ReaderSelection; displayLabel?: string; permalink?: string; marked: boolean; children: ReactNode }) {
+export function VerseCard({ passage, marked, children, displayLabel, permalink, resumeAnchor, coverage, commentaryCount=0, translated=false }: { coverage?:ReaderCoveragePrefs; commentaryCount?:number; translated?:boolean; resumeAnchor?: string; passage: ReaderSelection; displayLabel?: string; permalink?: string; marked: boolean; children: ReactNode }) {
   const selection = useContext(Selection);
   const active = selection.selected?.id === passage.id;
+  const hasCommentary = (useContext(FreshCommentary)[passage.id] ?? commentaryCount) > 0;
   const trigger = useRef<HTMLButtonElement>(null);
   return <article id={passage.id} data-studio-verse-card aria-labelledby={`${passage.id}-commentary-trigger`}
-    className={`scroll-mt-[calc(var(--site-header-height,7.5625rem)+1rem)] md:scroll-mt-[calc(var(--site-header-height,4.3125rem)+1rem)] cursor-pointer py-4 ${active || (marked && !selection.selected) ? "bg-highlight-selection" : ""}`}
+    className={`relative scroll-mt-[calc(var(--site-header-height,7.5625rem)+1rem)] md:scroll-mt-[calc(var(--site-header-height,4.3125rem)+1rem)] cursor-pointer py-4 ${active || (marked && !selection.selected) ? "bg-highlight-selection" : ""}`}
     onClick={event => {
       const target = event.target;
       if (!(target instanceof Element) || target.closest("a, button, input, select, textarea, label, summary, form, [role=button], [contenteditable], [data-verse-action]")) return;
@@ -262,6 +268,8 @@ export function VerseCard({ passage, marked, children, displayLabel, permalink, 
       trigger.current?.focus({ preventScroll: true });
       selection.select(passage);
     }}>
+    {coverage?.showCommentary && hasCommentary && <span data-verse-coverage="commentary" data-coverage-color={resolveCoverageColor("commentary",coverage.commentaryColor)} className="dx-verse-coverage-rail dx-verse-coverage-commentary" role="note" aria-label="Commentary present" title="Commentary present"/>}
+    {coverage?.showTranslation && translated && <span data-verse-coverage="translation" data-edited-translation data-coverage-color={resolveCoverageColor("translation",coverage.translationColor)} className="dx-verse-coverage-rail dx-verse-coverage-translation" role="note" aria-label="Edited translation" title="Saved project translation edit"/>}
     <span id={resumeAnchor} aria-hidden="true" className="relative -top-4 block h-0 scroll-mt-[calc(var(--site-header-height,7.5625rem)+1rem)] md:scroll-mt-[calc(var(--site-header-height,4.3125rem)+1rem)]" />
     <div className="relative">
       <button ref={trigger} id={`${passage.id}-commentary-trigger`} type="button" aria-pressed={active}

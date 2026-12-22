@@ -328,7 +328,7 @@ async function ProjectDetail({
               <input type="hidden" name="slug" value={project.slug} />
               <label className="flex min-w-0 flex-col gap-1 text-sm">
                 Email
-                <input name="email" type="email" autoComplete="off" required className={fieldClass} />
+                <input name="email" type="email" autoComplete="off" autoCapitalize="none" autoCorrect="off" spellCheck={false} required className={fieldClass} />
               </label>
               <AccessFields granularAccess={granularAccess} />
               <PendingSubmitButton pendingLabel="Creating link…" className={`${accountSecondaryButtonClass} w-fit`}>Create link</PendingSubmitButton>

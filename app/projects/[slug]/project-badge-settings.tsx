@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition, type ReactNode } from "react";
+import { useRef, useState, useTransition, type ReactNode } from "react";
 import { ChevronDown, Image as ImageIcon, RotateCcw, Save } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { accountButtonClass, accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
@@ -30,10 +30,14 @@ export function ProjectBadgeSettings({ slug, saved }: { slug: string; saved?: Pr
   const [custom, setCustom] = useState(Boolean(saved));
   const [result, setResult] = useState("");
   const [pending, start] = useTransition();
+  const [activeMode, setActiveMode] = useState<"save" | "reset" | null>(null);
+  const running = useRef(false);
   const router = useRouter();
 
   function save(mode: "save" | "reset", form: FormData) {
-    if (pending) return;
+    if (pending || running.current) return;
+    running.current = true;
+    setActiveMode(mode);
     form.set("mode", mode);
     setResult("");
     start(async () => {
@@ -43,6 +47,7 @@ export function ProjectBadgeSettings({ slug, saved }: { slug: string; saved?: Pr
         if (result === "saved" || result === "reset") router.refresh();
         setResult(result);
       } catch { setResult("error"); }
+      finally { running.current = false; setActiveMode(null); }
     });
   }
   function change<K extends keyof ProjectBadgeStyle>(field: K, value: ProjectBadgeStyle[K]) {
@@ -74,9 +79,9 @@ export function ProjectBadgeSettings({ slug, saved }: { slug: string; saved?: Pr
         </label>}
       </fieldset>
       <div className="flex flex-wrap gap-2">
-        <button className={accountButtonClass} type="submit" disabled={pending || !custom}><Save aria-hidden="true" className="size-4"/>{pending ? "Saving…" : "Save icon"}</button>
-        {(saved || custom) && <button type="button" className={accountSecondaryButtonClass} onClick={() => save("reset", new FormData())}
-          disabled={pending}><RotateCcw aria-hidden="true" className="size-4"/>Reset to automatic</button>}
+        <button className={`${accountButtonClass} disabled:cursor-not-allowed disabled:opacity-45`} type="submit" disabled={pending || !custom} aria-busy={activeMode === "save" || undefined}><Save aria-hidden="true" className="size-4"/>{activeMode === "save" ? "Saving…" : "Save icon"}</button>
+        {(saved || custom) && <button type="button" className={`${accountSecondaryButtonClass} disabled:cursor-wait disabled:opacity-45`} onClick={() => save("reset", new FormData())}
+          disabled={pending} aria-busy={activeMode === "reset" || undefined}><RotateCcw aria-hidden="true" className="size-4"/>{activeMode === "reset" ? "Resetting…" : "Reset to automatic"}</button>}
       </div>
       {result === "invalid" && <StatusNotice tone="error">Choose a supported icon and enter just one letter or number.</StatusNotice>}
       {result === "error" && <StatusNotice tone="error">Couldn’t update the project icon. Try again.</StatusNotice>}

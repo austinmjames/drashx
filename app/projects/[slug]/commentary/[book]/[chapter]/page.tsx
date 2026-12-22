@@ -34,7 +34,7 @@ async function ProjectCommentary({params,searchParams}:{params:Promise<Commentar
       introductions={data.introductionPanel} initialKey={`${data.chapter.slug}:${data.chapter.chapter}`} reader={
       <Reader naming={account.readerNaming} initial={data.chapter} highlight={data.highlight} project={route.slug}
         resumeVerse={parseResumeVerse(query.resume)} positionCookie={user ? readerResumeCookie(user.id) : undefined}
-        numbering={data.numbering} english={data.english} verseStart={data.verseStart} introduction={data.fallbackIntro} hasIntroductions={Boolean(data.introductionPanel)}/>
+        numbering={data.numbering} coverage={data.coverage} english={data.english} verseStart={data.verseStart} introduction={data.fallbackIntro} hasIntroductions={Boolean(data.introductionPanel)}/>
     }/>
     </LiveCommentaryOrder>
   </main>;

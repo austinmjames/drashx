@@ -139,7 +139,7 @@ export function ProjectProgress({ progress, slug, startedAt }: {
                       >
                         <span className="break-words font-medium">{book.title}</span>
                         <span className="text-right tabular-nums text-fg-secondary">{formatNumber.format(book.covered)} / {formatNumber.format(book.total)} verses</span>
-                        <ChevronRight aria-hidden="true" className="col-start-3 row-span-2 row-start-1 size-4 text-fg-secondary" />
+                        <ChevronRight aria-hidden="true" className="col-start-3 row-span-2 row-start-1 size-4 text-fg-secondary rtl:rotate-180" />
                         <span aria-hidden="true" className="col-start-1 mt-1 h-1 overflow-hidden rounded-full bg-md-secondary-container">
                           <span className="block h-full rounded-full bg-md-primary" style={{ width: `${(book.covered / book.total) * 100}%` }} />
                         </span>

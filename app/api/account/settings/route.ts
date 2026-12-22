@@ -36,8 +36,15 @@ export async function PUT(request: Request) {
   if (contentType !== "application/json") return json({ error: "Expected JSON." }, 415);
 
   const payload: unknown = await request.json().catch(() => null);
-  const readerPrefs = parseReaderPrefsInput(payload);
+  let readerPrefs = parseReaderPrefsInput(payload);
   if (!readerPrefs) return json({ error: "Invalid reader settings." }, 400);
+  // Old open tabs submit the former complete shape. Preserve any saved rail
+  // preferences rather than resetting them to default on a legacy write.
+  if(payload&&typeof payload==="object"&&!Object.hasOwn(payload,"coverage")){
+    const current=await supabase.from("profiles").select("reader_prefs").eq("id",user.id).maybeSingle();
+    if(current.error)return json({error:"Couldn’t load account settings."},500);
+    readerPrefs={...readerPrefs,coverage:readerPrefsFromStored(current.data?.reader_prefs)?.coverage??readerPrefs.coverage};
+  }
 
   // Only send these two columns. The session user determines the row, and
   // the existing profiles INSERT/UPDATE RLS policies enforce ownership.

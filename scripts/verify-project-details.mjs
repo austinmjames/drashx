@@ -186,7 +186,7 @@ try {
     for (const width of [390, 768, 1280]) {
       const tab = await page("owner", width, width >= 1280);
       await tab.goto(details);
-      const control = width>=1280?tab.locator('[data-project-navigation="wide"] button[aria-label="Compact workspace sidebar"]'):tab.getByRole("button",{name:"More",exact:true});
+      const control = width>=1280?tab.locator('[data-project-navigation="wide"] button[data-sidebar-edge-toggle]'):tab.getByRole("button",{name:"More",exact:true});
       const nav = tab.getByRole("navigation",{name:"Workspace navigation"});await nav.waitFor();await control.waitFor();
       const utility=width<1280?tab.getByRole("navigation",{name:"More navigation"}):nav;
       if(width<1280){const hit=await control.boundingBox();assert(hit&&hit.height>=44);await control.click();await utility.waitFor();}
@@ -205,7 +205,7 @@ try {
       await nav.getByRole("button",{name:"Research",exact:true}).waitFor();
       await tab.waitForFunction(()=>document.activeElement?.textContent.trim()==="Research");
       assert.ok(await tab.evaluate(()=>document.documentElement.scrollWidth <= innerWidth));
-      if(width>=1280){await nav.getByRole("link",{name:"Export",exact:true}).focus();await tab.keyboard.press("Escape");assert.equal(await nav.getByRole("listitem").count(),5);assert(await nav.getByRole("link",{name:"Settings",exact:true}).isVisible());assert.equal(await control.getAttribute("aria-pressed"),"true");assert.equal(await control.evaluate(e=>e===document.activeElement),true);await control.click();}
+      if(width>=1280){await nav.getByRole("link",{name:"Export",exact:true}).focus();await tab.keyboard.press("Escape");assert.equal(await nav.getByRole("listitem").count(),5);assert(await nav.getByRole("link",{name:"Settings",exact:true}).isVisible());assert.equal(await control.getAttribute("aria-expanded"),"false");assert.equal(await control.evaluate(e=>e===document.activeElement),true);await control.click();}
       else {await control.click();await utility.waitFor();await tab.keyboard.press("Escape");await utility.waitFor({state:"hidden"});await tab.waitForFunction(()=>document.activeElement?.textContent.trim()==="More");}
       await tab.getByRole("button",{name:/^Project menu, current:/}).filter({visible:true}).click();await tab.getByRole("dialog",{name:"Projects",exact:true}).getByRole("link",{name:"Manage projects",exact:true}).click();
       await tab.waitForURL(url=>url.pathname==="/projects");

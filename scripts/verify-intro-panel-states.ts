@@ -1,0 +1,12 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+const source = readFileSync("app/projects/[slug]/commentary/[book]/[chapter]/introductions/intro-panel.tsx", "utf8");
+assert.match(source, /const arrowClass="[^"]*disabled:cursor-wait disabled:opacity-45"/);
+assert.match(source, /const menuItem="[^"]*disabled:cursor-wait disabled:opacity-45"/);
+assert.equal((source.match(/<button[^>]*disabled=\{pending\}[^>]*>/g) ?? []).length, 3);
+assert.doesNotMatch(source, /aria-busy=\{pending/);
+assert.match(source, /<li key=\{item.id\} aria-busy=\{operation\?\.kind==="delete"&&operation.id===item.id\|\|undefined\}/);
+for (const direction of [-1,1]) assert(source.includes('operation?.kind==="move"&&operation.id===item.id&&operation.direction==='+direction+'||undefined'));
+assert.match(source, /role="status"[^>]*>\{operation.kind==="delete"\?"Deleting article…":"Saving article order…"/);
+assert.equal((source.match(/finally\{running.current=false;setOperation\(null\);\}/g)??[]).length,2);
+console.log("intro panel scoped busy and disabled checks passed");

@@ -132,12 +132,16 @@ function splitPieces(value: string | null): string[] {
 }
 
 function sliceHebrew(surface: string, prefixes: string[], suffixes: string[]): Array<{ role: SegmentRole; text: string }> {
+  const whole = () => [{ role: "stem" as const, text: surface }];
   const { plain, starts } = indexBases(surface);
+  // Never guess at a partial segmentation or drop a mark on malformed input.
+  // The index uses BMP offsets; retain unusual supplementary characters whole.
+  if (!plain || starts[0] !== 0 || /[\uD800-\uDFFF]/.test(surface)) return whole();
   let cursor = 0;
   const prefixTexts: string[] = [];
   for (const prefix of prefixes) {
     const target = indexBases(stripCantillation(prefix)).plain;
-    if (!target || !plain.startsWith(target, cursor)) break;
+    if (!target || !plain.startsWith(target, cursor)) return whole();
     const next = cursor + target.length;
     prefixTexts.push(surface.slice(starts[cursor], starts[next] ?? surface.length));
     cursor = next;
@@ -146,17 +150,19 @@ function sliceHebrew(surface: string, prefixes: string[], suffixes: string[]): A
   const suffixTexts: string[] = [];
   for (const suffix of [...suffixes].reverse()) {
     const target = indexBases(stripCantillation(suffix)).plain;
-    if (!target || end - target.length < cursor || plain.slice(end - target.length, end) !== target) break;
+    if (!target || end - target.length < cursor || plain.slice(end - target.length, end) !== target) return whole();
     const start = end - target.length;
     suffixTexts.unshift(surface.slice(starts[start], starts[end] ?? surface.length));
     end = start;
   }
+  if (cursor >= end) return whole();
   const stem = surface.slice(starts[cursor] ?? surface.length, starts[end] ?? surface.length);
-  return [
+  const result = [
     ...prefixTexts.map((text) => ({ role: "prefix" as const, text })),
     { role: "stem" as const, text: stem },
     ...suffixTexts.map((text) => ({ role: "suffix" as const, text })),
   ];
+  return result.map(piece => piece.text).join("") === surface ? result : whole();
 }
 
 function indexBases(input: string): { plain: string; starts: number[] } {
@@ -164,8 +170,7 @@ function indexBases(input: string): { plain: string; starts: number[] } {
   const starts: number[] = [];
   for (let index = 0; index < input.length; index += 1) {
     const char = input[index];
-    if (isHebrewMark(char) && plain.length > 0) continue;
-    if (isHebrewMark(char)) continue;
+    if (isHebrewMark(char) || /\p{M}/u.test(char)) continue;
     starts.push(index);
     plain += char;
   }

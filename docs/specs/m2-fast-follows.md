@@ -24,7 +24,7 @@ Added Dec 12, 2026 (Austin). Small and self-contained, so it can ship any time a
 - The stored text never changes. Stripping happens at render time, and word study (R2b) still sees the full pointed word.
 - On a mouse or trackpad, scrollbars are thin and rounded, use the monochrome foreground, and fade out about a second after scrolling stops. A phone keeps the system scrollbar.
 - On a phone, the word-study sheet has a grabber and rests at a medium height. Dragging it up fills the screen, and dragging or flicking it down dismisses it. Scrolling the reader leaves the sheet open.
-- The word-study card stays compact: the word, its lemma, the gloss, one plain-English grammar line, and a prefix or suffix note only when that affix is present. The word and the transliteration under it mark the stem in bold and the prefixes and suffixes in regular type.
+- The word-study card stays compact: the word, its lemma, the gloss, one plain-English grammar line, and a prefix or suffix note only when that affix is present. Render the complete pointed Hebrew word at regular weight, distinguishing affixes with an accessible muted tone and the stem with stronger contrast. Preserve the combining marks, graphemes and RTL. Use readable contrast-led transliteration rather than requiring bold.
 
 **Schema and architecture.** One `reader_prefs` JSON column on the user profile (or a `user_settings` row) for signed-in users. No change to `verses`.
 
@@ -48,6 +48,8 @@ Added Dec 12, 2026 (Austin).
 **Schema and architecture.** Add `full_name` and `religion` to `profiles` (create `profiles` if R1 kept names only in auth metadata), with RLS so users read and edit only their own row, plus the names of people they share a project with. The sign-up form writes `full_name` into auth metadata and a trigger copies it to `profiles`. Legacy religion values remain private and are not overwritten by a display name change.
 
 ## #039 — Material 3 redesign across published routes
+
+**Current authority:** [DrashX one-page style guide](../STYLE-GUIDE.md), GitHub #23 and #332. Do not implement the superseded iOS monochrome brief; preserve current navigation and verify only remaining UI gaps.
 
 `[2][p2] [In Progress] #039 (x1): Material 3 redesign across published routes`
 

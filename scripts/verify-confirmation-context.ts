@@ -1,0 +1,16 @@
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {pathAfterAcceptance} from "../lib/legal";
+import {signupNextPath} from "../lib/signup-retry";
+const context=(next:string)=>signupNextPath(pathAfterAcceptance(next));
+const intended="/projects/fixture?from=invite";
+assert.equal(context(intended),intended);
+assert.equal(context("/legal/accept?next="+encodeURIComponent(intended)),intended);
+for(const value of ["//evil.test","/\\evil.test","https://evil.test","/\tevil.test","/legal/accept?next="+encodeURIComponent("/\\evil.test")])assert.equal(context(value),"/projects");
+const source=readFileSync("app/auth/confirm/route.ts","utf8");
+assert.match(source,/signupNextPath\(pathAfterAcceptance\(url.searchParams.get\("next"\)\)\)/);
+assert.equal((source.match(/return failure\(/g)??[]).length,3);
+assert.match(source,/target.searchParams.set\("next", next\)/);
+assert.doesNotMatch(source,/target.searchParams.set\("(?:token_hash|code|email)"/);
+assert.match(readFileSync("app/register/check-email/page.tsx","utf8"),/focus-visible:outline-focus-ring">\s*Use a different email/);
+console.log("Confirmation failure preserves a safe intended destination.");
