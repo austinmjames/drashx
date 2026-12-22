@@ -1,0 +1,42 @@
+"use client";
+
+import { Ban, Unlock } from "lucide-react";
+import Link from "next/link";
+import { useId, useState, useTransition } from "react";
+import { useRouter } from "next/navigation";
+import { unblockProfileUser } from "@/app/actions/profile-block";
+import { showActionToast } from "@/app/components/action-toast";
+import { StatusNotice } from "@/app/components/status-notice";
+
+export type BlockedProfile={id:string;handle:string|null;name:string|null;blockedAt:string};
+export function BlockedProfileList({profiles}:{profiles:BlockedProfile[]}){
+  const router=useRouter(),heading=useId();
+  const [error,setError]=useState("");
+  const [working,setWorking]=useState<string|null>(null);
+  const [pending,startTransition]=useTransition();
+  function unblock(id:string){
+    if(pending)return;
+    setWorking(id);setError("");
+    startTransition(async()=>{
+      try{const result=await unblockProfileUser(id);
+        if(!result.ok){setError(result.error??"The block could not be removed.");return;}
+        showActionToast("Account unblocked.");router.refresh();
+      }catch{setError("The block could not be removed. Try again.");}
+      finally{setWorking(null);}
+    });
+  }
+  return <section aria-labelledby={heading} className="mt-5 grid min-w-0 gap-2 border-t border-border-subtle pt-4">
+    <h3 id={heading} className="flex items-center gap-2 text-base font-semibold"><Ban aria-hidden="true" className="size-4 shrink-0 text-fg-secondary"/>Blocked accounts</h3>
+    <p className="text-sm text-fg-secondary">Blocks restrict replies, mentions and accepting invitations. Existing shared project content remains accessible.</p>
+    {profiles.length===0?<p className="py-2 text-sm text-fg-secondary">No blocked accounts.</p>:<ul className="divide-y divide-border-subtle">
+      {profiles.map(profile=><li key={profile.id} className="flex min-w-0 items-center gap-2 py-1.5">
+        <div className="min-w-0 flex-1">
+          {profile.handle?<Link href={`/people/${encodeURIComponent(profile.handle)}`} prefetch={false} className="flex min-h-11 flex-col justify-center rounded-lg text-sm focus-visible:outline-2 focus-visible:outline-focus-ring">
+            <span className="wrap-anywhere font-medium">{profile.name||profile.handle}</span><span className="wrap-anywhere text-xs text-fg-secondary">@{profile.handle}</span></Link>:<div className="grid gap-1"><span className="text-sm font-medium">Blocked account</span><span className="text-xs text-fg-secondary">Public profile unavailable · {profile.blockedAt.slice(0,10)} · #{profile.id.slice(-6)}</span></div>}
+        </div>
+        <button type="button" disabled={pending} aria-busy={working===profile.id||undefined} aria-label={`Unblock ${profile.handle?"@"+profile.handle:"account blocked "+profile.blockedAt.slice(0,10)+" reference "+profile.id.slice(-6)}`} onClick={()=>unblock(profile.id)} className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full px-3 text-sm font-medium text-md-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring disabled:opacity-60"><Unlock className="size-4" aria-hidden="true"/>Unblock</button>
+      </li>)}
+    </ul>}
+    {error&&<StatusNotice tone="error">{error}</StatusNotice>}
+  </section>;
+}

@@ -6,7 +6,10 @@ import { projectTranslationBaseLabel, readProjectTranslationSettings, workingTra
 import { loadAccountShell } from "@/lib/account-shell";
 import { readerBookName } from "@/lib/reader-names";
 import { readProjectVerseNumbering } from "@/lib/project-verse-numbering";
-import { ReplyComposer } from "./reply-composer";
+import { ReplyThreadProvider, ThreadReplyComposer } from "./reply-thread-composer";
+import { groupReplyThreads } from "@/lib/reply-thread";
+import { projectReplyAvailability } from "@/lib/project-reply-availability";
+import { nestedRepliesAvailable } from "@/lib/reply-thread-feature";
 import { parseMentionTargets, type MentionTarget } from "@/lib/personal-review";
 import { projectVerseLabel, resolvesEnglishNumbering, type VerseNumbering } from "@/lib/verse-numbering";
 import Link from "next/link";
@@ -36,12 +39,12 @@ import { CommentaryBody } from "./commentary-body";
 import { CommentaryCard } from "./commentary-card";
 import { ReferencePreview } from "./reference-preview";
 import { writeCommentary } from "./actions";
-import { StudioActionForm, StudioEditor } from "./studio-editor";
+import { StudioEditor } from "./studio-editor";
 import { mutateStudio, type StudioResult } from "./studio-actions";
 import { commentaryReaderContext, type CommentaryRoute } from "./context";
 
 type Footnote = { sort_order: number; body: string };
-type Reply = { id: number; author_id: string; body: string; created_at: string; resolved_at: string | null; mention_targets?: unknown };
+type Reply = { id: number; author_id: string; body: string; created_at: string; resolved_at: string | null; mention_targets?: unknown; reply_to_id?: number|null; thread_root_id?: number|null };
 type Entry = { id: number; author_id: string; project_commentary_discussions: Reply[]; verse_id: number; end_verse_id: number | null; kind: string; title: string | null; body: string; body_doc: CommentaryNode | null; commentary_footnotes: Footnote[] };
 type Introduction = { title?: string; body: string; body_doc: CommentaryNode | null };
 const control = accountSecondaryButtonClass;
@@ -163,15 +166,8 @@ function Avatar({ id, me, initials }: { id: string; me: string; initials?: strin
 }
 
 type StudioAction = (form: FormData) => Promise<StudioResult>;
-function StudioFields({ verse, entry, op }: { verse: number; entry: number; op: string }) {
-  return <>
-    <input type="hidden" name="op" value={op} /><input type="hidden" name="verse" value={verse} />
-    <input type="hidden" name="entry" value={entry} />
-  </>;
-}
-
-function ReplyCard({ action, reply, commentary, verse, me, access, initials, mentionCandidates }:
-  { action: StudioAction; reply: Reply; commentary: Entry; verse: number; me: string; access: ReturnType<typeof projectAccessFor>; initials?: string; mentionCandidates:readonly MentionTarget[] }) {
+function ReplyCard({ action, reply, commentary, verse, me, access, initials, mentionCandidates, threaded=false, parentLabel, nested=false, eligible=true }:
+  { action: StudioAction; reply: Reply; commentary: Entry; verse: number; me: string; access: ReturnType<typeof projectAccessFor>; initials?: string; mentionCandidates:readonly MentionTarget[]; threaded?:boolean; parentLabel?:string; nested?:boolean; eligible?:boolean }) {
   const canEdit = canEditVersePost(access, reply.author_id, me);
   const canDelete = canChangeProjectPost(access, "delete_replies", reply.author_id, me);
   const canResolve = canChangeProjectPost(access, "resolve_replies", commentary.author_id, me);
@@ -179,7 +175,7 @@ function ReplyCard({ action, reply, commentary, verse, me, access, initials, men
   return <CommentaryReply avatar={<Avatar id={reply.author_id} me={me} initials={initials} />}
     time={posted && Number.isFinite(posted.getTime()) ? <time dateTime={reply.created_at} className="text-xs text-fg-secondary">· {new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", timeZone: "UTC" }).format(posted)}</time> : undefined}
     body={reply.body} resolved={Boolean(reply.resolved_at)} canEdit={canEdit} canDelete={canDelete} canResolve={canResolve}
-    adminEdit={reply.author_id !== me} verse={verse} entry={commentary.id} reply={reply.id} action={action} mentionTargets={parseMentionTargets(reply.mention_targets)??[]} mentionCandidates={mentionCandidates} />;
+    adminEdit={reply.author_id !== me} verse={verse} entry={commentary.id} reply={reply.id} action={action} mentionTargets={parseMentionTargets(reply.mention_targets)??[]} mentionCandidates={mentionCandidates} canReply={threaded&&eligible&&access.allows("add_replies")} targetLabel={mentionCandidates.find(x=>x.user_id===reply.author_id)?.label??"Project collaborator"} parentLabel={parentLabel} nested={nested} />;
 }
 
 function Footnotes({ notes, anchor }: { notes: Footnote[]; anchor: string }) {
@@ -240,17 +236,27 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
   const verseIds = [...ids.values()];
   const sectionIds = (sections?.data ?? []).map(({ id }) => id);
   async function loadComments(){
-    if(!verseIds.length)return null;
-    const fetch=(mentions:boolean)=>supabase.from("commentaries").select(`id,author_id,verse_id,end_verse_id,kind,title,body,body_doc,commentary_footnotes(sort_order,body),project_commentary_discussions(id,author_id,body,created_at,resolved_at${mentions?",mention_targets":""})`).eq("project_id",project.id).in("verse_id",verseIds).order("sort_order").order("id");
-    const result=await fetch(true);return result.error&&["42703","PGRST204"].includes(result.error.code)?fetch(false):result;
+    if(!verseIds.length)return {result:null,threaded:false};
+    const fetch=(mentions:boolean,threaded=false)=>supabase.from("commentaries").select(`id,author_id,verse_id,end_verse_id,kind,title,body,body_doc,commentary_footnotes(sort_order,body),project_commentary_discussions(id,author_id,body,created_at,resolved_at${mentions?",mention_targets":""}${threaded?",reply_to_id,thread_root_id":""})`).eq("project_id",project.id).in("verse_id",verseIds).order("sort_order").order("id");
+    if(await nestedRepliesAvailable(supabase)){
+      const result=await fetch(true,true);
+      if(!result.error)return {result,threaded:true};
+      if(!["42703","PGRST204"].includes(result.error.code))return {result,threaded:false};
+    }
+    const result=await fetch(true);
+    return {result:result.error&&["42703","PGRST204"].includes(result.error.code)?await fetch(false):result,threaded:false};
   }
-  const [comments,candidates, translations, translationsNotes, portions, profiles] = await Promise.all([
+  const [commentData,candidates, translations, translationsNotes, portions, profiles] = await Promise.all([
     loadComments(),supabase.rpc("review_mention_candidates",{p_project:project.id}),
     verseIds.length ? supabase.from("project_verse_translations").select("verse_id,body,is_edited").eq("project_id", project.id).in("verse_id", verseIds) : null,
     verseIds.length ? supabase.from("project_verse_translation_footnotes").select("verse_id,sort_order,body").eq("project_id", project.id).in("verse_id", verseIds) : null,
     fallback && sectionIds.length ? supabase.from("parashah_introductions").select("section_id,body,body_doc").eq("project_id", project.id).in("section_id", sectionIds) : null,
     supabase.rpc("studio_member_icons", { p_project: project.id }),
   ]);
+  const {result:comments,threaded}=commentData;
+  const allEntries=(comments?.data??[]) as unknown as Entry[];
+  const availability=access.allows("add_replies")?await projectReplyAvailability(supabase,project.id,allEntries.flatMap(e=>[e.author_id,...(e.project_commentary_discussions??[]).map(r=>r.author_id)])):null;
+  const replyAllowed=(id:string|null|undefined)=>!id||availability===null||availability.includes(id);
   const mentionCandidates: MentionTarget[]=!candidates.error&&Array.isArray(candidates.data)?candidates.data.flatMap(value=>parseMentionTargets([value])??[]):[];
   const loadedError = [projectIntro, bookIntro, chapterIntro, comments, translations, translationsNotes, portions].some((result) => result?.error) || (articles.error && !fallback);
   const avatarIds = new Map<string, string>((profiles.data ?? []).map((profile: { user_id: string; initials: string }) => [profile.user_id, profile.initials]));
@@ -270,7 +276,7 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
     const remaining = notes.filter((note) => !english.includes(`{{fn:${note.sort_order}}}`));
     const section = sections?.data?.find((row) => row.title === verse.parashah);
     const portion = portions?.data?.find((row) => row.section_id === section?.id) ?? null;
-    const entries = ((comments?.data ?? []) as unknown as Entry[]).filter((entry) => entry.verse_id === verseId);
+    const entries = allEntries.filter((entry) => entry.verse_id === verseId);
     if (verseId) coverage[verse.osisId] = { verseId, commentaryCount: entries.length, edited: projectEnglish?.is_edited === true };
     const endChoices = alternate ? loaded.verses.filter(row => row.number >= verse.number).map(row => ({value: row.number, label: verseLabel(row.number)})) : undefined;
     const targetReference = `${displayTitle} ${verseLabel(verse.number)}`;
@@ -281,6 +287,14 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
       {verseId && (access.allows("add_commentary") || entries.length > 0) && <CommentaryOrder draftIdentity={access.allows("add_commentary") ? {accountId:user.id,projectId:project.id} : undefined} verse={verseId} targetReference={targetReference} canEdit={canReorder} canAdd={access.allows("add_commentary")} endChoices={endChoices} action={studio} searchArticles={searchArticles} readOrder={readCommentaryOrder.bind(null, route, verseId)} items={entries.map(entry => {
         const endVerse = verseRows?.find(row => row.id === entry.end_verse_id)?.number ?? verse.number;
         const replies = [...(entry.project_commentary_discussions ?? [])].sort((a, b) => a.id - b.id);
+        const groups=threaded?groupReplyThreads(entry.id,replies.map(row=>({...row,discussionId:entry.id,parentId:row.reply_to_id??null,rootId:row.thread_root_id??null,createdAt:row.created_at}))):[];
+        const replyById=new Map(replies.map(row=>[row.id,row]));
+        const parentLabel=(parentId:number|null)=>{
+          if(parentId===null)return undefined;
+          const parent=replyById.get(parentId);
+          return parent?(mentionCandidates.find(x=>x.user_id===parent.author_id)?.label??"Project collaborator"):"unavailable reply";
+        };
+        const renderReply=(row:Reply,nested=false,parentId:number|null=null)=><ReplyCard key={row.id} reply={row} commentary={entry} action={studio} verse={verseId!} me={user.id} access={access} initials={avatarIds.get(row.author_id)} mentionCandidates={mentionCandidates} threaded={threaded} nested={nested} parentLabel={parentLabel(parentId)} eligible={replyAllowed(row.author_id)}/>;
         const canEditNote = canEditVersePost(access, entry.author_id, user.id);
         const canDeleteNote = canDeleteProjectCommentary(access, entry.author_id, user.id, replies.map(reply => reply.author_id));
         const doc = entry.body_doc ?? commentaryDocument(entry.body);
@@ -303,19 +317,22 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
             footnotes: entry.commentary_footnotes, endChoices, label: "Edit commentary", adminEditConfirmed: entry.author_id !== user.id,
           } : undefined}
           deleteAction={canDeleteNote ? { action: studio, verse: verseId } : undefined}
-          replies={(replies.length > 0 || access.allows("add_replies")) && <details data-commentary-thread className="group/thread grid gap-1 border-t border-border-subtle pt-0.5">
+          replies={(replies.length > 0 || (access.allows("add_replies")&&replyAllowed(entry.author_id))) && <details data-commentary-thread className="group/thread grid gap-1 border-t border-border-subtle pt-0.5">
             <summary className="flex min-h-11 w-full cursor-pointer list-none items-center gap-1.5 rounded-lg px-2 text-sm text-fg-secondary-elevated hover:bg-surface-elevated focus-visible:outline-2 focus-visible:outline-focus-ring [&::-webkit-details-marker]:hidden" aria-label={`Replies (${replies.length})`} title="Replies">
               <MessageCircle aria-hidden="true" className="size-4" /> <span aria-hidden="true">{replies.length ? `${replies.length} ${replies.length === 1 ? "reply" : "replies"}` : "Reply"}</span>
               <ChevronDown aria-hidden="true" className="ms-auto size-4 group-open/thread:rotate-180" />
             </summary>
-            {replies.length > 0 && <ul aria-label="Replies" className="mb-2 grid gap-1">
-              {replies.map(reply => <ReplyCard key={reply.id} reply={reply} commentary={entry} action={studio}
-                verse={verseId} me={user.id} access={access} initials={avatarIds.get(reply.author_id)} mentionCandidates={mentionCandidates} />)}
-            </ul>}
-            {access.allows("add_replies") && <StudioActionForm action={studio} reset className="mt-1">
-              <StudioFields verse={verseId} entry={entry.id} op="comment" />
-              <ReplyComposer candidates={mentionCandidates} />
-            </StudioActionForm>}
+            <ReplyThreadProvider enabled={threaded}>
+              {replies.length > 0 && <ul aria-label="Replies" className="mb-2 grid gap-1">
+                {threaded?groups.map(group=><li key={group.rootId} data-reply-thread-root={group.rootId}>
+                  <ul className="grid gap-1" aria-label="Reply thread">
+                    {group.root?renderReply(group.root):<li className="text-xs text-fg-secondary py-2">Original reply unavailable</li>}
+                    {group.replies.map(row=>renderReply(row,true,row.parentId))}
+                  </ul>
+                </li>):replies.map(row=>renderReply(row))}
+              </ul>}
+              {access.allows("add_replies")&&<ThreadReplyComposer action={studio} verse={verseId} entry={entry.id} mentionCandidates={mentionCandidates} rootReplyAllowed={replyAllowed(entry.author_id)} hasEligibleNested={threaded&&replies.some(r=>replyAllowed(r.author_id))}/>}
+            </ReplyThreadProvider>
           </details>} /> };
       })} />}
     </>;

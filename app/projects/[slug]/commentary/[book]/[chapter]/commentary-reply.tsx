@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Ellipsis, Pencil, Save, Trash2, X } from "lucide-react";
+import { Check, Ellipsis, Pencil, Reply, Save, Trash2, X } from "lucide-react";
 import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { accountButtonClass, accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
 import { focusInCommentaryPane } from "./commentary-pane-focus";
@@ -8,15 +8,18 @@ import { OtherAuthorEditDialog } from "./other-author-edit-dialog";
 import { StudioActionForm } from "./studio-editor";
 import { MentionTextarea } from "./mention-textarea";
 import type { MentionTarget } from "@/lib/personal-review";
+import { useReplyTarget } from "./reply-thread-composer";
 import type { StudioResult } from "./studio-actions";
 
 const iconButton = "inline-flex size-11 shrink-0 items-center justify-center rounded-full text-fg-secondary-elevated hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring";
 const menuItem = "flex min-h-11 w-full items-center gap-2 rounded-xl px-3 text-start text-sm font-medium hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring";
 
-export function CommentaryReply({ avatar, time, body, resolved, canEdit, canDelete, canResolve, adminEdit, verse, entry, reply, action, mentionTargets=[], mentionCandidates=[] }: {
+export function CommentaryReply({ avatar, time, body, resolved, canEdit, canDelete, canResolve, adminEdit, verse, entry, reply, action, mentionTargets=[], mentionCandidates=[], targetLabel, parentLabel, nested=false, canReply=false }: {
   avatar: ReactNode; time?: ReactNode; body: string; resolved: boolean; canEdit: boolean; canDelete: boolean; canResolve: boolean; adminEdit: boolean;
+  targetLabel?:string; parentLabel?:string; nested?:boolean; canReply?:boolean;
   verse: number; entry: number; reply: number; mentionTargets?:readonly MentionTarget[]; mentionCandidates?:readonly MentionTarget[]; action: (form: FormData) => Promise<StudioResult>;
 }) {
+  const thread=useReplyTarget();
   const [open, setOpen] = useState(false);
   const [editing, setEditing] = useState(false);
   const [confirmEdit, setConfirmEdit] = useState(false);
@@ -52,10 +55,11 @@ export function CommentaryReply({ avatar, time, body, resolved, canEdit, canDele
     return () => { if (menu.open) menu.close(); };
   }, [open]);
 
-  return <li data-commentary-reply={reply} tabIndex={-1} className="grid min-w-0 gap-1 border-b border-border-subtle py-1 last:border-b-0">
+  return <li data-commentary-reply={reply} tabIndex={-1} className={`grid min-w-0 gap-1 border-b border-border-subtle py-1 last:border-b-0 ${nested?"ms-4 border-s ps-2":""}`} data-nested-reply={nested?"true":undefined}>
     <div className="flex min-w-0 items-center justify-between gap-1">
       <div className="flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-1">{avatar}{time}</div>
       <div className="flex shrink-0 items-center">
+        {thread&&canReply&&targetLabel&&<button type="button" data-reply-action="hover" disabled={thread.pending} aria-label={`Reply to ${targetLabel}`} title={`Reply to ${targetLabel}`} className={iconButton} onClick={event=>thread.choose({id:reply,label:targetLabel},event.currentTarget)}><Reply aria-hidden="true" className="size-4"/></button>}
         {canResolve ? <StudioActionForm action={action}>
           {fields("resolve-reply")}
           <input type="hidden" name="resolution" value={resolved ? "reopen" : "resolve"} />
@@ -69,6 +73,7 @@ export function CommentaryReply({ avatar, time, body, resolved, canEdit, canDele
           aria-label="Reply options" title="Reply options" className={iconButton} onClick={() => setOpen(true)}><Ellipsis aria-hidden="true" className="size-5" /></button>}
       </div>
     </div>
+    {parentLabel&&<p className="ms-10 text-xs text-fg-secondary wrap-anywhere">Reply to {parentLabel}</p>}
     {editing ? <StudioActionForm action={action} onSaved={closeEdit} className="ms-10 min-w-0">
       {fields("edit-reply")}
       {adminEdit && <input type="hidden" name="adminEditConfirmed" value="1" />}

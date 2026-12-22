@@ -1,0 +1,84 @@
+import assert from "node:assert/strict";
+import {readFile,readdir} from "node:fs/promises";
+if(!process.env.DRASHX_PGLITE_MODULE)throw new Error("Set DRASHX_PGLITE_MODULE to isolated PGlite");
+const {PGlite}=await import(process.env.DRASHX_PGLITE_MODULE);
+const db=new PGlite();
+const [a,b,c]=Array.from({length:3},(_,i)=>"10000000-0000-4000-8000-00000000000"+(i+1));
+const handles=new Map([[a,"fixture-a"],[b,"fixture-b"],[c,"fixture-c"]]);
+const q=async(s,args=[]) => (await db.query(s,args)).rows;
+const first=async(s,args=[]) => (await q(s,args))[0];
+const actor=async(id,fn)=>{await db.exec("begin");try{await db.exec(id?"set local role authenticated":"set local role anon");await q("select set_config('request.jwt.claim.sub',$1,true)",[id??""]);const result=await fn();await db.exec("commit");return result;}catch(error){await db.exec("rollback");throw error;}};
+const state=(who,target)=>actor(who,()=>first("select public.profile_follow_state($1) data",[handles.get(target)])).then(r=>r.data);
+const follow=(who,target,on=true)=>actor(who,()=>first("select public.set_profile_follow($1,$2) data",[handles.get(target),on])).then(r=>r.data);
+const block=(who,target,on=true)=>actor(who,()=>first("select public.set_profile_block($1,$2) data",[handles.get(target),on])).then(r=>r.data);
+const counts=who=>actor(who,()=>first("select * from public.my_follow_counts()"));
+const denied=(promise,codes)=>assert.rejects(promise,e=>codes.includes(e.code));
+try{
+ await db.exec(await readFile("supabase/tests/auth_stub.sql","utf8"));
+ for(const f of (await readdir("supabase/migrations")).filter(x=>x.endsWith(".sql")).sort())await db.exec(await readFile("supabase/migrations/"+f,"utf8"));
+ for(const [id,handle] of handles){
+   await q("insert into auth.users(id) values($1)",[id]);
+   await q("insert into public.profiles(id,full_name,details_prompted_at) values($1,'Synthetic private name',now()) on conflict(id) do nothing",[id]);
+   await q("insert into public.legal_acceptances(user_id,slug,version) select $1,slug,version from public.legal_documents where requires_acceptance",[id]);
+   await actor(id,()=>q("insert into public.public_profile_drafts(user_id,public_name,handle,published,publication_consent_at,publication_privacy_version) values($1,$2,$2,true,now(),'2026-12-15.1')",[id,handle]));
+ }
+ assert.equal(await state(a,b),null);
+ assert.equal(await follow(a,b),null);
+ assert.equal((await actor(a,()=>first("select public.my_follow_management_available() enabled"))).enabled,false);
+ await denied(actor(null,()=>q("select public.profile_follow_state('fixture-b')")),["42501"]);
+ await denied(actor(null,()=>q("select * from public.my_follow_counts()")),["42501"]);
+ await denied(actor(a,()=>q("update private.user_follow_controls set enabled=true")),["42501"]);
+ await denied(actor(a,()=>q("insert into private.user_follows(follower_id,followed_id) values($1,$2)",[a,b])),["42501"]);
+ await denied(actor(a,()=>q("select private.lock_relationship_pair($1,$2)",[b,c])),["42501"]);
+ assert((await first("select relrowsecurity from pg_class where oid='private.user_follows'::regclass")).relrowsecurity);
+ // Either gate alone cannot turn on follows.
+ await q("update private.user_follow_controls set enabled=true");
+ assert.equal(await follow(a,b),null);
+ await q("update private.user_block_controls set enabled=true");
+ assert.equal(await state(a,a),null);
+ assert.equal(await follow(a,a),null);
+ assert.deepEqual(await state(a,b),{following:false,mutual:false,can_follow:true});
+ assert.deepEqual(await follow(a,b),{following:true,mutual:false,can_follow:true});
+ assert.deepEqual(await follow(a,b),{following:true,mutual:false,can_follow:true});
+ assert.deepEqual(await counts(a),{followers:0,following:1});
+ assert.deepEqual(await counts(b),{followers:1,following:0});
+ assert.deepEqual(await state(b,a),{following:false,mutual:false,can_follow:true},"incoming non-mutual identity not exposed");
+ assert.equal((await actor(b,()=>q("select * from private.user_follows"))).length,0);
+ assert.equal((await actor(c,()=>q("select * from private.user_follows"))).length,0);
+ assert(!Object.hasOwn((await actor(null,()=>first("select public.read_public_profile('fixture-b') data"))).data,"followers"));
+ assert.deepEqual(await follow(b,a),{following:true,mutual:true,can_follow:true});
+ assert.deepEqual(await state(a,b),{following:true,mutual:true,can_follow:true});
+ await follow(c,b);
+ assert.deepEqual(await counts(b),{followers:2,following:1});
+ assert.equal((await actor(a,()=>q("select * from public.my_following_profiles()")))[0].mutual,true);
+ // Direct privileged import must also deny self via CHECK and blocked pair via trigger.
+ assert.equal(await block(a,b),true);
+ assert.equal(await state(a,b),null);assert.equal(await state(b,a),null);
+ assert.equal(await follow(a,b),null);assert.equal(await follow(b,a),null);
+ await denied(q("insert into private.user_follows(follower_id,followed_id) values($1,$2)",[a,b]),["42501"]);
+ assert.deepEqual(await counts(a),{followers:0,following:0});
+ assert.deepEqual(await counts(b),{followers:1,following:0},"unrelated follower survives");
+ await denied(q("update private.user_follows set followed_id=$1 where follower_id=$2",[a,c]),["42501"]);
+ assert.equal(await block(b,a),true);
+ assert.equal(await block(a,b,false),false);
+ assert.equal(await follow(a,b),null,"mutual blocks independent");
+ assert.equal(await block(b,a,false),false);
+ assert.deepEqual(await state(a,b),{following:false,mutual:false,can_follow:true},"unblock must not restore follows");
+ await follow(a,b);
+ assert.deepEqual(await counts(b),{followers:2,following:0});
+ // Profile unpublishing conceals labels but permits stable-ID unfollow.
+ await actor(b,()=>q("update public.public_profile_drafts set published=false,publication_consent_at=null where user_id=$1",[b]));
+ assert.equal(await state(a,b),null);assert.equal(await follow(a,b),null);
+ const outgoing=await actor(a,()=>q("select * from public.my_following_profiles()"));
+ assert.equal(outgoing.length,1);assert.equal(outgoing[0].handle,null);assert.equal(outgoing[0].public_name,null);
+ assert.equal((await actor(a,()=>first("select public.unfollow_my_profile_user($1) removed",[b]))).removed,true);
+ assert.deepEqual(await counts(a),{followers:0,following:0});
+ await actor(b,()=>q("update public.public_profile_drafts set published=true,publication_consent_at=now(),publication_privacy_version='2026-12-15.1' where user_id=$1",[b]));
+ await q("update private.user_follow_controls set enabled=false");
+ assert.equal(await follow(b,c),null);
+ assert.equal((await state(c,b)).can_follow,false);
+ assert.equal((await actor(c,()=>first("select public.my_follow_management_available() enabled"))).enabled,true);
+ assert.deepEqual(await follow(c,b,false),{following:false,mutual:false,can_follow:false});
+ assert.equal((await actor(c,()=>first("select public.my_follow_management_available() enabled"))).enabled,false);
+ console.log("Private follow graph: dual gates, own-only, mutual/idempotent, private aggregates, both-way block removal, no restoration, hidden-profile unfollow, rollback PASS");
+}finally{await db.close();}

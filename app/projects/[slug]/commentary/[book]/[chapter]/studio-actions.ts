@@ -1,5 +1,6 @@
 "use server";
-import { parseMentionTargets, mentionsInBody } from "@/lib/personal-review";
+import { nestedRepliesAvailable } from "@/lib/reply-thread-feature";
+import { parseMentionTargets, mentionsInBody, validReviewId } from "@/lib/personal-review";
 import { parseArticleReference } from "@/lib/article-reference";
 import type { CommentaryNode } from "@/lib/commentary-document";
 import { parseCommentaryPlacement } from "@/lib/commentary-placement";
@@ -56,7 +57,11 @@ export async function mutateStudio(route: CommentaryRoute, form: FormData): Prom
     }
     if (op === "comment") {
       if (!access.allows("add_replies")) return error("You do not have access to post replies.");
-      const result = await supabase.from("project_commentary_discussions").insert({ commentary_id: entry, author_id: user.id, body, ...(mentionTargets?{mention_targets:mentionTargets}:{}) });
+      const replyTo=form.has("replyTo")?validReviewId(form.get("replyTo")):null;
+      if(form.has("replyTo")&&(!await nestedRepliesAvailable(supabase)||!replyTo))return error("Choose an available reply target.");
+      const result = await supabase.from("project_commentary_discussions").insert({ commentary_id: entry, author_id: user.id, body, ...(mentionTargets?{mention_targets:mentionTargets}:{}), ...(replyTo?{reply_to_id:replyTo}:{}) });
+      if(result.error?.code==="42501")return error("This reply is unavailable. Your draft is still here.");
+      if(replyTo&&result.error&&["22023","42703","PGRST204"].includes(result.error.code))return error("That reply target is no longer available. Cancel or choose another reply.");
       failed = Boolean(result.error);
       message = "Reply posted.";
     } else {

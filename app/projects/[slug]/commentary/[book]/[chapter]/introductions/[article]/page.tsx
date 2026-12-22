@@ -1,3 +1,6 @@
+import { projectReplyAvailability } from "@/lib/project-reply-availability";
+import { nestedRepliesAvailable, articleMentionsAvailable } from "@/lib/reply-thread-feature";
+import { parseMentionTargets, scopedReviewReturn, validReviewId, type MentionTarget } from "@/lib/personal-review";
 import { PageBackLink, pageBackTitleRowClass } from "@/app/components/page-back-link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -17,7 +20,7 @@ import { saveManagerIntro, deleteManagerIntro } from "../actions";
 
 export const metadata: Metadata = {title:"Articles · DrashX",robots:{index:false,follow:false}};
 
-async function Content({ params,searchParams }: {params:Promise<CommentaryRoute & {article:string}>;searchParams:Promise<{scope?:string;mode?:string;from?:string}>}) {
+async function Content({ params,searchParams }: {params:Promise<CommentaryRoute & {article:string}>;searchParams:Promise<{scope?:string;mode?:string;from?:string;note?:string;reviewReturn?:string}>}) {
   const {article,...route}=await params;
   const ctx=await commentaryContext(route);
   const tabs=await resolveIntroTabs(ctx);
@@ -40,11 +43,22 @@ async function Content({ params,searchParams }: {params:Promise<CommentaryRoute 
     const {article:data,choice}=loaded;
     back=manager?projectArticlesHref(route.slug,id):introsBack(route,choice.key);
     const footnotes=introFootnotes(data.body_doc);
-    const notes=await ctx.supabase.from("chapter_intro_notes")
-      .select("id,parent_id,author_id,quote,body,created_at").eq("article_id",id).order("id").returns<Note[]>();
+    const readNotes=(threaded:boolean)=>ctx.supabase.from("chapter_intro_notes")
+      .select(`id,parent_id,author_id,quote,body,created_at${threaded?",thread_root_id":""}`).eq("article_id",id).order("id").returns<Note[]>();
+    let threaded=await nestedRepliesAvailable(ctx.supabase);
+    let notes=await readNotes(threaded);
+    if(threaded&&notes.error&&["42703","PGRST204"].includes(notes.error.code)){threaded=false;notes=await readNotes(false);}
+    if(notes.error)threaded=false;
+    const candidates=threaded?await ctx.supabase.rpc("review_mention_candidates",{p_project:ctx.project.id}):null;
+    const mentionAliases: MentionTarget[]=candidates&&!candidates.error&&Array.isArray(candidates.data)?candidates.data.flatMap(value=>parseMentionTargets([value])??[]):[];
+    const articleMentions=threaded&&await articleMentionsAvailable(ctx.supabase);
+    const replyAvailability=ctx.access.allows("add_replies")?await projectReplyAvailability(ctx.supabase,ctx.project.id,(notes.data??[]).map(n=>n.author_id)):null;
+    const requestedNote=threaded?validReviewId(query.note):null;
+    const returnToReview=requestedNote?scopedReviewReturn(query.reviewReturn,route.slug,requestedNote,"article"):undefined;
+    const hasTarget=requestedNote&&notes.data?.some(note=>note.id===requestedNote);
     const fallback=commentaryDocument(data.body) as IntroNode;
-    child=<>{notes.error&&<StatusNotice tone="warning">Private notes could not be loaded.</StatusNotice>}
-      <IntroArticle backHref={back} article={{...data,body_doc:data.body_doc??fallback}} notes={notes.data??[]} me={ctx.user.id} initialEdit={ctx.canEdit&&query.mode==="edit"}
+    child=<>{notes.error&&<StatusNotice tone="warning">Private notes could not be loaded.</StatusNotice>}{requestedNote&&!hasTarget&&<StatusNotice tone="warning">That article reply is no longer available.</StatusNotice>}
+      <IntroArticle backHref={returnToReview??back} backLabel={returnToReview?"Return to review queue":undefined} focusNote={hasTarget?requestedNote??undefined:undefined} article={{...data,body_doc:data.body_doc??fallback}} notes={notes.data??[]} threaded={threaded} articleMentions={articleMentions} replyAvailability={replyAvailability} mentionAliases={mentionAliases} me={ctx.user.id} initialEdit={ctx.canEdit&&query.mode==="edit"}
         manager={manager} save={ctx.canEdit?(manager?saveManagerIntro:saveIntro).bind(null,route,id,choice.key):undefined} remove={ctx.canEdit?(manager?deleteManagerIntro:deleteIntro).bind(null,route,id):undefined}
         addNote={ctx.access.allows("add_replies") ? addIntroNote.bind(null,route,id) : undefined}><ArticleProse node={data.body_doc??fallback}/>
         {footnotes.length>0 && <details><summary className="cursor-pointer text-sm font-medium">Footnotes ({footnotes.length})</summary>

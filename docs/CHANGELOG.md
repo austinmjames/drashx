@@ -2,6 +2,13 @@
 
 Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [ROADMAP.md](ROADMAP.md) and the linked milestone specs. This log separates production releases from work that still needs a release or follow-up. Add entries newest first, with PR links, what changed, and how it was verified. Do not include private deployment credentials or user data.
 
+## December 22, 2026
+
+### Local candidate, held for independent security and protected QA
+- Added owner-managed user blocks in Profile and Settings, with bidirectional restrictions for directed replies, selected mentions and invitation acceptance while preserving existing shared writing and membership. New block creation remains off by default; previously saved blocks survive disabling creation. (#69, dependent #413)
+- Added private follow/unfollow and mutual follows using the same block model; blocking removes both directional follows without restoring them on unblock. Private own counts only; public counts remain scoped to #269. (#70)
+- Added project-scoped Review status and collaborator filters applied before pagination, with resolved history and stable exact return links. Retained one project selector; separate default-off filter capability. (#41)
+
 ## December 17, 2026
 
 ### Prepared for release

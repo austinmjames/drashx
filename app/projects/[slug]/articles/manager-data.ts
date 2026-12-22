@@ -60,3 +60,14 @@ export function managerEditorHref(slug:string,article:ManagerArticle,books:Map<n
   }else if(article.scope!=="project")return null;
   return introHref({slug,book,chapter:String(chapter)},article.id)+"?mode=edit&from=manager";
 }
+
+/** Resolve the current authorized article location, not a stale verse from an old notification. */
+export async function managerDiscussionHref(ctx:Context,slug:string,id:number){
+ const result=await ctx.supabase.from("chapter_intro_articles").select(fields).eq("project_id",ctx.project.id).eq("id",id).maybeSingle().returns<ManagerArticle|null>();
+ if(result.error||!result.data)return null;
+ const row=result.data,bookId=row.book_id??row.chapters?.book_id;
+ const books=new Map<number,ManagerBook>();
+ if(bookId){const b=await ctx.supabase.from("books").select("id,slug,title,osis_code").eq("id",bookId).maybeSingle().returns<ManagerBook|null>();if(b.error||!b.data)return null;books.set(bookId,b.data);}
+ const editor=managerEditorHref(slug,row,books);if(!editor)return null;
+ const path=new URL(editor,"https://drashx.com");path.search="";return path.pathname;
+}

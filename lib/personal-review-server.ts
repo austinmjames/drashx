@@ -8,6 +8,10 @@ export function decodeReviewSummary(value:unknown):ReviewSummary|null{
  const r=row as Record<string,unknown>;const unresolved=count(r.unresolved),mentions=count(r.mentions),unread=count(r.unread),attention=count(r.attention);
  return unresolved===null||mentions===null||unread===null||attention===null?null:{unresolved,mentions,unread,attention};
 }
+export function decodeActivitySummary(value:unknown):ReviewSummary|null{
+ const row=Array.isArray(value)?value[0]:value;if(!row||typeof row!=="object")return null;
+ const r=row as Record<string,unknown>;return decodeReviewSummary({...r,mentions:r.activity});
+}
 /** No placeholder entry on legacy installations or if the private RPC is unavailable. */
 export const currentReviewSummary=cache(async():Promise<ReviewSummary|null>=>{
  const {supabase,user}=await currentUser();if(!supabase||!user)return null;

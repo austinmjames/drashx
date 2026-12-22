@@ -9,6 +9,8 @@ import { accountResult, settingsAccountLoginHref, type AccountSearchParams } fro
 import { NotConfigured } from "@/app/components/not-configured";
 import { supabaseEnv } from "@/lib/supabase/env";
 import { AccountSettings, SecuritySettings } from "./account-settings";
+import { FollowConnections } from "./follow-connections";
+import { BlockedProfiles } from "./blocked-profiles";
 import { LegalSettings } from "./legal-settings";
 import SettingsLoading from "./loading";
 import { SettingsSegments, type SettingsSectionId } from "./settings-segments";
@@ -36,13 +38,13 @@ async function SettingsBody({ searchParams }: { searchParams: Promise<AccountSea
     <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-4 px-4 py-6 sm:px-6 sm:py-10">
       <header><h1 className="font-display text-xl font-semibold sm:text-2xl">Settings</h1></header>
       <SettingsSegments initial={initial} signedIn={account.signedIn}
-        account={account.signedIn ? <AccountSettings account={account} params={params} /> : (
+        account={account.signedIn ? <><AccountSettings account={account} params={params}/><Suspense fallback={null}><FollowConnections/></Suspense></> : (
           <div className="grid gap-3">
             {!supabaseEnv().configured ? <NotConfigured /> : null}
             <Link href={settingsAccountLoginHref()} className={`${settingsLink} w-fit`}>Log in</Link>
           </div>
         )}
-        security={account.signedIn?<SecuritySettings params={params}/>:<Link href={settingsAccountLoginHref()} className={settingsLink}>Log in to change your password</Link>}
+        security={account.signedIn?<><SecuritySettings params={params}/><Suspense fallback={null}><BlockedProfiles/></Suspense></>:<Link href={settingsAccountLoginHref()} className={settingsLink}>Log in to change your password</Link>}
         help={<HelpSettings />}
         legal={<LegalSettings analytics={account.signedIn&&metrics} />}
       />

@@ -1,0 +1,26 @@
+import assert from "node:assert/strict";
+import {groupReplyThreads,immediateReplyRecipient,replyNotificationRecipients,type ThreadReply} from "../lib/reply-thread";
+
+const reply=(id:number,parentId:number|null,rootId:number|null,discussionId=1):ThreadReply=>({id,discussionId,parentId,rootId,createdAt:"2026-12-21T00:00:00Z"});
+const root=reply(1,null,null),child=reply(2,1,1),grandchild=reply(3,2,1),other=reply(4,null,null);
+const shuffled=[other,grandchild,child,root];
+assert.deepEqual(groupReplyThreads(1,shuffled).map(g=>[g.root?.id,g.replies.map(r=>r.id)]),[[1,[2,3]],[4,[]]]);
+assert.deepEqual(shuffled,[other,grandchild,child,root]);
+const deletedRoot=groupReplyThreads(1,[child,grandchild,other]);
+assert.equal(deletedRoot[0].root,null);assert.equal(deletedRoot[0].rootId,1);assert.deepEqual(deletedRoot[0].replies.map(r=>r.id),[2,3]);
+const deletedParent=groupReplyThreads(1,[root,grandchild,other]);assert.deepEqual(deletedParent[0].replies.map(r=>r.id),[3]);assert.equal(deletedParent[0].replies[0].parentId,2);
+assert.deepEqual(groupReplyThreads(1,[root,reply(8,1,1,2),other]).map(g=>g.rootId),[1,4]);
+assert.deepEqual(groupReplyThreads(1,[root,other,reply(8,4,1)]).flatMap(g=>g.replies.map(r=>r.id)),[]);
+assert.deepEqual(groupReplyThreads(1,[reply(5,6,1),reply(6,5,1)]),[]);
+assert.deepEqual(groupReplyThreads(1,[root,reply(5,5,1)]).flatMap(g=>g.replies),[]);
+assert.deepEqual(groupReplyThreads(1,[root,root,child]),[]);
+assert.deepEqual(groupReplyThreads(1,[root,reply(8,1,null),reply(9,8,1)]).flatMap(g=>g.replies),[]);
+assert.deepEqual(groupReplyThreads(1,[root,reply(5,8,1),reply(8,null,null,2)]).flatMap(g=>g.replies),[]);
+const deep=[root,...Array.from({length:5000},(_,i)=>reply(i+2,i+1,1))];
+assert.equal(groupReplyThreads(1,deep.reverse())[0].replies.length,5000);
+const members=new Set(["owner","editor","viewer"]);
+assert.equal(immediateReplyRecipient("viewer","editor",members),"editor");
+assert.equal(immediateReplyRecipient("editor","editor",members),null);
+assert.equal(immediateReplyRecipient("editor","removed",members),null);
+assert.deepEqual(replyNotificationRecipients("viewer","editor",["editor","owner","viewer","removed"],members),["editor","owner"]);
+console.log("Stable flat groups; deleted ancestors retained; invalid ancestry rejected; immediate-recipient deduplication and membership checks PASS");
