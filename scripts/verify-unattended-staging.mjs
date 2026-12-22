@@ -1,3 +1,4 @@
+import {verifySettledPhoneCommentary} from "./staging-qa-layout.mjs";
 // Local or GitHub-hosted execution. No static bypass URL, no secrets printed.
 // Vercel Trusted Sources validates short-lived OIDC tokens issued to this exact workflow.
 import assert from "node:assert/strict";
@@ -62,7 +63,11 @@ try{
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
    step=`${width} search type and reader options`;const input=page.getByRole("combobox",{name:"Search DrashX"});await input.focus();const types=page.getByRole("button",{name:/Search type:/});await types.click();const menu=page.getByRole("menu",{name:"Search type"});await menu.waitFor();assert(await menu.getByRole("menuitemradio",{name:"All",exact:true}).isVisible());await page.keyboard.press("Escape");await input.blur();
    const settings=await options();await settings.waitFor();assert(await settings.getByText("Languages",{exact:true}).isVisible());await page.keyboard.press("Escape");await settings.waitFor({state:"hidden"});
-   step=`${width} open and close commentary`;let pane=await openNote();if(width<768){const box=await pane.boundingBox();assert(box&&Math.abs(box.x)<1&&box.width>=width-1);assert.equal(await pane.evaluate(el=>getComputedStyle(el).borderTopLeftRadius),"0px");await pane.getByRole("button",{name:"Back to reader",exact:true}).click();await pane.waitFor({state:"hidden"});assert(page.url().includes(`/projects/${project}/commentary/matthew/1`));pane=await openNote();}
+   step=`${width} open commentary`;let pane=await openNote();if(width<768){
+    step=`${width} settled phone commentary geometry`;await verifySettledPhoneCommentary(page,pane,width);
+    step=`${width} Back preserves project passage`;await pane.getByRole("button",{name:"Back to reader",exact:true}).click();await pane.waitFor({state:"hidden"});assert(page.url().includes(`/projects/${project}/commentary/matthew/1`));
+    step=`${width} reopen commentary`;pane=await openNote();
+   }
    step=`${width} synthetic author write/save`;const stamp=`QA smoke ${Date.now()} ${width}`;createdTitle=stamp;
    const add=pane.getByRole("button",{name:"Add commentary",exact:true}).first();await add.click();const editor=pane.locator("[data-dx-authoring-editor]");await editor.waitFor();const title=editor.getByLabel("Title",{exact:true});if(await title.count())await title.fill(stamp);else await pane.getByLabel("Title",{exact:true}).fill(stamp);const body=editor.getByRole("textbox",{name:"Commentary",exact:true});await body.fill(stamp);await editor.getByRole("button",{name:"Save commentary",exact:true}).click();let card=pane.locator("[data-commentary-card]").filter({hasText:stamp});await card.waitFor();
    if(width<768){await pane.getByRole("button",{name:"Back to reader",exact:true}).click();assert(page.url().includes(`/projects/${project}/commentary/matthew/1`));pane=await openNote();card=pane.locator("[data-commentary-card]").filter({hasText:stamp});await card.waitFor();}
