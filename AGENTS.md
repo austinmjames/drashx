@@ -28,7 +28,7 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 `[milestone][p1|p2|p3|p4|p5] [Backlog|Planned|In Progress|Done:YYYY-MM-DD] #ID (xCount): Title`
 
-Items finished more than 14 days earlier move to the `SHIPPED:` block at the bottom and are not re-added. Do not scan GitHub issues, pull request threads, or other repo activity to decide status or priority. Track that only in this index.
+Items finished more than 14 days earlier move to the `SHIPPED:` block at the bottom and are not re-added. Keep the roadmap as the concise index; verify current issue status, labels, explicit product clarifications and active claims against GitHub before work. Do not infer completed status from an unverified PR.
 
 Detailed Scope, Acceptance, and Schema live in one file per milestone:
 
@@ -42,7 +42,7 @@ Detailed Scope, Acceptance, and Schema live in one file per milestone:
 - `docs/specs/m6-texts-translations.md`
 - `docs/specs/m7-mobile-offline.md`
 
-When implementing an `#ID`, read only its matching `docs/specs/m<milestone>-*.md` file.
+When implementing an `#ID`, read its matching `docs/specs/m<milestone>-*.md` file plus [the design and interaction contract](docs/DESIGN.md) and [one-page guide](docs/STYLE-GUIDE.md) for UI work; check the latest issue for clarifications.
 
 Keep `docs/CHANGELOG.md` current for GrokBot: capture shipped behavior, linked PRs, verification, and any handoff. Mark open work as open and reconcile matching roadmap/spec entries. Run a full QA and Material 3 design review every 20 main merges in addition to per-release checks.
 
@@ -52,9 +52,11 @@ Pull request descriptions and comments stay under five concise bullet lines: the
 
 ## 1. Hard Invariants (Non-Negotiable Rules)
 
+**Current UI design contract:** Before any UI feature, bug fix or audit read the [full design and interaction contract](docs/DESIGN.md) and [one-page style guide](docs/STYLE-GUIDE.md); GitHub #332 tracks the authoritative current decision. All UI issues/PRs must reference it and include responsive and interaction/accessibility evidence. It supersedes older iOS, monochrome, navigation geometry and typography briefs. Newer specific product decisions take precedence; do not duplicate existing features.
+
 Violating a product rule below fails review. Do not improvise around these. The no-hex rule is a ratchet: it blocks new violations and does not fail CI on code that already exists.
 
-1. **Material 3:** Use the [Material 3 design system](https://m3.material.io/) for application surfaces, controls, type, and navigation. Blue is primary; use paired on-colors and softer container roles instead of decorating every control. Keep the DX monogram and the verse-selection background neutral. Semantic status colors remain icon-only with text labels. Keep the existing marketing homepage design until the rest of the listed work is finished.
+1. **Material 3:** Use the [Material 3 design system](https://m3.material.io/) for application surfaces, controls, type, and navigation. Blue is primary; use paired on-colors and softer container roles instead of decorating every control. Keep the DX monogram and the verse-selection background neutral. Use coordinated, named shared colors for meaning (status, categories, data visualization, project icons, avatars and user highlights). Use paired foregrounds and text/icon cues, not color alone; no blanket monochrome requirement. Keep the existing marketing homepage design until the rest of the listed work is finished.
 2. **No new raw colors in components (ratchet):** Do not add raw hex literals, `rgb()`/`hsl()`, Tailwind palette utilities (`bg-zinc-*`, `text-red-*`, `bg-green-*`), or component-local `dark:` color overrides in `app/` components. Consume semantic CSS variables / `@theme inline` utilities. This is a baseline, not a hard CI failure on existing code: a pull request may not add new violations. Exempt `next/og` image routes, print CSS, and `app/globals.css`.
 3. **Brand mark (R2h):** The brand is the DX monogram only (`DxMonogram`). Do not add a wordmark, and do not render one in a header, lockup, email, or OG image. Use Dark DX on light surfaces (`#FFFFFF`/`#FAFAFA`) and White DX on dark surfaces (`#09090B`/`#18181B`). Clear space: `0.25x` height; minimum sizes: `16px` favicon, `20px` UI header, `0.25in` print.
 4. **No Casual Social Mechanics:** Never build "like" buttons, upvote counters, or youth-group framing. DrashX is a scholarly peer-to-peer reading, commentary, and bookmaking workspace.
@@ -77,7 +79,7 @@ Define semantic tokens once under `:root` and `.dark`, and map them via `@theme 
 
 - See [the design rollout](docs/DESIGN.md) and the live tokens in `app/globals.css`. Use the corresponding on-color for filled roles and neutral surface roles for large reading areas.
 - Normal text and control text must clear 4.5:1 against their assigned surface; interactive outlines and meaningful icons require at least 3:1. Decorative borders are not required to convey meaning.
-- Reading selection stays neutral, with no outer border or mandatory indicator hue. Only semantic status icons use red, green, or orange.
+- Reading selection stays neutral, with no outer border or mandatory indicator hue. Reserve red/green/orange semantic roles for error/success/warning; additional coordinated palettes for categories, visualization and user customization are permitted, with contrast and non-color cues.
 - Keep prominent or unfamiliar actions labeled. Familiar actions can lead with icons, with an accessible name and a hover hint. Do not rely on hover for touch or keyboard use.
 - Use Material 3 state layers and surface hierarchy instead of decorative Apple-style glass.
 
@@ -120,33 +122,32 @@ Define semantic tokens once under `:root` and `.dark`, and map them via `@theme 
 
 ## 4. Responsive Shell (Phone / Tablet / PC), Iconography, States & Motion
 
-### Iconography (`lucide-react`, planned, not installed)
+### Iconography (`lucide-react`)
 - Uniform `1.5px` stroke width across all sizes (never `2.5px+` or duotone). Phosphor Regular (`1.5px`) allowed only if a specialized scholarly glyph is absent from Lucide.
 - Sizes: `16px` (pills, breadcrumbs, inline verse actions, share items, toast status icons), `20px` (left rail, top bar triggers, bottom command bar), `24px` (empty states).
 - Canonical icon map: `book-open`, `library`, `bookmark`, `languages`, `quote`, `file-text`, `message-square-plus`, `message-circle`, `bell`, `share-2`, `sliders-horizontal`, `grip-vertical`, `arrow-up`, `arrow-down`, `command`, `panel-left`, `sun`, `moon`, `download`, `check-circle-2`, `alert-triangle`, `x-circle`.
 
 ### Mobile-First Breakpoint Contract (`4px` Base Grid)
-- **Phone (`<768px`, unprefixed base Tailwind classes):** Single-column stacked layout, overlay left nav drawer, bottom sheets, compact pill, zero horizontal scroll.
+- **Phone (`<768px`, unprefixed base Tailwind classes):** Single-column stacked layout; compact global search and persistent project context, stable labeled bottom nav, contextual sheets; zero page-level horizontal scroll.
 - **Tablet (`768px–1023px`, `md:` Tailwind prefix):** Overlay left nav drawer + slide-over commentary sheet, toggleable Side-by-Side or Stacked reader, desktop-class setup screens reachable in tablet landscape (`>=1024px` landscape tablets naturally inherit `lg:`).
 - **PC / Desktop (`>=1024px`, `lg:` Tailwind prefix):** Persistent collapsible left rail, centered parallel or stacked stream, persistent right commentary drawer, full authoring/admin/export suites.
 
 ### Shell Geometry by Viewport
-| Shell Region | Phone (`<768px`, base) | Tablet (`768px–1023px`, `md:`) | PC / Desktop (`>=1024px`, `lg:`) | Shared Structural Rules |
-| :--- | :--- | :--- | :--- | :--- |
-| Sticky Top Bar | `56px` height, compact actions + drawer trigger | `56px` height, drawer trigger + full controls | `56px` height, rail collapse toggle + full controls | `1px` bottom `--border-subtle`, `z-index: 30`; `DxMonogram` only, breadcrumb, Options, Bell, Profile, primary CTA |
-| Left Navigation Rail | Top-bar triggered overlay drawer | Overlay slide-over drawer | Persistent collapsible (`260px` expanded / `64px` collapsed) | `--bg-rail`, `1px` right `--border-subtle`; recursive tree supporting arbitrary-depth L2 `sections` (`parent_id`) |
-| Reading Stream (Stacked) | Full width (zero horizontal overflow) — **forced always** | `720px` max-width centered | `720px` max-width centered | Original text directly above English; `2px` `--highlight-active-verse` left bar on active verse |
-| Reading Stream (Side-by-Side) | **Disabled** (auto-switches to Stacked) | Full width, `24px` gutter (row-aligned) | `1120px` max-width, `24px` gutter (row-aligned) | Toggleable via Reader Options or `⌘⇧P` on Tablet & PC |
-| Commentary & Thread Pane | Slide-over or bottom sheet | Slide-over sheet (`380px` panel) | Persistent `380px` right drawer | `1px` left `--border-subtle`; Lemma/Box/Callout notes + non-exported Review threads |
-| Floating Bottom Command Pill | `calc(100% - 32px)`, `52px` min-h, `16px` bottom offset | `680px` max-w, `52px` min-h, `24px` bottom offset | `680px` max-w, `52px` min-h, `24px` bottom offset | `--bg-surface-elevated`, `1px` `--border-control`, `9999px` radius (`24px` expanded), `z-index: 40` |
-| Reader Options & Profile Menus | Bottom sheets | Anchored popovers (or bottom sheets in narrow portrait) | Anchored popovers | Trap focus; restore focus to trigger on `Esc` |
-| Inverted Toast Stack | Bottom-center above command pill | Bottom-center above command pill | Bottom-center above command pill | Max `3` stacked (`8px` gap), `9999px` radius, `z-index: 50` |
+| Shell region | Phone | Tablet / Desktop |
+| --- | --- | --- |
+| Top bar | DX, flexible search, contextual overflow; separate persistent slim project row | One search; contextual controls only. Active project is resolved by the rail, not a duplicate selector. |
+| Navigation | Editor / Research / Review / More, labeled, safe-area aware. More holds secondary destinations. | Persistent desktop rail collapsed by default, project icon/switcher first, divider, Editor, Articles, Research, Review, Export, Profile, Settings at bottom. Edge chevron toggles rail, not a destination. Tablet adapts to available space. |
+| Project context | Single project selector with switch/manage/create. Preserve project context in full-screen authoring panels. | Same single selector, project name or icon + accessible name. Per-project review counts; no secondary review selector. |
+| Reader | Stacked; neutral verse selection. Full-screen commentary/article sheets preserve position and project context. | Stacked or side-by-side; right panel expands/collapses as needed. Neutral selection; no mandatory edge bar. |
+| Settings / Profile | Compact sections, one open when accordion used, keyboard and safe-area aware. | Settings uses section navigation left, selected content right; Profile uses private live preview. |
+| Overlays | Contextual sheets with safe dismissal, focus restoration and no default touch Back highlight. | Anchored popovers or dialogs; use shared components. |
+| Toasts | Above reserved nav/safe area, never obscure content. | Quiet bottom-center notices; avoid blocking actions. |
 
 ### Three-Column Capability Matrix (Phone / Tablet / PC)
 | Feature | Phone (`<768px`) | Tablet (`768px–1023px`) | PC / Desktop (`>=1024px`) |
 | :--- | :--- | :--- | :--- |
 | Reading & Infinite Scroll (R2) | Stacked always, zero overflow | Side-by-Side or Stacked, zero overflow | Side-by-Side or Stacked |
-| Search, Book Picker & Library (R2, R2e) | Compact pill + drawer + bottom sheets | Floating pill + overlay rail + popovers | Floating pill + collapsible rail + popovers |
+| Search, Book Picker & Library (R2, R2e) | Global search + contextual sheets | Global search + adaptive shell | Global search + collapsible rail + popovers |
 | Word Study (R2b) | Tap -> anchored popover / bottom sheet | Tap or pointer hover -> anchored popover | Pointer hover or tap -> anchored popover |
 | Commentary Authoring (R3) | Full CRUD (B/I/U/Bullets/`{{fn:N}}`) | Full CRUD + hardware keyboard shortcuts | Full CRUD + keyboard shortcuts |
 | Section Introductions (R3) | Read-only inline with section | Readable; inline editing reachable in landscape | Full inline editing (book/chapter/54 parashot) |
@@ -160,7 +161,7 @@ Define semantic tokens once under `:root` and `.dark`, and map them via `@theme 
 ### Interactive States, Motion & Toasts
 - **States:** Hover (`--bg-surface-elevated`), Pressed (`scale(0.98)` or inverted fill), Disabled (`opacity: 0.45`, `pointer-events: none`, `aria-disabled="true"`), Keyboard Focus (`2px solid var(--focus-ring)`, `2px` offset, `:focus-visible` only).
 - **Motion:** Popovers/micro-interactions `120ms ease-out`; rail/drawer `200ms cubic-bezier(0.2, 0, 0, 1)`; toasts `180ms ease-out`. Set all transition/animation durations to `0ms` under `@media (prefers-reduced-motion: reduce)`.
-- **Toasts:** Inverted monochrome pill (`--bg-inverted` fill, `--text-inverted` text, `9999px` radius), anchored bottom-center above the command pill (`z-index: 50`), max `3` stacked (`8px` gap). Confirmations (`check-circle-2`, `#16A34A`): auto-dismiss `4000ms` (pause on hover/focus), `role="status"` `aria-live="polite"`. Warnings (`alert-triangle`, `#D97706`) and Errors (`x-circle`, `#DC2626`): persist until dismissed/resolved, `role="alert"` `aria-live="assertive"`.
+- **Toasts:** Inverted monochrome pill (`--bg-inverted` fill, `--text-inverted` text, `9999px` radius), anchored bottom-center above reserved navigation/safe area (`z-index: 50`), max `3` stacked (`8px` gap). Confirmations (`check-circle-2`, `#16A34A`): auto-dismiss `4000ms` (pause on hover/focus), `role="status"` `aria-live="polite"`. Warnings (`alert-triangle`, `#D97706`) and Errors (`x-circle`, `#DC2626`): persist until dismissed/resolved, `role="alert"` `aria-live="assertive"`.
 
 ---
 
@@ -267,11 +268,11 @@ When a roadmap task (e.g., R2e library tree or L2 six-level Talmud rail) require
 Run before marking any UI task complete:
 - [ ] **Tokens & Lint:** No new raw hex values, Tailwind palette color classes, or local `dark:` color overrides outside the exempt files (`next/og` image routes, print CSS, `app/globals.css`). Existing violations are a baseline, not a CI failure. No `--border-subtle` on dark `#27272A` surfaces.
 - [ ] **Brand:** `DxMonogram` only. No wordmark in the header, in emails, or in OG images.
-- [ ] **Highlights and diffs:** Monochrome. Weight, underline, or a tint from tokens. No hue.
+- [ ] **Highlights and diffs:** Neutral verse selection; meaningful status, diff and user-selected highlights may use shared color tokens with legible non-color cues.
 - [ ] **Loading & Motion:** Zero spinners; `<Skeleton />` matches layout with ~150ms delay and static `prefers-reduced-motion` state.
 - [ ] **Full Responsive Viewport Matrix (Light & Dark):**
   - **Phone (`375px`):** Stacked scripture enforced, `scrollWidth <= clientWidth`, bottom sheets open cleanly, `44x44px` touch targets, largest font step (`1.4375x`) wraps cleanly.
   - **Tablet (`768px` portrait & `1024px` landscape):** Overlay left rail and slide-over commentary sheet work smoothly, Side-by-Side (`24px` gutter) and Stacked both render with zero overflow, `44x44px` touch targets preserved, desktop-class setup screens reachable in landscape.
-  - **PC / Desktop (`1280px`):** Collapsible left rail (`260px`/`64px`), `1120px` Side-by-Side / `720px` Stacked stream, persistent `380px` right drawer, `680px` floating command pill.
+  - **PC / Desktop (`1280px`):** Project-first left rail collapsed by default; edge chevron, single search, adjustable reader/right panel; verify no duplicate controls and Settings pinned at bottom.
 - [ ] **Multi-Script & Accessibility:** `lang="he" dir="rtl"`, `<bdi>`, SBLGNT with `lang="grc" dir="ltr"`, meteg (`U+05BD`) and rafe (`U+05BF`) stripped when cantillation is off; `:focus-visible` intact; SC 2.1.4 single-key toggle respected.
 - [ ] **Gap Ledger:** Every `DS-GAP(GXX)` comment has a matching `design/ds-gaps.json` entry.

@@ -114,7 +114,34 @@ try{
  };
  let ready=false;for(let i=0;i<60&&!ready;i++){try{ready=(await fetch(base+"/login",{signal:AbortSignal.timeout(5000)})).ok;}catch{await sleep(200);}}assert(ready);
  browser=await chromium.launch({executablePath:await bundled.executablePath(),args:bundled.args});
- if(editorMenuOnly){
+ if(process.argv.includes("--export-errors")){
+  for(const width of [390,768,1280]){
+   const c=await browser.newContext({viewport:{width,height:860},hasTouch:width<768,isMobile:width<768,colorScheme:width===1280?"dark":"light"});
+   await c.addCookies([{name:"sb-127-auth-token",value:session(jewish),url:base}]);
+   await c.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
+   const p=await c.newPage();p.setDefaultTimeout(12000);
+   let retry=false;const calls=[];
+   await p.route("**/projects/search-fixture/export/pdf",async route=>{
+    if(route.request().method()!=="POST")return route.continue();
+    const {intent}=route.request().postDataJSON();calls.push(intent);
+    await route.fulfill({status:retry?200:422,json:retry?{}:{error:intent==="save"?"Fixture unable to save defaults.":"Fixture unable to build preview."}});
+   });
+   await p.goto(base+"/projects/search-fixture/export");
+   const save=p.getByRole("button",{name:"Save defaults",exact:true}),preview=p.getByRole("button",{name:"Build preview",exact:true});
+   await preview.click();
+   const failedPreview=p.getByRole("alert").getByText("Fixture unable to build preview.",{exact:true});
+   await failedPreview.waitFor();assert.equal(await failedPreview.count(),1);assert.equal(await p.locator("[data-action-toast]").count(),0);
+   await save.click();
+   const failedSave=p.getByRole("alert").getByText("Fixture unable to save defaults.",{exact:true});
+   await failedSave.waitFor();assert.equal(await failedSave.count(),1);assert.equal(await failedPreview.count(),0);assert.equal(await p.locator("[data-action-toast]").count(),0);
+   retry=true;await save.click();
+   await p.locator('[data-action-toast][role="status"]').getByText("Project defaults saved.",{exact:true}).waitFor();
+   assert.equal(await failedSave.count(),0);assert.deepEqual(calls,["preview","save","save"]);
+   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+   console.log(width,"preview/save errors announced once, successful retry clears stale error PASS");
+   await c.close();
+  }
+ }else if(editorMenuOnly){
   numbering="english";
   for(const width of [390,1280]){
     const c=await browser.newContext({viewport:{width,height:760},isMobile:width<768,hasTouch:width<768});

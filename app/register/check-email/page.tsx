@@ -36,7 +36,7 @@ async function CheckEmailLinks({ searchParams }: Props) {
   const target = encodeURIComponent(signupNextPath(next));
   return <div className="flex flex-col items-start gap-2">
     <Link href={`/login?next=${target}`} className={accountButtonClass}>Go to log in</Link>
-    <Link href={`/register?next=${target}`} className="inline-flex min-h-11 items-center text-sm underline underline-offset-4">
+    <Link href={`/register?next=${target}`} className="inline-flex min-h-11 items-center rounded-lg px-1 text-sm underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring">
       Use a different email
     </Link>
   </div>;

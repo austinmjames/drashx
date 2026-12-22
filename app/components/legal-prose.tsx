@@ -23,7 +23,7 @@ function LinkedAddress({ href, text }: { href: string; text: string }) {
     );
   }
   return (
-    <a href={href} className={className} rel="noreferrer" target="_blank">
+    <a href={href} className={className} rel="noopener noreferrer" target="_blank">
       {body}
     </a>
   );

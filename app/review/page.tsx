@@ -7,7 +7,8 @@ import { currentUser } from "@/lib/supabase/server";
 import { currentReaderProjects } from "@/lib/reader-projects";
 import { decodeReviewSummary } from "@/lib/personal-review-server";
 import { parseReviewQuery, reviewHref, validReviewId, type ReviewRow, type MentionTarget } from "@/lib/personal-review";
-import { ReviewProjectFilter } from "./project-filter";
+import { ReviewScopeRedirect } from "./project-filter";
+import { currentProjectResume, projectResumeCookie } from "@/lib/project-resume";
 import { openReviewReply } from "./action";
 
 export const metadata:Metadata={title:"Review",robots:{index:false,follow:false}};
@@ -17,8 +18,10 @@ export default function ReviewPage({searchParams}:{searchParams:Promise<Record<s
  return <Suspense fallback={<main className="mx-auto w-full max-w-3xl px-4 py-6" aria-busy="true"><h1 className="text-xl font-semibold">Review</h1><div className="mt-4 h-16 animate-pulse rounded-xl bg-surface-elevated"/></main>}><ReviewBody searchParams={searchParams}/></Suspense>;
 }
 async function ReviewBody({searchParams}:{searchParams:Promise<Record<string,unknown>>}){
- const [params,{supabase,user},projects]=await Promise.all([searchParams,currentUser(),currentReaderProjects()]);if(!supabase||!user)redirect("/login?next=%2Freview");
+ const [params,{supabase,user},projects,resume]=await Promise.all([searchParams,currentUser(),currentReaderProjects(),currentProjectResume()]);if(!supabase||!user)redirect("/login?next=%2Freview");
  const query=parseReviewQuery(params);let projectId:number|null=null;let unavailable=false;
+ if(!query.project && params.project===undefined)return <main className="mx-auto w-full max-w-3xl px-4 py-6"><h1 className="text-xl font-semibold">Review</h1>{projects.length?<ReviewScopeRedirect projects={projects} resumeSlug={resume?.project.slug??null} resumeHref={resume?.href??null} storageKey={projectResumeCookie(user.id)+":rail"} initialPath="/review" mode={query.mode}/>:<p className="mt-4 text-sm text-fg-secondary">Create or select a project to review its replies.</p>}</main>;
+ if(!query.project)unavailable=true;
  if(query.project){if(!projects.some(p=>p.slug===query.project))unavailable=true;else {const {data,error}=await supabase.from("projects").select("id").eq("slug",query.project).maybeSingle();projectId=validReviewId(data?.id);if(error||!projectId)unavailable=true;}}
  const [summaryResponse,pageResponse]=unavailable?[null,null]:await Promise.all([supabase.rpc("personal_review_summary",{p_project:projectId}),supabase.rpc("personal_review_page",{p_mode:query.mode,p_project:projectId,p_before:query.before??null,p_before_id:query.beforeId??null,p_limit:pageSize+1})]);
  const summary=summaryResponse&&!summaryResponse.error?decodeReviewSummary(summaryResponse.data):null;
@@ -27,12 +30,12 @@ async function ReviewBody({searchParams}:{searchParams:Promise<Record<string,unk
  await Promise.all([...new Set(shown.map(r=>r.project_id))].map(async id=>{const {data}=await supabase.rpc("review_mention_candidates",{p_project:id});if(Array.isArray(data))for(const row of data as MentionTarget[]){if(typeof row.label==="string"&&typeof row.user_id==="string")labels.set(`${id}:${row.user_id}`,row.label);}}));
  const last=shown.at(-1);const failed=!summary||!!pageResponse?.error;
  return <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-4 px-4 py-6 sm:px-6 sm:py-10">
-  <header className="flex flex-wrap items-center justify-between gap-2"><h1 className="inline-flex items-center gap-2 text-xl font-semibold sm:text-2xl"><MessageSquareCheck className="size-5 text-md-primary" aria-hidden="true"/>Review</h1><div className="min-w-0 max-w-full sm:max-w-[60%]"><ReviewProjectFilter query={query} projects={projects}/></div></header>
+  <header className="flex flex-wrap items-center justify-between gap-2"><h1 className="inline-flex items-center gap-2 text-xl font-semibold sm:text-2xl"><MessageSquareCheck className="size-5 text-md-primary" aria-hidden="true"/>Review</h1></header>
   <nav aria-label="Review filters" className="flex gap-1 rounded-full bg-md-surface-container p-1">
     <Link className={tabClass} href={reviewHref({mode:"unresolved",project:query.project})} prefetch={false} aria-current={query.mode==="unresolved"?"page":undefined}>Unresolved{summary?` (${summary.unresolved})`:""}</Link>
     <Link className={tabClass} href={reviewHref({mode:"mentions",project:query.project})} prefetch={false} aria-current={query.mode==="mentions"?"page":undefined}>Mentions{summary?` (${summary.mentions})`:""}</Link>
   </nav>
-  <p className="text-xs text-fg-secondary">{query.mode==="unresolved"?"Unresolved replies on your commentary, across accessible projects.":"Replies that tagged you, including read and resolved replies."}</p>
+  <p className="text-xs text-fg-secondary">{query.mode==="unresolved"?"Unresolved replies on your commentary in this project.":"Replies in this project that tagged you, including read and resolved replies."}</p>
   {params.notice==="unavailable"&&<p role="status" className="rounded-lg bg-md-surface-container p-3 text-sm">That reply is no longer available in your review queue.</p>}
   {unavailable?<p className="text-sm text-fg-secondary">This project is not available. Choose another project.</p>:failed?<p role="status" className="text-sm text-fg-secondary">Review is temporarily unavailable. Try again shortly.</p>:shown.length===0?<div className="flex items-center gap-2 text-sm text-fg-secondary"><CheckCircle2 className="size-5 text-md-primary" aria-hidden="true"/>{query.mode==="unresolved"?"All caught up.":"No replies have mentioned you yet."}</div>:<ul aria-label="Review items" className="divide-y divide-border-subtle">
     {shown.map(row=><li key={row.reply_id} id={`review-reply-${row.reply_id}`} className="scroll-mt-24"><form action={openReviewReply}>

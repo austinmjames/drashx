@@ -186,7 +186,7 @@ export function CommentaryOrder({ items, verse, targetReference, canEdit, canAdd
         return;
       }
       showActionToast(result.message);
-      if (refreshCommentary) await refreshCommentary().catch(() => showActionToast("Saved. Reload this page to refresh the commentary.", "error"));
+      if (refreshCommentary) await refreshCommentary().catch(() => showActionToast("Saved. Reload this page to refresh the commentary.", "error", { action: { label: "Reload", onClick: () => window.location.reload() } }));
       else router.refresh();
     } catch {
       setLocal(undefined);
@@ -213,7 +213,7 @@ export function CommentaryOrder({ items, verse, targetReference, canEdit, canAdd
       open hideTrigger lockFullPanel placement={draft} positionNeedsChoice={needsChoice} onDismiss={finish}
       onPositionConflict={() => {
         setPositionNeedsChoice(true);
-        if (refreshCommentary) void refreshCommentary().catch(() => showActionToast("Couldn’t update the order. Try again.", "error"));
+        if (refreshCommentary) void refreshCommentary().catch(() => showActionToast("Couldn’t update the order. Try again.", "error", { action: { label: "Retry", onClick: () => { void refreshCommentary().catch(() => showActionToast("Couldn’t update the order. Reload to refresh.", "error", { action: { label: "Reload", onClick: () => window.location.reload() } })); } } }));
         else router.refresh();
       }}
       composerHeader={<div className="mb-2 grid gap-2">

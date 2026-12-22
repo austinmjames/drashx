@@ -11,19 +11,22 @@ import { NotConfigured } from "@/app/components/not-configured";
 import { loadAcceptanceGate } from "@/lib/legal-gate";
 import { supabaseEnv } from "@/lib/supabase/env";
 import { currentUser } from "@/lib/supabase/server";
+import { inviteAccountSwitchPath } from "@/lib/invite-sign-out";
+import { InviteSwitchAccountForm } from "./switch-account-form";
 
 export const metadata: Metadata = { title: "Project invite · DrashX", robots: { index: false, follow: false } };
 
-export default function InvitePage({ params }: { params: Promise<{ token: string }> }) {
+type Props = { params: Promise<{ token: string }>; searchParams: Promise<Record<string,string|string[]|undefined>> };
+export default function InvitePage({ params, searchParams }: Props) {
   return (
     <Suspense fallback={<ProjectLoading view="invite" />}>
-      <Invite params={params} />
+      <Invite params={params} searchParams={searchParams} />
     </Suspense>
   );
 }
 
-async function Invite({ params }: { params: Promise<{ token: string }> }) {
-  const { token } = await params;
+async function Invite({ params, searchParams }: Props) {
+  const [{ token },query] = await Promise.all([params,searchParams]);
   if (!supabaseEnv().configured) {
     return (
       <main className="mx-auto w-full max-w-md px-6 py-16">
@@ -81,7 +84,8 @@ async function Invite({ params }: { params: Promise<{ token: string }> }) {
         <PageBackLink href="/projects" label="Back to projects" />
         <h1 className="text-2xl font-semibold">Invite</h1>
       </div>
-      <StatusNotice tone="error">This invite could not be accepted. Check that you’re signed in with the invited email, or ask the project owner for a fresh link.</StatusNotice>
+      <StatusNotice tone="error">{query.switch==="failed"?"Couldn’t switch accounts. Try again.":"This invite could not be accepted. Check that you’re signed in with the invited email, or ask the project owner for a fresh link."}</StatusNotice>
+      {inviteAccountSwitchPath(next)&&<InviteSwitchAccountForm next={next}/>}
     </main>
   );
 }

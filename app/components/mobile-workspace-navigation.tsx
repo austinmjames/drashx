@@ -2,6 +2,7 @@
 
 import { BookOpen, ChevronRight, Ellipsis, FileDown, Files, FolderOpen, FolderPlus, House, Library, Lock, LogIn, MessageSquareCheck, NotebookPen, Search, Settings, SquarePen, UserRound, X, type LucideIcon } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
+import { ReviewCountBadge } from "./review-count-badge";
 import { GuardedWorkspaceLink } from "./guarded-workspace-link";
 import type { ProjectDestination, ProjectNavigationGroup } from "@/lib/project-navigation";
 
@@ -30,7 +31,14 @@ export function MobileWorkspaceNavigation({primary,secondary,pathname,profileCur
   useEffect(()=>{const el=dialog.current;if(!sheet||!el)return;if(!el.open)el.showModal();title.current?.focus({preventScroll:true});},[sheet]);
   useEffect(()=>{dialog.current?.close();},[pathname]);
   useEffect(()=>{const media=matchMedia("(min-width:1280px)");const change=()=>{if(media.matches)dialog.current?.close();};media.addEventListener("change",change);return()=>media.removeEventListener("change",change);},[]);
-  const tabContent=(Icon:LucideIcon,label:string,current?:boolean,disabled?:boolean,badge?:number)=><><span className={`relative flex h-8 w-14 max-w-full items-center justify-center rounded-full ${current?"bg-md-secondary-container text-md-on-secondary-container":"group-hover:bg-md-surface-high"}`}><Icon className="size-5" aria-hidden="true"/>{!!badge&&<span aria-hidden="true" className="absolute -end-0.5 -top-0.5 rounded-full bg-md-primary px-1 text-[10px] text-md-on-primary">{badge>99?"99+":badge}</span>}{disabled&&<Lock className="absolute end-0 top-0 size-3" aria-hidden="true"/>}</span><span className="truncate max-w-full">{label}</span></>;
+  const tabContent=(Icon:LucideIcon,label:string,current?:boolean,disabled?:boolean,badge?:number)=><>
+    <span className={`relative flex h-8 w-14 max-w-full items-center justify-center rounded-full ${current?"bg-md-secondary-container text-md-on-secondary-container [--review-badge-keyline:var(--md-sys-color-secondary-container)]":"[--review-badge-keyline:var(--md-sys-color-surface-container)] group-hover:bg-md-surface-high group-hover:[--review-badge-keyline:var(--md-sys-color-surface-high)]"}`}>
+      <span data-review-icon={label==="Review"?"":undefined} className="relative inline-flex size-5 items-center justify-center">
+        <Icon className="size-5" aria-hidden="true"/><ReviewCountBadge count={badge} overIcon/>
+      </span>
+      {disabled&&<Lock className="absolute end-0 top-0 size-3" aria-hidden="true"/>}
+    </span><span className="truncate max-w-full">{label}</span>
+  </>;
   const direct=(d:ProjectDestination)=> d.href?<GuardedWorkspaceLink href={d.href} prefetch={false} className={tab} aria-label={d.badge?`${d.label}, ${d.badge} items need review`:undefined} aria-current={d.current?"page":undefined}>{tabContent(guest&&d.id==="reader"?BookOpen:icons[d.id],d.label,d.current,false,d.badge)}</GuardedWorkspaceLink>:<button type="button" className={tab+" opacity-60"} disabled aria-disabled="true" aria-label={`${d.label} unavailable`}>{tabContent(icons[d.id],d.label,false,true)}</button>;
   return <>
     <nav data-global-navigation={pathname!=="/"?"":undefined} data-global-nav-mobile data-project-navigation="compact" data-mobile-workspace-bar aria-label="Workspace navigation" className={bar+(review||guest?" grid-cols-4":" grid-cols-3")}>
@@ -43,7 +51,7 @@ export function MobileWorkspaceNavigation({primary,secondary,pathname,profileCur
     <dialog id={id} ref={dialog} aria-labelledby={`${id}-title`} className="dx-scroll fixed inset-x-0 bottom-0 top-auto m-0 mx-auto max-h-[75dvh] w-full max-w-lg overflow-auto overscroll-contain rounded-t-3xl bg-md-dialog p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] text-fg-primary shadow-lg backdrop:bg-scrim/45" onCancel={e=>{e.preventDefault();close();}} onClose={()=>setSheet(null)} onClick={e=>{if(e.target===e.currentTarget){const r=e.currentTarget.getBoundingClientRect();if(e.clientY<r.top||e.clientX<r.left||e.clientX>r.right)close();}}}>
       <div className="flex items-center justify-between gap-2 px-2"><h2 ref={title} tabIndex={-1} id={`${id}-title`} className="text-lg font-semibold outline-none">{sheet==="research"?"Research":"More"}</h2><button type="button" aria-label="Close navigation" className="grid size-11 place-items-center rounded-full hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring" onClick={()=>close()}><X className="size-5" aria-hidden="true"/></button></div>
       <nav aria-label={sheet==="research"?"Research navigation":"More navigation"} className="grid gap-1">
-        {sheet&&(sheet==="research"?secondary.destinations.map(toItem):moreItems).map(({label,icon:Icon,href,current})=>href?<GuardedWorkspaceLink key={label} href={href} prefetch={false} className={row} aria-current={current?"page":undefined} onNavigate={()=>close(false)}><Icon className="size-5 shrink-0" aria-hidden="true"/><span className="min-w-0 flex-1">{label}</span><ChevronRight className="size-4 shrink-0 text-fg-secondary" aria-hidden="true"/></GuardedWorkspaceLink>:<button key={label} type="button" disabled aria-disabled="true" aria-label={`${label} unavailable`} className={row+" opacity-60"}><Icon className="size-5 shrink-0" aria-hidden="true"/><span className="flex-1">{label}</span><Lock className="size-4" aria-hidden="true"/></button>)}
+        {sheet&&(sheet==="research"?secondary.destinations.map(toItem):moreItems).map(({label,icon:Icon,href,current})=>href?<GuardedWorkspaceLink key={label} href={href} prefetch={false} className={row} aria-current={current?"page":undefined} onNavigate={()=>close(false)}><Icon className="size-5 shrink-0" aria-hidden="true"/><span className="min-w-0 flex-1">{label}</span><ChevronRight className="size-4 shrink-0 text-fg-secondary rtl:rotate-180" aria-hidden="true"/></GuardedWorkspaceLink>:<button key={label} type="button" disabled aria-disabled="true" aria-label={`${label} unavailable`} className={row+" opacity-60"}><Icon className="size-5 shrink-0" aria-hidden="true"/><span className="flex-1">{label}</span><Lock className="size-4" aria-hidden="true"/></button>)}
       </nav>
     </dialog>
   </>;

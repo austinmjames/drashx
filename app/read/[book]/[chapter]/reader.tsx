@@ -12,6 +12,7 @@ import { PROJECT_READER_SELECTION, READER_VISIBLE_REFERENCE, projectPassageHref,
 import { ChapterArticleActions, VerseCard, useChapterRegistration } from "@/app/projects/[slug]/commentary/[book]/[chapter]/studio-shell";
 import { loadAdjacentProjectChapter } from "@/app/projects/[slug]/commentary/[book]/[chapter]/chapter-batch";
 import { hebrewBibleName, readerBookName, type ReaderNaming } from "@/lib/reader-names";
+import { TRANSLATION_COVERAGE_CHANGED,type ChapterCoverage,type TranslationCoverageChange,type VerseCoverageRow } from "@/lib/reader-coverage";
 import { registerChapterDisplayOptions } from "@/app/components/reader-display-options";
 import { PublicVerseTranslation } from "@/app/components/public-translation-choice";
 import { Skeleton } from "@/app/components/skeleton";
@@ -69,6 +70,7 @@ export function Reader({
   hasIntroductions=false,
   verseStart = {},
   english = {},
+  coverage,
 }: {
   initial: ReaderChapter;
   naming?: ReaderNaming;
@@ -81,10 +83,23 @@ export function Reader({
   hasIntroductions?: boolean;
   verseStart?: Record<string, ReactNode>;
   english?: Record<string, ReactNode>;
+  coverage?: ChapterCoverage;
 }) {
   const registerChapter=useChapterRegistration();
   const [adjacent,setAdjacent]=useState<Record<string,Awaited<ReturnType<typeof loadAdjacentProjectChapter>>>>({});
   const prefs = useReaderPrefs();
+  const [localCoverage,setLocalCoverage]=useState<Record<number,{edited:boolean;snapshot:VerseCoverageRow}>>({});
+  useEffect(()=>{
+    if(!project)return;
+    const listener=(event:Event)=>{
+      const detail=(event as CustomEvent<TranslationCoverageChange>).detail;
+      if(detail?.project!==project)return;
+      const snapshot=[coverage,...Object.values(adjacent).map(c=>c.coverage)].flatMap(c=>Object.values(c??{})).find(c=>c.verseId===detail.verseId);
+      if(snapshot)setLocalCoverage(previous=>({...previous,[detail.verseId]:{edited:detail.edited,snapshot}}));
+    };
+    window.addEventListener(TRANSLATION_COVERAGE_CHANGED,listener);
+    return ()=>window.removeEventListener(TRANSLATION_COVERAGE_CHANGED,listener);
+  },[project,coverage,adjacent]);
   const [chapters, setChapters] = useState<ReaderChapter[]>([initial]);
   const [errors, setErrors] = useState({ prev: false, next: false });
   const [pending, setPending] = useState({ prev: false, next: false });
@@ -383,7 +398,7 @@ export function Reader({
 
   return (
     <WordStudy project={project} naming={naming} numbering={numbering}>
-      <div ref={rootRef} className={`mx-auto flex w-full flex-1 flex-col px-4 pb-16 pt-4 md:px-6 [overflow-anchor:none] ${shell}`}>
+      <div ref={rootRef} data-reader-content data-reader-layout={sideBySide ? "parallel" : "stacked"} className={`mx-auto flex w-full flex-1 flex-col px-4 pb-16 pt-4 md:px-6 [overflow-anchor:none] ${shell}`}>
         <p className="sr-only" role="status">
           {pending.prev && nextLoadingInView ? "Loading adjacent chapters."
             : pending.prev ? "Loading the previous chapter." : nextLoadingInView ? "Loading the next chapter." : ""}
@@ -443,10 +458,13 @@ export function Reader({
                 const showOriginal = prefs.show !== "translation";
                 const showEnglish = prefs.show !== "original";
                 const scriptClass = chapter.direction === "rtl" ? "scripture-he text-right" : "scripture-grc";
+                const coverageRow=(first?coverage:extra?.coverage)?.[verse.osisId];
+                const override=coverageRow?localCoverage[coverageRow.verseId]:undefined;
+                const edited=override&&override.snapshot===coverageRow?override.edited:coverageRow?.edited??false;
                 return (
                   <div key={verse.osisId} data-numbered-chapter={displayedChapter} data-reading-verse={verse.number}>
                     {(first?verseStart:extra?.verseStart)?.[verse.osisId]}
-                    <VerseCard resumeAnchor={readerPositionAnchor(chapter.slug, chapter.chapter, verse.number)} passage={{ id: verse.osisId, book: chapter.slug, chapter: chapter.chapter, verse: verse.number, title: readerBookName(naming, chapter.slug, chapter.title) }} displayLabel={displayLabel} marked={marked} permalink={!project && (verse.original.trim() || verse.translation.trim()) ? `${publicPassageHref(chapter.slug, chapter.chapter)}/${verse.number}` : undefined}>
+                    <VerseCard resumeAnchor={readerPositionAnchor(chapter.slug, chapter.chapter, verse.number)} passage={{ id: verse.osisId, book: chapter.slug, chapter: chapter.chapter, verse: verse.number, title: readerBookName(naming, chapter.slug, chapter.title) }} displayLabel={displayLabel} marked={marked} coverage={project?prefs.coverage:undefined} commentaryCount={coverageRow?.commentaryCount} translated={edited} permalink={!project && (verse.original.trim() || verse.translation.trim()) ? `${publicPassageHref(chapter.slug, chapter.chapter)}/${verse.number}` : undefined}>
                       {verse.parashah && <p className="mb-2 text-xs tracking-wide text-fg-secondary">Parashah · {verse.parashah}</p>}
                       <div className={`min-w-0 ${verseLayout}`}>
                         {showOriginal && (verse.omittedInBase ? (

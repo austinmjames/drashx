@@ -53,9 +53,12 @@ do $$ declare row record; first_page record; second_page record; begin
  select * into second_page from public.personal_review_page('all',null,first_page.created_at,first_page.reply_id,1);
  if first_page.reply_id=second_page.reply_id or second_page.reply_id is null then raise exception 'cursor not stable'; end if;
  if not exists (select 1 from public.personal_review_page('mentions') where reply_id=current_setting('review.reply')::bigint and mentioned and unresolved_on_mine and can_resolve and chapter_number=1 and verse_number=1 and book_slug='genesis') then raise exception 'mention row missing or wrong deep-link metadata'; end if;
- if not exists(select from public.open_personal_review_reply(current_setting('review.reply')::bigint) where book_slug='genesis' and verse_number=1) then raise exception 'could not open exact review item and mark read'; end if;
+ if (select count(*) from public.personal_review_project_attention() where attention=1 and project_id in(current_setting('review.a')::bigint,current_setting('review.b')::bigint))<>2 then raise exception 'per-project deduplicated counts wrong'; end if;
+ if exists(select from public.open_project_review_reply(current_setting('review.reply')::bigint,current_setting('review.b')::bigint)) or (select unread from public.personal_review_summary())<>2 then raise exception 'wrong project marked reply read'; end if;
+ if not exists(select from public.open_project_review_reply(current_setting('review.reply')::bigint,current_setting('review.a')::bigint) where book_slug='genesis' and verse_number=1) then raise exception 'could not open exact review item and mark read'; end if;
  if (select unread from public.personal_review_summary())<>1 or (select unresolved from public.personal_review_summary())<>2 then raise exception 'read incorrectly resolves reply'; end if;
  update public.project_commentary_discussions set resolved_at=now() where id=current_setting('review.reply')::bigint;
+ if (select attention from public.personal_review_project_attention() where project_id=current_setting('review.a')::bigint)<>0 then raise exception 'per-project count did not resolve'; end if;
  if (select unresolved from public.personal_review_summary())<>1 or (select mentions from public.personal_review_summary())<>1 then raise exception 'resolve incorrectly deletes mention history'; end if;
  update public.project_commentary_discussions set resolved_at=null where id=current_setting('review.reply')::bigint;
  if (select unresolved from public.personal_review_summary())<>2 then raise exception 'reopening not reflected'; end if;
@@ -77,6 +80,7 @@ end $$;
 select set_config('request.jwt.claim.sub','66666666-6666-4666-8666-666666666666',true);
 do $$ begin
  if exists(select from public.review_mention_candidates(current_setting('review.a')::bigint)) then raise exception 'outsider mention picker leaked membership'; end if;
+ if exists(select from public.personal_review_project_attention()) or exists(select from public.open_project_review_reply(current_setting('review.reply')::bigint,current_setting('review.a')::bigint)) then raise exception 'outsider scoped review leak'; end if;
  if exists(select from public.personal_review_page('all')) or (select unread from public.personal_review_summary())<>0 then raise exception 'outsider queue or count leak'; end if;
  if public.mark_review_reply_read(current_setting('review.reply')::bigint) or exists(select from public.open_personal_review_reply(current_setting('review.reply')::bigint)) then raise exception 'outsider marked read or opened private target'; end if;
 end $$;
@@ -84,6 +88,7 @@ select set_config('request.jwt.claim.sub','11111111-1111-4111-8111-111111111111'
 delete from public.project_members where project_id=current_setting('review.a')::bigint and user_id='55555555-5555-4555-8555-555555555555';
 select set_config('request.jwt.claim.sub','55555555-5555-4555-8555-555555555555',true);
 do $$ begin
+ if exists(select from public.personal_review_project_attention()) then raise exception 'revoked member count leaked'; end if;
  if exists(select from public.personal_review_page('all')) or exists(select from public.review_reply_receipts) then raise exception 'revoked member still has queue or receipt'; end if;
 end $$;
 select set_config('request.jwt.claim.sub','44444444-4444-4444-8444-444444444444',true);
@@ -101,6 +106,8 @@ end $$;
 reset role;
 set local role anon;
 do $$ begin
+ begin perform public.personal_review_project_attention(); raise exception 'anon could query per-project review counts'; exception when insufficient_privilege then null; end;
+ begin perform public.open_project_review_reply(1,1); raise exception 'anon could open project reply'; exception when insufficient_privilege then null; end;
  begin perform public.personal_review_summary(); raise exception 'anon could query review summary'; exception when insufficient_privilege then null; end;
 end $$;
 rollback;

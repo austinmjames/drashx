@@ -1,22 +1,25 @@
 "use client";
 
+import { ReviewCountBadge } from "@/app/components/review-count-badge";
+
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { ProjectContextControl, useWorkspaceProject, readWorkspaceStorage, writeWorkspaceStorage, subscribeWorkspaceStorage,emptyWorkspaceStorage } from "@/app/components/workspace-project-context";
+import { ProjectContextControl, useWorkspaceProject } from "@/app/components/workspace-project-context";
 import type { ReaderProject } from "@/lib/project-passage";
 import {
   ArrowLeft, BookOpen, FileDown, Files, FolderOpen, Library, Lock, MessageSquareCheck,
-  NotebookPen, PanelLeft, Search, Settings, SquarePen, UserRound, type LucideIcon,
+  NotebookPen, Search, Settings, SquarePen, UserRound, type LucideIcon,
 } from "lucide-react";
-import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { SidebarEdgeToggle } from "@/app/components/sidebar-edge-toggle";
 import { MobileWorkspaceNavigation } from "@/app/components/mobile-workspace-navigation";
 import { confirmWorkspaceNavigation } from "@/app/components/guarded-workspace-link";
 import { projectNavigationGroups, type ProjectDestinationId } from "@/lib/project-navigation";
 
 type RailTooltip = { label: string; top: number; left?: number; right?: number };
 
-const tile = "relative inline-flex min-h-14 w-full min-w-0 flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1.5 text-[11px] font-normal leading-tight text-fg-secondary focus-visible:outline-2 focus-visible:outline-focus-ring";
+const tileBase = "group relative inline-flex w-full min-w-0 items-center rounded-xl font-normal leading-tight text-fg-secondary focus-visible:outline-2 focus-visible:outline-focus-ring";
 const active = " hover:bg-md-surface-high aria-[current=page]:bg-md-secondary-container";
 const icons: Record<ProjectDestinationId,LucideIcon> = {
   reader:SquarePen, articles:Files, research:Search, review:MessageSquareCheck, texts:BookOpen, resources:Library,
@@ -28,7 +31,6 @@ export function ProjectNavigation({ projects, resumeSlug, resumeHref, storageKey
 }) {
   const {pathname,selected}=useWorkspaceProject({projects,resumeSlug,resumeHref,storageKey,initialPath});
   const query=useSearchParams(),router=useRouter();
-  const storedCompact=useSyncExternalStore(subscribeWorkspaceStorage,()=>readWorkspaceStorage(storageKey+":compact"),emptyWorkspaceStorage);
   const slug=selected?.slug??null;
   // Keep former People/Settings bookmarks working now that their panels
   // are route-backed tabs. Unknown fragments and explicit tabs are untouched.
@@ -46,8 +48,8 @@ export function ProjectNavigation({ projects, resumeSlug, resumeHref, storageKey
   const wideResearchButton = useRef<HTMLButtonElement>(null);
   const wideBack = useRef<HTMLButtonElement>(null);
   const [research,setResearch] = useState(false);
-  const wideCompact=storedCompact==="1";
-  const setWideCompact=(value:boolean)=>writeWorkspaceStorage(storageKey+":compact",value?"1":"0");
+  // A new page load always starts at the compact rail; the layout persists during workspace navigation.
+  const [wideCompact,setWideCompact]=useState(true);
   const [tooltip, setTooltip] = useState<RailTooltip | null>(null);
   useEffect(() => {
     const hide = () => setTooltip(null);
@@ -68,7 +70,8 @@ export function ProjectNavigation({ projects, resumeSlug, resumeHref, storageKey
   function renderDesktopLinks() {
     const isResearch = research;
     const iconsOnly = wideCompact;
-    const text = iconsOnly ? "sr-only" : "dx-nav-label";
+    const text = iconsOnly ? "sr-only" : "dx-nav-label min-w-0 truncate";
+    const tile=tileBase+(iconsOnly?" min-h-14 flex-col justify-center gap-0.5 px-1 py-1.5 text-[11px]":" min-h-11 justify-start gap-3 px-3 py-2 text-sm");
     function tooltipEvents(label: string) {
       if (!iconsOnly) return {};
       const show = ({currentTarget}: {currentTarget: HTMLElement}) => {
@@ -93,7 +96,14 @@ export function ProjectNavigation({ projects, resumeSlug, resumeHref, storageKey
         </li>}
         {group.destinations.filter(destination=>destination.id!=="overview").map(destination=>{
           const Icon=icons[destination.id];
-          const content=<><Icon className="size-5 shrink-0" aria-hidden="true"/><span className={text}>{destination.label}</span>{!!destination.badge&&<span aria-hidden="true" className="absolute top-1 end-1 rounded-full bg-md-primary px-1 text-[10px] text-md-on-primary">{destination.badge>99?"99+":destination.badge}</span>}</>;
+          const content=<>
+            <span data-review-icon={destination.id==="review"?"":undefined}
+              className="relative inline-flex size-5 shrink-0 items-center justify-center [--review-badge-keyline:var(--md-sys-color-surface-container)] group-hover:[--review-badge-keyline:var(--md-sys-color-surface-high)] group-aria-[current=page]:[--review-badge-keyline:var(--md-sys-color-secondary-container)]">
+              <Icon className="size-5 shrink-0" aria-hidden="true"/>
+              {iconsOnly&&<ReviewCountBadge count={destination.badge} overIcon/>}
+            </span>
+            {iconsOnly?<span className={text}>{destination.label}</span>:<span className="inline-flex min-w-0 items-center justify-start gap-1"><span className={text}>{destination.label}</span><ReviewCountBadge count={destination.badge}/></span>}
+          </>;
           return <li key={destination.id} className="min-w-0" {...tooltipEvents(!destination.href && !destination.group ? `${destination.label} unavailable` : destination.label)}>
             {destination.href ? <Link href={destination.href} prefetch={false}
               aria-current={destination.current?"page":undefined} aria-label={destination.badge?`${destination.label}, ${destination.badge} items need review`:undefined} className={tile+active}
@@ -129,9 +139,9 @@ export function ProjectNavigation({ projects, resumeSlug, resumeHref, storageKey
   return <>
     <MobileWorkspaceNavigation primary={primary} secondary={secondary} pathname={pathname} profileCurrent={pathname.startsWith("/profile")||pathname===ownerPublicHref} settingsCurrent={pathname.startsWith("/settings")}/>
     {/* Reserve the rail width in the document, but keep controls fixed to the viewport. */}
-    {pathname!=="/"&&<div data-global-navigation data-project-rail className={`hidden shrink-0 self-stretch xl:block ${wideCompact ? "w-14" : "w-[5.25rem]"}`}>
+    {pathname!=="/"&&<div data-global-navigation data-project-rail className={`hidden shrink-0 self-stretch xl:block ${wideCompact ? "w-14" : "w-52"}`}>
       <div data-project-navigation="wide" data-collapsed={wideCompact}
-        className={`fixed bottom-0 start-0 top-[var(--site-header-height,5rem)] z-20 flex flex-col border-e border-border-subtle bg-md-surface-container ${wideCompact ? "w-14" : "w-[5.25rem]"}`}
+        className={`fixed bottom-0 start-0 top-[var(--site-header-height,5rem)] z-20 flex flex-col border-e border-border-subtle bg-md-surface-container ${wideCompact ? "w-14" : "w-52"}`}
         onKeyDown={event=>{
           if (event.key!=="Escape"||event.defaultPrevented||(event.target instanceof HTMLElement&&event.target.closest("dialog[open]"))) return;
           event.stopPropagation();
@@ -143,12 +153,7 @@ export function ProjectNavigation({ projects, resumeSlug, resumeHref, storageKey
           }
         }}>
         <ProjectContextControl projects={projects} selected={selected} pathname={pathname} resumeSlug={resumeSlug} resumeHref={resumeHref} variant="rail" compact={wideCompact}/>
-        <button ref={desktop} type="button" aria-label="Compact workspace sidebar" aria-pressed={wideCompact}
-          title={wideCompact?"Expand workspace sidebar":"Collapse workspace sidebar"}
-          className="flex min-h-11 w-full shrink-0 items-center justify-center px-2 focus-visible:outline-2 focus-visible:outline-focus-ring"
-          onClick={()=>{setTooltip(null);setWideCompact(!wideCompact);}}>
-          <PanelLeft aria-hidden="true" className="size-5 shrink-0"/>
-        </button>
+        <SidebarEdgeToggle buttonRef={desktop} collapsed={wideCompact} onToggle={()=>{setTooltip(null);setWideCompact(value=>!value);}}/>
         {renderDesktopLinks()}
         {wideCompact && tooltip && createPortal(
           <span data-project-rail-tooltip aria-hidden="true" className="pointer-events-none fixed z-50 max-w-52 -translate-y-1/2 whitespace-normal rounded-lg bg-inverted px-2 py-1 text-xs font-medium text-fg-inverted shadow-lg"

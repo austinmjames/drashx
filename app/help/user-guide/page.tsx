@@ -52,7 +52,7 @@ const sections = [
     icon: Pencil,
     steps: [
       "Open a book in your project and select the pencil beside its English text on desktop, or long-press a translation on a touch screen and select Edit. With Editor or Admin access, or Custom access that allows translation edits, you can edit it right there. Change the wording or use Add footnote, then choose Save translation.",
-      "The first saved translation edit locks the chosen base edition for the project. The first-edit prompt lets you continue or cancel; simply opening the editor does not lock it. Edits stay in the project, and Reset to base English restores the base wording without unlocking the edition.",
+      "The first saved translation edit locks the chosen base edition for the project. The first-edit prompt lets you continue or cancel; simply opening the editor does not lock it. Edits stay in the project, and Reset to base English restores the base wording without unlocking the edition. In Reader options, Project coverage shows two optional lines beside the verse numbers: commentary and saved translation edits. Adjacent covered verses share a continuous line; a gap means no saved work of that type. Choose each color or turn either line off.",
     ],
   },
   {

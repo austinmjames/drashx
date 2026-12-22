@@ -44,7 +44,7 @@ export function ExportCreditsFields({ credits, onChange }: {
               <legend className="sr-only">Credit {index + 1}</legend>
               <label className="col-span-2 grid min-w-0 gap-1 text-xs font-medium sm:col-span-1">Name
                 <input ref={node => { nameInputs.current[index] = node; }}
-                  value={credit.name} className={input} maxLength={EXPORT_CREDIT_NAME_LIMIT}
+                  value={credit.name} autoComplete="name" className={input} maxLength={EXPORT_CREDIT_NAME_LIMIT}
                   onChange={e => update(index, { ...credit, name: e.target.value })} />
               </label>
               <div className="grid min-w-0 gap-1 text-xs font-medium"><span>Role</span>
@@ -73,7 +73,7 @@ export function ExportCreditsFields({ credits, onChange }: {
           focus.current = credits.length;
           onChange([...credits, { name: "", role: "author" }]);
         }}><Plus aria-hidden="true" className="size-4" /> Add Credit</button>
-      {credits.length >= EXPORT_CREDIT_LIMIT && <p className="text-sm text-fg-secondary">You can add up to {EXPORT_CREDIT_LIMIT} credits.</p>}
+      {credits.length >= EXPORT_CREDIT_LIMIT && <p role="status" className="text-sm text-fg-secondary">You can add up to {EXPORT_CREDIT_LIMIT} credits.</p>}
     </div>
   );
 }

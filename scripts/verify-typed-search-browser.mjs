@@ -19,6 +19,10 @@ function session(id){
   const exp=Math.floor(Date.now()/1000)+3600;
   return "base64-"+enc({access_token:[enc({alg:"HS256"}),enc({sub:id,exp}),"fixture"].join("."),refresh_token:"fixture",expires_at:exp,user:makeUser(id)});
 }
+import {documentBySlug,documentBody} from "../lib/legal.ts";
+import {reviewedAnalyticsPublication as notice,reviewedAnalyticsDisclosure as disclosure} from "../lib/analytics-policy-manifest.mjs";
+const oldPrivacy=documentBySlug("privacy");
+const currentPrivacy={...oldPrivacy,version:notice.version,publishedAt:notice.publishedAt,title:notice.title,sections:oldPrivacy.sections.map(x=>x.heading==="Cookies and analytics"?{...x,paragraphs:["A Supabase cookie is necessary to keep you signed in.",disclosure]}:x)};
 const project={id:10,slug:"search-fixture",title:"Search fixture",owner_id:jewish,created_at:"2026-01-01"};
 const savedMatt=[];
 const api=createServer(async(req,res)=>{
@@ -35,7 +39,8 @@ const api=createServer(async(req,res)=>{
   switch(path.pathname.split("/").at(-1)){
     case "user": return accounts[id]?send(makeUser(id)):send({message:"Not signed in"},401);
     case "profiles": return send(accounts[id]?[{id,full_name:"Fixture Account",details_prompted_at:"2026-01-01"}]:[]);
-    case "legal_acceptances": return send(["terms","privacy","acceptable-use"].map(slug=>({slug,version:slug==="privacy"?"2026-12-15.1":"2026-12-14.2"})));
+    case "legal_documents": return send([{slug:"privacy",version:notice.version,published_at:notice.publishedAt,title:notice.title,body:documentBody(currentPrivacy),requires_acceptance:true}]);
+    case "legal_acceptances": return send(["terms", "privacy", "acceptable-use"].map(slug => ({ slug, version: slug === "privacy" ? notice.version : documentBySlug(slug).version })));
     case "public_profile_drafts": return send(accounts[id]?[{religion:accounts[id],search_discoverable:false}]:[]);
     case "project_members": return send(authorized?[{project_id:10,user_id:id,role:id===editor?"editor":"viewer"}]:[]);
     case "projects": return send(authorized?[project]:[]);
@@ -87,6 +92,35 @@ try {
   for(let i=0;i<100&&!ready;i++) {try {ready=(await fetch(base,{signal:AbortSignal.timeout(15000)})).ok;}catch{await sleep(200);}}
   assert(ready);
   browser=await chromium.launch({executablePath:await bundled.executablePath(),args:bundled.args});
+  if(process.env.DRASHX_PARASHAH_ONLY==="1"){
+    for(const width of process.env.DRASHX_TEST_WIDTH?[Number(process.env.DRASHX_TEST_WIDTH)]:[320,390,768,1280]){
+      const context=await browser.newContext({viewport:{width,height:860},hasTouch:width<768,isMobile:width<768});
+      await context.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
+      const owning=width!==320;
+      if(owning)await context.addCookies([{name:"sb-127-auth-token",value:session(jewish),url:base}]);
+      const page=await context.newPage();page.setDefaultTimeout(14000);
+      const errors=[];page.on("pageerror",e=>errors.push(e.message));
+      const path=owning?"/projects/search-fixture/commentary/genesis/":"/read/genesis/";
+      await page.goto(base+path+"1");
+      try{await page.locator('[data-reader-chapter][data-chapter="1"]').first().waitFor({timeout:5000});}catch(e){console.log("START DIAGNOSTIC",page.url(),(await page.locator("body").innerText()).slice(0,600));throw e;}
+      const search=page.getByRole("search",{name:"DrashX search"});
+      const input=search.getByRole("combobox",{name:"Search DrashX"});
+      await input.fill(width===320?"פרשת נֹחַ":"Noakh");
+      const option=search.getByRole("option").filter({hasText:"Parshah · Noach"});
+      await option.waitFor();
+      if(width<768)await option.tap();else await input.press("Enter");
+      await page.waitForURL(url=>url.pathname===path+"6"&&url.searchParams.get("v")==="9"&&(!owning||url.hash==="#verse-number-9"));
+      await page.locator('[data-reader-chapter][data-chapter="6"] [id="Gen.6.9"]').first().waitFor();
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      assert.deepEqual(errors,[]);
+      if(width===1280){
+        await input.fill("Genesis 1");await input.press("Enter");
+        await page.waitForURL(url=>url.pathname===path+"1"&&!url.searchParams.has("v"));
+      }
+      console.log(width,"parshah alias, Enter/tap, exact opening verse and project/public route PASS");
+      await context.close();
+    }
+  }else{
   for(const [width,theme,id,book,collection] of [
     [320,"dark",null,"Genesis","Hebrew Bible"],[390,"light",jewish,"Bereishit","Tanakh"],
     [768,"dark",christian,"Genesis","Old Testament"],[1280,"light",other,"Genesis","Hebrew Bible"],
@@ -362,4 +396,5 @@ try {
   await scrollPage.getByPlaceholder("Genesis 2",{exact:true}).waitFor();
   await scrollPage.close();
   console.log("The bar follows a real scroll into the next chapter.");
+  }
 } finally{await browser?.close();app.kill();api.closeAllConnections();api.close();}

@@ -1,3 +1,4 @@
+import { DEFAULT_COVERAGE,parseCoverage,readCoverage,type ReaderCoveragePrefs } from "./reader-coverage";
 /**
  * Reader settings. Visitors keep them in localStorage. A signed-in account
  * also stores the same object on `profiles.reader_prefs`. Nothing here writes
@@ -25,6 +26,7 @@ export type ReaderPrefs = {
   originalFontStep: FontStep | null;
   vowels: boolean;
   cantillation: boolean;
+  coverage:ReaderCoveragePrefs;
 };
 
 export const DEFAULT_READER_PREFS: ReaderPrefs = {
@@ -35,6 +37,7 @@ export const DEFAULT_READER_PREFS: ReaderPrefs = {
   originalFontStep: null,
   vowels: true,
   cantillation: true,
+  coverage:DEFAULT_COVERAGE,
 };
 
 const THEMES = new Set<ThemePreference>(["light", "dark", "system"]);
@@ -65,6 +68,7 @@ function parsePrefs(raw: string | null, legacyShow: string | null): ReaderPrefs 
     originalFontStep: isFontStep(record.originalFontStep) ? record.originalFontStep : null,
     vowels: typeof record.vowels === "boolean" ? record.vowels : DEFAULT_READER_PREFS.vowels,
     cantillation: typeof record.cantillation === "boolean" ? record.cantillation : DEFAULT_READER_PREFS.cantillation,
+    coverage:readCoverage(record.coverage),
   };
 }
 
@@ -129,11 +133,14 @@ export function readerPrefsFromStored(value: unknown): ReaderPrefs | null {
 }
 
 /** Validate a complete API write without silently replacing invalid input. */
-export function parseReaderPrefsInput(value: unknown): ReaderPrefs | null {
+export function parseReaderPrefsInput(value: unknown, legacyCoverage:ReaderCoveragePrefs=DEFAULT_COVERAGE): ReaderPrefs | null {
   if (!value || typeof value !== "object" || Array.isArray(value)) return null;
   const row = value as Record<string, unknown>;
-  const keys = Object.keys(DEFAULT_READER_PREFS);
-  if (Object.keys(row).length !== keys.length || !keys.every((key) => Object.prototype.hasOwnProperty.call(row, key))) return null;
+  const keys = Object.keys(DEFAULT_READER_PREFS).filter(k=>k!=="coverage");
+  const hasCoverage=Object.hasOwn(row,"coverage");
+  if (Object.keys(row).length !== keys.length+(hasCoverage?1:0) || !keys.every((key) => Object.hasOwn(row,key))) return null;
+  const coverage=hasCoverage?parseCoverage(row.coverage):legacyCoverage;
+  if(!coverage)return null;
   if (!THEMES.has(row.theme as ThemePreference)
     || !LAYOUTS.has(row.layout as ReaderLayout)
     || !SHOWS.has(row.show as ReaderShow)
@@ -149,6 +156,7 @@ export function parseReaderPrefsInput(value: unknown): ReaderPrefs | null {
     originalFontStep: row.originalFontStep,
     vowels: row.vowels,
     cantillation: row.cantillation,
+    coverage,
   };
 }
 

@@ -6,7 +6,7 @@ import { agreedToLegal, legalAgreementIsCurrent, legalAcceptanceMetadata, pathAf
 import { currentAgreementDocuments } from "@/lib/privacy-publication";
 import { requestOrigin } from "@/lib/origin";
 import { normalizeFullName, profileSignupData } from "@/lib/profile";
-import { safeNextPath } from "@/lib/slug";
+import { loginFailure } from "@/lib/login-feedback";
 import { signupFailure, signupNextPath, type SignupResult } from "@/lib/signup-retry";
 import { createClient } from "@/lib/supabase/server";
 
@@ -81,10 +81,8 @@ export async function login(_previous: LoginError, formData: FormData): Promise<
 
   const email = emailOf(formData);
   const password = passwordOf(formData);
-  const next = safeNextPath(String(formData.get("next") ?? ""));
-  const { data, error } = await supabase.auth.signInWithPassword({ email, password });
-  if (error || !data.user) {
-    return "credentials";
-  }
-  redirect(await destinationAfterSignIn(supabase, data.user, next));
+  const next = signupNextPath(pathAfterAcceptance(String(formData.get("next") ?? "")));
+  const response = await supabase.auth.signInWithPassword({ email, password }).catch(() => null);
+  if (!response || response.error || !response.data.user) return loginFailure(response?.error);
+  redirect(await destinationAfterSignIn(supabase, response.data.user, next));
 }

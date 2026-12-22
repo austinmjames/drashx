@@ -11,9 +11,9 @@ import type { IntroductionTab } from "@/lib/introduction-scope";
 
 export type IntroPanelTab = IntroductionTab & { entries:{key:string; title:string; add:string; articles:{id:number; title:string; href:string; preview:string}[]}[] };
 type Move = (id:number, delta:-1|1|null,target:number|null)=>Promise<{error?:string}>;
-const arrowClass="inline-flex size-11 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-focus-ring hover:bg-md-surface-high";
+const arrowClass="inline-flex size-11 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-focus-ring hover:bg-md-surface-high disabled:cursor-wait disabled:opacity-45";
 
-const menuItem="inline-flex min-h-11 items-center gap-2 rounded-xl px-3 text-start text-sm font-medium hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring";
+const menuItem="inline-flex min-h-11 items-center gap-2 rounded-xl px-3 text-start text-sm font-medium hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring disabled:cursor-wait disabled:opacity-45";
 
 function ArticleOptions({title, href, pending, onNavigate, onDelete}: {
   title:string; href:string; pending:boolean; onNavigate?:()=>void; onDelete:()=>void;
@@ -72,6 +72,8 @@ export function IntroPanel({ tabs, current, onSelect, onNavigate, canEdit, move,
   const refs=useRef<Array<HTMLButtonElement|null>>([]);
   const router=useRouter();
   const [pending,start]=useTransition();
+  const [operation,setOperation]=useState<{id:number;kind:"move";direction:-1|1}|{id:number;kind:"delete"}|null>(null);
+  const running=useRef(false);
   const [error,setError]=useState("");
   const active=tabs.findIndex(t=>t.kind===current||t.choices.some(c=>c.key===current));
   const index=active<0?0:active;
@@ -85,7 +87,9 @@ export function IntroPanel({ tabs, current, onSelect, onNavigate, canEdit, move,
     e.preventDefault();select(next);refs.current[next]?.focus();
   }
   function reorder(event:MouseEvent<HTMLButtonElement>,id:number,direction:-1|1){
-    if(pending)return;
+    if(pending||running.current)return;
+    running.current=true;
+    setOperation({id,kind:"move",direction});
     // A boundary move can remove the pressed arrow after refresh. Keep keyboard
     // focus on a stable control in the same keyed row.
     if(event.detail===0)event.currentTarget.closest("li")?.querySelector("a")?.focus({preventScroll:true});
@@ -95,16 +99,20 @@ export function IntroPanel({ tabs, current, onSelect, onNavigate, canEdit, move,
         if(result.error)setError(result.error);
         else{showActionToast("Article order saved.");router.refresh();}
       }catch{setError("The article could not be moved.");}
+      finally{running.current=false;setOperation(null);}
     });
   }
   function erase(id:number){
-    if(pending||!window.confirm("Delete this article and its private notes?"))return;
+    if(pending||running.current||!window.confirm("Delete this article and its private notes?"))return;
+    running.current=true;
+    setOperation({id,kind:"delete"});
     setError("");
     start(async()=>{
       try{const result=await remove(id);
         if(result.error)setError(result.error);
         else{showActionToast("Article deleted.");router.refresh();}
       }catch{setError("The article could not be deleted.");}
+      finally{running.current=false;setOperation(null);}
     });
   }
   return <div className="grid min-w-0 gap-3">
@@ -116,6 +124,7 @@ export function IntroPanel({ tabs, current, onSelect, onNavigate, canEdit, move,
         {item.shortLabel}
       </button>)}
     </div>
+    {operation&&<p role="status" className="text-sm text-fg-secondary">{operation.kind==="delete"?"Deleting article…":"Saving article order…"}</p>}
     {error&&<StatusNotice tone="error">{error}</StatusNotice>}
     <section role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-tab-${index}`} className="grid gap-4">
       {tab.kind==="project"&&<p className="text-sm text-fg-secondary">When included in a PDF, project articles appear before the first book, on pages numbered i, ii, iii.</p>}
@@ -127,13 +136,13 @@ export function IntroPanel({ tabs, current, onSelect, onNavigate, canEdit, move,
         </div>
         {group.articles.length===0?<p className="text-sm text-fg-secondary">No articles yet.</p>:
           <ol className="grid gap-1">
-            {group.articles.map((item,i)=><li key={item.id}
+            {group.articles.map((item,i)=><li key={item.id} aria-busy={operation?.kind==="delete"&&operation.id===item.id||undefined}
               className="flex min-w-0 flex-wrap items-center gap-1 rounded-xl bg-canvas px-2">
               <Link href={item.href} onNavigate={onNavigate} className="inline-flex min-h-11 min-w-0 flex-1 items-center rounded-lg px-1 text-sm font-medium hover:underline focus-visible:outline-2 focus-visible:outline-focus-ring"><span className="min-w-0 wrap-anywhere">{item.title}</span></Link>
               {canEdit&&
                 <div className="flex shrink-0 items-center">
-                  {i>0&&<button type="button" className={arrowClass} disabled={pending} title="Move up" aria-label={`Move ${item.title} up`} onClick={event=>reorder(event,item.id,-1)}><ArrowUp className="size-4" aria-hidden="true"/></button>}
-                  {i<group.articles.length-1&&<button type="button" className={arrowClass} disabled={pending} title="Move down" aria-label={`Move ${item.title} down`} onClick={event=>reorder(event,item.id,1)}><ArrowDown className="size-4" aria-hidden="true"/></button>}
+                  {i>0&&<button type="button" className={arrowClass} disabled={pending} aria-busy={operation?.kind==="move"&&operation.id===item.id&&operation.direction===-1||undefined} title="Move up" aria-label={`Move ${item.title} up`} onClick={event=>reorder(event,item.id,-1)}><ArrowUp className="size-4" aria-hidden="true"/></button>}
+                  {i<group.articles.length-1&&<button type="button" className={arrowClass} disabled={pending} aria-busy={operation?.kind==="move"&&operation.id===item.id&&operation.direction===1||undefined} title="Move down" aria-label={`Move ${item.title} down`} onClick={event=>reorder(event,item.id,1)}><ArrowDown className="size-4" aria-hidden="true"/></button>}
                   <ArticleOptions title={item.title} href={item.href} pending={pending} onNavigate={onNavigate} onDelete={()=>erase(item.id)}/>
                 </div>}
               <details className="w-full min-w-0 px-1 pb-2">

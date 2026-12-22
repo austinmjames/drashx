@@ -1,0 +1,21 @@
+"use client";
+
+import { useRef, useState } from "react";
+import { LogOut } from "lucide-react";
+import { accountSecondaryButtonClass } from "@/app/components/account-fields";
+import { confirmWorkspaceNavigation } from "@/app/components/guarded-workspace-link";
+import { clearCommentaryDraftsOnSignOut } from "@/lib/commentary-draft";
+
+export function InviteSwitchAccountForm({ next }: { next: string }) {
+  const [pending,setPending]=useState(false);
+  const submitting=useRef(false);
+  return <form action="/auth/sign-out" method="post" onSubmit={event=>{
+    if(submitting.current||!confirmWorkspaceNavigation()){event.preventDefault();return;}
+    submitting.current=true;setPending(true);clearCommentaryDraftsOnSignOut();
+  }}>
+    <input type="hidden" name="inviteNext" value={next}/>
+    <button type="submit" className={accountSecondaryButtonClass+" disabled:opacity-45 disabled:cursor-wait"} disabled={pending} aria-busy={pending||undefined}>
+      <LogOut aria-hidden="true" className="size-4"/>{pending?"Switching account…":"Use a different account"}
+    </button>
+  </form>;
+}

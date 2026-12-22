@@ -44,7 +44,7 @@ async function WorkSection({params,searchParams}: {params: Promise<Params>; sear
         <ol className="flex flex-wrap items-center gap-x-2">
           {crumbs.map((crumb,index) => (
             <li className="inline-flex min-w-0 max-w-full items-center gap-2" key={crumb.href}>
-              {index > 0 && <ChevronRight aria-hidden="true" size={14} className="shrink-0" />}
+              {index > 0 && <ChevronRight aria-hidden="true" size={14} className="shrink-0 rtl:rotate-180" />}
               {index === crumbs.length - 1 ? <span aria-current="page" className="text-fg-primary">{crumb.title}</span> :
                 <Link className={tapLink} href={crumb.href}>{crumb.title}</Link>}
             </li>
@@ -74,7 +74,7 @@ async function WorkSection({params,searchParams}: {params: Promise<Params>; sear
             {result.children.map(child => (
               <li key={child.id}>
                 <Link className={`${tapLink} flex w-full justify-between gap-3`} href={sectionReaderHref(work,[...segments,child.slug])}>
-                  <span>{child.title}</span><ChevronRight size={16} className="shrink-0" aria-hidden="true" />
+                  <span>{child.title}</span><ChevronRight size={16} className="shrink-0 rtl:rotate-180" aria-hidden="true" />
                 </Link>
               </li>
             ))}

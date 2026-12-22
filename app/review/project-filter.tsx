@@ -1,8 +1,12 @@
 "use client";
+import { useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { FolderOpen } from "lucide-react";
-import { SelectMenu } from "@/app/components/select-menu";
-import { reviewHref, type ReviewQuery } from "@/lib/personal-review";
-export function ReviewProjectFilter({query,projects}:{query:ReviewQuery;projects:readonly {slug:string;title:string}[]}){
- const router=useRouter();return <SelectMenu label="Review project" icon={<FolderOpen aria-hidden="true" className="size-4 shrink-0"/>} value={query.project??""} options={[{value:"",label:"All projects"},...projects.map(p=>({value:p.slug,label:p.title}))]} onChange={value=>router.push(reviewHref({mode:query.mode,project:value||undefined}))}/>;
+import { useWorkspaceProject, type ContextProps } from "@/app/components/workspace-project-context";
+import { reviewHref, type ReviewMode } from "@/lib/personal-review";
+/** Legacy, unscoped links resolve to the same active project as the main selector, not a mixed feed. */
+export function ReviewScopeRedirect(props: ContextProps & {mode: ReviewMode}) {
+ const router=useRouter();
+ const {selected,ready}=useWorkspaceProject(props);
+ useEffect(()=>{if(ready&&selected)router.replace(reviewHref({mode:props.mode,project:selected.slug}));},[ready,selected,router,props.mode]);
+ return <p className="mt-4 text-sm text-fg-secondary" role="status">Opening your active project’s review queue…</p>;
 }

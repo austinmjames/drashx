@@ -35,7 +35,7 @@ function NoteForm({save, parent, quote, done}: {save:Save; parent?:number; quote
     <label className="grid gap-1 text-sm">{parent ? "Reply" : "Private note"}
       <textarea className={accountControlClass} name="body" rows={3} maxLength={4000} required/>
     </label>
-    <button className={`${accountSecondaryButtonClass} w-fit`} disabled={pending}>{parent?"Post reply":"Add note"}</button>
+    <button className={`${accountSecondaryButtonClass} w-fit disabled:cursor-wait disabled:opacity-45`} disabled={pending} aria-busy={pending || undefined}>{parent?"Post reply":"Add note"}</button>
     {error && <StatusNotice tone="error">{error}</StatusNotice>}
   </form>;
 }
@@ -86,7 +86,7 @@ export function IntroArticle({article, children, notes, me, save, remove, addNot
         </div>
         <div className="flex gap-1">
           {save && <button type="button" className={accountSecondaryButtonClass} title="Edit article" aria-label="Edit article" onClick={()=>setEdit(true)}><Pencil aria-hidden="true" className="size-4"/></button>}
-          {remove && <button type="button" className={accountSecondaryButtonClass} title="Delete article" aria-label="Delete article" disabled={pending} onClick={erase}><Trash2 aria-hidden="true" className="size-4"/></button>}
+          {remove && <button type="button" className={`${accountSecondaryButtonClass} disabled:cursor-wait disabled:opacity-45`} title="Delete article" aria-label="Delete article" disabled={pending} aria-busy={pending || undefined} onClick={erase}><Trash2 aria-hidden="true" className="size-4"/></button>}
         </div>
       </header>
       {error && <StatusNotice tone="error">{error}</StatusNotice>}

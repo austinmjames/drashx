@@ -38,7 +38,7 @@ async function LoginForm({
       <h1 className="font-display text-[28px] leading-[1.25] font-semibold">Log in</h1>
       {!supabaseEnv().configured ? <NotConfigured /> : null}
       {notice === "confirm" ? (
-        <p className="text-sm leading-6 text-fg-secondary">
+        <p role="status" className="text-sm leading-6 text-fg-secondary">
           Check your email and confirm the account, then log in. Open invites for that address
           are accepted after you agree to the current Terms and Privacy Policy.
         </p>
@@ -48,7 +48,7 @@ async function LoginForm({
       ) : null}
       <LoginFields next={next} initialError={error === "credentials" ? "credentials" : null} />
       <p className="text-sm">
-        <Link href={`/register?next=${encodeURIComponent(next)}`} className="inline-flex min-h-11 items-center gap-2 underline underline-offset-4">
+        <Link href={`/register?next=${encodeURIComponent(next)}`} className="inline-flex min-h-11 items-center gap-2 rounded-lg px-1 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring">
           <UserPlus aria-hidden="true" className="size-4" /> Create an account
         </Link>
       </p>

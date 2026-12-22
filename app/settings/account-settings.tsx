@@ -1,8 +1,9 @@
-import { Save, KeyRound } from "lucide-react";
+import { KeyRound } from "lucide-react";
 import { RedirectErrorToast, RedirectSuccessToast } from "@/app/components/action-toast";
 import { PendingSubmitButton } from "@/app/components/pending-submit-button";
 import { changeAccountPassword } from "@/app/actions/account";
-import { saveProfile } from "@/app/actions/profile";
+import { accountNameEditor, savePrivateAccountName } from "@/app/actions/account-name";
+import { InlineAccountName } from "./inline-account-name";
 import {
   accountButtonClass,
   accountControlClass,
@@ -14,7 +15,7 @@ import type { AccountShell } from "@/lib/account-shell";
 import { profileInitials } from "@/lib/profile";
 import { accountResult, type AccountSearchParams } from "@/lib/settings-account";
 
-export function AccountSettings({ account, params }: { account: AccountShell; params: AccountSearchParams }) {
+export async function AccountSettings({ account, params }: { account: AccountShell; params: AccountSearchParams }) {
   const { error = "", saved, accountSaveFailed } = accountResult(params);
   const nameErrors: Record<string, string> = {
     name: "Enter your full name.",
@@ -22,7 +23,8 @@ export function AccountSettings({ account, params }: { account: AccountShell; pa
     save: "The full name could not be saved. Try again.",
   };
 
-  const fullName = account.fullName;
+  const editor=await accountNameEditor();
+  const fullName = editor ? editor.snapshot.name : account.fullName;
   const saveError = nameErrors[error] ||
     (error === "not-configured" ? "Account settings are not available yet." : "");
 
@@ -41,31 +43,14 @@ export function AccountSettings({ account, params }: { account: AccountShell; pa
       {accountSaveFailed && saveError ? <RedirectErrorToast message={saveError} parameter="accountSaveFailed" /> : null}
       {nameErrors[error] && <LegalFormError>{nameErrors[error]}</LegalFormError>}
       {error === "not-configured" ? <NotConfigured /> : null}
-      <form action={saveProfile} className="grid max-w-lg min-w-0 gap-3">
-        <input type="hidden" name="return" value="settings-account" />
-        <label className="flex flex-col gap-1 text-sm font-medium" htmlFor="account-full-name">
-          Full name
-          <input
-            key={fullName ?? ""}
-            id="account-full-name"
-            name="full_name"
-            type="text"
-            required
-            autoComplete="name"
-            maxLength={80}
-            defaultValue={fullName ?? ""}
-            className={accountControlClass}
-          />
-        </label>
+      <div className="grid max-w-lg min-w-0 gap-3">
+        {editor?<InlineAccountName key={editor.id} initial={editor.snapshot} save={savePrivateAccountName.bind(null,editor.id)}/>:<p className="text-sm text-fg-secondary">Your full name cannot be edited right now.</p>}
         <div className="flex flex-col gap-1">
           <span className="text-sm font-medium">Sign-in email</span>
           <p className="wrap-anywhere text-base leading-[1.65]">{account.email}</p>
           <p className="text-[13px] leading-[1.5] text-fg-secondary">Private to your account.</p>
         </div>
-        <PendingSubmitButton pendingLabel="Saving name…" className={`${accountButtonClass} w-fit`}>
-          <Save aria-hidden="true" className="size-4"/> Save full name
-        </PendingSubmitButton>
-      </form>
+      </div>
     </div>
   );
 }

@@ -25,12 +25,12 @@ export function LoginFields({ next, initialError }: { next: string; initialError
       <input type="hidden" name="next" value={next} />
       <label className="flex flex-col gap-1 text-sm font-medium">
         Email
-        <input name="email" type="email" required autoComplete="email" readOnly={pending}
+        <input name="email" type="email" required autoComplete="email" autoCapitalize="none" autoCorrect="off" spellCheck={false} aria-invalid={error === "credentials" || undefined} readOnly={pending}
           value={email} onChange={event => setEmail(event.target.value)} className={accountControlClass} />
       </label>
       <label className="flex flex-col gap-1 text-sm font-medium">
         Password
-        <input name="password" type="password" required autoComplete="current-password"
+        <input name="password" type="password" required autoComplete="current-password" aria-invalid={error === "credentials" || undefined}
           readOnly={pending} className={accountControlClass} />
       </label>
       <button type="submit" className={`${accountButtonClass} disabled:cursor-wait disabled:opacity-70`} disabled={pending}>

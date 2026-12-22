@@ -10,6 +10,7 @@ import StarterKit from "@tiptap/starter-kit";
 import { Bold, ChevronDown, FilePenLine, Italic, List, Maximize2, Minimize2, Pencil, Save, Settings, Underline, X } from "lucide-react";
 import { useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useTransition, type FormEvent, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
+import { announceTranslationCoverage } from "@/lib/reader-coverage";
 import { useCommentaryRefresh } from "./commentary-refresh";
 import { focusInCommentaryPane } from "./commentary-pane-focus";
 import { accountButtonClass, accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
@@ -80,12 +81,13 @@ export function StudioActionForm({ action, children, confirm, reset = false, clo
       try {
         const result = await action(data);
         if (result.ok) {
+          announceTranslationCoverage(result.translationCoverage);
           if (reset) form.reset();
           if (closeOnSave) { const details = form.closest("details"); details?.removeAttribute("open"); focusInCommentaryPane(details?.querySelector("summary") ?? null); }
           onSaved?.();
           showActionToast(result.message);
           if (refreshCommentary) {
-            await refreshCommentary().catch(() => showActionToast("Saved. Reload this page to refresh the commentary.", "error"));
+            await refreshCommentary().catch(() => showActionToast("Saved. Reload this page to refresh the commentary.", "error", { action: { label: "Reload", onClick: () => window.location.reload() } }));
           } else router.refresh();
         } else setState(result);
       } catch { setState({ ok: false, message: "The change could not be saved. Try again." }); }
@@ -149,6 +151,7 @@ export function StudioEditor({ children, ...props }: EditorProps & { children?: 
 
   function result(value: StudioResult) {
     if (value.ok) {
+      announceTranslationCoverage(value.translationCoverage);
       showActionToast(value.message);
       setState(undefined);
       setOpened(false);
@@ -411,7 +414,7 @@ function StudioEditorForm({ action, adminEditConfirmed, searchArticles, verse, o
         onResult(result);
         if (result.ok) {
           if (refreshCommentary && !translation) {
-            await refreshCommentary().catch(() => showActionToast("Saved. Reload this page to refresh the commentary.", "error"));
+            await refreshCommentary().catch(() => showActionToast("Saved. Reload this page to refresh the commentary.", "error", { action: { label: "Reload", onClick: () => window.location.reload() } }));
           } else router.refresh();
         }
       } catch { onResult({ ok: false, message: "The change could not be saved. Try again." }); } finally {submitting.current=false;}

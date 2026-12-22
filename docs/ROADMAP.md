@@ -1,3 +1,5 @@
+> **UI and UX:** [Design & interaction contract](DESIGN.md) · [one-page style guide](STYLE-GUIDE.md) · GitHub #332. All new UI features and audits reference this contract; legacy design briefs are superseded.
+
 [1][p1] [In Progress] #001 (x1): Phone layout for every added capability
 [1][p1] [In Progress] #002 (x1): Skeleton loaders instead of blank screens
 [1][p1] [In Progress] #013 (x1): Commentary, footnotes, and introductions
@@ -16,7 +18,7 @@
 [1][p2] [Backlog] #045 (x1): Filter notifications by status and user
 [1][p2] [Backlog] #046 (x1): Open verse, article, or page from notification
 [1][p3] [Planned] #029 (x1): PDF export outside KDP page limits
-[2][p2] [In Progress] #039 (x1): Material 3 redesign across published routes (replaces the iOS black-and-white refresh)
+[2][p2] [In Progress] #039 (x1): Material 3 reader/UI alignment per [one-page style guide](STYLE-GUIDE.md), superseding iOS monochrome refresh; GitHub #23/#332
 [2][p2] [In Progress] #083 (x1): Review Material 3 and remove redundant UI every 20 main merges
 [2][p2] [Backlog] #050 (x1): Store mobile and desktop settings separately
 [2][p2] [In Progress] #052 (x1): Show locked Pro controls to free users
@@ -92,7 +94,7 @@ SHIPPED:
 [2][p4] [Done] #065 (x1): Remove inline shortcut hint labels
 [2b][p2] [Done] #012 (x1): Logo, favicon, and brand basics
 [2c][p2] [Done:2026-12-14] #009 (x1): Legal pages and acceptance records
-[1][p2] [Done:2026-12-15] #041 (x1): Mute Hebrew prefixes and suffixes on cards
+[1][p2] [In Progress] #041 (x1): Regular-weight Hebrew with muted affixes (reopened for legibility; GitHub #24)
 [2][p2] [Done:2026-12-15] #085 (x1): Member-only project details with commentary coverage, translation completion, and unresolved replies
 [2][p2] [Done:2026-12-15] #047 (x1): Four collapsible settings accordion sections
 [2][p2] [Done:2026-12-15] #048 (x1): Keep reader settings inside the reader

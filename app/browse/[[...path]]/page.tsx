@@ -74,7 +74,7 @@ export default async function BrowsePage({ params, searchParams }: Params) {
       {target.kind === "book" ? <PublicBreadcrumbs trail={trail} /> : parent && <nav aria-label="Breadcrumb" className="hidden md:block">
         <ol className="hidden flex-wrap items-center gap-1 text-sm text-fg-secondary md:flex">
           {trail.map(({ path, name }, index) => <li key={path} className="inline-flex max-w-full items-center gap-1">
-            {index > 0 && <ChevronRight aria-hidden="true" className="size-4 shrink-0" />}
+            {index > 0 && <ChevronRight aria-hidden="true" className="size-4 shrink-0 rtl:rotate-180" />}
             {path === here ? <span aria-current="page" className="text-fg-primary">{name}</span>
               : <Link href={path} className={rowLink}>{name}</Link>}
           </li>)}
@@ -161,7 +161,7 @@ function TraditionPage({view}: {view: TraditionView}) {
     {seo ? <PublicBreadcrumbs trail={trail}/> : <nav aria-label="Breadcrumb" className="hidden md:block">
       <ol className="hidden flex-wrap items-center gap-1 text-sm text-fg-secondary md:flex">
         {trail.map(({name,path}, index) => <li key={path} className="inline-flex max-w-full items-center gap-1">
-          {index > 0 && <ChevronRight aria-hidden="true" className="size-4 shrink-0"/>}
+          {index > 0 && <ChevronRight aria-hidden="true" className="size-4 shrink-0 rtl:rotate-180"/>}
           {index === trail.length - 1 ? <span aria-current="page">{name}</span> : <Link href={path} className={rowLink}>{name}</Link>}
         </li>)}
       </ol>
@@ -202,7 +202,7 @@ function BrowseRows({ label, items, books = false }: { label: string; items: { h
       <Link href={href} className={rowLink}>
         <Icon aria-hidden="true" className="size-4 shrink-0" strokeWidth={1.5} />
         <span className="min-w-0 flex-1 wrap-anywhere">{name}</span>
-        <ChevronRight aria-hidden="true" className="size-4 shrink-0 text-fg-secondary" />
+        <ChevronRight aria-hidden="true" className="size-4 shrink-0 text-fg-secondary rtl:rotate-180" />
       </Link>
     </li>)}
   </ul>;

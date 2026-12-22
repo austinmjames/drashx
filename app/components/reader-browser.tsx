@@ -78,7 +78,7 @@ export function ReaderBrowser({ chapters, location, position, titleId, move, sel
             : currentCategories.includes(option.level.slug)) ? "location" : undefined}
           className={`${browserChoice} flex w-full items-center justify-between gap-2 px-3 text-start`}
           onClick={() => move({ level: option.level })}>
-          {option.label} <ChevronRight aria-hidden="true" className="size-4 shrink-0" />
+          {option.label} <ChevronRight aria-hidden="true" className="size-4 shrink-0 rtl:rotate-180" />
         </button>
       ))}
     </div>

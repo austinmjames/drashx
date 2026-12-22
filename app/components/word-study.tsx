@@ -393,7 +393,7 @@ function StudyCard({
       {showHeader ? (
         <>
           <div className="flex items-start justify-between gap-2">
-            <p {...script} className="min-w-0 text-[22px] leading-tight">
+            <p {...script} className={`min-w-0 text-[22px] font-normal leading-normal ${word.lang === "he" ? "font-hebrew" : "font-greek"}`}>
               <SegmentedText segments={segments} />
             </p>
             {close}
@@ -452,13 +452,7 @@ function CardSection({ title, children }: { title: string; children: ReactNode }
 
 function SegmentedText({ segments }: { segments: DisplaySegment[] }) {
   return segments.map((segment, index) =>
-    segment.role === "stem" ? (
-      <b key={index} className="font-bold">
-        {segment.text}
-      </b>
-    ) : (
-      <span key={index} className="text-fg-secondary">{segment.text}</span>
-    ),
+    <span key={index} data-word-segment={segment.role} className={segment.role === "stem" ? "font-normal text-fg-primary" : "font-normal text-fg-secondary"}>{segment.text}</span>,
   );
 }
 
@@ -470,7 +464,7 @@ function SegmentedTransliteration({ segments }: { segments: DisplaySegment[] }) 
       {parts.map((segment, index) => (
         <span key={index}>
           {index > 0 ? "-" : null}
-          {segment.role === "stem" ? <b className="font-bold text-fg-primary">{segment.transliteration}</b> : segment.transliteration}
+          <span data-word-pronunciation-segment={segment.role} className={segment.role === "stem" ? "font-normal text-fg-primary" : "font-normal text-fg-secondary"}>{segment.transliteration}</span>
         </span>
       ))}
     </p>

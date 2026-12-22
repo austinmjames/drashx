@@ -4,7 +4,7 @@ import type { VerseNumbering } from "./verse-numbering";
 export const READER_VISIBLE_REFERENCE = "drashx:visible-reference";
 export const PROJECT_READER_SELECTION = "drashx:reader-selection";
 
-export type ReaderProject = { slug: string; title: string; role: string; numbering?: VerseNumbering; badge?: ProjectBadgeStyle };
+export type ReaderProject = { slug: string; title: string; role: string; numbering?: VerseNumbering; badge?: ProjectBadgeStyle; reviewAttention?: number };
 
 /** Targets the same passage when entering or switching a writing project. */
 export function projectPassageHref(project: string, book: string, chapter: number, verse?: number, end?: number) {

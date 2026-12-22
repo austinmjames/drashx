@@ -1,3 +1,4 @@
+import {verifySettledPhoneCommentary} from "./staging-qa-layout.mjs";
 import {selectMenuValue} from "./select-menu-test-helper.mjs";
 // Actual reader/editor fixture with disposable positional saves and a stale-position response.
 import assert from "node:assert/strict";
@@ -199,7 +200,24 @@ try {
   }
   assert.ok(ready);
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH ?? (await bundled.executablePath()), args: bundled.args });
-  if(paneSwitcher){
+  if(process.argv.includes("--qa-pane-transition")){
+    const width=390,context=await browser.newContext({viewport:{width,height:850},hasTouch:true,isMobile:true,reducedMotion:"no-preference"});
+    await context.addCookies([{name:"sb-127-auth-token",value:session(editor),url:base}]);
+    const page=await context.newPage();page.setDefaultTimeout(15000);
+    await page.goto(base+"/projects/reader-fixture/commentary/genesis/1");
+    const verse=page.getByRole("button",{name:"Open commentary for Genesis 1:1",exact:true});
+    const pane=page.getByRole("dialog",{name:"Commentary",exact:true});
+    await verse.click();await pane.waitFor();
+    const initial=await pane.boundingBox();
+    console.log("Initial animated drawer x",initial?.x);
+    await verifySettledPhoneCommentary(page,pane,width);
+    await pane.getByRole("button",{name:"Back to reader",exact:true}).click();
+    await pane.waitFor({state:"hidden"});
+    assert.equal(new URL(page.url()).pathname,"/projects/reader-fixture/commentary/genesis/1");
+    await verse.click();await pane.waitFor();await verifySettledPhoneCommentary(page,pane,width);
+    console.log("Actual animated 390px drawer geometry, Back passage and reopen PASS");
+    await context.close();
+  }else if(paneSwitcher){
     for(const width of [320,390]){
       const startCount=inserts.length;const context=await browser.newContext({viewport:{width,height:850},hasTouch:true,isMobile:true,reducedMotion:"reduce"});
       await context.addCookies([{name:"sb-127-auth-token",value:session(editor),url:base}]);const page=await context.newPage();page.setDefaultTimeout(15000);
@@ -294,8 +312,8 @@ try {
       console.log(width,forcedColors,"stale position menu, preserved draft, focus, escape, save PASS");await context.close();
     }
   } else if (replyOnly) {
-    for (const width of [390,1280]) {
-      const context=await browser.newContext({viewport:{width,height:900},hasTouch:width<768,isMobile:width<768,reducedMotion:"reduce"});
+    for (const {width,colorScheme="light",forcedColors="none"} of [{width:320},{width:390},{width:1280},{width:390,colorScheme:"dark"},{width:1280,forcedColors:"active"}]) {
+      const context=await browser.newContext({viewport:{width,height:900},hasTouch:width<768,isMobile:width<768,reducedMotion:"reduce",colorScheme,forcedColors});
       await context.addCookies([{name:"sb-127-auth-token",value:session(editor),url:base}]);
       const page=await context.newPage();page.setDefaultTimeout(15000);
       notes[0].project_commentary_discussions=[
@@ -334,10 +352,31 @@ try {
       await menu.getByRole("button",{name:"Edit reply"}).click();
       await page.getByRole("dialog",{name:"Edit someone else’s reply?"}).getByRole("button",{name:"Cancel"}).click();
       assert.equal(await other.getByRole("textbox",{name:"Reply text"}).count(),0);
+      const send=thread.getByRole("button",{name:"Send reply",exact:true});
+      const icon=send.locator("svg");
+      assert.equal(await send.isDisabled(),true);
+      const box=await send.boundingBox(), glyph=await icon.boundingBox();
+      assert(box && glyph && box.width>=44 && box.height>=44 && glyph.width>=18 && glyph.height>=18,"visible send icon and touch target");
+      const iconContrast=() => send.evaluate(button=>{
+        const svg=button.querySelector("svg"), style=getComputedStyle(svg);
+        const canvas=document.createElement("canvas");canvas.width=canvas.height=1;const ctx=canvas.getContext("2d");
+        const color=value=>{ctx.clearRect(0,0,1,1);ctx.fillStyle=value;ctx.fillRect(0,0,1,1);return [...ctx.getImageData(0,0,1,1).data].slice(0,3).map(x=>x/255);};
+        const lum=rgb=>rgb.map(x=>x<=.04045?x/12.92:Math.pow((x+.055)/1.055,2.4)).reduce((sum,x,i)=>sum+x*[.2126,.7152,.0722][i],0);
+        const fg=lum(color(style.color)),bg=lum(color(getComputedStyle(button).backgroundColor));
+        return (Math.max(fg,bg)+.05)/(Math.min(fg,bg)+.05);
+      });
+      assert(await iconContrast()>=3,"disabled send glyph contrast");
+      if(process.env.DRASHX_REPLY_SHOTS)await send.screenshot({path:process.env.DRASHX_REPLY_SHOTS+`/reply-disabled-${width}-${colorScheme}-${forcedColors}.png`});
+      await thread.getByRole("textbox",{name:"Write a reply"}).fill("   ");
+      assert.equal(await send.isDisabled(),true);
       await thread.getByRole("textbox",{name:"Write a reply"}).fill("Posted scratch reply");
-      await thread.getByRole("button",{name:"Post reply"}).click();
+      assert.equal(await send.isEnabled(),true);
+      assert(await iconContrast()>=3,"enabled send glyph contrast");
+      if(process.env.DRASHX_REPLY_SHOTS)await send.screenshot({path:process.env.DRASHX_REPLY_SHOTS+`/reply-enabled-${width}-${colorScheme}-${forcedColors}.png`});
+      await send.click();
       await thread.getByText("Posted scratch reply",{exact:true}).waitFor();
       assert.equal(await thread.getByRole("textbox",{name:"Write a reply"}).inputValue(),"");
+      assert.equal(await send.isDisabled(),true);
       const added=thread.locator("[data-commentary-reply]").filter({hasText:"Posted scratch reply"});
       if(width>=768)await added.hover();
       await added.getByRole("button",{name:"Reply options"}).click();
@@ -347,7 +386,7 @@ try {
       assert.equal(await thread.getAttribute("open"),"");
       await summary.click();assert.equal(await thread.getAttribute("open"),null);
       await summary.click();await mine.getByText("Updated scratch reply").waitFor();
-      console.log(width,"reply thread open/close, hover/focus, resolved status, edit, post and delete PASS");
+      console.log(width,colorScheme,forcedColors,"reply thread open/close, hover/focus, resolved status, edit, post and delete PASS");
       await context.close();
     }
   } else if (hoverOnly) {

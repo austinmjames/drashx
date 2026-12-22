@@ -1,0 +1,5 @@
+- Issue / change:
+- Design contract: [Design & interaction](https://github.com/austinmjames/drashx/blob/main/docs/DESIGN.md), [one-sheet](https://github.com/austinmjames/drashx/blob/main/docs/STYLE-GUIDE.md), #332 (UI/UX only; otherwise N/A).
+- Evidence: actual entry point and behavior, responsive widths, light/dark, keyboard/touch/RTL and permission states as applicable.
+- Tests: test, lint, build, targeted browser/schema checks, remaining limitations.
+- Release: migration/gate/rollback implications and required protected staging/production checks.
