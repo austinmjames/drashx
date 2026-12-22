@@ -1,9 +1,10 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import robots from "../app/robots";
 import { sitemapEntries, sitemapFiles, sitemapIndexResponse, sitemapResponse } from "../lib/sitemap";
 import { LEGAL_DOCUMENTS } from "../lib/legal";
 import { resolveBrowsePath } from "../lib/library";
-import { chapterSeo, organizationData, websiteData } from "../lib/public-seo";
+import { chapterSeo, homeTitle, homeDescription, homeShareImage, homeShareAlt, publicMetadata, organizationData, websiteData } from "../lib/public-seo";
 import { publicBooks } from "../lib/scripture";
 
 const groups = sitemapFiles.map(file => sitemapEntries(file));
@@ -33,6 +34,20 @@ assert(!paths.some(blocked), "sitemap pages must be crawlable under actual robot
 for (const url of ["/p", "/p/example", "/p?x=y", "/admin", "/admin/support", "/profile/view", "/review?mode=mentions"]) assert(blocked(url), url);
 for (const url of ["/pricing", "/people/sample", "/apple-icon.png", "/login", "/register"]) assert(!blocked(url), url);
 
+
+const home=publicMetadata(homeTitle,homeDescription,"/",homeShareImage,homeShareAlt);
+assert.match(homeTitle,/Bible Research.*Commentary/);
+assert.match(homeDescription,/Hebrew and Greek/);
+assert.match(homeDescription,/translations.*print-ready manuscripts/);
+assert.match(homeShareImage,/home-v3\.png$/);
+assert.equal(home.openGraph?.title,homeTitle);
+assert.equal(home.twitter?.description,homeDescription);
+assert.match(homeShareAlt,/Turn your biblical notes into publishable books/);
+const image=readFileSync("public"+homeShareImage);
+assert.equal(image.subarray(1,4).toString(),"PNG");
+assert.equal(image.readUInt32BE(16),1200);
+assert.equal(image.readUInt32BE(20),630);
+assert.equal(chapterSeo("genesis",1)?.image,"/share/genesis/1/card.png");
 
 const genesis = chapterSeo("Gen", "01");
 assert.equal(genesis?.path, "/read/genesis/1");
