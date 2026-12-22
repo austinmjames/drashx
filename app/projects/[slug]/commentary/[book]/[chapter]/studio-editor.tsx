@@ -64,11 +64,12 @@ const extensions = [StarterKit.configure({
   orderedList: false, strike: false, link: false, hardBreak: false,
 }), FootnoteReference, ArticleReferenceNode];
 
-export function StudioActionForm({ action, children, confirm, reset = false, closeOnSave = false, className, onSaved }: {
-  action: Action; children: ReactNode; confirm?: string; reset?: boolean; closeOnSave?: boolean; className?: string; onSaved?: () => void;
+export function StudioActionForm({ action, children, confirm, reset = false, closeOnSave = false, className, onSaved, onPendingChange }: {
+  action: Action; children: ReactNode; confirm?: string; reset?: boolean; closeOnSave?: boolean; className?: string; onSaved?: () => void; onPendingChange?: (pending:boolean)=>void;
 }) {
   const [state, setState] = useState<StudioResult>();
   const [pending, transition] = useTransition();
+  useEffect(()=>onPendingChange?.(pending),[pending,onPendingChange]);
   const router = useRouter();
   const refreshCommentary = useCommentaryRefresh();
   function submit(event: FormEvent<HTMLFormElement>) {

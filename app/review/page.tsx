@@ -1,54 +1,128 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { CheckCircle2, ChevronRight, MessageSquareCheck } from "lucide-react";
+import { CheckCircle2, ChevronRight, FileText, MessageSquareCheck } from "lucide-react";
 import { redirect } from "next/navigation";
 import { currentUser } from "@/lib/supabase/server";
 import { currentReaderProjects } from "@/lib/reader-projects";
-import { decodeReviewSummary } from "@/lib/personal-review-server";
-import { parseReviewQuery, reviewHref, validReviewId, type ReviewRow, type MentionTarget } from "@/lib/personal-review";
+import { decodeActivitySummary,decodeReviewSummary } from "@/lib/personal-review-server";
+import { reviewFiltersAvailable, nestedRepliesAvailable } from "@/lib/reply-thread-feature";
+import { parseReviewQuery, reviewHref, reviewAnchor,reviewSource,validReviewId,reviewFilterStatus,reviewAuthorOptions,reviewWithoutCursor,type ReviewQuery,type ReviewRow,type ReviewSource,type MentionTarget } from "@/lib/personal-review";
+import { NotificationFilters } from "./notification-filters";
 import { ReviewScopeRedirect } from "./project-filter";
 import { currentProjectResume, projectResumeCookie } from "@/lib/project-resume";
 import { openReviewReply } from "./action";
 
 export const metadata:Metadata={title:"Review",robots:{index:false,follow:false}};
-const pageSize=20;
+const pageSize=10;
 const tabClass="flex min-h-11 flex-1 min-w-0 items-center justify-center gap-1 rounded-full px-2 py-1.5 text-center text-sm text-fg-secondary aria-[current=page]:bg-md-secondary-container aria-[current=page]:font-semibold aria-[current=page]:text-fg-primary focus-visible:outline-2 focus-visible:outline-focus-ring";
+type ActivityRow=Omit<ReviewRow,"book_slug"|"book_title"|"chapter_number"|"verse_number"|"commentary_id"|"commentary_title"|"reply_author_id"|"edited_at"> & {
+ source_kind:ReviewSource;book_slug:string|null;book_title:string|null;chapter_number:number|null;verse_number:number|null;
+ commentary_id:number|null;article_id:number|null;item_title:string;reply_author_id:string|null;direct_reply:boolean;
+};
+function normalizeLegacy(row:ReviewRow):ActivityRow{return {...row,source_kind:"commentary",article_id:null,item_title:row.commentary_title,direct_reply:false};}
+function isActivityRow(value:unknown,project:string,projectId:number):value is ActivityRow{
+ if(!value||typeof value!=="object")return false;
+ const row=value as Record<string,unknown>,kind=reviewSource(row.source_kind);
+ return !!kind&&row.project_slug===project&&validReviewId(row.project_id)===projectId&&!!validReviewId(row.reply_id)
+  &&typeof row.item_title==="string"&&typeof row.reply_snippet==="string"&&typeof row.project_title==="string"
+  &&typeof row.created_at==="string"&&Number.isFinite(Date.parse(row.created_at))
+  &&(kind==="article"?!!validReviewId(row.article_id):typeof row.book_title==="string"&&!!validReviewId(row.chapter_number)&&!!validReviewId(row.verse_number)&&!!validReviewId(row.commentary_id));
+}
+function withoutCursor(query:ReviewQuery,mode:ReviewQuery["mode"]):ReviewQuery{return {mode,project:query.project};}
 export default function ReviewPage({searchParams}:{searchParams:Promise<Record<string,unknown>>}){
  return <Suspense fallback={<main className="mx-auto w-full max-w-3xl px-4 py-6" aria-busy="true"><h1 className="text-xl font-semibold">Review</h1><div className="mt-4 h-16 animate-pulse rounded-xl bg-surface-elevated"/></main>}><ReviewBody searchParams={searchParams}/></Suspense>;
 }
 async function ReviewBody({searchParams}:{searchParams:Promise<Record<string,unknown>>}){
  const [params,{supabase,user},projects,resume]=await Promise.all([searchParams,currentUser(),currentReaderProjects(),currentProjectResume()]);if(!supabase||!user)redirect("/login?next=%2Freview");
- const query=parseReviewQuery(params);let projectId:number|null=null;let unavailable=false;
+ let query=parseReviewQuery(params);
+ const enabled=await nestedRepliesAvailable(supabase);
+ if(!enabled&&query.mode==="activity"){const legacy=withoutCursor(query,"mentions");if(query.status||query.user)redirect(reviewHref(legacy));query=legacy;}
+ let projectId:number|null=null;let unavailable=false;
  if(!query.project && params.project===undefined)return <main className="mx-auto w-full max-w-3xl px-4 py-6"><h1 className="text-xl font-semibold">Review</h1>{projects.length?<ReviewScopeRedirect projects={projects} resumeSlug={resume?.project.slug??null} resumeHref={resume?.href??null} storageKey={projectResumeCookie(user.id)+":rail"} initialPath="/review" mode={query.mode}/>:<p className="mt-4 text-sm text-fg-secondary">Create or select a project to review its replies.</p>}</main>;
  if(!query.project)unavailable=true;
  if(query.project){if(!projects.some(p=>p.slug===query.project))unavailable=true;else {const {data,error}=await supabase.from("projects").select("id").eq("slug",query.project).maybeSingle();projectId=validReviewId(data?.id);if(error||!projectId)unavailable=true;}}
- const [summaryResponse,pageResponse]=unavailable?[null,null]:await Promise.all([supabase.rpc("personal_review_summary",{p_project:projectId}),supabase.rpc("personal_review_page",{p_mode:query.mode,p_project:projectId,p_before:query.before??null,p_before_id:query.beforeId??null,p_limit:pageSize+1})]);
- const summary=summaryResponse&&!summaryResponse.error?decodeReviewSummary(summaryResponse.data):null;
- const rows=Array.isArray(pageResponse?.data)?pageResponse.data as ReviewRow[]:[];const shown=rows.slice(0,pageSize);
+ let unified=false;
+ let filtered=false;
+ let authors:{value:string;label:string}[]=[];
+ let summary=null as ReturnType<typeof decodeReviewSummary>;
+ let rows:ActivityRow[]=[];
+ let failed=false;
+ if(!unavailable&&projectId&&query.project){
+  if(enabled){
+   const activityQuery={...query,mode:(query.mode==="unresolved"?"unresolved":"activity") as ReviewQuery["mode"]};
+   if(activityQuery.before&&!activityQuery.beforeKind){delete activityQuery.before;delete activityQuery.beforeId;}
+   const supportsFilters=await reviewFiltersAvailable(supabase);
+   if(supportsFilters){
+    const [s,p,a]=await Promise.all([supabase.rpc("review_activity_summary",{p_project:projectId}),supabase.rpc("review_filtered_page",{p_mode:activityQuery.mode,p_status:reviewFilterStatus(activityQuery),p_project:projectId,p_author:activityQuery.user??null,p_before:activityQuery.before??null,p_before_kind:activityQuery.beforeKind??null,p_before_id:activityQuery.beforeId??null,p_limit:pageSize+1}),supabase.rpc("review_filtered_authors",{p_mode:activityQuery.mode,p_project:projectId})]);
+    const missing=[s.error,p.error,a.error].some(error=>error&&["PGRST202","42883"].includes(error.code));
+    if(!missing){
+     unified=true;filtered=true;query=activityQuery;
+     summary=!s.error?decodeActivitySummary(s.data):null;
+     const options=!a.error?reviewAuthorOptions(a.data):null;
+     if(options)authors=options;
+     if(!p.error&&Array.isArray(p.data)&&p.data.every(row=>isActivityRow(row,query.project!,projectId!)))rows=p.data;
+     else failed=true;
+     failed ||= !summary||!options;
+    }
+   }
+   if(!unified){
+    // A missing/disabled filter schema returns to a known unfiltered first
+    // page rather than reusing a cursor from a different result set.
+    if(activityQuery.status||activityQuery.user){
+     delete activityQuery.status;delete activityQuery.user;delete activityQuery.before;delete activityQuery.beforeId;delete activityQuery.beforeKind;
+     redirect(reviewHref(activityQuery));
+    }
+    const [s,p]=await Promise.all([supabase.rpc("review_activity_summary",{p_project:projectId}),supabase.rpc("review_activity_page",{p_mode:activityQuery.mode,p_project:projectId,p_before:activityQuery.before??null,p_before_kind:activityQuery.beforeKind??null,p_before_id:activityQuery.beforeId??null,p_limit:pageSize+1})]);
+    const missing=[s.error,p.error].some(error=>error&&["PGRST202","42883"].includes(error.code));
+    if(!missing){
+     unified=true;query=activityQuery;
+     summary=!s.error?decodeActivitySummary(s.data):null;
+     if(!p.error&&Array.isArray(p.data)&&p.data.every(row=>isActivityRow(row,query.project!,projectId!)))rows=p.data;
+     else failed=true;
+     failed ||= !summary;
+    }
+   }
+  }
+  if(!unified){
+   if(query.status||query.user)redirect(reviewHref(withoutCursor(query,query.mode==="unresolved"?"unresolved":"mentions")));
+   if(query.mode==="activity"||query.beforeKind)query=withoutCursor(query,query.mode==="unresolved"?"unresolved":"mentions");
+   const [s,p]=await Promise.all([supabase.rpc("personal_review_summary",{p_project:projectId}),supabase.rpc("personal_review_page",{p_mode:query.mode,p_project:projectId,p_before:query.before??null,p_before_id:query.beforeId??null,p_limit:pageSize+1})]);
+   summary=!s.error?decodeReviewSummary(s.data):null;
+   rows=Array.isArray(p.data)?(p.data as ReviewRow[]).filter(r=>r.project_slug===query.project).map(normalizeLegacy):[];
+   failed=!summary||!!p.error;
+  }
+ }
+ const shown=rows.slice(0,pageSize);
  const labels=new Map<string,string>();
  await Promise.all([...new Set(shown.map(r=>r.project_id))].map(async id=>{const {data}=await supabase.rpc("review_mention_candidates",{p_project:id});if(Array.isArray(data))for(const row of data as MentionTarget[]){if(typeof row.label==="string"&&typeof row.user_id==="string")labels.set(`${id}:${row.user_id}`,row.label);}}));
- const last=shown.at(-1);const failed=!summary||!!pageResponse?.error;
+ const last=shown.at(-1);
+ const otherMode=unified?"activity":"mentions";
+ const activeStatus=reviewFilterStatus(query);
+ const tabQuery=(mode:ReviewQuery["mode"])=>({mode,project:query.project,...(filtered&&query.user?{user:query.user}:{})});
  return <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-4 px-4 py-6 sm:px-6 sm:py-10">
   <header className="flex flex-wrap items-center justify-between gap-2"><h1 className="inline-flex items-center gap-2 text-xl font-semibold sm:text-2xl"><MessageSquareCheck className="size-5 text-md-primary" aria-hidden="true"/>Review</h1></header>
   <nav aria-label="Review filters" className="flex gap-1 rounded-full bg-md-surface-container p-1">
-    <Link className={tabClass} href={reviewHref({mode:"unresolved",project:query.project})} prefetch={false} aria-current={query.mode==="unresolved"?"page":undefined}>Unresolved{summary?` (${summary.unresolved})`:""}</Link>
-    <Link className={tabClass} href={reviewHref({mode:"mentions",project:query.project})} prefetch={false} aria-current={query.mode==="mentions"?"page":undefined}>Mentions{summary?` (${summary.mentions})`:""}</Link>
+    <Link className={tabClass} href={reviewHref(tabQuery("unresolved"))} prefetch={false} aria-current={query.mode==="unresolved"?"page":undefined}>Unresolved{summary?` (${summary.unresolved})`:""}</Link>
+    <Link className={tabClass} href={reviewHref(tabQuery(otherMode))} prefetch={false} aria-current={query.mode!=="unresolved"?"page":undefined}>{unified?"Mentions & replies":"Mentions"}{summary?` (${summary.mentions})`:""}</Link>
   </nav>
-  <p className="text-xs text-fg-secondary">{query.mode==="unresolved"?"Unresolved replies on your commentary in this project.":"Replies in this project that tagged you, including read and resolved replies."}</p>
+  {filtered&&!failed&&<NotificationFilters query={query} authors={authors}/>}
+  <p className="text-xs text-fg-secondary">{query.mode==="unresolved"?(filtered&&activeStatus==="all"?"All replies on your commentary in this project, including resolved.":"Unresolved replies on your commentary in this project."):unified?(filtered&&activeStatus==="unresolved"?"Unresolved commentary mentions and direct replies. Article replies appear under All.":"Mentions and direct replies in this project, including read and resolved items."):"Replies in this project that tagged you, including read and resolved replies."}</p>
   {params.notice==="unavailable"&&<p role="status" className="rounded-lg bg-md-surface-container p-3 text-sm">That reply is no longer available in your review queue.</p>}
-  {unavailable?<p className="text-sm text-fg-secondary">This project is not available. Choose another project.</p>:failed?<p role="status" className="text-sm text-fg-secondary">Review is temporarily unavailable. Try again shortly.</p>:shown.length===0?<div className="flex items-center gap-2 text-sm text-fg-secondary"><CheckCircle2 className="size-5 text-md-primary" aria-hidden="true"/>{query.mode==="unresolved"?"All caught up.":"No replies have mentioned you yet."}</div>:<ul aria-label="Review items" className="divide-y divide-border-subtle">
-    {shown.map(row=><li key={row.reply_id} id={`review-reply-${row.reply_id}`} className="scroll-mt-24"><form action={openReviewReply}>
-      <input type="hidden" name="reply" value={row.reply_id}/><input type="hidden" name="mode" value={query.mode}/>{query.project&&<input type="hidden" name="project" value={query.project}/>} {query.before&&<input type="hidden" name="before" value={query.before}/>} {query.beforeId&&<input type="hidden" name="beforeId" value={query.beforeId}/>}
+  {unavailable?<p className="text-sm text-fg-secondary">This project is not available. Choose another project.</p>:failed?<p role="status" className="text-sm text-fg-secondary">Review is temporarily unavailable. Try again shortly.</p>:shown.length===0?<div className="flex items-center gap-2 text-sm text-fg-secondary"><CheckCircle2 className="size-5 text-md-primary" aria-hidden="true"/>{filtered&&(query.user||query.status)?"No replies match these filters.":query.mode==="unresolved"?"All caught up.":unified?"No mentions or direct replies yet.":"No replies have mentioned you yet."}</div>:<ul aria-label="Review items" className="divide-y divide-border-subtle">
+    {shown.map(row=><li key={reviewAnchor(row.reply_id,row.source_kind)} id={reviewAnchor(row.reply_id,row.source_kind)} data-review-source={row.source_kind} className="scroll-mt-24"><form action={openReviewReply}>
+      <input type="hidden" name="reply" value={row.reply_id}/><input type="hidden" name="mode" value={query.mode}/>{unified&&<input type="hidden" name="activitySource" value={row.source_kind}/>}
+      {query.project&&<input type="hidden" name="project" value={query.project}/>} {filtered&&<input type="hidden" name="reviewFiltered" value="1"/>}{filtered&&query.status&&<input type="hidden" name="status" value={query.status}/>}{filtered&&query.user&&<input type="hidden" name="user" value={query.user}/>} {query.before&&<input type="hidden" name="before" value={query.before}/>} {query.beforeId&&<input type="hidden" name="beforeId" value={query.beforeId}/>} {query.beforeKind&&<input type="hidden" name="beforeKind" value={query.beforeKind}/>}
       <button type="submit" className="flex min-h-14 w-full min-w-0 items-start gap-3 rounded-xl px-2 py-3 text-start hover:bg-md-surface-container focus-visible:outline-2 focus-visible:outline-focus-ring">
-        <span className="mt-1 grid size-9 shrink-0 place-items-center rounded-full bg-md-secondary-container text-fg-primary"><MessageSquareCheck className="size-4" aria-hidden="true"/></span><span className="grid min-w-0 flex-1 gap-1">
-          <span className="flex flex-wrap items-center gap-1.5 text-sm font-semibold">{row.book_title} {row.chapter_number}:{row.verse_number} {!row.read_at&&<span className="size-2 rounded-full bg-md-primary" aria-label="Unread"/>}{row.resolved_at&&<span className="text-xs font-normal text-status-confirm">Resolved</span>}</span>
+        <span className="mt-1 grid size-9 shrink-0 place-items-center rounded-full bg-md-secondary-container text-fg-primary">{row.source_kind==="article"?<FileText className="size-4" aria-hidden="true"/>:<MessageSquareCheck className="size-4" aria-hidden="true"/>}</span><span className="grid min-w-0 flex-1 gap-1">
+          <span className="flex flex-wrap items-center gap-1.5 text-sm font-semibold wrap-anywhere">{row.source_kind==="article"?row.item_title:`${row.book_title} ${row.chapter_number}:${row.verse_number}`} {!row.read_at&&<span className="size-2 rounded-full bg-md-primary" aria-label="Unread"/>}{row.resolved_at&&<span className="text-xs font-normal text-status-confirm">Resolved</span>}</span>
           <span className="text-xs text-fg-secondary wrap-anywhere">{row.project_title} · {labels.get(`${row.project_id}:${row.reply_author_id}`)??"Project collaborator"}</span>
-          <span className="line-clamp-1 text-xs text-fg-secondary">{row.commentary_title}</span><span className="line-clamp-2 text-sm wrap-anywhere">{row.reply_snippet}</span>
-        </span><ChevronRight aria-hidden="true" className="mt-2 size-4 shrink-0 text-fg-secondary"/>
+          <span className="line-clamp-1 text-xs text-fg-secondary">{row.source_kind==="article"?"Article":row.item_title}{unified&&row.direct_reply?" · Reply to you":unified&&row.mentioned?" · Mention":""}</span>
+          <span className="line-clamp-2 text-sm wrap-anywhere">{row.reply_snippet}</span>
+        </span><ChevronRight aria-hidden="true" className="mt-2 size-4 shrink-0 text-fg-secondary rtl:rotate-180"/>
       </button>
     </form></li>)}
   </ul>}
-  {!failed&&<div className="flex justify-between gap-2">{query.before&&<Link className="inline-flex min-h-11 items-center rounded-lg px-3 text-sm text-md-primary focus-visible:outline-2 focus-visible:outline-focus-ring" href={reviewHref({mode:query.mode,project:query.project})} prefetch={false}>First page</Link>}{rows.length>pageSize&&last&&<Link className="ms-auto inline-flex min-h-11 items-center gap-1 rounded-lg px-3 text-sm text-md-primary focus-visible:outline-2 focus-visible:outline-focus-ring" href={reviewHref({...query,before:last.created_at,beforeId:last.reply_id})} prefetch={false}>Next <ChevronRight aria-hidden="true" className="size-4"/></Link>}</div>}
+  {!failed&&<div className="flex justify-between gap-2">{query.before&&<Link className="inline-flex min-h-11 items-center rounded-lg px-3 text-sm text-md-primary focus-visible:outline-2 focus-visible:outline-focus-ring" href={reviewHref(reviewWithoutCursor(query))} prefetch={false}>First page</Link>}{rows.length>pageSize&&last&&<Link className="ms-auto inline-flex min-h-11 items-center gap-1 rounded-lg px-3 text-sm text-md-primary focus-visible:outline-2 focus-visible:outline-focus-ring" href={reviewHref({...query,before:last.created_at,beforeId:last.reply_id,beforeKind:unified?last.source_kind:undefined})} prefetch={false}>Next <ChevronRight aria-hidden="true" className="size-4 rtl:rotate-180"/></Link>}</div>}
  </main>;
 }

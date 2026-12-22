@@ -1,0 +1,72 @@
+import assert from "node:assert/strict";
+import {readFile,readdir} from "node:fs/promises";
+const modulePath=process.env.DRASHX_PGLITE_MODULE;
+if(!modulePath)throw new Error("Set DRASHX_PGLITE_MODULE to a development-only PGlite module");
+const {PGlite}=await import(modulePath);
+const db=new PGlite();
+const [owner,editor,viewer,outsider]=["10000000-0000-4000-8000-000000000001","10000000-0000-4000-8000-000000000002","10000000-0000-4000-8000-000000000003","10000000-0000-4000-8000-000000000004"];
+const q=async(sql,args=[]) => (await db.query(sql,args)).rows;
+const first=async(sql,args=[]) => (await q(sql,args))[0];
+const actor=async(id,fn)=>{
+  await db.exec("begin");
+  try{
+    await db.exec(id?"set local role authenticated":"set local role anon");
+    await db.query("select set_config('request.jwt.claim.sub',$1,true)",[id??""]);
+    const res=await fn();await db.exec("commit");return res;
+  }catch(error){await db.exec("rollback");throw error;}
+};
+const add=(author,note,body,parent=null)=>first("insert into public.project_commentary_discussions(commentary_id,author_id,body,reply_to_id) values($1,$2,$3,$4) returning id,reply_to_id,thread_root_id",[note,author,body,parent]);
+const denied=(promise,codes)=>assert.rejects(promise,e=>codes.includes(e.code));
+try{
+  await db.exec(await readFile("supabase/tests/auth_stub.sql","utf8"));
+  for(const file of (await readdir("supabase/migrations")).filter(x=>x.endsWith(".sql")&&!x.endsWith("_nested_reply_activity.sql")&&!x.endsWith("_article_reply_mentions.sql")&&!x.endsWith("_private_user_blocks.sql")&&!x.endsWith("_private_follow_graph.sql")&&!x.endsWith("_review_notification_filters.sql")).sort())await db.exec(await readFile("supabase/migrations/"+file,"utf8"));
+  for(const id of [owner,editor,viewer,outsider])await q("insert into auth.users(id) values($1)",[id]);
+  const book=await first("select id from public.books where slug='genesis'");
+  const chapter=await first("insert into public.chapters(book_id,number) values($1,1) returning id",[book.id]);
+  const verse=await first("insert into public.verses(chapter_id,number,osis_id,original_text) values($1,1,'Gen.1.1','בראשית') returning id",[chapter.id]);
+  const a=await first("insert into public.projects(slug,title,owner_id) values('thread-a','Thread A',$1) returning id",[owner]);
+  const b=await first("insert into public.projects(slug,title,owner_id) values('thread-b','Thread B',$1) returning id",[outsider]);
+  await q("insert into public.project_members(project_id,user_id,role,access_level) values($1,$2,'editor',null),($1,$3,'viewer','read_only')",[a.id,editor,viewer]);
+  const note=await first("insert into public.commentaries(project_id,verse_id,author_id,sort_order,kind,body) values($1,$2,$3,0,'note','Thread A note') returning id",[a.id,verse.id,owner]);
+  const sameProjectNote=await first("insert into public.commentaries(project_id,verse_id,author_id,sort_order,kind,body) values($1,$2,$3,1,'note','Other A note') returning id",[a.id,verse.id,owner]);
+  const privateNote=await first("insert into public.commentaries(project_id,verse_id,author_id,sort_order,kind,body) values($1,$2,$3,0,'note','Thread B note') returning id",[b.id,verse.id,outsider]);
+  const legacy=await first("insert into public.project_commentary_discussions(commentary_id,author_id,body) values($1,$2,'Legacy reply') returning id",[note.id,owner]);
+  await db.exec(await readFile("supabase/review/commentary-reply-thread-prototype.sql","utf8"));
+  assert.deepEqual(await first("select reply_to_id,thread_root_id from public.project_commentary_discussions where id=$1",[legacy.id]),{reply_to_id:null,thread_root_id:null});
+  const child=await actor(editor,()=>add(editor,note.id,"Reply to legacy",legacy.id));
+  const grandchild=await actor(owner,()=>add(owner,note.id,"Reply to child",child.id));
+  assert.deepEqual(child,{id:child.id,reply_to_id:legacy.id,thread_root_id:legacy.id});
+  assert.deepEqual(grandchild,{id:grandchild.id,reply_to_id:child.id,thread_root_id:legacy.id});
+  const other=await actor(editor,()=>add(editor,note.id,"Other root"));
+  assert.equal(other.thread_root_id,null);
+  const sameProjectRoot=await actor(owner,()=>add(owner,sameProjectNote.id,"Other note root"));
+  const privateRoot=await actor(outsider,()=>add(outsider,privateNote.id,"Other project root"));
+  await denied(actor(editor,()=>add(editor,note.id,"Wrong note",sameProjectRoot.id)),["22023"]);
+  await denied(actor(editor,()=>add(editor,note.id,"Wrong project",privateRoot.id)),["22023"]);
+  await denied(actor(viewer,()=>add(viewer,note.id,"No reply permission",child.id)),["42501"]);
+  await denied(actor(outsider,()=>add(outsider,note.id,"No project access",child.id)),["22023","42501"]);
+  await denied(actor(null,()=>add(owner,note.id,"Anonymous",child.id)),["42501"]);
+  await denied(actor(editor,()=>q("insert into public.project_commentary_discussions(commentary_id,author_id,body,reply_to_id,thread_root_id) values($1,$2,'Forged root',$3,$4)",[note.id,editor,child.id,other.id])),["42501"]);
+  await denied(actor(owner,()=>q("update public.project_commentary_discussions set reply_to_id=$1 where id=$2",[grandchild.id,child.id])),["42501"]);
+  await denied(q("update public.project_commentary_discussions set thread_root_id=$1 where id=$2",[other.id,child.id]),["42501"]);
+  await denied(q("update public.project_commentary_discussions set commentary_id=$1 where id=$2",[sameProjectNote.id,child.id]),["42501"]);
+  await actor(editor,()=>q("update public.project_commentary_discussions set body='Edited child' where id=$1",[child.id]));
+  assert.equal((await first("select body from public.project_commentary_discussions where id=$1",[child.id])).body,"Edited child");
+  await actor(owner,()=>q("update public.project_commentary_discussions set resolved_at=now() where id=$1",[child.id]));
+  assert((await first("select resolved_at from public.project_commentary_discussions where id=$1",[child.id])).resolved_at);
+  await actor(owner,()=>q("delete from public.project_commentary_discussions where id=$1",[legacy.id]));
+  assert.equal(await first("select id from public.project_commentary_discussions where id=$1",[legacy.id]),undefined);
+  assert.equal((await first("select thread_root_id from public.project_commentary_discussions where id=$1",[grandchild.id])).thread_root_id,legacy.id);
+  await denied(actor(editor,()=>add(editor,note.id,"Target deleted parent",legacy.id)),["22023"]);
+  const afterRootDelete=await actor(editor,()=>add(editor,note.id,"Reply under existing child",grandchild.id));assert.equal(afterRootDelete.thread_root_id,legacy.id);
+  await actor(editor,()=>q("delete from public.project_commentary_discussions where id=$1",[child.id]));
+  assert.equal((await first("select reply_to_id,thread_root_id from public.project_commentary_discussions where id=$1",[grandchild.id])).reply_to_id,child.id);
+  assert.equal((await actor(outsider,()=>q("select * from public.project_commentary_discussions where commentary_id=$1",[note.id]))).length,0);
+  await q("delete from public.project_members where project_id=$1 and user_id=$2",[a.id,editor]);
+  assert.equal((await actor(editor,()=>q("select * from public.project_commentary_discussions where commentary_id=$1",[note.id]))).length,0);
+  await denied(actor(editor,()=>add(editor,note.id,"Revoked member",grandchild.id)),["22023","42501"]);
+  // Removing an entire note retains the original note-level cascade.
+  await q("delete from public.commentaries where id=$1",[note.id]);
+  assert.equal((await q("select * from public.project_commentary_discussions where commentary_id=$1",[note.id])).length,0);
+  console.log("Full schema prototype: legacy roots, exact nested ancestry, tombstones, insert/retarget denial, role/project isolation and existing operations PASS");
+}finally{await db.close();}

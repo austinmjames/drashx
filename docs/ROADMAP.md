@@ -15,7 +15,7 @@
 [1][p2] [Planned] #022 (x1): References to appendix and book pages
 [1][p2] [Planned] #023 (x1): Broken reference marks and resolver
 [1][p2] [Backlog] #044 (x1): Notification list of ten comment snippets
-[1][p2] [Backlog] #045 (x1): Filter notifications by status and user
+[1][p2] [In Progress] #045 (x1): Filter notifications by status and user
 [1][p2] [Backlog] #046 (x1): Open verse, article, or page from notification
 [1][p3] [Planned] #029 (x1): PDF export outside KDP page limits
 [2][p2] [In Progress] #039 (x1): Material 3 reader/UI alignment per [one-page style guide](STYLE-GUIDE.md), superseding iOS monochrome refresh; GitHub #23/#332
@@ -26,8 +26,8 @@
 [2][p3] [Backlog] #054 (x1): View all notifications history page
 [2][p3] [In Progress] #056 (x1): About, organization, website, and bookstore
 [2][p3] [Backlog] #057 (x1): Custom avatar color and icon builder
-[2][p3] [Backlog] #058 (x1): Block users from their public profile
-[2][p3] [Backlog] #059 (x1): Follow and unfollow from public profiles
+[2][p3] [In Progress] #058 (x1): Block users from their public profile
+[2][p3] [In Progress] #059 (x1): Follow and unfollow from public profiles
 [2][p3] [Backlog] #060 (x1): Invite a user to a project from profile
 [2][p3] [Backlog] #061 (x1): Rename original-size toggle to translation size
 [2b][p2] [In Progress] #010 (x1): SEO, analytics, previews, and monitoring

@@ -9,7 +9,7 @@ export const introsBack = (route:CommentaryRoute, key:string) => commentaryHref(
 export type Position = { scope:IntroductionKind; book_id:number|null; chapter_id:number|null; section_id:number|null; position:number };
 export type Article = { id:number; title:string|null; body:string; body_doc:IntroNode|null; hide_title?:boolean } & Position;
 export type IntroEntry = { id:number; title:string|null; body:string } & Position;
-export type Note = { id:number; parent_id:number|null; author_id:string|null; quote:string|null; body:string; created_at:string };
+export type Note = { id:number; parent_id:number|null; author_id:string|null; quote:string|null; body:string; created_at:string; thread_root_id?:number|null };
 type Ctx = Awaited<ReturnType<typeof commentaryContext>>;
 type DB = Ctx["supabase"];
 

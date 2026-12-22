@@ -1,4 +1,5 @@
 import "server-only";
+import { nestedRepliesAvailable } from "./reply-thread-feature";
 import { cache } from "react";
 import { currentUser } from "@/lib/supabase/server";
 import { parseVerseNumbering } from "./verse-numbering";
@@ -21,10 +22,14 @@ export const currentReaderProjectDirectory = cache(async (): Promise<{ projects:
   const { data: projects } = await supabase.from("projects").select("id,slug,title")
     .in("id", membership.map(({ project_id }) => project_id)).order("title").order("slug");
   const ids = projects?.map(p => p.id) ?? [];
+  const reviewCounts=async()=>{
+    if(await nestedRepliesAvailable(supabase)){const result=await supabase.rpc("review_activity_project_attention");if(!result.error||!["PGRST202","42883"].includes(result.error.code))return result;}
+    return supabase.rpc("personal_review_project_attention");
+  };
   const [{ data }, badges, attention] = ids.length ? await Promise.all([
     supabase.from("project_verse_numbering").select("project_id,numbering").in("project_id", ids),
     supabase.from("project_badges").select("project_id,shape,fill,symbol,ink,letter").in("project_id", ids),
-    supabase.rpc("personal_review_project_attention"),
+    reviewCounts(),
   ]) : [{ data: [] }, { data: [], error: null }, { data: [], error: null }];
   const counts = new Map<number,number>();
   if (!attention.error && Array.isArray(attention.data)) for (const row of attention.data) {

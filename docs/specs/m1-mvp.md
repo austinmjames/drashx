@@ -571,9 +571,19 @@ These were not separate items in the previous roadmap. Each one is backlog.
 
 ## #045 — Filter notifications by status and user
 
-`[1][p2] [Backlog] #045 (x1): Filter notifications by status and user`
+`[1][p2] [In Progress] #045 (x1): Filter notifications by status and user`
 
-**Scope.** Add filter controls inside the Notification Center dropdown to toggle between unresolved and all notifications and to filter by specific user.
+**Scope.** Add compact status and collaborator filters inside the existing
+project-scoped Review workspace (not a duplicate project selector or header
+dropdown). Retain Unresolved and Mentions & replies tabs. Own-commentary
+All includes resolved historical replies; activity Unresolved includes
+unresolved commentary replies, while article replies appear in All. Apply
+status, author and source-typed cursor in the database before pagination;
+author choices come from the complete eligible set, not just one page.
+Changing filters resets pagination, exact-open/return preserves the chosen
+filters and page, and blocked/revoked members stay excluded. Navigation badge
+totals remain unfiltered. Missing/disabled schema keeps the prior working
+Review view. The local post-freeze candidate is gated and not live.
 
 ## #046 — Open verse, article, or page from notification
 

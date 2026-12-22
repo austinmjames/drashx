@@ -153,15 +153,50 @@ These were not separate items in the previous roadmap. Each one is backlog.
 
 ## #058 — Block users from their public profile
 
-`[2][p3] [Backlog] #058 (x1): Block users from their public profile`
+`[2][p3] [In Progress] #058 (x1): Block users from their public profile`
 
 **Scope.** Implement user blocking from public profile pages, persisting block relationships in the backend and hiding/restricting interactions between blocked users.
 
+### #058 block interaction contract (local dependent candidate)
+
+- Private directional owner-managed blocks; the other account cannot inspect
+  the incoming relationship or unblock it. Repeating the same block is
+  idempotent; mutual blocks are independent. Accounts can unblock from
+  Settings → Security even if the blocked profile is unpublished.
+- Existing shared project membership, manuscript and conversation reads,
+  authorized editing, and past records are preserved. Direct replies to a
+  blocked account and newly selected @mentions fail in both directions; the
+  composer shows only available reply targets, and blocked-pair Review items
+  and badges are withheld. Replies to an unrelated third party in a shared
+  discussion remain possible.
+- Existing email invites are manual links; do not turn creating a link into
+  an account-existence oracle. Blocked invite recipients cannot view or accept
+  those links, even if the link predates the block. Owner can manage/revoke
+  outgoing links. Future username/one-time invite modes must apply the same
+  acceptance guard; follow graph activation remains separately gated.
+- New block creation is disabled by default; previously created blocks
+  remain enforced if creation is disabled. Never drop existing block rows
+  on rollback. Local QA precedes separate security, protected staging and
+  release approval. No production change or external notification.
+
+
 ## #059 — Follow and unfollow from public profiles
 
-`[2][p3] [Backlog] #059 (x1): Follow and unfollow from public profiles`
+`[2][p3] [In Progress] #059 (x1): Follow and unfollow from public profiles`
 
 **Scope.** Implement user following/unfollowing from public profile pages and persist follower relationships in the backend.
+
+**Local dependent candidate.** A single private directional follow graph,
+mutual follows visible only to the two parties, and private own follower/
+following counts in Settings. An existing block in either direction prevents
+new follows, and making a block transactionally deletes both directional
+relationships. Unblocking never restores follows; selection is explicit.
+Both creation controls default off and the follow capability requires block
+creation to be available. Users can unfollow from Settings even when the
+other profile is unpublished. Public follower/following count visibility
+is a separate per-section opt-in in #269; no anonymous count or incoming
+follower list is added here. Future #272 messaging consumes the same graph.
+See [follow QA](../qa/follow-graph.md).
 
 ## #060 — Invite a user to a project from profile
 

@@ -1,5 +1,7 @@
 "use server";
 
+import { nestedRepliesAvailable, articleMentionsAvailable } from "@/lib/reply-thread-feature";
+import { parseMentionTargets, mentionsInBody } from "@/lib/personal-review";
 import { projectArticlesHref } from "@/lib/article-manager";
 import { revalidatePath } from "next/cache";
 import { normalizeIntroDocument } from "@/lib/chapter-intro-document";
@@ -67,15 +69,31 @@ export async function addIntroNote(route: CommentaryRoute, id: number, input: Fo
   const body = String(input.get("body") ?? "").trim();
   const quote = String(input.get("quote") ?? "").trim();
   const parent = idOf(input.get("parent"));
-  if (!body || body.length > 4000 || quote.length > 400 || (quote && parent)) return { error: "Check your note and try again." };
+  if (!body || body.length > 4000 || quote.length > 400 || (quote && parent) || (input.has("parent") && !parent)) return { error: "Check your note and try again." };
+  let mentionTargets:ReturnType<typeof parseMentionTargets>|undefined;
+  if(input.has("mentionTargets")){
+    const raw=String(input.get("mentionTargets")??"");
+    try{mentionTargets=raw.length<=4000?parseMentionTargets(JSON.parse(raw)):null;}catch{mentionTargets=null;}
+    if(!mentionTargets||mentionsInBody(body,mentionTargets).length!==mentionTargets.length||mentionTargets.some(target=>target.user_id===ctx.user.id))return {error:"Choose tagged project members again."};
+    if(mentionTargets.length&&(!parent||!await articleMentionsAvailable(ctx.supabase)))return {error:"Tagged replies are not available. Your draft is still here."};
+  }
   if (parent) {
-    const root = await ctx.supabase.from("chapter_intro_notes").select("id")
+    const rootOnly=()=>ctx.supabase.from("chapter_intro_notes").select("id")
       .eq("article_id", id).eq("id", parent).is("parent_id", null).maybeSingle();
-    if (root.error || !root.data) return { error: "That note is no longer available." };
+    if(await nestedRepliesAvailable(ctx.supabase)){
+      const result=await ctx.supabase.from("chapter_intro_notes").select("id,thread_root_id").eq("article_id",id).eq("id",parent).maybeSingle();
+      if(result.error&&["42703","PGRST204"].includes(result.error.code)){
+        const root=await rootOnly();if(root.error||!root.data)return {error:"That note is no longer available."};
+      }else if(result.error||!result.data)return {error:"That note is no longer available."};
+    }else{
+      const root=await rootOnly();if(root.error||!root.data)return {error:"That note is no longer available."};
+    }
   }
   const result = await ctx.supabase.from("chapter_intro_notes")
-    .insert({ article_id: id, parent_id: parent, quote: quote || null, body });
-  if (result.error) return { error: "Your note could not be saved." };
+    .insert({ article_id: id, parent_id: parent, quote: quote || null, body, ...(mentionTargets?.length?{mention_targets:mentionTargets}:{}) });
+  if(result.error&&mentionTargets?.length&&["22023","42501","55000","42703","PGRST204"].includes(result.error.code))return {error:"Choose available tagged project members and reply target again. Your draft is still here."};
+  if(parent&&result.error?.code==="42501")return {error:"This reply is unavailable. Your draft is still here."};
+  if (result.error) return { error: parent&&result.error.code==="22023"?"That reply target is no longer available. Choose another note.":"Your note could not be saved." };
   revalidatePath(introHref(route, id));
   return { href: introHref(route, id) };
 }

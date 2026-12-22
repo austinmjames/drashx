@@ -10,6 +10,9 @@ import { createClient } from "@supabase/supabase-js";
 import { supabaseEnv } from "@/lib/supabase/env";
 import { isPublishedProfile, publishedPreview, publicProfileHref } from "@/lib/public-profile";
 import { ProfileCard } from "@/app/profile/profile-card";
+import { decodeProfileFollowState } from "@/lib/profile-follow";
+import { FollowProfileButton } from "./follow-profile";
+import { BlockProfileButton } from "./block-profile";
 import { Skeleton } from "@/app/components/skeleton";
 
 export const metadata: Metadata={title:"Public profile · DrashX",robots:{index:false,follow:true}};
@@ -22,6 +25,18 @@ async function OwnerEdit({handle,saved}:{handle:string;saved:boolean}){
   if(own.error||!own.data||publicProfileHref(own.data)!==`/people/${encodeURIComponent(handle)}`)return null;
   return <div className="flex justify-end pb-2">{saved&&<RedirectSuccessToast message="Profile saved." parameter="saved"/>}<Link href="/profile" prefetch={false} className="inline-flex min-h-11 items-center gap-2 rounded-full px-3 text-sm font-medium text-md-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><Pencil className="size-4" aria-hidden="true"/>Edit</Link></div>;
 }
+async function ProfileInteractionActions({handle}:{handle:string}){
+  const {supabase,user}=await currentUser();
+  if(!supabase||!user)return null;
+  const [block,follow]=await Promise.all([supabase.rpc("profile_block_state",{p_handle:handle}),supabase.rpc("profile_follow_state",{p_handle:handle})]);
+  const blocked=!block.error&&typeof block.data==="boolean"?block.data:null;
+  const following=follow.error?null:decodeProfileFollowState(follow.data);
+  if(blocked===null&&!following)return null;
+  return <div className="flex flex-wrap items-start justify-end gap-2 pb-2">
+    {following&&<FollowProfileButton handle={handle} initial={following}/>}
+    {blocked!==null&&<BlockProfileButton handle={handle} initial={blocked}/>}
+  </div>;
+}
 async function PublicProfile({params,searchParams}:{params:Promise<{handle:string}>;searchParams:Promise<{saved?:string}>}) {
   const {handle}=await params;
   if(!/^[a-z][a-z0-9-]{2,29}$/.test(handle))notFound();
@@ -31,7 +46,7 @@ async function PublicProfile({params,searchParams}:{params:Promise<{handle:strin
   if(!db)notFound();
   const {data,error}=await db.rpc("read_public_profile",{p_handle:handle});
   if(error||!isPublishedProfile(data))notFound();
-  return <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8 sm:px-6"><Suspense fallback={null}><OwnerEdit handle={handle} saved={(await searchParams).saved==="1"}/></Suspense><ProfileCard preview={publishedPreview(data)} publicHeading/></main>;
+  return <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8 sm:px-6"><Suspense fallback={null}><OwnerEdit handle={handle} saved={(await searchParams).saved==="1"}/></Suspense><Suspense fallback={null}><ProfileInteractionActions handle={handle}/></Suspense><ProfileCard preview={publishedPreview(data)} publicHeading/></main>;
 }
 
 export default function Page(props:Parameters<typeof PublicProfile>[0]){

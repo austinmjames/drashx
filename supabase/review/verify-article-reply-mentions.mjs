@@ -1,0 +1,93 @@
+import assert from "node:assert/strict";
+import {readFile,readdir} from "node:fs/promises";
+if(!process.env.DRASHX_PGLITE_MODULE)throw new Error("Set DRASHX_PGLITE_MODULE to isolated PGlite");
+const {PGlite}=await import(process.env.DRASHX_PGLITE_MODULE);
+const db=new PGlite();
+const [owner,editor,consultant,viewer,outsider]=Array.from({length:5},(_,i)=>"10000000-0000-4000-8000-00000000000"+(i+1));
+const q=async(sql,args=[]) => (await db.query(sql,args)).rows;
+const first=async(sql,args=[]) => (await q(sql,args))[0];
+const actor=async(id,fn)=>{await db.exec("begin");try{await db.exec(id?"set local role authenticated":"set local role anon");await q("select set_config('request.jwt.claim.sub',$1,true)",[id??""]);const result=await fn();await db.exec("commit");return result;}catch(error){await db.exec("rollback");throw error;}};
+const denied=(promise,codes)=>assert.rejects(promise,e=>codes.includes(e.code));
+const note=(id,article,body,parent=null,targets=[])=>actor(id,()=>first("insert into public.chapter_intro_notes(article_id,body,parent_id,mention_targets) values($1,$2,$3,$4::jsonb) returning id",[article,body,parent,JSON.stringify(targets)]));
+const queue=(id,p)=>actor(id,()=>q("select * from public.review_activity_page('activity',$1)",[p]));
+try{
+ await db.exec(await readFile("supabase/tests/auth_stub.sql","utf8"));
+ const files=(await readdir("supabase/migrations")).filter(x=>x.endsWith(".sql")).sort();
+ for(const f of files)await db.exec(await readFile("supabase/migrations/"+f,"utf8"));
+ for(const id of [owner,editor,consultant,viewer,outsider]){
+  await q("insert into auth.users(id) values($1)",[id]);
+  await q("insert into public.profiles(id,full_name,details_prompted_at) values($1,'Synthetic Member',now()) on conflict(id) do nothing",[id]);
+ }
+ const p=await first("insert into public.projects(slug,title,owner_id) values('article-mention-a','Article mentions',$1) returning id",[owner]);
+ const other=await first("insert into public.projects(slug,title,owner_id) values('article-mention-b','Unshared',$1) returning id",[outsider]);
+ await q("insert into public.project_members(project_id,user_id,role,access_level) values($1,$2,'editor',null),($1,$3,'viewer','reply_only'),($1,$4,'viewer','read_only'),($5,$2,'viewer','read_only')",[p.id,editor,consultant,viewer,other.id]);
+ const a=await first("insert into public.chapter_intro_articles(project_id,scope,title,body) values($1,'project','Mention article','Text') returning id",[p.id]);
+ const second=await first("insert into public.chapter_intro_articles(project_id,scope,title,body) values($1,'project','Other article','Text') returning id",[p.id]);
+ const root=await note(owner,a.id,"Root");
+ const otherRoot=await note(owner,second.id,"Other root");
+ const labels=await actor(editor,()=>q("select * from public.review_mention_candidates($1)",[p.id]));
+ const target=id=>labels.find(t=>t.user_id===id);
+ const body=(...ids)=>ids.map(id=>target(id).label).join(" ")+" fixture";
+ assert.equal((await actor(editor,()=>first("select public.article_mention_capability() enabled"))).enabled,false);
+ await denied(actor(null,()=>q("select public.article_mention_capability()")),["42501"]);
+ await denied(note(editor,a.id,body(viewer),root.id,[target(viewer)]),["55000"]);
+ const legacy=await note(editor,a.id,"Legacy root reply",root.id);
+ assert.equal((await queue(owner,p.id)).length,0);
+ assert(legacy.id);
+ for(const table of ["private.article_mention_targets","private.article_activity_receipts"]){
+   assert((await first("select relrowsecurity from pg_class where oid=$1::regclass",[table])).relrowsecurity);
+ }
+ assert.equal((await first("select has_table_privilege('authenticated','private.article_mention_targets','INSERT') ok")).ok,false);
+ assert.equal((await first("select has_function_privilege('authenticated','private.capture_article_reply_mentions()','EXECUTE') ok")).ok,false);
+ assert.equal((await first("select has_column_privilege('authenticated','public.chapter_intro_notes','mention_targets','UPDATE') ok")).ok,false);
+
+ // Simulated activation only in disposable DB.
+ await q("update private.reply_thread_controls set enabled=true");
+ assert.equal((await actor(editor,()=>first("select public.article_mention_capability() enabled"))).enabled,false);
+ await denied(note(editor,a.id,body(viewer),root.id,[target(viewer)]),["55000"]);
+ await denied(actor(editor,()=>q("update private.reply_thread_controls set article_mentions_enabled=true")),["42501"]);
+ await q("update private.reply_thread_controls set article_mentions_enabled=true");
+ assert.equal((await actor(editor,()=>first("select public.article_mention_capability() enabled"))).enabled,true);
+ await denied(note(editor,a.id,body(viewer),null,[target(viewer)]),["22023"]);
+ await denied(note(editor,a.id,body(viewer),otherRoot.id,[target(viewer)]),["22023"]);
+ await denied(note(viewer,a.id,body(owner),root.id,[target(owner)]),["42501"]);
+ await denied(note(editor,a.id,"@outsider",root.id,[{user_id:outsider,label:"@outsider"}]),["22023"]);
+ await denied(note(editor,a.id,"@forged",root.id,[{user_id:viewer,label:"@forged"}]),["22023"]);
+ await denied(note(editor,a.id,"Missing text",root.id,[target(viewer)]),["22023"]);
+ await denied(note(editor,a.id,body(viewer),root.id,[target(viewer),target(viewer)]),["22023"]);
+ await denied(note(editor,a.id,body(editor),root.id,[target(editor)]),["22023"]);
+ await denied(note(editor,a.id,body(viewer),root.id,Array(6).fill(target(viewer))),["22023"]);
+ await denied(actor(editor,()=>q("insert into private.article_mention_targets(reply_id,recipient_id) values($1,$2)",[root.id,viewer])),["42501"]);
+ const plain=await note(editor,a.id,body(viewer),root.id);
+ assert.equal((await queue(viewer,p.id)).length,0,"typing a handle is not a selected tag");
+ const tagged=await note(editor,a.id,body(owner,viewer),root.id,[target(owner),target(viewer)]);
+ let rows=await queue(owner,p.id);
+ assert.equal(rows.length,2);assert(rows.some(r=>r.reply_id===plain.id&&r.direct_reply&&!r.mentioned));
+ const overlap=rows.find(r=>r.reply_id===tagged.id);
+ assert(overlap?.mentioned&&overlap.direct_reply,"direct and mention must deduplicate");
+ rows=await queue(viewer,p.id);
+ assert.equal(rows.length,1);assert.equal(rows[0].reply_id,tagged.id);assert(rows[0].mentioned&&!rows[0].direct_reply);
+ assert.equal((await queue(editor,p.id)).length,0);
+ assert.equal((await queue(outsider,p.id)).length,0);
+ assert.equal((await queue(viewer,other.id)).length,0);
+ const nested=await note(consultant,a.id,body(viewer),tagged.id,[target(viewer)]);
+ assert.equal((await queue(viewer,p.id)).length,2);
+ assert.equal((await actor(viewer,()=>first("select attention from public.review_activity_summary($1)",[p.id]))).attention,2);
+ const opened=await actor(viewer,()=>q("select * from public.open_review_activity('article',$1,$2)",[nested.id,p.id]));
+ assert.equal(opened[0].article_id,a.id);
+ assert.equal((await actor(viewer,()=>first("select attention from public.review_activity_summary($1)",[p.id]))).attention,1);
+ assert.equal((await actor(viewer,()=>q("select * from private.article_mention_targets"))).length,2);
+ assert.equal((await actor(editor,()=>q("select * from private.article_mention_targets"))).length,0);
+ assert.equal((await actor(outsider,()=>q("select * from public.open_review_activity('article',$1,$2)",[nested.id,p.id]))).length,0);
+ await q("delete from public.project_members where project_id=$1 and user_id=$2",[p.id,viewer]);
+ assert.equal((await queue(viewer,p.id)).length,0);assert.equal((await actor(viewer,()=>q("select * from private.article_activity_receipts"))).length,0);
+ assert.equal((await actor(viewer,()=>q("select * from public.open_review_activity('article',$1,$2)",[tagged.id,p.id]))).length,0);
+ await q("update private.reply_thread_controls set article_mentions_enabled=false");
+ assert.equal((await actor(editor,()=>first("select public.article_mention_capability() enabled"))).enabled,false);
+ await denied(note(editor,a.id,body(owner),root.id,[target(owner)]),["55000"]);
+ assert((await queue(owner,p.id)).some(r=>r.reply_id===tagged.id));
+ await q("update private.reply_thread_controls set enabled=false");
+ assert.equal((await queue(owner,p.id)).length,0);
+ await denied(note(editor,a.id,body(owner),root.id,[target(owner)]),["55000"]);
+ console.log("Article mention exact migration: default-off and legacy, member identity and forged tags, readonly/self/max, dedup, mention-only read, revoked access, and gate-off PASS");
+}finally{await db.close();}
