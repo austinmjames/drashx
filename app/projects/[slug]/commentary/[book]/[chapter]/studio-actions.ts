@@ -5,6 +5,8 @@ import { parseArticleReference } from "@/lib/article-reference";
 import type { CommentaryNode } from "@/lib/commentary-document";
 import { parseCommentaryPlacement } from "@/lib/commentary-placement";
 import {translationDraftAvailable} from "@/lib/translation-draft-feature";
+import {normalizeNamedTranslation,positiveNamedId} from "@/lib/named-project-translations";
+import {readNamedProjectTranslations} from "@/lib/named-project-translations-server";
 import { parseProjectTranslationBase } from "@/lib/project-translation-base";
 
 import { revalidatePath } from "next/cache";
@@ -15,7 +17,7 @@ import { commentaryContext, commentaryHref, type CommentaryRoute } from "./conte
 export type StudioResult = { ok: boolean; message: string; positionConflict?: boolean; commentaryId?: number;translationCoverage?:import("@/lib/reader-coverage").TranslationCoverageChange };
 
 export async function mutateStudio(route: CommentaryRoute, form: FormData): Promise<StudioResult> {
-  const { supabase, user, project, chapter, access, catalog, number } = await commentaryContext(route);
+  const { supabase, user, project, book, chapter, access, catalog, number } = await commentaryContext(route);
   const error = (message: string): StudioResult => ({ ok: false, message });
   const field = (key: string) => String(form.get(key) ?? "").trim();
   const op = field("op");
@@ -42,6 +44,18 @@ export async function mutateStudio(route: CommentaryRoute, form: FormData): Prom
 
   async function saveTranslation(body:string|null,notes:ReturnType<typeof studioFootnotes>){
     const args={p_project:project.id,p_book:catalog.slug,p_chapter:number,p_verse:verseId,p_body:body,p_notes:notes,p_edition:translationBase??null};
+    const named=await readNamedProjectTranslations(supabase,project.id,book.work_id);
+    if(named.state==="unavailable"||form.has("namedWorkId")&&named.state!=="ready")return {error:{code:"40001"}};
+    if(named.state==="ready"){
+      const active=named.items[0],work=positiveNamedId(field("namedWorkId")),rawId=field("namedEditionId");
+      const id=rawId?positiveNamedId(rawId):null,rawName=field("namedTranslationName");
+      const name=rawName?normalizeNamedTranslation(rawName):null;
+      const token=field("translationRevision"),expected=studioFootnotes(form.get("translationExpectedNotes"));
+      if(!active||!active.consistent||!named.editable||!form.has("namedEditionId")||work!==book.work_id||active.workId!==work
+        ||(rawId&&!id)||active.editionId!==id||(rawName&&!name)||(body!==null&&!id&&!name)||(id&&name)||(body===null&&name)
+        ||!translationBase||!expected||!token||(token!=="absent"&&(!Number.isFinite(Date.parse(token))||token.length>128)))return {error:{code:"40001"}};
+      return supabase.rpc("studio_save_named_translation_checked",{...args,p_work:work,p_edition_id:id,p_name:name,p_expected_updated_at:token==="absent"?null:token,p_expected_notes:expected.sort((a,b)=>a.sort_order-b.sort_order)});
+    }
     const enabled=await translationDraftAvailable(supabase);
     if(enabled||form.has("translationRevision")||form.has("translationExpectedNotes")){
       const token=field("translationRevision"),expected=studioFootnotes(form.get("translationExpectedNotes"));

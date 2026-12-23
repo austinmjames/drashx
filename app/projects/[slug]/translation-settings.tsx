@@ -1,3 +1,6 @@
+import {readNamedProjectTranslations} from "@/lib/named-project-translations-server";
+import {normalizeNamedTranslation,positiveNamedId,type NamedProjectTranslation,type NamedTranslationState} from "@/lib/named-project-translations";
+import {NamedTranslationName,type NameSaveResult} from "./named-translation-names";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { accountSecondaryButtonClass } from "@/app/components/account-fields";
@@ -21,8 +24,28 @@ async function chooseTranslation(slug: string, form: FormData) {
   redirect(href + `?tab=settings&translation=${error ? "error" : data ? "saved" : "locked"}#project-translation`);
 }
 
-export function TranslationSettings({ slug, settings, owner, result }: {
-  slug: string; settings: ProjectTranslationSettings; owner: boolean; result: unknown;
+async function saveTranslationName(slug:string,expected:NamedProjectTranslation,raw:string):Promise<NameSaveResult>{
+  "use server";
+  const name=normalizeNamedTranslation(raw),work=positiveNamedId(expected?.workId),id=expected?.editionId===null?null:positiveNamedId(expected?.editionId);
+  if(!name||!work||(expected?.editionId!==null&&!id)||!Number.isSafeInteger(expected?.revision)||expected.revision<0)return {ok:false,message:"Enter a valid name."};
+  const {supabase,user}=await currentUser();
+  if(!supabase||!user)return {ok:false,message:"Sign in to edit a translation name."};
+  const {data:project}=await supabase.from("projects").select("id").eq("slug",slug).maybeSingle();
+  if(!project)return {ok:false,message:"Project unavailable."};
+  const state=await readNamedProjectTranslations(supabase,project.id,work);
+  if(state.state!=="ready"||!state.editable||!state.items[0]?.consistent)return {ok:false,message:"Translation is unavailable for editing."};
+  const current=state.items[0];
+  if(current.editionId!==id||current.revision!==expected.revision)return {ok:false,message:"Name changed. Reload Project Settings before editing again."};
+  const saved=await supabase.rpc("name_project_translation_edition",{p_project:project.id,p_work:work,p_edition_id:id,p_name:name,p_revision:expected.revision});
+  const savedId=positiveNamedId(saved.data);
+  if(saved.error||!savedId)return {ok:false,message:saved.error?.code==="40001"?"Name changed. Reload Project Settings before editing again.":"Name could not be saved. Your manuscript is unchanged."};
+  revalidatePath("/projects/"+encodeURIComponent(slug));
+  revalidatePath("/projects/[slug]/commentary/[book]/[chapter]","page");
+  return {ok:true,item:{...current,name,editionId:savedId,legacy:false,revision:current.revision+1}};
+}
+
+export function TranslationSettings({ slug, settings, owner, result, named }: {
+  slug: string; settings: ProjectTranslationSettings; owner: boolean; result: unknown; named?:NamedTranslationState;
 }) {
   return <section id="project-translation" className="grid gap-2" aria-labelledby="project-translation-title">
     <h2 id="project-translation-title" className="font-semibold">Project base translation</h2>
@@ -42,5 +65,11 @@ export function TranslationSettings({ slug, settings, owner, result }: {
     {result === "saved" && <StatusNotice tone="success">Base translation saved.</StatusNotice>}
     {result === "locked" && <StatusNotice tone="warning">The first edit was saved before the base could change.</StatusNotice>}
     {result === "error" && <StatusNotice tone="error">The base translation could not be changed.</StatusNotice>}
+    {named?.state==="ready"&&<section aria-label="Edited translations" className="mt-2 grid min-w-0 gap-3">
+      <h3 className="font-semibold">Edited translations</h3>
+      {named.items.length===0?<p className="text-sm text-fg-secondary">Name each edited translation when you first save a translation edit.</p>:named.items.map(item=><NamedTranslationName key={item.workId} initial={item} save={named.editable?saveTranslationName.bind(null,slug):undefined}/>)}
+      <p className="text-xs text-fg-secondary">Changing a name never changes your translation text or original source.</p>
+    </section>}
+    {named?.state==="unavailable"&&<p className="text-sm text-fg-secondary">Edited translation names are temporarily unavailable.</p>}
   </section>;
 }

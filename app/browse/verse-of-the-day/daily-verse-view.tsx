@@ -28,13 +28,13 @@ export function DailyVerseView({ info }: { info: NonNullable<ReturnType<typeof d
         <Link href={`${info.chapterPath}?v=${info.number}#${encodeURIComponent(info.verse.osisId)}`} className={accountButtonClass}>
           <BookOpen aria-hidden="true" className="size-4" /> Read the full chapter
         </Link>
-        <DailyVerseShare url={absoluteUrl(info.datedPath)} />
+        <DailyVerseShare url={absoluteUrl(info.path)} />
       </div>
     </article>
     <div className="flex flex-wrap items-center justify-between gap-1">
       <Link href="/legal/attributions" className={informationLinkClass}>Text sources and licenses</Link>
       {!today && <Link href={dailyVersePath} className={informationLinkClass}>Today’s verse</Link>}
     </div>
-    <p className="text-sm leading-6 text-fg-secondary">A new verse appears at midnight UTC. A shared dated link continues to show the same passage.</p>
+    <p className="text-sm leading-6 text-fg-secondary">A new verse appears at midnight UTC from your selected tradition. Sharing links to the exact public verse, not your personal daily selection.</p>
   </main>;
 }

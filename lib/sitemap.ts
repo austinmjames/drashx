@@ -17,7 +17,6 @@ const pageDates = {
   "/": "2026-12-15",
   "/pricing": "2026-12-15",
   "/changelog": "2026-12-15",
-  "/browse/verse-of-the-day": "2026-12-22",
   "/help/user-guide": "2026-12-15",
   "/help/keyboard-shortcuts": "2026-12-15",
   "/read/sections": "2026-12-15",

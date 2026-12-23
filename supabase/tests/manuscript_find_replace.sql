@@ -1,0 +1,63 @@
+-- Isolated synthetic tests; all state rolled back.
+begin;
+insert into public.chapters(book_id,number) select id,1 from public.books where osis_code='Matt' on conflict do nothing;
+insert into public.verses(chapter_id,number,osis_id,original_text) select c.id,1,'Matt.1.1','βίβλος' from public.chapters c join public.books b on b.id=c.book_id where b.osis_code='Matt' and c.number=1 on conflict do nothing;
+insert into public.verse_translations(verse_id,translation_id,body) select v.id,t.id,'Immutable lord' from public.verses v cross join public.translations t where v.osis_id='Matt.1.1' and t.slug='web' on conflict do nothing;
+insert into public.projects(slug,title,owner_id) values('replace-one','Synthetic project','11111111-1111-4111-8111-111111111111'),('replace-other','Other synthetic project','11111111-1111-4111-8111-111111111111');
+select set_config('drashx.replace_p',(select id::text from public.projects where slug='replace-one'),true),set_config('drashx.replace_other',(select id::text from public.projects where slug='replace-other'),true),set_config('drashx.replace_t',(select id::text from public.works where slug='tanakh'),true),set_config('drashx.replace_n',(select id::text from public.works where slug='nt'),true),set_config('drashx.replace_g',(select id::text from public.verses where osis_id='Gen.1.1'),true),set_config('drashx.replace_m',(select id::text from public.verses where osis_id='Matt.1.1'),true);
+insert into public.project_members(project_id,user_id,role,access_level,permissions) values(current_setting('drashx.replace_p')::bigint,'44444444-4444-4444-8444-444444444444','viewer','read_only','{}');
+insert into public.legal_acceptances(user_id,slug,version) select '11111111-1111-4111-8111-111111111111',slug,version from (select distinct on (slug) slug,version from public.legal_documents where requires_acceptance order by slug,published_at desc,version desc) d on conflict do nothing;
+update private.named_translation_controls set enabled=true;
+set local role authenticated;
+select set_config('request.jwt.claim.sub','11111111-1111-4111-8111-111111111111',true);
+do $$declare p bigint:=current_setting('drashx.replace_p')::bigint;t bigint:=current_setting('drashx.replace_t')::bigint;n bigint:=current_setting('drashx.replace_n')::bigint;g bigint:=current_setting('drashx.replace_g')::bigint;m bigint:=current_setting('drashx.replace_m')::bigint;ti bigint;ni bigint;begin
+ ti:=public.studio_save_named_translation_checked(p,t,null,'Tanakh custom','genesis',1,g,'lord {{fn:1}}','[{"sort_order":1,"body":"Keep lord footnote"}]','standard',null,'[]');
+ ni:=public.studio_save_named_translation_checked(p,n,null,'NT custom','matthew',1,m,'lord','[]','standard',null,'[]');
+ perform set_config('drashx.replace_ti',ti::text,true);perform set_config('drashx.replace_ni',ni::text,true);
+ if public.manuscript_replace_available() then raise exception 'Default gate on';end if;
+ begin perform public.manuscript_replace_preview(p,t,ti,'all');raise exception 'Default gate bypass';exception when insufficient_privilege then null;end;
+end $$;
+reset role;
+insert into public.commentaries(project_id,verse_id,author_id,sort_order,kind,lemma,body,body_doc) values(current_setting('drashx.replace_p')::bigint,current_setting('drashx.replace_g')::bigint,'11111111-1111-4111-8111-111111111111',1,'lemma','lord','lord','{"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"lord","marks":[{"type":"bold"}]}]}]}'),(current_setting('drashx.replace_p')::bigint,current_setting('drashx.replace_m')::bigint,'11111111-1111-4111-8111-111111111111',1,'lemma','lord','lord',null),(current_setting('drashx.replace_other')::bigint,current_setting('drashx.replace_g')::bigint,'11111111-1111-4111-8111-111111111111',1,'lemma','lord','lord',null);
+insert into public.chapter_intro_articles(project_id,scope,book_id,title,body,body_doc) select current_setting('drashx.replace_p')::bigint,'book',id,'lord','lord','{"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"lord","marks":[{"type":"italic"}]}]}]}'::jsonb from public.books where osis_code='Gen';
+insert into public.chapter_intro_articles(project_id,scope,title,body) values(current_setting('drashx.replace_p')::bigint,'project','lord','lord');
+update private.manuscript_replace_controls set enabled=true;
+set local role authenticated;
+select set_config('request.jwt.claim.sub','11111111-1111-4111-8111-111111111111',true);
+do $$declare p bigint:=current_setting('drashx.replace_p')::bigint;t bigint:=current_setting('drashx.replace_t')::bigint;n bigint:=current_setting('drashx.replace_n')::bigint;g bigint:=current_setting('drashx.replace_g')::bigint;m bigint:=current_setting('drashx.replace_m')::bigint;ti bigint:=current_setting('drashx.replace_ti')::bigint;ni bigint:=current_setting('drashx.replace_ni')::bigint;rows jsonb;row jsonb;old jsonb;new jsonb;changes jsonb:='[]';batch uuid;begin
+ rows:=public.manuscript_replace_preview(p,t,ti,'all')->'rows';
+ if jsonb_array_length(rows)<>3 then raise exception 'Expected three category-specific records %',rows;end if;
+ if jsonb_array_length(public.manuscript_replace_preview(p,n,ni,'all')->'rows')<>2 then raise exception 'NT scope incorrect';end if;
+ begin perform public.manuscript_replace_preview(p,n,ti,'all');raise exception 'Wrong edition accepted';exception when insufficient_privilege then null;end;
+ begin perform public.manuscript_replace_preview(current_setting('drashx.replace_other')::bigint,t,ti,'all');raise exception 'Foreign edition accepted';exception when insufficient_privilege then null;end;
+ for row in select x from jsonb_array_elements(rows) x loop
+ old:=row->'record';new:=jsonb_set(old,'{body}',to_jsonb(replace(old->>'body','lord','master')));
+ if row->>'kind'<>'translation' then new:=jsonb_set(new,'{body_doc,content,0,content,0,text}','"master"');end if;
+ changes:=changes||jsonb_build_array(jsonb_build_object('kind',row->>'kind','id',row->'id','before',old,'after',new));
+ end loop;
+ begin perform public.manuscript_replace_commit(p,t,ti,'all',null,changes||jsonb_build_array(jsonb_build_object('kind','translation','id',m,'before','{}'::jsonb,'after','{}'::jsonb)));raise exception 'Forged cross-category record accepted';exception when serialization_failure then null;end;
+ if (select body from public.project_verse_translations where project_id=p and verse_id=g)<>'lord {{fn:1}}' then raise exception 'Partial batch persisted';end if;
+ batch:=public.manuscript_replace_commit(p,t,ti,'all',null,changes);
+ if batch is null or (select body from public.project_verse_translations where project_id=p and verse_id=g)<>'master {{fn:1}}' then raise exception 'Replacement did not persist';end if;
+ if not exists(select 1 from public.project_verse_translation_footnotes where project_id=p and verse_id=g and body='Keep lord footnote') then raise exception 'Footnote changed';end if;
+ if (select body from public.project_verse_translations where project_id=p and verse_id=m)<>'lord' then raise exception 'Cross-category edit';end if;
+ if exists(select 1 from public.commentaries where project_id<>p and body<>'lord' and project_id=current_setting('drashx.replace_other')::bigint) then raise exception 'Cross-project edit';end if;
+ if not exists(select 1 from public.chapter_intro_articles where project_id=p and scope='project' and body='lord') then raise exception 'Unscoped article changed';end if;
+ if not exists(select 1 from public.commentaries where project_id=p and verse_id=g and body_doc#>>'{content,0,content,0,marks,0,type}'='bold' and body='master') then raise exception 'Formatting lost';end if;
+ if not exists(select 1 from public.chapter_intro_articles where project_id=p and scope='book' and body_doc#>>'{content,0,content,0,marks,0,type}'='italic' and body='master') then raise exception 'Article formatting lost';end if;
+ begin perform public.manuscript_replace_commit(p,t,ti,'all',null,changes);raise exception 'Stale batch accepted';exception when serialization_failure then null;end;
+ if not public.manuscript_replace_undo(p,t,ti,batch) then raise exception 'Undo failed';end if;
+ if (select body from public.project_verse_translations where project_id=p and verse_id=g)<>'lord {{fn:1}}' then raise exception 'Undo incorrect';end if;
+ rows:=public.manuscript_replace_preview(p,t,ti,'translation')->'rows';old:=rows->0->'record';new:=jsonb_set(old,'{body}','"master {{fn:1}}"');
+ batch:=public.manuscript_replace_commit(p,t,ti,'all',null,jsonb_build_array(jsonb_build_object('kind','translation','id',g,'before',old,'after',new)));
+ update public.project_verse_translations set body='Independent edit {{fn:1}}',updated_by=auth.uid() where project_id=p and verse_id=g;
+ begin perform public.manuscript_replace_undo(p,t,ti,batch);raise exception 'Undo overwrote collaborator';exception when serialization_failure then null;end;
+ if (select body from public.project_verse_translations where project_id=p and verse_id=g)<>'Independent edit {{fn:1}}' then raise exception 'Independent edit lost';end if;
+end $$;
+select set_config('request.jwt.claim.sub','44444444-4444-4444-8444-444444444444',true);
+do $$begin
+ begin perform public.manuscript_replace_preview(current_setting('drashx.replace_p')::bigint,current_setting('drashx.replace_t')::bigint,current_setting('drashx.replace_ti')::bigint,'all');raise exception 'Read-only member previewed';exception when insufficient_privilege then null;end;
+end$$;
+reset role;
+do $$begin if has_function_privilege('anon','public.manuscript_replace_commit(bigint,bigint,bigint,text,bigint,jsonb)','EXECUTE') or has_function_privilege('service_role','public.manuscript_replace_undo(bigint,bigint,bigint,uuid)','EXECUTE') or has_table_privilege('authenticated','private.manuscript_replace_batches','SELECT') then raise exception 'Bulk privileges leaked';end if;end$$;
+rollback;

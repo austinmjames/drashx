@@ -2,6 +2,11 @@
 
 Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [ROADMAP.md](ROADMAP.md) and the linked milestone specs. This log separates production releases from work that still needs a release or follow-up. Add entries newest first, with PR links, what changed, and how it was verified. Do not include private deployment credentials or user data.
 
+## December 23, 2026
+
+### Local candidate, activation held
+- Prepared advanced project Find & Replace (#158), scoped to a named editable category/edition, with Unicode-safe literal preview, selected/all replacement, atomic audit and Undo; protected source, rich structure, footnotes and other projects remain untouched. Exact local SQL/ACL, optimized browser at four widths, and actual PDF checks passed; activation still requires protected QA. See [QA notes](qa/manuscript-find-replace.md).
+
 ## December 22, 2026
 
 ### Local candidate, held for independent security and protected QA
