@@ -1,0 +1,17 @@
+import {defaultsForExport,parseExportOptions} from "../lib/project-export-options";
+import assert from "node:assert/strict";
+import {printProjectMap,printProjectTimeline} from "../lib/project-research-print";
+const region={id:"test",label:"Region",width:100,height:100,bounds:[0,0,10,10],paths:["M0,0L100,100Z"],lakes:[],rivers:[],waterNames:[]};
+const blocks=printProjectMap({id:"m",title:"Map",points:[{id:"1",label:"<script>bad</script>",latitude:3,longitude:5,certainty:"approximate",source:"<img>",note:"Research note"},{id:"2",label:"Remote",latitude:45,longitude:35,certainty:"user-entered",source:"",note:""},{id:"bad",label:"Not valid",latitude:NaN,longitude:1,certainty:"unknown",source:"",note:""}],routes:[{label:"Journey",waypoints:["1","2"],style:"dash",note:"Author hypothesis"}]},[region]).join("");
+assert(blocks.includes("&lt;script&gt;bad&lt;/script&gt;"));assert(!blocks.includes("<script>"));assert(!blocks.includes("<img>"));assert(blocks.includes("Numbered markers"));assert(blocks.includes("coordinates only"));assert(blocks.includes("omitted rather than guessed"));assert(blocks.includes("Author hypothesis"));
+const timeline=printProjectTimeline({id:"t",title:"Timeline",events:[{title:"<script>",modern:"586 BCE",hebrew:"Approximate AM range",group:"Siege",opinion:"Opinion A",note:"Date uncertain",source:"Citation"}]}).join("");
+assert(timeline.includes("&lt;script&gt;"));assert(timeline.includes("Date uncertain"));assert(timeline.includes("Opinion A"));assert(timeline.includes("Citation"));
+console.log("Print-safe project map and timeline escape user text, preserve uncertainty and source, bounded geographic regions PASS");
+const defaults=defaultsForExport("Research proof",[1]);
+const books=[{id:1,title:"Genesis",osis:"Gen",chapterCount:50,sort:1,work:1,language:"he"}];
+const key="map:00000000-0000-4000-8000-000000000001";
+const chosen=parseExportOptions({...defaults,researchArtifacts:[key,key]},books);assert(typeof chosen!=="string"&&chosen.researchArtifacts?.length===1&&chosen.researchArtifacts[0]===key);
+assert.equal(typeof parseExportOptions({...defaults,researchArtifacts:["javascript:bad"]},books),"string");
+assert.equal(typeof parseExportOptions({...defaults,researchArtifacts:Array(41).fill(key)},books),"string");
+assert.equal(defaults.researchArtifacts,undefined);
+console.log("Explicit bounded research artifact selection; no default inclusion PASS");

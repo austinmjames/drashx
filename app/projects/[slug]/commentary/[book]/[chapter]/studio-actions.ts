@@ -6,6 +6,7 @@ import type { CommentaryNode } from "@/lib/commentary-document";
 import { parseCommentaryPlacement } from "@/lib/commentary-placement";
 import {translationDraftAvailable} from "@/lib/translation-draft-feature";
 import {normalizeNamedTranslation,positiveNamedId} from "@/lib/named-project-translations";
+import {readProjectTranslationFamilies} from "@/lib/project-translation-families-server";
 import {readNamedProjectTranslations} from "@/lib/named-project-translations-server";
 import { parseProjectTranslationBase } from "@/lib/project-translation-base";
 
@@ -54,6 +55,15 @@ export async function mutateStudio(route: CommentaryRoute, form: FormData): Prom
       if(!active||!active.consistent||!named.editable||!form.has("namedEditionId")||work!==book.work_id||active.workId!==work
         ||(rawId&&!id)||active.editionId!==id||(rawName&&!name)||(body!==null&&!id&&!name)||(id&&name)||(body===null&&name)
         ||!translationBase||!expected||!token||(token!=="absent"&&(!Number.isFinite(Date.parse(token))||token.length>128)))return {error:{code:"40001"}};
+      if(!id&&body!==null&&name){
+        const families=await readProjectTranslationFamilies(supabase,project.id),mode=field("familyMode");
+        if(families.state==="unavailable"||families.state==="off"&&mode||families.state==="ready"&&(!families.editable||!['new','reuse'].includes(mode)))return {error:{code:"40001"}};
+        if(families.state==="ready"){
+          const anchor=mode==='reuse'?families.items.find(e=>e.editionId===positiveNamedId(field('familyAnchor'))):null;
+          if(mode==='reuse'&&(!anchor||anchor.workId===work||anchor.name!==name||String(anchor.editionRevision)!==field('familyAnchorRevision')||String(anchor.familyRevision)!==field('familyRevision')||(anchor.familyId===null?'':String(anchor.familyId))!==field('familyId')))return {error:{code:"40001"}};
+          return supabase.rpc('studio_save_named_translation_family_checked',{...args,p_work:work,p_name:name,p_anchor:anchor?.editionId??null,p_anchor_revision:anchor?.editionRevision??0,p_family:anchor?.familyId??null,p_family_revision:anchor?.familyRevision??0,p_expected_updated_at:token==='absent'?null:token,p_expected_notes:expected.sort((a,b)=>a.sort_order-b.sort_order)});
+        }
+      }
       return supabase.rpc("studio_save_named_translation_checked",{...args,p_work:work,p_edition_id:id,p_name:name,p_expected_updated_at:token==="absent"?null:token,p_expected_notes:expected.sort((a,b)=>a.sort_order-b.sort_order)});
     }
     const enabled=await translationDraftAvailable(supabase);

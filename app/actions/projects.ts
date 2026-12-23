@@ -226,7 +226,16 @@ export async function setProjectPublication(form:FormData){
   if(typeof startDate!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(startDate)||typeof collaboratorCount!=="string"||!/^\d{1,15}$/.test(collaboratorCount))redirect(path+"?publicationError=1");
   let progress:unknown=null;
   if(form.get("showProgress")==="yes")try{const {decodeProjectPublicProgress}=await import("@/lib/public-project-publication");progress=decodeProjectPublicProgress(JSON.parse(String(form.get("progress")??"null")));if(progress===null)redirect(path+"?publicationError=1");}catch{redirect(path+"?publicationError=1");}
-  result=await supabase.rpc("set_my_project_publication_details",{...base,p_start_date:startDate,p_collaborator_count:Number(collaboratorCount),p_progress:progress,p_show_public_works:form.get("showPublicWorks")==="yes"});
+  const args={...base,p_start_date:startDate,p_collaborator_count:Number(collaboratorCount),p_progress:progress,p_show_public_works:form.get("showPublicWorks")==="yes"};
+  const scopeReview=form.get("scopeReview");
+  if(scopeReview!==null){
+   try{
+    if(typeof scopeReview!=="string"||scopeReview.length>100000)redirect(path+"?publicationError=1");
+    const {decodeScopeSnapshot}=await import("@/lib/project-public-scope");const r=JSON.parse(scopeReview),snapshot=decodeScopeSnapshot(r.snapshot);
+    if(!snapshot||!Array.isArray(r.keys)||r.keys.length>200||!r.keys.every((k:unknown)=>typeof k==="string"&&/^(?:[a-z]+(?:-[a-z]+)*|(?:book|work):[1-9][0-9]*)$/.test(k))||typeof r.scope!=="boolean"||typeof r.completion!=="boolean"||typeof r.names!=="boolean"||snapshot.scope!==r.scope||snapshot.completion!==r.completion||snapshot.names!==r.names)redirect(path+"?publicationError=1");
+    result=await supabase.rpc("set_my_project_publication_scoped",{...args,p_keys:r.keys,p_show_scope:r.scope,p_show_completion:r.completion,p_show_names:r.names,p_reviewed:snapshot});
+   }catch{redirect(path+"?publicationError=1");}
+  }else result=await supabase.rpc("set_my_project_publication_details",args);
  }
  if(result.error||result.data!==true)redirect(path+"?publicationError=1");
  revalidatePath(path);revalidatePath("/published-projects/[publicId]","page");redirect(path+"?publicationSaved=1");

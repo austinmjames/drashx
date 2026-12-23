@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {computeScopeSnapshot,decodeScopeCatalog,decodeScopeSnapshot,selectScope,scopePercent,type ScopeNode} from '../lib/project-public-scope';
+const catalog:ScopeNode[]=[{key:'tanakh',parent:null,title:'Tanakh',ids:[1,2],covered:2,total:10,translation:'Hebrew'},{key:'torah',parent:'tanakh',title:'Torah',ids:[1,2],covered:2,total:10,translation:'Hebrew'},{key:'book:1',parent:'torah',title:'Genesis',ids:[1],covered:1,total:7,translation:'Hebrew'},{key:'book:2',parent:'torah',title:'Exodus',ids:[2],covered:1,total:3,translation:'Hebrew'},{key:'new-testament',parent:null,title:'New Testament',ids:[3],covered:1,total:1,translation:'Greek'},{key:'book:3',parent:'new-testament',title:'Matthew',ids:[3],covered:1,total:1,translation:'Greek'}];
+assert(decodeScopeCatalog({catalog,keys:[],snapshot:null}));
+assert.deepEqual(selectScope(catalog,['book:1','book:3'],'tanakh'),['book:3','tanakh']);
+assert.equal(computeScopeSnapshot(catalog,['tanakh','book:1'],true,true,false),null);
+const summary=computeScopeSnapshot(catalog,['tanakh','book:3'],true,true,true)!;
+assert.deepEqual(summary.total,{covered:3,total:11});assert.equal(scopePercent(3,11),27.2);
+assert.deepEqual(decodeScopeSnapshot(summary),summary);
+assert.deepEqual(computeScopeSnapshot(catalog,['tanakh'],false,true,false)?.items,[]);
+assert.equal(computeScopeSnapshot(catalog,['tanakh'],true,false,false)?.total,null);
+assert.equal(computeScopeSnapshot(catalog,['missing'],true,true,false),null);
+assert.equal(decodeScopeSnapshot({...summary,names:false}),null);
+assert.equal(decodeScopeSnapshot({...summary,total:{covered:12,total:11}}),null);
+console.log('Public scope canonical selection, reviewed projection, weighted distinct denominator and visibility passed.');

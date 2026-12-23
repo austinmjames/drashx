@@ -1,3 +1,4 @@
+import {loadResearchExportPicker,researchAppendicesUnchanged} from "@/lib/project-research-export-server";
 import {loadProjectCredits} from "@/lib/publication-credit-data";
 import {resolveCurrentCredits,restoreContributorCredits,sameCreditChoices} from "@/lib/publication-credits";
 import {defaultsForExport} from "@/lib/project-export-options";
@@ -56,6 +57,7 @@ export async function POST(request: Request, {params}: {params: Promise<{slug: s
       if(!access.isOwner&&(catalog?.enabled||baseDefaults.credits?.some(c=>c.contributorId))){
         options={...options,credits:baseDefaults.credits,creditExclusions:baseDefaults.creditExclusions};
       }
+      if(options.researchArtifacts?.length){const available=await loadResearchExportPicker(access.supabase,access.project.id);if(options.researchArtifacts.some(key=>!available.some(item=>item.key===key)))return reply({error:"A selected research artifact is unavailable. Choose it again."},409);}
       const {data,error} = await access.supabase.from("projects").update({export_settings:options}).eq("id",access.project.id).select("id").maybeSingle();
       return error || !data ? reply({error:"Defaults could not be saved."},409) : reply({saved:true});
     }
@@ -75,6 +77,7 @@ export async function POST(request: Request, {params}: {params: Promise<{slug: s
       options=latest;
     }
     const result = await composeProjectPdf(sectionsForPrint(project,options),options,true);
+    if(project.researchAppendices?.length&&!await researchAppendicesUnchanged(access.supabase,access.project.id,project.researchAppendices))return reply({error:"A selected research artifact changed during preview. Build the preview again."},409);
     if (!result.pdf) return reply({pageCount:result.pageCount,warning:result.warning,notices:project.notices});
     const file = slug.replace(/[^a-z0-9-]/giu,"").slice(0,120) || "drashx";
     if (result.pdf.byteLength > 4_250_000) return reply({error:"The PDF is too large for one download. Export a smaller range.",pageCount:result.pageCount},413);
@@ -86,7 +89,7 @@ export async function POST(request: Request, {params}: {params: Promise<{slug: s
     }});
   } catch(error) {
     if (error instanceof ExportCapacityError) return reply({error:error.message},429);
-    if (error instanceof Error && /^(?:A book page reference|A selected book page|A paragraph or its footnotes|This export is more than|The preview could not)/.test(error.message)) return reply({error:error.message},422);
+    if (error instanceof Error && /^(?:A selected research artifact|A book page reference|A selected book page|A paragraph or its footnotes|This export is more than|The preview could not)/.test(error.message)) return reply({error:error.message},422);
     return reply({error:"The PDF could not be built. Try a smaller range or try again later."},500);
   }
 }

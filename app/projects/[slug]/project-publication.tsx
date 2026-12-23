@@ -1,3 +1,5 @@
+import {ProjectPublicScopePicker} from "@/app/components/project-public-scope";
+import type {ScopeCatalog} from "@/lib/project-public-scope";
 import { Globe2,LockKeyhole,ChevronDown } from "lucide-react";
 import { accountButtonClass,accountSecondaryButtonClass } from "@/app/components/account-fields";
 import { PendingSubmitButton } from "@/app/components/pending-submit-button";
@@ -6,7 +8,7 @@ import { siteUrl } from "@/lib/site-url";
 import { canPublishProjectIdentity,publicProjectPath,publicProjectDate,type ProjectPublicationState } from "@/lib/public-project-publication";
 import { PublicProjectShare } from "./public-project-share";
 import { ProjectBadge } from "@/app/components/project-badge";
-export function ProjectPublication({slug,value}:{slug:string;value:ProjectPublicationState}){
+export function ProjectPublication({slug,value,scope}:{slug:string;value:ProjectPublicationState;scope?:ScopeCatalog|null}){
  if(!value.enabled&&!value.published)return null;
  const visible=value.published&&value.enabled,ready=value.enabled&&value.detailsReady;
  const valid=canPublishProjectIdentity(value.currentTitle,value.currentAbout);
@@ -31,6 +33,7 @@ export function ProjectPublication({slug,value}:{slug:string;value:ProjectPublic
      <label className="flex min-h-11 items-start gap-2 text-sm"><input type="checkbox" name="showProgress" value="yes" defaultChecked={value.publishedProgress!==null} className="mt-1 size-4 shrink-0"/><span>Show project progress{value.currentProgress&&<span className="block text-xs text-fg-secondary">{value.currentProgress.verses} verses · {value.currentProgress.commentary} commentary · {value.currentProgress.articles} articles</span>}</span></label>
      <label className="flex min-h-11 items-start gap-2 text-sm"><input type="checkbox" name="showPublicWorks" value="yes" defaultChecked={value.showPublicWorks} className="mt-1 size-4 shrink-0"/>Show separately approved public commentary and articles</label>
     </fieldset>
+    {scope&&<ProjectPublicScopePicker key={value.revision} state={scope}/>}
     <p className="text-xs text-fg-secondary">Submitting the reviewed details makes them public. Search engines and social platforms may retain copies after you make the page private.</p>
     {!valid&&<p role="status" className="text-sm text-status-error">Use a title of up to 200 characters and About of up to 2,000 characters before publishing.</p>}
     <PendingSubmitButton name="publicationConsent" value="yes" disabled={!valid} pendingLabel="Publishing reviewed details…" className={accountButtonClass+" justify-self-start"}>{value.published?"Update public page":"Make public"}</PendingSubmitButton>

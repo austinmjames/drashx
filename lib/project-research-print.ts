@@ -1,0 +1,47 @@
+// Print only prevalidated, project-scoped snapshots. User-authored text is
+// escaped; geometry is computed from finite coordinates, never raw SVG/HTML.
+import {mapPosition,naturalEarthSource,type MapRegion} from "./research-maps";
+export type PrintMapPoint={id:string;label:string;latitude:number;longitude:number;certainty:string;source:string;note:string};
+export type PrintTravelRoute={label:string;waypoints:string[];style:"solid"|"dash"|"dot";note:string};
+export type PrintProjectMap={id:string;title:string;points:PrintMapPoint[];routes:PrintTravelRoute[]};
+export type PrintTimelineEvent={title:string;modern:string;hebrew:string;group:string;opinion:string;source:string;note:string};
+export type PrintProjectTimeline={id:string;title:string;events:PrintTimelineEvent[]};
+const e=(s:string)=>s.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");
+const span=(s:string)=>'<bdi dir="auto">'+e(s)+'</bdi>';
+const num=(n:number)=>Number(n.toFixed(2)).toString();
+const validCoord=(p:PrintMapPoint)=>Number.isFinite(p.latitude)&&Number.isFinite(p.longitude)&&Math.abs(p.latitude)<=90&&Math.abs(p.longitude)<=180;
+const pathSafe=(p:string)=>/^[MLZmlz0-9.,\s-]+$/u.test(p);
+export function printProjectMap(map:PrintProjectMap,regions:MapRegion[]):string[]{
+ const pts=map.points.filter(validCoord), numbered=pts.map((point,index)=>({point,index:index+1}));
+ // Each regional panel only shows points actually within its verified bounds.
+ // If no region covers a custom point, retain a coordinate-only list instead of
+ // implying a fabricated geographic location or drawing an unlicensed basemap.
+ const panels=regions.filter(region=>pts.some(p=>mapPosition(region,p)));
+ const blocks:string[]=[];
+ for(const region of panels){
+  const at=new Map<number,[number,number]>(),ids=new Map<string,[number,number]>();
+  for(const {point,index} of numbered){const xy=mapPosition(region,point);if(xy){at.set(index,xy);ids.set(point.id,xy);}}
+  const path=(paths:string[],fill:string,stroke:string)=>paths.filter(pathSafe).map(d=>'<path d="'+d+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="1"/>').join("");
+  const travel=map.routes.flatMap(route=>{
+   const segments:number[][][]=[];let current:number[][]=[];
+   for(const id of route.waypoints){const xy=ids.get(id);if(xy)current.push(xy);else{if(current.length>1)segments.push(current);current=[];}}
+   if(current.length>1)segments.push(current);
+   return segments.map(segment=>'<polyline points="'+segment.map(([x,y])=>num(x)+','+num(y)).join(' ')+'" fill="none" stroke="#303030" stroke-width="4" '+(route.style==="dash"?'stroke-dasharray="12 8"':route.style==="dot"?'stroke-dasharray="3 8"':'')+'/>');
+  }).join("");
+  const markers=[...at].map(([index,[x,y]])=>'<circle cx="'+num(x)+'" cy="'+num(y)+'" r="13" fill="white" stroke="#111" stroke-width="2"/><text x="'+num(x)+'" y="'+num(y+5)+'" font-size="14" font-weight="bold" text-anchor="middle" fill="#111">'+index+'</text>').join("");
+  const graphic='<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+e(region.label)+'" viewBox="0 0 '+num(region.width)+' '+num(region.height)+'" style="width:100%;max-height:5.5in;display:block"><rect width="100%" height="100%" fill="#e9e9e9"/>'+path(region.paths,"#fff","#999")+path(region.lakes,"#e9e9e9","#aaa")+path(region.rivers,"none","#bbb")+travel+markers+'</svg>';
+  blocks.push('<h2>'+span(region.label)+'</h2>'+graphic+'<p>'+e(naturalEarthSource.attribution)+' · public-domain geography. Numbered markers refer to the legend below; route lines are author interpretations, not confirmed historical paths.</p>');
+ }
+ blocks.push('<h2>Point legend</h2>');
+ if(!pts.length)blocks.push('<p>No georeferenced points have been added.</p>');
+ for(const {point,index} of numbered)blocks.push('<p><strong>'+index+'. '+span(point.label)+'</strong> · '+num(point.latitude)+'°, '+num(point.longitude)+'° · '+span(point.certainty)+(point.note?'<br>'+span(point.note):'')+(point.source?'<br><small>Source: '+span(point.source)+'</small>':'')+'</p>');
+ if(map.points.length!==pts.length)blocks.push('<p>Some source locations could not be verified; they were omitted rather than guessed.</p>');
+ const outside=pts.filter(p=>!panels.some(region=>mapPosition(region,p)));
+ if(outside.length)blocks.push('<p>Points outside the available geographic regions are listed by coordinates only.</p>');
+ if(map.routes.length){blocks.push('<h2>Author routes</h2>');for(const route of map.routes){const labels=route.waypoints.map(id=>numbered.find(x=>x.point.id===id)).filter(x=>!!x).map(x=>String(x!.index));blocks.push('<p><strong>'+span(route.label)+'</strong> · '+e(route.style)+' · '+e(labels.join(' → '))+(route.note?'<br>'+span(route.note):'')+'</p>');}}
+ return blocks;
+}
+export function printProjectTimeline(timeline:PrintProjectTimeline):string[]{
+ if(!timeline.events.length)return ['<p>No timeline events have been added.</p>'];
+ return timeline.events.map(event=>'<p><strong>'+span(event.title)+'</strong><br>'+span(event.modern)+' · '+span(event.hebrew)+(event.group?'<br>Group: '+span(event.group):'')+(event.opinion?' · Opinion: '+span(event.opinion):'')+(event.note?'<br>'+span(event.note):'')+(event.source?'<br><small>Source: '+span(event.source)+'</small>':'')+'</p>');
+}

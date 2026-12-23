@@ -1,3 +1,5 @@
+import {ProjectResearchLinks} from "@/app/components/project-research-links";
+import {decodeScopeCatalog} from "@/lib/project-public-scope";
 import {readNamedProjectTranslations} from "@/lib/named-project-translations-server";
 import {ProjectSupportManager} from "@/app/components/project-support-manager";
 import {ProjectAnnouncementManager} from "@/app/components/project-community";
@@ -157,6 +159,8 @@ async function ProjectDetail({
   const bios=memberBioMap(bioResult?.error?null:bioResult?.data);
   const [linkCapability,linkRows,workCapability,workRows,publicPageResult]=activeSection==="details"?await Promise.all([supabase.rpc("link_share_available"),supabase.rpc("project_link_shares",{p_project:project.id}),supabase.rpc("work_publication_available"),supabase.rpc("project_work_publications",{p_project:project.id}),supabase.rpc("my_project_public_page_path",{p_project:project.id})]):[];
   const publication=publicationResult.error?null:decodeProjectPublication(publicationResult.data);
+  const scopeResult=publication?.enabled&&isOwner&&activeSection==="details"?await supabase.rpc("my_project_scope_catalog",{p_project:project.id}):null;
+  const publicScope=scopeResult?.error?null:decodeScopeCatalog(scopeResult?.data);
   const publicPageHref=resolveProjectPublicPageHref(publicPageResult?.error?null:publicPageResult?.data,publication);
   const wordContributions=wordResult.error?null:decodeProjectWordContributions(wordResult.data);
   const contributions=countResult.error?null:decodeProjectContributions(countResult.data);
@@ -263,7 +267,7 @@ async function ProjectDetail({
         </dl>
       </section>
       {isAdmin&&<ProjectAnnouncementManager projectId={project.id} slug={project.slug}/>}
-      {publication&&<ProjectPublication slug={project.slug} value={publication}/>}
+      {publication&&<ProjectPublication slug={project.slug} value={publication} scope={publicScope}/>}
       {isOwner&&(linkCapability?.data===true||Array.isArray(linkRows?.data)&&linkRows.data.length>0)&&<Link className={accountSecondaryButtonClass+" self-start"} href={"/projects/"+encodeURIComponent(project.slug)+"/link-share"}>Manage share links</Link>}
       {(workCapability?.data===true||Array.isArray(workRows?.data)&&workRows.data.length>0)&&<Link className={accountSecondaryButtonClass+" self-start"} href={"/projects/"+encodeURIComponent(project.slug)+"/publication"}>Manage public works</Link>}
       <ProjectProgress
@@ -278,6 +282,7 @@ async function ProjectDetail({
       {activeSection === "settings" ? (
         <section id="project-settings" aria-labelledby="project-settings-heading" className="grid min-w-0 scroll-mt-24 gap-4">
           <h2 id="project-settings-heading" className="text-lg font-medium">Settings</h2>
+          <ProjectResearchLinks projectId={project.id} slug={slug}/>
           {isAdmin&&<ProjectSupportManager projectId={project.id} slug={slug}/>}
           {replaceAvailable&&<Link href={`/projects/${encodeURIComponent(slug)}/find-replace`} className="flex min-h-12 items-center gap-3 rounded-2xl bg-md-surface-container px-4 py-3 text-sm font-medium hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><span className="flex-1">Find &amp; Replace<span className="block text-xs font-normal text-fg-secondary">Advanced manuscript editing</span></span><ChevronRight className="size-4 shrink-0 rtl:rotate-180" aria-hidden="true"/></Link>}
           {importPreviewAvailable&&<Link href={`/projects/${encodeURIComponent(slug)}/import`} className="flex min-h-12 items-center gap-3 rounded-2xl bg-md-surface-container px-4 py-3 text-sm font-medium hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><Upload className="size-4 shrink-0" aria-hidden="true"/><span className="flex-1">Import commentary or translation<span className="block text-xs font-normal text-fg-secondary">Download a template and review CSV rows</span></span><ChevronRight className="size-4 shrink-0 rtl:rotate-180" aria-hidden="true"/></Link>}

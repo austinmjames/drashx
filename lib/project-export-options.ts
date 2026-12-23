@@ -44,6 +44,7 @@ export type ExportOptions = {
   back: boolean;
   // Exclusions keep newly created articles selected, even with a saved preset.
   excludedArticles?: string[];
+  researchArtifacts?: string[];
   fields: ExportFields;
   // Absent means older settings. An explicit empty list clears inherited credits.
   credits?: ExportCredit[];
@@ -100,6 +101,9 @@ export function parseExportOptions(value: unknown, books: ExportBook[], restorin
   const meta = input.fields as Record<string, unknown>;
   const excludedArticles = input.excludedArticles === undefined ? undefined : parseArticleExclusions(input.excludedArticles);
   if (excludedArticles === null) return "Choose a valid set of articles.";
+  const research=input.researchArtifacts;
+  if(research!==undefined&&(!Array.isArray(research)||research.length>40||research.some(x=>typeof x!=="string"||!(/^(map|timeline):[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/u).test(x))))return "Choose a valid set of research maps and timelines.";
+  const researchArtifacts=Array.isArray(research)?[...new Set(research as string[])]:undefined;
   const credits = input.credits === undefined ? undefined : parseExportCredits(input.credits);
   if (credits === null) return "Enter a name and role for each credit, or remove the unfinished row.";
   const exclusions=input.creditExclusions;
@@ -121,6 +125,7 @@ export function parseExportOptions(value: unknown, books: ExportBook[], restorin
     commentaryColumns: input.commentaryColumns as 1 | 2, footnoteColumns: input.footnoteColumns as 1 | 2,
     sidenotes: input.commentary === true && input.sidenotes === true, front: input.front as boolean, back: input.back as boolean,
     ...(excludedArticles?.length ? {excludedArticles} : {}),
+    ...(researchArtifacts?.length?{researchArtifacts}:{}),
     ...(credits && { credits }),
     ...(creditExclusions && {creditExclusions}),
     fields: Object.fromEntries(EXPORT_FIELDS.map(key => [key, (meta[key] as string).trim()])) as ExportFields,

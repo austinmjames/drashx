@@ -63,9 +63,9 @@ function ExportSection({label, icon: Icon, detail, open, onToggle, children}:{
 }
 type Preview = { url?: string; filename?: string; count: number; warning?: string; notices: string[]; settings: string };
 
-export function ExportStudio({options, books, projectNumbering, taxonomy, coverage, readerNaming, canEdit, endpoint, articlePicker,creditCatalog,isOwner=true}: {
+export function ExportStudio({options, books, projectNumbering, taxonomy, coverage, readerNaming, canEdit, endpoint, articlePicker,creditCatalog,researchPicker=[],isOwner=true}: {
   options:ExportOptions; books:(ExportBook & {slug:string})[]; projectNumbering:VerseNumbering;
-  taxonomy:BookChoiceNode[]; coverage:ExportBookCoverage|null; readerNaming:ReaderNaming; canEdit:boolean; endpoint:string; articlePicker?:{rows:ExportArticle[];referencesComplete:boolean}|null;creditCatalog?:CreditCatalog|null;isOwner?:boolean;
+  taxonomy:BookChoiceNode[]; coverage:ExportBookCoverage|null; readerNaming:ReaderNaming; canEdit:boolean; endpoint:string; articlePicker?:{rows:ExportArticle[];referencesComplete:boolean}|null;creditCatalog?:CreditCatalog|null;researchPicker?:{key:string;title:string;kind:"map"|"timeline"}[];isOwner?:boolean;
 }) {
   const numberingId = useId();
   const [values,setValues] = useState(options);
@@ -201,6 +201,12 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
               </div>;
             })}
           </div>
+          {(researchPicker.length>0||!!values.researchArtifacts?.length)&&<fieldset className="grid min-w-0 gap-1 rounded-2xl bg-md-surface-container p-3">
+            <legend className="px-2 text-sm font-medium">Research appendices</legend>
+            <p className="text-xs text-fg-secondary">Select project maps and timelines to include as printable appendix pages. Nothing is selected automatically.</p>
+            {researchPicker.map(item=><label key={item.key} className="flex min-h-11 items-center gap-2 text-sm"><input className="size-5 shrink-0 accent-md-primary" type="checkbox" checked={values.researchArtifacts?.includes(item.key)??false} onChange={event=>set("researchArtifacts",event.target.checked?[...new Set([...(values.researchArtifacts??[]),item.key])]:values.researchArtifacts?.filter(key=>key!==item.key)??[])}/><span className="min-w-0 wrap-anywhere"><bdi>{item.title}</bdi> <span className="text-xs text-fg-secondary">{item.kind==="map"?"Map":"Timeline"}</span></span></label>)}
+            {values.researchArtifacts?.some(key=>!researchPicker.some(item=>item.key===key))&&<button type="button" className={button} onClick={()=>set("researchArtifacts",(values.researchArtifacts??[]).filter(key=>researchPicker.some(item=>item.key===key)))}>Remove unavailable selections</button>}
+          </fieldset>}
           <div className={fields}>
             <div className={field}><span>Trim size</span>
               <SelectMenu fullWidth label="Trim size" value={String(values.trim)}

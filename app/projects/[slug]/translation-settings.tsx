@@ -1,3 +1,5 @@
+import {readProjectTranslationFamilies} from "@/lib/project-translation-families-server";
+import {TranslationFamilySettings} from "./translation-family-settings";
 import {readNamedProjectTranslations} from "@/lib/named-project-translations-server";
 import {normalizeNamedTranslation,positiveNamedId,type NamedProjectTranslation,type NamedTranslationState} from "@/lib/named-project-translations";
 import {NamedTranslationName,type NameSaveResult} from "./named-translation-names";
@@ -44,9 +46,12 @@ async function saveTranslationName(slug:string,expected:NamedProjectTranslation,
   return {ok:true,item:{...current,name,editionId:savedId,legacy:false,revision:current.revision+1}};
 }
 
-export function TranslationSettings({ slug, settings, owner, result, named }: {
+export async function TranslationSettings({ slug, settings, owner, result, named }: {
   slug: string; settings: ProjectTranslationSettings; owner: boolean; result: unknown; named?:NamedTranslationState;
 }) {
+  const {supabase,user}=named?.state==="ready"?await currentUser():{supabase:null,user:null};
+  const project=supabase&&user?await supabase.from("projects").select("id").eq("slug",slug).maybeSingle():null;
+  const families=supabase&&project?.data?await readProjectTranslationFamilies(supabase,project.data.id):{state:"off" as const};
   return <section id="project-translation" className="grid gap-2" aria-labelledby="project-translation-title">
     <h2 id="project-translation-title" className="font-semibold">Project base translation</h2>
     {settings.locked || !owner ? <p className="text-sm">{projectTranslationBaseLabel(settings.edition)}</p> :
@@ -67,8 +72,8 @@ export function TranslationSettings({ slug, settings, owner, result, named }: {
     {result === "error" && <StatusNotice tone="error">The base translation could not be changed.</StatusNotice>}
     {named?.state==="ready"&&<section aria-label="Edited translations" className="mt-2 grid min-w-0 gap-3">
       <h3 className="font-semibold">Edited translations</h3>
-      {named.items.length===0?<p className="text-sm text-fg-secondary">Name each edited translation when you first save a translation edit.</p>:named.items.map(item=><NamedTranslationName key={item.workId} initial={item} save={named.editable?saveTranslationName.bind(null,slug):undefined}/>)}
-      <p className="text-xs text-fg-secondary">Changing a name never changes your translation text or original source.</p>
+      {named.items.length===0?<p className="text-sm text-fg-secondary">Name each edited translation when you first save a translation edit.</p>:named.items.map(item=>{const family=families.state==="ready"?families.items.find(e=>e.editionId===item.editionId&&e.familyId!==null):undefined;return <NamedTranslationName key={family?`${item.workId}:${family.familyId}:${family.familyRevision}`:item.workId} initial={item} save={named.editable&&!family&&families.state!=="unavailable"?saveTranslationName.bind(null,slug):undefined}/>;})}
+      <p className="text-xs text-fg-secondary">Changing a name never changes your translation text or original source.</p>{families.state==="ready"&&<TranslationFamilySettings slug={slug} items={families.items} editable={families.editable}/>} {families.state==="unavailable"&&<p className="text-sm text-fg-secondary">Shared translation names are temporarily unavailable.</p>}
     </section>}
     {named?.state==="unavailable"&&<p className="text-sm text-fg-secondary">Edited translation names are temporarily unavailable.</p>}
   </section>;
