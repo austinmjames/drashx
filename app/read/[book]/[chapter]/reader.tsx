@@ -518,6 +518,10 @@ export function Reader({
             Word study: Open Scriptures Hebrew morphology (CC BY 4.0) with the Strong Hebrew lexicon (public domain).
             MorphGNT (CC BY-SA 3.0) with the Dodson Greek lexicon (public domain).
           </p>
+          <p>
+            Book of Mormon: 1830 Palmyra and 1920 editions, U.S. public domain. Digitized by BYU OpenScripture,
+            WordCruncher and BYU Office of Digital Humanities, CC BY 4.0.
+          </p>
         </footer>
       </div>
     </WordStudy>

@@ -33,10 +33,13 @@ function slugs(religion: Religion | null, items: LibraryItem[] = []): string[] {
 
 function main() {
   const placed = bookRefs();
-  assert(placed.length === 66, `placed ${placed.length} books, expected the 66 Bible books until later imports`);
+  assert(placed.length === 81, `placed ${placed.length} books, expected 66 Bible books and 15 Book of Mormon books`);
   const placedSlugs = new Set(placed.map((book) => book.slug));
   for (const book of ALL_BOOKS.slice(0, 66)) {
     assert(placedSlugs.has(book.slug), `${book.slug} is missing from the library catalog`);
+  }
+  for (const slug of ["1-nephi", "alma", "moroni"]) {
+    assert(placedSlugs.has(slug), `${slug} is missing from the library catalog`);
   }
   assert(ALL_BOOKS.length > 66, "expansion collections should register their books before texts are imported");
 
@@ -93,13 +96,15 @@ function main() {
     "christian-apocrypha",
     "didache",
     "quran",
-    "book-of-mormon",
     "doctrine-and-covenants",
     "pearl-of-great-price",
   ]) {
     assert(categoryBySlug(slug) != null, `missing category ${slug}`);
     assert(!categoryHasText(slug), `${slug} should show as coming soon`);
   }
+  assert(categoryBySlug("book-of-mormon") != null, "missing category book-of-mormon");
+  assert(categoryHasText("book-of-mormon"), "Book of Mormon should have loaded text");
+  assert(slugs("Latter-day Saint").includes("1-nephi"), "Latter-day Saint default library should include 1 Nephi");
   assert(!defaultCategorySet("Catholic").has("christian-apocrypha"), "Christian Apocrypha is addable, not a Catholic default");
   assert(!defaultCategorySet("Protestant").has("didache"), "Didache is addable, not a Protestant default");
 
@@ -163,6 +168,8 @@ function main() {
   assert(genesis.kind === "book" && genesis.book.slug === "genesis", "Genesis is a book under Torah");
   const acts = resolveBrowsePath(["new-testament", "acts", "acts"]);
   assert(acts.kind === "book" && acts.book.slug === "acts", "Acts is a book under its subcategory");
+  const nephi = resolveBrowsePath(["book-of-mormon", "1-nephi"]);
+  assert(nephi.kind === "book" && nephi.book.slug === "1-nephi", "1 Nephi is a book directly under Book of Mormon");
   assert(resolveBrowsePath(["tanakh", "genesis"]).kind === "missing", "a book path needs its subcategory");
   assert(resolveBrowsePath(["read", "genesis"]).kind === "missing", "reserved names are not categories");
   assert(readPath("genesis", 1) === "/read/genesis/1", "chapters stay on the reader route");
@@ -177,7 +184,7 @@ function main() {
   assert(migration.includes("user_library_items"), "migration adds the library table");
   assert(migration.includes("category_religions"), "migration adds religion tags");
   assert(migration.includes("user_id = (select auth.uid())"), "library policies are scoped to the user");
-  for (const book of placed) {
+  for (const book of placed.filter((item) => ALL_BOOKS.slice(0, 66).some((bible) => bible.slug === item.slug))) {
     assert(migration.includes(`'${book.slug}'`), `migration is missing ${book.slug}`);
   }
 

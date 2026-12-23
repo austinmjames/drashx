@@ -38,8 +38,11 @@ assert.equal(defaultCategorySet("Latter-day Saint").has("pearl-of-great-price"),
 assert.equal(categoryBySlug("quran")?.books.length, 0);
 
 const picker = pickerDivisions();
-assert.equal(picker.some((group) => EXPANSION_COLLECTIONS.some((collection) => collection.id === group.id)), false);
-assert.equal(publicBooks().every((book) => book.work === "tanakh" || book.work === "nt"), true);
+assert.equal(picker.some((group) => group.id === "book-of-mormon" && group.books.length === 15), true);
+assert.equal(picker.some((group) => group.id === "quran" || group.id === "doctrine-and-covenants" || group.id === "pearl-of-great-price"), false);
+assert.equal(publicBooks().filter((book) => book.work === "book-of-mormon").length, 15);
+assert.equal(publicBooks().some((book) => book.work === "quran" || book.work === "doctrine-and-covenants" || book.work === "pearl-of-great-price"), false);
+assert.equal(findCatalogBook("1-nephi")?.work, "book-of-mormon");
 assert.equal(findCatalogBook("al-baqarah"), null);
 assert.equal(findCatalogBook("doctrine-and-covenants"), null);
 
@@ -118,4 +121,4 @@ const surah: BookFile = {
 assert.equal(verseCards(surah, 2)[0]?.number, 255);
 assert.equal(verseCards(surah, 2)[0]?.original.length > 0, true);
 
-console.log("Verified multi-tradition collections, Arabic search, hidden pickers, verse-card units, and catalog rights.");
+console.log("Verified multi-tradition collections, Arabic search, Book of Mormon picker activation, verse-card units, and catalog rights.");
