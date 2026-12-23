@@ -58,6 +58,8 @@ const nextConfig: NextConfig = {
     "/published-research/\\[publicId\\]": ["./data/research/entities.json.gz","./data/research/map-land.json"],
     "/published-projects/\\[publicId\\]": ["./data/research/entities.json.gz","./data/research/map-land.json"],
     "/projects/\\[slug\\]/research-publication/\\[kind\\]/\\[id\\]": ["./data/research/entities.json.gz","./data/research/map-land.json"],
+    "/research/hadith/\\[\\[...id\\]\\]": ["./data/hadeethenc/*.json.gz"],
+    "/browse/\\[\\[...path\\]\\]": ["./data/hadeethenc/catalog.json.gz"],
     "/research/people-places": ["./data/research/entities.json.gz"],
     "/research/maps-timelines": ["./data/research/entities.json.gz","./data/research/map-land.json","./data/texts/catalog.json"],
     "/research/people-places/\\[entityId\\]": ["./data/research/entities.json.gz","./data/texts/catalog.json"],

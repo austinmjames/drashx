@@ -5,13 +5,13 @@ import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { useActionConfirmation } from "@/app/components/action-confirmation";
 import { accountButtonClass,accountSecondaryButtonClass } from "@/app/components/account-fields";
 import { CustomAvatarArt } from "@/app/components/custom-avatar-art";
-import { customAvatarOptions,customAvatarLabel,defaultCustomAvatar,defaultExpandedAvatar,expandedAvatar,legacyAvatarOptions,avatarOptionValue,avatarOptionAllowed,sanitizeCustomAvatar,lipFullness,withAvatarLipFullness,hasAvatarDetails,randomCustomAvatar,type CustomAvatarRecipe,type CustomAvatarKey } from "@/lib/custom-avatar";
+import { customAvatarOptions,slottedAvatarOptions,freckleAmounts,freckleIntensities,freckleAmount,freckleIntensity,withFreckleAmount,withFreckleIntensity,slottedAvatar,avatarNeckwearAllowed,customAvatarLabel,defaultCustomAvatar,defaultExpandedAvatar,expandedAvatar,legacyAvatarOptions,avatarOptionValue,avatarOptionAllowed,sanitizeCustomAvatar,lipFullness,withAvatarLipFullness,hasAvatarDetails,randomCustomAvatar,type CustomAvatarRecipe,type CustomAvatarKey } from "@/lib/custom-avatar";
 
 const categories=[
  {key:"basic",label:"Basic",Icon:UserRound,fields:[["presentation","Gender"],["ageAppearance","Age appearance"],["skin","Skin color"],["shirt","Shirt style"],["shirtColor","Shirt color"]]},
  {key:"face",label:"Face",Icon:Smile,fields:[["faceShape","Face shape"],["expression","Expression"],["eyes","Eye shape"],["eyeColor","Eye color"],["nose","Nose shape"],["mouth","Lips / mouth"],["lipstick","Lipstick"],["lipstickColor","Lipstick color"],["freckles","Freckles"],["mole","Moles"],["eyebrowThickness","Eyebrow thickness"],["eyebrowShape","Eyebrow shape"]]},
  {key:"hair",label:"Hair",Icon:Scissors,fields:[["hair","Hairstyle"],["hairColor","Hair color"],["peyot","Peyot"],["facialHair","Facial hair"],["facialHairColor","Facial hair color"]]},
- {key:"accessories",label:"Accessories",Icon:Glasses,fields:[["glasses","Glasses"],["headwear","Hats & headwear"],["headwearColor","Headwear color"],["accessory","Accessories"],["earrings","Earrings"],["necklace","Necklace"],["jewelryColor","Jewelry color"]]},
+ {key:"accessories",label:"Accessories",Icon:Glasses,fields:[["glasses","Glasses"],["headwear","Hats & headwear"],["headwearColor","Headwear color"],["accessory","Accessories"],["audio","Audio"],["neckwear","Neckwear"],["badge","Name badge"],["hairAccessory","Hair accessory"],["earrings","Earrings"],["necklace","Necklace"],["jewelryColor","Jewelry color"]]},
  {key:"background",label:"Background",Icon:Palette,fields:[["background","Background color"]]},
 ] as const;
 type Category=(typeof categories)[number]["key"];
@@ -25,7 +25,7 @@ function relevant(field:CustomAvatarKey,r:CustomAvatarRecipe){
  if(field==="jewelryColor")return r.earrings!=="none"||r.necklace!=="none";
  return true;
 }
-const equal=(a:CustomAvatarRecipe,b:CustomAvatarRecipe)=>(Object.keys(customAvatarOptions) as CustomAvatarKey[]).every(key=>avatarOptionValue(a,key)===avatarOptionValue(b,key));
+const equal=(a:CustomAvatarRecipe,b:CustomAvatarRecipe)=>(Object.keys(slottedAvatarOptions) as CustomAvatarKey[]).every(key=>avatarOptionValue(a,key)===avatarOptionValue(b,key));
 function ColorChip({recipe:r,field}:{recipe:CustomAvatarRecipe;field:CustomAvatarKey}){
  const token=colorTokens[field];
  if(!token)return null;
@@ -33,12 +33,12 @@ function ColorChip({recipe:r,field}:{recipe:CustomAvatarRecipe;field:CustomAvata
   data-hair-color={r.hairColor} data-facial-color={r.facialHairColor} data-eye-color={r.eyeColor}
   data-lipstick-color={hasAvatarDetails(r)?r.lipstickColor:undefined} data-shirt-color={r.shirtColor} data-headwear-color={r.headwearColor} data-jewelry-color={r.jewelryColor}
   className="dx-profile-avatar dx-custom-avatar inline-flex size-8 items-center justify-center rounded-full border border-border-control"
-  style={{background:`var(${token})`}}/>;
+  style={{background:field==="hairColor"&&r.hairColor.startsWith("black-")?"linear-gradient(135deg,var(--portrait-hair) 0 50%,var(--portrait-hair-accent) 50% 100%)":`var(${token})`}}/>;
 }
-export function CustomAvatarBuilder({initial,onApply,onDismiss,saving=false,error="",expanded=false}:{initial:CustomAvatarRecipe;onApply:(recipe:CustomAvatarRecipe)=>void|Promise<void>;onDismiss:()=>void;saving?:boolean;error?:string;expanded?:boolean}){
- const start=sanitizeCustomAvatar(expanded?expandedAvatar(initial):initial);
+export function CustomAvatarBuilder({initial,onApply,onDismiss,saving=false,error="",expanded=false,slots=false}:{initial:CustomAvatarRecipe;onApply:(recipe:CustomAvatarRecipe)=>void|Promise<void>;onDismiss:()=>void;saving?:boolean;error?:string;expanded?:boolean;slots?:boolean}){
+ const start=sanitizeCustomAvatar(slots?slottedAvatar(initial):expanded?expandedAvatar(initial):initial);
  const [recipe,setRecipe]=useState(start);
- const options=expanded?customAvatarOptions:legacyAvatarOptions;
+ const options:Partial<Record<CustomAvatarKey,readonly string[]>>=slots?slottedAvatarOptions:expanded?customAvatarOptions:legacyAvatarOptions;
  const [category,setCategory]=useState<Category>("basic");
  const dialog=useRef<HTMLDialogElement>(null),tabs=useRef<Array<HTMLButtonElement|null>>([]),panel=useRef<HTMLDivElement>(null);
  const id=useId(),title=useRef<HTMLHeadingElement>(null);
@@ -71,7 +71,7 @@ export function CustomAvatarBuilder({initial,onApply,onDismiss,saving=false,erro
     <div aria-label="Live avatar preview" role="img"><CustomAvatarArt recipe={recipe} className="size-28 sm:size-36"/></div>
     <div className="flex flex-wrap justify-center gap-1">
      <button type="button" disabled={saving} onClick={()=>setRecipe(previous=>randomCustomAvatar(previous))} className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 text-sm font-medium text-md-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><Dice5 className="size-4" aria-hidden="true"/>Randomize</button>
-     <button type="button" disabled={saving} onClick={()=>setRecipe(expanded?defaultExpandedAvatar:defaultCustomAvatar)} className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 text-sm font-medium text-fg-secondary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><RotateCcw className="size-4" aria-hidden="true"/>Reset</button>
+     <button type="button" disabled={saving} onClick={()=>setRecipe(slots?slottedAvatar(defaultExpandedAvatar):expanded?defaultExpandedAvatar:defaultCustomAvatar)} className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 text-sm font-medium text-fg-secondary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><RotateCcw className="size-4" aria-hidden="true"/>Reset</button>
     </div>
    </section>
    <div role="tablist" aria-label="Avatar categories" className="dx-scroll flex shrink-0 gap-1 overflow-x-auto border-y border-border-subtle bg-md-dialog px-2 py-1">
@@ -80,22 +80,30 @@ export function CustomAvatarBuilder({initial,onApply,onDismiss,saving=false,erro
    </div>
    <div ref={panel} data-avatar-options-scroll className="dx-scroll min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-contain px-3 py-3 sm:px-4">
     {categories.map(group=><section key={group.key} hidden={group.key!==category} role="tabpanel" id={`${id}-${group.key}-panel`} aria-labelledby={`${id}-${group.key}-tab`} className={group.key===category?"grid min-w-0 gap-3":undefined}>
-     {group.key===category&&group.fields.filter(([field])=>field in options&&relevant(field,recipe)).map(([field,label])=><div key={field} className="grid min-w-0 gap-1">
+     {group.key===category&&group.fields.filter(([field])=>field in options&&(!slots||field!=="accessory")&&relevant(field,recipe)).map(([field,label])=><div key={field} className="grid min-w-0 gap-1">
       <h3 id={`${id}-${field}-label`} className="text-sm font-medium">{field==="mouth"&&expanded?"Lip fullness":label}</h3>
       {field==="shirt"&&expanded&&<p className="text-xs text-fg-secondary">Clothes are styling choices, never inferred from your religion. Unspecified shows every style.</p>}
       {field==="expression"&&<p className="text-xs text-fg-secondary">An expression changes the overall look; your feature choices stay saved.</p>}
+      {field==="neckwear"&&slots&&(!avatarNeckwearAllowed(recipe,"necktie")||!avatarNeckwearAllowed(recipe,"bow-tie"))&&<p className="text-xs text-fg-secondary">This garment covers the neck. Incompatible choices are hidden until you select a different garment.</p>}
       {field==="headwear"&&<p className="text-xs text-fg-secondary">Choose headwear for the selected appearance. Unspecified shows every style.</p>}
       <div role="group" aria-labelledby={`${id}-${field}-label`} className="dx-scroll flex min-w-0 gap-2 overflow-x-auto pb-1">
-       {(customAvatarOptions[field] as readonly string[]).filter(value=>avatarOptionAllowed(field,value,recipe.presentation)).filter(value=>!expanded||field!=="mouth"||["neutral","full","thin"].includes(value)).filter(value=>expanded||((legacyAvatarOptions as Partial<Record<CustomAvatarKey,readonly string[]>>)[field]?.includes(value))).map(value=>{
-        const choice=sanitizeCustomAvatar(expanded&&field==="mouth"?withAvatarLipFullness(recipe,value as "neutral"|"full"|"thin"):{...recipe,[field]:value} as CustomAvatarRecipe),active=(expanded&&field==="mouth"?lipFullness(recipe.mouth):avatarOptionValue(recipe,field))===value;
+       {(slots&&field==="freckles"?freckleAmounts:options[field]??[]).filter(value=>avatarOptionAllowed(field,value,recipe.presentation)).filter(value=>!slots||field!=="neckwear"||avatarNeckwearAllowed(recipe,value)).filter(value=>!expanded||field!=="mouth"||["neutral","full","thin"].includes(value)).filter(value=>expanded||((legacyAvatarOptions as Partial<Record<CustomAvatarKey,readonly string[]>>)[field]?.includes(value))).map(value=>{
+        const choice=sanitizeCustomAvatar(slots&&field==="freckles"?withFreckleAmount(recipe,value):expanded&&field==="mouth"?withAvatarLipFullness(recipe,value as "neutral"|"full"|"thin"):{...recipe,[field]:value} as CustomAvatarRecipe),active=(slots&&field==="freckles"?freckleAmount(avatarOptionValue(recipe,field)??"none"):expanded&&field==="mouth"?lipFullness(recipe.mouth):avatarOptionValue(recipe,field))===value;
         return <button key={value} type="button" aria-pressed={active} disabled={saving} onClick={()=>setRecipe(choice)}
          className="relative inline-flex min-h-11 w-24 shrink-0 flex-col items-center justify-center gap-1 rounded-xl border border-border-subtle p-2 text-center text-xs leading-tight text-fg-secondary aria-pressed:border-md-primary aria-pressed:bg-md-secondary-container aria-pressed:text-fg-primary focus-visible:outline-2 focus-visible:outline-focus-ring">
           {colorTokens[field]?<ColorChip recipe={choice} field={field}/>:<CustomAvatarArt recipe={choice} className="size-12"/>}
-          <span className="wrap-anywhere">{customAvatarLabel(value,field)}</span>
+          <span className="wrap-anywhere">{field==="badge"?(value==="name-badge"?"On":"Off"):customAvatarLabel(value,field)}</span>
           {active&&<span className="absolute end-1 top-1 grid size-4 place-items-center rounded-full bg-md-primary text-md-on-primary"><Check className="size-3" aria-hidden="true"/></span>}
         </button>;
        })}
       </div>
+      {slots&&field==="freckles"&&avatarOptionValue(recipe,field)!=="none"&&<>
+       {freckleAmount(avatarOptionValue(recipe,field)??"none")===undefined&&<p className="text-xs text-fg-secondary">Your earlier freckles stay unchanged until you choose an amount or intensity.</p>}
+       <h4 id={`${id}-freckle-intensity`} className="text-sm font-medium">Freckle intensity</h4>
+       <div role="group" aria-labelledby={`${id}-freckle-intensity`} className="flex gap-2">
+        {freckleIntensities.map(value=><button key={value} type="button" disabled={saving} aria-pressed={freckleIntensity(avatarOptionValue(recipe,field)??"none")===value} onClick={()=>setRecipe(previous=>withFreckleIntensity(previous,value))} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border-subtle px-3 text-sm aria-pressed:border-md-primary aria-pressed:bg-md-secondary-container focus-visible:outline-2 focus-visible:outline-focus-ring"><CustomAvatarArt recipe={withFreckleIntensity(recipe,value)} className="size-10"/>{customAvatarLabel(value)}</button>)}
+       </div>
+      </>}
      </div>)}
     </section>)}
    </div>

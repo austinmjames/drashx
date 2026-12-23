@@ -1,6 +1,7 @@
 import { ArrowRight, BookOpen, ChevronDown, FilePenLine, FolderPlus, Layers3 } from "lucide-react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import {LandingReferralReminder} from "./components/landing-referral-reminder";
 import { ReaderSkeleton } from "./components/reader-skeleton";
 import { Suspense } from "react";
 import { JsonLd } from "./components/json-ld";
@@ -46,6 +47,7 @@ async function HomeEntry() {
 function MarketingHome() {
   return (
     <main id="main" className="dx-home flex w-full flex-1 flex-col bg-canvas">
+      <Suspense fallback={null}><LandingReferralReminder landing="/"/></Suspense>
       <JsonLd value={websiteData()} />
       <JsonLd value={organizationData()} />
       <JsonLd value={faqData} />

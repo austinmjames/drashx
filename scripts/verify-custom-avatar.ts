@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { customAvatarOptions,customAvatarLabel,defaultCustomAvatar,defaultExpandedAvatar,expandedAvatar,legacyAvatarOptions,priorExpandedAvatarOptions,parseCustomAvatar,randomCustomAvatar,avatarOptionAllowed,sanitizeCustomAvatar,lipFullness,withAvatarLipFullness,type CustomAvatarKey } from "../lib/custom-avatar";
+import { customAvatarOptions,customAvatarLabel,defaultCustomAvatar,defaultExpandedAvatar,expandedAvatar,legacyAvatarOptions,priorExpandedAvatarOptions,parseCustomAvatar,randomCustomAvatar,avatarOptionAllowed,sanitizeCustomAvatar,lipFullness,withAvatarLipFullness,slottedAvatarOptions,slottedAvatar,hasAvatarSlots,avatarAccessorySlots,avatarNeckwearAllowed } from "../lib/custom-avatar";
 import { parseAvatarSelection,isCustomAvatar } from "../lib/avatar-selection";
 import {defaultAvatar} from "../lib/avatar-options";
 import {memberAvatars} from "../lib/collaboration-identity";
@@ -7,7 +7,7 @@ import {profilePreview,emptyDraft,publishedPreview} from "../lib/public-profile"
 
 assert.deepEqual(parseCustomAvatar(defaultCustomAvatar),defaultCustomAvatar);
 assert.equal(defaultExpandedAvatar.presentation,"neutral");assert.deepEqual(["masculine","feminine","neutral"].map(v=>customAvatarLabel(v,"presentation")),["Male","Female","Unspecified"]);
-const keys=Object.keys(customAvatarOptions) as CustomAvatarKey[];
+const keys=Object.keys(customAvatarOptions) as (keyof typeof customAvatarOptions)[];
 for(const key of keys)for(const value of customAvatarOptions[key])assert(parseCustomAvatar({...defaultExpandedAvatar,[key]:value}),key+" / "+value);
 assert.deepEqual(expandedAvatar(defaultCustomAvatar),defaultExpandedAvatar);
 const prior=Object.fromEntries(Object.entries(defaultExpandedAvatar).filter(([key])=>key==="kind"||key==="version"||Object.hasOwn(priorExpandedAvatarOptions,key)));assert.deepEqual(parseCustomAvatar(prior),prior);assert.deepEqual(expandedAvatar(parseCustomAvatar(prior)!),defaultExpandedAvatar);
@@ -51,3 +51,32 @@ assert.equal(lipFullness("smile"),"neutral");
 assert.equal(withAvatarLipFullness({...defaultExpandedAvatar,mouth:"smile"},"full").expression,"happy");
 assert.equal(withAvatarLipFullness({...defaultExpandedAvatar,expression:"surprised"},"thin").expression,"surprised");
 console.log("Gender-compatible rendered options, preserved old recipe decode, kippah variants, muted rainbow and expression-owned lip fullness PASS");
+
+const oldAccessory={...defaultExpandedAvatar,shirt:"button-up" as const,accessory:"headphones" as const};
+assert.deepEqual(parseCustomAvatar(oldAccessory),oldAccessory);
+const upgraded=slottedAvatar(oldAccessory);assert(hasAvatarSlots(upgraded));assert.equal(upgraded.accessory,"none");assert.equal(upgraded.audio,"headphones");assert.deepEqual(avatarAccessorySlots(oldAccessory),avatarAccessorySlots(upgraded));
+const paired={...upgraded,audio:"headphones" as const,neckwear:"necktie" as const,badge:"name-badge" as const,hairAccessory:"hair-clip" as const,earrings:"gauge-large" as const};
+assert.deepEqual(parseCustomAvatar(paired),paired);
+for(const field of ["audio","neckwear","badge","hairAccessory","earrings"] as const)for(const value of slottedAvatarOptions[field])assert(parseCustomAvatar({...paired,[field]:value}),field+" / "+value);
+assert.equal(parseCustomAvatar({...oldAccessory,earrings:"gauge-large"}),null);
+const {badge,...partialSlots}=paired;assert.equal(badge,"name-badge");assert.equal(parseCustomAvatar(partialSlots),null);assert.equal(parseCustomAvatar({...paired,accessory:"headphones"}),null);assert.equal(parseCustomAvatar({...paired,audio:["headphones","hearing-aid"]}),null);
+assert.equal(avatarNeckwearAllowed({...paired,shirt:"clerical-shirt"},"necktie"),false);
+assert.equal(avatarNeckwearAllowed({...paired,headwear:"niqab"},"bow-tie"),false);
+assert.equal(avatarNeckwearAllowed(paired,"necktie"),true);
+const randomizedSlots=randomCustomAvatar(paired,()=>.2);assert.deepEqual(avatarAccessorySlots(randomizedSlots),avatarAccessorySlots(paired));
+assert.equal(slottedAvatar({...defaultExpandedAvatar,shirt:"missionary-shirt"}).badge,"name-badge");
+console.log("Independent accessory slot roundtrip, legacy mapping, exclusivity, tied garment compatibility, medium/large gauges and randomize preservation PASS");
+
+for(const hair of ["mohawk","mullet","man-bun"] as const)for(const hairColor of ["vibrant-red","pink","blue","green","black-red","black-pink","black-blue","black-green"] as const)assert(parseCustomAvatar({...paired,hair,hairColor}));
+assert.equal(parseCustomAvatar({...defaultExpandedAvatar,hair:"mohawk"}),null);
+assert.equal(parseCustomAvatar({...defaultExpandedAvatar,hairColor:"black-blue"}),null);
+assert(!avatarOptionAllowed("hair","man-bun","feminine"));assert(avatarOptionAllowed("hair","man-bun","neutral"));assert(avatarOptionAllowed("hair","mohawk","feminine"));assert(avatarOptionAllowed("hair","mullet","feminine"));
+assert.equal(customAvatarLabel("red","hairColor"),"Natural red");
+assert.equal(customAvatarLabel("vibrant-red","hairColor"),"Vibrant red");
+console.log("Gated new Mohawk, mullet, man bun and eight vivid/two-tone colors preserve legacy natural IDs PASS");
+
+for(const freckles of slottedAvatarOptions.freckles)assert(parseCustomAvatar({...paired,freckles}));
+assert.equal(parseCustomAvatar({...defaultExpandedAvatar,freckles:"6-light"}),null);
+assert.equal(parseCustomAvatar({...paired,freckles:"25-dark"}),null);
+assert.deepEqual(slottedAvatar({...defaultExpandedAvatar,freckles:"many"}).freckles,"many");
+console.log("New freckle choices gated to complete slotted recipes; old options preserved PASS");

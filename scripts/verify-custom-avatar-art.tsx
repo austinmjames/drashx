@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {renderToStaticMarkup} from "react-dom/server";
 import {CustomAvatarArt} from "../app/components/custom-avatar-art";
-import {defaultCustomAvatar,defaultExpandedAvatar,customAvatarOptions,legacyAvatarOptions,type CustomAvatarRecipe} from "../lib/custom-avatar";
+import {defaultCustomAvatar,defaultExpandedAvatar,customAvatarOptions,legacyAvatarOptions,slottedAvatar,type CustomAvatarRecipe} from "../lib/custom-avatar";
 const svg=(r:CustomAvatarRecipe)=>renderToStaticMarkup(<CustomAvatarArt recipe={r} className="size-8"/>).split("<svg")[1];
 assert.equal(svg(defaultCustomAvatar),svg(defaultExpandedAvatar),"v2 automatic styling preserves v1 geometry");
 for(const key of ["shirt","headwear","hair","facialHair","accessory","eyes","necklace"] as const){
@@ -52,3 +52,26 @@ const cappedLocs=art({...defaultExpandedAvatar,hair:"locs",headwear:"fedora"});a
 assert.doesNotMatch(art({...defaultExpandedAvatar,hair:"locs",headwear:"hijab"}),/data-portrait-locs-(?:back|front)/);
 assert.match(art({...defaultExpandedAvatar,hair:"braids"}),/data-portrait-braid-ends/);
 console.log("All 19 hairstyles distinct; individual loc strands, roots, rounded tips, textured strands, fitted cover behavior and braided plaits PASS");
+
+const slots=slottedAvatar({...defaultExpandedAvatar,shirt:"button-up"});
+const combination={...slots,audio:"headphones" as const,neckwear:"necktie" as const,badge:"name-badge" as const,hairAccessory:"hair-clip" as const,earrings:"gauge-large" as const};
+const pairedArt=art(combination);for(const marker of ['data-portrait-audio="headphones"','data-portrait-neckwear="necktie"','data-portrait-badge="name-badge"','data-portrait-hair-accessory="hair-clip"','data-portrait-gauge="gauge-large"'])assert(pairedArt.includes(marker));
+assert.equal((pairedArt.match(/data-portrait-gauge=/g)??[]).length,2);
+const switched=art({...combination,audio:"hearing-aid",neckwear:"bow-tie"});assert.match(switched,/data-portrait-audio="hearing-aid"/);assert.doesNotMatch(switched,/data-portrait-audio="headphones"/);assert.match(switched,/data-portrait-neckwear="bow-tie"/);assert.doesNotMatch(switched,/data-portrait-neckwear="necktie"/);assert.match(switched,/data-portrait-badge="name-badge"/);
+assert.notEqual(art({...combination,earrings:"gauge-medium"}),pairedArt);assert.doesNotMatch(art({...combination,shirt:"clerical-shirt"}),/data-portrait-neckwear=/);
+assert.doesNotMatch(art({...combination,shirt:"suit-tie"}),/data-portrait-garment-tie=/);assert.match(art({...slots,shirt:"suit-tie"}),/data-portrait-garment-tie=/);
+console.log("Accessory combinations render independently, exclusive audio/neckwear, gauge sizes, garment tie replacement and existing badge mapping PASS");
+
+const newHair=["mohawk","mullet","man-bun"] as const,colors=["vibrant-red","pink","blue","green","black-red","black-pink","black-blue","black-green"] as const;
+assert.equal(new Set(newHair.map(hair=>svg({...slots,hair}))).size,3);
+for(const hair of newHair)for(const hairColor of colors){const value=art({...slots,hair,hairColor});assert.match(value,new RegExp('data-hair-color="'+hairColor+'"'));if(hairColor.startsWith("black-"))assert.match(value,/data-portrait-hair-dyed-section/);}
+assert.match(art({...slots,hair:"mullet"}),/data-portrait-mullet-back/);
+assert.match(art({...slots,hair:"man-bun"}),/data-portrait-man-bun/);
+const mixedLocs=art({...slots,hair:"locs",hairColor:"black-blue"});assert.match(mixedLocs,/var\(--portrait-hair-accent, var\(--portrait-hair\)\)/);
+for(const color of colors)assert(css.includes('data-hair-color="'+color+'"'));
+console.log("Distinct three additional hairstyle silhouettes and visible dyed sections/individual colored locks with CSS palette PASS");
+
+for(const skin of ["porcelain","rich-deep"] as const)for(const amount of [6,12,18,24])for(const intensity of ["light","dark"]){const recipe={...slots,skin,freckles:`${amount}-${intensity}`} as typeof slots;const rendered=art(recipe);assert.equal((rendered.match(/data-portrait-freckle="detail"/g)||[]).length,amount);assert.match(rendered,/color-mix\(in srgb, var\(--portrait-skin\), black 65%\)/);assert.match(rendered,new RegExp('opacity="'+(intensity==="dark"?"\\.75":"\\.38")+'"'));}
+assert.equal((art({...defaultExpandedAvatar,freckles:"light"}).match(/data-portrait-freckle="legacy"/g)||[]).length,4);
+assert.equal((art({...defaultExpandedAvatar,freckles:"many"}).match(/data-portrait-freckle="legacy"/g)||[]).length,10);
+console.log("Freckle exact amounts and skin-relative intensity; legacy artwork preserved PASS");
