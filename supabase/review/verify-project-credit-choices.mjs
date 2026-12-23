@@ -98,5 +98,39 @@ try{
  assert.equal((await manage(legacyRecipient)).projects.find(x=>x.id===p3).printed_name,null);assert.equal((await inviteOptions(legacyRecipient)).global.credit,"Legacy Global");
  assert.equal(await credits(other,p),null);
  assert.equal((await q("select count(*)::int n from public.public_profile_drafts where published"))[0].n,0);
+ const prefs=(id,useName,credit,defaultRole,customRole,rev)=>json(id,"select public.set_my_publication_credit_preferences($1,$2,false,$3,$4,$5) data",[useName,credit,defaultRole,customRole,rev]);
+ const projectPrefs=(id,project,mode,credit,role,rev)=>json(id,"select public.set_my_project_credit_preferences($1,$2,$3,$4,$5) data",[project,mode,credit,role,rev]);
+ const candidate=async(project,id)=>(await credits(owner,project)).candidates.find(c=>c.user_id===id);
+ await q("update public.profiles set collaboration_name='Approved default name' where id=$1",[pro]);
+ let revision=(await manage(pro)).global.revision;
+ assert.equal(await prefs(pro,true,"Approved default name","Author","",revision),null); // new gate remains off
+ await q("update private.publication_credit_preferences_controls set enabled=true");
+ assert.equal(await prefs(pro,true,"Wrong snapshot","Author","",revision),null);
+ assert.equal(await prefs(pro,true,"Approved default name","Bad\nrole","",revision),null);
+ let approved=await prefs(pro,true,"Approved default name","Author","",revision);
+ assert(approved.use_name);assert.equal(approved.default_role,"Author");
+ assert.equal((await candidate(p,pro)).name,"Approved default name");assert.equal((await candidate(p,pro)).preferred_role,"Author");
+ await q("update public.profiles set collaboration_name='Private changed name' where id=$1",[pro]);
+ assert.equal((await candidate(p,pro)).name,"Approved default name"); // no implicit new consent
+ approved=await prefs(pro,false,"Custom Pen","Author","Scholar",approved.revision);
+ assert.equal((await candidate(p,pro)).name,"Custom Pen");assert.equal((await candidate(p,pro)).preferred_role,"Scholar");
+ await q("update auth.users set raw_app_meta_data=$2::jsonb where id=$1",[pro,JSON.stringify({drashx_author_pro_until:"2099-01-01T00:00:00Z"})]);
+ revision=(await manage(pro)).projects.find(x=>x.id===p).revision;
+ assert.equal(await projectPrefs(pro,p,"custom","Project role pen","Research editor",revision),true);
+ assert.equal(await projectPrefs(pro,p,"global","","stale role",revision),false);
+ assert.equal((await candidate(p,pro)).name,"Project role pen");assert.equal((await candidate(p,pro)).preferred_role,"Research editor");
+ let freeRev=(await manage(free)).projects.find(x=>x.id===p).revision;
+ assert.equal(await projectPrefs(free,p,"global","","Forged role",freeRev),false);
+ assert.equal(await projectPrefs(pro,unshared,"custom","Forbidden","Other",0),false);
+ await q("update auth.users set raw_app_meta_data='{}' where id=$1",[pro]);
+ revision=(await manage(pro)).projects.find(x=>x.id===p).revision;
+ assert.equal(await projectPrefs(pro,p,"custom","Project role pen","Changed after lapse",revision),false);
+ assert.equal((await candidate(p,pro)).preferred_role,"Research editor");
+ assert.equal(await projectPrefs(pro,p,"withhold","","",revision),true);
+ assert.equal((await candidate(p,pro)).name,null);assert.equal((await candidate(p,pro)).preferred_role,null);
+ assert.equal((await q("select count(*)::int n from public.public_profile_drafts where published"))[0].n,0);
+ await assert.rejects(actor(null,()=>q("select public.set_my_publication_credit_preferences(true,'Name',false,'Author','',0)")),{code:"42501"});
+ await assert.rejects(actor(free,()=>q("select * from private.publication_credit_preferences_controls")),{code:"42501"});
+ console.log("Name snapshot consent, global default/custom roles, project role precedence, gate, stale, Pro lapse, withdrawal and privilege checks PASS");
  console.log("Project Credit SQL: entitlement, independent override precedence, lapse/leave and snapshot privacy, modern username/email/single accepts, atomic rollback, skip and replay, old API pending, gate-off withdrawal PASS");
 }finally{await db.close();}

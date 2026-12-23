@@ -132,9 +132,9 @@ try{
     await c.addCookies([{name:"sb-127-auth-token",value:session(jewish),url:base}]);
     const p=await c.newPage();p.setDefaultTimeout(18000);
     await p.goto(base+"/profile");
-    const section=p.getByRole("region",{name:"Publication Credit"});
-    await section.getByLabel("Credit",{exact:true}).fill("Approved Pen Name");
-    await section.getByRole("button",{name:"Save Credit",exact:true}).click();
+    const section=p.getByRole("button",{name:"About book credits"}).locator("../..");await section.locator("summary").click();
+    await section.getByLabel("Credit Name",{exact:true}).fill("Approved Pen Name");
+    await section.getByRole("button",{name:"Save credit",exact:true}).click();
     await p.waitForURL(/creditSaved=1/);assert.equal(credit,"Approved Pen Name");
     await p.goto(base+"/projects/search-fixture/export");
     await p.getByRole("button",{name:/^Credits/}).click();
@@ -163,7 +163,7 @@ try{
     credit="";allowUsername=false;revision++;
     const stale=p.waitForResponse(r=>r.url().endsWith("/export/pdf"));await p.getByRole("button",{name:"Build preview",exact:true}).click();
     assert.equal((await stale).status(),409);await p.getByRole("alert").filter({hasText:/approved this credit name or changed it/}).waitFor();
-    await p.goto(base+"/profile");assert.equal(await section.getByLabel("Credit",{exact:true}).inputValue(),"");
+    await p.goto(base+"/profile");await section.locator("summary").click();assert.equal(await section.getByLabel("Credit Name",{exact:true}).inputValue(),"");
     assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
     if(width===1280){
       const view=await browser.newContext({viewport:{width,height:860}});await view.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort());

@@ -6,6 +6,7 @@ import {decodeProjectBioVisibility} from "@/lib/project-member-bios";
 import {loadPublicationCredit,loadProjectCreditSettings} from "@/lib/publication-credit-data";
 import {PublicationCredit} from "./publication-credit";
 import {ProjectCreditChoices} from "./project-credit-choices";
+import { currentProjectResume } from "@/lib/project-resume";
 import { PageBackLink, pageBackTitleRowClass } from "@/app/components/page-back-link";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -15,6 +16,7 @@ import { Suspense } from "react";
 import { currentPrivacyPublication } from "@/lib/privacy-publication";
 import { decodeUsernameStatus, usernameExplanation } from "@/lib/username-status";
 import { parseAvatarSelection } from "@/lib/avatar-selection";
+import {defaultAvatar} from "@/lib/avatar-options";
 import { CollaborationName } from "./collaboration-name";
 import { PresetAvatarPicker } from "./preset-avatar-picker";
 import { currentUser } from "@/lib/supabase/server";
@@ -56,7 +58,7 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
     supabase.rpc("my_username_status"),
   ]);
   const [linkAvailable,ownLinks,workAvailable,ownPublications,totalsResult]=await Promise.all([supabase.rpc("link_share_available"),supabase.rpc("my_link_shares"),supabase.rpc("work_publication_available"),supabase.rpc("my_work_publications"),supabase.rpc("my_profile_contribution_totals")]);
-  const [credit,projectCredits,bioVisibilityResult,sectionResult,followCounts,bookstoreResult,customCapability]=await Promise.all([loadPublicationCredit(supabase),loadProjectCreditSettings(supabase),supabase.rpc("my_project_bio_visibility"),supabase.from("public_profile_drafts").select(profileSectionVisibilityColumns).eq("user_id",user.id).maybeSingle(),supabase.rpc("my_follow_counts"),supabase.from("public_profile_drafts").select("bookstore_url,show_bookstore_public").eq("user_id",user.id).maybeSingle(),supabase.rpc("profile_custom_avatar_capability")]);
+  const [credit,projectCredits,bioVisibilityResult,sectionResult,followCounts,bookstoreResult,customCapability,resume]=await Promise.all([loadPublicationCredit(supabase),loadProjectCreditSettings(supabase),supabase.rpc("my_project_bio_visibility"),supabase.from("public_profile_drafts").select(profileSectionVisibilityColumns).eq("user_id",user.id).maybeSingle(),supabase.rpc("my_follow_counts"),supabase.from("public_profile_drafts").select("bookstore_url,show_bookstore_public").eq("user_id",user.id).maybeSingle(),supabase.rpc("profile_custom_avatar_capability"),currentProjectResume()]);
   const bioVisibility=bioVisibilityResult.error?null:decodeProjectBioVisibility(bioVisibilityResult.data);
   const sectionMissing=!!sectionResult.error&&profileSectionVisibilityFields.some(([key])=>profileColumnUnavailable(sectionResult.error,key));
   const sectionVisibility=sectionResult.error?null:(sectionResult.data===null?emptyProfileSectionVisibility():readProfileSectionVisibility(sectionResult.data));
@@ -74,8 +76,8 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
     "project-credit-stale":"The choice could not be saved. Review current project membership and Pro eligibility.",
     "credit-invalid":"Choose a Credit name of up to 80 characters.",
     "credit-stale":"Your publication credit was not saved. Reload and review your current choice.",
-    "collaboration-name":"Choose a display name of 1–80 characters.",
-    "collaboration-stale":"Your display name was changed elsewhere. Reload and try again.",
+    "collaboration-name":"Choose a name of 1–80 characters.",
+    "collaboration-stale":"Your name was changed elsewhere. Reload and try again.",
     "username-invalid":"Choose a valid URL-safe username.",
     "username-pro":"Further username changes require Pro.",
     "username-cooldown":"Your username is not eligible to change yet.",
@@ -122,48 +124,52 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
     </header>
     {(linkAvailable.data===true||Array.isArray(ownLinks.data)&&ownLinks.data.length>0)&&<Link className={accountSecondaryButtonClass+" self-start"} href="/profile/shares">Manage share links</Link>}
     {(workAvailable.data===true||Array.isArray(ownPublications.data)&&ownPublications.data.length>0||!totalsResult.error&&decodeContributionTotals(totalsResult.data))&&<Link className={accountSecondaryButtonClass+" self-start"} href="/profile/publications">Published works and contribution totals</Link>}
-    {credit&&<PublicationCredit value={credit}/>}
-    {projectCredits&&<ProjectCreditChoices settings={projectCredits}/>}
     {query.projectCreditSaved==="1"&&<RedirectSuccessToast message="Project Credit saved." parameter="projectCreditSaved"/>}
     {query.creditSaved==="1"&&<RedirectSuccessToast message="Publication credit saved." parameter="creditSaved"/>}
-    {!identity.error&&identity.data&&Number.isSafeInteger(identity.data.collaboration_revision)&&<CollaborationName name={identity.data.collaboration_name} revision={String(identity.data.collaboration_revision)}/>}
-    {query.collaborationSaved==="1"&&<RedirectSuccessToast message="Display name saved." parameter="collaborationSaved"/>}
+    {query.collaborationSaved==="1"&&<RedirectSuccessToast message="Name saved." parameter="collaborationSaved"/>}
     {query.saved==="1" && <RedirectSuccessToast message="Profile saved." parameter="saved"/>}
     {query.unpublished==="1" && <RedirectSuccessToast message="Profile unpublished." parameter="unpublished"/>}
     {query.error && errors[query.error] && <StatusNotice tone="error">{errors[query.error]}</StatusNotice>}
     {!snapshot||!username ? <StatusNotice tone="warning">Your saved profile could not be loaded. Reload this page before editing; no changes were made.</StatusNotice> :
-      <ProfileForm projectBioAvailable={!!bioVisibility?.enabled} key={snapshot.revision} action={saveProfileDraft} unpublishAction={unpublishProfile} initial={d} projects={profileProjectList}>
-          <input type="hidden" name="profile_revision" value={snapshot.revision}/>
-          <details name="profile-panel" open={initialPanel==="identity"} className={`${section} group`}>
-            <summary className={summary}><UserRound aria-hidden="true" className="size-4 shrink-0" /> Public identity <SectionArrow/></summary>
-            <div className="grid min-w-0 gap-3 border-t border-border-subtle p-3 sm:p-4">
-            <div className="grid min-w-0 gap-3 sm:grid-cols-2">
-              <label className={label}>Public display name<input name="public_name" autoComplete="nickname" className={field} defaultValue={d.public_name} maxLength={80}/></label>
+      <ProfileForm projectBioAvailable={!!bioVisibility?.enabled} key={snapshot.revision} action={saveProfileDraft} unpublishAction={unpublishProfile} initial={{...d,avatar_style:d.show_avatar_public&&d.show_avatar_project?d.avatar_style??defaultAvatar:defaultAvatar,show_avatar_public:true,show_avatar_project:true,show_photo_public:false}} revision={snapshot.revision} projects={profileProjectList} identity={
+          <section aria-label="Profile identity" className="grid min-w-0 gap-3 rounded-2xl bg-md-surface-container p-3 sm:p-4">
+            <h2 className="flex items-center gap-2 text-sm font-semibold"><UserRound aria-hidden="true" className="size-4"/> Profile identity</h2>
+            <div className="grid min-w-0 grid-cols-[5.5rem_minmax(0,1fr)] items-start gap-3 sm:grid-cols-[6.5rem_minmax(0,1fr)]">
+              <PresetAvatarPicker initial={parseAvatarSelection(draftResult.data?.avatar_style)} customAvailable={!customCapability.error&&customCapability.data===true} publiclyVisible={draftResult.data?.show_avatar_public===true} projectVisible={draftResult.data?.show_avatar_project===true} revision={snapshot.revision}/>
+              <div className="grid min-w-0 gap-2">
+                {!identity.error&&identity.data&&Number.isSafeInteger(identity.data.collaboration_revision)&&<CollaborationName name={identity.data.collaboration_name} revision={String(identity.data.collaboration_revision)}/>}
+                {identity.error&&<StatusNotice tone="warning">Your name could not be loaded.</StatusNotice>}
+                <label className={label}>Status update<input name="status" form="profile-editor" className={field} defaultValue={d.status} maxLength={160}/></label>
+                <label className={label}>Bio<textarea name="bio" aria-label="Bio" form="profile-editor" className={`${field} py-2`} defaultValue={d.bio} maxLength={2000} rows={3}/></label>
+              </div>
+            </div>
               <label className={label}>Username
                 <span className="flex min-h-12 min-w-0 items-center rounded-lg border border-border-control bg-surface px-3 focus-within:ring-2 focus-within:ring-focus-ring">
                   <span aria-hidden="true" className="shrink-0 text-xs font-normal text-fg-secondary">{urlPrefix}</span>
-                  <input name="handle" aria-label="Username" aria-describedby={handleHint+" profile-username-eligibility"} className="min-w-0 flex-1 border-0 bg-transparent py-2 text-base text-fg-primary outline-none" defaultValue={d.handle??""} readOnly={!username.canChange} maxLength={30} placeholder="username" autoCapitalize="none"/>
+                  <input name="handle" form="profile-editor" aria-label="Username" aria-describedby={handleHint+" profile-username-eligibility"} className="min-w-0 flex-1 border-0 bg-transparent py-2 text-base text-fg-primary outline-none" defaultValue={d.handle??""} readOnly={!username.canChange} maxLength={30} placeholder="username" autoCapitalize="none"/>
                 </span>
                 <span id={handleHint} className="text-xs font-normal text-fg-secondary-elevated">Your profile address: {urlPrefix}{d.handle??"username"}</span>
                 <span id="profile-username-eligibility" className="text-xs text-fg-secondary-elevated">{usernameExplanation(username)}</span>
               </label>
-            </div>
-            <label className={label}>Bio<textarea name="bio" className={`${field} py-2`} defaultValue={d.bio} maxLength={2000} rows={3}/></label>
-            </div>
-          </details>
+              {(credit||projectCredits)&&<section aria-label="Name and book credits" className="grid min-w-0 gap-2 border-t border-border-subtle pt-3">
+                {credit&&<PublicationCredit key={credit.revision} value={credit} name={identity.data?.collaboration_name??null}/>}
+                {projectCredits&&<ProjectCreditChoices settings={projectCredits} activeProjectSlug={resume?.project.slug}/>}
+              </section>}
+          </section>}>
           <details name="profile-panel" open={initialPanel==="privacy"} className={`${section} group`}>
             <summary className={summary}><Shield aria-hidden="true" className="size-4 shrink-0" /> Privacy <SectionArrow/></summary>
             <div className="grid gap-1 border-t border-border-subtle p-3 sm:p-4">
             <label className={`${check} font-medium`}>{privacy && <input type="hidden" name="profile_privacy_version" value={privacy.version}/>}<input type="checkbox" name="published" defaultChecked={d.published}/> Publish profile</label>
             {hasDiscovery && <label className={check}><input type="checkbox" name="search_discoverable" defaultChecked={d.search_discoverable ?? false}/> Show my published profile in search</label>}
             <p className="text-sm text-fg-secondary-elevated">If published, anyone with the link can see your public fields. Saving applies these choices.</p>
+            <label className={label}>Published profile name<input name="public_name" autoComplete="nickname" className={field} defaultValue={d.public_name} maxLength={80}/><span className="text-xs text-fg-secondary">Name shown on your published profile, separate from your collaboration and book credit name.</span></label>
             {bioVisibility&&<input type="hidden" name="public_bio_present" value="1"/>}
             {bioVisibility&&!sectionVisibility&&<div className="grid gap-1"><ProfileVisibilitySwitch name="show_bio_public" label="Show bio on my public profile" checked={bioVisibility.publicVisible}/><p className="text-xs text-fg-secondary">This only applies if your profile is published.</p></div>}
             {sectionVisibility&&<fieldset className="mt-2 grid min-w-0 gap-0.5 border-t border-border-subtle pt-2">
               <legend className="text-xs font-semibold text-fg-secondary">Public profile details</legend>
               <p className="text-xs text-fg-secondary">Only the selected details appear after you publish. Relationship counts share totals, not individual identities.</p>
               <input type="hidden" name="profile_section_visibility_present" value="1"/>
-              {profileSectionVisibilityFields.map(([key,title])=><ProfileVisibilitySwitch key={key} name={key} label={key==="show_bio_public"?"Show bio on my public profile":title} checked={sectionVisibility[key]} grouped/>)}
+              {sectionVisibility.show_photo_public&&<input type="hidden" name="show_photo_public" value="1"/>}{profileSectionVisibilityFields.filter(([key])=>key!=="show_photo_public").map(([key,title])=><ProfileVisibilitySwitch key={key} name={key} label={key==="show_bio_public"?"Show bio on my public profile":title} checked={sectionVisibility[key]} grouped/>)}
             </fieldset>}
             {bioVisibility&&(bioVisibility.enabled||bioVisibility.visible)&&<div className="mt-2 grid gap-1 border-t border-border-subtle pt-2">
               <input type="hidden" name="project_bio_present" value="1"/>
@@ -177,14 +183,8 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
           <details name="profile-panel" id="profile-more" open={initialPanel==="details"} className={`${section} group`}>
             <summary className={summary}><Pencil aria-hidden="true" className="size-4 shrink-0" /> More profile details <SectionArrow /></summary>
             <div className="grid min-w-0 gap-3 border-t border-border-subtle px-3 py-3 sm:grid-cols-2 sm:px-4">
-              <label className={label}>Status update<input name="status" className={field} defaultValue={d.status} maxLength={160}/></label>
               <ProfileLanguageField initial={d.primary_language}/>
-              <PresetAvatarPicker initial={parseAvatarSelection(draftResult.data?.avatar_style)} customAvailable={!customCapability.error&&customCapability.data===true} hasImage={!!d.image_data} publiclyVisible={draftResult.data?.show_avatar_public===true} projectVisible={draftResult.data?.show_avatar_project===true}/>
-              <label className={`${label} sm:col-span-2`}>Profile image
-                <input name="image" type="file" accept="image/jpeg,image/png,image/webp" className={`${field} py-2`}/>
-                <span className="text-xs font-normal text-fg-secondary-elevated">JPEG, PNG, or WebP under 700 KB. Photo metadata is removed.</span>
-              </label>
-              {d.image_data && <label className={check}><input type="checkbox" name="remove_image"/> Remove image</label>}
+              {d.image_data && <label className={check}><input type="checkbox" name="remove_image"/> Remove previously saved photo</label>}
             </div>
           </details>
           <details name="profile-panel" open={initialPanel==="websites"} className={`${section} group`}>

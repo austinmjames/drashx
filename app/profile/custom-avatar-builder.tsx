@@ -33,7 +33,7 @@ function ColorChip({recipe:r,field}:{recipe:CustomAvatarRecipe;field:CustomAvata
   className="dx-profile-avatar dx-custom-avatar inline-flex size-8 items-center justify-center rounded-full border border-border-control"
   style={{backgroundColor:`var(${token})`}}/>;
 }
-export function CustomAvatarBuilder({initial,onApply,onDismiss}:{initial:CustomAvatarRecipe;onApply:(recipe:CustomAvatarRecipe)=>void;onDismiss:()=>void}){
+export function CustomAvatarBuilder({initial,onApply,onDismiss,saving=false,error=""}:{initial:CustomAvatarRecipe;onApply:(recipe:CustomAvatarRecipe)=>void|Promise<void>;onDismiss:()=>void;saving?:boolean;error?:string}){
  const [recipe,setRecipe]=useState(initial);
  const [category,setCategory]=useState<Category>("basic");
  const dialog=useRef<HTMLDialogElement>(null),tabs=useRef<Array<HTMLButtonElement|null>>([]),panel=useRef<HTMLDivElement>(null);
@@ -44,10 +44,11 @@ export function CustomAvatarBuilder({initial,onApply,onDismiss}:{initial:CustomA
  useEffect(()=>{const el=dialog.current;if(el&&!el.open)el.showModal();title.current?.focus({preventScroll:true});return()=>{if(el?.open)el.close();};},[]);
  useEffect(()=>{panel.current?.scrollTo({top:0});tabs.current[selected]?.scrollIntoView({block:"nearest",inline:"nearest"});},[selected]);
  async function dismiss(trigger?:HTMLElement|null){
+  if(saving)return;
   if(dirty&&!await confirm({title:"Discard avatar changes?",description:"Your unsaved avatar adjustments will be lost. Your current profile avatar remains unchanged.",action:"Discard changes",destructive:true},trigger))return;
   dialog.current?.close();onDismiss();
  }
- function apply(){dialog.current?.close();onApply(recipe);}
+ function apply(){if(!saving)void onApply(recipe);}
  function keyNav(event:KeyboardEvent<HTMLButtonElement>,index:number){
   const rtl=getComputedStyle(event.currentTarget).direction==="rtl";
   const delta=event.key==="ArrowRight"?(rtl?-1:1):event.key==="ArrowLeft"?(rtl?1:-1):0;
@@ -59,14 +60,14 @@ export function CustomAvatarBuilder({initial,onApply,onDismiss}:{initial:CustomA
    onCancel={event=>{event.preventDefault();event.stopPropagation();void dismiss();}} onClick={event=>{if(event.target===event.currentTarget){const r=event.currentTarget.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)void dismiss();}}}>
   <div className="flex max-h-[calc(100dvh-1rem)] min-w-0 flex-col">
    <header className="flex shrink-0 items-center justify-between gap-2 px-3 py-2 sm:px-4">
-    <div className="min-w-0"><h2 ref={title} tabIndex={-1} id={`${id}-title`} className="text-lg font-semibold outline-none">Custom avatar builder</h2><p id={`${id}-description`} className="text-xs text-fg-secondary">Illustrated styling, not personal identity information.</p></div>
-    <button type="button" aria-label="Close custom avatar builder" onClick={event=>void dismiss(event.currentTarget)} className="grid size-11 shrink-0 place-items-center rounded-full hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><X aria-hidden="true" className="size-5"/></button>
+    <div className="min-w-0"><h2 ref={title} tabIndex={-1} id={`${id}-title`} className="text-lg font-semibold outline-none">Custom avatar builder</h2><p id={`${id}-description`} className="text-xs text-fg-secondary">Choose a look. Your avatar is visible wherever your identity is shown.</p></div>
+    <button type="button" disabled={saving} aria-label="Close custom avatar builder" onClick={event=>void dismiss(event.currentTarget)} className="grid size-11 shrink-0 place-items-center rounded-full hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><X aria-hidden="true" className="size-5"/></button>
    </header>
    <section data-avatar-sticky-preview className="grid shrink-0 justify-items-center gap-1 border-t border-border-subtle bg-md-surface-container px-3 py-2">
     <div aria-label="Live avatar preview" role="img"><CustomAvatarArt recipe={recipe} className="size-28 sm:size-36"/></div>
     <div className="flex flex-wrap justify-center gap-1">
-     <button type="button" onClick={()=>setRecipe(previous=>randomCustomAvatar(previous))} className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 text-sm font-medium text-md-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><Dice5 className="size-4" aria-hidden="true"/>Randomize</button>
-     <button type="button" onClick={()=>setRecipe(defaultCustomAvatar)} className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 text-sm font-medium text-fg-secondary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><RotateCcw className="size-4" aria-hidden="true"/>Reset</button>
+     <button type="button" disabled={saving} onClick={()=>setRecipe(previous=>randomCustomAvatar(previous))} className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 text-sm font-medium text-md-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><Dice5 className="size-4" aria-hidden="true"/>Randomize</button>
+     <button type="button" disabled={saving} onClick={()=>setRecipe(defaultCustomAvatar)} className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 text-sm font-medium text-fg-secondary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><RotateCcw className="size-4" aria-hidden="true"/>Reset</button>
     </div>
    </section>
    <div role="tablist" aria-label="Avatar categories" className="dx-scroll flex shrink-0 gap-1 overflow-x-auto border-y border-border-subtle bg-md-dialog px-2 py-1">
@@ -81,7 +82,7 @@ export function CustomAvatarBuilder({initial,onApply,onDismiss}:{initial:CustomA
       <div role="group" aria-labelledby={`${id}-${field}-label`} className="dx-scroll flex min-w-0 gap-2 overflow-x-auto pb-1">
        {customAvatarOptions[field].map(value=>{
         const choice={...recipe,[field]:value},active=recipe[field]===value;
-        return <button key={value} type="button" aria-pressed={active} onClick={()=>setRecipe(choice)}
+        return <button key={value} type="button" aria-pressed={active} disabled={saving} onClick={()=>setRecipe(choice)}
          className="relative inline-flex min-h-11 w-24 shrink-0 flex-col items-center justify-center gap-1 rounded-xl border border-border-subtle p-2 text-center text-xs leading-tight text-fg-secondary aria-pressed:border-md-primary aria-pressed:bg-md-secondary-container aria-pressed:text-fg-primary focus-visible:outline-2 focus-visible:outline-focus-ring">
           {colorTokens[field]?<ColorChip recipe={choice} field={field}/>:<CustomAvatarArt recipe={choice} className="size-12"/>}
           <span className="wrap-anywhere">{customAvatarLabel(value)}</span>
@@ -93,9 +94,9 @@ export function CustomAvatarBuilder({initial,onApply,onDismiss}:{initial:CustomA
     </section>)}
    </div>
    <footer className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-border-subtle bg-md-dialog p-3">
-    <p className="basis-full text-xs text-fg-secondary">Apply the recipe, then save your profile to keep it.</p>
-    <button type="button" onClick={event=>void dismiss(event.currentTarget)} className={accountSecondaryButtonClass}>Cancel</button>
-    <button type="button" onClick={apply} className={accountButtonClass}>Apply avatar</button>
+    {error&&<p role="alert" className="basis-full text-xs text-status-error">{error}</p>}<p className="basis-full text-xs text-fg-secondary">Apply to save this avatar for your profile and collaborators.</p>
+    <button type="button" disabled={saving} onClick={event=>void dismiss(event.currentTarget)} className={accountSecondaryButtonClass}>Cancel</button>
+    <button type="button" disabled={saving} aria-busy={saving} onClick={apply} className={accountButtonClass}>{saving?"Saving…":"Apply & save avatar"}</button>
    </footer>
   </div>
   {confirmationDialog}
