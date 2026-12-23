@@ -1,5 +1,6 @@
 "use server";
 
+import { optedInReferral, referralCode } from "@/lib/account-referrals";
 import { redirect } from "next/navigation";
 import { destinationAfterSignIn, recordCurrentLegalAcceptance } from "@/lib/legal-gate";
 import { agreedToLegal, legalAgreementIsCurrent, legalAcceptanceMetadata, pathAfterAcceptance } from "@/lib/legal";
@@ -49,6 +50,9 @@ export async function registerAttempt(formData: FormData): Promise<SignupResult 
   if(avatarValue&& !avatar)return {kind:"avatar"};
 
   const accepted = legalAcceptanceMetadata(undefined, documents);
+  const requestedReferral=optedInReferral(formData);
+  const referralGate=requestedReferral?await supabase.rpc("account_referrals_available"):null;
+  const signupReferral=referralGate?.data===true&&!referralGate.error?requestedReferral:null;
   const origin = await requestOrigin();
   const { data, error } = await supabase.auth.signUp({
     email,
@@ -60,6 +64,7 @@ export async function registerAttempt(formData: FormData): Promise<SignupResult 
         ...profileSignupData(name.name),
         collaboration_name:displayName,
         ...(avatar?{collaboration_avatar:avatar}:{}),
+        ...(signupReferral?{drashx_signup_referral_code:signupReferral}:{}),
       },
     },
   });
@@ -81,6 +86,7 @@ export async function register(formData: FormData) {
   const next = signupNextPath(pathAfterAcceptance(String(formData.get("next") ?? "")));
   if (result.kind === "navigate") redirect(result.href);
   const params = new URLSearchParams({ next, error: result.kind === "cooldown" ? "throttle" : result.kind });
+  const referral=referralCode(formData.get("referral_code"));if(referral)params.set("referral",referral);
   redirect(`/register?${params}`);
 }
 

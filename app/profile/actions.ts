@@ -11,7 +11,8 @@ import { currentUser } from "@/lib/supabase/server";
 import { languageLabel, profileTradition } from "@/lib/profile-options";
 import { currentPrivacyPublication, legacyPrivacyVersion } from "@/lib/privacy-publication";
 import { profilePublicationIntent, matchesPublicationChoice, profileColumnUnavailable } from "@/lib/profile-publication-intent.mjs";
-import {parseAvatarSelection} from "@/lib/avatar-selection";
+import {parseAvatarSelection,isCustomAvatar} from "@/lib/avatar-selection";
+import {sanitizeCustomAvatar} from "@/lib/custom-avatar";
 import { httpsProfileUrl, interestKeys } from "@/lib/public-profile";
 
 const fail = (code:string):never => redirect("/profile?error="+code);
@@ -173,8 +174,9 @@ export async function saveAvatarChoice(raw:unknown,revision:string):Promise<{ok:
   const {supabase,user}=await currentUser();
   const failure=(message:string)=>({ok:false as const,message});
   if(!supabase||!user)return failure("Sign in before editing your avatar.");
-  const avatar=parseAvatarSelection(raw);
-  if(raw!==null&&!avatar)return failure("Choose a valid avatar.");
+  const parsedAvatar=parseAvatarSelection(raw);
+  if(raw!==null&&!parsedAvatar)return failure("Choose a valid avatar.");
+  const avatar=isCustomAvatar(parsedAvatar)?sanitizeCustomAvatar(parsedAvatar):parsedAvatar;
   const current=await supabase.from("public_profile_drafts").select("handle,updated_at")
     .eq("user_id",user.id).maybeSingle();
   if(current.error)return failure("The profile could not be loaded. Try again.");

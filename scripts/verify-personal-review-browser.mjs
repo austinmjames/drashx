@@ -26,7 +26,10 @@ const legacy=documentBySlug("privacy");
 const privacy={...legacy,version:notice.version,publishedAt:notice.publishedAt,title:notice.title,sections:legacy.sections.map(x=>x.heading==="Cookies and analytics"?{...x,paragraphs:["A Supabase cookie is necessary to keep you signed in.",disclosure]}:x)};
 await db.exec(await readFile("supabase/tests/auth_stub.sql","utf8"));
 if(process.env.DRASHX_PUBLIC_PROJECT_FIXTURE==="1")await db.exec("alter table auth.users add column email_confirmed_at timestamptz");
-const discussionFixture=process.env.DRASHX_PROJECT_DISCUSSION_FIXTURE==="1";
+const referralCommunityFixture=process.env.DRASHX_REFERRAL_COMMUNITY_FIXTURE==="1";
+const discussionFixture=process.env.DRASHX_PROJECT_DISCUSSION_FIXTURE==="1"||referralCommunityFixture;
+const referralFixture=process.env.DRASHX_REFERRAL_FIXTURE==="1"||referralCommunityFixture;
+if(referralFixture)await db.exec("alter table auth.users add column if not exists email text unique,add column if not exists email_confirmed_at timestamptz,add column if not exists created_at timestamptz default now()");
 const directInviteFixture=process.env.DRASHX_DIRECT_INVITE_FIXTURE==="1";
 const directInviteDisabledFixture=process.env.DRASHX_DIRECT_INVITE_DISABLED_FIXTURE==="1";
 const directInviteLegacyFixture=process.env.DRASHX_DIRECT_INVITE_LEGACY_FIXTURE==="1";
@@ -65,7 +68,7 @@ const managerFixture=process.env.DRASHX_BOOK_CREDIT_MANAGER_FIXTURE==="1";
 const creditPreferencesFixture=process.env.DRASHX_CREDIT_PREFERENCES_FIXTURE==="1"||managerFixture;
 const projectCreditInviteFixture=(singleUseFixture||pendingAccessFixture||directInviteFixture)&&process.env.DRASHX_PROJECT_CREDIT_INVITE_FIXTURE==="1";
 const invitationAuthFixture=directInviteFixture||directInviteDisabledFixture||directInviteLegacyFixture||pendingAccessFixture||pendingAccessDisabledFixture||pendingAccessLegacyFixture||singleUseFixture||singleUseDisabledFixture||singleUseLegacyFixture;
-if(researchExportFixture||discussionFixture||integratedProfileFixture||creditPreferencesFixture||invitationAuthFixture||projectBioFixture||profileSectionsFixture||portfolioFixture||customAvatarFixture||customAvatarGateOffFixture||sectionLanguageFixture||sectionLanguageLegacyFixture)await db.exec("alter table auth.users add column if not exists email text unique,add column if not exists email_confirmed_at timestamptz");
+if(referralFixture||researchExportFixture||discussionFixture||integratedProfileFixture||creditPreferencesFixture||invitationAuthFixture||projectBioFixture||profileSectionsFixture||portfolioFixture||customAvatarFixture||customAvatarGateOffFixture||sectionLanguageFixture||sectionLanguageLegacyFixture)await db.exec("alter table auth.users add column if not exists email text unique,add column if not exists email_confirmed_at timestamptz");
 if(integratedProfileFixture||creditPreferencesFixture||projectCreditInviteFixture||articleLimitFixture||articleLimitGateOffFixture||articleLimitLegacyFixture)await db.exec("alter table auth.users add column if not exists raw_app_meta_data jsonb default '{}'::jsonb");
 const articleMentionLegacyFixture=process.env.DRASHX_ARTICLE_MENTION_LEGACY_FIXTURE==="1";
 const articleMentionGateOffFixture=process.env.DRASHX_ARTICLE_MENTION_GATE_OFF_FIXTURE==="1";
@@ -143,12 +146,13 @@ if(packaged){
 }
 await db.query("insert into public.legal_documents(slug,version,published_at,title,body,requires_acceptance) values('privacy',$1,$2,$3,$4,true)",[privacy.version,privacy.publishedAt,privacy.title,documentBody(privacy)]);
 for(let i=0;i<ids.length;i++){
- if(researchExportFixture||discussionFixture||integratedProfileFixture||creditPreferencesFixture||invitationAuthFixture||projectBioFixture||profileSectionsFixture||portfolioFixture||customAvatarFixture||customAvatarGateOffFixture||sectionLanguageFixture||sectionLanguageLegacyFixture)await db.query("insert into auth.users(id,email,email_confirmed_at) values($1,$2,now())",[ids[i],users.get(ids[i]).email]);
+ if(referralFixture||researchExportFixture||discussionFixture||integratedProfileFixture||creditPreferencesFixture||invitationAuthFixture||projectBioFixture||profileSectionsFixture||portfolioFixture||customAvatarFixture||customAvatarGateOffFixture||sectionLanguageFixture||sectionLanguageLegacyFixture)await db.query("insert into auth.users(id,email,email_confirmed_at) values($1,$2,now())",[ids[i],users.get(ids[i]).email]);
  else await db.query("insert into auth.users(id) values($1)",[ids[i]]);
  await db.query("insert into public.profiles(id,full_name,details_prompted_at) values($1,$2,now()) on conflict(id) do update set full_name=excluded.full_name,details_prompted_at=now()",[ids[i],names[i]]);
  await db.query("insert into public.legal_acceptances(user_id,slug,version) select $1,slug,version from public.legal_documents where requires_acceptance",[ids[i]]);
 }
 if(publicProjectFixture)await db.exec("update auth.users set email_confirmed_at=now()");
+if(referralFixture)await db.exec("update private.referral_controls set enabled=true;update auth.users set created_at=now()-interval '7 days'");
 // Actual isolated PostgreSQL rows, API adapter executes with the same authenticated role/RLS.
 const q=async(sql,args=[]) => (await db.query(sql,args)).rows;
 const first=async(sql,args=[]) => (await q(sql,args))[0];
@@ -224,6 +228,8 @@ async function actor(id,fn){await db.exec("begin");try{await db.exec(id?"set loc
 const rows=q;
 let checkedTranslationWrites=0,legacyTranslationWrites=0;
 const eq=(url,key)=>url.searchParams.get(key)?.startsWith("eq.")?url.searchParams.get(key).slice(3):null;
+const referralConfirmationTokens=new Map();
+const fixtureAuthSession=id=>({access_token:[enc({alg:"HS256"}),enc({sub:id,exp:Math.floor(Date.now()/1000)+3600}),"fixture"].join("."),refresh_token:"fixture",expires_in:3600,token_type:"bearer",user:users.get(id)});
 const api=createServer(async(req,res)=>{
  const url=new URL(req.url,"http://localhost"),name=url.pathname.split("/").at(-1);
  let id;try{id=JSON.parse(Buffer.from(req.headers.authorization.split(".")[1],"base64url")).sub;if(!users.has(id))id=null;}catch{}
@@ -246,9 +252,35 @@ const api=createServer(async(req,res)=>{
   if(oldThreadSchema&&name==="commentaries"&&url.searchParams.get("select")?.includes("reply_to_id"))return send({code:"42703",message:"thread column unavailable"},400);
   if(oldSchema&&name==="commentaries"&&url.searchParams.get("select")?.includes("mention_targets"))return send({code:"42703",message:"mention column unavailable"},400);
   const chunks=[];for await(const chunk of req)chunks.push(chunk);const info=chunks.length?JSON.parse(Buffer.concat(chunks)):{};
+  if(referralCommunityFixture&&name==="verify"){
+   const pending=referralConfirmationTokens.get(info.token_hash);
+   if(!pending||pending.used)return send({code:"otp_expired",message:"Fixture confirmation expired"},400);
+   pending.used=true;
+   await serial(async()=>{await q("update auth.users set email_confirmed_at=now() where id=$1",[pending.id]);await q("update public.profiles set details_prompted_at=now() where id=$1",[pending.id]);});
+   return send(fixtureAuthSession(pending.id));
+  }
+  if(referralCommunityFixture&&name==="token"&&url.searchParams.get("grant_type")==="password"){
+   const match=[...users.values()].find(u=>u.email===info.email);
+   if(!match||info.password!=="fixture-password")return send({code:"invalid_credentials",message:"Invalid fixture credentials"},400);
+   return send(fixtureAuthSession(match.id));
+  }
+  if(referralFixture&&name==="signup"){
+   const userId=crypto.randomUUID(),metadata=info.data??{};
+   const fixtureUser={id:userId,email:info.email,aud:"authenticated",role:"authenticated",created_at:new Date().toISOString(),app_metadata:{},user_metadata:metadata};
+   await serial(async()=>{await q("insert into auth.users(id,email,email_confirmed_at,raw_user_meta_data) values($1,$2,case when $4 then null else now() end,$3::jsonb)",[userId,info.email,JSON.stringify(metadata),referralCommunityFixture]);if(!referralCommunityFixture)await q("insert into public.legal_acceptances(user_id,slug,version) select $1,slug,version from public.legal_documents where requires_acceptance",[userId]);});
+   if(referralCommunityFixture){users.set(userId,fixtureUser);referralConfirmationTokens.set(userId,{id:userId,used:false,redirect:url.searchParams.get("redirect_to")});}
+   return send(fixtureUser);
+  }
   if(reviewFeedbackFixture&&["review_filtered_page","review_branch_filtered_page"].includes(name)){if(reviewFeedbackDelay)await sleep(reviewFeedbackDelay);if(reviewFeedbackFailure){reviewFeedbackFailure=false;return send({message:"Synthetic temporary failure",code:"XX000"},500);}}
   const response=await serial(()=>actor(id,async()=>{
+    if(referralFixture&&name==="account_referrals_available")return (await first("select public.account_referrals_available() data")).data;
+    if(referralFixture&&name==="my_account_referrals")return (await first("select public.my_account_referrals() data")).data;
+    if(referralFixture&&name==="create_my_referral_code")return (await first("select public.create_my_referral_code() data")).data;
+    if(referralFixture&&name==="claim_my_referral_prompt")return (await first("select public.claim_my_referral_prompt() data")).data;
+    if(referralFixture&&name==="dismiss_my_referral_prompt")return (await first("select public.dismiss_my_referral_prompt($1) data",[info.p_claim])).data;
+    if(referralFixture&&name==="collaboration_identity_available")return (await first("select public.collaboration_identity_available() data")).data;
     if(name==="legal_documents")return rows("select slug,version,published_at,title,body,requires_acceptance from public.legal_documents where slug='privacy' order by published_at desc,version desc limit 2");
+    if(referralCommunityFixture&&name==="legal_acceptances"&&req.method==="POST"){for(const row of (Array.isArray(info)?info:[info]))await q("insert into public.legal_acceptances(user_id,slug,version,accepted_at) values($1,$2,$3,$4) on conflict do nothing",[row.user_id,row.slug,row.version,row.accepted_at]);return null;}
     if(name==="legal_acceptances")return rows("select slug,version from public.legal_acceptances where ($1::text is null or slug=$1) and ($2::text is null or version=$2)",[eq(url,"slug"),eq(url,"version")]);
     if(name==="project_badges"){
       if(projectDetailsFixture&&req.method==="POST"){
@@ -495,14 +527,83 @@ const api=createServer(async(req,res)=>{
   }));return send(response);
  }catch(error){console.error("Fixture API",name,error.code,error.message);return send({code:error.code??"XX000",message:error.message,details:error.detail??null},error.code==="42501"?403:400);}
 });
-const port=process.env.DRASHX_TEST_PORT??"4568",apiPort=Number(process.env.DRASHX_TEST_API_PORT??"4567"),base="http://127.0.0.1:"+port;api.listen(apiPort,"127.0.0.1");await once(api,"listening");
+const port=process.env.DRASHX_TEST_PORT??"4568",apiPort=Number(process.env.DRASHX_TEST_API_PORT??"4567"),base=(referralCommunityFixture?"http://localhost:":"http://127.0.0.1:")+port;api.listen(apiPort,"127.0.0.1");await once(api,"listening");
 const app=spawn(process.execPath,["node_modules/next/dist/bin/next",process.env.DRASHX_TEST_START??"start","-H","127.0.0.1","-p",port],{env:{...process.env,NEXT_TELEMETRY_DISABLED:"1",DRASHX_IDENTITY_CARDS_ENABLED:identityCardFixture||integratedProfileFixture?"1":"0",DRASHX_NESTED_REPLIES_ENABLED:identityCardFixture||nestedFixture||articleThreadFixture||activityFixture||articleMentionFixture||articleMentionLegacyFixture||articleMentionGateOffFixture||blockFixture||blockGateOffFixture||filterFixture||filterGateOffFixture||gateDisabledFixture||branchFixture?"1":"0",DRASHX_PUBLIC_METRICS_ENABLED:"0",NEXT_PUBLIC_SUPABASE_URL:"http://127.0.0.1:"+apiPort,NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:"fixture"},stdio:["ignore","inherit","inherit"]});
 let browser;
 try{
  let ready=false;for(let i=0;i<60&&!ready;i++){try{ready=(await fetch(base+"/login",{signal:AbortSignal.timeout(3000)})).ok;}catch{await sleep(200);}}assert(ready);
  browser=await chromium.launch(process.env.DRASHX_CHROMIUM_PATH||translationFamilyFixture&&process.env.DRASHX_FAMILY_CHROMIUM||projectTimelineFixture&&process.env.DRASHX_TIMELINE_CHROMIUM?{executablePath:process.env.DRASHX_CHROMIUM_PATH||process.env.DRASHX_FAMILY_CHROMIUM||process.env.DRASHX_TIMELINE_CHROMIUM,args:["--no-sandbox","--disable-gpu","--disable-dev-shm-usage"]}:{executablePath:await bundled.executablePath(),args:process.env.DRASHX_TEST_DISABLE_GPU==="1"?["--no-sandbox","--disable-dev-shm-usage","--disable-gpu"]:bundled.args});
- const make=async(id,width)=>{const ctx=await browser.newContext({viewport:{width,height:860},isMobile:width<768,hasTouch:width<768});await ctx.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort());if(id)await ctx.addCookies([{name:"sb-127-auth-token",value:session(id),url:base}]);return ctx;};
- if(discussionFixture){
+ const make=async(id,width)=>{const ctx=await browser.newContext({viewport:{width,height:860},isMobile:width<768,hasTouch:width<768});await ctx.route("**/*",r=>{const target=new URL(r.request().url());if(target.origin===base)return r.continue();return r.abort();});if(id)await ctx.addCookies([{name:"sb-127-auth-token",value:session(id),url:base}]);return ctx;};
+ if(referralCommunityFixture){
+  const publicPath=base+"/published-projects/"+discussionPublicId;
+  const post=await serial(async()=>{assert.equal((await actor(owner,()=>first("select public.set_project_announcement($1,null,0,'publish','Referral compatibility','Public update') data",[project.id]))).data,true);return first("select id from private.project_announcements where project_id=$1 and title='Referral compatibility'",[project.id]);});
+  const parent=crypto.randomUUID();
+  await serial(async()=>assert.equal((await actor(owner,()=>first("select public.set_project_announcement_comment_reply($1,$2,$3,0,'create','Parent comment',true,null) data",[discussionPublicId,post.id,parent]))).data,true));
+  const ref=await serial(async()=>(await actor(owner,()=>first("select public.create_my_referral_code() data"))).data);
+  const count=()=>serial(()=>first("select count(*)::int n from private.account_referral_attribution where referrer_id=$1",[owner]).then(r=>r.n));
+  for(const width of [320,390,768,1280]){
+   for(const mode of ["follow","reply"]){
+    const before=await count(),ctx=await make(null,width),p=await ctx.newPage();p.setDefaultTimeout(30000);
+    await p.goto(base+"/register?referral="+ref);await p.getByLabel("Referral code",{exact:true}).waitFor();await p.waitForFunction(()=>!!sessionStorage.getItem("dx-signup-referral-prefill-v1"));
+    await p.goto(publicPath+(mode==="reply"?"?discussion="+post.id:""));
+    if(mode==="follow")await p.getByRole("button",{name:"Follow project",exact:true}).click();else await p.locator('[data-announcement-discussion="'+post.id+'"]').getByRole("button",{name:/Reply to Reader/}).click();
+    await p.waitForURL(url=>url.pathname==="/register");const next=new URL(p.url()).searchParams.get("next");
+    assert(next.startsWith("/community-intent?nonce="));
+    await p.getByLabel("Referral code",{exact:true}).waitFor();assert.equal(await p.getByLabel("Referral code",{exact:true}).inputValue(),ref);
+    const consent=p.getByRole("checkbox",{name:/Include this referral/});assert.equal(await consent.isChecked(),false);await consent.check();
+    const email="compatible-"+mode+"-"+width+"@example.test";
+    await p.getByLabel("Private account name",{exact:true}).fill("Compatibility Guest");await p.getByLabel("Collaboration display name",{exact:true}).fill("Guest");
+    await p.getByLabel("Email",{exact:true}).fill(email);await p.getByLabel("Password",{exact:true}).fill("fixture-password");await p.getByRole("checkbox",{name:/I agree/}).check();
+    await p.getByRole("button",{name:"Create account",exact:true}).click();await p.waitForURL(url=>url.pathname==="/register/check-email");
+    assert.equal(await count(),before+1);assert.equal(await p.evaluate(()=>sessionStorage.getItem("dx-signup-referral-prefill-v1")),null);
+    const user=[...users.values()].find(u=>u.email===email),confirmation=referralConfirmationTokens.get(user.id);assert(confirmation.redirect);assert.equal(new URL(confirmation.redirect).searchParams.get("next"),next);
+    const confirmPath=base+"/auth/confirm?"+new URLSearchParams({token_hash:user.id,type:"email",next});await p.goto(confirmPath);
+    await p.waitForURL(url=>url.pathname==="/legal/accept");assert.equal((await serial(()=>first("select count(*)::int n from private.project_followers where user_id=$1",[user.id]))).n,0);
+    try{await p.getByRole("checkbox",{name:/I agree/}).check({timeout:5000});}catch(error){console.log("LEGAL DIAGNOSTIC",p.url(),(await p.locator("body").innerText()).slice(0,1800),(await ctx.cookies()).map(x=>({name:x.name,domain:x.domain,path:x.path})));throw error;}await p.getByRole("button",{name:"Accept terms",exact:true}).click();
+    if(mode==="follow"){await p.getByRole("button",{name:"Unfollow",exact:true}).waitFor();assert.equal((await serial(()=>first("select count(*)::int n from private.project_followers where user_id=$1",[user.id]))).n,1);}
+    else{const discussion=p.locator('[data-announcement-discussion="'+post.id+'"]');await discussion.getByLabel("Write a public reply",{exact:true}).waitFor();assert.equal(await discussion.getByLabel("Write a public reply",{exact:true}).inputValue(),"");await discussion.getByText("Reply to Reader",{exact:true}).waitFor();assert.equal((await serial(()=>first("select count(*)::int n from private.project_announcement_comments where author_id=$1",[user.id]))).n,0);}
+    await p.goto(confirmPath);await p.waitForURL(url=>url.pathname==="/login"&&url.searchParams.get("error")==="confirm-failed");assert.equal(await count(),before+1);
+    await ctx.close();
+   }
+   const before=await count(),existing=await make(null,width),e=await existing.newPage();e.setDefaultTimeout(30000);
+   await e.goto(base+"/register?referral="+ref);await e.waitForFunction(()=>!!sessionStorage.getItem("dx-signup-referral-prefill-v1"));await e.goto(publicPath);await e.getByRole("button",{name:"Follow project",exact:true}).click();await e.waitForURL(url=>url.pathname==="/register");
+   await e.getByRole("link",{name:/Already registered/}).click();await e.waitForURL(url=>url.pathname==="/login");await e.getByRole("heading",{name:"Log in",exact:true}).waitFor();const loginForm=e.locator("form").filter({has:e.getByRole("button",{name:"Log in",exact:true})});await loginForm.getByLabel("Email",{exact:true}).fill(users.get(viewer).email);await loginForm.getByLabel("Password",{exact:true}).fill("fixture-password");await loginForm.getByRole("button",{name:"Log in",exact:true}).click();await e.getByRole("button",{name:"Unfollow",exact:true}).waitFor();
+   assert.equal(await count(),before);assert.equal(await e.evaluate(()=>sessionStorage.getItem("dx-signup-referral-prefill-v1")),null);await existing.close();
+   console.log(width,"Referral arrived before public Follow/Reply, explicit signup attribution, actual synthetic email confirmation and legal gate, one action, no automatic reply, confirmation replay, existing login no attribution PASS");
+  }
+ }else if(referralFixture){
+  for(const width of [320,390,768,1280]){
+   await serial(async()=>{await q("delete from private.account_referral_prompt_state");await q("delete from private.account_referral_codes");await q("delete from private.account_referral_attribution");await q("update private.referral_controls set reward_enabled=false,prompt_enabled=false");});
+   const context=await make(owner,width),page=await context.newPage();page.setDefaultTimeout(30000);await context.grantPermissions(["clipboard-read","clipboard-write"],{origin:base});
+   await page.emulateMedia({colorScheme:width===390||width===1280?"dark":"light"});
+   await page.goto(base+"/settings");const card=page.getByRole("region",{name:"Referrals",exact:true});await card.waitFor();
+   await card.getByRole("button",{name:"Create referral link",exact:true}).click();
+   const input=card.getByLabel("Your referral code");await input.waitFor();const code=await input.inputValue();assert.match(code,/^[a-f0-9]{32}$/);await card.getByRole("button",{name:"Copy referral link",exact:true}).click();await page.waitForFunction(async expected=>await navigator.clipboard.readText()===expected,base+"/register?referral="+code);
+   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+   await page.reload();assert.equal(await card.getByLabel("Your referral code").inputValue(),code);
+   const guest=await make(null,width),r=await guest.newPage();r.setDefaultTimeout(30000);
+   await r.goto(base+"/register?referral="+code);await r.getByLabel("Referral code",{exact:true}).waitFor();assert.equal(await r.getByLabel("Referral code",{exact:true}).inputValue(),code);
+   const consent=r.getByRole("checkbox",{name:/Include this referral/});assert.equal(await consent.isChecked(),false);
+   await r.getByLabel("Private account name",{exact:true}).fill("Synthetic Guest");await r.getByLabel("Collaboration display name",{exact:true}).fill("Guest");
+   await r.getByLabel("Email",{exact:true}).fill("guest-"+width+"@example.test");await r.getByLabel("Password",{exact:true}).fill("fixture-password");
+   await consent.check();await r.getByRole("checkbox",{name:/I agree/}).check();await r.getByRole("button",{name:"Create account",exact:true}).click();
+   await r.waitForURL(url=>url.pathname==="/register/check-email");
+   assert.equal((await serial(()=>first("select count(*)::int n from private.account_referral_attribution where referrer_id=$1",[owner]))).n,1);
+   await r.goto(base+"/register?referral="+code);await r.getByLabel("Private account name",{exact:true}).fill("Opt-out Fixture");await r.getByLabel("Collaboration display name",{exact:true}).fill("Opt-out");
+   await r.getByLabel("Email",{exact:true}).fill("optout-"+width+"@example.test");await r.getByLabel("Password",{exact:true}).fill("fixture-password");await r.getByRole("checkbox",{name:/I agree/}).check();await r.getByRole("button",{name:"Create account",exact:true}).click();await r.waitForURL(url=>url.pathname==="/register/check-email");
+   assert.equal((await serial(()=>first("select count(*)::int n from private.account_referral_attribution where referrer_id=$1",[owner]))).n,1,"Unchecked consent does not attribute signup");
+   await page.reload();await card.getByText("1",{exact:true}).waitFor();assert.equal(await card.getByText("0",{exact:true}).count(),1);
+   assert.equal(await page.getByRole("dialog").count(),0,"No prompt until separate explicit rollout");
+   await serial(()=>q("update private.referral_controls set reward_enabled=true,prompt_enabled=true"));
+   await page.reload();const modal=page.getByRole("dialog",{name:"Refer a friend and get a month of Pro free!"});await modal.waitFor();
+   await modal.getByRole("button",{name:"Copy referral link",exact:true}).click();await modal.getByRole("status").filter({hasText:"Referral link copied."}).waitFor();await modal.getByRole("button",{name:"Not now",exact:true}).click();await modal.waitFor({state:"hidden"});
+   await page.reload();await card.waitFor();await sleep(550);assert.equal(await modal.count(),0);
+   const secondContext=await make(owner,width),secondPage=await secondContext.newPage();await secondPage.goto(base+"/settings");await secondPage.getByRole("region",{name:"Referrals",exact:true}).waitFor();await sleep(550);assert.equal(await secondPage.getByRole("dialog",{name:"Refer a friend and get a month of Pro free!"}).count(),0);
+   assert.equal((await serial(()=>first("select count(*)::int n from private.account_referral_prompt_state where account_id=$1 and dismissed_at is not null",[owner]))).n,1);
+   await secondContext.close();await guest.close();await context.close();
+   console.log(width,"Account referral copy, real synthetic signup POST opt-in and opt-out, private stats, modal copy/activation/dismissal/cross-session suppression PASS");
+  }
+ }else if(discussionFixture){
   const publicPath=base+"/published-projects/"+discussionPublicId;
   const publish=async(title)=>serial(async()=>{assert.equal((await actor(owner,()=>first("select public.set_project_announcement($1,null,0,'publish',$2,'Public scholarly content') data",[project.id,title]))).data,true);return first("select id from private.project_announcements where project_id=$1 and title=$2",[project.id,title]);});
   for(const width of [320,390,768,1280]){
@@ -1199,17 +1300,18 @@ try{
     const fixed=await modal.locator("[data-avatar-sticky-preview]").boundingBox();
     await modal.locator("[data-avatar-options-scroll]").evaluate(el=>el.scrollTop=el.scrollHeight);assert(Math.abs((await modal.locator("[data-avatar-sticky-preview]").boundingBox()).y-fixed.y)<2);
     assert.equal(await modal.getByRole("group",{name:"Gender",exact:true}).getByRole("button",{name:"Unspecified",exact:true}).getAttribute("aria-pressed"),"true");const beforeFemale=await portrait.locator("svg").innerHTML();await choose("Gender","Female");assert.notEqual(await portrait.locator("svg").innerHTML(),beforeFemale);await choose("Age appearance","Senior");await choose("Skin color","Deep");await choose("Shirt style","Jacket");
-    if(expandedAvatarFixture){const clothes=[["Hoodie","hoodie"],["Suit, no tie","suit-open"],["Suit with tie","suit-tie"],["Tallit (prayer shawl)","tallit"],["Kittel","kittel"],["Pastor / preacher robe","pastor-robe"],["Clerical shirt","clerical-shirt"],["Priest cassock","cassock"],["Missionary white shirt & tie","missionary-shirt"],["Thobe","thobe"],["Abaya","abaya"],["Burqa (burkah)","burqa"]];for(const [label,value] of (width===320?clothes:clothes.slice(0,2))){const before=await portrait.locator("svg").innerHTML();await choose("Shirt style",label);assert.equal(await portrait.getAttribute("data-shirt-style"),value);assert.notEqual(await portrait.locator("svg").innerHTML(),before);if(process.env.DRASHX_AVATAR_SHOTS&&width===320)await portrait.screenshot({path:process.env.DRASHX_AVATAR_SHOTS+"/shirt-"+value+".png"});}await choose("Shirt style","Tallit (prayer shawl)");}
+    if(expandedAvatarFixture){await choose("Gender","Unspecified");const clothes=[["Hoodie","hoodie"],["Suit, no tie","suit-open"],["Suit with tie","suit-tie"],["Tallit (prayer shawl)","tallit"],["Kittel","kittel"],["Pastor / preacher robe","pastor-robe"],["Clerical shirt","clerical-shirt"],["Priest cassock","cassock"],["Missionary white shirt & tie","missionary-shirt"],["Thobe","thobe"],["Abaya","abaya"],["Burqa (burkah)","burqa"]];for(const [label,value] of (width===320?clothes:clothes.slice(0,2))){const before=await portrait.locator("svg").innerHTML();await choose("Shirt style",label);assert.equal(await portrait.getAttribute("data-shirt-style"),value);assert.notEqual(await portrait.locator("svg").innerHTML(),before);if(process.env.DRASHX_AVATAR_SHOTS&&width===320)await portrait.screenshot({path:process.env.DRASHX_AVATAR_SHOTS+"/shirt-"+value+".png"});}await choose("Shirt style","Tallit (prayer shawl)");await choose("Gender","Female");}
     else assert.equal(await modal.getByRole("button",{name:"Tallit (prayer shawl)",exact:true}).count(),0);
     const basic=tabs.getByRole("tab",{name:"Basic",exact:true});await basic.focus();await basic.press("ArrowRight");await tabs.getByRole("tab",{name:"Face",exact:true,selected:true}).waitFor();
     if(expandedAvatarFixture){await choose("Face shape","Square");await choose("Expression","Happy");assert.equal(await portrait.getAttribute("data-face-shape"),"square");assert.equal(await portrait.getAttribute("data-expression"),"happy");}
-    await choose("Eye shape","Round");await choose("Eye color","Blue");await choose("Nose shape","Broad");await choose("Lips / mouth","Smile");
+    await choose("Eye shape","Round");await choose("Eye color","Blue");await choose("Nose shape","Broad");await choose(expandedAvatarFixture?"Lip fullness":"Lips / mouth",expandedAvatarFixture?"Full":"Smile");
     if(expandedAvatarFixture){await choose("Lipstick","Lipstick");await choose("Lipstick color","Berry");await choose("Freckles","Many");await choose("Moles","Near lip");await choose("Eyebrow thickness","Thick");await choose("Eyebrow shape","Arched");for(const shape of ["Upturned","Downturned","Hooded","Monolid","Deep-set"])await choose("Eye shape",shape);await tab("Hair");assert.equal(await modal.getByRole("group",{name:"Peyot",exact:true}).count(),0);assert.equal(await modal.getByRole("group",{name:"Facial hair",exact:true}).count(),0);await tab("Basic");await choose("Gender","Unspecified");await tab("Hair");assert.equal(await modal.getByRole("group",{name:"Peyot",exact:true}).count(),1);}
+    if(!expandedAvatarFixture){await tab("Basic");await choose("Gender","Unspecified");}
     await tab("Hair");await choose("Hairstyle","Sidelocks");await choose("Hair color","Silver");await choose("Facial hair","Full beard");await choose("Facial hair color","White");
     if(expandedAvatarFixture){for(const length of ["Short","Medium","Long"])await choose("Peyot",length);assert.equal(await portrait.locator('[data-portrait-peyot="long"]').count(),1);await choose("Hair color","Salt & pepper (black/gray)");await choose("Facial hair","Connected full beard");await tab("Basic");await choose("Gender","Male");await tab("Face");assert.equal(await modal.getByRole("group",{name:"Lipstick",exact:true}).count(),0);await tab("Basic");await choose("Gender","Female");assert.equal(await portrait.locator('[data-portrait-peyot]').count(),0);await tab("Hair");assert.equal(await modal.getByRole("group",{name:"Facial hair",exact:true}).count(),0);await tab("Basic");await choose("Gender","Unspecified");await tab("Hair");assert.equal(await modal.getByRole("group",{name:"Peyot",exact:true}).getByRole("button",{name:"Long",exact:true}).getAttribute("aria-pressed"),"true");await tab("Face");assert.equal(await modal.getByRole("group",{name:"Lipstick color",exact:true}).getByRole("button",{name:"Berry",exact:true}).getAttribute("aria-pressed"),"true");}
     await tab("Accessories");await choose("Glasses","Round wire");
-    const required=[["Kippah","kippah"],["Shtreimel (streimel)","shtreimel"],["Papal mitre (Pope hat)","papal-mitre"],["Burqa (burkah)","burqa"],["Niqab","niqab"],["Turban","turban"],["Headscarf","headscarf"],["Fedora","fedora"]];
-    if(expandedAvatarFixture)required.push(["Kufi","kufi"],["Hijab","hijab"],["Tichel","tichel"],["Biretta","biretta"],["Nun veil","nun-veil"],["Zucchetto","zucchetto"]);
+    const required=[["Kippah (small)","kippah"],["Shtreimel (streimel)","shtreimel"],["Papal mitre (Pope hat)","papal-mitre"],["Burqa (burkah)","burqa"],["Niqab","niqab"],["Turban","turban"],["Headscarf","headscarf"],["Fedora","fedora"]];
+    if(expandedAvatarFixture)required.push(["Kufi","kufi"],["Hijab","hijab"],["Tichel","tichel"],["Biretta","biretta"],["Habit","nun-veil"],["Zucchetto","zucchetto"]);
     if(width===320){
       const group=modal.getByRole("group",{name:"Hats & headwear",exact:true});assert(await group.evaluate(el=>el.scrollWidth>el.clientWidth));
       for(const [label,value] of required){await choose("Hats & headwear",label);assert.equal(await portrait.getAttribute("data-headwear"),value);if(process.env.DRASHX_AVATAR_SHOTS&&["kippah","shtreimel","burqa","turban","headscarf"].includes(value))await modal.screenshot({path:process.env.DRASHX_AVATAR_SHOTS+"/"+value+".png"});}
@@ -1228,7 +1330,7 @@ try{
     await builder().click();await modal.waitFor();
     await choose("Gender","Male");await choose("Skin color","Olive");await choose("Shirt style",expandedAvatarFixture?"Tallit (prayer shawl)":"Button-up");if(expandedAvatarFixture){await tab("Face");await choose("Face shape","Oval");await choose("Expression","Thoughtful");}
     await tab("Hair");await choose("Hairstyle","Sidelocks");await choose("Facial hair","Full beard");if(expandedAvatarFixture)await choose("Peyot","Medium");
-    await tab("Accessories");await choose("Hats & headwear","Kippah");await choose("Glasses","Round wire");
+    await tab("Accessories");await choose("Hats & headwear","Kippah (small)");await choose("Glasses","Round wire");
     await tab("Background");await choose("Background color","Teal");
     if(process.env.DRASHX_AVATAR_SHOTS&&width===320)await modal.screenshot({path:process.env.DRASHX_AVATAR_SHOTS+"/modal-final.png"});
     await modal.getByRole("button",{name:"Apply & save avatar",exact:true}).click();await modal.waitFor({state:"detached"});

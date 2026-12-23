@@ -36,7 +36,8 @@ export const priorExpandedAvatarOptions={
 } as const;
 export const customAvatarOptions={
  ...priorExpandedAvatarOptions,
- background:[...priorExpandedAvatarOptions.background,"plain-white","plain-gray","plain-sand","pastel-mint","pastel-lilac","pastel-pink","pastel-sky","pastel-lemon","gradient-dawn","gradient-ocean","gradient-lavender","gradient-sunset","gradient-forest","gradient-slate"],
+ headwear:[...priorExpandedAvatarOptions.headwear,"kippah-large"],
+ background:[...priorExpandedAvatarOptions.background,"plain-white","plain-gray","plain-sand","pastel-mint","pastel-lilac","pastel-pink","pastel-sky","pastel-lemon","gradient-dawn","gradient-ocean","gradient-lavender","gradient-sunset","gradient-forest","gradient-slate","gradient-rainbow"],
  eyes:[...priorExpandedAvatarOptions.eyes,"upturned","downturned","hooded","monolid","deep-set"],
  hair:[...priorExpandedAvatarOptions.hair,"side-part","crew-cut","undercut","slicked-back","shoulder-length","pixie"],
  hairColor:[...priorExpandedAvatarOptions.hairColor,"salt-pepper","white-gray","red"],
@@ -65,6 +66,31 @@ export const defaultCustomAvatar:LegacyRecipe={
 const defaultDetails={peyot:"none",lipstick:"none",lipstickColor:"rose",freckles:"none",mole:"none",eyebrowThickness:"natural",eyebrowShape:"natural"} as const;
 export const defaultExpandedAvatar:ExpandedRecipe={...defaultCustomAvatar,version:2,faceShape:"automatic",expression:"automatic",...defaultDetails};
 export function expandedAvatar(recipe:CustomAvatarRecipe):ExpandedRecipe{return hasAvatarDetails(recipe)?recipe:recipe.version===2?{...recipe,...defaultDetails}:{...recipe,version:2,faceShape:"automatic",expression:"automatic",...defaultDetails};}
+const femaleHeadwear=new Set(["burqa","niqab","hijab","tichel","nun-veil"]);
+const maleHeadwear=new Set(["shtreimel","papal-mitre","kufi","biretta","zucchetto"]);
+const femaleShirts=new Set(["abaya","burqa"]);
+const maleShirts=new Set(["kittel","missionary-shirt","thobe","cassock"]);
+/** Appearance preferences only; explicitly selected gender never inferred from identity/religion. */
+export function avatarOptionAllowed(field:CustomAvatarKey,value:string,presentation:CustomAvatarRecipe["presentation"]){
+ if(presentation==="neutral")return true;
+ if(field==="headwear")return !(presentation==="masculine"?femaleHeadwear:maleHeadwear).has(value);
+ if(field==="shirt")return !(presentation==="masculine"?femaleShirts:maleShirts).has(value);
+ if(field==="hair"&&presentation==="feminine"&&value==="sidelocks")return false;
+ return true;
+}
+/** Read old enum values losslessly; normalize only rendered appearance/draft and explicit Apply. */
+export function sanitizeCustomAvatar<T extends CustomAvatarRecipe>(r:T):T{
+ return {...r,headwear:avatarOptionAllowed("headwear",r.headwear,r.presentation)?r.headwear:"none",shirt:avatarOptionAllowed("shirt",r.shirt,r.presentation)?r.shirt:"button-up",hair:avatarOptionAllowed("hair",r.hair,r.presentation)?r.hair:"short"};
+}
+export function lipFullness(value:CustomAvatarRecipe["mouth"]):"neutral"|"full"|"thin"{return value==="full"||value==="thin"?value:"neutral";}
+export function avatarMouthExpression(r:CustomAvatarRecipe):"calm"|"happy"|"thoughtful"|"serious"|"surprised"{
+ if(r.version===2&&r.expression!=="automatic")return r.expression;
+ return r.mouth==="smile"?"happy":r.mouth==="neutral"?"serious":"calm";
+}
+export function withAvatarLipFullness<T extends CustomAvatarRecipe>(r:T,value:"neutral"|"full"|"thin"):T{
+ if(r.version!==2)return {...r,mouth:value};
+ return {...r,mouth:value,expression:r.expression==="automatic"?avatarMouthExpression(r):r.expression};
+}
 export function avatarOptionValue(r:CustomAvatarRecipe,key:CustomAvatarKey):string|undefined{return (r as unknown as Record<string,string>)[key];}
 export function parseCustomAvatar(raw:unknown):CustomAvatarRecipe|null{
  if(!raw||typeof raw!=="object"||Array.isArray(raw))return null;
@@ -80,18 +106,18 @@ export function randomCustomAvatar(previous:CustomAvatarRecipe,random=()=>Math.r
  // Preserve all deliberately selected cultural or religious styling. Never
  // assign it randomly, and never infer choices from profile metadata.
  for(const [key,choices] of Object.entries(options) as [CustomAvatarKey,readonly string[]][]){
-  if(key==="headwear"||key==="headwearColor"||key==="necklace"||key==="peyot"||key==="lipstick"||key==="lipstickColor"||(key==="shirt"&&!everydayClothing.has(previous.shirt)))continue;
-  const values=choices.filter(v=>key!=="shirt"||everydayClothing.has(v));
+  if(key==="presentation"||key==="headwear"||key==="headwearColor"||key==="necklace"||key==="peyot"||key==="lipstick"||key==="lipstickColor"||(key==="shirt"&&!everydayClothing.has(previous.shirt)))continue;
+  const values=choices.filter(v=>(key!=="shirt"||everydayClothing.has(v))&&avatarOptionAllowed(key,v,previous.presentation)&&(key!=="mouth"||previous.version!==2||["neutral","full","thin"].includes(v)));
   (next as Record<string,unknown>)[key]=values[Math.max(0,Math.min(values.length-1,Math.floor(random()*values.length)))];
  }
- return next;
+ return sanitizeCustomAvatar(next);
 }
 const labels:Record<string,string>={
  neutral:"Neutral",masculine:"Male",feminine:"Female","middle-aged":"Middle-aged",
  "warm-light":"Warm light","warm-brown":"Warm brown","rich-deep":"Rich deep","t-shirt":"T-shirt","button-up":"Button-up",
  "soft-smile":"Soft smile","short-beard":"Short beard","full-beard":"Full beard","round-wire":"Round wire",
  "horn-rimmed":"Horn-rimmed","bow-tie":"Bow tie","hearing-aid":"Hearing aid","hair-clip":"Hair clip",
- shtreimel:"Shtreimel (streimel)","papal-mitre":"Papal mitre (Pope hat)",burqa:"Burqa (burkah)",niqab:"Niqab",
- "suit-open":"Suit, no tie","suit-tie":"Suit with tie",tallit:"Tallit (prayer shawl)",kittel:"Kittel", "pastor-robe":"Pastor / preacher robe","clerical-shirt":"Clerical shirt",cassock:"Priest cassock", "missionary-shirt":"Missionary white shirt & tie",thobe:"Thobe",abaya:"Abaya",hijab:"Hijab",tichel:"Tichel",kufi:"Kufi",biretta:"Biretta", "nun-veil":"Nun veil",zucchetto:"Zucchetto", "buzz-cut":"Buzz cut","long-beard":"Long beard", "name-badge":"Name badge", "automatic":"Use selected features", "salt-pepper":"Salt & pepper (black/gray)","white-gray":"White / gray","star-of-david":"Star of David","crescent-moon":"Crescent moon","connected-beard":"Connected full beard","pencil-mustache":"Pencil mustache","chevron-mustache":"Chevron mustache","horseshoe":"Horseshoe mustache","deep-set":"Deep-set","left-cheek":"Left cheek","right-cheek":"Right cheek","near-lip":"Near lip",
+ kippah:"Kippah (small)","kippah-large":"Kippah (large)","gradient-rainbow":"Muted rainbow",shtreimel:"Shtreimel (streimel)","papal-mitre":"Papal mitre (Pope hat)",burqa:"Burqa (burkah)",niqab:"Niqab",
+ "suit-open":"Suit, no tie","suit-tie":"Suit with tie",tallit:"Tallit (prayer shawl)",kittel:"Kittel", "pastor-robe":"Pastor / preacher robe","clerical-shirt":"Clerical shirt",cassock:"Priest cassock", "missionary-shirt":"Missionary white shirt & tie",thobe:"Thobe",abaya:"Abaya",hijab:"Hijab",tichel:"Tichel",kufi:"Kufi",biretta:"Biretta", "nun-veil":"Habit",zucchetto:"Zucchetto", "buzz-cut":"Buzz cut","long-beard":"Long beard", "name-badge":"Name badge", "automatic":"Use selected features", "salt-pepper":"Salt & pepper (black/gray)","white-gray":"White / gray","star-of-david":"Star of David","crescent-moon":"Crescent moon","connected-beard":"Connected full beard","pencil-mustache":"Pencil mustache","chevron-mustache":"Chevron mustache","horseshoe":"Horseshoe mustache","deep-set":"Deep-set","left-cheek":"Left cheek","right-cheek":"Right cheek","near-lip":"Near lip",
 };
-export function customAvatarLabel(value:string,field?:CustomAvatarKey){if(field==="presentation"&&value==="neutral")return "Unspecified";if(field==="faceShape"&&value==="automatic")return "Automatic";return labels[value]??value.charAt(0).toUpperCase()+value.slice(1).replaceAll("-"," ");}
+export function customAvatarLabel(value:string,field?:CustomAvatarKey){if(field==="presentation"&&value==="neutral")return "Unspecified";if(field==="mouth"&&value==="neutral")return "Natural";if(field==="faceShape"&&value==="automatic")return "Automatic";return labels[value]??value.charAt(0).toUpperCase()+value.slice(1).replaceAll("-"," ");}
