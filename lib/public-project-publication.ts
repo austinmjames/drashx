@@ -1,9 +1,10 @@
+import {projectSupportUrl} from "./project-support";
 import { parseProjectBadge,type ProjectBadgeStyle } from "./project-badge";
 export const publicProjectIdPattern=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 export const privateProjectPreviewPath="/published-projects/private";
 export function publicProjectPath(id:string){return publicProjectIdPattern.test(id)?"/published-projects/"+id:null;}
 export type ProjectPublicProgress={verses:number;commentary:number;articles:number};
-export type PublishedProject={publicId:string;title:string;about:string;badge:ProjectBadgeStyle|null;startDate:string|null;collaboratorCount:number|null;progress:ProjectPublicProgress|null;showPublicWorks:boolean};
+export type PublishedProject={publicId:string;title:string;about:string;badge:ProjectBadgeStyle|null;startDate:string|null;collaboratorCount:number|null;progress:ProjectPublicProgress|null;showPublicWorks:boolean;supportUrl?:string};
 export type ProjectPublicationState={enabled:boolean;published:boolean;publicId:string|null;revision:number;currentTitle:string;currentAbout:string;currentBadge:ProjectBadgeStyle|null;currentStartDate:string|null;currentCollaboratorCount:number|null;currentProgress:ProjectPublicProgress|null;publishedTitle:string|null;publishedAbout:string|null;publishedBadge:ProjectBadgeStyle|null;publishedStartDate:string|null;publishedCollaboratorCount:number|null;publishedProgress:ProjectPublicProgress|null;showPublicWorks:boolean;detailsReady:boolean};
 function badge(value:unknown):ProjectBadgeStyle|null{return value&&typeof value==="object"&&!Array.isArray(value)?parseProjectBadge(value as Record<string,unknown>):null;}
 function validBadge(value:unknown):boolean{return value===null||!!badge(value);}
@@ -29,7 +30,7 @@ export function decodePublishedProject(raw:unknown):PublishedProject|null{
  if(typeof r.public_id!=="string"||!publicProjectIdPattern.test(r.public_id)||typeof r.title!=="string"||!r.title.trim()||r.title.length>400||typeof r.about!=="string"||!canPublishProjectIdentity(r.title,r.about)||!validBadge(r.badge)
  ||!dateOrNull(r.start_date)||!countOrNull(r.collaborator_count)||!progressOrNull(r.progress)||!isOptionalBoolean(r.show_public_works))return null;
  // Older snapshots must not acquire new metadata or optional works by default.
- return {publicId:r.public_id,title:r.title,about:r.about,badge:badge(r.badge),startDate:validDate(r.start_date)?r.start_date:null,collaboratorCount:count(r.collaborator_count)?r.collaborator_count:null,progress:decodeProjectPublicProgress(r.progress),showPublicWorks:r.show_public_works===true};
+ return {publicId:r.public_id,title:r.title,about:r.about,badge:badge(r.badge),startDate:validDate(r.start_date)?r.start_date:null,collaboratorCount:count(r.collaborator_count)?r.collaborator_count:null,progress:decodeProjectPublicProgress(r.progress),showPublicWorks:r.show_public_works===true,...(projectSupportUrl(r.support_url)?{supportUrl:projectSupportUrl(r.support_url)!}:{})};
 }
 export function decodeProjectPublication(raw:unknown):ProjectPublicationState|null{
  if(!raw||typeof raw!=="object")return null;

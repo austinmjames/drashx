@@ -1,6 +1,6 @@
 import { Anchor, BookOpen, Cross, Flame, Globe2, Heart, Leaf, Moon, PenLine, Scale, ScrollText, Sparkles, Star, Sun, type LucideIcon } from "lucide-react";
 import { automaticProjectBadge, parseBadgeGlyph, type ProjectBadgeStyle } from "@/lib/project-badge";
-const shapes: Record<ProjectBadgeStyle["shape"], string> = {
+export const projectBadgeShapePaths: Record<ProjectBadgeStyle["shape"], string> = {
   folder: "M2 7a2 2 0 0 1 2-2h7l3 3h10a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z",
   book: "M7 3h15a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H7a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3z",
   paper: "M7 2h11l5 5v17a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z",
@@ -16,21 +16,22 @@ const shapes: Record<ProjectBadgeStyle["shape"], string> = {
   tag: "M3 3h13l10 11-12 12L3 15z",
 };
 const marks:Record<Exclude<ProjectBadgeStyle["symbol"],"none"|"letter"|"menorah">,LucideIcon>={leaf:Leaf,flame:Flame,scales:Scale,star:Star,sparkle:Sparkles,book:BookOpen,scroll:ScrollText,pen:PenLine,cross:Cross,heart:Heart,sun:Sun,moon:Moon,globe:Globe2,anchor:Anchor};
-function Menorah({className,strokeWidth}:{className:string;strokeWidth:number}){return <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3v16M9 3v4a3 3 0 0 0 6 0V3M6 3v4a6 6 0 0 0 12 0V3M3 3v4a9 9 0 0 0 18 0V3M9 22h6m-3-3v3"/></svg>;}
+function Menorah({className,strokeWidth,size,color}:{className?:string;strokeWidth:number;size?:number;color?:string}){return <svg viewBox="0 0 24 24" className={className} width={size} height={size} fill="none" stroke={color??"currentColor"} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3v16M9 3v4a3 3 0 0 0 6 0V3M6 3v4a6 6 0 0 0 12 0V3M3 3v4a9 9 0 0 0 18 0V3M9 22h6m-3-3v3"/></svg>;}
+export const projectBadgeSymbolIcons={...marks,menorah:Menorah,none:null,letter:null};
 /** The visible project name supplies the accessible identity; its badge is decorative. */
 export function ProjectBadge({ slug, name, badge, size = "normal" }: {
-  slug: string; name?:string; badge?: ProjectBadgeStyle | null; size?: "normal" | "preview";
+  slug: string; name?:string; badge?: ProjectBadgeStyle | null; size?: "normal" | "preview" | "header";
 }) {
   const style=badge??automaticProjectBadge(name??slug);
-  const Mark=style.symbol==="none"||style.symbol==="letter"?null:style.symbol==="menorah"?Menorah:marks[style.symbol];
+  const Mark=projectBadgeSymbolIcons[style.symbol];
   return <span aria-hidden="true" data-project-badge data-badge-fill={style.fill} data-badge-ink={style.ink} data-automatic-badge={badge?undefined:"true"}
-    className={`dx-project-badge relative inline-grid shrink-0 place-items-center ${size === "preview" ? "size-16" : "size-7"}`}>
+    className={`dx-project-badge relative inline-grid shrink-0 place-items-center ${size === "preview" ? "size-16" : size==="header"?"size-10 sm:size-16":"size-7"}`}>
     <svg viewBox="0 0 28 28" className="absolute inset-0 size-full" fill="var(--badge-fill)" aria-hidden="true">
-      <path d={shapes[style.shape]} stroke="var(--badge-fill-edge)" strokeWidth="1.1" strokeLinejoin="round" />
+      <path d={projectBadgeShapePaths[style.shape]} stroke="var(--badge-fill-edge)" strokeWidth="1.1" strokeLinejoin="round" />
       {style.shape === "paper" && <path d="M18 2v5h5" fill="none" stroke="var(--badge-fill-edge)" strokeWidth=".75" />}
       {style.shape === "book" && <path d="M7.5 3v22" fill="none" stroke="var(--badge-fill-edge)" strokeWidth=".7" />}
     </svg>
-    <span className={`relative inline-flex items-center justify-center font-semibold leading-none ${style.shape === "folder" || style.shape==="triangle" ? "translate-y-px" : ""} ${size === "preview" ? "size-7 text-xl" : "size-3 text-[10px]"}`}>
+    <span className={`relative inline-flex items-center justify-center font-semibold leading-none ${style.shape === "folder" || style.shape==="triangle" ? "translate-y-px" : ""} ${size === "preview" ? "size-7 text-xl" : size==="header"?"size-5 text-base sm:size-7 sm:text-xl":"size-3 text-[10px]"}`}>
       {style.symbol==="letter"?<bdi className="dx-badge-custom-glyph">{parseBadgeGlyph(style.letter)}</bdi>:Mark&&<><Mark className="absolute size-full text-[var(--badge-ink-edge)]" strokeWidth={3.2}/><Mark className="relative size-full" strokeWidth={1.65}/></>}
     </span>
   </span>;
