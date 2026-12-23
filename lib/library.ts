@@ -334,7 +334,7 @@ export type BrowseTarget =
   | { kind: "index" }
   | { kind: "category"; category: FlatCategory }
   | { kind: "subcategory"; category: FlatCategory; subcategory: FlatCategory }
-  | { kind: "book"; category: FlatCategory; subcategory: FlatCategory; book: CatalogBookRef }
+  | { kind: "book"; category: FlatCategory; subcategory: FlatCategory | null; book: CatalogBookRef }
   | { kind: "missing" };
 
 export function resolveBrowsePath(path: readonly string[] | undefined): BrowseTarget {
@@ -345,8 +345,13 @@ export function resolveBrowsePath(path: readonly string[] | undefined): BrowseTa
   if (!category || !rootSlug) return { kind: "missing" };
   if (path.length === 1) return { kind: "category", category };
   const subcategory = childCategories(category.slug).find((item) => item.slug === subSlug);
+  if (path.length === 2) {
+    if (subcategory && subSlug) return { kind: "subcategory", category, subcategory };
+    const direct = bookRefs().find((item) => item.slug === subSlug && item.categorySlug === category.slug);
+    if (direct && subSlug) return { kind: "book", category, subcategory: null, book: direct };
+    return { kind: "missing" };
+  }
   if (!subcategory || !subSlug) return { kind: "missing" };
-  if (path.length === 2) return { kind: "subcategory", category, subcategory };
   const book = bookRefs().find((item) => item.slug === bookSlug && item.categorySlug === subcategory.slug);
   if (!book || !bookSlug) return { kind: "missing" };
   return { kind: "book", category, subcategory, book };

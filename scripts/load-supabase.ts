@@ -57,7 +57,7 @@ export async function loadManifest(
         license: work.license,
         source_url: work.sourceUrl,
         attribution: work.attribution,
-        sort_order: work.slug === "tanakh" ? 1 : 2,
+        sort_order: work.slug === "tanakh" ? 1 : work.slug === "nt" ? 2 : work.slug === "book-of-mormon" ? 3 : 4,
       },
       "slug",
     );

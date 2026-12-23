@@ -61,8 +61,9 @@ export function bookSeo(slug: string) {
   const intro = publicBookIntros[book.slug];
   const count = book.chapters.length;
   const span = count === 1 ? "1 chapter" : `${count} chapters`;
-  const title = `${book.title} — ${original} & English, ${span} | DrashX`;
-  const description = truncateText(`Read ${book.title} in ${original} and English (${translation}). ${intro ?? `Browse ${span} and read the texts side by side.`}`, 190);
+  const pair = book.languageCode === "en" ? `English & ${translation}` : `${original} & English`;
+  const title = `${book.title} — ${pair}, ${span} | DrashX`;
+  const description = truncateText(`Read ${book.title} in ${pair} (${translation}). ${intro ?? `Browse ${span} and read the texts side by side.`}`, 190);
   return { book, intro, original, translation, title, description };
 }
 
@@ -134,8 +135,9 @@ export function chapterSeo(bookParam: string, chapterParam: string | number) {
   const excerpt = truncateText(plainVerse, 260);
   const heading = `${book.title} ${chapter}`;
   const path = readPath(book.slug, chapter);
-  const title = `${heading} — ${original} & English (${translation}) | DrashX`;
-  const description = truncateText(`Read ${heading} in ${original} and English (${translation}).${excerpt ? ` ${excerpt}` : ""}`, 190);
+  const pair = book.languageCode === "en" ? `English & ${translation}` : `${original} & English`;
+  const title = `${heading} — ${pair} (${translation}) | DrashX`;
+  const description = truncateText(`Read ${heading} in ${pair} (${translation}).${excerpt ? ` ${excerpt}` : ""}`, 190);
   const image = `/share/${book.slug}/${chapter}/card.png`;
   const crumbs = [{ name: "Browse texts", path: "/browse" }, ...bookCrumbs(book.slug), { name: heading, path }];
   return { book, chapter, heading, original, translation, excerpt, path, title, description, image, crumbs };

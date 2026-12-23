@@ -73,7 +73,7 @@ export function ReaderBrowser({ chapters, location, position, titleId, move, sel
         </div>
       ) : view.options.map(option => (
         <button key={option.level.slug} type="button" data-choice={option.level.slug}
-          aria-current={(option.level.kind === "book" ? location?.slug === option.level.slug : option.level.path
+          aria-current={(option.level.kind === "book" ? location?.slug === option.level.slug : "path" in option.level && option.level.path
             ? Boolean(currentTraditionPath && option.level.path.every((step, index) => step === currentTraditionPath[index]))
             : currentCategories.includes(option.level.slug)) ? "location" : undefined}
           className={`${browserChoice} flex w-full items-center justify-between gap-2 px-3 text-start`}

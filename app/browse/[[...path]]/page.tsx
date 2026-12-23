@@ -112,6 +112,11 @@ export default async function BrowsePage({ params, searchParams }: Params) {
       {target.kind === "category" && <BrowseRows label="Subcategories" items={childCategories(target.category.slug)
         .filter(({ slug }) => categoryHasText(slug))
         .map(({ slug, name }) => ({ href: browsePath([target.category.slug, slug]), name }))} />}
+      {target.kind === "category" && target.category.books.length > 0 && <BrowseRows label="Books" books items={target.category.books
+        .flatMap((slug) => {
+          const entry = findCatalogBook(slug);
+          return entry?.chapters.length ? [{ href: browsePath([target.category.slug, slug]), name: entry.title }] : [];
+        })} />}
       {target.kind === "subcategory" && <BrowseRows label="Books" books items={target.subcategory.books
         .flatMap((slug) => {
           const entry = findCatalogBook(slug);

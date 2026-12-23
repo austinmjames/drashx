@@ -1,3 +1,4 @@
+import { EXPANSION_COLLECTION_IDS } from "@/data/scripture-collections";
 import { hebrewBibleName, readerBookName, type ReaderNaming } from "@/lib/reader-names";
 import { bookRef, categoryBySlug, childCategories, rootCategories } from "@/lib/library";
 import { traditionForNaming, traditionPathForBook, traditions, traditionView } from "./tradition-browse";
@@ -57,12 +58,25 @@ export function browserStart(book?: string, naming: ReaderNaming = "neutral"): B
 const categoryLabel = (title: string) => title === "Nevi'im" ? "Prophets" : title === "Ketuvim" ? "Writings" : title;
 
 export function browserView(level: BrowserLevel, chapters: ChapterIndex, naming: ReaderNaming = "neutral") {
-  if (level.kind === "library") return {
-    title: "All religions", parent: null, chapters: [], scope: null,
-    options: traditions.filter(tradition => hasTraditionChapters([tradition.id], chapters)).map(tradition => ({
-      level: {kind: "category" as const, slug: tradition.id, path: [tradition.id]}, label: tradition.title,
-    })),
-  };
+  if (level.kind === "library") {
+    const expansion = rootCategories()
+      .filter((category) => (EXPANSION_COLLECTION_IDS as readonly string[]).includes(category.slug))
+      .filter((category) => category.books.some((slug) => (chapters[slug]?.length ?? 0) > 0)
+        || childCategories(category.slug).some((child) => child.books.some((slug) => (chapters[slug]?.length ?? 0) > 0)))
+      .map((category) => ({
+        level: { kind: "category" as const, slug: category.slug } satisfies BrowserLevel,
+        label: category.name,
+      }));
+    return {
+      title: "All religions", parent: null, chapters: [], scope: null,
+      options: [
+        ...traditions.filter(tradition => hasTraditionChapters([tradition.id], chapters)).map(tradition => ({
+          level: {kind: "category" as const, slug: tradition.id, path: [tradition.id]}, label: tradition.title,
+        })),
+        ...expansion,
+      ],
+    };
+  }
   if (level.path) {
     const view = traditionView(level.path);
     if (view) {

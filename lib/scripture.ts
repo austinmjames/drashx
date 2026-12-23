@@ -65,8 +65,8 @@ function* matchingPublicVerses(query: string, filter?: {corpus: ScriptureCorpus;
     let index = verseSearchCache.get(key);
     if (!index) {
       index = readBookFile(book).verses.map(verse => {
-        const text = language !== "en" ? verse.original : verse.translation;
-        return {normalized:normalizeScriptureQuery(text),text,chapter:verse.chapter,verse:verse.number};
+        const text = language !== "en" ? verse.original : `${verse.original} ${verse.translation}`.trim();
+        return {normalized:normalizeScriptureQuery(text),text: language !== "en" ? verse.original : (verse.translation || verse.original),chapter:verse.chapter,verse:verse.number};
       });
       verseSearchCache.set(key,index);
     }
