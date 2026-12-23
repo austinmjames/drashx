@@ -51,6 +51,22 @@ try{
  assert.deepEqual(await projected(member),preset);
  await save(owner,avatar,true,true);
  assert.deepEqual((await page()).avatar_style,avatar);
+ const expanded={...avatar,version:2,shirt:"tallit",headwear:"kippah",faceShape:"square",expression:"thoughtful"};
+ assert.equal((await actor(owner,()=>first("select public.profile_custom_avatar_expanded_capability() enabled"))).enabled,false);
+ await denied(save(owner,expanded,true,true),["55000"]);
+ await denied(actor(owner,()=>q("update private.custom_avatar_expanded_controls set enabled=true")),["42501"]);
+ await q("update private.custom_avatar_expanded_controls set enabled=true");
+ for(const shirt of ["hoodie","suit-open","suit-tie","tallit","kittel","pastor-robe","clerical-shirt","cassock","missionary-shirt","thobe","abaya","burqa"])await save(owner,{...expanded,shirt},true,true);
+ for(const headwear of ["kufi","hijab","tichel","biretta","nun-veil","zucchetto"])await save(owner,{...expanded,headwear},true,true);
+ await save(owner,expanded,true,true);assert.deepEqual((await page()).avatar_style,expanded);assert.deepEqual(await projected(member),expanded);assert.deepEqual((await identityCard(member)).avatar_style,expanded);
+ const detail={...expanded,peyot:"long",lipstick:"lipstick",lipstickColor:"berry",freckles:"many",mole:"near-lip",eyebrowThickness:"thick",eyebrowShape:"arched",background:"gradient-ocean",necklace:"star-of-david",hairColor:"salt-pepper",facialHair:"connected-beard",eyes:"hooded"};
+ await save(owner,detail,true,true);assert.deepEqual((await page()).avatar_style,detail);assert.deepEqual(await projected(member),detail);assert.deepEqual((await identityCard(member)).avatar_style,detail);
+ for(const bad of [{...detail,peyot:"wrong"},{...detail,lipstickColor:"<svg>"},{...detail,background:"https://invalid"},{...expanded,peyot:"long"},{...expanded,background:"gradient-ocean"}])await denied(save(owner,bad,true,true),["23514"]);
+ await save(owner,expanded,true,true);
+ for(const bad of [{...expanded,faceShape:"unknown"},{...expanded,expression:null},{...expanded,version:1},{...expanded,shirt:"<svg>"},{...expanded,faith:"private"}])await denied(save(owner,bad,true,true),["23514"]);
+ await q("update private.custom_avatar_expanded_controls set enabled=false");await save(owner,expanded,true,true);assert.deepEqual((await page()).avatar_style,expanded);await denied(save(owner,{...expanded,expression:"happy"},true,true),["55000"]);
+ await save(owner,avatar,true,true);assert.deepEqual((await page()).avatar_style,avatar);
+
  assert.deepEqual(await projected(member),avatar);assert.deepEqual((await identityCard(member)).avatar_style,avatar);
  await actor(owner,()=>q("update public.public_profile_drafts set published=false,publication_consent_at=null where user_id=$1",[owner]));
  assert.equal(await page(),null,"avatar consent never publishes a private profile");
@@ -60,7 +76,7 @@ try{
  await q("insert into private.user_blocks(blocker_id,blocked_id) values($1,$2)",[owner,member]);
  assert.equal(await projected(member),undefined);
  await q("delete from private.user_blocks where blocker_id=$1 and blocked_id=$2",[owner,member]);
- for(const bad of [{...avatar,version:2},{...avatar,headwear:"<svg>"},{...avatar,background:"https://example.com"},{...avatar,religion:"private"},{...avatar,skin:null},{...avatar,eyes:["almond"]}])await denied(save(owner,bad),["23514"]);
+ for(const bad of [{...avatar,headwear:"<svg>"},{...avatar,background:"https://example.com"},{...avatar,religion:"private"},{...avatar,skin:null},{...avatar,eyes:["almond"]}])await denied(save(owner,bad),["23514"]);
  await actor(owner,()=>q("update public.public_profile_drafts set published=true,publication_consent_at=now() where user_id=$1",[owner]));
  await q("update private.custom_avatar_controls set enabled=false");
  assert.equal(await capability(owner),false);

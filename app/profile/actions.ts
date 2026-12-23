@@ -180,6 +180,7 @@ export async function saveAvatarChoice(raw:unknown,revision:string):Promise<{ok:
   if(avatar){
     const [capability,privacy]=await Promise.all([supabase.rpc("profile_custom_avatar_capability"),currentPrivacyPublication(supabase)]);
     if(capability.error||capability.data!==true)return failure("The illustrated avatar editor is unavailable.");
+    if("version" in avatar&&avatar.version===2){const expanded=await supabase.rpc("profile_custom_avatar_expanded_capability");if(expanded.error||expanded.data!==true)return failure("The expanded avatar editor is unavailable.");}
     if(!privacy)return failure("Review the current Privacy Policy before choosing an avatar.");
     const agreement=await supabase.from("legal_acceptances").select("slug").eq("user_id",user.id)
       .eq("slug","privacy").eq("version",privacy.version).maybeSingle();

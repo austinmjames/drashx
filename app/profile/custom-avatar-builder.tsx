@@ -5,41 +5,45 @@ import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { useActionConfirmation } from "@/app/components/action-confirmation";
 import { accountButtonClass,accountSecondaryButtonClass } from "@/app/components/account-fields";
 import { CustomAvatarArt } from "@/app/components/custom-avatar-art";
-import { customAvatarOptions,customAvatarLabel,defaultCustomAvatar,randomCustomAvatar,type CustomAvatarRecipe,type CustomAvatarKey } from "@/lib/custom-avatar";
+import { customAvatarOptions,customAvatarLabel,defaultCustomAvatar,defaultExpandedAvatar,expandedAvatar,legacyAvatarOptions,avatarOptionValue,hasAvatarDetails,randomCustomAvatar,type CustomAvatarRecipe,type CustomAvatarKey } from "@/lib/custom-avatar";
 
 const categories=[
- {key:"basic",label:"Basic",Icon:UserRound,fields:[["presentation","Presentation"],["ageAppearance","Age appearance"],["skin","Skin color"],["shirt","Shirt style"],["shirtColor","Shirt color"]]},
- {key:"face",label:"Face",Icon:Smile,fields:[["eyes","Eye shape"],["eyeColor","Eye color"],["nose","Nose shape"],["mouth","Lips / mouth"]]},
- {key:"hair",label:"Hair",Icon:Scissors,fields:[["hair","Hairstyle"],["hairColor","Hair color"],["facialHair","Facial hair"],["facialHairColor","Facial hair color"]]},
+ {key:"basic",label:"Basic",Icon:UserRound,fields:[["presentation","Gender"],["ageAppearance","Age appearance"],["skin","Skin color"],["shirt","Shirt style"],["shirtColor","Shirt color"]]},
+ {key:"face",label:"Face",Icon:Smile,fields:[["faceShape","Face shape"],["expression","Expression"],["eyes","Eye shape"],["eyeColor","Eye color"],["nose","Nose shape"],["mouth","Lips / mouth"],["lipstick","Lipstick"],["lipstickColor","Lipstick color"],["freckles","Freckles"],["mole","Moles"],["eyebrowThickness","Eyebrow thickness"],["eyebrowShape","Eyebrow shape"]]},
+ {key:"hair",label:"Hair",Icon:Scissors,fields:[["hair","Hairstyle"],["hairColor","Hair color"],["peyot","Peyot"],["facialHair","Facial hair"],["facialHairColor","Facial hair color"]]},
  {key:"accessories",label:"Accessories",Icon:Glasses,fields:[["glasses","Glasses"],["headwear","Hats & headwear"],["headwearColor","Headwear color"],["accessory","Accessories"],["earrings","Earrings"],["necklace","Necklace"],["jewelryColor","Jewelry color"]]},
  {key:"background",label:"Background",Icon:Palette,fields:[["background","Background color"]]},
 ] as const;
 type Category=(typeof categories)[number]["key"];
-const colorTokens:Partial<Record<CustomAvatarKey,string>>={skin:"--portrait-skin",eyeColor:"--portrait-eye",hairColor:"--portrait-hair",facialHairColor:"--portrait-facial",shirtColor:"--portrait-shirt",headwearColor:"--portrait-hat",jewelryColor:"--portrait-metal",background:"--avatar-fill"};
+const colorTokens:Partial<Record<CustomAvatarKey,string>>={skin:"--portrait-skin",lipstickColor:"--portrait-lipstick",eyeColor:"--portrait-eye",hairColor:"--portrait-hair",facialHairColor:"--portrait-facial",shirtColor:"--portrait-shirt",headwearColor:"--portrait-hat",jewelryColor:"--portrait-metal",background:"--avatar-fill"};
 function relevant(field:CustomAvatarKey,r:CustomAvatarRecipe){
+ if(hasAvatarDetails(r)&&r.presentation==="feminine"&&["facialHair","facialHairColor","peyot"].includes(field))return false;
+ if(field==="lipstick"||field==="lipstickColor")return hasAvatarDetails(r)&&r.presentation!=="masculine"&&(field==="lipstick"||r.lipstick!=="none");
  if(field==="facialHairColor")return r.facialHair!=="none";
  if(field==="headwearColor")return r.headwear!=="none";
  if(field==="eyeColor")return r.eyes!=="happy";
  if(field==="jewelryColor")return r.earrings!=="none"||r.necklace!=="none";
  return true;
 }
-const equal=(a:CustomAvatarRecipe,b:CustomAvatarRecipe)=>(Object.keys(customAvatarOptions) as CustomAvatarKey[]).every(key=>a[key]===b[key]);
+const equal=(a:CustomAvatarRecipe,b:CustomAvatarRecipe)=>(Object.keys(customAvatarOptions) as CustomAvatarKey[]).every(key=>avatarOptionValue(a,key)===avatarOptionValue(b,key));
 function ColorChip({recipe:r,field}:{recipe:CustomAvatarRecipe;field:CustomAvatarKey}){
  const token=colorTokens[field];
  if(!token)return null;
  return <span aria-hidden="true" data-avatar-background={r.background} data-avatar-foreground="navy" data-skin={r.skin}
   data-hair-color={r.hairColor} data-facial-color={r.facialHairColor} data-eye-color={r.eyeColor}
-  data-shirt-color={r.shirtColor} data-headwear-color={r.headwearColor} data-jewelry-color={r.jewelryColor}
+  data-lipstick-color={hasAvatarDetails(r)?r.lipstickColor:undefined} data-shirt-color={r.shirtColor} data-headwear-color={r.headwearColor} data-jewelry-color={r.jewelryColor}
   className="dx-profile-avatar dx-custom-avatar inline-flex size-8 items-center justify-center rounded-full border border-border-control"
-  style={{backgroundColor:`var(${token})`}}/>;
+  style={{background:`var(${token})`}}/>;
 }
-export function CustomAvatarBuilder({initial,onApply,onDismiss,saving=false,error=""}:{initial:CustomAvatarRecipe;onApply:(recipe:CustomAvatarRecipe)=>void|Promise<void>;onDismiss:()=>void;saving?:boolean;error?:string}){
- const [recipe,setRecipe]=useState(initial);
+export function CustomAvatarBuilder({initial,onApply,onDismiss,saving=false,error="",expanded=false}:{initial:CustomAvatarRecipe;onApply:(recipe:CustomAvatarRecipe)=>void|Promise<void>;onDismiss:()=>void;saving?:boolean;error?:string;expanded?:boolean}){
+ const start=expanded?expandedAvatar(initial):initial;
+ const [recipe,setRecipe]=useState(start);
+ const options=expanded?customAvatarOptions:legacyAvatarOptions;
  const [category,setCategory]=useState<Category>("basic");
  const dialog=useRef<HTMLDialogElement>(null),tabs=useRef<Array<HTMLButtonElement|null>>([]),panel=useRef<HTMLDivElement>(null);
  const id=useId(),title=useRef<HTMLHeadingElement>(null);
  const selected=categories.findIndex(c=>c.key===category);
- const dirty=!equal(recipe,initial);
+ const dirty=!equal(recipe,start);
  const {confirm,confirmationDialog}=useActionConfirmation();
  useEffect(()=>{const el=dialog.current;if(el&&!el.open)el.showModal();title.current?.focus({preventScroll:true});return()=>{if(el?.open)el.close();};},[]);
  useEffect(()=>{panel.current?.scrollTo({top:0});tabs.current[selected]?.scrollIntoView({block:"nearest",inline:"nearest"});},[selected]);
@@ -60,14 +64,14 @@ export function CustomAvatarBuilder({initial,onApply,onDismiss,saving=false,erro
    onCancel={event=>{event.preventDefault();event.stopPropagation();void dismiss();}} onClick={event=>{if(event.target===event.currentTarget){const r=event.currentTarget.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)void dismiss();}}}>
   <div className="flex max-h-[calc(100dvh-1rem)] min-w-0 flex-col">
    <header className="flex shrink-0 items-center justify-between gap-2 px-3 py-2 sm:px-4">
-    <div className="min-w-0"><h2 ref={title} tabIndex={-1} id={`${id}-title`} className="text-lg font-semibold outline-none">Custom avatar builder</h2><p id={`${id}-description`} className="text-xs text-fg-secondary">Choose a look. Your avatar is visible wherever your identity is shown.</p></div>
+    <div className="min-w-0"><h2 ref={title} tabIndex={-1} id={`${id}-title`} className="text-lg font-semibold outline-none">Custom avatar builder</h2><p id={`${id}-description`} className="text-xs text-fg-secondary">Choose a look. Gender changes avatar appearance only. Hidden styling choices are kept if you switch gender. Your avatar is visible wherever your identity is shown.</p></div>
     <button type="button" disabled={saving} aria-label="Close custom avatar builder" onClick={event=>void dismiss(event.currentTarget)} className="grid size-11 shrink-0 place-items-center rounded-full hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><X aria-hidden="true" className="size-5"/></button>
    </header>
    <section data-avatar-sticky-preview className="grid shrink-0 justify-items-center gap-1 border-t border-border-subtle bg-md-surface-container px-3 py-2">
     <div aria-label="Live avatar preview" role="img"><CustomAvatarArt recipe={recipe} className="size-28 sm:size-36"/></div>
     <div className="flex flex-wrap justify-center gap-1">
      <button type="button" disabled={saving} onClick={()=>setRecipe(previous=>randomCustomAvatar(previous))} className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 text-sm font-medium text-md-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><Dice5 className="size-4" aria-hidden="true"/>Randomize</button>
-     <button type="button" disabled={saving} onClick={()=>setRecipe(defaultCustomAvatar)} className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 text-sm font-medium text-fg-secondary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><RotateCcw className="size-4" aria-hidden="true"/>Reset</button>
+     <button type="button" disabled={saving} onClick={()=>setRecipe(expanded?defaultExpandedAvatar:defaultCustomAvatar)} className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 text-sm font-medium text-fg-secondary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><RotateCcw className="size-4" aria-hidden="true"/>Reset</button>
     </div>
    </section>
    <div role="tablist" aria-label="Avatar categories" className="dx-scroll flex shrink-0 gap-1 overflow-x-auto border-y border-border-subtle bg-md-dialog px-2 py-1">
@@ -76,16 +80,18 @@ export function CustomAvatarBuilder({initial,onApply,onDismiss,saving=false,erro
    </div>
    <div ref={panel} data-avatar-options-scroll className="dx-scroll min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-contain px-3 py-3 sm:px-4">
     {categories.map(group=><section key={group.key} hidden={group.key!==category} role="tabpanel" id={`${id}-${group.key}-panel`} aria-labelledby={`${id}-${group.key}-tab`} className={group.key===category?"grid min-w-0 gap-3":undefined}>
-     {group.key===category&&group.fields.filter(([field])=>relevant(field,recipe)).map(([field,label])=><div key={field} className="grid min-w-0 gap-1">
+     {group.key===category&&group.fields.filter(([field])=>field in options&&relevant(field,recipe)).map(([field,label])=><div key={field} className="grid min-w-0 gap-1">
       <h3 id={`${id}-${field}-label`} className="text-sm font-medium">{label}</h3>
-      {field==="headwear"&&<p className="text-xs text-fg-secondary">All styles are available independently of presentation.</p>}
+      {field==="shirt"&&expanded&&<p className="text-xs text-fg-secondary">Clothes are styling choices, never inferred from your religion or gender.</p>}
+      {field==="expression"&&<p className="text-xs text-fg-secondary">An expression changes the overall look; your feature choices stay saved.</p>}
+      {field==="headwear"&&<p className="text-xs text-fg-secondary">All styles are available independently of gender.</p>}
       <div role="group" aria-labelledby={`${id}-${field}-label`} className="dx-scroll flex min-w-0 gap-2 overflow-x-auto pb-1">
-       {customAvatarOptions[field].map(value=>{
-        const choice={...recipe,[field]:value},active=recipe[field]===value;
+       {(customAvatarOptions[field] as readonly string[]).filter(value=>!(expanded&&field==="hair"&&recipe.presentation==="feminine"&&value==="sidelocks")).filter(value=>expanded||((legacyAvatarOptions as Partial<Record<CustomAvatarKey,readonly string[]>>)[field]?.includes(value))).map(value=>{
+        const choice={...recipe,[field]:value} as CustomAvatarRecipe,active=avatarOptionValue(recipe,field)===value;
         return <button key={value} type="button" aria-pressed={active} disabled={saving} onClick={()=>setRecipe(choice)}
          className="relative inline-flex min-h-11 w-24 shrink-0 flex-col items-center justify-center gap-1 rounded-xl border border-border-subtle p-2 text-center text-xs leading-tight text-fg-secondary aria-pressed:border-md-primary aria-pressed:bg-md-secondary-container aria-pressed:text-fg-primary focus-visible:outline-2 focus-visible:outline-focus-ring">
           {colorTokens[field]?<ColorChip recipe={choice} field={field}/>:<CustomAvatarArt recipe={choice} className="size-12"/>}
-          <span className="wrap-anywhere">{customAvatarLabel(value)}</span>
+          <span className="wrap-anywhere">{customAvatarLabel(value,field)}</span>
           {active&&<span className="absolute end-1 top-1 grid size-4 place-items-center rounded-full bg-md-primary text-md-on-primary"><Check className="size-3" aria-hidden="true"/></span>}
         </button>;
        })}

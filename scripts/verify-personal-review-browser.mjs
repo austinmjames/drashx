@@ -38,7 +38,8 @@ const singleUseLegacyFixture=process.env.DRASHX_SINGLE_USE_INVITE_LEGACY_FIXTURE
 const projectBioFixture=process.env.DRASHX_PROJECT_BIO_FIXTURE==="1";
 const profileSectionsFixture=process.env.DRASHX_PROFILE_SECTIONS_FIXTURE==="1";
 const integratedProfileFixture=process.env.DRASHX_INTEGRATED_PROFILE_FIXTURE==="1";
-const customAvatarFixture=process.env.DRASHX_CUSTOM_AVATAR_FIXTURE==="1";
+const expandedAvatarFixture=process.env.DRASHX_EXPANDED_AVATAR_FIXTURE==="1";
+const customAvatarFixture=process.env.DRASHX_CUSTOM_AVATAR_FIXTURE==="1"||expandedAvatarFixture;
 const customAvatarGateOffFixture=process.env.DRASHX_CUSTOM_AVATAR_GATE_OFF_FIXTURE==="1";
 const originalSourceProjectFixture=process.env.DRASHX_ORIGINAL_SOURCE_PROJECT_FIXTURE==="1";
 const scriptureSearchProjectFixture=process.env.DRASHX_SCRIPTURE_SEARCH_PROJECT_FIXTURE==="1";
@@ -90,6 +91,7 @@ if(integratedProfileFixture||creditPreferencesFixture)await db.exec("update priv
 if(projectBioFixture)await db.exec("update private.project_bio_controls set enabled=true");
 if(articleLimitFixture)await db.exec("update private.article_limit_controls set enabled=true");
 if(integratedProfileFixture||customAvatarFixture)await db.exec("update private.custom_avatar_controls set enabled=true");
+if(expandedAvatarFixture)await db.exec("update private.custom_avatar_expanded_controls set enabled=true");
 if(profileSectionsFixture)await db.exec("update private.user_follow_controls set enabled=true;update private.user_block_controls set enabled=true");
 if(portfolioFixture)await db.exec("update private.project_publication_controls set enabled=true;update private.work_publication_controls set enabled=true;update private.profile_portfolio_controls set enabled=true;update private.link_share_controls set enabled=true");
 if(integratedProfileFixture&&!identityCardFixture)await db.exec("update private.identity_card_controls set enabled=true");
@@ -237,6 +239,7 @@ const api=createServer(async(req,res)=>{
     if(name==="section_texts")return rows("select language_code,direction,body from public.section_texts where section_id=$1 order by language_code",[eq(url,"section_id")]);
     if(name==="my_article_character_limit")return (await first("select public.my_article_character_limit($1) value",[info.p_project])).value;
     if(name==="profile_custom_avatar_capability")return (await first("select public.profile_custom_avatar_capability() enabled")).enabled;
+    if(name==="profile_custom_avatar_expanded_capability")return (await first("select public.profile_custom_avatar_expanded_capability() enabled")).enabled;
     if(name==="my_project_bio_visibility")return projectBioFixture||profileSectionsFixture?(await first("select public.my_project_bio_visibility() data")).data:null;
     if(name==="studio_member_bios")return projectBioFixture?rows("select * from public.studio_member_bios($1)",[info.p_project]):[];
     if(name==="my_profile_contribution_totals")return portfolioFixture?(await first("select public.my_profile_contribution_totals() data")).data:null;
@@ -861,20 +864,26 @@ try{
     const box=await modal.boundingBox();assert(box.x>=0&&box.x+box.width<=width+1&&box.y>=0);
     const fixed=await modal.locator("[data-avatar-sticky-preview]").boundingBox();
     await modal.locator("[data-avatar-options-scroll]").evaluate(el=>el.scrollTop=el.scrollHeight);assert(Math.abs((await modal.locator("[data-avatar-sticky-preview]").boundingBox()).y-fixed.y)<2);
-    await choose("Presentation","Female presentation");await choose("Age appearance","Senior");await choose("Skin color","Deep");await choose("Shirt style","Jacket");
+    assert.equal(await modal.getByRole("group",{name:"Gender",exact:true}).getByRole("button",{name:"Unspecified",exact:true}).getAttribute("aria-pressed"),"true");const beforeFemale=await portrait.locator("svg").innerHTML();await choose("Gender","Female");assert.notEqual(await portrait.locator("svg").innerHTML(),beforeFemale);await choose("Age appearance","Senior");await choose("Skin color","Deep");await choose("Shirt style","Jacket");
+    if(expandedAvatarFixture){const clothes=[["Hoodie","hoodie"],["Suit, no tie","suit-open"],["Suit with tie","suit-tie"],["Tallit (prayer shawl)","tallit"],["Kittel","kittel"],["Pastor / preacher robe","pastor-robe"],["Clerical shirt","clerical-shirt"],["Priest cassock","cassock"],["Missionary white shirt & tie","missionary-shirt"],["Thobe","thobe"],["Abaya","abaya"],["Burqa (burkah)","burqa"]];for(const [label,value] of (width===320?clothes:clothes.slice(0,2))){const before=await portrait.locator("svg").innerHTML();await choose("Shirt style",label);assert.equal(await portrait.getAttribute("data-shirt-style"),value);assert.notEqual(await portrait.locator("svg").innerHTML(),before);if(process.env.DRASHX_AVATAR_SHOTS&&width===320)await portrait.screenshot({path:process.env.DRASHX_AVATAR_SHOTS+"/shirt-"+value+".png"});}await choose("Shirt style","Tallit (prayer shawl)");}
+    else assert.equal(await modal.getByRole("button",{name:"Tallit (prayer shawl)",exact:true}).count(),0);
     const basic=tabs.getByRole("tab",{name:"Basic",exact:true});await basic.focus();await basic.press("ArrowRight");await tabs.getByRole("tab",{name:"Face",exact:true,selected:true}).waitFor();
+    if(expandedAvatarFixture){await choose("Face shape","Square");await choose("Expression","Happy");assert.equal(await portrait.getAttribute("data-face-shape"),"square");assert.equal(await portrait.getAttribute("data-expression"),"happy");}
     await choose("Eye shape","Round");await choose("Eye color","Blue");await choose("Nose shape","Broad");await choose("Lips / mouth","Smile");
+    if(expandedAvatarFixture){await choose("Lipstick","Lipstick");await choose("Lipstick color","Berry");await choose("Freckles","Many");await choose("Moles","Near lip");await choose("Eyebrow thickness","Thick");await choose("Eyebrow shape","Arched");for(const shape of ["Upturned","Downturned","Hooded","Monolid","Deep-set"])await choose("Eye shape",shape);await tab("Hair");assert.equal(await modal.getByRole("group",{name:"Peyot",exact:true}).count(),0);assert.equal(await modal.getByRole("group",{name:"Facial hair",exact:true}).count(),0);await tab("Basic");await choose("Gender","Unspecified");await tab("Hair");assert.equal(await modal.getByRole("group",{name:"Peyot",exact:true}).count(),1);}
     await tab("Hair");await choose("Hairstyle","Sidelocks");await choose("Hair color","Silver");await choose("Facial hair","Full beard");await choose("Facial hair color","White");
+    if(expandedAvatarFixture){for(const length of ["Short","Medium","Long"])await choose("Peyot",length);assert.equal(await portrait.locator('[data-portrait-peyot="long"]').count(),1);await choose("Hair color","Salt & pepper (black/gray)");await choose("Facial hair","Connected full beard");await tab("Basic");await choose("Gender","Male");await tab("Face");assert.equal(await modal.getByRole("group",{name:"Lipstick",exact:true}).count(),0);await tab("Basic");await choose("Gender","Female");assert.equal(await portrait.locator('[data-portrait-peyot]').count(),0);await tab("Hair");assert.equal(await modal.getByRole("group",{name:"Facial hair",exact:true}).count(),0);await tab("Basic");await choose("Gender","Unspecified");await tab("Hair");assert.equal(await modal.getByRole("group",{name:"Peyot",exact:true}).getByRole("button",{name:"Long",exact:true}).getAttribute("aria-pressed"),"true");await tab("Face");assert.equal(await modal.getByRole("group",{name:"Lipstick color",exact:true}).getByRole("button",{name:"Berry",exact:true}).getAttribute("aria-pressed"),"true");}
     await tab("Accessories");await choose("Glasses","Round wire");
     const required=[["Kippah","kippah"],["Shtreimel (streimel)","shtreimel"],["Papal mitre (Pope hat)","papal-mitre"],["Burqa (burkah)","burqa"],["Niqab","niqab"],["Turban","turban"],["Headscarf","headscarf"],["Fedora","fedora"]];
+    if(expandedAvatarFixture)required.push(["Kufi","kufi"],["Hijab","hijab"],["Tichel","tichel"],["Biretta","biretta"],["Nun veil","nun-veil"],["Zucchetto","zucchetto"]);
     if(width===320){
       const group=modal.getByRole("group",{name:"Hats & headwear",exact:true});assert(await group.evaluate(el=>el.scrollWidth>el.clientWidth));
       for(const [label,value] of required){await choose("Hats & headwear",label);assert.equal(await portrait.getAttribute("data-headwear"),value);if(process.env.DRASHX_AVATAR_SHOTS&&["kippah","shtreimel","burqa","turban","headscarf"].includes(value))await modal.screenshot({path:process.env.DRASHX_AVATAR_SHOTS+"/"+value+".png"});}
     }
-    await choose("Hats & headwear","Shtreimel (streimel)");await choose("Headwear color","Brown");await choose("Earrings","Hoop");await choose("Necklace","Pendant");await choose("Jewelry color","Silver");
+    await choose("Hats & headwear","Shtreimel (streimel)");await choose("Headwear color","Brown");await choose("Earrings","Hoop");await choose("Necklace","Pendant");if(expandedAvatarFixture){for(const pendant of ["Cross","Star of David","Crescent moon"])await choose("Necklace",pendant);await choose("Hats & headwear","Fedora");assert.equal(await portrait.locator('[data-portrait-peyot="long"]').count(),1);if(process.env.DRASHX_AVATAR_SHOTS&&width===320)await modal.screenshot({path:process.env.DRASHX_AVATAR_SHOTS+"/fedora-fixed.png"});await choose("Hats & headwear","Shtreimel (streimel)");}await choose("Jewelry color","Silver");
     if(width===390){await p.emulateMedia({forcedColors:"active"});assert.equal(await modal.getByRole("group",{name:"Hats & headwear",exact:true}).getByRole("button",{name:"Shtreimel (streimel)",exact:true}).getAttribute("aria-pressed"),"true");await p.emulateMedia({forcedColors:"none",colorScheme:scheme});}
-    await tab("Background");await choose("Background color","Teal");assert.equal(await portrait.getAttribute("data-avatar-background"),"teal");
-    await modal.getByRole("button",{name:"Randomize",exact:true}).click();assert.equal(await portrait.getAttribute("data-headwear"),"shtreimel");
+    await tab("Background");if(expandedAvatarFixture){for(const background of ["Plain white","Pastel mint","Gradient ocean"]){await choose("Background color",background);assert.notEqual(await portrait.evaluate(el=>getComputedStyle(el).background),"");}assert.match(await portrait.evaluate(el=>getComputedStyle(el).backgroundImage),/linear-gradient/);}await choose("Background color","Teal");assert.equal(await portrait.getAttribute("data-avatar-background"),"teal");
+    await modal.getByRole("button",{name:"Randomize",exact:true}).click();assert.equal(await portrait.getAttribute("data-headwear"),"shtreimel");if(expandedAvatarFixture)assert.equal(await portrait.getAttribute("data-shirt-style"),"tallit");
     await modal.getByRole("button",{name:"Reset",exact:true}).click();assert.equal(await portrait.getAttribute("data-headwear"),"none");
     await choose("Background color","Rose");
     const discardAvatar=p.getByRole("dialog",{name:"Discard avatar changes?",exact:true}),cancelAvatar=modal.getByRole("button",{name:"Cancel",exact:true});
@@ -883,8 +892,8 @@ try{
     await cancelAvatar.click();await discardAvatar.waitFor();await discardAvatar.getByRole("button",{name:"Discard changes",exact:true}).click();await modal.waitFor({state:"detached"});
     assert.equal((await serial(()=>first("select avatar_style from public.public_profile_drafts where user_id=$1",[owner]))).avatar_style.icon,"book");
     await builder().click();await modal.waitFor();
-    await choose("Presentation","Male presentation");await choose("Skin color","Olive");await choose("Shirt style","Button-up");
-    await tab("Hair");await choose("Hairstyle","Sidelocks");await choose("Facial hair","Full beard");
+    await choose("Gender","Male");await choose("Skin color","Olive");await choose("Shirt style",expandedAvatarFixture?"Tallit (prayer shawl)":"Button-up");if(expandedAvatarFixture){await tab("Face");await choose("Face shape","Oval");await choose("Expression","Thoughtful");}
+    await tab("Hair");await choose("Hairstyle","Sidelocks");await choose("Facial hair","Full beard");if(expandedAvatarFixture)await choose("Peyot","Medium");
     await tab("Accessories");await choose("Hats & headwear","Kippah");await choose("Glasses","Round wire");
     await tab("Background");await choose("Background color","Teal");
     if(process.env.DRASHX_AVATAR_SHOTS&&width===320)await modal.screenshot({path:process.env.DRASHX_AVATAR_SHOTS+"/modal-final.png"});
@@ -899,15 +908,16 @@ try{
     await p.getByRole("button",{name:"Save profile",exact:true}).click();await p.waitForURL(url=>url.pathname==="/people/"+avatarHandle);
     await p.getByRole("article",{name:"Public profile",exact:true}).locator('[data-avatar-kind="custom"][data-headwear="kippah"]').waitFor();
     const saved=await serial(()=>first("select avatar_style,image_data from public.public_profile_drafts where user_id=$1",[owner]));
-    assert.equal(saved.avatar_style.kind,"custom");assert.equal(saved.avatar_style.version,1);assert.equal(saved.avatar_style.hair,"sidelocks");assert.equal(saved.avatar_style.facialHair,"full-beard");assert.equal(saved.image_data,photo);
+    assert.equal(saved.avatar_style.kind,"custom");assert.equal(saved.avatar_style.version,expandedAvatarFixture?2:1);if(expandedAvatarFixture){assert.equal(saved.avatar_style.shirt,"tallit");assert.equal(saved.avatar_style.faceShape,"oval");assert.equal(saved.avatar_style.expression,"thoughtful");assert.equal(saved.avatar_style.peyot,"medium");}assert.equal(saved.avatar_style.hair,"sidelocks");assert.equal(saved.avatar_style.facialHair,"full-beard");assert.equal(saved.image_data,photo);
     if(width>=1280)await p.locator("[data-project-rail]").getByRole("link",{name:"Profile",exact:true}).locator('[data-avatar-kind="custom"]').waitFor();
     else {await p.getByRole("button",{name:"More",exact:true}).click();await p.getByRole("navigation",{name:"More navigation"}).getByRole("link",{name:"Profile",exact:true}).locator('[data-avatar-kind="custom"]').waitFor();await p.getByRole("button",{name:"Close navigation",exact:true}).click();}
     const member=await open(recipient,width,editorHref);await member.p.getByRole("button",{name:/Open commentary for .*1:1/}).first().click();
     const pane=width<768?member.p.getByRole("dialog",{name:"Commentary"}):member.p.getByRole("complementary",{name:"Commentary panel"});
     await pane.getByRole("heading",{name:"Fixture commentary",exact:true}).waitFor();await pane.locator('[data-avatar-kind="custom"][data-headwear="kippah"]').first().waitFor();
     const thread=pane.locator("details[data-commentary-thread]").first();await thread.locator("summary").click();await thread.locator(`[data-commentary-reply="${reply.id}"] [data-avatar-kind="custom"]`).waitFor();
+    if(expandedAvatarFixture&&width===390){await serial(()=>q("update private.custom_avatar_expanded_controls set enabled=false"));await p.goto(base+"/profile");await picker.locator('[data-avatar-kind="custom"][data-shirt-style="tallit"]').waitFor();assert(await builder().isDisabled());await serial(()=>q("update private.custom_avatar_expanded_controls set enabled=true"));}
     await p.goto(base+"/profile");await builder().click();await modal.waitFor();
-    assert.equal(await portrait.getAttribute("data-headwear"),"kippah");assert.equal(await portrait.getAttribute("data-avatar-background"),"teal");
+    assert.equal(await portrait.getAttribute("data-headwear"),"kippah");assert.equal(await portrait.getAttribute("data-avatar-background"),"teal");if(expandedAvatarFixture){assert.equal(await portrait.getAttribute("data-face-shape"),"oval");assert.equal(await portrait.getAttribute("data-expression"),"thoughtful");assert.equal(await portrait.getAttribute("data-shirt-style"),"tallit");}
     await choose("Age appearance","Senior");await p.keyboard.press("Escape");await discardAvatar.waitFor();await discardAvatar.getByRole("button",{name:"Discard changes",exact:true}).click();await modal.waitFor({state:"detached"});
     await picker.getByRole("button",{name:"Default",exact:true}).click();const resetAvatar=p.getByRole("dialog",{name:"Use default avatar?",exact:true});await resetAvatar.waitFor();await resetAvatar.getByRole("button",{name:"Use default",exact:true}).click();await resetAvatar.waitFor({state:"hidden"});
     await picker.getByText("Avatar saved.",{exact:true}).waitFor();
