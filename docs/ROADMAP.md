@@ -45,8 +45,12 @@
 [2b][p2] [In Progress] #243 (x1): Publish a DrashX release RSS feed GrokBot can update (GitHub #243)
 [2b][p2] [Planned] #100 (x1): SEO: noindex meta on private and auth pages (GitHub #147)
 [2b][p2] [Planned] #101 (x1): SEO: Richer book pages and internal linking (GitHub #148)
+[2c][p1] [In Progress] #417 (x1): Public project profile, support link and scoped completion (GitHub #417)
 [2c][p1] [In Progress] #455 (x1): Public project announcements and follow/unfollow (GitHub #455)
+[2c][p1] [In Progress] #461 (x1): Announcement reactions, threaded replies, follow continuation and notifications (GitHub #461)
+[2c][p3] [Planned] #464 (x1): Optional Facebook/X authentication after provider approval (GitHub #464)
 [2c][p3] [Planned] #027 (x1): Launch clips, verse posts, and notes
+[3][p2] [In Progress] #182 (x1): Project maps and timelines, export and explicit publication (GitHub #182)
 [3][p2] [Planned] #030 (x1): Import verse-shaped corpora still unloaded
 [3][p3] [In Progress] #031 (x1): Talmud-style sections of any depth
 [4][p2] [Planned] #011 (x1): Meet mobile Core Web Vitals budgets
@@ -68,6 +72,7 @@
 [6][p2] [Backlog] #068 (x1): Ranked fallback when a text is missing
 [6][p2] [Backlog] #069 (x1): Save text rankings per project and user
 [6][p2] [Backlog] #070 (x1): Keep text overrides inside one book category
+[6][p2] [In Progress] #462 (x1): Reuse logical translation names across collections (GitHub #462)
 [7][p2] [Planned] #033 (x1): Offline reading, writing, and sync
 [7][p2] [Planned] #038 (x1): App store accounts and signing blockers
 [7][p3] [Planned] #034 (x1): Desktop app with local PDF export

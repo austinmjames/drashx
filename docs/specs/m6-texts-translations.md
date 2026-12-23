@@ -49,3 +49,8 @@ These were not separate items in the previous roadmap. Each one is backlog.
 `[6][p2] [Backlog] #070 (x1): Keep text overrides inside one book category`
 
 **Scope.** Scope translation and original source overrides strictly by book category (for example, selecting KJV 1611 for Tanakh must not apply to Apocrypha unless it is the system default or the default is unavailable).
+
+## #462 — Logical translation family across collections
+
+- On the first custom translation edit, name a new translation or explicitly reuse a name from another collection. Each collection retains a distinct edition ID, source text/license, edited verse rows, comparison and Find & Replace boundary. Never automatically merge names or text.
+- In project settings, rename the logical shared work, separate a collection or relink it after review; ensure stale/foreign writes fail closed. Public approved scope only exposes reviewed names as separately opted-in metadata. #332 compact, reversible UX and all screen sizes.

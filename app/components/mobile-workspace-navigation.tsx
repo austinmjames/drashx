@@ -41,7 +41,7 @@ export function MobileWorkspaceNavigation({primary,secondary,pathname,profileCur
       {disabled&&<Lock className="absolute end-0 top-0 size-3" aria-hidden="true"/>}
     </span><span className="truncate max-w-full">{label}</span>
   </>;
-  const direct=(d:ProjectDestination)=> d.href?<GuardedWorkspaceLink href={d.href} prefetch={false} className={tab} aria-label={d.badge?`${d.label}, ${d.badge} items need review`:undefined} aria-current={d.current?"page":undefined}>{tabContent(guest&&d.id==="reader"?BookOpen:icons[d.id],d.label,d.current,false,d.badge)}</GuardedWorkspaceLink>:<button type="button" className={tab+" opacity-60"} disabled aria-disabled="true" aria-label={`${d.label} unavailable`}>{tabContent(icons[d.id],d.label,false,true)}</button>;
+  const direct=(d:ProjectDestination)=> d.href?<GuardedWorkspaceLink href={d.href} prefetch={false} className={tab} aria-label={d.attentionLabel??(d.badge?`${d.label}, ${d.badge} items need review`:undefined)} aria-current={d.current?"page":undefined}>{tabContent(guest&&d.id==="reader"?BookOpen:icons[d.id],d.label,d.current,false,d.badge)}</GuardedWorkspaceLink>:<button type="button" className={tab+" opacity-60"} disabled aria-disabled="true" aria-label={`${d.label} unavailable`}>{tabContent(icons[d.id],d.label,false,true)}</button>;
   return <>
     <nav data-global-navigation={pathname!=="/"?"":undefined} data-global-nav-mobile data-project-navigation="compact" data-mobile-workspace-bar aria-label="Workspace navigation" className={bar+(review||guest?" grid-cols-4":" grid-cols-3")}>
       {guest&&<GuardedWorkspaceLink href="/" prefetch={false} className={tab} aria-current={pathname==="/"?"page":undefined}>{tabContent(House,"Home",pathname==="/")}</GuardedWorkspaceLink>}

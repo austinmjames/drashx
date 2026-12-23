@@ -1,0 +1,14 @@
+import assert from "node:assert/strict";
+import {spawnSync} from "node:child_process";
+import {printProjectMap,printProjectTimeline} from "../lib/project-research-print.ts";
+import {composeProjectPdf} from "../lib/project-export-pdf.ts";
+import {defaultsForExport} from "../lib/project-export-options.ts";
+const region={id:"levant",label:"Levant",width:800,height:1000,bounds:[30,25,40,37.5],paths:["M0,0L800,0L800,1000L0,1000Z"],lakes:[],rivers:[],waterNames:[]};
+const map={id:"map",title:"Sinai alternatives",points:[{id:"1",label:"Candidate A",latitude:28,longitude:34,certainty:"Uncertain",source:"Catalog attribution",note:"One theory"},{id:"2",label:"Candidate B",latitude:31,longitude:35,certainty:"User-entered hypothesis",source:"Author note",note:"Alternative"}],routes:[{label:"Journey one",waypoints:["1","2"],style:"dash",note:"Illustrative route, not historical proof"}]};
+const timeline={id:"timeline",title:"Chronology opinions",events:[{title:"Illustrative event A",modern:"586 BCE",hebrew:"Approximate AM range",group:"Event",opinion:"Opinion A",source:"Author note",note:"Date uncertain"},{title:"Illustrative event B",modern:"587 BCE",hebrew:"Approximate AM range",group:"Event",opinion:"Opinion B",source:"Author note",note:"Alternate date"}]};
+const sections=[{title:map.title,folio:"arabic",startOnRecto:true,blocks:[{html:"<h1>Sinai alternatives</h1>",notes:[]},...printProjectMap(map,[region]).map(html=>({html,notes:[]}))]},{title:timeline.title,folio:"arabic",startOnRecto:true,blocks:[{html:"<h1>Chronology opinions</h1>",notes:[]},...printProjectTimeline(timeline).map(html=>({html,notes:[]}))]}];
+const result=await composeProjectPdf(sections,defaultsForExport("Research proof",[]),true);assert(result.pdf);
+const extracted=spawnSync("pdftotext",["-layout","-","-"],{input:Buffer.from(result.pdf),encoding:"utf8"});assert.equal(extracted.status,0);
+const pdf=extracted.stdout.replace(/\s+/g," ");
+for(const expected of ["Sinai alternatives","Candidate A","Candidate B","Uncertain","User-entered hypothesis","Journey one","Illustrative route","Chronology opinions","Opinion A","Opinion B","Date uncertain","Approximate AM range"])assert(pdf.includes(expected),expected);
+console.log("Actual book PDF contains geographic marker legend, alternative locations, route disclosure and both chronology opinions PASS");

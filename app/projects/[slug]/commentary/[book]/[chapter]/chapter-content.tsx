@@ -1,4 +1,6 @@
 import {namedComparisonChoice,namedComparisonCells} from "@/lib/named-translation-comparison";
+import {readProjectTranslationFamilies} from "@/lib/project-translation-families-server";
+import {reuseChoices} from "@/lib/project-translation-families";
 import {readNamedProjectTranslations} from "@/lib/named-project-translations-server";
 import { decodePublishedCommentaryLinks } from "@/lib/commentary-share-link";
 import { siteUrl as canonicalSiteUrl } from "@/lib/site-url";
@@ -229,8 +231,10 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
 
   }
   const namedTranslations=await readNamedProjectTranslations(supabase,project.id,book.work_id);
+  const families=namedTranslations.state==="ready"&&namedTranslations.items[0]?.editionId===null?await readProjectTranslationFamilies(supabase,project.id):{state:"off" as const};
+  const familyChoices=families.state==="ready"?reuseChoices(families.items,book.work_id):undefined;
   const namedEdition=namedTranslations.state==="ready"&&namedTranslations.items[0]?.consistent?namedTranslations.items[0]:undefined;
-  const namedEditingBlocked=namedTranslations.state==="unavailable"||(namedTranslations.state==="ready"&&(!namedEdition||!namedTranslations.editable));
+  const namedEditingBlocked=families.state==="unavailable"||namedTranslations.state==="unavailable"||(namedTranslations.state==="ready"&&(!namedEdition||!namedTranslations.editable));
   const notesForm = writeCommentary.bind(null, route);
   const studio = mutateStudio.bind(null, route);
   const searchArticles = (access.allows("add_commentary") || access.allows("edit_commentary")) ? findCommentaryArticles.bind(null, route) : undefined;
@@ -408,7 +412,7 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
       ? {updatedAt:projectEnglish?.updated_at??null,notes:snapshotNotes,baseline:createHash("sha256").update(JSON.stringify([base,projectEnglish?.updated_at??null,english,snapshotNotes])).digest("hex")}
       : undefined;
     englishNodes[verse.osisId] = <div className="grid min-w-0 gap-2">
-      {access.allows("edit_translation") && verseId && !namedEditingBlocked && (!namedEdition||translationRevision) ? <StudioEditor key={`${user.id}:${project.id}:${verseId}`} action={studio} op="translation" verse={verseId} namedEdition={namedEdition} suggestedTranslationName={namedEdition?project.title+" "+namedEdition.workTitle:undefined} translationDraftScope={translationDrafts&&translationRevision?{accountId:user.id,projectId:project.id,verseId}:undefined} translationRevision={translationRevision}
+      {access.allows("edit_translation") && verseId && !namedEditingBlocked && (!namedEdition||translationRevision) ? <StudioEditor key={`${user.id}:${project.id}:${verseId}`} action={studio} op="translation" verse={verseId} namedEdition={namedEdition} familyChoices={familyChoices} suggestedTranslationName={namedEdition?project.title+" "+namedEdition.workTitle:undefined} translationDraftScope={translationDrafts&&translationRevision?{accountId:user.id,projectId:project.id,verseId}:undefined} translationRevision={translationRevision}
         value={english} translationBase={settings?.edition} firstEditEdition={settings && !settings.locked ? projectTranslationBaseLabel(settings.edition) : undefined} footnotes={notes} edited={projectEnglish?.is_edited}
         open={edit === String(verseId) || (edit === "first" && loaded.verses[0]?.osisId === verse.osisId)}
         targetReference={targetReference} label={`Edit translation for ${targetReference}`}>

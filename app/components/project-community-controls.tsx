@@ -1,22 +1,27 @@
 'use client';
 import {useState,useTransition} from 'react';
 import {BookmarkPlus,BookmarkMinus,Megaphone,Pencil,Plus,Trash2,ChevronDown} from 'lucide-react';
-import Link from 'next/link';
-import {useRouter} from 'next/navigation';
+import {CommunityIntentButton} from './community-intent-button';
+import {useRouter,useSearchParams} from 'next/navigation';
+import {ProjectAnnouncementDiscussion} from './project-announcement-discussion';
+import type {DiscussionSummary} from '@/lib/project-announcement-discussion';
 import {accountButtonClass,accountSecondaryButtonClass,accountControlClass} from './account-fields';
 import {useActionConfirmation} from './action-confirmation';
 import {followProject,updateAnnouncement} from '@/app/actions/project-community';
 import type {Announcement} from '@/lib/project-community';
 export function FollowProject({publicId,following,available,signedIn}:{publicId:string;following:boolean;available:boolean;signedIn:boolean}){
- const [pending,start]=useTransition(),[error,setError]=useState(false);const router=useRouter();
- if(!signedIn)return <Link href={'/login?next='+encodeURIComponent('/published-projects/'+publicId)} className={accountSecondaryButtonClass+' max-w-full whitespace-normal text-center'}>Sign in to follow</Link>;
+ const [pending,start]=useTransition(),[error,setError]=useState(false);const router=useRouter(),params=useSearchParams();
+ if(!signedIn)return <CommunityIntentButton publicId={publicId} action="follow" className={accountSecondaryButtonClass+' max-w-full whitespace-normal text-center'}><BookmarkPlus aria-hidden="true" size={16}/> Follow project</CommunityIntentButton>;
  if(!available)return null;
- return <div className="grid min-w-0 justify-items-end gap-1"><button type="button" disabled={pending} aria-busy={pending||undefined} aria-pressed={following} className={accountSecondaryButtonClass+' max-w-full whitespace-normal text-center'} onClick={()=>{setError(false);start(async()=>{if(await followProject(publicId,!following))router.refresh();else setError(true);});}}>{following?<BookmarkMinus aria-hidden="true" size={16}/>:<BookmarkPlus aria-hidden="true" size={16}/>} {pending?'Updating…':following?'Unfollow':'Follow project'}</button>{error&&<p role="alert" className="text-status-error text-sm">Could not update following. Try again.</p>}</div>;
+ return <div className="grid min-w-0 justify-items-end gap-1"><button type="button" disabled={pending} aria-busy={pending||undefined} aria-pressed={following} className={accountSecondaryButtonClass+' max-w-full whitespace-normal text-center'} onClick={()=>{setError(false);start(async()=>{if(await followProject(publicId,!following))router.refresh();else setError(true);});}}>{following?<BookmarkMinus aria-hidden="true" size={16}/>:<BookmarkPlus aria-hidden="true" size={16}/>} {pending?'Updating…':following?'Unfollow':'Follow project'}</button>{params?.get("interaction")==="expired"&&<p role="status" className="text-fg-secondary text-sm">Your original action expired. Choose it again if you still want to continue.</p>}{(error||params?.get("interaction")==="failed"&&!params?.get("discussion"))&&<p role="alert" className="text-status-error text-sm">Could not update following. Try again.</p>}</div>;
 }
 function AnnouncementText({entry}:{entry:Announcement}){return <><h3 dir="auto" className="font-medium wrap-anywhere">{entry.title}</h3><time className="text-xs text-fg-secondary" dateTime={entry.updated_at}>{new Intl.DateTimeFormat('en',{dateStyle:'medium',timeZone:'UTC'}).format(new Date(entry.updated_at))}</time><p dir="auto" className="whitespace-pre-wrap wrap-anywhere text-sm leading-relaxed">{entry.body}</p></>;}
-export function AnnouncementList({entries}:{entries:Announcement[]}){
- const [showPrevious,setShowPrevious]=useState(false);
- return entries.length?<><ul className="divide-y divide-border-subtle">{entries.map((e,index)=><li key={e.id} className={(index>0&&!showPrevious?"hidden lg:grid ":"grid ")+"gap-1 py-3"}><AnnouncementText entry={e}/></li>)}</ul>{entries.length>1&&<button type="button" aria-expanded={showPrevious} className={accountSecondaryButtonClass+' justify-self-start lg:hidden'} onClick={()=>setShowPrevious(v=>!v)}>{showPrevious?'Hide previous updates':'Previous updates'} <ChevronDown size={16} aria-hidden="true" className={showPrevious?'rotate-180':''}/></button>}</>:<p className="text-sm text-fg-secondary">No announcements yet.</p>;
+export function AnnouncementList({entries,publicId,summaries,signedIn=false}:{entries:Announcement[];publicId?:string;summaries?:Record<string,DiscussionSummary>|null;signedIn?:boolean}){
+ const target=useSearchParams()?.get("discussion")??null;
+ const [previousOverride,setPreviousOverride]=useState<{target:string|null;value:boolean}|null>(null);
+ const showPrevious=previousOverride?.target===target?previousOverride.value:entries.some((e,index)=>index>0&&e.id===target);
+
+ return entries.length?<><ul className="divide-y divide-border-subtle">{entries.map((e,index)=><li key={e.id} id={"announcement-"+e.id} className={(index>0&&!showPrevious?"hidden lg:grid ":"grid ")+"scroll-mt-36 gap-1 py-3"}><AnnouncementText entry={e}/>{publicId&&summaries?.[e.id]&&<ProjectAnnouncementDiscussion publicId={publicId} announcementId={e.id} initial={summaries[e.id]} signedIn={signedIn}/>}</li>)}</ul>{entries.length>1&&<button type="button" aria-expanded={showPrevious} className={accountSecondaryButtonClass+' justify-self-start lg:hidden'} onClick={()=>setPreviousOverride({target,value:!showPrevious})}>{showPrevious?'Hide previous updates':'Previous updates'} <ChevronDown size={16} aria-hidden="true" className={showPrevious?'rotate-180':''}/></button>}</>:<p className="text-sm text-fg-secondary">No announcements yet.</p>;
 }
 
 export function ManageAnnouncements({projectId,slug,entries,published}:{projectId:number;slug:string;entries:Announcement[];published:boolean}){

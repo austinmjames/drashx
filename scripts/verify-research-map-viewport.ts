@@ -1,0 +1,10 @@
+import assert from "node:assert/strict";
+import {mapViewportDefault,zoomMapViewport,panMapViewport,boundMapViewport,mapZoomMax} from "../lib/research-map-viewport";
+const v=zoomMapViewport(mapViewportDefault,1000,600,2);
+assert.deepEqual(v,{zoom:2,x:250,y:150});
+assert.deepEqual(zoomMapViewport(v,1000,600,.5),mapViewportDefault);
+assert.deepEqual(zoomMapViewport(mapViewportDefault,1000,600,2,0,0),{zoom:2,x:0,y:0});
+assert.equal(zoomMapViewport(v,1000,600,100).zoom,mapZoomMax);
+assert.deepEqual(panMapViewport(v,1000,600,100,-100),{zoom:2,x:500,y:0});
+assert.deepEqual(boundMapViewport(1000,600,0,20,20),mapViewportDefault);
+console.log("Resource map bounded zoom, anchored zoom, pan, reset and finite viewport PASS");

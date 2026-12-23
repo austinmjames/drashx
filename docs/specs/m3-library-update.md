@@ -36,3 +36,8 @@ These come after R6. R2b, the word-study popover, is part of the reader sequence
 - Anonymous clients can read the outline, as they can read scripture. They cannot write it.
 
 **Schema and architecture.** The biblical spine cannot do this. `works` → `books` → `chapters` → `verses` is fixed at three levels. `sections` (`supabase/migrations/20261212180000_sections.sql`) is the open tree: `parent_id` on the same work, no depth cap, open `kind`. That migration is already applied in the schema so L2 does not have to invent the outline. Still ahead for L2: import a real edition, and let commentary attach to a section leaf. Commentary today references `verses` only.
+
+## #182 — Project maps and timelines
+
+- Keep catalog resources read-only and support mobile zoom/pan. Project editors can create their own titled maps and timelines, import attributed location/event alternatives selectively, add custom points and labeled travel routes, specify uncertainty/opinions, and compare dates in BCE/CE or Hebrew calendar with estimates clearly labeled.
+- Project owner explicitly reviews a public snapshot; private source notes, unreviewed edits and identifiers stay private. Hiding/transfer withdraws access. Export explicitly selected map/timeline to actual PDF with grayscale-safe symbols, legends, readable labels, and no unintended defaults. Respect project authorization and #332 design contract.

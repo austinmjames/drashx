@@ -1,3 +1,4 @@
+import {ActiveProjectResearchLinks} from "@/app/components/project-research-links";
 import type {Metadata} from "next";
 import {Suspense} from "react";
 import {loadDailyVerseReligion} from "@/lib/daily-verse-preference";
@@ -26,6 +27,7 @@ export default function ResourcesPage(){
   <InformationPageHeading title="Resources" icon={<LibraryBig/>} back={{href:"/browse",label:"Back to texts"}}>
    <p className="text-sm text-fg-secondary">Explore public reference tools without switching projects. Choose Resources in the main search to find a specific item.</p>
   </InformationPageHeading>
+  <Suspense fallback={null}><ActiveProjectResearchLinks/></Suspense>
   {groups.map(group=><section key={group.title} aria-label={group.title} className="grid min-w-0 gap-2">
    <h2 className="text-sm font-medium text-fg-secondary">{group.title}</h2>
    <ul className="divide-y divide-border-subtle rounded-2xl bg-md-surface-container p-1">

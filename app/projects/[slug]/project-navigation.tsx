@@ -29,8 +29,8 @@ const icons: Record<ProjectDestinationId,LucideIcon> = {
   notebook:NotebookPen, overview:FolderOpen, export:FileDown,
 };
 
-export function ProjectNavigation({ projects, resumeSlug, resumeHref, storageKey, ownerPublicHref,ownerAvatar, initialPath, reviewAttention, invitationCount=0 }: {
-  projects: readonly ReaderProject[]; resumeSlug:string|null; resumeHref:string|null; storageKey:string; ownerPublicHref:string|null; ownerAvatar?:AvatarSelection|null; initialPath:string; reviewAttention:number|null; invitationCount?:number;
+export function ProjectNavigation({ projects, resumeSlug, resumeHref, storageKey, ownerPublicHref,ownerAvatar, initialPath, reviewAttention, communityAttention, invitationCount=0 }: {
+  projects: readonly ReaderProject[]; resumeSlug:string|null; resumeHref:string|null; storageKey:string; ownerPublicHref:string|null; ownerAvatar?:AvatarSelection|null; initialPath:string; reviewAttention:number|null; communityAttention?:number|null; invitationCount?:number;
 }) {
   const [avatarOverride,setAvatarOverride]=useState<{base:string;value:AvatarSelection|null}|null>(null);
   const avatarBase=JSON.stringify(ownerAvatar??null);
@@ -71,7 +71,7 @@ export function ProjectNavigation({ projects, resumeSlug, resumeHref, storageKey
       window.removeEventListener("scroll", hide, true);
     };
   }, []);
-  const [primary,secondary] = projectNavigationGroups({slug,pathname,articlesOpen:query.has("intro"),verse:query.get("v"),canPublish:!!slug,resumeHref:slug===resumeSlug?(resumeHref??selected?.sectionStartHref??null):selected?.sectionStartHref??null,reviewAttention});
+  const [primary,secondary] = projectNavigationGroups({slug,pathname,articlesOpen:query.has("intro"),verse:query.get("v"),canPublish:!!slug,resumeHref:slug===resumeSlug?(resumeHref??selected?.sectionStartHref??null):selected?.sectionStartHref??null,reviewAttention,communityAttention});
 
   function back(restore = true) {
     setTooltip(null);
@@ -117,7 +117,7 @@ export function ProjectNavigation({ projects, resumeSlug, resumeHref, storageKey
           </>;
           return <li key={destination.id} className="min-w-0" {...tooltipEvents(!destination.href && !destination.group ? `${destination.label} unavailable` : destination.label)}>
             {destination.href ? <Link href={destination.href} prefetch={false}
-              aria-current={destination.current?"page":undefined} aria-label={destination.badge?`${destination.label}, ${destination.badge} items need review`:undefined} className={tile+active}
+              aria-current={destination.current?"page":undefined} aria-label={destination.attentionLabel??(destination.badge?`${destination.label}, ${destination.badge} items need review`:undefined)} className={tile+active}
               onNavigate={event=>{
                 if(!confirmWorkspaceNavigation()){event.preventDefault();return;}
                 back(false);

@@ -36,3 +36,15 @@ Added Dec 12, 2026 (Austin). Ship with or right after R2d (account and profile),
 - Scope: publish, update and explicitly delete bounded plain-text announcements in Basic details for project Owner/Admin; existing public project URL shows announcements and a private per-account follow/unfollow action. No private follower list, counts, membership grant, external notification, messaging or paid services.
 - Acceptance: owner/admin only; anonymous readers see only approved announcement title/body/date on an explicitly public project; signed-in confirmed accounts with current legal acceptance can follow/unfollow idempotently. Hide/transfer suspends updates and follows, preserving history; re-publication of updates and following both require new explicit action. Stale edit revisions fail closed. Compact accessible #332 controls on 320/390/1280px.
 - Schema: private `project_community_controls`, `project_announcements`, `project_followers`; independent default-off capability and existing public-project publication gate, no direct API grants. Protected QA/approval before migration activation.
+
+## #417 — Public project profile, support and scope
+
+- Admin-reviewed project details only; hide returns a neutral locked page and no preview image. Public project cards use authentic DX logo, project badge, approved title and About, with readable small-card typography. Owner may add a safe HTTPS support URL; omit it if absent. No payment processing.
+- Follow at the top, latest announcement first; desktop side pane and compact mobile history. Explicitly labeled public-page update replaces duplicate checkbox, without automatic publication.
+- Optional approved scope and completion: choose entire collections or individual books; a collection suppresses its children. Weighted progress is distinct edited verses divided by distinct available verses in that scope. Scope labels, completion and translation names are independently reviewed; no private names or work content are automatically exposed.
+
+## #461 — Public announcement discussions and continuation
+
+- Signed-in readers use their DrashX account. Public announcements can be liked, commented on, and replied to; contributors are identified with a compact badge, with bounded threading and moderation. Team and follower notifications must remain scoped, deduplicated and privacy-safe.
+- Guests can start Follow, Like, Comment or Reply, register or sign in, then return to that exact visible project/post. Follow/Like preserve explicit intent idempotently; comments and replies open the composer, never post unreviewed text. Expire intent, recheck visibility, permissions, block and legal status, and never accept an arbitrary return URL.
+- Facebook and X sign-in are a future optional convenience only after provider setup, security/identity linking, privacy and costs are verified/approved. Never display a nonfunctional provider button or allow anonymous spam. #332 compact controls and accessible phone/desktop QA required.

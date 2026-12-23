@@ -1,3 +1,4 @@
+import {loadResearchExportPicker} from "@/lib/project-research-export-server";
 import Link from "next/link";
 import {SectionExportButton} from "@/app/components/section-export-button";
 import {readSection} from "@/lib/section-reader";
@@ -46,10 +47,11 @@ async function ProjectExport({params,searchParams}: {params: Promise<{slug: stri
      <Link href={`/projects/${slug}/export?mode=verses`} className="inline-flex min-h-11 items-center text-sm text-md-primary underline">Review credits and chapter-and-verse export</Link>
     </main>;
   }
-  const [account, coverageResponse, articlePicker,creditCatalog] = await Promise.all([
+  const [account, coverageResponse, articlePicker,creditCatalog,researchPicker] = await Promise.all([
     loadAccountShell(), access.supabase.rpc("project_progress",{p_project_id:access.project.id}),
     loadExportArticlePicker(access.supabase,access.project.id,access.books).catch(()=>null),
     loadProjectCredits(access.supabase,access.project.id),
+    loadResearchExportPicker(access.supabase,access.project.id),
   ]);
   const coverage = coverageResponse.error ? null : parseExportBookCoverage(coverageResponse.data);
   const defaults = defaultsForExport(access.project.title, access.legacyIds);
@@ -75,6 +77,6 @@ async function ProjectExport({params,searchParams}: {params: Promise<{slug: stri
     </div>
     {access.books.length ? <ExportStudio options={restoreContributorCredits(typeof saved==="string"?defaults:saved,creditCatalog)} books={access.books}
       coverage={coverage} readerNaming={account.readerNaming} projectNumbering={access.numbering} taxonomy={access.taxonomy}
-      articlePicker={articlePicker} creditCatalog={creditCatalog} isOwner={access.isOwner} canEdit={access.canEdit} endpoint={`/projects/${slug}/export/pdf`}/> : <p>No books are available to export yet.</p>}
+      articlePicker={articlePicker} researchPicker={researchPicker} creditCatalog={creditCatalog} isOwner={access.isOwner} canEdit={access.canEdit} endpoint={`/projects/${slug}/export/pdf`}/> : <p>No books are available to export yet.</p>}
   </main>;
 }
