@@ -1,10 +1,18 @@
+import {cache} from 'react';
 import {currentUser} from '@/lib/supabase/server';
 import {decodePublicCommunity,decodeManagedCommunity} from '@/lib/project-community';
 import {AnnouncementList,FollowProject,ManageAnnouncements} from './project-community-controls';
-export async function ProjectCommunity({publicId}:{publicId:string}){
+const readCommunity=cache(async(publicId:string)=>{
  const {supabase,user}=await currentUser();if(!supabase)return null;
- const {data,error}=await supabase.rpc('read_project_community',{p_public_id:publicId});const result=error?null:decodePublicCommunity(data);if(!result)return null;
- return <section className="grid min-w-0 gap-3 rounded-2xl bg-md-surface-container p-4" aria-label="Project announcements"><header className="flex flex-wrap items-center justify-between gap-2"><h2 className="text-lg font-semibold">Announcements</h2><FollowProject publicId={publicId} following={result.following} available={result.can_follow} signedIn={!!user}/></header><AnnouncementList entries={result.announcements}/></section>;
+ const {data,error}=await supabase.rpc('read_project_community',{p_public_id:publicId});const result=error?null:decodePublicCommunity(data);return result?{...result,signedIn:!!user}:null;
+});
+export async function PublicProjectFollow({publicId}:{publicId:string}){
+ const result=await readCommunity(publicId);if(!result)return null;
+ return <FollowProject publicId={publicId} following={result.following} available={result.can_follow} signedIn={result.signedIn}/>;
+}
+export async function ProjectCommunity({publicId}:{publicId:string}){
+ const result=await readCommunity(publicId);if(!result)return null;
+ return <aside className="grid min-w-0 gap-3 rounded-2xl bg-md-surface-container p-4 lg:col-start-2 lg:row-start-1" role="region" aria-label="Project announcements"><h2 className="text-lg font-semibold"><span className="lg:hidden">Latest update</span><span className="hidden lg:inline">Project updates</span></h2><AnnouncementList entries={result.announcements}/></aside>;
 }
 export async function ProjectAnnouncementManager({projectId,slug}:{projectId:number;slug:string}){
  const {supabase,user}=await currentUser();if(!supabase||!user)return null;

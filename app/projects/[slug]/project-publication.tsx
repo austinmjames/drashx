@@ -31,9 +31,9 @@ export function ProjectPublication({slug,value}:{slug:string;value:ProjectPublic
      <label className="flex min-h-11 items-start gap-2 text-sm"><input type="checkbox" name="showProgress" value="yes" defaultChecked={value.publishedProgress!==null} className="mt-1 size-4 shrink-0"/><span>Show project progress{value.currentProgress&&<span className="block text-xs text-fg-secondary">{value.currentProgress.verses} verses · {value.currentProgress.commentary} commentary · {value.currentProgress.articles} articles</span>}</span></label>
      <label className="flex min-h-11 items-start gap-2 text-sm"><input type="checkbox" name="showPublicWorks" value="yes" defaultChecked={value.showPublicWorks} className="mt-1 size-4 shrink-0"/>Show separately approved public commentary and articles</label>
     </fieldset>
-    <label className="flex min-h-11 items-start gap-2 text-sm"><input type="checkbox" name="publicationConsent" value="yes" required className="mt-1 size-4 shrink-0"/>I approve making these reviewed details public. Search engines and social platforms may retain copies after I make the page private.</label>
+    <p className="text-xs text-fg-secondary">Submitting the reviewed details makes them public. Search engines and social platforms may retain copies after you make the page private.</p>
     {!valid&&<p role="status" className="text-sm text-status-error">Use a title of up to 200 characters and About of up to 2,000 characters before publishing.</p>}
-    <PendingSubmitButton disabled={!valid} pendingLabel="Publishing reviewed details…" className={accountButtonClass+" justify-self-start"}>{value.published?"Update public page":"Make public"}</PendingSubmitButton>
+    <PendingSubmitButton name="publicationConsent" value="yes" disabled={!valid} pendingLabel="Publishing reviewed details…" className={accountButtonClass+" justify-self-start"}>{value.published?"Update public page":"Make public"}</PendingSubmitButton>
    </form>
   </details>}
  </section>;

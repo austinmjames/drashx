@@ -301,6 +301,8 @@ const api=createServer(async(req,res)=>{
     if(name==="project_import_preview_available")return (await first("select public.project_import_preview_available($1) data",[info.p_project])).data;
     if(name==="project_import_catalog")return (await first("select public.project_import_catalog($1,$2,$3::jsonb) data",[info.p_project,info.p_kind,JSON.stringify(info.p_chapters)])).data;
     if(name==="project_import_snapshot")return (await first("select public.project_import_snapshot($1,$2,$3::bigint[],$4::text[]) data",[info.p_project,info.p_kind,info.p_verses,info.p_sources])).data;
+    if(name==="my_project_support")return (await first("select public.my_project_support($1) data",[info.p_project])).data;
+    if(name==="set_project_support")return (await first("select public.set_project_support($1,$2,$3) data",[info.p_project,info.p_revision,info.p_url])).data;
     if(name==="read_published_project")return (await first("select public.read_published_project($1) data",[info.p_public_id])).data;
     if(name==="project_member_word_contributions")return (await first("select public.project_member_word_contributions($1) data",[info.p_project])).data;
     if(name==="project_member_contributions")return (await first("select public.project_member_contributions($1) data",[info.p_project])).data;
@@ -451,7 +453,7 @@ const app=spawn(process.execPath,["node_modules/next/dist/bin/next",process.env.
 let browser;
 try{
  let ready=false;for(let i=0;i<60&&!ready;i++){try{ready=(await fetch(base+"/login",{signal:AbortSignal.timeout(3000)})).ok;}catch{await sleep(200);}}assert(ready);
- browser=await chromium.launch({executablePath:await bundled.executablePath(),args:bundled.args});
+ browser=await chromium.launch({executablePath:await bundled.executablePath(),args:process.env.DRASHX_TEST_DISABLE_GPU==="1"?[...bundled.args.filter(arg=>!/^--(?:in-process-gpu|use-gl=|use-angle=|enable-unsafe-swiftshader)/.test(arg)),"--disable-gpu","--disable-software-rasterizer"]:bundled.args});
  const make=async(id,width)=>{const ctx=await browser.newContext({viewport:{width,height:860},isMobile:width<768,hasTouch:width<768});await ctx.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort());if(id)await ctx.addCookies([{name:"sb-127-auth-token",value:session(id),url:base}]);return ctx;};
  if(managerFixture){
   const read=()=>serial(()=>actor(owner,async()=>(await first("select public.my_book_credit_manager() data")).data));
@@ -1526,15 +1528,17 @@ try{
   const hidden=t=>t.p.getByRole("heading",{name:"This project is private.",exact:true});
     const before=await open(owner,390,"light",ownerRoute);assert.equal(await before.p.getByRole("heading",{name:/Project visibility:/}).count(),0);await before.c.close();const preview=await open(null,390,"light",base+"/published-projects/private");await hidden(preview).waitFor();await preview.c.close();
     await q("update private.project_publication_controls set enabled=true");
+    await q("update private.project_support_controls set enabled=true");
     await q("update public.project_members set role='editor',access_level='full_editor' where project_id=$1 and user_id=$2",[project.id,recipient]);
     let originalId;
+    const settings=await open(owner,390,"light",ownerRoute+"?tab=settings");await settings.p.getByRole("button",{name:"Edit project support link"}).click();await settings.p.getByRole("textbox",{name:"Support URL"}).fill("https://support.example.org/fixture");await settings.p.getByRole("button",{name:"Save link",exact:true}).click();await settings.p.getByRole("dialog").getByRole("button",{name:"Save link",exact:true}).click();await settings.p.getByText("https://support.example.org/fixture",{exact:true}).waitFor();await settings.c.close();
     for(const [width,scheme] of [[320,"dark"],[390,"light"],[768,"dark"],[1280,"dark"]]){
       const title="Public fixture "+width,about="Approved About "+width+" <script>not executable</script>";
       await q("update public.projects set title=$1,description=$2 where id=$3",[title,about,project.id]);
       const t=await open(owner,width,scheme,ownerRoute),p=t.p;const section=p.getByRole("region",{name:"Project visibility: Private",exact:true});await section.waitFor();
       const publish=section.getByRole("button",{name:"Make public",exact:true});await publish.waitFor();
-      await publish.click();assert.equal(await section.getByRole("checkbox",{name:/I approve making these reviewed details public/}).isChecked(),false);assert.equal(await section.getByRole("checkbox",{name:/Show project progress/}).isChecked(),false);assert.equal(await section.getByRole("checkbox",{name:/Show separately approved/}).isChecked(),false);assert.equal((await serial(()=>first("select coalesce((select published from private.project_publications where project_id=$1),false) published",[project.id]))).published,false);
-      if(width===390)await section.getByRole("checkbox",{name:/Show project progress/}).check();await section.getByRole("checkbox",{name:/I approve making these reviewed details public/}).check();await publish.click();await p.getByRole("heading",{name:"Project visibility: Public",exact:true}).waitFor();
+      assert.equal(await section.getByRole("checkbox",{name:/I approve making these reviewed details public/}).count(),0);assert.equal(await section.getByRole("checkbox",{name:/Show project progress/}).isChecked(),false);assert.equal(await section.getByRole("checkbox",{name:/Show separately approved/}).isChecked(),false);assert.equal((await serial(()=>first("select coalesce((select published from private.project_publications where project_id=$1),false) published",[project.id]))).published,false);
+      if(width===390){await publish.evaluate(b=>b.form.requestSubmit());await p.waitForURL(/publicationError=1/);assert.equal((await serial(()=>first("select coalesce((select published from private.project_publications where project_id=$1),false) published",[project.id]))).published,false);await section.getByRole("checkbox",{name:/Show project progress/}).check();}await publish.click();await p.getByRole("heading",{name:"Project visibility: Public",exact:true}).waitFor();
       const data=await serial(()=>first("select public_id,title,about,badge,start_date,collaborator_count,progress,show_public_works from private.project_publications where project_id=$1",[project.id]));
       if(originalId)assert.equal(data.public_id,originalId);else originalId=data.public_id;
       const path="/published-projects/"+data.public_id,href=base+path;
@@ -1545,16 +1549,18 @@ try{
       await publicSection.getByRole("button",{name:"Copy link",exact:true}).click();await publicSection.getByText("Public link copied.",{exact:true}).waitFor();
       assert((await p.evaluate(()=>window.__publicClipboard)).endsWith(path));await publicSection.getByRole("button",{name:"Share",exact:true}).click();assert.equal((await p.evaluate(()=>window.__publicShare)).title,title);
       const guest=await open(null,width,scheme,href);await guest.p.getByRole("heading",{name:title,exact:true}).waitFor();await guest.p.getByText(about,{exact:true}).waitFor();await guest.p.getByText("Started",{exact:true}).waitFor();await guest.p.getByText("Collaborators",{exact:true}).waitFor();assert.equal(data.collaborator_count,2);assert.equal(data.show_public_works,false);if(width===390){await guest.p.getByRole("heading",{name:"Project progress"}).waitFor();assert.deepEqual(data.progress,{verses:1,commentary:1,articles:0});}else assert.equal(await guest.p.getByRole("heading",{name:"Project progress"}).count(),0);assert.equal(await guest.p.locator('script').filter({hasText:"not executable"}).count()===0||await guest.p.evaluate(()=>document.querySelector("main script")===null),true);
-      const response=await fetch(href,{headers:{"User-Agent":"Twitterbot"}}),html=await response.text();assert.equal(response.status,200);assert.match(response.headers.get("cache-control")??"",/no-store/);assert(html.includes("og:title")&&html.includes(title)&&html.includes("Approved About"));assert(!html.includes("A private commentary.")&&!html.includes("fixture-0@example.test"));
+      const donation=guest.p.getByRole("link",{name:/Support project/});assert.equal(await donation.getAttribute("href"),"https://support.example.org/fixture");assert.match(await donation.getAttribute("rel"),/noopener noreferrer/);const card=await fetch(href+"/card.png");assert.equal(card.status,200);assert.match(card.headers.get("content-type"),/image\/png/);assert.match(card.headers.get("cache-control"),/no-store/);if(width===390){const {writeFile}=await import("node:fs/promises");await writeFile("/tmp/drashx-project-preview.png",Buffer.from(await card.arrayBuffer()));}
+      const response=await fetch(href,{headers:{"User-Agent":"Twitterbot"}}),html=await response.text();assert.equal(response.status,200);assert.match(response.headers.get("cache-control")??"",/no-store/);assert(html.includes("og:title")&&html.includes(title)&&html.includes("Approved About"));assert(html.includes("card.png"));assert(!html.match(/<meta[^>]*support\.example\.org[^>]*>/));assert(!html.includes("A private commentary.")&&!html.includes("fixture-0@example.test"));
       const e=await open(recipient,width,scheme,ownerRoute);assert.equal(await e.p.getByRole("heading",{name:/Project visibility:/}).count(),0);await e.c.close();
       const v=await open(viewer,width,scheme,ownerRoute);assert.equal(await v.p.getByRole("heading",{name:/Project visibility:/}).count(),0);await v.c.close();
       await q("update public.projects set description='UNPUBLISHED PRIVATE EDIT' where id=$1",[project.id]);await guest.p.reload();await guest.p.getByText(about,{exact:true}).waitFor();assert.equal(await guest.p.getByText("UNPUBLISHED PRIVATE EDIT",{exact:true}).count(),0);
-      await p.reload();await p.getByRole("button",{name:"Update public page",exact:true}).waitFor();
+      await p.reload();await p.getByRole("button",{name:"Update public page",exact:true}).click();await p.waitForURL(/publicationSaved=1/);await guest.p.reload();await guest.p.getByText("UNPUBLISHED PRIVATE EDIT",{exact:true}).waitFor();
       await p.getByRole("button",{name:"Make private",exact:true}).click();await p.getByRole("heading",{name:"Project visibility: Private",exact:true}).waitFor();assert.equal(await p.getByRole("link",{name:/published-projects/}).count(),0);
       await guest.p.reload();await hidden(guest).waitFor();assert.equal(await guest.p.getByText(about,{exact:true}).count(),0);
       if(width===390){const unknown=await open(null,width,scheme,base+"/published-projects/00000000-0000-4000-8000-000000000000");await hidden(unknown).waitFor();assert.equal(await unknown.p.locator("main").innerText(),await guest.p.locator("main").innerText());await unknown.c.close();}
       assert(await guest.p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
 
+      assert.equal(await guest.p.getByRole("link",{name:/Support project/}).count(),0);const blocked=await fetch(href+"/card.png");assert.equal(blocked.status,404);assert.match(blocked.headers.get("cache-control"),/no-store/);
       const invisible=await fetch(href,{headers:{"User-Agent":"Twitterbot"}}),body=await invisible.text();
       assert([404,200].includes(invisible.status));assert.match(body,/noindex/);assert(!body.includes(title)&&!body.includes("Approved About")&&!body.includes("UNPUBLISHED PRIVATE EDIT"));
       await guest.c.close();await t.c.close();console.log(width,scheme,"owner-only publication consent, anon public snapshot/metadata, copy/share, private edits and hide/republish ID PASS");

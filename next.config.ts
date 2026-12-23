@@ -15,6 +15,7 @@ const nextConfig: NextConfig = {
       { source: "/join", headers: [{ key: "Referrer-Policy", value: "no-referrer" }, { key: "Cache-Control", value: "private, no-store" }] },
       { source: "/invite/:rest*", headers: [{ key: "Referrer-Policy", value: "no-referrer" }, { key: "Cache-Control", value: "private, no-store" }] },
       {source:"/published-works/:rest*",headers:[{key:"Cache-Control",value:"private, no-store, max-age=0"}]},
+      {source:"/published-projects/:rest*",headers:[{key:"Cache-Control",value:"private, no-store, max-age=0"}]},
       {source:"/shared-works/:rest*",headers:[{key:"Cache-Control",value:"private, no-store, max-age=0"},{key:"X-Robots-Tag",value:"noindex, nofollow"},{key:"Referrer-Policy",value:"no-referrer"}]},
       {source:"/api/shared-works/:rest*",headers:[{key:"Cache-Control",value:"private, no-store, max-age=0"},{key:"X-Robots-Tag",value:"noindex, nofollow"},{key:"Referrer-Policy",value:"no-referrer"}]},
       ...nonIndexableRoutes.map((path) => ({
