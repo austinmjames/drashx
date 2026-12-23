@@ -218,7 +218,16 @@ export async function setProjectPublication(form:FormData){
  const mode=form.get("mode"),revision=form.get("revision");
  if((mode!=="publish"&&mode!=="hide")||typeof revision!=="string"||!/^\d{1,15}$/.test(revision)||(mode==="publish"&&form.get("publicationConsent")!=="yes"))redirect(path+"?publicationError=1");
  let badge:unknown=null;try{badge=JSON.parse(String(form.get("badge")??"null"));}catch{redirect(path+"?publicationError=1");}
- const result=await supabase.rpc("set_my_project_publication",{p_project:projectId,p_publish:mode==="publish",p_revision:Number(revision),p_title:String(form.get("title")??""),p_about:String(form.get("about")??""),p_badge:badge});
+ const base={p_project:projectId,p_revision:Number(revision),p_title:String(form.get("title")??""),p_about:String(form.get("about")??""),p_badge:badge};
+ let result;
+ if(mode==="hide") result=await supabase.rpc("set_my_project_publication",{...base,p_publish:false});
+ else{
+  const startDate=form.get("startDate"),collaboratorCount=form.get("collaboratorCount");
+  if(typeof startDate!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(startDate)||typeof collaboratorCount!=="string"||!/^\d{1,15}$/.test(collaboratorCount))redirect(path+"?publicationError=1");
+  let progress:unknown=null;
+  if(form.get("showProgress")==="yes")try{const {decodeProjectPublicProgress}=await import("@/lib/public-project-publication");progress=decodeProjectPublicProgress(JSON.parse(String(form.get("progress")??"null")));if(progress===null)redirect(path+"?publicationError=1");}catch{redirect(path+"?publicationError=1");}
+  result=await supabase.rpc("set_my_project_publication_details",{...base,p_start_date:startDate,p_collaborator_count:Number(collaboratorCount),p_progress:progress,p_show_public_works:form.get("showPublicWorks")==="yes"});
+ }
  if(result.error||result.data!==true)redirect(path+"?publicationError=1");
  revalidatePath(path);revalidatePath("/published-projects/[publicId]","page");redirect(path+"?publicationSaved=1");
 }

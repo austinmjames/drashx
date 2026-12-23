@@ -1,3 +1,4 @@
+import {ProjectAnnouncementManager} from "@/app/components/project-community";
 import {memberBioMap} from "@/lib/project-member-bios";
 import {ProjectMemberBio} from "./project-member-bio";
 import { DirectInviteForm } from "./direct-invite-form";
@@ -7,6 +8,7 @@ import { decodeEmailOutbox,decodeUsernameOutbox,formatInvitationExpiry,type Emai
 import { decodeSingleInviteRows,singleInvitePath } from "@/lib/single-use-invitations";
 import { InlineProjectDetail } from "./inline-project-detail";
 import { ProjectPublication } from "./project-publication";
+import { ProjectPublicPageLink, resolveProjectPublicPageHref } from "./project-public-page-link";
 import { decodeProjectPublication } from "@/lib/public-project-publication";
 import {decodeProjectWordContributions} from "@/lib/project-word-contributions";
 import {decodeProjectContributions} from "@/lib/project-member-contributions";
@@ -35,8 +37,8 @@ import { ProFeaturePrompts } from "@/app/projects/pro-feature-prompts";
 import { ProjectLoading } from "@/app/components/project-loading";
 import { RedirectErrorToast, RedirectSuccessToast } from "@/app/components/action-toast";
 import { StatusNotice } from "@/app/components/status-notice";
-import { BookOpen, ChevronDown, ChevronRight, FileDown, Upload, FolderOpen, History, Lock, Settings2, Shield, Trash2, UserPlus, Users } from "lucide-react";
-import { accountButtonClass, accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
+import { ChevronDown, ChevronRight, FileDown, Upload, FolderOpen, History, Lock, Settings2, Shield, Trash2, UserPlus, Users } from "lucide-react";
+import { accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
@@ -55,7 +57,6 @@ import {
 import { hasComplimentaryProjectPro } from "@/lib/project-plan";
 import { PROJECT_ACCESS_LABELS, projectAccessFor } from "@/lib/project-access";
 import { loadProjectMembership } from "@/lib/project-membership";
-import { projectPassageHref } from "@/lib/project-passage";
 import { CopyLink } from "@/app/components/copy-link";
 import { NotConfigured } from "@/app/components/not-configured";
 import { supabaseEnv } from "@/lib/supabase/env";
@@ -120,7 +121,7 @@ async function ProjectDetail({
   if (!membership) notFound();
 
   const role = membership.role as string;
-  const { level, canEditProject: canEdit, isOwner, allows } = projectAccessFor(membership);
+  const { level, canEditProject: canEdit, isOwner, isAdmin, allows } = projectAccessFor(membership);
   const mayWrite = allows("add_commentary") || allows("edit_translation");
   const importPreviewAvailable=activeSection==="settings"&&mayWrite&&process.env.DRASHX_PROJECT_IMPORT_PREVIEW_ENABLED==="1"&&(await supabase.rpc("project_import_preview_available",{p_project:project.id})).data===true;
 
@@ -151,8 +152,9 @@ async function ProjectDetail({
   ]);
   const bioResult=activeSection==="people"?await supabase.rpc("studio_member_bios",{p_project:project.id}):null;
   const bios=memberBioMap(bioResult?.error?null:bioResult?.data);
-  const [linkCapability,linkRows,workCapability,workRows]=activeSection==="details"?await Promise.all([supabase.rpc("link_share_available"),supabase.rpc("project_link_shares",{p_project:project.id}),supabase.rpc("work_publication_available"),supabase.rpc("project_work_publications",{p_project:project.id})]):[];
+  const [linkCapability,linkRows,workCapability,workRows,publicPageResult]=activeSection==="details"?await Promise.all([supabase.rpc("link_share_available"),supabase.rpc("project_link_shares",{p_project:project.id}),supabase.rpc("work_publication_available"),supabase.rpc("project_work_publications",{p_project:project.id}),supabase.rpc("my_project_public_page_path",{p_project:project.id})]):[];
   const publication=publicationResult.error?null:decodeProjectPublication(publicationResult.data);
+  const publicPageHref=resolveProjectPublicPageHref(publicPageResult?.error?null:publicPageResult?.data,publication);
   const wordContributions=wordResult.error?null:decodeProjectWordContributions(wordResult.data);
   const contributions=countResult.error?null:decodeProjectContributions(countResult.data);
   const unavailableWords=!!wordResult.error&&!["PGRST202","42883"].includes(wordResult.error.code??"")||!!wordResult.data&&!wordContributions;
@@ -197,25 +199,21 @@ async function ProjectDetail({
   const memberMessage = error === "role" ? "Choose a valid access level." : "Could not change this collaborator’s access. Refresh and try again.";
 
   return (
-    <main className="mx-auto flex w-full min-w-0 max-w-4xl flex-1 flex-col gap-5 px-4 py-5 sm:gap-6 sm:px-6 sm:py-8">
-      <header className="grid min-w-0 gap-3">
-        <div className="flex min-w-0 flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-start sm:justify-between">
-          <div className="min-w-0 flex-1">
-            <div className={pageBackTitleRowClass}>
-              <PageBackLink href="/projects" label="Back to projects" />
-              <h1 dir="auto" className="flex min-w-0 items-center gap-2 text-2xl font-semibold [overflow-wrap:anywhere]"><ProjectBadge slug={project.slug} name={project.title} badge={badge}/><bdi>{project.title}</bdi></h1>
-            </div>
-            <p className="mt-1 text-xs font-medium text-fg-secondary">{isOwner ? "Project owner" : PROJECT_ACCESS_LABELS[level]}</p>
+    <main className="mx-auto flex w-full min-w-0 max-w-4xl flex-1 flex-col gap-3 px-4 py-3 sm:gap-4 sm:px-6 sm:py-6">
+      <header className="flex min-w-0 flex-wrap items-center justify-between gap-2">
+        <div className={pageBackTitleRowClass+" flex-1"}>
+          <PageBackLink href="/projects" label="Back to projects" />
+          <div className="min-w-0">
+            <h1 dir="auto" className="text-lg font-semibold leading-tight wrap-anywhere sm:text-2xl">{activeSection==="details"?"Project details":project.title}</h1>
+            <p className="text-xs font-medium text-fg-secondary">{isOwner ? "Project owner" : PROJECT_ACCESS_LABELS[level]}</p>
           </div>
-          <div className="flex flex-wrap items-center gap-2">
-            <Link className={accountButtonClass} href={directory.projects.find(item=>item.slug===slug)?.sectionStartHref??projectPassageHref(slug, "genesis", 1)}>
-              <BookOpen aria-hidden="true" className="size-4 shrink-0" /> Open editor
+        </div>
+        <div className="flex shrink-0 flex-wrap items-center gap-1">
+          {activeSection==="details"&&<ProjectPublicPageLink href={publicPageHref}/>}
+          <div className="hidden md:block">
+            <Link href={`/projects/${slug}/export`} className={accountSecondaryButtonClass}>
+              <FileDown aria-hidden="true" className="size-4 shrink-0" /> Export
             </Link>
-            <div className="hidden md:block">
-              <Link href={`/projects/${slug}/export`} className={accountSecondaryButtonClass}>
-                <FileDown aria-hidden="true" className="size-4 shrink-0" /> Export
-              </Link>
-            </div>
           </div>
         </div>
       </header>
@@ -246,23 +244,23 @@ async function ProjectDetail({
       {error && query.saveFailed === "1" ? <RedirectErrorToast message={projectError} parameter="saveFailed" /> : null}
       {query.publicationError==="1"&&<StatusNotice tone="error">Project visibility was not changed. Review the current details and try again.</StatusNotice>}
       {query.publicationSaved==="1"&&<RedirectSuccessToast message="Project visibility updated." parameter="publicationSaved"/>}
-      <section aria-labelledby="project-identity-heading" className="grid min-w-0 gap-3">
-        <h2 id="project-identity-heading" className="text-xl font-medium">Project details</h2>
-        <div className="grid min-w-0 items-start gap-3 sm:grid-cols-[8rem_minmax(0,1fr)]">
-          <div className="grid gap-2">
+      <section aria-label="Project details" className="grid min-w-0 gap-2 rounded-2xl bg-md-surface-container p-3 sm:p-4">
+        <div className="grid min-w-0 grid-cols-[4.5rem_minmax(0,1fr)] items-start gap-2 sm:grid-cols-[5rem_minmax(0,1fr)] sm:gap-4">
+          <div data-project-identity-badge className="grid min-w-0 justify-items-center pt-1">
             {isOwner&&directory.badgesReady?<ProjectBadgeSettings slug={project.slug} name={project.title} saved={badge}/>:<ProjectBadge slug={project.slug} name={project.title} badge={badge} size="preview"/>}
-            <dl className="grid gap-1 text-xs text-fg-secondary">
-              <dt>Started</dt><dd className="text-sm text-fg-primary"><time dateTime={project.created_at}>{new Intl.DateTimeFormat("en-US",{dateStyle:"medium",timeZone:"UTC"}).format(new Date(project.created_at))}</time></dd>
-              <dt>{wordContributions?"Writing contributors":"Current members"}</dt><dd className="text-sm text-fg-primary">{wordContributions?[...wordContributions.members.values()].filter(v=>v.commentary+v.articles+v.translations>0).length:members?.length??"Unavailable"}</dd>
-            </dl>
           </div>
-          <div className="grid min-w-0 gap-2">
+          <div data-project-identity-fields className="grid min-w-0 gap-1">
             <InlineProjectDetail key={project.slug+":title"} field="title" initial={{value:project.title,revision:project.updated_at}} save={canEdit?saveProjectDetail.bind(null,project.slug,"title"):undefined}/>
             <InlineProjectDetail key={project.slug+":description"} field="description" initial={{value:project.description,revision:project.updated_at}} save={canEdit?saveProjectDetail.bind(null,project.slug,"description"):undefined}/>
           </div>
         </div>
+        <dl data-project-identity-meta className="flex min-w-0 flex-wrap items-baseline gap-x-3 gap-y-1 border-t border-border-subtle pt-2 text-xs text-fg-secondary">
+          <div className="flex min-w-0 flex-wrap items-baseline gap-x-1.5"><dt>Started</dt><dd className="font-medium text-fg-primary"><time dateTime={project.created_at}>{new Intl.DateTimeFormat("en-US",{dateStyle:"medium",timeZone:"UTC"}).format(new Date(project.created_at))}</time></dd></div>
+          <div className="flex min-w-0 flex-wrap items-baseline gap-x-1.5"><dt>Current members</dt><dd className="font-medium tabular-nums text-fg-primary">{members?.length??"Unavailable"}</dd></div>
+        </dl>
       </section>
       {publication&&<ProjectPublication slug={project.slug} value={publication}/>}
+      {isAdmin&&<ProjectAnnouncementManager projectId={project.id} slug={project.slug}/>}
       {isOwner&&(linkCapability?.data===true||Array.isArray(linkRows?.data)&&linkRows.data.length>0)&&<Link className={accountSecondaryButtonClass+" self-start"} href={"/projects/"+encodeURIComponent(project.slug)+"/link-share"}>Manage share links</Link>}
       {(workCapability?.data===true||Array.isArray(workRows?.data)&&workRows.data.length>0)&&<Link className={accountSecondaryButtonClass+" self-start"} href={"/projects/"+encodeURIComponent(project.slug)+"/publication"}>Manage public works</Link>}
       <ProjectProgress

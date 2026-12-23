@@ -45,6 +45,7 @@
 [2b][p2] [In Progress] #243 (x1): Publish a DrashX release RSS feed GrokBot can update (GitHub #243)
 [2b][p2] [Planned] #100 (x1): SEO: noindex meta on private and auth pages (GitHub #147)
 [2b][p2] [Planned] #101 (x1): SEO: Richer book pages and internal linking (GitHub #148)
+[2c][p1] [In Progress] #455 (x1): Public project announcements and follow/unfollow (GitHub #455)
 [2c][p3] [Planned] #027 (x1): Launch clips, verse posts, and notes
 [3][p2] [Planned] #030 (x1): Import verse-shaped corpora still unloaded
 [3][p3] [In Progress] #031 (x1): Talmud-style sections of any depth

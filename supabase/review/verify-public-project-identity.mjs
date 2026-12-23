@@ -8,7 +8,11 @@ const first=async(sql,args=[]) => (await q(sql,args))[0];
 const actor=async(id,fn)=>{await db.exec("begin");try{await db.exec(id?"set local role authenticated":"set local role anon");await q("select set_config('request.jwt.claim.sub',$1,true),set_config('request.jwt.claims',$2,true)",[id??"",JSON.stringify({email:id?id+"@example.invalid":""})]);const result=await fn();await db.exec("commit");return result;}catch(error){await db.exec("rollback");throw error;}};
 const json=(id,sql,args=[])=>actor(id,()=>first(sql,args)).then(x=>x.data);
 const state=(id,p)=>json(id,"select public.my_project_publication($1) data",[p]);
-const change=(id,p,publish,revision,title="",about="",badge=null)=>json(id,"select public.set_my_project_publication($1,$2,$3,$4,$5,$6::jsonb) data",[p,publish,revision,title,about,badge===null?null:JSON.stringify(badge)]);
+const change=async(id,p,publish,revision,title="",about="",badge=null,showProgress=false,showWorks=false)=>{
+ if(!publish)return json(id,"select public.set_my_project_publication($1,false,$2,'','',null) data",[p,revision]);
+ const reviewed=await state(id,p);
+ return json(id,"select public.set_my_project_publication_details($1,$2,$3,$4,$5::jsonb,$6::date,$7,$8::jsonb,$9) data",[p,revision,title,about,badge===null?null:JSON.stringify(badge),reviewed?.current_start_date??null,reviewed?.current_collaborator_count??null,showProgress?JSON.stringify(reviewed?.current_progress??null):null,showWorks]);
+};
 const read=(id,publicId)=>json(id,"select public.read_published_project($1) data",[publicId]);
 try{
  await db.exec(await readFile("supabase/tests/auth_stub.sql","utf8"));
@@ -36,10 +40,15 @@ try{
  for(const id of [editor,viewer,outsider])assert.equal(await change(id,p,true,0,"Public Title","Public About",badge),false);
  assert.equal(await change(unconfirmed,p3,true,0,"Unconfirmed"),false);assert.equal(await change(unaccepted,p4,true,0,"Unaccepted"),false);
  assert.equal(await change(owner,p,true,0,"Old title","Public About",badge),false);assert.equal(await change(owner,p,true,0,"Public Title","Unreviewed",badge),false);assert.equal(await change(owner,p,true,0,"Public Title","Public About",null),false);
+ assert.equal(await json(owner,"select public.set_my_project_publication($1,true,0,$2,$3,$4::jsonb) data",[p,"Public Title","Public About",JSON.stringify(badge)]),false);
+ assert.equal(await json(owner,"select public.set_my_project_publication_details($1,0,$2,$3,$4::jsonb,$5::date,999,null,false) data",[p,"Public Title","Public About",JSON.stringify(badge),own.current_start_date]),false);
+ assert.equal(await json(owner,"select public.my_project_public_page_path($1) data",[p]),"/published-projects/private");
+ assert.equal(await json(editor,"select public.my_project_public_page_path($1) data",[p]),"/published-projects/private");
+ assert.equal(await json(outsider,"select public.my_project_public_page_path($1) data",[p]),null);
  assert.equal(await change(owner,p,true,0,"Public Title","Public About",badge),true);
  own=await state(owner,p);const publicId=own.public_id;assert.match(publicId,/^[0-9a-f-]{36}$/);assert.equal(own.revision,1);
- const snapshot={public_id:publicId,title:"Public Title",about:"Public About",badge};
- assert.deepEqual(await read(null,publicId),snapshot);assert.deepEqual(await read(outsider,publicId),snapshot);
+ const snapshot={public_id:publicId,title:"Public Title",about:"Public About",badge,start_date:own.current_start_date,collaborator_count:2,progress:null,show_public_works:false};
+ assert.deepEqual(await read(null,publicId),snapshot);assert.deepEqual(await read(outsider,publicId),snapshot);assert.equal(await json(editor,"select public.my_project_public_page_path($1) data",[p]),"/published-projects/"+publicId);
  assert.deepEqual(Object.keys(snapshot).sort(),Object.keys(await read(null,publicId)).sort());
  assert.equal(await read(null,"00000000-0000-0000-0000-000000000000"),null);
  await assert.rejects(actor(null,()=>q("select * from private.project_publications")),{code:"42501"});
@@ -51,8 +60,9 @@ try{
  assert.equal(await change(owner,p,true,0,"Updated private title","Private unpublished changes",{...badge,letter:"Q"}),false);
  assert.equal(await change(owner,p,true,1,"Public Title","Public About",badge),false);
  assert.equal(await change(owner,p,false,1),true);assert.equal(await read(null,publicId),null);
- own=await state(owner,p);assert.equal(own.public_id,null);assert.equal(own.published_title,null);
- assert.equal(await change(owner,p,true,2,"Updated private title","Private unpublished changes",{...badge,letter:"Q"}),true);
+ own=await state(owner,p);assert.equal(own.public_id,publicId);assert.equal(own.published_title,null);assert.equal(await json(editor,"select public.my_project_public_page_path($1) data",[p]),"/published-projects/private");assert.equal(await json(owner,"select public.my_project_public_page_path($1) data",[p]),"/published-projects/"+publicId);
+ assert.equal(await change(owner,p,true,2,"Updated private title","Private unpublished changes",{...badge,letter:"Q"},true,true),true);
+ const updated=await read(null,publicId);assert.deepEqual(updated.progress,{verses:1,commentary:1,articles:0});assert.equal(updated.show_public_works,true);
  assert.equal((await state(owner,p)).public_id,publicId);assert.equal((await read(null,publicId)).title,"Updated private title");
  await q("update private.project_publication_controls set enabled=false");
  assert.equal(await read(null,publicId),null);assert.equal((await state(owner,p)).public_id,null);

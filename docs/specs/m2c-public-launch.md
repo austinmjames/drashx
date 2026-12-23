@@ -30,3 +30,9 @@ Added Dec 12, 2026 (Austin). Ship with or right after R2d (account and profile),
 `[2c][p3] [Planned] #027 (x1): Launch clips, verse posts, and notes`
 
 **Scope.** From the marketing homepage (milestone 2b, #025): Launch content: short clips of the reader and word study, a verse of the day post (could be automated from the site), and release notes.
+
+## #455 — Public project announcements and follow/unfollow
+
+- Scope: publish, update and explicitly delete bounded plain-text announcements in Basic details for project Owner/Admin; existing public project URL shows announcements and a private per-account follow/unfollow action. No private follower list, counts, membership grant, external notification, messaging or paid services.
+- Acceptance: owner/admin only; anonymous readers see only approved announcement title/body/date on an explicitly public project; signed-in confirmed accounts with current legal acceptance can follow/unfollow idempotently. Hide/transfer suspends updates and follows, preserving history; re-publication of updates and following both require new explicit action. Stale edit revisions fail closed. Compact accessible #332 controls on 320/390/1280px.
+- Schema: private `project_community_controls`, `project_announcements`, `project_followers`; independent default-off capability and existing public-project publication gate, no direct API grants. Protected QA/approval before migration activation.

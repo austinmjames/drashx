@@ -51,6 +51,7 @@ done
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/article_character_limits.sql"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/section_language_availability.sql"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/catalog_library_acl.sql"
+"${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/public_project_details.sql"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/security_definer_grants.sql"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/translation_draft_checked_save.sql"
 echo "Schema and RLS smoke test passed."
