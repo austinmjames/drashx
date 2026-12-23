@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import {defaultsForExport,parseExportOptions} from "../lib/project-export-options";
 import {parseExportCredits} from "../lib/export-credits";
-import {decodeCreditCatalog,defaultContributorCredit,restoreContributorCredits,removeContributorCredit,resolveCurrentCredits,stripLinkedCreditNames,sameCreditChoices,parsePublicationCredit} from "../lib/publication-credits";
+import {decodeCreditCatalog,defaultContributorCredit,restoreContributorCredits,removeContributorCredit,resolveCurrentCredits,stripLinkedCreditNames,sameCreditChoices,parsePublicationCredit,normalizePublicationRole} from "../lib/publication-credits";
 const [a,b,c,d]=Array.from({length:4},(_,i)=>"23200000-0000-4000-8000-"+String(i+1).padStart(12,"0"));
 const catalog=decodeCreditCatalog({enabled:true,unknown_articles:2,overflow:0,candidates:[
  {user_id:a,name:"Approved Name",label:"member-a",editor:true,translator:true},
@@ -37,3 +37,13 @@ assert.equal(decodeCreditCatalog({enabled:true,unknown_articles:0,overflow:0,can
 assert.deepEqual(parsePublicationCredit({enabled:true,credit:"Pen",allow_username:false,revision:1,username:"handle"}),{enabled:true,credit:"Pen",allowUsername:false,revision:1,username:"handle"});
 assert.equal(typeof parseExportOptions({...initial,creditExclusions:[a]},[{id:1,title:"Genesis",chapterCount:50,sort:1,work:1,language:"he"}]),"string");
 console.log("Publication credits: contributor names and fallback, pending omission, legacy/manual, order/reopen, server resolution, no stale/forged name, and withdrawal PASS");
+
+assert.equal(normalizePublicationRole("  Research   editor  "),"Research editor");
+assert.equal(normalizePublicationRole("Role\u202E"),null);
+assert.equal(normalizePublicationRole("x".repeat(81)),null);
+const pref=decodeCreditCatalog({enabled:true,unknown_articles:0,overflow:0,candidates:[{user_id:a,name:"Approved",label:null,editor:true,translator:false,preferred_role:"Research editor"},{user_id:b,name:null,label:null,editor:true,translator:false,preferred_role:"Private"}]})!;
+assert.deepEqual(defaultContributorCredit(pref.candidates[0]),{contributorId:a,name:"Approved",role:"other",customRole:"Research editor"});
+assert.equal(pref.candidates[1].preferredRole,undefined);
+const savedRole=restoreContributorCredits({...legacy,credits:[{contributorId:a,name:"",role:"translator"}]},pref);
+assert.equal(savedRole.credits?.[0].role,"translator"); // owner-selected saved role and history are preserved
+console.log("Approved contributor role defaults, bounded custom role and explicit owner choice PASS");

@@ -1,63 +1,69 @@
 "use client";
 
-import { Brush } from "lucide-react";
+import { Pencil, UserRound } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { avatarBackgrounds,avatarForegrounds,avatarIcons,defaultAvatar,parseAvatarStyle,type AvatarStyle } from "@/lib/avatar-options";
-import { parseAvatarSelection,isCustomAvatar,type AvatarSelection } from "@/lib/avatar-selection";
-import { defaultCustomAvatar,type CustomAvatarRecipe } from "@/lib/custom-avatar";
+import { isCustomAvatar, type AvatarSelection } from "@/lib/avatar-selection";
+import {defaultAvatar} from "@/lib/avatar-options";
+import { defaultCustomAvatar, type CustomAvatarRecipe } from "@/lib/custom-avatar";
 import { ProfileAvatar } from "@/app/components/profile-avatar";
-import { accountControlClass,accountSecondaryButtonClass } from "@/app/components/account-fields";
 import { CustomAvatarBuilder } from "./custom-avatar-builder";
+import { saveAvatarChoice } from "./actions";
+import { useActionConfirmation } from "@/app/components/action-confirmation";
 
-const option="inline-flex min-h-11 shrink-0 flex-col items-center justify-center gap-1 rounded-xl border border-border-subtle p-2 text-xs text-fg-secondary aria-pressed:border-md-primary aria-pressed:bg-md-secondary-container aria-pressed:text-fg-primary focus-visible:outline-2 focus-visible:outline-focus-ring";
-const row="flex min-w-0 max-w-full gap-2 overflow-x-auto pb-1";
-const display=(name:string)=>name.charAt(0).toUpperCase()+name.slice(1);
+const compactAction="inline-flex min-h-11 items-center justify-center gap-1 rounded-xl px-2 text-xs font-medium text-md-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring";
 
-export function PresetAvatarPicker({initial,publiclyVisible,projectVisible,hasImage,customAvailable=false}:{initial:AvatarSelection|null;publiclyVisible:boolean;projectVisible:boolean;hasImage:boolean;customAvailable?:boolean}){
- const [style,setStyle]=useState<AvatarSelection|null>(initial);
- const [publicAvatar,setPublicAvatar]=useState(publiclyVisible);
- const [projectAvatar,setProjectAvatar]=useState(projectVisible);
+/** The avatar is a single public identity choice, not per-audience settings.
+ * Old restricted recipes are retained privately and only shared on an explicit
+ * Apply. The neutral avatar is always available. */
+export function PresetAvatarPicker({initial,publiclyVisible,projectVisible,customAvailable=false,revision}:{initial:AvatarSelection|null;publiclyVisible:boolean;projectVisible:boolean;customAvailable?:boolean;revision:string}){
+ const [style,setStyle]=useState<AvatarSelection|null>(publiclyVisible&&projectVisible?initial:null);
  const [builderInitial,setBuilderInitial]=useState<CustomAvatarRecipe|null>(null);
+ const [savedRecipe,setSavedRecipe]=useState(!!initial);
+ const [pending,setPending]=useState(false),[message,setMessage]=useState(""),[error,setError]=useState(false);
  const lastCustom=useRef<CustomAvatarRecipe|null>(isCustomAvatar(initial)?initial:null);
- const trigger=useRef<HTMLButtonElement>(null);
- const hidden=useRef<HTMLInputElement>(null),letterInput=useRef<HTMLInputElement>(null);
- const custom=isCustomAvatar(style),preset=custom?null:style as AvatarStyle|null;
- useEffect(()=>{letterInput.current?.setCustomValidity(preset?.icon==="letter"&&!parseAvatarStyle(preset)?"Enter one letter.":"");},[preset]);
- useEffect(()=>{hidden.current?.dispatchEvent(new Event("dx-select-value-change",{bubbles:true}));},[style,publicAvatar,projectAvatar]);
- const draft=preset??defaultAvatar;
- const change=(patch:Partial<AvatarStyle>)=>setStyle(previous=>({...(!isCustomAvatar(previous)&&previous?previous:defaultAvatar),...patch}));
- function reset(){setStyle(null);setPublicAvatar(false);setProjectAvatar(false);}
- function openBuilder(){setBuilderInitial(custom?style:lastCustom.current??{...defaultCustomAvatar,background:draft.background});}
- function closeBuilder(){setBuilderInitial(null);requestAnimationFrame(()=>trigger.current?.focus({preventScroll:true}));}
- function applyBuilder(recipe:CustomAvatarRecipe){lastCustom.current=recipe;setStyle(recipe);closeBuilder();}
- return <fieldset className="grid min-w-0 gap-3 sm:col-span-2">
-  <legend className="text-sm font-medium">Avatar</legend>
-  <input type="hidden" name="avatar_present" value="1"/>
-  <input ref={hidden} type="hidden" name="avatar_style" value={JSON.stringify(style)}/>
-  <div className="flex min-w-0 items-center gap-3">
-   <ProfileAvatar style={parseAvatarSelection(style)} className="size-16 text-2xl"/>
-   <div className="grid min-w-0 flex-1 gap-1"><p className="text-sm font-medium">{custom?"Custom illustrated avatar":style?"Your avatar":"Default profile image"}</p>
-    <p className="text-xs text-fg-secondary">{custom?"Your illustrated styling recipe.":"Choose a preset, background and symbol color."}</p></div>
-   {style&&<button type="button" className={accountSecondaryButtonClass} onClick={reset}>{hasImage?"Previous image":"Reset"}</button>}
-  </div>
-  <div className="flex flex-wrap items-center gap-2">
-   {customAvailable&&<button ref={trigger} type="button" onClick={openBuilder} className={accountSecondaryButtonClass}><Brush className="size-4" aria-hidden="true"/>{custom?"Edit custom avatar":"Build custom avatar"}</button>}
-   {custom&&<button type="button" onClick={()=>setStyle({...defaultAvatar,background:style.background})} className="inline-flex min-h-11 items-center rounded-full px-3 text-sm font-medium text-fg-secondary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring">Use a preset</button>}
-  </div>
-  {!custom&&<>
-  <div className="grid min-w-0 gap-1"><span className="text-sm font-medium">Icon or letter</span><div className={row} aria-label="Avatar icon" role="group">
-    {avatarIcons.map(icon=><button key={icon} type="button" className={option} aria-pressed={preset?.icon===icon} onClick={()=>change({icon,letter:icon==="letter"?(draft.letter||"A"):null})}><ProfileAvatar style={{...draft,icon,letter:icon==="letter"?"A":null}} className="size-9"/>{display(icon)}</button>)}
-  </div></div>
-  {preset?.icon==="letter"&&<label className="grid max-w-36 gap-1 text-sm font-medium">Custom letter<input ref={letterInput} name="avatar_letter_visual" value={preset.letter??""} required maxLength={4} className={accountControlClass} onChange={e=>change({letter:e.target.value})} onBlur={e=>change({letter:e.target.value.trim().normalize("NFC")})}/>{!parseAvatarStyle(preset)&&<span className="text-xs text-status-error">Enter one letter.</span>}</label>}
-  <div className="grid min-w-0 gap-1"><span className="text-sm font-medium">Background color</span><div className={row} role="group" aria-label="Avatar background">
-   {(Object.keys(avatarBackgrounds) as AvatarStyle["background"][]).map(background=><button key={background} type="button" className={option} aria-pressed={preset?.background===background} onClick={()=>change({background})}><ProfileAvatar style={{...draft,background,icon:"user",letter:null}} className="size-9"/>{display(background)}</button>)}
-  </div></div>
-  <div className="grid min-w-0 gap-1"><span className="text-sm font-medium">Icon or letter color</span><div className={row} role="group" aria-label="Avatar foreground">
-   {(Object.keys(avatarForegrounds) as AvatarStyle["foreground"][]).map(foreground=><button key={foreground} type="button" className={option} aria-pressed={preset?.foreground===foreground} onClick={()=>change({foreground})}><ProfileAvatar style={{...draft,foreground,icon:"user",letter:null}} className="size-9"/>{display(foreground)}</button>)}
-  </div></div>
-  </>}
-  {style&&<div className="grid gap-1 text-sm"><label className="flex min-h-11 items-center gap-2"><input type="checkbox" name="show_avatar_public" checked={publicAvatar} onChange={e=>setPublicAvatar(e.target.checked)}/> Show avatar on my public profile</label>
-   <label className="flex min-h-11 items-center gap-2"><input type="checkbox" name="show_avatar_project" checked={projectAvatar} onChange={e=>setProjectAvatar(e.target.checked)}/> Show avatar to my project collaborators</label></div>}
-  {builderInitial&&<CustomAvatarBuilder initial={builderInitial} onApply={applyBuilder} onDismiss={closeBuilder}/>}
- </fieldset>;
+ const trigger=useRef<HTMLButtonElement>(null),root=useRef<HTMLDivElement>(null),hidden=useRef<HTMLInputElement>(null),inFlight=useRef(false);
+ const currentRevision=useRef(revision);
+ const {confirm,confirmationDialog}=useActionConfirmation();
+ useEffect(()=>{hidden.current?.dispatchEvent(new Event("dx-select-value-change",{bubbles:true}));},[style]);
+ function openBuilder(){setMessage("");setBuilderInitial(isCustomAvatar(style)?style:lastCustom.current??{...defaultCustomAvatar,...(style?{background:style.background}:{})});}
+ function closeBuilder(){if(inFlight.current)return;setBuilderInitial(null);requestAnimationFrame(()=>trigger.current?.focus({preventScroll:true}));}
+ async function persist(next:AvatarSelection|null){
+  if(inFlight.current)return false;
+  inFlight.current=true;setPending(true);setMessage("");setError(false);
+  try{
+   // The server returns the new profile revision so the rest of this editor
+   // can retain unsaved fields without overwriting any intervening edit.
+   const result=await saveAvatarChoice(next,currentRevision.current);
+   if(!result.ok){setMessage(result.message);setError(true);return false;}
+   currentRevision.current=result.revision;
+   setStyle(next);setSavedRecipe(!!next);if(isCustomAvatar(next))lastCustom.current=next;
+   root.current?.dispatchEvent(new CustomEvent("dx-avatar-saved",{bubbles:true,detail:{revision:result.revision,avatar:next}}));
+   setMessage("Avatar saved.");return true;
+  }catch{setMessage("The avatar could not be saved. Your previous avatar is unchanged.");setError(true);return false;}
+  finally{inFlight.current=false;setPending(false);}
+ }
+ async function applyBuilder(recipe:CustomAvatarRecipe){if(await persist(recipe)){setBuilderInitial(null);requestAnimationFrame(()=>trigger.current?.focus({preventScroll:true}));}}
+ async function resetToDefault(element:HTMLElement){
+  if(!savedRecipe)return;
+  if(!await confirm({title:"Use default avatar?",description:"A neutral avatar will replace your current avatar on your published profile and in projects.",action:"Use default"},element))return;
+  await persist(null);
+ }
+ return <div ref={root} className="grid min-w-0 shrink-0 content-start justify-items-center gap-1">
+  {/* Preview-only inputs intentionally lack avatar_present: unrelated Profile
+      saves do not write avatar fields or broaden previous visibility. */}
+  <input ref={hidden} type="hidden" name="avatar_preview_present" form="profile-editor" value="1"/>
+  <input type="hidden" name="avatar_preview_style" form="profile-editor" value={JSON.stringify(style)}/>
+  <button ref={trigger} aria-label="Edit avatar" type="button" onClick={openBuilder} disabled={!customAvailable||pending}
+    className="group relative mt-1 inline-flex min-h-11 min-w-11 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-focus-ring disabled:cursor-not-allowed">
+   <ProfileAvatar style={style??defaultAvatar} className="size-20 text-2xl sm:size-24"/>
+   {customAvailable&&<span className="absolute bottom-0 end-0 grid size-8 place-items-center rounded-full border-2 border-surface bg-md-primary text-md-on-primary"><Pencil className="size-4" aria-hidden="true"/></span>}
+  </button>
+  <p className="text-xs font-medium text-fg-secondary">Avatar</p>
+  {customAvailable&&<button type="button" disabled={pending} onClick={openBuilder} className={compactAction}>{style?"Change":"Create avatar"}</button>}
+  {savedRecipe&&<button type="button" disabled={pending} onClick={e=>void resetToDefault(e.currentTarget)} className={compactAction}><UserRound className="size-3.5" aria-hidden="true"/>Default</button>}
+  {!customAvailable&&<p className="max-w-24 text-center text-xs text-fg-secondary">Editor unavailable</p>}
+  {message&&!builderInitial&&<p role={error?"alert":"status"} className={"max-w-28 text-center text-xs wrap-anywhere "+(error?"text-status-error":"text-fg-secondary")}>{message}</p>}
+  {builderInitial&&<CustomAvatarBuilder initial={builderInitial} saving={pending} error={error?message:""} onApply={applyBuilder} onDismiss={closeBuilder}/>}
+  {confirmationDialog}
+ </div>;
 }

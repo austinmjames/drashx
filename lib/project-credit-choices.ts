@@ -1,11 +1,11 @@
-import { parsePublicationCredit,type PublicationCredit } from "./publication-credits";
+import { normalizePublicationRole,parsePublicationCredit,type PublicationCredit } from "./publication-credits";
 
 export const PROJECT_CREDIT_MODES=["global","username","custom","withhold"] as const;
 export type ProjectCreditMode=typeof PROJECT_CREDIT_MODES[number];
 export type InviteCreditMode=ProjectCreditMode|"new-global";
 export type InviteCreditOptions={enabled:boolean;pro:boolean;global:PublicationCredit};
 export type InviteCreditChoice={mode:InviteCreditMode;credit:string;globalRevision:number;expectedName:string|null};
-export type ProjectCreditRow={projectId:number;title:string;member:boolean;mode:ProjectCreditMode;credit:string;revision:number;printedName:string|null};
+export type ProjectCreditRow={projectId:number;title:string;member:boolean;mode:ProjectCreditMode;credit:string;revision:number;printedName:string|null;creditRole?:string;printedRole?:string|null;slug?:string|null};
 export type ProjectCreditSettings=InviteCreditOptions&{projects:ProjectCreditRow[]};
 export function normalizeCreditChoice(value:unknown):string|null{
  if(typeof value!=="string")return null;
@@ -28,7 +28,10 @@ export function decodeProjectCreditSettings(raw:unknown):ProjectCreditSettings|n
  const projects:ProjectCreditRow[]=[];
  for(const row of rows){
   if(!row||typeof row!=="object"||!safeInt(row.id)||row.id<1||typeof row.title!=="string"||typeof row.member!=="boolean"||!isProjectCreditMode(row.mode)||typeof row.credit!=="string"||!safeInt(row.revision)||!(row.printed_name===null||typeof row.printed_name==="string"))return null;
-  projects.push({projectId:row.id,title:row.title,member:row.member,mode:row.mode,credit:row.credit,revision:row.revision,printedName:row.printed_name});
+  const role=row.credit_role===undefined?undefined:normalizePublicationRole(row.credit_role);
+  const printed=row.printed_role==null?null:normalizePublicationRole(row.printed_role);
+  if(role===null||(row.printed_role!=null&&printed===null))return null;
+  projects.push({projectId:row.id,title:row.title,member:row.member,mode:row.mode,credit:row.credit,revision:row.revision,printedName:row.printed_name,...(role!==undefined?{creditRole:role,printedRole:printed}:{}),...(typeof row.slug==="string"||row.slug===null?{slug:row.slug}:{})});
  }
  return {...base,projects};
 }

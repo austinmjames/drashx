@@ -1,6 +1,7 @@
 "use client";
 import {ProfileAvatar} from "@/app/components/profile-avatar";
-import type {AvatarSelection} from "@/lib/avatar-selection";
+import {parseAvatarSelection,type AvatarSelection} from "@/lib/avatar-selection";
+import {defaultAvatar} from "@/lib/avatar-options";
 
 import { ReviewCountBadge } from "@/app/components/review-count-badge";
 
@@ -31,6 +32,14 @@ const icons: Record<ProjectDestinationId,LucideIcon> = {
 export function ProjectNavigation({ projects, resumeSlug, resumeHref, storageKey, ownerPublicHref,ownerAvatar, initialPath, reviewAttention, invitationCount=0 }: {
   projects: readonly ReaderProject[]; resumeSlug:string|null; resumeHref:string|null; storageKey:string; ownerPublicHref:string|null; ownerAvatar?:AvatarSelection|null; initialPath:string; reviewAttention:number|null; invitationCount?:number;
 }) {
+  const [avatarOverride,setAvatarOverride]=useState<{base:string;value:AvatarSelection|null}|null>(null);
+  const avatarBase=JSON.stringify(ownerAvatar??null);
+  const visibleOwnerAvatar=avatarOverride?.base===avatarBase?avatarOverride.value:ownerAvatar;
+  useEffect(()=>{
+    const saved=(event:Event)=>{if(event instanceof CustomEvent&&event.detail&&Object.hasOwn(event.detail,"avatar"))setAvatarOverride({base:avatarBase,value:parseAvatarSelection(event.detail.avatar)??defaultAvatar});};
+    window.addEventListener("dx-avatar-saved",saved);
+    return()=>window.removeEventListener("dx-avatar-saved",saved);
+  },[avatarBase]);
   const {pathname,selected}=useWorkspaceProject({projects,resumeSlug,resumeHref,storageKey,initialPath});
   const query=useSearchParams(),router=useRouter();
   const slug=selected?.slug??null;
@@ -130,7 +139,7 @@ export function ProjectNavigation({ projects, resumeSlug, resumeHref, storageKey
           <Link href="/profile/view" prefetch={false} aria-current={pathname.startsWith("/profile")||pathname===ownerPublicHref?"page":undefined} className={tile+active} onNavigate={event=>{
             if(!confirmWorkspaceNavigation()){event.preventDefault();return;}
             back(false);
-          }}>{ownerAvatar?<ProfileAvatar style={ownerAvatar} className="size-5"/>:<UserRound className="size-5" aria-hidden="true"/>}<span className={text}>Profile</span></Link>
+          }}>{ownerAvatar?<ProfileAvatar style={visibleOwnerAvatar} className="size-5"/>:<UserRound className="size-5" aria-hidden="true"/>}<span className={text}>Profile</span></Link>
         </li>}
 
       </ul>
@@ -139,7 +148,7 @@ export function ProjectNavigation({ projects, resumeSlug, resumeHref, storageKey
   }
 
   return <>
-    <MobileWorkspaceNavigation ownerAvatar={ownerAvatar} primary={primary} secondary={secondary} pathname={pathname} profileCurrent={pathname.startsWith("/profile")||pathname===ownerPublicHref} settingsCurrent={pathname.startsWith("/settings")}/>
+    <MobileWorkspaceNavigation ownerAvatar={visibleOwnerAvatar} primary={primary} secondary={secondary} pathname={pathname} profileCurrent={pathname.startsWith("/profile")||pathname===ownerPublicHref} settingsCurrent={pathname.startsWith("/settings")}/>
     {/* Reserve the rail width in the document, but keep controls fixed to the viewport. */}
     {pathname!=="/"&&<div data-global-navigation data-project-rail className={`hidden shrink-0 self-stretch xl:block ${wideCompact ? "w-14" : "w-52"}`}>
       <div data-project-navigation="wide" data-collapsed={wideCompact}

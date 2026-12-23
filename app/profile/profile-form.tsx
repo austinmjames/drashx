@@ -7,13 +7,15 @@ import { liveProfileDraft, type PreviewProject } from "@/lib/profile-live-previe
 import { profilePreview, type ProfileDraft } from "@/lib/public-profile";
 import { ProfileCard } from "./profile-card";
 
-export function ProfileForm({ action, unpublishAction, children, initial, projects,projectBioAvailable=false }: {
+export function ProfileForm({ action, unpublishAction, children, identity, initial, revision, projects,projectBioAvailable=false }: {
   action: (data: FormData) => void | Promise<void>;
   unpublishAction: () => void | Promise<void>;
-  children: ReactNode; initial:ProfileDraft; projects:readonly PreviewProject[];projectBioAvailable?:boolean;
+  children: ReactNode; identity:ReactNode; initial:ProfileDraft;revision:string; projects:readonly PreviewProject[];projectBioAvailable?:boolean;
 }) {
   const form=useRef<HTMLFormElement>(null);
+  const identityRef=useRef<HTMLDivElement>(null);
   const [draft,setDraft]=useState(initial);
+  const [profileRevision,setProfileRevision]=useState(revision);
   const [localImage,setLocalImage]=useState<string|null>(null);
   const currentImage=useRef<{file:File;url:string}|null>(null);
   const frame=useRef<number>(0);
@@ -34,9 +36,10 @@ export function ProfileForm({ action, unpublishAction, children, initial, projec
     });
   },[initial,projects]);
   useEffect(()=>{
-    const element=form.current;
+    const element=form.current,identityElement=identityRef.current;
     if(!element)return;
     const notify=()=>schedule();
+    const onAvatarSaved=(event:Event)=>{if(event instanceof CustomEvent&&typeof event.detail?.revision==="string"){setProfileRevision(event.detail.revision);schedule();}};
     const accordion=(event:Event)=>{
       const panel=event.target;
       if(!(panel instanceof HTMLDetailsElement)||!panel.open||panel.getAttribute("name")!=="profile-panel")return;
@@ -44,15 +47,26 @@ export function ProfileForm({ action, unpublishAction, children, initial, projec
     };
     element.addEventListener("toggle",accordion,true);
     element.addEventListener("dx-select-value-change",notify);
+    element.addEventListener("dx-avatar-saved",onAvatarSaved);
+    identityElement?.addEventListener("input",notify);
+    identityElement?.addEventListener("change",notify);
+    identityElement?.addEventListener("dx-select-value-change",notify);
+    identityElement?.addEventListener("dx-avatar-saved",onAvatarSaved);
     return()=>{
       element.removeEventListener("toggle",accordion,true);
       element.removeEventListener("dx-select-value-change",notify);
+      element.removeEventListener("dx-avatar-saved",onAvatarSaved);
+      identityElement?.removeEventListener("input",notify);
+      identityElement?.removeEventListener("change",notify);
+      identityElement?.removeEventListener("dx-select-value-change",notify);
+      identityElement?.removeEventListener("dx-avatar-saved",onAvatarSaved);
       cancelAnimationFrame(frame.current);
       if(currentImage.current)URL.revokeObjectURL(currentImage.current.url);
       currentImage.current=null;
     };
   },[schedule]);
   return <div className="grid min-w-0 gap-5 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+    <div className="grid min-w-0 content-start gap-3"><div ref={identityRef} className="grid min-w-0 gap-3">{identity}</div>
     <form ref={form} action={action} id="profile-editor" className="grid min-w-0 content-start gap-3 scroll-mt-[calc(var(--site-header-height,5rem)+0.5rem)]"
       onInput={schedule} onChange={schedule}
       onInvalidCapture={event=>{
@@ -60,7 +74,7 @@ export function ProfileForm({ action, unpublishAction, children, initial, projec
         invalid.current=true;queueMicrotask(()=>{invalid.current=false;});
         const section=event.target.closest("details");
         if(section)section.open=true;
-      }}>{children}</form>
+      }}><input type="hidden" name="profile_revision" value={profileRevision}/>{children}</form></div>
     <aside id="profile-preview" aria-labelledby="preview-heading" className="grid min-w-0 scroll-mt-[calc(var(--site-header-height,5rem)+0.5rem)] content-start gap-3 lg:sticky lg:top-[calc(var(--site-header-height,5rem)+1rem)] lg:self-start">
       <div>
         <h2 id="preview-heading" className="flex items-center gap-2 text-base font-semibold"><Eye aria-hidden="true" className="size-4"/> Live preview</h2>

@@ -163,3 +163,37 @@ export async function unpublishProfile() {
   if(error)fail("unpublish");refreshSavedProfile(handle.data?.handle);
   redirect("/profile/view?unpublished=1");
 }
+
+/** One explicit avatar choice; never persists other form fields. An exact
+ * profile revision prevents a choice from overwriting intervening edits. */
+export async function saveAvatarChoice(raw:unknown,revision:string):Promise<{ok:true;revision:string}|{ok:false;message:string}> {
+  const {supabase,user}=await currentUser();
+  const failure=(message:string)=>({ok:false as const,message});
+  if(!supabase||!user)return failure("Sign in before editing your avatar.");
+  const avatar=parseAvatarSelection(raw);
+  if(raw!==null&&!avatar)return failure("Choose a valid avatar.");
+  const current=await supabase.from("public_profile_drafts").select("handle,updated_at")
+    .eq("user_id",user.id).maybeSingle();
+  if(current.error)return failure("The profile could not be loaded. Try again.");
+  const submitted=new FormData();submitted.set("profile_revision",revision);
+  if(!profileRevisionMatches(submitted,current.data))return failure("Your profile changed elsewhere. Reload before choosing an avatar.");
+  if(avatar){
+    const [capability,privacy]=await Promise.all([supabase.rpc("profile_custom_avatar_capability"),currentPrivacyPublication(supabase)]);
+    if(capability.error||capability.data!==true)return failure("The illustrated avatar editor is unavailable.");
+    if(!privacy)return failure("Review the current Privacy Policy before choosing an avatar.");
+    const agreement=await supabase.from("legal_acceptances").select("slug").eq("user_id",user.id)
+      .eq("slug","privacy").eq("version",privacy.version).maybeSingle();
+    if(agreement.error||!agreement.data)return failure("Accept the current Privacy Policy before choosing an avatar.");
+  }
+  // Both legacy flags become true only after an explicit choice. Existing
+  // private photos are retained but never newly exposed by this operation.
+  const fields={avatar_style:avatar,show_avatar_public:!!avatar,show_avatar_project:!!avatar};
+  const table=supabase.from("public_profile_drafts");
+  const write=current.data?table.update(fields).eq("user_id",user.id).eq("updated_at",current.data.updated_at)
+    :table.insert({...fields,user_id:user.id});
+  const result=await write.select("updated_at").maybeSingle();
+  if(result.error||!result.data||typeof result.data.updated_at!=="string")return failure("Your avatar could not be saved. Reload to review your current profile.");
+  // Public profile and workspace projections are uncached; do not refresh
+  // the active editor here or unrelated unsaved fields would be discarded.
+  return {ok:true,revision:result.data.updated_at};
+}

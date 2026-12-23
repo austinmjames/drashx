@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import {defaultAvatar} from "@/lib/avatar-options";
 import { LockKeyhole, Pencil } from "lucide-react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -26,7 +27,7 @@ async function OwnerProfile({searchParams}:{searchParams:Promise<{saved?:string;
     {query.unpublished==="1"&&<RedirectSuccessToast message="Profile unpublished." parameter="unpublished"/>}
     {result.error?<StatusNotice tone="warning">Your profile could not be loaded. Try again.</StatusNotice>:<>
       <p className="text-sm text-fg-secondary">Private preview. Only you can see this saved profile until you choose to publish it.</p>
-      <ProfileCard preview={profilePreview({...result.data??emptyDraft,...(!bookstoreResult.error?bookstoreResult.data??{}:{}),handle:decodeUsernameStatus(usernameResult.data)?.handle??result.data?.handle??null})} privateHeading/>
+      <ProfileCard preview={profilePreview({...result.data??emptyDraft,avatar_style:result.data?.show_avatar_public&&result.data?.show_avatar_project?result.data.avatar_style??defaultAvatar:defaultAvatar,show_avatar_public:true,show_photo_public:false,...(!bookstoreResult.error?bookstoreResult.data??{}:{}),handle:decodeUsernameStatus(usernameResult.data)?.handle??result.data?.handle??null})} privateHeading/>
     </>}
   </main>;
 }

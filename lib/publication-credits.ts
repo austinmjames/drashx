@@ -1,17 +1,25 @@
-import { contributorIdPattern, EXPORT_LINKED_CREDIT_LIMIT, legacyExportCredits, type ExportCredit } from "./export-credits";
+import { creditRoleFromText,normalizeCreditRole,contributorIdPattern, EXPORT_LINKED_CREDIT_LIMIT, legacyExportCredits, type ExportCredit } from "./export-credits";
 import type { ExportOptions } from "./project-export-options";
 
-export type PublicationCredit={enabled:boolean;credit:string;allowUsername:boolean;revision:number;username:string|null};
-export type CreditCandidate={id:string;name:string|null;label:string|null;editor:boolean;translator:boolean};
+export type PublicationCredit={enabled:boolean;credit:string;allowUsername:boolean;revision:number;username:string|null;preferencesEnabled?:boolean;useName?:boolean;defaultRole?:string;customRole?:string};
+export type CreditCandidate={id:string;name:string|null;label:string|null;editor:boolean;translator:boolean;preferredRole?:string};
 export type CreditCatalog={enabled:boolean;candidates:CreditCandidate[];unknownArticles:number;overflow:number;unavailable?:true};
 const stringOrNull=(value:unknown):value is string|null=>value===null||typeof value==="string";
+export function normalizePublicationRole(value:unknown):string|null{
+ if(typeof value!=="string"||value.length>80||/[\p{Cc}\p{Cf}]/u.test(value))return null;
+ return normalizeCreditRole(value);
+}
 const smallCount=(value:unknown):value is number=>Number.isSafeInteger(value)&&Number(value)>=0;
 
 export function parsePublicationCredit(value:unknown):PublicationCredit|null{
  if(!value||typeof value!=="object")return null;
  const v=value as Record<string,unknown>;
  if(typeof v.enabled!=="boolean"||typeof v.credit!=="string"||typeof v.allow_username!=="boolean"||!smallCount(v.revision)||!stringOrNull(v.username))return null;
- return {enabled:v.enabled,credit:v.credit,allowUsername:v.allow_username,revision:v.revision,username:v.username};
+ const legacy={enabled:v.enabled,credit:v.credit,allowUsername:v.allow_username,revision:v.revision,username:v.username};
+ if(v.preferences_enabled===undefined)return legacy;
+ const d=normalizePublicationRole(v.default_role),c=normalizePublicationRole(v.custom_role);
+ if(typeof v.preferences_enabled!=="boolean"||typeof v.use_name!=="boolean"||d===null||c===null)return null;
+ return {...legacy,preferencesEnabled:v.preferences_enabled,useName:v.use_name,defaultRole:d,customRole:c};
 }
 export function decodeCreditCatalog(value:unknown):CreditCatalog|null{
  if(!value||typeof value!=="object")return null;
@@ -23,11 +31,14 @@ export function decodeCreditCatalog(value:unknown):CreditCatalog|null{
   if(!raw||typeof raw!=="object")return null;
   const {user_id,name,label,editor,translator}=raw;
   if(typeof user_id!=="string"||!contributorIdPattern.test(user_id)||seen.has(user_id)||!stringOrNull(name)||!stringOrNull(label)||typeof editor!=="boolean"||typeof translator!=="boolean"||(!editor&&!translator))return null;
-  seen.add(user_id);candidates.push({id:user_id,name:typeof name==="string"&&name.trim()?name:null,label,editor,translator});
+  const preferred=raw.preferred_role==null?"":normalizePublicationRole(raw.preferred_role);
+  if(preferred===null)return null;
+  seen.add(user_id);candidates.push({id:user_id,name:typeof name==="string"&&name.trim()?name:null,label,editor,translator,...(name&&preferred?{preferredRole:preferred}:{})});
  }
  return {enabled:true,candidates,unknownArticles:v.unknown_articles,overflow:v.overflow};
 }
 export function defaultContributorCredit(c:CreditCandidate):ExportCredit{
+ if(c.name&&c.preferredRole)return {contributorId:c.id,name:c.name,...creditRoleFromText(c.preferredRole,true)};
  return {contributorId:c.id,name:c.name??"",role:c.editor&&c.translator?"other":c.translator?"translator":"editor",...(c.editor&&c.translator?{customRole:"Editor & Translator"}:{})};
 }
 
