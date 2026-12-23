@@ -1,7 +1,7 @@
 import { avatarBackgrounds } from "./avatar-options";
 
 /** Versioned illustrated styling recipe; these are not biographical fields. */
-export const customAvatarOptions={
+export const legacyAvatarOptions={
  presentation:["neutral","masculine","feminine"],
  ageAppearance:["youth","adult","middle-aged","senior"],
  skin:["porcelain","fair","warm-light","medium","olive","tan","warm-brown","deep","rich-deep"],
@@ -24,36 +24,74 @@ export const customAvatarOptions={
  headwearColor:["black","brown","navy","cream","burgundy","gray","white","olive","gold","blue"],
  background:Object.keys(avatarBackgrounds) as (keyof typeof avatarBackgrounds)[],
 } as const;
+export const priorExpandedAvatarOptions={
+ ...legacyAvatarOptions,
+ shirt:[...legacyAvatarOptions.shirt,"hoodie","suit-open","suit-tie","tallit","kittel","pastor-robe","clerical-shirt","cassock","missionary-shirt","thobe","abaya","burqa"],
+ headwear:[...legacyAvatarOptions.headwear,"kufi","hijab","tichel","biretta","nun-veil","zucchetto"],
+ hair:[...legacyAvatarOptions.hair,"buzz-cut","bob","ponytail","afro","locs"],
+ facialHair:[...legacyAvatarOptions.facialHair,"long-beard","handlebar"],
+ accessory:[...legacyAvatarOptions.accessory,"headphones","necktie","name-badge"],
+ faceShape:["automatic","oval","round","square","heart","long"],
+ expression:["automatic","calm","happy","thoughtful","serious","surprised"],
+} as const;
+export const customAvatarOptions={
+ ...priorExpandedAvatarOptions,
+ background:[...priorExpandedAvatarOptions.background,"plain-white","plain-gray","plain-sand","pastel-mint","pastel-lilac","pastel-pink","pastel-sky","pastel-lemon","gradient-dawn","gradient-ocean","gradient-lavender","gradient-sunset","gradient-forest","gradient-slate"],
+ eyes:[...priorExpandedAvatarOptions.eyes,"upturned","downturned","hooded","monolid","deep-set"],
+ hair:[...priorExpandedAvatarOptions.hair,"side-part","crew-cut","undercut","slicked-back","shoulder-length","pixie"],
+ hairColor:[...priorExpandedAvatarOptions.hairColor,"salt-pepper","white-gray","red"],
+ facialHair:[...priorExpandedAvatarOptions.facialHair,"connected-beard","sideburns","horseshoe","pencil-mustache","chevron-mustache"],
+ facialHairColor:[...priorExpandedAvatarOptions.facialHairColor,"salt-pepper","white-gray","red"],
+ necklace:[...priorExpandedAvatarOptions.necklace,"cross","star-of-david","crescent-moon"],
+ peyot:["none","short","medium","long"],
+ lipstick:["none","lipstick"],lipstickColor:["rose","red","berry","plum","coral","nude"],
+ freckles:["none","light","many"],mole:["none","left-cheek","right-cheek","near-lip"],
+ eyebrowThickness:["natural","thin","medium","thick"],eyebrowShape:["natural","straight","arched","rounded","angled"],
+} as const;
 export type CustomAvatarKey=keyof typeof customAvatarOptions;
-export type CustomAvatarRecipe={kind:"custom";version:1}&{[K in CustomAvatarKey]:(typeof customAvatarOptions)[K][number]};
-export const defaultCustomAvatar:CustomAvatarRecipe={
+type LegacyAvatarKey=keyof typeof legacyAvatarOptions;
+type LegacyRecipe={kind:"custom";version:1}&{[K in LegacyAvatarKey]:(typeof legacyAvatarOptions)[K][number]};
+type PriorExpandedRecipe={kind:"custom";version:2}&{[K in keyof typeof priorExpandedAvatarOptions]:(typeof priorExpandedAvatarOptions)[K][number]};
+type ExpandedRecipe={kind:"custom";version:2}&{[K in CustomAvatarKey]:(typeof customAvatarOptions)[K][number]};
+export type CustomAvatarRecipe=LegacyRecipe|PriorExpandedRecipe|ExpandedRecipe;
+export function hasAvatarDetails(r:CustomAvatarRecipe):r is ExpandedRecipe{return r.version===2&&"peyot" in r;}
+export function showAvatarFacialHair(r:CustomAvatarRecipe){return !hasAvatarDetails(r)||r.presentation!=="feminine";}
+export function showAvatarLipstick(r:CustomAvatarRecipe){return hasAvatarDetails(r)&&r.presentation!=="masculine"&&r.lipstick==="lipstick";}
+export const defaultCustomAvatar:LegacyRecipe={
  kind:"custom",version:1,presentation:"neutral",ageAppearance:"adult",skin:"medium",shirt:"button-up",shirtColor:"navy",
  eyes:"almond",eyeColor:"brown",nose:"straight",mouth:"soft-smile",hair:"short",hairColor:"brown",facialHair:"none",
  facialHairColor:"brown",glasses:"none",earrings:"none",necklace:"none",jewelryColor:"gold",accessory:"none",headwear:"none",headwearColor:"navy",background:"blue",
 };
+const defaultDetails={peyot:"none",lipstick:"none",lipstickColor:"rose",freckles:"none",mole:"none",eyebrowThickness:"natural",eyebrowShape:"natural"} as const;
+export const defaultExpandedAvatar:ExpandedRecipe={...defaultCustomAvatar,version:2,faceShape:"automatic",expression:"automatic",...defaultDetails};
+export function expandedAvatar(recipe:CustomAvatarRecipe):ExpandedRecipe{return hasAvatarDetails(recipe)?recipe:recipe.version===2?{...recipe,...defaultDetails}:{...recipe,version:2,faceShape:"automatic",expression:"automatic",...defaultDetails};}
+export function avatarOptionValue(r:CustomAvatarRecipe,key:CustomAvatarKey):string|undefined{return (r as unknown as Record<string,string>)[key];}
 export function parseCustomAvatar(raw:unknown):CustomAvatarRecipe|null{
  if(!raw||typeof raw!=="object"||Array.isArray(raw))return null;
- const r=raw as Record<string,unknown>,keys=Object.keys(customAvatarOptions) as CustomAvatarKey[];
- if(r.kind!=="custom"||r.version!==1||Object.keys(r).length!==keys.length+2)return null;
- for(const key of keys)if(typeof r[key]!=="string"||!(customAvatarOptions[key] as readonly string[]).includes(r[key] as string))return null;
+ const r=raw as Record<string,unknown>;if(r.kind!=="custom"||(r.version!==1&&r.version!==2))return null;
+ const options=r.version===1?legacyAvatarOptions:Object.hasOwn(r,"peyot")?customAvatarOptions:priorExpandedAvatarOptions,keys=Object.keys(options) as (keyof typeof options)[];
+ if(Object.keys(r).length!==keys.length+2)return null;
+ for(const key of keys)if(typeof r[key]!=="string"||!(options[key] as readonly string[]).includes(r[key] as string))return null;
  return {...r} as CustomAvatarRecipe;
 }
+const everydayClothing=new Set(["t-shirt","button-up","polo","sweater","jacket","hoodie","suit-open","suit-tie"]);
 export function randomCustomAvatar(previous:CustomAvatarRecipe,random=()=>Math.random()):CustomAvatarRecipe{
- const next={...previous};
- // Keep deliberate religious/cultural headwear choices rather than randomly
- // assigning an unfamiliar style. Gender/presentation never gates options.
- for(const key of Object.keys(customAvatarOptions) as CustomAvatarKey[]){
-  if(key==="headwear"||key==="headwearColor")continue;
-  const values=customAvatarOptions[key] as readonly string[];
+ const next={...previous},options=previous.version===1?legacyAvatarOptions:hasAvatarDetails(previous)?customAvatarOptions:priorExpandedAvatarOptions;
+ // Preserve all deliberately selected cultural or religious styling. Never
+ // assign it randomly, and never infer choices from profile metadata.
+ for(const [key,choices] of Object.entries(options) as [CustomAvatarKey,readonly string[]][]){
+  if(key==="headwear"||key==="headwearColor"||key==="necklace"||key==="peyot"||key==="lipstick"||key==="lipstickColor"||(key==="shirt"&&!everydayClothing.has(previous.shirt)))continue;
+  const values=choices.filter(v=>key!=="shirt"||everydayClothing.has(v));
   (next as Record<string,unknown>)[key]=values[Math.max(0,Math.min(values.length-1,Math.floor(random()*values.length)))];
  }
  return next;
 }
 const labels:Record<string,string>={
- neutral:"Neutral / nonbinary",masculine:"Male presentation",feminine:"Female presentation","middle-aged":"Middle-aged",
+ neutral:"Neutral",masculine:"Male",feminine:"Female","middle-aged":"Middle-aged",
  "warm-light":"Warm light","warm-brown":"Warm brown","rich-deep":"Rich deep","t-shirt":"T-shirt","button-up":"Button-up",
  "soft-smile":"Soft smile","short-beard":"Short beard","full-beard":"Full beard","round-wire":"Round wire",
  "horn-rimmed":"Horn-rimmed","bow-tie":"Bow tie","hearing-aid":"Hearing aid","hair-clip":"Hair clip",
  shtreimel:"Shtreimel (streimel)","papal-mitre":"Papal mitre (Pope hat)",burqa:"Burqa (burkah)",niqab:"Niqab",
+ "suit-open":"Suit, no tie","suit-tie":"Suit with tie",tallit:"Tallit (prayer shawl)",kittel:"Kittel", "pastor-robe":"Pastor / preacher robe","clerical-shirt":"Clerical shirt",cassock:"Priest cassock", "missionary-shirt":"Missionary white shirt & tie",thobe:"Thobe",abaya:"Abaya",hijab:"Hijab",tichel:"Tichel",kufi:"Kufi",biretta:"Biretta", "nun-veil":"Nun veil",zucchetto:"Zucchetto", "buzz-cut":"Buzz cut","long-beard":"Long beard", "name-badge":"Name badge", "automatic":"Use selected features", "salt-pepper":"Salt & pepper (black/gray)","white-gray":"White / gray","star-of-david":"Star of David","crescent-moon":"Crescent moon","connected-beard":"Connected full beard","pencil-mustache":"Pencil mustache","chevron-mustache":"Chevron mustache","horseshoe":"Horseshoe mustache","deep-set":"Deep-set","left-cheek":"Left cheek","right-cheek":"Right cheek","near-lip":"Near lip",
 };
-export function customAvatarLabel(value:string){return labels[value]??value.charAt(0).toUpperCase()+value.slice(1).replaceAll("-"," ");}
+export function customAvatarLabel(value:string,field?:CustomAvatarKey){if(field==="presentation"&&value==="neutral")return "Unspecified";if(field==="faceShape"&&value==="automatic")return "Automatic";return labels[value]??value.charAt(0).toUpperCase()+value.slice(1).replaceAll("-"," ");}

@@ -14,7 +14,7 @@ try{
  const project=(await first("insert into public.projects(slug,title,description,owner_id) values('private-secret-slug','Public Title','Public About',$1) returning id",[owner])).id;
  await q("insert into public.project_members(project_id,user_id,role) values($1,$2,'editor'),($1,$3,'viewer')",[project,editor,viewer]);
  await q("insert into public.project_members(project_id,user_id,role,access_level) values($1,$2,'viewer','admin')",[project,admin]);
- const publish=(yes,rev)=>json(owner,'select public.set_my_project_publication($1,$2,$3,$4,$5,null) data',[project,yes,rev,'Public Title','Public About']);
+ const publish=async(yes,rev)=>{if(!yes)return json(owner,'select public.set_my_project_publication($1,false,$2,$3,$4,null) data',[project,rev,'Public Title','Public About']);const reviewed=await json(owner,'select public.my_project_publication($1) data',[project]);return json(owner,'select public.set_my_project_publication_details($1,$2,$3,$4,$5::jsonb,$6::date,$7,null,false) data',[project,rev,reviewed.current_title,reviewed.current_about,reviewed.current_badge===null?null:JSON.stringify(reviewed.current_badge),reviewed.current_start_date,reviewed.current_collaborator_count]);};
  const manage=(id)=>json(id,'select public.my_project_community($1) data',[project]);
  const write=(who,id,rev,mode,title='Hebrew study',body='Public update')=>json(who,'select public.set_project_announcement($1,$2,$3,$4,$5,$6) data',[project,id,rev,mode,title,body]);
  await q('update private.project_publication_controls set enabled=true');assert.equal(await publish(true,0),true);
