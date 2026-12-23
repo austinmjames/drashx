@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "bookOfMormon": {
+    "status": "blocked",
+    "historicalEdition": "1830 Palmyra, E. B. Grandin",
+    "historicalSource": "https://www.josephsmithpapers.org/paper-summary/book-of-mormon-1830/11",
+    "historicalRights": "Public-domain printed work; Joseph Smith died 1844; MIT license on candidate digitization",
+    "candidate": "https://github.com/wordtreefoundation/bomdb/tree/d220841ee4eef60b3c9008dfba738d5f0a18c80d",
+    "candidateLicense": "https://github.com/wordtreefoundation/bomdb/blob/d220841ee4eef60b3c9008dfba738d5f0a18c80d/LICENSE.txt",
+    "numbering": "15 books; 239 chapters; 6604 modern reference slots, not the 1830 chapter numbering",
+    "fidelity": "Candidate has missing text at Alma 9:33; no later text can be substituted. Printed 1830 page 248 proves the gap is a transcription error and the end of 9:32 is also missing; 9:31 differs. First and last reference samples align. Full comparison against independent BYU 1830 column yielded 1486/6604 letter-sequence differences across all 15 books, not all verified errors; some boundaries differ greatly. No corpus is approved. Alma 46:17 is punctuation-only in candidate; this is another unresolved source gap.",
+    "contradictionEvidence": "https://www.josephsmithpapers.org/paper-summary/book-of-mormon-1830/254?p=254",
+    "comparisonOnly": "https://github.com/BYU-ODH/OpenScripture/tree/5bb892306b4cf27e6aabd2f675fb67bbbc57eb5d",
+    "comparisonPolicy": "1830 reference comparison only; BYU repository at pinned current revision includes CC BY 4.0 license. 1830 fidelity remains unresolved.",
+    "otherCandidate": "https://github.com/oneclimbs/bofm-1920re/tree/90758378542e51fc2da2dc61362c6152937ac80f",
+    "otherCandidateEvidence": "https://oneclimbs.com/2026/04/04/huge-lecturesonfaith-com-update-april-2026/",
+    "otherCandidateBlocker": "Explicit public reuse is offered, but 2026 independent Reader's Edition documents modified wording/spellings and verse-line inventory contains omitted references 1 Nephi 13:30 and 2 Nephi 10:9, plus duplicate-number anomalies; this is neither a verified 1920 facsimile transcription nor complete exact verse alignment.",
+    "aggregateComparison": {
+      "bomdbReferenceSlots": 6604,
+      "byuReferenceSlots": 6604,
+      "missingReferences": 0,
+      "extraReferences": 0,
+      "letterSequenceDifferences": 1486,
+      "maxWordEditTokens": 106,
+      "byBook": {
+        "1 Nephi": 141,
+        "2 Nephi": 150,
+        "Jacob": 48,
+        "Enos": 7,
+        "Jarom": 3,
+        "Omni": 6,
+        "Words of Mormon": 3,
+        "Mosiah": 138,
+        "Alma": 491,
+        "Helaman": 152,
+        "3 Nephi": 152,
+        "4 Nephi": 9,
+        "Mormon": 62,
+        "Ether": 83,
+        "Moroni": 41
+      },
+      "blankOrPunctuationOnly": [
+        "Alma 9:33",
+        "Alma 46:17"
+      ]
+    }
+  },
+  "doctrineAndCovenants": {
+    "status": "blocked",
+    "historicalEdition": "1921 Salt Lake City LDS edition, 136 numbered sections and historical Official Declaration 1",
+    "historicalSource": "https://catalog.churchofjesuschrist.org/record/6532beb3-8233-442f-aa6a-60199860ed39/0?view=browse",
+    "historicalHistory": "https://churchhistorylibrary.churchofjesuschrist.org/blog/ask-us-top-five-reference-questions-about-doctrine-and-covenants-publishing?lang=eng",
+    "historicalRights": "Historical 1921 U.S. publication public domain in US; later revised text and new material are not presumed reusable or worldwide cleared.",
+    "blocker": "Official 1921 scan is available but no complete edition-specific, accuracy-verified and rights-cleared digital transcription has been established. Wikisource 1921 is an uncreated page; unsourced text mixes later sections. OCR requires line-by-line review and canonical reference audit. Do not import modern text or make new chapter/verse mappings."
+  },
+  "rightsEvidence": [
+    "https://blogs.loc.gov/copyright/2025/01/lifecycle-of-copyright-1929-works-in-the-public-domain/",
+    "https://www.copyright.gov/help/faq/faq-duration.html",
+    "https://www.churchofjesuschrist.org/study/manual/about-the-scriptures/history?lang=eng"
+  ],
+  "publicationApproved": false,
+  "bookOfMormon1920": {
+    "status": "candidate-local-qa-only",
+    "historicalEdition": "Book of Mormon, 1920 Salt Lake City edition; verse text only",
+    "candidate": "https://github.com/BYU-ODH/OpenScripture/tree/5bb892306b4cf27e6aabd2f675fb67bbbc57eb5d",
+    "candidateLicense": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceCommit": "5bb892306b4cf27e6aabd2f675fb67bbbc57eb5d",
+    "sourceHashes": {
+      "README.md": "941b559585c3a18512b8342bbd6c1f6cd5154b30a1d681aebcdc5157274282f3",
+      "LICENSE.md": "9e5f1b3c610b9c2da5c313bf81d577a7d1acec686bdb0384edefa6df0f90cd94",
+      "book-of-mormon/1 Nephi.tsv": "38195e55a2a4c202a12bae58211f16072b194249c7f5925cc304399ac4925f82",
+      "book-of-mormon/2 Nephi.tsv": "291f8f13d4343ee38e453f3fac74f9e14c19fe4009a2db11edba719fa4c38c0a",
+      "book-of-mormon/3 Nephi.tsv": "239940faa9dcf44395eed9dfdc1e85f0c6ea2d6967903ba442472a418a63aa74",
+      "book-of-mormon/4 Nephi.tsv": "bbd67795d76bad3f189d05e6b7872eecc825921aaa4dda82f9f621c8f7e69398",
+      "book-of-mormon/Alma.tsv": "5d11c8e873a986872785cd3aab3ecee3bf874e89efe14d8421b64ad6cf5c6a20",
+      "book-of-mormon/Enos.tsv": "a25369d88ce4207fdb75ab5e0c01f25a150a6cd37261d8723758997a556fd07a",
+      "book-of-mormon/Ether.tsv": "be7028e7a5735b1b711e8215e2fe202156786e04d2b00977134fd8b67e9496e4",
+      "book-of-mormon/Helaman.tsv": "40a8d1d19938f4c9dcee14707e63f33eb21f62793da89de20f23483870c86fb9",
+      "book-of-mormon/Jacob.tsv": "d22983655aee17f76741ecda7560f25ae924e2c7d1aea8bf8bbfdaa502749ba7",
+      "book-of-mormon/Jarom.tsv": "415fe48bccb6aa0021dae936f204e5bc982011f345e129835f09ac2730691232",
+      "book-of-mormon/Mormon.tsv": "de51e9d08ac2516dc7d4bfc46fc361998f96292d8f720b80e6e98f9245120a43",
+      "book-of-mormon/Moroni.tsv": "b16a7837372b1ecb73fafa3a3ed9db8d1f2f149e7e745f5db62fca8bb281823c",
+      "book-of-mormon/Mosiah.tsv": "c791e3e17a9c7e2645144470736497802bc7e3457651d320793739d1e818e4da",
+      "book-of-mormon/Omni.tsv": "225ba1c07244bfed7154ddbebf4bc81d82f2d22d1f891d9189bbffbbae80550b",
+      "book-of-mormon/Words of Mormon.tsv": "4f5ee69712b703a6b7acd4297e3cc365c2b57438b66ee335b1e2733ed385ed18"
+    },
+    "facsimile": "https://archive.org/details/bookofmormonacco00bookuoft",
+    "facsimileSHA256": "28cb6b7fa99880ce70c6cc6ff2c9dc36dfabf50f11b711de23f836fd915c8129",
+    "referenceInventory": "6604 verses, 239 chapters, 15 books; independent reference inventory, all nonempty",
+    "fidelityEvidence": "OCR token matching (heuristic, not manual proof): 5317 exact, 6051 >=95%, 6224 >=90%, 6353 >=80%; five very short verses not anchored. Major cross-witness discrepancies checked against the 1920 printed scan, including printed Alma 32:33, and missing/duplicate references in the independent 2026 Reader’s Edition. Low coverage inspected around OCR joining and footnote/page-break disruption; not proof of perfect transcription. Known source review caveat must be displayed.",
+    "manualSamplePDFPages": [
+      13,
+      36,
+      84,
+      170,
+      228,
+      230,
+      291,
+      322,
+      394,
+      432,
+      534
+    ],
+    "publicationApproved": false
+  }
+}
