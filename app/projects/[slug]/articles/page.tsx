@@ -45,7 +45,7 @@ async function ArticleManager({params,searchParams}:{params:Promise<{slug:string
     <header className="flex min-w-0 flex-wrap items-center justify-between gap-2">
       <div className="min-w-0">
         <h1 id="article-manager-heading" tabIndex={-1} className="flex items-center gap-2 text-2xl font-semibold focus-visible:outline-2 focus-visible:outline-focus-ring"><Files aria-hidden="true" className="size-5"/> Articles</h1>
-        <p className="flex min-w-0 items-center gap-1.5 text-sm text-fg-secondary"><ProjectBadge slug={slug} badge={badge}/><bdi className="wrap-anywhere">{ctx.project.title}</bdi></p>
+        <p className="flex min-w-0 items-center gap-1.5 text-sm text-fg-secondary"><ProjectBadge slug={slug} name={ctx.project.title} badge={badge}/><bdi className="wrap-anywhere">{ctx.project.title}</bdi></p>
       </div>
       {ctx.canEdit&&<Link href={introHref({slug,book:"genesis",chapter:"1"},"new","project")+"&from=manager"} prefetch={false} aria-label="New project article" title="New project article" className={control}><FilePlus2 aria-hidden="true" className="size-5"/></Link>}
     </header>

@@ -1,0 +1,10 @@
+import assert from "node:assert/strict";
+import { identityCardHandle,identityMentionSegments,decodeIdentityCard } from "@/lib/identity-card";
+const people=[{user_id:"one",label:"@new-handle"},{user_id:"two",label:"@other-handle"}];
+assert.deepEqual(identityMentionSegments("Hi @old-handle. @other-handle!",people,[{user_id:"one",label:"@old-handle"}]),[{text:"Hi "},{text:"@old-handle",handle:"new-handle"},{text:". "},{text:"@other-handle",handle:"other-handle"},{text:"!"}]);
+assert.deepEqual(identityMentionSegments("a@other-handle.test @other-handle-extra @unknown",people),[{text:"a@other-handle.test @other-handle-extra @unknown"}]);
+assert.deepEqual(identityMentionSegments("@other-handle",people,[{user_id:"revoked",label:"@other-handle"}]),[{text:"@other-handle"}]);
+assert.equal(identityCardHandle("@member-123"),"member-123");assert.equal(identityCardHandle("@../secret"),null);
+const card={username:"member-123",display_name:"Chosen name",status:"",avatar_style:null,image_data:null,profile_accessible:false,self:false,shared_projects:2,following:false,mutual:false,can_follow:true,can_block:true,blocked_by_me:false};
+assert.equal(decodeIdentityCard(card)?.sharedProjects,2);assert.equal(decodeIdentityCard({...card,blocked_by_me:true}),null);
+console.log("Identity card decoder, exact mention boundaries, stable targets and unavailable identities PASS");

@@ -17,6 +17,7 @@ const pageDates = {
   "/": "2026-12-15",
   "/pricing": "2026-12-15",
   "/changelog": "2026-12-15",
+  "/browse/verse-of-the-day": "2026-12-22",
   "/help/user-guide": "2026-12-15",
   "/help/keyboard-shortcuts": "2026-12-15",
   "/read/sections": "2026-12-15",
@@ -50,16 +51,17 @@ function xmlResponse(body: string) {
   });
 }
 
-export function sitemapIndexResponse() {
-  return xmlResponse(`<sitemapindex xmlns="${namespace}">\n${sitemapFiles.map(file =>
+export function sitemapIndexResponse(extraFiles:string[]=[]) {
+  return xmlResponse(`<sitemapindex xmlns="${namespace}">\n${[...sitemapFiles,...extraFiles].map(file =>
     `  <sitemap><loc>${xml(absoluteUrl(file))}</loc></sitemap>`).join("\n")}\n</sitemapindex>\n`);
 }
 
-export function sitemapResponse(file: SitemapFile) {
-  const entries = sitemapEntries(file);
+export function entrySitemapResponse(entries:Entry[],file:string) {
   if (entries.length > urlLimit) {
     throw new Error(`Split ${file} before adding more public URLs (limit ${urlLimit}).`);
   }
   return xmlResponse(`<urlset xmlns="${namespace}">\n${entries.map(({ path, lastmod }) =>
     `  <url><loc>${xml(absoluteUrl(path))}</loc><lastmod>${xml(lastmod)}</lastmod></url>`).join("\n")}\n</urlset>\n`);
 }
+
+export function sitemapResponse(file:SitemapFile){return entrySitemapResponse(sitemapEntries(file),file);}

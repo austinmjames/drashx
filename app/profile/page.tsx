@@ -1,3 +1,11 @@
+import {decodeContributionTotals} from "@/lib/profile-portfolio";
+import {profileSectionVisibilityColumns,profileSectionVisibilityFields,emptyProfileSectionVisibility,readProfileSectionVisibility} from "@/lib/profile-section-visibility";
+import {safePrivateCount} from "@/lib/profile-follow";
+import {ProfileVisibilitySwitch} from "./profile-visibility-switch";
+import {decodeProjectBioVisibility} from "@/lib/project-member-bios";
+import {loadPublicationCredit,loadProjectCreditSettings} from "@/lib/publication-credit-data";
+import {PublicationCredit} from "./publication-credit";
+import {ProjectCreditChoices} from "./project-credit-choices";
 import { PageBackLink, pageBackTitleRowClass } from "@/app/components/page-back-link";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -5,6 +13,10 @@ import { ChevronDown, Eye, Globe2, Heart, Link2, LockKeyhole, Pencil, Save, Shie
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { currentPrivacyPublication } from "@/lib/privacy-publication";
+import { decodeUsernameStatus, usernameExplanation } from "@/lib/username-status";
+import { parseAvatarSelection } from "@/lib/avatar-selection";
+import { CollaborationName } from "./collaboration-name";
+import { PresetAvatarPicker } from "./preset-avatar-picker";
 import { currentUser } from "@/lib/supabase/server";
 import { emptyDraft, profileInterests, publicProfileHref } from "@/lib/public-profile";
 import { accountButtonClass, accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
@@ -31,24 +43,47 @@ function SectionArrow() {
   return <ChevronDown aria-hidden="true" className="ms-auto size-4 shrink-0 group-open:rotate-180" />;
 }
 
-async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:string; saved?:string; unpublished?:string}>}) {
+async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:string; saved?:string; unpublished?:string; collaborationSaved?:string;creditSaved?:string;projectCreditSaved?:string}>}) {
   const query=await searchParams;
   const {supabase,user}=await currentUser();
   if(!supabase||!user)redirect("/login?next=/profile");
-  const fields = "public_name,handle,bio,status,religion,show_religion,denomination,show_denomination,interests,primary_language,published,publication_consent_at,author_url,organization_name,organization_url,project_titles,show_projects,image_data,updated_at";
-  const [withDiscovery, projects, privacy] = await Promise.all([
+  const fields = "public_name,handle,bio,status,religion,show_religion,denomination,show_denomination,interests,primary_language,published,publication_consent_at,author_url,organization_name,organization_url,project_titles,show_projects,image_data,avatar_style,show_avatar_public,show_avatar_project,updated_at";
+  const [withDiscovery, projects, privacy, identity, usernameResult] = await Promise.all([
     supabase.from("public_profile_drafts").select(`${fields},search_discoverable`).eq("user_id",user.id).maybeSingle(),
     supabase.from("projects").select("id,title").eq("owner_id",user.id).order("id"),
     currentPrivacyPublication(supabase),
+    supabase.from("profiles").select("collaboration_name,collaboration_revision").eq("id",user.id).maybeSingle(),
+    supabase.rpc("my_username_status"),
   ]);
+  const [linkAvailable,ownLinks,workAvailable,ownPublications,totalsResult]=await Promise.all([supabase.rpc("link_share_available"),supabase.rpc("my_link_shares"),supabase.rpc("work_publication_available"),supabase.rpc("my_work_publications"),supabase.rpc("my_profile_contribution_totals")]);
+  const [credit,projectCredits,bioVisibilityResult,sectionResult,followCounts,bookstoreResult,customCapability]=await Promise.all([loadPublicationCredit(supabase),loadProjectCreditSettings(supabase),supabase.rpc("my_project_bio_visibility"),supabase.from("public_profile_drafts").select(profileSectionVisibilityColumns).eq("user_id",user.id).maybeSingle(),supabase.rpc("my_follow_counts"),supabase.from("public_profile_drafts").select("bookstore_url,show_bookstore_public").eq("user_id",user.id).maybeSingle(),supabase.rpc("profile_custom_avatar_capability")]);
+  const bioVisibility=bioVisibilityResult.error?null:decodeProjectBioVisibility(bioVisibilityResult.data);
+  const sectionMissing=!!sectionResult.error&&profileSectionVisibilityFields.some(([key])=>profileColumnUnavailable(sectionResult.error,key));
+  const sectionVisibility=sectionResult.error?null:(sectionResult.data===null?emptyProfileSectionVisibility():readProfileSectionVisibility(sectionResult.data));
+  const sectionsKnown=sectionMissing||sectionVisibility!==null;
+  const counts=!followCounts.error&&Array.isArray(followCounts.data)?followCounts.data[0]:null;
   const hasDiscovery=!profileColumnUnavailable(withDiscovery.error,"search_discoverable");
   const draftResult=hasDiscovery?withDiscovery:await supabase.from("public_profile_drafts").select(fields).eq("user_id",user.id).maybeSingle();
-  const snapshot=!draftResult.error&&!projects.error?profileEditorSnapshot(draftResult.data,hasDiscovery):null;
-  const d=snapshot?.draft??emptyDraft;
+  const snapshot=sectionsKnown&&!draftResult.error&&!projects.error?profileEditorSnapshot(draftResult.data,hasDiscovery):null;
+  const username=usernameResult.error?null:decodeUsernameStatus(usernameResult.data);
+  const bookstoreAvailable=!bookstoreResult.error&&(bookstoreResult.data===null||(typeof bookstoreResult.data.bookstore_url==="string"&&typeof bookstoreResult.data.show_bookstore_public==="boolean"));
+  const d={...(snapshot?.draft??emptyDraft),...(bookstoreAvailable?bookstoreResult.data??{bookstore_url:"",show_bookstore_public:false}:{}),...(sectionVisibility??{}),followers_count:safePrivateCount(counts?.followers),following_count:safePrivateCount(counts?.following),...(bioVisibility?{show_bio_project:bioVisibility.visible,show_bio_public:bioVisibility.publicVisible}:{}),handle:username?.handle??snapshot?.draft.handle??null};
   const publicHref = snapshot?publicProfileHref(d):null;
   const errors:Record<string,string> = {
+    "project-credit-invalid":"Choose a valid project Credit name.",
+    "project-credit-stale":"The choice could not be saved. Review current project membership and Pro eligibility.",
+    "credit-invalid":"Choose a Credit name of up to 80 characters.",
+    "credit-stale":"Your publication credit was not saved. Reload and review your current choice.",
+    "collaboration-name":"Choose a display name of 1–80 characters.",
+    "collaboration-stale":"Your display name was changed elsewhere. Reload and try again.",
+    "username-invalid":"Choose a valid URL-safe username.",
+    "username-pro":"Further username changes require Pro.",
+    "username-cooldown":"Your username is not eligible to change yet.",
+    avatar:"Choose a valid avatar.",
+    "avatar-unavailable":"Custom avatar editing is temporarily unavailable.",
     fields:"Check the length of each field and use a lowercase URL handle.",
     website:"Enter an HTTPS website without sign-in credentials.",
+    bookstore:"Enter a valid HTTP or HTTPS bookstore URL without sign-in credentials.",
     projects:"Choose up to six projects that you own.",
     image:"Choose a JPEG, PNG, or WebP picture under 700 KB.",
     save:"The profile could not be saved.",
@@ -65,7 +100,7 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
   const handleHint = "profile-handle-help";
   const urlPrefix=new URL(siteUrl()).hostname+"/people/";
   const profileProjectList=(projects.data??[]).map(p=>({id:Number(p.id),title:String(p.title)}));
-  const initialPanel = ["image","language"].includes(query.error??"")?"details":query.error==="website"?"websites":["tradition","projects"].includes(query.error??"")?"visibility":query.error==="privacy"?"privacy":"identity";
+  const initialPanel = ["image","language"].includes(query.error??"")?"details":["website","bookstore"].includes(query.error??"")?"websites":["tradition","projects"].includes(query.error??"")?"visibility":query.error==="privacy"?"privacy":"identity";
   return <main className="mx-auto grid w-full max-w-6xl min-w-0 flex-1 content-start gap-4 px-3 py-5 sm:px-6 sm:py-7">
     <header className="grid gap-2 border-b border-border-subtle pb-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -85,23 +120,32 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
       </div>
       <p className="max-w-prose text-sm text-fg-secondary">Edit what others can see. Your account name, email, and project contents stay private.</p>
     </header>
+    {(linkAvailable.data===true||Array.isArray(ownLinks.data)&&ownLinks.data.length>0)&&<Link className={accountSecondaryButtonClass+" self-start"} href="/profile/shares">Manage share links</Link>}
+    {(workAvailable.data===true||Array.isArray(ownPublications.data)&&ownPublications.data.length>0||!totalsResult.error&&decodeContributionTotals(totalsResult.data))&&<Link className={accountSecondaryButtonClass+" self-start"} href="/profile/publications">Published works and contribution totals</Link>}
+    {credit&&<PublicationCredit value={credit}/>}
+    {projectCredits&&<ProjectCreditChoices settings={projectCredits}/>}
+    {query.projectCreditSaved==="1"&&<RedirectSuccessToast message="Project Credit saved." parameter="projectCreditSaved"/>}
+    {query.creditSaved==="1"&&<RedirectSuccessToast message="Publication credit saved." parameter="creditSaved"/>}
+    {!identity.error&&identity.data&&Number.isSafeInteger(identity.data.collaboration_revision)&&<CollaborationName name={identity.data.collaboration_name} revision={String(identity.data.collaboration_revision)}/>}
+    {query.collaborationSaved==="1"&&<RedirectSuccessToast message="Display name saved." parameter="collaborationSaved"/>}
     {query.saved==="1" && <RedirectSuccessToast message="Profile saved." parameter="saved"/>}
     {query.unpublished==="1" && <RedirectSuccessToast message="Profile unpublished." parameter="unpublished"/>}
     {query.error && errors[query.error] && <StatusNotice tone="error">{errors[query.error]}</StatusNotice>}
-    {!snapshot ? <StatusNotice tone="warning">Your saved profile could not be loaded. Reload this page before editing; no changes were made.</StatusNotice> :
-      <ProfileForm key={snapshot.revision} action={saveProfileDraft} unpublishAction={unpublishProfile} initial={d} projects={profileProjectList}>
+    {!snapshot||!username ? <StatusNotice tone="warning">Your saved profile could not be loaded. Reload this page before editing; no changes were made.</StatusNotice> :
+      <ProfileForm projectBioAvailable={!!bioVisibility?.enabled} key={snapshot.revision} action={saveProfileDraft} unpublishAction={unpublishProfile} initial={d} projects={profileProjectList}>
           <input type="hidden" name="profile_revision" value={snapshot.revision}/>
           <details name="profile-panel" open={initialPanel==="identity"} className={`${section} group`}>
             <summary className={summary}><UserRound aria-hidden="true" className="size-4 shrink-0" /> Public identity <SectionArrow/></summary>
             <div className="grid min-w-0 gap-3 border-t border-border-subtle p-3 sm:p-4">
             <div className="grid min-w-0 gap-3 sm:grid-cols-2">
-              <label className={label}>Display name<input name="public_name" autoComplete="nickname" className={field} defaultValue={d.public_name} maxLength={80}/></label>
+              <label className={label}>Public display name<input name="public_name" autoComplete="nickname" className={field} defaultValue={d.public_name} maxLength={80}/></label>
               <label className={label}>Username
                 <span className="flex min-h-12 min-w-0 items-center rounded-lg border border-border-control bg-surface px-3 focus-within:ring-2 focus-within:ring-focus-ring">
                   <span aria-hidden="true" className="shrink-0 text-xs font-normal text-fg-secondary">{urlPrefix}</span>
-                  <input name="handle" aria-describedby={handleHint} className="min-w-0 flex-1 border-0 bg-transparent py-2 text-base text-fg-primary outline-none" defaultValue={d.handle??""} maxLength={30} placeholder="username" autoCapitalize="none"/>
+                  <input name="handle" aria-label="Username" aria-describedby={handleHint+" profile-username-eligibility"} className="min-w-0 flex-1 border-0 bg-transparent py-2 text-base text-fg-primary outline-none" defaultValue={d.handle??""} readOnly={!username.canChange} maxLength={30} placeholder="username" autoCapitalize="none"/>
                 </span>
-                <span id={handleHint} className="text-xs font-normal text-fg-secondary-elevated">Your profile address: {urlPrefix}username</span>
+                <span id={handleHint} className="text-xs font-normal text-fg-secondary-elevated">Your profile address: {urlPrefix}{d.handle??"username"}</span>
+                <span id="profile-username-eligibility" className="text-xs text-fg-secondary-elevated">{usernameExplanation(username)}</span>
               </label>
             </div>
             <label className={label}>Bio<textarea name="bio" className={`${field} py-2`} defaultValue={d.bio} maxLength={2000} rows={3}/></label>
@@ -113,6 +157,21 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
             <label className={`${check} font-medium`}>{privacy && <input type="hidden" name="profile_privacy_version" value={privacy.version}/>}<input type="checkbox" name="published" defaultChecked={d.published}/> Publish profile</label>
             {hasDiscovery && <label className={check}><input type="checkbox" name="search_discoverable" defaultChecked={d.search_discoverable ?? false}/> Show my published profile in search</label>}
             <p className="text-sm text-fg-secondary-elevated">If published, anyone with the link can see your public fields. Saving applies these choices.</p>
+            {bioVisibility&&<input type="hidden" name="public_bio_present" value="1"/>}
+            {bioVisibility&&!sectionVisibility&&<div className="grid gap-1"><ProfileVisibilitySwitch name="show_bio_public" label="Show bio on my public profile" checked={bioVisibility.publicVisible}/><p className="text-xs text-fg-secondary">This only applies if your profile is published.</p></div>}
+            {sectionVisibility&&<fieldset className="mt-2 grid min-w-0 gap-0.5 border-t border-border-subtle pt-2">
+              <legend className="text-xs font-semibold text-fg-secondary">Public profile details</legend>
+              <p className="text-xs text-fg-secondary">Only the selected details appear after you publish. Relationship counts share totals, not individual identities.</p>
+              <input type="hidden" name="profile_section_visibility_present" value="1"/>
+              {profileSectionVisibilityFields.map(([key,title])=><ProfileVisibilitySwitch key={key} name={key} label={key==="show_bio_public"?"Show bio on my public profile":title} checked={sectionVisibility[key]} grouped/>)}
+            </fieldset>}
+            {bioVisibility&&(bioVisibility.enabled||bioVisibility.visible)&&<div className="mt-2 grid gap-1 border-t border-border-subtle pt-2">
+              <input type="hidden" name="project_bio_present" value="1"/>
+              <ProfileVisibilitySwitch name="show_bio_project" label="Show my bio to project collaborators" checked={bioVisibility.visible}/>
+              <p className="text-xs text-fg-secondary">Shared only with current members of projects you belong to, even when your public profile is private. Change or withdraw this choice at any time. Saving applies it.</p>
+              {!bioVisibility.enabled&&<p className="text-xs text-fg-secondary">Sharing is paused; you can still withdraw your saved choice.</p>}
+            </div>}
+
             </div>
           </details>
           <details name="profile-panel" id="profile-more" open={initialPanel==="details"} className={`${section} group`}>
@@ -120,6 +179,7 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
             <div className="grid min-w-0 gap-3 border-t border-border-subtle px-3 py-3 sm:grid-cols-2 sm:px-4">
               <label className={label}>Status update<input name="status" className={field} defaultValue={d.status} maxLength={160}/></label>
               <ProfileLanguageField initial={d.primary_language}/>
+              <PresetAvatarPicker initial={parseAvatarSelection(draftResult.data?.avatar_style)} customAvailable={!customCapability.error&&customCapability.data===true} hasImage={!!d.image_data} publiclyVisible={draftResult.data?.show_avatar_public===true} projectVisible={draftResult.data?.show_avatar_project===true}/>
               <label className={`${label} sm:col-span-2`}>Profile image
                 <input name="image" type="file" accept="image/jpeg,image/png,image/webp" className={`${field} py-2`}/>
                 <span className="text-xs font-normal text-fg-secondary-elevated">JPEG, PNG, or WebP under 700 KB. Photo metadata is removed.</span>
@@ -133,6 +193,7 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
               <label className={label}>Author website<input name="author_url" type="url" placeholder="https://" className={field} defaultValue={d.author_url} maxLength={300}/></label>
               <label className={label}>Organization name<input name="organization_name" className={field} defaultValue={d.organization_name} maxLength={120}/></label>
               <label className={label}>Organization website<input name="organization_url" type="url" placeholder="https://" className={field} defaultValue={d.organization_url} maxLength={300}/></label>
+              {bookstoreAvailable&&<><input type="hidden" name="bookstore_visibility_present" value="1"/><label className={label}>Bookstore<input name="bookstore_url" type="url" placeholder="https://" className={field} defaultValue={d.bookstore_url??""} maxLength={300}/></label><ProfileVisibilitySwitch name="show_bookstore_public" label="Show bookstore on my public profile" checked={d.show_bookstore_public===true} grouped/></>}
             </div>
           </details>
           <details name="profile-panel" open={initialPanel==="visibility"} className={`${section} group`}>

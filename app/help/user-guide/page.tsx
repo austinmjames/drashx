@@ -1,10 +1,10 @@
 import { InformationPageHeading } from "@/app/components/information-page-heading";
 import { PUBLIC_SUPPORT_EMAIL, PUBLIC_SUPPORT_MAILTO } from "@/lib/public-support";
-import { BookOpen, BookOpenText, ChartBar, FileDown, FilePenLine, FolderPlus, NotebookText, Pencil, ScanText, UserRound, UsersRound } from "lucide-react";
+import { BookOpen, BookOpenText, ChartBar, FileDown, FilePenLine, FolderPlus, MessageSquareCheck, NotebookText, Pencil, ScanText, UserRound, UsersRound } from "lucide-react";
 import type { Metadata } from "next";
 
 const description =
-  "Learn to open books, study Hebrew and Greek words, create projects, work with English translations, and invite collaborators.";
+  "Learn to study Scripture, write commentary and articles, collaborate in a project, review replies, and export your manuscript.";
 
 export const metadata: Metadata = {
   title: "User Guide · DrashX",
@@ -16,8 +16,10 @@ const sections = [
     title: "Open a book",
     icon: BookOpen,
     steps: [
-      "Use the single search field at the top. Choose All, Verse, Article, Commentary, or Users. Try Genesis 1:1 or a phrase from a verse. Articles and commentary are searched in the current project.",
-      "On a phone, tap Read. On a computer, use the book icon beside search. The book browser starts in the religion you selected in your profile when available; choose All religions to see the other paths. Each path opens the same shared book and keeps your project active. You do not need an account to read.",
+      "Use the single search field at the top. Choose All, Verse, Article, Commentary, Resources, or Users. Try Genesis 1:1 or a phrase from a verse. Articles and commentary are searched in the current project.",
+      "Choose Resources to find people and places, maps, historical events, Strong’s concordance, or the offline library. Try Jerusalem, map Jerusalem, or Fall of Samaria. Exact verse references remain first in All; the Resources filter searches public reference tools, not private project writing. Open Research → Resources to browse the available tools.",
+      "From Browse texts, choose Sections (labeled Works by section on larger screens) to browse works organized into sections rather than chapter and verse.",
+      "On a phone, open the … menu beside search and choose Browse books. On a computer, use the book icon beside search. The book browser starts with the active project’s preferred religion, or your profile’s religion when the project has no preference. Go back to All religions to see the other paths. Each path opens the same shared book and keeps your project active. You do not need an account to read.",
     ],
   },
   {
@@ -25,7 +27,7 @@ const sections = [
     icon: ScanText,
     steps: [
       "Read Hebrew or Greek alongside the English translation. Your selected religion in Profile changes reader labels, not the texts or the passages: Judaism uses Tanakh and names like Bereishit; Christianity uses Old Testament and Genesis; otherwise you see Hebrew Bible and Genesis.",
-      "Scroll up or down to keep reading. When you’re not typing, the search field shows the chapter at the top of the reader. Reader options are in the top bar. Choose your languages and layout first. Hebrew options appear only while Hebrew is displayed. Compare translation shows another available English edition without changing your project or saved edits.",
+      "Scroll up or down to keep reading. When you’re not typing, the search field shows the chapter at the top of the reader. Open Reader options from the top bar on a computer, or from the … menu beside search on a phone. Choose your languages and layout first. Hebrew options appear only while Hebrew is displayed. Compare translation shows another available English edition without changing your project or saved edits.",
       "Tap or click a word in the original text to open its study card. When data is available, the card gives the transliteration, grammatical details, and a definition. On a phone it opens from the bottom of the screen.",
       "Choose References on the word card to see indexed verse matches from the same language. Switch between Original and Translation, choose Load more references if available, or open a verse without leaving your current project. Reference snippets use the public translation.",
     ],
@@ -34,17 +36,17 @@ const sections = [
     title: "Create a project",
     icon: FolderPlus,
     steps: [
-      "Sign in on a phone, tablet, or computer and open Projects. Choose New project, enter a name, and choose Create project. No book selection is required.",
-      "Use the folder icon next to verse search to switch projects without losing your passage. If you have no project yet, select a verse and choose Create project in the commentary pane. Start writing on the home page reopens your last writable project in this browser.",
+      "Sign in on a phone, tablet, or computer. Use Create project if you have none, or the create-new-project option in the project menu. Enter a name and create the project. No book selection is required.",
+      "Your active project appears at the top of the sidebar on a computer, or just below search on a phone. Open that project menu to see the current project and switch to another one without losing your passage. Check the project name before editing; your work stays in the selected project. Use Editor to return to your writing.",
     ],
   },
   {
     title: "View project details",
     icon: ChartBar,
     steps: [
-      "Open the folder menu next to search and choose the … icon beside a project. That opens its Details instead of switching your reader.",
-      "Project owners can set Verse numbering to Hebrew Bible or Standard English Bible numbering. Reader labels, search and chapter selection use the project choice; saved links and notes still point to the same verses.",
-      "Details shows when the project started, unresolved replies, and Book coverage. Only books with a translation edit, article, or commentary are listed. Choose Canon for book order or Progress to see the most-covered books first. Editors can rename the project without changing its link.",
+      "Open the project menu and choose the … icon beside a project to open its Basic details without switching the reader. Choose the project management link in the menu to see your project list.",
+      "Under project Settings, owners can set Verse numbering to Hebrew Bible or Standard English Bible numbering. Reader labels, search and chapter selection use the project choice; saved links and notes still point to the same verses.",
+      "Basic details starts with the project icon, name, About, start date and contributor or member count. Select a pencil to edit a field; press Escape to cancel, or Undo after saving. Project progress shows unresolved replies and Book coverage. Only books with a translation edit, article, or commentary are listed. Choose Canon for book order or Progress to see the most-covered books first. Editors can rename the project without changing its link.",
     ],
   },
   {
@@ -70,33 +72,41 @@ const sections = [
     title: "Write articles",
     icon: NotebookText,
     steps: [
-      "Choose Articles at the top of a chapter. Switch between Project, the current book, Chapter, and Parshah where applicable.",
+      "Open Articles from the desktop sidebar or More on a phone to manage your project’s articles. From the reader, open the chapter’s Articles panel to work in Project, Book, Chapter, or Parshah sections where applicable.",
       "Editors can add articles and reorder them using the up and down arrows. Use the … button to edit or delete an article. Articles have required titles and a full-page editor for headings, lists, and other formatting. Select a passage to attach it to a private note; notes and replies stay in the project and do not appear in the PDF. Select Hide title to leave the title out of the PDF without removing it from the project.",
+    ],
+  },
+  {
+    title: "Review replies and mentions",
+    icon: MessageSquareCheck,
+    steps: [
+      "Open Review from the desktop sidebar or phone navigation. Check My commentary (or Unresolved) for replies to your commentary. Check Mentions & replies (or Mentions) for replies that tag you and direct replies when shown. Review follows your active project. Use Show resolved and the collaborator filter when available.",
+      "Select an item to jump to the original discussion. Reply or resolve it when you have permission. If a reply has its own replies, use the original discussion to read them. Reopen a resolved discussion when you have permission. The project menu shows review counts where available.",
     ],
   },
   {
     title: "Export a PDF",
     icon: FileDown,
     steps: [
-      "On a computer or tablet, open Export PDF from Project Details. Choose the books or chapters, what to include, and the trim size. Then choose Build preview to check the page count.",
+      "Open Export from Project Details, the desktop sidebar or More on a phone. Choose the books or chapters, what to include, and the trim size. Then choose Build preview to check the page count. A computer or tablet can show the embedded PDF. On a phone, if Open PDF is available, use it to view the current preview in a new tab; otherwise use Download.",
       "PDFs inherit the project’s verse numbering unless you pick a different option for that export. Article placement puts articles inline or on separate pages before each section. A section heading still appears when an individual article title is hidden.",
-      "If the preview falls outside the hardcover page limits, you can still download a standard PDF with the same settings. An eligible preview offers a KDP hardcover PDF instead.",
+      "If the preview falls outside the hardcover page limits, you can still download a standard PDF with the same settings. An eligible preview offers a KDP hardcover PDF instead. If you change settings, build a new preview before opening or downloading the updated file.",
     ],
   },
   {
     title: "Manage your account and profile",
     icon: UserRound,
     steps: [
-      "Open Settings and expand Account to see your sign-in email, edit your full name, or change your password. Password changes require your current password. On a phone, the Account tab opens this section directly.",
-      "Choose Profile from your profile icon menu to edit what other people can see. On a phone, that menu is at the top of Settings. Your private account details are separate from your public profile.",
+      "Open Settings from the bottom of the desktop sidebar or More on a phone. Choose Account to see your sign-in email and edit your full name. Choose Security to change your password; you’ll need your current password.",
+      "Open Profile from the desktop sidebar or More on a phone. Choose Edit and review your privacy settings to control what other people can see. Your private account details are separate from your public profile. Review your display name, username and profile visibility before publishing. Your private account name is separate from your public profile.",
     ],
   },
   {
     title: "Invite a collaborator",
     icon: UsersRound,
     steps: [
-      "As the project owner, open Project Details, expand Invite collaborators, and enter their email address. Editor is the default. Pick Consultant for replies only, Viewer for read-only access, Admin for editing and moderation, or Custom to choose individual permissions.",
-      "Choose Create link, then Copy link beside the pending invitation. Share it yourself; DrashX doesn’t send an email. Your collaborator accepts by signing in with the address you entered. Revoke the link if you no longer want to share it. To change someone’s access after they join, expand Manage access beside them under People.",
+      "As the project owner, open Project Details, choose Manage users, then expand Invite collaborators and enter their email address. Editor is the default. Pick Consultant for replies only, Viewer for read-only access, Admin for editing and moderation, or Custom to choose individual permissions.",
+      "Choose Create link, then Copy link beside the pending invitation. Send the copied email-bound link yourself. Your collaborator accepts by signing in with the address you entered. Revoke the link if you no longer want to share it. To change someone’s access after they join, expand Manage access beside them under People.",
     ],
   },
 ] as const;
@@ -106,7 +116,7 @@ export default function UserGuidePage() {
     <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-5 px-4 py-5 sm:px-6 sm:py-8">
       <InformationPageHeading title="User Guide" icon={<BookOpenText strokeWidth={1.5} />} back={{ href: "/settings", label: "Back to Settings" }}>
         <p className="max-w-prose text-sm leading-relaxed text-fg-secondary-elevated">
-          Read scripture, study the original languages, and set up a workspace with collaborators.
+          Study Scripture, turn your research into commentary and articles, work with collaborators, and prepare a manuscript for export.
         </p>
       </InformationPageHeading>
       {sections.map(({ title, steps, icon: Icon }) => (

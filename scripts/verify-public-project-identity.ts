@@ -1,0 +1,18 @@
+import assert from "node:assert/strict";
+import {canPublishProjectIdentity,decodePublishedProject,decodeProjectPublication,publicProjectPath} from "../lib/public-project-publication";
+const id="41700000-0000-4000-8000-000000000001",badge={shape:"folder",fill:"teal",symbol:"letter",ink:"forest",letter:"P"};
+assert.equal(publicProjectPath(id),"/published-projects/"+id);
+for(const invalid of ["../private","secret-slug","https://example.invalid/","41700000-0000-4000-8000-000000000001?token=secret"])assert.equal(publicProjectPath(invalid),null);
+const raw={public_id:id,title:"Public Title",about:"Public About",badge,owner_id:"secret",draft:"secret"};
+assert.deepEqual(decodePublishedProject(raw),{publicId:id,title:"Public Title",about:"Public About",badge});
+assert.equal(decodePublishedProject({...raw,badge:{...badge,shape:"bad"}}),null);
+assert.equal(decodePublishedProject({...raw,title:""}),null);
+assert.equal(decodePublishedProject({...raw,about:"a".repeat(2001)}),null);
+assert(canPublishProjectIdentity("תנ״ך","".padStart(2000,"א")));assert(!canPublishProjectIdentity("x".repeat(201),""));
+const state={enabled:true,published:false,public_id:null,revision:0,current_title:"Private Title",current_about:"Private About",current_badge:badge,published_title:null,published_about:null,published_badge:null};
+assert.equal(decodeProjectPublication(state)?.published,false);
+assert.equal(decodeProjectPublication({...state,public_id:id}),null);
+assert.equal(decodeProjectPublication({...state,published:true,public_id:id,published_title:"Public Title",published_about:"",published_badge:badge})?.publicId,id);
+assert.equal(decodeProjectPublication({...state,published:true,public_id:null,published_title:"Public Title",published_about:""}),null);
+assert.equal(decodeProjectPublication({...state,published:true,enabled:false,public_id:null,published_title:"Public Title",published_about:""})?.published,true);
+console.log("Public project identity: stable safe path, strict snapshot projection, fail-closed visibility and exact bounds PASS");

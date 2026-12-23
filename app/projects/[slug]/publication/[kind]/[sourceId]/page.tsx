@@ -1,0 +1,47 @@
+import {Suspense} from "react";
+import Link from "next/link";
+import {notFound} from "next/navigation";
+import { PageBackLink } from "@/app/components/page-back-link";
+import { PendingSubmitButton } from "@/app/components/pending-submit-button";
+import { accountButtonClass,accountControlClass,accountSecondaryButtonClass } from "@/app/components/account-fields";
+import { StatusNotice } from "@/app/components/status-notice";
+import {PublishedWorkShareButton} from "@/app/components/published-work-share";
+import {siteUrl} from "@/lib/site-url";
+import { WorkReading } from "@/app/components/public-work-reading";
+import { decodeWorkState,isWorkKind,publicWorkPath } from "@/lib/public-work-publication";
+import { publicationContext } from "../../context";
+import { changeWorkPublication } from "../../actions";
+export const metadata={title:"Review publication · DrashX",robots:{index:false,follow:false}};
+type Props={params:Promise<{slug:string;kind:string;sourceId:string}>;searchParams:Promise<{saved?:string;error?:string}>};
+async function Content({params,searchParams}:Props){
+ const {slug,kind,sourceId}=await params,id=Number(sourceId);if(!isWorkKind(kind)||!Number.isSafeInteger(id)||id<1)notFound();
+ const {supabase,project}=await publicationContext(slug);
+ const result=await supabase.rpc("my_work_publication",{p_project:project.id,p_kind:kind,p_id:id});
+ const state=result.error?null:decodeWorkState(result.data);
+ if(!state||!state.canAuthor&&!state.canOwner)notFound();
+ const query=await searchParams,action=changeWorkPublication.bind(null,slug,kind,id);
+ const canSubmit=state.canAuthor&&state.enabled&&state.projectVisible;
+ const showApproval=state.canOwner&&state.state==="pending"&&state.enabled&&state.projectVisible&&!state.sourceChanged;
+ return <main className="mx-auto grid min-w-0 w-full max-w-3xl content-start gap-4 px-4 py-6">
+ <div className="flex items-center gap-2"><PageBackLink href={"/projects/"+encodeURIComponent(slug)+"/publication"} label="Back to publications"/><h1 className="text-xl font-semibold">Review publication</h1></div>
+ {query.saved==="1"&&<StatusNotice tone="success">Publication status updated.</StatusNotice>}
+ {query.error==="1"&&<StatusNotice tone="error">Publication was not changed. Review the latest version and try again.</StatusNotice>}
+ <p className="text-sm text-fg-secondary">Public copies are read-only and searchable by anyone. Private replies, edit history and project access are never included. Publish only text you have the right to share.</p>
+ <p className="font-medium">Status: {state.state==="none"?"Private":state.state==="pending"?"Awaiting owner approval":state.state==="published"?"Approved":"Withdrawn"}</p>
+ {!state.enabled&&<StatusNotice tone="warning">New publications are temporarily unavailable.</StatusNotice>}
+ {state.enabled&&!state.projectVisible&&<StatusNotice tone="warning">This project must be public before publishing individual works.</StatusNotice>}
+ {state.snapshot&&<section className="grid gap-3 rounded-2xl bg-md-surface-container p-4"><h2 className="text-sm font-semibold text-fg-secondary">{state.state==="published"?"Approved public copy":"Requested public copy"}</h2><WorkReading work={state.snapshot} preview/>
+ {state.sourceChanged&&<p className="text-sm text-fg-secondary">The source has changed. The reviewed copy does not update automatically.</p>}
+ {state.state==="published"&&state.id&&state.projectVisible&&state.enabled&&<div className="flex flex-wrap items-center gap-3"><Link className="text-md-primary underline" href={publicWorkPath(state.id)}>View public copy</Link><PublishedWorkShareButton url={siteUrl()+publicWorkPath(state.id)} workKind={kind}/></div>}
+ {showApproval&&<form action={action} className="grid gap-2"><input type="hidden" name="mode" value="approve"/><input type="hidden" name="revision" value={state.revision}/><label className="flex min-h-11 items-center gap-2 text-sm"><input required type="checkbox" name="consent" value="yes"/>I approve this exact public copy.</label><PendingSubmitButton className={accountButtonClass+" justify-self-start"} pendingLabel="Approving…">Approve publication</PendingSubmitButton></form>}
+ {(state.state==="published"||state.state==="pending")&&<form action={action}><input type="hidden" name="mode" value="withdraw"/><input type="hidden" name="revision" value={state.revision}/><PendingSubmitButton className={accountSecondaryButtonClass} pendingLabel="Withdrawing…">Withdraw public copy</PendingSubmitButton></form>}
+ </section>}
+ {canSubmit&&<section className="grid gap-3 rounded-2xl bg-md-surface-container p-4"><h2 className="text-sm font-semibold text-fg-secondary">Review current source</h2><WorkReading work={state.source} preview/>
+ <form action={action} className="grid gap-3"><input type="hidden" name="mode" value="submit"/><input type="hidden" name="revision" value={state.revision}/><input type="hidden" name="hash" value={state.sourceHash}/>
+ <label className="grid gap-1 text-sm">Public byline (optional)<input className={accountControlClass} name="byline" maxLength={80} defaultValue={state.snapshot?.byline??""} autoComplete="off"/></label>
+ <p className="text-xs text-fg-secondary">This public byline is separate from your book Credit setting. Leave blank to omit your name.</p>
+ <label className="flex min-h-11 items-start gap-2 text-sm"><input type="checkbox" name="consent" value="yes" required className="mt-1"/>I consent to publishing this exact text, footnotes and byline publicly.</label>
+ <PendingSubmitButton className={accountButtonClass+" justify-self-start"} pendingLabel="Submitting…">{state.canOwner?"Publish reviewed copy":"Request owner approval"}</PendingSubmitButton></form></section>}
+ </main>;
+}
+export default function Page(props:Props){return <Suspense fallback={<main className="p-4" aria-busy="true">Loading publication…</main>}><Content {...props}/></Suspense>;}

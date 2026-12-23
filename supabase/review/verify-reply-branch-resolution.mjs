@@ -1,0 +1,80 @@
+import assert from "node:assert/strict";
+import { readFile,readdir } from "node:fs/promises";
+if(!process.env.DRASHX_PGLITE_MODULE)throw Error("Set DRASHX_PGLITE_MODULE to disposable PGlite");
+const {PGlite}=await import(process.env.DRASHX_PGLITE_MODULE),db=new PGlite();
+const [owner,editor,consultant,outsider]=Array.from({length:4},(_,i)=>`44900000-0000-4000-8000-00000000000${i+1}`);
+const q=async(sql,args=[]) => (await db.query(sql,args)).rows;
+const first=async(sql,args=[]) => (await q(sql,args))[0];
+const actor=async(id,fn)=>{await db.exec("begin");try{await db.exec(id?"set local role authenticated":"set local role anon");await q("select set_config('request.jwt.claim.sub',$1,true)",[id??""]);const result=await fn();await db.exec("commit");return result;}catch(error){await db.exec("rollback");throw error;}};
+const effective=(who,kind,id)=>actor(who,()=>first(`select private.${kind}_effective_resolution($1) resolved`,[id])).then(r=>r.resolved);
+const page=(who,mode,status,project)=>actor(who,()=>q("select * from public.review_branch_filtered_page($1,$2,$3,null,null,null,null,51)",[mode,status,project]));
+const attention=(who,project)=>actor(who,()=>first("select * from public.review_branch_project_attention() where project_id=$1",[project]));
+const summary=(who,project)=>actor(who,()=>first("select * from public.review_branch_summary($1)",[project]));
+const open=(who,mode,status,project,kind,reply)=>actor(who,()=>q("select * from public.open_review_branch_reply($1,$2,$3,null,$4,$5)",[mode,status,project,kind,reply]));
+try{
+ await db.exec(await readFile("supabase/tests/auth_stub.sql","utf8"));
+ for(const f of (await readdir("supabase/migrations")).filter(f=>f.endsWith(".sql")&&f<="20261222064901_review_notification_filters.sql").sort())await db.exec(await readFile("supabase/migrations/"+f,"utf8"));
+ for(const id of [owner,editor,consultant,outsider]){await q("insert into auth.users(id) values($1)",[id]);await q("insert into public.profiles(id,full_name,details_prompted_at) values($1,'Synthetic private',now()) on conflict(id) do nothing",[id]);}
+ const project=await first("insert into public.projects(slug,title,owner_id) values('branch-fixture','Branch fixture',$1) returning id",[owner]);
+ await q("insert into public.project_members(project_id,user_id,role,access_level) values($1,$2,'editor','full_editor'),($1,$3,'viewer','reply_only')",[project.id,editor,consultant]);
+ const b=await first("select id from public.books where slug='genesis'");
+ const ch=await first("insert into public.chapters(book_id,number) values($1,1) returning id",[b.id]);
+ const v=await first("insert into public.verses(chapter_id,number,osis_id,original_text) values($1,1,'Gen.1.1','בראשית') returning id",[ch.id]);
+ const c=await first("insert into public.commentaries(project_id,verse_id,author_id,sort_order,kind,body) values($1,$2,$3,0,'note','Fixture commentary') returning id",[project.id,v.id,owner]);
+ const article=await first("insert into public.chapter_intro_articles(project_id,scope,title,body) values($1,'project','Article','Fixture article') returning id",[project.id]);
+ await q("update private.reply_thread_controls set enabled=true,article_mentions_enabled=true");await q("update private.review_filter_controls set enabled=true");
+ const add=(id,who,parent=null)=>actor(who,()=>first("insert into public.project_commentary_discussions(commentary_id,author_id,body,reply_to_id) values($1,$2,'Fixture reply',$3) returning id",[id,who,parent]));
+ const note=(who,parent=null)=>actor(who,()=>first("insert into public.chapter_intro_notes(article_id,body,parent_id) values($1,'Fixture note',$2) returning id",[article.id,parent]));
+ const r=await add(c.id,editor),child=await add(c.id,consultant,r.id),grand=await add(c.id,editor,child.id),sibling=await add(c.id,editor,r.id),second=await add(c.id,consultant);
+ const ar=await note(editor),ac=await note(consultant,ar.id),ag=await note(editor,ac.id);
+ await db.exec(await readFile("supabase/migrations/20261222225150_reply_branch_resolution.sql","utf8"));
+ assert.equal((await actor(owner,()=>first("select public.reply_branch_capability() enabled"))).enabled,false);
+ assert.deepEqual(await page(owner,"unresolved","all",project.id),[]);
+ assert.equal((await actor(owner,()=>q("update public.chapter_intro_notes set resolved_at=now() where id=$1 returning id",[ar.id]))).length,0);
+ await assert.rejects(actor(null,()=>q("select private.commentary_effective_resolution($1)",[r.id])),{code:"42501"});
+ await assert.rejects(actor(editor,()=>q("update private.reply_branch_controls set enabled=true")),{code:"42501"});
+ await q("update private.reply_branch_controls set enabled=true");
+ assert.equal((await actor(owner,()=>first("select public.reply_branch_capability() enabled"))).enabled,true);
+ assert.equal((await page(owner,"unresolved","unresolved",project.id)).length,5);
+ assert.deepEqual((await page(editor,"activity","all",project.id)).map(row=>row.reply_id).sort(),[ac.id,child.id].sort());
+ assert.equal((await summary(owner,project.id)).unresolved,5);assert.equal((await attention(owner,project.id)).attention,5);
+ const childResolution=await actor(owner,()=>first("update public.project_commentary_discussions set resolved_at=now() where id=$1 returning resolved_at",[child.id]));
+ const later=childResolution.resolved_at.toISOString();
+ assert.equal((await effective(owner,"commentary",grand.id)).toISOString(),later);assert.equal(await effective(owner,"commentary",sibling.id),null);assert.equal(await effective(owner,"commentary",second.id),null);
+ const rootResolution=await actor(owner,()=>first("update public.project_commentary_discussions set resolved_at=now() where id=$1 returning resolved_at",[r.id]));
+ const old=rootResolution.resolved_at.toISOString();
+ assert.equal((await effective(consultant,"commentary",grand.id)).toISOString(),old);assert.equal((await effective(editor,"commentary",sibling.id)).toISOString(),old);
+ assert.equal(await effective(outsider,"commentary",grand.id),null);
+ assert.deepEqual((await page(owner,"unresolved","unresolved",project.id)).map(row=>row.reply_id),[second.id]);
+ assert.deepEqual((await page(owner,"unresolved","all",project.id)).map(row=>row.reply_id).sort(),[r.id,second.id].sort());
+ assert.deepEqual((await page(editor,"activity","all",project.id)).map(row=>row.reply_id),[ac.id]);
+ assert.equal((await summary(owner,project.id)).unresolved,1);assert.equal((await attention(owner,project.id)).attention,1);
+ assert.equal((await page(outsider,"activity","all",project.id)).length,0);assert.equal((await page(owner,"history","all",project.id)).length,0);
+ assert.equal((await open(editor,"activity","all",project.id,"commentary",child.id)).length,0);
+ // Old #65 migration may ship after this one; its separate history capability must not overwrite new RPC semantics.
+ if((await readdir("supabase/migrations")).includes("20261222065353_unified_review_history.sql")){
+ await db.exec(await readFile("supabase/migrations/20261222065353_unified_review_history.sql","utf8"));
+ await q("update private.review_history_controls set enabled=true");
+ const history=await page(owner,"history","resolved",project.id);
+ assert(history.some(row=>row.reply_id===grand.id&&row.resolved_at));assert(history.some(row=>row.reply_id===r.id&&row.resolved_at));
+ assert.equal(new Set(history.map(row=>`${row.source_kind}:${row.reply_id}`)).size,history.length);
+ assert.equal((await open(owner,"history","resolved",project.id,"commentary",grand.id))[0].reply_id,grand.id);
+ }
+ assert.deepEqual((await page(owner,"unresolved","unresolved",project.id)).map(row=>row.reply_id),[second.id]);
+ await actor(owner,()=>q("update public.project_commentary_discussions set resolved_at=null where id=$1",[r.id]));
+ assert.equal((await effective(owner,"commentary",grand.id)).toISOString(),later);assert.equal(await effective(owner,"commentary",sibling.id),null);
+ assert.deepEqual((await page(owner,"unresolved","unresolved",project.id)).map(row=>row.reply_id).sort(),[r.id,sibling.id,second.id].sort());
+ assert.equal((await actor(consultant,()=>q("update public.chapter_intro_notes set resolved_at=now() where id=$1 returning id",[ac.id]))).length,0);
+ assert.equal((await actor(outsider,()=>q("update public.chapter_intro_notes set resolved_at=now() where id=$1 returning id",[ar.id]))).length,0);
+ const articleUpdate=await actor(editor,()=>first("update public.chapter_intro_notes set resolved_at=now() where id=$1 returning resolved_at",[ar.id]));assert(articleUpdate?.resolved_at);
+ assert.equal((await effective(owner,"article",ag.id)).toISOString(),articleUpdate.resolved_at.toISOString());assert.equal(await effective(outsider,"article",ag.id),null);
+ assert.deepEqual(await page(editor,"activity","all",project.id),[]);assert.equal((await open(editor,"activity","all",project.id,"article",ac.id)).length,0);
+ await actor(owner,()=>q("update public.chapter_intro_notes set resolved_at=null where id=$1",[ar.id]));assert.equal(await effective(owner,"article",ag.id),null);
+ assert.deepEqual((await page(editor,"activity","all",project.id)).map(row=>row.reply_id),[ac.id]);assert.equal((await open(editor,"activity","all",project.id,"article",ac.id))[0].reply_id,ac.id);
+ await assert.rejects(actor(editor,()=>q("update public.chapter_intro_notes set body='tampered' where id=$1",[ar.id])),{code:"42501"});
+ // Missing parent remains a neutral placeholder; a surviving resolved root still controls the branch.
+ const again=await actor(owner,()=>first("update public.project_commentary_discussions set resolved_at=now() where id=$1 returning resolved_at",[r.id]));
+ assert.equal((await actor(consultant,()=>q("delete from public.project_commentary_discussions where id=$1 returning id",[child.id]))).length,1);
+ assert.equal((await effective(owner,"commentary",grand.id)).toISOString(),again.resolved_at.toISOString());
+ console.log("Effective reply resolution migration: commentary and article inheritance, root precedence, reopen, sibling isolation, capability gating, Review queue and counts, receipt targets, cross-project permission checks PASS");
+}finally{await db.close();}

@@ -14,7 +14,9 @@ assert.deepEqual(projectNavigationGroups(args)[1].destinations.map(item=>item.la
 assert.equal(items().find(item=>item.id==="research")?.group,"research");
 assert(!items().some(item=>["People","Ownership transfer","Revision history","Published editions"].includes(item.label)));
 assert(items().some(item=>item.id==="notebook" && !item.href));
-assert(items().some(item=>item.id==="resources" && !item.href));
+assert.equal(items().find(item=>item.id==="resources")?.href,"/research/resources");
+for(const pathname of ["/research/resources","/research/people-places","/research/maps-timelines","/search/concordance","/browse/verse-of-the-day"]){assert(items({pathname}).find(item=>item.id==="resources")?.current);assert(!items({pathname}).find(item=>item.id==="texts")?.current);assert(items({pathname}).find(item=>item.id==="research")?.current);}
+assert(items({pathname:"/browse"}).find(item=>item.id==="texts")?.current);
 assert(items({mayManage:false,mayWrite:false}).some(item=>item.id==="notebook"&&!item.href));
 assert(items({canPublish:false}).some(item=>item.id==="export"&&!item.href));
 const same=root+"/commentary/matthew/3";

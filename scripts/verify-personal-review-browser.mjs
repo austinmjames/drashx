@@ -5,10 +5,11 @@
 import assert from "node:assert/strict";
 import {readFile,readdir} from "node:fs/promises";
 import {createServer} from "node:http";
-import {spawn} from "node:child_process";
+import {spawn,spawnSync} from "node:child_process";
 import {once} from "node:events";
 import {setTimeout as sleep} from "node:timers/promises";
 import {chromium} from "playwright-core";
+import sharp from "sharp";
 import bundled from "@sparticuz/chromium";
 import {documentBySlug,documentBody} from "../lib/legal.ts";
 import {reviewedAnalyticsPublication as notice,reviewedAnalyticsDisclosure as disclosure} from "../lib/analytics-policy-manifest.mjs";
@@ -24,16 +25,71 @@ function session(id){const exp=Math.floor(Date.now()/1000)+3600;return "base64-"
 const legacy=documentBySlug("privacy");
 const privacy={...legacy,version:notice.version,publishedAt:notice.publishedAt,title:notice.title,sections:legacy.sections.map(x=>x.heading==="Cookies and analytics"?{...x,paragraphs:["A Supabase cookie is necessary to keep you signed in.",disclosure]}:x)};
 await db.exec(await readFile("supabase/tests/auth_stub.sql","utf8"));
+if(process.env.DRASHX_PUBLIC_PROJECT_FIXTURE==="1")await db.exec("alter table auth.users add column email_confirmed_at timestamptz");
+const directInviteFixture=process.env.DRASHX_DIRECT_INVITE_FIXTURE==="1";
+const directInviteDisabledFixture=process.env.DRASHX_DIRECT_INVITE_DISABLED_FIXTURE==="1";
+const directInviteLegacyFixture=process.env.DRASHX_DIRECT_INVITE_LEGACY_FIXTURE==="1";
+const pendingAccessFixture=process.env.DRASHX_PENDING_ACCESS_FIXTURE==="1";
+const pendingAccessDisabledFixture=process.env.DRASHX_PENDING_ACCESS_DISABLED_FIXTURE==="1";
+const pendingAccessLegacyFixture=process.env.DRASHX_PENDING_ACCESS_LEGACY_FIXTURE==="1";
+const singleUseFixture=process.env.DRASHX_SINGLE_USE_INVITE_FIXTURE==="1";
+const singleUseDisabledFixture=process.env.DRASHX_SINGLE_USE_INVITE_DISABLED_FIXTURE==="1";
+const singleUseLegacyFixture=process.env.DRASHX_SINGLE_USE_INVITE_LEGACY_FIXTURE==="1";
+const projectBioFixture=process.env.DRASHX_PROJECT_BIO_FIXTURE==="1";
+const profileSectionsFixture=process.env.DRASHX_PROFILE_SECTIONS_FIXTURE==="1";
+const customAvatarFixture=process.env.DRASHX_CUSTOM_AVATAR_FIXTURE==="1";
+const customAvatarGateOffFixture=process.env.DRASHX_CUSTOM_AVATAR_GATE_OFF_FIXTURE==="1";
+const originalSourceProjectFixture=process.env.DRASHX_ORIGINAL_SOURCE_PROJECT_FIXTURE==="1";
+const scriptureSearchProjectFixture=process.env.DRASHX_SCRIPTURE_SEARCH_PROJECT_FIXTURE==="1";
+const interlinearProjectFixture=process.env.DRASHX_INTERLINEAR_PROJECT_FIXTURE==="1";
+const sectionDraftFixture=process.env.DRASHX_SECTION_DRAFT_FIXTURE==="1";
+const sectionLanguageFixture=process.env.DRASHX_SECTION_LANGUAGE_FIXTURE==="1"||sectionDraftFixture;
+const sectionLanguageLegacyFixture=process.env.DRASHX_SECTION_LANGUAGE_LEGACY_FIXTURE==="1";
+const translationDraftFixture=process.env.DRASHX_TRANSLATION_DRAFT_FIXTURE==="1";
+const translationDraftLegacyFixture=process.env.DRASHX_TRANSLATION_DRAFT_LEGACY_FIXTURE==="1";
+const articleDraftFixture=process.env.DRASHX_ARTICLE_DRAFT_FIXTURE==="1";
+const articleLimitFixture=process.env.DRASHX_ARTICLE_LIMIT_FIXTURE==="1";
+const articleLimitLegacyFixture=process.env.DRASHX_ARTICLE_LIMIT_LEGACY_FIXTURE==="1";
+const articleLimitGateOffFixture=process.env.DRASHX_ARTICLE_LIMIT_GATE_OFF_FIXTURE==="1";
+const portfolioFixture=process.env.DRASHX_PORTFOLIO_FIXTURE==="1";
+const projectCreditInviteFixture=(singleUseFixture||pendingAccessFixture||directInviteFixture)&&process.env.DRASHX_PROJECT_CREDIT_INVITE_FIXTURE==="1";
+const invitationAuthFixture=directInviteFixture||directInviteDisabledFixture||directInviteLegacyFixture||pendingAccessFixture||pendingAccessDisabledFixture||pendingAccessLegacyFixture||singleUseFixture||singleUseDisabledFixture||singleUseLegacyFixture;
+if(invitationAuthFixture||projectBioFixture||profileSectionsFixture||portfolioFixture||customAvatarFixture||customAvatarGateOffFixture||sectionLanguageFixture||sectionLanguageLegacyFixture)await db.exec("alter table auth.users add column if not exists email text unique,add column if not exists email_confirmed_at timestamptz");
+if(projectCreditInviteFixture||articleLimitFixture||articleLimitGateOffFixture||articleLimitLegacyFixture)await db.exec("alter table auth.users add column if not exists raw_app_meta_data jsonb default '{}'::jsonb");
 const articleMentionLegacyFixture=process.env.DRASHX_ARTICLE_MENTION_LEGACY_FIXTURE==="1";
 const articleMentionGateOffFixture=process.env.DRASHX_ARTICLE_MENTION_GATE_OFF_FIXTURE==="1";
 const blockFixture=process.env.DRASHX_BLOCK_FIXTURE==="1";
 const blockGateOffFixture=process.env.DRASHX_BLOCK_GATE_OFF_FIXTURE==="1";
 const followFixture=process.env.DRASHX_FOLLOW_FIXTURE==="1";
 const followGateOffFixture=process.env.DRASHX_FOLLOW_GATE_OFF_FIXTURE==="1";
+const badgeFixture=process.env.DRASHX_PROJECT_BADGE_FIXTURE==="1";
+const projectDetailsFixture=process.env.DRASHX_PROJECT_DETAILS_FIXTURE==="1"||badgeFixture;
+const importCommitFixture=process.env.DRASHX_IMPORT_COMMIT_FIXTURE==="1";
+const importPreviewFixture=process.env.DRASHX_IMPORT_PREVIEW_FIXTURE==="1"||importCommitFixture;
+const publicProjectFixture=process.env.DRASHX_PUBLIC_PROJECT_FIXTURE==="1";
+const wordContributionFixture=process.env.DRASHX_WORD_CONTRIBUTION_FIXTURE==="1";
+const identityCardFixture=process.env.DRASHX_IDENTITY_CARD_FIXTURE==="1";
+const identityFixture=process.env.DRASHX_COLLABORATION_IDENTITY_FIXTURE==="1";
+const branchFixture=process.env.DRASHX_REPLY_BRANCH_FIXTURE==="1";
 const filterFixture=process.env.DRASHX_REVIEW_FILTER_FIXTURE==="1";
 const filterGateOffFixture=process.env.DRASHX_REVIEW_FILTER_GATE_OFF_FIXTURE==="1";
-const migrationFiles=(await readdir("supabase/migrations")).filter(x=>x.endsWith(".sql")&&(!articleMentionLegacyFixture||(!x.endsWith("_article_reply_mentions.sql")&&!x.endsWith("_private_user_blocks.sql")&&!x.endsWith("_private_follow_graph.sql")&&!x.endsWith("_review_notification_filters.sql")))).sort();
+// Missing-schema invitation fixtures model an older database: dependent later
+// credit/publication migrations cannot have been applied before their prerequisites.
+const creditDependents=["_publication_credits.sql","_project_publication_credit_choices.sql","_public_manuscript_works.sql","_published_commentary_share_links.sql","_profile_publication_portfolio.sql","_individual_link_only_shares.sql","_project_member_bios.sql","_profile_section_visibility.sql","_profile_bookstore_link.sql"];
+const migrationFiles=(await readdir("supabase/migrations")).filter(x=>x.endsWith(".sql")&&(!translationDraftLegacyFixture||!x.endsWith("_translation_draft_checked_save.sql"))&&(!sectionLanguageLegacyFixture||!x.endsWith("_section_language_availability.sql"))&&(!articleLimitLegacyFixture||!x.endsWith("_article_character_limits.sql"))&&(!directInviteLegacyFixture||!creditDependents.some(suffix=>x.endsWith(suffix)))&&(!(pendingAccessLegacyFixture||singleUseLegacyFixture)||!x.endsWith("_project_publication_credit_choices.sql"))&&(!singleUseLegacyFixture||!x.endsWith("_single_use_project_invitations.sql"))&&(!pendingAccessLegacyFixture||(!x.endsWith("_pending_invitation_access.sql")&&!x.endsWith("_single_use_project_invitations.sql")))&&(!directInviteLegacyFixture||(!x.endsWith("_direct_project_invitations.sql")&&!x.endsWith("_pending_invitation_access.sql")&&!x.endsWith("_single_use_project_invitations.sql")))&&(!articleMentionLegacyFixture||(!x.endsWith("_article_reply_mentions.sql")&&!x.endsWith("_private_user_blocks.sql")&&!x.endsWith("_private_follow_graph.sql")&&!x.endsWith("_review_notification_filters.sql")))).sort();
 for(const file of migrationFiles)await db.exec(await readFile("supabase/migrations/"+file,"utf8"));
+const translationDraftPackaged=migrationFiles.some(x=>x.endsWith("_translation_draft_checked_save.sql"));
+const directInvitePackaged=migrationFiles.some(x=>x.endsWith("_direct_project_invitations.sql")),pendingAccessPackaged=migrationFiles.some(x=>x.endsWith("_pending_invitation_access.sql")),singleUsePackaged=migrationFiles.some(x=>x.endsWith("_single_use_project_invitations.sql"));
+if(directInvitePackaged&&(directInviteFixture||pendingAccessFixture||pendingAccessDisabledFixture||pendingAccessLegacyFixture||singleUseFixture||singleUseDisabledFixture||singleUseLegacyFixture))await db.exec("update private.project_invitation_controls set enabled=true");
+if(pendingAccessPackaged&&pendingAccessFixture)await db.exec("update private.project_invitation_controls set pending_access_enabled=true");
+if(singleUsePackaged&&singleUseFixture)await db.exec("update private.project_invitation_controls set single_use_enabled=true,pending_access_enabled=true");
+if(projectCreditInviteFixture)await db.exec("update private.publication_credit_controls set enabled=true;update private.project_credit_choice_controls set enabled=true");
+if(projectBioFixture)await db.exec("update private.project_bio_controls set enabled=true");
+if(articleLimitFixture)await db.exec("update private.article_limit_controls set enabled=true");
+if(customAvatarFixture)await db.exec("update private.custom_avatar_controls set enabled=true");
+if(profileSectionsFixture)await db.exec("update private.user_follow_controls set enabled=true;update private.user_block_controls set enabled=true");
+if(portfolioFixture)await db.exec("update private.project_publication_controls set enabled=true;update private.work_publication_controls set enabled=true;update private.profile_portfolio_controls set enabled=true;update private.link_share_controls set enabled=true");
+if(identityCardFixture)await db.exec("update private.identity_card_controls set enabled=true;update private.user_block_controls set enabled=true;update private.user_follow_controls set enabled=true;update private.reply_thread_controls set enabled=true;update private.reply_thread_controls set article_mentions_enabled=true");
 const nestedFixture=process.env.DRASHX_NESTED_REPLY_FIXTURE==="1";
 const articleThreadFixture=process.env.DRASHX_ARTICLE_THREAD_FIXTURE==="1";
 const activityFixture=process.env.DRASHX_REVIEW_ACTIVITY_FIXTURE==="1";
@@ -41,15 +97,17 @@ const articleMentionFixture=process.env.DRASHX_ARTICLE_MENTION_FIXTURE==="1";
 const articleMentionPackaged=migrationFiles.some(x=>x.endsWith("_article_reply_mentions.sql"));
 const blockPackaged=migrationFiles.some(x=>x.endsWith("_private_user_blocks.sql"));
 const followPackaged=migrationFiles.some(x=>x.endsWith("_private_follow_graph.sql"));
+const branchPackaged=migrationFiles.some(x=>x.endsWith("_reply_branch_resolution.sql"));
 const filterPackaged=migrationFiles.some(x=>x.endsWith("_review_notification_filters.sql"));
 const gateDisabledFixture=process.env.DRASHX_REPLY_GATE_DISABLED_FIXTURE==="1";
 const packaged=migrationFiles.some(x=>x.endsWith("_nested_reply_activity.sql"));
 if(packaged){
-  if(nestedFixture||articleThreadFixture||activityFixture||articleMentionFixture||articleMentionLegacyFixture||articleMentionGateOffFixture||blockFixture||blockGateOffFixture||filterFixture||filterGateOffFixture)await db.exec("update private.reply_thread_controls set enabled=true");
-  if(articleMentionPackaged&&(articleMentionFixture||blockFixture))await db.exec("update private.reply_thread_controls set article_mentions_enabled=true");
+  if(nestedFixture||articleThreadFixture||activityFixture||articleMentionFixture||articleMentionLegacyFixture||articleMentionGateOffFixture||blockFixture||blockGateOffFixture||filterFixture||filterGateOffFixture||branchFixture)await db.exec("update private.reply_thread_controls set enabled=true");
+  if(articleMentionPackaged&&(articleMentionFixture||blockFixture||branchFixture))await db.exec("update private.reply_thread_controls set article_mentions_enabled=true");
   if(blockPackaged&&(blockFixture||followFixture||followGateOffFixture))await db.exec("update private.user_block_controls set enabled=true");
   if(followPackaged&&followFixture)await db.exec("update private.user_follow_controls set enabled=true");
-  if(filterPackaged&&filterFixture)await db.exec("update private.review_filter_controls set enabled=true");
+  if(filterPackaged&&(filterFixture||branchFixture))await db.exec("update private.review_filter_controls set enabled=true");
+  if(branchPackaged&&branchFixture)await db.exec("update private.reply_branch_controls set enabled=true");
 }else{
   if(articleThreadFixture||activityFixture)await db.exec(await readFile("supabase/review/article-reply-thread-prototype.sql","utf8"));
   if(nestedFixture||activityFixture)await db.exec(await readFile("supabase/review/commentary-reply-thread-prototype.sql","utf8"));
@@ -57,10 +115,12 @@ if(packaged){
 }
 await db.query("insert into public.legal_documents(slug,version,published_at,title,body,requires_acceptance) values('privacy',$1,$2,$3,$4,true)",[privacy.version,privacy.publishedAt,privacy.title,documentBody(privacy)]);
 for(let i=0;i<ids.length;i++){
- await db.query("insert into auth.users(id) values($1)",[ids[i]]);
+ if(invitationAuthFixture||projectBioFixture||profileSectionsFixture||portfolioFixture||customAvatarFixture||customAvatarGateOffFixture||sectionLanguageFixture||sectionLanguageLegacyFixture)await db.query("insert into auth.users(id,email,email_confirmed_at) values($1,$2,now())",[ids[i],users.get(ids[i]).email]);
+ else await db.query("insert into auth.users(id) values($1)",[ids[i]]);
  await db.query("insert into public.profiles(id,full_name,details_prompted_at) values($1,$2,now()) on conflict(id) do update set full_name=excluded.full_name,details_prompted_at=now()",[ids[i],names[i]]);
  await db.query("insert into public.legal_acceptances(user_id,slug,version) select $1,slug,version from public.legal_documents where requires_acceptance",[ids[i]]);
 }
+if(publicProjectFixture)await db.exec("update auth.users set email_confirmed_at=now()");
 // Actual isolated PostgreSQL rows, API adapter executes with the same authenticated role/RLS.
 const q=async(sql,args=[]) => (await db.query(sql,args)).rows;
 const first=async(sql,args=[]) => (await q(sql,args))[0];
@@ -71,9 +131,22 @@ const translation=await first("select id from public.translations where slug='jp
 await q("insert into public.verse_translations(verse_id,translation_id,body) values($1,$2,'In the beginning God created.')",[verse.id,translation.id]);
 const project=await first("insert into public.projects(slug,title,owner_id) values('review-fixture','Review fixture',$1) returning id",[owner]);
 await q("insert into public.project_members(project_id,user_id,role,access_level) values($1,$2,'viewer','reply_only'),($1,$3,'viewer','read_only')",[project.id,recipient,viewer]);
+if(translationDraftFixture||sectionDraftFixture)await q("update public.project_members set role='editor',access_level='full_editor' where project_id=$1 and user_id=$2",[project.id,recipient]);
 const commentary=await first("insert into public.commentaries(project_id,verse_id,author_id,sort_order,kind,title,body) values($1,$2,$3,0,'note','Fixture commentary','A private commentary.') returning id",[project.id,verse.id,owner]);
 const otherProject=await first("insert into public.projects(slug,title,owner_id) values('unshared-fixture','Unshared fixture',$1) returning id",[owner]);
 await q("insert into public.project_badges(project_id,shape,fill,symbol,ink,letter) values($1,'book','teal','letter','forest','R'),($2,'paper','gold','star','navy',null)",[project.id,otherProject.id]);
+let arabicWork,greekWork,arabicFirst;
+if(sectionLanguageFixture||sectionLanguageLegacyFixture){
+ if(sectionLanguageFixture)await q("update private.section_translation_controls set enabled=true");
+ arabicWork=await first("insert into public.works(slug,title,language_code,direction,license,source_url,attribution,sort_order) values('qa-arabic-work','Arabic original','ar','rtl','public-domain','https://example.invalid/arabic','Synthetic Arabic attribution',20301) returning id");
+ greekWork=await first("insert into public.works(slug,title,language_code,direction,license,source_url,attribution,sort_order) values('qa-greek-work','Greek partial','grc','ltr','public-domain','https://example.invalid/greek','Synthetic Greek attribution',20302) returning id");
+ arabicFirst=await first("insert into public.sections(work_id,kind,slug,title,sort_order) values($1,'chapter','first','First Arabic passage',1) returning id",[arabicWork.id]);
+ const second=await first("insert into public.sections(work_id,kind,slug,title,sort_order) values($1,'chapter','second','Second Arabic passage',2) returning id",[arabicWork.id]);
+ await q("insert into public.sections(work_id,kind,slug,title,sort_order) values($1,'chapter','empty','Empty Arabic passage',3)",[arabicWork.id]);
+ const gFirst=await first("insert into public.sections(work_id,kind,slug,title,sort_order) values($1,'chapter','first','First Greek passage',1) returning id",[greekWork.id]);
+ const gSecond=await first("insert into public.sections(work_id,kind,slug,title,sort_order) values($1,'chapter','second','Second Greek passage',2) returning id",[greekWork.id]);
+ await q("insert into public.section_texts(section_id,language_code,direction,body) values($1,'ar','rtl','العربية اختبار'),($2,'ar','rtl','نص ثان'),($3,'grc','ltr','λόγος'),($3,'en-us','ltr','Sample English'),($4,'grc','ltr','ἄνθρωπος'),($4,'es-mx','ltr','Texto')",[arabicFirst.id,second.id,gFirst.id,gSecond.id]);
+}
 const paginationOnly=process.env.DRASHX_REVIEW_PAGINATION_ONLY==="1";
 if(paginationOnly){
   for(let i=0;i<23;i++)await q("insert into public.project_commentary_discussions(commentary_id,author_id,body,created_at) values($1,$2,$3,$4)",[commentary.id,recipient,"Fixture page reply "+String(i+1).padStart(2,"0")+" "+("A longer snippet for review. ".repeat(16)),"2026-12-20T12:00:00Z"]);
@@ -98,6 +171,7 @@ let reviewBadgeTestCount=null;
 const serial=fn=>{const job=queue.then(fn);queue=job.catch(()=>{});return job;};
 async function actor(id,fn){await db.exec("begin");try{await db.exec(id?"set local role authenticated":"set local role anon");await db.query("select set_config('request.jwt.claim.sub',$1,true)",[id??""]);const result=await fn();await db.exec("commit");return result;}catch(error){await db.exec("rollback");throw error;}}
 const rows=q;
+let checkedTranslationWrites=0,legacyTranslationWrites=0;
 const eq=(url,key)=>url.searchParams.get(key)?.startsWith("eq.")?url.searchParams.get(key).slice(3):null;
 const api=createServer(async(req,res)=>{
  const url=new URL(req.url,"http://localhost"),name=url.pathname.split("/").at(-1);
@@ -105,9 +179,15 @@ const api=createServer(async(req,res)=>{
  const send=(data,status=200)=>{if(req.headers.accept?.includes("object")&&Array.isArray(data))data=data[0]??null;res.writeHead(status,{"Content-Type":"application/json"}).end(JSON.stringify(data));};
  try{
   if(name==="user")return id?send(users.get(id)):send({message:"Not signed in"},401);
+  if(["single_use_invite_capability","create_single_use_project_invite","my_single_use_project_invites","revoke_single_use_project_invite","preview_single_use_project_invite","redeem_single_use_project_invite"].includes(name)&&!singleUsePackaged)return send({code:"PGRST202",message:"function unavailable"},404);
+  if(["pending_invite_access_capability","change_pending_project_invite_access"].includes(name)&&!pendingAccessPackaged)return send({code:"PGRST202",message:"function unavailable"},404);
+  if(["project_invitation_capability","request_username_project_invite","create_email_project_invite","my_project_invite_outbox","my_project_email_invites","revoke_username_project_invite","my_project_invitations","my_project_invitation_count","project_invite_link_state","respond_project_invitation","reserve_project_invitation_email"].includes(name)&&!directInvitePackaged)return send({code:"PGRST202",message:"function unavailable"},404);
+  if(name==="reply_branch_capability"&&!branchPackaged)return send({code:"PGRST202",message:"function unavailable"},404);
   if(["review_filter_capability","review_filtered_page","review_filtered_authors","open_review_filtered_reply"].includes(name)&&!filterPackaged)return send({code:"PGRST202",message:"function unavailable"},404);
   if(["profile_follow_state","set_profile_follow","my_follow_management_available","my_follow_counts","my_following_profiles","unfollow_my_profile_user"].includes(name)&&!followPackaged)return send({code:"PGRST202",message:"function unavailable"},404);
   if(["profile_block_state","set_profile_block","block_management_available","my_blocked_profiles","unblock_my_profile_user","project_reply_members"].includes(name)&&!blockPackaged)return send({code:"PGRST202",message:"function unavailable"},404);
+  if(sectionLanguageLegacyFixture&&["section_work_language_availability","search_catalog_sections","section_translation_capability","my_project_section_starts","my_project_section_translation","save_project_section_translation","my_project_section_work_export","create_section_translation_project"].includes(name))return send({code:"PGRST202",message:"function unavailable"},404);
+  if(name==="my_article_character_limit"&&articleLimitLegacyFixture)return send({code:"PGRST202",message:"function unavailable"},404);
   if(name==="article_mention_capability"&&!articleMentionPackaged)return send({code:"PGRST202",message:"function unavailable"},404);
   if(!activityFixture&&!packaged&&(name.startsWith("review_activity_")||name==="open_review_activity"))return send({code:"PGRST202",message:"function unavailable"},404);
   if(oldSchema&&["personal_review_summary","personal_review_page","open_personal_review_reply","review_mention_candidates","personal_review_project_attention","open_project_review_reply"].includes(name))return send({code:"PGRST202",message:"function unavailable"},404);
@@ -118,9 +198,53 @@ const api=createServer(async(req,res)=>{
   const response=await serial(()=>actor(id,async()=>{
     if(name==="legal_documents")return rows("select slug,version,published_at,title,body,requires_acceptance from public.legal_documents where slug='privacy' order by published_at desc,version desc limit 2");
     if(name==="legal_acceptances")return rows("select slug,version from public.legal_acceptances where ($1::text is null or slug=$1) and ($2::text is null or version=$2)",[eq(url,"slug"),eq(url,"version")]);
-    if(name==="project_badges")return rows("select * from public.project_badges");
-    if(name==="public_profile_drafts")return rows("select * from public.public_profile_drafts where ($1::uuid is null or user_id=$1)",[eq(url,"user_id")]);
+    if(name==="project_badges"){
+      if(projectDetailsFixture&&req.method==="POST"){
+        const item=Array.isArray(info)?info[0]:info;
+        return rows("insert into public.project_badges(project_id,shape,fill,symbol,ink,letter) values($1,$2,$3,$4,$5,$6) on conflict(project_id) do update set shape=excluded.shape,fill=excluded.fill,symbol=excluded.symbol,ink=excluded.ink,letter=excluded.letter returning project_id",[item.project_id,item.shape,item.fill,item.symbol,item.ink,item.letter]);
+      }
+      if(projectDetailsFixture&&req.method==="DELETE")return rows("delete from public.project_badges where project_id=$1 returning project_id",[eq(url,"project_id")]);
+      return rows("select * from public.project_badges");
+    }
+    if(name==="public_profile_drafts"){
+      if((identityFixture||projectBioFixture||profileSectionsFixture||customAvatarFixture||customAvatarGateOffFixture)&&["POST","PATCH"].includes(req.method)){
+        const item=Array.isArray(info)?info[0]:info;
+        const safe=["user_id","public_name","handle","bio","status","religion","show_religion","author_url","organization_name","organization_url","project_titles","show_projects","denomination","show_denomination","interests","primary_language","published","search_discoverable","publication_consent_at","publication_privacy_version","image_data","avatar_style","show_avatar_public","show_avatar_project","show_bio_public","show_bio_project","show_status_public","show_primary_language_public","show_interests_public","show_author_website_public","show_organization_name_public","show_organization_website_public","show_photo_public","show_followers_public","show_following_public","bookstore_url","show_bookstore_public"];
+        const columns=Object.keys(item).filter(k=>safe.includes(k));
+        assert.equal(columns.length,Object.keys(item).length,"fixture accepts only known profile fields");
+        const values=columns.map(k=>k==="avatar_style"&&item[k]!==null?JSON.stringify(item[k]):item[k]);
+        if(req.method==="POST")return rows("insert into public.public_profile_drafts("+columns.join(",")+") values("+columns.map((_,i)=>"$"+(i+1)).join(",")+") returning user_id",values);
+        return rows("update public.public_profile_drafts set "+columns.map((k,i)=>k+"=$"+(i+1)).join(",")+" where user_id=$"+(columns.length+1)+" and updated_at=$"+(columns.length+2)+" returning user_id",[...values,eq(url,"user_id"),eq(url,"updated_at")]);
+      }
+      return rows("select * from public.public_profile_drafts where ($1::uuid is null or user_id=$1)",[eq(url,"user_id")]);
+    }
+    if(name==="section_work_language_availability")return rows("select * from public.section_work_language_availability($1::bigint[])",[info.p_work_ids??[]]);
+    if(name==="search_catalog_sections")return rows("select * from public.search_catalog_sections($1,$2)",[info.p_query,info.p_limit??4]);
+    if(name==="read_section_path")return (await first("select public.read_section_path($1,$2::text[]) data",[info.p_work_id,info.p_slugs])).data;
+    if(name==="section_translation_capability")return (await first("select public.section_translation_capability($1) data",[info.p_section])).data;
+    if(name==="my_project_section_translation")return (await first("select public.my_project_section_translation($1,$2) data",[info.p_project,info.p_section])).data;
+    if(name==="save_project_section_translation")return (await first("select public.save_project_section_translation($1,$2,$3,$4,$5) data",[info.p_project,info.p_section,info.p_language,info.p_body,info.p_revision])).data;
+    if(name==="my_project_section_work_export")return (await first("select public.my_project_section_work_export($1,$2,$3) data",[info.p_project,info.p_work,info.p_section??null])).data;
+    if(name==="create_section_translation_project")return (await first("select public.create_section_translation_project($1,$2,$3,$4) data",[info.p_slug,info.p_title,info.p_description,info.p_section])).data;
+    if(name==="my_project_section_starts"&&migrationFiles.some(x=>x.endsWith("_section_language_availability.sql")))return rows("select * from public.my_project_section_starts()");
+    if(name==="works"&&url.searchParams.get("select")?.includes("sections!inner"))return rows("select w.id,w.slug,w.title,w.language_code,jsonb_agg(jsonb_build_object('id',s.id)) sections from public.works w join public.sections s on s.work_id=w.id and s.parent_id is null group by w.id order by w.sort_order,w.id");
+    if(name==="works")return rows("select * from public.works where ($1::text is null or slug=$1)",[eq(url,"slug")]);
+    if(name==="sections")return rows("select id,slug,title,kind from public.sections where work_id=$1 and parent_id is not distinct from $2::bigint order by sort_order,id limit 41",[eq(url,"work_id"),eq(url,"parent_id")]);
+    if(name==="section_texts")return rows("select language_code,direction,body from public.section_texts where section_id=$1 order by language_code",[eq(url,"section_id")]);
+    if(name==="my_article_character_limit")return (await first("select public.my_article_character_limit($1) value",[info.p_project])).value;
+    if(name==="profile_custom_avatar_capability")return (await first("select public.profile_custom_avatar_capability() enabled")).enabled;
+    if(name==="my_project_bio_visibility")return projectBioFixture||profileSectionsFixture?(await first("select public.my_project_bio_visibility() data")).data:null;
+    if(name==="studio_member_bios")return projectBioFixture?rows("select * from public.studio_member_bios($1)",[info.p_project]):[];
+    if(name==="my_profile_contribution_totals")return portfolioFixture?(await first("select public.my_profile_contribution_totals() data")).data:null;
+    if(name==="my_profile_portfolio")return portfolioFixture?(await first("select public.my_profile_portfolio($1) data",[info.p_query??""])).data:null;
+    if(name==="read_public_profile_portfolio")return portfolioFixture?(await first("select public.read_public_profile_portfolio($1) data",[info.p_handle])).data:null;
+    if(name==="save_my_profile_portfolio")return (await first("select public.save_my_profile_portfolio($1,$2::uuid[],$3,$4,$5,$6) data",[info.p_revision,info.p_selected,info.p_show_works,info.p_show_project_count,info.p_show_commentary_count,info.p_show_article_count])).data;
+    if(name==="work_publication_available")return portfolioFixture?(await first("select public.work_publication_available() data")).data:false;
+    if(name==="my_work_publications")return portfolioFixture?(await first("select public.my_work_publications() data")).data:[];
+    if(name==="withdraw_work_publication")return (await first("select public.withdraw_work_publication($1,$2) data",[info.p_public_id,info.p_revision])).data;
+    if(name==="read_published_work")return portfolioFixture?(await first("select public.read_published_work($1) data",[info.p_public_id])).data:null;
     if(name==="read_public_profile")return (await first("select public.read_public_profile($1) data",[info.p_handle])).data;
+    if(name==="resolve_public_username_alias")return (await first("select public.resolve_public_username_alias($1) data",[info.p_handle])).data;
     if(name==="profile_follow_state")return (await first("select public.profile_follow_state($1) data",[info.p_handle])).data;
     if(name==="set_profile_follow")return (await first("select public.set_profile_follow($1,$2) data",[info.p_handle,info.p_following])).data;
     if(name==="my_follow_management_available")return (await first("select public.my_follow_management_available() data")).data;
@@ -133,13 +257,79 @@ const api=createServer(async(req,res)=>{
     if(name==="my_blocked_profiles")return rows("select * from public.my_blocked_profiles()");
     if(name==="unblock_my_profile_user")return (await first("select public.unblock_my_profile_user($1) data",[info.p_user])).data;
     if(name==="project_reply_members")return rows("select * from public.project_reply_members($1,$2::uuid[])",[info.p_project,info.p_targets??null]);
-    if(name==="profiles"){
-      if(req.method==="POST"){const item=Array.isArray(info)?info[0]:info;if(!id||item.id!==id)throw new Error("Wrong fixture profile");await q("update public.profiles set reader_prefs=$1::jsonb where id=$2",[JSON.stringify(item.reader_prefs),id]);return [];}
-      return rows("select id,full_name,details_prompted_at,religion,reader_prefs from public.profiles where id=$1",[id??null]);
+    if(name==="my_project_publication")return (await first("select public.my_project_publication($1) data",[info.p_project])).data;
+    if(name==="set_my_project_publication")return (await first("select public.set_my_project_publication($1,$2,$3,$4,$5,$6::jsonb) data",[info.p_project,info.p_publish,info.p_revision,info.p_title,info.p_about,info.p_badge===null?null:JSON.stringify(info.p_badge)])).data;
+    if(name==="project_import_commit_available")return (await first("select public.project_import_commit_available($1,$2) data",[info.p_project,info.p_kind])).data;
+    if(name==="project_import_recent_receipt")return (await first("select public.project_import_recent_receipt($1) data",[info.p_project])).data;
+    if(name==="project_import_receipt")return (await first("select public.project_import_receipt($1,$2,$3,$4,$5) data",[info.p_project,info.p_request,info.p_hash,info.p_kind,info.p_numbering])).data;
+    if(name==="project_import_commit")return (await first("select public.project_import_commit($1,$2,$3,$4,$5,$6::jsonb) data",[info.p_project,info.p_request,info.p_hash,info.p_kind,info.p_numbering,JSON.stringify(info.p_rows)])).data;
+    if(name==="project_import_undo")return (await first("select public.project_import_undo($1,$2) data",[info.p_project,info.p_batch])).data;
+    if(name==="project_import_preview_available")return (await first("select public.project_import_preview_available($1) data",[info.p_project])).data;
+    if(name==="project_import_catalog")return (await first("select public.project_import_catalog($1,$2,$3::jsonb) data",[info.p_project,info.p_kind,JSON.stringify(info.p_chapters)])).data;
+    if(name==="project_import_snapshot")return (await first("select public.project_import_snapshot($1,$2,$3::bigint[],$4::text[]) data",[info.p_project,info.p_kind,info.p_verses,info.p_sources])).data;
+    if(name==="read_published_project")return (await first("select public.read_published_project($1) data",[info.p_public_id])).data;
+    if(name==="project_member_word_contributions")return (await first("select public.project_member_word_contributions($1) data",[info.p_project])).data;
+    if(name==="project_member_contributions")return (await first("select public.project_member_contributions($1) data",[info.p_project])).data;
+    if(name==="read_identity_card")return (await first("select public.read_identity_card($1) data",[info.p_handle])).data;
+    if(name==="set_identity_card_follow")return (await first("select public.set_identity_card_follow($1,$2) data",[info.p_handle,info.p_following])).data;
+    if(name==="set_identity_card_block")return (await first("select public.set_identity_card_block($1,$2) data",[info.p_handle,info.p_blocked])).data;
+    if(name==="search_public_profiles")return rows("select * from public.search_public_profiles($1)",[info.p_query]);
+    if(name==="single_use_invite_capability")return (await first("select public.single_use_invite_capability() data")).data;
+    if(name==="create_single_use_project_invite")return (await first("select public.create_single_use_project_invite($1,$2,$3) data",[info.p_project,info.p_access,info.p_permissions])).data;
+    if(name==="my_single_use_project_invites")return rows("select * from public.my_single_use_project_invites($1)",[info.p_project]);
+    if(name==="revoke_single_use_project_invite")return (await first("select public.revoke_single_use_project_invite($1,$2) data",[info.p_project,info.p_invite])).data;
+    if(name==="preview_single_use_project_invite")return (await first("select public.preview_single_use_project_invite($1) data",[info.p_token])).data;
+    if(name==="project_credit_candidates")return (await first("select public.project_credit_candidates($1) data",[info.p_project])).data;
+    if(name==="my_publication_credit")return projectCreditInviteFixture?(await first("select public.my_publication_credit() data")).data:null;
+    if(name==="my_project_credit_choices")return projectCreditInviteFixture?(await first("select public.my_project_credit_choices() data")).data:null;
+    if(name==="set_my_project_credit_choice")return (await first("select public.set_my_project_credit_choice($1,$2,$3,$4) data",[info.p_project,info.p_mode,info.p_credit,info.p_revision])).data;
+    if(name==="respond_project_invitation_with_credit")return (await first("select public.respond_project_invitation_with_credit($1,$2,$3,$4,$5,$6,$7) data",[info.p_kind,info.p_id,info.p_expected_revision,info.p_mode,info.p_credit,info.p_global_revision,info.p_expected_name])).data;
+    if(name==="invite_credit_options")return projectCreditInviteFixture?(await first("select public.invite_credit_options() data")).data:{enabled:false};
+    if(name==="redeem_single_use_project_invite_with_credit")return (await first("select public.redeem_single_use_project_invite_with_credit($1,$2,$3,$4,$5,$6) slug",[info.p_token,info.p_expected_revision,info.p_mode,info.p_credit,info.p_global_revision,info.p_expected_name])).slug;
+    if(name==="redeem_single_use_project_invite")return (await first("select public.redeem_single_use_project_invite($1,$2) slug",[info.p_token,info.p_expected_revision])).slug;
+    if(name==="pending_invite_access_capability")return (await first("select public.pending_invite_access_capability() data")).data;
+    if(name==="change_pending_project_invite_access")return (await first("select public.change_pending_project_invite_access($1,$2,$3,$4,$5,$6) data",[info.p_project,info.p_kind,info.p_invite,info.p_expected_revision,info.p_access,info.p_permissions])).data;
+    if(name==="project_invitation_capability")return (await first("select public.project_invitation_capability() data")).data;
+    if(name==="request_username_project_invite")return (await first("select public.request_username_project_invite($1,$2,$3,$4) data",[info.p_project,info.p_username,info.p_access,info.p_permissions])).data;
+    if(name==="create_email_project_invite")return (await first("select public.create_email_project_invite($1,$2,$3,$4) data",[info.p_project,info.p_email,info.p_access,info.p_permissions])).data;
+    if(name==="my_project_email_invites")return rows("select * from public.my_project_email_invites($1)",[info.p_project]);
+    if(name==="my_project_invite_outbox")return rows("select * from public.my_project_invite_outbox($1)",[info.p_project]);
+    if(name==="revoke_username_project_invite")return (await first("select public.revoke_username_project_invite($1,$2) data",[info.p_project,info.p_invite])).data;
+    if(name==="my_project_invitations")return rows("select * from public.my_project_invitations()");
+    if(name==="my_project_invitation_count")return (await first("select public.my_project_invitation_count() data")).data;
+    if(name==="project_invite_link_state")return (await first("select public.project_invite_link_state($1) data",[info.p_token])).data;
+    if(name==="respond_project_invitation")return (await first(info.p_expected_revision===undefined?"select public.respond_project_invitation($1,$2,$3) data":"select public.respond_project_invitation($1,$2,$3,$4) data",info.p_expected_revision===undefined?[info.p_kind,info.p_id,info.p_accept]:[info.p_kind,info.p_id,info.p_accept,info.p_expected_revision])).data;
+    if(name==="reserve_project_invitation_email")return (await first("select public.reserve_project_invitation_email($1,$2) data",[info.p_project,info.p_invite])).data;
+    if(name==="project_invites"){
+      if(req.method==="POST"){const item=Array.isArray(info)?info[0]:info;return rows("insert into public.project_invites(project_id,email,invited_by,role,access_level,permissions) values($1,$2,$3,$4,$5,$6) returning id",[item.project_id,item.email,item.invited_by,item.role,item.access_level??null,item.permissions??[]]);}
+      if(req.method==="DELETE")return rows("delete from public.project_invites where id=$1 and project_id=$2 and accepted_at is null returning id",[eq(url,"id"),eq(url,"project_id")]);
+      return rows("select id,email,token,role,access_level,expires_at"+(directInvitePackaged?",declined_at":"")+" from public.project_invites where ($1::bigint is null or project_id=$1) and accepted_at is null order by created_at desc",[eq(url,"project_id")]);
     }
-    if(name==="projects")return rows("select id,slug,title,description,owner_id,created_at,updated_at from public.projects where ($1::text is null or slug=$1) order by updated_at desc",[eq(url,"slug")]);
+    if(name==="my_username_status")return (await first("select public.my_username_status() data")).data;
+    if(["studio_member_names","studio_member_avatars","studio_member_public_handles"].includes(name))return rows("select * from public."+name+"($1)",[info.p_project]);
+    if(name==="profiles"){
+      if(identityFixture&&req.method==="PATCH"&&Object.hasOwn(info,"collaboration_name"))
+        return rows("update public.profiles set collaboration_name=$1 where id=$2 and collaboration_revision=$3 returning id",[info.collaboration_name,eq(url,"id"),eq(url,"collaboration_revision")]);
+      if(req.method==="POST"){const item=Array.isArray(info)?info[0]:info;if(!id||item.id!==id)throw new Error("Wrong fixture profile");await q("update public.profiles set reader_prefs=$1::jsonb where id=$2",[JSON.stringify(item.reader_prefs),id]);return [];}
+      return rows("select id,full_name,details_prompted_at,religion,reader_prefs,collaboration_name,collaboration_revision from public.profiles where id=$1",[id??null]);
+    }
+    if(name==="projects"){
+      if(req.method==="PATCH"&&projectDetailsFixture){
+        const field=Object.hasOwn(info,"title")?"title":Object.hasOwn(info,"description")?"description":null;
+        assert(field&&Object.keys(info).length===1);
+        return rows("update public.projects set "+field+"=$1 where id=$2 and "+field+"=$3 returning title,description,updated_at",[info[field],eq(url,"id"),eq(url,field)]);
+      }
+      return rows("select id,slug,title,description,owner_id,created_at,updated_at from public.projects where ($1::text is null or slug=$1) and ($2::bigint is null or id=$2) order by updated_at desc",[eq(url,"slug"),eq(url,"id")]);
+    }
+    if(name==="project_verse_numbering"&&scriptureSearchProjectFixture)return rows("select numbering from public.project_verse_numbering where project_id=$1",[eq(url,"project_id")]);
     if(name==="project_members")return rows("select project_id,user_id,role,access_level,permissions from public.project_members where ($1::bigint is null or project_id=$1) and ($2::uuid is null or user_id=$2)",[eq(url,"project_id"),eq(url,"user_id")]);
     if(name==="article_mention_capability")return (await first("select public.article_mention_capability() enabled")).enabled;
+    if(name==="reply_branch_capability")return (await first("select public.reply_branch_capability() enabled")).enabled;
+    if(name==="review_branch_summary")return rows("select * from public.review_branch_summary($1)",[info.p_project]);
+    if(name==="review_branch_project_attention")return rows("select * from public.review_branch_project_attention()");
+    if(name==="review_branch_filtered_page")return rows("select * from public.review_branch_filtered_page($1,$2,$3,$4,$5,$6,$7,$8)",[info.p_mode,info.p_status,info.p_project,info.p_author??null,info.p_before??null,info.p_before_kind??null,info.p_before_id??null,info.p_limit]);
+    if(name==="review_branch_filtered_authors")return rows("select * from public.review_branch_filtered_authors($1,$2)",[info.p_mode,info.p_project]);
+    if(name==="open_review_branch_reply")return rows("select * from public.open_review_branch_reply($1,$2,$3,$4,$5,$6)",[info.p_mode,info.p_status,info.p_project,info.p_author??null,info.p_kind,info.p_reply]);
     if(name==="review_filter_capability")return (await first("select public.review_filter_capability() enabled")).enabled;
     if(name==="review_filtered_page")return rows("select * from public.review_filtered_page($1,$2,$3,$4,$5,$6,$7,$8)",[info.p_mode,info.p_status,info.p_project,info.p_author??null,info.p_before??null,info.p_before_kind??null,info.p_before_id??null,info.p_limit]);
     if(name==="review_filtered_authors")return rows("select * from public.review_filtered_authors($1,$2)",[info.p_mode,info.p_project]);
@@ -165,13 +355,26 @@ const api=createServer(async(req,res)=>{
     if(name==="verses")return rows("select v.*,coalesce((select jsonb_agg(jsonb_build_object('body',t.body,'translation_id',t.translation_id)) from public.verse_translations t where t.verse_id=v.id),'[]') verse_translations from public.verses v where v.chapter_id=$1 and ($2::bigint is null or v.id=$2) and ($3::integer is null or v.number=$3)",[chapter.id,eq(url,"id"),eq(url,"number")]);
     if(name==="work_base_translations")return rows("select * from public.work_base_translations where work_id=$1",[book.work_id]);
     if(name==="translations")return rows("select * from public.translations where id=$1",[translation.id]);
-    if(name==="project_verse_translations")return rows("select verse_id,body,is_edited from public.project_verse_translations where project_id=$1",[eq(url,"project_id")]);
+    if(name==="project_verse_translations")return rows("select verse_id,body,is_edited,updated_at::text updated_at from public.project_verse_translations where project_id=$1",[eq(url,"project_id")]);
+    if(name==="project_verse_translation_footnotes")return rows("select verse_id,sort_order,body from public.project_verse_translation_footnotes where project_id=$1 order by sort_order",[eq(url,"project_id")]);
+    if(name==="translation_draft_recovery_available")return translationDraftPackaged?(await first("select public.translation_draft_recovery_available() data")).data:false;
+    if(name==="studio_save_translation_checked"&&translationDraftPackaged){checkedTranslationWrites++;await q("select public.studio_save_translation_checked($1,$2,$3,$4,$5,$6::jsonb,$7,$8::timestamptz,$9::jsonb)",[info.p_project,info.p_book,info.p_chapter,info.p_verse,info.p_body,JSON.stringify(info.p_notes),info.p_edition,info.p_expected_updated_at,JSON.stringify(info.p_expected_notes)]);return null;}
     if(name==="project_translation_settings")return rows("select edition,locked_at from public.project_translation_settings where project_id=$1",[eq(url,"project_id")]);
-    if(name==="studio_save_translation_exact"){await q("select public.studio_save_translation_exact($1,$2,$3,$4,$5,$6::jsonb,$7)",[info.p_project,info.p_book,info.p_chapter,info.p_verse,info.p_body,JSON.stringify(info.p_notes),info.p_edition]);return null;}
+    if(name==="studio_save_translation_exact"){legacyTranslationWrites++;await q("select public.studio_save_translation_exact($1,$2,$3,$4,$5,$6::jsonb,$7)",[info.p_project,info.p_book,info.p_chapter,info.p_verse,info.p_body,JSON.stringify(info.p_notes),info.p_edition]);return null;}
     if(name==="studio_insert_commentary")return (await first("select public.studio_insert_commentary($1,$2,$3,$4,$5,$6::jsonb,$7,$8::jsonb,$9,$10) as id",[info.p_project,info.p_verse,info.p_style,info.p_title,info.p_body,JSON.stringify(info.p_document),info.p_end,JSON.stringify(info.p_notes),info.p_previous,info.p_next])).id;
     if(name==="commentaries"&&req.method==="DELETE")return rows("delete from public.commentaries where id=$1 and project_id=$2 and verse_id=$3 returning id",[eq(url,"id"),eq(url,"project_id"),eq(url,"verse_id")]);
-    if(name==="chapter_intro_articles")return rows("select a.*,case when ch.id is null then null else jsonb_build_object('number',ch.number,'book_id',ch.book_id) end chapters,case when s.id is null then null else jsonb_build_object('title',s.title,'range_start',s.range_start,'kind',s.kind) end sections from public.chapter_intro_articles a left join public.chapters ch on ch.id=a.chapter_id left join public.sections s on s.id=a.section_id where ($1::bigint is null or a.project_id=$1) and ($2::bigint is null or a.id=$2)",[eq(url,"project_id"),eq(url,"id")]);
+    if(name==="chapter_intro_articles"){
+      if((articleDraftFixture||articleLimitFixture||articleLimitLegacyFixture||articleLimitGateOffFixture)&&req.method==="POST"){
+        const item=Array.isArray(info)?info[0]:info;
+        return rows("insert into public.chapter_intro_articles(project_id,scope,book_id,chapter_id,section_id,position,title,body,body_doc,hide_title) values($1,$2,$3,$4,$5,$6,$7,$8,$9::jsonb,$10) returning id",[item.project_id,item.scope,item.book_id,item.chapter_id,item.section_id,item.position,item.title,item.body,JSON.stringify(item.body_doc),item.hide_title??false]);
+      }
+      if((articleDraftFixture||articleLimitFixture||articleLimitLegacyFixture||articleLimitGateOffFixture)&&req.method==="PATCH"){
+        return rows("update public.chapter_intro_articles set title=$1,body=$2,body_doc=$3::jsonb,hide_title=$4 where id=$5 and project_id=$6 and updated_at=$7 returning id",[info.title,info.body,JSON.stringify(info.body_doc),info.hide_title??false,eq(url,"id"),eq(url,"project_id"),eq(url,"updated_at")]);
+      }
+      return rows("select a.*,case when ch.id is null then null else jsonb_build_object('number',ch.number,'book_id',ch.book_id) end chapters,case when s.id is null then null else jsonb_build_object('title',s.title,'range_start',s.range_start,'kind',s.kind) end sections from public.chapter_intro_articles a left join public.chapters ch on ch.id=a.chapter_id left join public.sections s on s.id=a.section_id where ($1::bigint is null or a.project_id=$1) and ($2::bigint is null or a.id=$2)",[eq(url,"project_id"),eq(url,"id")]);
+    }
     if(name==="chapter_intro_notes"){
+      if(req.method==="PATCH"&&Object.hasOwn(info,"resolved_at"))return rows("update public.chapter_intro_notes set resolved_at=$1 where id=$2 and article_id=$3 returning id",[info.resolved_at,eq(url,"id"),eq(url,"article_id")]);
       if(req.method==="POST"){const item=Array.isArray(info)?info[0]:info;if(articleMentionPackaged)return rows("insert into public.chapter_intro_notes(article_id,parent_id,quote,body,mention_targets) values($1,$2,$3,$4,$5::jsonb) returning id",[item.article_id,item.parent_id??null,item.quote??null,item.body,JSON.stringify(item.mention_targets??[])]);return rows("insert into public.chapter_intro_notes(article_id,parent_id,quote,body) values($1,$2,$3,$4) returning id",[item.article_id,item.parent_id??null,item.quote??null,item.body]);}
       return rows("select * from public.chapter_intro_notes where ($1::bigint is null or article_id=$1) and ($2::bigint is null or id=$2) and ($3::boolean is not true or parent_id is null)",[eq(url,"article_id"),eq(url,"id"),url.searchParams.get("parent_id")==="is.null"]);
     }
@@ -183,20 +386,1054 @@ const api=createServer(async(req,res)=>{
       if(req.method==="DELETE")return rows("delete from public.project_commentary_discussions where id=$1 returning id",[eq(url,"id")]);
       return rows("select * from public.project_commentary_discussions where ($1::bigint is null or id=$1) and ($2::bigint is null or commentary_id=$2)",[eq(url,"id"),eq(url,"commentary_id")]);
     }
-    if(name==="accept_my_invites")return 0;
+    if(name==="accept_project_invite")return (await first("select public.accept_project_invite($1) data",[info.p_token])).data;
+    if(name==="accept_my_invites")return invitationAuthFixture?(await first("select public.accept_my_invites() data")).data:0;
     if(name==="project_progress")return {books:[],covered:0,commentary:0};
     return [];
   }));return send(response);
- }catch(error){console.error("Fixture API",name,error.code,error.message);return send({code:error.code??"XX000",message:error.message},error.code==="42501"?403:400);}
+ }catch(error){console.error("Fixture API",name,error.code,error.message);return send({code:error.code??"XX000",message:error.message,details:error.detail??null},error.code==="42501"?403:400);}
 });
-const port="4568",base="http://127.0.0.1:"+port;api.listen(4567,"127.0.0.1");await once(api,"listening");
-const app=spawn(process.execPath,["node_modules/next/dist/bin/next",process.env.DRASHX_TEST_START??"start","-H","127.0.0.1","-p",port],{env:{...process.env,NEXT_TELEMETRY_DISABLED:"1",DRASHX_NESTED_REPLIES_ENABLED:nestedFixture||articleThreadFixture||activityFixture||articleMentionFixture||articleMentionLegacyFixture||articleMentionGateOffFixture||blockFixture||blockGateOffFixture||filterFixture||filterGateOffFixture||gateDisabledFixture?"1":"0",DRASHX_PUBLIC_METRICS_ENABLED:"0",NEXT_PUBLIC_SUPABASE_URL:"http://127.0.0.1:4567",NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:"fixture"},stdio:["ignore","inherit","inherit"]});
+const port=process.env.DRASHX_TEST_PORT??"4568",apiPort=Number(process.env.DRASHX_TEST_API_PORT??"4567"),base="http://127.0.0.1:"+port;api.listen(apiPort,"127.0.0.1");await once(api,"listening");
+const app=spawn(process.execPath,["node_modules/next/dist/bin/next",process.env.DRASHX_TEST_START??"start","-H","127.0.0.1","-p",port],{env:{...process.env,NEXT_TELEMETRY_DISABLED:"1",DRASHX_IDENTITY_CARDS_ENABLED:identityCardFixture?"1":"0",DRASHX_NESTED_REPLIES_ENABLED:identityCardFixture||nestedFixture||articleThreadFixture||activityFixture||articleMentionFixture||articleMentionLegacyFixture||articleMentionGateOffFixture||blockFixture||blockGateOffFixture||filterFixture||filterGateOffFixture||gateDisabledFixture||branchFixture?"1":"0",DRASHX_PUBLIC_METRICS_ENABLED:"0",NEXT_PUBLIC_SUPABASE_URL:"http://127.0.0.1:"+apiPort,NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:"fixture"},stdio:["ignore","inherit","inherit"]});
 let browser;
 try{
  let ready=false;for(let i=0;i<60&&!ready;i++){try{ready=(await fetch(base+"/login",{signal:AbortSignal.timeout(3000)})).ok;}catch{await sleep(200);}}assert(ready);
  browser=await chromium.launch({executablePath:await bundled.executablePath(),args:bundled.args});
  const make=async(id,width)=>{const ctx=await browser.newContext({viewport:{width,height:860},isMobile:width<768,hasTouch:width<768});await ctx.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort());if(id)await ctx.addCookies([{name:"sb-127-auth-token",value:session(id),url:base}]);return ctx;};
- if(filterFixture||filterGateOffFixture){
+ if(portfolioFixture){
+  const privacyVersion=(await first("select version from public.legal_documents where slug='privacy' and requires_acceptance order by published_at desc,version desc limit 1")).version;
+  await q("insert into private.profile_publication_policies(version,reviewed_published_at,reviewed_title,reviewed_body_sha256) select version,published_at,title,encode(sha256(convert_to(body,'UTF8')),'hex') from public.legal_documents where slug='privacy' and version=$1 on conflict(version) do nothing",[privacyVersion]);
+  const handle=(await serial(()=>actor(owner,()=>first("select public.my_username_status() data")))).data.handle;
+  await serial(()=>actor(owner,()=>q("insert into public.public_profile_drafts(user_id,handle,public_name,published,publication_consent_at,publication_privacy_version) values($1,$2,'Portfolio fixture author',true,now(),$3)",[owner,handle,privacyVersion])));
+  const publicState=(await serial(()=>actor(owner,()=>first("select public.my_project_publication($1) data",[project.id])))).data;
+  assert.equal((await serial(()=>actor(owner,()=>first("select public.set_my_project_publication($1,true,$2,$3,$4,$5::jsonb) data",[project.id,publicState.revision,publicState.current_title,publicState.current_about,JSON.stringify(publicState.current_badge)])))).data,true);
+  const article=await serial(()=>actor(owner,()=>first("insert into public.chapter_intro_articles(project_id,scope,title,body) values($1,'project','Portfolio article','Public article body') returning id",[project.id])));
+  const publish=async(kind,id)=>{const state=(await serial(()=>actor(owner,()=>first("select public.my_work_publication($1,$2,$3) data",[project.id,kind,id])))).data;const result=(await serial(()=>actor(owner,()=>first("select public.submit_work_publication($1,$2,$3,0,$4,'Public Pen') data",[project.id,kind,id,state.source_hash])))).data;assert(result);return result;};
+  const commentId=await publish("commentary",commentary.id),articleId=await publish("article",article.id);
+  const privateNote=await q("insert into public.commentaries(project_id,verse_id,author_id,sort_order,kind,title,body) values($1,$2,$3,19,'note','PRIVATE ONLY NOTE','Private body') returning id",[project.id,verse.id,owner]);
+  const linkState=(await serial(()=>actor(owner,()=>first("select public.my_link_share($1,'commentary',$2) data",[project.id,privateNote[0].id])))).data;
+  const unlisted=(await serial(()=>actor(owner,()=>first("select public.submit_link_share($1,'commentary',$2,0,$3,null,null,null,true) data",[project.id,privateNote[0].id,linkState.source_hash])))).data;assert(unlisted);
+  for(const width of (process.env.DRASHX_PORTFOLIO_WIDTH?[Number(process.env.DRASHX_PORTFOLIO_WIDTH)]:[320,390,1280])){
+   const c=await make(owner,width),p=await c.newPage();p.setDefaultTimeout(20000);
+   const guest=await make(null,width),g=await guest.newPage();g.setDefaultTimeout(20000);
+   if(width===390){await p.goto(base+"/profile");await p.getByRole("link",{name:"Published works and contribution totals",exact:true}).click();}else await p.goto(base+"/profile/publications");
+   await p.getByRole("heading",{name:"My contributions",exact:true}).waitFor();
+   const panel=p.getByRole("region",{name:"Portfolio settings",exact:true});await panel.waitFor();
+   const picker=panel.getByRole("group",{name:"Select up to 50 works",exact:true});
+   await picker.getByRole("checkbox",{name:/Portfolio article/}).check();
+   await picker.getByRole("checkbox",{name:/Fixture commentary/}).check();
+   assert.equal(await picker.getByRole("checkbox",{name:/PRIVATE ONLY NOTE/}).count(),0);
+   await panel.getByRole("switch",{name:"Show selected published works",exact:true}).check();
+   await panel.getByRole("switch",{name:"Show count of my published commentary",exact:true}).check();
+   await panel.getByRole("checkbox",{name:/I approve displaying/}).check();
+   await panel.getByRole("button",{name:"Save portfolio",exact:true}).click();await p.waitForURL(/portfolioSaved=1/);
+   const current=(await serial(()=>actor(null,()=>first("select public.read_public_profile_portfolio($1) data",[handle])))).data;
+   assert.deepEqual(current.works.map(w=>w.id),[articleId,commentId]);assert.equal(current.commentary,1);assert.equal(current.projects,null);assert.equal(current.articles,null);assert.equal(current.translated_verses,null);
+   await g.goto(base+"/people/"+handle);
+   const portfolio=g.getByRole("region",{name:"Public author portfolio"});await portfolio.waitFor();
+   assert.deepEqual(await portfolio.getByRole("link").evaluateAll(nodes=>nodes.map(n=>n.getAttribute("href"))),["/published-works/"+articleId,"/published-works/"+commentId]);
+   assert(!(await g.content()).includes("PRIVATE ONLY NOTE"));assert(!JSON.stringify(current).includes(unlisted));
+   if(width===1280){
+     const outside=await make(viewer,width),outsidePage=await outside.newPage();await outsidePage.goto(base+"/profile/publications");await outsidePage.getByRole("heading",{name:"My contributions",exact:true}).waitFor();assert.equal(await outsidePage.getByText("Portfolio article",{exact:true}).count(),0);assert.equal(await outsidePage.getByText("Fixture commentary",{exact:true}).count(),0);await outside.close();
+     assert.equal((await serial(()=>actor(owner,()=>first("select public.withdraw_work_publication($1,1) data",[commentId])))).data,true);
+     await g.reload();await portfolio.getByRole("link",{name:/Portfolio article/}).waitFor();assert.equal(await portfolio.getByRole("link",{name:/Fixture commentary/}).count(),0);
+     const changed=(await serial(()=>actor(null,()=>first("select public.read_public_profile_portfolio($1) data",[handle])))).data;assert.equal(changed.commentary,0);
+   }
+   if(width===390){
+     await serial(()=>q("update private.profile_portfolio_controls set enabled=false"));
+     await g.reload();await g.getByRole("heading",{name:"Portfolio fixture author",exact:true}).waitFor();await portfolio.waitFor({state:"hidden"});
+     await p.reload();await panel.getByText(/Public portfolio settings are temporarily unavailable/).waitFor();
+   }
+   const hidePortfolio=panel.getByRole("button",{name:"Hide portfolio and public totals",exact:true});await hidePortfolio.click();await hidePortfolio.waitFor({state:"hidden"});
+   let stillActive=true;for(let attempt=0;attempt<40&&stillActive;attempt++){stillActive=(await serial(()=>first("select show_works or show_project_count or show_commentary_count or show_article_count active from private.profile_portfolios where user_id=$1",[owner]))).active;if(stillActive)await sleep(100);}
+   if(stillActive)console.log("Hide action did not finish",p.url(),(await p.locator("body").innerText()).slice(-900));
+   assert.equal(stillActive,false);
+   if(width===390)await serial(()=>q("update private.profile_portfolio_controls set enabled=true"));
+   await g.reload();await g.getByRole("heading",{name:"Portfolio fixture author",exact:true}).waitFor();await portfolio.waitFor({state:"hidden"});
+   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+   await c.close();await guest.close();console.log(width,"owner-only portfolio picks, selection order, public index isolation, counts and withdrawal PASS");
+  }
+ }else if(originalSourceProjectFixture){
+  const before=await serial(()=>first("select original_text from public.verses where id=$1",[verse.id]));
+  const commentaryBefore=await serial(()=>first("select body from public.commentaries where id=$1",[commentary.id]));
+  for(const width of [390,1280]){
+   const c=await make(owner,width),p=await c.newPage();p.setDefaultTimeout(20000);
+   const firstPath="/projects/review-fixture/commentary/genesis/1",otherPath="/projects/unshared-fixture/commentary/genesis/1";
+   const open=async()=>{const menu=p.getByRole("button",{name:"Page options",exact:true});if(await menu.isVisible())await menu.click();await p.getByRole("button",{name:"Reader options",exact:true}).click();const pane=p.getByRole("dialog",{name:"Reader options",exact:true});await pane.waitFor();return pane;};
+   await p.goto(base+firstPath);const original=p.locator('[id="Gen.1.1"] button[data-word-study]').first();await original.waitFor();
+   const pane=await open(),selector=pane.getByRole("combobox",{name:"Original source edition"});await selector.click();await pane.getByRole("listbox",{name:"Original source edition"}).getByRole("option",{name:"QA Hebrew source · Fixture 1"}).click();await p.keyboard.press("Escape");await pane.waitFor({state:"hidden"});const alt=p.locator('[id="Gen.1.1"] [data-original-source="qa-original-hebrew"]:visible').first();await alt.waitFor();assert.equal(await original.count(),0);
+   await p.goto(base+otherPath);await original.waitFor();assert.equal(await alt.count(),0);
+   await p.goto(base+"/read/genesis/1");await original.waitFor();assert.equal(await alt.count(),0);
+   await p.goto(base+firstPath);await alt.waitFor();assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+   assert.deepEqual(await serial(()=>first("select original_text from public.verses where id=$1",[verse.id])),before);
+   assert.deepEqual(await serial(()=>first("select body from public.commentaries where id=$1",[commentary.id])),commentaryBefore);
+   await c.close();console.log(width,"private project original-view preference scoped, canonical text and commentary unchanged PASS");
+  }
+ }else if(scriptureSearchProjectFixture){
+  await q("insert into public.project_verse_numbering(project_id,numbering) values($1,'english')",[project.id]);
+  const body={q:"how many are mine adversaries",type:"verse",scripture:{corpus:"tanakh",book:"psalms",page:1}};
+  for(const [id,slug,status] of [[owner,"review-fixture",200],[viewer,"review-fixture",200],[viewer,"unshared-fixture",403],[null,"review-fixture",403],[null,undefined,200]]){
+   const c=await make(id,390);const response=await c.request.post(base+"/api/search",{data:{...body,project:slug}});assert.equal(response.status(),status);
+   const result=await response.json();if(status===403)assert.deepEqual(result.results,[]);else{
+    assert.equal(result.total,1);const match=result.results[0];assert.equal(match.verse,2);assert.equal(match.chapter,3);assert.equal(match.displayReference,slug?"3:1":"3:2");assert.equal(match.href,slug?`/projects/${slug}/commentary/psalms/3?v=2#verse-number-2`:"/read/psalms/3?v=2");assert(!JSON.stringify(result).includes("A private commentary"));
+   }await c.close();
+  }
+  await serial(()=>q("delete from public.project_members where project_id=$1 and user_id=$2",[project.id,viewer]));
+  const revoked=await make(viewer,390);const denied=await revoked.request.post(base+"/api/search",{data:{...body,project:"review-fixture"}});assert.equal(denied.status(),403);await revoked.close();console.log("Actual RLS membership, revoked viewer, public/project versification and canonical verse identity PASS");
+ }else if(interlinearProjectFixture){
+  const text=JSON.parse(await readFile("data/texts/tanakh/genesis.json","utf8")).verses.find(v=>v.osisId==="Gen.1.1").original;
+  await serial(()=>q("update public.verses set original_text=$1 where id=$2",[text,verse.id]));
+  for(const width of [390,1280]){
+   const c=await make(owner,width),p=await c.newPage();p.setDefaultTimeout(20000);
+   let requests=0;
+   await p.route("**/api/read/tokens/*",async route=>{requests++;const id=decodeURIComponent(new URL(route.request().url()).pathname.split("/").at(-1));const tokens=id==="Gen.1.1"?text.trim().split(/\s+/u).map((surface,position)=>({position,surface,lemma:null,root:null,prefixes:null,suffixes:null,partOfSpeech:null,gender:null,number:null,person:null,tenseOrStem:null,gloss:"Fixture project gloss",lexiconId:null,morphCode:null})):[];await route.fulfill({json:{tokens}});});
+   const firstPath="/projects/review-fixture/commentary/genesis/1",otherPath="/projects/unshared-fixture/commentary/genesis/1";
+   const open=async()=>{const menu=p.getByRole("button",{name:"Page options",exact:true});if(await menu.isVisible())await menu.click();await p.getByRole("button",{name:"Reader options",exact:true}).click();const pane=p.getByRole("dialog",{name:"Reader options",exact:true});await pane.waitFor();return pane;};
+   await p.goto(base+firstPath);const word=p.locator('[id="Gen.1.1"] button[data-word-study]').first();await word.waitFor();assert.equal(requests,0);
+   let opts=await open();const toggle=opts.getByRole("switch",{name:"Interlinear glosses",exact:true});assert.equal(await toggle.getAttribute("aria-checked"),"false");await toggle.click();await p.keyboard.press("Escape");await opts.waitFor({state:"hidden"});await p.locator('[id="Gen.1.1"] [data-interlinear-gloss]').first().waitFor();
+   await p.goto(base+otherPath);await p.locator('[id="Gen.1.1"] button[data-word-study]').first().waitFor();opts=await open();assert.equal(await opts.getByRole("switch",{name:"Interlinear glosses",exact:true}).getAttribute("aria-checked"),"false");await p.keyboard.press("Escape");assert.equal(await p.locator('[id="Gen.1.1"] [data-interlinear-gloss]').count(),0);
+   await p.goto(base+"/read/genesis/1");await p.locator('[id="Gen.1.1"] button[data-word-study]').first().waitFor();opts=await open();assert.equal(await opts.getByRole("switch",{name:"Interlinear glosses",exact:true}).getAttribute("aria-checked"),"false");await p.keyboard.press("Escape");
+   await p.goto(base+firstPath);await p.locator('[id="Gen.1.1"] [data-interlinear-gloss]').first().waitFor();assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));await c.close();console.log(width,"private project/book opt-in, other project/public isolation and persisted original word alignment PASS");
+  }
+ }else if(sectionDraftFixture){
+  const route=(slug="review-fixture",segment="first")=>base+"/projects/"+slug+"/sections/qa-arabic-work/"+segment;
+  const prefix="drashx:section-translation-draft:v1:";
+  const region=p=>p.getByRole("region",{name:"Project translations",exact:true});
+  const add=p=>region(p).getByRole("button",{name:"Add translation",exact:true});
+  const edit=(p,label)=>region(p).getByRole("button",{name:"Edit "+label+" translation",exact:true});
+  const body=p=>region(p).getByRole("textbox",{name:"Translation",exact:true});
+  const language=p=>region(p).getByLabel("Translation language (BCP 47)",{exact:true});
+  const save=p=>region(p).getByRole("button",{name:"Save translation",exact:true});
+  const recover=p=>region(p).getByRole("button",{name:"Recover draft",exact:true});
+  const review=p=>region(p).getByRole("button",{name:"Review draft text",exact:true});
+  const values=p=>p.evaluate(prefix=>Object.keys(sessionStorage).filter(k=>k.startsWith(prefix)),prefix);
+  const persisted=tag=>serial(()=>first("select body,revision from private.project_section_translations where project_id=$1 and section_id=$2 and language_code=$3",[project.id,arabicFirst.id,tag]));
+  const navigate=async(p,url)=>{await p.goto(url);await region(p).waitFor();};
+  for(const [width,tag,label] of [[390,"en","English"],[1280,"grc","Ancient Greek"]]){
+   const ctx=await make(owner,width),p=await ctx.newPage();p.setDefaultTimeout(25000);await p.emulateMedia({colorScheme:width===390?"light":"dark"});
+   p.on("dialog",async d=>{if(d.type()==="beforeunload")await d.accept();else await d.dismiss();});
+   await navigate(p,route());await add(p).click();try{await language(p).waitFor({timeout:8000});}catch(error){console.log("Section input diagnostic",await region(p).innerText(),await region(p).locator("input").evaluateAll(rows=>rows.map(e=>({outer:e.outerHTML}))));throw error;}await language(p).fill(tag);const text="Private translation • Ελληνικά · שָׁלוֹם "+width;await body(p).fill(text);
+   await navigate(p,route());await add(p).click();await recover(p).waitFor();assert(await save(p).isDisabled());await recover(p).click();assert.equal(await language(p).inputValue(),tag);assert.equal(await body(p).inputValue(),text);
+   await navigate(p,route("unshared-fixture"));await add(p).click();assert.equal(await recover(p).count(),0);
+   await navigate(p,route("review-fixture","second"));await add(p).click();assert.equal(await recover(p).count(),0);
+   await navigate(p,route());await add(p).click();await recover(p).waitFor();await recover(p).click();assert.equal(await persisted(tag),undefined);await save(p).click();try{await edit(p,label).waitFor({timeout:10000});}catch(error){console.log("Section save diagnostic",width,tag,await region(p).innerText(),await persisted(tag),await region(p).getByRole("button").evaluateAll(rows=>rows.map(e=>[e.getAttribute("aria-label"),e.textContent])));throw error;}
+   const saved=await persisted(tag);assert.equal(saved.body,text);assert.equal(saved.revision,1);assert.equal((await values(p)).length,0);
+   await edit(p,label).click();await body(p).fill("Older draft "+width);await p.waitForFunction(prefix=>Object.keys(sessionStorage).some(k=>k.startsWith(prefix)&&sessionStorage.getItem(k)?.includes("Older draft")),prefix);
+   await serial(()=>actor(recipient,()=>q("select public.save_project_section_translation($1,$2,$3,$4,$5)",[project.id,arabicFirst.id,tag,"Other contributor "+width,saved.revision])));
+   await save(p).click();await region(p).getByText(/Another editor updated this translation/).waitFor();assert.equal((await persisted(tag)).body,"Other contributor "+width);
+   await navigate(p,route());await edit(p,label).click();await review(p).waitFor();assert.equal(await recover(p).count(),0);assert(await save(p).isDisabled());await review(p).click();assert((await region(p).getByRole("textbox",{name:"Recovered draft text",exact:true}).inputValue()).includes("Older draft"));
+   await ctx.addCookies([{name:"sb-127-auth-token",value:session(recipient),url:base}]);await navigate(p,route());await edit(p,label).click();assert.equal(await review(p).count(),0);
+   await ctx.addCookies([{name:"sb-127-auth-token",value:session(owner),url:base}]);await navigate(p,route());await edit(p,label).click();await review(p).waitFor();
+   const viewerCtx=await make(viewer,width),vp=await viewerCtx.newPage();await navigate(vp,route());assert.equal(await add(vp).count(),0);assert.equal(await edit(vp,label).count(),0);await viewerCtx.close();
+   await region(p).getByRole("button",{name:"Discard draft",exact:true}).click();assert.equal((await values(p)).length,0);assert.equal(await body(p).inputValue(),"Other contributor "+width);
+   await body(p).fill("Discard me");await region(p).getByRole("button",{name:"Cancel",exact:true}).click();const confirm=p.getByRole("dialog",{name:"Discard this translation draft?",exact:true});await confirm.waitFor();await confirm.getByRole("button",{name:"Cancel",exact:true}).click();assert.equal(await body(p).inputValue(),"Discard me");await region(p).getByRole("button",{name:"Cancel",exact:true}).click();await confirm.getByRole("button",{name:"Discard draft",exact:true}).click();await body(p).waitFor({state:"hidden"});assert.equal((await values(p)).length,0);
+   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));console.log(width,"section translation new/existing draft Unicode, isolation, concurrent stale save and discard PASS");
+   if(width===1280){
+    // Another contributor creates the same new language before recovery.
+    await add(p).click();await language(p).fill("es");await body(p).fill("Pending new Spanish");await p.waitForFunction(prefix=>Object.keys(sessionStorage).some(k=>k.startsWith(prefix)),prefix);
+    await serial(()=>actor(recipient,()=>q("select public.save_project_section_translation($1,$2,'es','Existing Spanish',0)",[project.id,arabicFirst.id])));
+    await navigate(p,route());await add(p).click();await review(p).waitFor();assert.equal(await recover(p).count(),0);assert(await save(p).isDisabled());await region(p).getByRole("button",{name:"Discard draft",exact:true}).click();
+    await body(p).fill("Signout clears section draft");await p.waitForFunction(prefix=>Object.keys(sessionStorage).some(k=>k.startsWith(prefix)),prefix);
+    await p.goto(base+"/settings");await p.getByRole("button",{name:"Log out",exact:true}).click();await p.waitForURL(url=>url.pathname==="/");assert.equal((await values(p)).length,0);
+   }
+   await ctx.close();
+  }
+  const quota=await make(owner,390);await quota.addInitScript(prefix=>{const set=Storage.prototype.setItem;Storage.prototype.setItem=function(key,value){if(String(key).startsWith(prefix))throw new DOMException("fixture quota","QuotaExceededError");return set.call(this,key,value);};},prefix);
+  const qp=await quota.newPage();qp.setDefaultTimeout(25000);await navigate(qp,route());await edit(qp,"English").click();await body(qp).fill("Quota keeps explicit save available");await region(qp).getByText(/latest draft could not be stored/).waitFor();await save(qp).click();await edit(qp,"English").waitFor();assert.equal((await persisted("en")).body,"Quota keeps explicit save available");await quota.close();console.log("Section draft new-language collision, signout and unavailable storage PASS");
+  const lost=await make(owner,390),lp=await lost.newPage();lp.setDefaultTimeout(25000);lp.on("dialog",async d=>{if(d.type()==="beforeunload")await d.accept();else await d.dismiss();});
+  await navigate(lp,route());await edit(lp,"English").click();await body(lp).fill("Saved section response lost · λόγος");
+  let intercepted=false;const matcher=url=>url.pathname.endsWith("/sections/qa-arabic-work/first");await lp.route(matcher,async request=>{if(!intercepted&&request.request().method()==="POST"&&request.request().headers()["next-action"]){intercepted=true;await request.fetch();await request.abort("failed");}else await request.continue();});
+  await save(lp).click();await region(lp).getByText(/Could not save your translation/).waitFor();assert(intercepted);const committed=await persisted("en");assert.equal(committed.body,"Saved section response lost · λόγος");
+  await lp.unroute(matcher);await navigate(lp,route());await edit(lp,"English").click();await review(lp).waitFor();assert.equal(await recover(lp).count(),0);assert.deepEqual(await persisted("en"),committed);await region(lp).getByRole("button",{name:"Discard draft",exact:true}).click();assert.equal((await values(lp)).length,0);await lost.close();console.log("Section translation lost response preserves a stale read-only draft PASS");
+ }else if(sectionLanguageFixture||sectionLanguageLegacyFixture){
+  if(process.env.DRASHX_SECTION_PRIVATE_ONLY!=="1")for(const [width,scheme] of sectionLanguageLegacyFixture?[[390,"light"]]:[[320,"dark"],[390,"light"],[768,"dark"],[1280,"light"]]){
+    const ctx=await make(null,width),page=await ctx.newPage();page.setDefaultTimeout(20000);await page.emulateMedia({colorScheme:scheme});
+    await page.goto(base+"/read/sections");
+    const arabicLink=page.getByRole("link",{name:/Arabic original/});await arabicLink.waitFor();
+    if(!sectionLanguageLegacyFixture){await arabicLink.getByText("AR",{exact:true}).waitFor();await page.getByRole("link",{name:/Greek partial/}).getByText("English partial",{exact:true}).waitFor();}
+    await arabicLink.click();
+    if(!sectionLanguageLegacyFixture)await page.getByText(/Arabic · No English translation available/).waitFor();
+    await page.getByRole("link",{name:"First Arabic passage"}).click();
+    const passage=page.locator('article[aria-label="Section text"] section[lang="ar"][dir="rtl"]');await passage.getByText("العربية اختبار",{exact:true}).waitFor();
+    assert.equal(await page.locator('article[aria-label="Section text"] section').count(),1);
+    if(!sectionLanguageLegacyFixture){
+      const search=page.getByRole("search",{name:"DrashX search"}).getByRole("combobox",{name:"Search DrashX"});await search.fill("العربية");
+      const hit=page.getByRole("option").filter({hasText:"Arabic original · First Arabic passage"});await hit.waitFor();await hit.click();await page.waitForURL(/qa-arabic-work\/first/);
+      await page.getByRole("link",{name:"Start a translation project"}).waitFor();
+    }
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+    console.log(width+"px "+scheme+": original-only Arabic/RTL, partial-English badge, exact section path/search PASS");
+    await ctx.close();
+  }
+  if(!sectionLanguageLegacyFixture&&process.env.DRASHX_SECTION_PUBLIC_ONLY!=="1"){
+    const ctx=await make(owner,390),page=await ctx.newPage();page.setDefaultTimeout(25000);
+    await page.goto(base+"/read/sections/qa-arabic-work/first");
+    await page.getByRole("link",{name:"Start a translation project"}).click();
+    await page.getByText(/Starting source: Arabic original · First Arabic passage/).waitFor();
+    await page.getByLabel("Project name",{exact:true}).fill("Original translation fixture");
+    await page.getByRole("button",{name:"Create project",exact:true}).click();
+    await page.waitForURL(/projects\/original-translation-fixture\/sections\/qa-arabic-work\/first/);
+    const originalText=page.locator('[data-section-text-role="original"]:visible');
+    await originalText.waitFor();
+    const beforeSize=await originalText.evaluate(el=>parseFloat(getComputedStyle(el).fontSize));
+    await page.getByRole("button",{name:"Page options",exact:true}).click();
+    await page.getByRole("button",{name:"Reader options",exact:true}).click();
+    const sectionOptions=page.getByRole("dialog",{name:"Reader options",exact:true});
+    assert.equal(await sectionOptions.getByRole("slider",{name:"Translation size",exact:true}).count(),0);
+    const sectionSize=sectionOptions.getByRole("slider",{name:"Original size",exact:true});
+    await sectionSize.focus();await page.keyboard.press("ArrowRight");
+    assert((await originalText.evaluate(el=>parseFloat(getComputedStyle(el).fontSize)))>beforeSize);
+    await page.keyboard.press("Escape");await sectionOptions.waitFor({state:"hidden"});
+    await page.getByRole("button",{name:"Add translation",exact:true}).click();
+    const draftField=page.getByRole("textbox",{name:"Translation",exact:true}),cancelDraft=page.getByRole("region",{name:"Project translations",exact:true}).getByRole("button",{name:"Cancel",exact:true}),discardDialog=page.getByRole("dialog",{name:"Discard this translation draft?",exact:true});
+    await draftField.fill("Unsaved section translation");await cancelDraft.click();await discardDialog.waitFor();await discardDialog.getByRole("button",{name:"Cancel",exact:true}).click();await discardDialog.waitFor({state:"hidden"});assert.equal(await draftField.inputValue(),"Unsaved section translation");await cancelDraft.click();await discardDialog.waitFor();await page.keyboard.press("Escape");await discardDialog.waitFor({state:"hidden"});assert.equal(await draftField.inputValue(),"Unsaved section translation");await cancelDraft.click();await discardDialog.waitFor();await discardDialog.getByRole("button",{name:"Discard draft",exact:true}).click();await draftField.waitFor({state:"hidden"});
+    await page.getByRole("button",{name:"Add translation",exact:true}).click();
+    await draftField.fill("My private Arabic translation");
+    await page.getByRole("button",{name:"Save translation",exact:true}).click();
+    try{await page.getByRole("button",{name:"Edit English translation",exact:true}).waitFor({timeout:12000});}catch(error){console.log("Section save diagnostic:",(await page.locator("body").innerText()).slice(-1200));throw error;}
+    await page.getByText("My private Arabic translation",{exact:true}).waitFor();
+    await page.getByRole("button",{name:"Page options",exact:true}).click();await page.getByRole("button",{name:"Reader options",exact:true}).click();const after=page.getByRole("dialog",{name:"Reader options",exact:true});await after.getByRole("switch",{name:"Different translation size",exact:true}).waitFor();await page.keyboard.press("Escape");await after.waitFor({state:"hidden"});
+    const created=await serial(()=>first("select id from public.projects where slug='original-translation-fixture'"));
+    assert.equal((await serial(()=>first("select body from private.project_section_translations where project_id=$1",[created.id]))).body,"My private Arabic translation");
+    const ownerDesktop=await make(owner,1280),desktop=await ownerDesktop.newPage();await desktop.goto(base+"/projects/original-translation-fixture/sections/qa-arabic-work/first");await desktop.getByRole("button",{name:"Edit English translation",exact:true}).click();const desktopDraft=desktop.getByRole("textbox",{name:"Translation",exact:true}),desktopCancel=desktop.getByRole("region",{name:"Project translations",exact:true}).getByRole("button",{name:"Cancel",exact:true}),desktopDiscard=desktop.getByRole("dialog",{name:"Discard this translation draft?",exact:true});await desktopDraft.fill("Unsaved desktop change");await desktopCancel.click();await desktopDiscard.waitFor();await desktopDiscard.getByRole("button",{name:"Cancel",exact:true}).click();await desktopDiscard.waitFor({state:"hidden"});assert.equal(await desktopDraft.inputValue(),"Unsaved desktop change");await desktopCancel.click();await desktopDiscard.waitFor();await desktopDiscard.getByRole("button",{name:"Discard draft",exact:true}).click();await desktopDraft.waitFor({state:"hidden"});assert.equal((await serial(()=>first("select body from private.project_section_translations where project_id=$1",[created.id]))).body,"My private Arabic translation");await ownerDesktop.close();
+    await page.goto(base+"/projects/original-translation-fixture");
+    const editor=page.getByRole("link",{name:"Open editor",exact:true});await editor.waitFor();assert((await editor.getAttribute("href")).includes("/sections/qa-arabic-work/first"));
+    await page.goto(base+"/projects/original-translation-fixture/sections/qa-arabic-work");await page.getByRole("button",{name:"Export work (PDF)",exact:true}).waitFor();
+    await page.getByRole("link",{name:"Empty Arabic passage",exact:true}).click();await page.getByText("No source text has been added to this section yet.",{exact:true}).waitFor();assert.equal(await page.getByRole("button",{name:"Export section (PDF)",exact:true}).count(),0);assert.equal(await page.getByRole("button",{name:"Add translation",exact:true}).count(),0);
+    await page.goto(base+"/projects/original-translation-fixture/export");
+    const download=page.getByRole("button",{name:"Export work (PDF)",exact:true});await download.waitFor();
+    const ready=page.waitForEvent("download",{timeout:60000}).catch(e=>e);
+    const network=page.waitForResponse(r=>r.url().includes("/sections/export?work="),{timeout:60000});
+    await download.click();const response=await network;
+    if(!response.ok())throw Error("Section PDF response "+response.status()+": "+(await response.text()).slice(0,500));
+    const file=await ready;if(file instanceof Error)throw file;
+    const bytes=await readFile(await file.path());assert.equal(bytes.subarray(0,4).toString(),"%PDF");
+    const extracted=spawnSync("pdftotext",["-","-"],{input:bytes,encoding:"utf8"});assert.equal(extracted.status,0);assert.match(extracted.stdout,/My private Arabic translation/);assert.match(extracted.stdout,/No project translation saved/);assert.match(extracted.stdout,/Synthetic Arabic attribution/);assert.match(extracted.stdout,/\p{Script=Arabic}/u);
+    const fonts=spawnSync("pdffonts",["-"],{input:bytes,encoding:"utf8"});assert.equal(fonts.status,0);assert.match(fonts.stdout,/NotoNaskhArabic/i);
+    await serial(()=>q("update private.publication_credit_controls set enabled=true"));
+    const reviewCredits=await ctx.request.get(base+"/projects/original-translation-fixture/sections/export?work="+arabicWork.id);
+    assert.equal(reviewCredits.status(),409);assert.match((await reviewCredits.json()).error,/Review and save credits/);
+    await serial(()=>q("update private.publication_credit_controls set enabled=false"));
+    await serial(()=>q("update private.section_translation_controls set enabled=false"));
+    await page.goto(base+"/projects/original-translation-fixture/sections/qa-arabic-work/first");
+    await page.getByText("My private Arabic translation",{exact:true}).waitFor();assert.equal(await page.getByRole("button",{name:"Edit English translation",exact:true}).count(),0);
+    await page.getByRole("button",{name:"Export section (PDF)",exact:true}).waitFor();
+    const other=await make(viewer,1280),outside=await other.newPage();await outside.goto(base+"/projects/original-translation-fixture/sections/qa-arabic-work/first");
+    assert(!((await outside.locator("body").innerText()).includes("My private Arabic translation")));
+    const forbidden=await other.request.get(base+"/projects/original-translation-fixture/sections/export?work="+arabicWork.id);assert.notEqual(forbidden.status(),200);
+    await other.close();await ctx.close();
+    console.log("Real SQL project creation/start, private translation save, correct Arabic PDF glyphs/coverage/attribution, outsider denial PASS");
+  }
+ }else if(translationDraftFixture){
+  const target=slug=>base+"/projects/"+slug+"/commentary/genesis/1?edit="+verse.id;
+  const prefix="drashx:translation-draft:v1:";
+  const drafts=p=>p.evaluate(prefix=>Object.keys(sessionStorage).filter(key=>key.startsWith(prefix)),prefix);
+  const editor=p=>p.getByRole("region",{name:"Translation editor",exact:true});
+  const body=p=>editor(p).getByRole("textbox",{name:"English translation",exact:true});
+  const save=p=>editor(p).getByRole("button",{name:"Save translation",exact:true});
+  const recover=p=>editor(p).getByRole("button",{name:"Recover draft",exact:true});
+  const open=async(p,slug="review-fixture")=>{
+   await p.goto(target(slug));const lock=p.getByRole("dialog",{name:/first edit locks/});
+   await Promise.race([lock.waitFor(),editor(p).waitFor()]);if(await lock.isVisible())await lock.getByRole("button",{name:"Continue editing"}).click();
+   await editor(p).waitFor();await body(p).waitFor();
+  };
+  const row=()=>serial(()=>first("select body,is_edited,updated_at::text revision from public.project_verse_translations where project_id=$1 and verse_id=$2",[project.id,verse.id]));
+  const sourceNotes=()=>serial(()=>q("select sort_order,body from public.project_verse_translation_footnotes where project_id=$1 and verse_id=$2 order by sort_order",[project.id,verse.id]));
+  for(const width of [390,1280]){
+   const c=await make(owner,width),p=await c.newPage();p.setDefaultTimeout(25000);await p.emulateMedia({colorScheme:width===390?"light":"dark"});
+   await open(p);
+   const prior=await row(),draft="Translation בְּרֵאשִׁית · λόγος "+width;
+   if(prior){const remove=p.getByRole("dialog",{name:/Delete this footnote/});await body(p).fill(draft);if(await remove.isVisible())await remove.getByRole("button",{name:"Delete",exact:true}).click();}else await body(p).fill(draft);
+   await body(p).press("End");await editor(p).getByRole("button",{name:"Add footnote",exact:true}).click();
+   const note=p.getByRole("dialog",{name:"Add footnote",exact:true});await note.getByRole("textbox",{name:"Footnote text"}).fill("Source "+width+" שָׁלוֹם");await note.getByRole("button",{name:"Save footnote"}).click();await note.waitFor({state:"hidden"});
+   await open(p);await recover(p).waitFor();assert(await save(p).isDisabled());await recover(p).click();assert((await body(p).innerText()).includes(draft));
+   // Same-account alternate project does not see this draft; viewer has no editor.
+   await open(p,"unshared-fixture");assert.equal(await recover(p).count(),0);
+   const vc=await make(viewer,width),vp=await vc.newPage();await vp.goto(target("review-fixture"));await vp.getByRole("heading",{name:"Genesis 1",exact:true}).waitFor();assert.equal(await editor(vp).count(),0);await vc.close();
+   await open(p);await recover(p).waitFor();await recover(p).click();assert((await body(p).innerText()).includes(draft));assert.deepEqual(await row(),prior,"Unsaved draft must not write");
+   await save(p).click();await p.getByText("Translation saved.",{exact:true}).first().waitFor();const saved=await row();assert(saved.body.includes(draft));assert((await sourceNotes()).some(n=>n.body==="Source "+width+" שָׁלוֹם"));assert.equal((await drafts(p)).length,0);
+   await open(p);await body(p).focus();await body(p).press("End");await p.keyboard.insertText(" Older draft");await p.waitForFunction(prefix=>Object.keys(sessionStorage).some(key=>key.startsWith(prefix)&&sessionStorage.getItem(key)?.includes("Older draft")),prefix);
+   await serial(()=>actor(recipient,()=>q("select public.studio_save_translation_exact($1,'genesis',1,$2,'Contributor update','[]'::jsonb,'standard')",[project.id,verse.id])));
+   await save(p).click();await p.getByText(/translation or source edition changed/i).waitFor();assert.equal((await row()).body,"Contributor update");
+   await open(p);const review=editor(p).getByRole("button",{name:"Review draft text",exact:true});await review.waitFor();assert.equal(await recover(p).count(),0);assert(await save(p).isDisabled());await review.click();assert((await editor(p).getByRole("textbox",{name:"Recovered draft text"}).inputValue()).includes("Older draft"));
+   // Force another account into the same tab without signout; the stored draft stays scoped.
+   await c.addCookies([{name:"sb-127-auth-token",value:session(recipient),url:base}]);await open(p);assert.equal(await review.count(),0);
+   await c.addCookies([{name:"sb-127-auth-token",value:session(owner),url:base}]);await open(p);await review.waitFor();
+   await editor(p).getByRole("button",{name:"Discard draft",exact:true}).click();assert.equal((await drafts(p)).length,0);assert((await body(p).innerText()).includes("Contributor update"));
+   await body(p).fill("Discard me");await editor(p).getByRole("button",{name:"Cancel",exact:true}).click();const confirm=p.getByRole("dialog",{name:"Discard unsaved translation changes?"});await confirm.waitFor();await confirm.getByRole("button",{name:"Cancel",exact:true}).click();assert.equal(await body(p).innerText(),"Discard me");
+   await editor(p).getByRole("button",{name:"Cancel",exact:true}).click();await confirm.getByRole("button",{name:"Discard draft"}).click();await editor(p).waitFor({state:"hidden"});assert.equal((await drafts(p)).length,0);
+   await open(p);assert((await body(p).innerText()).includes("Contributor update"));
+   if(width===1280){await body(p).fill("Signout clears translation draft");await p.waitForFunction(prefix=>Object.keys(sessionStorage).some(key=>key.startsWith(prefix)),prefix);await p.goto(base+"/settings");await p.getByRole("button",{name:"Log out",exact:true}).click();await p.waitForURL(url=>url.pathname==="/");assert.equal((await drafts(p)).length,0);}
+   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+   await c.close();console.log(width,"translation draft reload, Unicode/footnote, explicit save, stale contributor reject, actor/project/viewer isolation and cancel PASS");
+  }
+  const quota=await make(owner,390);
+  await quota.addInitScript(prefix=>{const set=Storage.prototype.setItem;Storage.prototype.setItem=function(key,value){if(String(key).startsWith(prefix))throw new DOMException("fixture quota","QuotaExceededError");return set.call(this,key,value);};},prefix);
+  const qp=await quota.newPage();qp.setDefaultTimeout(25000);await open(qp);await body(qp).fill("Quota does not block an explicit save.");
+  await editor(qp).getByText(/latest translation draft could not be stored/).waitFor();await save(qp).click();await qp.getByText("Translation saved.",{exact:true}).first().waitFor();assert.equal((await row()).body,"Quota does not block an explicit save.");
+  await open(qp);const reset=editor(qp).getByRole("button",{name:"Reset to base English",exact:true});qp.once("dialog",dialog=>dialog.accept());await reset.click();await qp.getByText("Translation reset to base English.",{exact:true}).first().waitFor();assert.equal((await row()).is_edited,false);assert.deepEqual(await sourceNotes(),[]);
+  await quota.close();console.log("Translation draft storage restrictions, explicit save and checked reset PASS");
+  const lost=await make(owner,390),lp=await lost.newPage();lp.setDefaultTimeout(25000);await open(lp);await body(lp).fill("Saved but response lost — שָׁלוֹם");
+  let intercepted=false;const matcher=url=>url.pathname.endsWith("/commentary/genesis/1");
+  await lp.route(matcher,async route=>{if(!intercepted&&route.request().method()==="POST"&&route.request().headers()["next-action"]){intercepted=true;await route.fetch();await route.abort("failed");}else await route.continue();});
+  await save(lp).click();await editor(lp).getByText(/change could not be saved/i).waitFor();assert(intercepted);const committed=await row();assert.equal(committed.body,"Saved but response lost — שָׁלוֹם");
+  await lp.unroute(matcher);await open(lp);await editor(lp).getByRole("button",{name:"Review draft text",exact:true}).waitFor();assert.equal(await recover(lp).count(),0);assert(await save(lp).isDisabled());assert.deepEqual(await row(),committed);
+  await editor(lp).getByRole("button",{name:"Discard draft",exact:true}).click();assert.equal((await drafts(lp)).length,0);await lost.close();console.log("Lost successful translation response preserves a stale read-only draft without overwriting the saved revision PASS");
+ }else if(articleDraftFixture){
+  const path="/projects/review-fixture/commentary/genesis/1/introductions/",newHref=path+"new?scope=chapter";
+  const getDrafts=p=>p.evaluate(()=>Object.keys(sessionStorage).filter(key=>key.startsWith("drashx:article-draft:v1:")));
+  const title=p=>p.getByRole("textbox",{name:"Title",exact:true});const body=p=>p.getByRole("textbox",{name:"Article text",exact:true});const save=p=>p.getByRole("button",{name:"Save article",exact:true});
+  const recover=p=>p.getByRole("button",{name:"Recover draft",exact:true});
+  const replaceBody=async(p,text)=>{await body(p).focus();await body(p).press("Control+A");if(text)await p.keyboard.insertText(text);else await p.keyboard.press("Backspace");};
+  for(const width of [390,1280]){
+   const c=await make(owner,width),p=await c.newPage();p.setDefaultTimeout(25000);await p.emulateMedia({colorScheme:width===390?"light":"dark"});
+   await p.goto(base+newHref);await title(p).waitFor();
+   const newTitle=`Unsaved Hebrew article ${width}`,newBody="בְּרֵאשִׁית · λόγος · Unsaved article paragraph";
+   await title(p).fill(newTitle);await body(p).fill(newBody);await body(p).press("Control+A");await p.getByRole("button",{name:"Italic",exact:true}).click();assert(await body(p).locator("em").count()>0);await p.getByRole("checkbox",{name:"Hide title in PDF"}).check();
+   await body(p).press("End");await p.getByRole("button",{name:"Add footnote",exact:true}).click();const foot=p.getByRole("dialog",{name:"Add footnote",exact:true});await foot.getByRole("textbox",{name:"Footnote text"}).fill("Source note שָׁלוֹם");await foot.getByRole("button",{name:"Save footnote"}).click();await foot.waitFor({state:"hidden"});
+   // Immediate reload intentionally exercises the pagehide flush before debounce.
+   await p.reload();await recover(p).waitFor();assert(await save(p).isDisabled());await recover(p).click();assert.equal(await title(p).inputValue(),newTitle);assert((await body(p).innerText()).includes(newBody));assert(await body(p).locator("em").count()>0);assert(await p.getByRole("checkbox",{name:"Hide title in PDF"}).isChecked());
+   await p.getByText("Footnotes (1)",{exact:false}).first().click();await p.getByText("Source note שָׁלוֹם",{exact:true}).waitFor();
+   assert.equal((await serial(()=>first("select count(*)::int n from public.chapter_intro_articles where title=$1",[newTitle]))).n,0,"Recovery must not save automatically");
+   // New article scopes: same-account alternative project, and same project different scope.
+   await p.goto(base+"/projects/unshared-fixture/commentary/genesis/1/introductions/new?scope=chapter");await title(p).waitFor();assert.equal(await recover(p).count(),0);assert.equal(await title(p).inputValue(),"");
+   await p.goto(base+path+"new?scope=book");await title(p).waitFor();assert.equal(await recover(p).count(),0);
+   await p.goto(base+newHref);await recover(p).waitFor();await recover(p).click();assert.equal(await title(p).inputValue(),newTitle);
+   // Submit success removes only the matching draft.
+   await save(p).click();await p.waitForURL(url=>/introductions\/\d+$/.test(url.pathname));const id=Number(new URL(p.url()).pathname.split("/").at(-1));
+   const row=await serial(()=>first("select title,body,body_doc,hide_title from public.chapter_intro_articles where id=$1",[id]));assert.equal(row.title,newTitle);assert.equal(row.body,newBody);assert.equal(row.hide_title,true);assert(JSON.stringify(row.body_doc).includes("Source note שָׁלוֹם"));assert(JSON.stringify(row.body_doc).includes("italic"));assert.equal((await getDrafts(p)).length,0);
+   const editHref=base+path+id+"?mode=edit";await p.goto(editHref);await title(p).fill("A changed draft title");const footnoteRemoval=p.waitForEvent("dialog").then(async d=>{assert.match(d.message(),/Delete this footnote/);await d.accept();});await replaceBody(p,"Temporary private draft edits: Ελληνικά");await footnoteRemoval;assert.equal((await body(p).innerText()).trim(),"Temporary private draft edits: Ελληνικά");
+   await p.reload();await recover(p).waitFor();await recover(p).click();assert.equal(await title(p).inputValue(),"A changed draft title");assert.equal((await body(p).innerText()).trim(),"Temporary private draft edits: Ελληνικά");
+   // Failed server validation does not clear the title-only or empty-text draft.
+   await replaceBody(p,"");await save(p).click();await p.getByText("Enter article text.",{exact:true}).waitFor();assert.equal((await getDrafts(p)).length,1);await p.reload();await recover(p).waitFor();await recover(p).click();assert.equal(await title(p).inputValue(),"A changed draft title");
+   await replaceBody(p,"Stale draft body");await p.waitForFunction(()=>Object.keys(sessionStorage).some(key=>key.includes(":article:")&&sessionStorage.getItem(key)?.includes("Stale draft body")));
+   await serial(()=>actor(owner,()=>q("update public.chapter_intro_articles set title='Concurrent saved revision' where id=$1",[id])));
+   await p.reload();const review=p.getByRole("button",{name:"Review draft text",exact:true});await review.waitFor();assert.equal(await recover(p).count(),0);assert(await save(p).isDisabled());await review.click();assert((await p.getByRole("textbox",{name:"Recovered draft text",exact:true}).inputValue()).includes("Stale draft body"));
+   const readOnly=await make(viewer,width),v=await readOnly.newPage();await v.goto(editHref);await v.getByRole("heading",{name:"Concurrent saved revision",exact:true}).waitFor();assert.equal(await v.getByRole("button",{name:"Recover draft"}).count(),0);assert.equal(await v.getByRole("button",{name:"Save article"}).count(),0);await readOnly.close();
+   if(width===1280){
+    // Force an account change in the same tab without normal sign-out to prove
+    // actor-scoped recovery cannot surface the other account's local draft.
+    await c.addCookies([{name:"sb-127-auth-token",value:session(viewer),url:base}]);await p.goto(editHref);await p.getByRole("heading",{name:"Concurrent saved revision",exact:true}).waitFor();assert.equal(await p.getByRole("button",{name:"Review draft text"}).count(),0);assert(!(await p.locator("body").innerText()).includes("Stale draft body"));
+    await c.addCookies([{name:"sb-127-auth-token",value:session(owner),url:base}]);await p.goto(editHref);await review.waitFor();
+   }
+   await p.getByRole("button",{name:"Discard draft",exact:true}).click();assert.equal(await title(p).inputValue(),"Concurrent saved revision");assert.equal((await getDrafts(p)).length,0);
+   await title(p).fill("Explicitly discarded draft");await p.getByRole("button",{name:"Cancel",exact:true}).click();const confirm=p.getByRole("dialog",{name:"Discard unsaved article changes?"});await confirm.waitFor();await confirm.getByRole("button",{name:"Cancel",exact:true}).click();assert.equal(await title(p).inputValue(),"Explicitly discarded draft");
+   await p.getByRole("button",{name:"Cancel",exact:true}).click();await confirm.getByRole("button",{name:"Discard draft",exact:true}).click();await p.getByRole("heading",{name:"Concurrent saved revision",exact:true}).waitFor();await p.goto(editHref);await title(p).waitFor();assert.equal(await recover(p).count(),0);assert.equal(await title(p).inputValue(),"Concurrent saved revision");assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+   assert.equal((await serial(()=>first("select title from public.chapter_intro_articles where id=$1",[id]))).title,"Concurrent saved revision");
+   if(width===1280){
+    await title(p).fill("Signout clears this article draft");await p.waitForFunction(()=>Object.keys(sessionStorage).some(key=>key.startsWith("drashx:article-draft:v1:")&&sessionStorage.getItem(key)?.includes("Signout clears")));
+    await p.goto(base+"/settings");await p.getByRole("button",{name:"Log out",exact:true}).click();await p.waitForURL(url=>url.pathname==="/");assert.equal((await getDrafts(p)).length,0);
+   }
+   await c.close();console.log(width,"article new/existing reload, explicit recovery/discard, Unicode/formatting/footnote, stale revision, failed save, project/scope/viewer isolation PASS");
+  }
+  const blocked=await make(owner,390);await blocked.addInitScript(()=>{const original=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(String(k).startsWith("drashx:article-draft:v1:"))throw new DOMException("Synthetic draft quota exceeded","QuotaExceededError");return original.call(this,k,v);};});
+  const p=await blocked.newPage();p.setDefaultTimeout(25000);await p.goto(base+newHref);await title(p).fill("Quota fixture");await body(p).fill("Save still works when tab storage is blocked");await p.getByText(/latest draft could not be stored/).waitFor();await save(p).click();await p.waitForURL(url=>/introductions\/\d+$/.test(url.pathname));assert.equal((await getDrafts(p)).length,0);await blocked.close();console.log("Normal signout clears drafts; unavailable storage warns without blocking legitimate save PASS");
+  const ambiguous=await make(owner,390),ap=await ambiguous.newPage();ap.setDefaultTimeout(25000);await ap.goto(base+newHref);await title(ap).fill("Unconfirmed save fixture");await body(ap).fill("The server receives this note but the response is dropped.");let intercepted=false;
+  const routeMatcher=url=>url.pathname.endsWith("/introductions/new");await ap.route(routeMatcher,async route=>{if(!intercepted&&route.request().method()==="POST"&&route.request().headers()["next-action"]){intercepted=true;await route.fetch();await route.abort("failed");}else await route.continue();});
+  await save(ap).click();await ap.getByText("A previous save may have reached the server.",{exact:false}).waitFor();assert(intercepted);assert.equal((await serial(()=>first("select count(*)::int n from public.chapter_intro_articles where title='Unconfirmed save fixture'"))).n,1);
+  await ap.unroute(routeMatcher);await ap.reload();await ap.getByText("We could not confirm a previous save.",{exact:false}).waitFor();await recover(ap).waitFor();await ap.getByRole("button",{name:"Discard draft",exact:true}).click();assert.equal((await getDrafts(ap)).length,0);assert.equal((await serial(()=>first("select count(*)::int n from public.chapter_intro_articles where title='Unconfirmed save fixture'"))).n,1);await ambiguous.close();console.log("Lost successful new-article response: persisted uncertainty and no duplicate automatic save PASS");
+ }else if(articleLimitFixture||articleLimitLegacyFixture||articleLimitGateOffFixture){
+  const href=base+"/projects/review-fixture/commentary/genesis/1/introductions/";
+  const newHref=href+"new?scope=chapter";
+  const open=async(id,width,url)=>{const c=await make(id,width),p=await c.newPage();p.setDefaultTimeout(60000);await p.goto(url);return{c,p};};
+  const count=p=>p.getByLabel("Article character count",{exact:true});
+  const body=p=>p.getByRole("textbox",{name:"Article text",exact:true});
+  const save=p=>p.getByRole("button",{name:"Save article",exact:true});
+  const fill=async(p,text,n,cap,replace=false)=>{if(replace){await body(p).focus();await body(p).press("Control+A");await p.keyboard.insertText(text);}else await body(p).fill(text);try{await p.getByText(n.toLocaleString("en-US")+" / "+cap.toLocaleString("en-US")+" characters",{exact:true}).waitFor({timeout:12000});}catch(e){const actual=await body(p).innerText();console.log("Article count diagnostic",{expected:n,expectedCap:cap,actual:await count(p).innerText(),actualPoints:[...actual.trim()].length,head:actual.slice(0,15),tail:actual.slice(-15)});throw e;}const viewport=await p.evaluate(()=>({width:innerWidth,layout:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,screen:screen.width}));assert(viewport.scroll<=viewport.layout+1&&viewport.width<=viewport.layout+1,"No article horizontal overflow: "+JSON.stringify(viewport));};
+  const clickSave=async(p)=>{
+   try{await save(p).click({timeout:15000});}
+   catch(e){
+    console.log("Article save geometry",await save(p).evaluate(el=>{const r=el.getBoundingClientRect(),foot=el.parentElement?.parentElement,f=foot?.getBoundingClientRect(),hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return {r:r.toJSON(),f:f?.toJSON(),hit:hit?.tagName,hitClass:hit?.className,position:foot&&getComputedStyle(foot).position,z:foot&&getComputedStyle(foot).zIndex,bodyScroll:document.documentElement.scrollHeight,scrollY,innerHeight,active:document.activeElement?.tagName};}));
+    await p.screenshot({path:"/tmp/drashx-articlecap-save-diagnostic.png"}).catch(()=>{});throw e;
+   }
+  };
+  const submitted=async(p)=>{await clickSave(p);await p.waitForURL(u=>/introductions\/\d+$/.test(u.pathname));return Number(new URL(p.url()).pathname.split("/").at(-1));};
+  const error=async(p,text)=>{await clickSave(p);await p.getByText(text,{exact:false}).waitFor();};
+  if(articleLimitLegacyFixture||articleLimitGateOffFixture){
+   const {c,p}=await open(owner,390,newHref);await p.getByRole("textbox",{name:"Title",exact:true}).fill("Compatibility");
+   await fill(p,"a".repeat(20001),20001,20000);await error(p,"up to 20,000 characters");
+   assert.equal((await serial(()=>first("select count(*) n from public.chapter_intro_articles where title='Compatibility'"))).n,0);
+   assert.equal((await body(p).innerText()).length,20001);await fill(p,"a".repeat(20000),20000,20000);await submitted(p);await c.close();
+   console.log("Article limits old/paused schema actual 20k save and preserved over-limit draft PASS");
+  }else{
+   const astralOnly=process.env.DRASHX_ARTICLE_LIMIT_ASTRAL_ONLY==="1",expiryOnly=process.env.DRASHX_ARTICLE_LIMIT_EXPIRY_ONLY==="1";
+   if(!astralOnly&&!expiryOnly){
+   const free=await open(owner,320,newHref),p=free.p;await p.getByRole("textbox",{name:"Title",exact:true}).fill("Free article");
+   const freeBody="a".repeat(49999)+"😀",tooLong=freeBody+"x";
+   await fill(p,tooLong,50001,50000);await error(p,"up to 50,000 characters");
+   assert.equal((await body(p).innerText()).length,tooLong.length);
+   await fill(p,freeBody,50000,50000);const freeId=await submitted(p);
+   assert.equal((await serial(()=>first("select char_length(body) n from public.chapter_intro_articles where id=$1",[freeId]))).n,50000);
+   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await free.c.close();
+   console.log("320 free 50k actual Unicode editor/save, rejection and draft retention PASS");
+   }
+   await serial(()=>q("update auth.users set raw_app_meta_data=$2::jsonb where id=$1",[owner,JSON.stringify({drashx_author_pro_until:new Date(Date.now()+86400000).toISOString()})]));
+   let longId;
+   if(expiryOnly){const text="a ".repeat(74999)+"😀x";longId=(await serial(()=>actor(owner,()=>first("insert into public.chapter_intro_articles(project_id,chapter_id,scope,title,body,body_doc) values($1,$2,'chapter','Pro article',$3,$4::jsonb) returning id",[project.id,chapter.id,text,JSON.stringify({type:"doc",content:[{type:"paragraph",content:[{type:"text",text}]}]})])))).id;}else{
+   const pro=await open(owner,390,newHref),pp=pro.p;await pp.getByRole("textbox",{name:"Title",exact:true}).fill("Pro article");
+   const proBody=astralOnly?(("😀".repeat(49)+" ").repeat(3000).slice(0,-1)+"😀"):"a ".repeat(74999)+"😀"+"x";
+   await fill(pp,proBody+"b",150001,150000);await error(pp,"up to 150,000 characters");
+   assert.equal((await body(pp).innerText()).length,proBody.length+1);
+   await fill(pp,proBody,150000,150000);longId=await submitted(pp);
+   assert.equal((await serial(()=>first("select char_length(body) n from public.chapter_intro_articles where id=$1",[longId]))).n,150000);
+   await pp.goto(href+longId+"?mode=edit");await count(pp).waitFor();await body(pp).waitFor();assert.equal((await body(pp).innerText()).length,proBody.length);await pro.c.close();
+   console.log("390 verified Pro 150k actual server action, over-limit retention, save/reopen PASS",astralOnly?"(147001 supplementary Unicode characters)":"");
+   }
+   if(!astralOnly){
+   await serial(()=>q("update auth.users set raw_app_meta_data='{}'::jsonb where id=$1",[owner]));
+   const ex=await open(owner,1280,href+longId+"?mode=edit"),ep=ex.p;
+   await ep.getByText(/current limit is 50,000 characters/).waitFor();
+   await fill(ep,"a ".repeat(60000-1)+"bc",120000,150000,true);await clickSave(ep);await ep.getByRole("button",{name:"Edit article",exact:true}).waitFor();
+   assert.equal((await serial(()=>first("select char_length(body) n from public.chapter_intro_articles where id=$1",[longId]))).n,120000);
+   await ep.goto(href+longId+"?mode=edit");await fill(ep,"a ".repeat(60000)+"b",120001,120000,true);await error(ep,"without increasing");
+   // Current saved revision, not the page's stale count, guards the write.
+   await serial(()=>actor(owner,()=>q("update public.chapter_intro_articles set title='Concurrent change' where id=$1",[longId])));
+   await fill(ep,"a ".repeat(59999)+"bc",120000,120000,true);await error(ep,"changed elsewhere");
+   assert.equal((await serial(()=>first("select title from public.chapter_intro_articles where id=$1",[longId]))).title,"Concurrent change");
+   assert(await ep.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await ex.c.close();
+   const v=await open(viewer,390,href+longId);await v.p.getByRole("heading",{name:"Concurrent change",exact:true}).waitFor();assert.equal(await body(v.p).count(),0);assert.equal(await v.p.getByRole("button",{name:"Edit article",exact:true}).count(),0);await v.c.close();
+   console.log("1280 expired Pro non-growth, persisted limit, CAS draft retention and viewer protection PASS");
+   }
+  }
+ }else if(customAvatarFixture||customAvatarGateOffFixture){
+  await q("insert into private.profile_publication_policies(version,reviewed_published_at,reviewed_title,reviewed_body_sha256) select version,published_at,title,encode(sha256(convert_to(body,'UTF8')),'hex') from public.legal_documents where slug='privacy' and version=$1 on conflict do nothing",[privacy.version]);
+  const avatarHandle=(await serial(()=>actor(owner,()=>first("select public.my_username_status() data")))).data.handle;
+  const preset={background:"blue",foreground:"navy",icon:"book",letter:null};
+  const photo="data:image/webp;base64,"+(await sharp({create:{width:16,height:16,channels:3,background:{r:55,g:100,b:155}}}).webp().toBuffer()).toString("base64");
+  await actor(owner,()=>q("insert into public.public_profile_drafts(user_id,public_name,handle,image_data,avatar_style,published,publication_consent_at,publication_privacy_version,search_discoverable) values($1,'Custom Fixture',$5,$2,$3::jsonb,true,now(),$4,false)",[owner,photo,JSON.stringify(preset),privacy.version,avatarHandle]));
+  const reply=await actor(owner,()=>first("insert into public.project_commentary_discussions(commentary_id,author_id,body) values($1,$2,'Custom avatar reply') returning id",[commentary.id,owner]));
+  const editorHref="/projects/review-fixture/commentary/genesis/1?v=1";
+  const open=async(id,width,href)=>{const c=await make(id,width),p=await c.newPage();p.setDefaultTimeout(18000);await p.goto(base+href);return{c,p};};
+  if(customAvatarGateOffFixture){
+   const t=await open(owner,390,"/profile");await t.p.getByText("More profile details",{exact:true}).click();
+   await t.p.getByRole("group",{name:"Avatar icon",exact:true}).waitFor();
+   assert.equal(await t.p.getByRole("button",{name:"Build custom avatar",exact:true}).count(),0);
+   await t.c.close();console.log("Custom avatar gate disabled: preset picker intact, no dormant custom editor PASS");
+  }else{
+   for(const [width,scheme] of [[320,"dark"],[390,"light"],[1280,"dark"]]){
+    const t=await open(owner,width,"/profile"),p=t.p;await p.emulateMedia({colorScheme:scheme});await p.getByText("More profile details",{exact:true}).click();
+    const picker=p.getByRole("group",{name:"Avatar",exact:true}),builder=()=>p.getByRole("button",{name:"Build custom avatar",exact:true});
+    const modal=p.getByRole("dialog",{name:"Custom avatar builder",exact:true});
+    const portrait=modal.getByRole("img",{name:"Live avatar preview",exact:true}).locator("[data-avatar-kind=custom]");
+    const tabs=modal.getByRole("tablist",{name:"Avatar categories",exact:true});
+    const tab=async(name)=>{await tabs.getByRole("tab",{name,exact:true}).click();await modal.getByRole("tabpanel").waitFor();assert.equal(await modal.getByRole("tabpanel").count(),1);};
+    const choose=async(group,name)=>{const b=modal.getByRole("group",{name:group,exact:true}).getByRole("button",{name,exact:true});await b.click();assert.equal(await b.getAttribute("aria-pressed"),"true");};
+    await builder().click();await modal.waitFor();await portrait.waitFor();
+    const box=await modal.boundingBox();assert(box.x>=0&&box.x+box.width<=width+1&&box.y>=0);
+    const fixed=await modal.locator("[data-avatar-sticky-preview]").boundingBox();
+    await modal.locator("[data-avatar-options-scroll]").evaluate(el=>el.scrollTop=el.scrollHeight);assert(Math.abs((await modal.locator("[data-avatar-sticky-preview]").boundingBox()).y-fixed.y)<2);
+    await choose("Presentation","Female presentation");await choose("Age appearance","Senior");await choose("Skin color","Deep");await choose("Shirt style","Jacket");
+    const basic=tabs.getByRole("tab",{name:"Basic",exact:true});await basic.focus();await basic.press("ArrowRight");await tabs.getByRole("tab",{name:"Face",exact:true,selected:true}).waitFor();
+    await choose("Eye shape","Round");await choose("Eye color","Blue");await choose("Nose shape","Broad");await choose("Lips / mouth","Smile");
+    await tab("Hair");await choose("Hairstyle","Sidelocks");await choose("Hair color","Silver");await choose("Facial hair","Full beard");await choose("Facial hair color","White");
+    await tab("Accessories");await choose("Glasses","Round wire");
+    const required=[["Kippah","kippah"],["Shtreimel (streimel)","shtreimel"],["Papal mitre (Pope hat)","papal-mitre"],["Burqa (burkah)","burqa"],["Niqab","niqab"],["Turban","turban"],["Headscarf","headscarf"],["Fedora","fedora"]];
+    if(width===320){
+      const group=modal.getByRole("group",{name:"Hats & headwear",exact:true});assert(await group.evaluate(el=>el.scrollWidth>el.clientWidth));
+      for(const [label,value] of required){await choose("Hats & headwear",label);assert.equal(await portrait.getAttribute("data-headwear"),value);if(process.env.DRASHX_AVATAR_SHOTS&&["kippah","shtreimel","burqa","turban","headscarf"].includes(value))await modal.screenshot({path:process.env.DRASHX_AVATAR_SHOTS+"/"+value+".png"});}
+    }
+    await choose("Hats & headwear","Shtreimel (streimel)");await choose("Headwear color","Brown");await choose("Earrings","Hoop");await choose("Necklace","Pendant");await choose("Jewelry color","Silver");
+    if(width===390){await p.emulateMedia({forcedColors:"active"});assert.equal(await modal.getByRole("group",{name:"Hats & headwear",exact:true}).getByRole("button",{name:"Shtreimel (streimel)",exact:true}).getAttribute("aria-pressed"),"true");await p.emulateMedia({forcedColors:"none",colorScheme:scheme});}
+    await tab("Background");await choose("Background color","Teal");assert.equal(await portrait.getAttribute("data-avatar-background"),"teal");
+    await modal.getByRole("button",{name:"Randomize",exact:true}).click();assert.equal(await portrait.getAttribute("data-headwear"),"shtreimel");
+    await modal.getByRole("button",{name:"Reset",exact:true}).click();assert.equal(await portrait.getAttribute("data-headwear"),"none");
+    await choose("Background color","Rose");
+    const discardAvatar=p.getByRole("dialog",{name:"Discard avatar changes?",exact:true}),cancelAvatar=modal.getByRole("button",{name:"Cancel",exact:true});
+    await cancelAvatar.click();await discardAvatar.waitFor();await discardAvatar.getByRole("button",{name:"Cancel",exact:true}).click();await discardAvatar.waitFor({state:"hidden"});assert(await modal.isVisible());assert.equal(await portrait.getAttribute("data-avatar-background"),"rose");
+    await cancelAvatar.click();await discardAvatar.waitFor();await p.keyboard.press("Escape");await discardAvatar.waitFor({state:"hidden"});assert(await modal.isVisible());assert.equal(await portrait.getAttribute("data-avatar-background"),"rose");
+    await cancelAvatar.click();await discardAvatar.waitFor();await discardAvatar.getByRole("button",{name:"Discard changes",exact:true}).click();await modal.waitFor({state:"detached"});
+    assert.equal((await serial(()=>first("select avatar_style from public.public_profile_drafts where user_id=$1",[owner]))).avatar_style.icon,"book");
+    await builder().click();await modal.waitFor();
+    await choose("Presentation","Male presentation");await choose("Skin color","Olive");await choose("Shirt style","Button-up");
+    await tab("Hair");await choose("Hairstyle","Sidelocks");await choose("Facial hair","Full beard");
+    await tab("Accessories");await choose("Hats & headwear","Kippah");await choose("Glasses","Round wire");
+    await tab("Background");await choose("Background color","Teal");
+    if(process.env.DRASHX_AVATAR_SHOTS&&width===320)await modal.screenshot({path:process.env.DRASHX_AVATAR_SHOTS+"/modal-final.png"});
+    await modal.getByRole("button",{name:"Apply avatar",exact:true}).click();await modal.waitFor({state:"detached"});
+    await picker.locator('[data-avatar-kind="custom"][data-headwear="kippah"]').waitFor();
+    assert.equal((await serial(()=>first("select avatar_style from public.public_profile_drafts where user_id=$1",[owner]))).avatar_style.icon,"book","Apply is draft-only");
+    await picker.getByRole("checkbox",{name:"Show avatar on my public profile",exact:true}).check();await picker.getByRole("checkbox",{name:"Show avatar to my project collaborators",exact:true}).check();
+    await p.getByRole("article",{name:"Profile preview",exact:true}).locator('[data-avatar-kind="custom"][data-headwear="kippah"]').waitFor();
+    await p.getByRole("button",{name:"Save profile",exact:true}).click();await p.waitForURL(url=>url.pathname==="/people/"+avatarHandle);
+    await p.getByRole("article",{name:"Public profile",exact:true}).locator('[data-avatar-kind="custom"][data-headwear="kippah"]').waitFor();
+    const saved=await serial(()=>first("select avatar_style,image_data from public.public_profile_drafts where user_id=$1",[owner]));
+    assert.equal(saved.avatar_style.kind,"custom");assert.equal(saved.avatar_style.version,1);assert.equal(saved.avatar_style.hair,"sidelocks");assert.equal(saved.avatar_style.facialHair,"full-beard");assert.equal(saved.image_data,photo);
+    if(width>=1280)await p.locator("[data-project-rail]").getByRole("link",{name:"Profile",exact:true}).locator('[data-avatar-kind="custom"]').waitFor();
+    else {await p.getByRole("button",{name:"More",exact:true}).click();await p.getByRole("navigation",{name:"More navigation"}).getByRole("link",{name:"Profile",exact:true}).locator('[data-avatar-kind="custom"]').waitFor();await p.getByRole("button",{name:"Close navigation",exact:true}).click();}
+    const member=await open(recipient,width,editorHref);await member.p.getByRole("button",{name:/Open commentary for .*1:1/}).first().click();
+    const pane=width<768?member.p.getByRole("dialog",{name:"Commentary"}):member.p.getByRole("complementary",{name:"Commentary panel"});
+    await pane.getByRole("heading",{name:"Fixture commentary",exact:true}).waitFor();await pane.locator('[data-avatar-kind="custom"][data-headwear="kippah"]').first().waitFor();
+    const thread=pane.locator("details[data-commentary-thread]").first();await thread.locator("summary").click();await thread.locator(`[data-commentary-reply="${reply.id}"] [data-avatar-kind="custom"]`).waitFor();
+    await p.goto(base+"/profile");await p.getByText("More profile details",{exact:true}).click();await picker.getByRole("button",{name:"Edit custom avatar",exact:true}).click();await modal.waitFor();
+    assert.equal(await portrait.getAttribute("data-headwear"),"kippah");assert.equal(await portrait.getAttribute("data-avatar-background"),"teal");
+    await choose("Age appearance","Senior");await p.keyboard.press("Escape");await discardAvatar.waitFor();await discardAvatar.getByRole("button",{name:"Discard changes",exact:true}).click();await modal.waitFor({state:"detached"});
+    if(width===390){
+      await picker.getByRole("checkbox",{name:"Show avatar on my public profile",exact:true}).uncheck();
+      await picker.getByRole("checkbox",{name:"Show avatar to my project collaborators",exact:true}).uncheck();
+      await p.getByRole("button",{name:"Save profile",exact:true}).click();await p.waitForURL(url=>url.pathname==="/people/"+avatarHandle);
+      assert.equal(await p.getByRole("article",{name:"Public profile",exact:true}).locator('[data-avatar-kind="custom"]').count(),0);
+      assert.equal(await p.getByRole("article",{name:"Public profile",exact:true}).locator("img").count(),0);
+      await member.p.reload();await member.p.getByRole("button",{name:/Open commentary for .*1:1/}).first().click();await pane.getByRole("heading",{name:"Fixture commentary",exact:true}).waitFor();assert.equal(await pane.locator('[data-avatar-kind="custom"]').count(),0);
+      await p.goto(base+"/profile");await p.getByText("More profile details",{exact:true}).click();
+      await picker.getByRole("button",{name:"Edit custom avatar",exact:true}).waitFor();
+    }
+    await picker.getByRole("button",{name:"Use a preset",exact:true}).click();await picker.getByRole("group",{name:"Avatar icon",exact:true}).waitFor();
+    await p.getByRole("button",{name:"Save profile",exact:true}).click();await p.waitForURL(url=>url.pathname==="/people/"+avatarHandle);
+    const restored=await serial(()=>first("select avatar_style,image_data from public.public_profile_drafts where user_id=$1",[owner]));assert.equal(restored.avatar_style.icon,"user");assert.equal(restored.image_data,photo);
+    // Return to the same initial simple picker between screen sizes.
+    await actor(owner,()=>q("update public.public_profile_drafts set avatar_style=$1::jsonb,show_avatar_public=false,show_avatar_project=false where user_id=$2",[JSON.stringify(preset),owner]));
+    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    await member.c.close();await t.c.close();console.log(width,scheme,"sticky segmented illustrator, cultural options, keyboard, reset/randomize/cancel/apply/save/reopen, private project rendering and preset compatibility PASS");
+   }
+  }
+ }else if(profileSectionsFixture){
+  const privacyVersion=(await first("select version from public.legal_documents where slug='privacy' and requires_acceptance order by published_at desc,version desc limit 1")).version;
+  await q("insert into private.profile_publication_policies(version,reviewed_published_at,reviewed_title,reviewed_body_sha256) select version,published_at,title,encode(sha256(convert_to(body,'UTF8')),'hex') from public.legal_documents where slug='privacy' and version=$1 on conflict(version) do nothing",[privacyVersion]);
+  const handle=(await serial(()=>actor(recipient,()=>first("select public.my_username_status() data")))).data.handle;
+  const ownerHandle=(await serial(()=>actor(owner,()=>first("select public.my_username_status() data")))).data.handle;
+  await serial(()=>actor(owner,()=>q("insert into public.public_profile_drafts(user_id,handle,public_name,published,publication_consent_at,publication_privacy_version) values($1,$2,'Visible connection',true,now(),$3)",[owner,ownerHandle,privacyVersion])));
+  for(const width of (process.env.DRASHX_PROFILE_SECTION_WIDTH?[Number(process.env.DRASHX_PROFILE_SECTION_WIDTH)]:[320,390,1280])){
+   await serial(()=>q("delete from private.user_follows where follower_id=$1 or followed_id=$1",[recipient]));
+   await serial(()=>q("delete from public.public_profile_drafts where user_id=$1",[recipient]));
+   const c=await make(recipient,width),p=await c.newPage();p.setDefaultTimeout(20000);
+   const guest=await make(null,width),g=await guest.newPage();g.setDefaultTimeout(20000);
+   const status="Synthetic status "+width,bio="Private bio "+width,site="https://private-"+width+".example";
+   await p.goto(base+"/profile");await p.getByLabel("Public display name",{exact:true}).fill("Visibility fixture");await p.getByLabel("Bio",{exact:true}).fill(bio);
+   await p.getByText("More profile details",{exact:true}).click();await p.getByRole("textbox",{name:"Status update",exact:true}).fill(status);
+   await p.getByText("Websites",{exact:true}).click();await p.getByRole("textbox",{name:"Author website",exact:true}).fill(site);
+   const bookstore="https://bookstore-"+width+".example/";const bookSwitch=p.getByRole("switch",{name:"Show bookstore on my public profile",exact:true});await p.getByRole("textbox",{name:"Bookstore",exact:true}).fill(bookstore);assert(!await bookSwitch.isChecked());
+   await p.getByText("Privacy",{exact:true}).click();
+   const section=p.getByRole("group",{name:"Public profile details",exact:true});
+   const switchStatus=section.getByRole("switch",{name:"Status update",exact:true}),switchBio=section.getByRole("switch",{name:"Show bio on my public profile",exact:true}),switchFollowers=section.getByRole("switch",{name:"Follower count",exact:true}),switchFollowing=section.getByRole("switch",{name:"Following count",exact:true});
+   assert(!await switchStatus.isChecked());assert(!await switchBio.isChecked());assert(!await switchFollowers.isChecked());assert(!await switchFollowing.isChecked());
+   await p.getByRole("checkbox",{name:"Publish profile",exact:true}).check();await p.getByRole("button",{name:"Save profile",exact:true}).click();await p.waitForURL(u=>u.pathname==="/people/"+handle);
+   const hidden=(await serial(()=>actor(null,()=>first("select public.read_public_profile($1) data",[handle])))).data;
+   assert.equal(hidden.bio,"");assert.equal(hidden.status,"");assert.equal(hidden.author_url,"");assert.equal(hidden.bookstore_url,"");assert.equal(hidden.followers_count,null);assert.equal(hidden.following_count,null);
+   await serial(()=>actor(owner,()=>q("select public.set_profile_follow($1,true)",[handle])));
+   await serial(()=>actor(recipient,()=>q("select public.set_profile_follow($1,true)",[ownerHandle])));
+   await p.goto(base+"/profile");await p.getByText("Websites",{exact:true}).click();await bookSwitch.check();await p.locator("#profile-preview").getByRole("link",{name:"Bookstore",exact:true}).waitFor();await p.getByText("Privacy",{exact:true}).click();await switchStatus.check();await switchFollowers.check();
+   await p.locator("#profile-preview").getByText(status,{exact:true}).waitFor();
+   await p.locator("#profile-preview").getByText("Follower",{exact:true}).waitFor();assert.equal(await p.locator("#profile-preview").getByText("Following",{exact:true}).count(),0);
+   await p.getByRole("button",{name:"Save profile",exact:true}).click();await p.waitForURL(u=>u.pathname==="/people/"+handle);
+   const selected=(await serial(()=>actor(null,()=>first("select public.read_public_profile($1) data",[handle])))).data;
+   assert.equal(selected.status,status);assert.equal(selected.bio,"");assert.equal(selected.author_url,"");assert.equal(selected.bookstore_url,bookstore);assert.equal(selected.followers_count,1);assert.equal(selected.following_count,null);
+   await g.goto(base+"/people/"+handle);await g.getByRole("heading",{name:"Visibility fixture",exact:true}).waitFor();await g.getByText(status,{exact:true}).waitFor();assert.equal(await g.getByRole("link",{name:"Bookstore",exact:true}).getAttribute("href"),bookstore);assert(!(await g.content()).includes(bio));assert(!(await g.content()).includes(site));
+   await p.goto(base+"/profile");await p.getByText("Websites",{exact:true}).click();await bookSwitch.uncheck();await p.getByText("Privacy",{exact:true}).click();await switchStatus.uncheck();await switchFollowers.uncheck();await switchFollowing.check();
+   await p.getByRole("button",{name:"Save profile",exact:true}).click();await p.waitForURL(u=>u.pathname==="/people/"+handle);
+   const refreshed=(await serial(()=>actor(null,()=>first("select public.read_public_profile($1) data",[handle])))).data;
+   assert.equal(refreshed.status,"");assert.equal(refreshed.bookstore_url,"");assert.equal(refreshed.followers_count,null);assert.equal(refreshed.following_count,1);
+   await g.reload();await g.getByRole("heading",{name:"Visibility fixture",exact:true}).waitFor();await g.getByText("Following",{exact:true}).waitFor();assert(!(await g.content()).includes(status));assert(!(await g.content()).includes(bookstore));assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+   await c.close();await guest.close();console.log(width,"public section switches, live preview, anonymous API/HTML and independent counts PASS");
+  }
+ }else if(projectBioFixture){
+  const privacyVersion=(await first("select version from public.legal_documents where slug='privacy' and requires_acceptance order by published_at desc,version desc limit 1")).version;
+  await q("insert into private.profile_publication_policies(version,reviewed_published_at,reviewed_title,reviewed_body_sha256) select version,published_at,title,encode(sha256(convert_to(body,'UTF8')),'hex') from public.legal_documents where slug='privacy' and version=$1 on conflict(version) do nothing",[privacyVersion]);
+  const handle=(await serial(()=>actor(recipient,()=>first("select public.my_username_status() data")))).data.handle;
+  for(const width of (process.env.DRASHX_BIO_WIDTH?[Number(process.env.DRASHX_BIO_WIDTH)]:[320,390,1280])){
+    await serial(()=>q("delete from public.public_profile_drafts where user_id=$1",[recipient]));
+    const c=await make(recipient,width),p=await c.newPage();p.setDefaultTimeout(20000);
+    const sample="Project collaborator bio at "+width+" — שָׁלוֹם";
+    const reader=await make(owner,width),r=await reader.newPage();r.setDefaultTimeout(20000);
+    const spectator=await make(viewer,width),v=await spectator.newPage();v.setDefaultTimeout(20000);
+    const guest=await make(null,width),g=await guest.newPage();g.setDefaultTimeout(20000);
+    await p.goto(base+"/profile");await p.getByLabel("Public display name",{exact:true}).fill("Synthetic Collaborator");await p.getByLabel("Bio",{exact:true}).fill(sample);
+    await p.getByText("Privacy",{exact:true}).click();
+    const projectBox=p.getByRole("switch",{name:"Show my bio to project collaborators",exact:true}),publicBox=p.getByRole("switch",{name:"Show bio on my public profile",exact:true});
+    assert(!await projectBox.isChecked());assert(!await publicBox.isChecked());await projectBox.check();
+    await p.getByRole("region",{name:"Project collaborator bio preview",exact:true}).getByText(sample,{exact:true}).waitFor();
+    assert.equal(await p.locator("#profile-preview").getByText(sample,{exact:true}).count(),1);
+    await p.getByRole("button",{name:"Save profile",exact:true}).click();await p.waitForURL(u=>u.pathname==="/profile/view");
+    const own=await serial(()=>first("select show_bio_project,show_bio_public,published from public.public_profile_drafts where user_id=$1",[recipient]));
+    assert.deepEqual(own,{show_bio_project:true,show_bio_public:false,published:false});
+    await r.goto(base+"/projects/review-fixture?tab=people");await r.getByText(sample,{exact:true}).waitFor();
+    await v.goto(base+"/projects/review-fixture?tab=people");await v.getByText(sample,{exact:true}).waitFor();
+    await r.goto(base+"/projects/unshared-fixture?tab=people");assert.equal(await r.getByText(sample,{exact:true}).count(),0);
+    assert.equal((await serial(()=>actor(null,()=>first("select public.read_public_profile($1) data",[handle])))).data,null);
+    // Publishing a profile still excludes the Bio until public Bio is separately enabled.
+    await p.goto(base+"/profile");await p.getByText("Privacy",{exact:true}).click();await p.getByRole("checkbox",{name:"Publish profile",exact:true}).check();
+    await p.getByRole("button",{name:"Save profile",exact:true}).click();await p.waitForURL(u=>u.pathname==="/people/"+handle);
+    assert.equal((await serial(()=>actor(null,()=>first("select public.read_public_profile($1) data",[handle])))).data.bio,"");
+    await g.goto(base+"/people/"+handle);await g.getByRole("heading",{name:"Synthetic Collaborator",exact:true}).waitFor();assert.equal(await g.getByText(sample,{exact:true}).count(),0);assert(!(await g.content()).includes("Project collaborator bio at "+width));
+    // Switch only the project grant off while enabling public Bio.
+    await p.goto(base+"/profile");await p.getByText("Privacy",{exact:true}).click();await projectBox.uncheck();await publicBox.check();
+    await p.getByRole("button",{name:"Save profile",exact:true}).click();await p.waitForURL(u=>u.pathname==="/people/"+handle);
+    assert.equal((await serial(()=>actor(null,()=>first("select public.read_public_profile($1) data",[handle])))).data.bio,sample);
+    await v.reload();await v.getByRole("heading",{name:"People",exact:true}).waitFor();assert.equal(await v.getByText(sample,{exact:true}).count(),0);
+    if(width===390){
+      await p.goto(base+"/profile");await p.getByText("Privacy",{exact:true}).click();await projectBox.check();
+      await p.getByRole("button",{name:"Save profile",exact:true}).click();await p.waitForURL(u=>u.pathname==="/people/"+handle);
+      await serial(()=>q("update private.project_bio_controls set enabled=false"));
+      await p.goto(base+"/profile");await p.getByText("Privacy",{exact:true}).click();await p.getByText("Sharing is paused; you can still withdraw your saved choice.",{exact:true}).waitFor();await projectBox.uncheck();
+      await p.getByRole("button",{name:"Save profile",exact:true}).click();await p.waitForURL(u=>u.pathname==="/people/"+handle);
+      assert.equal((await serial(()=>first("select show_bio_project from public.public_profile_drafts where user_id=$1",[recipient]))).show_bio_project,false);
+      await serial(()=>q("update private.project_bio_controls set enabled=true"));
+    }
+    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    await c.close();await reader.close();await spectator.close();await guest.close();
+    console.log(width,"project-only bio, independent public visibility, live preview, member access and withdrawal PASS");
+  }
+ }else if(badgeFixture){
+   await q("update public.projects set title='Numash' where id=$1",[project.id]);
+   await q("delete from public.project_badges where project_id=$1",[project.id]);
+   for(const [width,scheme] of [[320,"dark"],[390,"light"],[768,"dark"],[1280,"light"]]){
+     const c=await make(owner,width),p=await c.newPage();p.setDefaultTimeout(18000);await p.emulateMedia({colorScheme:scheme,forcedColors:width===1280?"active":"none"});await p.goto(base+"/projects/review-fixture");
+     const details=p.getByRole("region",{name:"Project details",exact:true});await details.waitFor();await details.locator('[data-automatic-badge] bdi:visible').getByText("N",{exact:true}).waitFor();
+     const edit=details.getByRole("button",{name:"Edit project icon",exact:true});await edit.click();const dialog=p.getByRole("dialog",{name:"Project icon",exact:true});await dialog.waitFor();
+     const shape=dialog.getByRole("group",{name:"Shape",exact:true});const fill=dialog.getByRole("group",{name:"Shape color",exact:true});const symbol=dialog.getByRole("group",{name:"Symbol",exact:true});const ink=dialog.getByRole("group",{name:"Symbol color",exact:true});
+     for(const [group,count] of [[shape,13],[fill,26],[symbol,17],[ink,25]]){assert.equal(await group.getByRole("radio").count(),count);assert(await group.locator(".dx-scroll").evaluate(el=>el.scrollWidth>el.clientWidth));}
+     assert.equal(await symbol.getByRole("radio",{name:"Custom",exact:true}).isChecked(),true);
+     await shape.getByText("Hexagon",{exact:true}).click();await fill.getByText("None",{exact:true}).click();await ink.getByText("Neon Pink",{exact:true}).click();
+     const custom=dialog.getByRole("textbox",{name:"Custom",exact:false});await custom.fill("AB");assert(await dialog.getByRole("button",{name:"Save icon",exact:true}).isDisabled());await custom.fill(width===320?"שָׁ":width===390?"👩‍🔬":width===768?"α":"★");assert(await dialog.getByRole("button",{name:"Save icon",exact:true}).isEnabled());
+     assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+     const glyph=await custom.inputValue();await dialog.getByRole("button",{name:"Save icon",exact:true}).click();await dialog.waitFor({state:"hidden"});const data=await first("select shape,fill,symbol,ink,letter from public.project_badges where project_id=$1",[project.id]);assert.deepEqual(data,{shape:"hexagon",fill:"none",symbol:"letter",ink:"neon-pink",letter:glyph.normalize("NFC")});
+     await p.reload();await details.locator('[data-badge-fill="none"] bdi:visible').getByText(glyph,{exact:true}).waitFor();
+     await edit.click();await dialog.waitFor();assert.equal(await dialog.getByRole("textbox",{name:"Custom",exact:false}).inputValue(),glyph);if(width===1280)assert.equal(await dialog.locator('[data-badge-fill="none"][data-badge-ink="neon-pink"]').first().evaluate(el=>getComputedStyle(el).getPropertyValue("--badge-ink").trim()),"CanvasText");
+     await dialog.getByRole("button",{name:"Reset to automatic",exact:true}).click();await dialog.waitFor({state:"hidden"});assert.equal(await first("select shape from public.project_badges where project_id=$1",[project.id]),undefined);
+     await p.reload();await details.locator('[data-automatic-badge] bdi:visible').getByText("N",{exact:true}).waitFor();await c.close();console.log(width,scheme,"automatic project initial, 13/26/17/25 scroll options, single Unicode glyph, save/reopen/reset PASS");
+   }
+ }else if(projectDetailsFixture){
+  await q("update public.project_members set role='editor',access_level='full_editor' where project_id=$1 and user_id=$2",[project.id,recipient]);
+  for(const [width,scheme] of (process.env.DRASHX_DETAILS_WIDTH?[[Number(process.env.DRASHX_DETAILS_WIDTH),"light"]]:[[320,"dark"],[390,"light"],[768,"dark"],[1280,"dark"]])){
+    await q("update public.projects set title='Review fixture',description='Initial About' where id=$1",[project.id]);
+    const c=await make(owner,width),p=await c.newPage();p.setDefaultTimeout(20000);await p.emulateMedia({colorScheme:scheme});await p.goto(base+"/projects/review-fixture");
+    const details=p.getByRole("region",{name:"Project details",exact:true});await details.waitFor();
+    assert.equal(await details.getByRole("textbox").count(),0);
+    const d=await details.boundingBox(),progress=await p.getByRole("region",{name:"Project progress"}).boundingBox();assert(d&&progress&&d.y<progress.y);
+    assert.equal(await details.getByText("Started",{exact:true}).count(),1);
+    assert.equal(await p.getByRole("region",{name:"Project progress"}).getByText("Started",{exact:true}).count(),0);
+    await details.getByRole("button",{name:"Edit Project name",exact:true}).click();let title=details.getByRole("textbox",{name:"Project name",exact:true});await title.fill("Edited "+width);await title.press("Enter");
+    await details.getByText("Saved.",{exact:true}).waitFor();assert.equal((await first("select title from public.projects where id=$1",[project.id])).title,"Edited "+width);
+    await details.getByRole("button",{name:"Undo Project name change",exact:true}).click();await details.getByText("Restored.",{exact:true}).waitFor();
+    assert.equal((await first("select title from public.projects where id=$1",[project.id])).title,"Review fixture");
+    await details.getByRole("button",{name:"Edit About",exact:true}).click();let about=details.getByRole("textbox",{name:"About",exact:true});await about.fill("Paragraph one\nParagraph two");await q("update public.projects set title='Independent title update' where id=$1",[project.id]);await details.getByRole("heading",{name:"Project details",exact:true}).click();await details.getByText("Saved.",{exact:true}).waitFor();
+    assert.equal((await first("select description from public.projects where id=$1",[project.id])).description,"Paragraph one\nParagraph two");assert.equal((await first("select title from public.projects where id=$1",[project.id])).title,"Independent title update");
+    await details.getByRole("button",{name:"Edit About",exact:true}).click();about=details.getByRole("textbox",{name:"About",exact:true});await about.fill("Cancel this");await about.press("Escape");assert.equal(await details.getByRole("textbox").count(),0);
+    await details.getByRole("button",{name:"Edit Project name",exact:true}).click();title=details.getByRole("textbox",{name:"Project name",exact:true});await title.fill("My draft");await q("update public.projects set title='Concurrent change' where id=$1",[project.id]);await title.press("Enter");await details.getByText("Current value: Concurrent change",{exact:true}).waitFor();assert.equal(await title.inputValue(),"My draft");assert.equal((await first("select title from public.projects where id=$1",[project.id])).title,"Concurrent change");await title.press("Escape");
+    const badge=details.getByRole("button",{name:"Edit project icon",exact:true});await badge.click();const dialog=p.getByRole("dialog",{name:"Project icon",exact:true});await dialog.waitFor();await dialog.getByText("Circle",{exact:true}).click();await dialog.getByRole("button",{name:"Close project icon editor",exact:true}).click();await dialog.waitFor({state:"hidden"});assert.equal((await first("select shape from public.project_badges where project_id=$1",[project.id])).shape,"book");
+    if(width===390){
+      await badge.click();await dialog.getByText("Circle",{exact:true}).click();await dialog.getByRole("button",{name:"Save icon",exact:true}).click();await dialog.waitFor({state:"hidden"});
+      assert.equal((await first("select shape from public.project_badges where project_id=$1",[project.id])).shape,"circle");
+      await badge.click();await dialog.getByRole("button",{name:"Reset to automatic",exact:true}).click();await dialog.waitFor({state:"hidden"});assert.equal(await first("select shape from public.project_badges where project_id=$1",[project.id]),undefined);
+      await q("insert into public.project_badges(project_id,shape,fill,symbol,ink,letter) values($1,'book','teal','letter','forest','R')",[project.id]);
+      const editor=await make(recipient,width),ep=await editor.newPage();await ep.goto(base+"/projects/review-fixture");const ed=ep.getByRole("region",{name:"Project details",exact:true});
+      await ed.getByRole("button",{name:"Edit About",exact:true}).click();let ta=ed.getByRole("textbox",{name:"About",exact:true});await ta.fill("Editor About");await ed.getByRole("button",{name:"Done editing About",exact:true}).click();await ed.getByText("Saved.",{exact:true}).waitFor();assert.equal((await first("select description from public.projects where id=$1",[project.id])).description,"Editor About");assert.equal(await ed.getByRole("button",{name:"Edit project icon",exact:true}).count(),0);
+      await editor.close();
+    }
+    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    await p.getByRole("navigation",{name:"Project details sections"}).getByRole("link",{name:"Settings",exact:true}).click();await p.getByRole("heading",{name:"Settings",exact:true}).waitFor();assert.equal(await p.getByRole("button",{name:"Edit project icon",exact:true}).count(),0);
+    await c.close();
+    const v=await make(viewer,width),vp=await v.newPage();await vp.goto(base+"/projects/review-fixture");await vp.getByRole("region",{name:"Project details",exact:true}).waitFor();assert.equal(await vp.getByRole("button",{name:/Edit Project name|Edit About|Edit project icon/}).count(),0);await v.close();
+    console.log(width,scheme,"identity above progress, edit/undo, multiline About, conflict, icon cancel, viewer permissions PASS");
+  }
+ }else if(singleUseFixture||singleUseDisabledFixture||singleUseLegacyFixture){
+  const route="/projects/unshared-fixture?tab=people";
+  const open=async(id,width,href)=>{const c=await make(id,width),p=await c.newPage();p.setDefaultTimeout(18000);await p.goto(base+href);return{c,p};};
+  if(singleUseDisabledFixture||singleUseLegacyFixture){
+    const t=await open(owner,390,route);await t.p.getByText("Invite collaborators",{exact:true}).click();
+    await t.p.getByRole("textbox",{name:"Username or email",exact:true}).waitFor();
+    assert.equal(await t.p.getByText("Create single-use link",{exact:true}).count(),0);
+    await t.c.close();console.log(singleUseLegacyFixture?"Missing single-use schema: normal invite flow preserved PASS":"Single-use gate off hides creation PASS");
+  }else{
+    for(const [width,scheme] of (process.env.DRASHX_INVITE_WIDTH?[[Number(process.env.DRASHX_INVITE_WIDTH),"dark"]]:[[320,"dark"],[390,"light"],[1280,"dark"]])){
+      const t=await open(owner,width,route),p=t.p;await p.emulateMedia({colorScheme:scheme});
+      await p.getByText("Invite collaborators",{exact:true}).click();
+      const createDisclosure=p.locator("summary").filter({hasText:"Create single-use link"});
+      await createDisclosure.click();
+      const createForm=createDisclosure.locator("..");const role=createForm.getByRole("combobox",{name:"Access level",exact:true});await role.click();await p.getByRole("option",{name:"Consultant",exact:true}).click();
+      await createForm.getByRole("button",{name:"Create single-use link",exact:true}).click();
+      const list=p.getByRole("list",{name:"Single-use invitation links",exact:true});await list.getByRole("button",{name:"Copy invite link for single-use invitation",exact:true}).waitFor();
+      const original=(await serial(()=>actor(owner,()=>q("select * from public.my_single_use_project_invites($1)",[otherProject.id])))).find(x=>x.state==="pending");
+      assert.match(original.token,/^[a-f0-9]{64}$/);assert.equal(original.access_level,"reply_only");
+      const guestContext=await make(null,width),gp=await guestContext.newPage(),guest={c:guestContext,p:gp};gp.setDefaultTimeout(18000);
+      const leaked=[];gp.on("request",r=>{if(r.url().includes(original.token))leaked.push(r.url());});
+      const response=await gp.goto(base+"/join#"+original.token);
+      const headers=await response.allHeaders();assert.equal(headers["referrer-policy"],"no-referrer");assert.match(headers["x-robots-tag"]??"",/noindex/);assert.match(headers["cache-control"]??"",/no-store/);
+      const joinLogin=gp.getByRole("main").getByRole("link",{name:"Log in",exact:true});await joinLogin.waitFor();
+      await gp.waitForURL(url=>url.pathname==="/join"&&!url.hash);
+      assert(!gp.url().includes(original.token));assert.equal(await gp.evaluate(()=>sessionStorage.getItem("drashx:join-token")!==null),true);
+      assert.equal(await joinLogin.getAttribute("href"),"/login?next=%2Fjoin");
+      // Simulate returning from auth in the same browser tab with the
+      // synthetic confirmed-account cookie. No actual sign-in email.
+      await guest.c.addCookies([{name:"sb-127-auth-token",value:session(recipient),url:base}]);
+      await gp.goto(base+"/join");await gp.getByText("Unshared fixture",{exact:true}).waitFor();
+      await gp.getByText(/Consultant · Expires/).waitFor();
+      if(projectCreditInviteFixture){
+        await gp.getByRole("combobox",{name:"Publication credit choice",exact:true}).click();
+        await gp.getByRole("option",{name:"Set my global Profile Credit",exact:true}).click();
+        await gp.getByLabel("Global Credit name",{exact:true}).fill("Synthetic Invite Credit "+width);
+      }
+      const row=list.getByRole("listitem").first();await row.getByText("Change access",{exact:true}).click();
+      const edit=row.getByRole("combobox",{name:"Access level",exact:true});await edit.click();await p.getByRole("option",{name:"Viewer",exact:true}).click();
+      await row.getByRole("button",{name:"Save access",exact:true}).click();await p.getByText("Invitation access updated.",{exact:true}).first().waitFor();
+      const revised=(await serial(()=>actor(owner,()=>q("select * from public.my_single_use_project_invites($1)",[otherProject.id])))).find(x=>x.id===original.id);
+      assert.equal(revised.token,original.token);assert.equal(revised.access_revision,1);
+      await gp.getByRole("button",{name:"Accept invitation",exact:true}).click();
+      await gp.getByText(/The invitation (?:or credit choice )?changed or could not be accepted/).waitFor();await gp.getByText(/Viewer · Expires/).waitFor();
+      assert.equal((await serial(()=>first("select count(*)::int n from public.project_members where project_id=$1 and user_id=$2",[otherProject.id,recipient]))).n,0);
+      if(process.env.DRASHX_SINGLE_USE_SHOT&&width===390)await gp.screenshot({path:process.env.DRASHX_SINGLE_USE_SHOT});
+      await gp.getByRole("button",{name:"Accept invitation",exact:true}).click();await gp.waitForURL(url=>url.pathname==="/projects/unshared-fixture");
+      assert.equal((await serial(()=>first("select access_level from public.project_members where project_id=$1 and user_id=$2",[otherProject.id,recipient]))).access_level,"read_only");
+      if(projectCreditInviteFixture){
+        const savedChoice=await serial(()=>first("select mode,credit from private.project_credit_choices where user_id=$1 and project_id=$2",[recipient,otherProject.id]));
+        const global=await serial(()=>first("select credit from private.publication_credit_settings where user_id=$1",[recipient]));
+        assert.equal(savedChoice.mode,"global");assert.equal(global.credit,"Synthetic Invite Credit "+width);
+      }
+      assert.equal(await gp.evaluate(()=>sessionStorage.getItem("drashx:join-token")),null);assert.deepEqual(leaked,[]);
+      const replay=await open(viewer,width,"/join#"+original.token);await replay.p.getByText(/This invitation is unavailable/).waitFor();
+      assert.equal((await serial(()=>first("select count(*)::int n from public.project_members where project_id=$1 and user_id=$2",[otherProject.id,viewer]))).n,0);await replay.c.close();
+      await p.goto(base+route);await p.getByText("Invite collaborators",{exact:true}).click();
+      assert.equal(await p.getByRole("button",{name:"Copy invite link for single-use invitation",exact:true}).count(),0);
+      await p.locator("summary").filter({hasText:"Create single-use link"}).click();
+      await p.getByRole("button",{name:"Create single-use link",exact:true}).click();
+      await p.getByRole("button",{name:"Revoke single-use link",exact:true}).waitFor();
+      const pending=(await serial(()=>actor(owner,()=>q("select * from public.my_single_use_project_invites($1)",[otherProject.id])))).find(x=>x.state==="pending");
+      await p.getByRole("button",{name:"Revoke single-use link",exact:true}).click();await p.getByText("Invite revoked.",{exact:true}).first().waitFor();
+      const revoked=await open(viewer,width,"/join#"+pending.token);await revoked.p.getByText(/This invitation is unavailable/).waitFor();await revoked.c.close();
+      assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      await guest.c.close();await t.c.close();await serial(()=>q("delete from public.project_members where project_id=$1 and user_id=$2",[otherProject.id,recipient]));
+      console.log(width,scheme,"single-use fragment, guest sign-in, role revision, explicit accept, replay/revoke and token cleanup PASS");
+    }
+  }
+
+ }else if(pendingAccessFixture||pendingAccessDisabledFixture||pendingAccessLegacyFixture){
+  const route="/projects/unshared-fixture?tab=people",mail=users.get(viewer).email;
+  const handle=(await serial(()=>actor(recipient,()=>first("select public.my_username_status() data")))).data.handle;
+  const open=async(id,width,href)=>{const c=await make(id,width),p=await c.newPage();p.setDefaultTimeout(18000);await p.goto(base+href);return{c,p};};
+  if(pendingAccessDisabledFixture||pendingAccessLegacyFixture){
+    const t=await open(owner,390,route);await t.p.getByText("Invite collaborators",{exact:true}).click();
+    await t.p.getByRole("textbox",{name:"Username or email",exact:true}).fill(mail);
+    await t.p.getByRole("button",{name:"Create link",exact:true}).click();
+    await t.p.getByRole("button",{name:"Copy invite link for "+mail}).waitFor();
+    assert.equal(await t.p.getByText("Change access",{exact:true}).count(),0);
+    await t.c.close();console.log(pendingAccessLegacyFixture?"Missing pending-access schema: direct invitations remain intact PASS":"Pending-access gate off hides edits PASS");
+  }else{
+    for(const [width,scheme] of (process.env.DRASHX_INVITE_WIDTH?[[Number(process.env.DRASHX_INVITE_WIDTH),"dark"]]:[[320,"dark"],[390,"light"],[1280,"dark"]])){
+      const t=await open(owner,width,route),p=t.p;await p.emulateMedia({colorScheme:scheme});await p.getByText("Invite collaborators",{exact:true}).click();
+      await p.getByRole("textbox",{name:"Username or email",exact:true}).fill(mail);await p.getByRole("button",{name:"Create link",exact:true}).click();
+      await p.getByRole("button",{name:"Copy invite link for "+mail}).waitFor();
+      const original=await serial(()=>first("select id,token,expires_at,access_level,access_revision from public.project_invites where project_id=$1 and email=$2 and accepted_at is null and declined_at is null",[otherProject.id,mail]));
+      assert.equal(original.access_level,"full_editor");assert.equal(original.access_revision,0);
+      const stale=await open(viewer,width,"/invite/"+original.token);
+      await stale.p.getByText(/Editor · Expires/).waitFor();
+      const emailRow=p.getByRole("list",{name:"Pending invitations",exact:true}).getByRole("listitem").filter({hasText:mail});
+      await emailRow.getByText("Change access",{exact:true}).click();
+      const edit= emailRow.getByRole("combobox",{name:"Access level",exact:true});await edit.waitFor();
+      assert.equal(await edit.getAttribute("data-value"),"full_editor");
+      await edit.click();await p.getByRole("option",{name:"Consultant",exact:true}).click();
+      if(process.env.DRASHX_PENDING_ACCESS_SHOT&&width===390)await emailRow.screenshot({path:process.env.DRASHX_PENDING_ACCESS_SHOT});
+      await emailRow.getByRole("button",{name:"Save access",exact:true}).click();
+      await p.getByText("Invitation access updated.",{exact:true}).first().waitFor();
+      const revised=await serial(()=>first("select id,token,expires_at,access_level,access_revision from public.project_invites where id=$1",[original.id]));
+      assert.equal(revised.token,original.token);assert.equal(String(revised.expires_at),String(original.expires_at));assert.equal(revised.access_level,"reply_only");assert.equal(revised.access_revision,1);
+      // The recipient saw Editor before this change and cannot accept a
+      // stale role snapshot. They can review the updated Consultant invite.
+      await stale.p.getByRole("button",{name:"Accept invitation",exact:true}).click();
+      await stale.p.waitForURL(url=>url.pathname==="/projects"&&url.searchParams.get("inviteResponse")==="unavailable");
+      assert.equal((await serial(()=>first("select count(*)::int n from public.project_members where project_id=$1 and user_id=$2",[otherProject.id,viewer]))).n,0);
+      const inbox=stale.p.getByRole("region",{name:/Project invitations/});await inbox.getByText(/Consultant · Expires/).waitFor();
+      if(projectCreditInviteFixture){await inbox.getByText("How should your name appear in books?",{exact:true}).waitFor();}
+      await inbox.getByRole("button",{name:"Accept invitation",exact:true}).click();await stale.p.waitForURL(url=>url.pathname==="/projects/unshared-fixture");
+      assert.equal((await serial(()=>first("select access_level from public.project_members where project_id=$1 and user_id=$2",[otherProject.id,viewer]))).access_level,"reply_only");
+      if(projectCreditInviteFixture)assert.equal((await serial(()=>first("select mode from private.project_credit_choices where user_id=$1 and project_id=$2",[viewer,otherProject.id]))).mode,"withhold");
+      await p.goto(base+route);await p.getByText("Invite collaborators",{exact:true}).click();
+      await p.getByRole("textbox",{name:"Username or email",exact:true}).fill(handle);await p.getByRole("button",{name:"Send invite",exact:true}).click();
+      await p.getByText("Invitation requested.",{exact:false}).waitFor();
+      const uRow=p.getByRole("list",{name:"Requested username invitations",exact:true}).getByRole("listitem").filter({hasText:"@"+handle});
+      await uRow.getByText("Change access",{exact:true}).click();const uEdit=uRow.getByRole("combobox",{name:"Access level",exact:true});await uEdit.click();await p.getByRole("option",{name:"Custom",exact:true}).click();
+      await uRow.getByRole("checkbox",{name:"Add replies",exact:true}).check();await uRow.getByRole("button",{name:"Save access",exact:true}).click();await p.getByText("Invitation access updated.",{exact:true}).first().waitFor();
+      if(projectCreditInviteFixture)await serial(()=>q("update auth.users set raw_app_meta_data=$1 where id=$2",[JSON.stringify({drashx_author_pro_until:"2099-01-01T00:00:00Z"}),recipient]));
+      const receiver=await open(recipient,width,"/projects");const ri=receiver.p.getByRole("region",{name:/Project invitations/});await ri.getByText("Add replies",{exact:true}).waitFor();
+      if(projectCreditInviteFixture){await ri.getByRole("combobox",{name:"Publication credit choice",exact:true}).click();await receiver.p.getByRole("option",{name:"Set a Credit for this project only",exact:true}).click();await ri.getByLabel("Project-only Credit name",{exact:true}).fill("Project Pen "+width);}
+      await ri.getByRole("button",{name:"Accept invitation",exact:true}).click();await receiver.p.waitForURL(url=>url.pathname==="/projects/unshared-fixture");
+      assert.deepEqual(await serial(()=>first("select access_level,permissions from public.project_members where project_id=$1 and user_id=$2",[otherProject.id,recipient])),{access_level:"custom",permissions:["add_replies"]});
+      if(projectCreditInviteFixture){
+        const saved=await serial(()=>first("select mode,credit from private.project_credit_choices where user_id=$1 and project_id=$2",[recipient,otherProject.id]));assert.deepEqual(saved,{mode:"custom",credit:"Project Pen "+width});
+        await receiver.p.goto(base+"/profile");const section=receiver.p.getByRole("region",{name:"Per-project Credit"});await section.getByText("Unshared fixture",{exact:true}).click();
+        const input=section.getByLabel("Project Credit",{exact:true});await input.fill("Updated Pen "+width);await section.getByRole("button",{name:"Save project Credit",exact:true}).click();await receiver.p.waitForURL(/projectCreditSaved=1/);
+        assert.equal((await serial(()=>first("select credit from private.project_credit_choices where user_id=$1 and project_id=$2",[recipient,otherProject.id]))).credit,"Updated Pen "+width);
+        await serial(()=>q("update auth.users set raw_app_meta_data='{}'::jsonb where id=$1",[recipient]));
+        await receiver.p.goto(base+"/profile");await section.getByText("Unshared fixture",{exact:true}).click();assert(await input.isEditable()===false);assert.equal(await input.inputValue(),"Updated Pen "+width);
+        await section.getByRole("combobox",{name:"Publication credit for Unshared fixture"}).click();await receiver.p.getByRole("option",{name:"Withhold publication credit"}).click();await section.getByRole("button",{name:"Save project Credit",exact:true}).click();await receiver.p.waitForURL(/projectCreditSaved=1/);
+        assert.equal((await serial(()=>first("select mode from private.project_credit_choices where user_id=$1 and project_id=$2",[recipient,otherProject.id]))).mode,"withhold");
+      }
+      assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      await stale.c.close();await receiver.c.close();await t.c.close();
+      await serial(()=>q("delete from public.project_members where project_id=$1 and user_id=any($2::uuid[])",[otherProject.id,[recipient,viewer]]));
+      console.log(width,scheme,"pending email and username access edit, stable token/expiry, stale recipient rejection and updated role acceptance PASS");
+    }
+  }
+
+ }else if(directInviteFixture||directInviteDisabledFixture||directInviteLegacyFixture){
+  const route="/projects/unshared-fixture?tab=people";
+  const open=async(id,width,href)=>{const c=await make(id,width),p=await c.newPage();p.setDefaultTimeout(18000);await p.goto(base+href);return{c,p};};
+  if(directInviteDisabledFixture||directInviteLegacyFixture){
+    const t=await open(owner,390,route);await t.p.getByText("Invite collaborators",{exact:true}).click();
+    await t.p.getByRole("textbox",{name:"Email",exact:true}).fill("fallback@example.invalid");
+    assert.equal(await t.p.getByRole("textbox",{name:"Username or email"}).count(),0);
+    await t.p.getByRole("button",{name:"Create link",exact:true}).click();
+    await t.p.getByRole("button",{name:"Copy invite link for fallback@example.invalid"}).waitFor();
+    await t.c.close();console.log(directInviteLegacyFixture?"Missing direct-invite schema: old manual link creation passes":"Direct-invite gate off: old manual link creation passes");
+  }else{
+    const username=(await serial(()=>actor(recipient,()=>first("select public.my_username_status() data")))).data.handle;
+    const mail=users.get(viewer).email;
+    for(const [width,scheme] of (process.env.DRASHX_INVITE_WIDTH?[[Number(process.env.DRASHX_INVITE_WIDTH),"dark"]]:[[320,"dark"],[390,"light"],[1280,"dark"]])){
+      const t=await open(owner,width,route),p=t.p;await p.emulateMedia({colorScheme:scheme});
+      await p.getByText("Invite collaborators",{exact:true}).click();
+      let identity=p.getByRole("textbox",{name:"Username or email",exact:true});
+      await identity.fill("@"+username);assert.equal(await p.getByRole("button",{name:"Create link",exact:true}).count(),0);
+      const access=p.getByRole("combobox",{name:"Access level",exact:true});
+      await access.click();await p.getByRole("option",{name:"Consultant",exact:true}).click();
+      if(process.env.DRASHX_DIRECT_INVITE_OWNER_SHOT&&width===390)await p.screenshot({path:process.env.DRASHX_DIRECT_INVITE_OWNER_SHOT});
+      await p.getByRole("button",{name:"Send invite",exact:true}).click();await p.getByText("Invitation requested.",{exact:false}).waitFor();
+      const requested=p.getByRole("list",{name:"Requested username invitations"});
+      await requested.getByText("@"+username,{exact:true}).waitFor();
+      assert.equal((await serial(()=>first("select count(*)::int n from public.project_members where project_id=$1 and user_id=$2",[otherProject.id,recipient]))).n,0);
+      // Recipient's new project isn't their active project. The single
+      // project menu has a separate invitations count and opens the inbox.
+      if(width===390)await serial(()=>q("delete from public.project_members where project_id=$1 and user_id=$2",[project.id,recipient]));
+      const received=await open(recipient,width,"/projects");
+      const rp=received.p,section=rp.getByRole("region",{name:/Project invitations/});
+      await section.getByText("Unshared fixture",{exact:true}).waitFor();
+      const navigation=width===390?rp.getByRole("link",{name:/Project invitations, 1 pending/}).first():rp.getByRole("button",{name:/pending project invitations/}).first();
+      await navigation.waitFor();
+      if(width!==390){await navigation.click();await rp.getByRole("link",{name:/Project invitations/}).first().click();await section.getByText("Unshared fixture",{exact:true}).waitFor();}
+      if(process.env.DRASHX_DIRECT_INVITE_SHOT&&width===390)await rp.screenshot({path:process.env.DRASHX_DIRECT_INVITE_SHOT});
+      await section.getByRole("button",{name:"Accept invitation",exact:true}).click();
+      await rp.waitForURL(url=>url.pathname==="/projects/unshared-fixture");
+      assert.equal((await serial(()=>first("select access_level from public.project_members where project_id=$1 and user_id=$2",[otherProject.id,recipient]))).access_level,"reply_only");
+      await p.goto(base+route);await p.getByText("Invite collaborators",{exact:true}).click();
+      await p.locator("#project-people").getByText("@"+username,{exact:false}).first().waitFor();assert.equal(await p.getByRole("list",{name:"Requested username invitations"}).count(),0);
+      identity=p.getByRole("textbox",{name:"Username or email",exact:true});await identity.fill("not-found-"+width);await p.getByRole("button",{name:"Send invite",exact:true}).click();
+      await p.getByText("Invitation requested.",{exact:false}).waitFor();await p.getByText("@not-found-"+width,{exact:true}).waitFor();
+      await p.getByRole("button",{name:"Revoke invitation for @not-found-"+width}).click();await p.getByText("Invite revoked.",{exact:true}).first().waitFor();
+      await p.getByRole("textbox",{name:"Username or email",exact:true}).fill(mail);
+      await p.getByRole("button",{name:"Create link",exact:true}).waitFor();
+      await p.getByRole("button",{name:"Send invite",exact:true}).click();
+      await p.getByText("Email delivery is not confirmed.",{exact:false}).waitFor();
+      const copy=p.getByRole("button",{name:"Copy invite link for "+mail});await copy.waitFor();
+      const row=await serial(()=>first("select id,token,access_level,requires_confirmation from public.project_invites where project_id=$1 and email=$2 and accepted_at is null and declined_at is null",[otherProject.id,mail]));
+      assert(row.requires_confirmation);assert.equal(row.access_level,"full_editor");
+      const guest=await open(null,width,"/invite/"+row.token);await guest.p.getByRole("link",{name:"Log in",exact:true}).first().waitFor();await guest.c.close();
+      const wrong=await open(recipient,width,"/invite/"+row.token);await wrong.p.getByText("This invite could not be accepted.",{exact:false}).waitFor();await wrong.c.close();
+      const confirmed=await open(viewer,width,"/invite/"+row.token);const cp=confirmed.p;
+      await cp.getByRole("button",{name:"Accept invitation",exact:true}).waitFor();
+      assert.equal((await serial(()=>first("select count(*)::int n from public.project_members where project_id=$1 and user_id=$2",[otherProject.id,viewer]))).n,0);
+      if(width===320){await cp.getByRole("button",{name:"Decline",exact:true}).click();await cp.waitForURL(url=>url.pathname==="/projects");await cp.getByText("Invitation declined.",{exact:true}).waitFor();}
+      else {await cp.getByRole("button",{name:"Accept invitation",exact:true}).click();await cp.waitForURL(url=>url.pathname==="/projects/unshared-fixture");assert.equal((await serial(()=>first("select access_level from public.project_members where project_id=$1 and user_id=$2",[otherProject.id,viewer]))).access_level,"full_editor");}
+      assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      await confirmed.c.close();await received.c.close();await t.c.close();
+      await serial(()=>q("delete from public.project_members where project_id=$1 and user_id=any($2::uuid[])",[otherProject.id,[recipient,viewer]]));
+      if(width===390)await serial(()=>q("insert into public.project_members(project_id,user_id,role,access_level) values($1,$2,'viewer','reply_only') on conflict do nothing",[project.id,recipient]));
+      console.log(width,scheme,"username request, private notification/menu, explicit accept, non-enumerating unknown/revoke, email fallback, guest/wrong account and consent PASS");
+    }
+  }
+
+ }else if(importPreviewFixture){
+  await q("update private.project_import_controls set preview_enabled=true,commit_enabled=$1",[importCommitFixture]);
+  const verse2=await first("insert into public.verses(chapter_id,number,osis_id,original_text) values($1,2,'Gen.1.2','והארץ') returning id",[chapter.id]);
+  await q("insert into public.verse_translations(verse_id,translation_id,body) values($1,$2,'Original fixture translation')",[verse2.id,translation.id]);
+  await q("insert into public.project_verse_translations(project_id,verse_id,body,base_translation_id,updated_by,is_edited) values($1,$2,'Protected existing translation',$3,$4,true)",[project.id,verse.id,translation.id,recipient]);
+  await q("insert into public.project_verse_translation_footnotes(project_id,verse_id,sort_order,body) values($1,$2,1,'Existing footnote')",[project.id,verse.id]);
+  const before=(await first("select count(*) n from public.commentaries where project_id=$1",[project.id])).n;
+  const commentHeader="book_osis,chapter,verse,end_verse,title,commentary,kind,sort_order,source_id";
+  const translationHeader="book_osis,chapter,verse,translation,language,source_id";
+  const csv=(text)=>({name:"fixture.csv",mimeType:"text/csv",buffer:Buffer.from(text)});
+  const route=base+"/projects/review-fixture/import";
+  for(const [width,scheme] of (process.env.DRASHX_IMPORT_WIDTH?[[Number(process.env.DRASHX_IMPORT_WIDTH),"dark"]]:[[320,"light"],[390,"dark"],[768,"dark"],[1280,"light"]])){
+   const c=await make(owner,width),p=await c.newPage();p.setDefaultTimeout(20000);await p.emulateMedia({colorScheme:scheme});
+   await p.goto(base+"/projects/review-fixture?tab=settings");await p.getByRole("link",{name:/Import commentary or translation/}).click();await p.getByRole("heading",{name:"Import preview"}).waitFor();
+   const template=await p.request.get(base+"/templates/commentary-v1.csv");assert.equal(await template.text(),await readFile("docs/templates/commentary-v1.csv","utf8"));
+   await p.getByLabel("CSV file",{exact:true}).setInputFiles(csv(commentHeader+'\nGen,1,1,,  Fixture commentary  ,A private commentary.,note,,known\nGen,1,2,,New note,"<script>literal</script> אֵל",lemma,,new'));
+   await p.getByRole("button",{name:"Review file"}).click();await p.getByText("Preview only. No writing has been changed.",{exact:true}).waitFor();await p.getByText("Duplicate — skip",{exact:true}).waitFor();await p.getByText("Ready to append",{exact:true}).waitFor();if(!importCommitFixture)assert.equal(await p.getByRole("button",{name:/Import 1 ready/}).count(),0);await p.getByText("View text",{exact:true}).last().click();await p.getByText("<script>literal</script> אֵל",{exact:true}).waitFor();
+   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+   if(importCommitFixture){
+     if(width===390){
+       const later=(await first("insert into public.commentaries(project_id,verse_id,author_id,sort_order,kind,title,body) values($1,$2,$3,0,'lemma','New note','<script>literal</script> אֵל') returning id",[project.id,verse2.id,recipient])).id;
+       await p.getByRole("button",{name:"Import 1 ready row",exact:true}).click();await p.getByRole("button",{name:"Confirm import",exact:true}).click();
+       await p.getByText("The file or project changed. Review it again before importing. No new writing was changed.",{exact:true}).waitFor();
+       assert.equal(Number((await first("select count(*) n from public.commentaries where project_id=$1",[project.id])).n),Number(before)+1);
+       await q("delete from public.commentaries where id=$1",[later]);
+       await p.getByRole("button",{name:"Review file"}).click();await p.getByText("Ready to append",{exact:true}).waitFor();
+     }
+     await p.getByRole("button",{name:"Import 1 ready row",exact:true}).click();
+     await p.getByRole("button",{name:"Confirm import",exact:true}).click();
+     await p.getByText("Imported 1 row.",{exact:true}).waitFor();
+     const added=await first("select body,author_id from public.commentaries where project_id=$1 and verse_id=$2",[project.id,verse2.id]);assert.equal(added.body,"<script>literal</script> אֵל");assert.equal(added.author_id,owner);await p.reload();await p.getByText("Imported 1 row.",{exact:true}).waitFor();
+     await p.getByRole("button",{name:"Undo import",exact:true}).click();await p.getByText("Undid 1 row.",{exact:true}).waitFor();assert.equal(await first("select id from public.commentaries where project_id=$1 and verse_id=$2",[project.id,verse2.id]),undefined);
+   }
+   await p.getByRole("button",{name:"Translation",exact:true}).click();
+   await p.getByLabel("CSV file",{exact:true}).setInputFiles(csv(translationHeader+"\nGen,1,1,Do not replace,en,protected\nGen,1,2,New translation,en,new"));
+   await p.getByRole("button",{name:"Review file"}).click();await p.getByText("Protected translation — skip",{exact:true}).waitFor();await p.getByText("Ready for a new edit",{exact:true}).waitFor();
+   if(importCommitFixture){
+     await p.getByRole("button",{name:"Import 1 ready row",exact:true}).click();await p.getByRole("button",{name:"Confirm import",exact:true}).click();await p.getByText("Imported 1 row.",{exact:true}).waitFor();
+     assert.equal((await first("select body from public.project_verse_translations where project_id=$1 and verse_id=$2",[project.id,verse2.id])).body,"New translation");
+     await p.getByRole("button",{name:"Undo import",exact:true}).click();await p.getByText("Undid 1 row.",{exact:true}).waitFor();
+     assert.equal(await first("select body from public.project_verse_translations where project_id=$1 and verse_id=$2",[project.id,verse2.id]),undefined);
+   }
+   await p.getByLabel("CSV file",{exact:true}).setInputFiles(csv(translationHeader+"\nGen,1,999,Missing verse,en,bad"));
+   await p.getByRole("button",{name:"Review file"}).click();await p.getByText("Line 2 · Needs correction",{exact:true}).waitFor();const download=p.waitForEvent("download");await p.getByRole("button",{name:"Error report"}).click();assert.equal((await download).suggestedFilename(),"drashx-import-errors.csv");
+   assert.equal(Number((await first("select count(*) n from public.commentaries where project_id=$1",[project.id])).n),Number(before));assert.equal((await first("select body from public.project_verse_translations where project_id=$1 and verse_id=$2",[project.id,verse.id])).body,"Protected existing translation");
+   await c.close();console.log(width,scheme,importCommitFixture?"project import atomic append/create, protected rows, Undo, literal HTML and errors PASS":"project import upload/read-only review, duplicates, protected existing text, literal HTML, errors/download PASS");
+  }
+  const vc=await make(viewer,390),vp=await vc.newPage();await vp.goto(base+"/projects/review-fixture?tab=settings");assert.equal(await vp.getByRole("link",{name:/Import commentary or translation/}).count(),0);const denied=await vp.request.post(route+"/preview?kind=commentary&numbering=hebrew",{data:commentHeader+"\nGen,1,1,,,body,lemma,,forged",headers:{"Content-Type":"application/octet-stream"}});assert.equal(denied.status(),403);if(importCommitFixture){const deniedWrite=await vp.request.post(route+"/apply?kind=commentary&numbering=hebrew",{data:commentHeader+"\nGen,1,1,,,body,lemma,,forged",headers:{"Content-Type":"application/octet-stream","x-import-request":"00000000-0000-4000-8000-000000000001","x-import-review":"a".repeat(64)}});assert.equal(deniedWrite.status(),403);}await vc.close();
+
+ }else if(publicProjectFixture){
+  const ownerRoute=base+"/projects/review-fixture";
+  const open=async(id,width,scheme,href)=>{const c=await make(id,width),p=await c.newPage();p.setDefaultTimeout(20000);await p.emulateMedia({colorScheme:scheme});await p.goto(href);return{c,p};};
+  const hidden=t=>t.p.getByRole("heading",{name:"We couldn’t find that page",exact:true});
+    const before=await open(owner,390,"light",ownerRoute);assert.equal(await before.p.getByRole("heading",{name:/Project visibility:/}).count(),0);await before.c.close();
+    await q("update private.project_publication_controls set enabled=true");
+    await q("update public.project_members set role='editor',access_level='full_editor' where project_id=$1 and user_id=$2",[project.id,recipient]);
+    let originalId;
+    for(const [width,scheme] of [[320,"dark"],[390,"light"],[768,"dark"],[1280,"dark"]]){
+      const title="Public fixture "+width,about="Approved About "+width+" <script>not executable</script>";
+      await q("update public.projects set title=$1,description=$2 where id=$3",[title,about,project.id]);
+      const t=await open(owner,width,scheme,ownerRoute),p=t.p;const section=p.getByRole("region",{name:"Project visibility: Hidden",exact:true});await section.waitFor();
+      const publish=section.getByRole("button",{name:"Make public",exact:true});await publish.waitFor();
+      await publish.click();assert.equal(await section.getByRole("checkbox").isChecked(),false);assert.equal((await serial(()=>first("select coalesce((select published from private.project_publications where project_id=$1),false) published",[project.id]))).published,false);
+      await section.getByRole("checkbox",{name:/I approve making these reviewed details public/}).check();await publish.click();await p.getByRole("heading",{name:"Project visibility: Public",exact:true}).waitFor();
+      const data=await serial(()=>first("select public_id,title,about,badge from private.project_publications where project_id=$1",[project.id]));
+      if(originalId)assert.equal(data.public_id,originalId);else originalId=data.public_id;
+      const path="/published-projects/"+data.public_id,href=base+path;
+      const publicSection=p.getByRole("region",{name:"Project visibility: Public",exact:true});
+      const link=publicSection.getByRole("link",{name:/published-projects/});assert((await link.getAttribute("href")).endsWith(path));
+      assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+      await p.evaluate(()=>{Object.defineProperty(navigator,"clipboard",{configurable:true,value:{writeText:async value=>{window.__publicClipboard=value;}}});Object.defineProperty(navigator,"share",{configurable:true,value:async value=>{window.__publicShare=value;}});});
+      await publicSection.getByRole("button",{name:"Copy link",exact:true}).click();await publicSection.getByText("Public link copied.",{exact:true}).waitFor();
+      assert((await p.evaluate(()=>window.__publicClipboard)).endsWith(path));await publicSection.getByRole("button",{name:"Share",exact:true}).click();assert.equal((await p.evaluate(()=>window.__publicShare)).title,title);
+      const guest=await open(null,width,scheme,href);await guest.p.getByRole("heading",{name:title,exact:true}).waitFor();await guest.p.getByText(about,{exact:true}).waitFor();assert.equal(await guest.p.locator('script').filter({hasText:"not executable"}).count()===0||await guest.p.evaluate(()=>document.querySelector("main script")===null),true);
+      const response=await fetch(href,{headers:{"User-Agent":"Twitterbot"}}),html=await response.text();assert.equal(response.status,200);assert.match(response.headers.get("cache-control")??"",/no-store/);assert(html.includes("og:title")&&html.includes(title)&&html.includes("Approved About"));assert(!html.includes("A private commentary.")&&!html.includes("fixture-0@example.test"));
+      const e=await open(recipient,width,scheme,ownerRoute);assert.equal(await e.p.getByRole("heading",{name:/Project visibility:/}).count(),0);await e.c.close();
+      const v=await open(viewer,width,scheme,ownerRoute);assert.equal(await v.p.getByRole("heading",{name:/Project visibility:/}).count(),0);await v.c.close();
+      await q("update public.projects set description='UNPUBLISHED PRIVATE EDIT' where id=$1",[project.id]);await guest.p.reload();await guest.p.getByText(about,{exact:true}).waitFor();assert.equal(await guest.p.getByText("UNPUBLISHED PRIVATE EDIT",{exact:true}).count(),0);
+      await p.reload();await p.getByRole("button",{name:"Update public page",exact:true}).waitFor();
+      await p.getByRole("button",{name:"Make hidden",exact:true}).click();await p.getByRole("heading",{name:"Project visibility: Hidden",exact:true}).waitFor();assert.equal(await p.getByRole("link",{name:/published-projects/}).count(),0);
+      await guest.p.reload();await hidden(guest).waitFor();assert.equal(await guest.p.getByText(about,{exact:true}).count(),0);
+      const invisible=await fetch(href,{headers:{"User-Agent":"Twitterbot"}}),body=await invisible.text();
+      assert([404,200].includes(invisible.status));assert.match(body,/noindex/);assert(!body.includes(title)&&!body.includes("Approved About")&&!body.includes("UNPUBLISHED PRIVATE EDIT"));
+      await guest.c.close();await t.c.close();console.log(width,scheme,"owner-only publication consent, anon public snapshot/metadata, copy/share, private edits and hide/republish ID PASS");
+    }
+
+ }else if(wordContributionFixture){
+  const dormant=await make(owner,390),dp=await dormant.newPage();await dp.goto(base+"/projects/review-fixture?tab=people");await dp.getByRole("heading",{name:"People",exact:true}).waitFor();assert.equal(await dp.getByRole("region",{name:"Project word contributions"}).count(),0);await dormant.close();
+  await q("update private.project_word_contribution_controls set enabled=true");
+  await q("update public.commentaries set title='One',body='Two three',body_doc=null where id=$1",[commentary.id]);
+  await q("update public.profiles set collaboration_name='Owner Writer' where id=$1",[owner]);
+  await q("update public.profiles set collaboration_name='Member Writer' where id=$1",[recipient]);
+  await q("insert into public.chapter_intro_articles(project_id,scope,title,body) values($1,'project','Four','five six'),($1,'project','Legacy','words')",[project.id]);
+  await q("insert into public.project_verse_translations(project_id,verse_id,body,base_translation_id,updated_by,is_edited) values($1,$2,'In the beginning God made.',$3,$4,true)",[project.id,verse.id,translation.id,owner]);
+  for(const [width,scheme] of [[320,"light"],[390,"dark"],[768,"light"],[1280,"light"]]){
+   const c=await make(owner,width),p=await c.newPage();p.setDefaultTimeout(20000);await p.emulateMedia({colorScheme:scheme});await p.goto(base+"/projects/review-fixture?tab=people");
+   const legend=p.getByRole("region",{name:"Project word contributions"});await legend.getByText(/8 words in current saved/).waitFor();await legend.getByText("Unassigned writing").waitFor();
+   const ownerRow=p.locator("#project-people > ul > li").filter({has:p.getByText("Owner Writer",{exact:true})}),memberRow=p.locator("#project-people > ul > li").filter({has:p.getByText("Member Writer",{exact:true})});
+   await ownerRow.getByText("Writing 38%",{exact:false}).waitFor();await memberRow.getByText("Writing no recorded words",{exact:false}).waitFor();
+   await ownerRow.getByText(/Translation changes 100%/).waitFor();await ownerRow.getByText("Contribution breakdown",{exact:true}).click();
+   await ownerRow.getByRole("list",{name:"Word contribution breakdown"}).getByText("3 / 3 · 100%").waitFor();await ownerRow.getByText("Not attributed",{exact:true}).waitFor();await ownerRow.getByRole("list",{name:"Contribution counts"}).waitFor();
+   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+   await c.close();console.log(width,scheme,"word shares, unknown author, separate translation and expandable breakdown PASS");
+  }
+  const c=await make(recipient,390),p=await c.newPage();await p.goto(base+"/projects/review-fixture?tab=people");await p.getByRole("region",{name:"Project word contributions"}).waitFor();await c.close();
+ }else if(identityCardFixture){
+  await q("update public.profiles set collaboration_name='Chosen Writer' where id=$1",[owner]);
+  await q("update private.reply_thread_controls set enabled=true");
+  const article=await first("insert into public.chapter_intro_articles(project_id,scope,chapter_id,title,body) values($1,'chapter',$2,'Identity article','Fixture text') returning id",[project.id,chapter.id]);
+  await q("insert into public.chapter_intro_notes(article_id,author_id,body) values($1,$2,'Fixture article discussion')",[article.id,owner]);
+  await q("update public.profiles set collaboration_name='Chosen Reviewer' where id=$1",[recipient]);
+  const recipientHandle=(await first("select handle from private.usernames where user_id=$1",[recipient])).handle;
+  const reply=await first("insert into public.project_commentary_discussions(commentary_id,author_id,body) values($1,$2,'Identity review fixture') returning id",[commentary.id,recipient]);
+  const handle=(await first("select handle from private.usernames where user_id=$1",[owner])).handle;
+  await q("update public.chapter_intro_notes set body=$1 where article_id=$2",["Fixture discussion @"+recipientHandle,article.id]);
+  for(const [width,scheme] of (process.env.DRASHX_IDENTITY_CARD_SEARCH_ONLY==="1"?[]:process.env.DRASHX_IDENTITY_CARD_MENTION_ONLY==="1"?[[390,"dark"]]:[[320,"light"],[390,"dark"],[768,"light"],[1280,"light"]])){
+   const c=await make(recipient,width),p=await c.newPage();p.setDefaultTimeout(20000);await p.emulateMedia({colorScheme:scheme});
+   await p.goto(base+"/projects/review-fixture?tab=people");
+   const trigger=p.getByRole("button",{name:"Open profile card for @"+handle,exact:true});await trigger.waitFor();if(width<768)await trigger.tap();else await trigger.press("Enter");
+   const card=p.getByRole("dialog",{name:"Profile card"});await card.getByText("Chosen Writer",{exact:true}).waitFor();await card.getByText("1 shared project",{exact:true}).waitFor();
+   assert.equal(await card.getByText(names[0],{exact:true}).count(),0);assert.equal(await card.getByRole("link",{name:"View profile"}).count(),0);
+   const rect=await card.boundingBox();assert(rect.x>=0&&rect.x+rect.width<=width+1&&rect.y>=0&&rect.y+rect.height<=861);
+   await card.getByRole("button",{name:"Follow",exact:true}).click();await card.getByRole("button",{name:"Unfollow",exact:true}).waitFor();await card.getByRole("button",{name:"Unfollow",exact:true}).click();await card.getByRole("button",{name:"Follow",exact:true}).waitFor();
+   await card.getByRole("button",{name:"More profile actions"}).click();await card.getByRole("button",{name:"Block",exact:true}).click();const confirmation=p.getByRole("dialog",{name:"Block @"+handle+"?"});await confirmation.waitFor();await p.keyboard.press("Escape");await confirmation.waitFor({state:"hidden"});assert(await card.isVisible());assert(await card.getByRole("button",{name:"Block",exact:true}).evaluate(el=>el===document.activeElement));await p.keyboard.press("Escape");await card.waitFor({state:"hidden"});assert(await trigger.evaluate(el=>el===document.activeElement));
+   await trigger.click();await card.getByText("Chosen Writer",{exact:true}).waitFor();await p.mouse.click(2,2);await card.waitFor({state:"hidden"});
+   if(width===390){await trigger.click();await card.getByRole("button",{name:"More profile actions"}).click();await card.getByRole("button",{name:"Block",exact:true}).click();await confirmation.getByRole("button",{name:"Block account",exact:true}).click();await card.getByText("Blocked",{exact:true}).waitFor();await card.getByRole("button",{name:"More profile actions"}).click();await card.getByRole("button",{name:"Unblock",exact:true}).click();await card.getByRole("button",{name:"Follow",exact:true}).waitFor();await card.getByRole("button",{name:"Close profile card"}).click();}
+   await p.goto(base+"/projects/review-fixture/commentary/genesis/1?v=1");
+   const panel=width<768?p.getByRole("dialog",{name:"Commentary"}):p.getByRole("complementary",{name:"Commentary panel"});if(!(await panel.isVisible()))await p.getByRole("button",{name:/Open commentary for .*1:1/}).first().click();
+   await panel.locator("#commentary-"+commentary.id).getByRole("button",{name:"Open profile card for @"+handle,exact:true}).first().click();await card.getByText("Chosen Writer",{exact:true}).waitFor();await card.getByRole("button",{name:"Close profile card"}).click();assert(await panel.isVisible());
+   await p.goto(base+"/projects/review-fixture/commentary/genesis/1/introductions/"+article.id);await p.getByRole("button",{name:"Open profile card for @"+handle,exact:true}).first().click();await card.getByText("Chosen Writer",{exact:true}).waitFor();await card.getByRole("button",{name:"Close profile card"}).click();
+   const inlineMention=p.getByRole("button",{name:"Open profile card for @"+recipientHandle,exact:true});await inlineMention.click();await card.getByText("Chosen Reviewer",{exact:true}).waitFor();await card.getByRole("button",{name:"Close profile card"}).click();
+   await c.close();const rc=await make(owner,width),rp=await rc.newPage();await rp.goto(base+"/review?project=review-fixture");await rp.locator("#review-reply-"+reply.id).getByRole("button",{name:"Open profile card for @"+recipientHandle,exact:true}).click();await rp.getByRole("dialog",{name:"Profile card"}).getByText("Chosen Reviewer",{exact:true}).waitFor();await rp.getByRole("button",{name:"Close profile card"}).click();
+   if(width===390){await rp.goto(base+"/projects/review-fixture?tab=people");const manage=rp.getByRole("button",{name:"Manage access for Chosen Reviewer",exact:true});await manage.waitFor();assert.equal(await manage.getAttribute("aria-expanded"),"false");await rp.getByRole("button",{name:"Open profile card for @"+recipientHandle,exact:true}).click();await rp.getByRole("dialog",{name:"Profile card"}).getByText("Chosen Reviewer",{exact:true}).waitFor();assert.equal(await manage.getAttribute("aria-expanded"),"false");await rp.getByRole("button",{name:"Close profile card"}).click();await manage.click();assert.equal(await manage.getAttribute("aria-expanded"),"true");}
+   await rc.close();console.log(width,scheme,"identity card People, Commentary, Article, Review, follow/unfollow, block confirmation cancellation, focus and viewport PASS");
+  }
+  const privacyVersion=(await first("select version from public.legal_documents where slug='privacy' and requires_acceptance order by published_at desc,version desc limit 1")).version;
+  await q("insert into private.profile_publication_policies(version,reviewed_published_at,reviewed_title,reviewed_body_sha256) select version,published_at,title,encode(sha256(convert_to(body,'UTF8')),'hex') from public.legal_documents where slug='privacy' and version=$1 on conflict(version) do nothing",[privacyVersion]);
+  await actor(owner,()=>q("insert into public.public_profile_drafts(user_id,handle,public_name,published,publication_consent_at,publication_privacy_version,search_discoverable) values($1,$2,'Published Writer',true,now(),$3,true) on conflict(user_id) do update set public_name=excluded.public_name,published=true,publication_consent_at=excluded.publication_consent_at,publication_privacy_version=excluded.publication_privacy_version,search_discoverable=true",[owner,handle,privacyVersion]));
+  assert.equal((await actor(null,()=>first("select public_name from public.search_public_profiles($1)",[handle]))).public_name,"Published Writer");
+  const guest=await make(null,1280),gp=await guest.newPage();await gp.goto(base+"/");const search=gp.getByRole("combobox",{name:"Search DrashX"});await search.fill("@"+handle);await gp.getByRole("option").filter({hasText:"Published Writer"}).waitFor();await gp.getByRole("option").filter({hasText:"Published Writer"}).click();const guestCard=gp.getByRole("dialog",{name:"Profile card"});await guestCard.getByText("Published Writer",{exact:true}).waitFor();assert.equal(await guestCard.getByRole("button",{name:"Follow",exact:true}).count(),0);assert.equal(await guestCard.getByText(/shared project/).count(),0);await guestCard.getByRole("link",{name:"View profile"}).click();await gp.waitForURL("**/people/"+handle);await gp.getByRole("heading",{name:"Published Writer",exact:true}).waitFor();await guest.close();console.log("Public search to identity card and public profile link PASS");
+ }else if(identityFixture){
+  for(const [width,scheme] of (process.env.DRASHX_IDENTITY_QUICK==="1"?[[320,"dark"]]:[[320,"dark"],[390,"light"],[768,"dark"],[1280,"dark"]])){
+   const c=await make(owner,width),p=await c.newPage();p.setDefaultTimeout(20000);await p.emulateMedia({colorScheme:scheme});await p.goto(base+"/profile");
+   const field=p.getByRole("textbox",{name:"Collaboration display name",exact:true});await field.waitFor();
+   const chosen="Chosen Writer "+width;await field.fill(chosen);await p.getByRole("button",{name:"Save display name",exact:true}).click();await p.waitForURL(u=>u.searchParams.get("collaborationSaved")==="1");
+   assert.equal(await field.inputValue(),chosen);
+   assert.equal((await serial(()=>first("select full_name from public.profiles where id=$1",[owner]))).full_name,names[0]);
+   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+   const username=p.getByRole("textbox",{name:"Username",exact:true});await username.waitFor();
+   if(width===320){
+    assert.equal(await username.getAttribute("readonly"),null);
+    await username.fill("chosen-fixture-writer");
+    await p.getByText("More profile details",{exact:true}).click();
+    await p.getByRole("group",{name:"Avatar icon"}).getByRole("button",{name:"Book",exact:true}).click();
+    await p.getByLabel("Show avatar to my project collaborators").check();
+    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    await p.getByRole("button",{name:"Save profile",exact:true}).click();await p.waitForURL(u=>u.pathname==="/profile/view");
+    const saved=await serial(()=>first("select d.handle,d.avatar_style,d.show_avatar_project,d.published from public.public_profile_drafts d where d.user_id=$1",[owner]));
+    assert.equal(saved.handle,"chosen-fixture-writer");assert.equal(saved.avatar_style.icon,"book");assert(saved.show_avatar_project&&!saved.published);
+    await p.goto(base+"/profile");await username.waitFor();assert.equal(await username.inputValue(),"chosen-fixture-writer");assert.equal(await username.getAttribute("readonly"),"");
+    await p.goto(base+"/people/chosen-fixture-writer");await p.waitForURL(u=>u.pathname==="/profile/view");
+    const guest=await make(null,width),guestPage=await guest.newPage();await guestPage.goto(base+"/people/chosen-fixture-writer");await guestPage.getByText("Page not found",{exact:true}).waitFor();assert.equal(await guestPage.getByText(chosen,{exact:true}).count(),0);await guest.close();
+   }else{assert.equal(await username.inputValue(),"chosen-fixture-writer");assert.equal(await username.getAttribute("readonly"),"");}
+   await c.close();
+   const cc=await make(recipient,width),cp=await cc.newPage();cp.setDefaultTimeout(20000);
+   await cp.goto(base+"/projects/review-fixture?tab=people");await cp.getByText(chosen,{exact:true}).waitFor();assert.equal(await cp.getByText(names[0],{exact:true}).count(),0);
+   const handle="@"+(await serial(()=>first("select handle from private.usernames where user_id=$1",[owner]))).handle;
+   const row=cp.locator("li").filter({has:cp.getByText(chosen,{exact:true})});await row.getByText(handle,{exact:true}).waitFor();assert.equal(await row.getByRole("link").count(),0,"private account must not produce a public profile link");assert(await cp.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+   await cp.goto(base+"/projects/review-fixture/commentary/genesis/1?v=1");
+   const panel=width<768?cp.getByRole("dialog",{name:"Commentary"}):cp.getByRole("complementary",{name:"Commentary panel"});
+   if(!(await panel.isVisible()))await cp.getByRole("button",{name:/Open commentary for .*1:1/}).first().click();await panel.waitFor();
+   const card=panel.locator(`#commentary-${commentary.id}`);await card.getByText(chosen,{exact:true}).first().waitFor();
+   const thread=card.locator("details[data-commentary-thread]");await thread.locator("summary").click();const reply=thread.getByRole("textbox",{name:"Write a reply"});await reply.fill("@Chosen");
+   const choice=thread.getByRole("listbox",{name:"Mention project member"}).getByRole("option").filter({hasText:chosen});await choice.waitFor();await choice.getByText(handle,{exact:true}).waitFor();await choice.click();
+   assert((await reply.inputValue()).includes(handle));assert.deepEqual(JSON.parse(await thread.locator('input[name="mentionTargets"]').inputValue()),[{user_id:owner,label:handle}]);assert.equal(await panel.getByText(names[0],{exact:true}).count(),0);await cc.close();
+   console.log(width,scheme,"collaboration name edit, private account preservation, People identity and exact @mention insertion PASS");
+  }
+ }else if(branchFixture){
+  for(const [width,scheme] of [[390,"light"],[1280,"dark"]]){
+   const root=await actor(recipient,()=>first("insert into public.project_commentary_discussions(commentary_id,author_id,body) values($1,$2,$3) returning id",[commentary.id,recipient,"Branch root "+width]));
+   const child=await actor(owner,()=>first("insert into public.project_commentary_discussions(commentary_id,author_id,body,reply_to_id) values($1,$2,$3,$4) returning id",[commentary.id,owner,"Branch child "+width,root.id]));
+   const grand=await actor(recipient,()=>first("insert into public.project_commentary_discussions(commentary_id,author_id,body,reply_to_id) values($1,$2,$3,$4) returning id",[commentary.id,recipient,"Branch grandchild "+width,child.id]));
+   const sibling=await actor(recipient,()=>first("insert into public.project_commentary_discussions(commentary_id,author_id,body) values($1,$2,$3) returning id",[commentary.id,recipient,"Independent reply "+width]));
+   const article=await first("insert into public.chapter_intro_articles(project_id,scope,chapter_id,title,body) values($1,'chapter',$2,$3,'Article text') returning id",[project.id,chapter.id,"Resolution article "+width]);
+   const ar=await actor(owner,()=>first("insert into public.chapter_intro_notes(article_id,body) values($1,$2) returning id",[article.id,"Article root "+width]));
+   const ac=await actor(recipient,()=>first("insert into public.chapter_intro_notes(article_id,parent_id,body) values($1,$2,$3) returning id",[article.id,ar.id,"Article child "+width]));
+   const c=await make(owner,width),p=await c.newPage();p.setDefaultTimeout(20000);await p.emulateMedia({colorScheme:scheme});
+   await p.goto(base+"/projects/review-fixture/commentary/genesis/1?v=1&commentary="+commentary.id+"&reply="+root.id);
+   const pane=width<768?p.getByRole("dialog",{name:"Commentary"}):p.getByRole("complementary",{name:"Commentary panel"});
+   const rootRow=pane.locator(`[data-commentary-reply="${root.id}"]`),grandRow=pane.locator(`[data-commentary-reply="${grand.id}"]`),siblingRow=pane.locator(`[data-commentary-reply="${sibling.id}"]`);
+   await rootRow.waitFor();await grandRow.waitFor();
+   if(width<768){const title=await pane.locator("[data-studio-sheet-heading]").boundingBox(),switcher=await pane.locator("[data-studio-project-context]").boundingBox();assert(title&&switcher&&Math.abs(title.y+title.height/2-switcher.y-switcher.height/2)<9);await pane.getByRole("button",{name:/Project menu, current:/}).click();const projectMenu=p.getByRole("dialog",{name:"Projects",exact:true});await projectMenu.getByRole("heading",{name:"Current project"}).waitFor();await p.keyboard.press("Escape");await projectMenu.waitFor({state:"hidden"});assert(await pane.isVisible());}
+   if(width>=768)await rootRow.hover();
+   await rootRow.getByRole("button",{name:"Resolve reply",exact:true}).click();
+   const archive=pane.locator(`details[data-resolved-reply-branch="${root.id}"]`);await archive.waitFor();assert.equal(await archive.evaluate(el=>el.open),false);assert.equal(await grandRow.isVisible(),false);await siblingRow.waitFor();
+   await p.goto(base+"/review?project=review-fixture");const list=p.getByRole("list",{name:"Review items",exact:true});await list.waitFor();assert.equal(await list.locator(`#review-reply-${root.id}`).count(),0);assert.equal(await list.locator(`#review-reply-${grand.id}`).count(),0);await list.locator(`#review-reply-${sibling.id}`).waitFor();
+   await p.getByRole("switch",{name:"Show resolved",exact:true}).click();await p.waitForURL(url=>url.searchParams.get("status")==="all");const archived=list.locator(`#review-reply-${root.id}`);await archived.waitFor();assert.equal(await list.locator(`#review-reply-${grand.id}`).count(),0);
+   await archived.getByRole("button").click();await p.waitForURL(url=>url.searchParams.get("reply")===String(root.id));await rootRow.waitFor();assert.equal(await archive.evaluate(el=>el.open),true);await rootRow.getByRole("button",{name:"Reopen reply",exact:true}).click();await archive.waitFor({state:"detached"});await grandRow.waitFor();
+   await p.goto(base+"/projects/review-fixture/commentary/genesis/1/introductions/"+article.id);const articleRootRow=p.locator(`[data-article-note="${ar.id}"]`),articleChildRow=p.locator(`[data-article-note="${ac.id}"]`);await articleRootRow.waitFor();await articleRootRow.getByRole("button",{name:"Resolve reply",exact:true}).click();
+   const articleArchive=p.locator(`details[data-resolved-reply-branch="${ar.id}"]`);await articleArchive.waitFor();assert.equal(await articleArchive.evaluate(el=>el.open),false);assert.equal(await articleChildRow.isVisible(),false);
+   await p.goto(base+"/review?project=review-fixture&mode=activity");await p.getByRole("navigation",{name:"Review filters"}).waitFor();assert.equal(await p.locator(`#review-article-reply-${ac.id}`).count(),0);
+   await p.goto(base+"/projects/review-fixture/commentary/genesis/1/introductions/"+article.id);await articleArchive.locator("summary").click();await articleRootRow.getByRole("button",{name:"Reopen reply",exact:true}).click();await articleArchive.waitFor({state:"detached"});await articleChildRow.waitFor();
+   await p.goto(base+"/review?project=review-fixture&mode=activity");await p.locator(`#review-article-reply-${ac.id}`).waitFor();assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await c.close();
+   console.log(width,scheme,"resolved commentary and article branch collapse, active notifications suppressed, explicit history deep link and reopen PASS");
+  }
+ }else if(filterFixture||filterGateOffFixture){
   await q("update public.project_members set access_level='reply_only' where project_id=$1 and user_id=$2",[project.id,viewer]);
   const labels=await actor(owner,()=>q("select * from public.review_mention_candidates($1)",[project.id]));
   const viewerLabel=labels.find(x=>x.user_id===viewer).label,recipientLabel=labels.find(x=>x.user_id===recipient).label;
@@ -212,33 +1449,54 @@ try{
   const article=await first("insert into public.chapter_intro_articles(project_id,scope,chapter_id,title,body) values($1,'chapter',$2,'Filter article','Fixture text') returning id",[project.id,chapter.id]);
   const articleRoot=await actor(owner,()=>first("insert into public.chapter_intro_notes(article_id,body) values($1,'Article root') returning id",[article.id]));
   const articleReply=await actor(viewer,()=>first("insert into public.chapter_intro_notes(article_id,parent_id,body) values($1,$2,'Direct article') returning id",[article.id,articleRoot.id]));
-  for(const [width,scheme] of (filterGateOffFixture?[[390,"light"]]:[[320,"dark"],[390,"light"],[1280,"dark"]])){
+  for(const [width,scheme] of (process.env.DRASHX_FILTER_WIDTH?[[Number(process.env.DRASHX_FILTER_WIDTH),"dark"]]:filterGateOffFixture?[[390,"light"]]:[[320,"dark"],[390,"light"],[768,"dark"],[1280,"dark"]])){
    const c=await make(owner,width),p=await c.newPage();p.setDefaultTimeout(18000);await p.emulateMedia({colorScheme:scheme});
    await p.goto(base+"/review?project=review-fixture"+(filterGateOffFixture?"&status=all&user="+viewer:""));
    const list=p.getByRole("list",{name:"Review items",exact:true});await list.waitFor();
    if(filterGateOffFixture){
     await p.waitForURL(url=>!url.searchParams.has("status")&&!url.searchParams.has("user"));
-    assert.equal(await p.getByRole("combobox",{name:"Review collaborator"}).count(),0);assert.equal(await p.getByRole("navigation",{name:"Notification status"}).count(),0);
+    assert.equal(await p.getByRole("combobox",{name:"Review collaborator"}).count(),0);assert.equal(await p.getByRole("switch",{name:"Show resolved",exact:true}).count(),0);
     assert.equal(await list.getByRole("listitem").count(),10);assert.equal(await list.getByText(/Filter fixture [0-9]$/).count(),0);
     await c.close();console.log("Filter gate off: legacy unfiltered first page and no dormant controls PASS");continue;
    }
    const picker=p.getByRole("combobox",{name:"Review collaborator"});await picker.waitFor();assert.equal(await p.getByRole("combobox",{name:"Review project"}).count(),0);
+   const scope=p.getByRole("navigation",{name:"Review filters"});await scope.getByRole("link",{name:/My commentary/}).waitFor();assert.equal(await p.getByRole("navigation",{name:"Notification status"}).count(),0);
+   const switcher=p.getByRole("switch",{name:"Show resolved",exact:true});const a=await switcher.boundingBox(),b=await picker.boundingBox();assert(a&&b&&a.height>=44&&b.height>=44&&Math.abs(a.y+a.height/2-b.y-b.height/2)<3);assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+   if(width===390&&process.env.DRASHX_REVIEW_FILTER_SCREENSHOT)await p.screenshot({path:process.env.DRASHX_REVIEW_FILTER_SCREENSHOT});
    await picker.click();await p.getByRole("option",{name:viewerLabel,exact:true}).click();await p.waitForURL(url=>url.searchParams.get("user")===viewer);
    await p.waitForFunction(()=>document.querySelectorAll('ul[aria-label="Review items"] > li').length===10);
    assert.equal(await list.getByText(new RegExp(recipientLabel)).count(),0);await list.getByText(new RegExp(viewerLabel)).first().waitFor();
    assert.equal(await p.getByRole("link",{name:"Next",exact:true}).count(),0);
-   const statuses=p.getByRole("navigation",{name:"Notification status"});await statuses.getByRole("link",{name:"All",exact:true}).click();await p.waitForURL(url=>url.searchParams.get("status")==="all");
+   const statuses=p.getByRole("switch",{name:"Show resolved",exact:true});assert.equal(await statuses.getAttribute("aria-checked"),"false");if(width<768)await statuses.tap();else await statuses.press("Space");await p.waitForURL(url=>url.searchParams.get("status")==="all");
    await p.getByRole("link",{name:"Next",exact:true}).click();await p.waitForURL(url=>url.searchParams.has("beforeKind"));
    await p.waitForFunction(()=>document.querySelectorAll('ul[aria-label="Review items"] > li').length===2);
    assert.equal(await list.getByText("Resolved",{exact:true}).count(),2);
-   const queryCursor=new URL(p.url()).search;const item=list.locator(`#review-reply-${ids[0]}`);await item.getByRole("button").click();await p.waitForURL(url=>url.searchParams.get("reply")===String(ids[0]));
+   const queryCursor=new URL(p.url()).search;const item=list.locator(`#review-reply-${ids[0]}`);
+   if(process.env.DRASHX_REVIEW_FOCUS_RACE==="1"){
+    await p.evaluate(id=>{
+      document.addEventListener("focusin",function simulate(event){
+        if(event.target?.getAttribute("data-commentary-reply")!==String(id))return;
+        document.removeEventListener("focusin",simulate);
+        setTimeout(()=>{if(document.activeElement?.getAttribute("data-commentary-reply")===String(id))document.activeElement.blur();document.documentElement.dataset.focusRace="lost";},250);
+      });
+    },ids[0]);
+   }
+   await item.getByRole("button").click();await p.waitForURL(url=>url.searchParams.get("reply")===String(ids[0]));
    const pane=width<768?p.getByRole("dialog",{name:"Commentary"}):p.getByRole("complementary",{name:"Commentary panel"});
-   await pane.locator(`[data-commentary-reply="${ids[0]}"]`).waitFor();await p.waitForFunction(id=>document.activeElement?.getAttribute("data-commentary-reply")===String(id),ids[0]);
+   await pane.locator(`[data-commentary-reply="${ids[0]}"]`).waitFor();await p.waitForFunction(id=>document.activeElement?.getAttribute("data-commentary-reply")===String(id),ids[0]).catch(async err=>{console.log("Review focus diagnostic",await p.evaluate(id=>({active:document.activeElement?.outerHTML.slice(0,250),target:document.querySelector('[data-commentary-reply="'+id+'"]')?.outerHTML.slice(0,250),viewport:[innerWidth,innerHeight]}),ids[0]));throw err;});
+   if(process.env.DRASHX_REVIEW_FOCUS_RACE==="1"){
+    await p.waitForFunction(()=>document.documentElement.dataset.focusRace==="lost");
+    await p.waitForFunction(id=>document.activeElement?.getAttribute("data-commentary-reply")===String(id),ids[0]);
+    await p.keyboard.press("Tab");
+    await p.waitForTimeout(350);
+    assert.notEqual(await p.evaluate(()=>document.activeElement?.getAttribute("data-commentary-reply")),String(ids[0]),"Explicit Tab focus must not be reclaimed");
+    await p.evaluate(()=>delete document.documentElement.dataset.focusRace);
+   }
    await pane.getByRole("link",{name:"Return to review queue",exact:true}).click();await p.waitForURL(url=>url.pathname==="/review"&&url.search===queryCursor&&url.hash===`#review-reply-${ids[0]}`);
    await list.locator(`#review-reply-${ids[0]}`).waitFor();
    await p.getByRole("navigation",{name:"Review filters",exact:true}).getByRole("link",{name:/Mentions & replies/}).click();await p.waitForURL(url=>url.searchParams.get("mode")==="activity"&&url.searchParams.get("user")===viewer&&!url.searchParams.has("beforeId"));
    await list.locator(`#review-article-reply-${articleReply.id}`).waitFor();assert.equal(await list.getByRole("listitem").count(),1);
-   await statuses.getByRole("link",{name:"Unresolved",exact:true}).click();await p.waitForURL(url=>url.searchParams.get("status")==="unresolved");await p.getByText("No replies match these filters.",{exact:true}).waitFor();
+   assert.equal(await statuses.getAttribute("aria-checked"),"true");await statuses.click();await p.waitForURL(url=>url.searchParams.get("status")==="unresolved");await p.getByText("No replies match these filters.",{exact:true}).waitFor();
    await picker.click();await p.getByRole("option",{name:"All people",exact:true}).click();await p.waitForURL(url=>!url.searchParams.has("user"));
    await list.locator(`#review-reply-${direct.id}`).waitFor();assert.equal(await list.getByRole("listitem").count(),1);
    await picker.click();await p.getByRole("option",{name:recipientLabel,exact:true}).click();await p.waitForURL(url=>url.searchParams.get("user")===recipient);
@@ -501,11 +1759,10 @@ try{
    const open=async(id)=>{
     const c=await make(id,width),p=await c.newPage();p.setDefaultTimeout(15000);
     if(width===390)await p.emulateMedia({colorScheme:"dark"});
-    await p.goto(base+"/projects/review-fixture/commentary/genesis/1?v=1");
-    await p.getByRole("button",{name:/Open commentary for .*1:1/}).first().click();
+    await p.goto(base+"/projects/review-fixture/commentary/genesis/1?v=1&commentary="+commentary.id);
     const pane=width<768?p.getByRole("dialog",{name:"Commentary"}):p.getByRole("complementary",{name:"Commentary panel"});
     await pane.waitFor();
-    const thread=pane.locator("details[data-commentary-thread]").first();await thread.locator("summary").click();
+    const thread=pane.locator("details[data-commentary-thread]").first();await thread.waitFor();if(await thread.getAttribute("open")===null)await thread.locator("summary").click();
     return {c,p,pane,thread};
    };
    const author=await open(owner),collaborator=await open(recipient);
@@ -551,8 +1808,8 @@ try{
    console.log(width,"single composer, cancel retains draft, child/grandchild groups, actual parent IDs, private alias, permissions, deleted root PASS");
   }
   oldThreadSchema=true;
-  const c=await make(recipient,390),p=await c.newPage();await p.goto(base+"/projects/review-fixture/commentary/genesis/1?v=1");await p.getByRole("button",{name:/Open commentary for .*1:1/}).first().click();
-  const thread=p.getByRole("dialog",{name:"Commentary"}).locator("details[data-commentary-thread]").first();await thread.locator("summary").click();
+  const c=await make(recipient,390),p=await c.newPage();await p.goto(base+"/projects/review-fixture/commentary/genesis/1?v=1&commentary="+commentary.id);
+  const thread=p.getByRole("dialog",{name:"Commentary"}).locator("details[data-commentary-thread]").first();await thread.waitFor();if(await thread.getAttribute("open")===null)await thread.locator("summary").click();
   await thread.getByRole("textbox",{name:"Write a reply",exact:true}).waitFor();assert.equal(await thread.getByRole("button",{name:/^Reply to /}).count(),0);
   await c.close();console.log("Missing thread fields: legacy flat reply UI remains available PASS");
  }else if(paginationOnly){
@@ -681,7 +1938,7 @@ try{
    await options.getByRole("button",{name:"Commentary color: Teal",exact:true}).click();
    assert.equal(await c1.getAttribute("data-coverage-color"),"teal");
    await options.getByRole("switch",{name:"Edited translation coverage"}).click();
-   assert.equal(await t2.count(),0);assert.equal(await c1.count(),1);
+   await t2.waitFor({state:"detached"});assert.equal(await c1.count(),1);
    await options.getByRole("switch",{name:"Edited translation coverage"}).click();await t2.waitFor();
    await options.getByRole("button",{name:"Commentary color: Default",exact:true}).click();
    assert.equal(await c1.getAttribute("data-coverage-color"),"blue");
@@ -700,8 +1957,13 @@ try{
     await r.hover();await edit.click();
     await page.getByRole("textbox",{name:"English translation",exact:true}).fill("A new saved fixture translation.");
     assert.equal(await t3.count(),0,"the draft does not add coverage");
+    if(process.env.DRASHX_TRANSLATION_DRAFT_COMPATIBILITY_ASSERT==="1"){
+     assert.equal(await page.getByRole("button",{name:"Recover draft",exact:true}).count(),0);
+     assert.equal(await page.evaluate(()=>Object.keys(sessionStorage).filter(key=>key.startsWith("drashx:translation-draft:v1:")).length),0);
+    }
     await page.getByRole("button",{name:"Save translation",exact:true}).click();await t3.waitFor();
     assert.equal((await persisted()).is_edited,true);
+    if(process.env.DRASHX_TRANSLATION_DRAFT_COMPATIBILITY_ASSERT==="1"){assert.equal(checkedTranslationWrites,0);assert.equal(legacyTranslationWrites,2);}
     await page.locator('[data-action-toast][role="status"]').getByText("Translation saved.",{exact:true}).waitFor();
     const uncovered=row(page,5),newLine=line(page,5,"commentary");
     const panel=page.getByRole("complementary",{name:"Commentary panel"});
@@ -748,7 +2010,7 @@ try{
   await switchProject("Review fixture","review-fixture");await row.waitFor();await ap.goto(base+"/review");await ap.waitForURL(url=>url.pathname==="/review"&&url.searchParams.get("project")==="review-fixture");await row.waitFor();await row.click();await ap.waitForURL(url=>url.searchParams.get("reply")===String(saved.id)&&url.pathname.endsWith("/genesis/1"));
   const authorPane=width<768?ap.getByRole("dialog",{name:"Commentary"}):ap.getByRole("complementary",{name:"Commentary panel"});const target=authorPane.locator(`[data-commentary-reply="${saved.id}"]`);await target.waitFor();assert(await target.isVisible());
   await ap.waitForFunction(id=>document.activeElement?.getAttribute("data-commentary-reply")===String(id),saved.id);
-  if(width>=768)await target.hover();await target.getByRole("button",{name:"Resolve reply"}).click();await target.getByRole("button",{name:"Reopen reply"}).waitFor();await authorPane.getByRole("link",{name:"Return to review queue"}).click();await ap.waitForURL(url=>url.pathname==="/review");assert.equal(await ap.getByRole("button",{name:new RegExp("Please review fixture "+width)}).count(),0);await mainSelector.click();const afterResolve=ap.getByRole("dialog",{name:"Projects",exact:true});await afterResolve.waitFor();const expectedAfter=await serial(()=>actor(owner,()=>first("select attention from public.personal_review_project_attention() where project_id=$1",[project.id])));const countAfter=Number(expectedAfter?.attention??0);const badgeAfter=afterResolve.getByRole("link").filter({hasText:"Review fixture"}).locator("[data-review-attention]");assert.equal(await badgeAfter.count(),countAfter?1:0);if(countAfter)assert.equal(await badgeAfter.getAttribute("data-review-attention"),String(countAfter));await afterResolve.getByRole("button",{name:"Close projects"}).click();
+  if(width>=768)await target.hover();await target.getByRole("button",{name:"Resolve reply"}).click();await target.getByRole("button",{name:"Reopen reply"}).waitFor();await authorPane.getByRole("link",{name:"Return to review queue"}).click();await ap.waitForURL(url=>url.pathname==="/review");assert.equal(await ap.getByRole("button",{name:new RegExp("Please review fixture "+width)}).count(),0);await mainSelector.click();const afterResolve=ap.getByRole("dialog",{name:"Projects",exact:true});await afterResolve.waitFor();const expectedAfter=await serial(()=>actor(owner,()=>first("select attention from public.personal_review_project_attention() where project_id=$1",[project.id])));const countAfter=Number(expectedAfter?.attention??0);const badgeAfter=afterResolve.locator('[data-current-project="review-fixture"] [data-review-attention]').or(afterResolve.getByRole("link").filter({hasText:"Review fixture"}).locator("[data-review-attention]"));assert.equal(await badgeAfter.count(),countAfter?1:0);if(countAfter)assert.equal(await badgeAfter.getAttribute("data-review-attention"),String(countAfter));await afterResolve.getByRole("button",{name:"Close projects"}).click();
   await ap.getByRole("link",{name:/Mentions/}).click();await ap.getByRole("button",{name:new RegExp("Please review fixture "+width)}).waitFor();
   await tp.goto(base+"/review?mode=mentions&project=review-fixture");await tp.getByRole("button",{name:new RegExp("Please review fixture "+width)}).click();await tp.waitForURL(url=>url.searchParams.get("reply")===String(saved.id));const taggedPane=width<768?tp.getByRole("dialog",{name:"Commentary"}):tp.getByRole("complementary",{name:"Commentary panel"});const taggedReply=taggedPane.locator(`[data-commentary-reply="${saved.id}"]`);await taggedReply.waitFor();assert.equal(await taggedReply.getByRole("button",{name:/Resolve reply|Reopen reply/}).count(),0);if(width<768){const identity=taggedPane.locator("[data-studio-project-context]");await identity.locator('button[aria-haspopup="dialog"] [data-project-badge][data-badge-fill="teal"][data-badge-ink="forest"]').waitFor();assert.equal(await identity.locator("span").filter({hasText:"Review fixture"}).count()>0,true);}else await tp.locator('[data-project-context]:visible button[aria-haspopup="dialog"] [data-badge-fill="teal"]').waitFor();
   const counts=await serial(()=>actor(viewer,()=>first("select * from public.personal_review_summary()")));assert.equal(Number(counts.unresolved),0);assert.equal(Number(counts.unread),0);

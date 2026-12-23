@@ -1,4 +1,5 @@
 "use client";
+import {IdentityCardTrigger,IdentityMentionText} from "@/app/components/identity-card-provider";
 
 import { Check, Ellipsis, Pencil, Reply, Save, Trash2, X } from "lucide-react";
 import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
@@ -14,9 +15,9 @@ import type { StudioResult } from "./studio-actions";
 const iconButton = "inline-flex size-11 shrink-0 items-center justify-center rounded-full text-fg-secondary-elevated hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring";
 const menuItem = "flex min-h-11 w-full items-center gap-2 rounded-xl px-3 text-start text-sm font-medium hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring";
 
-export function CommentaryReply({ avatar, time, body, resolved, canEdit, canDelete, canResolve, adminEdit, verse, entry, reply, action, mentionTargets=[], mentionCandidates=[], targetLabel, parentLabel, nested=false, canReply=false }: {
+export function CommentaryReply({ avatar, time, body, resolved, canEdit, canDelete, canResolve, adminEdit, verse, entry, reply, action, mentionTargets=[], mentionCandidates=[], targetLabel, parentLabel, nested=false, canReply=false, inheritedResolution=false }: {
   avatar: ReactNode; time?: ReactNode; body: string; resolved: boolean; canEdit: boolean; canDelete: boolean; canResolve: boolean; adminEdit: boolean;
-  targetLabel?:string; parentLabel?:string; nested?:boolean; canReply?:boolean;
+  targetLabel?:string; parentLabel?:string; nested?:boolean; canReply?:boolean; inheritedResolution?:boolean;
   verse: number; entry: number; reply: number; mentionTargets?:readonly MentionTarget[]; mentionCandidates?:readonly MentionTarget[]; action: (form: FormData) => Promise<StudioResult>;
 }) {
   const thread=useReplyTarget();
@@ -68,12 +69,12 @@ export function CommentaryReply({ avatar, time, body, resolved, canEdit, canDele
             aria-label={resolved ? "Reopen reply" : "Resolve reply"} title={resolved ? "Resolved · reopen reply" : "Resolve reply"}>
             <Check aria-hidden="true" className="size-4" />
           </button>
-        </StudioActionForm> : resolved ? <span className="inline-flex size-11 items-center justify-center text-status-confirm" title="Resolved" aria-label="Resolved"><Check aria-hidden="true" className="size-4" /></span> : null}
+        </StudioActionForm> : resolved ? <span className="inline-flex size-11 items-center justify-center text-status-confirm" title={inheritedResolution?"Resolved with parent":"Resolved"} aria-label={inheritedResolution?"Resolved with parent":"Resolved"}><Check aria-hidden="true" className="size-4" /></span> : null}
         {(canEdit || canDelete) && <button ref={trigger} type="button" data-reply-action="hover" aria-expanded={open} aria-haspopup="dialog" aria-controls={popupId}
           aria-label="Reply options" title="Reply options" className={iconButton} onClick={() => setOpen(true)}><Ellipsis aria-hidden="true" className="size-5" /></button>}
       </div>
     </div>
-    {parentLabel&&<p className="ms-10 text-xs text-fg-secondary wrap-anywhere">Reply to {parentLabel}</p>}
+    {parentLabel&&<p className="ms-10 text-xs text-fg-secondary wrap-anywhere">Reply to <IdentityCardTrigger inline username={parentLabel}>{parentLabel}</IdentityCardTrigger></p>}
     {editing ? <StudioActionForm action={action} onSaved={closeEdit} className="ms-10 min-w-0">
       {fields("edit-reply")}
       {adminEdit && <input type="hidden" name="adminEditConfirmed" value="1" />}
@@ -82,7 +83,7 @@ export function CommentaryReply({ avatar, time, body, resolved, canEdit, canDele
         <button className={`${accountButtonClass} w-fit`} type="submit"><Save aria-hidden="true" className="size-4" /> Save reply</button>
         <button className={accountSecondaryButtonClass} type="button" onClick={closeEdit}><X aria-hidden="true" className="size-4" /> Cancel</button>
       </div>
-    </StudioActionForm> : <p className="ms-10 whitespace-pre-wrap wrap-anywhere text-sm">{body}</p>}
+    </StudioActionForm> : <p className="ms-10 whitespace-pre-wrap wrap-anywhere text-sm"><IdentityMentionText body={body} candidates={mentionCandidates} stored={mentionTargets}/></p>}
     {open && <dialog ref={popup} id={popupId} aria-label="Reply actions"
       className="fixed inset-auto m-0 w-44 max-w-[calc(100vw-1rem)] max-h-[calc(100dvh-1rem)] overflow-auto rounded-2xl bg-md-dialog p-1.5 text-fg-primary shadow-lg ring-1 ring-border-subtle backdrop:bg-transparent"
       onCancel={event => { event.preventDefault(); closeMenu(true); }} onClick={event => { if (event.target === event.currentTarget) closeMenu(true); }}>

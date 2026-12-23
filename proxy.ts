@@ -1,7 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { pathAfterAcceptance } from "./lib/legal";
-import { loadAcceptanceGate } from "./lib/legal-gate";
+import { loadAcceptanceGateForNavigation } from "./lib/legal-gate";
 import { needsDetailsPrompt, pathAfterProfilePrompt } from "./lib/profile";
 import { loadOwnProfile } from "./lib/profile-db";
 import { releaseFeedPath } from "./lib/release-rss";
@@ -9,6 +9,7 @@ import { supabaseEnv } from "./lib/supabase/env";
 
 function legalExempt(pathname: string) {
   return (
+    pathname==="/join" || // Preserve the bearer fragment before account/acceptance redirects; /join applies its own gates.
     pathname.startsWith("/legal") ||
     pathname.startsWith("/login") ||
     pathname.startsWith("/register") ||
@@ -66,7 +67,7 @@ export async function proxy(request: NextRequest) {
 
   // Match the acceptance page's authoritative published document versions.
   // An unavailable publication gets the same recovery page, not stale access.
-  const gate = await loadAcceptanceGate(supabase, data.user.id);
+  const gate = await loadAcceptanceGateForNavigation(supabase, data.user.id);
   if (gate.state !== "current") {
     const acceptUrl = request.nextUrl.clone();
     acceptUrl.pathname = "/legal/accept";

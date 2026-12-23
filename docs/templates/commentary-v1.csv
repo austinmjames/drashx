@@ -1,0 +1,5 @@
+book_osis,chapter,verse,end_verse,title,commentary,kind,sort_order,source_id
+Gen,1,1,,Opening note,"Example: research note with a comma, and a quotation: ""beginning"".",lemma,0,example-gen-1-1-a
+Gen,1,1,,,"Second note on the same verse.
+Original-language example: בְּרֵאשִׁית / λόγος.",note,1,example-gen-1-1-b
+Gen,1,2,3,Example range,"A sample commentary spanning verses 2–3.",callout,,example-gen-1-2-3

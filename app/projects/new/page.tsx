@@ -11,6 +11,8 @@ import { createProject } from "@/app/actions/projects";
 import { NotConfigured } from "@/app/components/not-configured";
 import { supabaseEnv } from "@/lib/supabase/env";
 import { projectCreationHref } from "@/lib/project-passage";
+import {parseSectionTarget,sectionProjectCreationHref} from "@/lib/project-section-translation";
+import {readSection,sectionTranslationAvailable} from "@/lib/section-reader";
 import { projectCreationPassage } from "@/lib/project-creation-passage";
 import { currentUser } from "@/lib/supabase/server";
 
@@ -41,7 +43,11 @@ async function NewProject({
   }
   const { user } = await currentUser();
   const from = projectCreationPassage(params.book, params.chapter, params.v);
-  if (!user) redirect(`/login?next=${encodeURIComponent(projectCreationHref(from))}`);
+  const sectionRequested=params.sectionWork!==undefined||params.sectionPath!==undefined||params.error==="invalidSection";
+  const section=parseSectionTarget(params.sectionWork,params.sectionPath);
+  if (!user) redirect(`/login?next=${encodeURIComponent(section?sectionProjectCreationHref(section.work,section.segments):projectCreationHref(from))}`);
+  const loaded=section?await readSection(section.work,section.segments,1):null;
+  const eligible=loaded?.kind==="ok"&&loaded.node&&await sectionTranslationAvailable(loaded.node.id)?loaded:null;
 
   return (
     <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-5 px-4 py-8 sm:px-6 sm:py-16">
@@ -49,13 +55,16 @@ async function NewProject({
         <PageBackLink href="/projects" label="Back to projects" />
         <h1 className="font-display text-[28px] font-semibold">New project</h1>
       </div>
+      {sectionRequested&&!eligible&&<LegalFormError>The requested original source is not available for a translation project.</LegalFormError>}
+      {eligible&&<p className="text-sm text-fg-secondary">Starting source: {eligible.work.title} · {eligible.node?.title}</p>}
       {params.error === "invalid" ? <LegalFormError>Enter a project name.</LegalFormError> : null}
       {params.error === "save" ? <LegalFormError>The project could not be saved. Please try again.</LegalFormError> : null}
       {params.error === "save" && params.saveFailed === "1"
         ? <RedirectErrorToast message="The project could not be saved. Try again." parameter="saveFailed" />
         : null}
         <form action={createProject} className="flex flex-col gap-4">
-          {from && <>
+          {section&&eligible&&<><input type="hidden" name="sectionWork" value={section.work}/><input type="hidden" name="sectionPath" value={section.segments.join("/")}/></>}
+          {!sectionRequested&&from && <>
             <input type="hidden" name="book" value={from.book} />
             <input type="hidden" name="chapter" value={from.chapter} />
             {from.verse && <input type="hidden" name="v" value={from.verse} />}
@@ -69,7 +78,7 @@ async function NewProject({
             <textarea name="description" rows={3} className={`${accountControlClass} py-2`} />
           </label>
           <p className="text-sm text-fg-secondary">Use any available book in your project. Choose what to include when you export.</p>
-          <PendingSubmitButton className={`${accountButtonClass} w-fit`} pendingLabel="Creating project…"><FolderPlus aria-hidden="true" className="size-4" /> Create project</PendingSubmitButton>
+          <PendingSubmitButton disabled={sectionRequested&&!eligible} className={`${accountButtonClass} w-fit`} pendingLabel="Creating project…"><FolderPlus aria-hidden="true" className="size-4" /> Create project</PendingSubmitButton>
         </form>
     </main>
   );

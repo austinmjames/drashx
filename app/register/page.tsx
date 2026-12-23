@@ -19,14 +19,16 @@ export default async function RegisterPage({
   const params = await searchParams;
   const next = signupNextPath(params.next);
   const configured = supabaseEnv().configured;
-  const documents = await currentAgreementDocuments(await createClient());
+  const supabase=await createClient();
+  const [documents,identity]=await Promise.all([currentAgreementDocuments(supabase),supabase?.rpc("collaboration_identity_available")]);
+  const identityReady=identity?.data===true&&!identity.error;
 
   return (
     <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-6 px-4 py-8 sm:px-6 sm:py-16">
       <h1 className="font-display text-[28px] leading-[1.25] font-semibold">Register</h1>
       {!configured ? <NotConfigured /> : null}
-      {documents ? <RegistrationForm next={next} configured={configured} revision={legalAgreementRevision(documents)} initial={signupResultFromQuery(params.error)}/>
-        : <p role="alert">Registration is temporarily unavailable while we verify the current privacy notice.</p>}
+      {documents&&identityReady ? <RegistrationForm next={next} configured={configured} revision={legalAgreementRevision(documents)} initial={signupResultFromQuery(params.error)}/>
+        : <p role="alert">Registration is temporarily unavailable. Please try again shortly.</p>}
       <p className="text-sm leading-6 text-fg-secondary">
         If email confirmation is on, you will get a message before you can log in. An invite
         addressed to this email is accepted after you agree to the current Terms and Privacy

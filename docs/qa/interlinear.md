@@ -1,0 +1,9 @@
+# Hebrew/Greek interlinear (#172)
+
+Opt-in, device-local preference per public book or private project/book. Existing word study's source-aligned token endpoint supplies already licensed glosses; no new corpus, model, translations or manuscript writes. Sources and versions are recorded on the existing attribution page: Strong's Hebrew public-domain dictionary transcription (Open Scriptures Hebrew Lexicon, CC BY 4.0), Dodson Greek public-domain/CC0 lexicon matched to MorphGNT. Unavailable entries are never guessed. Glosses are dictionary aids, not an English translation.
+
+Exact NFC-equivalent surface at each unique contiguous position and the full rendered word count must agree before any gloss appears. A mismatched source, omitted/empty verse, missing tokens or failed request leaves original Scripture intact. Hebrew pointing and punctuation remain governed by the existing display settings; Hebrew word order stays RTL, gloss labels are LTR and short. Tapping/focusing the original word uses the same existing word-study card. A bounded near-viewport queue (4 active, 24 pending) shares the existing token cache (now capped at 200 verses) and avoids offscreen bulk fetching; closed/changed views ignore late work. No new DB grants or project access.
+
+Local QA requires actual responsive reader opt-in/off, book and project scope, exact aligned and mismatched token fixtures, RTL/LTR, no eager whole chapter fetch, word study interaction and no layout overflow. Protected staging must verify actual published token surfaces/gloss licenses and real project navigation without any hosted edits/imports.
+
+Local QA passed: optimized Node 24 build, full standalone suite, changed-file lint, actual Chromium public Hebrew/Greek at 320/390/1280 and private project/book isolation at 390/1280 with disposable PGlite and synthetic aligned token responses. Existing word study remains functional; no hosted data was changed.

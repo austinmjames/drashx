@@ -1,0 +1,54 @@
+import { parsePublicationCredit,type PublicationCredit } from "./publication-credits";
+
+export const PROJECT_CREDIT_MODES=["global","username","custom","withhold"] as const;
+export type ProjectCreditMode=typeof PROJECT_CREDIT_MODES[number];
+export type InviteCreditMode=ProjectCreditMode|"new-global";
+export type InviteCreditOptions={enabled:boolean;pro:boolean;global:PublicationCredit};
+export type InviteCreditChoice={mode:InviteCreditMode;credit:string;globalRevision:number;expectedName:string|null};
+export type ProjectCreditRow={projectId:number;title:string;member:boolean;mode:ProjectCreditMode;credit:string;revision:number;printedName:string|null};
+export type ProjectCreditSettings=InviteCreditOptions&{projects:ProjectCreditRow[]};
+export function normalizeCreditChoice(value:unknown):string|null{
+ if(typeof value!=="string")return null;
+ const normalized=value.trim().replace(/\s+/gu," ");
+ return [...normalized].length<=80&&!/[\p{Cc}\p{Cf}]/u.test(normalized)?normalized:null;
+}
+export const isProjectCreditMode=(v:unknown):v is ProjectCreditMode=>typeof v==="string"&&(PROJECT_CREDIT_MODES as readonly string[]).includes(v);
+function safeInt(v:unknown):v is number{return Number.isSafeInteger(v)&&Number(v)>=0;}
+export function decodeInviteCreditOptions(raw:unknown):InviteCreditOptions|null{
+ if(!raw||typeof raw!=="object")return null;
+ const value=raw as Record<string,unknown>,global=parsePublicationCredit(value.global);
+ if(typeof value.enabled!=="boolean"||typeof value.pro!=="boolean"||!global)return null;
+ return {enabled:value.enabled,pro:value.pro,global};
+}
+export function decodeProjectCreditSettings(raw:unknown):ProjectCreditSettings|null{
+ const base=decodeInviteCreditOptions(raw);
+ if(!base||!raw||typeof raw!=="object")return null;
+ const rows=(raw as Record<string,unknown>).projects;
+ if(!Array.isArray(rows))return null;
+ const projects:ProjectCreditRow[]=[];
+ for(const row of rows){
+  if(!row||typeof row!=="object"||!safeInt(row.id)||row.id<1||typeof row.title!=="string"||typeof row.member!=="boolean"||!isProjectCreditMode(row.mode)||typeof row.credit!=="string"||!safeInt(row.revision)||!(row.printed_name===null||typeof row.printed_name==="string"))return null;
+  projects.push({projectId:row.id,title:row.title,member:row.member,mode:row.mode,credit:row.credit,revision:row.revision,printedName:row.printed_name});
+ }
+ return {...base,projects};
+}
+export function defaultInviteCreditChoice(options:InviteCreditOptions):InviteCreditChoice{return {mode:"withhold",credit:"",globalRevision:options.global.revision,expectedName:null};}
+export function inviteCreditChoice(options:InviteCreditOptions,mode:InviteCreditMode,value=""):InviteCreditChoice{
+ return {mode,credit:mode==="custom"||mode==="new-global"?value:"",globalRevision:options.global.revision,
+ expectedName:mode==="global"?options.global.credit||(options.global.allowUsername?options.global.username:null):mode==="username"?options.global.username:null};
+}
+export function parseInviteCreditChoice(raw:unknown):InviteCreditChoice|null{
+ if(!raw||typeof raw!=="object")return null;
+ const v=raw as Record<string,unknown>;
+ if(!isProjectCreditMode(v.mode)&&v.mode!=="new-global")return null;
+ const credit=normalizeCreditChoice(v.credit);
+ if(credit===null||!safeInt(v.globalRevision)||!(v.expectedName===null||typeof v.expectedName==="string")||(typeof v.expectedName==="string"&&v.expectedName.length>80))return null;
+ if((v.mode==="custom"||v.mode==="new-global")?!credit:credit!=="")return null;
+ if((v.mode==="global"||v.mode==="username")&&!v.expectedName)return null;
+ return {mode:v.mode,credit,globalRevision:v.globalRevision,expectedName:v.expectedName};
+}
+export function inviteCreditChoiceFromForm(data:FormData):InviteCreditChoice|null{
+ const rev=data.get("creditGlobalRevision");
+ if(typeof rev!=="string"||!/^\d{1,15}$/.test(rev))return null;
+ return parseInviteCreditChoice({mode:data.get("creditMode"),credit:data.get("creditValue"),globalRevision:Number(rev),expectedName:data.get("creditExpectedName")||null});
+}

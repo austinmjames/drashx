@@ -1,5 +1,5 @@
 export type SignupResult =
-  | { kind: "idle" | "invalid" | "terms" | "policy-changed" | "name" | "long" | "unavailable" | "throttle" | "delivery" }
+  | { kind: "idle" | "invalid" | "terms" | "policy-changed" | "name" | "long" | "display-name" | "avatar" | "unavailable" | "throttle" | "delivery" }
   | { kind: "cooldown"; seconds: number };
 
 export function signupFailure(error: { code?: string; status?: number; message?: string }): SignupResult {
@@ -21,7 +21,7 @@ export function signupFailure(error: { code?: string; status?: number; message?:
 }
 
 export function signupResultFromQuery(error: unknown): SignupResult {
-  if (error === "invalid" || error === "terms" || error === "policy-changed" || error === "name" || error === "long" || error === "throttle" || error === "delivery" || error === "not-configured") {
+  if (error === "invalid" || error === "terms" || error === "policy-changed" || error === "name" || error === "long" || error === "display-name" || error === "avatar" || error === "throttle" || error === "delivery" || error === "not-configured") {
     return { kind: error === "not-configured" ? "unavailable" : error };
   }
   return { kind: error ? "unavailable" : "idle" };

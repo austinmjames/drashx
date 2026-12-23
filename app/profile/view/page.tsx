@@ -4,6 +4,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { currentUser } from "@/lib/supabase/server";
+import {decodeUsernameStatus} from "@/lib/username-status";
 import { emptyDraft, profilePreview, publicProfileHref, type ProfileDraft } from "@/lib/public-profile";
 import { ProfileCard } from "../profile-card";
 import { Skeleton } from "@/app/components/skeleton";
@@ -11,11 +12,11 @@ import { StatusNotice } from "@/app/components/status-notice";
 import { RedirectSuccessToast } from "@/app/components/action-toast";
 
 export const metadata: Metadata={title:"Profile · DrashX",robots:{index:false,follow:false}};
-const fields="public_name,handle,bio,status,religion,show_religion,denomination,show_denomination,interests,primary_language,published,publication_consent_at,author_url,organization_name,organization_url,project_titles,show_projects,image_data";
+const fields="public_name,handle,bio,status,religion,show_religion,denomination,show_denomination,interests,primary_language,published,publication_consent_at,author_url,organization_name,organization_url,project_titles,show_projects,image_data,avatar_style,show_avatar_public,show_avatar_project";
 async function OwnerProfile({searchParams}:{searchParams:Promise<{saved?:string;unpublished?:string}>}){
   const {supabase,user}=await currentUser();
   if(!supabase||!user)redirect("/login?next=/profile/view");
-  const [result,query]=await Promise.all([supabase.from("public_profile_drafts").select(fields).eq("user_id",user.id).maybeSingle().returns<ProfileDraft|null>(),searchParams]);
+  const [result,query,usernameResult,bookstoreResult]=await Promise.all([supabase.from("public_profile_drafts").select(fields).eq("user_id",user.id).maybeSingle().returns<ProfileDraft|null>(),searchParams,supabase.rpc("my_username_status"),supabase.from("public_profile_drafts").select("bookstore_url,show_bookstore_public").eq("user_id",user.id).maybeSingle()]);
   const href=result.error?null:publicProfileHref(result.data??emptyDraft);
   if(href)redirect(href+(query.saved==="1"?"?saved=1":""));
   return <main className="mx-auto grid w-full max-w-3xl min-w-0 flex-1 content-start gap-3 px-4 py-6 sm:px-6">
@@ -25,7 +26,7 @@ async function OwnerProfile({searchParams}:{searchParams:Promise<{saved?:string;
     {query.unpublished==="1"&&<RedirectSuccessToast message="Profile unpublished." parameter="unpublished"/>}
     {result.error?<StatusNotice tone="warning">Your profile could not be loaded. Try again.</StatusNotice>:<>
       <p className="text-sm text-fg-secondary">Private preview. Only you can see this saved profile until you choose to publish it.</p>
-      <ProfileCard preview={profilePreview(result.data??emptyDraft)} privateHeading/>
+      <ProfileCard preview={profilePreview({...result.data??emptyDraft,...(!bookstoreResult.error?bookstoreResult.data??{}:{}),handle:decodeUsernameStatus(usernameResult.data)?.handle??result.data?.handle??null})} privateHeading/>
     </>}
   </main>;
 }

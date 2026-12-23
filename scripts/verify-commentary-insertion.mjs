@@ -200,7 +200,55 @@ try {
   }
   assert.ok(ready);
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH ?? (await bundled.executablePath()), args: bundled.args });
-  if(process.argv.includes("--qa-pane-transition")){
+  if(process.argv.includes("--unlinked-footnote-dialog")){
+    for(const width of [320,390,768,1280]){
+      notes[0].body="Legacy commentary.";
+      notes[0].body_doc=null;
+      notes[0].commentary_footnotes=[{sort_order:7,body:"Legacy unlinked footnote"},{sort_order:8,body:"Retained footnote"}];
+      const context=await browser.newContext({viewport:{width,height:850},hasTouch:width<768,isMobile:width<768,reducedMotion:"reduce",colorScheme:width===768?"dark":"light",forcedColors:width===1280?"active":"none"});
+      await context.addCookies([{name:"sb-127-auth-token",value:session(editor),url:base}]);
+      const page=await context.newPage();page.setDefaultTimeout(15000);
+      await page.goto(base+"/projects/reader-fixture/commentary/genesis/1");
+      await page.getByRole("button",{name:"Open commentary for Genesis 1:1",exact:true}).click();
+      const panel=width<768?page.getByRole("dialog",{name:"Commentary",exact:true}):page.getByRole("complementary",{name:"Commentary panel"});
+      const card=panel.locator("#commentary-101");
+      if(width>=768)await card.hover();
+      await card.getByRole("button",{name:"Commentary options",exact:true}).click();
+      await page.getByRole("dialog",{name:"Commentary actions",exact:true}).getByRole("button",{name:"Edit commentary",exact:true}).click();
+      const edit=panel.getByRole("region",{name:"Edit commentary editor",exact:true});
+      await edit.getByText("Footnotes (2)",{exact:true}).click();
+      const remove=edit.getByRole("button",{name:"Delete unlinked footnote 7",exact:true});
+      await remove.click();
+      const confirmation=page.getByRole("dialog",{name:"Delete this footnote?",exact:true});
+      await confirmation.waitFor();
+      const cancel=confirmation.getByRole("button",{name:"Cancel",exact:true});
+      assert(await cancel.evaluate(e=>e===document.activeElement));
+      assert((await cancel.boundingBox()).height>=44);
+      await cancel.click();
+      await confirmation.waitFor({state:"hidden"});
+      await page.waitForFunction(()=>document.activeElement?.getAttribute("aria-label")==="Delete unlinked footnote 7");
+      await remove.click();
+      await confirmation.waitFor();
+      await page.keyboard.press("Escape");
+      await confirmation.waitFor({state:"hidden"});
+      await page.waitForFunction(()=>document.activeElement?.getAttribute("aria-label")==="Delete unlinked footnote 7");
+      assert(await remove.isVisible());
+      assert.equal(notes[0].commentary_footnotes.length,2);
+      await remove.click();
+      await confirmation.getByRole("button",{name:"Delete",exact:true}).click();
+      await confirmation.waitFor({state:"hidden"});
+      await edit.getByText("Footnotes (1)",{exact:true}).waitFor();
+      assert.equal(await remove.count(),0);
+      assert(await edit.getByText("Retained footnote",{exact:true}).isVisible());
+      await page.waitForFunction(()=>document.activeElement?.getAttribute("aria-label")==="Add footnote");
+      assert.equal(notes[0].commentary_footnotes.length,2);
+      await edit.getByRole("button",{name:"Save commentary",exact:true}).click();
+      await edit.waitFor({state:"hidden"});
+      assert.deepEqual(notes[0].commentary_footnotes,[{sort_order:1,body:"Retained footnote"}]);
+      console.log(width+"px shared dialog Cancel/Escape, focus restoration, confirmed draft removal and saved retained footnote PASS");
+      await context.close();
+    }
+  }else if(process.argv.includes("--qa-pane-transition")){
     const width=390,context=await browser.newContext({viewport:{width,height:850},hasTouch:true,isMobile:true,reducedMotion:"no-preference"});
     await context.addCookies([{name:"sb-127-auth-token",value:session(editor),url:base}]);
     const page=await context.newPage();page.setDefaultTimeout(15000);
@@ -642,7 +690,7 @@ try {
       });
       await page.keyboard.press("Shift");
     }
-    if (width < 768) await page.locator("dialog.studio-commentary-sheet h2[id]").waitFor({ state: "attached" });
+    if (width < 768) await page.locator("dialog.studio-commentary-sheet [data-studio-sheet-heading]").waitFor({ state: "attached" });
     const verse = number => page.getByRole("button", { name: "Open commentary for Genesis 1:" + number, exact:true }).click();
     const visibleList = () => page.locator("[data-commentary-order-item]:visible").evaluateAll(items => items.map(item => Number(item.dataset.commentaryOrderItem)));
     if (id === viewer) {
@@ -718,7 +766,9 @@ try {
       await editorPane.getByRole("textbox", { name: "Commentary", exact: true }).getByText("Creation overview").waitFor();
     }
     // Two chapter-one verses in a continuous reader must have different names.
-    await page.getByRole("button", { name:"Load next chapter", exact:true }).click();
+    // Continuous navigation now warms the next chapter as the reader approaches its end.
+    await page.locator('[data-reader-chapter][data-chapter="1"] [data-reading-verse="31"]').scrollIntoViewIfNeeded();
+    await page.locator('[data-reader-chapter][data-chapter="2"]').waitFor({state:"attached"});
     for (const chapter of [1, 2]) {
       for (const action of ["Open commentary for", "Edit translation for"]) {
         const button = page.getByRole("button", { name:`${action} Genesis ${chapter}:1`, exact:true });
@@ -727,10 +777,11 @@ try {
       }
     }
     await page.goto(route);
-    if (width < 768) await page.locator("dialog.studio-commentary-sheet h2[id]").waitFor({state:"attached"});
+    if (width < 768) await page.locator("dialog.studio-commentary-sheet [data-studio-sheet-heading]").waitFor({state:"attached"});
     const firstVerse = page.getByRole("button", { name:"Open commentary for Genesis 1:1", exact:true });
     if (width < 768) await firstVerse.tap(); else { await firstVerse.focus(); await firstVerse.press("Enter"); }
     const originalCard = scope.locator("#commentary-101");
+    if (width >= 768) await originalCard.hover(); // Desktop actions intentionally reveal on hover/focus.
     await originalCard.getByRole("button", { name:"Commentary options", exact:true }).click();
     await page.getByRole("dialog", { name:"Commentary actions", exact:true }).getByRole("button", { name:"Edit commentary", exact:true }).click();
     const editPane = scope.getByRole("region", { name:"Edit commentary editor", exact:true });
@@ -762,7 +813,7 @@ try {
     const pendingDraftKey = "drashx:commentary-draft:v1:" + editor + ":9:3:new";
     async function reloadDraft() {
       await page.reload();
-      if (width < 768) await page.locator("dialog.studio-commentary-sheet h2[id]").waitFor({state:"attached"});
+      if (width < 768) await page.locator("dialog.studio-commentary-sheet [data-studio-sheet-heading]").waitFor({state:"attached"});
       await verse(3);
       const first = page.getByRole("button", {name:"Add commentary",exact:true});
       if (width < 768) await first.tap(); else await first.click();

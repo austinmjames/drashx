@@ -1,3 +1,6 @@
+import {SectionDisplayRegistration} from "@/app/components/section-display-registration";
+import { LanguageAvailabilityBadge,LanguageAvailabilityDetails } from "@/app/components/language-availability";
+import { canonicalLanguageTag,languageName,languageDirection,sectionTextRole } from "@/lib/language-availability";
 import { StatusNotice } from "@/app/components/status-notice";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -5,7 +8,9 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { ChevronRight } from "lucide-react";
-import { parseSectionPage, readSection, sectionReaderHref } from "@/lib/section-reader";
+import { parseSectionPage, readSection, sectionReaderHref, sectionTranslationAvailable } from "@/lib/section-reader";
+import {currentProjectResume} from "@/lib/project-resume";
+import {sectionProjectCreationHref,sectionProjectHref} from "@/lib/project-section-translation";
 import LoadingSections from "../../loading";
 
 type Params = { work: string; segments?: string[] };
@@ -33,6 +38,8 @@ async function WorkSection({params,searchParams}: {params: Promise<Params>; sear
       <StatusNotice tone={result.kind === "unconfigured" ? "warning" : "error"}>{result.kind === "unconfigured" ? "The section catalog is not configured." : "This section could not be loaded. Try again later."}</StatusNotice>
     </main>
   );
+  const canTranslate=result.node&&await sectionTranslationAvailable(result.node.id);
+  const active=canTranslate?await currentProjectResume():null;
   const crumbs = [
     {title:"Section reader",href:sectionReaderHref()},
     {title:result.work.title,href:sectionReaderHref(work)},
@@ -53,20 +60,24 @@ async function WorkSection({params,searchParams}: {params: Promise<Params>; sear
       </nav>
       <header>
         {result.node && <p className="text-sm capitalize text-fg-secondary">{result.node.kind.replaceAll("-"," ")}</p>}
-        <h1 className="font-display text-[28px] font-semibold">{result.node?.title ?? result.work.title}</h1>
+        <div className="flex flex-wrap items-center gap-2"><h1 className="font-display text-[28px] font-semibold">{result.node?.title ?? result.work.title}</h1><LanguageAvailabilityBadge availability={result.node&&result.texts.length?result.passageAvailability:result.workAvailability}/></div>
+        <LanguageAvailabilityDetails availability={result.node&&result.texts.length?result.passageAvailability:result.workAvailability}/>
       </header>
+      <SectionDisplayRegistration path={sectionReaderHref(work,segments)} hasOriginal={result.texts.some(text=>text.body.trim()&&sectionTextRole(result.work.language_code,text.language_code)==="original")} hasTranslation={result.texts.some(text=>text.body.trim()&&sectionTextRole(result.work.language_code,text.language_code)==="translation")}/>
       {result.texts.length ? (
         <article aria-label="Section text" className="grid gap-6">
           {result.texts.map(text => {
-            const baseLanguage = text.language_code.split("-")[0];
-            const lang = baseLanguage === "he" || baseLanguage === "grc" ? baseLanguage : text.language_code;
-            const direction = baseLanguage === "he" ? "rtl" : baseLanguage === "grc" ? "ltr" : text.direction;
+            const lang=canonicalLanguageTag(text.language_code)??"und";
+            const baseLanguage=lang.split("-")[0];
+            const direction=languageDirection(lang,text.direction);
             return <section key={text.language_code} lang={lang} dir={direction} className="min-w-0">
-              <p className={`whitespace-pre-wrap ${lang === "he" ? "scripture-he" : lang === "grc" ? "scripture-grc" : "scripture-en"}`}>{text.body}</p>
+              {result.texts.length>1&&<h2 className="mb-1 text-xs font-medium text-fg-secondary">{languageName(lang)}</h2>}
+              <p data-section-text-role={sectionTextRole(result.work.language_code,lang)} className={`scripture-section whitespace-pre-wrap wrap-anywhere ${["he","hbo"].includes(baseLanguage) ? "scripture-he" : baseLanguage === "grc" ? "scripture-grc" : ["ar","fa","ur"].includes(baseLanguage) ? "scripture-ar" : "scripture-en"}`}>{text.body}</p>
             </section>;
           })}
         </article>
       ) : result.node && !result.children.length ? <p>No text has been added to this section yet.</p> : null}
+      {canTranslate&&<div className="flex flex-wrap items-center gap-2">{active?.project.canTranslate&&<Link href={sectionProjectHref(active.project.slug,work,segments)} className="inline-flex min-h-11 w-fit items-center rounded-full bg-md-secondary-container px-4 text-sm font-medium text-md-on-secondary-container">Translate in {active.project.title}</Link>}<Link href={sectionProjectCreationHref(work,segments)} className="inline-flex min-h-11 w-fit items-center rounded-full bg-md-secondary-container px-4 text-sm font-medium text-md-on-secondary-container">Start a translation project</Link></div>}
       {result.children.length > 0 && (
         <section aria-labelledby="nested-sections">
           <h2 id="nested-sections" className="mb-2 text-xl font-semibold">Sections</h2>

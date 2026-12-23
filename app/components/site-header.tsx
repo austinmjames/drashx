@@ -1,3 +1,4 @@
+import { currentProjectInvitationCount } from "@/lib/project-invite-delivery";
 import { CircleUserRound, LibraryBig } from "lucide-react";
 import { GuardedWorkspaceLink } from "./guarded-workspace-link";
 import { MobileHeaderActions } from "./mobile-header-actions";
@@ -18,7 +19,7 @@ import { publicBooks } from "@/lib/scripture";
 
 export async function SiteHeader() {
   const chapters = Object.fromEntries(publicBooks().map(book => [book.slug, book.chapters]));
-  const [account, projects,{user},resume,requestHeaders] = await Promise.all([loadAccountShell(), currentReaderProjects(),currentUser(),currentProjectResume(),headers()]);
+  const [account, projects,{user},resume,requestHeaders,invitationCount] = await Promise.all([loadAccountShell(), currentReaderProjects(),currentUser(),currentProjectResume(),headers(),currentProjectInvitationCount()]);
 
   const numberingByProject = Object.fromEntries(projects.map(p => [p.slug, p.numbering ?? "hebrew"] as const));
 
@@ -26,7 +27,7 @@ export async function SiteHeader() {
     <>
       <header className="sticky top-0 z-30 bg-md-surface-container pt-[env(safe-area-inset-top)] md:pt-0">
         <SiteHeaderSize />
-        <div className="dx-site-header-frame mx-auto flex min-h-16 w-full max-w-6xl items-center gap-1 px-2 py-2 sm:gap-3 md:px-6">
+        <div className={`dx-site-header-frame mx-auto flex min-h-16 w-full items-center gap-1 px-2 py-2 sm:gap-3 md:px-6 ${user?"max-w-none":"max-w-6xl"}`}>
           <Link href="/" aria-label="DrashX home" className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring">
             <DxMonogram className="h-6 w-9" />
           </Link>
@@ -51,7 +52,7 @@ export async function SiteHeader() {
             </div>
           </nav>
         </div>
-        {user&&<WorkspaceProjectHeader projects={projects} resumeSlug={resume?.project.slug??null} resumeHref={resume?.href??null} storageKey={projectResumeCookie(user.id)+":rail"} initialPath={requestHeaders.get("x-drashx-navigation-path")??"/"}/>}
+        {user&&<WorkspaceProjectHeader invitationCount={invitationCount} projects={projects} resumeSlug={resume?.project.slug??null} resumeHref={resume?.href??null} storageKey={projectResumeCookie(user.id)+":rail"} initialPath={requestHeaders.get("x-drashx-navigation-path")??"/"}/>}
       </header>
     </>
   );

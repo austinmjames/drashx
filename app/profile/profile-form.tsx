@@ -7,10 +7,10 @@ import { liveProfileDraft, type PreviewProject } from "@/lib/profile-live-previe
 import { profilePreview, type ProfileDraft } from "@/lib/public-profile";
 import { ProfileCard } from "./profile-card";
 
-export function ProfileForm({ action, unpublishAction, children, initial, projects }: {
+export function ProfileForm({ action, unpublishAction, children, initial, projects,projectBioAvailable=false }: {
   action: (data: FormData) => void | Promise<void>;
   unpublishAction: () => void | Promise<void>;
-  children: ReactNode; initial:ProfileDraft; projects:readonly PreviewProject[];
+  children: ReactNode; initial:ProfileDraft; projects:readonly PreviewProject[];projectBioAvailable?:boolean;
 }) {
   const form=useRef<HTMLFormElement>(null);
   const [draft,setDraft]=useState(initial);
@@ -68,6 +68,8 @@ export function ProfileForm({ action, unpublishAction, children, initial, projec
         <p className="mt-1 text-xs text-fg-secondary">{draft.published?(draft.search_discoverable?"Public and searchable after saving.":"Public after saving; not listed in search."):"Private unless you choose to publish."}</p>
       </div>
       <ProfileCard preview={profilePreview(draft)} localImage={localImage}/>
+      {projectBioAvailable&&draft.show_bio_project&&<section aria-label="Project collaborator bio preview" className="grid gap-1 rounded-xl border border-border-subtle p-3"><h3 className="text-sm font-semibold">Project collaborator preview</h3><p dir="auto" className="whitespace-pre-wrap wrap-anywhere text-sm text-fg-secondary">{draft.bio||"No bio entered."}</p></section>}
+
       {initial.published&&<form action={unpublishAction}><button type="submit" className={accountSecondaryButtonClass}><LockKeyhole aria-hidden="true" className="size-4"/> Unpublish profile</button></form>}
     </aside>
   </div>;

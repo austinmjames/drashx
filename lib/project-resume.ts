@@ -26,7 +26,7 @@ export const currentProjectResume = cache(async () => {
       return { project, href: projectPassageHref(project.slug, book.slug, chapter, match[4] ? Number(match[4]) : undefined) };
     }
   }
-  return { project, href: projectPassageHref(project.slug, "genesis", 1) };
+  return { project, href: project.sectionStartHref??projectPassageHref(project.slug, "genesis", 1) };
 });
 
 export function readerResumeCookie(userId: string) {

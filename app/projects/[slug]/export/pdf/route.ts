@@ -1,3 +1,6 @@
+import {loadProjectCredits} from "@/lib/publication-credit-data";
+import {resolveCurrentCredits,restoreContributorCredits,sameCreditChoices} from "@/lib/publication-credits";
+import {defaultsForExport} from "@/lib/project-export-options";
 import { loadAccountShell } from "@/lib/account-shell";
 import { displayExportBook } from "@/lib/export-book-picker";
 import { isJsonRequest, readSmallJson, RequestBodyTooLarge } from "@/lib/request-json";
@@ -29,18 +32,48 @@ export async function POST(request: Request, {params}: {params: Promise<{slug: s
   try {
     const access = await loadExportProject(slug);
     if (access.kind !== "ok") return reply({error:access.kind === "auth" ? "Sign in to export this project." : "Project not found."},access.kind === "auth" ? 401 : 404);
-    const options = parseExportOptions(body.options,access.books,false,access.numbering);
-    if (typeof options === "string") return reply({error:options},400);
+    const requested = parseExportOptions(body.options,access.books,false,access.numbering);
+    if (typeof requested === "string") return reply({error:requested},400);
+    let options = requested;
+    const catalog=await loadProjectCredits(access.supabase,access.project.id);
+    if(catalog?.unavailable)return reply({error:"Contributor credits could not be checked. Try again before exporting."},503);
+    const stored=access.project.export_settings;
+    const parsed= parseExportOptions(stored&&typeof stored==="object"&&!Array.isArray(stored)?{bookIds:access.legacyIds,...stored}:stored,access.books,true,access.numbering);
+    const baseDefaults=typeof parsed==="string"?defaultsForExport(access.project.title,access.legacyIds):parsed;
+    const effectiveDefaults=restoreContributorCredits(baseDefaults,catalog);
+    // A legacy caller without an explicit credit selection gets the same
+    // current auto-inclusion as the studio, never a silent omission.
+    if(catalog?.enabled&&options.credits===undefined&&options.creditExclusions===undefined)
+      options=restoreContributorCredits(options,catalog);
+    if(!access.isOwner&&(catalog?.enabled||effectiveDefaults.credits?.some(c=>c.contributorId)||options.credits?.some(c=>c.contributorId))&&!sameCreditChoices(options,effectiveDefaults))return reply({error:"Only the project owner can change contributor credit choices."},403);
     if (body.intent === "save") {
       if (!access.canEdit) return reply({error:"Only project editors can save default export settings."},403);
+      const resolved=resolveCurrentCredits(options,catalog,false);
+      if(typeof resolved==="string")return reply({error:resolved},409);
+      options=resolved;
+      // An editor saving unrelated layout settings must not persist automatic
+      // defaults or modify owner-linked choices.
+      if(!access.isOwner&&(catalog?.enabled||baseDefaults.credits?.some(c=>c.contributorId))){
+        options={...options,credits:baseDefaults.credits,creditExclusions:baseDefaults.creditExclusions};
+      }
       const {data,error} = await access.supabase.from("projects").update({export_settings:options}).eq("id",access.project.id).select("id").maybeSingle();
       return error || !data ? reply({error:"Defaults could not be saved."},409) : reply({saved:true});
     }
+    // Validate selected links now and again after data loading, before any PDF
+    // assembly. Consent withdrawal/name change never silently changes a proof.
+    const resolved=resolveCurrentCredits(options,catalog,true);
+    if(typeof resolved==="string")return reply({error:resolved},409);
+    options=resolved;
     const naming = options.bookNaming ?? (await loadAccountShell()).readerNaming;
     const books = access.books.map(book=>({...book,title:displayExportBook(book,naming)}));
     const project = await loadExportData(access.supabase,access.project,books,options,options.numbering === "project" || !options.numbering ? access.numbering : options.numbering);
     project.chapters = project.chapters.filter(chapter => hasPrintableChapter(chapter, options));
     if (!project.chapters.length) return reply({error:"No printable verses or notes match this range and selection."},422);
+    if(options.credits?.some(c=>c.contributorId)){
+      const latest=resolveCurrentCredits(options,await loadProjectCredits(access.supabase,access.project.id),true);
+      if(typeof latest==="string")return reply({error:latest},409);
+      options=latest;
+    }
     const result = await composeProjectPdf(sectionsForPrint(project,options),options,true);
     if (!result.pdf) return reply({pageCount:result.pageCount,warning:result.warning,notices:project.notices});
     const file = slug.replace(/[^a-z0-9-]/giu,"").slice(0,120) || "drashx";

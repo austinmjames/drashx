@@ -1,0 +1,18 @@
+import assert from "node:assert/strict";
+import { decodePublishedWork,decodeWorkState,decodeManagedWorks,decodeWorkSummaries,workReviewPath } from "../lib/public-work-publication";
+const id="14100000-0000-4000-8000-000000000001",project="14100000-0000-4000-8000-000000000002";
+const snapshot={title:"Book chapter",body:"Reviewed text",reference:"Genesis 1:1",footnotes:[{number:1,body:"Reviewed note"}],byline:null};
+const raw={...snapshot,id,project_public_id:project,published_at:"2026-12-22T08:00:00Z",kind:"commentary",book_slug:"genesis",chapter_number:1,author_id:"DO NOT LEAK",private_slug:"PRIVATE"};
+const result=decodePublishedWork(raw);
+assert(result);assert.equal(result.projectId,project);assert.equal("author_id" in result,false);assert.equal("private_slug" in result,false);
+assert.equal(decodePublishedWork({...raw,project_public_id:"https://outside.invalid"}),null);
+assert.equal(decodePublishedWork({...raw,book_slug:"../../outside"}),null);
+assert.equal(decodePublishedWork({...raw,body:"a".repeat(150001)}),null);
+assert.equal(decodePublishedWork({...raw,byline:42}),null);
+assert.equal(decodePublishedWork({...raw,footnotes:[{number:-1,body:"invalid"}]}),null);
+assert.equal(decodeWorkSummaries([raw,{...raw,id:"no"}]).length,1);
+assert.equal(decodeManagedWorks([{...raw,state:"pending",revision:1,source_id:1}]).length,1);
+const state={enabled:true,project_visible:true,can_author:true,can_owner:false,revision:0,state:"none",public_id:null,source:snapshot,source_hash:"a".repeat(64),snapshot:null,source_changed:false};
+assert(decodeWorkState(state));assert.equal(decodeWorkState({...state,state:"published"}),null);
+assert.equal(workReviewPath("private slug","article",10),"/projects/private%20slug/publication/article/10");
+console.log("Public work projections, malformed data, private-field exclusion and review route PASS");

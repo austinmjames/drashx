@@ -1,0 +1,18 @@
+import assert from "node:assert/strict";
+import {bookstoreLink} from "../lib/profile-bookstore-link";
+import {emptyDraft,profilePreview,publishedPreview} from "../lib/public-profile";
+import {emptyProfileSectionVisibility} from "../lib/profile-section-visibility";
+import {liveProfileDraft} from "../lib/profile-live-preview";
+assert.equal(bookstoreLink(""),"");
+assert.equal(bookstoreLink("https://books.example/author?a=1"),"https://books.example/author?a=1");
+assert.equal(bookstoreLink("http://books.example"),"http://books.example/");
+for(const bad of ["javascript:alert(1)","data:text/html,nop","mailto:a@b","//books.example","https:books.example","https://u:p@books.example","https://books.example\\@evil.example","https://books.example/\n","https://","https://a b.example","https://books.example/"+"a".repeat(300)])assert.equal(bookstoreLink(bad),null,bad);
+const draft={...emptyDraft,...emptyProfileSectionVisibility(),bookstore_url:"https://books.example/",show_bookstore_public:false};
+assert.equal(profilePreview(draft).bookstoreUrl,"");
+assert.equal(profilePreview({...draft,show_bookstore_public:true}).bookstoreUrl,"https://books.example/");
+assert.equal(profilePreview({...draft,show_bookstore_public:true,bookstore_url:"javascript:alert(1)"}).bookstoreUrl,"");
+assert.equal(publishedPreview({...emptyDraft,bookstore_url:"https://books.example/"}).bookstoreUrl,"https://books.example/");
+const form=new FormData();form.set("bookstore_visibility_present","1");form.set("bookstore_url","http://books.example");form.set("show_bookstore_public","on");
+assert.equal(profilePreview(liveProfileDraft(form,draft,[])).bookstoreUrl,"http://books.example/");
+assert.equal(profilePreview(draft).bookstoreUrl,"");
+console.log("Bookstore link safe protocol, independent visibility and private live preview PASS");

@@ -1,0 +1,40 @@
+import {loadExportProject} from "@/lib/project-export-data";
+import {loadProjectCredits} from "@/lib/publication-credit-data";
+import {restoreContributorCredits,resolveCurrentCredits,sameCreditChoices} from "@/lib/publication-credits";
+import {defaultsForExport,parseExportOptions} from "@/lib/project-export-options";
+import {decodeSectionExport,sectionExportFontCoverage,sectionTranslationPrint} from "@/lib/section-translation-print";
+import {composeProjectPdf,ExportCapacityError} from "@/lib/project-export-pdf";
+
+export const maxDuration=60;
+const headers={"Cache-Control":"private, no-store","X-Content-Type-Options":"nosniff","X-Robots-Tag":"noindex"};
+const fail=(message:string,status:number)=>Response.json({error:message},{status,headers});
+export async function GET(request:Request,{params}:{params:Promise<{slug:string}>}){
+ const {slug}=await params;
+ const url=new URL(request.url);
+ const work=Number(url.searchParams.get("work")),rawSection=url.searchParams.get("section"),section=rawSection?Number(rawSection):null;
+ if(!Number.isSafeInteger(work)||work<1||section!==null&&(!Number.isSafeInteger(section)||section<1))return fail("Choose a valid work or section.",400);
+ try{
+  const access=await loadExportProject(slug);
+  if(access.kind!=="ok")return fail("Project not available.",access.kind==="auth"?401:404);
+  const result=await access.supabase.rpc("my_project_section_work_export",{p_project:access.project.id,p_work:work,p_section:section});
+  if(result.error)return fail("Section export is unavailable.",503);
+  if(result.data?.tooLarge)return fail("Choose a smaller section to export.",413);
+  const data=decodeSectionExport(result.data);if(!data?.items.length)return fail("No eligible source text is available to export.",422);
+  const stored=access.project.export_settings;
+  const parsed=parseExportOptions(stored&&typeof stored==="object"&&!Array.isArray(stored)?{bookIds:access.legacyIds,...stored}:stored,access.books,true,access.numbering);
+  const catalog=await loadProjectCredits(access.supabase,access.project.id);
+  const initial=typeof parsed==="string"?defaultsForExport(access.project.title):parsed;
+  const baseOptions={...initial,original:true,translation:true,commentary:false,verseColumns:1 as const,verseLayout:"stacked" as const,fields:{...initial.fields,title:access.project.title+" — "+data.title}};
+  const options=restoreContributorCredits(baseOptions,catalog);
+  if(!sameCreditChoices(baseOptions,options))return fail("Contributor credits have changed. Review and save credits in Export settings before building this section PDF.",409);
+  const checked=resolveCurrentCredits(options,catalog,true);
+  if(typeof checked==="string")return fail(checked,409);
+  if(!sectionExportFontCoverage(data,checked))return fail("The print typeface for one of these languages is not yet verified. Your text remains saved.",422);
+  // Recheck current credit consent immediately before composition.
+  const latest=resolveCurrentCredits(checked,await loadProjectCredits(access.supabase,access.project.id),true);
+  if(typeof latest==="string")return fail(latest,409);
+  const pdf=await composeProjectPdf(sectionTranslationPrint(data,latest),latest,true);
+  if(!pdf.pdf||pdf.pdf.byteLength>4250000)return fail("Choose a smaller range to export.",413);
+  return new Response(new Uint8Array(pdf.pdf),{headers:{...headers,"Content-Type":"application/pdf","Content-Disposition":`attachment; filename="${slug.replace(/[^a-z0-9-]/gi,"").slice(0,100)}-sections.pdf"`}});
+ }catch(error){return fail(error instanceof ExportCapacityError?error.message:"Section PDF could not be built. Try a smaller range.",error instanceof ExportCapacityError?429:500);}
+}

@@ -6,6 +6,7 @@ import { verifiedAnalyticsControls } from "@/lib/analytics-controls";
 import { WorkspaceFooter } from "./components/workspace-footer";
 import { headers } from "next/headers";
 import { currentUser } from "@/lib/supabase/server";
+import {IdentityCardProvider} from "./components/identity-card-provider";
 import { ActionToastViewport } from "./components/action-toast";
 import { AccountPrefsSync } from "./components/account-prefs-sync";
 import { PageScrollbar } from "./components/page-scrollbar";
@@ -63,6 +64,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: readerPrefsInitScript() }} />
       </head>
       <body className="dx-mobile-nav-layout flex min-h-full flex-col bg-canvas text-fg-primary">
+        <IdentityCardProvider enabled={process.env.DRASHX_IDENTITY_CARDS_ENABLED==="1"}>
         <SkipToMain />
         <ReaderPrefsSync />
         <ActionToastViewport />
@@ -78,6 +80,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <div className="flex min-w-0 flex-1 flex-col">{children}</div>
         </div>
         <Suspense fallback={null}><FooterWithVerifiedMetrics /></Suspense>
+        </IdentityCardProvider>
       </body>
     </html>
   );

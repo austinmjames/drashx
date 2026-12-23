@@ -3,6 +3,7 @@
 import { BookOpen, ChevronRight, Ellipsis, SlidersHorizontal, X } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState, type MouseEvent } from "react";
+import {useSectionDisplayOptions} from "./reader-display-options";
 import { readerLocation } from "@/lib/reader-navigation";
 
 export type MobileHeaderAction = "books"|"reader"|"projects";
@@ -20,7 +21,8 @@ export function MobileHeaderActions(){
   const heading=useRef<HTMLHeadingElement>(null);
   const id=useId();
   const [opened,setOpened]=useState(false);
-  const reader=opened&&!!readerLocation(pathname);
+  const section=useSectionDisplayOptions(pathname);
+  const reader=opened&&(!!readerLocation(pathname)||!!section);
   useEffect(()=>{dialog.current?.close();},[pathname]);
   useEffect(()=>{const wide=matchMedia("(min-width:768px)");const resize=()=>{if(wide.matches)dialog.current?.close();};wide.addEventListener("change",resize);return()=>wide.removeEventListener("change",resize);},[]);
   function close(){dialog.current?.close();setOpened(false);trigger.current?.focus({preventScroll:true});}

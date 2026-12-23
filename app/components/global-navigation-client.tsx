@@ -47,7 +47,7 @@ export function GlobalNavigationClient({ account, projectSlugs, initialPath }: {
 
   const destinations = [
     { label: "Read", href: account.signedIn ? "/" : "/read", icon: BookOpen, current: pathname.startsWith("/read") },
-    { label: "Research", href: "/browse", icon: LibraryBig, current: pathname.startsWith("/browse") },
+    { label: "Research", href: "/browse", icon: LibraryBig, current: pathname.startsWith("/browse")||pathname.startsWith("/search/concordance")||pathname.startsWith("/research/") },
     ...(account.signedIn ? [{ label: "Projects", href: "/projects", icon: FolderOpen, current: pathname.startsWith("/projects") }] : []),
     ...(account.signedIn ? [{label:"Profile",href:"/profile/view",icon:UserRound,current:pathname.startsWith("/profile")||pathname===account.ownerPublicHref}] : []),
     { label: "Settings", href: "/settings", icon: Settings2, current: pathname.startsWith("/settings") },

@@ -1,3 +1,6 @@
+import {IdentityCardTrigger} from "@/app/components/identity-card-provider";
+import {memberNames} from "@/lib/collaboration-identity";
+import { PendingRouteLink } from "@/app/components/pending-route-link";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -6,7 +9,8 @@ import { redirect } from "next/navigation";
 import { currentUser } from "@/lib/supabase/server";
 import { currentReaderProjects } from "@/lib/reader-projects";
 import { decodeActivitySummary,decodeReviewSummary } from "@/lib/personal-review-server";
-import { reviewFiltersAvailable, nestedRepliesAvailable } from "@/lib/reply-thread-feature";
+import { reviewFiltersAvailable, nestedRepliesAvailable,replyBranchStatus } from "@/lib/reply-thread-feature";
+
 import { parseReviewQuery, reviewHref, reviewAnchor,reviewSource,validReviewId,reviewFilterStatus,reviewAuthorOptions,reviewWithoutCursor,type ReviewQuery,type ReviewRow,type ReviewSource,type MentionTarget } from "@/lib/personal-review";
 import { NotificationFilters } from "./notification-filters";
 import { ReviewScopeRedirect } from "./project-filter";
@@ -43,7 +47,7 @@ async function ReviewBody({searchParams}:{searchParams:Promise<Record<string,unk
  if(!query.project)unavailable=true;
  if(query.project){if(!projects.some(p=>p.slug===query.project))unavailable=true;else {const {data,error}=await supabase.from("projects").select("id").eq("slug",query.project).maybeSingle();projectId=validReviewId(data?.id);if(error||!projectId)unavailable=true;}}
  let unified=false;
- let filtered=false;
+ let filtered=false,branchAware=false;
  let authors:{value:string;label:string}[]=[];
  let summary=null as ReturnType<typeof decodeReviewSummary>;
  let rows:ActivityRow[]=[];
@@ -54,9 +58,12 @@ async function ReviewBody({searchParams}:{searchParams:Promise<Record<string,unk
    if(activityQuery.before&&!activityQuery.beforeKind){delete activityQuery.before;delete activityQuery.beforeId;}
    const supportsFilters=await reviewFiltersAvailable(supabase);
    if(supportsFilters){
-    const [s,p,a]=await Promise.all([supabase.rpc("review_activity_summary",{p_project:projectId}),supabase.rpc("review_filtered_page",{p_mode:activityQuery.mode,p_status:reviewFilterStatus(activityQuery),p_project:projectId,p_author:activityQuery.user??null,p_before:activityQuery.before??null,p_before_kind:activityQuery.beforeKind??null,p_before_id:activityQuery.beforeId??null,p_limit:pageSize+1}),supabase.rpc("review_filtered_authors",{p_mode:activityQuery.mode,p_project:projectId})]);
+    const branchStatus=await replyBranchStatus(supabase),branch=branchStatus==="enabled";branchAware=branch;
+    if(branchStatus==="unavailable"){unified=true;filtered=true;failed=true;query=activityQuery;}
+    else {
+    const [s,p,a]=await Promise.all([supabase.rpc(branch?"review_branch_summary":"review_activity_summary",{p_project:projectId}),supabase.rpc(branch?"review_branch_filtered_page":"review_filtered_page",{p_mode:activityQuery.mode,p_status:reviewFilterStatus(activityQuery),p_project:projectId,p_author:activityQuery.user??null,p_before:activityQuery.before??null,p_before_kind:activityQuery.beforeKind??null,p_before_id:activityQuery.beforeId??null,p_limit:pageSize+1}),supabase.rpc(branch?"review_branch_filtered_authors":"review_filtered_authors",{p_mode:activityQuery.mode,p_project:projectId})]);
     const missing=[s.error,p.error,a.error].some(error=>error&&["PGRST202","42883"].includes(error.code));
-    if(!missing){
+    if(!missing||branch){
      unified=true;filtered=true;query=activityQuery;
      summary=!s.error?decodeActivitySummary(s.data):null;
      const options=!a.error?reviewAuthorOptions(a.data):null;
@@ -64,6 +71,7 @@ async function ReviewBody({searchParams}:{searchParams:Promise<Record<string,unk
      if(!p.error&&Array.isArray(p.data)&&p.data.every(row=>isActivityRow(row,query.project!,projectId!)))rows=p.data;
      else failed=true;
      failed ||= !summary||!options;
+    }
     }
    }
    if(!unified){
@@ -94,8 +102,8 @@ async function ReviewBody({searchParams}:{searchParams:Promise<Record<string,unk
   }
  }
  const shown=rows.slice(0,pageSize);
- const labels=new Map<string,string>();
- await Promise.all([...new Set(shown.map(r=>r.project_id))].map(async id=>{const {data}=await supabase.rpc("review_mention_candidates",{p_project:id});if(Array.isArray(data))for(const row of data as MentionTarget[]){if(typeof row.label==="string"&&typeof row.user_id==="string")labels.set(`${id}:${row.user_id}`,row.label);}}));
+ const labels=new Map<string,string>(),aliases=new Map<string,string>();
+ await Promise.all([...new Set(shown.map(r=>r.project_id))].map(async id=>{const [c,n]=await Promise.all([supabase.rpc("review_mention_candidates",{p_project:id}),supabase.rpc("studio_member_names",{p_project:id})]);if(!c.error&&Array.isArray(c.data))for(const row of c.data as MentionTarget[]){if(typeof row.label==="string"&&typeof row.user_id==="string"){labels.set(`${id}:${row.user_id}`,row.label);aliases.set(`${id}:${row.user_id}`,row.label);}}if(!n.error)for(const [user,name] of memberNames(n.data))labels.set(`${id}:${user}`,name);}));
  const last=shown.at(-1);
  const otherMode=unified?"activity":"mentions";
  const activeStatus=reviewFilterStatus(query);
@@ -103,11 +111,12 @@ async function ReviewBody({searchParams}:{searchParams:Promise<Record<string,unk
  return <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-4 px-4 py-6 sm:px-6 sm:py-10">
   <header className="flex flex-wrap items-center justify-between gap-2"><h1 className="inline-flex items-center gap-2 text-xl font-semibold sm:text-2xl"><MessageSquareCheck className="size-5 text-md-primary" aria-hidden="true"/>Review</h1></header>
   <nav aria-label="Review filters" className="flex gap-1 rounded-full bg-md-surface-container p-1">
-    <Link className={tabClass} href={reviewHref(tabQuery("unresolved"))} prefetch={false} aria-current={query.mode==="unresolved"?"page":undefined}>Unresolved{summary?` (${summary.unresolved})`:""}</Link>
-    <Link className={tabClass} href={reviewHref(tabQuery(otherMode))} prefetch={false} aria-current={query.mode!=="unresolved"?"page":undefined}>{unified?"Mentions & replies":"Mentions"}{summary?` (${summary.mentions})`:""}</Link>
+    <PendingRouteLink className={tabClass} href={reviewHref(tabQuery("unresolved"))} prefetch={false} aria-current={query.mode==="unresolved"?"page":undefined}>{filtered?"My commentary":"Unresolved"}{summary?` (${summary.unresolved})`:""}</PendingRouteLink>
+    <PendingRouteLink className={tabClass} href={reviewHref(tabQuery(otherMode))} prefetch={false} aria-current={query.mode!=="unresolved"?"page":undefined}>{unified?"Mentions & replies":"Mentions"}{summary?` (${summary.mentions})`:""}</PendingRouteLink>
   </nav>
-  {filtered&&!failed&&<NotificationFilters query={query} authors={authors}/>}
-  <p className="text-xs text-fg-secondary">{query.mode==="unresolved"?(filtered&&activeStatus==="all"?"All replies on your commentary in this project, including resolved.":"Unresolved replies on your commentary in this project."):unified?(filtered&&activeStatus==="unresolved"?"Unresolved commentary mentions and direct replies. Article replies appear under All.":"Mentions and direct replies in this project, including read and resolved items."):"Replies in this project that tagged you, including read and resolved replies."}</p>
+  {filtered&&!failed&&<NotificationFilters query={query} authors={authors} branchResolution={branchAware}/>}
+  <p className="text-xs text-fg-secondary">{query.mode==="unresolved"?(filtered&&activeStatus==="all"?"All replies on your commentary in this project, including resolved.":"Unresolved replies on your commentary in this project."):unified?(branchAware?"Mentions and direct replies in this project, excluding resolved branches.":filtered&&activeStatus==="unresolved"?"Unresolved commentary mentions and direct replies. Article replies appear under All.":"Mentions and direct replies in this project, including read and resolved items."):"Replies in this project that tagged you, including read and resolved replies."}</p>
+
   {params.notice==="unavailable"&&<p role="status" className="rounded-lg bg-md-surface-container p-3 text-sm">That reply is no longer available in your review queue.</p>}
   {unavailable?<p className="text-sm text-fg-secondary">This project is not available. Choose another project.</p>:failed?<p role="status" className="text-sm text-fg-secondary">Review is temporarily unavailable. Try again shortly.</p>:shown.length===0?<div className="flex items-center gap-2 text-sm text-fg-secondary"><CheckCircle2 className="size-5 text-md-primary" aria-hidden="true"/>{filtered&&(query.user||query.status)?"No replies match these filters.":query.mode==="unresolved"?"All caught up.":unified?"No mentions or direct replies yet.":"No replies have mentioned you yet."}</div>:<ul aria-label="Review items" className="divide-y divide-border-subtle">
     {shown.map(row=><li key={reviewAnchor(row.reply_id,row.source_kind)} id={reviewAnchor(row.reply_id,row.source_kind)} data-review-source={row.source_kind} className="scroll-mt-24"><form action={openReviewReply}>
@@ -116,12 +125,12 @@ async function ReviewBody({searchParams}:{searchParams:Promise<Record<string,unk
       <button type="submit" className="flex min-h-14 w-full min-w-0 items-start gap-3 rounded-xl px-2 py-3 text-start hover:bg-md-surface-container focus-visible:outline-2 focus-visible:outline-focus-ring">
         <span className="mt-1 grid size-9 shrink-0 place-items-center rounded-full bg-md-secondary-container text-fg-primary">{row.source_kind==="article"?<FileText className="size-4" aria-hidden="true"/>:<MessageSquareCheck className="size-4" aria-hidden="true"/>}</span><span className="grid min-w-0 flex-1 gap-1">
           <span className="flex flex-wrap items-center gap-1.5 text-sm font-semibold wrap-anywhere">{row.source_kind==="article"?row.item_title:`${row.book_title} ${row.chapter_number}:${row.verse_number}`} {!row.read_at&&<span className="size-2 rounded-full bg-md-primary" aria-label="Unread"/>}{row.resolved_at&&<span className="text-xs font-normal text-status-confirm">Resolved</span>}</span>
-          <span className="text-xs text-fg-secondary wrap-anywhere">{row.project_title} · {labels.get(`${row.project_id}:${row.reply_author_id}`)??"Project collaborator"}</span>
+          <span className="text-xs text-fg-secondary wrap-anywhere">{row.project_title}{process.env.DRASHX_IDENTITY_CARDS_ENABLED!=="1"&&<> · {labels.get(`${row.project_id}:${row.reply_author_id}`)??"Project collaborator"}</>}</span>
           <span className="line-clamp-1 text-xs text-fg-secondary">{row.source_kind==="article"?"Article":row.item_title}{unified&&row.direct_reply?" · Reply to you":unified&&row.mentioned?" · Mention":""}</span>
           <span className="line-clamp-2 text-sm wrap-anywhere">{row.reply_snippet}</span>
         </span><ChevronRight aria-hidden="true" className="mt-2 size-4 shrink-0 text-fg-secondary rtl:rotate-180"/>
       </button>
-    </form></li>)}
+    </form>{process.env.DRASHX_IDENTITY_CARDS_ENABLED==="1"&&<div className="ms-14 pb-2 text-xs text-fg-secondary"><IdentityCardTrigger username={aliases.get(`${row.project_id}:${row.reply_author_id}`)}>{labels.get(`${row.project_id}:${row.reply_author_id}`)??"Project collaborator"}</IdentityCardTrigger></div>}</li>)}
   </ul>}
   {!failed&&<div className="flex justify-between gap-2">{query.before&&<Link className="inline-flex min-h-11 items-center rounded-lg px-3 text-sm text-md-primary focus-visible:outline-2 focus-visible:outline-focus-ring" href={reviewHref(reviewWithoutCursor(query))} prefetch={false}>First page</Link>}{rows.length>pageSize&&last&&<Link className="ms-auto inline-flex min-h-11 items-center gap-1 rounded-lg px-3 text-sm text-md-primary focus-visible:outline-2 focus-visible:outline-focus-ring" href={reviewHref({...query,before:last.created_at,beforeId:last.reply_id,beforeKind:unified?last.source_kind:undefined})} prefetch={false}>Next <ChevronRight aria-hidden="true" className="size-4 rtl:rotate-180"/></Link>}</div>}
  </main>;

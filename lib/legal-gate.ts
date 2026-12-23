@@ -32,6 +32,14 @@ export async function loadAcceptanceGate(supabase: SupabaseClient, userId: strin
   };
 }
 
+/** A single transient read retry avoids sending an already-accepted user to a
+ * notice that would disappear immediately on the next request. A genuine
+ * pending acceptance is never retried or bypassed; failure remains closed. */
+export async function loadAcceptanceGateForNavigation(supabase: SupabaseClient, userId: string) {
+  const first = await loadAcceptanceGate(supabase, userId);
+  return first.state === "unavailable" ? loadAcceptanceGate(supabase, userId) : first;
+}
+
 /** Writes the current required versions. Returns an error message, or null. */
 export async function recordCurrentLegalAcceptance(
   supabase: SupabaseClient,

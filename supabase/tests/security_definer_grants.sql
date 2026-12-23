@@ -1,0 +1,36 @@
+-- Explicit disjoint privilege review for every active app SECURITY DEFINER
+-- routine. Review any intentional new anonymous/service endpoint explicitly.
+begin;
+do $$
+declare
+ anon_expected text[]:=array['public.list_public_chapter_works(text, integer)','public.list_public_project_works(uuid)','public.public_work_sitemap(integer)','public.public_work_sitemap_count()','public.read_identity_card(text)','public.read_link_share(uuid)','public.read_public_profile(text)','public.read_public_profile_portfolio(text)','public.read_published_project(uuid)','public.read_published_work(uuid)','public.resolve_public_username_alias(text)','public.search_public_profiles(text)','public.section_translation_capability(bigint)'];
+ service_expected text[]:=array['private.article_mentions_enabled()','private.custom_avatar_enabled()','private.interaction_blocked(uuid)','private.reply_threads_enabled()'];
+ effective_anon text[]; effective_service text[]; row record;
+begin
+ for row in select p.oid,format('%I.%I(%s)',n.nspname,p.proname,oidvectortypes(p.proargtypes)) signature,p.proconfig,p.proacl,p.proowner
+  from pg_proc p join pg_namespace n on n.oid=p.pronamespace where p.prosecdef and n.nspname in ('public','private')
+ loop
+  if not coalesce(row.proconfig @> array['search_path=""'],false) and not (row.signature='private.reserve_public_metrics_attempt()' and coalesce(row.proconfig @> array['search_path=pg_catalog'],false)) then
+   raise exception 'SECURITY DEFINER search path not fixed: %',row.signature;
+  end if;
+  if exists(select 1 from aclexplode(coalesce(row.proacl,acldefault('f',row.proowner))) a where a.grantee=0 and a.privilege_type='EXECUTE') then
+   raise exception 'SECURITY DEFINER PUBLIC EXECUTE: %',row.signature;
+  end if;
+ end loop;
+ select coalesce(array_agg(signature order by signature),'{}'::text[]) into effective_anon from (
+  select format('%I.%I(%s)',n.nspname,p.proname,oidvectortypes(p.proargtypes)) signature from pg_proc p join pg_namespace n on n.oid=p.pronamespace
+   where p.prosecdef and n.nspname in ('public','private') and has_function_privilege('anon',p.oid,'EXECUTE')) a;
+ select coalesce(array_agg(signature order by signature),'{}'::text[]) into effective_service from (
+  select format('%I.%I(%s)',n.nspname,p.proname,oidvectortypes(p.proargtypes)) signature from pg_proc p join pg_namespace n on n.oid=p.pronamespace
+   where p.prosecdef and n.nspname in ('public','private') and has_function_privilege('service_role',p.oid,'EXECUTE')) a;
+ if not (effective_anon @> anon_expected and anon_expected @> effective_anon) then raise exception 'Unexpected SECURITY DEFINER anon grants: %',effective_anon;end if;
+ if not (effective_service @> service_expected and service_expected @> effective_service) then raise exception 'Unexpected SECURITY DEFINER service grants: %',effective_service;end if;
+ if not has_function_privilege('authenticated','public.accept_my_invites()','EXECUTE') or not has_function_privilege('authenticated','public.accept_project_invite(text)','EXECUTE')
+  or not has_function_privilege('authenticated','public.has_current_legal_acceptance(uuid)','EXECUTE') or not has_function_privilege('authenticated','public.search_public_profiles(text)','EXECUTE')
+  or not has_function_privilege('authenticated','public.seed_project_book(bigint,bigint)','EXECUTE') then raise exception 'Signed-in operation grant lost';end if;
+ if not has_function_privilege('drashx_metrics_reserver','private.reserve_public_metrics_attempt()','EXECUTE') or has_function_privilege('authenticated','private.reserve_public_metrics_attempt()','EXECUTE') then raise exception 'Dedicated metrics grant changed';end if;
+ if exists(select 1 from pg_roles where rolname='supabase_auth_admin') then
+  if not has_function_privilege('supabase_auth_admin','private.insert_profile_for_user()','EXECUTE') or not has_function_privilege('supabase_auth_admin','private.profile_from_metadata(jsonb)','EXECUTE') then raise exception 'Auth signup trigger grant lost';end if;
+ end if;
+end $$;
+rollback;

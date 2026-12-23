@@ -1,0 +1,121 @@
+-- Synthetic data only. All writes roll back.
+begin;
+select set_config('request.jwt.claim.sub','',true);
+alter table auth.users add column if not exists email text, add column if not exists email_confirmed_at timestamptz;
+insert into auth.users(id,email,email_confirmed_at) values
+ ('72aaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa','link-owner@example.invalid',now()),
+ ('72bbbbbb-bbbb-4bbb-bbbb-bbbbbbbbbbbb','link-author@example.invalid',now()),
+ ('72cccccc-cccc-4ccc-cccc-cccccccccccc','link-outsider@example.invalid',now());
+insert into public.legal_acceptances(user_id,slug,version)
+select u.id,d.slug,d.version from auth.users u cross join
+ (select distinct on (slug) slug,version from public.legal_documents where requires_acceptance order by slug,published_at desc,version desc) d
+ where u.id in ('72aaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa','72bbbbbb-bbbb-4bbb-bbbb-bbbbbbbbbbbb','72cccccc-cccc-4ccc-cccc-cccccccccccc');
+insert into public.projects(slug,title,owner_id) values ('link-share-private-fixture','Private project identity','72aaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa');
+select set_config('drashx.share.project',id::text,true) from public.projects where slug='link-share-private-fixture';
+insert into public.project_members(project_id,user_id,role,access_level)
+values(current_setting('drashx.share.project')::bigint,'72bbbbbb-bbbb-4bbb-bbbb-bbbbbbbbbbbb','editor','full_editor');
+insert into public.commentaries(project_id,verse_id,author_id,sort_order,title,body)
+select current_setting('drashx.share.project')::bigint,id,'72bbbbbb-bbbb-4bbb-bbbb-bbbbbbbbbbbb'::uuid,0,null,'Only this note' from public.verses where osis_id='Gen.1.1';
+insert into public.commentaries(project_id,verse_id,author_id,sort_order,title,body)
+select current_setting('drashx.share.project')::bigint,id,'72aaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa'::uuid,1,'Sibling secret','Never share this sibling' from public.verses where osis_id='Gen.1.1';
+select set_config('drashx.share.note',id::text,true) from public.commentaries where project_id=current_setting('drashx.share.project')::bigint and body='Only this note';
+insert into public.chapter_intro_articles(project_id,scope,title,body,position,credit_author_id)
+values(current_setting('drashx.share.project')::bigint,'project','Shared article','Only this article',0,'72aaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa');
+select set_config('drashx.share.article',id::text,true) from public.chapter_intro_articles where project_id=current_setting('drashx.share.project')::bigint and body='Only this article';
+set local role authenticated;
+select set_config('request.jwt.claim.sub','72bbbbbb-bbbb-4bbb-bbbb-bbbbbbbbbbbb',true);
+do $$ declare
+ p bigint:=current_setting('drashx.share.project')::bigint;
+ n bigint:=current_setting('drashx.share.note')::bigint;
+ h text:=public.my_link_share(p,'commentary',n)->>'source_hash';
+begin
+ if h is null then raise exception 'author review unavailable'; end if;
+ if public.link_share_available() or public.submit_link_share(p,'commentary',n,0,h,null,null,null,true) is not null then raise exception 'default closed gate failed';end if;
+end $$;
+reset role;
+do $$ begin
+ if has_table_privilege('anon','private.work_link_shares','SELECT') or has_table_privilege('authenticated','private.work_link_shares','SELECT') then raise exception 'snapshot tables directly available';end if;
+end $$;
+update private.link_share_controls set enabled=true;
+-- Even with the independent indexed-publication controls on, an unlisted share must not enter them.
+update private.project_publication_controls set enabled=true;
+update private.work_publication_controls set enabled=true;
+
+set local role authenticated;
+select set_config('request.jwt.claim.sub','72cccccc-cccc-4ccc-cccc-cccccccccccc',true);
+do $$ begin
+ if jsonb_array_length(public.project_link_shares(current_setting('drashx.share.project')::bigint))<>0 then raise exception 'foreign inventory disclosure';end if;
+ if public.my_link_share(current_setting('drashx.share.project')::bigint,'commentary',current_setting('drashx.share.note')::bigint) is not null then raise exception 'outsider source disclosure'; end if;
+end $$;
+select set_config('request.jwt.claim.sub','72bbbbbb-bbbb-4bbb-bbbb-bbbbbbbbbbbb',true);
+do $$ declare p bigint:=current_setting('drashx.share.project')::bigint;n bigint:=current_setting('drashx.share.note')::bigint;
+ h text:=public.my_link_share(p,'commentary',n)->>'source_hash'; t uuid;
+begin
+ if public.submit_link_share(p,'commentary',n,0,h,null,null,null,false) is not null
+ or public.submit_link_share(p,'commentary',n,1,h,null,null,null,true) is not null
+ or public.submit_link_share(p,'commentary',n,0,'wrong',null,null,null,true) is not null
+ or public.submit_link_share(p,'commentary',n,0,h,null,'bad tag',null,true) is not null then raise exception 'invalid submission accepted';end if;
+ t:=public.submit_link_share(p,'commentary',n,0,h,'Approved author','ChosenProject','Judaism',true);
+ if t is null or public.read_link_share(t) is not null or public.approve_link_share(t,1,true) then raise exception 'author bypassed owner approval';end if;
+ perform set_config('drashx.share.id',t::text,true);
+end $$;
+select set_config('request.jwt.claim.sub','72aaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa',true);
+do $$ declare t uuid:=current_setting('drashx.share.id')::uuid;begin
+ if jsonb_array_length(public.project_link_shares(current_setting('drashx.share.project')::bigint))<>1 then raise exception 'owner inventory missing pending item';end if;
+ if public.approve_link_share(t,1,false) or public.approve_link_share(t,2,true) or not public.approve_link_share(t,1,true) then raise exception 'owner consent/revision failed';end if;
+end $$;
+set local role anon;
+select set_config('request.jwt.claim.sub','',true);
+do $$ declare t uuid:=current_setting('drashx.share.id')::uuid; r jsonb:=public.read_link_share(t);
+begin
+ if r is null or r->>'body'<>'Only this note' or r->>'title'<>'Commentary on Genesis 1:1' or r->>'project_tag'<>'ChosenProject' or r->>'religion_tag'<>'Judaism' or r->>'reference'<>'Genesis 1:1' then raise exception 'wrong snapshot: %',r;end if;
+ if r ?| array['project_id','author_id','commentary_id','article_id'] or r::text like '%Private project identity%' or r::text like '%Sibling secret%' or public.read_published_work(t) is not null then raise exception 'private content leaked';end if;
+ if public.read_link_share(gen_random_uuid()) is not null then raise exception 'unknown link resolved';end if;
+ if public.public_work_sitemap(1)::text like '%'||t::text||'%' or public.list_public_chapter_works('genesis',1)::text like '%'||t::text||'%' or public.list_public_project_works(t)::text like '%'||t::text||'%' then raise exception 'link-only ID entered indexed listing';end if;
+end $$;
+reset role;
+update public.commentaries set body='Edited private draft' where id=current_setting('drashx.share.note')::bigint;
+set local role authenticated;
+select set_config('request.jwt.claim.sub','72aaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa',true);
+do $$ declare p bigint:=current_setting('drashx.share.project')::bigint; a bigint:=current_setting('drashx.share.article')::bigint; t uuid;
+begin
+ if public.read_link_share(current_setting('drashx.share.id')::uuid)->>'body'<>'Only this note' then raise exception 'live edit exposed';end if;
+ t:=public.submit_link_share(p,'article',a,0,public.my_link_share(p,'article',a)->>'source_hash',null,null,null,true);
+ if t is null or public.read_link_share(t)->>'body'<>'Only this article' or public.read_link_share(t)->>'title'<>'Shared article' then raise exception 'owner article share failed';end if;
+ perform set_config('drashx.share.article_link',t::text,true);
+end $$;
+reset role;
+delete from public.project_members where project_id=current_setting('drashx.share.project')::bigint and user_id='72bbbbbb-bbbb-4bbb-bbbb-bbbbbbbbbbbb';
+set local role authenticated;
+select set_config('request.jwt.claim.sub','72bbbbbb-bbbb-4bbb-bbbb-bbbbbbbbbbbb',true);
+do $$ declare t uuid:=current_setting('drashx.share.id')::uuid;begin
+ if jsonb_array_length(public.my_link_shares())<>1 then raise exception 'former author link inventory failed: %',public.my_link_shares();end if;
+ if not public.withdraw_link_share(t,2) then raise exception 'former author withdrawal failed';end if;
+ if public.read_link_share(t) is not null then raise exception 'withdrawn link still visible';end if;
+end $$;
+reset role;
+insert into public.project_members(project_id,user_id,role,access_level) values(current_setting('drashx.share.project')::bigint,'72bbbbbb-bbbb-4bbb-bbbb-bbbbbbbbbbbb','editor','full_editor');
+set local role authenticated;
+select set_config('request.jwt.claim.sub','72bbbbbb-bbbb-4bbb-bbbb-bbbbbbbbbbbb',true);
+do $$ declare p bigint:=current_setting('drashx.share.project')::bigint;n bigint:=current_setting('drashx.share.note')::bigint;t uuid;begin
+ t:=public.submit_link_share(p,'commentary',n,3,public.my_link_share(p,'commentary',n)->>'source_hash',null,null,null,true);
+ if t is null or t=current_setting('drashx.share.id')::uuid or public.read_link_share(t) is not null then raise exception 'new snapshot did not rotate opaque link';end if;
+end $$;
+reset role;
+-- A later account suspension table, when present, must disable the link.
+create table if not exists private.account_suspensions(user_id uuid primary key,actor_id uuid,reason text);
+insert into private.account_suspensions(user_id,actor_id,reason) values('72aaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa','72cccccc-cccc-4ccc-cccc-cccccccccccc','Synthetic suspension');
+set local role anon;
+select set_config('request.jwt.claim.sub','',true);
+do $$ begin
+ if public.read_link_share(current_setting('drashx.share.article_link')::uuid) is not null then raise exception 'suspended author share remains visible';end if;
+end $$;
+reset role;
+delete from private.account_suspensions where user_id='72aaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa';
+update private.link_share_controls set enabled=false;
+set local role anon;
+select set_config('request.jwt.claim.sub','',true);
+do $$ begin
+ if public.read_link_share(current_setting('drashx.share.article_link')::uuid) is not null then raise exception 'kill switch leaked article';end if;
+end $$;
+rollback;

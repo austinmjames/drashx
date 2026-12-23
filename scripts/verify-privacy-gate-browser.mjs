@@ -19,7 +19,7 @@ const user={id:"10000000-0000-4000-8000-000000000001",email:"fixture@example.tes
 const enc=v=>Buffer.from(JSON.stringify(v)).toString("base64url");
 const exp=Math.floor(Date.now()/1000)+3600;
 const session="base64-"+enc({access_token:[enc({alg:"HS256"}),enc({sub:user.id,exp}),"fixture"].join("."),refresh_token:"fixture",expires_at:exp,user});
-let mode="current",published=true,profileComplete=true;
+let mode="current",published=true,profileComplete=true,failAcceptances=0;
 const api=createServer((req,res)=>{
  const name=new URL(req.url,"http://localhost").pathname.split("/").at(-1);
  const signedIn=req.headers.authorization?.split(".").length===3;
@@ -27,9 +27,10 @@ const api=createServer((req,res)=>{
  if(name==="user")return signedIn?send(user):send({message:"Not signed in"},401);
  if(name==="legal_documents")return published?send([publication]):send([]);
  if(name==="legal_acceptances"){
+   if(failAcceptances>0){failAcceptances--;return send({message:"temporary fixture error"},500);}
    const rows=requiredDocuments().filter(d=>d.slug!=="privacy").map(({slug,version})=>({slug,version}));
    if(mode==="legacy"||mode==="both")rows.push({slug:"privacy",version:legacy.version});
-   if(mode==="current"||mode==="both")rows.push({slug:"privacy",version:future.version});
+   if(mode==="current"||mode==="both"||mode==="transient")rows.push({slug:"privacy",version:future.version});
    return send(rows);
  }
  if(name==="profiles")return send([{id:user.id,full_name:"Fixture Account",details_prompted_at:profileComplete?"2026-01-01":null}]);
@@ -43,22 +44,24 @@ try{
  let ready=false;for(let i=0;i<60&&!ready;i++){try{ready=(await fetch(base+"/login",{signal:AbortSignal.timeout(3000)})).ok;}catch{await sleep(200);}}assert(ready,"app ready");
  browser=await chromium.launch({executablePath:await bundled.executablePath(),args:bundled.args});
  for(const width of [390,1280]){
-  for(const m of ["current","both","legacy","neither","unavailable","guest"]){
-   mode=m;published=m!=="unavailable";profileComplete=true;
+  for(const m of ["current","transient","both","legacy","neither","unavailable","guest"]){
+   mode=m;published=m!=="unavailable";profileComplete=true;failAcceptances=m==="transient"?1:0;
    const context=await browser.newContext({viewport:{width,height:860},isMobile:width<768,hasTouch:width<768});
    await context.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
    if(m!=="guest")await context.addCookies([{name:"sb-127-auth-token",value:session,url:base}]);
    const page=await context.newPage();page.setDefaultTimeout(10000);
-   const redirects=[];page.on("framenavigated",f=>{if(f===page.mainFrame())redirects.push(new URL(f.url()).pathname);});
+   const redirects=[],documentRequests=[];page.on("request",r=>{if(r.isNavigationRequest())documentRequests.push(new URL(r.url()).pathname);});page.on("framenavigated",f=>{if(f===page.mainFrame())redirects.push(new URL(f.url()).pathname);});
    if(m==="guest"){
     await page.goto(base+"/projects");await page.getByRole("heading",{name:"Log in",exact:true}).waitFor();
+   }else if(m==="transient"){
+    await page.goto(base+"/projects");await page.getByRole("heading",{name:"Projects",exact:true}).waitFor();assert.equal(failAcceptances,0);assert.equal(documentRequests.includes("/legal/accept"),false);
    }else if(m==="current"||m==="both"){
     await page.goto(base+"/projects");await page.getByRole("heading",{name:"Projects",exact:true}).waitFor();assert.equal(new URL(page.url()).pathname,"/projects");
     await page.goto(base+"/legal/accept?next=%2Fprojects");await page.getByRole("heading",{name:"Projects",exact:true}).waitFor();
    }else{
-    await page.goto(base+"/projects");await page.getByRole("heading",{name:"Accept the terms",exact:true}).waitFor();
+    await page.goto(base+"/projects");await page.getByRole("heading",{name:m==="unavailable"?"Privacy check unavailable":"Accept the terms",exact:true}).waitFor();
     assert.equal(new URL(page.url()).searchParams.get("next"),"/projects");
-    if(m==="unavailable")await page.getByText("The current agreement couldn’t be verified. Try again shortly.",{exact:true}).waitFor();
+    if(m==="unavailable"){await page.getByText("The current agreement couldn’t be verified. Try again shortly.",{exact:true}).waitFor();assert.equal(await page.getByRole("button",{name:"Accept terms",exact:true}).count(),0);}
     else await page.getByText("Privacy Policy · version "+manifest.version,{exact:true}).waitFor();
     await page.waitForTimeout(300);assert.equal(new URL(page.url()).pathname,"/legal/accept");
     await page.goto(base+"/legal/privacy");

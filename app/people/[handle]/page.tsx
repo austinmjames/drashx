@@ -1,9 +1,11 @@
+import {PublicPortfolio} from "@/app/components/profile-portfolio";
+import {decodePublishedPortfolio} from "@/lib/profile-portfolio";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Pencil } from "lucide-react";
 import { currentUser } from "@/lib/supabase/server";
 import { RedirectSuccessToast } from "@/app/components/action-toast";
-import { notFound } from "next/navigation";
+import { notFound,redirect } from "next/navigation";
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { createClient } from "@supabase/supabase-js";
@@ -44,9 +46,16 @@ async function PublicProfile({params,searchParams}:{params:Promise<{handle:strin
   const {url,key,configured}=supabaseEnv();
   const db=configured?createClient(url,key,{auth:{persistSession:false,autoRefreshToken:false},global:{fetch:(input,init)=>fetch(input,{...init,cache:"no-store"})}}):null;
   if(!db)notFound();
-  const {data,error}=await db.rpc("read_public_profile",{p_handle:handle});
-  if(error||!isPublishedProfile(data))notFound();
-  return <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8 sm:px-6"><Suspense fallback={null}><OwnerEdit handle={handle} saved={(await searchParams).saved==="1"}/></Suspense><Suspense fallback={null}><ProfileInteractionActions handle={handle}/></Suspense><ProfileCard preview={publishedPreview(data)} publicHeading/></main>;
+  const [{data,error},portfolioResult]=await Promise.all([db.rpc("read_public_profile",{p_handle:handle}),db.rpc("read_public_profile_portfolio",{p_handle:handle})]);
+  if(error||!isPublishedProfile(data)){
+    const alias=await db.rpc("resolve_public_username_alias",{p_handle:handle});
+    if(!alias.error&&typeof alias.data==="string"&&alias.data!==handle&&/^[a-z][a-z0-9-]{2,29}$/.test(alias.data))redirect("/people/"+encodeURIComponent(alias.data));
+    const {supabase,user}=await currentUser();
+    if(supabase&&user){const own=await supabase.rpc("my_username_status");if(!own.error&&own.data?.handle===handle)redirect("/profile/view");}
+    notFound();
+  }
+  const portfolio=portfolioResult.error?null:decodePublishedPortfolio(portfolioResult.data);
+  return <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8 sm:px-6"><Suspense fallback={null}><OwnerEdit handle={handle} saved={(await searchParams).saved==="1"}/></Suspense><Suspense fallback={null}><ProfileInteractionActions handle={handle}/></Suspense><ProfileCard preview={publishedPreview(data)} publicHeading/>{portfolio&&<PublicPortfolio value={portfolio}/>}</main>;
 }
 
 export default function Page(props:Parameters<typeof PublicProfile>[0]){

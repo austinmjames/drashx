@@ -31,3 +31,5 @@ assert.deepEqual(reviewAuthorOptions([a]),[{value:user,label:"@editor"}]);assert
 assert.equal(reviewAuthorOptions([{user_id:"bad",label:"Private name"}]),null);
 assert.equal(reviewAuthorOptions([{...a,label:"Name\nwith control"}]),null);
 console.log("Review status/author validation, filter-preserving typed return and cursor reset passed.");
+
+assert.deepEqual(reviewAuthorOptions([{user_id:"22100000-0000-4000-8000-000000000001",label:"Collaborator · deadbeef"}]),[{value:"22100000-0000-4000-8000-000000000001",label:"Former collaborator"}]);

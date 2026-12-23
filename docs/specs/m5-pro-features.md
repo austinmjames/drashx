@@ -12,33 +12,21 @@ Phone layout (#001) and skeleton loaders (#002) still apply. Their acceptance is
 
 **Scope.** Rebuild the welcome page as a marketing page: real screenshots and short GIFs or looping videos of the reader, word study, commentary, collaboration and the KDP export, plus clear calls to sign up. Add a pricing page once the tiers below are decided. This feeds L3 (billing).
 
-**Paid tiers.** Decided Dec 12, 2026 (Austin): Free includes only 1 collaborator, to push people toward subscribing. Exact prices are not set yet.
+**Paid tiers.** Announced December 2026, not active. Free: reading every loaded text, word study and search, 1 project with 1 collaborator, commentary, comments, 50,000 characters per article, and PDF export with a watermark or limited pages. Pro: per-author account, $12/month or $120/year ($10/month equivalent, $24 saved, two months free); unlimited collaborators, full KDP hardcover export, clean PDF export, translation editing, articles (150,000 characters), personal images/full catalog, portable personal work, version history, and priority support. No current limits, billing, payment collection or waitlist intake change with the price announcement. Waitlist intake, public privacy disclosure and activation require separately reviewed release decisions.
 
-- Free: reading every loaded text, word study and search, 1 project with 1 collaborator, commentary, comments, and PDF export with a watermark or limited pages.
-- Pro (per project, monthly or yearly): unlimited collaborators, full KDP hardcover export (print-ready interior and cover template), clean PDF export, translation editing, intros, version history, and priority support.
-- Possible add-ons: a one-time "print this book" export purchase instead of a subscription; a team or congregation plan covering many projects.
+## #032 — Pro subscription billed per author
 
-## #032 — Pro subscription billed per project
+`[5][p2] [Planned] #032 (x1): Pro subscription billed per author`
 
-`[5][p2] [Planned] #032 (x1): Pro subscription billed per project`
+**Scope.** A future paid Pro subscription is tied to an individual author account, not a purchased project or all invitees. The pricing announcement does not enable it.
 
-From front and back matter (#021): - **Paid tiers.** When L3 starts enforcing plans, front and back matter pages follow the rule for intros (L0): authoring them is Pro. A Free project keeps the generated title and copyright pages in its export, and can read pages it already has, but cannot add or edit custom pages. A lapsed subscription never deletes pages. Until L3 ships, every project can author them, as with R1–R6 in general.
+**Acceptance.** Cancellation preserves paid access until the term ends. Existing work and images remain readable/exportable; an above-Free-limit article may be edited without growing until it fits the normal Free cap. No new image uploads on Free, no retroactive truncation or deletion of work or previously imported copies. Billing, provider, commercial hosting and activation remain separate approved decisions. Current access and uncapped collaboration continue unchanged.
 
-### L3 — Pro, priced per project
-
-**Scope.** A paid Pro tier billed per project. Free projects keep R1–R6. Pro is a subscription on one project, not on the whole account.
-
-**Acceptance.**
-
-- An owner can subscribe one project and cancel it without changing their other projects.
-- A lapsed subscription returns that project to the free tier and does not delete its text or notes.
-- Viewers and editors of a Pro project are not billed on their own.
-
-**Schema and architecture.** Needs a subscription row keyed by `project_id`, plus the billing provider. Nothing in the current migrations stores a plan or a price. Depends on `projects` and on an owner who can purchase. Build this only after the export in R6 is real enough to charge for.
+**Front and back matter (#021).** Any future Free/Pro boundary must preserve existing pages and exports, including generated title and copyright pages. Until plan enforcement is separately approved and shipped, every project can author them as before.
 
 ### Complimentary owner entitlement
 
-A trusted app-metadata grant can cover all projects the account owns, without charging or changing project membership. New owned projects inherit this grant. This is separate from global administrative permissions or paid per-project billing; a project the account merely edits or views does not become Pro. Until paid plans ship, collaborator invitations stay uncapped for everyone and all existing project permissions apply. The owner sees the grant in Project Details when configured; unbuilt features remain marked as planned. Future paid rules must combine the project subscription with any verified entitlement of that project's owner. Do not use user-editable metadata or an email allowlist for this decision.
+The existing trusted app-metadata owner grant covers projects that account owns without charging or changing membership. It does not grant access to another owner's project or global administrative rights. Keep this separate from future account-level paid rules. Never trust user-editable metadata or email allowlists for entitlement.
 
 ## Added requests
 

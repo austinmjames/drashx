@@ -1,0 +1,51 @@
+-- #282 native schema smoke, all data and activation rolled back.
+begin;
+alter table auth.users add column if not exists raw_app_meta_data jsonb default '{}'::jsonb;
+select set_config('request.jwt.claim.sub','',true);
+insert into auth.users(id) values('28210000-0000-4000-8000-000000000001'),('28210000-0000-4000-8000-000000000002');
+insert into public.projects(slug,title,owner_id) values('article-limit-ci','Article limit CI','28210000-0000-4000-8000-000000000001');
+select set_config('drashx.article_limit_fixture',(select id::text from public.projects where slug='article-limit-ci'),true);
+set local role authenticated;
+select set_config('request.jwt.claim.sub','28210000-0000-4000-8000-000000000001',true);
+do $$declare p bigint:=current_setting('drashx.article_limit_fixture')::bigint;begin
+ if public.my_article_character_limit(p)<>20000 then raise exception 'article cap must default off';end if;
+ begin
+  insert into public.chapter_intro_articles(project_id,scope,title,body) values(p,'project','Off cap',repeat('a',20001));
+  raise exception 'paused cap bypass';
+ exception when sqlstate '22023' then null;end;
+end$$;
+reset role;
+update private.article_limit_controls set enabled=true;
+set local role authenticated;
+do $$declare p bigint:=current_setting('drashx.article_limit_fixture')::bigint;begin
+ if public.my_article_character_limit(p)<>50000 then raise exception 'Free article limit';end if;
+ insert into public.chapter_intro_articles(project_id,scope,title,body) values(p,'project','Free boundary',repeat(chr(128512),50000));
+ begin
+  insert into public.chapter_intro_articles(project_id,scope,title,body) values(p,'project','Free overflow',repeat(chr(128512),50001));
+  raise exception 'Free cap bypass';
+ exception when sqlstate '22023' then null;end;
+end$$;
+reset role;
+update auth.users set raw_app_meta_data=jsonb_build_object('drashx_author_pro_until',to_char(now()+interval '1 day','YYYY-MM-DD"T"HH24:MI:SS"Z"')) where id='28210000-0000-4000-8000-000000000001';
+set local role authenticated;
+do $$declare p bigint:=current_setting('drashx.article_limit_fixture')::bigint;begin
+ if public.my_article_character_limit(p)<>150000 then raise exception 'verified Pro article limit';end if;
+ insert into public.chapter_intro_articles(project_id,scope,title,body) values(p,'project','Saved Pro',repeat(chr(128512),150000));
+end$$;
+reset role;
+update auth.users set raw_app_meta_data='{}' where id='28210000-0000-4000-8000-000000000001';
+set local role authenticated;
+do $$declare p bigint:=current_setting('drashx.article_limit_fixture')::bigint;begin
+ update public.chapter_intro_articles set body=repeat('a',120000) where project_id=p and title='Saved Pro';
+ begin
+  update public.chapter_intro_articles set body=repeat('b',120001) where project_id=p and title='Saved Pro';
+  raise exception 'expired cap growth bypass';
+ exception when sqlstate '22023' then null;end;
+ if (select char_length(body) from public.chapter_intro_articles where project_id=p and title='Saved Pro')<>120000 then raise exception 'saved Pro content was not preserved';end if;
+end$$;
+select set_config('request.jwt.claim.sub','28210000-0000-4000-8000-000000000002',true);
+do $$declare p bigint:=current_setting('drashx.article_limit_fixture')::bigint;begin
+ if public.my_article_character_limit(p) is not null or exists(select 1 from public.chapter_intro_articles where project_id=p) then raise exception 'outsider accessed private article';end if;
+end$$;
+reset role;
+rollback;

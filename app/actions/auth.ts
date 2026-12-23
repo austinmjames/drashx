@@ -6,6 +6,7 @@ import { agreedToLegal, legalAgreementIsCurrent, legalAcceptanceMetadata, pathAf
 import { currentAgreementDocuments } from "@/lib/privacy-publication";
 import { requestOrigin } from "@/lib/origin";
 import { normalizeFullName, profileSignupData } from "@/lib/profile";
+import { collaborationName, registrationAvatar } from "@/lib/collaboration-identity";
 import { loginFailure } from "@/lib/login-feedback";
 import { signupFailure, signupNextPath, type SignupResult } from "@/lib/signup-retry";
 import { createClient } from "@/lib/supabase/server";
@@ -39,6 +40,14 @@ export async function registerAttempt(formData: FormData): Promise<SignupResult 
     return { kind: name.error === "long" ? "long" : "name" };
   }
 
+  const identity=await supabase.rpc("collaboration_identity_available");
+  if(identity.error||identity.data!==true)return {kind:"unavailable"};
+  const displayName=collaborationName(formData.get("collaboration_name"));
+  if(!displayName)return {kind:"display-name"};
+  const avatarValue=formData.get("collaboration_avatar");
+  const avatar=registrationAvatar(avatarValue);
+  if(avatarValue&& !avatar)return {kind:"avatar"};
+
   const accepted = legalAcceptanceMetadata(undefined, documents);
   const origin = await requestOrigin();
   const { data, error } = await supabase.auth.signUp({
@@ -49,6 +58,8 @@ export async function registerAttempt(formData: FormData): Promise<SignupResult 
       data: {
         legal_acceptance: accepted,
         ...profileSignupData(name.name),
+        collaboration_name:displayName,
+        ...(avatar?{collaboration_avatar:avatar}:{}),
       },
     },
   });

@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { commentaryDocument } from "@/lib/commentary-document";
 import { loadChapter } from "@/lib/scripture";
+import {translationDraftAvailable} from "@/lib/translation-draft-feature";
 import { commentaryContext, commentaryHref, type CommentaryRoute } from "./context";
 
 export async function writeCommentary(params: CommentaryRoute, form: FormData) {
@@ -52,6 +53,7 @@ export async function writeCommentary(params: CommentaryRoute, form: FormData) {
     if (!verse) return fail("This verse could not be found.");
     const key = { project_id, verse_id: verse.id };
     if (kind === "translation-footnote" || kind === "commentary-footnote") {
+      if(kind==="translation-footnote"&&await translationDraftAvailable(db))return fail("Open the translation editor to change its footnotes safely.");
       const sort_order = Number(field("order"));
       if (!Number.isSafeInteger(sort_order) || sort_order < 1 || sort_order > 9999) fail("Enter a footnote number from 1 to 9999.");
       let table = "project_verse_translation_footnotes";

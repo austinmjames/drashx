@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import {strongIdsForLanguage,strongConcordanceHref} from "@/lib/strongs-lookup";
 import type { ReaderNaming } from "@/lib/reader-names";
 import type { VerseNumbering } from "@/lib/verse-numbering";
 import { WordStudyTabs } from "@/app/components/word-study-tabs";
@@ -24,6 +26,8 @@ import { useOverlayScroll } from "@/app/components/use-overlay-scroll";
 import { useReaderPrefs } from "@/app/components/use-reader-prefs";
 import { displayHebrew } from "@/lib/hebrew-display";
 import { tokenHasEntry, type LexiconToken } from "@/lib/lexicon-types";
+import {alignInterlinear,interlinearEligible} from "@/lib/interlinear";
+import {useInterlinear} from "@/app/components/use-interlinear";
 import { renderedWords } from "@/lib/rendered-words";
 import { formatAffix, grammarLine, studyAffixes, type CardSource } from "@/lib/word-study-card";
 import { segmentSurface, type DisplaySegment } from "@/lib/transliterate";
@@ -74,6 +78,7 @@ function loadTokens(osisId: string): Promise<LexiconToken[]> {
       if (!response.ok) throw new Error("Could not load lexicon entries.");
       const body = (await response.json()) as { tokens?: LexiconToken[] };
       const tokens = body.tokens ?? [];
+      if(resolvedTokens.size>=200)resolvedTokens.delete(resolvedTokens.keys().next().value!);
       resolvedTokens.set(osisId, tokens);
       return tokens;
     })
@@ -82,6 +87,22 @@ function loadTokens(osisId: string): Promise<LexiconToken[]> {
     });
   pendingTokens.set(osisId, request);
   return request;
+}
+
+const waitingGlosses:{osisId:string;signal:AbortSignal;resolve:(tokens:LexiconToken[])=>void;reject:(error:unknown)=>void}[]=[];
+let activeGlosses=0;
+function drainGlosses(){
+ while(activeGlosses<4&&waitingGlosses.length){
+  const request=waitingGlosses.shift()!;
+  if(request.signal.aborted){request.resolve([]);continue;}
+  activeGlosses++;
+  void loadTokens(request.osisId).then(request.resolve,request.reject).finally(()=>{activeGlosses--;drainGlosses();});
+ }
+}
+function queueGlosses(osisId:string,signal:AbortSignal):Promise<LexiconToken[]>{
+ const cached=resolvedTokens.get(osisId);if(cached)return Promise.resolve(cached);
+ if(waitingGlosses.length>=24||signal.aborted)return Promise.resolve([]);
+ return new Promise((resolve,reject)=>{waitingGlosses.push({osisId,signal,resolve,reject});drainGlosses();});
 }
 
 function useSheetMode(): boolean {
@@ -236,25 +257,55 @@ function useWordStudy(): WordStudyApi {
 export function OriginalWords({
   osisId,
   original,
+  book,
+  sourceLang,
+  project,
   dir,
   lang,
   className,
 }: {
   osisId: string;
   original: string;
+  book?:string;
+  sourceLang?:string;
+  project?:string;
   dir: "rtl" | "ltr";
   lang: Lang;
   className: string;
 }) {
   const words = renderedWords(original);
   const prefs = useReaderPrefs();
+  const choice=useInterlinear(project,book??"");
+  const visible=choice&&interlinearEligible(sourceLang??lang);
+  const ref=useRef<HTMLParagraphElement>(null);
+  const [glosses,setGlosses]=useState<{osisId:string;tokens:LexiconToken[]}|null>(null);
+  useEffect(()=>{
+   if(!visible||!ref.current)return;
+   const root=ref.current;let controller:AbortController|null=null,finished=false;
+   const begin=()=>{
+    if(controller||finished)return;
+    controller=new AbortController();const signal=controller.signal;
+    void queueGlosses(osisId,signal).then(tokens=>{
+      if(!signal.aborted){finished=true;setGlosses({osisId,tokens});}
+    },()=>{if(!signal.aborted)finished=true;});
+   };
+   const observer=typeof IntersectionObserver==="undefined"?null:new IntersectionObserver(entries=>{
+    if(entries.some(entry=>entry.isIntersecting))begin();
+    else if(controller&&!finished){controller.abort();controller=null;}
+   },{rootMargin:"180px 0px"});
+   if(observer)observer.observe(root);else begin();
+   return ()=>{observer?.disconnect();controller?.abort();};
+  },[visible,osisId]);
+  const aligned=visible&&glosses?.osisId===osisId?alignInterlinear(original,glosses.tokens):null;
+  const showGloss=!!aligned?.some(item=>item.gloss);
   return (
-    <p dir={dir} lang={lang} className={className}>
+    <p ref={ref} dir={dir} lang={lang} data-interlinear={showGloss?"on":undefined} className={className}>
       {words.map((word, position) => {
         const stripped = lang === "he" ? displayHebrew(word, prefs) : word;
         return (
           <span key={position}>
             {position > 0 ? " " : null}
+            <span className={showGloss?"inline-flex max-w-full flex-col items-center align-top py-0.5":undefined}>
             <WordButton
               osisId={osisId}
               position={position}
@@ -262,6 +313,8 @@ export function OriginalWords({
               shown={stripped.length > 0 ? stripped : word}
               lang={lang}
             />
+            {showGloss&&<span lang="en" dir="ltr" data-interlinear-gloss className="max-w-[14ch] break-words text-center font-sans text-xs font-normal leading-tight text-fg-secondary">{aligned?.[position].gloss??"—"}</span>}
+            </span>
           </span>
         );
       })}
@@ -387,6 +440,7 @@ function StudyCard({
   const showHeader = section !== "details";
   const showDetails = section !== "header";
   const references = token && (token.lemma || token.root || token.lexiconId);
+  const strongIds=strongIdsForLanguage(token?.lexiconId,word.lang);
 
   return (
     <div className="flex min-w-0 flex-col gap-1 break-words">
@@ -429,7 +483,7 @@ function StudyCard({
                   <ul className="space-y-1 text-fg-secondary">
                     {token.lemma ? <li>Lemma: <bdi lang={word.lang} dir={script.dir}>{token.lemma}</bdi></li> : null}
                     {token.root ? <li>Root: <bdi lang={word.lang} dir={script.dir}>{token.root}</bdi></li> : null}
-                    {token.lexiconId ? <li>{/^[HG]\d+$/i.test(token.lexiconId) ? "Strong’s" : "Lexicon"}: {token.lexiconId}</li> : null}
+                    {token.lexiconId ? <li>{strongIds.length ? <>Strong’s: {strongIds.map(id=><Link key={id} href={strongConcordanceHref(id)!} prefetch={false} className="inline-flex min-h-11 items-center rounded-lg px-1 text-md-primary underline focus-visible:outline-2 focus-visible:outline-focus-ring">{id}</Link>)}</> : <>Lexicon: {token.lexiconId}</>}</li> : null}
                   </ul>
                 ) : <p className="text-fg-secondary">Not available.</p>}
               </CardSection>

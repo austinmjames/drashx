@@ -1,11 +1,11 @@
-import { proPlanFeatures } from "@/lib/plan-preview";
+import { annualDiscountMonths, annualEquivalentUsd, annualSavingsUsd, proPlanFeatures, proPricing } from "@/lib/plan-preview";
 import { accountSecondaryButtonClass } from "@/app/components/account-fields";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, BookOpen, Check, Gem, LibraryBig, Tag } from "lucide-react";
 
 const description =
-  "Compare the planned DrashX Free and Pro tiers for scripture study, collaborative commentary, and print-ready books.";
+  "Compare the planned DrashX Free and Pro tiers for scripture study, collaborative commentary, and print-ready books. Pro is planned at $12 monthly or $120 annually per author.";
 
 export const metadata: Metadata = {
   title: "Pricing · DrashX",
@@ -21,27 +21,29 @@ const plans = [
       "Read, search, and study every available text",
       "One project with one collaborator",
       "Commentary and comments",
+      "50,000 characters per article",
       "PDF export with a watermark or a page limit",
     ],
   },
   {
     id: "pro",
     name: "Pro",
-    summary: "Per project, with monthly or yearly billing planned.",
+    summary: "A subscription for each author account, not each project.",
     features: ["Everything in Free", ...proPlanFeatures.map(({ name }) => name)],
   },
 ] as const;
 
 export default function PricingPage() {
   return (
-    <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-8 px-4 py-10 sm:px-6 md:py-16">
-      <header className="grid justify-items-center gap-4 text-center">
-        <span className="inline-flex size-14 items-center justify-center rounded-[1.15rem] bg-md-primary-container text-md-on-primary-container"><Tag aria-hidden="true" className="size-7" strokeWidth={1.5} /></span>
-        <h1 className="text-balance text-4xl font-semibold tracking-tight sm:text-6xl">Pricing</h1>
+    <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-5 px-4 py-6 sm:px-6 md:py-10">
+      <header className="grid justify-items-center gap-2 text-center">
+        <h1 className="flex items-center gap-2 text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
+          <Tag aria-hidden="true" className="size-6 shrink-0 text-md-primary" strokeWidth={1.5} /> Pricing
+        </h1>
         <p className="max-w-prose text-pretty text-base leading-relaxed text-fg-secondary">
-          These tiers are planned, not in effect. Collaboration is currently uncapped. Articles, translation editing, and current PDF exports remain available to members with the appropriate project access.
+          These prices and tiers are planned, not active. No billing or payment is available today. Collaboration is currently uncapped, and existing writing, translation and PDF export tools remain available with the appropriate project access.
         </p>
-        <p className="rounded-full bg-md-secondary-container px-4 py-2 text-sm font-medium text-md-on-secondary-container">Pricing coming soon</p>
+        <p className="text-sm font-medium text-fg-secondary">Early-interest signup is not open yet.</p>
       </header>
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6">
@@ -49,14 +51,28 @@ export default function PricingPage() {
           <section
             key={plan.id}
             aria-labelledby={plan.id + "-plan"}
-            className={`flex min-w-0 flex-col gap-5 rounded-3xl p-5 md:p-6 ${plan.id === "free" ? "bg-md-surface-container" : "bg-md-primary-container text-md-on-primary-container"}`}
+            className={`flex min-w-0 flex-col gap-4 rounded-3xl p-4 md:p-6 ${plan.id === "free" ? "bg-md-surface-container" : "bg-md-primary-container text-md-on-primary-container"}`}
           >
             <header className="flex flex-col gap-2">
               {plan.id === "free" ? <BookOpen aria-hidden="true" className="size-6" strokeWidth={1.5} /> : <Gem aria-hidden="true" className="size-6" strokeWidth={1.5} />}
               <h2 id={plan.id + "-plan"} className="text-2xl font-semibold">{plan.name}</h2>
               <p className={`leading-relaxed ${plan.id === "free" ? "text-fg-secondary-elevated" : ""}`}>{plan.summary}</p>
             </header>
-            <ul className="grid gap-3 border-t border-border-strong pt-5" role="list">
+            {plan.id === "pro" ? <div className="grid gap-2 rounded-2xl bg-md-surface-container p-3 text-fg-primary" aria-label="Announced Pro prices">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-2">
+                <span className="text-2xl font-semibold tabular-nums">${proPricing.monthlyUsd}<span className="text-sm font-normal"> / month</span></span>
+                <span className="text-sm text-fg-secondary">Per author</span>
+              </div>
+              <div className="grid gap-1 border-t border-border-subtle pt-2">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-2">
+                  <span className="text-2xl font-semibold tabular-nums">${proPricing.annualUsd}<span className="text-sm font-normal"> / year</span></span>
+                  <span className="rounded-full bg-md-primary-container px-2 py-1 text-xs font-medium text-md-on-primary-container">Save ${annualSavingsUsd}</span>
+                </div>
+                <p className="text-sm leading-relaxed text-fg-secondary">Equivalent to ${annualEquivalentUsd}/month, billed annually. {annualDiscountMonths} months free compared with 12 monthly payments.</p>
+              </div>
+              <p className="text-xs text-fg-secondary">Announced US prices · not billed yet</p>
+            </div> : <p className="text-2xl font-semibold tabular-nums">$0</p>}
+            <ul className="grid gap-3 border-t border-border-strong pt-4" role="list">
               {plan.features.map((feature) => (
                 <li key={feature} className="flex min-w-0 items-start gap-3">
                   <Check aria-hidden="true" className="mt-1 size-4 shrink-0" strokeWidth={1.5} />
@@ -67,6 +83,10 @@ export default function PricingPage() {
           </section>
         ))}
       </div>
+
+      <p className="mx-auto max-w-prose text-sm leading-relaxed text-fg-secondary">
+        Planned cancellation policy: keep Pro until the paid term ends. Existing manuscripts and images remain readable and exportable; an article above the Free limit can still be edited without growing. New image uploads require Pro.
+      </p>
 
       <Link href="/browse" className={`${accountSecondaryButtonClass} self-center`}>
         <LibraryBig aria-hidden="true" className="size-4" /> Browse the texts <ArrowRight aria-hidden="true" className="size-4" />

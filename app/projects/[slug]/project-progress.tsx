@@ -45,13 +45,10 @@ function percentLabel(covered: number, total: number) {
 const workedVerses = (book: BookProgress) => book.worked ?? Math.max(book.covered, book.translated);
 const progressRatio = (book: BookProgress) => book.total > 0 ? workedVerses(book) / book.total : 0;
 
-export function ProjectProgress({ progress, slug, startedAt }: {
+export function ProjectProgress({ progress, slug }: {
   progress: ProjectProgressData | null;
   slug: string;
-  startedAt: string;
 }) {
-  const date = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "UTC" })
-    .format(new Date(startedAt));
   const covered = progress?.books.reduce((sum, book) => sum + book.covered, 0) ?? 0;
   const {articles, pages} = originalProgressTotals(progress);
   const [sortOrder, setSortOrder] = useState<"canon" | "progress">("canon");
@@ -72,7 +69,6 @@ export function ProjectProgress({ progress, slug, startedAt }: {
       <h2 id="project-progress" className="text-xl font-medium">Project progress</h2>
       <dl className="grid grid-cols-2 gap-2 rounded-3xl bg-md-surface-container p-4 sm:grid-cols-3">
         {([
-          ["Started", <time key="started" dateTime={startedAt}>{date}</time>],
           ["Verses covered", progress ? formatNumber.format(covered) : "Unavailable"],
           ["Commentary entries", progress ? formatNumber.format(progress.commentaries) : "Unavailable"],
           ["Unresolved replies", progress ? formatNumber.format(progress.unresolvedReplies) : "Unavailable"],

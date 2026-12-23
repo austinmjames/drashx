@@ -1,6 +1,13 @@
 import assert from "node:assert/strict";
 import { hasComplimentaryProjectPro, ownedProjectProClaim } from "../lib/project-plan";
 
+import { proPricing, annualEquivalentUsd, annualDiscountMonths, annualSavingsUsd } from "../lib/plan-preview";
+
+assert.deepEqual(proPricing, { monthlyUsd: 12, annualUsd: 120, basis: "author" });
+assert.equal(annualEquivalentUsd, 10);
+assert.equal(annualSavingsUsd, 24);
+assert.equal(annualDiscountMonths, 2);
+
 const ownerId = "owner";
 const granted = { id: ownerId, app_metadata: { [ownedProjectProClaim]: true } };
 const unverifiedClaim = { id: ownerId, user_metadata: { [ownedProjectProClaim]: true } };

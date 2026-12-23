@@ -1,0 +1,57 @@
+import assert from "node:assert/strict";
+import {readFile,readdir} from "node:fs/promises";
+if(!process.env.DRASHX_PGLITE_MODULE)throw new Error("Set DRASHX_PGLITE_MODULE to isolated PGlite");
+const {PGlite}=await import(process.env.DRASHX_PGLITE_MODULE);
+const db=new PGlite();
+const [owner,member,outsider]=Array.from({length:3},(_,i)=>"10000000-0000-4000-8000-00000000000"+(i+1));
+const q=async(sql,args=[]) => (await db.query(sql,args)).rows;
+const first=async(sql,args=[]) => (await q(sql,args))[0];
+const actor=async(id,fn)=>{await db.exec("begin");try{await db.exec(id?"set local role authenticated":"set local role anon");await q("select set_config('request.jwt.claim.sub',$1,true)",[id??""]);const result=await fn();await db.exec("commit");return result;}catch(error){await db.exec("rollback");throw error;}};
+const publicPage=()=>actor(null,()=>first("select public.read_public_profile('avatar-fixture') data")).then(r=>r.data);
+const avatar={background:"teal",foreground:"forest",icon:"letter",letter:"א"};
+const legacyPhoto="data:image/webp;base64,AA==";
+const save=(id,style,pub=false,project=false)=>actor(id,()=>q("update public.public_profile_drafts set avatar_style=$1::jsonb,show_avatar_public=$2,show_avatar_project=$3 where user_id=$4",[style===null?null:JSON.stringify(style),pub,project,owner]));
+const denied=(promise,codes)=>assert.rejects(promise,e=>codes.includes(e.code));
+try{
+ await db.exec(await readFile("supabase/tests/auth_stub.sql","utf8"));
+ await db.exec("alter table auth.users add column email text unique,add column email_confirmed_at timestamptz");
+ for(const f of (await readdir("supabase/migrations")).filter(x=>x.endsWith(".sql")).sort())await db.exec(await readFile("supabase/migrations/"+f,"utf8"));
+ for(const id of [owner,member,outsider]){
+   await q("insert into auth.users(id,email,email_confirmed_at) values($1,$2,now())",[id,id+"@example.invalid"]);
+   await q("insert into public.profiles(id,full_name,details_prompted_at) values($1,'Synthetic private account',now()) on conflict(id) do nothing",[id]);
+   await q("insert into public.legal_acceptances(user_id,slug,version) select $1,slug,version from public.legal_documents where requires_acceptance",[id]);
+ }
+ await actor(owner,()=>q("insert into public.public_profile_drafts(user_id,public_name,handle,image_data,published,publication_consent_at,publication_privacy_version,show_photo_public) values($1,'Example Avatar','avatar-fixture',$2,true,now(),'2026-12-15.1',true)",[owner,legacyPhoto]));
+ const p=await first("insert into public.projects(slug,title,owner_id) values('avatar-shared','Avatar shared',$1) returning id",[owner]);
+ await q("insert into public.project_members(project_id,user_id,role) values($1,$2,'viewer')",[p.id,member]);
+ let pub=await publicPage();assert.equal(pub.image_data,legacyPhoto);assert.equal(pub.avatar_style,null);
+ await save(owner,avatar);
+ assert.deepEqual((await actor(owner,()=>first("select avatar_style from public.public_profile_drafts where user_id=$1",[owner]))).avatar_style,avatar);
+ assert.equal((await actor(member,()=>q("select * from public.public_profile_drafts where user_id=$1",[owner]))).length,0);
+ pub=await publicPage();assert.equal(pub.avatar_style,null);assert.equal(pub.image_data,null,"choosing private avatar hides old photo without deleting it");
+ assert.equal((await first("select image_data from public.public_profile_drafts where user_id=$1",[owner])).image_data,legacyPhoto);
+ assert.equal((await actor(member,()=>q("select * from public.studio_member_avatars($1)",[p.id]))).length,0);
+ assert.deepEqual((await actor(owner,()=>first("select * from public.studio_member_avatars($1)",[p.id]))).avatar_style,avatar);
+ await save(member,{...avatar,background:"rose"},true,true);assert.deepEqual((await actor(owner,()=>first("select avatar_style from public.public_profile_drafts where user_id=$1",[owner]))).avatar_style,avatar);
+ await denied(actor(null,()=>q("select * from public.studio_member_avatars($1)",[p.id])),["42501"]);
+ await save(owner,avatar,true,false);
+ pub=await publicPage();assert.deepEqual(pub.avatar_style,avatar);assert.equal(pub.image_data,null);
+ for(const field of ["user_id","email","full_name","show_avatar_project","show_avatar_public"])assert(!Object.hasOwn(pub,field));
+ assert.equal((await actor(member,()=>q("select * from public.studio_member_avatars($1)",[p.id]))).length,0);
+ await save(owner,avatar,false,true);
+ assert.equal((await publicPage()).avatar_style,null);
+ assert.deepEqual((await actor(member,()=>first("select * from public.studio_member_avatars($1)",[p.id]))).avatar_style,avatar);
+ assert.equal((await actor(outsider,()=>q("select * from public.studio_member_avatars($1)",[p.id]))).length,0);
+ await q("insert into private.user_blocks(blocker_id,blocked_id) values($1,$2)",[owner,member]);
+ assert.equal((await actor(member,()=>q("select * from public.studio_member_avatars($1)",[p.id]))).length,0);
+ await q("delete from private.user_blocks where blocker_id=$1 and blocked_id=$2",[owner,member]);
+ await q("delete from public.project_members where project_id=$1 and user_id=$2",[p.id,member]);
+ assert.equal((await actor(member,()=>q("select * from public.studio_member_avatars($1)",[p.id]))).length,0);
+ for(const letter of ["A","א","Ω","أ","Ж","é"])await save(owner,{...avatar,letter});
+ for(const bad of [{...avatar,letter:"AA"},{...avatar,foreground:"white"},{...avatar,background:"random"},{...avatar,extra:"private"},{...avatar,icon:"user"},{...avatar,letter:"\u202E"}])await denied(save(owner,bad),["23514"]);
+ await denied(save(owner,null,true,false),["23514"]);
+ await save(owner,null);assert.equal((await publicPage()).image_data,legacyPhoto);
+ await actor(owner,()=>q("update public.public_profile_drafts set published=false,publication_consent_at=null where user_id=$1",[owner]));
+ assert.equal(await publicPage(),null);
+ console.log("Preset avatars: exact palette/Unicode constraints, private own draft, public/project independent opt-in, block/revoke, saved legacy photo and unpublish PASS");
+}finally{await db.close();}

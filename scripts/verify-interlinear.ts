@@ -1,0 +1,18 @@
+import assert from "node:assert/strict";
+import {alignInterlinear,interlinearEligible,interlinearPreferenceKey} from "../lib/interlinear";
+const he="בְּרֵאשִׁית בָּרָא אֱלֹהִים־";
+const tokens=[{position:0,surface:"בְּרֵאשִׁית",gloss:"beginning"},{position:1,surface:"בָּרָא",gloss:"create"},{position:2,surface:"אֱלֹהִים־",gloss:null}];
+assert.deepEqual(alignInterlinear(he,tokens)?.map(w=>w.gloss),["beginning","create",null]);
+assert.deepEqual(alignInterlinear(he,[...tokens].reverse())?.map(w=>w.gloss),["beginning","create",null]);
+assert.equal(alignInterlinear(he,tokens.slice(0,2)),null);
+assert.equal(alignInterlinear(he,[tokens[0],tokens[0],tokens[2]]),null);
+assert.equal(alignInterlinear(he,[tokens[0],{...tokens[1],surface:"ברא"},tokens[2]]),null);
+assert.equal(alignInterlinear(he,[tokens[0],tokens[1],{...tokens[2],surface:"אֱלֹהִים"}]),null);
+assert.deepEqual(alignInterlinear("Ἐν ἀρχῇ",[{position:0,surface:"Ἐν".normalize("NFD"),gloss:"in"},{position:1,surface:"ἀρχῇ",gloss:"beginning"}])?.map(w=>w.gloss),["in","beginning"]);
+assert.equal(alignInterlinear("λέγω",[{position:-1,surface:"λέγω",gloss:"say"}]),null);
+assert.equal(alignInterlinear("λέγω",[{position:0,surface:"λέγω",gloss:"😀".repeat(100)}])?.[0].gloss?.endsWith("…"),true);
+assert(interlinearEligible("he")&&interlinearEligible("grc")&&interlinearEligible("hbo"));assert(!interlinearEligible("ar")&&!interlinearEligible("en"));
+assert.notEqual(interlinearPreferenceKey(null,"genesis"),interlinearPreferenceKey("public","genesis"));
+assert.notEqual(interlinearPreferenceKey("project-a","genesis"),interlinearPreferenceKey("project-b","genesis"));
+assert.equal(interlinearPreferenceKey("../bad","genesis"),null);
+console.log("Interlinear exact Unicode word alignment, mismatch rejection, missing gloss, bounded labels and isolated preferences PASS");

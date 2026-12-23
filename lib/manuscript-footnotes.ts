@@ -4,6 +4,15 @@ export const footnoteNode = "footnoteReference";
 export const footnoteLimit = 100;
 export const footnoteBodyLimit = 12_000;
 
+export type UnlinkedFootnote = {sort_order: number; body: string};
+
+// A delayed confirmation must not delete an edited or replaced row.
+export function removeConfirmedUnlinkedFootnote(rows: UnlinkedFootnote[], expected: UnlinkedFootnote): UnlinkedFootnote[] | null {
+  const matches = rows.filter(row => row.sort_order === expected.sort_order);
+  if (matches.length !== 1 || matches[0].body !== expected.body) return null;
+  return rows.filter(row => row.sort_order !== expected.sort_order);
+}
+
 export function readFootnoteBody(value: unknown): string | null {
   return typeof value === "string" && value.length <= footnoteBodyLimit ? value.trim() || null : null;
 }

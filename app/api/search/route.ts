@@ -1,13 +1,17 @@
+import {researchResourceEntities} from "@/lib/research-entity-catalog";
+import {resourceSearch,resourceEntityQuery} from "@/lib/resource-search";
+import {searchPublicSections} from "@/lib/section-reader";
 import { isJsonRequest, readSmallJson, RequestBodyTooLarge } from "@/lib/request-json";
 import { createClient, currentUser } from "@/lib/supabase/server";
 import { chapterDestination } from "@/lib/reader-navigation";
-import { findCatalogBook, publicReferenceVerse, searchPublicVerseText } from "@/lib/scripture";
+import { findCatalogBook, publicReferenceVerse, searchPublicVerseText, searchPublicVersePage } from "@/lib/scripture";
 import { typedProjectReference } from "@/lib/project-numbered-reference";
 import { readProjectVerseNumbering } from "@/lib/project-verse-numbering";
 import { projectPassageHref } from "@/lib/project-passage";
 import { referenceHref } from "@/lib/references";
 import { displayedVerseAddresses, projectVerseLabel, type VerseNumbering } from "@/lib/verse-numbering";
 import { findParashahMatches, parashahSearchHit } from "@/lib/parashah-search";
+import { canSearchScripture, parseScriptureSearchFilter, type ScriptureSearchFilter } from "@/lib/scripture-search";
 import { rankSearch, resolveSearchQuery, searchTypes, type SearchHit, type SearchType } from "@/lib/site-search";
 
 const reply = (results: SearchHit[], status = 200) => Response.json({results},{status,headers:{"Cache-Control":"private, no-store","X-Robots-Tag":"noindex","Vary":"Cookie"}});
@@ -16,15 +20,22 @@ const handlePattern = /^[a-z][a-z0-9-]{2,29}$/;
 
 export async function POST(request: Request) {
   if (request.headers.get("sec-fetch-site")==="cross-site" || !isJsonRequest(request)) return reply([],415);
-  let q="", project:string|undefined, type:SearchType="all";
+  let q="", project:string|undefined, type:SearchType="all", full:ScriptureSearchFilter|null=null;
   try {
-    const body=await readSmallJson(request,1500) as {q?:unknown;type?:unknown;project?:unknown};
+    const body=await readSmallJson(request,1500) as {q?:unknown;type?:unknown;project?:unknown;scripture?:unknown};
     if (typeof body.q!=="string" || body.q.length>120 || !searchTypes.includes(body.type as SearchType)) return reply([],400);
     ({query:q,type}=resolveSearchQuery(body.q,body.type as SearchType));
-    project=type!=="users" && typeof body.project==="string" && slugPattern.test(body.project) ? body.project : undefined;
+    if (body.scripture !== undefined) {
+      full = parseScriptureSearchFilter(body.scripture);
+      if (!full || type !== "verse" || !canSearchScripture(q) || (body.project !== undefined && (typeof body.project !== "string" || !slugPattern.test(body.project)))) return reply([],400);
+      const book = full.book ? findCatalogBook(full.book) : null;
+      if (full.book && (!book || full.corpus !== "all" && full.corpus !== book.work)) return reply([],400);
+    }
+    project=type!=="users" && type!=="resource" && typeof body.project==="string" && slugPattern.test(body.project) ? body.project : undefined;
   } catch (error) {return reply([],error instanceof RequestBodyTooLarge ? 413 : 400);}
   if (q.length<2) return reply([]);
   const results: SearchHit[]=[];
+  const requestedProject = project;
   const session = project ? await currentUser() : null;
   let numbering: VerseNumbering = "hebrew";
   if (project) {
@@ -39,9 +50,19 @@ export async function POST(request: Request) {
       else numbering = (await readProjectVerseNumbering(db,authorized.id)).value;
     }
   }
+  if (full) {
+    if (requestedProject && !project) return reply([],403);
+    const page = searchPublicVersePage(q,full);
+    return Response.json({...page,results:page.results.map(verse=>{
+      const book=findCatalogBook(verse.book);
+      return {...verse,kind:"verse",displayReference:book ? projectVerseLabel(numbering,book.osis,{chapter:verse.chapter,verse:verse.verse}) : undefined,href:chapterDestination(project,verse.book,verse.chapter,verse.verse)};
+    })},{headers:{"Cache-Control":"private, no-store","X-Robots-Tag":"noindex","Vary":"Cookie"}});
+  }
+  let reserveResource=false;
   if (type==="all" || type==="verse") {
     const typed=typedProjectReference(q,numbering);
     const portions=typed?.reference.chapter?{primary:[],secondary:[]}:findParashahMatches(q);
+    reserveResource=!typed&&!portions.primary.length;
     results.push(...portions.primary.map(row=>parashahSearchHit(row,project,numbering)));
     if (typed && !portions.primary.length) {
       const {reference,targets,explicitHebrew} = typed;
@@ -66,10 +87,16 @@ export async function POST(request: Request) {
       results.push({...verse,kind:"verse",displayReference,href:chapterDestination(project,verse.book,verse.chapter,verse.verse)});
     }
     results.push(...portions.secondary.map(row=>parashahSearchHit(row,project,numbering)));
+    if(!typed&&!portions.primary.length&&results.length<4)results.push(...await searchPublicSections(q,4-results.length));
+  }
+  if(type==="resource" || type==="all"&&reserveResource){
+    let entities:ReturnType<typeof researchResourceEntities>=[];
+    try{entities=researchResourceEntities(resourceEntityQuery(q));}catch{/* Static tools remain available if catalog is unavailable. */}
+    results.push(...resourceSearch(q,entities,type==="all"));
   }
   const writing = Boolean(project && ["all","article","commentary"].includes(type));
   const people = type==="all" || type==="users";
-  if (results.length<4 && (writing || people)) {
+  if (results.filter(row=>row.kind!=="resource").length<4 && (writing || people)) {
     const access = session ?? {supabase:await createClient(),user:null};
     if (access.supabase) {
       const [texts,profiles] = await Promise.all([
@@ -93,5 +120,5 @@ export async function POST(request: Request) {
       }
     }
   }
-  return reply(rankSearch(results,type));
+  return reply(rankSearch(results,type,reserveResource));
 }

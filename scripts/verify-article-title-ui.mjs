@@ -18,6 +18,7 @@ const project = { id: 6, slug: "article-fixture", title: "Article fixture", owne
 const rows = [];
 let writes = 0;
 let moves = 0;
+let deletes = 0;
 const articleControls = process.argv.includes("--controls");
 const fixture = createServer(async (req,res) => {
   const url = new URL(req.url, "http://localhost");
@@ -48,6 +49,11 @@ const fixture = createServer(async (req,res) => {
       return send(null);
     }
     case "chapter_intro_articles":
+      if(req.method==="DELETE"){
+        assert.equal(eq("project_id"),"6");const index=rows.findIndex(row=>row.id===Number(eq("id")));
+        if(index<0)return send([]);
+        const [removed]=rows.splice(index,1);deletes++;return send([{id:removed.id}]);
+      }
       if (req.method === "POST" || req.method === "PATCH") {
         const parts = [];
         for await (const chunk of req) parts.push(chunk);
@@ -86,6 +92,37 @@ try {
     const page=await browser.newPage({viewport:{width,height:870},isMobile:width<768,hasTouch:width<768});
     await page.context().addCookies([{url:base,name:"sb-127-auth-token",value:`base64-${encode({access_token,expires_at,refresh_token:"fixture",user})}`}]);
     const route=`${base}/projects/${project.slug}/commentary/genesis/1/introductions`;
+    if(process.argv.includes("--delete-confirmation")){
+      const seed=(id,title,position)=>({id,title,position,body:"A private article",scope:"chapter",chapter_id:1,book_id:null,section_id:null,hide_title:false,project_id:6});
+      rows.splice(0,rows.length,seed(101,"First article",0),seed(102,"Second article",1),seed(103,"Third article",2));
+      const initialDeletes=deletes,chapter=route.replace(/\/introductions$/,"");
+      let native=0;page.on("dialog",async dialog=>{native++;await dialog.dismiss();});
+      await page.goto(route+"/101");
+      const remove=page.getByRole("button",{name:"Delete article",exact:true});
+      const confirm=page.getByRole("dialog",{name:"Delete this article?",exact:true});
+      await remove.click();await confirm.waitFor();assert.equal(await confirm.getByRole("button",{name:"Cancel",exact:true}).evaluate(el=>el===document.activeElement),true);
+      await confirm.getByRole("button",{name:"Cancel",exact:true}).click();await confirm.waitFor({state:"hidden"});
+      await page.waitForFunction(()=>document.activeElement?.getAttribute("aria-label")==="Delete article");
+      assert.equal(deletes,initialDeletes);assert.equal(rows.length,3);
+      await remove.click();await confirm.waitFor();await page.keyboard.press("Escape");await confirm.waitFor({state:"hidden"});assert.equal(deletes,initialDeletes);
+      await remove.click();await confirm.waitFor();await confirm.getByRole("button",{name:"Delete article",exact:true}).click();
+      await page.waitForURL(url=>url.pathname===new URL(chapter).pathname);
+      assert.equal(deletes,initialDeletes+1);assert.deepEqual(rows.map(row=>row.id),[102,103]);
+      await page.goto(chapter);
+      const panelOpen=page.getByRole("button",{name:/^Articles for /}).first();
+      if(width<768)await panelOpen.tap();else await panelOpen.press("Enter");
+      const panel=width<768?page.getByRole("dialog",{name:"Articles",exact:true}):page.getByRole("complementary",{name:"Articles panel"});
+      const options=panel.getByRole("button",{name:"Options for Second article",exact:true});
+      await options.click();await panel.getByRole("button",{name:"Delete Second article",exact:true}).click();await confirm.waitFor();
+      await confirm.getByRole("button",{name:"Cancel",exact:true}).click();await confirm.waitFor({state:"hidden"});
+      await page.waitForFunction(()=>document.activeElement?.getAttribute("aria-label")==="Options for Second article");assert.equal(deletes,initialDeletes+1);
+      await options.click();await panel.getByRole("button",{name:"Delete Second article",exact:true}).click();await confirm.waitFor();await page.keyboard.press("Escape");await confirm.waitFor({state:"hidden"});
+      if(width<768)assert.equal(await panel.evaluate(el=>el.matches(":modal")),true);
+      assert.equal(deletes,initialDeletes+1);
+      await options.click();await panel.getByRole("button",{name:"Delete Second article",exact:true}).click();await confirm.waitFor();await confirm.getByRole("button",{name:"Delete article",exact:true}).click();
+      await options.waitFor({state:"hidden"});assert.equal(deletes,initialDeletes+2);assert.deepEqual(rows.map(row=>row.id),[103]);assert.equal(native,0);
+      await page.close();console.log(width+"px article detail and reader panel Cancel/Escape/focus/one scoped delete PASS");continue;
+    }
     if(process.argv.includes("--guarded-back")){
       rows.splice(0,rows.length,{id:101,title:"Existing clean article",position:0,body:"Original content",body_doc:{type:"doc",content:[{type:"paragraph",content:[{type:"text",text:"Original content"}]}]},scope:"chapter",chapter_id:1,book_id:null,section_id:null,hide_title:false});
       const manager=base+"/projects/"+project.slug+"/articles";
@@ -114,7 +151,7 @@ try {
       rows.splice(0,rows.length,seed(101,"First article",0),seed(102,"Second article with a long title that should wrap if necessary",1));
       const chapter = route.replace(/\/introductions$/,"");
       await page.goto(chapter);
-      if(width<768)await page.locator("dialog.studio-commentary-sheet h2[id]").waitFor({state:"attached"});
+      if(width<768)await page.locator("dialog.studio-commentary-sheet [data-studio-sheet-heading]").waitFor({state:"attached"});
       const verseHeading = page.getByRole("heading", { name: "Genesis 1", exact: true }).first();
       const add = page.getByRole("link", { name: "Add article to Genesis 1", exact: true });
       await add.waitFor();
@@ -174,8 +211,7 @@ try {
       if(width<768)assert.equal(await sheet.evaluate(el=>el.matches(":modal")),true,"Escape closes only the article actions");
       await options.click();
       await remove.waitFor();
-      page.once("dialog",dialog=>dialog.dismiss());
-      await remove.click();
+      await remove.click();const confirmation=page.getByRole("dialog",{name:"Delete this article?",exact:true});await confirmation.waitFor();await confirmation.getByRole("button",{name:"Cancel",exact:true}).click();await confirmation.waitFor({state:"hidden"});
       assert.equal(rows.length,2);
       const move=sheet.getByRole("button",{name:"Move First article down",exact:true});
       const startingMoves=moves;

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { ChevronRight, FileText, Scale } from "lucide-react";
 import { LegalAcceptanceForm } from "./legal-acceptance-form";
+import { accountSecondaryButtonClass } from "@/app/components/account-fields";
 import { LegalFormError } from "@/app/components/legal-form-error";
 import { NotConfigured } from "@/app/components/not-configured";
 import { legalAgreementRevision, pathAfterAcceptance } from "@/lib/legal";
@@ -41,6 +42,15 @@ export default async function AcceptLegalPage({
 
   const gate = await loadAcceptanceGate(supabase, user.id);
   if (gate.state === "current") redirect(next);
+  if (gate.state === "unavailable") {
+    return <main className="mx-auto flex w-full max-w-xl flex-1 flex-col gap-4 px-4 py-8 sm:px-6 sm:py-12">
+      <Scale aria-hidden="true" strokeWidth={1.5} className="size-6" />
+      <h1 className="text-[28px] font-semibold leading-[1.25]">Privacy check unavailable</h1>
+      <LegalFormError>The current agreement couldn’t be verified. Try again shortly.</LegalFormError>
+      <p className="text-sm text-fg-secondary">We haven’t changed your acceptance. Please retry before continuing.</p>
+      <Link href={next} className={accountSecondaryButtonClass+" w-fit"} prefetch={false}>Try again</Link>
+    </main>;
+  }
 
   const documents = gate.pending;
 

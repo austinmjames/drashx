@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#faf9ff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#12131a" media="(prefers-color-scheme: dark)">
+  <title>Offline reading · DrashX</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/brand/dx-app-192.png">
+  <link rel="stylesheet" href="/offline/tokens.css">
+  <link rel="stylesheet" href="/offline/reader.css">
+  <script defer src="/offline/public-data.js"></script>
+  <script defer src="/offline/reader.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <a class="back icon-button" href="/" aria-label="Return to DrashX online"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a>
+    <img src="/brand/dx-app-192.png" alt="DrashX" width="32" height="32">
+    <strong>Offline reading</strong>
+    <span id="connection" role="status">Checking connection…</span>
+    <button id="install" type="button" hidden>Install</button>
+  </header>
+  <main id="main">
+    <h1>Offline library</h1>
+    <p class="secondary">Download public Scripture to this device. Project work and editing still require an internet connection.</p>
+    <p id="status" role="status" aria-live="polite"></p>
+    <p id="error" role="alert" hidden></p>
+    <nav aria-label="Offline library sections" class="segments">
+      <button type="button" id="read-tab" aria-pressed="true">Read</button>
+      <button type="button" id="download-tab" aria-pressed="false">Downloads</button>
+    </nav>
+    <section id="reading" aria-labelledby="reading-title">
+      <h2 id="reading-title">Your downloaded books</h2>
+      <p id="empty">No books downloaded yet.</p>
+      <div id="reader" hidden>
+        <div class="controls">
+          <label>Book<select id="book" aria-label="Downloaded book"></select></label>
+          <label>Chapter<select id="chapter" aria-label="Chapter"></select></label>
+          <button type="button" id="previous" class="icon-button" aria-label="Previous chapter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+          <button type="button" id="next" class="icon-button" aria-label="Next chapter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+        </div>
+        <form id="search" class="search">
+          <label for="query">Search downloaded texts</label>
+          <div class="search-row"><input id="query" type="search" maxlength="120" autocomplete="off" placeholder="Search downloaded texts"><button type="submit">Search</button></div>
+        </form>
+        <div id="results" hidden><h3>Search results</h3><p id="result-count" role="status"></p><ul id="matches"></ul></div>
+        <h2 id="passage" tabindex="-1"></h2>
+        <div id="verses"></div>
+        <details id="credits"><summary>Text attributions</summary><ul id="credit-list"></ul></details>
+      </div>
+    </section>
+    <section id="downloads" aria-labelledby="download-title" hidden>
+      <h2 id="download-title">Manage downloads</h2>
+      <p class="secondary">Downloads are stored on this device, not in your account. Your browser may remove local storage to free space.</p>
+      <section aria-labelledby="saved-title"><h3 id="saved-title">Downloaded books</h3><ul id="saved"></ul></section>
+      <section aria-labelledby="catalog-title">
+        <h3 id="catalog-title">Available books</h3>
+        <p id="catalog-status" role="status">Connect to the internet to see available books.</p>
+        <button id="retry-catalog" type="button" hidden>Retry catalog</button>
+        <form id="download-form">
+          <label for="catalog-filter">Find a book</label><input id="catalog-filter" type="search" maxlength="80" placeholder="Filter available books" autocomplete="off">
+          <div id="catalog"></div>
+          <p id="estimate" role="status">No books selected.</p>
+          <button id="download" type="submit" disabled>Download selected</button>
+        </form>
+      </section>
+    </section>
+  </main>
+  <footer>Public Scripture only · <a href="/legal/attributions">Online attributions</a> · <a href="/offline/fonts/LICENSE-hebrew.txt">Hebrew font license</a> · <a href="/offline/fonts/LICENSE-greek.txt">Greek font license</a></footer>
+</body>
+</html>

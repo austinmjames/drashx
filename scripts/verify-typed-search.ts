@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readerNaming, hebrewBibleName, readerBookName } from "../lib/reader-names";
-import { searchPublicVerseText } from "../lib/scripture";
+import { searchPublicVerseText, searchPublicVersePage } from "../lib/scripture";
+import { parseScriptureSearchFilter, scripturePageSize } from "../lib/scripture-search";
 import { parseReference } from "../lib/references";
 import { rankSearch, type SearchHit } from "../lib/site-search";
 
@@ -28,3 +29,51 @@ const items:SearchHit[] = [
 assert.deepEqual(rankSearch(items,"all").map(item=>item.title),["D","B","C","A"]);
 assert.deepEqual(rankSearch(items,"users").map(item=>item.title),["A","E"]);
 console.log("Religion naming, Hebrew/English text matching, result rank, duplicate suppression and limits verified.");
+
+const filter={corpus:"all" as const,book:"",page:1};
+for(const [marked,plain,first] of [["בְּרֵאשִׁית","בראשית","genesis"],["λόγος","λογος","matthew"]]){
+  const result=searchPublicVersePage(marked,filter);
+  assert(result.total>0);
+  assert.deepEqual(result,searchPublicVersePage(plain,filter));
+  assert.deepEqual(result,searchPublicVersePage(marked.normalize("NFD"),filter));
+  assert.equal(result.results[0]?.book,first);
+  assert(result.results.every(row=>row.detail.length>0));
+}
+const firstPage=searchPublicVersePage("mercy",filter),nextPage=searchPublicVersePage("mercy",{...filter,page:2});
+assert(firstPage.total>scripturePageSize*2);
+assert.equal(firstPage.total,nextPage.total);
+assert.equal(firstPage.results.length,scripturePageSize);
+assert.equal(nextPage.results.length,scripturePageSize);
+assert(!firstPage.results.some(first=>nextPage.results.some(next=>first.book===next.book&&first.chapter===next.chapter&&first.verse===next.verse)));
+assert.deepEqual(firstPage.results.slice(0,4).map(({book,chapter,verse})=>[book,chapter,verse]),searchPublicVerseText("mercy").map(({book,chapter,verse})=>[book,chapter,verse]));
+const nt=searchPublicVersePage("mercy",{...filter,corpus:"nt"});
+const tanakh=searchPublicVersePage("mercy",{...filter,corpus:"tanakh"});
+assert(nt.total>0&&tanakh.total>0&&nt.total+tanakh.total===firstPage.total);
+const book=searchPublicVersePage("mercy",{...filter,book:"psalms"});
+assert(book.total>0&&book.results.every(row=>row.book==="psalms"));
+assert.equal(searchPublicVersePage("mercy",{...filter,page:2000}).results.length,0);
+assert.equal(searchPublicVersePage("12345",filter).total,0);
+assert.equal(searchPublicVersePage("not-a-corpus-match-zzzz",filter).total,0);
+assert.equal(parseScriptureSearchFilter({...filter,page:0}),null);
+assert.equal(parseScriptureSearchFilter({...filter,page:1.5}),null);
+assert.equal(parseScriptureSearchFilter({...filter,page:2001}),null);
+assert.equal(parseScriptureSearchFilter({...filter,book:"../private"}),null);
+assert.deepEqual(parseScriptureSearchFilter(filter),filter);
+console.log("Full Scripture Unicode parity, stable ordering and filtered counts/pagination PASS");
+
+import {resourceSearch,resourceEntityQuery} from "../lib/resource-search";
+import type {ResearchEntitySummary} from "../lib/research-entities";
+const sample:ResearchEntitySummary={id:"place:e8580642996e05d0e06de50b",kind:"place",name:"Jerusalem",aliases:["Yerushalayim"],forms:[{lang:"he",text:"יְרוּשָׁלַיִם"}],description:"Ancient city",region:null,sourceType:null,referenceCount:700,hasLocations:true,firstReference:"Gen.14.18"};
+assert.equal(resourceSearch("Yerushalayim",[sample])[0]?.href,"/research/people-places/place-e8580642996e05d0e06de50b");
+assert.equal(resourceSearch("map Jerusalem",[sample])[0]?.href,"/research/maps-timelines?place=place-e8580642996e05d0e06de50b");
+assert.equal(resourceEntityQuery("MAP Jerusalem"),"Jerusalem");
+assert.equal(resourceSearch("H7225",[])[0]?.href,"/search/concordance?id=H7225");
+assert.match(resourceSearch("Fall of Samaria",[])[0]?.href??"",/view=timeline#timeline-samaria$/);
+assert.equal(resourceSearch("not-found-xyz",[]).length,0);
+assert.equal(resourceSearch("resources",[])[0]?.href,"/research/resources");
+const verseHits=Array.from({length:4},(_,i):SearchHit=>({kind:"verse",title:"Verse "+i,href:"/read/genesis/"+(i+1)}));
+const resource=resourceSearch("Jerusalem",[sample],true)[0]!;
+assert.equal(rankSearch([...verseHits,resource],"all",true)[3]?.kind,"resource");
+assert.deepEqual(rankSearch([...verseHits,resource],"all"),verseHits);
+assert.equal(rankSearch([...verseHits,resource],"resource").length,1);
+console.log("Resources: alias, map, exact timeline anchor, Strong’s, result limit and passage priority PASS");

@@ -1,0 +1,14 @@
+import assert from "node:assert/strict";
+import { normalizeStrongId, strongIdsForLanguage, strongConcordanceHref, lookupStrongGloss } from "../lib/strongs-lookup";
+assert.equal(normalizeStrongId(" g0002424 "), "G2424");
+assert.equal(normalizeStrongId("H0000"), null);
+assert.equal(normalizeStrongId("H1000000"), null);
+assert.equal(strongConcordanceHref("g0002424"), "/search/concordance?id=G2424");
+assert.equal(strongConcordanceHref("H1/G1"), null);
+assert.deepEqual(strongIdsForLanguage("H0001 · H2 · H1 · G3", "he"), ["H1", "H2"]);
+assert.deepEqual(strongIdsForLanguage("G001 · H1", "grc"), ["G1"]);
+const lexicon=new Map([["H1",{gloss:"Recorded"}],["H2",{gloss:null}]]);
+assert.equal(lookupStrongGloss(lexicon,"H0001"),"Recorded");
+assert.equal(lookupStrongGloss(lexicon,"H2"),null);
+assert.equal(lookupStrongGloss(lexicon,"H3"),null);
+console.log("Strong’s exact ID normalization, corpus prefixes, compound separation and measured lexical lookup PASS");

@@ -46,6 +46,7 @@ const fixture = createServer(async (req, res) => {
       return send({...fake,expires_in:3600,token_type:"bearer"});
     }
     case "project_books": return send([{book_id: 1}]);
+    case "project_credit_candidates": return send({enabled:false});
     case "project_members": await sleep(450); return send(role ? [{ project_id: project.id, user_id: id, role, projects: project }] : []);
     case "books": return send([{ id: 1, slug: "genesis", work_id: 1, osis_code: "Gen", title: "Genesis", sort_order: 1, works: { title: "Hebrew Bible", language_code: "he", sort_order: 1 }, chapters: [{number: 1}] }]);
     case "chapter_intro_articles": return send([
@@ -68,6 +69,7 @@ const next = spawn(process.execPath, ["node_modules/next/dist/bin/next", "start"
 });
 
 let browser;
+const editionsFixture=process.argv.includes("--editions-label");
 const verifyHeaders = headers => {
   assert.equal(headers["x-frame-options"], "DENY");
   assert.equal(headers["x-content-type-options"], "nosniff");
@@ -75,7 +77,7 @@ const verifyHeaders = headers => {
   assert.equal(headers["permissions-policy"],"camera=(), microphone=(), geolocation=(), payment=(), usb=()");
   assert.equal(headers["content-security-policy"],undefined,"CSP must remain report-only");
   assert.match(headers["content-security-policy-report-only"],/frame-src 'self' blob:/);
-  assert.match(headers["content-security-policy-report-only"],/connect-src 'self' http:\/\/127\.0\.0\.1:4567 ws:\/\/127\.0\.0\.1:4567/);
+  assert(headers["content-security-policy-report-only"].includes("connect-src 'self' http://127.0.0.1:"+fixture.address().port+" ws://127.0.0.1:"+fixture.address().port));
   assert.equal(headers["x-powered-by"],undefined);
 };
 try {
@@ -88,8 +90,8 @@ try {
     console.log("HTTP",path,res.status,"header matrix PASS");
   }
   browser=await chromium.launch({executablePath:await bundled.executablePath(),args:bundled.args});
-  for(const width of [390,1280]){
-    const context=await browser.newContext({viewport:{width,height:900},hasTouch:width<768,serviceWorkers:"block"});
+  for(const width of editionsFixture?[320,390,430,768,1280]:[390,1280]){
+    const context=await browser.newContext({viewport:{width,height:900},hasTouch:width<768,isMobile:width<768,colorScheme:width===320||width===768?"dark":"light",serviceWorkers:"block"});
     await context.route("**/*",r=>{const u=new URL(r.request().url());return u.origin===base||u.origin==="http://127.0.0.1:"+fixture.address().port?r.continue():r.abort()});
     const page=await context.newPage();page.setDefaultTimeout(25000);
     const errors=[];page.on("pageerror",e=>errors.push(e.message));
@@ -100,7 +102,18 @@ try {
     await page.goto(base+"/settings");await page.getByRole("tab",{name:"Help",exact:true}).click();await page.getByRole("link",{name:"User Guide",exact:true}).waitFor();await collect();
     const response=await page.goto(base+"/projects/"+project.slug+"/export");verifyHeaders(await response.allHeaders());
     await page.getByRole("heading",{name:"Export",exact:true}).waitFor();
-    if(width>=768){
+    if(editionsFixture){
+      const lock=page.getByRole("button",{name:"Published Editions unavailable",exact:true});await lock.waitFor();
+      assert(await lock.isDisabled());assert.equal(await lock.innerText(),"Published Editions");
+      assert.equal(await lock.getAttribute("title"),"Published Editions unavailable");assert.equal(await lock.locator("svg").count(),2);
+      const b=await lock.boundingBox();assert(b&&b.height>=44&&b.x>=0&&b.x+b.width<=width+1);
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      const start=page.url();let requests=0;const track=r=>{if(r.isNavigationRequest()||r.method()!=="GET")requests++;};
+      page.on("request",track);await lock.evaluate(el=>el.click());await page.waitForTimeout(200);page.off("request",track);
+      assert.equal(page.url(),start);assert.equal(requests,0);
+      await page.getByRole("link",{name:"Back to project",exact:true}).waitFor();
+      console.log(width,"Published Editions explicit locked label, accessible name, no action/overflow, Back retained PASS");
+    }else if(width>=768){
       const build=page.getByRole("button",{name:"Build preview",exact:true});await build.waitFor();assert.equal(await build.isEnabled(),true);
       const pdfResponse=page.waitForResponse(res=>res.url().endsWith("/export/pdf")&&res.request().method()==="POST",{timeout:60000});
       await build.click(); const pdf=await pdfResponse;assert.equal(pdf.status(),200);const headers=await pdf.allHeaders();

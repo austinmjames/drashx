@@ -20,6 +20,7 @@ import { exportLastChapter, VERSE_NUMBERINGS, verseNumberingName, type VerseNumb
 import { effectiveVerseLayout, type ExportBook, type ExportOptions } from "@/lib/project-export-options";
 import { displayExportBook, type ExportBookCoverage } from "@/lib/export-book-picker";
 import { type ReaderNaming } from "@/lib/reader-names";
+import {type CreditCatalog,removeContributorCredit,restoreContributorCredits} from "@/lib/publication-credits";
 import { legacyExportCredits, parseExportCredits } from "@/lib/export-credits";
 import type { ReactNode } from "react";
 
@@ -62,9 +63,9 @@ function ExportSection({label, icon: Icon, detail, open, onToggle, children}:{
 }
 type Preview = { url?: string; filename?: string; count: number; warning?: string; notices: string[]; settings: string };
 
-export function ExportStudio({options, books, projectNumbering, taxonomy, coverage, readerNaming, canEdit, endpoint, articlePicker}: {
+export function ExportStudio({options, books, projectNumbering, taxonomy, coverage, readerNaming, canEdit, endpoint, articlePicker,creditCatalog,isOwner=true}: {
   options:ExportOptions; books:(ExportBook & {slug:string})[]; projectNumbering:VerseNumbering;
-  taxonomy:BookChoiceNode[]; coverage:ExportBookCoverage|null; readerNaming:ReaderNaming; canEdit:boolean; endpoint:string; articlePicker?:{rows:ExportArticle[];referencesComplete:boolean}|null;
+  taxonomy:BookChoiceNode[]; coverage:ExportBookCoverage|null; readerNaming:ReaderNaming; canEdit:boolean; endpoint:string; articlePicker?:{rows:ExportArticle[];referencesComplete:boolean}|null;creditCatalog?:CreditCatalog|null;isOwner?:boolean;
 }) {
   const numberingId = useId();
   const [values,setValues] = useState(options);
@@ -74,6 +75,9 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
   const naming = values.bookNaming ?? readerNaming;
   const credits = values.credits ?? legacyExportCredits(values.fields);
   const validCredits = parseExportCredits(credits) !== null;
+  const pendingCredit=credits.some(row=>row.contributorId&&!row.name);
+  const printCreditsReady=validCredits&&!pendingCredit&&!creditCatalog?.unavailable;
+  const canManageCredits=!(creditCatalog?.enabled||credits.some(c=>c.contributorId))||isOwner;
   const [preview,setPreview] = useState<Preview>();
   const [pending,setPending] = useState<"save"|"preview">();
   const [message,setMessage] = useState("");
@@ -93,7 +97,7 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
     setMessage("");
   };
   async function request(intent: "save"|"preview") {
-    if (!validContent || !validRange || !validCredits || requestRef.current) return;
+    if (!validContent || !validRange || !validCredits || creditCatalog?.unavailable || intent==="preview"&&!printCreditsReady || requestRef.current) return;
     setPending(intent); setMessage("");
     const settings = JSON.stringify(values);
     const controller = new AbortController();
@@ -229,15 +233,19 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
           </label>
         </ExportSection>
         <ExportSection label="Credits" icon={UsersRound} detail={credits.length?`${credits.length} added`:undefined} open={active==="credits"} onToggle={show("credits")}>
-          <ExportCreditsFields credits={credits} onChange={rows=>set("credits",rows)}/>
+          <ExportCreditsFields credits={credits} onChange={rows=>set("credits",rows)} catalog={creditCatalog} canManage={canManageCredits}
+            onRemove={index=>{setValues(before=>removeContributorCredit(before,index));setMessage("");}}
+            restore={creditCatalog?.enabled&&canManageCredits&&!!values.creditExclusions?.length?()=>{setValues(before=>restoreContributorCredits({...before,creditExclusions:[]},creditCatalog));setMessage("");}:undefined}/>
         </ExportSection>
       </fieldset>
       {!validContent && <p role="status">Turn on at least one content option.</p>}
       {!validRange && <p role="status">{values.range==="project"?"Choose the books you want to export.":!book?"Choose a book to export.":"Enter a valid first and last chapter."}</p>}
       {!validCredits && <p role="status">Complete or remove unfinished credits before building your PDF.</p>}
+      {creditCatalog?.unavailable&&<StatusNotice tone="error">Contributor credits could not be checked. Reload before exporting.</StatusNotice>}
+      {pendingCredit&&<p role="status">Ask contributors to approve their Credit in Profile, or remove the pending credit before building.</p>}
       <div className="flex flex-wrap gap-2">
-        <button type="button" className={primary} disabled={!!pending||!validContent||!validRange||!validCredits} onClick={()=>void request("preview")}><Eye size={16} aria-hidden/>{pending==="preview"?"Building preview…":"Build preview"}</button>
-        {canEdit && <button type="button" className={button} disabled={!!pending||!validContent||!validRange||!validCredits} onClick={()=>void request("save")}><Save size={16} aria-hidden/>{pending==="save"?"Saving defaults…":"Save defaults"}</button>}
+        <button type="button" className={primary} disabled={!!pending||!validContent||!validRange||!printCreditsReady} onClick={()=>void request("preview")}><Eye size={16} aria-hidden/>{pending==="preview"?"Building preview…":"Build preview"}</button>
+        {canEdit && <button type="button" className={button} disabled={!!pending||!validContent||!validRange||!validCredits||creditCatalog?.unavailable} onClick={()=>void request("save")}><Save size={16} aria-hidden/>{pending==="save"?"Saving defaults…":"Save defaults"}</button>}
       </div>
       {message && <StatusNotice tone="error">{message}</StatusNotice>}
     </section>

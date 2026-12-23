@@ -29,7 +29,7 @@ let browser;
 try{
  let ready=false;for(let i=0;i<60&&!ready;i++){try{ready=(await fetch(base+"/login",{signal:AbortSignal.timeout(3000)})).ok;}catch{await sleep(200);}}assert(ready);
  browser=await chromium.launch({executablePath:await bundled.executablePath(),args:bundled.args});
- for(const [width,colorScheme] of [[320,"dark"],[390,"light"],[1280,"dark"],[1280,"light"]]){
+ for(const [width,colorScheme] of [[320,"dark"],[390,"light"],[768,"light"],[1280,"dark"],[1280,"light"]]){
   const c=await browser.newContext({viewport:{width,height:840},colorScheme,hasTouch:width<768,isMobile:width<768,serviceWorkers:"block"});
   await c.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
   const p=await c.newPage();p.setDefaultTimeout(12000);
@@ -56,6 +56,9 @@ try{
    }else if(path==="/help/user-guide"){
     const back=p.getByRole("link",{name:"Back to Settings",exact:true});assert.equal(await back.getAttribute("href"),"/settings");assert((await back.boundingBox()).height>=44);
     await back.focus();assert(await back.evaluate(el=>document.activeElement===el));
+    const guide=await p.getByRole("main").innerText();
+    for(const text of ["active project’s preferred religion","Browse books","Reader options","Create project","Manage users","Mentions & replies","collaborator filter","Choose Security","Build preview","My commentary (or Unresolved)","Mentions & replies (or Mentions)","username and profile visibility","Send the copied email-bound link yourself"])assert(guide.includes(text),text+" guidance missing");
+    for(const text of ["Import guide and CSV templates","create a single-use link","invite an exact username","make reviewed project details public","first custom username is free"])assert(!guide.includes(text),text+" is not guaranteed across the release candidates");
    }
    await p.evaluate(()=>document.documentElement.dir="rtl");assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,title+" RTL");
    await p.evaluate(()=>document.documentElement.removeAttribute("dir"));

@@ -1,5 +1,6 @@
 import "server-only";
-import { nestedRepliesAvailable } from "./reply-thread-feature";
+import { nestedRepliesAvailable,replyBranchStatus } from "./reply-thread-feature";
+import {parseSectionTarget,sectionProjectHref} from "./project-section-translation";
 import { cache } from "react";
 import { currentUser } from "@/lib/supabase/server";
 import { parseVerseNumbering } from "./verse-numbering";
@@ -19,18 +20,25 @@ export const currentReaderProjectDirectory = cache(async (): Promise<{ projects:
     const canWrite = access.canEditProject || access.allows("add_commentary") || access.allows("edit_commentary") || access.allows("edit_translation");
     return [row.project_id, access.isOwner ? "owner" : canWrite ? "editor" : "viewer"];
   }));
+  const canTranslate=new Map(membership.map(row=>[row.project_id,projectAccessFor(row).allows("edit_translation")]));
   const { data: projects } = await supabase.from("projects").select("id,slug,title")
     .in("id", membership.map(({ project_id }) => project_id)).order("title").order("slug");
   const ids = projects?.map(p => p.id) ?? [];
   const reviewCounts=async()=>{
-    if(await nestedRepliesAvailable(supabase)){const result=await supabase.rpc("review_activity_project_attention");if(!result.error||!["PGRST202","42883"].includes(result.error.code))return result;}
+    if(await nestedRepliesAvailable(supabase)){const branch=await replyBranchStatus(supabase);if(branch==="unavailable")return {data:null,error:{code:"BRANCH_STATUS_UNAVAILABLE"}};const result=await supabase.rpc(branch==="enabled"?"review_branch_project_attention":"review_activity_project_attention");if(branch==="enabled")return result;if(!result.error||!["PGRST202","42883"].includes(result.error.code))return result;}
     return supabase.rpc("personal_review_project_attention");
   };
-  const [{ data }, badges, attention] = ids.length ? await Promise.all([
+  const [{ data }, badges, attention, starts] = ids.length ? await Promise.all([
     supabase.from("project_verse_numbering").select("project_id,numbering").in("project_id", ids),
     supabase.from("project_badges").select("project_id,shape,fill,symbol,ink,letter").in("project_id", ids),
     reviewCounts(),
-  ]) : [{ data: [] }, { data: [], error: null }, { data: [], error: null }];
+    supabase.rpc("my_project_section_starts"),
+  ]) : [{ data: [] }, { data: [], error: null }, { data: [], error: null }, {data:[],error:null}];
+  const sectionStarts=new Map<number,{work:string;segments:string[]}>();
+  if(!starts.error&&Array.isArray(starts.data))for(const row of starts.data){
+    const id=Number(row.project_id),target=Array.isArray(row.segments)?parseSectionTarget(row.work_slug,row.segments.join("/")):null;
+    if(ids.includes(id)&&target)sectionStarts.set(id,target);
+  }
   const counts = new Map<number,number>();
   if (!attention.error && Array.isArray(attention.data)) for (const row of attention.data) {
     const id=Number(row.project_id),n=Number(row.attention);
@@ -45,7 +53,8 @@ export const currentReaderProjectDirectory = cache(async (): Promise<{ projects:
   return {
     projects: (projects ?? []).map(({ id, slug, title }) => ({
       slug: String(slug), numbering: numbering.get(id) ?? "hebrew", title: String(title),
-      role: String(roles.get(id) ?? "viewer"), badge: appearance.get(id),
+      role: String(roles.get(id) ?? "viewer"), badge: appearance.get(id),canTranslate:canTranslate.get(id)===true,
+      sectionStartHref:sectionStarts.has(id)?sectionProjectHref(String(slug),sectionStarts.get(id)!.work,sectionStarts.get(id)!.segments):undefined,
       reviewAttention: attention.error ? undefined : counts.get(id) ?? 0,
     })),
     badgesReady: ids.length > 0 && !badges.error,

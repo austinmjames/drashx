@@ -1,0 +1,31 @@
+import assert from "node:assert/strict";
+import {approvedWorkShareData,clipShareText,composePublicWorkShare,nativePublicWorkShare,publicShareHashtag,publicWorkExcerpt,publicWorkShareTitle,xPublicWorkShareUrl} from "../lib/public-work-sharing";
+import {shareImageTitleLines} from "../lib/share-image-bidi";
+import {publicWorkPassage} from "../lib/public-work-passage";
+import type {PublishedWork} from "../lib/public-work-publication";
+async function run(){
+ const base:PublishedWork={id:"14100000-0000-4000-8000-000000000001",title:"",kind:"commentary",reference:"Genesis 1:1",body:"בְּרֵאשִׁית "+("a meaningful sentence ".repeat(20)),footnotes:[{number:1,body:"never in excerpt"}],byline:null,publishedAt:"2026-12-22T00:00:00Z",projectId:"14100000-0000-4000-8000-000000000002",book:"genesis",chapter:1};
+ const passage=publicWorkPassage(base);assert(passage);assert.equal(passage.verses[0].osisId,"Gen.1.1");assert.match(passage.verses[0].translation,/In the beginning/);assert.equal(publicWorkPassage({...base,kind:"article"}),null);assert.equal(publicWorkPassage({...base,reference:"Genesis 2:1"}),null);
+ const item=approvedWorkShareData(base,"https://www.drashx.com","Public project");
+ assert(item);assert.equal(item.title,"Commentary on Genesis 1:1");
+ assert(item.excerpt.startsWith("בְּרֵאשִׁית"));assert(item.excerpt.endsWith("…"));assert(!item.excerpt.includes("never in excerpt"));
+ assert.equal(item.url,"https://www.drashx.com/published-works/"+base.id);
+ assert(!composePublicWorkShare(item).includes("#Publicproject"));
+ const text=composePublicWorkShare(item,{religion:"Judaism",includeProject:true});assert.match(text,/Genesis 1:1/);assert.match(text,/#Judaism #drashx #Publicproject/);
+ assert.equal(publicShareHashtag(" #áβּ 123"),"#áβּ123");
+ assert.equal(publicShareHashtag("  !!!"),null);
+ const hebrew=shareImageTitleLines("בְּרֵאשִׁית — Ἐν ἀρχῇ");assert.deepEqual(hebrew.lines,["Ἐν ἀρχῇ — תישִׁארֵבְּ"]);assert.equal(hebrew.rtl,true);
+ assert.deepEqual(shareImageTitleLines("Genesis 1:1").lines,["Genesis 1:1"]);
+ assert.deepEqual(shareImageTitleLines("(שלום)").lines,["(םולש)"]);
+ assert.equal(publicWorkExcerpt("A **rich** note{{fn:1}} about *Scripture*."),"A rich note about Scripture.");
+ assert.equal(clipShareText("a"+"👩🏽‍🤝‍👩🏻".repeat(4),3),"a👩🏽‍🤝‍👩🏻…");
+ const article=approvedWorkShareData({...base,kind:"article",reference:"Project article"},"https://www.drashx.com");assert(article);
+ assert.equal(publicWorkShareTitle("article"," ","Project article"),"Untitled article");assert(composePublicWorkShare(article).startsWith("Untitled article"));assert(!composePublicWorkShare(article).includes("Genesis 1:1"));
+ assert.equal(approvedWorkShareData({...base,id:"private"},"https://www.drashx.com"),null);
+ assert.equal(approvedWorkShareData(base,"https://a:b@example.invalid"),null);
+ const intent=new URL(xPublicWorkShareUrl(item,text));assert.equal(intent.origin,"https://twitter.com");assert.equal(intent.searchParams.get("url"),item.url);assert.equal(intent.searchParams.get("text"),text);
+ let sent:ShareData|undefined;assert.equal(await nativePublicWorkShare(async v=>{sent=v},item,text),"shared");assert.deepEqual(sent,{title:item.title,text,url:item.url});
+ assert.equal(await nativePublicWorkShare(async()=>{throw new DOMException("cancelled","AbortError")},item,text),"cancelled");
+ console.log("Approved per-item share title, Unicode excerpt, optional tags and native/compose URL PASS");
+}
+void run();
