@@ -4,6 +4,10 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## December 23, 2026
 
+### Local candidate, awaiting review
+- Imported the Book of Mormon verse catalog (#483): 15 books, 239 chapters, and 6,604 verses, with the 1830 Palmyra text as original and the 1920 edition as the editable translation. Alma 9:33 and Alma 46:17 are present from the pinned BYU OpenScripture 1830 witness. 1981/2013 Church headings and footnotes were excluded. Verified with the Book of Mormon inventory script, `tsc --noEmit`, and scripture/library/text checks.
+- Prepared multi-tradition scripture collections and Arabic RTL foundation (#481). Book of Mormon, Doctrine and Covenants, Pearl of Great Price, and Quran metadata and picker groups stay hidden until texts are imported. Arabic search folding, RTL verse-card rendering, section/surah verse units, and public-domain/CC BY editable-rights catalog fields are in place. Texts were not imported. Verified with `tsc --noEmit`, collection/reference/library/text/SEO/search tests, and Genesis/Matthew reader, picker, browse, and search checks at 390px and 1280px.
+
 ### Local candidate, activation held
 - Prepared advanced project Find & Replace (#158), scoped to a named editable category/edition, with Unicode-safe literal preview, selected/all replacement, atomic audit and Undo; protected source, rich structure, footnotes and other projects remain untouched. Exact local SQL/ACL, optimized browser at four widths, and actual PDF checks passed; activation still requires protected QA. See [QA notes](qa/manuscript-find-replace.md).
 

@@ -1,3 +1,4 @@
+import { scriptureCollection } from "@/data/scripture-collections";
 import { NT_BOOKS, TANAKH_DIVISIONS, type BookSpec } from "@/scripts/catalog";
 
 /**
@@ -154,12 +155,19 @@ export const LIBRARY_ROOTS: readonly LibraryCategory[] = [
     slug: "book-of-mormon",
     name: "Book of Mormon",
     religions: ["Latter-day Saint"],
-    books: [],
+    books: (scriptureCollection("book-of-mormon")?.books ?? []).map((book) => book.slug),
     children: [],
   },
   {
     slug: "doctrine-and-covenants",
     name: "Doctrine and Covenants",
+    religions: ["Latter-day Saint"],
+    books: [],
+    children: [],
+  },
+  {
+    slug: "pearl-of-great-price",
+    name: "Pearl of Great Price",
     religions: ["Latter-day Saint"],
     books: [],
     children: [],

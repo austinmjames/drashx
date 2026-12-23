@@ -819,7 +819,13 @@ body:not(:has(:is(.dx-project-layout:not([hidden], [hidden] *, [style*="display:
 
 /* Bundled, unmodified OFL Noto Naskh Arabic (see public/fonts license). */
 @font-face { font-family: "Noto Naskh Arabic"; src: url("/fonts/NotoNaskhArabic-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
-.scripture-ar { font-family: "Noto Naskh Arabic", serif; line-height: 1.85; }
+.scripture-ar {
+  font-family: "Noto Naskh Arabic", serif;
+  font-size: calc(22px * var(--reader-original-scale, 1));
+  font-weight: 400;
+  line-height: 2;
+  overflow-wrap: break-word;
+}
 
 /* Section readers size the displayed source/translation independently by role
    without guessing a language from its script. Preserve script-specific type. */

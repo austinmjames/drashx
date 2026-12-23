@@ -19,6 +19,7 @@ import { Skeleton } from "@/app/components/skeleton";
 import { useReaderPrefs } from "@/app/components/use-reader-prefs";
 import {OriginalSourceScope,OriginalSourceLabel,OriginalSourceVerse} from "@/app/components/public-original-source";
 import { OriginalWords, WordStudy } from "@/app/components/word-study";
+import { scriptureHtmlLang, scriptureScriptClass, wordStudyLang } from "@/lib/scripture-display";
 import type { ChapterPointer, ReaderChapter, VerseHighlight } from "@/lib/reader-types";
 
 type BatchDirection = "prev" | "next";
@@ -418,7 +419,8 @@ export function Reader({
             displayedVerseAddresses(numbering, chapter.osis, {chapter: chapter.chapter, verse: verse.number}).map(address => address.chapter),
           ))] : [chapter.chapter];
           const firstDisplayChapter = displayChapters[0] ?? chapter.chapter;
-          const chapterLabel = `${readerBookName(naming, chapter.slug, chapter.title)} ${displayChapters.length > 1 ? `${firstDisplayChapter}–${displayChapters.at(-1)}` : firstDisplayChapter}`;
+          const unit = chapter.chapterLabel && chapter.chapterLabel !== "Chapter" ? `${chapter.chapterLabel} ` : "";
+          const chapterLabel = `${readerBookName(naming, chapter.slug, chapter.title)} ${unit}${displayChapters.length > 1 ? `${firstDisplayChapter}–${displayChapters.at(-1)}` : firstDisplayChapter}`;
           const showArticleActions = first ? hasIntroductions : Boolean(extra?.introductionPanel);
           return (
           <OriginalSourceScope key={`${chapter.slug}-${chapter.chapter}`} book={chapter.slug} project={project} choices={chapter.publicOriginalChoices}>
@@ -433,7 +435,7 @@ export function Reader({
           >
             <header id={showArticleActions ? `introductions-${chapter.slug}-${chapter.chapter}` : undefined}
               className="mb-4 scroll-mt-[calc(var(--site-header-height,7.5625rem)+1rem)] md:scroll-mt-[calc(var(--site-header-height,4.3125rem)+1rem)]">
-              {chapter.chapter === 1 && <p className="text-xs font-semibold tracking-[0.12em] uppercase text-fg-secondary">{chapter.direction === "rtl" ? hebrewBibleName(naming) : chapter.workTitle}</p>}
+              {(chapter.showWorkTitle ?? chapter.chapter === 1) && <p className="text-xs font-semibold tracking-[0.12em] uppercase text-fg-secondary">{chapter.work === "tanakh" || (!chapter.work && chapter.languageCode === "hbo") ? hebrewBibleName(naming) : chapter.workTitle}</p>}
               <div className={`${pageTitleRowClass} justify-between`}>
                 <div className="flex min-w-0 flex-1 items-center gap-2">
                   <Heading className="min-w-0 flex-1 font-display text-3xl leading-tight font-semibold tracking-tight [overflow-wrap:anywhere]">{chapterLabel}</Heading>
@@ -459,7 +461,9 @@ export function Reader({
                   verse.number <= activeHighlight.end;
                 const showOriginal = prefs.show !== "translation";
                 const showEnglish = prefs.show !== "original";
-                const scriptClass = chapter.direction === "rtl" ? "scripture-he text-right" : "scripture-grc";
+                const scriptClass = scriptureScriptClass(chapter.languageCode, chapter.direction);
+                const originalLang = scriptureHtmlLang(chapter.languageCode);
+                const studyLang = wordStudyLang(chapter.languageCode);
                 const coverageRow=(first?coverage:extra?.coverage)?.[verse.osisId];
                 const override=coverageRow?localCoverage[coverageRow.verseId]:undefined;
                 const edited=override&&override.snapshot===coverageRow?override.edited:coverageRow?.edited??false;
@@ -472,16 +476,20 @@ export function Reader({
                         {showOriginal && <OriginalSourceVerse texts={verse.publicOriginalTexts}>{verse.omittedInBase ? (
                           <p className="text-sm text-fg-secondary">Not in the base critical edition.</p>
                         ) : (
-                          <OriginalWords
-                            osisId={verse.osisId}
-                            book={chapter.slug}
-                            sourceLang={chapter.languageCode}
-                            project={project}
-                            original={verse.original}
-                            dir={chapter.direction}
-                            lang={chapter.direction === "rtl" ? "he" : "grc"}
-                            className={scriptClass}
-                          />
+                          studyLang ? (
+                            <OriginalWords
+                              osisId={verse.osisId}
+                              book={chapter.slug}
+                              sourceLang={chapter.languageCode}
+                              project={project}
+                              original={verse.original}
+                              dir={chapter.direction}
+                              lang={studyLang}
+                              className={scriptClass}
+                            />
+                          ) : (
+                            <p lang={originalLang} dir={chapter.direction} className={scriptClass}>{verse.original}</p>
+                          )
                         )}</OriginalSourceVerse>}
                         {showEnglish && ((first?english:extra?.english)?.[verse.osisId] ?? <PublicVerseTranslation book={chapter.slug} project={project} alternatives={verse.publicTranslationTexts} choices={chapter.publicTranslationChoices}>
                           <p lang="en" className="scripture-en">{verse.translation}</p>
@@ -509,6 +517,10 @@ export function Reader({
           <p>
             Word study: Open Scriptures Hebrew morphology (CC BY 4.0) with the Strong Hebrew lexicon (public domain).
             MorphGNT (CC BY-SA 3.0) with the Dodson Greek lexicon (public domain).
+          </p>
+          <p>
+            Book of Mormon: 1830 Palmyra and 1920 editions, U.S. public domain. Digitized by BYU OpenScripture,
+            WordCruncher and BYU Office of Digital Humanities, CC BY 4.0.
           </p>
         </footer>
       </div>

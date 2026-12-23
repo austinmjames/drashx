@@ -1,4 +1,6 @@
-# #205 LDS historical corpus preparation — not a release/import
+# #205 LDS historical corpus preparation
+
+The verse-card Book of Mormon catalog (`data/texts/book-of-mormon/`) is imported from pinned BYU OpenScripture `5bb892306b4cf27e6aabd2f675fb67bbbc57eb5d`: 1830 original and 1920 translation, 15 books, 239 chapters, 6,604 verses. BomDB remains a comparison witness and is not the imported 1830 text. Doctrine and Covenants is still blocked.
 
 The 1830 Palmyra Book of Mormon and 1921 Salt Lake City Doctrine and Covenants are promising historical witnesses. **The 1830 and 1921 D&C digital corpora remain blocked. A distinct 1920 Book of Mormon candidate has been prepared for local QA only; no hosted corpus is approved.** Historical-public-domain status is not evidence of a faithful transcription, worldwide rights for later editorial additions, or the correctness of a modern reference alignment. See `lds-review.json` for precise source and rights evidence, pinned candidate and comparison commits, documented defects, and the present block.
 

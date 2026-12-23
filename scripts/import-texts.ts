@@ -1,6 +1,6 @@
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import path from "node:path";
-import { ALL_BOOKS, booksByOsis, NT_BOOKS, TANAKH_BOOKS, type BookSpec } from "./catalog";
+import { booksByOsis, NT_BOOKS, TANAKH_BOOKS, type BookSpec } from "./catalog";
 import { loadManifest } from "./load-supabase";
 import {
   parseOshbVerses,
@@ -342,7 +342,7 @@ function writeOutputs(imported: BookFile[]) {
   const ntFiles: string[] = [];
   const catalogBooks: CatalogBook[] = [];
 
-  for (const spec of ALL_BOOKS) {
+  for (const spec of [...TANAKH_BOOKS, ...NT_BOOKS]) {
     const work = spec.morphhb ? "tanakh" : "nt";
     const relative = path.join(work, `${spec.slug}.json`);
     const target = path.join(OUT, relative);
@@ -374,9 +374,19 @@ function writeOutputs(imported: BookFile[]) {
   const works = [];
   if (tanakhFiles.length) works.push(workManifest("tanakh", tanakhFiles));
   if (ntFiles.length) works.push(workManifest("nt", ntFiles));
+  const existingCatalog = existsSync(path.join(OUT, "catalog.json"))
+    ? (JSON.parse(readFileSync(path.join(OUT, "catalog.json"), "utf8")) as TextCatalog)
+    : null;
+  const existingManifest = existsSync(path.join(OUT, "manifest.json"))
+    ? (JSON.parse(readFileSync(path.join(OUT, "manifest.json"), "utf8")) as Manifest)
+    : null;
+  const extraBooks = (existingCatalog?.books ?? []).filter((book) => book.work !== "tanakh" && book.work !== "nt");
+  const extraWorks = (existingManifest?.works ?? []).filter((work) => work.slug !== "tanakh" && work.slug !== "nt");
+  catalogBooks.push(...extraBooks);
+  works.push(...extraWorks);
   const generatedAt = new Date().toISOString();
   const manifest: Manifest = { generatedAt, works };
-  const catalog: TextCatalog = { generatedAt, books: catalogBooks };
+  const catalog: TextCatalog = { generatedAt, books: catalogBooks, ...(existingCatalog?.works ? { works: existingCatalog.works } : {}) };
   mkdirSync(OUT, { recursive: true });
   writeFileSync(path.join(OUT, "manifest.json"), `${JSON.stringify(manifest, null, 2)}\n`);
   writeFileSync(path.join(OUT, "catalog.json"), `${JSON.stringify(catalog, null, 2)}\n`);
@@ -462,6 +472,14 @@ async function main() {
       "Φαρές where the sample prints Φάρες. See docs/ARCHITECTURE.md.",
       "",
       "Word-study morphology and glosses are credited in docs/ATTRIBUTION.md.",
+      "",
+      ...(existsSync(path.join(OUT, "NOTICE.md"))
+        ? readFileSync(path.join(OUT, "NOTICE.md"), "utf8")
+            .split("Word-study morphology and glosses are credited in docs/ATTRIBUTION.md.")[1]
+            ?.trim()
+            .split(/\n{2,}/)
+            .filter(Boolean) ?? []
+        : []),
       "",
     ].join("\n"),
   );

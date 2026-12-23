@@ -6,6 +6,7 @@ import { findCatalogBook, publicBooks, publicOpeningVerse, publicReferenceVerse 
 import { siteUrl } from "@/lib/site-url";
 import { traditionPathForBook, type TraditionView } from "@/lib/tradition-browse";
 import { readerBookName } from "@/lib/reader-names";
+import { scriptureOriginalLabel, scriptureTranslationLabel } from "@/data/scripture-collections";
 
 export const homeTitle = "DrashX | Bible Research & Collaborative Commentary";
 export const homeDescription = "Research Scripture in Hebrew and Greek, collaborate on verse-by-verse commentary, refine translations, and export print-ready manuscripts.";
@@ -55,13 +56,14 @@ export function browseCrumbs(target: Exclude<BrowseTarget, { kind: "missing" }>)
 export function bookSeo(slug: string) {
   const book = findCatalogBook(slug);
   if (!book || !book.chapters.length) return null;
-  const original = book.direction === "rtl" ? "Hebrew" : "Greek";
-  const translation = book.direction === "rtl" ? "JPS 1917" : "World English Bible";
+  const original = scriptureOriginalLabel(book.languageCode, book.work);
+  const translation = book.work === "tanakh" ? "JPS 1917" : book.work === "nt" ? "World English Bible" : scriptureTranslationLabel(book.work, book.translationTitle);
   const intro = publicBookIntros[book.slug];
   const count = book.chapters.length;
   const span = count === 1 ? "1 chapter" : `${count} chapters`;
-  const title = `${book.title} — ${original} & English, ${span} | DrashX`;
-  const description = truncateText(`Read ${book.title} in ${original} and English (${translation}). ${intro ?? `Browse ${span} and read the texts side by side.`}`, 190);
+  const pair = book.languageCode === "en" ? `English & ${translation}` : `${original} & English`;
+  const title = `${book.title} — ${pair}, ${span} | DrashX`;
+  const description = truncateText(`Read ${book.title} in ${pair} (${translation}). ${intro ?? `Browse ${span} and read the texts side by side.`}`, 190);
   return { book, intro, original, translation, title, description };
 }
 
@@ -126,15 +128,16 @@ export function chapterSeo(bookParam: string, chapterParam: string | number) {
   const book = findCatalogBook(bookParam);
   const chapter = Number(chapterParam);
   if (!book || !Number.isSafeInteger(chapter) || !book.chapters.includes(chapter)) return null;
-  const translation = book.direction === "rtl" ? "JPS 1917" : "WEB";
-  const original = book.direction === "rtl" ? "Hebrew" : "Greek";
+  const translation = scriptureTranslationLabel(book.work, book.translationTitle);
+  const original = scriptureOriginalLabel(book.languageCode, book.work);
   const verse = publicOpeningVerse(book, chapter)?.translation ?? "";
   const plainVerse = verse.replace(/\s+/g, " ").trim();
   const excerpt = truncateText(plainVerse, 260);
   const heading = `${book.title} ${chapter}`;
   const path = readPath(book.slug, chapter);
-  const title = `${heading} — ${original} & English (${translation}) | DrashX`;
-  const description = truncateText(`Read ${heading} in ${original} and English (${translation}).${excerpt ? ` ${excerpt}` : ""}`, 190);
+  const pair = book.languageCode === "en" ? `English & ${translation}` : `${original} & English`;
+  const title = `${heading} — ${pair} (${translation}) | DrashX`;
+  const description = truncateText(`Read ${heading} in ${pair} (${translation}).${excerpt ? ` ${excerpt}` : ""}`, 190);
   const image = `/share/${book.slug}/${chapter}/card.png`;
   const crumbs = [{ name: "Browse texts", path: "/browse" }, ...bookCrumbs(book.slug), { name: heading, path }];
   return { book, chapter, heading, original, translation, excerpt, path, title, description, image, crumbs };

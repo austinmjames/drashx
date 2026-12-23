@@ -11,6 +11,8 @@ import { supabaseEnv } from "@/lib/supabase/env";
 import { libraryPickerGroups, neighborBookSlug } from "@/lib/library";
 import { canSearchScripture, normalizeScriptureQuery, scriptureSearchLanguage, scripturePageSize, type ScriptureCorpus, type ScriptureSearchFilter } from "@/lib/scripture-search";
 import { READER_DIVISIONS } from "@/scripts/catalog";
+import { EXPANSION_COLLECTIONS, collectionForBookSlug, scriptureWorkTitle } from "@/data/scripture-collections";
+import { scriptureSearchLang } from "@/lib/scripture-display";
 import type { BookFile, CatalogBook, TextCatalog } from "@/scripts/text-types";
 
 const TEXTS = path.join(process.cwd(), "data", "texts");
@@ -58,13 +60,13 @@ function* matchingPublicVerses(query: string, filter?: {corpus: ScriptureCorpus;
   const language = scriptureSearchLanguage(query);
   for (const book of publicBooks()) {
     if (filter?.corpus && filter.corpus !== "all" && book.work !== filter.corpus || filter?.book && book.slug !== filter.book) continue;
-    if (language === "hbo" && book.direction !== "rtl" || language === "grc" && book.languageCode !== "grc") continue;
+    if (language !== "en" && scriptureSearchLang(book.languageCode) !== language) continue;
     const key = `${book.slug}:${language !== "en" ? "original" : "english"}`;
     let index = verseSearchCache.get(key);
     if (!index) {
       index = readBookFile(book).verses.map(verse => {
-        const text = language !== "en" ? verse.original : verse.translation;
-        return {normalized:normalizeScriptureQuery(text),text,chapter:verse.chapter,verse:verse.number};
+        const text = language !== "en" ? verse.original : `${verse.original} ${verse.translation}`.trim();
+        return {normalized:normalizeScriptureQuery(text),text: language !== "en" ? verse.original : (verse.translation || verse.original),chapter:verse.chapter,verse:verse.number};
       });
       verseSearchCache.set(key,index);
     }
@@ -121,7 +123,7 @@ export function pickerDivisions(librarySlugs?: readonly string[]): PickerDivisio
   }
 
   const byOsis = new Map(books.map((book) => [book.osis, book]));
-  return READER_DIVISIONS.map((division) => ({
+  const bible = READER_DIVISIONS.map((division) => ({
     id: division.id,
     title: division.title,
     books: division.books.map((book) => {
@@ -134,6 +136,16 @@ export function pickerDivisions(librarySlugs?: readonly string[]): PickerDivisio
       };
     }),
   }));
+  const expansion = EXPANSION_COLLECTIONS.map((collection) => ({
+    id: collection.id,
+    title: collection.pickerTitle,
+    books: collection.books.flatMap((book) => {
+      const row = byOsis.get(book.osis);
+      if (!row || row.chapters.length === 0) return [];
+      return [{ osis: book.osis, slug: book.slug, title: book.title, chapters: row.chapters.length }];
+    }),
+  })).filter((group) => group.books.length > 0);
+  return [...bible, ...expansion];
 }
 
 function neighbors(book: CatalogBook, chapter: number, librarySlugs: readonly string[]) {
@@ -335,7 +347,11 @@ export async function loadChapter(
     translationTitle: loaded?.baseTitle ?? book.translationTitle,
     ...(choices.length ? { publicTranslationChoices: choices } : {}),
     ...(originalChoices.length?{publicOriginalChoices:originalChoices}:{}),
-    workTitle: book.work === "tanakh" ? "Hebrew Bible" : "New Testament",
+    workTitle: scriptureWorkTitle(book.work),
+    work: book.work,
+    chapterLabel: collectionForBookSlug(book.slug)?.chapterLabel ?? "Chapter",
+    verseLabel: collectionForBookSlug(book.slug)?.verseLabel ?? "Verse",
+    showWorkTitle: chapter === (book.chapters[0] ?? 1),
     source,
     notice,
     verses,

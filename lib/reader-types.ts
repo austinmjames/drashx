@@ -36,6 +36,10 @@ export type ReaderChapter = {
   publicTranslationChoices?: PublicTranslationChoice[];
   publicOriginalChoices?:PublicOriginalChoice[];
   workTitle: string;
+  work?: string;
+  chapterLabel?: string;
+  verseLabel?: string;
+  showWorkTitle?: boolean;
   source: "database" | "files";
   notice: string | null;
   verses: ReaderVerse[];

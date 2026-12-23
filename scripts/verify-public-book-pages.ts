@@ -11,7 +11,7 @@ assert.equal(new Set(Object.values(publicBookIntros)).size, readings.length);
 for (const book of readings) {
   const seo = bookSeo(book.slug);
   assert(seo?.intro, book.slug);
-  assert(seo.title.includes(book.direction === "rtl" ? "Hebrew & English" : "Greek & English"));
+  assert(seo.title.includes(book.languageCode === "hbo" ? "Hebrew & English" : book.languageCode === "ar" ? "Arabic & English" : book.languageCode === "en" ? "English" : "Greek & English"));
   assert(seo.title.includes(book.chapters.length === 1 ? "1 chapter" : book.chapters.length + " chapters"));
   assert(seo.description.startsWith("Read " + book.title));
   const links = relatedBooks(book.slug);
@@ -23,7 +23,7 @@ for (const book of readings) {
     const target = resolveBrowsePath(link.href.split("/").slice(2));
     assert(target.kind === "book" && target.book.slug !== book.slug);
   }
-  assert(!links.some(link=>!link.href.startsWith(book.work === "tanakh" ? "/browse/tanakh/" : "/browse/new-testament/")));
+  assert(!links.some(link=>!link.href.startsWith(book.work === "tanakh" ? "/browse/tanakh/" : book.work === "nt" ? "/browse/new-testament/" : `/browse/${book.work}/`)));
 }
 assert.match(bookSeo("genesis")!.title, /Genesis — Hebrew & English, 50 chapters/);
 assert.match(bookSeo("matthew")!.description, /World English Bible/);

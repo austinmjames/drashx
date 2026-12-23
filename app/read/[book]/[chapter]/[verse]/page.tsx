@@ -32,7 +32,7 @@ export default async function ReadVerse({params}: Params) {
       <div className="grid gap-4 sm:grid-cols-2">
         <figure className="m-0 grid min-w-0 content-start gap-3 rounded-3xl bg-md-surface-container p-5">
           <figcaption className="text-sm font-medium text-fg-secondary">{info.original}</figcaption>
-          {info.verse.original ? <blockquote lang={info.book.languageCode} dir={info.book.direction} className="wrap-anywhere text-xl leading-relaxed">{info.verse.original}</blockquote>
+          {info.verse.original ? <blockquote lang={info.book.languageCode === "hbo" ? "he" : info.book.languageCode} dir={info.book.direction} className={`wrap-anywhere text-xl leading-relaxed ${info.book.languageCode === "ar" ? "scripture-ar" : info.book.languageCode === "hbo" ? "scripture-he" : ""}`}>{info.verse.original}</blockquote>
             : <p className="text-sm text-fg-secondary">This verse is omitted in the base edition.</p>}
         </figure>
         <figure className="m-0 grid min-w-0 content-start gap-3 rounded-3xl bg-md-surface-container p-5">

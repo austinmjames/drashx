@@ -21,7 +21,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { tokenHasEntry, type LexiconToken } from "../lib/lexicon-types";
-import { ALL_BOOKS, booksByOsis, type BookSpec } from "./catalog";
+import { NT_BOOKS, TANAKH_BOOKS, booksByOsis, type BookSpec } from "./catalog";
 import { parseDodsonXml, parseHebrewStrongXml, type GreekLexicon, type HebrewLexicon } from "./lexicon-sources";
 import { parseOshbReadings } from "./parse-sources";
 import { parseMorphgntLines, tokensFromGreek, tokensFromHebrew, type TokenBuild } from "./token-draft";
@@ -88,7 +88,7 @@ function argValue(flag: string): string | undefined {
 
 function selectedBooks(): BookSpec[] {
   const raw = argValue("--books") ?? "all";
-  if (raw === "all") return [...ALL_BOOKS];
+  if (raw === "all") return [...TANAKH_BOOKS, ...NT_BOOKS];
   return booksByOsis(raw.split(",").map((code) => code.trim()).filter(Boolean));
 }
 

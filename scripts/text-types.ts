@@ -17,6 +17,8 @@ export type BookFile = {
   verses: VerseRecord[];
 };
 
+export type ScriptureLicense = "public-domain" | "cc-by-3.0" | "cc-by-4.0";
+
 export type WorkManifest = {
   slug: string;
   title: string;
@@ -25,6 +27,8 @@ export type WorkManifest = {
   license: string;
   sourceUrl: string;
   attribution: string;
+  /** Public-domain and CC BY works may be edited; omitted means editable. */
+  editable?: boolean;
   baseTranslation: {
     slug: string;
     title: string;
@@ -32,6 +36,7 @@ export type WorkManifest = {
     license: string;
     sourceUrl: string;
     attribution: string;
+    editable?: boolean;
   };
   books: { file: string }[];
 };
@@ -48,16 +53,39 @@ export type CatalogBook = {
   title: string;
   abbreviation: string;
   sortOrder: number;
-  work: "tanakh" | "nt";
+  work: "tanakh" | "nt" | "book-of-mormon" | "doctrine-and-covenants" | "pearl-of-great-price" | "quran";
   direction: "rtl" | "ltr";
   languageCode: string;
   translationTitle: string;
+  license?: ScriptureLicense;
+  attribution?: string;
+  editable?: boolean;
+  translationLicense?: ScriptureLicense;
+  translationAttribution?: string;
+  translationEditable?: boolean;
   /** Chapter numbers that actually occur, in order. */
   chapters: number[];
   verses: number;
 };
 
+export type CatalogWorkRights = {
+  slug: string;
+  original: {
+    license: ScriptureLicense;
+    attribution: string;
+    sourceUrl: string;
+    editable: boolean;
+  };
+  translation: {
+    license: ScriptureLicense;
+    attribution: string;
+    sourceUrl: string;
+    editable: boolean;
+  };
+};
+
 export type TextCatalog = {
   generatedAt: string;
   books: CatalogBook[];
+  works?: CatalogWorkRights[];
 };

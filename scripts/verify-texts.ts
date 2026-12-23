@@ -129,20 +129,25 @@ function main() {
   assert(Object.keys(expected).length === 66, "expected verse table should list 66 books");
 
   const catalog = JSON.parse(readFileSync(path.join(TEXTS, "catalog.json"), "utf8")) as TextCatalog;
-  assert(catalog.books.length === 66, `catalog has ${catalog.books.length} books`);
+  assert(catalog.books.length === 81, `catalog has ${catalog.books.length} books`);
   const tanakhBooks = catalog.books.filter((book) => book.work === "tanakh");
   const ntBooks = catalog.books.filter((book) => book.work === "nt");
+  const bomBooks = catalog.books.filter((book) => book.work === "book-of-mormon");
   assert(tanakhBooks.length === 39 && ntBooks.length === 27, "catalog should be 39 Tanakh books and 27 NT books");
+  assert(bomBooks.length === 15, "catalog should include the 15 Book of Mormon books");
 
   const orderedFiles = manifest.works.flatMap((work) => work.books.map((book) => book.file));
   assert(orderedFiles.length === catalog.books.length, "manifest and catalog list different books");
+  const bibleFiles = orderedFiles.filter((file) => file.startsWith("tanakh/") || file.startsWith("nt/"));
+  assert(bibleFiles.length === 66, "manifest should still list the 66 Bible books");
   const loadedByOsis = new Map<string, BookFile>();
   const allOmitted: string[] = [];
   let tanakhVerses = 0;
   let ntVerses = 0;
-  for (let index = 0; index < orderedFiles.length; index += 1) {
+  for (let index = 0; index < bibleFiles.length; index += 1) {
     const entry = catalog.books[index];
-    const loaded = loadBook(orderedFiles[index]);
+    const loaded = loadBook(bibleFiles[index]);
+    assert(bibleFiles[index] === orderedFiles[index], "Bible files should stay first in the manifest");
     assert(loaded.osis === entry.osis, `${orderedFiles[index]} is ${loaded.osis}, catalog says ${entry.osis}`);
     loadedByOsis.set(loaded.osis, loaded);
     assert(
@@ -175,7 +180,7 @@ function main() {
         ),
         `${entry.osis} needs Hebrew and JPS text, with morphemes joined`,
       );
-    } else {
+    } else if (entry.work === "nt") {
       ntVerses += loaded.verses.length;
       for (const item of loaded.verses) {
         if (item.omittedInBase) {
@@ -185,8 +190,22 @@ function main() {
           assert(item.original.length > 0 && item.translation.length > 0, `${item.osisId} needs Greek and WEB text`);
         }
       }
+    } else {
+      fail(`${entry.osis} is not a Bible book in the Bible verification loop`);
     }
   }
+
+  let bomVerses = 0;
+  let bomChapters = 0;
+  for (const entry of bomBooks) {
+    const loaded = loadBook(`book-of-mormon/${entry.slug}.json`);
+    loadedByOsis.set(loaded.osis, loaded);
+    bomVerses += loaded.verses.length;
+    bomChapters += entry.chapters.length;
+    assert(loaded.verses.length === entry.verses, `${entry.osis} catalog count does not match the file`);
+    assert(loaded.verses.every((item) => item.original.trim() && item.translation.trim() && !item.omittedInBase), `${entry.osis} needs 1830 and 1920 text`);
+  }
+  assert(bomVerses === 6604 && bomChapters === 239, `Book of Mormon inventory was ${bomChapters} chapters and ${bomVerses} verses`);
 
   assert(
     allOmitted.join(",") ===
@@ -241,7 +260,7 @@ function main() {
   assert(PARASHOT[0]?.start === "Gen.1.1" && PARASHOT.at(-1)?.end === "Deut.34.12", "parashah cycle should cover Genesis through Deuteronomy");
 
   console.log(
-    `Verified ${catalog.books.length} books (${tanakhVerses} Tanakh verses, ${ntVerses} NT verses).`,
+    `Verified ${catalog.books.length} books (${tanakhVerses} Tanakh verses, ${ntVerses} NT verses, ${bomVerses} Book of Mormon verses).`,
   );
 }
 

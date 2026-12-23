@@ -1,3 +1,5 @@
+import { EXPANSION_BOOKS } from "@/data/scripture-collections";
+
 export type BookSpec = {
   osis: string;
   slug: string;
@@ -99,7 +101,7 @@ export const NT_BOOKS: BookSpec[] = [
   sortOrder: index + 1,
 }));
 
-export const ALL_BOOKS = [...TANAKH_BOOKS, ...NT_BOOKS];
+export const ALL_BOOKS = [...TANAKH_BOOKS, ...NT_BOOKS, ...EXPANSION_BOOKS];
 
 /** Jewish order, matching TANAKH_BOOKS. Torah, then Nevi'im, then Ketuvim. */
 export const TANAKH_DIVISIONS = [
