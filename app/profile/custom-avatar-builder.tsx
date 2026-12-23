@@ -35,7 +35,7 @@ function ColorChip({recipe:r,field}:{recipe:CustomAvatarRecipe;field:CustomAvata
   className="dx-profile-avatar dx-custom-avatar inline-flex size-8 items-center justify-center rounded-full border border-border-control"
   style={{background:field==="hairColor"&&r.hairColor.startsWith("black-")?"linear-gradient(135deg,var(--portrait-hair) 0 50%,var(--portrait-hair-accent) 50% 100%)":`var(${token})`}}/>;
 }
-export function CustomAvatarBuilder({initial,onApply,onDismiss,saving=false,error="",expanded=false,slots=false}:{initial:CustomAvatarRecipe;onApply:(recipe:CustomAvatarRecipe)=>void|Promise<void>;onDismiss:()=>void;saving?:boolean;error?:string;expanded?:boolean;slots?:boolean}){
+export function CustomAvatarBuilder({initial,onApply,onDismiss,saving=false,error="",expanded=false,slots=false,registration=false}:{initial:CustomAvatarRecipe;onApply:(recipe:CustomAvatarRecipe)=>void|Promise<void>;onDismiss:()=>void;saving?:boolean;error?:string;expanded?:boolean;slots?:boolean;registration?:boolean}){
  const start=sanitizeCustomAvatar(slots?slottedAvatar(initial):expanded?expandedAvatar(initial):initial);
  const [recipe,setRecipe]=useState(start);
  const options:Partial<Record<CustomAvatarKey,readonly string[]>>=slots?slottedAvatarOptions:expanded?customAvatarOptions:legacyAvatarOptions;
@@ -49,7 +49,7 @@ export function CustomAvatarBuilder({initial,onApply,onDismiss,saving=false,erro
  useEffect(()=>{panel.current?.scrollTo({top:0});tabs.current[selected]?.scrollIntoView({block:"nearest",inline:"nearest"});},[selected]);
  async function dismiss(trigger?:HTMLElement|null){
   if(saving)return;
-  if(dirty&&!await confirm({title:"Discard avatar changes?",description:"Your unsaved avatar adjustments will be lost. Your current profile avatar remains unchanged.",action:"Discard changes",destructive:true},trigger))return;
+  if(dirty&&!await confirm({title:"Discard avatar changes?",description:registration?"Your unsaved avatar adjustments will be lost. Your registration selection remains unchanged.":"Your unsaved avatar adjustments will be lost. Your current profile avatar remains unchanged.",action:"Discard changes",destructive:true},trigger))return;
   dialog.current?.close();onDismiss();
  }
  function apply(){if(!saving)void onApply(sanitizeCustomAvatar(recipe));}
@@ -108,9 +108,9 @@ export function CustomAvatarBuilder({initial,onApply,onDismiss,saving=false,erro
     </section>)}
    </div>
    <footer className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-border-subtle bg-md-dialog p-3">
-    {error&&<p role="alert" className="basis-full text-xs text-status-error">{error}</p>}<p className="basis-full text-xs text-fg-secondary">Apply to save this avatar for your profile and collaborators.</p>
+    {error&&<p role="alert" className="basis-full text-xs text-status-error">{error}</p>}<p className="basis-full text-xs text-fg-secondary">{registration?"Choose this avatar for your new account. Nothing is saved until you register.":"Apply to save this avatar for your profile and collaborators."}</p>
     <button type="button" disabled={saving} onClick={event=>void dismiss(event.currentTarget)} className={accountSecondaryButtonClass}>Cancel</button>
-    <button type="button" disabled={saving} aria-busy={saving} onClick={apply} className={accountButtonClass}>{saving?"Saving…":"Apply & save avatar"}</button>
+    <button type="button" disabled={saving} aria-busy={saving} onClick={apply} className={accountButtonClass}>{saving?"Saving…":registration?"Use avatar":"Apply & save avatar"}</button>
    </footer>
   </div>
   {confirmationDialog}

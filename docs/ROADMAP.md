@@ -48,7 +48,7 @@
 [2c][p1] [In Progress] #417 (x1): Public project profile, support link and scoped completion (GitHub #417)
 [2c][p1] [In Progress] #455 (x1): Public project announcements and follow/unfollow (GitHub #455)
 [2c][p1] [In Progress] #461 (x1): Announcement reactions, threaded replies, follow continuation and notifications (GitHub #461)
-[2c][p3] [Planned] #464 (x1): Optional Facebook/X authentication after provider approval (GitHub #464)
+[2c][p1] [In Progress] #464 (x1): Optional Google/Facebook authentication after provider approval; Apple/X deferred (GitHub #464)
 [2c][p3] [Planned] #027 (x1): Launch clips, verse posts, and notes
 [3][p2] [In Progress] #182 (x1): Project maps and timelines, export and explicit publication (GitHub #182)
 [3][p2] [Planned] #030 (x1): Import verse-shaped corpora still unloaded

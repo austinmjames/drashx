@@ -8,6 +8,7 @@ import { currentAgreementDocuments } from "@/lib/privacy-publication";
 import { requestOrigin } from "@/lib/origin";
 import { normalizeFullName, profileSignupData } from "@/lib/profile";
 import { collaborationName, registrationAvatar } from "@/lib/collaboration-identity";
+import { registrationCustomAvatar } from "@/lib/registration-avatar";
 import { loginFailure } from "@/lib/login-feedback";
 import { signupFailure, signupNextPath, type SignupResult } from "@/lib/signup-retry";
 import { createClient } from "@/lib/supabase/server";
@@ -48,6 +49,13 @@ export async function registerAttempt(formData: FormData): Promise<SignupResult 
   const avatarValue=formData.get("collaboration_avatar");
   const avatar=registrationAvatar(avatarValue);
   if(avatarValue&& !avatar)return {kind:"avatar"};
+  const customValue=formData.get("registration_avatar");
+  const custom=registrationCustomAvatar(customValue);
+  if(customValue&&(!custom||avatar))return {kind:"avatar"};
+  if(custom){
+    const capability=await supabase.rpc("registration_custom_avatar_available");
+    if(capability.error||capability.data!==true)return {kind:"avatar"};
+  }
 
   const accepted = legalAcceptanceMetadata(undefined, documents);
   const requestedReferral=optedInReferral(formData);
@@ -64,6 +72,7 @@ export async function registerAttempt(formData: FormData): Promise<SignupResult 
         ...profileSignupData(name.name),
         collaboration_name:displayName,
         ...(avatar?{collaboration_avatar:avatar}:{}),
+        ...(custom?{drashx_registration_avatar:custom}:{}),
         ...(signupReferral?{drashx_signup_referral_code:signupReferral}:{}),
       },
     },
