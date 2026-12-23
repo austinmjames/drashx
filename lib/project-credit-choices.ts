@@ -2,8 +2,9 @@ import { normalizePublicationRole,parsePublicationCredit,type PublicationCredit 
 
 export const PROJECT_CREDIT_MODES=["global","username","custom","withhold"] as const;
 export type ProjectCreditMode=typeof PROJECT_CREDIT_MODES[number];
-export type InviteCreditMode=ProjectCreditMode|"new-global";
-export type InviteCreditOptions={enabled:boolean;pro:boolean;global:PublicationCredit};
+export type InviteCreditMode=ProjectCreditMode|"new-global"|"saved";
+export type InviteSavedCredits={revision:number;defaultId:number|null;credits:{id:number;name:string;role:string}[]};
+export type InviteCreditOptions={enabled:boolean;pro:boolean;global:PublicationCredit;manager?:InviteSavedCredits};
 export type InviteCreditChoice={mode:InviteCreditMode;credit:string;globalRevision:number;expectedName:string|null};
 export type ProjectCreditRow={projectId:number;title:string;member:boolean;mode:ProjectCreditMode;credit:string;revision:number;printedName:string|null;creditRole?:string;printedRole?:string|null;slug?:string|null};
 export type ProjectCreditSettings=InviteCreditOptions&{projects:ProjectCreditRow[]};
@@ -18,7 +19,15 @@ export function decodeInviteCreditOptions(raw:unknown):InviteCreditOptions|null{
  if(!raw||typeof raw!=="object")return null;
  const value=raw as Record<string,unknown>,global=parsePublicationCredit(value.global);
  if(typeof value.enabled!=="boolean"||typeof value.pro!=="boolean"||!global)return null;
- return {enabled:value.enabled,pro:value.pro,global};
+ let manager:InviteSavedCredits|undefined;
+ if(value.manager!==null&&value.manager!==undefined){
+  const m=value.manager as Record<string,unknown>;
+  if(!m||typeof m!=="object"||!safeInt(m.revision)||!(m.default_id===null||safeInt(m.default_id)&&m.default_id>0)||!Array.isArray(m.credits)||m.credits.length>100)return null;
+  const credits:InviteSavedCredits["credits"]=[];
+  for(const row of m.credits){const name=normalizeCreditChoice(row?.name),role=normalizePublicationRole(row?.role);if(!safeInt(row?.id)||row.id<1||!name||role===null||credits.some(c=>c.id===row.id))return null;credits.push({id:row.id,name,role});}
+  manager={revision:m.revision,defaultId:m.default_id as number|null,credits};
+ }
+ return {enabled:value.enabled,pro:value.pro,global,...(manager?{manager}:{})};
 }
 export function decodeProjectCreditSettings(raw:unknown):ProjectCreditSettings|null{
  const base=decodeInviteCreditOptions(raw);
@@ -35,18 +44,22 @@ export function decodeProjectCreditSettings(raw:unknown):ProjectCreditSettings|n
  }
  return {...base,projects};
 }
-export function defaultInviteCreditChoice(options:InviteCreditOptions):InviteCreditChoice{return {mode:"withhold",credit:"",globalRevision:options.global.revision,expectedName:null};}
+export function defaultInviteCreditChoice(options:InviteCreditOptions):InviteCreditChoice{
+ const saved=options.manager?.credits.find(c=>c.id===options.manager?.defaultId);
+ return saved?inviteCreditChoice(options,"saved",String(saved.id)):{mode:"withhold",credit:"",globalRevision:options.manager?.revision??options.global.revision,expectedName:null};
+}
 export function inviteCreditChoice(options:InviteCreditOptions,mode:InviteCreditMode,value=""):InviteCreditChoice{
- return {mode,credit:mode==="custom"||mode==="new-global"?value:"",globalRevision:options.global.revision,
+ if(mode==="saved"){const card=options.manager?.credits.find(c=>String(c.id)===value);return card?{mode,credit:value,globalRevision:options.manager!.revision,expectedName:card.name}:{mode:"withhold",credit:"",globalRevision:options.manager?.revision??options.global.revision,expectedName:null};}
+ return {mode,credit:mode==="custom"||mode==="new-global"?value:"",globalRevision:options.manager?.revision??options.global.revision,
  expectedName:mode==="global"?options.global.credit||(options.global.allowUsername?options.global.username:null):mode==="username"?options.global.username:null};
 }
 export function parseInviteCreditChoice(raw:unknown):InviteCreditChoice|null{
  if(!raw||typeof raw!=="object")return null;
  const v=raw as Record<string,unknown>;
- if(!isProjectCreditMode(v.mode)&&v.mode!=="new-global")return null;
+ if(!isProjectCreditMode(v.mode)&&v.mode!=="new-global"&&v.mode!=="saved")return null;
  const credit=normalizeCreditChoice(v.credit);
  if(credit===null||!safeInt(v.globalRevision)||!(v.expectedName===null||typeof v.expectedName==="string")||(typeof v.expectedName==="string"&&v.expectedName.length>80))return null;
- if((v.mode==="custom"||v.mode==="new-global")?!credit:credit!=="")return null;
+ if(v.mode==="saved"?(!/^[1-9]\d{0,15}$/.test(credit)||!v.expectedName):(v.mode==="custom"||v.mode==="new-global")?!credit:credit!=="")return null;
  if((v.mode==="global"||v.mode==="username")&&!v.expectedName)return null;
  return {mode:v.mode,credit,globalRevision:v.globalRevision,expectedName:v.expectedName};
 }

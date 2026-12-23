@@ -1,4 +1,4 @@
-export type PublicTranslationChoice = { slug: string; title: string };
+export type PublicTranslationChoice = { slug: string; title: string; kind?: "named-base"; workingTitle?: string; sourceTitle?: string; category?: string };
 export type PublicTranslationTexts = Record<string, string>;
 
 const translationSlug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;

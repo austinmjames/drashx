@@ -1,3 +1,5 @@
+import {namedComparisonChoice,namedComparisonCells} from "@/lib/named-translation-comparison";
+import {readNamedProjectTranslations} from "@/lib/named-project-translations-server";
 import { decodePublishedCommentaryLinks } from "@/lib/commentary-share-link";
 import { siteUrl as canonicalSiteUrl } from "@/lib/site-url";
 import {decodeManagedLinkShares,linkSharePath,linkShareReviewPath} from "@/lib/link-share";
@@ -226,6 +228,9 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
       introductionPanel:undefined,fallbackIntro:undefined,notice:error??null,cookie:projectResumeCookie(user.id)};
 
   }
+  const namedTranslations=await readNamedProjectTranslations(supabase,project.id,book.work_id);
+  const namedEdition=namedTranslations.state==="ready"&&namedTranslations.items[0]?.consistent?namedTranslations.items[0]:undefined;
+  const namedEditingBlocked=namedTranslations.state==="unavailable"||(namedTranslations.state==="ready"&&(!namedEdition||!namedTranslations.editable));
   const notesForm = writeCommentary.bind(null, route);
   const studio = mutateStudio.bind(null, route);
   const searchArticles = (access.allows("add_commentary") || access.allows("edit_commentary")) ? findCommentaryArticles.bind(null, route) : undefined;
@@ -285,6 +290,14 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
   const coverage: ChapterCoverage = {};
   const englishNodes: Record<string, ReactNode> = {};
   const verseStart: Record<string, ReactNode> = {};
+  const comparisonChoice=!translations?.error&&!!verseRows&&settings&&namedEdition
+    ?namedComparisonChoice(project.id,book.work_id,catalog.work,settings.edition,namedEdition):undefined;
+  const comparisonCells=comparisonChoice?namedComparisonCells(loaded.osis,number,loaded.verses.map(verse=>{
+    const entry=(translations?.data??[]).find(row=>row.verse_id===ids.get(verse.osisId));
+    return {osisId:verse.osisId,number:verse.number,translation:settings?.edition==="asv-1901"?bundle?.bodies.get(verse.osisId)??"":verse.translation,hasProjectVerse:ids.has(verse.osisId),edited:entry?.is_edited?entry.body:undefined};
+  })):null;
+  const comparisonChoices=comparisonChoice?[comparisonChoice,...(loaded.publicTranslationChoices??[])]:loaded.publicTranslationChoices;
+  if(comparisonChoice)loaded.publicTranslationChoices=comparisonChoices;
   for (const verse of loaded.verses) {
     const verseId = ids.get(verse.osisId) as number | undefined;
     const notes = (translationsNotes?.data ?? []).filter((note) => note.verse_id === verseId);
@@ -377,7 +390,7 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
       })} />}
     </>;
     const translation = <PublicVerseTranslation book={loaded.slug} project={route.slug}
-      alternatives={verse.publicTranslationTexts} choices={loaded.publicTranslationChoices}
+      alternatives={verse.publicTranslationTexts} choices={comparisonChoices} namedCell={comparisonCells?.get(verse.osisId)}
       >
       <p lang="en" className="scripture-en whitespace-pre-wrap wrap-anywhere">
         <Text text={english} anchor={verse.osisId} notes={notes} project={route.slug} />
@@ -391,16 +404,17 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
       {fallback && section && (portion || canEdit) && <Intro intro={portion} action={notesForm} kind="parashah" label={`${section.title} introduction`} section={section.title} canEdit={canEdit} project={route.slug} />}
     </>;
     const snapshotNotes=notes.map(note=>({sort_order:note.sort_order,body:note.body})).sort(ascending);
-    const translationRevision=translationDrafts&&settings&&!translations?.error&&!translationsNotes?.error&&verseId&&(!projectEnglish||typeof projectEnglish.updated_at==="string")
+    const translationRevision=(translationDrafts||namedEdition)&&settings&&!translations?.error&&!translationsNotes?.error&&verseId&&(!projectEnglish||typeof projectEnglish.updated_at==="string")
       ? {updatedAt:projectEnglish?.updated_at??null,notes:snapshotNotes,baseline:createHash("sha256").update(JSON.stringify([base,projectEnglish?.updated_at??null,english,snapshotNotes])).digest("hex")}
       : undefined;
     englishNodes[verse.osisId] = <div className="grid min-w-0 gap-2">
-      {access.allows("edit_translation") && verseId ? <StudioEditor key={`${user.id}:${project.id}:${verseId}`} action={studio} op="translation" verse={verseId} translationDraftScope={translationRevision?{accountId:user.id,projectId:project.id,verseId}:undefined} translationRevision={translationRevision}
+      {access.allows("edit_translation") && verseId && !namedEditingBlocked && (!namedEdition||translationRevision) ? <StudioEditor key={`${user.id}:${project.id}:${verseId}`} action={studio} op="translation" verse={verseId} namedEdition={namedEdition} suggestedTranslationName={namedEdition?project.title+" "+namedEdition.workTitle:undefined} translationDraftScope={translationDrafts&&translationRevision?{accountId:user.id,projectId:project.id,verseId}:undefined} translationRevision={translationRevision}
         value={english} translationBase={settings?.edition} firstEditEdition={settings && !settings.locked ? projectTranslationBaseLabel(settings.edition) : undefined} footnotes={notes} edited={projectEnglish?.is_edited}
         open={edit === String(verseId) || (edit === "first" && loaded.verses[0]?.osisId === verse.osisId)}
         targetReference={targetReference} label={`Edit translation for ${targetReference}`}>
         {translation}
       </StudioEditor> : translation}
+      {access.allows("edit_translation")&&(namedEditingBlocked||(namedEdition&&!translationRevision))&&<p className="text-xs text-fg-secondary">Translation editing is temporarily unavailable. Reload to check the edition.</p>}
       <Footnotes notes={notes} anchor={verse.osisId} />
     </div>;
   }

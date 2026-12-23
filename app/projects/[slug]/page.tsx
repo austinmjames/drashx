@@ -1,3 +1,4 @@
+import {readNamedProjectTranslations} from "@/lib/named-project-translations-server";
 import {ProjectAnnouncementManager} from "@/app/components/project-community";
 import {memberBioMap} from "@/lib/project-member-bios";
 import {ProjectMemberBio} from "./project-member-bio";
@@ -123,6 +124,7 @@ async function ProjectDetail({
   const role = membership.role as string;
   const { level, canEditProject: canEdit, isOwner, isAdmin, allows } = projectAccessFor(membership);
   const mayWrite = allows("add_commentary") || allows("edit_translation");
+  const replaceAvailable=activeSection==="settings"&&(allows("edit_translation")||allows("edit_commentary"))&&process.env.DRASHX_MANUSCRIPT_REPLACE_ENABLED==="1"&&(await supabase.rpc("manuscript_replace_available")).data===true;
   const importPreviewAvailable=activeSection==="settings"&&mayWrite&&process.env.DRASHX_PROJECT_IMPORT_PREVIEW_ENABLED==="1"&&(await supabase.rpc("project_import_preview_available",{p_project:project.id})).data===true;
 
   const [inviteCapability,pendingAccessCapability,singleCapability]=isOwner&&activeSection==="people"?await Promise.all([supabase.rpc("project_invitation_capability"),supabase.rpc("pending_invite_access_capability"),supabase.rpc("single_use_invite_capability")]):[null,null,null];
@@ -186,9 +188,9 @@ async function ProjectDetail({
     : null
   );
   const openInvites = Boolean(inviteNotice || query.inviteCreated === "1" || query.inviteRevoked === "1" || query.usernameRequested==="1" || query.inviteAccessSaved==="1" || query.singleInviteCreated==="1" || mailStatus);
-  const [translationSettings, numbering, browseTradition] = activeSection === "settings"
-    ? await Promise.all([readProjectTranslationSettings(supabase, project.id), readProjectVerseNumbering(supabase, project.id),readProjectBrowseTradition(supabase,project.id)])
-    : [null, null, null];
+  const [translationSettings, numbering, browseTradition,namedTranslations] = activeSection === "settings"
+    ? await Promise.all([readProjectTranslationSettings(supabase, project.id), readProjectVerseNumbering(supabase, project.id),readProjectBrowseTradition(supabase,project.id),readNamedProjectTranslations(supabase,project.id)])
+    : [null, null, null,undefined];
 
   const error = typeof query.error === "string" ? query.error : "";
   const projectError = error === "forbidden" ? "You do not have edit access for that change."
@@ -275,10 +277,11 @@ async function ProjectDetail({
       {activeSection === "settings" ? (
         <section id="project-settings" aria-labelledby="project-settings-heading" className="grid min-w-0 scroll-mt-24 gap-4">
           <h2 id="project-settings-heading" className="text-lg font-medium">Settings</h2>
+          {replaceAvailable&&<Link href={`/projects/${encodeURIComponent(slug)}/find-replace`} className="flex min-h-12 items-center gap-3 rounded-2xl bg-md-surface-container px-4 py-3 text-sm font-medium hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><span className="flex-1">Find &amp; Replace<span className="block text-xs font-normal text-fg-secondary">Advanced manuscript editing</span></span><ChevronRight className="size-4 shrink-0 rtl:rotate-180" aria-hidden="true"/></Link>}
           {importPreviewAvailable&&<Link href={`/projects/${encodeURIComponent(slug)}/import`} className="flex min-h-12 items-center gap-3 rounded-2xl bg-md-surface-container px-4 py-3 text-sm font-medium hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><Upload className="size-4 shrink-0" aria-hidden="true"/><span className="flex-1">Import commentary or translation<span className="block text-xs font-normal text-fg-secondary">Download a template and review CSV rows</span></span><ChevronRight className="size-4 shrink-0 rtl:rotate-180" aria-hidden="true"/></Link>}
           <div className="rounded-2xl bg-md-surface-container p-4">
           <div className="grid min-w-0 gap-5 sm:grid-cols-2">
-            {translationSettings && <TranslationSettings slug={slug} settings={translationSettings} owner={isOwner} result={query.translation} />}
+            {translationSettings && <TranslationSettings slug={slug} settings={translationSettings} owner={isOwner} result={query.translation} named={namedTranslations}/> }
             {numbering ? <section aria-labelledby="numbering-title" className="grid content-start gap-2">
               <h2 id="numbering-title" className="font-semibold">Verse numbering</h2>
               <p id="numbering-description" className="text-sm text-fg-secondary">Shared by everyone in this project. Changing it won’t move your writing or break saved links.</p>

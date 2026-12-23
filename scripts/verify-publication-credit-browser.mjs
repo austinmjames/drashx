@@ -131,7 +131,7 @@ try{
     await c.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
     await c.addCookies([{name:"sb-127-auth-token",value:session(jewish),url:base}]);
     const p=await c.newPage();p.setDefaultTimeout(18000);
-    await p.goto(base+"/profile");
+    await p.goto(base+"/profile/credits");
     const section=p.getByRole("button",{name:"About book credits"}).locator("../..");await section.locator("summary").click();
     await section.getByLabel("Credit Name",{exact:true}).fill("Approved Pen Name");
     await section.getByRole("button",{name:"Save credit",exact:true}).click();

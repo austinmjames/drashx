@@ -1,0 +1,26 @@
+import assert from 'node:assert/strict';
+import { applyReplacements, findReplacements, DEFAULT_REPLACE_OPTIONS as options } from '../lib/find-replace';
+const prose='Messiah, messiah! MESSIAH. messiahship (Messiah) {{fn:1}} https://example.org/messiah';
+const found=findReplacements(prose,'messiah','anointed',options);
+assert.equal(found.length,4);assert.equal(applyReplacements(prose,found),'Anointed, anointed! ANOINTED. messiahship (Anointed) {{fn:1}} https://example.org/messiah');
+assert.equal(findReplacements(prose,'messiah','anointed',{...options,matchCase:true}).length,1);
+assert.equal(findReplacements('landlord lord','lord','master',options).length,1);
+assert.equal(findReplacements('landlord lord','lord','master',{...options,wholeWord:false}).length,2);
+assert.equal(findReplacements('בְּרֵאשִׁית ב','ב','ג',{...options,wholeWord:false}).length,1);
+assert.equal(findReplacements('ΛΌΓΟΣ λόγος','λόγος','θεός',options).length,2);
+assert.equal(findReplacements('α\u0301 ά','ά','β',options).length,1);
+assert.equal(findReplacements('عَرَب ع','ع','ب',{...options,wholeWord:false}).length,1);
+assert.equal(findReplacements('a .* b','.*','x',options).length,1);
+assert.equal(findReplacements('😀 👨‍👩‍👧','👨','x',options).length,0);
+assert.throws(()=>applyReplacements('changed',found));
+assert.equal(applyReplacements('one two one',findReplacements('one two one','one','',options)),' two ');
+console.log('Find & Replace literal/casing/Unicode/anchor tests passed');
+
+import {rowMatches,replaceRow,type StoredReplaceRow} from '../lib/manuscript-replacement';
+const row:StoredReplaceRow={kind:'commentary',id:1,book_id:1,book_slug:'genesis',chapter:1,verse:1,place:'Genesis 1:1',record:{id:1,title:'Messiah',lemma:null,body:'Messiah {{fn:1}} Linked article',body_doc:{type:'doc',content:[{type:'paragraph',content:[{type:'text',text:'Messiah {{fn:1}} ',marks:[{type:'bold'}]},{type:'articleReference',attrs:{articleId:42,label:'Linked article',scope:'project'}}]}]}}};
+const rich=rowMatches(row,'messiah','anointed',options);assert.equal(rich.length,2);
+const selected=replaceRow(row,[rich.find(m=>m.field==='body_doc')!]);assert.equal(selected.title,'Messiah');assert.equal((selected.body_doc as typeof row.record.body_doc)===row.record.body_doc,false);
+assert.match(JSON.stringify(selected.body_doc),/"bold"/);assert.match(JSON.stringify(selected.body_doc),/\{\{fn:1\}\}/);assert.match(JSON.stringify(selected.body_doc),/Linked article/);
+assert.equal(rowMatches(row,'Linked','Different',options).length,0);
+assert.equal(rowMatches(row,'fn','different',{...options,wholeWord:false}).length,0);
+console.log('Structured commentary title/body selection, formatting, references and anchors PASS');

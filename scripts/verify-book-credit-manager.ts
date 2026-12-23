@@ -1,0 +1,17 @@
+import assert from "node:assert/strict";
+import {bookCreditForm,decodeBookCreditManager} from "../lib/book-credit-manager";
+import {decodeInviteCreditOptions,defaultInviteCreditChoice,parseInviteCreditChoice,inviteCreditChoice} from "../lib/project-credit-choices";
+const raw={enabled:true,pro:true,initialized:true,revision:4,default_id:7,credits:[{id:7,name:"Pen name",role:"Translator"}],projects:[{id:9,title:"Fixture",member:true,revision:3,saved_credit_id:7,name:"Pen name",role:"Translator"}]};
+assert.equal(decodeBookCreditManager(raw)?.defaultId,7);
+assert.equal(decodeBookCreditManager({...raw,default_id:8}),null);
+assert.equal(decodeBookCreditManager({...raw,projects:[{...raw.projects[0],saved_credit_id:8}]}),null);
+assert.equal(decodeBookCreditManager({...raw,credits:[...raw.credits,...raw.credits]}),null);
+const options=decodeInviteCreditOptions({enabled:true,pro:true,global:{enabled:true,credit:"",allow_username:false,revision:0,username:"fixture"},manager:{revision:4,default_id:7,credits:raw.credits}})!;
+assert.deepEqual(defaultInviteCreditChoice(options),{mode:"saved",credit:"7",globalRevision:4,expectedName:"Pen name"});
+assert.equal(parseInviteCreditChoice(defaultInviteCreditChoice(options))?.mode,"saved");
+assert.equal(parseInviteCreditChoice({...defaultInviteCreditChoice(options),credit:"invalid"}),null);
+assert.equal(inviteCreditChoice(options,"withhold").mode,"withhold");
+const f=new FormData();f.set("operation","create");f.set("revision","4");f.set("name","Pen name");f.set("role","Translator");f.set("consent","1");f.set("make_default","1");f.set("apply_all","1");f.set("confirm","APPLY TO ALL");f.set("count","2");
+assert.equal(bookCreditForm(f)?.p_confirm,"APPLY TO ALL");assert.equal(bookCreditForm(f)?.p_count,2);
+f.set("card","other");assert.equal(bookCreditForm(f),null);
+console.log("Book credit manager parsing, owned card lookup shape, consent/apply fields and modern invite defaults PASS");

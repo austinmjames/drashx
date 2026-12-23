@@ -1,0 +1,9 @@
+# #170 Named translation comparison
+
+Prerequisite: #456 named project translations, already gated by `DRASHX_NAMED_TRANSLATIONS_ENABLED` and private database capability. No new market edition, schema, source mutation, or permission grant. Follow #332.
+
+Reader options → Compare translation → named working edition ↔ original. The already-authorized project's exact named edition ID, work ID, project ID and pinned immutable public source version slug compose the comparison identifier; labels are never identities. Compare WEB, JPS 1917, or the actual locked ASV (1901) base, not another corpus or a public reader's alternate preference. Sources and credits use existing /legal/attributions. Same canonical book/chapter addresses align, regardless of alternate displayed numbering. Ambiguous/missing rows are explicit. A genuinely unedited verse shows the correct source and labels that fallback; it is not counted as an edit. Phone stacks columns and larger viewports show parallel columns. Comparison preference changes only local reader preference, never the working or base manuscript. Private edited material is loaded by existing membership/RLS path only, and cannot be selected as a public or editable source.
+
+Claude's pure alignment helper from #170 handoff 65d3b97 was retained with prototype-sensitive IDs rejected. No cross-book inference or external data.
+
+Verification: use `scripts/verify-parallel-alignment.ts`, `scripts/verify-named-translation-comparison.ts` and actual local fixture `DRASHX_NAMED_TRANSLATIONS_ENABLED=1 DRASHX_NAMED_COMPARISON_FIXTURE=1`, existing PGlite setup. Verify 320/390/768/1280, two categories, two projects with identical names, edited/unedited/missing, rename, stale edition ID, viewer, comparison close, no source/project changes. Protected staging required after #456; no new corpus imports or migration.

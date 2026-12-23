@@ -1,5 +1,8 @@
 "use client";
 
+import { ArrowLeftRight } from "lucide-react";
+import Link from "next/link";
+import type {NamedComparisonCell} from "@/lib/named-translation-comparison";
 import { SelectMenu } from "./select-menu";
 import { useCallback, useId, useSyncExternalStore, type ReactNode } from "react";
 import { isTranslationSlug, publicTranslationText, translationPreferenceKey, type PublicTranslationChoice, type PublicTranslationTexts } from "@/lib/public-translation-choice";
@@ -35,16 +38,28 @@ export function usePublicTranslation(book: string, project?: string) {
   }] as const;
 }
 
-export function PublicVerseTranslation({ book, project, alternatives, choices, children }: {
+export function PublicVerseTranslation({ book, project, alternatives, choices, namedCell, children }: {
   book: string;
   project?: string;
   alternatives?: PublicTranslationTexts;
   choices?: PublicTranslationChoice[];
+  namedCell?:NamedComparisonCell;
   children: ReactNode;
 }) {
   const [selected] = usePublicTranslation(book, project);
   const edition = choices?.find(choice => choice.slug === selected);
   const alternate = edition ? publicTranslationText(alternatives, selected) : undefined;
+  if(project&&edition?.kind==="named-base")return <div className="grid min-w-0 gap-2 rounded-xl bg-md-surface-container p-2 md:grid-cols-2" data-translation-comparison role="group" aria-label="Named translation comparison">
+    <div className="grid min-w-0 gap-1">
+      <p className="text-xs font-medium text-fg-secondary wrap-anywhere" dir="auto">{edition.workingTitle} · {namedCell?.status==="edited"?"Edited":namedCell?.status==="unedited"?"Unedited — original shown":"Unavailable"}</p>
+      {namedCell?.status==="edited"?children:namedCell?.status==="unedited"?<p lang="en" dir="auto" className="scripture-en whitespace-pre-wrap wrap-anywhere">{namedCell.source}</p>:<p className="text-xs text-fg-secondary">Working translation unavailable for this verse.</p>}
+    </div>
+    <div className="grid min-w-0 gap-1 border-t border-border-subtle pt-2 md:border-s md:border-t-0 md:ps-2 md:pt-0">
+      <p className="text-xs font-medium text-fg-secondary wrap-anywhere">{edition.sourceTitle} · Original · Read-only</p>
+      {namedCell?.source!==undefined?<p lang="en" dir="auto" className="scripture-en whitespace-pre-wrap wrap-anywhere">{namedCell.source}</p>:<p className="text-xs text-fg-secondary">Original source unavailable for this verse.</p>}
+    </div>
+    {namedCell?.status==="edited"&&namedCell.difference&&<p className="text-xs text-fg-secondary md:col-span-2">{namedCell.difference==="same"?"Same text":"Text differs"}</p>}
+  </div>;
   if (project) return edition ? <div className="grid gap-2">
     {children}
     <div className="grid gap-1 rounded-xl bg-surface-elevated px-3 py-2" data-translation-comparison>
@@ -73,12 +88,13 @@ export function PublicTranslationSelector({ book, project, defaultTitle, choices
   if (!choices.length) return null;
   return (
     <div className="mb-4 grid gap-1.5 text-sm font-medium">
-      <span>{project ? "Compare translation" : "Translation edition"}</span>
+      <span className="flex items-center gap-1.5">{project && <ArrowLeftRight className="size-4 shrink-0" strokeWidth={1.5} aria-hidden="true"/>}{project ? "Compare translation" : "Translation edition"}</span>
       <SelectMenu label={project ? "Compare translation" : "Translation edition"} descriptionId={`${id}-hint`} fullWidth
         value={choices.some(choice => choice.slug === selected) ? selected! : ""}
         options={[{value:"",label:project ? "No comparison" : `${defaultTitle} (default)`},...choices.map(choice=>({value:choice.slug,label:choice.title}))]}
         onChange={value=>{const edition=value||null;setSelected(edition);onChoose?.(edition);}}/>
       <p id={`${id}-hint`} className="text-xs font-normal leading-snug text-fg-secondary">{project ? "Only you see the comparison. It doesn’t change the project translation or its saved edits." : "Uncovered verses use the default."}</p>
+      {choices.find(c=>c.slug===selected)?.kind==="named-base"&&<p className="text-xs text-fg-secondary">{choices.find(c=>c.slug===selected)?.category} · <Link href="/legal/attributions" prefetch={false} className="text-md-primary underline">Sources and credits</Link></p>}
     </div>
   );
 }

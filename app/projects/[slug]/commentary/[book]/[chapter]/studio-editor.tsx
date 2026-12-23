@@ -1,6 +1,7 @@
 "use client";
 import { StudioProjectTitle, StudioProjectSwitcher } from "@/app/components/studio-project-title";
 import { TranslationEditAffordance } from "./translation-edit-affordance";
+import {originalNamedTranslationLabel,type NamedProjectTranslation} from "@/lib/named-project-translations";
 import { TranslationLockDialog } from "./translation-lock-dialog";
 import type { ProjectTranslationBase } from "@/lib/project-translation-base";
 
@@ -103,13 +104,15 @@ export function StudioActionForm({ action, children, confirm, reset = false, clo
 }
 
 type TranslationRevision={updatedAt:string|null;notes:StudioFootnote[];baseline:string};
-type EditorProps = {translationDraftScope?:TranslationDraftScope;translationRevision?:TranslationRevision;draftScope?: CommentaryDraftScope; draftBaseline?: string; adminEditConfirmed?: boolean; translationBase?: ProjectTranslationBase; firstEditEdition?: string; action: Action; searchArticles?: (query:string) => ReturnType<typeof findCommentaryArticles>; verse: number; op: "translation" | "commentary"; title?: string;
+type EditorProps = {namedEdition?:NamedProjectTranslation; suggestedTranslationName?:string; proposedTranslationName?:string; translationDraftScope?:TranslationDraftScope;translationRevision?:TranslationRevision;draftScope?: CommentaryDraftScope; draftBaseline?: string; adminEditConfirmed?: boolean; translationBase?: ProjectTranslationBase; firstEditEdition?: string; action: Action; searchArticles?: (query:string) => ReturnType<typeof findCommentaryArticles>; verse: number; op: "translation" | "commentary"; title?: string;
   entry?: number; document?: CommentaryNode; value?: string; style?: string; end?: number; endChoices?: {value: number; label: string}[];
   footnotes: StudioFootnote[]; label: string; targetReference: string; open?: boolean; edited?: boolean; hideTrigger?: boolean; lockFullPanel?: boolean; placement?: CommentaryPlacement; positionNeedsChoice?: boolean; composerHeader?: ReactNode; onPositionConflict?: () => void; onDismiss?: (result?: StudioResult) => void };
 
 export function StudioEditor({ children, ...props }: EditorProps & { children?: ReactNode }) {
   const projectIdentity=useContext(StudioProjectTitle);
-  const requiresConfirmation = props.op === "translation" && Boolean(props.firstEditEdition);
+  const naming=props.namedEdition?.editionId===null?props.namedEdition:undefined;
+  const requiresConfirmation = props.op === "translation" && Boolean(props.firstEditEdition||naming);
+  const [proposedTranslationName,setProposedTranslationName]=useState<string>();
   const [confirmLock,setConfirmLock] = useState(Boolean(props.open && requiresConfirmation));
   const rootRef = useRef<HTMLDivElement>(null);
   const editorRegion = useRef<HTMLDivElement>(null);
@@ -164,9 +167,9 @@ export function StudioEditor({ children, ...props }: EditorProps & { children?: 
   }
 
   return <div ref={rootRef} className="min-w-0">
-    {confirmLock && props.firstEditEdition && <TranslationLockDialog edition={props.firstEditEdition}
+    {confirmLock && requiresConfirmation && <TranslationLockDialog edition={props.firstEditEdition} naming={naming?{category:naming.workTitle,original:originalNamedTranslationLabel(naming),initial:proposedTranslationName??props.suggestedTranslationName??"My "+naming.workTitle+" translation"}:undefined}
       onCancel={() => {setConfirmLock(false);requestAnimationFrame(() => trigger.current?.focus());}}
-      onContinue={() => {setConfirmLock(false);setState(undefined);setOpened(true);setExpanded(true);}} />}
+      onContinue={name => {setProposedTranslationName(name);setConfirmLock(false);setState(undefined);setOpened(true);setExpanded(true);}} />}
     {!props.hideTrigger && (translation ? !expanded && <TranslationEditAffordance label={props.label} onEdit={toggle} triggerRef={trigger}>{children}</TranslationEditAffordance> : <button type="button" aria-expanded={expanded} aria-label={props.label} title={props.label}
       className={`${accountSecondaryButtonClass} w-fit ${props.entry != null ? "min-w-11 px-0" : ""}`} onClick={toggle}>
       {props.entry != null ? <Pencil aria-hidden="true" className="size-4" /> : <><FilePenLine aria-hidden="true" className="size-4 shrink-0" />
@@ -182,14 +185,14 @@ export function StudioEditor({ children, ...props }: EditorProps & { children?: 
       {fullPanel&&projectIdentity&&<div data-studio-expanded-project-context className="mb-1 min-w-0 md:hidden"><StudioProjectSwitcher/></div>}
       {props.composerHeader}
       <p id={targetId} className="mb-2 font-medium text-fg-secondary">For {props.targetReference}</p>
-      <StudioEditorForm {...props} fullPanel={fullPanel} toggleFullPanel={() => setFullPanel(value => !value)}
+      <StudioEditorForm {...props} proposedTranslationName={proposedTranslationName} fullPanel={fullPanel} toggleFullPanel={() => setFullPanel(value => !value)}
         onResult={result} onCancel={translation || props.hideTrigger || fullPanel ? () => { setState(undefined); setOpened(false); close(); } : undefined} />
       {state && (!state.positionConflict || props.positionNeedsChoice) && <div className="my-2"><StatusNotice tone="error">{state.message}</StatusNotice></div>}
     </div>}
   </div>;
 }
 
-function StudioEditorForm({ action, adminEditConfirmed, searchArticles, verse, op, title, entry, document, value, style, end, endChoices, footnotes, edited, hideTrigger, fullPanel, translationBase, lockFullPanel, positionNeedsChoice, placement, draftScope, draftBaseline, translationDraftScope, translationRevision, toggleFullPanel, onResult, onCancel }:
+function StudioEditorForm({ namedEdition, proposedTranslationName, action, adminEditConfirmed, searchArticles, verse, op, title, entry, document, value, style, end, endChoices, footnotes, edited, hideTrigger, fullPanel, translationBase, lockFullPanel, positionNeedsChoice, placement, draftScope, draftBaseline, translationDraftScope, translationRevision, toggleFullPanel, onResult, onCancel }:
   EditorProps & { fullPanel: boolean; toggleFullPanel: () => void; onResult: (result: StudioResult) => void; onCancel?: () => void }) {
   const translation = op === "translation";
   const refreshCommentary = useCommentaryRefresh();
@@ -221,6 +224,7 @@ function StudioEditorForm({ action, adminEditConfirmed, searchArticles, verse, o
   const [showOlder, setShowOlder] = useState(false);
   const [translationScope]=useState(translationDraftScope);
   const [frozenRevision]=useState(translationRevision);
+  const [frozenNamedEdition]=useState(namedEdition);
   const [translationReady,setTranslationReady]=useState(!translationScope);
   const [translationRecovery,setTranslationRecovery]=useState<TranslationDraft|null>(null);
   const [translationOlder,setTranslationOlder]=useState(false);
@@ -453,6 +457,7 @@ function StudioEditorForm({ action, adminEditConfirmed, searchArticles, verse, o
     }
     setFootnoteError("");
     if (translation && translationBase) data.set("translationBase", translationBase);
+    if(translation&&frozenNamedEdition){data.set("namedWorkId",String(frozenNamedEdition.workId));data.set("namedEditionId",frozenNamedEdition.editionId===null?"":String(frozenNamedEdition.editionId));if(proposedTranslationName)data.set("namedTranslationName",proposedTranslationName);}
     data.set("verse", String(verse));
     if (entry != null) data.set("entry", String(entry));
     if (!editor || removeDialog.current?.open) return;
@@ -625,6 +630,7 @@ function StudioEditorForm({ action, adminEditConfirmed, searchArticles, verse, o
       {translation && edited && !translationBlocked && !pending && <StudioActionForm action={action} confirm={translationDirty?"Reset this verse to the base English translation and discard unsaved changes?":"Reset this verse to the base English translation?"} className="mt-2" onPendingChange={setResetPending} onSaved={translationScope?()=>{translationClosed.current=true;clearTranslation();onCancel?.();}:undefined}>
         <input type="hidden" name="op" value="reset-translation" />
         {translationBase && <input type="hidden" name="translationBase" value={translationBase} /> }
+        {frozenNamedEdition&&<><input type="hidden" name="namedWorkId" value={frozenNamedEdition.workId}/><input type="hidden" name="namedEditionId" value={frozenNamedEdition.editionId??""}/></>}
         <input type="hidden" name="verse" value={verse} />
         {frozenRevision&&<><input type="hidden" name="translationRevision" value={frozenRevision.updatedAt??"absent"}/><input type="hidden" name="translationExpectedNotes" value={JSON.stringify(frozenRevision.notes)}/></>}
         <button type="submit" className={`${accountSecondaryButtonClass} w-fit`}>Reset to base English</button>

@@ -4,9 +4,6 @@ import {safePrivateCount} from "@/lib/profile-follow";
 import {ProfileVisibilitySwitch} from "./profile-visibility-switch";
 import {decodeProjectBioVisibility} from "@/lib/project-member-bios";
 import {loadPublicationCredit,loadProjectCreditSettings} from "@/lib/publication-credit-data";
-import {PublicationCredit} from "./publication-credit";
-import {ProjectCreditChoices} from "./project-credit-choices";
-import { currentProjectResume } from "@/lib/project-resume";
 import { PageBackLink, pageBackTitleRowClass } from "@/app/components/page-back-link";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -58,7 +55,7 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
     supabase.rpc("my_username_status"),
   ]);
   const [linkAvailable,ownLinks,workAvailable,ownPublications,totalsResult]=await Promise.all([supabase.rpc("link_share_available"),supabase.rpc("my_link_shares"),supabase.rpc("work_publication_available"),supabase.rpc("my_work_publications"),supabase.rpc("my_profile_contribution_totals")]);
-  const [credit,projectCredits,bioVisibilityResult,sectionResult,followCounts,bookstoreResult,customCapability,expandedCapability,resume]=await Promise.all([loadPublicationCredit(supabase),loadProjectCreditSettings(supabase),supabase.rpc("my_project_bio_visibility"),supabase.from("public_profile_drafts").select(profileSectionVisibilityColumns).eq("user_id",user.id).maybeSingle(),supabase.rpc("my_follow_counts"),supabase.from("public_profile_drafts").select("bookstore_url,show_bookstore_public").eq("user_id",user.id).maybeSingle(),supabase.rpc("profile_custom_avatar_capability"),supabase.rpc("profile_custom_avatar_expanded_capability"),currentProjectResume()]);
+  const [credit,projectCredits,bioVisibilityResult,sectionResult,followCounts,bookstoreResult,customCapability,expandedCapability]=await Promise.all([loadPublicationCredit(supabase),loadProjectCreditSettings(supabase),supabase.rpc("my_project_bio_visibility"),supabase.from("public_profile_drafts").select(profileSectionVisibilityColumns).eq("user_id",user.id).maybeSingle(),supabase.rpc("my_follow_counts"),supabase.from("public_profile_drafts").select("bookstore_url,show_bookstore_public").eq("user_id",user.id).maybeSingle(),supabase.rpc("profile_custom_avatar_capability"),supabase.rpc("profile_custom_avatar_expanded_capability")]);
   const bioVisibility=bioVisibilityResult.error?null:decodeProjectBioVisibility(bioVisibilityResult.data);
   const sectionMissing=!!sectionResult.error&&profileSectionVisibilityFields.some(([key])=>profileColumnUnavailable(sectionResult.error,key));
   const sectionVisibility=sectionResult.error?null:(sectionResult.data===null?emptyProfileSectionVisibility():readProfileSectionVisibility(sectionResult.data));
@@ -151,10 +148,7 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
                 <span id={handleHint} className="text-xs font-normal text-fg-secondary-elevated">Your profile address: {urlPrefix}{d.handle??"username"}</span>
                 <span id="profile-username-eligibility" className="text-xs text-fg-secondary-elevated">{usernameExplanation(username)}</span>
               </label>
-              {(credit||projectCredits)&&<section aria-label="Name and book credits" className="grid min-w-0 gap-2 border-t border-border-subtle pt-3">
-                {credit&&<PublicationCredit key={credit.revision} value={credit} name={identity.data?.collaboration_name??null}/>}
-                {projectCredits&&<ProjectCreditChoices settings={projectCredits} activeProjectSlug={resume?.project.slug}/>}
-              </section>}
+              {(credit||projectCredits)&&<Link href="/profile/credits" className="flex min-h-11 items-center justify-between gap-2 border-t border-border-subtle pt-2 text-sm font-medium text-md-primary focus-visible:outline-2 focus-visible:outline-focus-ring">Manage credits <ChevronDown aria-hidden="true" className="size-4 -rotate-90 rtl:rotate-90"/></Link>}
           </section>}>
           <details name="profile-panel" open={initialPanel==="privacy"} className={`${section} group`}>
             <summary className={summary}><Shield aria-hidden="true" className="size-4 shrink-0" /> Privacy <SectionArrow/></summary>

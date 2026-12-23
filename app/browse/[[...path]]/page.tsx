@@ -1,3 +1,4 @@
+import { loadDailyVerseReligion } from "@/lib/daily-verse-preference";
 import { PageBackLink, pageTitleRowClass } from "@/app/components/page-back-link";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -136,13 +137,13 @@ const browseReligions: BrowseReligion[] = traditions.map(tradition => ({id:tradi
 
 
 async function TraditionIndex({searchParams}: Pick<Params, "searchParams">) {
-  if ((await searchParams).tradition === "all") return <><ReligionSelector religions={browseReligions}/><ResearchTools showDaily/></>;
+  if ((await searchParams).tradition === "all") return <><ReligionSelector religions={browseReligions}/><ResearchTools/></>;
   const account=await loadAccountShell();
-  if(!account.signedIn)return <><ReligionSelector religions={browseReligions}/><ResearchTools showDaily/></>;
+  if(!account.signedIn)return <><ReligionSelector religions={browseReligions}/><ResearchTools/></>;
   const [{supabase,user},projects,resume]=await Promise.all([currentUser(),currentReaderProjects(),currentProjectResume()]);
-  if(!supabase||!user)return <><ReligionSelector religions={browseReligions}/><ResearchTools showDaily/></>;
+  if(!supabase||!user)return <><ReligionSelector religions={browseReligions}/><ResearchTools/></>;
   const projectTraditions=await projectBrowseTraditions(supabase,projects.map(project=>project.slug));
-  return <BrowseTraditionDefault context={{projects,resumeSlug:resume?.project.slug??null,resumeHref:resume?.href??null,storageKey:projectResumeCookie(user.id)+":rail",initialPath:"/browse"}} religions={browseReligions} projectTraditions={projectTraditions} userNaming={account.readerNaming} allResearchTools={<ResearchTools showDaily/>} preferredResearchTools={<ResearchTools/>}/>;
+  return <BrowseTraditionDefault context={{projects,resumeSlug:resume?.project.slug??null,resumeHref:resume?.href??null,storageKey:projectResumeCookie(user.id)+":rail",initialPath:"/browse"}} religions={browseReligions} projectTraditions={projectTraditions} userNaming={account.readerNaming} allResearchTools={<ResearchTools/>} preferredResearchTools={<ResearchTools/>}/>;
 }
 
 function TraditionPage({view}: {view: TraditionView}) {
@@ -181,7 +182,7 @@ function TraditionPage({view}: {view: TraditionView}) {
       books={view.options.every(option => option.book)}
       items={view.options.filter(option => !option.book || findCatalogBook(option.book.slug)?.chapters.length)
         .map(option => ({href: browsePath(option.path), name: option.label}))} />}
-    {view.trail.length===1 && <ResearchTools />}
+    {view.trail.length===1 && <Suspense fallback={null}><ResearchTools /></Suspense>}
     {seo && seo.related.length > 0 && <section aria-labelledby="related-tradition-books" className="grid gap-2">
       <h2 id="related-tradition-books" className="text-lg font-medium">Related books</h2>
       <BrowseRows label="Related books" books items={seo.related} />
@@ -204,7 +205,8 @@ function BrowseRows({ label, items, books = false }: { label: string; items: { h
 }
 
 
-function ResearchTools({showDaily=false}:{showDaily?:boolean}) {
+async function ResearchTools() {
+  const showDaily=!!await loadDailyVerseReligion();
   const tools = [
     ...(showDaily ? [{href:"/browse/verse-of-the-day",label:"Verse of the day",Icon:CalendarDays}] : []),
     {href:"/search/concordance",label:"Strong’s concordance",Icon:Hash},

@@ -29,7 +29,7 @@ Added Dec 12, 2026 (Austin). Ship with or right after R2d (account and profile),
 
 `[2c][p3] [Planned] #027 (x1): Launch clips, verse posts, and notes`
 
-**Scope.** From the marketing homepage (milestone 2b, #025): Launch content: short clips of the reader and word study, a verse of the day post (could be automated from the site), and release notes.
+**Scope.** From the marketing homepage (milestone 2b, #025): Launch content: short clips of the reader and word study, a verse of the day post (could be automated from the site), and release notes. **Dec 23 correction:** Daily verse is a signed-in, preference-scoped feature only. Explicit Profile Judaism selects the committed Tanakh subset; Christianity selects the committed Tanakh/New Testament rotation. No selected/supported tradition (including no profile and signed out) hides discovery and contents, with generic noindex metadata and no sitemap entry. No project/legacy/inferred fallback. Share the exact public verse permalink, never the personalized route or religion.
 
 ## #455 — Public project announcements and follow/unfollow
 
