@@ -1,0 +1,62 @@
+import assert from "node:assert/strict";
+import {readFile,readdir} from "node:fs/promises";
+if(!process.env.DRASHX_PGLITE_MODULE)throw new Error("Set DRASHX_PGLITE_MODULE to isolated PGlite");
+const {PGlite}=await import(process.env.DRASHX_PGLITE_MODULE);
+const db=new PGlite();
+const [owner,member,outsider]=Array.from({length:3},(_,i)=>"10000000-0000-4000-8000-00000000000"+(i+1));
+const q=async(sql,args=[]) => (await db.query(sql,args)).rows;
+const first=async(sql,args=[]) => (await q(sql,args))[0];
+const actor=async(id,fn)=>{await db.exec("begin");try{await db.exec(id?"set local role authenticated":"set local role anon");await q("select set_config('request.jwt.claim.sub',$1,true)",[id??""]);const result=await fn();await db.exec("commit");return result;}catch(error){await db.exec("rollback");throw error;}};
+const avatar={kind:"custom",version:1,presentation:"feminine",ageAppearance:"senior",skin:"deep",shirt:"jacket",shirtColor:"navy",eyes:"almond",eyeColor:"green",nose:"rounded",mouth:"soft-smile",hair:"sidelocks",hairColor:"silver",facialHair:"full-beard",facialHairColor:"white",glasses:"round-wire",earrings:"hoop",necklace:"pendant",jewelryColor:"silver",accessory:"hearing-aid",headwear:"shtreimel",headwearColor:"brown",background:"rose"};
+const preset={background:"blue",foreground:"navy",icon:"user",letter:null};
+const save=(id,recipe,pub=false,project=false)=>actor(id,()=>q("update public.public_profile_drafts set avatar_style=$1::jsonb,show_avatar_public=$2,show_avatar_project=$3 where user_id=$4",[recipe===null?null:JSON.stringify(recipe),pub,project,owner]));
+const page=()=>actor(null,()=>first("select public.read_public_profile('custom-avatar-fixture') data")).then(r=>r.data);
+const capability=id=>actor(id,()=>first("select public.profile_custom_avatar_capability() enabled")).then(r=>r.enabled);
+const denied=(promise,codes)=>assert.rejects(promise,e=>codes.includes(e.code));
+try{
+ await db.exec(await readFile("supabase/tests/auth_stub.sql","utf8"));
+ await db.exec("alter table auth.users add column email text unique,add column email_confirmed_at timestamptz");
+ for(const f of (await readdir("supabase/migrations")).filter(x=>x.endsWith(".sql")).sort())await db.exec(await readFile("supabase/migrations/"+f,"utf8"));
+ for(const id of [owner,member,outsider]){
+   await q("insert into auth.users(id,email,email_confirmed_at) values($1::uuid,$1::uuid::text||'@example.invalid',now())",[id]);
+   await q("insert into public.profiles(id,full_name,details_prompted_at) values($1,'Synthetic private account',now()) on conflict(id) do nothing",[id]);
+   await q("insert into public.legal_acceptances(user_id,slug,version) select $1,slug,version from public.legal_documents where requires_acceptance",[id]);
+ }
+ await actor(owner,()=>q("insert into public.public_profile_drafts(user_id,public_name,handle,image_data,published,publication_consent_at,publication_privacy_version) values($1,'Custom Avatar','custom-avatar-fixture','data:image/webp;base64,AA==',true,now(),'2026-12-15.1')",[owner]));
+ const p=await first("insert into public.projects(slug,title,owner_id) values('custom-avatar-project','Shared project',$1) returning id",[owner]);
+ await q("insert into public.project_members(project_id,user_id,role) values($1,$2,'viewer')",[p.id,member]);
+ assert.equal(await capability(owner),false);
+ await denied(actor(null,()=>q("select public.profile_custom_avatar_capability()")),["42501"]);
+ await denied(actor(owner,()=>q("update private.custom_avatar_controls set enabled=true")),["42501"]);
+ await denied(save(owner,avatar),["55000"]);
+ await save(owner,preset,true,true);assert.deepEqual((await page()).avatar_style,preset);
+ await q("update private.custom_avatar_controls set enabled=true");
+ assert.equal(await capability(owner),true);
+ for(const headwear of ["none","kippah","shtreimel","papal-mitre","burqa","niqab","turban","headscarf","cap","beanie","fedora"])
+  for(const presentation of ["neutral","masculine","feminine"])await save(owner,{...avatar,headwear,presentation});
+ await save(owner,avatar,false,false);
+ assert.equal((await page()).avatar_style,null);assert.equal((await page()).image_data,null);
+ assert.equal((await actor(member,()=>q("select * from public.studio_member_avatars($1)",[p.id]))).length,0);
+ assert.deepEqual((await actor(owner,()=>first("select * from public.studio_member_avatars($1)",[p.id]))).avatar_style,avatar);
+ await save(member,{...avatar,skin:"fair"},true,true);assert.deepEqual((await first("select avatar_style from public.public_profile_drafts where user_id=$1",[owner])).avatar_style,avatar);
+ assert.equal((await actor(member,()=>q("select * from public.public_profile_drafts where user_id=$1",[owner]))).length,0);
+ await save(owner,avatar,true,false);const published=await page();
+ assert.deepEqual(published.avatar_style,avatar);assert(!Object.hasOwn(published,"show_avatar_project"));assert(!Object.hasOwn(published,"gender"));assert(!Object.hasOwn(published,"age"));
+ await save(owner,avatar,false,true);assert.equal((await page()).avatar_style,null);
+ assert.deepEqual((await actor(member,()=>first("select * from public.studio_member_avatars($1)",[p.id]))).avatar_style,avatar);
+ assert.equal((await actor(outsider,()=>q("select * from public.studio_member_avatars($1)",[p.id]))).length,0);
+ await q("insert into private.user_blocks(blocker_id,blocked_id) values($1,$2)",[owner,member]);
+ assert.equal((await actor(member,()=>q("select * from public.studio_member_avatars($1)",[p.id]))).length,0);
+ await q("delete from private.user_blocks where blocker_id=$1 and blocked_id=$2",[owner,member]);
+ for(const bad of [{...avatar,version:2},{...avatar,headwear:"<svg>"},{...avatar,background:"https://example.com"},{...avatar,religion:"private"},{...avatar,skin:null},{...avatar,eyes:["almond"]}])await denied(save(owner,bad),["23514"]);
+ await q("update private.custom_avatar_controls set enabled=false");
+ assert.equal(await capability(owner),false);
+ await save(owner,avatar,true,true);assert.deepEqual((await page()).avatar_style,avatar,"existing recipe retained when gate disabled");
+ await denied(save(owner,{...avatar,eyes:"round"},true,true),["55000"]);
+ await actor(owner,()=>q("update public.public_profile_drafts set bio='Other profile edit',show_bio_public=true where user_id=$1",[owner]));
+ assert.equal((await page()).bio,"Other profile edit");
+ await save(owner,preset,true,true);assert.deepEqual((await page()).avatar_style,preset);
+ await actor(owner,()=>q("update public.public_profile_drafts set show_photo_public=true where user_id=$1",[owner]));
+ await save(owner,null);assert.equal((await page()).image_data,"data:image/webp;base64,AA==");
+ console.log("Custom recipe exact schema: default-off, independent headwear/presentation, forged values, own-only privacy, block and rollback compatibility PASS");
+}finally{await db.close();}

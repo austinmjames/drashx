@@ -1,14 +1,17 @@
 "use client";
 
+import Link from "next/link";
 import { Check, Columns2, Languages, Minus, Monitor, Moon, Rows2, SlidersHorizontal, Sun, Type, X } from "lucide-react";
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
 import { MOBILE_HEADER_ACTION, restoreHeaderControlFocus } from "./mobile-header-actions";
 import { readerLocation } from "@/lib/reader-navigation";
 import { createPortal } from "react-dom";
+import {OriginalSourceSelector,originalDefaultTitle,useOriginalSource} from "./public-original-source";
 import { PublicTranslationSelector } from "@/app/components/public-translation-choice";
-import { useChapterDisplayOptions, type ChapterDisplayOptions } from "@/app/components/reader-display-options";
+import { useChapterDisplayOptions,useSectionDisplayOptions, type ChapterDisplayOptions,type SectionDisplayOptions } from "@/app/components/reader-display-options";
 import { useOverlayScroll } from "@/app/components/use-overlay-scroll";
+import {setInterlinear,useInterlinear} from "@/app/components/use-interlinear";
 import { useReaderPrefs } from "@/app/components/use-reader-prefs";
 import { COVERAGE_COLORS,COVERAGE_LABELS,chooseCoverageColor,resolveCoverageColor,type CoverageLane,type ReaderCoveragePrefs } from "@/lib/reader-coverage";
 import { FONT_STEP_LABELS, updateReaderPrefs, type FontStep } from "@/lib/reader-prefs";
@@ -16,14 +19,14 @@ import { FONT_STEP_LABELS, updateReaderPrefs, type FontStep } from "@/lib/reader
 const control =
   "inline-flex min-h-11 items-center justify-center rounded-full border border-border-control px-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring disabled:pointer-events-none disabled:opacity-[0.45]";
 
-function usePhone(): boolean {
+function useNarrowViewport(maxWidth=767): boolean {
   return useSyncExternalStore(
     (onChange) => {
-      const media = window.matchMedia("(max-width: 767px)");
+      const media = window.matchMedia(`(max-width: ${maxWidth}px)`);
       media.addEventListener("change", onChange);
       return () => media.removeEventListener("change", onChange);
     },
-    () => window.matchMedia("(max-width: 767px)").matches,
+    () => window.matchMedia(`(max-width: ${maxWidth}px)`).matches,
     () => true,
   );
 }
@@ -36,11 +39,12 @@ export function ReaderHeaderOptions() {
   const path = usePathname() ?? "";
   const location = readerLocation(path);
   const chapter = useChapterDisplayOptions(path);
-  return location ? <ReaderOptions chapter={chapter} project={location.project} /> : null;
+  const section=useSectionDisplayOptions(path);
+  return location ? <ReaderOptions key="chapter" chapter={chapter} project={location.project} /> : section ? <ReaderOptions key={path} chapter={null} section={section}/> : null;
 }
 
-function ReaderOptions({ chapter, project }: { project?: string; chapter: ChapterDisplayOptions | null }) {
-  const phone = usePhone();
+function ReaderOptions({ chapter, project,section }: { project?: string; chapter: ChapterDisplayOptions | null;section?:SectionDisplayOptions }) {
+  const phone = useNarrowViewport();
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -124,7 +128,7 @@ function ReaderOptions({ chapter, project }: { project?: string; chapter: Chapte
         </button>
       </div>
 
-      <ReaderOptionsFields chapter={chapter} project={project} />
+      {section?<SectionReaderOptionsFields section={section}/>:<ReaderOptionsFields chapter={chapter} project={project} />}
     </div>
   );
 
@@ -160,7 +164,10 @@ function ReaderOptions({ chapter, project }: { project?: string; chapter: Chapte
 
 function ReaderOptionsFields({ chapter, project }: { chapter: ChapterDisplayOptions | null; project?: string }) {
   const prefs = useReaderPrefs();
-  const phone = usePhone();
+  const interlinear=useInterlinear(project,chapter?.slug??"");
+  const selectedSource=useOriginalSource(chapter?.slug??"",project);
+  const alternativeSource=chapter?.publicOriginalChoices.some(choice=>choice.slug===selectedSource)??false;
+  const stackOnly = useNarrowViewport(project ? 1023 : 767);
   const originalStep = prefs.originalFontStep ?? prefs.fontStep;
   return (
     <div>
@@ -169,22 +176,13 @@ function ReaderOptionsFields({ chapter, project }: { chapter: ChapterDisplayOpti
         value={prefs.show}
         options={[
           ["both", "Both", Languages],
-          ["original", chapter?.hasHebrew ? "Hebrew" : "Original", Type],
+          ["original", chapter?.hasHebrew&&!alternativeSource ? "Hebrew" : "Original", Type],
           ["translation", "English", Languages],
         ]}
         onChange={(show) => updateReaderPrefs({ show })}
       />
 
-      {phone ? (
-        <div className="mb-4 rounded-2xl bg-surface-elevated p-3" role="group" aria-label="Layout">
-          <div className="flex items-center gap-2 text-sm font-medium">
-            <Rows2 className="size-4" strokeWidth={1.5} aria-hidden /> Stacked layout
-          </div>
-          <p className="mt-1 text-[13px] leading-[1.5] text-fg-secondary-elevated">
-            When both languages are shown, the original stays above the English.
-          </p>
-        </div>
-      ) : (
+      {prefs.show === "both" && !stackOnly && (
         <Choice
           label="Layout"
           value={prefs.layout}
@@ -196,13 +194,15 @@ function ReaderOptionsFields({ chapter, project }: { chapter: ChapterDisplayOpti
         />
       )}
 
+      {chapter&&chapter.publicOriginalChoices.length>0&&prefs.show!=="translation"&&<OriginalSourceSelector book={chapter.slug} project={project} choices={chapter.publicOriginalChoices} defaultTitle={originalDefaultTitle(chapter.originalDirection)}/>}
       {chapter && (chapter.publicTranslationChoices.length ? (
         <PublicTranslationSelector project={project} book={chapter.slug} defaultTitle={chapter.translationTitle}
           choices={chapter.publicTranslationChoices}
           onChoose={edition => { if (edition && prefs.show === "original") updateReaderPrefs({ show: "both" }); }} />
       ) : <p className="mb-4 text-sm text-fg-secondary">No alternate English edition is available for this chapter.</p>)}
 
-      {chapter?.hasHebrew && prefs.show !== "translation" && <fieldset className="mb-4 min-w-0">
+      {chapter?.hasInterlinear&&!alternativeSource&&prefs.show!=="translation"&&<fieldset className="mb-4 min-w-0"><legend className="mb-1.5 text-sm font-semibold">Word study</legend><SwitchRow label="Interlinear glosses" checked={interlinear} onChange={enabled=>setInterlinear(project,chapter.slug,enabled)}/><p className="text-[13px] leading-[1.5] text-fg-secondary">Short dictionary glosses below matching original words, not a translation. Unaligned or missing glosses are left blank. <Link prefetch={false} className="text-md-primary underline" href="/legal/attributions">Sources and credits</Link>.</p></fieldset>}
+      {chapter?.hasHebrew && !alternativeSource && prefs.show !== "translation" && <fieldset className="mb-4 min-w-0">
         <legend className="mb-1.5 text-sm font-semibold">Hebrew options</legend>
         <SwitchRow label="Vowels" checked={prefs.vowels} onChange={(vowels) => updateReaderPrefs({ vowels })} />
         <SwitchRow label="Cantillation marks" checked={prefs.cantillation} onChange={(cantillation) => updateReaderPrefs({ cantillation })} />
@@ -250,6 +250,22 @@ function ReaderOptionsFields({ chapter, project }: { chapter: ChapterDisplayOpti
       />
     </div>
   );
+}
+
+function SectionReaderOptionsFields({section}:{section:SectionDisplayOptions}) {
+  const prefs=useReaderPrefs();
+  const originalStep=prefs.originalFontStep??prefs.fontStep;
+  const both=section.hasOriginal&&section.hasTranslation;
+  return <div>
+    {section.hasOriginal&&<StepControl label="Original size" step={originalStep}
+      onChange={step=>updateReaderPrefs(prefs.originalFontStep==null?{fontStep:step}:{originalFontStep:step})}/>}
+    {both&&<SwitchRow label="Different translation size" checked={prefs.originalFontStep!=null}
+      onChange={checked=>updateReaderPrefs(checked?{originalFontStep:originalStep}:{fontStep:originalStep,originalFontStep:null})}/>}
+    {section.hasTranslation&&(!both||prefs.originalFontStep!=null)&&<StepControl label="Translation size" step={prefs.fontStep}
+      onChange={fontStep=>updateReaderPrefs({fontStep})}/>}
+    <Choice label="Theme" value={prefs.theme} options={[["light","Light",Sun],["dark","Dark",Moon],["system","System",Monitor]]}
+      onChange={theme=>updateReaderPrefs({theme})}/>
+  </div>;
 }
 
 function CoverageSwatches({lane,prefs}:{lane:CoverageLane;prefs:ReaderCoveragePrefs}){

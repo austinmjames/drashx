@@ -13,10 +13,17 @@ const fontFaces = [
   ["Greek", "@fontsource/noto-serif/files/noto-serif-greek-400-normal.woff2", 400],
   ["Greek polytonic", "@fontsource/noto-serif/files/noto-serif-greek-ext-400-normal.woff2", 400],
 ] as const;
-const fontCSS = () => Promise.all(fontFaces.map(async ([name,path,weight]) => {
-  const buffer = await readFile(join(process.cwd(), "node_modules", path));
-  return `@font-face{font-family:"${name}";src:url(data:font/woff2;base64,${buffer.toString("base64")}) format("woff2");font-weight:${weight};font-display:block}`;
-}));
+const fontCSS = async (includeArabic:boolean) => {
+  const existing=await Promise.all(fontFaces.map(async ([name,path,weight]) => {
+    const buffer = await readFile(join(process.cwd(), "node_modules", path));
+    return `@font-face{font-family:"${name}";src:url(data:font/woff2;base64,${buffer.toString("base64")}) format("woff2");font-weight:${weight};font-display:block}`;
+  }));
+  if(includeArabic){
+    const buffer=await readFile(join(process.cwd(),"public/fonts/NotoNaskhArabic-Regular.ttf"));
+    existing.push(`@font-face{font-family:"Arabic";src:url(data:font/ttf;base64,${buffer.toString("base64")}) format("truetype");font-weight:400;font-display:block}`);
+  }
+  return existing;
+};
 
 let active = 0;
 export class ExportCapacityError extends Error {}
@@ -25,7 +32,8 @@ export async function composeProjectPdf(sections: PrintSection[], options: Expor
   active++;
   let browser: Awaited<ReturnType<typeof chromium.launch>> | undefined;
   try {
-    const fonts = await fontCSS();
+    const includeArabic=/\p{Script=Arabic}/u.test(JSON.stringify(sections));
+    const fonts = await fontCSS(includeArabic);
     const customPath = process.env.DRASHX_CHROMIUM_PATH;
     browser = await chromium.launch({
       executablePath: customPath || await serverChromium.executablePath(),
@@ -43,7 +51,7 @@ export async function composeProjectPdf(sections: PrintSection[], options: Expor
 <style>${fonts.join("")}
 @page{size:${size.widthIn}in ${size.heightIn}in;margin:0}
 *{box-sizing:border-box}
-html,body{margin:0;padding:0;color:#000;background:#fff;font:10.5pt/14.5pt "Latin","Hebrew","Greek polytonic","Greek",serif}
+html,body{margin:0;padding:0;color:#000;background:#fff;font:10.5pt/14.5pt "Latin","Hebrew","Greek polytonic","Greek","Arabic",serif}
 .sheet{width:calc(${size.widthIn}in - 1px);height:calc(${size.heightIn}in - 1px);padding:${size.topIn}in ${size.outsideIn}in ${size.bottomIn}in ${size.gutterIn}in;display:flex;flex-direction:column;break-after:page;overflow:hidden}
 .sheet.even{padding-left:${size.outsideIn}in;padding-right:${size.gutterIn}in}
 .sheet:last-child{break-after:auto}
@@ -67,12 +75,13 @@ h2.article-section-title{font-size:14pt;line-height:19pt;margin:8pt 0 5pt}
 .original{font-size:12.5pt;line-height:18pt}
 [lang=he]{font-family:"Hebrew","Latin",serif}
 [lang=grc]{font-family:"Greek polytonic","Greek","Latin",serif}
+[lang|=ar],[lang|=fa],[lang|=ur]{font-family:"Arabic","Latin",serif}
 .commentary{columns:${options.commentaryColumns};column-gap:12pt;margin-bottom:4pt}
 .sidenote{background:#eee;border:.5pt solid #666;padding:5pt}
 .reference{border-top:.5pt solid #000;padding-top:3pt}
 .facing-line{display:flow-root;min-width:0}
 .facing-language{font-size:9pt;text-transform:uppercase;margin-bottom:12pt}
-</style><body><span style="position:absolute;visibility:hidden"><b>Latin</b> <bdi lang="he">עִבְרִית</bdi> <bdi lang="grc">ἄνθρωπος</bdi></span><main id="pages"></main></body></html>`,{waitUntil:"load",timeout:15000});
+</style><body><span style="position:absolute;visibility:hidden"><b>Latin</b> <bdi lang="he">עִבְרִית</bdi> <bdi lang="grc">ἄνθρωπος</bdi>${includeArabic?'<bdi lang="ar" dir="rtl">العربية</bdi>':""}</span><main id="pages"></main></body></html>`,{waitUntil:"load",timeout:15000});
       await page.evaluate(async () => { await document.fonts.ready; });
       const pageCount = await page.evaluate(input => {
         const pages = document.querySelector("#pages")!;

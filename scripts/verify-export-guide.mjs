@@ -1,3 +1,9 @@
+import {selectMenuValue,readMenuValue} from "./select-menu-test-helper.mjs";
+import {documentBySlug,documentBody} from "../lib/legal.ts";
+import {reviewedAnalyticsPublication as notice,reviewedAnalyticsDisclosure as disclosure} from "../lib/analytics-policy-manifest.mjs";
+const legacy=documentBySlug("privacy");
+const current={...legacy,version:notice.version,publishedAt:notice.publishedAt,title:notice.title,sections:legacy.sections.map(x=>x.heading==="Cookies and analytics"?{...x,paragraphs:["A Supabase cookie is necessary to keep you signed in.",disclosure]}:x)};
+const fixturePublication=[{slug:"privacy",version:notice.version,published_at:notice.publishedAt,title:notice.title,body:documentBody(current),requires_acceptance:true}];
 // Test the real export and User Guide routes against disposable local data.
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
@@ -32,7 +38,8 @@ const fixture = createServer(async (req, res) => {
   switch (path.pathname.split("/").at(-1)) {
     case "user": return role ? send(user(id)) : send({ message: "Sign in required" }, 401);
     case "profiles": return send(role ? [{ id, full_name: role, details_prompted_at: "2026-01-01" }] : []);
-    case "legal_acceptances": return send(["terms", "privacy", "acceptable-use"].map(slug => ({ slug, version: slug === "privacy" ? "2026-12-15.1" : "2026-12-14.2" })));
+    case "legal_documents": return send(fixturePublication);
+    case "legal_acceptances": return send(["terms", "privacy", "acceptable-use"].map(slug => ({ slug, version: slug === "privacy" ? "2026-12-20.1" : "2026-12-14.2" })));
     case "projects":
       if (req.method === "PATCH") {
         if (role !== "owner") return send({ message: "Denied" }, 403);
@@ -44,12 +51,13 @@ const fixture = createServer(async (req, res) => {
         return rejectSave ? send({ message: "Not saved" }, 400) : send([{ id: project.id }]);
       }
       return send(role ? [{...project, export_settings:savedOptions}] : []);
+    case "project_credit_candidates": return send({enabled:false});
     case "project_books": return send([{book_id: 1}]);
     case "project_members": await sleep(450); return send(role ? [{ project_id: project.id, user_id: id, role, projects: project }] : []);
     case "books": return send([{ id: 1, slug: "genesis", work_id: 1, osis_code: "Gen", title: "Genesis", sort_order: 1, works: { title: "Hebrew Bible", language_code: "he", sort_order: 1 }, chapters: [{number: 1}] }]);
     case "chapter_intro_articles": return send([
-      {scope:"chapter", chapter_id:1, title:"Hide this fixture heading", body:"Chapter article body fixture", hide_title:true},
-      {scope:"chapter", chapter_id:1, title:"Show this fixture heading", body:"Second chapter article body"},
+      {id:1,scope:"chapter", chapter_id:1, chapters:{number:1,book_id:1}, title:"Hide this fixture heading", body:"Chapter article body fixture", hide_title:true},
+      {id:2,scope:"chapter", chapter_id:1, chapters:{number:1,book_id:1}, title:"Show this fixture heading", body:"Second chapter article body"},
     ]);
     case "chapters": return send([{ id: 1, number: 1 }]);
     case "verses": return send(Array.from({ length: 31 }, (_, i) => ({ id: i + 1, number: i + 1, osis_id: "Gen.1." + (i + 1), original_text: "בראשית", verse_translations: [{ translation_id: 1, body: "Verse " + (i + 1) }] })).filter(row => !path.searchParams.has("id") || path.searchParams.get("id") === "eq." + row.id));
@@ -74,11 +82,12 @@ try {
   assert.ok(ready);
   browser = await chromium.launch({ executablePath: await bundled.executablePath(), args: bundled.args });
   for (const [width, id, theme] of [[390, editor, "dark"], [1280, editor, "light"], [1280, viewer, "dark"]]) {
-    const context = await browser.newContext({ viewport: { width, height: 900 }, hasTouch: width < 768, colorScheme: theme });
+    const context = await browser.newContext({ viewport: { width, height: 900 }, hasTouch: width < 768, isMobile: width < 768, colorScheme: theme });
     await context.addCookies([{ name: "sb-127-auth-token", value: session(id), url: base }]);
     const page = await context.newPage();
     page.setDefaultTimeout(12_000);
     const errors = [];
+    await context.route("**/*",r=>new URL(r.request().url()).origin===base||r.request().url().startsWith("blob:")?r.continue():r.abort());
     page.on("pageerror", error => errors.push(error.message));
     await page.goto(base + "/settings");
     const help = page.getByRole("tab", { name: "Help", exact: true });
@@ -88,27 +97,23 @@ try {
     assert.equal(await page.getByRole("heading", { name: "Export a PDF" }).count(), 1);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await page.goto(base + "/projects/" + project.slug + "/export");
-    await page.getByRole("heading", { name: "PDF export", exact: true }).waitFor();
-    if (width < 768) {
-      await page.getByText("Open this project on a computer or tablet to build a PDF.").waitFor();
-      assert.equal(await page.getByRole("button", { name: "Build preview" }).count(), 0);
-      console.log("390px: Settings → Need Help → User Guide and honest export availability checked");
-      await context.close();
-      continue;
-    }
-    await page.getByRole("combobox", { name: /Trim size/ }).waitFor();
+    await page.getByRole("heading", { name: "Export", exact: true }).waitFor();
+    await page.getByRole("button",{name:"Book Layout",exact:true}).click();
+    await page.getByRole("combobox",{name:"Trim size",exact:true}).waitFor();
+    await page.getByRole("button",{name:"Text settings",exact:true}).click();
     const placement = page.getByRole("combobox", { name:"Article placement" });
-    assert.equal(await placement.inputValue(), id === editor ? "inline" : "separate");
+    assert.equal(await readMenuValue(placement), id === editor ? "inline" : "separate");
     const build = page.getByRole("button", {name:"Build preview", exact:true});
     const getPages = async () => {
       await build.click();
       const link = page.getByRole("link", {name:"Download standard PDF"});
       await link.waitFor();
       const downloadPromise = page.waitForEvent("download");
-      await link.click();
+      if(width<768)await link.tap();else await link.click();
       const download = await downloadPromise;
       assert.match(download.suggestedFilename(),/-print\.pdf$/);
       const pdf = await readFile(await download.path());
+      if(process.env.DRASHX_PDF_PROOFS)await (await import("node:fs/promises")).writeFile(process.env.DRASHX_PDF_PROOFS+"/export-"+width+"-"+id.slice(-3)+"-"+await readMenuValue(placement)+".pdf",pdf);
       assert.equal(pdf.subarray(0,4).toString(),"%PDF");
       const text = spawnSync("pdftotext",["-layout","-","-"],{input:pdf,encoding:"utf8"});
       assert.equal(text.status,0);
@@ -125,11 +130,11 @@ try {
     };
     if (id === editor) {
       await verifyPages(false);
-      await placement.selectOption("separate");
+      await selectMenuValue(placement,"separate");
     }
     await verifyPages(true);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-    if (id === editor) {
+    if (id === editor && width>=768) {
       const save = page.getByRole("button", { name: "Save defaults", exact: true });
       await save.evaluate(button => { button.click(); button.click(); });
       const busy = page.getByRole("button", { name: "Saving defaults…" });
@@ -144,7 +149,7 @@ try {
       assert.equal(saves, 2);
       await page.locator("[data-action-toast]").waitFor({ state: "hidden" });
       assert.ok(await page.locator("main").getByText("Defaults could not be saved.").isVisible());
-    } else {
+    } else if(id===viewer) {
       assert.equal(await page.getByRole("button", { name: "Save defaults" }).count(), 0);
       assert.equal(saves, 2);
     }

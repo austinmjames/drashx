@@ -1,0 +1,7 @@
+# Independent collaborator-only Bio (#379)
+
+Existing published biographies already visible with accepted privacy terms keep their public visibility. New or previously private biographies are not opted into either audience automatically. The separate public Bio control preserves the public projection shape and excludes withheld content; publishing a profile or permitting search is not permission to share its Bio with collaborators.
+
+The collaborator-only control is default-off at the feature and user levels. Review consent wording and run protected QA before enabling the project Bio control. Synthetic checks should cover an unpublished author opting in through Profile, live preview without publication, an owner/editor/viewer of the same project, an owner of a separate project, a blocked member, anonymous/public profile reads, membership removal, independent public Bio selection, and immediate withdrawal after successful save (including while paused). No real profile bio, new analytics or production test data are needed.
+
+Local evidence: actual isolated PostgreSQL includes pre-existing public/private drafts, confirmed/blocked/removed membership boundaries, anonymous API, independent choices and pause. Optimized browser 320/390/1280 verifies live private preview, authorized People display, separate project isolation, anonymous profile HTML has no withheld Bio, and subsequent withdrawal; 390 verifies withdrawal while sharing is paused.

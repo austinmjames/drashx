@@ -1,0 +1,4 @@
+book_osis,chapter,verse,translation,language,source_id
+Gen,1,1,"Example custom translation, not a published edition.",en,example-gen-1-1
+Gen,1,2,"Example with a quoted word: ""earth"".
+A second line.",en,example-gen-1-2

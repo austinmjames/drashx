@@ -1,10 +1,12 @@
 "use client";
+import {ProfileAvatar} from "./profile-avatar";
+import type {AvatarSelection} from "@/lib/avatar-selection";
 
 import { BookOpen, ChevronRight, Ellipsis, FileDown, Files, FolderOpen, FolderPlus, House, Library, Lock, LogIn, MessageSquareCheck, NotebookPen, Search, Settings, SquarePen, UserRound, X, type LucideIcon } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import { ReviewCountBadge } from "./review-count-badge";
 import { GuardedWorkspaceLink } from "./guarded-workspace-link";
-import type { ProjectDestination, ProjectNavigationGroup } from "@/lib/project-navigation";
+import { isResearchResourcePath, type ProjectDestination, type ProjectNavigationGroup } from "@/lib/project-navigation";
 
 type Destination = {label:string; icon:LucideIcon; href?:string; current?:boolean};
 const icons: Record<ProjectDestination["id"],LucideIcon>={reader:SquarePen,articles:Files,overview:FolderOpen,research:Search,review:MessageSquareCheck,export:FileDown,texts:BookOpen,resources:Library,notebook:NotebookPen};
@@ -15,7 +17,7 @@ const row="flex min-h-12 w-full min-w-0 items-center gap-3 rounded-xl px-3 py-2 
 
 /** A stable destination bar, with separate native sheets for nested routes.
  * Review is deliberately not rendered until the real queue is available. */
-export function MobileWorkspaceNavigation({primary,secondary,pathname,profileCurrent,settingsCurrent,guest=false}: {primary:ProjectNavigationGroup;secondary:ProjectNavigationGroup;pathname:string;profileCurrent:boolean;settingsCurrent:boolean;guest?:boolean}) {
+export function MobileWorkspaceNavigation({primary,secondary,pathname,profileCurrent,settingsCurrent,ownerAvatar,guest=false}: {primary:ProjectNavigationGroup;secondary:ProjectNavigationGroup;pathname:string;profileCurrent:boolean;settingsCurrent:boolean;ownerAvatar?:AvatarSelection|null;guest?:boolean}) {
   const [sheet,setSheet]=useState<"research"|"more"|null>(null);
   const dialog=useRef<HTMLDialogElement>(null);
   const trigger=useRef<HTMLButtonElement>(null);
@@ -51,15 +53,15 @@ export function MobileWorkspaceNavigation({primary,secondary,pathname,profileCur
     <dialog id={id} ref={dialog} aria-labelledby={`${id}-title`} className="dx-scroll fixed inset-x-0 bottom-0 top-auto m-0 mx-auto max-h-[75dvh] w-full max-w-lg overflow-auto overscroll-contain rounded-t-3xl bg-md-dialog p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] text-fg-primary shadow-lg backdrop:bg-scrim/45" onCancel={e=>{e.preventDefault();close();}} onClose={()=>setSheet(null)} onClick={e=>{if(e.target===e.currentTarget){const r=e.currentTarget.getBoundingClientRect();if(e.clientY<r.top||e.clientX<r.left||e.clientX>r.right)close();}}}>
       <div className="flex items-center justify-between gap-2 px-2"><h2 ref={title} tabIndex={-1} id={`${id}-title`} className="text-lg font-semibold outline-none">{sheet==="research"?"Research":"More"}</h2><button type="button" aria-label="Close navigation" className="grid size-11 place-items-center rounded-full hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring" onClick={()=>close()}><X className="size-5" aria-hidden="true"/></button></div>
       <nav aria-label={sheet==="research"?"Research navigation":"More navigation"} className="grid gap-1">
-        {sheet&&(sheet==="research"?secondary.destinations.map(toItem):moreItems).map(({label,icon:Icon,href,current})=>href?<GuardedWorkspaceLink key={label} href={href} prefetch={false} className={row} aria-current={current?"page":undefined} onNavigate={()=>close(false)}><Icon className="size-5 shrink-0" aria-hidden="true"/><span className="min-w-0 flex-1">{label}</span><ChevronRight className="size-4 shrink-0 text-fg-secondary rtl:rotate-180" aria-hidden="true"/></GuardedWorkspaceLink>:<button key={label} type="button" disabled aria-disabled="true" aria-label={`${label} unavailable`} className={row+" opacity-60"}><Icon className="size-5 shrink-0" aria-hidden="true"/><span className="flex-1">{label}</span><Lock className="size-4" aria-hidden="true"/></button>)}
+        {sheet&&(sheet==="research"?secondary.destinations.map(toItem):moreItems).map(({label,icon:Icon,href,current})=>href?<GuardedWorkspaceLink key={label} href={href} prefetch={false} className={row} aria-current={current?"page":undefined} onNavigate={()=>close(false)}>{label==="Profile"&&ownerAvatar?<ProfileAvatar style={ownerAvatar} className="size-7"/>:<Icon className="size-5 shrink-0" aria-hidden="true"/>}<span className="min-w-0 flex-1">{label}</span><ChevronRight className="size-4 shrink-0 text-fg-secondary rtl:rotate-180" aria-hidden="true"/></GuardedWorkspaceLink>:<button key={label} type="button" disabled aria-disabled="true" aria-label={`${label} unavailable`} className={row+" opacity-60"}><Icon className="size-5 shrink-0" aria-hidden="true"/><span className="flex-1">{label}</span><Lock className="size-4" aria-hidden="true"/></button>)}
       </nav>
     </dialog>
   </>;
 }
 
 export function GuestMobileWorkspaceNavigation({pathname}:{pathname:string}){
- const reader=pathname.startsWith("/read"),research=pathname.startsWith("/browse");
+ const reader=pathname.startsWith("/read"),resource=isResearchResourcePath(pathname),research=pathname.startsWith("/browse")||resource;
  return <MobileWorkspaceNavigation guest pathname={pathname} profileCurrent={false} settingsCurrent={pathname.startsWith("/settings")}
   primary={{label:"Workspace destinations",destinations:[{id:"reader",label:"Read",href:"/read",current:reader},{id:"research",label:"Research",group:"research",current:research}]}}
-  secondary={{label:"Research",destinations:[{id:"texts",label:"Texts",href:"/browse",current:research},{id:"resources",label:"Resources"},{id:"notebook",label:"Notebook"}]}}/>;
+  secondary={{label:"Research",destinations:[{id:"texts",label:"Texts",href:"/browse",current:research&&!resource},{id:"resources",label:"Resources",href:"/research/resources",current:resource},{id:"notebook",label:"Notebook"}]}}/>;
 }

@@ -1,0 +1,7 @@
+# Custom illustrated avatars (#381)
+
+Versioned, deterministic SVG illustration from a strict palette/geometry allowlist. Independent presentation, age appearance, skin, clothing, face, hair, accessories, culturally varied headwear and background choices; nothing inferred from account data. Sticky preview, five segmented tabs, horizontal option rows, randomize (preserves chosen headwear), reset, cancel confirmation and draft Apply. The preceding photo and preset picker remain available. Public and project-avatar visibility remain separate; SVG art is decorative and does not expose other profile settings.
+
+Migration extends the existing avatar constraint, creates a default-off capability, and rejects forged or changed custom recipes while paused. Existing valid recipes still render and may be removed/replaced by preset. Protected QA must exercise actual phone/desktop, keyboard, forced colors, saved-state roundtrip, anonymous vs project vs outsider vs block scope, paused capability and existing preset/photo. No actual profile changes or hosted activation in local QA.
+
+Local verification: optimized build, complete standalone suite, changed-file lint, disposable PGlite all-migration guard and privacy checks; optimized Chromium 320 dark, 390 light/forced colors, 1280 dark including real save/reopen, navigation, commentary/replies, independent visibility withdrawal and existing photo preservation. Gate-off browser confirmed presets remain available and custom creation is hidden.

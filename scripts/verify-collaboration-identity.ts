@@ -1,0 +1,23 @@
+import assert from "node:assert/strict";
+import {collaborationName,memberNames,registrationAvatar,enrichMentionCandidates,memberAvatars} from "../lib/collaboration-identity";
+import {mentionChoices,parseMentionTargets} from "../lib/personal-review";
+import {signupResultFromQuery} from "../lib/signup-retry";
+assert.equal(collaborationName("  Chaim   Cohen  "),"Chaim Cohen");
+assert.equal(collaborationName("מִרְיָם"),"מִרְיָם");
+assert.equal(collaborationName(""),null);
+assert.equal(collaborationName("a".repeat(81)),null);
+assert.equal(collaborationName("abc\u202Edef"),null);
+assert.equal(registrationAvatar("book"),"book");
+assert.equal(registrationAvatar("letter"),null);
+assert.equal(registrationAvatar("invalid"),null);
+assert.deepEqual([...memberNames([{user_id:"1",display_name:"Chosen",full_name:"Private"},{user_id:"2",full_name:"Private"}])],[["1","Chosen"]]);
+assert.deepEqual(signupResultFromQuery("display-name"),{kind:"display-name"});
+console.log("Collaboration names and preset avatar validation PASS");
+
+const id="22100000-0000-4000-8000-000000000001";
+const candidates=enrichMentionCandidates([{user_id:id,label:"@neutral-username"}],memberNames([{user_id:id,display_name:"Chosen Writer",full_name:"Secret"}]),memberAvatars([{user_id:id,avatar_style:{background:"blue",foreground:"navy",icon:"book",letter:null}}]));
+assert.equal(mentionChoices(candidates,"@Chosen")[0]?.user_id,id);
+assert.equal(mentionChoices(candidates,"@neutral")[0]?.label,"@neutral-username");
+assert.equal(mentionChoices(candidates,"@Secret").length,0);
+assert.deepEqual(parseMentionTargets(candidates),[{user_id:id,label:"@neutral-username"}]);
+console.log("Display-name/handle search and exact immutable mention payload PASS");

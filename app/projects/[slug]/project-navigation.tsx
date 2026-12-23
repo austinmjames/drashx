@@ -1,4 +1,6 @@
 "use client";
+import {ProfileAvatar} from "@/app/components/profile-avatar";
+import type {AvatarSelection} from "@/lib/avatar-selection";
 
 import { ReviewCountBadge } from "@/app/components/review-count-badge";
 
@@ -26,8 +28,8 @@ const icons: Record<ProjectDestinationId,LucideIcon> = {
   notebook:NotebookPen, overview:FolderOpen, export:FileDown,
 };
 
-export function ProjectNavigation({ projects, resumeSlug, resumeHref, storageKey, ownerPublicHref, initialPath, reviewAttention }: {
-  projects: readonly ReaderProject[]; resumeSlug:string|null; resumeHref:string|null; storageKey:string; ownerPublicHref:string|null; initialPath:string; reviewAttention:number|null;
+export function ProjectNavigation({ projects, resumeSlug, resumeHref, storageKey, ownerPublicHref,ownerAvatar, initialPath, reviewAttention, invitationCount=0 }: {
+  projects: readonly ReaderProject[]; resumeSlug:string|null; resumeHref:string|null; storageKey:string; ownerPublicHref:string|null; ownerAvatar?:AvatarSelection|null; initialPath:string; reviewAttention:number|null; invitationCount?:number;
 }) {
   const {pathname,selected}=useWorkspaceProject({projects,resumeSlug,resumeHref,storageKey,initialPath});
   const query=useSearchParams(),router=useRouter();
@@ -60,7 +62,7 @@ export function ProjectNavigation({ projects, resumeSlug, resumeHref, storageKey
       window.removeEventListener("scroll", hide, true);
     };
   }, []);
-  const [primary,secondary] = projectNavigationGroups({slug,pathname,articlesOpen:query.has("intro"),verse:query.get("v"),canPublish:!!slug,resumeHref:slug===resumeSlug?resumeHref:null,reviewAttention});
+  const [primary,secondary] = projectNavigationGroups({slug,pathname,articlesOpen:query.has("intro"),verse:query.get("v"),canPublish:!!slug,resumeHref:slug===resumeSlug?(resumeHref??selected?.sectionStartHref??null):selected?.sectionStartHref??null,reviewAttention});
 
   function back(restore = true) {
     setTooltip(null);
@@ -128,7 +130,7 @@ export function ProjectNavigation({ projects, resumeSlug, resumeHref, storageKey
           <Link href="/profile/view" prefetch={false} aria-current={pathname.startsWith("/profile")||pathname===ownerPublicHref?"page":undefined} className={tile+active} onNavigate={event=>{
             if(!confirmWorkspaceNavigation()){event.preventDefault();return;}
             back(false);
-          }}><UserRound className="size-5" aria-hidden="true"/><span className={text}>Profile</span></Link>
+          }}>{ownerAvatar?<ProfileAvatar style={ownerAvatar} className="size-5"/>:<UserRound className="size-5" aria-hidden="true"/>}<span className={text}>Profile</span></Link>
         </li>}
 
       </ul>
@@ -137,7 +139,7 @@ export function ProjectNavigation({ projects, resumeSlug, resumeHref, storageKey
   }
 
   return <>
-    <MobileWorkspaceNavigation primary={primary} secondary={secondary} pathname={pathname} profileCurrent={pathname.startsWith("/profile")||pathname===ownerPublicHref} settingsCurrent={pathname.startsWith("/settings")}/>
+    <MobileWorkspaceNavigation ownerAvatar={ownerAvatar} primary={primary} secondary={secondary} pathname={pathname} profileCurrent={pathname.startsWith("/profile")||pathname===ownerPublicHref} settingsCurrent={pathname.startsWith("/settings")}/>
     {/* Reserve the rail width in the document, but keep controls fixed to the viewport. */}
     {pathname!=="/"&&<div data-global-navigation data-project-rail className={`hidden shrink-0 self-stretch xl:block ${wideCompact ? "w-14" : "w-52"}`}>
       <div data-project-navigation="wide" data-collapsed={wideCompact}
@@ -152,7 +154,7 @@ export function ProjectNavigation({ projects, resumeSlug, resumeHref, storageKey
             desktop.current?.focus();
           }
         }}>
-        <ProjectContextControl projects={projects} selected={selected} pathname={pathname} resumeSlug={resumeSlug} resumeHref={resumeHref} variant="rail" compact={wideCompact}/>
+        <ProjectContextControl invitationCount={invitationCount} projects={projects} selected={selected} pathname={pathname} resumeSlug={resumeSlug} resumeHref={resumeHref} variant="rail" compact={wideCompact}/>
         <SidebarEdgeToggle buttonRef={desktop} collapsed={wideCompact} onToggle={()=>{setTooltip(null);setWideCompact(value=>!value);}}/>
         {renderDesktopLinks()}
         {wideCompact && tooltip && createPortal(

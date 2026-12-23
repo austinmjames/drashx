@@ -1,4 +1,7 @@
 "use server";
+import {profileSectionVisibilityColumns,profileSectionVisibilityFields,emptyProfileSectionVisibility,readProfileSectionVisibility,sectionVisibilityFromForm} from "@/lib/profile-section-visibility";
+import {bookstoreLink} from "@/lib/profile-bookstore-link";
+import {decodeProjectBioVisibility} from "@/lib/project-member-bios";
 
 import { revalidatePath } from "next/cache";
 import { profileRevisionMatches } from "@/lib/profile-editor-revision";
@@ -8,6 +11,7 @@ import { currentUser } from "@/lib/supabase/server";
 import { languageLabel, profileTradition } from "@/lib/profile-options";
 import { currentPrivacyPublication, legacyPrivacyVersion } from "@/lib/privacy-publication";
 import { profilePublicationIntent, matchesPublicationChoice, profileColumnUnavailable } from "@/lib/profile-publication-intent.mjs";
+import {parseAvatarSelection} from "@/lib/avatar-selection";
 import { httpsProfileUrl, interestKeys } from "@/lib/public-profile";
 
 const fail = (code:string):never => redirect("/profile?error="+code);
@@ -20,7 +24,9 @@ export async function saveProfileDraft(form:FormData) {
   const { supabase, user }=await currentUser();
   if(!supabase||!user)redirect("/login?next=/profile");
   const text=(name:string)=>String(form.get(name)??"").trim();
-  const public_name=text("public_name"), handle=text("handle").toLowerCase(), bio=text("bio"), status=text("status"), organization_name=text("organization_name");
+  const rawHandle=String(form.get("handle")??"");
+  if(/\s/.test(rawHandle))return fail("username-invalid");
+  const public_name=text("public_name"), handle=rawHandle.toLowerCase(), bio=text("bio"), status=text("status"), organization_name=text("organization_name");
   const tradition=profileTradition(text("religion_option"),text("religion_other"),text("denomination_option"),text("denomination_other"));
   if(!tradition)return fail("tradition");
   const {religion,denomination}=tradition;
@@ -71,7 +77,52 @@ export async function saveProfileDraft(form:FormData) {
       .eq("slug","privacy").eq("version",privacy.version).maybeSingle();
     if(agreement.error||!agreement.data) return fail("privacy");
   }
+  let sectionFields={};
+  if(form.has("profile_section_visibility_present")){
+    const prior=await profileRows.select(profileSectionVisibilityColumns).eq("user_id",user.id).maybeSingle();
+    const oldFlags=prior.error?null:prior.data===null?emptyProfileSectionVisibility():readProfileSectionVisibility(prior.data);
+    if(!oldFlags)return fail("stale");
+    const chosen=sectionVisibilityFromForm(form);
+    if(profileSectionVisibilityFields.some(([key])=>chosen[key]&&!oldFlags[key])){
+      const reviewed=await currentPrivacyPublication(supabase);
+      if(!reviewed||!matchesPublicationChoice(form,reviewed.version))return fail("privacy");
+    }
+    sectionFields=chosen;
+  }
+  let bookstoreFields={};
+  if(form.has("bookstore_visibility_present")){
+    const bookstore_url=bookstoreLink(text("bookstore_url"));
+    if(bookstore_url===null)return fail("bookstore");
+    const old=await profileRows.select("show_bookstore_public").eq("user_id",user.id).maybeSingle();
+    if(old.error||old.data&&typeof old.data.show_bookstore_public!=="boolean")return fail("stale");
+    const show_bookstore_public=!!bookstore_url&&form.has("show_bookstore_public");
+    if(show_bookstore_public&&old.data?.show_bookstore_public!==true){
+      const reviewed=await currentPrivacyPublication(supabase);
+      if(!reviewed||!matchesPublicationChoice(form,reviewed.version))return fail("privacy");
+    }
+    bookstoreFields={bookstore_url,show_bookstore_public};
+  }
+  let projectBioFields={};
+  if(form.has("project_bio_present")||form.has("public_bio_present")){
+    const visibility=await supabase.rpc("my_project_bio_visibility");
+    const value=visibility.error?null:decodeProjectBioVisibility(visibility.data);
+    const show=form.has("show_bio_project");
+    const publicShow=form.has("show_bio_public");
+    if(!value||form.has("project_bio_present")&&show&&!value.enabled&&!value.visible)return fail("privacy");
+    if(form.has("project_bio_present")&&show&&!value.visible||form.has("public_bio_present")&&publicShow&&!value.publicVisible){
+      const currentPrivacy=await currentPrivacyPublication(supabase);
+      if(!currentPrivacy||!matchesPublicationChoice(form,currentPrivacy.version))return fail("privacy");
+    }
+    projectBioFields={...(form.has("project_bio_present")?{show_bio_project:show}:{}),...(form.has("public_bio_present")?{show_bio_public:publicShow}:{})};
+  }
+  let avatarFields={};
+  if(form.has("avatar_present")){
+    let raw:unknown;try{raw=JSON.parse(text("avatar_style"));}catch{return fail("avatar");}
+    const avatar=parseAvatarSelection(raw);if(raw!==null&&!avatar)return fail("avatar");
+    avatarFields={avatar_style:avatar,show_avatar_public:!!avatar&&form.has("show_avatar_public"),show_avatar_project:!!avatar&&form.has("show_avatar_project")};
+  }
   const fields = {
+    ...avatarFields,...sectionFields,...projectBioFields,...bookstoreFields,
     user_id:user.id,public_name,handle:handle||null,bio,status,religion,show_religion:form.has("show_religion"),
     author_url,organization_name,organization_url,project_titles,show_projects:form.has("show_projects"),
     denomination,show_denomination:form.has("show_denomination"),interests,primary_language,
@@ -90,10 +141,15 @@ export async function saveProfileDraft(form:FormData) {
     ? await write(fields) : saved;
   if(!result.error&&!result.data){refreshSavedProfile(previous?.handle);return fail("stale");}
   if(result.error){
+    if(result.error.code==="22023"&&result.error.message?.includes("Invalid username"))return fail("username-invalid");
+    if(result.error.code==="42501"&&result.error.message?.includes("Username change requires Pro"))return fail("username-pro");
+    if(result.error.code==="55000"&&result.error.message?.includes("Custom avatar editing"))return fail("avatar-unavailable");
+    if(result.error.code==="55000"&&result.error.message?.includes("Username cooldown"))return fail("username-cooldown");
     if(result.error.code==="23505"&&!previous){const newer=await profileRows.select("handle").eq("user_id",user.id).maybeSingle();if(newer.data){refreshSavedProfile(newer.data.handle);return fail("stale");}}
     return fail(result.error.code==="23505"?"handle":"save");
   }
   refreshSavedProfile(previous?.handle,handle);
+  if(form.has("project_bio_present")||form.has("public_bio_present"))revalidatePath("/projects","layout");
   redirect("/profile/view?saved=1");
 }
 

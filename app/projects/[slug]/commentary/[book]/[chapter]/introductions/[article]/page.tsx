@@ -1,5 +1,11 @@
+import {GuardedWorkspaceLink} from "@/app/components/guarded-workspace-link";
+import { decodeLinkShareState,linkShareReviewPath,linkSharePath } from "@/lib/link-share";
+import { decodeWorkState,workReviewPath,publicWorkPath } from "@/lib/public-work-publication";
+import {PublishedWorkShareButton} from "@/app/components/published-work-share";
+import {siteUrl} from "@/lib/site-url";
+import {enrichMentionCandidates,memberNames,memberAvatars} from "@/lib/collaboration-identity";
 import { projectReplyAvailability } from "@/lib/project-reply-availability";
-import { nestedRepliesAvailable, articleMentionsAvailable } from "@/lib/reply-thread-feature";
+import { nestedRepliesAvailable, articleMentionsAvailable, replyBranchesAvailable } from "@/lib/reply-thread-feature";
 import { parseMentionTargets, scopedReviewReturn, validReviewId, type MentionTarget } from "@/lib/personal-review";
 import { PageBackLink, pageBackTitleRowClass } from "@/app/components/page-back-link";
 import type { Metadata } from "next";
@@ -10,10 +16,12 @@ import { StatusNotice } from "@/app/components/status-notice";
 import { introFootnotes, type IntroNode } from "@/lib/chapter-intro-document";
 import { commentaryDocument } from "@/lib/commentary-document";
 import { commentaryContext, type CommentaryRoute } from "../../context";
-import { addIntroNote, deleteIntro, saveIntro } from "../actions";
+import { addIntroNote, deleteIntro, saveIntro, resolveIntroNote } from "../actions";
 import { getIntro, resolveIntroTabs, choicesFor, introsBack, type Note } from "../data";
 import { IntroArticle } from "../intro-article";
+import {loadArticleLimit} from "@/lib/article-limit-server";
 import { IntroEditor } from "../intro-editor";
+import {articleNewTarget} from "@/lib/article-draft";
 import { ArticleProse } from "../article-prose";
 import { projectArticlesHref } from "@/lib/article-manager";
 import { saveManagerIntro, deleteManagerIntro } from "../actions";
@@ -31,34 +39,43 @@ async function Content({ params,searchParams }: {params:Promise<CommentaryRoute 
   const isNew=article==="new";
   const id=Number(article);
   if(isNew && !ctx.canEdit || !isNew && (!Number.isSafeInteger(id)||id<1)) notFound();
+  const planLimit=ctx.canEdit?await loadArticleLimit(ctx.supabase,ctx.project.id):undefined;
   let child:ReactNode;
   if(isNew) {
     const choice=choicesFor(tabs).find(scope=>scope.key===requested);
     if(!choice)notFound();
     child=<><div className={pageBackTitleRowClass}><PageBackLink href={back} label="Back to articles" guarded={manager}/>
-      <h1 className="text-3xl font-semibold">New article</h1></div><p className="text-fg-secondary">{choice.label}</p><IntroEditor title="" save={(manager?saveManagerIntro:saveIntro).bind(null,route,null,choice.key)}/></>;
+      <h1 className="text-3xl font-semibold">New article</h1></div><p className="text-fg-secondary">{choice.label}</p><IntroEditor key={`${ctx.user.id}:${ctx.project.id}:new:${articleNewTarget(choice)}`} title="" planLimit={planLimit} draftScope={{accountId:ctx.user.id,projectId:ctx.project.id,entryId:null,newTarget:articleNewTarget(choice)}} cancelHref={back} save={(manager?saveManagerIntro:saveIntro).bind(null,route,null,choice.key)}/></>;
   } else {
     const loaded=await getIntro(ctx,id,tabs);
     if(!loaded)notFound();
     const {article:data,choice}=loaded;
     back=manager?projectArticlesHref(route.slug,id):introsBack(route,choice.key);
     const footnotes=introFootnotes(data.body_doc);
-    const readNotes=(threaded:boolean)=>ctx.supabase.from("chapter_intro_notes")
-      .select(`id,parent_id,author_id,quote,body,created_at${threaded?",thread_root_id":""}`).eq("article_id",id).order("id").returns<Note[]>();
+    const [publicationResult,linkResult]=await Promise.all([ctx.supabase.rpc("my_work_publication",{p_project:ctx.project.id,p_kind:"article",p_id:id}),ctx.supabase.rpc("my_link_share",{p_project:ctx.project.id,p_kind:"article",p_source:id})]);
+    const linkState=linkResult.error?null:decodeLinkShareState(linkResult.data);
+    const publication=publicationResult.error?null:decodeWorkState(publicationResult.data);
+    const readNotes=(threaded:boolean,branches=false,mentions=false)=>ctx.supabase.from("chapter_intro_notes")
+      .select(`id,parent_id,author_id,quote,body,created_at${threaded?",thread_root_id":""}${branches?",resolved_at":""}${mentions?",mention_targets":""}`).eq("article_id",id).order("id").returns<Note[]>();
     let threaded=await nestedRepliesAvailable(ctx.supabase);
-    let notes=await readNotes(threaded);
-    if(threaded&&notes.error&&["42703","PGRST204"].includes(notes.error.code)){threaded=false;notes=await readNotes(false);}
-    if(notes.error)threaded=false;
-    const candidates=threaded?await ctx.supabase.rpc("review_mention_candidates",{p_project:ctx.project.id}):null;
-    const mentionAliases: MentionTarget[]=candidates&&!candidates.error&&Array.isArray(candidates.data)?candidates.data.flatMap(value=>parseMentionTargets([value])??[]):[];
-    const articleMentions=threaded&&await articleMentionsAvailable(ctx.supabase);
+    let branches=threaded&&await replyBranchesAvailable(ctx.supabase);
+    let articleMentions=threaded&&await articleMentionsAvailable(ctx.supabase);
+    let notes=await readNotes(threaded,branches,articleMentions);
+    if(articleMentions&&notes.error&&["42703","PGRST204"].includes(notes.error.code)){articleMentions=false;notes=await readNotes(threaded,branches);}
+    if(branches&&notes.error&&["42703","PGRST204"].includes(notes.error.code)){branches=false;notes=await readNotes(threaded,false,articleMentions);}
+    if(threaded&&notes.error&&["42703","PGRST204"].includes(notes.error.code)){threaded=false;branches=false;articleMentions=false;notes=await readNotes(false);}
+    if(notes.error){threaded=false;branches=false;articleMentions=false;}
+    const [candidates,identities,avatars]=await Promise.all([ctx.supabase.rpc("review_mention_candidates",{p_project:ctx.project.id}),ctx.supabase.rpc("studio_member_names",{p_project:ctx.project.id}),ctx.supabase.rpc("studio_member_avatars",{p_project:ctx.project.id})]);
+
+    const mentionAliases: MentionTarget[]=enrichMentionCandidates(!candidates.error&&Array.isArray(candidates.data)?candidates.data.flatMap(value=>parseMentionTargets([value])??[]):[],memberNames(identities.error?null:identities.data),memberAvatars(avatars.error?null:avatars.data));
     const replyAvailability=ctx.access.allows("add_replies")?await projectReplyAvailability(ctx.supabase,ctx.project.id,(notes.data??[]).map(n=>n.author_id)):null;
     const requestedNote=threaded?validReviewId(query.note):null;
     const returnToReview=requestedNote?scopedReviewReturn(query.reviewReturn,route.slug,requestedNote,"article"):undefined;
     const hasTarget=requestedNote&&notes.data?.some(note=>note.id===requestedNote);
     const fallback=commentaryDocument(data.body) as IntroNode;
-    child=<>{notes.error&&<StatusNotice tone="warning">Private notes could not be loaded.</StatusNotice>}{requestedNote&&!hasTarget&&<StatusNotice tone="warning">That article reply is no longer available.</StatusNotice>}
-      <IntroArticle backHref={returnToReview??back} backLabel={returnToReview?"Return to review queue":undefined} focusNote={hasTarget?requestedNote??undefined:undefined} article={{...data,body_doc:data.body_doc??fallback}} notes={notes.data??[]} threaded={threaded} articleMentions={articleMentions} replyAvailability={replyAvailability} mentionAliases={mentionAliases} me={ctx.user.id} initialEdit={ctx.canEdit&&query.mode==="edit"}
+    child=<>{linkState&&(linkState.enabled||linkState.state!=="none")&&<GuardedWorkspaceLink className="self-start rounded-full px-3 py-2 text-sm text-md-primary hover:bg-md-surface-container" href={linkShareReviewPath(route.slug,"article",id)}>Share article</GuardedWorkspaceLink>}{linkState?.visible&&linkState.state==="shared"&&linkState.id&&<div className="self-start"><PublishedWorkShareButton url={siteUrl()+linkSharePath(linkState.id)} workKind="article"/></div>}{publication&&(publication.enabled||publication.state!=="none")&&<GuardedWorkspaceLink className="self-start rounded-full px-3 py-2 text-sm text-md-primary hover:bg-md-surface-container" href={workReviewPath(route.slug,"article",id)}>Review publication</GuardedWorkspaceLink>}{publication?.enabled&&publication.projectVisible&&publication.state==="published"&&publication.id&&<div className="self-start"><PublishedWorkShareButton url={siteUrl()+publicWorkPath(publication.id)} workKind="article"/></div>}{notes.error&&<StatusNotice tone="warning">Private notes could not be loaded.</StatusNotice>}{requestedNote&&!hasTarget&&<StatusNotice tone="warning">That article reply is no longer available.</StatusNotice>}
+      <IntroArticle key={`${ctx.user.id}:${ctx.project.id}:${id}`} projectId={ctx.project.id} planLimit={planLimit} backHref={returnToReview??back} backLabel={returnToReview?"Return to review queue":undefined} focusNote={hasTarget?requestedNote??undefined:undefined} article={{...data,body_doc:data.body_doc??fallback}} notes={notes.data??[]} threaded={threaded} branchResolution={branches} resolveNote={branches?resolveIntroNote.bind(null,route,id):undefined} canResolveAny={ctx.access.isAdmin} canResolveOwn={ctx.access.allows("resolve_replies")} articleMentions={articleMentions} replyAvailability={replyAvailability} mentionAliases={mentionAliases} me={ctx.user.id} initialEdit={ctx.canEdit&&query.mode==="edit"}
+
         manager={manager} save={ctx.canEdit?(manager?saveManagerIntro:saveIntro).bind(null,route,id,choice.key):undefined} remove={ctx.canEdit?(manager?deleteManagerIntro:deleteIntro).bind(null,route,id):undefined}
         addNote={ctx.access.allows("add_replies") ? addIntroNote.bind(null,route,id) : undefined}><ArticleProse node={data.body_doc??fallback}/>
         {footnotes.length>0 && <details><summary className="cursor-pointer text-sm font-medium">Footnotes ({footnotes.length})</summary>

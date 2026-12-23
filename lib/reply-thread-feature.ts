@@ -26,3 +26,11 @@ export const reviewFiltersAvailable=cache(async(supabase:SupabaseClient)=>{
   const {data,error}=await supabase.rpc("review_filter_capability");
   return !error&&data===true;
 });
+/** Both the deployed reply capability and independently gated branch-aware Review are required. */
+export const replyBranchStatus=cache(async(supabase:SupabaseClient):Promise<"enabled"|"disabled"|"unavailable">=>{
+  if(!nestedRepliesEnabled())return "disabled";
+  const {data,error}=await supabase.rpc("reply_branch_capability");
+  if(error)return ["PGRST202","42883"].includes(error.code)?"disabled":"unavailable";
+  return data===true?"enabled":data===false?"disabled":"unavailable";
+});
+export const replyBranchesAvailable=cache(async(supabase:SupabaseClient)=>await replyBranchStatus(supabase)==="enabled");

@@ -1,0 +1,42 @@
+import assert from "node:assert/strict";
+import { dailyVerseSequence } from "../data/daily-verse-refs";
+import { dailyVerse, dailyVerseEpoch, dailyVersePath, dailyVerseReference, utcVerseDate } from "../lib/daily-verse";
+import { findCatalogBook, publicReferenceVerse } from "../lib/scripture";
+import { sitemapEntries } from "../lib/sitemap";
+
+const dayMs = 86_400_000;
+const epoch = Date.parse(dailyVerseEpoch + "T00:00:00Z");
+const later = new Date("2028-12-24T00:00:00Z");
+assert.equal(dailyVerseSequence.length, 64, "v1 sequence is fixed to preserve historical linked verses");
+assert.equal(new Set(dailyVerseSequence.map(ref => ref.join("."))).size, dailyVerseSequence.length);
+for (let i = 0; i < dailyVerseSequence.length; i++) {
+  const date = utcVerseDate(new Date(epoch + i * dayMs));
+  const repeat = utcVerseDate(new Date(epoch + (i + dailyVerseSequence.length) * dayMs));
+  const ref = dailyVerseSequence[i];
+  const book = findCatalogBook(ref[0])!;
+  assert.equal(book.work, i % 2 ? "nt" : "tanakh");
+  const source = publicReferenceVerse(book, ref[1], ref[2])!;
+  const result = dailyVerse(date, later);
+  assert.ok(result, date);
+  assert.equal(result.verse.osisId, source.osisId);
+  assert.equal(result.verse.original, source.original);
+  assert.equal(result.verse.translation, source.translation);
+  assert.ok(!source.omittedInBase);
+  assert.equal(result.datedPath, `${dailyVersePath}/${date}`);
+  assert.deepEqual(dailyVerseReference(repeat, later), ref);
+  assert.equal(result.path, `/read/${book.slug}/${ref[1]}/${ref[2]}`);
+  assert.ok(result.image.endsWith("/card.png"));
+  assert.ok(result.chapterPath.startsWith("/read/"));
+  assert.ok(!result.datedPath.includes("?"));
+}
+assert.deepEqual(dailyVerseReference("2026-12-22", new Date("2026-12-22T23:59:59.999Z")), dailyVerseSequence[0]);
+assert.equal(dailyVerseReference("2026-12-23", new Date("2026-12-22T23:59:59.999Z")), null);
+assert.deepEqual(dailyVerseReference("2026-12-23", new Date("2026-12-23T00:00:00Z")), dailyVerseSequence[1]);
+assert.equal(dailyVerseReference("2026-12-21", later), null);
+assert.ok(dailyVerseReference("2028-02-29", later));
+for (const value of ["2027-02-29","2027-02-30","2027-13-01","2027-1-01","2027-01-1","2027-01-01T00:00:00Z","2027-01-01/../../private","", "9999-12-31"])
+  assert.equal(dailyVerseReference(value, later), null, value);
+const pages = sitemapEntries("/sitemap-pages.xml");
+assert.equal(pages.filter(page => page.path === dailyVersePath).length, 1);
+assert.equal(pages.filter(page => page.path.startsWith(dailyVersePath + "/")).length, 0);
+console.log("Daily verse: stable 64-date rotation, UTF-8 source equality, UTC boundary, invalid/future dates, context links and sitemap passed.");

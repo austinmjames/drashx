@@ -1,0 +1,67 @@
+import assert from "node:assert/strict";
+import {createHmac,createHash} from "node:crypto";
+import {readFile,readdir} from "node:fs/promises";
+if(!process.env.DRASHX_PGLITE_MODULE)throw new Error("Set DRASHX_PGLITE_MODULE to isolated PGlite");
+const {PGlite}=await import(process.env.DRASHX_PGLITE_MODULE);
+const db=new PGlite();
+const [owner,member,recipient,other,blocked,unconfirmed,spare]=Array.from({length:7},(_,i)=>"41800000-0000-4000-8000-"+String(i+1).padStart(12,"0"));
+const ids=[owner,member,recipient,other,blocked,unconfirmed,spare];
+const q=async(sql,args=[]) => (await db.query(sql,args)).rows;
+const first=async(sql,args=[]) => (await q(sql,args))[0];
+const actor=async(id,fn)=>{await db.exec("begin");try{await db.exec(id?"set local role authenticated":"set local role anon");await q("select set_config('request.jwt.claim.sub',$1,true)",[id??""]);const result=await fn();await db.exec("commit");return result;}catch(error){await db.exec("rollback");throw error;}};
+const create=(id,project,level="custom",permissions=["add_replies"])=>actor(id,()=>first("select public.create_single_use_project_invite($1,$2,$3) ok",[project,level,permissions])).then(x=>x.ok);
+const outbox=(id,p)=>actor(id,()=>q("select * from public.my_single_use_project_invites($1)",[p]));
+const preview=(id,token)=>actor(id,()=>first("select public.preview_single_use_project_invite($1) data",[token])).then(x=>x.data);
+const redeem=(id,token,revision)=>actor(id,()=>first("select public.redeem_single_use_project_invite($1,$2) slug",[token,revision])).then(x=>x.slug);
+const membership=(p,id)=>first("select role,access_level,permissions from public.project_members where project_id=$1 and user_id=$2",[p,id]);
+try{
+ await db.exec(await readFile("supabase/tests/auth_stub.sql","utf8"));
+ await db.exec("alter table auth.users add column email text unique, add column email_confirmed_at timestamptz");
+ for(const f of (await readdir("supabase/migrations")).filter(x=>x.endsWith(".sql")).sort())await db.exec(await readFile("supabase/migrations/"+f,"utf8"));
+ for(let i=0;i<ids.length;i++){
+  const id=ids[i];await q("insert into auth.users(id,email,email_confirmed_at) values($1,$2,case when $3 then now() else null end)",[id,"fixture-"+i+"@example.invalid",id!==unconfirmed]);
+  await q("insert into public.legal_acceptances(user_id,slug,version) select $1,slug,version from public.legal_documents where requires_acceptance",[id]);
+ }
+ const p=(await first("insert into public.projects(slug,title,owner_id) values('single-fixture','Single fixture',$1) returning id",[owner])).id;
+ const p2=(await first("insert into public.projects(slug,title,owner_id) values('other-fixture','Other fixture',$1) returning id",[other])).id;
+ await q("insert into public.project_members(project_id,user_id,role) values($1,$2,'viewer')",[p,member]);
+ assert.equal(await create(owner,p),false);
+ await q("update private.project_invitation_controls set enabled=true,single_use_enabled=true,pending_access_enabled=true");
+ assert.equal(await create(other,p),false);assert.equal(await create(owner,p2),false);assert.equal(await create(owner,p,"owner",[]),false);assert.equal(await create(unconfirmed,p),false);
+ assert.equal(await create(owner,p),true);
+ const original=(await outbox(owner,p))[0];assert.match(original.token,/^[a-f0-9]{64}$/);
+ assert.equal(original.state,"pending");assert.deepEqual(original.permissions,["add_replies"]);
+ assert.deepEqual(await outbox(other,p),[]);assert.deepEqual(await outbox(member,p),[]);
+ await assert.rejects(outbox(null,p),{code:"42501"});
+ const row=await first("select nonce,encode(token_digest,'hex') digest from private.single_use_project_invites where id=$1",[original.id]);
+ const key=await first("select encode(secret,'hex') key from private.single_invite_key");
+ assert.equal(original.token,createHmac("sha256",Buffer.from(key.key,"hex")).update("drashx:single-invite:v1:"+row.nonce).digest("hex"),"RFC 2104 cross-check");
+ assert.equal(row.digest,createHash("sha256").update(original.token).digest("hex"));
+ assert.deepEqual((await q("select column_name from information_schema.columns where table_schema='private' and table_name='single_use_project_invites' and column_name='token'")),[]);
+ await assert.rejects(actor(member,()=>q("select * from private.single_invite_key")),{code:"42501"});
+ await assert.rejects(preview(null,original.token),{code:"42501"});
+ assert.equal(await preview(member,original.token),null);assert.equal(await redeem(member,original.token,0),null);assert.equal((await outbox(owner,p))[0].state,"pending");
+ assert.equal(await preview(unconfirmed,original.token),null);assert.equal(await redeem(unconfirmed,original.token,0),null);
+ await q("insert into private.user_blocks(blocker_id,blocked_id) values($1,$2)",[blocked,owner]);assert.equal(await preview(blocked,original.token),null);assert.equal(await redeem(blocked,original.token,0),null);
+ const before=await preview(recipient,original.token);assert.equal(before.project_title,"Single fixture");assert.equal(before.access_level,"custom");assert.equal(before.access_revision,0);assert(!Object.hasOwn(before,"token")&&!Object.hasOwn(before,"project_id"));
+ assert.equal((await actor(owner,()=>first("select public.change_pending_project_invite_access($1,'single',$2,0,'reply_only','{}') ok",[p,original.id]))).ok,true);
+ const revised=(await outbox(owner,p))[0];assert.equal(revised.token,original.token);assert.equal(String(revised.expires_at),String(original.expires_at));assert.equal(revised.access_revision,1);
+ assert.equal(await redeem(recipient,original.token,0),null);assert.equal(await membership(p,recipient),undefined);
+ assert.equal((await preview(recipient,original.token)).access_level,"reply_only");
+ assert.equal(await redeem(recipient,original.token,1),"single-fixture");assert.equal((await membership(p,recipient)).access_level,"reply_only");
+ assert.equal(await redeem(other,original.token,1),null);assert.equal(await preview(other,original.token),null);
+ assert.equal((await outbox(owner,p))[0].token,null);assert.equal((await outbox(owner,p))[0].state,"claimed");
+ assert.equal((await actor(owner,()=>first("select public.change_pending_project_invite_access($1,'single',$2,1,'admin','{}') ok",[p,original.id]))).ok,false);
+ assert(await create(owner,p,"read_only",[]));let second=(await outbox(owner,p))[0];
+ assert.notEqual(second.token,original.token);
+ assert((await actor(owner,()=>first("select public.revoke_single_use_project_invite($1,$2) ok",[p,second.id]))).ok);assert.equal(await redeem(other,second.token,0),null);assert.equal((await outbox(owner,p))[0].token,null);
+ assert(await create(owner,p,"read_only",[]));let expired=(await outbox(owner,p))[0];await q("update private.single_use_project_invites set expires_at=now()-interval '1 second' where id=$1",[expired.id]);assert.equal(await preview(other,expired.token),null);assert.equal(await redeem(other,expired.token,0),null);assert.equal((await outbox(owner,p))[0].state,"expired");
+ assert(await create(owner,p,"read_only",[]));const pending=(await outbox(owner,p))[0];
+ for(let n=0;n<10;n++)assert(await create(other,p2,"read_only",[]));
+ await assert.rejects(create(other,p2,"read_only",[]),{code:"54000"});
+ assert.equal((await outbox(other,p2)).filter(x=>x.state==="pending").length,10);
+ await q("update private.project_invitation_controls set single_use_enabled=false");assert.equal(await create(owner,p,"read_only",[]),false);
+ // Rollback doesn't strand legitimate links that were already issued.
+ assert.equal(await redeem(spare,pending.token,0),"single-fixture");assert.equal((await outbox(owner,p))[0].token,null);
+ console.log("Single-use link exact SQL: RFC 2104 HMAC, private key/digest, owner-gate, pending-only token, verified account/block/member, stale revision, one-use/replay, revoke/expiry and rollback PASS");
+}finally{await db.close();}

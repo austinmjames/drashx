@@ -48,6 +48,7 @@ const api=createServer(async(req,res)=>{
     case "legal_documents": return send(fixturePublication);
     case "legal_acceptances": return send(["terms","privacy","acceptable-use"].map(slug=>({slug,version:slug==="privacy"?notice.version:"2026-12-14.2"})));
     case "public_profile_drafts": return send(accounts[id]?[{religion:accounts[id],search_discoverable:false}]:[]);
+    case "project_credit_candidates": return send({enabled:false});
     case "project_members": return send(authorized?[{project_id:10,user_id:id,role}]:[]);
     case "projects": return send(authorized?[project]:[]);
     case "project_verse_numbering": {

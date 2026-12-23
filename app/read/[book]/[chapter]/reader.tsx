@@ -17,6 +17,7 @@ import { registerChapterDisplayOptions } from "@/app/components/reader-display-o
 import { PublicVerseTranslation } from "@/app/components/public-translation-choice";
 import { Skeleton } from "@/app/components/skeleton";
 import { useReaderPrefs } from "@/app/components/use-reader-prefs";
+import {OriginalSourceScope,OriginalSourceLabel,OriginalSourceVerse} from "@/app/components/public-original-source";
 import { OriginalWords, WordStudy } from "@/app/components/word-study";
 import type { ChapterPointer, ReaderChapter, VerseHighlight } from "@/lib/reader-types";
 
@@ -420,8 +421,8 @@ export function Reader({
           const chapterLabel = `${readerBookName(naming, chapter.slug, chapter.title)} ${displayChapters.length > 1 ? `${firstDisplayChapter}–${displayChapters.at(-1)}` : firstDisplayChapter}`;
           const showArticleActions = first ? hasIntroductions : Boolean(extra?.introductionPanel);
           return (
+          <OriginalSourceScope key={`${chapter.slug}-${chapter.chapter}`} book={chapter.slug} project={project} choices={chapter.publicOriginalChoices}>
           <section
-            key={`${chapter.slug}-${chapter.chapter}`}
             data-reader-chapter
             data-reader-key={key}
             data-slug={chapter.slug}
@@ -441,6 +442,7 @@ export function Reader({
                 {!project && first && <PublicChapterLinks chapter={chapter} naming={naming} />}
               </div>
               {alternate && <p className="mt-1 text-xs text-fg-secondary">{verseNumberingName(numbering)}</p>}
+              {prefs.show!=="translation"&&<OriginalSourceLabel/>}
             </header>
             {!showArticleActions && (first ? introduction : extra?.fallbackIntro)}
             {extra?.notice && <StatusNotice tone="warning">{extra.notice}</StatusNotice>}
@@ -467,17 +469,20 @@ export function Reader({
                     <VerseCard resumeAnchor={readerPositionAnchor(chapter.slug, chapter.chapter, verse.number)} passage={{ id: verse.osisId, book: chapter.slug, chapter: chapter.chapter, verse: verse.number, title: readerBookName(naming, chapter.slug, chapter.title) }} displayLabel={displayLabel} marked={marked} coverage={project?prefs.coverage:undefined} commentaryCount={coverageRow?.commentaryCount} translated={edited} permalink={!project && (verse.original.trim() || verse.translation.trim()) ? `${publicPassageHref(chapter.slug, chapter.chapter)}/${verse.number}` : undefined}>
                       {verse.parashah && <p className="mb-2 text-xs tracking-wide text-fg-secondary">Parashah · {verse.parashah}</p>}
                       <div className={`min-w-0 ${verseLayout}`}>
-                        {showOriginal && (verse.omittedInBase ? (
+                        {showOriginal && <OriginalSourceVerse texts={verse.publicOriginalTexts}>{verse.omittedInBase ? (
                           <p className="text-sm text-fg-secondary">Not in the base critical edition.</p>
                         ) : (
                           <OriginalWords
                             osisId={verse.osisId}
+                            book={chapter.slug}
+                            sourceLang={chapter.languageCode}
+                            project={project}
                             original={verse.original}
                             dir={chapter.direction}
                             lang={chapter.direction === "rtl" ? "he" : "grc"}
                             className={scriptClass}
                           />
-                        ))}
+                        )}</OriginalSourceVerse>}
                         {showEnglish && ((first?english:extra?.english)?.[verse.osisId] ?? <PublicVerseTranslation book={chapter.slug} project={project} alternatives={verse.publicTranslationTexts} choices={chapter.publicTranslationChoices}>
                           <p lang="en" className="scripture-en">{verse.translation}</p>
                         </PublicVerseTranslation>)}
@@ -488,6 +493,7 @@ export function Reader({
               })}
             </div>
           </section>
+          </OriginalSourceScope>
           );
         })}
         <div ref={bottomRef} className="h-px" aria-hidden />

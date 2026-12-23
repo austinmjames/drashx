@@ -69,6 +69,7 @@ export function StudioShell({ initial = null, reader, panels, project, projectId
   const mobile = useSyncExternalStore(subscribe, screen, desktop);
   const sheet = useRef<HTMLDialogElement>(null);
   const readerShell = useRef<HTMLDivElement>(null);
+  const focusedReviewTarget=useRef<string|null>(null);
   const sheetReturn = useRef<{ url: string; y: number; key?: string; top?: number; focus: HTMLElement | null } | null>(null);
   const releaseScroll = useRef<(() => void) | null>(null);
   useEffect(() => () => releaseScroll.current?.(), []);
@@ -149,20 +150,68 @@ export function StudioShell({ initial = null, reader, panels, project, projectId
     openPanel();
   }
 
+  const focusedInitialId=initial?.id;
   useEffect(() => {
-    if (!focusCommentary || !initial) return;
-    const frame = requestAnimationFrame(() => {
+    if (!focusCommentary || !focusedInitialId) {focusedReviewTarget.current=null;return;}
+    const key=`${focusedInitialId}:${focusCommentary}:${focusReply??""}`;
+    if(focusedReviewTarget.current===key)return;
+    let frame=0;
+    let stopped=false;
+    let focused:HTMLElement|null=null;
+    const deadline=performance.now()+1500;
+    const stop=()=>{
+      stopped=true;
+      focusedReviewTarget.current=key;
+      cancelAnimationFrame(frame);
+      document.removeEventListener("pointerdown",stop,true);
+      document.removeEventListener("keydown",stop,true);
+    };
+    // Explicit review navigation authorizes focusing its target, but any new
+    // user input ends the focus handoff immediately.
+    document.addEventListener("pointerdown",stop,true);
+    document.addEventListener("keydown",stop,true);
+    const advance=()=>{
+      if(stopped)return;
       const anchor = "commentary-"+focusCommentary;
       const target = mobile
         ? sheet.current?.querySelector<HTMLElement>(`[id="${anchor}"]`)
         : readerShell.current?.querySelector<HTMLElement>(`aside [id="${anchor}"]`);
-      if (!target) return;
-      if (mobile) openPanel();
-      if(focusReply){const thread=target.querySelector<HTMLDetailsElement>("details[data-commentary-thread]");const reply=thread?.querySelector<HTMLElement>(`[data-commentary-reply="${focusReply}"]`);if(thread&&reply){thread.open=true;reply.scrollIntoView({block:"center"});reply.focus({preventScroll:true});return;}}
-      target.scrollIntoView({block:"nearest"});
-    });
-    return () => cancelAnimationFrame(frame);
-  },[focusCommentary,focusReply,initial,mobile,openPanel]);
+      if(target){
+        if(mobile)openPanel();
+        if(!focusReply){target.scrollIntoView({block:"nearest"});stop();return;}
+        const thread=target.querySelector<HTMLDetailsElement>("details[data-commentary-thread]");
+        const reply=thread?.querySelector<HTMLElement>(`[data-commentary-reply="${focusReply}"]`);
+        if(thread&&reply){
+          const active=document.activeElement;
+          // Do not override focus already moved to another interactive element.
+          if(focused&&active!==focused&&active!==document.body&&active!==document.documentElement){stop();return;}
+          if(reply!==focused){
+            thread.open=true;
+            const archived=reply.closest<HTMLDetailsElement>("details[data-resolved-reply-branch]");
+            if(archived)archived.open=true;
+            reply.scrollIntoView({block:"center"});
+            reply.focus({preventScroll:true});
+            focused=reply;
+          }else if(active===document.body||active===document.documentElement){
+            // Route focus restoration may happen several frames after the
+            // reply is rendered, especially under streaming or CPU pressure.
+            reply.focus({preventScroll:true});
+          }
+        }
+      }
+      if(performance.now()<deadline)frame=requestAnimationFrame(advance);
+      else {
+        if(!focused&&target?.isConnected)target.scrollIntoView({block:"nearest"});
+        stop();
+      }
+    };
+    frame=requestAnimationFrame(advance);
+    return ()=>{
+      stopped=true;cancelAnimationFrame(frame);
+      document.removeEventListener("pointerdown",stop,true);
+      document.removeEventListener("keydown",stop,true);
+    };
+  },[focusCommentary,focusReply,focusedInitialId,mobile,openPanel]);
 
   useEffect(() => {
     if (!mobile && sheet.current?.open) sheet.current.close();
@@ -223,8 +272,8 @@ export function StudioShell({ initial = null, reader, panels, project, projectId
             <div className="sticky top-0 z-10 grid gap-0 bg-md-dialog px-3 py-2"><div className="flex items-center gap-2">
               <h2 id={title} data-studio-sheet-heading tabIndex={-1} autoFocus className="order-2 min-w-0 flex-1 inline-flex items-center gap-2 font-semibold outline-none">{titleContent}</h2>
               {reviewReturn?<GuardedWorkspaceLink href={reviewReturn} prefetch={false} aria-label="Return to review queue" title="Return to review queue" onNavigate={()=>sheet.current?.close()} className={`order-1 ${pageBackControlClass}`}><PageBackChevron/></GuardedWorkspaceLink>:<button type="button" aria-label="Back to reader" title="Back to reader" onClick={() => sheet.current?.close()} className={`order-1 ${pageBackControlClass}`}><PageBackChevron /></button>}
+              {projectIdentity&&<div data-studio-project-context className="order-3 shrink-0"><StudioProjectSwitcher compact/></div>}
               </div>
-              {projectIdentity&&<div data-studio-project-context className="ps-12 min-w-0"><StudioProjectSwitcher/></div>}
             </div>
             <div className="grid gap-2 px-3 pb-[max(1rem,env(safe-area-inset-bottom))]">{contents}</div>
           </div>}

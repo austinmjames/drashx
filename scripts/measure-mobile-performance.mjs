@@ -4,15 +4,20 @@ import assert from "node:assert/strict";
 import bundled from "@sparticuz/chromium";
 import { chromium } from "playwright-core";
 
-const origin = process.env.DRASHX_TEST_URL ?? "http://127.0.0.1:3218";
+import { localPerformanceOrigin, mobileBudgetFailures } from "./mobile-performance-budget.mjs";
+
+const origin = localPerformanceOrigin(process.env.DRASHX_TEST_URL ?? "http://127.0.0.1:3218");
 const repeat = Number(process.env.DRASHX_PERF_RUNS ?? 3);
+assert(Number.isInteger(repeat) && repeat >= 1 && repeat <= 10,"Use 1–10 independent runs per route.");
 const routes = [
-  ["/", "Read deeply"], ["/read/genesis/1", "Genesis 1"],
+  ["/", "Write Bible commentary beside the text."], ["/read/genesis/1", "Genesis 1"],
   ["/read/matthew/1", "Matthew 1"],
 ];
 const executablePath = process.env.CHROMIUM_PATH ?? await bundled.executablePath();
 
 const only = process.env.DRASHX_PERF_ROUTE;
+assert(!only || routes.some(([route]) => route === only),"Unknown performance route");
+let failed = false;
 for (const [route, heading] of routes.filter(([route]) => !only || route === only)) {
   for (let run = 1; run <= repeat; run++) {
     const browser = await chromium.launch({ executablePath, args: bundled.args });
@@ -21,6 +26,7 @@ for (const [route, heading] of routes.filter(([route]) => !only || route === onl
         viewport: { width: 390, height: 844 }, deviceScaleFactor: 2,
         isMobile: true, hasTouch: true,
       });
+      await page.route("**/*",r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
       const cdp = await page.context().newCDPSession(page);
       await cdp.send("Network.enable");
       await cdp.send("Network.setCacheDisabled", { cacheDisabled: true });
@@ -29,6 +35,10 @@ for (const [route, heading] of routes.filter(([route]) => !only || route === onl
       });
       await cdp.send("Emulation.setCPUThrottlingRate", { rate: 4 });
       const fonts = new Map();
+      let readerActionPosts = 0;
+      page.on("request", request => {
+        if (request.method() === "POST" && request.headers()["next-action"] && new URL(request.url()).pathname.startsWith("/read/")) readerActionPosts++;
+      });
       cdp.on("Network.responseReceived", (e) => {
         if (e.type === "Font") fonts.set(e.requestId, { path: new URL(e.response.url).pathname, bytes: 0 });
       });
@@ -43,6 +53,33 @@ for (const [route, heading] of routes.filter(([route]) => !only || route === onl
         let lastShift = 0;
         let cls = 0;
         const shifts = [];
+        const longTasks = [];
+        let firstInput = null;
+        const interactions = new Map();
+        const interactionEvents = [];
+        const animationFrames = [];
+        const localPath = value => {
+          if(!value)return "unknown";
+          try {const url=new URL(value,location.origin);return url.origin===location.origin?url.pathname:"external";}catch{return "unknown";}
+        };
+        const eventDetails=entry=>({name:entry.name,startMs:entry.startTime,durationMs:entry.duration,inputDelayMs:entry.processingStart-entry.startTime,processingMs:entry.processingEnd-entry.processingStart,interactionId:entry.interactionId??0});
+        const supported = PerformanceObserver.supportedEntryTypes;
+        if(supported.includes("first-input"))new PerformanceObserver(observer=>{
+          for(const entry of observer.getEntries()){firstInput=entry.duration;interactionEvents.push({...eventDetails(entry),entryType:"first-input"});}
+        }).observe({type:"first-input",buffered:true});
+        if(supported.includes("event"))new PerformanceObserver(observer=>{
+          for(const entry of observer.getEntries())if(entry.interactionId){interactions.set(entry.interactionId,Math.max(interactions.get(entry.interactionId)??0,entry.duration));interactionEvents.push({...eventDetails(entry),entryType:"event"});}
+        }).observe({type:"event",durationThreshold:16,buffered:true});
+        if(supported.includes("longtask"))new PerformanceObserver(observer=>{
+          for(const entry of observer.getEntries())longTasks.push({startMs:entry.startTime,durationMs:entry.duration,attribution:entry.attribution.map(a=>a.name)});
+        }).observe({type:"longtask",buffered:true});
+        if(supported.includes("long-animation-frame"))new PerformanceObserver(observer=>{
+          for(const frame of observer.getEntries())animationFrames.push({startMs:frame.startTime,durationMs:frame.duration,blockingMs:frame.blockingDuration,
+            firstInputMs:frame.firstUIEventTimestamp,scripts:frame.scripts.map(script=>({
+              path:localPath(script.sourceURL),functionName:script.sourceFunctionName||"",durationMs:script.duration,
+              forcedLayoutMs:script.forcedStyleAndLayoutDuration,invokerType:script.invokerType
+            }))});
+        }).observe({type:"long-animation-frame",buffered:true});
         new PerformanceObserver((observer) => {
           for (const entry of observer.getEntries()) {
             lcpMs = entry.startTime;
@@ -65,23 +102,38 @@ for (const [route, heading] of routes.filter(([route]) => !only || route === onl
             })) });
           }
         }).observe({ type: "layout-shift", buffered: true });
-        window.readDrashxPerf = () => ({ lcpMs, lcpElement, cls, shifts });
+        window.readDrashxPerf = () => ({ lcpMs, lcpElement, cls, shifts, longTasks, firstInput, interactionMs:firstInput===null?null:Math.max(firstInput,...interactions.values()), interactionCount:interactions.size, interactionEvents, animationFrames });
       });
       const response = await page.goto(origin + route, { waitUntil: "domcontentloaded" });
       assert.equal(response?.status(), 200, route);
+      assert.equal(new URL(page.url()).origin,origin,"Redirect outside local origin");
       await page.getByRole("heading", { level: 1 }).filter({ hasText: heading }).waitFor();
       // Use a fixed observation window to include streamed layout and font swaps.
       await page.waitForTimeout(4500);
+      // Observe a real, non-networking control after paint; this one scripted
+      // interaction is only a lab responsiveness proxy, never field INP.
+      const control = route === "/"
+        ? page.getByText("What is DrashX?",{exact:true})
+        : page.getByRole("combobox",{name:"Search DrashX",exact:true});
+      await control.tap();
+      await page.waitForTimeout(400);
       const sample = await page.evaluate(() => ({
+        navigation: (()=>{const n=performance.getEntriesByType("navigation")[0];return n?{responseStart:n.responseStart,responseEnd:n.responseEnd,domInteractive:n.domInteractive,encodedBodySize:n.encodedBodySize}:null;})(),
         ...window.readDrashxPerf(),
         fontPreloads: document.querySelectorAll('link[rel="preload"][as="font"]').length,
         overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth,
       }));
-      assert.ok(sample.lcpMs > 0, `LCP candidate missing: ${route}`);
-      assert.equal(sample.overflow, false, `Horizontal overflow: ${route}`);
-      console.log(JSON.stringify({ route, run, ...sample, fonts: [...fonts.values()] }));
+      const failures = mobileBudgetFailures(sample);
+      failed ||= failures.length > 0;
+      console.log(JSON.stringify({ route, run, ...sample, fonts: [...fonts.values()], readerActionPosts, failures,
+        interactionMetric:"single synthetic first-input / Event Timing proxy, not field INP" }));
+    } catch (error) {
+      failed = true;
+      console.error(JSON.stringify({route,run,error:String(error)}));
     } finally {
       await browser.close();
     }
   }
 }
+
+if (failed) process.exitCode = 1;

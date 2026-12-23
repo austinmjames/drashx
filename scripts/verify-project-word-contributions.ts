@@ -1,0 +1,14 @@
+import assert from "node:assert/strict";
+import {decodeProjectWordContributions,writingWords} from "@/lib/project-word-contributions";
+import {contributionShare} from "@/lib/project-member-contributions";
+const owner="23300000-0000-4000-8000-000000000001";
+const zero={commentary:0,articles:0,translations:0};
+const value={version:1,totals:{commentary:3,articles:7,translations:1},members:[{user_id:owner,commentary:3,articles:5,translations:1}],unassigned:{...zero,articles:2},other:zero,unmeasured_translations:1};
+const result=decodeProjectWordContributions(value);assert(result);
+assert.equal(writingWords(result.totals),10);assert.equal(contributionShare(writingWords(result.members.get(owner)!),writingWords(result.totals)),"80%");
+assert.equal(contributionShare(0,0),null);assert.equal(contributionShare(1,1000),"<1%");
+assert.equal(decodeProjectWordContributions({...value,totals:{...value.totals,articles:8}}),null);
+assert.equal(decodeProjectWordContributions({...value,members:[...value.members,...value.members]}),null);
+assert.equal(decodeProjectWordContributions({...value,unmeasured_translations:-1}),null);
+assert(decodeProjectWordContributions({...value,totals:zero,members:[],unassigned:zero,other:zero}));
+console.log("Project manuscript word shares: denominator consistency, missing/zero, duplicates and attribution PASS");

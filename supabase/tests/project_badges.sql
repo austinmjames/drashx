@@ -39,6 +39,21 @@ do $$ begin
   exception when check_violation then null; end;
 end $$;
 
+-- #415: new curated options and bounded Unicode storage, legacy letter restored.
+do $$ declare glyph text; begin
+  foreach glyph in array array['שָׁ','α','7','★','🔥','👩‍🔬','🇮🇱','&'] loop
+    update public.project_badges set shape='hexagon',fill='none',symbol='letter',ink='neon-pink',letter=glyph;
+    if (select letter from public.project_badges) is distinct from glyph then raise exception 'Custom glyph not stored'; end if;
+  end loop;
+  foreach glyph in array array['AB','🔥🔥','<','format'||chr(8238)] loop
+    begin
+      update public.project_badges set letter=glyph;
+      raise exception 'Unsupported custom glyph accepted: %',glyph;
+    exception when check_violation then null; end;
+  end loop;
+  update public.project_badges set shape='book',fill='gold',symbol='letter',ink='plum',letter='ש';
+end $$;
+
 do $$ declare member text; begin
   foreach member in array array[
     '11000000-0000-4000-8000-000000000002',

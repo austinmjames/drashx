@@ -1,0 +1,21 @@
+import {Suspense} from "react";
+import {Skeleton} from "@/app/components/skeleton";
+import {researchCatalog} from "@/lib/research-entity-catalog";
+import {entityIdFromSlug} from "@/lib/research-entities";
+import {mapPlaces,type MapRegion} from "@/lib/research-maps";
+import {historicalEvents,narrativeSections} from "@/lib/research-timelines";
+import {findCatalogBook} from "@/lib/scripture";
+import {loadAccountShell} from "@/lib/account-shell";
+import {readerBookName} from "@/lib/reader-names";
+import mapLand from "@/data/research/map-land.json";
+import {MapsTimelines} from "./workspace";
+export const metadata={title:"Biblical maps and timelines · DrashX",robots:{index:false,follow:false}};
+type Props={searchParams:Promise<{place?:string|string[];view?:string|string[]}>};
+async function Content({searchParams}:Props){
+ const [query,account]=await Promise.all([searchParams,loadAccountShell()]);
+ const {entities}=researchCatalog();const places=mapPlaces(entities);
+ const place=typeof query.place==="string"?entityIdFromSlug(query.place):null;
+ const refs=(ids:readonly string[])=>ids.flatMap(id=>{const [code,ch,verse]=id.split("."),book=findCatalogBook(code);return !book?[]:[{id,href:`/read/${book.slug}/${ch}?v=${verse}&resume=0`,label:`${readerBookName(account.readerNaming,book.slug,book.title)} ${ch}:${verse}`}];});
+ return <MapsTimelines key={JSON.stringify([query.view==="timeline"?"timeline":"map",place])} regions={mapLand.regions as MapRegion[]} places={places} initialPlace={place&&places.some(p=>p.id===place)?place:null} initialView={query.view==="timeline"?"timeline":"map"} events={historicalEvents.map(e=>({...e,refs:refs(e.refs)}))} narratives={narrativeSections.map(e=>({...e,refs:refs(e.refs)}))}/>;
+}
+export default function Page(props:Props){return <Suspense fallback={<main className="mx-auto grid w-full max-w-7xl gap-4 p-4" aria-busy="true"><Skeleton className="h-10 w-56"/><Skeleton className="h-96 w-full"/></main>}><Content {...props}/></Suspense>;}

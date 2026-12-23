@@ -1,0 +1,15 @@
+import assert from "node:assert/strict";
+import { localPerformanceOrigin, mobileBudgetFailures } from "./mobile-performance-budget.mjs";
+const pass={lcpMs:2499,cls:0.099,interactionMs:199,overflow:false};
+assert.deepEqual(mobileBudgetFailures(pass),[]);
+assert.equal(mobileBudgetFailures({...pass,lcpMs:2500}).length,1);
+assert.equal(mobileBudgetFailures({...pass,cls:0.1}).length,1);
+assert.equal(mobileBudgetFailures({...pass,interactionMs:200}).length,1);
+assert.equal(mobileBudgetFailures({...pass,interactionMs:null}).length,1);
+assert.equal(mobileBudgetFailures({...pass,interactionMs:NaN}).length,1);
+assert.equal(mobileBudgetFailures({...pass,lcpMs:0}).length,1);
+assert.equal(mobileBudgetFailures({...pass,overflow:true}).length,1);
+assert.equal(localPerformanceOrigin("http://127.0.0.1:3218"),"http://127.0.0.1:3218");
+assert.equal(localPerformanceOrigin("http://localhost:3218"),"http://localhost:3218");
+for(const url of ["https://drashx.com","http://localhost.evil.test","http://localhost@evil.test","http://localhost/foo","file://localhost/","http://localhost/?redirect=external"])assert.throws(()=>localPerformanceOrigin(url));
+console.log("Mobile budget enforces strict limits, missing measurements and loopback-only access.");

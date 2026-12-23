@@ -1,0 +1,11 @@
+import assert from "node:assert/strict";
+import {decodeUsernameStatus,usernameExplanation,usernameShape} from "../lib/username-status";
+const temporary={handle:"member-1234567890abcdef",has_claimed:false,pro:false,can_change:true,next_change_at:null};
+assert(usernameShape.test(temporary.handle));assert(usernameExplanation(decodeUsernameStatus(temporary)!).includes("first custom username is free"));
+assert(!decodeUsernameStatus({...temporary,handle:"bad name"}));assert(!decodeUsernameStatus({...temporary,can_change:false}));
+const free={handle:"my-custom-name",has_claimed:true,pro:false,can_change:false,next_change_at:"2027-04-21T07:00:00Z"};
+assert(usernameExplanation(decodeUsernameStatus(free)!).includes("require Pro"));
+assert(!decodeUsernameStatus({...free,can_change:true}));assert(!decodeUsernameStatus({...free,next_change_at:null}));
+assert(usernameExplanation(decodeUsernameStatus({...free,pro:true})!).includes("Apr 21, 2027"));
+assert(usernameExplanation(decodeUsernameStatus({...free,pro:true,can_change:true})!).includes("now"));
+console.log("Username status shape, free claim, Pro cooldown and honest eligibility messages PASS");

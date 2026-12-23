@@ -19,6 +19,9 @@ export type CommentaryDraft = {
 };
 
 const prefix = "drashx:commentary-draft:v1:";
+export const articleDraftPrefix="drashx:article-draft:v1:";
+export const translationDraftPrefix="drashx:translation-draft:v1:";
+export const sectionTranslationDraftPrefix="drashx:section-translation-draft:v1:";
 const maxBytes = 160_000;
 const maxAge = 24 * 60 * 60 * 1000;
 const positiveId = (value: number) => Number.isSafeInteger(value) && value > 0;
@@ -88,7 +91,7 @@ export function clearCommentaryDrafts(storage: Pick<Storage, "length" | "key" | 
   if (!storage) return;
   try {
     const keys = Array.from({ length: storage.length }, (_,index) => storage.key(index));
-    for (const key of keys) if (key?.startsWith(prefix)) storage.removeItem(key);
+    for (const key of keys) if (key?.startsWith(prefix)||key?.startsWith(articleDraftPrefix)||key?.startsWith(translationDraftPrefix)||key?.startsWith(sectionTranslationDraftPrefix)) storage.removeItem(key);
   } catch { /* Logging out does not depend on local storage. */ }
 }
 

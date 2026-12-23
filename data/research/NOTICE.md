@@ -1,0 +1,19 @@
+# People and places adapted catalog (DrashX)
+
+## Source and license
+
+- STEP Bible TIPNR — Translators Individualised Proper Names with all References. Data created by STEPBible.org based on work at Tyndale House Cambridge. CC BY 4.0 ([license](https://creativecommons.org/licenses/by/4.0/), [pinned original file](https://github.com/STEPBible/STEPBible-Data/blob/5de0a47f35f0fc13dfe1430d104e5db8a4285f9c/Proper%20Nouns/TIPNR%20-%20Translators%20Individualised%20Proper%20Names%20with%20all%20References%20-%20STEPBible.org%20CC%20BY.txt)). The file's opening notice requests using its central source rather than reposting the raw file; this repository contains only a transformed subset.
+- OpenBible.info Bible Geocoding Data, CC BY 4.0 ([pinned readme and license](https://github.com/openbibleinfo/Bible-Geocoding-Data/blob/7eb18a5ee62f27b9b93bd6689ea272d76dd23b8f/readme.md)). The separate OpenStreetMap geometry and photographs have separate terms and are **not included**.
+- The eligible modern point coordinates are specifically identified in that dataset as Wikidata values. Wikidata structured data is [CC0](https://www.wikidata.org/wiki/Wikidata:Licensing); the derived geographic crosswalk remains attributed to OpenBible.info. No external map tiles, geometry or imagery are used.
+
+## Exact sources and transformations
+
+The generated catalog uses STEP commit 5de0a47f35f0fc13dfe1430d104e5db8a4285f9c and OpenBible commit 7eb18a5ee62f27b9b93bd6689ea272d76dd23b8f. The complete-download hashes are pinned by scripts/import-research-entities.ts. The script reads pinned local source files tipnr.txt, ancient.jsonl, modern.jsonl and geo-source.jsonl; it performs no network requests or hosted mutations. The exact public URLs are in the source credits and the appropriate OpenBible data directory.
+
+Adaptation: structured PERSON(s)/PLACE records only; stable IDs derived from exact source keys; name/variant and original-language-form extraction; source-recorded verse references mapped using existing English-to-canonical numbering and exact bundled non-omitted anchors; deduplicated references sorted in the application's canonical order. Unmapped anchors are reported separately rather than guessed. Ten ambiguous PLACE+PERSON records, unrelated OTHER records, private-marked tail, freeform articles/brief prose, family assertions, Google Maps and PalOpenMaps links, and LXX-only rows are omitted. Source metadata is not a claim that each identification is historically certain or that an exact name occurs in every text edition.
+
+Geography: use the explicit OpenBible STEP-ID crosswalk and the source's exact OpenBible-name hint plus exact source name/reference identity; no fuzzy match on names. Allow only unique supported ancient record identifications. Keep all eligible modern candidate points only when the OpenBible resolution and modern point coordinates agree and the coordinates are explicitly identified as Wikidata structured data. Coordinates denote possible modern locations, not exact ancient borders or certainty. No OSM-derived geometry, images, or other coordinate sources are copied.
+
+Output: 3,129 people/group records, 996 places, 29,781 verified canonical verse anchors, 87 unlinked source references, 805 place evidence links, and 490 places with at least one eligible coordinate point. These counts describe the transformed catalog at the pinned versions, not an independent historical census.
+
+Reproduce locally: npm exec -- tsx scripts/import-research-entities.ts /absolute/path/to/source-files. This rewrites entities.json.gz deterministically. Source hashes and output identities are checked in tests.

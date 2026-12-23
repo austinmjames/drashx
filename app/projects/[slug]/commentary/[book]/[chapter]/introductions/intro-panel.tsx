@@ -5,6 +5,7 @@ import { ArrowDown, ArrowUp, Ellipsis, FilePenLine, Pencil, Trash2 } from "lucid
 import { useEffect, useId, useRef, useState, useTransition, type KeyboardEvent, type MouseEvent } from "react";
 import { useRouter } from "next/navigation";
 import { accountSecondaryButtonClass } from "@/app/components/account-fields";
+import { useActionConfirmation } from "@/app/components/action-confirmation";
 import { StatusNotice } from "@/app/components/status-notice";
 import { showActionToast } from "@/app/components/action-toast";
 import type { IntroductionTab } from "@/lib/introduction-scope";
@@ -16,7 +17,7 @@ const arrowClass="inline-flex size-11 items-center justify-center rounded-full f
 const menuItem="inline-flex min-h-11 items-center gap-2 rounded-xl px-3 text-start text-sm font-medium hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring disabled:cursor-wait disabled:opacity-45";
 
 function ArticleOptions({title, href, pending, onNavigate, onDelete}: {
-  title:string; href:string; pending:boolean; onNavigate?:()=>void; onDelete:()=>void;
+  title:string; href:string; pending:boolean; onNavigate?:()=>void; onDelete:(trigger:HTMLButtonElement|null)=>void;
 }) {
   const id=useId();
   const [open,setOpen]=useState(false);
@@ -58,7 +59,7 @@ function ArticleOptions({title, href, pending, onNavigate, onDelete}: {
         <Pencil aria-hidden="true" className="size-4 shrink-0"/> Edit article
       </Link>
       <button type="button" className={menuItem} disabled={pending} aria-label={`Delete ${title}`}
-        onClick={()=>{setOpen(false);trigger.current?.focus();onDelete();}}>
+        onClick={()=>{setOpen(false);trigger.current?.focus();onDelete(trigger.current);}}>
         <Trash2 aria-hidden="true" className="size-4 shrink-0"/> Delete article
       </button>
     </div>}
@@ -74,6 +75,7 @@ export function IntroPanel({ tabs, current, onSelect, onNavigate, canEdit, move,
   const [pending,start]=useTransition();
   const [operation,setOperation]=useState<{id:number;kind:"move";direction:-1|1}|{id:number;kind:"delete"}|null>(null);
   const running=useRef(false);
+  const {confirm,confirmationDialog}=useActionConfirmation();
   const [error,setError]=useState("");
   const active=tabs.findIndex(t=>t.kind===current||t.choices.some(c=>c.key===current));
   const index=active<0?0:active;
@@ -102,9 +104,10 @@ export function IntroPanel({ tabs, current, onSelect, onNavigate, canEdit, move,
       finally{running.current=false;setOperation(null);}
     });
   }
-  function erase(id:number){
-    if(pending||running.current||!window.confirm("Delete this article and its private notes?"))return;
+  async function erase(id:number,title:string,trigger:HTMLElement|null){
+    if(pending||running.current)return;
     running.current=true;
+    if(!await confirm({title:"Delete this article?",description:`“${title}” and its private notes will be permanently deleted. You cannot undo this action.`,action:"Delete article",destructive:true},trigger)){running.current=false;return;}
     setOperation({id,kind:"delete"});
     setError("");
     start(async()=>{
@@ -143,7 +146,7 @@ export function IntroPanel({ tabs, current, onSelect, onNavigate, canEdit, move,
                 <div className="flex shrink-0 items-center">
                   {i>0&&<button type="button" className={arrowClass} disabled={pending} aria-busy={operation?.kind==="move"&&operation.id===item.id&&operation.direction===-1||undefined} title="Move up" aria-label={`Move ${item.title} up`} onClick={event=>reorder(event,item.id,-1)}><ArrowUp className="size-4" aria-hidden="true"/></button>}
                   {i<group.articles.length-1&&<button type="button" className={arrowClass} disabled={pending} aria-busy={operation?.kind==="move"&&operation.id===item.id&&operation.direction===1||undefined} title="Move down" aria-label={`Move ${item.title} down`} onClick={event=>reorder(event,item.id,1)}><ArrowDown className="size-4" aria-hidden="true"/></button>}
-                  <ArticleOptions title={item.title} href={item.href} pending={pending} onNavigate={onNavigate} onDelete={()=>erase(item.id)}/>
+                  <ArticleOptions title={item.title} href={item.href} pending={pending} onNavigate={onNavigate} onDelete={trigger=>void erase(item.id,item.title,trigger)}/>
                 </div>}
               <details className="w-full min-w-0 px-1 pb-2">
                 <summary className="min-h-11 cursor-pointer py-3 text-sm text-fg-secondary-elevated">Preview</summary>
@@ -154,5 +157,6 @@ export function IntroPanel({ tabs, current, onSelect, onNavigate, canEdit, move,
           </ol>}
       </section>)}
     </section>
+    {confirmationDialog}
   </div>;
 }

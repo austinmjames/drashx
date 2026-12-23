@@ -49,6 +49,7 @@ const api=createServer(async(req,res)=>{
     case "legal_documents": return send(fixturePublication);
     case "legal_acceptances": return send(["terms","privacy","acceptable-use"].map(slug=>({slug,version:slug==="privacy"?"2026-12-20.1":"2026-12-14.2"})));
     case "public_profile_drafts": return send(accounts[id]?[{public_name:"Fixture Author",handle:null,bio:"",status:"",religion:accounts[id],show_religion:false,denomination:"",show_denomination:false,interests:[],primary_language:"",published:false,publication_consent_at:null,author_url:"",organization_name:"",organization_url:"",project_titles:[],show_projects:false,image_data:null,search_discoverable:false,updated_at:"2026-01-01T00:00:00Z"}]:[]);
+    case "project_credit_candidates": return send({enabled:false});
     case "project_members": return send(authorized?[{project_id:10,user_id:id,role}]:[]);
     case "projects": return send(authorized?[project]:[]);
     case "project_verse_numbering": {
@@ -190,8 +191,7 @@ try{
     const list=p.getByRole("list",{name:"Credits in print order"});
     const last=list.locator("li").last();await last.getByRole("textbox",{name:"Name",exact:true}).fill("Sample editor");
     const role=last.getByRole("combobox",{name:/Credit .* role/});
-    await role.click();await p.getByRole("listbox",{name:/Credit .* role/}).getByRole("option",{name:"Other",exact:true}).click();
-    await last.getByRole("textbox",{name:"Custom role",exact:true}).fill("Researcher");
+    await role.fill("Researcher");await role.press("Enter");
     // A fresh fixture may include a legacy blank credit; remove only incomplete rows.
     for(const row of await list.locator("li").all())if(!(await row.getByRole("textbox",{name:"Name",exact:true}).inputValue()))await row.getByRole("button",{name:/Remove credit/}).click();
     let options;await p.route("**/export/pdf",async r=>{options=r.request().postDataJSON().options;await r.fulfill({status:200,contentType:"application/json",body:JSON.stringify({pageCount:1})});});
@@ -345,7 +345,7 @@ try{
   assert.equal(await p.getByRole("combobox",{name:"Filter available articles"}).count(),1);
   await p.getByText("Text settings",{exact:true}).click();assert.equal(await p.getByRole("combobox",{name:"Verse numbering"}).count(),1);
   await p.getByText("Book Layout",{exact:true}).click();assert.equal(await p.getByRole("combobox",{name:"Trim size"}).count(),1);
-  await p.getByText("Credits",{exact:true}).click();await p.getByRole("button",{name:"Add Credit",exact:true}).click();const firstRole=p.getByRole("list",{name:"Credits in print order"}).getByRole("combobox",{name:/Credit .* role/}).first();await firstRole.click();await p.getByRole("listbox",{name:/Credit .* role/}).getByRole("option",{name:"Other",exact:true}).click();
+  await p.getByText("Credits",{exact:true}).click();await p.getByRole("button",{name:"Add Credit",exact:true}).click();const firstRole=p.getByRole("list",{name:"Credits in print order"}).getByRole("combobox",{name:/Credit .* role/}).first();await firstRole.click();await p.getByRole("listbox",{name:/Credit .* role/}).getByRole("option",{name:"Contributor",exact:true}).click();
   await p.goto(base+"/projects/search-fixture/commentary/joel/3");await p.getByRole("button",{name:/Open commentary for/}).first().click();
   await p.getByRole("button",{name:"Add commentary",exact:true}).filter({visible:true}).first().click();
   const advanced=p.getByText("Advanced",{exact:true}).filter({visible:true});if(await advanced.count()){await advanced.click();await selectMenu(p,p,"Type","Callout","callout");assert.equal(await p.locator('select[name="style"]').inputValue(),"callout");}

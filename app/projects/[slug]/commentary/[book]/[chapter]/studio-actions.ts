@@ -4,6 +4,7 @@ import { parseMentionTargets, mentionsInBody, validReviewId } from "@/lib/person
 import { parseArticleReference } from "@/lib/article-reference";
 import type { CommentaryNode } from "@/lib/commentary-document";
 import { parseCommentaryPlacement } from "@/lib/commentary-placement";
+import {translationDraftAvailable} from "@/lib/translation-draft-feature";
 import { parseProjectTranslationBase } from "@/lib/project-translation-base";
 
 import { revalidatePath } from "next/cache";
@@ -39,6 +40,16 @@ export async function mutateStudio(route: CommentaryRoute, form: FormData): Prom
     return canReorderProjectCommentary(access, (data ?? []).map(row => row.author_id), user.id);
   }
 
+  async function saveTranslation(body:string|null,notes:ReturnType<typeof studioFootnotes>){
+    const args={p_project:project.id,p_book:catalog.slug,p_chapter:number,p_verse:verseId,p_body:body,p_notes:notes,p_edition:translationBase??null};
+    const enabled=await translationDraftAvailable(supabase);
+    if(enabled||form.has("translationRevision")||form.has("translationExpectedNotes")){
+      const token=field("translationRevision"),expected=studioFootnotes(form.get("translationExpectedNotes"));
+      if(!enabled||!translationBase||!expected||!token||(token!=="absent"&&(!Number.isFinite(Date.parse(token))||token.length>128)))return {error:{code:"40001"}};
+      return supabase.rpc("studio_save_translation_checked",{...args,p_expected_updated_at:token==="absent"?null:token,p_expected_notes:expected.sort((a,b)=>a.sort_order-b.sort_order)});
+    }
+    return supabase.rpc("studio_save_translation_exact",args);
+  }
   let commentaryId: number | undefined;
   let failed = false;
   let message = "";
@@ -128,11 +139,8 @@ export async function mutateStudio(route: CommentaryRoute, form: FormData): Prom
     message = "Commentary deleted.";
   } else if (op === "reset-translation") {
     if (!access.allows("edit_translation")) return error("You do not have access to edit the translation.");
-    const outcome = await supabase.rpc("studio_save_translation_exact", {
-      p_project: project.id, p_book: catalog.slug, p_chapter: number, p_verse: verseId,
-      p_body: null, p_notes: [], p_edition: translationBase ?? null,
-    });
-    if (outcome.error?.code === "40001") return error("The base translation changed. Reopen the editor and try again.");
+    const outcome = await saveTranslation(null,[]);
+    if (outcome.error?.code === "40001") return error(form.has("translationRevision")?"The translation or source edition changed. Reopen the editor before resetting.":"The base translation changed. Reopen the editor and try again.");
     failed = Boolean(outcome.error);
     message = "Translation reset to base English.";
   } else if (op === "translation" || op === "commentary") {
@@ -142,9 +150,8 @@ export async function mutateStudio(route: CommentaryRoute, form: FormData): Prom
       if (!access.allows("edit_translation")) return error("You do not have access to edit the translation.");
       const body = field("translation");
       if (!body || body.length > 20000) return error("Enter English text of up to 20,000 characters.");
-      const args = { p_project: project.id, p_book: catalog.slug, p_chapter: number, p_verse: verseId, p_body: body, p_notes: footnotes };
-      const outcome = await supabase.rpc("studio_save_translation_exact", {...args,p_edition:translationBase ?? null});
-      if (outcome.error?.code === "40001") return error("The base translation changed. Copy your draft, then reopen the editor.");
+      const outcome = await saveTranslation(body,footnotes);
+      if (outcome.error?.code === "40001") return error(form.has("translationRevision")?"The translation or source edition changed. Your draft remains in the editor; reopen to review it.":"The base translation changed. Copy your draft, then reopen the editor.");
       failed = Boolean(outcome.error);
       message = "Translation saved.";
     } else {

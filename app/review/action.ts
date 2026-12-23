@@ -2,7 +2,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { currentUser } from "@/lib/supabase/server";
-import { nestedRepliesAvailable, reviewFiltersAvailable } from "@/lib/reply-thread-feature";
+import { nestedRepliesAvailable, reviewFiltersAvailable,replyBranchStatus } from "@/lib/reply-thread-feature";
 import { managerContext,managerDiscussionHref } from "@/app/projects/[slug]/articles/manager-data";
 import { parseReviewQuery,reviewSource,reviewFilterStatus, reviewHref, reviewTargetHref, validReviewId } from "@/lib/personal-review";
 
@@ -19,7 +19,9 @@ export async function openReviewReply(form:FormData){
   if(!source||!await nestedRepliesAvailable(supabase))return unavailable();
   const filtered=form.has("reviewFiltered");
   if(filtered&&!await reviewFiltersAvailable(supabase))return unavailable();
-  const {data,error}=filtered?await supabase.rpc("open_review_filtered_reply",{p_kind:source,p_reply:reply,p_project:id,p_mode:back.mode,p_status:reviewFilterStatus(back),p_author:back.user??null}):await supabase.rpc("open_review_activity",{p_kind:source,p_reply:reply,p_project:id});
+  const branchStatus=await replyBranchStatus(supabase),branch=branchStatus==="enabled";
+  if(branchStatus==="unavailable"||(branch&&!filtered))return unavailable();
+  const {data,error}=filtered?await supabase.rpc(branch?"open_review_branch_reply":"open_review_filtered_reply",{p_kind:source,p_reply:reply,p_project:id,p_mode:back.mode,p_status:reviewFilterStatus(back),p_author:back.user??null}):await supabase.rpc("open_review_activity",{p_kind:source,p_reply:reply,p_project:id});
   const target=Array.isArray(data)?data[0]:null;
   if(error||!target||target.project_slug!==back.project||target.source_kind!==source||validReviewId(target.reply_id)!==reply)return unavailable();
   revalidatePath("/review");

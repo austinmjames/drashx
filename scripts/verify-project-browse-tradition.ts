@@ -1,0 +1,10 @@
+import assert from "node:assert/strict";
+import { parseBrowseTradition,preferredBrowseTradition } from "../lib/project-browse-tradition";
+assert.equal(preferredBrowseTradition("christianity","jewish"),"christianity");
+assert.equal(preferredBrowseTradition("judaism","christian"),"judaism");
+assert.equal(preferredBrowseTradition(null,"jewish"),"judaism");
+assert.equal(preferredBrowseTradition(undefined,"christian"),"christianity");
+assert.equal(preferredBrowseTradition(null,"neutral"),null);
+assert.equal(parseBrowseTradition("Judaism"),null);
+assert.equal(parseBrowseTradition("__proto__"),null);
+console.log("Project browse religion precedence and strict preference validation passed.");

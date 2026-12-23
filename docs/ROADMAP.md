@@ -50,7 +50,7 @@
 [3][p3] [In Progress] #031 (x1): Talmud-style sections of any depth
 [4][p2] [Planned] #011 (x1): Meet mobile Core Web Vitals budgets
 [5][p2] [In Progress] #028 (x1): Free and Pro tiers and pricing page
-[5][p2] [Planned] #032 (x1): Pro subscription billed per project
+[5][p2] [Planned] #032 (x1): Pro subscription billed per author
 [5][p3] [Backlog] #071 (x1): Public feed of 2nd Opinion posts
 [5][p3] [Backlog] #072 (x1): Request 2nd Opinion with a daily cap
 [5][p3] [Backlog] #073 (x1): Lock consecutive 2nd Opinion replies
@@ -106,3 +106,5 @@ SHIPPED:
 [1][p2] [Done:2026-12-15] #088 (x1): Switch between the public reader and a project while keeping the passage
 [2][p2] [Done:2026-12-15] #089 (x1): Separate private account settings from the public profile
 [2][p2] [Done:2026-12-15] #090 (x1): Readable status notices with labeled icons across the app
+
+- #452 Site-wide performance audit: route/interaction performance baseline and release regression checks, cross-reference #55/#446/#436.

@@ -5,7 +5,7 @@ export type ReviewSource = "commentary"|"article";
 export function reviewSource(raw:unknown):ReviewSource|null{return raw==="commentary"||raw==="article"?raw:null;}
 export type ReviewQuery = {mode:ReviewMode;project?:string;before?:string;beforeId?:number;beforeKind?:ReviewSource;status?:ReviewStatus;user?:string};
 export type ReviewRow = {reply_id:number;project_id:number;project_slug:string;project_title:string;book_slug:string;book_title:string;chapter_number:number;verse_number:number;commentary_id:number;commentary_title:string;reply_author_id:string;reply_snippet:string;created_at:string;edited_at:string|null;resolved_at:string|null;read_at:string|null;unresolved_on_mine:boolean;mentioned:boolean;can_resolve:boolean};
-export type MentionTarget = {user_id:string;label:string};
+export type MentionTarget = {user_id:string;label:string;display_name?:string;avatar_style?:import("./avatar-selection").AvatarSelection|null};
 export type ReviewSummary = {unresolved:number;mentions:number;unread:number;attention:number};
 const slug=/^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const uuid=/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/;
@@ -24,7 +24,7 @@ export function reviewAuthorOptions(raw:unknown):{value:string;label:string}[]|n
  if(!Array.isArray(raw))return null;const out:{value:string;label:string}[]=[];const seen=new Set<string>();
  for(const value of raw){if(!value||typeof value!=="object")return null;const row=value as Record<string,unknown>;
   if(typeof row.user_id!=="string"||!uuid.test(row.user_id)||seen.has(row.user_id)||typeof row.label!=="string"||row.label.length<1||row.label.length>120||/[\u0000-\u001f\u007f]/.test(row.label))return null;
-  seen.add(row.user_id);out.push({value:row.user_id,label:row.label});
+  seen.add(row.user_id);out.push({value:row.user_id,label:/^Collaborator · [0-9a-f]{8}$/i.test(row.label)?"Former collaborator":row.label});
  }return out;
 }
 export function reviewAnchor(anchor:number,kind:ReviewSource="commentary"){return kind==="article"?`review-article-reply-${anchor}`:`review-reply-${anchor}`;}
@@ -57,4 +57,4 @@ export function parseMentionTargets(raw:unknown):MentionTarget[]|null {
 }
 export function mentionsInBody(body:string,targets:readonly MentionTarget[]) {return targets.filter(t=>body.includes(t.label));}
 export function activeMentionQuery(body:string,caret:number){const prefix=body.slice(0,Math.max(0,Math.min(caret,body.length)));const match=/(?:^|\s)(@[^\s@]{0,79})$/.exec(prefix);return match?{query:match[1],start:prefix.length-match[1].length,end:prefix.length}:null;}
-export function mentionChoices(candidates:readonly MentionTarget[],query:string){const needle=query.toLocaleLowerCase("en-US");return candidates.filter(c=>c.label.toLocaleLowerCase("en-US").includes(needle)).slice(0,5);}
+export function mentionChoices(candidates:readonly MentionTarget[],query:string){const needle=query.toLocaleLowerCase("en-US");return candidates.filter(c=>c.label.toLocaleLowerCase("en-US").includes(needle)||!!c.display_name?.toLocaleLowerCase("en-US").includes(needle.replace(/^@/,""))).slice(0,5);}

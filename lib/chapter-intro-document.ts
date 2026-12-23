@@ -1,3 +1,4 @@
+import { ARTICLE_DOCUMENT_BYTES,PRO_ARTICLE_LIMIT,articleCharacterCount } from "./article-length";
 import { footnoteLimit, footnoteNode, readFootnoteBody } from "./manuscript-footnotes";
 
 export type IntroNode = {
@@ -11,8 +12,12 @@ export type IntroNode = {
 const blocks = ["paragraph", "heading", "bulletList", "orderedList"] as const;
 const marks = new Set(["bold", "italic", "underline"]);
 
-export function normalizeIntroDocument(raw: string): { document: IntroNode; body: string } | null {
-  if (raw.length > 150_000) return null;
+export type IntroDocumentResult={ok:true;document:IntroNode;body:string;count:number}|{ok:false;reason:"payload"|"invalid"|"empty"|"length"};
+export function introDocumentText(n:IntroNode):string {
+ return n.type==="text"?n.text??"":n.type==="hardBreak"?"\n":(n.content??[]).map(introDocumentText).join(n.type==="paragraph"||n.type==="heading"?"":"\n");
+}
+function inspectIntroDocumentInternal(raw: string, allowDraft=false):IntroDocumentResult {
+  if (raw.length > ARTICLE_DOCUMENT_BYTES||new TextEncoder().encode(raw).byteLength>ARTICLE_DOCUMENT_BYTES) return {ok:false,reason:"payload"};
   let count = 0;
   let noteNumber = 0;
   function read(input: unknown, parent: string, depth = 0): IntroNode {
@@ -41,13 +46,22 @@ export function normalizeIntroDocument(raw: string): { document: IntroNode; body
     } : undefined;
     return {type:node.type,...(attrs ? {attrs}:{}),...(children.length ? {content:children}:{})};
   }
-  const plain = (n: IntroNode): string => n.type === "text" ? n.text ?? "" : n.type === "hardBreak" ? "\n" :
-    (n.content ?? []).map(plain).join(n.type === "paragraph" || n.type === "heading" ? "" : "\n");
   try {
     const document = read(JSON.parse(raw), "");
-    const body = plain(document).trim();
-    return body && body.length <= 20_000 ? {document,body}:null;
-  } catch { return null; }
+    const body = introDocumentText(document).trim();
+    const count=articleCharacterCount(body);
+    if(!allowDraft&&!count)return {ok:false,reason:"empty"};
+    if(!allowDraft&&count>PRO_ARTICLE_LIMIT)return {ok:false,reason:"length"};
+    return {ok:true,document,body,count};
+  } catch { return {ok:false,reason:"invalid"}; }
+}
+export function inspectIntroDocument(raw:string):IntroDocumentResult{return inspectIntroDocumentInternal(raw);}
+/** A local draft may temporarily be empty or exceed the current plan. Keep
+ * the same structural/payload/footnote safety checks; never use this for saves. */
+export function inspectIntroDraftDocument(raw:string):IntroDocumentResult{return inspectIntroDocumentInternal(raw,true);}
+export function normalizeIntroDocument(raw:string):{document:IntroNode;body:string}|null{
+ const result=inspectIntroDocument(raw);
+ return result.ok?{document:result.document,body:result.body}:null;
 }
 
 export function introFootnotes(document?: IntroNode | null) {

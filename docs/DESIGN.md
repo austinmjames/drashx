@@ -115,3 +115,5 @@ Do not duplicate fixes; assign a single owner and cross-link dependencies. Urgen
 - External reference: [Material 3 component catalog](https://m3.material.io/components/), [Material 3 adaptive desktop](https://m3.material.io/foundations/desktop/components), [navigation bar](https://m3.material.io/components/navigation-bar/guidelines), [bottom sheets](https://m3.material.io/components/bottom-sheets/guidelines), [accessibility and structure](https://m3.material.io/foundations/designing/structure), [WCAG 2.2](https://www.w3.org/TR/WCAG22/). DrashX intentionally adopts a stronger practical touch-target standard than the WCAG AA minimum.
 
 Each reader coverage rail offers a **Default** setting: muted blue for commentary and muted gray for edited translations, automatically adapted to Light, Dark, or System. Keep user-picked alternatives and independent visibility switches.
+
+**Review view and filters (#453):** preserve one primary segmented view group. Use a secondary Show resolved switch and aligned collaborator select, with immediate pending feedback; no nested/stacked segmented groups. Main labels remain truthful when resolved replies are included.

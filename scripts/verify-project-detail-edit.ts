@@ -1,0 +1,10 @@
+import assert from "node:assert/strict";
+import { normalizeProjectDetail } from "../lib/project-detail-edit";
+assert.equal(normalizeProjectDetail("title","  Project title  "),"Project title");
+assert.equal(normalizeProjectDetail("title",""),null);
+assert.equal(normalizeProjectDetail("title","Multi\nline"),null);
+assert.equal(normalizeProjectDetail("title","א".repeat(201)),null);
+assert.equal(normalizeProjectDetail("description",""),"");
+assert.equal(normalizeProjectDetail("description","  First\nSecond  "),"First\nSecond");
+assert.equal(normalizeProjectDetail("description","x".repeat(10001)),null);
+console.log("Project details: safe single-line title and preserved About paragraphs PASS");

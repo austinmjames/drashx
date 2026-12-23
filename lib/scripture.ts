@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { bundledOriginalEditions } from "@/lib/bundled-original-editions";
 import { bundledEdition } from "@/lib/bundled-translation-editions";
 import { standardTranslationSlug } from "@/lib/project-translation-base";
 import { PARASHOT } from "@/data/parashot";
@@ -8,6 +9,7 @@ import type { PickerDivision, ReaderChapter, ReaderVerse } from "@/lib/reader-ty
 import { isTranslationSlug, type PublicTranslationChoice } from "@/lib/public-translation-choice";
 import { supabaseEnv } from "@/lib/supabase/env";
 import { libraryPickerGroups, neighborBookSlug } from "@/lib/library";
+import { canSearchScripture, normalizeScriptureQuery, scriptureSearchLanguage, scripturePageSize, type ScriptureCorpus, type ScriptureSearchFilter } from "@/lib/scripture-search";
 import { READER_DIVISIONS } from "@/scripts/catalog";
 import type { BookFile, CatalogBook, TextCatalog } from "@/scripts/text-types";
 
@@ -48,33 +50,48 @@ export function publicReferenceVerse(book: CatalogBook, chapter: number, verse: 
     : null;
 }
 
-const searchableText = (value: string) => value.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().replace(/\s+/g," ").trim();
-
-const verseSearchCache = new Map<string,{normalized:string;detail:string;chapter:number;verse:number}[]>();
-export function searchPublicVerseText(query: string, limit = 4) {
-  const needle = searchableText(query);
-  if (!/[\p{L}]/u.test(needle) || needle.length < 3) return [];
-  const results: {book:string;chapter:number;verse:number;title:string;detail:string}[] = [];
-  const hebrew = /[\p{Script=Hebrew}]/u.test(needle);
-  const greek = /[\p{Script=Greek}]/u.test(needle);
+type VerseMatch = {book:string;chapter:number;verse:number;title:string;detail:string};
+const verseSearchCache = new Map<string,{normalized:string;text:string;chapter:number;verse:number}[]>();
+function* matchingPublicVerses(query: string, filter?: {corpus: ScriptureCorpus;book:string}): Generator<VerseMatch> {
+  if (!canSearchScripture(query)) return;
+  const needle = normalizeScriptureQuery(query);
+  const language = scriptureSearchLanguage(query);
   for (const book of publicBooks()) {
-    if (hebrew && book.direction !== "rtl" || greek && book.languageCode !== "grc") continue;
-    const key = `${book.slug}:${hebrew || greek ? "original" : "english"}`;
+    if (filter?.corpus && filter.corpus !== "all" && book.work !== filter.corpus || filter?.book && book.slug !== filter.book) continue;
+    if (language === "hbo" && book.direction !== "rtl" || language === "grc" && book.languageCode !== "grc") continue;
+    const key = `${book.slug}:${language !== "en" ? "original" : "english"}`;
     let index = verseSearchCache.get(key);
     if (!index) {
       index = readBookFile(book).verses.map(verse => {
-        const text = (hebrew || greek) ? verse.original : verse.translation;
-        return {normalized:searchableText(text),detail:text.slice(0,180),chapter:verse.chapter,verse:verse.number};
+        const text = language !== "en" ? verse.original : verse.translation;
+        return {normalized:normalizeScriptureQuery(text),text,chapter:verse.chapter,verse:verse.number};
       });
       verseSearchCache.set(key,index);
     }
     for (const verse of index) {
-      if (!verse.normalized.includes(needle)) continue;
-      results.push({book:book.slug,chapter:verse.chapter,verse:verse.verse,title:book.title,detail:verse.detail});
-      if (results.length >= limit) return results;
+      if (verse.normalized.includes(needle)) yield {book:book.slug,chapter:verse.chapter,verse:verse.verse,title:book.title,detail:verse.text};
     }
   }
+}
+export function searchPublicVerseText(query: string, limit = 4) {
+  const results: VerseMatch[] = [];
+  if (limit <= 0) return results;
+  for (const verse of matchingPublicVerses(query)) {
+    results.push({...verse,detail:verse.detail.slice(0,180)});
+    if (results.length >= limit) break;
+  }
   return results;
+}
+/** Canonical ordering, filtered before pagination. Count without retaining all matches. */
+export function searchPublicVersePage(query: string, filter: ScriptureSearchFilter) {
+  const results: VerseMatch[] = [];
+  let total = 0;
+  const start = (filter.page-1)*scripturePageSize;
+  for (const verse of matchingPublicVerses(query, filter)) {
+    if (total >= start && results.length < scripturePageSize) results.push(verse);
+    total++;
+  }
+  return {results,total,page:filter.page};
 }
 
 export function findCatalogBook(bookParam: string): CatalogBook | null {
@@ -174,12 +191,11 @@ function publicClient(): SupabaseClient | null {
   });
 }
 
-async function databaseHasVerses(supabase: SupabaseClient): Promise<boolean> {
-  // The probe only explains a file fallback. Avoid a full-table count and
-  // per-process clock reads in the normal chapter prerender path.
-  const { data, error } = await supabase.from("verses").select("id").limit(1);
-  return !error && (data?.length ?? 0) > 0;
-}
+// Bound the entire catalog lookup, not each sequential database call.
+const publicChapterBudgetMs = 1800;
+type ChapterCatalogResult =
+  | { status: "loaded"; verses: ReaderVerse[]; choices: PublicTranslationChoice[]; baseTitle?: string }
+  | { status: "unconfigured" | "missing" | "unavailable" };
 
 type TranslationJoin = { body?: string; translation_id?: number } | { body?: string; translation_id?: number }[];
 
@@ -195,39 +211,43 @@ async function chapterFromDatabase(
   book: CatalogBook,
   chapter: number,
   projectStandard: boolean,
-): Promise<{ verses: ReaderVerse[]; choices: PublicTranslationChoice[]; baseTitle?: string } | null> {
+): Promise<ChapterCatalogResult> {
   const supabase = publicClient();
-  if (!supabase) return null;
+  if (!supabase) return { status: "unconfigured" };
+  const signal = AbortSignal.timeout(publicChapterBudgetMs);
 
   const { data: bookRow, error: bookError } = await supabase
     .from("books")
     .select("id, work_id")
     .eq("slug", book.slug)
-    .maybeSingle();
-  if (bookError || !bookRow) return null;
+    .abortSignal(signal).retry(false).maybeSingle();
+  if (bookError) return { status: "unavailable" };
+  if (!bookRow) return { status: "missing" };
 
   const { data: chapterRow, error: chapterError } = await supabase
     .from("chapters")
     .select("id")
     .eq("book_id", bookRow.id)
     .eq("number", chapter)
-    .maybeSingle();
-  if (chapterError || !chapterRow) return null;
+    .abortSignal(signal).retry(false).maybeSingle();
+  if (chapterError) return { status: "unavailable" };
+  if (!chapterRow) return { status: "missing" };
 
-  const [{ data: base }, { data: rows, error }, { data: editions }, pinned] = await Promise.all([
+  const [{ data: base, error: baseError }, { data: rows, error }, { data: editions, error: editionsError }, pinned] = await Promise.all([
     supabase.from("work_base_translations").select("translation_id,translations(title)")
-      .eq("work_id", bookRow.work_id).maybeSingle(),
+      .eq("work_id", bookRow.work_id).abortSignal(signal).retry(false).maybeSingle(),
     supabase.from("verses")
       .select("osis_id, number, original_text, omitted_in_base, verse_translations(body, translation_id)")
-      .eq("chapter_id", chapterRow.id).order("number"),
+      .eq("chapter_id", chapterRow.id).order("number").abortSignal(signal).retry(false),
     supabase.from("translations")
       .select("id,slug,title,verse_translations!inner(verses!inner(chapters!inner()))")
       .eq("license", "public-domain").eq("language_code", "en")
       .eq("verse_translations.verses.chapters.book_id", bookRow.id)
-      .limit(1, { referencedTable: "verse_translations" }).order("title"),
-    projectStandard ? supabase.from("translations").select("id,title").eq("slug", standardTranslationSlug(book.work)).maybeSingle() : null,
+      .limit(1, { referencedTable: "verse_translations" }).order("title").abortSignal(signal).retry(false),
+    projectStandard ? supabase.from("translations").select("id,title").eq("slug", standardTranslationSlug(book.work)).abortSignal(signal).retry(false).maybeSingle() : null,
   ]);
-  if (error || !rows || rows.length === 0) return null;
+  if (error || baseError || editionsError || pinned?.error) return { status: "unavailable" };
+  if (!rows || rows.length === 0) return { status: "missing" };
 
   const preferredId = projectStandard ? pinned?.data?.id : base?.translation_id;
   const baseId = preferredId == null ? null : Number(preferredId);
@@ -258,7 +278,7 @@ async function chapterFromDatabase(
     });
   });
   const joinedBase = Array.isArray(base?.translations) ? base.translations[0] : base?.translations;
-  return { verses, choices: [...byId.values()], baseTitle: (projectStandard ? pinned?.data?.title?.trim() ?? book.translationTitle : joinedBase?.title?.trim()) || undefined };
+  return { status: "loaded", verses, choices: [...byId.values()], baseTitle: (projectStandard ? pinned?.data?.title?.trim() ?? book.translationTitle : joinedBase?.title?.trim()) || undefined };
 }
 
 export async function loadChapter(
@@ -271,23 +291,18 @@ export async function loadChapter(
   const book = findCatalogBook(bookParam);
   if (!book || !book.chapters.includes(chapter)) return null;
 
-  const { configured } = supabaseEnv();
   let source: ReaderChapter["source"] = "files";
   let notice: string | null = null;
-  const loaded = await chapterFromDatabase(book, chapter, projectStandard);
+  const lookup = await chapterFromDatabase(book, chapter, projectStandard);
+  const loaded = lookup.status === "loaded" ? lookup : null;
   let verses = loaded?.verses ?? null;
   if (verses) {
     source = "database";
   } else {
     verses = chapterFromFile(book, chapter);
     if (!verses) return null;
-    if (configured) {
-      const supabase = publicClient();
-      const loaded = supabase ? await databaseHasVerses(supabase) : false;
-      notice = loaded
-        ? "This chapter is not in the database yet. Showing the committed text."
-        : "Showing the committed text. Supabase has no verses loaded yet.";
-    }
+    if (lookup.status === "unavailable") notice = "Online Scripture is unavailable. Showing the committed text.";
+    else if (lookup.status === "missing") notice = "This chapter is not in the database yet. Showing the committed text.";
   }
 
   const bundle = bundledEdition(book);
@@ -301,6 +316,13 @@ export async function loadChapter(
       return { ...verse, publicTranslationTexts: { ...verse.publicTranslationTexts, [edition.slug]: bundled } };
     });
   }
+  const originalBundles=bundledOriginalEditions(book,()=>new Set(readBookFile(book).verses.map(verse=>verse.osisId)));
+  const chapterVerses=verses;
+  const originalChoices=originalBundles.filter(({bodies})=>chapterVerses.some(verse=>bodies.has(verse.osisId))).map(({edition})=>edition);
+  if(originalChoices.length)verses=verses.map(verse=>{
+    const texts=Object.fromEntries(originalBundles.flatMap(({edition,bodies})=>{const text=bodies.get(verse.osisId);return text===undefined?[]:[[edition.slug,text]];}));
+    return Object.keys(texts).length?{...verse,publicOriginalTexts:texts}:verse;
+  });
   const order = librarySlugs ?? catalog().books.map((item) => item.slug);
   const { prev, next } = neighbors(book, chapter, order);
   return {
@@ -312,6 +334,7 @@ export async function loadChapter(
     languageCode: book.languageCode,
     translationTitle: loaded?.baseTitle ?? book.translationTitle,
     ...(choices.length ? { publicTranslationChoices: choices } : {}),
+    ...(originalChoices.length?{publicOriginalChoices:originalChoices}:{}),
     workTitle: book.work === "tanakh" ? "Hebrew Bible" : "New Testament",
     source,
     notice,

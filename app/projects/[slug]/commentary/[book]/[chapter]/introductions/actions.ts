@@ -1,10 +1,12 @@
 "use server";
 
-import { nestedRepliesAvailable, articleMentionsAvailable } from "@/lib/reply-thread-feature";
+import { nestedRepliesAvailable, articleMentionsAvailable, replyBranchesAvailable } from "@/lib/reply-thread-feature";
 import { parseMentionTargets, mentionsInBody } from "@/lib/personal-review";
 import { projectArticlesHref } from "@/lib/article-manager";
 import { revalidatePath } from "next/cache";
-import { normalizeIntroDocument } from "@/lib/chapter-intro-document";
+import {articleCharacterCount,articleLengthError,effectiveArticleLimit,PRO_ARTICLE_LIMIT} from "@/lib/article-length";
+import {loadArticleLimit} from "@/lib/article-limit-server";
+import { inspectIntroDocument } from "@/lib/chapter-intro-document";
 import { commentaryContext, commentaryHref, type CommentaryRoute } from "../context";
 import { introHref, introsBack, getIntro, resolveIntroTabs, choicesFor, introList } from "./data";
 
@@ -19,11 +21,20 @@ export async function saveIntro(route: CommentaryRoute, existing: number | null,
   const title = String(input.get("title") ?? "").trim();
   if (!title || title.length > 200) return { error: "Enter a title of 1–200 characters." };
   const hideTitle = input.get("hideTitle") === "on";
-  const parsed = normalizeIntroDocument(String(input.get("document") ?? ""));
-  if (!parsed) return { error: "Enter article text up to 20,000 characters." };
+  const parsed = inspectIntroDocument(String(input.get("document") ?? ""));
   const tabs=await resolveIntroTabs(ctx);
   const scope=choicesFor(tabs).find(choice=>choice.key===key);
-  if(!scope || (existing && !(await getIntro(ctx,existing,tabs))))return {error:"This article is not available."};
+  const prior=existing?await getIntro(ctx,existing,tabs):null;
+  if(!scope || (existing&&!prior))return {error:"This article is not available."};
+  const revision=String(input.get("articleRevision")??"");
+  if(prior&&(!revision||revision!==prior.article.updated_at))return {error:"This article changed elsewhere. Your draft is still here. Copy your changes before reopening the latest version."};
+  const plan=await loadArticleLimit(ctx.supabase,ctx.project.id),oldCount=prior?articleCharacterCount(prior.article.body):0;
+  if(!parsed.ok){
+    if(parsed.reason==="length")return {error:articleLengthError(plan,oldCount)};
+    if(parsed.reason==="payload")return {error:"The article document is too large with its formatting or footnotes. Your draft is still here."};
+    return {error:parsed.reason==="empty"?"Enter article text.":"Check the article formatting or footnotes. Your draft is still here."};
+  }
+  if(parsed.count>Math.min(PRO_ARTICLE_LIMIT,effectiveArticleLimit(plan,oldCount)))return {error:articleLengthError(plan,oldCount)};
   const table = ctx.supabase.from("chapter_intro_articles");
   const values = { title, body: parsed.body, body_doc: parsed.document };
   const listing=existing?null:await introList(ctx.supabase,ctx.project.id,tabs);
@@ -33,7 +44,7 @@ export async function saveIntro(route: CommentaryRoute, existing: number | null,
   const write = (withVisibility: boolean) => {
     const saved = withVisibility ? { ...values, hide_title: hideTitle } : values;
     return existing
-      ? table.update(saved).eq("project_id", ctx.project.id).eq("id", existing).select("id").maybeSingle()
+      ? table.update(saved).eq("project_id", ctx.project.id).eq("id", existing).eq("updated_at",revision).select("id").maybeSingle()
       : table.insert({ ...saved, project_id:ctx.project.id,scope:scope.kind,book_id:scope.book_id,chapter_id:scope.chapter_id,section_id:scope.section_id,position }).select("id").single();
   };
   let row = await write(true);
@@ -41,7 +52,12 @@ export async function saveIntro(route: CommentaryRoute, existing: number | null,
     if (hideTitle) return { error: "Hiding article titles isn’t available in this workspace yet." };
     row = await write(false);
   }
-  if (row.error || !row.data) return { error: "The article could not be saved." };
+  if(row.error?.code==="22023"&&row.error.message==="Article character limit exceeded"){
+    const counts=/^(20000|50000|150000):(\d+)$/.exec(row.error.details??"");
+    return {error:counts?articleLengthError(Number(counts[1]),Number(counts[2])):"Your current article limit changed. Your draft is still here."};
+  }
+  if(!row.error&&!row.data&&existing)return {error:"This article changed elsewhere. Your draft is still here. Copy your changes before reopening the latest version."};
+  if (row.error || !row.data) return { error: "The article could not be saved. Your draft is still here." };
   revalidatePath(commentaryHref(route));
   revalidatePath(introHref(route, row.data.id));
   revalidatePath(projectArticlesHref(route.slug));
@@ -118,4 +134,15 @@ export async function saveManagerIntro(route:CommentaryRoute,existing:number|nul
 export async function deleteManagerIntro(route:CommentaryRoute,id:number) {
   const result=await deleteIntro(route,id);
   return result.href?{href:projectArticlesHref(route.slug)}:result;
+}
+
+/** The column-specific RLS checks the original discussion author or admin. */
+export async function resolveIntroNote(route:CommentaryRoute,id:number,input:FormData) {
+ const ctx=await commentaryContext(route),note=idOf(input.get("note")),mode=input.get("resolution");
+ if(!note||(mode!=="resolve"&&mode!=="reopen")||!await replyBranchesAvailable(ctx.supabase)||!await getIntro(ctx,id))return {error:"That reply is unavailable."};
+ const {data,error}=await ctx.supabase.from("chapter_intro_notes").update({resolved_at:mode==="resolve"?new Date().toISOString():null})
+  .eq("article_id",id).eq("id",note).select("id").maybeSingle();
+ if(error||!data)return {error:"You don’t have access to change this reply’s resolution."};
+ revalidatePath(introHref(route,id));revalidatePath("/review");
+ return {};
 }

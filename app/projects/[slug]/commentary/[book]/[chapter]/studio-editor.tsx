@@ -8,7 +8,7 @@ import { Node as EditorNode, type JSONContent } from "@tiptap/core";
 import { EditorContent, useEditor, useEditorState } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import { Bold, ChevronDown, FilePenLine, Italic, List, Maximize2, Minimize2, Pencil, Save, Settings, Underline, X } from "lucide-react";
-import { useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useTransition, type FormEvent, type ReactNode } from "react";
+import { useCallback, useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useTransition, type FormEvent, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { announceTranslationCoverage } from "@/lib/reader-coverage";
 import { useCommentaryRefresh } from "./commentary-refresh";
@@ -21,6 +21,8 @@ import { commentaryWordCount } from "@/lib/writing-word-count";
 import { showActionToast } from "@/app/components/action-toast";
 import { isolateWritingPane } from "@/lib/focus-writing";
 import { StatusNotice } from "@/app/components/status-notice";
+import {useActionConfirmation} from "@/app/components/action-confirmation";
+import {keepTranslationDraft,recoverTranslationDraft,discardTranslationDraft,type TranslationDraft,type TranslationDraftScope} from "@/lib/translation-draft";
 import { commentaryDraftStorage, discardCommentaryDraft, keepCommentaryDraft, recoverCommentaryDraft, type CommentaryDraft, type CommentaryDraftScope } from "@/lib/commentary-draft";
 import { normalizeStudioDocument, unpackStudioEditorDocument, type StudioFootnote } from "@/lib/studio-document";
 import { ManuscriptFootnoteControls } from "@/app/components/manuscript-footnote-controls";
@@ -100,7 +102,8 @@ export function StudioActionForm({ action, children, confirm, reset = false, clo
   </form>;
 }
 
-type EditorProps = {draftScope?: CommentaryDraftScope; draftBaseline?: string; adminEditConfirmed?: boolean; translationBase?: ProjectTranslationBase; firstEditEdition?: string; action: Action; searchArticles?: (query:string) => ReturnType<typeof findCommentaryArticles>; verse: number; op: "translation" | "commentary"; title?: string;
+type TranslationRevision={updatedAt:string|null;notes:StudioFootnote[];baseline:string};
+type EditorProps = {translationDraftScope?:TranslationDraftScope;translationRevision?:TranslationRevision;draftScope?: CommentaryDraftScope; draftBaseline?: string; adminEditConfirmed?: boolean; translationBase?: ProjectTranslationBase; firstEditEdition?: string; action: Action; searchArticles?: (query:string) => ReturnType<typeof findCommentaryArticles>; verse: number; op: "translation" | "commentary"; title?: string;
   entry?: number; document?: CommentaryNode; value?: string; style?: string; end?: number; endChoices?: {value: number; label: string}[];
   footnotes: StudioFootnote[]; label: string; targetReference: string; open?: boolean; edited?: boolean; hideTrigger?: boolean; lockFullPanel?: boolean; placement?: CommentaryPlacement; positionNeedsChoice?: boolean; composerHeader?: ReactNode; onPositionConflict?: () => void; onDismiss?: (result?: StudioResult) => void };
 
@@ -186,7 +189,7 @@ export function StudioEditor({ children, ...props }: EditorProps & { children?: 
   </div>;
 }
 
-function StudioEditorForm({ action, adminEditConfirmed, searchArticles, verse, op, title, entry, document, value, style, end, endChoices, footnotes, edited, hideTrigger, fullPanel, translationBase, lockFullPanel, positionNeedsChoice, placement, draftScope, draftBaseline, toggleFullPanel, onResult, onCancel }:
+function StudioEditorForm({ action, adminEditConfirmed, searchArticles, verse, op, title, entry, document, value, style, end, endChoices, footnotes, edited, hideTrigger, fullPanel, translationBase, lockFullPanel, positionNeedsChoice, placement, draftScope, draftBaseline, translationDraftScope, translationRevision, toggleFullPanel, onResult, onCancel }:
   EditorProps & { fullPanel: boolean; toggleFullPanel: () => void; onResult: (result: StudioResult) => void; onCancel?: () => void }) {
   const translation = op === "translation";
   const refreshCommentary = useCommentaryRefresh();
@@ -216,6 +219,18 @@ function StudioEditorForm({ action, adminEditConfirmed, searchArticles, verse, o
   const [recovered, setRecovered] = useState<CommentaryDraft | null>(null);
   const [draftVersion, touchDraft] = useState(0);
   const [showOlder, setShowOlder] = useState(false);
+  const [translationScope]=useState(translationDraftScope);
+  const [frozenRevision]=useState(translationRevision);
+  const [translationReady,setTranslationReady]=useState(!translationScope);
+  const [translationRecovery,setTranslationRecovery]=useState<TranslationDraft|null>(null);
+  const [translationOlder,setTranslationOlder]=useState(false);
+  const [translationStoreError,setTranslationStoreError]=useState(false);
+  const [resetPending,setResetPending]=useState(false);
+  const [translationOriginal]=useState(()=>{if(!translationScope||!initialTranslation)return null;try{return packTranslationFootnotes(initialTranslation.document,initialTranslation.unlinked);}catch{return null;}});
+  const translationClosed=useRef(false);
+  const {confirm:confirmDiscard,confirmationDialog}=useActionConfirmation();
+  const translationBlocked=!translationReady||Boolean(translationRecovery);
+
   const router = useRouter();
   useLayoutEffect(() => {
     if (translation) return;
@@ -255,12 +270,27 @@ function StudioEditorForm({ action, adminEditConfirmed, searchArticles, verse, o
       setRemoval(current => current ?? detail);
     }
     surface.addEventListener(translationFootnoteRemoval, requestConfirmation);
-    surface.focus({preventScroll:true});
+    if(!translationScope)surface.focus({preventScroll:true});
     return () => surface.removeEventListener(translationFootnoteRemoval, requestConfirmation);
-  }, [editor, translation]);
+  }, [editor, translation,translationScope]);
   useEffect(() => {
-    if (translation && editor) editor.setEditable(!pending, false);
-  }, [editor, pending, translation]);
+    if (translation && editor) editor.setEditable(!pending&&!resetPending&&!translationBlocked, false);
+  }, [editor, pending,resetPending,translation,translationBlocked]);
+  useEffect(()=>{
+    if(!translationScope)return;
+    const timer=window.setTimeout(()=>{
+      const storage=commentaryDraftStorage();
+      setTranslationRecovery(storage?recoverTranslationDraft(storage,translationScope):null);
+      setTranslationReady(true);
+    },0);
+    return()=>window.clearTimeout(timer);
+  },[translationScope]);
+  useEffect(()=>{
+    if(!translationScope||!translationReady||!editor)return;
+    if(translationRecovery)recovery.current?.querySelector<HTMLButtonElement>("button")?.focus({preventScroll:true});
+    else editor.view.dom.focus({preventScroll:true});
+  },[translationScope,translationReady,editor,translationRecovery]);
+
   useLayoutEffect(() => {
     const dialog = removeDialog.current;
     if (!removal || !dialog || dialog.open || submitting.current) return;
@@ -347,6 +377,49 @@ function StudioEditorForm({ action, adminEditConfirmed, searchArticles, verse, o
   }
 
   const prose = useEditorState({ editor, selector: ({ editor }) => editor?.state.doc });
+  const translationPacked=useMemo(()=>{
+    if(!translationScope||!editor)return null;
+    try{return packTranslationFootnotes((prose??editor.state.doc).toJSON(),notes);}catch{return null;}
+  },[translationScope,editor,prose,notes]);
+  const translationDirty=Boolean(translationScope&&editor&&(!translationPacked||!translationOriginal||JSON.stringify(translationPacked)!==JSON.stringify(translationOriginal)));
+  const persistTranslation=useCallback((feedback:boolean)=>{
+    if(!translationScope||!frozenRevision||!translationReady||translationRecovery||!editor||editor.isDestroyed||submitting.current||translationClosed.current)return;
+    const storage=commentaryDraftStorage();
+    let packed:ReturnType<typeof packTranslationFootnotes>;
+    try{packed=packTranslationFootnotes(editor.getJSON(),notes);}catch{if(feedback)setTranslationStoreError(true);return;}
+    if(JSON.stringify(packed)===JSON.stringify(translationOriginal)){
+      if(storage)discardTranslationDraft(storage,translationScope);
+      if(feedback)setTranslationStoreError(false);return;
+    }
+    const kept=storage?keepTranslationDraft(storage,translationScope,{baseline:frozenRevision.baseline,...packed}):false;
+    if(feedback)setTranslationStoreError(!kept);
+  },[translationScope,frozenRevision,translationReady,translationRecovery,editor,notes,translationOriginal]);
+  const persistTranslationRef=useRef(persistTranslation);
+  useLayoutEffect(()=>{persistTranslationRef.current=persistTranslation;},[persistTranslation]);
+  useLayoutEffect(()=>{
+    if(!translationScope)return;
+    const flush=()=>persistTranslationRef.current(false);
+    window.addEventListener("pagehide",flush);
+    return()=>{window.removeEventListener("pagehide",flush);flush();};
+  },[translationScope]);
+  useEffect(()=>{
+    if(!translationScope||!translationReady||translationRecovery||pending||!editor)return;
+    const timer=window.setTimeout(()=>persistTranslation(true),350);return()=>window.clearTimeout(timer);
+  },[translationScope,translationReady,translationRecovery,pending,editor,prose,persistTranslation]);
+  function clearTranslation(){
+    const storage=commentaryDraftStorage();
+    if(translationScope&&storage)discardTranslationDraft(storage,translationScope);
+    setTranslationRecovery(null);setTranslationOlder(false);
+  }
+  function restoreTranslation(){
+    if(!translationRecovery||!editor||translationRecovery.baseline!==frozenRevision?.baseline)return;
+    const restored=openTranslationFootnotes(translationRecovery.body,translationRecovery.notes);
+    if(!editor.chain().command(({tr})=>{tr.setMeta(replaceFootnoteDocument,true);return true;}).setContent(restored.document as JSONContent).run()){
+      setFootnoteError("The draft could not be restored. It remains available for review.");return;
+    }
+    setNotes(restored.unlinked);setTranslationRecovery(null);setTranslationOlder(false);
+  }
+
   // On the first editor render the subscription can still have its null
   // snapshot; read the mounted editor directly until transactions arrive.
   const wordCount = useMemo(() => editor && !translation
@@ -371,7 +444,7 @@ function StudioEditorForm({ action, adminEditConfirmed, searchArticles, verse, o
     const form = event.currentTarget;
     const data = new FormData(form);
     if (adminEditConfirmed) data.set("adminEditConfirmed", "1");
-    if(submitting.current || positionNeedsChoice) return;
+    if(submitting.current || positionNeedsChoice || (translation&&(translationBlocked||resetPending))) return;
     data.set("op", op);
     if (placement && !translation && entry == null) {
       data.set("placement","anchored");
@@ -393,6 +466,11 @@ function StudioEditorForm({ action, adminEditConfirmed, searchArticles, verse, o
         }
         data.set("translation", packed.body);
         data.set("footnotes", JSON.stringify(packed.notes));
+        if(frozenRevision){
+          data.set("translationRevision",frozenRevision.updatedAt??"absent");
+          data.set("translationExpectedNotes",JSON.stringify(frozenRevision.notes));
+          persistTranslation(true);
+        }
       } catch {
         setFootnoteError("Check the footnotes. Each needs text, and a verse can have at most 100.");
         return;
@@ -411,6 +489,7 @@ function StudioEditorForm({ action, adminEditConfirmed, searchArticles, verse, o
         if (result.ok) {
           const storage = commentaryDraftStorage();
           if (localDraftScope && storage) discardCommentaryDraft(storage,localDraftScope);
+          if(translationScope){translationClosed.current=true;clearTranslation();}
         }
         onResult(result);
         if (result.ok) {
@@ -455,8 +534,17 @@ function StudioEditorForm({ action, adminEditConfirmed, searchArticles, verse, o
           </label>}
         </div>
       </StatusNotice>}
-      <form data-dx-authoring-editor aria-busy={pending} ref={formRef} onSubmit={submit} onChange={draftScope ? () => touchDraft(value=>value+1) : undefined} className={translation || fullPanel ? "grid min-w-0 gap-3" : "mt-2 grid min-w-0 gap-3 rounded-2xl border border-border-strong bg-surface p-3"}>
-        <fieldset disabled={pending || Boolean(recovered)} inert={Boolean(recovered)} className="grid min-w-0 gap-3">
+      {translationRecovery&&<StatusNotice tone="warning"><div ref={recovery} className="grid gap-2">
+        <p>{translationRecovery.baseline===frozenRevision?.baseline?"An unsaved translation draft is available in this tab.":"The saved translation or source edition changed. Review the older draft without replacing the current text."}</p>
+        <div className="flex flex-wrap gap-2">
+          {translationRecovery.baseline===frozenRevision?.baseline?<button type="button" disabled={!editor} className={accountSecondaryButtonClass} onClick={restoreTranslation}>Recover draft</button>:<button type="button" className={accountSecondaryButtonClass} aria-expanded={translationOlder} onClick={()=>setTranslationOlder(value=>!value)}>Review draft text</button>}
+          <button type="button" className={accountSecondaryButtonClass} onClick={clearTranslation}>Discard draft</button>
+        </div>
+        {translationOlder&&<label className="grid gap-1">Recovered draft text<textarea readOnly dir="auto" rows={5} className={accountControlClass} value={[translationRecovery.body,...translationRecovery.notes.map(note=>`${note.sort_order}. ${note.body}`)].join("\n\n")}/></label>}
+      </div></StatusNotice>}
+      {translationStoreError&&<StatusNotice tone="warning">The latest translation draft could not be stored in this tab. Keep the editor open or copy your text.</StatusNotice>}
+      <form data-dx-authoring-editor data-dx-authoring-dirty={translationScope?translationDirty:undefined} aria-busy={pending||resetPending||!translationReady} ref={formRef} onSubmit={submit} onChange={draftScope ? () => touchDraft(value=>value+1) : undefined} className={translation || fullPanel ? "grid min-w-0 gap-3" : "mt-2 grid min-w-0 gap-3 rounded-2xl border border-border-strong bg-surface p-3"}>
+        <fieldset disabled={pending || resetPending || Boolean(recovered)||translationBlocked} inert={Boolean(recovered)||translationBlocked} className="grid min-w-0 gap-3">
           {translation ? (
             <div className="grid min-w-0 gap-1">
               <div className="flex items-center justify-between gap-2">
@@ -520,8 +608,10 @@ function StudioEditorForm({ action, adminEditConfirmed, searchArticles, verse, o
             <button type="submit" className={`${accountButtonClass} w-fit`} disabled={positionNeedsChoice || !editor}>
               <Save aria-hidden="true" className="size-4" /> {pending ? "Saving…" : translation ? "Save translation" : "Save commentary"}
             </button>
-            {onCancel && <button type="button" data-studio-cancel className={accountSecondaryButtonClass} onClick={() => {
+            {onCancel && <button type="button" data-studio-cancel className={accountSecondaryButtonClass} onClick={async event => {
               if (submitting.current) return;
+              if(translationScope&&translationDirty&&!await confirmDiscard({title:"Discard unsaved translation changes?",description:"The saved project translation is unchanged. This removes the unsaved draft from this tab.",action:"Discard draft",destructive:true},event.currentTarget))return;
+              if(translationScope){translationClosed.current=true;clearTranslation();}
               if (lockFullPanel && (titleBox.current?.value.trim() || editor?.getText().trim() || notes.length) &&
                   !window.confirm("Discard this commentary draft?")) return;
               dropDraft();
@@ -532,15 +622,16 @@ function StudioEditorForm({ action, adminEditConfirmed, searchArticles, verse, o
           </div>
         </fieldset>
       </form>
-      {translation && edited && <StudioActionForm action={action} confirm="Reset this verse to the base English translation?" className="mt-2">
+      {translation && edited && !translationBlocked && !pending && <StudioActionForm action={action} confirm={translationDirty?"Reset this verse to the base English translation and discard unsaved changes?":"Reset this verse to the base English translation?"} className="mt-2" onPendingChange={setResetPending} onSaved={translationScope?()=>{translationClosed.current=true;clearTranslation();onCancel?.();}:undefined}>
         <input type="hidden" name="op" value="reset-translation" />
         {translationBase && <input type="hidden" name="translationBase" value={translationBase} /> }
         <input type="hidden" name="verse" value={verse} />
+        {frozenRevision&&<><input type="hidden" name="translationRevision" value={frozenRevision.updatedAt??"absent"}/><input type="hidden" name="translationExpectedNotes" value={JSON.stringify(frozenRevision.notes)}/></>}
         <button type="submit" className={`${accountSecondaryButtonClass} w-fit`}>Reset to base English</button>
       </StudioActionForm>}
   </>;
   }
-  return <><ManuscriptFootnoteControls editor={editor} disabled={pending || Boolean(recovered)}
+  return <><ManuscriptFootnoteControls editor={editor} disabled={pending || resetPending || Boolean(recovered)||translationBlocked}
     icon={<ReferenceToolContents kind="footnote" label="Add footnote" />} buttonClass={referenceIconButton}
     unlinked={notes} changeUnlinked={rows=>{setNotes(rows);touchDraft(value=>value+1);}} render={renderForm}
     confirmUnlinkedRemoval={translation ? apply => askRemove(1, apply) : undefined} />
@@ -561,5 +652,5 @@ function StudioEditorForm({ action, adminEditConfirmed, searchArticles, verse, o
         </div>
       </div>
     </dialog>}
-  </>;
+  {confirmationDialog}</>;
 }

@@ -1,0 +1,67 @@
+import assert from "node:assert/strict";
+import {readFile,readdir} from "node:fs/promises";
+const {PGlite}=await import(process.env.DRASHX_PGLITE_MODULE);
+const db=new PGlite();
+const [owner,editor,viewer,outsider,unconfirmed,unaccepted]=Array.from({length:6},(_,i)=>"41700000-0000-4000-8000-"+String(i+1).padStart(12,"0"));
+const q=async(sql,args=[]) => (await db.query(sql,args)).rows;
+const first=async(sql,args=[]) => (await q(sql,args))[0];
+const actor=async(id,fn)=>{await db.exec("begin");try{await db.exec(id?"set local role authenticated":"set local role anon");await q("select set_config('request.jwt.claim.sub',$1,true),set_config('request.jwt.claims',$2,true)",[id??"",JSON.stringify({email:id?id+"@example.invalid":""})]);const result=await fn();await db.exec("commit");return result;}catch(error){await db.exec("rollback");throw error;}};
+const json=(id,sql,args=[])=>actor(id,()=>first(sql,args)).then(x=>x.data);
+const state=(id,p)=>json(id,"select public.my_project_publication($1) data",[p]);
+const change=(id,p,publish,revision,title="",about="",badge=null)=>json(id,"select public.set_my_project_publication($1,$2,$3,$4,$5,$6::jsonb) data",[p,publish,revision,title,about,badge===null?null:JSON.stringify(badge)]);
+const read=(id,publicId)=>json(id,"select public.read_published_project($1) data",[publicId]);
+try{
+ await db.exec(await readFile("supabase/tests/auth_stub.sql","utf8"));
+ await db.exec("alter table auth.users add column email text unique,add column email_confirmed_at timestamptz");
+ for(const f of (await readdir("supabase/migrations")).filter(x=>x.endsWith(".sql")).sort())await db.exec(await readFile("supabase/migrations/"+f,"utf8"));
+ for(const id of [owner,editor,viewer,outsider,unconfirmed,unaccepted]){
+  await q("insert into auth.users(id,email,email_confirmed_at) values($1,$2,$3)",[id,id+"@example.invalid",id===unconfirmed?null:new Date()]);
+  if(id!==unaccepted)await q("insert into public.legal_acceptances(user_id,slug,version) select $1,slug,version from public.legal_documents where requires_acceptance",[id]);
+ }
+ const create=async(id,slug,title,about="")=>(await first("insert into public.projects(slug,title,description,owner_id) values($1,$2,$3,$4) returning id",[slug,title,about,id])).id;
+ const p=await create(owner,"private-secret-slug","Public Title","Public About");
+ const p2=await create(outsider,"secret-other","Other private");
+ const p3=await create(unconfirmed,"unconfirmed","Unconfirmed");const p4=await create(unaccepted,"unaccepted","Unaccepted");
+ await q("insert into public.project_members(project_id,user_id,role) values($1,$2,'editor'),($1,$3,'viewer')",[p,editor,viewer]);
+ const badge={shape:"folder",fill:"teal",symbol:"letter",ink:"forest",letter:"P"};
+ await q("insert into public.project_badges(project_id,shape,fill,symbol,ink,letter) values($1,$2,$3,$4,$5,$6)",[p,badge.shape,badge.fill,badge.symbol,badge.ink,badge.letter]);
+ const book=await first("select id from public.books where slug='genesis'");
+ const ch=await first("insert into public.chapters(book_id,number) values($1,1) returning id",[book.id]);
+ const verse=await first("insert into public.verses(chapter_id,number,osis_id,original_text) values($1,1,'Gen.1.1','בראשית') returning id",[ch.id]);
+ await q("insert into public.commentaries(project_id,verse_id,author_id,sort_order,kind,body) values($1,$2,$3,0,'note','PRIVATE MANUSCRIPT SECRET')",[p,verse.id,editor]);
+ let own=await state(owner,p);assert.equal(own.enabled,false);assert.equal(own.published,false);assert.equal(own.public_id,null);assert.deepEqual(own.current_badge,badge);
+ assert.equal(await change(owner,p,true,0,"Public Title","Public About",badge),false);
+ assert.equal(await state(editor,p),null);assert.equal(await state(viewer,p),null);assert.equal(await state(owner,p2),null);await assert.rejects(state(null,p),{code:"42501"});
+ await q("update private.project_publication_controls set enabled=true");
+ for(const id of [editor,viewer,outsider])assert.equal(await change(id,p,true,0,"Public Title","Public About",badge),false);
+ assert.equal(await change(unconfirmed,p3,true,0,"Unconfirmed"),false);assert.equal(await change(unaccepted,p4,true,0,"Unaccepted"),false);
+ assert.equal(await change(owner,p,true,0,"Old title","Public About",badge),false);assert.equal(await change(owner,p,true,0,"Public Title","Unreviewed",badge),false);assert.equal(await change(owner,p,true,0,"Public Title","Public About",null),false);
+ assert.equal(await change(owner,p,true,0,"Public Title","Public About",badge),true);
+ own=await state(owner,p);const publicId=own.public_id;assert.match(publicId,/^[0-9a-f-]{36}$/);assert.equal(own.revision,1);
+ const snapshot={public_id:publicId,title:"Public Title",about:"Public About",badge};
+ assert.deepEqual(await read(null,publicId),snapshot);assert.deepEqual(await read(outsider,publicId),snapshot);
+ assert.deepEqual(Object.keys(snapshot).sort(),Object.keys(await read(null,publicId)).sort());
+ assert.equal(await read(null,"00000000-0000-0000-0000-000000000000"),null);
+ await assert.rejects(actor(null,()=>q("select * from private.project_publications")),{code:"42501"});
+ await assert.rejects(actor(outsider,()=>q("select * from private.project_publications")),{code:"42501"});
+ const hiddenPrivate=await actor(outsider,()=>q("select * from public.projects where id=$1",[p]));assert.deepEqual(hiddenPrivate,[]);
+ await q("update public.projects set title='Updated private title',description='Private unpublished changes' where id=$1",[p]);
+ await q("update public.project_badges set letter='Q' where project_id=$1",[p]);
+ assert.deepEqual(await read(null,publicId),snapshot);
+ assert.equal(await change(owner,p,true,0,"Updated private title","Private unpublished changes",{...badge,letter:"Q"}),false);
+ assert.equal(await change(owner,p,true,1,"Public Title","Public About",badge),false);
+ assert.equal(await change(owner,p,false,1),true);assert.equal(await read(null,publicId),null);
+ own=await state(owner,p);assert.equal(own.public_id,null);assert.equal(own.published_title,null);
+ assert.equal(await change(owner,p,true,2,"Updated private title","Private unpublished changes",{...badge,letter:"Q"}),true);
+ assert.equal((await state(owner,p)).public_id,publicId);assert.equal((await read(null,publicId)).title,"Updated private title");
+ await q("update private.project_publication_controls set enabled=false");
+ assert.equal(await read(null,publicId),null);assert.equal((await state(owner,p)).public_id,null);
+ assert.equal(await change(owner,p,false,3),true);await q("update private.project_publication_controls set enabled=true");assert.equal(await read(null,publicId),null);
+ assert.equal(await change(owner,p,true,4,"Updated private title","Private unpublished changes",{...badge,letter:"Q"}),true);
+ // Core currently freezes ownership. Simulate the future authorized transfer on the isolated database only.
+ await q("alter table public.projects disable trigger projects_protect_owner");
+ await q("update public.projects set owner_id=$1 where id=$2",[editor,p]);await q("alter table public.projects enable trigger projects_protect_owner");
+ assert.equal(await read(null,publicId),null);assert.equal(await state(owner,p),null);
+ await q("delete from public.projects where id=$1",[p]);assert.equal(await read(null,publicId),null);
+ console.log("Public project SQL: exact owner consent, hidden/default off, no private projection, verified legal/role, immutable snapshot, stale revision, stable ID, gate-off withdrawal and ownership transfer/deletion PASS");
+}finally{await db.close();}

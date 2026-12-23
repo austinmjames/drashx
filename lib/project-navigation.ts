@@ -11,13 +11,17 @@ export type ProjectDestination = {
 };
 export type ProjectNavigationGroup = { label: string; destinations: ProjectDestination[] };
 
+export function isResearchResourcePath(pathname:string){
+  return pathname==="/research/resources"||pathname.startsWith("/research/people-places")||pathname.startsWith("/research/maps-timelines")||pathname.startsWith("/search/concordance")||pathname==="/browse/verse-of-the-day"||pathname.startsWith("/offline/");
+}
 export function projectNavigationGroups({slug, pathname, articlesOpen = false, verse, canPublish, resumeHref, reviewAttention}: {
   slug: string | null; pathname: string; articlesOpen?: boolean; verse?: string | null; mayWrite?: boolean; mayManage?: boolean; canPublish: boolean; resumeHref?: string | null; reviewAttention?: number|null;
 }): ProjectNavigationGroup[] {
   const root = slug ? "/projects/" + encodeURIComponent(slug) : null;
-  const readerRoute = !!root && pathname.startsWith(root + "/commentary/") &&
-    /^\/commentary\/[a-z0-9-]+\/[1-9]\d{0,3}$/.test(pathname.slice(root.length));
-  const reader = readerRoute ? pathname : slug ? (resumeHref?.startsWith(root + "/commentary/") ? resumeHref : projectPassageHref(slug,"genesis",1)) : undefined;
+  const sectionRoute=!!root&&pathname.startsWith(root+"/sections/");
+  const readerRoute = sectionRoute || (!!root && pathname.startsWith(root + "/commentary/") &&
+    /^\/commentary\/[a-z0-9-]+\/[1-9]\d{0,3}$/.test(pathname.slice(root.length)));
+  const reader = readerRoute ? pathname : slug ? ((resumeHref?.startsWith(root + "/commentary/")||resumeHref?.startsWith(root+"/sections/")) ? resumeHref : projectPassageHref(slug,"genesis",1)) : undefined;
   const url = reader ? new URL(reader,"https://drashx.com") : null;
   const passage = new URLSearchParams(url?.searchParams);
   if (readerRoute && verse && /^[1-9]\d{0,3}(?:-[1-9]\d{0,3})?$/.test(verse)) passage.set("v", verse);
@@ -28,14 +32,14 @@ export function projectNavigationGroups({slug, pathname, articlesOpen = false, v
   const primary: ProjectDestination[] = [
     {id:"reader",label:"Editor",href:readerHref,current:readerRoute && !articlesOpen},
     {id:"articles",label:"Articles",href:articleHref,current:!!root && (pathname===root+"/articles" || editingArticle || (readerRoute && articlesOpen))},
-    {id:"research",label:"Research",group:"research",current:pathname.startsWith("/browse")||pathname.startsWith("/read")},
+    {id:"research",label:"Research",group:"research",current:pathname.startsWith("/browse")||pathname.startsWith("/read")||pathname.startsWith("/research/")||isResearchResourcePath(pathname)},
     ...(typeof reviewAttention==="number"?[{id:"review" as const,label:"Review",href:slug?"/review?project="+encodeURIComponent(slug):"/review",current:pathname==="/review",badge:reviewAttention}]:[]),
     {id:"overview",label:"Projects",href:"/projects",current:pathname==="/projects"||pathname==="/projects/new"||pathname===root},
     {id:"export",label:"Export",href:root&&canPublish ? root+"/export" : undefined,current:!!root&&pathname===root+"/export"},
   ];
   const research: ProjectDestination[] = [
-    {id:"texts",label:"Texts",href:"/browse",current:pathname.startsWith("/browse")||pathname.startsWith("/read")},
-    {id:"resources",label:"Resources"},
+    {id:"texts",label:"Texts",href:"/browse",current:!isResearchResourcePath(pathname)&&(pathname.startsWith("/browse")||pathname.startsWith("/read"))},
+    {id:"resources",label:"Resources",href:"/research/resources",current:isResearchResourcePath(pathname)},
     {id:"notebook",label:"Notebook"},
   ];
   return [{label:"Workspace destinations",destinations:primary},{label:"Research",destinations:research}];

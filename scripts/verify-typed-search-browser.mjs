@@ -92,7 +92,145 @@ try {
   for(let i=0;i<100&&!ready;i++) {try {ready=(await fetch(base,{signal:AbortSignal.timeout(15000)})).ok;}catch{await sleep(200);}}
   assert(ready);
   browser=await chromium.launch({executablePath:await bundled.executablePath(),args:bundled.args});
-  if(process.env.DRASHX_PARASHAH_ONLY==="1"){
+  if(process.env.DRASHX_RESOURCE_SEARCH_ONLY==="1"){
+    for(const [width,theme,owner] of [[320,"dark",false],[390,"light",true],[768,"dark",true],[1280,"light",true]]){
+      const ctx=await browser.newContext({viewport:{width,height:820},hasTouch:width<768,isMobile:width<768,colorScheme:theme});
+      await ctx.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
+      if(owner)await ctx.addCookies([{name:"sb-127-auth-token",value:session(jewish),url:base}]);
+      const page=await ctx.newPage();page.setDefaultTimeout(17000);
+      const errors=[];page.on("pageerror",e=>errors.push(e.message));
+      await page.goto(base+(owner?"/projects/search-fixture/commentary/genesis/1":"/read/genesis/1"));
+      const search=page.getByRole("search",{name:"DrashX search"});
+      const input=search.getByRole("combobox",{name:"Search DrashX"});
+      const type=async(label)=>{await search.getByRole("button",{name:/Search type:/}).click();await search.getByRole("menuitemradio",{name:label,exact:true}).click();};
+      const results=search.getByRole("listbox",{name:"Search results"});
+      await input.fill("Genesis 1:1");await results.getByRole("option").first().waitFor();assert.match(await results.getByRole("option").first().innerText(),/1:1/);
+      const selector=search.getByRole("button",{name:/Search type:/});
+      await selector.focus();await selector.press("ArrowDown");
+      const menu=search.getByRole("menu",{name:"Search type"});await menu.waitFor();
+      const menuRows=menu.getByRole("menuitemradio");assert.deepEqual(await menuRows.allTextContents(),["All","Verse","Article","Commentary","Resources","Users"]);
+      assert(await menuRows.evaluateAll(rows=>rows.every(row=>row.getBoundingClientRect().height>=44)));
+      if(process.env.DRASHX_SEARCH_SHOTS)await page.screenshot({path:process.env.DRASHX_SEARCH_SHOTS+"/resources-menu-"+width+".png"});
+      await page.keyboard.press("End");await page.keyboard.press("ArrowUp");assert(await menu.getByRole("menuitemradio",{name:"Resources",exact:true}).evaluate(el=>el===document.activeElement));await page.keyboard.press("Enter");
+      await menu.waitFor({state:"hidden"});assert.equal(await selector.getAttribute("aria-label"),"Search type: Resources");assert.equal((await selector.textContent()).trim(),"");
+      await input.fill("map Jerusalem");const place=results.getByRole("option").filter({hasText:"Jerusalem"}).first();await place.waitFor();
+      assert(await results.getByRole("group",{name:"Resources",exact:true}).isVisible());assert.equal(await results.getByRole("group",{name:"Verse",exact:true}).count(),0);
+      assert(await results.getByRole("option").evaluateAll(nodes=>nodes.length<=4&&nodes.every(n=>n.getBoundingClientRect().height>=44)));
+      if(width<768)await place.tap();else{await input.press("ArrowDown");await input.press("Enter");}
+      await page.waitForURL(url=>url.pathname==="/research/maps-timelines"&&url.searchParams.has("place"));await page.getByRole("region",{name:"Selected place"}).getByRole("heading",{name:"Jerusalem"}).waitFor();
+      await type("Resources");await input.fill("Fall of Samaria");await results.getByRole("option").filter({hasText:"Fall of Samaria"}).first().click();
+      await page.waitForURL(url=>url.pathname==="/research/maps-timelines"&&url.hash==="#timeline-samaria");await page.getByRole("heading",{name:"Fall of Samaria"}).waitFor();
+      await type("All");await input.fill("Jerusalem");await results.getByRole("group",{name:"Resources",exact:true}).waitFor();assert(await results.getByRole("option").count()<=4);
+      await page.keyboard.press("Escape");await type("Resources");await input.fill("H7225");await results.getByRole("option").filter({hasText:"Strong’s H7225"}).click();await page.waitForURL(url=>url.pathname==="/search/concordance"&&url.searchParams.get("id")==="H7225");
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));assert.deepEqual(errors,[]);await ctx.close();
+      console.log(width,theme,"Resources filter, direct map/timeline/Strong’s, exact passage priority, All result limit PASS");
+    }
+    const publicCtx=await browser.newContext();
+    const result=await publicCtx.request.post(base+"/api/search",{data:{q:"Jerusalem",type:"resource",project:"unauthorized-fixture"}});
+    assert.equal(result.status(),200);assert.equal(result.headers()["cache-control"],"private, no-store");
+    const hits=(await result.json()).results;assert(hits.length>0&&hits.every(x=>x.kind==="resource"&&!x.href.includes("projects/")));
+    const invalid=await publicCtx.request.post(base+"/api/search",{data:{q:"Jerusalem",type:"resource",scripture:{corpus:"all",book:"",page:1}}});assert.equal(invalid.status(),400);
+    await publicCtx.close();console.log("Public-only resource queries, unauthorized project ignored, invalid Scripture filter denied PASS");
+  }else if(process.env.DRASHX_SCRIPTURE_SEARCH_ONLY==="1"){
+    for(const [width,theme,owner] of [[320,"dark",false],[390,"light",true],[768,"dark",true],[1280,"light",true]]){
+      const ctx=await browser.newContext({viewport:{width,height:820},hasTouch:width<768,isMobile:width<768,colorScheme:theme});
+      await ctx.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
+      if(owner)await ctx.addCookies([{name:"sb-127-auth-token",value:session(jewish),url:base}]);
+      const page=await ctx.newPage();page.setDefaultTimeout(17000);
+      const errors=[];page.on("pageerror",e=>errors.push(e.message));
+      const root=owner?"/projects/search-fixture/commentary":"/read";
+      await page.goto(base+root+"/genesis/1");
+      await page.locator('[data-reader-chapter][data-chapter="1"]').first().waitFor();
+      const input=page.getByRole("combobox",{name:"Search DrashX"});
+      const quick=page.getByRole("listbox",{name:"Search results"});
+      await input.fill("Gen 1:1");await quick.getByRole("option").filter({hasText:"Sample Reader"}).waitFor();
+      const order=await quick.getByRole("option").allTextContents();assert.match(order[0],/1:1/);assert.match(order.at(-1),/Sample Reader/);assert(order.length<=4);
+      if(owner){assert.match(order[1],/Fixture article/);assert.match(order[2],/Fixture commentary/);}
+      assert(await quick.getByRole("option").evaluateAll(nodes=>nodes.every(node=>node.getBoundingClientRect().height>=44)));
+      await input.press("ArrowDown");await input.press("Enter");await page.waitForURL(url=>url.pathname===root+"/genesis/1"&&url.searchParams.get("v")==="1");
+      await input.fill("mercy");
+      await quick.getByRole("option").nth(3).waitFor();
+      assert.equal(await quick.getByRole("option").count(),4);
+      const shortcut=page.getByRole("button",{name:"See all Scripture results"});
+      await shortcut.waitFor();
+      if(width<768)await shortcut.tap();else await input.press("Enter");
+      const dialog=page.getByRole("dialog",{name:"Search Scripture"});
+      const list=dialog.getByLabel("Scripture text results"),links=list.getByRole("link");
+      await links.nth(19).waitFor();
+      const first=await links.first().getAttribute("href");
+      assert(first.startsWith(root+"/"));
+      assert.equal(await links.count(),20);
+      assert(!page.url().includes("mercy"));
+      assert(await page.evaluate(()=>![...Object.values(localStorage),...Object.values(sessionStorage)].some(value=>value.includes("mercy"))));
+      const status=dialog.getByRole("status");
+      assert.match(await status.innerText(),/\d+ results/);
+      const next=dialog.getByRole("button",{name:"Next results page"});
+      await next.click();
+      await dialog.getByText(/^2 \/ /).waitFor();
+      await links.nth(19).waitFor();
+      assert.notEqual(await links.first().getAttribute("href"),first);
+      assert.equal(await next.evaluate(el=>document.activeElement===el),true);
+      if(width===1280){
+        const previous=dialog.getByRole("button",{name:"Previous results page"});await previous.click();await links.nth(19).waitFor();assert.equal(await links.first().getAttribute("href"),first);
+      }
+      const collection=dialog.getByRole("combobox",{name:"Scripture collection"});
+      await collection.click();
+      await dialog.getByRole("listbox",{name:"Scripture collection"}).getByRole("option",{name:"New Testament"}).click();
+      await links.first().waitFor();
+      const filter=dialog.getByRole("combobox",{name:"Filter by book"});
+      await filter.click();
+      await dialog.getByRole("listbox",{name:"Filter by book"}).getByRole("option",{name:"Matthew",exact:true}).click();
+      await links.first().waitFor();
+      assert((await links.evaluateAll(nodes=>nodes.map(node=>node.getAttribute("href")))).every(h=>h.includes("/matthew/")));
+      const query=dialog.getByRole("textbox",{name:"Scripture text"});
+      if(width===1280){
+        let fail=true;
+        await page.route("**/api/search",route=>{const data=route.request().postDataJSON();if(fail&&data?.scripture){fail=false;return route.fulfill({status:503,body:"unavailable"});}return route.continue();});
+        await query.fill("not-a-corpus-match-zzzz");await query.press("Enter");await dialog.getByText("Scripture search is temporarily unavailable.").waitFor();
+        await dialog.getByRole("button",{name:"Retry search"}).click();await dialog.getByText("No matching verses.",{exact:false}).waitFor();
+        await page.unroute("**/api/search");
+      }
+      await query.fill("λόγος");await query.press("Enter");await links.first().waitFor();
+      assert(await links.first().locator('[lang="grc"]').count());
+      // Change the selected corpus and verify unpointed Hebrew direction.
+      await collection.click();await dialog.getByRole("listbox",{name:"Scripture collection"}).getByRole("option",{name:"All books"}).click();
+      await query.fill("בראשית");await query.press("Enter");await links.first().waitFor();
+      assert(await links.first().locator('[lang="hbo"]').count());
+      assert.equal(await links.first().locator('[lang="hbo"]').evaluate(el=>getComputedStyle(el).direction),"rtl");
+      assert(await dialog.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      const target=await links.first().getAttribute("href");
+      if(width===1280){
+        await page.evaluate(()=>{const form=document.createElement("form");form.id="synthetic-dirty-editor";form.dataset.dxAuthoringEditor="";form.dataset.dxAuthoringDirty="true";form.style.height="10px";document.body.append(form);});
+        const rejected=page.waitForEvent("dialog").then(prompt=>prompt.dismiss());await links.first().click();await rejected;await dialog.waitFor();assert(page.url().includes("/genesis/1"));
+        await page.evaluate(()=>document.querySelector("#synthetic-dirty-editor")?.remove());
+      }
+      await links.first().click();await page.waitForURL(url=>url.pathname===new URL(target,base).pathname&&url.search===new URL(target,base).search);
+      await dialog.waitFor({state:"hidden"});
+      await input.fill("mercy");await input.press("Enter");await dialog.waitFor();
+      await page.keyboard.press("Escape");await dialog.waitFor({state:"hidden"});
+      assert(await input.evaluate(el=>document.activeElement===el));
+      const type=page.getByRole("button",{name:/Search type:/});
+      async function selectType(name){await type.click();await page.getByRole("menu",{name:"Search type"}).getByRole("menuitemradio",{name,exact:true}).click();}
+      await selectType("Users");await input.fill("sample");await quick.getByRole("option").getByText("Sample Reader",{exact:true}).waitFor();assert.equal(await quick.getByRole("option").count(),1);await input.press("Escape");
+      if(owner){
+        await selectType("Article");await input.fill("fixture");await quick.getByRole("option").getByText("Fixture article",{exact:true}).waitFor();assert.equal(await quick.getByRole("option").count(),1);await input.press("Escape");
+        await selectType("Commentary");await input.fill("fixture");await quick.getByRole("option").getByText("Fixture commentary",{exact:true}).waitFor();assert.equal(await quick.getByRole("option").count(),1);await input.press("Escape");
+      }
+      const denied=await page.request.post(base+"/api/search",{data:{q:"mercy",type:"verse",project:"unknown-project",scripture:{corpus:"all",book:"",page:1}}});
+      // Mock repository marks the owning actor a member; use a fresh guest for the denial check below.
+      if(!owner)assert.equal(denied.status(),403);
+      assert.deepEqual(errors,[]);
+      await ctx.close();console.log(width,theme,"paged Scripture, filters, language, exact links, focus, no URL leak PASS");
+    }
+    const guest=await browser.newContext();
+    const req=guest.request;
+    const body={q:"mercy",type:"verse",project:"search-fixture",scripture:{corpus:"all",book:"",page:1}};
+    const denied=await req.post(base+"/api/search",{data:body});assert.equal(denied.status(),403);assert.deepEqual((await denied.json()).results,[]);
+    const response=await req.post(base+"/api/search",{data:{...body,project:undefined}});assert(response.ok());assert.equal(response.headers()["cache-control"],"private, no-store");assert.match(response.headers()["x-robots-tag"],/\bnoindex\b/);assert.equal((await response.json()).results.length,20);
+    const invalid=await req.post(base+"/api/search",{data:{...body,project:undefined,scripture:{corpus:"nt",book:"genesis",page:1}}});assert.equal(invalid.status(),400);
+    await guest.close();console.log("Anonymous cross-project denial, no-store, noindex, invalid filter rejection PASS");
+  }else if(process.env.DRASHX_PARASHAH_ONLY==="1"){
     for(const width of process.env.DRASHX_TEST_WIDTH?[Number(process.env.DRASHX_TEST_WIDTH)]:[320,390,768,1280]){
       const context=await browser.newContext({viewport:{width,height:860},hasTouch:width<768,isMobile:width<768});
       await context.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
@@ -174,7 +312,7 @@ try {
     await type.press("ArrowDown");
     await typeMenu.waitFor();
     const choices=typeMenu.getByRole("menuitemradio");
-    assert.deepEqual(await choices.allTextContents(),["All","Verse","Article","Commentary","Users"]);
+    assert.deepEqual(await choices.allTextContents(),["All","Verse","Article","Commentary","Resources","Users"]);
     assert(await choices.evaluateAll(rows=>rows.every((row,index)=>row.getBoundingClientRect().height>=44 && (index===0 || row.querySelector("svg")))));
     assert(await typeMenu.evaluate(el=>parseFloat(getComputedStyle(el).borderRadius)>=12));
     if(process.env.DRASHX_SEARCH_SHOTS && (width===390 || width===768)) await page.screenshot({path:process.env.DRASHX_SEARCH_SHOTS+"/search-type-"+width+".png"});

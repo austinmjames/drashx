@@ -1,0 +1,14 @@
+import assert from "node:assert/strict";
+import { decodeContributionTotals,decodePortfolioState,decodePublishedPortfolio,selectedPortfolioIds } from "../lib/profile-portfolio";
+const id="27000000-0000-4000-8000-000000000001";
+const row={id,title:"Public work",reference:"Genesis 1:1",kind:"commentary",published_at:"2026-12-22T08:00:00Z",byline:"Approved pen name",author_id:"PRIVATE",project_slug:"SECRET"};
+const raw={works:[row],projects:1,commentary:1,articles:null,translated_verses:999,private_project_names:["SECRET"]};
+const publicData=decodePublishedPortfolio(raw);assert(publicData);assert.equal(publicData.works.length,1);assert.equal(publicData.works[0].byline,"Approved pen name");assert(!JSON.stringify(publicData).includes("SECRET")&&!JSON.stringify(publicData).includes("PRIVATE")&&!JSON.stringify(publicData).includes("999"));
+assert.equal(decodePublishedPortfolio({...raw,projects:-1}),null);
+assert.equal(decodePublishedPortfolio({...raw,works:Array(51).fill(row)}),null);
+assert.deepEqual(decodeContributionTotals({projects:1,commentary:2,articles:3,translated_verses:4,replies:5}),{projects:1,commentary:2,articles:3,translatedVerses:4,replies:5});
+assert.equal(decodeContributionTotals({projects:4,commentary:3,articles:2,translated_verses:null,replies:0}),null);
+const prefs={enabled:true,revision:0,show_works:false,show_project_count:false,show_commentary_count:false,show_article_count:false,selected:[id],candidates:[row]};
+assert(decodePortfolioState(prefs));assert.deepEqual(decodePortfolioState({...prefs,eligible:{projects:1,commentary:2,articles:0,private_ids:["SECRET"]}})?.eligible,{projects:1,commentary:2,articles:0});assert.equal(decodePortfolioState({...prefs,selected:[id,id]}),null);assert.equal(decodePortfolioState({...prefs,selected:["private"]}),null);
+assert.deepEqual(selectedPortfolioIds([id]),[id]);assert.equal(selectedPortfolioIds([id,id]),null);assert.equal(selectedPortfolioIds(["https://example.invalid"]),null);
+console.log("Portfolio projections, private totals, independent visibility and selected work validation PASS");

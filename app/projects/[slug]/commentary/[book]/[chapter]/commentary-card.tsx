@@ -1,7 +1,9 @@
 "use client";
 
-import { Ellipsis, MessageCircleQuestion, Pencil, Trash2 } from "lucide-react";
+import { Ellipsis, MessageCircleQuestion, Pencil, Trash2, Globe2, Share2 } from "lucide-react";
 import Link from "next/link";
+import {GuardedWorkspaceLink} from "@/app/components/guarded-workspace-link";
+import { PublishedWorkShareDialog } from "@/app/components/published-work-share";
 import { useEffect, useId, useLayoutEffect, useRef, useState, type ComponentProps, type ReactNode } from "react";
 import { CommentaryMoveButtons } from "./commentary-order";
 import { OtherAuthorEditDialog } from "./other-author-edit-dialog";
@@ -12,7 +14,7 @@ import { accountSecondaryButtonClass } from "@/app/components/account-fields";
 const menuItem = "flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-start text-sm font-medium hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring";
 type NoteEditor = Omit<ComponentProps<typeof StudioEditor>, "children" | "open" | "hideTrigger" | "onDismiss">;
 
-export function CommentaryCard({ id, orderId, avatar, heading, body, replies, deleteAction, editor, opinionHref }: {
+export function CommentaryCard({ id, orderId, avatar, heading, body, replies, deleteAction, editor, opinionHref, publicationHref, linkShareHref, publishedShareUrl }: {
   id: string;
   orderId: number;
   avatar: ReactNode;
@@ -23,7 +25,11 @@ export function CommentaryCard({ id, orderId, avatar, heading, body, replies, de
   editor?: NoteEditor;
   /** Only set when 2nd Opinion ships and this note/project is eligible. */
   opinionHref?: string;
+  publicationHref?: string;
+  linkShareHref?: string;
+  publishedShareUrl?: string;
 }) {
+  const [shareFallback,setShareFallback]=useState(false);
   const [open, setOpen] = useState(false);
   const [confirmEdit, setConfirmEdit] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
@@ -53,6 +59,8 @@ export function CommentaryCard({ id, orderId, avatar, heading, body, replies, de
     if (restoreFocus) requestAnimationFrame(() => focusInCommentaryPane(control.current));
   }
 
+  function closeForNavigation(){const readerSheet=control.current?.closest<HTMLDialogElement>("dialog");closeActions();if(readerSheet?.open)readerSheet.close();}
+
   useLayoutEffect(() => {
     if (!open) return;
     const menu = popup.current;
@@ -78,7 +86,7 @@ export function CommentaryCard({ id, orderId, avatar, heading, body, replies, de
     <header className="flex min-w-0 items-center justify-between gap-2">
       {avatar}
       <div data-commentary-card-actions className="flex shrink-0 items-center"><CommentaryMoveButtons id={orderId} />
-      {(editor || deleteAction || opinionHref) && <div className="shrink-0">
+      {(editor || deleteAction || opinionHref || publicationHref || linkShareHref || publishedShareUrl) && <div className="shrink-0">
         <button ref={control} type="button" aria-label="Commentary options" title="Commentary options" aria-haspopup="dialog" aria-controls={popupId} aria-expanded={open}
           className="inline-flex size-11 items-center justify-center rounded-full text-fg-secondary-elevated hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"
           onClick={() => setOpen(true)}><Ellipsis aria-hidden="true" className="size-5" /></button>
@@ -93,6 +101,9 @@ export function CommentaryCard({ id, orderId, avatar, heading, body, replies, de
           {opinionHref && <Link href={opinionHref} className={menuItem} onClick={() => closeActions()}>
             <MessageCircleQuestion aria-hidden="true" className="size-4 shrink-0" /> Get a 2nd Opinion
           </Link>}
+          {publishedShareUrl&&<button type="button" className={menuItem} onClick={()=>{closeActions();setShareFallback(true);}}><Share2 aria-hidden="true" className="size-4 shrink-0"/> Share commentary</button>}
+          {linkShareHref&&<GuardedWorkspaceLink href={linkShareHref} prefetch={false} className={menuItem} onNavigate={closeForNavigation}><Share2 aria-hidden="true" className="size-4 shrink-0"/> {publishedShareUrl?"Manage share link":"Share commentary"}</GuardedWorkspaceLink>}
+          {publicationHref&&<GuardedWorkspaceLink href={publicationHref} prefetch={false} className={menuItem} onNavigate={closeForNavigation}><Globe2 aria-hidden="true" className="size-4 shrink-0"/> Review publication</GuardedWorkspaceLink>}
           {deleteAction && <button type="button" className={menuItem} onClick={() => {
             closeActions();
             setConfirmDelete(true);
@@ -101,6 +112,7 @@ export function CommentaryCard({ id, orderId, avatar, heading, body, replies, de
         </dialog>}
       </div>}</div>
     </header>
+    {shareFallback&&publishedShareUrl&&<PublishedWorkShareDialog url={publishedShareUrl} onClose={()=>{setShareFallback(false);requestAnimationFrame(()=>focusInCommentaryPane(control.current));}}/>}
     {confirmDelete && deleteAction && <dialog ref={deleting} aria-labelledby={deleteTitle}
       className="fixed inset-0 m-auto w-[calc(100%-2rem)] max-w-md rounded-3xl bg-md-dialog p-6 text-fg-primary shadow-xl backdrop:bg-scrim/50"
       onCancel={event => { event.preventDefault(); closeDelete(); }}>

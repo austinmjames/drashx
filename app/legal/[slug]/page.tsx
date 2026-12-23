@@ -65,6 +65,14 @@ function LegalPage({ document: doc }: { document: NonNullable<ReturnType<typeof 
         ))}
       </nav>
       <LegalDocumentSections document={doc} />
+      {doc.slug==="attributions"&&<section className="grid gap-2 rounded-2xl bg-md-surface-container p-4 text-sm leading-6" aria-label="Additional research data credits">
+        <h2 className="text-base font-semibold">People and places research</h2>
+        <p>Adapted from <a className="text-md-primary underline" href="https://github.com/STEPBible/STEPBible-Data/tree/5de0a47f35f0fc13dfe1430d104e5db8a4285f9c" target="_blank" rel="noreferrer">STEPBible TIPNR</a>, created by STEPBible.org based on work at Tyndale House Cambridge, and <a className="text-md-primary underline" href="https://github.com/openbibleinfo/Bible-Geocoding-Data/tree/7eb18a5ee62f27b9b93bd6689ea272d76dd23b8f" target="_blank" rel="noreferrer">OpenBible.info Bible Geocoding Data</a>, both <a className="text-md-primary underline" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>. Eligible modern point coordinates derive from <a className="text-md-primary underline" href="https://www.wikidata.org/wiki/Wikidata:Licensing" target="_blank" rel="noreferrer">Wikidata structured data</a> (CC0). The adapted data excludes raw source prose, third-party maps and images, and unresolved verse mappings.</p>
+        <Link href="/research/people-places" className={informationLinkClass}>Browse the research catalog</Link>
+        <h2 className="text-base font-semibold">Maps and timelines</h2>
+        <p>Modern land outlines and inland waters: <a className="text-md-primary underline" href="https://www.naturalearthdata.com/about/terms-of-use/" target="_blank" rel="noreferrer">Natural Earth</a> (public domain). Historical timeline entries use independently authored summaries of factual dates, linked to museum sources; no museum images or article text are reproduced. A supplemental Old City of Jerusalem coordinate uses a separate verified Wikidata CC0 record.</p>
+        <Link href="/research/maps-timelines" className={informationLinkClass}>Explore maps and timelines</Link>
+      </section>}
     </main>
   );
 }

@@ -1,0 +1,103 @@
+"use client";
+
+import { Check, Dice5, Glasses, Palette, RotateCcw, Scissors, Smile, UserRound, X } from "lucide-react";
+import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
+import { useActionConfirmation } from "@/app/components/action-confirmation";
+import { accountButtonClass,accountSecondaryButtonClass } from "@/app/components/account-fields";
+import { CustomAvatarArt } from "@/app/components/custom-avatar-art";
+import { customAvatarOptions,customAvatarLabel,defaultCustomAvatar,randomCustomAvatar,type CustomAvatarRecipe,type CustomAvatarKey } from "@/lib/custom-avatar";
+
+const categories=[
+ {key:"basic",label:"Basic",Icon:UserRound,fields:[["presentation","Presentation"],["ageAppearance","Age appearance"],["skin","Skin color"],["shirt","Shirt style"],["shirtColor","Shirt color"]]},
+ {key:"face",label:"Face",Icon:Smile,fields:[["eyes","Eye shape"],["eyeColor","Eye color"],["nose","Nose shape"],["mouth","Lips / mouth"]]},
+ {key:"hair",label:"Hair",Icon:Scissors,fields:[["hair","Hairstyle"],["hairColor","Hair color"],["facialHair","Facial hair"],["facialHairColor","Facial hair color"]]},
+ {key:"accessories",label:"Accessories",Icon:Glasses,fields:[["glasses","Glasses"],["headwear","Hats & headwear"],["headwearColor","Headwear color"],["accessory","Accessories"],["earrings","Earrings"],["necklace","Necklace"],["jewelryColor","Jewelry color"]]},
+ {key:"background",label:"Background",Icon:Palette,fields:[["background","Background color"]]},
+] as const;
+type Category=(typeof categories)[number]["key"];
+const colorTokens:Partial<Record<CustomAvatarKey,string>>={skin:"--portrait-skin",eyeColor:"--portrait-eye",hairColor:"--portrait-hair",facialHairColor:"--portrait-facial",shirtColor:"--portrait-shirt",headwearColor:"--portrait-hat",jewelryColor:"--portrait-metal",background:"--avatar-fill"};
+function relevant(field:CustomAvatarKey,r:CustomAvatarRecipe){
+ if(field==="facialHairColor")return r.facialHair!=="none";
+ if(field==="headwearColor")return r.headwear!=="none";
+ if(field==="eyeColor")return r.eyes!=="happy";
+ if(field==="jewelryColor")return r.earrings!=="none"||r.necklace!=="none";
+ return true;
+}
+const equal=(a:CustomAvatarRecipe,b:CustomAvatarRecipe)=>(Object.keys(customAvatarOptions) as CustomAvatarKey[]).every(key=>a[key]===b[key]);
+function ColorChip({recipe:r,field}:{recipe:CustomAvatarRecipe;field:CustomAvatarKey}){
+ const token=colorTokens[field];
+ if(!token)return null;
+ return <span aria-hidden="true" data-avatar-background={r.background} data-avatar-foreground="navy" data-skin={r.skin}
+  data-hair-color={r.hairColor} data-facial-color={r.facialHairColor} data-eye-color={r.eyeColor}
+  data-shirt-color={r.shirtColor} data-headwear-color={r.headwearColor} data-jewelry-color={r.jewelryColor}
+  className="dx-profile-avatar dx-custom-avatar inline-flex size-8 items-center justify-center rounded-full border border-border-control"
+  style={{backgroundColor:`var(${token})`}}/>;
+}
+export function CustomAvatarBuilder({initial,onApply,onDismiss}:{initial:CustomAvatarRecipe;onApply:(recipe:CustomAvatarRecipe)=>void;onDismiss:()=>void}){
+ const [recipe,setRecipe]=useState(initial);
+ const [category,setCategory]=useState<Category>("basic");
+ const dialog=useRef<HTMLDialogElement>(null),tabs=useRef<Array<HTMLButtonElement|null>>([]),panel=useRef<HTMLDivElement>(null);
+ const id=useId(),title=useRef<HTMLHeadingElement>(null);
+ const selected=categories.findIndex(c=>c.key===category);
+ const dirty=!equal(recipe,initial);
+ const {confirm,confirmationDialog}=useActionConfirmation();
+ useEffect(()=>{const el=dialog.current;if(el&&!el.open)el.showModal();title.current?.focus({preventScroll:true});return()=>{if(el?.open)el.close();};},[]);
+ useEffect(()=>{panel.current?.scrollTo({top:0});tabs.current[selected]?.scrollIntoView({block:"nearest",inline:"nearest"});},[selected]);
+ async function dismiss(trigger?:HTMLElement|null){
+  if(dirty&&!await confirm({title:"Discard avatar changes?",description:"Your unsaved avatar adjustments will be lost. Your current profile avatar remains unchanged.",action:"Discard changes",destructive:true},trigger))return;
+  dialog.current?.close();onDismiss();
+ }
+ function apply(){dialog.current?.close();onApply(recipe);}
+ function keyNav(event:KeyboardEvent<HTMLButtonElement>,index:number){
+  const rtl=getComputedStyle(event.currentTarget).direction==="rtl";
+  const delta=event.key==="ArrowRight"?(rtl?-1:1):event.key==="ArrowLeft"?(rtl?1:-1):0;
+  const next=event.key==="Home"?0:event.key==="End"?categories.length-1:delta?(index+delta+categories.length)%categories.length:-1;
+  if(next<0)return;event.preventDefault();setCategory(categories[next].key);tabs.current[next]?.focus();
+ }
+ return <dialog ref={dialog} aria-labelledby={`${id}-title`} aria-describedby={`${id}-description`}
+   className="fixed inset-0 m-auto max-h-[calc(100dvh-1rem)] w-[calc(100%-1rem)] max-w-2xl overflow-hidden rounded-3xl bg-md-dialog p-0 text-fg-primary shadow-xl backdrop:bg-scrim/45"
+   onCancel={event=>{event.preventDefault();event.stopPropagation();void dismiss();}} onClick={event=>{if(event.target===event.currentTarget){const r=event.currentTarget.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)void dismiss();}}}>
+  <div className="flex max-h-[calc(100dvh-1rem)] min-w-0 flex-col">
+   <header className="flex shrink-0 items-center justify-between gap-2 px-3 py-2 sm:px-4">
+    <div className="min-w-0"><h2 ref={title} tabIndex={-1} id={`${id}-title`} className="text-lg font-semibold outline-none">Custom avatar builder</h2><p id={`${id}-description`} className="text-xs text-fg-secondary">Illustrated styling, not personal identity information.</p></div>
+    <button type="button" aria-label="Close custom avatar builder" onClick={event=>void dismiss(event.currentTarget)} className="grid size-11 shrink-0 place-items-center rounded-full hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><X aria-hidden="true" className="size-5"/></button>
+   </header>
+   <section data-avatar-sticky-preview className="grid shrink-0 justify-items-center gap-1 border-t border-border-subtle bg-md-surface-container px-3 py-2">
+    <div aria-label="Live avatar preview" role="img"><CustomAvatarArt recipe={recipe} className="size-28 sm:size-36"/></div>
+    <div className="flex flex-wrap justify-center gap-1">
+     <button type="button" onClick={()=>setRecipe(previous=>randomCustomAvatar(previous))} className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 text-sm font-medium text-md-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><Dice5 className="size-4" aria-hidden="true"/>Randomize</button>
+     <button type="button" onClick={()=>setRecipe(defaultCustomAvatar)} className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 text-sm font-medium text-fg-secondary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><RotateCcw className="size-4" aria-hidden="true"/>Reset</button>
+    </div>
+   </section>
+   <div role="tablist" aria-label="Avatar categories" className="dx-scroll flex shrink-0 gap-1 overflow-x-auto border-y border-border-subtle bg-md-dialog px-2 py-1">
+    {categories.map(({key,label,Icon},index)=><button key={key} ref={el=>{tabs.current[index]=el;}} type="button" role="tab" id={`${id}-${key}-tab`} aria-controls={`${id}-${key}-panel`} aria-selected={selected===index} tabIndex={selected===index?0:-1}
+     onClick={()=>setCategory(key)} onKeyDown={e=>keyNav(e,index)} className="flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-sm font-medium text-fg-secondary aria-selected:bg-md-secondary-container aria-selected:text-fg-primary focus-visible:outline-2 focus-visible:outline-focus-ring"><Icon className="size-4" aria-hidden="true"/>{label}</button>)}
+   </div>
+   <div ref={panel} data-avatar-options-scroll className="dx-scroll min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-contain px-3 py-3 sm:px-4">
+    {categories.map(group=><section key={group.key} hidden={group.key!==category} role="tabpanel" id={`${id}-${group.key}-panel`} aria-labelledby={`${id}-${group.key}-tab`} className={group.key===category?"grid min-w-0 gap-3":undefined}>
+     {group.key===category&&group.fields.filter(([field])=>relevant(field,recipe)).map(([field,label])=><div key={field} className="grid min-w-0 gap-1">
+      <h3 id={`${id}-${field}-label`} className="text-sm font-medium">{label}</h3>
+      {field==="headwear"&&<p className="text-xs text-fg-secondary">All styles are available independently of presentation.</p>}
+      <div role="group" aria-labelledby={`${id}-${field}-label`} className="dx-scroll flex min-w-0 gap-2 overflow-x-auto pb-1">
+       {customAvatarOptions[field].map(value=>{
+        const choice={...recipe,[field]:value},active=recipe[field]===value;
+        return <button key={value} type="button" aria-pressed={active} onClick={()=>setRecipe(choice)}
+         className="relative inline-flex min-h-11 w-24 shrink-0 flex-col items-center justify-center gap-1 rounded-xl border border-border-subtle p-2 text-center text-xs leading-tight text-fg-secondary aria-pressed:border-md-primary aria-pressed:bg-md-secondary-container aria-pressed:text-fg-primary focus-visible:outline-2 focus-visible:outline-focus-ring">
+          {colorTokens[field]?<ColorChip recipe={choice} field={field}/>:<CustomAvatarArt recipe={choice} className="size-12"/>}
+          <span className="wrap-anywhere">{customAvatarLabel(value)}</span>
+          {active&&<span className="absolute end-1 top-1 grid size-4 place-items-center rounded-full bg-md-primary text-md-on-primary"><Check className="size-3" aria-hidden="true"/></span>}
+        </button>;
+       })}
+      </div>
+     </div>)}
+    </section>)}
+   </div>
+   <footer className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-border-subtle bg-md-dialog p-3">
+    <p className="basis-full text-xs text-fg-secondary">Apply the recipe, then save your profile to keep it.</p>
+    <button type="button" onClick={event=>void dismiss(event.currentTarget)} className={accountSecondaryButtonClass}>Cancel</button>
+    <button type="button" onClick={apply} className={accountButtonClass}>Apply avatar</button>
+   </footer>
+  </div>
+  {confirmationDialog}
+ </dialog>;
+}

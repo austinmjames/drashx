@@ -1,5 +1,7 @@
 import type { PublicTranslationChoice, PublicTranslationTexts } from "@/lib/public-translation-choice";
 
+import type {PublicOriginalChoice,PublicOriginalTexts} from "@/lib/public-original-source";
+
 export type VerseHighlight = {
   start: number;
   end: number;
@@ -11,6 +13,7 @@ export type ReaderVerse = {
   original: string;
   translation: string;
   publicTranslationTexts?: PublicTranslationTexts;
+  publicOriginalTexts?: PublicOriginalTexts;
   omittedInBase: boolean;
   parashah: string | null;
 };
@@ -31,6 +34,7 @@ export type ReaderChapter = {
   languageCode: string;
   translationTitle: string;
   publicTranslationChoices?: PublicTranslationChoice[];
+  publicOriginalChoices?:PublicOriginalChoice[];
   workTitle: string;
   source: "database" | "files";
   notice: string | null;

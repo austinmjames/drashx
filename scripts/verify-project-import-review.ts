@@ -1,0 +1,15 @@
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {importReviewErrorCsv,importReviewReference,IMPORT_STATUS_LABELS} from "@/lib/project-import-review";
+import {previewProjectImport,requestedImportChapters,PROJECT_IMPORT_COLUMNS} from "@/lib/project-import-csv";
+for(const name of ["commentary-v1.csv","translation-v1.csv"])assert.deepEqual(readFileSync("public/templates/"+name),readFileSync("docs/templates/"+name));
+assert.deepEqual(readFileSync("public/templates/import-readme-v1.md"),readFileSync("docs/templates/README.md"));
+const bytes=new TextEncoder().encode(PROJECT_IMPORT_COLUMNS.commentary.join(",")+"\nGen,1,1,3,title,body,note,,source");
+const catalog=[{book:"Gen",chapter:1,verse:1,id:1},{book:"Gen",chapter:1,verse:2,id:2},{book:"Gen",chapter:1,verse:3,id:3},{book:"Gen",chapter:1,verse:4,id:4},{book:"Gen",chapter:1,verse:4,id:5}];
+assert.deepEqual(requestedImportChapters(bytes,"commentary","hebrew"),[{book:"Gen",chapter:1}]);
+const result=previewProjectImport(bytes,"commentary","hebrew",catalog);assert.equal(result.errors.length,0);assert.equal(importReviewReference(result.rows[0]),"Gen 1:1–3");
+assert.equal(result.rows[0].sourceReference,"Gen 1:1–3");
+assert(importReviewErrorCsv([{line:2,code:"reference",message:'=HYPERLINK("bad")'},{line:3,code:"csv",message:"\t+bad"}]).includes('"\'=HYPERLINK(""bad"")"'));
+assert(importReviewErrorCsv([{line:2,code:"csv",message:"\t+bad"}]).includes('"\'\t+bad"'));
+assert(IMPORT_STATUS_LABELS.protected_translation.includes("skip"));
+console.log("Project import review: canonical mapping, unrelated split verses, template parity, report formula safety and protected statuses PASS");

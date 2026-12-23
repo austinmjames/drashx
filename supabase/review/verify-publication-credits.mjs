@@ -1,0 +1,77 @@
+import assert from "node:assert/strict";
+import {readFile,readdir} from "node:fs/promises";
+const {PGlite}=await import(process.env.DRASHX_PGLITE_MODULE);
+const db=new PGlite();
+const [owner,editor,translator,viewer,former,stranger,pending]=Array.from({length:7},(_,i)=>"23200000-0000-4000-8000-"+String(i+1).padStart(12,"0"));
+const ids=[owner,editor,translator,viewer,former,stranger,pending];
+const q=async(sql,args=[]) => (await db.query(sql,args)).rows;
+const first=async(sql,args=[]) => (await q(sql,args))[0];
+const actor=async(id,fn)=>{await db.exec("begin");try{await db.exec(id?"set local role authenticated":"set local role anon");await q("select set_config('request.jwt.claim.sub',$1,true)",[id??""]);const result=await fn();await db.exec("commit");return result;}catch(error){await db.exec("rollback");throw error;}};
+const save=(id,credit,allow,revision=0)=>actor(id,()=>first("select public.set_my_publication_credit($1,$2,$3) data",[credit,allow,revision])).then(x=>x.data);
+const credits=(id,project)=>actor(id,()=>first("select public.project_credit_candidates($1) data",[project])).then(x=>x.data);
+try{
+ await db.exec(await readFile("supabase/tests/auth_stub.sql","utf8"));
+ await db.exec("alter table auth.users add column email text unique, add column email_confirmed_at timestamptz");
+ for(const f of (await readdir("supabase/migrations")).filter(x=>x.endsWith(".sql")).sort())await db.exec(await readFile("supabase/migrations/"+f,"utf8"));
+ for(const id of ids){
+   await q("insert into auth.users(id,email,email_confirmed_at,raw_user_meta_data) values($1,$2,now(),$3)",[id,id+"@example.invalid",JSON.stringify({full_name:"Private Legal Name",collaboration_name:"Collaboration Name"})]);
+   await q("insert into public.legal_acceptances(user_id,slug,version) select $1,slug,version from public.legal_documents where requires_acceptance",[id]);
+ }
+ const p=(await first("insert into public.projects(slug,title,owner_id) values('credits-fixture','Credit fixture',$1) returning id",[owner])).id;
+ const p2=(await first("insert into public.projects(slug,title,owner_id) values('credits-unshared','Other fixture',$1) returning id",[stranger])).id;
+ for(const id of [editor,translator,pending])await q("insert into public.project_members(project_id,user_id,role) values($1,$2,'editor')",[p,id]);
+ await q("insert into public.project_members(project_id,user_id,role) values($1,$2,'viewer')",[p,viewer]);
+ const book=await first("select id from public.books where slug='genesis'");
+ const ch=await first("insert into public.chapters(book_id,number) values($1,1) returning id",[book.id]);
+ const v=await first("insert into public.verses(chapter_id,number,osis_id,original_text) values($1,1,'Gen.1.1','בראשית') returning id",[ch.id]);
+ const v2=await first("insert into public.verses(chapter_id,number,osis_id,original_text) values($1,2,'Gen.1.2','והארץ') returning id",[ch.id]);
+ for(const [i,id] of [owner,editor,former,pending].entries())await q("insert into public.commentaries(project_id,verse_id,author_id,sort_order,kind,body) values($1,$2,$3,$4,'note','Written commentary')",[p,v.id,id,i]);
+ await q("insert into public.commentaries(project_id,verse_id,author_id,sort_order,kind,body) values($1,$2,$3,0,'note','Other project commentary')",[p2,v.id,stranger]);
+ const art=await actor(editor,()=>first("insert into public.chapter_intro_articles(project_id,scope,title,body) values($1,'project','New article','Written article') returning id,credit_author_id",[p]));
+ assert.equal(art.credit_author_id,editor);
+ await actor(owner,()=>q("update public.chapter_intro_articles set title='Edited title' where id=$1",[art.id]));
+ assert.equal((await first("select credit_author_id from public.chapter_intro_articles where id=$1",[art.id])).credit_author_id,editor);
+ await assert.rejects(actor(owner,()=>q("update public.chapter_intro_articles set credit_author_id=$1 where id=$2",[owner,art.id])),{code:"42501"});
+ await q("insert into public.chapter_intro_articles(project_id,scope,title,body) values($1,'project','Unknown article','Legacy article')",[p]);
+ const tr=await first("select id from public.translations where slug='jps-1917'");
+ await q("insert into public.project_verse_translations(project_id,verse_id,body,base_translation_id,updated_by,is_edited,base_edition) values($1,$2,'Translated version',$3,$4,true,'standard'),($1,$5,'Translated second',$3,$6,true,'standard')",[p,v.id,tr.id,translator,v2.id,editor]);
+ assert.deepEqual(await credits(owner,p),{enabled:false});assert.equal(await save(owner,"Approved Owner",true),null);
+ await q("update private.publication_credit_controls set enabled=true");
+ assert.equal((await save(owner,"  Approved Owner  ",true)).credit,"Approved Owner");
+ const memberSetting=await save(editor,"Editor Pen",false);assert.equal(memberSetting.credit,"Editor Pen");
+ const translatorSetting=await save(translator,"",true);assert(translatorSetting.allow_username);
+ await save(former,"Former Author",false);
+ await save(viewer,"Not a manuscript contributor",true);
+ assert.equal(await save(editor,"Stale overwrite",false,0),null);
+ await assert.rejects(actor(editor,()=>q("select * from private.publication_credit_settings")),{code:"42501"});
+ const result=await credits(owner,p);
+ assert.equal(result.unknown_articles,1);assert.equal(result.overflow,0);assert.equal(result.candidates.length,5);
+ const by=new Map(result.candidates.map(c=>[c.user_id,c]));
+ assert.equal(by.get(owner).name,"Approved Owner");assert(by.get(owner).editor&&!by.get(owner).translator);
+ assert.equal(by.get(editor).name,"Editor Pen");assert(by.get(editor).editor&&by.get(editor).translator);
+ assert.equal(by.get(translator).name,translatorSetting.username);assert(!by.get(translator).editor&&by.get(translator).translator);
+ assert.equal(by.get(former).name,"Former Author");assert.equal(by.get(former).label,null);
+ assert.equal(by.get(pending).name,null);assert(by.get(pending).label);assert(!by.has(viewer)&&!by.has(stranger));
+ assert(!JSON.stringify(result).includes("Private Legal Name")&&!JSON.stringify(result).includes("Collaboration Name")&&!JSON.stringify(result).includes("@example.invalid"));
+ assert.equal(await credits(stranger,p),null);await assert.rejects(credits(null,p),{code:"42501"});
+ // Saved defaults store only linked identity and order, never a print name.
+ const options={credits:[{contributorId:editor,name:"Injected linked name",role:"editor"},{name:"Manual Press",role:"publisher"}],creditExclusions:[pending]};
+ await actor(owner,()=>q("update public.projects set export_settings=$1 where id=$2",[JSON.stringify(options),p]));
+ const stored=(await first("select export_settings from public.projects where id=$1",[p])).export_settings;
+ assert.equal(stored.credits[0].name,"");assert.equal(stored.credits[1].name,"Manual Press");
+ await assert.rejects(actor(editor,()=>q("update public.projects set export_settings=$1 where id=$2",[JSON.stringify({...stored,credits:[]}),p])),{code:"42501"});
+ await actor(editor,()=>q("update public.projects set export_settings=$1 where id=$2",[JSON.stringify({...stored,trim:2}),p]));
+ await q("update private.publication_credit_controls set enabled=false");assert.equal(await save(editor,"New Pen",false,1),null);
+ assert.equal((await save(editor,"",false,1)).credit,"");await q("update private.publication_credit_controls set enabled=true");
+ assert.equal((await credits(owner,p)).candidates.find(c=>c.user_id===editor).name,null);
+ // An unconfirmed or suspended actor cannot retrieve contributor identities or grant consent.
+ await q("update auth.users set email_confirmed_at=null where id=$1",[viewer]);
+ assert.equal(await credits(viewer,p),null);
+ assert.equal(await save(viewer,"No consent",false,1),null);
+ await q("create table if not exists private.account_suspensions(user_id uuid primary key,actor_id uuid,reason text)");
+ await q("insert into private.account_suspensions(user_id,actor_id,reason) values($1,$2,'Synthetic suspension')",[owner,stranger]);
+ assert.equal(await credits(owner,p),null);
+ assert.equal(await save(owner,"New name",true,1),null);
+ assert.equal((await save(owner,"",false,1)).credit,"");
+ console.log("Publication credit SQL: gate, individual consent/withdrawal, actual contribution roles, nonmembers, old article unknown, no private fallback, owner order and sanitized defaults PASS");
+}finally{await db.close();}

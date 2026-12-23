@@ -1,6 +1,6 @@
 import { parseArticleExclusions } from "./export-article-selection";
 import type { ReaderNaming } from "./reader-names";
-import { parseExportCredits, type ExportCredit } from "./export-credits";
+import { parseExportCredits, contributorIdPattern, EXPORT_LINKED_CREDIT_LIMIT, type ExportCredit } from "./export-credits";
 import { DEFAULT_VERSE_NUMBERING, exportLastChapter, parseVerseNumbering, type VerseNumbering } from "./verse-numbering";
 import {
   DEFAULT_HARDCOVER_TRIM_INDEX,
@@ -47,6 +47,7 @@ export type ExportOptions = {
   fields: ExportFields;
   // Absent means older settings. An explicit empty list clears inherited credits.
   credits?: ExportCredit[];
+  creditExclusions?: string[];
 };
 
 export function effectiveVerseLayout(options: Pick<ExportOptions,"original"|"translation"|"verseColumns"|"verseLayout">): VerseLayout {
@@ -101,6 +102,10 @@ export function parseExportOptions(value: unknown, books: ExportBook[], restorin
   if (excludedArticles === null) return "Choose a valid set of articles.";
   const credits = input.credits === undefined ? undefined : parseExportCredits(input.credits);
   if (credits === null) return "Enter a name and role for each credit, or remove the unfinished row.";
+  const exclusions=input.creditExclusions;
+  if(exclusions!==undefined&&(!Array.isArray(exclusions)||exclusions.length>EXPORT_LINKED_CREDIT_LIMIT||exclusions.some(id=>typeof id!=="string"||!contributorIdPattern.test(id))))return "Choose valid contributor exclusions.";
+  const creditExclusions=Array.isArray(exclusions)?[...new Set(exclusions.map(id=>String(id).toLowerCase()))]:undefined;
+  if(credits?.some(c=>c.contributorId&&creditExclusions?.includes(c.contributorId)))return "A credited contributor cannot also be excluded.";
   if (EXPORT_FIELDS.some(key => typeof meta[key] !== "string" || meta[key].length > (key === "rights" ? 2000 : 250))) return "Shorten the title or copyright fields.";
   return {
     trim: input.trim as number, margins: input.margins, numbering,
@@ -117,6 +122,7 @@ export function parseExportOptions(value: unknown, books: ExportBook[], restorin
     sidenotes: input.commentary === true && input.sidenotes === true, front: input.front as boolean, back: input.back as boolean,
     ...(excludedArticles?.length ? {excludedArticles} : {}),
     ...(credits && { credits }),
+    ...(creditExclusions && {creditExclusions}),
     fields: Object.fromEntries(EXPORT_FIELDS.map(key => [key, (meta[key] as string).trim()])) as ExportFields,
   };
 }

@@ -656,14 +656,16 @@ select '22222222-2222-4222-8222-222222222222', id, 'include'
 from public.books
 where slug = 'exodus';
 
-reset role;
-select set_config('request.jwt.claim.sub', '11111111-1111-4111-8111-111111111111', false);
-set role authenticated;
-
+-- Retired library preferences are now client-read-only; create both legacy rows
+-- as service_role, then confirm existing per-user reads remain isolated.
 insert into public.user_library_items (user_id, book_id, action)
 select '11111111-1111-4111-8111-111111111111', id, 'exclude'
 from public.books
 where slug = 'genesis';
+
+reset role;
+select set_config('request.jwt.claim.sub', '11111111-1111-4111-8111-111111111111', false);
+set role authenticated;
 
 do $$
 begin
@@ -683,11 +685,7 @@ begin
   where slug = 'leviticus';
   raise exception 'cross-user library insert was accepted';
 exception
-  when others then
-    if sqlerrm = 'cross-user library insert was accepted'
-      or sqlerrm not like '%row-level security%' then
-      raise;
-    end if;
+  when insufficient_privilege then null;
 end $$;
 
 reset role;

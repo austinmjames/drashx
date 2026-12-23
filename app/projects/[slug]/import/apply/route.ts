@@ -1,0 +1,30 @@
+import { createHash } from "node:crypto";
+import { currentUser } from "@/lib/supabase/server";
+import { loadProjectMembership } from "@/lib/project-membership";
+import { PROJECT_IMPORT_MAX_COMMIT_ROWS } from "@/lib/project-import-csv";
+import { authorizeProjectImport } from "@/lib/project-import-preview";
+import { buildImportReview,readLimitedCsv } from "@/lib/project-import-review-server";
+const reply=(body:unknown,status=200)=>Response.json(body,{status,headers:{"Cache-Control":"private, no-store"}});
+const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+export async function POST(request:Request,{params}:{params:Promise<{slug:string}>}){
+ if(process.env.DRASHX_PROJECT_IMPORT_PREVIEW_ENABLED!=="1"||process.env.DRASHX_PROJECT_IMPORT_COMMIT_ENABLED!=="1")return reply({error:"Importing is unavailable."},404);
+ const url=new URL(request.url),origin=request.headers.get("origin");
+ if(origin&&origin!==url.origin)return reply({error:"Importing is unavailable."},403);
+ const {slug}=await params,requestId=request.headers.get("x-import-request"),digest=request.headers.get("x-import-review");
+ if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)||!requestId||!uuid.test(requestId)||!digest||!/^[a-f0-9]{64}$/.test(digest))return reply({error:"Review the file again."},400);
+ const {supabase,user}=await currentUser();if(!supabase||!user)return reply({error:"Sign in to import."},401);
+ const {data:project}=await supabase.from("projects").select("id,title").eq("slug",slug).maybeSingle();if(!project)return reply({error:"Project unavailable."},404);
+ const {membership}=await loadProjectMembership(supabase,project.id,user.id);
+ const scope=authorizeProjectImport(url.searchParams.get("kind"),url.searchParams.get("numbering"),membership);
+ if(!scope)return reply({error:"You do not have permission for this import."},403);
+ const bytes=await readLimitedCsv(request);if(!bytes)return reply({error:"Choose a nonempty UTF-8 CSV file up to 2 MiB."},400);
+ const fileHash=createHash("sha256").update(bytes).digest("hex");
+ const received=await supabase.rpc("project_import_receipt",{p_project:project.id,p_request:requestId,p_hash:fileHash,p_kind:scope.kind,p_numbering:scope.numbering});
+ if(!received.error&&received.data)return reply({receipt:received.data});
+ const result=await buildImportReview(supabase,project,user.id,bytes,scope.kind,scope.numbering);
+ if("error" in result)return reply(result,409);
+ if(result.commitRows.length>PROJECT_IMPORT_MAX_COMMIT_ROWS)return reply({error:"Split the ready rows into files of at most 1,000 rows and review again."},400);
+ if(!result.review.commitAvailable||result.review.invalid||!result.commitRows.length||result.review.applyDigest!==digest)return reply({error:"The file or project changed. Review it again before importing. No new writing was changed."},409);
+ const {data,error}=await supabase.rpc("project_import_commit",{p_project:project.id,p_request:requestId,p_hash:fileHash,p_kind:scope.kind,p_numbering:scope.numbering,p_rows:result.commitRows});
+ return error||!data?reply({error:error?.code==="40001"?"Project writing changed. Review the file again; no rows were added.":"Import not confirmed. Retry the same request to check its result."},409):reply({receipt:data});
+}

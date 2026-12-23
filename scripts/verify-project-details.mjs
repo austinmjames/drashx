@@ -198,7 +198,7 @@ try {
       await nav.getByRole("button",{name:"Research",exact:true}).click();
       const research=tab.getByRole("navigation",{name:"Research navigation"});
       assert.equal(await research.getByRole("link",{name:"Texts",exact:true}).getAttribute("href"),"/browse");
-      assert(await research.getByRole("button",{name:"Resources unavailable"}).isDisabled());
+      assert.equal(await research.getByRole("link",{name:"Resources",exact:true}).getAttribute("href"),"/research/resources");
       assert(await research.getByRole("button",{name:"Notebook unavailable"}).isDisabled());
       assert.equal(await research.getByText("Coming soon",{exact:false}).count(),0);
       await tab.keyboard.press("Escape");
@@ -249,7 +249,7 @@ try {
     await viewerNav.getByRole("button",{name:"Research",exact:true}).click();
     const viewerResearch=viewerTab.getByRole("navigation",{name:"Research navigation"});
     assert(await viewerResearch.getByRole("button",{name:"Notebook unavailable"}).isDisabled());
-    assert(await viewerResearch.getByRole("button",{name:"Resources unavailable"}).isDisabled());
+    assert.equal(await viewerResearch.getByRole("link",{name:"Resources",exact:true}).getAttribute("href"),"/research/resources");
     console.log("Verified mobile, tablet and desktop navigation, disabled roadmap entries, project access, mobile export link and keyboard dismissal.");
   } else if (process.argv.includes("--page-estimate-only")) {
     const phone = await page("owner", 390);
