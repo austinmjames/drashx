@@ -1,0 +1,18 @@
+import assert from "node:assert/strict";
+import {decodeReferralPrompt,decodeReferralSummary,optedInReferral,referralCode,referralSignupPath} from "../lib/account-referrals";
+const code="a1234567890abcdef1234567890abcde",f=new FormData();
+assert.equal(referralCode(code.toUpperCase()),code);assert.equal(referralCode("//evil.example"),null);
+assert.equal(referralSignupPath(code),"/register?referral="+code);
+f.set("referral_code",code);assert.equal(optedInReferral(f),null);f.set("referral_consent","yes");assert.equal(optedInReferral(f),code);
+assert.equal(decodeReferralSummary({code,confirmed_referrals:1,earned_months:2,prompt_enabled:false})?.earnedMonths,2);
+assert.equal(decodeReferralSummary({code,confirmed_referrals:-1,earned_months:0,prompt_enabled:true}),null);
+assert.equal(decodeReferralPrompt({claim:"bad",code}),null);
+assert.equal(decodeReferralPrompt({claim:"10000000-0000-4000-8000-000000000001",code})?.code,code);
+console.log("Referral code, scoped link, opt-in, aggregate and prompt parser PASS");
+import {parseReferralPrefill} from "../lib/referral-prefill";
+const now=1_800_000_000_000;
+assert.equal(parseReferralPrefill(JSON.stringify({code,expires:now+1000}),now),code);
+assert.equal(parseReferralPrefill(JSON.stringify({code,expires:now}),now),null);
+assert.equal(parseReferralPrefill(JSON.stringify({code,expires:now+86_400_001}),now),null);
+assert.equal(parseReferralPrefill(JSON.stringify({code:"//evil.example",expires:now+1000}),now),null);
+console.log("Bounded tab-local referral prefill expiry and validation PASS");

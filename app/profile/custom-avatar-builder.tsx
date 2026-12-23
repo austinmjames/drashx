@@ -5,7 +5,7 @@ import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { useActionConfirmation } from "@/app/components/action-confirmation";
 import { accountButtonClass,accountSecondaryButtonClass } from "@/app/components/account-fields";
 import { CustomAvatarArt } from "@/app/components/custom-avatar-art";
-import { customAvatarOptions,customAvatarLabel,defaultCustomAvatar,defaultExpandedAvatar,expandedAvatar,legacyAvatarOptions,avatarOptionValue,hasAvatarDetails,randomCustomAvatar,type CustomAvatarRecipe,type CustomAvatarKey } from "@/lib/custom-avatar";
+import { customAvatarOptions,customAvatarLabel,defaultCustomAvatar,defaultExpandedAvatar,expandedAvatar,legacyAvatarOptions,avatarOptionValue,avatarOptionAllowed,sanitizeCustomAvatar,lipFullness,withAvatarLipFullness,hasAvatarDetails,randomCustomAvatar,type CustomAvatarRecipe,type CustomAvatarKey } from "@/lib/custom-avatar";
 
 const categories=[
  {key:"basic",label:"Basic",Icon:UserRound,fields:[["presentation","Gender"],["ageAppearance","Age appearance"],["skin","Skin color"],["shirt","Shirt style"],["shirtColor","Shirt color"]]},
@@ -36,7 +36,7 @@ function ColorChip({recipe:r,field}:{recipe:CustomAvatarRecipe;field:CustomAvata
   style={{background:`var(${token})`}}/>;
 }
 export function CustomAvatarBuilder({initial,onApply,onDismiss,saving=false,error="",expanded=false}:{initial:CustomAvatarRecipe;onApply:(recipe:CustomAvatarRecipe)=>void|Promise<void>;onDismiss:()=>void;saving?:boolean;error?:string;expanded?:boolean}){
- const start=expanded?expandedAvatar(initial):initial;
+ const start=sanitizeCustomAvatar(expanded?expandedAvatar(initial):initial);
  const [recipe,setRecipe]=useState(start);
  const options=expanded?customAvatarOptions:legacyAvatarOptions;
  const [category,setCategory]=useState<Category>("basic");
@@ -52,7 +52,7 @@ export function CustomAvatarBuilder({initial,onApply,onDismiss,saving=false,erro
   if(dirty&&!await confirm({title:"Discard avatar changes?",description:"Your unsaved avatar adjustments will be lost. Your current profile avatar remains unchanged.",action:"Discard changes",destructive:true},trigger))return;
   dialog.current?.close();onDismiss();
  }
- function apply(){if(!saving)void onApply(recipe);}
+ function apply(){if(!saving)void onApply(sanitizeCustomAvatar(recipe));}
  function keyNav(event:KeyboardEvent<HTMLButtonElement>,index:number){
   const rtl=getComputedStyle(event.currentTarget).direction==="rtl";
   const delta=event.key==="ArrowRight"?(rtl?-1:1):event.key==="ArrowLeft"?(rtl?1:-1):0;
@@ -64,7 +64,7 @@ export function CustomAvatarBuilder({initial,onApply,onDismiss,saving=false,erro
    onCancel={event=>{event.preventDefault();event.stopPropagation();void dismiss();}} onClick={event=>{if(event.target===event.currentTarget){const r=event.currentTarget.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)void dismiss();}}}>
   <div className="flex max-h-[calc(100dvh-1rem)] min-w-0 flex-col">
    <header className="flex shrink-0 items-center justify-between gap-2 px-3 py-2 sm:px-4">
-    <div className="min-w-0"><h2 ref={title} tabIndex={-1} id={`${id}-title`} className="text-lg font-semibold outline-none">Custom avatar builder</h2><p id={`${id}-description`} className="text-xs text-fg-secondary">Choose a look. Gender changes avatar appearance only. Hidden styling choices are kept if you switch gender. Your avatar is visible wherever your identity is shown.</p></div>
+    <div className="min-w-0"><h2 ref={title} tabIndex={-1} id={`${id}-title`} className="text-lg font-semibold outline-none">Custom avatar builder</h2><p id={`${id}-description`} className="text-xs text-fg-secondary">Gender only changes styling. Incompatible clothes reset; other hidden choices stay saved. Your avatar appears wherever your identity is shown.</p></div>
     <button type="button" disabled={saving} aria-label="Close custom avatar builder" onClick={event=>void dismiss(event.currentTarget)} className="grid size-11 shrink-0 place-items-center rounded-full hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><X aria-hidden="true" className="size-5"/></button>
    </header>
    <section data-avatar-sticky-preview className="grid shrink-0 justify-items-center gap-1 border-t border-border-subtle bg-md-surface-container px-3 py-2">
@@ -81,13 +81,13 @@ export function CustomAvatarBuilder({initial,onApply,onDismiss,saving=false,erro
    <div ref={panel} data-avatar-options-scroll className="dx-scroll min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-contain px-3 py-3 sm:px-4">
     {categories.map(group=><section key={group.key} hidden={group.key!==category} role="tabpanel" id={`${id}-${group.key}-panel`} aria-labelledby={`${id}-${group.key}-tab`} className={group.key===category?"grid min-w-0 gap-3":undefined}>
      {group.key===category&&group.fields.filter(([field])=>field in options&&relevant(field,recipe)).map(([field,label])=><div key={field} className="grid min-w-0 gap-1">
-      <h3 id={`${id}-${field}-label`} className="text-sm font-medium">{label}</h3>
-      {field==="shirt"&&expanded&&<p className="text-xs text-fg-secondary">Clothes are styling choices, never inferred from your religion or gender.</p>}
+      <h3 id={`${id}-${field}-label`} className="text-sm font-medium">{field==="mouth"&&expanded?"Lip fullness":label}</h3>
+      {field==="shirt"&&expanded&&<p className="text-xs text-fg-secondary">Clothes are styling choices, never inferred from your religion. Unspecified shows every style.</p>}
       {field==="expression"&&<p className="text-xs text-fg-secondary">An expression changes the overall look; your feature choices stay saved.</p>}
-      {field==="headwear"&&<p className="text-xs text-fg-secondary">All styles are available independently of gender.</p>}
+      {field==="headwear"&&<p className="text-xs text-fg-secondary">Choose headwear for the selected appearance. Unspecified shows every style.</p>}
       <div role="group" aria-labelledby={`${id}-${field}-label`} className="dx-scroll flex min-w-0 gap-2 overflow-x-auto pb-1">
-       {(customAvatarOptions[field] as readonly string[]).filter(value=>!(expanded&&field==="hair"&&recipe.presentation==="feminine"&&value==="sidelocks")).filter(value=>expanded||((legacyAvatarOptions as Partial<Record<CustomAvatarKey,readonly string[]>>)[field]?.includes(value))).map(value=>{
-        const choice={...recipe,[field]:value} as CustomAvatarRecipe,active=avatarOptionValue(recipe,field)===value;
+       {(customAvatarOptions[field] as readonly string[]).filter(value=>avatarOptionAllowed(field,value,recipe.presentation)).filter(value=>!expanded||field!=="mouth"||["neutral","full","thin"].includes(value)).filter(value=>expanded||((legacyAvatarOptions as Partial<Record<CustomAvatarKey,readonly string[]>>)[field]?.includes(value))).map(value=>{
+        const choice=sanitizeCustomAvatar(expanded&&field==="mouth"?withAvatarLipFullness(recipe,value as "neutral"|"full"|"thin"):{...recipe,[field]:value} as CustomAvatarRecipe),active=(expanded&&field==="mouth"?lipFullness(recipe.mouth):avatarOptionValue(recipe,field))===value;
         return <button key={value} type="button" aria-pressed={active} disabled={saving} onClick={()=>setRecipe(choice)}
          className="relative inline-flex min-h-11 w-24 shrink-0 flex-col items-center justify-center gap-1 rounded-xl border border-border-subtle p-2 text-center text-xs leading-tight text-fg-secondary aria-pressed:border-md-primary aria-pressed:bg-md-secondary-container aria-pressed:text-fg-primary focus-visible:outline-2 focus-visible:outline-focus-ring">
           {colorTokens[field]?<ColorChip recipe={choice} field={field}/>:<CustomAvatarArt recipe={choice} className="size-12"/>}

@@ -1,5 +1,7 @@
 "use client";
 
+import {ReferralFields} from "./referral-fields";
+import {clearReferralPrefill} from "@/lib/referral-prefill";
 import { useRouter } from "next/navigation";
 import { ProfileAvatar } from "@/app/components/profile-avatar";
 import { defaultAvatar } from "@/lib/avatar-options";
@@ -25,7 +27,7 @@ const messages = {
   delivery: "We couldn’t send the confirmation email. Check that your address is correct and try again later.",
 } as const;
 
-export function RegistrationForm({ next, configured, initial, revision }: { next: string; configured: boolean; initial: SignupResult; revision: string }) {
+export function RegistrationForm({ next, configured, initial, revision, referralEnabled=false, initialReferral=null }: { next: string; configured: boolean; initial: SignupResult; revision: string; referralEnabled?:boolean; initialReferral?:string|null }) {
   const [result, setResult] = useState(initial);
   const [seconds, setSeconds] = useState(initial.kind === "cooldown" ? initial.seconds : 0);
   const router = useRouter();
@@ -58,6 +60,7 @@ export function RegistrationForm({ next, configured, initial, revision }: { next
       try {
         const response = await registerAttempt(data);
         if (response.kind === "navigate") {
+          clearReferralPrefill();
           setNavigating(true);
           router.replace(response.href);
           return;
@@ -108,6 +111,7 @@ export function RegistrationForm({ next, configured, initial, revision }: { next
       Password
       <input name="password" type="password" autoComplete="new-password" required minLength={6} className={accountControlClass} />
     </label>
+    {referralEnabled&&<ReferralFields initialReferral={initialReferral}/>}
     <LegalAgreement revision={revision} />
     <button type="submit" disabled={!configured || pending || navigating || seconds > 0} aria-busy={pending || navigating || undefined}
       className={`${accountButtonClass} disabled:cursor-not-allowed disabled:opacity-70`}>

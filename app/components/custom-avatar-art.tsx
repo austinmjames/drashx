@@ -1,20 +1,64 @@
-import {hasAvatarDetails,showAvatarFacialHair,showAvatarLipstick,type CustomAvatarRecipe} from "@/lib/custom-avatar";
+import {hasAvatarDetails,sanitizeCustomAvatar,avatarMouthExpression,lipFullness,showAvatarFacialHair,showAvatarLipstick,type CustomAvatarRecipe} from "@/lib/custom-avatar";
 
 const line="var(--portrait-outline)",skin="var(--portrait-skin)",shadow="var(--portrait-skin-shadow)";
 const hair="var(--portrait-hair)",hairLight="var(--portrait-hair-light)",facial="var(--portrait-facial)";
 const shirt="var(--portrait-shirt)",shirtLight="var(--portrait-shirt-light)",hat="var(--portrait-hat)",hatLight="var(--portrait-hat-light)";
 const metal="var(--portrait-metal)",trim="var(--portrait-trim)";
 const covered=(r:CustomAvatarRecipe)=>["headscarf","burqa","niqab","turban","hijab","tichel","nun-veil"].includes(r.headwear)||r.shirt==="burqa";
+const crownCovered=(r:CustomAvatarRecipe)=>["cap","beanie","fedora","kufi","biretta","papal-mitre","shtreimel"].includes(r.headwear);
+function headFit(r:CustomAvatarRecipe){
+ if(r.version===2&&r.faceShape!=="automatic")return ({oval:{top:20,width:1},round:{top:23,width:1.15},square:{top:22,width:1.04},heart:{top:21,width:1.1},long:{top:18,width:.92}})[r.faceShape];
+ return r.ageAppearance==="youth"?{top:23,width:.96}:r.presentation==="feminine"?{top:22,width:.98}:{top:22,width:1};
+}
+function hairFitTransform(r:CustomAvatarRecipe){const {top,width}=headFit(r);return `translate(60 ${top}) scale(${width} 1) translate(-60 -22)`;}
 const feature={stroke:line,strokeWidth:1.35,strokeLinecap:"round" as const,strokeLinejoin:"round" as const};
+/** Individual rope-like locks, rounded ends and segmented highlights. The
+ * crown and longer side strands are separate front/back artwork layers. */
+function LockStrands({paths,width=6.5,mirror=false}:{paths:readonly string[];width?:number;mirror?:boolean}){
+ return <g transform={mirror?"translate(120 0) scale(-1 1)":undefined} fill="none" strokeLinecap="round" strokeLinejoin="round">
+  {paths.map((d,i)=><g key={i} data-portrait-lock={i+1}><path d={d} stroke={line} strokeWidth={width+1.25}/><path d={d} stroke={hair} strokeWidth={width}/><path d={d} stroke={hairLight} strokeWidth="1.35" strokeDasharray="2.2 3.5" strokeDashoffset={i*1.4} opacity=".92"/></g>)}
+ </g>;
+}
+function LocsBack({coveredCrown=false}:{coveredCrown?:boolean}){
+ const paths=coveredCrown?["M33 41Q23 55 28 69Q24 82 30 95","M39 42Q31 60 34 76Q30 86 35 94","M43 43Q37 60 40 74Q36 83 42 90"]:["M45 19Q29 23 29 43Q20 65 27 78Q23 91 28 97","M40 20Q32 33 33 48Q26 63 32 77Q27 86 34 96","M49 18Q36 27 39 48Q31 64 38 77Q34 91 40 92","M48 25Q43 42 43 57Q39 77 45 88"];
+ return <g data-portrait-locs-back><LockStrands paths={paths}/><LockStrands paths={paths} mirror/></g>;
+}
+function LocsFront({coveredCrown=false}:{coveredCrown?:boolean}){
+ const side=coveredCrown?["M37 42Q31 55 35 70Q30 84 37 90","M42 43Q39 54 41 68L43 79"]:["M39 26Q31 43 35 55Q30 68 35 81Q32 88 37 95","M44 28Q37 40 40 56Q36 68 41 82"];
+ return <g data-portrait-locs-front>
+  {!coveredCrown&&<g data-portrait-hair-crown="locs"><path d="M35 35Q32 18 47 15Q60 10 75 15Q90 19 85 35L77 31Q60 25 43 31Z" fill={hair} {...feature}/>
+   <LockStrands width={6} paths={["M40 29Q41 18 49 18L46 28Q45 34 43 38","M51 16Q50 28 54 33","M60 15Q57 23 61 30","M69 16Q72 25 67 32","M78 23Q76 16 73 18Q76 26 77 33"]}/>
+  </g>}
+  <LockStrands paths={side} width={5.7}/><LockStrands paths={side} width={5.7} mirror/>
+ </g>;
+}
+function BraidsEnds({coveredCrown=false}:{coveredCrown?:boolean}){
+ return <g data-portrait-braid-ends>{[false,true].map(mirror=><g key={String(mirror)} transform={mirror?"translate(120 0) scale(-1 1)":undefined}>
+  <path d={coveredCrown?"M35 42Q30 61 33 74L32 99":"M38 33Q30 52 33 73L32 99"} fill="none" stroke={line} strokeWidth="8.5" strokeLinecap="round"/>
+  {Array.from({length:coveredCrown?10:12},(_,i)=>{const y=(coveredCrown?46:37)+i*5,x=33+(i%2===0?-1.1:1.1);return <ellipse key={i} cx={x} cy={y} rx="3.6" ry="4.5" transform={`rotate(${i%2===0?-30:30} ${x} ${y})`} fill={hair} stroke={hairLight} strokeWidth=".8"/>;})}
+  <path d="M29 95h7" stroke={metal} strokeWidth="1.7" strokeLinecap="round"/>
+ </g>)}</g>;
+}
 function HairBack({r}:{r:CustomAvatarRecipe}){
- if(covered(r)||r.headwear==="fedora"||!showAvatarFacialHair(r)&&r.hair==="sidelocks")return null;
+ if(covered(r)||!showAvatarFacialHair(r)&&r.hair==="sidelocks")return null;
+ if(r.hair==="locs")return <LocsBack coveredCrown={crownCovered(r)}/>;
+ if(r.hair==="braids")return <BraidsEnds coveredCrown={crownCovered(r)}/>;
+ if(crownCovered(r)){
+  // Only intentional lower locks remain outside a structured hat's crown.
+  const tails:Partial<Record<CustomAvatarRecipe["hair"],string>>={
+   long:"M34 39L27 88Q23 97 43 99L54 89H66L77 99Q97 103 98 91L86 39Z",
+   "shoulder-length":"M34 39L27 86Q26 96 43 96L54 86H66L77 96Q93 97 93 86L86 39Z",
+   bob:"M34 39L27 82Q25 91 44 84H76Q94 91 94 82L86 39Z",
+   ponytail:"M82 39Q100 46 97 63L90 94Q77 90 81 66Z",
+   sidelocks:"M34 41Q25 63 32 83Q36 90 41 79L39 41ZM86 41Q95 63 88 83Q84 90 79 79L81 41Z",
+  };const path=tails[r.hair];return path?<path data-portrait-hair-ends d={path} fill={hair} {...feature}/>:null;
+ }
  if(r.hair==="shoulder-length")return <path d="M31 31Q29 10 60 12Q92 10 92 36L93 89Q79 97 65 89L43 96Q26 96 27 86Z" fill={hair} {...feature}/>;
  if(r.hair==="long")return <path d="M31 31Q29 9 60 12Q92 10 92 36L98 98Q79 102 65 92L43 99Q23 103 24 91Z" fill={hair} {...feature}/>;
- if(r.hair==="bun")return <><ellipse cx="79" cy="17" rx="12" ry="11" fill={hair} {...feature}/><path d="M32 38Q30 15 60 15Q88 15 89 40L86 72H34Z" fill={hair} {...feature}/></>;
- if(r.hair==="braids")return <><path d="M34 27Q43 11 60 12Q81 11 88 29L87 67L93 90L87 101L78 88L78 66H42V88L33 101L27 90L33 67Z" fill={hair} {...feature}/>{[30,80].map(x=><g key={x} stroke={hairLight} strokeWidth="1.4" fill="none"><path d={`M${x} 72l8 5 -7 5 7 5 -6 6`}/></g>)}</>;
- if(r.hair==="ponytail")return <path d="M75 24Q104 27 97 63L90 94Q77 90 81 66Z" fill={hair} {...feature}/>;
- if(r.hair==="bob"||r.hair==="locs")return <path d="M29 38Q28 11 60 11Q92 11 92 38L94 86Q83 93 76 84L44 84Q34 93 25 86Z" fill={hair} {...feature}/>;
- if(r.hair==="sidelocks")return <><path d="M33 41Q25 63 32 83Q36 90 41 79L39 40Z" fill={hair} {...feature}/><path d="M86 41Q95 63 88 83Q84 90 79 79L81 40Z" fill={hair} {...feature}/></>;
+ if(r.hair==="bun")return <><ellipse cx="79" cy="17" rx="12" ry="11" fill={hair} {...feature}/><path d="M72 10Q84 12 85 20M72 14Q82 17 80 24" stroke={hairLight} fill="none" strokeWidth="1.6"/><path d="M32 38Q30 15 60 15Q88 15 89 40L86 72H34Z" fill={hair} {...feature}/></>;
+ if(r.hair==="ponytail")return <g><path d="M75 24Q104 27 97 63L90 94Q77 90 81 66Z" fill={hair} {...feature}/><path d="M86 31Q97 45 88 78" stroke={hairLight} fill="none" strokeWidth="1.8"/><path d="M82 28L91 32" stroke={metal} strokeWidth="2.4" strokeLinecap="round"/></g>;
+ if(r.hair==="bob")return <path d="M29 38Q28 11 60 11Q92 11 92 38L94 86Q83 93 76 84L44 84Q34 93 25 86Z" fill={hair} {...feature}/>;
+ if(r.hair==="sidelocks")return <g><path d="M33 41Q25 63 32 83Q36 90 41 79L39 40Z" fill={hair} {...feature}/><path d="M86 41Q95 63 88 83Q84 90 79 79L81 40Z" fill={hair} {...feature}/><path d="M34 49q-7 9 1 16q5 6 0 12M86 49q7 9 -1 16q-5 6 0 12" stroke={hairLight} strokeWidth="1.65" fill="none" strokeLinecap="round"/></g>;
  return null;
 }
 function Clothing({r}:{r:CustomAvatarRecipe}){
@@ -49,20 +93,30 @@ function FaceOutline({r}:{r:CustomAvatarRecipe}){
   <path d="M38 59Q41 81 60 86Q79 81 82 59Q80 80 60 90Q40 80 38 59Z" fill={shadow} stroke="none" opacity=".42"/>
  </g>;
 }
+function FrontHairEnds({r}:{r:CustomAvatarRecipe}){
+ const bottom=r.hair==="long"?97:r.hair==="shoulder-length"?88:r.hair==="bob"?77:r.hair==="locs"?82:null;
+ if(bottom===null)return null;
+ return <g {...feature} data-portrait-hair-front-ends><path d={`M35 39Q31 54 30 67L30 ${bottom-5}Q34 ${bottom} 40 ${bottom-3}L36 64Q38 51 39 40Z M85 39Q89 54 90 67L90 ${bottom-5}Q86 ${bottom} 80 ${bottom-3}L84 64Q82 51 81 40Z`} fill={hair}/><path d={`M33 51Q35 66 33 ${bottom-9}M87 51Q85 66 87 ${bottom-9}`} stroke={hairLight} strokeWidth="1.4" fill="none"/></g>;
+}
 function HairFront({r}:{r:CustomAvatarRecipe}){
- if(r.hair==="bald"||covered(r)||r.headwear==="fedora")return null;
- const paths:Record<Exclude<CustomAvatarRecipe["hair"],"bald">,string>={
+ if(r.hair==="bald"||covered(r))return null;
+ if(r.hair==="locs")return <LocsFront coveredCrown={crownCovered(r)}/>;
+ if(crownCovered(r))return <g data-portrait-temple-hair {...feature}><path d="M34 37L39 37L39 45L35 49Z M86 37L81 37L81 45L85 49Z" fill={hair} opacity={r.hair==="buzz-cut"?.52:1}/><FrontHairEnds r={r}/></g>;
+ if(r.hair==="buzz-cut"){
+  // Near-scalp cut: low strip and short stubble, unlike full crown hairstyles.
+  const stubble=[[43,26],[48,24],[53,23],[58,23],[63,23],[68,24],[73,25],[78,27],[39,30],[44,29],[49,28],[55,27],[60,27],[65,28],[71,29],[77,30],[81,33],[37,35],[41,34],[79,35],[83,36]];
+  return <g data-portrait-hair-crown="buzz-cut" data-portrait-buzz-texture><path d="M36 37Q36 28 45 23Q60 18 75 23Q84 28 84 37L81 40Q78 29 60 29Q42 29 39 40Z" fill={hair} opacity=".48" stroke={hair} strokeWidth=".7"/>{stubble.map(([x,y],i)=><circle key={i} cx={x} cy={y} r=".72" fill={hair} opacity=".85"/>)}</g>;
+ }
+ const paths:Record<Exclude<CustomAvatarRecipe["hair"],"bald"|"buzz-cut"|"locs">,string>={
   "side-part":"M34 46Q27 24 40 14Q58 8 78 16Q93 24 86 45L79 36Q77 24 60 25Q49 30 43 20L39 37Z",
   "crew-cut":"M34 43Q30 29 35 21Q60 7 85 21Q90 29 86 43L80 29Q60 23 40 29Z",
   undercut:"M34 43L33 30Q28 13 48 11Q65 6 80 14Q91 19 88 32L84 43L77 28Q55 35 40 27Z",
-  "slicked-back":"M34 46Q27 20 44 12Q65 5 81 14Q91 23 86 46L80 38Q82 20 65 19Q50 17 39 32Z",
+  "slicked-back":"M34 46Q28 26 35 17Q48 7 70 12Q92 13 87 43L81 40L78 28Q66 22 57 23Q45 24 40 31L39 44Z",
   "shoulder-length":"M34 48Q26 21 43 13Q60 8 79 15Q95 24 87 48L80 42Q79 28 65 27Q49 34 40 30Z",
   pixie:"M34 45Q27 23 41 15Q57 5 70 14Q84 7 91 22L87 43L79 34L76 24L65 31L57 20L44 33L39 42Z",
-  "buzz-cut":"M34 43Q31 25 41 18Q60 7 79 18Q89 25 86 43L80 29Q60 22 40 29Z",
   bob:"M33 49Q26 22 43 14Q60 9 79 14Q94 22 87 49L78 35Q59 35 43 28L39 49Z",
   ponytail:"M34 46Q28 20 45 14Q63 8 80 18Q92 26 87 46L81 40Q75 24 67 25Q51 32 40 29L39 44Z",
   afro:"M34 48Q21 47 20 33Q15 20 28 12Q34 2 49 6Q61 -1 74 6Q91 3 96 17Q106 26 98 40Q96 49 85 48L80 37Q70 30 60 34Q49 30 40 37Z",
-  locs:"M33 48Q21 19 42 14Q61 8 80 14Q98 19 87 48L82 54L79 29L72 47L67 30L59 38L52 28L44 42L39 28L38 49Z",
   short:"M34 46Q25 24 42 14Q61 7 79 16Q93 24 86 46L82 39Q80 25 69 26Q50 35 40 29L39 44Z",
   wavy:"M33 46Q25 36 32 22Q38 12 49 17Q56 6 66 16Q77 9 83 22Q95 24 87 46L81 41Q81 26 72 30Q63 23 51 30Q41 18 38 43Z",
   curly:"M34 48Q25 43 29 34Q20 26 30 19Q28 9 42 12Q47 3 59 11Q67 2 77 12Q90 9 92 22Q101 28 91 38Q96 48 85 48L82 39Q80 31 72 34Q61 39 53 31Q43 37 38 32Z",
@@ -71,18 +125,22 @@ function HairFront({r}:{r:CustomAvatarRecipe}){
   bun:"M33 45Q27 23 44 16Q60 11 78 18Q94 22 87 45L81 39Q80 27 70 27Q51 34 40 29L38 43Z",
   braids:"M33 46Q26 25 40 16Q60 9 80 16Q94 26 87 46L81 39L76 29L68 26L60 25L52 26L44 29L39 42Z",
  };
- return <g {...feature}><path d={paths[!showAvatarFacialHair(r)&&r.hair==="sidelocks"?"short":r.hair]} fill={hair}/>{r.hair==="curly"?<g fill="none" stroke={hairLight} strokeWidth="1.4"><path d="M35 23q5 -8 12 -3M50 15q7 -6 13 0M68 16q8 -4 13 4M80 25q8 -2 9 6"/></g>:r.hair==="braids"?<g stroke={hairLight} strokeWidth="1.2" fill="none">{[41,49,60,71,80].map((x,i)=><path key={x} d={`M60 13Q${x} 18 ${x} ${29+i%2*3}`}/>)}</g>:<path d="M39 21Q52 13 67 18Q79 19 84 28" fill="none" stroke={hairLight} strokeWidth="2" strokeLinecap="round"/>}</g>;
+ return <g data-portrait-hair-crown={r.hair} {...feature}><path d={paths[!showAvatarFacialHair(r)&&r.hair==="sidelocks"?"short":r.hair]} fill={hair}/>{r.hair==="afro"?<g fill="none" stroke={hairLight} strokeWidth="1.5" strokeLinecap="round"><path d="M28 26q-3 -5 3 -8q6 -2 8 4M40 14q4 -7 10 -2q4 4 -1 7M56 12q7 -7 13 0q3 4 -2 7M76 15q6 -4 10 1q3 4 -2 7M86 27q7 -5 9 2q0 5 -5 5M26 35q4 -5 9 0q4 5 -1 7M48 25q5 -6 11 -1q4 3 0 7M69 25q6 -5 12 1q2 4 -2 6"/></g>:r.hair==="side-part"?<g stroke={hairLight} strokeWidth="1.8" fill="none"><path d="M43 17Q43 26 39 35M45 17Q60 9 79 18M47 21Q63 16 81 25M49 25Q64 23 78 31"/></g>:r.hair==="slicked-back"?<g stroke={hairLight} strokeWidth="1.8" fill="none"><path d="M36 28Q41 15 60 15Q74 14 82 20M40 24Q46 18 64 17Q75 17 83 23"/></g>:r.hair==="wavy"?<g stroke={hairLight} strokeWidth="1.8" fill="none"><path d="M35 24Q41 13 49 21T65 20T81 25M41 29Q49 20 56 26T71 25T83 33"/></g>:r.hair==="undercut"?<g stroke={hairLight} strokeWidth="1.6" fill="none"><path d="M35 31v7M85 33v7M45 17Q61 7 79 18M44 22Q62 14 82 24"/></g>:r.hair==="curly"?<g fill="none" stroke={hairLight} strokeWidth="1.4"><path d="M35 23q5 -8 12 -3M50 15q7 -6 13 0M68 16q8 -4 13 4M80 25q8 -2 9 6"/></g>:r.hair==="braids"?<g stroke={hairLight} strokeWidth="1.2" fill="none">{[41,49,60,71,80].map((x,i)=><path key={x} d={`M60 13Q${x} 18 ${x} ${29+i%2*3}`}/>)}</g>:<path d="M39 21Q52 13 67 18Q79 19 84 28" fill="none" stroke={hairLight} strokeWidth="2" strokeLinecap="round"/>}<FrontHairEnds r={r}/></g>;
 }
 function Eyes({r}:{r:CustomAvatarRecipe}){
- const shape={almond:"M-9 0Q0 -6 9 0Q0 6 -9 0Z",round:"M-8 0Q-7 -7 0 -7Q7 -7 8 0Q7 7 0 7Q-7 7 -8 0Z",narrow:"M-9 0Q0 -3.8 9 0Q0 4 -9 0Z",wide:"M-9 0Q-6 -7 0 -7Q6 -7 9 0Q5 7 0 7Q-5 7 -9 0Z",upturned:"M-9 2Q-1 -7 9 -4Q1 6 -9 2Z",downturned:"M-9 -3Q1 -7 9 3Q0 6 -9 -3Z",hooded:"M-9 1Q-2 -3 9 -1Q0 5 -9 1Z",monolid:"M-9 0Q0 -3 9 1Q0 4 -9 0Z","deep-set":"M-8 -1Q0 -6 8 -1Q4 5 0 5Q-4 5 -8 -1Z",happy:""}[r.eyes];
+ // Each asymmetric shape is authored for the left eye, with the outer corner
+ // at x=-9. Mirror the complete eye/brow/lash geometry across the face.
+ const shape={almond:"M-9 0Q0 -6 9 0Q0 6 -9 0Z",round:"M-7.5 0Q-6 -4.8 0 -4.8Q6 -4.8 7.5 0Q6 4.8 0 4.8Q-6 4.8 -7.5 0Z",narrow:"M-9 0Q0 -3.8 9 0Q0 4 -9 0Z",wide:"M-8 0Q-7 -7 0 -7Q7 -7 8 0Q7 7 0 7Q-7 7 -8 0Z",upturned:"M-9 -3Q-1 -6 9 2Q1 5 -9 -3Z",downturned:"M-9 3Q-1 -6 9 -2Q1 6 -9 3Z",hooded:"M-9 0Q-2 -3 9 1Q0 5 -9 0Z",monolid:"M-9 -1Q0 -4 9 1Q0 4.2 -9 -1Z","deep-set":"M-8 -1Q0 -6 8 -1Q4 5 0 5Q-4 5 -8 -1Z",happy:""}[r.eyes];
  const detail=hasAvatarDetails(r)?r:null;
  const brow=detail?.eyebrowShape==="straight"?"M-9 -11L9 -11":detail?.eyebrowShape==="arched"?"M-9 -10Q-2 -19 9 -11":detail?.eyebrowShape==="rounded"?"M-9 -10Q0 -16 9 -10":detail?.eyebrowShape==="angled"?"M-9 -10L0 -16L9 -10":null;
  const browWeight=detail?.eyebrowThickness==="thin"?1:detail?.eyebrowThickness==="medium"?2.2:detail?.eyebrowThickness==="thick"?3.3:r.presentation==="masculine"?2.4:1.9;
+ const shallow=["narrow","hooded","monolid"].includes(r.eyes),tilted=["upturned","downturned"].includes(r.eyes);
+ const irisY=tilted?-.1:0,irisRY=shallow?1.55:tilted?2.3:r.eyes==="round"?3.2:r.eyes==="wide"?3.6:r.eyes==="deep-set"?2.8:2.45;
  return <g {...feature}>
-  {[48,72].map((x,i)=><g key={x} transform={`translate(${x} 49) scale(.82 .85)`}>
-   <path d={brow??(i===0?"M-9 -11Q-2 -15 8 -12":"M-8 -12Q2 -15 9 -11")} fill="none" stroke={hair} strokeWidth={browWeight}/>
-   {r.eyes==="happy"?<path d="M-8 2Q0 -7 8 2" fill="none" strokeWidth="2"/>:<><path d={shape} fill="var(--portrait-white)"/><circle cy="0.5" r={r.eyes==="narrow"?3:3.6} fill="var(--portrait-eye)" stroke="none"/><circle cy=".5" r="1.8" fill="var(--portrait-pupil)" stroke="none"/><circle cx="-1.2" cy="-1" r=".8" fill="var(--portrait-white)" stroke="none"/></>}
-   {r.presentation==="feminine"&&r.eyes!=="happy"&&<path d={i===0?"M-8 -1l-2 -2M-5 -4l-1 -2":"M8 -1l2 -2M5 -4l1 -2"} stroke={line} strokeWidth="1.2"/>}
+  {[48,72].map((x,i)=><g key={x} data-portrait-eye-side={i===0?"left":"right"} transform={`translate(${x} 49) scale(${i===0?".82":"-.82"} .85)`}>
+   <path d={brow??"M-9 -11Q-2 -15 8 -12"} fill="none" stroke={hair} strokeWidth={browWeight}/>
+   {r.eyes==="happy"?<path d="M-8 2Q0 -7 8 2" fill="none" strokeWidth="2"/>:<><path data-portrait-eye-shape={r.eyes} d={shape} fill="var(--portrait-white)"/><ellipse cy={irisY} rx={shallow?2.7:3.6} ry={irisRY} fill="var(--portrait-eye)" stroke="none"/><ellipse cy={irisY} rx="1.55" ry={shallow?1:1.7} fill="var(--portrait-pupil)" stroke="none"/><circle cx={i===0?-1:1} cy={irisY-.7} r={shallow?".5":".8"} fill="var(--portrait-white)" stroke="none"/>{r.eyes==="hooded"&&<path d="M-9 -2Q-2 -6 8 -3" fill="none" stroke={shadow} strokeWidth="1.65"/>}</>}
+   {r.presentation==="feminine"&&r.eyes!=="happy"&&<path d="M-8 -1l-2 -2M-5 -3l-1 -2" stroke={line} strokeWidth="1.2"/>}
   </g>)}
  </g>;
 }
@@ -107,10 +165,14 @@ function FacialHair({r}:{r:CustomAvatarRecipe}){
 }
 function Mouth({r}:{r:CustomAvatarRecipe}){
  const color=showAvatarLipstick(r)?"var(--portrait-lipstick)":"var(--portrait-lip)";
- const selected={neutral:"M51 74Q60 72 69 74",smile:"M50 72Q60 78 70 72Q60 84 50 72Z","soft-smile":"M51 73Q60 79 69 72",full:"M50 74Q55 70 60 72Q65 70 70 74Q60 81 50 74Z",thin:"M53 74Q60 75 67 74"}[r.mouth];
- const expression=r.version===2?r.expression:"automatic";
- const p=expression==="automatic"?selected:({calm:"M51 73Q60 77 69 73",happy:"M49 72Q60 79 71 72Q60 86 49 72Z",thoughtful:"M52 75Q60 72 69 74",serious:"M51 75Q60 72 69 75",surprised:"M56 74Q60 68 64 74Q66 81 60 83Q54 81 56 74Z"})[expression];
- return <g><path d={p} fill={expression==="happy"||expression==="surprised"||expression==="automatic"&&(r.mouth==="smile"||r.mouth==="full")?color:"none"} stroke={color} strokeWidth={showAvatarLipstick(r)?3:1.7} strokeLinecap="round"/>{(expression==="happy"||expression==="automatic"&&r.mouth==="smile")&&<path d="M54 74Q60 77 66 74" stroke="var(--portrait-white)" strokeWidth="1.2" strokeLinecap="round" fill="none"/>}</g>;
+ const expression=avatarMouthExpression(r),fullness=lipFullness(r.mouth);
+ // Lip controls never replace the expression geometry. Keep the opening dark
+ // and teeth distinct from the lip border, even with makeup/full lips.
+ const paths={calm:"M51 73Q60 79 69 73",happy:"M50 73Q60 77 70 73Q68 84 60 84Q52 84 50 73Z",thoughtful:"M52 75Q60 72 69 74",serious:"M51 75Q60 72 69 75",surprised:"M56 75Q60 69 64 75Q67 83 60 85Q53 83 56 75Z"};
+ const open=expression==="happy"||expression==="surprised";
+ const strokeWidth=fullness==="full"?3:fullness==="thin"?1:1.7;
+ const offset=showAvatarFacialHair(r)&&!["none","stubble","sideburns"].includes(r.facialHair)?2:0;
+ return <g data-portrait-mouth-expression={expression} data-portrait-lip-fullness={fullness} transform={offset?`translate(0 ${offset})`:undefined}><path data-portrait-mouth-shape d={paths[expression]} fill={open?"var(--portrait-pupil)":"none"} stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round"/>{expression==="happy"&&<path d="M54 76Q60 78 66 76" stroke="var(--portrait-white)" strokeWidth="1.4" strokeLinecap="round" fill="none"/>}</g>;
 }
 function FaceMarks({r}:{r:CustomAvatarRecipe}){if(!hasAvatarDetails(r)||(r.freckles==="none"&&r.mole==="none"))return null;const dots=r.freckles==="light"?[[44,59],[48,61],[72,61],[76,59]]:r.freckles==="many"?[[41,57],[44,60],[48,57],[51,62],[55,58],[65,58],[69,62],[72,57],[76,60],[79,57]]:[];const mole=r.mole==="left-cheek"?[43,70]:r.mole==="right-cheek"?[77,70]:r.mole==="near-lip"?[71,74]:null;return <g>{dots.map(([x,y],i)=><circle key={i} cx={x} cy={y} r=".9" fill={line} opacity=".6"/>)}{mole&&<circle cx={mole[0]} cy={mole[1]} r="1.5" fill={line}/>}</g>;}
 function Peyot({r}:{r:CustomAvatarRecipe}){if(!hasAvatarDetails(r)||r.presentation==="feminine"||r.peyot==="none"||["burqa","niqab","hijab","headscarf","nun-veil","tichel"].includes(r.headwear)||r.shirt==="burqa")return null;const y=r.peyot==="short"?65:r.peyot==="medium"?82:103;return <g data-portrait-peyot={r.peyot} stroke={hair} strokeWidth="5.2" strokeLinecap="round" fill="none"><path d={`M36 41Q29 52 33 62Q38 66 32 ${y-7}Q27 ${y} 35 ${y}`}/><path d={`M84 41Q91 52 87 62Q82 66 88 ${y-7}Q93 ${y} 85 ${y}`}/></g>;}
@@ -157,7 +219,13 @@ function Headwear({r}:{r:CustomAvatarRecipe}){
   case "tichel":return <g {...parts}><path d="M32 43Q24 25 40 15Q60 7 80 15Q96 25 88 43L81 37Q76 22 60 25Q44 22 39 37Z"/><path d="M31 23Q60 31 88 23M34 18Q60 23 86 18" stroke={hatLight} fill="none" strokeWidth="2"/><path d="M83 31L96 42L88 55L80 36Z" fill={hatLight}/></g>;
   case "nun-veil":return <g {...parts}><path fillRule="evenodd" d="M29 29Q34 10 60 10Q86 10 91 29L100 108Q81 118 60 112Q39 118 20 108Z M37 42Q38 25 60 24Q82 25 83 42L82 60Q80 80 60 90Q40 80 38 60Z"/><path d="M37 39Q38 23 60 21Q82 23 83 39L79 38Q77 29 60 28Q43 29 41 38Z" fill="var(--portrait-white)"/><path d="M29 91Q60 110 91 91L86 103Q60 117 34 103Z" fill="var(--portrait-white)"/></g>;
   case "hijab":return <g {...parts}><path fillRule="evenodd" d="M29 29Q34 12 60 10Q86 12 91 29L100 111Q76 120 60 108Q44 120 20 111Z M37 42Q38 26 60 23Q82 26 83 42L82 60Q80 80 60 89Q40 80 38 60Z"/><path d="M35 30Q24 65 29 104M85 30Q98 65 91 104M30 97Q60 115 92 93" stroke={hatLight} strokeWidth="2" fill="none"/></g>;
-  case "kippah":return <g {...parts}><path d="M41 16Q60 1 79 16Q70 20 60 20Q48 20 41 16Z"/><path d="M44 16Q60 10 76 16M60 5v15" stroke={hatLight} fill="none" strokeWidth="1.3"/></g>;
+  case "kippah":case "kippah-large":{
+   const large=headwear==="kippah-large";
+   const {top:scalp,width}=headFit(r);
+   const crown=r.hair==="bald"||r.hair==="buzz-cut"?scalp:(r.hair==="afro"?8:r.hair==="curly"?13:r.hair==="wavy"?15:r.hair==="bun"?18:15)+(scalp-22);
+   const edge=crown+(large?7:3),half=(large?25:15)*width,top=crown-(large?10:7);
+   return <g {...parts} data-portrait-kippah={large?"large":"small"} data-portrait-crown={crown}><path d={`M${60-half} ${edge}Q60 ${top} ${60+half} ${edge}Q60 ${edge+5} ${60-half} ${edge}Z`}/><path d={`M${62-half} ${edge-1}Q60 ${edge-4} ${58+half} ${edge-1}M60 ${(edge+top)/2}V${edge+2}`} stroke={hatLight} fill="none" strokeWidth="1.2"/></g>;
+  }
   case "shtreimel":return <g {...parts}><path d="M29 13Q60 3 91 13L93 27Q60 35 27 27Z"/><ellipse cx="60" cy="13" rx="31" ry="6.5" fill={hatLight}/><path d="M29 18l6 -3 4 5 5 -3 6 5 5 -4 5 5 4 -5 7 4 5 -4 6 3 7 -3M29 27Q60 31 91 27" stroke={line} fill="none" strokeWidth="1.8"/></g>;
   case "papal-mitre":return <g {...parts}><path d="M36 31L37 20L60 2L83 20L84 31Q60 36 36 31Z"/><path d="M39 28L60 7L81 28M60 7V31M38 30Q60 34 82 30" stroke={metal} strokeWidth="2.2" fill="none"/><path d="M56 20h8M60 16v10" stroke={metal} strokeWidth="1.4"/></g>;
   case "burqa":return <g {...parts}><path d="M29 25Q38 7 60 8Q82 7 91 25L102 111Q60 124 18 111Z"/><path d="M34 30Q60 13 86 30L83 66Q60 74 37 66Z" fill={hatLight}/><path d="M40 43Q60 39 80 43L79 57Q60 61 41 57Z" fill={hat}/><g stroke={hatLight} strokeWidth=".65">{[44,49,54,59,64,69,74].map(x=><path key={x} d={`M${x} 43v15`}/>)}{[46,50,54].map(y=><path key={y} d={`M41 ${y}H79`}/>)}</g><path d="M29 32Q34 69 24 107M91 32Q86 69 96 107M43 72L39 112M77 72L81 112" fill="none" stroke={hatLight}/></g>;
@@ -170,13 +238,14 @@ function Headwear({r}:{r:CustomAvatarRecipe}){
  }
 }
 
-export function CustomAvatarArt({recipe:r,className="size-16"}:{recipe:CustomAvatarRecipe;className?:string}){
+export function CustomAvatarArt({recipe,className="size-16"}:{recipe:CustomAvatarRecipe;className?:string}){
+ const r=sanitizeCustomAvatar(recipe);
  return <span aria-hidden="true" data-avatar-kind="custom" data-avatar-background={r.background} data-avatar-foreground="navy"
   data-presentation={r.presentation} data-age-appearance={r.ageAppearance} data-headwear={r.headwear} data-hair-style={r.hair} data-facial-hair={r.facialHair} data-shirt-style={r.shirt} data-face-shape={r.version===2?r.faceShape:undefined} data-expression={r.version===2?r.expression:undefined} data-skin={r.skin} data-hair-color={r.hairColor} data-facial-color={r.facialHairColor} data-eye-color={r.eyeColor}
   data-lipstick-color={hasAvatarDetails(r)?r.lipstickColor:undefined} data-shirt-color={r.shirtColor} data-headwear-color={r.headwearColor} data-jewelry-color={r.jewelryColor}
   className={`dx-profile-avatar dx-custom-avatar inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full ${className}`}>
    <svg viewBox="0 0 120 120" className="size-full" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
-    <HairBack r={r}/><Clothing r={r}/><FaceOutline r={r}/><HairFront r={r}/><AgeDetails r={r}/><FaceMarks r={r}/><Eyes r={r}/><Nose r={r}/><FacialHair r={r}/><Peyot r={r}/><Mouth r={r}/><Glasses r={r}/><Extras r={r}/><Headwear r={r}/>
+    <g data-portrait-hair-layer="back" transform={hairFitTransform(r)}><HairBack r={r}/></g><Clothing r={r}/><FaceOutline r={r}/><g data-portrait-hair-layer="front" transform={hairFitTransform(r)}><HairFront r={r}/></g><AgeDetails r={r}/><FaceMarks r={r}/><Eyes r={r}/><Nose r={r}/><FacialHair r={r}/><Peyot r={r}/><Mouth r={r}/><Glasses r={r}/><Extras r={r}/>{crownCovered(r)&&r.shirt!=="burqa"?<g data-portrait-structured-hat transform={hairFitTransform(r)}><Headwear r={r}/></g>:<Headwear r={r}/>}
    </svg>
   </span>;
 }

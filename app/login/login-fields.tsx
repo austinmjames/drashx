@@ -1,5 +1,6 @@
 "use client";
 
+import {clearReferralPrefill} from "@/lib/referral-prefill";
 import { LoaderCircle, LogIn } from "lucide-react";
 import { useActionState, useState } from "react";
 import { login, type LoginError } from "@/app/actions/auth";
@@ -14,6 +15,7 @@ export function LoginFields({ next, initialError }: { next: string; initialError
     <form action={submit} className="flex flex-col gap-4"
       onSubmit={event => {
         if (pending) { event.preventDefault(); return; }
+        clearReferralPrefill();
         // Capture autofill too; React resets uncontrolled inputs after the action.
         setEmail(String(new FormData(event.currentTarget).get("email") ?? ""));
       }}>

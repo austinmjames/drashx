@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { customAvatarOptions,customAvatarLabel,defaultCustomAvatar,defaultExpandedAvatar,expandedAvatar,legacyAvatarOptions,priorExpandedAvatarOptions,parseCustomAvatar,randomCustomAvatar,type CustomAvatarKey } from "../lib/custom-avatar";
+import { customAvatarOptions,customAvatarLabel,defaultCustomAvatar,defaultExpandedAvatar,expandedAvatar,legacyAvatarOptions,priorExpandedAvatarOptions,parseCustomAvatar,randomCustomAvatar,avatarOptionAllowed,sanitizeCustomAvatar,lipFullness,withAvatarLipFullness,type CustomAvatarKey } from "../lib/custom-avatar";
 import { parseAvatarSelection,isCustomAvatar } from "../lib/avatar-selection";
 import {defaultAvatar} from "../lib/avatar-options";
 import {memberAvatars} from "../lib/collaboration-identity";
@@ -30,3 +30,24 @@ const d={...emptyDraft,avatar_style:randomized,show_avatar_public:false,show_ava
 assert.equal(profilePreview(d).avatar,undefined);assert.deepEqual(memberAvatars([{user_id:"fixture",avatar_style:randomized}]).get("fixture"),randomized);
 assert.deepEqual(publishedPreview({...d}).avatar,randomized);
 console.log("Versioned illustrated recipe allowlist, independent choices, safe randomize, preset compatibility and privacy passed.");
+
+// New choices permitted only on detailed v2; legacy stored values decode unchanged.
+assert(parseCustomAvatar({...defaultExpandedAvatar,headwear:"kippah-large",background:"gradient-rainbow"}));
+assert.equal(parseCustomAvatar({...defaultCustomAvatar,headwear:"kippah-large"}),null);
+assert.equal(parseCustomAvatar({...prior,background:"gradient-rainbow"}),null);
+assert.equal(customAvatarLabel("nun-veil","headwear"),"Habit");
+assert.equal(customAvatarLabel("kippah","headwear"),"Kippah (small)");
+assert.equal(customAvatarLabel("kippah-large","headwear"),"Kippah (large)");
+assert.equal(customAvatarLabel("gradient-rainbow","background"),"Muted rainbow");
+for(const v of ["niqab","burqa","hijab","tichel","nun-veil"]){assert(!avatarOptionAllowed("headwear",v,"masculine"));assert(avatarOptionAllowed("headwear",v,"feminine"));assert(avatarOptionAllowed("headwear",v,"neutral"));}
+for(const v of ["shtreimel","papal-mitre","kufi","biretta","zucchetto"]){assert(!avatarOptionAllowed("headwear",v,"feminine"));assert(avatarOptionAllowed("headwear",v,"masculine"));assert(avatarOptionAllowed("headwear",v,"neutral"));}
+for(const v of ["turban","headscarf","kippah","kippah-large","fedora"])for(const gender of customAvatarOptions.presentation)assert(avatarOptionAllowed("headwear",v,gender));
+for(const v of ["abaya","burqa"])assert(!avatarOptionAllowed("shirt",v,"masculine"));
+for(const v of ["kittel","missionary-shirt","thobe","cassock"])assert(!avatarOptionAllowed("shirt",v,"feminine"));
+const incompatible={...defaultExpandedAvatar,presentation:"masculine" as const,headwear:"niqab" as const,shirt:"abaya" as const};
+assert.deepEqual(parseCustomAvatar(incompatible),incompatible);
+const cleaned=sanitizeCustomAvatar(incompatible);assert.equal(cleaned.headwear,"none");assert.equal(cleaned.shirt,"button-up");assert.equal(incompatible.headwear,"niqab");
+assert.equal(lipFullness("smile"),"neutral");
+assert.equal(withAvatarLipFullness({...defaultExpandedAvatar,mouth:"smile"},"full").expression,"happy");
+assert.equal(withAvatarLipFullness({...defaultExpandedAvatar,expression:"surprised"},"thin").expression,"surprised");
+console.log("Gender-compatible rendered options, preserved old recipe decode, kippah variants, muted rainbow and expression-owned lip fullness PASS");
