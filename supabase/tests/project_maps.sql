@@ -1,4 +1,5 @@
 begin;
+alter table auth.users add column if not exists email text, add column if not exists email_confirmed_at timestamptz;
 insert into auth.users(id,email,email_confirmed_at) values
  ('18200000-0000-4000-8000-000000000001','map-owner@example.invalid',now()),
  ('18200000-0000-4000-8000-000000000002','map-viewer@example.invalid',now()),
