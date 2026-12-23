@@ -101,12 +101,12 @@ function parsed(
   verseEnd: number | null,
 ): ParsedReference | null {
   if (chapter != null && (!Number.isInteger(chapter) || chapter < 1 || chapter > 200)) return null;
-  if (verseStart != null && (!Number.isInteger(verseStart) || verseStart < 1 || verseStart > 200)) {
+  if (verseStart != null && (!Number.isInteger(verseStart) || verseStart < 1 || verseStart > 300)) {
     return null;
   }
   let end = verseEnd;
   if (verseStart != null && end != null && end < verseStart) end = verseStart;
-  if (end != null && (!Number.isInteger(end) || end < 1 || end > 200)) return null;
+  if (end != null && (!Number.isInteger(end) || end < 1 || end > 300)) return null;
   return {
     osis: book.osis,
     slug: book.slug,

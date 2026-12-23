@@ -73,6 +73,7 @@
 [6][p2] [Backlog] #069 (x1): Save text rankings per project and user
 [6][p2] [Backlog] #070 (x1): Keep text overrides inside one book category
 [6][p2] [In Progress] #462 (x1): Reuse logical translation names across collections (GitHub #462)
+[6][p2] [In Progress] #481 (x1): Multi-tradition collections and Arabic RTL foundation (GitHub #481)
 [7][p2] [Planned] #033 (x1): Offline reading, writing, and sync
 [7][p2] [Planned] #038 (x1): App store accounts and signing blockers
 [7][p3] [Planned] #034 (x1): Desktop app with local PDF export

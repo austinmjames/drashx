@@ -164,4 +164,11 @@ export const LIBRARY_ROOTS: readonly LibraryCategory[] = [
     books: [],
     children: [],
   },
+  {
+    slug: "pearl-of-great-price",
+    name: "Pearl of Great Price",
+    religions: ["Latter-day Saint"],
+    books: [],
+    children: [],
+  },
 ];

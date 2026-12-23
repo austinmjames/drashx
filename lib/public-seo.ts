@@ -6,6 +6,7 @@ import { findCatalogBook, publicBooks, publicOpeningVerse, publicReferenceVerse 
 import { siteUrl } from "@/lib/site-url";
 import { traditionPathForBook, type TraditionView } from "@/lib/tradition-browse";
 import { readerBookName } from "@/lib/reader-names";
+import { scriptureOriginalLabel, scriptureTranslationLabel } from "@/data/scripture-collections";
 
 export const homeTitle = "DrashX | Bible Research & Collaborative Commentary";
 export const homeDescription = "Research Scripture in Hebrew and Greek, collaborate on verse-by-verse commentary, refine translations, and export print-ready manuscripts.";
@@ -55,8 +56,8 @@ export function browseCrumbs(target: Exclude<BrowseTarget, { kind: "missing" }>)
 export function bookSeo(slug: string) {
   const book = findCatalogBook(slug);
   if (!book || !book.chapters.length) return null;
-  const original = book.direction === "rtl" ? "Hebrew" : "Greek";
-  const translation = book.direction === "rtl" ? "JPS 1917" : "World English Bible";
+  const original = scriptureOriginalLabel(book.languageCode, book.work);
+  const translation = book.work === "tanakh" ? "JPS 1917" : book.work === "nt" ? "World English Bible" : scriptureTranslationLabel(book.work, book.translationTitle);
   const intro = publicBookIntros[book.slug];
   const count = book.chapters.length;
   const span = count === 1 ? "1 chapter" : `${count} chapters`;
@@ -126,8 +127,8 @@ export function chapterSeo(bookParam: string, chapterParam: string | number) {
   const book = findCatalogBook(bookParam);
   const chapter = Number(chapterParam);
   if (!book || !Number.isSafeInteger(chapter) || !book.chapters.includes(chapter)) return null;
-  const translation = book.direction === "rtl" ? "JPS 1917" : "WEB";
-  const original = book.direction === "rtl" ? "Hebrew" : "Greek";
+  const translation = scriptureTranslationLabel(book.work, book.translationTitle);
+  const original = scriptureOriginalLabel(book.languageCode, book.work);
   const verse = publicOpeningVerse(book, chapter)?.translation ?? "";
   const plainVerse = verse.replace(/\s+/g, " ").trim();
   const excerpt = truncateText(plainVerse, 260);

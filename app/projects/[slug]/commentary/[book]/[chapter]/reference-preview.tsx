@@ -5,13 +5,14 @@ import Link from "next/link";
 import type { ParsedReference } from "@/lib/references";
 import type { ReaderChapter, ReaderVerse } from "@/lib/reader-types";
 import { Skeleton } from "@/app/components/skeleton";
+import { scriptureHtmlLang } from "@/lib/scripture-display";
 
 export function ReferencePreview({ reference, href, children }: { reference: ParsedReference; href: string; children: ReactNode }) {
   const panelId = useId();
   const [open, setOpen] = useState(false);
   const [hover, setHover] = useState(false);
   const [status, setStatus] = useState<"idle" | "pending" | "loaded" | "failed">("idle");
-  const [passage, setPassage] = useState<{ verses: ReaderVerse[]; direction: ReaderChapter["direction"] } | null>(null);
+  const [passage, setPassage] = useState<{ verses: ReaderVerse[]; direction: ReaderChapter["direction"]; languageCode: string } | null>(null);
   async function load() {
     if (status !== "idle") return;
     setStatus("pending");
@@ -21,7 +22,7 @@ export function ReferencePreview({ reference, href, children }: { reference: Par
       const chapter = await result.json() as ReaderChapter;
       const verses = chapter.verses.filter((verse) =>
         verse.number >= (reference.verseStart ?? 1) && verse.number <= (reference.verseEnd ?? reference.verseStart ?? 1));
-      setPassage({ verses, direction: chapter.direction });
+      setPassage({ verses, direction: chapter.direction, languageCode: chapter.languageCode });
       setStatus(verses.length ? "loaded" : "failed");
     } catch {
       setStatus("failed");
@@ -37,7 +38,7 @@ export function ReferencePreview({ reference, href, children }: { reference: Par
       {passage && <span className="block max-h-52 overflow-auto">
         {passage.verses.map((verse) => <span key={verse.osisId} className="mb-2 block break-words">
           <span className="font-semibold">{verse.number} </span>
-          <span className="block" lang={passage.direction === "rtl" ? "he" : "grc"} dir={passage.direction}>{verse.original}</span>
+          <span className="block" lang={scriptureHtmlLang(passage.languageCode)} dir={passage.direction}>{verse.original}</span>
           <span className="block">{verse.translation}</span>
         </span>)}
       </span>}

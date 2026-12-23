@@ -1,0 +1,121 @@
+import assert from "node:assert/strict";
+import {
+  EXPANSION_COLLECTIONS,
+  EXPANSION_BOOKS,
+  canonicalChapterForBook,
+  scriptureCollection,
+} from "../data/scripture-collections";
+import { parseCatalogWorkRights, editableCatalogRights } from "../lib/catalog-rights";
+import { pickerDivisions, publicBooks, findCatalogBook } from "../lib/scripture";
+import { parseReference } from "../lib/references";
+import {
+  canSearchScripture,
+  normalizeScriptureQuery,
+  parseScriptureSearchFilter,
+  scriptureSearchLanguage,
+} from "../lib/scripture-search";
+import { scriptureDirection, scriptureHtmlLang, scriptureScriptClass, wordStudyLang } from "../lib/scripture-display";
+import { categoryBySlug, defaultCategorySet } from "../lib/library";
+import type { BookFile, VerseRecord } from "./text-types";
+
+assert.deepEqual(EXPANSION_COLLECTIONS.map((collection) => collection.id), [
+  "book-of-mormon",
+  "doctrine-and-covenants",
+  "pearl-of-great-price",
+  "quran",
+]);
+assert.equal(scriptureCollection("quran")?.books.length, 114);
+assert.equal(scriptureCollection("book-of-mormon")?.books.length, 15);
+assert.equal(scriptureCollection("pearl-of-great-price")?.books.length, 5);
+assert.equal(scriptureCollection("doctrine-and-covenants")?.structure, "section-verse");
+assert.equal(scriptureCollection("quran")?.structure, "surah-ayah");
+assert.equal(scriptureCollection("quran")?.direction, "rtl");
+assert.equal(scriptureCollection("quran")?.languageCode, "ar");
+assert.equal(EXPANSION_BOOKS.length, 15 + 1 + 5 + 114);
+
+assert.equal(categoryBySlug("pearl-of-great-price")?.name, "Pearl of Great Price");
+assert.equal(defaultCategorySet("Latter-day Saint").has("pearl-of-great-price"), true);
+assert.equal(categoryBySlug("quran")?.books.length, 0);
+
+const picker = pickerDivisions();
+assert.equal(picker.some((group) => EXPANSION_COLLECTIONS.some((collection) => collection.id === group.id)), false);
+assert.equal(publicBooks().every((book) => book.work === "tanakh" || book.work === "nt"), true);
+assert.equal(findCatalogBook("al-baqarah"), null);
+assert.equal(findCatalogBook("doctrine-and-covenants"), null);
+
+assert.equal(scriptureSearchLanguage("بسم الله"), "ar");
+assert.equal(scriptureSearchLanguage("בראשית"), "hbo");
+assert.equal(scriptureSearchLanguage("λογος"), "grc");
+assert.equal(normalizeScriptureQuery("بِسْمِ"), normalizeScriptureQuery("بسم"));
+assert.equal(normalizeScriptureQuery("الرحمن"), normalizeScriptureQuery("الرحمٰن"));
+assert.equal(normalizeScriptureQuery("ة"), "ه");
+assert.equal(canSearchScripture("الله"), true);
+assert.equal(parseScriptureSearchFilter({ corpus: "quran", book: "", page: 1 })?.corpus, "quran");
+assert.equal(parseScriptureSearchFilter({ corpus: "bible", book: "", page: 1 }), null);
+
+assert.equal(scriptureHtmlLang("hbo"), "he");
+assert.equal(scriptureHtmlLang("ar"), "ar");
+assert.equal(scriptureDirection("ar"), "rtl");
+assert.equal(scriptureScriptClass("ar"), "scripture-ar text-right");
+assert.equal(wordStudyLang("ar"), null);
+assert.equal(wordStudyLang("hbo"), "he");
+
+const baqarah = parseReference("Al-Baqarah 2:255");
+assert.equal(baqarah?.slug, "al-baqarah");
+assert.equal(baqarah?.chapter, 2);
+assert.equal(baqarah?.verseStart, 255);
+assert.equal(canonicalChapterForBook("al-baqarah", 1), 2);
+assert.equal(parseReference("Doctrine and Covenants 76:22")?.chapter, 76);
+assert.equal(parseReference("1 Nephi 1:1")?.slug, "1-nephi");
+
+const rights = parseCatalogWorkRights({
+  slug: "quran",
+  original: {
+    license: "cc-by-3.0",
+    attribution: "Tanzil Uthmani Arabic",
+    sourceUrl: "https://tanzil.net",
+    editable: true,
+  },
+  translation: {
+    license: "public-domain",
+    attribution: "Pickthall 1930",
+    sourceUrl: "https://www.drashx.com",
+    editable: true,
+  },
+});
+assert.equal(rights?.original.license, "cc-by-3.0");
+assert.equal(editableCatalogRights(rights!.original), true);
+assert.equal(parseCatalogWorkRights({ slug: "quran", original: { license: "cc-by-nd-4.0" } }), null);
+
+function verseCards(file: BookFile, chapter: number): VerseRecord[] {
+  return file.verses.filter((verse) => verse.chapter === chapter);
+}
+
+const dc: BookFile = {
+  osis: "DC",
+  slug: "doctrine-and-covenants",
+  title: "Doctrine and Covenants",
+  abbreviation: "DC",
+  sortOrder: 1,
+  verses: [
+    { osisId: "DC.76.22", chapter: 76, number: 22, original: "Section verse", omittedInBase: false, translation: "Section verse" },
+    { osisId: "DC.76.23", chapter: 76, number: 23, original: "Next verse", omittedInBase: false, translation: "Next verse" },
+  ],
+};
+assert.equal(verseCards(dc, 76).length, 2);
+assert.equal(verseCards(dc, 76)[0]?.number, 22);
+
+const surah: BookFile = {
+  osis: "S002",
+  slug: "al-baqarah",
+  title: "Al-Baqarah",
+  abbreviation: "S002",
+  sortOrder: 2,
+  verses: [
+    { osisId: "S002.2.255", chapter: 2, number: 255, original: "اللَّهُ", omittedInBase: false, translation: "Allah" },
+  ],
+};
+assert.equal(verseCards(surah, 2)[0]?.number, 255);
+assert.equal(verseCards(surah, 2)[0]?.original.length > 0, true);
+
+console.log("Verified multi-tradition collections, Arabic search, hidden pickers, verse-card units, and catalog rights.");

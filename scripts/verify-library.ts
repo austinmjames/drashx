@@ -33,11 +33,12 @@ function slugs(religion: Religion | null, items: LibraryItem[] = []): string[] {
 
 function main() {
   const placed = bookRefs();
-  assert(placed.length === ALL_BOOKS.length, `placed ${placed.length} books, catalog has ${ALL_BOOKS.length}`);
+  assert(placed.length === 66, `placed ${placed.length} books, expected the 66 Bible books until later imports`);
   const placedSlugs = new Set(placed.map((book) => book.slug));
-  for (const book of ALL_BOOKS) {
+  for (const book of ALL_BOOKS.slice(0, 66)) {
     assert(placedSlugs.has(book.slug), `${book.slug} is missing from the library catalog`);
   }
+  assert(ALL_BOOKS.length > 66, "expansion collections should register their books before texts are imported");
 
   const categorySlugs = new Set<string>();
   for (const category of rootCategories()) {
@@ -76,6 +77,7 @@ function main() {
   assert(!defaultCategorySet("Protestant").has("deuterocanon"), "Protestant default should not tag the Deuterocanon");
   assert(defaultCategorySet("Latter-day Saint").has("book-of-mormon"), "Latter-day Saint default should tag the Book of Mormon");
   assert(defaultCategorySet("Latter-day Saint").has("doctrine-and-covenants"), "Latter-day Saint default should tag Doctrine and Covenants");
+  assert(defaultCategorySet("Latter-day Saint").has("pearl-of-great-price"), "Latter-day Saint default should tag the Pearl of Great Price");
 
   const muslim = slugs("Muslim");
   assert(muslim.length === 0, "the Quran is not loaded, so a Muslim library has no books yet");
@@ -93,6 +95,7 @@ function main() {
     "quran",
     "book-of-mormon",
     "doctrine-and-covenants",
+    "pearl-of-great-price",
   ]) {
     assert(categoryBySlug(slug) != null, `missing category ${slug}`);
     assert(!categoryHasText(slug), `${slug} should show as coming soon`);

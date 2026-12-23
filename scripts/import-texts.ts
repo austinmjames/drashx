@@ -1,6 +1,6 @@
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import path from "node:path";
-import { ALL_BOOKS, booksByOsis, NT_BOOKS, TANAKH_BOOKS, type BookSpec } from "./catalog";
+import { booksByOsis, NT_BOOKS, TANAKH_BOOKS, type BookSpec } from "./catalog";
 import { loadManifest } from "./load-supabase";
 import {
   parseOshbVerses,
@@ -342,7 +342,7 @@ function writeOutputs(imported: BookFile[]) {
   const ntFiles: string[] = [];
   const catalogBooks: CatalogBook[] = [];
 
-  for (const spec of ALL_BOOKS) {
+  for (const spec of [...TANAKH_BOOKS, ...NT_BOOKS]) {
     const work = spec.morphhb ? "tanakh" : "nt";
     const relative = path.join(work, `${spec.slug}.json`);
     const target = path.join(OUT, relative);

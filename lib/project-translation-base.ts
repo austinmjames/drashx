@@ -1,4 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { scriptureCollection, type ScriptureWork } from "@/data/scripture-collections";
 
 export const PROJECT_TRANSLATION_BASES = [
   { key: "standard", label: "Standard editions (JPS 1917 / World English Bible)" },
@@ -27,6 +28,8 @@ export function workingTranslation(base: ProjectTranslationBase, standard: strin
 }
 
 /** Local application preferences cannot change these shared edition identities. */
-export function standardTranslationSlug(work: "tanakh" | "nt"): "jps-1917" | "web" {
-  return work === "tanakh" ? "jps-1917" : "web";
+export function standardTranslationSlug(work: ScriptureWork | "tanakh" | "nt"): string {
+  if (work === "tanakh") return "jps-1917";
+  if (work === "nt") return "web";
+  return scriptureCollection(work)?.translationSlug ?? "web";
 }

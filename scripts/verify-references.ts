@@ -27,6 +27,9 @@ function expectRef(
 
 function main() {
   expectRef("Gen 1:1", "Gen", 1, 1);
+  expectRef("Al-Baqarah 2:255", "S002", 2, 255);
+  expectRef("Doctrine and Covenants 76:22", "DC", 76, 22);
+  expectRef("1 Nephi 1:1", "1Ne", 1, 1);
   expectRef("gen 1", "Gen", 1, null, null);
   expectRef("Mt 5:3-10", "Matt", 5, 3, 10);
   expectRef("mt 5:3-10", "Matt", 5, 3, 10);
