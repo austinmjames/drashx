@@ -12,6 +12,7 @@ import { parseSectionPage, readSection, sectionReaderHref, sectionTranslationAva
 import {currentProjectResume} from "@/lib/project-resume";
 import {sectionProjectCreationHref,sectionProjectHref} from "@/lib/project-section-translation";
 import LoadingSections from "../../loading";
+import {QuranAttribution,QuranAyahList,QuranSourceLine} from "@/app/components/quran-section-reader";
 
 type Params = { work: string; segments?: string[] };
 type Query = { page?: string | string[] };
@@ -38,7 +39,8 @@ async function WorkSection({params,searchParams}: {params: Promise<Params>; sear
       <StatusNotice tone={result.kind === "unconfigured" ? "warning" : "error"}>{result.kind === "unconfigured" ? "The section catalog is not configured." : "This section could not be loaded. Try again later."}</StatusNotice>
     </main>
   );
-  const canTranslate=result.node&&await sectionTranslationAvailable(result.node.id);
+  const isQuran=work==="quran";
+  const canTranslate=!isQuran&&result.node&&await sectionTranslationAvailable(result.node.id);
   const active=canTranslate?await currentProjectResume():null;
   const crumbs = [
     {title:"Section reader",href:sectionReaderHref()},
@@ -62,8 +64,9 @@ async function WorkSection({params,searchParams}: {params: Promise<Params>; sear
         {result.node && <p className="text-sm capitalize text-fg-secondary">{result.node.kind.replaceAll("-"," ")}</p>}
         <div className="flex flex-wrap items-center gap-2"><h1 className="font-display text-[28px] font-semibold">{result.node?.title ?? result.work.title}</h1><LanguageAvailabilityBadge availability={result.node&&result.texts.length?result.passageAvailability:result.workAvailability}/></div>
         <LanguageAvailabilityDetails availability={result.node&&result.texts.length?result.passageAvailability:result.workAvailability}/>
+        {isQuran&&<QuranSourceLine license={result.work.license}/>}
       </header>
-      <SectionDisplayRegistration path={sectionReaderHref(work,segments)} hasOriginal={result.texts.some(text=>text.body.trim()&&sectionTextRole(result.work.language_code,text.language_code)==="original")} hasTranslation={result.texts.some(text=>text.body.trim()&&sectionTextRole(result.work.language_code,text.language_code)==="translation")}/>
+      <SectionDisplayRegistration path={sectionReaderHref(work,segments)} hasOriginal={!!result.childTexts||result.texts.some(text=>text.body.trim()&&sectionTextRole(result.work.language_code,text.language_code)==="original")} hasTranslation={Object.values(result.childTexts??{}).some(ts=>ts.some(t=>t.language_code==="en"))||result.texts.some(text=>text.body.trim()&&sectionTextRole(result.work.language_code,text.language_code)==="translation")}/>
       {result.texts.length ? (
         <article aria-label="Section text" className="grid gap-6">
           {result.texts.map(text => {
@@ -80,8 +83,8 @@ async function WorkSection({params,searchParams}: {params: Promise<Params>; sear
       {canTranslate&&<div className="flex flex-wrap items-center gap-2">{active?.project.canTranslate&&<Link href={sectionProjectHref(active.project.slug,work,segments)} className="inline-flex min-h-11 w-fit items-center rounded-full bg-md-secondary-container px-4 text-sm font-medium text-md-on-secondary-container">Translate in {active.project.title}</Link>}<Link href={sectionProjectCreationHref(work,segments)} className="inline-flex min-h-11 w-fit items-center rounded-full bg-md-secondary-container px-4 text-sm font-medium text-md-on-secondary-container">Start a translation project</Link></div>}
       {result.children.length > 0 && (
         <section aria-labelledby="nested-sections">
-          <h2 id="nested-sections" className="mb-2 text-xl font-semibold">Sections</h2>
-          <ul className="divide-y divide-border-subtle rounded-2xl bg-md-surface-container p-2">
+          <h2 id="nested-sections" className="mb-2 text-xl font-semibold">{isQuran?(result.childTexts?"Ayahs":"Surahs"):"Sections"}</h2>
+          {result.childTexts?<QuranAyahList childrenRows={result.children} texts={result.childTexts} work={work} segments={segments}/>:<ul className="divide-y divide-border-subtle rounded-2xl bg-md-surface-container p-2">
             {result.children.map(child => (
               <li key={child.id}>
                 <Link className={`${tapLink} flex w-full justify-between gap-3`} href={sectionReaderHref(work,[...segments,child.slug])}>
@@ -89,14 +92,14 @@ async function WorkSection({params,searchParams}: {params: Promise<Params>; sear
                 </Link>
               </li>
             ))}
-          </ul>
+          </ul>}
           {(page > 1 || result.hasNext) && <nav aria-label="Section list pages" className="mt-3 flex flex-wrap gap-4">
             {page > 1 && <Link className={tapLink} rel="prev" href={sectionReaderHref(work,segments,page-1)}>Previous sections</Link>}
             {result.hasNext && <Link className={tapLink} rel="next" href={sectionReaderHref(work,segments,page+1)}>Next sections</Link>}
           </nav>}
         </section>
       )}
-      {result.texts.length > 0 && <footer className="text-sm text-fg-secondary">
+      {isQuran?<QuranAttribution notice={result.work.attribution} license={result.work.license}/>:result.texts.length > 0 && <footer className="text-sm text-fg-secondary">
         {result.work.attribution} {result.work.license}
       </footer>}
     </main>

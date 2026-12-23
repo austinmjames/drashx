@@ -17,7 +17,7 @@ import { PublicBreadcrumbs } from "@/app/components/public-breadcrumbs";
 import { JsonLd } from "@/app/components/json-ld";
 import { bookData, bookSeo, traditionBookSeo, relatedBooks, browseCrumbs, breadcrumbsData, chapterSeo, publicMetadata } from "@/lib/public-seo";
 import { browsePath, categoryHasText, childCategories, readPath, resolveBrowsePath } from "@/lib/library";
-import { SECTION_INDEX } from "@/lib/section-reader";
+import { SECTION_INDEX,listSectionTraditionWorks,sectionReaderHref } from "@/lib/section-reader";
 import { findCatalogBook } from "@/lib/scripture";
 
 const group = "divide-y divide-border-strong rounded-2xl bg-md-surface-container p-1.5";
@@ -107,6 +107,7 @@ export default async function BrowsePage({ params, searchParams }: Params) {
 
         <TraditionIndex searchParams={searchParams} />
       </Suspense>}
+      {target.kind === "category" && (target.category.slug==="quran"||target.category.slug==="book-of-mormon")&&<Suspense fallback={<Skeleton className="h-14 w-full"/>}><SectionCategoryLink slug={target.category.slug}/></Suspense>}
       {target.kind === "category" && <BrowseRows label="Subcategories" items={childCategories(target.category.slug)
         .filter(({ slug }) => categoryHasText(slug))
         .map(({ slug, name }) => ({ href: browsePath([target.category.slug, slug]), name }))} />}
@@ -133,17 +134,27 @@ export default async function BrowsePage({ params, searchParams }: Params) {
   );
 }
 
-const browseReligions: BrowseReligion[] = traditions.map(tradition => ({id:tradition.id,label:tradition.title,href:browsePath([tradition.id]),collections:(traditionView([tradition.id])?.options??[]).map(option=>({href:browsePath(option.path),name:option.label}))}));
+const bibleBrowseReligions: BrowseReligion[] = traditions.map(tradition => ({id:tradition.id,label:tradition.title,href:browsePath([tradition.id]),collections:(traditionView([tradition.id])?.options??[]).map(option=>({href:browsePath(option.path),name:option.label}))}));
 
+
+async function SectionCategoryLink({slug}:{slug:string}){
+ const work=(await listSectionTraditionWorks()).find(item=>item.slug===(slug==="quran"?"quran":"book-of-mormon-1920"));
+ return work?<BrowseRows label="Available text" items={[{name:work.title,href:sectionReaderHref(work.slug)}]}/>:<p className="text-sm text-fg-secondary">This text is not available yet.</p>;
+}
 
 async function TraditionIndex({searchParams}: Pick<Params, "searchParams">) {
+  const works=await listSectionTraditionWorks();
+  const browseReligions:BrowseReligion[]=[...bibleBrowseReligions];
+  const quran=works.find(w=>w.slug==="quran"),mormon=works.find(w=>w.slug==="book-of-mormon-1920");
+  if(quran)browseReligions.push({id:"islam",label:"Islam",href:sectionReaderHref(quran.slug),collections:[{name:quran.title,href:sectionReaderHref(quran.slug)}]});
+  if(mormon)browseReligions.push({id:"latter-day-saint",label:"Latter-day Saint",href:sectionReaderHref(mormon.slug),collections:[...bibleBrowseReligions.find(r=>r.id==="christianity")!.collections,{name:mormon.title,href:sectionReaderHref(mormon.slug)}]});
   if ((await searchParams).tradition === "all") return <><ReligionSelector religions={browseReligions}/><ResearchTools/></>;
   const account=await loadAccountShell();
   if(!account.signedIn)return <><ReligionSelector religions={browseReligions}/><ResearchTools/></>;
   const [{supabase,user},projects,resume]=await Promise.all([currentUser(),currentReaderProjects(),currentProjectResume()]);
   if(!supabase||!user)return <><ReligionSelector religions={browseReligions}/><ResearchTools/></>;
   const projectTraditions=await projectBrowseTraditions(supabase,projects.map(project=>project.slug));
-  return <BrowseTraditionDefault context={{projects,resumeSlug:resume?.project.slug??null,resumeHref:resume?.href??null,storageKey:projectResumeCookie(user.id)+":rail",initialPath:"/browse"}} religions={browseReligions} projectTraditions={projectTraditions} userNaming={account.readerNaming} allResearchTools={<ResearchTools/>} preferredResearchTools={<ResearchTools/>}/>;
+  return <BrowseTraditionDefault context={{projects,resumeSlug:resume?.project.slug??null,resumeHref:resume?.href??null,storageKey:projectResumeCookie(user.id)+":rail",initialPath:"/browse"}} religions={browseReligions} projectTraditions={projectTraditions} userNaming={account.readerNaming} userReligion={account.religion} allResearchTools={<ResearchTools/>} preferredResearchTools={<ResearchTools/>}/>;
 }
 
 function TraditionPage({view}: {view: TraditionView}) {
