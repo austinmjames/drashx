@@ -19,6 +19,7 @@ import { bookData, bookSeo, traditionBookSeo, relatedBooks, browseCrumbs, breadc
 import { browsePath, categoryHasText, childCategories, readPath, resolveBrowsePath } from "@/lib/library";
 import { SECTION_INDEX,listSectionTraditionWorks,sectionReaderHref } from "@/lib/section-reader";
 import { findCatalogBook } from "@/lib/scripture";
+import {hadeethEncAvailable,hadeethEncPath,hadeethEncTitle} from "@/lib/hadeethenc-catalog";
 
 const group = "divide-y divide-border-strong rounded-2xl bg-md-surface-container p-1.5";
 const rowLink = "flex min-h-11 min-w-0 items-center gap-2 rounded-xl px-2 py-1.5 text-sm font-medium hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring";
@@ -146,7 +147,9 @@ async function TraditionIndex({searchParams}: Pick<Params, "searchParams">) {
   const works=await listSectionTraditionWorks();
   const browseReligions:BrowseReligion[]=[...bibleBrowseReligions];
   const quran=works.find(w=>w.slug==="quran"),mormon=works.find(w=>w.slug==="book-of-mormon-1920");
-  if(quran)browseReligions.push({id:"islam",label:"Islam",href:sectionReaderHref(quran.slug),collections:[{name:quran.title,href:sectionReaderHref(quran.slug)}]});
+  const islamCollections=[...(quran?[{name:quran.title,href:sectionReaderHref(quran.slug)}]:[]),...(hadeethEncAvailable()?[{name:hadeethEncTitle,href:hadeethEncPath}]:[])];
+  if(islamCollections.length)browseReligions.push({id:"islam",label:"Islam",href:islamCollections.length===1?islamCollections[0].href:"/browse?tradition=islam",collections:islamCollections});
+  if((await searchParams).tradition==="islam"&&islamCollections.length)return <><header className={pageTitleRowClass}><PageBackLink href="/browse?tradition=all" label="All religions"/><h2 className="text-xl font-semibold">Islam</h2></header><BrowseRows label="Islamic texts" items={islamCollections}/><ResearchTools/></>;
   if(mormon)browseReligions.push({id:"latter-day-saint",label:"Latter-day Saint",href:sectionReaderHref(mormon.slug),collections:[...bibleBrowseReligions.find(r=>r.id==="christianity")!.collections,{name:mormon.title,href:sectionReaderHref(mormon.slug)}]});
   if ((await searchParams).tradition === "all") return <><ReligionSelector religions={browseReligions}/><ResearchTools/></>;
   const account=await loadAccountShell();

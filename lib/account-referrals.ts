@@ -21,3 +21,11 @@ export function decodeReferralPrompt(raw:unknown):{claim:string;code:string}|nul
  if(!raw||typeof raw!=="object")return null;const r=raw as Record<string,unknown>,code=referralCode(r.code);
  return code&&typeof r.claim==="string"&&/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/.test(r.claim)?{claim:r.claim,code}:null;
 }
+
+/** Explicit landing allowlist: never interrupt reader/editor, nested project
+ * settings, invitation/auth/legal flows, export, or review work. */
+export const referralReminderLandings=["/","/projects","/pricing","/settings"] as const;
+export type ReferralReminderLanding=typeof referralReminderLandings[number];
+export function referralReminderPath(path:unknown,expected:ReferralReminderLanding){
+ return typeof path==="string"&&referralReminderLandings.includes(expected)&&path===expected;
+}

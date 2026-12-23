@@ -768,6 +768,16 @@ body:not(:has(:is(.dx-project-layout:not([hidden], [hidden] *, [style*="display:
 .dx-custom-avatar[data-hair-color="salt-pepper"] { --portrait-hair: #38363a; --portrait-hair-light: #b8b7b8; }
 .dx-custom-avatar[data-hair-color="white-gray"] { --portrait-hair: #dedde0; --portrait-hair-light: #818086; }
 .dx-custom-avatar[data-hair-color="red"] { --portrait-hair: #b34d25; --portrait-hair-light: #df8950; }
+/* Optional vivid hair; preserve historic natural red tone. Two-tone tokens
+   are consumed by individual dyed strand and crown artwork. */
+.dx-custom-avatar[data-hair-color="vibrant-red"] { --portrait-hair: #c52739; --portrait-hair-light: #f87874; }
+.dx-custom-avatar[data-hair-color="pink"] { --portrait-hair: #d34c91; --portrait-hair-light: #fac1dc; }
+.dx-custom-avatar[data-hair-color="blue"] { --portrait-hair: #245fcd; --portrait-hair-light: #86b5fa; }
+.dx-custom-avatar[data-hair-color="green"] { --portrait-hair: #248649; --portrait-hair-light: #9be0ad; }
+.dx-custom-avatar[data-hair-color="black-red"] { --portrait-hair: #242125; --portrait-hair-light: #f2626f; --portrait-hair-accent: #dc3650; }
+.dx-custom-avatar[data-hair-color="black-pink"] { --portrait-hair: #242125; --portrait-hair-light: #f4a0ce; --portrait-hair-accent: #e366ab; }
+.dx-custom-avatar[data-hair-color="black-blue"] { --portrait-hair: #242125; --portrait-hair-light: #91b4ff; --portrait-hair-accent: #407ce8; }
+.dx-custom-avatar[data-hair-color="black-green"] { --portrait-hair: #242125; --portrait-hair-light: #94e4a9; --portrait-hair-accent: #36ae5e; }
 .dx-custom-avatar[data-facial-color="salt-pepper"] { --portrait-facial: #68666b; }
 .dx-custom-avatar[data-facial-color="white-gray"] { --portrait-facial: #d2cfd5; }
 .dx-custom-avatar[data-facial-color="red"] { --portrait-facial: #b34d25; }

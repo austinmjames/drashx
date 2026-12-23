@@ -16,3 +16,8 @@ assert.equal(parseReferralPrefill(JSON.stringify({code,expires:now}),now),null);
 assert.equal(parseReferralPrefill(JSON.stringify({code,expires:now+86_400_001}),now),null);
 assert.equal(parseReferralPrefill(JSON.stringify({code:"//evil.example",expires:now+1000}),now),null);
 console.log("Bounded tab-local referral prefill expiry and validation PASS");
+import {referralReminderPath} from "../lib/account-referrals";
+for(const allowed of ["/","/projects","/pricing","/settings"] as const)assert.equal(referralReminderPath(allowed,allowed),true);
+for(const blocked of ["/read/genesis/1","/projects/example/studio","/projects/example","/review","/research","/register","/legal/accept","/login","/community-intent","/people","/profile"])assert.equal(referralReminderPath(blocked,"/projects"),false);
+assert.equal(referralReminderPath("/settings","/projects"),false);
+console.log("Safe landing-only referral reminder paths PASS");

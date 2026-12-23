@@ -28,7 +28,8 @@ await db.exec(await readFile("supabase/tests/auth_stub.sql","utf8"));
 if(process.env.DRASHX_PUBLIC_PROJECT_FIXTURE==="1")await db.exec("alter table auth.users add column email_confirmed_at timestamptz");
 const referralCommunityFixture=process.env.DRASHX_REFERRAL_COMMUNITY_FIXTURE==="1";
 const discussionFixture=process.env.DRASHX_PROJECT_DISCUSSION_FIXTURE==="1"||referralCommunityFixture;
-const referralFixture=process.env.DRASHX_REFERRAL_FIXTURE==="1"||referralCommunityFixture;
+const referralLandingFixture=process.env.DRASHX_REFERRAL_LANDING_FIXTURE==="1";
+const referralFixture=process.env.DRASHX_REFERRAL_FIXTURE==="1"||referralCommunityFixture||referralLandingFixture;
 if(referralFixture)await db.exec("alter table auth.users add column if not exists email text unique,add column if not exists email_confirmed_at timestamptz,add column if not exists created_at timestamptz default now()");
 const directInviteFixture=process.env.DRASHX_DIRECT_INVITE_FIXTURE==="1";
 const directInviteDisabledFixture=process.env.DRASHX_DIRECT_INVITE_DISABLED_FIXTURE==="1";
@@ -534,7 +535,37 @@ try{
  let ready=false;for(let i=0;i<60&&!ready;i++){try{ready=(await fetch(base+"/login",{signal:AbortSignal.timeout(3000)})).ok;}catch{await sleep(200);}}assert(ready);
  browser=await chromium.launch(process.env.DRASHX_CHROMIUM_PATH||translationFamilyFixture&&process.env.DRASHX_FAMILY_CHROMIUM||projectTimelineFixture&&process.env.DRASHX_TIMELINE_CHROMIUM?{executablePath:process.env.DRASHX_CHROMIUM_PATH||process.env.DRASHX_FAMILY_CHROMIUM||process.env.DRASHX_TIMELINE_CHROMIUM,args:["--no-sandbox","--disable-gpu","--disable-dev-shm-usage"]}:{executablePath:await bundled.executablePath(),args:process.env.DRASHX_TEST_DISABLE_GPU==="1"?["--no-sandbox","--disable-dev-shm-usage","--disable-gpu"]:bundled.args});
  const make=async(id,width)=>{const ctx=await browser.newContext({viewport:{width,height:860},isMobile:width<768,hasTouch:width<768});await ctx.route("**/*",r=>{const target=new URL(r.request().url());if(target.origin===base)return r.continue();return r.abort();});if(id)await ctx.addCookies([{name:"sb-127-auth-token",value:session(id),url:base}]);return ctx;};
- if(referralCommunityFixture){
+ if(referralLandingFixture){
+  const state=(id=owner)=>serial(()=>first("select claim_id,shown_at,dismissed_at from private.account_referral_prompt_state where account_id=$1",[id]));
+  const modalTitle="Refer a friend and get a month of Pro free!";
+  const waitDismiss=async(id=owner)=>{for(let i=0;i<30;i++){if((await state(id))?.dismissed_at)return;await sleep(100);}assert.fail("Reminder dismissal must persist");};
+  for(const width of [320,390,768,1280]){
+   await serial(async()=>{await q("delete from private.account_referral_prompt_state");await q("update private.referral_controls set reward_enabled=false,prompt_enabled=false");});
+   const ctx=await make(owner,width),p=await ctx.newPage();p.setDefaultTimeout(30000);await ctx.grantPermissions(["clipboard-read","clipboard-write"],{origin:base});
+   const modal=p.getByRole("dialog",{name:modalTitle});
+   await p.goto(base+"/projects");await p.getByRole("heading",{name:"Projects",exact:true}).waitFor();await sleep(1200);assert.equal(await modal.count(),0);assert.equal(await state(),undefined);
+   await serial(()=>q("update private.referral_controls set reward_enabled=true,prompt_enabled=true"));
+   await p.goto(base+"/");await p.waitForURL(url=>url.pathname!=="/");assert(/\/read\/|\/commentary\//.test(new URL(p.url()).pathname));await sleep(1200);assert.equal(await modal.count(),0);assert.equal(await state(),undefined,"Reader auto-resume never claims");
+   await p.goto(base+"/read/genesis/1");await sleep(1000);assert.equal(await modal.count(),0);assert.equal(await state(),undefined);
+   const anon=await make(null,width),a=await anon.newPage();await a.goto(base+"/pricing");await a.getByRole("heading",{name:"Pricing",exact:true}).waitFor();await sleep(1000);assert.equal(await a.getByRole("dialog",{name:modalTitle}).count(),0);await anon.close();
+   await p.goto(base+"/projects");await modal.waitFor();const firstClaim=await state();assert(firstClaim?.claim_id);assert.equal(await modal.count(),1);
+   await modal.getByRole("button",{name:"Copy referral link",exact:true}).click();await modal.getByRole("status").filter({hasText:"Referral link copied."}).waitFor();
+   const link=await p.evaluate(()=>navigator.clipboard.readText());assert(link.startsWith(base+"/register?referral="));
+   await modal.getByRole("button",{name:"Not now",exact:true}).click();await modal.waitFor({state:"hidden"});
+   await waitDismiss();
+   await p.goto(base+"/settings?section=account");const card=p.getByRole("region",{name:"Referrals",exact:true});await card.waitFor();await sleep(1200);assert.equal(await modal.count(),0);assert.equal((await state()).claim_id,firstClaim.claim_id);
+   assert.equal(await card.getByLabel("Your referral code",{exact:true}).inputValue(),new URL(link).searchParams.get("referral"));
+   await serial(()=>q("update private.account_referral_prompt_state set shown_at=now()-interval '59 days' where account_id=$1",[owner]));
+   await p.goto(base+"/pricing");await p.getByRole("heading",{name:"Pricing",exact:true}).waitFor();await sleep(1200);assert.equal(await modal.count(),0);
+   await serial(()=>q("update private.account_referral_prompt_state set shown_at=now()-interval '60 days' where account_id=$1",[owner]));
+   await p.goto(base+"/settings?section=account");await card.waitFor();const codeInput=card.getByLabel("Your referral code",{exact:true});await codeInput.focus();await sleep(1800);assert.equal(await modal.count(),0,"Do not claim while account field focused");assert.equal((await state()).claim_id,firstClaim.claim_id);
+   await codeInput.evaluate(node=>node.blur());await modal.waitFor();const secondClaim=await state();assert.notEqual(secondClaim.claim_id,firstClaim.claim_id);
+   await p.keyboard.press("Escape");await modal.waitFor({state:"hidden"});await waitDismiss();
+   const another=await make(owner,width),b=await another.newPage();await b.goto(base+"/pricing");await b.getByRole("heading",{name:"Pricing",exact:true}).waitFor();await sleep(1200);assert.equal(await b.getByRole("dialog",{name:modalTitle}).count(),0);await another.close();
+   const separate=await make(recipient,width),c=await separate.newPage();await c.goto(base+"/pricing");const otherModal=c.getByRole("dialog",{name:modalTitle});await otherModal.waitFor();assert((await state(recipient))?.claim_id);assert.notEqual((await state(recipient)).claim_id,secondClaim.claim_id);await otherModal.getByRole("button",{name:"Not now",exact:true}).click();await waitDismiss(recipient);await separate.close();
+   await ctx.close();console.log(width,"Stable project-manager/pricing reminder, root-reader and guest exclusion, Account no duplicate, focus suppression, 59/60-day boundary, copy/Escape and cross-session/account PASS");
+  }
+ }else if(referralCommunityFixture){
   const publicPath=base+"/published-projects/"+discussionPublicId;
   const post=await serial(async()=>{assert.equal((await actor(owner,()=>first("select public.set_project_announcement($1,null,0,'publish','Referral compatibility','Public update') data",[project.id]))).data,true);return first("select id from private.project_announcements where project_id=$1 and title='Referral compatibility'",[project.id]);});
   const parent=crypto.randomUUID();

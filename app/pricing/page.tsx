@@ -1,3 +1,5 @@
+import {Suspense} from "react";
+import {LandingReferralReminder} from "@/app/components/landing-referral-reminder";
 import { annualDiscountMonths, annualEquivalentUsd, annualSavingsUsd, proPlanFeatures, proPricing } from "@/lib/plan-preview";
 import { accountSecondaryButtonClass } from "@/app/components/account-fields";
 import type { Metadata } from "next";
@@ -36,6 +38,7 @@ const plans = [
 export default function PricingPage() {
   return (
     <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-5 px-4 py-6 sm:px-6 md:py-10">
+      <Suspense fallback={null}><LandingReferralReminder landing="/pricing"/></Suspense>
       <header className="grid justify-items-center gap-2 text-center">
         <h1 className="flex items-center gap-2 text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
           <Tag aria-hidden="true" className="size-6 shrink-0 text-md-primary" strokeWidth={1.5} /> Pricing
