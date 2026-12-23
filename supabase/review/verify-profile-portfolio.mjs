@@ -8,7 +8,11 @@ const first=async(sql,args=[]) => (await q(sql,args))[0];
 const actor=async(id,fn)=>{await db.exec("begin");try{await db.exec(id?"set local role authenticated":"set local role anon");await q("select set_config('request.jwt.claim.sub',$1,true),set_config('request.jwt.claims',$2,true)",[id??"",JSON.stringify({email:id?id+"@example.invalid":""})]);const result=await fn();await db.exec("commit");return result;}catch(error){await db.exec("rollback");throw error;}};
 const json=(id,sql,args=[])=>actor(id,()=>first(sql,args)).then(x=>x.data);
 const state=(id,p)=>json(id,"select public.my_project_publication($1) data",[p]);
-const change=(id,p,publish,revision,title="",about="",badge=null)=>json(id,"select public.set_my_project_publication($1,$2,$3,$4,$5,$6::jsonb) data",[p,publish,revision,title,about,badge===null?null:JSON.stringify(badge)]);
+const change=async(id,p,publish,revision,title="",about="",badge=null,showProgress=false,showWorks=true)=>{
+ if(!publish)return json(id,"select public.set_my_project_publication($1,false,$2,'','',null) data",[p,revision]);
+ const reviewed=await state(id,p);
+ return json(id,"select public.set_my_project_publication_details($1,$2,$3,$4,$5::jsonb,$6::date,$7,$8::jsonb,$9) data",[p,revision,title,about,badge===null?null:JSON.stringify(badge),reviewed?.current_start_date??null,reviewed?.current_collaborator_count??null,showProgress?JSON.stringify(reviewed?.current_progress??null):null,showWorks]);
+};
 try{
  await db.exec(await readFile("supabase/tests/auth_stub.sql","utf8"));
  await db.exec("alter table auth.users add column email text unique,add column email_confirmed_at timestamptz");

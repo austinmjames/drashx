@@ -53,16 +53,18 @@ export function InlineProjectDetail({ field, initial, save }: { field: ProjectDe
   return <div className="grid min-w-0 gap-1">
     {edit?<div ref={editor} className="grid min-w-0 gap-1" aria-busy={pending||undefined}>
       <label htmlFor={id} className="text-sm font-medium">{label}</label>
-      <div className="flex min-w-0 items-start gap-1">
+      <div className="grid min-w-0 gap-1 sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:items-start">
         {field==="title"?<input {...inputProps} className={accountControlClass}/>:<textarea {...inputProps} className={accountControlClass+" min-h-24 py-2"} rows={3}/>}
+        <div className="flex justify-end gap-1 sm:contents">
         {!edit.conflict&&<button type="button" aria-label={"Done editing "+label} title="Done" className={button} disabled={pending} onClick={()=>void commit(true)}><Check aria-hidden="true" className="size-5"/></button>}
         <button type="button" aria-label={"Cancel editing "+label} title="Cancel" className={button} disabled={pending} onClick={cancel}><X aria-hidden="true" className="size-5"/></button>
+        </div>
       </div>
       {edit.conflict&&<div className="grid gap-1 rounded-xl bg-md-surface-container p-2 text-sm"><p className="whitespace-pre-wrap wrap-anywhere">Current value: {edit.conflict.value||"Not set"}</p><button type="button" className="min-h-11 w-fit rounded-full px-3 text-md-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring" disabled={pending} onClick={()=>void commit(true,true)}>Apply my edit</button></div>}
-    </div>:<div className="grid min-w-0 gap-1">
-      <span className="text-xs font-medium text-fg-secondary">{label}</span>
-      <div className="flex min-w-0 items-start gap-1">
-        <p dir="auto" className={field==="title"?"min-w-0 text-lg font-semibold wrap-anywhere":"min-w-0 whitespace-pre-wrap text-sm leading-6 wrap-anywhere"}>{visible.value||"No description yet"}</p>
+    </div>:<div className="grid min-w-0">
+      <span className="text-xs font-medium leading-tight text-fg-secondary">{label}</span>
+      <div className="flex min-h-11 min-w-0 items-center gap-1">
+        <p dir="auto" className={field==="title"?"min-w-0 flex-1 text-lg font-semibold leading-tight wrap-anywhere":"min-w-0 flex-1 whitespace-pre-wrap text-sm leading-normal wrap-anywhere"}>{visible.value||"No description yet"}</p>
         {save&&<button ref={pencil} type="button" aria-label={"Edit "+label} title={"Edit "+label} className={button} disabled={pending} onClick={()=>{setEdit({base:visible,draft:visible.value});setUndo(null);setStatus(null);}}><Pencil aria-hidden="true" className="size-4"/></button>}
       </div>
     </div>}

@@ -8,7 +8,11 @@ const first=async(sql,args=[]) => (await q(sql,args))[0];
 const actor=async(id,fn)=>{await db.exec("begin");try{await db.exec(id?"set local role authenticated":"set local role anon");await q("select set_config('request.jwt.claim.sub',$1,true),set_config('request.jwt.claims',$2,true)",[id??"",JSON.stringify({email:id?id+"@example.invalid":""})]);const result=await fn();await db.exec("commit");return result;}catch(error){await db.exec("rollback");throw error;}};
 const json=(id,sql,args=[])=>actor(id,()=>first(sql,args)).then(x=>x.data);
 const state=(id,p)=>json(id,"select public.my_project_publication($1) data",[p]);
-const change=(id,p,publish,revision,title="",about="",badge=null)=>json(id,"select public.set_my_project_publication($1,$2,$3,$4,$5,$6::jsonb) data",[p,publish,revision,title,about,badge===null?null:JSON.stringify(badge)]);
+const change=async(id,p,publish,revision,title="",about="",badge=null,showProgress=false,showWorks=true)=>{
+ if(!publish)return json(id,"select public.set_my_project_publication($1,false,$2,'','',null) data",[p,revision]);
+ const reviewed=await state(id,p);
+ return json(id,"select public.set_my_project_publication_details($1,$2,$3,$4,$5::jsonb,$6::date,$7,$8::jsonb,$9) data",[p,revision,title,about,badge===null?null:JSON.stringify(badge),reviewed?.current_start_date??null,reviewed?.current_collaborator_count??null,showProgress?JSON.stringify(reviewed?.current_progress??null):null,showWorks]);
+};
 try{
  await db.exec(await readFile("supabase/tests/auth_stub.sql","utf8"));
  await db.exec("alter table auth.users add column email text unique,add column email_confirmed_at timestamptz");
@@ -76,14 +80,21 @@ try{
  assert.equal((await publicRead(articleId)).kind,"article");
  assert.equal(await count(),3);assert.equal((await shares(viewer)).length,2);
  const listing=await json(null,"select public.list_public_project_works($1) data",[projectId]);assert.equal(listing.length,3);assert.equal(listing.some(row=>"body" in row||"author_id" in row),false);
+ const reviewedProject=await state(owner,p);
+ assert.equal(await change(owner,p,true,reviewedProject.revision,reviewedProject.current_title,reviewedProject.current_about,reviewedProject.current_badge,false,false),true);
+ assert.deepEqual(await json(null,"select public.list_public_project_works($1) data",[projectId]),[]);
+ assert.equal((await publicRead(workId)).id,workId);
+ const listedAgain=await state(owner,p);
+ assert.equal(await change(owner,p,true,listedAgain.revision,listedAgain.current_title,listedAgain.current_about,listedAgain.current_badge,false,true),true);
+
  assert.equal((await json(null,"select public.list_public_chapter_works('genesis',1) data")).length,3);
  assert.equal((await json(null,"select public.public_work_sitemap(1) data")).length,3);
  assert.deepEqual(await json(null,"select public.public_work_sitemap(2) data"),[]);
  await assert.rejects(actor(null,()=>q("select * from private.work_publications")),{code:"42501"});
  await assert.rejects(actor(viewer,()=>q("select * from private.visible_public_works")),{code:"42501"});
  assert.equal(await withdraw(viewer,workId,3),false);
- assert.equal(await change(owner,p,false,1),true);assert.equal(await count(),0);assert.deepEqual(await shares(viewer),[]);assert.equal(await publicRead(workId),null);
- assert.equal(await change(owner,p,true,2,"Public Title","Public About",badge),true);assert.equal(await count(),3);
+ assert.equal(await change(owner,p,false,(await state(owner,p)).revision),true);assert.equal(await count(),0);assert.deepEqual(await shares(viewer),[]);assert.equal(await publicRead(workId),null);
+ assert.equal(await change(owner,p,true,(await state(owner,p)).revision,"Public Title","Public About",badge),true);assert.equal(await count(),3);
  await q("update private.work_publication_controls set enabled=false");assert.equal(await count(),0);
  await q("delete from public.project_members where project_id=$1 and user_id=$2",[p,editor]);
  assert.equal(await ws(editor,note),null);const own=await json(editor,"select public.my_work_publications() data");assert(own.some(item=>item.id===workId));assert.equal(await withdraw(editor,workId,3),true);

@@ -20,7 +20,7 @@ const actors = {
   invitee: "00000000-0000-4000-8000-000000000104",
   outsider: "00000000-0000-4000-8000-000000000105",
 };
-const project = { id: 1, slug: "fixture-project", title: "Fixture Project", description: "Fixture description", owner_id: actors.owner, created_at: "2026-12-13T12:00:00Z" };
+const project = { id: 1, slug: "fixture-project", title: "Fixture Project", description: "Fixture description", owner_id: actors.owner, created_at: "2026-12-13T12:00:00Z", updated_at: "2026-12-13T12:00:00Z" };
 const memberships = new Map([["owner", "owner"], ["editor", "editor"], ["viewer", "viewer"]]);
 const progress = {
   commentaries: 6, unresolvedReplies: 2, articleCount: 3, originalWordCount: 306,
@@ -85,8 +85,8 @@ const fixture = createServer(async (req, res) => {
       writes[field]++;
       await wait(750);
       if (update.title === "Cannot save") return send({ code: "XX000", message: "Fixture rejected the save" }, 500);
-      Object.assign(project, update);
-      return send([{ id: 1 }]);
+      Object.assign(project, update, { updated_at: new Date().toISOString() });
+      return send([project]);
     }
     if(entity==="project_badges"){
       if(!badgeSchemaReady)return send({code:"PGRST205",message:"Synthetic older schema"},404);
@@ -335,26 +335,22 @@ try {
   await mobileProjectNav.getByRole("button",{name:"More",exact:true}).tap();
   assert.equal(await phone.getByRole("navigation",{name:"More navigation"}).getByRole("link", { name: "Export" }).getAttribute("href"), "/projects/fixture-project/export");
   await phone.getByRole("button",{name:"Close navigation"}).tap();
-  assert.equal(await phone.getByRole("main").getByRole("link", { name: "Open editor", exact: true }).getAttribute("href"), "/projects/fixture-project/commentary/genesis/1");
+  assert.equal(await phone.getByRole("main").getByRole("link", { name: "Open editor", exact: true }).count(),0);
+  assert.equal(await phone.getByRole("link", { name: "Editor", exact: true }).filter({visible:true}).first().getAttribute("href"), "/projects/fixture-project/commentary/genesis/1");
   assert.equal(await phone.getByRole("main").getByRole("link", { name: "Export", exact: true }).count(), 0);
   assert.ok(await phone.getByLabel("Project name", { exact: true }).isHidden());
-  const settingsToggle = phone.locator("summary").filter({ hasText: "Edit project details" });
-  await settingsToggle.evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }));
-  await settingsToggle.tap();
-  await phone.getByLabel("Description", { exact: true }).waitFor();
-  await phone.getByLabel("Project name", { exact: true }).fill("Cannot save");
-  await submit(phone, "Save name", "Saving name…");
-  await toast(phone, "The change could not be saved. Try again.").waitFor();
-  await phone.waitForFunction(() => !new URLSearchParams(location.search).has("saveFailed"));
-  assert.equal(new URL(phone.url()).searchParams.get("error"), "save");
-  await phone.reload();
-  await phone.getByRole("main").getByText("The change could not be saved. Try again.", { exact: true }).waitFor();
-  assert.equal(await phone.locator("[data-action-toast]").count(), 0);
-  await phone.getByLabel("Project name", { exact: true }).fill("Updated Project");
-  await submit(phone, "Save name", "Saving name…");
-  await toast(phone, "Project renamed.").waitFor();
+  await phone.getByRole("button",{name:"Edit Project name",exact:true}).tap();
+  await phone.getByRole("textbox",{name:"Project name",exact:true}).fill("Cannot save");
+  await phone.getByRole("button",{name:"Done editing Project name",exact:true}).tap();
+  await phone.getByRole("alert").filter({hasText:"The change could not be saved. Try again."}).waitFor();
+  assert.equal(await phone.getByRole("textbox",{name:"Project name",exact:true}).inputValue(),"Cannot save");
+  await phone.getByRole("textbox",{name:"Project name",exact:true}).fill("Updated Project");
+  await phone.getByRole("button",{name:"Done editing Project name",exact:true}).tap();
+  await phone.getByRole("status").filter({hasText:"Saved."}).waitFor();
   assert.equal(new URL(phone.url()).pathname, "/projects/fixture-project");
-  await phone.getByRole("button",{name:"Project menu, current: Updated Project",exact:true}).filter({visible:true}).tap();await phone.getByRole("dialog",{name:"Projects",exact:true}).getByRole("link",{name:"Updated Project",exact:true}).waitFor();await phone.keyboard.press("Escape");
+  await phone.reload();
+  await phone.getByRole("main").getByText("Updated Project",{exact:true}).first().waitFor();
+  await phone.getByRole("button",{name:"Project menu, current: Updated Project",exact:true}).filter({visible:true}).tap();await phone.getByRole("dialog",{name:"Projects",exact:true}).locator("[data-current-project]").getByText("Updated Project",{exact:true}).waitFor();await phone.keyboard.press("Escape");
   await phoneSections.getByRole("link", { name: "Manage users" }).tap();
   await phone.getByText("Invite collaborators", { exact: true }).tap();
   const invite = async address => {
@@ -392,18 +388,17 @@ try {
   const invitee = await page("invitee", 1280, true);
   await invitee.goto(firstLink);
   await invitee.waitForURL(details);
-  await invitee.getByRole("heading", { name: "Updated Project", exact: true }).waitFor();
+  await invitee.getByRole("main").getByText("Updated Project",{exact:true}).first().waitFor();
   assert.ok(await invitee.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   assert.ok(await invitee.getByLabel("Project name", { exact: true }).isHidden());
-  const sectionToggle = invitee.locator("summary").filter({ hasText: "Edit project details" });
+  const sectionToggle=invitee.getByRole("button",{name:"Edit About",exact:true});
   await sectionToggle.focus();
   await sectionToggle.press("Enter");
-  await invitee.getByLabel("Project name", { exact: true }).waitFor();
+  await invitee.getByRole("textbox",{name:"About",exact:true}).waitFor();
   assert.equal(await invitee.getByText("Invite collaborators", { exact: true }).count(), 0);
-  assert.equal(await invitee.getByRole("main").getByRole("link", { name: "Export", exact: true }).getAttribute("href"), "/projects/fixture-project/export");
-  await invitee.locator("textarea[name=description]").fill("Updated description");
-  await submit(invitee, "Save description", "Saving description…");
-  await toast(invitee, "Description saved.").waitFor();
+  await invitee.getByRole("textbox",{name:"About",exact:true}).fill("Updated description");
+  await invitee.getByRole("button",{name:"Done editing About",exact:true}).click();
+  await invitee.getByRole("status").filter({hasText:"Saved."}).waitFor();
   const narrow = await page("owner", 320);
   await narrow.goto(details);
   const narrowSettings = narrow.getByRole("navigation", { name: "Project details sections" }).getByRole("link", {name: "Settings", exact: true });

@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {decodeManagedCommunity,decodePublicCommunity} from '../lib/project-community';
+const entry={id:'12345678-1234-1234-1234-123456789abc',title:'בְּרֵאשִׁית λόγος',body:'Announcement',updated_at:'2026-12-23T15:00:00.000Z',revision:1,active:true,project_id:42,user_id:'private'};
+assert.deepEqual(decodePublicCommunity({announcements:[entry],can_follow:true,following:false}),{announcements:[{id:entry.id,title:entry.title,body:entry.body,updated_at:entry.updated_at}],can_follow:true,following:false});
+assert.equal(decodePublicCommunity({announcements:[{...entry,title:''}],can_follow:false,following:false}),null);
+assert.equal(decodePublicCommunity({announcements:[{...entry,body:'x'.repeat(2001)}],can_follow:false,following:false}),null);
+assert.equal(decodePublicCommunity({announcements:[{...entry,updated_at:'bad'}],can_follow:false,following:false}),null);
+assert.equal(decodePublicCommunity({announcements:[{...entry,id:42}],can_follow:false,following:false}),null);
+assert.equal(decodeManagedCommunity({announcements:[{...entry,revision:-1}],published:true}),null);
+assert.equal(decodeManagedCommunity({announcements:[entry],published:true})?.announcements[0].revision,1);
+assert.equal(decodePublicCommunity({announcements:[],can_follow:true,following:false})?.announcements.length,0);
+console.log('Project community decoder PASS: strict projection, length/UUID/revision validation, Hebrew/Greek, empty state.');

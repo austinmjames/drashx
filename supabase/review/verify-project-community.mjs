@@ -1,0 +1,33 @@
+import assert from 'node:assert/strict';
+import {readFile,readdir} from 'node:fs/promises';
+const {PGlite}=await import(process.env.DRASHX_PGLITE_MODULE);
+const db=new PGlite();
+const [owner,editor,viewer,outsider,unconfirmed,unaccepted,admin]=Array.from({length:7},(_,i)=>'14150000-0000-4000-8000-'+String(i+1).padStart(12,'0'));
+const q=async(sql,args=[]) => (await db.query(sql,args)).rows;
+const first=async(sql,args=[]) => (await q(sql,args))[0];
+const actor=async(id,fn)=>{await db.exec('begin');try{await db.exec(id?'set local role authenticated':'set local role anon');await q("select set_config('request.jwt.claim.sub',$1,true),set_config('request.jwt.claims',$2,true)",[id??'',JSON.stringify({email:id?id+'@example.invalid':''})]);const result=await fn();await db.exec('commit');return result;}catch(error){await db.exec('rollback');throw error;}};
+const json=(id,sql,args=[])=>actor(id,()=>first(sql,args)).then(x=>x.data);
+try{
+ await db.exec(await readFile('supabase/tests/auth_stub.sql','utf8'));await db.exec('alter table auth.users add column email text unique,add column email_confirmed_at timestamptz');
+ for(const f of (await readdir('supabase/migrations')).filter(x=>x.endsWith('.sql')).sort())await db.exec(await readFile('supabase/migrations/'+f,'utf8'));
+ for(const id of [owner,editor,viewer,outsider,unconfirmed,unaccepted,admin]){await q('insert into auth.users(id,email,email_confirmed_at) values($1,$2,$3)',[id,id+'@example.invalid',id===unconfirmed?null:new Date()]);if(id!==unaccepted)await q('insert into public.legal_acceptances(user_id,slug,version) select $1,slug,version from public.legal_documents where requires_acceptance',[id]);}
+ const project=(await first("insert into public.projects(slug,title,description,owner_id) values('private-secret-slug','Public Title','Public About',$1) returning id",[owner])).id;
+ await q("insert into public.project_members(project_id,user_id,role) values($1,$2,'editor'),($1,$3,'viewer')",[project,editor,viewer]);
+ await q("insert into public.project_members(project_id,user_id,role,access_level) values($1,$2,'viewer','admin')",[project,admin]);
+ const publish=(yes,rev)=>json(owner,'select public.set_my_project_publication($1,$2,$3,$4,$5,null) data',[project,yes,rev,'Public Title','Public About']);
+ const manage=(id)=>json(id,'select public.my_project_community($1) data',[project]);
+ const write=(who,id,rev,mode,title='Hebrew study',body='Public update')=>json(who,'select public.set_project_announcement($1,$2,$3,$4,$5,$6) data',[project,id,rev,mode,title,body]);
+ await q('update private.project_publication_controls set enabled=true');assert.equal(await publish(true,0),true);
+ const id=(await json(owner,'select public.my_project_publication($1) data',[project])).public_id;
+ const read=(who)=>json(who,'select public.read_project_community($1) data',[id]);const follow=(who,yes)=>json(who,'select public.set_project_following($1,$2) data',[id,yes]);
+ assert.equal(await read(null),null);assert.equal(await manage(owner),null);assert.equal(await write(owner,null,0,'publish'),false);
+ await q('update private.project_community_controls set enabled=true');assert.equal((await read(null)).can_follow,false);assert.equal((await read(outsider)).can_follow,true);assert.equal(await manage(editor),null);assert.equal(await manage(viewer),null);assert.equal(await manage(outsider),null);
+ assert.equal(await write(editor,null,0,'publish'),false);assert.equal(await write(viewer,null,0,'publish'),false);assert.equal(await write(outsider,null,0,'publish'),false);assert.equal(await write(owner,null,0,'publish',' ',''),false);assert.equal(await write(owner,null,0,'publish','a'.repeat(121)),false);
+ assert.equal(await write(admin,null,0,'publish'),true);assert.equal((await manage(admin)).announcements.length,1);const a=(await manage(owner)).announcements[0];assert.equal(a.active,true);assert.equal(a.revision,1);assert.deepEqual(Object.keys((await read(null)).announcements[0]).sort(),['body','id','title','updated_at']);assert.equal(await write(owner,a.id,0,'publish'),false);assert.equal(await write(owner,a.id,1,'publish','New title','New body'),true);
+ assert.equal(await write(editor,a.id,2,'delete'),false);assert.equal(await follow(unconfirmed,true),false);assert.equal(await follow(unaccepted,true),false);assert.equal(await follow(outsider,true),true);assert.equal(await follow(outsider,true),true);assert.equal((await read(outsider)).following,true);assert.equal((await read(viewer)).following,false);assert.equal((await q('select * from private.project_followers')).length,1);assert.equal(await follow(outsider,false),true);assert.equal((await read(outsider)).following,false);assert.equal(await follow(outsider,true),true);
+ await assert.rejects(actor(null,()=>q('select * from private.project_announcements')),{code:'42501'});await assert.rejects(actor(outsider,()=>q('select * from private.project_followers')),{code:'42501'});await assert.rejects(follow(null,true),{code:'42501'});
+ assert.equal(await publish(false,1),true);assert.equal(await read(null),null);assert.equal(await read(outsider),null);assert.equal(await follow(outsider,true),false);assert.equal(await write(owner,null,0,'publish'),false);assert.equal((await manage(owner)).announcements[0].active,false);assert.equal((await q('select active from private.project_followers'))[0].active,false);
+ assert.equal(await publish(true,2),true);assert.deepEqual((await read(null)).announcements,[]);assert.equal((await read(outsider)).following,false);assert.equal(await write(owner,a.id,2,'publish'),false);assert.equal(await write(owner,a.id,3,'publish'),true);assert.equal(await follow(outsider,true),true);assert.equal((await read(outsider)).following,true);assert.equal(await write(owner,a.id,4,'delete'),true);assert.deepEqual((await read(null)).announcements,[]);
+ assert.equal(await write(owner,null,0,'publish'),true);await q('alter table public.projects disable trigger projects_protect_owner');await q('update public.projects set owner_id=$1 where id=$2',[viewer,project]);await q('alter table public.projects enable trigger projects_protect_owner');assert.equal(await read(null),null);assert.equal((await q('select active from private.project_announcements'))[0].active,false);assert.equal((await q('select active from private.project_followers'))[0].active,false);
+ await q('update private.project_community_controls set enabled=false');assert.equal(await read(null),null);console.log('Project community SQL PASS: independent gates, owner/admin CRUD, input and stale revision guards, anonymous-safe projection, private idempotent follow/unfollow, hidden and transfer suspension preserving data, explicit re-publish and follow, direct grant denial.');
+}finally{await db.close();}
