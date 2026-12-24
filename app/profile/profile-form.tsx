@@ -1,4 +1,5 @@
 "use client";
+import {PendingSubmitButton} from "@/app/components/pending-submit-button";
 
 import { Eye, LockKeyhole } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
@@ -84,7 +85,7 @@ export function ProfileForm({ action, unpublishAction, children, identity, initi
       <ProfileCard preview={profilePreview(draft)} localImage={localImage}/>
       {projectBioAvailable&&draft.show_bio_project&&<section aria-label="Project collaborator bio preview" className="grid gap-1 rounded-xl border border-border-subtle p-3"><h3 className="text-sm font-semibold">Project collaborator preview</h3><p dir="auto" className="whitespace-pre-wrap wrap-anywhere text-sm text-fg-secondary">{draft.bio||"No bio entered."}</p></section>}
 
-      {initial.published&&<form action={unpublishAction}><button type="submit" className={accountSecondaryButtonClass}><LockKeyhole aria-hidden="true" className="size-4"/> Unpublish profile</button></form>}
+      {initial.published&&<form action={unpublishAction}><PendingSubmitButton pendingLabel="Unpublishing profile…" className={accountSecondaryButtonClass}><LockKeyhole aria-hidden="true" className="size-4"/> Unpublish profile</PendingSubmitButton></form>}
     </aside>
   </div>;
 }

@@ -190,7 +190,7 @@ try {
       const nav = tab.getByRole("navigation",{name:"Workspace navigation"});await nav.waitFor();await control.waitFor();
       const utility=width<1280?tab.getByRole("navigation",{name:"More navigation"}):nav;
       if(width<1280){const hit=await control.boundingBox();assert(hit&&hit.height>=44);await control.click();await utility.waitFor();}
-      assert.equal(await utility.getByRole("link",{name:"Export",exact:true}).getAttribute("href"),"/projects/fixture-project/export");
+      assert.equal(await utility.getByRole("link",{name:"Export",exact:true}).count(),0);
       assert.equal(await utility.getByRole("link",{name:"Profile",exact:true}).getAttribute("href"),"/profile/view");
       if(width<1280)await tab.getByRole("button",{name:"Close navigation"}).click();
       await tab.getByRole("button",{name:/^Project menu, current:/}).filter({visible:true}).waitFor();
@@ -205,7 +205,7 @@ try {
       await nav.getByRole("button",{name:"Research",exact:true}).waitFor();
       await tab.waitForFunction(()=>document.activeElement?.textContent.trim()==="Research");
       assert.ok(await tab.evaluate(()=>document.documentElement.scrollWidth <= innerWidth));
-      if(width>=1280){await nav.getByRole("link",{name:"Export",exact:true}).focus();await tab.keyboard.press("Escape");assert.equal(await nav.getByRole("listitem").count(),5);assert(await nav.getByRole("link",{name:"Settings",exact:true}).isVisible());assert.equal(await control.getAttribute("aria-expanded"),"false");assert.equal(await control.evaluate(e=>e===document.activeElement),true);await control.click();}
+      if(width>=1280){await nav.getByRole("link",{name:"Profile",exact:true}).focus();await tab.keyboard.press("Escape");assert.equal(await nav.getByRole("listitem").count(),4);assert(await nav.getByRole("link",{name:"Settings",exact:true}).isVisible());assert.equal(await control.getAttribute("aria-expanded"),"false");assert.equal(await control.evaluate(e=>e===document.activeElement),true);await control.click();}
       else {await control.click();await utility.waitFor();await tab.keyboard.press("Escape");await utility.waitFor({state:"hidden"});await tab.waitForFunction(()=>document.activeElement?.textContent.trim()==="More");}
       await tab.getByRole("button",{name:/^Project menu, current:/}).filter({visible:true}).click();await tab.getByRole("dialog",{name:"Projects",exact:true}).getByRole("link",{name:"Manage projects",exact:true}).click();
       await tab.waitForURL(url=>url.pathname==="/projects");
@@ -333,11 +333,11 @@ try {
   const mobileProjectNav = phone.getByRole("navigation", { name: "Workspace navigation" });
   await mobileProjectNav.waitFor();
   await mobileProjectNav.getByRole("button",{name:"More",exact:true}).tap();
-  assert.equal(await phone.getByRole("navigation",{name:"More navigation"}).getByRole("link", { name: "Export" }).getAttribute("href"), "/projects/fixture-project/export");
+  assert.equal(await phone.getByRole("navigation",{name:"More navigation"}).getByRole("link", { name: "Export" }).count(), 0);
   await phone.getByRole("button",{name:"Close navigation"}).tap();
   assert.equal(await phone.getByRole("main").getByRole("link", { name: "Open editor", exact: true }).count(),0);
   assert.equal(await phone.getByRole("link", { name: "Editor", exact: true }).filter({visible:true}).first().getAttribute("href"), "/projects/fixture-project/commentary/genesis/1");
-  assert.equal(await phone.getByRole("main").getByRole("link", { name: "Export", exact: true }).count(), 0);
+  assert.equal(await phone.getByRole("main").getByRole("link", { name: "Export", exact: true }).getAttribute("href"), "/projects/fixture-project/export");
   assert.ok(await phone.getByLabel("Project name", { exact: true }).isHidden());
   await phone.getByRole("button",{name:"Edit Project name",exact:true}).tap();
   await phone.getByRole("textbox",{name:"Project name",exact:true}).fill("Cannot save");

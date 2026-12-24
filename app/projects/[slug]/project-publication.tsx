@@ -5,7 +5,7 @@ import { accountButtonClass,accountSecondaryButtonClass } from "@/app/components
 import { PendingSubmitButton } from "@/app/components/pending-submit-button";
 import { setProjectPublication } from "@/app/actions/projects";
 import { siteUrl } from "@/lib/site-url";
-import { canPublishProjectIdentity,publicProjectPath,publicProjectDate,type ProjectPublicationState } from "@/lib/public-project-publication";
+import { canPublishProjectIdentity,publicProjectPath,publicProjectDate,publicProjectIconNeedsReview,type ProjectPublicationState } from "@/lib/public-project-publication";
 import { PublicProjectShare } from "./public-project-share";
 import { ProjectBadge } from "@/app/components/project-badge";
 export function ProjectPublication({slug,value,scope}:{slug:string;value:ProjectPublicationState;scope?:ScopeCatalog|null}){
@@ -13,8 +13,9 @@ export function ProjectPublication({slug,value,scope}:{slug:string;value:Project
  const visible=value.published&&value.enabled,ready=value.enabled&&value.detailsReady;
  const valid=canPublishProjectIdentity(value.currentTitle,value.currentAbout);
  const url=visible&&value.publicId?publicProjectPath(value.publicId):null;
- const changed=value.published&&(value.publishedTitle!==value.currentTitle||value.publishedAbout!==value.currentAbout||JSON.stringify(value.publishedBadge)!==JSON.stringify(value.currentBadge)||value.publishedStartDate!==value.currentStartDate||value.publishedCollaboratorCount!==value.currentCollaboratorCount||value.publishedProgress!==null&&JSON.stringify(value.publishedProgress)!==JSON.stringify(value.currentProgress));
- return <section className="grid min-w-0 gap-3 rounded-2xl bg-md-surface-container p-4" aria-labelledby="project-visibility-title">
+ const iconChanged=publicProjectIconNeedsReview(value);
+ const changed=value.published&&(value.publishedTitle!==value.currentTitle||value.publishedAbout!==value.currentAbout||iconChanged||value.publishedStartDate!==value.currentStartDate||value.publishedCollaboratorCount!==value.currentCollaboratorCount||value.publishedProgress!==null&&JSON.stringify(value.publishedProgress)!==JSON.stringify(value.currentProgress));
+ return <section id="project-publication" className="grid min-w-0 scroll-mt-24 gap-3 rounded-2xl bg-md-surface-container p-4" aria-labelledby="project-visibility-title">
   <h2 id="project-visibility-title" className="flex items-center gap-2 text-sm font-semibold">{visible? <Globe2 className="size-4" aria-hidden="true"/>:<LockKeyhole className="size-4" aria-hidden="true"/>} Project visibility: {visible?"Public":"Private"}</h2>
   <p className="text-sm text-fg-secondary">A public page shows the approved project name, About, icon, start date and collaborator count. Member identities, invitations and private writing remain private.</p>
   {url&&value.enabled&&<PublicProjectShare url={siteUrl()+url} title={value.publishedTitle??value.currentTitle}/>}
@@ -25,6 +26,11 @@ export function ProjectPublication({slug,value,scope}:{slug:string;value:Project
    <form action={setProjectPublication} className="grid min-w-0 gap-2">
     <input type="hidden" name="slug" value={slug}/><input type="hidden" name="mode" value="publish"/><input type="hidden" name="revision" value={value.revision}/><input type="hidden" name="title" value={value.currentTitle}/><input type="hidden" name="about" value={value.currentAbout}/><input type="hidden" name="badge" value={JSON.stringify(value.currentBadge)}/>
     <input type="hidden" name="startDate" value={value.currentStartDate??""}/><input type="hidden" name="collaboratorCount" value={value.currentCollaboratorCount??""}/><input type="hidden" name="progress" value={JSON.stringify(value.currentProgress)}/>
+    {visible&&iconChanged&&<div data-public-icon-review className="grid min-w-0 grid-cols-2 gap-2 rounded-xl bg-surface p-3">
+     <div className="grid min-w-0 justify-items-start gap-1"><ProjectBadge slug={value.publishedTitle??value.currentTitle} badge={value.publishedBadge}/><span className="text-xs text-fg-secondary">Currently public</span></div>
+     <div className="grid min-w-0 justify-items-start gap-1"><ProjectBadge slug={value.currentTitle} badge={value.currentBadge}/><span className="text-xs text-fg-secondary">New project icon</span></div>
+     <p className="col-span-2 text-xs text-fg-secondary">Update the public page below to publish the new icon with the reviewed details.</p>
+    </div>}
     <div className="grid min-w-0 gap-2 rounded-xl bg-surface p-3">
      <div className="flex min-w-0 gap-2"><ProjectBadge slug={value.currentTitle} badge={value.currentBadge}/><div className="min-w-0"><p className="font-medium wrap-anywhere">{value.currentTitle}</p><p className="whitespace-pre-wrap text-sm wrap-anywhere">{value.currentAbout}</p></div></div>
      {value.currentStartDate&&<p className="text-xs text-fg-secondary">Started {publicProjectDate(value.currentStartDate)} · {value.currentCollaboratorCount} {value.currentCollaboratorCount===1?"collaborator":"collaborators"}</p>}

@@ -1,4 +1,6 @@
 "use client";
+
+import { actionButtonClass } from "@/app/components/action-button";
 import type { ProjectTranslationEditingStatus } from "@/lib/catalog-rights";
 import type { ReaderProject } from "@/lib/project-passage";
 import { StudioProjectTitle, StudioProjectSwitcher } from "@/app/components/studio-project-title";
@@ -300,7 +302,7 @@ export function ChapterArticleActions({ chapter, label }: { chapter: string; lab
       <Files aria-hidden="true" className="size-5" strokeWidth={1.75} />
     </button>}
     {addHref && <GuardedWorkspaceLink href={addHref} prefetch={false}
-      aria-label={addLabel} title={addLabel} className={`${chapterArticleAction} text-md-primary`}>
+      aria-label={addLabel} title={addLabel} data-add-action="icon" className={actionButtonClass("quiet",true)}>
       <FilePlus2 aria-hidden="true" className="size-5" strokeWidth={1.75} />
     </GuardedWorkspaceLink>}
   </div>;

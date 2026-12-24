@@ -49,3 +49,10 @@ export function decodeProjectPublication(raw:unknown):ProjectPublicationState|nu
  return {enabled:r.enabled,published:r.published,publicId:r.public_id,revision:Number(r.revision),currentTitle:r.current_title,currentAbout:r.current_about,currentBadge:badge(r.current_badge),currentStartDate:validDate(r.current_start_date)?r.current_start_date:null,currentCollaboratorCount:count(r.current_collaborator_count)?r.current_collaborator_count:null,currentProgress:decodeProjectPublicProgress(r.current_progress),publishedTitle:r.published_title,publishedAbout:r.published_about,publishedBadge:badge(r.published_badge),publishedStartDate:validDate(r.published_start_date)?r.published_start_date:null,publishedCollaboratorCount:count(r.published_collaborator_count)?r.published_collaborator_count:null,publishedProgress:decodeProjectPublicProgress(r.published_progress),showPublicWorks:r.show_public_works===true,detailsReady};
 }
 export function publicProjectDate(value:string){return new Intl.DateTimeFormat("en",{dateStyle:"medium",timeZone:"UTC"}).format(new Date(value+"T00:00:00Z"));}
+
+
+/** Snapshot differences are owner-only review cues; never substitute a
+ * current private badge in the anonymous published-project response. */
+export function publicProjectIconNeedsReview(value:ProjectPublicationState|null|undefined):boolean{
+ return !!value?.published&&JSON.stringify(value.currentBadge)!==JSON.stringify(value.publishedBadge);
+}

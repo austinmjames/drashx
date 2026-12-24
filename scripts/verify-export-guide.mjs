@@ -16,7 +16,8 @@ import { chromium } from "playwright-core";
 
 const editor = "00000000-0000-4000-8000-000000000811";
 const viewer = "00000000-0000-4000-8000-000000000822";
-const project = { id: 9, slug: "reader-fixture", title: "Reader fixture", owner_id: editor, created_at: "2026-01-01" };
+const outsider = "00000000-0000-4000-8000-000000000833";
+const project = { id: 9, slug: "reader-fixture", title: "Reader fixture", description: "Synthetic project", owner_id: editor, created_at: "2026-01-01", updated_at:"2026-01-01" };
 const user = id => ({ id, email: "reader@example.test", aud: "authenticated", role: "authenticated", app_metadata: {}, user_metadata: {}, created_at: "2026-01-01" });
 const enc = data => Buffer.from(JSON.stringify(data)).toString("base64url");
 function session(id) {
@@ -36,8 +37,8 @@ const fixture = createServer(async (req, res) => {
     res.writeHead(status, { "Content-Type": "application/json" }).end(JSON.stringify(data));
   }
   switch (path.pathname.split("/").at(-1)) {
-    case "user": return role ? send(user(id)) : send({ message: "Sign in required" }, 401);
-    case "profiles": return send(role ? [{ id, full_name: role, details_prompted_at: "2026-01-01" }] : []);
+    case "user": return role || id===outsider ? send(user(id)) : send({ message: "Sign in required" }, 401);
+    case "profiles": return send(role || id===outsider ? [{ id, full_name: role??"Outside member", details_prompted_at: "2026-01-01" }] : []);
     case "legal_documents": return send(fixturePublication);
     case "legal_acceptances": return send(["terms", "privacy", "acceptable-use"].map(slug => ({ slug, version: slug === "privacy" ? "2026-12-20.1" : "2026-12-14.2" })));
     case "projects":
@@ -51,6 +52,7 @@ const fixture = createServer(async (req, res) => {
         return rejectSave ? send({ message: "Not saved" }, 400) : send([{ id: project.id }]);
       }
       return send(role ? [{...project, export_settings:savedOptions}] : []);
+    case "project_progress": return role ? send({commentaries:0,unresolvedReplies:0,articleCount:2,originalWordCount:2,books:[{id:1,slug:"genesis",title:"Genesis",work:"tanakh",chapter:1,total:31,covered:0,translated:1,hasArticles:true}]}) : send({message:"Denied"},403);
     case "project_credit_candidates": return send({enabled:false});
     case "project_books": return send([{book_id: 1}]);
     case "project_members": await sleep(450); return send(role ? [{ project_id: project.id, user_id: id, role, projects: project }] : []);
@@ -81,7 +83,7 @@ try {
   }
   assert.ok(ready);
   browser = await chromium.launch({ executablePath: await bundled.executablePath(), args: bundled.args });
-  for (const [width, id, theme] of [[390, editor, "dark"], [1280, editor, "light"], [1280, viewer, "dark"]]) {
+  for (const [width, id, theme] of [...(process.argv.includes("--navigation-only")?[[320,editor,"light"],[390,viewer,"dark"]]:[]),[390, editor, "dark"], [1280, editor, "light"], [1280, viewer, "dark"]]) {
     const context = await browser.newContext({ viewport: { width, height: 900 }, hasTouch: width < 768, isMobile: width < 768, colorScheme: theme });
     await context.addCookies([{ name: "sb-127-auth-token", value: session(id), url: base }]);
     if(process.argv.includes("--sepia"))await context.addInitScript(()=>{if(!localStorage.getItem("drashx-reader-prefs"))localStorage.setItem("drashx-reader-prefs",JSON.stringify({theme:"sepia"}));});
@@ -90,13 +92,45 @@ try {
     const errors = [];
     await context.route("**/*",r=>new URL(r.request().url()).origin===base||r.request().url().startsWith("blob:")?r.continue():r.abort());
     page.on("pageerror", error => errors.push(error.message));
-    await page.goto(base + "/settings");
-    const help = page.getByRole("tab", { name: "Help", exact: true });
-    await help.press("Enter");
-    await page.getByRole("link", { name: "User Guide", exact: true }).click();
+    if(process.argv.includes("--navigation-only")) await page.goto(base+"/help/user-guide");
+    else {
+      await page.goto(base + "/settings");
+      const help = page.getByRole("tab", { name: "Help", exact: true });
+      await help.press("Enter");
+      await page.getByRole("link", { name: "User Guide", exact: true }).click();
+    }
     await page.getByRole("heading", { name: "User Guide", exact: true }).waitFor();
     assert.equal(await page.getByRole("heading", { name: "Export a PDF" }).count(), 1);
+    assert.match(await page.getByText(/Open a project’s Basic details and choose Export/).textContent(),/choose Export/);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    if(process.argv.includes("--navigation-only")){
+      const detailsUrl=base+"/projects/"+project.slug;
+      await page.goto(detailsUrl);
+      await page.getByRole("heading",{name:"Project details",exact:true}).waitFor();
+      const contextual=page.getByRole("main").getByRole("link",{name:"Export",exact:true});
+      await contextual.waitFor();
+      assert.equal(await contextual.getAttribute("href"),"/projects/"+project.slug+"/export");
+      const hit=await contextual.boundingBox();assert(hit&&hit.height>=44&&hit.width>=44);
+      const nav=page.getByRole("navigation",{name:"Workspace navigation"});
+      if(width<1280){await nav.getByRole("button",{name:"More",exact:true}).click();const more=page.getByRole("navigation",{name:"More navigation"});await more.waitFor();assert.equal(await more.getByText("Export",{exact:true}).count(),0);await page.keyboard.press("Escape");await more.waitFor({state:"hidden"});}
+      else assert.equal(await nav.getByText("Export",{exact:true}).count(),0);
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      if(width<1280)await contextual.tap();else {await contextual.focus();assert(await contextual.evaluate(el=>el===document.activeElement));await page.keyboard.press("Enter");}
+      await page.waitForURL(detailsUrl+"/export");
+      await page.getByRole("heading",{name:"Export",exact:true}).waitFor();
+      await page.getByRole("link",{name:"Back to project",exact:true}).click();
+      await page.waitForURL(detailsUrl);await contextual.waitFor();
+      const tabs=page.getByRole("navigation",{name:"Project details sections"});
+      for(const tab of ["Manage users","Settings"]){
+        await tabs.getByRole("link",{name:tab,exact:true}).click();
+        await page.waitForURL(url=>url.searchParams.get("tab")===(tab==="Manage users"?"people":"settings"));
+        await page.waitForFunction(()=>!document.querySelector('main a[href$="/export"]'));
+      }
+      await page.goto(detailsUrl+"/export");await page.getByRole("heading",{name:"Export",exact:true}).waitFor();
+      assert.deepEqual(errors,[]);
+      console.log(width,theme,id===viewer?"viewer":"owner","contextual Export, keyboard/touch, Back, tabs, direct URL PASS");
+      await context.close();continue;
+    }
     await page.goto(base + "/projects/" + project.slug + "/export");
     await page.getByRole("heading", { name: "Export", exact: true }).waitFor();
     if(process.argv.includes("--sepia"))assert.equal(await page.evaluate(()=>getComputedStyle(document.body).backgroundColor),"rgb(244, 239, 230)");
@@ -166,5 +200,19 @@ try {
     assert.deepEqual(errors, []);
     console.log(width + "px: " + (process.argv.includes("--sepia")?"Sepia":theme) + " User Guide, PDF preview and download, and " + (id === editor ? "save feedback" : "read-only controls") + " verified");
     await context.close();
+  }
+  if(process.argv.includes("--navigation-only")){
+    const denied=await browser.newContext();
+    const page=await denied.newPage();
+    await denied.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
+    await page.goto(base+"/projects/"+project.slug+"/export");
+    await page.waitForURL(url=>url.pathname==="/login");
+    assert.equal(await page.getByRole("heading",{name:"Export",exact:true}).count(),0);
+    await denied.addCookies([{name:"sb-127-auth-token",value:session(outsider),url:base}]);
+    await page.goto(base+"/projects/"+project.slug+"/export");
+    await page.getByRole("heading",{name:"We couldn’t find that page",exact:true}).waitFor();
+    assert.equal(await page.getByRole("heading",{name:"Export",exact:true}).count(),0);
+    await denied.close();
+    console.log("Guest direct URL requires login; authenticated nonmember receives not-found page PASS");
   }
 } finally { await browser?.close(); next.kill(); fixture.closeAllConnections(); fixture.close(); }

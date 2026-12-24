@@ -7,6 +7,7 @@ import { WorkspaceFooter } from "./components/workspace-footer";
 import { headers } from "next/headers";
 import { currentUser } from "@/lib/supabase/server";
 import {IdentityCardProvider} from "./components/identity-card-provider";
+import { RouteFeedbackProvider } from "./components/route-feedback";
 import { WorkspaceConfirmationProvider } from "./components/guarded-workspace-link";
 import { ActionToastViewport } from "./components/action-toast";
 import { AccountPrefsSync } from "./components/account-prefs-sync";
@@ -66,7 +67,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: readerPrefsInitScript() }} />
       </head>
       <body className="dx-mobile-nav-layout flex min-h-full flex-col bg-canvas text-fg-primary">
-        <WorkspaceConfirmationProvider><IdentityCardProvider enabled={process.env.DRASHX_IDENTITY_CARDS_ENABLED==="1"}>
+        <RouteFeedbackProvider><WorkspaceConfirmationProvider><IdentityCardProvider enabled={process.env.DRASHX_IDENTITY_CARDS_ENABLED==="1"}>
         <SkipToMain />
         <ReaderPrefsSync />
         <ActionToastViewport />
@@ -79,10 +80,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </Suspense>
         <div className="flex min-w-0 flex-1 flex-col xl:flex-row">
           <Suspense fallback={<Suspense fallback={null}><GlobalNavigationPlaceholder /></Suspense>}><GlobalNavigation /></Suspense>
-          <div className="flex min-w-0 flex-1 flex-col">{children}</div>
+          <div data-dx-route-content className="flex min-w-0 flex-1 flex-col">{children}</div>
         </div>
         <Suspense fallback={null}><FooterWithVerifiedMetrics /></Suspense>
-        </IdentityCardProvider></WorkspaceConfirmationProvider>
+        </IdentityCardProvider></WorkspaceConfirmationProvider></RouteFeedbackProvider>
       </body>
     </html>
   );

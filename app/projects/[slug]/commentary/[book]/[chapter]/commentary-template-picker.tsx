@@ -1,5 +1,7 @@
 "use client";
 
+import { AddAction } from "@/app/components/action-button";
+
 import { ChevronDown, LayoutTemplate } from "lucide-react";
 import { useId, useRef, useState } from "react";
 import { accountSecondaryButtonClass } from "@/app/components/account-fields";
@@ -32,9 +34,7 @@ export function CommentaryTemplatePicker({ insert }: { insert: (id: string) => b
         <SelectMenu label="Commentary template" fullWidth value={template.id} descriptionId={help} options={commentaryTemplates.map(item=>({value:item.id,label:item.title}))} onChange={setSelected}/>
       </div>
       <p id={help} className="text-sm text-fg-secondary">{template.summary} Adds an outline below your draft.</p>
-      <button type="button" className={`${accountSecondaryButtonClass} w-fit`} onClick={() => { if (insert(template.id)) close(); }}>
-        Add outline
-      </button>
+      <AddAction label="Add outline" className="w-fit" onClick={() => { if (insert(template.id)) close(); }}/>
     </div>
   </details>;
 }

@@ -6,8 +6,9 @@ import { LogOut, SlidersHorizontal, User, X } from "lucide-react";
 import { useWorkspaceNavigation, GuardedWorkspaceLink } from "./guarded-workspace-link";
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
-import { ProfileInitials } from "@/app/components/account-fields";
-import { profileInitials } from "@/lib/profile";
+import { ProfileAvatar } from "@/app/components/profile-avatar";
+import { parseAvatarSelection,type AvatarSelection } from "@/lib/avatar-selection";
+import { defaultAvatar } from "@/lib/avatar-options";
 
 const itemClass =
   "flex min-h-11 w-full items-center gap-3 px-3 text-left text-sm font-medium text-fg-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring";
@@ -26,9 +27,9 @@ function usePhone(): boolean {
 
 /**
  * Profile, Settings, and Log out. Phones open a bottom sheet. Wider screens
- * get a menu under the initials button.
+ * get a menu under the avatar button.
  */
-export function ProfileMenu({ fullName, email, rail = false, compact = false }: { fullName: string | null; email: string | null; rail?: boolean; compact?: boolean }) {
+export function ProfileMenu({ fullName, avatar, rail = false, compact = false }: { fullName: string | null; avatar:AvatarSelection; rail?: boolean; compact?: boolean }) {
   const phone = usePhone();
   const [open, setOpen] = useState(false);
   const [railPosition, setRailPosition] = useState<{ top: number; left?: number; right?: number }>();
@@ -36,7 +37,14 @@ export function ProfileMenu({ fullName, email, rail = false, compact = false }: 
   const panelRef = useRef<HTMLDivElement>(null);
   const menuId = useId();
   const titleId = `${menuId}-title`;
-  const initials = profileInitials(fullName, email);
+  const [avatarOverride,setAvatarOverride]=useState<{base:string;value:AvatarSelection}|null>(null);
+  const base=JSON.stringify(avatar);
+  const visibleAvatar=avatarOverride?.base===base?avatarOverride.value:avatar;
+  useEffect(()=>{
+    const saved=(event:Event)=>{if(event instanceof CustomEvent&&event.detail&&Object.hasOwn(event.detail,"avatar"))setAvatarOverride({base,value:parseAvatarSelection(event.detail.avatar)??defaultAvatar});};
+    window.addEventListener("dx-avatar-saved",saved);
+    return()=>window.removeEventListener("dx-avatar-saved",saved);
+  },[base]);
   const label = fullName ? `Account menu for ${fullName}` : "Account menu";
 
   function close() {
@@ -184,7 +192,7 @@ export function ProfileMenu({ fullName, email, rail = false, compact = false }: 
           setOpen(current => !current);
         }}
       >
-        <ProfileInitials initials={initials} />
+        <ProfileAvatar style={visibleAvatar} className="size-8"/>
         {rail && !compact && <span className="dx-nav-label">Account</span>}
       </button>
       {open && phone

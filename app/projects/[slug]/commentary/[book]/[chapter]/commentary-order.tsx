@@ -1,5 +1,7 @@
 "use client";
 
+import { AddAction } from "@/app/components/action-button";
+
 import { ArrowDown, ArrowUp, FilePenLine, Plus } from "lucide-react";
 import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState, Fragment, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
@@ -196,13 +198,10 @@ export function CommentaryOrder({ items, verse, targetReference, canEdit, canAdd
   }
   return <OrderContext.Provider value={canEdit && ids.length > 1 ? { ids, saving, move } : null}>
     <div ref={list} inert={Boolean(draft)} aria-label="Commentary notes" aria-busy={saving} className={canAdd ? "grid min-w-0" : "grid min-w-0 gap-3"}>
-      {canAdd && <button type="button" data-commentary-add
+      {canAdd && <AddAction data-commentary-add
         title={ids.length ? "Add a note after the existing commentary" : undefined}
-        aria-label="Add commentary"
-        className="mb-1 inline-flex min-h-11 w-fit items-center gap-1.5 rounded-lg px-2 text-sm font-medium text-md-primary hover:bg-md-secondary-container focus-visible:outline-2 focus-visible:outline-focus-ring disabled:opacity-45"
-        disabled={saving} onClick={event => addAt(gaps[ids.length], event.currentTarget)}>
-        <Plus aria-hidden="true" className="size-5" /> <span>Add commentary</span>
-      </button>}
+        label="Add commentary" aria-label="Add commentary" variant="quiet" className="mb-1 w-fit"
+        disabled={saving} onClick={event => addAt(gaps[ids.length], event.currentTarget)}/>}
       {canAdd && ids.length > 0 && <CommentaryInsertButton index={0} count={ids.length} placement={gaps[0]} saving={saving} onInsert={addAt} />}
       {ids.map((id, index) => <Fragment key={id}>
         <div data-commentary-order-item={id} className="min-w-0">{byId.get(id)}</div>

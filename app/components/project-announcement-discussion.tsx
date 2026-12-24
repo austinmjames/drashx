@@ -17,6 +17,9 @@ export function ProjectAnnouncementDiscussion({publicId,announcementId,initial,s
  const initialReply=params?.get("reply"),[replyTo,setReplyTo]=useState<string|null>(discussionUuid(initialReply)&&deepLink?initialReply:null);
  const composer=useRef<HTMLTextAreaElement>(null),focusRequested=useRef(false);
  const newId=useRef<string|null>(null),loaded=useRef(false),{confirm,confirmationDialog}=useActionConfirmation();
+ const operationLock=useRef(false),[operation,setOperation]=useState("");
+ function begin(label:string){if(operationLock.current||pending)return false;operationLock.current=true;setOperation(label);return true;}
+ function finish(){operationLock.current=false;setOperation("");}
  useEffect(()=>{if(deepLink&&params?.get("compose")==="1"&&summary.canInteract&&!focusRequested.current&&composer.current){focusRequested.current=true;composer.current.focus({preventScroll:true});}},[deepLink,params,summary.canInteract,open]);
  function receive(page:DiscussionPage,append=false){
   const rows=page.comments.slice(0,15);
@@ -36,19 +39,21 @@ export function ProjectAnnouncementDiscussion({publicId,announcementId,initial,s
   return()=>{canceled=true;};
  },[deepLink,publicId,announcementId]);
  function load(append=false){
+  if(!begin(append?"Loading earlier comments…":"Loading comments…"))return;
   const last=append?comments?.at(-1):null;
-  setError("");start(async()=>{try{const page=await readAnnouncementComments(publicId,announcementId,last?.createdAt??null,last?.id??null);if(page)receive(page,append);else setError("Comments could not be loaded. Try again.");}catch{setError("Comments could not be loaded. Try again.");}});
+  setError("");start(async()=>{try{const page=await readAnnouncementComments(publicId,announcementId,last?.createdAt??null,last?.id??null);if(page)receive(page,append);else setError("Comments could not be loaded. Try again.");}catch{setError("Comments could not be loaded. Try again.");}finally{finish();}});
  }
- function toggle(){setOpen(!open);if(!open&&!loaded.current)load();}
+ function toggle(){if(operationLock.current)return;setOpen(!open);if(!open&&!loaded.current)load();}
  function like(){
-  if(pending)return;
+  if(!begin(summary.liked?"Removing like…":"Adding like…"))return;
   const before=summary;setError("");setSummary({...before,liked:!before.liked,likeCount:Math.max(0,before.likeCount+(before.liked?-1:1))});
-  start(async()=>{try{const result=await setAnnouncementLike(publicId,announcementId,!before.liked);if(result)setSummary(result);else{setSummary(before);setError("Could not update your like. Try again.");}}catch{setSummary(before);setError("Could not update your like. Try again.");}});
+  start(async()=>{try{const result=await setAnnouncementLike(publicId,announcementId,!before.liked);if(result)setSummary(result);else{setSummary(before);setError("Could not update your like. Try again.");}}catch{setSummary(before);setError("Could not update your like. Try again.");}finally{finish();}});
  }
  function post(mode:"create"|"edit"|"delete",comment?:AnnouncementComment){
-  if(pending)return;
+  if(pending||operationLock.current)return;
   const body=mode==="create"?draft:mode==="edit"?editDraft:"";
   if(mode!=="delete"&&!discussionBody(body))return;
+  if(!begin(mode==="delete"?"Removing comment…":mode==="edit"?"Saving comment…":replyTo?"Posting reply…":"Posting comment…"))return;
   if(mode==="create"&&!newId.current)newId.current=crypto.randomUUID();
   const target=mode==="create"?newId.current!:comment!.id;
   setError("");start(async()=>{
@@ -58,18 +63,19 @@ export function ProjectAnnouncementDiscussion({publicId,announcementId,initial,s
     if(mode==="create"){setDraft("");setReplyTo(null);newId.current=null;}if(mode==="edit")setEditing(null);
     const page=await readAnnouncementComments(publicId,announcementId);
     if(page)receive(page);else{loaded.current=false;setError("Comment saved. Refresh to see the latest discussion.");}
-   }catch{setError("Could not save this comment. Try again.");}
+   }catch{setError("Could not save this comment. Try again.");}finally{finish();}
   });
  }
  return <div className="grid min-w-0 gap-1" data-announcement-discussion={announcementId}>
    <div className="flex flex-wrap items-center gap-1">
-    {summary.canInteract?<button type="button" className={action+(summary.liked?" bg-md-secondary-container text-md-primary":"")} aria-label={(summary.liked?"Unlike announcement":"Like announcement")+", "+summary.likeCount+" likes"} aria-pressed={summary.liked} disabled={pending} onClick={like}><ThumbsUp className="size-4" strokeWidth={1.5} aria-hidden="true"/><span>{summary.likeCount}</span></button>:!signedIn?<CommunityIntentButton publicId={publicId} action="like" post={announcementId} className={action} label={"Like announcement, "+summary.likeCount+" likes"}><ThumbsUp className="size-4" aria-hidden="true"/>{summary.likeCount}</CommunityIntentButton>:<span className="inline-flex min-h-11 items-center gap-1.5 px-2 text-sm text-fg-secondary"><ThumbsUp className="size-4" aria-hidden="true"/>{summary.likeCount}<span className="sr-only"> likes</span></span>}
-    <button type="button" className={action} aria-expanded={open} aria-controls={id} onClick={toggle}><MessageCircle className="size-4" strokeWidth={1.5} aria-hidden="true"/>{summary.commentCount} {summary.commentCount===1?"comment":"comments"}<ChevronDown className={"size-4 "+(open?"rotate-180":"")} aria-hidden="true"/></button>
+    {summary.canInteract?<button type="button" className={action+(summary.liked?" bg-md-secondary-container text-md-primary":"")} aria-label={(summary.liked?"Unlike announcement":"Like announcement")+", "+summary.likeCount+" likes"} aria-pressed={summary.liked} aria-busy={operation==="Adding like…"||operation==="Removing like…"||undefined} disabled={pending||!!operation} onClick={like}><ThumbsUp className="size-4" strokeWidth={1.5} aria-hidden="true"/><span>{summary.likeCount}</span></button>:!signedIn?<CommunityIntentButton publicId={publicId} action="like" post={announcementId} className={action} label={"Like announcement, "+summary.likeCount+" likes"}><ThumbsUp className="size-4" aria-hidden="true"/>{summary.likeCount}</CommunityIntentButton>:<span className="inline-flex min-h-11 items-center gap-1.5 px-2 text-sm text-fg-secondary"><ThumbsUp className="size-4" aria-hidden="true"/>{summary.likeCount}<span className="sr-only"> likes</span></span>}
+    <button type="button" className={action} aria-expanded={open} aria-controls={id} disabled={pending||!!operation} onClick={toggle}><MessageCircle className="size-4" strokeWidth={1.5} aria-hidden="true"/>{summary.commentCount} {summary.commentCount===1?"comment":"comments"}<ChevronDown className={"size-4 "+(open?"rotate-180":"")} aria-hidden="true"/></button>
     {!signedIn&&!open&&<CommunityIntentButton publicId={publicId} action="comment" post={announcementId} className={action+" text-md-primary"}>Comment</CommunityIntentButton>}
    </div>
+   <p role="status" aria-live="polite" className={operation?"text-xs text-fg-secondary":"sr-only"}>{operation}</p>
    {(error||deepLink&&params?.get("interaction")==="failed")&&<p role="alert" className="text-xs text-status-error wrap-anywhere">{error||"Your action could not be completed. Try again."}</p>}
    {open&&<div id={id} role="region" aria-label="Announcement discussion" className="grid min-w-0 gap-2 border-t border-border-subtle pt-2">
-    {comments===null&&!error?<div aria-busy="true" role="status" className="grid gap-1"><Skeleton className="h-4 w-32"/><Skeleton className="h-10 w-full"/><span className="sr-only">Loading comments</span></div>:comments===null?<button type="button" className={action+" justify-self-start"} onClick={()=>load()}>Retry loading comments</button>:!comments.length?<p className="text-xs text-fg-secondary">No comments yet.</p>:<ul aria-label="Announcement comments" className="grid min-w-0 divide-y divide-border-subtle">
+    {comments===null&&!error?<div aria-busy="true" role="status" className="grid gap-1"><Skeleton className="h-4 w-32"/><Skeleton className="h-10 w-full"/><span className="sr-only">Loading comments</span></div>:comments===null?<button type="button" className={action+" justify-self-start"} disabled={pending||!!operation} onClick={()=>load()}>Retry loading comments</button>:!comments.length?<p className="text-xs text-fg-secondary">No comments yet.</p>:<ul aria-label="Announcement comments" className="grid min-w-0 divide-y divide-border-subtle">
      {orderDiscussionComments(comments).map(c=><li key={c.id} className={"grid min-w-0 gap-1 py-2 "+(c.depth?"border-s border-border-subtle ps-2 ms-2":"")}>
       <div className="flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-1">
        <span className="min-w-0 text-sm font-medium wrap-anywhere"><IdentityCardTrigger username={c.handle} fallbackHref={c.handle?"/people/"+c.handle:undefined} inline>{c.isMine?"You":c.name}</IdentityCardTrigger></span>
@@ -82,9 +88,9 @@ export function ProjectAnnouncementDiscussion({publicId,announcementId,initial,s
        </div>}
       </div>
       {editing?.id===c.id?<form className="grid min-w-0 gap-1" onSubmit={e=>{e.preventDefault();post("edit",c);}}>
-       <label className="grid gap-1 text-xs font-medium">Edit public comment<textarea aria-label="Edit public comment" className={accountControlClass+" min-h-20 py-2"} dir="auto" value={editDraft} maxLength={2000} rows={3} onChange={e=>setEditDraft(e.target.value)} required/></label>
+       <label className="grid gap-1 text-xs font-medium">Edit public comment<textarea aria-label="Edit public comment" className={accountControlClass+" min-h-20 py-2"} dir="auto" value={editDraft} disabled={operation==="Saving comment…"} maxLength={2000} rows={3} onChange={e=>setEditDraft(e.target.value)} required/></label>
        <p className="text-xs text-fg-secondary">Your changes will be visible publicly.</p>
-       <div className="flex justify-end gap-1"><button type="button" aria-label="Cancel comment edit" className={smallAction} onClick={()=>setEditing(null)} disabled={pending}><X size={16} aria-hidden="true"/></button><button type="submit" className={action+" text-md-primary"} disabled={pending||!discussionBody(editDraft)}><Check size={16} aria-hidden="true"/> Save edit</button></div>
+       <div className="flex justify-end gap-1"><button type="button" aria-label="Cancel comment edit" className={smallAction} onClick={()=>setEditing(null)} disabled={pending}><X size={16} aria-hidden="true"/></button><button type="submit" className={action+" text-md-primary"} disabled={pending||!discussionBody(editDraft)}><Check size={16} aria-hidden="true"/> {operation==="Saving comment…"?"Saving…":"Save edit"}</button></div>
       </form>:<>
        {c.replyToName&&<p className="text-xs text-fg-secondary">Reply to {c.replyToName}</p>}<p dir="auto" className="whitespace-pre-wrap wrap-anywhere text-sm leading-relaxed">{c.body}</p>
 
@@ -93,9 +99,9 @@ export function ProjectAnnouncementDiscussion({publicId,announcementId,initial,s
     </ul>}
     {more&&<button type="button" className={action+" justify-self-start"} disabled={pending} onClick={()=>load(true)}>Older comments <ChevronDown size={16} aria-hidden="true"/></button>}
     {summary.canInteract?<form className="grid min-w-0 gap-2" onSubmit={e=>{e.preventDefault();post("create");}}>
-      {replyTo&&<div className="flex items-center justify-between gap-1 text-xs text-fg-secondary">Reply to {comments?.find(c=>c.id===replyTo)?.name??"comment"}<button type="button" className={smallAction} aria-label="Cancel reply" onClick={()=>{setReplyTo(null);newId.current=null;}}><X size={16}/></button></div>}<label className="grid gap-1 text-sm font-medium">{replyTo?"Write a public reply":"Write a public comment"}<textarea ref={composer} aria-label={replyTo?"Write a public reply":"Write a public comment"} className={accountControlClass+" min-h-20 py-2"} dir="auto" rows={3} maxLength={2000} required value={draft} onChange={e=>{setDraft(e.target.value);newId.current=null;}}/></label>
+      {replyTo&&<div className="flex items-center justify-between gap-1 text-xs text-fg-secondary">Reply to {comments?.find(c=>c.id===replyTo)?.name??"comment"}<button type="button" className={smallAction} aria-label="Cancel reply" disabled={pending||!!operation} onClick={()=>{setReplyTo(null);newId.current=null;}}><X size={16}/></button></div>}<label className="grid gap-1 text-sm font-medium">{replyTo?"Write a public reply":"Write a public comment"}<textarea ref={composer} aria-label={replyTo?"Write a public reply":"Write a public comment"} className={accountControlClass+" min-h-20 py-2"} dir="auto" rows={3} maxLength={2000} required value={draft} disabled={operation==="Posting comment…"||operation==="Posting reply…"} onChange={e=>{setDraft(e.target.value);newId.current=null;}}/></label>
       <p className="text-xs text-fg-secondary">Posting makes this comment public. Your approved public profile name is shown, otherwise “Reader”. Current project members receive a Project Contributor badge.</p>
-      <button type="submit" className={accountSecondaryButtonClass+" justify-self-end"} aria-busy={pending||undefined} disabled={pending||!discussionBody(draft)}>{pending?"Working…":replyTo?"Post reply":"Post comment"}</button>
+      <button type="submit" className={accountSecondaryButtonClass+" justify-self-end"} aria-busy={pending||undefined} disabled={pending||!discussionBody(draft)}>{operation==="Posting reply…"||operation==="Posting comment…"?"Posting…":replyTo?"Post reply":"Post comment"}</button>
     </form>:!signedIn?<CommunityIntentButton publicId={publicId} action="comment" post={announcementId} className={action+" justify-self-start text-md-primary"}>Sign in to comment</CommunityIntentButton>:null}
    </div>}
    {confirmationDialog}

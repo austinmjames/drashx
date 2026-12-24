@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouteFeedback } from "./route-feedback";
 import { createContext, useContext, useRef, type ComponentProps, type ReactNode } from "react";
 import { useActionConfirmation } from "./action-confirmation";
 import { showActionToast } from "./action-toast";
@@ -49,27 +49,31 @@ export function useWorkspaceNavigation() {
 }
 
 export function GuardedWorkspaceLink({onNavigate,onClick,replace,scroll,...props}:ComponentProps<typeof Link>) {
-  const router=useRouter();
+  const {navigate,target}=useRouteFeedback();
   const confirm=useWorkspaceNavigation();
   const link=useRef<HTMLAnchorElement|null>(null);
-  return <Link {...props} replace={replace} scroll={scroll} onClick={event=>{
+  const busy=typeof props.href==="string"&&target===props.href;
+  return <Link {...props} aria-busy={busy||props["aria-busy"]} aria-disabled={busy||props["aria-disabled"]} replace={replace} scroll={scroll} onClick={event=>{
     link.current=event.currentTarget;
     onClick?.(event);
   }} onNavigate={event => {
-    // Keep normal Next navigation (including its history/scroll behavior) for clean editors.
-    if(workspaceState()==="clean"){onNavigate?.(event);return;}
+    if(busy){event.preventDefault();return;}
     const anchor=link.current;
     const href=anchor?.href;
-    event.preventDefault();
     if(!href||!anchor)return;
-    // Capture the exact intended destination before waiting for the dialog.
     const url=new URL(href);
     if(url.origin!==location.origin)return;
-    void confirm(document,anchor).then(accepted=>{
-      if(!accepted||!anchor.isConnected)return;
+    // Same-document anchors keep Next's ordinary behavior; no route busy state.
+    if(workspaceState()==="clean"&&url.pathname===location.pathname&&url.search===location.search){onNavigate?.(event);return;}
+    event.preventDefault();
+    const proceed=()=>{
+      if(!anchor.isConnected)return;
       let blocked=false;
       onNavigate?.({preventDefault:()=>{blocked=true;}});
-      if(!blocked)router[replace?"replace":"push"](url.pathname+url.search+url.hash,{scroll});
-    });
+      if(!blocked)navigate(url.pathname+url.search+url.hash,{replace,scroll});
+    };
+    // A clean editor navigates immediately and retains native Link prefetch/modifier behavior.
+    if(workspaceState()==="clean"){proceed();return;}
+    void confirm(document,anchor).then(accepted=>{if(accepted)proceed();});
   }} />;
 }

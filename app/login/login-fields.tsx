@@ -4,7 +4,7 @@ import {clearReferralPrefill} from "@/lib/referral-prefill";
 import { LoaderCircle, LogIn } from "lucide-react";
 import { useActionState, useState } from "react";
 import { login, type LoginError } from "@/app/actions/auth";
-import { accountButtonClass, accountControlClass } from "@/app/components/account-fields";
+import { authenticationButtonClass, accountControlClass } from "@/app/components/account-fields";
 import { LegalFormError } from "@/app/components/legal-form-error";
 
 export function LoginFields({ next, initialError }: { next: string; initialError: LoginError }) {
@@ -35,7 +35,7 @@ export function LoginFields({ next, initialError }: { next: string; initialError
         <input name="password" type="password" required autoComplete="current-password" aria-invalid={error === "credentials" || undefined}
           readOnly={pending} className={accountControlClass} />
       </label>
-      <button type="submit" className={`${accountButtonClass} disabled:cursor-wait disabled:opacity-70`} disabled={pending}>
+      <button type="submit" className={`${authenticationButtonClass} disabled:cursor-wait disabled:opacity-70`} disabled={pending}>
         {pending
           ? <LoaderCircle aria-hidden="true" className="size-4 motion-safe:animate-spin" />
           : <LogIn aria-hidden="true" className="size-4" />}

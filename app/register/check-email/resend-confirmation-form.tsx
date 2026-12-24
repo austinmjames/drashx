@@ -3,7 +3,7 @@
 import { Mail, ChevronDown } from "lucide-react";
 import { useActionState, useEffect, useState } from "react";
 import { resendConfirmation } from "@/app/actions/confirmation";
-import { accountButtonClass, accountControlClass } from "@/app/components/account-fields";
+import { authenticationButtonClass, accountControlClass } from "@/app/components/account-fields";
 import { StatusNotice } from "@/app/components/status-notice";
 import type { ConfirmationResendResult } from "@/lib/confirmation-resend";
 
@@ -29,7 +29,7 @@ export function ResendConfirmationForm({next}:{next:string}) {
         <input className={accountControlClass} name="email" type="email" maxLength={254} required value={email} onChange={event=>setEmail(event.target.value)} autoComplete="email" autoCapitalize="none" autoCorrect="off" spellCheck={false}/>
       </label>
       {result==="requested" ? <div role="status" className="rounded-xl bg-md-surface-container p-3 text-sm leading-6 text-fg-secondary">If the address is awaiting confirmation, check your inbox, junk and any mail filters for the new message. Wait before trying again. Still missing? <a className="underline" href="mailto:support@drashx.com">Contact support</a>.</div>:result==="invalid"?<StatusNotice tone="warning">Enter a valid email address.</StatusNotice>:result==="unavailable"?<StatusNotice tone="warning">Confirmation requests are temporarily unavailable. Try again later.</StatusNotice>:null}
-      <button type="submit" disabled={pending||wait>0} aria-busy={pending||undefined} className={accountButtonClass}>{pending?"Requesting…":wait>0?`Try again in ${wait}s`:"Resend confirmation"}</button>
+      <button type="submit" disabled={pending||wait>0} aria-busy={pending||undefined} className={authenticationButtonClass}>{pending?"Requesting…":wait>0?`Try again in ${wait}s`:"Resend confirmation"}</button>
     </form>
   </details>;
 }

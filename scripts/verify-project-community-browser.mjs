@@ -26,7 +26,9 @@ function session(id){
 
 const writingQueries=[];
 const publicId='a1500000-0000-4000-8000-000000000001',announcementId='a1500000-0000-4000-8000-000000000002';
-let enabled=true,visible=true,entries=[],following=new Set();
+let enabled=true,visible=true,entries=[],following=new Set(),scopeSummary=null;
+const socialMode=process.argv.includes("--interaction-social-only");let socialLiked=false,socialComments=[],socialWrites=[];
+const socialSummary=()=>({id:announcementId,like_count:Number(socialLiked),comment_count:socialComments.length,liked:socialLiked,can_interact:true});
 const publication={enabled:true,published:true,public_id:publicId,revision:1,current_title:'Search fixture',current_about:'Public description',current_badge:null,published_title:'Search fixture',published_about:'Public description',published_badge:null};
 
 const project={id:10,slug:"search-fixture",title:"Search fixture",owner_id:jewish,created_at:"2026-01-01",description:"Public description",updated_at:"2026-01-01"};
@@ -66,10 +68,14 @@ const api=createServer(async(req,res)=>{
     case "translations": return send([{id:1,slug:"jps-1917",title:"JPS 1917"}]);
     case "commentaries": return send(authorized?[{id:22,verse_id:301,title:"בְּרֵאשִׁית λόγος Fixture commentary",kind:"note",body:"The matching private commentary. בְּרֵאשִׁית λόγος %_",sort_order:0,author_id:jewish,project_commentary_discussions:[],commentary_footnotes:[]}]:[]);
     case "chapter_intro_articles": return send(authorized?[{id:18,scope:"chapter",book_id:null,section_id:null,chapter_id:3,project_id:10,title:"Fixture article",body:"The matching private article.",body_doc:null,position:0}]:[]);
-    case "read_published_project": return send(visible?{public_id:publicId,title:project.title,about:project.description,badge:null,start_date:"2026-01-01",collaborator_count:2,progress:null,show_public_works:false}:null);
+    case "read_published_project": return send(visible?{public_id:publicId,title:project.title,about:project.description,badge:null,start_date:"2026-01-01",collaborator_count:2,progress:null,show_public_works:false,scope_summary:scopeSummary}:null);
     case "my_project_publication": return send(id===jewish?publication:null);
     case "read_project_community": return send(enabled&&visible?{announcements:entries.filter(e=>e.active).map(({id,title,body,updated_at})=>({id,title,body,updated_at})),can_follow:!!accounts[id],following:following.has(id)}:null);
     case "my_project_community": return send(enabled&&(id===jewish||id===admin)?{published:visible,announcements:entries}:null);
+    case "read_project_announcement_discussion_summaries": return send(socialMode?[socialSummary()]:[]);
+    case "read_project_announcement_comments": if(socialMode){await sleep(700);return send({summary:socialSummary(),comments:socialComments});}return send(null);
+    case "set_project_announcement_like": {if(!socialMode||!authorized)return send(null);let raw="";for await(const c of req)raw+=c;const v=JSON.parse(raw);socialWrites.push("like");await sleep(700);socialLiked=v.p_liked;return send(socialSummary());}
+    case "set_project_announcement_comment_reply": {if(!socialMode||!authorized)return send(false);let raw="";for await(const c of req)raw+=c;const v=JSON.parse(raw);socialWrites.push(v.p_mode);await sleep(700);const now="2026-12-24T00:00:00Z";if(v.p_mode==="create"){socialComments.push({id:v.p_comment,body:v.p_body,created_at:now,updated_at:now,revision:1,name:"Reader",handle:null,contributor:true,is_mine:true,can_edit:true,can_delete:true,parent_id:v.p_parent,depth:v.p_parent?1:0,reply_to_name:v.p_parent?"Reader":null});}else if(v.p_mode==="edit"){socialComments=socialComments.map(c=>c.id===v.p_comment?{...c,body:v.p_body,revision:c.revision+1}:c);}else if(v.p_mode==="delete"){socialComments=socialComments.filter(c=>c.id!==v.p_comment);}return send(true);}
     case "set_project_following": {let raw='';for await(const c of req)raw+=c;const v=JSON.parse(raw);if(!enabled||!visible||!accounts[id]||v.p_public_id!==publicId)return send(false);if(v.p_follow)following.add(id);else following.delete(id);return send(true);}
     case "set_project_announcement": {let raw='';for await(const c of req)raw+=c;const v=JSON.parse(raw);if((id!==jewish&&id!==admin)||!enabled)return send(false);if(v.p_mode==='delete'){entries=[];return send(true);}if(!visible)return send(false);entries=[{id:announcementId,title:v.p_title,body:v.p_body,updated_at:new Date().toISOString(),revision:(entries[0]?.revision??0)+1,active:true}];return send(true);}
     case "link_share_available": return send(authorized);
@@ -108,6 +114,42 @@ let browser;
 try{
  let ready=false;for(let i=0;i<60&&!ready;i++){try{ready=(await fetch(base+"/login",{signal:AbortSignal.timeout(5000)})).ok;}catch{await sleep(200);}}assert(ready);
  browser=await chromium.launch({executablePath:await bundled.executablePath(),args:process.env.DRASHX_TEST_DISABLE_GPU==="1"?[...bundled.args.filter(arg=>!/^--(?:in-process-gpu|use-gl=|use-angle=|enable-unsafe-swiftshader)/.test(arg)),"--disable-gpu","--disable-software-rasterizer"]:bundled.args});
+ if(socialMode){
+  entries=[{id:announcementId,title:"Delayed public update",body:"Synthetic update",updated_at:"2026-12-24T00:00:00Z",revision:1,active:true}];
+  const c=await browser.newContext({viewport:{width:390,height:860},colorScheme:"dark",hasTouch:true,isMobile:true});
+  await c.addCookies([{name:"sb-127-auth-token",value:session(jewish),url:base}]);const p=await c.newPage();const errors=[];p.on("pageerror",e=>errors.push(e.message));
+  await p.goto(base+"/published-projects/"+publicId);const discussion=p.locator("[data-announcement-discussion]");
+  const like=discussion.getByRole("button",{name:"Like announcement, 0 likes",exact:true});await like.click();await discussion.getByText("Adding like…",{exact:true}).waitFor();assert(await discussion.getByRole("button",{name:"Unlike announcement, 1 likes",exact:true}).isDisabled());await discussion.getByText("Adding like…",{exact:true}).waitFor({state:"hidden"});assert.deepEqual(socialWrites,["like"]);
+  await discussion.getByRole("button",{name:"0 comments",exact:true}).click();await discussion.getByText("Loading comments…",{exact:true}).waitFor();await discussion.getByText("No comments yet.",{exact:true}).waitFor();
+  const composer=discussion.getByRole("textbox",{name:"Write a public comment"});await composer.fill("Synthetic public comment");await discussion.getByRole("button",{name:"Post comment",exact:true}).click();await discussion.getByText("Posting comment…",{exact:true}).waitFor();assert(await composer.isDisabled());assert(await discussion.getByRole("button",{name:"Posting…",exact:true}).isDisabled());await discussion.locator("li p").filter({hasText:/^Synthetic public comment$/}).waitFor();await discussion.getByText("Posting comment…",{exact:true}).waitFor({state:"hidden"});assert.deepEqual([...socialWrites],["like","create"]);
+  await discussion.getByRole("button",{name:"Edit comment",exact:true}).click();await discussion.getByRole("textbox",{name:"Edit public comment"}).fill("Synthetic amended comment");await discussion.getByRole("button",{name:"Save edit",exact:true}).click();await discussion.getByText("Saving comment…",{exact:true}).waitFor();await discussion.getByRole("textbox",{name:"Edit public comment"}).waitFor({state:"hidden"});await discussion.locator("li p").filter({hasText:/^Synthetic amended comment$/}).waitFor();await discussion.getByText("Saving comment…",{exact:true}).waitFor({state:"hidden"});assert.deepEqual([...socialWrites],["like","create","edit"]);
+  await discussion.getByRole("button",{name:"Delete your comment",exact:true}).click();await p.getByRole("dialog").getByRole("button",{name:"Remove comment",exact:true}).click();await discussion.getByText("Removing comment…",{exact:true}).waitFor();await discussion.getByText("No comments yet.",{exact:true}).waitFor();await discussion.getByText("Removing comment…",{exact:true}).waitFor({state:"hidden"});assert.deepEqual([...socialWrites],["like","create","edit","delete"]);
+  assert.deepEqual(errors,[]);await c.close();console.log("Delayed public social actions: immediate pending labels, single writes, edit/delete confirmation and cleanup PASS");
+ }else if(process.argv.includes("--compact-public-only")){
+  project.description="";scopeSummary={scope:true,completion:true,names:true,items:[{title:"Matthew",total:1071,covered:89,translation:"Fixture New Testament"},{title:"Luke",total:1150,covered:1,translation:"Fixture New Testament"}],total:{total:2221,covered:90}};
+  for(const [width,scheme,signedIn] of [[320,"light",false],[390,"dark",true],[390,"light",false],[1280,"light",true]]){
+   const c=await browser.newContext({viewport:{width,height:880},colorScheme:scheme,hasTouch:width<768,isMobile:width<768});
+   if(signedIn)await c.addCookies([{name:"sb-127-auth-token",value:session(jewish),url:base}]);
+   const p=await c.newPage();const errors=[];p.on("pageerror",e=>errors.push(e.message));
+   await p.goto(base+"/published-projects/"+publicId);
+   await p.getByRole("heading",{name:project.title,exact:true}).waitFor();
+   assert.equal(await p.locator('header[aria-label="Public project header"]').getByText("Started",{exact:true}).count(),1);
+   assert.equal(await p.locator('header[aria-label="Public project header"]').getByText("Collaborators",{exact:true}).count(),1);
+   assert.equal(await p.getByRole("heading",{name:"About",exact:true}).count(),0);
+   assert.equal(await p.getByRole("region",{name:"Project announcements"}).count(),0);
+   const scope=p.getByRole("region",{name:"Project scope and completion"});await scope.waitFor();
+   assert.equal(await scope.getByText("<0.1% complete",{exact:true}).count(),1);
+   assert.equal(await scope.getByText("1 / 1,150 verses",{exact:true}).count(),1);
+   const progress=scope.getByRole("progressbar").first();assert.equal(await progress.getAttribute("value"),"90");
+   assert.equal(await progress.getAttribute("max"),"2221");
+   const styles=await progress.evaluate(e=>({fill:getComputedStyle(e,"::-webkit-progress-value").backgroundColor,primary:getComputedStyle(e).getPropertyValue("--md-sys-color-primary").trim(),height:e.getBoundingClientRect().height,top:e.getBoundingClientRect().top}));
+   assert(styles.height<=8&&styles.height>=4,"compact progress");if(width<768)assert(styles.top<420,"scope no longer buried beneath empty placeholders");
+   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+   await p.screenshot({path:"/tmp/public-project-condensed-"+width+"-"+scheme+"-"+(signedIn?"member":"guest")+".png"});
+   visible=false;await p.reload();await p.getByRole("heading",{name:"This project is private."}).waitFor();assert.equal(await p.getByRole("progressbar").count(),0);visible=true;
+   assert.deepEqual(errors,[]);await c.close();console.log(width+"px "+scheme+" condensed public project, compact progress and private isolation PASS",styles);
+  }
+ }else{
  for(const width of [320,390,1280]){
   entries=[];following.clear();enabled=true;visible=true;
   const c=await browser.newContext({viewport:{width,height:860},hasTouch:width<768,isMobile:width<768,colorScheme:width===390?'dark':'light',forcedColors:width===390?'active':'none',serviceWorkers:'block'});
@@ -120,4 +162,5 @@ try{
  }
  for(const [user,expected] of [[christian,false],[admin,true]]){const c=await browser.newContext({viewport:{width:390,height:860}});await c.addCookies([{name:'sb-127-auth-token',value:session(user),url:base}]);const p=await c.newPage();await p.goto(base+'/projects/search-fixture');await p.getByRole('region',{name:'Project details',exact:true}).waitFor();assert.equal(await p.getByText('Announcements',{exact:true}).count(),Number(expected));if(expected){await p.getByText('Announcements',{exact:true}).click();await p.getByRole('button',{name:'New announcement'}).waitFor();}await c.close();}console.log('Granular project Admin vs viewer controls PASS');
  const anon=await browser.newContext({viewport:{width:390,height:850}});const p=await anon.newPage();await p.goto(base+'/published-projects/'+publicId);await p.getByRole('link',{name:'Sign in to follow'}).waitFor();enabled=false;await p.reload();await p.getByRole('heading',{name:project.title}).waitFor();assert.equal(await p.getByRole('region',{name:'Project announcements'}).count(),0);visible=false;await p.reload();assert.equal(await p.getByRole('heading',{name:project.title}).count(),0);await anon.close();console.log('Anonymous sign-in CTA, gate-off and hidden fail-closed PASS');
+ }
 }finally{await browser?.close();app.kill();api.close();}

@@ -1,5 +1,7 @@
 "use client";
-import {BookUser,Check,ChevronDown,LockKeyhole,Pencil,Plus,Users} from "lucide-react";
+
+import { AddAction } from "@/app/components/action-button";
+import {BookUser,Check,ChevronDown,LockKeyhole,Pencil,Users} from "lucide-react";
 import {useId,useState} from "react";
 import {accountControlClass,accountSecondaryButtonClass} from "@/app/components/account-fields";
 import {PendingSubmitButton} from "@/app/components/pending-submit-button";
@@ -71,7 +73,7 @@ export function BookCreditManager({state}:{state:State}){
    {!state.enabled&&<p role="status" className="text-sm text-fg-secondary">New credits and assignments are temporarily paused. Existing credits are preserved; you can still withdraw them.</p>}
    <section aria-label="Saved credits" className={panel}>
     <div className="flex flex-wrap items-center justify-between gap-2"><h2 className="flex items-center gap-2 font-semibold"><BookUser className="size-5" aria-hidden="true"/> Saved credits</h2>
-     {canCreate?<button type="button" onClick={()=>setEditing(editing==="new"?null:"new")} aria-expanded={editing==="new"} className={accountSecondaryButtonClass}><Plus className="size-4" aria-hidden="true"/>Create credit</button>:<span className="flex items-center gap-1 text-xs text-fg-secondary"><LockKeyhole className="size-4" aria-hidden="true"/> {!state.enabled?"New credits paused":state.pro?"Credit limit reached":"Multiple credits require Pro"}</span>}
+     {canCreate?<AddAction label="Create credit" onClick={()=>setEditing(editing==="new"?null:"new")} aria-expanded={editing==="new"}/>:<span className="flex items-center gap-1 text-xs text-fg-secondary"><LockKeyhole className="size-4" aria-hidden="true"/> {!state.enabled?"New credits paused":state.pro?"Credit limit reached":"Multiple credits require Pro"}</span>}
     </div>
     {!state.credits.length&&editing!=="new"&&<p className="text-sm text-fg-secondary">No saved credits. Create one to choose how your name appears in books.</p>}
     {editing==="new"&&<CreditEditor state={state} count={count} close={()=>setEditing(null)}/>}

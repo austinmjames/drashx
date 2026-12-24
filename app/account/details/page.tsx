@@ -1,3 +1,4 @@
+import {PendingSubmitButton} from "@/app/components/pending-submit-button";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { saveProfile, skipProfileDetails } from "@/app/actions/profile";
@@ -78,15 +79,15 @@ export default async function AccountDetailsPage({
             className={accountControlClass}
           />
         </label>
-        <button type="submit" className={accountButtonClass}>
+        <PendingSubmitButton pendingLabel="Saving profile…" className={accountButtonClass}>
           Save profile
-        </button>
+        </PendingSubmitButton>
       </form>
       <form action={skipProfileDetails}>
         <input type="hidden" name="next" value={next} />
-        <button type="submit" className={`${accountSecondaryButtonClass} w-full`}>
+        <PendingSubmitButton pendingLabel="Continuing…" className={`${accountSecondaryButtonClass} w-full`}>
           Skip for now
-        </button>
+        </PendingSubmitButton>
       </form>
     </main>
   );

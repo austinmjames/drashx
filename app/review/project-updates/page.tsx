@@ -1,3 +1,4 @@
+import {PendingSubmitButton} from "@/app/components/pending-submit-button";
 import {Suspense} from "react";
 import type {Metadata} from "next";
 import Link from "next/link";
@@ -23,13 +24,13 @@ async function Content({searchParams}:{searchParams:Promise<Record<string,unknow
    {params.notice==="unavailable"&&<p role="status" className="rounded-lg bg-md-surface-container p-3 text-sm">This update is no longer available.</p>}
    {!page?<StatusNotice tone="error">Project update notifications are unavailable right now.</StatusNotice>:items.length===0?<ReviewStateCard>No project updates yet.</ReviewStateCard>:<ul aria-label="Project update notifications" className="divide-y divide-border-subtle">
     {items.map(e=><li key={e.id}><form action={openCommunityNotification}><input type="hidden" name="event" value={e.id}/>
-      <button type="submit" className="flex min-h-14 w-full min-w-0 items-start gap-3 rounded-xl px-2 py-3 text-start hover:bg-md-surface-container focus-visible:outline-2 focus-visible:outline-focus-ring">
+      <PendingSubmitButton preserveContent pendingLabel="Opening update…" className="flex min-h-14 w-full min-w-0 items-start gap-3 rounded-xl px-2 py-3 text-start hover:bg-md-surface-container focus-visible:outline-2 focus-visible:outline-focus-ring">
        <span className="grid size-9 shrink-0 place-items-center rounded-full bg-md-secondary-container text-md-on-secondary-container">{e.kind==="update"?<Megaphone className="size-4" aria-hidden="true"/>:<MessageCircle className="size-4" aria-hidden="true"/>}</span>
        <span className="grid min-w-0 flex-1 gap-1"><span className="flex items-center gap-1.5 text-sm font-semibold wrap-anywhere">{e.kind==="update"?"New project update":"Project has a comment"}{e.readAt===null&&<span className="size-2 shrink-0 rounded-full bg-md-primary" aria-label="Unread"/>}</span>
         <span dir="auto" className="text-sm wrap-anywhere">{e.projectTitle} · {e.announcementTitle}</span>
         <time className="text-xs text-fg-secondary" dateTime={e.createdAt}>{new Intl.DateTimeFormat("en",{dateStyle:"medium",timeZone:"UTC"}).format(new Date(e.createdAt))}</time></span>
        <ChevronRight className="mt-2 size-4 shrink-0 text-fg-secondary rtl:rotate-180" aria-hidden="true"/>
-      </button></form></li>)}
+      </PendingSubmitButton></form></li>)}
    </ul>}
    <nav aria-label="Project update pages" className="flex justify-between gap-2">{cursor.before&&<Link className="inline-flex min-h-11 items-center px-2 text-sm text-md-primary" href="/review/project-updates">First page</Link>}{page&&page.items.length>pageSize&&last&&<Link className="ms-auto inline-flex min-h-11 items-center gap-1 px-2 text-sm text-md-primary" href={"/review/project-updates?"+new URLSearchParams({before:last.createdAt,beforeId:last.id})}>Older updates <ChevronRight className="size-4 rtl:rotate-180" aria-hidden="true"/></Link>}</nav>
  </main>;

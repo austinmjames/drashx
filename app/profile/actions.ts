@@ -17,7 +17,7 @@ import { httpsProfileUrl, interestKeys } from "@/lib/public-profile";
 
 const fail = (code:string):never => redirect("/profile?error="+code);
 function refreshSavedProfile(oldHandle?:string|null,newHandle?:string|null){
-  revalidatePath("/profile");revalidatePath("/profile/view");
+  revalidatePath("/profile");revalidatePath("/profile/view");revalidatePath("/settings");
   for(const handle of new Set([oldHandle,newHandle]))if(handle&&/^[a-z][a-z0-9-]{2,29}$/.test(handle))revalidatePath(`/people/${handle}`);
 }
 
@@ -204,7 +204,9 @@ export async function saveAvatarChoice(raw:unknown,revision:string):Promise<{ok:
     :table.insert({...fields,user_id:user.id});
   const result=await write.select("updated_at").maybeSingle();
   if(result.error||!result.data||typeof result.data.updated_at!=="string")return failure("Your avatar could not be saved. Reload to review your current profile.");
-  // Public profile and workspace projections are uncached; do not refresh
-  // the active editor here or unrelated unsaved fields would be discarded.
+  // Invalidate only the account destination, not the active profile editor.
+  // The existing dx-avatar-saved event updates the mounted navigation/menu
+  // without throwing away unrelated unsaved profile fields.
+  revalidatePath("/settings","page");
   return {ok:true,revision:result.data.updated_at};
 }

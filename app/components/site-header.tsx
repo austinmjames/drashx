@@ -46,7 +46,7 @@ export async function SiteHeader() {
             <ReaderHeaderOptions />
             {account.signedIn && <MobileHeaderActions chapters={chapters} />}
             <div data-site-only-navigation className="hidden md:block">
-              {account.signedIn ? <ProfileMenu fullName={account.fullName} email={account.email} />
+              {account.signedIn ? <ProfileMenu fullName={account.fullName} avatar={account.avatar} />
               : <Link href="/login" aria-label="Log in" title="Log in" className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring">
                   <CircleUserRound className="size-5" aria-hidden="true" strokeWidth={1.5} />
                 </Link>}

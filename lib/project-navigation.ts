@@ -1,6 +1,6 @@
 import { projectPassageHref } from "./project-passage";
 
-export type ProjectDestinationId = "reader" | "articles" | "research" | "review" | "texts" | "resources" | "notebook" | "overview" | "export";
+export type ProjectDestinationId = "reader" | "articles" | "research" | "review" | "texts" | "resources" | "notebook" | "overview";
 export type ProjectDestination = {
   id: ProjectDestinationId;
   label: string;
@@ -15,8 +15,8 @@ export type ProjectNavigationGroup = { label: string; destinations: ProjectDesti
 export function isResearchResourcePath(pathname:string){
   return pathname==="/research/resources"||pathname.startsWith("/research/people-places")||pathname.startsWith("/research/maps-timelines")||pathname.startsWith("/search/concordance")||pathname==="/browse/verse-of-the-day"||pathname.startsWith("/offline/");
 }
-export function projectNavigationGroups({slug, pathname, articlesOpen = false, verse, canPublish, resumeHref, reviewAttention, communityAttention}: {
-  slug: string | null; pathname: string; articlesOpen?: boolean; verse?: string | null; mayWrite?: boolean; mayManage?: boolean; canPublish: boolean; resumeHref?: string | null; reviewAttention?: number|null; communityAttention?:number|null;
+export function projectNavigationGroups({slug, pathname, articlesOpen = false, verse, resumeHref, reviewAttention, communityAttention}: {
+  slug: string | null; pathname: string; articlesOpen?: boolean; verse?: string | null; mayWrite?: boolean; mayManage?: boolean; canPublish?: boolean; resumeHref?: string | null; reviewAttention?: number|null; communityAttention?:number|null;
 }): ProjectNavigationGroup[] {
   const root = slug ? "/projects/" + encodeURIComponent(slug) : null;
   const sectionRoute=!!root&&pathname.startsWith(root+"/sections/");
@@ -39,7 +39,6 @@ export function projectNavigationGroups({slug, pathname, articlesOpen = false, v
     {id:"research",label:"Research",group:"research",current:pathname.startsWith("/browse")||pathname.startsWith("/read")||pathname.startsWith("/research/")||isResearchResourcePath(pathname)},
     ...(reviewReady?[{id:"review" as const,label:"Review",href:slug?"/review?project="+encodeURIComponent(slug):typeof communityAttention==="number"?"/review/project-updates":"/review",current:pathname==="/review"||pathname==="/review/project-updates",badge:reviewCount,attentionLabel}]:[]),
     {id:"overview",label:"Projects",href:"/projects",current:pathname==="/projects"||pathname==="/projects/new"||pathname===root},
-    {id:"export",label:"Export",href:root&&canPublish ? root+"/export" : undefined,current:!!root&&pathname===root+"/export"},
   ];
   const research: ProjectDestination[] = [
     {id:"texts",label:"Texts",href:"/browse",current:!isResearchResourcePath(pathname)&&(pathname.startsWith("/browse")||pathname.startsWith("/read"))},

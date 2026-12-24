@@ -1,4 +1,5 @@
 import { cache } from "react";
+import {ownerAvatarSelection,type AvatarSelection} from "@/lib/avatar-selection";
 import { connection } from "next/server";
 import { readerNaming, type ReaderNaming } from "@/lib/reader-names";
 import { loadOwnProfile } from "@/lib/profile-db";
@@ -9,6 +10,7 @@ import { currentUser } from "@/lib/supabase/server";
 
 export type AccountShell = {
   signedIn: boolean;
+  avatar: AvatarSelection;
   readerNaming: ReaderNaming;
   email: string | null;
   fullName: string | null;
@@ -23,6 +25,7 @@ export const loadAccountShell = cache(async (): Promise<AccountShell> => {
   await connection();
   const empty: AccountShell = {
     signedIn: false,
+    avatar: ownerAvatarSelection(null),
     readerNaming: "neutral",
     email: null,
     fullName: null,
@@ -38,10 +41,11 @@ export const loadAccountShell = cache(async (): Promise<AccountShell> => {
 
   const [loaded, tradition] = await Promise.all([
     loadOwnProfile(supabase, user.id),
-    supabase.from("public_profile_drafts").select("religion").eq("user_id", user.id).maybeSingle(),
+    supabase.from("public_profile_drafts").select("religion,avatar_style,show_avatar_public,show_avatar_project").eq("user_id", user.id).maybeSingle(),
   ]);
   return {
     signedIn: true,
+    avatar: ownerAvatarSelection(tradition.error?null:tradition.data),
     readerNaming: readerNaming(tradition.data?.religion, loaded.ok ? loaded.profile.religion : null),
     email: user.email ?? null,
     fullName: loaded.ok ? loaded.profile.fullName : null,

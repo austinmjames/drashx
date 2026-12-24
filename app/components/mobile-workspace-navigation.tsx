@@ -2,14 +2,14 @@
 import {ProfileAvatar} from "./profile-avatar";
 import type {AvatarSelection} from "@/lib/avatar-selection";
 
-import { BookOpen, ChevronRight, Ellipsis, FileDown, Files, FolderOpen, FolderPlus, House, Library, Lock, LogIn, MessageSquareCheck, NotebookPen, Search, Settings, SquarePen, UserRound, X, type LucideIcon } from "lucide-react";
+import { BookOpen, ChevronRight, Ellipsis, Files, FolderOpen, FolderPlus, House, Library, Lock, LogIn, MessageSquareCheck, NotebookPen, Search, Settings, SquarePen, UserRound, X, type LucideIcon } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import { ReviewCountBadge } from "./review-count-badge";
 import { GuardedWorkspaceLink } from "./guarded-workspace-link";
 import { isResearchResourcePath, type ProjectDestination, type ProjectNavigationGroup } from "@/lib/project-navigation";
 
 type Destination = {label:string; icon:LucideIcon; href?:string; current?:boolean};
-const icons: Record<ProjectDestination["id"],LucideIcon>={reader:SquarePen,articles:Files,overview:FolderOpen,research:Search,review:MessageSquareCheck,export:FileDown,texts:BookOpen,resources:Library,notebook:NotebookPen};
+const icons: Record<ProjectDestination["id"],LucideIcon>={reader:SquarePen,articles:Files,overview:FolderOpen,research:Search,review:MessageSquareCheck,texts:BookOpen,resources:Library,notebook:NotebookPen};
 const toItem=(d:ProjectDestination):Destination=>({...d,icon:icons[d.id]});
 const tab="group flex min-h-14 min-w-0 flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1 text-[11px] leading-tight text-fg-secondary aria-[current=page]:font-semibold aria-[current=page]:text-fg-primary focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus-ring";
 const bar="fixed inset-x-0 bottom-0 z-20 grid border-t border-border-subtle bg-md-surface-container px-1 pt-0.5 pb-[env(safe-area-inset-bottom)] xl:hidden";
@@ -26,7 +26,7 @@ export function MobileWorkspaceNavigation({primary,secondary,pathname,profileCur
   const reader=primary.destinations.find(d=>d.id==="reader")!;
   const research=primary.destinations.find(d=>d.id==="research")!;
   const review=primary.destinations.find(d=>d.id==="review");
-  const moreItems:Destination[]=guest?[{label:"Create project",icon:FolderPlus,href:"/projects/new",current:pathname==="/projects/new"},{label:"Settings",icon:Settings,href:"/settings",current:settingsCurrent},{label:"Log in",icon:LogIn,href:"/login",current:pathname==="/login"||pathname==="/register"}]:[...primary.destinations.filter(d=>d.id==="articles"||d.id==="export").map(toItem),{label:"Profile",icon:UserRound,href:"/profile/view",current:profileCurrent},{label:"Settings",icon:Settings,href:"/settings",current:settingsCurrent}];
+  const moreItems:Destination[]=guest?[{label:"Create project",icon:FolderPlus,href:"/projects/new",current:pathname==="/projects/new"},{label:"Settings",icon:Settings,href:"/settings",current:settingsCurrent},{label:"Log in",icon:LogIn,href:"/login",current:pathname==="/login"||pathname==="/register"}]:[...primary.destinations.filter(d=>d.id==="articles").map(toItem),{label:"Profile",icon:UserRound,href:"/profile/view",current:profileCurrent},{label:"Settings",icon:Settings,href:"/settings",current:settingsCurrent}];
   const moreCurrent=moreItems.some(d=>d.current);
   function close(restore=true){dialog.current?.close();setSheet(null);if(restore)requestAnimationFrame(()=>trigger.current?.focus({preventScroll:true}));}
   function open(next:"research"|"more",from:HTMLButtonElement){trigger.current=from;setSheet(next);}
