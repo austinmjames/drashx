@@ -258,6 +258,14 @@ try {
           await page.getByRole("dialog",{name:"Commentary actions",exact:true}).getByRole("button",{name:"Edit commentary",exact:true}).click();
           await composer.waitFor();
         };
+        await body.waitFor();
+        await title.fill("Title only existing note");
+        await form.locator("xpath=self::*[@data-dx-authoring-dirty='true']").waitFor();
+        await page.waitForFunction(()=>Object.entries(sessionStorage).some(([k,v])=>k.endsWith(":101")&&v.includes("Title only existing note")));
+        assert.equal(await body.innerText(),"Original note.");
+        await title.fill("One");
+        await form.locator("xpath=self::*[@data-dx-authoring-dirty='false']").waitFor();
+        await page.waitForFunction(()=>!Object.keys(sessionStorage).some(k=>k.startsWith("drashx:commentary-draft:v1:")&&k.endsWith(":101")));
         await body.fill("Dirty existing body");
         await title.fill("Dirty existing title");
         await page.waitForFunction(()=>document.querySelector("[data-dx-commentary-editor=true]")?.dataset.dxAuthoringDirty==="true");
@@ -461,18 +469,21 @@ try {
     console.log("Actual animated 390px drawer geometry, Back passage and reopen PASS");
     await context.close();
   }else if(paneSwitcher){
-    for(const width of [320,390]){
-      const startCount=inserts.length;const context=await browser.newContext({viewport:{width,height:850},hasTouch:true,isMobile:true,reducedMotion:"reduce"});
+    for(const width of [320,390,430]){
+      const startCount=inserts.length;const context=await browser.newContext({viewport:{width,height:850},hasTouch:true,isMobile:true,reducedMotion:"reduce",colorScheme:width===390?"dark":"light"});
       await context.addCookies([{name:"sb-127-auth-token",value:session(editor),url:base}]);const page=await context.newPage();page.setDefaultTimeout(15000);
       await page.goto(base+"/projects/reader-fixture/commentary/genesis/1?v=1");
       await page.getByRole("button",{name:"Open commentary for Genesis 1:1",exact:true}).tap();
       const pane=page.getByRole("dialog",{name:"Commentary",exact:true});await pane.waitFor();
-      const trigger=pane.locator("[data-studio-project-context]").getByRole("button",{name:"Project menu, current: Reader fixture",exact:true});await trigger.tap();
-      const menu=page.getByRole("dialog",{name:"Projects",exact:true});await menu.waitFor();assert.equal(await menu.getByRole("link",{name:"Reader fixture",exact:true}).getAttribute("aria-current"),"page");
+      const trigger=pane.locator("[data-studio-project-context]").getByRole("button",{name:"Project menu, current: Reader fixture",exact:true});const h=await pane.locator("[data-studio-sheet-heading]").boundingBox(),b=await trigger.boundingBox();assert(h&&b&&Math.abs(h.y+h.height/2-b.y-b.height/2)<4&&b.x>=h.x+h.width-1&&b.height>=44,"compact 44px project switcher inline with title");assert.equal(await pane.locator("[data-studio-project-context]").count(),1);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await trigger.tap();
+      const menu=page.getByRole("dialog",{name:"Projects",exact:true});await menu.waitFor();await menu.locator('[data-current-project="reader-fixture"] [aria-current="true"]').getByText("Reader fixture",{exact:true}).waitFor();
       assert.match(await menu.getByRole("link",{name:"Second reader fixture",exact:true}).getAttribute("href"),/second-reader-fixture\/commentary\/genesis\/1\?v=1/);
       await page.keyboard.press("Escape");await menu.waitFor({state:"hidden"});assert(await pane.isVisible());assert(await trigger.evaluate(el=>el===document.activeElement));
       await pane.getByRole("button",{name:/^Add commentary/}).first().tap();
-      const composer=pane.getByRole("region",{name:"Add commentary editor"});await composer.waitFor();const title=composer.getByLabel("Title",{exact:true});await title.fill("Keep this unsaved draft");
+      const composer=pane.getByRole("region",{name:"Add commentary editor"});await composer.waitFor();const title=composer.getByLabel("Title",{exact:true});await composer.getByRole("textbox",{name:"Commentary",exact:true}).waitFor();await title.fill("Keep this unsaved draft");
+      // No prose transaction: title-only must be recognized and persisted.
+      await composer.locator("[data-dx-authoring-editor][data-dx-authoring-dirty=true]").waitFor();
+      await page.waitForFunction(()=>Object.entries(sessionStorage).some(([key,value])=>key.startsWith("drashx:commentary-draft:v1:")&&value.includes("Keep this unsaved draft")));
       const writerTrigger=composer.getByRole("button",{name:"Project menu, current: Reader fixture",exact:true}).or(trigger).filter({visible:true});await writerTrigger.click();await menu.waitFor();
       const secondLink=menu.getByRole("link",{name:"Second reader fixture",exact:true});const before=page.url();
       page.once("dialog",d=>{assert.match(d.message(),/Unsaved changes/);d.dismiss();});await secondLink.click();assert.equal(page.url(),before);assert.equal(await title.inputValue(),"Keep this unsaved draft");assert(await menu.isVisible());
