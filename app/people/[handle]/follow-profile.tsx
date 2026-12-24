@@ -3,11 +3,20 @@
 import { UserCheck, UserPlus } from "lucide-react";
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { setProfileFollow } from "@/app/actions/profile-follow";
 import { accountSecondaryButtonClass } from "@/app/components/account-fields";
 import { showActionToast } from "@/app/components/action-toast";
 import { StatusNotice } from "@/app/components/status-notice";
 import type { ProfileFollowState } from "@/lib/profile-follow";
+
+export function GuestFollowProfileLink({handle,compact=false}:{handle:string;compact?:boolean}){
+  return <Link href={"/login?next="+encodeURIComponent("/people/"+handle)} prefetch={false}
+    aria-label={"Sign in to follow @"+handle}
+    className={compact?"inline-flex min-h-11 min-w-0 max-w-full items-center gap-2 rounded-full px-3 text-sm font-medium text-md-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring":accountSecondaryButtonClass}>
+    <UserPlus className="size-4 shrink-0" aria-hidden="true"/>Follow
+  </Link>;
+}
 
 export function FollowProfileButton({handle,initial,compact=false}:{handle:string;initial:ProfileFollowState;compact?:boolean}){
   const router=useRouter();
