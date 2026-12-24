@@ -288,8 +288,10 @@ export function Reader({
       const top = topRef.current?.getBoundingClientRect().top ?? -1;
       if (goingUp && top > -40 && top < 240) void load("prev");
 
-      const header = Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--site-header-height"));
-      const threshold = (Number.isFinite(header) ? header : 72) + 1;
+      const header = root.querySelector<HTMLElement>("[data-reader-sticky-header]");
+      // The shared row never moves between sections. Change the title when
+      // the next section reaches the reading line just below it.
+      const threshold = (header?.getBoundingClientRect().bottom ?? 128) + 1;
       // A heading above the reading line is not enough: the whole chapter
       // may already be offscreen. In the gap, use the next visible chapter,
       // including just after compensation for a prepended chapter.
@@ -310,7 +312,7 @@ export function Reader({
       if (positionCookie && !settlingResume.current && visible?.dataset.slug && visible.dataset.chapter) {
         // Track the line just inside the reading area, below sticky chrome and
         // scroll margin. Use the verse's text card rather than any front matter.
-        const readingLine = threshold + (visible.querySelector<HTMLElement>("[data-reader-sticky-header]")?.offsetHeight ?? 56) + 20;
+        const readingLine = threshold + 20;
         const item = visible === current ? [...visible.querySelectorAll<HTMLElement>("[data-reading-verse] > article")]
           .find(node => {
             const rect = node.getBoundingClientRect();
@@ -333,7 +335,7 @@ export function Reader({
       const path=project?projectPassageHref(project,slug,Number(chapter)):`/read/${slug}/${chapter}`;
       const displayChapter = numbering === "english"
         ? Number([...visible.querySelectorAll<HTMLElement>("[data-numbered-chapter]")]
-            .findLast(element => element.getBoundingClientRect().top < threshold + (visible.querySelector<HTMLElement>("[data-reader-sticky-header]")?.offsetHeight ?? 56))?.dataset.numberedChapter ?? visible.dataset.initialDisplayChapter ?? chapter)
+            .findLast(element => element.getBoundingClientRect().top < threshold)?.dataset.numberedChapter ?? visible.dataset.initialDisplayChapter ?? chapter)
         : Number(chapter);
       const visibleNumber = `${path}:${displayChapter}`;
       const pathChanged = window.location.pathname !== path;
@@ -406,6 +408,18 @@ export function Reader({
     ) : null;
   };
 
+  const activeChapter = chapters.find(chapter => visibleNumber?.slug === chapter.slug && visibleNumber.chapter === chapter.chapter) ?? initial;
+  const activeKey = `${activeChapter.slug}:${activeChapter.chapter}`;
+  const activeFirst = activeChapter.slug===initial.slug && activeChapter.chapter===initial.chapter;
+  const activeDisplayChapters = numbering === "english" && resolvesEnglishNumbering(activeChapter.osis)
+    ? [...new Set(activeChapter.verses.flatMap(verse => displayedVerseAddresses(numbering,activeChapter.osis,{chapter:activeChapter.chapter,verse:verse.number}).map(address=>address.chapter)))]
+    : [activeChapter.chapter];
+  const activeFirstDisplay = activeDisplayChapters[0] ?? activeChapter.chapter;
+  const activeDisplay = visibleNumber?.slug===activeChapter.slug && visibleNumber.chapter===activeChapter.chapter ? visibleNumber.display : activeFirstDisplay;
+  const activeUnit = activeChapter.chapterLabel && activeChapter.chapterLabel !== "Chapter" ? `${activeChapter.chapterLabel} ` : "";
+  const activeLabel = `${readerBookName(naming,activeChapter.slug,activeChapter.title)} ${activeUnit}${activeDisplayChapters.length>1 ? `${activeFirstDisplay}–${activeDisplayChapters.at(-1)}` : activeFirstDisplay}`;
+  const activeArticleActions = activeFirst ? hasIntroductions : Boolean(adjacent[activeKey]?.introductionPanel);
+
   return (
     <WordStudy project={project} naming={naming} numbering={numbering}>
       <div ref={rootRef} data-reader-content data-reader-layout={sideBySide ? "parallel" : "stacked"} className={`mx-auto flex w-full flex-1 flex-col px-4 pb-16 pt-4 md:px-6 [overflow-anchor:none] ${shell}`}>
@@ -413,13 +427,13 @@ export function Reader({
           {pending.prev && nextLoadingInView ? "Loading adjacent chapters."
             : pending.prev ? "Loading the previous chapter." : nextLoadingInView ? "Loading the next chapter." : ""}
         </p>
+        <StickyChapterHeader chapter={activeChapter} heading="h1" chapters={pickerChapters} naming={naming} numbering={numbering} project={project} active displayChapter={activeDisplay} displayLabel={String(activeDisplay)} actions={activeArticleActions ? <ChapterArticleActions chapter={activeKey} label={activeLabel}/> : undefined}/>
         {notice ? <p className="mb-6 text-sm text-fg-secondary">{notice}</p> : null}
 
         {batch("prev")}
         <div ref={topRef} className="h-px" aria-hidden />
         {chapters.map((chapter) => {
           const first=chapter.slug===initial.slug&&chapter.chapter===initial.chapter;
-          const Heading=first?"h1":"h2";
           const key=`${chapter.slug}:${chapter.chapter}`;
           const extra=adjacent[key];
           const alternate = numbering === "english" && resolvesEnglishNumbering(chapter.osis);
@@ -427,8 +441,6 @@ export function Reader({
             displayedVerseAddresses(numbering, chapter.osis, {chapter: chapter.chapter, verse: verse.number}).map(address => address.chapter),
           ))] : [chapter.chapter];
           const firstDisplayChapter = displayChapters[0] ?? chapter.chapter;
-          const active = visibleNumber ? visibleNumber.slug===chapter.slug&&visibleNumber.chapter===chapter.chapter : first;
-          const activeDisplay = active&&visibleNumber ? visibleNumber.display : firstDisplayChapter;
           const unit = chapter.chapterLabel && chapter.chapterLabel !== "Chapter" ? `${chapter.chapterLabel} ` : "";
           const chapterLabel = `${readerBookName(naming, chapter.slug, chapter.title)} ${unit}${displayChapters.length > 1 ? `${firstDisplayChapter}–${displayChapters.at(-1)}` : firstDisplayChapter}`;
           const showArticleActions = first ? hasIntroductions : Boolean(extra?.introductionPanel);
@@ -443,16 +455,11 @@ export function Reader({
             data-initial-display-chapter={firstDisplayChapter}
             className="pb-10"
           >
-            <StickyChapterHeader chapter={chapter} heading={Heading} chapters={pickerChapters} naming={naming} numbering={numbering} project={project} active={active} displayChapter={activeDisplay} displayLabel={String(activeDisplay)} />
+            <h2 className="sr-only">{chapterLabel}</h2>
             <header id={showArticleActions ? `introductions-${chapter.slug}-${chapter.chapter}` : undefined}
               className="mb-4 mt-3 scroll-mt-[calc(var(--site-header-height,7.5625rem)+4.5rem)] md:scroll-mt-[calc(var(--site-header-height,4.3125rem)+4.5rem)]">
               {(chapter.showWorkTitle ?? chapter.chapter === 1) && <p className="text-xs font-semibold tracking-[0.12em] uppercase text-fg-secondary">{chapter.work === "tanakh" || (!chapter.work && chapter.languageCode === "hbo") ? hebrewBibleName(naming) : chapter.workTitle}</p>}
-              {(showArticleActions||(!project&&first))&&<div className={`${pageTitleRowClass} justify-between`}>
-                <div className="flex min-w-0 flex-1 items-center gap-2">
-                  {showArticleActions && <ChapterArticleActions chapter={key} label={chapterLabel} />}
-                </div>
-                {!project && first && <PublicChapterLinks chapter={chapter} naming={naming} />}
-              </div>}
+              {!project && first && <div className={`${pageTitleRowClass} justify-end`}><PublicChapterLinks chapter={chapter} naming={naming} /></div>}
               {alternate && <p className="mt-1 text-xs text-fg-secondary">{verseNumberingName(numbering)}</p>}
               {prefs.show!=="translation"&&<OriginalSourceLabel/>}
               {chapter.work === "quran" && <QuranAttribution license="CC BY-SA 4.0 (Corpus Coranicum Cairo 1924 Arabic); CC BY-ND 4.0 (ClearQuran)" notice={chapter.sourceAttribution ?? "Sources and licenses: Corpus Coranicum and ClearQuran."}/>}

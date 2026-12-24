@@ -34,7 +34,7 @@ let needsDetails=false;
 const roundtrip=process.argv.includes("--profile-roundtrip");
 const focusFixture=process.argv.includes("--dec23-focus");
 const delayedFixture=process.argv.includes("--delayed-interaction");
-const contextFixture=delayedFixture||focusFixture||process.argv.includes("--mobile-parity")||process.argv.includes("--sidebar-edge")||process.argv.includes("--resources-directory");
+const contextFixture=delayedFixture||focusFixture||process.argv.includes("--mobile-parity")||process.argv.includes("--sidebar-edge")||process.argv.includes("--resources-directory")||process.argv.includes("--project-resume");
 // Model the expanded profile schema while remaining compatible with the
 // legacy release candidate, which never requests these columns/RPCs.
 const profileSchemaDefaults=()=>({show_bio_public:false,show_status_public:false,
@@ -152,7 +152,43 @@ let browser;
 try {
 let ready=false;for(let i=0;i<60&&!ready;i++){try{ready=(await fetch(base+"/login",{signal:AbortSignal.timeout(5000)})).ok;}catch{await sleep(200);}}assert(ready);
 browser=await chromium.launch({executablePath:await bundled.executablePath(),args:bundled.args});
-if(process.argv.includes("--project-list-runtime")){
+if(process.argv.includes("--project-resume")){
+ for(const [width,colorScheme] of [[390,"dark"],[1280,"light"]]){
+  const c=await browser.newContext({viewport:{width,height:850},hasTouch:width<768,colorScheme,reducedMotion:"reduce",serviceWorkers:"block"});
+  await c.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
+  await c.addCookies([{name:"sb-127-auth-token",value:session(jewish),url:base}]);
+  const p=await c.newPage();p.setDefaultTimeout(25000);const errors=[];p.on("pageerror",e=>errors.push(e.message));
+  const workspace=()=>p.getByRole("navigation",{name:"Workspace navigation",exact:true}).filter({visible:true});
+  const editor=()=>workspace().getByRole("link",{name:"Editor",exact:true});
+  async function research(){
+   await workspace().getByRole("button",{name:"Research",exact:true}).press("Enter");
+   await p.getByRole("navigation",{name:"Research navigation",exact:true}).filter({visible:true}).getByRole("link",{name:"Resources",exact:true}).press("Enter");
+   await p.getByRole("heading",{name:"Resources",exact:true}).waitFor();
+  }
+  const current="/projects/second-fixture/commentary/joel/2";
+  try{
+   await p.goto(base+"/projects/search-fixture/commentary/joel/2");
+   await p.locator('[data-reader-sticky-header][data-reader-header-key="joel:2"]').first().waitFor();
+   await p.getByRole("button",{name:"Project menu, current: Search fixture",exact:true}).filter({visible:true}).click();
+   await p.getByRole("dialog",{name:"Projects",exact:true}).getByRole("link",{name:"Second fixture",exact:true}).click();
+   await p.waitForURL(u=>u.pathname===current);
+   await p.waitForFunction(()=>document.cookie.split("; ").some(x=>x.startsWith("dx-project-")&&x.includes("second-fixture~joel~2")));
+   await research();
+   assert.equal(await editor().getAttribute("href"),current,"Editor must resume the actual just-opened project passage, not stale server props");
+   console.log(width,colorScheme,"reactive Editor target",await editor().getAttribute("href"));
+   await editor().press("Enter");await p.waitForURL(u=>u.pathname===current);
+   await p.goto(base+current+"?v=3-5");
+   await p.waitForFunction(()=>document.cookie.split("; ").some(x=>x.startsWith("dx-project-")&&x.includes("second-fixture~joel~2~3~5")));
+   await research();
+   assert.equal(await editor().getAttribute("href"),current+"?v=3-5");
+   await p.reload();await p.getByRole("heading",{name:"Resources",exact:true}).waitFor();
+   assert.equal(await editor().getAttribute("href"),current+"?v=3-5","Reload retains explicit passage range");
+   await editor().press("Enter");await p.waitForURL(u=>u.pathname===current&&u.searchParams.get("v")==="3-5");
+   assert.deepEqual(errors,[]);
+   console.log(width,colorScheme,"same-passage project switch, Research roundtrip, explicit range and reload PASS");
+  }finally{await c.close();}
+ }
+}else if(process.argv.includes("--project-list-runtime")){
   // Build without Supabase, then serve with the disposable runtime API above.
   // The build-time NotConfigured view must never flash in the project list.
   for(const [width,colorScheme] of [[390,"dark"],[1280,"light"]]){
@@ -186,7 +222,7 @@ if(process.argv.includes("--project-list-runtime")){
     const page=await c.newPage();page.setDefaultTimeout(20000);
     const target=base+"/projects/search-fixture/commentary/joel/1";
     await page.goto(target,{waitUntil:"commit"});
-    const sticky=page.locator('[data-reader-key="joel:1"] [data-reader-sticky-header]');
+    const sticky=page.locator('[data-reader-sticky-header][data-reader-header-key="joel:1"]');
     await sticky.waitFor();
     await page.waitForFunction(()=>document.querySelector("[data-project-navigation]"));
     assert.equal(await page.evaluate(()=>window.retiredHeaderFrames),0,"retired top nav never appears");
@@ -194,18 +230,16 @@ if(process.argv.includes("--project-list-runtime")){
     const book=sticky.getByRole("button",{name:/Choose book:/});await book.click();
     const picker=page.locator('[role="dialog"],dialog[open]').filter({has:page.getByRole("button",{name:"Close book browser"})});
     await picker.waitFor();await page.keyboard.press("Escape");await picker.waitFor({state:"hidden"});
-    if(width<768){
-      await page.getByRole("button",{name:"Page options",exact:true}).click();
-      await page.getByRole("dialog",{name:"Reader tools",exact:true}).getByRole("button",{name:"Reader options",exact:true}).click();
-    }else await sticky.getByRole("button",{name:"Reader options",exact:true}).click();
+    assert.equal(await page.getByRole("button",{name:"Page options",exact:true}).count(),0);
+    await sticky.getByRole("button",{name:"Reader options",exact:true}).click();
     const options=page.getByRole("dialog",{name:"Reader options",exact:true});await options.waitFor();
     await page.keyboard.press("Escape");await options.waitFor({state:"hidden"});
     await sticky.getByRole("button",{name:"Choose chapter: 1"}).click();
     await page.getByRole("button",{name:"Chapter 2",exact:true}).click();
     await page.waitForURL("**/projects/search-fixture/commentary/joel/2");
-    await page.locator('[data-reader-key="joel:2"] [data-reader-sticky-header]:visible').waitFor();
+    await page.locator('[data-reader-sticky-header][data-reader-header-key="joel:2"]:visible').waitFor();
     await page.reload({waitUntil:"commit"});
-    await page.locator('[data-reader-key="joel:2"] [data-reader-sticky-header]:visible').waitFor();
+    await page.locator('[data-reader-sticky-header][data-reader-header-key="joel:2"]:visible').waitFor();
     assert.equal(await page.evaluate(()=>window.retiredHeaderFrames),0);
     if(width===1280){
       numbering="english";
@@ -217,7 +251,7 @@ if(process.argv.includes("--project-list-runtime")){
       assert.equal(await dialog.getByRole("button",{name:"Chapter 4",exact:true}).count(),0);
       await dialog.getByRole("button",{name:"Chapter 3",exact:true}).click();
       await page.waitForURL(url=>url.pathname.endsWith("/joel/4"));
-      await page.locator('[data-reader-key="joel:4"] [data-reader-sticky-header]:visible').getByRole("button",{name:"Choose chapter: 3"}).waitFor();
+      await page.locator('[data-reader-sticky-header][data-reader-header-key="joel:4"]:visible').getByRole("button",{name:"Choose chapter: 3"}).waitFor();
       numbering=undefined;
     }
     console.log(width,"signed-in sticky chapter options, project navigation and zero retired refresh frames PASS");
@@ -359,7 +393,7 @@ if(process.argv.includes("--project-list-runtime")){
   for(const name of ["Strong’s concordance","People & places","Maps & timelines"])await p.getByRole("link",{name,exact:true}).waitFor();
   assert.equal(await p.getByRole("link",{name:"Verse of the day",exact:true}).count(),0);
   await p.getByRole("link",{name:"Back to religions"}).click();await p.getByRole("list",{name:"Religions"}).waitFor();await p.getByRole("link",{name:"Verse of the day",exact:true}).waitFor();
-  await p.goto(base+"/projects/search-fixture/commentary/genesis/1");const options=width<768?p.getByRole("button",{name:"Page options",exact:true}):null;if(options){await options.click();await p.getByRole("button",{name:"Reader options",exact:true}).click();}else await p.getByRole("button",{name:"Reader options",exact:true}).filter({visible:true}).click();const readerOptions=p.getByRole("dialog",{name:"Reader options"});await readerOptions.waitFor();
+  await p.goto(base+"/projects/search-fixture/commentary/genesis/1");await p.locator("[data-reader-sticky-header]").getByRole("button",{name:"Reader options",exact:true}).click();const readerOptions=p.getByRole("dialog",{name:"Reader options"});await readerOptions.waitFor();
   assert.equal(await readerOptions.getByRole("group",{name:"Layout",exact:true}).count(),width<1024?0:1);await p.keyboard.press("Escape");assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));await c.close();console.log(width,"grouped project selector, authenticated header, project religion, valid layout controls PASS");
  }
 }else if(process.argv.includes("--sidebar-edge")){
@@ -446,10 +480,9 @@ if(process.argv.includes("--project-list-runtime")){
   await p.reload();await names();
   await p.goto(base+"/projects/search-fixture/commentary/genesis/1");await names();
   if(process.env.DRASHX_NAV_SHOTS&&[390,430,1280].includes(width)){await p.getByRole("heading",{name:/Bereishit 1/}).first().waitFor();await p.screenshot({path:process.env.DRASHX_NAV_SHOTS+`/project-context-${width}.png`});await p.getByRole("button",{name:"Project menu, current: Search fixture",exact:true}).filter({visible:true}).click();await p.getByRole("dialog",{name:"Projects",exact:true}).waitFor();await p.screenshot({path:process.env.DRASHX_NAV_SHOTS+`/project-menu-${width}.png`});await p.keyboard.press("Escape");await p.getByRole("dialog",{name:"Projects",exact:true}).waitFor({state:"hidden"});}
-  if(width<768){const overflow=p.getByRole("button",{name:"Page options",exact:true});await overflow.waitFor();assert.equal(await p.locator("[data-mobile-header-direct]:visible").count(),0);const field=await p.locator("[data-search-field]").boundingBox();assert(field&&field.width>=width-130,JSON.stringify(field));
-   await overflow.click();await p.getByRole("button",{name:"Browse books",exact:true}).click();const library=p.locator("dialog[open]").filter({has:p.getByRole("button",{name:"Close book browser"})});try{await library.waitFor();}catch(e){console.log("LIBRARY DIAGNOSTIC",await p.locator("dialog[open]").allTextContents());throw e;}await p.keyboard.press("Escape");await library.waitFor({state:"hidden"});await p.waitForFunction(()=>document.activeElement?.getAttribute("aria-label")==="Page options");
-   await overflow.click();await p.getByRole("button",{name:"Reader options",exact:true}).click();const options=p.getByRole("dialog",{name:"Reader options"});await options.waitFor();await p.keyboard.press("Escape");await options.waitFor({state:"hidden"});
-   await overflow.click();assert.equal(await p.getByRole("button",{name:"Switch project",exact:true}).count(),0);await p.keyboard.press("Escape");
+  if(width<768){const sticky=p.locator("[data-reader-sticky-header]");await sticky.waitFor();assert.equal(await p.getByRole("button",{name:"Page options",exact:true}).count(),0);assert.equal(await p.locator("[data-mobile-header-direct]:visible").count(),0);const field=await p.locator("[data-search-field]").boundingBox();assert(field&&field.width>=width-130,JSON.stringify(field));
+   const book=sticky.getByRole("button",{name:/Choose book:/});await book.click();const library=p.locator("dialog[open]").filter({has:p.getByRole("button",{name:"Close book browser"})});await library.waitFor();await p.keyboard.press("Escape");await library.waitFor({state:"hidden"});
+   await sticky.getByRole("button",{name:"Reader options",exact:true}).click();const options=p.getByRole("dialog",{name:"Reader options"});await options.waitFor();await p.keyboard.press("Escape");await options.waitFor({state:"hidden"});
    const input=p.getByRole("combobox",{name:"Search DrashX"});await input.focus();await p.getByRole("button",{name:"Search type: All"}).waitFor();await input.fill("Matthew 1");await input.press("Enter");await p.waitForURL(/\/commentary\/matthew\/1/);await names();
   }
   const projectTrigger=p.getByRole("button",{name:"Project menu, current: Search fixture",exact:true}).filter({visible:true});await projectTrigger.click();const picker=p.getByRole("dialog",{name:"Projects",exact:true});await picker.waitFor();assert.equal(await picker.getByRole("link",{name:"Project manager",exact:true}).getAttribute("href"),"/projects");assert.equal(await picker.locator("[data-current-project=search-fixture] [aria-current=true]").count(),1);assert.equal(await picker.getByRole("link",{name:"Search fixture",exact:true}).count(),0);assert.match(await picker.getByRole("link",{name:"Second fixture",exact:true}).getAttribute("href"),/\/projects\/second-fixture\/commentary\//);await picker.getByRole("link",{name:"Second fixture",exact:true}).click();await p.waitForURL(/\/projects\/second-fixture\/commentary\//);await p.getByRole("button",{name:"Project menu, current: Second fixture",exact:true}).filter({visible:true}).waitFor();await p.goto(base+"/settings");await p.getByRole("button",{name:"Project menu, current: Second fixture",exact:true}).filter({visible:true}).waitFor();await p.reload();await p.getByRole("button",{name:"Project menu, current: Second fixture",exact:true}).filter({visible:true}).waitFor();assert.equal(await p.locator("[data-project-context]:visible").count(),1);

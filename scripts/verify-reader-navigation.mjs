@@ -41,7 +41,7 @@ try {
     }
 
     const input = page.getByRole("combobox", { name: "Search DrashX" });
-    const trigger = page.getByRole("button", { name: "Browse books and chapters" });
+    const trigger = page.locator("[data-reader-sticky-header]").getByRole("button", { name: /Choose chapter:/ });
     const panel = page.getByRole("dialog");
     const back = panel.getByRole("button", { name: "Go up one level" });
     await page.goto(base + "/read/genesis/1");

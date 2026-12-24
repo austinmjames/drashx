@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import {parseProjectResumePosition,projectResumePositionHref} from "../lib/project-passage";
 import {projectNavigationGroups} from "../lib/project-navigation";
 
 const slug="current-project";
@@ -29,3 +30,11 @@ assert(!items({pathname:same,articlesOpen:true}).find(item=>item.id==="reader")?
 assert(!items({pathname:"/projects/other/commentary/matthew/3"}).some(item=>item.href?.startsWith("/projects/other")));
 assert.deepEqual(projectNavigationGroups({...args,slug:null})[0].destinations.map(x=>[x.label,Boolean(x.href||x.group)]),[["Editor",false],["Articles",false],["Research",true],["Projects",true],["Export",false]]);
 console.log("Verified project scope, permissions, stable navigation and inactive roadmap destinations.");
+
+const section=parseProjectResumePosition("current-project~section~mishnah/berakhot/first");
+assert(section);assert.equal(projectResumePositionHref(section),root+"/sections/mishnah/berakhot/first");
+assert.equal(projectNavigationGroups({...args,pathname:"/research/resources",resumeHref:projectResumePositionHref(section)})[0].destinations[0].href,root+"/sections/mishnah/berakhot/first");
+const explicit=parseProjectResumePosition("current-project~matthew~3~7~9");
+assert(explicit);assert.equal(projectResumePositionHref(explicit),root+"/commentary/matthew/3?v=7-9#verse-number-7");
+for(const raw of ["other~section~../secrets","other~section~//evil.example","other~section~mishnah?x=1","other~matthew~0","other~matthew~1~x"])assert.equal(parseProjectResumePosition(raw),null);
+assert.equal(projectNavigationGroups({...args,pathname:"/research/resources",resumeHref:"/projects/denied/sections/mishnah"})[0].destinations[0].href,root+"/commentary/genesis/1");

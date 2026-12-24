@@ -1,3 +1,4 @@
+import { translationEditingBlockedMessage } from "../lib/project-translation-display";
 import assert from "node:assert/strict";
 import {
   EXPANSION_COLLECTIONS,
@@ -53,6 +54,12 @@ assert.equal(editableCatalogBookTranslation({work:"future-work"},{...bomRights,s
 assert.equal(editableCatalogBookTranslation({work:"future-work"},{slug:"future-work"}),false);
 assert.equal(projectTranslationEditingStatus({work:"quran"},quranRights),"read-only");
 assert.equal(projectTranslationEditingStatus({work:bom.id},bomRights),"unavailable");
+assert.equal(translationEditingBlockedMessage(projectTranslationEditingStatus({work:bom.id},bomRights),true),
+  "Translation editing is not yet available for this text. You can still add commentary.");
+assert.equal(translationEditingBlockedMessage("unavailable",false),"Translation editing is not yet available for this text.");
+assert.equal(translationEditingBlockedMessage("read-only",true),"The reference translation is read-only. You can still add commentary.");
+assert.equal(translationEditingBlockedMessage("editable",true),"Translation editing is temporarily unavailable. Reload to check the edition.");
+assert.equal(translationEditingBlockedMessage(undefined,false),"Translation editing is temporarily unavailable. Reload to check the edition.");
 assert.equal(projectTranslationEditingStatus({work:"tanakh"},undefined),"editable");
 assert.equal(projectTranslationEditingStatus({work:"nt"},undefined),"editable");
 assert.equal(projectTranslationEditingStatus({work:"future-work"},{...bomRights,slug:"future-work"}),"unavailable");

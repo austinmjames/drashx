@@ -1,7 +1,8 @@
 "use client";
 
 import { Check, ChevronLeft, ChevronRight, Dice5, Glasses, Palette, RotateCcw, Scissors, Smile, UserRound, X } from "lucide-react";
-import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useCarouselEdges } from "@/app/components/use-carousel-edges";
 import { useActionConfirmation } from "@/app/components/action-confirmation";
 import { accountButtonClass,accountSecondaryButtonClass } from "@/app/components/account-fields";
 import { CustomAvatarArt } from "@/app/components/custom-avatar-art";
@@ -37,39 +38,13 @@ function ColorChip({recipe:r,field}:{recipe:CustomAvatarRecipe;field:CustomAvata
 }
 /** Scroll controls navigate the visible options, never change the selected recipe. */
 function AvatarOptionRow({id,label,children,description}:{id:string;label:string;children:ReactNode;description?:ReactNode}){
- const row=useRef<HTMLDivElement>(null);
- const [edges,setEdges]=useState({previous:false,next:false});
- const measure=useCallback(()=>{
-  const el=row.current;
-  if(!el)return;
-  const first=el.firstElementChild,last=el.lastElementChild;
-  if(!first||!last)return;
-  const bounds=el.getBoundingClientRect(),start=first.getBoundingClientRect(),end=last.getBoundingClientRect();
-  const rtl=getComputedStyle(el).direction==="rtl";
-  const previous=rtl?start.right>bounds.right+2:start.left<bounds.left-2;
-  const next=rtl?end.left<bounds.left-2:end.right>bounds.right+2;
-  setEdges(old=>old.previous===previous&&old.next===next?old:{previous,next});
- },[]);
- useEffect(()=>{
-  const el=row.current;
-  if(!el)return;
-  const observer=new ResizeObserver(measure);
-  observer.observe(el);
-  Array.from(el.children).forEach(child=>observer.observe(child));
-  return()=>observer.disconnect();
- },[children,measure]);
- function move(forward:boolean){
-  const el=row.current;
-  if(!el||!(forward?edges.next:edges.previous))return;
-  const rtl=getComputedStyle(el).direction==="rtl";
-  el.scrollBy({left:(forward!==rtl?1:-1)*Math.max(96,el.clientWidth-24),behavior:"auto"});
- }
+ const {trackRef:row,previousRef,nextRef,edges,measure,move}=useCarouselEdges(children);
  return <div className="grid min-w-0 gap-1">
   <div className="flex min-w-0 items-center justify-between gap-1">
    <h3 id={id+"-label"} className="text-sm font-medium">{label}</h3>
-   {(edges.previous||edges.next)&&<div className="flex shrink-0 items-center">
-    <button type="button" aria-label={"Previous "+label+" options"} title={"Previous "+label+" options"} aria-controls={id} aria-disabled={!edges.previous} onClick={()=>move(false)} className="grid size-11 place-items-center rounded-full text-fg-secondary hover:bg-md-surface-high aria-disabled:opacity-40 aria-disabled:hover:bg-transparent focus-visible:outline-2 focus-visible:outline-focus-ring"><ChevronLeft aria-hidden="true" className="size-5 rtl:-scale-x-100"/></button>
-    <button type="button" aria-label={"Next "+label+" options"} title={"Next "+label+" options"} aria-controls={id} aria-disabled={!edges.next} onClick={()=>move(true)} className="grid size-11 place-items-center rounded-full text-fg-secondary hover:bg-md-surface-high aria-disabled:opacity-40 aria-disabled:hover:bg-transparent focus-visible:outline-2 focus-visible:outline-focus-ring"><ChevronRight aria-hidden="true" className="size-5 rtl:-scale-x-100"/></button>
+   {(edges.previous||edges.next)&&<div className="grid shrink-0 grid-cols-[2.75rem_2.75rem] items-center">
+    {edges.previous&&<button ref={previousRef} type="button" aria-label={"Previous "+label+" options"} title={"Previous "+label+" options"} aria-controls={id} onClick={()=>move(false)} className="col-start-1 grid size-11 place-items-center rounded-full text-fg-secondary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><ChevronLeft aria-hidden="true" className="size-5 rtl:-scale-x-100"/></button>}
+    {edges.next&&<button ref={nextRef} type="button" aria-label={"Next "+label+" options"} title={"Next "+label+" options"} aria-controls={id} onClick={()=>move(true)} className="col-start-2 grid size-11 place-items-center rounded-full text-fg-secondary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><ChevronRight aria-hidden="true" className="size-5 rtl:-scale-x-100"/></button>}
    </div>}
   </div>
   {description}
@@ -78,7 +53,7 @@ function AvatarOptionRow({id,label,children,description}:{id:string;label:string
 }
 function AvatarOptionTile({field,value,choice,active,saving,onSelect}:{field:CustomAvatarKey;value:string;choice:CustomAvatarRecipe;active:boolean;saving:boolean;onSelect:()=>void}){
  return <button type="button" aria-pressed={active} disabled={saving} onClick={onSelect}
-  className="relative inline-flex min-h-11 w-24 shrink-0 snap-start flex-col items-center justify-center gap-1 rounded-xl border border-border-subtle p-2 text-center text-xs leading-tight text-fg-secondary aria-pressed:border-md-primary aria-pressed:bg-md-secondary-container aria-pressed:text-fg-primary focus-visible:-outline-offset-2 focus-visible:outline-2 focus-visible:outline-focus-ring">
+  className="relative inline-flex min-h-11 w-24 shrink-0 snap-start last:snap-end flex-col items-center justify-center gap-1 rounded-xl border border-border-subtle p-2 text-center text-xs leading-tight text-fg-secondary aria-pressed:border-md-primary aria-pressed:bg-md-secondary-container aria-pressed:text-fg-primary focus-visible:-outline-offset-2 focus-visible:outline-2 focus-visible:outline-focus-ring">
   {colorTokens[field]?<ColorChip recipe={choice} field={field}/>:<CustomAvatarArt recipe={choice} className="size-12"/>}
   <span className="wrap-anywhere">{field==="badge"?(value==="name-badge"?"On":"Off"):customAvatarLabel(value,field)}</span>
   {active&&<span className="absolute end-1 top-1 grid size-4 place-items-center rounded-full bg-md-primary text-md-on-primary"><Check className="size-3" aria-hidden="true"/></span>}

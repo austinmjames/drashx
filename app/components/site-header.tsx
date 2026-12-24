@@ -44,7 +44,7 @@ export async function SiteHeader() {
             </GuardedWorkspaceLink>
             <MobileNavigation placement="project-header" naming={account.readerNaming} signedIn={account.signedIn} chapters={chapters} numberingByProject={numberingByProject} />
             <ReaderHeaderOptions />
-            {account.signedIn && <MobileHeaderActions />}
+            {account.signedIn && <MobileHeaderActions chapters={chapters} />}
             <div data-site-only-navigation className="hidden md:block">
               {account.signedIn ? <ProfileMenu fullName={account.fullName} email={account.email} />
               : <Link href="/login" aria-label="Log in" title="Log in" className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring">
