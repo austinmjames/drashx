@@ -227,7 +227,8 @@ export function CommentaryOrder({ items, verse, targetReference, canEdit, canAdd
   </OrderContext.Provider>;
 }
 
-export function CommentaryMoveButtons({ id }: { id: number }) {
+/** On the card, or as rows in its options menu. The tablet panel is too narrow for both a name and these buttons. */
+export function CommentaryMoveButtons({ id, menu, className = "" }: { id: number; menu?: { className: string; onMove: () => void }; className?: string }) {
   const order = useContext(OrderContext);
   if (!order) return null;
   const index = order.ids.indexOf(id);
@@ -237,7 +238,7 @@ export function CommentaryMoveButtons({ id }: { id: number }) {
     const boundary = order.ids[index + step] === undefined;
     return <button key={step} type="button" title={label} aria-label={label} data-commentary-move={step}
       disabled={boundary} aria-disabled={boundary || order.saving}
-      className="inline-flex size-11 items-center justify-center rounded-full text-fg-secondary-elevated hover:enabled:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring aria-disabled:opacity-40"
-      onClick={() => order.move(id, step)}><Icon aria-hidden="true" className="size-4" /></button>;
+      className={menu ? `${menu.className} disabled:opacity-40` : `inline-flex size-11 items-center justify-center rounded-full text-fg-secondary-elevated hover:enabled:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring aria-disabled:opacity-40 ${className}`}
+      onClick={() => { menu?.onMove(); order.move(id, step); }}><Icon aria-hidden="true" className="size-4" />{menu && (step === -1 ? "Move up" : "Move down")}</button>;
   });
 }

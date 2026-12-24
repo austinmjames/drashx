@@ -175,10 +175,10 @@ function FootnoteMarker({ anchor, number }: { anchor: string; number: number }) 
 }
 
 function Avatar({ id, me, initials, name, style, username }: { id: string; me: string; initials?: string; name?:string; style?:AvatarSelection; username?:string }) {
-  return <div className={commentaryAuthorClass}>
+  return <div className={`${commentaryAuthorClass} min-w-0`}>
     {style?<ProfileAvatar style={style}/>:initials ? <ProfileInitials initials={initials} /> :
       <span className="inline-flex size-8 items-center justify-center rounded-full bg-surface-elevated"><UserRound className="size-4" aria-hidden="true" /></span>}
-    <IdentityCardTrigger username={username} className="wrap-anywhere">{name??(id === me ? "You" : "Project collaborator")}</IdentityCardTrigger>
+    <IdentityCardTrigger username={username} className="min-w-0"><span dir="auto" className="block min-w-0 truncate">{name??(id === me ? "You" : "Project collaborator")}</span></IdentityCardTrigger>
   </div>;
 }
 

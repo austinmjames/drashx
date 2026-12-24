@@ -83,11 +83,12 @@ export function CommentaryCard({ id, orderId, avatar, heading, body, replies, de
     return () => { if (menu.open) menu.close(); };
   }, [open]);
 
+  const hasMenu = Boolean(editor || deleteAction || opinionHref || publicationHref || linkShareHref || publishedShareUrl);
   return <article id={id} data-commentary-card tabIndex={-1} className={commentaryFrameClass}>
     <header className="flex min-w-0 items-center justify-between gap-2">
       {avatar}
-      <div data-commentary-card-actions className="flex shrink-0 items-center"><CommentaryMoveButtons id={orderId} />
-      {(editor || deleteAction || opinionHref || publicationHref || linkShareHref || publishedShareUrl) && <div className="shrink-0">
+      <div data-commentary-card-actions className="flex shrink-0 items-center"><CommentaryMoveButtons id={orderId} className={hasMenu ? "md:max-lg:hidden" : ""} />
+      {hasMenu && <div className="shrink-0">
         <button ref={control} type="button" aria-label="Commentary options" title="Commentary options" aria-haspopup="dialog" aria-controls={popupId} aria-expanded={open}
           className="inline-flex size-11 items-center justify-center rounded-full text-fg-secondary-elevated hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"
           onClick={() => setOpen(true)}><Ellipsis aria-hidden="true" className="size-5" /></button>
@@ -96,6 +97,7 @@ export function CommentaryCard({ id, orderId, avatar, heading, body, replies, de
           onCancel={event => { event.preventDefault(); closeActions(true); }}
           onClick={event => { if (event.target === event.currentTarget) closeActions(true); }}>
           <div className="grid gap-1 p-1.5">
+          <div className="hidden gap-1 md:max-lg:grid"><CommentaryMoveButtons id={orderId} menu={{ className: menuItem, onMove: () => closeActions(true) }} /></div>
           {editor && <button type="button" className={menuItem} onClick={() => { closeActions(); if (editor.adminEditConfirmed) setConfirmEdit(true); else setEditing(true); }}>
             <Pencil aria-hidden="true" className="size-4 shrink-0" /> Edit commentary
           </button>}
