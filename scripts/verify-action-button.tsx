@@ -19,6 +19,9 @@ for(const variant of ["primary","tonal","quiet","outlined"] as const){
  assert(label.includes("disabled:opacity-50")&&icon.includes("disabled:opacity-50"));
  assert(!label.includes("min-h-12"));
 }
+assert.match(actionButtonClass("tonal"),/border-border-subtle.*bg-md-dialog.*text-fg-primary/);
+assert(!actionButtonClass("tonal").includes("bg-md-secondary-container"));
+assert.match(actionButtonClass("primary"),/bg-md-primary text-md-on-primary/);
 assert.equal(accountButtonClass,actionButtonClass("primary"));assert.equal(accountSecondaryButtonClass,actionButtonClass("tonal"));
 assert(authenticationButtonClass.includes("min-h-12")&&!authenticationButtonClass.includes("min-h-11"));
 console.log("Shared AddAction button/link semantics, explicit icon names, disabled/focus targets, four semantic variants and 48px auth exception PASS");

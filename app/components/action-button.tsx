@@ -1,3 +1,4 @@
+import {neutralControlSurfaceClass} from "./neutral-pill";
 import Link from "next/link";
 import { Plus, type LucideIcon } from "lucide-react";
 import type { ComponentProps, ComponentPropsWithRef } from "react";
@@ -7,8 +8,8 @@ export type ActionVariant = "primary" | "tonal" | "quiet" | "outlined";
 const common = "inline-flex min-w-11 items-center justify-center gap-2 rounded-full text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring disabled:cursor-not-allowed disabled:opacity-50";
 const variants: Record<ActionVariant,string> = {
   primary: "bg-md-primary text-md-on-primary hover:bg-md-primary-hover",
-  tonal: "bg-md-secondary-container text-md-on-secondary-container hover:bg-md-tonal-hover",
-  quiet: "text-md-primary hover:bg-md-surface-high",
+  tonal: `${neutralControlSurfaceClass} hover:bg-md-surface-high`,
+  quiet: "text-fg-primary hover:bg-md-surface-high",
   outlined: "border border-border-control bg-surface text-fg-primary hover:bg-md-surface-high",
 };
 

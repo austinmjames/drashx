@@ -1,3 +1,4 @@
+import {infoPillClass} from "@/app/components/neutral-pill";
 import {decodeContributionTotals} from "@/lib/profile-portfolio";
 import {profileSectionVisibilityColumns,profileSectionVisibilityFields,emptyProfileSectionVisibility,readProfileSectionVisibility} from "@/lib/profile-section-visibility";
 import {safePrivateCount} from "@/lib/profile-follow";
@@ -113,7 +114,7 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
             <PageBackLink href="/profile/view" label="Back to Profile" />
             <h1 className="text-2xl font-semibold">Profile</h1>
           </div>
-          {snapshot && <span className="inline-flex items-center gap-1.5 rounded-full bg-md-secondary-container px-2.5 py-1 text-xs font-medium text-md-on-secondary-container">
+          {snapshot && <span className={infoPillClass}>
             {published ? <Globe2 aria-hidden="true" className="size-3.5" /> : <LockKeyhole aria-hidden="true" className="size-3.5" />}
             {published ? "Public" : "Not published"}
           </span>}

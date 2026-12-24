@@ -1,8 +1,9 @@
+import {infoPillClass} from "@/app/components/neutral-pill";
 import type {LanguageAvailability} from "@/lib/language-availability";
 export function LanguageAvailabilityBadge({availability}:{availability:LanguageAvailability|null}){
  if(!availability)return null;
- if(availability.badge)return <span title={availability.badge.label} className="inline-flex shrink-0 items-center rounded-full bg-md-secondary-container px-2 py-0.5 text-xs font-medium text-md-on-secondary-container"><span aria-hidden="true">{availability.badge.text}</span><span className="sr-only">{availability.badge.label}</span></span>;
- if(availability.english==="partial")return <span className="inline-flex shrink-0 rounded-full bg-md-surface-high px-2 py-0.5 text-xs text-fg-secondary">English partial</span>;
+ if(availability.badge)return <span title={availability.badge.label} className={`${infoPillClass} shrink-0`}><span aria-hidden="true">{availability.badge.text}</span><span className="sr-only">{availability.badge.label}</span></span>;
+ if(availability.english==="partial")return <span className={`${infoPillClass} shrink-0`}>English partial</span>;
  return null;
 }
 export function LanguageAvailabilityDetails({availability}:{availability:LanguageAvailability|null}){

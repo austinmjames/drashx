@@ -1,3 +1,5 @@
+import {infoPillClass} from "@/app/components/neutral-pill";
+import {actionButtonClass} from "@/app/components/action-button";
 import {IdentityCardTrigger} from "@/app/components/identity-card-provider";
 import Image from "next/image";
 import {ProfileAvatar} from "@/app/components/profile-avatar";
@@ -7,7 +9,7 @@ import { httpsProfileUrl, interestLabels, type profilePreview } from "@/lib/publ
 import { languageLabel } from "@/lib/profile-options";
 
 type Preview = ReturnType<typeof profilePreview>;
-const profileLink = "inline-flex min-h-11 min-w-0 max-w-full items-center gap-2 rounded-full bg-md-secondary-container px-3 py-2 text-sm font-medium text-md-on-secondary-container hover:bg-md-tonal-hover focus-visible:outline-2 focus-visible:outline-focus-ring";
+const profileLink = `${actionButtonClass("tonal")} min-w-0 max-w-full`;
 
 export function ProfileCard({preview, publicHeading=false,privateHeading=false,localImage}: {preview:Preview; publicHeading?:boolean;privateHeading?:boolean;localImage?:string|null}) {
   const author=httpsProfileUrl(preview.authorUrl), organization=httpsProfileUrl(preview.organizationUrl), bookstore=bookstoreLink(preview.bookstoreUrl);
@@ -55,7 +57,7 @@ export function ProfileCard({preview, publicHeading=false,privateHeading=false,l
     </div>}
     {interests.length>0&&<section className="grid min-w-0 gap-2 border-t border-border-subtle pt-3">
       <SectionHeading className="text-sm font-semibold">Areas of interest</SectionHeading>
-      <ul className="flex min-w-0 flex-wrap gap-2">{interests.map(key=><li key={key} className="max-w-full rounded-full bg-md-secondary-container px-2.5 py-1 text-sm text-md-on-secondary-container">{interestLabels[key]}</li>)}</ul>
+      <ul className="flex min-w-0 flex-wrap gap-2">{interests.map(key=><li key={key} data-info-pill="interest" className={infoPillClass}>{interestLabels[key]}</li>)}</ul>
     </section>}
     {preview.projects.length>0&&<section className="grid min-w-0 gap-2 border-t border-border-subtle pt-3">
       <SectionHeading className="flex items-center gap-2 text-sm font-semibold"><BookOpen aria-hidden="true" className="size-4 shrink-0" /> Selected projects</SectionHeading>

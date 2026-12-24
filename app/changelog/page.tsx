@@ -1,3 +1,4 @@
+import {infoPillClass} from "@/app/components/neutral-pill";
 import Link from "next/link";
 import { BookOpen, Rss, ScrollText } from "lucide-react";
 import { InformationPageHeading, informationLinkClass } from "@/app/components/information-page-heading";
@@ -33,7 +34,7 @@ export default function ChangelogPage() {
           <li key={release.version}>
             <article aria-labelledby={release.version} className="grid gap-3 rounded-3xl bg-md-surface-container p-5 sm:p-7">
               <p className="flex flex-wrap items-center gap-3 text-sm text-fg-secondary">
-                <span className="rounded-full bg-md-secondary-container px-3 py-1 font-semibold text-md-on-secondary-container">{release.version}</span>
+                <span className={infoPillClass}>{release.version}</span>
                 <time dateTime={"publishedAt" in release ? release.publishedAt : release.date}>{release.displayDate}</time>
               </p>
               <h2 id={release.version} className="text-2xl font-semibold">{release.title}</h2>

@@ -18,7 +18,7 @@ const exp=Math.floor(Date.now()/1000)+3600;
 const session="base64-"+enc({access_token:[enc({alg:"HS256"}),enc({sub:actor,exp}),"fixture"].join("."),refresh_token:"fixture",expires_at:exp,user});
 const legacy=documentBySlug("privacy"),current={...legacy,version:notice.version,publishedAt:notice.publishedAt,title:notice.title,sections:legacy.sections.map(x=>x.heading==="Cookies and analytics"?{...x,paragraphs:["A Supabase cookie is necessary to keep you signed in.",disclosure]}:x)};
 const legal=[{slug:"privacy",version:notice.version,published_at:notice.publishedAt,title:notice.title,body:documentBody(current),requires_acceptance:true}];
-const profile={public_name:"Fixture Author",handle:"fixture-author",bio:"Public biography",status:"",image_data:null,author_url:"",organization_name:"",organization_url:"",religion:"",denomination:"",project_titles:[],interests:[],primary_language:""};
+const profile={public_name:"Fixture Author",handle:"fixture-author",bio:"Public biography",status:"",image_data:null,author_url:"",organization_name:"",organization_url:"",religion:"",denomination:"",project_titles:[],interests:["history","peshat","interfaith","textual-criticism","ethics"],primary_language:""};
 const person={handle:"fixture-person",public_name:"Recommended Person"};
 const project={public_id:publicId,title:"Recommended Project"};
 let following=false,projectFollowing=false,blocked=false,blockWrites=0,enabled=true;
@@ -65,6 +65,13 @@ try {
    const main=p.getByRole("main"),aside=main.getByRole("complementary",{name:"Recommendations"});
    const profileCard=main.getByRole("article",{name:"Public profile"});
    await aside.getByText("Recommended Person").waitFor();await profileCard.waitFor();
+   const pills=profileCard.locator('[data-info-pill="interest"]');
+   assert.equal(await pills.count(),5);
+   for (const pill of await pills.all()) {
+    const neutral=await pill.evaluate(el=>{const css=getComputedStyle(el);const probe=document.createElement("span");probe.className="bg-md-dialog text-fg-primary border-border-subtle border";document.body.append(probe);const p=getComputedStyle(probe);const valid=css.backgroundColor===p.backgroundColor&&css.color===p.color&&css.borderTopColor===p.borderTopColor&&parseFloat(css.borderTopWidth)>0;probe.remove();return valid;});
+    assert(neutral,"Passive profile interests use neutral loader surface");
+   }
+
    if(identityEnabled){
     const trigger=aside.getByRole("button",{name:"Open profile card for @fixture-person"});
     await trigger.waitFor();if(width<768)await trigger.tap();else await trigger.press("Enter");

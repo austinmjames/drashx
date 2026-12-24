@@ -1,3 +1,4 @@
+import {infoPillClass} from "@/app/components/neutral-pill";
 import { ArrowRight, BookOpen, ChevronDown, FilePenLine, FolderPlus, Layers3 } from "lucide-react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -93,7 +94,7 @@ function MarketingHome() {
       <section aria-labelledby="drashx-hero" className="py-10 sm:py-14 lg:py-20">
         <div className={`${shell}`}>
           <div className="mx-auto max-w-2xl text-center">
-            <p className="mb-4 inline-flex min-h-8 max-w-full items-center gap-2 rounded-full bg-md-secondary-container px-3 py-1 text-sm font-medium text-md-on-secondary-container">
+            <p className={`mb-4 ${infoPillClass}`}>
               <Layers3 aria-hidden="true" className="size-4 shrink-0" /> For biblical authors and translators
             </p>
             <h1 id="drashx-hero" className={heroHeadingClass}>
