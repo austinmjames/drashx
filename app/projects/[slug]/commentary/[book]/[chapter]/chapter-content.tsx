@@ -1,3 +1,4 @@
+import { translationEditingBlockedMessage } from "@/lib/project-translation-display";
 import { FootnoteText } from "@/app/components/footnote-text";
 import {namedComparisonChoice,namedComparisonCells} from "@/lib/named-translation-comparison";
 import {readProjectTranslationFamilies} from "@/lib/project-translation-families-server";
@@ -419,7 +420,7 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
         targetReference={targetReference} label={`Edit translation for ${targetReference}`}>
         {translation}
       </StudioEditor> : translation}
-      {catalog.work !== "quran" && access.allows("edit_translation")&&(namedEditingBlocked||(namedEdition&&!translationRevision))&&<p className="text-xs text-fg-secondary">Translation editing is temporarily unavailable. Reload to check the edition.</p>}
+      {catalog.work !== "quran" && access.allows("edit_translation")&&(namedEditingBlocked||(namedEdition&&!translationRevision))&&<p className="text-xs text-fg-secondary">{translationEditingBlockedMessage(loaded.translationEditing,access.allows("add_commentary"))}</p>}
       <Footnotes notes={notes} anchor={verse.osisId} />
     </div>;
   }

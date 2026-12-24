@@ -3,7 +3,7 @@
 import { ChevronDown, Ellipsis, FolderPlus, LayoutList, Mail, X } from "lucide-react";
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
-import { PROJECT_READER_SELECTION, projectCreationHref, projectPassageHref, type ReaderProject } from "@/lib/project-passage";
+import { PROJECT_READER_SELECTION, PROJECT_RESUME_CHANGED, parseProjectResumePosition, projectResumePositionHref, projectCreationHref, projectPassageHref, type ReaderProject } from "@/lib/project-passage";
 import {parseSectionTarget,sectionProjectHref} from "@/lib/project-section-translation";
 import { reviewHref } from "@/lib/personal-review";
 import { parseVerseQuery } from "@/lib/reader-types";
@@ -15,11 +15,16 @@ export function readWorkspaceStorage(key:string){try{return localStorage.getItem
 export function writeWorkspaceStorage(key:string,value:string){if(readWorkspaceStorage(key)===value)return;memoryStorage.set(key,value);try{localStorage.setItem(key,value);}catch{/* optional */}window.dispatchEvent(new Event("dx-workspace-rail"));}
 export function subscribeWorkspaceStorage(listener:()=>void){window.addEventListener("dx-workspace-rail",listener);window.addEventListener("storage",listener);return()=>{window.removeEventListener("dx-workspace-rail",listener);window.removeEventListener("storage",listener);};}
 export const emptyWorkspaceStorage=()=>"";
+function subscribeProjectResume(listener:()=>void){window.addEventListener(PROJECT_RESUME_CHANGED,listener);return()=>window.removeEventListener(PROJECT_RESUME_CHANGED,listener);}
+function readProjectResume(storageKey:string){
+ const prefix=storageKey.replace(/:rail$/,"")+"=";
+ return document.cookie.split("; ").find(item=>item.startsWith(prefix))?.slice(prefix.length)??"";
+}
 const subscribeHydration=()=>()=>{};
 const hydrated=()=>true,serverHydrated=()=>false;
 
 export type ContextProps={projects:readonly ReaderProject[];resumeSlug:string|null;resumeHref:string|null;storageKey:string;initialPath:string;invitationCount?:number};
-export function useWorkspaceProject({projects,resumeSlug,storageKey,initialPath}:ContextProps){
+export function useWorkspaceProject({projects,resumeSlug,resumeHref,storageKey,initialPath}:ContextProps){
  const live=usePathname(),query=useSearchParams(),ready=useSyncExternalStore(subscribeHydration,hydrated,serverHydrated);
  const pathname=ready?(live??initialPath):initialPath;
  const stored=useSyncExternalStore(subscribeWorkspaceStorage,()=>readWorkspaceStorage(storageKey+":project"),emptyWorkspaceStorage);
@@ -27,7 +32,11 @@ export function useWorkspaceProject({projects,resumeSlug,storageKey,initialPath}
  const routeProject=projects.find(p=>p.slug===reviewProject||pathname===`/projects/${encodeURIComponent(p.slug)}`||pathname.startsWith(`/projects/${encodeURIComponent(p.slug)}/`));
  const selected=routeProject??projects.find(p=>p.slug===stored)??projects.find(p=>p.slug===resumeSlug)??projects[0];
  useEffect(()=>{if(routeProject)writeWorkspaceStorage(storageKey+":project",routeProject.slug);},[routeProject,storageKey]);
- return {pathname,selected,ready};
+ const rawResume=useSyncExternalStore(subscribeProjectResume,()=>readProjectResume(storageKey),emptyWorkspaceStorage);
+ const position=parseProjectResumePosition(rawResume);
+ const activeResumeHref=position&&selected?.slug===position.project?projectResumePositionHref(position):
+   selected?.slug===resumeSlug?resumeHref??selected?.sectionStartHref??null:selected?.sectionStartHref??null;
+ return {pathname,selected,ready,activeResumeHref};
 }
 type Passage={book:string;chapter:number;verse?:number};
 type Selection=Passage&{pathname:string;requested:string|null};

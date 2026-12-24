@@ -1011,6 +1011,11 @@ export function hashProjectIconId(seed: string): string {
   return (hash >>> 0).toString(36);
 }
 
+// Keep the builder range aligned with the persisted SQL constraint.
+export const PROJECT_ICON_SCALE_MIN=0.7;
+export const PROJECT_ICON_SCALE_MAX=1.25;
+export const PROJECT_ICON_SCALE_STEP=0.05;
+
 /**
  * Lightweight runtime check for JSON import and DB deserialization.
  */
@@ -1029,7 +1034,7 @@ export function parseProjectIconConfig(raw: unknown): ProjectIconConfig | null {
       (typeof obj.overlayMode!=="string"||!["emblem","monogram","hybrid"].includes(obj.overlayMode)) ||
       ![400,500,600,700,800].includes(obj.fontWeight as number) ||
       (typeof obj.tracking!=="string"||!["tight","normal","wide","editorial"].includes(obj.tracking)) ||
-      typeof obj.emblemScale!=="number" || !Number.isFinite(obj.emblemScale) || obj.emblemScale < 0.7 || obj.emblemScale > 1.25) return null;
+      typeof obj.emblemScale!=="number" || !Number.isFinite(obj.emblemScale) || obj.emblemScale < PROJECT_ICON_SCALE_MIN || obj.emblemScale > PROJECT_ICON_SCALE_MAX) return null;
   const validText=(x:unknown):x is string=>typeof x==="string" && [...x].length<=16 && x.length<=32 && !/[\p{Cc}\p{Cs}\u061c\u200b\u200e\u200f\u202a-\u202e\u2060-\u206f\ufeff]/u.test(x);
   if(!validText(obj.monogramText)||!validText(obj.badgeText))return null;
   if(obj.customForeground!==undefined&&(typeof obj.customForeground!=="string"||!/^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/.test(obj.customForeground)))return null;

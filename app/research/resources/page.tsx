@@ -3,7 +3,8 @@ import type {Metadata} from "next";
 import {Suspense} from "react";
 import {loadDailyVerseReligion} from "@/lib/daily-verse-preference";
 import Link from "next/link";
-import {CalendarDays,ChevronRight,Download,Hash,LibraryBig,Map,MapPin} from "lucide-react";
+import {ChevronRight,Download,Hash,LibraryBig,Map,MapPin} from "lucide-react";
+import {DailyVerseResourceRow} from "./daily-verse-resource";
 import {InformationPageHeading} from "@/app/components/information-page-heading";
 
 export const metadata:Metadata={title:"Research resources · DrashX",robots:{index:false,follow:false}};
@@ -19,8 +20,9 @@ const groups=[
 ] as const;
 const row="flex min-h-12 min-w-0 items-center gap-3 rounded-xl p-3 text-start hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring";
 async function DailyVerseResource(){
- if(!await loadDailyVerseReligion())return null;
- return <li><Link href="/browse/verse-of-the-day" prefetch={false} className={row}><CalendarDays aria-hidden="true" className="size-5 shrink-0 text-md-primary"/><span className="grid min-w-0 flex-1 gap-0.5"><span className="font-medium">Verse of the day</span><span className="text-xs text-fg-secondary">Read and share a daily passage from your selected tradition.</span></span><ChevronRight aria-hidden="true" className="size-4 shrink-0 text-fg-secondary rtl:rotate-180"/></Link></li>;
+ // Keep the server-authorized personalized row absent through hydration;
+ // the static offline row and list geometry remain available immediately.
+ return <DailyVerseResourceRow eligible={!!await loadDailyVerseReligion()}/>;
 }
 export default function ResourcesPage(){
  return <main className="mx-auto flex w-full min-w-0 max-w-3xl flex-1 flex-col gap-4 px-4 py-5 sm:px-6">

@@ -132,6 +132,13 @@ try{
   const verse=page.locator("article[id='1Ne.1.1']");
   await verse.waitFor();
   assert.match(await verse.innerText(),/goodly parents/i);
+  assert.equal(await verse.getByRole("button",{name:/Edit translation/}).count(),0);
+  assert.equal(await page.getByText("Translation editing is temporarily unavailable. Reload to check the edition.",{exact:true}).count(),0);
+  if(actor===jewish) {
+    await verse.getByText("Translation editing is not yet available for this text. You can still add commentary.",{exact:true}).waitFor();
+  } else {
+    assert.equal(await verse.getByText("Translation editing is not yet available for this text. You can still add commentary.",{exact:true}).count(),0);
+  }
   const open=verse.getByRole("button",{name:/Open commentary for 1 Nephi 1:1/});
   await open.click();
   const noteText="Synthetic BOM QA note — editable commentary only";

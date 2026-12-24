@@ -293,14 +293,14 @@ export function ChapterArticleActions({ chapter, label }: { chapter: string; lab
   const listLabel = `Articles for ${label}`;
   const addLabel = `Add article to ${label}`;
   return <div className="ms-auto flex shrink-0 items-center">
-    {addHref && <GuardedWorkspaceLink href={addHref} prefetch={false}
-      aria-label={addLabel} title={addLabel} className={`${chapterArticleAction} text-md-primary`}>
-      <FilePlus2 aria-hidden="true" className="size-5" strokeWidth={1.75} />
-    </GuardedWorkspaceLink>}
     {hasArticles && <button type="button" data-introduction-trigger={chapter}
       aria-label={listLabel} title={listLabel} onClick={() => open(chapter, "chapter")} className={`${chapterArticleAction} scroll-mt-24 text-fg-secondary`}>
       <Files aria-hidden="true" className="size-5" strokeWidth={1.75} />
     </button>}
+    {addHref && <GuardedWorkspaceLink href={addHref} prefetch={false}
+      aria-label={addLabel} title={addLabel} className={`${chapterArticleAction} text-md-primary`}>
+      <FilePlus2 aria-hidden="true" className="size-5" strokeWidth={1.75} />
+    </GuardedWorkspaceLink>}
   </div>;
 }
 

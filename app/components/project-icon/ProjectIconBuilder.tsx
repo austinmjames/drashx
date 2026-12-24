@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useCallback, useMemo, useRef, useState } from "react";
+import React, { useCallback, useId, useMemo, useRef, useState } from "react";
+import { useCarouselEdges } from "../use-carousel-edges";
 import {
   DEFAULT_PROJECT_ICON_CONFIG,
   PROJECT_ICON_ACCENTS,
@@ -11,6 +12,9 @@ import {
   PROJECT_ICON_PALETTES,
   PROJECT_ICON_PRESETS,
   PROJECT_ICON_TEXTURES,
+  PROJECT_ICON_SCALE_MIN,
+  PROJECT_ICON_SCALE_MAX,
+  PROJECT_ICON_SCALE_STEP,
   createRandomProjectIconConfig,
   getPaletteById,
   parseProjectIconConfig,
@@ -304,50 +308,48 @@ function HorizontalCarousel({
   ariaLabel: string;
   children: React.ReactNode;
 }) {
-  const trackRef = useRef<HTMLDivElement | null>(null);
-
-  const scrollByAmount = (delta: number) => {
-    trackRef.current?.scrollBy({ left: delta, behavior: "smooth" });
-  };
-
+  const {trackRef,previousRef,nextRef,edges,measure,move}=useCarouselEdges(children);
+  const id=useId();
   return (
     <div className="group relative">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 left-0 z-10 w-6 bg-gradient-to-r from-surface to-transparent"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 right-0 z-10 w-6 bg-gradient-to-l from-surface to-transparent"
-      />
+      {edges.previous&&<>
+      <div aria-hidden="true" data-carousel-fade="previous" className="pointer-events-none absolute inset-y-0 start-0 z-10 w-6 bg-gradient-to-r from-surface to-transparent rtl:bg-gradient-to-l"/>
       <button
         type="button"
-        aria-label={`Scroll ${ariaLabel} left`}
-        onClick={() => scrollByAmount(-260)}
-        className="absolute left-1 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-border-subtle bg-md-surface-container text-fg-secondary shadow-sm backdrop-blur transition hover:bg-md-surface-container focus-visible:outline-2 focus-visible:outline-focus-ring "
+        ref={previousRef}
+        aria-label={`Previous ${ariaLabel} options`}
+        aria-controls={id}
+        onClick={()=>move(false)}
+        className="absolute start-1 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-border-subtle bg-md-surface-container text-fg-secondary shadow-sm backdrop-blur transition hover:bg-md-surface-container focus-visible:outline-2 focus-visible:outline-focus-ring "
       >
-        <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+        <svg viewBox="0 0 24 24" aria-hidden="true" className="h-4 w-4 rtl:-scale-x-100" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
           <path d="M15 18l-6-6 6-6" />
         </svg>
-      </button>
+      </button></>}
       <div
         ref={trackRef}
+        id={id}
+        onScroll={measure}
         role="listbox"
         aria-label={ariaLabel}
-        className="flex flex-nowrap gap-3 overflow-x-auto scroll-smooth px-1 pb-2 pt-1 snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="flex flex-nowrap gap-3 overflow-x-auto scroll-smooth motion-reduce:scroll-auto px-1 pb-2 pt-1 snap-x snap-mandatory [&>*:last-child]:snap-end [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {children}
       </div>
+      {edges.next&&<>
+      <div aria-hidden="true" data-carousel-fade="next" className="pointer-events-none absolute inset-y-0 end-0 z-10 w-6 bg-gradient-to-l from-surface to-transparent rtl:bg-gradient-to-r"/>
       <button
         type="button"
-        aria-label={`Scroll ${ariaLabel} right`}
-        onClick={() => scrollByAmount(260)}
-        className="absolute right-1 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-border-subtle bg-md-surface-container text-fg-secondary shadow-sm backdrop-blur transition hover:bg-md-surface-container focus-visible:outline-2 focus-visible:outline-focus-ring "
+        ref={nextRef}
+        aria-label={`Next ${ariaLabel} options`}
+        aria-controls={id}
+        onClick={()=>move(true)}
+        className="absolute end-1 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-border-subtle bg-md-surface-container text-fg-secondary shadow-sm backdrop-blur transition hover:bg-md-surface-container focus-visible:outline-2 focus-visible:outline-focus-ring "
       >
-        <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+        <svg viewBox="0 0 24 24" aria-hidden="true" className="h-4 w-4 rtl:-scale-x-100" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
           <path d="M9 18l6-6-6-6" />
         </svg>
-      </button>
+      </button></>}
     </div>
   );
 }
@@ -1252,12 +1254,15 @@ export const ProjectIconBuilder: React.FC<ProjectIconBuilderProps> = ({
                 <span className="text-[11px] font-bold uppercase tracking-wider" style={{ color: "var(--text-secondary)" }}>Scale</span>
                 <input
                   type="range"
-                  min={0.65}
-                  max={1.35}
-                  step={0.05}
+                  min={PROJECT_ICON_SCALE_MIN}
+                  max={PROJECT_ICON_SCALE_MAX}
+                  step={PROJECT_ICON_SCALE_STEP}
                   aria-label="Logo scale"
                   value={config.emblemScale}
-                  onChange={(e) => update({ emblemScale: Number(e.target.value) })}
+                  onChange={(e) => {
+                    const scale=e.currentTarget.valueAsNumber;
+                    if(Number.isFinite(scale))update({emblemScale:Math.min(PROJECT_ICON_SCALE_MAX,Math.max(PROJECT_ICON_SCALE_MIN,Number(scale.toFixed(2))))});
+                  }}
                   className="flex-1 accent-md-primary"
                 />
                 <span className="w-10 text-right text-xs font-semibold tabular-nums" style={{ color: "var(--text-secondary)" }}>

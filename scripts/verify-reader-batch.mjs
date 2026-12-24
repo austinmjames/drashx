@@ -101,7 +101,9 @@ try {
     const header = page.locator("header").first();
     const search = header.getByRole("combobox", { name: "Jump to a passage" });
     const projectMenu = page.getByRole("button", { name: /Project menu/ }).filter({visible:true});
-    const books = header.getByRole("button", { name: "Browse books and chapters" });
+    const sticky = page.locator("[data-reader-sticky-header]");
+    const books = sticky.getByRole("button", { name: "Choose chapter: 1" });
+    assert.equal(await sticky.getByRole("link",{name:/Add article to/}).count(),id===viewer?0:1);
     for (const button of [projectMenu, books]) {
       const box = await button.boundingBox();
       assert.ok(box.width >= 44 && box.height >= 44, JSON.stringify(box));

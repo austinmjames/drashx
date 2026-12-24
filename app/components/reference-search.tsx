@@ -62,7 +62,7 @@ export function ReferenceSearch({ chapters, numberingByProject, naming = "neutra
   const [cursor, setCursor] = useState(-1);
   const [browse, setBrowse] = useState<(BrowsePosition & { pathname: string }) | null>(null);
   const [remote, setRemote] = useState<{ key: string; results: SearchHit[]; failed?: boolean } | null>(null);
-  const navigation = browse?.pathname === pathname ? browse : null;
+  const navigation = !route && browse?.pathname === pathname ? browse : null;
   const text = query.trim();
   const {query: term, type: effectiveType, peopleShortcut} = resolveSearchQuery(text,type);
   const strong=effectiveType==="all"||effectiveType==="verse" ? normalizeStrongId(text) : null;
@@ -250,7 +250,7 @@ export function ReferenceSearch({ chapters, numberingByProject, naming = "neutra
           <button type="submit" tabIndex={-1} className="sr-only">Submit search</button>
           {label && <span className="sr-only" id={`${id}-location`}>Current passage: {label}</span>}
         </div>
-        <div className="group/library relative hidden shrink-0 md:flex">
+        {!route && <div className="group/library relative hidden shrink-0 md:flex">
           <button ref={trigger} type="button" className={`${choice} inline-flex min-w-11 items-center justify-center`}
             aria-label="Browse books and chapters" aria-haspopup="dialog" aria-expanded={!!navigation}
             aria-controls={navigation ? `${id}-browser` : undefined}
@@ -258,7 +258,7 @@ export function ReferenceSearch({ chapters, numberingByProject, naming = "neutra
             <BookOpen aria-hidden="true" className="size-4"/>
           </button>
           {!navigation && <span aria-hidden="true" className="pointer-events-none absolute end-0 top-full z-40 mt-2 hidden whitespace-nowrap rounded-lg bg-md-dialog px-2 py-1 text-xs text-fg-primary shadow-md ring-1 ring-border-subtle group-hover/library:block group-has-[:focus-visible]/library:block">Browse books and chapters</span>}
-        </div>
+        </div>}
       </div>
       {typeOpen && <div ref={typeMenu} id={`${id}-types`} role="menu" aria-label="Search type"
         className={`${panelSurface} grid w-48 max-w-full gap-0.5`}

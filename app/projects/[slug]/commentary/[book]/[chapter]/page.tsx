@@ -26,7 +26,7 @@ async function ProjectCommentary({params,searchParams}:{params:Promise<Commentar
   const requestedReply=requestedCommentary?validReviewId(query.reply):null;
   const reviewReturn=requestedReply?scopedReviewReturn(query.reviewReturn,route.slug,requestedReply,"commentary"):undefined;
   return <main className="flex w-full min-w-0 flex-1 flex-col">
-    <RememberProject cookie={data.cookie} project={route.slug} book={data.chapter.slug} chapter={data.chapter.chapter} verse={data.selection?.verse} continuous/>
+    <RememberProject cookie={data.cookie} project={route.slug} book={data.chapter.slug} chapter={data.chapter.chapter} verse={data.selection?.verse} end={data.highlight?.end} continuous/>
     {query.created === "1" ? <RedirectSuccessToast message="Project created." parameter="created" /> : null}
     {data.notice&&<div className="mx-auto w-full max-w-7xl px-4 py-2"><StatusNotice tone={query.error?"error":"warning"}>{data.notice}</StatusNotice></div>}
     <LiveCommentaryOrder key={data.projectId} projectId={data.projectId}>

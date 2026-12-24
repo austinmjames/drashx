@@ -8,8 +8,12 @@ try {
   for (const width of [320,390,768,1280]) {
     const page=await browser.newPage({viewport:{width,height:850},hasTouch:width<768,isMobile:width<768,reducedMotion:"reduce",colorScheme:width===390?"dark":"light"});
     await page.goto(base+"/read/genesis/1");
-    const first=page.locator('[data-reader-key="genesis:1"] [data-reader-sticky-header]');
+    const first=page.locator('[data-reader-sticky-header][data-reader-header-key="genesis:1"]');
     await first.waitFor();
+    assert.equal(await page.locator("[data-reader-sticky-header]").count(),1);
+    assert.equal(await page.getByRole("button",{name:"Browse books and chapters",exact:true}).count(),0);
+    assert.equal(await first.evaluate(el=>getComputedStyle(el).backgroundColor===getComputedStyle(document.body).backgroundColor),true);
+    const persistentOptions=await first.getByRole("button",{name:"Reader options",exact:true}).elementHandle();
     await page.waitForFunction(()=>Boolean(getComputedStyle(document.documentElement).getPropertyValue("--site-header-height")));
     assert.equal(await page.locator('header[data-workspace-route="true"] [data-site-only-navigation]:visible').count(),0);
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
@@ -42,27 +46,30 @@ try {
     // Header remains fixed during in-chapter scrolling, below global nav.
     await page.locator('[id="Gen.1.12"]').evaluate(el=>el.scrollIntoView({block:"start",behavior:"instant"}));
     await page.waitForFunction(()=>{
-      const h=document.querySelector('[data-reader-key="genesis:1"] [data-reader-sticky-header]');
+      const h=document.querySelector('[data-reader-sticky-header][data-reader-header-key="genesis:1"]');
       const global=document.querySelector('header[data-workspace-route]');
       return h&&global&&Math.abs(h.getBoundingClientRect().top-global.getBoundingClientRect().bottom)<=2;
     });
     // Load next chapter by reaching last verse; the next header replaces the
     // former one and is itself sticky (no book/chapter state mismatch).
     await page.locator('[id="Gen.1.31"]').evaluate(el=>el.scrollIntoView({block:"end",behavior:"instant"}));
-    const second=page.locator('[data-reader-key="genesis:2"] [data-reader-sticky-header]');
-    await second.waitFor({timeout:30000});
+    const second=page.locator('[data-reader-sticky-header][data-reader-header-key="genesis:2"]');
+    await page.locator('[data-reader-key="genesis:2"]').waitFor({timeout:30000});
     await page.locator('[id="Gen.2.10"]').evaluate(el=>el.scrollIntoView({block:"start",behavior:"instant"}));
     await page.waitForFunction(()=>{
-      const h=document.querySelector('[data-reader-key="genesis:2"] [data-reader-sticky-header]');
+      const h=document.querySelector('[data-reader-sticky-header][data-reader-header-key="genesis:2"]');
       const global=document.querySelector('header[data-workspace-route]');
       return h&&global&&Math.abs(h.getBoundingClientRect().top-global.getBoundingClientRect().bottom)<=2;
     });
+    await second.waitFor();
     await page.waitForURL("**/read/genesis/2");
-    await page.locator('[data-reader-key="genesis:2"] [data-reader-sticky-header][data-reader-active="true"]').waitFor();
+    assert.equal(await page.locator("[data-reader-sticky-header]").count(),1);
+    assert.equal(await persistentOptions.evaluate(node=>node.isConnected && node===document.querySelector("[data-reader-sticky-header] button[aria-label=\"Reader options\"]")),true);
+    await page.locator('[data-reader-sticky-header][data-reader-header-key="genesis:2"][data-reader-active="true"]').waitFor();
     // Verse anchor clears both sticky surfaces.
     const bounds=await page.locator('[id="Gen.2.10"]').evaluate(el=>({
       top:el.getBoundingClientRect().top,
-      bottom:document.querySelector('[data-reader-key="genesis:2"] [data-reader-sticky-header]').getBoundingClientRect().bottom
+      bottom:document.querySelector('[data-reader-sticky-header][data-reader-header-key="genesis:2"]').getBoundingClientRect().bottom
     }));assert(bounds.top>=bounds.bottom-1,JSON.stringify(bounds));
     await page.locator('[id="Gen.1.15"]').evaluate(el=>el.scrollIntoView({block:"start",behavior:"instant"}));
     await page.waitForURL("**/read/genesis/1");
@@ -80,7 +87,7 @@ try {
     });
     if(width===390){
       await page.goto(base+"/read/1-nephi/1");
-      const lds=page.locator('[data-reader-key="1-nephi:1"] [data-reader-sticky-header]');
+      const lds=page.locator('[data-reader-sticky-header][data-reader-header-key="1-nephi:1"]');
       await lds.getByRole("button",{name:"Choose book: 1 Nephi"}).click();
       const books=page.getByRole("dialog",{name:"Book of Mormon",exact:true});
       await books.getByRole("button",{name:"2 Nephi",exact:true}).waitFor();

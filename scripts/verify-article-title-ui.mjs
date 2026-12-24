@@ -35,7 +35,7 @@ const fixture = createServer(async (req,res) => {
     case "projects": return send([project]);
     case "project_members": return send([{ role:"owner", project_id:6, user_id:owner }]);
     case "books": return send([{ id:1, slug:"genesis", work_id:1, osis_code:"Gen" }]);
-    case "chapters": return send([{ id:1, number:1 }]);
+    case "chapters": {const number=Number(eq("number")||1);return send([{ id:number, number }]);}
     case "move_intro_article": {
       const parts = [];
       for await (const chunk of req) parts.push(chunk);
@@ -153,11 +153,28 @@ try {
       await page.goto(chapter);
       if(width<768)await page.locator("dialog.studio-commentary-sheet [data-studio-sheet-heading]").waitFor({state:"attached"});
       const verseHeading = page.getByRole("heading", { name: "Genesis 1", exact: true }).first();
-      const add = page.getByRole("link", { name: "Add article to Genesis 1", exact: true });
+      const sticky = page.locator("[data-reader-sticky-header]");
+      const add = sticky.getByRole("link", { name: "Add article to Genesis 1", exact: true });
       await add.waitFor();
       const addBox = await add.boundingBox(), headingBox = await verseHeading.boundingBox();
       assert.ok(addBox && headingBox && addBox.width >= 44 && addBox.height >= 44);
       assert.ok(addBox.x >= headingBox.x + headingBox.width && addBox.y < headingBox.y + headingBox.height && headingBox.y < addBox.y + addBox.height);
+      const readerOptions = sticky.getByRole("button",{name:"Reader options",exact:true});
+      const readerOptionsBox=await readerOptions.boundingBox();assert.ok(readerOptionsBox&&readerOptionsBox.x>=addBox.x+addBox.width&&Math.abs(readerOptionsBox.y-addBox.y)<2);
+      await page.locator('[id="Gen.1.12"]').evaluate(el=>el.scrollIntoView({block:"start",behavior:"instant"}));
+      await page.waitForFunction(()=>{const row=document.querySelector("[data-reader-sticky-header]"),nav=document.querySelector("header[data-workspace-route]");return row&&nav&&Math.abs(row.getBoundingClientRect().top-nav.getBoundingClientRect().bottom)<=2;});
+      assert.equal(await sticky.getByRole("link",{name:"Add article to Genesis 1",exact:true}).count(),1);
+      const pinnedAdd=await add.elementHandle(),pinnedOptions=await readerOptions.elementHandle();
+      const beforeTransition=await pinnedOptions.boundingBox();
+      await page.locator('[id="Gen.1.31"]').evaluate(el=>el.scrollIntoView({block:"end",behavior:"instant"}));
+      await page.locator('[data-reader-key="genesis:2"]').waitFor({timeout:30000});
+      await page.locator('[id="Gen.2.10"]').evaluate(el=>el.scrollIntoView({block:"start",behavior:"instant"}));
+      const nextAdd=sticky.getByRole("link",{name:"Add article to Genesis 2",exact:true});await nextAdd.waitFor();
+      assert.match(await nextAdd.getAttribute("href"),/\/genesis\/2\/introductions\/new\?scope=chapter$/);
+      assert.equal(await pinnedAdd.evaluate(el=>el.isConnected&&el.getAttribute("aria-label")==="Add article to Genesis 2"),true);
+      const afterTransition=await pinnedOptions.boundingBox();assert.ok(beforeTransition&&afterTransition&&Math.abs(beforeTransition.x-afterTransition.x)<2&&Math.abs(beforeTransition.y-afterTransition.y)<2);
+      await page.locator('[id="Gen.1.12"]').evaluate(el=>el.scrollIntoView({block:"start",behavior:"instant"}));await add.waitFor();
+      await page.waitForURL(url=>url.pathname===new URL(chapter).pathname);
       assert.equal(await add.getAttribute("href"), new URL(route+"/new?scope=chapter").pathname+"?scope=chapter");
       assert.equal(await add.getAttribute("title"),"Add article to Genesis 1");
       assert.equal((await add.innerText()).trim(),"");

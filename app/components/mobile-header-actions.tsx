@@ -4,7 +4,7 @@ import { BookOpen, ChevronRight, Ellipsis, SlidersHorizontal, X } from "lucide-r
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState, type MouseEvent } from "react";
 import {useSectionDisplayOptions} from "./reader-display-options";
-import { readerLocation } from "@/lib/reader-navigation";
+import { readerLocation, type ChapterIndex } from "@/lib/reader-navigation";
 
 export type MobileHeaderAction = "books"|"reader"|"projects";
 export const MOBILE_HEADER_ACTION = "drashx-mobile-header-action";
@@ -14,7 +14,7 @@ export function restoreHeaderControlFocus(preferred:HTMLElement|null){
   target?.focus({preventScroll:true});
 }
 
-export function MobileHeaderActions(){
+export function MobileHeaderActions({chapters}: {chapters: ChapterIndex}){
   const pathname=usePathname()??"";
   const dialog=useRef<HTMLDialogElement>(null);
   const trigger=useRef<HTMLButtonElement>(null);
@@ -22,12 +22,16 @@ export function MobileHeaderActions(){
   const id=useId();
   const [opened,setOpened]=useState(false);
   const section=useSectionDisplayOptions(pathname);
-  const reader=opened&&(!!readerLocation(pathname)||!!section);
+  const location=readerLocation(pathname);
+  const hasChapterReader=!!location && chapters[location.book.slug]?.includes(location.chapter);
+  const reader=opened&&(!!location||!!section);
   useEffect(()=>{dialog.current?.close();},[pathname]);
   useEffect(()=>{const wide=matchMedia("(min-width:768px)");const resize=()=>{if(wide.matches)dialog.current?.close();};wide.addEventListener("change",resize);return()=>wide.removeEventListener("change",resize);},[]);
   function close(){dialog.current?.close();setOpened(false);trigger.current?.focus({preventScroll:true});}
   function choose(event:MouseEvent<HTMLButtonElement>){const action=event.currentTarget.dataset.headerAction;if(action!=="books"&&action!=="reader"&&action!=="projects")return;close();window.dispatchEvent(new CustomEvent<MobileHeaderAction>(MOBILE_HEADER_ACTION,{detail:action}));}
   const actions=[{action:"books" as const,label:"Browse books",icon:BookOpen},...(reader?[{action:"reader" as const,label:"Reader options",icon:SlidersHorizontal}]:[])];
+  if(hasChapterReader && opened)setOpened(false);
+  if(hasChapterReader)return null;
   return <>
     <button type="button" ref={trigger} data-mobile-header-overflow aria-label="Page options" aria-haspopup="dialog" aria-expanded={opened} aria-controls={id} className="inline-flex size-11 shrink-0 items-center justify-center rounded-full hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring md:hidden" onClick={()=>{setOpened(true);dialog.current?.showModal();heading.current?.focus({preventScroll:true});}}><Ellipsis className="size-5" aria-hidden="true"/></button>
     <dialog ref={dialog} id={id} aria-labelledby={`${id}-title`} className="fixed inset-x-0 top-auto bottom-0 m-0 mx-auto w-full max-w-lg overflow-auto rounded-t-3xl bg-md-dialog p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] text-fg-primary shadow-lg backdrop:bg-scrim/45" onClose={()=>setOpened(false)} onCancel={e=>{e.preventDefault();close();}} onClick={e=>{if(e.target===e.currentTarget){const rect=e.currentTarget.getBoundingClientRect();if(e.clientY<rect.top||e.clientX<rect.left||e.clientX>rect.right)close();}}}>

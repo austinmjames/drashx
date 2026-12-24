@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { cookies } from "next/headers";
 import { cache } from "react";
 import { parseReaderPosition, readerPositionHref } from "@/lib/reader-resume";
-import { projectPassageHref } from "@/lib/project-passage";
+import { projectPassageHref, parseProjectResumePosition, projectResumePositionHref } from "@/lib/project-passage";
 import { currentReaderProjects } from "@/lib/reader-projects";
 import { findCatalogBook } from "@/lib/scripture";
 import { currentUser } from "@/lib/supabase/server";
@@ -16,15 +16,13 @@ export const currentProjectResume = cache(async () => {
   const [{ user }, projects] = await Promise.all([currentUser(), currentReaderProjects()]);
   if (!user || !projects.length) return null;
   const raw = (await cookies()).get(projectResumeCookie(user.id))?.value ?? "";
-  const match = /^([a-z0-9-]{1,64})~([a-z0-9-]{1,64})~([1-9]\d{0,3})(?:~([1-9]\d{0,3}))?$/.exec(raw);
-  const authorized = match ? projects.find(p => p.slug === match[1]) : undefined;
-  const project = authorized ?? projects[0];
-  if (authorized && match) {
-    const book = findCatalogBook(match[2]);
-    const chapter = Number(match[3]);
-    if (book?.chapters.includes(chapter)) {
-      return { project, href: projectPassageHref(project.slug, book.slug, chapter, match[4] ? Number(match[4]) : undefined) };
-    }
+  const position=parseProjectResumePosition(raw);
+  const authorized=position?projects.find(p=>p.slug===position.project):undefined;
+  const project=authorized??projects[0];
+  if(authorized&&position) {
+    if("section" in position)return {project,href:projectResumePositionHref(position)};
+    const book=findCatalogBook(position.book);
+    if(book?.chapters.includes(position.chapter))return {project,href:projectResumePositionHref({...position,book:book.slug})};
   }
   return { project, href: project.sectionStartHref??projectPassageHref(project.slug, "genesis", 1) };
 });
@@ -45,7 +43,8 @@ export const currentReaderResumeHref = cache(async () => {
   const fallback = await currentProjectResume();
   if (fallback) {
     const url = new URL(fallback.href, "https://drashx.com");
-    const v = url.searchParams.get("v");
+    if(url.pathname.includes("/sections/"))return url.pathname;
+    const v = url.searchParams.get("v")?.split("-")[0];
     return `${url.pathname}?resume=${v ?? "0"}`;
   }
   return "/read/genesis/1?resume=0";

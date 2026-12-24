@@ -40,7 +40,7 @@ export function ProjectNavigation({ projects, resumeSlug, resumeHref, storageKey
     window.addEventListener("dx-avatar-saved",saved);
     return()=>window.removeEventListener("dx-avatar-saved",saved);
   },[avatarBase]);
-  const {pathname,selected}=useWorkspaceProject({projects,resumeSlug,resumeHref,storageKey,initialPath});
+  const {pathname,selected,activeResumeHref}=useWorkspaceProject({projects,resumeSlug,resumeHref,storageKey,initialPath});
   const query=useSearchParams(),router=useRouter();
   const slug=selected?.slug??null;
   // Keep former People/Settings bookmarks working now that their panels
@@ -71,7 +71,7 @@ export function ProjectNavigation({ projects, resumeSlug, resumeHref, storageKey
       window.removeEventListener("scroll", hide, true);
     };
   }, []);
-  const [primary,secondary] = projectNavigationGroups({slug,pathname,articlesOpen:query.has("intro"),verse:query.get("v"),canPublish:!!slug,resumeHref:slug===resumeSlug?(resumeHref??selected?.sectionStartHref??null):selected?.sectionStartHref??null,reviewAttention,communityAttention});
+  const [primary,secondary] = projectNavigationGroups({slug,pathname,articlesOpen:query.has("intro"),verse:query.get("v"),canPublish:!!slug,resumeHref:activeResumeHref,reviewAttention,communityAttention});
 
   function back(restore = true) {
     setTooltip(null);
