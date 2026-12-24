@@ -96,9 +96,11 @@ export function getFaceMetrics(shape: string): FaceMetrics {
       const hw = Math.max(15, m.neckW * 0.5);
       const xL = RIG.CX - hw, xR = RIG.CX + hw;
       const topY = 162;
-      const shY = 193;
-      const botY = 224;
-      const d = `M${xL} ${topY} L${xL} ${shY} C${xL} 201, ${xL - 8} 206, ${xL - 22} ${botY} L${xR + 22} ${botY} C${xR + 8} 206, ${xR} 201, ${xR} ${shY} L${xR} ${topY} Z`;
+      // The neck and upper chest are one continuous underlay. The garment
+      // neckline, not a second skin wedge, determines what remains visible.
+      const shY = 188;
+      const botY = 246;
+      const d = `M${xL} ${topY} L${xL} ${shY} C${xL} 192, ${xL - 8} 196, ${xL - 13} 199 C${xL - 16} 215,${xL - 20} 228,${xL - 24} ${botY} L${xR + 24} ${botY} C${xR + 20} 228,${xR + 16} 215,${xR + 13} 199 C${xR + 8} 196,${xR} 192,${xR} ${shY} L${xR} ${topY} Z`;
       const jawShadow = includeShadow
         ? `<ellipse cx="128" cy="${m.chinY - 2}" rx="${hw + 1}" ry="6.5" fill="${skinShadow}" opacity="0.16"/>`
         : '';
@@ -121,23 +123,27 @@ export function getFaceMetrics(shape: string): FaceMetrics {
       return `<g data-layer="blank-head-neck" opacity="0.96">${renderNeck(m, skinBase, skinBase, false)}<ellipse cx="${earL}" cy="${RIG.EAR_Y}" rx="8.5" ry="12.5" fill="${skinBase}"/><ellipse cx="${earR}" cy="${RIG.EAR_Y}" rx="8.5" ry="12.5" fill="${skinBase}"/><path d="${getFacePath(faceShape)}" fill="${skinBase}"/></g>`;
     }
 
-    function renderPeyot(peyot: string, fill: string, shadow: string, m: FaceMetrics): string {
+    function renderPeyot(peyot: string, fill: string, shadow: string, m: FaceMetrics, earSize='medium'): string {
       if (!peyot || peyot === 'none') return '';
-      // Root the curl inside the temple, then follow the hairline down to the ear.
-      // Starting at the widest face coordinate at forehead height made the roots float.
-      const l = 128 - m.rx + 3, r = 128 + m.rx - 3;
+      // A peyah grows at the sideburn attachment just above the upper ear, not
+      // on the forehead. Taper its root into the hairline, then grow the curl.
+      const left=128-m.rx+2,right=128+m.rx-2;
+      const rootY=earSize==='small'?111:earSize==='large'?105:108;
+      const startY=120;
       const count=peyot==='small'?2:peyot==='medium'?4:6;
+      const root=(x:number,sign:number)=>{
+        const top=x+sign*2.5;
+        return `<path data-peyot-root="tapered" d="M${top} ${rootY} Q${x+sign*2.5} ${rootY+4} ${x+sign*1.8} ${startY} Q${x} ${startY+2} ${x-sign*2.8} ${startY} Q${x-sign*.6} ${rootY+3} ${top} ${rootY}Z" fill="${fill}"/>`;
+      };
       const curl=(x:number,sign:number)=>{
-        const root=x+sign*(m.rx*.19);
-        let d=`M${root} 93 Q${x+sign*2} 103 ${x} 113`;
-        for(let i=0;i<count;i++){const y=113+i*12,amp=5-i*.34;
+        let d=`M${x} ${startY}`;
+        for(let i=0;i<count;i++){const y=startY+i*12,amp=5-i*.34;
           d+=` C${x-sign*amp} ${y+2},${x-sign*amp} ${y+8},${x} ${y+8} C${x+sign*(amp*.8)} ${y+8},${x+sign*amp*.6} ${y+2},${x-sign*amp*.22} ${y+3} Q${x-sign*amp*.8} ${y+8},${x+sign*amp*.16} ${y+12}`;}
         return d;
       };
-      const strands=curl(l,1)+' '+curl(r,-1);
-      return `<g data-layer="peyot" data-fit="temple-roots" fill="none" stroke-linecap="round"><path d="${strands}" stroke="${shadow}" stroke-width="5.3"/><path d="${strands}" stroke="${fill}" stroke-width="4"/><path d="${strands}" stroke="#fff" stroke-width=".8" opacity=".18"/></g>`;
+      const strands=curl(left,1)+' '+curl(right,-1);
+      return `<g data-layer="peyot" data-fit="temple-roots" data-root-y="${rootY}" fill="none" stroke-linecap="round">${root(left,1)}${root(right,-1)}<path d="${strands}" stroke="${shadow}" stroke-width="5.3"/><path d="${strands}" stroke="${fill}" stroke-width="4"/><path d="${strands}" stroke="#fff" stroke-width=".8" opacity=".18"/></g>`;
     }
-
 
     function getUpperHeadPath(m: FaceMetrics): string {
       const outer = Math.max(m.templeX, m.rx, m.earX - 0.5) + 1.5;
@@ -247,9 +253,11 @@ export function getFaceMetrics(shape: string): FaceMetrics {
             </g>
           </g>`;
         }
-        case 'afro':
-          inner = `<circle cx="128" cy="96" r="76" fill="${fill}"/><circle cx="62" cy="108" r="30" fill="${fill}"/><circle cx="194" cy="108" r="30" fill="${fill}"/><circle cx="76" cy="56" r="28" fill="${fill}"/><circle cx="180" cy="56" r="28" fill="${fill}"/><circle cx="128" cy="38" r="32" fill="${fill}"/><circle cx="78" cy="150" r="26" fill="${fill}"/><circle cx="178" cy="150" r="26" fill="${fill}"/><path d="M78 142 Q128 158 178 142 L176 168 Q128 180 80 168 Z" fill="${shadow}" opacity="0.22"/>`;
+        case 'afro': {
+          const curls=[[128,32,22],[105,37,20],[151,37,20],[83,53,19],[173,53,19],[69,73,18],[187,73,18],[68,97,18],[188,97,18],[74,119,17],[182,119,17],[86,137,15],[170,137,15]];
+          inner=`<g data-style="afro-back" fill="${fill}"><path d="M75 125 C60 91 77 44 104 35 Q128 20 152 35 C179 44 196 91 181 125 Q171 153 128 153 Q85 153 75 125Z"/>${curls.map(([cx,cy,r])=>`<circle cx="${cx}" cy="${cy}" r="${r}"/>`).join('')}</g>`;
           break;
+        }
         case 'braids':
           inner = `<path d="M72 106 C72 64, 96 46, 128 46 C160 46, 184 64, 184 106 L184 168 Q128 180 72 168 Z" fill="${fill}"/>
                    <g fill="${fill}" stroke="${shadow}" stroke-width="1.2">
@@ -528,8 +536,14 @@ export function getFaceMetrics(shape: string): FaceMetrics {
           </g>`;
           break;
 
-        case 'curly-short': inner = `<g fill="${fill}"><path d="M80 110 C80 74, 100 58, 128 58 C156 58, 176 74, 176 110 C168 95, 152 87, 128 87 C104 87, 88 95, 80 110 Z"/><circle cx="94" cy="76" r="11"/><circle cx="110" cy="66" r="11"/><circle cx="128" cy="63" r="11.5"/><circle cx="146" cy="66" r="11"/><circle cx="162" cy="76" r="11"/><circle cx="85" cy="91" r="9.5"/><circle cx="171" cy="91" r="9.5"/><circle cx="102" cy="81" r="9.5" fill="${highlight}" opacity="0.22"/><circle cx="138" cy="79" r="9.5" fill="${highlight}" opacity="0.22"/></g>`; break;
-        case 'afro': inner = `<g fill="${fill}"><path d="M77 110 C77 66, 98 48, 128 48 C158 48, 179 66, 179 110 C170 93, 152 85, 128 85 C104 85, 86 93, 77 110 Z"/><circle cx="108" cy="48" r="16" fill="${highlight}" opacity="0.16"/><circle cx="148" cy="48" r="12" fill="${shadow}" opacity="0.14"/></g>`; break;
+        case 'curly-short': {
+          // Hairline ends sit on the temple rather than hanging outside the face.
+          // Individual curls overlap a continuous root cap, without pointed side fins.
+          const curls=[[96,76,10],[108,63,12],[128,58,13],[148,63,12],[160,76,10],[91,89,9],[165,89,9]];
+          inner=`<g data-style="curly-short" fill="${fill}"><path d="M89 111 C84 88 91 64 108 56 Q128 45 148 56 C165 64 172 88 167 111 Q164 94 149 88 Q128 78 107 88 Q92 94 89 111Z"/>${curls.map(([cx,cy,r])=>`<circle cx="${cx}" cy="${cy}" r="${r}"/>`).join('')}<path d="M98 81q5-7 12-3M138 76q8-6 13 2" stroke="${highlight}" stroke-width="2.4" stroke-linecap="round" opacity=".32" fill="none"/></g>`;
+          break;
+        }
+        case 'afro': inner = `<g data-style="afro-front" fill="${fill}"><path d="M88 111 C84 72 101 53 128 53 C155 53 172 72 168 111 Q165 96 151 90 Q128 82 105 90 Q91 96 88 111 Z"/><path d="M99 79q6-9 14-2M121 68q8-8 15-2M145 77q8-6 13 2" stroke="${highlight}" stroke-width="3" stroke-linecap="round" opacity=".22" fill="none"/></g>`; break;
         case 'bob': inner = `<g data-style="bob"><path d="M74 122 C73 72, 95 48, 128 48 C161 48, 183 72, 182 122 L175 120 C172 100, 160 88, 149 85 L143 92 L135 84 L127 92 L119 84 L111 91 L103 85 C91 90, 81 102, 79 120 Z" fill="${fill}"/><path d="M90 65 C112 54, 146 55, 164 66" stroke="${highlight}" stroke-width="4.5" stroke-linecap="round" fill="none" opacity="0.30"/><path d="M107 72 L105 87 M121 71 L120 88 M136 71 L136 88 M150 73 L151 87" stroke="${shadow}" stroke-width="1.25" stroke-linecap="round" opacity="0.30"/><path d="M114 72 L113 85 M128 71 L128 86 M143 72 L143 85" stroke="${highlight}" stroke-width="1.35" stroke-linecap="round" opacity="0.36"/></g>`; break;
         case 'bun': inner = `<g data-style=\"bun\"><path d=\"M${l-3} 120 C${l-4} 68, 97 50, 128 50 C159 50, ${r+4} 68, ${r+3} 120 C170 94, 154 83, 128 83 C102 83, 86 94, ${l-3} 120 Z\" fill=\"${fill}\"/><path d=\"M98 64 C114 56, 142 56, 158 64\" stroke=\"${highlight}\" stroke-width=\"4\" stroke-linecap=\"round\" fill=\"none\" opacity=\"0.28\"/></g>`; break;
         case 'braids': inner = `<g><path d="M77 112 C76 69, 98 49, 128 49 C158 49, 180 69, 179 112 C171 93, 156 83, 128 82 C100 83, 85 93, 77 112 Z" fill="${fill}"/><path d="M128 50 L128 83" stroke="${shadow}" stroke-width="2" opacity="0.45"/></g>`; break;
@@ -1100,54 +1114,17 @@ export function getFaceMetrics(shape: string): FaceMetrics {
             <path d="M90 202 C90 183, 104 171, 128 171 C152 171, 166 183, 166 202 Z" fill="#1E293B" opacity="0.28"/>
             <path d="M92 200 C102 208, 154 208, 164 200" stroke="${base}" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.35"/>
           </g>`;
-        case 'polo':
-        case 'button-down':
-        case 'button-up':
-        case 'blouse':
-          return `<g data-layer="outfit-back" data-outfit="${outfit}">
-            <path d="M102 198 C112 192, 144 192, 154 198 L151 205 C140 199, 116 199, 105 205 Z" fill="${outfit === 'blouse' ? shadow : (s.shadow || shadow)}" opacity="0.88"/>
-          </g>`;
-        case 'blazer-tshirt':
-        case 'blazer-open-shirt':
-        case 'blazer':
-        case 'jacket':
-        case 'casual-sports-coat':
-        case 'jacket-open-shirt':
-        case 'jacket-vneck':
-        case 'suit-open':
-        case 'suit-buttoned':
-        case 'suit-tie':
-        case 'missionary-shirt':
-          return `<g data-layer="outfit-back" data-outfit="${outfit}">
-            <path d="M101 198 C110 192, 146 192, 155 198 L152 206 C140 199, 116 199, 104 206 Z" fill="${shadow}"/>
-          </g>`;
-        case 'cardigan':
-          return `<g data-layer="outfit-back" data-outfit="cardigan">
-            <path d="M96 197 C106 189, 150 189, 160 197 L156 205 C142 197, 114 197, 100 205 Z" fill="${shadow}"/>
-          </g>`;
         case 'tallit':
           return renderOutfitBack('t-shirt',base,shadow,accent,collar,skinBase,sec)+renderTallitBack();
-        case 'scholarly-robe':
-        case 'pastor-robe':
-        case 'kittel':
-        case 'thobe':
-        case 'abaya':
-        case 'burqa':
-        case 'clerical-shirt':
-        case 'cassock':
-          return `<g data-layer="outfit-back" data-outfit="${outfit}">
-            <path d="M95 198 C106 188, 150 188, 161 198 L156 206 C142 197, 114 197, 100 206 Z" fill="${shadow}" opacity="0.88"/>
-          </g>`;
         case 'turtleneck':
           return `<g data-layer="outfit-back" data-outfit="turtleneck">
             <path d="M100 198 C100 185, 112 182, 128 182 C144 182, 156 185, 156 198 L153 206 C142 199, 114 199, 103 206 Z" fill="${shadow}"/>
           </g>`;
-        case 't-shirt':
-        case 'sweater':
         default:
-          return `<g data-layer="outfit-back" data-outfit="${outfit}">
-            <path d="M100 198 C110 191, 146 191, 156 198 L153 204 C142 197, 114 197, 103 204 Z" fill="${shadow}" opacity="0.82"/>
-          </g>`;
+          // Ordinary shirts and jackets have one front neckline; a separately
+          // painted rear crescent creates a floating double collar.
+          return '';
+
       }
     }
 
@@ -1157,17 +1134,26 @@ export function getFaceMetrics(shape: string): FaceMetrics {
       const secShadow = s.shadow || shadow;
       const secAccent = s.accent || accent;
       const torsoSideShade = `<path d="M40 256 C44 228, 62 210, 86 203 L94 256 Z" fill="${shadow}" opacity="0.28"/><path d="M216 256 C212 228, 194 210, 170 203 L162 256 Z" fill="${shadow}" opacity="0.28"/>`;
-      // Torso with curved neck cutout so the real neck column sits naturally inside the collar opening
-      const torsoCrew = `<path d="M40 256 C44 214, 72 198, 101 198 C110 213, 146 213, 155 198 C184 198, 212 214, 216 256 Z" fill="${base}"/>${torsoSideShade}`;
-      const torsoV = `<path d="M40 256 C44 214, 72 198, 103 198 C111 215, 120 223, 128 225 C136 223, 145 215, 153 198 C184 198, 212 214, 216 256 Z" fill="${base}"/>${torsoSideShade}`;
-      const torsoOpen = `<path d="M40 256 C44 214, 72 198, 98 198 L128 250 L158 198 C184 198, 212 214, 216 256 Z" fill="${base}"/>${torsoSideShade}`;
-      const torsoHigh = `<path d="M40 256 C44 214, 72 198, 104 198 C112 204, 144 204, 152 198 C184 198, 212 214, 216 256 Z" fill="${base}"/>${torsoSideShade}`;
+      // The trim and body use identical neckline geometry. Every opening
+      // is filled by renderNeck's continuous anatomical chest underlay.
+      const crewEdge="M101 198 C110 212,146 212,155 198";
+      const vEdge="M103 198 L128 235 L153 198";
+      const torso=(middle:string)=>`<path d="M40 256 C44 214,72 198,101 198 ${middle} C184 198,212 214,216 256 Z" fill="${base}"/>${torsoSideShade}`;
+      const torsoCrew=torso("C110 212,146 212,155 198");
+      const torsoV=torso("L128 218 L155 198");
+      const torsoOpen=torso("L128 235 L155 198");
+      const torsoHigh=torso("C112 204,144 204,155 198");
+      const shirtPanelCrew=`<path data-layer="inset-shirt" d="M101 198 C110 212,146 212,155 198 L147 256 H109 Z" fill="${secBase}"/><path d="${crewEdge}" stroke="${secShadow}" stroke-width="2" fill="none" opacity=".68"/>`;
+      const shirtPanelOpen=`<path data-layer="inset-shirt" d="M101 198 L111 198 Q116 215 128 228 Q140 215 145 198 H155 L147 256 H109Z" fill="${secBase}"/><path d="M128 229V256" stroke="${secShadow}" stroke-width="1.5"/><circle cx="128" cy="240" r="1.8" fill="${secAccent}" stroke="${secShadow}" stroke-width=".5"/><circle cx="128" cy="252" r="1.8" fill="${secAccent}" stroke="${secShadow}" stroke-width=".5"/><g data-layer="folded-shirt-collar"><path d="M105 198 L122 220 L110 224 L99 204Z M151 198 L134 220 L146 224 L157 204Z" fill="${secBase}" stroke="${secShadow}" stroke-width="1.1" stroke-linejoin="round"/></g>`;
+      const shirtPanelButtoned=`<path data-layer="inset-shirt" d="M101 198 Q128 205 155 198 L147 256 H109Z" fill="${secBase}"/><path d="M128 209V256" stroke="${secShadow}" stroke-width="1.4"/><g data-layer="folded-shirt-collar"><path d="M105 198 L128 207 L117 219 L101 204Z M151 198 L128 207 L139 219 L155 204Z" fill="${secBase}" stroke="${secShadow}" stroke-width="1.2" stroke-linejoin="round"/><circle cx="128" cy="211" r="1.6" fill="${secShadow}"/></g><circle cx="128" cy="223" r="1.7" fill="${secAccent}" stroke="${secShadow}" stroke-width=".5"/><circle cx="128" cy="237" r="1.7" fill="${secAccent}" stroke="${secShadow}" stroke-width=".5"/><circle cx="128" cy="251" r="1.7" fill="${secAccent}" stroke="${secShadow}" stroke-width=".5"/>`;
+      // These jacket panels overlap the inner garment all along both shoulder
+      // seams. The inner shirt begins at the real collar, never outside the coat.
+      const jacketPanels=`<path data-layer="jacket-shell" d="M38 256 Q44 213 101 198 L120 256H38Z M218 256 Q212 213 155 198 L136 256H218Z" fill="${base}"/><path d="M101 198L89 213 100 220 120 256 111 256 82 211Z M155 198L167 213 156 220 136 256 145 256 174 211Z" fill="${shadow}"/><path d="M101 198L89 213 100 220 120 256 M155 198L167 213 156 220 136 256" fill="none" stroke="${accent}" stroke-width="1.1" opacity=".52" stroke-linejoin="round"/>${torsoSideShade}`;
 
       switch (outfit) {
         case 't-shirt':
           return `<g data-layer="outfit-front" data-outfit="t-shirt">${torsoCrew}
-            <path d="M100 198 C109 214, 147 214, 156 198" stroke="${secBase}" stroke-width="5.2" stroke-linecap="round" fill="none"/>
-            <path d="M102 198 C110 210, 146 210, 154 198" stroke="${shadow}" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.32"/>
+            <path d="${crewEdge}" stroke="${secBase}" stroke-width="5.2" stroke-linecap="butt" fill="none"/>
           </g>`;
         case 'polo':
           return `<g data-layer="outfit-front" data-outfit="polo">
@@ -1180,7 +1166,7 @@ export function getFaceMetrics(shape: string): FaceMetrics {
         case 'blouse':
           return `<g data-layer="outfit-front" data-outfit="blouse">
             <path d="M40 256 C44 214, 72 196, 102 196 C109 216, 118 226, 128 226 C138 226, 147 216, 154 196 C184 196, 212 214, 216 256 Z" fill="${base}"/>${torsoSideShade}
-            <path d="M101 196 C108 217, 118 227, 128 227 C138 227, 148 217, 155 196" stroke="${secBase}" stroke-width="3.6" stroke-linecap="round" fill="none"/>
+            <path d="M102 196 C109 216, 118 226, 128 226 C138 226, 147 216, 154 196" stroke="${secBase}" stroke-width="3.6" stroke-linecap="round" fill="none"/>
             <path d="M120 227 L128 234 L136 227 L133 236 L128 233 L123 236 Z" fill="${secBase}"/>
             <path d="M128 232 L123 248 M128 232 L133 248" stroke="${secBase}" stroke-width="2.4" stroke-linecap="round"/>
             <path d="M88 206 C92 224, 96 240, 102 256 M168 206 C164 224, 160 240, 154 256" stroke="${shadow}" stroke-width="1.4" opacity="0.28" fill="none"/>
@@ -1203,85 +1189,34 @@ export function getFaceMetrics(shape: string): FaceMetrics {
         case 'hoodie':
           return `<g data-layer="outfit-front" data-outfit="hoodie">
             <path d="M40 256 C44 214, 72 198, 95 198 C106 218, 150 218, 161 198 C184 198, 212 214, 216 256 Z" fill="${base}"/>${torsoSideShade}
-            <path d="M90 198 C98 221, 158 221, 166 198" stroke="${shadow}" stroke-width="7.5" stroke-linecap="round" fill="none" opacity="0.52"/>
-            <path d="M93 198 C101 217, 155 217, 163 198" stroke="${base}" stroke-width="4" stroke-linecap="round" fill="none"/>
+            <path d="M95 198 C106 218,150 218,161 198" stroke="${shadow}" stroke-width="7.5" stroke-linecap="round" fill="none" opacity="0.52"/>
+            <path d="M95 198 C106 218,150 218,161 198" stroke="${base}" stroke-width="4" stroke-linecap="round" fill="none"/>
             <path d="M110 215 C106 226, 105 236, 106 245 M146 215 C150 226, 151 236, 150 245" stroke="${secBase}" stroke-width="2.8" stroke-linecap="round" fill="none"/>
             <circle cx="106" cy="246" r="1.8" fill="${shadow}" opacity="0.55"/>
             <circle cx="150" cy="246" r="1.8" fill="${shadow}" opacity="0.55"/>
             <path d="M98 256 C103 244, 153 244, 158 256" stroke="${shadow}" stroke-width="2" fill="none" opacity="0.28"/>
           </g>`;
         case 'blazer-tshirt':
-          return `<g data-layer="outfit-front" data-outfit="blazer-tshirt"><path d="M77 195Q128 191 179 195L175 256H81Z" fill="${secBase}"/><path d="M107 196 Q128 214 149 196 Q128 223 107 196Z" fill="${skinBase}"/><path d="M38 256 Q44 209 98 195L124 256H38 M218 256 Q212 209 158 195L132 256H218" fill="${base}"/><path d="M98 195L86 210 96 219 116 256 124 256ZM158 195L170 210 160 219 140 256 132 256Z" fill="${shadow}"/>${torsoSideShade}</g>`;
+        case 'blazer':
+        case 'jacket':
+          return `<g data-layer="outfit-front" data-outfit="${outfit}">${shirtPanelCrew}${jacketPanels}</g>`;
         case 'blazer-open-shirt':
-          return `<g data-layer="outfit-front" data-outfit="blazer-open-shirt"><path d="M108 194 Q114 220 128 233 Q142 220 148 194Z" fill="${skinBase}"/><path d="M98 195H108 Q114 220 128 233 Q142 220 148 195H158L175 256H81Z" fill="${secBase}"/><path d="M128 234V256" stroke="${secShadow}" stroke-width="1.5"/><circle cx="128" cy="240" r="2" fill="${secAccent}"/><circle cx="128" cy="252" r="2" fill="${secAccent}"/><g data-layer="folded-shirt-collar"><path d="M103 195 L121 213 L110 221 L94 203Z M153 195 L135 213 L146 221 L162 203Z" fill="${secAccent}" stroke="${secShadow}" stroke-width="1.3" stroke-linejoin="round"/><path d="M103 197L111 216 M153 197L145 216" stroke="${secBase}" stroke-width="1.5" fill="none"/></g><path d="M38 256 Q44 209 98 195L122 256H38 M218 256Q212 209 158 195L134 256H218Z" fill="${base}"/><path d="M98 195L85 212 98 221 122 256 111 253 77 210ZM158 195L171 212 158 221 134 256 145 253 179 210Z" fill="${shadow}"/>${torsoSideShade}</g>`;
+        case 'suit-open':
+        case 'casual-sports-coat':
+        case 'jacket-open-shirt':
+          return `<g data-layer="outfit-front" data-outfit="${outfit}">${shirtPanelOpen}${jacketPanels}</g>`;
         case 'v-neck':
-          return `<g data-layer="outfit-front" data-outfit="v-neck">${torsoOpen}<path d="M98 198L128 238L158 198" stroke="${secBase}" stroke-width="5" fill="none" stroke-linejoin="round"/><path d="M101 198L128 234L155 198Z" fill="${skinBase}"/></g>`;
+          return `<g data-layer="outfit-front" data-outfit="v-neck">${torsoOpen}<path d="${vEdge}" stroke="${secBase}" stroke-width="5" fill="none" stroke-linejoin="round"/></g>`;
         case 'robe':
           return `<g data-layer="outfit-front" data-outfit="robe"><path d="M26 256 Q42 210 97 193 Q128 212 159 193 Q214 210 230 256Z" fill="${base}"/><path d="M97 193L144 256H119L82 203 M159 193L112 256" stroke="${secBase}" stroke-width="6" stroke-linejoin="round" fill="none"/><path d="M83 212L73 256 M173 212L183 256" stroke="${shadow}" stroke-width="4" opacity=".6" fill="none"/></g>`;
         case 'sweatshirt':
-          return `<g data-layer="outfit-front" data-outfit="sweatshirt">${torsoCrew}<path d="M98 198 Q128 225 158 198" stroke="${secBase}" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M99 201Q128 223 157 201" stroke="${shadow}" stroke-width="2" stroke-dasharray="2 3" fill="none"/><path d="M71 221 Q83 242 83 256 M185 221 Q173 242 173 256" stroke="${shadow}" stroke-width="2" opacity=".65" fill="none"/></g>`;
-        case 'blazer':
-        case 'jacket':
-          return `<g data-layer="outfit-front" data-outfit="${outfit}">${torsoOpen}
-            <path d="M96 198 C110 215, 119 222, 128 224 C137 222, 146 215, 160 198 L144 256 H112 Z" fill="${secBase}"/>
-            <path d="M98 198 L126 248 L106 243 L85 210 Z M158 198 L130 248 L150 243 L171 210 Z" fill="${shadow}"/>
-          </g>`;
-        case 'casual-sports-coat':
-          return `<g data-layer="outfit-front" data-outfit="casual-sports-coat">
-            <path d="M84 196 L172 196 L168 256 L88 256 Z" fill="${secBase}"/>
-            <path d="M111 196 C115 211, 121 220, 128 224 C135 220, 141 211, 145 196 Z" fill="${skinBase}"/>
-            <path d="M128 224 L128 256" stroke="#CBD5E1" stroke-width="1.3"/>
-            <circle cx="128" cy="236" r="1.8" fill="#94A3B8"/>
-            <circle cx="128" cy="248" r="1.8" fill="#94A3B8"/>
-            <path d="M104 196 L123 221 L109 225 L96 202 Z M152 196 L133 221 L147 225 L160 202 Z" fill="${secBase}" stroke="#CBD5E1" stroke-width="0.9" stroke-linejoin="round"/>
-            <path d="M38 256 C40 209, 64 193, 98 195 L114 256 L38 256 Z M218 256 C216 209, 192 193, 158 195 L142 256 L218 256 Z" fill="${base}"/>
-            <path d="M98 195 L86 213 L97 219 L114 256 L105 256 L77 211 L90 194 Z M158 195 L170 213 L159 219 L142 256 L151 256 L179 211 L166 194 Z" fill="${shadow}" opacity="0.28"/>
-            <path d="M98 195 L87 212 L98 219 L114 256 M158 195 L169 212 L158 219 L142 256" stroke="${shadow}" stroke-width="1.3" fill="none" stroke-linejoin="round" opacity="0.44"/>
-            <line x1="158" y1="227" x2="179" y2="223" stroke="${shadow}" stroke-width="2" stroke-linecap="round"/>
-            ${torsoSideShade}
-          </g>`;
-        case 'jacket-open-shirt':
-          return `<g data-layer="outfit-front" data-outfit="jacket-open-shirt">${torsoOpen}
-            <path d="M84 198 L172 198 L156 256 L100 256 Z" fill="#FFFFFF"/>
-            <path d="M114 198 C118 208, 123 216, 128 220 C133 216, 138 208, 142 198 Z" fill="${skinBase}"/>
-            <path d="M128 220 L128 256" stroke="#CBD5E1" stroke-width="1.5"/>
-            <circle cx="128" cy="233" r="1.9" fill="#94A3B8"/>
-            <circle cx="128" cy="246" r="1.9" fill="#94A3B8"/>
-            <path d="M99 197 L124 220 L110 226 L92 204 Z M157 197 L132 220 L146 226 L164 204 Z" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1" stroke-linejoin="round"/>
-            <path d="M92 196 L128 254 L106 248 L80 210 Z M164 196 L128 254 L150 248 L176 210 Z" fill="${shadow}"/>
-            <path d="M36 256 C38 206, 62 184, 92 196 L106 248 L128 254 L128 256 Z M220 256 C218 206, 194 184, 164 196 L150 248 L128 254 L128 256 Z" fill="${base}" opacity="0.98"/>
-          </g>`;
+          return `<g data-layer="outfit-front" data-outfit="sweatshirt">${torsoCrew}<path d="${crewEdge}" stroke="${secBase}" stroke-width="6" fill="none" stroke-linecap="butt"/><path d="${crewEdge}" stroke="${secShadow}" opacity=".6" stroke-width="1.2" stroke-dasharray="2 3" fill="none"/><path d="M71 221 Q83 242 83 256 M185 221 Q173 242 173 256" stroke="${shadow}" stroke-width="2" opacity=".65" fill="none"/></g>`;
         case 'jacket-vneck':
-          return `<g data-layer="outfit-front" data-outfit="jacket-vneck">
-            <path d="M86 196 L170 196 L160 256 L96 256 Z" fill="${secBase}"/>
-            <path d="M106 196 C113 214, 120 224, 128 226 C136 224, 143 214, 150 196 Z" fill="${skinBase}"/>
-            <path d="M106 196 C113 214, 120 224, 128 226 C136 224, 143 214, 150 196" stroke="${secShadow}" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.55"/>
-            <path d="M38 256 C40 209, 64 193, 98 195 C106 218, 114 238, 122 256 L38 256 Z M218 256 C216 209, 192 193, 158 195 C150 218, 142 238, 134 256 L218 256 Z" fill="${base}"/>
-            <path d="M98 195 C92 204, 88 212, 86 216 L98 222 C106 236, 114 246, 122 256 L112 256 C100 238, 86 218, 78 208 L90 194 Z M158 195 C164 204, 168 212, 170 216 L158 222 C150 236, 142 246, 134 256 L144 256 C156 238, 170 218, 178 208 L166 194 Z" fill="${shadow}" opacity="0.45"/>
-            ${torsoSideShade}
-          </g>`;
-        case 'suit-open':
-          return `<g data-layer="outfit-front" data-outfit="suit-open">
-            <path d="M84 196 L172 196 L168 256 L88 256 Z" fill="${secBase}"/>
-            <path d="M111 196 C115 211, 121 220, 128 224 C135 220, 141 211, 145 196 Z" fill="${skinBase}"/>
-            <path d="M128 224 L128 256" stroke="${secShadow}" stroke-width="1.3"/>
-            <path d="M104 196 L124 221 L110 226 L96 202 Z M152 196 L132 221 L146 226 L160 202 Z" fill="${secBase}" stroke="${secShadow}" stroke-width="0.9" stroke-linejoin="round"/>
-            <path d="M38 256 C40 209, 64 193, 98 195 L124 256 L38 256 Z M218 256 C216 209, 192 193, 158 195 L132 256 L218 256 Z" fill="${base}"/>
-            <path d="M98 195 L86 214 L98 222 L124 256 L112 252 L77 210 L90 194 Z M158 195 L170 214 L158 222 L132 256 L144 252 L179 210 L166 194 Z" fill="${shadow}"/>
-            ${torsoSideShade}
-          </g>`;
+          return `<g data-layer="outfit-front" data-outfit="jacket-vneck"><path data-layer="inset-shirt" d="M101 198 L128 230 L155 198 L147 256H109Z" fill="${secBase}"/><path d="M101 198L128 230L155 198" stroke="${secShadow}" stroke-width="2" fill="none"/>${jacketPanels}</g>`;
         case 'suit-buttoned':
         case 'suit-tie':
         case 'missionary-shirt':
-          return `<g data-layer="outfit-front" data-outfit="${outfit}">${torsoOpen}
-            <path d="M96 198 C110 206, 146 206, 160 198 L144 256 H112 Z" fill="${secBase}"/>
-            <path d="M128 209 L128 252" stroke="${secShadow}" stroke-width="1.5"/>
-            <circle cx="128" cy="218" r="1.7" fill="${secAccent}"/>
-            <circle cx="128" cy="231" r="1.7" fill="${secAccent}"/>
-            <circle cx="128" cy="244" r="1.7" fill="${secAccent}"/>
-            <g data-layer="folded-shirt-collar"><path d="M103 196 Q113 199 128 207 L117 218 L100 203 Z" fill="${secAccent}" stroke="${secShadow}" stroke-width="1.25" stroke-linejoin="round"/><path d="M153 196 Q143 199 128 207 L139 218 L156 203 Z" fill="${secAccent}" stroke="${secShadow}" stroke-width="1.25" stroke-linejoin="round"/><path d="M104 198 L117 215 M152 198 L139 215" stroke="${secBase}" stroke-width="1.7" fill="none" stroke-linecap="round"/><circle cx="128" cy="210" r="1.5" fill="${secShadow}"/></g>
-            <path d="M97 198 L126 250 L108 244 L86 210 Z M159 198 L130 250 L148 244 L170 210 Z" fill="${shadow}"/>
-          </g>`;
+          return `<g data-layer="outfit-front" data-outfit="${outfit}">${shirtPanelButtoned}${jacketPanels}</g>`;
         case 'button-down':
         case 'button-up':
           return `<g data-layer="outfit-front" data-outfit="${outfit}">${torsoV}
@@ -1345,8 +1280,7 @@ export function getFaceMetrics(shape: string): FaceMetrics {
         case 'sweater':
         default:
           return `<g data-layer="outfit-front" data-outfit="${outfit}">${torsoCrew}
-            <path d="M98 198 C106 214, 150 214, 158 198" stroke="${shadow}" stroke-width="6" stroke-linecap="round" fill="none"/>
-            <path d="M101 198 C108 210, 148 210, 155 198" stroke="${secBase}" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.75"/>
+            <path d="${crewEdge}" stroke="${secBase}" stroke-width="5" stroke-linecap="butt" fill="none"/>
           </g>`;
       }
     }
@@ -1704,14 +1638,14 @@ export function getFaceMetrics(shape: string): FaceMetrics {
           : ['long-wavy','braids','dreadlocks','shoulder-long','curtain-bangs','shag-layers','half-up-half-down','french-braid','ponytail','mullet','bob'].includes(id) ? '34 22 198 220'
           : ['bun','man-bun','skin-fade-pomp','textured-quiff','mohawk','squared-pomp','wavy-quiff','curly-undercut','spiky-crop'].includes(id) ? '42 8 172 204'
           : '46 30 164 182';
-        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" width="60" height="60"><defs>${buildHairGrad(gradId, toneStyle, hair.base, hair2.base, hair.shadow)}${buildFadeGradDefs(safeId, hair.base)}<clipPath id="${safeId}-face-clip"><path d="${getFacePath(cfg.faceShape)}"/></clipPath></defs>${id === 'none' ? '' : renderHairBack(id, hairFill, hair.shadow, m)}${renderBlankHeadNeck(cfg.faceShape, skin.base, m)}${id === 'none' ? '' : renderHairFront(id, hairFill, hair.highlight, hair.shadow, false, m, safeId)}</svg>`;
+        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" width="60" height="60"><defs>${buildHairGrad(gradId, toneStyle, hair.base, hair2.base, hair.shadow)}${buildFadeGradDefs(safeId, hair.base)}${buildFadeGradDefs(safeId+'-actual',hair.base)}<clipPath id="${safeId}-face-clip"><path d="${getFacePath('oval')}"/></clipPath><clipPath id="${safeId}-actual-face-clip"><path d="${getFacePath(cfg.faceShape)}"/></clipPath></defs>${fittedHairBack(id,hairFill,hair.shadow,m)}${renderBlankHeadNeck(cfg.faceShape, skin.base, m)}${fittedHairFront(id,hairFill,hair.highlight,hair.shadow,m,safeId)}${fittedHairLocks(id,hairFill,hair.shadow,hair.highlight,m)}</svg>`;
       }
       if (kind === 'peyot') {
         if (id === 'none') return NONE_ICON_SVG;
         const skin = SKIN_TONES.find(s => s.id === cfg.skinTone) || SKIN_TONES[2];
         const gradId = safeId + '-pg';
         const hairFill = toneStyle === 'solid' ? hair.base : `url(#${gradId})`;
-        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="46 52 164 176" width="60" height="60"><defs>${buildHairGrad(gradId, toneStyle, hair.base, hair2.base, hair.shadow)}</defs>${renderBlankHeadNeck(cfg.faceShape, skin.base, m)}${renderPeyot(id, hairFill, hair.shadow, m)}</svg>`;
+        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="46 52 164 176" width="60" height="60"><defs>${buildHairGrad(gradId, toneStyle, hair.base, hair2.base, hair.shadow)}</defs>${renderBlankHeadNeck(cfg.faceShape, skin.base, m)}${renderPeyot(id, hairFill, hair.shadow, m,cfg.earSize)}</svg>`;
       }
       if (kind === 'mustache') {
        if (id === 'none') return NONE_ICON_SVG;
@@ -1805,9 +1739,37 @@ export function getFaceMetrics(shape: string): FaceMetrics {
 
     // A crown-only compression leaves the lower hairline/brim seated while
     // giving extreme styles headroom in the fixed portrait camera.
+    const HAIR_REFERENCE = getFaceMetrics('oval');
+    function fitHairToScalp(markup:string,m:FaceMetrics,layer:'back'|'front'|'locks'):string {
+      if(!markup)return '';
+      // All hair paths share the same oval construction scaffold. Map that
+      // scaffold to this face's temple/crown landmarks; the anatomy is untouched.
+      // Using a common mapping prevents fixed-width curls from floating on long
+      // or tapered faces and keeps rear/front hair and shoulder locks joined.
+      const sx=(m.templeX+2)/(HAIR_REFERENCE.templeX+2);
+      const sy=(118-m.crownY)/(118-HAIR_REFERENCE.crownY);
+      return `<g data-fit="scalp-attachment" data-hair-layer="${layer}" transform="translate(128 118) scale(${sx.toFixed(5)} ${sy.toFixed(5)}) translate(-128 -118)">${markup}</g>`;
+    }
+
     function fitHairVolume(markup: string, style: string, back = false): string {
       const scale=style==='afro'&&back?.68:['mohawk','bun','man-bun','half-up-half-down','textured-quiff','taper-fade-curls'].includes(style)?.78:1;
-      return markup&&scale!==1?`<g data-fit="hair-volume" transform="translate(128 112) scale(1 ${scale}) translate(-128 -112)">${markup}</g>`:markup;
+      return markup&&scale!==1?`<g data-fit="hair-volume" transform="translate(128 112) scale(${style==='afro'&&back?.86:1} ${scale}) translate(-128 -112)">${markup}</g>`:markup;
+    }
+
+    function fittedHairBack(style:string,fill:string,shadow:string,m:FaceMetrics):string {
+      return fitHairToScalp(fitHairVolume(renderHairBack(style,fill,shadow,HAIR_REFERENCE),style,true),m,'back');
+    }
+    function fittedHairFront(style:string,fill:string,highlight:string,shadow:string,m:FaceMetrics,prefix:string):string {
+      // Cropped styles should follow the exact scalp outline rather than the
+      // affine approximation of the scaffold (which can leave a bare rim).
+      if(['buzz','crop','side-part','slicked-back','mid-fade'].includes(style)){
+        const markup=renderHairFront(style,fill,highlight,shadow,false,m,prefix+'-actual');
+        return `<g data-fit="scalp-attachment" data-hair-layer="front" clip-path="url(#${prefix}-actual-face-clip)">${markup}</g>`;
+      }
+      return fitHairToScalp(fitHairVolume(renderHairFront(style,fill,highlight,shadow,false,HAIR_REFERENCE,prefix),style),m,'front');
+    }
+    function fittedHairLocks(style:string,fill:string,shadow:string,highlight:string,m:FaceMetrics):string {
+      return fitHairToScalp(renderHairShoulderLocks(style,fill,shadow,highlight,HAIR_REFERENCE),m,'locks');
     }
 
     function fitHatVolume(markup: string, style: string, m: FaceMetrics): string {
@@ -1864,13 +1826,14 @@ export function getFaceMetrics(shape: string): FaceMetrics {
   <defs>
     ${bgDef}
     ${toneStyle==='solid'? `<radialGradient id="${hairId}" cx="35%" cy="22%" r="83%"><stop offset="0%" stop-color="${hair.highlight}"/><stop offset="43%" stop-color="${hair.base}"/><stop offset="100%" stop-color="${hair.shadow}"/></radialGradient>`:buildHairGrad(hairId, toneStyle, hair.base, hair2.base, hair.shadow)}
-    ${buildFadeGradDefs(idPrefix, hair.base)}
+    ${buildFadeGradDefs(idPrefix, hair.base)}${buildFadeGradDefs(idPrefix+'-actual',hair.base)}
     <radialGradient id="${faceId}" cx="42%" cy="32%" r="72%"><stop offset="0%" stop-color="${skin.highlight}"/><stop offset="68%" stop-color="${skin.base}"/><stop offset="100%" stop-color="${skin.shadow}"/></radialGradient>
     <radialGradient id="${idPrefix}-iris" cx="38%" cy="28%" r="75%"><stop offset="0%" stop-color="${eyeColor}"/><stop offset="50%" stop-color="${eyeColor}"/><stop offset="100%" stop-color="${cfg.eyeColor==='pure-white'?'#dedede':'#172033'}"/></radialGradient>
     <linearGradient id="${idPrefix}-sclera" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#b7a89d"/><stop offset="40%" stop-color="#fffdf7"/><stop offset="100%" stop-color="#ece3da"/></linearGradient>
     <radialGradient id="${idPrefix}-nose-light"><stop offset="0%" stop-color="${skin.highlight}" stop-opacity=".9"/><stop offset="100%" stop-color="${skin.highlight}" stop-opacity="0"/></radialGradient>
     <clipPath id="${clipId}"><circle cx="128" cy="128" r="128"/></clipPath>
-    <clipPath id="${idPrefix}-face-clip"><path d="${getFacePath(cfg.faceShape)}"/></clipPath>
+    <clipPath id="${idPrefix}-face-clip"><path d="${getFacePath('oval')}"/></clipPath>
+    <clipPath id="${idPrefix}-actual-face-clip"><path d="${getFacePath(cfg.faceShape)}"/></clipPath>
     <clipPath id="${brimClipId}"><path d="M0 ${hatClipY+24} C58 ${hatClipY+18},88 ${hatClipY-13},128 ${hatClipY-10} C168 ${hatClipY-13},198 ${hatClipY+18},256 ${hatClipY+24} L256 256H0Z"/></clipPath>
   </defs>
   <g ${clipAttr}>
@@ -1881,7 +1844,7 @@ export function getFaceMetrics(shape: string): FaceMetrics {
     ${cfg.extras.includes('halo')?renderPortraitHalo():''}
     <g data-portrait-foreground-scale="${foregroundScale}" transform="${foregroundTransform}">
     <g transform="${rigTransform}" data-layer="portrait-back-head">${renderHeadwearBack(cfg.headwear, cfg.outfit==='burqa'?outfitColor.base:headwearColor, m, headwearSecColor)}
-    ${!fullWrapHeadwear ? (standardHat?`<g clip-path="url(#${brimClipId})">${fitHairVolume(renderHairBack(cfg.hairstyle,hairFill,hair.shadow,m),cfg.hairstyle,true)}</g>`:fitHairVolume(renderHairBack(cfg.hairstyle, hairFill, hair.shadow, m),cfg.hairstyle,true)) : ''}</g>
+    ${!fullWrapHeadwear ? (standardHat?`<g clip-path="url(#${brimClipId})">${fittedHairBack(cfg.hairstyle,hairFill,hair.shadow,m)}</g>`:fittedHairBack(cfg.hairstyle,hairFill,hair.shadow,m)) : ''}</g>
     ${renderOutfitBack(cfg.outfit, outfitColor.base, outfitColor.shadow, outfitColor.accent, outfitColor.collar, skin.base, OUTFIT_COLORS.find(c => c.id === (cfg.outfitSecondaryColor || 'warm-oatmeal')) || OUTFIT_COLORS[5])}
     ${cfg.extras.includes('tallit')&&cfg.outfit!=='tallit'?renderTallitBack():''}
     ${renderNeck(m, skin.base, skin.shadow, !cfg.beard||cfg.beard==='none')}
@@ -1892,13 +1855,13 @@ export function getFaceMetrics(shape: string): FaceMetrics {
     <path d="${getFacePath(cfg.faceShape)}" fill="url(#${faceId})"/>
     ${(() => { const stg = AGE_STAGES.find(a => a.id === (cfg.ageStage || ({youth:'youth',adult:'no-blush','middle-aged':'weathered',senior:'elder'} as const)[cfg.ageAppearance])) || AGE_STAGES[0]; return (stg.id==='youth'?`<path d="M88 130 Q103 120 117 137 L112 151 Q93 151 88 130Z M168 130 Q153 120 139 137 L144 151 Q163 151 168 130Z" fill="${skin.blush}" opacity=".35" data-layer="youth-flush"/>`:'') + renderAgeTexture(stg.id, skin.shadow, m); })()}
     <ellipse cx="127" cy="133" rx="9" ry="12" fill="url(#${idPrefix}-nose-light)"/>${configuredNose(cfg.nose,skin.shadow).replace('stroke-width="2.3"','stroke-width="1.9"')}
-    ${fullWrapHeadwear ? '' : (standardHat ? `<g data-clip="below-brim" clip-path="url(#${brimClipId})">${fitHairVolume(renderHairFront(cfg.hairstyle, hairFill, hair.highlight, hair.shadow, false, m, idPrefix),cfg.hairstyle)}</g>` : fitHairVolume(renderHairFront(cfg.hairstyle, hairFill, hair.highlight, hair.shadow, false, m, idPrefix),cfg.hairstyle))}
-    ${!fullWrapHeadwear?renderHairShoulderLocks(cfg.hairstyle,hairFill,hair.shadow,hair.highlight,m):''}
+    ${fullWrapHeadwear ? '' : (standardHat ? `<g data-clip="below-brim" clip-path="url(#${brimClipId})">${fittedHairFront(cfg.hairstyle,hairFill,hair.highlight,hair.shadow,m,idPrefix)}</g>` : fittedHairFront(cfg.hairstyle,hairFill,hair.highlight,hair.shadow,m,idPrefix))}
+    ${!fullWrapHeadwear?fittedHairLocks(cfg.hairstyle,hairFill,hair.shadow,hair.highlight,m):''}
     ${renderFreckles(cfg.freckles || 'none', skin.shadow, m)}
     ${renderWrinkles(cfg.wrinkleType || 'none', cfg.wrinkleIntensity || 'medium', skin.shadow, m)}
     ${renderMole(cfg.mole || 'none', m)}
     ${(() => { const fhC = (HAIR_COLORS.find(h => h.id === (cfg.facialHairColor || cfg.hairColor)) || hair).base; const bd = cfg.beard || 'none'; const mu = (cfg.mustache === 'classic-mustache' ? 'mustache' : (cfg.mustache || 'none')); const connected=mu==='mustache'&&['short-beard','full-beard','connected-beard','long-beard'].includes(bd);return renderBeardBase(bd, fhC, m) + renderMouthSurround(bd, skin.base) + '<g data-portrait-mouth-expression="'+cfg.mouth+'" data-portrait-lip-fullness="'+cfg.lipFullness+'">' + configuredMouth(cfg.mouth, cfg.lipstickColor==='none'?undefined:LIPSTICK_COLORS.find(c=>c.id===cfg.lipstickColor)?.swatch,cfg.lipFullness) + '</g>' + (connected?'<g data-portrait-beard-join="true">'+renderMustacheLayer('full-beard',fhC,m)+'</g>':renderMustacheLayer(mu, fhC, m)); })()}
-    ${fullWrapHeadwear?'':renderPeyot(cfg.peyot || 'none', hairFill, hair.shadow, m)}
+    ${fullWrapHeadwear?'':renderPeyot(cfg.peyot || 'none', hairFill, hair.shadow, m,cfg.earSize)}
     <g transform="translate(0 -3)">${configuredBrow(cfg.eyebrows,hair.base,cfg.eyebrowThickness)}</g>
     ${cfg.scar === 'black-eye' ? renderScar('black-eye', skin.shadow, m, idPrefix) : ''}
     <g data-portrait-eye-shape="${cfg.eyes}" data-eye-spacing="${cfg.eyeSpacing??'normal'}" transform="translate(128 121) scale(1.05 1.53) translate(-128 -121)">${renderEyes(cfg.eyes, eyeColor,cfg.eyeSpacing).replaceAll('fill="#FFFFFF"','fill="url(#'+idPrefix+'-sclera)"').replaceAll('fill="'+eyeColor+'"','fill="url(#'+idPrefix+'-iris)"').replace(/(<circle[^>]* r="(?:1\.[0-9]|1|2\.1)" )fill="url\(#[^"]+?-sclera\)"/g,'$1fill="#FFFFFF"')}${cfg.presentation==='feminine'?feminineLashes(cfg.eyes):''}</g>

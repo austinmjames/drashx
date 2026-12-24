@@ -178,6 +178,14 @@ try{
   const cameraBefore=await preview.locator('[data-portrait-foreground-scale]').getAttribute('transform');
   const expectFixedRig=async()=>{assert.equal(await preview.locator('[data-portrait-head-scale]').getAttribute('transform'),rigBefore);assert.equal(await preview.locator('[data-portrait-foreground-scale]').getAttribute('transform'),cameraBefore);await expectBounds();};
   for(const name of ["Side part","Mid fade","Skin fade pomp"]){await choice("Hairstyle",name).click();await expectFixedRig();}
+  await choice("Hairstyle","Curly").click();await expectFixedRig();
+  assert.equal(await preview.locator('[data-hair-layer="front"][data-fit="scalp-attachment"]').count(),1);
+  await choice("Peyot","Long").click();assert.equal(await preview.locator('[data-layer="peyot"]').getAttribute("data-root-y"),"105");
+  assert.equal(await preview.locator('[data-peyot-root="tapered"]').count(),2);
+  await choice("Peyot","None").click();
+  await tab("Outfit").click();await choice("Shirt style","Blazer with T-shirt").click();await expectFixedRig();
+  await tab("Hair").click();
+
   await choice("Hairstyle","Locs").click();await expectFixedRig();const locs=await preview.innerHTML();await choice("Hairstyle","Mohawk").click();await expectFixedRig();assert.notEqual(await preview.innerHTML(),locs);
   assert.equal(await choice("Hairstyle","Mohawk").locator("[data-avatar-option-art=hair]").count(),1);
   await choice("Beard","Full beard").click();await choice("Mustache","Classic mustache").click();assert.equal(await choice("Beard","Full beard").getAttribute("aria-pressed"),"true");

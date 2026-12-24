@@ -50,12 +50,29 @@ for(const faceShape of activeAvatarOptions.faceShape){
   }
  }
 }
+// All active hairstyles, not just the default face: each option is decoded
+// by the real native recipe and shares scalp attachments in tile and portrait.
+for(const faceShape of activeAvatarOptions.faceShape){
+  for(const hair of activeAvatarOptions.hair){
+    const recipe={...base,faceShape,hair,hairColor:"black"} as CustomAvatarRecipe;
+    assert.deepEqual(parseCustomAvatar(recipe),recipe);
+    const art=renderToStaticMarkup(<GeminiAvatarArt recipe={recipe}/>);
+    const tile=renderToStaticMarkup(<GeminiAvatarOptionArt recipe={recipe} field="hair" value={hair}/>);
+    assert(art.includes(`data-hair-style="${hair}"`));
+    if(hair!=="bald"){
+      assert.match(art,/data-fit="scalp-attachment" data-hair-layer="front"/,`${faceShape} ${hair} portrait scalp`);
+      assert.match(tile,/data-fit="scalp-attachment" data-hair-layer="front"/,`${faceShape} ${hair} thumbnail scalp`);
+    }
+  }
+}
 const reported={...base,faceShape:"round",hair:"skin-fade-pomp",facialHair:"connected-beard",mustache:"classic-mustache",peyot:"long",hairColor:"black",glasses:"aviator-shades",headwear:"fedora",shirt:"blazer-open-shirt",garment:"tallit",wings:"angel-wings"} as CustomAvatarRecipe;
 const layered=renderAvatarSvgString(geminiAvatarConfig(reported));
 assert.match(layered,/data-fit="temple-roots"/);
 assert.ok(layered.indexOf('data-layer="tallit-back"')<layered.indexOf('data-layer="neck"'));
 assert.ok(layered.indexOf('data-layer="neck"')<layered.indexOf('data-drape="front-panels"'));
-assert.ok(layered.indexOf('data-art="layered-feathers"')<layered.indexOf('data-layer="outfit-back"'));
+assert.ok(layered.indexOf('data-art="layered-feathers"')<layered.indexOf('data-layer="outfit-front"'));
+assert.match(layered,/data-root-y="108"/);
+assert.equal((layered.match(/data-peyot-root="tapered"/g)||[]).length,2);
 assert.equal((layered.match(/data-feather="true"/g)||[]).length,24);
 console.log(stableCases,"fixed-geometry cases across six faces; layered tallit and feathered wings PASS");
 const combos=[
