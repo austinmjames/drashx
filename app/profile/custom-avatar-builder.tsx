@@ -63,23 +63,23 @@ export function CustomAvatarBuilder({initial,onApply,onDismiss,saving=false,erro
  return <dialog ref={dialog} aria-labelledby={`${id}-title`} aria-describedby={`${id}-description`}
    className="fixed inset-0 m-auto max-h-[calc(100dvh-1rem)] w-[calc(100%-1rem)] max-w-2xl overflow-hidden rounded-3xl bg-md-dialog p-0 text-fg-primary shadow-xl backdrop:bg-scrim/45"
    onCancel={event=>{event.preventDefault();event.stopPropagation();void dismiss();}} onClick={event=>{if(event.target===event.currentTarget){const r=event.currentTarget.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)void dismiss();}}}>
-  <div className="flex max-h-[calc(100dvh-1rem)] min-w-0 flex-col">
+  <div className="flex max-h-[calc(100dvh-1rem)] min-w-0 flex-col [@media(max-height:360px)]:overflow-y-auto">
    <header className="flex shrink-0 items-center justify-between gap-2 px-3 py-2 sm:px-4">
-    <div className="min-w-0"><h2 ref={title} tabIndex={-1} id={`${id}-title`} className="text-lg font-semibold outline-none">Custom avatar builder</h2><p id={`${id}-description`} className="text-xs text-fg-secondary">Gender only changes styling. Incompatible clothes reset; other hidden choices stay saved. Your avatar appears wherever your identity is shown.</p></div>
+    <div className="min-w-0"><h2 ref={title} tabIndex={-1} id={`${id}-title`} className="text-lg font-semibold outline-none">Custom avatar builder</h2><p id={`${id}-description`} className="text-xs text-fg-secondary"><span className="[@media(max-height:650px)]:hidden">Gender only changes styling. Incompatible clothes reset; other hidden choices stay saved. Your avatar appears wherever your identity is shown.</span><span className="hidden [@media(max-height:650px)]:inline">Avatar only. Incompatible clothes reset; other choices stay saved. Your avatar is public.</span></p></div>
     <button type="button" disabled={saving} aria-label="Close custom avatar builder" onClick={event=>void dismiss(event.currentTarget)} className="grid size-11 shrink-0 place-items-center rounded-full hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><X aria-hidden="true" className="size-5"/></button>
    </header>
-   <section data-avatar-sticky-preview className="grid shrink-0 justify-items-center gap-1 border-t border-border-subtle bg-md-surface-container px-3 py-2">
-    <div aria-label="Live avatar preview" role="img" data-avatar-preview-stage className="grid aspect-[4/3] w-full max-w-[min(16rem,44dvh)] place-items-center rounded-2xl bg-md-dialog"><CustomAvatarArt recipe={recipe} className="size-[clamp(5rem,20dvh,9rem)]"/></div>
+   <section data-avatar-sticky-preview className="grid shrink-0 justify-items-center gap-1 border-t border-border-subtle bg-md-surface-container px-3 py-2 [@media(max-height:650px)]:flex [@media(max-height:650px)]:items-center [@media(max-height:650px)]:justify-center [@media(max-height:650px)]:gap-3 [@media(max-height:650px)]:py-1">
+    <div aria-label="Live avatar preview" role="img" data-avatar-preview-stage className="grid aspect-[4/3] w-full max-w-[min(16rem,44dvh)] place-items-center rounded-2xl bg-md-dialog [@media(max-height:650px)]:max-w-[min(8rem,23dvh)] [@media(max-height:360px)]:max-w-[4rem]"><CustomAvatarArt recipe={recipe} className="size-[clamp(5rem,20dvh,9rem)] [@media(max-height:650px)]:size-[clamp(2.5rem,13dvh,5rem)] [@media(max-height:360px)]:size-10"/></div>
     <div className="flex flex-wrap justify-center gap-1">
-     <button type="button" disabled={saving} onClick={()=>setRecipe(previous=>randomCustomAvatar(previous))} className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 text-sm font-medium text-md-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><Dice5 className="size-4" aria-hidden="true"/>Randomize</button>
-     <button type="button" disabled={saving} onClick={()=>setRecipe(studio?studioAvatar(defaultExpandedAvatar):slots?slottedAvatar(defaultExpandedAvatar):expanded?defaultExpandedAvatar:defaultCustomAvatar)} className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 text-sm font-medium text-fg-secondary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><RotateCcw className="size-4" aria-hidden="true"/>Reset</button>
+     <button type="button" disabled={saving} aria-label="Randomize" title="Randomize" onClick={()=>setRecipe(previous=>randomCustomAvatar(previous))} className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 text-sm font-medium text-md-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><Dice5 className="size-4" aria-hidden="true"/><span className="[@media(max-height:650px)]:hidden">Randomize</span></button>
+     <button type="button" disabled={saving} aria-label="Reset" title="Reset" onClick={()=>setRecipe(studio?studioAvatar(defaultExpandedAvatar):slots?slottedAvatar(defaultExpandedAvatar):expanded?defaultExpandedAvatar:defaultCustomAvatar)} className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 text-sm font-medium text-fg-secondary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><RotateCcw className="size-4" aria-hidden="true"/><span className="[@media(max-height:650px)]:hidden">Reset</span></button>
     </div>
    </section>
    <div role="tablist" aria-label="Avatar categories" className="dx-scroll flex shrink-0 gap-1 overflow-x-auto border-y border-border-subtle bg-md-dialog px-2 py-1">
     {categories.map(({key,label,Icon},index)=><button key={key} ref={el=>{tabs.current[index]=el;}} type="button" role="tab" id={`${id}-${key}-tab`} aria-controls={`${id}-${key}-panel`} aria-selected={selected===index} tabIndex={selected===index?0:-1}
      onClick={()=>setCategory(key)} onKeyDown={e=>keyNav(e,index)} className="flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-sm font-medium text-fg-secondary aria-selected:bg-md-secondary-container aria-selected:text-fg-primary focus-visible:outline-2 focus-visible:outline-focus-ring"><Icon className="size-4" aria-hidden="true"/>{label}</button>)}
    </div>
-   <div ref={panel} data-avatar-options-scroll className="dx-scroll min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-contain px-3 py-3 sm:px-4">
+   <div ref={panel} data-avatar-options-scroll className="dx-scroll min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-contain px-3 py-3 sm:px-4 [@media(max-height:360px)]:min-h-36 [@media(max-height:650px)]:py-2">
     {categories.map(group=><section key={group.key} hidden={group.key!==category} role="tabpanel" id={`${id}-${group.key}-panel`} aria-labelledby={`${id}-${group.key}-tab`} className={group.key===category?"grid min-w-0 gap-3":undefined}>
      {group.key===category&&group.fields.filter(([field])=>field in options&&(!slots||field!=="accessory")&&relevant(field,recipe)).map(([field,label])=><div key={field} className="grid min-w-0 gap-1">
       <h3 id={`${id}-${field}-label`} className="text-sm font-medium">{field==="mouth"&&expanded?"Lip fullness":label}</h3>
@@ -108,10 +108,10 @@ export function CustomAvatarBuilder({initial,onApply,onDismiss,saving=false,erro
      </div>)}
     </section>)}
    </div>
-   <footer className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-border-subtle bg-md-dialog p-3">
-    {error&&<p role="alert" className="basis-full text-xs text-status-error">{error}</p>}<p className="basis-full text-xs text-fg-secondary">{registration?"Choose this avatar for your new account. Nothing is saved until you register.":"Apply to save this avatar for your profile and collaborators."}</p>
-    <button type="button" disabled={saving} onClick={event=>void dismiss(event.currentTarget)} className={accountSecondaryButtonClass}>Cancel</button>
-    <button type="button" disabled={saving} aria-busy={saving} onClick={apply} className={accountButtonClass}>{saving?"Saving…":registration?"Use avatar":"Apply & save avatar"}</button>
+   <footer className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-border-subtle bg-md-dialog p-3 [@media(max-height:650px)]:gap-1 [@media(max-height:650px)]:px-3 [@media(max-height:650px)]:py-2">
+    {error&&<p role="alert" className="basis-full text-xs text-status-error">{error}</p>}<p className="basis-full text-xs text-fg-secondary">{registration?"Saved only when you register.":"Apply to save your public avatar."}</p>
+    <button type="button" disabled={saving} onClick={event=>void dismiss(event.currentTarget)} className={accountSecondaryButtonClass+" [@media(max-height:650px)]:min-h-11"}>Cancel</button>
+    <button type="button" disabled={saving} aria-busy={saving} onClick={apply} className={accountButtonClass+" [@media(max-height:650px)]:min-h-11 [@media(max-height:650px)]:px-4"}>{saving?"Saving…":registration?"Use avatar":"Apply & save avatar"}</button>
    </footer>
   </div>
   {confirmationDialog}
