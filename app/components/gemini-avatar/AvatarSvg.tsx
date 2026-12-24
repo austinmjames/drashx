@@ -123,19 +123,21 @@ export function getFaceMetrics(shape: string): FaceMetrics {
 
     function renderPeyot(peyot: string, fill: string, shadow: string, m: FaceMetrics): string {
       if (!peyot || peyot === 'none') return '';
-      const l = 128 - m.rx + 1;
-      const r = 128 + m.rx - 1;
+      // Root the curl inside the temple, then follow the hairline down to the ear.
+      // Starting at the widest face coordinate at forehead height made the roots float.
+      const l = 128 - m.rx + 3, r = 128 + m.rx - 3;
       const count=peyot==='small'?2:peyot==='medium'?4:6;
       const curl=(x:number,sign:number)=>{
-        let d=`M${x} 94 Q${x+sign*2} 104 ${x} 110`;
-        for(let i=0;i<count;i++){const y=110+i*12,amp=5-i*.34;
+        const root=x+sign*(m.rx*.19);
+        let d=`M${root} 93 Q${x+sign*2} 103 ${x} 113`;
+        for(let i=0;i<count;i++){const y=113+i*12,amp=5-i*.34;
           d+=` C${x-sign*amp} ${y+2},${x-sign*amp} ${y+8},${x} ${y+8} C${x+sign*(amp*.8)} ${y+8},${x+sign*amp*.6} ${y+2},${x-sign*amp*.22} ${y+3} Q${x-sign*amp*.8} ${y+8},${x+sign*amp*.16} ${y+12}`;}
         return d;
       };
-      const strands=curl(l-1,1)+' '+curl(r+1,-1);
-      return `<g data-layer="peyot" fill="none" stroke-linecap="round"><path d="${strands}" stroke="${shadow}" stroke-width="5.3"/><path d="${strands}" stroke="${fill}" stroke-width="4"/><path d="${strands}" stroke="#fff" stroke-width=".8" opacity=".18"/></g>`;
-
+      const strands=curl(l,1)+' '+curl(r,-1);
+      return `<g data-layer="peyot" data-fit="temple-roots" fill="none" stroke-linecap="round"><path d="${strands}" stroke="${shadow}" stroke-width="5.3"/><path d="${strands}" stroke="${fill}" stroke-width="4"/><path d="${strands}" stroke="#fff" stroke-width=".8" opacity=".18"/></g>`;
     }
+
 
     function getUpperHeadPath(m: FaceMetrics): string {
       const outer = Math.max(m.templeX, m.rx, m.earX - 0.5) + 1.5;
@@ -147,10 +149,10 @@ export function getFaceMetrics(shape: string): FaceMetrics {
     }
 
     function renderFadeShell(fadePrefix: string, idTag: string, gradSuffix: string, m: FaceMetrics, topY = 76): string {
-      const capTop = Math.max(60, topY - 6);
-      const dLeft = `M62 ${capTop} L84 ${capTop} C82 92, 81 108, 81 124 L62 124 Z`;
-      const dRight = `M172 ${capTop} L194 ${capTop} L194 124 L175 124 C175 108, 174 92, 172 ${capTop} Z`;
-      return `<g data-fit="face-clip-fade" data-style="${idTag}" clip-path="url(#${fadePrefix}-face-clip)"><path d="${dLeft}" fill="url(#${fadePrefix}-${gradSuffix})"/><path d="${dRight}" fill="url(#${fadePrefix}-${gradSuffix})"/></g>`;
+      const capTop = Math.max(m.crownY - 3, topY - 6);
+      const l=128-m.rx,r=128+m.rx;
+      const d = `M${l-2} 123 C${l-2} ${capTop},96 ${capTop-12},128 ${capTop-12} C160 ${capTop-12},${r+2} ${capTop},${r+2} 123 Z`;
+      return `<g data-fit="face-clip-fade" data-style="${idTag}" clip-path="url(#${fadePrefix}-face-clip)"><path d="${d}" fill="url(#${fadePrefix}-${gradSuffix})"/></g>`;
     }
 
     function renderHairBack(style: string, fill: string, shadow: string, m: FaceMetrics): string {
@@ -1035,9 +1037,9 @@ export function getFaceMetrics(shape: string): FaceMetrics {
           break;
         case 'fedora-wide':
           inner = `<g data-style="fedora-wide">
-            <ellipse cx="128" cy="${bandY+4}" rx="${m.rx+42}" ry="11.5" fill="${shDeep}" opacity="0.34"/>
-            <ellipse cx="128" cy="${bandY+1}" rx="${m.rx+41}" ry="11" fill="${color}"/>
-            <path d="M${l-37} ${bandY+2} Q128 ${bandY+12} ${r+37} ${bandY+2}" stroke="${sh}" stroke-width="2.6" fill="none" opacity="0.55"/>
+            <ellipse cx="128" cy="${bandY+4}" rx="${Math.min(m.rx+42,77)}" ry="11.5" fill="${shDeep}" opacity="0.34"/>
+            <ellipse cx="128" cy="${bandY+1}" rx="${Math.min(m.rx+41,76)}" ry="11" fill="${color}"/>
+            <path d="M${128-Math.min(m.rx+37,74)} ${bandY+2} Q128 ${bandY+12} ${128+Math.min(m.rx+37,74)} ${bandY+2}" stroke="${sh}" stroke-width="2.6" fill="none" opacity="0.55"/>
             <path d="M${l+3} ${bandY-1} L${l+11} ${topY-4} C107 ${topY-14}, 119 ${topY-4}, 128 ${topY-4} C137 ${topY-4}, 149 ${topY-14}, ${r-11} ${topY-4} L${r-3} ${bandY-1} Z" fill="${color}"/>
             <path d="M113 ${topY-5} Q128 ${topY+1} 143 ${topY-5}" stroke="${shDeep}" stroke-width="3.2" fill="none" opacity="0.46"/>
             <path d="M${l+11} ${topY-1} L${l+17} ${bandY-9}" stroke="${hiSoft}" stroke-width="4" stroke-linecap="round"/>
@@ -1123,9 +1125,10 @@ export function getFaceMetrics(shape: string): FaceMetrics {
           return `<g data-layer="outfit-back" data-outfit="cardigan">
             <path d="M96 197 C106 189, 150 189, 160 197 L156 205 C142 197, 114 197, 100 205 Z" fill="${shadow}"/>
           </g>`;
+        case 'tallit':
+          return renderOutfitBack('t-shirt',base,shadow,accent,collar,skinBase,sec)+renderTallitBack();
         case 'scholarly-robe':
         case 'pastor-robe':
-        case 'tallit':
         case 'kittel':
         case 'thobe':
         case 'abaya':
@@ -1292,13 +1295,13 @@ export function getFaceMetrics(shape: string): FaceMetrics {
             <path d="M102 198 C110 212, 146 212, 154 198 L128 248 Z" fill="${secBase}"/>
             <path d="M99 198 L128 250 L157 198" stroke="${shadow}" stroke-width="7" stroke-linecap="round" fill="none"/>
           </g>`;
+        case 'tallit':
+          return renderOutfitFront('t-shirt',base,shadow,accent,collar,skinBase,sec)+renderTallitFront();
         case 'scholarly-robe':
-        case 'pastor-robe':
-        case 'tallit': {
-          const isTallit = outfit === 'tallit';
-          const stoleCol = isTallit ? '#1E3A8A' : '#C99B3B';
-          const stoleShade = isTallit ? '#172554' : '#926F1E';
-          const stoleStripe = isTallit ? 'rgba(255,255,255,0.68)' : 'rgba(254,240,138,0.48)';
+        case 'pastor-robe': {
+          const stoleCol = '#C99B3B';
+          const stoleShade = '#926F1E';
+          const stoleStripe = 'rgba(254,240,138,0.48)';
           return `<g data-layer="outfit-front" data-outfit="${outfit}">
             <path d="M40 256 C44 214, 72 197, 128 197 C184 197, 212 214, 216 256 Z" fill="${base}"/>${torsoSideShade}
             <path d="M98 197 C112 216, 144 216, 158 197 L152 256 L104 256 Z" fill="#F8FAFC" opacity="0.96"/>
@@ -1459,6 +1462,16 @@ export function getFaceMetrics(shape: string): FaceMetrics {
       return '';
     }
 
+    function renderTallitBack(): string {
+      return `<g data-layer="tallit-back"><path d="M77 209 Q88 191 106 187 Q128 196 150 187 Q168 191 179 209 L160 222 Q128 203 96 222Z" fill="#E8E4D9" stroke="#D5D0C2" stroke-width="1.1"/></g>`;
+    }
+
+    function renderTallitFront(): string {
+      // Two hanging panels over the shoulders, without a band across the neck.
+      const left=`<path d="M96 194 Q86 198 70 209 L77 246 Q91 254 111 248 L107 207 Q98 202 96 194Z" fill="#FDFCF5" stroke="#D8D5C9" stroke-width="1.2"/><path d="M75 225 Q90 230 109 227 M76 232 Q91 237 110 234" stroke="#254777" stroke-width="5" fill="none"/><path d="M77 240 Q92 245 110 242" stroke="#254777" stroke-width="1.7" fill="none"/>${[79,86,93,100,107].map((x,i)=>`<path d="M${x} ${248+(i===2?3:0)}q-2 5 0 10" stroke="#F5EFE0" stroke-width="2.2" stroke-linecap="round" fill="none"/>`).join('')}`;
+      return `<g data-layer="tallit-accessory" data-drape="front-panels">${left}<g transform="translate(256 0) scale(-1 1)">${left}</g></g>`;
+    }
+
     function renderExtras(extras: readonly string[], m: FaceMetrics, sec: OutfitColorMeta | null = null, mode = 'front', earSize = 'medium'): string {
       const tieColor = (sec && sec.base) ? sec.base : '#1E3A5F';
       const tieShadow = (sec && sec.shadow) ? sec.shadow : '#0F172A';
@@ -1470,12 +1483,13 @@ export function getFaceMetrics(shape: string): FaceMetrics {
       const parts = [];
       if (mode === 'behind') {
         if (active.has('angel-wings')) {
-          parts.push(`<g data-layer="angel-wings">
-            <path d="M84 198 C56 174, 24 166, 8 176 C22 186, 20 196, 14 202 C28 206, 26 216, 22 222 C38 222, 42 230, 42 238 C60 232, 76 222, 92 212 Z" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.6" stroke-linejoin="round"/>
-            <path d="M78 204 C56 188, 34 184, 20 190 M74 210 C56 198, 40 198, 28 206 M72 216 C58 208, 46 210, 38 218" stroke="#CBD5E1" stroke-width="1.4" fill="none" stroke-linecap="round"/>
-            <path d="M172 198 C200 174, 232 166, 248 176 C234 186, 236 196, 242 202 C228 206, 230 216, 234 222 C218 222, 214 230, 214 238 C196 232, 180 222, 164 212 Z" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.6" stroke-linejoin="round"/>
-            <path d="M178 204 C200 188, 222 184, 236 190 M182 210 C200 198, 216 198, 228 206 M184 216 C198 208, 210 210, 218 218" stroke="#CBD5E1" stroke-width="1.4" fill="none" stroke-linecap="round"/>
-          </g>`);
+          const feather=(x:number,y:number,len:number,width:number,angle:number,fill:string)=>`<path data-feather="true" d="M0 0 C${-width*.65} ${-len*.18} ${-width*.7} ${-len*.72} 0 ${-len} C${width*.7} ${-len*.72} ${width*.65} ${-len*.18} 0 0Z" transform="translate(${x} ${y}) rotate(${angle})" fill="${fill}" stroke="#CBD5E1" stroke-width="1.15" stroke-linejoin="round"/>`;
+          const left=`<path d="M94 213 C63 215 37 190 22 161 C12 141 18 128 25 138 C45 168 66 177 92 181 Q105 191 94 213Z" fill="#E4EAF2" stroke="#CBD5E1" stroke-width="1.4"/>${[
+            [49,198,69,15,-36],[58,207,68,15,-43],[67,213,60,15,-46],[77,218,53,15,-52],[87,220,45,14,-56],
+            [57,188,44,15,-36],[67,196,42,15,-42],[77,204,38,15,-48],[87,211,31,14,-52],
+            [73,188,25,14,-44],[83,195,24,14,-49],[93,204,21,12,-52]
+          ].map(([x,y,len,w,angle],i)=>feather(x,y,len,w,angle,i<5?'#F8FAFC':'#FFFFFF')).join('')}`;
+          parts.push(`<g data-layer="angel-wings" data-art="layered-feathers">${left}<g transform="translate(256 0) scale(-1 1)">${left}</g></g>`);
         }
         if (active.has('demon-wings')) {
           parts.push(`<g data-layer="demon-wings">
@@ -1489,9 +1503,7 @@ export function getFaceMetrics(shape: string): FaceMetrics {
         }
         return parts.join('');
       }
-      if(active.has('tallit')){
-        parts.push(`<g data-layer="tallit-accessory"><path d="M95 190 Q128 207 161 190 L185 204L180 246Q159 250 146 240 L148 209Q128 220 108 209 L110 240Q97 250 76 246L71 204Z" fill="#FDFCF5" stroke="#D8D5C9" stroke-width="1.2"/><path d="M79 223 L108 226 M79 230L109 233 M147 226L177 223 M147 233L177 230" stroke="#254777" stroke-width="5"/><path d="M79 237L109 240 M147 240L177 237" stroke="#254777" stroke-width="1.8"/>${[79,84,90,95,101,106,150,155,161,166,172,177].map((x,i)=>`<path d="M${x} ${i<6?246-(i%3)*2:244+(i%3)}q-2 5 0 10" stroke="#F5EFE0" stroke-width="2.2" stroke-linecap="round" fill="none"/>`).join('')}</g>`);
-      }
+      if(active.has('tallit')) parts.push(renderTallitFront());
       if(active.has('earbuds')){
         parts.push(`<g data-layer="earbuds" data-portrait-audio="earbuds"><rect x="${earL-2}" y="122" width="6" height="13" rx="3" fill="#FBFDFF" stroke="#9CA3AF" stroke-width=".8"/><rect x="${earR-4}" y="122" width="6" height="13" rx="3" fill="#FBFDFF" stroke="#9CA3AF" stroke-width=".8"/><path d="M${earL+1} 133v5M${earR-1} 133v5" stroke="#E2E8F0" stroke-width="3.2" stroke-linecap="round"/></g>`);
       }
@@ -1772,7 +1784,7 @@ export function getFaceMetrics(shape: string): FaceMetrics {
       if (id === 'book-badge') return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="174 174 56 56" width="52" height="52">${renderExtras(['book-badge'], m)}</svg>`;
       if (id === 'sparkles') return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="32 42 52 52" width="52" height="52" style="background:#1A73E8;border-radius:12px;">${renderExtras(['sparkles'], m)}</svg>`;
       if (id === 'earbuds') return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="72 112 112 32" width="58" height="58">${renderExtras(['earbuds'],m)}</svg>`;
-      if (id === 'tallit') return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="68 186 120 76" width="60" height="60">${renderExtras(['tallit'],m)}</svg>`;
+      if (id === 'tallit') return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="68 186 120 76" width="60" height="60">${renderTallitBack()}${renderTallitFront()}</svg>`;
       if (id === 'headphones') return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="62 46 132 110" width="58" height="58">${renderExtras(['headphones'], m)}</svg>`;
       if (id === 'hearing-aid') return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="52" height="52"><path d="M24 14 C12 20, 12 40, 26 48" stroke="#38BDF8" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="28" cy="40" r="6" fill="#E2E8F0" stroke="#475569" stroke-width="2"/><path d="M40 14 C52 20, 52 40, 38 48" stroke="#38BDF8" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="36" cy="40" r="6" fill="#E2E8F0" stroke="#475569" stroke-width="2"/></svg>`;
       if (id === 'hair-clip') return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="56" height="56"><g transform="translate(32,32) rotate(-18)"><rect x="-22" y="-8" width="44" height="16" rx="8" fill="#EC4899" stroke="#BE185D" stroke-width="2.2"/><circle cx="-9" cy="0" r="3.6" fill="#FDE68A"/><circle cx="7" cy="0" r="3.6" fill="#FFFFFF" opacity="0.88"/></g></svg>`;
@@ -1789,6 +1801,23 @@ export function getFaceMetrics(shape: string): FaceMetrics {
       if (['bow-tie','bow-tie-red','bow-tie-black','bow-tie-white'].includes(id)) { const oc2 = OUTFIT_COLORS.find(c => c.id === (cfg.outfitSecondaryColor || 'warm-oatmeal')) || OUTFIT_COLORS[2]; return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="106 194 44 32" width="56" height="56">${renderExtras([id], m, oc2)}</svg>`; }
       if (id === 'name-badge') return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 44" width="60" height="44"><rect x="4" y="9" width="52" height="26" rx="4" fill="#0F172A" stroke="#FFFFFF" stroke-width="1.8"/><rect x="10" y="15" width="30" height="3.8" rx="1.9" fill="#FFFFFF"/><rect x="10" y="22" width="40" height="3" rx="1.5" fill="#CBD5E1"/><rect x="10" y="28" width="22" height="2.2" rx="1.1" fill="#94A3B8"/><line x1="7" y1="11.5" x2="53" y2="11.5" stroke="rgba(255,255,255,0.25)" stroke-width="1.2"/></svg>`;
       return NONE_ICON_SVG;
+    }
+
+    // A crown-only compression leaves the lower hairline/brim seated while
+    // giving extreme styles headroom in the fixed portrait camera.
+    function fitHairVolume(markup: string, style: string, back = false): string {
+      const scale=style==='afro'&&back?.68:['mohawk','bun','man-bun','half-up-half-down','textured-quiff','taper-fade-curls'].includes(style)?.78:1;
+      return markup&&scale!==1?`<g data-fit="hair-volume" transform="translate(128 112) scale(1 ${scale}) translate(-128 -112)">${markup}</g>`:markup;
+    }
+
+    function fitHatVolume(markup: string, style: string, m: FaceMetrics): string {
+      const scale=style==='papal-mitre'?.65:style==='beanie-pom'?.80:1;
+      const anchor=m.crownY+26;
+      return markup&&scale!==1?`<g data-fit="hat-crown" transform="translate(128 ${anchor}) scale(1 ${scale}) translate(-128 -${anchor})">${markup}</g>`:markup;
+    }
+
+    function renderPortraitHalo():string {
+      return `<g data-layer="halo" data-fit="fixed-frame"><ellipse cx="128" cy="24" rx="33" ry="7" fill="none" stroke="#FACC15" stroke-width="5"/><ellipse cx="128" cy="24" rx="33" ry="7" fill="none" stroke="#FEF9C3" stroke-width="1.6"/></g>`;
     }
 
     export function renderAvatarSvgString(config: AvatarConfig, opts: {idPrefix?: string;size?: number|string;title?:string;circular?:boolean} = {}): string {
@@ -1818,21 +1847,15 @@ export function getFaceMetrics(shape: string): FaceMetrics {
       const fullWrapHeadwear = ['hijab','niqab','burqa','nun-veil','headscarf'].includes(cfg.headwear);
       const standardHat = ['baseball-cap','beanie','beanie-pom','flat-cap','academic-cap','trucker-cap-forward','trucker-cap-sideways','trucker-cap-backwards','papal-mitre','fedora','fedora-wide','shtreimel','kufi','turban','tichel','biretta'].includes(cfg.headwear);
       const hatClipY = m.crownY + (cfg.headwear==='tichel'?35:24);
-      // A caricatured dimensional rig: enlarge head while keeping neck/body grounded.
-      // High crowns and wide headwear retain more headroom.
-      const tall=['papal-mitre','shtreimel','turban','biretta','academic-cap','crown','beanie-pom'].includes(cfg.headwear)||(!standardHat&&!fullWrapHeadwear&&['afro','mohawk','bun','man-bun','skin-fade-pomp','taper-fade-curls','curly','textured-quiff'].includes(cfg.hairstyle))||cfg.extras.includes('halo');
-      const headX=tall?1.27:standardHat||fullWrapHeadwear?1.40:1.49;
-      const headY=tall?1.01:standardHat||fullWrapHeadwear?1.14:1.25;
+      // One camera and one anatomical rig for every recipe. Hair, hats, wings and
+      // other accessories are fitted to the portrait; they never resize the head.
+      const headX=1.38, headY=1.14;
       const rigTransform=`translate(128 184) scale(${headX} ${headY}) translate(-128 -184)`;
-      // Uniform camera punch-in preserves the approved portrait proportions.
-      // Keep top headroom and crop the lower torso, not stretch the face.
-      const highCrown=['papal-mitre','shtreimel','turban','biretta','academic-cap','crown','beanie-pom','fedora-wide'].includes(cfg.headwear)||(!standardHat&&!fullWrapHeadwear&&['afro','mohawk','bun','man-bun','taper-fade-curls','curly'].includes(cfg.hairstyle))||cfg.extras.includes('halo');
-      const wideOrCovered=fullWrapHeadwear||cfg.headwear==='tichel'||cfg.headwear==='fedora'||cfg.extras.includes('headphones')||cfg.extras.includes('angel-wings');
-      const foregroundScale=highCrown?1.05:wideOrCovered?1.10:1.20;
+      const foregroundScale=1.14;
       const foregroundTransform=`translate(128 58) scale(${foregroundScale}) translate(-128 -58)`;
-      const headExtras=cfg.extras.filter(v=>['earrings','earring-hoop','earring-drop','gauge-medium','gauge-large','headphones','hearing-aid','earbuds','hair-clip','eye-patch','monocle','party-horn','cigar','halo','sparkles'].includes(v));
-      const bodyExtras=cfg.extras.filter(v=>!headExtras.includes(v));
-      const kippahLift=['kippah','kippah-small','kippah-large','zucchetto'].includes(cfg.headwear)?(['afro','taper-fade-curls','curly','textured-quiff','skin-fade-pomp'].includes(cfg.hairstyle)?-25:cfg.hairstyle!=='none'?-3:0):0;
+      const headExtras=cfg.extras.filter(v=>['earrings','earring-hoop','earring-drop','gauge-medium','gauge-large','headphones','hearing-aid','earbuds','hair-clip','eye-patch','monocle','party-horn','cigar','sparkles'].includes(v));
+      const bodyExtras=cfg.extras.filter(v=>!headExtras.includes(v)&&v!=='halo'&&(v!=='tallit'||cfg.outfit!=='tallit'));
+      const kippahLift=['kippah','kippah-small','kippah-large','zucchetto'].includes(cfg.headwear)?(['afro','taper-fade-curls','curly','textured-quiff','skin-fade-pomp'].includes(cfg.hairstyle)?-18:cfg.hairstyle!=='none'?-3:0):0;
       const brimClipId = idPrefix + '-below-brim';
       const earL = RIG.CX - m.earX, earR = RIG.CX + m.earX, neckX = RIG.CX - m.neckW / 2;
 
@@ -1855,11 +1878,13 @@ export function getFaceMetrics(shape: string): FaceMetrics {
     ${bg.orbColor ? `<circle cx="192" cy="56" r="76" fill="${bg.orbColor}" opacity="${bg.orbOpacity ?? .25}"/>` : ''}
     ${bg.orbColor ? `<circle cx="52" cy="212" r="64" fill="${bg.orbColor}" opacity="${(bg.orbOpacity ?? .25) * 0.5}"/>` : ''}
     ${renderExtras(cfg.extras, m, null, 'behind')}
+    ${cfg.extras.includes('halo')?renderPortraitHalo():''}
     <g data-portrait-foreground-scale="${foregroundScale}" transform="${foregroundTransform}">
     <g transform="${rigTransform}" data-layer="portrait-back-head">${renderHeadwearBack(cfg.headwear, cfg.outfit==='burqa'?outfitColor.base:headwearColor, m, headwearSecColor)}
-    ${!fullWrapHeadwear ? (standardHat?`<g clip-path="url(#${brimClipId})">${renderHairBack(cfg.hairstyle,hairFill,hair.shadow,m)}</g>`:renderHairBack(cfg.hairstyle, hairFill, hair.shadow, m)) : ''}</g>
+    ${!fullWrapHeadwear ? (standardHat?`<g clip-path="url(#${brimClipId})">${fitHairVolume(renderHairBack(cfg.hairstyle,hairFill,hair.shadow,m),cfg.hairstyle,true)}</g>`:fitHairVolume(renderHairBack(cfg.hairstyle, hairFill, hair.shadow, m),cfg.hairstyle,true)) : ''}</g>
     ${renderOutfitBack(cfg.outfit, outfitColor.base, outfitColor.shadow, outfitColor.accent, outfitColor.collar, skin.base, OUTFIT_COLORS.find(c => c.id === (cfg.outfitSecondaryColor || 'warm-oatmeal')) || OUTFIT_COLORS[5])}
-    ${renderNeck(m, skin.base, skin.shadow, true)}
+    ${cfg.extras.includes('tallit')&&cfg.outfit!=='tallit'?renderTallitBack():''}
+    ${renderNeck(m, skin.base, skin.shadow, !cfg.beard||cfg.beard==='none')}
     ${renderOutfitFront(cfg.outfit, outfitColor.base, outfitColor.shadow, outfitColor.accent, outfitColor.collar, skin.base, OUTFIT_COLORS.find(c => c.id === (cfg.outfitSecondaryColor || 'warm-oatmeal')) || OUTFIT_COLORS[5])}
     ${(()=>{const markup=renderExtras(bodyExtras,m,OUTFIT_COLORS.find(c=>c.id===(cfg.outfitSecondaryColor||'warm-oatmeal'))||OUTFIT_COLORS[5]);return cfg.jewelryColor==='silver'?markup.replace(/#E5B94C/g,'#CBD5E1').replace(/#B78926/g,'#64748B').replace(/#FFF7D6|#FFF8DB/g,'#F8FAFC'):markup})()}
     <g transform="${rigTransform}" data-portrait-head-scale="${headX}">
@@ -1867,19 +1892,19 @@ export function getFaceMetrics(shape: string): FaceMetrics {
     <path d="${getFacePath(cfg.faceShape)}" fill="url(#${faceId})"/>
     ${(() => { const stg = AGE_STAGES.find(a => a.id === (cfg.ageStage || ({youth:'youth',adult:'no-blush','middle-aged':'weathered',senior:'elder'} as const)[cfg.ageAppearance])) || AGE_STAGES[0]; return (stg.id==='youth'?`<path d="M88 130 Q103 120 117 137 L112 151 Q93 151 88 130Z M168 130 Q153 120 139 137 L144 151 Q163 151 168 130Z" fill="${skin.blush}" opacity=".35" data-layer="youth-flush"/>`:'') + renderAgeTexture(stg.id, skin.shadow, m); })()}
     <ellipse cx="127" cy="133" rx="9" ry="12" fill="url(#${idPrefix}-nose-light)"/>${configuredNose(cfg.nose,skin.shadow).replace('stroke-width="2.3"','stroke-width="1.9"')}
-    ${fullWrapHeadwear ? '' : (standardHat ? `<g data-clip="below-brim" clip-path="url(#${brimClipId})">${renderHairFront(cfg.hairstyle, hairFill, hair.highlight, hair.shadow, false, m, idPrefix)}</g>` : renderHairFront(cfg.hairstyle, hairFill, hair.highlight, hair.shadow, false, m, idPrefix))}
+    ${fullWrapHeadwear ? '' : (standardHat ? `<g data-clip="below-brim" clip-path="url(#${brimClipId})">${fitHairVolume(renderHairFront(cfg.hairstyle, hairFill, hair.highlight, hair.shadow, false, m, idPrefix),cfg.hairstyle)}</g>` : fitHairVolume(renderHairFront(cfg.hairstyle, hairFill, hair.highlight, hair.shadow, false, m, idPrefix),cfg.hairstyle))}
     ${!fullWrapHeadwear?renderHairShoulderLocks(cfg.hairstyle,hairFill,hair.shadow,hair.highlight,m):''}
     ${renderFreckles(cfg.freckles || 'none', skin.shadow, m)}
     ${renderWrinkles(cfg.wrinkleType || 'none', cfg.wrinkleIntensity || 'medium', skin.shadow, m)}
     ${renderMole(cfg.mole || 'none', m)}
-    ${fullWrapHeadwear?'':renderPeyot(cfg.peyot || 'none', hairFill, hair.shadow, m)}
     ${(() => { const fhC = (HAIR_COLORS.find(h => h.id === (cfg.facialHairColor || cfg.hairColor)) || hair).base; const bd = cfg.beard || 'none'; const mu = (cfg.mustache === 'classic-mustache' ? 'mustache' : (cfg.mustache || 'none')); const connected=mu==='mustache'&&['short-beard','full-beard','connected-beard','long-beard'].includes(bd);return renderBeardBase(bd, fhC, m) + renderMouthSurround(bd, skin.base) + '<g data-portrait-mouth-expression="'+cfg.mouth+'" data-portrait-lip-fullness="'+cfg.lipFullness+'">' + configuredMouth(cfg.mouth, cfg.lipstickColor==='none'?undefined:LIPSTICK_COLORS.find(c=>c.id===cfg.lipstickColor)?.swatch,cfg.lipFullness) + '</g>' + (connected?'<g data-portrait-beard-join="true">'+renderMustacheLayer('full-beard',fhC,m)+'</g>':renderMustacheLayer(mu, fhC, m)); })()}
+    ${fullWrapHeadwear?'':renderPeyot(cfg.peyot || 'none', hairFill, hair.shadow, m)}
     <g transform="translate(0 -3)">${configuredBrow(cfg.eyebrows,hair.base,cfg.eyebrowThickness)}</g>
     ${cfg.scar === 'black-eye' ? renderScar('black-eye', skin.shadow, m, idPrefix) : ''}
     <g data-portrait-eye-shape="${cfg.eyes}" data-eye-spacing="${cfg.eyeSpacing??'normal'}" transform="translate(128 121) scale(1.05 1.53) translate(-128 -121)">${renderEyes(cfg.eyes, eyeColor,cfg.eyeSpacing).replaceAll('fill="#FFFFFF"','fill="url(#'+idPrefix+'-sclera)"').replaceAll('fill="'+eyeColor+'"','fill="url(#'+idPrefix+'-iris)"').replace(/(<circle[^>]* r="(?:1\.[0-9]|1|2\.1)" )fill="url\(#[^"]+?-sclera\)"/g,'$1fill="#FFFFFF"')}${cfg.presentation==='feminine'?feminineLashes(cfg.eyes):''}</g>
     ${cfg.scar && cfg.scar !== 'black-eye' ? renderScar(cfg.scar, skin.shadow, m, idPrefix) : ''}
     ${renderEyewear(cfg.eyewear, eyewearColor, m, idPrefix)}
-    <g transform="translate(0 ${kippahLift})">${renderHeadwearFront(cfg.headwear, cfg.outfit==='burqa'?outfitColor.base:headwearColor, m, headwearSecColor,cfg.faceShape)}</g>
+    <g transform="translate(0 ${kippahLift})">${fitHatVolume(renderHeadwearFront(cfg.headwear, cfg.outfit==='burqa'?outfitColor.base:headwearColor, m, headwearSecColor,cfg.faceShape),cfg.headwear,m)}</g>
     ${(()=>{const markup=renderExtras(headExtras,m,OUTFIT_COLORS.find(c=>c.id===(cfg.outfitSecondaryColor||'warm-oatmeal'))||OUTFIT_COLORS[5],'front',cfg.earSize);return cfg.jewelryColor==='silver'?markup.replace(/#E5B94C/g,'#CBD5E1').replace(/#B78926/g,'#64748B').replace(/#FFF7D6|#FFF8DB/g,'#F8FAFC'):markup})()}
     </g>
     </g>

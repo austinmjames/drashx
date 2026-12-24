@@ -174,12 +174,16 @@ try{
   assert.equal(await next.count(),0);await previous.waitFor();assert.equal(await preview.getAttribute("data-hair-style"),chosenHair,"arrows scroll without changing recipe");
   for(let i=0;i<20&&await previous.count();i++){await previous.click();await page.waitForTimeout(40);}
   assert.equal(await previous.count(),0);
-  await choice("Hairstyle","Locs").click();const locs=await preview.innerHTML();await choice("Hairstyle","Mohawk").click();assert.notEqual(await preview.innerHTML(),locs);
+  const rigBefore=await preview.locator('[data-portrait-head-scale]').getAttribute('transform');
+  const cameraBefore=await preview.locator('[data-portrait-foreground-scale]').getAttribute('transform');
+  const expectFixedRig=async()=>{assert.equal(await preview.locator('[data-portrait-head-scale]').getAttribute('transform'),rigBefore);assert.equal(await preview.locator('[data-portrait-foreground-scale]').getAttribute('transform'),cameraBefore);await expectBounds();};
+  for(const name of ["Side part","Mid fade","Skin fade pomp"]){await choice("Hairstyle",name).click();await expectFixedRig();}
+  await choice("Hairstyle","Locs").click();await expectFixedRig();const locs=await preview.innerHTML();await choice("Hairstyle","Mohawk").click();await expectFixedRig();assert.notEqual(await preview.innerHTML(),locs);
   assert.equal(await choice("Hairstyle","Mohawk").locator("[data-avatar-option-art=hair]").count(),1);
   await choice("Beard","Full beard").click();await choice("Mustache","Classic mustache").click();assert.equal(await choice("Beard","Full beard").getAttribute("aria-pressed"),"true");
   await choice("Mustache","None").click();await dialog.getByRole("button",{name:"Undo",exact:true}).click();assert.equal(await choice("Mustache","Classic mustache").getAttribute("aria-pressed"),"true");await dialog.getByRole("button",{name:"Redo",exact:true}).click();assert.equal(await choice("Mustache","None").getAttribute("aria-pressed"),"true");
   await choice("Mustache","Classic mustache").click();
-  await tab("Hats").click();await choice("Hats & headwear","Baseball hat (DX)").click();assert.equal(await group("Secondary headwear color").count(),1);await choice("Secondary headwear color","White").click();
+  await tab("Hats").click();await choice("Hats & headwear","Fedora").click();await expectFixedRig();await choice("Hats & headwear","Baseball hat (DX)").click();await expectFixedRig();assert.equal(await group("Secondary headwear color").count(),1);await choice("Secondary headwear color","White").click();
   await tab("Extras").click();assert.equal(await group("Glasses").count(),1);assert.equal(await group("Playful extras").count(),1);await group("Playful extras").getByRole("button",{name:/duck/i}).click();
   await tab("Background").click();await choice("Background color","Rainbow").click();assert.equal(await preview.getAttribute("data-avatar-background"),"gradient-rainbow");assert(await preview.locator("svg linearGradient stop").count()>=5);
   await tab("Outfit").click();await choice("Shirt style","Suit with collared shirt").click();await choice("Shirt color","Black").click();const beforeSecondary=await preview.innerHTML();await choice("Secondary shirt color","Teal").click();
