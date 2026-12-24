@@ -51,7 +51,7 @@ const api=createServer(async(req,res)=>{
     case "project_members": return send(authorized?[{project_id:10,user_id:id,role}]:[]);
     case "projects": return send(authorized&&(!params.has("slug")||params.get("slug")==="eq."+project.slug)?[project]:[]);
     case "project_verse_numbering": return send([]);
-    case "books": return send([{id:69,work_id:7,slug:"al-baqarah",title:"Al-Baqarah",osis_code:"S002",sort_order:2,works:{title:"Quran",language_code:"ar",sort_order:3},chapters:[{number:2}]}]);
+    case "books": return send(params.has("slug")&&params.get("slug")!=="eq.al-baqarah"?[]:[{id:69,work_id:7,slug:"al-baqarah",title:"Al-Baqarah",osis_code:"S002",sort_order:2,works:{title:"Quran",language_code:"ar",sort_order:3},chapters:[{number:2}]}]);
     case "project_books": return send([{book_id:69}]);
     case "project_progress": return send({books:[{id:1,covered:2,translated:1}]});
     case "chapters": {
@@ -103,6 +103,37 @@ let browser;
 try{
  let ready=false;for(let i=0;i<60&&!ready;i++){try{ready=(await fetch(base+"/login",{signal:AbortSignal.timeout(5000)})).ok;}catch{await sleep(200);}}assert(ready);
  browser=await chromium.launch({executablePath:await bundled.executablePath(),args:bundled.args});
+ if(process.argv.includes("--verify-guest")){
+  for(const [width,actor] of [[320,null],[1280,null],[1280,Object.keys(accounts)[2]]]){
+   const c=await browser.newContext({viewport:{width,height:860},hasTouch:width<768,isMobile:width<768,serviceWorkers:"block"});
+   await c.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
+   if(actor)await c.addCookies([{name:"sb-127-auth-token",value:session(actor),url:base}]);
+   const page=await c.newPage();page.setDefaultTimeout(15000);
+   const errors=[];page.on("pageerror",e=>errors.push(e.message));
+   await page.goto(base+"/read/al-baqarah/2");
+   const ayah=page.locator("article[id='S002.2.1']");
+   await ayah.getByRole("button",{name:/Open commentary for Al-Baqarah.*2:1/}).click();
+   await page.getByText("Start a project to write commentary. The reference translation is read-only.",{exact:true}).filter({visible:true}).waitFor();
+   assert.equal(await page.getByText("Start a project to write commentary and edit the translation.",{exact:true}).count(),0);
+   const cta=page.getByText("Start a project to write commentary. The reference translation is read-only.",{exact:true}).filter({visible:true}).locator("..").getByRole("link",{name:"Create project",exact:true});
+   assert.match(await cta.getAttribute("href"),/book=al-baqarah&chapter=2&v=1/);
+   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+   await page.goto(base+"/read/genesis/1");
+   const verse=page.locator("article[id='Gen.1.1']");
+   await verse.getByRole("button",{name:/Open commentary for Genesis 1:1/}).click();
+   await page.getByText("Start a project to write commentary and edit the translation.",{exact:true}).filter({visible:true}).waitFor();
+   assert.equal(await page.getByText("Start a project to write commentary. The reference translation is read-only.",{exact:true}).count(),0);
+   await page.goto(base+"/read/1-nephi/1");
+   const bomVerse=page.locator("article[id='1Ne.1.1']");
+   await bomVerse.getByRole("button",{name:/Open commentary for 1 Nephi 1:1/}).click();
+   await page.getByText("Start a project to write commentary. Translation editing is not yet available for this text.",{exact:true}).filter({visible:true}).waitFor();
+   assert.equal(await page.getByText("Start a project to write commentary and edit the translation.",{exact:true}).count(),0);
+   assert.equal(await page.getByText("Start a project to write commentary. The reference translation is read-only.",{exact:true}).count(),0);
+   assert.deepEqual(errors,[]);
+   await c.close();
+   console.log(width+"px "+(actor?"signed-in without project":"anonymous")+" Quran read-only, Genesis editable, Book of Mormon not-yet-available guest copy PASS");
+  }
+ }
  for(const [width,actor] of [[390,jewish],[1280,christian]]){
   const c=await browser.newContext({viewport:{width,height:860},hasTouch:width<768,isMobile:width<768,serviceWorkers:"block"});
   await c.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort());

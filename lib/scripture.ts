@@ -3,6 +3,7 @@ import path from "node:path";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { bundledOriginalEditions } from "@/lib/bundled-original-editions";
 import { bundledEdition } from "@/lib/bundled-translation-editions";
+import { projectTranslationEditingStatus } from "@/lib/catalog-rights";
 import { standardTranslationSlug } from "@/lib/project-translation-base";
 import { PARASHOT } from "@/data/parashot";
 import type { PickerDivision, ReaderChapter, ReaderVerse } from "@/lib/reader-types";
@@ -345,6 +346,7 @@ export async function loadChapter(
     direction: book.direction,
     languageCode: book.languageCode,
     translationTitle: loaded?.baseTitle ?? book.translationTitle,
+    translationEditing: projectTranslationEditingStatus(book, catalog().works?.find(work => work.slug === book.work)),
     ...(choices.length ? { publicTranslationChoices: choices } : {}),
     ...(originalChoices.length?{publicOriginalChoices:originalChoices}:{}),
     workTitle: scriptureWorkTitle(book.work),
