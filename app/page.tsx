@@ -1,5 +1,5 @@
 import {infoPillClass} from "@/app/components/neutral-pill";
-import { ArrowRight, BookOpen, ChevronDown, FilePenLine, FolderPlus, Layers3 } from "lucide-react";
+import { ArrowRight, BookOpen, ChevronDown, FilePenLine, FolderPlus, Layers3, LogIn } from "lucide-react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
@@ -104,12 +104,9 @@ function MarketingHome() {
               {heroDescription}
             </p>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
-              <Suspense fallback={<ProjectActionPlaceholder />}><ProjectAction /></Suspense>
-              <Link href="/browse" className={accountSecondaryButtonClass}>
-                <BookOpen aria-hidden="true" className="size-4" /> Browse texts
-              </Link>
+              <Suspense fallback={<><ProjectActionPlaceholder /><Skeleton className="h-11 w-28 rounded-full" /></>}><ProjectAction showGuestLogin /></Suspense>
             </div>
-            <p className="mt-3 text-sm leading-6 text-fg-secondary-elevated">Start reading without an account.</p>
+            <p className="mt-3 text-sm leading-6 text-fg-secondary-elevated"><Link href="/browse" className="inline-flex min-h-11 items-center rounded-lg px-2 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-focus-ring">Read without an account</Link></p>
           </div>
 
         </div>
@@ -169,12 +166,12 @@ function ProjectActionPlaceholder() {
   return <Skeleton className="h-12 w-[10.5rem] rounded-full" />;
 }
 
-async function ProjectAction() {
+async function ProjectAction({showGuestLogin=false}:{showGuestLogin?:boolean}) {
   const [{ user }, resume] = await Promise.all([currentUser(), currentProjectResume()]);
   const Icon = resume ? FilePenLine : FolderPlus;
   const label = resume ? (resume.project.role === "viewer" ? "Open project" : "Start writing") : "Start a project";
   const href = resume?.href ?? (user ? "/projects/new" : "/register?next=%2Fprojects%2Fnew");
-  return <Link href={href} prefetch={false} className={`${accountButtonClass} min-w-[10.5rem]`}>
+  return <><Link href={href} prefetch={false} className={`${accountButtonClass} min-w-[10.5rem]`}>
     <Icon aria-hidden="true" className="size-4" /> {label}
-  </Link>;
+  </Link>{showGuestLogin&&!user&&<Link href="/login" prefetch={false} className={accountSecondaryButtonClass}><LogIn aria-hidden="true" className="size-4"/> Log in</Link>}</>;
 }

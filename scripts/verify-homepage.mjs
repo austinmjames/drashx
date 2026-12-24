@@ -118,7 +118,9 @@ try {
     await page.keyboard.press("Enter");
     assert(await details.first().evaluate(el=>el.open));
     assert(await details.first().locator("p").isVisible());
-    const secondary=main.getByRole("link",{name:"Browse texts",exact:true});
+    const login=main.getByRole("link",{name:"Log in",exact:true});
+    assert.equal(await login.count(),1);assert.equal(await login.getAttribute("href"),"/login");assert((await login.boundingBox()).height>=44);
+    const secondary=main.getByRole("link",{name:"Read without an account",exact:true});
     assert.equal(await secondary.getAttribute("href"),"/browse");
     assert.equal(await main.getByRole("link",{name:"User Guide"}).getAttribute("href"),"/help/user-guide");
     const footer=page.getByRole("contentinfo").getByRole("navigation",{name:"Footer"});
@@ -136,10 +138,15 @@ try {
   }
   const guest=await browser.newPage();
   await guest.goto(base);
-  await guest.getByRole("main").getByRole("link",{name:"Browse texts",exact:true}).click();
+  await guest.getByRole("main").getByRole("link",{name:"Start a project",exact:true}).first().click();
+  await guest.waitForURL(url=>url.pathname==="/register"&&url.searchParams.get("next")==="/projects/new");
+  await guest.getByRole("main").getByRole("heading",{level:1}).waitFor();
+  await guest.goto(base); await guest.getByRole("main").getByRole("link",{name:"Log in",exact:true}).click();
+  await guest.waitForURL("**/login");
+  await guest.goto(base); await guest.getByRole("main").getByRole("link",{name:"Read without an account",exact:true}).click();
   await guest.waitForURL("**/browse");
   await guest.getByRole("heading",{name:"Books",exact:true}).waitFor();
-  console.log("Guest Browse texts works through the rendered route.");
+  console.log("Guest reading link works through the rendered route.");
 } finally {
   await browser?.close(); app.kill(); api.closeAllConnections(); api.close();
 }
