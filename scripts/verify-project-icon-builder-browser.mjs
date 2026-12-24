@@ -56,12 +56,23 @@ try{
   const page=await c.newPage();page.setDefaultTimeout(20000);
   await page.goto(base+"/projects/icon-fixture");await page.getByRole("button",{name:"Edit project icon"}).click();
   const dialog=page.getByRole("dialog",{name:"Project icon"});await dialog.getByRole("img",{name:"Icon fixture icon preview"}).waitFor();
-  const tabs=dialog.getByRole("tablist",{name:"Icon builder categories"});await tabs.getByRole("tab",{name:"Logo"}).click();
+  const tabs=dialog.getByRole("tablist",{name:"Icon builder categories"});
+  await tabs.getByRole("tab",{name:"Color"}).click();
+  const track=dialog.getByRole("listbox",{name:"Background palettes and fills"});
+  const previousArrow=dialog.getByRole("button",{name:"Previous Background palettes and fills options"});
+  const nextArrow=dialog.getByRole("button",{name:"Next Background palettes and fills options"});
+  await nextArrow.waitFor();assert.equal(await previousArrow.count(),0);assert.equal(await track.locator("..").locator('[data-carousel-fade="previous"]').count(),0);
+  for(let i=0;i<30&&await nextArrow.count();i++){await nextArrow.press("Enter");await page.waitForTimeout(100);}
+  await nextArrow.waitFor({state:"hidden"});assert.equal(await track.locator("..").locator('[data-carousel-fade="next"]').count(),0);assert.equal(await previousArrow.evaluate(e=>e===document.activeElement),true);
+  await tabs.getByRole("tab",{name:"Logo"}).click();
+  const scale=dialog.getByRole("slider",{name:"Logo scale"});assert.equal(await scale.getAttribute("min"),"0.7");assert.equal(await scale.getAttribute("max"),"1.25");
+  await scale.press("End");const preview=dialog.getByRole("img",{name:"Icon fixture icon preview"});const atMaximum=await preview.innerHTML();await scale.press("ArrowRight");assert.equal(await scale.inputValue(),"1.25");assert.equal(await preview.innerHTML(),atMaximum);
+
   await dialog.evaluate(e=>e.scrollTop=e.scrollHeight);assert((await tabs.boundingBox()).y>=(await dialog.boundingBox()).y-1);
   assert(await dialog.evaluate(e=>e.scrollWidth<=e.clientWidth+1));
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   const previous=writes;await dialog.getByRole("button",{name:"Randomize icon"}).click();await dialog.getByRole("button",{name:"Undo",exact:true}).click();await dialog.getByRole("button",{name:"Save",exact:true}).click();
-  await dialog.waitFor({state:"hidden"});assert.equal(writes,previous+1);assert.equal(badge.icon_config.monogramText,"ש");
+  await dialog.waitFor({state:"hidden"});assert.equal(writes,previous+1);assert.equal(badge.icon_config.monogramText,"ש");assert.equal(badge.icon_config.emblemScale,1.25);
   await page.reload();await page.locator("[data-project-identity-badge] [data-rich-project-badge]").waitFor();
   await page.getByRole("button",{name:"Edit project icon"}).click();await dialog.getByRole("img",{name:"Icon fixture icon preview"}).waitFor();
   await dialog.getByRole("button",{name:"Close project icon editor"}).click();
