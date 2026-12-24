@@ -68,6 +68,15 @@ try{
     if(m==="unavailable")await page.getByText("The current privacy notice is temporarily unavailable. Please try again shortly.",{exact:true}).waitFor();
     else await page.getByRole("heading",{name:"Privacy Policy",exact:true}).waitFor();
    }
+   if(m==="unavailable"){
+    // #588: Try again rechecks here, keeps the return path, and moves on only once acceptance is current.
+    await page.goto(base+"/legal/accept?next=%2Fprojects");const retry=page.getByRole("button",{name:"Try again",exact:true});
+    documentRequests.length=0;await retry.click();await page.getByRole("heading",{name:"Privacy check unavailable",exact:true}).waitFor();
+    await page.waitForFunction(()=>location.search==="?next=%2Fprojects");assert.deepEqual([...new Set(documentRequests)],["/legal/accept"]);
+    published=true;mode="legacy";await retry.click();await page.getByRole("heading",{name:"Accept the terms",exact:true}).waitFor();assert.equal(new URL(page.url()).searchParams.get("next"),"/projects");
+    published=false;await page.reload();published=true;mode="current";await retry.click();await page.getByRole("heading",{name:"Projects",exact:true}).waitFor();assert.equal(new URL(page.url()).pathname,"/projects");
+    redirects.length=0;
+   }
    const distinct=redirects.filter((path,i)=>!i||path!==redirects[i-1]);assert(distinct.length<=4,JSON.stringify({m,distinct}));console.log(width,m,"PASS",distinct.join(" → "));
    await context.close();
   }

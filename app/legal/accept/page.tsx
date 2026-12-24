@@ -48,7 +48,12 @@ export default async function AcceptLegalPage({
       <h1 className="text-[28px] font-semibold leading-[1.25]">Privacy check unavailable</h1>
       <LegalFormError>The current agreement couldn’t be verified. Try again shortly.</LegalFormError>
       <p className="text-sm text-fg-secondary">We haven’t changed your acceptance. Please retry before continuing.</p>
-      <Link href={next} className={accountSecondaryButtonClass+" w-fit"} prefetch={false}>Try again</Link>
+      {/* #588: recheck here. A plain GET keeps the validated return path and works without scripts;
+          the page moves on by itself once acceptance is current. */}
+      <form method="get" action="/legal/accept">
+        <input type="hidden" name="next" value={next} />
+        <button className={accountSecondaryButtonClass+" w-fit"}>Try again</button>
+      </form>
     </main>;
   }
 

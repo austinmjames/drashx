@@ -3,7 +3,8 @@ import {researchReferenceLabel} from "./research-display";
 import type {currentUser} from "./supabase/server";
 import {researchCatalog} from "./research-entity-catalog";
 import land from "@/data/research/map-land.json";
-import {mapPosition,type MapRegion} from "./research-maps";
+import geography from "@/data/research/map-world.json";
+import {type MapRegion} from "./research-maps";
 import {mapEvidence,pointEvidence,type ProjectMap} from "./project-maps";
 import {decodeTimelineData,timelineCatalog,timelineDate,sortedTimeline,type ProjectTimeline} from "./project-timelines";
 import {printProjectMap,printProjectTimeline,type PrintMapPoint} from "./project-research-print";
@@ -39,8 +40,7 @@ export async function loadResearchPrintAppendices(db:DB,project:number,keys:stri
     const verified=pointEvidence(p,evidence);if(!verified)throw new Error("A selected research artifact contains an unverified location. Review it before exporting.");
     return {id:p.id,label:p.label,latitude:verified.latitude,longitude:verified.longitude,certainty:verified.association??"Catalog candidate; association uncertain",source:[verified.source,...verified.refs.map(researchReferenceLabel)].join(" · "),note:p.note};
    });
-   const regions=(land.regions as MapRegion[]).filter(region=>points.some(p=>mapPosition(region,p)));
-   const blocks=printProjectMap({id:map.id,title:map.title,points,routes:map.document.routes},regions);
+   const blocks=printProjectMap({id:map.id,title:map.title,points,routes:map.document.routes,display:map.document.display==="labels"?"labels":undefined},land.regions as MapRegion[],geography.world as MapRegion);
    return {key,title:map.title,revision:map.revision,blocks};
   }
   const t=timelines.find(x=>"timeline:"+x.id===key);if(!t)throw new Error("A selected research artifact is unavailable. Choose it again.");

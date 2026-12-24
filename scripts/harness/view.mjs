@@ -16,7 +16,17 @@ if (!executablePath || !entry) throw new Error("Set CHROMIUM_PATH and name a har
 const root = resolve(import.meta.dirname, "../..");
 const out = mkdtempSync(join(tmpdir(), "drashx-view-"));
 const name = basename(entry).replace(/(-entry)?\.tsx$/u, "");
-const result = await build({ entryPoints: [resolve(entry)], bundle: true, metafile: true, outfile: join(out, "app.js"), jsx: "automatic", tsconfig: join(root, "tsconfig.json"), nodePaths: [join(root, "node_modules")], define: { "process.env.NODE_ENV": '"production"', "process.env": "{}" }, logLevel: "error", loader: { ".woff2": "dataurl" } });
+// Server actions cannot run in a static page; every call reports failure so error states can be seen.
+const actions = { name: "server-actions", setup(b) {
+  b.onLoad({ filter: /\.tsx?$/, namespace: "file" }, args => {
+    if (args.path.includes("node_modules")) return;
+    const source = readFileSync(args.path, "utf8");
+    if (!/^\s*["']use server["']/u.test(source)) return;
+    const names = [...source.matchAll(/export async function (\w+)/gu)].map(match => match[1]);
+    return { loader: "js", contents: names.map(name => `export async function ${name}(){return {error:"Synthetic failure."}}`).join("\n") };
+  });
+} };
+const result = await build({ plugins: [actions], entryPoints: [resolve(entry)], bundle: true, metafile: true, outfile: join(out, "app.js"), jsx: "automatic", tsconfig: join(root, "tsconfig.json"), nodePaths: [join(root, "node_modules")], define: { "process.env.NODE_ENV": '"production"', "process.env": "{}" }, logLevel: "error", loader: { ".woff2": "dataurl" } });
 const compiler = await compile(readFileSync(join(root, "app/globals.css"), "utf8"), { base: join(root, "app"), onDependency() {} });
 const sources = Object.keys(result.metafile.inputs).filter(path => !path.includes("node_modules") && /\.tsx?$/u.test(path));
 const candidates = new Scanner({}).scanFiles(sources.map(path => ({ content: readFileSync(resolve(path), "utf8"), extension: "tsx" })));
@@ -31,7 +41,7 @@ try {
       const page = await browser.newPage({ viewport: { width, height: 900 } });
       page.on("pageerror", error => failures.push(`${width}/${theme} ${error.message}`));
       await page.goto(pathToFileURL(join(out, "index.html")).href);
-      await page.evaluate(value => { document.documentElement.classList.remove("light", "dark", "sepia"); document.documentElement.classList.add(value); }, theme);
+      await page.evaluate(value => { document.documentElement.classList.toggle("dark", value === "dark"); document.documentElement.dataset.theme = value; }, theme);
       for (const selector of clicks) await page.locator(selector).first().click({ timeout: 4000 }).catch(() => failures.push(`${width}/${theme} cannot open ${selector}`));
       const wide = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       if (wide > 0) failures.push(`${width}/${theme} sideways overflow ${wide}px`);
