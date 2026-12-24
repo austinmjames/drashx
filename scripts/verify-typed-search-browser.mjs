@@ -397,7 +397,7 @@ try {
       const picker=page.getByRole("dialog");
       if(id===jewish) {
         await picker.getByRole("heading",{name:"Judaism",exact:true}).waitFor();
-        await picker.getByRole("button",{name:"All religions",exact:true}).tap();
+        await picker.getByRole("button",{name:"Go up one level",exact:true}).tap();
         await picker.getByRole("heading",{name:"All religions",exact:true}).waitFor();
         await picker.getByRole("button",{name:"Christianity",exact:true}).tap();
         await picker.getByRole("button",{name:"Old Testament",exact:true}).tap();

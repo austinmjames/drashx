@@ -51,7 +51,9 @@ export function numberedChapterIndex(chapters: ChapterIndex, numbering: VerseNum
 export function browserStart(book?: string, naming: ReaderNaming = "neutral"): BrowserLevel {
   const tradition = traditionForNaming(naming);
   if (!book || !bookRef(book)) return tradition ? {kind: "category", slug: tradition, path: [tradition]} : {kind: "library"};
-  const path = tradition ? traditionPathForBook(tradition, book) : undefined;
+  const christianPath = traditionPathForBook("christianity",book);
+  const path = (tradition ? traditionPathForBook(tradition, book) : undefined)
+    ?? (christianPath?.[1] === "new-testament" ? christianPath : undefined);
   return {kind: "book", slug: book, ...(path ? {path} : {})};
 }
 
@@ -132,6 +134,8 @@ export function browserView(level: BrowserLevel, chapters: ChapterIndex, naming:
   const parent: BrowserLevel | null = category
     ? category.parentSlug ? { kind: "category", slug: category.parentSlug }
       : expansionReligionForCollection(category.slug) ? {kind:"category",slug:expansionReligionForCollection(category.slug)!.id}
+      : category.slug === "tanakh" ? {kind:"category",slug:"judaism",path:["judaism"]}
+      : category.slug === "new-testament" ? {kind:"category",slug:"christianity",path:["christianity"]}
       : { kind: "library" }
     : null;
   return { scope: null, title: category ? displayCategory(category.slug, category.name) : "All texts", parent, options, chapters: [] };

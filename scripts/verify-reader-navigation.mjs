@@ -41,7 +41,7 @@ try {
     }
 
     const input = page.getByRole("combobox", { name: "Search DrashX" });
-    const trigger = page.locator("[data-reader-sticky-header]").getByRole("button", { name: /Choose chapter:/ });
+    const trigger = page.locator("[data-reader-sticky-header]").getByRole("button", { name: /Choose book and chapter:/ });
     const panel = page.getByRole("dialog");
     const back = panel.getByRole("button", { name: "Go up one level" });
     await page.goto(base + "/read/genesis/1");
@@ -64,7 +64,9 @@ try {
     await panel.getByRole("heading", { name: "Hebrew Bible", exact: true }).waitFor();
     assert.ok(await panel.getByRole("button", { name: "Prophets", exact: true }).isVisible());
     assert.ok(await panel.getByRole("button", { name: "Writings", exact: true }).isVisible());
-    await panel.getByRole("button", { name: "All religions", exact: true }).click();
+    await back.click();
+    await panel.getByRole("heading", { name: "Judaism", exact: true }).waitFor();
+    await back.click();
     await panel.getByRole("heading", { name: "All religions", exact: true }).waitFor();
     assert.equal(await panel.getByRole("link", { name: "Browse all texts" }).count(), 0);
     await panel.getByRole("button", { name: "Christianity", exact: true }).click();
