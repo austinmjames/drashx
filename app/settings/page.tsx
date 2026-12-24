@@ -10,6 +10,7 @@ import { loadAccountShell } from "@/lib/account-shell";
 import { accountResult, settingsAccountLoginHref, type AccountSearchParams } from "@/lib/settings-account";
 import { NotConfigured } from "@/app/components/not-configured";
 import { supabaseEnv } from "@/lib/supabase/env";
+import { AdminLink } from "./admin-link";
 import { Referrals } from "./referrals";
 import { AccountSettings, SecuritySettings } from "./account-settings";
 import { FollowConnections } from "./follow-connections";
@@ -42,7 +43,7 @@ async function SettingsBody({ searchParams }: { searchParams: Promise<AccountSea
     <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-3 px-4 py-4 sm:px-6 sm:py-6">
       <PageHeader title="Settings"/>
       <SettingsSegments initial={initial} signedIn={account.signedIn}
-        account={account.signedIn ? <><AccountSettings account={account} params={params}/><Suspense fallback={null}><FollowConnections/></Suspense><Suspense fallback={null}><Referrals/></Suspense></> : (
+        account={account.signedIn ? <><AccountSettings account={account} params={params}/><Suspense fallback={null}><FollowConnections/></Suspense><Suspense fallback={null}><Referrals/></Suspense><Suspense fallback={null}><AdminLink/></Suspense></> : (
           <div className="grid gap-3">
             {!supabaseEnv().configured ? <NotConfigured /> : null}
             <Link href={settingsAccountLoginHref()} className={`${settingsLink} w-fit`}>Log in</Link>
