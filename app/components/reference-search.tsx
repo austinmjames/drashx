@@ -226,7 +226,7 @@ export function ReferenceSearch({ chapters, numberingByProject, naming = "neutra
             <ChevronDown aria-hidden="true" className="size-3 text-fg-secondary" />
           </button>
           <input ref={input} id={`${id}-input`} role="combobox" value={query} maxLength={120}
-            placeholder={label || "Search DrashX"}
+            placeholder="Search DrashX"
             aria-autocomplete="list" aria-expanded={showHits}
             aria-controls={showHits ? `${id}-results` : undefined}
             aria-activedescendant={showHits && cursor >= 0 && hits[cursor] ? `${id}-result-${cursor}` : undefined}

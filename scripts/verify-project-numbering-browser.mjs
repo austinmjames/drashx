@@ -123,7 +123,8 @@ try {
     await phone.goto(canonical);
     const search=phone.getByRole("combobox",{name:"Search DrashX"});
     await search.evaluate(el=>el.blur());
-    await phone.getByPlaceholder("Yoel 2",{exact:true}).waitFor();
+    await phone.getByText("Current passage: Yoel 2",{exact:true}).waitFor({state:"attached"});
+    await phone.getByPlaceholder("Search DrashX",{exact:true}).waitFor();
     const verse=phone.locator("article[id='Joel.3.1']").getByRole("button",{name:"Open commentary for Yoel 2:28",exact:true});
     await phone.locator("article[id='Joel.3.1']").getByRole("button",{name:"Edit translation for Yoel 2:28",exact:true}).waitFor();
     await verse.waitFor();
@@ -150,7 +151,8 @@ try {
     assert.equal(await picker.getByRole("button",{name:"Chapter 4",exact:true}).count(),0);
     await picker.getByRole("button",{name:"Chapter 3",exact:true}).tap();
     await phone.waitForURL(/joel\/4\?v=1#verse-number-1$/);
-    await phone.getByPlaceholder("Yoel 3",{exact:true}).waitFor();
+    await phone.getByText("Current passage: Yoel 3",{exact:true}).waitFor({state:"attached"});
+    await phone.getByPlaceholder("Search DrashX",{exact:true}).waitFor();
     await owner.close();
 
     const viewer=await browser.newContext({viewport:{width:1280,height:900}});
@@ -160,7 +162,8 @@ try {
     await desktop.getByText("Standard English Bible numbering",{exact:true}).waitFor();
     assert.equal(await desktop.getByRole("button",{name:"Save verse numbering"}).count(),0);
     await desktop.goto(canonical);
-    await desktop.getByPlaceholder("Joel 2",{exact:true}).waitFor();
+    await desktop.getByText("Current passage: Joel 2",{exact:true}).waitFor({state:"attached"});
+    await desktop.getByPlaceholder("Search DrashX",{exact:true}).waitFor();
     await desktop.locator("article[id='Joel.3.1']").getByRole("button",{name:"Open commentary for Joel 2:28",exact:true}).waitFor();
     await desktop.goto(base+"/projects/search-fixture/export");
     await selectMenuValue(desktop.getByRole("combobox",{name:"Export range",exact:true}),"chapters");

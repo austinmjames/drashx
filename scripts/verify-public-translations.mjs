@@ -199,7 +199,8 @@ try {
     // adjacent book cannot change the active test chapter while the menu opens.
     const unrelated = isProject ? "/projects/translation-fixture/commentary/matthew/1" : "/read/matthew/1";
     await page.goto(base + unrelated);
-    await page.getByPlaceholder("Matthew 1", { exact: true }).waitFor();
+    await page.getByText("Current passage: Matthew 1",{exact:true}).waitFor({state:"attached"});
+    await page.getByPlaceholder("Search DrashX",{exact:true}).waitFor();
     await open();
     await panel.locator("select[aria-label] option[value=asv]").waitFor({ state: "attached" });
     assert.equal(await panel.getByRole("option", { name: "Second English (fixture)" }).count(), 0);

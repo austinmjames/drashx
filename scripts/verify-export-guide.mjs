@@ -105,9 +105,16 @@ try {
     assert.equal(await readMenuValue(placement), id === editor ? "inline" : "separate");
     const build = page.getByRole("button", {name:"Build preview", exact:true});
     const getPages = async () => {
-      await build.click();
+      await build.focus();
+      await build.press("Enter");
       const link = page.getByRole("link", {name:"Download standard PDF"});
       await link.waitFor();
+      await page.getByRole("status").filter({hasText:/PDF preview ready\. [0-9]+ pages?\./}).waitFor();
+      assert(await build.evaluate(el=>document.activeElement===el),"Generating a PDF must not move keyboard focus");
+      const jump=page.getByRole("button",{name:"Go to PDF preview",exact:true});
+      if(width<768)await jump.tap();else{await jump.focus();await jump.press("Enter");}
+      const result=page.getByRole("heading",{name:"PDF preview",exact:true});
+      assert(await result.evaluate(el=>{const box=el.getBoundingClientRect();return el===document.activeElement&&box.top>=0&&box.bottom<=innerHeight;}),"Explicit jump must focus the visible result");
       const downloadPromise = page.waitForEvent("download");
       if(width<768)await link.tap();else await link.click();
       const download = await downloadPromise;
