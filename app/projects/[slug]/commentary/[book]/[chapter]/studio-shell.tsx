@@ -6,7 +6,7 @@ import { PageBackChevron, pageBackControlClass } from "@/app/components/page-bac
 
 import { ChevronLeft, ChevronRight, FilePenLine, FilePlus2, Files, FolderPlus } from "lucide-react";
 import Link from "next/link";
-import { GuardedWorkspaceLink } from "@/app/components/guarded-workspace-link";
+import { GuardedWorkspaceLink, confirmWorkspaceNavigation } from "@/app/components/guarded-workspace-link";
 import { Link2 } from "lucide-react";
 import { createContext, useCallback, useContext, useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { accountButtonClass } from "@/app/components/account-fields";
@@ -266,13 +266,13 @@ export function StudioShell({ initial = null, reader, panels, project, projectId
             </div>
           </aside>
         )}
-        <dialog ref={sheet} aria-labelledby={title} onClose={onSheetClose}
-          onClick={(e) => { if (e.target === e.currentTarget) sheet.current?.close(); }}
+        <dialog ref={sheet} aria-labelledby={title} onClose={onSheetClose} onCancel={event=>{if(event.currentTarget.querySelector("[data-dx-commentary-editor=true][aria-busy=true], [data-dx-commentary-editor=true][data-dx-authoring-dirty=true]")&&!confirmWorkspaceNavigation())event.preventDefault();}}
+          onClick={(e) => { if (e.target === e.currentTarget && (!e.currentTarget.querySelector("[data-dx-commentary-editor=true]")||confirmWorkspaceNavigation())) sheet.current?.close(); }}
           className="studio-commentary-surface studio-commentary-sheet fixed right-0 left-auto m-0 max-h-none w-[min(100%,30rem)] max-w-full overflow-y-auto overscroll-contain rounded-s-3xl bg-md-dialog p-0 text-fg-primary shadow-xl backdrop:bg-scrim/45 md:hidden">
           {mobile && <div className="grid min-h-full content-start gap-2">
             <div className="sticky top-0 z-10 grid gap-0 bg-md-dialog px-3 py-2"><div className="flex items-center gap-2">
               <h2 id={title} data-studio-sheet-heading tabIndex={-1} autoFocus className="order-2 min-w-0 flex-1 inline-flex items-center gap-2 font-semibold outline-none">{titleContent}</h2>
-              {reviewReturn?<GuardedWorkspaceLink href={reviewReturn} prefetch={false} aria-label="Return to review queue" title="Return to review queue" onNavigate={()=>sheet.current?.close()} className={`order-1 ${pageBackControlClass}`}><PageBackChevron/></GuardedWorkspaceLink>:<button type="button" aria-label="Back to reader" title="Back to reader" onClick={() => sheet.current?.close()} className={`order-1 ${pageBackControlClass}`}><PageBackChevron /></button>}
+              {reviewReturn?<GuardedWorkspaceLink href={reviewReturn} prefetch={false} aria-label="Return to review queue" title="Return to review queue" onNavigate={()=>sheet.current?.close()} className={`order-1 ${pageBackControlClass}`}><PageBackChevron/></GuardedWorkspaceLink>:<button type="button" aria-label="Back to reader" title="Back to reader" onClick={() => {if(!sheet.current?.querySelector("[data-dx-commentary-editor=true]")||confirmWorkspaceNavigation())sheet.current?.close();}} className={`order-1 ${pageBackControlClass}`}><PageBackChevron /></button>}
               {projectIdentity&&<div data-studio-project-context className="order-3 shrink-0"><StudioProjectSwitcher compact/></div>}
               </div>
             </div>

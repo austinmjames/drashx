@@ -207,7 +207,7 @@ try {
   }
   assert.ok(ready);
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH ?? (await bundled.executablePath()), args: bundled.args });
-  if(process.argv.includes("--pending-commentary-save")){
+  if(process.argv.includes("--pending-commentary-save")||process.argv.includes("--dirty-commentary-cancel")){
     for (const width of [390,1280]) {
       notes[0].title = "One"; notes[0].body = "Original note."; notes[0].body_doc = null;
       notes[0].commentary_footnotes = [];
@@ -249,6 +249,54 @@ try {
           assert.equal(stored[0].title,"Draft title");
         }finally{release();delayedSave=null;}
       };
+      if(process.argv.includes("--dirty-commentary-cancel")){
+        const openEdit=async()=>{
+          if(!await card.isVisible())await page.getByRole("button",{name:"Open commentary for Genesis 1:1",exact:true}).click();
+          if(await composer.isVisible()) return;
+          if(width>=768)await card.hover();
+          await card.getByRole("button",{name:"Commentary options",exact:true}).click();
+          await page.getByRole("dialog",{name:"Commentary actions",exact:true}).getByRole("button",{name:"Edit commentary",exact:true}).click();
+          await composer.waitFor();
+        };
+        await body.fill("Dirty existing body");
+        await title.fill("Dirty existing title");
+        await page.waitForFunction(()=>document.querySelector("[data-dx-commentary-editor=true]")?.dataset.dxAuthoringDirty==="true");
+        await page.waitForFunction(()=>Object.entries(sessionStorage).some(([k,v])=>k.endsWith(":101")&&v.includes("Dirty existing body")));
+        if(width<768){
+          page.once("dialog",dialog=>dialog.dismiss());
+          await panel.getByRole("button",{name:"Back to reader",exact:true}).click();
+          assert(await composer.isVisible());
+          assert.equal(await body.innerText(),"Dirty existing body");
+          page.once("dialog",dialog=>dialog.accept());
+          await panel.getByRole("button",{name:"Back to reader",exact:true}).click();
+          await panel.waitFor({state:"hidden"});
+          assert.equal((await draft()).length,1);
+          await openEdit();
+        }else{
+          await page.reload();
+          await openEdit();
+        }
+        const recover=composer.getByRole("button",{name:"Recover draft",exact:true});
+        if(await recover.isVisible())await recover.click();
+        await body.waitFor();
+        assert.equal(await body.innerText(),"Dirty existing body");
+        assert.equal(await title.inputValue(),"Dirty existing title");
+        await composer.getByRole("button",{name:"Cancel",exact:true}).click();
+        const confirm=page.getByRole("dialog",{name:"Discard unsaved commentary changes?",exact:true});
+        await confirm.waitFor();
+        const keep=confirm.getByRole("button",{name:"Cancel",exact:true});
+        assert.equal(await keep.evaluate(el=>el===document.activeElement),true);
+        await keep.click();
+        await confirm.waitFor({state:"hidden"});
+        assert.equal(await body.innerText(),"Dirty existing body");
+        assert.equal((await draft()).length,1);
+        await composer.getByRole("button",{name:"Cancel",exact:true}).click();
+        await confirm.getByRole("button",{name:"Discard draft",exact:true}).click();
+        await composer.waitFor({state:"hidden"});
+        assert.equal((await draft()).length,0);
+        assert.equal(notes[0].body,"Original note.");
+        await openEdit();
+      }
       await title.fill("Draft title");
       await body.waitFor();
       await body.fill("Delayed first");
@@ -661,8 +709,8 @@ try {
       if(width>=768){await beforeNote.focus();await beforeNote.press("Enter");}else await beforeNote.click();
       await region.getByRole("textbox",{name:"Commentary",exact:true}).fill("Cancel this draft");
       await region.locator("summary").filter({hasText:"Advanced"}).click();
-      page.once("dialog",d=>d.accept());
       await region.getByRole("button",{name:"Cancel",exact:true}).click();
+      await page.getByRole("dialog",{name:"Discard unsaved commentary changes?",exact:true}).getByRole("button",{name:"Discard draft",exact:true}).click();
       await region.waitFor({state:"hidden"});
       assert.equal(inserts.length,before+1);
       console.log(width,height,"Advanced fields visible, non-overlapping, keyboard/tap, save and cancel PASS");
@@ -1013,8 +1061,8 @@ try {
     await recover.click();
     await editorPane.getByRole("textbox",{name:"Commentary",exact:true}).getByText("Unsaved אור · λόγος",{exact:true}).waitFor();
     assert.equal(await editorPane.getByRole("textbox",{name:"Title",exact:true}).inputValue(),"Draft title");
-    page.once("dialog", dialog => dialog.accept());
     await editorPane.getByRole("button",{name:"Cancel",exact:true}).click();
+    await page.getByRole("dialog",{name:"Discard unsaved commentary changes?",exact:true}).getByRole("button",{name:"Discard draft",exact:true}).click();
     await editorPane.waitFor({state:"hidden"});
     assert.equal(await page.evaluate(key=>sessionStorage.getItem(key),pendingDraftKey),null);
     if (width < 768) await page.getByRole("button",{name:"Back to reader",exact:true}).click();
@@ -1068,6 +1116,7 @@ try {
     await lateAction.evaluate(el => el.remove());
     const previousSaveCount = inserts.length;
     await note.getByRole("button", { name: "Cancel", exact: true }).click();
+    await page.getByRole("dialog",{name:"Discard unsaved commentary changes?",exact:true}).getByRole("button",{name:"Discard draft",exact:true}).click();
     assert.equal(inserts.length, previousSaveCount);
     const insertionRow = page.locator("[data-commentary-gap]:visible").nth(1);
     const row = await insertionRow.boundingBox();
@@ -1105,8 +1154,8 @@ try {
       return end > 0 && down > 0 && el.scrollTop === 0;
     });
     assert.ok(canScroll, "The editor must scroll independently in both directions");
-    page.once("dialog", dialog => dialog.accept());
     await editorPane.getByRole("button", { name: "Cancel", exact: true }).click();
+    await page.getByRole("dialog",{name:"Discard unsaved commentary changes?",exact:true}).getByRole("button",{name:"Discard draft",exact:true}).click();
     await editorPane.waitFor({ state: "hidden" });
     await page.waitForFunction(() => document.activeElement?.getAttribute("aria-label") === "Add commentary after the last note");
     assert.ok(Math.abs(await scope.evaluate(el => el.scrollTop) - before) <= 2);
@@ -1137,11 +1186,12 @@ try {
       const inVerse = notes.find(note => note.verse_id === 2);
       assert.deepEqual(await visibleList(), [inVerse.id]);
       await compose(page.getByRole("button", { name: "Add commentary after the last note" }), "Cancel note","Genesis 1:2");
-      page.once("dialog", dialog => dialog.dismiss());
       await editorPane.getByRole("button", { name: "Cancel" }).click();
+      const confirm=page.getByRole("dialog",{name:"Discard unsaved commentary changes?",exact:true});
+      await confirm.getByRole("button",{name:"Cancel",exact:true}).click();
       assert.equal(await editorPane.getByRole("textbox",{name:"Commentary",exact:true}).textContent(), "Cancel note");
-      page.once("dialog", dialog => dialog.accept());
       await editorPane.getByRole("button", { name: "Cancel" }).click();
+      await confirm.getByRole("button",{name:"Discard draft",exact:true}).click();
       await editorPane.waitFor({state:"hidden"});
       await page.getByRole("button", { name: "Back to reader", exact: true }).tap();
       await scope.waitFor({state:"hidden"});
