@@ -226,6 +226,10 @@ function StudioEditorForm({ namedEdition, proposedTranslationName, proposedFamil
   const [draftReady, setDraftReady] = useState(false);
   const [recovered, setRecovered] = useState<CommentaryDraft | null>(null);
   const [draftVersion, touchDraft] = useState(0);
+  const [commentaryOriginal,setCommentaryOriginal] = useState<string | null>(null);
+  const [draftTitle,setDraftTitle]=useState(title??"");
+  const [draftEnd,setDraftEnd]=useState(end==null?"":String(end));
+  const commentaryClosed = useRef(false);
   const [showOlder, setShowOlder] = useState(false);
   const [translationScope]=useState(translationDraftScope);
   const [frozenRevision]=useState(translationRevision);
@@ -275,6 +279,7 @@ function StudioEditorForm({ namedEdition, proposedTranslationName, proposedFamil
   const editor = useEditor({
     extensions: translation ? translationExtensions : [...extensions, saveGuard],
     immediatelyRender: false,
+    onCreate: ({editor})=>{if(!translation)setCommentaryOriginal(JSON.stringify({title:title??"",style:style??"lemma",end:endChoices ? (endChoices.some(choice=>choice.value===end)?String(end):"") : (end==null?"":String(end)),document:editor.getJSON(),notes}));},
     content: (initialTranslation?.document ?? initialDraft?.document) as JSONContent | undefined,
     // Delegate spelling suggestions to the browser and its selected dictionaries.
     editorProps: { attributes: { role: "textbox", "aria-labelledby": commentaryLabel, "aria-multiline": "true", spellcheck: "true", dir: "auto",
@@ -338,32 +343,11 @@ function StudioEditorForm({ namedEdition, proposedTranslationName, proposedFamil
   },[localDraftScope,translation]);
 
   useEffect(() => {
-    if (!localDraftScope || translation || !editor) return;
+    if (translation || !editor) return;
     const mark = () => touchDraft(value => value + 1);
     editor.on("update",mark);
     return () => {editor.off("update",mark);};
   },[localDraftScope,editor,translation]);
-
-  useEffect(() => {
-    if (!draftReady || !localDraftScope || !localDraftBaseline || !draftVersion || recovered || translation || !editor) return;
-    const save = () => {
-      if (!formRef.current || submitting.current) return;
-      const endField = formRef.current.elements.namedItem("end");
-      const endValue = endField instanceof HTMLInputElement || endField instanceof HTMLSelectElement ? endField.value : "";
-      const storage = commentaryDraftStorage();
-      if (!storage) return;
-      let packed: ReturnType<typeof packCommentaryFootnotes>;
-      try { packed = packCommentaryFootnotes(editor.getJSON(), notes); }
-      catch { return; }
-      keepCommentaryDraft(storage,localDraftScope,{
-        baseline:localDraftBaseline,title:titleBox.current?.value ?? "",style:noteType,end:endValue,
-        footnotes:packed.notes,document:packed.document,
-      });
-    };
-    save();
-    window.addEventListener("pagehide",save);
-    return () => window.removeEventListener("pagehide",save);
-  },[draftReady,localDraftScope,localDraftBaseline,draftVersion,recovered,translation,editor,noteType,notes]);
 
   const normalizedDraft = recovered ? normalizeStudioDocument(JSON.stringify(recovered.document)) : null;
   function dropDraft() {
@@ -375,13 +359,13 @@ function StudioEditorForm({ namedEdition, proposedTranslationName, proposedFamil
   function restoreDraft() {
     if (!recovered || !editor || recovered.baseline !== draftBaseline) return;
 
-    if (titleBox.current) titleBox.current.value = recovered.title;
+    setDraftTitle(recovered.title);
     if (["lemma","note","callout"].includes(recovered.style)) setNoteType(recovered.style);
     if (advanced.current) {
       const field = advanced.current.querySelector<HTMLInputElement | HTMLSelectElement>("[name=end]");
       if (endChoices) {
         if(recovered.end===""||endChoices.some(choice=>String(choice.value)===recovered.end))setEndVerse(recovered.end);
-      } else if(field)field.value=recovered.end;
+      } else if(field)setDraftEnd(recovered.end);
     }
     const used = new Set<number>();
     const restoredNotes = recovered.footnotes.flatMap(value => {
@@ -406,6 +390,35 @@ function StudioEditorForm({ namedEdition, proposedTranslationName, proposedFamil
   }
 
   const prose = useEditorState({ editor, selector: ({ editor }) => editor?.state.doc });
+  const commentarySnapshot = !translation && prose ? {title:draftTitle,style:noteType,end:endChoices?endVerse:draftEnd,document:prose.toJSON(),notes}:null;
+  const commentaryDirty = !translation && Boolean(recovered || (commentaryOriginal!==null && commentarySnapshot && JSON.stringify(commentarySnapshot)!==commentaryOriginal));
+  const persistCommentary = () => {
+    if (!localDraftScope || !localDraftBaseline || !draftReady || recovered || translation || !editor || editor.isDestroyed || commentaryClosed.current || submitting.current) return false;
+    const storage = commentaryDraftStorage();
+    if (!storage) return false;
+    if (!commentaryDirty) {discardCommentaryDraft(storage,localDraftScope);return true;}
+    const snapshot=commentarySnapshot;
+    if(!snapshot)return false;
+    try {
+      const packed=packCommentaryFootnotes(snapshot.document,notes);
+      return keepCommentaryDraft(storage,localDraftScope,{baseline:localDraftBaseline,title:snapshot.title,style:snapshot.style,end:snapshot.end,footnotes:packed.notes,document:packed.document});
+    } catch { return false; }
+  };
+  const commentFlush=useRef(persistCommentary);
+  useLayoutEffect(()=>{commentFlush.current=persistCommentary;});
+  useLayoutEffect(()=>{
+    if (!translation && (draftVersion || commentaryDirty) && !pending) commentFlush.current();
+  },[translation,draftVersion,commentaryDirty,draftReady,notes,noteType,endVerse,prose,pending]);
+  useEffect(()=>{
+    if (translation || (!commentaryDirty && !pending)) return;
+    const protect=(event:BeforeUnloadEvent)=>{
+      if (submitting.current || !commentFlush.current()) {event.preventDefault();event.returnValue="";}
+    };
+    const flush=()=>{commentFlush.current();};
+    window.addEventListener("beforeunload",protect);
+    window.addEventListener("pagehide",flush);
+    return()=>{window.removeEventListener("beforeunload",protect);window.removeEventListener("pagehide",flush);};
+  },[translation,commentaryDirty,pending]);
   const translationPacked=useMemo(()=>{
     if(!translationScope||!editor)return null;
     try{return packTranslationFootnotes((prose??editor.state.doc).toJSON(),notes);}catch{return null;}
@@ -528,6 +541,7 @@ function StudioEditorForm({ namedEdition, proposedTranslationName, proposedFamil
         const result = await action(data);
         if (result.ok) {
           const storage = commentaryDraftStorage();
+          if (!translation) commentaryClosed.current=true;
           if (localDraftScope && storage) discardCommentaryDraft(storage,localDraftScope);
           if(translationScope){translationClosed.current=true;clearTranslation();}
         }
@@ -587,7 +601,7 @@ function StudioEditorForm({ namedEdition, proposedTranslationName, proposedFamil
         {translationOlder&&<label className="grid gap-1">Recovered draft text<textarea readOnly dir="auto" rows={5} className={accountControlClass} value={[translationRecovery.body,...translationRecovery.notes.map(note=>`${note.sort_order}. ${footnotePlainText(note.body)}`)].join("\n\n")}/></label>}
       </div></StatusNotice>}
       {translationStoreError&&<StatusNotice tone="warning">The latest translation draft could not be stored in this tab. Keep the editor open or copy your text.</StatusNotice>}
-      <form data-dx-authoring-editor data-dx-authoring-dirty={translationScope?translationDirty:undefined} aria-busy={pending||resetPending||!translationReady} ref={formRef} onSubmit={submit} onChange={draftScope ? () => touchDraft(value=>value+1) : undefined} className={translation || fullPanel ? "grid min-w-0 gap-3" : "mt-2 grid min-w-0 gap-3 rounded-2xl border border-border-strong bg-surface p-3"}>
+      <form data-dx-authoring-editor data-dx-commentary-editor={!translation||undefined} data-dx-authoring-dirty={translation ? (translationScope?translationDirty:undefined) : commentaryDirty} aria-busy={pending||resetPending||!translationReady} ref={formRef} onSubmit={submit} onChange={!translation ? () => touchDraft(value=>value+1) : undefined} className={translation || fullPanel ? "grid min-w-0 gap-3" : "mt-2 grid min-w-0 gap-3 rounded-2xl border border-border-strong bg-surface p-3"}>
         <fieldset disabled={pending || resetPending || Boolean(recovered)||translationBlocked} inert={Boolean(recovered)||translationBlocked||(!translation&&pending)} className="grid min-w-0 gap-3">
           {translation ? (
             <div className="grid min-w-0 gap-1">
@@ -598,7 +612,7 @@ function StudioEditorForm({ namedEdition, proposedTranslationName, proposedFamil
             </div>
           ) : <>
             <label className="grid gap-1 text-sm font-medium">Title
-              <input ref={titleBox} name="title" spellCheck dir="auto" maxLength={200} defaultValue={title} required={noteType === "callout"}
+              <input ref={titleBox} name="title" spellCheck dir="auto" maxLength={200} value={draftTitle} onChange={event=>setDraftTitle(event.currentTarget.value)} required={noteType === "callout"}
                 placeholder={noteType === "callout" ? "Required for callouts" : "Optional"} className={accountControlClass} />
             </label>
             <div className="flex min-w-0 flex-wrap items-baseline justify-between gap-x-2">
@@ -643,7 +657,7 @@ function StudioEditorForm({ namedEdition, proposedTranslationName, proposedFamil
                   options={[{value:"",label:"Optional"},...endChoices.map(choice=>({value:String(choice.value),label:choice.label}))]}
                   onChange={value=>{setEndVerse(value);touchDraft(v=>v+1);}}/>
               </div>:<label className="grid min-w-0 gap-1 text-sm font-medium">Ending verse
-                <input name="end" type="number" min={1} defaultValue={end} placeholder="Optional"
+                <input name="end" type="number" min={1} value={draftEnd} onChange={event=>setDraftEnd(event.currentTarget.value)} placeholder="Optional"
                   className={accountControlClass} onInvalid={() => { if (advanced.current) advanced.current.open = true; }} />
               </label>}
             </div>
@@ -656,8 +670,8 @@ function StudioEditorForm({ namedEdition, proposedTranslationName, proposedFamil
               if (submitting.current) return;
               if(translationScope&&translationDirty&&!await confirmDiscard({title:"Discard unsaved translation changes?",description:"The saved project translation is unchanged. This removes the unsaved draft from this tab.",action:"Discard draft",destructive:true},event.currentTarget))return;
               if(translationScope){translationClosed.current=true;clearTranslation();}
-              if (lockFullPanel && (titleBox.current?.value.trim() || editor?.getText().trim() || notes.length) &&
-                  !window.confirm("Discard this commentary draft?")) return;
+              if(!translation && commentaryDirty && !await confirmDiscard({title:"Discard unsaved commentary changes?",description:"Your saved commentary is unchanged. This removes the unsaved draft from this tab.",action:"Discard draft",destructive:true},event.currentTarget))return;
+              if(!translation) commentaryClosed.current=true;
               dropDraft();
               onCancel();
             }}>
