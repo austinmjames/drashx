@@ -32,7 +32,7 @@ export function SettingsSegments({ initial, signedIn, account, security, help, l
     sync();window.addEventListener("hashchange",sync);return()=>window.removeEventListener("hashchange",sync);
   },[]);
   // Keep every panel mounted so changing categories never discards unsaved inputs.
-  return <div className="grid min-w-0 gap-4 lg:grid-cols-[minmax(12rem,15rem)_minmax(0,1fr)] lg:items-start lg:gap-x-5">
+  return <div className="grid min-w-0 gap-3 lg:grid-cols-[minmax(12rem,15rem)_minmax(0,1fr)] lg:items-start lg:gap-x-5">
     <div role="tablist" aria-label="Settings sections" aria-orientation={desktop?"vertical":"horizontal"} className="grid min-w-0 grid-cols-4 gap-1 rounded-xl border border-border-subtle bg-md-surface-container p-1 lg:col-start-1 lg:row-start-1 lg:grid-cols-1 lg:p-2">
       {sections.map(({id:section,label,icon:Icon},index)=><button key={section} type="button" role="tab" id={`${id}-${section}-tab`}
         ref={node=>{controls.current[index]=node;}} aria-selected={active===section} aria-controls={`${id}-${section}-panel`}
@@ -48,7 +48,7 @@ export function SettingsSegments({ initial, signedIn, account, security, help, l
     <div className="min-w-0 lg:col-start-2 lg:row-start-1 lg:row-span-2">
       {sections.map(({id:section,heading})=><section key={section} role="tabpanel" id={`${id}-${section}-panel`} aria-labelledby={`${id}-${section}-tab`}
         hidden={active!==section} className="min-w-0 rounded-2xl border border-border-subtle bg-md-surface-container p-3 sm:p-5">
-        <h2 className="mb-4 text-lg font-semibold">{heading}</h2>
+        <h2 className="mb-3 text-base font-semibold">{heading}</h2>
         <div id={section} className="scroll-mt-24">{panels[section]}</div>
       </section>)}
     </div>

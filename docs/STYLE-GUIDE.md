@@ -4,6 +4,8 @@
 
 **North star:** Scholarly, calm, compact, modern. Material Design 3, not an iOS imitation. Every screen should look like the same product. Give Scripture and writing the most space. Fewer clicks, sensible defaults, direct actions, reversible live edits.
 
+**Utilitarian minimalism:** Before approving a screen, ask whether every element, step, and visible action serves the current task. Remove duplicate context, needless cards and decorative chrome; use one clear primary action, quieter contextual actions, shared components and progressive disclosure. Keep labels where an icon alone is ambiguous, preserve readable content and accessible 44px targets, and always acknowledge a click with an appropriate pressed, pending, success or error state.
+
 | Area | Standard |
 | --- | --- |
 | Color | Shared v2.6 Light/Sepia/Dark Material 3 semantic tokens in `app/globals.css`. Accessible blue is the primary action/selection accent; cool neutral tonal surfaces for reading and layout. Coordinated secondary colors are welcome for meaningful status, categories, charts, project icons, avatars and user-selected highlights. Use named shared palette roles/swatches, matching foregrounds and light/dark variants; don't add arbitrary component hex values or use color alone to convey meaning. Red/error, green/success, orange/warning. No blanket monochrome or decorative rainbow. |

@@ -7,7 +7,7 @@ import {loadPublicationCredit,loadProjectCreditSettings} from "@/lib/publication
 import { PageBackLink, pageBackTitleRowClass } from "@/app/components/page-back-link";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ChevronDown, Eye, Globe2, Heart, Link2, LockKeyhole, Pencil, Save, Shield, UserRound } from "lucide-react";
+import { ChevronDown, Eye, Globe2, Heart, Link2, LockKeyhole, Pencil, Save, Shield, UserRound, Share2, LibraryBig } from "lucide-react";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { currentPrivacyPublication } from "@/lib/privacy-publication";
@@ -18,8 +18,10 @@ import { CollaborationName } from "./collaboration-name";
 import { PresetAvatarPicker } from "./preset-avatar-picker";
 import { currentUser } from "@/lib/supabase/server";
 import { emptyDraft, profileInterests, publicProfileHref } from "@/lib/public-profile";
-import { accountButtonClass, accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
+import { accountButtonClass, accountControlClass } from "@/app/components/account-fields";
 import { RedirectSuccessToast } from "@/app/components/action-toast";
+import { actionButtonClass } from "@/app/components/action-button";
+import { PendingSubmitButton } from "@/app/components/pending-submit-button";
 import { StatusNotice } from "@/app/components/status-notice";
 import { Skeleton } from "@/app/components/skeleton";
 import { saveProfileDraft, unpublishProfile } from "./actions";
@@ -35,8 +37,8 @@ export const metadata: Metadata = { title:"Profile · DrashX", robots:{index:fal
 const field = accountControlClass;
 const label = "grid min-w-0 content-start gap-1 text-sm font-medium";
 const check = "flex min-h-11 min-w-0 items-center gap-2.5 text-sm";
-const section = "min-w-0 rounded-2xl bg-md-surface-container ring-1 ring-border-subtle";
-const summary = "flex min-h-11 cursor-pointer list-none items-center gap-2 px-3 py-2 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-focus-ring [&::-webkit-details-marker]:hidden";
+const section = "min-w-0";
+const summary = "flex min-h-11 cursor-pointer list-none items-center gap-2 px-3 py-2 text-sm font-medium hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring [&::-webkit-details-marker]:hidden";
 
 function SectionArrow() {
   return <ChevronDown aria-hidden="true" className="ms-auto size-4 shrink-0 group-open:rotate-180" />;
@@ -99,9 +101,11 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
   const handleHint = "profile-handle-help";
   const urlPrefix=new URL(siteUrl()).hostname+"/people/";
   const profileProjectList=(projects.data??[]).map(p=>({id:Number(p.id),title:String(p.title)}));
+  const manageLinks=linkAvailable.data===true||Array.isArray(ownLinks.data)&&ownLinks.data.length>0;
+  const manageWorks=workAvailable.data===true||Array.isArray(ownPublications.data)&&ownPublications.data.length>0||!totalsResult.error&&decodeContributionTotals(totalsResult.data);
   const initialPanel = ["image","language"].includes(query.error??"")?"details":["website","bookstore"].includes(query.error??"")?"websites":["tradition","projects"].includes(query.error??"")?"visibility":query.error==="privacy"?"privacy":"identity";
-  return <main className="mx-auto grid w-full max-w-6xl min-w-0 flex-1 content-start gap-4 px-3 py-5 sm:px-6 sm:py-7">
-    <header className="grid gap-2 border-b border-border-subtle pb-3">
+  return <main className="mx-auto grid w-full max-w-6xl min-w-0 flex-1 content-start gap-3 px-3 py-4 sm:px-6 sm:py-6">
+    <header className="grid gap-1 border-b border-border-subtle pb-2">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex min-w-0 flex-wrap items-center gap-2.5">
           <div className={pageBackTitleRowClass}>
@@ -113,14 +117,10 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
             {published ? "Public" : "Not published"}
           </span>}
         </div>
-        {snapshot && (publicHref
-          ? <Link className={accountSecondaryButtonClass} href={publicHref} prefetch={false}><Eye className="size-4" aria-hidden="true" /> View public profile</Link>
-          : <ProfilePreviewJump className={accountSecondaryButtonClass}><Eye className="size-4" aria-hidden="true" /> Live preview</ProfilePreviewJump>)}
+        {snapshot && publicHref && <Link className={actionButtonClass("quiet",true)} href={publicHref} prefetch={false} aria-label="View public profile" title="View public profile"><Eye className="size-5" aria-hidden="true" /></Link>}
       </div>
-      <p className="max-w-prose text-sm text-fg-secondary">Edit what others can see. Your account name, email, and project contents stay private.</p>
+      <p className="max-w-prose text-sm text-fg-secondary">Edit your public profile. Account details and private project contents stay private.</p>
     </header>
-    {(linkAvailable.data===true||Array.isArray(ownLinks.data)&&ownLinks.data.length>0)&&<Link className={accountSecondaryButtonClass+" self-start"} href="/profile/shares">Manage share links</Link>}
-    {(workAvailable.data===true||Array.isArray(ownPublications.data)&&ownPublications.data.length>0||!totalsResult.error&&decodeContributionTotals(totalsResult.data))&&<Link className={accountSecondaryButtonClass+" self-start"} href="/profile/publications">Published works and contribution totals</Link>}
     {query.projectCreditSaved==="1"&&<RedirectSuccessToast message="Project Credit saved." parameter="projectCreditSaved"/>}
     {query.creditSaved==="1"&&<RedirectSuccessToast message="Publication credit saved." parameter="creditSaved"/>}
     {query.collaborationSaved==="1"&&<RedirectSuccessToast message="Name saved." parameter="collaborationSaved"/>}
@@ -150,6 +150,7 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
               </label>
               {(credit||projectCredits)&&<Link href="/profile/credits" className="flex min-h-11 items-center justify-between gap-2 border-t border-border-subtle pt-2 text-sm font-medium text-md-primary focus-visible:outline-2 focus-visible:outline-focus-ring">Manage credits <ChevronDown aria-hidden="true" className="size-4 -rotate-90 rtl:rotate-90"/></Link>}
           </section>}>
+          <div data-profile-editor-sections className="grid min-w-0 divide-y divide-border-subtle rounded-xl border border-border-subtle bg-md-surface-container">
           <details name="profile-panel" open={initialPanel==="privacy"} className={`${section} group`}>
             <summary className={summary}><Shield aria-hidden="true" className="size-4 shrink-0" /> Privacy <SectionArrow/></summary>
             <div className="grid gap-1 border-t border-border-subtle p-3 sm:p-4">
@@ -209,14 +210,22 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
               {profileInterests.map(([key,name])=><label key={key} className={check}><input className="shrink-0" type="checkbox" name="interest" value={key} defaultChecked={d.interests.includes(key)}/>{name}</label>)}
             </fieldset>
           </details>
+          </div>
           <div className="flex flex-wrap items-center gap-2">
-            <button type="submit" className={accountButtonClass}><Save aria-hidden="true" className="size-4" /> Save profile</button>
-            <ProfilePreviewJump className="inline-flex min-h-11 items-center rounded-full px-3 text-sm font-medium text-fg-secondary focus-visible:outline-2 focus-visible:outline-focus-ring lg:hidden">Live preview</ProfilePreviewJump>
+            <PendingSubmitButton pendingLabel="Saving profile…" className={accountButtonClass}><Save aria-hidden="true" className="size-4" /> Save profile</PendingSubmitButton>
+            <ProfilePreviewJump className={actionButtonClass("quiet")+" lg:hidden"}><Eye aria-hidden="true" className="size-4"/> Live preview</ProfilePreviewJump>
           </div>
       </ProfileForm>}
+      {(manageLinks||manageWorks)&&<nav aria-label="Profile management" className="flex min-w-0 flex-wrap gap-1 border-t border-border-subtle pt-2">
+        {manageLinks&&<Link className={actionButtonClass("quiet")} href="/profile/shares"><Share2 aria-hidden="true" className="size-4"/> Manage share links</Link>}
+        {manageWorks&&<Link className={actionButtonClass("quiet")} href="/profile/publications"><LibraryBig aria-hidden="true" className="size-4"/> Published works and contribution totals</Link>}
+      </nav>}
     </main>;
 }
 
 export default function Page(props:Parameters<typeof ProfileDraftPage>[0]) {
-  return <Suspense fallback={<main aria-busy="true" className="mx-auto grid w-full max-w-5xl gap-4 p-5"><Skeleton className="h-10 w-36"/><Skeleton className="h-60 w-full"/></main>}><ProfileDraftPage {...props}/></Suspense>;
+  return <Suspense fallback={<main aria-busy="true" className="mx-auto grid w-full max-w-6xl min-w-0 content-start gap-3 px-3 py-4 sm:px-6 sm:py-6">
+      <div className="grid gap-2 border-b border-border-subtle pb-2"><Skeleton className="h-11 w-36"/><Skeleton className="h-5 w-full max-w-sm"/></div>
+      <div className="grid min-w-0 gap-5 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]"><div className="grid min-w-0 content-start gap-3"><div className="grid gap-3 rounded-2xl bg-md-surface-container p-3"><Skeleton className="h-5 w-28"/><div className="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-3 sm:grid-cols-[6.5rem_minmax(0,1fr)]"><Skeleton className="aspect-square w-full rounded-full"/><div className="grid gap-2"><Skeleton className="h-11 w-full"/><Skeleton className="h-11 w-full"/><Skeleton className="h-20 w-full"/></div></div><Skeleton className="h-12 w-full"/></div><div className="grid gap-1 rounded-xl bg-md-surface-container p-1">{Array.from({length:5},(_,i)=><Skeleton key={i} className="h-11 w-full rounded-lg"/>)}</div><Skeleton className="h-11 w-32 rounded-full"/></div><Skeleton className="hidden h-52 w-full lg:block"/></div>
+    </main>}><ProfileDraftPage {...props}/></Suspense>;
 }
