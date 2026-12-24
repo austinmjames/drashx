@@ -8,7 +8,7 @@ const metal="var(--portrait-metal)",trim="var(--portrait-trim)",seam="var(--port
 const covered=(r:CustomAvatarRecipe)=>["headscarf","burqa","niqab","turban","hijab","tichel","nun-veil"].includes(r.headwear)||r.shirt==="burqa";
 const crownCovered=(r:CustomAvatarRecipe)=>["cap","beanie","fedora","flat-cap","kufi","biretta","papal-mitre","shtreimel"].includes(r.headwear);
 function headFit(r:CustomAvatarRecipe){
- if(r.version===2&&r.faceShape!=="automatic")return ({oval:{top:20,width:1},round:{top:23,width:1.15},square:{top:22,width:1.04},heart:{top:21,width:1.1},long:{top:18,width:.92}})[r.faceShape];
+ if(r.version===2&&r.faceShape!=="automatic")return ({oval:{top:20,width:1},round:{top:23,width:1.15},square:{top:22,width:1.04},heart:{top:21,width:1.1},long:{top:18,width:.92},diamond:{top:21,width:.88}})[r.faceShape];
  return r.ageAppearance==="youth"?{top:23,width:.96}:r.presentation==="feminine"?{top:22,width:.98}:{top:22,width:1};
 }
 function hairFitTransform(r:CustomAvatarRecipe){const {top,width}=headFit(r);return `translate(60 ${top}) scale(${width} 1) translate(-60 -22)`;}
@@ -88,7 +88,7 @@ function Clothing({r}:{r:CustomAvatarRecipe}){
 }
 function FaceOutline({r}:{r:CustomAvatarRecipe}){
  const automatic=r.ageAppearance==="youth"?"M37 34Q42 23 60 23Q78 23 83 34L83 58Q82 79 60 87Q38 79 37 58Z":r.presentation==="masculine"?"M36 34Q42 22 60 22Q78 22 84 34L84 60Q82 77 72 86L60 90L48 86Q38 77 36 60Z":r.presentation==="feminine"?"M36 35Q42 22 60 22Q78 22 84 35L83 59Q81 78 60 91Q39 78 37 59Z":"M36 35Q41 22 60 22Q79 22 84 35L84 60Q83 79 60 90Q37 79 36 60Z";
- const shapes={oval:"M36 35Q41 20 60 20Q79 20 84 35L84 59Q81 81 60 91Q39 81 36 59Z",round:"M33 36Q41 23 60 23Q79 23 87 36L88 60Q87 82 60 88Q33 82 32 60Z",square:"M35 34Q41 22 60 22Q79 22 85 34L84 68Q84 82 72 88H48Q36 82 36 68Z",heart:"M33 32Q42 22 60 21Q78 22 87 32L85 54Q82 75 60 92Q38 75 35 54Z",long:"M38 31Q42 18 60 18Q78 18 82 31L82 60Q80 84 60 94Q40 84 38 60Z"};
+ const shapes={oval:"M36 35Q41 20 60 20Q79 20 84 35L84 59Q81 81 60 91Q39 81 36 59Z",round:"M33 36Q41 23 60 23Q79 23 87 36L88 60Q87 82 60 88Q33 82 32 60Z",square:"M35 34Q41 22 60 22Q79 22 85 34L84 68Q84 82 72 88H48Q36 82 36 68Z",heart:"M33 32Q42 22 60 21Q78 22 87 32L85 54Q82 75 60 92Q38 75 35 54Z",long:"M38 31Q42 18 60 18Q78 18 82 31L82 60Q80 84 60 94Q40 84 38 60Z",diamond:"M40 31Q45 21 60 21Q75 21 80 31L80 58Q76 77 60 90Q44 77 40 58Z"};
  const outline=r.version===2&&r.faceShape!=="automatic"?shapes[r.faceShape]:automatic;
  return <g {...feature}>
   <path d="M36 50Q27 46 28 58Q29 66 37 65M84 50Q93 46 92 58Q91 66 83 65" fill={skin}/>
@@ -112,6 +112,11 @@ function HairFront({r}:{r:CustomAvatarRecipe}){
   return <g data-portrait-hair-crown="buzz-cut" data-portrait-buzz-texture><path d="M36 37Q36 28 45 23Q60 18 75 23Q84 28 84 37L81 40Q78 29 60 29Q42 29 39 40Z" fill={hair} opacity=".48" stroke={hair} strokeWidth=".7"/>{stubble.map(([x,y],i)=><circle key={i} cx={x} cy={y} r=".72" fill={i%3===1?hairAccent:hair} opacity=".85"/>)}</g>;
  }
  const paths:Record<Exclude<CustomAvatarRecipe["hair"],"bald"|"buzz-cut"|"locs">,string>={
+  "mid-fade":"M38 39Q36 17 60 14Q84 17 82 39Z",
+  "skin-fade-pomp":"M39 34Q38 12 62 9Q84 10 82 34Z",
+  "taper-fade-curls":"M37 39Q30 21 48 14Q62 4 76 14Q92 21 83 39Z",
+  "textured-quiff":"M36 40Q30 18 49 12L59 8L68 15L78 10Q88 24 84 40Z",
+  "messy-short":"M36 42Q28 18 43 15L50 9L59 14L67 8L77 15Q90 22 84 42Z",
   mohawk:"M48 34Q47 20 51 12L54 5Q58 2 60 9L64 4Q70 7 72 17L72 33Q60 36 48 34Z",
   mullet:"M34 43Q29 24 40 16Q57 8 76 17Q88 25 86 43L78 34L74 27Q59 31 47 26L40 36Z",
   "man-bun":"M34 45Q28 22 43 16Q60 10 77 16Q92 23 86 45L81 38Q76 29 60 25Q44 29 39 38Z",
@@ -166,7 +171,7 @@ function FacialHair({r}:{r:CustomAvatarRecipe}){
  if(r.facialHair==="horseshoe")return <path d="M48 70Q60 64 72 70L73 84L68 84L67 73Q60 70 53 73L52 84H47Z" fill={facial} {...feature}/>;
  // Match the jaw rather than the crown; the heart face has a broad forehead
  // but a tapered jaw. Preserve the natural fit of older automatic recipes.
- const faceWidth=r.version===2?({automatic:1,oval:1,round:1.14,square:1.04,heart:r.facialHair==="connected-beard"?1.03:.98,long:.92})[r.faceShape]:1;
+ const faceWidth=r.version===2?({automatic:1,oval:1,round:1.14,square:1.04,heart:r.facialHair==="connected-beard"?1.03:.98,long:.92,diamond:.85})[r.faceShape]:1;
  const beardFit=faceWidth===1?undefined:`translate(60 0) scale(${faceWidth} 1) translate(-60 0)`;
  const mustache=<path d="M48 70Q51 65 58 68L60 70L62 68Q69 65 72 70Q67 74 60 71Q53 74 48 70Z" fill={facial} stroke={line} strokeWidth="0.8"/>;
  // Blend the outer corners of a beard's mustache into its cheek hair,
@@ -184,7 +189,7 @@ function Mouth({r}:{r:CustomAvatarRecipe}){
  const expression=avatarMouthExpression(r),fullness=lipFullness(r.mouth);
  // Lip controls never replace the expression geometry. Keep the opening dark
  // and teeth distinct from the lip border, even with makeup/full lips.
- const paths={smile:"M51 73Q60 80 69 73","straight-face":"M51 75H69",smirk:"M51 75Q59 78 69 71","open-smile":"M50 72Q60 77 70 72Q68 83 60 83Q52 83 50 72Z",calm:"M51 73Q60 79 69 73",happy:"M50 73Q60 77 70 73Q68 84 60 84Q52 84 50 73Z",thoughtful:"M52 75Q60 72 69 74",serious:"M51 75Q60 72 69 75",surprised:"M56 75Q60 69 64 75Q67 83 60 85Q53 83 56 75Z"};
+ const paths={"kissy-face":"M54 74Q60 69 66 74Q60 81 54 74Z",smile:"M51 73Q60 80 69 73","straight-face":"M51 75H69",smirk:"M51 75Q59 78 69 71","open-smile":"M50 72Q60 77 70 72Q68 83 60 83Q52 83 50 72Z",calm:"M51 73Q60 79 69 73",happy:"M50 73Q60 77 70 73Q68 84 60 84Q52 84 50 73Z",thoughtful:"M52 75Q60 72 69 74",serious:"M51 75Q60 72 69 75",surprised:"M56 75Q60 69 64 75Q67 83 60 85Q53 83 56 75Z"};
  const open=expression==="happy"||expression==="surprised"||expression==="open-smile";
  const strokeWidth=fullness==="full"?3:fullness==="thin"?1:1.7;
  const offset=showAvatarFacialHair(r)&&!["none","stubble","sideburns"].includes(r.facialHair)?0:r.version===2&&r.faceShape==="round"?-1:0;

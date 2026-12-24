@@ -26,7 +26,7 @@ const messages = {
   delivery: "We couldn’t send the confirmation email. Check that your address is correct and try again later.",
 } as const;
 
-export function RegistrationForm({ next, configured, initial, revision, referralEnabled=false, initialReferral=null, avatarEnabled=false }: { next: string; configured: boolean; initial: SignupResult; revision: string; referralEnabled?:boolean; initialReferral?:string|null; avatarEnabled?:boolean }) {
+export function RegistrationForm({ next, configured, initial, revision, referralEnabled=false, initialReferral=null, avatarEnabled=false, avatarRedesign=false }: { next: string; configured: boolean; initial: SignupResult; revision: string; referralEnabled?:boolean; initialReferral?:string|null; avatarEnabled?:boolean; avatarRedesign?:boolean }) {
   const [result, setResult] = useState(initial);
   const [seconds, setSeconds] = useState(initial.kind === "cooldown" ? initial.seconds : 0);
   const router = useRouter();
@@ -94,7 +94,7 @@ export function RegistrationForm({ next, configured, initial, revision, referral
       <input id="registration-collaboration-name" name="collaboration_name" autoComplete="nickname" required maxLength={80} className={accountControlClass} aria-describedby="registration-display-help"/>
       <span id="registration-display-help" className="text-xs text-fg-secondary">Shown to your current project collaborators. Edit it in Profile. It does not publish your profile.</span>
     </div>
-    {avatarEnabled&&<RegistrationAvatar disabled={pending||navigating}/>}
+    {avatarEnabled&&<RegistrationAvatar disabled={pending||navigating} redesign={avatarRedesign}/>}
     <label className="flex flex-col gap-1 text-sm font-medium">
       Email
       <input name="email" type="email" autoComplete="email" autoCapitalize="none" autoCorrect="off" spellCheck={false} required className={accountControlClass} />

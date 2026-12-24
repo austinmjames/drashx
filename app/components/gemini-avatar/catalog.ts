@@ -81,7 +81,7 @@ export const FACE_SHAPES: OptionMeta<FaceShapeId>[] = [
   { id: 'round', label: 'Round' },
   { id: 'square', label: 'Square' },
   { id: 'heart', label: 'Heart' },
-  { id: 'diamond', label: 'Soft Angular' },
+  { id: 'diamond', label: 'Soft tapered' },
   { id: 'long', label: 'Long' },
 ];
 
@@ -262,6 +262,8 @@ export const EYE_COLORS: OptionMeta<EyeColorId>[] = [
   { id: 'sage-green', label: 'Green', swatch: '#4B7D60' },
   { id: 'ocean-blue', label: 'Blue', swatch: '#2A73A8' },
   { id: 'slate-gray', label: 'Gray', swatch: '#64748B' },
+  { id: 'pure-white', label: 'Pure White', swatch: '#FFFFFF' },
+  { id: 'pure-black', label: 'Pure Black', swatch: '#000000' },
 ];
 
 export const EYEBROW_STYLES: OptionMeta<EyebrowStyleId>[] = [
@@ -334,6 +336,8 @@ export const MOLES: OptionMeta<MoleId>[] = [
   { id: 'left-cheek', label: 'Left Cheek' },
   { id: 'right-cheek', label: 'Right Cheek' },
   { id: 'near-lip', label: 'Near Lip' },
+  { id: 'under-lip', label: 'Under Lip' },
+  { id: 'upper-cheek', label: 'Upper Cheek' },
 ];
 
 export const EYEWEAR: OptionMeta<EyewearId>[] = [
@@ -372,6 +376,7 @@ export const HEADWEAR: OptionMeta<HeadwearId>[] = [
   { id: 'kippah-large', label: 'Kippah (Large)' },
   { id: 'flat-cap', label: 'Flat Cap' },
   { id: 'academic-cap', label: 'Graduation Cap' },
+  { id: 'baseball-cap', label: 'Baseball Hat (DX)' },
   { id: 'trucker-cap-forward', label: 'Trucker (Front)' },
   { id: 'trucker-cap-sideways', label: 'Trucker (Side)' },
   { id: 'trucker-cap-backwards', label: 'Trucker (Back)' },
@@ -412,6 +417,11 @@ export const HEADWEAR_COLORS: OptionMeta<HeadwearColorId>[] = [
 
 export const OUTFITS: OptionMeta<OutfitId>[] = [
   { id: 'sweater', label: 'Crew Sweater' },
+  { id: 'sweatshirt', label: 'Sweatshirt' },
+  { id: 'robe', label: 'Robe' },
+  { id: 'blazer-tshirt', label: 'Blazer with T-shirt' },
+  { id: 'blazer-open-shirt', label: 'Blazer with open button-up' },
+  { id: 'v-neck', label: 'V-neck T-shirt' },
   { id: 'turtleneck', label: 'Turtleneck' },
   { id: 'polo', label: 'Polo' },
   { id: 'hoodie', label: 'Hoodie' },
@@ -490,6 +500,11 @@ export const EXTRAS: OptionMeta<ExtraId>[] = [
   { id: 'angel-wings', label: 'Angel Wings' },
   { id: 'demon-wings', label: 'Demon Wings' },
   { id: 'bow-tie', label: 'Bow Tie' },
+  { id: 'bow-tie-red', label: 'Red Bow Tie' },
+  { id: 'bow-tie-black', label: 'Black Bow Tie' },
+  { id: 'bow-tie-white', label: 'White Bow Tie' },
+  { id: 'earbuds', label: 'Earbuds' },
+  { id: 'tallit', label: 'Tallit (Prayer Shawl)' },
   { id: 'headphones', label: 'Headphones' },
   { id: 'hearing-aid', label: 'Hearing Aids' },
   { id: 'hair-clip', label: 'Hair Clip' },
@@ -800,6 +815,9 @@ export function sanitizeAvatarConfig(input?: Partial<AvatarConfig> | Record<stri
 
   const ecVal = typeof raw.eyeColor === 'string' ? LEGACY_EYE_COLOR_MAP[raw.eyeColor] || raw.eyeColor : raw.eyeColor;
   if (hasId(EYE_COLORS, ecVal)) base.eyeColor = ecVal as EyeColorId;
+  if(raw.eyeSpacing==='close'||raw.eyeSpacing==='normal'||raw.eyeSpacing==='wide')base.eyeSpacing=raw.eyeSpacing;
+  if(raw.earSize==='small'||raw.earSize==='medium'||raw.earSize==='large')base.earSize=raw.earSize;
+  if(raw.earShape==='oval'||raw.earShape==='round'||raw.earShape==='pointed')base.earShape=raw.earShape;
 
   const ebRaw = raw.eyebrows ?? raw.eyebrowShape;
   const ebMap: Record<string, EyebrowStyleId> = { arched: 'soft-arch' };
@@ -832,6 +850,8 @@ export function sanitizeAvatarConfig(input?: Partial<AvatarConfig> | Record<stri
   const headwear = raw.headwear === 'kippah' ? 'kippah-small' : raw.headwear === 'cap' ? 'trucker-cap-forward' : raw.headwear;
   if (hasId(HEADWEAR, headwear)) base.headwear = headwear as HeadwearId;
   if (hasId(HEADWEAR_COLORS, raw.headwearSecondaryColor)) base.headwearSecondaryColor = raw.headwearSecondaryColor as HeadwearColorId;
+  const secondary = typeof raw.headwearSecondaryColor==='string'?LEGACY_HEADWEAR_COLOR_MAP[raw.headwearSecondaryColor]||raw.headwearSecondaryColor:raw.headwearSecondaryColor;
+  if(hasId(HEADWEAR_COLORS,secondary))base.headwearSecondaryColor=secondary as HeadwearColorId;
   const hwcVal = typeof raw.headwearColor === 'string' ? LEGACY_HEADWEAR_COLOR_MAP[raw.headwearColor] || raw.headwearColor : raw.headwearColor;
   if (hasId(HEADWEAR_COLORS, hwcVal)) base.headwearColor = hwcVal as HeadwearColorId;
 
@@ -882,7 +902,7 @@ export function sanitizeAvatarConfig(input?: Partial<AvatarConfig> | Record<stri
   // Match native accessory restrictions; prevent visible neckties beneath full wraps or clerical collars.
   const wrap=['burqa','niqab','hijab','headscarf','nun-veil'].includes(base.headwear)||base.outfit==='burqa';
   if(base.outfit==='burqa'){base.headwear='burqa';base.headwearColor=base.outfitColor==='black'?'black':base.headwearColor;}
-  const ties=['necktie','necktie-red','necktie-black','necktie-white','bow-tie'];
+  const ties=['necktie','necktie-red','necktie-black','necktie-white','bow-tie','bow-tie-red','bow-tie-black','bow-tie-white'];
   if(wrap)base.extras=base.extras.filter(v=>v!=='scarf'&&!ties.includes(v));
   else if(['clerical-shirt','cassock'].includes(base.outfit))base.extras=base.extras.filter(v=>!ties.includes(v));
   if(base.hairstyle==='none'||wrap)base.extras=base.extras.filter(v=>v!=='hair-clip');

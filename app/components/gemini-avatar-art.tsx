@@ -1,5 +1,5 @@
 import {useId} from "react";
-import {avatarAccessorySlots,avatarMouthExpression,avatarNeckwearAllowed,hasAvatarDetails,hasAvatarStudio,lipFullness,parseCustomAvatar,sanitizeCustomAvatar,showAvatarFacialHair,showAvatarLipstick,blankCustomAvatar,type CustomAvatarKey,type CustomAvatarRecipe} from "@/lib/custom-avatar";
+import {avatarAccessorySlots,avatarMouthExpression,avatarNeckwearAllowed,hasAvatarDetails,hasAvatarStudio,hasAvatarRedesign,lipFullness,parseCustomAvatar,sanitizeCustomAvatar,showAvatarFacialHair,showAvatarLipstick,blankCustomAvatar,type CustomAvatarKey,type CustomAvatarRecipe} from "@/lib/custom-avatar";
 import {sanitizeAvatarConfig} from "./gemini-avatar/catalog";
 import {renderAvatarSvgString,renderOptionThumbnailSvg} from "./gemini-avatar/AvatarSvg";
 import type {AvatarConfig} from "./gemini-avatar/types";
@@ -13,6 +13,7 @@ export function geminiAvatarConfig(recipe:CustomAvatarRecipe):AvatarConfig{
   ({stud:"earrings",hoop:"earring-hoop",drop:"earring-drop","gauge-medium":"gauge-medium","gauge-large":"gauge-large"} as Record<string,string>)[earrings],
   ({chain:"necklace-chain",pendant:"necklace",cross:"necklace-cross","star-of-david":"necklace-star-of-david","crescent-moon":"necklace-crescent-moon"} as Record<string,string>)[necklace],
   slots.audio,avatarNeckwearAllowed(r,slots.neckwear)?slots.neckwear:"none",slots.badge,slots.hairAccessory,
+  ...(hasAvatarRedesign(r)?[r.playful,r.garment,r.halo,r.wings]:[]),
  ].filter((value):value is string=>!!value&&value!=="none");
  const expression=avatarMouthExpression(r);
  return sanitizeAvatarConfig({...r,extras,lipFullness:lipFullness(r.mouth),lipstick:showAvatarLipstick(r)?"lipstick":"none",
@@ -20,6 +21,7 @@ export function geminiAvatarConfig(recipe:CustomAvatarRecipe):AvatarConfig{
   expression:({"happy":"open-smile",thoughtful:"smirk",calm:"smile"} as Record<string,string>)[expression]??expression,
   outfit:r.shirt==="suit-tie"?"suit-buttoned":r.shirt,
   outfitSecondaryColor:hasAvatarStudio(r)?r.shirtSecondaryColor:"white",
+  ...(hasAvatarRedesign(r)?{mustache:r.mustache,beard:r.facialHair,headwearSecondaryColor:r.headwearSecondaryColor,eyeSpacing:r.eyeSpacing,earSize:r.earSize,earShape:r.earShape}:{}),
   presentation:r.presentation,
  });
 }
@@ -35,14 +37,14 @@ export function GeminiAvatarArt({recipe,className="size-16"}:{recipe:CustomAvata
 }
 
 function optionFor(field:CustomAvatarKey,value:string,c:AvatarConfig):[string,string]{
- const scalar:Partial<Record<CustomAvatarKey,keyof AvatarConfig>>={background:"background",faceShape:"faceShape",ageAppearance:"ageAppearance",skin:"skinTone",hair:"hairstyle",hairColor:"hairColor",facialHairColor:"facialHairColor",peyot:"peyot",eyes:"eyes",eyeColor:"eyeColor",eyebrowThickness:"eyebrowThickness",eyebrowShape:"eyebrows",nose:"nose",expression:"mouth",mouth:"lipFullness",lipstickColor:"lipstickColor",freckles:"freckles",mole:"mole",glasses:"eyewear",headwear:"headwear",headwearColor:"headwearColor",shirt:"outfit",shirtColor:"outfitColor",shirtSecondaryColor:"outfitSecondaryColor",jewelryColor:"jewelryColor"};
+ const scalar:Partial<Record<CustomAvatarKey,keyof AvatarConfig>>={background:"background",faceShape:"faceShape",ageAppearance:"ageAppearance",skin:"skinTone",hair:"hairstyle",hairColor:"hairColor",facialHairColor:"facialHairColor",peyot:"peyot",eyes:"eyes",eyeColor:"eyeColor",eyebrowThickness:"eyebrowThickness",eyebrowShape:"eyebrows",nose:"nose",expression:"mouth",mouth:"lipFullness",lipstickColor:"lipstickColor",freckles:"freckles",mole:"mole",glasses:"eyewear",headwear:"headwear",headwearColor:"headwearColor",headwearSecondaryColor:"headwearSecondaryColor",eyeSpacing:"eyeSpacing",earSize:"earSize",earShape:"earShape",mustache:"mustache",shirt:"outfit",shirtColor:"outfitColor",shirtSecondaryColor:"outfitSecondaryColor",jewelryColor:"jewelryColor"};
  if(field==="facialHair"){
-  return ["facialHair",value];
+  return [c.eyeSpacing?"beard":"facialHair",value];
  }
  const key=scalar[field];
  if(key){
   if(field==="hairColor"&&value.startsWith("black-"))return ["hairTone",c.hairToneStyle??"solid"];
-  const kind=field==="facialHairColor"?"hairColor":field==="shirtSecondaryColor"?"outfitColor":key;
+  const kind=field==="facialHairColor"?"hairColor":field==="shirtSecondaryColor"?"outfitColor":field==="headwearSecondaryColor"?"headwearColor":key;
   return [kind,String(c[key]??"none")];
  }
  const aliases:Record<string,string>={stud:"earrings",hoop:"earring-hoop",drop:"earring-drop",chain:"necklace-chain",pendant:"necklace",cross:"necklace-cross","star-of-david":"necklace-star-of-david","crescent-moon":"necklace-crescent-moon"};
