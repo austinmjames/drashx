@@ -1,3 +1,4 @@
+import { expansionBrowseReligions, expansionReligionForCollection } from "@/lib/browse-expansion-religions";
 import { loadDailyVerseReligion } from "@/lib/daily-verse-preference";
 import { PageBackLink, pageTitleRowClass } from "@/app/components/page-back-link";
 import type { Metadata } from "next";
@@ -16,7 +17,7 @@ import { BookOpen, CalendarDays, ChevronRight, Download, Hash, Layers, Library, 
 import { PublicBreadcrumbs } from "@/app/components/public-breadcrumbs";
 import { JsonLd } from "@/app/components/json-ld";
 import { bookData, bookSeo, traditionBookSeo, relatedBooks, browseCrumbs, breadcrumbsData, chapterSeo, publicMetadata } from "@/lib/public-seo";
-import { browsePath, categoryHasText, childCategories, readPath, resolveBrowsePath } from "@/lib/library";
+import { browsePath, categoryBySlug, categoryHasText, childCategories, readPath, resolveBrowsePath } from "@/lib/library";
 import { SECTION_INDEX,listSectionTraditionWorks,sectionReaderHref } from "@/lib/section-reader";
 import { findCatalogBook } from "@/lib/scripture";
 import {hadeethEncAvailable,hadeethEncPath,hadeethEncTitle} from "@/lib/hadeethenc-catalog";
@@ -68,6 +69,8 @@ export default async function BrowsePage({ params, searchParams }: Params) {
   const target = resolveBrowsePath(path);
   if (target.kind === "missing") notFound();
   const trail = browseCrumbs(target);
+  const expansionReligion = target.kind !== "index" ? expansionReligionForCollection(target.category.slug) : undefined;
+  if (expansionReligion) trail.splice(1,0,{name:expansionReligion.label,path:"/browse?tradition="+expansionReligion.id});
   const parent = trail.at(-2);
   const here = trail.at(-1)!.path;
   const seo = target.kind === "book" ? bookSeo(target.book.slug) : null;
@@ -152,13 +155,18 @@ async function TraditionIndex({searchParams}: Pick<Params, "searchParams">) {
   const works=await listSectionTraditionWorks();
   const browseReligions:BrowseReligion[]=[...bibleBrowseReligions];
   const quran=works.find(w=>w.slug==="quran"),mormon=works.find(w=>w.slug==="book-of-mormon-1920");
+  const islam=expansionBrowseReligions[0],lds=expansionBrowseReligions[1];
   const islamCollections=[...(findCatalogBook("al-fatiha")?[{name:"Quran",href:browsePath(["quran"])}]:quran?[{name:quran.title,href:sectionReaderHref(quran.slug)}]:[]),...(hadeethEncAvailable()?[{name:hadeethEncTitle,href:hadeethEncPath}]:[])];
-  if(islamCollections.length)browseReligions.push({id:"islam",label:"Islam",href:islamCollections.length===1?islamCollections[0].href:"/browse?tradition=islam",collections:islamCollections});
+  if(islamCollections.length)browseReligions.push({id:"islam",label:islam.label,href:"/browse?tradition=islam",collections:islamCollections});
   if((await searchParams).tradition==="islam"&&islamCollections.length)return <><header className={pageTitleRowClass}><PageBackLink href="/browse?tradition=all" label="All religions"/><h2 className="text-xl font-semibold">Islam</h2></header><BrowseRows label="Islamic texts" items={islamCollections}/><ResearchTools/></>;
   const mormonScripture = findCatalogBook("1-nephi")?.chapters.length
     ? {name:"Book of Mormon",href:browsePath(["book-of-mormon"])}
     : mormon ? {name:mormon.title,href:sectionReaderHref(mormon.slug)} : null;
-  if(mormonScripture)browseReligions.push({id:"latter-day-saint",label:"Latter-day Saint",href:mormonScripture.href,collections:[...bibleBrowseReligions.find(r=>r.id==="christianity")!.collections,mormonScripture]});
+  const ldsScriptures=[...(mormonScripture?[mormonScripture]:[]),
+    ...lds.collections.filter(slug=>slug!=="book-of-mormon"&&categoryHasText(slug)).map(slug=>({name:categoryBySlug(slug)!.name,href:browsePath([slug])}))];
+  const ldsCollections=[...bibleBrowseReligions.find(r=>r.id==="christianity")!.collections,...ldsScriptures];
+  if(ldsScriptures.length)browseReligions.push({id:lds.id,label:lds.label,href:"/browse?tradition=latter-day-saint",collections:ldsCollections});
+  if((await searchParams).tradition===lds.id&&ldsScriptures.length)return <><header className={pageTitleRowClass}><PageBackLink href="/browse?tradition=all" label="All religions"/><h2 className="text-xl font-semibold">{lds.label}</h2></header><BrowseRows label={lds.label+" collections"} items={ldsCollections}/><ResearchTools/></>;
   if ((await searchParams).tradition === "all") return <><ReligionSelector religions={browseReligions}/><ResearchTools/></>;
   const account=await loadAccountShell();
   if(!account.signedIn)return <><ReligionSelector religions={browseReligions}/><ResearchTools/></>;

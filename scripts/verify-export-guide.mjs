@@ -84,6 +84,7 @@ try {
   for (const [width, id, theme] of [[390, editor, "dark"], [1280, editor, "light"], [1280, viewer, "dark"]]) {
     const context = await browser.newContext({ viewport: { width, height: 900 }, hasTouch: width < 768, isMobile: width < 768, colorScheme: theme });
     await context.addCookies([{ name: "sb-127-auth-token", value: session(id), url: base }]);
+    if(process.argv.includes("--sepia"))await context.addInitScript(()=>{if(!localStorage.getItem("drashx-reader-prefs"))localStorage.setItem("drashx-reader-prefs",JSON.stringify({theme:"sepia"}));});
     const page = await context.newPage();
     page.setDefaultTimeout(12_000);
     const errors = [];
@@ -98,6 +99,7 @@ try {
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await page.goto(base + "/projects/" + project.slug + "/export");
     await page.getByRole("heading", { name: "Export", exact: true }).waitFor();
+    if(process.argv.includes("--sepia"))assert.equal(await page.evaluate(()=>getComputedStyle(document.body).backgroundColor),"rgb(244, 239, 230)");
     await page.getByRole("button",{name:"Book Layout",exact:true}).click();
     await page.getByRole("combobox",{name:"Trim size",exact:true}).waitFor();
     await page.getByRole("button",{name:"Text settings",exact:true}).click();
@@ -114,6 +116,7 @@ try {
       const jump=page.getByRole("button",{name:"Go to PDF preview",exact:true});
       if(width<768)await jump.tap();else{await jump.focus();await jump.press("Enter");}
       const result=page.getByRole("heading",{name:"PDF preview",exact:true});
+      if(process.argv.includes("--sepia"))assert.equal(await page.evaluate(()=>document.documentElement.dataset.theme),"sepia");
       assert(await result.evaluate(el=>{const box=el.getBoundingClientRect();return el===document.activeElement&&box.top>=0&&box.bottom<=innerHeight;}),"Explicit jump must focus the visible result");
       const downloadPromise = page.waitForEvent("download");
       if(width<768)await link.tap();else await link.click();
@@ -161,7 +164,7 @@ try {
       assert.equal(saves, 2);
     }
     assert.deepEqual(errors, []);
-    console.log(width + "px: " + theme + " User Guide, PDF preview and download, and " + (id === editor ? "save feedback" : "read-only controls") + " verified");
+    console.log(width + "px: " + (process.argv.includes("--sepia")?"Sepia":theme) + " User Guide, PDF preview and download, and " + (id === editor ? "save feedback" : "read-only controls") + " verified");
     await context.close();
   }
 } finally { await browser?.close(); next.kill(); fixture.closeAllConnections(); fixture.close(); }

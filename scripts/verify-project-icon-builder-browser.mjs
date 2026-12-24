@@ -53,9 +53,11 @@ try{
   badge={...initial};enabled=true;
   const c=await browser.newContext({viewport:{width,height:850},hasTouch:width<768,isMobile:width<768,colorScheme:width===390||width===1280?"dark":"light"});
   await c.addCookies([{name:"sb-127-auth-token",value:session(owner),url:base}]);await c.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
-  const page=await c.newPage();page.setDefaultTimeout(20000);
+  if(process.argv.includes("--sepia"))await c.addInitScript(()=>{if(!localStorage.getItem("drashx-reader-prefs"))localStorage.setItem("drashx-reader-prefs",JSON.stringify({theme:"sepia"}));});
+  const page=await c.newPage();page.setDefaultTimeout(20000);const errors=[];page.on("pageerror",e=>errors.push(e.message));
   await page.goto(base+"/projects/icon-fixture");await page.getByRole("button",{name:"Edit project icon"}).click();
   const dialog=page.getByRole("dialog",{name:"Project icon"});await dialog.getByRole("img",{name:"Icon fixture icon preview"}).waitFor();
+  if(process.argv.includes("--sepia")){assert.equal(await page.evaluate(()=>document.documentElement.dataset.theme),"sepia");assert.equal(await dialog.evaluate(e=>getComputedStyle(e).backgroundColor),"rgb(240, 232, 219)");assert(await dialog.evaluate(e=>[...e.querySelectorAll("div")].some(node=>getComputedStyle(node).backgroundColor==="rgb(239, 231, 216)"&&getComputedStyle(node).backgroundImage.includes("radial-gradient"))),"neutral preview backdrop must use Sepia");}
   const tabs=dialog.getByRole("tablist",{name:"Icon builder categories"});
   await tabs.getByRole("tab",{name:"Color"}).click();
   const track=dialog.getByRole("listbox",{name:"Background palettes and fills"});
@@ -76,7 +78,8 @@ try{
   await page.reload();await page.locator("[data-project-identity-badge] [data-rich-project-badge]").waitFor();
   await page.getByRole("button",{name:"Edit project icon"}).click();await dialog.getByRole("img",{name:"Icon fixture icon preview"}).waitFor();
   await dialog.getByRole("button",{name:"Close project icon editor"}).click();
-  await c.close();console.log("PASS",width,"owner save and reopen");
+  if(process.argv.includes("--sepia")){assert.equal(await page.evaluate(()=>document.documentElement.dataset.theme),"sepia");assert.deepEqual(errors,[]);}
+  await c.close();console.log("PASS",width,process.argv.includes("--sepia")?"Sepia":"default","owner save and reopen");
  }
  const c=await browser.newContext(),page=await c.newPage();await c.addCookies([{name:"sb-127-auth-token",value:session(viewer),url:base}]);await page.goto(base+"/projects/icon-fixture");await page.locator("[data-project-identity-badge] [data-rich-project-badge]").waitFor();assert.equal(await page.getByRole("button",{name:"Edit project icon"}).count(),0);await c.close();
  const g=await browser.newContext(),gp=await g.newPage();approved={...badge};delete approved.project_id;await gp.goto(base+"/published-projects/"+publicId);await gp.locator("[aria-label='Public project header'] [data-rich-project-badge]").waitFor();

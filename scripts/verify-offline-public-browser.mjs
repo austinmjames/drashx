@@ -32,6 +32,7 @@ try{
  const assets=await page.evaluate(async()=>{const names=await caches.keys();return {names,keys:(await Promise.all(names.map(async name=>(await (await caches.open(name)).keys()).map(r=>new URL(r.url).pathname)))).flat()};});
  assert.equal(assets.names.length,2);assert(assets.names.includes("unrelated-local-cache"));assert(!assets.names.includes("drashx-public-offline-shell-obsolete"));
  assert(assets.keys.includes("/offline/index.html"));
+ assert(assets.keys.includes("/offline/theme.js"));
  assert.ok(assets.keys.every(path=>path.startsWith("/offline/")||path.startsWith("/brand/")||path==="/manifest.webmanifest"));
  await page.getByRole("checkbox",{name:"Genesis",exact:true}).check();
  await page.getByRole("searchbox",{name:"Find a book"}).fill("Matthew");
@@ -70,6 +71,13 @@ try{
  await page.goto(base+"/read/matthew/23");await page.getByRole("heading",{name:"Matthew 23",exact:true}).waitFor();
  await page.goto(base+"/");await page.getByRole("heading",{name:"Offline library"}).waitFor();
  assert(await page.evaluate(()=>document.documentElement.classList.contains("dark")));
+ await page.evaluate(()=>localStorage.setItem("drashx-reader-prefs",JSON.stringify({theme:"sepia"})));
+ await page.reload();await page.getByRole("heading",{name:"Offline library"}).waitFor();
+ assert.equal(await page.evaluate(()=>document.documentElement.dataset.theme),"sepia");
+ assert.equal(await page.evaluate(()=>document.documentElement.classList.contains("dark")),false);
+ assert.equal(await page.evaluate(()=>getComputedStyle(document.body).backgroundColor),"rgb(244, 239, 230)");
+ await page.getByRole("combobox",{name:"Downloaded book"}).selectOption("genesis");
+ assert.equal(await page.locator('[id="Gen.1.1"] .translation').innerText(),before);
  for(const width of [320,390,768,1280]){
   await page.setViewportSize({width,height:844});
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,width+" horizontal overflow");
@@ -85,7 +93,7 @@ try{
  await page.getByText("Genesis removed.",{exact:true}).waitFor();
  assert.equal(await page.getByRole("button",{name:"Read Genesis",exact:true}).count(),0);
  assert(await page.getByRole("button",{name:"Read Matthew",exact:true}).isVisible());
- console.log("Offline reload/root fallback, Unicode search, chapter navigation, omission, attribution, dark mode, responsive 320–1280px and removal PASS");
+ console.log("Offline reload/root fallback, Unicode search, chapter navigation, omission, attribution, dark and Sepia modes, responsive 320–1280px and removal PASS");
  await context.setOffline(false);
  await page.getByText("Select one or more books. Sizes are estimates.").waitFor();
  await page.getByRole("searchbox",{name:"Find a book"}).fill("Genesis");

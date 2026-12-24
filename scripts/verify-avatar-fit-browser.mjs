@@ -134,9 +134,24 @@ try{
  for(const width of [320,390,768,1280]){
   avatar={...defaultExpandedAvatar};avatarRevision="2026-01-01T00:00:00Z";avatarWrites=0;expandedAvatarGate=true;
   const c=await browser.newContext({viewport:{width,height:860},isMobile:width<768,hasTouch:width<768,colorScheme:width===390?"dark":"light",serviceWorkers:"block"});await c.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort());await c.addCookies([{name:"sb-127-auth-token",value:session(jewish),url:base}]);
+  if(process.argv.includes("--sepia"))await c.addInitScript(()=>{if(!localStorage.getItem("drashx-reader-prefs"))localStorage.setItem("drashx-reader-prefs",JSON.stringify({theme:"sepia"}));});
   const page=await c.newPage();const errors=[];page.on("pageerror",e=>errors.push(e.message));page.setDefaultTimeout(20000);await page.goto(base+"/profile");await page.getByRole("button",{name:"Edit avatar",exact:true}).click();
   const dialog=page.getByRole("dialog",{name:"Custom avatar builder"}),preview=dialog.locator("[data-avatar-sticky-preview] [data-avatar-kind=custom]");await dialog.waitFor();
   const tab=name=>dialog.getByRole("tab",{name,exact:true}),group=name=>dialog.getByRole("group",{name,exact:true}),choice=(row,name)=>group(row).getByRole("button",{name,exact:true});
+  if(process.argv.includes("--sepia")){
+   assert.equal(await page.evaluate(()=>document.documentElement.dataset.theme),"sepia");
+   assert.equal(await dialog.evaluate(e=>getComputedStyle(e).backgroundColor),"rgb(251, 247, 240)");
+   await preview.waitFor();const before=await preview.innerHTML();
+   await tab("Face").click();await choice("Eye shape","Wide").click();
+   assert.notEqual(await preview.innerHTML(),before);assert.equal(await preview.locator("[data-portrait-eye-shape]").first().getAttribute("data-portrait-eye-shape"),"wide");
+   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+   await dialog.getByRole("button",{name:"Apply & save avatar"}).click();await page.getByText("Avatar saved.",{exact:true}).waitFor();assert.equal(avatarWrites,1);
+   await page.reload();await page.getByRole("button",{name:"Edit avatar",exact:true}).click();await dialog.waitFor();
+   assert.equal(await page.evaluate(()=>document.documentElement.dataset.theme),"sepia");assert.equal(await preview.locator("[data-portrait-eye-shape]").first().getAttribute("data-portrait-eye-shape"),"wide");
+   await dialog.getByRole("button",{name:"Cancel",exact:true}).click();assert.deepEqual(errors,[]);
+   await c.close();console.log(width,"Sepia avatar dialog surface, preview change, save and reopen, no overflow/pageerror PASS");continue;
+  }
+
   await choice("Gender","Male").click();await tab("Face").click();
   for(const [name,key] of [["Upturned","upturned"],["Downturned","downturned"],["Hooded","hooded"],["Monolid","monolid"],["Round","round"],["Wide","wide"]]){
    await choice("Eye shape",name).click();assert.equal(await preview.locator("[data-portrait-eye-shape]").first().getAttribute("data-portrait-eye-shape"),key);assert.match(await preview.locator("[data-portrait-eye-side=right]").getAttribute("transform"),/scale\(-\.82/);

@@ -104,6 +104,9 @@ try {
   // Cached older clients must not erase newer coverage selections.
   assert.equal((await request("PUT",{body:{...prefs,fontStep:4}})).status,200);
   assert.deepEqual(await (await request("GET")).json(),{readerPrefs:{...prefs,fontStep:4,coverage:custom}});
+  assert.equal((await request("PUT",{body:{...prefs,theme:"sepia",coverage:custom}})).status,200);
+  assert.deepEqual(await (await request("GET")).json(),{readerPrefs:{...prefs,theme:"sepia",coverage:custom}});
+  assert.equal((await request("PUT",{body:{...prefs,theme:"invalid",coverage:custom}})).status,400);
   assert.equal(rows.get(owner).full_name, "Keep this name");
   assert.equal(rows.get(other).reader_prefs.theme, "light");
   console.log("Account settings HTTP checks passed.");

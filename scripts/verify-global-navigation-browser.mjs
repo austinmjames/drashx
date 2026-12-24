@@ -230,6 +230,28 @@ if(process.argv.includes("--project-resume")){
     }
     console.log(width,colorScheme,"project-list runtime configuration, cold load and refresh PASS");await c.close();
   }
+}else if(process.argv.includes("--sepia-editor")){
+  for(const width of [320,390,768,1280]){
+   const c=await browser.newContext({viewport:{width,height:850},hasTouch:width<768,colorScheme:width<768?"dark":"light",reducedMotion:"reduce",serviceWorkers:"block"});
+   await c.addCookies([{name:"sb-127-auth-token",value:session(jewish),url:base}]);
+   await c.addInitScript(()=>{if(!localStorage.getItem("drashx-reader-prefs"))localStorage.setItem("drashx-reader-prefs",JSON.stringify({theme:"sepia"}));});
+   await c.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
+   const page=await c.newPage(),errors=[];page.setDefaultTimeout(20000);page.on("pageerror",e=>errors.push(e.message));
+   try{
+    const href=base+"/projects/search-fixture/commentary/joel/3";
+    await page.goto(href);await page.locator('[data-reader-sticky-header]:visible').first().waitFor();
+    assert.equal(await page.evaluate(()=>getComputedStyle(document.body).backgroundColor),"rgb(244, 239, 230)");
+    const verse=page.locator('[data-reader-key="joel:3"] [data-studio-verse-card]').first();
+    const trigger=verse.getByRole("button",{name:/Open commentary for/});await trigger.press("Enter");
+    await page.getByText("Fixture commentary",{exact:true}).filter({visible:true}).first().waitFor();
+    assert.equal(await verse.evaluate(e=>getComputedStyle(e).backgroundColor),"rgb(239, 230, 213)");
+    if(width<768){const panel=page.getByRole("dialog",{name:"Commentary",exact:true});await panel.waitFor();assert.equal(await panel.evaluate(e=>getComputedStyle(e).backgroundColor),"rgb(251, 247, 240)");await panel.getByRole("button",{name:"Back to reader",exact:true}).click();await panel.waitFor({state:"hidden"});}
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    await page.reload();await page.locator('[data-reader-sticky-header]:visible').first().waitFor();
+    assert.equal(await page.evaluate(()=>document.documentElement.dataset.theme),"sepia");assert.deepEqual(errors,[]);
+    console.log(width,"Sepia authenticated editor, actual commentary, warm selection/panel, reload, no overflow/pageerror PASS");
+   }finally{await c.close();}
+  }
 }else if(process.argv.includes("--sticky-reader")){
   // Signed-in refresh regression: even before the independently streamed rail
   // mounts, the current route (from middleware) must suppress retired chrome.
