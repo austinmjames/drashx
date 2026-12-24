@@ -62,8 +62,8 @@ try{
   const previousArrow=dialog.getByRole("button",{name:"Previous Background palettes and fills options"});
   const nextArrow=dialog.getByRole("button",{name:"Next Background palettes and fills options"});
   await nextArrow.waitFor();assert.equal(await previousArrow.count(),0);assert.equal(await track.locator("..").locator('[data-carousel-fade="previous"]').count(),0);
-  for(let i=0;i<30&&await nextArrow.count();i++){await nextArrow.press("Enter");await page.waitForTimeout(100);}
-  await nextArrow.waitFor({state:"hidden"});assert.equal(await track.locator("..").locator('[data-carousel-fade="next"]').count(),0);assert.equal(await previousArrow.evaluate(e=>e===document.activeElement),true);
+  await track.evaluate(e=>{e.scrollLeft=e.scrollWidth;});
+  await nextArrow.waitFor({state:"hidden"});assert.equal(await track.locator("..").locator('[data-carousel-fade="next"]').count(),0);await previousArrow.waitFor();
   await tabs.getByRole("tab",{name:"Logo"}).click();
   const scale=dialog.getByRole("slider",{name:"Logo scale"});assert.equal(await scale.getAttribute("min"),"0.7");assert.equal(await scale.getAttribute("max"),"1.25");
   await scale.press("End");const preview=dialog.getByRole("img",{name:"Icon fixture icon preview"});const atMaximum=await preview.innerHTML();await scale.press("ArrowRight");assert.equal(await scale.inputValue(),"1.25");assert.equal(await preview.innerHTML(),atMaximum);

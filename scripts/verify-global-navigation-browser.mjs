@@ -188,6 +188,28 @@ if(process.argv.includes("--project-resume")){
    console.log(width,colorScheme,"same-passage project switch, Research roundtrip, explicit range and reload PASS");
   }finally{await c.close();}
  }
+}else if(process.argv.includes("--resources-hydration")){
+ // The request-personalized reading-tools list must hydrate without React
+ // recoveries, even on repeat cold loads with a different account's eligibility.
+ for(const [width,colorScheme,userId,eligible] of [[390,"dark",jewish,true],[1280,"light",christian,true],[390,"light",Object.keys(accounts)[2],false],[1280,"dark",null,false]]){
+  const c=await browser.newContext({viewport:{width,height:850},hasTouch:width<768,colorScheme,reducedMotion:"reduce",serviceWorkers:"block"});
+  await c.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
+  if(userId)await c.addCookies([{name:"sb-127-auth-token",value:session(userId),url:base}]);
+  const p=await c.newPage();p.setDefaultTimeout(20000);const errors=[];p.on("pageerror",e=>errors.push(e.message));
+  try{
+   for(let repeat=0;repeat<6;repeat++){
+    await (repeat%2?p.reload():p.goto(base+"/research/resources"));
+    const region=p.getByRole("region",{name:"Reading tools",exact:true});
+    await region.getByRole("link",{name:/Offline reading/}).waitFor();
+    if(eligible)await region.getByRole("link",{name:/Verse of the day/}).waitFor();
+    await p.waitForTimeout(300);
+    assert.equal(await region.count(),1);
+    assert.equal(await region.getByRole("link",{name:/Verse of the day/}).count(),eligible?1:0);
+    assert.deepEqual(errors,[],"Resources must hydrate without React recovery");
+   }
+   console.log(width,colorScheme,userId?"signed":"guest",eligible?"eligible":"ineligible","6 direct loads/reloads, single reading list, correct daily verse gate, zero pageerror PASS");
+  }finally{await c.close();}
+ }
 }else if(process.argv.includes("--project-list-runtime")){
   // Build without Supabase, then serve with the disposable runtime API above.
   // The build-time NotConfigured view must never flash in the project list.
