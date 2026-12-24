@@ -1,5 +1,6 @@
 "use client";
 
+import {actionButtonClass} from "@/app/components/action-button";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { displayedVerseAddresses, projectVerseLabel, resolvesEnglishNumbering, verseNumberingName, type VerseNumbering } from "@/lib/verse-numbering";
@@ -37,8 +38,7 @@ function nextChapterLead(viewport: number) {
 
 const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
-const toolbarButton =
-  "inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-md-secondary-container px-4 text-sm font-medium text-md-on-secondary-container hover:bg-md-tonal-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring";
+const toolbarButton = actionButtonClass("tonal");
 const chapterNavigationButton =
   "inline-flex size-11 shrink-0 items-center justify-center rounded-full text-fg-secondary hover:bg-md-tonal-hover hover:text-fg-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring";
 

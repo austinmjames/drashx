@@ -23,7 +23,7 @@ export function RecommendationList({items,signedIn}:{items:Recommendations;signe
       <h3 className="text-sm font-medium text-fg-secondary">Projects to follow</h3>
       <ul className="divide-y divide-border-subtle">{items.projects.map(project=><li key={project.public_id} className="flex min-w-0 flex-wrap items-center justify-between gap-2 py-2">
         <Link href={"/published-projects/"+project.public_id} prefetch={false} className="flex min-h-11 min-w-0 flex-1 items-center gap-2 rounded-lg text-sm font-medium focus-visible:outline-2 focus-visible:outline-focus-ring">
-          <span className="grid size-9 shrink-0 place-items-center rounded-full bg-md-secondary-container text-md-on-secondary-container"><BookOpen className="size-5" aria-hidden="true"/></span><span className="min-w-0 wrap-anywhere" dir="auto">{project.title}</span>
+          <span className="grid size-9 shrink-0 place-items-center rounded-full bg-md-surface-high text-fg-secondary"><BookOpen className="size-5" aria-hidden="true"/></span><span className="min-w-0 wrap-anywhere" dir="auto">{project.title}</span>
         </Link>
         <FollowProject publicId={project.public_id} available following={false} signedIn={signedIn} compact label={project.title}/>
       </li>)}</ul>

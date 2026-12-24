@@ -1,6 +1,7 @@
+import {actionButtonClass} from "@/app/components/action-button";
 import { FileSymlink } from "lucide-react";
 
-export const referenceIconButton = "group/reference relative inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-md-secondary-container p-0 text-md-on-secondary-container hover:bg-md-tonal-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring disabled:opacity-50";
+export const referenceIconButton = `group/reference relative ${actionButtonClass("tonal",true)}`;
 
 export function ReferenceToolContents({ kind, label, tooltip = true }: {
   kind: "footnote" | "article"; label: string; tooltip?: boolean;

@@ -1,3 +1,4 @@
+import {infoPillClass} from "@/app/components/neutral-pill";
 import { actionButtonClass } from "@/app/components/action-button";
 import {ProjectResearchLinks} from "@/app/components/project-research-links";
 import {decodeScopeCatalog} from "@/lib/project-public-scope";
@@ -383,7 +384,7 @@ async function ProjectDetail({
                   <details className="group/member">
                     <summary className="flex min-h-12 cursor-pointer list-none items-center gap-3 px-3 py-2 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus-ring hover:bg-md-surface-high [&::-webkit-details-marker]:hidden">
                       {identity}<span className="sr-only">: Manage access</span>
-                      <span className="rounded-full bg-md-secondary-container px-2 py-1 text-xs font-medium text-md-on-secondary-container">{label}</span>
+                      <span className={infoPillClass}>{label}</span>
                       <ChevronDown aria-hidden="true" className="size-4 shrink-0 group-open/member:rotate-180" />
                     </summary>
                     {accessBody}
@@ -391,7 +392,7 @@ async function ProjectDetail({
                 ) : (
                   <div className="flex min-h-12 items-center gap-3 px-3 py-2">
                     <IdentityCardTrigger username={alias} fallbackHref={handle?"/people/"+handle:undefined} className="min-w-0 flex-1">{identity}</IdentityCardTrigger>
-                    <span className="rounded-full bg-md-secondary-container px-2 py-1 text-xs font-medium text-md-on-secondary-container">{label}</span>
+                    <span className={infoPillClass}>{label}</span>
                   </div>
                 )}
                 {bios.has(memberId)&&<ProjectMemberBio bio={bios.get(memberId)!}/>}

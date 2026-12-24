@@ -1,3 +1,4 @@
+import {actionButtonClass} from "@/app/components/action-button";
 import {Suspense} from "react";
 import {researchNameLabel,researchReferenceLabel} from "@/lib/research-display";
 import Link from "next/link";
@@ -11,7 +12,7 @@ import {entityHref,entityIdFromSlug} from "@/lib/research-entities";
 import {findCatalogBook} from "@/lib/scripture";
 import {readerBookName} from "@/lib/reader-names";
 import {loadAccountShell} from "@/lib/account-shell";
-const size=24,nav="inline-flex min-h-11 items-center gap-2 rounded-full bg-md-secondary-container px-3 text-sm font-medium text-md-on-secondary-container hover:bg-md-tonal-hover focus-visible:outline-2 focus-visible:outline-focus-ring";
+const size=24,nav=actionButtonClass("tonal");
 export const metadata={title:"Biblical entity · DrashX",robots:{index:false,follow:false}};
 type Props={params:Promise<{entityId:string}>;searchParams:Promise<{page?:string|string[]}>};
 async function Content({params,searchParams}:Props){
