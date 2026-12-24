@@ -53,6 +53,7 @@
 [2c][p3] [Planned] #027 (x1): Launch clips, verse posts, and notes
 [3][p2] [In Progress] #182 (x1): Project maps and timelines, export and explicit publication (GitHub #182)
 [3][p2] [Planned] #030 (x1): Import verse-shaped corpora still unloaded
+[3][p2] [Planned] #084 (x1): Automatic travel paths on project maps, with distance and travel time
 [3][p3] [In Progress] #031 (x1): Talmud-style sections of any depth
 [4][p2] [Planned] #011 (x1): Meet mobile Core Web Vitals budgets
 [5][p2] [In Progress] #028 (x1): Free and Pro tiers and pricing page
