@@ -27,10 +27,10 @@ export async function AccountSettings({ account, params }: { account: AccountShe
     (error === "not-configured" ? "Account settings are not available yet." : "");
 
   return (
-    <div className="flex min-w-0 flex-col gap-5">
+    <div className="flex min-w-0 flex-col gap-3">
       <header className="flex items-center gap-3">
         <span data-account-avatar><ProfileAvatar style={account.avatar} className="size-10"/></span>
-        <p className="text-sm leading-relaxed text-fg-secondary">Your private account information. This is separate from your public profile.</p>
+        <p className="text-sm leading-relaxed text-fg-secondary">Private account details, separate from your public profile.</p>
       </header>
       {!account.prefsReady ? (
         <LegalFormError>Your account information is not available yet.</LegalFormError>
@@ -46,7 +46,6 @@ export async function AccountSettings({ account, params }: { account: AccountShe
         <div className="flex flex-col gap-1">
           <span className="text-sm font-medium">Sign-in email</span>
           <p className="wrap-anywhere text-base leading-[1.65]">{account.email}</p>
-          <p className="text-[13px] leading-[1.5] text-fg-secondary">Private to your account.</p>
         </div>
       </div>
     </div>

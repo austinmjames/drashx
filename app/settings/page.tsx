@@ -36,7 +36,7 @@ async function SettingsBody({ searchParams }: { searchParams: Promise<AccountSea
   const initial: SettingsSectionId = result.password || params.section === "security" ? "security" : accountOpen ? "account" : params.section === "help" || params.section === "legal" ? params.section : "account";
 
   return (
-    <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-4 px-4 py-6 sm:px-6 sm:py-10">
+    <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-3 px-4 py-4 sm:px-6 sm:py-6">
       <header><h1 className="font-display text-xl font-semibold sm:text-2xl">Settings</h1></header>
       <SettingsSegments initial={initial} signedIn={account.signedIn}
         account={account.signedIn ? <><AccountSettings account={account} params={params}/><Suspense fallback={null}><FollowConnections/></Suspense><Suspense fallback={null}><Referrals/></Suspense></> : (

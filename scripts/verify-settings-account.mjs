@@ -66,6 +66,8 @@ const fixture = createServer(async (req, res) => {
       }
       return send([{ id: userId, full_name: fullName, updated_at:revision, details_prompted_at: "2026-01-01", reader_prefs: null }]);
     }
+    if (path === "/rest/v1/public_profile_drafts") return send(null);
+    if (path === "/rest/v1/rpc/my_username_status") return send({handle:"private-reader",has_claimed:true,pro:false,can_change:false,next_change_at:"2027-01-01T00:00:00Z"});
     if (path === "/rest/v1/legal_documents") return send(fixturePublication);
     if (path === "/rest/v1/legal_acceptances") {
       return send(["terms", "privacy", "acceptable-use"].map(slug => ({ slug, version: slug === "privacy" ? notice.version : "2026-12-14.2" })));
@@ -118,6 +120,9 @@ try {
     assert.equal(await password.isVisible(),false);
     const tabs=page.getByRole("tablist",{name:"Settings sections"});
     assert.equal(await tabs.getByRole("tab").count(),4);
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+    assert(await tabs.getByRole("tab").evaluateAll(items=>items.every(item=>item.getBoundingClientRect().height>=44)));
+    if(process.env.DRASHX_NAV_SHOTS)await page.screenshot({path:process.env.DRASHX_NAV_SHOTS+"/settings-313-"+width+".png",fullPage:true});
     await page.waitForFunction(width=>document.querySelector('[role=tablist][aria-label="Settings sections"]')?.getAttribute("aria-orientation")===(width>=1024?"vertical":"horizontal"),width);
     if(width>=1024){const l=await tabs.boundingBox(),r=await page.getByRole("tabpanel",{name:"Account",exact:true}).boundingBox();assert(l&&r&&l.x+l.width<r.x);}
     await tabs.getByRole("tab",{name:"Security"}).click();assert.ok(await password.isVisible());assert.equal(await fields.isVisible(),false);
@@ -136,7 +141,10 @@ try {
     await page.getByText(/Private preview/).waitFor();
     await page.getByRole("link",{name:"Edit",exact:true}).click();
     await page.getByRole("heading", { name: "Profile", exact: true }).waitFor();
-    assert.equal(await page.getByLabel("Display name", { exact: true }).inputValue(), "");
+    const privacyPanel=page.locator('details[name="profile-panel"]').filter({visible:true,has:page.locator("summary").filter({hasText:/Privacy/})});
+    try{await privacyPanel.waitFor({timeout:6000});}catch(e){console.log("Profile fixture diagnostic",await page.locator("main").filter({visible:true}).innerText());throw e;}
+    if(await privacyPanel.getAttribute("open")===null)await privacyPanel.locator("summary").click();
+    assert.equal(await page.locator('input[name="public_name"]').inputValue(), "");
     assert.equal(await page.getByText(email, { exact: true }).isVisible(), false);
     assert.equal(await page.getByLabel("Full name", { exact: true }).isVisible(), false);
 
