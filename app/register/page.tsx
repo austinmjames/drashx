@@ -23,7 +23,7 @@ export default async function RegisterPage({
   const next = signupNextPath(params.next);
   const configured = supabaseEnv().configured;
   const supabase=await createClient();
-  const [documents,identity,referrals,signupAvatar,providers]=await Promise.all([currentAgreementDocuments(supabase),supabase?.rpc("collaboration_identity_available"),supabase?.rpc("account_referrals_available"),supabase?.rpc("registration_custom_avatar_available"),availableSocialProviders()]);
+  const [documents,identity,referrals,signupAvatar,signupAvatarRedesign,providers]=await Promise.all([currentAgreementDocuments(supabase),supabase?.rpc("collaboration_identity_available"),supabase?.rpc("account_referrals_available"),supabase?.rpc("registration_custom_avatar_available"),supabase?.rpc("registration_custom_avatar_redesign_available"),availableSocialProviders()]);
   const identityReady=identity?.data===true&&!identity.error;
 
   return (
@@ -31,7 +31,7 @@ export default async function RegisterPage({
       <h1 className="font-display text-[28px] leading-[1.25] font-semibold">Register</h1>
       {!configured ? <NotConfigured /> : null}
       <SocialAuthOptions providers={documents&&identityReady?providers:[]} source="register" next={next} referralEnabled={referrals?.data===true&&!referrals.error} initialReferral={referrals?.data===true&&!referrals.error&&!!referralCode(params.referral)} error={params.social}/>
-      {documents&&identityReady ? <RegistrationForm next={next} configured={configured} revision={legalAgreementRevision(documents)} initial={signupResultFromQuery(params.error)} referralEnabled={referrals?.data===true&&!referrals.error} initialReferral={referralCode(params.referral)} avatarEnabled={signupAvatar?.data===true&&!signupAvatar.error}/>
+      {documents&&identityReady ? <RegistrationForm next={next} configured={configured} revision={legalAgreementRevision(documents)} initial={signupResultFromQuery(params.error)} referralEnabled={referrals?.data===true&&!referrals.error} initialReferral={referralCode(params.referral)} avatarEnabled={signupAvatar?.data===true&&!signupAvatar.error} avatarRedesign={signupAvatarRedesign?.data===true&&!signupAvatarRedesign.error}/>
         : <p role="alert">Registration is temporarily unavailable. Please try again shortly.</p>}
       <p className="text-sm leading-6 text-fg-secondary">
         If email confirmation is on, you will get a message before you can log in. An invite

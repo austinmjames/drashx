@@ -50,7 +50,8 @@ export async function registerAttempt(formData: FormData): Promise<SignupResult 
   const avatar=registrationAvatar(avatarValue);
   if(avatarValue&& !avatar)return {kind:"avatar"};
   const customValue=formData.get("registration_avatar");
-  const custom=registrationCustomAvatar(customValue);
+  const redesignCapability=customValue?await supabase.rpc("registration_custom_avatar_redesign_available"):null;
+  const custom=registrationCustomAvatar(customValue,redesignCapability?.data===true&&!redesignCapability.error);
   if(customValue&&(!custom||avatar))return {kind:"avatar"};
   if(custom){
     const capability=await supabase.rpc("registration_custom_avatar_available");

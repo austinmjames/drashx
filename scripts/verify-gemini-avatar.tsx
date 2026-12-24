@@ -26,7 +26,7 @@ for(const [key,values] of Object.entries(studioAvatarOptions) as [CustomAvatarKe
   combos.push(recipe);
  }
 }
-const distinctFields:CustomAvatarKey[]=["faceShape","skin","eyes","nose","expression","hair","facialHair","glasses","headwear","shirt","shirtColor","shirtSecondaryColor","freckles"];
+const distinctFields:(keyof typeof studioAvatarOptions)[]=["faceShape","skin","eyes","nose","expression","hair","facialHair","glasses","headwear","shirt","shirtColor","shirtSecondaryColor","freckles"];
 for(const key of distinctFields){
  const examples=key==="expression"?["smile","straight-face","smirk","open-smile"]:studioAvatarOptions[key].filter(value=>!["automatic","none"].includes(value));
  const svgs=examples.map(value=>art({...baseline,[key]:value} as CustomAvatarRecipe));

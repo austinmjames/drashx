@@ -176,7 +176,9 @@ export type EyeColorId =
   | 'amber'
   | 'sage-green'
   | 'ocean-blue'
-  | 'slate-gray';
+  | 'slate-gray'
+  | 'pure-white'
+  | 'pure-black';
 
 export type EyebrowStyleId =
   | 'natural'
@@ -219,7 +221,7 @@ export type FrecklesId =
   | '24-light'
   | '24-dark';
 
-export type MoleId = 'none' | 'left-cheek' | 'right-cheek' | 'near-lip';
+export type MoleId = 'none' | 'left-cheek' | 'right-cheek' | 'near-lip' | 'under-lip' | 'upper-cheek';
 
 export type PeyotId = 'none' | 'small' | 'medium' | 'long';
 
@@ -283,6 +285,7 @@ export type HeadwearId =
   | 'kippah-large'
   | 'flat-cap'
   | 'academic-cap'
+  | 'baseball-cap'
   | 'trucker-cap-forward'
   | 'trucker-cap-sideways'
   | 'trucker-cap-backwards'
@@ -323,6 +326,11 @@ export type HeadwearColorId =
 
 export type OutfitId =
   | 'sweater'
+  | 'sweatshirt'
+  | 'robe'
+  | 'blazer-tshirt'
+  | 'blazer-open-shirt'
+  | 'v-neck'
   | 'turtleneck'
   | 't-shirt'
   | 'polo'
@@ -398,6 +406,11 @@ export type ExtraId =
   | 'angel-wings'
   | 'demon-wings'
   | 'bow-tie'
+  | 'bow-tie-red'
+  | 'bow-tie-black'
+  | 'bow-tie-white'
+  | 'earbuds'
+  | 'tallit'
   | 'headphones'
   | 'hearing-aid'
   | 'hair-clip'
@@ -445,6 +458,9 @@ export interface AvatarConfig {
   facialHairColor: HairColorId;
   eyes: EyeStyleId;
   eyeColor: EyeColorId;
+  eyeSpacing?: 'close'|'normal'|'wide';
+  earSize?: 'small'|'medium'|'large';
+  earShape?: 'oval'|'round'|'pointed';
   eyebrows: EyebrowStyleId;
   eyebrowThickness: EyebrowThicknessId;
   nose: NoseStyleId;

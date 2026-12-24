@@ -27,7 +27,7 @@ function session(id){
   const exp=Math.floor(Date.now()/1000)+3600;
   return "base64-"+enc({access_token:[enc({alg:"HS256"}),enc({sub:id,exp}),"fixture"].join("."),refresh_token:"fixture",expires_at:exp,user:makeUser(id)});
 }
-let avatar={...defaultExpandedAvatar};let avatarRevision="2026-01-01T00:00:00Z",avatarWrites=0,expandedAvatarGate=true;
+let avatar={...defaultExpandedAvatar};let avatarRevision="2026-01-01T00:00:00Z",avatarWrites=0,expandedAvatarGate=true,redesignGate=true;
 let numbering;
 const saved=new Map();
 let enabled=true,credit="",allowUsername=false,revision=0;
@@ -60,6 +60,7 @@ const api=createServer(async(req,res)=>{
     case "profile_custom_avatar_expanded_capability":return send(expandedAvatarGate);
     case "profile_custom_avatar_slots_capability":return send(true);
     case "profile_custom_avatar_studio_capability":return send(true);
+    case "profile_custom_avatar_redesign_capability":return send(redesignGate);
     case "my_username_status":return send({handle:"fixture-author",has_claimed:true,pro:false,can_change:false,next_change_at:"2027-01-01T00:00:00Z"});
     case "public_profile_drafts": {if(req.method==="PATCH"){let raw="";for await(const part of req)raw+=part;const update=JSON.parse(raw);assert.equal(id,jewish);assert.equal(params.get("updated_at"),"eq."+avatarRevision);avatar=update.avatar_style;avatarWrites++;avatarRevision=new Date(Date.UTC(2026,0,1,0,0,avatarWrites)).toISOString();return send([{updated_at:avatarRevision}]);}return send(accounts[id]?[{...emptyProfileSectionVisibility(),bookstore_url:"",show_bookstore_public:false,avatar_style:avatar,show_avatar_public:true,show_avatar_project:true,public_name:"Fixture Author",handle:null,bio:"",status:"",religion:accounts[id],show_religion:false,denomination:"",show_denomination:false,interests:[],primary_language:"",published:false,publication_consent_at:null,author_url:"",organization_name:"",organization_url:"",project_titles:[],show_projects:false,image_data:null,search_discoverable:false,updated_at:avatarRevision}]:[]);}
     case "my_publication_credit": return send({enabled,credit,allow_username:allowUsername,revision,username:"owner-handle"});
@@ -134,7 +135,7 @@ let browser;
 try{
  let ready=false;for(let i=0;i<100&&!ready;i++){try{ready=(await fetch(base+"/login",{signal:AbortSignal.timeout(5000)})).ok;}catch{await sleep(200);}}assert(ready);
  browser=await chromium.launch({executablePath:await bundled.executablePath(),args:process.env.DRASHX_TEST_DISABLE_GPU==="1"?[...bundled.args.filter(arg=>!/^--(?:in-process-gpu|use-gl=|use-angle=|enable-unsafe-swiftshader)/.test(arg)),"--disable-gpu","--disable-software-rasterizer"]:bundled.args});
- for(const width of [320,390,768,1280]){
+ for(const width of [320,390,768,1280,1920]){
   avatar={...defaultExpandedAvatar};avatarRevision="2026-01-01T00:00:00Z";avatarWrites=0;expandedAvatarGate=true;
   const c=await browser.newContext({viewport:{width,height:width===320?568:860},isMobile:width<768,hasTouch:width<768,colorScheme:width===390?"dark":"light",serviceWorkers:"block"});await c.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort());await c.addCookies([{name:"sb-127-auth-token",value:session(jewish),url:base}]);
   if(process.argv.includes("--sepia"))await c.addInitScript(()=>{if(!localStorage.getItem("drashx-reader-prefs"))localStorage.setItem("drashx-reader-prefs",JSON.stringify({theme:"sepia"}));});
@@ -142,27 +143,75 @@ try{
   const dialog=page.getByRole("dialog",{name:"Custom avatar builder"}),preview=dialog.locator("[data-avatar-sticky-preview] [data-avatar-kind=custom]");await dialog.waitFor();
   const tab=name=>dialog.getByRole("tab",{name,exact:true}),group=name=>dialog.getByRole("group",{name,exact:true}),choice=(row,name)=>group(row).getByRole("button",{name,exact:true});
   assert.equal(await preview.getAttribute("data-avatar-renderer"),"gemini");
-  await tab("Face").click();await choice("Gender","Male").click();const male=await preview.innerHTML();await choice("Gender","Female").click();assert.notEqual(await preview.innerHTML(),male);await choice("Gender","Unspecified").click();
-  await choice("Face shape","Long").click();await choice("Expression","Open smile (teeth)").click();
-  await tab("Hair").click();await choice("Hairstyle","Locs").click();const locs=await preview.innerHTML();await choice("Hairstyle","Mohawk").click();assert.notEqual(await preview.innerHTML(),locs);
-  assert.equal(await choice("Hairstyle","Mohawk").locator("[data-avatar-option-art=hair]").count(),1);
-  await tab("Facial Hair").click();let last=await preview.innerHTML();for(const style of ["Full beard","Long beard","Short beard","Connected full beard","Mustache","Full beard"]){await choice("Facial hair",style).click();const current=await preview.innerHTML();assert.notEqual(current,last,style+" must alter real artwork");last=current;}
-  await tab("Background").click();await choice("Background color","Rainbow").click();assert.equal(await preview.getAttribute("data-avatar-background"),"gradient-rainbow");assert(await preview.locator("svg linearGradient stop").count()>=5);
-  await tab("Outfits").click();await choice("Shirt style","Suit casual").click();await choice("Shirt color","Black").click();const beforeSecondary=await preview.innerHTML();await choice("Secondary shirt color","Teal").click();
-  assert.notEqual(await preview.innerHTML(),beforeSecondary);assert.equal(await preview.getAttribute("data-shirt-secondary-color"),"teal");assert(await preview.locator("[data-outfit=suit-open]").count()>=1);
-  const height=await dialog.locator("[data-avatar-options-scroll]").evaluate(el=>el.clientHeight);assert(height>=140, "options pane height "+height);
-  assert.equal(await dialog.getByRole("tab").count(),10);
+  const expectedTabs=["Background","Face","Eyes","Hair","Hats","Outfit","Extras"];
   const stage=dialog.locator("[data-avatar-sticky-preview]"),tabs=dialog.getByRole("tablist"),panel=dialog.locator("[data-avatar-options-scroll]");
-  const stageBefore=await stage.boundingBox(),tabsBefore=await tabs.boundingBox();await panel.evaluate(e=>e.scrollTop=e.scrollHeight);assert(Math.abs((await stage.boundingBox()).y-stageBefore.y)<2);assert(Math.abs((await tabs.boundingBox()).y-tabsBefore.y)<2);
+  assert.deepEqual(await dialog.getByRole("tab").allTextContents(),expectedTabs);
+  const frameBefore=await dialog.boundingBox(),stageBefore=await stage.boundingBox(),tabsBefore=await tabs.boundingBox(),portraitBefore=await preview.boundingBox();
+  const expectBounds=async()=>{for(const [locator,before] of [[dialog,frameBefore],[stage,stageBefore],[tabs,tabsBefore],[preview,portraitBefore]]){const actual=await locator.boundingBox();for(const key of ["x","y","width","height"])assert(Math.abs(actual[key]-before[key])<=1,"stable "+key+": "+JSON.stringify({actual,before}));}};
+  assert(portraitBefore.width>= (width===320?150:width===390?200:width>=1280?270:210),"larger whole portrait "+portraitBefore.width);
+  for(const name of expectedTabs){await tab(name).click();await expectBounds();assert.equal(await tab(name).getAttribute("aria-selected"),"true");assert(await tabs.evaluate(el=>{const r=el.getBoundingClientRect(),b=el.querySelector('[aria-selected="true"]').getBoundingClientRect();return b.left>=r.left-1&&b.right<=r.right+1;}),"selected tab stays visible");}
+  await tab("Extras").press("Home");assert.equal(await tab("Background").getAttribute("aria-selected"),"true");
+  await tab("Background").press("ArrowRight");assert.equal(await tab("Face").getAttribute("aria-selected"),"true");
+  await tab("Face").press("ArrowLeft");assert.equal(await tab("Background").getAttribute("aria-selected"),"true");
+  await dialog.evaluate(el=>el.setAttribute("dir","rtl"));await tab("Background").press("ArrowLeft");assert.equal(await tab("Face").getAttribute("aria-selected"),"true");
+  await dialog.evaluate(el=>el.removeAttribute("dir"));await tab("Face").press("End");assert.equal(await tab("Extras").getAttribute("aria-selected"),"true");
+  if(width<768){
+   const first=dialog.getByRole("button",{name:"Previous avatar categories"}),next=dialog.getByRole("button",{name:"Next avatar categories"});
+   await tab("Extras").press("Home");assert.equal(await first.count(),0);await next.waitFor();
+   for(let i=0;i<12&&await next.count();i++){await next.click();await page.waitForTimeout(40);}
+   assert.equal(await next.count(),0);await first.waitFor();assert.equal(await tab("Background").getAttribute("aria-selected"),"true","scrolling tabs never changes selected category");
+  }
+  await tab("Face").click();assert.equal(await group("Gender").count(),0);assert.equal(await choice("Face shape","Automatic").count(),0);
+  await choice("Face shape","Soft tapered").click();assert.equal(await preview.getAttribute("data-face-shape"),"diamond");await choice("Face shape","Long").click();await choice("Ear size","Large").click();await choice("Ear shape","Pointed").click();assert.equal(await preview.locator("[data-layer=ears]").getAttribute("data-ear-size"),"large");assert.equal(await preview.locator("[data-layer=ears]").getAttribute("data-ear-shape"),"pointed");await choice("Expression","Open smile (teeth)").click();
+  assert.deepEqual(await group("Freckles").getByRole("button").evaluateAll(nodes=>nodes.map(n=>n.getAttribute("aria-label"))),["None","Subtle","Light","Moderate","Many"]);
+  await choice("Freckles","Many").click();await dialog.getByRole("group",{name:"Freckle intensity",exact:true}).getByRole("button",{name:"Dark",exact:true}).click();
+  await tab("Eyes").click();const eyeTile=await choice("Eye shape","Almond").boundingBox(),eyeArt=await choice("Eye shape","Almond").locator("[data-avatar-option-art=eyes]").boundingBox();assert(eyeTile.width>=126 && eyeArt.width>=100);
+  assert.equal(await group("Eye spacing").count(),1);await choice("Eye spacing","Wide").click();await choice("Eye color","Pure black").click();
+  await tab("Hair").click();assert.equal(await group("Hair color").count(),1);assert.equal(await group("Beard").count(),1);assert.equal(await group("Mustache").count(),1);
+  const hairRow=dialog.locator('[data-avatar-option-row="Hairstyle"]'),hairTrack=group("Hairstyle"),previous=hairRow.getByRole("button",{name:"Previous Hairstyle options"}),next=hairRow.getByRole("button",{name:"Next Hairstyle options"});
+  await hairTrack.evaluate(el=>el.scrollLeft=0);await next.waitFor();assert.equal(await previous.count(),0);const rightButton=await next.boundingBox(),trackBox=await hairTrack.boundingBox();assert(rightButton.x>=trackBox.x+trackBox.width-1&&Math.abs(rightButton.y+rightButton.height/2-trackBox.y-trackBox.height/2)<=2,"arrows inline alongside track");
+  const chosenHair=await preview.getAttribute("data-hair-style");for(let i=0;i<20&&await next.count();i++){await next.click();await page.waitForTimeout(40);}
+  assert.equal(await next.count(),0);await previous.waitFor();assert.equal(await preview.getAttribute("data-hair-style"),chosenHair,"arrows scroll without changing recipe");
+  for(let i=0;i<20&&await previous.count();i++){await previous.click();await page.waitForTimeout(40);}
+  assert.equal(await previous.count(),0);
+  await choice("Hairstyle","Locs").click();const locs=await preview.innerHTML();await choice("Hairstyle","Mohawk").click();assert.notEqual(await preview.innerHTML(),locs);
+  assert.equal(await choice("Hairstyle","Mohawk").locator("[data-avatar-option-art=hair]").count(),1);
+  await choice("Beard","Full beard").click();await choice("Mustache","Classic mustache").click();assert.equal(await choice("Beard","Full beard").getAttribute("aria-pressed"),"true");
+  await choice("Mustache","None").click();await dialog.getByRole("button",{name:"Undo",exact:true}).click();assert.equal(await choice("Mustache","Classic mustache").getAttribute("aria-pressed"),"true");await dialog.getByRole("button",{name:"Redo",exact:true}).click();assert.equal(await choice("Mustache","None").getAttribute("aria-pressed"),"true");
+  await choice("Mustache","Classic mustache").click();
+  await tab("Hats").click();await choice("Hats & headwear","Baseball hat (DX)").click();assert.equal(await group("Secondary headwear color").count(),1);await choice("Secondary headwear color","White").click();
+  await tab("Extras").click();assert.equal(await group("Glasses").count(),1);assert.equal(await group("Playful extras").count(),1);await group("Playful extras").getByRole("button",{name:/duck/i}).click();
+  await tab("Background").click();await choice("Background color","Rainbow").click();assert.equal(await preview.getAttribute("data-avatar-background"),"gradient-rainbow");assert(await preview.locator("svg linearGradient stop").count()>=5);
+  await tab("Outfit").click();await choice("Shirt style","Suit with collared shirt").click();await choice("Shirt color","Black").click();const beforeSecondary=await preview.innerHTML();await choice("Secondary shirt color","Teal").click();
+  assert.notEqual(await preview.innerHTML(),beforeSecondary);assert.equal(await preview.getAttribute("data-shirt-secondary-color"),"teal");
+  const height=await panel.evaluate(el=>el.clientHeight);assert(height>=140, "options pane height "+height);
+  await panel.evaluate(e=>e.scrollTop=e.scrollHeight);await expectBounds();
   await choice("Secondary shirt color","Black").click();await dialog.getByRole("button",{name:"Undo",exact:true}).click();assert.equal(await preview.getAttribute("data-shirt-secondary-color"),"teal");await dialog.getByRole("button",{name:"Redo",exact:true}).click();assert.equal(await preview.getAttribute("data-shirt-secondary-color"),"black");await dialog.getByRole("button",{name:"Undo",exact:true}).click();
-  await page.screenshot({path:"/tmp/avatar-gemini-live-fixture-"+width+".png"});
-  await dialog.getByRole("button",{name:"Apply & save avatar"}).click();await page.getByText("Avatar saved.",{exact:true}).waitFor();assert.equal(avatarWrites,1);assert.equal(avatar.facialHair,"full-beard");assert.equal(avatar.faceShape,"long");assert.equal(avatar.background,"gradient-rainbow");assert.equal(avatar.shirtSecondaryColor,"teal");
-  await page.reload();await page.getByRole("button",{name:"Edit avatar",exact:true}).click();await dialog.waitFor();assert.equal(await preview.getAttribute("data-facial-hair"),"full-beard");assert.equal(await preview.getAttribute("data-avatar-background"),"gradient-rainbow");
+  const beforeRandomize=await preview.innerHTML();await dialog.getByRole("button",{name:"Randomize",exact:true}).click();assert.notEqual(await preview.innerHTML(),beforeRandomize);await dialog.getByRole("button",{name:"Undo",exact:true}).click();assert.equal(await preview.innerHTML(),beforeRandomize);
+  await page.screenshot({path:"/tmp/avatar-layout-"+width+".png"});
+  await dialog.getByRole("button",{name:"Apply & save avatar"}).click();await page.getByText("Avatar saved.",{exact:true}).waitFor();assert.equal(avatarWrites,1);assert.equal(avatar.facialHair,"full-beard");assert.equal(avatar.mustache,"classic-mustache");assert.equal(avatar.eyeSpacing,"wide");assert.equal(avatar.earSize,"large");assert.equal(avatar.earShape,"pointed");assert.equal(avatar.playful,"shoulder-duck");assert.equal(avatar.freckles,"24-dark");assert.equal(avatar.faceShape,"long");assert.equal(avatar.background,"gradient-rainbow");assert.equal(avatar.shirtSecondaryColor,"teal");
+  await page.reload();await page.getByRole("button",{name:"Edit avatar",exact:true}).click();await dialog.waitFor();assert.equal(await preview.getAttribute("data-facial-hair"),"full-beard");assert.equal(await preview.locator("[data-layer=ears]").getAttribute("data-ear-shape"),"pointed");assert.equal(await preview.getAttribute("data-avatar-background"),"gradient-rainbow");
   await dialog.getByLabel("More options",{exact:true}).click();await dialog.getByRole("button",{name:"Reset",exact:true}).click();assert.equal(await preview.getAttribute("data-facial-hair"),"none");assert.equal(await preview.getAttribute("data-hair-style"),"bald");
   await dialog.getByRole("button",{name:"Cancel",exact:true}).click();await page.getByRole("button",{name:"Discard changes",exact:true}).click();await dialog.waitFor({state:"hidden"});assert.equal(avatarWrites,1);
   await page.getByRole("button",{name:"Edit avatar",exact:true}).click();await dialog.waitFor();assert.equal(await preview.getAttribute("data-facial-hair"),"full-beard");
   await dialog.getByRole("button",{name:"Cancel",exact:true}).click();assert.deepEqual(errors,[]);
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-  await c.close();console.log(width+"px Gemini gender, real hairstyle and beard art, isolated tiles, Rainbow, two-tone suit, short pane "+height+"px, save/reopen, reset/discard PASS");
+  await c.close();console.log(width+"px stable avatar modal "+frameBefore.width+"×"+frameBefore.height+", portrait "+portraitBefore.width+"px, seven keyboard/scroll tabs and inline edge arrows, independent beard/mustache, natural freckle labels, eyes/hats/extras, pane "+height+"px, save/reopen, undo/redo/discard PASS");
  }
+ // Gate-off preserves the old recipe catalog and never downgrades a saved redesign.
+ const savedRedesign=avatar;redesignGate=false;avatar={...defaultExpandedAvatar};avatarRevision="2026-01-01T00:00:00Z";avatarWrites=0;
+ const fallback=await browser.newContext({viewport:{width:1280,height:860},serviceWorkers:"block"});
+ await fallback.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
+ await fallback.addCookies([{name:"sb-127-auth-token",value:session(jewish),url:base}]);
+ const fallbackPage=await fallback.newPage();await fallbackPage.goto(base+"/profile");
+ await fallbackPage.getByRole("button",{name:"Edit avatar",exact:true}).click();
+ const oldBuilder=fallbackPage.getByRole("dialog",{name:"Custom avatar builder"});await oldBuilder.waitFor();
+ await oldBuilder.getByRole("tab",{name:"Hair",exact:true}).click();
+ assert.equal(await oldBuilder.getByRole("group",{name:"Mustache",exact:true}).count(),0);
+ await oldBuilder.getByRole("group",{name:"Facial hair",exact:true}).getByRole("button",{name:"Full beard",exact:true}).click();
+ await oldBuilder.getByRole("button",{name:"Apply & save avatar",exact:true}).click();
+ await fallbackPage.getByText("Avatar saved.",{exact:true}).waitFor();assert.equal(avatarWrites,1);assert.equal(avatar.facialHair,"full-beard");assert.equal(Object.hasOwn(avatar,"mustache"),false);
+ avatar=savedRedesign;await fallbackPage.reload();await fallbackPage.getByText("Editor unavailable",{exact:true}).waitFor();assert(await fallbackPage.getByRole("button",{name:"Edit avatar",exact:true}).isDisabled());assert.equal(avatarWrites,1);
+ await fallback.close();console.log("Redesign gate-off retains old native recipe; saved redesigned avatar stays readable and cannot downgrade PASS");
+
 }finally{await browser?.close();app.kill();api.close();}
