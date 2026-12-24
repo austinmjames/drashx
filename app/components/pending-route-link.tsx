@@ -1,19 +1,10 @@
 "use client";
 
-import Link, { useLinkStatus } from "next/link";
 import type { ComponentProps } from "react";
+import { GuardedWorkspaceLink } from "./guarded-workspace-link";
 
-function RouteFeedback() {
-  const { pending } = useLinkStatus();
-  return <>
-    <span aria-hidden="true" data-route-pending={pending ? "true" : undefined} className="route-pending-indicator" />
-    <span role="status" aria-live="polite" className="sr-only">{pending ? "Loading selection…" : ""}</span>
-  </>;
-}
-
-/** Keeps the committed selection truthful while immediately acknowledging a requested route. */
-export function PendingRouteLink({ children, className = "", ...props }: ComponentProps<typeof Link>) {
-  return <Link {...props} className={`route-pending-link ${className}`}>
-    {children}<RouteFeedback />
-  </Link>;
+/** Route selections use the same persistent acknowledgement as workspace menus.
+ * The committed aria-current state stays untouched while navigation is pending. */
+export function PendingRouteLink({ className = "", ...props }: ComponentProps<typeof GuardedWorkspaceLink>) {
+  return <GuardedWorkspaceLink {...props} className={`route-pending-link ${className}`} />;
 }

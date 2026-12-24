@@ -1,4 +1,6 @@
 "use client";
+
+import { AddAction } from "@/app/components/action-button";
 import {useActionConfirmation} from "@/app/components/action-confirmation";
 import {StatusNotice} from "@/app/components/status-notice";
 import {useState,useEffect,useLayoutEffect,useCallback,useRef,useId} from "react";
@@ -11,7 +13,7 @@ import {saveSectionTranslation} from "@/app/actions/section-translations";
 import {accountControlClass, accountSecondaryButtonClass} from "@/app/components/account-fields";
 import {commentaryDraftStorage} from "@/lib/commentary-draft";
 import {keepSectionDraft,recoverSectionDraft,discardSectionDraft,sectionDraftMatches,type SectionDraft,type SectionDraftScope} from "@/lib/section-translation-draft";
-import {Pencil,Plus} from "lucide-react";
+import {Pencil} from "lucide-react";
 
 export function SectionTranslationEditor({project,projectId,accountId,section,original,state}:{project:string;projectId:number;accountId:string;section:number;original:string;state:SectionTranslationState}){
  const router=useRouter(),languageList=useId();
@@ -64,7 +66,7 @@ export function SectionTranslationEditor({project,projectId,accountId,section,or
   }catch{setError("Could not save your translation. Your draft is still here.");}finally{submitting.current=false;setBusy(false);}
  }
  return <section className="grid gap-3" aria-label="Project translations">
-  <div className="flex flex-wrap items-center justify-between gap-2"><h2 className="text-lg font-semibold">Project translations</h2>{saved.editable&&!editing&&<button type="button" className={accountSecondaryButtonClass} onClick={()=>open(saved.items.some(x=>x.language==="en")?"":"en","",0)}><Plus aria-hidden="true" className="size-4"/> Add translation</button>}</div>
+  <div className="flex flex-wrap items-center justify-between gap-2"><h2 className="text-lg font-semibold">Project translations</h2>{saved.editable&&!editing&&<AddAction label="Add translation" onClick={()=>open(saved.items.some(x=>x.language==="en")?"":"en","",0)}/>}</div>
   {saved.items.length?saved.items.map(item=><article key={item.language} className="grid gap-2 rounded-xl bg-md-surface-container p-3"><div className="flex items-center justify-between gap-2"><h3 className="text-sm font-medium">{languageName(item.language)}</h3>{saved.editable&&!editing&&<button type="button" className="grid size-11 place-items-center rounded-full hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring" aria-label={`Edit ${languageName(item.language)} translation`} onClick={()=>open(item.language,item.body,item.revision)}><Pencil aria-hidden="true" className="size-4"/></button>}</div><p lang={item.language} dir={languageDirection(item.language)} data-section-text-role="translation" className={"scripture-section whitespace-pre-wrap wrap-anywhere leading-7 "+(["ar","fa","ur"].includes(item.language.split("-")[0])?"scripture-ar":["he","hbo"].includes(item.language.split("-")[0])?"scripture-he":item.language.startsWith("grc")?"scripture-grc":"scripture-en")}>{item.body}</p></article>):!editing&&<p className="text-sm text-fg-secondary">No project translation yet. The original remains available.</p>}
   {editing&&saved.editable&&<>
     {recovered&&<StatusNotice tone="warning"><div ref={recovery} className="grid gap-2">

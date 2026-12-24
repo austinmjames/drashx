@@ -1,0 +1,24 @@
+import assert from "node:assert/strict";
+import {createElement} from "react";
+import {renderToStaticMarkup} from "react-dom/server";
+import {FilePlus2} from "lucide-react";
+import {AddAction,AddActionLink,actionButtonClass} from "../app/components/action-button";
+import {accountButtonClass,accountSecondaryButtonClass,authenticationButtonClass} from "../app/components/account-fields";
+
+const text=renderToStaticMarkup(createElement(AddAction,{label:"Add commentary"}));
+assert.match(text,/<button[^>]+type="button"/);assert.match(text,/data-add-action="label"/);assert.match(text,/aria-hidden="true"/);assert.match(text,/<span>Add commentary<\/span>/);
+const icon=renderToStaticMarkup(createElement(AddAction,{label:"Add article",icon:FilePlus2,iconOnly:true,disabled:true}));
+assert.match(icon,/data-add-action="icon"/);assert.match(icon,/aria-label="Add article"/);assert.match(icon,/title="Add article"/);assert.match(icon,/disabled=""/);assert(!icon.includes("<span>Add article</span>"));
+const submit=renderToStaticMarkup(createElement(AddAction,{label:"Add credit",type:"submit",form:"credit-form",name:"operation",value:"add"}));assert.match(submit,/type="submit"/);assert.match(submit,/form="credit-form"/);assert.match(submit,/name="operation"/);
+const link=renderToStaticMarkup(createElement(AddActionLink,{label:"New project",href:"/projects/new",variant:"primary",prefetch:false}));assert.match(link,/<a[^>]+href="\/projects\/new"/);assert.match(link,/data-add-action="label"/);
+for(const variant of ["primary","tonal","quiet","outlined"] as const){
+ const label=actionButtonClass(variant),icon=actionButtonClass(variant,true);
+ assert(label.includes("min-h-11")&&label.includes("min-w-11")&&label.includes("px-4")&&label.includes("text-sm"));
+ assert(icon.includes("size-11")&&icon.includes("p-0")&&!icon.includes("px-4"));
+ assert(label.includes("focus-visible:outline-focus-ring")&&icon.includes("focus-visible:outline-focus-ring"));
+ assert(label.includes("disabled:opacity-50")&&icon.includes("disabled:opacity-50"));
+ assert(!label.includes("min-h-12"));
+}
+assert.equal(accountButtonClass,actionButtonClass("primary"));assert.equal(accountSecondaryButtonClass,actionButtonClass("tonal"));
+assert(authenticationButtonClass.includes("min-h-12")&&!authenticationButtonClass.includes("min-h-11"));
+console.log("Shared AddAction button/link semantics, explicit icon names, disabled/focus targets, four semantic variants and 48px auth exception PASS");

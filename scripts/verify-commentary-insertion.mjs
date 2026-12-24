@@ -39,6 +39,7 @@ const notes = [
   { id:102, verse_id:1, title:"Two", body:"Second existing note. ".repeat(100) },
 ].map(note => ({ ...note, author_id: editor, kind: "lemma", body_doc: null, commentary_footnotes: [], project_commentary_discussions: [] }));
 const inserts = [];
+let delayedReplyDelete=null, replyDeleteWrites=0;
 let replySequence=500;
 const replyRows=()=>notes.flatMap(note=>note.project_commentary_discussions);
 if(replyOnly) notes[0].project_commentary_discussions=[
@@ -117,6 +118,7 @@ const fixture = createServer(async (req, res) => {
       if(req.method==="GET") return send(target?[target]:[]);
       if(role!=="owner")return send({code:"42501",message:"Denied"},403);
       if(req.method==="DELETE"){
+        if(delayedReplyDelete){replyDeleteWrites++;const gate=delayedReplyDelete;gate.received();await gate.wait;if(gate.reject)return send({code:"42501",message:"Synthetic rejected delete"},403);}
         const note=notes.find(n=>n.project_commentary_discussions.includes(target));
         if(!note)return send([]);
         note.project_commentary_discussions=note.project_commentary_discussions.filter(r=>r!==target);
@@ -207,7 +209,51 @@ try {
   }
   assert.ok(ready);
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH ?? (await bundled.executablePath()), args: bundled.args });
-  if(process.argv.includes("--workspace-confirmation")){
+  if(process.argv.includes("--route-feedback")){
+    for(const width of [320,390,1280]){
+      const context=await browser.newContext({viewport:{width,height:850},hasTouch:width<768,isMobile:width<768,reducedMotion:"reduce",colorScheme:width===390?"dark":"light"});
+      await context.addCookies([{name:"sb-127-auth-token",value:session(editor),url:base}]);const page=await context.newPage();page.setDefaultTimeout(20000);
+      await page.goto(base+"/projects/reader-fixture/commentary/genesis/1");
+      if(width===1280)await page.evaluate(()=>document.documentElement.dir="rtl");
+      const search=page.getByRole("combobox",{name:"Search DrashX",exact:true});
+      await page.evaluate(()=>{const form=document.createElement("form");form.id="feedback-test-draft";form.dataset.dxAuthoringEditor="";form.dataset.dxAuthoringDirty="true";form.style.height="1px";document.body.append(form);});
+      await search.fill("Genesis 2");const before=page.url();await search.press("Enter");
+      const confirmation=page.getByRole("dialog",{name:"Leave this editor?"});await confirmation.waitFor();await confirmation.getByRole("button",{name:"Cancel",exact:true}).click();await confirmation.waitFor({state:"hidden"});
+      assert.equal(page.url(),before);assert.equal(await search.inputValue(),"Genesis 2");await page.waitForFunction(()=>document.activeElement?.getAttribute("placeholder")==="Search DrashX");
+      await page.evaluate(()=>document.querySelector("#feedback-test-draft").dataset.dxAuthoringDirty="false");
+      let requests=0,release,received;const gate=new Promise(ok=>release=ok),requestReceived=new Promise(ok=>received=ok);
+      const pattern="**/projects/reader-fixture/commentary/genesis/2*";await page.route(pattern,async route=>{requests++;received();await gate;await route.continue();});
+      const status=page.locator("[data-dx-route-feedback]").getByText("Opening page…",{exact:true});
+      const started=Date.now();await search.press("Enter");try{
+        await status.waitFor({timeout:2500});assert(Date.now()-started<2500);assert.equal(await page.locator(".route-pending-indicator").count(),0);assert(await status.isVisible());
+        await Promise.race([requestReceived,sleep(10000).then(()=>{throw Error("No destination request");})]);await search.press("Enter");await sleep(200);assert(await status.isVisible(),"feedback persists during streamed destination");assert.equal(requests,1,"repeat keyboard input must not duplicate destination");
+      }finally{release();}
+      await page.waitForURL(url=>url.pathname.endsWith("/commentary/genesis/2"));await page.locator("[data-reader-header-key=\"genesis:2\"][data-reader-active=true]:visible").first().waitFor();await status.waitFor({state:"hidden"});await page.unroute(pattern);
+      await context.close();console.log(width,"guarded search draft, Cancel focus, slow route feedback, one request and exact destination PASS");
+    }
+  } else if(process.argv.includes("--action-feedback")){
+    for(const width of [320,390,1280]){
+      notes[0].project_commentary_discussions=[{id:301,author_id:editor,body:"Synthetic existing reply",created_at:"2026-12-20T00:00:00Z",resolved_at:null}];
+      const context=await browser.newContext({viewport:{width,height:850},hasTouch:width<768,isMobile:width<768,reducedMotion:"reduce",colorScheme:width===390?"dark":"light"});
+      await context.addCookies([{name:"sb-127-auth-token",value:session(editor),url:base}]);const page=await context.newPage();page.setDefaultTimeout(20000);
+      await page.goto(base+"/projects/reader-fixture/commentary/genesis/1");await page.getByRole("button",{name:"Open commentary for Genesis 1:1",exact:true}).click();
+      const panel=width<768?page.getByRole("dialog",{name:"Commentary"}):page.getByRole("complementary",{name:"Commentary panel"});
+      const thread=panel.locator("[data-commentary-thread]").first();await thread.locator("summary").click();const mine=thread.locator('[data-commentary-reply="301"]');await mine.waitFor();
+      const options=mine.getByRole("button",{name:"Reply options"});if(width>=768)await options.focus();await options.click();
+      const menu=page.getByRole("dialog",{name:"Reply actions"});const remove=menu.getByRole("button",{name:"Delete reply",exact:true});
+      for(const reject of [true,false]){
+        let release,received;const initialWrites=replyDeleteWrites;const request=new Promise(ok=>received=ok);delayedReplyDelete={reject,received,wait:new Promise(ok=>release=ok)};
+        await remove.click();await page.getByRole("dialog",{name:"Delete this reply?"}).getByRole("button",{name:"Delete reply",exact:true}).click();
+        const feedback=menu.getByRole("status").filter({hasText:"Deleting reply…"});try{
+          await feedback.waitFor();assert(await remove.isDisabled());assert.equal(await menu.locator("fieldset[aria-busy=true]").count(),1);
+          await Promise.race([request,sleep(10000).then(()=>{throw Error("No delete request");})]);await remove.dispatchEvent("click");await sleep(200);assert.equal(replyDeleteWrites,initialWrites+1);
+        }finally{release();delayedReplyDelete=null;}
+        await feedback.waitFor({state:"hidden"});
+        if(reject){await menu.getByText("Could not save", {exact:false}).or(menu.getByText("The change could not be saved", {exact:false})).first().waitFor();assert(await mine.isVisible());assert(!await remove.isDisabled());}
+      }
+      await mine.waitFor({state:"detached"});await context.close();console.log(width,"reply action immediate visible feedback, duplicate gate, rejection preserves item and retry deletes once PASS");
+    }
+  } else if(process.argv.includes("--workspace-confirmation")){
     for(const width of [320,390,1280]){
       const context=await browser.newContext({viewport:{width,height:850},hasTouch:width<768,isMobile:width<768,reducedMotion:"reduce",colorScheme:width===390?"dark":"light"});
       await context.addCookies([{name:"sb-127-auth-token",value:session(editor),url:base}]);const page=await context.newPage();page.setDefaultTimeout(20000);

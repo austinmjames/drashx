@@ -1,3 +1,4 @@
+import { AddActionLink } from "@/app/components/action-button";
 import {LandingReferralReminder} from "@/app/components/landing-referral-reminder";
 import {loadInviteCreditOptions} from "@/lib/publication-credit-data";
 import { ProjectBadge } from "@/app/components/project-badge";
@@ -6,7 +7,6 @@ import { FolderPlus, Mail } from "lucide-react";
 import { ProjectInvitationResponse } from "@/app/components/project-invitation-response";
 import { StatusNotice } from "@/app/components/status-notice";
 import { decodeInboundInvitations, formatInvitationExpiry } from "@/lib/project-invitations";
-import { accountButtonClass } from "@/app/components/account-fields";
 import { ProjectLoading } from "@/app/components/project-loading";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -64,12 +64,7 @@ async function ProjectList({searchParams}:{searchParams:Promise<Record<string,st
       {!invitations.length&&!query.inviteResponse&&<Suspense fallback={null}><LandingReferralReminder landing="/projects"/></Suspense>}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-semibold">Projects</h1>
-        <Link
-          href="/projects/new"
-          className={accountButtonClass}
-        >
-          <FolderPlus aria-hidden="true" className="size-4" /> New project
-        </Link>
+        <AddActionLink href="/projects/new" label="New project" icon={FolderPlus} variant="primary"/>
       </div>
       {(invitations.length>0||query.inviteResponse)&&<section id="invitations" aria-labelledby="invitations-title" className="grid min-w-0 gap-3 scroll-mt-32">
         <h2 id="invitations-title" className="flex items-center gap-2 text-base font-semibold"><Mail aria-hidden="true" className="size-5"/>Project invitations{invitations.length>0&&<span className="rounded-full bg-md-primary px-2 py-0.5 text-xs text-md-on-primary">{invitations.length}</span>}</h2>

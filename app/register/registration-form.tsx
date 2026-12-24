@@ -7,7 +7,7 @@ import { RegistrationAvatar } from "./registration-avatar";
 import { UserPlus } from "lucide-react";
 import { useEffect, useRef, useState, useTransition, type FormEvent } from "react";
 import { register, registerAttempt } from "@/app/actions/auth";
-import { accountButtonClass, accountControlClass } from "@/app/components/account-fields";
+import { authenticationButtonClass, accountControlClass } from "@/app/components/account-fields";
 import { LegalAgreement } from "@/app/components/legal-agreement";
 import { LegalFormError } from "@/app/components/legal-form-error";
 import { StatusNotice } from "@/app/components/status-notice";
@@ -106,7 +106,7 @@ export function RegistrationForm({ next, configured, initial, revision, referral
     {referralEnabled&&<ReferralFields initialReferral={initialReferral}/>}
     <LegalAgreement revision={revision} />
     <button type="submit" disabled={!configured || pending || navigating || seconds > 0} aria-busy={pending || navigating || undefined}
-      className={`${accountButtonClass} disabled:cursor-not-allowed disabled:opacity-70`}>
+      className={`${authenticationButtonClass} disabled:cursor-not-allowed disabled:opacity-70`}>
       <UserPlus aria-hidden="true" className="size-4" />
       {pending || navigating ? "Creating account…" : seconds > 0 ? <>Try again in <span aria-hidden="true">{seconds}s</span><span className="sr-only">after the cooldown</span></> : "Create account"}
     </button>

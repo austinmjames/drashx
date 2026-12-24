@@ -1,3 +1,4 @@
+import {PendingSubmitButton} from "@/app/components/pending-submit-button";
 import {IdentityCardTrigger} from "@/app/components/identity-card-provider";
 import {memberNames} from "@/lib/collaboration-identity";
 import { PendingRouteLink } from "@/app/components/pending-route-link";
@@ -126,14 +127,14 @@ async function ReviewBody({searchParams}:{searchParams:Promise<Record<string,unk
     {shown.map(row=><li key={reviewAnchor(row.reply_id,row.source_kind)} id={reviewAnchor(row.reply_id,row.source_kind)} data-review-source={row.source_kind} className="scroll-mt-24"><form action={openReviewReply}>
       <input type="hidden" name="reply" value={row.reply_id}/><input type="hidden" name="mode" value={query.mode}/>{unified&&<input type="hidden" name="activitySource" value={row.source_kind}/>}
       {query.project&&<input type="hidden" name="project" value={query.project}/>} {filtered&&<input type="hidden" name="reviewFiltered" value="1"/>}{filtered&&query.status&&<input type="hidden" name="status" value={query.status}/>}{filtered&&query.user&&<input type="hidden" name="user" value={query.user}/>} {query.before&&<input type="hidden" name="before" value={query.before}/>} {query.beforeId&&<input type="hidden" name="beforeId" value={query.beforeId}/>} {query.beforeKind&&<input type="hidden" name="beforeKind" value={query.beforeKind}/>}
-      <button type="submit" className="flex min-h-14 w-full min-w-0 items-start gap-3 rounded-xl px-2 py-3 text-start hover:bg-md-surface-container focus-visible:outline-2 focus-visible:outline-focus-ring">
+      <PendingSubmitButton preserveContent pendingLabel="Opening reply…" className="flex min-h-14 w-full min-w-0 items-start gap-3 rounded-xl px-2 py-3 text-start hover:bg-md-surface-container focus-visible:outline-2 focus-visible:outline-focus-ring">
         <span className="mt-1 grid size-9 shrink-0 place-items-center rounded-full bg-md-secondary-container text-fg-primary">{row.source_kind==="article"?<FileText className="size-4" aria-hidden="true"/>:<MessageSquareCheck className="size-4" aria-hidden="true"/>}</span><span className="grid min-w-0 flex-1 gap-1">
           <span className="flex flex-wrap items-center gap-1.5 text-sm font-semibold wrap-anywhere">{row.source_kind==="article"?row.item_title:`${row.book_title} ${row.chapter_number}:${row.verse_number}`} {!row.read_at&&<span className="size-2 rounded-full bg-md-primary" aria-label="Unread"/>}{row.resolved_at&&<span className="text-xs font-normal text-status-confirm">Resolved</span>}</span>
           <span className="text-xs text-fg-secondary wrap-anywhere">{row.project_title}{process.env.DRASHX_IDENTITY_CARDS_ENABLED!=="1"&&<> · {labels.get(`${row.project_id}:${row.reply_author_id}`)??"Project collaborator"}</>}</span>
           <span className="line-clamp-1 text-xs text-fg-secondary">{row.source_kind==="article"?"Article":row.item_title}{unified&&row.direct_reply?" · Reply to you":unified&&row.mentioned?" · Mention":""}</span>
           <span className="line-clamp-2 text-sm wrap-anywhere">{row.reply_snippet}</span>
         </span><ChevronRight aria-hidden="true" className="mt-2 size-4 shrink-0 text-fg-secondary rtl:rotate-180"/>
-      </button>
+      </PendingSubmitButton>
     </form>{process.env.DRASHX_IDENTITY_CARDS_ENABLED==="1"&&<div className="ms-14 pb-2 text-xs text-fg-secondary"><IdentityCardTrigger username={aliases.get(`${row.project_id}:${row.reply_author_id}`)}>{labels.get(`${row.project_id}:${row.reply_author_id}`)??"Project collaborator"}</IdentityCardTrigger></div>}</li>)}
   </ul>}
   {!failed&&<div className="flex justify-between gap-2">{query.before&&<Link className="inline-flex min-h-11 items-center rounded-lg px-3 text-sm text-md-primary focus-visible:outline-2 focus-visible:outline-focus-ring" href={reviewHref(reviewWithoutCursor(query))} prefetch={false}>First page</Link>}{rows.length>pageSize&&last&&<Link className="ms-auto inline-flex min-h-11 items-center gap-1 rounded-lg px-3 text-sm text-md-primary focus-visible:outline-2 focus-visible:outline-focus-ring" href={reviewHref({...query,before:last.created_at,beforeId:last.reply_id,beforeKind:unified?last.source_kind:undefined})} prefetch={false}>Next <ChevronRight aria-hidden="true" className="size-4 rtl:rotate-180"/></Link>}</div>}

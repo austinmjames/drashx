@@ -8,9 +8,9 @@ const args={slug,pathname:root,mayWrite:true,mayManage:true,canPublish:true};
 const items=(options:Partial<typeof args>&{articlesOpen?:boolean;verse?:string}={})=>projectNavigationGroups({...args,...options}).flatMap(group=>group.destinations);
 assert(items().find(item=>item.id==="overview")?.current);
 assert.equal(items().find(item=>item.id==="overview")?.href,"/projects");
-assert.equal(items().find(item=>item.id==="export")?.href,root+"/export");
+assert(!items().some(item=>item.label==="Export"));
 const primary=projectNavigationGroups(args)[0].destinations;
-assert.deepEqual(primary.map(item=>item.label),["Editor","Articles","Research","Projects","Export"]);
+assert.deepEqual(primary.map(item=>item.label),["Editor","Articles","Research","Projects"]);
 assert.deepEqual(projectNavigationGroups(args)[1].destinations.map(item=>item.label),["Texts","Resources","Notebook"]);
 assert.equal(items().find(item=>item.id==="research")?.group,"research");
 assert(!items().some(item=>["People","Ownership transfer","Revision history","Published editions"].includes(item.label)));
@@ -19,7 +19,8 @@ assert.equal(items().find(item=>item.id==="resources")?.href,"/research/resource
 for(const pathname of ["/research/resources","/research/people-places","/research/maps-timelines","/search/concordance","/browse/verse-of-the-day"]){assert(items({pathname}).find(item=>item.id==="resources")?.current);assert(!items({pathname}).find(item=>item.id==="texts")?.current);assert(items({pathname}).find(item=>item.id==="research")?.current);}
 assert(items({pathname:"/browse"}).find(item=>item.id==="texts")?.current);
 assert(items({mayManage:false,mayWrite:false}).some(item=>item.id==="notebook"&&!item.href));
-assert(items({canPublish:false}).some(item=>item.id==="export"&&!item.href));
+assert(!items({canPublish:false}).some(item=>item.label==="Export"));
+assert(!items({pathname:root+"/export"}).some(item=>item.label==="Export"));
 const same=root+"/commentary/matthew/3";
 assert.equal(items({pathname:same}).find(item=>item.id==="articles")?.href,root+"/articles");
 assert.equal(items({pathname:same,verse:"7-9"}).find(item=>item.id==="articles")?.href,root+"/articles");
@@ -28,7 +29,7 @@ assert.equal(items({pathname:same,verse:"7&intro=other"}).find(item=>item.id==="
 assert(items({pathname:same,articlesOpen:true}).find(item=>item.id==="articles")?.current);
 assert(!items({pathname:same,articlesOpen:true}).find(item=>item.id==="reader")?.current);
 assert(!items({pathname:"/projects/other/commentary/matthew/3"}).some(item=>item.href?.startsWith("/projects/other")));
-assert.deepEqual(projectNavigationGroups({...args,slug:null})[0].destinations.map(x=>[x.label,Boolean(x.href||x.group)]),[["Editor",false],["Articles",false],["Research",true],["Projects",true],["Export",false]]);
+assert.deepEqual(projectNavigationGroups({...args,slug:null})[0].destinations.map(x=>[x.label,Boolean(x.href||x.group)]),[["Editor",false],["Articles",false],["Research",true],["Projects",true]]);
 console.log("Verified project scope, permissions, stable navigation and inactive roadmap destinations.");
 
 const section=parseProjectResumePosition("current-project~section~mishnah/berakhot/first");

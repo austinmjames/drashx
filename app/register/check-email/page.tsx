@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { MailCheck } from "lucide-react";
 import Link from "next/link";
 import { Suspense } from "react";
-import { accountButtonClass } from "@/app/components/account-fields";
+import { authenticationButtonClass } from "@/app/components/account-fields";
 import { Skeleton } from "@/app/components/skeleton";
 import { ResendConfirmationForm } from "./resend-confirmation-form";
 import { signupNextPath } from "@/lib/signup-retry";
@@ -38,7 +38,7 @@ async function CheckEmailLinks({ searchParams }: Props) {
   const target = encodeURIComponent(safeNext);
   return <div className="flex w-full flex-col items-start gap-2">
     <ResendConfirmationForm next={safeNext}/>
-    <Link href={`/login?next=${target}`} className={accountButtonClass}>Go to log in</Link>
+    <Link href={`/login?next=${target}`} className={authenticationButtonClass}>Go to log in</Link>
     <Link href={`/register?next=${target}`} className="inline-flex min-h-11 items-center rounded-lg px-1 text-sm underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring">
       Use a different email
     </Link>

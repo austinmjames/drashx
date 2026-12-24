@@ -7,12 +7,11 @@ import { InlineAccountName } from "./inline-account-name";
 import {
   accountButtonClass,
   accountControlClass,
-  ProfileInitials,
 } from "@/app/components/account-fields";
 import { LegalFormError } from "@/app/components/legal-form-error";
 import { NotConfigured } from "@/app/components/not-configured";
 import type { AccountShell } from "@/lib/account-shell";
-import { profileInitials } from "@/lib/profile";
+import { ProfileAvatar } from "@/app/components/profile-avatar";
 import { accountResult, type AccountSearchParams } from "@/lib/settings-account";
 
 export async function AccountSettings({ account, params }: { account: AccountShell; params: AccountSearchParams }) {
@@ -24,14 +23,13 @@ export async function AccountSettings({ account, params }: { account: AccountShe
   };
 
   const editor=await accountNameEditor();
-  const fullName = editor ? editor.snapshot.name : account.fullName;
   const saveError = nameErrors[error] ||
     (error === "not-configured" ? "Account settings are not available yet." : "");
 
   return (
     <div className="flex min-w-0 flex-col gap-5">
       <header className="flex items-center gap-3">
-        <ProfileInitials initials={profileInitials(fullName, account.email)} />
+        <span data-account-avatar><ProfileAvatar style={account.avatar} className="size-10"/></span>
         <p className="text-sm leading-relaxed text-fg-secondary">Your private account information. This is separate from your public profile.</p>
       </header>
       {!account.prefsReady ? (

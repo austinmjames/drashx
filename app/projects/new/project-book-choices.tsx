@@ -1,6 +1,8 @@
 "use client";
 
-import { ArrowLeft, BookOpen, ChevronRight, FolderPlus, LibraryBig, Plus, X } from "lucide-react";
+import { AddAction } from "@/app/components/action-button";
+
+import { ArrowLeft, BookOpen, ChevronRight, FolderPlus, LibraryBig, X } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import { accountButtonClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
 import type { BookChoiceNode } from "./project-book-taxonomy";
@@ -71,7 +73,7 @@ export function ProjectBookChoices({ roots }: { roots: BookChoiceNode[] }) {
           </li>)}
         </ul>}
         {!picking ? (
-          <button type="button" ref={addAnother} className={control} onClick={() => browse([])}><Plus aria-hidden="true" className="size-4" /> Add another</button>
+          <AddAction ref={addAnother} label="Add another" onClick={() => browse([])}/>
         ) : (
           <div className="grid gap-2">
             {active && <nav aria-label="Book category path" className="flex flex-wrap items-center gap-2">
@@ -95,11 +97,7 @@ export function ProjectBookChoices({ roots }: { roots: BookChoiceNode[] }) {
                     </button> : <span className="inline-flex min-w-0 items-center gap-2 text-sm">
                       <BookOpen aria-hidden="true" className="size-4 shrink-0" /><Name node={node} />
                     </span>}
-                    <button type="button" className={`${control} disabled:opacity-50`} disabled={alreadyAdded}
-                      aria-label={`${alreadyAdded ? "Added" : branch ? "Add all" : "Add"} ${node.title}`}
-                      onClick={() => add(node)}>
-                      {alreadyAdded ? "Added" : <><Plus aria-hidden="true" className="size-4" /> {branch ? "Add all" : "Add"}</>}
-                    </button>
+                    {alreadyAdded ? <button type="button" className={`${control} disabled:opacity-50`} disabled aria-label={`Added ${node.title}`}>Added</button> : <AddAction label={branch ? "Add all" : "Add"} aria-label={`${branch ? "Add all" : "Add"} ${node.title}`} onClick={() => add(node)}/>}
                   </li>
                 );
               })}

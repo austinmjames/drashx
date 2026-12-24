@@ -10,7 +10,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { ProjectContextControl, useWorkspaceProject } from "@/app/components/workspace-project-context";
 import type { ReaderProject } from "@/lib/project-passage";
 import {
-  ArrowLeft, BookOpen, FileDown, Files, FolderOpen, Library, Lock, MessageSquareCheck,
+  ArrowLeft, BookOpen, Files, FolderOpen, Library, Lock, MessageSquareCheck,
   NotebookPen, Search, Settings, SquarePen, UserRound, type LucideIcon,
 } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
@@ -26,7 +26,7 @@ const tileBase = "group relative inline-flex w-full min-w-0 items-center rounded
 const active = " hover:bg-md-surface-high aria-[current=page]:bg-md-secondary-container";
 const icons: Record<ProjectDestinationId,LucideIcon> = {
   reader:SquarePen, articles:Files, research:Search, review:MessageSquareCheck, texts:BookOpen, resources:Library,
-  notebook:NotebookPen, overview:FolderOpen, export:FileDown,
+  notebook:NotebookPen, overview:FolderOpen,
 };
 
 export function ProjectNavigation({ projects, resumeSlug, resumeHref, storageKey, ownerPublicHref,ownerAvatar, initialPath, reviewAttention, communityAttention, invitationCount=0 }: {
@@ -71,7 +71,7 @@ export function ProjectNavigation({ projects, resumeSlug, resumeHref, storageKey
       window.removeEventListener("scroll", hide, true);
     };
   }, []);
-  const [primary,secondary] = projectNavigationGroups({slug,pathname,articlesOpen:query.has("intro"),verse:query.get("v"),canPublish:!!slug,resumeHref:activeResumeHref,reviewAttention,communityAttention});
+  const [primary,secondary] = projectNavigationGroups({slug,pathname,articlesOpen:query.has("intro"),verse:query.get("v"),resumeHref:activeResumeHref,reviewAttention,communityAttention});
 
   function back(restore = true) {
     setTooltip(null);

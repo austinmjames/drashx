@@ -1,4 +1,6 @@
 "use client";
+
+import { AddAction } from "@/app/components/action-button";
 import {IdentityCardTrigger,IdentityMentionText} from "@/app/components/identity-card-provider";
 import {ProfileAvatar} from "@/app/components/profile-avatar";
 import { PageBackLink, pageBackTitleRowClass } from "@/app/components/page-back-link";
@@ -6,7 +8,7 @@ import { PageBackLink, pageBackTitleRowClass } from "@/app/components/page-back-
 import { useEffect, useRef, useState, useTransition, type FormEvent, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { Check,ChevronDown,MessageSquarePlus, Pencil, Reply, Trash2, X } from "lucide-react";
-import { accountButtonClass, accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
+import { accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
 import { useActionConfirmation } from "@/app/components/action-confirmation";
 import { StatusNotice } from "@/app/components/status-notice";
 import { showActionToast } from "@/app/components/action-toast";
@@ -159,7 +161,7 @@ export function IntroArticle({article, projectId, children, notes, me, save, rem
     <aside ref={notePane} aria-label="Private notes" className="grid min-w-0 content-start gap-4 rounded-2xl bg-md-surface-container p-4">
       <h2 className="font-semibold">Private notes</h2>
       <p className="text-sm text-fg-secondary-elevated">{addNote && "Select a passage to attach it to a note. "}Only project members can see notes and replies.</p>
-      {addNote && <button type="button" className={`${accountButtonClass} w-fit`} disabled={notePending} onPointerDown={()=>{pointerQuote.current=selectedQuote();}} onMouseDown={e=>e.preventDefault()} onClick={startNote}><MessageSquarePlus aria-hidden="true" className="size-4"/> New note</button>}
+      {addNote && <AddAction label="New note" icon={MessageSquarePlus} className="w-fit" disabled={notePending} onPointerDown={()=>{pointerQuote.current=selectedQuote();}} onMouseDown={e=>e.preventDefault()} onClick={startNote}/>}
       {addNote && writing && <NoteForm save={addNote} candidates={articleMentions?mentionAliases.filter(m=>m.user_id!==me):undefined} quote={replyTarget?undefined:quote} parent={replyTarget?.id} targetLabel={replyTarget?.label} onCancelTarget={cancelTarget} onPendingChange={setNotePending} done={closeComposer}/>}
       {branchResolution&&groups.length>0&&<p className="text-xs font-medium text-fg-secondary">Unresolved</p>}
       {threaded?groups.map(group=><section key={group.rootId} data-article-thread-root={group.rootId} className="grid min-w-0 gap-2 rounded-xl bg-canvas p-3">

@@ -1,8 +1,10 @@
 "use client";
 import {useIdentityCard} from "./identity-card-provider";
+import {useRouteFeedback} from "./route-feedback";
+import {useWorkspaceNavigation} from "./guarded-workspace-link";
 
 import { BookOpen, Check, ChevronDown, Search, FileText, MessageSquare, Users, LibraryBig } from "lucide-react";
-import { usePathname, useRouter, useSelectedLayoutSegments } from "next/navigation";
+import { usePathname, useSelectedLayoutSegments } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { ReaderBrowser, browserChoice as choice, type BrowsePosition } from "@/app/components/reader-browser";
 import { useOverlayScroll } from "@/app/components/use-overlay-scroll";
@@ -26,7 +28,8 @@ const groupLabels: Record<SearchHit["kind"], string> = {verse:"Verse", article:"
 type Visible = { book: string; chapter: number; pathname: string; displayChapter?: number; verse?: number };
 
 export function ReferenceSearch({ chapters, numberingByProject, naming = "neutral" }: { chapters: ChapterIndex; numberingByProject: Record<string, VerseNumbering>; naming?: ReaderNaming }) {
-  const router = useRouter();
+  const {navigate}=useRouteFeedback();
+  const confirmWorkspaceNavigation=useWorkspaceNavigation();
   const routePathname = usePathname() ?? "";
   // A real destination changes the router tree; continuous scrolling only
   // replaces the URL. Scope an unfinished search to the mounted destination.
@@ -144,6 +147,7 @@ export function ReferenceSearch({ chapters, numberingByProject, naming = "neutra
   useEffect(() => {
     if (!navigation && !searchOpen && !typeOpen) return;
     function dismiss(event: PointerEvent) {
+      if(document.querySelector("dialog[data-dx-action-confirmation][open]"))return;
       if (event.target instanceof Node && !root.current?.contains(event.target)) {
         setBrowse(null);setSearchOpen(false);setTypeOpen(false);
       }
@@ -185,17 +189,22 @@ export function ReferenceSearch({ chapters, numberingByProject, naming = "neutra
     else { setSearchOpen(true); input.current?.focus({ preventScroll: true }); }
   }
   const openIdentity=useIdentityCard();
-  function go(hit: SearchHit) {
-    setQuery("");setSearchOpen(false);setBrowse(null);setCursor(-1);input.current?.blur();
+  async function go(hit: SearchHit) {
     const handle=hit.kind==="users"?/^\/people\/([a-z][a-z0-9-]{2,29})$/.exec(hit.href)?.[1]:null;
-    if(handle&&openIdentity&&input.current){openIdentity(handle,input.current);return;}
-    router.push(hit.href);
+    if(handle&&openIdentity&&input.current){
+      setQuery("");setSearchOpen(false);setBrowse(null);setCursor(-1);input.current.blur();
+      openIdentity(handle,input.current);return;
+    }
+    // A navigation request is not permission to discard an open authoring draft.
+    if(!await confirmWorkspaceNavigation(document,input.current))return;
+    if(navigate(hit.href)){setQuery("");setSearchOpen(false);setBrowse(null);setCursor(-1);input.current?.blur();}
   }
 
   return (
     <>
     <form ref={root} role="search" aria-label="DrashX search" className="relative w-full min-w-0"
       onBlur={event => {
+        if(document.querySelector("dialog[data-dx-action-confirmation][open]"))return;
         if (!(event.relatedTarget instanceof Node) || root.current?.contains(event.relatedTarget)) return;
         setSearchOpen(false);setBrowse(null);setTypeOpen(false);
       }}
@@ -315,7 +324,7 @@ export function ReferenceSearch({ chapters, numberingByProject, naming = "neutra
         <ReaderBrowser chapters={numberedChapterIndex(chapters,numbering)} naming={naming} position={navigation} titleId={`${id}-title`}
           location={displayedBook && displayChapter ? {...displayedBook,chapter:displayChapter} : undefined}
           move={position => setBrowse({...position,pathname})} close={closeBrowser}
-          select={(book,number)=>{const target=numberedChapterDestination(project,book,number,numbering);if(target){closeBrowser();router.push(target);}}}/>
+          select={async(book,number)=>{const target=numberedChapterDestination(project,book,number,numbering);if(target&&await confirmWorkspaceNavigation()){closeBrowser();navigate(target);}}}/>
       </div>}
     </form>
     {fullSearch?.destination===destination && <ScriptureSearchDialog initialQuery={fullSearch.query} project={project} naming={naming} chapters={chapters} onClose={closeFullSearch} onNavigate={()=>setFullSearch(null)}/>}

@@ -3,7 +3,8 @@
 import { BookOpen, FolderOpen, House, LibraryBig, UserRound } from "lucide-react";
 import Link from "next/link";
 import { useWorkspaceNavigation, GuardedWorkspaceLink } from "./guarded-workspace-link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
+import { useRouteFeedback } from "./route-feedback";
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { displayedVerseAddresses, type VerseNumbering } from "@/lib/verse-numbering";
 import type { ReaderNaming } from "@/lib/reader-names";
@@ -21,7 +22,7 @@ export function MobileNavigation({ signedIn, chapters, numberingByProject, namin
   numberingByProject: Record<string, VerseNumbering>;
 }) {
   const projectHeader = placement === "project-header";
-  const router = useRouter();
+  const {navigate}=useRouteFeedback();
   const confirmWorkspaceNavigation=useWorkspaceNavigation();
   const pathname = usePathname() ?? "";
   const route = readerLocation(pathname);
@@ -135,7 +136,7 @@ export function MobileNavigation({ signedIn, chapters, numberingByProject, namin
               move={position => setBrowser({ position, pathname })}
               select={async (book, chapter) => {
                 const target = numberedChapterDestination(project, book, chapter, numbering);
-                if (target && await confirmWorkspaceNavigation()) { close();router.push(target); }
+                if (target && await confirmWorkspaceNavigation()) { close();navigate(target); }
               }}
               close={close} />
           </div>

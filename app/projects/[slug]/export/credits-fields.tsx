@@ -1,7 +1,9 @@
 "use client";
 
+import { AddAction } from "@/app/components/action-button";
+
 import { CreditRoleAutocomplete } from "./credit-role-autocomplete";
-import { ChevronDown, ChevronUp, Plus, RotateCcw, X } from "lucide-react";
+import { ChevronDown, ChevronUp, RotateCcw, X } from "lucide-react";
 import { useEffect, useRef } from "react";
 import type { CreditCatalog } from "@/lib/publication-credits";
 import { accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
@@ -84,11 +86,11 @@ export function ExportCreditsFields({ credits, onChange, catalog, canManage=true
           </li>
         ))}
       </ol>}
-      {canManage&&<div className="flex flex-wrap gap-2"><button ref={add} type="button" className={`${accountSecondaryButtonClass} w-fit disabled:opacity-50`}
+      {canManage&&<div className="flex flex-wrap gap-2"><AddAction ref={add} label="Add Credit" className="w-fit"
         disabled={manualCount >= EXPORT_CREDIT_LIMIT} onClick={() => {
           focus.current = credits.length;
           onChange([...credits, { name: "", role: "author" }]);
-        }}><Plus aria-hidden="true" className="size-4" /> Add Credit</button>{restore&&<button type="button" className={accountSecondaryButtonClass} onClick={restore}><RotateCcw className="size-4" aria-hidden="true"/>Restore contributor defaults</button>}</div>}
+        }}/>{restore&&<button type="button" className={accountSecondaryButtonClass} onClick={restore}><RotateCcw className="size-4" aria-hidden="true"/>Restore contributor defaults</button>}</div>}
       {manualCount >= EXPORT_CREDIT_LIMIT && <p role="status" className="text-sm text-fg-secondary">You can add up to {EXPORT_CREDIT_LIMIT} manual credits.</p>}
     </div>
   );

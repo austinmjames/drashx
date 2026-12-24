@@ -1,3 +1,4 @@
+import { actionButtonClass } from "@/app/components/action-button";
 import {ProjectResearchLinks} from "@/app/components/project-research-links";
 import {decodeScopeCatalog} from "@/lib/project-public-scope";
 import {readNamedProjectTranslations} from "@/lib/named-project-translations-server";
@@ -13,7 +14,7 @@ import { decodeSingleInviteRows,singleInvitePath } from "@/lib/single-use-invita
 import { InlineProjectDetail } from "./inline-project-detail";
 import { ProjectPublication } from "./project-publication";
 import { ProjectPublicPageLink, resolveProjectPublicPageHref } from "./project-public-page-link";
-import { decodeProjectPublication } from "@/lib/public-project-publication";
+import { decodeProjectPublication,publicProjectIconNeedsReview } from "@/lib/public-project-publication";
 import {decodeProjectWordContributions} from "@/lib/project-word-contributions";
 import {decodeProjectContributions} from "@/lib/project-member-contributions";
 import {WordContributionLegend,MemberWordContributions} from "./member-word-contributions";
@@ -208,21 +209,19 @@ async function ProjectDetail({
   return (
     <main className="mx-auto flex w-full min-w-0 max-w-4xl flex-1 flex-col gap-3 px-4 py-3 sm:gap-4 sm:px-6 sm:py-6">
       <header className="flex min-w-0 flex-wrap items-center justify-between gap-2">
-        <div className={pageBackTitleRowClass+" flex-1"}>
+        <div className={pageBackTitleRowClass+" w-full sm:w-auto sm:flex-1"}>
           <PageBackLink href="/projects" label="Back to projects" />
           <div className="min-w-0">
             <h1 dir="auto" className="text-lg font-semibold leading-tight wrap-anywhere sm:text-2xl">{activeSection==="details"?"Project details":project.title}</h1>
             <p className="text-xs font-medium text-fg-secondary">{isOwner ? "Project owner" : PROJECT_ACCESS_LABELS[level]}</p>
           </div>
         </div>
-        <div className="flex shrink-0 flex-wrap items-center gap-1">
-          {activeSection==="details"&&<ProjectPublicPageLink href={publicPageHref}/>}
-          <div className="hidden md:block">
-            <Link href={`/projects/${slug}/export`} className={accountSecondaryButtonClass}>
-              <FileDown aria-hidden="true" className="size-4 shrink-0" /> Export
-            </Link>
-          </div>
-        </div>
+        {activeSection==="details"&&<div className="flex w-full flex-wrap items-center gap-1 sm:w-auto">
+          <ProjectPublicPageLink href={publicPageHref}/>
+          <PendingRouteLink href={`/projects/${encodeURIComponent(slug)}/export`} className="inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-full border border-border-control px-3 text-xs font-medium text-fg-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring sm:text-sm">
+            <FileDown aria-hidden="true" className="size-3.5 shrink-0" /> Export
+          </PendingRouteLink>
+        </div>}
       </header>
 
       <nav aria-label="Project details sections" className="grid grid-cols-[1.1fr_1.15fr_0.85fr] gap-1 rounded-2xl bg-md-surface-container p-1 sm:flex sm:w-fit sm:rounded-full">
@@ -261,6 +260,7 @@ async function ProjectDetail({
             <InlineProjectDetail key={project.slug+":description"} field="description" initial={{value:project.description,revision:project.updated_at}} save={canEdit?saveProjectDetail.bind(null,project.slug,"description"):undefined}/>
           </div>
         </div>
+        {isOwner&&publication?.enabled&&publication.detailsReady&&publicProjectIconNeedsReview(publication)&&<a href="#project-publication" className="flex min-h-11 min-w-0 items-center gap-2 rounded-xl px-2 text-sm text-md-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><span className="flex-1"><span className="font-medium">Update public icon</span><span className="block text-xs text-fg-secondary">The public page still shows the last approved icon.</span></span><ChevronRight aria-hidden="true" className="size-4 shrink-0 rtl:rotate-180"/></a>}
         <dl data-project-identity-meta className="flex min-w-0 flex-wrap items-baseline gap-x-3 gap-y-1 border-t border-border-subtle pt-2 text-xs text-fg-secondary">
           <div className="flex min-w-0 flex-wrap items-baseline gap-x-1.5"><dt>Started</dt><dd className="font-medium text-fg-primary"><time dateTime={project.created_at}>{new Intl.DateTimeFormat("en-US",{dateStyle:"medium",timeZone:"UTC"}).format(new Date(project.created_at))}</time></dd></div>
           <div className="flex min-w-0 flex-wrap items-baseline gap-x-1.5"><dt>Current members</dt><dd className="font-medium tabular-nums text-fg-primary">{members?.length??"Unavailable"}</dd></div>

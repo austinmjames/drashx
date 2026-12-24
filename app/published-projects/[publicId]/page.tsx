@@ -23,18 +23,21 @@ export async function generateMetadata({params}:Props):Promise<Metadata>{
 async function PublicProject({params}:Props){
  const {publicId}=await params,project=await readPublishedProjectIdentity(publicId);
  if(!project)return <main className="mx-auto grid w-full max-w-3xl place-content-center justify-items-center gap-3 px-4 py-12 text-center"><LockKeyhole className="size-8 text-fg-secondary" aria-hidden="true"/><h1 className="text-lg font-medium">This project is private.</h1></main>;
- return <main className="mx-auto grid w-full max-w-6xl min-w-0 content-start gap-4 px-4 py-8 sm:px-6">
-  <header className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-start gap-2 sm:items-center sm:gap-3" aria-label="Public project header"><div className="flex min-w-0 items-center gap-2 sm:gap-3"><ProjectBadge slug={project.title} badge={project.badge} size="header"/><h1 dir="auto" className="min-w-0 text-xl font-semibold wrap-anywhere sm:text-2xl">{project.title}</h1></div><div className="max-w-40 justify-self-end sm:max-w-56"><PublicProjectFollow publicId={project.publicId}/></div></header>
+ return <main className="mx-auto grid w-full max-w-6xl min-w-0 content-start gap-3 px-4 py-4 sm:gap-4 sm:px-6 sm:py-6">
+  <header className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 gap-y-2 sm:gap-x-3" aria-label="Public project header">
+   <div className="flex min-w-0 items-center gap-2 sm:gap-3"><ProjectBadge slug={project.title} badge={project.badge} size="header"/><h1 dir="auto" className="min-w-0 text-xl font-semibold wrap-anywhere sm:text-2xl">{project.title}</h1></div>
+   <div className="max-w-40 justify-self-end sm:max-w-56"><PublicProjectFollow publicId={project.publicId}/></div>
+   {(project.startDate||project.collaboratorCount!==null)&&<dl className="col-span-full flex flex-wrap items-baseline gap-x-4 gap-y-1 text-xs text-fg-secondary">
+    {project.startDate&&<div className="flex flex-wrap items-baseline gap-1"><dt>Started</dt><dd className="font-medium text-fg-primary"><time dateTime={project.startDate}>{publicProjectDate(project.startDate)}</time></dd></div>}
+    {project.collaboratorCount!==null&&<div className="flex items-baseline gap-1"><dt>Collaborators</dt><dd className="font-medium tabular-nums text-fg-primary">{project.collaboratorCount}</dd></div>}
+   </dl>}
+  </header>
   <div className="grid min-w-0 items-start gap-4 lg:has-[aside]:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]">
   <ProjectCommunity publicId={project.publicId}/>
-  <div className="grid min-w-0 gap-4 lg:col-start-1 lg:row-start-1">
-  <section className="grid min-w-0 gap-2 rounded-2xl bg-md-surface-container p-4"><h2 className="text-lg font-semibold">About</h2>{project.about?<p dir="auto" className="whitespace-pre-wrap wrap-anywhere leading-7">{project.about}</p>:<p className="text-sm text-fg-secondary">No public description has been provided.</p>}
-   {project.supportUrl&&<a href={project.supportUrl} target="_blank" rel="noopener noreferrer nofollow ugc" referrerPolicy="no-referrer" className={accountSecondaryButtonClass+" mt-1 w-fit max-w-full justify-self-start"} aria-label={`Support project (opens ${new URL(project.supportUrl).hostname} in a new tab)`}><HeartHandshake className="size-4 shrink-0" aria-hidden="true"/>Support project<ExternalLink className="size-4 shrink-0" aria-hidden="true"/></a>}
-  </section>
-  {(project.startDate||project.collaboratorCount!==null)&&<dl className="grid grid-cols-2 gap-3 rounded-2xl bg-md-surface-container p-4">
-   {project.startDate&&<div><dt className="text-sm text-fg-secondary">Started</dt><dd className="font-medium"><time dateTime={project.startDate}>{publicProjectDate(project.startDate)}</time></dd></div>}
-   {project.collaboratorCount!==null&&<div><dt className="text-sm text-fg-secondary">Collaborators</dt><dd className="font-medium">{project.collaboratorCount}</dd></div>}
-  </dl>}
+  <div className="grid min-w-0 gap-3 lg:col-start-1 lg:row-start-1">
+  {(project.about||project.supportUrl)&&<section aria-label="About project" className="grid min-w-0 gap-2 border-b border-border-subtle pb-3">{project.about&&<><h2 className="text-base font-semibold">About</h2><p dir="auto" className="whitespace-pre-wrap wrap-anywhere text-sm leading-relaxed">{project.about}</p></>}
+   {project.supportUrl&&<a href={project.supportUrl} target="_blank" rel="noopener noreferrer nofollow ugc" referrerPolicy="no-referrer" className={accountSecondaryButtonClass+" w-fit max-w-full justify-self-start"} aria-label={`Support project (opens ${new URL(project.supportUrl).hostname} in a new tab)`}><HeartHandshake className="size-4 shrink-0" aria-hidden="true"/>Support project<ExternalLink className="size-4 shrink-0" aria-hidden="true"/></a>}
+  </section>}
   {project.scopeSummary&&<PublishedProjectScope summary={project.scopeSummary}/>}
   {project.progress&&<section className="grid gap-2 rounded-2xl bg-md-surface-container p-4"><h2 className="text-lg font-semibold">Project progress</h2><dl className="grid grid-cols-3 gap-2"><div><dt className="text-sm text-fg-secondary">Verses worked on</dt><dd className="font-medium">{project.progress.verses}</dd></div><div><dt className="text-sm text-fg-secondary">Commentary entries</dt><dd className="font-medium">{project.progress.commentary}</dd></div><div><dt className="text-sm text-fg-secondary">Articles</dt><dd className="font-medium">{project.progress.articles}</dd></div></dl></section>}
   <PublicResearchList publicId={project.publicId}/>

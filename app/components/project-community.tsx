@@ -12,8 +12,8 @@ export async function PublicProjectFollow({publicId}:{publicId:string}){
  return <FollowProject publicId={publicId} following={result.following} available={result.can_follow} signedIn={result.signedIn}/>;
 }
 export async function ProjectCommunity({publicId}:{publicId:string}){
- const [result,summaries]=await Promise.all([readCommunity(publicId),readProjectDiscussionSummaries(publicId)]);if(!result)return null;
- return <aside className="grid min-w-0 gap-3 rounded-2xl bg-md-surface-container p-4 lg:col-start-2 lg:row-start-1" role="region" aria-label="Project announcements"><h2 className="text-lg font-semibold"><span className="lg:hidden">Latest update</span><span className="hidden lg:inline">Project updates</span></h2><AnnouncementList entries={result.announcements} publicId={publicId} summaries={summaries} signedIn={result.signedIn}/></aside>;
+ const [result,summaries]=await Promise.all([readCommunity(publicId),readProjectDiscussionSummaries(publicId)]);if(!result||!result.announcements.length)return null;
+ return <aside className="grid min-w-0 gap-2 rounded-2xl bg-md-surface-container p-3 sm:p-4 lg:col-start-2 lg:row-start-1" role="region" aria-label="Project announcements"><h2 className="text-base font-semibold"><span className="lg:hidden">Latest update</span><span className="hidden lg:inline">Project updates</span></h2><AnnouncementList entries={result.announcements} publicId={publicId} summaries={summaries} signedIn={result.signedIn}/></aside>;
 }
 export async function ProjectAnnouncementManager({projectId,slug}:{projectId:number;slug:string}){
  const {supabase,user}=await currentUser();if(!supabase||!user)return null;

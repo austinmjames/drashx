@@ -1,7 +1,7 @@
 "use client";
 
 import { ChevronDown } from "lucide-react";
-import { useRouter } from "next/navigation";
+import { useRouteFeedback } from "./route-feedback";
 import { useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { ReaderBrowser, type BrowsePosition } from "./reader-browser";
 import { ReaderPaneOptions } from "./reader-options";
@@ -35,7 +35,7 @@ export function StickyChapterHeader({ chapter, heading: Heading, chapters, namin
   active:boolean;
   actions?: ReactNode;
 }) {
-  const router = useRouter();
+  const {navigate}=useRouteFeedback();
   const confirmWorkspaceNavigation=useWorkspaceNavigation();
   const phone = useSyncExternalStore(subscribePhone,phoneSnapshot,phoneServer);
   const [storedPicker,setPicker] = useState<Picker|null>(null);
@@ -91,7 +91,7 @@ export function StickyChapterHeader({ chapter, heading: Heading, chapters, namin
       titleId={`${id}-title`} move={position=>setPicker(current=>current?{...current,position}:null)}
       select={async (slug,number)=>{
         const href = numberedChapterDestination(project,slug,number,numbering);
-        if (href && await confirmWorkspaceNavigation()) {close();router.push(href);}
+        if (href && await confirmWorkspaceNavigation()) {close();navigate(href);}
       }} close={close}/>;
   return <div ref={header} data-reader-sticky-header data-reader-header-key={chapterKey} data-reader-active={active?"true":undefined} className="sticky top-[var(--top-nav-height,var(--site-header-height,5rem))] z-10 flex h-14 min-w-0 items-center justify-between gap-1 border-b border-border-subtle bg-canvas forced-colors:bg-[Canvas] forced-colors:border-b-2">
     <Heading aria-label={`${bookTitle} ${unit==="Chapter"?"":unit+" "}${displayLabel}`} className="flex min-w-0 flex-1 items-center font-display text-lg font-semibold leading-tight tracking-tight">
