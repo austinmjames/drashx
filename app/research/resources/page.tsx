@@ -3,7 +3,7 @@ import type {Metadata} from "next";
 import {Suspense} from "react";
 import {loadDailyVerseReligion} from "@/lib/daily-verse-preference";
 import Link from "next/link";
-import {ChevronRight,Download,Hash,Map,MapPin,WholeWord} from "lucide-react";
+import {ChevronRight,Download,GitCompareArrows,Hash,Map,MapPin,Tags,WholeWord} from "lucide-react";
 import {DailyVerseResourceRow} from "./daily-verse-resource";
 import {PageHeader} from "@/app/components/page-header";
 import {LibraryTabs} from "@/app/library/library-tabs";
@@ -11,6 +11,8 @@ import {LibraryTabs} from "@/app/library/library-tabs";
 export const metadata:Metadata={title:"Research resources · DrashX",robots:{index:false,follow:false}};
 const groups=[
  {title:"Study tools",items:[
+  {href:"/research/passages",label:"Related passages",detail:"Cross-references and parallels",Icon:GitCompareArrows},
+  {href:"/research/topics",label:"Topics",detail:"Verses by subject",Icon:Tags},
   {href:"/research/people-places",label:"People & places",detail:"Names, spellings and verses",Icon:MapPin},
   {href:"/research/maps-timelines",label:"Maps & timelines",detail:"Locations and dates",Icon:Map},
   {href:"/search/concordance",label:"Strong’s concordance",detail:"Hebrew and Greek by number",Icon:Hash},

@@ -7,6 +7,8 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 ### Local candidate, awaiting review
 Branch `claude/keen-planck-6cfb80`. No pull request yet, and nothing here is applied to the hosted database.
 
+- Added Related passages: cross-references, Tanakh quotations and side-by-side Gospel parallels for any verse, also offered when a verse is typed in search. (#171, #177, #178)
+- Added Topics: verses for 140 subjects. (#179)
 - Commentary author names no longer break mid-word on tablets. (#332)
 - Prepared read-only Gemini issue triage, switched off until the owner adds a key. See `docs/qa/gemini-setup.md`. (#536)
 - Added Import my work: start a new private project from your own commentary, translations and articles, including projects you leave. Switched off until the owner turns it on. See `docs/qa/work-import.md`. (#280)

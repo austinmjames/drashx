@@ -16,6 +16,7 @@ import { displayedVerseAddresses, type VerseNumbering } from "@/lib/verse-number
 import { readerBookName, type ReaderNaming } from "@/lib/reader-names";
 import { typedProjectReference } from "@/lib/project-numbered-reference";
 import { referenceHref, referenceLabel, searchReferences } from "@/lib/references";
+import { hasRelatedPassages, relatedPassagesHref } from "@/lib/related-passages";
 import { findParashahMatches, parashahSearchHit } from "@/lib/parashah-search";
 import { canSearchScripture } from "@/lib/scripture-search";
 import { normalizeStrongId,strongConcordanceHref } from "@/lib/strongs-lookup";
@@ -82,7 +83,9 @@ export function ReferenceSearch({ chapters, numberingByProject, naming = "neutra
     const title = referenceLabel({...ref,title:readerBookName(naming,ref.slug,ref.title)});
     const variant = typed.targets.length > 1 ? ` (part ${index + 1} of ${typed.targets.length})` : "";
     const href = project ? projectPassageHref(project,target.slug,number,target.verseStart ?? undefined,target.verseEnd ?? undefined) : referenceHref(target);
-    return [{kind:"verse",title:title+variant,href,detail:typed.explicitHebrew?"Hebrew Bible numbering":undefined}];
+    const hit:SearchHit = {kind:"verse",title:title+variant,href,detail:typed.explicitHebrew?"Hebrew Bible numbering":undefined};
+    // One typed verse also leads to its cross-references, without a second search.
+    return target.verseStart && hasRelatedPassages(ref.osis) ? [hit,{kind:"resource" as const,title:"Related passages",detail:title+variant,href:relatedPassagesHref(referenceLabel(target))}] : [hit];
   }) : text && (effectiveType === "all" || effectiveType === "verse") ? searchReferences(text,4).flatMap(ref => {
     const number = ref.chapter ?? 1;
     if (!chapters[ref.slug]?.includes(number)) return [];

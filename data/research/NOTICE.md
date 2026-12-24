@@ -17,3 +17,16 @@ Geography: use the explicit OpenBible STEP-ID crosswalk and the source's exact O
 Output: 3,129 people/group records, 996 places, 29,781 verified canonical verse anchors, 87 unlinked source references, 805 place evidence links, and 490 places with at least one eligible coordinate point. These counts describe the transformed catalog at the pinned versions, not an independent historical census.
 
 Reproduce locally: npm exec -- tsx scripts/import-research-entities.ts /absolute/path/to/source-files. This rewrites entities.json.gz deterministically. Source hashes and output identities are checked in tests.
+
+## Related passages and topics (`related/`)
+
+Built by `scripts/import-related-passages.ts` from files downloaded 24 December 2026. Only references are stored.
+
+| Data | Source | License |
+| --- | --- | --- |
+| Cross-references | [OpenBible.info](https://www.openbible.info/labs/cross-references/), file dated 2026-12-21 | CC BY |
+| Topics | [OpenBible.info](https://www.openbible.info/topics/), file dated 2026-12-21 | CC BY |
+| Tanakh quotations | Notes in the [World English Bible](https://ebible.org/web/), eBible.org | Public domain |
+| Gospel parallels | A. T. Robertson, *A Harmony of the Gospels* (1922), [Project Gutenberg 36264](https://www.gutenberg.org/ebooks/36264) | Public domain in the United States |
+
+Changes: links with fewer than 3 votes were dropped, at most 12 are kept for each verse, and English verse numbers were converted to DrashX numbering. Topics are a chosen list; five passages voted into topics they do not speak to were removed (`scripts/topic-choices.ts`). Robertson's section titles and notes are not used. He died in 1934.
