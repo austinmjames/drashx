@@ -7,6 +7,8 @@ import { markupText, parseMarkup } from "./print-markup";
 import { escapePrint, isolatedText, type PrintBlock, type PrintSection } from "./project-export-content";
 import type { ExportOptions } from "./project-export-options";
 import { scanScriptureReferences } from "./scripture-reference-index";
+import { bibliographySection } from "./source-formatting";
+import type { CitationRecord } from "./citation-records";
 import { collectTocEntries } from "./toc-entries";
 
 export const MAX_INDEX_TERMS = 500;
@@ -56,7 +58,7 @@ const row = (label: string, mark: string, depth = 1): PrintBlock =>
   ({ html: `<p class="locator depth-${depth}"><span>${isolatedText(label)}</span><span data-pages="${mark}"></span></p>`, notes: [] });
 const heading = (title: string): PrintBlock => ({ html: `<h1>${escapePrint(title)}</h1>`, notes: [] });
 
-export function withBookApparatus(input: readonly PrintSection[], options: Pick<ExportOptions, "contentsPage" | "referenceIndex" | "subjectTerms" | "authorTerms">): PrintSection[] {
+export function withBookApparatus(input: readonly PrintSection[], options: Pick<ExportOptions, "contentsPage" | "referenceIndex" | "subjectTerms" | "authorTerms" | "bibliography">, sources: readonly CitationRecord[] = []): PrintSection[] {
   const subjects = parseIndexTerms(options.subjectTerms ?? ""), authors = parseIndexTerms(options.authorTerms ?? "");
   const matchSubject = termMatcher(subjects), matchAuthor = termMatcher(authors);
   const refs = new Map<string, ParsedReference>();
@@ -84,6 +86,8 @@ export function withBookApparatus(input: readonly PrintSection[], options: Pick<
     ...(section.facing ? { facing: { rows: section.facing.rows.map(r => ({ ...r, ...(r.left ? { left: once(r.left) } : {}), ...(r.right ? { right: once(r.right) } : {}) })) } } : {}),
   } : section);
 
+  const bibliography = options.bibliography && bibliographySection(sources, options.bibliography);
+  if (bibliography) sections.push(bibliography);
   const backOfBook = (title: string, rows: PrintBlock[]) => { if (rows.length) sections.push({ title, folio: "arabic", startOnRecto: false, blocks: [heading(title), ...rows] }); };
   backOfBook("Scripture index", [...refs.entries()].sort(([ka, a], [kb, b]) =>
     (bookOrder.get(a.osis) ?? Infinity) - (bookOrder.get(b.osis) ?? Infinity) || (a.chapter ?? 0) - (b.chapter ?? 0) ||

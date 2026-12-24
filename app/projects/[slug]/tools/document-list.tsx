@@ -1,0 +1,169 @@
+"use client";
+import { Copy, Pencil, Trash2 } from "lucide-react";
+import { useMemo, useRef, useState } from "react";
+import { useActionConfirmation } from "@/app/components/action-confirmation";
+import { AddAction, actionButtonClass } from "@/app/components/action-button";
+import { showActionToast } from "@/app/components/action-toast";
+import { SelectMenu } from "@/app/components/select-menu";
+import { StatusNotice } from "@/app/components/status-notice";
+import { citationSearchKey } from "@/lib/citation-picker";
+import type { CitationStyle } from "@/lib/citation-formatting";
+import { CITATION_LIMITS, missingCitationFields, type CitationKind, type CitationRecord } from "@/lib/citation-records";
+import type { GlossaryEntry } from "@/lib/glossary-entries";
+import { languageName, normalizeDocument, TERM_LANGUAGES, textDirection, type DocumentBodies, type ProjectDocument } from "@/lib/project-tools";
+import { BIBLIOGRAPHY_STYLES, formatSources } from "@/lib/source-formatting";
+import type { StyleGuideEntry } from "@/lib/style-guide-entries";
+import { saveDocument } from "./actions";
+
+type Kind = "sources" | "glossary" | "style_guide";
+type Entry = CitationRecord | GlossaryEntry | StyleGuideEntry;
+type Values = Record<string, string>;
+type Field = { key: string; label: string; help?: string; max: number; long?: boolean; required?: boolean; type?: "url" | "date"; numeric?: boolean };
+const input = "min-h-11 w-full min-w-0 rounded-lg border border-border-control bg-surface px-3 py-2 text-base font-normal text-fg-primary focus-visible:outline-2 focus-visible:outline-focus-ring";
+const fieldClass = "grid min-w-0 content-start gap-1 text-sm font-medium";
+
+const KINDS = [{ value: "book", label: "Book" }, { value: "article", label: "Article" }, { value: "web", label: "Web page" }] as const;
+const text = CITATION_LIMITS.text;
+const sourceFields: Record<CitationKind, Field[]> = {
+  book: [{ key: "publisher", label: "Publisher", max: text }, { key: "place", label: "Place", max: text }, { key: "edition", label: "Edition", max: text }, { key: "isbn", label: "ISBN", max: 20 }],
+  article: [{ key: "containerTitle", label: "Journal or book title", max: text }, { key: "volume", label: "Volume", max: text }, { key: "issue", label: "Issue", max: text }, { key: "pages", label: "Pages", max: text }, { key: "doi", label: "DOI", max: text }],
+  web: [{ key: "url", label: "Web address", max: CITATION_LIMITS.url, type: "url" }, { key: "siteName", label: "Site name", max: text }, { key: "accessed", label: "Date accessed", max: 10, type: "date" }],
+};
+const labels: Record<Kind, { one: string; add: string; empty: string; search: string }> = {
+  sources: { one: "source", add: "Add source", empty: "No sources yet.", search: "Search sources" },
+  glossary: { one: "term", add: "Add term", empty: "No terms yet.", search: "Search terms" },
+  style_guide: { one: "rule", add: "Add rule", empty: "No rules yet.", search: "Search rules" },
+};
+function fieldsFor(kind: Kind, values: Values): Field[] {
+  if (kind === "sources") return [
+    { key: "title", label: "Title", max: CITATION_LIMITS.title, required: true },
+    { key: "authors", label: "Authors", help: "One per line, family name first, such as Buber, Martin.", max: 4000, long: true },
+    { key: "year", label: "Year", max: 4, numeric: true }, ...sourceFields[values.kind as CitationKind],
+    { key: "note", label: "Private note", help: "Not printed in the bibliography.", max: CITATION_LIMITS.note, long: true },
+  ];
+  if (kind === "glossary") return [
+    { key: "term", label: "Original term", max: 200, required: true },
+    { key: "translation", label: "Translation", help: "Separate accepted alternatives with semicolons.", max: 500, required: true },
+    { key: "context", label: "Context", help: "Where this meaning applies, if it has more than one.", max: 200 },
+  ];
+  return [
+    { key: "term", label: "Term", max: 200, required: true }, { key: "rendering", label: "Rendering", help: "Separate accepted alternatives with semicolons.", max: 500, required: true },
+    { key: "example", label: "Example", max: 2000, long: true }, { key: "note", label: "Note", max: 2000, long: true },
+  ];
+}
+function toValues(kind: Kind, entry: Entry | null): Values {
+  if (!entry) return kind === "sources" ? { kind: "book" } : kind === "glossary" ? { locale: "he", caseRule: "ignore" } : { language: "he" };
+  return Object.fromEntries(Object.entries(entry).flatMap(([key, value]) => value === null || value === undefined ? [] : [[key, Array.isArray(value) ? value.join("\n") : String(value)]]));
+}
+function toEntry(kind: Kind, values: Values, id: string): Record<string, unknown> {
+  const kept = Object.fromEntries(fieldsFor(kind, values).flatMap(({ key }) => values[key]?.trim() ? [[key, values[key]]] : [])) as Record<string, unknown>;
+  if (kind === "sources") return { ...kept, kind: values.kind, authors: (values.authors ?? "").split("\n").map(name => name.trim()).filter(Boolean) };
+  if (kind === "glossary") return { term: "", translation: "", ...kept, id, locale: values.locale, caseRule: values.caseRule };
+  return { term: "", rendering: "", ...kept, language: values.language };
+}
+const searchText = (entry: Entry) => citationSearchKey(Object.values(entry).flat().join("\n"));
+
+export function DocumentList({ project, kind, initial }: { project: number; kind: Kind; initial: ProjectDocument<DocumentBodies[Kind]> }) {
+  const [saved, setSaved] = useState({ body: initial.body as Entry[], revision: initial.revision });
+  const [editing, setEditing] = useState<{ index: number | null; values: Values } | null>(null);
+  const [query, setQuery] = useState(""), [style, setStyle] = useState<CitationStyle>("author-date");
+  const [pending, setPending] = useState(false), [error, setError] = useState("");
+  const { confirm, confirmationDialog } = useActionConfirmation();
+  const addButton = useRef<HTMLButtonElement>(null), words = labels[kind];
+  const formatted = useMemo(() => kind === "sources" ? formatSources(saved.body as CitationRecord[], style) : [], [kind, saved.body, style]);
+  const order = kind === "sources" ? formatted.map(row => saved.body.indexOf(row.source)) : saved.body.map((_, i) => i);
+  const wanted = citationSearchKey(query).split(" ").filter(Boolean);
+  const shown = order.filter(i => { const haystack = searchText(saved.body[i]); return wanted.every(word => haystack.includes(word)); });
+
+  async function save(body: unknown[], done: string) {
+    const checked = normalizeDocument(kind, body);
+    if (checked.problem) { setError(checked.problem); return false; }
+    setPending(true); setError("");
+    const result = await saveDocument(project, kind, "", saved.revision, checked.body).catch(() => ({ error: "Your changes were not saved. Try again." } as { error: string; revision?: number; body?: unknown[] }));
+    setPending(false);
+    if (result.error || !result.revision || !result.body) { setError(result.error ?? "Your changes were not saved. Try again."); return false; }
+    setSaved({ body: result.body as Entry[], revision: result.revision });
+    showActionToast(done);
+    return true;
+  }
+  async function submit() {
+    if (!editing || pending) return;
+    const existing = editing.index === null ? null : saved.body[editing.index];
+    const entry = toEntry(kind, editing.values, (existing as GlossaryEntry | null)?.id ?? crypto.randomUUID());
+    const next = editing.index === null ? [...saved.body, entry] : saved.body.map((item, i) => i === editing.index ? entry : item);
+    if (await save(next, `${words.one[0].toUpperCase()}${words.one.slice(1)} saved.`)) { setEditing(null); requestAnimationFrame(() => addButton.current?.focus({ preventScroll: true })); }
+  }
+  async function remove(index: number, name: string) {
+    if (await confirm({ title: `Delete this ${words.one}?`, description: name, action: `Delete ${words.one}`, destructive: true }) && await save(saved.body.filter((_, i) => i !== index), `${words.one[0].toUpperCase()}${words.one.slice(1)} deleted.`)) addButton.current?.focus({ preventScroll: true });
+  }
+  async function copy(value: string, message: string) {
+    try { await navigator.clipboard.writeText(value); showActionToast(message); } catch { showActionToast("Copying is blocked in this browser.", "error"); }
+  }
+  const set = (key: string, value: string) => { setEditing(now => now && { ...now, values: { ...now.values, [key]: value } }); setError(""); };
+  const language = editing ? (kind === "glossary" ? editing.values.locale : editing.values.language) ?? "" : "";
+  const languages = TERM_LANGUAGES.some(item => item.value === language) || !language ? TERM_LANGUAGES : [...TERM_LANGUAGES, { value: language, label: language }];
+
+  const form = editing && <form className="grid min-w-0 gap-3 rounded-2xl bg-md-surface-container p-3 sm:p-4" aria-label={editing.index === null ? words.add : `Edit ${words.one}`} onSubmit={event => { event.preventDefault(); void submit(); }}>
+    {kind === "sources" ? <div className={fieldClass}><span>Type</span><SelectMenu fullWidth label="Source type" value={editing.values.kind as CitationKind} options={KINDS} onChange={value => set("kind", value)} /></div> :
+      <div className="grid min-w-0 gap-3 sm:grid-cols-2">
+        <div className={fieldClass}><span>Language</span><SelectMenu fullWidth label="Language of the term" value={language} options={languages} onChange={value => set(kind === "glossary" ? "locale" : "language", value)} /></div>
+        {kind === "glossary" && <div className={fieldClass}><span>Capital letters</span><SelectMenu fullWidth label="Capital letters" value={editing.values.caseRule === "exact" ? "exact" : "ignore"} options={[{ value: "ignore", label: "Do not matter" }, { value: "exact", label: "Must match" }]} onChange={value => set("caseRule", value)} /></div>}
+      </div>}
+    <div className="grid min-w-0 gap-3 sm:grid-cols-2">
+      {fieldsFor(kind, editing.values).map(({ key, label, help, max, long, required, type, numeric }, i) => <label key={key} className={`${fieldClass}${long || key === "title" || type === "url" ? " sm:col-span-2" : ""}`}>
+        <span>{label}{required && <span className="font-normal text-fg-secondary"> (required)</span>}</span>
+        {long ? <textarea className={input} dir="auto" rows={key === "authors" ? 2 : 3} maxLength={max} value={editing.values[key] ?? ""} aria-describedby={help && `help-${key}`} onChange={event => set(key, event.target.value)} /> :
+          <input className={input} dir={type ? "ltr" : "auto"} type={type ?? "text"} inputMode={numeric ? "numeric" : undefined} autoFocus={i === 0} required={required} maxLength={max} value={editing.values[key] ?? ""} aria-describedby={help && `help-${key}`} onChange={event => set(key, event.target.value)} />}
+        {help && <span id={`help-${key}`} className="text-xs font-normal text-fg-secondary">{help}</span>}
+      </label>)}
+    </div>
+    {error && <StatusNotice tone="error">{error}</StatusNotice>}
+    <div className="flex flex-wrap justify-end gap-2">
+      <button type="button" className={actionButtonClass("quiet")} disabled={pending} onClick={() => { setEditing(null); setError(""); }}>Cancel</button>
+      <button className={actionButtonClass("primary")} disabled={pending} aria-busy={pending}>{pending ? "Saving…" : `Save ${words.one}`}</button>
+    </div>
+  </form>;
+
+  const actions = (index: number, name: string) => initial.canEdit && <div className="flex shrink-0">
+    <button type="button" className={actionButtonClass("quiet", true)} aria-label={`Edit ${name}`} title={`Edit ${words.one}`} disabled={pending} onClick={() => { setError(""); setEditing({ index, values: toValues(kind, saved.body[index]) }); }}><Pencil aria-hidden="true" className="size-4" strokeWidth={1.5} /></button>
+    <button type="button" className={actionButtonClass("quiet", true)} aria-label={`Delete ${name}`} title={`Delete ${words.one}`} disabled={pending} onClick={() => void remove(index, name)}><Trash2 aria-hidden="true" className="size-4" strokeWidth={1.5} /></button>
+  </div>;
+
+  return <section aria-label={`Project ${words.one}s`} className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-3">
+    {confirmationDialog}
+    <div className="flex min-w-0 flex-wrap items-end justify-between gap-2">
+      {kind === "sources" && saved.body.length > 0 ? <div className={`${fieldClass} w-52 max-w-full`}><span>Citation style</span><SelectMenu fullWidth label="Citation style" value={style} options={BIBLIOGRAPHY_STYLES} onChange={setStyle} /></div> : <p className="text-sm text-fg-secondary">{saved.body.length ? `${saved.body.length} ${words.one}${saved.body.length === 1 ? "" : "s"}` : ""}</p>}
+      {initial.canEdit && !editing && <AddAction ref={addButton} label={words.add} variant="primary" disabled={pending} onClick={() => { setError(""); setEditing({ index: null, values: toValues(kind, null) }); }} />}
+    </div>
+    {editing?.index === null && form}
+    {!editing && error && <StatusNotice tone="error">{error}</StatusNotice>}
+    {saved.body.length > 8 && <label className={fieldClass}><span>{words.search}</span><input type="search" dir="auto" className={input} value={query} onChange={event => setQuery(event.target.value)} /></label>}
+    {!saved.body.length && !editing && <p className="rounded-2xl bg-md-surface-container p-4 text-sm text-fg-secondary">{words.empty}</p>}
+    {saved.body.length > 0 && !shown.length && <p role="status" className="text-sm text-fg-secondary">Nothing matches your search.</p>}
+    {shown.length > 0 && <ul className="min-w-0 divide-y divide-border-subtle overflow-hidden rounded-2xl bg-md-surface-container">
+      {shown.map(index => {
+        if (editing?.index === index) return <li key={index}>{form}</li>;
+        if (kind === "sources") {
+          const row = formatted.find(item => item.source === saved.body[index])!, missing = missingCitationFields(row.source);
+          return <li key={row.source.id} className="flex min-w-0 flex-wrap items-start gap-x-2 px-4 py-2">
+            <div className="min-w-0 flex-[1_1_14rem] py-2 wrap-anywhere"><p dir="auto">{row.reference}</p>
+              {missing.length > 0 && <p className="text-sm text-fg-secondary">Missing: {missing.map(field => ({ authors: "author", publisher: "publisher", year: "year", containerTitle: "journal", url: "web address", accessed: "date accessed" } as Record<string, string>)[field] ?? field).join(", ")}</p>}
+              {row.source.note && <p dir="auto" className="text-sm whitespace-pre-wrap text-fg-secondary">{row.source.note}</p>}</div>
+            <div className="ms-auto flex shrink-0"><button type="button" className={actionButtonClass("quiet", true)} aria-label={`Copy citation for ${row.source.title}`} title="Copy citation" onClick={() => void copy(row.inText, "Citation copied.")}><Copy aria-hidden="true" className="size-4" strokeWidth={1.5} /></button>{actions(index, row.source.title)}</div>
+          </li>;
+        }
+        const term = saved.body[index] as GlossaryEntry | StyleGuideEntry, lang = "locale" in term ? term.locale : term.language, extra = "locale" in term ? [term.context, term.caseRule === "exact" && "Capital letters must match"] : [term.example, term.note];
+        return <li key={index} className="flex min-w-0 items-start gap-2 px-4 py-2">
+          <div className="min-w-0 flex-1 py-2 wrap-anywhere"><p><bdi lang={lang} dir={textDirection(lang)} className="font-semibold">{term.term}</bdi> <span className="text-xs text-fg-secondary">{languageName(lang)}</span></p>
+            <p dir="auto">{"translation" in term ? term.translation : term.rendering}</p>
+            {extra.filter(Boolean).map(line => <p key={String(line)} dir="auto" className="text-sm whitespace-pre-wrap text-fg-secondary">{line}</p>)}</div>
+          {actions(index, term.term)}
+        </li>;
+      })}
+    </ul>}
+    {kind === "sources" && saved.body.length > 0 && <div className="flex min-w-0 flex-wrap items-center gap-2">
+      <button type="button" className={actionButtonClass("tonal")} onClick={() => void copy(formatted.map(row => row.reference).join("\n"), "Bibliography copied.")}><Copy aria-hidden="true" className="size-4" strokeWidth={1.5} />Copy bibliography</button>
+      <p className="text-sm text-fg-secondary">To print it, choose a bibliography in Export, under Contents and indexes.</p>
+    </div>}
+  </section>;
+}

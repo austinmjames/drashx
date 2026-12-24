@@ -67,7 +67,7 @@ export async function loadExportProject(slug: string) {
   })));
   const legacyIds = data<{ book_id: number }[]>(legacy).map(row => row.book_id).filter(id => ids.has(id));
   const numbering = (await readProjectVerseNumbering(supabase, project.id)).value;
-  return { kind: "ok", supabase, project, books, taxonomy, legacyIds, numbering, canEdit: hasSettings && projectAccessFor(member).canEditProject,isOwner:projectAccessFor(member).isOwner } as const;
+  return { kind: "ok", supabase, project, books, taxonomy, legacyIds, numbering, canEdit: hasSettings && projectAccessFor(member).canEditProject,isOwner:projectAccessFor(member).isOwner,isAdmin:projectAccessFor(member).isAdmin } as const;
 }
 
 type NoteRow = PrintNote & { verse_id: number; sort_order: number };

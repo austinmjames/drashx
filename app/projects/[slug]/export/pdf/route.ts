@@ -11,6 +11,7 @@ import { sectionsForPrint } from "@/lib/project-export-content";
 import { exportOutline } from "@/lib/export-outline";
 import { describePreflight, exportPreflight, selectedBookIds } from "@/lib/export-preflight";
 import { withBookApparatus } from "@/lib/book-apparatus";
+import { readProjectDocument } from "@/lib/project-tools-server";
 import { composeProjectEpub } from "@/lib/epub-export";
 import { composeProjectWord } from "@/lib/word-export";
 import { composeProjectPdf, ExportCapacityError } from "@/lib/project-export-pdf";
@@ -78,7 +79,11 @@ export async function POST(request: Request, {params}: {params: Promise<{slug: s
     const advice = describePreflight(exportPreflight(project, options), selectedBookIds(options).map(id => books.find(book => book.id === id)?.title));
     project.chapters = project.chapters.filter(chapter => hasPrintableChapter(chapter, options));
     if (!project.chapters.length) return reply({error:advice.blocking ?? "No printable verses or notes match this range and selection."},422);
-    if (body.intent === "outline") return reply(exportOutline(project, options));
+    // A chosen bibliography that cannot be read stops the export; it is never left out quietly.
+    const saved = options.bibliography ? await readProjectDocument(access.supabase,access.project.id,"sources") : null;
+    if (options.bibliography && !saved) return reply({error:"Your saved sources could not be loaded. Try again, or turn off the bibliography."},503);
+    const sources = saved?.body ?? [];
+    if (body.intent === "outline") return reply(exportOutline({...project,sources}, options));
     if(options.credits?.some(c=>c.contributorId)){
       const latest=resolveCurrentCredits(options,await loadProjectCredits(access.supabase,access.project.id),true);
       if(typeof latest==="string")return reply({error:latest},409);
@@ -88,7 +93,7 @@ export async function POST(request: Request, {params}: {params: Promise<{slug: s
     if (body.intent === "docx" || body.intent === "epub") {
       // Reflowable files have no facing pages, so each verse keeps its languages together.
       const flowing = {...options, verseLayout:undefined, verseColumns:1 as const};
-      const sections = withBookApparatus(sectionsForPrint(project,flowing),options);
+      const sections = withBookApparatus(sectionsForPrint(project,flowing),options,sources);
       const book = body.intent === "docx" ? await composeProjectWord(sections,options,project.title) : composeProjectEpub(sections,options,project.title);
       if(project.researchAppendices?.length&&!await researchAppendicesUnchanged(access.supabase,access.project.id,project.researchAppendices))return reply({error:"A selected research artifact changed during export. Try again."},409);
       if (book.byteLength > 4_250_000) return reply({error:"This file is too large for one download. Export a smaller range."},413);
@@ -97,7 +102,7 @@ export async function POST(request: Request, {params}: {params: Promise<{slug: s
         "Content-Disposition":`attachment; filename="${file}.${body.intent}"`,
       }});
     }
-    const result = await composeProjectPdf(withBookApparatus(sectionsForPrint(project,options),options),options,true);
+    const result = await composeProjectPdf(withBookApparatus(sectionsForPrint(project,options),options,sources),options,true);
     if(project.researchAppendices?.length&&!await researchAppendicesUnchanged(access.supabase,access.project.id,project.researchAppendices))return reply({error:"A selected research artifact changed during preview. Build the preview again."},409);
     if (!result.pdf) return reply({pageCount:result.pageCount,warning:result.warning,notices:project.notices,warnings:advice.warnings});
     if (result.pdf.byteLength > 4_250_000) return reply({error:"The PDF is too large for one download. Export a smaller range.",pageCount:result.pageCount},413);

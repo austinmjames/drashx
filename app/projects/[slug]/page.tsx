@@ -296,7 +296,7 @@ async function ProjectDetail({
       {activeSection === "settings" ? (
         <section id="project-settings" aria-labelledby="project-settings-heading" className="grid min-w-0 scroll-mt-24 gap-4">
           <h2 id="project-settings-heading" className="text-lg font-medium">Settings</h2>
-          <ProjectResearchLinks projectId={project.id} slug={slug}/>
+          <ProjectResearchLinks tools projectId={project.id} slug={slug}/>
           {isAdmin&&<ProjectSupportManager projectId={project.id} slug={slug}/>}
           {replaceAvailable&&<Link href={`/projects/${encodeURIComponent(slug)}/find-replace`} className="flex min-h-12 items-center gap-3 rounded-2xl bg-md-surface-container px-4 py-3 text-sm font-medium hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><span className="flex-1">Find &amp; Replace<span className="block text-xs font-normal text-fg-secondary">Advanced manuscript editing</span></span><ChevronRight className="size-4 shrink-0 rtl:rotate-180" aria-hidden="true"/></Link>}
           {importPreviewAvailable&&<Link href={`/projects/${encodeURIComponent(slug)}/import`} className="flex min-h-12 items-center gap-3 rounded-2xl bg-md-surface-container px-4 py-3 text-sm font-medium hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><Upload className="size-4 shrink-0" aria-hidden="true"/><span className="flex-1">Import commentary or translation<span className="block text-xs font-normal text-fg-secondary">Download a template and review CSV rows</span></span><ChevronRight className="size-4 shrink-0 rtl:rotate-180" aria-hidden="true"/></Link>}

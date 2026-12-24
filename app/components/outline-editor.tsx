@@ -3,7 +3,7 @@
 // caller owns the draft (`value`) and receives each new draft through `onChange`. It saves nothing.
 
 import { ArrowDown, ArrowUp, ChevronDown, ChevronRight, IndentDecrease, IndentIncrease, Undo2, X } from "lucide-react";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { actionButtonClass } from "./action-button";
 import { StatusNotice } from "./status-notice";
 import { applyOutlineAction, type OutlineAction } from "@/lib/outline-actions";
@@ -19,9 +19,9 @@ const MOVES: { action: OutlineAction; label: string; done: string; Icon: typeof 
   { action: "demote", label: "Move in a level", done: "moved in a level", Icon: IndentIncrease, flip: true },
 ];
 
-type Props<T> = { value: T[]; onChange: (next: T[]) => void; onCancel: () => void };
+type Props<T> = { value: T[]; onChange: (next: T[]) => void; onCancel: () => void; /** Extra controls for the selected section, such as rename. */ selectedControls?: (node: T) => ReactNode };
 
-export function OutlineEditor<T extends OutlineEditorNode>({ value, onChange, onCancel }: Props<T>) {
+export function OutlineEditor<T extends OutlineEditorNode>({ value, onChange, onCancel, selectedControls }: Props<T>) {
   // `seen` is the draft this component last knew about. A different `value` is a new baseline.
   const [draft, setDraft] = useState({ seen: value, initial: value, history: [] as T[][] });
   if (draft.seen !== value) setDraft({ seen: value, initial: value, history: [] });
@@ -96,6 +96,7 @@ export function OutlineEditor<T extends OutlineEditorNode>({ value, onChange, on
       <button type="button" className={button} aria-label="Undo last move" title="Undo last move" aria-disabled={!draft.history.length} onClick={undo}><Undo2 className="size-5 rtl:-scale-x-100" aria-hidden="true" /></button>
       <button type="button" className={button} aria-label="Cancel" title="Cancel" onClick={() => { if (draft.history.length) emit(draft.initial, [], "Changes discarded."); onCancel(); }}><X className="size-5" aria-hidden="true" /></button>
     </div>
+    {current && selectedControls?.(current.node)}
     {broken && <StatusNotice tone="error">This outline has missing parents, loops or repeated sections, so it cannot be reordered. {value.length - tree.flat.length} of {value.length} entries are not shown.</StatusNotice>}
     <p role="status" className="text-xs text-fg-secondary">{message || (!value.length ? "No sections yet." : current ? "" : "Select a section to move it.")}</p>
     {rows(tree.roots)}

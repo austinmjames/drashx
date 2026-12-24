@@ -1,6 +1,11 @@
 "use client";
 
 import { ExportCreditsFields } from "./credits-fields";
+import { LayoutTemplates } from "./layout-templates";
+import { EditionRecords } from "./edition-records";
+import { BIBLIOGRAPHY_STYLES } from "@/lib/source-formatting";
+import type { LayoutTemplate, ProjectDocument } from "@/lib/project-tools";
+import type { RecordedEdition } from "@/lib/project-tools-server";
 import { SelectMenu } from "@/app/components/select-menu";
 import { ExportLanguageLayout } from "./language-layout-controls";
 import { BookLayoutPreview } from "./book-layout-preview";
@@ -10,7 +15,7 @@ import type { BookChoiceNode } from "@/app/projects/new/project-book-taxonomy";
 import { ExportArticleSelection } from "./article-selection";
 import type { ExportArticle } from "@/lib/export-article-selection";
 import { useEffect, useId, useRef, useState } from "react";
-import { ArrowDown, BookOpen, ChevronDown, Download, Eye, FileText, Languages, ListTree, PanelsTopLeft, Save, UsersRound, type LucideIcon } from "lucide-react";
+import { ArrowDown, BookOpen, ChevronDown, Download, Eye, FileText, Languages, LibraryBig, ListTree, PanelsTopLeft, Save, UsersRound, type LucideIcon } from "lucide-react";
 import { accountButtonClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
 import { HelpPopover } from "@/app/components/help-popover";
 import { showActionToast } from "@/app/components/action-toast";
@@ -31,7 +36,7 @@ const primary = `${accountButtonClass} disabled:opacity-55`;
 const keys = { title:"Title",subtitle:"Subtitle",edition:"Edition",year:"Year",copyrightHolder:"Copyright holder",isbn:"ISBN",rights:"Rights and acknowledgments" } as const;
 const fields = "grid min-w-0 gap-3 sm:grid-cols-2 2xl:grid-cols-3";
 const field = "grid min-w-0 content-start gap-1 text-sm font-medium";
-type Step = "books" | "articles" | "text" | "layout" | "contents" | "pages" | "credits";
+type Step = "editions" | "books" | "articles" | "text" | "layout" | "contents" | "pages" | "credits";
 const flagLabels = [
   ["commentary","Commentary and footnotes"], ["annotatedOnly","Only verses with commentary"],
   ["sidenotes","Sidenotes"], ["front","Front matter"], ["back","Back matter"],
@@ -62,14 +67,16 @@ function ExportSection({label, icon: Icon, detail, open, onToggle, children}:{
     </div>
   </section>;
 }
+export type ExportTools = { project:number; layouts:ProjectDocument<LayoutTemplate>|null; editions:RecordedEdition[]|null; canRecord:boolean };
 type Preview = { url?: string; filename?: string; count: number; warning?: string; notices: string[]; warnings: string[]; settings: string };
 
-export function ExportStudio({options, books, projectNumbering, taxonomy, coverage, readerNaming, canEdit, endpoint, articlePicker,creditCatalog,researchPicker=[],isOwner=true}: {
+export function ExportStudio({options, books, projectNumbering, taxonomy, coverage, readerNaming, canEdit, endpoint, articlePicker,creditCatalog,researchPicker=[],isOwner=true,tools=null}: {
   options:ExportOptions; books:(ExportBook & {slug:string})[]; projectNumbering:VerseNumbering;
-  taxonomy:BookChoiceNode[]; coverage:ExportBookCoverage|null; readerNaming:ReaderNaming; canEdit:boolean; endpoint:string; articlePicker?:{rows:ExportArticle[];referencesComplete:boolean}|null;creditCatalog?:CreditCatalog|null;researchPicker?:{key:string;title:string;kind:"map"|"timeline"}[];isOwner?:boolean;
+  taxonomy:BookChoiceNode[]; coverage:ExportBookCoverage|null; readerNaming:ReaderNaming; canEdit:boolean; endpoint:string; articlePicker?:{rows:ExportArticle[];referencesComplete:boolean}|null;creditCatalog?:CreditCatalog|null;researchPicker?:{key:string;title:string;kind:"map"|"timeline"}[];isOwner?:boolean;tools?:ExportTools|null;
 }) {
   const numberingId = useId();
   const [values,setValues] = useState(options);
+  const [editionCount,setEditionCount] = useState(tools?.editions?.length ?? 0);
   const [active, setActive] = useState<Step | null>("books");
   const selectedArticleCount = articlePicker?.rows.filter(article=>!values.excludedArticles?.includes(article.key)).length;
   const verseLayout = effectiveVerseLayout(values);
@@ -161,7 +168,7 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
       if (!controller.signal.aborted) setPending(undefined);
     }
   }
-  const backMatterCount = [values.contentsPage,values.referenceIndex,values.subjectTerms?.trim(),values.authorTerms?.trim()].filter(Boolean).length;
+  const backMatterCount = [values.contentsPage,values.referenceIndex,values.subjectTerms?.trim(),values.authorTerms?.trim(),values.bibliography].filter(Boolean).length;
   const show = (step: Step) => () => setActive(previous=>previous===step?null:step);
   return <div className="grid min-w-0 gap-6 xl:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
     <section aria-labelledby="export-settings" className="flex min-w-0 flex-col gap-4">
@@ -214,6 +221,7 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
           </div>
         </ExportSection>
         <ExportSection label="Book Layout" icon={PanelsTopLeft} open={active==="layout"} onToggle={show("layout")}>
+          {tools&&<LayoutTemplates project={tools.project} initial={tools.layouts} values={values} onApply={next=>{setValues(next);setMessage("");}}/>}
           <BookLayoutPreview original={values.original} translation={values.translation} commentary={values.commentary}
             front={values.front} back={values.back} appendix={values.back}
             sidenotes={values.commentary&&values.sidenotes} commentaryColumns={values.commentaryColumns}
@@ -269,6 +277,11 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
               </label>)}
           </div>
           <p className="text-xs text-fg-secondary">Indexes cover your commentary, articles and footnotes, not the Scripture text.</p>
+          {(tools||values.bibliography)&&<div className={field}><span>Bibliography</span>
+            <SelectMenu fullWidth label="Bibliography" value={values.bibliography??"none"} descriptionId={`${numberingId}-bibliography`}
+              options={[{value:"none",label:"None"},...BIBLIOGRAPHY_STYLES] as const} onChange={value=>set("bibliography",value==="none"?undefined:value)}/>
+            <span id={`${numberingId}-bibliography`} className="text-xs font-normal text-fg-secondary">Prints every source saved in Project tools.</span>
+          </div>}
           {([["subjectTerms","Subject index","Sabbath; Shabbat; שבת"],["authorTerms","Author index","Buber, Martin; Buber"]] as const).map(([key,label,example])=>
             <label key={key} className={field}>{label}
               <textarea className={input} dir="auto" rows={4} maxLength={8000} value={values[key]??""} aria-describedby={`${numberingId}-${key}`} onChange={e=>set(key,e.target.value||undefined)}/>
@@ -290,6 +303,9 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
             onRemove={index=>{setValues(before=>removeContributorCredit(before,index));setMessage("");}}
             restore={creditCatalog?.enabled&&canManageCredits&&!!values.creditExclusions?.length?()=>{setValues(before=>restoreContributorCredits({...before,creditExclusions:[]},creditCatalog));setMessage("");}:undefined}/>
         </ExportSection>
+        {tools?.editions&&<ExportSection label="Editions" icon={LibraryBig} detail={editionCount?`${editionCount} recorded`:undefined} open={active==="editions"} onToggle={show("editions")}>
+          <EditionRecords project={tools.project} initial={tools.editions} canRecord={tools.canRecord} values={values} onCount={setEditionCount}/>
+        </ExportSection>}
       </fieldset>
       {!validContent && <p role="status">Turn on at least one content option.</p>}
       {!validRange && <p role="status">{values.range==="project"?"Choose the books you want to export.":!book?"Choose a book to export.":"Enter a valid first and last chapter."}</p>}

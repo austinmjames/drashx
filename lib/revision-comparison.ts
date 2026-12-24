@@ -21,9 +21,13 @@ export const MAX_REVISION_GRAPHEMES = 3000;
 const segmenter = new Intl.Segmenter("und", { granularity: "grapheme" });
 const graphemes = (text: string): string[] => Array.from(segmenter.segment(text), s => s.segment);
 
-export function compareRevisions(before: unknown, after: unknown): RevisionComparison {
+// Whole words, each with the space after it, for people reading prose.
+const words = (text: string): string[] => text.match(/\S+\s*|\s+/gu) ?? [];
+
+// With unit "word", stats and the size limit count words instead of graphemes.
+export function compareRevisions(before: unknown, after: unknown, unit: "grapheme" | "word" = "grapheme"): RevisionComparison {
   if (typeof before !== "string" || typeof after !== "string") return { identical: false, segments: [], stats: { equal: 0, deleted: 0, inserted: 0 }, issues: [{ code: "invalid-input" }] };
-  const a = graphemes(before), b = graphemes(after);
+  const cut = unit === "word" ? words : graphemes, a = cut(before), b = cut(after);
   const stats = { equal: 0, deleted: 0, inserted: 0 };
   const segments: RevisionSegment[] = [];
   const issues: { code: RevisionIssueCode }[] = [];

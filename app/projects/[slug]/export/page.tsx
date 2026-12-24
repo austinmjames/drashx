@@ -13,12 +13,14 @@ import { notFound, redirect } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import type { Metadata } from "next";
+import type { SupabaseClient } from "@supabase/supabase-js";
 import { Skeleton } from "@/app/components/skeleton";
 import { loadExportArticlePicker, loadExportProject } from "@/lib/project-export-data";
 import { loadAccountShell } from "@/lib/account-shell";
 import { parseExportBookCoverage } from "@/lib/export-book-picker";
 import { defaultsForExport, parseExportOptions } from "@/lib/project-export-options";
-import { ExportStudio } from "./studio";
+import { listEditions, projectToolsAvailable, readProjectDocument } from "@/lib/project-tools-server";
+import { ExportStudio, type ExportTools } from "./studio";
 
 export const metadata: Metadata = { title:"PDF export · DrashX", robots:{index:false,follow:false} };
 
@@ -47,11 +49,12 @@ async function ProjectExport({params,searchParams}: {params: Promise<{slug: stri
      <Link href={`/projects/${slug}/export?mode=verses`} className="inline-flex min-h-11 items-center text-sm text-md-primary underline">Review credits and chapter-and-verse export</Link>
     </main>;
   }
-  const [account, coverageResponse, articlePicker,creditCatalog,researchPicker] = await Promise.all([
+  const [account, coverageResponse, articlePicker,creditCatalog,researchPicker,tools] = await Promise.all([
     loadAccountShell(), access.supabase.rpc("project_progress",{p_project_id:access.project.id}),
     loadExportArticlePicker(access.supabase,access.project.id,access.books).catch(()=>null),
     loadProjectCredits(access.supabase,access.project.id),
     loadResearchExportPicker(access.supabase,access.project.id),
+    loadExportTools(access.supabase,access.project.id,access.isAdmin),
   ]);
   const coverage = coverageResponse.error ? null : parseExportBookCoverage(coverageResponse.data);
   const defaults = defaultsForExport(access.project.title, access.legacyIds);
@@ -77,6 +80,12 @@ async function ProjectExport({params,searchParams}: {params: Promise<{slug: stri
     </div>
     {access.books.length ? <ExportStudio options={restoreContributorCredits(typeof saved==="string"?defaults:saved,creditCatalog)} books={access.books}
       coverage={coverage} readerNaming={account.readerNaming} projectNumbering={access.numbering} taxonomy={access.taxonomy}
-      articlePicker={articlePicker} researchPicker={researchPicker} creditCatalog={creditCatalog} isOwner={access.isOwner} canEdit={access.canEdit} endpoint={`/projects/${slug}/export/pdf`}/> : <p>No books are available to export yet.</p>}
+      articlePicker={articlePicker} researchPicker={researchPicker} tools={tools} creditCatalog={creditCatalog} isOwner={access.isOwner} canEdit={access.canEdit} endpoint={`/projects/${slug}/export/pdf`}/> : <p>No books are available to export yet.</p>}
   </main>;
+}
+
+async function loadExportTools(db: SupabaseClient, project: number, canRecord: boolean): Promise<ExportTools | null> {
+  if (!await projectToolsAvailable(db, project)) return null;
+  const [layouts, editions] = await Promise.all([readProjectDocument(db, project, "layouts"), listEditions(db, project)]);
+  return { project, layouts, editions, canRecord };
 }

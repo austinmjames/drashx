@@ -2,6 +2,21 @@
 
 Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [ROADMAP.md](ROADMAP.md) and the linked milestone specs. This log separates production releases from work that still needs a release or follow-up. Add entries newest first, with PR links, what changed, and how it was verified. Do not include private deployment credentials or user data.
 
+## December 24, 2026
+
+### Local candidate, awaiting review
+Branch `claude/keen-planck-6cfb80`. No pull request yet, and nothing here is applied to the hosted database.
+
+- Added Project tools: sources with author-date or numbered citations, a manuscript outline, glossary, style guide, word alignment, translation checks, chapter approvals, and version history with restore. Export can print a bibliography, reuse saved layout templates, and keep a permanent record of each edition's title and copyright details. Off by default. Needs `20261224211000_project_tools.sql`, then `private.project_tool_controls.enabled` set to true. (#153, #156, #157, #159, #160, #166, #183, #184, #185, #186, #187, #188, #199, #201)
+- Export can add a contents page and Scripture, subject and author indexes, and download Word and EPUB files. Print problems are listed before you download. (#193, #195, #196, #197, #198, #200)
+- Project maps use one zoomable world map with draggable pins, Fit all, and optional names on the map. On-map names need `20261224210000_project_map_labels.sql`. (#492, #493, #494)
+- If the policy check fails to load, Try again now retries in place and keeps the page you were going to. (#588)
+- Added planned map work to the roadmap: automatic travel paths (#084) and more map types (#102).
+
+Verification: full test suite, local schema and access tests, production build, and synthetic screens at 320, 390, 768 and 1280px in Light, Dark and Sepia. Hosted checks with real accounts are still open.
+
+Still open: citations are copied into notes by hand, not inserted by the editor, and approvals cover chapters, not single verses (#156, #160).
+
 ## December 23, 2026
 
 ### Local candidate, awaiting review
