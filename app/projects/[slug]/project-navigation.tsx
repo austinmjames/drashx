@@ -1,4 +1,5 @@
 "use client";
+import {semanticIcons, projectDestinationIcons} from "@/app/components/semantic-icons";
 import {ProfileAvatar} from "@/app/components/profile-avatar";
 import {parseAvatarSelection,type AvatarSelection} from "@/lib/avatar-selection";
 import {defaultAvatar} from "@/lib/avatar-options";
@@ -10,23 +11,20 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { ProjectContextControl, useWorkspaceProject } from "@/app/components/workspace-project-context";
 import type { ReaderProject } from "@/lib/project-passage";
 import {
-  Files, FolderOpen, Library, Lock, MessageSquareCheck,
-  Settings, SquarePen, UserRound, type LucideIcon,
+  Lock,
 } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { SidebarEdgeToggle } from "@/app/components/sidebar-edge-toggle";
 import { MobileWorkspaceNavigation } from "@/app/components/mobile-workspace-navigation";
 import { GuardedWorkspaceLink } from "@/app/components/guarded-workspace-link";
-import { projectNavigationGroups, type ProjectDestinationId } from "@/lib/project-navigation";
+import { projectNavigationGroups } from "@/lib/project-navigation";
 
 type RailTooltip = { label: string; top: number; left?: number; right?: number };
 
 const tileBase = "group relative inline-flex w-full min-w-0 items-center rounded-xl font-normal leading-tight text-fg-secondary focus-visible:outline-2 focus-visible:outline-focus-ring";
-const active = " hover:bg-md-surface-high aria-[current=page]:bg-md-secondary-container";
-const icons: Record<ProjectDestinationId,LucideIcon> = {
-  reader:SquarePen, articles:Files, research:Library, review:MessageSquareCheck, overview:FolderOpen,
-};
+const active = " hover:bg-md-surface-high aria-[current=page]:bg-md-surface-high aria-[current=page]:text-fg-primary aria-[current=page]:ring-1 aria-[current=page]:ring-border-subtle";
+const icons=projectDestinationIcons;
 
 export function ProjectNavigation({ projects, resumeSlug, resumeHref, storageKey, ownerPublicHref,ownerAvatar, initialPath, reviewAttention, communityAttention, invitationCount=0 }: {
   projects: readonly ReaderProject[]; resumeSlug:string|null; resumeHref:string|null; storageKey:string; ownerPublicHref:string|null; ownerAvatar?:AvatarSelection|null; initialPath:string; reviewAttention:number|null; communityAttention?:number|null; invitationCount?:number;
@@ -92,8 +90,8 @@ export function ProjectNavigation({ projects, resumeSlug, resumeHref, storageKey
           const Icon=icons[destination.id];
           const content=<>
             <span data-review-icon={destination.id==="review"?"":undefined}
-              className="relative inline-flex size-5 shrink-0 items-center justify-center [--review-badge-keyline:var(--md-sys-color-surface-container)] group-hover:[--review-badge-keyline:var(--md-sys-color-surface-high)] group-aria-[current=page]:[--review-badge-keyline:var(--md-sys-color-secondary-container)]">
-              <Icon className="size-5 shrink-0" aria-hidden="true"/>
+              className="relative inline-flex size-5 shrink-0 items-center justify-center [--review-badge-keyline:var(--md-sys-color-surface-container)] group-hover:[--review-badge-keyline:var(--md-sys-color-surface-high)] group-aria-[current=page]:[--review-badge-keyline:var(--md-sys-color-surface-high)]">
+              <Icon strokeWidth={1.75} className="size-5 shrink-0" aria-hidden="true"/>
               {iconsOnly&&<ReviewCountBadge count={destination.badge} overIcon/>}
             </span>
             {iconsOnly?<span className={text}>{destination.label}</span>:<span className="inline-flex min-w-0 items-center justify-start gap-1"><span className={text}>{destination.label}</span><ReviewCountBadge count={destination.badge}/></span>}
@@ -109,11 +107,11 @@ export function ProjectNavigation({ projects, resumeSlug, resumeHref, storageKey
           </li>;
         })}
         <li className="min-w-0" {...tooltipEvents("Profile")}>
-          <GuardedWorkspaceLink href="/profile/view" prefetch={false} aria-current={pathname.startsWith("/profile")||pathname===ownerPublicHref?"page":undefined} className={tile+active} onNavigate={()=>setTooltip(null)}>{ownerAvatar?<ProfileAvatar style={visibleOwnerAvatar} className="size-5"/>:<UserRound className="size-5" aria-hidden="true"/>}<span className={text}>Profile</span></GuardedWorkspaceLink>
+          <GuardedWorkspaceLink href="/profile/view" prefetch={false} aria-current={pathname.startsWith("/profile")||pathname===ownerPublicHref?"page":undefined} className={tile+active} onNavigate={()=>setTooltip(null)}>{ownerAvatar?<ProfileAvatar style={visibleOwnerAvatar} className="size-5"/>:<semanticIcons.profile className="size-5" aria-hidden="true"/>}<span className={text}>Profile</span></GuardedWorkspaceLink>
         </li>
 
       </ul>
-      <div className="mt-auto shrink-0 border-t border-border-subtle pt-1" {...tooltipEvents("Settings")}><GuardedWorkspaceLink href="/settings" prefetch={false} aria-current={pathname.startsWith("/settings")?"page":undefined} className={tile+active} onNavigate={()=>setTooltip(null)}><Settings className="size-5" aria-hidden="true"/><span className={text}>Settings</span></GuardedWorkspaceLink></div>
+      <div className="mt-auto shrink-0 border-t border-border-subtle pt-1" {...tooltipEvents("Settings")}><GuardedWorkspaceLink href="/settings" prefetch={false} aria-current={pathname.startsWith("/settings")?"page":undefined} className={tile+active} onNavigate={()=>setTooltip(null)}><semanticIcons.settings className="size-5" aria-hidden="true"/><span className={text}>Settings</span></GuardedWorkspaceLink></div>
     </nav>;
   }
 

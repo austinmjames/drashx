@@ -1,7 +1,8 @@
 "use client";
 
+import {semanticIcons} from "@/app/components/semantic-icons";
 import { usePathname } from "next/navigation";
-import { BookOpen, FolderOpen, LibraryBig, LogIn, Settings2, UserRound } from "lucide-react";
+import { LogIn } from "lucide-react";
 import { useState, useSyncExternalStore } from "react";
 import { GuardedWorkspaceLink } from "./guarded-workspace-link";
 import { SidebarEdgeToggle } from "./sidebar-edge-toggle";
@@ -24,7 +25,7 @@ export function showGlobalNavigation(pathname: string, projectSlugs: readonly st
   return pathname !== "/" && !(slug && projectSlugs.includes(slug));
 }
 
-const tileBase = "inline-flex min-w-11 w-full items-center rounded-xl font-medium leading-tight text-fg-secondary hover:bg-md-surface-high aria-[current=page]:bg-md-secondary-container focus-visible:outline-2 focus-visible:outline-focus-ring";
+const tileBase = "inline-flex min-w-11 w-full items-center rounded-xl font-medium leading-tight text-fg-secondary hover:bg-md-surface-high aria-[current=page]:bg-md-surface-high aria-[current=page]:text-fg-primary aria-[current=page]:ring-1 aria-[current=page]:ring-border-subtle focus-visible:outline-2 focus-visible:outline-focus-ring";
 
 export function GlobalNavigationPlaceholder() {
   const pathname = usePathname() ?? "/";
@@ -47,11 +48,11 @@ export function GlobalNavigationClient({ account, projectSlugs, initialPath }: {
   if (!showGlobalNavigation(pathname, projectSlugs)) return <GuestMobileWorkspaceNavigation pathname={pathname}/>;
 
   const destinations = [
-    { label: "Read", href: account.signedIn ? "/" : "/read", icon: BookOpen, current: pathname.startsWith("/read") },
-    { label: "Library", href: "/library", icon: LibraryBig, current: isLibraryPath(pathname) },
-    ...(account.signedIn ? [{ label: "Projects", href: "/projects", icon: FolderOpen, current: pathname.startsWith("/projects") }] : []),
-    ...(account.signedIn ? [{label:"Profile",href:"/profile/view",icon:UserRound,current:pathname.startsWith("/profile")||pathname===account.ownerPublicHref}] : []),
-    { label: "Settings", href: "/settings", icon: Settings2, current: pathname.startsWith("/settings") },
+    { label: "Read", href: account.signedIn ? "/" : "/read", icon: semanticIcons.books, current: pathname.startsWith("/read") },
+    { label: "Library", href: "/library", icon: semanticIcons.library, current: isLibraryPath(pathname) },
+    ...(account.signedIn ? [{ label: "Projects", href: "/projects", icon: semanticIcons.project, current: pathname.startsWith("/projects") }] : []),
+    ...(account.signedIn ? [{label:"Profile",href:"/profile/view",icon:semanticIcons.profile,current:pathname.startsWith("/profile")||pathname===account.ownerPublicHref}] : []),
+    { label: "Settings", href: "/settings", icon: semanticIcons.settings, current: pathname.startsWith("/settings") },
   ];
 
   function links(mobile: boolean) {
@@ -61,7 +62,7 @@ export function GlobalNavigationClient({ account, projectSlugs, initialPath }: {
       <ul className={mobile ? "grid min-w-0 grid-cols-4 gap-1" : "grid min-w-0 gap-1"}>
         {destinations.map(({label,href,icon:Icon,current})=><li key={label} className="min-w-0">
           <GuardedWorkspaceLink href={href} prefetch={false} aria-current={current?"page":undefined} title={iconsOnly?label:undefined} className={tile}>
-            <Icon className="size-5 shrink-0" aria-hidden="true"/><span className={iconsOnly?"sr-only":"dx-nav-label"}>{label}</span>
+            <Icon strokeWidth={1.75} className="size-5 shrink-0" aria-hidden="true"/><span className={iconsOnly?"sr-only":"dx-nav-label"}>{label}</span>
           </GuardedWorkspaceLink>
         </li>)}
         {!account.signedIn&&<li className="min-w-0"><GuardedWorkspaceLink href="/login" prefetch={false} aria-current={pathname==="/login"?"page":undefined} title={iconsOnly?"Log in":undefined} className={tile}>

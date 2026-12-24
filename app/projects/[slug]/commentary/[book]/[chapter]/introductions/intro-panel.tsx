@@ -1,10 +1,11 @@
 "use client";
 
 
+import {semanticIcons} from "@/app/components/semantic-icons";
 import { AddActionLink } from "@/app/components/action-button";
 
 import Link from "next/link";
-import { ArrowDown, ArrowUp, Ellipsis, FilePlus2, Pencil, Trash2 } from "lucide-react";
+import { ArrowDown, ArrowUp, Ellipsis, Pencil, Trash2 } from "lucide-react";
 import { useEffect, useId, useRef, useState, useTransition, type KeyboardEvent, type MouseEvent } from "react";
 import { useRouter } from "next/navigation";
 import { useActionConfirmation } from "@/app/components/action-confirmation";
@@ -137,7 +138,7 @@ export function IntroPanel({ tabs, current, onSelect, onNavigate, canEdit, move,
       {tab.entries.map(group=><section key={group.key} className="grid min-w-0 gap-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h3 className="font-semibold">{group.title}</h3>
-          {canEdit&&<AddActionLink href={group.add} onNavigate={onNavigate} label="Add article" icon={FilePlus2}/>}
+          {canEdit&&<AddActionLink href={group.add} onNavigate={onNavigate} label="Add article" icon={semanticIcons.addArticle}/>}
         </div>
         {group.articles.length===0?<p className="text-sm text-fg-secondary">No articles yet.</p>:
           <ol className="grid gap-1">

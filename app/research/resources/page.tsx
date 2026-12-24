@@ -1,9 +1,10 @@
+import {semanticIcons} from "@/app/components/semantic-icons";
 import {ActiveProjectResearchLinks} from "@/app/components/project-research-links";
 import type {Metadata} from "next";
 import {Suspense} from "react";
 import {loadDailyVerseReligion} from "@/lib/daily-verse-preference";
 import Link from "next/link";
-import {ChevronRight,Download,Hash,LibraryBig,Map,MapPin} from "lucide-react";
+import {ChevronRight,Download,Hash,Map,MapPin} from "lucide-react";
 import {DailyVerseResourceRow} from "./daily-verse-resource";
 import {InformationPageHeading} from "@/app/components/information-page-heading";
 
@@ -26,15 +27,13 @@ async function DailyVerseResource(){
 }
 export default function ResourcesPage(){
  return <main className="mx-auto flex w-full min-w-0 max-w-3xl flex-1 flex-col gap-4 px-4 py-5 sm:px-6">
-  <InformationPageHeading title="Resources" icon={<LibraryBig/>} back={{href:"/library",label:"Back to Library"}}>
-   <p className="text-sm text-fg-secondary">Explore public reference tools without switching projects. Choose Resources in the main search to find a specific item.</p>
-  </InformationPageHeading>
+  <InformationPageHeading title="Resources" icon={<semanticIcons.resources/>} back={{href:"/library",label:"Back to Library"}}/>
   <Suspense fallback={null}><ActiveProjectResearchLinks/></Suspense>
   {groups.map(group=><section key={group.title} aria-label={group.title} className="grid min-w-0 gap-2">
    <h2 className="text-sm font-medium text-fg-secondary">{group.title}</h2>
    <ul className="divide-y divide-border-subtle rounded-2xl bg-md-surface-container p-1">
     {group.items.map(({href,label,detail,Icon})=>{const contents=<>
-     <Icon aria-hidden="true" className="size-5 shrink-0 text-fg-secondary"/>
+     <Icon strokeWidth={1.75} aria-hidden="true" className="size-5 shrink-0 text-fg-secondary"/>
      <span className="grid min-w-0 flex-1 gap-0.5"><span className="font-medium">{label}</span><span className="text-xs text-fg-secondary">{detail}</span></span>
      <ChevronRight aria-hidden="true" className="size-4 shrink-0 text-fg-secondary rtl:rotate-180"/>
     </>;return <li key={href}>{href.startsWith("/offline/")?<a href={href} className={row}>{contents}</a>:<Link href={href} prefetch={false} className={row}>{contents}</Link>}</li>})}

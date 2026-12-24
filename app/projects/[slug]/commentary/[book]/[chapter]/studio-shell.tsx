@@ -1,12 +1,13 @@
 "use client";
 
+import {semanticIcons} from "@/app/components/semantic-icons";
 import { actionButtonClass } from "@/app/components/action-button";
 import type { ProjectTranslationEditingStatus } from "@/lib/catalog-rights";
 import type { ReaderProject } from "@/lib/project-passage";
 import { StudioProjectTitle, StudioProjectSwitcher } from "@/app/components/studio-project-title";
 import { PageBackChevron, pageBackControlClass } from "@/app/components/page-back-link";
 
-import { ChevronLeft, ChevronRight, FilePenLine, Files, FolderPlus } from "lucide-react";
+import { ChevronLeft, ChevronRight, FilePenLine, FolderPlus } from "lucide-react";
 import Link from "next/link";
 import { GuardedWorkspaceLink, useWorkspaceNavigation } from "@/app/components/guarded-workspace-link";
 import { Link2 } from "lucide-react";
@@ -297,7 +298,7 @@ export function ChapterArticleActions({ chapter, label }: { chapter: string; lab
     className={actionButtonClass("quiet",true)+" ms-auto"} onClick={async event=>{
       const trigger=event.currentTarget;
       if(await confirmWorkspaceNavigation(document,trigger))open(chapter,"chapter");
-    }}><Files aria-hidden="true" className="size-5" strokeWidth={1.75}/></button>;
+    }}><semanticIcons.articles aria-hidden="true" className="size-5" strokeWidth={1.75}/></button>;
 }
 
 export function VerseCard({ passage, marked, children, displayLabel, permalink, resumeAnchor, coverage, commentaryCount=0, translated=false }: { coverage?:ReaderCoveragePrefs; commentaryCount?:number; translated?:boolean; resumeAnchor?: string; passage: ReaderSelection; displayLabel?: string; permalink?: string; marked: boolean; children: ReactNode }) {
