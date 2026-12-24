@@ -14,9 +14,9 @@ if (!executablePath) throw new Error("Set CHROMIUM_PATH.");
 const root = resolve(import.meta.dirname, "../..");
 const shots = process.argv[2];
 const out = mkdtempSync(join(tmpdir(), "outline-editor-"));
-await build({ entryPoints: [join(root, "scripts/harness/outline-editor-entry.tsx")], bundle: true, outfile: join(out, "app.js"), jsx: "automatic", tsconfig: join(root, "tsconfig.json"), define: { "process.env.NODE_ENV": '"production"' }, logLevel: "warning" });
+await build({ entryPoints: [join(root, "scripts/harness/outline-editor-entry.tsx")], bundle: true, outfile: join(out, "app.js"), jsx: "automatic", tsconfig: join(root, "tsconfig.json"), define: { "process.env.NODE_ENV": '"production"', "process.env": "{}" }, logLevel: "warning" });
 const compiler = await compile(readFileSync(join(root, "app/globals.css"), "utf8"), { base: join(root, "app"), onDependency() {} });
-const scanner = new Scanner({ sources: [{ base: join(root, "app/components"), pattern: "outline-editor.tsx", negated: false }, { base: join(root, "scripts/harness"), pattern: "outline-editor-entry.tsx", negated: false }] });
+const scanner = new Scanner({ sources: [{ base: join(root, "app/components"), pattern: "*.{ts,tsx}", negated: false }, { base: join(root, "scripts/harness"), pattern: "outline-editor-entry.tsx", negated: false }] });
 writeFileSync(join(out, "app.css"), compiler.build(scanner.scan()));
 writeFileSync(join(out, "index.html"), '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="app.css"><body class="bg-canvas text-fg-primary"><div id="root"></div><script src="app.js"></script></body></html>');
 

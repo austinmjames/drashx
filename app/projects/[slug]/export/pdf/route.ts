@@ -10,6 +10,9 @@ import { hasPrintableChapter, parseExportOptions } from "@/lib/project-export-op
 import { sectionsForPrint } from "@/lib/project-export-content";
 import { exportOutline } from "@/lib/export-outline";
 import { describePreflight, exportPreflight, selectedBookIds } from "@/lib/export-preflight";
+import { withBookApparatus } from "@/lib/book-apparatus";
+import { composeProjectEpub } from "@/lib/epub-export";
+import { composeProjectWord } from "@/lib/word-export";
 import { composeProjectPdf, ExportCapacityError } from "@/lib/project-export-pdf";
 
 export const maxDuration = 60;
@@ -26,8 +29,8 @@ export async function POST(request: Request, {params}: {params: Promise<{slug: s
   }
   let body: {intent?: unknown; options?: unknown};
   try {
-    body = await readSmallJson(request,48000) as typeof body;
-    if (!body || typeof body !== "object" || !["save","preview","outline"].includes(String(body.intent))) throw new Error();
+    body = await readSmallJson(request,96000) as typeof body;
+    if (!body || typeof body !== "object" || !["save","preview","outline","docx","epub"].includes(String(body.intent))) throw new Error();
   } catch (error) {
     if (error instanceof RequestBodyTooLarge) return reply({error:"Export settings are too large."},413);
     return reply({error:"Choose valid export settings."},400);
@@ -81,10 +84,22 @@ export async function POST(request: Request, {params}: {params: Promise<{slug: s
       if(typeof latest==="string")return reply({error:latest},409);
       options=latest;
     }
-    const result = await composeProjectPdf(sectionsForPrint(project,options),options,true);
+    const file = slug.replace(/[^a-z0-9-]/giu,"").slice(0,120) || "drashx";
+    if (body.intent === "docx" || body.intent === "epub") {
+      // Reflowable files have no facing pages, so each verse keeps its languages together.
+      const flowing = {...options, verseLayout:undefined, verseColumns:1 as const};
+      const sections = withBookApparatus(sectionsForPrint(project,flowing),options);
+      const book = body.intent === "docx" ? await composeProjectWord(sections,options,project.title) : composeProjectEpub(sections,options,project.title);
+      if(project.researchAppendices?.length&&!await researchAppendicesUnchanged(access.supabase,access.project.id,project.researchAppendices))return reply({error:"A selected research artifact changed during export. Try again."},409);
+      if (book.byteLength > 4_250_000) return reply({error:"This file is too large for one download. Export a smaller range."},413);
+      return new Response(new Uint8Array(book),{headers:{
+        ...privateHeaders, "Content-Type":body.intent === "docx" ? "application/vnd.openxmlformats-officedocument.wordprocessingml.document" : "application/epub+zip",
+        "Content-Disposition":`attachment; filename="${file}.${body.intent}"`,
+      }});
+    }
+    const result = await composeProjectPdf(withBookApparatus(sectionsForPrint(project,options),options),options,true);
     if(project.researchAppendices?.length&&!await researchAppendicesUnchanged(access.supabase,access.project.id,project.researchAppendices))return reply({error:"A selected research artifact changed during preview. Build the preview again."},409);
     if (!result.pdf) return reply({pageCount:result.pageCount,warning:result.warning,notices:project.notices,warnings:advice.warnings});
-    const file = slug.replace(/[^a-z0-9-]/giu,"").slice(0,120) || "drashx";
     if (result.pdf.byteLength > 4_250_000) return reply({error:"The PDF is too large for one download. Export a smaller range.",pageCount:result.pageCount},413);
     return new Response(new Uint8Array(result.pdf),{headers:{
       ...privateHeaders, "Content-Type":"application/pdf", "Content-Disposition":`inline; filename="${file}-${result.warning ? "print" : "kdp"}.pdf"`,
@@ -96,6 +111,6 @@ export async function POST(request: Request, {params}: {params: Promise<{slug: s
   } catch(error) {
     if (error instanceof ExportCapacityError) return reply({error:error.message},429);
     if (error instanceof Error && /^(?:A selected research artifact|A book page reference|A selected book page|A paragraph or its footnotes|This export is more than|The preview could not)/.test(error.message)) return reply({error:error.message},422);
-    return reply({error:"The PDF could not be built. Try a smaller range or try again later."},500);
+    return reply({error:"The export could not be built. Try a smaller range or try again later."},500);
   }
 }

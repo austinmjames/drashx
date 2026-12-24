@@ -17,6 +17,13 @@ const ILLEGAL = /[^\t\n\r\u0020-\ud7ff\ue000-\ufffd\u{10000}-\u{10ffff}]/gu;
 const ENTITIES: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" };
 const escapeXml = (value: string) => value.replace(/[&<>"]/g, c => ENTITIES[c]);
 
+const DRAWING = "http://schemas.openxmlformats.org/drawingml/2006";
+// `rImage{id}` is the relationship the packager writes for this picture.
+function picture({ id, widthEmu, heightEmu, alt }: { id: number; widthEmu: number; heightEmu: number; alt: string }) {
+  const size = `cx="${Math.round(widthEmu)}" cy="${Math.round(heightEmu)}"`;
+  return `<w:r><w:drawing><wp:inline xmlns:wp="${DRAWING}/wordprocessingDrawing" distT="0" distB="0" distL="0" distR="0"><wp:extent ${size}/><wp:docPr id="${id}" name="Picture ${id}" descr="${escapeXml(alt)}"/><a:graphic xmlns:a="${DRAWING}/main"><a:graphicData uri="${DRAWING}/picture"><pic:pic xmlns:pic="${DRAWING}/picture"><pic:nvPicPr><pic:cNvPr id="${id}" name="Picture ${id}"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" r:embed="rImage${id}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext ${size}/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>`;
+}
+
 export function writeWordDocumentXml(paragraphs: readonly WordParagraph[]): WordDocumentXml {
   const lists: WordListInstance[] = [];
   const numIds = new Map<number, number>();
@@ -40,6 +47,8 @@ export function writeWordDocumentXml(paragraphs: readonly WordParagraph[]): Word
 
   const run = (value: WordRun) => {
     if ("break" in value) return "<w:r><w:br/></w:r>";
+    if ("note" in value) return `<w:r><w:rPr><w:rStyle w:val="FootnoteReference"/></w:rPr><w:footnoteReference w:id="${value.note}"/></w:r>`;
+    if ("image" in value) return picture(value.image);
     const body = content(value.text);
     if (!body) return "";
     // Element order follows CT_RPr. bCs/iCs apply bold and italic to right-to-left (complex) text.

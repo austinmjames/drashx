@@ -12,6 +12,8 @@ export type ExportBook = { id: number; title: string; osis?: string; chapterCoun
 export const EXPORT_FIELDS = ["title", "subtitle", "author", "translator", "edition", "publisher", "year", "copyrightHolder", "isbn", "rights"] as const;
 export type ExportFields = Record<typeof EXPORT_FIELDS[number], string>;
 
+export const MAX_INDEX_TEXT = 8000;
+
 export const VERSE_LAYOUTS = [
   {value:"stacked",label:"Stacked on each page"},
   {value:"parallel",label:"Side by side on each page"},
@@ -45,6 +47,11 @@ export type ExportOptions = {
   // Exclusions keep newly created articles selected, even with a saved preset.
   excludedArticles?: string[];
   researchArtifacts?: string[];
+  contentsPage?: boolean;
+  referenceIndex?: boolean;
+  // One index term per line; alternate spellings follow after semicolons.
+  subjectTerms?: string;
+  authorTerms?: string;
   fields: ExportFields;
   // Absent means older settings. An explicit empty list clears inherited credits.
   credits?: ExportCredit[];
@@ -104,6 +111,8 @@ export function parseExportOptions(value: unknown, books: ExportBook[], restorin
   const research=input.researchArtifacts;
   if(research!==undefined&&(!Array.isArray(research)||research.length>40||research.some(x=>typeof x!=="string"||!(/^(map|timeline):[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/u).test(x))))return "Choose a valid set of research maps and timelines.";
   const researchArtifacts=Array.isArray(research)?[...new Set(research as string[])]:undefined;
+  if (["contentsPage","referenceIndex"].some(key => input[key] !== undefined && typeof input[key] !== "boolean")) return "Choose valid contents and index options.";
+  if (["subjectTerms","authorTerms"].some(key => input[key] !== undefined && (typeof input[key] !== "string" || (input[key] as string).length > MAX_INDEX_TEXT))) return "Shorten the index terms.";
   const credits = input.credits === undefined ? undefined : parseExportCredits(input.credits);
   if (credits === null) return "Enter a name and role for each credit, or remove the unfinished row.";
   const exclusions=input.creditExclusions;
@@ -126,6 +135,10 @@ export function parseExportOptions(value: unknown, books: ExportBook[], restorin
     sidenotes: input.commentary === true && input.sidenotes === true, front: input.front as boolean, back: input.back as boolean,
     ...(excludedArticles?.length ? {excludedArticles} : {}),
     ...(researchArtifacts?.length?{researchArtifacts}:{}),
+    ...(input.contentsPage === true ? {contentsPage:true} : {}),
+    ...(input.referenceIndex === true ? {referenceIndex:true} : {}),
+    ...(typeof input.subjectTerms === "string" && input.subjectTerms.trim() ? {subjectTerms:input.subjectTerms.trim()} : {}),
+    ...(typeof input.authorTerms === "string" && input.authorTerms.trim() ? {authorTerms:input.authorTerms.trim()} : {}),
     ...(credits && { credits }),
     ...(creditExclusions && {creditExclusions}),
     fields: Object.fromEntries(EXPORT_FIELDS.map(key => [key, (meta[key] as string).trim()])) as ExportFields,

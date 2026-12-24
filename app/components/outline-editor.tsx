@@ -2,14 +2,16 @@
 // Claude (#159): controlled manuscript outline editor over buildOutline / moveOutlineNode. The
 // caller owns the draft (`value`) and receives each new draft through `onChange`. It saves nothing.
 
-import { ArrowDown, ArrowUp, ChevronDown, ChevronRight, IndentDecrease, IndentIncrease, Undo2 } from "lucide-react";
+import { ArrowDown, ArrowUp, ChevronDown, ChevronRight, IndentDecrease, IndentIncrease, Undo2, X } from "lucide-react";
 import { useState } from "react";
+import { actionButtonClass } from "./action-button";
+import { StatusNotice } from "./status-notice";
 import { applyOutlineAction, type OutlineAction } from "@/lib/outline-actions";
 import { buildOutline, type OutlineNode, type OutlinePlaced } from "@/lib/outline-tree";
 
 export type OutlineEditorNode = OutlineNode & { title: string };
 
-const button = "inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full text-sm font-medium hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring aria-disabled:cursor-default aria-disabled:opacity-40";
+const button = `${actionButtonClass("quiet", true)} aria-disabled:cursor-default aria-disabled:opacity-40`;
 const MOVES: { action: OutlineAction; label: string; done: string; Icon: typeof ArrowUp; flip?: boolean }[] = [
   { action: "up", label: "Move up", done: "moved up", Icon: ArrowUp },
   { action: "down", label: "Move down", done: "moved down", Icon: ArrowDown },
@@ -92,9 +94,9 @@ export function OutlineEditor<T extends OutlineEditorNode>({ value, onChange, on
       </button>)}
       <span className="flex-1" />
       <button type="button" className={button} aria-label="Undo last move" title="Undo last move" aria-disabled={!draft.history.length} onClick={undo}><Undo2 className="size-5 rtl:-scale-x-100" aria-hidden="true" /></button>
-      <button type="button" className={`${button} px-3`} onClick={() => { if (draft.history.length) emit(draft.initial, [], "Changes discarded."); onCancel(); }}>Cancel</button>
+      <button type="button" className={button} aria-label="Cancel" title="Cancel" onClick={() => { if (draft.history.length) emit(draft.initial, [], "Changes discarded."); onCancel(); }}><X className="size-5" aria-hidden="true" /></button>
     </div>
-    {broken && <p role="alert" className="text-sm font-medium">This outline has missing parents, loops or repeated sections, so it cannot be reordered. {value.length - tree.flat.length} of {value.length} entries are not shown.</p>}
+    {broken && <StatusNotice tone="error">This outline has missing parents, loops or repeated sections, so it cannot be reordered. {value.length - tree.flat.length} of {value.length} entries are not shown.</StatusNotice>}
     <p role="status" className="text-xs text-fg-secondary">{message || (!value.length ? "No sections yet." : current ? "" : "Select a section to move it.")}</p>
     {rows(tree.roots)}
   </section>;

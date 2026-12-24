@@ -10,7 +10,7 @@ import type { BookChoiceNode } from "@/app/projects/new/project-book-taxonomy";
 import { ExportArticleSelection } from "./article-selection";
 import type { ExportArticle } from "@/lib/export-article-selection";
 import { useEffect, useId, useRef, useState } from "react";
-import { ArrowDown, BookOpen, ChevronDown, Download, Eye, FileText, Languages, PanelsTopLeft, Save, UsersRound, type LucideIcon } from "lucide-react";
+import { ArrowDown, BookOpen, ChevronDown, Download, Eye, FileText, Languages, ListTree, PanelsTopLeft, Save, UsersRound, type LucideIcon } from "lucide-react";
 import { accountButtonClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
 import { HelpPopover } from "@/app/components/help-popover";
 import { showActionToast } from "@/app/components/action-toast";
@@ -31,7 +31,7 @@ const primary = `${accountButtonClass} disabled:opacity-55`;
 const keys = { title:"Title",subtitle:"Subtitle",edition:"Edition",year:"Year",copyrightHolder:"Copyright holder",isbn:"ISBN",rights:"Rights and acknowledgments" } as const;
 const fields = "grid min-w-0 gap-3 sm:grid-cols-2 2xl:grid-cols-3";
 const field = "grid min-w-0 content-start gap-1 text-sm font-medium";
-type Step = "books" | "articles" | "text" | "layout" | "pages" | "credits";
+type Step = "books" | "articles" | "text" | "layout" | "contents" | "pages" | "credits";
 const flagLabels = [
   ["commentary","Commentary and footnotes"], ["annotatedOnly","Only verses with commentary"],
   ["sidenotes","Sidenotes"], ["front","Front matter"], ["back","Back matter"],
@@ -80,7 +80,7 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
   const printCreditsReady=validCredits&&!pendingCredit&&!creditCatalog?.unavailable;
   const canManageCredits=!(creditCatalog?.enabled||credits.some(c=>c.contributorId))||isOwner;
   const [preview,setPreview] = useState<Preview>();
-  const [pending,setPending] = useState<"save"|"preview">();
+  const [pending,setPending] = useState<"save"|"preview"|"docx"|"epub">();
   const [message,setMessage] = useState("");
   const previewHeading = useRef<HTMLHeadingElement>(null);
   const urlRef = useRef<string|undefined>(undefined);
@@ -105,6 +105,29 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
     setValues(before => ({...before,[key]:value}));
     setMessage("");
   };
+  // Word and EPUB use the same authorized content; the response is a file, not a preview.
+  async function download(format: "docx"|"epub") {
+    if (!validContent || !validRange || !printCreditsReady || requestRef.current) return;
+    const controller = new AbortController();
+    requestRef.current = controller;
+    setPending(format); setMessage("");
+    try {
+      const response = await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({intent:format,options:values}),signal:controller.signal});
+      if (!response.ok) { setMessage((await response.json()).error || "The file could not be built."); return; }
+      const url = URL.createObjectURL(await response.blob());
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = /filename="([a-z0-9-]+\.(?:docx|epub))"/i.exec(response.headers.get("Content-Disposition") ?? "")?.[1] ?? `drashx.${format}`;
+      link.click();
+      setTimeout(()=>URL.revokeObjectURL(url),60_000);
+      showActionToast(format==="docx"?"Word file ready.":"EPUB file ready.");
+    } catch (error) {
+      if (!(error instanceof Error && error.name === "AbortError")) setMessage("The file did not finish. Try again.");
+    } finally {
+      if (requestRef.current === controller) requestRef.current = undefined;
+      if (!controller.signal.aborted) setPending(undefined);
+    }
+  }
   async function request(intent: "save"|"preview") {
     if (!validContent || !validRange || !validCredits || creditCatalog?.unavailable || intent==="preview"&&!printCreditsReady || requestRef.current) return;
     setPending(intent); setMessage("");
@@ -138,6 +161,7 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
       if (!controller.signal.aborted) setPending(undefined);
     }
   }
+  const backMatterCount = [values.contentsPage,values.referenceIndex,values.subjectTerms?.trim(),values.authorTerms?.trim()].filter(Boolean).length;
   const show = (step: Step) => () => setActive(previous=>previous===step?null:step);
   return <div className="grid min-w-0 gap-6 xl:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
     <section aria-labelledby="export-settings" className="flex min-w-0 flex-col gap-4">
@@ -237,6 +261,20 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
             </div>}
           </div>
         </ExportSection>
+        <ExportSection label="Contents and indexes" icon={ListTree} detail={backMatterCount?`${backMatterCount} on`:undefined} open={active==="contents"} onToggle={show("contents")}>
+          <div className={fields}>
+            {([["contentsPage","Contents page"],["referenceIndex","Scripture index"]] as const).map(([key,label])=>
+              <label key={key} className="flex min-h-11 min-w-0 items-center gap-2 text-sm">
+                <input className="size-5 shrink-0 accent-md-primary" type="checkbox" checked={values[key]??false} onChange={e=>set(key,e.target.checked||undefined)}/>{label}
+              </label>)}
+          </div>
+          <p className="text-xs text-fg-secondary">Indexes cover your commentary, articles and footnotes, not the Scripture text.</p>
+          {([["subjectTerms","Subject index","Sabbath; Shabbat; שבת"],["authorTerms","Author index","Buber, Martin; Buber"]] as const).map(([key,label,example])=>
+            <label key={key} className={field}>{label}
+              <textarea className={input} dir="auto" rows={4} maxLength={8000} value={values[key]??""} aria-describedby={`${numberingId}-${key}`} onChange={e=>set(key,e.target.value||undefined)}/>
+              <span id={`${numberingId}-${key}`} className="text-xs font-normal text-fg-secondary">One entry per line. Add other spellings after semicolons, such as <bdi>{example}</bdi>.</span>
+            </label>)}
+        </ExportSection>
         <ExportSection label="Title and copyright" icon={FileText} open={active==="pages"} onToggle={show("pages")}>
           <div className={fields}>
             {(Object.keys(keys) as (keyof typeof keys)[]).filter(key=>key!=="rights").map(key=><label className={field} key={key}>{keys[key]}
@@ -262,6 +300,9 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
         <button type="button" className={`${primary} aria-disabled:opacity-55`} disabled={!validContent||!validRange||!printCreditsReady} aria-disabled={!!pending || undefined} onClick={()=>{if(!pending)void request("preview");}}><Eye size={16} aria-hidden/>{pending==="preview"?"Building preview…":"Build preview"}</button>
         {canEdit && <button type="button" className={button} disabled={!!pending||!validContent||!validRange||!validCredits||creditCatalog?.unavailable} onClick={()=>void request("save")}><Save size={16} aria-hidden/>{pending==="save"?"Saving defaults…":"Save defaults"}</button>}
       </div>
+      <div role="group" aria-label="Other formats" className="flex flex-wrap items-center gap-2">
+        {(["docx","epub"] as const).map(format=><button key={format} type="button" className={`${button} aria-disabled:opacity-55`} disabled={!validContent||!validRange||!printCreditsReady} aria-disabled={!!pending||undefined} aria-busy={pending===format} onClick={()=>void download(format)}><Download size={16} aria-hidden/>{pending===format?"Building file…":format==="docx"?"Download Word":"Download EPUB"}</button>)}
+      </div>
       <p role="status" aria-live="polite" aria-atomic="true" className="empty:sr-only text-sm text-fg-secondary">
         {pending === "preview" ? "Building a print preview." : previewReady ? `PDF preview ready. ${preview.count} ${preview.count === 1 ? "page" : "pages"}.` : ""}
       </p>
@@ -275,7 +316,7 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
         <div className="grid gap-3">
           <p>{preview.count} {preview.count === 1 ? "page" : "pages"}</p>
           {preview.warning && <p role="status" className="rounded-xl border border-border-control p-3">{preview.warning}</p>}
-          {preview.warnings.map(text=><p key={text} role="status" className="rounded-xl border border-border-control p-3">{text}</p>)}
+          {preview.warnings.map(text=><StatusNotice key={text} tone="warning">{text}</StatusNotice>)}
           {preview.notices.map(notice=><p key={notice} className="text-fg-secondary">{notice}</p>)}
           <ExportOutline endpoint={endpoint} settings={preview.settings}/>
           {preview.url && <>

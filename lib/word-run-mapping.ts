@@ -20,6 +20,9 @@ export type WordPrintable = { sections: readonly WordPrintableSection[] };
 
 export type WordRun =
   | { break: true }
+  // A real Word footnote, and an embedded picture; ids are assigned by the packager.
+  | { note: number }
+  | { image: { id: number; widthEmu: number; heightEmu: number; alt: string } }
   | { text: string; bold?: true; italic?: true; underline?: true; rtl?: true; lang?: "he" | "grc" };
 
 export type WordParagraphStyle = "Heading1" | "Heading2" | "Normal" | "Quote";
@@ -51,24 +54,24 @@ const SCRIPT_SPLIT = new RegExp(`(${HEBREW}+(?:[ \\u05be]+${HEBREW}+)*|${GREEK}+
 const FIRST_STRONG = new RegExp(`(${HEBREW}|[\\u0600-\\u06ff\\u0750-\\u077f])|([A-Za-z\\u00c0-\\u024f]|${GREEK})`, "u");
 const MARKS = { bold: "bold", italic: "italic", underline: "underline" } as const;
 
-function paragraphDirection(runs: WordRun[]): "ltr" | "rtl" {
+export function paragraphDirection(runs: WordRun[]): "ltr" | "rtl" {
   const text = runs.map(run => ("text" in run ? run.text : "")).join("");
   const found = FIRST_STRONG.exec(text);
   return found && found[1] ? "rtl" : "ltr";
 }
 
-type Format = { bold?: true; italic?: true; underline?: true };
+export type WordFormat = { bold?: true; italic?: true; underline?: true };
 const sameRun = (a: WordRun, b: WordRun) =>
-  !("break" in a) && !("break" in b) && a.bold === b.bold && a.italic === b.italic && a.underline === b.underline && a.rtl === b.rtl && a.lang === b.lang;
+  "text" in a && "text" in b && a.bold === b.bold && a.italic === b.italic && a.underline === b.underline && a.rtl === b.rtl && a.lang === b.lang;
 
 // Adjacent runs with identical formatting and script merge, so output is compact and canonical.
-function pushRun(runs: WordRun[], run: WordRun) {
+export function pushRun(runs: WordRun[], run: WordRun) {
   const last = runs.at(-1);
   if (last && "text" in last && "text" in run && sameRun(last, run)) last.text += run.text;
   else runs.push(run);
 }
 
-function textRuns(text: string, format: Format): WordRun[] {
+export function textRuns(text: string, format: WordFormat): WordRun[] {
   const out: WordRun[] = [];
   text.split(SCRIPT_SPLIT).forEach((part, i) => {
     if (!part) return;
@@ -133,7 +136,7 @@ export function mapPrintableToWord(manifest: WordPrintable): WordMapping {
               if (key) seen.add(key); else droppedMarks++;
             }
             // Fixed key order, so the output never depends on the order marks were applied.
-            const format: Format = {};
+            const format: WordFormat = {};
             if (seen.has("bold")) format.bold = true;
             if (seen.has("italic")) format.italic = true;
             if (seen.has("underline")) format.underline = true;
