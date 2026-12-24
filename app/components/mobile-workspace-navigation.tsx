@@ -27,7 +27,7 @@ export function MobileWorkspaceNavigation({primary,pathname,profileCurrent,setti
   const research=primary.destinations.find(d=>d.id==="research")!;
   const review=primary.destinations.find(d=>d.id==="review");
   const articles=primary.destinations.find(d=>d.id==="articles")!;
-  const notifications:ProjectDestination={id:"review",label:"Review",href:review?.href??"/review",current:pathname==="/review"||pathname==="/review/project-updates",badge:review?.badge,attentionLabel:review?.attentionLabel};
+  const notifications:ProjectDestination={id:"review",label:"Review",href:review?.href??"/review",current:review?.current??(pathname==="/review"||pathname==="/review/project-updates"),badge:review?.badge,attentionLabel:review?.attentionLabel};
   const moreItems:Destination[]=guest?[{label:"Create project",icon:semanticIcons.addProject,href:"/projects/new",current:pathname==="/projects/new"},{label:"Settings",icon:semanticIcons.settings,href:"/settings",current:settingsCurrent},{label:"Log in",icon:LogIn,href:"/login",current:pathname==="/login"||pathname==="/register"}]:[{label:"View profile",icon:semanticIcons.profile,href:"/profile/view",current:profileCurrent},{label:"Account",icon:semanticIcons.profile,href:"/settings?section=account"},{label:"Settings",icon:semanticIcons.settings,href:"/settings?section=security",current:settingsCurrent}];
   const moreCurrent=moreItems.some(d=>d.current);
   function close(restore=true){dialog.current?.close();setSheet(null);if(restore)requestAnimationFrame(()=>trigger.current?.focus({preventScroll:true}));}

@@ -1,6 +1,6 @@
 "use client";
 import { createContext,useContext,useRef,useState,type ReactNode } from "react";
-import { X, Ellipsis, UserRound, UserPlus, UserMinus, ExternalLink, FolderOpen, Flag } from "lucide-react";
+import { X, Ellipsis, UserRound, UserPlus, UserMinus, ExternalLink, FolderOpen, Flag, MessagesSquare } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import { useActionConfirmation } from "./action-confirmation";
@@ -37,7 +37,7 @@ export function IdentityCardProvider({enabled,children}:{enabled:boolean;childre
  }
  async function change(kind:"follow"|"block",value:boolean){
   const request=generation.current;setPending(true);setError("");
-  try{const next=await changeIdentityCard(handle,kind,value);if(request===generation.current){if(next){setCard(next);setMore(false);}else setError("Could not update this profile. Try again.");}}
+  try{const next=await changeIdentityCard(handle,kind,value);if(request===generation.current){if(next){setCard(kind==="follow"?await readIdentityCard(handle)??next:next);setMore(false);}else setError("Could not update this profile. Try again.");}}
   catch{if(request===generation.current)setError("Could not update this profile. Try again.");}
   finally{if(request===generation.current)setPending(false);}
  }
@@ -52,6 +52,7 @@ export function IdentityCardProvider({enabled,children}:{enabled:boolean;childre
  <div className="flex flex-wrap items-center gap-1">
  {(card.profileAccessible||card.self)&&<Link onClick={close} href={card.self?"/profile/view":`/people/${card.username}`} className={iconButton}><UserRound className="size-4" aria-hidden="true"/>View profile<ExternalLink aria-hidden="true" className="size-3"/></Link>}
  {card.canFollow&&<button disabled={pending} type="button" className={`${iconButton} bg-md-primary-container text-md-on-primary-container disabled:opacity-60`} onClick={()=>change("follow",!card.following)}>{card.following?<UserMinus className="size-4" aria-hidden="true"/>:<UserPlus className="size-4" aria-hidden="true"/>}{card.following?"Unfollow":"Follow"}</button>}
+ {card.messageHref&&!card.blockedByMe&&<Link onClick={close} prefetch={false} href={card.messageHref} className={iconButton}><MessagesSquare className="size-4" aria-hidden="true"/>Message</Link>}
  {card.guest&&card.profileAccessible&&!card.self&&!card.canFollow&&<Link onClick={close} prefetch={false} aria-label={`Sign in to follow @${card.username}`} href={"/login?next="+encodeURIComponent("/people/"+card.username)} className={`${iconButton} bg-md-primary-container text-md-on-primary-container`}><UserPlus className="size-4" aria-hidden="true"/>Follow</Link>}
  {(card.canBlock||(card.profileAccessible&&!card.self))&&<button type="button" aria-label="More profile actions" aria-expanded={more} className={iconButton} onClick={()=>setMore(!more)}><Ellipsis className="size-5" aria-hidden="true"/></button>}
  </div>

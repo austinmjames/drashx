@@ -1,3 +1,5 @@
+import {readMessageSettings} from "@/lib/direct-messages-server";
+import {MessagesLink} from "@/app/messages/messages-link";
 import { PageHeader } from "@/app/components/page-header";
 import { PageLoading } from "@/app/components/page-loading";
 import {PendingSubmitButton} from "@/app/components/pending-submit-button";
@@ -44,13 +46,15 @@ export default function ReviewPage({searchParams}:{searchParams:Promise<Record<s
 }
 async function ReviewBody({searchParams}:{searchParams:Promise<Record<string,unknown>>}){
  const [params,{supabase,user},projects,resume]=await Promise.all([searchParams,currentUser(),currentReaderProjects(),currentProjectResume()]);if(!supabase||!user)redirect("/login?next=%2Freview");
- const community=await readProjectActivitySummary();
+ const [community,messages]=await Promise.all([readProjectActivitySummary(),readMessageSettings()]);
+ const messagesLink=messages?<MessagesLink unread={messages.unread}/>:null;
  const updatesLink=community?.enabled?<Link prefetch={false} href="/review/project-updates" className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-2 text-sm font-medium text-md-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><Bell className="size-4" aria-hidden="true"/>Project updates{community.unread>0&&<span className="rounded-full bg-md-primary px-1.5 py-0.5 text-xs text-md-on-primary">{community.unread}</span>}</Link>:null;
+ const links=<>{messagesLink}{updatesLink}</>;
  let query=parseReviewQuery(params);
  const enabled=await nestedRepliesAvailable(supabase);
  if(!enabled&&query.mode==="activity"){const legacy=withoutCursor(query,"mentions");if(query.status||query.user)redirect(reviewHref(legacy));query=legacy;}
  let projectId:number|null=null;let unavailable=false;
- if(!query.project && params.project===undefined)return <main className="mx-auto w-full max-w-3xl px-4 py-4 sm:px-6 sm:py-6"><PageHeader title="Review" actions={updatesLink}/>{projects.length?<ReviewScopeRedirect projects={projects} resumeSlug={resume?.project.slug??null} resumeHref={resume?.href??null} storageKey={projectResumeCookie(user.id)+":rail"} initialPath="/review" mode={query.mode}/>:<div className="mt-4"><ReviewStateCard>Create or select a project to review its replies.</ReviewStateCard></div>}</main>;
+ if(!query.project && params.project===undefined)return <main className="mx-auto w-full max-w-3xl px-4 py-4 sm:px-6 sm:py-6"><PageHeader title="Review" actions={links}/>{projects.length?<ReviewScopeRedirect projects={projects} resumeSlug={resume?.project.slug??null} resumeHref={resume?.href??null} storageKey={projectResumeCookie(user.id)+":rail"} initialPath="/review" mode={query.mode}/>:<div className="mt-4"><ReviewStateCard>Create or select a project to review its replies.</ReviewStateCard></div>}</main>;
  if(!query.project)unavailable=true;
  if(query.project){if(!projects.some(p=>p.slug===query.project))unavailable=true;else {const {data,error}=await supabase.from("projects").select("id").eq("slug",query.project).maybeSingle();projectId=validReviewId(data?.id);if(error||!projectId)unavailable=true;}}
  let unified=false;
@@ -116,7 +120,7 @@ async function ReviewBody({searchParams}:{searchParams:Promise<Record<string,unk
  const activeStatus=reviewFilterStatus(query);
  const tabQuery=(mode:ReviewQuery["mode"])=>({mode,project:query.project,...(filtered&&query.user?{user:query.user}:{})});
  return <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-3 px-4 py-4 sm:px-6 sm:py-6">
-  <PageHeader title="Review" actions={updatesLink}/>
+  <PageHeader title="Review" actions={links}/>
   <nav aria-label="Review filters" className="flex gap-1 rounded-full bg-md-surface-container p-1">
     <PendingRouteLink className={tabClass} href={reviewHref(tabQuery("unresolved"))} prefetch={false} aria-current={query.mode==="unresolved"?"page":undefined}>{filtered?"My commentary":"Unresolved"}{summary?` (${summary.unresolved})`:""}</PendingRouteLink>
     <PendingRouteLink className={tabClass} href={reviewHref(tabQuery(otherMode))} prefetch={false} aria-current={query.mode!=="unresolved"?"page":undefined}>{unified?"Mentions & replies":"Mentions"}{summary?` (${summary.mentions})`:""}</PendingRouteLink>

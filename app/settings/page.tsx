@@ -13,6 +13,7 @@ import { supabaseEnv } from "@/lib/supabase/env";
 import { Referrals } from "./referrals";
 import { AccountSettings, SecuritySettings } from "./account-settings";
 import { FollowConnections } from "./follow-connections";
+import { MessageSettings } from "@/app/messages/message-settings";
 import { BlockedProfiles } from "./blocked-profiles";
 import { LegalSettings } from "./legal-settings";
 import SettingsLoading from "./loading";
@@ -47,7 +48,7 @@ async function SettingsBody({ searchParams }: { searchParams: Promise<AccountSea
             <Link href={settingsAccountLoginHref()} className={`${settingsLink} w-fit`}>Log in</Link>
           </div>
         )}
-        security={account.signedIn?<><SecuritySettings params={params}/><Suspense fallback={null}><BlockedProfiles/></Suspense></>:<Link href={settingsAccountLoginHref()} className={settingsLink}>Log in to change your password</Link>}
+        security={account.signedIn?<><SecuritySettings params={params}/><Suspense fallback={null}><MessageSettings/></Suspense><Suspense fallback={null}><BlockedProfiles/></Suspense></>:<Link href={settingsAccountLoginHref()} className={settingsLink}>Log in to change your password</Link>}
         help={<HelpSettings />}
         legal={<LegalSettings analytics={account.signedIn&&metrics} />}
       />
