@@ -58,27 +58,22 @@ export interface ProjectIconBuilderProps {
 const BACKDROP_OPTIONS: {
   id: PreviewBackdropId;
   label: string;
-  swatch: string;
 }[] = [
   {
     id: "neutral",
     label: "Neutral background",
-    swatch: "linear-gradient(135deg, #FFFFFF 0%, #E7EDF6 100%)",
   },
   {
     id: "coffee-shop",
     label: "Coffee Shop scene",
-    swatch: "radial-gradient(circle at 30% 30%, #F7C986 0%, #8A5A3C 58%, #3B2418 100%)",
   },
   {
     id: "outdoor",
     label: "Outdoor daylight scene",
-    swatch: "linear-gradient(180deg, #7CC4F5 0%, #CBE8D5 58%, #5D8B5C 100%)",
   },
   {
     id: "library",
     label: "Library scene",
-    swatch: "radial-gradient(circle at 50% 25%, #F0C476 0%, #6D4630 56%, #261914 100%)",
   },
 ];
 
@@ -373,6 +368,7 @@ export const ProjectIconBuilder: React.FC<ProjectIconBuilderProps> = ({
   const [backdrop, setBackdrop] = useState<PreviewBackdropId>("neutral");
   const [internalSaving, setInternalSaving] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [showBackdropOptions, setShowBackdropOptions] = useState(false);
   const [previewSheetOpen, setPreviewSheetOpen] = useState(false);
   const [jsonSheetOpen, setJsonSheetOpen] = useState(false);
   const [jsonText, setJsonText] = useState("");
@@ -656,7 +652,7 @@ export const ProjectIconBuilder: React.FC<ProjectIconBuilderProps> = ({
             <div className="relative">
               <button
                 type="button"
-                onClick={() => setMenuOpen((v) => !v)}
+                onClick={() => { setShowBackdropOptions(false); setMenuOpen((v) => !v); }}
                 ref={overflowTrigger}
                 aria-label="More options"
                 title="More options"
@@ -675,7 +671,7 @@ export const ProjectIconBuilder: React.FC<ProjectIconBuilderProps> = ({
               {menuOpen && (
                 <div
                   role="menu"
-                  className="absolute right-0 z-50 mt-2 w-52 overflow-hidden rounded-2xl border border-border-subtle bg-md-surface-container py-1 text-[13px] shadow-2xl"
+                  className="absolute right-0 z-50 mt-2 w-52 max-h-[min(384px,50dvh)] overflow-y-auto rounded-2xl border border-border-subtle bg-md-surface-container py-1 text-[13px] shadow-2xl"
                 >
                   <button
                     type="button"
@@ -688,6 +684,37 @@ export const ProjectIconBuilder: React.FC<ProjectIconBuilderProps> = ({
                   >
                     Public Card &amp; Nav Preview
                   </button>
+                  <button
+                    type="button"
+                    role="menuitem"
+                    aria-expanded={showBackdropOptions}
+                    onClick={() => setShowBackdropOptions((open) => !open)}
+                    className="flex w-full items-center justify-between gap-2.5 px-3.5 py-2 text-left font-medium text-fg-primary hover:bg-canvas"
+                  >
+                    Preview background
+                    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" className={`h-4 w-4 transition-transform ${showBackdropOptions ? "rotate-180" : ""}`}><path d="m6 9 6 6 6-6" /></svg>
+                  </button>
+                  {showBackdropOptions && (
+                    <div role="group" aria-label="Preview background options" className="border-s-2 border-border-subtle ms-3">
+                      {BACKDROP_OPTIONS.map((option) => (
+                        <button
+                          key={option.id}
+                          type="button"
+                          role="menuitemradio"
+                          aria-checked={backdrop === option.id}
+                          onClick={() => {
+                            setBackdrop(option.id);
+                            setMenuOpen(false);
+                            overflowTrigger.current?.focus();
+                          }}
+                          className="flex min-h-11 w-full items-center justify-between gap-2 px-3 py-2 text-left text-fg-primary hover:bg-canvas"
+                        >
+                          {option.label}
+                          {backdrop === option.id && <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" className="size-4 shrink-0"><path d="m5 12 4 4 10-10" /></svg>}
+                        </button>
+                      ))}
+                    </div>
+                  )}
                   <div className="my-1 border-t border-border-subtle" />
                   <button
                     type="button"
@@ -749,7 +776,7 @@ export const ProjectIconBuilder: React.FC<ProjectIconBuilderProps> = ({
           </div>
 
           {/* Crisp centered Hero Icon inside the 4:3 stage */}
-          <div className="relative z-10 flex h-full w-full items-center justify-center p-10 pb-14 sm:p-12 sm:pb-16">
+          <div className="relative z-10 flex h-full w-full items-center justify-center px-10 pb-6 pt-14 sm:px-12 sm:pb-8 sm:pt-16">
             <ProjectIconSvg
               config={config}
               size={320}
@@ -760,40 +787,7 @@ export const ProjectIconBuilder: React.FC<ProjectIconBuilderProps> = ({
             />
           </div>
 
-          {/* Bottom-docked Background Editor / Scene Selector (icon swatches only, no visible text labels) */}
-          <div
-            role="radiogroup"
-            aria-label="Preview background"
-            className="absolute bottom-3 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1.5 rounded-full border p-1.5 backdrop-blur-md sm:bottom-4"
-            style={{
-              backgroundColor: "var(--bg-surface)",
-              borderColor: "var(--border-control)",
-            }}
-          >
-            {BACKDROP_OPTIONS.map((opt) => {
-              const active = backdrop === opt.id;
-              return (
-                <button
-                  key={opt.id}
-                  type="button"
-                  role="radio"
-                  aria-checked={active}
-                  aria-label={opt.label}
-                  title={opt.label}
-                  onClick={() => setBackdrop(opt.id)}
-                  className={`h-11 w-11 rounded-full border transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring ${
-                    active
-                      ? "scale-110 ring-2 ring-md-primary ring-offset-1 ring-offset-surface"
-                      : "opacity-80 hover:scale-105 hover:opacity-100"
-                  }`}
-                  style={{
-                    background: opt.swatch,
-                    borderColor: "var(--border-control)",
-                  }}
-                />
-              );
-            })}
-          </div>
+
         </div>
 
         <div

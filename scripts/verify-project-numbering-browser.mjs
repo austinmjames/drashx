@@ -141,13 +141,9 @@ try {
     await search.press("ArrowDown");
     await search.press("Enter");
     await phone.waitForURL(/joel\/3\?v=1#verse-number-1$/);
-    await phone.getByRole("button",{name:"Page options",exact:true}).tap();
-    const read=phone.getByRole("button",{name:"Browse books",exact:true});
-    await read.tap();
-    const picker=phone.getByRole("dialog");
-    await picker.getByRole("button",{name:"Tanakh",exact:true}).tap();
-    await picker.getByRole("button",{name:"Nevi'im",exact:true}).tap();
-    await picker.getByRole("button",{name:"Yoel",exact:true}).tap();
+    await phone.locator("[data-reader-sticky-header]").getByRole("button",{name:/Choose book and chapter:/}).tap();
+    const picker=phone.getByRole("dialog",{name:"Yoel",exact:true});
+    await picker.waitFor();
     assert.equal(await picker.getByRole("button",{name:"Chapter 4",exact:true}).count(),0);
     await picker.getByRole("button",{name:"Chapter 3",exact:true}).tap();
     await phone.waitForURL(/joel\/4\?v=1#verse-number-1$/);

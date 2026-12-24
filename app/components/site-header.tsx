@@ -1,8 +1,6 @@
 import { currentProjectInvitationCount } from "@/lib/project-invite-delivery";
 import { CircleUserRound, LibraryBig } from "lucide-react";
 import { GuardedWorkspaceLink } from "./guarded-workspace-link";
-import { MobileHeaderActions } from "./mobile-header-actions";
-import { MobileNavigation } from "./mobile-navigation";
 import { DxMonogram } from "./dx-monogram";
 import Link from "next/link";
 import { ProfileMenu } from "@/app/components/profile-menu";
@@ -43,9 +41,7 @@ export async function SiteHeader() {
               className="hidden min-h-11 min-w-11 items-center justify-center rounded-full hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring md:inline-flex">
               <LibraryBig className="size-5" aria-hidden="true" />
             </GuardedWorkspaceLink>
-            <MobileNavigation placement="project-header" naming={account.readerNaming} signedIn={account.signedIn} chapters={chapters} numberingByProject={numberingByProject} />
             <ReaderHeaderOptions />
-            {account.signedIn && <MobileHeaderActions chapters={chapters} />}
             <div data-site-only-navigation className="hidden md:block">
               {account.signedIn ? <ProfileMenu fullName={account.fullName} avatar={account.avatar} />
               : <Link href="/login" aria-label="Log in" title="Log in" className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring">

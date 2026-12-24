@@ -1001,7 +1001,6 @@ try{
     const originalText=page.locator('[data-section-text-role="original"]:visible');
     await originalText.waitFor();
     const beforeSize=await originalText.evaluate(el=>parseFloat(getComputedStyle(el).fontSize));
-    await page.getByRole("button",{name:"Page options",exact:true}).click();
     await page.getByRole("button",{name:"Reader options",exact:true}).click();
     const sectionOptions=page.getByRole("dialog",{name:"Reader options",exact:true});
     assert.equal(await sectionOptions.getByRole("slider",{name:"Translation size",exact:true}).count(),0);
@@ -1017,7 +1016,7 @@ try{
     await page.getByRole("button",{name:"Save translation",exact:true}).click();
     try{await page.getByRole("button",{name:"Edit English translation",exact:true}).waitFor({timeout:12000});}catch(error){console.log("Section save diagnostic:",(await page.locator("body").innerText()).slice(-1200));throw error;}
     await page.getByText("My private Arabic translation",{exact:true}).waitFor();
-    await page.getByRole("button",{name:"Page options",exact:true}).click();await page.getByRole("button",{name:"Reader options",exact:true}).click();const after=page.getByRole("dialog",{name:"Reader options",exact:true});await after.getByRole("switch",{name:"Different translation size",exact:true}).waitFor();await page.keyboard.press("Escape");await after.waitFor({state:"hidden"});
+    await page.getByRole("button",{name:"Reader options",exact:true}).click();const after=page.getByRole("dialog",{name:"Reader options",exact:true});await after.getByRole("switch",{name:"Different translation size",exact:true}).waitFor();await page.keyboard.press("Escape");await after.waitFor({state:"hidden"});
     const created=await serial(()=>first("select id from public.projects where slug='original-translation-fixture'"));
     assert.equal((await serial(()=>first("select body from private.project_section_translations where project_id=$1",[created.id]))).body,"My private Arabic translation");
     const ownerDesktop=await make(owner,1280),desktop=await ownerDesktop.newPage();await desktop.goto(base+"/projects/original-translation-fixture/sections/qa-arabic-work/first");await desktop.getByRole("button",{name:"Edit English translation",exact:true}).click();const desktopDraft=desktop.getByRole("textbox",{name:"Translation",exact:true}),desktopCancel=desktop.getByRole("region",{name:"Project translations",exact:true}).getByRole("button",{name:"Cancel",exact:true}),desktopDiscard=desktop.getByRole("dialog",{name:"Discard this translation draft?",exact:true});await desktopDraft.fill("Unsaved desktop change");await desktopCancel.click();await desktopDiscard.waitFor();await desktopDiscard.getByRole("button",{name:"Cancel",exact:true}).click();await desktopDiscard.waitFor({state:"hidden"});assert.equal(await desktopDraft.inputValue(),"Unsaved desktop change");await desktopCancel.click();await desktopDiscard.waitFor();await desktopDiscard.getByRole("button",{name:"Discard draft",exact:true}).click();await desktopDraft.waitFor({state:"hidden"});assert.equal((await serial(()=>first("select body from private.project_section_translations where project_id=$1",[created.id]))).body,"My private Arabic translation");await ownerDesktop.close();

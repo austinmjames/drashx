@@ -4,7 +4,7 @@ import Link from "next/link";
 import { BookOpen, Check, Columns2, Languages, Minus, Monitor, Moon, Rows2, SlidersHorizontal, Sun, Type, X } from "lucide-react";
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
-import { MOBILE_HEADER_ACTION, restoreHeaderControlFocus } from "./mobile-header-actions";
+import { restoreHeaderControlFocus } from "./mobile-header-actions";
 import { readerLocation } from "@/lib/reader-navigation";
 import { createPortal } from "react-dom";
 import type { ReaderChapter } from "@/lib/reader-types";
@@ -60,7 +60,6 @@ function ReaderOptions({ chapter, project,section,inline=false,active=true }: { 
   function close() {
     setOpen(false);
   }
-  useEffect(()=>{if(!active)return;const launch=(e:Event)=>{if((e as CustomEvent).detail==="reader"&&(!inline||triggerRef.current?.getClientRects().length))setOpen(true);};window.addEventListener(MOBILE_HEADER_ACTION,launch);return()=>window.removeEventListener(MOBILE_HEADER_ACTION,launch);},[active,inline]);
 
   useEffect(() => {
     if (!open) return;

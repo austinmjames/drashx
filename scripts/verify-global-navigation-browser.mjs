@@ -328,6 +328,7 @@ if(process.argv.includes("--project-resume")){
   const main=page.getByRole("main").filter({visible:true});
   await main.getByRole("heading",{name:"Library",exact:true}).waitFor();
   assert.equal(await page.locator("footer:visible").count(),signed?0:1);
+  assert.equal(await page.getByRole("button",{name:"Page options",exact:true}).filter({visible:true}).count(),0);assert.equal(await page.getByRole("button",{name:"Browse books",exact:true}).filter({visible:true}).count(),0);
   const hub=main.getByRole("list",{name:"Library sections"});
   assert.deepEqual(await hub.getByRole("link").evaluateAll(e=>e.map(x=>x.getAttribute("aria-label"))),["Books","Resources"]);
   assert(await hub.getByRole("link").evaluateAll(els=>els.every(e=>e.getBoundingClientRect().height>=44)));
@@ -698,10 +699,8 @@ if(process.argv.includes("--project-resume")){
   if(kind==="project"){await projectRail.first().waitFor();assert.equal(await projectRail.count(),1);assert.equal(await globalRail.count(),1);}
   if(kind==="home"){await p.getByRole("heading",{name:"Write Bible commentary beside the text.",exact:true}).waitFor();assert.equal(await globalRail.count(),0);}
   if(kind!=="home"){
-   const mobileHeader=width<768&&await p.locator("[data-mobile-header-overflow]").count()>0;
-   await p.locator(mobileHeader?"[data-mobile-header-overflow]:visible":"[data-project-books-trigger]:visible").first().waitFor();
+   assert.equal(await p.locator("[data-mobile-header-overflow]:visible,[data-project-books-trigger]:visible").count(),0,"no redundant top book control or empty overflow");
    assert.equal(await p.locator("[data-site-only-navigation]:visible").count(),0,"no duplicated navigation");
-   assert.equal(await p.locator("[data-project-books-trigger]:visible").count(),mobileHeader?0:1,"one header book picker or overflow");
   }
   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,"no horizontal overflow");
  };
