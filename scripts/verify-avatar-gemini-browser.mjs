@@ -135,7 +135,7 @@ let browser;
 try{
  let ready=false;for(let i=0;i<100&&!ready;i++){try{ready=(await fetch(base+"/login",{signal:AbortSignal.timeout(5000)})).ok;}catch{await sleep(200);}}assert(ready);
  browser=await chromium.launch({executablePath:await bundled.executablePath(),args:process.env.DRASHX_TEST_DISABLE_GPU==="1"?[...bundled.args.filter(arg=>!/^--(?:in-process-gpu|use-gl=|use-angle=|enable-unsafe-swiftshader)/.test(arg)),"--disable-gpu","--disable-software-rasterizer"]:bundled.args});
- for(const width of [320,390,768,1280,1920]){
+ for(const width of [320,390,768,1280,1920].filter(w=>!process.env.DRASHX_TEST_WIDTH||w===Number(process.env.DRASHX_TEST_WIDTH))){
   avatar={...defaultExpandedAvatar};avatarRevision="2026-01-01T00:00:00Z";avatarWrites=0;expandedAvatarGate=true;
   const c=await browser.newContext({viewport:{width,height:width===320?568:860},isMobile:width<768,hasTouch:width<768,colorScheme:width===390?"dark":"light",serviceWorkers:"block"});await c.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort());await c.addCookies([{name:"sb-127-auth-token",value:session(jewish),url:base}]);
   if(process.argv.includes("--sepia"))await c.addInitScript(()=>{if(!localStorage.getItem("drashx-reader-prefs"))localStorage.setItem("drashx-reader-prefs",JSON.stringify({theme:"sepia"}));});
@@ -186,7 +186,13 @@ try{
   await tab("Outfit").click();await choice("Shirt style","Blazer with T-shirt").click();await expectFixedRig();
   await tab("Hair").click();
 
+  await choice("Hairstyle","Crew cut").click();await expectFixedRig();
+  assert.equal(await preview.locator('[data-style="crew-cut"] [data-fade-temple]').count(),2,"Crew cut has only the two temple fade wedges");
   await choice("Hairstyle","Locs").click();await expectFixedRig();const locs=await preview.innerHTML();await choice("Hairstyle","Mohawk").click();await expectFixedRig();assert.notEqual(await preview.innerHTML(),locs);
+  assert.equal(await preview.locator('[data-style="mohawk"] [data-fade-temple]').count(),2,"Mohawk has only the two temple fade wedges");
+  await tab("Hats").click();await choice("Hats & headwear","Kippah (small)").click();
+  assert.equal(await preview.locator('[data-fit="skullcap-crest"]').count(),1,"Tall crest sits within the skullcap fit");
+  await choice("Hats & headwear","None").click();await tab("Hair").click();
   assert.equal(await choice("Hairstyle","Mohawk").locator("[data-avatar-option-art=hair]").count(),1);
   await choice("Beard","Full beard").click();await choice("Mustache","Classic mustache").click();assert.equal(await choice("Beard","Full beard").getAttribute("aria-pressed"),"true");
   await choice("Mustache","None").click();await dialog.getByRole("button",{name:"Undo",exact:true}).click();assert.equal(await choice("Mustache","Classic mustache").getAttribute("aria-pressed"),"true");await dialog.getByRole("button",{name:"Redo",exact:true}).click();assert.equal(await choice("Mustache","None").getAttribute("aria-pressed"),"true");
@@ -196,12 +202,19 @@ try{
   await tab("Background").click();await choice("Background color","Rainbow").click();assert.equal(await preview.getAttribute("data-avatar-background"),"gradient-rainbow");assert(await preview.locator("svg linearGradient stop").count()>=5);
   await tab("Outfit").click();await choice("Shirt style","Suit with collared shirt").click();await choice("Shirt color","Black").click();const beforeSecondary=await preview.innerHTML();await choice("Secondary shirt color","Teal").click();
   assert.notEqual(await preview.innerHTML(),beforeSecondary);assert.equal(await preview.getAttribute("data-shirt-secondary-color"),"teal");
+  await tab("Extras").click();
+  await choice("Neckwear","Necktie black").click();assert.equal(await preview.locator('[data-portrait-neckwear="necktie"]').getAttribute("data-collar-anchor"),"199");
+  await choice("Neckwear","Bow tie black").click();assert.equal(await preview.locator('[data-portrait-neckwear="bow-tie"]').getAttribute("data-collar-anchor"),"199");
+  await choice("Neckwear","None").click();await tab("Outfit").click();
   const height=await panel.evaluate(el=>el.clientHeight);assert(height>=140, "options pane height "+height);
   await panel.evaluate(e=>e.scrollTop=e.scrollHeight);await expectBounds();
   await choice("Secondary shirt color","Black").click();await dialog.getByRole("button",{name:"Undo",exact:true}).click();assert.equal(await preview.getAttribute("data-shirt-secondary-color"),"teal");await dialog.getByRole("button",{name:"Redo",exact:true}).click();assert.equal(await preview.getAttribute("data-shirt-secondary-color"),"black");await dialog.getByRole("button",{name:"Undo",exact:true}).click();
   const beforeRandomize=await preview.innerHTML();await dialog.getByRole("button",{name:"Randomize",exact:true}).click();assert.notEqual(await preview.innerHTML(),beforeRandomize);await dialog.getByRole("button",{name:"Undo",exact:true}).click();assert.equal(await preview.innerHTML(),beforeRandomize);
   await page.screenshot({path:"/tmp/avatar-layout-"+width+".png"});
-  await dialog.getByRole("button",{name:"Apply & save avatar"}).click();await page.getByText("Avatar saved.",{exact:true}).waitFor();assert.equal(avatarWrites,1);assert.equal(avatar.facialHair,"full-beard");assert.equal(avatar.mustache,"classic-mustache");assert.equal(avatar.eyeSpacing,"wide");assert.equal(avatar.earSize,"large");assert.equal(avatar.earShape,"pointed");assert.equal(avatar.playful,"shoulder-duck");assert.equal(avatar.freckles,"24-dark");assert.equal(avatar.faceShape,"long");assert.equal(avatar.background,"gradient-rainbow");assert.equal(avatar.shirtSecondaryColor,"teal");
+  await dialog.getByRole("button",{name:"Apply & save avatar"}).click();
+  try { await page.getByText("Avatar saved.",{exact:true}).waitFor(); }
+  catch(error){console.error("Avatar save fixture state",{width,avatarWrites,dialogOpen:await dialog.isVisible(),status:await page.locator('[role="status"],[role="alert"]').allTextContents()});if(process.env.DRASHX_AVATAR_QA_SHOTS)await page.screenshot({path:process.env.DRASHX_AVATAR_QA_SHOTS+"/avatar-save-failure-"+width+".png"});throw error;}
+  assert.equal(avatarWrites,1);assert.equal(avatar.facialHair,"full-beard");assert.equal(avatar.mustache,"classic-mustache");assert.equal(avatar.eyeSpacing,"wide");assert.equal(avatar.earSize,"large");assert.equal(avatar.earShape,"pointed");assert.equal(avatar.playful,"shoulder-duck");assert.equal(avatar.freckles,"24-dark");assert.equal(avatar.faceShape,"long");assert.equal(avatar.background,"gradient-rainbow");assert.equal(avatar.shirtSecondaryColor,"teal");
   await page.reload();await page.getByRole("button",{name:"Edit avatar",exact:true}).click();await dialog.waitFor();assert.equal(await preview.getAttribute("data-facial-hair"),"full-beard");assert.equal(await preview.locator("[data-layer=ears]").getAttribute("data-ear-shape"),"pointed");assert.equal(await preview.getAttribute("data-avatar-background"),"gradient-rainbow");
   await dialog.getByLabel("More options",{exact:true}).click();await dialog.getByRole("button",{name:"Reset",exact:true}).click();assert.equal(await preview.getAttribute("data-facial-hair"),"none");assert.equal(await preview.getAttribute("data-hair-style"),"bald");
   await dialog.getByRole("button",{name:"Cancel",exact:true}).click();await page.getByRole("button",{name:"Discard changes",exact:true}).click();await dialog.waitFor({state:"hidden"});assert.equal(avatarWrites,1);
@@ -222,7 +235,7 @@ try{
  assert.equal(await oldBuilder.getByRole("group",{name:"Mustache",exact:true}).count(),0);
  await oldBuilder.getByRole("group",{name:"Facial hair",exact:true}).getByRole("button",{name:"Full beard",exact:true}).click();
  await oldBuilder.getByRole("button",{name:"Apply & save avatar",exact:true}).click();
- await fallbackPage.getByText("Avatar saved.",{exact:true}).waitFor();assert.equal(avatarWrites,1);assert.equal(avatar.facialHair,"full-beard");assert.equal(Object.hasOwn(avatar,"mustache"),false);
+ try {await fallbackPage.getByText("Avatar saved.",{exact:true}).waitFor();} catch(error){console.error("Fallback save fixture state",{avatarWrites,dialogOpen:await oldBuilder.isVisible(),status:await fallbackPage.locator('[role="status"],[role="alert"]').allTextContents()});throw error;}assert.equal(avatarWrites,1);assert.equal(avatar.facialHair,"full-beard");assert.equal(Object.hasOwn(avatar,"mustache"),false);
  avatar=savedRedesign;await fallbackPage.reload();await fallbackPage.getByText("Editor unavailable",{exact:true}).waitFor();assert(await fallbackPage.getByRole("button",{name:"Edit avatar",exact:true}).isDisabled());assert.equal(avatarWrites,1);
  await fallback.close();console.log("Redesign gate-off retains old native recipe; saved redesigned avatar stays readable and cannot downgrade PASS");
 

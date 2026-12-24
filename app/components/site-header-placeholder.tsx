@@ -12,7 +12,7 @@ export function SiteHeaderPlaceholder() {
           <DxMonogram className="h-6 w-9" />
         </div>
         <Skeleton className="h-11 min-w-0 flex-1 overflow-hidden rounded-full! border border-border-subtle [&>.skeleton-bar]:bg-surface" />
-        <Skeleton className="hidden size-11 shrink-0 overflow-hidden rounded-full! md:block [&>.skeleton-bar]:bg-surface" />
+        <Skeleton className="size-11 shrink-0 overflow-hidden rounded-full! [&>.skeleton-bar]:bg-surface" />
       </div>
     </div>
   );

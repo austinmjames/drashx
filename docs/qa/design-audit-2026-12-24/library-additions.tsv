@@ -1,0 +1,24 @@
+proposal_id	pattern	component_evidence	next_action
+UI-12	Page heading and back action	page-back-link; information-page-heading	Consolidate heading hierarchy and back control.
+UI-13	Section/header/status action row	project-loading; project details; profile	Shared compact section hierarchy and contextual action.
+UI-14	Horizontal option carousel/scrollable segmented tabs	use-carousel-edges; builders	Endpoint arrows absent; no fades at end; keyboard/touch and selection stability.
+UI-15	Tree selection and scope summary	book-picker; project-book-choices; project-public-scope; export/book-selection	Reuse shared hierarchy, parent/back navigation and selection count.
+UI-16	Inline edit, optimistic save, undo and conflict	inline-project-detail; inline-account-name	Reuse compact editing pattern and explicit saving state.
+UI-17	Responsive dialog frame and nested confirmation	action-confirmation; mobile-studio-modal; word-study	Standardize focus, keyboard, sizing and confirmation semantics.
+UI-18 (variant of UI-09)	Inline empty/error/retry	UI-09; project-loading	Extend existing spec component rather than duplicate registration.
+UI-19	Page transition feedback	route-feedback; pending-indicator; guarded-workspace-link	Use shared delay/pending semantics and prevent double navigation.
+UI-20	Compact asynchronous action row	pending-submit-button	Standardize feedback and preserveContent without large buttons.
+PRO-09	Identity and member row	profile-avatar; project member list	Shared identity and avatar consistency; contextual More.
+PRO-10	Publication-credit manager	profile/credits	Reusable create/select/default/apply and undo semantics.
+PRJ-09	Public project identity and publication panel	published-projects; project detail	One project icon, name, public scope and compact actions.
+PRJ-10	Announcement board and contributor indicator	published-projects; review/project-updates	Shared compact update cards/list and contributor metadata.
+PRJ-11	Support external link CTA	published-projects; project settings	Use validated link, visible purpose and external indicator.
+PRJ-12	Invitation acceptance and credit choice	invite/[token]; projects	Shared role/credit and pending acceptance row.
+RDR-12	Translation lock/name/reuse dialog	studio-shell; translation controls	Explicit rights, collection scope and immutable base.
+SCH-06	Find/replace preview/apply/undo	find-replace	One compact replace workflow with scoped preview and undo.
+SCH-07	Map viewport/timeline opinion selector	maps; timelines; maps-timelines	Shared map and timeline control, fit/zoom and date uncertainty.
+EXP-05	Publication/share reviewed snapshot panel	publication; link-share; research-publication	Shared snapshot and contextual permissions/status.
+AUTH-01	Referral copy/timed opt-in reminder	account-settings	Shared link copy and eligibility; no automatic billing.
+RES-08	Religion-scoped daily verse	browse/verse-of-the-day; resources	Clear eligibility, no fallback by inferred preference.
+ART-09	Draft recovery and word/character status	article editor; commentary editor	Shared unsaved/recovered indicator and draft lifecycle.
+DSC-04	Notification action row	review; project-updates	Shared actionable row with state and compact affordances.

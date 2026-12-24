@@ -38,6 +38,7 @@ export async function SiteHeader() {
           </nav>}
           <div className="min-w-0 flex-1"><ReferenceSearch naming={account.readerNaming} chapters={chapters} numberingByProject={numberingByProject} /></div>
           <nav aria-label="Top navigation" data-header-navigation className="flex shrink-0 items-center gap-1">
+            {user&&<WorkspaceProjectHeader invitationCount={invitationCount} projects={projects} resumeSlug={resume?.project.slug??null} resumeHref={resume?.href??null} storageKey={projectResumeCookie(user.id)+":rail"} initialPath={requestHeaders.get("x-drashx-navigation-path")??"/"}/>}
             <GuardedWorkspaceLink href="/browse" prefetch={false} data-site-only-navigation aria-label="Browse scripture library" title="Scripture library"
               className="hidden min-h-11 min-w-11 items-center justify-center rounded-full hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring md:inline-flex">
               <LibraryBig className="size-5" aria-hidden="true" />
@@ -53,7 +54,6 @@ export async function SiteHeader() {
             </div>
           </nav>
         </div>
-        {user&&<WorkspaceProjectHeader invitationCount={invitationCount} projects={projects} resumeSlug={resume?.project.slug??null} resumeHref={resume?.href??null} storageKey={projectResumeCookie(user.id)+":rail"} initialPath={requestHeaders.get("x-drashx-navigation-path")??"/"}/>}
       </SiteHeaderFrame>
     </>
   );

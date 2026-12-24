@@ -2,6 +2,7 @@
 
 import { FileText, Filter, Link2, ListChecks, Plus, Search, Trash2, X } from "lucide-react";
 import { SelectMenu } from "@/app/components/select-menu";
+import { dialogSurfaceClass } from "@/app/components/dialog-surface";
 import { useId, useRef, useState } from "react";
 import { accountButtonClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
 import { ARTICLE_FILTERS, filterExportArticles, type ArticleFilter, type ExportArticle } from "@/lib/export-article-selection";
@@ -99,7 +100,7 @@ export function ExportArticleSelection({articles, excluded, onChange, references
       </section>
     </div>
     <dialog ref={dialog} aria-labelledby={`${uid}-warning`} aria-describedby={`${uid}-warning-copy`}
-      className="fixed inset-0 m-auto w-[min(27rem,calc(100%-2rem))] rounded-2xl border border-border-control bg-surface p-5 text-fg-primary shadow-xl backdrop:bg-black/55"
+      className={dialogSurfaceClass + " fixed inset-0 m-auto w-[min(27rem,calc(100%-2rem))] max-h-[85dvh] overflow-auto p-5"}
       onClose={()=>{
         pendingRef.current=[];
         setWarning([]);

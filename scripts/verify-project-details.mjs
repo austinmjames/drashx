@@ -30,6 +30,10 @@ const progress = {
   ],
 };
 let estimateFixture = "normal";
+const dashboardFixture=process.argv.includes("--project-dashboard-only");
+const publicId="00000000-0000-4000-8000-000000000401";
+const publicUpdate={id:"00000000-0000-4000-8000-000000000402",title:"Approved milestone",body:"The public sees only this approved update.",updated_at:"2026-12-20T12:00:00Z"};
+const hiddenUpdate={id:"00000000-0000-4000-8000-000000000403",title:"Hidden newer draft",body:"Private administrative update not approved for other members.",updated_at:"2026-12-21T12:00:00Z"};
 const pending = [];
 const writes = { title: 0, description: 0, invite: 0, revoke: 0 };
 let badgeRow=null,badgeSchemaReady=true;let badgeWrites=0;
@@ -68,6 +72,18 @@ const fixture = createServer(async (req, res) => {
         : Array.from(memberships, ([member, role]) => ({ role, project_id: 1, user_id: actors[member] })));
     }
     if (entity === "studio_member_icons") return send(role === "owner" ? [{ user_id: actors.editor, initials: "ED" }] : []);
+    if(dashboardFixture&&entity==="my_project_public_page_path")return send(role?"/published-projects/"+publicId:null);
+    if(dashboardFixture&&entity==="my_project_community"){
+      assert.equal(role,"owner");
+      return send({published:true,announcements:[{...publicUpdate,active:true,revision:1},{...hiddenUpdate,active:false,revision:2}]});
+    }
+    if(dashboardFixture&&entity==="read_project_community")return send({announcements:[publicUpdate],can_follow:true,following:false});
+    if(dashboardFixture&&entity==="link_share_available")return send(role==="owner");
+    if(dashboardFixture&&entity==="work_publication_available")return send(role==="owner");
+    if(dashboardFixture&&entity==="my_project_publication"){
+      assert.equal(role,"owner");
+      return send({enabled:true,published:true,public_id:publicId,revision:1,current_title:project.title,current_about:project.description,current_badge:{shape:"paper",fill:"gold",symbol:"scales",ink:"forest",letter:null},current_start_date:"2026-12-13",current_collaborator_count:3,current_progress:{verses:27,commentary:6,articles:3},published_title:project.title,published_about:project.description,published_badge:null,published_start_date:"2026-12-13",published_collaborator_count:3,published_progress:null,show_public_works:false});
+    }
     if (entity === "project_progress") {
       assert.ok(role);
       if (estimateFixture === "blank") return send({...progress,articleCount:0,originalWordCount:0});
@@ -181,6 +197,45 @@ try {
       badgeSchemaReady=false;await owner.reload();await activeBadge.waitFor();assert.equal(await owner.locator("summary").filter({hasText:"Project icon"}).count(),0);await owner.close();
       console.log(width,dark?"dark":"light","custom project badge preview, save/letter/reset, selector + menu + list, member visibility and older schema PASS");
     }
+    process.exitCode=0;
+  } else if(dashboardFixture){
+    for(const [actor,width,dark] of [["owner",320,false],["editor",390,true],["viewer",768,false],["owner",1280,true],["viewer",1280,false]]){
+      const tab=await page(actor,width,dark);await tab.goto(details);
+      const dashboard=tab.locator("[data-project-dashboard]");
+      const identity=dashboard.getByRole("region",{name:"Project details",exact:true}),latest=dashboard.locator("[data-project-latest-update]"),work=dashboard.locator("[data-project-core-progress]"),tools=dashboard.locator("[data-project-management]");
+      await identity.waitFor();await latest.waitFor();await work.getByRole("heading",{name:"Project progress"}).waitFor();await tools.waitFor();
+      assert.equal(await dashboard.getByRole("link",{name:"Export",exact:true}).count(),1);
+      assert.equal(await identity.getByRole("link",{name:"Export",exact:true}).getAttribute("href"),"/projects/fixture-project/export");
+      assert.equal(await identity.getByRole("link",{name:"View public page",exact:true}).getAttribute("href"),"/published-projects/"+publicId);
+      assert.equal(await latest.getByRole("heading",{name:actor==="owner"?"Hidden newer draft":"Approved milestone"}).count(),1);
+      if(actor==="owner"){
+        assert.equal(await latest.getByText("Hidden",{exact:true}).count(),1);
+        assert.equal(await identity.getByRole("link",{name:/Update public icon/}).count(),1);
+        assert.equal(await tools.locator("[data-public-icon-review]").count(),1);
+        assert.equal(await tools.getByRole("link",{name:"Manage share links",exact:true}).count(),1);
+        assert.equal(await tools.getByRole("link",{name:"Manage public works",exact:true}).count(),1);
+        await latest.getByRole("link",{name:"Manage updates",exact:true}).click();
+        const manager=tools.locator("details").filter({has:tab.locator("summary").filter({hasText:"Announcements"})});
+        await manager.getByRole("button",{name:"New announcement",exact:true}).waitFor();
+        await manager.locator("summary").click();
+        await tab.evaluate(()=>window.scrollTo(0,0));
+      }else{
+        assert.equal(await dashboard.getByText("Hidden newer draft",{exact:true}).count(),0);
+        assert.equal(await dashboard.getByRole("link",{name:/Update public icon/}).count(),0);
+        assert.equal(await dashboard.getByRole("link",{name:"Manage updates",exact:true}).count(),0);
+        assert.equal(await dashboard.getByRole("link",{name:"Manage share links",exact:true}).count(),0);
+        assert.equal(await dashboard.getByRole("button",{name:"New announcement",exact:true}).count(),0);
+      }
+      const [a,b,c,d]=await Promise.all([identity.boundingBox(),latest.boundingBox(),work.boundingBox(),tools.boundingBox()]);
+      assert(a&&b&&c&&d);
+      if(width<1024){assert(b.y>=a.y+a.height-1&&c.y>=b.y+b.height-1&&d.y>=c.y+c.height-1,"mobile visual order: identity, latest, progress, management");}
+      else{assert(Math.abs(a.y-b.y)<2&&Math.abs(c.y-d.y)<2&&b.x>a.x+a.width-2&&d.x>c.x+c.width-2,"desktop two-column dashboard");}
+      assert.ok(await tab.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      if(process.env.DRASHX_DASHBOARD_SHOTS)await tab.screenshot({path:process.env.DRASHX_DASHBOARD_SHOTS+`/project-dashboard-${actor}-${width}.png`,fullPage:true});
+      await tab.close();
+      console.log(width,dark?"dark":"light",actor,"dashboard priority, role-gated latest/update controls, public identity review and contextual actions PASS");
+    }
+    assert.deepEqual(writes,{title:0,description:0,invite:0,revoke:0});
     process.exitCode=0;
   } else if (process.argv.includes("--project-nav-only")) {
     for (const width of [390, 768, 1280]) {

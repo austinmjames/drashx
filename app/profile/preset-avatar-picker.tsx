@@ -9,6 +9,7 @@ import { ProfileAvatar } from "@/app/components/profile-avatar";
 import { CustomAvatarBuilder } from "./custom-avatar-builder";
 import { saveAvatarChoice } from "./actions";
 import { useActionConfirmation } from "@/app/components/action-confirmation";
+import { showActionToast } from "@/app/components/action-toast";
 
 const compactAction="inline-flex min-h-11 items-center justify-center gap-1 rounded-xl px-2 text-xs font-medium text-md-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring";
 
@@ -39,15 +40,15 @@ export function PresetAvatarPicker({initial,publiclyVisible,projectVisible,custo
    currentRevision.current=result.revision;
    setStyle(next);setSavedRecipe(!!next);if(isCustomAvatar(next))lastCustom.current=next;
    root.current?.dispatchEvent(new CustomEvent("dx-avatar-saved",{bubbles:true,detail:{revision:result.revision,avatar:next}}));
-   setMessage("Avatar saved.");return true;
+   return true;
   }catch{setMessage("The avatar could not be saved. Your previous avatar is unchanged.");setError(true);return false;}
   finally{inFlight.current=false;setPending(false);}
  }
- async function applyBuilder(recipe:CustomAvatarRecipe){if(await persist(recipe)){setBuilderInitial(null);requestAnimationFrame(()=>trigger.current?.focus({preventScroll:true}));}}
+ async function applyBuilder(recipe:CustomAvatarRecipe){if(await persist(recipe)){setBuilderInitial(null);requestAnimationFrame(()=>{trigger.current?.focus({preventScroll:true});showActionToast("Avatar saved.","success",{durationMs:5000});});}}
  async function resetToDefault(element:HTMLElement){
   if(!savedRecipe)return;
   if(!await confirm({title:"Use default avatar?",description:"A neutral avatar will replace your current avatar on your published profile and in projects.",action:"Use default"},element))return;
-  await persist(null);
+  if(await persist(null))requestAnimationFrame(()=>showActionToast("Avatar saved.","success",{durationMs:5000}));
  }
  return <div ref={root} className="grid min-w-0 shrink-0 content-start justify-items-center gap-1">
   {/* Preview-only inputs intentionally lack avatar_present: unrelated Profile

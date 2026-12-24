@@ -65,9 +65,9 @@ export function ProjectProgress({ progress, slug }: {
     : [{key:"ranked", label:null, books:activeBooks.slice().sort((a,b) => progressRatio(b) - progressRatio(a))}];
 
   return (
-    <section aria-labelledby="project-progress" className="space-y-4">
-      <h2 id="project-progress" className="text-xl font-medium">Project progress</h2>
-      <dl className="grid grid-cols-2 gap-2 rounded-3xl bg-md-surface-container p-4 sm:grid-cols-3">
+    <section aria-labelledby="project-progress" className="grid min-w-0 gap-2">
+      <h2 id="project-progress" className="text-base font-semibold">Project progress</h2>
+      <dl className="grid min-w-0 grid-cols-2 gap-2 rounded-2xl bg-md-surface-container p-3 sm:grid-cols-3">
         {([
           ["Verses covered", progress ? formatNumber.format(covered) : "Unavailable"],
           ["Commentary entries", progress ? formatNumber.format(progress.commentaries) : "Unavailable"],
@@ -96,8 +96,8 @@ export function ProjectProgress({ progress, slug }: {
       {!progress ? (
         <p className="text-sm text-fg-secondary">Coverage and reply counts could not load. Refresh to try again.</p>
       ) : (
-        <details className="group overflow-hidden rounded-3xl bg-md-surface-container">
-          <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-5 py-3 font-medium focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-focus-ring [&::-webkit-details-marker]:hidden">
+        <details className="group min-w-0 overflow-hidden rounded-2xl bg-md-surface-container">
+          <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-3 py-2 font-medium focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-focus-ring [&::-webkit-details-marker]:hidden">
             Book coverage
             <ChevronDown aria-hidden="true" className="size-5 shrink-0 motion-safe:transition-transform group-open:rotate-180" />
           </summary>

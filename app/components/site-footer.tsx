@@ -30,7 +30,7 @@ export function SiteFooter({ metrics = false }: { metrics?: boolean } = {}) {
             {siteSocials.map(({ id, label, href }) => {
               const mark = socialMarks[id];
               return <a key={id} href={href} aria-label={label} title={label}
-                className="inline-flex size-11 items-center justify-center rounded-full text-black hover:bg-md-surface-high dark:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring">
+                className="inline-flex size-11 items-center justify-center rounded-full text-fg-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring">
                 <svg aria-hidden="true" focusable="false" viewBox={mark.viewBox} fill="currentColor" className={id === "x" ? "size-5" : "size-6"}>
                   <path d={mark.path} />
                 </svg>

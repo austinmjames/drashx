@@ -34,7 +34,8 @@ let needsDetails=false;
 const roundtrip=process.argv.includes("--profile-roundtrip");
 const focusFixture=process.argv.includes("--dec23-focus");
 const delayedFixture=process.argv.includes("--delayed-interaction");
-const contextFixture=delayedFixture||focusFixture||process.argv.includes("--mobile-parity")||process.argv.includes("--sidebar-edge")||process.argv.includes("--resources-directory")||process.argv.includes("--project-resume");
+const mobileProjectHeaderFixture=process.argv.includes("--mobile-project-header");
+const contextFixture=mobileProjectHeaderFixture||delayedFixture||focusFixture||process.argv.includes("--mobile-parity")||process.argv.includes("--sidebar-edge")||process.argv.includes("--resources-directory")||process.argv.includes("--project-resume");
 // Model the expanded profile schema while remaining compatible with the
 // legacy release candidate, which never requests these columns/RPCs.
 const profileSchemaDefaults=()=>({show_bio_public:false,show_status_public:false,
@@ -61,6 +62,7 @@ const api=createServer(async(req,res)=>{
   }
   switch(path.pathname.split("/").at(-1)){
     case "user": return accounts[id]?send(makeUser(id)):send({message:"Not signed in"},401);
+    case "my_project_invitation_count": return send(mobileProjectHeaderFixture&&id===Object.keys(accounts)[2]?2:0);
     case "my_username_status": return send(accounts[id]?{handle:id===jewish?"fixture-author":"fixture-reader",has_claimed:true,pro:false,can_change:false,next_change_at:"2027-01-01T00:00:00Z"}:null);
     case "profiles": return send(accounts[id]?[{id,full_name:"Fixture Account",updated_at:"2026-01-01T00:00:00Z",details_prompted_at:needsDetails?null:"2026-01-01"}]:[]);
     case "legal_documents": return send(fixturePublication);
@@ -509,6 +511,68 @@ if(process.argv.includes("--project-resume")){
   for(const path of ["/pricing","/help/user-guide","/changelog"]){await p.goto(base+path);await footer.waitFor();}
   assert.deepEqual(errors,[]);await ctx.close();console.log(width,colorScheme,"workspace footer absent, public footer preserved, help/legal reachable, transition and dormant analytics PASS");
  }
+} else if(mobileProjectHeaderFixture){
+ for(const [width,colorScheme] of [[320,"light"],[390,"dark"],[768,"light"],[1024,"dark"],[1280,"light"]].filter(([width])=>!process.env.DRASHX_TEST_WIDTH||width===Number(process.env.DRASHX_TEST_WIDTH))){
+  const c=await browser.newContext({viewport:{width,height:860},isMobile:width<768,hasTouch:width<768,colorScheme,reducedMotion:"reduce",serviceWorkers:"block"});
+  await c.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
+  await c.addCookies([{name:"sb-127-auth-token",value:session(jewish),url:base}]);
+  const p=await c.newPage();p.setDefaultTimeout(20000);const errors=[];p.on("pageerror",e=>errors.push(e.message));
+  const context=p.locator("[data-project-context]:visible");
+  const trigger=context.getByRole("button",{name:"Project menu, current: Search fixture",exact:true});
+  const menu=p.getByRole("dialog",{name:"Projects",exact:true});
+  async function geometry(){
+    await p.locator("header[data-workspace-route]").waitFor();
+    await trigger.waitFor();
+    assert.equal(await context.count(),1);
+    const header=await p.locator("header[data-workspace-route]").boundingBox();
+    const search=await p.locator("[data-search-field]").boundingBox();
+    const icon=await trigger.boundingBox();
+    assert(header&&search&&icon);
+    assert(header.height<72,"one header row: "+JSON.stringify(header));
+    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),"no horizontal overflow");
+    assert(search.width>=Math.min(width-170,180),"flexible search remains usable: "+JSON.stringify(search));
+    if(width<1280){
+      assert.equal(await trigger.evaluate(el=>!!el.closest("[data-header-navigation]")),true,"switcher beside global search");
+      assert(icon.width>=44&&icon.height>=44,"44px hit target");
+      assert(icon.x>=search.x+search.width-1,"switcher to right of search");
+      assert(Math.abs((icon.y+icon.height/2)-(search.y+search.height/2))<4,"single aligned top row");
+    }else assert.equal(await context.getAttribute("data-project-context"),"rail","desktop rail unchanged");
+  }
+  await p.goto(base+"/projects/search-fixture/commentary/genesis/1");
+  await geometry();
+  const reader=p.locator("[data-reader-sticky-header]").first();await reader.waitFor();
+  await p.waitForFunction(()=>document.documentElement.style.getPropertyValue("--site-header-height").length>0);
+  assert(await reader.evaluate(el=>Math.abs(parseFloat(getComputedStyle(el).top)-document.querySelector("header[data-workspace-route]").getBoundingClientRect().height)<2),"sticky row below measured site header");
+  await trigger.press("Enter");await menu.waitFor();
+  assert(await menu.getByText("Search fixture",{exact:true}).isVisible());
+  assert.equal(await menu.getByRole("link",{name:"Project manager",exact:true}).getAttribute("href"),"/projects");
+  assert(await menu.getByRole("link",{name:"Create new project",exact:true}).isVisible());
+  assert(await menu.getByRole("link",{name:"View details for Search fixture",exact:true}).isVisible());
+  await p.keyboard.press("Escape");await menu.waitFor({state:"hidden"});await p.waitForFunction(()=>document.activeElement?.getAttribute("aria-label")==="Project menu, current: Search fixture");
+  const dirtyURL=p.url();await p.evaluate(()=>{const form=document.createElement("form");form.id="project-header-fixture-draft";form.dataset.dxAuthoringEditor="";form.dataset.dxAuthoringDirty="true";form.style.height="1px";document.body.append(form);});
+  await trigger.click();await menu.getByRole("link",{name:"Second fixture",exact:true}).click();
+  const confirm=p.getByRole("dialog",{name:"Leave this editor?"});await confirm.waitFor();await confirm.getByRole("button",{name:"Cancel",exact:true}).click();await confirm.waitFor({state:"hidden"});
+  assert.equal(p.url(),dirtyURL);assert(await menu.isVisible());await p.evaluate(()=>document.getElementById("project-header-fixture-draft").remove());
+  await menu.getByRole("link",{name:"Second fixture",exact:true}).click();await p.waitForURL(/\/projects\/second-fixture\/commentary\//);
+  const switched=context.getByRole("button",{name:"Project menu, current: Second fixture",exact:true});await switched.waitFor();assert(await switched.locator("[data-project-badge]").isVisible());
+  await p.reload();await switched.waitFor();
+  if(!process.env.DRASHX_HEADER_READER_ONLY){
+   for(const path of ["/projects/search-fixture","/projects","/settings","/profile/view"]){
+     await p.goto(base+path);await context.getByRole("button",{name:/Project menu, current:/}).waitFor();
+     assert.equal(await context.count(),1);assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+     assert((await p.locator("header[data-workspace-route]").boundingBox()).height<72);
+   }
+   if(width<1280){
+    await c.addCookies([{name:"sb-127-auth-token",value:session(Object.keys(accounts)[2]),url:base}]);
+    await p.goto(base+"/settings");
+    const empty=context.getByRole("button",{name:"Project menu, no current project, 2 pending project invitations",exact:true});await empty.waitFor();assert(await empty.getByText("2",{exact:true}).isVisible());await empty.click();await menu.waitFor();
+    assert.equal(await menu.getByRole("link",{name:/Project invitations/}).getAttribute("href"),"/projects#invitations");
+    assert.equal(await menu.getByRole("link",{name:"Project manager",exact:true}).getAttribute("href"),"/projects");
+    assert.equal(await menu.getByRole("link",{name:"Create new project",exact:true}).getAttribute("href"),"/projects/new");
+   }
+  }
+  assert.deepEqual(errors,[]);await c.close();console.log(width,colorScheme,"single top row, compact project selector, menu, draft guard, switch/reload PASS");
+ }
 } else if(process.argv.includes("--mobile-parity")){
  for(const [width,height,colorScheme] of [[320,860,"light"],[390,860,"dark"],[430,860,"light"],[844,390,"light"],[1280,860,"light"]].filter(([width])=>!process.env.DRASHX_TEST_WIDTH||width===Number(process.env.DRASHX_TEST_WIDTH))){
   const c=await browser.newContext({viewport:{width,height},isMobile:width<768,hasTouch:width<768,colorScheme,serviceWorkers:"block"});
@@ -540,7 +604,7 @@ if(process.argv.includes("--project-resume")){
   const projectTrigger=p.getByRole("button",{name:"Project menu, current: Search fixture",exact:true}).filter({visible:true});await projectTrigger.click();const picker=p.getByRole("dialog",{name:"Projects",exact:true});await picker.waitFor();assert.equal(await picker.getByRole("link",{name:"Project manager",exact:true}).getAttribute("href"),"/projects");assert.equal(await picker.locator("[data-current-project=search-fixture] [aria-current=true]").count(),1);assert.equal(await picker.getByRole("link",{name:"Search fixture",exact:true}).count(),0);assert.match(await picker.getByRole("link",{name:"Second fixture",exact:true}).getAttribute("href"),/\/projects\/second-fixture\/commentary\//);await picker.getByRole("link",{name:"Second fixture",exact:true}).click();await p.waitForURL(/\/projects\/second-fixture\/commentary\//);await p.getByRole("button",{name:"Project menu, current: Second fixture",exact:true}).filter({visible:true}).waitFor();await p.goto(base+"/settings");await p.getByRole("button",{name:"Project menu, current: Second fixture",exact:true}).filter({visible:true}).waitFor();await p.reload();await p.getByRole("button",{name:"Project menu, current: Second fixture",exact:true}).filter({visible:true}).waitFor();assert.equal(await p.locator("[data-project-context]:visible").count(),1);
   await c.addCookies([{name:"sb-127-auth-token",value:session(Object.keys(accounts)[2]),url:base}]);await p.goto(base+"/settings");await names();
   assert(await nav.getByRole("button",{name:"Editor unavailable",exact:true}).isDisabled());const denied=await openMore();for(const label of ["Articles"])assert(await denied.getByRole("button",{name:label+" unavailable",exact:true}).isDisabled());await closeMore();
-  assert.equal(await nav.locator('a[href^="/projects/"]').count(),0);assert.equal(await p.locator("[data-project-context]:visible").getByRole("link",{name:"Create project",exact:true}).getAttribute("href"),"/projects/new");assert.equal(await p.getByRole("button",{name:/Project menu, current:/}).count(),0);assert.deepEqual(faults,[]);console.log(width,colorScheme,"persistent bottom navigation, nested sheets, header overflow, project access, search and desktop PASS");await c.close();
+  assert.equal(await nav.locator('a[href^="/projects/"]').count(),0);if(width<1280){await p.locator("[data-project-context]:visible").getByRole("button",{name:"Project menu, no current project",exact:true}).click();const empty=p.getByRole("dialog",{name:"Projects",exact:true});await empty.waitFor();assert.equal(await empty.getByRole("link",{name:"Create new project",exact:true}).getAttribute("href"),"/projects/new");await p.keyboard.press("Escape");await empty.waitFor({state:"hidden"});}else assert.equal(await p.locator("[data-project-context]:visible").getByRole("link",{name:"Create project",exact:true}).getAttribute("href"),"/projects/new");assert.equal(await p.getByRole("button",{name:/Project menu, current:/}).count(),0);assert.deepEqual(faults,[]);console.log(width,colorScheme,"persistent bottom navigation, nested sheets, header overflow, project access, search and desktop PASS");await c.close();
  }
 } else if(process.argv.includes("--project-menus")){
   for(const width of [320,390,1280]){

@@ -17,6 +17,7 @@ import { useCommentaryRefresh } from "./commentary-refresh";
 import { focusInCommentaryPane } from "./commentary-pane-focus";
 import { accountButtonClass, accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
 import { Skeleton } from "@/app/components/skeleton";
+import { dialogSurfaceClass } from "@/app/components/dialog-surface";
 import { SelectMenu } from "@/app/components/select-menu";
 import { WritingWordCount } from "@/app/components/writing-word-count";
 import { commentaryWordCount } from "@/lib/writing-word-count";
@@ -715,7 +716,7 @@ function StudioEditorForm({ namedEdition, proposedTranslationName, proposedFamil
     {translation && <dialog ref={removeDialog} aria-labelledby={removeTitle} aria-describedby={removeDescription}
       onKeyDown={event=>{if(event.key==="Escape") event.stopPropagation();}}
       onClose={()=>setRemoval(null)}
-      className="m-auto w-[min(25rem,calc(100%-2rem))] max-h-[85dvh] overflow-auto rounded-2xl border border-border-control bg-md-dialog p-5 text-fg-primary backdrop:bg-black/50">
+      className={dialogSurfaceClass + " m-auto w-[min(25rem,calc(100%-2rem))] max-h-[85dvh] overflow-auto p-5"}>
       <div className="grid gap-3">
         <h2 id={removeTitle} className="text-lg font-semibold">{removeCount === 1 ? "Delete this footnote?" : `Delete these ${removeCount} footnotes?`}</h2>
         <p id={removeDescription} className="text-sm text-fg-secondary">This removes the footnote from the translation and the Footnotes list.</p>
