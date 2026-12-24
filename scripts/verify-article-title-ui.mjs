@@ -109,7 +109,7 @@ try {
       await page.waitForURL(url=>url.pathname===new URL(chapter).pathname);
       assert.equal(deletes,initialDeletes+1);assert.deepEqual(rows.map(row=>row.id),[102,103]);
       await page.goto(chapter);
-      const panelOpen=page.getByRole("button",{name:/^Articles for /}).first();
+      const panelOpen=page.getByRole("button",{name:/^View articles for /}).first();
       if(width<768)await panelOpen.tap();else await panelOpen.press("Enter");
       const panel=width<768?page.getByRole("dialog",{name:"Articles",exact:true}):page.getByRole("complementary",{name:"Articles panel"});
       const options=panel.getByRole("button",{name:"Options for Second article",exact:true});
@@ -154,7 +154,7 @@ try {
       if(width<768)await page.locator("dialog.studio-commentary-sheet [data-studio-sheet-heading]").waitFor({state:"attached"});
       const verseHeading = page.getByRole("heading", { name: "Genesis 1", exact: true }).first();
       const sticky = page.locator("[data-reader-sticky-header]");
-      const add = sticky.getByRole("link", { name: "Add article to Genesis 1", exact: true });
+      const add = sticky.getByRole("button", { name: "View articles for Genesis 1", exact: true });
       await add.waitFor();
       const addBox = await add.boundingBox(), headingBox = await verseHeading.boundingBox();
       assert.ok(addBox && headingBox && addBox.width >= 44 && addBox.height >= 44);
@@ -163,20 +163,22 @@ try {
       const readerOptionsBox=await readerOptions.boundingBox();assert.ok(readerOptionsBox&&readerOptionsBox.x>=addBox.x+addBox.width&&Math.abs(readerOptionsBox.y-addBox.y)<2);
       await page.locator('[id="Gen.1.12"]').evaluate(el=>el.scrollIntoView({block:"start",behavior:"instant"}));
       await page.waitForFunction(()=>{const row=document.querySelector("[data-reader-sticky-header]"),nav=document.querySelector("header[data-workspace-route]");return row&&nav&&Math.abs(row.getBoundingClientRect().top-nav.getBoundingClientRect().bottom)<=2;});
-      assert.equal(await sticky.getByRole("link",{name:"Add article to Genesis 1",exact:true}).count(),1);
+      assert.equal(await sticky.getByRole("button",{name:"View articles for Genesis 1",exact:true}).count(),1);
       const pinnedAdd=await add.elementHandle(),pinnedOptions=await readerOptions.elementHandle();
       const beforeTransition=await pinnedOptions.boundingBox();
       await page.locator('[id="Gen.1.31"]').evaluate(el=>el.scrollIntoView({block:"end",behavior:"instant"}));
       await page.locator('[data-reader-key="genesis:2"]').waitFor({timeout:30000});
       await page.locator('[id="Gen.2.10"]').evaluate(el=>el.scrollIntoView({block:"start",behavior:"instant"}));
-      const nextAdd=sticky.getByRole("link",{name:"Add article to Genesis 2",exact:true});await nextAdd.waitFor();
-      assert.match(await nextAdd.getAttribute("href"),/\/genesis\/2\/introductions\/new\?scope=chapter$/);
-      assert.equal(await pinnedAdd.evaluate(el=>el.isConnected&&el.getAttribute("aria-label")==="Add article to Genesis 2"),true);
+      const nextAdd=sticky.getByRole("button",{name:"View articles for Genesis 2",exact:true});await nextAdd.waitFor();
+      assert.equal(await sticky.getByRole("link",{name:/Add article/}).count(),0);
+      assert.equal(await pinnedAdd.evaluate(el=>el.isConnected&&el.getAttribute("aria-label")==="View articles for Genesis 2"),true);
+      await nextAdd.click();const nextPanel=width<768?page.getByRole("dialog",{name:"Articles",exact:true}):page.getByRole("complementary",{name:"Articles panel"});await nextPanel.waitFor();assert.match(await nextPanel.getByRole("link",{name:"Add article",exact:true}).getAttribute("href"),/\/genesis\/2\/introductions\/new\?scope=chapter$/);if(width<768)await nextPanel.getByRole("button",{name:"Back to reader",exact:true}).click();
+
       const afterTransition=await pinnedOptions.boundingBox();assert.ok(beforeTransition&&afterTransition&&Math.abs(beforeTransition.x-afterTransition.x)<2&&Math.abs(beforeTransition.y-afterTransition.y)<2);
       await page.locator('[id="Gen.1.12"]').evaluate(el=>el.scrollIntoView({block:"start",behavior:"instant"}));await add.waitFor();
       await page.waitForURL(url=>url.pathname===new URL(chapter).pathname);
-      assert.equal(await add.getAttribute("href"), new URL(route+"/new?scope=chapter").pathname+"?scope=chapter");
-      assert.equal(await add.getAttribute("title"),"Add article to Genesis 1");
+      assert.equal(await sticky.getByRole("link",{name:/Add article/}).count(),0);
+      assert.equal(await add.getAttribute("title"),"View articles for Genesis 1");
       assert.equal((await add.innerText()).trim(),"");
       const writesBeforeAdd = writes;
       await page.evaluate(()=>{
@@ -190,11 +192,14 @@ try {
       assert.equal(new URL(page.url()).pathname, new URL(chapter).pathname);
       await page.locator("#unsaved-fixture-form").evaluate(form=>form.remove());
       if(width<768)await add.tap(); else await add.press("Enter");
+      const articlePanel=width<768?page.getByRole("dialog",{name:"Articles",exact:true}):page.getByRole("complementary",{name:"Articles panel"});
+      await articlePanel.waitFor();const scopedTabs=articlePanel.getByRole("tablist",{name:"Article categories"});await scopedTabs.getByRole("tab",{name:"Project",exact:true}).waitFor();await scopedTabs.getByRole("tab",{name:"Book",exact:true}).waitFor();assert.equal(await scopedTabs.getByRole("tab",{name:"Chapter",exact:true}).getAttribute("aria-selected"),"true");
+      await articlePanel.getByRole("link",{name:"Add article",exact:true}).click();
       await page.waitForURL(url=>url.pathname.endsWith("/introductions/new") && url.searchParams.get("scope")==="chapter");
       await page.getByRole("heading",{name:"New article",exact:true}).waitFor();
       assert.equal(writes,writesBeforeAdd,"Opening the editor must not create an article");
       await page.goto(chapter);
-      const open = page.getByRole("button",{name:/^Articles for /}).first();
+      const open = page.getByRole("button",{name:/^View articles for /}).first();
       if(width<768)await open.tap(); else await open.press("Enter");
       const sheet=width<768?page.getByRole("dialog",{name:"Articles",exact:true}):page.getByRole("complementary",{name:"Articles panel"});
       const tabs=sheet.getByRole("tablist",{name:"Article categories",exact:true});

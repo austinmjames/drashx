@@ -21,19 +21,19 @@ function Menorah({className,strokeWidth,size,color}:{className?:string;strokeWid
 export const projectBadgeSymbolIcons={...marks,menorah:Menorah,none:null,letter:null};
 /** The visible project name supplies the accessible identity; its badge is decorative. */
 export function ProjectBadge({ slug, name, badge, size = "normal" }: {
-  slug: string; name?:string; badge?: ProjectBadgeStyle | null; size?: "normal" | "preview" | "header";
+  slug: string; name?:string; badge?: ProjectBadgeStyle | null; size?: "normal" | "preview" | "header" | "switcher";
 }) {
   const style=badge??automaticProjectBadge(name??slug);
   const Mark=projectBadgeSymbolIcons[style.symbol];
-  if(style.icon_config)return <span aria-hidden="true" data-project-badge data-rich-project-badge className={`inline-grid shrink-0 place-items-center ${size==="preview"?"size-16":size==="header"?"size-10 sm:size-16":"size-7"}`}><ProjectIconSvg size={64} className="size-full" config={style.icon_config}/></span>;
+  if(style.icon_config)return <span aria-hidden="true" data-project-badge data-rich-project-badge className={`inline-grid shrink-0 place-items-center ${size==="preview"?"size-16":size==="header"?"size-10 sm:size-16":size==="switcher"?"size-9":"size-7"}`}><ProjectIconSvg size={64} className="size-full" config={style.icon_config}/></span>;
   return <span aria-hidden="true" data-project-badge data-badge-fill={style.fill} data-badge-ink={style.ink} data-automatic-badge={badge?undefined:"true"}
-    className={`dx-project-badge relative inline-grid shrink-0 place-items-center ${size === "preview" ? "size-16" : size==="header"?"size-10 sm:size-16":"size-7"}`}>
+    className={`dx-project-badge relative inline-grid shrink-0 place-items-center ${size === "preview" ? "size-16" : size==="header"?"size-10 sm:size-16":size==="switcher"?"size-9":"size-7"}`}>
     <svg viewBox="0 0 28 28" className="absolute inset-0 size-full" fill="var(--badge-fill)" aria-hidden="true">
       <path d={projectBadgeShapePaths[style.shape]} stroke="var(--badge-fill-edge)" strokeWidth="1.1" strokeLinejoin="round" />
       {style.shape === "paper" && <path d="M18 2v5h5" fill="none" stroke="var(--badge-fill-edge)" strokeWidth=".75" />}
       {style.shape === "book" && <path d="M7.5 3v22" fill="none" stroke="var(--badge-fill-edge)" strokeWidth=".7" />}
     </svg>
-    <span className={`relative inline-flex items-center justify-center font-semibold leading-none ${style.shape === "folder" || style.shape==="triangle" ? "translate-y-px" : ""} ${size === "preview" ? "size-7 text-xl" : size==="header"?"size-5 text-base sm:size-7 sm:text-xl":"size-3 text-[10px]"}`}>
+    <span className={`relative inline-flex items-center justify-center font-semibold leading-none ${style.shape === "folder" || style.shape==="triangle" ? "translate-y-px" : ""} ${size === "preview" ? "size-7 text-xl" : size==="header"?"size-5 text-base sm:size-7 sm:text-xl":size==="switcher"?"size-4 text-sm":"size-3 text-[10px]"}`}>
       {style.symbol==="letter"?<bdi className="dx-badge-custom-glyph">{parseBadgeGlyph(style.letter)}</bdi>:Mark&&<><Mark className="absolute size-full text-[var(--badge-ink-edge)]" strokeWidth={3.2}/><Mark className="relative size-full" strokeWidth={1.65}/></>}
     </span>
   </span>;
