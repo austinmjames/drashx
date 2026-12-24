@@ -62,3 +62,21 @@ Extends #182. Today a route is straight lines between the stops an editor picks.
 - Works at phone, tablet and desktop widths, and follows the permission and publication rules in #182.
 
 **Needs first:** openly licensed terrain and port data, with source, version and attribution recorded. The bundled Natural Earth coastlines can separate land from water, but hold no terrain or ports.
+
+## #102 — More map types
+
+Extends #182. Project maps have one style today: a world outline with lakes and rivers. Offer a few more, from less detail to more.
+
+**Scope**
+- Let the editor choose a map type for each project map. Suggested set, to confirm before building:
+  - **Outline:** coastlines only, for simple printed maps.
+  - **Standard:** today's map. This stays the default.
+  - **Detailed:** finer coastlines, more rivers and lakes, and labels for seas and regions.
+  - **Terrain:** shaded hills and valleys. Uses the same terrain data as the land paths in #084.
+- Pins, routes and labels stay where they are when the type changes.
+
+**Acceptance**
+- Existing maps keep their current look until an editor changes the type.
+- The chosen type is used on screen, in the public snapshot and in the PDF. Every type reads clearly in light, dark, sepia and grayscale print.
+- Detailed data loads only when that type is chosen, so other maps do not get slower.
+- Each type records its data source, version, license and attribution. Only public-domain or compatible openly licensed data is used.
