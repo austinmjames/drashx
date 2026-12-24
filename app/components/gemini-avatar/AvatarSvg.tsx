@@ -1598,10 +1598,11 @@ export function getFaceMetrics(shape: string): FaceMetrics {
       if (kind === 'background') {
         const bg = BACKGROUNDS.find(b => b.id === id) || BACKGROUNDS[0];
         const stops = bg.stops.map(s => `<stop offset="${s.offset}" stop-color="${s.color}"/>`).join('');
-        const def = bg.type === 'radial'
+        const flat=bg.id==='soft-slate'?'#DDE4EA':bg.id==='solid-blue'||bg.type==='solid'?bg.swatch??bg.stops[0].color:null;
+        const def = flat?'':bg.type === 'radial'
           ? `<radialGradient id="${safeId}-bg" cx="35%" cy="28%" r="82%">${stops}</radialGradient>`
           : `<linearGradient id="${safeId}-bg" x1="0%" y1="0%" x2="100%" y2="100%">${stops}</linearGradient>`;
-        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="60" height="60"><defs>${def}</defs><rect x="2" y="2" width="60" height="60" rx="14" fill="url(#${safeId}-bg)"/></svg>`;
+        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="60" height="60"><defs>${def}</defs><rect x="2" y="2" width="60" height="60" rx="14" fill="${flat??`url(#${safeId}-bg)`}"/></svg>`;
       }
       if (kind === 'faceShape') return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="62 48 132 148" width="58" height="58"><path d="${getFacePath(id)}" fill="#FFFFFF" stroke="#475569" stroke-width="5"/></svg>`;
       if (kind === 'skinTone') { const st = SKIN_TONES.find(s => s.id === id) || SKIN_TONES[2]; return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="46" height="46"><circle cx="24" cy="24" r="21" fill="${st.base}" stroke="rgba(15,23,42,0.12)" stroke-width="1.5"/></svg>`; }
@@ -1861,10 +1862,11 @@ export function getFaceMetrics(shape: string): FaceMetrics {
       const outfitColor = OUTFIT_COLORS.find(c => c.id === cfg.outfitColor) || OUTFIT_COLORS[0];
       const m = getFaceMetrics(cfg.faceShape);
 
-      const bgId = idPrefix + '-bg', clipId = idPrefix + '-clip', faceId = idPrefix + '-face', hairId = idPrefix + '-hair';
-      const hairFill = `url(#${hairId})`;
+      const bgId = idPrefix + '-bg', clipId = idPrefix + '-clip', hairId = idPrefix + '-hair';
+      const hairFill = toneStyle==='solid'?hair.base:`url(#${hairId})`;
+      const flatBackground=bg.id==='soft-slate'?'#DDE4EA':bg.id==='solid-blue'||bg.type==='solid'?bg.swatch??bg.stops[0].color:null;
       const stops = bg.stops.map(s => `<stop offset="${s.offset}" stop-color="${s.color}"/>`).join('');
-      const bgDef = bg.type === 'radial'
+      const bgDef = flatBackground?'':bg.type === 'radial'
         ? `<radialGradient id="${bgId}" cx="35%" cy="28%" r="82%">${stops}</radialGradient>`
         : `<linearGradient id="${bgId}" x1="0%" y1="0%" x2="100%" y2="100%">${stops}</linearGradient>`;
       const headwearSecColor = (HEADWEAR_COLORS.find(c => c.id === (cfg.headwearSecondaryColor || 'burgundy')) || HEADWEAR_COLORS[0]).swatch ?? '#1E3A5F';
@@ -1887,12 +1889,8 @@ export function getFaceMetrics(shape: string): FaceMetrics {
   <title>${title}</title>
   <defs>
     ${bgDef}
-    ${toneStyle==='solid'? `<radialGradient id="${hairId}" cx="35%" cy="22%" r="83%"><stop offset="0%" stop-color="${hair.highlight}"/><stop offset="43%" stop-color="${hair.base}"/><stop offset="100%" stop-color="${hair.shadow}"/></radialGradient>`:buildHairGrad(hairId, toneStyle, hair.base, hair2.base, hair.shadow)}
-    ${buildFadeGradDefs(idPrefix, hair.base)}${buildFadeGradDefs(idPrefix+'-actual',hair.base)}
-    <radialGradient id="${faceId}" cx="42%" cy="32%" r="72%"><stop offset="0%" stop-color="${skin.highlight}"/><stop offset="68%" stop-color="${skin.base}"/><stop offset="100%" stop-color="${skin.shadow}"/></radialGradient>
-    <radialGradient id="${idPrefix}-iris" cx="38%" cy="28%" r="75%"><stop offset="0%" stop-color="${eyeColor}"/><stop offset="50%" stop-color="${eyeColor}"/><stop offset="100%" stop-color="${cfg.eyeColor==='pure-white'?'#dedede':'#172033'}"/></radialGradient>
-    <linearGradient id="${idPrefix}-sclera" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#b7a89d"/><stop offset="40%" stop-color="#fffdf7"/><stop offset="100%" stop-color="#ece3da"/></linearGradient>
-    <radialGradient id="${idPrefix}-nose-light"><stop offset="0%" stop-color="${skin.highlight}" stop-opacity=".9"/><stop offset="100%" stop-color="${skin.highlight}" stop-opacity="0"/></radialGradient>
+    ${toneStyle==='solid'?'':buildHairGrad(hairId, toneStyle, hair.base, hair2.base, hair.shadow)}
+    ${buildFadeGradDefs(idPrefix,hair.base)}${buildFadeGradDefs(idPrefix+'-actual',hair.base)}
     <clipPath id="${clipId}"><circle cx="128" cy="128" r="128"/></clipPath>
     <clipPath id="${idPrefix}-face-clip"><path d="${getFacePath('oval')}"/></clipPath>
     <clipPath id="${idPrefix}-actual-face-clip"><path d="${getFacePath(cfg.faceShape)}"/></clipPath>
@@ -1900,9 +1898,7 @@ export function getFaceMetrics(shape: string): FaceMetrics {
     <clipPath id="${brimClipId}"><path d="${hatHairAperture(cfg.headwear,cfg.hairstyle,m)}"/></clipPath>
   </defs>
   <g ${clipAttr}>
-    <rect width="256" height="256" fill="url(#${bgId})"/>
-    ${bg.orbColor ? `<circle cx="192" cy="56" r="76" fill="${bg.orbColor}" opacity="${bg.orbOpacity ?? .25}"/>` : ''}
-    ${bg.orbColor ? `<circle cx="52" cy="212" r="64" fill="${bg.orbColor}" opacity="${(bg.orbOpacity ?? .25) * 0.5}"/>` : ''}
+    <rect data-avatar-background-art="true" width="256" height="256" fill="${flatBackground??`url(#${bgId})`}"/>
     ${renderExtras(cfg.extras, m, null, 'behind')}
     ${cfg.extras.includes('halo')?renderPortraitHalo():''}
     <g data-portrait-foreground-scale="${foregroundScale}" transform="${foregroundTransform}">
@@ -1915,9 +1911,9 @@ export function getFaceMetrics(shape: string): FaceMetrics {
     ${(()=>{const markup=renderExtras(bodyExtras,m,OUTFIT_COLORS.find(c=>c.id===(cfg.outfitSecondaryColor||'warm-oatmeal'))||OUTFIT_COLORS[5],'front',cfg.earSize,cfg.outfit);return cfg.jewelryColor==='silver'?markup.replace(/#E5B94C/g,'#CBD5E1').replace(/#B78926/g,'#64748B').replace(/#FFF7D6|#FFF8DB/g,'#F8FAFC'):markup})()}
     <g transform="${rigTransform}" data-portrait-head-scale="${headX}">
     ${!fullWrapHeadwear ? renderEars(m,skin.base,skin.shadow,cfg.earSize,cfg.earShape) : ''}
-    <path d="${getFacePath(cfg.faceShape)}" fill="url(#${faceId})"/>
+    <path data-portrait-skin-fill="true" d="${getFacePath(cfg.faceShape)}" fill="${skin.base}"/>
     ${(() => { const stg = AGE_STAGES.find(a => a.id === (cfg.ageStage || ({youth:'youth',adult:'no-blush','middle-aged':'weathered',senior:'elder'} as const)[cfg.ageAppearance])) || AGE_STAGES[0]; return (stg.id==='youth'?`<path d="M88 130 Q103 120 117 137 L112 151 Q93 151 88 130Z M168 130 Q153 120 139 137 L144 151 Q163 151 168 130Z" fill="${skin.blush}" opacity=".35" data-layer="youth-flush"/>`:'') + renderAgeTexture(stg.id, skin.shadow, m); })()}
-    <ellipse cx="127" cy="133" rx="9" ry="12" fill="url(#${idPrefix}-nose-light)"/>${configuredNose(cfg.nose,skin.shadow).replace('stroke-width="2.3"','stroke-width="1.9"')}
+    ${configuredNose(cfg.nose,skin.shadow).replace('stroke-width="2.3"','stroke-width="1.9"')}
     ${hideHair ? '' : (standardHat ? `<g data-clip="below-brim" clip-path="url(#${brimClipId})">${fittedHairFront(cfg.hairstyle,hairFill,hair.highlight,hair.shadow,m,idPrefix,cfg.headwear)}${renderHatSideRoots(cfg.hairstyle,hairFill,hair.highlight,m)}</g>` : fittedHairFront(cfg.hairstyle,hairFill,hair.highlight,hair.shadow,m,idPrefix,cfg.headwear))}
     ${hideHair?'':standardHat?`<g data-clip="hat-side-locks" clip-path="url(#${brimClipId})">${fittedHairLocks(cfg.hairstyle,hairFill,hair.shadow,hair.highlight,m,idPrefix)}</g>`:fittedHairLocks(cfg.hairstyle,hairFill,hair.shadow,hair.highlight,m,idPrefix)}
     ${renderFreckles(cfg.freckles || 'none', skin.shadow, m)}
@@ -1927,7 +1923,7 @@ export function getFaceMetrics(shape: string): FaceMetrics {
     ${hideHair?'':renderPeyot(cfg.peyot || 'none', hairFill, hair.shadow, m,cfg.earSize)}
     <g transform="translate(0 -3)">${configuredBrow(cfg.eyebrows,hair.base,cfg.eyebrowThickness)}</g>
     ${cfg.scar === 'black-eye' ? renderScar('black-eye', skin.shadow, m, idPrefix) : ''}
-    <g data-portrait-eye-shape="${cfg.eyes}" data-eye-spacing="${cfg.eyeSpacing??'normal'}" transform="translate(128 121) scale(1.05 1.53) translate(-128 -121)">${renderEyes(cfg.eyes, eyeColor,cfg.eyeSpacing).replaceAll('fill="#FFFFFF"','fill="url(#'+idPrefix+'-sclera)"').replaceAll('fill="'+eyeColor+'"','fill="url(#'+idPrefix+'-iris)"').replace(/(<circle[^>]* r="(?:1\.[0-9]|1|2\.1)" )fill="url\(#[^"]+?-sclera\)"/g,'$1fill="#FFFFFF"')}${cfg.presentation==='feminine'?feminineLashes(cfg.eyes):''}</g>
+    <g data-portrait-eye-shape="${cfg.eyes}" data-eye-spacing="${cfg.eyeSpacing??'normal'}" transform="translate(128 121) scale(1.05 1.53) translate(-128 -121)">${renderEyes(cfg.eyes, eyeColor,cfg.eyeSpacing)}${cfg.presentation==='feminine'?feminineLashes(cfg.eyes):''}</g>
     ${cfg.scar && cfg.scar !== 'black-eye' ? renderScar(cfg.scar, skin.shadow, m, idPrefix) : ''}
     ${renderEyewear(cfg.eyewear, eyewearColor, m, idPrefix)}
     <g transform="translate(0 ${kippahLift})">${fitHatVolume(renderHeadwearFront(cfg.headwear, cfg.outfit==='burqa'?outfitColor.base:headwearColor, m, headwearSecColor,cfg.faceShape),cfg.headwear,m)}</g>
