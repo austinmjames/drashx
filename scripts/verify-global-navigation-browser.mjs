@@ -152,7 +152,27 @@ let browser;
 try {
 let ready=false;for(let i=0;i<60&&!ready;i++){try{ready=(await fetch(base+"/login",{signal:AbortSignal.timeout(5000)})).ok;}catch{await sleep(200);}}assert(ready);
 browser=await chromium.launch({executablePath:await bundled.executablePath(),args:bundled.args});
-if(process.argv.includes("--sticky-reader")){
+if(process.argv.includes("--project-list-runtime")){
+  // Build without Supabase, then serve with the disposable runtime API above.
+  // The build-time NotConfigured view must never flash in the project list.
+  for(const [width,colorScheme] of [[390,"dark"],[1280,"light"]]){
+    const c=await browser.newContext({viewport:{width,height:850},hasTouch:width<768,colorScheme,reducedMotion:"reduce",serviceWorkers:"block"});
+    await c.addCookies([{name:"sb-127-auth-token",value:session(jewish),url:base}]);
+    await c.route("**/*",async r=>{if(new URL(r.request().url()).origin!==base)return r.abort();if(r.request().resourceType()==="script")await sleep(180);return r.continue();});
+    await c.addInitScript(()=>{window.staleConfigurationFrames=0;const observe=()=>{if([...document.querySelectorAll('main [role="status"]')].some(e=>e.getClientRects().length&&e.textContent.includes("Supabase is not configured")))window.staleConfigurationFrames++;};new MutationObserver(observe).observe(document,{subtree:true,childList:true,attributes:true});});
+    const page=await c.newPage();page.setDefaultTimeout(15000);const errors=[];page.on("pageerror",error=>errors.push(error.message));
+    for(const load of [()=>page.goto(base+"/projects",{waitUntil:"commit"}),()=>page.reload({waitUntil:"commit"})]){
+      await load();await page.getByRole("heading",{name:"Projects",exact:true}).waitFor();
+      await page.getByRole("link",{name:"Search fixture",exact:true}).waitFor();
+      await page.getByRole("navigation",{name:"Workspace navigation",exact:true}).filter({visible:true}).waitFor();
+      await page.waitForTimeout(500);
+      assert.equal(await page.evaluate(()=>window.staleConfigurationFrames),0,"build-time configuration warning must never be visible");
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      assert.deepEqual(errors,[],"project-list hydration must be error-free");
+    }
+    console.log(width,colorScheme,"project-list runtime configuration, cold load and refresh PASS");await c.close();
+  }
+}else if(process.argv.includes("--sticky-reader")){
   // Signed-in refresh regression: even before the independently streamed rail
   // mounts, the current route (from middleware) must suppress retired chrome.
   for(const width of [320,390,768,1280]){

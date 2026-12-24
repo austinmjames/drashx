@@ -10,6 +10,7 @@ import { accountButtonClass } from "@/app/components/account-fields";
 import { ProjectLoading } from "@/app/components/project-loading";
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import { Suspense } from "react";
 import { NotConfigured } from "@/app/components/not-configured";
 import { PROJECT_ACCESS_LABELS, PROJECT_PERMISSION_LABELS, projectAccessFor } from "@/lib/project-access";
@@ -26,6 +27,9 @@ export default function ProjectsPage({searchParams}:{searchParams:Promise<Record
 }
 
 async function ProjectList({searchParams}:{searchParams:Promise<Record<string,string|string[]|undefined>>}) {
+  // The build-time environment can differ from the running deployment. Do not
+  // pre-render the unconfigured fallback into an authenticated request shell.
+  await connection();
   if (!supabaseEnv().configured) {
     return (
       <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 px-4 py-8 sm:px-6 sm:py-16">
