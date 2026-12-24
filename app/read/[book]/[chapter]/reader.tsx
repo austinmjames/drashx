@@ -184,7 +184,7 @@ export function Reader({
     if (scrollAdjust.current == null) return;
     const {key,top}=scrollAdjust.current;
     scrollAdjust.current=null;
-    const anchor=rootRef.current?.querySelector<HTMLElement>(`[data-reader-key="${CSS.escape(key)}"]`);
+    const anchor=rootRef.current?.querySelector<HTMLElement>(`[data-reader-key="${CSS.escape(key)}"] [data-reader-chapter-intro]`);
     if(anchor) {
       const delta=anchor.getBoundingClientRect().top-top;
       if(delta) window.scrollBy({top:delta,behavior:"instant"});
@@ -203,7 +203,7 @@ export function Reader({
     const holdPreviousAnchor = () => {
       if (direction !== "prev") return;
       const key = `${edge.slug}:${edge.chapter}`;
-      const anchor = rootRef.current?.querySelector<HTMLElement>(`[data-reader-key="${CSS.escape(key)}"]`);
+      const anchor = rootRef.current?.querySelector<HTMLElement>(`[data-reader-key="${CSS.escape(key)}"] [data-reader-chapter-intro]`);
       if (anchor) scrollAdjust.current = { key, top: anchor.getBoundingClientRect().top };
     };
     loading.current[direction] = true;
@@ -292,24 +292,19 @@ export function Reader({
       // The shared row never moves between sections. Change the title when
       // the next section reaches the reading line just below it.
       const threshold = (header?.getBoundingClientRect().bottom ?? 128) + 1;
-      // A heading above the reading line is not enough: the whole chapter
-      // may already be offscreen. In the gap, use the next visible chapter,
-      // including just after compensation for a prepended chapter.
+      // The in-flow heading marks the chapter boundary. Keep the current
+      // title during the gap before the next heading reaches the reading line,
+      // including on reverse scrolling. Each loaded section stays in the DOM.
       let current: HTMLElement | undefined;
       let nextVisible: HTMLElement | undefined;
       for (const node of nodes) {
-        const bounds = node.getBoundingClientRect();
-        if (bounds.bottom <= threshold) continue;
-        if (bounds.top <= threshold) current = node;
+        const heading = node.querySelector<HTMLElement>("[data-reader-chapter-heading]:not([data-reader-heading-hidden])");
+        const start = (heading ?? node).getBoundingClientRect().top;
+        if (start <= threshold) current = node;
         else { nextVisible = node; break; }
       }
-      // Prepending a chapter can leave only a few pixels of its previous
-      // neighbor at the reading line. Don't let that sliver replace the
-      // chapter the reader can actually see below it.
-      const previousTail = current && nextVisible && nextVisible.getBoundingClientRect().top < window.innerHeight
-        && current.getBoundingClientRect().bottom - threshold < 24;
-      const visible = previousTail ? nextVisible : current ?? nextVisible;
-      if (positionCookie && !settlingResume.current && visible?.dataset.slug && visible.dataset.chapter) {
+      const visible = current ?? nextVisible;
+      if (positionCookie && !settlingResume.current && visible?.dataset.slug && visible.dataset.chapter && visible.getBoundingClientRect().bottom > threshold) {
         // Track the line just inside the reading area, below sticky chrome and
         // scroll margin. Use the verse's text card rather than any front matter.
         const readingLine = threshold + 20;
@@ -355,7 +350,10 @@ export function Reader({
     const requestScroll = () => { if (!frame) frame = requestAnimationFrame(onScroll); };
     requestScroll();
     window.addEventListener("scroll", requestScroll, { passive: true });
+    const resize = new ResizeObserver(requestScroll);
+    resize.observe(root);
     return () => {
+      resize.disconnect();
       if (frame) cancelAnimationFrame(frame);
       window.removeEventListener("scroll", requestScroll);
     };
@@ -444,6 +442,10 @@ export function Reader({
           const unit = chapter.chapterLabel && chapter.chapterLabel !== "Chapter" ? `${chapter.chapterLabel} ` : "";
           const chapterLabel = `${readerBookName(naming, chapter.slug, chapter.title)} ${unit}${displayChapters.length > 1 ? `${firstDisplayChapter}–${displayChapters.at(-1)}` : firstDisplayChapter}`;
           const showArticleActions = first ? hasIntroductions : Boolean(extra?.introductionPanel);
+          // The directly opened first chapter already has its title in the
+          // persistent row. All later or prepended chapters expose the full
+          // in-flow title, even when they are not yet the active chapter.
+          const hideHeading = first && chapter === chapters[0];
           return (
           <OriginalSourceScope key={`${chapter.slug}-${chapter.chapter}`} book={chapter.slug} project={project} choices={chapter.publicOriginalChoices}>
           <section
@@ -455,9 +457,9 @@ export function Reader({
             data-initial-display-chapter={firstDisplayChapter}
             className="pb-10"
           >
-            <h2 className="sr-only">{chapterLabel}</h2>
-            <header id={showArticleActions ? `introductions-${chapter.slug}-${chapter.chapter}` : undefined}
-              className="mb-4 mt-3 scroll-mt-[calc(var(--site-header-height,7.5625rem)+4.5rem)] md:scroll-mt-[calc(var(--site-header-height,4.3125rem)+4.5rem)]">
+            <h2 data-reader-chapter-heading data-reader-heading-hidden={hideHeading?"true":undefined} className={hideHeading?"sr-only":"min-w-0 break-words font-display text-xl font-semibold leading-tight tracking-tight text-fg-primary"}>{chapterLabel}</h2>
+            <header data-reader-chapter-intro id={showArticleActions ? `introductions-${chapter.slug}-${chapter.chapter}` : undefined}
+              className={`mb-4 ${hideHeading?"mt-3":"mt-1"} scroll-mt-[calc(var(--site-header-height,7.5625rem)+4.5rem)] md:scroll-mt-[calc(var(--site-header-height,4.3125rem)+4.5rem)]`}>
               {(chapter.showWorkTitle ?? chapter.chapter === 1) && <p className="text-xs font-semibold tracking-[0.12em] uppercase text-fg-secondary">{chapter.work === "tanakh" || (!chapter.work && chapter.languageCode === "hbo") ? hebrewBibleName(naming) : chapter.workTitle}</p>}
               {!project && first && <div className={`${pageTitleRowClass} justify-end`}><PublicChapterLinks chapter={chapter} naming={naming} /></div>}
               {alternate && <p className="mt-1 text-xs text-fg-secondary">{verseNumberingName(numbering)}</p>}
