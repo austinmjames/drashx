@@ -35,7 +35,7 @@ export function chapterDisplayOptions(chapter: ReaderChapter): ChapterDisplayOpt
   return {
       slug: chapter.slug,
       translationTitle: chapter.translationTitle,
-      publicTranslationChoices: (chapter.publicTranslationChoices ?? []).filter(choice => choice.kind==="named-base"||available.has(choice.slug)),
+      publicTranslationChoices: (chapter.publicTranslationChoices ?? []).filter(choice => choice.kind==="named-base"||choice.language||available.has(choice.slug)),
       originalDirection:chapter.direction,
       publicOriginalChoices:chapter.publicOriginalChoices??[],
       hasInterlinear:interlinearEligible(chapter.languageCode)&&chapter.verses.some(verse=>verse.original.trim()&&!verse.omittedInBase),

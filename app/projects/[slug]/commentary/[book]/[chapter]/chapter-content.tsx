@@ -396,7 +396,7 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
           </details>} /> };
       })} />}
     </>;
-    const translation = <PublicVerseTranslation book={loaded.slug} project={route.slug}
+    const translation = <PublicVerseTranslation book={loaded.slug} osis={verse.osisId} project={route.slug}
       alternatives={verse.publicTranslationTexts} choices={comparisonChoices} namedCell={comparisonCells?.get(verse.osisId)}
       >
       <p lang="en" className="scripture-en whitespace-pre-wrap wrap-anywhere">

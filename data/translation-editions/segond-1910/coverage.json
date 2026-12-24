@@ -1,0 +1,11 @@
+{
+  "source": "https://ebible.org/Scriptures/fraLSG_usfm.zip",
+  "usfmSha256": "a741cf0282adea95b9fa0b5eed0cfdcbde0dbea156a43b7eedb2eef86a1cc5eb",
+  "sourceVerses": 31170,
+  "verses": 30299,
+  "leftOut": {
+    "boundary not certain": 517,
+    "not in the Greek base text": 14,
+    "numbered differently": 336
+  }
+}

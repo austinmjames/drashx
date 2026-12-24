@@ -71,7 +71,7 @@ Check for dynamic use before deleting.
 - `app/components/project-passage-picker.tsx`
 - `app/components/writing-goal.tsx`
 
-## Every shared component (116)
+## Every shared component (117)
 
 "Used by" counts files that import it directly. Routes include indirect use.
 
@@ -91,6 +91,7 @@ Check for dynamic use before deleting.
 | `daily-verse-share.tsx` | `DailyVerseShare` | 1 | `/browse/verse-of-the-day`, `/browse/verse-of-the-day/[date]` |
 | `dialog-surface.ts` | `dialogSurfaceClass` | 6 | every page |
 | `dx-monogram.tsx` | `DX_PATH`, `DxMonogram` | 6 | every page |
+| `edition-texts.ts` | `useEditionTexts` | 1 | every page |
 | `footnote-text.tsx` | `FootnoteText` | 5 | `/projects/[slug]/articles`, `/projects/[slug]/commentary/[book]/[chapter]`, `/projects/[slug]/commentary/[book]/[chapter]/introductions/[article]` and 5 more |
 | `form-field.tsx` | `inputClass`, `fieldClass`, `Field` | 9 | `/messages/[id]`, `/messages/new`, `/projects/[slug]/export` and 5 more |
 | `gemini-avatar-art.tsx` | `geminiAvatarConfig`, `GeminiAvatarArt`, `GeminiAvatarOptionArt` | 2 | every page |
@@ -176,7 +177,7 @@ Check for dynamic use before deleting.
 | `site-header-placeholder.tsx` | `SiteHeaderPlaceholder` | 1 | every page |
 | `site-header-size.tsx` | `SiteHeaderSize` | 1 | every page |
 | `site-header.tsx` | `SiteHeader` | 1 | every page |
-| `skeleton.tsx` | `Skeleton` | 55 | every page |
+| `skeleton.tsx` | `Skeleton` | 56 | every page |
 | `skip-to-main.tsx` | `SkipToMain` | 1 | every page |
 | `social-auth-options.tsx` | `SocialAuthOptions` | 2 | `/login`, `/register` |
 | `status-notice.tsx` | `StatusNotice` | 70 | every page |

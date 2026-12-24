@@ -7,6 +7,7 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 ### Local candidate, awaiting review
 Branch `claude/keen-planck-6cfb80`. No pull request yet, and nothing here is applied to the hosted database.
 
+- Added Arabic, French, German and Spanish Bibles to the reader’s translation list. (#210)
 - Added Related passages: cross-references, Tanakh quotations and side-by-side Gospel parallels for any verse, also offered when a verse is typed in search. (#171, #177, #178)
 - Added Topics: verses for 140 subjects. (#179)
 - Commentary author names no longer break mid-word on tablets. (#332)
