@@ -5,6 +5,7 @@
 import assert from "node:assert/strict";
 import {readFile,readdir} from "node:fs/promises";
 import {createServer} from "node:http";
+import {createHash} from "node:crypto";
 import {spawn,spawnSync} from "node:child_process";
 import {once} from "node:events";
 import {setTimeout as sleep} from "node:timers/promises";
@@ -26,10 +27,11 @@ const legacy=documentBySlug("privacy");
 const privacy={...legacy,version:notice.version,publishedAt:notice.publishedAt,title:notice.title,sections:legacy.sections.map(x=>x.heading==="Cookies and analytics"?{...x,paragraphs:["A Supabase cookie is necessary to keep you signed in.",disclosure]}:x)};
 await db.exec(await readFile("supabase/tests/auth_stub.sql","utf8"));
 if(process.env.DRASHX_PUBLIC_PROJECT_FIXTURE==="1")await db.exec("alter table auth.users add column email_confirmed_at timestamptz");
+const socialFixture=process.env.DRASHX_SOCIAL_AUTH_FIXTURE==="1";
 const referralCommunityFixture=process.env.DRASHX_REFERRAL_COMMUNITY_FIXTURE==="1";
-const discussionFixture=process.env.DRASHX_PROJECT_DISCUSSION_FIXTURE==="1"||referralCommunityFixture;
+const discussionFixture=process.env.DRASHX_PROJECT_DISCUSSION_FIXTURE==="1"||referralCommunityFixture||socialFixture;
 const referralLandingFixture=process.env.DRASHX_REFERRAL_LANDING_FIXTURE==="1";
-const referralFixture=process.env.DRASHX_REFERRAL_FIXTURE==="1"||referralCommunityFixture||referralLandingFixture;
+const referralFixture=process.env.DRASHX_REFERRAL_FIXTURE==="1"||referralCommunityFixture||referralLandingFixture||socialFixture;
 if(referralFixture)await db.exec("alter table auth.users add column if not exists email text unique,add column if not exists email_confirmed_at timestamptz,add column if not exists created_at timestamptz default now()");
 const directInviteFixture=process.env.DRASHX_DIRECT_INVITE_FIXTURE==="1";
 const directInviteDisabledFixture=process.env.DRASHX_DIRECT_INVITE_DISABLED_FIXTURE==="1";
@@ -230,6 +232,7 @@ const rows=q;
 let checkedTranslationWrites=0,legacyTranslationWrites=0;
 const eq=(url,key)=>url.searchParams.get(key)?.startsWith("eq.")?url.searchParams.get(key).slice(3):null;
 const referralConfirmationTokens=new Map();
+const socialCodes=new Map();let socialScenario="new",socialFacebookAvailable=true,socialGoogleAvailable=true,latestSocialCallback="",latestSocialUser=null,socialExchanges=0,socialSettingsReads=0;
 const fixtureAuthSession=id=>({access_token:[enc({alg:"HS256"}),enc({sub:id,exp:Math.floor(Date.now()/1000)+3600}),"fixture"].join("."),refresh_token:"fixture",expires_in:3600,token_type:"bearer",user:users.get(id)});
 const api=createServer(async(req,res)=>{
  const url=new URL(req.url,"http://localhost"),name=url.pathname.split("/").at(-1);
@@ -237,6 +240,28 @@ const api=createServer(async(req,res)=>{
  const send=(data,status=200)=>{if(req.headers.accept?.includes("object")&&Array.isArray(data))data=data[0]??null;res.writeHead(status,{"Content-Type":"application/json"}).end(JSON.stringify(data));};
  try{
   if(name==="user")return id?send(users.get(id)):send({message:"Not signed in"},401);
+  if(socialFixture&&name==="settings"){socialSettingsReads++;return send({external:{google:socialGoogleAvailable,facebook:socialFacebookAvailable,email:true}});}
+  if(socialFixture&&name==="authorize"){
+   const provider=url.searchParams.get("provider"),callback=new URL(url.searchParams.get("redirect_to")??"");
+   assert(["google","facebook"].includes(provider));assert.equal(callback.origin,base);assert.equal(callback.pathname,"/auth/social/callback");assert(callback.searchParams.get("nonce"));assert.equal(url.searchParams.get("code_challenge_method"),"s256");
+   if(socialScenario==="cancel"){callback.searchParams.set("error","access_denied");callback.searchParams.set("error_description","Sensitive fixture provider text");latestSocialCallback=callback.href;res.writeHead(302,{Location:callback.href}).end();return;}
+   const code=crypto.randomUUID();let userId,user;
+   if(socialScenario==="existing"){userId=viewer;user=users.get(userId);}
+   else{
+    userId=crypto.randomUUID();const email=userId+"@oauth-fixture.invalid";user={id:userId,email,aud:"authenticated",role:"authenticated",created_at:new Date().toISOString(),email_confirmed_at:new Date().toISOString(),app_metadata:{provider,providers:[provider]},user_metadata:{full_name:"Private Provider Name",avatar_url:"https://provider.invalid/photo"}};
+    await serial(()=>q("insert into auth.users(id,email,email_confirmed_at,raw_user_meta_data) values($1,$2,now(),$3::jsonb)",[userId,email,JSON.stringify(user.user_metadata)]));
+   }
+   user.email_confirmed_at=new Date().toISOString();user.identities=[{id:"fixture-provider-"+userId,identity_id:crypto.randomUUID(),user_id:userId,provider,identity_data:{sub:"fixture-provider-"+userId,email:user.email,email_verified:socialScenario!=="unverified"}}];users.set(userId,user);
+   latestSocialUser=userId;
+   socialCodes.set(code,{id:userId,challenge:url.searchParams.get("code_challenge"),used:false});
+   callback.searchParams.set("code",code);
+   if(socialScenario==="wrong-nonce")callback.searchParams.set("nonce",crypto.randomUUID());
+   if(socialScenario==="wrong-flow")callback.searchParams.set("sb_flow_id","incorrect-flow-id");
+   latestSocialCallback=callback.href;
+   res.writeHead(302,{Location:callback.href}).end();return;
+  }
+  if(socialFixture&&name==="logout")return socialScenario==="unverified"?send({code:"fixture_logout_failure",message:"Synthetic revoke unavailable"},400):send({});
+
   if(["single_use_invite_capability","create_single_use_project_invite","my_single_use_project_invites","revoke_single_use_project_invite","preview_single_use_project_invite","redeem_single_use_project_invite"].includes(name)&&!singleUsePackaged)return send({code:"PGRST202",message:"function unavailable"},404);
   if(["pending_invite_access_capability","change_pending_project_invite_access"].includes(name)&&!pendingAccessPackaged)return send({code:"PGRST202",message:"function unavailable"},404);
   if(["project_invitation_capability","request_username_project_invite","create_email_project_invite","my_project_invite_outbox","my_project_email_invites","revoke_username_project_invite","my_project_invitations","my_project_invitation_count","project_invite_link_state","respond_project_invitation","reserve_project_invitation_email"].includes(name)&&!directInvitePackaged)return send({code:"PGRST202",message:"function unavailable"},404);
@@ -253,6 +278,11 @@ const api=createServer(async(req,res)=>{
   if(oldThreadSchema&&name==="commentaries"&&url.searchParams.get("select")?.includes("reply_to_id"))return send({code:"42703",message:"thread column unavailable"},400);
   if(oldSchema&&name==="commentaries"&&url.searchParams.get("select")?.includes("mention_targets"))return send({code:"42703",message:"mention column unavailable"},400);
   const chunks=[];for await(const chunk of req)chunks.push(chunk);const info=chunks.length?JSON.parse(Buffer.concat(chunks)):{};
+  if(socialFixture&&name==="token"&&url.searchParams.get("grant_type")==="pkce"){
+   const entry=socialCodes.get(info.auth_code);if(!entry||entry.used||typeof info.code_verifier!=="string"||createHash("sha256").update(info.code_verifier).digest("base64url")!==entry.challenge)return send({code:"bad_code_verifier",message:"Fixture PKCE refused"},400);
+   entry.used=true;socialExchanges++;
+   return send({...fixtureAuthSession(entry.id),provider_token:"synthetic-provider-token-not-to-persist",provider_refresh_token:"synthetic-provider-refresh-not-to-persist"});
+  }
   if(referralCommunityFixture&&name==="verify"){
    const pending=referralConfirmationTokens.get(info.token_hash);
    if(!pending||pending.used)return send({code:"otp_expired",message:"Fixture confirmation expired"},400);
@@ -281,7 +311,7 @@ const api=createServer(async(req,res)=>{
     if(referralFixture&&name==="dismiss_my_referral_prompt")return (await first("select public.dismiss_my_referral_prompt($1) data",[info.p_claim])).data;
     if(referralFixture&&name==="collaboration_identity_available")return (await first("select public.collaboration_identity_available() data")).data;
     if(name==="legal_documents")return rows("select slug,version,published_at,title,body,requires_acceptance from public.legal_documents where slug='privacy' order by published_at desc,version desc limit 2");
-    if(referralCommunityFixture&&name==="legal_acceptances"&&req.method==="POST"){for(const row of (Array.isArray(info)?info:[info]))await q("insert into public.legal_acceptances(user_id,slug,version,accepted_at) values($1,$2,$3,$4) on conflict do nothing",[row.user_id,row.slug,row.version,row.accepted_at]);return null;}
+    if((referralCommunityFixture||socialFixture)&&name==="legal_acceptances"&&req.method==="POST"){for(const row of (Array.isArray(info)?info:[info]))await q("insert into public.legal_acceptances(user_id,slug,version,accepted_at) values($1,$2,$3,$4) on conflict do nothing",[row.user_id,row.slug,row.version,row.accepted_at]);return null;}
     if(name==="legal_acceptances")return rows("select slug,version from public.legal_acceptances where ($1::text is null or slug=$1) and ($2::text is null or version=$2)",[eq(url,"slug"),eq(url,"version")]);
     if(name==="project_badges"){
       if(projectDetailsFixture&&req.method==="POST"){
@@ -528,14 +558,73 @@ const api=createServer(async(req,res)=>{
   }));return send(response);
  }catch(error){console.error("Fixture API",name,error.code,error.message);return send({code:error.code??"XX000",message:error.message,details:error.detail??null},error.code==="42501"?403:400);}
 });
-const port=process.env.DRASHX_TEST_PORT??"4568",apiPort=Number(process.env.DRASHX_TEST_API_PORT??"4567"),base=(referralCommunityFixture?"http://localhost:":"http://127.0.0.1:")+port;api.listen(apiPort,"127.0.0.1");await once(api,"listening");
-const app=spawn(process.execPath,["node_modules/next/dist/bin/next",process.env.DRASHX_TEST_START??"start","-H","127.0.0.1","-p",port],{env:{...process.env,NEXT_TELEMETRY_DISABLED:"1",DRASHX_IDENTITY_CARDS_ENABLED:identityCardFixture||integratedProfileFixture?"1":"0",DRASHX_NESTED_REPLIES_ENABLED:identityCardFixture||nestedFixture||articleThreadFixture||activityFixture||articleMentionFixture||articleMentionLegacyFixture||articleMentionGateOffFixture||blockFixture||blockGateOffFixture||filterFixture||filterGateOffFixture||gateDisabledFixture||branchFixture?"1":"0",DRASHX_PUBLIC_METRICS_ENABLED:"0",NEXT_PUBLIC_SUPABASE_URL:"http://127.0.0.1:"+apiPort,NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:"fixture"},stdio:["ignore","inherit","inherit"]});
+const port=process.env.DRASHX_TEST_PORT??"4568",apiPort=Number(process.env.DRASHX_TEST_API_PORT??"4567"),base=(referralCommunityFixture||socialFixture?"http://localhost:":"http://127.0.0.1:")+port;api.listen(apiPort,"127.0.0.1");await once(api,"listening");
+const app=spawn(process.execPath,["node_modules/next/dist/bin/next",process.env.DRASHX_TEST_START??"start","-H","127.0.0.1","-p",port],{env:{...process.env,NEXT_TELEMETRY_DISABLED:"1",DRASHX_IDENTITY_CARDS_ENABLED:identityCardFixture||integratedProfileFixture?"1":"0",DRASHX_NESTED_REPLIES_ENABLED:identityCardFixture||nestedFixture||articleThreadFixture||activityFixture||articleMentionFixture||articleMentionLegacyFixture||articleMentionGateOffFixture||blockFixture||blockGateOffFixture||filterFixture||filterGateOffFixture||gateDisabledFixture||branchFixture?"1":"0",DRASHX_PUBLIC_METRICS_ENABLED:"0",NEXT_PUBLIC_SUPABASE_URL:"http://127.0.0.1:"+apiPort,NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:"fixture",...(socialFixture?{DRASHX_AUTH_GOOGLE_ENABLED:process.env.DRASHX_SOCIAL_TEST_GOOGLE??"1",DRASHX_AUTH_FACEBOOK_ENABLED:process.env.DRASHX_SOCIAL_TEST_FACEBOOK??"1",DRASHX_SOCIAL_AUTH_ORIGINS:base}:{})},stdio:["ignore","inherit","inherit"]});
 let browser;
 try{
  let ready=false;for(let i=0;i<60&&!ready;i++){try{ready=(await fetch(base+"/login",{signal:AbortSignal.timeout(3000)})).ok;}catch{await sleep(200);}}assert(ready);
  browser=await chromium.launch(process.env.DRASHX_CHROMIUM_PATH||translationFamilyFixture&&process.env.DRASHX_FAMILY_CHROMIUM||projectTimelineFixture&&process.env.DRASHX_TIMELINE_CHROMIUM?{executablePath:process.env.DRASHX_CHROMIUM_PATH||process.env.DRASHX_FAMILY_CHROMIUM||process.env.DRASHX_TIMELINE_CHROMIUM,args:["--no-sandbox","--disable-gpu","--disable-dev-shm-usage"]}:{executablePath:await bundled.executablePath(),args:process.env.DRASHX_TEST_DISABLE_GPU==="1"?["--no-sandbox","--disable-dev-shm-usage","--disable-gpu"]:bundled.args});
- const make=async(id,width)=>{const ctx=await browser.newContext({viewport:{width,height:860},isMobile:width<768,hasTouch:width<768});await ctx.route("**/*",r=>{const target=new URL(r.request().url());if(target.origin===base)return r.continue();return r.abort();});if(id)await ctx.addCookies([{name:"sb-127-auth-token",value:session(id),url:base}]);return ctx;};
- if(referralLandingFixture){
+ const make=async(id,width)=>{const ctx=await browser.newContext({viewport:{width,height:860},isMobile:width<768,hasTouch:width<768});await ctx.route("**/*",r=>{const target=new URL(r.request().url());if(target.origin===base||socialFixture&&target.origin==="http://127.0.0.1:"+apiPort&&target.pathname==="/auth/v1/authorize")return r.continue();return r.abort();});if(id)await ctx.addCookies([{name:"sb-127-auth-token",value:session(id),url:base}]);return ctx;};
+ if(socialFixture){
+  const publicPath=base+"/published-projects/"+discussionPublicId;
+  const post=await serial(async()=>{assert.equal((await actor(owner,()=>first("select public.set_project_announcement($1,null,0,'publish','OAuth compatibility','Public update') data",[project.id]))).data,true);return first("select id from private.project_announcements where project_id=$1 and title='OAuth compatibility'",[project.id]);});
+  const parent=crypto.randomUUID();await serial(async()=>assert.equal((await actor(owner,()=>first("select public.set_project_announcement_comment_reply($1,$2,$3,0,'create','Parent comment',true,null) data",[discussionPublicId,post.id,parent]))).data,true));
+  const referral=await serial(async()=>(await actor(owner,()=>first("select public.create_my_referral_code() data"))).data);
+  const referralCount=()=>serial(()=>first("select count(*)::int n from private.account_referral_attribution").then(r=>r.n));
+  async function noProviderTokens(context){
+   const parts=(await context.cookies()).filter(c=>/^sb-127-auth-token(?:\.\d+)?$/.test(c.name)).sort((a,b)=>a.name.localeCompare(b.name));assert(parts.length>0);
+   const raw=parts.map(c=>c.value).join("");const session=JSON.parse(Buffer.from(raw.replace(/^base64-/,""),"base64url").toString());assert(!session.provider_token&&!session.provider_refresh_token);
+  }
+  if(process.env.DRASHX_SOCIAL_TEST_GOOGLE==="0"||process.env.DRASHX_SOCIAL_TEST_FACEBOOK==="0"){
+   const ctx=await make(null,390),p=await ctx.newPage();await p.goto(base+"/login");
+   const google=process.env.DRASHX_SOCIAL_TEST_GOOGLE!=="0",facebook=process.env.DRASHX_SOCIAL_TEST_FACEBOOK!=="0";
+   if(google)await p.getByRole("button",{name:"Continue with Google"}).waitFor();if(facebook)await p.getByRole("button",{name:"Continue with Facebook"}).waitFor();
+   assert.equal(await p.getByRole("button",{name:"Continue with Google"}).count(),google?1:0);assert.equal(await p.getByRole("button",{name:"Continue with Facebook"}).count(),facebook?1:0);
+   await p.getByRole("button",{name:"Log in",exact:true}).waitFor();if(!google&&!facebook)assert.equal(socialSettingsReads,0,"No external settings fetch while all flags off");await ctx.close();console.log("Independent app provider gates; password login retained PASS");
+  }else for(const width of [320,390,768,1280]){
+   const initial=await referralCount();socialFacebookAvailable=false;
+   const guest=await make(null,width),g=await guest.newPage();g.setDefaultTimeout(30000);
+   await g.goto(base+"/login");await g.getByRole("button",{name:"Continue with Google"}).waitFor();assert.equal(await g.getByRole("button",{name:"Continue with Facebook"}).count(),0);await g.getByRole("button",{name:"Log in",exact:true}).waitFor();socialFacebookAvailable=true;
+   await g.goto(base+"/register?referral="+referral);const social=g.getByRole("region",{name:"Social sign-in"});
+   await social.getByText(/To use this referral/).waitFor();assert.equal(await social.getByRole("button",{name:"Continue with Google"}).count(),0);
+   await g.getByRole("button",{name:"Remove referral code"}).click();await social.getByRole("button",{name:"Continue with Google"}).waitFor();await g.getByRole("button",{name:"Create account",exact:true}).waitFor();
+   if(width===320){
+    const restricted=await make(null,width);await restricted.addInitScript(()=>{const get=Storage.prototype.getItem,set=Storage.prototype.setItem;Storage.prototype.getItem=function(k){if(k==="dx-signup-referral-prefill-v1")throw new DOMException("Fixture storage denied","SecurityError");return get.call(this,k);};Storage.prototype.setItem=function(k,v){if(k==="dx-signup-referral-prefill-v1")throw new DOMException("Fixture storage denied","SecurityError");return set.call(this,k,v);};});
+    const rp=await restricted.newPage();await rp.goto(base+"/register?referral="+referral);await rp.getByText(/To use this referral/).waitFor();assert.equal(await rp.getByRole("button",{name:"Continue with Google"}).count(),0);await rp.getByRole("button",{name:"Remove referral code"}).click();await rp.getByRole("button",{name:"Continue with Google"}).waitFor();await restricted.close();
+    await g.goto(base+"/help/data-deletion");await g.getByRole("heading",{name:"Request account and data deletion"}).waitFor();assert.equal(await g.getByRole("link",{name:"support@drashx.com"}).getAttribute("href"),"mailto:support@drashx.com");
+   }
+   await g.goto(publicPath);await g.getByRole("button",{name:"Follow project",exact:true}).click();await g.waitForURL(u=>u.pathname==="/register");
+   socialScenario="new";await g.getByRole("button",{name:"Continue with Google"}).click();await g.waitForURL(u=>u.pathname==="/legal/accept");
+   const googleUser=latestSocialUser,callback=latestSocialCallback;
+   assert.equal((await serial(()=>first("select count(*)::int n from private.project_followers where user_id=$1",[googleUser]))).n,0);
+   await g.getByRole("checkbox",{name:/I agree/}).check();await g.getByRole("button",{name:"Accept terms",exact:true}).click();
+   if(new URL(g.url()).pathname==="/account/details")await g.getByRole("button",{name:/Skip/}).click();
+   await g.getByRole("button",{name:"Unfollow",exact:true}).waitFor();assert.equal((await serial(()=>first("select count(*)::int n from private.project_followers where user_id=$1",[googleUser]))).n,1);
+   assert.equal((await serial(()=>first("select count(*)::int n from public.public_profile_drafts where user_id=$1 and published",[googleUser]))).n,0);
+   await noProviderTokens(guest);const exchanged=socialExchanges;await g.goto(callback);await g.waitForURL(u=>u.searchParams.get("social")==="expired");assert.equal(socialExchanges,exchanged);await guest.close();
+   const existing=await make(null,width),e=await existing.newPage();e.setDefaultTimeout(30000);await e.goto(publicPath+"?discussion="+post.id);
+   await e.locator('[data-announcement-discussion="'+post.id+'"]').getByRole("button",{name:/Reply to Reader/}).click();await e.waitForURL(u=>u.pathname==="/register");
+   socialScenario="existing";await e.getByRole("button",{name:"Continue with Facebook"}).click();const composer=e.locator('[data-announcement-discussion="'+post.id+'"]').getByLabel("Write a public reply",{exact:true});await composer.waitFor();assert.equal(await composer.inputValue(),"");
+   assert.equal((await serial(()=>first("select count(*)::int n from private.project_announcement_comments where author_id=$1",[viewer]))).n,0);assert.equal(latestSocialUser,viewer);await noProviderTokens(existing);await existing.close();
+   if(width===320){
+    await serial(()=>q("insert into private.user_blocks(blocker_id,blocked_id) values($1,$2) on conflict do nothing",[owner,viewer]));
+    const blocked=await make(null,width),b=await blocked.newPage();b.setDefaultTimeout(30000);
+    await b.goto(publicPath);await b.getByRole("button",{name:"Follow project",exact:true}).click();await b.waitForURL(u=>u.pathname==="/register");socialScenario="existing";await b.getByRole("button",{name:"Continue with Facebook"}).click();await b.waitForURL(u=>u.searchParams.get("interaction")==="failed");
+    assert.equal((await serial(()=>first("select count(*)::int n from private.project_followers where user_id=$1 and project_id=$2",[viewer,project.id]))).n,0,"Existing block cannot be bypassed via OAuth");
+    await blocked.close();await serial(()=>q("delete from private.user_blocks where blocker_id=$1 and blocked_id=$2",[owner,viewer]));
+   }
+   for(const scenario of ["cancel","wrong-nonce","wrong-flow","unverified"]){
+    const cx=await make(null,width),p=await cx.newPage();p.setDefaultTimeout(30000);socialScenario=scenario;
+    await p.goto(base+"/login?next="+encodeURIComponent("/projects"));const before=socialExchanges;await p.getByRole("button",{name:"Continue with Google"}).click();
+    const expected=scenario==="cancel"?"cancelled":scenario==="wrong-nonce"?"expired":scenario==="wrong-flow"?"failed":"identity";
+    await p.waitForURL(u=>u.pathname==="/login"&&u.searchParams.get("social")===expected);await p.getByRole("heading",{name:"Log in",exact:true}).waitFor();
+    assert(!(await p.locator("body").innerText()).includes("Sensitive fixture provider text"));assert.equal(socialExchanges,before+(scenario==="unverified"?1:0));
+    assert.equal((await cx.cookies()).filter(c=>/^sb-127-auth-token(?:\.\d+)?$/.test(c.name)).length,0);await cx.close();
+   }
+   assert.equal(await referralCount(),initial,"OAuth never creates or reassigns referral attribution");
+   console.log(width,"Google verified new account/legal/Follow; Facebook existing identity/Reply no auto-post; referral/email fallback; configured-provider detection; PKCE replay/nonce/flow/email/cancel; no provider token or published profile PASS");
+  }
+ }else if(referralLandingFixture){
   const state=(id=owner)=>serial(()=>first("select claim_id,shown_at,dismissed_at from private.account_referral_prompt_state where account_id=$1",[id]));
   const modalTitle="Refer a friend and get a month of Pro free!";
   const waitDismiss=async(id=owner)=>{for(let i=0;i<30;i++){if((await state(id))?.dismissed_at)return;await sleep(100);}assert.fail("Reminder dismissal must persist");};

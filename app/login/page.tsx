@@ -4,6 +4,8 @@ import { LegalFormError } from "@/app/components/legal-form-error";
 import { Skeleton } from "@/app/components/skeleton";
 import Link from "next/link";
 import { Suspense } from "react";
+import {SocialAuthOptions} from "@/app/components/social-auth-options";
+import {availableSocialProviders} from "@/lib/social-auth-server";
 import { LoginFields } from "./login-fields";
 import { NotConfigured } from "@/app/components/not-configured";
 import { safeNextPath } from "@/lib/slug";
@@ -32,6 +34,7 @@ async function LoginForm({
   const error = typeof params.error === "string" ? params.error : "";
   const notice = typeof params.notice === "string" ? params.notice : "";
   const next = safeNextPath(typeof params.next === "string" ? params.next : null);
+  const providers=await availableSocialProviders();
 
   return (
     <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-6 px-4 py-8 sm:px-6 sm:py-16">
@@ -44,9 +47,11 @@ async function LoginForm({
         </p>
       ) : null}
       {error === "confirm-failed" ? (
-        <LegalFormError>That confirmation link did not work. Log in if you already confirmed, or register again.</LegalFormError>
+        <LegalFormError>That confirmation link did not work. Log in if you already confirmed, or request a new confirmation email.</LegalFormError>
       ) : null}
+      <SocialAuthOptions providers={providers} source="login" next={next} error={params.social}/>
       <LoginFields next={next} initialError={error === "credentials" ? "credentials" : null} />
+      <Link href={`/register/check-email?next=${encodeURIComponent(next)}`} className="text-sm underline underline-offset-4">Didn’t receive a confirmation email?</Link>
       <p className="text-sm">
         <Link href={`/register?next=${encodeURIComponent(next)}`} className="inline-flex min-h-11 items-center gap-2 rounded-lg px-1 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring">
           <UserPlus aria-hidden="true" className="size-4" /> Create an account

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { accountButtonClass } from "@/app/components/account-fields";
 import { Skeleton } from "@/app/components/skeleton";
+import { ResendConfirmationForm } from "./resend-confirmation-form";
 import { signupNextPath } from "@/lib/signup-retry";
 
 export const metadata: Metadata = {
@@ -33,8 +34,10 @@ export default function CheckEmailPage(props: Props) {
 
 async function CheckEmailLinks({ searchParams }: Props) {
   const { next } = await searchParams;
-  const target = encodeURIComponent(signupNextPath(next));
-  return <div className="flex flex-col items-start gap-2">
+  const safeNext=signupNextPath(next);
+  const target = encodeURIComponent(safeNext);
+  return <div className="flex w-full flex-col items-start gap-2">
+    <ResendConfirmationForm next={safeNext}/>
     <Link href={`/login?next=${target}`} className={accountButtonClass}>Go to log in</Link>
     <Link href={`/register?next=${target}`} className="inline-flex min-h-11 items-center rounded-lg px-1 text-sm underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring">
       Use a different email

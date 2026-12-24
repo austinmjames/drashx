@@ -64,4 +64,5 @@ done
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/project_translation_families.sql"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/avatar_fit_variants.sql"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/avatar_accessory_slots.sql"
+"${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/registration_custom_avatar.sql"
 echo "Schema and RLS smoke test passed."
