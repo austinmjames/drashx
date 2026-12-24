@@ -50,7 +50,7 @@ export function HistoryTool({ project, slug, initial, names }: { project: number
         <div className="grid min-w-0 gap-3 border-t border-border-subtle bg-canvas p-4">
           <div className="grid gap-1"><h2 className="text-sm font-medium">What changed since this version</h2><WordingComparison before={item.before} after={item.after} /></div>
           {error?.at === item.id && <StatusNotice tone="error">{error.text}</StatusNotice>}
-          <div className="flex flex-wrap gap-2"><button type="button" className={actionButtonClass("tonal")} disabled={pending !== null} aria-busy={pending === item.id} onClick={() => void restore(item)}><RotateCcw aria-hidden="true" className="size-4" strokeWidth={1.5} />{pending === item.id ? "Restoring…" : "Restore version"}</button>
+          <div className="flex flex-wrap gap-2"><button type="button" className={actionButtonClass("tonal")} disabled={pending !== null} aria-busy={pending === item.id} onClick={() => void restore(item)}><RotateCcw aria-hidden="true" className="size-4" />{pending === item.id ? "Restoring…" : "Restore version"}</button>
             {item.reference && <Link className={actionButtonClass("quiet")} href={`/projects/${encodeURIComponent(slug)}/commentary/${item.reference.slug}/${item.reference.chapter}`}>Open chapter</Link>}</div>
         </div>
       </details></li>;

@@ -1,3 +1,4 @@
+import { pageTitleClass } from "@/app/components/page-header";
 import type { Metadata } from "next";
 import { MailCheck } from "lucide-react";
 import Link from "next/link";
@@ -17,9 +18,9 @@ type Props = { searchParams: Promise<Record<string, string | string[] | undefine
 export default function CheckEmailPage(props: Props) {
   return <main className="mx-auto flex w-full max-w-md flex-1 flex-col items-start gap-5 px-4 py-10 sm:px-6 sm:py-16">
     <div className="inline-grid size-12 place-items-center rounded-2xl bg-md-primary-container text-md-on-primary-container">
-      <MailCheck aria-hidden="true" className="size-6" strokeWidth={1.5} />
+      <MailCheck aria-hidden="true" className="size-6" />
     </div>
-    <h1 className="font-display text-[28px] leading-tight font-semibold">Confirm your email</h1>
+    <h1 className={pageTitleClass}>Confirm your email</h1>
     <p className="leading-6 text-fg-secondary">
       Open the confirmation email from DrashX and follow the link to finish setting up your account.
     </p>

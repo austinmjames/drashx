@@ -36,7 +36,7 @@ export function projectNavigationGroups({slug, pathname, articlesOpen = false, v
   const primary: ProjectDestination[] = [
     {id:"reader",label:"Editor",href:readerHref,current:readerRoute && !articlesOpen},
     {id:"articles",label:"Articles",href:articleHref,current:!!root && (pathname===root+"/articles" || editingArticle || (readerRoute && articlesOpen))},
-    {id:"research",label:"Library",href:"/library",current:isLibraryPath(pathname)||pathname.startsWith("/read")},
+    {id:"research",label:"Library",href:"/browse",current:isLibraryPath(pathname)||pathname.startsWith("/read")},
     ...(reviewReady?[{id:"review" as const,label:"Review",href:slug?"/review?project="+encodeURIComponent(slug):typeof communityAttention==="number"?"/review/project-updates":"/review",current:pathname==="/review"||pathname==="/review/project-updates",badge:reviewCount,attentionLabel}]:[]),
     {id:"overview",label:"Projects",href:"/projects",current:pathname==="/projects"||pathname==="/projects/new"||pathname===root},
   ];

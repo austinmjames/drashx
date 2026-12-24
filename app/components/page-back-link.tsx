@@ -7,7 +7,7 @@ export const pageBackTitleRowClass = "-ms-2 flex min-w-0 items-center gap-1";
 export const pageTitleRowClass = "flex min-w-0 flex-wrap items-center gap-2";
 
 export function PageBackChevron() {
-  return <ChevronLeft aria-hidden="true" strokeWidth={1.75} className="size-4 rtl:rotate-180" />;
+  return <ChevronLeft aria-hidden="true" className="size-4 rtl:rotate-180" />;
 }
 
 export function PageBackLink({ href, label, className = "", guarded = false }: { href: string; label: string; className?: string; guarded?:boolean }) {

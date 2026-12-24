@@ -1,5 +1,6 @@
 "use client";
 
+import { pageTitleClass } from "@/app/components/page-header";
 import {useEffect,useState,useTransition} from "react";
 import Link from "next/link";
 import {useRouter} from "next/navigation";
@@ -46,7 +47,7 @@ export function ConcordanceSearch({initialId,naming}:{initialId:string|null;nami
  }
  const result=current?.result;
  return <main className="mx-auto flex w-full max-w-4xl min-w-0 flex-1 flex-col gap-3 px-4 py-4 sm:px-6 sm:py-5">
-  <header className="grid gap-1"><h1 className="font-display text-xl font-semibold sm:text-2xl">Strong’s concordance</h1><p className="text-sm text-fg-secondary">Find indexed occurrences and recorded word forms in public Scripture.</p></header>
+  <header className="grid gap-1"><h1 className={pageTitleClass}>Strong’s concordance</h1><p className="text-sm text-fg-secondary">Find indexed occurrences and recorded word forms in public Scripture.</p></header>
   <form onSubmit={submit} className="flex min-w-0 flex-wrap items-end gap-2" role="search" aria-label="Strong’s concordance">
    <label className="grid min-w-0 flex-1 gap-1 text-sm font-medium">Strong’s number
     <input type="search" name="strongId" value={query} maxLength={64} autoComplete="off" spellCheck={false} placeholder="H7225 or G2424" aria-invalid={error||undefined} aria-describedby="strong-help" onChange={e=>{setQuery(e.target.value);setError(false);}} className="min-h-11 min-w-0 w-full rounded-full border border-border-control bg-surface px-4 text-base font-normal outline-none focus-visible:outline-2 focus-visible:outline-focus-ring"/>

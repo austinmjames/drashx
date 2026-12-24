@@ -49,7 +49,7 @@ export function GlobalNavigationClient({ account, projectSlugs, initialPath }: {
 
   const destinations = [
     { label: "Read", href: account.signedIn ? "/" : "/read", icon: semanticIcons.books, current: pathname.startsWith("/read") },
-    { label: "Library", href: "/library", icon: semanticIcons.library, current: isLibraryPath(pathname) },
+    { label: "Library", href: "/browse", icon: semanticIcons.library, current: isLibraryPath(pathname) },
     ...(account.signedIn ? [{ label: "Projects", href: "/projects", icon: semanticIcons.project, current: pathname.startsWith("/projects") }] : []),
     ...(account.signedIn ? [{label:"Profile",href:"/profile/view",icon:semanticIcons.profile,current:pathname.startsWith("/profile")||pathname===account.ownerPublicHref}] : []),
   ];
@@ -57,7 +57,7 @@ export function GlobalNavigationClient({ account, projectSlugs, initialPath }: {
 
   const tile=tileBase+(compact?" min-h-14 flex-col justify-center gap-0.5 px-1 py-1.5 text-[11px]":" min-h-11 justify-start gap-3 px-3 py-2 text-sm");
   const link=({label,href,icon:Icon,current}:(typeof destinations)[number])=><GuardedWorkspaceLink href={href} prefetch={false} aria-current={current?"page":undefined} title={compact?label:undefined} className={tile}>
-    <Icon strokeWidth={1.75} className="size-5 shrink-0" aria-hidden="true"/><span className={compact?"sr-only":"dx-nav-label"}>{label}</span>
+    <Icon className="size-5 shrink-0" aria-hidden="true"/><span className={compact?"sr-only":"dx-nav-label"}>{label}</span>
   </GuardedWorkspaceLink>;
   return <>
     <GuestMobileWorkspaceNavigation pathname={pathname}/>

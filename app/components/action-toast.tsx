@@ -1,6 +1,6 @@
 "use client";
 
-import { CheckCircle2, CircleAlert, X } from "lucide-react";
+import { CircleCheck, CircleAlert, X } from "lucide-react";
 import { useEffect, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 
@@ -253,7 +253,7 @@ export function ActionToastViewport() {
   }, [dialog, interactive]);
 
   if (!current) return null;
-  const Icon = current.tone === "success" ? CheckCircle2 : CircleAlert;
+  const Icon = current.tone === "success" ? CircleCheck : CircleAlert;
   return createPortal(
     <div
       data-action-toast
@@ -276,7 +276,7 @@ export function ActionToastViewport() {
         }
       } : undefined}
       className={`${interactive ? "pointer-events-auto" : "pointer-events-none"} fixed inset-x-0 z-[60] mx-auto flex min-h-12 w-[max-content] max-w-[calc(100%-2rem)] items-center gap-2 rounded-xl bg-inverted px-4 py-2 text-sm font-medium text-fg-inverted shadow-lg motion-reduce:transition-none forced-colors:border forced-colors:border-[CanvasText] md:bottom-4 ${inDialog ? "bottom-[calc(0.75rem+env(safe-area-inset-bottom))]" : "bottom-[calc(5.25rem+env(safe-area-inset-bottom))]"}`}>
-      <Icon aria-hidden="true" className={`size-4 shrink-0 ${current.tone === "success" ? "text-[var(--md-toast-confirm)]" : "text-[var(--md-toast-error)]"}`} strokeWidth={1.5} />
+      <Icon aria-hidden="true" className={`size-4 shrink-0 ${current.tone === "success" ? "text-[var(--md-toast-confirm)]" : "text-[var(--md-toast-error)]"}`} />
       <span key={current.id} className="min-w-0 py-1 wrap-anywhere">{current.message}</span>
       {current.action && (
         <button
@@ -294,7 +294,7 @@ export function ActionToastViewport() {
           aria-label="Dismiss notification"
           className="-mr-2 inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-lg hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
         >
-          <X aria-hidden="true" className="size-4" strokeWidth={1.75} />
+          <X aria-hidden="true" className="size-4" />
         </button>
       )}
     </div>,

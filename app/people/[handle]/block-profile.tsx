@@ -1,6 +1,6 @@
 "use client";
 
-import { Ban, Flag, MoreHorizontal, Unlock } from "lucide-react";
+import { Ban, Flag, Ellipsis, Unlock } from "lucide-react";
 import { useEffect, useId, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { setProfileBlock } from "@/app/actions/profile-block";
@@ -47,7 +47,7 @@ export function MoreProfileActions({handle,initial}:{handle:string;initial:boole
   const reportLink=profileReportMailto(handle);
   return <div className="grid min-w-0 justify-items-end gap-1">
     <div ref={root} className="relative" onBlur={event=>{if(event.relatedTarget instanceof Node&&!root.current?.contains(event.relatedTarget))setOpen(false);}} onKeyDown={event=>{if(event.key==="Escape"&&open){event.preventDefault();event.stopPropagation();closeAndFocus();}}}>
-      <button ref={trigger} type="button" aria-label="More profile actions" title="More" aria-expanded={open} aria-controls={id} disabled={pending} aria-busy={pending||undefined} onClick={()=>setOpen(value=>!value)} className="grid size-11 place-items-center rounded-full text-fg-secondary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring disabled:opacity-60"><MoreHorizontal aria-hidden="true" className="size-5"/></button>
+      <button ref={trigger} type="button" aria-label="More profile actions" title="More" aria-expanded={open} aria-controls={id} disabled={pending} aria-busy={pending||undefined} onClick={()=>setOpen(value=>!value)} className="grid size-11 place-items-center rounded-full text-fg-secondary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring disabled:opacity-60"><Ellipsis aria-hidden="true" className="size-5"/></button>
       {open&&<div ref={menu} id={id} className="absolute end-0 top-full z-30 mt-1 grid w-44 max-w-[calc(100vw-2rem)] rounded-xl border border-border-subtle bg-md-dialog p-1 shadow-lg" aria-label="More profile actions">
         {blocked!==null&&<button type="button" onClick={()=>void change()} disabled={pending} className={actionClass}><Icon aria-hidden="true" className="size-4 shrink-0"/>{blocked?"Unblock":"Block"}</button>}
         <a href={reportLink} className={actionClass} onClick={closeAndFocus}><Flag aria-hidden="true" className="size-4 shrink-0"/>Report via email</a>

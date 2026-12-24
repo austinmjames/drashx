@@ -1,8 +1,7 @@
 import Link from "next/link";
-import { BookOpenText, ChevronRight, FileText, Shield } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Scale } from "lucide-react";
 import { LegalDocumentSections } from "@/app/components/legal-document-sections";
 import { InformationPageHeading, informationLinkClass } from "@/app/components/information-page-heading";
 import { LEGAL_DOCUMENTS, documentBySlug } from "@/lib/legal";
@@ -49,18 +48,16 @@ async function VerifiedPrivacyNotice() {
 }
 
 function LegalPage({ document: doc }: { document: NonNullable<ReturnType<typeof documentBySlug>> }) {
-  const iconBySlug = { terms: Scale, privacy: Shield, "acceptable-use": FileText, attributions: BookOpenText } as const;
-  const Icon = iconBySlug[doc.slug];
 
   return (
     <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-4 px-4 py-5 sm:px-6 sm:py-8">
-      <InformationPageHeading title={doc.title} icon={<Icon strokeWidth={1.5} />}>
+      <InformationPageHeading title={doc.title}>
         <p className="text-sm text-fg-secondary-elevated">Version {doc.version}</p>
       </InformationPageHeading>
       <nav aria-label="Other legal documents" className="flex flex-wrap gap-x-3 gap-y-0 border-b border-border-subtle pb-1">
         {LEGAL_DOCUMENTS.filter((item) => item.slug !== doc.slug).map((item) => (
           <Link key={item.slug} href={`/legal/${item.slug}`} className={informationLinkClass}>
-            {item.title}<ChevronRight aria-hidden="true" className="size-4 shrink-0 rtl:rotate-180" strokeWidth={1.5} />
+            {item.title}<ChevronRight aria-hidden="true" className="size-4 shrink-0 rtl:rotate-180" />
           </Link>
         ))}
       </nav>

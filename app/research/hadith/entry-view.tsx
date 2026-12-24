@@ -1,7 +1,6 @@
 import {Suspense} from "react";
 import {connection} from "next/server";
 import Link from "next/link";
-import {BookOpen} from "lucide-react";
 import {readHadith} from "@/lib/hadeethenc";
 import {hadeethEncTitle,hadeethEncEditions} from "@/lib/hadeethenc-catalog";
 import {InformationPageHeading} from "@/app/components/information-page-heading";
@@ -13,9 +12,9 @@ function Field({label,value,lang}:{label:string;value:string|undefined;lang:"ar"
 type Props={params:Promise<{id:string}>};
 async function Content({params}:Props){
  await connection();const {id}=await params,record=readHadith(id),source=hadeethEncEditions();
- if(!record||!source)return <main className="mx-auto grid max-w-3xl gap-3 p-4"><InformationPageHeading title={hadeethEncTitle} icon={<BookOpen/>} back={{href:"/research/hadith",label:"Back to hadiths"}}/><p role="status">This reference is unavailable.</p></main>;
+ if(!record||!source)return <main className="mx-auto grid max-w-3xl gap-3 p-4"><InformationPageHeading title={hadeethEncTitle} back={{href:"/research/hadith",label:"Back to hadiths"}}/><p role="status">This reference is unavailable.</p></main>;
  const ar=record.ar!.csv,en=record.en?.csv;
- return <main className="mx-auto grid w-full min-w-0 max-w-5xl gap-5 px-4 py-5 sm:px-6"><InformationPageHeading title={hadeethEncTitle} icon={<BookOpen/>} back={{href:"/research/hadith",label:"Back to hadiths"}}><p className="text-sm text-fg-secondary">HadeethEnc.com · Source ID {id} · Free read-only reference</p></InformationPageHeading>
+ return <main className="mx-auto grid w-full min-w-0 max-w-5xl gap-5 px-4 py-5 sm:px-6"><InformationPageHeading title={hadeethEncTitle} back={{href:"/research/hadith",label:"Back to hadiths"}}><p className="text-sm text-fg-secondary">HadeethEnc.com · Source ID {id} · Free read-only reference</p></InformationPageHeading>
  <h2 className="text-xl font-semibold wrap-anywhere" dir={en?"ltr":"rtl"} lang={en?"en":"ar"}>{en?.title??ar.title}</h2>
  {record.unpaired&&<p role="note" className="rounded-xl bg-md-surface-container p-3 text-sm">The publisher’s Arabic and English exports for this entry contain different Arabic wording or versions. They are displayed separately; the English translation is not presented as an exact translation of the current Arabic text.</p>}
  <div className="grid min-w-0 gap-4 lg:grid-cols-2"><article className="grid min-w-0 gap-4 rounded-2xl bg-md-surface-container p-4"><h2 className="font-semibold">Arabic · v{source.ar.version}</h2><Field label="Title" value={ar.title} lang="ar"/><Field label="Hadith" value={ar.hadith_text} lang="ar"/><Field label="Explanation" value={ar.explanation} lang="ar"/><Field label="Word meanings" value={ar.word_meanings} lang="ar"/><Field label="Benefits" value={ar.benefits} lang="ar"/><Field label="Grade (publisher)" value={ar.grade} lang="ar"/><Field label="Attribution" value={ar.takhrij} lang="ar"/><Field label="References (publisher database)" value={typeof record.ar?.sqlite.reference==="string"?record.ar.sqlite.reference:undefined} lang="ar"/><a className="inline-flex min-h-11 items-center underline text-md-primary" href={ar.link} rel="noreferrer">Arabic source · HadeethEnc.com</a></article>

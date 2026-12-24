@@ -1,5 +1,6 @@
 "use client";
 
+import { pageTitleClass } from "@/app/components/page-header";
 import { AddAction } from "@/app/components/action-button";
 import {IdentityCardTrigger,IdentityMentionText} from "@/app/components/identity-card-provider";
 import {ProfileAvatar} from "@/app/components/profile-avatar";
@@ -43,7 +44,7 @@ function NoteForm({save, parent, quote, done, targetLabel, onCancelTarget, onPen
   return <form onSubmit={submit} className="grid gap-2">
     {parent && <input type="hidden" name="parent" value={parent}/>}
     {targetLabel&&<div className="flex min-w-0 items-center gap-2 rounded-xl bg-md-surface-container px-2">
-      <Reply aria-hidden="true" className="size-4 shrink-0 text-md-primary"/><p role="status" className="min-w-0 flex-1 wrap-anywhere text-xs text-fg-secondary">Replying to {targetLabel}</p>
+      <Reply aria-hidden="true" className="size-4 shrink-0 text-fg-secondary"/><p role="status" className="min-w-0 flex-1 wrap-anywhere text-xs text-fg-secondary">Replying to {targetLabel}</p>
       <button type="button" aria-label="Cancel article reply target" title="Cancel reply target" disabled={pending} onClick={onCancelTarget} className="inline-flex size-11 shrink-0 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-focus-ring"><X aria-hidden="true" className="size-4"/></button>
     </div>}
     {quote && <><blockquote className="border-s-2 border-border-control ps-3 text-sm">{quote}</blockquote><input type="hidden" name="quote" value={quote}/></>}
@@ -105,7 +106,7 @@ export function IntroArticle({article, projectId, children, notes, me, save, rem
     });
   }
   if(edit && save)return <>{backHref && <div className={pageBackTitleRowClass}>
-    <PageBackLink href={backHref} label={backLabel} guarded={manager}/><h1 className="text-3xl font-semibold">Edit article</h1>
+    <PageBackLink href={backHref} label={backLabel} guarded={manager}/><h1 className={pageTitleClass}>Edit article</h1>
   </div>}<IntroEditor draftScope={{accountId:me,projectId,entryId:article.id,newTarget:null}} title={article.title??""} hideTitle={article.hide_title} document={article.body_doc??undefined} planLimit={planLimit} savedCount={articleCharacterCount(article.body)} revision={article.updated_at} save={save} onSaved={()=>setEdit(false)} onCancel={()=>{if(manager&&backHref)router.push(backHref);else setEdit(false);}}/></>;
   const roots=notes.filter(n=>n.parent_id===null);
   const rows=notes.map(note=>({...note,discussionId:article.id,parentId:note.parent_id,rootId:note.thread_root_id??null,createdAt:note.created_at,resolvedAt:note.resolved_at??null}));
@@ -148,7 +149,7 @@ export function IntroArticle({article, projectId, children, notes, me, save, rem
       <header className="flex flex-wrap items-center justify-between gap-2">
         <div className={backHref ? pageBackTitleRowClass : "min-w-0"}>
           {backHref && <PageBackLink href={backHref} label={backLabel} />}
-          <h1 className="min-w-0 break-words text-3xl font-semibold">{article.title || "Untitled article"}</h1>
+          <h1 className={pageTitleClass}>{article.title || "Untitled article"}</h1>
         </div>
         <div className="flex gap-1">
           {save && <button type="button" className={accountSecondaryButtonClass} title="Edit article" aria-label="Edit article" onClick={()=>setEdit(true)}><Pencil aria-hidden="true" className="size-4"/></button>}

@@ -21,7 +21,7 @@ const pattern = [
   ["Buttons", "`actionButtonClass`, `AddAction`", "action-button.tsx"], ["Form fields", "`Field`, `inputClass`, `fieldClass`", "form-field.tsx"], ["Menus and selects", "`SelectMenu`, `FormSelectMenu`", "select-menu.tsx"],
   ["Dialog or bottom sheet", "`ModalDialog`", "modal-dialog.tsx"], ["Confirm an action", "`useActionConfirmation`", "action-confirmation.tsx"], ["Notices on the page", "`StatusNotice`", "status-notice.tsx"], ["Brief messages", "`showActionToast`", "action-toast.tsx"],
   ["Help", "`HelpPopover`", "help-popover.tsx"], ["Labels and pills", "`infoPillClass`", "neutral-pill.ts"], ["Commentary cards", "`commentaryFrameClass`", "commentary-card-frame.ts"], ["Loading", "`PageLoading`, `ProjectLoading`, `Skeleton`", "page-loading.tsx"],
-  ["Page heading and back link", "`InformationPageHeading`, `PageBackLink`", "information-page-heading.tsx"], ["Icons with a fixed meaning", "`semanticIcons`", "semantic-icons.ts"],
+  ["Page title, back, status and actions", "`PageHeader`", "page-header.tsx"], ["Icons with a fixed meaning", "`semanticIcons`", "semantic-icons.ts"],
 ];
 for (const [, , f] of pattern) if (!existsSync("app/components/" + f)) throw Error("Missing " + f);
 const list = l => l.length ? l.map(f => `- \`${f}\``).join("\n") : "None.";

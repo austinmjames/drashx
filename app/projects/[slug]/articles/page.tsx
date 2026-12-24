@@ -1,11 +1,10 @@
+import { PageHeader } from "@/app/components/page-header";
 import { PageLoading } from "@/app/components/page-loading";
 import { AddActionLink } from "@/app/components/action-button";
 import { FootnoteText } from "@/app/components/footnote-text";
-import { ProjectBadge } from "@/app/components/project-badge";
-import { currentReaderProjects } from "@/lib/reader-projects";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { FilePlus2, Files, Pencil } from "lucide-react";
+import { FilePlus2, Pencil } from "lucide-react";
 import { Suspense } from "react";
 import { StatusNotice } from "@/app/components/status-notice";
 import { PageBackLink, pageBackTitleRowClass } from "@/app/components/page-back-link";
@@ -24,8 +23,7 @@ const control="inline-flex size-11 shrink-0 items-center justify-center rounded-
 async function ArticleManager({params,searchParams}:{params:Promise<{slug:string}>;searchParams:Promise<{article?:string}>}) {
   const {slug}=await params;
   const query=await searchParams;
-  const [ctx,directory]=await Promise.all([managerContext(slug),currentReaderProjects()]);
-  const badge=directory.find(item=>item.slug===slug)?.badge;
+  const ctx=await managerContext(slug);
   const listing=await managerList(ctx);
   const manager=projectArticlesHref(slug);
   const id=managerArticleId(query.article);
@@ -44,13 +42,7 @@ async function ArticleManager({params,searchParams}:{params:Promise<{slug:string
     chapter:selected.chapters?.number??1,section:selected.section_id
   }:null;
   return <main className="mx-auto flex w-full max-w-6xl min-w-0 flex-1 flex-col gap-3 px-3 py-4 sm:px-6">
-    <header className="flex min-w-0 flex-wrap items-center justify-between gap-2">
-      <div className="min-w-0">
-        <h1 id="article-manager-heading" tabIndex={-1} className="flex items-center gap-2 text-2xl font-semibold focus-visible:outline-2 focus-visible:outline-focus-ring"><Files aria-hidden="true" className="size-5"/> Articles</h1>
-        <p className="flex min-w-0 items-center gap-1.5 text-sm text-fg-secondary"><ProjectBadge slug={slug} name={ctx.project.title} badge={badge}/><bdi className="wrap-anywhere">{ctx.project.title}</bdi></p>
-      </div>
-      {ctx.canEdit&&<AddActionLink href={introHref({slug,book:"genesis",chapter:"1"},"new","project")+"&from=manager"} prefetch={false} label="New project article" icon={FilePlus2} iconOnly/>}
-    </header>
+    <PageHeader id="article-manager-heading" title="Articles" actions={ctx.canEdit&&<AddActionLink href={introHref({slug,book:"genesis",chapter:"1"},"new","project")+"&from=manager"} prefetch={false} label="New project article" icon={FilePlus2} iconOnly/>}/>
     {!listing ? <StatusNotice tone="error">Articles could not be loaded. Please reload and try again.</StatusNotice> :
       <div className="grid min-w-0 gap-3 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.5fr)]">
         <section aria-label="Project articles" className={`${selected?"hidden md:block":""} min-w-0 rounded-2xl border border-border-subtle bg-md-surface-container p-2`}>

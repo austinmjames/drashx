@@ -1,3 +1,4 @@
+import { PageHeader } from "@/app/components/page-header";
 import { PageLoading } from "@/app/components/page-loading";
 import type {Metadata} from "next";
 import {redirect} from "next/navigation";
@@ -6,7 +7,6 @@ import Link from "next/link";
 import {currentUser} from "@/lib/supabase/server";
 import {decodeBookCreditManager} from "@/lib/book-credit-manager";
 import {loadPublicationCredit,loadProjectCreditSettings} from "@/lib/publication-credit-data";
-import {PageBackLink,pageBackTitleRowClass} from "@/app/components/page-back-link";
 import {StatusNotice} from "@/app/components/status-notice";
 import {RedirectSuccessToast} from "@/app/components/action-toast";
 import {PublicationCredit} from "../publication-credit";
@@ -20,8 +20,7 @@ async function Content({searchParams}:{searchParams:Promise<{saved?:string;error
  const state=!result.error?decodeBookCreditManager(result.data):null;
  const legacy=!state||!state.enabled?await Promise.all([loadPublicationCredit(supabase),loadProjectCreditSettings(supabase),supabase.from("profiles").select("collaboration_name").eq("id",user.id).maybeSingle()]):null;
  return <main className="mx-auto grid w-full max-w-3xl min-w-0 content-start gap-4 px-3 py-4 sm:px-6 sm:py-6">
-   <header className="grid gap-1"><div className={pageBackTitleRowClass}><PageBackLink href="/profile" label="Back to profile"/><h1 className="text-2xl font-semibold">Manage credits</h1></div>
-   <p className="text-sm text-fg-secondary">Choose the names and roles that appear in future book credits. This does not publish your profile or change your project permissions.</p></header>
+   <PageHeader title="Manage credits" back={{href:"/profile",label:"Back to profile"}}/>
    {params.saved==="1"&&<RedirectSuccessToast message="Book credits saved." parameter="saved"/>}
    {params.creditSaved==="1"&&<RedirectSuccessToast message="Book credits saved." parameter="creditSaved"/>}
    {params.projectCreditSaved==="1"&&<RedirectSuccessToast message="Project credit saved." parameter="projectCreditSaved"/>}

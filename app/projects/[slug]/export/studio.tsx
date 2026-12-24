@@ -57,7 +57,7 @@ function ExportSection({label, icon: Icon, detail, open, onToggle, children}:{
     <h3>
       <button type="button" id={`${id}-header`} aria-expanded={open} aria-controls={id} onClick={onToggle}
         className="flex min-h-12 w-full min-w-0 items-center gap-3 px-3 py-2.5 text-start font-semibold hover:bg-md-surface-high focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus-ring">
-        <Icon aria-hidden="true" className="size-[18px] shrink-0 text-md-primary"/>
+        <Icon aria-hidden="true" className="size-5 shrink-0 text-fg-secondary"/>
         <span className="min-w-0 flex-1">{label}</span>
         {detail && <span className="text-xs font-normal text-fg-secondary">{detail}</span>}
         <ChevronDown aria-hidden="true" className={`size-4 shrink-0 ${open?"rotate-180":""}`} />

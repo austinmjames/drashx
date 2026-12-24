@@ -1,4 +1,4 @@
-import { BookOpen, BookOpenText, FilePenLine, FileText, Languages, Mail, Scale, ScrollText, Shield, Tag } from "lucide-react";
+import { BookOpen, SquarePen, FileText, Languages, Mail, Scale, ScrollText, Shield, Tag } from "lucide-react";
 import Link from "next/link";
 import { AnalyticsPreferences } from "./analytics-preferences";
 import { PUBLIC_SUPPORT_MAILTO } from "@/lib/public-support";
@@ -12,7 +12,7 @@ const socialMarks = {
 
 const links = [
   { href: PUBLIC_SUPPORT_MAILTO, label: "Email support", icon: Mail },
-  { href: "/for/authors", label: "For authors", icon: FilePenLine },
+  { href: "/for/authors", label: "For authors", icon: SquarePen },
   { href: "/for/translators", label: "For translators", icon: Languages },
   { href: "/for/readers", label: "For readers", icon: BookOpen },
   { href: "/pricing", label: "Pricing", icon: Tag },
@@ -20,7 +20,7 @@ const links = [
   { href: "/legal/terms", label: "Terms of Service", icon: Scale },
   { href: "/legal/privacy", label: "Privacy Policy", icon: Shield },
   { href: "/legal/acceptable-use", label: "Acceptable Use", icon: FileText },
-  { href: "/legal/attributions", label: "Attributions", icon: BookOpenText },
+  { href: "/legal/attributions", label: "Attributions", icon: BookOpen },
 ] as const;
 
 export function SiteFooter({ metrics = false }: { metrics?: boolean } = {}) {
@@ -49,7 +49,7 @@ export function SiteFooter({ metrics = false }: { metrics?: boolean } = {}) {
               href={link.href}
               className="inline-flex min-h-11 min-w-0 items-center gap-2 rounded-full px-2 text-sm underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring md:px-3"
             >
-              <link.icon aria-hidden="true" className="size-4 shrink-0" strokeWidth={1.5} />
+              <link.icon aria-hidden="true" className="size-4 shrink-0" />
               <span className="min-w-0 wrap-anywhere">{link.label}</span>
             </Link>
           ))}

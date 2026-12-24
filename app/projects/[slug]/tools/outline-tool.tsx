@@ -58,8 +58,8 @@ export function OutlineTool({ project, initial }: { project: number; initial: Pr
         <button type="button" className={actionButtonClass("quiet")} onClick={() => setRenaming(null)}>Cancel</button><button className={actionButtonClass("tonal")}>Rename</button>
       </form> :
       <div className="flex flex-wrap gap-2">
-        <button type="button" className={actionButtonClass("tonal")} onClick={() => setRenaming({ id: node.id, title: node.title })}><Pencil aria-hidden="true" className="size-4" strokeWidth={1.5} />Rename section</button>
-        <button type="button" className={actionButtonClass("quiet")} onClick={() => void remove(node)}><Trash2 aria-hidden="true" className="size-4" strokeWidth={1.5} />Delete section</button>
+        <button type="button" className={actionButtonClass("tonal")} onClick={() => setRenaming({ id: node.id, title: node.title })}><Pencil aria-hidden="true" className="size-4" />Rename section</button>
+        <button type="button" className={actionButtonClass("quiet")} onClick={() => void remove(node)}><Trash2 aria-hidden="true" className="size-4" />Delete section</button>
       </div>} /> : <p className="rounded-2xl bg-md-surface-container p-4 text-sm text-fg-secondary">No sections yet.</p>}
     {error && <StatusNotice tone="error">{error}</StatusNotice>}
     <div className="flex flex-wrap items-center gap-3"><button type="button" className={actionButtonClass("primary")} disabled={!changed || pending} aria-busy={pending} onClick={() => void save()}>{pending ? "Saving…" : "Save outline"}</button>

@@ -12,7 +12,7 @@ assert(!items().some(item=>item.label==="Export"));
 const primary=projectNavigationGroups(args)[0].destinations;
 assert.deepEqual(primary.map(item=>item.label),["Editor","Articles","Library","Projects"]);
 assert.equal(projectNavigationGroups(args).length,1);
-assert.equal(items().find(item=>item.id==="research")?.href,"/library");
+assert.equal(items().find(item=>item.id==="research")?.href,"/browse");
 assert(!items().some(item=>["People","Ownership transfer","Revision history","Published editions","Notebook","Resources","Texts"].includes(item.label)));
 for(const pathname of ["/library","/browse","/browse/judaism","/research/resources","/research/people-places","/research/maps-timelines","/search/concordance","/browse/verse-of-the-day"]){assert(items({pathname}).find(item=>item.id==="research")?.current);}
 assert(!items({canPublish:false}).some(item=>item.label==="Export"));

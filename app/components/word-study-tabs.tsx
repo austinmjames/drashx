@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { BookOpenText, Info, Languages, ListTree } from "lucide-react";
+import { BookOpen, Info, Languages, ListTree } from "lucide-react";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { StatusNotice } from "@/app/components/status-notice";
 import { projectVerseLabel, type VerseNumbering } from "@/lib/verse-numbering";
@@ -17,7 +17,7 @@ const primaryTabClass = `${compactControl} rounded-t-lg border-b-2 border-transp
 const languageButtonClass = `${compactControl} rounded-lg aria-pressed:bg-md-secondary-container aria-pressed:text-md-on-secondary-container`;
 const tabLabels = { info: { label: "Info", Icon: Info }, references: { label: "References", Icon: ListTree } };
 const languages = [
-  { value: "translation", label: "English", Icon: BookOpenText },
+  { value: "translation", label: "English", Icon: BookOpen },
   { value: "original", label: "Original", Icon: Languages },
 ] as const;
 
@@ -61,7 +61,7 @@ export function WordStudyTabs({ info, osis, position, project, naming, numbering
               choose(target);
               controls.current[target]?.focus({ preventScroll: true });
             }}>
-            <Icon aria-hidden="true" className="size-4 shrink-0" strokeWidth={1.75} /> {label}
+            <Icon aria-hidden="true" className="size-4 shrink-0" /> {label}
           </button>;
         })}
       </div>
@@ -113,7 +113,7 @@ function WordReferences({ osis, position, project, naming = "neutral", numbering
           <div role="group" aria-label="Reference text" className="flex flex-wrap items-center justify-start gap-x-1">
             {languages.map(({ value, label, Icon }) => (
               <button key={value} type="button" aria-pressed={language === value} className={languageButtonClass} onClick={() => setLanguage(value)}>
-                <Icon aria-hidden="true" className="size-4 shrink-0" strokeWidth={1.75} /> {label}
+                <Icon aria-hidden="true" className="size-4 shrink-0" /> {label}
               </button>
             ))}
           </div>

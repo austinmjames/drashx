@@ -16,7 +16,7 @@ export async function PublicProjectFollow({publicId}:{publicId:string}){
 }
 export async function ProjectCommunity({publicId}:{publicId:string}){
  const [result,summaries]=await Promise.all([readCommunity(publicId),readProjectDiscussionSummaries(publicId)]);if(!result||!result.announcements.length)return null;
- return <aside className="grid min-w-0 gap-2 rounded-2xl bg-md-surface-container p-3 sm:p-4 lg:col-start-2 lg:row-start-1" role="region" aria-label="Project announcements"><h2 className="text-base font-semibold"><span className="lg:hidden">Latest update</span><span className="hidden lg:inline">Project updates</span></h2><AnnouncementList entries={result.announcements} publicId={publicId} summaries={summaries} signedIn={result.signedIn}/></aside>;
+ return <aside className="grid min-w-0 gap-2 rounded-2xl bg-md-surface-container p-3 sm:p-4" role="region" aria-label="Project announcements"><h2 className="text-base font-semibold"><span className="lg:hidden">Latest update</span><span className="hidden lg:inline">Project updates</span></h2><AnnouncementList entries={result.announcements} publicId={publicId} summaries={summaries} signedIn={result.signedIn}/></aside>;
 }
 const readManagedCommunity=cache(async(projectId:number)=>{
  const {supabase,user}=await currentUser();if(!supabase||!user)return null;
@@ -31,12 +31,12 @@ export async function ProjectLatestUpdate({projectId,canManage,publicPath}:{proj
  const publicId=publicPath?.startsWith('/published-projects/')?publicPath.slice('/published-projects/'.length):'';
  const approved=!managed&&publicProjectIdPattern.test(publicId)?await readCommunity(publicId):null;
  const entry=(managed??approved)?.announcements[0];
- if(!entry&&!managed)return null;
- return <aside data-project-latest-update aria-labelledby="project-latest-update-heading" className="grid min-w-0 content-start gap-2 rounded-2xl bg-md-surface-container p-3 sm:p-4 lg:col-start-2 lg:row-start-1">
+ if(!entry)return null;
+ return <aside data-project-latest-update aria-labelledby="project-latest-update-heading" className="grid min-w-0 content-start gap-2 rounded-2xl bg-md-surface-container p-3 sm:p-4">
   <h2 id="project-latest-update-heading" className="text-base font-semibold">Latest update</h2>
-  {entry?<><div className="flex flex-wrap items-baseline justify-between gap-1"><h3 dir="auto" className="min-w-0 font-medium wrap-anywhere">{entry.title}</h3>{managed&&<span className="rounded-full bg-surface px-2 py-0.5 text-xs text-fg-secondary">{entry.active&&managed.published?'Public':'Hidden'}</span>}</div>
+  <><div className="flex flex-wrap items-baseline justify-between gap-1"><h3 dir="auto" className="min-w-0 font-medium wrap-anywhere">{entry.title}</h3>{managed&&<span className="rounded-full bg-surface px-2 py-0.5 text-xs text-fg-secondary">{entry.active&&managed.published?'Public':'Hidden'}</span>}</div>
   <time dateTime={entry.updated_at} className="text-xs text-fg-secondary">{new Intl.DateTimeFormat('en',{dateStyle:'medium',timeZone:'UTC'}).format(new Date(entry.updated_at))}</time>
-  <p dir="auto" className="line-clamp-3 whitespace-pre-wrap wrap-anywhere text-sm text-fg-secondary">{entry.body}</p></>:<p className="text-sm text-fg-secondary">No project updates yet.</p>}
+  <p dir="auto" className="line-clamp-3 whitespace-pre-wrap wrap-anywhere text-sm text-fg-secondary">{entry.body}</p></>
   {managed&&<ProjectUpdateManagementLink/>}
   {!managed&&approved&&entry&&publicPath&&<PendingRouteLink href={publicPath+"#announcement-"+entry.id} className={actionButtonClass("quiet")+" w-fit"}>Read update</PendingRouteLink>}
  </aside>;

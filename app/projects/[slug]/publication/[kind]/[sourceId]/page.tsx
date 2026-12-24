@@ -1,8 +1,8 @@
+import { PageHeader } from "@/app/components/page-header";
 import { PageLoading } from "@/app/components/page-loading";
 import {Suspense} from "react";
 import Link from "next/link";
 import {notFound} from "next/navigation";
-import { PageBackLink } from "@/app/components/page-back-link";
 import { PendingSubmitButton } from "@/app/components/pending-submit-button";
 import { accountButtonClass,accountControlClass,accountSecondaryButtonClass } from "@/app/components/account-fields";
 import { StatusNotice } from "@/app/components/status-notice";
@@ -24,7 +24,7 @@ async function Content({params,searchParams}:Props){
  const canSubmit=state.canAuthor&&state.enabled&&state.projectVisible;
  const showApproval=state.canOwner&&state.state==="pending"&&state.enabled&&state.projectVisible&&!state.sourceChanged;
  return <main className="mx-auto grid min-w-0 w-full max-w-3xl content-start gap-4 px-4 py-6">
- <div className="flex items-center gap-2"><PageBackLink href={"/projects/"+encodeURIComponent(slug)+"/publication"} label="Back to publications"/><h1 className="text-xl font-semibold">Review publication</h1></div>
+ <PageHeader title="Review publication" back={{href:"/projects/"+encodeURIComponent(slug)+"/publication",label:"Back to publications"}}/>
  {query.saved==="1"&&<StatusNotice tone="success">Publication status updated.</StatusNotice>}
  {query.error==="1"&&<StatusNotice tone="error">Publication was not changed. Review the latest version and try again.</StatusNotice>}
  <p className="text-sm text-fg-secondary">Public copies are read-only and searchable by anyone. Private replies, edit history and project access are never included. Publish only text you have the right to share.</p>

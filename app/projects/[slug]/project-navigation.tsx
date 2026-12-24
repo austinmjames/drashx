@@ -10,9 +10,7 @@ import { ReviewCountBadge } from "@/app/components/review-count-badge";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ProjectContextControl, useWorkspaceProject } from "@/app/components/workspace-project-context";
 import type { ReaderProject } from "@/lib/project-passage";
-import {
-  Lock,
-} from "lucide-react";
+import { LockKeyhole } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { SidebarEdgeToggle } from "@/app/components/sidebar-edge-toggle";
@@ -91,7 +89,7 @@ export function ProjectNavigation({ projects, resumeSlug, resumeHref, storageKey
           const content=<>
             <span data-review-icon={destination.id==="review"?"":undefined}
               className="relative inline-flex size-5 shrink-0 items-center justify-center [--review-badge-keyline:var(--md-sys-color-surface-container)] group-hover:[--review-badge-keyline:var(--md-sys-color-surface-high)] group-aria-[current=page]:[--review-badge-keyline:var(--md-sys-color-surface-high)]">
-              <Icon strokeWidth={1.75} className="size-5 shrink-0" aria-hidden="true"/>
+              <Icon className="size-5 shrink-0" aria-hidden="true"/>
               {iconsOnly&&<ReviewCountBadge count={destination.badge} overIcon/>}
             </span>
             {iconsOnly?<span className={text}>{destination.label}</span>:<span className="inline-flex min-w-0 items-center justify-start gap-1"><span className={text}>{destination.label}</span><ReviewCountBadge count={destination.badge}/></span>}
@@ -102,7 +100,7 @@ export function ProjectNavigation({ projects, resumeSlug, resumeHref, storageKey
               onNavigate={()=>setTooltip(null)}>{content}</GuardedWorkspaceLink>
               : <button type="button" disabled={!iconsOnly} aria-disabled="true" aria-label={`${destination.label} unavailable`} title={iconsOnly ? undefined : `${destination.label} unavailable`}
                   className={tile+" cursor-not-allowed text-fg-secondary opacity-65"}>
-                  {content}<Lock className="absolute end-1 top-1 size-3" aria-hidden="true"/>
+                  {content}<LockKeyhole className="absolute end-1 top-1 size-3" aria-hidden="true"/>
                 </button>}
           </li>;
         })}

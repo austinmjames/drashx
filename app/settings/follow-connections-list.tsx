@@ -1,7 +1,7 @@
 "use client";
 import {IdentityCardTrigger} from "@/app/components/identity-card-provider";
 
-import { UsersRound, UserMinus } from "lucide-react";
+import { UserMinus } from "lucide-react";
 import { useId, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { unfollowProfileUser } from "@/app/actions/profile-follow";
@@ -27,8 +27,7 @@ export function FollowConnectionsList({followers,following,profiles}:{followers:
     });
   }
   return <section aria-labelledby={heading} className="mt-5 grid min-w-0 gap-3 border-t border-border-subtle pt-4">
-    <h3 id={heading} className="flex items-center gap-2 text-base font-semibold"><UsersRound aria-hidden="true" className="size-4 shrink-0 text-fg-secondary"/>Your connections</h3>
-    <p className="text-xs text-fg-secondary">These counts and your following list are private to you.</p>
+    <h3 id={heading} className="text-base font-semibold">Your connections</h3>
     <dl className="flex gap-6 text-sm"><div><dt className="text-fg-secondary">Followers</dt><dd className="text-lg font-semibold">{followers}</dd></div><div><dt className="text-fg-secondary">Following</dt><dd className="text-lg font-semibold">{following}</dd></div></dl>
     {profiles.length===0?<p className="py-2 text-sm text-fg-secondary">You aren’t following anyone yet.</p>:<ul className="divide-y divide-border-subtle">
       {profiles.map(profile=><li key={profile.id} className="flex min-w-0 items-center gap-2 py-1">

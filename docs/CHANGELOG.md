@@ -7,6 +7,7 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 ### Local candidate, awaiting review
 Branch `claude/keen-planck-6cfb80`. No pull request yet, and nothing here is applied to the hosted database.
 
+- Simplified the whole app: one page title row, one icon per meaning with one line width, blue only for actions and selections, and far fewer words (project page 179 to 53). Library opens straight on Books, phones say Review like desktop, and controls that could not be used are gone. See `docs/qa/ux-audit-2026-12-24.md`. (#332)
 - Added Word search for Hebrew and Greek: find by dictionary form, root or spelling, narrow by grammar and book, and see counts by book. Needs `20261224212000_word_search.sql`, then `DRASHX_WORD_SEARCH_ENABLED=1`. (#174, #175)
 - Added public pages for authors, translators and readers, linked from the footer and sitemap. Samples use public Scripture and labelled example writing. (#241)
 - Public project pages can show Preview work cards. The owner picks up to eight published pieces under Publications; withdrawn or hidden work disappears at once. Needs `20261224213000_project_previews.sql`. (#577)

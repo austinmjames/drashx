@@ -1,6 +1,6 @@
 "use client";
 import { createContext,useContext,useRef,useState,type ReactNode } from "react";
-import { X,MoreHorizontal,UserRound,UserPlus,UserMinus,ExternalLink,Folder,Flag } from "lucide-react";
+import { X, Ellipsis, UserRound, UserPlus, UserMinus, ExternalLink, FolderOpen, Flag } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import { useActionConfirmation } from "./action-confirmation";
@@ -48,12 +48,12 @@ export function IdentityCardProvider({enabled,children}:{enabled:boolean;childre
  {card&&<div aria-busy={pending} className="grid gap-3">
  <div className="flex items-center gap-3">{card.image&&!card.avatar?<Image unoptimized width={56} height={56} src={card.image} alt="" className="size-14 shrink-0 rounded-full object-cover"/>:<ProfileAvatar style={card.avatar} className="size-14"/>}<div className="min-w-0"><bdi className="block font-semibold wrap-anywhere">{card.name}</bdi>{card.name!=="@"+card.username&&<bdi className="block text-sm text-fg-secondary wrap-anywhere">@{card.username}</bdi>}</div></div>
  {card.blockedByMe&&<p className="text-sm text-fg-secondary">Blocked</p>}{card.status&&<p dir="auto" className="text-sm wrap-anywhere">{card.status}</p>}
- {!!card.sharedProjects&&<p className="flex items-center gap-2 text-xs text-fg-secondary"><Folder className="size-4" aria-hidden="true"/>{card.sharedProjects} shared {card.sharedProjects===1?"project":"projects"}</p>}
+ {!!card.sharedProjects&&<p className="flex items-center gap-2 text-xs text-fg-secondary"><FolderOpen className="size-4" aria-hidden="true"/>{card.sharedProjects} shared {card.sharedProjects===1?"project":"projects"}</p>}
  <div className="flex flex-wrap items-center gap-1">
  {(card.profileAccessible||card.self)&&<Link onClick={close} href={card.self?"/profile/view":`/people/${card.username}`} className={iconButton}><UserRound className="size-4" aria-hidden="true"/>View profile<ExternalLink aria-hidden="true" className="size-3"/></Link>}
  {card.canFollow&&<button disabled={pending} type="button" className={`${iconButton} bg-md-primary-container text-md-on-primary-container disabled:opacity-60`} onClick={()=>change("follow",!card.following)}>{card.following?<UserMinus className="size-4" aria-hidden="true"/>:<UserPlus className="size-4" aria-hidden="true"/>}{card.following?"Unfollow":"Follow"}</button>}
  {card.guest&&card.profileAccessible&&!card.self&&!card.canFollow&&<Link onClick={close} prefetch={false} aria-label={`Sign in to follow @${card.username}`} href={"/login?next="+encodeURIComponent("/people/"+card.username)} className={`${iconButton} bg-md-primary-container text-md-on-primary-container`}><UserPlus className="size-4" aria-hidden="true"/>Follow</Link>}
- {(card.canBlock||(card.profileAccessible&&!card.self))&&<button type="button" aria-label="More profile actions" aria-expanded={more} className={iconButton} onClick={()=>setMore(!more)}><MoreHorizontal className="size-5" aria-hidden="true"/></button>}
+ {(card.canBlock||(card.profileAccessible&&!card.self))&&<button type="button" aria-label="More profile actions" aria-expanded={more} className={iconButton} onClick={()=>setMore(!more)}><Ellipsis className="size-5" aria-hidden="true"/></button>}
  </div>
  {more&&<div className="grid gap-1">{card.canBlock&&<button disabled={pending} type="button" className={`${iconButton} justify-start`} onClick={async event=>{
   if(card.blockedByMe){await change("block",false);return;}

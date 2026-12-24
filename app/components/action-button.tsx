@@ -21,7 +21,7 @@ export function actionButtonClass(variant: ActionVariant = "tonal", iconOnly = f
 
 type AddAppearance = { label: string; icon?: LucideIcon; iconOnly?: boolean; variant?: ActionVariant; className?: string };
 function AddContents({label,icon:Icon=Plus,iconOnly=false}:AddAppearance) {
-  return <><Icon aria-hidden="true" className={`${iconOnly ? "size-5" : "size-4"} shrink-0`} strokeWidth={1.75}/>{!iconOnly&&<span>{label}</span>}</>;
+  return <><Icon aria-hidden="true" className={`${iconOnly ? "size-5" : "size-4"} shrink-0`}/>{!iconOnly&&<span>{label}</span>}</>;
 }
 type AddButtonProps = Omit<ComponentPropsWithRef<"button">,"children"|"className"> & AddAppearance;
 /** Native button for inline/add/edit state. Defaults to type=button to avoid

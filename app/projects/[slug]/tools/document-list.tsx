@@ -124,8 +124,8 @@ export function DocumentList({ project, kind, initial }: { project: number; kind
   </form>;
 
   const actions = (index: number, name: string) => initial.canEdit && <div className="flex shrink-0">
-    <button type="button" className={actionButtonClass("quiet", true)} aria-label={`Edit ${name}`} title={`Edit ${words.one}`} disabled={pending} onClick={() => { setError(""); setEditing({ index, values: toValues(kind, saved.body[index]) }); }}><Pencil aria-hidden="true" className="size-4" strokeWidth={1.5} /></button>
-    <button type="button" className={actionButtonClass("quiet", true)} aria-label={`Delete ${name}`} title={`Delete ${words.one}`} disabled={pending} onClick={() => void remove(index, name)}><Trash2 aria-hidden="true" className="size-4" strokeWidth={1.5} /></button>
+    <button type="button" className={actionButtonClass("quiet", true)} aria-label={`Edit ${name}`} title={`Edit ${words.one}`} disabled={pending} onClick={() => { setError(""); setEditing({ index, values: toValues(kind, saved.body[index]) }); }}><Pencil aria-hidden="true" className="size-4" /></button>
+    <button type="button" className={actionButtonClass("quiet", true)} aria-label={`Delete ${name}`} title={`Delete ${words.one}`} disabled={pending} onClick={() => void remove(index, name)}><Trash2 aria-hidden="true" className="size-4" /></button>
   </div>;
 
   return <section aria-label={`Project ${words.one}s`} className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-3">
@@ -148,7 +148,7 @@ export function DocumentList({ project, kind, initial }: { project: number; kind
             <div className="min-w-0 flex-[1_1_14rem] py-2 wrap-anywhere"><p dir="auto">{row.reference}</p>
               {missing.length > 0 && <p className="text-sm text-fg-secondary">Missing: {missing.map(field => ({ authors: "author", publisher: "publisher", year: "year", containerTitle: "journal", url: "web address", accessed: "date accessed" } as Record<string, string>)[field] ?? field).join(", ")}</p>}
               {row.source.note && <p dir="auto" className="text-sm whitespace-pre-wrap text-fg-secondary">{row.source.note}</p>}</div>
-            <div className="ms-auto flex shrink-0"><button type="button" className={actionButtonClass("quiet", true)} aria-label={`Copy citation for ${row.source.title}`} title="Copy citation" onClick={() => void copy(row.inText, "Citation copied.")}><Copy aria-hidden="true" className="size-4" strokeWidth={1.5} /></button>{actions(index, row.source.title)}</div>
+            <div className="ms-auto flex shrink-0"><button type="button" className={actionButtonClass("quiet", true)} aria-label={`Copy citation for ${row.source.title}`} title="Copy citation" onClick={() => void copy(row.inText, "Citation copied.")}><Copy aria-hidden="true" className="size-4" /></button>{actions(index, row.source.title)}</div>
           </li>;
         }
         const term = saved.body[index] as GlossaryEntry | StyleGuideEntry, lang = "locale" in term ? term.locale : term.language, extra = "locale" in term ? [term.context, term.caseRule === "exact" && "Capital letters must match"] : [term.example, term.note];
@@ -161,7 +161,7 @@ export function DocumentList({ project, kind, initial }: { project: number; kind
       })}
     </ul>}
     {kind === "sources" && saved.body.length > 0 && <div className="flex min-w-0 flex-wrap items-center gap-2">
-      <button type="button" className={actionButtonClass("tonal")} onClick={() => void copy(formatted.map(row => row.reference).join("\n"), "Bibliography copied.")}><Copy aria-hidden="true" className="size-4" strokeWidth={1.5} />Copy bibliography</button>
+      <button type="button" className={actionButtonClass("tonal")} onClick={() => void copy(formatted.map(row => row.reference).join("\n"), "Bibliography copied.")}><Copy aria-hidden="true" className="size-4" />Copy bibliography</button>
       <p className="text-sm text-fg-secondary">To print it, choose a bibliography in Export, under Contents and indexes.</p>
     </div>}
   </section>;

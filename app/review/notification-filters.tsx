@@ -34,7 +34,7 @@ export function NotificationFilters({query,authors,branchResolution=false}:{quer
     <span className="min-w-0 wrap-anywhere">Show resolved</span>
     <span aria-hidden="true" className={`relative h-6 w-10 shrink-0 rounded-full border-2 ${showResolved?"border-md-primary bg-md-primary":"border-border-control bg-surface"}`}>
      <span className={`absolute top-0.5 grid size-4 place-items-center rounded-full ${showResolved?"end-0.5 bg-md-on-primary text-md-primary":"start-0.5 bg-fg-secondary text-surface"}`}>
-      {statusBusy&&delayed?spinner("size-3"):showResolved?<Check className="size-3" strokeWidth={2.5}/>:<Minus className="size-3" strokeWidth={2.5}/>}
+      {statusBusy&&delayed?spinner("size-3"):showResolved?<Check className="size-3"/>:<Minus className="size-3"/>}
      </span>
     </span>
    </button>}

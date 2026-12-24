@@ -1,3 +1,4 @@
+import { PageHeader } from "@/app/components/page-header";
 import {infoPillClass} from "@/app/components/neutral-pill";
 import {decodeContributionTotals} from "@/lib/profile-portfolio";
 import {profileSectionVisibilityColumns,profileSectionVisibilityFields,emptyProfileSectionVisibility,readProfileSectionVisibility} from "@/lib/profile-section-visibility";
@@ -6,10 +7,9 @@ import {ProfileVisibilitySwitch} from "./profile-visibility-switch";
 import { ProfileVisibilityControl } from "./profile-visibility-control";
 import {decodeProjectBioVisibility} from "@/lib/project-member-bios";
 import {loadPublicationCredit,loadProjectCreditSettings} from "@/lib/publication-credit-data";
-import { PageBackLink, pageBackTitleRowClass } from "@/app/components/page-back-link";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ChevronDown, Eye, Globe2, Heart, Link2, LockKeyhole, Pencil, Save, Shield, UserRound, Share2, LibraryBig } from "lucide-react";
+import { ChevronDown, Eye, Globe, Heart, Link2, LockKeyhole, Pencil, Save, Shield, Share2, LibraryBig } from "lucide-react";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { currentPrivacyPublication } from "@/lib/privacy-publication";
@@ -100,29 +100,15 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
   };
 
   const published = Boolean(publicHref);
-  const handleHint = "profile-handle-help";
   const urlPrefix=new URL(siteUrl()).hostname+"/people/";
   const profileProjectList=(projects.data??[]).map(p=>({id:Number(p.id),title:String(p.title)}));
   const manageLinks=linkAvailable.data===true||Array.isArray(ownLinks.data)&&ownLinks.data.length>0;
   const manageWorks=workAvailable.data===true||Array.isArray(ownPublications.data)&&ownPublications.data.length>0||!totalsResult.error&&decodeContributionTotals(totalsResult.data);
   const initialPanel = ["image","language"].includes(query.error??"")?"details":["website","bookstore"].includes(query.error??"")?"websites":["tradition","projects"].includes(query.error??"")?"visibility":query.error==="privacy"?"privacy":"identity";
   return <main className="mx-auto grid w-full max-w-6xl min-w-0 flex-1 content-start gap-3 px-3 py-4 sm:px-6 sm:py-6">
-    <header className="grid gap-1 border-b border-border-subtle pb-2">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex min-w-0 flex-wrap items-center gap-2.5">
-          <div className={pageBackTitleRowClass}>
-            <PageBackLink href="/profile/view" label="Back to Profile" />
-            <h1 className="text-2xl font-semibold">Profile</h1>
-          </div>
-          {snapshot && <span className={infoPillClass}>
-            {published ? <Globe2 aria-hidden="true" className="size-3.5" /> : <LockKeyhole aria-hidden="true" className="size-3.5" />}
-            {published ? "Public" : "Not published"}
-          </span>}
-        </div>
-        {snapshot && publicHref && <Link className={actionButtonClass("quiet",true)} href={publicHref} prefetch={false} aria-label="View public profile" title="View public profile"><Eye className="size-5" aria-hidden="true" /></Link>}
-      </div>
-      <p className="max-w-prose text-sm text-fg-secondary">Edit your public profile. Account details and private project contents stay private.</p>
-    </header>
+    <PageHeader title="Profile" back={{href:"/profile/view",label:"Back to Profile"}}
+      status={snapshot&&<span className={infoPillClass}>{published?<Globe aria-hidden="true" className="size-3.5"/>:<LockKeyhole aria-hidden="true" className="size-3.5"/>}{published?"Public":"Private"}</span>}
+      actions={snapshot&&publicHref&&<Link className={actionButtonClass("quiet",true)} href={publicHref} prefetch={false} aria-label="View public profile" title="View public profile"><Eye className="size-5" aria-hidden="true"/></Link>}/>
     {query.projectCreditSaved==="1"&&<RedirectSuccessToast message="Project Credit saved." parameter="projectCreditSaved"/>}
     {query.creditSaved==="1"&&<RedirectSuccessToast message="Publication credit saved." parameter="creditSaved"/>}
     {query.collaborationSaved==="1"&&<RedirectSuccessToast message="Name saved." parameter="collaborationSaved"/>}
@@ -132,7 +118,6 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
     {!snapshot||!username ? <StatusNotice tone="warning">Your saved profile could not be loaded. Reload this page before editing; no changes were made.</StatusNotice> :
       <ProfileForm projectBioAvailable={!!bioVisibility?.enabled} key={snapshot.revision} action={saveProfileDraft} unpublishAction={unpublishProfile} initial={{...d,avatar_style:d.show_avatar_public&&d.show_avatar_project?d.avatar_style??defaultAvatar:defaultAvatar,show_avatar_public:true,show_avatar_project:true,show_photo_public:false}} revision={snapshot.revision} projects={profileProjectList} identity={
           <section aria-label="Profile identity" className="grid min-w-0 gap-3 rounded-2xl bg-md-surface-container p-3 sm:p-4">
-            <h2 className="flex items-center gap-2 text-sm font-semibold"><UserRound aria-hidden="true" className="size-4"/> Profile identity</h2>
             <div className="grid min-w-0 grid-cols-[5.5rem_minmax(0,1fr)] items-start gap-3 sm:grid-cols-[6.5rem_minmax(0,1fr)]">
               <PresetAvatarPicker initial={parseAvatarSelection(draftResult.data?.avatar_style)} customAvailable={!customCapability.error&&customCapability.data===true} expandedAvailable={!expandedCapability.error&&expandedCapability.data===true} slotsAvailable={!slotsCapability.error&&slotsCapability.data===true} studioAvailable={!studioCapability.error&&studioCapability.data===true} redesignAvailable={!redesignCapability.error&&redesignCapability.data===true} publiclyVisible={draftResult.data?.show_avatar_public===true} projectVisible={draftResult.data?.show_avatar_project===true} revision={snapshot.revision}/>
               <div className="grid min-w-0 gap-2">
@@ -144,9 +129,8 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
               <label className={label}>Username
                 <span className="flex min-h-12 min-w-0 items-center rounded-lg border border-border-control bg-surface px-3 focus-within:ring-2 focus-within:ring-focus-ring">
                   <span aria-hidden="true" className="shrink-0 text-xs font-normal text-fg-secondary">{urlPrefix}</span>
-                  <input name="handle" form="profile-editor" aria-label="Username" aria-describedby={handleHint+" profile-username-eligibility"} className="min-w-0 flex-1 border-0 bg-transparent py-2 text-base text-fg-primary outline-none" defaultValue={d.handle??""} readOnly={!username.canChange} maxLength={30} placeholder="username" autoCapitalize="none"/>
+                  <input name="handle" form="profile-editor" aria-label="Username" aria-describedby="profile-username-eligibility" className="min-w-0 flex-1 border-0 bg-transparent py-2 text-base text-fg-primary outline-none" defaultValue={d.handle??""} readOnly={!username.canChange} maxLength={30} placeholder="username" autoCapitalize="none"/>
                 </span>
-                <span id={handleHint} className="text-xs font-normal text-fg-secondary-elevated">Your profile address: {urlPrefix}{d.handle??"username"}</span>
                 <span id="profile-username-eligibility" className="text-xs text-fg-secondary-elevated">{usernameExplanation(username)}</span>
               </label>
               {!identity.error&&identity.data&&Number.isSafeInteger(identity.data.collaboration_revision)&&<CollaborationName name={identity.data.collaboration_name} revision={String(identity.data.collaboration_revision)}/>}

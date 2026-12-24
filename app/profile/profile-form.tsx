@@ -1,7 +1,7 @@
 "use client";
 import {PendingSubmitButton} from "@/app/components/pending-submit-button";
 
-import { Eye, LockKeyhole } from "lucide-react";
+import { LockKeyhole } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { accountSecondaryButtonClass } from "@/app/components/account-fields";
 import { liveProfileDraft, type PreviewProject } from "@/lib/profile-live-preview";
@@ -78,9 +78,8 @@ export function ProfileForm({ action, unpublishAction, children, identity, initi
       }}><input type="hidden" name="profile_revision" value={profileRevision}/>{children}</form></div>
     <aside id="profile-preview" aria-labelledby="preview-heading" className="grid min-w-0 scroll-mt-[calc(var(--site-header-height,5rem)+0.5rem)] content-start gap-3 lg:sticky lg:top-[calc(var(--site-header-height,5rem)+1rem)] lg:self-start">
       <div>
-        <h2 id="preview-heading" className="flex items-center gap-2 text-base font-semibold"><Eye aria-hidden="true" className="size-4"/> Live preview</h2>
-        <p className="text-sm text-fg-secondary">Unsaved edits stay private. Publication and search changes only apply when you save.</p>
-        <p className="mt-1 text-xs text-fg-secondary">{draft.published?(draft.search_discoverable?"Public and searchable after saving.":"Public after saving; not listed in search."):"Private unless you choose to publish."}</p>
+        <h2 id="preview-heading" className="text-sm font-semibold">Preview</h2>
+        <p className="text-xs text-fg-secondary">{draft.published?(draft.search_discoverable?"Public and searchable after saving.":"Public after saving; not listed in search."):"Private until you publish."}</p>
       </div>
       <ProfileCard preview={profilePreview(draft)} localImage={localImage}/>
       {projectBioAvailable&&draft.show_bio_project&&<section aria-label="Project collaborator bio preview" className="grid gap-1 rounded-xl border border-border-subtle p-3"><h3 className="text-sm font-semibold">Project collaborator preview</h3><p dir="auto" className="whitespace-pre-wrap wrap-anywhere text-sm text-fg-secondary">{draft.bio||"No bio entered."}</p></section>}

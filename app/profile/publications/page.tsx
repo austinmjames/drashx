@@ -1,3 +1,4 @@
+import { PageHeader } from "@/app/components/page-header";
 import { PageLoading } from "@/app/components/page-loading";
 import {PrivateContributionTotals} from "@/app/components/profile-portfolio";
 import {decodeContributionTotals,decodePortfolioState} from "@/lib/profile-portfolio";
@@ -8,7 +9,6 @@ import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { currentUser } from "@/lib/supabase/server";
 import { decodeManagedWorks,publicWorkPath } from "@/lib/public-work-publication";
-import { PageBackLink } from "@/app/components/page-back-link";
 import { PendingSubmitButton } from "@/app/components/pending-submit-button";
 import { accountSecondaryButtonClass } from "@/app/components/account-fields";
 import { StatusNotice } from "@/app/components/status-notice";
@@ -21,7 +21,7 @@ async function Content({searchParams}:Props){
  const query=await searchParams,q=typeof query.q==="string"?query.q.slice(0,100):"";
  const [result,portfolioResult,totalsResult]=await Promise.all([supabase.rpc("my_work_publications"),supabase.rpc("my_profile_portfolio",{p_query:q}),supabase.rpc("my_profile_contribution_totals")]);
  const works=decodeManagedWorks(result.data),portfolio=portfolioResult.error?null:decodePortfolioState(portfolioResult.data),totals=totalsResult.error?null:decodeContributionTotals(totalsResult.data);
- return <main className="mx-auto grid w-full min-w-0 max-w-3xl content-start gap-3 p-4"><div className="flex items-center gap-2"><PageBackLink href="/profile" label="Back to profile"/><h1 className="text-xl font-semibold">My published works</h1></div>
+ return <main className="mx-auto grid w-full min-w-0 max-w-3xl content-start gap-3 p-4"><PageHeader title="My published works" back={{href:"/profile",label:"Back to profile"}}/>
  {totals&&<PrivateContributionTotals value={totals}/>}
  {query.portfolioSaved==="1"&&<StatusNotice tone="success">Portfolio settings saved.</StatusNotice>}{query.portfolioError==="1"&&<StatusNotice tone="error">Portfolio settings were not changed. Review your selections and consent, then try again.</StatusNotice>}
  {portfolio&&<PortfolioPanel state={portfolio} query={q}/>}

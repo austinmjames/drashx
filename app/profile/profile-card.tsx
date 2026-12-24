@@ -3,7 +3,7 @@ import {actionButtonClass} from "@/app/components/action-button";
 import {IdentityCardTrigger} from "@/app/components/identity-card-provider";
 import Image from "next/image";
 import {ProfileAvatar} from "@/app/components/profile-avatar";
-import { BookOpen, Building2, Globe2, Languages, Link2, UserRound } from "lucide-react";
+import { BookOpen, Building2, Globe, Languages, Link2, UserRound } from "lucide-react";
 import {bookstoreLink} from "@/lib/profile-bookstore-link";
 import { httpsProfileUrl, interestLabels, type profilePreview } from "@/lib/public-profile";
 import { languageLabel } from "@/lib/profile-options";
@@ -17,8 +17,8 @@ export function ProfileCard({preview, publicHeading=false,privateHeading=false,l
   const interests = preview.interests.filter(key=>Object.hasOwn(interestLabels,key));
   const details = [
     { label:"Primary language", text:languageLabel.get(preview.primaryLanguage), Icon:Languages },
-    { label:"Religion", text:preview.religion, Icon:Globe2 },
-    { label:"Denomination or tradition", text:preview.denomination, Icon:Globe2 },
+    { label:"Religion", text:preview.religion, Icon:Globe },
+    { label:"Denomination or tradition", text:preview.denomination, Icon:Globe },
   ].filter(item=>item.text);
   const Heading = publicHeading ? "h1" : privateHeading ? "h2" : "h3";
   const SectionHeading = publicHeading ? "h2" : privateHeading ? "h3" : "h4";

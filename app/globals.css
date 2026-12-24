@@ -224,6 +224,10 @@ select:not([multiple]):not([size]):not([data-native-select="custom"])[aria-inval
   border-color: var(--status-error);
 }
 
+/* One icon line for the whole site: 1.5px at every size, whatever a component passes. */
+svg.lucide { stroke-width: 1.5px; }
+svg.lucide * { vector-effect: non-scaling-stroke; }
+
 @media (forced-colors: active) {
   select:not([multiple]):not([size]):not([data-native-select="custom"]) {
     appearance: auto;

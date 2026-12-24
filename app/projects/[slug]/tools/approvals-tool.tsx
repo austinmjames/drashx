@@ -40,7 +40,7 @@ export function ApprovalsTool({ project, slug, book, chapters, initial, names }:
       return <li key={chapter.id} className="grid min-w-0 gap-2 px-4 py-2">
         <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
           <Link href={`/projects/${encodeURIComponent(slug)}/commentary/${book}/${chapter.number}`} className="inline-flex min-h-11 items-center font-medium underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-focus-ring">Chapter {chapter.number}</Link>
-          <span className={infoPillClass}><Icon aria-hidden="true" className={`size-4 shrink-0 ${tone}`} strokeWidth={1.5} />{label}</span>
+          <span className={infoPillClass}><Icon aria-hidden="true" className={`size-4 shrink-0 ${tone}`} />{label}</span>
           {who && <span className="min-w-0 text-xs text-fg-secondary wrap-anywhere"><bdi>{who}</bdi></span>}
           <span className="ms-auto flex flex-wrap justify-end gap-2">{availableReviewActions(state, can).map(action => <button key={action} type="button" className={actionButtonClass(action === "approve" ? "tonal" : "quiet")} aria-label={`${actions[action].label}, chapter ${chapter.number}`} disabled={pending !== null} aria-busy={pending === chapter.id} onClick={() => void move(chapter, action)}>{actions[action].label}</button>)}</span>
         </div>

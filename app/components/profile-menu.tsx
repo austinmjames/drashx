@@ -2,7 +2,7 @@
 
 import { clearCommentaryDraftsOnSignOut } from "@/lib/commentary-draft";
 
-import { LogOut, SlidersHorizontal, User, X } from "lucide-react";
+import { LogOut, SlidersHorizontal, UserRound, X } from "lucide-react";
 import { useWorkspaceNavigation, GuardedWorkspaceLink } from "./guarded-workspace-link";
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
@@ -107,11 +107,11 @@ export function ProfileMenu({ fullName, avatar, rail = false, compact = false }:
   const actions = (
     <div className="flex flex-col py-1">
       <GuardedWorkspaceLink href="/profile/view" className={itemClass} onNavigate={close}>
-        <User className="size-4" strokeWidth={1.5} aria-hidden />
+        <UserRound className="size-4" aria-hidden />
         Profile
       </GuardedWorkspaceLink>
       {!rail && <GuardedWorkspaceLink href="/settings" className={itemClass} onNavigate={close}>
-        <SlidersHorizontal className="size-4" strokeWidth={1.5} aria-hidden />
+        <SlidersHorizontal className="size-4" aria-hidden />
         Settings
       </GuardedWorkspaceLink>}
       <form action="/auth/sign-out" method="post" onSubmit={async event => {
@@ -120,7 +120,7 @@ export function ProfileMenu({ fullName, avatar, rail = false, compact = false }:
         clearCommentaryDraftsOnSignOut();form.submit();
       }}>
         <button type="submit" className={itemClass}>
-          <LogOut className="size-4" strokeWidth={1.5} aria-hidden />
+          <LogOut className="size-4" aria-hidden />
           Log out
         </button>
       </form>
@@ -159,7 +159,7 @@ export function ProfileMenu({ fullName, avatar, rail = false, compact = false }:
             aria-label="Close account menu"
             onClick={close}
           >
-            <X className="size-4" strokeWidth={1.5} aria-hidden />
+            <X className="size-4" aria-hidden />
           </button>
         ) : null}
       </div>

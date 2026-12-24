@@ -1,3 +1,4 @@
+import { pageTitleClass } from "@/app/components/page-header";
 import {RemoveMember} from "./remove-member";
 import {previewMemberCleanup,removeMemberWithChoice} from "./remove-member-actions";
 import {infoPillClass} from "@/app/components/neutral-pill";
@@ -33,7 +34,7 @@ import { ProjectBadge } from "@/app/components/project-badge";
 import { currentReaderProjectDirectory } from "@/lib/reader-projects";
 import { ProjectBadgeSettings } from "./project-badge-settings";
 import { FormSelectMenu } from "@/app/components/select-menu";
-import { PageBackLink, pageBackTitleRowClass } from "@/app/components/page-back-link";
+import { PageBackLink } from "@/app/components/page-back-link";
 import { readProjectTranslationSettings } from "@/lib/project-translation-base";
 import { TranslationSettings } from "./translation-settings";
 import { PendingSubmitButton } from "@/app/components/pending-submit-button";
@@ -45,7 +46,7 @@ import { ProFeaturePrompts } from "@/app/projects/pro-feature-prompts";
 import { ProjectLoading } from "@/app/components/project-loading";
 import { RedirectErrorToast, RedirectSuccessToast } from "@/app/components/action-toast";
 import { StatusNotice } from "@/app/components/status-notice";
-import { ChevronDown, ChevronRight, FileDown, Upload, FolderOpen, History, Lock, Settings2, Shield, Trash2, UserPlus, Users } from "lucide-react";
+import { ChevronDown, ChevronRight, Download, Upload, FolderOpen, Settings, UserPlus, UsersRound } from "lucide-react";
 import { accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
@@ -71,9 +72,9 @@ import { currentUser } from "@/lib/supabase/server";
 
 const fieldClass = accountControlClass;
 const projectSections = [
-  { id: "details", label: "Basic details", icon: FolderOpen },
-  { id: "people", label: "Manage users", icon: Users },
-  { id: "settings", label: "Settings", icon: Settings2 },
+  { id: "details", label: "Details", icon: FolderOpen },
+  { id: "people", label: "People", icon: UsersRound },
+  { id: "settings", label: "Settings", icon: Settings },
 ] as const;
 const tabClass = "inline-flex min-h-11 min-w-0 items-center justify-center gap-1.5 rounded-full px-2 text-center text-xs font-medium focus-visible:outline-2 focus-visible:outline-focus-ring sm:gap-2 sm:px-4 sm:text-sm";
 
@@ -213,15 +214,14 @@ async function ProjectDetail({
 
   return (
     <main className={`mx-auto flex w-full min-w-0 flex-1 flex-col gap-3 px-4 py-3 sm:gap-4 sm:px-6 sm:py-6 ${activeSection==="details"?"max-w-5xl":"max-w-4xl"}`}>
-      <header className="flex min-w-0 flex-wrap items-center justify-between gap-2">
-        <div className={pageBackTitleRowClass+" w-full sm:w-auto sm:flex-1"}>
+      <header className="flex min-w-0 items-center justify-between gap-2">
+        <div className="-ms-3 flex min-w-0 flex-1 items-center gap-1">
           <PageBackLink href="/projects" label="Back to projects" />
-          <div className="min-w-0">
-            <h1 dir="auto" className="text-lg font-semibold leading-tight wrap-anywhere sm:text-2xl">{activeSection==="details"?"Project details":project.title}</h1>
-            <p className="text-xs font-medium text-fg-secondary">{isOwner ? "Project owner" : PROJECT_ACCESS_LABELS[level]}</p>
-          </div>
+          {activeSection==="details"
+            ? <div className="min-w-0 flex-1"><InlineProjectDetail key={project.slug+":title"} field="title" heading publicIdentity={projectHasPublicPage} initial={{value:project.title,revision:project.updated_at}} save={canEdit?saveProjectDetail.bind(null,project.slug,"title"):undefined}/></div>
+            : <h1 dir="auto" className={pageTitleClass}>{project.title}</h1>}
         </div>
-
+        <span className={infoPillClass}>{PROJECT_ACCESS_LABELS[level]}</span>
       </header>
 
       <nav aria-label="Project details sections" className="grid grid-cols-[1.1fr_1.15fr_0.85fr] gap-1 rounded-2xl bg-md-surface-container p-1 sm:flex sm:w-fit sm:rounded-full">
@@ -236,7 +236,7 @@ async function ProjectDetail({
       </nav>
 
       {activeSection === "details" ? (
-        <section id="project-details" aria-label="Basic details" className="grid min-w-0 gap-4">
+        <section id="project-details" aria-label="Details" className="grid min-w-0 gap-4">
       {query.inviteAccepted==="1"&&<RedirectSuccessToast message="You joined this project." parameter="inviteAccepted"/>}
       {error && !memberError ? (
         <StatusNotice tone="error">{projectError}</StatusNotice>
@@ -253,13 +253,13 @@ async function ProjectDetail({
       {query.publicationIconSaved==="1"&&<RedirectSuccessToast message="Public project icon updated." parameter="publicationIconSaved"/>}
       {query.publicationIconError==="1"&&<RedirectErrorToast message="The public icon was not changed. Refresh and review it again." parameter="publicationIconError"/>}
       <div data-project-dashboard className="grid min-w-0 items-start gap-3 sm:gap-4 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
-      <section aria-label="Project details" className="grid min-w-0 gap-2 rounded-2xl bg-md-surface-container p-3 sm:p-4 lg:col-start-1 lg:row-start-1">
+      <div className="grid min-w-0 content-start gap-3 sm:gap-4">
+      <section aria-label="Project details" className="grid min-w-0 gap-2 rounded-2xl bg-md-surface-container p-3 sm:p-4">
         <div className="grid min-w-0 grid-cols-[4.5rem_minmax(0,1fr)] items-start gap-2 sm:grid-cols-[5rem_minmax(0,1fr)] sm:gap-4">
           <div data-project-identity-badge className="grid min-w-0 justify-items-center pt-1">
             {isOwner&&directory.badgesReady?<ProjectBadgeSettings slug={project.slug} name={project.title} saved={badge} richIconsReady={directory.richIconsReady}/>:<ProjectBadge slug={project.slug} name={project.title} badge={badge} size="preview"/>}
           </div>
           <div data-project-identity-fields className="grid min-w-0 gap-1">
-            <InlineProjectDetail key={project.slug+":title"} field="title" publicIdentity={projectHasPublicPage} initial={{value:project.title,revision:project.updated_at}} save={canEdit?saveProjectDetail.bind(null,project.slug,"title"):undefined}/>
             <InlineProjectDetail key={project.slug+":description"} field="description" publicIdentity={projectHasPublicPage} initial={{value:project.description,revision:project.updated_at}} save={canEdit?saveProjectDetail.bind(null,project.slug,"description"):undefined}/>
           </div>
         </div>
@@ -267,28 +267,28 @@ async function ProjectDetail({
         {isOwner&&publication?.enabled&&publication.detailsReady&&!publication.identityAutoSync&&publicProjectIconNeedsReview(publication)&&<a href="#project-publication" className="flex min-h-11 min-w-0 items-center gap-2 rounded-xl px-2 text-sm text-md-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><span className="flex-1"><span className="font-medium">Update public icon</span><span className="block text-xs text-fg-secondary">The public page still shows the last approved icon.</span></span><ChevronRight aria-hidden="true" className="size-4 shrink-0 rtl:rotate-180"/></a>}
         <dl data-project-identity-meta className="flex min-w-0 flex-wrap items-baseline gap-x-3 gap-y-1 border-t border-border-subtle pt-2 text-xs text-fg-secondary">
           <div className="flex min-w-0 flex-wrap items-baseline gap-x-1.5"><dt>Started</dt><dd className="font-medium text-fg-primary"><time dateTime={project.created_at}>{new Intl.DateTimeFormat("en-US",{dateStyle:"medium",timeZone:"UTC"}).format(new Date(project.created_at))}</time></dd></div>
-          <div className="flex min-w-0 flex-wrap items-baseline gap-x-1.5"><dt>Current members</dt><dd className="font-medium tabular-nums text-fg-primary">{members?.length??"Unavailable"}</dd></div>
+          <div className="flex min-w-0 flex-wrap items-baseline gap-x-1.5"><dt>Members</dt><dd className="font-medium tabular-nums text-fg-primary">{members?.length??"Unavailable"}</dd></div>
         </dl>
         <div data-project-context-actions className="flex min-w-0 flex-wrap items-center gap-2">
           <ProjectPublicPageLink href={publicPageHref}/>
           <PendingRouteLink href={`/projects/${encodeURIComponent(slug)}/export`} className={actionButtonClass("outlined")+" shrink-0"}>
-            <FileDown aria-hidden="true" className="size-4 shrink-0" /> Export
+            <Download aria-hidden="true" className="size-4 shrink-0" /> Export
           </PendingRouteLink>
         </div>
       </section>
-      <ProjectLatestUpdate projectId={project.id} canManage={isAdmin} publicPath={publicPageHref}/>
-      <div data-project-core-progress className="min-w-0 lg:col-start-1 lg:row-start-2">
+      <div data-project-core-progress className="min-w-0">
         <ProjectProgress progress={progressError ? null : progress as ProjectProgressData | null} slug={project.slug}/>
       </div>
-      <div data-project-management className="grid min-w-0 content-start gap-3 lg:col-start-2 lg:row-start-2">
-        {(isAdmin||publication?.enabled||publication?.published||canManageShareLinks||canManagePublicWorks)&&<h2 className="text-base font-semibold">Project tools</h2>}
-        {isAdmin&&<ProjectAnnouncementManager projectId={project.id} slug={project.slug}/>}
+      </div>
+      <div data-project-management className="grid min-w-0 content-start gap-3">
+        <ProjectLatestUpdate projectId={project.id} canManage={isAdmin} publicPath={publicPageHref}/>
+        {(isAdmin||publication?.enabled||publication?.published||canManageShareLinks||canManagePublicWorks)&&<h2 className="sr-only">Sharing</h2>}
+                {isAdmin&&<ProjectAnnouncementManager projectId={project.id} slug={project.slug}/>}
         {publication&&<ProjectPublication slug={project.slug} value={publication} scope={publicScope}/>}
         {(canManageShareLinks||canManagePublicWorks)&&<section aria-label="Project publishing tools" className="divide-y divide-border-subtle overflow-hidden rounded-2xl bg-md-surface-container">
           {canManageShareLinks&&<PendingRouteLink className="flex min-h-11 min-w-0 items-center gap-2 px-3 py-2 text-sm font-medium hover:bg-md-surface-high focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus-ring" href={"/projects/"+encodeURIComponent(project.slug)+"/link-share"}><span className="min-w-0 flex-1">Manage share links</span><ChevronRight className="size-4 shrink-0 rtl:rotate-180" aria-hidden="true"/></PendingRouteLink>}
           {canManagePublicWorks&&<PendingRouteLink className="flex min-h-11 min-w-0 items-center gap-2 px-3 py-2 text-sm font-medium hover:bg-md-surface-high focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus-ring" href={"/projects/"+encodeURIComponent(project.slug)+"/publication"}><span className="min-w-0 flex-1">Manage public works</span><ChevronRight className="size-4 shrink-0 rtl:rotate-180" aria-hidden="true"/></PendingRouteLink>}
         </section>}
-        <ProFeaturePrompts complimentaryPro={hasComplimentaryProjectPro(user, project.owner_id, role)} />
       </div>
       </div>
         </section>
@@ -296,8 +296,9 @@ async function ProjectDetail({
 
       {activeSection === "settings" ? (
         <section id="project-settings" aria-labelledby="project-settings-heading" className="grid min-w-0 scroll-mt-24 gap-4">
-          <h2 id="project-settings-heading" className="text-lg font-medium">Settings</h2>
+          <h2 id="project-settings-heading" className="sr-only">Settings</h2>
           <ProjectResearchLinks tools projectId={project.id} slug={slug}/>
+          {hasComplimentaryProjectPro(user, project.owner_id, role)&&<ProFeaturePrompts complimentaryPro/>}
           {isAdmin&&<ProjectSupportManager projectId={project.id} slug={slug}/>}
           {replaceAvailable&&<Link href={`/projects/${encodeURIComponent(slug)}/find-replace`} className="flex min-h-12 items-center gap-3 rounded-2xl bg-md-surface-container px-4 py-3 text-sm font-medium hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><span className="flex-1">Find &amp; Replace<span className="block text-xs font-normal text-fg-secondary">Advanced manuscript editing</span></span><ChevronRight className="size-4 shrink-0 rtl:rotate-180" aria-hidden="true"/></Link>}
           {importPreviewAvailable&&<Link href={`/projects/${encodeURIComponent(slug)}/import`} className="flex min-h-12 items-center gap-3 rounded-2xl bg-md-surface-container px-4 py-3 text-sm font-medium hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><Upload className="size-4 shrink-0" aria-hidden="true"/><span className="flex-1">Import commentary or translation<span className="block text-xs font-normal text-fg-secondary">Download a template and review CSV rows</span></span><ChevronRight className="size-4 shrink-0 rtl:rotate-180" aria-hidden="true"/></Link>}
@@ -327,25 +328,13 @@ async function ProjectDetail({
             </section>}
           </div>
           </div>
-          {(mayWrite || isOwner) && <ul className="divide-y divide-border-subtle overflow-hidden rounded-2xl bg-md-surface-container">
-            {[
-              ...(mayWrite ? [{label:"Revision history",Icon:History}] : []),
-              ...(isOwner ? [{label:"Transfer ownership",Icon:Shield},{label:"Delete project",Icon:Trash2}] : []),
-            ].map(({label,Icon})=><li key={label}>
-              <button type="button" disabled title={`${label} unavailable`} aria-label={`${label} unavailable`}
-                className="flex min-h-12 w-full cursor-not-allowed items-center gap-3 px-4 py-2 text-start text-sm text-fg-secondary">
-                <Icon aria-hidden="true" className="size-4 shrink-0"/>
-                <span className="flex-1">{label}</span>
-                <Lock aria-hidden="true" className="size-3.5 shrink-0"/>
-              </button>
-            </li>)}
-          </ul>}
+          
         </section>
       ) : null}
 
       {activeSection === "people" ? <div className="grid min-w-0 gap-4">
       <section id="project-people" aria-labelledby="project-people-heading" className="flex scroll-mt-24 flex-col gap-2">
-        <h2 id="project-people-heading" className="flex items-center gap-2 text-sm font-semibold"><Users aria-hidden="true" className="size-5 shrink-0" /> People</h2>
+        <h2 id="project-people-heading" className="sr-only">People</h2>
         {memberError ? (
           <StatusNotice tone="error">{memberMessage}</StatusNotice>
         ) : null}

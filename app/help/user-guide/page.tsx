@@ -1,6 +1,6 @@
 import { InformationPageHeading } from "@/app/components/information-page-heading";
 import { PUBLIC_SUPPORT_EMAIL, PUBLIC_SUPPORT_MAILTO } from "@/lib/public-support";
-import { BookOpen, BookOpenText, ChartBar, FileDown, FilePenLine, FolderPlus, MessageSquareCheck, NotebookText, Pencil, ScanText, UserRound, UsersRound } from "lucide-react";
+import { BookOpen, ChartBar, Download, SquarePen, FolderPlus, MessageSquareCheck, FileText, Pencil, ScanText, UserRound, UsersRound } from "lucide-react";
 import type { Metadata } from "next";
 
 const description =
@@ -46,7 +46,7 @@ const sections = [
     steps: [
       "Open the project menu and choose the … next to a project to view its details. Under Manage, choose Project manager to see the full project list or Create new project to start another.",
       "Under project Settings, owners can set Bible verse numbering to Hebrew Bible or Standard English Bible numbering where applicable. Reader labels, search and chapter selection use that choice; saved links and notes still point to the same verses.",
-      "Basic details contains the project icon, name, About, start date, collaborator count and progress. Use the pencil to edit a field when permitted. Choose Canon for book order or Progress for the most-covered books. Use View public page to preview the public-facing project page; a private project stays private until you choose to publish details.",
+      "Details contains the project icon, name, About, start date, collaborator count and progress. Use the pencil to edit a field when permitted. Choose Canon for book order or Progress for the most-covered books. Use View public page to preview the public-facing project page; a private project stays private until you choose to publish details.",
     ],
   },
   {
@@ -60,7 +60,7 @@ const sections = [
   },
   {
     title: "Write and discuss commentary",
-    icon: FilePenLine,
+    icon: SquarePen,
     steps: [
       "Tap or click a verse to open commentary on the right, or in a slide-over on a phone. Choose Add commentary for the first note, or a + between notes to insert one at that spot. Use the … menu to edit, or the up and down arrows to move a card within its verse. Long notes start with a short preview; choose View more to read the full note and its footnotes.",
       "After you move a note, the order is saved for the project. Collaborators with that verse open see the new order when their connection receives the update.",
@@ -71,7 +71,7 @@ const sections = [
   },
   {
     title: "Write articles",
-    icon: NotebookText,
+    icon: FileText,
     steps: [
       "Open Articles from the desktop sidebar or More on a phone to manage your project’s articles. From the reader, open the chapter’s Articles panel to work in Project, Book, Chapter, or Parshah sections where applicable.",
       "Editors can add articles and reorder them using the up and down arrows. Use the … button to edit or delete an article. Articles have required titles and a full-page editor for headings, lists, and other formatting. Select a passage to attach it to a private note; notes and replies stay in the project and do not appear in the PDF. Select Hide title to leave the title out of the PDF without removing it from the project.",
@@ -87,9 +87,9 @@ const sections = [
   },
   {
     title: "Export a PDF",
-    icon: FileDown,
+    icon: Download,
     steps: [
-      "Open a project’s Basic details and choose Export. Choose the books or chapters, what to include, and the trim size. Then choose Build preview to check the page count. A computer or tablet can show the embedded PDF. On a phone, if Open PDF is available, use it to view the current preview in a new tab; otherwise use Download.",
+      "Open a project’s Details and choose Export. Choose the books or chapters, what to include, and the trim size. Then choose Build preview to check the page count. A computer or tablet can show the embedded PDF. On a phone, if Open PDF is available, use it to view the current preview in a new tab; otherwise use Download.",
       "PDFs inherit the project’s verse numbering unless you pick a different option for that export. Article placement puts articles inline or on separate pages before each section. A section heading still appears when an individual article title is hidden.",
       "If the preview falls outside the hardcover page limits, you can still download a standard PDF with the same settings. An eligible preview offers a KDP hardcover PDF instead. If you change settings, build a new preview before opening or downloading the updated file.",
     ],
@@ -106,7 +106,7 @@ const sections = [
     title: "Invite a collaborator",
     icon: UsersRound,
     steps: [
-      "As the project owner, open Project Details, choose Manage users, then expand Invite collaborators and enter their email address. Editor is the default. Pick Consultant for replies only, Viewer for read-only access, Admin for editing and moderation, or Custom to choose individual permissions.",
+      "As the project owner, open the project, choose People, then expand Invite collaborators and enter their email address. Editor is the default. Pick Consultant for replies only, Viewer for read-only access, Admin for editing and moderation, or Custom to choose individual permissions.",
       "Choose Create link, then Copy link beside the pending invitation. Send the copied email-bound link yourself. Your collaborator accepts by signing in with the address you entered. Revoke the link if you no longer want to share it. To change someone’s access after they join, expand Manage access beside them under People.",
     ],
   },
@@ -115,14 +115,14 @@ const sections = [
 export default function UserGuidePage() {
   return (
     <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-5 px-4 py-5 sm:px-6 sm:py-8">
-      <InformationPageHeading title="User Guide" icon={<BookOpenText strokeWidth={1.5} />} back={{ href: "/", label: "Back to DrashX" }}>
+      <InformationPageHeading title="User Guide" back={{ href: "/", label: "Back to DrashX" }}>
         <p className="max-w-prose text-sm leading-relaxed text-fg-secondary-elevated">
           Study Scripture, turn your research into commentary and articles, work with collaborators, and prepare a manuscript for export.
         </p>
       </InformationPageHeading>
       {sections.map(({ title, steps, icon: Icon }) => (
         <section key={title} className="flex min-w-0 flex-col gap-3 rounded-2xl border border-border-strong bg-surface p-4 sm:p-5">
-          <h2 className="flex items-center gap-2 text-xl leading-snug font-semibold"><Icon aria-hidden="true" className="size-5 shrink-0" strokeWidth={1.5} /> {title}</h2>
+          <h2 className="flex items-center gap-2 text-xl leading-snug font-semibold"><Icon aria-hidden="true" className="size-5 shrink-0" /> {title}</h2>
           <ol className="flex max-w-prose list-decimal flex-col gap-2 ps-6 leading-relaxed">
             {steps.map((step) => (
               <li key={step}>{step}</li>

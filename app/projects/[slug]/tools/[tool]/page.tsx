@@ -1,8 +1,8 @@
+import { PageHeader } from "@/app/components/page-header";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { ProjectLoading } from "@/app/components/project-loading";
-import { PageBackLink, pageBackTitleRowClass } from "@/app/components/page-back-link";
 import { StatusNotice } from "@/app/components/status-notice";
 import { memberNames } from "@/lib/collaboration-identity";
 import { displayExportBook } from "@/lib/export-book-picker";
@@ -33,13 +33,10 @@ const unreadable = <StatusNotice tone="error">This could not be loaded. Nothing 
 async function Tool({ params, searchParams }: Props) {
   const { slug, tool: key } = await params, tool = projectTool(key);
   if (!tool) notFound();
-  const { project, canEdit } = await requireProjectTools(slug);
+  const { canEdit } = await requireProjectTools(slug);
   if (tool.key === "history" && !canEdit) notFound();
   return <main className="mx-auto grid w-full min-w-0 max-w-3xl grid-cols-[minmax(0,1fr)] content-start gap-4 px-4 py-5 sm:px-6">
-    <header>
-      <div className={pageBackTitleRowClass}><PageBackLink href={`/projects/${encodeURIComponent(slug)}/tools`} label="Back to project tools" /><h1 className="text-2xl font-semibold">{tool.name}</h1></div>
-      <p className="text-sm text-fg-secondary">{tool.description} <bdi>{project.title}</bdi></p>
-    </header>
+    <PageHeader title={tool.name} back={{href:`/projects/${encodeURIComponent(slug)}/tools`,label:"Back to project tools"}}/>
     <ToolBody slug={slug} tool={tool.key} search={await searchParams} />
   </main>;
 }

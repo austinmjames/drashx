@@ -88,12 +88,12 @@ export function PublicTranslationSelector({ book, project, defaultTitle, choices
   if (!choices.length) return null;
   return (
     <div className="mb-4 grid gap-1.5 text-sm font-medium">
-      <span className="flex items-center gap-1.5">{project && <ArrowLeftRight className="size-4 shrink-0" strokeWidth={1.5} aria-hidden="true"/>}{project ? "Compare translation" : "Translation edition"}</span>
+      <span className="flex items-center gap-1.5">{project && <ArrowLeftRight className="size-4 shrink-0" aria-hidden="true"/>}{project ? "Compare translation" : "Translation edition"}</span>
       <SelectMenu label={project ? "Compare translation" : "Translation edition"} descriptionId={`${id}-hint`} fullWidth
         value={choices.some(choice => choice.slug === selected) ? selected! : ""}
         options={[{value:"",label:project ? "No comparison" : `${defaultTitle} (default)`},...choices.map(choice=>({value:choice.slug,label:choice.title}))]}
         onChange={value=>{const edition=value||null;setSelected(edition);onChoose?.(edition);}}/>
-      <p id={`${id}-hint`} className="text-xs font-normal leading-snug text-fg-secondary">{project ? "Only you see the comparison. It doesn’t change the project translation or its saved edits." : "Uncovered verses use the default."}</p>
+      <p id={`${id}-hint`} className="text-xs font-normal leading-snug text-fg-secondary">{project ? "Only you see this." : "Uncovered verses use the default."}</p>
       {choices.find(c=>c.slug===selected)?.kind==="named-base"&&<p className="text-xs text-fg-secondary">{choices.find(c=>c.slug===selected)?.category} · <Link href="/legal/attributions" prefetch={false} className="text-md-primary underline">Sources and credits</Link></p>}
     </div>
   );

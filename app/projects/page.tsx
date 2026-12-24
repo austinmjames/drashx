@@ -1,3 +1,5 @@
+import { PageHeader } from "@/app/components/page-header";
+import { infoPillClass } from "@/app/components/neutral-pill";
 import { AddActionLink } from "@/app/components/action-button";
 import {LandingReferralReminder} from "@/app/components/landing-referral-reminder";
 import {loadInviteCreditOptions} from "@/lib/publication-credit-data";
@@ -32,8 +34,8 @@ async function ProjectList({searchParams}:{searchParams:Promise<Record<string,st
   await connection();
   if (!supabaseEnv().configured) {
     return (
-      <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 px-4 py-8 sm:px-6 sm:py-16">
-        <h1 className="text-2xl font-semibold">Projects</h1>
+      <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-4 px-4 py-4 sm:px-6 sm:py-6">
+        <PageHeader title="Projects"/>
         <NotConfigured />
       </main>
     );
@@ -60,12 +62,9 @@ async function ProjectList({searchParams}:{searchParams:Promise<Record<string,st
   );
 
   return (
-    <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 px-4 py-8 sm:px-6 sm:py-16">
+    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-4 px-4 py-4 sm:px-6 sm:py-6">
       {!invitations.length&&!query.inviteResponse&&<Suspense fallback={null}><LandingReferralReminder landing="/projects"/></Suspense>}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-semibold">Projects</h1>
-        <AddActionLink href="/projects/new" label="New project" icon={FolderPlus} variant="primary"/>
-      </div>
+      <PageHeader title="Projects" actions={<AddActionLink href="/projects/new" label="New project" icon={FolderPlus} variant="primary"/>}/>
       {(invitations.length>0||query.inviteResponse)&&<section id="invitations" aria-labelledby="invitations-title" className="grid min-w-0 gap-3 scroll-mt-32">
         <h2 id="invitations-title" className="flex items-center gap-2 text-base font-semibold"><Mail aria-hidden="true" className="size-5"/>Project invitations{invitations.length>0&&<span className="rounded-full bg-md-primary px-2 py-0.5 text-xs text-md-on-primary">{invitations.length}</span>}</h2>
         {query.inviteResponse==="declined"&&<StatusNotice tone="success">Invitation declined.</StatusNotice>}
@@ -81,22 +80,20 @@ async function ProjectList({searchParams}:{searchParams:Promise<Record<string,st
       </section>}
       {(projects ?? []).length === 0 ? (
         <p className="text-sm leading-6 text-fg-secondary">
-          You are not in a project yet. Create one, or open an invite link sent by an owner.
+          Create a project, or open an invite link.
         </p>
       ) : (
-        <ul className="flex flex-col gap-3">
+        <ul className="divide-y divide-border-subtle overflow-hidden rounded-2xl bg-md-surface-container">
           {(projects ?? []).map((project) => (
-            <li key={project.id} className="rounded-[1.25rem] bg-md-surface-container p-4">
-              <Link href={`/projects/${project.slug}`} className="inline-flex min-h-12 min-w-12 max-w-full items-center gap-2 rounded-lg font-medium text-md-primary [overflow-wrap:anywhere] hover:underline focus-visible:outline-2 focus-visible:outline-focus-ring">
+            <li key={project.id}>
+              <Link href={`/projects/${project.slug}`} className="flex min-h-14 min-w-0 items-center gap-3 px-3 py-2 hover:bg-md-surface-high focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus-ring">
                 <ProjectBadge slug={project.slug} name={project.title} badge={badges.get(project.slug)} />
-                <bdi className="min-w-0">{project.title}</bdi>
+                <span className="grid min-w-0 flex-1">
+                  <bdi className="text-sm font-medium wrap-anywhere">{project.title}</bdi>
+                  {project.description ? <span dir="auto" className="truncate text-xs text-fg-secondary">{project.description}</span> : null}
+                </span>
+                <span className={infoPillClass}>{roleByProject.get(project.id as number)}</span>
               </Link>
-              <p className="mt-1 text-sm capitalize text-fg-secondary">
-                {roleByProject.get(project.id as number)}
-              </p>
-              {project.description ? (
-                <p className="mt-2 text-sm leading-6">{project.description}</p>
-              ) : null}
             </li>
           ))}
         </ul>

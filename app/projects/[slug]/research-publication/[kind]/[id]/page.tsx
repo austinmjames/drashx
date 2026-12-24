@@ -1,9 +1,9 @@
+import { PageHeader } from "@/app/components/page-header";
 import {Suspense} from "react";
 import Link from "next/link";
 import {notFound,redirect} from "next/navigation";
 import {currentUser} from "@/lib/supabase/server";
 import {ProjectLoading} from "@/app/components/project-loading";
-import {PageBackLink,pageBackTitleRowClass} from "@/app/components/page-back-link";
 import {ResearchPublicationView} from "@/app/components/research-publication-view";
 import {decodeResearchSnapshot,researchIdPattern,researchKind} from "@/lib/public-research";
 import {siteUrl} from "@/lib/site-url";
@@ -38,7 +38,7 @@ async function Content({params,searchParams}:Props){
   const {data,error}=await supabase.rpc("set_research_publication",{p_project:projectId,p_kind:kind,p_id:id,p_revision:revision,p_reviewed:mode==="publish"?reviewed:null,p_publish:mode==="publish"});
   redirect(path+"?result="+(!error&&data===true?(mode==="publish"?"published":"withdrawn"):"failed"));
  }
- return <main className="mx-auto grid w-full min-w-0 max-w-4xl gap-4 px-4 py-5 sm:px-6"><header className={pageBackTitleRowClass}><PageBackLink href={back} label="Back to research"/><h1 className="text-2xl font-semibold">Publish {kind}</h1></header>
+ return <main className="mx-auto grid w-full min-w-0 max-w-4xl gap-4 px-4 py-5 sm:px-6"><PageHeader title={`Publish ${kind}`} back={{href:back,label:"Back to research"}}/>
  {result&&<p role={result==="failed"?"alert":"status"} className="rounded-xl bg-md-surface-container p-3">{result==="published"?"Public snapshot saved.":result==="withdrawn"?"Public access removed.": "Could not update publication. Reload and review the latest version."}</p>}
  <section className="grid gap-3 rounded-2xl bg-md-surface-container p-4"><h2 className="font-semibold">{publicId?"Publication":"Private research"}</h2>{publicId&&<><Link prefetch={false} className="min-h-11 wrap-anywhere underline text-fg-primary" href={`/published-research/${publicId}`}>{siteUrl()}/published-research/{publicId}</Link>{published&&preview&&published.sourceRevision!==preview.sourceRevision&&<p className="text-sm">The public snapshot is an earlier version. Review and publish again to update it.</p>}<form action={publish}><ResearchPublishButton mode="withdraw" label="Remove public access"/></form></>}
  {!canPublish&&<p className="text-sm text-fg-secondary">Publishing is unavailable until the feature and public project page are enabled and the source evidence is valid.</p>}</section>

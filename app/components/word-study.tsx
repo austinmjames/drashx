@@ -746,7 +746,7 @@ function WordSheet({
                 onPointerDown={(event) => event.stopPropagation()}
                 onClick={requestClose}
               >
-                <X className="size-4" strokeWidth={1.5} aria-hidden />
+                <X className="size-4" aria-hidden />
               </button>
             }
           />
@@ -831,7 +831,7 @@ function WordPopover({
             aria-label="Close"
             onClick={() => study.close()}
           >
-            <X className="size-4" strokeWidth={1.5} aria-hidden />
+            <X className="size-4" aria-hidden />
           </button>
         }
       />

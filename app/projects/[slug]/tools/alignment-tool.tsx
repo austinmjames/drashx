@@ -57,12 +57,12 @@ export function AlignmentTool({ project, verse, language, initial }: { project: 
     {row("source", source, "Original", textDirection(language), language)}
     {row("target", target, "Translation", "ltr", "en")}
     {initial.canEdit && <div className="flex flex-wrap items-center gap-2">
-      <button type="button" className={actionButtonClass("tonal")} disabled={!picked.source.size || !picked.target.size || pending} onClick={link}><Link2 aria-hidden="true" className="size-4" strokeWidth={1.5} />Link words</button>
+      <button type="button" className={actionButtonClass("tonal")} disabled={!picked.source.size || !picked.target.size || pending} onClick={link}><Link2 aria-hidden="true" className="size-4" />Link words</button>
       <p className="text-sm text-fg-secondary">Choose one or more words in each text.</p>
     </div>}
     {links.length > 0 && <ol className="min-w-0 divide-y divide-border-subtle rounded-2xl bg-md-surface-container">{links.map((item, i) => <li key={item.id} className="flex min-h-12 min-w-0 items-center gap-2 px-4 py-1">
       <span className="min-w-0 flex-1 wrap-anywhere">{i + 1}. <bdi lang={language} dir={textDirection(language)} className="font-serif text-lg">{words(source, item.source)}</bdi> = <bdi>{words(target, item.target)}</bdi></span>
-      {initial.canEdit && <button type="button" className={actionButtonClass("quiet", true)} aria-label={`Remove link ${i + 1}`} title="Remove link" disabled={pending} onClick={() => setLinks(links.filter(other => other !== item))}><Unlink aria-hidden="true" className="size-4" strokeWidth={1.5} /></button>}
+      {initial.canEdit && <button type="button" className={actionButtonClass("quiet", true)} aria-label={`Remove link ${i + 1}`} title="Remove link" disabled={pending} onClick={() => setLinks(links.filter(other => other !== item))}><Unlink aria-hidden="true" className="size-4" /></button>}
     </li>)}</ol>}
     {error && <StatusNotice tone="error">{error}</StatusNotice>}
     {initial.canEdit && <div className="flex flex-wrap items-center gap-3"><button type="button" className={actionButtonClass("primary")} disabled={!changed || pending} aria-busy={pending} onClick={() => void save()}>{pending ? "Saving…" : "Save links"}</button><p role="status" className="text-sm text-fg-secondary">{changed ? "You have unsaved changes." : ""}</p></div>}

@@ -1,8 +1,9 @@
+import { PageHeader } from "@/app/components/page-header";
 import {actionButtonClass} from "@/app/components/action-button";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { BookOpenText, ChevronRight, Keyboard, Mail, ScrollText, Tag } from "lucide-react";
+import { BookOpen, ChevronRight, Keyboard, Mail, ScrollText, Tag } from "lucide-react";
 import { PUBLIC_SUPPORT_MAILTO } from "@/lib/public-support";
 import { verifiedAnalyticsControls } from "@/lib/analytics-controls";
 import { loadAccountShell } from "@/lib/account-shell";
@@ -38,7 +39,7 @@ async function SettingsBody({ searchParams }: { searchParams: Promise<AccountSea
 
   return (
     <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-3 px-4 py-4 sm:px-6 sm:py-6">
-      <header><h1 className="font-display text-xl font-semibold sm:text-2xl">Settings</h1></header>
+      <PageHeader title="Settings"/>
       <SettingsSegments initial={initial} signedIn={account.signedIn}
         account={account.signedIn ? <><AccountSettings account={account} params={params}/><Suspense fallback={null}><FollowConnections/></Suspense><Suspense fallback={null}><Referrals/></Suspense></> : (
           <div className="grid gap-3">
@@ -57,6 +58,6 @@ async function SettingsBody({ searchParams }: { searchParams: Promise<AccountSea
 const settingsLink = actionButtonClass("tonal");
 
 function HelpSettings(){
-  const tools=[{href:"/help/user-guide",label:"User Guide",icon:BookOpenText},{href:"/help/keyboard-shortcuts",label:"Keyboard shortcuts",icon:Keyboard},{href:PUBLIC_SUPPORT_MAILTO,label:"Email support",icon:Mail},{href:"/changelog",label:"Changelog",icon:ScrollText},{href:"/pricing",label:"Pricing",icon:Tag}];
+  const tools=[{href:"/help/user-guide",label:"User Guide",icon:BookOpen},{href:"/help/keyboard-shortcuts",label:"Keyboard shortcuts",icon:Keyboard},{href:PUBLIC_SUPPORT_MAILTO,label:"Email support",icon:Mail},{href:"/changelog",label:"Changelog",icon:ScrollText},{href:"/pricing",label:"Pricing",icon:Tag}];
   return <ul className="divide-y divide-border-subtle">{tools.map(({href,label,icon:Icon})=><li key={href}><Link href={href} className="flex min-h-11 items-center gap-3 rounded-lg px-2 py-2 text-sm hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><Icon className="size-4 shrink-0 text-fg-secondary" aria-hidden="true"/><span className="flex-1">{label}</span><ChevronRight className="size-4 shrink-0 text-fg-secondary rtl:rotate-180" aria-hidden="true"/></Link></li>)}</ul>;
 }

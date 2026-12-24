@@ -1,6 +1,6 @@
 "use client";
 
-import { Ellipsis, MessageCircleQuestion, Pencil, Trash2, Globe2, Share2 } from "lucide-react";
+import { Ellipsis, MessageCircleQuestion, Pencil, Trash2, Globe, Share2 } from "lucide-react";
 import Link from "next/link";
 import {GuardedWorkspaceLink} from "@/app/components/guarded-workspace-link";
 import { PublishedWorkShareDialog } from "@/app/components/published-work-share";
@@ -104,7 +104,7 @@ export function CommentaryCard({ id, orderId, avatar, heading, body, replies, de
           </Link>}
           {publishedShareUrl&&<button type="button" className={menuItem} onClick={()=>{closeActions();setShareFallback(true);}}><Share2 aria-hidden="true" className="size-4 shrink-0"/> Share commentary</button>}
           {linkShareHref&&<GuardedWorkspaceLink href={linkShareHref} prefetch={false} className={menuItem} onNavigate={closeForNavigation}><Share2 aria-hidden="true" className="size-4 shrink-0"/> {publishedShareUrl?"Manage share link":"Share commentary"}</GuardedWorkspaceLink>}
-          {publicationHref&&<GuardedWorkspaceLink href={publicationHref} prefetch={false} className={menuItem} onNavigate={closeForNavigation}><Globe2 aria-hidden="true" className="size-4 shrink-0"/> Review publication</GuardedWorkspaceLink>}
+          {publicationHref&&<GuardedWorkspaceLink href={publicationHref} prefetch={false} className={menuItem} onNavigate={closeForNavigation}><Globe aria-hidden="true" className="size-4 shrink-0"/> Review publication</GuardedWorkspaceLink>}
           {deleteAction && <button type="button" className={menuItem} onClick={() => {
             closeActions();
             setConfirmDelete(true);

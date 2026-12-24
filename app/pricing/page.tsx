@@ -41,7 +41,7 @@ export default function PricingPage() {
       <Suspense fallback={null}><LandingReferralReminder landing="/pricing"/></Suspense>
       <header className="grid justify-items-center gap-2 text-center">
         <h1 className="flex items-center gap-2 text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
-          <Tag aria-hidden="true" className="size-6 shrink-0 text-md-primary" strokeWidth={1.5} /> Pricing
+          <Tag aria-hidden="true" className="size-6 shrink-0 text-fg-secondary" /> Pricing
         </h1>
         <p className="max-w-prose text-pretty text-base leading-relaxed text-fg-secondary">
           These prices and tiers are planned, not active. No billing or payment is available today. Collaboration is currently uncapped, and existing writing, translation and PDF export tools remain available with the appropriate project access.
@@ -57,7 +57,7 @@ export default function PricingPage() {
             className={`flex min-w-0 flex-col gap-4 rounded-3xl p-4 md:p-6 ${plan.id === "free" ? "bg-md-surface-container" : "bg-md-primary-container text-md-on-primary-container"}`}
           >
             <header className="flex flex-col gap-2">
-              {plan.id === "free" ? <BookOpen aria-hidden="true" className="size-6" strokeWidth={1.5} /> : <Gem aria-hidden="true" className="size-6" strokeWidth={1.5} />}
+              {plan.id === "free" ? <BookOpen aria-hidden="true" className="size-6" /> : <Gem aria-hidden="true" className="size-6" />}
               <h2 id={plan.id + "-plan"} className="text-2xl font-semibold">{plan.name}</h2>
               <p className={`leading-relaxed ${plan.id === "free" ? "text-fg-secondary-elevated" : ""}`}>{plan.summary}</p>
             </header>
@@ -78,7 +78,7 @@ export default function PricingPage() {
             <ul className="grid gap-3 border-t border-border-strong pt-4" role="list">
               {plan.features.map((feature) => (
                 <li key={feature} className="flex min-w-0 items-start gap-3">
-                  <Check aria-hidden="true" className="mt-1 size-4 shrink-0" strokeWidth={1.5} />
+                  <Check aria-hidden="true" className="mt-1 size-4 shrink-0" />
                   <span className="min-w-0 wrap-break-word leading-relaxed">{feature}</span>
                 </li>
               ))}

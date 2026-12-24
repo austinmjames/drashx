@@ -65,7 +65,7 @@ export function ReferralReminder({enabled,landing,onCode}:{enabled:boolean;landi
   catch{setManual(url);}
  }
  return <><span ref={anchor} data-referral-reminder-anchor="" aria-hidden="true" className="hidden"/>{enabled&&prompt&&referralReminderPath(pathname,landing)&&<dialog ref={dialog} aria-labelledby={id+"-title"} aria-describedby={id+"-description"} className="fixed inset-0 m-auto w-[calc(100%-2rem)] max-w-md max-h-[85dvh] overflow-auto rounded-2xl border border-border-control bg-md-dialog p-4 text-fg-primary shadow-xl backdrop:bg-scrim/50 sm:p-5" onCancel={event=>{event.preventDefault();dismiss();}}>
-  <Gift size={24} className="text-md-primary" aria-hidden="true"/>
+  <Gift size={24} className="text-fg-secondary" aria-hidden="true"/>
   <h2 id={id+"-title"} className="mt-2 text-xl font-semibold">Refer a friend and get a month of Pro free!</h2>
   <p id={id+"-description"} className="mt-2 text-sm text-fg-secondary">Earn one month for each new friend who uses your code and becomes a qualifying paid Pro subscriber. Signups alone do not qualify.</p>
   {copied&&<p role="status" className="mt-2 text-sm text-fg-secondary">Referral link copied.</p>}
