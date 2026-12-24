@@ -20,6 +20,7 @@ import { numberedChapterIndex, type ChapterIndex } from "@/lib/reader-navigation
 import { Skeleton } from "@/app/components/skeleton";
 import { useReaderPrefs } from "@/app/components/use-reader-prefs";
 import {OriginalSourceScope,OriginalSourceLabel,OriginalSourceVerse} from "@/app/components/public-original-source";
+import { QuranAttribution } from "@/app/components/quran-section-reader";
 import { OriginalWords, WordStudy } from "@/app/components/word-study";
 import { scriptureHtmlLang, scriptureScriptClass, wordStudyLang } from "@/lib/scripture-display";
 import type { ChapterPointer, ReaderChapter, VerseHighlight } from "@/lib/reader-types";
@@ -454,6 +455,7 @@ export function Reader({
               </div>}
               {alternate && <p className="mt-1 text-xs text-fg-secondary">{verseNumberingName(numbering)}</p>}
               {prefs.show!=="translation"&&<OriginalSourceLabel/>}
+              {chapter.work === "quran" && <QuranAttribution license="CC BY-SA 4.0 (Corpus Coranicum Cairo 1924 Arabic); CC BY-ND 4.0 (ClearQuran)" notice={chapter.sourceAttribution ?? "Sources and licenses: Corpus Coranicum and ClearQuran."}/>}
             </header>
             {!showArticleActions && (first ? introduction : extra?.fallbackIntro)}
             {extra?.notice && <StatusNotice tone="warning">{extra.notice}</StatusNotice>}

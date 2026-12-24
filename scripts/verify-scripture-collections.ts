@@ -31,19 +31,27 @@ assert.equal(scriptureCollection("doctrine-and-covenants")?.structure, "section-
 assert.equal(scriptureCollection("quran")?.structure, "surah-ayah");
 assert.equal(scriptureCollection("quran")?.direction, "rtl");
 assert.equal(scriptureCollection("quran")?.languageCode, "ar");
+const quran = scriptureCollection("quran")!;
+assert.equal(quran.original.license, "cc-by-sa-4.0");
+assert.equal(quran.translation.license, "cc-by-nd-4.0");
+assert.equal(editableCatalogRights(quran.original),false);
+assert.equal(editableCatalogRights(quran.translation),false);
+assert.equal(editableCatalogRights({...quran.translation,editable:true}),false);
+assert.equal(publicBooks().filter(book=>book.work==="quran").reduce((n,book)=>n+book.verses,0),6236);
+assert.equal(publicBooks().filter(book=>book.work==="quran").every(book=>book.editable===false && book.translationEditable===false),true);
 assert.equal(EXPANSION_BOOKS.length, 15 + 1 + 5 + 114);
 
 assert.equal(categoryBySlug("pearl-of-great-price")?.name, "Pearl of Great Price");
 assert.equal(defaultCategorySet("Latter-day Saint").has("pearl-of-great-price"), true);
-assert.equal(categoryBySlug("quran")?.books.length, 0);
+assert.equal(categoryBySlug("quran")?.books.length, 114);
 
 const picker = pickerDivisions();
 assert.equal(picker.some((group) => group.id === "book-of-mormon" && group.books.length === 15), true);
-assert.equal(picker.some((group) => group.id === "quran" || group.id === "doctrine-and-covenants" || group.id === "pearl-of-great-price"), false);
+assert.equal(picker.some((group) => group.id === "doctrine-and-covenants" || group.id === "pearl-of-great-price"), false);
 assert.equal(publicBooks().filter((book) => book.work === "book-of-mormon").length, 15);
-assert.equal(publicBooks().some((book) => book.work === "quran" || book.work === "doctrine-and-covenants" || book.work === "pearl-of-great-price"), false);
+assert.equal(publicBooks().some((book) => book.work === "doctrine-and-covenants" || book.work === "pearl-of-great-price"), false);
 assert.equal(findCatalogBook("1-nephi")?.work, "book-of-mormon");
-assert.equal(findCatalogBook("al-baqarah"), null);
+assert.equal(findCatalogBook("al-baqarah")?.work,"quran");
 assert.equal(findCatalogBook("doctrine-and-covenants"), null);
 
 assert.equal(scriptureSearchLanguage("بسم الله"), "ar");

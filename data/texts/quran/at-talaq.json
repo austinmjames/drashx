@@ -1,0 +1,105 @@
+{
+  "osis": "S065",
+  "slug": "at-talaq",
+  "title": "At-Talaq",
+  "abbreviation": "S065",
+  "sortOrder": 65,
+  "verses": [
+    {
+      "osisId": "S065.65.1",
+      "chapter": 65,
+      "number": 1,
+      "original": "يَٰٓأَيُّهَا ٱلنَّبِیُّ إِذَا طَلَّقۡتُمُ ٱلنِّسَآءَ فَطَلِّقُوهُنَّ لِعِدَّتِهِنَّ وَأَحۡصُوا۟ ٱلۡعِدَّةَۖ وَٱتَّقُوا۟ ٱللَّهَ رَبَّكُمۡۖ لَا تُخۡرِجُوهُنَّ مِنۢ بُيُوتِهِنَّ وَلَا يَخۡرُجۡنَ إِلَّآ أَن يَأۡتِينَ بِفَٰحِشَةٍۢ مُّبَيِّنَةٍۢۚ وَتِلۡكَ حُدُودُ ٱللَّهِۖ وَمَن يَتَعَدَّ حُدُودَ ٱللَّهِ فَقَدۡ ظَلَمَ نَفۡسَهُۥۚ لَا تَدۡرِی لَعَلَّ ٱللَّهَ يُحۡدِثُ بَعۡدَ ذَٰلِكَ أَمۡرًۭا",
+      "omittedInBase": false,
+      "translation": "O Prophet! If any of you divorce women, divorce them during their period of purity, and calculate their term. And be pious before Allah, your Lord. And do not evict them from their homes, nor shall they leave, unless they have committed a proven adultery. These are the limits of Allah—whoever oversteps Allah’s limits has wronged his own soul. You never know; Allah may afterwards bring about a new situation."
+    },
+    {
+      "osisId": "S065.65.2",
+      "chapter": 65,
+      "number": 2,
+      "original": "فَإِذَا بَلَغۡنَ أَجَلَهُنَّ فَأَمۡسِكُوهُنَّ بِمَعۡرُوفٍ أَوۡ فَارِقُوهُنَّ بِمَعۡرُوفٍۢ وَأَشۡهِدُوا۟ ذَوَىۡ عَدۡلٍۢ مِّنكُمۡ وَأَقِيمُوا۟ ٱلشَّهَٰدَةَ لِلَّهِۚ ذَٰلِكُمۡ يُوعَظُ بِهِۦ مَن كَانَ يُؤۡمِنُ بِٱللَّهِ وَٱلۡيَوۡمِ ٱلۡٴَاخِرِۚ وَمَن يَتَّقِ ٱللَّهَ يَجۡعَل لَّهُۥ مَخۡرَجًۭا",
+      "omittedInBase": false,
+      "translation": "Once they have reached their term, either retain them honorably, or separate from them honorably. And call to witness two just people from among you, and give upright testimony for Allah. By that is exhorted whoever believes in Allah and the Last Day. And whoever fears Allah—He will make a way out for him."
+    },
+    {
+      "osisId": "S065.65.3",
+      "chapter": 65,
+      "number": 3,
+      "original": "وَيَرۡزُقۡهُ مِنۡ حَيۡثُ لَا يَحۡتَسِبُۚ وَمَن يَتَوَكَّلۡ عَلَى ٱللَّهِ فَهُوَ حَسۡبُهُۥٓۚ إِنَّ ٱللَّهَ بَٰلِغُ أَمۡرِهِۦۚ قَدۡ جَعَلَ ٱللَّهُ لِكُلِّ شَىۡءٍۢ قَدۡرًۭا",
+      "omittedInBase": false,
+      "translation": "And will provide for him from where he never expected. Whoever relies on Allah—He will suffice him. Allah will accomplish His purpose. Allah has set a measure to all things."
+    },
+    {
+      "osisId": "S065.65.4",
+      "chapter": 65,
+      "number": 4,
+      "original": "وَٱلَّٰٓـِٔی يَئِسۡنَ مِنَ ٱلۡمَحِيضِ مِن نِّسَآئِكُمۡ إِنِ ٱرۡتَبۡتُمۡ فَعِدَّتُهُنَّ ثَلَٰثَةُ أَشۡهُرٍۢ وَٱلَّٰٓـِٔی لَمۡ يَحِضۡنَۚ وَأُو۟لَٰتُ ٱلۡأَحۡمَالِ أَجَلُهُنَّ أَن يَضَعۡنَ حَمۡلَهُنَّۚ وَمَن يَتَّقِ ٱللَّهَ يَجۡعَل لَّهُۥ مِنۡ أَمۡرِهِۦ يُسۡرًۭا",
+      "omittedInBase": false,
+      "translation": "As for those of your women who have reached menopause, if you have any doubts, their term shall be three months—and also for those who have not menstruated. As for those who are pregnant, their term shall be until they have delivered. Whoever fears Allah—He will make things easy for him."
+    },
+    {
+      "osisId": "S065.65.5",
+      "chapter": 65,
+      "number": 5,
+      "original": "ذَٰلِكَ أَمۡرُ ٱللَّهِ أَنزَلَهُۥٓ إِلَيۡكُمۡۚ وَمَن يَتَّقِ ٱللَّهَ يُكَفِّرۡ عَنۡهُ سَيِّـَٔاتِهِۦ وَيُعۡظِمۡ لَهُۥٓ أَجۡرًا",
+      "omittedInBase": false,
+      "translation": "This is the ordinance of Allah, which He sent down to you. Whoever fears Allah—He will remit his sins, and will amplify his reward."
+    },
+    {
+      "osisId": "S065.65.6",
+      "chapter": 65,
+      "number": 6,
+      "original": "أَسۡكِنُوهُنَّ مِنۡ حَيۡثُ سَكَنتُم مِّن وُجۡدِكُمۡ وَلَا تُضَآرُّوهُنَّ لِتُضَيِّقُوا۟ عَلَيۡهِنَّۖ وَإِن كُنَّ أُو۟لَٰتِ حَمۡلٍۢ فَأَنفِقُوا۟ عَلَيۡهِنَّ حَتَّىٰ يَضَعۡنَ حَمۡلَهُنَّۖ فَإِنۡ أَرۡضَعۡنَ لَكُمۡ فَـَٔاتُوهُنَّ أُجُورَهُنَّۖ وَأۡتَمِرُوا۟ بَيۡنَكُم بِمَعۡرُوفٍۢۖ وَإِن تَعَاسَرۡتُمۡ فَسَتُرۡضِعُ لَهُۥٓ أُخۡرَىٰ",
+      "omittedInBase": false,
+      "translation": "Allow them to reside where you reside, according to your means, and do not harass them in order to make things difficult for them. If they are pregnant, spend on them until they give birth. And if they nurse your infant, give them their payment. And conduct your relation in amity. But if you disagree, then let another woman nurse him."
+    },
+    {
+      "osisId": "S065.65.7",
+      "chapter": 65,
+      "number": 7,
+      "original": "لِيُنفِقۡ ذُو سَعَةٍۢ مِّن سَعَتِهِۦۖ وَمَن قُدِرَ عَلَيۡهِ رِزۡقُهُۥ فَلۡيُنفِقۡ مِمَّآ ءَاتَىٰهُ ٱللَّهُۚ لَا يُكَلِّفُ ٱللَّهُ نَفۡسًا إِلَّا مَآ ءَاتَىٰهَاۚ سَيَجۡعَلُ ٱللَّهُ بَعۡدَ عُسۡرٍۢ يُسۡرًۭا",
+      "omittedInBase": false,
+      "translation": "The wealthy shall spend according to his means; and he whose resources are restricted shall spend according to what Allah has given him. Allah never burdens a soul beyond what He has given it. Allah will bring ease after hardship."
+    },
+    {
+      "osisId": "S065.65.8",
+      "chapter": 65,
+      "number": 8,
+      "original": "وَكَأَيِّن مِّن قَرۡيَةٍ عَتَتۡ عَنۡ أَمۡرِ رَبِّهَا وَرُسُلِهِۦ فَحَاسَبۡنَٰهَا حِسَابًۭا شَدِيدًۭا وَعَذَّبۡنَٰهَا عَذَابًۭا نُّكۡرًۭا",
+      "omittedInBase": false,
+      "translation": "How many a town defied the command of its Lord and His messengers? So We held it strictly accountable, and We punished it with a dreadful punishment."
+    },
+    {
+      "osisId": "S065.65.9",
+      "chapter": 65,
+      "number": 9,
+      "original": "فَذَاقَتۡ وَبَالَ أَمۡرِهَا وَكَانَ عَٰقِبَةُ أَمۡرِهَا خُسۡرًا",
+      "omittedInBase": false,
+      "translation": "It tasted the result of its decisions, and the outcome of its decisions was perdition."
+    },
+    {
+      "osisId": "S065.65.10",
+      "chapter": 65,
+      "number": 10,
+      "original": "أَعَدَّ ٱللَّهُ لَهُمۡ عَذَابًۭا شَدِيدًۭاۖ فَٱتَّقُوا۟ ٱللَّهَ يٰٓأُو۟لِی ٱلۡأَلۡبَٰبِ ٱلَّذِينَ ءَامَنُوا۟ۖ قَدۡ أَنزَلَ ٱللَّهُ إِلَيۡكُمۡ ذِكۡرًۭا",
+      "omittedInBase": false,
+      "translation": "Allah has prepared for them a severe retribution. So beware of Allah, O you who possess intellect and have faith. Allah has sent down to you a Reminder."
+    },
+    {
+      "osisId": "S065.65.11",
+      "chapter": 65,
+      "number": 11,
+      "original": "رَّسُولًۭا يَتۡلُوا۟ عَلَيۡكُمۡ ءَايَٰتِ ٱللَّهِ مُبَيِّنَٰتٍۢ لِّيُخۡرِجَ ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ مِنَ ٱلظُّلُمَٰتِ إِلَى ٱلنُّورِۚ وَمَن يُؤۡمِنۢ بِٱللَّهِ وَيَعۡمَلۡ صَٰلِحًۭا يُدۡخِلۡهُ جَنَّٰتٍۢ تَجۡرِی مِن تَحۡتِهَا ٱلۡأَنۡهَٰرُ خَٰلِدِينَ فِيهَآ أَبَدًۭاۖ قَدۡ أَحۡسَنَ ٱللَّهُ لَهُۥ رِزۡقًا",
+      "omittedInBase": false,
+      "translation": "A messenger who recites to you Allah’s Verses, clear and distinct, that he may bring those who believe and work righteousness from darkness into light. Whoever believes in Allah and acts with integrity, He will admit him into gardens beneath which rivers flow, therein to abide forever. Allah has given him an excellent provision."
+    },
+    {
+      "osisId": "S065.65.12",
+      "chapter": 65,
+      "number": 12,
+      "original": "ٱللَّهُ ٱلَّذِی خَلَقَ سَبۡعَ سَمَٰوَٰتٍۢ وَمِنَ ٱلۡأَرۡضِ مِثۡلَهُنَّ يَتَنَزَّلُ ٱلۡأَمۡرُ بَيۡنَهُنَّ لِتَعۡلَمُوٓا۟ أَنَّ ٱللَّهَ عَلَىٰ كُلِّ شَىۡءٍۢ قَدِيرٌۭ وَأَنَّ ٱللَّهَ قَدۡ أَحَاطَ بِكُلِّ شَىۡءٍ عِلۡمًۢا",
+      "omittedInBase": false,
+      "translation": "Allah is He who created seven heavens, and their like of earth. The command descends through them, so that you may know that Allah is Capable of everything, and that Allah encompasses everything in knowledge."
+    }
+  ]
+}

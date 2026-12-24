@@ -351,6 +351,7 @@ export async function loadChapter(
     work: book.work,
     chapterLabel: collectionForBookSlug(book.slug)?.chapterLabel ?? "Chapter",
     verseLabel: collectionForBookSlug(book.slug)?.verseLabel ?? "Verse",
+    ...(book.work === "quran" ? { sourceAttribution: [book.attribution, book.translationAttribution].filter(Boolean).join("\n\n") } : {}),
     showWorkTitle: chapter === (book.chapters[0] ?? 1),
     source,
     notice,

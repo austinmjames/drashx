@@ -1,0 +1,249 @@
+{
+  "osis": "S032",
+  "slug": "as-sajdah",
+  "title": "As-Sajdah",
+  "abbreviation": "S032",
+  "sortOrder": 32,
+  "verses": [
+    {
+      "osisId": "S032.32.1",
+      "chapter": 32,
+      "number": 1,
+      "original": "الٓمٓ",
+      "omittedInBase": false,
+      "translation": "Alif, Lam, Meem."
+    },
+    {
+      "osisId": "S032.32.2",
+      "chapter": 32,
+      "number": 2,
+      "original": "تَنزِيلُ ٱلۡكِتَٰبِ لَا رَيۡبَ فِيهِ مِن رَّبِّ ٱلۡعَٰلَمِينَ",
+      "omittedInBase": false,
+      "translation": "The revelation of the Book, without a doubt, is from the Lord of the Universe."
+    },
+    {
+      "osisId": "S032.32.3",
+      "chapter": 32,
+      "number": 3,
+      "original": "أَمۡ يَقُولُونَ ٱفۡتَرَىٰهُۖ بَلۡ هُوَ ٱلۡحَقُّ مِن رَّبِّكَ لِتُنذِرَ قَوۡمًۭا مَّآ أَتَىٰهُم مِّن نَّذِيرٍۢ مِّن قَبۡلِكَ لَعَلَّهُمۡ يَهۡتَدُونَ",
+      "omittedInBase": false,
+      "translation": "Yet they say, “He made it up.” In fact, it is the truth from your Lord, to warn a people who received no warner before you, that they may be guided."
+    },
+    {
+      "osisId": "S032.32.4",
+      "chapter": 32,
+      "number": 4,
+      "original": "ٱللَّهُ ٱلَّذِی خَلَقَ ٱلسَّمَٰوَٰتِ وَٱلۡأَرۡضَ وَمَا بَيۡنَهُمَا فِی سِتَّةِ أَيَّامٍۢ ثُمَّ ٱسۡتَوَىٰ عَلَى ٱلۡعَرۡشِۖ مَا لَكُم مِّن دُونِهِۦ مِن وَلِیٍّ وَلَا شَفِيعٍۖ أَفَلَا تَتَذَكَّرُونَ",
+      "omittedInBase": false,
+      "translation": "Allah is He who created the heavens and the earth and everything between them in six days, and then established Himself on the Throne. Apart from Him, you have no master and no intercessor. Will you not reflect?"
+    },
+    {
+      "osisId": "S032.32.5",
+      "chapter": 32,
+      "number": 5,
+      "original": "يُدَبِّرُ ٱلۡأَمۡرَ مِنَ ٱلسَّمَآءِ إِلَى ٱلۡأَرۡضِ ثُمَّ يَعۡرُجُ إِلَيۡهِ فِی يَوۡمٍۢ كَانَ مِقۡدَارُهُۥٓ أَلۡفَ سَنَةٍۢ مِّمَّا تَعُدُّونَ",
+      "omittedInBase": false,
+      "translation": "He regulates all affairs, from the heavens, to the earth. Then it ascends to Him on a Day the length of which is a thousand years by your count."
+    },
+    {
+      "osisId": "S032.32.6",
+      "chapter": 32,
+      "number": 6,
+      "original": "ذَٰلِكَ عَٰلِمُ ٱلۡغَيۡبِ وَٱلشَّهَٰدَةِ ٱلۡعَزِيزُ ٱلرَّحِيمُ",
+      "omittedInBase": false,
+      "translation": "That is the Knower of the Invisible and the Visible, the Powerful, the Merciful."
+    },
+    {
+      "osisId": "S032.32.7",
+      "chapter": 32,
+      "number": 7,
+      "original": "ٱلَّذِیٓ أَحۡسَنَ كُلَّ شَىۡءٍ خَلَقَهُۥ وَبَدَأَ خَلۡقَ ٱلۡإِنسَٰنِ مِن طِينٍۢ",
+      "omittedInBase": false,
+      "translation": "He who perfected everything He created, and originated the creation of man from clay."
+    },
+    {
+      "osisId": "S032.32.8",
+      "chapter": 32,
+      "number": 8,
+      "original": "ثُمَّ جَعَلَ نَسۡلَهُۥ مِن سُلَٰلَةٍۢ مِّن مَّآءٍۢ مَّهِينٍۢ",
+      "omittedInBase": false,
+      "translation": "Then made his reproduction from an extract of an insignificant fluid."
+    },
+    {
+      "osisId": "S032.32.9",
+      "chapter": 32,
+      "number": 9,
+      "original": "ثُمَّ سَوَّىٰهُ وَنَفَخَ فِيهِ مِن رُّوحِهِۦ وَجَعَلَ لَكُمُ ٱلسَّمۡعَ وَٱلۡأَبۡصَٰرَ وَٱلۡأَفۡـِٔدَةَۚ قَلِيلًۭا مَّا تَشۡكُرُونَ",
+      "omittedInBase": false,
+      "translation": "Then He proportioned him, and breathed into him of His spirit. Then He gave you the hearing, and the eyesight, and the brains—but rarely do you give thanks."
+    },
+    {
+      "osisId": "S032.32.10",
+      "chapter": 32,
+      "number": 10,
+      "original": "وَقَالُوٓا۟ أَءِذَا ضَلَلۡنَا فِی ٱلۡأَرۡضِ أَءِنَّا لَفِی خَلۡقٍۢ جَدِيدٍۭۚ بَلۡ هُم بِلِقَآءِ رَبِّهِمۡ كَٰفِرُونَ",
+      "omittedInBase": false,
+      "translation": "And they say, “When we are lost into the earth, shall we be in a new creation?” In fact, they deny the meeting with their Lord."
+    },
+    {
+      "osisId": "S032.32.11",
+      "chapter": 32,
+      "number": 11,
+      "original": "قُلۡ يَتَوَفَّىٰكُم مَّلَكُ ٱلۡمَوۡتِ ٱلَّذِی وُكِّلَ بِكُمۡ ثُمَّ إِلَىٰ رَبِّكُمۡ تُرۡجَعُونَ",
+      "omittedInBase": false,
+      "translation": "Say, “The angel of death put in charge of you will reclaim you. Then to your Lord you will be returned.”"
+    },
+    {
+      "osisId": "S032.32.12",
+      "chapter": 32,
+      "number": 12,
+      "original": "وَلَوۡ تَرَىٰۤ إِذِ ٱلۡمُجۡرِمُونَ نَاكِسُوا۟ رُءُوسِهِمۡ عِندَ رَبِّهِمۡ رَبَّنَآ أَبۡصَرۡنَا وَسَمِعۡنَا فَٱرۡجِعۡنَا نَعۡمَلۡ صَٰلِحًا إِنَّا مُوقِنُونَ",
+      "omittedInBase": false,
+      "translation": "If only you could see the guilty, bowing their heads before their Lord: “Our Lord, we have seen and we have heard, so send us back, and we will act righteously; we are now convinced.”"
+    },
+    {
+      "osisId": "S032.32.13",
+      "chapter": 32,
+      "number": 13,
+      "original": "وَلَوۡ شِئۡنَا لَٴَاتَيۡنَا كُلَّ نَفۡسٍ هُدَىٰهَا وَلَٰكِنۡ حَقَّ ٱلۡقَوۡلُ مِنِّی لَأَمۡلَأَنَّ جَهَنَّمَ مِنَ ٱلۡجِنَّةِ وَٱلنَّاسِ أَجۡمَعِينَ",
+      "omittedInBase": false,
+      "translation": "Had We willed, We could have given every soul its guidance, but the declaration from Me will come true: “I will fill Hell with jinn and humans, all together.”"
+    },
+    {
+      "osisId": "S032.32.14",
+      "chapter": 32,
+      "number": 14,
+      "original": "فَذُوقُوا۟ بِمَا نَسِيتُمۡ لِقَآءَ يَوۡمِكُمۡ هَٰذَآ إِنَّا نَسِينَٰكُمۡ وَذُوقُوا۟ عَذَابَ ٱلۡخُلۡدِ بِمَا كُنتُمۡ تَعۡمَلُونَ",
+      "omittedInBase": false,
+      "translation": "So taste, because you forgot the meeting of this Day of yours; We have forgotten you; so taste the eternal torment for what you used to do."
+    },
+    {
+      "osisId": "S032.32.15",
+      "chapter": 32,
+      "number": 15,
+      "original": "إِنَّمَا يُؤۡمِنُ بِـَٔايَٰتِنَا ٱلَّذِينَ إِذَا ذُكِّرُوا۟ بِهَا خَرُّوا۟ سُجَّدًۭا وَسَبَّحُوا۟ بِحَمۡدِ رَبِّهِمۡ وَهُمۡ لَا يَسۡتَكۡبِرُونَ",
+      "omittedInBase": false,
+      "translation": "They believe in Our communications, those who, when reminded of them, fall down prostrate, and glorify their Lord with praise, and are not proud."
+    },
+    {
+      "osisId": "S032.32.16",
+      "chapter": 32,
+      "number": 16,
+      "original": "تَتَجَافَىٰ جُنُوبُهُمۡ عَنِ ٱلۡمَضَاجِعِ يَدۡعُونَ رَبَّهُمۡ خَوۡفًۭا وَطَمَعًۭا وَمِمَّا رَزَقۡنَٰهُمۡ يُنفِقُونَ",
+      "omittedInBase": false,
+      "translation": "Their sides shun their beds, as they pray to their Lord, out of reverence and hope; and from Our provisions to them, they give."
+    },
+    {
+      "osisId": "S032.32.17",
+      "chapter": 32,
+      "number": 17,
+      "original": "فَلَا تَعۡلَمُ نَفۡسٌۭ مَّآ أُخۡفِیَ لَهُم مِّن قُرَّةِ أَعۡيُنٍۢ جَزَآءًۢ بِمَا كَانُوا۟ يَعۡمَلُونَ",
+      "omittedInBase": false,
+      "translation": "No soul knows what eye’s delight awaits them—a reward for what they used to do."
+    },
+    {
+      "osisId": "S032.32.18",
+      "chapter": 32,
+      "number": 18,
+      "original": "أَفَمَن كَانَ مُؤۡمِنًۭا كَمَن كَانَ فَاسِقًۭاۚ لَّا يَسۡتَوُۥنَ",
+      "omittedInBase": false,
+      "translation": "Is someone who is faithful like someone who is a sinner? They are not equal."
+    },
+    {
+      "osisId": "S032.32.19",
+      "chapter": 32,
+      "number": 19,
+      "original": "أَمَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ فَلَهُمۡ جَنَّٰتُ ٱلۡمَأۡوَىٰ نُزُلًۢا بِمَا كَانُوا۟ يَعۡمَلُونَ",
+      "omittedInBase": false,
+      "translation": "As for those who believe and do righteous deeds, for them are the Gardens of Shelter—hospitality for what they used to do."
+    },
+    {
+      "osisId": "S032.32.20",
+      "chapter": 32,
+      "number": 20,
+      "original": "وَأَمَّا ٱلَّذِينَ فَسَقُوا۟ فَمَأۡوَىٰهُمُ ٱلنَّارُۖ كُلَّمَآ أَرَادُوٓا۟ أَن يَخۡرُجُوا۟ مِنۡهَآ أُعِيدُوا۟ فِيهَا وَقِيلَ لَهُمۡ ذُوقُوا۟ عَذَابَ ٱلنَّارِ ٱلَّذِی كُنتُم بِهِۦ تُكَذِّبُونَ",
+      "omittedInBase": false,
+      "translation": "But as for those who transgressed, their shelter is the Fire. Every time they try to get out of it, they will be brought back into it, and it will be said to them, “Taste the suffering of the Fire which you used to deny.”"
+    },
+    {
+      "osisId": "S032.32.21",
+      "chapter": 32,
+      "number": 21,
+      "original": "وَلَنُذِيقَنَّهُم مِّنَ ٱلۡعَذَابِ ٱلۡأَدۡنَىٰ دُونَ ٱلۡعَذَابِ ٱلۡأَكۡبَرِ لَعَلَّهُمۡ يَرۡجِعُونَ",
+      "omittedInBase": false,
+      "translation": "We will make them taste the lesser torment, prior to the greater torment, so that they may return."
+    },
+    {
+      "osisId": "S032.32.22",
+      "chapter": 32,
+      "number": 22,
+      "original": "وَمَنۡ أَظۡلَمُ مِمَّن ذُكِّرَ بِـَٔايَٰتِ رَبِّهِۦ ثُمَّ أَعۡرَضَ عَنۡهَآۗ إِنَّا مِنَ ٱلۡمُجۡرِمِينَ مُنتَقِمُونَ",
+      "omittedInBase": false,
+      "translation": "Who is more wrong than he, who, when reminded of his Lord’s revelations, turns away from them? We will certainly wreak vengeance upon the criminals."
+    },
+    {
+      "osisId": "S032.32.23",
+      "chapter": 32,
+      "number": 23,
+      "original": "وَلَقَدۡ ءَاتَيۡنَا مُوسَى ٱلۡكِتَٰبَ فَلَا تَكُن فِی مِرۡيَةٍۢ مِّن لِّقَآئِهِۦۖ وَجَعَلۡنَٰهُ هُدًۭى لِّبَنِیٓ إِسۡرَٰٓءِيلَ",
+      "omittedInBase": false,
+      "translation": "We gave Moses the Book; so do not be in doubt regarding His encounter; and We made it a guidance for the Children of Israel."
+    },
+    {
+      "osisId": "S032.32.24",
+      "chapter": 32,
+      "number": 24,
+      "original": "وَجَعَلۡنَا مِنۡهُمۡ أَئِمَّةًۭ يَهۡدُونَ بِأَمۡرِنَا لَمَّا صَبَرُوا۟ۖ وَكَانُوا۟ بِـَٔايَٰتِنَا يُوقِنُونَ",
+      "omittedInBase": false,
+      "translation": "And We appointed leaders from among them, guiding by Our command, as long as they persevered and were certain of Our communications."
+    },
+    {
+      "osisId": "S032.32.25",
+      "chapter": 32,
+      "number": 25,
+      "original": "إِنَّ رَبَّكَ هُوَ يَفۡصِلُ بَيۡنَهُمۡ يَوۡمَ ٱلۡقِيَٰمَةِ فِيمَا كَانُوا۟ فِيهِ يَخۡتَلِفُونَ",
+      "omittedInBase": false,
+      "translation": "Your Lord will judge between them on the Day of Resurrection regarding everything they had disputed."
+    },
+    {
+      "osisId": "S032.32.26",
+      "chapter": 32,
+      "number": 26,
+      "original": "أَوَلَمۡ يَهۡدِ لَهُمۡ كَمۡ أَهۡلَكۡنَا مِن قَبۡلِهِم مِّنَ ٱلۡقُرُونِ يَمۡشُونَ فِی مَسَٰكِنِهِمۡۚ إِنَّ فِی ذَٰلِكَ لَٴَايَٰتٍۖ أَفَلَا يَسۡمَعُونَ",
+      "omittedInBase": false,
+      "translation": "Is it not a lesson for them, how many generations We have destroyed before them, in whose habitations they walk? Surely in that are signs. Do they not hear?"
+    },
+    {
+      "osisId": "S032.32.27",
+      "chapter": 32,
+      "number": 27,
+      "original": "أَوَلَمۡ يَرَوۡا۟ أَنَّا نَسُوقُ ٱلۡمَآءَ إِلَى ٱلۡأَرۡضِ ٱلۡجُرُزِ فَنُخۡرِجُ بِهِۦ زَرۡعًۭا تَأۡكُلُ مِنۡهُ أَنۡعَٰمُهُمۡ وَأَنفُسُهُمۡۖ أَفَلَا يُبۡصِرُونَ",
+      "omittedInBase": false,
+      "translation": "Do they not see how We conduct the water to a dry land, and with it We produce vegetation, from which their livestock eat, and themselves? Do they not see?"
+    },
+    {
+      "osisId": "S032.32.28",
+      "chapter": 32,
+      "number": 28,
+      "original": "وَيَقُولُونَ مَتَىٰ هَٰذَا ٱلۡفَتۡحُ إِن كُنتُمۡ صَٰدِقِينَ",
+      "omittedInBase": false,
+      "translation": "And they say, “When is this victory, if you are truthful?”"
+    },
+    {
+      "osisId": "S032.32.29",
+      "chapter": 32,
+      "number": 29,
+      "original": "قُلۡ يَوۡمَ ٱلۡفَتۡحِ لَا يَنفَعُ ٱلَّذِينَ كَفَرُوٓا۟ إِيمَٰنُهُمۡ وَلَا هُمۡ يُنظَرُونَ",
+      "omittedInBase": false,
+      "translation": "Say, “On the day of victory, the faith of those who disbelieved will be of no avail to them, and they will not be granted respite.”"
+    },
+    {
+      "osisId": "S032.32.30",
+      "chapter": 32,
+      "number": 30,
+      "original": "فَأَعۡرِضۡ عَنۡهُمۡ وَٱنتَظِرۡ إِنَّهُم مُّنتَظِرُونَ",
+      "omittedInBase": false,
+      "translation": "So turn away from them, and wait. They too are waiting."
+    }
+  ]
+}

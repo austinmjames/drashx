@@ -1,0 +1,185 @@
+{
+  "osis": "S085",
+  "slug": "al-buruj",
+  "title": "Al-Buruj",
+  "abbreviation": "S085",
+  "sortOrder": 85,
+  "verses": [
+    {
+      "osisId": "S085.85.1",
+      "chapter": 85,
+      "number": 1,
+      "original": "وَٱلسَّمَآءِ ذَاتِ ٱلۡبُرُوجِ",
+      "omittedInBase": false,
+      "translation": "By the sky with the constellations."
+    },
+    {
+      "osisId": "S085.85.2",
+      "chapter": 85,
+      "number": 2,
+      "original": "وَٱلۡيَوۡمِ ٱلۡمَوۡعُودِ",
+      "omittedInBase": false,
+      "translation": "And by the Promised Day."
+    },
+    {
+      "osisId": "S085.85.3",
+      "chapter": 85,
+      "number": 3,
+      "original": "وَشَاهِدٍۢ وَمَشۡهُودٍۢ",
+      "omittedInBase": false,
+      "translation": "And by the witness and the witnessed."
+    },
+    {
+      "osisId": "S085.85.4",
+      "chapter": 85,
+      "number": 4,
+      "original": "قُتِلَ أَصۡحَٰبُ ٱلۡأُخۡدُودِ",
+      "omittedInBase": false,
+      "translation": "Destroyed were the People of the Trench."
+    },
+    {
+      "osisId": "S085.85.5",
+      "chapter": 85,
+      "number": 5,
+      "original": "ٱلنَّارِ ذَاتِ ٱلۡوَقُودِ",
+      "omittedInBase": false,
+      "translation": "The fire supplied with fuel."
+    },
+    {
+      "osisId": "S085.85.6",
+      "chapter": 85,
+      "number": 6,
+      "original": "إِذۡ هُمۡ عَلَيۡهَا قُعُودٌۭ",
+      "omittedInBase": false,
+      "translation": "While they sat around it."
+    },
+    {
+      "osisId": "S085.85.7",
+      "chapter": 85,
+      "number": 7,
+      "original": "وَهُمۡ عَلَىٰ مَا يَفۡعَلُونَ بِٱلۡمُؤۡمِنِينَ شُهُودٌۭ",
+      "omittedInBase": false,
+      "translation": "And were witnessing what they did to the believers."
+    },
+    {
+      "osisId": "S085.85.8",
+      "chapter": 85,
+      "number": 8,
+      "original": "وَمَا نَقَمُوا۟ مِنۡهُمۡ إِلَّآ أَن يُؤۡمِنُوا۟ بِٱللَّهِ ٱلۡعَزِيزِ ٱلۡحَمِيدِ",
+      "omittedInBase": false,
+      "translation": "They begrudged them only because they believed in Allah the Almighty, the Praiseworthy."
+    },
+    {
+      "osisId": "S085.85.9",
+      "chapter": 85,
+      "number": 9,
+      "original": "ٱلَّذِی لَهُۥ مُلۡكُ ٱلسَّمَٰوَٰتِ وَٱلۡأَرۡضِۚ وَٱللَّهُ عَلَىٰ كُلِّ شَىۡءٍۢ شَهِيدٌ",
+      "omittedInBase": false,
+      "translation": "To whom belongs the sovereignty of the heavens and the earth. Allah is Witness over everything."
+    },
+    {
+      "osisId": "S085.85.10",
+      "chapter": 85,
+      "number": 10,
+      "original": "إِنَّ ٱلَّذِينَ فَتَنُوا۟ ٱلۡمُؤۡمِنِينَ وَٱلۡمُؤۡمِنَٰتِ ثُمَّ لَمۡ يَتُوبُوا۟ فَلَهُمۡ عَذَابُ جَهَنَّمَ وَلَهُمۡ عَذَابُ ٱلۡحَرِيقِ",
+      "omittedInBase": false,
+      "translation": "Those who tempt the believers, men and women, then do not repent; for them is the punishment of Hell; for them is the punishment of Burning."
+    },
+    {
+      "osisId": "S085.85.11",
+      "chapter": 85,
+      "number": 11,
+      "original": "إِنَّ ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ لَهُمۡ جَنَّٰتٌۭ تَجۡرِی مِن تَحۡتِهَا ٱلۡأَنۡهَٰرُۚ ذَٰلِكَ ٱلۡفَوۡزُ ٱلۡكَبِيرُ",
+      "omittedInBase": false,
+      "translation": "Those who believe and do righteous deeds will have Gardens beneath which rivers flow. That is the great triumph."
+    },
+    {
+      "osisId": "S085.85.12",
+      "chapter": 85,
+      "number": 12,
+      "original": "إِنَّ بَطۡشَ رَبِّكَ لَشَدِيدٌ",
+      "omittedInBase": false,
+      "translation": "The onslaught of your Lord is severe."
+    },
+    {
+      "osisId": "S085.85.13",
+      "chapter": 85,
+      "number": 13,
+      "original": "إِنَّهُۥ هُوَ يُبۡدِئُ وَيُعِيدُ",
+      "omittedInBase": false,
+      "translation": "It is He who begins and repeats."
+    },
+    {
+      "osisId": "S085.85.14",
+      "chapter": 85,
+      "number": 14,
+      "original": "وَهُوَ ٱلۡغَفُورُ ٱلۡوَدُودُ",
+      "omittedInBase": false,
+      "translation": "And He is the Forgiving, the Loving."
+    },
+    {
+      "osisId": "S085.85.15",
+      "chapter": 85,
+      "number": 15,
+      "original": "ذُو ٱلۡعَرۡشِ ٱلۡمَجِيدُ",
+      "omittedInBase": false,
+      "translation": "Possessor of the Glorious Throne."
+    },
+    {
+      "osisId": "S085.85.16",
+      "chapter": 85,
+      "number": 16,
+      "original": "فَعَّالٌۭ لِّمَا يُرِيدُ",
+      "omittedInBase": false,
+      "translation": "Doer of whatever He wills."
+    },
+    {
+      "osisId": "S085.85.17",
+      "chapter": 85,
+      "number": 17,
+      "original": "هَلۡ أَتَىٰكَ حَدِيثُ ٱلۡجُنُودِ",
+      "omittedInBase": false,
+      "translation": "Has there come to you the story of the legions?"
+    },
+    {
+      "osisId": "S085.85.18",
+      "chapter": 85,
+      "number": 18,
+      "original": "فِرۡعَوۡنَ وَثَمُودَ",
+      "omittedInBase": false,
+      "translation": "Of Pharaoh and Thamood?"
+    },
+    {
+      "osisId": "S085.85.19",
+      "chapter": 85,
+      "number": 19,
+      "original": "بَلِ ٱلَّذِينَ كَفَرُوا۟ فِی تَكۡذِيبٍۢ",
+      "omittedInBase": false,
+      "translation": "In fact, those who disbelieve are in denial."
+    },
+    {
+      "osisId": "S085.85.20",
+      "chapter": 85,
+      "number": 20,
+      "original": "وَٱللَّهُ مِن وَرَآئِهِم مُّحِيطٌۢ",
+      "omittedInBase": false,
+      "translation": "And Allah encloses them from beyond."
+    },
+    {
+      "osisId": "S085.85.21",
+      "chapter": 85,
+      "number": 21,
+      "original": "بَلۡ هُوَ قُرۡءَانٌۭ مَّجِيدٌۭ",
+      "omittedInBase": false,
+      "translation": "In fact, it is a Glorious Quran."
+    },
+    {
+      "osisId": "S085.85.22",
+      "chapter": 85,
+      "number": 22,
+      "original": "فِی لَوۡحٍۢ مَّحۡفُوظٍ",
+      "omittedInBase": false,
+      "translation": "In a Preserved Tablet."
+    }
+  ]
+}

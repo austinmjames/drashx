@@ -1,0 +1,81 @@
+{
+  "osis": "S104",
+  "slug": "al-humazah",
+  "title": "Al-Humazah",
+  "abbreviation": "S104",
+  "sortOrder": 104,
+  "verses": [
+    {
+      "osisId": "S104.104.1",
+      "chapter": 104,
+      "number": 1,
+      "original": "وَيۡلٌۭ لِّكُلِّ هُمَزَةٍۢ لُّمَزَةٍ",
+      "omittedInBase": false,
+      "translation": "Woe to every slanderer backbiter."
+    },
+    {
+      "osisId": "S104.104.2",
+      "chapter": 104,
+      "number": 2,
+      "original": "ٱلَّذِی جَمَعَ مَالًۭا وَعَدَّدَهُۥ",
+      "omittedInBase": false,
+      "translation": "Who gathers wealth and counts it over."
+    },
+    {
+      "osisId": "S104.104.3",
+      "chapter": 104,
+      "number": 3,
+      "original": "يَحۡسَبُ أَنَّ مَالَهُۥٓ أَخۡلَدَهُۥ",
+      "omittedInBase": false,
+      "translation": "Thinking that his wealth has made him immortal."
+    },
+    {
+      "osisId": "S104.104.4",
+      "chapter": 104,
+      "number": 4,
+      "original": "كَلَّا لَيُنۢبَذَنَّ فِی ٱلۡحُطَمَةِ",
+      "omittedInBase": false,
+      "translation": "By no means. He will be thrown into the Crusher."
+    },
+    {
+      "osisId": "S104.104.5",
+      "chapter": 104,
+      "number": 5,
+      "original": "وَمَآ أَدۡرَىٰكَ مَا ٱلۡحُطَمَةُ",
+      "omittedInBase": false,
+      "translation": "And what will make you realize what the Crusher is?"
+    },
+    {
+      "osisId": "S104.104.6",
+      "chapter": 104,
+      "number": 6,
+      "original": "نَارُ ٱللَّهِ ٱلۡمُوقَدَةُ",
+      "omittedInBase": false,
+      "translation": "Allah’s kindled Fire."
+    },
+    {
+      "osisId": "S104.104.7",
+      "chapter": 104,
+      "number": 7,
+      "original": "ٱلَّتِی تَطَّلِعُ عَلَى ٱلۡأَفۡـِٔدَةِ",
+      "omittedInBase": false,
+      "translation": "That laps to the hearts."
+    },
+    {
+      "osisId": "S104.104.8",
+      "chapter": 104,
+      "number": 8,
+      "original": "إِنَّهَا عَلَيۡهِم مُّؤۡصَدَةٌۭ",
+      "omittedInBase": false,
+      "translation": "It closes in on them."
+    },
+    {
+      "osisId": "S104.104.9",
+      "chapter": 104,
+      "number": 9,
+      "original": "فِی عَمَدٍۢ مُّمَدَّدَةٍ",
+      "omittedInBase": false,
+      "translation": "In extended columns."
+    }
+  ]
+}

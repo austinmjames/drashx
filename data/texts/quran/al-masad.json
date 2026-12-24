@@ -1,0 +1,49 @@
+{
+  "osis": "S111",
+  "slug": "al-masad",
+  "title": "Al-Masad",
+  "abbreviation": "S111",
+  "sortOrder": 111,
+  "verses": [
+    {
+      "osisId": "S111.111.1",
+      "chapter": 111,
+      "number": 1,
+      "original": "تَبَّتۡ يَدَآ أَبِی لَهَبٍۢ وَتَبَّ",
+      "omittedInBase": false,
+      "translation": "Condemned are the hands of Abee Lahab, and he is condemned."
+    },
+    {
+      "osisId": "S111.111.2",
+      "chapter": 111,
+      "number": 2,
+      "original": "مَآ أَغۡنَىٰ عَنۡهُ مَالُهُۥ وَمَا كَسَبَ",
+      "omittedInBase": false,
+      "translation": "His wealth did not avail him, nor did what he acquired."
+    },
+    {
+      "osisId": "S111.111.3",
+      "chapter": 111,
+      "number": 3,
+      "original": "سَيَصۡلَىٰ نَارًۭا ذَاتَ لَهَبٍۢ",
+      "omittedInBase": false,
+      "translation": "He will burn in a Flaming Fire."
+    },
+    {
+      "osisId": "S111.111.4",
+      "chapter": 111,
+      "number": 4,
+      "original": "وَٱمۡرَأَتُهُۥ حَمَّالَةَ ٱلۡحَطَبِ",
+      "omittedInBase": false,
+      "translation": "And his wife—the firewood carrier."
+    },
+    {
+      "osisId": "S111.111.5",
+      "chapter": 111,
+      "number": 5,
+      "original": "فِی جِيدِهَا حَبۡلٌۭ مِّن مَّسَدٍ",
+      "omittedInBase": false,
+      "translation": "Around her neck is a rope of thorns."
+    }
+  ]
+}

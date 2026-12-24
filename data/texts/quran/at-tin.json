@@ -1,0 +1,73 @@
+{
+  "osis": "S095",
+  "slug": "at-tin",
+  "title": "At-Tin",
+  "abbreviation": "S095",
+  "sortOrder": 95,
+  "verses": [
+    {
+      "osisId": "S095.95.1",
+      "chapter": 95,
+      "number": 1,
+      "original": "وَٱلتِّينِ وَٱلزَّيۡتُونِ",
+      "omittedInBase": false,
+      "translation": "By the fig and the olive."
+    },
+    {
+      "osisId": "S095.95.2",
+      "chapter": 95,
+      "number": 2,
+      "original": "وَطُورِ سِينِينَ",
+      "omittedInBase": false,
+      "translation": "And Mount Sinai."
+    },
+    {
+      "osisId": "S095.95.3",
+      "chapter": 95,
+      "number": 3,
+      "original": "وَهَٰذَا ٱلۡبَلَدِ ٱلۡأَمِينِ",
+      "omittedInBase": false,
+      "translation": "And this safe land."
+    },
+    {
+      "osisId": "S095.95.4",
+      "chapter": 95,
+      "number": 4,
+      "original": "لَقَدۡ خَلَقۡنَا ٱلۡإِنسَٰنَ فِیٓ أَحۡسَنِ تَقۡوِيمٍۢ",
+      "omittedInBase": false,
+      "translation": "We created man in the best design."
+    },
+    {
+      "osisId": "S095.95.5",
+      "chapter": 95,
+      "number": 5,
+      "original": "ثُمَّ رَدَدۡنَٰهُ أَسۡفَلَ سَٰفِلِينَ",
+      "omittedInBase": false,
+      "translation": "Then reduced him to the lowest of the low."
+    },
+    {
+      "osisId": "S095.95.6",
+      "chapter": 95,
+      "number": 6,
+      "original": "إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ فَلَهُمۡ أَجۡرٌ غَيۡرُ مَمۡنُونٍۢ",
+      "omittedInBase": false,
+      "translation": "Except those who believe and do righteous deeds; for them is a reward without end."
+    },
+    {
+      "osisId": "S095.95.7",
+      "chapter": 95,
+      "number": 7,
+      "original": "فَمَا يُكَذِّبُكَ بَعۡدُ بِٱلدِّينِ",
+      "omittedInBase": false,
+      "translation": "So why do you still reject the religion?"
+    },
+    {
+      "osisId": "S095.95.8",
+      "chapter": 95,
+      "number": 8,
+      "original": "أَلَيۡسَ ٱللَّهُ بِأَحۡكَمِ ٱلۡحَٰكِمِينَ",
+      "omittedInBase": false,
+      "translation": "Is Allah not the Wisest of the wise?"
+    }
+  ]
+}

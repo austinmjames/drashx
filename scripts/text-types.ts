@@ -17,7 +17,7 @@ export type BookFile = {
   verses: VerseRecord[];
 };
 
-export type ScriptureLicense = "public-domain" | "cc-by-3.0" | "cc-by-4.0";
+export type ScriptureLicense = "public-domain" | "cc-by-3.0" | "cc-by-4.0" | "cc-by-sa-4.0" | "cc-by-nd-4.0";
 
 export type WorkManifest = {
   slug: string;

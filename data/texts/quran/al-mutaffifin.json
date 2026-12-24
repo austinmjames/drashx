@@ -1,0 +1,297 @@
+{
+  "osis": "S083",
+  "slug": "al-mutaffifin",
+  "title": "Al-Mutaffifin",
+  "abbreviation": "S083",
+  "sortOrder": 83,
+  "verses": [
+    {
+      "osisId": "S083.83.1",
+      "chapter": 83,
+      "number": 1,
+      "original": "وَيۡلٌۭ لِّلۡمُطَفِّفِينَ",
+      "omittedInBase": false,
+      "translation": "Woe to the defrauders."
+    },
+    {
+      "osisId": "S083.83.2",
+      "chapter": 83,
+      "number": 2,
+      "original": "ٱلَّذِينَ إِذَا ٱكۡتَالُوا۟ عَلَى ٱلنَّاسِ يَسۡتَوۡفُونَ",
+      "omittedInBase": false,
+      "translation": "Those who, when they take a measure from people, they take in full."
+    },
+    {
+      "osisId": "S083.83.3",
+      "chapter": 83,
+      "number": 3,
+      "original": "وَإِذَا كَالُوهُمۡ أَو وَّزَنُوهُمۡ يُخۡسِرُونَ",
+      "omittedInBase": false,
+      "translation": "But when they measure or weigh to others, they cheat."
+    },
+    {
+      "osisId": "S083.83.4",
+      "chapter": 83,
+      "number": 4,
+      "original": "أَلَا يَظُنُّ أُو۟لَٰٓئِكَ أَنَّهُم مَّبۡعُوثُونَ",
+      "omittedInBase": false,
+      "translation": "Do these not know that they will be resurrected?"
+    },
+    {
+      "osisId": "S083.83.5",
+      "chapter": 83,
+      "number": 5,
+      "original": "لِيَوۡمٍ عَظِيمٍۢ",
+      "omittedInBase": false,
+      "translation": "For a Great Day?"
+    },
+    {
+      "osisId": "S083.83.6",
+      "chapter": 83,
+      "number": 6,
+      "original": "يَوۡمَ يَقُومُ ٱلنَّاسُ لِرَبِّ ٱلۡعَٰلَمِينَ",
+      "omittedInBase": false,
+      "translation": "The Day when mankind will stand before the Lord of the Worlds?"
+    },
+    {
+      "osisId": "S083.83.7",
+      "chapter": 83,
+      "number": 7,
+      "original": "كَلَّآ إِنَّ كِتَٰبَ ٱلۡفُجَّارِ لَفِی سِجِّينٍۢ",
+      "omittedInBase": false,
+      "translation": "Not at all. The record of the wicked is in Sijjeen."
+    },
+    {
+      "osisId": "S083.83.8",
+      "chapter": 83,
+      "number": 8,
+      "original": "وَمَآ أَدۡرَىٰكَ مَا سِجِّينٌۭ",
+      "omittedInBase": false,
+      "translation": "But how can you know what Sijjeen is?"
+    },
+    {
+      "osisId": "S083.83.9",
+      "chapter": 83,
+      "number": 9,
+      "original": "كِتَٰبٌۭ مَّرۡقُومٌۭ",
+      "omittedInBase": false,
+      "translation": "A numerical book."
+    },
+    {
+      "osisId": "S083.83.10",
+      "chapter": 83,
+      "number": 10,
+      "original": "وَيۡلٌۭ يَوۡمَئِذٍۢ لِّلۡمُكَذِّبِينَ",
+      "omittedInBase": false,
+      "translation": "Woe on that Day to the deniers."
+    },
+    {
+      "osisId": "S083.83.11",
+      "chapter": 83,
+      "number": 11,
+      "original": "ٱلَّذِينَ يُكَذِّبُونَ بِيَوۡمِ ٱلدِّينِ",
+      "omittedInBase": false,
+      "translation": "Those who deny the Day of Reckoning."
+    },
+    {
+      "osisId": "S083.83.12",
+      "chapter": 83,
+      "number": 12,
+      "original": "وَمَا يُكَذِّبُ بِهِۦٓ إِلَّا كُلُّ مُعۡتَدٍ أَثِيمٍ",
+      "omittedInBase": false,
+      "translation": "But none denies it except the sinful aggressor."
+    },
+    {
+      "osisId": "S083.83.13",
+      "chapter": 83,
+      "number": 13,
+      "original": "إِذَا تُتۡلَىٰ عَلَيۡهِ ءَايَٰتُنَا قَالَ أَسَٰطِيرُ ٱلۡأَوَّلِينَ",
+      "omittedInBase": false,
+      "translation": "When Our revelations are recited to him, he says, “Legends of the ancients.”"
+    },
+    {
+      "osisId": "S083.83.14",
+      "chapter": 83,
+      "number": 14,
+      "original": "كَلَّا بَلۡۜ رَانَ عَلَىٰ قُلُوبِهِم مَّا كَانُوا۟ يَكۡسِبُونَ",
+      "omittedInBase": false,
+      "translation": "Not at all. Their hearts have become corroded by what they used to earn."
+    },
+    {
+      "osisId": "S083.83.15",
+      "chapter": 83,
+      "number": 15,
+      "original": "كَلَّآ إِنَّهُمۡ عَن رَّبِّهِمۡ يَوۡمَئِذٍۢ لَّمَحۡجُوبُونَ",
+      "omittedInBase": false,
+      "translation": "Not at all. On that Day, they will be screened from their Lord."
+    },
+    {
+      "osisId": "S083.83.16",
+      "chapter": 83,
+      "number": 16,
+      "original": "ثُمَّ إِنَّهُمۡ لَصَالُوا۟ ٱلۡجَحِيمِ",
+      "omittedInBase": false,
+      "translation": "Then they will roast in Hell."
+    },
+    {
+      "osisId": "S083.83.17",
+      "chapter": 83,
+      "number": 17,
+      "original": "ثُمَّ يُقَالُ هَٰذَا ٱلَّذِی كُنتُم بِهِۦ تُكَذِّبُونَ",
+      "omittedInBase": false,
+      "translation": "Then it will be said, “This is what you used to deny.”"
+    },
+    {
+      "osisId": "S083.83.18",
+      "chapter": 83,
+      "number": 18,
+      "original": "كَلَّآ إِنَّ كِتَٰبَ ٱلۡأَبۡرَارِ لَفِی عِلِّيِّينَ",
+      "omittedInBase": false,
+      "translation": "No indeed; the record of the righteous is in Elliyyeen."
+    },
+    {
+      "osisId": "S083.83.19",
+      "chapter": 83,
+      "number": 19,
+      "original": "وَمَآ أَدۡرَىٰكَ مَا عِلِّيُّونَ",
+      "omittedInBase": false,
+      "translation": "But how can you know what Elliyyoon is?"
+    },
+    {
+      "osisId": "S083.83.20",
+      "chapter": 83,
+      "number": 20,
+      "original": "كِتَٰبٌۭ مَّرۡقُومٌۭ",
+      "omittedInBase": false,
+      "translation": "A numerical book."
+    },
+    {
+      "osisId": "S083.83.21",
+      "chapter": 83,
+      "number": 21,
+      "original": "يَشۡهَدُهُ ٱلۡمُقَرَّبُونَ",
+      "omittedInBase": false,
+      "translation": "Witnessed by those brought near."
+    },
+    {
+      "osisId": "S083.83.22",
+      "chapter": 83,
+      "number": 22,
+      "original": "إِنَّ ٱلۡأَبۡرَارَ لَفِی نَعِيمٍ",
+      "omittedInBase": false,
+      "translation": "Indeed, the righteous will be amid bliss."
+    },
+    {
+      "osisId": "S083.83.23",
+      "chapter": 83,
+      "number": 23,
+      "original": "عَلَى ٱلۡأَرَآئِكِ يَنظُرُونَ",
+      "omittedInBase": false,
+      "translation": "On thrones, looking on."
+    },
+    {
+      "osisId": "S083.83.24",
+      "chapter": 83,
+      "number": 24,
+      "original": "تَعۡرِفُ فِی وُجُوهِهِمۡ نَضۡرَةَ ٱلنَّعِيمِ",
+      "omittedInBase": false,
+      "translation": "You will recognize on their faces the radiance of bliss."
+    },
+    {
+      "osisId": "S083.83.25",
+      "chapter": 83,
+      "number": 25,
+      "original": "يُسۡقَوۡنَ مِن رَّحِيقٍۢ مَّخۡتُومٍ",
+      "omittedInBase": false,
+      "translation": "They will be given to drink a sealed wine."
+    },
+    {
+      "osisId": "S083.83.26",
+      "chapter": 83,
+      "number": 26,
+      "original": "خِتَٰمُهُۥ مِسۡكٌۭۚ وَفِی ذَٰلِكَ فَلۡيَتَنَافَسِ ٱلۡمُتَنَٰفِسُونَ",
+      "omittedInBase": false,
+      "translation": "Whose seal is musk—this is what competitors should compete for."
+    },
+    {
+      "osisId": "S083.83.27",
+      "chapter": 83,
+      "number": 27,
+      "original": "وَمِزَاجُهُۥ مِن تَسۡنِيمٍ",
+      "omittedInBase": false,
+      "translation": "Its mixture is of Tasneem."
+    },
+    {
+      "osisId": "S083.83.28",
+      "chapter": 83,
+      "number": 28,
+      "original": "عَيۡنًۭا يَشۡرَبُ بِهَا ٱلۡمُقَرَّبُونَ",
+      "omittedInBase": false,
+      "translation": "A spring from which those brought near drink."
+    },
+    {
+      "osisId": "S083.83.29",
+      "chapter": 83,
+      "number": 29,
+      "original": "إِنَّ ٱلَّذِينَ أَجۡرَمُوا۟ كَانُوا۟ مِنَ ٱلَّذِينَ ءَامَنُوا۟ يَضۡحَكُونَ",
+      "omittedInBase": false,
+      "translation": "Those who committed crimes used to laugh at those who believed."
+    },
+    {
+      "osisId": "S083.83.30",
+      "chapter": 83,
+      "number": 30,
+      "original": "وَإِذَا مَرُّوا۟ بِهِمۡ يَتَغَامَزُونَ",
+      "omittedInBase": false,
+      "translation": "And when they passed by them, they would wink at one another."
+    },
+    {
+      "osisId": "S083.83.31",
+      "chapter": 83,
+      "number": 31,
+      "original": "وَإِذَا ٱنقَلَبُوٓا۟ إِلَىٰۤ أَهۡلِهِمُ ٱنقَلَبُوا۟ فَكِهِينَ",
+      "omittedInBase": false,
+      "translation": "And when they went back to their families, they would go back exulting."
+    },
+    {
+      "osisId": "S083.83.32",
+      "chapter": 83,
+      "number": 32,
+      "original": "وَإِذَا رَأَوۡهُمۡ قَالُوٓا۟ إِنَّ هَٰٓؤُلَآءِ لَضَآلُّونَ",
+      "omittedInBase": false,
+      "translation": "And if they saw them, they would say, “These people are lost.”"
+    },
+    {
+      "osisId": "S083.83.33",
+      "chapter": 83,
+      "number": 33,
+      "original": "وَمَآ أُرۡسِلُوا۟ عَلَيۡهِمۡ حَٰفِظِينَ",
+      "omittedInBase": false,
+      "translation": "Yet they were not sent as guardians over them."
+    },
+    {
+      "osisId": "S083.83.34",
+      "chapter": 83,
+      "number": 34,
+      "original": "فَٱلۡيَوۡمَ ٱلَّذِينَ ءَامَنُوا۟ مِنَ ٱلۡكُفَّارِ يَضۡحَكُونَ",
+      "omittedInBase": false,
+      "translation": "But on that Day, those who believed will laugh at the unbelievers."
+    },
+    {
+      "osisId": "S083.83.35",
+      "chapter": 83,
+      "number": 35,
+      "original": "عَلَى ٱلۡأَرَآئِكِ يَنظُرُونَ",
+      "omittedInBase": false,
+      "translation": "On luxurious furnishings, looking on."
+    },
+    {
+      "osisId": "S083.83.36",
+      "chapter": 83,
+      "number": 36,
+      "original": "هَلۡ ثُوِّبَ ٱلۡكُفَّارُ مَا كَانُوا۟ يَفۡعَلُونَ",
+      "omittedInBase": false,
+      "translation": "Have the unbelievers been repaid for what they used to do?"
+    }
+  ]
+}

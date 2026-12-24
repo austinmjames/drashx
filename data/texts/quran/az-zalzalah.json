@@ -1,0 +1,73 @@
+{
+  "osis": "S099",
+  "slug": "az-zalzalah",
+  "title": "Az-Zalzalah",
+  "abbreviation": "S099",
+  "sortOrder": 99,
+  "verses": [
+    {
+      "osisId": "S099.99.1",
+      "chapter": 99,
+      "number": 1,
+      "original": "إِذَا زُلۡزِلَتِ ٱلۡأَرۡضُ زِلۡزَالَهَا",
+      "omittedInBase": false,
+      "translation": "When the earth is shaken with its quake."
+    },
+    {
+      "osisId": "S099.99.2",
+      "chapter": 99,
+      "number": 2,
+      "original": "وَأَخۡرَجَتِ ٱلۡأَرۡضُ أَثۡقَالَهَا",
+      "omittedInBase": false,
+      "translation": "And the earth brings out its loads."
+    },
+    {
+      "osisId": "S099.99.3",
+      "chapter": 99,
+      "number": 3,
+      "original": "وَقَالَ ٱلۡإِنسَٰنُ مَا لَهَا",
+      "omittedInBase": false,
+      "translation": "And man says, “What is the matter with it?”"
+    },
+    {
+      "osisId": "S099.99.4",
+      "chapter": 99,
+      "number": 4,
+      "original": "يَوۡمَئِذٍۢ تُحَدِّثُ أَخۡبَارَهَا",
+      "omittedInBase": false,
+      "translation": "On that Day, it will tell its tales."
+    },
+    {
+      "osisId": "S099.99.5",
+      "chapter": 99,
+      "number": 5,
+      "original": "بِأَنَّ رَبَّكَ أَوۡحَىٰ لَهَا",
+      "omittedInBase": false,
+      "translation": "For your Lord will have inspired it."
+    },
+    {
+      "osisId": "S099.99.6",
+      "chapter": 99,
+      "number": 6,
+      "original": "يَوۡمَئِذٍۢ يَصۡدُرُ ٱلنَّاسُ أَشۡتَاتًۭا لِّيُرَوۡا۟ أَعۡمَٰلَهُمۡ",
+      "omittedInBase": false,
+      "translation": "On that Day, the people will emerge in droves, to be shown their works."
+    },
+    {
+      "osisId": "S099.99.7",
+      "chapter": 99,
+      "number": 7,
+      "original": "فَمَن يَعۡمَلۡ مِثۡقَالَ ذَرَّةٍ خَيۡرًۭا يَرَهُۥ",
+      "omittedInBase": false,
+      "translation": "Whoever has done an atom’s weight of good will see it."
+    },
+    {
+      "osisId": "S099.99.8",
+      "chapter": 99,
+      "number": 8,
+      "original": "وَمَن يَعۡمَلۡ مِثۡقَالَ ذَرَّةٍۢ شَرًّۭا يَرَهُۥ",
+      "omittedInBase": false,
+      "translation": "And whoever has done an atom’s weight of evil will see it."
+    }
+  ]
+}

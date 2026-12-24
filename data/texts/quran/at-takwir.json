@@ -1,0 +1,241 @@
+{
+  "osis": "S081",
+  "slug": "at-takwir",
+  "title": "At-Takwir",
+  "abbreviation": "S081",
+  "sortOrder": 81,
+  "verses": [
+    {
+      "osisId": "S081.81.1",
+      "chapter": 81,
+      "number": 1,
+      "original": "إِذَا ٱلشَّمۡسُ كُوِّرَتۡ",
+      "omittedInBase": false,
+      "translation": "When the sun is rolled up."
+    },
+    {
+      "osisId": "S081.81.2",
+      "chapter": 81,
+      "number": 2,
+      "original": "وَإِذَا ٱلنُّجُومُ ٱنكَدَرَتۡ",
+      "omittedInBase": false,
+      "translation": "When the stars are dimmed."
+    },
+    {
+      "osisId": "S081.81.3",
+      "chapter": 81,
+      "number": 3,
+      "original": "وَإِذَا ٱلۡجِبَالُ سُيِّرَتۡ",
+      "omittedInBase": false,
+      "translation": "When the mountains are set in motion."
+    },
+    {
+      "osisId": "S081.81.4",
+      "chapter": 81,
+      "number": 4,
+      "original": "وَإِذَا ٱلۡعِشَارُ عُطِّلَتۡ",
+      "omittedInBase": false,
+      "translation": "When the relationships are suspended."
+    },
+    {
+      "osisId": "S081.81.5",
+      "chapter": 81,
+      "number": 5,
+      "original": "وَإِذَا ٱلۡوُحُوشُ حُشِرَتۡ",
+      "omittedInBase": false,
+      "translation": "When the beasts are gathered."
+    },
+    {
+      "osisId": "S081.81.6",
+      "chapter": 81,
+      "number": 6,
+      "original": "وَإِذَا ٱلۡبِحَارُ سُجِّرَتۡ",
+      "omittedInBase": false,
+      "translation": "When the oceans are set aflame."
+    },
+    {
+      "osisId": "S081.81.7",
+      "chapter": 81,
+      "number": 7,
+      "original": "وَإِذَا ٱلنُّفُوسُ زُوِّجَتۡ",
+      "omittedInBase": false,
+      "translation": "When the souls are paired."
+    },
+    {
+      "osisId": "S081.81.8",
+      "chapter": 81,
+      "number": 8,
+      "original": "وَإِذَا ٱلۡمَوۡءُۥدَةُ سُئِلَتۡ",
+      "omittedInBase": false,
+      "translation": "When the girl, buried alive, is asked:"
+    },
+    {
+      "osisId": "S081.81.9",
+      "chapter": 81,
+      "number": 9,
+      "original": "بِأَىِّ ذَنۢبٍۢ قُتِلَتۡ",
+      "omittedInBase": false,
+      "translation": "For what crime was she killed?"
+    },
+    {
+      "osisId": "S081.81.10",
+      "chapter": 81,
+      "number": 10,
+      "original": "وَإِذَا ٱلصُّحُفُ نُشِرَتۡ",
+      "omittedInBase": false,
+      "translation": "When the records are made public."
+    },
+    {
+      "osisId": "S081.81.11",
+      "chapter": 81,
+      "number": 11,
+      "original": "وَإِذَا ٱلسَّمَآءُ كُشِطَتۡ",
+      "omittedInBase": false,
+      "translation": "When the sky is peeled away."
+    },
+    {
+      "osisId": "S081.81.12",
+      "chapter": 81,
+      "number": 12,
+      "original": "وَإِذَا ٱلۡجَحِيمُ سُعِّرَتۡ",
+      "omittedInBase": false,
+      "translation": "When the Fire is set ablaze."
+    },
+    {
+      "osisId": "S081.81.13",
+      "chapter": 81,
+      "number": 13,
+      "original": "وَإِذَا ٱلۡجَنَّةُ أُزۡلِفَتۡ",
+      "omittedInBase": false,
+      "translation": "When Paradise is brought near."
+    },
+    {
+      "osisId": "S081.81.14",
+      "chapter": 81,
+      "number": 14,
+      "original": "عَلِمَتۡ نَفۡسٌۭ مَّآ أَحۡضَرَتۡ",
+      "omittedInBase": false,
+      "translation": "Each soul will know what it has readied."
+    },
+    {
+      "osisId": "S081.81.15",
+      "chapter": 81,
+      "number": 15,
+      "original": "فَلَآ أُقۡسِمُ بِٱلۡخُنَّسِ",
+      "omittedInBase": false,
+      "translation": "I swear by the galaxies."
+    },
+    {
+      "osisId": "S081.81.16",
+      "chapter": 81,
+      "number": 16,
+      "original": "ٱلۡجَوَارِ ٱلۡكُنَّسِ",
+      "omittedInBase": false,
+      "translation": "Precisely running their courses."
+    },
+    {
+      "osisId": "S081.81.17",
+      "chapter": 81,
+      "number": 17,
+      "original": "وَٱلَّيۡلِ إِذَا عَسۡعَسَ",
+      "omittedInBase": false,
+      "translation": "And by the night as it recedes."
+    },
+    {
+      "osisId": "S081.81.18",
+      "chapter": 81,
+      "number": 18,
+      "original": "وَٱلصُّبۡحِ إِذَا تَنَفَّسَ",
+      "omittedInBase": false,
+      "translation": "And by the morn as it breathes."
+    },
+    {
+      "osisId": "S081.81.19",
+      "chapter": 81,
+      "number": 19,
+      "original": "إِنَّهُۥ لَقَوۡلُ رَسُولٍۢ كَرِيمٍۢ",
+      "omittedInBase": false,
+      "translation": "This is the speech of a noble messenger."
+    },
+    {
+      "osisId": "S081.81.20",
+      "chapter": 81,
+      "number": 20,
+      "original": "ذِی قُوَّةٍ عِندَ ذِی ٱلۡعَرۡشِ مَكِينٍۢ",
+      "omittedInBase": false,
+      "translation": "Endowed with power, eminent with the Lord of the Throne."
+    },
+    {
+      "osisId": "S081.81.21",
+      "chapter": 81,
+      "number": 21,
+      "original": "مُّطَاعٍۢ ثَمَّ أَمِينٍۢ",
+      "omittedInBase": false,
+      "translation": "Obeyed and honest."
+    },
+    {
+      "osisId": "S081.81.22",
+      "chapter": 81,
+      "number": 22,
+      "original": "وَمَا صَاحِبُكُم بِمَجۡنُونٍۢ",
+      "omittedInBase": false,
+      "translation": "Your friend is not possessed."
+    },
+    {
+      "osisId": "S081.81.23",
+      "chapter": 81,
+      "number": 23,
+      "original": "وَلَقَدۡ رَءَاهُ بِٱلۡأُفُقِ ٱلۡمُبِينِ",
+      "omittedInBase": false,
+      "translation": "He saw him on the luminous horizon."
+    },
+    {
+      "osisId": "S081.81.24",
+      "chapter": 81,
+      "number": 24,
+      "original": "وَمَا هُوَ عَلَى ٱلۡغَيۡبِ بِضَنِينٍۢ",
+      "omittedInBase": false,
+      "translation": "And he does not withhold knowledge of the Unseen."
+    },
+    {
+      "osisId": "S081.81.25",
+      "chapter": 81,
+      "number": 25,
+      "original": "وَمَا هُوَ بِقَوۡلِ شَيۡطَٰنٍۢ رَّجِيمٍۢ",
+      "omittedInBase": false,
+      "translation": "And it is not the word of an accursed devil."
+    },
+    {
+      "osisId": "S081.81.26",
+      "chapter": 81,
+      "number": 26,
+      "original": "فَأَيۡنَ تَذۡهَبُونَ",
+      "omittedInBase": false,
+      "translation": "So where are you heading?"
+    },
+    {
+      "osisId": "S081.81.27",
+      "chapter": 81,
+      "number": 27,
+      "original": "إِنۡ هُوَ إِلَّا ذِكۡرٌۭ لِّلۡعَٰلَمِينَ",
+      "omittedInBase": false,
+      "translation": "It is only a Reminder to all mankind."
+    },
+    {
+      "osisId": "S081.81.28",
+      "chapter": 81,
+      "number": 28,
+      "original": "لِمَن شَآءَ مِنكُمۡ أَن يَسۡتَقِيمَ",
+      "omittedInBase": false,
+      "translation": "To whoever of you wills to go straight."
+    },
+    {
+      "osisId": "S081.81.29",
+      "chapter": 81,
+      "number": 29,
+      "original": "وَمَا تَشَآءُونَ إِلَّآ أَن يَشَآءَ ٱللَّهُ رَبُّ ٱلۡعَٰلَمِينَ",
+      "omittedInBase": false,
+      "translation": "But you cannot will, unless Allah wills—the Lord of the Worlds."
+    }
+  ]
+}

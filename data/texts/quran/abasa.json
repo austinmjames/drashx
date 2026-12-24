@@ -1,0 +1,345 @@
+{
+  "osis": "S080",
+  "slug": "abasa",
+  "title": "'Abasa",
+  "abbreviation": "S080",
+  "sortOrder": 80,
+  "verses": [
+    {
+      "osisId": "S080.80.1",
+      "chapter": 80,
+      "number": 1,
+      "original": "عَبَسَ وَتَوَلَّىٰۤ",
+      "omittedInBase": false,
+      "translation": "He frowned and turned away."
+    },
+    {
+      "osisId": "S080.80.2",
+      "chapter": 80,
+      "number": 2,
+      "original": "أَن جَآءَهُ ٱلۡأَعۡمَىٰ",
+      "omittedInBase": false,
+      "translation": "When the blind man approached him."
+    },
+    {
+      "osisId": "S080.80.3",
+      "chapter": 80,
+      "number": 3,
+      "original": "وَمَا يُدۡرِيكَ لَعَلَّهُۥ يَزَّكَّىٰۤ",
+      "omittedInBase": false,
+      "translation": "But how do you know? Perhaps he was seeking to purify himself."
+    },
+    {
+      "osisId": "S080.80.4",
+      "chapter": 80,
+      "number": 4,
+      "original": "أَوۡ يَذَّكَّرُ فَتَنفَعَهُ ٱلذِّكۡرَىٰۤ",
+      "omittedInBase": false,
+      "translation": "Or be reminded, and the message would benefit him."
+    },
+    {
+      "osisId": "S080.80.5",
+      "chapter": 80,
+      "number": 5,
+      "original": "أَمَّا مَنِ ٱسۡتَغۡنَىٰ",
+      "omittedInBase": false,
+      "translation": "But as for him who was indifferent."
+    },
+    {
+      "osisId": "S080.80.6",
+      "chapter": 80,
+      "number": 6,
+      "original": "فَأَنتَ لَهُۥ تَصَدَّىٰ",
+      "omittedInBase": false,
+      "translation": "You gave him your attention."
+    },
+    {
+      "osisId": "S080.80.7",
+      "chapter": 80,
+      "number": 7,
+      "original": "وَمَا عَلَيۡكَ أَلَّا يَزَّكَّىٰ",
+      "omittedInBase": false,
+      "translation": "Though you are not liable if he does not purify himself."
+    },
+    {
+      "osisId": "S080.80.8",
+      "chapter": 80,
+      "number": 8,
+      "original": "وَأَمَّا مَن جَآءَكَ يَسۡعَىٰ",
+      "omittedInBase": false,
+      "translation": "But as for him who came to you seeking."
+    },
+    {
+      "osisId": "S080.80.9",
+      "chapter": 80,
+      "number": 9,
+      "original": "وَهُوَ يَخۡشَىٰ",
+      "omittedInBase": false,
+      "translation": "In awe."
+    },
+    {
+      "osisId": "S080.80.10",
+      "chapter": 80,
+      "number": 10,
+      "original": "فَأَنتَ عَنۡهُ تَلَهَّىٰ",
+      "omittedInBase": false,
+      "translation": "To him you were inattentive."
+    },
+    {
+      "osisId": "S080.80.11",
+      "chapter": 80,
+      "number": 11,
+      "original": "كَلَّآ إِنَّهَا تَذۡكِرَةٌۭ",
+      "omittedInBase": false,
+      "translation": "Do not. This is a lesson."
+    },
+    {
+      "osisId": "S080.80.12",
+      "chapter": 80,
+      "number": 12,
+      "original": "فَمَن شَآءَ ذَكَرَهُۥ",
+      "omittedInBase": false,
+      "translation": "Whoever wills, shall remember it."
+    },
+    {
+      "osisId": "S080.80.13",
+      "chapter": 80,
+      "number": 13,
+      "original": "فِی صُحُفٍۢ مُّكَرَّمَةٍۢ",
+      "omittedInBase": false,
+      "translation": "On honorable pages."
+    },
+    {
+      "osisId": "S080.80.14",
+      "chapter": 80,
+      "number": 14,
+      "original": "مَّرۡفُوعَةٍۢ مُّطَهَّرَةٍۭ",
+      "omittedInBase": false,
+      "translation": "Exalted and purified."
+    },
+    {
+      "osisId": "S080.80.15",
+      "chapter": 80,
+      "number": 15,
+      "original": "بِأَيۡدِی سَفَرَةٍۢ",
+      "omittedInBase": false,
+      "translation": "By the hands of scribes."
+    },
+    {
+      "osisId": "S080.80.16",
+      "chapter": 80,
+      "number": 16,
+      "original": "كِرَامٍۭ بَرَرَةٍۢ",
+      "omittedInBase": false,
+      "translation": "Noble and devoted."
+    },
+    {
+      "osisId": "S080.80.17",
+      "chapter": 80,
+      "number": 17,
+      "original": "قُتِلَ ٱلۡإِنسَٰنُ مَآ أَكۡفَرَهُۥ",
+      "omittedInBase": false,
+      "translation": "Perish man! How thankless he is!"
+    },
+    {
+      "osisId": "S080.80.18",
+      "chapter": 80,
+      "number": 18,
+      "original": "مِنۡ أَىِّ شَىۡءٍ خَلَقَهُۥ",
+      "omittedInBase": false,
+      "translation": "From what did He create him?"
+    },
+    {
+      "osisId": "S080.80.19",
+      "chapter": 80,
+      "number": 19,
+      "original": "مِن نُّطۡفَةٍ خَلَقَهُۥ فَقَدَّرَهُۥ",
+      "omittedInBase": false,
+      "translation": "From a sperm drop He created him, and enabled him."
+    },
+    {
+      "osisId": "S080.80.20",
+      "chapter": 80,
+      "number": 20,
+      "original": "ثُمَّ ٱلسَّبِيلَ يَسَّرَهُۥ",
+      "omittedInBase": false,
+      "translation": "Then He eased the way for him."
+    },
+    {
+      "osisId": "S080.80.21",
+      "chapter": 80,
+      "number": 21,
+      "original": "ثُمَّ أَمَاتَهُۥ فَأَقۡبَرَهُۥ",
+      "omittedInBase": false,
+      "translation": "Then He puts him to death, and buries him."
+    },
+    {
+      "osisId": "S080.80.22",
+      "chapter": 80,
+      "number": 22,
+      "original": "ثُمَّ إِذَا شَآءَ أَنشَرَهُۥ",
+      "omittedInBase": false,
+      "translation": "Then, when He wills, He will resurrect him."
+    },
+    {
+      "osisId": "S080.80.23",
+      "chapter": 80,
+      "number": 23,
+      "original": "كَلَّا لَمَّا يَقۡضِ مَآ أَمَرَهُۥ",
+      "omittedInBase": false,
+      "translation": "But no, he did not fulfill what He has commanded him."
+    },
+    {
+      "osisId": "S080.80.24",
+      "chapter": 80,
+      "number": 24,
+      "original": "فَلۡيَنظُرِ ٱلۡإِنسَٰنُ إِلَىٰ طَعَامِهِۦٓ",
+      "omittedInBase": false,
+      "translation": "Let man consider his food."
+    },
+    {
+      "osisId": "S080.80.25",
+      "chapter": 80,
+      "number": 25,
+      "original": "أَنَّا صَبَبۡنَا ٱلۡمَآءَ صَبًّۭا",
+      "omittedInBase": false,
+      "translation": "We pour down water in abundance."
+    },
+    {
+      "osisId": "S080.80.26",
+      "chapter": 80,
+      "number": 26,
+      "original": "ثُمَّ شَقَقۡنَا ٱلۡأَرۡضَ شَقًّۭا",
+      "omittedInBase": false,
+      "translation": "Then crack the soil open."
+    },
+    {
+      "osisId": "S080.80.27",
+      "chapter": 80,
+      "number": 27,
+      "original": "فَأَنۢبَتۡنَا فِيهَا حَبًّۭا",
+      "omittedInBase": false,
+      "translation": "And grow in it grains."
+    },
+    {
+      "osisId": "S080.80.28",
+      "chapter": 80,
+      "number": 28,
+      "original": "وَعِنَبًۭا وَقَضۡبًۭا",
+      "omittedInBase": false,
+      "translation": "And grapes and herbs."
+    },
+    {
+      "osisId": "S080.80.29",
+      "chapter": 80,
+      "number": 29,
+      "original": "وَزَيۡتُونًۭا وَنَخۡلًۭا",
+      "omittedInBase": false,
+      "translation": "And olives and dates."
+    },
+    {
+      "osisId": "S080.80.30",
+      "chapter": 80,
+      "number": 30,
+      "original": "وَحَدَآئِقَ غُلۡبًۭا",
+      "omittedInBase": false,
+      "translation": "And luscious gardens."
+    },
+    {
+      "osisId": "S080.80.31",
+      "chapter": 80,
+      "number": 31,
+      "original": "وَفَٰكِهَةًۭ وَأَبًّۭا",
+      "omittedInBase": false,
+      "translation": "And fruits and vegetables."
+    },
+    {
+      "osisId": "S080.80.32",
+      "chapter": 80,
+      "number": 32,
+      "original": "مَّتَٰعًۭا لَّكُمۡ وَلِأَنۡعَٰمِكُمۡ",
+      "omittedInBase": false,
+      "translation": "Enjoyment for you, and for your livestock."
+    },
+    {
+      "osisId": "S080.80.33",
+      "chapter": 80,
+      "number": 33,
+      "original": "فَإِذَا جَآءَتِ ٱلصَّآخَّةُ",
+      "omittedInBase": false,
+      "translation": "But when the Deafening Noise comes to pass."
+    },
+    {
+      "osisId": "S080.80.34",
+      "chapter": 80,
+      "number": 34,
+      "original": "يَوۡمَ يَفِرُّ ٱلۡمَرۡءُ مِنۡ أَخِيهِ",
+      "omittedInBase": false,
+      "translation": "The Day when a person will flee from his brother."
+    },
+    {
+      "osisId": "S080.80.35",
+      "chapter": 80,
+      "number": 35,
+      "original": "وَأُمِّهِۦ وَأَبِيهِ",
+      "omittedInBase": false,
+      "translation": "And his mother and his father."
+    },
+    {
+      "osisId": "S080.80.36",
+      "chapter": 80,
+      "number": 36,
+      "original": "وَصَٰحِبَتِهِۦ وَبَنِيهِ",
+      "omittedInBase": false,
+      "translation": "And his consort and his children."
+    },
+    {
+      "osisId": "S080.80.37",
+      "chapter": 80,
+      "number": 37,
+      "original": "لِكُلِّ ٱمۡرِئٍۢ مِّنۡهُمۡ يَوۡمَئِذٍۢ شَأۡنٌۭ يُغۡنِيهِ",
+      "omittedInBase": false,
+      "translation": "Every one of them, on that Day, will have enough to preoccupy him."
+    },
+    {
+      "osisId": "S080.80.38",
+      "chapter": 80,
+      "number": 38,
+      "original": "وُجُوهٌۭ يَوۡمَئِذٍۢ مُّسۡفِرَةٌۭ",
+      "omittedInBase": false,
+      "translation": "Faces on that Day will be radiant."
+    },
+    {
+      "osisId": "S080.80.39",
+      "chapter": 80,
+      "number": 39,
+      "original": "ضَاحِكَةٌۭ مُّسۡتَبۡشِرَةٌۭ",
+      "omittedInBase": false,
+      "translation": "Laughing and rejoicing."
+    },
+    {
+      "osisId": "S080.80.40",
+      "chapter": 80,
+      "number": 40,
+      "original": "وَوُجُوهٌۭ يَوۡمَئِذٍ عَلَيۡهَا غَبَرَةٌۭ",
+      "omittedInBase": false,
+      "translation": "And faces on that Day will be covered with misery."
+    },
+    {
+      "osisId": "S080.80.41",
+      "chapter": 80,
+      "number": 41,
+      "original": "تَرۡهَقُهَا قَتَرَةٌ",
+      "omittedInBase": false,
+      "translation": "Overwhelmed by remorse."
+    },
+    {
+      "osisId": "S080.80.42",
+      "chapter": 80,
+      "number": 42,
+      "original": "أُو۟لَٰٓئِكَ هُمُ ٱلۡكَفَرَةُ ٱلۡفَجَرَةُ",
+      "omittedInBase": false,
+      "translation": "These are the faithless, the vicious."
+    }
+  ]
+}

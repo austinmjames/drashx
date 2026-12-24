@@ -1,0 +1,633 @@
+{
+  "osis": "S022",
+  "slug": "al-hajj",
+  "title": "Al-Hajj",
+  "abbreviation": "S022",
+  "sortOrder": 22,
+  "verses": [
+    {
+      "osisId": "S022.22.1",
+      "chapter": 22,
+      "number": 1,
+      "original": "يَٰٓأَيُّهَا ٱلنَّاسُ ٱتَّقُوا۟ رَبَّكُمۡۖ إِنَّ زَلۡزَلَةَ ٱلسَّاعَةِ شَىۡءٌ عَظِيمٌۭ",
+      "omittedInBase": false,
+      "translation": "O people, be conscious of your Lord. The quaking of the Hour is a tremendous thing."
+    },
+    {
+      "osisId": "S022.22.2",
+      "chapter": 22,
+      "number": 2,
+      "original": "يَوۡمَ تَرَوۡنَهَا تَذۡهَلُ كُلُّ مُرۡضِعَةٍ عَمَّآ أَرۡضَعَتۡ وَتَضَعُ كُلُّ ذَاتِ حَمۡلٍ حَمۡلَهَا وَتَرَى ٱلنَّاسَ سُكَٰرَىٰ وَمَا هُم بِسُكَٰرَىٰ وَلَٰكِنَّ عَذَابَ ٱللَّهِ شَدِيدٌۭ",
+      "omittedInBase": false,
+      "translation": "On the Day when you will see it: every nursing mother will discard her infant, and every pregnant woman will abort her load, and you will see the people drunk, even though they are not drunk—but the punishment of Allah is severe."
+    },
+    {
+      "osisId": "S022.22.3",
+      "chapter": 22,
+      "number": 3,
+      "original": "وَمِنَ ٱلنَّاسِ مَن يُجَٰدِلُ فِی ٱللَّهِ بِغَيۡرِ عِلۡمٍۢ وَيَتَّبِعُ كُلَّ شَيۡطَٰنٍۢ مَّرِيدٍۢ",
+      "omittedInBase": false,
+      "translation": "Among the people is he who argues about Allah without knowledge, and follows every defiant devil."
+    },
+    {
+      "osisId": "S022.22.4",
+      "chapter": 22,
+      "number": 4,
+      "original": "كُتِبَ عَلَيۡهِ أَنَّهُۥ مَن تَوَلَّاهُ فَأَنَّهُۥ يُضِلُّهُۥ وَيَهۡدِيهِ إِلَىٰ عَذَابِ ٱلسَّعِيرِ",
+      "omittedInBase": false,
+      "translation": "It was decreed for him, that whoever follows him—he will misguide him, and lead him to the torment of the Blaze."
+    },
+    {
+      "osisId": "S022.22.5",
+      "chapter": 22,
+      "number": 5,
+      "original": "يَٰٓأَيُّهَا ٱلنَّاسُ إِن كُنتُمۡ فِی رَيۡبٍۢ مِّنَ ٱلۡبَعۡثِ فَإِنَّا خَلَقۡنَٰكُم مِّن تُرَابٍۢ ثُمَّ مِن نُّطۡفَةٍۢ ثُمَّ مِنۡ عَلَقَةٍۢ ثُمَّ مِن مُّضۡغَةٍۢ مُّخَلَّقَةٍۢ وَغَيۡرِ مُخَلَّقَةٍۢ لِّنُبَيِّنَ لَكُمۡۚ وَنُقِرُّ فِی ٱلۡأَرۡحَامِ مَا نَشَآءُ إِلَىٰۤ أَجَلٍۢ مُّسَمًّۭى ثُمَّ نُخۡرِجُكُمۡ طِفۡلًۭا ثُمَّ لِتَبۡلُغُوٓا۟ أَشُدَّكُمۡۖ وَمِنكُم مَّن يُتَوَفَّىٰ وَمِنكُم مَّن يُرَدُّ إِلَىٰۤ أَرۡذَلِ ٱلۡعُمُرِ لِكَيۡلَا يَعۡلَمَ مِنۢ بَعۡدِ عِلۡمٍۢ شَيۡـًۭٔاۚ وَتَرَى ٱلۡأَرۡضَ هَامِدَةًۭ فَإِذَآ أَنزَلۡنَا عَلَيۡهَا ٱلۡمَآءَ ٱهۡتَزَّتۡ وَرَبَتۡ وَأَنۢبَتَتۡ مِن كُلِّ زَوۡجٍۭ بَهِيجٍۢ",
+      "omittedInBase": false,
+      "translation": "O people! If you are in doubt about the Resurrection—We created you from dust, then from a small drop, then from a clinging clot, then from a lump of flesh, partly developed and partly undeveloped. In order to clarify things for you. And We settle in the wombs whatever We will for a designated term, and then We bring you out as infants, until you reach your full strength. And some of you will pass away, and some of you will be returned to the vilest age, so that he may not know, after having known. And you see the earth still; but when We send down water on it, it vibrates, and swells, and grows all kinds of lovely pairs."
+    },
+    {
+      "osisId": "S022.22.6",
+      "chapter": 22,
+      "number": 6,
+      "original": "ذَٰلِكَ بِأَنَّ ٱللَّهَ هُوَ ٱلۡحَقُّ وَأَنَّهُۥ يُحۡىِ ٱلۡمَوۡتَىٰ وَأَنَّهُۥ عَلَىٰ كُلِّ شَىۡءٍۢ قَدِيرٌۭ",
+      "omittedInBase": false,
+      "translation": "That is because Allah is the truth, and because He gives life to the dead, and because He is Capable of everything."
+    },
+    {
+      "osisId": "S022.22.7",
+      "chapter": 22,
+      "number": 7,
+      "original": "وَأَنَّ ٱلسَّاعَةَ ءَاتِيَةٌۭ لَّا رَيۡبَ فِيهَا وَأَنَّ ٱللَّهَ يَبۡعَثُ مَن فِی ٱلۡقُبُورِ",
+      "omittedInBase": false,
+      "translation": "And because the Hour is coming—there is no doubt about it—and because Allah will resurrect those in the graves."
+    },
+    {
+      "osisId": "S022.22.8",
+      "chapter": 22,
+      "number": 8,
+      "original": "وَمِنَ ٱلنَّاسِ مَن يُجَٰدِلُ فِی ٱللَّهِ بِغَيۡرِ عِلۡمٍۢ وَلَا هُدًۭى وَلَا كِتَٰبٍۢ مُّنِيرٍۢ",
+      "omittedInBase": false,
+      "translation": "And among the people is he who argues about Allah without knowledge, or guidance, or an enlightening scripture."
+    },
+    {
+      "osisId": "S022.22.9",
+      "chapter": 22,
+      "number": 9,
+      "original": "ثَانِیَ عِطۡفِهِۦ لِيُضِلَّ عَن سَبِيلِ ٱللَّهِۖ لَهُۥ فِی ٱلدُّنۡيَا خِزۡىٌۭ وَنُذِيقُهُۥ يَوۡمَ ٱلۡقِيَٰمَةِ عَذَابَ ٱلۡحَرِيقِ",
+      "omittedInBase": false,
+      "translation": "Turning aside in contempt, to lead away from the path of Allah. He will have humiliation in this world, and on the Day of Resurrection We will make him taste the agony of burning."
+    },
+    {
+      "osisId": "S022.22.10",
+      "chapter": 22,
+      "number": 10,
+      "original": "ذَٰلِكَ بِمَا قَدَّمَتۡ يَدَاكَ وَأَنَّ ٱللَّهَ لَيۡسَ بِظَلَّٰمٍۢ لِّلۡعَبِيدِ",
+      "omittedInBase": false,
+      "translation": "That is for what your hands have advanced, and because Allah is not unjust to the servants."
+    },
+    {
+      "osisId": "S022.22.11",
+      "chapter": 22,
+      "number": 11,
+      "original": "وَمِنَ ٱلنَّاسِ مَن يَعۡبُدُ ٱللَّهَ عَلَىٰ حَرۡفٍۢۖ فَإِنۡ أَصَابَهُۥ خَيۡرٌ ٱطۡمَأَنَّ بِهِۦۖ وَإِنۡ أَصَابَتۡهُ فِتۡنَةٌ ٱنقَلَبَ عَلَىٰ وَجۡهِهِۦ خَسِرَ ٱلدُّنۡيَا وَٱلۡٴَاخِرَةَۚ ذَٰلِكَ هُوَ ٱلۡخُسۡرَانُ ٱلۡمُبِينُ",
+      "omittedInBase": false,
+      "translation": "And among the people is he who worships Allah on edge. When something good comes his way, he is content with it. But when an ordeal strikes him, he makes a turnaround. He loses this world and the next. That is the obvious loss."
+    },
+    {
+      "osisId": "S022.22.12",
+      "chapter": 22,
+      "number": 12,
+      "original": "يَدۡعُوا۟ مِن دُونِ ٱللَّهِ مَا لَا يَضُرُّهُۥ وَمَا لَا يَنفَعُهُۥۚ ذَٰلِكَ هُوَ ٱلضَّلَٰلُ ٱلۡبَعِيدُ",
+      "omittedInBase": false,
+      "translation": "He invokes, instead of Allah, what can neither harm him nor benefit him. That is the far straying."
+    },
+    {
+      "osisId": "S022.22.13",
+      "chapter": 22,
+      "number": 13,
+      "original": "يَدۡعُوا۟ لَمَن ضَرُّهُۥٓ أَقۡرَبُ مِن نَّفۡعِهِۦۚ لَبِئۡسَ ٱلۡمَوۡلَىٰ وَلَبِئۡسَ ٱلۡعَشِيرُ",
+      "omittedInBase": false,
+      "translation": "He invokes one whose harm is closer than his benefit. What a miserable master. What a miserable companion."
+    },
+    {
+      "osisId": "S022.22.14",
+      "chapter": 22,
+      "number": 14,
+      "original": "إِنَّ ٱللَّهَ يُدۡخِلُ ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ جَنَّٰتٍۢ تَجۡرِی مِن تَحۡتِهَا ٱلۡأَنۡهَٰرُۚ إِنَّ ٱللَّهَ يَفۡعَلُ مَا يُرِيدُ",
+      "omittedInBase": false,
+      "translation": "Allah will admit those who believe and do righteous deeds into Gardens beneath which rivers flow. Allah does whatever He wills."
+    },
+    {
+      "osisId": "S022.22.15",
+      "chapter": 22,
+      "number": 15,
+      "original": "مَن كَانَ يَظُنُّ أَن لَّن يَنصُرَهُ ٱللَّهُ فِی ٱلدُّنۡيَا وَٱلۡٴَاخِرَةِ فَلۡيَمۡدُدۡ بِسَبَبٍ إِلَى ٱلسَّمَآءِ ثُمَّ لۡيَقۡطَعۡ فَلۡيَنظُرۡ هَلۡ يُذۡهِبَنَّ كَيۡدُهُۥ مَا يَغِيظُ",
+      "omittedInBase": false,
+      "translation": "Whoever thinks that Allah will not help him in this life and in the Hereafter—let him turn to heaven, then sever, and see if his cunning eliminates what enrages him."
+    },
+    {
+      "osisId": "S022.22.16",
+      "chapter": 22,
+      "number": 16,
+      "original": "وَكَذَٰلِكَ أَنزَلۡنَٰهُ ءَايَٰتٍۭ بَيِّنَٰتٍۢ وَأَنَّ ٱللَّهَ يَهۡدِی مَن يُرِيدُ",
+      "omittedInBase": false,
+      "translation": "Thus We revealed it as clarifying signs, and Allah guides whomever He wills."
+    },
+    {
+      "osisId": "S022.22.17",
+      "chapter": 22,
+      "number": 17,
+      "original": "إِنَّ ٱلَّذِينَ ءَامَنُوا۟ وَٱلَّذِينَ هَادُوا۟ وَٱلصَّٰبِـِٔينَ وَٱلنَّصَٰرَىٰ وَٱلۡمَجُوسَ وَٱلَّذِينَ أَشۡرَكُوٓا۟ إِنَّ ٱللَّهَ يَفۡصِلُ بَيۡنَهُمۡ يَوۡمَ ٱلۡقِيَٰمَةِۗ إِنَّ ٱللَّهَ عَلَىٰ كُلِّ شَىۡءٍۢ شَهِيدٌ",
+      "omittedInBase": false,
+      "translation": "Those who believe, and those who are Jewish, and the Sabeans, and the Christians, and the Zoroastrians, and the polytheists—Allah will judge between them on the Day of Resurrection. Allah is Witness to all things."
+    },
+    {
+      "osisId": "S022.22.18",
+      "chapter": 22,
+      "number": 18,
+      "original": "أَلَمۡ تَرَ أَنَّ ٱللَّهَ يَسۡجُدُ لَهُۥ مَن فِی ٱلسَّمَٰوَٰتِ وَمَن فِی ٱلۡأَرۡضِ وَٱلشَّمۡسُ وَٱلۡقَمَرُ وَٱلنُّجُومُ وَٱلۡجِبَالُ وَٱلشَّجَرُ وَٱلدَّوَآبُّ وَكَثِيرٌۭ مِّنَ ٱلنَّاسِۖ وَكَثِيرٌ حَقَّ عَلَيۡهِ ٱلۡعَذَابُۗ وَمَن يُهِنِ ٱللَّهُ فَمَا لَهُۥ مِن مُّكۡرِمٍۗ إِنَّ ٱللَّهَ يَفۡعَلُ مَا يَشَآءُ",
+      "omittedInBase": false,
+      "translation": "Do you not realize that to Allah prostrates everyone in the heavens and everyone on earth, and the sun, and the moon, and the stars, and the mountains, and the trees, and the animals, and many of the people? But many are justly deserving of punishment. Whomever Allah shames, there is none to honor him. Allah does whatever He wills."
+    },
+    {
+      "osisId": "S022.22.19",
+      "chapter": 22,
+      "number": 19,
+      "original": "هَٰذَانِ خَصۡمَانِ ٱخۡتَصَمُوا۟ فِی رَبِّهِمۡۖ فَٱلَّذِينَ كَفَرُوا۟ قُطِّعَتۡ لَهُمۡ ثِيَابٌۭ مِّن نَّارٍۢ يُصَبُّ مِن فَوۡقِ رُءُوسِهِمُ ٱلۡحَمِيمُ",
+      "omittedInBase": false,
+      "translation": "Here are two adversaries feuding regarding their Lord. As for those who disbelieve, garments of fire will be tailored for them, and scalding water will be poured over their heads."
+    },
+    {
+      "osisId": "S022.22.20",
+      "chapter": 22,
+      "number": 20,
+      "original": "يُصۡهَرُ بِهِۦ مَا فِی بُطُونِهِمۡ وَٱلۡجُلُودُ",
+      "omittedInBase": false,
+      "translation": "Melting their insides and their skins."
+    },
+    {
+      "osisId": "S022.22.21",
+      "chapter": 22,
+      "number": 21,
+      "original": "وَلَهُم مَّقَٰمِعُ مِنۡ حَدِيدٍۢ",
+      "omittedInBase": false,
+      "translation": "And they will have maces of iron."
+    },
+    {
+      "osisId": "S022.22.22",
+      "chapter": 22,
+      "number": 22,
+      "original": "كُلَّمَآ أَرَادُوٓا۟ أَن يَخۡرُجُوا۟ مِنۡهَا مِنۡ غَمٍّ أُعِيدُوا۟ فِيهَا وَذُوقُوا۟ عَذَابَ ٱلۡحَرِيقِ",
+      "omittedInBase": false,
+      "translation": "Whenever they try to escape the gloom, they will be driven back to it: “Taste the suffering of burning.”"
+    },
+    {
+      "osisId": "S022.22.23",
+      "chapter": 22,
+      "number": 23,
+      "original": "إِنَّ ٱللَّهَ يُدۡخِلُ ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ جَنَّٰتٍۢ تَجۡرِی مِن تَحۡتِهَا ٱلۡأَنۡهَٰرُ يُحَلَّوۡنَ فِيهَا مِنۡ أَسَاوِرَ مِن ذَهَبٍۢ وَلُؤۡلُؤًۭاۖ وَلِبَاسُهُمۡ فِيهَا حَرِيرٌۭ",
+      "omittedInBase": false,
+      "translation": "But Allah will admit those who believe and do good deeds into Gardens beneath which rivers flow. They will be decorated therein with bracelets of gold and pearls, and their garments therein will be of silk."
+    },
+    {
+      "osisId": "S022.22.24",
+      "chapter": 22,
+      "number": 24,
+      "original": "وَهُدُوٓا۟ إِلَى ٱلطَّيِّبِ مِنَ ٱلۡقَوۡلِ وَهُدُوٓا۟ إِلَىٰ صِرَٰطِ ٱلۡحَمِيدِ",
+      "omittedInBase": false,
+      "translation": "They were guided to purity of speech. They were guided to the path of the Most Praised."
+    },
+    {
+      "osisId": "S022.22.25",
+      "chapter": 22,
+      "number": 25,
+      "original": "إِنَّ ٱلَّذِينَ كَفَرُوا۟ وَيَصُدُّونَ عَن سَبِيلِ ٱللَّهِ وَٱلۡمَسۡجِدِ ٱلۡحَرَامِ ٱلَّذِی جَعَلۡنَٰهُ لِلنَّاسِ سَوَآءً ٱلۡعَٰكِفُ فِيهِ وَٱلۡبَادِۖ وَمَن يُرِدۡ فِيهِ بِإِلۡحَادٍۭ بِظُلۡمٍۢ نُّذِقۡهُ مِنۡ عَذَابٍ أَلِيمٍۢ",
+      "omittedInBase": false,
+      "translation": "As for those who disbelieve and repel from Allah’s path and from the Sacred Mosque—which We have designated for all mankind equally, whether residing therein or passing through—and whoever seeks to commit sacrilege therein—We will make him taste of a painful punishment."
+    },
+    {
+      "osisId": "S022.22.26",
+      "chapter": 22,
+      "number": 26,
+      "original": "وَإِذۡ بَوَّأۡنَا لِإِبۡرَٰهِيمَ مَكَانَ ٱلۡبَيۡتِ أَن لَّا تُشۡرِكۡ بِی شَيۡـًۭٔا وَطَهِّرۡ بَيۡتِیَ لِلطَّآئِفِينَ وَٱلۡقَآئِمِينَ وَٱلرُّكَّعِ ٱلسُّجُودِ",
+      "omittedInBase": false,
+      "translation": "We showed Abraham the location of the House: “Do not associate anything with Me; and purify My House for those who circle around, and those who stand to pray, and those who kneel and prostrate.”"
+    },
+    {
+      "osisId": "S022.22.27",
+      "chapter": 22,
+      "number": 27,
+      "original": "وَأَذِّن فِی ٱلنَّاسِ بِٱلۡحَجِّ يَأۡتُوكَ رِجَالًۭا وَعَلَىٰ كُلِّ ضَامِرٍۢ يَأۡتِينَ مِن كُلِّ فَجٍّ عَمِيقٍۢ",
+      "omittedInBase": false,
+      "translation": "And announce the pilgrimage to humanity. They will come to you on foot, and on every transport. They will come from every distant point."
+    },
+    {
+      "osisId": "S022.22.28",
+      "chapter": 22,
+      "number": 28,
+      "original": "لِّيَشۡهَدُوا۟ مَنَٰفِعَ لَهُمۡ وَيَذۡكُرُوا۟ ٱسۡمَ ٱللَّهِ فِیٓ أَيَّامٍۢ مَّعۡلُومَٰتٍ عَلَىٰ مَا رَزَقَهُم مِّنۢ بَهِيمَةِ ٱلۡأَنۡعَٰمِۖ فَكُلُوا۟ مِنۡهَا وَأَطۡعِمُوا۟ ٱلۡبَآئِسَ ٱلۡفَقِيرَ",
+      "omittedInBase": false,
+      "translation": "That they may witness the benefits for themselves, and celebrate the name of Allah during the appointed days, for providing them with the animal livestock. So eat from it, and feed the unfortunate poor."
+    },
+    {
+      "osisId": "S022.22.29",
+      "chapter": 22,
+      "number": 29,
+      "original": "ثُمَّ لۡيَقۡضُوا۟ تَفَثَهُمۡ وَلۡيُوفُوا۟ نُذُورَهُمۡ وَلۡيَطَّوَّفُوا۟ بِٱلۡبَيۡتِ ٱلۡعَتِيقِ",
+      "omittedInBase": false,
+      "translation": "Then let them perform their acts of cleansing, and fulfill their vows, and circle around the Ancient House."
+    },
+    {
+      "osisId": "S022.22.30",
+      "chapter": 22,
+      "number": 30,
+      "original": "ذَٰلِكَ وَمَن يُعَظِّمۡ حُرُمَٰتِ ٱللَّهِ فَهُوَ خَيۡرٌۭ لَّهُۥ عِندَ رَبِّهِۦۗ وَأُحِلَّتۡ لَكُمُ ٱلۡأَنۡعَٰمُ إِلَّا مَا يُتۡلَىٰ عَلَيۡكُمۡۖ فَٱجۡتَنِبُوا۟ ٱلرِّجۡسَ مِنَ ٱلۡأَوۡثَٰنِ وَٱجۡتَنِبُوا۟ قَوۡلَ ٱلزُّورِ",
+      "omittedInBase": false,
+      "translation": "All that. Whoever venerates the sanctities of Allah—it is good for him with his Lord. All livestock are permitted to you, except what is recited to you. So stay away from the abomination of idols, and stay away from perjury."
+    },
+    {
+      "osisId": "S022.22.31",
+      "chapter": 22,
+      "number": 31,
+      "original": "حُنَفَآءَ لِلَّهِ غَيۡرَ مُشۡرِكِينَ بِهِۦۚ وَمَن يُشۡرِكۡ بِٱللَّهِ فَكَأَنَّمَا خَرَّ مِنَ ٱلسَّمَآءِ فَتَخۡطَفُهُ ٱلطَّيۡرُ أَوۡ تَهۡوِی بِهِ ٱلرِّيحُ فِی مَكَانٍۢ سَحِيقٍۢ",
+      "omittedInBase": false,
+      "translation": "Being true to Allah, without associating anything with Him. Whoever associates anything with Allah—it is as though he has fallen from the sky, and is snatched by the birds, or is swept away by the wind to a distant abyss."
+    },
+    {
+      "osisId": "S022.22.32",
+      "chapter": 22,
+      "number": 32,
+      "original": "ذَٰلِكَ وَمَن يُعَظِّمۡ شَعَٰٓئِرَ ٱللَّهِ فَإِنَّهَا مِن تَقۡوَى ٱلۡقُلُوبِ",
+      "omittedInBase": false,
+      "translation": "So it is. Whoever venerates the sacraments of Allah—it is from the piety of the hearts."
+    },
+    {
+      "osisId": "S022.22.33",
+      "chapter": 22,
+      "number": 33,
+      "original": "لَكُمۡ فِيهَا مَنَٰفِعُ إِلَىٰۤ أَجَلٍۢ مُّسَمًّۭى ثُمَّ مَحِلُّهَآ إِلَى ٱلۡبَيۡتِ ٱلۡعَتِيقِ",
+      "omittedInBase": false,
+      "translation": "In them are benefits for you until a certain time. Then their place is by the Ancient House."
+    },
+    {
+      "osisId": "S022.22.34",
+      "chapter": 22,
+      "number": 34,
+      "original": "وَلِكُلِّ أُمَّةٍۢ جَعَلۡنَا مَنسَكًۭا لِّيَذۡكُرُوا۟ ٱسۡمَ ٱللَّهِ عَلَىٰ مَا رَزَقَهُم مِّنۢ بَهِيمَةِ ٱلۡأَنۡعَٰمِۗ فَإِلَٰهُكُمۡ إِلَٰهٌۭ وَٰحِدٌۭ فَلَهُۥٓ أَسۡلِمُوا۟ۗ وَبَشِّرِ ٱلۡمُخۡبِتِينَ",
+      "omittedInBase": false,
+      "translation": "We have appointed a rite for every nation, that they may commemorate Allah’s name over the livestock He has provided for them. Your god is One God, so to Him submit, and announce good news to the humble."
+    },
+    {
+      "osisId": "S022.22.35",
+      "chapter": 22,
+      "number": 35,
+      "original": "ٱلَّذِينَ إِذَا ذُكِرَ ٱللَّهُ وَجِلَتۡ قُلُوبُهُمۡ وَٱلصَّٰبِرِينَ عَلَىٰ مَآ أَصَابَهُمۡ وَٱلۡمُقِيمِی ٱلصَّلَوٰةِ وَمِمَّا رَزَقۡنَٰهُمۡ يُنفِقُونَ",
+      "omittedInBase": false,
+      "translation": "Those whose hearts tremble when Allah is mentioned, and those who endure what has befallen them, and those who perform the prayer and spend from what We have provided for them."
+    },
+    {
+      "osisId": "S022.22.36",
+      "chapter": 22,
+      "number": 36,
+      "original": "وَٱلۡبُدۡنَ جَعَلۡنَٰهَا لَكُم مِّن شَعَٰٓئِرِ ٱللَّهِ لَكُمۡ فِيهَا خَيۡرٌۭۖ فَٱذۡكُرُوا۟ ٱسۡمَ ٱللَّهِ عَلَيۡهَا صَوَآفَّۖ فَإِذَا وَجَبَتۡ جُنُوبُهَا فَكُلُوا۟ مِنۡهَا وَأَطۡعِمُوا۟ ٱلۡقَانِعَ وَٱلۡمُعۡتَرَّۚ كَذَٰلِكَ سَخَّرۡنَٰهَا لَكُمۡ لَعَلَّكُمۡ تَشۡكُرُونَ",
+      "omittedInBase": false,
+      "translation": "We have made the animal offerings emblems of Allah for you. In them is goodness for you. So pronounce Allah’s name upon them as they line up. Then, when they have fallen on their sides, eat of them and feed the contented and the beggar. Thus We have subjected them to you, that you may be thankful."
+    },
+    {
+      "osisId": "S022.22.37",
+      "chapter": 22,
+      "number": 37,
+      "original": "لَن يَنَالَ ٱللَّهَ لُحُومُهَا وَلَا دِمَآؤُهَا وَلَٰكِن يَنَالُهُ ٱلتَّقۡوَىٰ مِنكُمۡۚ كَذَٰلِكَ سَخَّرَهَا لَكُمۡ لِتُكَبِّرُوا۟ ٱللَّهَ عَلَىٰ مَا هَدَىٰكُمۡۗ وَبَشِّرِ ٱلۡمُحۡسِنِينَ",
+      "omittedInBase": false,
+      "translation": "Neither their flesh, nor their blood, ever reaches Allah. What reaches Him is the righteousness from you. Thus He subdued them to you, that you may glorify Allah for guiding you. And give good news to the charitable."
+    },
+    {
+      "osisId": "S022.22.38",
+      "chapter": 22,
+      "number": 38,
+      "original": "إِنَّ ٱللَّهَ يُدَٰفِعُ عَنِ ٱلَّذِينَ ءَامَنُوٓا۟ۗ إِنَّ ٱللَّهَ لَا يُحِبُّ كُلَّ خَوَّانٍۢ كَفُورٍ",
+      "omittedInBase": false,
+      "translation": "Allah defends those who believe. Allah does not love any ungrateful traitor."
+    },
+    {
+      "osisId": "S022.22.39",
+      "chapter": 22,
+      "number": 39,
+      "original": "أُذِنَ لِلَّذِينَ يُقَٰتَلُونَ بِأَنَّهُمۡ ظُلِمُوا۟ۖ وَإِنَّ ٱللَّهَ عَلَىٰ نَصۡرِهِمۡ لَقَدِيرٌ",
+      "omittedInBase": false,
+      "translation": "Permission is given to those who are fought against, and Allah is Able to give them victory."
+    },
+    {
+      "osisId": "S022.22.40",
+      "chapter": 22,
+      "number": 40,
+      "original": "ٱلَّذِينَ أُخۡرِجُوا۟ مِن دِيَٰرِهِم بِغَيۡرِ حَقٍّ إِلَّآ أَن يَقُولُوا۟ رَبُّنَا ٱللَّهُۗ وَلَوۡلَا دَفۡعُ ٱللَّهِ ٱلنَّاسَ بَعۡضَهُم بِبَعۡضٍۢ لَّهُدِّمَتۡ صَوَٰمِعُ وَبِيَعٌۭ وَصَلَوَٰتٌۭ وَمَسَٰجِدُ يُذۡكَرُ فِيهَا ٱسۡمُ ٱللَّهِ كَثِيرًۭاۗ وَلَيَنصُرَنَّ ٱللَّهُ مَن يَنصُرُهُۥٓۗ إِنَّ ٱللَّهَ لَقَوِیٌّ عَزِيزٌ",
+      "omittedInBase": false,
+      "translation": "Those who were unjustly evicted from their homes, merely for saying, “Our Lord is Allah.” Were it not that Allah repels people by means of others: monasteries, churches, synagogues, and mosques—where the name of Allah is mentioned much—would have been demolished. Allah supports whoever supports Him. Allah is Strong and Mighty."
+    },
+    {
+      "osisId": "S022.22.41",
+      "chapter": 22,
+      "number": 41,
+      "original": "ٱلَّذِينَ إِن مَّكَّنَّٰهُمۡ فِی ٱلۡأَرۡضِ أَقَامُوا۟ ٱلصَّلَوٰةَ وَءَاتَوُا۟ ٱلزَّكَوٰةَ وَأَمَرُوا۟ بِٱلۡمَعۡرُوفِ وَنَهَوۡا۟ عَنِ ٱلۡمُنكَرِۗ وَلِلَّهِ عَٰقِبَةُ ٱلۡأُمُورِ",
+      "omittedInBase": false,
+      "translation": "Those who, when We empower them in the land, observe the prayer, and give regular charity, and command what is right, and forbid what is wrong. To Allah belongs the outcome of events."
+    },
+    {
+      "osisId": "S022.22.42",
+      "chapter": 22,
+      "number": 42,
+      "original": "وَإِن يُكَذِّبُوكَ فَقَدۡ كَذَّبَتۡ قَبۡلَهُمۡ قَوۡمُ نُوحٍۢ وَعَادٌۭ وَثَمُودُ",
+      "omittedInBase": false,
+      "translation": "If they deny you—before them the people of Noah, and Aad, and Thamood also denied."
+    },
+    {
+      "osisId": "S022.22.43",
+      "chapter": 22,
+      "number": 43,
+      "original": "وَقَوۡمُ إِبۡرَٰهِيمَ وَقَوۡمُ لُوطٍۢ",
+      "omittedInBase": false,
+      "translation": "And the people of Abraham, and the people of Lot."
+    },
+    {
+      "osisId": "S022.22.44",
+      "chapter": 22,
+      "number": 44,
+      "original": "وَأَصۡحَٰبُ مَدۡيَنَ وَكُذِّبَ مُوسَىٰ فَأَمۡلَيۡتُ لِلۡكَٰفِرِينَ ثُمَّ أَخَذۡتُهُمۡۖ فَكَيۡفَ كَانَ نَكِيرِ",
+      "omittedInBase": false,
+      "translation": "And the inhabitants of Midian. And Moses was denied. Then I reprieved those who disbelieved, but then I seized them. So how was My rejection?"
+    },
+    {
+      "osisId": "S022.22.45",
+      "chapter": 22,
+      "number": 45,
+      "original": "فَكَأَيِّن مِّن قَرۡيَةٍ أَهۡلَكۡنَٰهَا وَهِیَ ظَالِمَةٌۭ فَهِیَ خَاوِيَةٌ عَلَىٰ عُرُوشِهَا وَبِئۡرٍۢ مُّعَطَّلَةٍۢ وَقَصۡرٍۢ مَّشِيدٍ",
+      "omittedInBase": false,
+      "translation": "How many a town have We destroyed while it was doing wrong? They lie in ruins; with stilled wells, and lofty mansions."
+    },
+    {
+      "osisId": "S022.22.46",
+      "chapter": 22,
+      "number": 46,
+      "original": "أَفَلَمۡ يَسِيرُوا۟ فِی ٱلۡأَرۡضِ فَتَكُونَ لَهُمۡ قُلُوبٌۭ يَعۡقِلُونَ بِهَآ أَوۡ ءَاذَانٌۭ يَسۡمَعُونَ بِهَاۖ فَإِنَّهَا لَا تَعۡمَى ٱلۡأَبۡصَٰرُ وَلَٰكِن تَعۡمَى ٱلۡقُلُوبُ ٱلَّتِی فِی ٱلصُّدُورِ",
+      "omittedInBase": false,
+      "translation": "Have they not journeyed in the land, and had minds to reason with, or ears to listen with? It is not the eyes that go blind, but it is the hearts, within the chests, that go blind."
+    },
+    {
+      "osisId": "S022.22.47",
+      "chapter": 22,
+      "number": 47,
+      "original": "وَيَسۡتَعۡجِلُونَكَ بِٱلۡعَذَابِ وَلَن يُخۡلِفَ ٱللَّهُ وَعۡدَهُۥۚ وَإِنَّ يَوۡمًا عِندَ رَبِّكَ كَأَلۡفِ سَنَةٍۢ مِّمَّا تَعُدُّونَ",
+      "omittedInBase": false,
+      "translation": "And they ask you to hasten the punishment. But Allah never breaks His promise. A day with your Lord is like a thousand years of your count."
+    },
+    {
+      "osisId": "S022.22.48",
+      "chapter": 22,
+      "number": 48,
+      "original": "وَكَأَيِّن مِّن قَرۡيَةٍ أَمۡلَيۡتُ لَهَا وَهِیَ ظَالِمَةٌۭ ثُمَّ أَخَذۡتُهَا وَإِلَىَّ ٱلۡمَصِيرُ",
+      "omittedInBase": false,
+      "translation": "How many a town have I reprieved, although it was unjust? Then I seized it. To Me is the destination."
+    },
+    {
+      "osisId": "S022.22.49",
+      "chapter": 22,
+      "number": 49,
+      "original": "قُلۡ يَٰٓأَيُّهَا ٱلنَّاسُ إِنَّمَآ أَنَا۠ لَكُمۡ نَذِيرٌۭ مُّبِينٌۭ",
+      "omittedInBase": false,
+      "translation": "Say, “O people, I am only a plain warner to you.”"
+    },
+    {
+      "osisId": "S022.22.50",
+      "chapter": 22,
+      "number": 50,
+      "original": "فَٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ لَهُم مَّغۡفِرَةٌۭ وَرِزۡقٌۭ كَرِيمٌۭ",
+      "omittedInBase": false,
+      "translation": "Those who believe and work righteousness—for them is forgiveness and a generous provision."
+    },
+    {
+      "osisId": "S022.22.51",
+      "chapter": 22,
+      "number": 51,
+      "original": "وَٱلَّذِينَ سَعَوۡا۟ فِیٓ ءَايَٰتِنَا مُعَٰجِزِينَ أُو۟لَٰٓئِكَ أَصۡحَٰبُ ٱلۡجَحِيمِ",
+      "omittedInBase": false,
+      "translation": "But those who strive against Our revelations—these are the inmates of Hell."
+    },
+    {
+      "osisId": "S022.22.52",
+      "chapter": 22,
+      "number": 52,
+      "original": "وَمَآ أَرۡسَلۡنَا مِن قَبۡلِكَ مِن رَّسُولٍۢ وَلَا نَبِیٍّ إِلَّآ إِذَا تَمَنَّىٰۤ أَلۡقَى ٱلشَّيۡطَٰنُ فِیٓ أُمۡنِيَّتِهِۦ فَيَنسَخُ ٱللَّهُ مَا يُلۡقِی ٱلشَّيۡطَٰنُ ثُمَّ يُحۡكِمُ ٱللَّهُ ءَايَٰتِهِۦۗ وَٱللَّهُ عَلِيمٌ حَكِيمٌۭ",
+      "omittedInBase": false,
+      "translation": "We never sent a messenger before you, or a prophet, but when he had a desire Satan interfered in his wishes. But Allah nullifies what Satan interjects, and Allah affirms His revelations. Allah is Omniscient and Wise."
+    },
+    {
+      "osisId": "S022.22.53",
+      "chapter": 22,
+      "number": 53,
+      "original": "لِّيَجۡعَلَ مَا يُلۡقِی ٱلشَّيۡطَٰنُ فِتۡنَةًۭ لِّلَّذِينَ فِی قُلُوبِهِم مَّرَضٌۭ وَٱلۡقَاسِيَةِ قُلُوبُهُمۡۗ وَإِنَّ ٱلظَّٰلِمِينَ لَفِی شِقَاقٍۭ بَعِيدٍۢ",
+      "omittedInBase": false,
+      "translation": "In order to make Satan’s suggestions a trial for those whose hearts are diseased, and those whose hearts are hardened. The wrongdoers are in profound discord."
+    },
+    {
+      "osisId": "S022.22.54",
+      "chapter": 22,
+      "number": 54,
+      "original": "وَلِيَعۡلَمَ ٱلَّذِينَ أُوتُوا۟ ٱلۡعِلۡمَ أَنَّهُ ٱلۡحَقُّ مِن رَّبِّكَ فَيُؤۡمِنُوا۟ بِهِۦ فَتُخۡبِتَ لَهُۥ قُلُوبُهُمۡۗ وَإِنَّ ٱللَّهَ لَهَادِ ٱلَّذِينَ ءَامَنُوٓا۟ إِلَىٰ صِرَٰطٍۢ مُّسۡتَقِيمٍۢ",
+      "omittedInBase": false,
+      "translation": "And so that those endowed with knowledge may know that it is the truth from your Lord, and so believe in it, and their hearts soften to it. Allah guides those who believe to a straight path."
+    },
+    {
+      "osisId": "S022.22.55",
+      "chapter": 22,
+      "number": 55,
+      "original": "وَلَا يَزَالُ ٱلَّذِينَ كَفَرُوا۟ فِی مِرۡيَةٍۢ مِّنۡهُ حَتَّىٰ تَأۡتِيَهُمُ ٱلسَّاعَةُ بَغۡتَةً أَوۡ يَأۡتِيَهُمۡ عَذَابُ يَوۡمٍ عَقِيمٍ",
+      "omittedInBase": false,
+      "translation": "Those who disbelieve will continue to be hesitant about it, until the Hour comes upon them suddenly, or there comes to them the torment of a desolate Day."
+    },
+    {
+      "osisId": "S022.22.56",
+      "chapter": 22,
+      "number": 56,
+      "original": "ٱلۡمُلۡكُ يَوۡمَئِذٍۢ لِّلَّهِ يَحۡكُمُ بَيۡنَهُمۡۚ فَٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ فِی جَنَّٰتِ ٱلنَّعِيمِ",
+      "omittedInBase": false,
+      "translation": "Sovereignty on that Day belongs to Allah; He will judge between them. Those who believe and do good deeds will be in the Gardens of Bliss."
+    },
+    {
+      "osisId": "S022.22.57",
+      "chapter": 22,
+      "number": 57,
+      "original": "وَٱلَّذِينَ كَفَرُوا۟ وَكَذَّبُوا۟ بِـَٔايَٰتِنَا فَأُو۟لَٰٓئِكَ لَهُمۡ عَذَابٌۭ مُّهِينٌۭ",
+      "omittedInBase": false,
+      "translation": "But those who disbelieve and reject Our revelations—these will have a humiliating punishment."
+    },
+    {
+      "osisId": "S022.22.58",
+      "chapter": 22,
+      "number": 58,
+      "original": "وَٱلَّذِينَ هَاجَرُوا۟ فِی سَبِيلِ ٱللَّهِ ثُمَّ قُتِلُوٓا۟ أَوۡ مَاتُوا۟ لَيَرۡزُقَنَّهُمُ ٱللَّهُ رِزۡقًا حَسَنًۭاۚ وَإِنَّ ٱللَّهَ لَهُوَ خَيۡرُ ٱلرَّٰزِقِينَ",
+      "omittedInBase": false,
+      "translation": "Those who emigrate in Allah’s cause, then get killed, or die, Allah will provide them with fine provisions. Allah is the Best of providers."
+    },
+    {
+      "osisId": "S022.22.59",
+      "chapter": 22,
+      "number": 59,
+      "original": "لَيُدۡخِلَنَّهُم مُّدۡخَلًۭا يَرۡضَوۡنَهُۥۗ وَإِنَّ ٱللَّهَ لَعَلِيمٌ حَلِيمٌۭ",
+      "omittedInBase": false,
+      "translation": "He will admit them an admittance that will please them. Allah is Knowing and Clement."
+    },
+    {
+      "osisId": "S022.22.60",
+      "chapter": 22,
+      "number": 60,
+      "original": "ذَٰلِكَ وَمَنۡ عَاقَبَ بِمِثۡلِ مَا عُوقِبَ بِهِۦ ثُمَّ بُغِیَ عَلَيۡهِ لَيَنصُرَنَّهُ ٱللَّهُۗ إِنَّ ٱللَّهَ لَعَفُوٌّ غَفُورٌۭ",
+      "omittedInBase": false,
+      "translation": "That is so! Whoever retaliates similarly to the affliction he was made to suffer, and then he is wronged again, Allah will definitely assist him. Allah is Pardoning and Forgiving."
+    },
+    {
+      "osisId": "S022.22.61",
+      "chapter": 22,
+      "number": 61,
+      "original": "ذَٰلِكَ بِأَنَّ ٱللَّهَ يُولِجُ ٱلَّيۡلَ فِی ٱلنَّهَارِ وَيُولِجُ ٱلنَّهَارَ فِی ٱلَّيۡلِ وَأَنَّ ٱللَّهَ سَمِيعٌۢ بَصِيرٌۭ",
+      "omittedInBase": false,
+      "translation": "That is because Allah merges the night into the day, and He merges the day into the night, and because Allah is Hearing and Seeing."
+    },
+    {
+      "osisId": "S022.22.62",
+      "chapter": 22,
+      "number": 62,
+      "original": "ذَٰلِكَ بِأَنَّ ٱللَّهَ هُوَ ٱلۡحَقُّ وَأَنَّ مَا يَدۡعُونَ مِن دُونِهِۦ هُوَ ٱلۡبَٰطِلُ وَأَنَّ ٱللَّهَ هُوَ ٱلۡعَلِیُّ ٱلۡكَبِيرُ",
+      "omittedInBase": false,
+      "translation": "That is because Allah is the Reality, and what they invoke besides Him is vanity, and because Allah is the Sublime, the Grand."
+    },
+    {
+      "osisId": "S022.22.63",
+      "chapter": 22,
+      "number": 63,
+      "original": "أَلَمۡ تَرَ أَنَّ ٱللَّهَ أَنزَلَ مِنَ ٱلسَّمَآءِ مَآءًۭ فَتُصۡبِحُ ٱلۡأَرۡضُ مُخۡضَرَّةًۗ إِنَّ ٱللَّهَ لَطِيفٌ خَبِيرٌۭ",
+      "omittedInBase": false,
+      "translation": "Do you not see that Allah sends down water from the sky, and the land becomes green? Allah is Kind and Aware."
+    },
+    {
+      "osisId": "S022.22.64",
+      "chapter": 22,
+      "number": 64,
+      "original": "لَّهُۥ مَا فِی ٱلسَّمَٰوَٰتِ وَمَا فِی ٱلۡأَرۡضِۗ وَإِنَّ ٱللَّهَ لَهُوَ ٱلۡغَنِیُّ ٱلۡحَمِيدُ",
+      "omittedInBase": false,
+      "translation": "To Him belongs everything in the heavens and everything on earth. Allah is the Rich, the Praised."
+    },
+    {
+      "osisId": "S022.22.65",
+      "chapter": 22,
+      "number": 65,
+      "original": "أَلَمۡ تَرَ أَنَّ ٱللَّهَ سَخَّرَ لَكُم مَّا فِی ٱلۡأَرۡضِ وَٱلۡفُلۡكَ تَجۡرِی فِی ٱلۡبَحۡرِ بِأَمۡرِهِۦ وَيُمۡسِكُ ٱلسَّمَآءَ أَن تَقَعَ عَلَى ٱلۡأَرۡضِ إِلَّا بِإِذۡنِهِۦٓۗ إِنَّ ٱللَّهَ بِٱلنَّاسِ لَرَءُوفٌۭ رَّحِيمٌۭ",
+      "omittedInBase": false,
+      "translation": "Do you not see that Allah made everything on earth subservient to you? How the ships sail at sea by His command? That He holds up the sky lest it falls on earth—except by His permission? Allah is Gracious towards the people, Most Merciful."
+    },
+    {
+      "osisId": "S022.22.66",
+      "chapter": 22,
+      "number": 66,
+      "original": "وَهُوَ ٱلَّذِیٓ أَحۡيَاكُمۡ ثُمَّ يُمِيتُكُمۡ ثُمَّ يُحۡيِيكُمۡۗ إِنَّ ٱلۡإِنسَٰنَ لَكَفُورٌۭ",
+      "omittedInBase": false,
+      "translation": "And it is He who gives you life, then makes you die, then revives you. The human being is unappreciative."
+    },
+    {
+      "osisId": "S022.22.67",
+      "chapter": 22,
+      "number": 67,
+      "original": "لِّكُلِّ أُمَّةٍۢ جَعَلۡنَا مَنسَكًا هُمۡ نَاسِكُوهُۖ فَلَا يُنَٰزِعُنَّكَ فِی ٱلۡأَمۡرِۚ وَٱدۡعُ إِلَىٰ رَبِّكَۖ إِنَّكَ لَعَلَىٰ هُدًۭى مُّسۡتَقِيمٍۢ",
+      "omittedInBase": false,
+      "translation": "For every congregation We have appointed acts of devotion, which they observe. So do not let them dispute with you in this matter. And invite to your Lord; you are upon a straight guidance."
+    },
+    {
+      "osisId": "S022.22.68",
+      "chapter": 22,
+      "number": 68,
+      "original": "وَإِن جَٰدَلُوكَ فَقُلِ ٱللَّهُ أَعۡلَمُ بِمَا تَعۡمَلُونَ",
+      "omittedInBase": false,
+      "translation": "But if they dispute with you, say, “Allah is fully aware of what you do.”"
+    },
+    {
+      "osisId": "S022.22.69",
+      "chapter": 22,
+      "number": 69,
+      "original": "ٱللَّهُ يَحۡكُمُ بَيۡنَكُمۡ يَوۡمَ ٱلۡقِيَٰمَةِ فِيمَا كُنتُمۡ فِيهِ تَخۡتَلِفُونَ",
+      "omittedInBase": false,
+      "translation": "Allah will judge between you on the Day of Resurrection regarding what you disagree about."
+    },
+    {
+      "osisId": "S022.22.70",
+      "chapter": 22,
+      "number": 70,
+      "original": "أَلَمۡ تَعۡلَمۡ أَنَّ ٱللَّهَ يَعۡلَمُ مَا فِی ٱلسَّمَآءِ وَٱلۡأَرۡضِۗ إِنَّ ذَٰلِكَ فِی كِتَٰبٍۗ إِنَّ ذَٰلِكَ عَلَى ٱللَّهِ يَسِيرٌۭ",
+      "omittedInBase": false,
+      "translation": "Do you not know that Allah knows everything in the heavens and the earth? This is in a book. That is easy for Allah."
+    },
+    {
+      "osisId": "S022.22.71",
+      "chapter": 22,
+      "number": 71,
+      "original": "وَيَعۡبُدُونَ مِن دُونِ ٱللَّهِ مَا لَمۡ يُنَزِّلۡ بِهِۦ سُلۡطَٰنًۭا وَمَا لَيۡسَ لَهُم بِهِۦ عِلۡمٌۭۗ وَمَا لِلظَّٰلِمِينَ مِن نَّصِيرٍۢ",
+      "omittedInBase": false,
+      "translation": "Yet they worship, besides Allah, things for which He sent down no warrant, and what they have no knowledge of. There is no savior for the transgressors."
+    },
+    {
+      "osisId": "S022.22.72",
+      "chapter": 22,
+      "number": 72,
+      "original": "وَإِذَا تُتۡلَىٰ عَلَيۡهِمۡ ءَايَٰتُنَا بَيِّنَٰتٍۢ تَعۡرِفُ فِی وُجُوهِ ٱلَّذِينَ كَفَرُوا۟ ٱلۡمُنكَرَۖ يَكَادُونَ يَسۡطُونَ بِٱلَّذِينَ يَتۡلُونَ عَلَيۡهِمۡ ءَايَٰتِنَاۗ قُلۡ أَفَأُنَبِّئُكُم بِشَرٍّ مِّن ذَٰلِكُمُۗ ٱلنَّارُ وَعَدَهَا ٱللَّهُ ٱلَّذِينَ كَفَرُوا۟ۖ وَبِئۡسَ ٱلۡمَصِيرُ",
+      "omittedInBase": false,
+      "translation": "And when Our clear Verses are recited to them, you will recognize disgust on the faces of those who disbelieve. They nearly assault those who recite to them Our Verses. Say, “Shall I inform you of something worse than that? The Fire! Allah has promised it to those who disbelieve. And what a wretched outcome!”"
+    },
+    {
+      "osisId": "S022.22.73",
+      "chapter": 22,
+      "number": 73,
+      "original": "يَٰٓأَيُّهَا ٱلنَّاسُ ضُرِبَ مَثَلٌۭ فَٱسۡتَمِعُوا۟ لَهُۥٓۚ إِنَّ ٱلَّذِينَ تَدۡعُونَ مِن دُونِ ٱللَّهِ لَن يَخۡلُقُوا۟ ذُبَابًۭا وَلَوِ ٱجۡتَمَعُوا۟ لَهُۥۖ وَإِن يَسۡلُبۡهُمُ ٱلذُّبَابُ شَيۡـًۭٔا لَّا يَسۡتَنقِذُوهُ مِنۡهُۚ ضَعُفَ ٱلطَّالِبُ وَٱلۡمَطۡلُوبُ",
+      "omittedInBase": false,
+      "translation": "O people! A parable is presented, so listen to it: Those you invoke besides Allah will never create a fly, even if they banded together for that purpose. And if the fly steals anything from them, they cannot recover it from it. Weak are the pursuer and the pursued."
+    },
+    {
+      "osisId": "S022.22.74",
+      "chapter": 22,
+      "number": 74,
+      "original": "مَا قَدَرُوا۟ ٱللَّهَ حَقَّ قَدۡرِهِۦٓۗ إِنَّ ٱللَّهَ لَقَوِیٌّ عَزِيزٌ",
+      "omittedInBase": false,
+      "translation": "They do not value Allah as He should be valued. Allah is Strong and Powerful."
+    },
+    {
+      "osisId": "S022.22.75",
+      "chapter": 22,
+      "number": 75,
+      "original": "ٱللَّهُ يَصۡطَفِی مِنَ ٱلۡمَلَٰٓئِكَةِ رُسُلًۭا وَمِنَ ٱلنَّاسِۗ إِنَّ ٱللَّهَ سَمِيعٌۢ بَصِيرٌۭ",
+      "omittedInBase": false,
+      "translation": "Allah chooses messengers from among the angels, and from among the people. Allah is Hearing and Seeing."
+    },
+    {
+      "osisId": "S022.22.76",
+      "chapter": 22,
+      "number": 76,
+      "original": "يَعۡلَمُ مَا بَيۡنَ أَيۡدِيهِمۡ وَمَا خَلۡفَهُمۡۗ وَإِلَى ٱللَّهِ تُرۡجَعُ ٱلۡأُمُورُ",
+      "omittedInBase": false,
+      "translation": "He knows what is before them, and what is behind them. To Allah all matters are referred."
+    },
+    {
+      "osisId": "S022.22.77",
+      "chapter": 22,
+      "number": 77,
+      "original": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱرۡكَعُوا۟ وَٱسۡجُدُوا۟ وَٱعۡبُدُوا۟ رَبَّكُمۡ وَٱفۡعَلُوا۟ ٱلۡخَيۡرَ لَعَلَّكُمۡ تُفۡلِحُونَ",
+      "omittedInBase": false,
+      "translation": "O you who believe! Kneel, and prostrate, and worship your Lord, and do good deeds, so that you may succeed."
+    },
+    {
+      "osisId": "S022.22.78",
+      "chapter": 22,
+      "number": 78,
+      "original": "وَجَٰهِدُوا۟ فِی ٱللَّهِ حَقَّ جِهَادِهِۦۚ هُوَ ٱجۡتَبَىٰكُمۡ وَمَا جَعَلَ عَلَيۡكُمۡ فِی ٱلدِّينِ مِنۡ حَرَجٍۢۚ مِّلَّةَ أَبِيكُمۡ إِبۡرَٰهِيمَۚ هُوَ سَمَّىٰكُمُ ٱلۡمُسۡلِمِينَ مِن قَبۡلُ وَفِی هَٰذَا لِيَكُونَ ٱلرَّسُولُ شَهِيدًا عَلَيۡكُمۡ وَتَكُونُوا۟ شُهَدَآءَ عَلَى ٱلنَّاسِۖ فَأَقِيمُوا۟ ٱلصَّلَوٰةَ وَءَاتُوا۟ ٱلزَّكَوٰةَ وَٱعۡتَصِمُوا۟ بِٱللَّهِ هُوَ مَوۡلَىٰكُمۡۖ فَنِعۡمَ ٱلۡمَوۡلَىٰ وَنِعۡمَ ٱلنَّصِيرُ",
+      "omittedInBase": false,
+      "translation": "And strive for Allah, with the striving due to Him. He has chosen you, and has not burdened you in religion—the faith of your father Abraham. It is he who named you Muslims before, and in this. So that the Messenger may be a witness over you, and you may be witnesses over the people. So pray regularly, and give regular charity, and cleave to Allah. He is your Protector. What an excellent Protector, and what an excellent Helper."
+    }
+  ]
+}

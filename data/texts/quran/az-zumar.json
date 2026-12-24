@@ -1,0 +1,609 @@
+{
+  "osis": "S039",
+  "slug": "az-zumar",
+  "title": "Az-Zumar",
+  "abbreviation": "S039",
+  "sortOrder": 39,
+  "verses": [
+    {
+      "osisId": "S039.39.1",
+      "chapter": 39,
+      "number": 1,
+      "original": "تَنزِيلُ ٱلۡكِتَٰبِ مِنَ ٱللَّهِ ٱلۡعَزِيزِ ٱلۡحَكِيمِ",
+      "omittedInBase": false,
+      "translation": "The revelation of the Book is from Allah, the Mighty and Wise."
+    },
+    {
+      "osisId": "S039.39.2",
+      "chapter": 39,
+      "number": 2,
+      "original": "إِنَّآ أَنزَلۡنَآ إِلَيۡكَ ٱلۡكِتَٰبَ بِٱلۡحَقِّ فَٱعۡبُدِ ٱللَّهَ مُخۡلِصًۭا لَّهُ ٱلدِّينَ",
+      "omittedInBase": false,
+      "translation": "We sent down to you the Book with the truth, so serve Allah, devoting your religion to Him."
+    },
+    {
+      "osisId": "S039.39.3",
+      "chapter": 39,
+      "number": 3,
+      "original": "أَلَا لِلَّهِ ٱلدِّينُ ٱلۡخَالِصُۚ وَٱلَّذِينَ ٱتَّخَذُوا۟ مِن دُونِهِۦٓ أَوۡلِيَآءَ مَا نَعۡبُدُهُمۡ إِلَّا لِيُقَرِّبُونَآ إِلَى ٱللَّهِ زُلۡفَىٰۤ إِنَّ ٱللَّهَ يَحۡكُمُ بَيۡنَهُمۡ فِی مَا هُمۡ فِيهِ يَخۡتَلِفُونَۗ إِنَّ ٱللَّهَ لَا يَهۡدِی مَنۡ هُوَ كَٰذِبٌۭ كَفَّارٌۭ",
+      "omittedInBase": false,
+      "translation": "Is not to Allah that sincere faith is due? As for those who take guardians besides Him, “We only worship them that they may bring us nearer to Allah.” Allah will judge between them regarding their differences. Allah does not guide the lying blasphemer."
+    },
+    {
+      "osisId": "S039.39.4",
+      "chapter": 39,
+      "number": 4,
+      "original": "لَّوۡ أَرَادَ ٱللَّهُ أَن يَتَّخِذَ وَلَدًۭا لَّٱصۡطَفَىٰ مِمَّا يَخۡلُقُ مَا يَشَآءُۚ سُبۡحَٰنَهُۥۖ هُوَ ٱللَّهُ ٱلۡوَٰحِدُ ٱلۡقَهَّارُ",
+      "omittedInBase": false,
+      "translation": "If Allah wanted to have a son, He could have selected from His creation at will. Glory be to Him. He is Allah, the One, the Prevailing."
+    },
+    {
+      "osisId": "S039.39.5",
+      "chapter": 39,
+      "number": 5,
+      "original": "خَلَقَ ٱلسَّمَٰوَٰتِ وَٱلۡأَرۡضَ بِٱلۡحَقِّۖ يُكَوِّرُ ٱلَّيۡلَ عَلَى ٱلنَّهَارِ وَيُكَوِّرُ ٱلنَّهَارَ عَلَى ٱلَّيۡلِۖ وَسَخَّرَ ٱلشَّمۡسَ وَٱلۡقَمَرَۖ كُلٌّۭ يَجۡرِی لِأَجَلٍۢ مُّسَمًّىۗ أَلَا هُوَ ٱلۡعَزِيزُ ٱلۡغَفَّٰرُ",
+      "omittedInBase": false,
+      "translation": "He created the heavens and the earth with reason. He wraps the night around the day, and He wraps the day around the night. And He regulates the sun and the moon, each running along a specific course. He is indeed the Almighty, the Forgiver."
+    },
+    {
+      "osisId": "S039.39.6",
+      "chapter": 39,
+      "number": 6,
+      "original": "خَلَقَكُم مِّن نَّفۡسٍۢ وَٰحِدَةٍۢ ثُمَّ جَعَلَ مِنۡهَا زَوۡجَهَا وَأَنزَلَ لَكُم مِّنَ ٱلۡأَنۡعَٰمِ ثَمَٰنِيَةَ أَزۡوَٰجٍۢۚ يَخۡلُقُكُمۡ فِی بُطُونِ أُمَّهَٰتِكُمۡ خَلۡقًۭا مِّنۢ بَعۡدِ خَلۡقٍۢ فِی ظُلُمَٰتٍۢ ثَلَٰثٍۢۚ ذَٰلِكُمُ ٱللَّهُ رَبُّكُمۡ لَهُ ٱلۡمُلۡكُۖ لَآ إِلَٰهَ إِلَّا هُوَۖ فَأَنَّىٰ تُصۡرَفُونَ",
+      "omittedInBase": false,
+      "translation": "He created you from one person, then made from it its mate, and brought down livestock for you—eight kinds in pairs. He creates you in the wombs of your mothers, in successive formations, in a triple darkness. Such is Allah, your Lord. His is the kingdom. There is no god but He. So what made you deviate?"
+    },
+    {
+      "osisId": "S039.39.7",
+      "chapter": 39,
+      "number": 7,
+      "original": "إِن تَكۡفُرُوا۟ فَإِنَّ ٱللَّهَ غَنِیٌّ عَنكُمۡۖ وَلَا يَرۡضَىٰ لِعِبَادِهِ ٱلۡكُفۡرَۖ وَإِن تَشۡكُرُوا۟ يَرۡضَهُ لَكُمۡۗ وَلَا تَزِرُ وَازِرَةٌۭ وِزۡرَ أُخۡرَىٰۗ ثُمَّ إِلَىٰ رَبِّكُم مَّرۡجِعُكُمۡ فَيُنَبِّئُكُم بِمَا كُنتُمۡ تَعۡمَلُونَۖ إِنَّهُۥ عَلِيمٌۢ بِذَاتِ ٱلصُّدُورِ",
+      "omittedInBase": false,
+      "translation": "If you disbelieve, Allah is Independent of you, yet He does not approve ingratitude on the part of His servants. And if you are thankful, He will approve that in you. No bearer of burden can bear the burden of another. Then to your Lord is your return; and He will inform you of what you used to do. He is aware of what the hearts contain."
+    },
+    {
+      "osisId": "S039.39.8",
+      "chapter": 39,
+      "number": 8,
+      "original": "وَإِذَا مَسَّ ٱلۡإِنسَٰنَ ضُرٌّۭ دَعَا رَبَّهُۥ مُنِيبًا إِلَيۡهِ ثُمَّ إِذَا خَوَّلَهُۥ نِعۡمَةًۭ مِّنۡهُ نَسِیَ مَا كَانَ يَدۡعُوٓا۟ إِلَيۡهِ مِن قَبۡلُ وَجَعَلَ لِلَّهِ أَندَادًۭا لِّيُضِلَّ عَن سَبِيلِهِۦۚ قُلۡ تَمَتَّعۡ بِكُفۡرِكَ قَلِيلًاۖ إِنَّكَ مِنۡ أَصۡحَٰبِ ٱلنَّارِ",
+      "omittedInBase": false,
+      "translation": "When some adversity touches the human being, he prays to his Lord, repenting to Him. But then, when He confers on him a grace of His, he forgets what he was praying for before, and he attributes rivals to Allah, in order to lead astray from His way. Say, “Enjoy your disbelief for a little while; you will be among the inmates of the Fire.”"
+    },
+    {
+      "osisId": "S039.39.9",
+      "chapter": 39,
+      "number": 9,
+      "original": "أَمَّنۡ هُوَ قَٰنِتٌ ءَانَآءَ ٱلَّيۡلِ سَاجِدًۭا وَقَآئِمًۭا يَحۡذَرُ ٱلۡٴَاخِرَةَ وَيَرۡجُوا۟ رَحۡمَةَ رَبِّهِۦۗ قُلۡ هَلۡ يَسۡتَوِی ٱلَّذِينَ يَعۡلَمُونَ وَٱلَّذِينَ لَا يَعۡلَمُونَۗ إِنَّمَا يَتَذَكَّرُ أُو۟لُوا۟ ٱلۡأَلۡبَٰبِ",
+      "omittedInBase": false,
+      "translation": "Is he who worships devoutly during the watches of the night, prostrating himself and standing up, mindful of the Hereafter, and placing his hope in the mercy of his Lord? Say, “Are those who know and those who do not know equal?” Only those possessed of reason will remember."
+    },
+    {
+      "osisId": "S039.39.10",
+      "chapter": 39,
+      "number": 10,
+      "original": "قُلۡ يَٰعِبَادِ ٱلَّذِينَ ءَامَنُوا۟ ٱتَّقُوا۟ رَبَّكُمۡۚ لِلَّذِينَ أَحۡسَنُوا۟ فِی هَٰذِهِ ٱلدُّنۡيَا حَسَنَةٌۭۗ وَأَرۡضُ ٱللَّهِ وَٰسِعَةٌۗ إِنَّمَا يُوَفَّى ٱلصَّٰبِرُونَ أَجۡرَهُم بِغَيۡرِ حِسَابٍۢ",
+      "omittedInBase": false,
+      "translation": "Say, “O My devotees who have believed, keep your duty to your Lord. For those who do good in this world, is goodness. And Allah’s earth is vast. The steadfast will be paid their wages in full, without reckoning.”"
+    },
+    {
+      "osisId": "S039.39.11",
+      "chapter": 39,
+      "number": 11,
+      "original": "قُلۡ إِنِّیٓ أُمِرۡتُ أَنۡ أَعۡبُدَ ٱللَّهَ مُخۡلِصًۭا لَّهُ ٱلدِّينَ",
+      "omittedInBase": false,
+      "translation": "Say, “I was commanded to serve Allah, devoting my religion exclusively to Him."
+    },
+    {
+      "osisId": "S039.39.12",
+      "chapter": 39,
+      "number": 12,
+      "original": "وَأُمِرۡتُ لِأَنۡ أَكُونَ أَوَّلَ ٱلۡمُسۡلِمِينَ",
+      "omittedInBase": false,
+      "translation": "And I was commanded to be the first of those who submit.”"
+    },
+    {
+      "osisId": "S039.39.13",
+      "chapter": 39,
+      "number": 13,
+      "original": "قُلۡ إِنِّیٓ أَخَافُ إِنۡ عَصَيۡتُ رَبِّی عَذَابَ يَوۡمٍ عَظِيمٍۢ",
+      "omittedInBase": false,
+      "translation": "Say, “I fear, if I disobeyed my Lord, the punishment of a horrendous Day.”"
+    },
+    {
+      "osisId": "S039.39.14",
+      "chapter": 39,
+      "number": 14,
+      "original": "قُلِ ٱللَّهَ أَعۡبُدُ مُخۡلِصًۭا لَّهُۥ دِينِی",
+      "omittedInBase": false,
+      "translation": "Say, “It is Allah I worship, sincere in my faith in Him.”"
+    },
+    {
+      "osisId": "S039.39.15",
+      "chapter": 39,
+      "number": 15,
+      "original": "فَٱعۡبُدُوا۟ مَا شِئۡتُم مِّن دُونِهِۦۗ قُلۡ إِنَّ ٱلۡخَٰسِرِينَ ٱلَّذِينَ خَسِرُوٓا۟ أَنفُسَهُمۡ وَأَهۡلِيهِمۡ يَوۡمَ ٱلۡقِيَٰمَةِۗ أَلَا ذَٰلِكَ هُوَ ٱلۡخُسۡرَانُ ٱلۡمُبِينُ",
+      "omittedInBase": false,
+      "translation": "“But you can worship whatever you wish besides Him.” Say, “The losers are those who lose their souls and their people on the Day of Resurrection.” That is indeed the obvious loss."
+    },
+    {
+      "osisId": "S039.39.16",
+      "chapter": 39,
+      "number": 16,
+      "original": "لَهُم مِّن فَوۡقِهِمۡ ظُلَلٌۭ مِّنَ ٱلنَّارِ وَمِن تَحۡتِهِمۡ ظُلَلٌۭۚ ذَٰلِكَ يُخَوِّفُ ٱللَّهُ بِهِۦ عِبَادَهُۥۖ يَٰعِبَادِ فَٱتَّقُونِ",
+      "omittedInBase": false,
+      "translation": "They will have layers of Fire above them, and layers beneath them. That is how Allah strikes fear into His servants—“O My servants! Beware of Me!”"
+    },
+    {
+      "osisId": "S039.39.17",
+      "chapter": 39,
+      "number": 17,
+      "original": "وَٱلَّذِينَ ٱجۡتَنَبُوا۟ ٱلطَّٰغُوتَ أَن يَعۡبُدُوهَا وَأَنَابُوٓا۟ إِلَى ٱللَّهِ لَهُمُ ٱلۡبُشۡرَىٰۖ فَبَشِّرۡ عِبَادِ",
+      "omittedInBase": false,
+      "translation": "As for those who avoid the worship of idols, and devote themselves to Allah—theirs is the good news. So give good news to My servants."
+    },
+    {
+      "osisId": "S039.39.18",
+      "chapter": 39,
+      "number": 18,
+      "original": "ٱلَّذِينَ يَسۡتَمِعُونَ ٱلۡقَوۡلَ فَيَتَّبِعُونَ أَحۡسَنَهُۥٓۚ أُو۟لَٰٓئِكَ ٱلَّذِينَ هَدَىٰهُمُ ٱللَّهُ وَأُو۟لَٰٓئِكَ هُمۡ أُو۟لُوا۟ ٱلۡأَلۡبَٰبِ",
+      "omittedInBase": false,
+      "translation": "Those who listen to the Word, and follow the best of it. These are they whom Allah has guided. These are they who possess intellect."
+    },
+    {
+      "osisId": "S039.39.19",
+      "chapter": 39,
+      "number": 19,
+      "original": "أَفَمَنۡ حَقَّ عَلَيۡهِ كَلِمَةُ ٱلۡعَذَابِ أَفَأَنتَ تُنقِذُ مَن فِی ٱلنَّارِ",
+      "omittedInBase": false,
+      "translation": "What about someone who has deserved the sentence of punishment? Is it you who can save those in the Fire?"
+    },
+    {
+      "osisId": "S039.39.20",
+      "chapter": 39,
+      "number": 20,
+      "original": "لَٰكِنِ ٱلَّذِينَ ٱتَّقَوۡا۟ رَبَّهُمۡ لَهُمۡ غُرَفٌۭ مِّن فَوۡقِهَا غُرَفٌۭ مَّبۡنِيَّةٌۭ تَجۡرِی مِن تَحۡتِهَا ٱلۡأَنۡهَٰرُۖ وَعۡدَ ٱللَّهِۖ لَا يُخۡلِفُ ٱللَّهُ ٱلۡمِيعَادَ",
+      "omittedInBase": false,
+      "translation": "But those who fear their Lord will have mansions upon mansions, built high, with streams flowing beneath them. The promise of Allah; and Allah never breaks a promise."
+    },
+    {
+      "osisId": "S039.39.21",
+      "chapter": 39,
+      "number": 21,
+      "original": "أَلَمۡ تَرَ أَنَّ ٱللَّهَ أَنزَلَ مِنَ ٱلسَّمَآءِ مَآءًۭ فَسَلَكَهُۥ يَنَٰبِيعَ فِی ٱلۡأَرۡضِ ثُمَّ يُخۡرِجُ بِهِۦ زَرۡعًۭا مُّخۡتَلِفًا أَلۡوَٰنُهُۥ ثُمَّ يَهِيجُ فَتَرَىٰهُ مُصۡفَرًّۭا ثُمَّ يَجۡعَلُهُۥ حُطَٰمًاۚ إِنَّ فِی ذَٰلِكَ لَذِكۡرَىٰ لِأُو۟لِی ٱلۡأَلۡبَٰبِ",
+      "omittedInBase": false,
+      "translation": "Have you not considered how Allah sends down water from the sky, then He makes it flow into underground wells, then He produces with it plants of various colors, then they wither and you see them yellowing, then He turns them into debris? Surely in this is a reminder for those with understanding."
+    },
+    {
+      "osisId": "S039.39.22",
+      "chapter": 39,
+      "number": 22,
+      "original": "أَفَمَن شَرَحَ ٱللَّهُ صَدۡرَهُۥ لِلۡإِسۡلَٰمِ فَهُوَ عَلَىٰ نُورٍۢ مِّن رَّبِّهِۦ فَوَيۡلٌۭ لِّلۡقَٰسِيَةِ قُلُوبُهُم مِّن ذِكۡرِ ٱللَّهِۚ أُو۟لَٰٓئِكَ فِی ضَلَٰلٍۢ مُّبِينٍ",
+      "omittedInBase": false,
+      "translation": "What about someone whose heart Allah has opened to Islam, so that he follows a light from his Lord? Woe to those whose hearts are hardened against the mention of Allah. Those are in manifest error."
+    },
+    {
+      "osisId": "S039.39.23",
+      "chapter": 39,
+      "number": 23,
+      "original": "ٱللَّهُ نَزَّلَ أَحۡسَنَ ٱلۡحَدِيثِ كِتَٰبًۭا مُّتَشَٰبِهًۭا مَّثَانِیَ تَقۡشَعِرُّ مِنۡهُ جُلُودُ ٱلَّذِينَ يَخۡشَوۡنَ رَبَّهُمۡ ثُمَّ تَلِينُ جُلُودُهُمۡ وَقُلُوبُهُمۡ إِلَىٰ ذِكۡرِ ٱللَّهِۚ ذَٰلِكَ هُدَى ٱللَّهِ يَهۡدِی بِهِۦ مَن يَشَآءُۚ وَمَن يُضۡلِلِ ٱللَّهُ فَمَا لَهُۥ مِنۡ هَادٍ",
+      "omittedInBase": false,
+      "translation": "Allah has sent down the best of narrations: A Scripture consistent and paired. The skins of those who reverence their Lord shiver from it, then their skins and their hearts soften up to the remembrance of Allah. Such is Allah’s guidance; He guides with it whomever He wills. But whomever Allah leaves astray, for him there is no guide."
+    },
+    {
+      "osisId": "S039.39.24",
+      "chapter": 39,
+      "number": 24,
+      "original": "أَفَمَن يَتَّقِی بِوَجۡهِهِۦ سُوٓءَ ٱلۡعَذَابِ يَوۡمَ ٱلۡقِيَٰمَةِۗ وَقِيلَ لِلظَّٰلِمِينَ ذُوقُوا۟ مَا كُنتُمۡ تَكۡسِبُونَ",
+      "omittedInBase": false,
+      "translation": "What about someone who covers his face against the terrible misery of the Day of Resurrection? To the evildoers it will be said, “Taste what you used to earn.”"
+    },
+    {
+      "osisId": "S039.39.25",
+      "chapter": 39,
+      "number": 25,
+      "original": "كَذَّبَ ٱلَّذِينَ مِن قَبۡلِهِمۡ فَأَتَىٰهُمُ ٱلۡعَذَابُ مِنۡ حَيۡثُ لَا يَشۡعُرُونَ",
+      "omittedInBase": false,
+      "translation": "Those before them also denied the truth, so the penalty came upon them from where they did not perceive."
+    },
+    {
+      "osisId": "S039.39.26",
+      "chapter": 39,
+      "number": 26,
+      "original": "فَأَذَاقَهُمُ ٱللَّهُ ٱلۡخِزۡىَ فِی ٱلۡحَيَوٰةِ ٱلدُّنۡيَاۖ وَلَعَذَابُ ٱلۡٴَاخِرَةِ أَكۡبَرُۖ لَوۡ كَانُوا۟ يَعۡلَمُونَ",
+      "omittedInBase": false,
+      "translation": "Allah made them taste disgrace in the present life, but the punishment of the Hereafter is worse, if they only knew."
+    },
+    {
+      "osisId": "S039.39.27",
+      "chapter": 39,
+      "number": 27,
+      "original": "وَلَقَدۡ ضَرَبۡنَا لِلنَّاسِ فِی هَٰذَا ٱلۡقُرۡءَانِ مِن كُلِّ مَثَلٍۢ لَّعَلَّهُمۡ يَتَذَكَّرُونَ",
+      "omittedInBase": false,
+      "translation": "We have cited in this Quran for mankind every ideal, that they may take heed."
+    },
+    {
+      "osisId": "S039.39.28",
+      "chapter": 39,
+      "number": 28,
+      "original": "قُرۡءَانًا عَرَبِيًّا غَيۡرَ ذِی عِوَجٍۢ لَّعَلَّهُمۡ يَتَّقُونَ",
+      "omittedInBase": false,
+      "translation": "An Arabic Quran, without any defect, so they may become righteous."
+    },
+    {
+      "osisId": "S039.39.29",
+      "chapter": 39,
+      "number": 29,
+      "original": "ضَرَبَ ٱللَّهُ مَثَلًۭا رَّجُلًۭا فِيهِ شُرَكَآءُ مُتَشَٰكِسُونَ وَرَجُلًۭا سَلَمًۭا لِّرَجُلٍ هَلۡ يَسۡتَوِيَانِ مَثَلًاۚ ٱلۡحَمۡدُ لِلَّهِۚ بَلۡ أَكۡثَرُهُمۡ لَا يَعۡلَمُونَ",
+      "omittedInBase": false,
+      "translation": "Allah cites the example of a man shared by partners at odds, and a man belonging exclusively to one man. Are they equal in status? Praise be to Allah, but most of them do not know."
+    },
+    {
+      "osisId": "S039.39.30",
+      "chapter": 39,
+      "number": 30,
+      "original": "إِنَّكَ مَيِّتٌۭ وَإِنَّهُم مَّيِّتُونَ",
+      "omittedInBase": false,
+      "translation": "You will die, and they will die."
+    },
+    {
+      "osisId": "S039.39.31",
+      "chapter": 39,
+      "number": 31,
+      "original": "ثُمَّ إِنَّكُمۡ يَوۡمَ ٱلۡقِيَٰمَةِ عِندَ رَبِّكُمۡ تَخۡتَصِمُونَ",
+      "omittedInBase": false,
+      "translation": "Then, on the Day of Resurrection, you will be quarreling before your Lord."
+    },
+    {
+      "osisId": "S039.39.32",
+      "chapter": 39,
+      "number": 32,
+      "original": "فَمَنۡ أَظۡلَمُ مِمَّن كَذَبَ عَلَى ٱللَّهِ وَكَذَّبَ بِٱلصِّدۡقِ إِذۡ جَآءَهُۥٓۚ أَلَيۡسَ فِی جَهَنَّمَ مَثۡوًۭى لِّلۡكَٰفِرِينَ",
+      "omittedInBase": false,
+      "translation": "Who is more evil than he who lies about Allah, and denies the truth when it has come to him? Is there not in Hell room for the ungrateful?"
+    },
+    {
+      "osisId": "S039.39.33",
+      "chapter": 39,
+      "number": 33,
+      "original": "وَٱلَّذِی جَآءَ بِٱلصِّدۡقِ وَصَدَّقَ بِهِۦٓ أُو۟لَٰٓئِكَ هُمُ ٱلۡمُتَّقُونَ",
+      "omittedInBase": false,
+      "translation": "But he who promotes the truth, and testifies to it—these are the righteous."
+    },
+    {
+      "osisId": "S039.39.34",
+      "chapter": 39,
+      "number": 34,
+      "original": "لَهُم مَّا يَشَآءُونَ عِندَ رَبِّهِمۡۚ ذَٰلِكَ جَزَآءُ ٱلۡمُحۡسِنِينَ",
+      "omittedInBase": false,
+      "translation": "They will have whatever they please with their Lord. Such is the reward for the virtuous."
+    },
+    {
+      "osisId": "S039.39.35",
+      "chapter": 39,
+      "number": 35,
+      "original": "لِيُكَفِّرَ ٱللَّهُ عَنۡهُمۡ أَسۡوَأَ ٱلَّذِی عَمِلُوا۟ وَيَجۡزِيَهُمۡ أَجۡرَهُم بِأَحۡسَنِ ٱلَّذِی كَانُوا۟ يَعۡمَلُونَ",
+      "omittedInBase": false,
+      "translation": "Allah will acquit them of the worst of their deeds, and will reward them according to the best of what they used to do."
+    },
+    {
+      "osisId": "S039.39.36",
+      "chapter": 39,
+      "number": 36,
+      "original": "أَلَيۡسَ ٱللَّهُ بِكَافٍ عَبۡدَهُۥۖ وَيُخَوِّفُونَكَ بِٱلَّذِينَ مِن دُونِهِۦۚ وَمَن يُضۡلِلِ ٱللَّهُ فَمَا لَهُۥ مِنۡ هَادٍۢ",
+      "omittedInBase": false,
+      "translation": "Is Allah not enough for His servant? And they frighten you with those besides Him. Whomever Allah sends astray, for him there is no guide."
+    },
+    {
+      "osisId": "S039.39.37",
+      "chapter": 39,
+      "number": 37,
+      "original": "وَمَن يَهۡدِ ٱللَّهُ فَمَا لَهُۥ مِن مُّضِلٍّۗ أَلَيۡسَ ٱللَّهُ بِعَزِيزٍۢ ذِی ٱنتِقَامٍۢ",
+      "omittedInBase": false,
+      "translation": "And whomever Allah guides, for him there is no misleader. Is Allah not Powerful and Vengeful?"
+    },
+    {
+      "osisId": "S039.39.38",
+      "chapter": 39,
+      "number": 38,
+      "original": "وَلَىِٕن سَأَلۡتَهُم مَّنۡ خَلَقَ ٱلسَّمَٰوَٰتِ وَٱلۡأَرۡضَ لَيَقُولُنَّ ٱللَّهُۚ قُلۡ أَفَرَءَيۡتُم مَّا تَدۡعُونَ مِن دُونِ ٱللَّهِ إِنۡ أَرَادَنِیَ ٱللَّهُ بِضُرٍّ هَلۡ هُنَّ كَٰشِفَٰتُ ضُرِّهِۦٓ أَوۡ أَرَادَنِی بِرَحۡمَةٍ هَلۡ هُنَّ مُمۡسِكَٰتُ رَحۡمَتِهِۦۚ قُلۡ حَسۡبِیَ ٱللَّهُۖ عَلَيۡهِ يَتَوَكَّلُ ٱلۡمُتَوَكِّلُونَ",
+      "omittedInBase": false,
+      "translation": "And if you asked them, “Who created the heavens and the earth?” they would say, “Allah.” Say, “Have you seen those you pray to instead of Allah? If Allah willed any harm for me, can they lift His harm? And if He willed a blessing for me, can they hold back His mercy?” Say, “Allah suffices for me. On Him the reliant rely.”"
+    },
+    {
+      "osisId": "S039.39.39",
+      "chapter": 39,
+      "number": 39,
+      "original": "قُلۡ يَٰقَوۡمِ ٱعۡمَلُوا۟ عَلَىٰ مَكَانَتِكُمۡ إِنِّی عَٰمِلٌۭۖ فَسَوۡفَ تَعۡلَمُونَ",
+      "omittedInBase": false,
+      "translation": "Say, “O my people, work according to your ability; and so will I. Then you will know."
+    },
+    {
+      "osisId": "S039.39.40",
+      "chapter": 39,
+      "number": 40,
+      "original": "مَن يَأۡتِيهِ عَذَابٌۭ يُخۡزِيهِ وَيَحِلُّ عَلَيۡهِ عَذَابٌۭ مُّقِيمٌ",
+      "omittedInBase": false,
+      "translation": "Who will receive a humiliating punishment, and on whom will fall a lasting torment.”"
+    },
+    {
+      "osisId": "S039.39.41",
+      "chapter": 39,
+      "number": 41,
+      "original": "إِنَّآ أَنزَلۡنَا عَلَيۡكَ ٱلۡكِتَٰبَ لِلنَّاسِ بِٱلۡحَقِّۖ فَمَنِ ٱهۡتَدَىٰ فَلِنَفۡسِهِۦۖ وَمَن ضَلَّ فَإِنَّمَا يَضِلُّ عَلَيۡهَاۖ وَمَآ أَنتَ عَلَيۡهِم بِوَكِيلٍ",
+      "omittedInBase": false,
+      "translation": "We sent down upon you the Book for mankind in truth. He who follows guidance does so for the good of his soul. And he who strays in error does so to its detriment. You are not their overseer."
+    },
+    {
+      "osisId": "S039.39.42",
+      "chapter": 39,
+      "number": 42,
+      "original": "ٱللَّهُ يَتَوَفَّى ٱلۡأَنفُسَ حِينَ مَوۡتِهَا وَٱلَّتِی لَمۡ تَمُتۡ فِی مَنَامِهَاۖ فَيُمۡسِكُ ٱلَّتِی قَضَىٰ عَلَيۡهَا ٱلۡمَوۡتَ وَيُرۡسِلُ ٱلۡأُخۡرَىٰۤ إِلَىٰۤ أَجَلٍۢ مُّسَمًّىۚ إِنَّ فِی ذَٰلِكَ لَٴَايَٰتٍۢ لِّقَوۡمٍۢ يَتَفَكَّرُونَ",
+      "omittedInBase": false,
+      "translation": "Allah takes the souls at the time of their death, and those that have not died during their sleep. He retains those for which He has decreed death, and He releases the others until a predetermined time. In that are signs for people who reflect."
+    },
+    {
+      "osisId": "S039.39.43",
+      "chapter": 39,
+      "number": 43,
+      "original": "أَمِ ٱتَّخَذُوا۟ مِن دُونِ ٱللَّهِ شُفَعَآءَۚ قُلۡ أَوَلَوۡ كَانُوا۟ لَا يَمۡلِكُونَ شَيۡـًۭٔا وَلَا يَعۡقِلُونَ",
+      "omittedInBase": false,
+      "translation": "Or have they chosen intercessors other than Allah? Say, “Even though they have no power over anything, and are devoid of reason?”"
+    },
+    {
+      "osisId": "S039.39.44",
+      "chapter": 39,
+      "number": 44,
+      "original": "قُل لِّلَّهِ ٱلشَّفَٰعَةُ جَمِيعًۭاۖ لَّهُۥ مُلۡكُ ٱلسَّمَٰوَٰتِ وَٱلۡأَرۡضِۖ ثُمَّ إِلَيۡهِ تُرۡجَعُونَ",
+      "omittedInBase": false,
+      "translation": "Say, “All intercession is up to Allah. To Him belongs the kingdom of the heavens and the earth. Then to Him you will be returned.”"
+    },
+    {
+      "osisId": "S039.39.45",
+      "chapter": 39,
+      "number": 45,
+      "original": "وَإِذَا ذُكِرَ ٱللَّهُ وَحۡدَهُ ٱشۡمَأَزَّتۡ قُلُوبُ ٱلَّذِينَ لَا يُؤۡمِنُونَ بِٱلۡٴَاخِرَةِۖ وَإِذَا ذُكِرَ ٱلَّذِينَ مِن دُونِهِۦٓ إِذَا هُمۡ يَسۡتَبۡشِرُونَ",
+      "omittedInBase": false,
+      "translation": "When Allah alone is mentioned, the hearts of those who do not believe in the Hereafter shrink with resentment. But when those other than Him are mentioned, they become filled with joy."
+    },
+    {
+      "osisId": "S039.39.46",
+      "chapter": 39,
+      "number": 46,
+      "original": "قُلِ ٱللَّهُمَّ فَاطِرَ ٱلسَّمَٰوَٰتِ وَٱلۡأَرۡضِ عَٰلِمَ ٱلۡغَيۡبِ وَٱلشَّهَٰدَةِ أَنتَ تَحۡكُمُ بَيۡنَ عِبَادِكَ فِی مَا كَانُوا۟ فِيهِ يَخۡتَلِفُونَ",
+      "omittedInBase": false,
+      "translation": "Say, “Our God, Initiator of the heavens and the earth, Knower of all secrets and declarations. You will judge between Your servants regarding what they had differed about.”"
+    },
+    {
+      "osisId": "S039.39.47",
+      "chapter": 39,
+      "number": 47,
+      "original": "وَلَوۡ أَنَّ لِلَّذِينَ ظَلَمُوا۟ مَا فِی ٱلۡأَرۡضِ جَمِيعًۭا وَمِثۡلَهُۥ مَعَهُۥ لَٱفۡتَدَوۡا۟ بِهِۦ مِن سُوٓءِ ٱلۡعَذَابِ يَوۡمَ ٱلۡقِيَٰمَةِۚ وَبَدَا لَهُم مِّنَ ٱللَّهِ مَا لَمۡ يَكُونُوا۟ يَحۡتَسِبُونَ",
+      "omittedInBase": false,
+      "translation": "If those who did wrong owned everything on earth, and the like of it with it, they would redeem themselves with it from the terrible suffering on the Day of Resurrection. But there will appear to them from Allah what they never anticipated."
+    },
+    {
+      "osisId": "S039.39.48",
+      "chapter": 39,
+      "number": 48,
+      "original": "وَبَدَا لَهُمۡ سَيِّـَٔاتُ مَا كَسَبُوا۟ وَحَاقَ بِهِم مَّا كَانُوا۟ بِهِۦ يَسۡتَهۡزِءُونَ",
+      "omittedInBase": false,
+      "translation": "There will appear to them the evils of their deeds, and they will be surrounded by what they used to ridicule."
+    },
+    {
+      "osisId": "S039.39.49",
+      "chapter": 39,
+      "number": 49,
+      "original": "فَإِذَا مَسَّ ٱلۡإِنسَٰنَ ضُرٌّۭ دَعَانَا ثُمَّ إِذَا خَوَّلۡنَٰهُ نِعۡمَةًۭ مِّنَّا قَالَ إِنَّمَآ أُوتِيتُهُۥ عَلَىٰ عِلۡمٍۭۚ بَلۡ هِیَ فِتۡنَةٌۭ وَلَٰكِنَّ أَكۡثَرَهُمۡ لَا يَعۡلَمُونَ",
+      "omittedInBase": false,
+      "translation": "When adversity touches the human being, he calls on Us. But then, when We favor him with a blessing from Us, he says, “I have attained this by virtue of my knowledge.” However, it is a test, but most of them do not know."
+    },
+    {
+      "osisId": "S039.39.50",
+      "chapter": 39,
+      "number": 50,
+      "original": "قَدۡ قَالَهَا ٱلَّذِينَ مِن قَبۡلِهِمۡ فَمَآ أَغۡنَىٰ عَنۡهُم مَّا كَانُوا۟ يَكۡسِبُونَ",
+      "omittedInBase": false,
+      "translation": "Those before them said it, but what they had earned did not avail them."
+    },
+    {
+      "osisId": "S039.39.51",
+      "chapter": 39,
+      "number": 51,
+      "original": "فَأَصَابَهُمۡ سَيِّـَٔاتُ مَا كَسَبُوا۟ۚ وَٱلَّذِينَ ظَلَمُوا۟ مِنۡ هَٰٓؤُلَآءِ سَيُصِيبُهُمۡ سَيِّـَٔاتُ مَا كَسَبُوا۟ وَمَا هُم بِمُعۡجِزِينَ",
+      "omittedInBase": false,
+      "translation": "The evils of their deeds caught up with them. And the wrongdoers among these will also be afflicted by the evils of what they earned, and they cannot prevent it."
+    },
+    {
+      "osisId": "S039.39.52",
+      "chapter": 39,
+      "number": 52,
+      "original": "أَوَلَمۡ يَعۡلَمُوٓا۟ أَنَّ ٱللَّهَ يَبۡسُطُ ٱلرِّزۡقَ لِمَن يَشَآءُ وَيَقۡدِرُۚ إِنَّ فِی ذَٰلِكَ لَٴَايَٰتٍۢ لِّقَوۡمٍۢ يُؤۡمِنُونَ",
+      "omittedInBase": false,
+      "translation": "Do they not know that Allah extends the provision to whomever He wills, and constricts it? In that are signs for people who believe."
+    },
+    {
+      "osisId": "S039.39.53",
+      "chapter": 39,
+      "number": 53,
+      "original": "قُلۡ يَٰعِبَادِیَ ٱلَّذِينَ أَسۡرَفُوا۟ عَلَىٰۤ أَنفُسِهِمۡ لَا تَقۡنَطُوا۟ مِن رَّحۡمَةِ ٱللَّهِۚ إِنَّ ٱللَّهَ يَغۡفِرُ ٱلذُّنُوبَ جَمِيعًاۚ إِنَّهُۥ هُوَ ٱلۡغَفُورُ ٱلرَّحِيمُ",
+      "omittedInBase": false,
+      "translation": "Say, “O My servants who have transgressed against themselves: do not despair of Allah’s mercy, for Allah forgives all sins. He is indeed the Forgiver, the Clement.”"
+    },
+    {
+      "osisId": "S039.39.54",
+      "chapter": 39,
+      "number": 54,
+      "original": "وَأَنِيبُوٓا۟ إِلَىٰ رَبِّكُمۡ وَأَسۡلِمُوا۟ لَهُۥ مِن قَبۡلِ أَن يَأۡتِيَكُمُ ٱلۡعَذَابُ ثُمَّ لَا تُنصَرُونَ",
+      "omittedInBase": false,
+      "translation": "And turn to your Lord, and submit to Him, before the retribution comes upon you. Then you will not be helped."
+    },
+    {
+      "osisId": "S039.39.55",
+      "chapter": 39,
+      "number": 55,
+      "original": "وَٱتَّبِعُوٓا۟ أَحۡسَنَ مَآ أُنزِلَ إِلَيۡكُم مِّن رَّبِّكُم مِّن قَبۡلِ أَن يَأۡتِيَكُمُ ٱلۡعَذَابُ بَغۡتَةًۭ وَأَنتُمۡ لَا تَشۡعُرُونَ",
+      "omittedInBase": false,
+      "translation": "And follow the best of what was revealed to you from your Lord, before the punishment comes upon you suddenly, while you are unaware."
+    },
+    {
+      "osisId": "S039.39.56",
+      "chapter": 39,
+      "number": 56,
+      "original": "أَن تَقُولَ نَفۡسٌۭ يَٰحَسۡرَتَىٰ عَلَىٰ مَا فَرَّطتُ فِی جَنۢبِ ٱللَّهِ وَإِن كُنتُ لَمِنَ ٱلسَّٰخِرِينَ",
+      "omittedInBase": false,
+      "translation": "So that a soul may not say, “How sorry I am, for having neglected my duty to Allah, and for having been of the scoffers.”"
+    },
+    {
+      "osisId": "S039.39.57",
+      "chapter": 39,
+      "number": 57,
+      "original": "أَوۡ تَقُولَ لَوۡ أَنَّ ٱللَّهَ هَدَىٰنِی لَكُنتُ مِنَ ٱلۡمُتَّقِينَ",
+      "omittedInBase": false,
+      "translation": "Or say, “Had Allah guided me, I would have been of the pious.”"
+    },
+    {
+      "osisId": "S039.39.58",
+      "chapter": 39,
+      "number": 58,
+      "original": "أَوۡ تَقُولَ حِينَ تَرَى ٱلۡعَذَابَ لَوۡ أَنَّ لِی كَرَّةًۭ فَأَكُونَ مِنَ ٱلۡمُحۡسِنِينَ",
+      "omittedInBase": false,
+      "translation": "Or say, when it sees the penalty, “If only I had another chance, I would be of the virtuous.”"
+    },
+    {
+      "osisId": "S039.39.59",
+      "chapter": 39,
+      "number": 59,
+      "original": "بَلَىٰ قَدۡ جَآءَتۡكَ ءَايَٰتِی فَكَذَّبۡتَ بِهَا وَٱسۡتَكۡبَرۡتَ وَكُنتَ مِنَ ٱلۡكَٰفِرِينَ",
+      "omittedInBase": false,
+      "translation": "Yes indeed! My Verses did come to you, but you called them lies, turned arrogant, and were of the faithless."
+    },
+    {
+      "osisId": "S039.39.60",
+      "chapter": 39,
+      "number": 60,
+      "original": "وَيَوۡمَ ٱلۡقِيَٰمَةِ تَرَى ٱلَّذِينَ كَذَبُوا۟ عَلَى ٱللَّهِ وُجُوهُهُم مُّسۡوَدَّةٌۚ أَلَيۡسَ فِی جَهَنَّمَ مَثۡوًۭى لِّلۡمُتَكَبِّرِينَ",
+      "omittedInBase": false,
+      "translation": "On the Day of Resurrection, you will see those who told lies about Allah with their faces blackened. Is there not a place in Hell for the arrogant?"
+    },
+    {
+      "osisId": "S039.39.61",
+      "chapter": 39,
+      "number": 61,
+      "original": "وَيُنَجِّی ٱللَّهُ ٱلَّذِينَ ٱتَّقَوۡا۟ بِمَفَازَتِهِمۡ لَا يَمَسُّهُمُ ٱلسُّوٓءُ وَلَا هُمۡ يَحۡزَنُونَ",
+      "omittedInBase": false,
+      "translation": "And Allah will save those who maintained righteousness to their place of salvation. No harm will touch them, nor will they grieve."
+    },
+    {
+      "osisId": "S039.39.62",
+      "chapter": 39,
+      "number": 62,
+      "original": "ٱللَّهُ خَٰلِقُ كُلِّ شَىۡءٍۢۖ وَهُوَ عَلَىٰ كُلِّ شَىۡءٍۢ وَكِيلٌۭ",
+      "omittedInBase": false,
+      "translation": "Allah is the Creator of all things, and He is in charge of all things."
+    },
+    {
+      "osisId": "S039.39.63",
+      "chapter": 39,
+      "number": 63,
+      "original": "لَّهُۥ مَقَالِيدُ ٱلسَّمَٰوَٰتِ وَٱلۡأَرۡضِۗ وَٱلَّذِينَ كَفَرُوا۟ بِـَٔايَٰتِ ٱللَّهِ أُو۟لَٰٓئِكَ هُمُ ٱلۡخَٰسِرُونَ",
+      "omittedInBase": false,
+      "translation": "To Him belong the reins of the heavens and the earth. But those who blaspheme against the revelations of Allah—it is they who are the losers."
+    },
+    {
+      "osisId": "S039.39.64",
+      "chapter": 39,
+      "number": 64,
+      "original": "قُلۡ أَفَغَيۡرَ ٱللَّهِ تَأۡمُرُوٓنِّیٓ أَعۡبُدُ أَيُّهَا ٱلۡجَٰهِلُونَ",
+      "omittedInBase": false,
+      "translation": "Say, “Is it other than Allah you instruct me to worship, you ignorant ones?”"
+    },
+    {
+      "osisId": "S039.39.65",
+      "chapter": 39,
+      "number": 65,
+      "original": "وَلَقَدۡ أُوحِیَ إِلَيۡكَ وَإِلَى ٱلَّذِينَ مِن قَبۡلِكَ لَىِٕنۡ أَشۡرَكۡتَ لَيَحۡبَطَنَّ عَمَلُكَ وَلَتَكُونَنَّ مِنَ ٱلۡخَٰسِرِينَ",
+      "omittedInBase": false,
+      "translation": "It was revealed to you, and to those before you, that if you idolize, your works will be in vain, and you will be of the losers."
+    },
+    {
+      "osisId": "S039.39.66",
+      "chapter": 39,
+      "number": 66,
+      "original": "بَلِ ٱللَّهَ فَٱعۡبُدۡ وَكُن مِّنَ ٱلشَّٰكِرِينَ",
+      "omittedInBase": false,
+      "translation": "Rather, worship Allah, and be of the appreciative."
+    },
+    {
+      "osisId": "S039.39.67",
+      "chapter": 39,
+      "number": 67,
+      "original": "وَمَا قَدَرُوا۟ ٱللَّهَ حَقَّ قَدۡرِهِۦ وَٱلۡأَرۡضُ جَمِيعًۭا قَبۡضَتُهُۥ يَوۡمَ ٱلۡقِيَٰمَةِ وَٱلسَّمَٰوَٰتُ مَطۡوِيَّٰتٌۢ بِيَمِينِهِۦۚ سُبۡحَٰنَهُۥ وَتَعَٰلَىٰ عَمَّا يُشۡرِكُونَ",
+      "omittedInBase": false,
+      "translation": "They have not esteemed Allah as He ought to be esteemed. The entire earth will be in His grip on the Day of Resurrection, and the heavens will be folded in His right. Immaculate is He, and Transcendent He is beyond the associations they make."
+    },
+    {
+      "osisId": "S039.39.68",
+      "chapter": 39,
+      "number": 68,
+      "original": "وَنُفِخَ فِی ٱلصُّورِ فَصَعِقَ مَن فِی ٱلسَّمَٰوَٰتِ وَمَن فِی ٱلۡأَرۡضِ إِلَّا مَن شَآءَ ٱللَّهُۖ ثُمَّ نُفِخَ فِيهِ أُخۡرَىٰ فَإِذَا هُمۡ قِيَامٌۭ يَنظُرُونَ",
+      "omittedInBase": false,
+      "translation": "And the Trumpet will be sounded, whereupon everyone in the heavens and the earth will be stunned, except whomever Allah wills. Then it will be sounded another time, whereupon they will rise up, looking on."
+    },
+    {
+      "osisId": "S039.39.69",
+      "chapter": 39,
+      "number": 69,
+      "original": "وَأَشۡرَقَتِ ٱلۡأَرۡضُ بِنُورِ رَبِّهَا وَوُضِعَ ٱلۡكِتَٰبُ وَجِا۟ىٓءَ بِٱلنَّبِيِّۧنَ وَٱلشُّهَدَآءِ وَقُضِیَ بَيۡنَهُم بِٱلۡحَقِّ وَهُمۡ لَا يُظۡلَمُونَ",
+      "omittedInBase": false,
+      "translation": "And the earth will shine with the Light of its Lord; and the Book will be put in place; and the prophets and the witnesses will be brought in; and judgment will be passed among them equitably, and they will not be wronged."
+    },
+    {
+      "osisId": "S039.39.70",
+      "chapter": 39,
+      "number": 70,
+      "original": "وَوُفِّيَتۡ كُلُّ نَفۡسٍۢ مَّا عَمِلَتۡ وَهُوَ أَعۡلَمُ بِمَا يَفۡعَلُونَ",
+      "omittedInBase": false,
+      "translation": "And every soul will be fully compensated for what it had done. He is well aware of what they do."
+    },
+    {
+      "osisId": "S039.39.71",
+      "chapter": 39,
+      "number": 71,
+      "original": "وَسِيقَ ٱلَّذِينَ كَفَرُوٓا۟ إِلَىٰ جَهَنَّمَ زُمَرًاۖ حَتَّىٰۤ إِذَا جَآءُوهَا فُتِحَتۡ أَبۡوَٰبُهَا وَقَالَ لَهُمۡ خَزَنَتُهَآ أَلَمۡ يَأۡتِكُمۡ رُسُلٌۭ مِّنكُمۡ يَتۡلُونَ عَلَيۡكُمۡ ءَايَٰتِ رَبِّكُمۡ وَيُنذِرُونَكُمۡ لِقَآءَ يَوۡمِكُمۡ هَٰذَاۖ قَالُوا۟ بَلَىٰ وَلَٰكِنۡ حَقَّتۡ كَلِمَةُ ٱلۡعَذَابِ عَلَى ٱلۡكَٰفِرِينَ",
+      "omittedInBase": false,
+      "translation": "Those who disbelieved will be driven to Hell in throngs. Until, when they have reached it, and its gates are opened, its keepers will say to them, “Did not messengers from among you come to you, reciting to you the revelations of your Lord, and warning you of the meeting of this Day of yours?” They will say, “Yes, but the verdict of punishment is justified against the disbelievers.”"
+    },
+    {
+      "osisId": "S039.39.72",
+      "chapter": 39,
+      "number": 72,
+      "original": "قِيلَ ٱدۡخُلُوٓا۟ أَبۡوَٰبَ جَهَنَّمَ خَٰلِدِينَ فِيهَاۖ فَبِئۡسَ مَثۡوَى ٱلۡمُتَكَبِّرِينَ",
+      "omittedInBase": false,
+      "translation": "It will be said, “Enter the gates of Hell, to abide therein eternally.” How wretched is the destination of the arrogant."
+    },
+    {
+      "osisId": "S039.39.73",
+      "chapter": 39,
+      "number": 73,
+      "original": "وَسِيقَ ٱلَّذِينَ ٱتَّقَوۡا۟ رَبَّهُمۡ إِلَى ٱلۡجَنَّةِ زُمَرًاۖ حَتَّىٰۤ إِذَا جَآءُوهَا وَفُتِحَتۡ أَبۡوَٰبُهَا وَقَالَ لَهُمۡ خَزَنَتُهَا سَلَٰمٌ عَلَيۡكُمۡ طِبۡتُمۡ فَٱدۡخُلُوهَا خَٰلِدِينَ",
+      "omittedInBase": false,
+      "translation": "And those who feared their Lord will be led to Paradise in throngs. Until, when they have reached it, and its gates are opened, its keepers will say to them, “Peace be upon you, you have been good, so enter it, to abide therein eternally.”"
+    },
+    {
+      "osisId": "S039.39.74",
+      "chapter": 39,
+      "number": 74,
+      "original": "وَقَالُوا۟ ٱلۡحَمۡدُ لِلَّهِ ٱلَّذِی صَدَقَنَا وَعۡدَهُۥ وَأَوۡرَثَنَا ٱلۡأَرۡضَ نَتَبَوَّأُ مِنَ ٱلۡجَنَّةِ حَيۡثُ نَشَآءُۖ فَنِعۡمَ أَجۡرُ ٱلۡعَٰمِلِينَ",
+      "omittedInBase": false,
+      "translation": "And they will say, “Praise be to Allah, who has fulfilled His promise to us, and made us inherit the land, enjoying Paradise as we please.” How excellent is the reward of the workers."
+    },
+    {
+      "osisId": "S039.39.75",
+      "chapter": 39,
+      "number": 75,
+      "original": "وَتَرَى ٱلۡمَلَٰٓئِكَةَ حَآفِّينَ مِنۡ حَوۡلِ ٱلۡعَرۡشِ يُسَبِّحُونَ بِحَمۡدِ رَبِّهِمۡۖ وَقُضِیَ بَيۡنَهُم بِٱلۡحَقِّ وَقِيلَ ٱلۡحَمۡدُ لِلَّهِ رَبِّ ٱلۡعَٰلَمِينَ",
+      "omittedInBase": false,
+      "translation": "And you will see the angels hovering around the Throne, glorifying their Lord with praise. And it will be judged between them equitably, and it will be said, “Praise be to Allah, Lord of the Worlds.”"
+    }
+  ]
+}

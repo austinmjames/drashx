@@ -1,0 +1,57 @@
+{
+  "osis": "S114",
+  "slug": "an-nas",
+  "title": "An-Nas",
+  "abbreviation": "S114",
+  "sortOrder": 114,
+  "verses": [
+    {
+      "osisId": "S114.114.1",
+      "chapter": 114,
+      "number": 1,
+      "original": "قُلۡ أَعُوذُ بِرَبِّ ٱلنَّاسِ",
+      "omittedInBase": false,
+      "translation": "Say, “I seek refuge in the Lord of mankind."
+    },
+    {
+      "osisId": "S114.114.2",
+      "chapter": 114,
+      "number": 2,
+      "original": "مَلِكِ ٱلنَّاسِ",
+      "omittedInBase": false,
+      "translation": "The King of mankind."
+    },
+    {
+      "osisId": "S114.114.3",
+      "chapter": 114,
+      "number": 3,
+      "original": "إِلَٰهِ ٱلنَّاسِ",
+      "omittedInBase": false,
+      "translation": "The God of mankind."
+    },
+    {
+      "osisId": "S114.114.4",
+      "chapter": 114,
+      "number": 4,
+      "original": "مِن شَرِّ ٱلۡوَسۡوَاسِ ٱلۡخَنَّاسِ",
+      "omittedInBase": false,
+      "translation": "From the evil of the sneaky whisperer."
+    },
+    {
+      "osisId": "S114.114.5",
+      "chapter": 114,
+      "number": 5,
+      "original": "ٱلَّذِی يُوَسۡوِسُ فِی صُدُورِ ٱلنَّاسِ",
+      "omittedInBase": false,
+      "translation": "Who whispers into the hearts of people."
+    },
+    {
+      "osisId": "S114.114.6",
+      "chapter": 114,
+      "number": 6,
+      "original": "مِنَ ٱلۡجِنَّةِ وَٱلنَّاسِ",
+      "omittedInBase": false,
+      "translation": "From among jinn and among people.”"
+    }
+  ]
+}

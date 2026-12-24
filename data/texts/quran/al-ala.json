@@ -1,0 +1,161 @@
+{
+  "osis": "S087",
+  "slug": "al-ala",
+  "title": "Al-A'la",
+  "abbreviation": "S087",
+  "sortOrder": 87,
+  "verses": [
+    {
+      "osisId": "S087.87.1",
+      "chapter": 87,
+      "number": 1,
+      "original": "سَبِّحِ ٱسۡمَ رَبِّكَ ٱلۡأَعۡلَى",
+      "omittedInBase": false,
+      "translation": "Praise the name of your Lord, the Most High."
+    },
+    {
+      "osisId": "S087.87.2",
+      "chapter": 87,
+      "number": 2,
+      "original": "ٱلَّذِی خَلَقَ فَسَوَّىٰ",
+      "omittedInBase": false,
+      "translation": "He who creates and regulates."
+    },
+    {
+      "osisId": "S087.87.3",
+      "chapter": 87,
+      "number": 3,
+      "original": "وَٱلَّذِی قَدَّرَ فَهَدَىٰ",
+      "omittedInBase": false,
+      "translation": "He who measures and guides."
+    },
+    {
+      "osisId": "S087.87.4",
+      "chapter": 87,
+      "number": 4,
+      "original": "وَٱلَّذِیٓ أَخۡرَجَ ٱلۡمَرۡعَىٰ",
+      "omittedInBase": false,
+      "translation": "He who produces the pasture."
+    },
+    {
+      "osisId": "S087.87.5",
+      "chapter": 87,
+      "number": 5,
+      "original": "فَجَعَلَهُۥ غُثَآءً أَحۡوَىٰ",
+      "omittedInBase": false,
+      "translation": "And then turns it into light debris."
+    },
+    {
+      "osisId": "S087.87.6",
+      "chapter": 87,
+      "number": 6,
+      "original": "سَنُقۡرِئُكَ فَلَا تَنسَىٰۤ",
+      "omittedInBase": false,
+      "translation": "We will make you read, so do not forget."
+    },
+    {
+      "osisId": "S087.87.7",
+      "chapter": 87,
+      "number": 7,
+      "original": "إِلَّا مَا شَآءَ ٱللَّهُۚ إِنَّهُۥ يَعۡلَمُ ٱلۡجَهۡرَ وَمَا يَخۡفَىٰ",
+      "omittedInBase": false,
+      "translation": "Except what Allah wills. He knows what is declared, and what is hidden."
+    },
+    {
+      "osisId": "S087.87.8",
+      "chapter": 87,
+      "number": 8,
+      "original": "وَنُيَسِّرُكَ لِلۡيُسۡرَىٰ",
+      "omittedInBase": false,
+      "translation": "We will ease you into the Easy Way."
+    },
+    {
+      "osisId": "S087.87.9",
+      "chapter": 87,
+      "number": 9,
+      "original": "فَذَكِّرۡ إِن نَّفَعَتِ ٱلذِّكۡرَىٰ",
+      "omittedInBase": false,
+      "translation": "So remind, if reminding helps."
+    },
+    {
+      "osisId": "S087.87.10",
+      "chapter": 87,
+      "number": 10,
+      "original": "سَيَذَّكَّرُ مَن يَخۡشَىٰ",
+      "omittedInBase": false,
+      "translation": "The reverent will remember."
+    },
+    {
+      "osisId": "S087.87.11",
+      "chapter": 87,
+      "number": 11,
+      "original": "وَيَتَجَنَّبُهَا ٱلۡأَشۡقَى",
+      "omittedInBase": false,
+      "translation": "But the wretched will avoid it."
+    },
+    {
+      "osisId": "S087.87.12",
+      "chapter": 87,
+      "number": 12,
+      "original": "ٱلَّذِی يَصۡلَى ٱلنَّارَ ٱلۡكُبۡرَىٰ",
+      "omittedInBase": false,
+      "translation": "He who will enter the Gigantic Fire."
+    },
+    {
+      "osisId": "S087.87.13",
+      "chapter": 87,
+      "number": 13,
+      "original": "ثُمَّ لَا يَمُوتُ فِيهَا وَلَا يَحۡيَىٰ",
+      "omittedInBase": false,
+      "translation": "Where he will neither die, nor live."
+    },
+    {
+      "osisId": "S087.87.14",
+      "chapter": 87,
+      "number": 14,
+      "original": "قَدۡ أَفۡلَحَ مَن تَزَكَّىٰ",
+      "omittedInBase": false,
+      "translation": "Successful is he who purifies himself."
+    },
+    {
+      "osisId": "S087.87.15",
+      "chapter": 87,
+      "number": 15,
+      "original": "وَذَكَرَ ٱسۡمَ رَبِّهِۦ فَصَلَّىٰ",
+      "omittedInBase": false,
+      "translation": "And mentions the name of his Lord, and prays."
+    },
+    {
+      "osisId": "S087.87.16",
+      "chapter": 87,
+      "number": 16,
+      "original": "بَلۡ تُؤۡثِرُونَ ٱلۡحَيَوٰةَ ٱلدُّنۡيَا",
+      "omittedInBase": false,
+      "translation": "But you prefer the present life."
+    },
+    {
+      "osisId": "S087.87.17",
+      "chapter": 87,
+      "number": 17,
+      "original": "وَٱلۡٴَاخِرَةُ خَيۡرٌۭ وَأَبۡقَىٰۤ",
+      "omittedInBase": false,
+      "translation": "Though the Hereafter is better, and more lasting."
+    },
+    {
+      "osisId": "S087.87.18",
+      "chapter": 87,
+      "number": 18,
+      "original": "إِنَّ هَٰذَا لَفِی ٱلصُّحُفِ ٱلۡأُولَىٰ",
+      "omittedInBase": false,
+      "translation": "This is in the former scriptures."
+    },
+    {
+      "osisId": "S087.87.19",
+      "chapter": 87,
+      "number": 19,
+      "original": "صُحُفِ إِبۡرَٰهِيمَ وَمُوسَىٰ",
+      "omittedInBase": false,
+      "translation": "The scriptures of Abraham and Moses."
+    }
+  ]
+}

@@ -1,0 +1,233 @@
+{
+  "osis": "S071",
+  "slug": "nuh",
+  "title": "Nuh",
+  "abbreviation": "S071",
+  "sortOrder": 71,
+  "verses": [
+    {
+      "osisId": "S071.71.1",
+      "chapter": 71,
+      "number": 1,
+      "original": "إِنَّآ أَرۡسَلۡنَا نُوحًا إِلَىٰ قَوۡمِهِۦٓ أَنۡ أَنذِرۡ قَوۡمَكَ مِن قَبۡلِ أَن يَأۡتِيَهُمۡ عَذَابٌ أَلِيمٌۭ",
+      "omittedInBase": false,
+      "translation": "We sent Noah to his people: “Warn your people before there comes upon them a painful punishment.”"
+    },
+    {
+      "osisId": "S071.71.2",
+      "chapter": 71,
+      "number": 2,
+      "original": "قَالَ يَٰقَوۡمِ إِنِّی لَكُمۡ نَذِيرٌۭ مُّبِينٌ",
+      "omittedInBase": false,
+      "translation": "He said, “O my people, I am to you a clear warner."
+    },
+    {
+      "osisId": "S071.71.3",
+      "chapter": 71,
+      "number": 3,
+      "original": "أَنِ ٱعۡبُدُوا۟ ٱللَّهَ وَٱتَّقُوهُ وَأَطِيعُونِ",
+      "omittedInBase": false,
+      "translation": "Worship Allah and reverence Him, and obey me."
+    },
+    {
+      "osisId": "S071.71.4",
+      "chapter": 71,
+      "number": 4,
+      "original": "يَغۡفِرۡ لَكُم مِّن ذُنُوبِكُمۡ وَيُؤَخِّرۡكُمۡ إِلَىٰۤ أَجَلٍۢ مُّسَمًّىۚ إِنَّ أَجَلَ ٱللَّهِ إِذَا جَآءَ لَا يُؤَخَّرُۖ لَوۡ كُنتُمۡ تَعۡلَمُونَ",
+      "omittedInBase": false,
+      "translation": "And He will forgive you of your sins, and reprieve you until a stated term. Allah’s term cannot be deferred once it has arrived, if you only knew.”"
+    },
+    {
+      "osisId": "S071.71.5",
+      "chapter": 71,
+      "number": 5,
+      "original": "قَالَ رَبِّ إِنِّی دَعَوۡتُ قَوۡمِی لَيۡلًۭا وَنَهَارًۭا",
+      "omittedInBase": false,
+      "translation": "He said, “My Lord, I have called my people night and day."
+    },
+    {
+      "osisId": "S071.71.6",
+      "chapter": 71,
+      "number": 6,
+      "original": "فَلَمۡ يَزِدۡهُمۡ دُعَآءِیٓ إِلَّا فِرَارًۭا",
+      "omittedInBase": false,
+      "translation": "But my call added only to their flight."
+    },
+    {
+      "osisId": "S071.71.7",
+      "chapter": 71,
+      "number": 7,
+      "original": "وَإِنِّی كُلَّمَا دَعَوۡتُهُمۡ لِتَغۡفِرَ لَهُمۡ جَعَلُوٓا۟ أَصَٰبِعَهُمۡ فِیٓ ءَاذَانِهِمۡ وَٱسۡتَغۡشَوۡا۟ ثِيَابَهُمۡ وَأَصَرُّوا۟ وَٱسۡتَكۡبَرُوا۟ ٱسۡتِكۡبَارًۭا",
+      "omittedInBase": false,
+      "translation": "Whenever I called them to Your forgiveness, they thrust their fingers into their ears, and wrapped themselves in their garments, and insisted, and became more and more arrogant."
+    },
+    {
+      "osisId": "S071.71.8",
+      "chapter": 71,
+      "number": 8,
+      "original": "ثُمَّ إِنِّی دَعَوۡتُهُمۡ جِهَارًۭا",
+      "omittedInBase": false,
+      "translation": "Then I called them openly."
+    },
+    {
+      "osisId": "S071.71.9",
+      "chapter": 71,
+      "number": 9,
+      "original": "ثُمَّ إِنِّیٓ أَعۡلَنتُ لَهُمۡ وَأَسۡرَرۡتُ لَهُمۡ إِسۡرَارًۭا",
+      "omittedInBase": false,
+      "translation": "Then I appealed to them publicly, and I spoke to them privately."
+    },
+    {
+      "osisId": "S071.71.10",
+      "chapter": 71,
+      "number": 10,
+      "original": "فَقُلۡتُ ٱسۡتَغۡفِرُوا۟ رَبَّكُمۡ إِنَّهُۥ كَانَ غَفَّارًۭا",
+      "omittedInBase": false,
+      "translation": "I said, ‘Ask your Lord for forgiveness; He is Forgiving."
+    },
+    {
+      "osisId": "S071.71.11",
+      "chapter": 71,
+      "number": 11,
+      "original": "يُرۡسِلِ ٱلسَّمَآءَ عَلَيۡكُم مِّدۡرَارًۭا",
+      "omittedInBase": false,
+      "translation": "He will let loose the sky upon you in torrents."
+    },
+    {
+      "osisId": "S071.71.12",
+      "chapter": 71,
+      "number": 12,
+      "original": "وَيُمۡدِدۡكُم بِأَمۡوَٰلٍۢ وَبَنِينَ وَيَجۡعَل لَّكُمۡ جَنَّٰتٍۢ وَيَجۡعَل لَّكُمۡ أَنۡهَٰرًۭا",
+      "omittedInBase": false,
+      "translation": "And provide you with wealth and children, and allot for you gardens, and allot for you rivers."
+    },
+    {
+      "osisId": "S071.71.13",
+      "chapter": 71,
+      "number": 13,
+      "original": "مَّا لَكُمۡ لَا تَرۡجُونَ لِلَّهِ وَقَارًۭا",
+      "omittedInBase": false,
+      "translation": "What is the matter with you, that you do not appreciate Allah’s greatness?"
+    },
+    {
+      "osisId": "S071.71.14",
+      "chapter": 71,
+      "number": 14,
+      "original": "وَقَدۡ خَلَقَكُمۡ أَطۡوَارًا",
+      "omittedInBase": false,
+      "translation": "Although He created you in stages."
+    },
+    {
+      "osisId": "S071.71.15",
+      "chapter": 71,
+      "number": 15,
+      "original": "أَلَمۡ تَرَوۡا۟ كَيۡفَ خَلَقَ ٱللَّهُ سَبۡعَ سَمَٰوَٰتٍۢ طِبَاقًۭا",
+      "omittedInBase": false,
+      "translation": "Do you not realize that Allah created seven heavens in layers?"
+    },
+    {
+      "osisId": "S071.71.16",
+      "chapter": 71,
+      "number": 16,
+      "original": "وَجَعَلَ ٱلۡقَمَرَ فِيهِنَّ نُورًۭا وَجَعَلَ ٱلشَّمۡسَ سِرَاجًۭا",
+      "omittedInBase": false,
+      "translation": "And He set the moon in their midst for light, and He made the sun a lamp."
+    },
+    {
+      "osisId": "S071.71.17",
+      "chapter": 71,
+      "number": 17,
+      "original": "وَٱللَّهُ أَنۢبَتَكُم مِّنَ ٱلۡأَرۡضِ نَبَاتًۭا",
+      "omittedInBase": false,
+      "translation": "And Allah germinated you from the earth like plants."
+    },
+    {
+      "osisId": "S071.71.18",
+      "chapter": 71,
+      "number": 18,
+      "original": "ثُمَّ يُعِيدُكُمۡ فِيهَا وَيُخۡرِجُكُمۡ إِخۡرَاجًۭا",
+      "omittedInBase": false,
+      "translation": "Then He will return you into it, and will bring you out again."
+    },
+    {
+      "osisId": "S071.71.19",
+      "chapter": 71,
+      "number": 19,
+      "original": "وَٱللَّهُ جَعَلَ لَكُمُ ٱلۡأَرۡضَ بِسَاطًۭا",
+      "omittedInBase": false,
+      "translation": "And Allah made the earth a spread for you."
+    },
+    {
+      "osisId": "S071.71.20",
+      "chapter": 71,
+      "number": 20,
+      "original": "لِّتَسۡلُكُوا۟ مِنۡهَا سُبُلًۭا فِجَاجًۭا",
+      "omittedInBase": false,
+      "translation": "That you may travel its diverse roads.’”"
+    },
+    {
+      "osisId": "S071.71.21",
+      "chapter": 71,
+      "number": 21,
+      "original": "قَالَ نُوحٌۭ رَّبِّ إِنَّهُمۡ عَصَوۡنِی وَٱتَّبَعُوا۟ مَن لَّمۡ يَزِدۡهُ مَالُهُۥ وَوَلَدُهُۥٓ إِلَّا خَسَارًۭا",
+      "omittedInBase": false,
+      "translation": "Noah said, “My Lord, they have defied me, and followed him whose wealth and children increase him only in perdition.”"
+    },
+    {
+      "osisId": "S071.71.22",
+      "chapter": 71,
+      "number": 22,
+      "original": "وَمَكَرُوا۟ مَكۡرًۭا كُبَّارًۭا",
+      "omittedInBase": false,
+      "translation": "And they schemed outrageous schemes."
+    },
+    {
+      "osisId": "S071.71.23",
+      "chapter": 71,
+      "number": 23,
+      "original": "وَقَالُوا۟ لَا تَذَرُنَّ ءَالِهَتَكُمۡ وَلَا تَذَرُنَّ وَدًّۭا وَلَا سُوَاعًۭا وَلَا يَغُوثَ وَيَعُوقَ وَنَسۡرًۭا",
+      "omittedInBase": false,
+      "translation": "And they said, “Do not give up your gods; do not give up Wadd, nor Souwa, nor Yaghoos, and Yaooq, and Nassr.”"
+    },
+    {
+      "osisId": "S071.71.24",
+      "chapter": 71,
+      "number": 24,
+      "original": "وَقَدۡ أَضَلُّوا۟ كَثِيرًۭاۖ وَلَا تَزِدِ ٱلظَّٰلِمِينَ إِلَّا ضَلَٰلًۭا",
+      "omittedInBase": false,
+      "translation": "They have misled many, so do not increase the wrongdoers except in confusion."
+    },
+    {
+      "osisId": "S071.71.25",
+      "chapter": 71,
+      "number": 25,
+      "original": "مِّمَّا خَطِيٓـَٰٔتِهِمۡ أُغۡرِقُوا۟ فَأُدۡخِلُوا۟ نَارًۭا فَلَمۡ يَجِدُوا۟ لَهُم مِّن دُونِ ٱللَّهِ أَنصَارًۭا",
+      "omittedInBase": false,
+      "translation": "Because of their wrongs, they were drowned, and were hurled into a Fire. They did not find apart from Allah any helpers."
+    },
+    {
+      "osisId": "S071.71.26",
+      "chapter": 71,
+      "number": 26,
+      "original": "وَقَالَ نُوحٌۭ رَّبِّ لَا تَذَرۡ عَلَى ٱلۡأَرۡضِ مِنَ ٱلۡكَٰفِرِينَ دَيَّارًا",
+      "omittedInBase": false,
+      "translation": "Noah said, “My Lord, do not leave of the unbelievers a single dweller on earth."
+    },
+    {
+      "osisId": "S071.71.27",
+      "chapter": 71,
+      "number": 27,
+      "original": "إِنَّكَ إِن تَذَرۡهُمۡ يُضِلُّوا۟ عِبَادَكَ وَلَا يَلِدُوٓا۟ إِلَّا فَاجِرًۭا كَفَّارًۭا",
+      "omittedInBase": false,
+      "translation": "If You leave them, they will mislead Your servants, and will breed only wicked unbelievers."
+    },
+    {
+      "osisId": "S071.71.28",
+      "chapter": 71,
+      "number": 28,
+      "original": "رَّبِّ ٱغۡفِرۡ لِی وَلِوَٰلِدَىَّ وَلِمَن دَخَلَ بَيۡتِیَ مُؤۡمِنًۭا وَلِلۡمُؤۡمِنِينَ وَٱلۡمُؤۡمِنَٰتِ وَلَا تَزِدِ ٱلظَّٰلِمِينَ إِلَّا تَبَارًا",
+      "omittedInBase": false,
+      "translation": "My Lord! Forgive me and my parents, and anyone who enters my home in faith, and all the believing men and believing women; and do not increase the wrongdoers except in perdition.”"
+    }
+  ]
+}

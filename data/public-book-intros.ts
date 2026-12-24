@@ -1,3 +1,4 @@
+import { scriptureCollection } from "./scripture-collections";
 // Original editorial summaries of the texts, keyed by the public catalog slug.
 export const publicBookIntros: Readonly<Record<string, string>> = {
   genesis: "Genesis moves from creation and the flood to the families of Abraham, Isaac, and Jacob, ending with Joseph and his brothers in Egypt.",
@@ -81,4 +82,5 @@ export const publicBookIntros: Readonly<Record<string, string>> = {
   mormon: "Mormon abridges the Nephite record during the final wars and writes to future readers after his people’s destruction.",
   ether: "Ether recounts the Jaredite journey, their kingdoms and wars, and Moroni’s abridgment of Ether’s record.",
   moroni: "Moroni preserves ordinances, a sermon on faith, hope, and charity, and a closing exhortation to future readers.",
+  ...Object.fromEntries((scriptureCollection("quran")?.books ?? []).map(book => [book.slug, `${book.title} is Surah ${book.sortOrder} of the Quran. Read the Cairo 1924 Arabic edition alongside the unmodified, independently licensed ClearQuran English translation.`])),
 };

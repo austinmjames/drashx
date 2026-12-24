@@ -1,0 +1,121 @@
+{
+  "osis": "S061",
+  "slug": "as-saff",
+  "title": "As-Saff",
+  "abbreviation": "S061",
+  "sortOrder": 61,
+  "verses": [
+    {
+      "osisId": "S061.61.1",
+      "chapter": 61,
+      "number": 1,
+      "original": "سَبَّحَ لِلَّهِ مَا فِی ٱلسَّمَٰوَٰتِ وَمَا فِی ٱلۡأَرۡضِۖ وَهُوَ ٱلۡعَزِيزُ ٱلۡحَكِيمُ",
+      "omittedInBase": false,
+      "translation": "Everything in the heavens and the earth praises Allah. He is the Almighty, the Wise."
+    },
+    {
+      "osisId": "S061.61.2",
+      "chapter": 61,
+      "number": 2,
+      "original": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ لِمَ تَقُولُونَ مَا لَا تَفۡعَلُونَ",
+      "omittedInBase": false,
+      "translation": "O you who believe! Why do you say what you do not do?"
+    },
+    {
+      "osisId": "S061.61.3",
+      "chapter": 61,
+      "number": 3,
+      "original": "كَبُرَ مَقۡتًا عِندَ ٱللَّهِ أَن تَقُولُوا۟ مَا لَا تَفۡعَلُونَ",
+      "omittedInBase": false,
+      "translation": "It is most hateful to Allah that you say what you do not do."
+    },
+    {
+      "osisId": "S061.61.4",
+      "chapter": 61,
+      "number": 4,
+      "original": "إِنَّ ٱللَّهَ يُحِبُّ ٱلَّذِينَ يُقَٰتِلُونَ فِی سَبِيلِهِۦ صَفًّۭا كَأَنَّهُم بُنۡيَٰنٌۭ مَّرۡصُوصٌۭ",
+      "omittedInBase": false,
+      "translation": "Allah loves those who fight in His cause, in ranks, as though they were a compact structure."
+    },
+    {
+      "osisId": "S061.61.5",
+      "chapter": 61,
+      "number": 5,
+      "original": "وَإِذۡ قَالَ مُوسَىٰ لِقَوۡمِهِۦ يَٰقَوۡمِ لِمَ تُؤۡذُونَنِی وَقَد تَّعۡلَمُونَ أَنِّی رَسُولُ ٱللَّهِ إِلَيۡكُمۡۖ فَلَمَّا زَاغُوٓا۟ أَزَاغَ ٱللَّهُ قُلُوبَهُمۡۚ وَٱللَّهُ لَا يَهۡدِی ٱلۡقَوۡمَ ٱلۡفَٰسِقِينَ",
+      "omittedInBase": false,
+      "translation": "When Moses said to his people, “O my people, why do you hurt me, although you know that I am Allah’s messenger to you?” And when they swerved, Allah swerved their hearts. Allah does not guide the sinful people."
+    },
+    {
+      "osisId": "S061.61.6",
+      "chapter": 61,
+      "number": 6,
+      "original": "وَإِذۡ قَالَ عِيسَى ٱبۡنُ مَرۡيَمَ يَٰبَنِیٓ إِسۡرَٰٓءِيلَ إِنِّی رَسُولُ ٱللَّهِ إِلَيۡكُم مُّصَدِّقًۭا لِّمَا بَيۡنَ يَدَىَّ مِنَ ٱلتَّوۡرَىٰةِ وَمُبَشِّرًۢا بِرَسُولٍۢ يَأۡتِی مِنۢ بَعۡدِی ٱسۡمُهُۥٓ أَحۡمَدُۖ فَلَمَّا جَآءَهُم بِٱلۡبَيِّنَٰتِ قَالُوا۟ هَٰذَا سِحۡرٌۭ مُّبِينٌۭ",
+      "omittedInBase": false,
+      "translation": "And when Jesus son of Mary said, “O Children of Israel, I am Allah’s messenger to you, confirming what preceded me of the Torah, and announcing good news of a messenger who will come after me, whose name is Ahmad.” But when he showed them the miracles, they said, “This is obvious sorcery.”"
+    },
+    {
+      "osisId": "S061.61.7",
+      "chapter": 61,
+      "number": 7,
+      "original": "وَمَنۡ أَظۡلَمُ مِمَّنِ ٱفۡتَرَىٰ عَلَى ٱللَّهِ ٱلۡكَذِبَ وَهُوَ يُدۡعَىٰۤ إِلَى ٱلۡإِسۡلَٰمِۚ وَٱللَّهُ لَا يَهۡدِی ٱلۡقَوۡمَ ٱلظَّٰلِمِينَ",
+      "omittedInBase": false,
+      "translation": "And who is a greater wrongdoer than he who attributes falsehoods to Allah, when he is being invited to Islam? Allah does not guide the wrongdoing people."
+    },
+    {
+      "osisId": "S061.61.8",
+      "chapter": 61,
+      "number": 8,
+      "original": "يُرِيدُونَ لِيُطۡفِـُٔوا۟ نُورَ ٱللَّهِ بِأَفۡوَٰهِهِمۡ وَٱللَّهُ مُتِمُّ نُورِهِۦ وَلَوۡ كَرِهَ ٱلۡكَٰفِرُونَ",
+      "omittedInBase": false,
+      "translation": "They want to extinguish Allah’s light with their mouths; but Allah will complete His light, even though the disbelievers dislike it."
+    },
+    {
+      "osisId": "S061.61.9",
+      "chapter": 61,
+      "number": 9,
+      "original": "هُوَ ٱلَّذِیٓ أَرۡسَلَ رَسُولَهُۥ بِٱلۡهُدَىٰ وَدِينِ ٱلۡحَقِّ لِيُظۡهِرَهُۥ عَلَى ٱلدِّينِ كُلِّهِۦ وَلَوۡ كَرِهَ ٱلۡمُشۡرِكُونَ",
+      "omittedInBase": false,
+      "translation": "It is He who sent His Messenger with the guidance and the true religion, to make it prevail over all religions, even though the idolaters dislike it."
+    },
+    {
+      "osisId": "S061.61.10",
+      "chapter": 61,
+      "number": 10,
+      "original": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ هَلۡ أَدُلُّكُمۡ عَلَىٰ تِجَٰرَةٍۢ تُنجِيكُم مِّنۡ عَذَابٍ أَلِيمٍۢ",
+      "omittedInBase": false,
+      "translation": "O you who believe! Shall I inform you of a trade that will save you from a painful torment?"
+    },
+    {
+      "osisId": "S061.61.11",
+      "chapter": 61,
+      "number": 11,
+      "original": "تُؤۡمِنُونَ بِٱللَّهِ وَرَسُولِهِۦ وَتُجَٰهِدُونَ فِی سَبِيلِ ٱللَّهِ بِأَمۡوَٰلِكُمۡ وَأَنفُسِكُمۡۚ ذَٰلِكُمۡ خَيۡرٌۭ لَّكُمۡ إِن كُنتُمۡ تَعۡلَمُونَ",
+      "omittedInBase": false,
+      "translation": "That you believe in Allah and His Messenger, and strive in the cause of Allah with your possessions and yourselves. That is best for you, if you only knew."
+    },
+    {
+      "osisId": "S061.61.12",
+      "chapter": 61,
+      "number": 12,
+      "original": "يَغۡفِرۡ لَكُمۡ ذُنُوبَكُمۡ وَيُدۡخِلۡكُمۡ جَنَّٰتٍۢ تَجۡرِی مِن تَحۡتِهَا ٱلۡأَنۡهَٰرُ وَمَسَٰكِنَ طَيِّبَةًۭ فِی جَنَّٰتِ عَدۡنٍۢۚ ذَٰلِكَ ٱلۡفَوۡزُ ٱلۡعَظِيمُ",
+      "omittedInBase": false,
+      "translation": "He will forgive you your sins; and will admit you into gardens beneath which rivers flow, and into beautiful mansions in the Gardens of Eden. That is the supreme success."
+    },
+    {
+      "osisId": "S061.61.13",
+      "chapter": 61,
+      "number": 13,
+      "original": "وَأُخۡرَىٰ تُحِبُّونَهَاۖ نَصۡرٌۭ مِّنَ ٱللَّهِ وَفَتۡحٌۭ قَرِيبٌۭۗ وَبَشِّرِ ٱلۡمُؤۡمِنِينَ",
+      "omittedInBase": false,
+      "translation": "And something else you love: support from Allah, and imminent victory. So give good news to the believers."
+    },
+    {
+      "osisId": "S061.61.14",
+      "chapter": 61,
+      "number": 14,
+      "original": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ كُونُوٓا۟ أَنصَارَ ٱللَّهِ كَمَا قَالَ عِيسَى ٱبۡنُ مَرۡيَمَ لِلۡحَوَارِيِّۧنَ مَنۡ أَنصَارِیٓ إِلَى ٱللَّهِۖ قَالَ ٱلۡحَوَارِيُّونَ نَحۡنُ أَنصَارُ ٱللَّهِۖ فَـَٔامَنَت طَّآئِفَةٌۭ مِّنۢ بَنِیٓ إِسۡرَٰٓءِيلَ وَكَفَرَت طَّآئِفَةٌۭۖ فَأَيَّدۡنَا ٱلَّذِينَ ءَامَنُوا۟ عَلَىٰ عَدُوِّهِمۡ فَأَصۡبَحُوا۟ ظَٰهِرِينَ",
+      "omittedInBase": false,
+      "translation": "O you who believe! Be supporters of Allah, as Jesus son of Mary said to the disciples, “Who are my supporters towards Allah?” The disciples said, “We are Allah’s supporters.” So a group of the Children of Israel believed, while another group disbelieved. We supported those who believed against their foe, so they became dominant."
+    }
+  ]
+}

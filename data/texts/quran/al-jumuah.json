@@ -1,0 +1,97 @@
+{
+  "osis": "S062",
+  "slug": "al-jumuah",
+  "title": "Al-Jumu'ah",
+  "abbreviation": "S062",
+  "sortOrder": 62,
+  "verses": [
+    {
+      "osisId": "S062.62.1",
+      "chapter": 62,
+      "number": 1,
+      "original": "يُسَبِّحُ لِلَّهِ مَا فِی ٱلسَّمَٰوَٰتِ وَمَا فِی ٱلۡأَرۡضِ ٱلۡمَلِكِ ٱلۡقُدُّوسِ ٱلۡعَزِيزِ ٱلۡحَكِيمِ",
+      "omittedInBase": false,
+      "translation": "Everything in the heavens and the earth glorifies Allah, the Sovereign, the Holy, the Almighty, the Wise."
+    },
+    {
+      "osisId": "S062.62.2",
+      "chapter": 62,
+      "number": 2,
+      "original": "هُوَ ٱلَّذِی بَعَثَ فِی ٱلۡأُمِّيِّۧنَ رَسُولًۭا مِّنۡهُمۡ يَتۡلُوا۟ عَلَيۡهِمۡ ءَايَٰتِهِۦ وَيُزَكِّيهِمۡ وَيُعَلِّمُهُمُ ٱلۡكِتَٰبَ وَٱلۡحِكۡمَةَ وَإِن كَانُوا۟ مِن قَبۡلُ لَفِی ضَلَٰلٍۢ مُّبِينٍۢ",
+      "omittedInBase": false,
+      "translation": "It is He who sent among the unlettered a messenger from themselves; reciting His revelations to them, and purifying them, and teaching them the Scripture and wisdom; although they were in obvious error before that."
+    },
+    {
+      "osisId": "S062.62.3",
+      "chapter": 62,
+      "number": 3,
+      "original": "وَءَاخَرِينَ مِنۡهُمۡ لَمَّا يَلۡحَقُوا۟ بِهِمۡۚ وَهُوَ ٱلۡعَزِيزُ ٱلۡحَكِيمُ",
+      "omittedInBase": false,
+      "translation": "And others from them, who have not yet joined them. He is the Glorious, the Wise."
+    },
+    {
+      "osisId": "S062.62.4",
+      "chapter": 62,
+      "number": 4,
+      "original": "ذَٰلِكَ فَضۡلُ ٱللَّهِ يُؤۡتِيهِ مَن يَشَآءُۚ وَٱللَّهُ ذُو ٱلۡفَضۡلِ ٱلۡعَظِيمِ",
+      "omittedInBase": false,
+      "translation": "That is Allah’s grace, which He grants to whomever He wills. Allah is Possessor of limitless grace."
+    },
+    {
+      "osisId": "S062.62.5",
+      "chapter": 62,
+      "number": 5,
+      "original": "مَثَلُ ٱلَّذِينَ حُمِّلُوا۟ ٱلتَّوۡرَىٰةَ ثُمَّ لَمۡ يَحۡمِلُوهَا كَمَثَلِ ٱلۡحِمَارِ يَحۡمِلُ أَسۡفَارًۢاۚ بِئۡسَ مَثَلُ ٱلۡقَوۡمِ ٱلَّذِينَ كَذَّبُوا۟ بِـَٔايَٰتِ ٱللَّهِۚ وَٱللَّهُ لَا يَهۡدِی ٱلۡقَوۡمَ ٱلظَّٰلِمِينَ",
+      "omittedInBase": false,
+      "translation": "The example of those who were entrusted with the Torah, but then failed to uphold it, is like the donkey carrying works of literature. Miserable is the example of the people who denounce Allah’s revelations. Allah does not guide the wrongdoing people."
+    },
+    {
+      "osisId": "S062.62.6",
+      "chapter": 62,
+      "number": 6,
+      "original": "قُلۡ يَٰٓأَيُّهَا ٱلَّذِينَ هَادُوٓا۟ إِن زَعَمۡتُمۡ أَنَّكُمۡ أَوۡلِيَآءُ لِلَّهِ مِن دُونِ ٱلنَّاسِ فَتَمَنَّوُا۟ ٱلۡمَوۡتَ إِن كُنتُمۡ صَٰدِقِينَ",
+      "omittedInBase": false,
+      "translation": "Say, “O you who follow Judaism, if you claim to be the chosen of Allah, to the exclusion of the rest of mankind, then wish for death if you are sincere.”"
+    },
+    {
+      "osisId": "S062.62.7",
+      "chapter": 62,
+      "number": 7,
+      "original": "وَلَا يَتَمَنَّوۡنَهُۥٓ أَبَدًۢا بِمَا قَدَّمَتۡ أَيۡدِيهِمۡۚ وَٱللَّهُ عَلِيمٌۢ بِٱلظَّٰلِمِينَ",
+      "omittedInBase": false,
+      "translation": "But they will not wish for it, ever, due to what their hands have advanced. Allah knows well the wrongdoers."
+    },
+    {
+      "osisId": "S062.62.8",
+      "chapter": 62,
+      "number": 8,
+      "original": "قُلۡ إِنَّ ٱلۡمَوۡتَ ٱلَّذِی تَفِرُّونَ مِنۡهُ فَإِنَّهُۥ مُلَٰقِيكُمۡۖ ثُمَّ تُرَدُّونَ إِلَىٰ عَٰلِمِ ٱلۡغَيۡبِ وَٱلشَّهَٰدَةِ فَيُنَبِّئُكُم بِمَا كُنتُمۡ تَعۡمَلُونَ",
+      "omittedInBase": false,
+      "translation": "Say, “The death from which you flee will catch up with you; then you will be returned to the Knower of the Invisible and the Visible, and He will inform you of what you used to do.”"
+    },
+    {
+      "osisId": "S062.62.9",
+      "chapter": 62,
+      "number": 9,
+      "original": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓا۟ إِذَا نُودِیَ لِلصَّلَوٰةِ مِن يَوۡمِ ٱلۡجُمُعَةِ فَٱسۡعَوۡا۟ إِلَىٰ ذِكۡرِ ٱللَّهِ وَذَرُوا۟ ٱلۡبَيۡعَۚ ذَٰلِكُمۡ خَيۡرٌۭ لَّكُمۡ إِن كُنتُمۡ تَعۡلَمُونَ",
+      "omittedInBase": false,
+      "translation": "O you who believe! When the call is made for prayer on Congregation Day, hasten to the remembrance of Allah, and drop all business. That is better for you, if you only knew."
+    },
+    {
+      "osisId": "S062.62.10",
+      "chapter": 62,
+      "number": 10,
+      "original": "فَإِذَا قُضِيَتِ ٱلصَّلَوٰةُ فَٱنتَشِرُوا۟ فِی ٱلۡأَرۡضِ وَٱبۡتَغُوا۟ مِن فَضۡلِ ٱللَّهِ وَٱذۡكُرُوا۟ ٱللَّهَ كَثِيرًۭا لَّعَلَّكُمۡ تُفۡلِحُونَ",
+      "omittedInBase": false,
+      "translation": "Then, when the prayer is concluded, disperse through the land, and seek Allah’s bounty, and remember Allah much, so that you may prosper."
+    },
+    {
+      "osisId": "S062.62.11",
+      "chapter": 62,
+      "number": 11,
+      "original": "وَإِذَا رَأَوۡا۟ تِجَٰرَةً أَوۡ لَهۡوًا ٱنفَضُّوٓا۟ إِلَيۡهَا وَتَرَكُوكَ قَآئِمًۭاۚ قُلۡ مَا عِندَ ٱللَّهِ خَيۡرٌۭ مِّنَ ٱللَّهۡوِ وَمِنَ ٱلتِّجَٰرَةِۚ وَٱللَّهُ خَيۡرُ ٱلرَّٰزِقِينَ",
+      "omittedInBase": false,
+      "translation": "Yet whenever they come across some business, or some entertainment, they scramble towards it, and leave you standing. Say, “What is with Allah is better than entertainment and business; and Allah is the Best of providers.”"
+    }
+  ]
+}

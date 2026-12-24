@@ -12,7 +12,7 @@ for (const book of readings) {
   const seo = bookSeo(book.slug);
   assert(seo?.intro, book.slug);
   assert(seo.title.includes(book.languageCode === "hbo" ? "Hebrew & English" : book.languageCode === "ar" ? "Arabic & English" : book.languageCode === "en" ? "English" : "Greek & English"));
-  assert(seo.title.includes(book.chapters.length === 1 ? "1 chapter" : book.chapters.length + " chapters"));
+  assert(seo.title.includes(book.work === "quran" ? `Surah ${book.chapters[0]}, ${book.verses} ayahs` : book.chapters.length === 1 ? "1 chapter" : book.chapters.length + " chapters"));
   assert(seo.description.startsWith("Read " + book.title));
   const links = relatedBooks(book.slug);
   assert(links.length >= 1 && links.length <= 4, book.slug);

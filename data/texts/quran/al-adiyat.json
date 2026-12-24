@@ -1,0 +1,97 @@
+{
+  "osis": "S100",
+  "slug": "al-adiyat",
+  "title": "Al-'Adiyat",
+  "abbreviation": "S100",
+  "sortOrder": 100,
+  "verses": [
+    {
+      "osisId": "S100.100.1",
+      "chapter": 100,
+      "number": 1,
+      "original": "وَٱلۡعَٰدِيَٰتِ ضَبۡحًۭا",
+      "omittedInBase": false,
+      "translation": "By the racers panting."
+    },
+    {
+      "osisId": "S100.100.2",
+      "chapter": 100,
+      "number": 2,
+      "original": "فَٱلۡمُورِيَٰتِ قَدۡحًۭا",
+      "omittedInBase": false,
+      "translation": "Igniting sparks."
+    },
+    {
+      "osisId": "S100.100.3",
+      "chapter": 100,
+      "number": 3,
+      "original": "فَٱلۡمُغِيرَٰتِ صُبۡحًۭا",
+      "omittedInBase": false,
+      "translation": "Raiding at dawn."
+    },
+    {
+      "osisId": "S100.100.4",
+      "chapter": 100,
+      "number": 4,
+      "original": "فَأَثَرۡنَ بِهِۦ نَقۡعًۭا",
+      "omittedInBase": false,
+      "translation": "Raising clouds of dust."
+    },
+    {
+      "osisId": "S100.100.5",
+      "chapter": 100,
+      "number": 5,
+      "original": "فَوَسَطۡنَ بِهِۦ جَمۡعًا",
+      "omittedInBase": false,
+      "translation": "Storming into the midst."
+    },
+    {
+      "osisId": "S100.100.6",
+      "chapter": 100,
+      "number": 6,
+      "original": "إِنَّ ٱلۡإِنسَٰنَ لِرَبِّهِۦ لَكَنُودٌۭ",
+      "omittedInBase": false,
+      "translation": "Indeed, the human being is ungrateful to his Lord."
+    },
+    {
+      "osisId": "S100.100.7",
+      "chapter": 100,
+      "number": 7,
+      "original": "وَإِنَّهُۥ عَلَىٰ ذَٰلِكَ لَشَهِيدٌۭ",
+      "omittedInBase": false,
+      "translation": "And he bears witness to that."
+    },
+    {
+      "osisId": "S100.100.8",
+      "chapter": 100,
+      "number": 8,
+      "original": "وَإِنَّهُۥ لِحُبِّ ٱلۡخَيۡرِ لَشَدِيدٌ",
+      "omittedInBase": false,
+      "translation": "And he is fierce in his love of wealth."
+    },
+    {
+      "osisId": "S100.100.9",
+      "chapter": 100,
+      "number": 9,
+      "original": "أَفَلَا يَعۡلَمُ إِذَا بُعۡثِرَ مَا فِی ٱلۡقُبُورِ",
+      "omittedInBase": false,
+      "translation": "Does he not know? When the contents of the graves are scattered around."
+    },
+    {
+      "osisId": "S100.100.10",
+      "chapter": 100,
+      "number": 10,
+      "original": "وَحُصِّلَ مَا فِی ٱلصُّدُورِ",
+      "omittedInBase": false,
+      "translation": "And the contents of the hearts are obtained."
+    },
+    {
+      "osisId": "S100.100.11",
+      "chapter": 100,
+      "number": 11,
+      "original": "إِنَّ رَبَّهُم بِهِمۡ يَوۡمَئِذٍۢ لَّخَبِيرٌ",
+      "omittedInBase": false,
+      "translation": "Their Lord, on that Day, is fully Informed of them."
+    }
+  ]
+}

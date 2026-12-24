@@ -10,7 +10,7 @@ export const SCRIPTURE_WORKS = [
 
 export type ScriptureWork = (typeof SCRIPTURE_WORKS)[number];
 
-export const SCRIPTURE_LICENSES = ["public-domain", "cc-by-3.0", "cc-by-4.0"] as const;
+export const SCRIPTURE_LICENSES = ["public-domain", "cc-by-3.0", "cc-by-4.0", "cc-by-sa-4.0", "cc-by-nd-4.0"] as const;
 export type ScriptureLicense = (typeof SCRIPTURE_LICENSES)[number];
 
 export type ScriptureRights = {
@@ -296,18 +296,18 @@ export const EXPANSION_COLLECTIONS: readonly ScriptureCollection[] = [
     chapterLabel: "Surah",
     verseLabel: "Ayah",
     originalLabel: "Arabic",
-    translationTitle: "Pickthall 1930",
-    translationSlug: "pickthall-1930",
+    translationTitle: "ClearQuran (Allah Edition, 2026)",
+    translationSlug: "clearquran-allah-2026",
     original: pendingOriginal(
-      "Tanzil Uthmani Arabic, CC BY 3.0; verbatim only under Tanzil terms. Import pending.",
-      "https://tanzil.net/docs/Text_License",
-      "cc-by-3.0",
+      "Corpus Coranicum, Cairo 1924, BBAW, Arabic extracted from TEI; CC BY-SA 4.0.",
+      "https://github.com/telota/corpus-coranicum-tei",
+      "cc-by-sa-4.0",
       false,
     ),
     translation: pendingOriginal(
-      "Marmaduke Pickthall (1930), public-domain original publication in the US. Exact digital witness and verse alignment not yet verified.",
-      "https://en.wikisource.org/wiki/File:The_Meaning_of_the_Glorious_Koran_(1930).pdf",
-      "public-domain",
+      "Translation by Talal Itani, ClearQuran.com, Allah Edition, October 9, 2026; CC BY-ND 4.0. Read-only.",
+      "https://clearquran.com/download/",
+      "cc-by-nd-4.0",
       false,
     ),
     books: QURAN_SURAHS,

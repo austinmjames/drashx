@@ -1,0 +1,97 @@
+{
+  "osis": "S063",
+  "slug": "al-munafiqun",
+  "title": "Al-Munafiqun",
+  "abbreviation": "S063",
+  "sortOrder": 63,
+  "verses": [
+    {
+      "osisId": "S063.63.1",
+      "chapter": 63,
+      "number": 1,
+      "original": "إِذَا جَآءَكَ ٱلۡمُنَٰفِقُونَ قَالُوا۟ نَشۡهَدُ إِنَّكَ لَرَسُولُ ٱللَّهِ وَٱللَّهُ يَعۡلَمُ إِنَّكَ لَرَسُولُهُۥ وَٱللَّهُ يَشۡهَدُ إِنَّ ٱلۡمُنَٰفِقِينَ لَكَٰذِبُونَ",
+      "omittedInBase": false,
+      "translation": "When the hypocrites come to you, they say, “We bear witness that you are Allah’s Messenger.” Allah knows that you are His Messenger, and Allah bears witness that the hypocrites are liars."
+    },
+    {
+      "osisId": "S063.63.2",
+      "chapter": 63,
+      "number": 2,
+      "original": "ٱتَّخَذُوٓا۟ أَيۡمَٰنَهُمۡ جُنَّةًۭ فَصَدُّوا۟ عَن سَبِيلِ ٱللَّهِۚ إِنَّهُمۡ سَآءَ مَا كَانُوا۟ يَعۡمَلُونَ",
+      "omittedInBase": false,
+      "translation": "They treat their oaths as a cover, and so they repel others from Allah’s path. Evil is what they do."
+    },
+    {
+      "osisId": "S063.63.3",
+      "chapter": 63,
+      "number": 3,
+      "original": "ذَٰلِكَ بِأَنَّهُمۡ ءَامَنُوا۟ ثُمَّ كَفَرُوا۟ فَطُبِعَ عَلَىٰ قُلُوبِهِمۡ فَهُمۡ لَا يَفۡقَهُونَ",
+      "omittedInBase": false,
+      "translation": "That is because they believed, and then disbelieved; so their hearts were sealed, and they cannot understand."
+    },
+    {
+      "osisId": "S063.63.4",
+      "chapter": 63,
+      "number": 4,
+      "original": "وَإِذَا رَأَيۡتَهُمۡ تُعۡجِبُكَ أَجۡسَامُهُمۡۖ وَإِن يَقُولُوا۟ تَسۡمَعۡ لِقَوۡلِهِمۡۖ كَأَنَّهُمۡ خُشُبٌۭ مُّسَنَّدَةٌۭۖ يَحۡسَبُونَ كُلَّ صَيۡحَةٍ عَلَيۡهِمۡۚ هُمُ ٱلۡعَدُوُّ فَٱحۡذَرۡهُمۡۚ قَٰتَلَهُمُ ٱللَّهُۖ أَنَّىٰ يُؤۡفَكُونَ",
+      "omittedInBase": false,
+      "translation": "When you see them, their appearance impresses you. And when they speak, you listen to what they say. They are like propped-up timber. They think every shout is aimed at them. They are the enemy, so beware of them. Allah condemns them; how deluded they are!"
+    },
+    {
+      "osisId": "S063.63.5",
+      "chapter": 63,
+      "number": 5,
+      "original": "وَإِذَا قِيلَ لَهُمۡ تَعَالَوۡا۟ يَسۡتَغۡفِرۡ لَكُمۡ رَسُولُ ٱللَّهِ لَوَّوۡا۟ رُءُوسَهُمۡ وَرَأَيۡتَهُمۡ يَصُدُّونَ وَهُم مُّسۡتَكۡبِرُونَ",
+      "omittedInBase": false,
+      "translation": "And when it is said to them, “Come, the Messenger of Allah will ask forgiveness for you,” they bend their heads, and you see them turning away arrogantly."
+    },
+    {
+      "osisId": "S063.63.6",
+      "chapter": 63,
+      "number": 6,
+      "original": "سَوَآءٌ عَلَيۡهِمۡ أَسۡتَغۡفَرۡتَ لَهُمۡ أَمۡ لَمۡ تَسۡتَغۡفِرۡ لَهُمۡ لَن يَغۡفِرَ ٱللَّهُ لَهُمۡۚ إِنَّ ٱللَّهَ لَا يَهۡدِی ٱلۡقَوۡمَ ٱلۡفَٰسِقِينَ",
+      "omittedInBase": false,
+      "translation": "It is the same for them, whether you ask forgiveness for them, or do not ask forgiveness for them; Allah will not forgive them. Allah does not guide the sinful people."
+    },
+    {
+      "osisId": "S063.63.7",
+      "chapter": 63,
+      "number": 7,
+      "original": "هُمُ ٱلَّذِينَ يَقُولُونَ لَا تُنفِقُوا۟ عَلَىٰ مَنۡ عِندَ رَسُولِ ٱللَّهِ حَتَّىٰ يَنفَضُّوا۟ۗ وَلِلَّهِ خَزَآىِٕنُ ٱلسَّمَٰوَٰتِ وَٱلۡأَرۡضِ وَلَٰكِنَّ ٱلۡمُنَٰفِقِينَ لَا يَفۡقَهُونَ",
+      "omittedInBase": false,
+      "translation": "It is they who say, “Do not spend anything on those who side with Allah’s Messenger, unless they have dispersed.” To Allah belong the treasures of the heavens and the earth, but the hypocrites do not understand."
+    },
+    {
+      "osisId": "S063.63.8",
+      "chapter": 63,
+      "number": 8,
+      "original": "يَقُولُونَ لَىِٕن رَّجَعۡنَآ إِلَى ٱلۡمَدِينَةِ لَيُخۡرِجَنَّ ٱلۡأَعَزُّ مِنۡهَا ٱلۡأَذَلَّۚ وَلِلَّهِ ٱلۡعِزَّةُ وَلِرَسُولِهِۦ وَلِلۡمُؤۡمِنِينَ وَلَٰكِنَّ ٱلۡمُنَٰفِقِينَ لَا يَعۡلَمُونَ",
+      "omittedInBase": false,
+      "translation": "They say, “If we return to the City, the more powerful therein will evict the weak.” But power belongs to Allah, and His Messenger, and the believers; but the hypocrites do not know."
+    },
+    {
+      "osisId": "S063.63.9",
+      "chapter": 63,
+      "number": 9,
+      "original": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ لَا تُلۡهِكُمۡ أَمۡوَٰلُكُمۡ وَلَآ أَوۡلَٰدُكُمۡ عَن ذِكۡرِ ٱللَّهِۚ وَمَن يَفۡعَلۡ ذَٰلِكَ فَأُو۟لَٰٓئِكَ هُمُ ٱلۡخَٰسِرُونَ",
+      "omittedInBase": false,
+      "translation": "O you who believe! Let neither your possessions nor your children distract you from the remembrance of Allah. Whoever does that—these are the losers."
+    },
+    {
+      "osisId": "S063.63.10",
+      "chapter": 63,
+      "number": 10,
+      "original": "وَأَنفِقُوا۟ مِن مَّا رَزَقۡنَٰكُم مِّن قَبۡلِ أَن يَأۡتِیَ أَحَدَكُمُ ٱلۡمَوۡتُ فَيَقُولَ رَبِّ لَوۡلَآ أَخَّرۡتَنِیٓ إِلَىٰۤ أَجَلٍۢ قَرِيبٍۢ فَأَصَّدَّقَ وَأَكُن مِّنَ ٱلصَّٰلِحِينَ",
+      "omittedInBase": false,
+      "translation": "And give from what We have provided for you, before death approaches one of you, and he says, “My Lord, if only You would delay me for a short while, so that I may be charitable, and be one of the righteous.”"
+    },
+    {
+      "osisId": "S063.63.11",
+      "chapter": 63,
+      "number": 11,
+      "original": "وَلَن يُؤَخِّرَ ٱللَّهُ نَفۡسًا إِذَا جَآءَ أَجَلُهَاۚ وَٱللَّهُ خَبِيرٌۢ بِمَا تَعۡمَلُونَ",
+      "omittedInBase": false,
+      "translation": "But Allah will not delay a soul when its time has come. Allah is Informed of what you do."
+    }
+  ]
+}

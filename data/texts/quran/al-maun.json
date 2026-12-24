@@ -1,0 +1,65 @@
+{
+  "osis": "S107",
+  "slug": "al-maun",
+  "title": "Al-Ma'un",
+  "abbreviation": "S107",
+  "sortOrder": 107,
+  "verses": [
+    {
+      "osisId": "S107.107.1",
+      "chapter": 107,
+      "number": 1,
+      "original": "أَرَءَيۡتَ ٱلَّذِی يُكَذِّبُ بِٱلدِّينِ",
+      "omittedInBase": false,
+      "translation": "Have you considered him who denies the religion?"
+    },
+    {
+      "osisId": "S107.107.2",
+      "chapter": 107,
+      "number": 2,
+      "original": "فَذَٰلِكَ ٱلَّذِی يَدُعُّ ٱلۡيَتِيمَ",
+      "omittedInBase": false,
+      "translation": "It is he who mistreats the orphan."
+    },
+    {
+      "osisId": "S107.107.3",
+      "chapter": 107,
+      "number": 3,
+      "original": "وَلَا يَحُضُّ عَلَىٰ طَعَامِ ٱلۡمِسۡكِينِ",
+      "omittedInBase": false,
+      "translation": "And does not encourage the feeding of the poor."
+    },
+    {
+      "osisId": "S107.107.4",
+      "chapter": 107,
+      "number": 4,
+      "original": "فَوَيۡلٌۭ لِّلۡمُصَلِّينَ",
+      "omittedInBase": false,
+      "translation": "So woe to those who pray."
+    },
+    {
+      "osisId": "S107.107.5",
+      "chapter": 107,
+      "number": 5,
+      "original": "ٱلَّذِينَ هُمۡ عَن صَلَاتِهِمۡ سَاهُونَ",
+      "omittedInBase": false,
+      "translation": "Those who are heedless of their prayers."
+    },
+    {
+      "osisId": "S107.107.6",
+      "chapter": 107,
+      "number": 6,
+      "original": "ٱلَّذِينَ هُمۡ يُرَآءُونَ",
+      "omittedInBase": false,
+      "translation": "Those who put on the appearance."
+    },
+    {
+      "osisId": "S107.107.7",
+      "chapter": 107,
+      "number": 7,
+      "original": "وَيَمۡنَعُونَ ٱلۡمَاعُونَ",
+      "omittedInBase": false,
+      "translation": "And withhold the assistance."
+    }
+  ]
+}

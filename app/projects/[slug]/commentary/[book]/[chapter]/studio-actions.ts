@@ -22,6 +22,7 @@ export async function mutateStudio(route: CommentaryRoute, form: FormData): Prom
   const error = (message: string): StudioResult => ({ ok: false, message });
   const field = (key: string) => String(form.get(key) ?? "").trim();
   const op = field("op");
+  if (catalog.work === "quran" && (op === "translation" || op === "reset-translation")) return error("This Quran edition is read-only. Commentary can be edited.");
   const verseId = Number(field("verse"));
   const entry = Number(field("entry")) || null;
   const suppliedBase = field("translationBase");

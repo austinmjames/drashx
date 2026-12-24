@@ -1,0 +1,777 @@
+{
+  "osis": "S056",
+  "slug": "al-waqiah",
+  "title": "Al-Waqi'ah",
+  "abbreviation": "S056",
+  "sortOrder": 56,
+  "verses": [
+    {
+      "osisId": "S056.56.1",
+      "chapter": 56,
+      "number": 1,
+      "original": "إِذَا وَقَعَتِ ٱلۡوَاقِعَةُ",
+      "omittedInBase": false,
+      "translation": "When the inevitable occurs."
+    },
+    {
+      "osisId": "S056.56.2",
+      "chapter": 56,
+      "number": 2,
+      "original": "لَيۡسَ لِوَقۡعَتِهَا كَاذِبَةٌ",
+      "omittedInBase": false,
+      "translation": "Of its occurrence, there is no denial."
+    },
+    {
+      "osisId": "S056.56.3",
+      "chapter": 56,
+      "number": 3,
+      "original": "خَافِضَةٌۭ رَّافِعَةٌ",
+      "omittedInBase": false,
+      "translation": "Bringing low, raising high."
+    },
+    {
+      "osisId": "S056.56.4",
+      "chapter": 56,
+      "number": 4,
+      "original": "إِذَا رُجَّتِ ٱلۡأَرۡضُ رَجًّۭا",
+      "omittedInBase": false,
+      "translation": "When the earth is shaken with a shock."
+    },
+    {
+      "osisId": "S056.56.5",
+      "chapter": 56,
+      "number": 5,
+      "original": "وَبُسَّتِ ٱلۡجِبَالُ بَسًّۭا",
+      "omittedInBase": false,
+      "translation": "And the mountains are crushed and crumbled."
+    },
+    {
+      "osisId": "S056.56.6",
+      "chapter": 56,
+      "number": 6,
+      "original": "فَكَانَتۡ هَبَآءًۭ مُّنۢبَثًّۭا",
+      "omittedInBase": false,
+      "translation": "And they become scattered dust."
+    },
+    {
+      "osisId": "S056.56.7",
+      "chapter": 56,
+      "number": 7,
+      "original": "وَكُنتُمۡ أَزۡوَٰجًۭا ثَلَٰثَةًۭ",
+      "omittedInBase": false,
+      "translation": "And you become three classes."
+    },
+    {
+      "osisId": "S056.56.8",
+      "chapter": 56,
+      "number": 8,
+      "original": "فَأَصۡحَٰبُ ٱلۡمَيۡمَنَةِ مَآ أَصۡحَٰبُ ٱلۡمَيۡمَنَةِ",
+      "omittedInBase": false,
+      "translation": "Those on the Right—what of those on the Right?"
+    },
+    {
+      "osisId": "S056.56.9",
+      "chapter": 56,
+      "number": 9,
+      "original": "وَأَصۡحَٰبُ ٱلۡمَشۡـَٔمَةِ مَآ أَصۡحَٰبُ ٱلۡمَشۡـَٔمَةِ",
+      "omittedInBase": false,
+      "translation": "And those on the Left—what of those on the Left?"
+    },
+    {
+      "osisId": "S056.56.10",
+      "chapter": 56,
+      "number": 10,
+      "original": "وَٱلسَّٰبِقُونَ ٱلسَّٰبِقُونَ",
+      "omittedInBase": false,
+      "translation": "And the forerunners, the forerunners."
+    },
+    {
+      "osisId": "S056.56.11",
+      "chapter": 56,
+      "number": 11,
+      "original": "أُو۟لَٰٓئِكَ ٱلۡمُقَرَّبُونَ",
+      "omittedInBase": false,
+      "translation": "Those are the nearest."
+    },
+    {
+      "osisId": "S056.56.12",
+      "chapter": 56,
+      "number": 12,
+      "original": "فِی جَنَّٰتِ ٱلنَّعِيمِ",
+      "omittedInBase": false,
+      "translation": "In the Gardens of Bliss."
+    },
+    {
+      "osisId": "S056.56.13",
+      "chapter": 56,
+      "number": 13,
+      "original": "ثُلَّةٌۭ مِّنَ ٱلۡأَوَّلِينَ",
+      "omittedInBase": false,
+      "translation": "A throng from the ancients."
+    },
+    {
+      "osisId": "S056.56.14",
+      "chapter": 56,
+      "number": 14,
+      "original": "وَقَلِيلٌۭ مِّنَ ٱلۡٴَاخِرِينَ",
+      "omittedInBase": false,
+      "translation": "And a small band from the latecomers."
+    },
+    {
+      "osisId": "S056.56.15",
+      "chapter": 56,
+      "number": 15,
+      "original": "عَلَىٰ سُرُرٍۢ مَّوۡضُونَةٍۢ",
+      "omittedInBase": false,
+      "translation": "On luxurious furnishings."
+    },
+    {
+      "osisId": "S056.56.16",
+      "chapter": 56,
+      "number": 16,
+      "original": "مُّتَّكِـِٔينَ عَلَيۡهَا مُتَقَٰبِلِينَ",
+      "omittedInBase": false,
+      "translation": "Reclining on them, facing one another."
+    },
+    {
+      "osisId": "S056.56.17",
+      "chapter": 56,
+      "number": 17,
+      "original": "يَطُوفُ عَلَيۡهِمۡ وِلۡدَٰنٌۭ مُّخَلَّدُونَ",
+      "omittedInBase": false,
+      "translation": "Serving them will be immortalized youth."
+    },
+    {
+      "osisId": "S056.56.18",
+      "chapter": 56,
+      "number": 18,
+      "original": "بِأَكۡوَابٍۢ وَأَبَارِيقَ وَكَأۡسٍۢ مِّن مَّعِينٍۢ",
+      "omittedInBase": false,
+      "translation": "With cups, pitchers, and sparkling drinks."
+    },
+    {
+      "osisId": "S056.56.19",
+      "chapter": 56,
+      "number": 19,
+      "original": "لَّا يُصَدَّعُونَ عَنۡهَا وَلَا يُنزِفُونَ",
+      "omittedInBase": false,
+      "translation": "Causing them neither headache, nor intoxication."
+    },
+    {
+      "osisId": "S056.56.20",
+      "chapter": 56,
+      "number": 20,
+      "original": "وَفَٰكِهَةٍۢ مِّمَّا يَتَخَيَّرُونَ",
+      "omittedInBase": false,
+      "translation": "And fruits of their choice."
+    },
+    {
+      "osisId": "S056.56.21",
+      "chapter": 56,
+      "number": 21,
+      "original": "وَلَحۡمِ طَيۡرٍۢ مِّمَّا يَشۡتَهُونَ",
+      "omittedInBase": false,
+      "translation": "And meat of birds that they may desire."
+    },
+    {
+      "osisId": "S056.56.22",
+      "chapter": 56,
+      "number": 22,
+      "original": "وَحُورٌ عِينٌۭ",
+      "omittedInBase": false,
+      "translation": "And lovely companions."
+    },
+    {
+      "osisId": "S056.56.23",
+      "chapter": 56,
+      "number": 23,
+      "original": "كَأَمۡثَٰلِ ٱللُّؤۡلُوِٕ ٱلۡمَكۡنُونِ",
+      "omittedInBase": false,
+      "translation": "The likenesses of treasured pearls."
+    },
+    {
+      "osisId": "S056.56.24",
+      "chapter": 56,
+      "number": 24,
+      "original": "جَزَآءًۢ بِمَا كَانُوا۟ يَعۡمَلُونَ",
+      "omittedInBase": false,
+      "translation": "As a reward for what they used to do."
+    },
+    {
+      "osisId": "S056.56.25",
+      "chapter": 56,
+      "number": 25,
+      "original": "لَا يَسۡمَعُونَ فِيهَا لَغۡوًۭا وَلَا تَأۡثِيمًا",
+      "omittedInBase": false,
+      "translation": "Therein they will hear no nonsense, and no accusations."
+    },
+    {
+      "osisId": "S056.56.26",
+      "chapter": 56,
+      "number": 26,
+      "original": "إِلَّا قِيلًۭا سَلَٰمًۭا سَلَٰمًۭا",
+      "omittedInBase": false,
+      "translation": "But only the greeting: “Peace, peace.”"
+    },
+    {
+      "osisId": "S056.56.27",
+      "chapter": 56,
+      "number": 27,
+      "original": "وَأَصۡحَٰبُ ٱلۡيَمِينِ مَآ أَصۡحَٰبُ ٱلۡيَمِينِ",
+      "omittedInBase": false,
+      "translation": "And those on the Right—what of those on the Right?"
+    },
+    {
+      "osisId": "S056.56.28",
+      "chapter": 56,
+      "number": 28,
+      "original": "فِی سِدۡرٍۢ مَّخۡضُودٍۢ",
+      "omittedInBase": false,
+      "translation": "In lush orchards."
+    },
+    {
+      "osisId": "S056.56.29",
+      "chapter": 56,
+      "number": 29,
+      "original": "وَطَلۡحٍۢ مَّنضُودٍۢ",
+      "omittedInBase": false,
+      "translation": "And sweet-smelling plants."
+    },
+    {
+      "osisId": "S056.56.30",
+      "chapter": 56,
+      "number": 30,
+      "original": "وَظِلٍّ مَّمۡدُودٍۢ",
+      "omittedInBase": false,
+      "translation": "And extended shade."
+    },
+    {
+      "osisId": "S056.56.31",
+      "chapter": 56,
+      "number": 31,
+      "original": "وَمَآءٍۢ مَّسۡكُوبٍۢ",
+      "omittedInBase": false,
+      "translation": "And outpouring water."
+    },
+    {
+      "osisId": "S056.56.32",
+      "chapter": 56,
+      "number": 32,
+      "original": "وَفَٰكِهَةٍۢ كَثِيرَةٍۢ",
+      "omittedInBase": false,
+      "translation": "And abundant fruit."
+    },
+    {
+      "osisId": "S056.56.33",
+      "chapter": 56,
+      "number": 33,
+      "original": "لَّا مَقۡطُوعَةٍۢ وَلَا مَمۡنُوعَةٍۢ",
+      "omittedInBase": false,
+      "translation": "Neither withheld, nor forbidden."
+    },
+    {
+      "osisId": "S056.56.34",
+      "chapter": 56,
+      "number": 34,
+      "original": "وَفُرُشٍۢ مَّرۡفُوعَةٍ",
+      "omittedInBase": false,
+      "translation": "And uplifted mattresses."
+    },
+    {
+      "osisId": "S056.56.35",
+      "chapter": 56,
+      "number": 35,
+      "original": "إِنَّآ أَنشَأۡنَٰهُنَّ إِنشَآءًۭ",
+      "omittedInBase": false,
+      "translation": "We have created them of special creation."
+    },
+    {
+      "osisId": "S056.56.36",
+      "chapter": 56,
+      "number": 36,
+      "original": "فَجَعَلۡنَٰهُنَّ أَبۡكَارًا",
+      "omittedInBase": false,
+      "translation": "And made them virgins."
+    },
+    {
+      "osisId": "S056.56.37",
+      "chapter": 56,
+      "number": 37,
+      "original": "عُرُبًا أَتۡرَابًۭا",
+      "omittedInBase": false,
+      "translation": "Tender and un-aging."
+    },
+    {
+      "osisId": "S056.56.38",
+      "chapter": 56,
+      "number": 38,
+      "original": "لِّأَصۡحَٰبِ ٱلۡيَمِينِ",
+      "omittedInBase": false,
+      "translation": "For those on the Right."
+    },
+    {
+      "osisId": "S056.56.39",
+      "chapter": 56,
+      "number": 39,
+      "original": "ثُلَّةٌۭ مِّنَ ٱلۡأَوَّلِينَ",
+      "omittedInBase": false,
+      "translation": "A throng from the ancients."
+    },
+    {
+      "osisId": "S056.56.40",
+      "chapter": 56,
+      "number": 40,
+      "original": "وَثُلَّةٌۭ مِّنَ ٱلۡٴَاخِرِينَ",
+      "omittedInBase": false,
+      "translation": "And a throng from the latecomers."
+    },
+    {
+      "osisId": "S056.56.41",
+      "chapter": 56,
+      "number": 41,
+      "original": "وَأَصۡحَٰبُ ٱلشِّمَالِ مَآ أَصۡحَٰبُ ٱلشِّمَالِ",
+      "omittedInBase": false,
+      "translation": "And those on the Left—what of those on the Left?"
+    },
+    {
+      "osisId": "S056.56.42",
+      "chapter": 56,
+      "number": 42,
+      "original": "فِی سَمُومٍۢ وَحَمِيمٍۢ",
+      "omittedInBase": false,
+      "translation": "Amid searing wind and boiling water."
+    },
+    {
+      "osisId": "S056.56.43",
+      "chapter": 56,
+      "number": 43,
+      "original": "وَظِلٍّ مِّن يَحۡمُومٍۢ",
+      "omittedInBase": false,
+      "translation": "And a shadow of thick smoke."
+    },
+    {
+      "osisId": "S056.56.44",
+      "chapter": 56,
+      "number": 44,
+      "original": "لَّا بَارِدٍۢ وَلَا كَرِيمٍ",
+      "omittedInBase": false,
+      "translation": "Neither cool, nor refreshing."
+    },
+    {
+      "osisId": "S056.56.45",
+      "chapter": 56,
+      "number": 45,
+      "original": "إِنَّهُمۡ كَانُوا۟ قَبۡلَ ذَٰلِكَ مُتۡرَفِينَ",
+      "omittedInBase": false,
+      "translation": "They had lived before that in luxury."
+    },
+    {
+      "osisId": "S056.56.46",
+      "chapter": 56,
+      "number": 46,
+      "original": "وَكَانُوا۟ يُصِرُّونَ عَلَى ٱلۡحِنثِ ٱلۡعَظِيمِ",
+      "omittedInBase": false,
+      "translation": "And they used to persist in immense wrongdoing."
+    },
+    {
+      "osisId": "S056.56.47",
+      "chapter": 56,
+      "number": 47,
+      "original": "وَكَانُوا۟ يَقُولُونَ أَئِذَا مِتۡنَا وَكُنَّا تُرَابًۭا وَعِظَٰمًا أَءِنَّا لَمَبۡعُوثُونَ",
+      "omittedInBase": false,
+      "translation": "And they used to say, “When we are dead and turned into dust and bones, are we to be resurrected?"
+    },
+    {
+      "osisId": "S056.56.48",
+      "chapter": 56,
+      "number": 48,
+      "original": "أَوَءَابَآؤُنَا ٱلۡأَوَّلُونَ",
+      "omittedInBase": false,
+      "translation": "And our ancient ancestors too?”"
+    },
+    {
+      "osisId": "S056.56.49",
+      "chapter": 56,
+      "number": 49,
+      "original": "قُلۡ إِنَّ ٱلۡأَوَّلِينَ وَٱلۡٴَاخِرِينَ",
+      "omittedInBase": false,
+      "translation": "Say, “The first and the last."
+    },
+    {
+      "osisId": "S056.56.50",
+      "chapter": 56,
+      "number": 50,
+      "original": "لَمَجۡمُوعُونَ إِلَىٰ مِيقَٰتِ يَوۡمٍۢ مَّعۡلُومٍۢ",
+      "omittedInBase": false,
+      "translation": "Will be gathered for the appointment of a familiar Day.”"
+    },
+    {
+      "osisId": "S056.56.51",
+      "chapter": 56,
+      "number": 51,
+      "original": "ثُمَّ إِنَّكُمۡ أَيُّهَا ٱلضَّآلُّونَ ٱلۡمُكَذِّبُونَ",
+      "omittedInBase": false,
+      "translation": "Then you, you misguided, who deny the truth."
+    },
+    {
+      "osisId": "S056.56.52",
+      "chapter": 56,
+      "number": 52,
+      "original": "الَٴاَكِلُونَ مِن شَجَرٍۢ مِّن زَقُّومٍۢ",
+      "omittedInBase": false,
+      "translation": "Will be eating from the Tree of Bitterness."
+    },
+    {
+      "osisId": "S056.56.53",
+      "chapter": 56,
+      "number": 53,
+      "original": "فَمَالِـُٔونَ مِنۡهَا ٱلۡبُطُونَ",
+      "omittedInBase": false,
+      "translation": "Will be filling your bellies with it."
+    },
+    {
+      "osisId": "S056.56.54",
+      "chapter": 56,
+      "number": 54,
+      "original": "فَشَٰرِبُونَ عَلَيۡهِ مِنَ ٱلۡحَمِيمِ",
+      "omittedInBase": false,
+      "translation": "Will be drinking on top of it boiling water."
+    },
+    {
+      "osisId": "S056.56.55",
+      "chapter": 56,
+      "number": 55,
+      "original": "فَشَٰرِبُونَ شُرۡبَ ٱلۡهِيمِ",
+      "omittedInBase": false,
+      "translation": "Drinking like thirsty camels drink."
+    },
+    {
+      "osisId": "S056.56.56",
+      "chapter": 56,
+      "number": 56,
+      "original": "هَٰذَا نُزُلُهُمۡ يَوۡمَ ٱلدِّينِ",
+      "omittedInBase": false,
+      "translation": "That is their hospitality on the Day of Retribution."
+    },
+    {
+      "osisId": "S056.56.57",
+      "chapter": 56,
+      "number": 57,
+      "original": "نَحۡنُ خَلَقۡنَٰكُمۡ فَلَوۡلَا تُصَدِّقُونَ",
+      "omittedInBase": false,
+      "translation": "We created you—if only you would believe!"
+    },
+    {
+      "osisId": "S056.56.58",
+      "chapter": 56,
+      "number": 58,
+      "original": "أَفَرَءَيۡتُم مَّا تُمۡنُونَ",
+      "omittedInBase": false,
+      "translation": "Have you seen what you ejaculate?"
+    },
+    {
+      "osisId": "S056.56.59",
+      "chapter": 56,
+      "number": 59,
+      "original": "ءَأَنتُمۡ تَخۡلُقُونَهُۥٓ أَمۡ نَحۡنُ ٱلۡخَٰلِقُونَ",
+      "omittedInBase": false,
+      "translation": "Is it you who create it, or are We the Creator?"
+    },
+    {
+      "osisId": "S056.56.60",
+      "chapter": 56,
+      "number": 60,
+      "original": "نَحۡنُ قَدَّرۡنَا بَيۡنَكُمُ ٱلۡمَوۡتَ وَمَا نَحۡنُ بِمَسۡبُوقِينَ",
+      "omittedInBase": false,
+      "translation": "We have decreed death among you, and We will not be outstripped."
+    },
+    {
+      "osisId": "S056.56.61",
+      "chapter": 56,
+      "number": 61,
+      "original": "عَلَىٰۤ أَن نُّبَدِّلَ أَمۡثَٰلَكُمۡ وَنُنشِئَكُمۡ فِی مَا لَا تَعۡلَمُونَ",
+      "omittedInBase": false,
+      "translation": "In replacing you with your likes, and transforming you into what you do not know."
+    },
+    {
+      "osisId": "S056.56.62",
+      "chapter": 56,
+      "number": 62,
+      "original": "وَلَقَدۡ عَلِمۡتُمُ ٱلنَّشۡأَةَ ٱلۡأُولَىٰ فَلَوۡلَا تَذَكَّرُونَ",
+      "omittedInBase": false,
+      "translation": "You have known the first formation; if only you would remember."
+    },
+    {
+      "osisId": "S056.56.63",
+      "chapter": 56,
+      "number": 63,
+      "original": "أَفَرَءَيۡتُم مَّا تَحۡرُثُونَ",
+      "omittedInBase": false,
+      "translation": "Have you seen what you cultivate?"
+    },
+    {
+      "osisId": "S056.56.64",
+      "chapter": 56,
+      "number": 64,
+      "original": "ءَأَنتُمۡ تَزۡرَعُونَهُۥٓ أَمۡ نَحۡنُ ٱلزَّٰرِعُونَ",
+      "omittedInBase": false,
+      "translation": "Is it you who make it grow, or are We the Grower?"
+    },
+    {
+      "osisId": "S056.56.65",
+      "chapter": 56,
+      "number": 65,
+      "original": "لَوۡ نَشَآءُ لَجَعَلۡنَٰهُ حُطَٰمًۭا فَظَلۡتُمۡ تَفَكَّهُونَ",
+      "omittedInBase": false,
+      "translation": "If We will, We can turn it into rubble; then you will lament."
+    },
+    {
+      "osisId": "S056.56.66",
+      "chapter": 56,
+      "number": 66,
+      "original": "إِنَّا لَمُغۡرَمُونَ",
+      "omittedInBase": false,
+      "translation": "“We are penalized."
+    },
+    {
+      "osisId": "S056.56.67",
+      "chapter": 56,
+      "number": 67,
+      "original": "بَلۡ نَحۡنُ مَحۡرُومُونَ",
+      "omittedInBase": false,
+      "translation": "No, we are being deprived.”"
+    },
+    {
+      "osisId": "S056.56.68",
+      "chapter": 56,
+      "number": 68,
+      "original": "أَفَرَءَيۡتُمُ ٱلۡمَآءَ ٱلَّذِی تَشۡرَبُونَ",
+      "omittedInBase": false,
+      "translation": "Have you seen the water you drink?"
+    },
+    {
+      "osisId": "S056.56.69",
+      "chapter": 56,
+      "number": 69,
+      "original": "ءَأَنتُمۡ أَنزَلۡتُمُوهُ مِنَ ٱلۡمُزۡنِ أَمۡ نَحۡنُ ٱلۡمُنزِلُونَ",
+      "omittedInBase": false,
+      "translation": "Is it you who sent it down from the clouds, or are We the Sender?"
+    },
+    {
+      "osisId": "S056.56.70",
+      "chapter": 56,
+      "number": 70,
+      "original": "لَوۡ نَشَآءُ جَعَلۡنَٰهُ أُجَاجًۭا فَلَوۡلَا تَشۡكُرُونَ",
+      "omittedInBase": false,
+      "translation": "If We will, We can make it salty. Will you not be thankful?"
+    },
+    {
+      "osisId": "S056.56.71",
+      "chapter": 56,
+      "number": 71,
+      "original": "أَفَرَءَيۡتُمُ ٱلنَّارَ ٱلَّتِی تُورُونَ",
+      "omittedInBase": false,
+      "translation": "Have you seen the fire you kindle?"
+    },
+    {
+      "osisId": "S056.56.72",
+      "chapter": 56,
+      "number": 72,
+      "original": "ءَأَنتُمۡ أَنشَأۡتُمۡ شَجَرَتَهَآ أَمۡ نَحۡنُ ٱلۡمُنشِـُٔونَ",
+      "omittedInBase": false,
+      "translation": "Is it you who produce its tree, or are We the Producer?"
+    },
+    {
+      "osisId": "S056.56.73",
+      "chapter": 56,
+      "number": 73,
+      "original": "نَحۡنُ جَعَلۡنَٰهَا تَذۡكِرَةًۭ وَمَتَٰعًۭا لِّلۡمُقۡوِينَ",
+      "omittedInBase": false,
+      "translation": "We have made it a reminder, and a comfort for the users."
+    },
+    {
+      "osisId": "S056.56.74",
+      "chapter": 56,
+      "number": 74,
+      "original": "فَسَبِّحۡ بِٱسۡمِ رَبِّكَ ٱلۡعَظِيمِ",
+      "omittedInBase": false,
+      "translation": "So glorify the name of your Great Lord."
+    },
+    {
+      "osisId": "S056.56.75",
+      "chapter": 56,
+      "number": 75,
+      "original": "فَلَآ أُقۡسِمُ بِمَوَٰقِعِ ٱلنُّجُومِ",
+      "omittedInBase": false,
+      "translation": "I swear by the locations of the stars."
+    },
+    {
+      "osisId": "S056.56.76",
+      "chapter": 56,
+      "number": 76,
+      "original": "وَإِنَّهُۥ لَقَسَمٌۭ لَّوۡ تَعۡلَمُونَ عَظِيمٌ",
+      "omittedInBase": false,
+      "translation": "It is an oath, if you only knew, that is tremendous."
+    },
+    {
+      "osisId": "S056.56.77",
+      "chapter": 56,
+      "number": 77,
+      "original": "إِنَّهُۥ لَقُرۡءَانٌۭ كَرِيمٌۭ",
+      "omittedInBase": false,
+      "translation": "It is a noble Quran."
+    },
+    {
+      "osisId": "S056.56.78",
+      "chapter": 56,
+      "number": 78,
+      "original": "فِی كِتَٰبٍۢ مَّكۡنُونٍۢ",
+      "omittedInBase": false,
+      "translation": "In a well-protected Book."
+    },
+    {
+      "osisId": "S056.56.79",
+      "chapter": 56,
+      "number": 79,
+      "original": "لَّا يَمَسُّهُۥٓ إِلَّا ٱلۡمُطَهَّرُونَ",
+      "omittedInBase": false,
+      "translation": "None can grasp it except the purified."
+    },
+    {
+      "osisId": "S056.56.80",
+      "chapter": 56,
+      "number": 80,
+      "original": "تَنزِيلٌۭ مِّن رَّبِّ ٱلۡعَٰلَمِينَ",
+      "omittedInBase": false,
+      "translation": "A revelation from the Lord of the Worlds."
+    },
+    {
+      "osisId": "S056.56.81",
+      "chapter": 56,
+      "number": 81,
+      "original": "أَفَبِهَٰذَا ٱلۡحَدِيثِ أَنتُم مُّدۡهِنُونَ",
+      "omittedInBase": false,
+      "translation": "Is it this discourse that you take so lightly?"
+    },
+    {
+      "osisId": "S056.56.82",
+      "chapter": 56,
+      "number": 82,
+      "original": "وَتَجۡعَلُونَ رِزۡقَكُمۡ أَنَّكُمۡ تُكَذِّبُونَ",
+      "omittedInBase": false,
+      "translation": "And you make it your livelihood to deny it?"
+    },
+    {
+      "osisId": "S056.56.83",
+      "chapter": 56,
+      "number": 83,
+      "original": "فَلَوۡلَآ إِذَا بَلَغَتِ ٱلۡحُلۡقُومَ",
+      "omittedInBase": false,
+      "translation": "So when it has reached the throat."
+    },
+    {
+      "osisId": "S056.56.84",
+      "chapter": 56,
+      "number": 84,
+      "original": "وَأَنتُمۡ حِينَئِذٍۢ تَنظُرُونَ",
+      "omittedInBase": false,
+      "translation": "As you are looking on."
+    },
+    {
+      "osisId": "S056.56.85",
+      "chapter": 56,
+      "number": 85,
+      "original": "وَنَحۡنُ أَقۡرَبُ إِلَيۡهِ مِنكُمۡ وَلَٰكِن لَّا تُبۡصِرُونَ",
+      "omittedInBase": false,
+      "translation": "We are nearer to it than you are, but you do not see."
+    },
+    {
+      "osisId": "S056.56.86",
+      "chapter": 56,
+      "number": 86,
+      "original": "فَلَوۡلَآ إِن كُنتُمۡ غَيۡرَ مَدِينِينَ",
+      "omittedInBase": false,
+      "translation": "If you are not held to account."
+    },
+    {
+      "osisId": "S056.56.87",
+      "chapter": 56,
+      "number": 87,
+      "original": "تَرۡجِعُونَهَآ إِن كُنتُمۡ صَٰدِقِينَ",
+      "omittedInBase": false,
+      "translation": "Then bring it back, if you are truthful."
+    },
+    {
+      "osisId": "S056.56.88",
+      "chapter": 56,
+      "number": 88,
+      "original": "فَأَمَّآ إِن كَانَ مِنَ ٱلۡمُقَرَّبِينَ",
+      "omittedInBase": false,
+      "translation": "But if he is one of those brought near."
+    },
+    {
+      "osisId": "S056.56.89",
+      "chapter": 56,
+      "number": 89,
+      "original": "فَرَوۡحٌۭ وَرَيۡحَانٌۭ وَجَنَّتُ نَعِيمٍۢ",
+      "omittedInBase": false,
+      "translation": "Then happiness, and flowers, and Garden of Delights."
+    },
+    {
+      "osisId": "S056.56.90",
+      "chapter": 56,
+      "number": 90,
+      "original": "وَأَمَّآ إِن كَانَ مِنۡ أَصۡحَٰبِ ٱلۡيَمِينِ",
+      "omittedInBase": false,
+      "translation": "And if he is one of those on the Right."
+    },
+    {
+      "osisId": "S056.56.91",
+      "chapter": 56,
+      "number": 91,
+      "original": "فَسَلَٰمٌۭ لَّكَ مِنۡ أَصۡحَٰبِ ٱلۡيَمِينِ",
+      "omittedInBase": false,
+      "translation": "Then, “Peace upon you,” from those on the Right."
+    },
+    {
+      "osisId": "S056.56.92",
+      "chapter": 56,
+      "number": 92,
+      "original": "وَأَمَّآ إِن كَانَ مِنَ ٱلۡمُكَذِّبِينَ ٱلضَّآلِّينَ",
+      "omittedInBase": false,
+      "translation": "But if he is one of the deniers, the mistaken."
+    },
+    {
+      "osisId": "S056.56.93",
+      "chapter": 56,
+      "number": 93,
+      "original": "فَنُزُلٌۭ مِّنۡ حَمِيمٍۢ",
+      "omittedInBase": false,
+      "translation": "Then a welcome of Inferno."
+    },
+    {
+      "osisId": "S056.56.94",
+      "chapter": 56,
+      "number": 94,
+      "original": "وَتَصۡلِيَةُ جَحِيمٍ",
+      "omittedInBase": false,
+      "translation": "And burning in Hell."
+    },
+    {
+      "osisId": "S056.56.95",
+      "chapter": 56,
+      "number": 95,
+      "original": "إِنَّ هَٰذَا لَهُوَ حَقُّ ٱلۡيَقِينِ",
+      "omittedInBase": false,
+      "translation": "This is the certain truth."
+    },
+    {
+      "osisId": "S056.56.96",
+      "chapter": 56,
+      "number": 96,
+      "original": "فَسَبِّحۡ بِٱسۡمِ رَبِّكَ ٱلۡعَظِيمِ",
+      "omittedInBase": false,
+      "translation": "So glorify the name of your Lord, the Magnificent."
+    }
+  ]
+}

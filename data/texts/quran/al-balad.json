@@ -1,0 +1,169 @@
+{
+  "osis": "S090",
+  "slug": "al-balad",
+  "title": "Al-Balad",
+  "abbreviation": "S090",
+  "sortOrder": 90,
+  "verses": [
+    {
+      "osisId": "S090.90.1",
+      "chapter": 90,
+      "number": 1,
+      "original": "لَآ أُقۡسِمُ بِهَٰذَا ٱلۡبَلَدِ",
+      "omittedInBase": false,
+      "translation": "I swear by this land."
+    },
+    {
+      "osisId": "S090.90.2",
+      "chapter": 90,
+      "number": 2,
+      "original": "وَأَنتَ حِلٌّۢ بِهَٰذَا ٱلۡبَلَدِ",
+      "omittedInBase": false,
+      "translation": "And you are a resident of this land."
+    },
+    {
+      "osisId": "S090.90.3",
+      "chapter": 90,
+      "number": 3,
+      "original": "وَوَالِدٍۢ وَمَا وَلَدَ",
+      "omittedInBase": false,
+      "translation": "And by a father and what he fathered."
+    },
+    {
+      "osisId": "S090.90.4",
+      "chapter": 90,
+      "number": 4,
+      "original": "لَقَدۡ خَلَقۡنَا ٱلۡإِنسَٰنَ فِی كَبَدٍ",
+      "omittedInBase": false,
+      "translation": "We created man in distress."
+    },
+    {
+      "osisId": "S090.90.5",
+      "chapter": 90,
+      "number": 5,
+      "original": "أَيَحۡسَبُ أَن لَّن يَقۡدِرَ عَلَيۡهِ أَحَدٌۭ",
+      "omittedInBase": false,
+      "translation": "Does he think that no one has power over him?"
+    },
+    {
+      "osisId": "S090.90.6",
+      "chapter": 90,
+      "number": 6,
+      "original": "يَقُولُ أَهۡلَكۡتُ مَالًۭا لُّبَدًا",
+      "omittedInBase": false,
+      "translation": "He says, “I have used up so much money.”"
+    },
+    {
+      "osisId": "S090.90.7",
+      "chapter": 90,
+      "number": 7,
+      "original": "أَيَحۡسَبُ أَن لَّمۡ يَرَهُۥٓ أَحَدٌ",
+      "omittedInBase": false,
+      "translation": "Does he think that no one sees him?"
+    },
+    {
+      "osisId": "S090.90.8",
+      "chapter": 90,
+      "number": 8,
+      "original": "أَلَمۡ نَجۡعَل لَّهُۥ عَيۡنَيۡنِ",
+      "omittedInBase": false,
+      "translation": "Did We not give him two eyes?"
+    },
+    {
+      "osisId": "S090.90.9",
+      "chapter": 90,
+      "number": 9,
+      "original": "وَلِسَانًۭا وَشَفَتَيۡنِ",
+      "omittedInBase": false,
+      "translation": "And a tongue, and two lips?"
+    },
+    {
+      "osisId": "S090.90.10",
+      "chapter": 90,
+      "number": 10,
+      "original": "وَهَدَيۡنَٰهُ ٱلنَّجۡدَيۡنِ",
+      "omittedInBase": false,
+      "translation": "And We showed him the two ways?"
+    },
+    {
+      "osisId": "S090.90.11",
+      "chapter": 90,
+      "number": 11,
+      "original": "فَلَا ٱقۡتَحَمَ ٱلۡعَقَبَةَ",
+      "omittedInBase": false,
+      "translation": "But he did not brave the ascent."
+    },
+    {
+      "osisId": "S090.90.12",
+      "chapter": 90,
+      "number": 12,
+      "original": "وَمَآ أَدۡرَىٰكَ مَا ٱلۡعَقَبَةُ",
+      "omittedInBase": false,
+      "translation": "And what will explain to you what the ascent is?"
+    },
+    {
+      "osisId": "S090.90.13",
+      "chapter": 90,
+      "number": 13,
+      "original": "فَكُّ رَقَبَةٍ",
+      "omittedInBase": false,
+      "translation": "The freeing of a slave."
+    },
+    {
+      "osisId": "S090.90.14",
+      "chapter": 90,
+      "number": 14,
+      "original": "أَوۡ إِطۡعَٰمٌۭ فِی يَوۡمٍۢ ذِی مَسۡغَبَةٍۢ",
+      "omittedInBase": false,
+      "translation": "Or the feeding on a day of hunger."
+    },
+    {
+      "osisId": "S090.90.15",
+      "chapter": 90,
+      "number": 15,
+      "original": "يَتِيمًۭا ذَا مَقۡرَبَةٍ",
+      "omittedInBase": false,
+      "translation": "An orphan near of kin."
+    },
+    {
+      "osisId": "S090.90.16",
+      "chapter": 90,
+      "number": 16,
+      "original": "أَوۡ مِسۡكِينًۭا ذَا مَتۡرَبَةٍۢ",
+      "omittedInBase": false,
+      "translation": "Or a destitute in the dust."
+    },
+    {
+      "osisId": "S090.90.17",
+      "chapter": 90,
+      "number": 17,
+      "original": "ثُمَّ كَانَ مِنَ ٱلَّذِينَ ءَامَنُوا۟ وَتَوَاصَوۡا۟ بِٱلصَّبۡرِ وَتَوَاصَوۡا۟ بِٱلۡمَرۡحَمَةِ",
+      "omittedInBase": false,
+      "translation": "Then he becomes of those who believe, and advise one another to patience, and advise one another to kindness."
+    },
+    {
+      "osisId": "S090.90.18",
+      "chapter": 90,
+      "number": 18,
+      "original": "أُو۟لَٰٓئِكَ أَصۡحَٰبُ ٱلۡمَيۡمَنَةِ",
+      "omittedInBase": false,
+      "translation": "These are the people of happiness."
+    },
+    {
+      "osisId": "S090.90.19",
+      "chapter": 90,
+      "number": 19,
+      "original": "وَٱلَّذِينَ كَفَرُوا۟ بِـَٔايَٰتِنَا هُمۡ أَصۡحَٰبُ ٱلۡمَشۡـَٔمَةِ",
+      "omittedInBase": false,
+      "translation": "But as for those who defy Our revelations—these are the people of misery."
+    },
+    {
+      "osisId": "S090.90.20",
+      "chapter": 90,
+      "number": 20,
+      "original": "عَلَيۡهِمۡ نَارٌۭ مُّؤۡصَدَةٌۭ",
+      "omittedInBase": false,
+      "translation": "Upon them is a padlocked Fire."
+    }
+  ]
+}

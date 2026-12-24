@@ -1,0 +1,49 @@
+{
+  "osis": "S097",
+  "slug": "al-qadr",
+  "title": "Al-Qadr",
+  "abbreviation": "S097",
+  "sortOrder": 97,
+  "verses": [
+    {
+      "osisId": "S097.97.1",
+      "chapter": 97,
+      "number": 1,
+      "original": "إِنَّآ أَنزَلۡنَٰهُ فِی لَيۡلَةِ ٱلۡقَدۡرِ",
+      "omittedInBase": false,
+      "translation": "We sent it down on the Night of Decree."
+    },
+    {
+      "osisId": "S097.97.2",
+      "chapter": 97,
+      "number": 2,
+      "original": "وَمَآ أَدۡرَىٰكَ مَا لَيۡلَةُ ٱلۡقَدۡرِ",
+      "omittedInBase": false,
+      "translation": "But what will convey to you what the Night of Decree is?"
+    },
+    {
+      "osisId": "S097.97.3",
+      "chapter": 97,
+      "number": 3,
+      "original": "لَيۡلَةُ ٱلۡقَدۡرِ خَيۡرٌۭ مِّنۡ أَلۡفِ شَهۡرٍۢ",
+      "omittedInBase": false,
+      "translation": "The Night of Decree is better than a thousand months."
+    },
+    {
+      "osisId": "S097.97.4",
+      "chapter": 97,
+      "number": 4,
+      "original": "تَنَزَّلُ ٱلۡمَلَٰٓئِكَةُ وَٱلرُّوحُ فِيهَا بِإِذۡنِ رَبِّهِم مِّن كُلِّ أَمۡرٍۢ",
+      "omittedInBase": false,
+      "translation": "In it descend the angels and the Spirit, by the leave of their Lord, with every command."
+    },
+    {
+      "osisId": "S097.97.5",
+      "chapter": 97,
+      "number": 5,
+      "original": "سَلَٰمٌ هِیَ حَتَّىٰ مَطۡلَعِ ٱلۡفَجۡرِ",
+      "omittedInBase": false,
+      "translation": "Peace it is; until the rise of dawn."
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "osis": "S112",
+  "slug": "al-ikhlas",
+  "title": "Al-Ikhlas",
+  "abbreviation": "S112",
+  "sortOrder": 112,
+  "verses": [
+    {
+      "osisId": "S112.112.1",
+      "chapter": 112,
+      "number": 1,
+      "original": "قُلۡ هُوَ ٱللَّهُ أَحَدٌ",
+      "omittedInBase": false,
+      "translation": "Say, “He is Allah, the One."
+    },
+    {
+      "osisId": "S112.112.2",
+      "chapter": 112,
+      "number": 2,
+      "original": "ٱللَّهُ ٱلصَّمَدُ",
+      "omittedInBase": false,
+      "translation": "Allah, the Absolute."
+    },
+    {
+      "osisId": "S112.112.3",
+      "chapter": 112,
+      "number": 3,
+      "original": "لَمۡ يَلِدۡ وَلَمۡ يُولَدۡ",
+      "omittedInBase": false,
+      "translation": "He begets not, nor was He begotten."
+    },
+    {
+      "osisId": "S112.112.4",
+      "chapter": 112,
+      "number": 4,
+      "original": "وَلَمۡ يَكُن لَّهُۥ كُفُوًا أَحَدٌ",
+      "omittedInBase": false,
+      "translation": "And there is none comparable to Him.”"
+    }
+  ]
+}

@@ -1,0 +1,457 @@
+{
+  "osis": "S074",
+  "slug": "al-muddaththir",
+  "title": "Al-Muddaththir",
+  "abbreviation": "S074",
+  "sortOrder": 74,
+  "verses": [
+    {
+      "osisId": "S074.74.1",
+      "chapter": 74,
+      "number": 1,
+      "original": "يَٰٓأَيُّهَا ٱلۡمُدَّثِّرُ",
+      "omittedInBase": false,
+      "translation": "O you Enrobed one."
+    },
+    {
+      "osisId": "S074.74.2",
+      "chapter": 74,
+      "number": 2,
+      "original": "قُمۡ فَأَنذِرۡ",
+      "omittedInBase": false,
+      "translation": "Arise and warn."
+    },
+    {
+      "osisId": "S074.74.3",
+      "chapter": 74,
+      "number": 3,
+      "original": "وَرَبَّكَ فَكَبِّرۡ",
+      "omittedInBase": false,
+      "translation": "And magnify your Lord."
+    },
+    {
+      "osisId": "S074.74.4",
+      "chapter": 74,
+      "number": 4,
+      "original": "وَثِيَابَكَ فَطَهِّرۡ",
+      "omittedInBase": false,
+      "translation": "And purify your clothes."
+    },
+    {
+      "osisId": "S074.74.5",
+      "chapter": 74,
+      "number": 5,
+      "original": "وَٱلرُّجۡزَ فَٱهۡجُرۡ",
+      "omittedInBase": false,
+      "translation": "And abandon abominations."
+    },
+    {
+      "osisId": "S074.74.6",
+      "chapter": 74,
+      "number": 6,
+      "original": "وَلَا تَمۡنُن تَسۡتَكۡثِرُ",
+      "omittedInBase": false,
+      "translation": "And show no favor seeking gain."
+    },
+    {
+      "osisId": "S074.74.7",
+      "chapter": 74,
+      "number": 7,
+      "original": "وَلِرَبِّكَ فَٱصۡبِرۡ",
+      "omittedInBase": false,
+      "translation": "And be constant for your Lord."
+    },
+    {
+      "osisId": "S074.74.8",
+      "chapter": 74,
+      "number": 8,
+      "original": "فَإِذَا نُقِرَ فِی ٱلنَّاقُورِ",
+      "omittedInBase": false,
+      "translation": "When the Trumpet is blown."
+    },
+    {
+      "osisId": "S074.74.9",
+      "chapter": 74,
+      "number": 9,
+      "original": "فَذَٰلِكَ يَوۡمَئِذٍۢ يَوۡمٌ عَسِيرٌ",
+      "omittedInBase": false,
+      "translation": "That Day will be a difficult day."
+    },
+    {
+      "osisId": "S074.74.10",
+      "chapter": 74,
+      "number": 10,
+      "original": "عَلَى ٱلۡكَٰفِرِينَ غَيۡرُ يَسِيرٍۢ",
+      "omittedInBase": false,
+      "translation": "For the disbelievers—not easy."
+    },
+    {
+      "osisId": "S074.74.11",
+      "chapter": 74,
+      "number": 11,
+      "original": "ذَرۡنِی وَمَنۡ خَلَقۡتُ وَحِيدًۭا",
+      "omittedInBase": false,
+      "translation": "Leave Me to him whom I created alone."
+    },
+    {
+      "osisId": "S074.74.12",
+      "chapter": 74,
+      "number": 12,
+      "original": "وَجَعَلۡتُ لَهُۥ مَالًۭا مَّمۡدُودًۭا",
+      "omittedInBase": false,
+      "translation": "And gave him vast wealth."
+    },
+    {
+      "osisId": "S074.74.13",
+      "chapter": 74,
+      "number": 13,
+      "original": "وَبَنِينَ شُهُودًۭا",
+      "omittedInBase": false,
+      "translation": "And children as witnesses."
+    },
+    {
+      "osisId": "S074.74.14",
+      "chapter": 74,
+      "number": 14,
+      "original": "وَمَهَّدتُّ لَهُۥ تَمۡهِيدًۭا",
+      "omittedInBase": false,
+      "translation": "And smoothed things for him."
+    },
+    {
+      "osisId": "S074.74.15",
+      "chapter": 74,
+      "number": 15,
+      "original": "ثُمَّ يَطۡمَعُ أَنۡ أَزِيدَ",
+      "omittedInBase": false,
+      "translation": "Then he wants Me to add yet more!"
+    },
+    {
+      "osisId": "S074.74.16",
+      "chapter": 74,
+      "number": 16,
+      "original": "كَلَّآ إِنَّهُۥ كَانَ لِٴَايَٰتِنَا عَنِيدًۭا",
+      "omittedInBase": false,
+      "translation": "By no means! He was stubborn towards Our revelations."
+    },
+    {
+      "osisId": "S074.74.17",
+      "chapter": 74,
+      "number": 17,
+      "original": "سَأُرۡهِقُهُۥ صَعُودًا",
+      "omittedInBase": false,
+      "translation": "I will exhaust him increasingly."
+    },
+    {
+      "osisId": "S074.74.18",
+      "chapter": 74,
+      "number": 18,
+      "original": "إِنَّهُۥ فَكَّرَ وَقَدَّرَ",
+      "omittedInBase": false,
+      "translation": "He thought and analyzed."
+    },
+    {
+      "osisId": "S074.74.19",
+      "chapter": 74,
+      "number": 19,
+      "original": "فَقُتِلَ كَيۡفَ قَدَّرَ",
+      "omittedInBase": false,
+      "translation": "May he perish, how he analyzed."
+    },
+    {
+      "osisId": "S074.74.20",
+      "chapter": 74,
+      "number": 20,
+      "original": "ثُمَّ قُتِلَ كَيۡفَ قَدَّرَ",
+      "omittedInBase": false,
+      "translation": "Again: may he perish, how he analyzed."
+    },
+    {
+      "osisId": "S074.74.21",
+      "chapter": 74,
+      "number": 21,
+      "original": "ثُمَّ نَظَرَ",
+      "omittedInBase": false,
+      "translation": "Then he looked."
+    },
+    {
+      "osisId": "S074.74.22",
+      "chapter": 74,
+      "number": 22,
+      "original": "ثُمَّ عَبَسَ وَبَسَرَ",
+      "omittedInBase": false,
+      "translation": "Then he frowned and whined."
+    },
+    {
+      "osisId": "S074.74.23",
+      "chapter": 74,
+      "number": 23,
+      "original": "ثُمَّ أَدۡبَرَ وَٱسۡتَكۡبَرَ",
+      "omittedInBase": false,
+      "translation": "Then he turned back and was proud."
+    },
+    {
+      "osisId": "S074.74.24",
+      "chapter": 74,
+      "number": 24,
+      "original": "فَقَالَ إِنۡ هَٰذَآ إِلَّا سِحۡرٌۭ يُؤۡثَرُ",
+      "omittedInBase": false,
+      "translation": "And said, “This is nothing but magic from the past."
+    },
+    {
+      "osisId": "S074.74.25",
+      "chapter": 74,
+      "number": 25,
+      "original": "إِنۡ هَٰذَآ إِلَّا قَوۡلُ ٱلۡبَشَرِ",
+      "omittedInBase": false,
+      "translation": "This is nothing but the word of a mortal.”"
+    },
+    {
+      "osisId": "S074.74.26",
+      "chapter": 74,
+      "number": 26,
+      "original": "سَأُصۡلِيهِ سَقَرَ",
+      "omittedInBase": false,
+      "translation": "I will roast him in Saqar."
+    },
+    {
+      "osisId": "S074.74.27",
+      "chapter": 74,
+      "number": 27,
+      "original": "وَمَآ أَدۡرَىٰكَ مَا سَقَرُ",
+      "omittedInBase": false,
+      "translation": "But what will explain to you what Saqar is?"
+    },
+    {
+      "osisId": "S074.74.28",
+      "chapter": 74,
+      "number": 28,
+      "original": "لَا تُبۡقِی وَلَا تَذَرُ",
+      "omittedInBase": false,
+      "translation": "It neither leaves, nor spares."
+    },
+    {
+      "osisId": "S074.74.29",
+      "chapter": 74,
+      "number": 29,
+      "original": "لَوَّاحَةٌۭ لِّلۡبَشَرِ",
+      "omittedInBase": false,
+      "translation": "It scorches the flesh."
+    },
+    {
+      "osisId": "S074.74.30",
+      "chapter": 74,
+      "number": 30,
+      "original": "عَلَيۡهَا تِسۡعَةَ عَشَرَ",
+      "omittedInBase": false,
+      "translation": "Over it are nineteen."
+    },
+    {
+      "osisId": "S074.74.31",
+      "chapter": 74,
+      "number": 31,
+      "original": "وَمَا جَعَلۡنَآ أَصۡحَٰبَ ٱلنَّارِ إِلَّا مَلَٰٓئِكَةًۭ وَمَا جَعَلۡنَا عِدَّتَهُمۡ إِلَّا فِتۡنَةًۭ لِّلَّذِينَ كَفَرُوا۟ لِيَسۡتَيۡقِنَ ٱلَّذِينَ أُوتُوا۟ ٱلۡكِتَٰبَ وَيَزۡدَادَ ٱلَّذِينَ ءَامَنُوٓا۟ إِيمَٰنًۭا وَلَا يَرۡتَابَ ٱلَّذِينَ أُوتُوا۟ ٱلۡكِتَٰبَ وَٱلۡمُؤۡمِنُونَ وَلِيَقُولَ ٱلَّذِينَ فِی قُلُوبِهِم مَّرَضٌۭ وَٱلۡكَٰفِرُونَ مَاذَآ أَرَادَ ٱللَّهُ بِهَٰذَا مَثَلًۭاۚ كَذَٰلِكَ يُضِلُّ ٱللَّهُ مَن يَشَآءُ وَيَهۡدِی مَن يَشَآءُۚ وَمَا يَعۡلَمُ جُنُودَ رَبِّكَ إِلَّا هُوَۚ وَمَا هِیَ إِلَّا ذِكۡرَىٰ لِلۡبَشَرِ",
+      "omittedInBase": false,
+      "translation": "We have appointed only angels to be wardens of the Fire, and caused their number to be a stumbling block for those who disbelieve; so that those given the Scripture may attain certainty; and those who believe may increase in faith; and those given the Scripture and the believers may not doubt; and those in whose hearts is sickness and the unbelievers may say, “What did Allah intend by this parable?” Thus Allah leads astray whom He wills, and guides whom He wills. None knows the soldiers of your Lord except He. This is nothing but a reminder for the mortals."
+    },
+    {
+      "osisId": "S074.74.32",
+      "chapter": 74,
+      "number": 32,
+      "original": "كَلَّا وَٱلۡقَمَرِ",
+      "omittedInBase": false,
+      "translation": "Nay! By the moon."
+    },
+    {
+      "osisId": "S074.74.33",
+      "chapter": 74,
+      "number": 33,
+      "original": "وَٱلَّيۡلِ إِذۡ أَدۡبَرَ",
+      "omittedInBase": false,
+      "translation": "And the night as it retreats."
+    },
+    {
+      "osisId": "S074.74.34",
+      "chapter": 74,
+      "number": 34,
+      "original": "وَٱلصُّبۡحِ إِذَآ أَسۡفَرَ",
+      "omittedInBase": false,
+      "translation": "And the morning as it lights up."
+    },
+    {
+      "osisId": "S074.74.35",
+      "chapter": 74,
+      "number": 35,
+      "original": "إِنَّهَا لَإِحۡدَى ٱلۡكُبَرِ",
+      "omittedInBase": false,
+      "translation": "It is one of the greatest."
+    },
+    {
+      "osisId": "S074.74.36",
+      "chapter": 74,
+      "number": 36,
+      "original": "نَذِيرًۭا لِّلۡبَشَرِ",
+      "omittedInBase": false,
+      "translation": "A warning to the mortals."
+    },
+    {
+      "osisId": "S074.74.37",
+      "chapter": 74,
+      "number": 37,
+      "original": "لِمَن شَآءَ مِنكُمۡ أَن يَتَقَدَّمَ أَوۡ يَتَأَخَّرَ",
+      "omittedInBase": false,
+      "translation": "To whomever among you wishes to advance, or regress."
+    },
+    {
+      "osisId": "S074.74.38",
+      "chapter": 74,
+      "number": 38,
+      "original": "كُلُّ نَفۡسٍۭ بِمَا كَسَبَتۡ رَهِينَةٌ",
+      "omittedInBase": false,
+      "translation": "Every soul is hostage to what it has earned."
+    },
+    {
+      "osisId": "S074.74.39",
+      "chapter": 74,
+      "number": 39,
+      "original": "إِلَّآ أَصۡحَٰبَ ٱلۡيَمِينِ",
+      "omittedInBase": false,
+      "translation": "Except for those on the Right."
+    },
+    {
+      "osisId": "S074.74.40",
+      "chapter": 74,
+      "number": 40,
+      "original": "فِی جَنَّٰتٍۢ يَتَسَآءَلُونَ",
+      "omittedInBase": false,
+      "translation": "In Gardens, inquiring."
+    },
+    {
+      "osisId": "S074.74.41",
+      "chapter": 74,
+      "number": 41,
+      "original": "عَنِ ٱلۡمُجۡرِمِينَ",
+      "omittedInBase": false,
+      "translation": "About the guilty."
+    },
+    {
+      "osisId": "S074.74.42",
+      "chapter": 74,
+      "number": 42,
+      "original": "مَا سَلَكَكُمۡ فِی سَقَرَ",
+      "omittedInBase": false,
+      "translation": "“What drove you into Saqar?”"
+    },
+    {
+      "osisId": "S074.74.43",
+      "chapter": 74,
+      "number": 43,
+      "original": "قَالُوا۟ لَمۡ نَكُ مِنَ ٱلۡمُصَلِّينَ",
+      "omittedInBase": false,
+      "translation": "They will say, “We were not of those who prayed."
+    },
+    {
+      "osisId": "S074.74.44",
+      "chapter": 74,
+      "number": 44,
+      "original": "وَلَمۡ نَكُ نُطۡعِمُ ٱلۡمِسۡكِينَ",
+      "omittedInBase": false,
+      "translation": "Nor did we feed the destitute."
+    },
+    {
+      "osisId": "S074.74.45",
+      "chapter": 74,
+      "number": 45,
+      "original": "وَكُنَّا نَخُوضُ مَعَ ٱلۡخَآئِضِينَ",
+      "omittedInBase": false,
+      "translation": "And we used to indulge with those who indulge."
+    },
+    {
+      "osisId": "S074.74.46",
+      "chapter": 74,
+      "number": 46,
+      "original": "وَكُنَّا نُكَذِّبُ بِيَوۡمِ ٱلدِّينِ",
+      "omittedInBase": false,
+      "translation": "And we used to deny the Day of Judgment."
+    },
+    {
+      "osisId": "S074.74.47",
+      "chapter": 74,
+      "number": 47,
+      "original": "حَتَّىٰۤ أَتَىٰنَا ٱلۡيَقِينُ",
+      "omittedInBase": false,
+      "translation": "Until the Inevitable came upon us.”"
+    },
+    {
+      "osisId": "S074.74.48",
+      "chapter": 74,
+      "number": 48,
+      "original": "فَمَا تَنفَعُهُمۡ شَفَٰعَةُ ٱلشَّٰفِعِينَ",
+      "omittedInBase": false,
+      "translation": "But the intercession of intercessors will not help them."
+    },
+    {
+      "osisId": "S074.74.49",
+      "chapter": 74,
+      "number": 49,
+      "original": "فَمَا لَهُمۡ عَنِ ٱلتَّذۡكِرَةِ مُعۡرِضِينَ",
+      "omittedInBase": false,
+      "translation": "Why are they turning away from the Reminder?"
+    },
+    {
+      "osisId": "S074.74.50",
+      "chapter": 74,
+      "number": 50,
+      "original": "كَأَنَّهُمۡ حُمُرٌۭ مُّسۡتَنفِرَةٌۭ",
+      "omittedInBase": false,
+      "translation": "As though they were panicked donkeys."
+    },
+    {
+      "osisId": "S074.74.51",
+      "chapter": 74,
+      "number": 51,
+      "original": "فَرَّتۡ مِن قَسۡوَرَةٍۭ",
+      "omittedInBase": false,
+      "translation": "Fleeing from a lion?"
+    },
+    {
+      "osisId": "S074.74.52",
+      "chapter": 74,
+      "number": 52,
+      "original": "بَلۡ يُرِيدُ كُلُّ ٱمۡرِئٍۢ مِّنۡهُمۡ أَن يُؤۡتَىٰ صُحُفًۭا مُّنَشَّرَةًۭ",
+      "omittedInBase": false,
+      "translation": "Yet every one of them desires to be given scrolls unrolled."
+    },
+    {
+      "osisId": "S074.74.53",
+      "chapter": 74,
+      "number": 53,
+      "original": "كَلَّا بَل لَّا يَخَافُونَ ٱلۡٴَاخِرَةَ",
+      "omittedInBase": false,
+      "translation": "No indeed! But they do not fear the Hereafter."
+    },
+    {
+      "osisId": "S074.74.54",
+      "chapter": 74,
+      "number": 54,
+      "original": "كَلَّآ إِنَّهُۥ تَذۡكِرَةٌۭ",
+      "omittedInBase": false,
+      "translation": "Nevertheless, it is a reminder."
+    },
+    {
+      "osisId": "S074.74.55",
+      "chapter": 74,
+      "number": 55,
+      "original": "فَمَن شَآءَ ذَكَرَهُۥ",
+      "omittedInBase": false,
+      "translation": "So whoever wills, shall remember it."
+    },
+    {
+      "osisId": "S074.74.56",
+      "chapter": 74,
+      "number": 56,
+      "original": "وَمَا يَذۡكُرُونَ إِلَّآ أَن يَشَآءَ ٱللَّهُۚ هُوَ أَهۡلُ ٱلتَّقۡوَىٰ وَأَهۡلُ ٱلۡمَغۡفِرَةِ",
+      "omittedInBase": false,
+      "translation": "But they will not remember, unless Allah wills. He is the Source of Righteousness, and the Source of Forgiveness."
+    }
+  ]
+}

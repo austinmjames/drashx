@@ -1,0 +1,409 @@
+{
+  "osis": "S077",
+  "slug": "al-mursalat",
+  "title": "Al-Mursalat",
+  "abbreviation": "S077",
+  "sortOrder": 77,
+  "verses": [
+    {
+      "osisId": "S077.77.1",
+      "chapter": 77,
+      "number": 1,
+      "original": "وَٱلۡمُرۡسَلَٰتِ عُرۡفًۭا",
+      "omittedInBase": false,
+      "translation": "By those unleashed in succession."
+    },
+    {
+      "osisId": "S077.77.2",
+      "chapter": 77,
+      "number": 2,
+      "original": "فَٱلۡعَٰصِفَٰتِ عَصۡفًۭا",
+      "omittedInBase": false,
+      "translation": "Storming turbulently."
+    },
+    {
+      "osisId": "S077.77.3",
+      "chapter": 77,
+      "number": 3,
+      "original": "وَٱلنَّٰشِرَٰتِ نَشۡرًۭا",
+      "omittedInBase": false,
+      "translation": "Scattering far and wide."
+    },
+    {
+      "osisId": "S077.77.4",
+      "chapter": 77,
+      "number": 4,
+      "original": "فَٱلۡفَٰرِقَٰتِ فَرۡقًۭا",
+      "omittedInBase": false,
+      "translation": "Separating decisively."
+    },
+    {
+      "osisId": "S077.77.5",
+      "chapter": 77,
+      "number": 5,
+      "original": "فَٱلۡمُلۡقِيَٰتِ ذِكۡرًا",
+      "omittedInBase": false,
+      "translation": "Delivering a message."
+    },
+    {
+      "osisId": "S077.77.6",
+      "chapter": 77,
+      "number": 6,
+      "original": "عُذۡرًا أَوۡ نُذۡرًا",
+      "omittedInBase": false,
+      "translation": "Excusing or warning."
+    },
+    {
+      "osisId": "S077.77.7",
+      "chapter": 77,
+      "number": 7,
+      "original": "إِنَّمَا تُوعَدُونَ لَوَٰقِعٌۭ",
+      "omittedInBase": false,
+      "translation": "Surely what you are promised will happen."
+    },
+    {
+      "osisId": "S077.77.8",
+      "chapter": 77,
+      "number": 8,
+      "original": "فَإِذَا ٱلنُّجُومُ طُمِسَتۡ",
+      "omittedInBase": false,
+      "translation": "When the stars are obliterated."
+    },
+    {
+      "osisId": "S077.77.9",
+      "chapter": 77,
+      "number": 9,
+      "original": "وَإِذَا ٱلسَّمَآءُ فُرِجَتۡ",
+      "omittedInBase": false,
+      "translation": "And the sky is fractured."
+    },
+    {
+      "osisId": "S077.77.10",
+      "chapter": 77,
+      "number": 10,
+      "original": "وَإِذَا ٱلۡجِبَالُ نُسِفَتۡ",
+      "omittedInBase": false,
+      "translation": "And the mountains are blown away."
+    },
+    {
+      "osisId": "S077.77.11",
+      "chapter": 77,
+      "number": 11,
+      "original": "وَإِذَا ٱلرُّسُلُ أُقِّتَتۡ",
+      "omittedInBase": false,
+      "translation": "And the messengers are alerted."
+    },
+    {
+      "osisId": "S077.77.12",
+      "chapter": 77,
+      "number": 12,
+      "original": "لِأَىِّ يَوۡمٍ أُجِّلَتۡ",
+      "omittedInBase": false,
+      "translation": "Until which day is it deferred?"
+    },
+    {
+      "osisId": "S077.77.13",
+      "chapter": 77,
+      "number": 13,
+      "original": "لِيَوۡمِ ٱلۡفَصۡلِ",
+      "omittedInBase": false,
+      "translation": "Until the Day of Decision."
+    },
+    {
+      "osisId": "S077.77.14",
+      "chapter": 77,
+      "number": 14,
+      "original": "وَمَآ أَدۡرَىٰكَ مَا يَوۡمُ ٱلۡفَصۡلِ",
+      "omittedInBase": false,
+      "translation": "And what will teach you what the Day of Decision is?"
+    },
+    {
+      "osisId": "S077.77.15",
+      "chapter": 77,
+      "number": 15,
+      "original": "وَيۡلٌۭ يَوۡمَئِذٍۢ لِّلۡمُكَذِّبِينَ",
+      "omittedInBase": false,
+      "translation": "Woe on that Day to the liars."
+    },
+    {
+      "osisId": "S077.77.16",
+      "chapter": 77,
+      "number": 16,
+      "original": "أَلَمۡ نُهۡلِكِ ٱلۡأَوَّلِينَ",
+      "omittedInBase": false,
+      "translation": "Did We not destroy the ancients?"
+    },
+    {
+      "osisId": "S077.77.17",
+      "chapter": 77,
+      "number": 17,
+      "original": "ثُمَّ نُتۡبِعُهُمُ ٱلۡٴَاخِرِينَ",
+      "omittedInBase": false,
+      "translation": "Then succeeded them with the others?"
+    },
+    {
+      "osisId": "S077.77.18",
+      "chapter": 77,
+      "number": 18,
+      "original": "كَذَٰلِكَ نَفۡعَلُ بِٱلۡمُجۡرِمِينَ",
+      "omittedInBase": false,
+      "translation": "This is how We deal with the guilty."
+    },
+    {
+      "osisId": "S077.77.19",
+      "chapter": 77,
+      "number": 19,
+      "original": "وَيۡلٌۭ يَوۡمَئِذٍۢ لِّلۡمُكَذِّبِينَ",
+      "omittedInBase": false,
+      "translation": "Woe on that Day to the rejecters."
+    },
+    {
+      "osisId": "S077.77.20",
+      "chapter": 77,
+      "number": 20,
+      "original": "أَلَمۡ نَخۡلُقكُّم مِّن مَّآءٍۢ مَّهِينٍۢ",
+      "omittedInBase": false,
+      "translation": "Did We not create you from an insignificant fluid?"
+    },
+    {
+      "osisId": "S077.77.21",
+      "chapter": 77,
+      "number": 21,
+      "original": "فَجَعَلۡنَٰهُ فِی قَرَارٍۢ مَّكِينٍ",
+      "omittedInBase": false,
+      "translation": "Then lodged it in a secure place?"
+    },
+    {
+      "osisId": "S077.77.22",
+      "chapter": 77,
+      "number": 22,
+      "original": "إِلَىٰ قَدَرٍۢ مَّعۡلُومٍۢ",
+      "omittedInBase": false,
+      "translation": "For a known term?"
+    },
+    {
+      "osisId": "S077.77.23",
+      "chapter": 77,
+      "number": 23,
+      "original": "فَقَدَرۡنَا فَنِعۡمَ ٱلۡقَٰدِرُونَ",
+      "omittedInBase": false,
+      "translation": "We measured precisely. We are the best to measure."
+    },
+    {
+      "osisId": "S077.77.24",
+      "chapter": 77,
+      "number": 24,
+      "original": "وَيۡلٌۭ يَوۡمَئِذٍۢ لِّلۡمُكَذِّبِينَ",
+      "omittedInBase": false,
+      "translation": "Woe on that Day to the falsifiers."
+    },
+    {
+      "osisId": "S077.77.25",
+      "chapter": 77,
+      "number": 25,
+      "original": "أَلَمۡ نَجۡعَلِ ٱلۡأَرۡضَ كِفَاتًا",
+      "omittedInBase": false,
+      "translation": "Did We not make the earth a homestead?"
+    },
+    {
+      "osisId": "S077.77.26",
+      "chapter": 77,
+      "number": 26,
+      "original": "أَحۡيَآءًۭ وَأَمۡوَٰتًۭا",
+      "omittedInBase": false,
+      "translation": "For the living and the dead?"
+    },
+    {
+      "osisId": "S077.77.27",
+      "chapter": 77,
+      "number": 27,
+      "original": "وَجَعَلۡنَا فِيهَا رَوَٰسِیَ شَٰمِخَٰتٍۢ وَأَسۡقَيۡنَٰكُم مَّآءًۭ فُرَاتًۭا",
+      "omittedInBase": false,
+      "translation": "And set on it lofty mountains, and give you pure water to drink?"
+    },
+    {
+      "osisId": "S077.77.28",
+      "chapter": 77,
+      "number": 28,
+      "original": "وَيۡلٌۭ يَوۡمَئِذٍۢ لِّلۡمُكَذِّبِينَ",
+      "omittedInBase": false,
+      "translation": "Woe on that Day to the deniers."
+    },
+    {
+      "osisId": "S077.77.29",
+      "chapter": 77,
+      "number": 29,
+      "original": "ٱنطَلِقُوٓا۟ إِلَىٰ مَا كُنتُم بِهِۦ تُكَذِّبُونَ",
+      "omittedInBase": false,
+      "translation": "“Proceed to what you used to deny.”"
+    },
+    {
+      "osisId": "S077.77.30",
+      "chapter": 77,
+      "number": 30,
+      "original": "ٱنطَلِقُوٓا۟ إِلَىٰ ظِلٍّ ذِی ثَلَٰثِ شُعَبٍۢ",
+      "omittedInBase": false,
+      "translation": "“Proceed to a shadow of three different masses.”"
+    },
+    {
+      "osisId": "S077.77.31",
+      "chapter": 77,
+      "number": 31,
+      "original": "لَّا ظَلِيلٍۢ وَلَا يُغۡنِی مِنَ ٱللَّهَبِ",
+      "omittedInBase": false,
+      "translation": "Offering no shade, and unavailing against the flames."
+    },
+    {
+      "osisId": "S077.77.32",
+      "chapter": 77,
+      "number": 32,
+      "original": "إِنَّهَا تَرۡمِی بِشَرَرٍۢ كَٱلۡقَصۡرِ",
+      "omittedInBase": false,
+      "translation": "It shoots sparks as castles."
+    },
+    {
+      "osisId": "S077.77.33",
+      "chapter": 77,
+      "number": 33,
+      "original": "كَأَنَّهُۥ جِمَٰلَتٌۭ صُفۡرٌۭ",
+      "omittedInBase": false,
+      "translation": "As if they were yellow camels."
+    },
+    {
+      "osisId": "S077.77.34",
+      "chapter": 77,
+      "number": 34,
+      "original": "وَيۡلٌۭ يَوۡمَئِذٍۢ لِّلۡمُكَذِّبِينَ",
+      "omittedInBase": false,
+      "translation": "Woe on that Day to the liars."
+    },
+    {
+      "osisId": "S077.77.35",
+      "chapter": 77,
+      "number": 35,
+      "original": "هَٰذَا يَوۡمُ لَا يَنطِقُونَ",
+      "omittedInBase": false,
+      "translation": "This is a Day when they will not speak."
+    },
+    {
+      "osisId": "S077.77.36",
+      "chapter": 77,
+      "number": 36,
+      "original": "وَلَا يُؤۡذَنُ لَهُمۡ فَيَعۡتَذِرُونَ",
+      "omittedInBase": false,
+      "translation": "And they will not be allowed to apologize."
+    },
+    {
+      "osisId": "S077.77.37",
+      "chapter": 77,
+      "number": 37,
+      "original": "وَيۡلٌۭ يَوۡمَئِذٍۢ لِّلۡمُكَذِّبِينَ",
+      "omittedInBase": false,
+      "translation": "Woe on that Day to the rejecters."
+    },
+    {
+      "osisId": "S077.77.38",
+      "chapter": 77,
+      "number": 38,
+      "original": "هَٰذَا يَوۡمُ ٱلۡفَصۡلِۖ جَمَعۡنَٰكُمۡ وَٱلۡأَوَّلِينَ",
+      "omittedInBase": false,
+      "translation": "This is the Day of Separation; We have gathered you, together with the ancients."
+    },
+    {
+      "osisId": "S077.77.39",
+      "chapter": 77,
+      "number": 39,
+      "original": "فَإِن كَانَ لَكُمۡ كَيۡدٌۭ فَكِيدُونِ",
+      "omittedInBase": false,
+      "translation": "So if you have a strategy, use it against Me."
+    },
+    {
+      "osisId": "S077.77.40",
+      "chapter": 77,
+      "number": 40,
+      "original": "وَيۡلٌۭ يَوۡمَئِذٍۢ لِّلۡمُكَذِّبِينَ",
+      "omittedInBase": false,
+      "translation": "Woe on that Day to the falsifiers."
+    },
+    {
+      "osisId": "S077.77.41",
+      "chapter": 77,
+      "number": 41,
+      "original": "إِنَّ ٱلۡمُتَّقِينَ فِی ظِلَٰلٍۢ وَعُيُونٍۢ",
+      "omittedInBase": false,
+      "translation": "The righteous will be amidst shades and fountains."
+    },
+    {
+      "osisId": "S077.77.42",
+      "chapter": 77,
+      "number": 42,
+      "original": "وَفَوَٰكِهَ مِمَّا يَشۡتَهُونَ",
+      "omittedInBase": false,
+      "translation": "And fruits as they desire."
+    },
+    {
+      "osisId": "S077.77.43",
+      "chapter": 77,
+      "number": 43,
+      "original": "كُلُوا۟ وَٱشۡرَبُوا۟ هَنِيٓـًٔۢا بِمَا كُنتُمۡ تَعۡمَلُونَ",
+      "omittedInBase": false,
+      "translation": "“Eat and drink pleasantly, for what you used to do.”"
+    },
+    {
+      "osisId": "S077.77.44",
+      "chapter": 77,
+      "number": 44,
+      "original": "إِنَّا كَذَٰلِكَ نَجۡزِی ٱلۡمُحۡسِنِينَ",
+      "omittedInBase": false,
+      "translation": "This is how We reward the doers of good."
+    },
+    {
+      "osisId": "S077.77.45",
+      "chapter": 77,
+      "number": 45,
+      "original": "وَيۡلٌۭ يَوۡمَئِذٍۢ لِّلۡمُكَذِّبِينَ",
+      "omittedInBase": false,
+      "translation": "Woe on that Day to the deniers."
+    },
+    {
+      "osisId": "S077.77.46",
+      "chapter": 77,
+      "number": 46,
+      "original": "كُلُوا۟ وَتَمَتَّعُوا۟ قَلِيلًا إِنَّكُم مُّجۡرِمُونَ",
+      "omittedInBase": false,
+      "translation": "“Eat and enjoy yourselves a little; you are indeed criminals.”"
+    },
+    {
+      "osisId": "S077.77.47",
+      "chapter": 77,
+      "number": 47,
+      "original": "وَيۡلٌۭ يَوۡمَئِذٍۢ لِّلۡمُكَذِّبِينَ",
+      "omittedInBase": false,
+      "translation": "Woe on that Day to the liars."
+    },
+    {
+      "osisId": "S077.77.48",
+      "chapter": 77,
+      "number": 48,
+      "original": "وَإِذَا قِيلَ لَهُمُ ٱرۡكَعُوا۟ لَا يَرۡكَعُونَ",
+      "omittedInBase": false,
+      "translation": "And when it is said to them, “Kneel,” they do not kneel."
+    },
+    {
+      "osisId": "S077.77.49",
+      "chapter": 77,
+      "number": 49,
+      "original": "وَيۡلٌۭ يَوۡمَئِذٍۢ لِّلۡمُكَذِّبِينَ",
+      "omittedInBase": false,
+      "translation": "Woe on that Day to the rejecters."
+    },
+    {
+      "osisId": "S077.77.50",
+      "chapter": 77,
+      "number": 50,
+      "original": "فَبِأَىِّ حَدِيثٍۭ بَعۡدَهُۥ يُؤۡمِنُونَ",
+      "omittedInBase": false,
+      "translation": "In what message, beyond this, will they believe?"
+    }
+  ]
+}

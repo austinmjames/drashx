@@ -1,0 +1,329 @@
+{
+  "osis": "S075",
+  "slug": "al-qiyamah",
+  "title": "Al-Qiyamah",
+  "abbreviation": "S075",
+  "sortOrder": 75,
+  "verses": [
+    {
+      "osisId": "S075.75.1",
+      "chapter": 75,
+      "number": 1,
+      "original": "لَآ أُقۡسِمُ بِيَوۡمِ ٱلۡقِيَٰمَةِ",
+      "omittedInBase": false,
+      "translation": "I swear by the Day of Resurrection."
+    },
+    {
+      "osisId": "S075.75.2",
+      "chapter": 75,
+      "number": 2,
+      "original": "وَلَآ أُقۡسِمُ بِٱلنَّفۡسِ ٱللَّوَّامَةِ",
+      "omittedInBase": false,
+      "translation": "And I swear by the blaming soul."
+    },
+    {
+      "osisId": "S075.75.3",
+      "chapter": 75,
+      "number": 3,
+      "original": "أَيَحۡسَبُ ٱلۡإِنسَٰنُ أَلَّن نَّجۡمَعَ عِظَامَهُۥ",
+      "omittedInBase": false,
+      "translation": "Does man think that We will not reassemble his bones?"
+    },
+    {
+      "osisId": "S075.75.4",
+      "chapter": 75,
+      "number": 4,
+      "original": "بَلَىٰ قَٰدِرِينَ عَلَىٰۤ أَن نُّسَوِّیَ بَنَانَهُۥ",
+      "omittedInBase": false,
+      "translation": "Yes indeed; We are Able to reconstruct his fingertips."
+    },
+    {
+      "osisId": "S075.75.5",
+      "chapter": 75,
+      "number": 5,
+      "original": "بَلۡ يُرِيدُ ٱلۡإِنسَٰنُ لِيَفۡجُرَ أَمَامَهُۥ",
+      "omittedInBase": false,
+      "translation": "But man wants to deny what is ahead of him."
+    },
+    {
+      "osisId": "S075.75.6",
+      "chapter": 75,
+      "number": 6,
+      "original": "يَسۡـَٔلُ أَيَّانَ يَوۡمُ ٱلۡقِيَٰمَةِ",
+      "omittedInBase": false,
+      "translation": "He asks, “When is the Day of Resurrection?”"
+    },
+    {
+      "osisId": "S075.75.7",
+      "chapter": 75,
+      "number": 7,
+      "original": "فَإِذَا بَرِقَ ٱلۡبَصَرُ",
+      "omittedInBase": false,
+      "translation": "When vision is dazzled."
+    },
+    {
+      "osisId": "S075.75.8",
+      "chapter": 75,
+      "number": 8,
+      "original": "وَخَسَفَ ٱلۡقَمَرُ",
+      "omittedInBase": false,
+      "translation": "And the moon is eclipsed."
+    },
+    {
+      "osisId": "S075.75.9",
+      "chapter": 75,
+      "number": 9,
+      "original": "وَجُمِعَ ٱلشَّمۡسُ وَٱلۡقَمَرُ",
+      "omittedInBase": false,
+      "translation": "And the sun and the moon are joined together."
+    },
+    {
+      "osisId": "S075.75.10",
+      "chapter": 75,
+      "number": 10,
+      "original": "يَقُولُ ٱلۡإِنسَٰنُ يَوۡمَئِذٍ أَيۡنَ ٱلۡمَفَرُّ",
+      "omittedInBase": false,
+      "translation": "On that Day, man will say, “Where is the escape?”"
+    },
+    {
+      "osisId": "S075.75.11",
+      "chapter": 75,
+      "number": 11,
+      "original": "كَلَّا لَا وَزَرَ",
+      "omittedInBase": false,
+      "translation": "No indeed! There is no refuge."
+    },
+    {
+      "osisId": "S075.75.12",
+      "chapter": 75,
+      "number": 12,
+      "original": "إِلَىٰ رَبِّكَ يَوۡمَئِذٍ ٱلۡمُسۡتَقَرُّ",
+      "omittedInBase": false,
+      "translation": "To your Lord on that Day is the settlement."
+    },
+    {
+      "osisId": "S075.75.13",
+      "chapter": 75,
+      "number": 13,
+      "original": "يُنَبَّؤُا۟ ٱلۡإِنسَٰنُ يَوۡمَئِذٍۭ بِمَا قَدَّمَ وَأَخَّرَ",
+      "omittedInBase": false,
+      "translation": "On that Day man will be informed of everything he put forward, and everything he left behind."
+    },
+    {
+      "osisId": "S075.75.14",
+      "chapter": 75,
+      "number": 14,
+      "original": "بَلِ ٱلۡإِنسَٰنُ عَلَىٰ نَفۡسِهِۦ بَصِيرَةٌۭ",
+      "omittedInBase": false,
+      "translation": "And man will be evidence against himself."
+    },
+    {
+      "osisId": "S075.75.15",
+      "chapter": 75,
+      "number": 15,
+      "original": "وَلَوۡ أَلۡقَىٰ مَعَاذِيرَهُۥ",
+      "omittedInBase": false,
+      "translation": "Even as he presents his excuses."
+    },
+    {
+      "osisId": "S075.75.16",
+      "chapter": 75,
+      "number": 16,
+      "original": "لَا تُحَرِّكۡ بِهِۦ لِسَانَكَ لِتَعۡجَلَ بِهِۦٓ",
+      "omittedInBase": false,
+      "translation": "Do not wag your tongue with it, to hurry on with it."
+    },
+    {
+      "osisId": "S075.75.17",
+      "chapter": 75,
+      "number": 17,
+      "original": "إِنَّ عَلَيۡنَا جَمۡعَهُۥ وَقُرۡءَانَهُۥ",
+      "omittedInBase": false,
+      "translation": "Upon Us is its collection and its recitation."
+    },
+    {
+      "osisId": "S075.75.18",
+      "chapter": 75,
+      "number": 18,
+      "original": "فَإِذَا قَرَأۡنَٰهُ فَٱتَّبِعۡ قُرۡءَانَهُۥ",
+      "omittedInBase": false,
+      "translation": "Then, when We have recited it, follow its recitation."
+    },
+    {
+      "osisId": "S075.75.19",
+      "chapter": 75,
+      "number": 19,
+      "original": "ثُمَّ إِنَّ عَلَيۡنَا بَيَانَهُۥ",
+      "omittedInBase": false,
+      "translation": "Then upon Us is its explanation."
+    },
+    {
+      "osisId": "S075.75.20",
+      "chapter": 75,
+      "number": 20,
+      "original": "كَلَّا بَلۡ تُحِبُّونَ ٱلۡعَاجِلَةَ",
+      "omittedInBase": false,
+      "translation": "Alas, you love the fleeting life."
+    },
+    {
+      "osisId": "S075.75.21",
+      "chapter": 75,
+      "number": 21,
+      "original": "وَتَذَرُونَ ٱلۡٴَاخِرَةَ",
+      "omittedInBase": false,
+      "translation": "And you disregard the Hereafter."
+    },
+    {
+      "osisId": "S075.75.22",
+      "chapter": 75,
+      "number": 22,
+      "original": "وُجُوهٌۭ يَوۡمَئِذٍۢ نَّاضِرَةٌ",
+      "omittedInBase": false,
+      "translation": "Faces on that Day will be radiant."
+    },
+    {
+      "osisId": "S075.75.23",
+      "chapter": 75,
+      "number": 23,
+      "original": "إِلَىٰ رَبّهَا نَاظِرَةٌۭ",
+      "omittedInBase": false,
+      "translation": "Looking towards their Lord."
+    },
+    {
+      "osisId": "S075.75.24",
+      "chapter": 75,
+      "number": 24,
+      "original": "وَوُجُوهٌۭ يَوۡمَئِذٍۭ بَاسِرَةٌۭ",
+      "omittedInBase": false,
+      "translation": "And faces on that Day will be gloomy."
+    },
+    {
+      "osisId": "S075.75.25",
+      "chapter": 75,
+      "number": 25,
+      "original": "تَظُنُّ أَن يُفۡعَلَ بِهَا فَاقِرَةٌۭ",
+      "omittedInBase": false,
+      "translation": "Realizing that a back-breaker has befallen them."
+    },
+    {
+      "osisId": "S075.75.26",
+      "chapter": 75,
+      "number": 26,
+      "original": "كَلَّآ إِذَا بَلَغَتِ ٱلتَّرَاقِیَ",
+      "omittedInBase": false,
+      "translation": "Indeed, when it has reached the breast-bones."
+    },
+    {
+      "osisId": "S075.75.27",
+      "chapter": 75,
+      "number": 27,
+      "original": "وَقِيلَ مَنۡۜ رَاقٍۢ",
+      "omittedInBase": false,
+      "translation": "And it is said, “Who is the healer?”"
+    },
+    {
+      "osisId": "S075.75.28",
+      "chapter": 75,
+      "number": 28,
+      "original": "وَظَنَّ أَنَّهُ ٱلۡفِرَاقُ",
+      "omittedInBase": false,
+      "translation": "And he realizes that it is the parting."
+    },
+    {
+      "osisId": "S075.75.29",
+      "chapter": 75,
+      "number": 29,
+      "original": "وَٱلۡتَفَّتِ ٱلسَّاقُ بِٱلسَّاقِ",
+      "omittedInBase": false,
+      "translation": "And leg is entwined with leg."
+    },
+    {
+      "osisId": "S075.75.30",
+      "chapter": 75,
+      "number": 30,
+      "original": "إِلَىٰ رَبِّكَ يَوۡمَئِذٍ ٱلۡمَسَاقُ",
+      "omittedInBase": false,
+      "translation": "To your Lord on that Day is the drive."
+    },
+    {
+      "osisId": "S075.75.31",
+      "chapter": 75,
+      "number": 31,
+      "original": "فَلَا صَدَّقَ وَلَا صَلَّىٰ",
+      "omittedInBase": false,
+      "translation": "He neither believed nor prayed."
+    },
+    {
+      "osisId": "S075.75.32",
+      "chapter": 75,
+      "number": 32,
+      "original": "وَلَٰكِن كَذَّبَ وَتَوَلَّىٰ",
+      "omittedInBase": false,
+      "translation": "But he denied and turned away."
+    },
+    {
+      "osisId": "S075.75.33",
+      "chapter": 75,
+      "number": 33,
+      "original": "ثُمَّ ذَهَبَ إِلَىٰۤ أَهۡلِهِۦ يَتَمَطَّىٰۤ",
+      "omittedInBase": false,
+      "translation": "Then he went to his family, full of pride."
+    },
+    {
+      "osisId": "S075.75.34",
+      "chapter": 75,
+      "number": 34,
+      "original": "أَوۡلَىٰ لَكَ فَأَوۡلَىٰ",
+      "omittedInBase": false,
+      "translation": "Woe to you; and woe."
+    },
+    {
+      "osisId": "S075.75.35",
+      "chapter": 75,
+      "number": 35,
+      "original": "ثُمَّ أَوۡلَىٰ لَكَ فَأَوۡلَىٰۤ",
+      "omittedInBase": false,
+      "translation": "Then again: woe to you; and woe."
+    },
+    {
+      "osisId": "S075.75.36",
+      "chapter": 75,
+      "number": 36,
+      "original": "أَيَحۡسَبُ ٱلۡإِنسَٰنُ أَن يُتۡرَكَ سُدًى",
+      "omittedInBase": false,
+      "translation": "Does man think that he will be left without purpose?"
+    },
+    {
+      "osisId": "S075.75.37",
+      "chapter": 75,
+      "number": 37,
+      "original": "أَلَمۡ يَكُ نُطۡفَةًۭ مِّن مَّنِیٍّ يُمۡنَىٰ",
+      "omittedInBase": false,
+      "translation": "Was he not a drop of ejaculated semen?"
+    },
+    {
+      "osisId": "S075.75.38",
+      "chapter": 75,
+      "number": 38,
+      "original": "ثُمَّ كَانَ عَلَقَةًۭ فَخَلَقَ فَسَوَّىٰ",
+      "omittedInBase": false,
+      "translation": "Then he became a clot. And He created and proportioned?"
+    },
+    {
+      "osisId": "S075.75.39",
+      "chapter": 75,
+      "number": 39,
+      "original": "فَجَعَلَ مِنۡهُ ٱلزَّوۡجَيۡنِ ٱلذَّكَرَ وَٱلۡأُنثَىٰۤ",
+      "omittedInBase": false,
+      "translation": "And made of him the two sexes, the male and the female?"
+    },
+    {
+      "osisId": "S075.75.40",
+      "chapter": 75,
+      "number": 40,
+      "original": "أَلَيۡسَ ذَٰلِكَ بِقَٰدِرٍ عَلَىٰۤ أَن يُحۡىَِ ٱلۡمَوۡتَىٰ",
+      "omittedInBase": false,
+      "translation": "Is He not Able to revive the dead?"
+    }
+  ]
+}

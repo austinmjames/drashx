@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { readerNaming, hebrewBibleName, readerBookName } from "../lib/reader-names";
-import { searchPublicVerseText, searchPublicVersePage } from "../lib/scripture";
+import { searchPublicVerseText, searchPublicVersePage, findCatalogBook } from "../lib/scripture";
 import { parseScriptureSearchFilter, scripturePageSize } from "../lib/scripture-search";
 import { parseReference } from "../lib/references";
 import { rankSearch, type SearchHit } from "../lib/site-search";
@@ -49,7 +49,12 @@ assert.deepEqual(firstPage.results.slice(0,4).map(({book,chapter,verse})=>[book,
 const nt=searchPublicVersePage("mercy",{...filter,corpus:"nt"});
 const tanakh=searchPublicVersePage("mercy",{...filter,corpus:"tanakh"});
 const bom=searchPublicVersePage("mercy",{...filter,corpus:"book-of-mormon"});
-assert(nt.total>0&&tanakh.total>0&&bom.total>0&&nt.total+tanakh.total+bom.total===firstPage.total);
+const quran=searchPublicVersePage("mercy",{...filter,corpus:"quran"});
+assert(nt.total>0&&tanakh.total>0&&bom.total>0&&quran.total>0&&nt.total+tanakh.total+bom.total+quran.total===firstPage.total);
+assert(quran.results.every(row=>findCatalogBook(row.book)?.work==="quran"));
+const arMarked=searchPublicVersePage("بِسْمِ",{...filter,corpus:"quran"});
+assert(arMarked.total>0);
+assert.deepEqual(arMarked,searchPublicVersePage("بسم",{...filter,corpus:"quran"}));
 const book=searchPublicVersePage("mercy",{...filter,book:"psalms"});
 assert(book.total>0&&book.results.every(row=>row.book==="psalms"));
 assert.equal(searchPublicVersePage("mercy",{...filter,page:2000}).results.length,0);

@@ -1,0 +1,217 @@
+{
+  "osis": "S088",
+  "slug": "al-ghashiyah",
+  "title": "Al-Ghashiyah",
+  "abbreviation": "S088",
+  "sortOrder": 88,
+  "verses": [
+    {
+      "osisId": "S088.88.1",
+      "chapter": 88,
+      "number": 1,
+      "original": "هَلۡ أَتَىٰكَ حَدِيثُ ٱلۡغَٰشِيَةِ",
+      "omittedInBase": false,
+      "translation": "Has there come to you the news of the Overwhelming?"
+    },
+    {
+      "osisId": "S088.88.2",
+      "chapter": 88,
+      "number": 2,
+      "original": "وُجُوهٌۭ يَوۡمَئِذٍ خَٰشِعَةٌ",
+      "omittedInBase": false,
+      "translation": "Faces on that Day will be shamed."
+    },
+    {
+      "osisId": "S088.88.3",
+      "chapter": 88,
+      "number": 3,
+      "original": "عَامِلَةٌۭ نَّاصِبَةٌۭ",
+      "omittedInBase": false,
+      "translation": "Laboring and exhausted."
+    },
+    {
+      "osisId": "S088.88.4",
+      "chapter": 88,
+      "number": 4,
+      "original": "تَصۡلَىٰ نَارًا حَامِيَةًۭ",
+      "omittedInBase": false,
+      "translation": "Roasting in a scorching Fire."
+    },
+    {
+      "osisId": "S088.88.5",
+      "chapter": 88,
+      "number": 5,
+      "original": "تُسۡقَىٰ مِنۡ عَيۡنٍ ءَانِيَةٍۢ",
+      "omittedInBase": false,
+      "translation": "Given to drink from a flaming spring."
+    },
+    {
+      "osisId": "S088.88.6",
+      "chapter": 88,
+      "number": 6,
+      "original": "لَّيۡسَ لَهُمۡ طَعَامٌ إِلَّا مِن ضَرِيعٍۢ",
+      "omittedInBase": false,
+      "translation": "They will have no food except thorns."
+    },
+    {
+      "osisId": "S088.88.7",
+      "chapter": 88,
+      "number": 7,
+      "original": "لَّا يُسۡمِنُ وَلَا يُغۡنِی مِن جُوعٍۢ",
+      "omittedInBase": false,
+      "translation": "That neither nourishes, nor satisfies hunger."
+    },
+    {
+      "osisId": "S088.88.8",
+      "chapter": 88,
+      "number": 8,
+      "original": "وُجُوهٌۭ يَوۡمَئِذٍۢ نَّاعِمَةٌۭ",
+      "omittedInBase": false,
+      "translation": "Faces on that Day will be joyful."
+    },
+    {
+      "osisId": "S088.88.9",
+      "chapter": 88,
+      "number": 9,
+      "original": "لِّسَعۡيِهَا رَاضِيَةٌۭ",
+      "omittedInBase": false,
+      "translation": "Satisfied with their endeavor."
+    },
+    {
+      "osisId": "S088.88.10",
+      "chapter": 88,
+      "number": 10,
+      "original": "فِی جَنَّةٍ عَالِيَةٍۢ",
+      "omittedInBase": false,
+      "translation": "In a lofty Garden."
+    },
+    {
+      "osisId": "S088.88.11",
+      "chapter": 88,
+      "number": 11,
+      "original": "لَّا تَسۡمَعُ فِيهَا لَٰغِيَةًۭ",
+      "omittedInBase": false,
+      "translation": "In it you will hear no nonsense."
+    },
+    {
+      "osisId": "S088.88.12",
+      "chapter": 88,
+      "number": 12,
+      "original": "فِيهَا عَيۡنٌۭ جَارِيَةٌۭ",
+      "omittedInBase": false,
+      "translation": "In it is a flowing spring."
+    },
+    {
+      "osisId": "S088.88.13",
+      "chapter": 88,
+      "number": 13,
+      "original": "فِيهَا سُرُرٌۭ مَّرۡفُوعَةٌۭ",
+      "omittedInBase": false,
+      "translation": "In it are raised beds."
+    },
+    {
+      "osisId": "S088.88.14",
+      "chapter": 88,
+      "number": 14,
+      "original": "وَأَكۡوَابٌۭ مَّوۡضُوعَةٌۭ",
+      "omittedInBase": false,
+      "translation": "And cups set in place."
+    },
+    {
+      "osisId": "S088.88.15",
+      "chapter": 88,
+      "number": 15,
+      "original": "وَنَمَارِقُ مَصۡفُوفَةٌۭ",
+      "omittedInBase": false,
+      "translation": "And cushions set in rows."
+    },
+    {
+      "osisId": "S088.88.16",
+      "chapter": 88,
+      "number": 16,
+      "original": "وَزَرَابِیُّ مَبۡثُوثَةٌ",
+      "omittedInBase": false,
+      "translation": "And carpets spread around."
+    },
+    {
+      "osisId": "S088.88.17",
+      "chapter": 88,
+      "number": 17,
+      "original": "أَفَلَا يَنظُرُونَ إِلَى ٱلۡإِبِلِ كَيۡفَ خُلِقَتۡ",
+      "omittedInBase": false,
+      "translation": "Do they not look at the camels—how they are created?"
+    },
+    {
+      "osisId": "S088.88.18",
+      "chapter": 88,
+      "number": 18,
+      "original": "وَإِلَى ٱلسَّمَآءِ كَيۡفَ رُفِعَتۡ",
+      "omittedInBase": false,
+      "translation": "And at the sky—how it is raised?"
+    },
+    {
+      "osisId": "S088.88.19",
+      "chapter": 88,
+      "number": 19,
+      "original": "وَإِلَى ٱلۡجِبَالِ كَيۡفَ نُصِبَتۡ",
+      "omittedInBase": false,
+      "translation": "And at the mountains—how they are installed?"
+    },
+    {
+      "osisId": "S088.88.20",
+      "chapter": 88,
+      "number": 20,
+      "original": "وَإِلَى ٱلۡأَرۡضِ كَيۡفَ سُطِحَتۡ",
+      "omittedInBase": false,
+      "translation": "And at the earth—how it is spread out?"
+    },
+    {
+      "osisId": "S088.88.21",
+      "chapter": 88,
+      "number": 21,
+      "original": "فَذَكِّرۡ إِنَّمَآ أَنتَ مُذَكِّرٌۭ",
+      "omittedInBase": false,
+      "translation": "So remind. You are only a reminder."
+    },
+    {
+      "osisId": "S088.88.22",
+      "chapter": 88,
+      "number": 22,
+      "original": "لَّسۡتَ عَلَيۡهِم بِمُصَۣيۡطِرٍ",
+      "omittedInBase": false,
+      "translation": "You have no control over them."
+    },
+    {
+      "osisId": "S088.88.23",
+      "chapter": 88,
+      "number": 23,
+      "original": "إِلَّا مَن تَوَلَّىٰ وَكَفَرَ",
+      "omittedInBase": false,
+      "translation": "But whoever turns away and disbelieves."
+    },
+    {
+      "osisId": "S088.88.24",
+      "chapter": 88,
+      "number": 24,
+      "original": "فَيُعَذِّبُهُ ٱللَّهُ ٱلۡعَذَابَ ٱلۡأَكۡبَرَ",
+      "omittedInBase": false,
+      "translation": "Allah will punish him with the greatest punishment."
+    },
+    {
+      "osisId": "S088.88.25",
+      "chapter": 88,
+      "number": 25,
+      "original": "إِنَّ إِلَيۡنَآ إِيَابَهُمۡ",
+      "omittedInBase": false,
+      "translation": "To Us is their return."
+    },
+    {
+      "osisId": "S088.88.26",
+      "chapter": 88,
+      "number": 26,
+      "original": "ثُمَّ إِنَّ عَلَيۡنَا حِسَابَهُم",
+      "omittedInBase": false,
+      "translation": "Then upon Us rests their reckoning."
+    }
+  ]
+}

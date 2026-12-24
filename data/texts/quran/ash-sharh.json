@@ -1,0 +1,73 @@
+{
+  "osis": "S094",
+  "slug": "ash-sharh",
+  "title": "Ash-Sharh",
+  "abbreviation": "S094",
+  "sortOrder": 94,
+  "verses": [
+    {
+      "osisId": "S094.94.1",
+      "chapter": 94,
+      "number": 1,
+      "original": "أَلَمۡ نَشۡرَحۡ لَكَ صَدۡرَكَ",
+      "omittedInBase": false,
+      "translation": "Did We not soothe your heart?"
+    },
+    {
+      "osisId": "S094.94.2",
+      "chapter": 94,
+      "number": 2,
+      "original": "وَوَضَعۡنَا عَنكَ وِزۡرَكَ",
+      "omittedInBase": false,
+      "translation": "And lift from you your burden."
+    },
+    {
+      "osisId": "S094.94.3",
+      "chapter": 94,
+      "number": 3,
+      "original": "ٱلَّذِیٓ أَنقَضَ ظَهۡرَكَ",
+      "omittedInBase": false,
+      "translation": "Which weighed down your back?"
+    },
+    {
+      "osisId": "S094.94.4",
+      "chapter": 94,
+      "number": 4,
+      "original": "وَرَفَعۡنَا لَكَ ذِكۡرَكَ",
+      "omittedInBase": false,
+      "translation": "And raised for you your reputation?"
+    },
+    {
+      "osisId": "S094.94.5",
+      "chapter": 94,
+      "number": 5,
+      "original": "فَإِنَّ مَعَ ٱلۡعُسۡرِ يُسۡرًا",
+      "omittedInBase": false,
+      "translation": "With hardship comes ease."
+    },
+    {
+      "osisId": "S094.94.6",
+      "chapter": 94,
+      "number": 6,
+      "original": "إِنَّ مَعَ ٱلۡعُسۡرِ يُسۡرًۭا",
+      "omittedInBase": false,
+      "translation": "With hardship comes ease."
+    },
+    {
+      "osisId": "S094.94.7",
+      "chapter": 94,
+      "number": 7,
+      "original": "فَإِذَا فَرَغۡتَ فَٱنصَبۡ",
+      "omittedInBase": false,
+      "translation": "When your work is done, turn to devotion."
+    },
+    {
+      "osisId": "S094.94.8",
+      "chapter": 94,
+      "number": 8,
+      "original": "وَإِلَىٰ رَبِّكَ فَٱرۡغَبۡ",
+      "omittedInBase": false,
+      "translation": "And to your Lord turn for everything."
+    }
+  ]
+}

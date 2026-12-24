@@ -1,0 +1,361 @@
+{
+  "osis": "S070",
+  "slug": "al-maarij",
+  "title": "Al-Ma'arij",
+  "abbreviation": "S070",
+  "sortOrder": 70,
+  "verses": [
+    {
+      "osisId": "S070.70.1",
+      "chapter": 70,
+      "number": 1,
+      "original": "سَأَلَ سَآئِلٌۢ بِعَذَابٍۢ وَاقِعٍۢ",
+      "omittedInBase": false,
+      "translation": "A questioner questioned the imminent torment."
+    },
+    {
+      "osisId": "S070.70.2",
+      "chapter": 70,
+      "number": 2,
+      "original": "لِّلۡكَٰفِرِينَ لَيۡسَ لَهُۥ دَافِعٌۭ",
+      "omittedInBase": false,
+      "translation": "For the disbelievers; none can repel it."
+    },
+    {
+      "osisId": "S070.70.3",
+      "chapter": 70,
+      "number": 3,
+      "original": "مِّنَ ٱللَّهِ ذِی ٱلۡمَعَارِجِ",
+      "omittedInBase": false,
+      "translation": "From Allah, Lord of the Ways of Ascent."
+    },
+    {
+      "osisId": "S070.70.4",
+      "chapter": 70,
+      "number": 4,
+      "original": "تَعۡرُجُ ٱلۡمَلَٰٓئِكَةُ وَٱلرُّوحُ إِلَيۡهِ فِی يَوۡمٍۢ كَانَ مِقۡدَارُهُۥ خَمۡسِينَ أَلۡفَ سَنَةٍۢ",
+      "omittedInBase": false,
+      "translation": "Unto Him the angels and the Spirit ascend on a Day the duration of which is fifty thousand years."
+    },
+    {
+      "osisId": "S070.70.5",
+      "chapter": 70,
+      "number": 5,
+      "original": "فَٱصۡبِرۡ صَبۡرًۭا جَمِيلًا",
+      "omittedInBase": false,
+      "translation": "So be patient, with sweet patience."
+    },
+    {
+      "osisId": "S070.70.6",
+      "chapter": 70,
+      "number": 6,
+      "original": "إِنَّهُمۡ يَرَوۡنَهُۥ بَعِيدًۭا",
+      "omittedInBase": false,
+      "translation": "They see it distant."
+    },
+    {
+      "osisId": "S070.70.7",
+      "chapter": 70,
+      "number": 7,
+      "original": "وَنَرَىٰهُ قَرِيبًۭا",
+      "omittedInBase": false,
+      "translation": "But We see it near."
+    },
+    {
+      "osisId": "S070.70.8",
+      "chapter": 70,
+      "number": 8,
+      "original": "يَوۡمَ تَكُونُ ٱلسَّمَآءُ كَٱلۡمُهۡلِ",
+      "omittedInBase": false,
+      "translation": "On the Day when the sky will be like molten brass."
+    },
+    {
+      "osisId": "S070.70.9",
+      "chapter": 70,
+      "number": 9,
+      "original": "وَتَكُونُ ٱلۡجِبَالُ كَٱلۡعِهۡنِ",
+      "omittedInBase": false,
+      "translation": "And the mountains will be like tufted wool."
+    },
+    {
+      "osisId": "S070.70.10",
+      "chapter": 70,
+      "number": 10,
+      "original": "وَلَا يَسۡـَٔلُ حَمِيمٌ حَمِيمًۭا",
+      "omittedInBase": false,
+      "translation": "No friend will care about his friend."
+    },
+    {
+      "osisId": "S070.70.11",
+      "chapter": 70,
+      "number": 11,
+      "original": "يُبَصَّرُونَهُمۡۚ يَوَدُّ ٱلۡمُجۡرِمُ لَوۡ يَفۡتَدِی مِنۡ عَذَابِ يَوۡمِئِذٍۭ بِبَنِيهِ",
+      "omittedInBase": false,
+      "translation": "They will be shown each other. The criminal wishes he would be redeemed from the punishment of that Day by his children."
+    },
+    {
+      "osisId": "S070.70.12",
+      "chapter": 70,
+      "number": 12,
+      "original": "وَصَٰحِبَتِهِۦ وَأَخِيهِ",
+      "omittedInBase": false,
+      "translation": "And his spouse, and his brother."
+    },
+    {
+      "osisId": "S070.70.13",
+      "chapter": 70,
+      "number": 13,
+      "original": "وَفَصِيلَتِهِ ٱلَّتِی تُـٔۡوِيهِ",
+      "omittedInBase": false,
+      "translation": "And his family that sheltered him."
+    },
+    {
+      "osisId": "S070.70.14",
+      "chapter": 70,
+      "number": 14,
+      "original": "وَمَن فِی ٱلۡأَرۡضِ جَمِيعًۭا ثُمَّ يُنجِيهِ",
+      "omittedInBase": false,
+      "translation": "And everyone on earth, in order to save him."
+    },
+    {
+      "osisId": "S070.70.15",
+      "chapter": 70,
+      "number": 15,
+      "original": "كَلَّآ إِنَّهَا لَظَىٰ",
+      "omittedInBase": false,
+      "translation": "By no means! It is a Raging Fire."
+    },
+    {
+      "osisId": "S070.70.16",
+      "chapter": 70,
+      "number": 16,
+      "original": "نَزَّاعَةًۭ لِّلشَّوَىٰ",
+      "omittedInBase": false,
+      "translation": "It strips away the scalps."
+    },
+    {
+      "osisId": "S070.70.17",
+      "chapter": 70,
+      "number": 17,
+      "original": "تَدۡعُوا۟ مَنۡ أَدۡبَرَ وَتَوَلَّىٰ",
+      "omittedInBase": false,
+      "translation": "It invites him who once turned his back and fled."
+    },
+    {
+      "osisId": "S070.70.18",
+      "chapter": 70,
+      "number": 18,
+      "original": "وَجَمَعَ فَأَوۡعَىٰۤ",
+      "omittedInBase": false,
+      "translation": "And accumulated and hoarded."
+    },
+    {
+      "osisId": "S070.70.19",
+      "chapter": 70,
+      "number": 19,
+      "original": "إِنَّ ٱلۡإِنسَٰنَ خُلِقَ هَلُوعًا",
+      "omittedInBase": false,
+      "translation": "Man was created restless."
+    },
+    {
+      "osisId": "S070.70.20",
+      "chapter": 70,
+      "number": 20,
+      "original": "إِذَا مَسَّهُ ٱلشَّرُّ جَزُوعًۭا",
+      "omittedInBase": false,
+      "translation": "Touched by adversity, he is fretful."
+    },
+    {
+      "osisId": "S070.70.21",
+      "chapter": 70,
+      "number": 21,
+      "original": "وَإِذَا مَسَّهُ ٱلۡخَيۡرُ مَنُوعًا",
+      "omittedInBase": false,
+      "translation": "Touched by good, he is ungenerous."
+    },
+    {
+      "osisId": "S070.70.22",
+      "chapter": 70,
+      "number": 22,
+      "original": "إِلَّا ٱلۡمُصَلِّينَ",
+      "omittedInBase": false,
+      "translation": "Except the prayerful."
+    },
+    {
+      "osisId": "S070.70.23",
+      "chapter": 70,
+      "number": 23,
+      "original": "ٱلَّذِينَ هُمۡ عَلَىٰ صَلَاتِهِمۡ دَآئِمُونَ",
+      "omittedInBase": false,
+      "translation": "Those who are constant at their prayers."
+    },
+    {
+      "osisId": "S070.70.24",
+      "chapter": 70,
+      "number": 24,
+      "original": "وَٱلَّذِينَ فِیٓ أَمۡوَٰلِهِمۡ حَقٌّۭ مَّعۡلُومٌۭ",
+      "omittedInBase": false,
+      "translation": "And those in whose wealth is a rightful share."
+    },
+    {
+      "osisId": "S070.70.25",
+      "chapter": 70,
+      "number": 25,
+      "original": "لِّلسَّآئِلِ وَٱلۡمَحۡرُومِ",
+      "omittedInBase": false,
+      "translation": "For the beggar and the deprived."
+    },
+    {
+      "osisId": "S070.70.26",
+      "chapter": 70,
+      "number": 26,
+      "original": "وَٱلَّذِينَ يُصَدِّقُونَ بِيَوۡمِ ٱلدِّينِ",
+      "omittedInBase": false,
+      "translation": "And those who affirm the Day of Judgment."
+    },
+    {
+      "osisId": "S070.70.27",
+      "chapter": 70,
+      "number": 27,
+      "original": "وَٱلَّذِينَ هُم مِّنۡ عَذَابِ رَبِّهِم مُّشۡفِقُونَ",
+      "omittedInBase": false,
+      "translation": "And those who fear the punishment of their Lord."
+    },
+    {
+      "osisId": "S070.70.28",
+      "chapter": 70,
+      "number": 28,
+      "original": "إِنَّ عَذَابَ رَبِّهِمۡ غَيۡرُ مَأۡمُونٍۢ",
+      "omittedInBase": false,
+      "translation": "Their Lord’s punishment is not to be taken for granted."
+    },
+    {
+      "osisId": "S070.70.29",
+      "chapter": 70,
+      "number": 29,
+      "original": "وَٱلَّذِينَ هُمۡ لِفُرُوجِهِمۡ حَٰفِظُونَ",
+      "omittedInBase": false,
+      "translation": "And those who guard their chastity."
+    },
+    {
+      "osisId": "S070.70.30",
+      "chapter": 70,
+      "number": 30,
+      "original": "إِلَّا عَلَىٰۤ أَزۡوَٰجِهِمۡ أَوۡ مَا مَلَكَتۡ أَيۡمَٰنُهُمۡ فَإِنَّهُمۡ غَيۡرُ مَلُومِينَ",
+      "omittedInBase": false,
+      "translation": "Except from their spouses or those living under their control, for then they are free of blame."
+    },
+    {
+      "osisId": "S070.70.31",
+      "chapter": 70,
+      "number": 31,
+      "original": "فَمَنِ ٱبۡتَغَىٰ وَرَآءَ ذَٰلِكَ فَأُو۟لَٰٓئِكَ هُمُ ٱلۡعَادُونَ",
+      "omittedInBase": false,
+      "translation": "But whoever seeks to go beyond that—these are the transgressors."
+    },
+    {
+      "osisId": "S070.70.32",
+      "chapter": 70,
+      "number": 32,
+      "original": "وَٱلَّذِينَ هُمۡ لِأَمَٰنَٰتِهِمۡ وَعَهۡدِهِمۡ رَٰعُونَ",
+      "omittedInBase": false,
+      "translation": "And those who honor their trusts and their pledges."
+    },
+    {
+      "osisId": "S070.70.33",
+      "chapter": 70,
+      "number": 33,
+      "original": "وَٱلَّذِينَ هُم بِشَهَٰدَٰتِهِمۡ قَآئِمُونَ",
+      "omittedInBase": false,
+      "translation": "And those who stand by their testimonies."
+    },
+    {
+      "osisId": "S070.70.34",
+      "chapter": 70,
+      "number": 34,
+      "original": "وَٱلَّذِينَ هُمۡ عَلَىٰ صَلَاتِهِمۡ يُحَافِظُونَ",
+      "omittedInBase": false,
+      "translation": "And those who are dedicated to their prayers."
+    },
+    {
+      "osisId": "S070.70.35",
+      "chapter": 70,
+      "number": 35,
+      "original": "أُو۟لَٰٓئِكَ فِی جَنَّٰتٍۢ مُّكۡرَمُونَ",
+      "omittedInBase": false,
+      "translation": "These will be honored in Gardens."
+    },
+    {
+      "osisId": "S070.70.36",
+      "chapter": 70,
+      "number": 36,
+      "original": "فَمَالِ ٱلَّذِينَ كَفَرُوا۟ قِبَلَكَ مُهۡطِعِينَ",
+      "omittedInBase": false,
+      "translation": "What is with those who disbelieve, stretching their necks towards you."
+    },
+    {
+      "osisId": "S070.70.37",
+      "chapter": 70,
+      "number": 37,
+      "original": "عَنِ ٱلۡيَمِينِ وَعَنِ ٱلشِّمَالِ عِزِينَ",
+      "omittedInBase": false,
+      "translation": "From the right, and from the left, banding together?"
+    },
+    {
+      "osisId": "S070.70.38",
+      "chapter": 70,
+      "number": 38,
+      "original": "أَيَطۡمَعُ كُلُّ ٱمۡرِئٍۢ مِّنۡهُمۡ أَن يُدۡخَلَ جَنَّةَ نَعِيمٍۢ",
+      "omittedInBase": false,
+      "translation": "Is every one of them aspiring to be admitted into a Garden of Bliss?"
+    },
+    {
+      "osisId": "S070.70.39",
+      "chapter": 70,
+      "number": 39,
+      "original": "كَلَّآ إِنَّا خَلَقۡنَٰهُم مِّمَّا يَعۡلَمُونَ",
+      "omittedInBase": false,
+      "translation": "No indeed! We created them from what they know."
+    },
+    {
+      "osisId": "S070.70.40",
+      "chapter": 70,
+      "number": 40,
+      "original": "فَلَآ أُقۡسِمُ بِرَبِّ ٱلۡمَشَٰرِقِ وَٱلۡمَغَٰرِبِ إِنَّا لَقَٰدِرُونَ",
+      "omittedInBase": false,
+      "translation": "I swear by the Lord of the Easts and the Wests, that We are Able."
+    },
+    {
+      "osisId": "S070.70.41",
+      "chapter": 70,
+      "number": 41,
+      "original": "عَلَىٰۤ أَن نُّبَدِّلَ خَيۡرًۭا مِّنۡهُمۡ وَمَا نَحۡنُ بِمَسۡبُوقِينَ",
+      "omittedInBase": false,
+      "translation": "To replace them with better than they, and We are not to be outdone."
+    },
+    {
+      "osisId": "S070.70.42",
+      "chapter": 70,
+      "number": 42,
+      "original": "فَذَرۡهُمۡ يَخُوضُوا۟ وَيَلۡعَبُوا۟ حَتَّىٰ يُلَٰقُوا۟ يَوۡمَهُمُ ٱلَّذِی يُوعَدُونَ",
+      "omittedInBase": false,
+      "translation": "So leave them to blunder and play, until they meet their Day which they are promised."
+    },
+    {
+      "osisId": "S070.70.43",
+      "chapter": 70,
+      "number": 43,
+      "original": "يَوۡمَ يَخۡرُجُونَ مِنَ ٱلۡأَجۡدَاثِ سِرَاعًۭا كَأَنَّهُمۡ إِلَىٰ نُصُبٍۢ يُوفِضُونَ",
+      "omittedInBase": false,
+      "translation": "The Day when they will emerge from the tombs in a rush, as though they were hurrying towards a target."
+    },
+    {
+      "osisId": "S070.70.44",
+      "chapter": 70,
+      "number": 44,
+      "original": "خَٰشِعَةً أَبۡصَٰرُهُمۡ تَرۡهَقُهُمۡ ذِلَّةٌۭۚ ذَٰلِكَ ٱلۡيَوۡمُ ٱلَّذِی كَانُوا۟ يُوعَدُونَ",
+      "omittedInBase": false,
+      "translation": "Their eyes cast down; overwhelmed by humiliation. This is the Day which they were promised."
+    }
+  ]
+}

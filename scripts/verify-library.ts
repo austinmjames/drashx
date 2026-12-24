@@ -33,7 +33,7 @@ function slugs(religion: Religion | null, items: LibraryItem[] = []): string[] {
 
 function main() {
   const placed = bookRefs();
-  assert(placed.length === 81, `placed ${placed.length} books, expected 66 Bible books and 15 Book of Mormon books`);
+  assert(placed.length === 195, `placed ${placed.length} books, expected Bible, Book of Mormon and 114 Quran surahs`);
   const placedSlugs = new Set(placed.map((book) => book.slug));
   for (const book of ALL_BOOKS.slice(0, 66)) {
     assert(placedSlugs.has(book.slug), `${book.slug} is missing from the library catalog`);
@@ -83,7 +83,7 @@ function main() {
   assert(defaultCategorySet("Latter-day Saint").has("pearl-of-great-price"), "Latter-day Saint default should tag the Pearl of Great Price");
 
   const muslim = slugs("Muslim");
-  assert(muslim.length === 0, "the Quran is not loaded, so a Muslim library has no books yet");
+  assert(muslim.length === 114, "Muslim library includes all Quran surahs");
   assert(defaultCategorySet("Muslim").has("quran"), "Muslim default should tag the Quran");
   assert(!defaultCategorySet("Muslim").has("tanakh"), "Muslim default should leave out the Tanakh");
 
@@ -95,7 +95,6 @@ function main() {
     "pirkei-avot",
     "christian-apocrypha",
     "didache",
-    "quran",
     "doctrine-and-covenants",
     "pearl-of-great-price",
   ]) {

@@ -1,0 +1,73 @@
+{
+  "osis": "S102",
+  "slug": "at-takathur",
+  "title": "At-Takathur",
+  "abbreviation": "S102",
+  "sortOrder": 102,
+  "verses": [
+    {
+      "osisId": "S102.102.1",
+      "chapter": 102,
+      "number": 1,
+      "original": "أَلۡهَىٰكُمُ ٱلتَّكَاثُرُ",
+      "omittedInBase": false,
+      "translation": "Abundance distracts you."
+    },
+    {
+      "osisId": "S102.102.2",
+      "chapter": 102,
+      "number": 2,
+      "original": "حَتَّىٰ زُرۡتُمُ ٱلۡمَقَابِرَ",
+      "omittedInBase": false,
+      "translation": "Until you visit the graveyards."
+    },
+    {
+      "osisId": "S102.102.3",
+      "chapter": 102,
+      "number": 3,
+      "original": "كَلَّا سَوۡفَ تَعۡلَمُونَ",
+      "omittedInBase": false,
+      "translation": "Indeed, you will know."
+    },
+    {
+      "osisId": "S102.102.4",
+      "chapter": 102,
+      "number": 4,
+      "original": "ثُمَّ كَلَّا سَوۡفَ تَعۡلَمُونَ",
+      "omittedInBase": false,
+      "translation": "Certainly, you will know."
+    },
+    {
+      "osisId": "S102.102.5",
+      "chapter": 102,
+      "number": 5,
+      "original": "كَلَّا لَوۡ تَعۡلَمُونَ عِلۡمَ ٱلۡيَقِينِ",
+      "omittedInBase": false,
+      "translation": "If you knew with knowledge of certainty."
+    },
+    {
+      "osisId": "S102.102.6",
+      "chapter": 102,
+      "number": 6,
+      "original": "لَتَرَوُنَّ ٱلۡجَحِيمَ",
+      "omittedInBase": false,
+      "translation": "You would see the Inferno."
+    },
+    {
+      "osisId": "S102.102.7",
+      "chapter": 102,
+      "number": 7,
+      "original": "ثُمَّ لَتَرَوُنَّهَا عَيۡنَ ٱلۡيَقِينِ",
+      "omittedInBase": false,
+      "translation": "Then you will see it with the eye of certainty."
+    },
+    {
+      "osisId": "S102.102.8",
+      "chapter": 102,
+      "number": 8,
+      "original": "ثُمَّ لَتُسۡـَٔلُنَّ يَوۡمَئِذٍ عَنِ ٱلنَّعِيمِ",
+      "omittedInBase": false,
+      "translation": "Then, on that Day, you will be questioned about the bliss."
+    }
+  ]
+}

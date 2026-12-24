@@ -1,0 +1,241 @@
+{
+  "osis": "S057",
+  "slug": "al-hadid",
+  "title": "Al-Hadid",
+  "abbreviation": "S057",
+  "sortOrder": 57,
+  "verses": [
+    {
+      "osisId": "S057.57.1",
+      "chapter": 57,
+      "number": 1,
+      "original": "سَبَّحَ لِلَّهِ مَا فِی ٱلسَّمَٰوَٰتِ وَٱلۡأَرۡضِۖ وَهُوَ ٱلۡعَزِيزُ ٱلۡحَكِيمُ",
+      "omittedInBase": false,
+      "translation": "Glorifying Allah is everything in the heavens and the earth. He is the Almighty, the Wise."
+    },
+    {
+      "osisId": "S057.57.2",
+      "chapter": 57,
+      "number": 2,
+      "original": "لَهُۥ مُلۡكُ ٱلسَّمَٰوَٰتِ وَٱلۡأَرۡضِۖ يُحۡىِۦ وَيُمِيتُۖ وَهُوَ عَلَىٰ كُلِّ شَىۡءٍۢ قَدِيرٌ",
+      "omittedInBase": false,
+      "translation": "To Him belongs the kingdom of the heavens and the earth. He gives life and causes death, and He has power over all things."
+    },
+    {
+      "osisId": "S057.57.3",
+      "chapter": 57,
+      "number": 3,
+      "original": "هُوَ ٱلۡأَوَّلُ وَٱلۡٴَاخِرُ وَٱلظَّٰهِرُ وَٱلۡبَاطِنُۖ وَهُوَ بِكُلِّ شَىۡءٍ عَلِيمٌ",
+      "omittedInBase": false,
+      "translation": "He is the First and the Last, and the Outer and the Inner, and He has knowledge of all things."
+    },
+    {
+      "osisId": "S057.57.4",
+      "chapter": 57,
+      "number": 4,
+      "original": "هُوَ ٱلَّذِی خَلَقَ ٱلسَّمَٰوَٰتِ وَٱلۡأَرۡضَ فِی سِتَّةِ أَيَّامٍۢ ثُمَّ ٱسۡتَوَىٰ عَلَى ٱلۡعَرۡشِۚ يَعۡلَمُ مَا يَلِجُ فِی ٱلۡأَرۡضِ وَمَا يَخۡرُجُ مِنۡهَا وَمَا يَنزِلُ مِنَ ٱلسَّمَآءِ وَمَا يَعۡرُجُ فِيهَاۖ وَهُوَ مَعَكُمۡ أَيۡنَ مَا كُنتُمۡۚ وَٱللَّهُ بِمَا تَعۡمَلُونَ بَصِيرٌۭ",
+      "omittedInBase": false,
+      "translation": "It is He who created the heavens and the earth in six days, then settled over the Throne. He knows what penetrates into the earth, and what comes out of it, and what descends from the sky, and what ascends to it. And He is with you wherever you may be. Allah is Seeing of everything you do."
+    },
+    {
+      "osisId": "S057.57.5",
+      "chapter": 57,
+      "number": 5,
+      "original": "لَّهُۥ مُلۡكُ ٱلسَّمَٰوَٰتِ وَٱلۡأَرۡضِۚ وَإِلَى ٱللَّهِ تُرۡجَعُ ٱلۡأُمُورُ",
+      "omittedInBase": false,
+      "translation": "To Him belongs the kingship of the heavens and the earth, and to Allah all matters are referred."
+    },
+    {
+      "osisId": "S057.57.6",
+      "chapter": 57,
+      "number": 6,
+      "original": "يُولِجُ ٱلَّيۡلَ فِی ٱلنَّهَارِ وَيُولِجُ ٱلنَّهَارَ فِی ٱلَّيۡلِۚ وَهُوَ عَلِيمٌۢ بِذَاتِ ٱلصُّدُورِ",
+      "omittedInBase": false,
+      "translation": "He merges the night into the day, and He merges the day into the night; and He knows what the hearts contain."
+    },
+    {
+      "osisId": "S057.57.7",
+      "chapter": 57,
+      "number": 7,
+      "original": "ءَامِنُوا۟ بِٱللَّهِ وَرَسُولِهِۦ وَأَنفِقُوا۟ مِمَّا جَعَلَكُم مُّسۡتَخۡلَفِينَ فِيهِۖ فَٱلَّذِينَ ءَامَنُوا۟ مِنكُمۡ وَأَنفَقُوا۟ لَهُمۡ أَجۡرٌۭ كَبِيرٌۭ",
+      "omittedInBase": false,
+      "translation": "Believe in Allah and His Messenger, and spend from what He made you inherit. Those among you who believe and give will have a great reward."
+    },
+    {
+      "osisId": "S057.57.8",
+      "chapter": 57,
+      "number": 8,
+      "original": "وَمَا لَكُمۡ لَا تُؤۡمِنُونَ بِٱللَّهِ وَٱلرَّسُولُ يَدۡعُوكُمۡ لِتُؤۡمِنُوا۟ بِرَبِّكُمۡ وَقَدۡ أَخَذَ مِيثَٰقَكُمۡ إِن كُنتُم مُّؤۡمِنِينَ",
+      "omittedInBase": false,
+      "translation": "What is the matter with you that you do not believe in Allah, when the Messenger calls you to believe in your Lord, and He has received a pledge from you, if you are believers?"
+    },
+    {
+      "osisId": "S057.57.9",
+      "chapter": 57,
+      "number": 9,
+      "original": "هُوَ ٱلَّذِی يُنَزِّلُ عَلَىٰ عَبۡدِهِۦٓ ءَايَٰتٍۭ بَيِّنَٰتٍۢ لِّيُخۡرِجَكُم مِّنَ ٱلظُّلُمَٰتِ إِلَى ٱلنُّورِۚ وَإِنَّ ٱللَّهَ بِكُمۡ لَرَءُوفٌۭ رَّحِيمٌۭ",
+      "omittedInBase": false,
+      "translation": "It is He who sends down upon His servant clear revelations, to bring you out of darkness into the light. Allah is Gentle towards you, Most Compassionate."
+    },
+    {
+      "osisId": "S057.57.10",
+      "chapter": 57,
+      "number": 10,
+      "original": "وَمَا لَكُمۡ أَلَّا تُنفِقُوا۟ فِی سَبِيلِ ٱللَّهِ وَلِلَّهِ مِيرَٰثُ ٱلسَّمَٰوَٰتِ وَٱلۡأَرۡضِۚ لَا يَسۡتَوِی مِنكُم مَّنۡ أَنفَقَ مِن قَبۡلِ ٱلۡفَتۡحِ وَقَٰتَلَۚ أُو۟لَٰٓئِكَ أَعۡظَمُ دَرَجَةًۭ مِّنَ ٱلَّذِينَ أَنفَقُوا۟ مِنۢ بَعۡدُ وَقَٰتَلُوا۟ۚ وَكُلًّۭا وَعَدَ ٱللَّهُ ٱلۡحُسۡنَىٰۚ وَٱللَّهُ بِمَا تَعۡمَلُونَ خَبِيرٌۭ",
+      "omittedInBase": false,
+      "translation": "And why is it that you do not spend in the cause of Allah, when to Allah belongs the inheritance of the heavens and the earth? Not equal among you are those who contributed before the conquest, and fought. Those are higher in rank than those who contributed afterwards, and fought. But Allah promises both a good reward. Allah is Well-Experienced in what you do."
+    },
+    {
+      "osisId": "S057.57.11",
+      "chapter": 57,
+      "number": 11,
+      "original": "مَّن ذَا ٱلَّذِی يُقۡرِضُ ٱللَّهَ قَرۡضًا حَسَنًۭا فَيُضَٰعِفَهُۥ لَهُۥ وَلَهُۥٓ أَجۡرٌۭ كَرِيمٌۭ",
+      "omittedInBase": false,
+      "translation": "Who is he who will lend Allah a loan of goodness, that He may double it for him, and will have a generous reward?"
+    },
+    {
+      "osisId": "S057.57.12",
+      "chapter": 57,
+      "number": 12,
+      "original": "يَوۡمَ تَرَى ٱلۡمُؤۡمِنِينَ وَٱلۡمُؤۡمِنَٰتِ يَسۡعَىٰ نُورُهُم بَيۡنَ أَيۡدِيهِمۡ وَبِأَيۡمَٰنِهِم بُشۡرَىٰكُمُ ٱلۡيَوۡمَ جَنَّٰتٌۭ تَجۡرِی مِن تَحۡتِهَا ٱلۡأَنۡهَٰرُ خَٰلِدِينَ فِيهَاۚ ذَٰلِكَ هُوَ ٱلۡفَوۡزُ ٱلۡعَظِيمُ",
+      "omittedInBase": false,
+      "translation": "On the Day when you see the believing men and believing women—their light radiating ahead of them, and to their right: “Good news for you today: gardens beneath which rivers flow, dwelling therein forever. That is the great triumph.”"
+    },
+    {
+      "osisId": "S057.57.13",
+      "chapter": 57,
+      "number": 13,
+      "original": "يَوۡمَ يَقُولُ ٱلۡمُنَٰفِقُونَ وَٱلۡمُنَٰفِقَٰتُ لِلَّذِينَ ءَامَنُوا۟ ٱنظُرُونَا نَقۡتَبِسۡ مِن نُّورِكُمۡ قِيلَ ٱرۡجِعُوا۟ وَرَآءَكُمۡ فَٱلۡتَمِسُوا۟ نُورًۭا فَضُرِبَ بَيۡنَهُم بِسُورٍۢ لَّهُۥ بَابٌۢ بَاطِنُهُۥ فِيهِ ٱلرَّحۡمَةُ وَظَٰهِرُهُۥ مِن قِبَلِهِ ٱلۡعَذَابُ",
+      "omittedInBase": false,
+      "translation": "On the Day when the hypocritical men and hypocritical women will say to those who believed, “Wait for us; let us absorb some of your light.” It will be said, “Go back behind you, and seek light.” A wall will be raised between them, in which is a door; within it is mercy, and outside it is agony."
+    },
+    {
+      "osisId": "S057.57.14",
+      "chapter": 57,
+      "number": 14,
+      "original": "يُنَادُونَهُمۡ أَلَمۡ نَكُن مَّعَكُمۡ قَالُوا۟ بَلَىٰ وَلَٰكِنَّكُمۡ فَتَنتُمۡ أَنفُسَكُمۡ وَتَرَبَّصۡتُمۡ وَٱرۡتَبۡتُمۡ وَغَرَّتۡكُمُ ٱلۡأَمَانِی حَتَّىٰ جَآءَ أَمۡرُ ٱللَّهِ وَغَرَّكُم بِٱللَّهِ ٱلۡغَرُورُ",
+      "omittedInBase": false,
+      "translation": "They will call to them, “Were we not with you?” They will say, “Yes, but you cheated your souls, and waited, and doubted, and became deluded by wishful thinking, until the command of Allah arrived; and arrogance deceived you regarding Allah.”"
+    },
+    {
+      "osisId": "S057.57.15",
+      "chapter": 57,
+      "number": 15,
+      "original": "فَٱلۡيَوۡمَ لَا يُؤۡخَذُ مِنكُمۡ فِدۡيَةٌۭ وَلَا مِنَ ٱلَّذِينَ كَفَرُوا۟ۚ مَأۡوَىٰكُمُ ٱلنَّارُۖ هِیَ مَوۡلَىٰكُمۡۖ وَبِئۡسَ ٱلۡمَصِيرُ",
+      "omittedInBase": false,
+      "translation": "“Therefore, today no ransom will be accepted from you, nor from those who disbelieved. The Fire is your refuge. It is your companion—what an evil fate!”"
+    },
+    {
+      "osisId": "S057.57.16",
+      "chapter": 57,
+      "number": 16,
+      "original": "أَلَمۡ يَأۡنِ لِلَّذِينَ ءَامَنُوٓا۟ أَن تَخۡشَعَ قُلُوبُهُمۡ لِذِكۡرِ ٱللَّهِ وَمَا نَزَلَ مِنَ ٱلۡحَقِّ وَلَا يَكُونُوا۟ كَٱلَّذِينَ أُوتُوا۟ ٱلۡكِتَٰبَ مِن قَبۡلُ فَطَالَ عَلَيۡهِمُ ٱلۡأَمَدُ فَقَسَتۡ قُلُوبُهُمۡۖ وَكَثِيرٌۭ مِّنۡهُمۡ فَٰسِقُونَ",
+      "omittedInBase": false,
+      "translation": "Is it not time for those who believe to surrender their hearts to the remembrance of Allah, and to the truth that has come down, and not be like those who were given the Book previously, but time became prolonged for them, so their hearts hardened, and many of them are sinners?"
+    },
+    {
+      "osisId": "S057.57.17",
+      "chapter": 57,
+      "number": 17,
+      "original": "ٱعۡلَمُوٓا۟ أَنَّ ٱللَّهَ يُحۡىِ ٱلۡأَرۡضَ بَعۡدَ مَوۡتِهَاۚ قَدۡ بَيَّنَّا لَكُمُ ٱلۡٴَايَٰتِ لَعَلَّكُمۡ تَعۡقِلُونَ",
+      "omittedInBase": false,
+      "translation": "Know that Allah revives the earth after its death. We thus explain the revelations for you, so that you may understand."
+    },
+    {
+      "osisId": "S057.57.18",
+      "chapter": 57,
+      "number": 18,
+      "original": "إِنَّ ٱلۡمُصَّدِّقِينَ وَٱلۡمُصَّدِّقَٰتِ وَأَقۡرَضُوا۟ ٱللَّهَ قَرۡضًا حَسَنًۭا يُضَٰعَفُ لَهُمۡ وَلَهُمۡ أَجۡرٌۭ كَرِيمٌۭ",
+      "omittedInBase": false,
+      "translation": "The charitable men and charitable women, who have loaned Allah a loan of righteousness—it will be multiplied for them, and for them is a generous reward."
+    },
+    {
+      "osisId": "S057.57.19",
+      "chapter": 57,
+      "number": 19,
+      "original": "وَٱلَّذِينَ ءَامَنُوا۟ بِٱللَّهِ وَرُسُلِهِۦٓ أُو۟لَٰٓئِكَ هُمُ ٱلصِّدِّيقُونَۖ وَٱلشُّهَدَآءُ عِندَ رَبِّهِمۡ لَهُمۡ أَجۡرُهُمۡ وَنُورُهُمۡۖ وَٱلَّذِينَ كَفَرُوا۟ وَكَذَّبُوا۟ بِـَٔايَٰتِنَآ أُو۟لَٰٓئِكَ أَصۡحَٰبُ ٱلۡجَحِيمِ",
+      "omittedInBase": false,
+      "translation": "Those who believe in Allah and His messengers—these are the sincere and the witnesses with their Lord; they will have their reward and their light. But as for those who disbelieve and deny Our revelations—these are the inmates of the Blaze."
+    },
+    {
+      "osisId": "S057.57.20",
+      "chapter": 57,
+      "number": 20,
+      "original": "ٱعۡلَمُوٓا۟ أَنَّمَا ٱلۡحَيَوٰةُ ٱلدُّنۡيَا لَعِبٌۭ وَلَهۡوٌۭ وَزِينَةٌۭ وَتَفَاخُرٌۢ بَيۡنَكُمۡ وَتَكَاثُرٌۭ فِی ٱلۡأَمۡوَٰلِ وَٱلۡأَوۡلَٰدِۖ كَمَثَلِ غَيۡثٍ أَعۡجَبَ ٱلۡكُفَّارَ نَبَاتُهُۥ ثُمَّ يَهِيجُ فَتَرَىٰهُ مُصۡفَرًّۭا ثُمَّ يَكُونُ حُطَٰمًۭاۖ وَفِی ٱلۡٴَاخِرَةِ عَذَابٌۭ شَدِيدٌۭ وَمَغۡفِرَةٌۭ مِّنَ ٱللَّهِ وَرِضۡوَٰنٌۭۚ وَمَا ٱلۡحَيَوٰةُ ٱلدُّنۡيَآ إِلَّا مَتَٰعُ ٱلۡغُرُورِ",
+      "omittedInBase": false,
+      "translation": "Know that the worldly life is only play, and distraction, and glitter, and boasting among you, and rivalry in wealth and children. It is like a rainfall that produces plants, and delights the disbelievers. But then it withers, and you see it yellowing, and then it becomes debris. While in the Hereafter there is severe agony, and forgiveness from Allah, and acceptance. The life of this world is nothing but enjoyment of vanity."
+    },
+    {
+      "osisId": "S057.57.21",
+      "chapter": 57,
+      "number": 21,
+      "original": "سَابِقُوٓا۟ إِلَىٰ مَغۡفِرَةٍۢ مِّن رَّبِّكُمۡ وَجَنَّةٍ عَرۡضُهَا كَعَرۡضِ ٱلسَّمَآءِ وَٱلۡأَرۡضِ أُعِدَّتۡ لِلَّذِينَ ءَامَنُوا۟ بِٱللَّهِ وَرُسُلِهِۦۚ ذَٰلِكَ فَضۡلُ ٱللَّهِ يُؤۡتِيهِ مَن يَشَآءُۚ وَٱللَّهُ ذُو ٱلۡفَضۡلِ ٱلۡعَظِيمِ",
+      "omittedInBase": false,
+      "translation": "Race towards forgiveness from your Lord; and a Garden as vast as the heavens and the earth, prepared for those who believe in Allah and His messengers. That is the grace of Allah; He bestows it on whomever He wills. Allah is the Possessor of Immense Grace."
+    },
+    {
+      "osisId": "S057.57.22",
+      "chapter": 57,
+      "number": 22,
+      "original": "مَآ أَصَابَ مِن مُّصِيبَةٍۢ فِی ٱلۡأَرۡضِ وَلَا فِیٓ أَنفُسِكُمۡ إِلَّا فِی كِتَٰبٍۢ مِّن قَبۡلِ أَن نَّبۡرَأَهَآۚ إِنَّ ذَٰلِكَ عَلَى ٱللَّهِ يَسِيرٌۭ",
+      "omittedInBase": false,
+      "translation": "No calamity occurs on earth, or in your souls, but it is in a Book, even before We make it happen. That is easy for Allah."
+    },
+    {
+      "osisId": "S057.57.23",
+      "chapter": 57,
+      "number": 23,
+      "original": "لِّكَيۡلَا تَأۡسَوۡا۟ عَلَىٰ مَا فَاتَكُمۡ وَلَا تَفۡرَحُوا۟ بِمَآ ءَاتَىٰكُمۡۗ وَٱللَّهُ لَا يُحِبُّ كُلَّ مُخۡتَالٍۢ فَخُورٍ",
+      "omittedInBase": false,
+      "translation": "That you may not sorrow over what eludes you, nor exult over what He has given you. Allah does not love the proud snob."
+    },
+    {
+      "osisId": "S057.57.24",
+      "chapter": 57,
+      "number": 24,
+      "original": "ٱلَّذِينَ يَبۡخَلُونَ وَيَأۡمُرُونَ ٱلنَّاسَ بِٱلۡبُخۡلِۗ وَمَن يَتَوَلَّ فَإِنَّ ٱللَّهَ هُوَ ٱلۡغَنِیُّ ٱلۡحَمِيدُ",
+      "omittedInBase": false,
+      "translation": "Those who are stingy, and induce people to be stingy. Whoever turns away—Allah is the Independent, the Praiseworthy."
+    },
+    {
+      "osisId": "S057.57.25",
+      "chapter": 57,
+      "number": 25,
+      "original": "لَقَدۡ أَرۡسَلۡنَا رُسُلَنَا بِٱلۡبَيِّنَٰتِ وَأَنزَلۡنَا مَعَهُمُ ٱلۡكِتَٰبَ وَٱلۡمِيزَانَ لِيَقُومَ ٱلنَّاسُ بِٱلۡقِسۡطِ وَأَنزَلۡنَا ٱلۡحَدِيدَ فِيهِ بَأۡسٌۭ شَدِيدٌۭ وَمَنَٰفِعُ لِلنَّاسِ وَلِيَعۡلَمَ ٱللَّهُ مَن يَنصُرُهُۥ وَرُسُلَهُۥ بِٱلۡغَيۡبِۚ إِنَّ ٱللَّهَ قَوِیٌّ عَزِيزٌۭ",
+      "omittedInBase": false,
+      "translation": "We sent Our messengers with the clear proofs, and We sent down with them the Book and the Balance, that humanity may uphold justice. And We sent down iron, in which is violent force, and benefits for humanity. That Allah may know who supports Him and His messengers invisibly. Allah is Strong and Powerful."
+    },
+    {
+      "osisId": "S057.57.26",
+      "chapter": 57,
+      "number": 26,
+      "original": "وَلَقَدۡ أَرۡسَلۡنَا نُوحًۭا وَإِبۡرَٰهِيمَ وَجَعَلۡنَا فِی ذُرِّيَّتِهِمَا ٱلنُّبُوَّةَ وَٱلۡكِتَٰبَۖ فَمِنۡهُم مُّهۡتَدٍۢۖ وَكَثِيرٌۭ مِّنۡهُمۡ فَٰسِقُونَ",
+      "omittedInBase": false,
+      "translation": "We sent Noah and Abraham, and established in their line prophethood and the Scripture. Some of them are guided, but many of them are sinners."
+    },
+    {
+      "osisId": "S057.57.27",
+      "chapter": 57,
+      "number": 27,
+      "original": "ثُمَّ قَفَّيۡنَا عَلَىٰۤ ءَاثَٰرِهِم بِرُسُلِنَا وَقَفَّيۡنَا بِعِيسَى ٱبۡنِ مَرۡيَمَ وَءَاتَيۡنَٰهُ ٱلۡإِنجِيلَ وَجَعَلۡنَا فِی قُلُوبِ ٱلَّذِينَ ٱتَّبَعُوهُ رَأۡفَةًۭ وَرَحۡمَةًۭ وَرَهۡبَانِيَّةً ٱبۡتَدَعُوهَا مَا كَتَبۡنَٰهَا عَلَيۡهِمۡ إِلَّا ٱبۡتِغَآءَ رِضۡوَٰنِ ٱللَّهِ فَمَا رَعَوۡهَا حَقَّ رِعَايَتِهَاۖ فَـَٔاتَيۡنَا ٱلَّذِينَ ءَامَنُوا۟ مِنۡهُمۡ أَجۡرَهُمۡۖ وَكَثِيرٌۭ مِّنۡهُمۡ فَٰسِقُونَ",
+      "omittedInBase": false,
+      "translation": "Then We sent in their wake Our messengers, and followed up with Jesus son of Mary, and We gave him the Gospel, and instilled in the hearts of those who followed him compassion and mercy. But as for the monasticism which they invented—We did not ordain it for them—only to seek Allah’s approval. But they did not observe it with its due observance. So We gave those of them who believed their reward, but many of them are sinful."
+    },
+    {
+      "osisId": "S057.57.28",
+      "chapter": 57,
+      "number": 28,
+      "original": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱتَّقُوا۟ ٱللَّهَ وَءَامِنُوا۟ بِرَسُولِهِۦ يُؤۡتِكُمۡ كِفۡلَيۡنِ مِن رَّحۡمَتِهِۦ وَيَجۡعَل لَّكُمۡ نُورًۭا تَمۡشُونَ بِهِۦ وَيَغۡفِرۡ لَكُمۡۚ وَٱللَّهُ غَفُورٌۭ رَّحِيمٌۭ",
+      "omittedInBase": false,
+      "translation": "O you who believe! Fear Allah, and believe in His Messenger: He will give you a double portion of His mercy, and will give you a light by which you walk, and will forgive you. Allah is Forgiving and Merciful."
+    },
+    {
+      "osisId": "S057.57.29",
+      "chapter": 57,
+      "number": 29,
+      "original": "لِّئَلَّا يَعۡلَمَ أَهۡلُ ٱلۡكِتَٰبِ أَلَّا يَقۡدِرُونَ عَلَىٰ شَىۡءٍۢ مِّن فَضۡلِ ٱللَّهِ وَأَنَّ ٱلۡفَضۡلَ بِيَدِ ٱللَّهِ يُؤۡتِيهِ مَن يَشَآءُۚ وَٱللَّهُ ذُو ٱلۡفَضۡلِ ٱلۡعَظِيمِ",
+      "omittedInBase": false,
+      "translation": "That the People of the Book may know that they have no power whatsoever over Allah’s grace, and that all grace is in Allah’s hand; He gives it to whomever He wills. Allah is Possessor of Great Grace."
+    }
+  ]
+}

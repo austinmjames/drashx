@@ -9,7 +9,7 @@ import { readerBookName } from "@/lib/reader-names";
 import { scriptureOriginalLabel, scriptureTranslationLabel } from "@/data/scripture-collections";
 
 export const homeTitle = "DrashX | Bible Research & Collaborative Commentary";
-export const homeDescription = "Research Scripture in Hebrew and Greek, collaborate on verse-by-verse commentary, refine translations, and export print-ready manuscripts.";
+export const homeDescription = "Research Scripture, compare available original-language and English editions, collaborate on commentary, and export print-ready manuscripts.";
 export const homeShareImage = "/share/home-v3.png";
 export const homeShareAlt = "DrashX: Turn your biblical notes into publishable books. Research, collaborate, and export.";
 export const readerImage = "/share/card.png";
@@ -60,7 +60,7 @@ export function bookSeo(slug: string) {
   const translation = book.work === "tanakh" ? "JPS 1917" : book.work === "nt" ? "World English Bible" : scriptureTranslationLabel(book.work, book.translationTitle);
   const intro = publicBookIntros[book.slug];
   const count = book.chapters.length;
-  const span = count === 1 ? "1 chapter" : `${count} chapters`;
+  const span = book.work === "quran" ? `Surah ${book.chapters[0]}, ${book.verses} ayahs` : count === 1 ? "1 chapter" : `${count} chapters`;
   const pair = book.languageCode === "en" ? `English & ${translation}` : `${original} & English`;
   const title = `${book.title} — ${pair}, ${span} | DrashX`;
   const description = truncateText(`Read ${book.title} in ${pair} (${translation}). ${intro ?? `Browse ${span} and read the texts side by side.`}`, 190);
@@ -133,7 +133,7 @@ export function chapterSeo(bookParam: string, chapterParam: string | number) {
   const verse = publicOpeningVerse(book, chapter)?.translation ?? "";
   const plainVerse = verse.replace(/\s+/g, " ").trim();
   const excerpt = truncateText(plainVerse, 260);
-  const heading = `${book.title} ${chapter}`;
+  const heading = `${book.title} ${book.work === "quran" ? "Surah " : ""}${chapter}`;
   const path = readPath(book.slug, chapter);
   const pair = book.languageCode === "en" ? `English & ${translation}` : `${original} & English`;
   const title = `${heading} — ${pair} (${translation}) | DrashX`;
