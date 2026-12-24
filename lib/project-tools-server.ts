@@ -1,6 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { bundledEdition } from "./bundled-translation-editions";
-import { parseDocument, type DocumentBodies, type DocumentKind, type ProjectDocument } from "./project-tools";
+import { parseDocument, readingLanguage, type DocumentBodies, type DocumentKind, type ProjectDocument } from "./project-tools";
 import { readProjectTranslationSettings, standardTranslationSlug, workingTranslation } from "./project-translation-base";
 import { findCatalogBook } from "./scripture";
 
@@ -41,7 +41,7 @@ export async function loadToolChapter(db: DB, project: number, book: { id: numbe
   const lemmas = new Map<number, string[]>();
   for (const token of (tokens?.data ?? []) as { verse_id: number; lemma: string }[]) lemmas.set(token.verse_id, [...(lemmas.get(token.verse_id) ?? []), token.lemma]);
   const edition = settings?.edition ?? "standard", asv = catalog && edition === "asv-1901" ? bundledEdition(catalog)?.bodies : undefined;
-  return { language: book.language, verses: rows.map(row => {
+  return { language: readingLanguage(book.language), verses: rows.map(row => {
     const standardBody = row.verse_translations.find(item => item.translation_id === standard?.data?.id)?.body ?? "";
     const base = workingTranslation(edition, standardBody, asv?.get(row.osis_id));
     const own = edited.get(row.id);

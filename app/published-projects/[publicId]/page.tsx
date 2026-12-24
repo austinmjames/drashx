@@ -1,7 +1,8 @@
 import {PublicResearchList} from "@/app/components/public-research-list";
 import {PublishedProjectScope} from "@/app/components/project-public-scope";
 import {ProjectCommunity,PublicProjectFollow} from "@/app/components/project-community";
-import {listPublicProjectWorks,readPublishedProjectIdentity} from "@/lib/public-work-data";
+import {listProjectPreviews,listPublicProjectWorks,readPublishedProjectIdentity} from "@/lib/public-work-data";
+import {PreviewWork} from "@/app/components/preview-work";
 import {PublicWorkList} from "@/app/components/public-work-list";
 import type { Metadata } from "next";
 import { Suspense } from "react";
@@ -40,6 +41,7 @@ async function PublicProject({params}:Props){
   </section>}
   {project.scopeSummary&&<PublishedProjectScope summary={project.scopeSummary}/>}
   {project.progress&&<section className="grid gap-2 rounded-2xl bg-md-surface-container p-4"><h2 className="text-lg font-semibold">Project progress</h2><dl className="grid grid-cols-3 gap-2"><div><dt className="text-sm text-fg-secondary">Verses worked on</dt><dd className="font-medium">{project.progress.verses}</dd></div><div><dt className="text-sm text-fg-secondary">Commentary entries</dt><dd className="font-medium">{project.progress.commentary}</dd></div><div><dt className="text-sm text-fg-secondary">Articles</dt><dd className="font-medium">{project.progress.articles}</dd></div></dl></section>}
+  {project.showPublicWorks&&<PreviewWork works={await listProjectPreviews(publicId)}/>}
   <PublicResearchList publicId={project.publicId}/>
   {project.showPublicWorks&&<PublicWorkList works={await listPublicProjectWorks(publicId)}/>}
   <p className="text-sm text-fg-secondary">Only expressly approved project details are shown. Private manuscript content and project access are not shared.</p>

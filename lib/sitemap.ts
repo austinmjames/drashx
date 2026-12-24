@@ -16,6 +16,9 @@ type SitemapFile = (typeof sitemapFiles)[number];
 const pageDates = {
   "/": "2026-12-15",
   "/pricing": "2026-12-15",
+  "/for/authors": "2026-12-24",
+  "/for/translators": "2026-12-24",
+  "/for/readers": "2026-12-24",
   "/changelog": "2026-12-15",
   "/help/user-guide": "2026-12-15",
   "/help/keyboard-shortcuts": "2026-12-15",

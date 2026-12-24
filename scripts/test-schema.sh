@@ -64,6 +64,8 @@ done
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/project_timelines.sql"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/project_maps.sql"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/project_tools.sql"
+"${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/word_search.sql"
+"${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/project_previews.sql"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/project_public_scope.sql"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/project_translation_families.sql"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/avatar_fit_variants.sql"

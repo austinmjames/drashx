@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { normalizeCitations } from "../lib/citation-records";
 import { withBookApparatus } from "../lib/book-apparatus";
 import { defaultsForExport, parseExportOptions } from "../lib/project-export-options";
-import { applyLayout, layoutSettings, normalizeDocument, parseDocument, type DocumentKind } from "../lib/project-tools";
+import { applyLayout, layoutSettings, normalizeDocument, parseDocument, readingLanguage, textDirection, type DocumentKind } from "../lib/project-tools";
 import { bibliographySection, formatSources } from "../lib/source-formatting";
 import { compareRevisions } from "../lib/revision-comparison";
 import { checkTerms } from "../lib/term-check";
@@ -63,6 +63,12 @@ assert.deepEqual(checkTerms([rule], [verse("Ps 1", "His kindnesses last"), verse
 assert.deepEqual(checkTerms([rule, { ...rule, rendering: "mercy" }], [verse("Ps 2", "his mercy lasts")]), [], "a second context widens what is accepted");
 assert.equal(checkTerms([{ ...rule, rendering: "LORD", exact: true }], [verse("Ps 5", "the lord")]).length, 1);
 assert.deepEqual(checkTerms([{ ...rule, language: "grc" }], [verse("Ps 2", "his mercy")]), []);
+
+// The catalog's own language codes: Biblical Hebrew is stored as "hbo" and still matches Hebrew rules.
+const schema = readFileSync("supabase/migrations/20261212120000_core_schema.sql", "utf8");
+assert(schema.includes("'hbo'") && schema.includes("'grc'"));
+assert.deepEqual([readingLanguage("hbo"), readingLanguage("grc"), textDirection("hbo"), textDirection("grc")], ["he", "grc", "rtl", "ltr"]);
+assert(readFileSync("lib/project-tools-server.ts", "utf8").includes("language: readingLanguage(book.language)"));
 
 // The database's review rules and the shared TypeScript rules cannot drift apart.
 const sql = readFileSync("supabase/migrations/20261224211000_project_tools.sql", "utf8");

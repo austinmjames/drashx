@@ -4,7 +4,7 @@ import type {Metadata} from "next";
 import {Suspense} from "react";
 import {loadDailyVerseReligion} from "@/lib/daily-verse-preference";
 import Link from "next/link";
-import {ChevronRight,Download,Hash,Map,MapPin} from "lucide-react";
+import {ChevronRight,Download,Hash,Map,MapPin,WholeWord} from "lucide-react";
 import {DailyVerseResourceRow} from "./daily-verse-resource";
 import {InformationPageHeading} from "@/app/components/information-page-heading";
 
@@ -14,11 +14,13 @@ const groups=[
   {href:"/research/people-places",label:"People & places",detail:"Find names, alternate spellings and linked Scripture references.",Icon:MapPin},
   {href:"/research/maps-timelines",label:"Maps & timelines",detail:"Explore possible locations and attributed historical dates.",Icon:Map},
   {href:"/search/concordance",label:"Strong’s concordance",detail:"Look up Hebrew and Greek occurrences.",Icon:Hash},
+  // Shown only once the word search migration is applied and turned on.
+  ...(process.env.DRASHX_WORD_SEARCH_ENABLED==="1"?[{href:"/research/words",label:"Word search",detail:"Find Hebrew and Greek words by root, spelling and grammar.",Icon:WholeWord}]:[]),
  ]},
  {title:"Reading tools",items:[
   {href:"/offline/index.html",label:"Offline reading",detail:"Download public Scripture to this device.",Icon:Download},
  ]},
-] as const;
+];
 const row="flex min-h-12 min-w-0 items-center gap-3 rounded-xl p-3 text-start hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring";
 async function DailyVerseResource(){
  // Keep the server-authorized personalized row absent through hydration;

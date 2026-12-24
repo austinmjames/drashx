@@ -4,7 +4,7 @@ import { ExportCreditsFields } from "./credits-fields";
 import { LayoutTemplates } from "./layout-templates";
 import { EditionRecords } from "./edition-records";
 import { BIBLIOGRAPHY_STYLES } from "@/lib/source-formatting";
-import type { LayoutTemplate, ProjectDocument } from "@/lib/project-tools";
+import { textDirection, type LayoutTemplate, type ProjectDocument } from "@/lib/project-tools";
 import type { RecordedEdition } from "@/lib/project-tools-server";
 import { SelectMenu } from "@/app/components/select-menu";
 import { ExportLanguageLayout } from "./language-layout-controls";
@@ -95,7 +95,7 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
   useEffect(() => () => { if (urlRef.current) URL.revokeObjectURL(urlRef.current); requestRef.current?.abort(); },[]);
   const book = books.find(b => b.id === values.book);
   const selectedLanguage = values.range==="project" ? new Set(books.filter(item=>values.bookIds.includes(item.id)).map(item=>item.language)) : new Set(book?[book.language]:[]);
-  const originalDirection = selectedLanguage.size>0&&[...selectedLanguage].every(language=>["he","ar","fa","ur","yi"].includes(language.split("-")[0])) ? "rtl" : "ltr";
+  const originalDirection = selectedLanguage.size>0&&[...selectedLanguage].every(language=>textDirection(language)==="rtl") ? "rtl" : "ltr";
   const effectiveNumbering = !values.numbering || values.numbering === "project" ? projectNumbering : values.numbering;
   const maxChapter = book ? exportLastChapter(effectiveNumbering, book.osis ?? "", book.chapterCount) : 0;
   const validContent = values.original || values.translation || values.commentary;

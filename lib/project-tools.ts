@@ -139,4 +139,6 @@ export function parseDocument<K extends DocumentKind>(kind: K, value: unknown): 
 
 export const TERM_LANGUAGES = [{ value: "he", label: "Hebrew" }, { value: "grc", label: "Greek" }, { value: "arc", label: "Aramaic" }, { value: "ar", label: "Arabic" }, { value: "en", label: "English" }] as const;
 export const languageName = (tag: string) => TERM_LANGUAGES.find(language => language.value === tag)?.label ?? tag;
-export const textDirection = (tag: string): "rtl" | "ltr" => ["he", "arc", "ar", "fa", "ur", "yi", "syr"].includes(tag.split("-")[0]) ? "rtl" : "ltr";
+/** The text catalog labels Biblical Hebrew "hbo". Browsers, fonts and the glossary use "he". */
+export const readingLanguage = (code: string) => code === "hbo" ? "he" : code;
+export const textDirection = (tag: string): "rtl" | "ltr" => ["he", "hbo", "arc", "ar", "fa", "ur", "yi", "syr"].includes(tag.split("-")[0]) ? "rtl" : "ltr";

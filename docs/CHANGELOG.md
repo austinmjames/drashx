@@ -7,6 +7,10 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 ### Local candidate, awaiting review
 Branch `claude/keen-planck-6cfb80`. No pull request yet, and nothing here is applied to the hosted database.
 
+- Added Word search for Hebrew and Greek: find by dictionary form, root or spelling, narrow by grammar and book, and see counts by book. Needs `20261224212000_word_search.sql`, then `DRASHX_WORD_SEARCH_ENABLED=1`. (#174, #175)
+- Added public pages for authors, translators and readers, linked from the footer and sitemap. Samples use public Scripture and labelled example writing. (#241)
+- Public project pages can show Preview work cards. The owner picks up to eight published pieces under Publications; withdrawn or hidden work disappears at once. Needs `20261224213000_project_previews.sql`. (#577)
+- Fixed Hebrew glossary and style rules, which did not match the catalog's Biblical Hebrew language code.
 - Added Project tools: sources with author-date or numbered citations, a manuscript outline, glossary, style guide, word alignment, translation checks, chapter approvals, and version history with restore. Export can print a bibliography, reuse saved layout templates, and keep a permanent record of each edition's title and copyright details. Off by default. Needs `20261224211000_project_tools.sql`, then `private.project_tool_controls.enabled` set to true. (#153, #156, #157, #159, #160, #166, #183, #184, #185, #186, #187, #188, #199, #201)
 - Export can add a contents page and Scripture, subject and author indexes, and download Word and EPUB files. Print problems are listed before you download. (#193, #195, #196, #197, #198, #200)
 - Project maps use one zoomable world map with draggable pins, Fit all, and optional names on the map. On-map names need `20261224210000_project_map_labels.sql`. (#492, #493, #494)

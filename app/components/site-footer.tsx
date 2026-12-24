@@ -1,4 +1,4 @@
-import { BookOpenText, FileText, Mail, Scale, ScrollText, Shield, Tag } from "lucide-react";
+import { BookOpen, BookOpenText, FilePenLine, FileText, Languages, Mail, Scale, ScrollText, Shield, Tag } from "lucide-react";
 import Link from "next/link";
 import { AnalyticsPreferences } from "./analytics-preferences";
 import { PUBLIC_SUPPORT_MAILTO } from "@/lib/public-support";
@@ -12,6 +12,9 @@ const socialMarks = {
 
 const links = [
   { href: PUBLIC_SUPPORT_MAILTO, label: "Email support", icon: Mail },
+  { href: "/for/authors", label: "For authors", icon: FilePenLine },
+  { href: "/for/translators", label: "For translators", icon: Languages },
+  { href: "/for/readers", label: "For readers", icon: BookOpen },
   { href: "/pricing", label: "Pricing", icon: Tag },
   { href: "/changelog", label: "Changelog", icon: ScrollText },
   { href: "/legal/terms", label: "Terms of Service", icon: Scale },
@@ -25,7 +28,7 @@ export function SiteFooter({ metrics = false }: { metrics?: boolean } = {}) {
     <footer className="mt-auto bg-md-surface-container">
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 px-4 py-4 md:flex-row md:items-center md:justify-between md:px-6">
         <div className="flex items-center gap-2">
-          <p className="text-sm text-fg-secondary">© 2026 DrashX</p>
+          <p className="shrink-0 whitespace-nowrap text-sm text-fg-secondary">© 2026 DrashX</p>
           <nav aria-label="Community links" className="flex gap-1">
             {siteSocials.map(({ id, label, href }) => {
               const mark = socialMarks[id];
