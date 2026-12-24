@@ -1,0 +1,449 @@
+{
+  "osis": "S054",
+  "slug": "al-qamar",
+  "title": "Al-Qamar",
+  "abbreviation": "S054",
+  "sortOrder": 54,
+  "verses": [
+    {
+      "osisId": "S054.54.1",
+      "chapter": 54,
+      "number": 1,
+      "original": "ٱقۡتَرَبَتِ ٱلسَّاعَةُ وَٱنشَقَّ ٱلۡقَمَرُ",
+      "omittedInBase": false,
+      "translation": "The Hour has drawn near, and the moon has split."
+    },
+    {
+      "osisId": "S054.54.2",
+      "chapter": 54,
+      "number": 2,
+      "original": "وَإِن يَرَوۡا۟ ءَايَةًۭ يُعۡرِضُوا۟ وَيَقُولُوا۟ سِحۡرٌۭ مُّسۡتَمِرٌّۭ",
+      "omittedInBase": false,
+      "translation": "Yet whenever they see a miracle, they turn away, and say, “Continuous magic.”"
+    },
+    {
+      "osisId": "S054.54.3",
+      "chapter": 54,
+      "number": 3,
+      "original": "وَكَذَّبُوا۟ وَٱتَّبَعُوٓا۟ أَهۡوَآءَهُمۡۚ وَكُلُّ أَمۡرٍۢ مُّسۡتَقِرٌّۭ",
+      "omittedInBase": false,
+      "translation": "They lied, and followed their opinions, but everything has its time."
+    },
+    {
+      "osisId": "S054.54.4",
+      "chapter": 54,
+      "number": 4,
+      "original": "وَلَقَدۡ جَآءَهُم مِّنَ ٱلۡأَنۢبَآءِ مَا فِيهِ مُزۡدَجَرٌ",
+      "omittedInBase": false,
+      "translation": "And there came to them news containing a deterrent."
+    },
+    {
+      "osisId": "S054.54.5",
+      "chapter": 54,
+      "number": 5,
+      "original": "حِكۡمَةٌۢ بَٰلِغَةٌۭ فَمَا تُغۡنِ ٱلنُّذُرُ",
+      "omittedInBase": false,
+      "translation": "Profound wisdom—but warnings are of no avail."
+    },
+    {
+      "osisId": "S054.54.6",
+      "chapter": 54,
+      "number": 6,
+      "original": "فَتَوَلَّ عَنۡهُمۡۘ يَوۡمَ يَدۡعُ ٱلدَّاعِ إِلَىٰ شَىۡءٍۢ نُّكُرٍ",
+      "omittedInBase": false,
+      "translation": "So turn away from them. On the Day when the Caller calls to something terrible."
+    },
+    {
+      "osisId": "S054.54.7",
+      "chapter": 54,
+      "number": 7,
+      "original": "خُشَّعًا أَبۡصَٰرُهُمۡ يَخۡرُجُونَ مِنَ ٱلۡأَجۡدَاثِ كَأَنَّهُمۡ جَرَادٌۭ مُّنتَشِرٌۭ",
+      "omittedInBase": false,
+      "translation": "Their eyes humiliated, they will emerge from the graves, as if they were swarming locusts."
+    },
+    {
+      "osisId": "S054.54.8",
+      "chapter": 54,
+      "number": 8,
+      "original": "مُّهۡطِعِينَ إِلَى ٱلدَّاعِۖ يَقُولُ ٱلۡكَٰفِرُونَ هَٰذَا يَوۡمٌ عَسِرٌۭ",
+      "omittedInBase": false,
+      "translation": "Scrambling towards the Caller, the disbelievers will say, “This is a difficult Day.”"
+    },
+    {
+      "osisId": "S054.54.9",
+      "chapter": 54,
+      "number": 9,
+      "original": "كَذَّبَتۡ قَبۡلَهُمۡ قَوۡمُ نُوحٍۢ فَكَذَّبُوا۟ عَبۡدَنَا وَقَالُوا۟ مَجۡنُونٌۭ وَٱزۡدُجِرَ",
+      "omittedInBase": false,
+      "translation": "Before them the people of Noah disbelieved. They rejected Our servant, and said, “Crazy,” and he was rebuked."
+    },
+    {
+      "osisId": "S054.54.10",
+      "chapter": 54,
+      "number": 10,
+      "original": "فَدَعَا رَبَّهُۥٓ أَنِّی مَغۡلُوبٌۭ فَٱنتَصِرۡ",
+      "omittedInBase": false,
+      "translation": "So he appealed to his Lord, “I am overwhelmed, so help me.”"
+    },
+    {
+      "osisId": "S054.54.11",
+      "chapter": 54,
+      "number": 11,
+      "original": "فَفَتَحۡنَآ أَبۡوَٰبَ ٱلسَّمَآءِ بِمَآءٍۢ مُّنۡهَمِرٍۢ",
+      "omittedInBase": false,
+      "translation": "So We opened the floodgates of heaven with water pouring down."
+    },
+    {
+      "osisId": "S054.54.12",
+      "chapter": 54,
+      "number": 12,
+      "original": "وَفَجَّرۡنَا ٱلۡأَرۡضَ عُيُونًۭا فَٱلۡتَقَى ٱلۡمَآءُ عَلَىٰۤ أَمۡرٍۢ قَدۡ قُدِرَ",
+      "omittedInBase": false,
+      "translation": "And We made the earth burst with springs, and the waters met for a purpose already destined."
+    },
+    {
+      "osisId": "S054.54.13",
+      "chapter": 54,
+      "number": 13,
+      "original": "وَحَمَلۡنَٰهُ عَلَىٰ ذَاتِ أَلۡوَٰحٍۢ وَدُسُرٍۢ",
+      "omittedInBase": false,
+      "translation": "And We carried him on a craft of planks and nails."
+    },
+    {
+      "osisId": "S054.54.14",
+      "chapter": 54,
+      "number": 14,
+      "original": "تَجۡرِی بِأَعۡيُنِنَا جَزَآءًۭ لِّمَن كَانَ كُفِرَ",
+      "omittedInBase": false,
+      "translation": "Sailing before Our eyes; a reward for him who was rejected."
+    },
+    {
+      "osisId": "S054.54.15",
+      "chapter": 54,
+      "number": 15,
+      "original": "وَلَقَد تَّرَكۡنَٰهَآ ءَايَةًۭ فَهَلۡ مِن مُّدَّكِرٍۢ",
+      "omittedInBase": false,
+      "translation": "And We left it as a sign. Is there anyone who would take heed?"
+    },
+    {
+      "osisId": "S054.54.16",
+      "chapter": 54,
+      "number": 16,
+      "original": "فَكَيۡفَ كَانَ عَذَابِی وَنُذُرِ",
+      "omittedInBase": false,
+      "translation": "So how were My punishment and My warnings?"
+    },
+    {
+      "osisId": "S054.54.17",
+      "chapter": 54,
+      "number": 17,
+      "original": "وَلَقَدۡ يَسَّرۡنَا ٱلۡقُرۡءَانَ لِلذِّكۡرِ فَهَلۡ مِن مُّدَّكِرٍۢ",
+      "omittedInBase": false,
+      "translation": "We made the Quran easy to learn. Is there anyone who would learn?"
+    },
+    {
+      "osisId": "S054.54.18",
+      "chapter": 54,
+      "number": 18,
+      "original": "كَذَّبَتۡ عَادٌۭ فَكَيۡفَ كَانَ عَذَابِی وَنُذُرِ",
+      "omittedInBase": false,
+      "translation": "Aad denied the truth. So how were My punishment and My warnings?"
+    },
+    {
+      "osisId": "S054.54.19",
+      "chapter": 54,
+      "number": 19,
+      "original": "إِنَّآ أَرۡسَلۡنَا عَلَيۡهِمۡ رِيحًۭا صَرۡصَرًۭا فِی يَوۡمِ نَحۡسٍۢ مُّسۡتَمِرٍّ",
+      "omittedInBase": false,
+      "translation": "We unleashed upon them a screaming wind, on a day of unrelenting misery."
+    },
+    {
+      "osisId": "S054.54.20",
+      "chapter": 54,
+      "number": 20,
+      "original": "تَنزِعُ ٱلنَّاسَ كَأَنَّهُمۡ أَعۡجَازُ نَخۡلٍۢ مُّنقَعِرٍۢ",
+      "omittedInBase": false,
+      "translation": "Plucking the people away, as though they were trunks of uprooted palm-trees."
+    },
+    {
+      "osisId": "S054.54.21",
+      "chapter": 54,
+      "number": 21,
+      "original": "فَكَيۡفَ كَانَ عَذَابِی وَنُذُرِ",
+      "omittedInBase": false,
+      "translation": "So how were My punishment and My warnings?"
+    },
+    {
+      "osisId": "S054.54.22",
+      "chapter": 54,
+      "number": 22,
+      "original": "وَلَقَدۡ يَسَّرۡنَا ٱلۡقُرۡءَانَ لِلذِّكۡرِ فَهَلۡ مِن مُّدَّكِرٍۢ",
+      "omittedInBase": false,
+      "translation": "We made the Quran easy to remember. Is there anyone who would remember?"
+    },
+    {
+      "osisId": "S054.54.23",
+      "chapter": 54,
+      "number": 23,
+      "original": "كَذَّبَتۡ ثَمُودُ بِٱلنُّذُرِ",
+      "omittedInBase": false,
+      "translation": "Thamood rejected the warnings."
+    },
+    {
+      "osisId": "S054.54.24",
+      "chapter": 54,
+      "number": 24,
+      "original": "فَقَالُوٓا۟ أَبَشَرًۭا مِّنَّا وَٰحِدًۭا نَّتَّبِعُهُۥٓ إِنَّآ إِذًۭا لَّفِی ضَلَٰلٍۢ وَسُعُرٍ",
+      "omittedInBase": false,
+      "translation": "They said, “Are we to follow one of us, a human being? We would then go astray, and end up in Hell."
+    },
+    {
+      "osisId": "S054.54.25",
+      "chapter": 54,
+      "number": 25,
+      "original": "أَءُلۡقِیَ ٱلذِّكۡرُ عَلَيۡهِ مِنۢ بَيۡنِنَا بَلۡ هُوَ كَذَّابٌ أَشِرٌۭ",
+      "omittedInBase": false,
+      "translation": "Was the message given to him, out of all of us? In fact, he is a wicked liar.”"
+    },
+    {
+      "osisId": "S054.54.26",
+      "chapter": 54,
+      "number": 26,
+      "original": "سَيَعۡلَمُونَ غَدًۭا مَّنِ ٱلۡكَذَّابُ ٱلۡأَشِرُ",
+      "omittedInBase": false,
+      "translation": "They will know tomorrow who the wicked liar is."
+    },
+    {
+      "osisId": "S054.54.27",
+      "chapter": 54,
+      "number": 27,
+      "original": "إِنَّا مُرۡسِلُوا۟ ٱلنَّاقَةِ فِتۡنَةًۭ لَّهُمۡ فَٱرۡتَقِبۡهُمۡ وَٱصۡطَبِرۡ",
+      "omittedInBase": false,
+      "translation": "We are sending the she-camel as a test for them; so watch them and be patient."
+    },
+    {
+      "osisId": "S054.54.28",
+      "chapter": 54,
+      "number": 28,
+      "original": "وَنَبِّئۡهُمۡ أَنَّ ٱلۡمَآءَ قِسۡمَةٌۢ بَيۡنَهُمۡۖ كُلُّ شِرۡبٍۢ مُّحۡتَضَرٌۭ",
+      "omittedInBase": false,
+      "translation": "And inform them that the water is to be shared between them; each share of drink made available."
+    },
+    {
+      "osisId": "S054.54.29",
+      "chapter": 54,
+      "number": 29,
+      "original": "فَنَادَوۡا۟ صَاحِبَهُمۡ فَتَعَاطَىٰ فَعَقَرَ",
+      "omittedInBase": false,
+      "translation": "But they called their friend, and he dared, and he slaughtered."
+    },
+    {
+      "osisId": "S054.54.30",
+      "chapter": 54,
+      "number": 30,
+      "original": "فَكَيۡفَ كَانَ عَذَابِی وَنُذُرِ",
+      "omittedInBase": false,
+      "translation": "So how were My punishment and My warnings?"
+    },
+    {
+      "osisId": "S054.54.31",
+      "chapter": 54,
+      "number": 31,
+      "original": "إِنَّآ أَرۡسَلۡنَا عَلَيۡهِمۡ صَيۡحَةًۭ وَٰحِدَةًۭ فَكَانُوا۟ كَهَشِيمِ ٱلۡمُحۡتَظِرِ",
+      "omittedInBase": false,
+      "translation": "We sent against them a single Scream, and they became like crushed hay."
+    },
+    {
+      "osisId": "S054.54.32",
+      "chapter": 54,
+      "number": 32,
+      "original": "وَلَقَدۡ يَسَّرۡنَا ٱلۡقُرۡءَانَ لِلذِّكۡرِ فَهَلۡ مِن مُّدَّكِرٍۢ",
+      "omittedInBase": false,
+      "translation": "We made the Quran easy to understand. Is there anyone who would understand?"
+    },
+    {
+      "osisId": "S054.54.33",
+      "chapter": 54,
+      "number": 33,
+      "original": "كَذَّبَتۡ قَوۡمُ لُوطٍۭ بِٱلنُّذُرِ",
+      "omittedInBase": false,
+      "translation": "The people of Lot rejected the warnings."
+    },
+    {
+      "osisId": "S054.54.34",
+      "chapter": 54,
+      "number": 34,
+      "original": "إِنَّآ أَرۡسَلۡنَا عَلَيۡهِمۡ حَاصِبًا إِلَّآ ءَالَ لُوطٍۢۖ نَّجَّيۡنَٰهُم بِسَحَرٍۢ",
+      "omittedInBase": false,
+      "translation": "We unleashed upon them a shower of stones, except for the family of Lot; We rescued them at dawn."
+    },
+    {
+      "osisId": "S054.54.35",
+      "chapter": 54,
+      "number": 35,
+      "original": "نِّعۡمَةًۭ مِّنۡ عِندِنَاۚ كَذَٰلِكَ نَجۡزِی مَن شَكَرَ",
+      "omittedInBase": false,
+      "translation": "A blessing from Us. Thus We reward the thankful."
+    },
+    {
+      "osisId": "S054.54.36",
+      "chapter": 54,
+      "number": 36,
+      "original": "وَلَقَدۡ أَنذَرَهُم بَطۡشَتَنَا فَتَمَارَوۡا۟ بِٱلنُّذُرِ",
+      "omittedInBase": false,
+      "translation": "He had warned them of Our onslaught, but they dismissed the warnings."
+    },
+    {
+      "osisId": "S054.54.37",
+      "chapter": 54,
+      "number": 37,
+      "original": "وَلَقَدۡ رَٰوَدُوهُ عَن ضَيۡفِهِۦ فَطَمَسۡنَآ أَعۡيُنَهُمۡ فَذُوقُوا۟ عَذَابِی وَنُذُرِ",
+      "omittedInBase": false,
+      "translation": "They even lusted for his guest, so We obliterated their eyes. “So taste My punishment and My warnings.”"
+    },
+    {
+      "osisId": "S054.54.38",
+      "chapter": 54,
+      "number": 38,
+      "original": "وَلَقَدۡ صَبَّحَهُم بُكۡرَةً عَذَابٌۭ مُّسۡتَقِرٌّۭ",
+      "omittedInBase": false,
+      "translation": "Early morning brought upon them enduring punishment."
+    },
+    {
+      "osisId": "S054.54.39",
+      "chapter": 54,
+      "number": 39,
+      "original": "فَذُوقُوا۟ عَذَابِی وَنُذُرِ",
+      "omittedInBase": false,
+      "translation": "“So taste My punishment and My warnings.”"
+    },
+    {
+      "osisId": "S054.54.40",
+      "chapter": 54,
+      "number": 40,
+      "original": "وَلَقَدۡ يَسَّرۡنَا ٱلۡقُرۡءَانَ لِلذِّكۡرِ فَهَلۡ مِن مُّدَّكِرٍۢ",
+      "omittedInBase": false,
+      "translation": "We made the Quran easy to memorize. Is there anyone who would memorize?"
+    },
+    {
+      "osisId": "S054.54.41",
+      "chapter": 54,
+      "number": 41,
+      "original": "وَلَقَدۡ جَآءَ ءَالَ فِرۡعَوۡنَ ٱلنُّذُرُ",
+      "omittedInBase": false,
+      "translation": "The warnings also came to the people of Pharaoh."
+    },
+    {
+      "osisId": "S054.54.42",
+      "chapter": 54,
+      "number": 42,
+      "original": "كَذَّبُوا۟ بِـَٔايَٰتِنَا كُلِّهَا فَأَخَذۡنَٰهُمۡ أَخۡذَ عَزِيزٍۢ مُّقۡتَدِرٍ",
+      "omittedInBase": false,
+      "translation": "They rejected Our signs, all of them, so We seized them—the seizure of an Almighty Omnipotent."
+    },
+    {
+      "osisId": "S054.54.43",
+      "chapter": 54,
+      "number": 43,
+      "original": "أَكُفَّارُكُمۡ خَيۡرٌۭ مِّنۡ أُو۟لَٰٓئِكُمۡ أَمۡ لَكُم بَرَآءَةٌۭ فِی ٱلزُّبُرِ",
+      "omittedInBase": false,
+      "translation": "Are your unbelievers better than all those? Or do you have immunity in the scriptures?"
+    },
+    {
+      "osisId": "S054.54.44",
+      "chapter": 54,
+      "number": 44,
+      "original": "أَمۡ يَقُولُونَ نَحۡنُ جَمِيعٌۭ مُّنتَصِرٌۭ",
+      "omittedInBase": false,
+      "translation": "Or do they say, “We are united, and we will be victorious”?"
+    },
+    {
+      "osisId": "S054.54.45",
+      "chapter": 54,
+      "number": 45,
+      "original": "سَيُهۡزَمُ ٱلۡجَمۡعُ وَيُوَلُّونَ ٱلدُّبُرَ",
+      "omittedInBase": false,
+      "translation": "The multitude will be defeated, and they will turn their backs."
+    },
+    {
+      "osisId": "S054.54.46",
+      "chapter": 54,
+      "number": 46,
+      "original": "بَلِ ٱلسَّاعَةُ مَوۡعِدُهُمۡ وَٱلسَّاعَةُ أَدۡهَىٰ وَأَمَرُّ",
+      "omittedInBase": false,
+      "translation": "The Hour is their appointed time—the Hour is more disastrous, and most bitter."
+    },
+    {
+      "osisId": "S054.54.47",
+      "chapter": 54,
+      "number": 47,
+      "original": "إِنَّ ٱلۡمُجۡرِمِينَ فِی ضَلَٰلٍۢ وَسُعُرٍۢ",
+      "omittedInBase": false,
+      "translation": "The wicked are in confusion and madness."
+    },
+    {
+      "osisId": "S054.54.48",
+      "chapter": 54,
+      "number": 48,
+      "original": "يَوۡمَ يُسۡحَبُونَ فِی ٱلنَّارِ عَلَىٰ وُجُوهِهِمۡ ذُوقُوا۟ مَسَّ سَقَرَ",
+      "omittedInBase": false,
+      "translation": "The Day when they are dragged upon their faces into the Fire: “Taste the touch of Saqar.”"
+    },
+    {
+      "osisId": "S054.54.49",
+      "chapter": 54,
+      "number": 49,
+      "original": "إِنَّا كُلَّ شَىۡءٍ خَلَقۡنَٰهُ بِقَدَرٍۢ",
+      "omittedInBase": false,
+      "translation": "Everything We created is precisely measured."
+    },
+    {
+      "osisId": "S054.54.50",
+      "chapter": 54,
+      "number": 50,
+      "original": "وَمَآ أَمۡرُنَآ إِلَّا وَٰحِدَةٌۭ كَلَمۡحٍۭ بِٱلۡبَصَرِ",
+      "omittedInBase": false,
+      "translation": "And Our command is but once, like the twinkling of an eye."
+    },
+    {
+      "osisId": "S054.54.51",
+      "chapter": 54,
+      "number": 51,
+      "original": "وَلَقَدۡ أَهۡلَكۡنَآ أَشۡيَاعَكُمۡ فَهَلۡ مِن مُّدَّكِرٍۢ",
+      "omittedInBase": false,
+      "translation": "We have destroyed your likes. Is there anyone who would ponder?"
+    },
+    {
+      "osisId": "S054.54.52",
+      "chapter": 54,
+      "number": 52,
+      "original": "وَكُلُّ شَىۡءٍۢ فَعَلُوهُ فِی ٱلزُّبُرِ",
+      "omittedInBase": false,
+      "translation": "Everything they have done is in the Books."
+    },
+    {
+      "osisId": "S054.54.53",
+      "chapter": 54,
+      "number": 53,
+      "original": "وَكُلُّ صَغِيرٍۢ وَكَبِيرٍۢ مُّسۡتَطَرٌ",
+      "omittedInBase": false,
+      "translation": "Everything, small or large, is written down."
+    },
+    {
+      "osisId": "S054.54.54",
+      "chapter": 54,
+      "number": 54,
+      "original": "إِنَّ ٱلۡمُتَّقِينَ فِی جَنَّٰتٍۢ وَنَهَرٍۢ",
+      "omittedInBase": false,
+      "translation": "The righteous will be amidst gardens and rivers."
+    },
+    {
+      "osisId": "S054.54.55",
+      "chapter": 54,
+      "number": 55,
+      "original": "فِی مَقۡعَدِ صِدۡقٍ عِندَ مَلِيكٍۢ مُّقۡتَدِرٍ",
+      "omittedInBase": false,
+      "translation": "In an assembly of virtue, in the presence of an Omnipotent King."
+    }
+  ]
+}

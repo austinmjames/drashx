@@ -1,0 +1,209 @@
+{
+  "osis": "S084",
+  "slug": "al-inshiqaq",
+  "title": "Al-Inshiqaq",
+  "abbreviation": "S084",
+  "sortOrder": 84,
+  "verses": [
+    {
+      "osisId": "S084.84.1",
+      "chapter": 84,
+      "number": 1,
+      "original": "إِذَا ٱلسَّمَآءُ ٱنشَقَّتۡ",
+      "omittedInBase": false,
+      "translation": "When the sky is ruptured."
+    },
+    {
+      "osisId": "S084.84.2",
+      "chapter": 84,
+      "number": 2,
+      "original": "وَأَذِنَتۡ لِرَبِّهَا وَحُقَّتۡ",
+      "omittedInBase": false,
+      "translation": "And hearkens to its Lord, as it must."
+    },
+    {
+      "osisId": "S084.84.3",
+      "chapter": 84,
+      "number": 3,
+      "original": "وَإِذَا ٱلۡأَرۡضُ مُدَّتۡ",
+      "omittedInBase": false,
+      "translation": "And when the earth is leveled out."
+    },
+    {
+      "osisId": "S084.84.4",
+      "chapter": 84,
+      "number": 4,
+      "original": "وَأَلۡقَتۡ مَا فِيهَا وَتَخَلَّتۡ",
+      "omittedInBase": false,
+      "translation": "And casts out what is in it, and becomes empty."
+    },
+    {
+      "osisId": "S084.84.5",
+      "chapter": 84,
+      "number": 5,
+      "original": "وَأَذِنَتۡ لِرَبِّهَا وَحُقَّتۡ",
+      "omittedInBase": false,
+      "translation": "And hearkens to its Lord, as it must."
+    },
+    {
+      "osisId": "S084.84.6",
+      "chapter": 84,
+      "number": 6,
+      "original": "يَٰٓأَيُّهَا ٱلۡإِنسَٰنُ إِنَّكَ كَادِحٌ إِلَىٰ رَبِّكَ كَدۡحًۭا فَمُلَٰقِيهِ",
+      "omittedInBase": false,
+      "translation": "O man! You are laboring towards your Lord, and you will meet Him."
+    },
+    {
+      "osisId": "S084.84.7",
+      "chapter": 84,
+      "number": 7,
+      "original": "فَأَمَّا مَنۡ أُوتِیَ كِتَٰبَهُۥ بِيَمِينِهِۦ",
+      "omittedInBase": false,
+      "translation": "As for him who is given his book in his right hand."
+    },
+    {
+      "osisId": "S084.84.8",
+      "chapter": 84,
+      "number": 8,
+      "original": "فَسَوۡفَ يُحَاسَبُ حِسَابًۭا يَسِيرًۭا",
+      "omittedInBase": false,
+      "translation": "He will have an easy settlement."
+    },
+    {
+      "osisId": "S084.84.9",
+      "chapter": 84,
+      "number": 9,
+      "original": "وَيَنقَلِبُ إِلَىٰۤ أَهۡلِهِۦ مَسۡرُورًۭا",
+      "omittedInBase": false,
+      "translation": "And will return to his family delighted."
+    },
+    {
+      "osisId": "S084.84.10",
+      "chapter": 84,
+      "number": 10,
+      "original": "وَأَمَّا مَنۡ أُوتِیَ كِتَٰبَهُۥ وَرَآءَ ظَهۡرِهِۦ",
+      "omittedInBase": false,
+      "translation": "But as for him who is given his book behind his back."
+    },
+    {
+      "osisId": "S084.84.11",
+      "chapter": 84,
+      "number": 11,
+      "original": "فَسَوۡفَ يَدۡعُوا۟ ثُبُورًۭا",
+      "omittedInBase": false,
+      "translation": "He will call for death."
+    },
+    {
+      "osisId": "S084.84.12",
+      "chapter": 84,
+      "number": 12,
+      "original": "وَيَصۡلَىٰ سَعِيرًا",
+      "omittedInBase": false,
+      "translation": "And will enter the Blaze."
+    },
+    {
+      "osisId": "S084.84.13",
+      "chapter": 84,
+      "number": 13,
+      "original": "إِنَّهُۥ كَانَ فِیٓ أَهۡلِهِۦ مَسۡرُورًا",
+      "omittedInBase": false,
+      "translation": "He used to be happy among his family."
+    },
+    {
+      "osisId": "S084.84.14",
+      "chapter": 84,
+      "number": 14,
+      "original": "إِنَّهُۥ ظَنَّ أَن لَّن يَحُورَ",
+      "omittedInBase": false,
+      "translation": "He thought he would never return."
+    },
+    {
+      "osisId": "S084.84.15",
+      "chapter": 84,
+      "number": 15,
+      "original": "بَلَىٰۤ إِنَّ رَبَّهُۥ كَانَ بِهِۦ بَصِيرًۭا",
+      "omittedInBase": false,
+      "translation": "In fact, his Lord was watching him."
+    },
+    {
+      "osisId": "S084.84.16",
+      "chapter": 84,
+      "number": 16,
+      "original": "فَلَآ أُقۡسِمُ بِٱلشَّفَقِ",
+      "omittedInBase": false,
+      "translation": "I swear by the twilight."
+    },
+    {
+      "osisId": "S084.84.17",
+      "chapter": 84,
+      "number": 17,
+      "original": "وَٱلَّيۡلِ وَمَا وَسَقَ",
+      "omittedInBase": false,
+      "translation": "And by the night, and what it covers."
+    },
+    {
+      "osisId": "S084.84.18",
+      "chapter": 84,
+      "number": 18,
+      "original": "وَٱلۡقَمَرِ إِذَا ٱتَّسَقَ",
+      "omittedInBase": false,
+      "translation": "And by the moon, as it grows full."
+    },
+    {
+      "osisId": "S084.84.19",
+      "chapter": 84,
+      "number": 19,
+      "original": "لَتَرۡكَبُنَّ طَبَقًا عَن طَبَقٍۢ",
+      "omittedInBase": false,
+      "translation": "You will mount stage by stage."
+    },
+    {
+      "osisId": "S084.84.20",
+      "chapter": 84,
+      "number": 20,
+      "original": "فَمَا لَهُمۡ لَا يُؤۡمِنُونَ",
+      "omittedInBase": false,
+      "translation": "What is the matter with them that they do not believe?"
+    },
+    {
+      "osisId": "S084.84.21",
+      "chapter": 84,
+      "number": 21,
+      "original": "وَإِذَا قُرِئَ عَلَيۡهِمُ ٱلۡقُرۡءَانُ لَا يَسۡجُدُونَ",
+      "omittedInBase": false,
+      "translation": "And when the Quran is read to them, they do not bow down?"
+    },
+    {
+      "osisId": "S084.84.22",
+      "chapter": 84,
+      "number": 22,
+      "original": "بَلِ ٱلَّذِينَ كَفَرُوا۟ يُكَذِّبُونَ",
+      "omittedInBase": false,
+      "translation": "In fact, those who disbelieve are in denial."
+    },
+    {
+      "osisId": "S084.84.23",
+      "chapter": 84,
+      "number": 23,
+      "original": "وَٱللَّهُ أَعۡلَمُ بِمَا يُوعُونَ",
+      "omittedInBase": false,
+      "translation": "But Allah knows what they hide inside."
+    },
+    {
+      "osisId": "S084.84.24",
+      "chapter": 84,
+      "number": 24,
+      "original": "فَبَشِّرۡهُم بِعَذَابٍ أَلِيمٍ",
+      "omittedInBase": false,
+      "translation": "So inform them of a painful punishment."
+    },
+    {
+      "osisId": "S084.84.25",
+      "chapter": 84,
+      "number": 25,
+      "original": "إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ لَهُمۡ أَجۡرٌ غَيۡرُ مَمۡنُونٍ",
+      "omittedInBase": false,
+      "translation": "Except those who believe and do good deeds; they will have an undiminished reward."
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "osis": "S103",
+  "slug": "al-asr",
+  "title": "Al-'Asr",
+  "abbreviation": "S103",
+  "sortOrder": 103,
+  "verses": [
+    {
+      "osisId": "S103.103.1",
+      "chapter": 103,
+      "number": 1,
+      "original": "وَٱلۡعَصۡرِ",
+      "omittedInBase": false,
+      "translation": "By Time."
+    },
+    {
+      "osisId": "S103.103.2",
+      "chapter": 103,
+      "number": 2,
+      "original": "إِنَّ ٱلۡإِنسَٰنَ لَفِی خُسۡرٍ",
+      "omittedInBase": false,
+      "translation": "The human being is in loss."
+    },
+    {
+      "osisId": "S103.103.3",
+      "chapter": 103,
+      "number": 3,
+      "original": "إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ وَتَوَاصَوۡا۟ بِٱلۡحَقِّ وَتَوَاصَوۡا۟ بِٱلصَّبۡرِ",
+      "omittedInBase": false,
+      "translation": "Except those who believe, and do good works, and encourage truth, and recommend patience."
+    }
+  ]
+}

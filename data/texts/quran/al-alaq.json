@@ -1,0 +1,161 @@
+{
+  "osis": "S096",
+  "slug": "al-alaq",
+  "title": "Al-'Alaq",
+  "abbreviation": "S096",
+  "sortOrder": 96,
+  "verses": [
+    {
+      "osisId": "S096.96.1",
+      "chapter": 96,
+      "number": 1,
+      "original": "ٱقۡرَأۡ بِٱسۡمِ رَبِّكَ ٱلَّذِی خَلَقَ",
+      "omittedInBase": false,
+      "translation": "Read: In the name of your Lord who created."
+    },
+    {
+      "osisId": "S096.96.2",
+      "chapter": 96,
+      "number": 2,
+      "original": "خَلَقَ ٱلۡإِنسَٰنَ مِنۡ عَلَقٍ",
+      "omittedInBase": false,
+      "translation": "Created man from a clot."
+    },
+    {
+      "osisId": "S096.96.3",
+      "chapter": 96,
+      "number": 3,
+      "original": "ٱقۡرَأۡ وَرَبُّكَ ٱلۡأَكۡرَمُ",
+      "omittedInBase": false,
+      "translation": "Read: And your Lord is the Most Generous."
+    },
+    {
+      "osisId": "S096.96.4",
+      "chapter": 96,
+      "number": 4,
+      "original": "ٱلَّذِی عَلَّمَ بِٱلۡقَلَمِ",
+      "omittedInBase": false,
+      "translation": "He who taught by the pen."
+    },
+    {
+      "osisId": "S096.96.5",
+      "chapter": 96,
+      "number": 5,
+      "original": "عَلَّمَ ٱلۡإِنسَٰنَ مَا لَمۡ يَعۡلَمۡ",
+      "omittedInBase": false,
+      "translation": "Taught man what he never knew."
+    },
+    {
+      "osisId": "S096.96.6",
+      "chapter": 96,
+      "number": 6,
+      "original": "كَلَّآ إِنَّ ٱلۡإِنسَٰنَ لَيَطۡغَىٰۤ",
+      "omittedInBase": false,
+      "translation": "In fact, man oversteps all bounds."
+    },
+    {
+      "osisId": "S096.96.7",
+      "chapter": 96,
+      "number": 7,
+      "original": "أَن رَّءَاهُ ٱسۡتَغۡنَىٰۤ",
+      "omittedInBase": false,
+      "translation": "When he considers himself exempt."
+    },
+    {
+      "osisId": "S096.96.8",
+      "chapter": 96,
+      "number": 8,
+      "original": "إِنَّ إِلَىٰ رَبِّكَ ٱلرُّجۡعَىٰۤ",
+      "omittedInBase": false,
+      "translation": "But to your Lord is the return."
+    },
+    {
+      "osisId": "S096.96.9",
+      "chapter": 96,
+      "number": 9,
+      "original": "أَرَءَيۡتَ ٱلَّذِی يَنۡهَىٰ",
+      "omittedInBase": false,
+      "translation": "Have you seen him who prevents?"
+    },
+    {
+      "osisId": "S096.96.10",
+      "chapter": 96,
+      "number": 10,
+      "original": "عَبۡدًا إِذَا صَلَّىٰۤ",
+      "omittedInBase": false,
+      "translation": "A servant when he prays?"
+    },
+    {
+      "osisId": "S096.96.11",
+      "chapter": 96,
+      "number": 11,
+      "original": "أَرَءَيۡتَ إِن كَانَ عَلَى ٱلۡهُدَىٰۤ",
+      "omittedInBase": false,
+      "translation": "Do you think he is upon guidance?"
+    },
+    {
+      "osisId": "S096.96.12",
+      "chapter": 96,
+      "number": 12,
+      "original": "أَوۡ أَمَرَ بِٱلتَّقۡوَىٰۤ",
+      "omittedInBase": false,
+      "translation": "Or advocates righteousness?"
+    },
+    {
+      "osisId": "S096.96.13",
+      "chapter": 96,
+      "number": 13,
+      "original": "أَرَءَيۡتَ إِن كَذَّبَ وَتَوَلَّىٰۤ",
+      "omittedInBase": false,
+      "translation": "Do you see how he disbelieved and turned away?"
+    },
+    {
+      "osisId": "S096.96.14",
+      "chapter": 96,
+      "number": 14,
+      "original": "أَلَمۡ يَعۡلَم بِأَنَّ ٱللَّهَ يَرَىٰ",
+      "omittedInBase": false,
+      "translation": "Does he not know that Allah sees?"
+    },
+    {
+      "osisId": "S096.96.15",
+      "chapter": 96,
+      "number": 15,
+      "original": "كَلَّا لَىِٕن لَّمۡ يَنتَهِ لَنَسۡفَعًۢا بِٱلنَّاصِيَةِ",
+      "omittedInBase": false,
+      "translation": "No. If he does not desist, We will drag him by the forelock."
+    },
+    {
+      "osisId": "S096.96.16",
+      "chapter": 96,
+      "number": 16,
+      "original": "نَاصِيَةٍۢ كَٰذِبَةٍ خَاطِئَةٍۢ",
+      "omittedInBase": false,
+      "translation": "A deceitful, sinful forelock."
+    },
+    {
+      "osisId": "S096.96.17",
+      "chapter": 96,
+      "number": 17,
+      "original": "فَلۡيَدۡعُ نَادِيَهُۥ",
+      "omittedInBase": false,
+      "translation": "Let him call on his gang."
+    },
+    {
+      "osisId": "S096.96.18",
+      "chapter": 96,
+      "number": 18,
+      "original": "سَنَدۡعُ ٱلزَّبَانِيَةَ",
+      "omittedInBase": false,
+      "translation": "We will call the Guards."
+    },
+    {
+      "osisId": "S096.96.19",
+      "chapter": 96,
+      "number": 19,
+      "original": "كَلَّا لَا تُطِعۡهُ وَٱسۡجُدۡ وَٱقۡتَرِبۡ",
+      "omittedInBase": false,
+      "translation": "No, do not obey him; but kneel down, and come near."
+    }
+  ]
+}

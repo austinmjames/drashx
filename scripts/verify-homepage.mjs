@@ -80,6 +80,7 @@ try {
       await page.goto(base);
     }
     const main=page.getByRole("main");
+    assert.equal(await main.getByText("Supabase is not configured.",{exact:false}).count(),0,"runtime fixture configuration must not inherit the static build warning");
     assert.equal(await main.getByRole("heading",{level:1}).textContent(),"Write Bible commentary beside the text.");
     assert(await main.getByText("For biblical authors and translators",{exact:true}).isVisible());
     const ctas=main.getByRole("link",{name:"Start a project",exact:true});
@@ -104,6 +105,10 @@ try {
     const faq = structured.find(o=>o["@type"]==="FAQPage");
     const details = main.getByRole("region",{name:"Common questions"}).locator("details");
     assert.equal(faq.mainEntity.length,await details.count());
+    const availability=faq.mainEntity.find(entry=>entry.name==="Which texts can I read?").acceptedAnswer.text;
+    assert(availability.includes("Book of Mormon"));
+    assert(availability.includes("Quran") && availability.includes("read-only English reference translation"));
+    assert(!/Doctrine and Covenants|Pearl of Great Price/.test(availability));
     for(const [index,entry] of faq.mainEntity.entries()){
       const disclosure = details.nth(index);
       assert.equal((await disclosure.locator("summary").innerText()).trim(),entry.name);

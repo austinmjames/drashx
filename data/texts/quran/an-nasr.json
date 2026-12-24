@@ -1,0 +1,33 @@
+{
+  "osis": "S110",
+  "slug": "an-nasr",
+  "title": "An-Nasr",
+  "abbreviation": "S110",
+  "sortOrder": 110,
+  "verses": [
+    {
+      "osisId": "S110.110.1",
+      "chapter": 110,
+      "number": 1,
+      "original": "إِذَا جَآءَ نَصۡرُ ٱللَّهِ وَٱلۡفَتۡحُ",
+      "omittedInBase": false,
+      "translation": "When there comes Allah’s victory, and conquest."
+    },
+    {
+      "osisId": "S110.110.2",
+      "chapter": 110,
+      "number": 2,
+      "original": "وَرَأَيۡتَ ٱلنَّاسَ يَدۡخُلُونَ فِی دِينِ ٱللَّهِ أَفۡوَاجًۭا",
+      "omittedInBase": false,
+      "translation": "And you see the people entering Allah’s religion in multitudes."
+    },
+    {
+      "osisId": "S110.110.3",
+      "chapter": 110,
+      "number": 3,
+      "original": "فَسَبِّحۡ بِحَمۡدِ رَبِّكَ وَٱسۡتَغۡفِرۡهُۚ إِنَّهُۥ كَانَ تَوَّابًۢا",
+      "omittedInBase": false,
+      "translation": "Then celebrate the praise of your Lord, and seek His forgiveness. He is the Accepter of Repentance."
+    }
+  ]
+}

@@ -1,0 +1,201 @@
+{
+  "osis": "S059",
+  "slug": "al-hashr",
+  "title": "Al-Hashr",
+  "abbreviation": "S059",
+  "sortOrder": 59,
+  "verses": [
+    {
+      "osisId": "S059.59.1",
+      "chapter": 59,
+      "number": 1,
+      "original": "سَبَّحَ لِلَّهِ مَا فِی ٱلسَّمَٰوَٰتِ وَمَا فِی ٱلۡأَرۡضِۖ وَهُوَ ٱلۡعَزِيزُ ٱلۡحَكِيمُ",
+      "omittedInBase": false,
+      "translation": "Glorifying Allah is all that exists in the heavens and the earth. He is the Almighty, the Most Wise."
+    },
+    {
+      "osisId": "S059.59.2",
+      "chapter": 59,
+      "number": 2,
+      "original": "هُوَ ٱلَّذِیٓ أَخۡرَجَ ٱلَّذِينَ كَفَرُوا۟ مِنۡ أَهۡلِ ٱلۡكِتَٰبِ مِن دِيَٰرِهِمۡ لِأَوَّلِ ٱلۡحَشۡرِۚ مَا ظَنَنتُمۡ أَن يَخۡرُجُوا۟ۖ وَظَنُّوٓا۟ أَنَّهُم مَّانِعَتُهُمۡ حُصُونُهُم مِّنَ ٱللَّهِ فَأَتَىٰهُمُ ٱللَّهُ مِنۡ حَيۡثُ لَمۡ يَحۡتَسِبُوا۟ وَقَذَفَ فِی قُلُوبِهِمُ ٱلرُّعۡبَۚ يُخۡرِبُونَ بُيُوتَهُم بِأَيۡدِيهِمۡ وَأَيۡدِی ٱلۡمُؤۡمِنِينَ فَٱعۡتَبِرُوا۟ يٰٓأُو۟لِی ٱلۡأَبۡصَٰرِ",
+      "omittedInBase": false,
+      "translation": "It is He who evicted those who disbelieved among the People of the Book from their homes at the first mobilization. You did not think they would leave, and they thought their fortresses would protect them from Allah. But Allah came at them from where they never expected, and threw terror into their hearts. They wrecked their homes with their own hands, and by the hands of the believers. Therefore, take a lesson, O you who have insight."
+    },
+    {
+      "osisId": "S059.59.3",
+      "chapter": 59,
+      "number": 3,
+      "original": "وَلَوۡلَآ أَن كَتَبَ ٱللَّهُ عَلَيۡهِمُ ٱلۡجَلَآءَ لَعَذَّبَهُمۡ فِی ٱلدُّنۡيَاۖ وَلَهُمۡ فِی ٱلۡٴَاخِرَةِ عَذَابُ ٱلنَّارِ",
+      "omittedInBase": false,
+      "translation": "Had Allah not decreed exile for them, He would have punished them in this life. But in the Hereafter they will have the punishment of the Fire."
+    },
+    {
+      "osisId": "S059.59.4",
+      "chapter": 59,
+      "number": 4,
+      "original": "ذَٰلِكَ بِأَنَّهُمۡ شَآقُّوا۟ ٱللَّهَ وَرَسُولَهُۥۖ وَمَن يُشَآقِّ ٱللَّهَ فَإِنَّ ٱللَّهَ شَدِيدُ ٱلۡعِقَابِ",
+      "omittedInBase": false,
+      "translation": "That is because they opposed Allah and His Messenger. Whoever opposes Allah—Allah is stern in retribution."
+    },
+    {
+      "osisId": "S059.59.5",
+      "chapter": 59,
+      "number": 5,
+      "original": "مَا قَطَعۡتُم مِّن لِّينَةٍ أَوۡ تَرَكۡتُمُوهَا قَآئِمَةً عَلَىٰۤ أُصُولِهَا فَبِإِذۡنِ ٱللَّهِ وَلِيُخۡزِیَ ٱلۡفَٰسِقِينَ",
+      "omittedInBase": false,
+      "translation": "Whether you cut down a tree, or leave it standing on its trunk, it is by Allah’s will. He will surely disgrace the sinners."
+    },
+    {
+      "osisId": "S059.59.6",
+      "chapter": 59,
+      "number": 6,
+      "original": "وَمَآ أَفَآءَ ٱللَّهُ عَلَىٰ رَسُولِهِۦ مِنۡهُمۡ فَمَآ أَوۡجَفۡتُمۡ عَلَيۡهِ مِنۡ خَيۡلٍۢ وَلَا رِكَابٍۢ وَلَٰكِنَّ ٱللَّهَ يُسَلِّطُ رُسُلَهُۥ عَلَىٰ مَن يَشَآءُۚ وَٱللَّهُ عَلَىٰ كُلِّ شَىۡءٍۢ قَدِيرٌۭ",
+      "omittedInBase": false,
+      "translation": "Whatever Allah has bestowed upon His Messenger from them; you spurred neither horse nor camel for them, but Allah gives authority to His messengers over whomever He wills. Allah is Able to do all things."
+    },
+    {
+      "osisId": "S059.59.7",
+      "chapter": 59,
+      "number": 7,
+      "original": "مَّآ أَفَآءَ ٱللَّهُ عَلَىٰ رَسُولِهِۦ مِنۡ أَهۡلِ ٱلۡقُرَىٰ فَلِلَّهِ وَلِلرَّسُولِ وَلِذِی ٱلۡقُرۡبَىٰ وَٱلۡيَتَٰمَىٰ وَٱلۡمَسَٰكِينِ وَٱبۡنِ ٱلسَّبِيلِ كَىۡ لَا يَكُونَ دُولَةًۢ بَيۡنَ ٱلۡأَغۡنِيَآءِ مِنكُمۡۚ وَمَآ ءَاتَىٰكُمُ ٱلرَّسُولُ فَخُذُوهُ وَمَا نَهَىٰكُمۡ عَنۡهُ فَٱنتَهُوا۟ۖ وَٱتَّقُوا۟ ٱللَّهَۖ إِنَّ ٱللَّهَ شَدِيدُ ٱلۡعِقَابِ",
+      "omittedInBase": false,
+      "translation": "Whatever Allah restored to His Messenger from the inhabitants of the villages belongs to Allah, and to the Messenger, and to the relatives, and to the orphans, and to the poor, and to the wayfarer; so that it may not circulate solely between the wealthy among you. Whatever the Messenger gives you, accept it; and whatever he forbids you, abstain from it. And fear Allah. Allah is severe in punishment."
+    },
+    {
+      "osisId": "S059.59.8",
+      "chapter": 59,
+      "number": 8,
+      "original": "لِلۡفُقَرَآءِ ٱلۡمُهَٰجِرِينَ ٱلَّذِينَ أُخۡرِجُوا۟ مِن دِيَٰرِهِمۡ وَأَمۡوَٰلِهِمۡ يَبۡتَغُونَ فَضۡلًۭا مِّنَ ٱللَّهِ وَرِضۡوَٰنًۭا وَيَنصُرُونَ ٱللَّهَ وَرَسُولَهُۥٓۚ أُو۟لَٰٓئِكَ هُمُ ٱلصَّٰدِقُونَ",
+      "omittedInBase": false,
+      "translation": "To the poor refugees who were driven out of their homes and their possessions, as they sought the favor of Allah and His approval, and came to the aid of Allah and His Messenger. These are the sincere."
+    },
+    {
+      "osisId": "S059.59.9",
+      "chapter": 59,
+      "number": 9,
+      "original": "وَٱلَّذِينَ تَبَوَّءُو ٱلدَّارَ وَٱلۡإِيمَٰنَ مِن قَبۡلِهِمۡ يُحِبُّونَ مَنۡ هَاجَرَ إِلَيۡهِمۡ وَلَا يَجِدُونَ فِی صُدُورِهِمۡ حَاجَةًۭ مِّمَّآ أُوتُوا۟ وَيُؤۡثِرُونَ عَلَىٰۤ أَنفُسِهِمۡ وَلَوۡ كَانَ بِهِمۡ خَصَاصَةٌۭۚ وَمَن يُوقَ شُحَّ نَفۡسِهِۦ فَأُو۟لَٰٓئِكَ هُمُ ٱلۡمُفۡلِحُونَ",
+      "omittedInBase": false,
+      "translation": "And those who, before them, had settled in the homeland, and had accepted faith. They love those who emigrated to them, and find no hesitation in their hearts in helping them. They give them priority over themselves, even if they themselves are needy. Whoever is protected from his natural greed—it is they who are the successful."
+    },
+    {
+      "osisId": "S059.59.10",
+      "chapter": 59,
+      "number": 10,
+      "original": "وَٱلَّذِينَ جَآءُو مِنۢ بَعۡدِهِمۡ يَقُولُونَ رَبَّنَا ٱغۡفِرۡ لَنَا وَلِإِخۡوَٰنِنَا ٱلَّذِينَ سَبَقُونَا بِٱلۡإِيمَٰنِ وَلَا تَجۡعَلۡ فِی قُلُوبِنَا غِلًّۭا لِّلَّذِينَ ءَامَنُوا۟ رَبَّنَآ إِنَّكَ رَءُوفٌۭ رَّحِيمٌ",
+      "omittedInBase": false,
+      "translation": "And those who came after them, saying, “Our Lord, forgive us, and our brethren who preceded us in faith, and leave no malice in our hearts towards those who believe. Our Lord, You are Clement and Merciful.”"
+    },
+    {
+      "osisId": "S059.59.11",
+      "chapter": 59,
+      "number": 11,
+      "original": "أَلَمۡ تَرَ إِلَى ٱلَّذِينَ نَافَقُوا۟ يَقُولُونَ لِإِخۡوَٰنِهِمُ ٱلَّذِينَ كَفَرُوا۟ مِنۡ أَهۡلِ ٱلۡكِتَٰبِ لَىِٕنۡ أُخۡرِجۡتُمۡ لَنَخۡرُجَنَّ مَعَكُمۡ وَلَا نُطِيعُ فِيكُمۡ أَحَدًا أَبَدًۭا وَإِن قُوتِلۡتُمۡ لَنَنصُرَنَّكُمۡ وَٱللَّهُ يَشۡهَدُ إِنَّهُمۡ لَكَٰذِبُونَ",
+      "omittedInBase": false,
+      "translation": "Have you not considered those who act hypocritically? They say to their brethren who disbelieved among the People of the Book, “If you are evicted, we will leave with you, and will not obey anyone against you; and should anyone fight you, we will certainly support you.” But Allah bears witness that they are liars."
+    },
+    {
+      "osisId": "S059.59.12",
+      "chapter": 59,
+      "number": 12,
+      "original": "لَىِٕنۡ أُخۡرِجُوا۟ لَا يَخۡرُجُونَ مَعَهُمۡ وَلَىِٕن قُوتِلُوا۟ لَا يَنصُرُونَهُمۡ وَلَىِٕن نَّصَرُوهُمۡ لَيُوَلُّنَّ ٱلۡأَدۡبَٰرَ ثُمَّ لَا يُنصَرُونَ",
+      "omittedInBase": false,
+      "translation": "If they are evicted, they will not leave with them; and if anyone fights them, they will not support them; and if they go to their aid, they will turn their backs and flee; then they will receive no support."
+    },
+    {
+      "osisId": "S059.59.13",
+      "chapter": 59,
+      "number": 13,
+      "original": "لَأَنتُمۡ أَشَدُّ رَهۡبَةًۭ فِی صُدُورِهِم مِّنَ ٱللَّهِۚ ذَٰلِكَ بِأَنَّهُمۡ قَوۡمٌۭ لَّا يَفۡقَهُونَ",
+      "omittedInBase": false,
+      "translation": "Fear of you is more intense in their hearts than fear of Allah. That is because they are a people who do not understand."
+    },
+    {
+      "osisId": "S059.59.14",
+      "chapter": 59,
+      "number": 14,
+      "original": "لَا يُقَٰتِلُونَكُمۡ جَمِيعًا إِلَّا فِی قُرًۭى مُّحَصَّنَةٍ أَوۡ مِن وَرَآءِ جُدُرٍۭۚ بَأۡسُهُم بَيۡنَهُمۡ شَدِيدٌۭۚ تَحۡسَبُهُمۡ جَمِيعًۭا وَقُلُوبُهُمۡ شَتَّىٰۚ ذَٰلِكَ بِأَنَّهُمۡ قَوۡمٌۭ لَّا يَعۡقِلُونَ",
+      "omittedInBase": false,
+      "translation": "They will not fight you all together except from fortified strongholds, or from behind walls. Their hostility towards each other is severe. You would think they are united, but their hearts are diverse. That is because they are a people who do not understand."
+    },
+    {
+      "osisId": "S059.59.15",
+      "chapter": 59,
+      "number": 15,
+      "original": "كَمَثَلِ ٱلَّذِينَ مِن قَبۡلِهِمۡ قَرِيبًۭاۖ ذَاقُوا۟ وَبَالَ أَمۡرِهِمۡ وَلَهُمۡ عَذَابٌ أَلِيمٌۭ",
+      "omittedInBase": false,
+      "translation": "Like those shortly before them. They experienced the consequences of their decisions. For them is a painful punishment."
+    },
+    {
+      "osisId": "S059.59.16",
+      "chapter": 59,
+      "number": 16,
+      "original": "كَمَثَلِ ٱلشَّيۡطَٰنِ إِذۡ قَالَ لِلۡإِنسَٰنِ ٱكۡفُرۡ فَلَمَّا كَفَرَ قَالَ إِنِّی بَرِیٓءٌۭ مِّنكَ إِنِّیٓ أَخَافُ ٱللَّهَ رَبَّ ٱلۡعَٰلَمِينَ",
+      "omittedInBase": false,
+      "translation": "Like the devil, when he says to the human being, “Disbelieve.” But when he has disbelieved, he says, “I am innocent of you; I fear Allah, the Lord of the Worlds.”"
+    },
+    {
+      "osisId": "S059.59.17",
+      "chapter": 59,
+      "number": 17,
+      "original": "فَكَانَ عَٰقِبَتَهُمَآ أَنَّهُمَا فِی ٱلنَّارِ خَٰلِدَيۡنِ فِيهَاۚ وَذَٰلِكَ جَزَٰٓؤُا۟ ٱلظَّٰلِمِينَ",
+      "omittedInBase": false,
+      "translation": "The ultimate end for both of them is the Fire, where they will dwell forever. Such is the requital for the wrongdoers."
+    },
+    {
+      "osisId": "S059.59.18",
+      "chapter": 59,
+      "number": 18,
+      "original": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱتَّقُوا۟ ٱللَّهَ وَلۡتَنظُرۡ نَفۡسٌۭ مَّا قَدَّمَتۡ لِغَدٍۢۖ وَٱتَّقُوا۟ ٱللَّهَۖ إِنَّ ٱللَّهَ خَبِيرٌۢ بِمَا تَعۡمَلُونَ",
+      "omittedInBase": false,
+      "translation": "O you who believe! Fear Allah, and let every soul consider what it has forwarded for the morrow, and fear Allah. Allah is Aware of what you do."
+    },
+    {
+      "osisId": "S059.59.19",
+      "chapter": 59,
+      "number": 19,
+      "original": "وَلَا تَكُونُوا۟ كَٱلَّذِينَ نَسُوا۟ ٱللَّهَ فَأَنسَىٰهُمۡ أَنفُسَهُمۡۚ أُو۟لَٰٓئِكَ هُمُ ٱلۡفَٰسِقُونَ",
+      "omittedInBase": false,
+      "translation": "And do not be like those who forgot Allah, so He made them forget themselves. These are the sinners."
+    },
+    {
+      "osisId": "S059.59.20",
+      "chapter": 59,
+      "number": 20,
+      "original": "لَا يَسۡتَوِیٓ أَصۡحَٰبُ ٱلنَّارِ وَأَصۡحَٰبُ ٱلۡجَنَّةِۖ أَصۡحَٰبُ ٱلۡجَنَّةِ هُمُ ٱلۡفَآئِزُونَ",
+      "omittedInBase": false,
+      "translation": "Not equal are the inhabitants of the Fire and the inhabitants of Paradise. It is the inhabitants of Paradise who are the winners."
+    },
+    {
+      "osisId": "S059.59.21",
+      "chapter": 59,
+      "number": 21,
+      "original": "لَوۡ أَنزَلۡنَا هَٰذَا ٱلۡقُرۡءَانَ عَلَىٰ جَبَلٍۢ لَّرَأَيۡتَهُۥ خَٰشِعًۭا مُّتَصَدِّعًۭا مِّنۡ خَشۡيَةِ ٱللَّهِۚ وَتِلۡكَ ٱلۡأَمۡثَٰلُ نَضۡرِبُهَا لِلنَّاسِ لَعَلَّهُمۡ يَتَفَكَّرُونَ",
+      "omittedInBase": false,
+      "translation": "Had We sent this Quran down on a mountain, you would have seen it trembling, crumbling in awe of Allah. These parables We cite for the people, so that they may reflect."
+    },
+    {
+      "osisId": "S059.59.22",
+      "chapter": 59,
+      "number": 22,
+      "original": "هُوَ ٱللَّهُ ٱلَّذِی لَآ إِلَٰهَ إِلَّا هُوَۖ عَٰلِمُ ٱلۡغَيۡبِ وَٱلشَّهَٰدَةِۖ هُوَ ٱلرَّحۡمَٰنُ ٱلرَّحِيمُ",
+      "omittedInBase": false,
+      "translation": "He is Allah. There is no god but He, the Knower of secrets and declarations. He is the Compassionate, the Merciful."
+    },
+    {
+      "osisId": "S059.59.23",
+      "chapter": 59,
+      "number": 23,
+      "original": "هُوَ ٱللَّهُ ٱلَّذِی لَآ إِلَٰهَ إِلَّا هُوَ ٱلۡمَلِكُ ٱلۡقُدُّوسُ ٱلسَّلَٰمُ ٱلۡمُؤۡمِنُ ٱلۡمُهَيۡمِنُ ٱلۡعَزِيزُ ٱلۡجَبَّارُ ٱلۡمُتَكَبِّرُۚ سُبۡحَٰنَ ٱللَّهِ عَمَّا يُشۡرِكُونَ",
+      "omittedInBase": false,
+      "translation": "He is Allah; besides whom there is no god; the Sovereign, the Holy, the Peace-Giver, the Faith-Giver, the Overseer, the Almighty, the Omnipotent, the Overwhelming. Glory be to Allah, beyond what they associate."
+    },
+    {
+      "osisId": "S059.59.24",
+      "chapter": 59,
+      "number": 24,
+      "original": "هُوَ ٱللَّهُ ٱلۡخَٰلِقُ ٱلۡبَارِئُ ٱلۡمُصَوِّرُۖ لَهُ ٱلۡأَسۡمَآءُ ٱلۡحُسۡنَىٰۚ يُسَبِّحُ لَهُۥ مَا فِی ٱلسَّمَٰوَٰتِ وَٱلۡأَرۡضِۖ وَهُوَ ٱلۡعَزِيزُ ٱلۡحَكِيمُ",
+      "omittedInBase": false,
+      "translation": "He is Allah; the Creator, the Maker, the Designer. His are the Most Beautiful Names. Whatever is in the heavens and the earth glorifies Him. He is the Majestic, the Wise."
+    }
+  ]
+}

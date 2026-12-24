@@ -1,0 +1,425 @@
+{
+  "osis": "S069",
+  "slug": "al-haqqah",
+  "title": "Al-Haqqah",
+  "abbreviation": "S069",
+  "sortOrder": 69,
+  "verses": [
+    {
+      "osisId": "S069.69.1",
+      "chapter": 69,
+      "number": 1,
+      "original": "ٱلۡحَآقَّةُ",
+      "omittedInBase": false,
+      "translation": "The Reality."
+    },
+    {
+      "osisId": "S069.69.2",
+      "chapter": 69,
+      "number": 2,
+      "original": "مَا ٱلۡحَآقَّةُ",
+      "omittedInBase": false,
+      "translation": "What is the Reality?"
+    },
+    {
+      "osisId": "S069.69.3",
+      "chapter": 69,
+      "number": 3,
+      "original": "وَمَآ أَدۡرَىٰكَ مَا ٱلۡحَآقَّةُ",
+      "omittedInBase": false,
+      "translation": "What will make you understand what the Reality is?"
+    },
+    {
+      "osisId": "S069.69.4",
+      "chapter": 69,
+      "number": 4,
+      "original": "كَذَّبَتۡ ثَمُودُ وَعَادٌۢ بِٱلۡقَارِعَةِ",
+      "omittedInBase": false,
+      "translation": "Thamood and Aad denied the Catastrophe."
+    },
+    {
+      "osisId": "S069.69.5",
+      "chapter": 69,
+      "number": 5,
+      "original": "فَأَمَّا ثَمُودُ فَأُهۡلِكُوا۟ بِٱلطَّاغِيَةِ",
+      "omittedInBase": false,
+      "translation": "As for Thamood, they were annihilated by the Overwhelming."
+    },
+    {
+      "osisId": "S069.69.6",
+      "chapter": 69,
+      "number": 6,
+      "original": "وَأَمَّا عَادٌ فَأُهۡلِكُوا۟ بِرِيحٍۢ صَرۡصَرٍ عَاتِيَةٍۢ",
+      "omittedInBase": false,
+      "translation": "And as for Aad; they were annihilated by a furious, roaring wind."
+    },
+    {
+      "osisId": "S069.69.7",
+      "chapter": 69,
+      "number": 7,
+      "original": "سَخَّرَهَا عَلَيۡهِمۡ سَبۡعَ لَيَالٍۢ وَثَمَٰنِيَةَ أَيَّامٍ حُسُومًۭا فَتَرَى ٱلۡقَوۡمَ فِيهَا صَرۡعَىٰ كَأَنَّهُمۡ أَعۡجَازُ نَخۡلٍ خَاوِيَةٍۢ",
+      "omittedInBase": false,
+      "translation": "He unleashed it upon them for seven nights and eight days, in succession. You could see the people tossed around, as though they were stumps of hollow palm-trees."
+    },
+    {
+      "osisId": "S069.69.8",
+      "chapter": 69,
+      "number": 8,
+      "original": "فَهَلۡ تَرَىٰ لَهُم مِّنۢ بَاقِيَةٍۢ",
+      "omittedInBase": false,
+      "translation": "Can you see any remnant of them?"
+    },
+    {
+      "osisId": "S069.69.9",
+      "chapter": 69,
+      "number": 9,
+      "original": "وَجَآءَ فِرۡعَوۡنُ وَمَن قَبۡلَهُۥ وَٱلۡمُؤۡتَفِكَٰتُ بِٱلۡخَاطِئَةِ",
+      "omittedInBase": false,
+      "translation": "Then Pharaoh came, and those before him, and the Overturned Cities steeped in sin."
+    },
+    {
+      "osisId": "S069.69.10",
+      "chapter": 69,
+      "number": 10,
+      "original": "فَعَصَوۡا۟ رَسُولَ رَبِّهِمۡ فَأَخَذَهُمۡ أَخۡذَةًۭ رَّابِيَةً",
+      "omittedInBase": false,
+      "translation": "But they disobeyed the messenger of their Lord, so He seized them with an overpowering grip."
+    },
+    {
+      "osisId": "S069.69.11",
+      "chapter": 69,
+      "number": 11,
+      "original": "إِنَّا لَمَّا طَغَا ٱلۡمَآءُ حَمَلۡنَٰكُمۡ فِی ٱلۡجَارِيَةِ",
+      "omittedInBase": false,
+      "translation": "When the waters overflowed, We carried you in the cruising ship."
+    },
+    {
+      "osisId": "S069.69.12",
+      "chapter": 69,
+      "number": 12,
+      "original": "لِنَجۡعَلَهَا لَكُمۡ تَذۡكِرَةًۭ وَتَعِيَهَآ أُذُنٌۭ وَٰعِيَةٌۭ",
+      "omittedInBase": false,
+      "translation": "To make it a lesson for you—so that retaining ears may retain it."
+    },
+    {
+      "osisId": "S069.69.13",
+      "chapter": 69,
+      "number": 13,
+      "original": "فَإِذَا نُفِخَ فِی ٱلصُّورِ نَفۡخَةٌۭ وَٰحِدَةٌۭ",
+      "omittedInBase": false,
+      "translation": "Then, when the Trumpet is sounded a single time."
+    },
+    {
+      "osisId": "S069.69.14",
+      "chapter": 69,
+      "number": 14,
+      "original": "وَحُمِلَتِ ٱلۡأَرۡضُ وَٱلۡجِبَالُ فَدُكَّتَا دَكَّةًۭ وَٰحِدَةًۭ",
+      "omittedInBase": false,
+      "translation": "And the earth and the mountains are lifted up, and crushed, with a single crush."
+    },
+    {
+      "osisId": "S069.69.15",
+      "chapter": 69,
+      "number": 15,
+      "original": "فَيَوۡمَئِذٍۢ وَقَعَتِ ٱلۡوَاقِعَةُ",
+      "omittedInBase": false,
+      "translation": "On that Day, the Event will come to pass."
+    },
+    {
+      "osisId": "S069.69.16",
+      "chapter": 69,
+      "number": 16,
+      "original": "وَٱنشَقَّتِ ٱلسَّمَآءُ فَهِیَ يَوۡمَئِذٍۢ وَاهِيَةٌۭ",
+      "omittedInBase": false,
+      "translation": "And the heaven will crack; so on that Day it will be frail."
+    },
+    {
+      "osisId": "S069.69.17",
+      "chapter": 69,
+      "number": 17,
+      "original": "وَٱلۡمَلَكُ عَلَىٰۤ أَرۡجَآئِهَاۚ وَيَحۡمِلُ عَرۡشَ رَبِّكَ فَوۡقَهُمۡ يَوۡمَئِذٍۢ ثَمَٰنِيَةٌۭ",
+      "omittedInBase": false,
+      "translation": "And the angels will be ranged around its borders, while eight will be carrying the Throne of your Lord above them that Day."
+    },
+    {
+      "osisId": "S069.69.18",
+      "chapter": 69,
+      "number": 18,
+      "original": "يَوۡمَئِذٍۢ تُعۡرَضُونَ لَا تَخۡفَىٰ مِنكُمۡ خَافِيَةٌۭ",
+      "omittedInBase": false,
+      "translation": "On that Day you will be exposed, and no secret of yours will remain hidden."
+    },
+    {
+      "osisId": "S069.69.19",
+      "chapter": 69,
+      "number": 19,
+      "original": "فَأَمَّا مَنۡ أُوتِیَ كِتَٰبَهُۥ بِيَمِينِهِۦ فَيَقُولُ هَآؤُمُ ٱقۡرَءُوا۟ كِتَٰبِيَهۡ",
+      "omittedInBase": false,
+      "translation": "As for him who is given his book in his right hand, he will say, “Here, take my book and read it."
+    },
+    {
+      "osisId": "S069.69.20",
+      "chapter": 69,
+      "number": 20,
+      "original": "إِنِّی ظَنَنتُ أَنِّی مُلَٰقٍ حِسَابِيَهۡ",
+      "omittedInBase": false,
+      "translation": "I knew I would be held accountable.”"
+    },
+    {
+      "osisId": "S069.69.21",
+      "chapter": 69,
+      "number": 21,
+      "original": "فَهُوَ فِی عِيشَةٍۢ رَّاضِيَةٍۢ",
+      "omittedInBase": false,
+      "translation": "So he will be in pleasant living."
+    },
+    {
+      "osisId": "S069.69.22",
+      "chapter": 69,
+      "number": 22,
+      "original": "فِی جَنَّةٍ عَالِيَةٍۢ",
+      "omittedInBase": false,
+      "translation": "In a lofty Garden."
+    },
+    {
+      "osisId": "S069.69.23",
+      "chapter": 69,
+      "number": 23,
+      "original": "قُطُوفُهَا دَانِيَةٌۭ",
+      "omittedInBase": false,
+      "translation": "Its pickings are within reach."
+    },
+    {
+      "osisId": "S069.69.24",
+      "chapter": 69,
+      "number": 24,
+      "original": "كُلُوا۟ وَٱشۡرَبُوا۟ هَنِيٓـًٔۢا بِمَآ أَسۡلَفۡتُمۡ فِی ٱلۡأَيَّامِ ٱلۡخَالِيَةِ",
+      "omittedInBase": false,
+      "translation": "“Eat and drink merrily for what you did in the days gone by.”"
+    },
+    {
+      "osisId": "S069.69.25",
+      "chapter": 69,
+      "number": 25,
+      "original": "وَأَمَّا مَنۡ أُوتِیَ كِتَٰبَهُۥ بِشِمَالِهِۦ فَيَقُولُ يَٰلَيۡتَنِی لَمۡ أُوتَ كِتَٰبِيَهۡ",
+      "omittedInBase": false,
+      "translation": "But as for him who is given his book in his left hand, he will say, “I wish I was never given my book."
+    },
+    {
+      "osisId": "S069.69.26",
+      "chapter": 69,
+      "number": 26,
+      "original": "وَلَمۡ أَدۡرِ مَا حِسَابِيَهۡ",
+      "omittedInBase": false,
+      "translation": "And never knew what my account was."
+    },
+    {
+      "osisId": "S069.69.27",
+      "chapter": 69,
+      "number": 27,
+      "original": "يَٰلَيۡتَهَا كَانَتِ ٱلۡقَاضِيَةَ",
+      "omittedInBase": false,
+      "translation": "If only it was the end."
+    },
+    {
+      "osisId": "S069.69.28",
+      "chapter": 69,
+      "number": 28,
+      "original": "مَآ أَغۡنَىٰ عَنِّی مَالِيَه",
+      "omittedInBase": false,
+      "translation": "My money cannot avail me."
+    },
+    {
+      "osisId": "S069.69.29",
+      "chapter": 69,
+      "number": 29,
+      "original": "هَّلَكَ عَنِّی سُلۡطَٰنِيَهۡ",
+      "omittedInBase": false,
+      "translation": "My power has vanished from me.”"
+    },
+    {
+      "osisId": "S069.69.30",
+      "chapter": 69,
+      "number": 30,
+      "original": "خُذُوهُ فَغُلُّوهُ",
+      "omittedInBase": false,
+      "translation": "“Take him and shackle him."
+    },
+    {
+      "osisId": "S069.69.31",
+      "chapter": 69,
+      "number": 31,
+      "original": "ثُمَّ ٱلۡجَحِيمَ صَلُّوهُ",
+      "omittedInBase": false,
+      "translation": "Then scorch him in the Blaze."
+    },
+    {
+      "osisId": "S069.69.32",
+      "chapter": 69,
+      "number": 32,
+      "original": "ثُمَّ فِی سِلۡسِلَةٍۢ ذَرۡعُهَا سَبۡعُونَ ذِرَاعًۭا فَٱسۡلُكُوهُ",
+      "omittedInBase": false,
+      "translation": "Then in a chain whose length is seventy cubits tie him up."
+    },
+    {
+      "osisId": "S069.69.33",
+      "chapter": 69,
+      "number": 33,
+      "original": "إِنَّهُۥ كَانَ لَا يُؤۡمِنُ بِٱللَّهِ ٱلۡعَظِيمِ",
+      "omittedInBase": false,
+      "translation": "For he would not believe in Allah the Great."
+    },
+    {
+      "osisId": "S069.69.34",
+      "chapter": 69,
+      "number": 34,
+      "original": "وَلَا يَحُضُّ عَلَىٰ طَعَامِ ٱلۡمِسۡكِينِ",
+      "omittedInBase": false,
+      "translation": "Nor would he advocate the feeding of the destitute."
+    },
+    {
+      "osisId": "S069.69.35",
+      "chapter": 69,
+      "number": 35,
+      "original": "فَلَيۡسَ لَهُ ٱلۡيَوۡمَ هَٰهُنَا حَمِيمٌۭ",
+      "omittedInBase": false,
+      "translation": "So he has no friend here today."
+    },
+    {
+      "osisId": "S069.69.36",
+      "chapter": 69,
+      "number": 36,
+      "original": "وَلَا طَعَامٌ إِلَّا مِنۡ غِسۡلِينٍۢ",
+      "omittedInBase": false,
+      "translation": "And no food except scum."
+    },
+    {
+      "osisId": "S069.69.37",
+      "chapter": 69,
+      "number": 37,
+      "original": "لَّا يَأۡكُلُهُۥٓ إِلَّا ٱلۡخَٰطِـُٔونَ",
+      "omittedInBase": false,
+      "translation": "Which only the sinners eat.”"
+    },
+    {
+      "osisId": "S069.69.38",
+      "chapter": 69,
+      "number": 38,
+      "original": "فَلَآ أُقۡسِمُ بِمَا تُبۡصِرُونَ",
+      "omittedInBase": false,
+      "translation": "Indeed, I swear by what you see."
+    },
+    {
+      "osisId": "S069.69.39",
+      "chapter": 69,
+      "number": 39,
+      "original": "وَمَا لَا تُبۡصِرُونَ",
+      "omittedInBase": false,
+      "translation": "And by what you do not see."
+    },
+    {
+      "osisId": "S069.69.40",
+      "chapter": 69,
+      "number": 40,
+      "original": "إِنَّهُۥ لَقَوۡلُ رَسُولٍۢ كَرِيمٍۢ",
+      "omittedInBase": false,
+      "translation": "It is the speech of a noble messenger."
+    },
+    {
+      "osisId": "S069.69.41",
+      "chapter": 69,
+      "number": 41,
+      "original": "وَمَا هُوَ بِقَوۡلِ شَاعِرٍۢۚ قَلِيلًۭا مَّا تُؤۡمِنُونَ",
+      "omittedInBase": false,
+      "translation": "And it is not the speech of a poet—little do you believe."
+    },
+    {
+      "osisId": "S069.69.42",
+      "chapter": 69,
+      "number": 42,
+      "original": "وَلَا بِقَوۡلِ كَاهِنٍۢۚ قَلِيلًۭا مَّا تَذَكَّرُونَ",
+      "omittedInBase": false,
+      "translation": "Nor is it the speech of a soothsayer—little do you take heed."
+    },
+    {
+      "osisId": "S069.69.43",
+      "chapter": 69,
+      "number": 43,
+      "original": "تَنزِيلٌۭ مِّن رَّبِّ ٱلۡعَٰلَمِينَ",
+      "omittedInBase": false,
+      "translation": "It is a revelation from the Lord of the Worlds."
+    },
+    {
+      "osisId": "S069.69.44",
+      "chapter": 69,
+      "number": 44,
+      "original": "وَلَوۡ تَقَوَّلَ عَلَيۡنَا بَعۡضَ ٱلۡأَقَاوِيلِ",
+      "omittedInBase": false,
+      "translation": "Had he falsely attributed some statements to Us."
+    },
+    {
+      "osisId": "S069.69.45",
+      "chapter": 69,
+      "number": 45,
+      "original": "لَأَخَذۡنَا مِنۡهُ بِٱلۡيَمِينِ",
+      "omittedInBase": false,
+      "translation": "We would have seized him by the right arm."
+    },
+    {
+      "osisId": "S069.69.46",
+      "chapter": 69,
+      "number": 46,
+      "original": "ثُمَّ لَقَطَعۡنَا مِنۡهُ ٱلۡوَتِينَ",
+      "omittedInBase": false,
+      "translation": "Then slashed his lifeline."
+    },
+    {
+      "osisId": "S069.69.47",
+      "chapter": 69,
+      "number": 47,
+      "original": "فَمَا مِنكُم مِّنۡ أَحَدٍ عَنۡهُ حَٰجِزِينَ",
+      "omittedInBase": false,
+      "translation": "And none of you could have restrained Us from him."
+    },
+    {
+      "osisId": "S069.69.48",
+      "chapter": 69,
+      "number": 48,
+      "original": "وَإِنَّهُۥ لَتَذۡكِرَةٌۭ لِّلۡمُتَّقِينَ",
+      "omittedInBase": false,
+      "translation": "Surely, it is a message for the righteous."
+    },
+    {
+      "osisId": "S069.69.49",
+      "chapter": 69,
+      "number": 49,
+      "original": "وَإِنَّا لَنَعۡلَمُ أَنَّ مِنكُم مُّكَذِّبِينَ",
+      "omittedInBase": false,
+      "translation": "And We know that some of you will reject it."
+    },
+    {
+      "osisId": "S069.69.50",
+      "chapter": 69,
+      "number": 50,
+      "original": "وَإِنَّهُۥ لَحَسۡرَةٌ عَلَى ٱلۡكَٰفِرِينَ",
+      "omittedInBase": false,
+      "translation": "And it is surely a source of grief for the unbelievers."
+    },
+    {
+      "osisId": "S069.69.51",
+      "chapter": 69,
+      "number": 51,
+      "original": "وَإِنَّهُۥ لَحَقُّ ٱلۡيَقِينِ",
+      "omittedInBase": false,
+      "translation": "Yet it is the absolute truth."
+    },
+    {
+      "osisId": "S069.69.52",
+      "chapter": 69,
+      "number": 52,
+      "original": "فَسَبِّحۡ بِٱسۡمِ رَبِّكَ ٱلۡعَظِيمِ",
+      "omittedInBase": false,
+      "translation": "So glorify the name of your Lord, the Magnificent."
+    }
+  ]
+}

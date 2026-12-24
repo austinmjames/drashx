@@ -302,6 +302,369 @@
           "file": "book-of-mormon/moroni.json"
         }
       ]
+    },
+    {
+      "slug": "quran",
+      "title": "Quran · Cairo 1924",
+      "languageCode": "ar",
+      "direction": "rtl",
+      "license": "cc-by-sa-4.0",
+      "attribution": "Corpus Coranicum Project, ed. Michael Marx. TEI Data. Berlin-Brandenburg Academy of Sciences and Humanities. Cairo 1924 edition, Ḥafṣ ʿan ʿĀṣim. © Berlin-Brandenburgische Akademie der Wissenschaften 2024. CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/. Source https://github.com/telota/corpus-coranicum-tei/blob/main/data/cairo_quran/cairoquran.xml Git blob e6af3bc905eb5552fa73770336a21a792f14a14e. Arabic words extracted from TEI and separated by spaces; no word characters changed or normalized. The extracted Arabic dataset remains CC BY-SA 4.0. English translation is independently licensed, not an adaptation of this dataset.",
+      "sourceUrl": "https://github.com/telota/corpus-coranicum-tei",
+      "editable": false,
+      "baseTranslation": {
+        "slug": "clearquran-allah-2026",
+        "title": "ClearQuran (Allah Edition, 2026)",
+        "languageCode": "en",
+        "license": "cc-by-nd-4.0",
+        "attribution": "Translation by Talal Itani, ClearQuran.com, Allah Edition, October 9, 2026. CC BY-ND 4.0.\n#===================================================================\n# Name: Clear Quran (Allah Edition)\n# Translator: Talal Itani\n# Language: English\n# Last Update: October 9, 2026\n# Source: https://ClearQuran.com\n# License: CC BY-ND 4.0 (https://creativecommons.org/licenses/by-nd/4.0/)\n#===================================================================",
+        "sourceUrl": "https://clearquran.com/download/",
+        "editable": false
+      },
+      "books": [
+        {
+          "file": "quran/al-fatiha.json"
+        },
+        {
+          "file": "quran/al-baqarah.json"
+        },
+        {
+          "file": "quran/ali-imran.json"
+        },
+        {
+          "file": "quran/an-nisa.json"
+        },
+        {
+          "file": "quran/al-maidah.json"
+        },
+        {
+          "file": "quran/al-anam.json"
+        },
+        {
+          "file": "quran/al-araf.json"
+        },
+        {
+          "file": "quran/al-anfal.json"
+        },
+        {
+          "file": "quran/at-tawbah.json"
+        },
+        {
+          "file": "quran/yunus.json"
+        },
+        {
+          "file": "quran/hud.json"
+        },
+        {
+          "file": "quran/yusuf.json"
+        },
+        {
+          "file": "quran/ar-rad.json"
+        },
+        {
+          "file": "quran/ibrahim.json"
+        },
+        {
+          "file": "quran/al-hijr.json"
+        },
+        {
+          "file": "quran/an-nahl.json"
+        },
+        {
+          "file": "quran/al-isra.json"
+        },
+        {
+          "file": "quran/al-kahf.json"
+        },
+        {
+          "file": "quran/maryam.json"
+        },
+        {
+          "file": "quran/ta-ha.json"
+        },
+        {
+          "file": "quran/al-anbiya.json"
+        },
+        {
+          "file": "quran/al-hajj.json"
+        },
+        {
+          "file": "quran/al-muminun.json"
+        },
+        {
+          "file": "quran/an-nur.json"
+        },
+        {
+          "file": "quran/al-furqan.json"
+        },
+        {
+          "file": "quran/ash-shuara.json"
+        },
+        {
+          "file": "quran/an-naml.json"
+        },
+        {
+          "file": "quran/al-qasas.json"
+        },
+        {
+          "file": "quran/al-ankabut.json"
+        },
+        {
+          "file": "quran/ar-rum.json"
+        },
+        {
+          "file": "quran/luqman.json"
+        },
+        {
+          "file": "quran/as-sajdah.json"
+        },
+        {
+          "file": "quran/al-ahzab.json"
+        },
+        {
+          "file": "quran/saba.json"
+        },
+        {
+          "file": "quran/fatir.json"
+        },
+        {
+          "file": "quran/ya-sin.json"
+        },
+        {
+          "file": "quran/as-saffat.json"
+        },
+        {
+          "file": "quran/sad.json"
+        },
+        {
+          "file": "quran/az-zumar.json"
+        },
+        {
+          "file": "quran/ghafir.json"
+        },
+        {
+          "file": "quran/fussilat.json"
+        },
+        {
+          "file": "quran/ash-shura.json"
+        },
+        {
+          "file": "quran/az-zukhruf.json"
+        },
+        {
+          "file": "quran/ad-dukhan.json"
+        },
+        {
+          "file": "quran/al-jathiyah.json"
+        },
+        {
+          "file": "quran/al-ahqaf.json"
+        },
+        {
+          "file": "quran/muhammad.json"
+        },
+        {
+          "file": "quran/al-fath.json"
+        },
+        {
+          "file": "quran/al-hujurat.json"
+        },
+        {
+          "file": "quran/qaf.json"
+        },
+        {
+          "file": "quran/adh-dhariyat.json"
+        },
+        {
+          "file": "quran/at-tur.json"
+        },
+        {
+          "file": "quran/an-najm.json"
+        },
+        {
+          "file": "quran/al-qamar.json"
+        },
+        {
+          "file": "quran/ar-rahman.json"
+        },
+        {
+          "file": "quran/al-waqiah.json"
+        },
+        {
+          "file": "quran/al-hadid.json"
+        },
+        {
+          "file": "quran/al-mujadila.json"
+        },
+        {
+          "file": "quran/al-hashr.json"
+        },
+        {
+          "file": "quran/al-mumtahanah.json"
+        },
+        {
+          "file": "quran/as-saff.json"
+        },
+        {
+          "file": "quran/al-jumuah.json"
+        },
+        {
+          "file": "quran/al-munafiqun.json"
+        },
+        {
+          "file": "quran/at-taghabun.json"
+        },
+        {
+          "file": "quran/at-talaq.json"
+        },
+        {
+          "file": "quran/at-tahrim.json"
+        },
+        {
+          "file": "quran/al-mulk.json"
+        },
+        {
+          "file": "quran/al-qalam.json"
+        },
+        {
+          "file": "quran/al-haqqah.json"
+        },
+        {
+          "file": "quran/al-maarij.json"
+        },
+        {
+          "file": "quran/nuh.json"
+        },
+        {
+          "file": "quran/al-jinn.json"
+        },
+        {
+          "file": "quran/al-muzzammil.json"
+        },
+        {
+          "file": "quran/al-muddaththir.json"
+        },
+        {
+          "file": "quran/al-qiyamah.json"
+        },
+        {
+          "file": "quran/al-insan.json"
+        },
+        {
+          "file": "quran/al-mursalat.json"
+        },
+        {
+          "file": "quran/an-naba.json"
+        },
+        {
+          "file": "quran/an-naziat.json"
+        },
+        {
+          "file": "quran/abasa.json"
+        },
+        {
+          "file": "quran/at-takwir.json"
+        },
+        {
+          "file": "quran/al-infitar.json"
+        },
+        {
+          "file": "quran/al-mutaffifin.json"
+        },
+        {
+          "file": "quran/al-inshiqaq.json"
+        },
+        {
+          "file": "quran/al-buruj.json"
+        },
+        {
+          "file": "quran/at-tariq.json"
+        },
+        {
+          "file": "quran/al-ala.json"
+        },
+        {
+          "file": "quran/al-ghashiyah.json"
+        },
+        {
+          "file": "quran/al-fajr.json"
+        },
+        {
+          "file": "quran/al-balad.json"
+        },
+        {
+          "file": "quran/ash-shams.json"
+        },
+        {
+          "file": "quran/al-layl.json"
+        },
+        {
+          "file": "quran/ad-duhaa.json"
+        },
+        {
+          "file": "quran/ash-sharh.json"
+        },
+        {
+          "file": "quran/at-tin.json"
+        },
+        {
+          "file": "quran/al-alaq.json"
+        },
+        {
+          "file": "quran/al-qadr.json"
+        },
+        {
+          "file": "quran/al-bayyinah.json"
+        },
+        {
+          "file": "quran/az-zalzalah.json"
+        },
+        {
+          "file": "quran/al-adiyat.json"
+        },
+        {
+          "file": "quran/al-qariah.json"
+        },
+        {
+          "file": "quran/at-takathur.json"
+        },
+        {
+          "file": "quran/al-asr.json"
+        },
+        {
+          "file": "quran/al-humazah.json"
+        },
+        {
+          "file": "quran/al-fil.json"
+        },
+        {
+          "file": "quran/quraysh.json"
+        },
+        {
+          "file": "quran/al-maun.json"
+        },
+        {
+          "file": "quran/al-kawthar.json"
+        },
+        {
+          "file": "quran/al-kafirun.json"
+        },
+        {
+          "file": "quran/an-nasr.json"
+        },
+        {
+          "file": "quran/al-masad.json"
+        },
+        {
+          "file": "quran/al-ikhlas.json"
+        },
+        {
+          "file": "quran/al-falaq.json"
+        },
+        {
+          "file": "quran/an-nas.json"
+        }
+      ]
     }
   ]
 }

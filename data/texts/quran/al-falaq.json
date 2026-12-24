@@ -1,0 +1,49 @@
+{
+  "osis": "S113",
+  "slug": "al-falaq",
+  "title": "Al-Falaq",
+  "abbreviation": "S113",
+  "sortOrder": 113,
+  "verses": [
+    {
+      "osisId": "S113.113.1",
+      "chapter": 113,
+      "number": 1,
+      "original": "قُلۡ أَعُوذُ بِرَبِّ ٱلۡفَلَقِ",
+      "omittedInBase": false,
+      "translation": "Say, “I take refuge with the Lord of Daybreak."
+    },
+    {
+      "osisId": "S113.113.2",
+      "chapter": 113,
+      "number": 2,
+      "original": "مِن شَرِّ مَا خَلَقَ",
+      "omittedInBase": false,
+      "translation": "From the evil of what He created."
+    },
+    {
+      "osisId": "S113.113.3",
+      "chapter": 113,
+      "number": 3,
+      "original": "وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ",
+      "omittedInBase": false,
+      "translation": "And from the evil of the darkness as it gathers."
+    },
+    {
+      "osisId": "S113.113.4",
+      "chapter": 113,
+      "number": 4,
+      "original": "وَمِن شَرِّ ٱلنَّفَّٰثَٰتِ فِی ٱلۡعُقَدِ",
+      "omittedInBase": false,
+      "translation": "And from the evil of those who practice sorcery."
+    },
+    {
+      "osisId": "S113.113.5",
+      "chapter": 113,
+      "number": 5,
+      "original": "وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ",
+      "omittedInBase": false,
+      "translation": "And from the evil of an envious when he envies.”"
+    }
+  ]
+}

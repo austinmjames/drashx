@@ -1,0 +1,889 @@
+{
+  "osis": "S018",
+  "slug": "al-kahf",
+  "title": "Al-Kahf",
+  "abbreviation": "S018",
+  "sortOrder": 18,
+  "verses": [
+    {
+      "osisId": "S018.18.1",
+      "chapter": 18,
+      "number": 1,
+      "original": "ٱلۡحَمۡدُ لِلَّهِ ٱلَّذِیٓ أَنزَلَ عَلَىٰ عَبۡدِهِ ٱلۡكِتَٰبَ وَلَمۡ يَجۡعَل لَّهُۥ عِوَجَاۜ",
+      "omittedInBase": false,
+      "translation": "Praise be to Allah, who revealed the Book to His servant, and allowed in it no distortion."
+    },
+    {
+      "osisId": "S018.18.2",
+      "chapter": 18,
+      "number": 2,
+      "original": "قَيِّمًۭا لِّيُنذِرَ بَأۡسًۭا شَدِيدًۭا مِّن لَّدُنۡهُ وَيُبَشِّرَ ٱلۡمُؤۡمِنِينَ ٱلَّذِينَ يَعۡمَلُونَ ٱلصَّٰلِحَٰتِ أَنَّ لَهُمۡ أَجۡرًا حَسَنًۭا",
+      "omittedInBase": false,
+      "translation": "Valuable—to warn of severe punishment from Himself; and to deliver good news to the believers who do righteous deeds, that they will have an excellent reward."
+    },
+    {
+      "osisId": "S018.18.3",
+      "chapter": 18,
+      "number": 3,
+      "original": "مَّٰكِثِينَ فِيهِ أَبَدًۭا",
+      "omittedInBase": false,
+      "translation": "In which they will abide forever."
+    },
+    {
+      "osisId": "S018.18.4",
+      "chapter": 18,
+      "number": 4,
+      "original": "وَيُنذِرَ ٱلَّذِينَ قَالُوا۟ ٱتَّخَذَ ٱللَّهُ وَلَدًۭا",
+      "omittedInBase": false,
+      "translation": "And to warn those who say, “Allah has begotten a son.”"
+    },
+    {
+      "osisId": "S018.18.5",
+      "chapter": 18,
+      "number": 5,
+      "original": "مَّا لَهُم بِهِۦ مِنۡ عِلۡمٍۢ وَلَا لِٴَابَآئِهِمۡۚ كَبُرَتۡ كَلِمَةًۭ تَخۡرُجُ مِنۡ أَفۡوَٰهِهِمۡۚ إِن يَقُولُونَ إِلَّا كَذِبًۭا",
+      "omittedInBase": false,
+      "translation": "They have no knowledge of this, nor did their forefathers. Grave is the word that comes out of their mouths. They say nothing but a lie."
+    },
+    {
+      "osisId": "S018.18.6",
+      "chapter": 18,
+      "number": 6,
+      "original": "فَلَعَلَّكَ بَٰخِعٌۭ نَّفۡسَكَ عَلَىٰۤ ءَاثَٰرِهِمۡ إِن لَّمۡ يُؤۡمِنُوا۟ بِهَٰذَا ٱلۡحَدِيثِ أَسَفًا",
+      "omittedInBase": false,
+      "translation": "Perhaps you may destroy yourself with grief, chasing after them, if they do not believe in this information."
+    },
+    {
+      "osisId": "S018.18.7",
+      "chapter": 18,
+      "number": 7,
+      "original": "إِنَّا جَعَلۡنَا مَا عَلَى ٱلۡأَرۡضِ زِينَةًۭ لَّهَا لِنَبۡلُوَهُمۡ أَيُّهُمۡ أَحۡسَنُ عَمَلًۭا",
+      "omittedInBase": false,
+      "translation": "We made what is upon the earth an ornament for it, to test them as to which of them is best in conduct."
+    },
+    {
+      "osisId": "S018.18.8",
+      "chapter": 18,
+      "number": 8,
+      "original": "وَإِنَّا لَجَٰعِلُونَ مَا عَلَيۡهَا صَعِيدًۭا جُرُزًا",
+      "omittedInBase": false,
+      "translation": "And We will turn what is on it into barren waste."
+    },
+    {
+      "osisId": "S018.18.9",
+      "chapter": 18,
+      "number": 9,
+      "original": "أَمۡ حَسِبۡتَ أَنَّ أَصۡحَٰبَ ٱلۡكَهۡفِ وَٱلرَّقِيمِ كَانُوا۟ مِنۡ ءَايَٰتِنَا عَجَبًا",
+      "omittedInBase": false,
+      "translation": "Did you know that the People of the Cave and the Inscription were of Our wondrous signs?"
+    },
+    {
+      "osisId": "S018.18.10",
+      "chapter": 18,
+      "number": 10,
+      "original": "إِذۡ أَوَى ٱلۡفِتۡيَةُ إِلَى ٱلۡكَهۡفِ فَقَالُوا۟ رَبَّنَآ ءَاتِنَا مِن لَّدُنكَ رَحۡمَةًۭ وَهَيِّئۡ لَنَا مِنۡ أَمۡرِنَا رَشَدًۭا",
+      "omittedInBase": false,
+      "translation": "When the youths took shelter in the cave, they said, “Our Lord, give us mercy from Yourself, and bless our affair with guidance.”"
+    },
+    {
+      "osisId": "S018.18.11",
+      "chapter": 18,
+      "number": 11,
+      "original": "فَضَرَبۡنَا عَلَىٰۤ ءَاذَانِهِمۡ فِی ٱلۡكَهۡفِ سِنِينَ عَدَدًۭا",
+      "omittedInBase": false,
+      "translation": "Then We sealed their ears in the cave for a number of years."
+    },
+    {
+      "osisId": "S018.18.12",
+      "chapter": 18,
+      "number": 12,
+      "original": "ثُمَّ بَعَثۡنَٰهُمۡ لِنَعۡلَمَ أَىُّ ٱلۡحِزۡبَيۡنِ أَحۡصَىٰ لِمَا لَبِثُوٓا۟ أَمَدًۭا",
+      "omittedInBase": false,
+      "translation": "Then We awakened them to know which of the two groups could better calculate the length of their stay."
+    },
+    {
+      "osisId": "S018.18.13",
+      "chapter": 18,
+      "number": 13,
+      "original": "نَّحۡنُ نَقُصُّ عَلَيۡكَ نَبَأَهُم بِٱلۡحَقِّۚ إِنَّهُمۡ فِتۡيَةٌ ءَامَنُوا۟ بِرَبِّهِمۡ وَزِدۡنَٰهُمۡ هُدًۭى",
+      "omittedInBase": false,
+      "translation": "We relate to you their story in truth. They were youths who believed in their Lord, and We increased them in guidance."
+    },
+    {
+      "osisId": "S018.18.14",
+      "chapter": 18,
+      "number": 14,
+      "original": "وَرَبَطۡنَا عَلَىٰ قُلُوبِهِمۡ إِذۡ قَامُوا۟ فَقَالُوا۟ رَبُّنَا رَبُّ ٱلسَّمَٰوَٰتِ وَٱلۡأَرۡضِ لَن نَّدۡعُوَا۟ مِن دُونِهِۦٓ إِلَٰهًۭا لَّقَدۡ قُلۡنَآ إِذًۭا شَطَطًا",
+      "omittedInBase": false,
+      "translation": "And We strengthened their hearts, when they stood up and said, “Our Lord is the Lord of the heavens and the earth; we will not call on any god besides Him, for then we would have spoken an outrage.”"
+    },
+    {
+      "osisId": "S018.18.15",
+      "chapter": 18,
+      "number": 15,
+      "original": "هَٰٓؤُلَآءِ قَوۡمُنَا ٱتَّخَذُوا۟ مِن دُونِهِۦٓ ءَالِهَةًۭۖ لَّوۡلَا يَأۡتُونَ عَلَيۡهِم بِسُلۡطَٰنٍۭ بَيِّنٍۢۖ فَمَنۡ أَظۡلَمُ مِمَّنِ ٱفۡتَرَىٰ عَلَى ٱللَّهِ كَذِبًۭا",
+      "omittedInBase": false,
+      "translation": "“These people, our people, have taken to themselves gods other than Him. Why do they not bring a clear proof concerning them? Who, then, does greater wrong than he who invents lies and attributes them to Allah?”"
+    },
+    {
+      "osisId": "S018.18.16",
+      "chapter": 18,
+      "number": 16,
+      "original": "وَإِذِ ٱعۡتَزَلۡتُمُوهُمۡ وَمَا يَعۡبُدُونَ إِلَّا ٱللَّهَ فَأۡوُۥٓا۟ إِلَى ٱلۡكَهۡفِ يَنشُرۡ لَكُمۡ رَبُّكُم مِّن رَّحۡمَتِهِۦ وَيُهَيِّئۡ لَكُم مِّنۡ أَمۡرِكُم مِّرۡفَقًۭا",
+      "omittedInBase": false,
+      "translation": "“Now that you have withdrawn from them, and from what they worship besides Allah, take shelter in the cave. And your Lord will unfold His mercy for you, and will set your affair towards ease.”"
+    },
+    {
+      "osisId": "S018.18.17",
+      "chapter": 18,
+      "number": 17,
+      "original": "وَتَرَى ٱلشَّمۡسَ إِذَا طَلَعَت تَّزَٰوَرُ عَن كَهۡفِهِمۡ ذَاتَ ٱلۡيَمِينِۖ وَإِذَا غَرَبَت تَّقۡرِضُهُمۡ ذَاتَ ٱلشِّمَالِ وَهُمۡ فِی فَجۡوَةٍۢ مِّنۡهُۚ ذَٰلِكَ مِنۡ ءَايَٰتِ ٱللَّهِۗ مَن يَهۡدِ ٱللَّهُ فَهُوَ ٱلۡمُهۡتَدِۖ وَمَن يُضۡلِلۡ فَلَن تَجِدَ لَهُۥ وَلِيًّۭا مُّرۡشِدًۭا",
+      "omittedInBase": false,
+      "translation": "You would have seen the sun, when it rose, veering away from their cave towards the right, and when it sets, moving away from them to the left, as they lay in the midst of the cave. That was one of Allah’s wonders. He whom Allah guides is truly guided; but he whom He misguides, for him you will find no directing friend."
+    },
+    {
+      "osisId": "S018.18.18",
+      "chapter": 18,
+      "number": 18,
+      "original": "وَتَحۡسَبُهُمۡ أَيۡقَاظًۭا وَهُمۡ رُقُودٌۭۚ وَنُقَلِّبُهُمۡ ذَاتَ ٱلۡيَمِينِ وَذَاتَ ٱلشِّمَالِۚ وَكَلۡبُهُم بَٰسِطٌۭ ذِرَاعَيۡهِ بِٱلۡوَصِيدِۚ لَوِ ٱطَّلَعۡتَ عَلَيۡهِمۡ لَوَلَّيۡتَ مِنۡهُمۡ فِرَارًۭا وَلَمُلِئۡتَ مِنۡهُمۡ رُعۡبًۭا",
+      "omittedInBase": false,
+      "translation": "You would think them awake, although they were asleep. And We turned them over to the right, and to the left, with their dog stretching its paws across the threshold. Had you looked at them, you would have turned away from them in flight, and been filled with fear of them."
+    },
+    {
+      "osisId": "S018.18.19",
+      "chapter": 18,
+      "number": 19,
+      "original": "وَكَذَٰلِكَ بَعَثۡنَٰهُمۡ لِيَتَسَآءَلُوا۟ بَيۡنَهُمۡۚ قَالَ قَآئِلٌۭ مِّنۡهُمۡ كَمۡ لَبِثۡتُمۡۖ قَالُوا۟ لَبِثۡنَا يَوۡمًا أَوۡ بَعۡضَ يَوۡمٍۢۚ قَالُوا۟ رَبُّكُمۡ أَعۡلَمُ بِمَا لَبِثۡتُمۡ فَٱبۡعَثُوٓا۟ أَحَدَكُم بِوَرِقِكُمۡ هَٰذِهِۦٓ إِلَى ٱلۡمَدِينَةِ فَلۡيَنظُرۡ أَيُّهَآ أَزۡكَىٰ طَعَامًۭا فَلۡيَأۡتِكُم بِرِزۡقٍۢ مِّنۡهُ وَلۡيَتَلَطَّفۡ وَلَا يُشۡعِرَنَّ بِكُمۡ أَحَدًا",
+      "omittedInBase": false,
+      "translation": "Even so, We awakened them, so that they may ask one another. A speaker among them said, “How long have you stayed?” They said, “We have stayed a day, or part of a day.” They said, “Your Lord knows best how long you have stayed.” “Send one of you to the city, with this money of yours, and let him see which food is most suitable, and let him bring you some provision thereof. And let him be gentle, and let no one become aware of you.”"
+    },
+    {
+      "osisId": "S018.18.20",
+      "chapter": 18,
+      "number": 20,
+      "original": "إِنَّهُمۡ إِن يَظۡهَرُوا۟ عَلَيۡكُمۡ يَرۡجُمُوكُمۡ أَوۡ يُعِيدُوكُمۡ فِی مِلَّتِهِمۡ وَلَن تُفۡلِحُوٓا۟ إِذًا أَبَدًۭا",
+      "omittedInBase": false,
+      "translation": "“If they discover you, they will stone you, or force you back into their religion; then you will never be saved.”"
+    },
+    {
+      "osisId": "S018.18.21",
+      "chapter": 18,
+      "number": 21,
+      "original": "وَكَذَٰلِكَ أَعۡثَرۡنَا عَلَيۡهِمۡ لِيَعۡلَمُوٓا۟ أَنَّ وَعۡدَ ٱللَّهِ حَقٌّۭ وَأَنَّ ٱلسَّاعَةَ لَا رَيۡبَ فِيهَآ إِذۡ يَتَنَٰزَعُونَ بَيۡنَهُمۡ أَمۡرَهُمۡۖ فَقَالُوا۟ ٱبۡنُوا۟ عَلَيۡهِم بُنۡيَٰنًۭا رَّبُّهُمۡ أَعۡلَمُ بِهِمۡۚ قَالَ ٱلَّذِينَ غَلَبُوا۟ عَلَىٰۤ أَمۡرِهِمۡ لَنَتَّخِذَنَّ عَلَيۡهِم مَّسۡجِدًۭا",
+      "omittedInBase": false,
+      "translation": "So it was, that We caused them to be discovered, that they would know that the promise of Allah is true, and that of the Hour there is no doubt. As they were disputing their case among themselves, they said, “Build over them a building.” Their Lord knows best about them. Those who prevailed over their case said, “We will set up over them a place of worship.”"
+    },
+    {
+      "osisId": "S018.18.22",
+      "chapter": 18,
+      "number": 22,
+      "original": "سَيَقُولُونَ ثَلَٰثَةٌۭ رَّابِعُهُمۡ كَلۡبُهُمۡ وَيَقُولُونَ خَمۡسَةٌۭ سَادِسُهُمۡ كَلۡبُهُمۡ رَجۡمًۢا بِٱلۡغَيۡبِۖ وَيَقُولُونَ سَبۡعَةٌۭ وَثَامِنُهُمۡ كَلۡبُهُمۡۚ قُل رَّبِّیٓ أَعۡلَمُ بِعِدَّتِهِم مَّا يَعۡلَمُهُمۡ إِلَّا قَلِيلٌۭۗ فَلَا تُمَارِ فِيهِمۡ إِلَّا مِرَآءًۭ ظَٰهِرًۭا وَلَا تَسۡتَفۡتِ فِيهِم مِّنۡهُمۡ أَحَدًۭا",
+      "omittedInBase": false,
+      "translation": "They will say, “Three, and their fourth being their dog.” And they will say, “Five, and their sixth being their dog,” guessing at the unknown. And they will say, “Seven, and their eighth being their dog.” Say, “My Lord knows best their number.” None knows them except a few. So do not argue concerning them except with an obvious argument, and do not consult any of them about them."
+    },
+    {
+      "osisId": "S018.18.23",
+      "chapter": 18,
+      "number": 23,
+      "original": "وَلَا تَقُولَنَّ لِشَا۟ىۡءٍ إِنِّی فَاعِلٌۭ ذَٰلِكَ غَدًا",
+      "omittedInBase": false,
+      "translation": "And never say about anything, “I will do that tomorrow.”"
+    },
+    {
+      "osisId": "S018.18.24",
+      "chapter": 18,
+      "number": 24,
+      "original": "إِلَّآ أَن يَشَآءَ ٱللَّهُۚ وَٱذۡكُر رَّبَّكَ إِذَا نَسِيتَۚ وَقُلۡ عَسَىٰۤ أَن يَهۡدِيَنِ رَبِّی لِأَقۡرَبَ مِنۡ هَٰذَا رَشَدًۭا",
+      "omittedInBase": false,
+      "translation": "Without saying, “If Allah wills.” And remember your Lord if you forget, and say, “Perhaps my Lord will guide me to nearer than this in integrity.”"
+    },
+    {
+      "osisId": "S018.18.25",
+      "chapter": 18,
+      "number": 25,
+      "original": "وَلَبِثُوا۟ فِی كَهۡفِهِمۡ ثَلَٰثَ مِا۟ئَةٍۢ سِنِينَ وَٱزۡدَادُوا۟ تِسۡعًۭا",
+      "omittedInBase": false,
+      "translation": "And they stayed in their cave for three hundred years, adding nine."
+    },
+    {
+      "osisId": "S018.18.26",
+      "chapter": 18,
+      "number": 26,
+      "original": "قُلِ ٱللَّهُ أَعۡلَمُ بِمَا لَبِثُوا۟ۖ لَهُۥ غَيۡبُ ٱلسَّمَٰوَٰتِ وَٱلۡأَرۡضِۖ أَبۡصِرۡ بِهِۦ وَأَسۡمِعۡۖ مَا لَهُم مِّن دُونِهِۦ مِن وَلِیٍّ وَلَا يُشۡرِكُ فِی حُكۡمِهِۦٓ أَحَدًۭا",
+      "omittedInBase": false,
+      "translation": "Say, “Allah knows best how long they stayed.” His is the mystery of the heavens and the earth. By Him you see and hear. They have no guardian apart from Him, and He shares His sovereignty with no one."
+    },
+    {
+      "osisId": "S018.18.27",
+      "chapter": 18,
+      "number": 27,
+      "original": "وَٱتۡلُ مَآ أُوحِیَ إِلَيۡكَ مِن كِتَابِ رَبِّكَۖ لَا مُبَدِّلَ لِكَلِمَٰتِهِۦ وَلَن تَجِدَ مِن دُونِهِۦ مُلۡتَحَدًۭا",
+      "omittedInBase": false,
+      "translation": "And recite what was revealed to you from the Book of your Lord. There is no changing His words, and you will find no refuge except in Him."
+    },
+    {
+      "osisId": "S018.18.28",
+      "chapter": 18,
+      "number": 28,
+      "original": "وَٱصۡبِرۡ نَفۡسَكَ مَعَ ٱلَّذِينَ يَدۡعُونَ رَبَّهُم بِٱلۡغَدَوٰةِ وَٱلۡعَشِیِّ يُرِيدُونَ وَجۡهَهُۥ وَلَا تَعۡدُ عَيۡنَاكَ عَنۡهُمۡ تُرِيدُ زِينَةَ ٱلۡحَيَوٰةِ ٱلدُّنۡيَاۖ وَلَا تُطِعۡ مَنۡ أَغۡفَلۡنَا قَلۡبَهُۥ عَن ذِكۡرِنَا وَٱتَّبَعَ هَوَىٰهُ وَكَانَ أَمۡرُهُۥ فُرُطًۭا",
+      "omittedInBase": false,
+      "translation": "And content yourself with those who pray to their Lord morning and evening, desiring His Presence. And do not turn your eyes away from them, desiring the glitter of this world. And do not obey him whose heart We have made heedless of Our remembrance—so he follows his own desires—and his priorities are confused."
+    },
+    {
+      "osisId": "S018.18.29",
+      "chapter": 18,
+      "number": 29,
+      "original": "وَقُلِ ٱلۡحَقُّ مِن رَّبِّكُمۡۖ فَمَن شَآءَ فَلۡيُؤۡمِن وَمَن شَآءَ فَلۡيَكۡفُرۡۚ إِنَّآ أَعۡتَدۡنَا لِلظَّٰلِمِينَ نَارًا أَحَاطَ بِهِمۡ سُرَادِقُهَاۖ وَإِن يَسۡتَغِيثُوا۟ يُغَاثُوا۟ بِمَآءٍۢ كَٱلۡمُهۡلِ يَشۡوِی ٱلۡوُجُوهَۚ بِئۡسَ ٱلشَّرَابُ وَسَآءَتۡ مُرۡتَفَقًا",
+      "omittedInBase": false,
+      "translation": "And say, “The truth is from your Lord. Whoever wills—let him believe. And whoever wills—let him disbelieve.” We have prepared for the unjust a Fire, whose curtains will hem them in. And when they cry for relief, they will be relieved with water like molten brass, which scalds the faces. What a miserable drink, and what a terrible place."
+    },
+    {
+      "osisId": "S018.18.30",
+      "chapter": 18,
+      "number": 30,
+      "original": "إِنَّ ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ إِنَّا لَا نُضِيعُ أَجۡرَ مَنۡ أَحۡسَنَ عَمَلًا",
+      "omittedInBase": false,
+      "translation": "As for those who believe and lead a righteous life—We will not waste the reward of those who work righteousness."
+    },
+    {
+      "osisId": "S018.18.31",
+      "chapter": 18,
+      "number": 31,
+      "original": "أُو۟لَٰٓئِكَ لَهُمۡ جَنَّٰتُ عَدۡنٍۢ تَجۡرِی مِن تَحۡتِهِمُ ٱلۡأَنۡهَٰرُ يُحَلَّوۡنَ فِيهَا مِنۡ أَسَاوِرَ مِن ذَهَبٍۢ وَيَلۡبَسُونَ ثِيَابًا خُضۡرًۭا مِّن سُندُسٍۢ وَإِسۡتَبۡرَقٍۢ مُّتَّكِـِٔينَ فِيهَا عَلَى ٱلۡأَرَآئِكِۚ نِعۡمَ ٱلثَّوَابُ وَحَسُنَتۡ مُرۡتَفَقًۭا",
+      "omittedInBase": false,
+      "translation": "These will have the Gardens of Eden, beneath which rivers flow. Reclining on comfortable furnishings, they will be adorned with bracelets of gold, and will wear green garments of silk and brocade. What a wonderful reward, and what an excellent resting-place."
+    },
+    {
+      "osisId": "S018.18.32",
+      "chapter": 18,
+      "number": 32,
+      "original": "وَٱضۡرِبۡ لَهُم مَّثَلًۭا رَّجُلَيۡنِ جَعَلۡنَا لِأَحَدِهِمَا جَنَّتَيۡنِ مِنۡ أَعۡنَٰبٍۢ وَحَفَفۡنَٰهُمَا بِنَخۡلٍۢ وَجَعَلۡنَا بَيۡنَهُمَا زَرۡعًۭا",
+      "omittedInBase": false,
+      "translation": "And cite for them the parable of two men. To one of them We gave two gardens of vine, and We surrounded them with palm-trees, and We placed between them crops."
+    },
+    {
+      "osisId": "S018.18.33",
+      "chapter": 18,
+      "number": 33,
+      "original": "كِلۡتَا ٱلۡجَنَّتَيۡنِ ءَاتَتۡ أُكُلَهَا وَلَمۡ تَظۡلِم مِّنۡهُ شَيۡـًۭٔاۚ وَفَجَّرۡنَا خِلَٰلَهُمَا نَهَرًۭا",
+      "omittedInBase": false,
+      "translation": "Both gardens produced their harvest in full, and suffered no loss. And We made a river flow through them."
+    },
+    {
+      "osisId": "S018.18.34",
+      "chapter": 18,
+      "number": 34,
+      "original": "وَكَانَ لَهُۥ ثَمَرٌۭ فَقَالَ لِصَٰحِبِهِۦ وَهُوَ يُحَاوِرُهُۥٓ أَنَا۠ أَكۡثَرُ مِنكَ مَالًۭا وَأَعَزُّ نَفَرًۭا",
+      "omittedInBase": false,
+      "translation": "And thus he had abundant fruits. He said to his friend, as he conversed with him, “I am wealthier than you, and greater in manpower.”"
+    },
+    {
+      "osisId": "S018.18.35",
+      "chapter": 18,
+      "number": 35,
+      "original": "وَدَخَلَ جَنَّتَهُۥ وَهُوَ ظَالِمٌۭ لِّنَفۡسِهِۦ قَالَ مَآ أَظُنُّ أَن تَبِيدَ هَٰذِهِۦٓ أَبَدًۭا",
+      "omittedInBase": false,
+      "translation": "And he entered his garden, wronging himself. He said, “I do not think this will ever perish.”"
+    },
+    {
+      "osisId": "S018.18.36",
+      "chapter": 18,
+      "number": 36,
+      "original": "وَمَآ أَظُنُّ ٱلسَّاعَةَ قَآئِمَةًۭ وَلَىِٕن رُّدِدتُّ إِلَىٰ رَبِّی لَأَجِدَنَّ خَيۡرًۭا مِّنۡهَا مُنقَلَبًۭا",
+      "omittedInBase": false,
+      "translation": "“And I do not think the Hour is coming. And even if I am returned to my Lord, I will find something better than this in return.”"
+    },
+    {
+      "osisId": "S018.18.37",
+      "chapter": 18,
+      "number": 37,
+      "original": "قَالَ لَهُۥ صَاحِبُهُۥ وَهُوَ يُحَاوِرُهُۥٓ أَكَفَرۡتَ بِٱلَّذِی خَلَقَكَ مِن تُرَابٍۢ ثُمَّ مِن نُّطۡفَةٍۢ ثُمَّ سَوَّىٰكَ رَجُلًۭا",
+      "omittedInBase": false,
+      "translation": "His friend said to him, as he conversed with him, “Are you being ungrateful to Him who created you from dust, then from a sperm-drop, then evolved you into a man?"
+    },
+    {
+      "osisId": "S018.18.38",
+      "chapter": 18,
+      "number": 38,
+      "original": "لَّٰكِنَّا۠ هُوَ ٱللَّهُ رَبِّی وَلَآ أُشۡرِكُ بِرَبِّیٓ أَحَدًۭا",
+      "omittedInBase": false,
+      "translation": "But as for me, He is Allah, my Lord, and I never associate with my Lord anyone."
+    },
+    {
+      "osisId": "S018.18.39",
+      "chapter": 18,
+      "number": 39,
+      "original": "وَلَوۡلَآ إِذۡ دَخَلۡتَ جَنَّتَكَ قُلۡتَ مَا شَآءَ ٱللَّهُ لَا قُوَّةَ إِلَّا بِٱللَّهِۚ إِن تَرَنِ أَنَا۠ أَقَلَّ مِنكَ مَالًۭا وَوَلَدًۭا",
+      "omittedInBase": false,
+      "translation": "When you entered your garden, why did you not say, ‘As Allah wills; there is no power except through Allah’? Although you see me inferior to you in wealth and children."
+    },
+    {
+      "osisId": "S018.18.40",
+      "chapter": 18,
+      "number": 40,
+      "original": "فَعَسَىٰ رَبِّیٓ أَن يُؤۡتِيَنِ خَيۡرًۭا مِّن جَنَّتِكَ وَيُرۡسِلَ عَلَيۡهَا حُسۡبَانًۭا مِّنَ ٱلسَّمَآءِ فَتُصۡبِحَ صَعِيدًۭا زَلَقًا",
+      "omittedInBase": false,
+      "translation": "Perhaps my Lord will give me something better than your garden, and release upon it thunderbolts from the sky, so it becomes barren waste."
+    },
+    {
+      "osisId": "S018.18.41",
+      "chapter": 18,
+      "number": 41,
+      "original": "أَوۡ يُصۡبِحَ مَآؤُهَا غَوۡرًۭا فَلَن تَسۡتَطِيعَ لَهُۥ طَلَبًۭا",
+      "omittedInBase": false,
+      "translation": "Or its water will sink into the ground, and you will be unable to draw it.”"
+    },
+    {
+      "osisId": "S018.18.42",
+      "chapter": 18,
+      "number": 42,
+      "original": "وَأُحِيطَ بِثَمَرِهِۦ فَأَصۡبَحَ يُقَلِّبُ كَفَّيۡهِ عَلَىٰ مَآ أَنفَقَ فِيهَا وَهِیَ خَاوِيَةٌ عَلَىٰ عُرُوشِهَا وَيَقُولُ يَٰلَيۡتَنِی لَمۡ أُشۡرِكۡ بِرَبِّیٓ أَحَدًۭا",
+      "omittedInBase": false,
+      "translation": "And ruin closed in on his crops, and so he began wringing his hands over what he had invested in it, as it lay fallen upon its trellises. And he was saying, “I wish I never associated anyone with my Lord.”"
+    },
+    {
+      "osisId": "S018.18.43",
+      "chapter": 18,
+      "number": 43,
+      "original": "وَلَمۡ تَكُن لَّهُۥ فِئَةٌۭ يَنصُرُونَهُۥ مِن دُونِ ٱللَّهِ وَمَا كَانَ مُنتَصِرًا",
+      "omittedInBase": false,
+      "translation": "He had no faction to help him besides Allah, and he was helpless."
+    },
+    {
+      "osisId": "S018.18.44",
+      "chapter": 18,
+      "number": 44,
+      "original": "هُنَالِكَ ٱلۡوَلَٰيَةُ لِلَّهِ ٱلۡحَقِّۚ هُوَ خَيۡرٌۭ ثَوَابًۭا وَخَيۡرٌ عُقۡبًۭا",
+      "omittedInBase": false,
+      "translation": "That is because authority belongs to Allah, the True. He is Best in rewarding, and Best in requiting."
+    },
+    {
+      "osisId": "S018.18.45",
+      "chapter": 18,
+      "number": 45,
+      "original": "وَٱضۡرِبۡ لَهُم مَّثَلَ ٱلۡحَيَوٰةِ ٱلدُّنۡيَا كَمَآءٍ أَنزَلۡنَٰهُ مِنَ ٱلسَّمَآءِ فَٱخۡتَلَطَ بِهِۦ نَبَاتُ ٱلۡأَرۡضِ فَأَصۡبَحَ هَشِيمًۭا تَذۡرُوهُ ٱلرِّيَٰحُۗ وَكَانَ ٱللَّهُ عَلَىٰ كُلِّ شَىۡءٍۢ مُّقۡتَدِرًا",
+      "omittedInBase": false,
+      "translation": "And cite for them the parable of the present life: it is like water that We send down from the sky; the plants of the earth absorb it; but then it becomes debris, scattered by the wind. Allah has absolute power over everything."
+    },
+    {
+      "osisId": "S018.18.46",
+      "chapter": 18,
+      "number": 46,
+      "original": "ٱلۡمَالُ وَٱلۡبَنُونَ زِينَةُ ٱلۡحَيَوٰةِ ٱلدُّنۡيَاۖ وَٱلۡبَٰقِيَٰتُ ٱلصَّٰلِحَٰتُ خَيۡرٌ عِندَ رَبِّكَ ثَوَابًۭا وَخَيۡرٌ أَمَلًۭا",
+      "omittedInBase": false,
+      "translation": "Wealth and children are the adornments of the present life. But the things that last, the virtuous deeds, are better with your Lord for reward, and better for hope."
+    },
+    {
+      "osisId": "S018.18.47",
+      "chapter": 18,
+      "number": 47,
+      "original": "وَيَوۡمَ نُسَيِّرُ ٱلۡجِبَالَ وَتَرَى ٱلۡأَرۡضَ بَارِزَةًۭ وَحَشَرۡنَٰهُمۡ فَلَمۡ نُغَادِرۡ مِنۡهُمۡ أَحَدًۭا",
+      "omittedInBase": false,
+      "translation": "On the Day when We set the mountains in motion; and you see the earth emerging; and We gather them together, and leave none of them behind."
+    },
+    {
+      "osisId": "S018.18.48",
+      "chapter": 18,
+      "number": 48,
+      "original": "وَعُرِضُوا۟ عَلَىٰ رَبِّكَ صَفًّۭا لَّقَدۡ جِئۡتُمُونَا كَمَا خَلَقۡنَٰكُمۡ أَوَّلَ مَرَّةٍۭۚ بَلۡ زَعَمۡتُمۡ أَلَّن نَّجۡعَلَ لَكُم مَّوۡعِدًۭا",
+      "omittedInBase": false,
+      "translation": "They will be presented before your Lord in a row. “You have come to Us as We created you the first time. Although you claimed We would not set a meeting for you.”"
+    },
+    {
+      "osisId": "S018.18.49",
+      "chapter": 18,
+      "number": 49,
+      "original": "وَوُضِعَ ٱلۡكِتَٰبُ فَتَرَى ٱلۡمُجۡرِمِينَ مُشۡفِقِينَ مِمَّا فِيهِ وَيَقُولُونَ يَٰوَيۡلَتَنَا مَالِ هَٰذَا ٱلۡكِتَٰبِ لَا يُغَادِرُ صَغِيرَةًۭ وَلَا كَبِيرَةً إِلَّآ أَحۡصَىٰهَاۚ وَوَجَدُوا۟ مَا عَمِلُوا۟ حَاضِرًۭاۗ وَلَا يَظۡلِمُ رَبُّكَ أَحَدًۭا",
+      "omittedInBase": false,
+      "translation": "And the book will be placed, and you will see the sinners fearful of its contents. And they will say, “Woe to us! What is with this book that leaves nothing, small or big, but it has enumerated it?” They will find everything they had done present. Your Lord does not wrong anyone."
+    },
+    {
+      "osisId": "S018.18.50",
+      "chapter": 18,
+      "number": 50,
+      "original": "وَإِذۡ قُلۡنَا لِلۡمَلَٰٓئِكَةِ ٱسۡجُدُوا۟ لِٴَادَمَ فَسَجَدُوٓا۟ إِلَّآ إِبۡلِيسَ كَانَ مِنَ ٱلۡجِنِّ فَفَسَقَ عَنۡ أَمۡرِ رَبِّهِۦٓۗ أَفَتَتَّخِذُونَهُۥ وَذُرِّيَّتَهُۥٓ أَوۡلِيَآءَ مِن دُونِی وَهُمۡ لَكُمۡ عَدُوٌّۢۚ بِئۡسَ لِلظَّٰلِمِينَ بَدَلًۭا",
+      "omittedInBase": false,
+      "translation": "We said to the angels, “Bow down to Adam.” So they bowed down, except for Satan. He was of the jinn, and he defied the command of his Lord. Will you take him and his offspring as lords instead of Me, when they are an enemy to you? Evil is the exchange for the wrongdoers."
+    },
+    {
+      "osisId": "S018.18.51",
+      "chapter": 18,
+      "number": 51,
+      "original": "مَّآ أَشۡهَدتُّهُمۡ خَلۡقَ ٱلسَّمَٰوَٰتِ وَٱلۡأَرۡضِ وَلَا خَلۡقَ أَنفُسِهِمۡ وَمَا كُنتُ مُتَّخِذَ ٱلۡمُضِلِّينَ عَضُدًۭا",
+      "omittedInBase": false,
+      "translation": "I did not call them to witness the creation of the heavens and the earth, nor their own creation; and I do not take the misleaders for assistants."
+    },
+    {
+      "osisId": "S018.18.52",
+      "chapter": 18,
+      "number": 52,
+      "original": "وَيَوۡمَ يَقُولُ نَادُوا۟ شُرَكَآءِیَ ٱلَّذِينَ زَعَمۡتُمۡ فَدَعَوۡهُمۡ فَلَمۡ يَسۡتَجِيبُوا۟ لَهُمۡ وَجَعَلۡنَا بَيۡنَهُم مَّوۡبِقًۭا",
+      "omittedInBase": false,
+      "translation": "On the Day when He will say, “Call on My partners whom you have claimed.” They will call on them, but they will not answer them. And We will place between them a barrier."
+    },
+    {
+      "osisId": "S018.18.53",
+      "chapter": 18,
+      "number": 53,
+      "original": "وَرَءَا ٱلۡمُجۡرِمُونَ ٱلنَّارَ فَظَنُّوٓا۟ أَنَّهُم مُّوَاقِعُوهَا وَلَمۡ يَجِدُوا۟ عَنۡهَا مَصۡرِفًۭا",
+      "omittedInBase": false,
+      "translation": "And the sinners will see the Fire, and will realize that they will tumble into it. They will find no deliverance from it."
+    },
+    {
+      "osisId": "S018.18.54",
+      "chapter": 18,
+      "number": 54,
+      "original": "وَلَقَدۡ صَرَّفۡنَا فِی هَٰذَا ٱلۡقُرۡءَانِ لِلنَّاسِ مِن كُلِّ مَثَلٍۢۖ وَكَانَ ٱلۡإِنسَٰنُ أَكۡثَرَ شَىۡءٍۢ جَدَلًۭا",
+      "omittedInBase": false,
+      "translation": "We have elaborated in this Quran for the people every kind of example, but the human being is a most argumentative being."
+    },
+    {
+      "osisId": "S018.18.55",
+      "chapter": 18,
+      "number": 55,
+      "original": "وَمَا مَنَعَ ٱلنَّاسَ أَن يُؤۡمِنُوٓا۟ إِذۡ جَآءَهُمُ ٱلۡهُدَىٰ وَيَسۡتَغۡفِرُوا۟ رَبَّهُمۡ إِلَّآ أَن تَأۡتِيَهُمۡ سُنَّةُ ٱلۡأَوَّلِينَ أَوۡ يَأۡتِيَهُمُ ٱلۡعَذَابُ قُبُلًۭا",
+      "omittedInBase": false,
+      "translation": "What prevented people from accepting faith, when guidance has come to them, and from seeking their Lord’s forgiveness? Unless they are waiting for the precedent of the ancients to befall them, or to have the punishment come upon them face to face."
+    },
+    {
+      "osisId": "S018.18.56",
+      "chapter": 18,
+      "number": 56,
+      "original": "وَمَا نُرۡسِلُ ٱلۡمُرۡسَلِينَ إِلَّا مُبَشِّرِينَ وَمُنذِرِينَۚ وَيُجَٰدِلُ ٱلَّذِينَ كَفَرُوا۟ بِٱلۡبَٰطِلِ لِيُدۡحِضُوا۟ بِهِ ٱلۡحَقَّۖ وَٱتَّخَذُوٓا۟ ءَايَٰتِی وَمَآ أُنذِرُوا۟ هُزُوًۭا",
+      "omittedInBase": false,
+      "translation": "We send the messengers only as deliverers of good news and warners. Those who disbelieve argue with false argument, in order to defeat the truth thereby. They take My Verses, and the warnings, for a joke."
+    },
+    {
+      "osisId": "S018.18.57",
+      "chapter": 18,
+      "number": 57,
+      "original": "وَمَنۡ أَظۡلَمُ مِمَّن ذُكِّرَ بِـَٔايَٰتِ رَبِّهِۦ فَأَعۡرَضَ عَنۡهَا وَنَسِیَ مَا قَدَّمَتۡ يَدَاهُۗ إِنَّا جَعَلۡنَا عَلَىٰ قُلُوبِهِمۡ أَكِنَّةً أَن يَفۡقَهُوهُ وَفِیٓ ءَاذَانِهِمۡ وَقۡرًۭاۖ وَإِن تَدۡعُهُمۡ إِلَى ٱلۡهُدَىٰ فَلَن يَهۡتَدُوٓا۟ إِذًا أَبَدًۭا",
+      "omittedInBase": false,
+      "translation": "Who does greater wrong than he, who, when reminded of his Lord’s revelations, turns away from them, and forgets what his hands have put forward? We have placed coverings over their hearts, lest they understand it, and heaviness in their ears. And if you call them to guidance, they will not be guided, ever."
+    },
+    {
+      "osisId": "S018.18.58",
+      "chapter": 18,
+      "number": 58,
+      "original": "وَرَبُّكَ ٱلۡغَفُورُ ذُو ٱلرَّحۡمَةِ لَوۡ يُؤَاخِذُهُم بِمَا كَسَبُوا۟ لَعَجَّلَ لَهُمُ ٱلۡعَذَابَۚ بَل لَّهُم مَّوۡعِدٌۭ لَّن يَجِدُوا۟ مِن دُونِهِۦ مَوۡئِلًۭا",
+      "omittedInBase": false,
+      "translation": "Your Lord is the Forgiver, Possessor of Mercy. Were He to call them to account for what they have earned, He would have hastened the punishment for them. But they have an appointment from which they will find no escape."
+    },
+    {
+      "osisId": "S018.18.59",
+      "chapter": 18,
+      "number": 59,
+      "original": "وَتِلۡكَ ٱلۡقُرَىٰۤ أَهۡلَكۡنَٰهُمۡ لَمَّا ظَلَمُوا۟ وَجَعَلۡنَا لِمَهۡلِكِهِم مَّوۡعِدًۭا",
+      "omittedInBase": false,
+      "translation": "And these towns—We destroyed them when they committed injustices, and We set for their destruction an appointed time."
+    },
+    {
+      "osisId": "S018.18.60",
+      "chapter": 18,
+      "number": 60,
+      "original": "وَإِذۡ قَالَ مُوسَىٰ لِفَتَىٰهُ لَآ أَبۡرَحُ حَتَّىٰۤ أَبۡلُغَ مَجۡمَعَ ٱلۡبَحۡرَيۡنِ أَوۡ أَمۡضِیَ حُقُبًۭا",
+      "omittedInBase": false,
+      "translation": "Recall when Moses said to his servant, “I will not give up until I reach the junction of the two rivers, even if it takes me years.”"
+    },
+    {
+      "osisId": "S018.18.61",
+      "chapter": 18,
+      "number": 61,
+      "original": "فَلَمَّا بَلَغَا مَجۡمَعَ بَيۡنِهِمَا نَسِيَا حُوتَهُمَا فَٱتَّخَذَ سَبِيلَهُۥ فِی ٱلۡبَحۡرِ سَرَبًۭا",
+      "omittedInBase": false,
+      "translation": "Then, when they reached the junction between them, they forgot about their fish. It found its way into the river, slipping away."
+    },
+    {
+      "osisId": "S018.18.62",
+      "chapter": 18,
+      "number": 62,
+      "original": "فَلَمَّا جَاوَزَا قَالَ لِفَتَىٰهُ ءَاتِنَا غَدَآءَنَا لَقَدۡ لَقِينَا مِن سَفَرِنَا هَٰذَا نَصَبًۭا",
+      "omittedInBase": false,
+      "translation": "When they went further, he said to his servant, “Bring us our lunch; we were exposed in our travel to much fatigue.”"
+    },
+    {
+      "osisId": "S018.18.63",
+      "chapter": 18,
+      "number": 63,
+      "original": "قَالَ أَرَءَيۡتَ إِذۡ أَوَيۡنَآ إِلَى ٱلصَّخۡرَةِ فَإِنِّی نَسِيتُ ٱلۡحُوتَ وَمَآ أَنۡسَىٰنِيهُ إِلَّا ٱلشَّيۡطَٰنُ أَنۡ أَذۡكُرَهُۥۚ وَٱتَّخَذَ سَبِيلَهُۥ فِی ٱلۡبَحۡرِ عَجَبًۭا",
+      "omittedInBase": false,
+      "translation": "He said, “Do you remember when we rested by the rock? I forgot about the fish. It was only the devil who made me forget it. And so it found its way to the river, amazingly.”"
+    },
+    {
+      "osisId": "S018.18.64",
+      "chapter": 18,
+      "number": 64,
+      "original": "قَالَ ذَٰلِكَ مَا كُنَّا نَبۡغِۚ فَٱرۡتَدَّا عَلَىٰۤ ءَاثَارِهِمَا قَصَصًۭا",
+      "omittedInBase": false,
+      "translation": "He said, “This is what we were seeking.” And so they turned back retracing their steps."
+    },
+    {
+      "osisId": "S018.18.65",
+      "chapter": 18,
+      "number": 65,
+      "original": "فَوَجَدَا عَبۡدًۭا مِّنۡ عِبَادِنَآ ءَاتَيۡنَٰهُ رَحۡمَةًۭ مِّنۡ عِندِنَا وَعَلَّمۡنَٰهُ مِن لَّدُنَّا عِلۡمًۭا",
+      "omittedInBase": false,
+      "translation": "Then they came upon a servant of Ours, whom We had blessed with mercy from Us, and had taught him knowledge from Our own."
+    },
+    {
+      "osisId": "S018.18.66",
+      "chapter": 18,
+      "number": 66,
+      "original": "قَالَ لَهُۥ مُوسَىٰ هَلۡ أَتَّبِعُكَ عَلَىٰۤ أَن تُعَلِّمَنِ مِمَّا عُلِّمۡتَ رُشۡدًۭا",
+      "omittedInBase": false,
+      "translation": "Moses said to him, “May I follow you, so that you may teach me some of the guidance you were taught?”"
+    },
+    {
+      "osisId": "S018.18.67",
+      "chapter": 18,
+      "number": 67,
+      "original": "قَالَ إِنَّكَ لَن تَسۡتَطِيعَ مَعِیَ صَبۡرًۭا",
+      "omittedInBase": false,
+      "translation": "He said, “You will not be able to endure with me."
+    },
+    {
+      "osisId": "S018.18.68",
+      "chapter": 18,
+      "number": 68,
+      "original": "وَكَيۡفَ تَصۡبِرُ عَلَىٰ مَا لَمۡ تُحِطۡ بِهِۦ خُبۡرًۭا",
+      "omittedInBase": false,
+      "translation": "And how will you endure what you have no knowledge of?”"
+    },
+    {
+      "osisId": "S018.18.69",
+      "chapter": 18,
+      "number": 69,
+      "original": "قَالَ سَتَجِدُنِیٓ إِن شَآءَ ٱللَّهُ صَابِرًۭا وَلَآ أَعۡصِی لَكَ أَمۡرًۭا",
+      "omittedInBase": false,
+      "translation": "He said, “You will find me, Allah willing, patient; and I will not disobey you in any order of yours.”"
+    },
+    {
+      "osisId": "S018.18.70",
+      "chapter": 18,
+      "number": 70,
+      "original": "قَالَ فَإِنِ ٱتَّبَعۡتَنِی فَلَا تَسۡـَٔلۡنِی عَن شَىۡءٍ حَتَّىٰۤ أُحۡدِثَ لَكَ مِنۡهُ ذِكۡرًۭا",
+      "omittedInBase": false,
+      "translation": "He said, “If you follow me, do not ask me about anything, until I myself make mention of it to you.”"
+    },
+    {
+      "osisId": "S018.18.71",
+      "chapter": 18,
+      "number": 71,
+      "original": "فَٱنطَلَقَا حَتَّىٰۤ إِذَا رَكِبَا فِی ٱلسَّفِينَةِ خَرَقَهَا قَالَ أَخَرَقۡتَهَا لِتُغۡرِقَ أَهۡلَهَا لَقَدۡ جِئۡتَ شَيۡـًٔا إِمۡرًۭا",
+      "omittedInBase": false,
+      "translation": "So they set out. Until, when they had boarded the boat, he holed it. He said, “Did you hole it, to drown its passengers? You have done something awful.”"
+    },
+    {
+      "osisId": "S018.18.72",
+      "chapter": 18,
+      "number": 72,
+      "original": "قَالَ أَلَمۡ أَقُلۡ إِنَّكَ لَن تَسۡتَطِيعَ مَعِیَ صَبۡرًۭا",
+      "omittedInBase": false,
+      "translation": "He said, “Did I not tell you that you will not be able to endure with me?”"
+    },
+    {
+      "osisId": "S018.18.73",
+      "chapter": 18,
+      "number": 73,
+      "original": "قَالَ لَا تُؤَاخِذۡنِی بِمَا نَسِيتُ وَلَا تُرۡهِقۡنِی مِنۡ أَمۡرِی عُسۡرًۭا",
+      "omittedInBase": false,
+      "translation": "He said, “Do not rebuke me for forgetting, and do not make my course difficult for me.”"
+    },
+    {
+      "osisId": "S018.18.74",
+      "chapter": 18,
+      "number": 74,
+      "original": "فَٱنطَلَقَا حَتَّىٰۤ إِذَا لَقِيَا غُلَٰمًۭا فَقَتَلَهُۥ قَالَ أَقَتَلۡتَ نَفۡسًۭا زَكِيَّةًۢ بِغَيۡرِ نَفۡسٍۢ لَّقَدۡ جِئۡتَ شَيۡـًۭٔا نُّكۡرًۭا",
+      "omittedInBase": false,
+      "translation": "Then they set out. Until, when they encountered a boy, he killed him. He said, “Did you kill a pure soul, who killed no one? You have done something terrible.”"
+    },
+    {
+      "osisId": "S018.18.75",
+      "chapter": 18,
+      "number": 75,
+      "original": "قَالَ أَلَمۡ أَقُل لَّكَ إِنَّكَ لَن تَسۡتَطِيعَ مَعِیَ صَبۡرًۭا",
+      "omittedInBase": false,
+      "translation": "He said, “Did I not tell you that you will not be able to endure with me?”"
+    },
+    {
+      "osisId": "S018.18.76",
+      "chapter": 18,
+      "number": 76,
+      "original": "قَالَ إِن سَأَلۡتُكَ عَن شَىۡءٍۭ بَعۡدَهَا فَلَا تُصَٰحِبۡنِیۖ قَدۡ بَلَغۡتَ مِن لَّدُنِّی عُذۡرًۭا",
+      "omittedInBase": false,
+      "translation": "He said, “If I ask you about anything after this, then do not keep company with me. You have received excuses from me.”"
+    },
+    {
+      "osisId": "S018.18.77",
+      "chapter": 18,
+      "number": 77,
+      "original": "فَٱنطَلَقَا حَتَّىٰۤ إِذَآ أَتَيَآ أَهۡلَ قَرۡيَةٍ ٱسۡتَطۡعَمَآ أَهۡلَهَا فَأَبَوۡا۟ أَن يُضَيِّفُوهُمَا فَوَجَدَا فِيهَا جِدَارًۭا يُرِيدُ أَن يَنقَضَّ فَأَقَامَهُۥ قَالَ لَوۡ شِئۡتَ لَتَّخَذۡتَ عَلَيۡهِ أَجۡرًۭا",
+      "omittedInBase": false,
+      "translation": "So they set out. Until, when they reached the people of a town, they asked them for food, but they refused to offer them hospitality. There they found a wall about to collapse, and he repaired it. He said, “If you wanted, you could have obtained a payment for it.”"
+    },
+    {
+      "osisId": "S018.18.78",
+      "chapter": 18,
+      "number": 78,
+      "original": "قَالَ هَٰذَا فِرَاقُ بَيۡنِی وَبَيۡنِكَۚ سَأُنَبِّئُكَ بِتَأۡوِيلِ مَا لَمۡ تَسۡتَطِع عَّلَيۡهِ صَبۡرًا",
+      "omittedInBase": false,
+      "translation": "He said, “This is the parting between you and me. I will tell you the interpretation of what you were unable to endure."
+    },
+    {
+      "osisId": "S018.18.79",
+      "chapter": 18,
+      "number": 79,
+      "original": "أَمَّا ٱلسَّفِينَةُ فَكَانَتۡ لِمَسَٰكِينَ يَعۡمَلُونَ فِی ٱلۡبَحۡرِ فَأَرَدتُّ أَنۡ أَعِيبَهَا وَكَانَ وَرَآءَهُم مَّلِكٌۭ يَأۡخُذُ كُلَّ سَفِينَةٍ غَصۡبًۭا",
+      "omittedInBase": false,
+      "translation": "As for the boat, it belonged to paupers working at sea. I wanted to damage it because there was a king coming after them seizing every boat by force."
+    },
+    {
+      "osisId": "S018.18.80",
+      "chapter": 18,
+      "number": 80,
+      "original": "وَأَمَّا ٱلۡغُلَٰمُ فَكَانَ أَبَوَاهُ مُؤۡمِنَيۡنِ فَخَشِينَآ أَن يُرۡهِقَهُمَا طُغۡيَٰنًۭا وَكُفۡرًۭا",
+      "omittedInBase": false,
+      "translation": "As for the boy, his parents were believers, and we feared he would overwhelm them with oppression and disbelief."
+    },
+    {
+      "osisId": "S018.18.81",
+      "chapter": 18,
+      "number": 81,
+      "original": "فَأَرَدۡنَآ أَن يُبۡدِلَهُمَا رَبُّهُمَا خَيۡرًۭا مِّنۡهُ زَكَوٰةًۭ وَأَقۡرَبَ رُحۡمًۭا",
+      "omittedInBase": false,
+      "translation": "So we wanted their Lord to replace him with someone better in purity, and closer to mercy."
+    },
+    {
+      "osisId": "S018.18.82",
+      "chapter": 18,
+      "number": 82,
+      "original": "وَأَمَّا ٱلۡجِدَارُ فَكَانَ لِغُلَٰمَيۡنِ يَتِيمَيۡنِ فِی ٱلۡمَدِينَةِ وَكَانَ تَحۡتَهُۥ كَنزٌۭ لَّهُمَا وَكَانَ أَبُوهُمَا صَٰلِحًۭا فَأَرَادَ رَبُّكَ أَن يَبۡلُغَآ أَشُدَّهُمَا وَيَسۡتَخۡرِجَا كَنزَهُمَا رَحۡمَةًۭ مِّن رَّبِّكَۚ وَمَا فَعَلۡتُهُۥ عَنۡ أَمۡرِیۚ ذَٰلِكَ تَأۡوِيلُ مَا لَمۡ تَسۡطِع عَّلَيۡهِ صَبۡرًۭا",
+      "omittedInBase": false,
+      "translation": "And as for the wall, it belonged to two orphaned boys in the city. Beneath it was a treasure that belonged to them. Their father was a righteous man. Your Lord wanted them to reach their maturity, and then extract their treasure—as a mercy from your Lord. I did not do it of my own accord. This is the interpretation of what you were unable to endure.”"
+    },
+    {
+      "osisId": "S018.18.83",
+      "chapter": 18,
+      "number": 83,
+      "original": "وَيَسۡـَٔلُونَكَ عَن ذِی ٱلۡقَرۡنَيۡنِۖ قُلۡ سَأَتۡلُوا۟ عَلَيۡكُم مِّنۡهُ ذِكۡرًا",
+      "omittedInBase": false,
+      "translation": "And they ask you about Zul-Qarnain. Say, “I will tell you something about him.”"
+    },
+    {
+      "osisId": "S018.18.84",
+      "chapter": 18,
+      "number": 84,
+      "original": "إِنَّا مَكَّنَّا لَهُۥ فِی ٱلۡأَرۡضِ وَءَاتَيۡنَٰهُ مِن كُلِّ شَىۡءٍۢ سَبَبًۭا",
+      "omittedInBase": false,
+      "translation": "We established him on earth, and gave him all kinds of means."
+    },
+    {
+      "osisId": "S018.18.85",
+      "chapter": 18,
+      "number": 85,
+      "original": "فَأَتۡبَعَ سَبَبًا",
+      "omittedInBase": false,
+      "translation": "He pursued a certain course."
+    },
+    {
+      "osisId": "S018.18.86",
+      "chapter": 18,
+      "number": 86,
+      "original": "حَتَّىٰۤ إِذَا بَلَغَ مَغۡرِبَ ٱلشَّمۡسِ وَجَدَهَا تَغۡرُبُ فِی عَيۡنٍ حَمِئَةٍۢ وَوَجَدَ عِندَهَا قَوۡمًۭاۗ قُلۡنَا يَٰذَا ٱلۡقَرۡنَيۡنِ إِمَّآ أَن تُعَذِّبَ وَإِمَّآ أَن تَتَّخِذَ فِيهِمۡ حُسۡنًۭا",
+      "omittedInBase": false,
+      "translation": "Until, when he reached the setting of the sun, he found it setting in a murky spring, and found a people in its vicinity. We said, “O Zul-Qarnain, you may either inflict a penalty, or else treat them kindly.”"
+    },
+    {
+      "osisId": "S018.18.87",
+      "chapter": 18,
+      "number": 87,
+      "original": "قَالَ أَمَّا مَن ظَلَمَ فَسَوۡفَ نُعَذِّبُهُۥ ثُمَّ يُرَدُّ إِلَىٰ رَبِّهِۦ فَيُعَذِّبُهُۥ عَذَابًۭا نُّكۡرًۭا",
+      "omittedInBase": false,
+      "translation": "He said, “As for him who does wrong, we will penalize him, then he will be returned to his Lord, and He will punish him with an unheard-of torment."
+    },
+    {
+      "osisId": "S018.18.88",
+      "chapter": 18,
+      "number": 88,
+      "original": "وَأَمَّا مَنۡ ءَامَنَ وَعَمِلَ صَٰلِحًۭا فَلَهُۥ جَزَآءً ٱلۡحُسۡنَىٰۖ وَسَنَقُولُ لَهُۥ مِنۡ أَمۡرِنَا يُسۡرًۭا",
+      "omittedInBase": false,
+      "translation": "But as for him who believes and acts righteously, he will have the finest reward, and we will speak to him of our command with ease.”"
+    },
+    {
+      "osisId": "S018.18.89",
+      "chapter": 18,
+      "number": 89,
+      "original": "ثُمَّ أَتۡبَعَ سَبَبًا",
+      "omittedInBase": false,
+      "translation": "Then he pursued a course."
+    },
+    {
+      "osisId": "S018.18.90",
+      "chapter": 18,
+      "number": 90,
+      "original": "حَتَّىٰۤ إِذَا بَلَغَ مَطۡلِعَ ٱلشَّمۡسِ وَجَدَهَا تَطۡلُعُ عَلَىٰ قَوۡمٍۢ لَّمۡ نَجۡعَل لَّهُم مِّن دُونِهَا سِتۡرًۭا",
+      "omittedInBase": false,
+      "translation": "Until, when he reached the rising of the sun, he found it rising on a people for whom We had provided no shelter from it."
+    },
+    {
+      "osisId": "S018.18.91",
+      "chapter": 18,
+      "number": 91,
+      "original": "كَذَٰلِكَ وَقَدۡ أَحَطۡنَا بِمَا لَدَيۡهِ خُبۡرًۭا",
+      "omittedInBase": false,
+      "translation": "And so it was. We had full knowledge of what he had."
+    },
+    {
+      "osisId": "S018.18.92",
+      "chapter": 18,
+      "number": 92,
+      "original": "ثُمَّ أَتۡبَعَ سَبَبًا",
+      "omittedInBase": false,
+      "translation": "Then he pursued a course."
+    },
+    {
+      "osisId": "S018.18.93",
+      "chapter": 18,
+      "number": 93,
+      "original": "حَتَّىٰۤ إِذَا بَلَغَ بَيۡنَ ٱلسَّدَّيۡنِ وَجَدَ مِن دُونِهِمَا قَوۡمًۭا لَّا يَكَادُونَ يَفۡقَهُونَ قَوۡلًۭا",
+      "omittedInBase": false,
+      "translation": "Until, when he reached the point separating the two barriers, he found beside them a people who could barely understand what is said."
+    },
+    {
+      "osisId": "S018.18.94",
+      "chapter": 18,
+      "number": 94,
+      "original": "قَالُوا۟ يَٰذَا ٱلۡقَرۡنَيۡنِ إِنَّ يَأۡجُوجَ وَمَأۡجُوجَ مُفۡسِدُونَ فِی ٱلۡأَرۡضِ فَهَلۡ نَجۡعَلُ لَكَ خَرۡجًا عَلَىٰۤ أَن تَجۡعَلَ بَيۡنَنَا وَبَيۡنَهُمۡ سَدًّۭا",
+      "omittedInBase": false,
+      "translation": "They said, “O Zul-Qarnain, the Gog and Magog are spreading chaos in the land. Can we pay you, to build between us and them a wall?”"
+    },
+    {
+      "osisId": "S018.18.95",
+      "chapter": 18,
+      "number": 95,
+      "original": "قَالَ مَا مَكَّنِّی فِيهِ رَبِّی خَيۡرٌۭ فَأَعِينُونِی بِقُوَّةٍ أَجۡعَلۡ بَيۡنَكُمۡ وَبَيۡنَهُمۡ رَدۡمًا",
+      "omittedInBase": false,
+      "translation": "He said, “What my Lord has empowered me with is better. But assist me with strength, and I will build between you and them a dam.”"
+    },
+    {
+      "osisId": "S018.18.96",
+      "chapter": 18,
+      "number": 96,
+      "original": "ءَاتُونِی زُبَرَ ٱلۡحَدِيدِۖ حَتَّىٰۤ إِذَا سَاوَىٰ بَيۡنَ ٱلصَّدَفَيۡنِ قَالَ ٱنفُخُوا۟ۖ حَتَّىٰۤ إِذَا جَعَلَهُۥ نَارًۭا قَالَ ءَاتُونِیٓ أُفۡرِغۡ عَلَيۡهِ قِطۡرًۭا",
+      "omittedInBase": false,
+      "translation": "“Bring me blocks of iron.” So that, when he had leveled up between the two cliffs, he said, “Blow.” And having turned it into a fire, he said, “Bring me tar to pour over it.”"
+    },
+    {
+      "osisId": "S018.18.97",
+      "chapter": 18,
+      "number": 97,
+      "original": "فَمَا ٱسۡطَٰعُوٓا۟ أَن يَظۡهَرُوهُ وَمَا ٱسۡتَطَٰعُوا۟ لَهُۥ نَقۡبًۭا",
+      "omittedInBase": false,
+      "translation": "So they were unable to climb it, and they could not penetrate it."
+    },
+    {
+      "osisId": "S018.18.98",
+      "chapter": 18,
+      "number": 98,
+      "original": "قَالَ هَٰذَا رَحۡمَةٌۭ مِّن رَّبِّیۖ فَإِذَا جَآءَ وَعۡدُ رَبِّی جَعَلَهُۥ دَكَّآءَۖ وَكَانَ وَعۡدُ رَبِّی حَقًّۭا",
+      "omittedInBase": false,
+      "translation": "He said, “This is a mercy from my Lord. But when the promise of my Lord comes true, He will turn it into rubble, and the promise of my Lord is always true.”"
+    },
+    {
+      "osisId": "S018.18.99",
+      "chapter": 18,
+      "number": 99,
+      "original": "وَتَرَكۡنَا بَعۡضَهُمۡ يَوۡمَئِذٍۢ يَمُوجُ فِی بَعۡضٍۢۖ وَنُفِخَ فِی ٱلصُّورِ فَجَمَعۡنَٰهُمۡ جَمۡعًۭا",
+      "omittedInBase": false,
+      "translation": "On that Day, We will leave them surging upon one another. And the Trumpet will be blown, and We will gather them together."
+    },
+    {
+      "osisId": "S018.18.100",
+      "chapter": 18,
+      "number": 100,
+      "original": "وَعَرَضۡنَا جَهَنَّمَ يَوۡمَئِذٍۢ لِّلۡكَٰفِرِينَ عَرۡضًا",
+      "omittedInBase": false,
+      "translation": "On that Day, We will present the disbelievers to Hell, all displayed."
+    },
+    {
+      "osisId": "S018.18.101",
+      "chapter": 18,
+      "number": 101,
+      "original": "ٱلَّذِينَ كَانَتۡ أَعۡيُنُهُمۡ فِی غِطَآءٍ عَن ذِكۡرِی وَكَانُوا۟ لَا يَسۡتَطِيعُونَ سَمۡعًا",
+      "omittedInBase": false,
+      "translation": "Those whose eyes were screened to My message, and were unable to hear."
+    },
+    {
+      "osisId": "S018.18.102",
+      "chapter": 18,
+      "number": 102,
+      "original": "أَفَحَسِبَ ٱلَّذِينَ كَفَرُوٓا۟ أَن يَتَّخِذُوا۟ عِبَادِی مِن دُونِیٓ أَوۡلِيَآءَۗ إِنَّآ أَعۡتَدۡنَا جَهَنَّمَ لِلۡكَٰفِرِينَ نُزُلًۭا",
+      "omittedInBase": false,
+      "translation": "Do those who disbelieve think that they can take My servants for masters instead of Me? We have prepared Hell for the hospitality of the faithless."
+    },
+    {
+      "osisId": "S018.18.103",
+      "chapter": 18,
+      "number": 103,
+      "original": "قُلۡ هَلۡ نُنَبِّئُكُم بِٱلۡأَخۡسَرِينَ أَعۡمَٰلًا",
+      "omittedInBase": false,
+      "translation": "Say, “Shall we inform you of the greatest losers in their works?”"
+    },
+    {
+      "osisId": "S018.18.104",
+      "chapter": 18,
+      "number": 104,
+      "original": "ٱلَّذِينَ ضَلَّ سَعۡيُهُمۡ فِی ٱلۡحَيَوٰةِ ٱلدُّنۡيَا وَهُمۡ يَحۡسَبُونَ أَنَّهُمۡ يُحۡسِنُونَ صُنۡعًا",
+      "omittedInBase": false,
+      "translation": "“Those whose efforts in this world are misguided, while they assume that they are doing well.”"
+    },
+    {
+      "osisId": "S018.18.105",
+      "chapter": 18,
+      "number": 105,
+      "original": "أُو۟لَٰٓئِكَ ٱلَّذِينَ كَفَرُوا۟ بِـَٔايَٰتِ رَبِّهِمۡ وَلِقَآئِهِۦ فَحَبِطَتۡ أَعۡمَٰلُهُمۡ فَلَا نُقِيمُ لَهُمۡ يَوۡمَ ٱلۡقِيَٰمَةِ وَزۡنًۭا",
+      "omittedInBase": false,
+      "translation": "It is they who rejected the communications of their Lord, and the encounter with Him. So their works are in vain. And on the Day of Resurrection, We will consider them of no weight."
+    },
+    {
+      "osisId": "S018.18.106",
+      "chapter": 18,
+      "number": 106,
+      "original": "ذَٰلِكَ جَزَآؤُهُمۡ جَهَنَّمُ بِمَا كَفَرُوا۟ وَٱتَّخَذُوٓا۟ ءَايَٰتِی وَرُسُلِی هُزُوًا",
+      "omittedInBase": false,
+      "translation": "That is their requital—Hell—on account of their disbelief, and their taking My revelations and My messengers in mockery."
+    },
+    {
+      "osisId": "S018.18.107",
+      "chapter": 18,
+      "number": 107,
+      "original": "إِنَّ ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ كَانَتۡ لَهُمۡ جَنَّٰتُ ٱلۡفِرۡدَوۡسِ نُزُلًا",
+      "omittedInBase": false,
+      "translation": "As for those who believe and do righteous deeds, they will have the Gardens of Paradise for hospitality."
+    },
+    {
+      "osisId": "S018.18.108",
+      "chapter": 18,
+      "number": 108,
+      "original": "خَٰلِدِينَ فِيهَا لَا يَبۡغُونَ عَنۡهَا حِوَلًۭا",
+      "omittedInBase": false,
+      "translation": "Abiding therein forever, without desiring any change therefrom."
+    },
+    {
+      "osisId": "S018.18.109",
+      "chapter": 18,
+      "number": 109,
+      "original": "قُل لَّوۡ كَانَ ٱلۡبَحۡرُ مِدَادًۭا لِّكَلِمَٰتِ رَبِّی لَنَفِدَ ٱلۡبَحۡرُ قَبۡلَ أَن تَنفَدَ كَلِمَٰتُ رَبِّی وَلَوۡ جِئۡنَا بِمِثۡلِهِۦ مَدَدًۭا",
+      "omittedInBase": false,
+      "translation": "Say, “If the ocean were ink for the words of my Lord, the ocean would run out, before the words of my Lord run out,” even if We were to bring the like of it in addition to it."
+    },
+    {
+      "osisId": "S018.18.110",
+      "chapter": 18,
+      "number": 110,
+      "original": "قُلۡ إِنَّمَآ أَنَا۠ بَشَرٌۭ مِّثۡلُكُمۡ يُوحَىٰۤ إِلَىَّ أَنَّمَآ إِلَٰهُكُمۡ إِلَٰهٌۭ وَٰحِدٌۭۖ فَمَن كَانَ يَرۡجُوا۟ لِقَآءَ رَبِّهِۦ فَلۡيَعۡمَلۡ عَمَلًۭا صَٰلِحًۭا وَلَا يُشۡرِكۡ بِعِبَادَةِ رَبِّهِۦٓ أَحَدًۭا",
+      "omittedInBase": false,
+      "translation": "Say, “I am only a human being like you, being inspired that your god is One God. Whoever hopes to meet his Lord, let him work righteousness, and never associate anyone with the service of his Lord.”"
+    }
+  ]
+}

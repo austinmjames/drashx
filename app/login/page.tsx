@@ -51,7 +51,7 @@ async function LoginForm({
       ) : null}
       <SocialAuthOptions providers={providers} source="login" next={next} error={params.social}/>
       <LoginFields next={next} initialError={error === "credentials" ? "credentials" : null} />
-      <Link href={`/register/check-email?next=${encodeURIComponent(next)}`} className="text-sm underline underline-offset-4">Didn’t receive a confirmation email?</Link>
+      <Link href={`/register/check-email?next=${encodeURIComponent(next)}`} className="inline-flex min-h-11 w-fit max-w-full items-center rounded-lg px-1 text-sm underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring">Didn’t receive a confirmation email?</Link>
       <p className="text-sm">
         <Link href={`/register?next=${encodeURIComponent(next)}`} className="inline-flex min-h-11 items-center gap-2 rounded-lg px-1 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring">
           <UserPlus aria-hidden="true" className="size-4" /> Create an account

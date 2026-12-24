@@ -1,0 +1,145 @@
+{
+  "osis": "S086",
+  "slug": "at-tariq",
+  "title": "At-Tariq",
+  "abbreviation": "S086",
+  "sortOrder": 86,
+  "verses": [
+    {
+      "osisId": "S086.86.1",
+      "chapter": 86,
+      "number": 1,
+      "original": "وَٱلسَّمَآءِ وَٱلطَّارِقِ",
+      "omittedInBase": false,
+      "translation": "By the sky and at-Tariq."
+    },
+    {
+      "osisId": "S086.86.2",
+      "chapter": 86,
+      "number": 2,
+      "original": "وَمَآ أَدۡرَىٰكَ مَا ٱلطَّارِقُ",
+      "omittedInBase": false,
+      "translation": "But what will let you know what at-Tariq is?"
+    },
+    {
+      "osisId": "S086.86.3",
+      "chapter": 86,
+      "number": 3,
+      "original": "ٱلنَّجۡمُ ٱلثَّاقِبُ",
+      "omittedInBase": false,
+      "translation": "The Piercing Star."
+    },
+    {
+      "osisId": "S086.86.4",
+      "chapter": 86,
+      "number": 4,
+      "original": "إِن كُلُّ نَفۡسٍۢ لَّمَّا عَلَيۡهَا حَافِظٌۭ",
+      "omittedInBase": false,
+      "translation": "There is no soul without a protector over it."
+    },
+    {
+      "osisId": "S086.86.5",
+      "chapter": 86,
+      "number": 5,
+      "original": "فَلۡيَنظُرِ ٱلۡإِنسَٰنُ مِمَّ خُلِقَ",
+      "omittedInBase": false,
+      "translation": "Let man consider what he was created from."
+    },
+    {
+      "osisId": "S086.86.6",
+      "chapter": 86,
+      "number": 6,
+      "original": "خُلِقَ مِن مَّآءٍۢ دَافِقٍۢ",
+      "omittedInBase": false,
+      "translation": "He was created from gushing liquid."
+    },
+    {
+      "osisId": "S086.86.7",
+      "chapter": 86,
+      "number": 7,
+      "original": "يَخۡرُجُ مِنۢ بَيۡنِ ٱلصُّلۡبِ وَٱلتَّرَآئِبِ",
+      "omittedInBase": false,
+      "translation": "Issuing from between the backbone and the breastbones."
+    },
+    {
+      "osisId": "S086.86.8",
+      "chapter": 86,
+      "number": 8,
+      "original": "إِنَّهُۥ عَلَىٰ رَجۡعِهِۦ لَقَادِر",
+      "omittedInBase": false,
+      "translation": "He is certainly Able to return him."
+    },
+    {
+      "osisId": "S086.86.9",
+      "chapter": 86,
+      "number": 9,
+      "original": "يَوۡمَ تُبۡلَى ٱلسَّرَآئِرُ",
+      "omittedInBase": false,
+      "translation": "On the Day when the secrets are disclosed."
+    },
+    {
+      "osisId": "S086.86.10",
+      "chapter": 86,
+      "number": 10,
+      "original": "فَمَا لَهُۥ مِن قُوَّةٍۢ وَلَا نَاصِرٍۢ",
+      "omittedInBase": false,
+      "translation": "He will have no strength, and no supporter."
+    },
+    {
+      "osisId": "S086.86.11",
+      "chapter": 86,
+      "number": 11,
+      "original": "وَٱلسَّمَآءِ ذَاتِ ٱلرَّجۡعِ",
+      "omittedInBase": false,
+      "translation": "By the sky that returns."
+    },
+    {
+      "osisId": "S086.86.12",
+      "chapter": 86,
+      "number": 12,
+      "original": "وَٱلۡأَرۡضِ ذَاتِ ٱلصَّدۡعِ",
+      "omittedInBase": false,
+      "translation": "And the earth that cracks open."
+    },
+    {
+      "osisId": "S086.86.13",
+      "chapter": 86,
+      "number": 13,
+      "original": "إِنَّهُۥ لَقَوۡلٌۭ فَصۡلٌۭ",
+      "omittedInBase": false,
+      "translation": "It is a Decisive Word."
+    },
+    {
+      "osisId": "S086.86.14",
+      "chapter": 86,
+      "number": 14,
+      "original": "وَمَا هُوَ بِٱلۡهَزۡلِ",
+      "omittedInBase": false,
+      "translation": "It is no joke."
+    },
+    {
+      "osisId": "S086.86.15",
+      "chapter": 86,
+      "number": 15,
+      "original": "إِنَّهُمۡ يَكِيدُونَ كَيۡدًۭا",
+      "omittedInBase": false,
+      "translation": "They plot and scheme."
+    },
+    {
+      "osisId": "S086.86.16",
+      "chapter": 86,
+      "number": 16,
+      "original": "وَأَكِيدُ كَيۡدًۭا",
+      "omittedInBase": false,
+      "translation": "But I plot and scheme."
+    },
+    {
+      "osisId": "S086.86.17",
+      "chapter": 86,
+      "number": 17,
+      "original": "فَمَهِّلِ ٱلۡكَٰفِرِينَ أَمۡهِلۡهُمۡ رُوَيۡدًا",
+      "omittedInBase": false,
+      "translation": "Therefore, give the blasphemers respite, a brief respite."
+    }
+  ]
+}

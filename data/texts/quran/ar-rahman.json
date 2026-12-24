@@ -1,0 +1,633 @@
+{
+  "osis": "S055",
+  "slug": "ar-rahman",
+  "title": "Ar-Rahman",
+  "abbreviation": "S055",
+  "sortOrder": 55,
+  "verses": [
+    {
+      "osisId": "S055.55.1",
+      "chapter": 55,
+      "number": 1,
+      "original": "ٱلرَّحۡمَٰنُ",
+      "omittedInBase": false,
+      "translation": "The Compassionate."
+    },
+    {
+      "osisId": "S055.55.2",
+      "chapter": 55,
+      "number": 2,
+      "original": "عَلَّمَ ٱلۡقُرۡءَانَ",
+      "omittedInBase": false,
+      "translation": "Has taught the Quran."
+    },
+    {
+      "osisId": "S055.55.3",
+      "chapter": 55,
+      "number": 3,
+      "original": "خَلَقَ ٱلۡإِنسَٰنَ",
+      "omittedInBase": false,
+      "translation": "He created man."
+    },
+    {
+      "osisId": "S055.55.4",
+      "chapter": 55,
+      "number": 4,
+      "original": "عَلَّمَهُ ٱلۡبَيَانَ",
+      "omittedInBase": false,
+      "translation": "And taught him clear expression."
+    },
+    {
+      "osisId": "S055.55.5",
+      "chapter": 55,
+      "number": 5,
+      "original": "ٱلشَّمۡسُ وَٱلۡقَمَرُ بِحُسۡبَانٍۢ",
+      "omittedInBase": false,
+      "translation": "The sun and the moon move according to plan."
+    },
+    {
+      "osisId": "S055.55.6",
+      "chapter": 55,
+      "number": 6,
+      "original": "وَٱلنَّجۡمُ وَٱلشَّجَرُ يَسۡجُدَانِ",
+      "omittedInBase": false,
+      "translation": "And the stars and the trees prostrate themselves."
+    },
+    {
+      "osisId": "S055.55.7",
+      "chapter": 55,
+      "number": 7,
+      "original": "وَٱلسَّمَآءَ رَفَعَهَا وَوَضَعَ ٱلۡمِيزَانَ",
+      "omittedInBase": false,
+      "translation": "And the sky, He raised; and He set up the balance."
+    },
+    {
+      "osisId": "S055.55.8",
+      "chapter": 55,
+      "number": 8,
+      "original": "أَلَّا تَطۡغَوۡا۟ فِی ٱلۡمِيزَانِ",
+      "omittedInBase": false,
+      "translation": "So do not transgress in the balance."
+    },
+    {
+      "osisId": "S055.55.9",
+      "chapter": 55,
+      "number": 9,
+      "original": "وَأَقِيمُوا۟ ٱلۡوَزۡنَ بِٱلۡقِسۡطِ وَلَا تُخۡسِرُوا۟ ٱلۡمِيزَانَ",
+      "omittedInBase": false,
+      "translation": "But maintain the weights with justice, and do not violate the balance."
+    },
+    {
+      "osisId": "S055.55.10",
+      "chapter": 55,
+      "number": 10,
+      "original": "وَٱلۡأَرۡضَ وَضَعَهَا لِلۡأَنَامِ",
+      "omittedInBase": false,
+      "translation": "And the earth; He set up for the creatures."
+    },
+    {
+      "osisId": "S055.55.11",
+      "chapter": 55,
+      "number": 11,
+      "original": "فِيهَا فَٰكِهَةٌۭ وَٱلنَّخۡلُ ذَاتُ ٱلۡأَكۡمَامِ",
+      "omittedInBase": false,
+      "translation": "In it are fruits, and palms in clusters."
+    },
+    {
+      "osisId": "S055.55.12",
+      "chapter": 55,
+      "number": 12,
+      "original": "وَٱلۡحَبُّ ذُو ٱلۡعَصۡفِ وَٱلرَّيۡحَانُ",
+      "omittedInBase": false,
+      "translation": "And grains in the blades, and fragrant plants."
+    },
+    {
+      "osisId": "S055.55.13",
+      "chapter": 55,
+      "number": 13,
+      "original": "فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ",
+      "omittedInBase": false,
+      "translation": "So which of your Lord’s marvels will you deny?"
+    },
+    {
+      "osisId": "S055.55.14",
+      "chapter": 55,
+      "number": 14,
+      "original": "خَلَقَ ٱلۡإِنسَٰنَ مِن صَلۡصَٰلٍۢ كَٱلۡفَخَّارِ",
+      "omittedInBase": false,
+      "translation": "He created man from hard clay, like bricks."
+    },
+    {
+      "osisId": "S055.55.15",
+      "chapter": 55,
+      "number": 15,
+      "original": "وَخَلَقَ ٱلۡجَآنَّ مِن مَّارِجٍۢ مِّن نَّارٍۢ",
+      "omittedInBase": false,
+      "translation": "And created the jinn from a fusion of fire."
+    },
+    {
+      "osisId": "S055.55.16",
+      "chapter": 55,
+      "number": 16,
+      "original": "فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ",
+      "omittedInBase": false,
+      "translation": "So which of your Lord’s marvels will you deny?"
+    },
+    {
+      "osisId": "S055.55.17",
+      "chapter": 55,
+      "number": 17,
+      "original": "رَبُّ ٱلۡمَشۡرِقَيۡنِ وَرَبُّ ٱلۡمَغۡرِبَيۡنِ",
+      "omittedInBase": false,
+      "translation": "Lord of the two Easts and Lord of the two Wests."
+    },
+    {
+      "osisId": "S055.55.18",
+      "chapter": 55,
+      "number": 18,
+      "original": "فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ",
+      "omittedInBase": false,
+      "translation": "So which of your Lord’s marvels will you deny?"
+    },
+    {
+      "osisId": "S055.55.19",
+      "chapter": 55,
+      "number": 19,
+      "original": "مَرَجَ ٱلۡبَحۡرَيۡنِ يَلۡتَقِيَانِ",
+      "omittedInBase": false,
+      "translation": "He merged the two seas, converging together."
+    },
+    {
+      "osisId": "S055.55.20",
+      "chapter": 55,
+      "number": 20,
+      "original": "بَيۡنَهُمَا بَرۡزَخٌۭ لَّا يَبۡغِيَانِ",
+      "omittedInBase": false,
+      "translation": "Between them is a barrier, which they do not overrun."
+    },
+    {
+      "osisId": "S055.55.21",
+      "chapter": 55,
+      "number": 21,
+      "original": "فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ",
+      "omittedInBase": false,
+      "translation": "So which of your Lord’s marvels will you deny?"
+    },
+    {
+      "osisId": "S055.55.22",
+      "chapter": 55,
+      "number": 22,
+      "original": "يَخۡرُجُ مِنۡهُمَا ٱللُّؤۡلُؤُ وَٱلۡمَرۡجَانُ",
+      "omittedInBase": false,
+      "translation": "From them emerge pearls and coral."
+    },
+    {
+      "osisId": "S055.55.23",
+      "chapter": 55,
+      "number": 23,
+      "original": "فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ",
+      "omittedInBase": false,
+      "translation": "So which of your Lord’s marvels will you deny?"
+    },
+    {
+      "osisId": "S055.55.24",
+      "chapter": 55,
+      "number": 24,
+      "original": "وَلَهُ ٱلۡجَوَارِ ٱلۡمُنشَـَٔاتُ فِی ٱلۡبَحۡرِ كَٱلۡأَعۡلَٰمِ",
+      "omittedInBase": false,
+      "translation": "His are the ships, raised above the sea like landmarks."
+    },
+    {
+      "osisId": "S055.55.25",
+      "chapter": 55,
+      "number": 25,
+      "original": "فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ",
+      "omittedInBase": false,
+      "translation": "So which of your Lord’s marvels will you deny?"
+    },
+    {
+      "osisId": "S055.55.26",
+      "chapter": 55,
+      "number": 26,
+      "original": "كُلُّ مَنۡ عَلَيۡهَا فَانٍۢ",
+      "omittedInBase": false,
+      "translation": "Everyone upon it is perishing."
+    },
+    {
+      "osisId": "S055.55.27",
+      "chapter": 55,
+      "number": 27,
+      "original": "وَيَبۡقَىٰ وَجۡهُ رَبِّكَ ذُو ٱلۡجَلَٰلِ وَٱلۡإِكۡرَامِ",
+      "omittedInBase": false,
+      "translation": "But will remain the Presence of your Lord, Full of Majesty and Splendor."
+    },
+    {
+      "osisId": "S055.55.28",
+      "chapter": 55,
+      "number": 28,
+      "original": "فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ",
+      "omittedInBase": false,
+      "translation": "So which of your Lord’s marvels will you deny?"
+    },
+    {
+      "osisId": "S055.55.29",
+      "chapter": 55,
+      "number": 29,
+      "original": "يَسۡـَٔلُهُۥ مَن فِی ٱلسَّمَٰوَٰتِ وَٱلۡأَرۡضِۚ كُلَّ يَوۡمٍ هُوَ فِی شَأۡنٍۢ",
+      "omittedInBase": false,
+      "translation": "Everyone in the heavens and the earth asks Him. Every day He is managing."
+    },
+    {
+      "osisId": "S055.55.30",
+      "chapter": 55,
+      "number": 30,
+      "original": "فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ",
+      "omittedInBase": false,
+      "translation": "So which of your Lord’s marvels will you deny?"
+    },
+    {
+      "osisId": "S055.55.31",
+      "chapter": 55,
+      "number": 31,
+      "original": "سَنَفۡرُغُ لَكُمۡ أَيُّهَ ٱلثَّقَلَانِ",
+      "omittedInBase": false,
+      "translation": "We will attend to you, O prominent two."
+    },
+    {
+      "osisId": "S055.55.32",
+      "chapter": 55,
+      "number": 32,
+      "original": "فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ",
+      "omittedInBase": false,
+      "translation": "So which of your Lord’s marvels will you deny?"
+    },
+    {
+      "osisId": "S055.55.33",
+      "chapter": 55,
+      "number": 33,
+      "original": "يَٰمَعۡشَرَ ٱلۡجِنِّ وَٱلۡإِنسِ إِنِ ٱسۡتَطَعۡتُمۡ أَن تَنفُذُوا۟ مِنۡ أَقۡطَارِ ٱلسَّمَٰوَٰتِ وَٱلۡأَرۡضِ فَٱنفُذُوا۟ۚ لَا تَنفُذُونَ إِلَّا بِسُلۡطَٰنٍۢ",
+      "omittedInBase": false,
+      "translation": "O society of jinn and humans! If you can pass through the bounds of the heavens and the earth, go ahead and pass. But you will not pass except with authorization."
+    },
+    {
+      "osisId": "S055.55.34",
+      "chapter": 55,
+      "number": 34,
+      "original": "فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ",
+      "omittedInBase": false,
+      "translation": "So which of your Lord’s marvels will you deny?"
+    },
+    {
+      "osisId": "S055.55.35",
+      "chapter": 55,
+      "number": 35,
+      "original": "يُرۡسَلُ عَلَيۡكُمَا شُوَاظٌۭ مِّن نَّارٍۢ وَنُحَاسٌۭ فَلَا تَنتَصِرَانِ",
+      "omittedInBase": false,
+      "translation": "You will be bombarded with flares of fire and brass, and you will not succeed."
+    },
+    {
+      "osisId": "S055.55.36",
+      "chapter": 55,
+      "number": 36,
+      "original": "فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ",
+      "omittedInBase": false,
+      "translation": "So which of your Lord’s marvels will you deny?"
+    },
+    {
+      "osisId": "S055.55.37",
+      "chapter": 55,
+      "number": 37,
+      "original": "فَإِذَا ٱنشَقَّت ٱلسَّمَآءُ فَكَانَتۡ وَرۡدَةًۭ كَٱلدِّهَانِ",
+      "omittedInBase": false,
+      "translation": "When the sky splits apart, and becomes rose, like paint."
+    },
+    {
+      "osisId": "S055.55.38",
+      "chapter": 55,
+      "number": 38,
+      "original": "فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ",
+      "omittedInBase": false,
+      "translation": "So which of your Lord’s marvels will you deny?"
+    },
+    {
+      "osisId": "S055.55.39",
+      "chapter": 55,
+      "number": 39,
+      "original": "فَيَوۡمَئِذٍۢ لَّا يُسۡـَٔلُ عَن ذَنۢبِهِۦٓ إِنسٌۭ وَلَا جَآنٌّۭ",
+      "omittedInBase": false,
+      "translation": "On that Day, no human and no jinn will be asked about his sins."
+    },
+    {
+      "osisId": "S055.55.40",
+      "chapter": 55,
+      "number": 40,
+      "original": "فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ",
+      "omittedInBase": false,
+      "translation": "So which of your Lord’s marvels will you deny?"
+    },
+    {
+      "osisId": "S055.55.41",
+      "chapter": 55,
+      "number": 41,
+      "original": "يُعۡرَفُ ٱلۡمُجۡرِمُونَ بِسِيمَٰهُمۡ فَيُؤۡخَذُ بِٱلنَّوَٰصِی وَٱلۡأَقۡدَامِ",
+      "omittedInBase": false,
+      "translation": "The guilty will be recognized by their marks; they will be taken by the forelocks and the feet."
+    },
+    {
+      "osisId": "S055.55.42",
+      "chapter": 55,
+      "number": 42,
+      "original": "فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ",
+      "omittedInBase": false,
+      "translation": "So which of your Lord’s marvels will you deny?"
+    },
+    {
+      "osisId": "S055.55.43",
+      "chapter": 55,
+      "number": 43,
+      "original": "هَٰذِهِۦ جَهَنَّمُ ٱلَّتِی يُكَذِّبُ بِهَا ٱلۡمُجۡرِمُونَ",
+      "omittedInBase": false,
+      "translation": "This is Hell that the guilty denied."
+    },
+    {
+      "osisId": "S055.55.44",
+      "chapter": 55,
+      "number": 44,
+      "original": "يَطُوفُونَ بَيۡنَهَا وَبَيۡنَ حَمِيمٍ ءَانٍۢ",
+      "omittedInBase": false,
+      "translation": "They circulate between it and between a seething bath."
+    },
+    {
+      "osisId": "S055.55.45",
+      "chapter": 55,
+      "number": 45,
+      "original": "فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ",
+      "omittedInBase": false,
+      "translation": "So which of your Lord’s marvels will you deny?"
+    },
+    {
+      "osisId": "S055.55.46",
+      "chapter": 55,
+      "number": 46,
+      "original": "وَلِمَنۡ خَافَ مَقَامَ رَبِّهِۦ جَنَّتَانِ",
+      "omittedInBase": false,
+      "translation": "But for him who feared the standing of his Lord are two gardens."
+    },
+    {
+      "osisId": "S055.55.47",
+      "chapter": 55,
+      "number": 47,
+      "original": "فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ",
+      "omittedInBase": false,
+      "translation": "So which of your Lord’s marvels will you deny?"
+    },
+    {
+      "osisId": "S055.55.48",
+      "chapter": 55,
+      "number": 48,
+      "original": "ذَوَاتَآ أَفۡنَانٍۢ",
+      "omittedInBase": false,
+      "translation": "Full of varieties."
+    },
+    {
+      "osisId": "S055.55.49",
+      "chapter": 55,
+      "number": 49,
+      "original": "فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ",
+      "omittedInBase": false,
+      "translation": "So which of your Lord’s marvels will you deny?"
+    },
+    {
+      "osisId": "S055.55.50",
+      "chapter": 55,
+      "number": 50,
+      "original": "فِيهِمَا عَيۡنَانِ تَجۡرِيَانِ",
+      "omittedInBase": false,
+      "translation": "In them are two flowing springs."
+    },
+    {
+      "osisId": "S055.55.51",
+      "chapter": 55,
+      "number": 51,
+      "original": "فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ",
+      "omittedInBase": false,
+      "translation": "So which of your Lord’s marvels will you deny?"
+    },
+    {
+      "osisId": "S055.55.52",
+      "chapter": 55,
+      "number": 52,
+      "original": "فِيهِمَا مِن كُلِّ فَٰكِهَةٍۢ زَوۡجَانِ",
+      "omittedInBase": false,
+      "translation": "In them are fruits of every kind, in pairs."
+    },
+    {
+      "osisId": "S055.55.53",
+      "chapter": 55,
+      "number": 53,
+      "original": "فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ",
+      "omittedInBase": false,
+      "translation": "So which of your Lord’s marvels will you deny?"
+    },
+    {
+      "osisId": "S055.55.54",
+      "chapter": 55,
+      "number": 54,
+      "original": "مُتَّكِـِٔينَ عَلَىٰ فُرُشٍۭ بَطَآئِنُهَا مِنۡ إِسۡتَبۡرَقٍۢۚ وَجَنَى ٱلۡجَنَّتَيۡنِ دَانٍۢ",
+      "omittedInBase": false,
+      "translation": "Reclining on furnishings lined with brocade, and the fruits of the two gardens are near at hand."
+    },
+    {
+      "osisId": "S055.55.55",
+      "chapter": 55,
+      "number": 55,
+      "original": "فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ",
+      "omittedInBase": false,
+      "translation": "So which of your Lord’s marvels will you deny?"
+    },
+    {
+      "osisId": "S055.55.56",
+      "chapter": 55,
+      "number": 56,
+      "original": "فِيهِنَّ قَٰصِرَٰتُ ٱلطَّرۡفِ لَمۡ يَطۡمِثۡهُنَّ إِنسٌۭ قَبۡلَهُمۡ وَلَا جَآنٌّۭ",
+      "omittedInBase": false,
+      "translation": "In them are maidens restraining their glances, untouched before by any man or jinn."
+    },
+    {
+      "osisId": "S055.55.57",
+      "chapter": 55,
+      "number": 57,
+      "original": "فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ",
+      "omittedInBase": false,
+      "translation": "So which of your Lord’s marvels will you deny?"
+    },
+    {
+      "osisId": "S055.55.58",
+      "chapter": 55,
+      "number": 58,
+      "original": "كَأَنَّهُنَّ ٱلۡيَاقُوتُ وَٱلۡمَرۡجَانُ",
+      "omittedInBase": false,
+      "translation": "As though they were rubies and corals."
+    },
+    {
+      "osisId": "S055.55.59",
+      "chapter": 55,
+      "number": 59,
+      "original": "فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ",
+      "omittedInBase": false,
+      "translation": "So which of your Lord’s marvels will you deny?"
+    },
+    {
+      "osisId": "S055.55.60",
+      "chapter": 55,
+      "number": 60,
+      "original": "هَلۡ جَزَآءُ ٱلۡإِحۡسَٰنِ إِلَّا ٱلۡإِحۡسَٰنُ",
+      "omittedInBase": false,
+      "translation": "Is the reward of goodness anything but goodness?"
+    },
+    {
+      "osisId": "S055.55.61",
+      "chapter": 55,
+      "number": 61,
+      "original": "فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ",
+      "omittedInBase": false,
+      "translation": "So which of your Lord’s marvels will you deny?"
+    },
+    {
+      "osisId": "S055.55.62",
+      "chapter": 55,
+      "number": 62,
+      "original": "وَمِن دُونِهِمَا جَنَّتَانِ",
+      "omittedInBase": false,
+      "translation": "And beneath them are two gardens."
+    },
+    {
+      "osisId": "S055.55.63",
+      "chapter": 55,
+      "number": 63,
+      "original": "فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ",
+      "omittedInBase": false,
+      "translation": "So which of your Lord’s marvels will you deny?"
+    },
+    {
+      "osisId": "S055.55.64",
+      "chapter": 55,
+      "number": 64,
+      "original": "مُدۡهَآمَّتَانِ",
+      "omittedInBase": false,
+      "translation": "Deep green."
+    },
+    {
+      "osisId": "S055.55.65",
+      "chapter": 55,
+      "number": 65,
+      "original": "فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ",
+      "omittedInBase": false,
+      "translation": "So which of your Lord’s marvels will you deny?"
+    },
+    {
+      "osisId": "S055.55.66",
+      "chapter": 55,
+      "number": 66,
+      "original": "فِيهِمَا عَيۡنَانِ نَضَّاخَتَانِ",
+      "omittedInBase": false,
+      "translation": "In them are two gushing springs."
+    },
+    {
+      "osisId": "S055.55.67",
+      "chapter": 55,
+      "number": 67,
+      "original": "فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ",
+      "omittedInBase": false,
+      "translation": "So which of your Lord’s marvels will you deny?"
+    },
+    {
+      "osisId": "S055.55.68",
+      "chapter": 55,
+      "number": 68,
+      "original": "فِيهِمَا فَٰكِهَةٌۭ وَنَخۡلٌۭ وَرُمَّانٌۭ",
+      "omittedInBase": false,
+      "translation": "In them are fruits, and date-palms, and pomegranates."
+    },
+    {
+      "osisId": "S055.55.69",
+      "chapter": 55,
+      "number": 69,
+      "original": "فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ",
+      "omittedInBase": false,
+      "translation": "So which of your Lord’s marvels will you deny?"
+    },
+    {
+      "osisId": "S055.55.70",
+      "chapter": 55,
+      "number": 70,
+      "original": "فِيهِنَّ خَيۡرَٰتٌ حِسَانٌۭ",
+      "omittedInBase": false,
+      "translation": "In them are good and beautiful ones."
+    },
+    {
+      "osisId": "S055.55.71",
+      "chapter": 55,
+      "number": 71,
+      "original": "فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ",
+      "omittedInBase": false,
+      "translation": "So which of your Lord’s marvels will you deny?"
+    },
+    {
+      "osisId": "S055.55.72",
+      "chapter": 55,
+      "number": 72,
+      "original": "حُورٌۭ مَّقۡصُورَٰتٌۭ فِی ٱلۡخِيَامِ",
+      "omittedInBase": false,
+      "translation": "Companions, secluded in the tents."
+    },
+    {
+      "osisId": "S055.55.73",
+      "chapter": 55,
+      "number": 73,
+      "original": "فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ",
+      "omittedInBase": false,
+      "translation": "So which of your Lord’s marvels will you deny?"
+    },
+    {
+      "osisId": "S055.55.74",
+      "chapter": 55,
+      "number": 74,
+      "original": "لَمۡ يَطۡمِثۡهُنَّ إِنسٌۭ قَبۡلَهُمۡ وَلَا جَآنٌّۭ",
+      "omittedInBase": false,
+      "translation": "Whom no human has touched before, nor jinn."
+    },
+    {
+      "osisId": "S055.55.75",
+      "chapter": 55,
+      "number": 75,
+      "original": "فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ",
+      "omittedInBase": false,
+      "translation": "So which of your Lord’s marvels will you deny?"
+    },
+    {
+      "osisId": "S055.55.76",
+      "chapter": 55,
+      "number": 76,
+      "original": "مُتَّكِـِٔينَ عَلَىٰ رَفۡرَفٍ خُضۡرٍۢ وَعَبۡقَرِیٍّ حِسَانٍۢ",
+      "omittedInBase": false,
+      "translation": "Reclining on green cushions, and exquisite carpets."
+    },
+    {
+      "osisId": "S055.55.77",
+      "chapter": 55,
+      "number": 77,
+      "original": "فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ",
+      "omittedInBase": false,
+      "translation": "So which of your Lord’s marvels will you deny?"
+    },
+    {
+      "osisId": "S055.55.78",
+      "chapter": 55,
+      "number": 78,
+      "original": "تَبَٰرَكَ ٱسۡمُ رَبِّكَ ذِی ٱلۡجَلَٰلِ وَٱلۡإِكۡرَامِ",
+      "omittedInBase": false,
+      "translation": "Blessed be the name of your Lord, Full of Majesty and Splendor."
+    }
+  ]
+}

@@ -101,21 +101,21 @@ export default async function BrowsePage({ params, searchParams }: Params) {
           </Link>}
         </div>
         {seo?.intro && <p className="max-w-prose text-sm leading-6 text-fg-secondary">{seo.intro}</p>}
-        {seo && <p className="text-sm text-fg-secondary">{seo.original === "English" ? "English" : `${seo.original} and English`} · {seo.translation}</p>}
+        {seo && <p className="text-sm text-fg-secondary">{seo.original==="English"?"English":seo.original+" and English"} · {seo.translation}</p>}
         {target.kind === "index" && <p className="text-sm leading-6 text-fg-secondary">Browse collections by religion. Shared books open the same text.</p>}
       </header>
       {target.kind === "index" && <Suspense fallback={<div aria-busy="true" aria-label="Loading text collections"><Skeleton className="h-14 w-full"/></div>}>
 
         <TraditionIndex searchParams={searchParams} />
       </Suspense>}
-      {target.kind === "category" && (target.category.slug==="quran"||target.category.slug==="book-of-mormon"&&!findCatalogBook("1-nephi")?.chapters.length)&&<Suspense fallback={<Skeleton className="h-14 w-full"/>}><SectionCategoryLink slug={target.category.slug}/></Suspense>}
-      {target.kind === "category" && childCategories(target.category.slug).some(({slug}) => categoryHasText(slug)) && <BrowseRows label="Subcategories" items={childCategories(target.category.slug)
+      {target.kind === "category" && (target.category.slug==="book-of-mormon"&&!findCatalogBook("1-nephi")?.chapters.length)&&<Suspense fallback={<Skeleton className="h-14 w-full"/>}><SectionCategoryLink slug={target.category.slug}/></Suspense>}
+      {target.kind === "category" && childCategories(target.category.slug).some(({slug})=>categoryHasText(slug)) && <BrowseRows label="Subcategories" items={childCategories(target.category.slug)
         .filter(({ slug }) => categoryHasText(slug))
         .map(({ slug, name }) => ({ href: browsePath([target.category.slug, slug]), name }))} />}
-      {target.kind === "category" && target.category.books.length > 0 && <BrowseRows label="Books" books items={target.category.books
+      {target.kind === "category" && target.category.books.length > 0 && <BrowseRows label={target.category.slug==="quran"?"Surahs":"Books"} books items={target.category.books
         .flatMap((slug) => {
           const entry = findCatalogBook(slug);
-          return entry?.chapters.length ? [{ href: browsePath([target.category.slug, slug]), name: entry.title }] : [];
+          return entry?.chapters.length ? [{ href: target.category.slug==="quran"?readPath(slug,entry.chapters[0]):browsePath([target.category.slug, slug]), name: entry.title }] : [];
         })} />}
       {target.kind === "subcategory" && <BrowseRows label="Books" books items={target.subcategory.books
         .flatMap((slug) => {
@@ -152,7 +152,7 @@ async function TraditionIndex({searchParams}: Pick<Params, "searchParams">) {
   const works=await listSectionTraditionWorks();
   const browseReligions:BrowseReligion[]=[...bibleBrowseReligions];
   const quran=works.find(w=>w.slug==="quran"),mormon=works.find(w=>w.slug==="book-of-mormon-1920");
-  const islamCollections=[...(quran?[{name:quran.title,href:sectionReaderHref(quran.slug)}]:[]),...(hadeethEncAvailable()?[{name:hadeethEncTitle,href:hadeethEncPath}]:[])];
+  const islamCollections=[...(findCatalogBook("al-fatiha")?[{name:"Quran",href:browsePath(["quran"])}]:quran?[{name:quran.title,href:sectionReaderHref(quran.slug)}]:[]),...(hadeethEncAvailable()?[{name:hadeethEncTitle,href:hadeethEncPath}]:[])];
   if(islamCollections.length)browseReligions.push({id:"islam",label:"Islam",href:islamCollections.length===1?islamCollections[0].href:"/browse?tradition=islam",collections:islamCollections});
   if((await searchParams).tradition==="islam"&&islamCollections.length)return <><header className={pageTitleRowClass}><PageBackLink href="/browse?tradition=all" label="All religions"/><h2 className="text-xl font-semibold">Islam</h2></header><BrowseRows label="Islamic texts" items={islamCollections}/><ResearchTools/></>;
   const mormonScripture = findCatalogBook("1-nephi")?.chapters.length
@@ -192,7 +192,7 @@ function TraditionPage({view}: {view: TraditionView}) {
       </div>
     </div>
     {seo?.intro && <p className="max-w-prose text-sm leading-6 text-fg-secondary">{seo.intro}</p>}
-    {seo && <p className="text-sm text-fg-secondary">{seo.original === "English" ? "English" : `${seo.original} and English`} · {seo.translation}</p>}
+    {seo && <p className="text-sm text-fg-secondary">{seo.original==="English"?"English":seo.original+" and English"} · {seo.translation}</p>}
     {book ? <ol aria-label="Chapters" className="grid grid-cols-[repeat(auto-fill,minmax(2.75rem,1fr))] gap-2 rounded-2xl bg-md-surface-container p-2">
       {book.chapters.map(number => <li key={number}>
         <Link href={readPath(book.slug, number)}

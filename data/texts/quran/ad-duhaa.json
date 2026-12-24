@@ -1,0 +1,97 @@
+{
+  "osis": "S093",
+  "slug": "ad-duhaa",
+  "title": "Ad-Duhaa",
+  "abbreviation": "S093",
+  "sortOrder": 93,
+  "verses": [
+    {
+      "osisId": "S093.93.1",
+      "chapter": 93,
+      "number": 1,
+      "original": "وَٱلضُّحَىٰ",
+      "omittedInBase": false,
+      "translation": "By the morning light."
+    },
+    {
+      "osisId": "S093.93.2",
+      "chapter": 93,
+      "number": 2,
+      "original": "وَٱلَّيۡلِ إِذَا سَجَىٰ",
+      "omittedInBase": false,
+      "translation": "And the night as it settles."
+    },
+    {
+      "osisId": "S093.93.3",
+      "chapter": 93,
+      "number": 3,
+      "original": "مَا وَدَّعَكَ رَبُّكَ وَمَا قَلَىٰ",
+      "omittedInBase": false,
+      "translation": "Your Lord did not abandon you, nor did He forget."
+    },
+    {
+      "osisId": "S093.93.4",
+      "chapter": 93,
+      "number": 4,
+      "original": "وَلَلۡٴَاخِرَةُ خَيۡرٌۭ لَّكَ مِنَ ٱلۡأُولَىٰ",
+      "omittedInBase": false,
+      "translation": "The Hereafter is better for you than the First."
+    },
+    {
+      "osisId": "S093.93.5",
+      "chapter": 93,
+      "number": 5,
+      "original": "وَلَسَوۡفَ يُعۡطِيكَ رَبُّكَ فَتَرۡضَىٰۤ",
+      "omittedInBase": false,
+      "translation": "And your Lord will give you, and you will be satisfied."
+    },
+    {
+      "osisId": "S093.93.6",
+      "chapter": 93,
+      "number": 6,
+      "original": "أَلَمۡ يَجِدۡكَ يَتِيمًۭا فَـَٔاوَىٰ",
+      "omittedInBase": false,
+      "translation": "Did He not find you orphaned, and sheltered you?"
+    },
+    {
+      "osisId": "S093.93.7",
+      "chapter": 93,
+      "number": 7,
+      "original": "وَوَجَدَكَ ضَآلًّۭا فَهَدَىٰ",
+      "omittedInBase": false,
+      "translation": "And found you wandering, and guided you?"
+    },
+    {
+      "osisId": "S093.93.8",
+      "chapter": 93,
+      "number": 8,
+      "original": "وَوَجَدَكَ عَآئِلًۭا فَأَغۡنَىٰ",
+      "omittedInBase": false,
+      "translation": "And found you in need, and enriched you?"
+    },
+    {
+      "osisId": "S093.93.9",
+      "chapter": 93,
+      "number": 9,
+      "original": "فَأَمَّا ٱلۡيَتِيمَ فَلَا تَقۡهَرۡ",
+      "omittedInBase": false,
+      "translation": "Therefore, do not mistreat the orphan."
+    },
+    {
+      "osisId": "S093.93.10",
+      "chapter": 93,
+      "number": 10,
+      "original": "وَأَمَّا ٱلسَّآئِلَ فَلَا تَنۡهَرۡ",
+      "omittedInBase": false,
+      "translation": "Nor rebuff the seeker."
+    },
+    {
+      "osisId": "S093.93.11",
+      "chapter": 93,
+      "number": 11,
+      "original": "وَأَمَّا بِنِعۡمَةِ رَبِّكَ فَحَدِّثۡ",
+      "omittedInBase": false,
+      "translation": "But proclaim the blessings of your Lord."
+    }
+  ]
+}

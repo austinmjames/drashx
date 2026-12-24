@@ -1,0 +1,97 @@
+{
+  "osis": "S101",
+  "slug": "al-qariah",
+  "title": "Al-Qari'ah",
+  "abbreviation": "S101",
+  "sortOrder": 101,
+  "verses": [
+    {
+      "osisId": "S101.101.1",
+      "chapter": 101,
+      "number": 1,
+      "original": "ٱلۡقَارِعَةُ",
+      "omittedInBase": false,
+      "translation": "The Shocker."
+    },
+    {
+      "osisId": "S101.101.2",
+      "chapter": 101,
+      "number": 2,
+      "original": "مَا ٱلۡقَارِعَةُ",
+      "omittedInBase": false,
+      "translation": "What is the Shocker?"
+    },
+    {
+      "osisId": "S101.101.3",
+      "chapter": 101,
+      "number": 3,
+      "original": "وَمَآ أَدۡرَىٰكَ مَا ٱلۡقَارِعَةُ",
+      "omittedInBase": false,
+      "translation": "What will explain to you what the Shocker is?"
+    },
+    {
+      "osisId": "S101.101.4",
+      "chapter": 101,
+      "number": 4,
+      "original": "يَوۡمَ يَكُونُ ٱلنَّاسُ كَٱلۡفَرَاشِ ٱلۡمَبۡثُوثِ",
+      "omittedInBase": false,
+      "translation": "The Day when the people will be like scattered moths."
+    },
+    {
+      "osisId": "S101.101.5",
+      "chapter": 101,
+      "number": 5,
+      "original": "وَتَكُونُ ٱلۡجِبَالُ كَٱلۡعِهۡنِ ٱلۡمَنفُوشِ",
+      "omittedInBase": false,
+      "translation": "And the mountains will be like tufted wool."
+    },
+    {
+      "osisId": "S101.101.6",
+      "chapter": 101,
+      "number": 6,
+      "original": "فَأَمَّا مَن ثَقُلَتۡ مَوَٰزِينُهُۥ",
+      "omittedInBase": false,
+      "translation": "As for him whose scales are heavy."
+    },
+    {
+      "osisId": "S101.101.7",
+      "chapter": 101,
+      "number": 7,
+      "original": "فَهُوَ فِی عِيشَةٍۢ رَّاضِيَةٍۢ",
+      "omittedInBase": false,
+      "translation": "He will be in a pleasant life."
+    },
+    {
+      "osisId": "S101.101.8",
+      "chapter": 101,
+      "number": 8,
+      "original": "وَأَمَّا مَنۡ خَفَّتۡ مَوَٰزِينُهُۥ",
+      "omittedInBase": false,
+      "translation": "But as for him whose scales are light."
+    },
+    {
+      "osisId": "S101.101.9",
+      "chapter": 101,
+      "number": 9,
+      "original": "فَأُمُّهُۥ هَاوِية",
+      "omittedInBase": false,
+      "translation": "His home is the Abyss."
+    },
+    {
+      "osisId": "S101.101.10",
+      "chapter": 101,
+      "number": 10,
+      "original": "وَمَآ أَدۡرَىٰكَ مَا هِيَهۡ",
+      "omittedInBase": false,
+      "translation": "Do you know what it is?"
+    },
+    {
+      "osisId": "S101.101.11",
+      "chapter": 101,
+      "number": 11,
+      "original": "نَارٌ حَامِيَةٌ",
+      "omittedInBase": false,
+      "translation": "A Raging Fire."
+    }
+  ]
+}

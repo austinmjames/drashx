@@ -1,0 +1,49 @@
+{
+  "osis": "S105",
+  "slug": "al-fil",
+  "title": "Al-Fil",
+  "abbreviation": "S105",
+  "sortOrder": 105,
+  "verses": [
+    {
+      "osisId": "S105.105.1",
+      "chapter": 105,
+      "number": 1,
+      "original": "أَلَمۡ تَرَ كَيۡفَ فَعَلَ رَبُّكَ بِأَصۡحَٰبِ ٱلۡفِيلِ",
+      "omittedInBase": false,
+      "translation": "Have you not considered how your Lord dealt with the People of the Elephant?"
+    },
+    {
+      "osisId": "S105.105.2",
+      "chapter": 105,
+      "number": 2,
+      "original": "أَلَمۡ يَجۡعَلۡ كَيۡدَهُمۡ فِی تَضۡلِيلٍۢ",
+      "omittedInBase": false,
+      "translation": "Did He not make their plan go wrong?"
+    },
+    {
+      "osisId": "S105.105.3",
+      "chapter": 105,
+      "number": 3,
+      "original": "وَأَرۡسَلَ عَلَيۡهِمۡ طَيۡرًا أَبَابِيلَ",
+      "omittedInBase": false,
+      "translation": "He sent against them swarms of birds."
+    },
+    {
+      "osisId": "S105.105.4",
+      "chapter": 105,
+      "number": 4,
+      "original": "تَرۡمِيهِم بِحِجَارَةٍۢ مِّن سِجِّيلٍۢ",
+      "omittedInBase": false,
+      "translation": "Throwing at them rocks of baked clay."
+    },
+    {
+      "osisId": "S105.105.5",
+      "chapter": 105,
+      "number": 5,
+      "original": "فَجَعَلَهُمۡ كَعَصۡفٍۢ مَّأۡكُولٍ",
+      "omittedInBase": false,
+      "translation": "Leaving them like chewed-up leaves."
+    }
+  ]
+}

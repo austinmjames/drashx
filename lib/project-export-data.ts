@@ -60,7 +60,7 @@ export async function loadExportProject(slug: string) {
     id: b.id, slug: b.slug, osis: b.osis_code, title: b.title, sort: b.works.sort_order * 1000 + b.sort_order, work: b.work_id,
     language: b.works.language_code,
     chapterCount: (b.chapters ?? []).reduce((max, chapter) => Math.max(max, chapter.number), 0),
-  })).filter(book => book.chapterCount > 0).sort((a,b) => a.sort - b.sort || a.id - b.id);
+  })).filter(book => book.chapterCount > 0 && findCatalogBook(book.slug)?.work !== "quran").sort((a,b) => a.sort - b.sort || a.id - b.id);
   const ids = new Set(books.map(b => b.id));
   const taxonomy = projectBookTaxonomy(available.filter(b => ids.has(b.id)).map(b => ({
     id: b.id, title: b.title, slug: b.slug, osisCode: b.osis_code, sortOrder: b.sort_order, workId: b.work_id, workTitle: b.works.title,
@@ -119,6 +119,7 @@ async function getChapter(db: DB, project: number, chapter: { id: number; number
 }
 
 export async function loadExportData(db: DB, project: {id: number; title: string}, books: ExportBook[], options: ExportOptions, numbering: VerseNumbering = "hebrew"): Promise<ExportData> {
+  if (books.some(book => Boolean(book.osis && findCatalogBook(book.osis)?.work === "quran"))) throw new Error("Quran export is not enabled for the current reference editions.");
   const range = options.range === "chapters" ? {start: options.start, end: options.end} : undefined;
   const settings = options.translation ? await readProjectTranslationSettings(db,project.id) : null;
   const edition = settings?.edition ?? "standard";

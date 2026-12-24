@@ -1,3 +1,4 @@
+import { canonicalChapterForBook } from "@/data/scripture-collections";
 import { ALL_BOOKS } from "@/scripts/catalog";
 import {
   LIBRARY_ROOTS,
@@ -358,5 +359,5 @@ export function resolveBrowsePath(path: readonly string[] | undefined): BrowseTa
 }
 
 export function readPath(bookSlug: string, chapter = 1): string {
-  return `/read/${bookSlug}/${chapter}`;
+  return `/read/${bookSlug}/${canonicalChapterForBook(bookSlug,chapter)}`;
 }

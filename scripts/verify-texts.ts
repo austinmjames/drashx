@@ -129,7 +129,7 @@ function main() {
   assert(Object.keys(expected).length === 66, "expected verse table should list 66 books");
 
   const catalog = JSON.parse(readFileSync(path.join(TEXTS, "catalog.json"), "utf8")) as TextCatalog;
-  assert(catalog.books.length === 81, `catalog has ${catalog.books.length} books`);
+  assert(catalog.books.length === 195, `catalog has ${catalog.books.length} books`);
   const tanakhBooks = catalog.books.filter((book) => book.work === "tanakh");
   const ntBooks = catalog.books.filter((book) => book.work === "nt");
   const bomBooks = catalog.books.filter((book) => book.work === "book-of-mormon");

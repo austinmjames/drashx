@@ -1,0 +1,505 @@
+{
+  "osis": "S053",
+  "slug": "an-najm",
+  "title": "An-Najm",
+  "abbreviation": "S053",
+  "sortOrder": 53,
+  "verses": [
+    {
+      "osisId": "S053.53.1",
+      "chapter": 53,
+      "number": 1,
+      "original": "وَٱلنَّجۡمِ إِذَا هَوَىٰ",
+      "omittedInBase": false,
+      "translation": "By the star as it goes down."
+    },
+    {
+      "osisId": "S053.53.2",
+      "chapter": 53,
+      "number": 2,
+      "original": "مَا ضَلَّ صَاحِبُكُمۡ وَمَا غَوَىٰ",
+      "omittedInBase": false,
+      "translation": "Your friend has not gone astray, nor has he erred."
+    },
+    {
+      "osisId": "S053.53.3",
+      "chapter": 53,
+      "number": 3,
+      "original": "وَمَا يَنطِقُ عَنِ ٱلۡهَوَىٰۤ",
+      "omittedInBase": false,
+      "translation": "Nor does he speak out of desire."
+    },
+    {
+      "osisId": "S053.53.4",
+      "chapter": 53,
+      "number": 4,
+      "original": "إِنۡ هُوَ إِلَّا وَحۡىٌۭ يُوحَىٰ",
+      "omittedInBase": false,
+      "translation": "It is but a revelation revealed."
+    },
+    {
+      "osisId": "S053.53.5",
+      "chapter": 53,
+      "number": 5,
+      "original": "عَلَّمَهُۥ شَدِيدُ ٱلۡقُوَىٰ",
+      "omittedInBase": false,
+      "translation": "Taught to him by the Extremely Powerful."
+    },
+    {
+      "osisId": "S053.53.6",
+      "chapter": 53,
+      "number": 6,
+      "original": "ذُو مِرَّةٍۢ فَٱسۡتَوَىٰ",
+      "omittedInBase": false,
+      "translation": "The one of vigor. He settled."
+    },
+    {
+      "osisId": "S053.53.7",
+      "chapter": 53,
+      "number": 7,
+      "original": "وَهُوَ بِٱلۡأُفُقِ ٱلۡأَعۡلَىٰ",
+      "omittedInBase": false,
+      "translation": "While he was at the highest horizon."
+    },
+    {
+      "osisId": "S053.53.8",
+      "chapter": 53,
+      "number": 8,
+      "original": "ثُمَّ دَنَا فَتَدَلَّىٰ",
+      "omittedInBase": false,
+      "translation": "Then he came near, and hovered around."
+    },
+    {
+      "osisId": "S053.53.9",
+      "chapter": 53,
+      "number": 9,
+      "original": "فَكَانَ قَابَ قَوۡسَيۡنِ أَوۡ أَدۡنَىٰ",
+      "omittedInBase": false,
+      "translation": "He was within two bows’ length, or closer."
+    },
+    {
+      "osisId": "S053.53.10",
+      "chapter": 53,
+      "number": 10,
+      "original": "فَأَوۡحَىٰۤ إِلَىٰ عَبۡدِهِۦ مَآ أَوۡحَىٰ",
+      "omittedInBase": false,
+      "translation": "Then He revealed to His servant what He revealed."
+    },
+    {
+      "osisId": "S053.53.11",
+      "chapter": 53,
+      "number": 11,
+      "original": "مَا كَذَبَ ٱلۡفُؤَادُ مَا رَأَىٰۤ",
+      "omittedInBase": false,
+      "translation": "The heart did not lie about what it saw."
+    },
+    {
+      "osisId": "S053.53.12",
+      "chapter": 53,
+      "number": 12,
+      "original": "أَفَتُمَٰرُونَهُۥ عَلَىٰ مَا يَرَىٰ",
+      "omittedInBase": false,
+      "translation": "Will you dispute with him concerning what he saw?"
+    },
+    {
+      "osisId": "S053.53.13",
+      "chapter": 53,
+      "number": 13,
+      "original": "وَلَقَدۡ رَءَاهُ نَزۡلَةً أُخۡرَىٰ",
+      "omittedInBase": false,
+      "translation": "He saw him on another descent."
+    },
+    {
+      "osisId": "S053.53.14",
+      "chapter": 53,
+      "number": 14,
+      "original": "عِندَ سِدۡرَةِ ٱلۡمُنتَهَىٰ",
+      "omittedInBase": false,
+      "translation": "At the Lotus Tree of the Extremity."
+    },
+    {
+      "osisId": "S053.53.15",
+      "chapter": 53,
+      "number": 15,
+      "original": "عِندَهَا جَنَّةُ ٱلۡمَأۡوَىٰۤ",
+      "omittedInBase": false,
+      "translation": "Near which is the Garden of Repose."
+    },
+    {
+      "osisId": "S053.53.16",
+      "chapter": 53,
+      "number": 16,
+      "original": "إِذۡ يَغۡشَى ٱلسِّدۡرَةَ مَا يَغۡشَىٰ",
+      "omittedInBase": false,
+      "translation": "As there covered the Lotus Tree what covered it."
+    },
+    {
+      "osisId": "S053.53.17",
+      "chapter": 53,
+      "number": 17,
+      "original": "مَا زَاغَ ٱلۡبَصَرُ وَمَا طَغَىٰ",
+      "omittedInBase": false,
+      "translation": "The sight did not waver, nor did it exceed."
+    },
+    {
+      "osisId": "S053.53.18",
+      "chapter": 53,
+      "number": 18,
+      "original": "لَقَدۡ رَأَىٰ مِنۡ ءَايَٰتِ رَبِّهِ ٱلۡكُبۡرَىٰۤ",
+      "omittedInBase": false,
+      "translation": "He saw some of the Great Signs of his Lord."
+    },
+    {
+      "osisId": "S053.53.19",
+      "chapter": 53,
+      "number": 19,
+      "original": "أَفَرَءَيۡتُمُ ٱللَّٰتَ وَٱلۡعُزَّىٰ",
+      "omittedInBase": false,
+      "translation": "Have you considered al-Lat and al-Uzza?"
+    },
+    {
+      "osisId": "S053.53.20",
+      "chapter": 53,
+      "number": 20,
+      "original": "وَمَنَوٰةَ ٱلثَّالِثَةَ ٱلۡأُخۡرَىٰۤ",
+      "omittedInBase": false,
+      "translation": "And Manat, the third one, the other?"
+    },
+    {
+      "osisId": "S053.53.21",
+      "chapter": 53,
+      "number": 21,
+      "original": "أَلَكُمُ ٱلذَّكَرُ وَلَهُ ٱلۡأُنثَىٰ",
+      "omittedInBase": false,
+      "translation": "Are you to have the males, and He the females?"
+    },
+    {
+      "osisId": "S053.53.22",
+      "chapter": 53,
+      "number": 22,
+      "original": "تِلۡكَ إِذًۭا قِسۡمَةٌۭ ضِيزَىٰۤ",
+      "omittedInBase": false,
+      "translation": "What a bizarre distribution."
+    },
+    {
+      "osisId": "S053.53.23",
+      "chapter": 53,
+      "number": 23,
+      "original": "إِنۡ هِیَ إِلَّآ أَسۡمَآءٌۭ سَمَّيۡتُمُوهَآ أَنتُمۡ وَءَابَآؤُكُم مَّآ أَنزَلَ ٱللَّهُ بِهَا مِن سُلۡطَٰنٍۚ إِن يَتَّبِعُونَ إِلَّا ٱلظَّنَّ وَمَا تَهۡوَى ٱلۡأَنفُسُۖ وَلَقَدۡ جَآءَهُم مِّن رَّبِّهِمُ ٱلۡهُدَىٰۤ",
+      "omittedInBase": false,
+      "translation": "These are nothing but names, which you have devised, you and your ancestors, for which Allah sent down no authority. They follow nothing but assumptions, and what the ego desires, even though guidance has come to them from their Lord."
+    },
+    {
+      "osisId": "S053.53.24",
+      "chapter": 53,
+      "number": 24,
+      "original": "أَمۡ لِلۡإِنسَٰنِ مَا تَمَنَّىٰ",
+      "omittedInBase": false,
+      "translation": "Or is the human being to have whatever he desires?"
+    },
+    {
+      "osisId": "S053.53.25",
+      "chapter": 53,
+      "number": 25,
+      "original": "فَلِلَّهِ ٱلۡٴَاخِرَةُ وَٱلۡأُولَىٰ",
+      "omittedInBase": false,
+      "translation": "To Allah belong the Last and the First."
+    },
+    {
+      "osisId": "S053.53.26",
+      "chapter": 53,
+      "number": 26,
+      "original": "وَكَم مِّن مَّلَكٍۢ فِی ٱلسَّمَٰوَٰتِ لَا تُغۡنِی شَفَٰعَتُهُمۡ شَيۡـًٔا إِلَّا مِنۢ بَعۡدِ أَن يَأۡذَنَ ٱللَّهُ لِمَن يَشَآءُ وَيَرۡضَىٰۤ",
+      "omittedInBase": false,
+      "translation": "How many an angel is there in the heavens whose intercession avails nothing, except after Allah gives permission to whomever He wills, and approves?"
+    },
+    {
+      "osisId": "S053.53.27",
+      "chapter": 53,
+      "number": 27,
+      "original": "إِنَّ ٱلَّذِينَ لَا يُؤۡمِنُونَ بِٱلۡٴَاخِرَةِ لَيُسَمُّونَ ٱلۡمَلَٰٓئِكَةَ تَسۡمِيَةَ ٱلۡأُنثَىٰ",
+      "omittedInBase": false,
+      "translation": "Those who do not believe in the Hereafter give the angels the names of females."
+    },
+    {
+      "osisId": "S053.53.28",
+      "chapter": 53,
+      "number": 28,
+      "original": "وَمَا لَهُم بِهِۦ مِنۡ عِلۡمٍۖ إِن يَتَّبِعُونَ إِلَّا ٱلظَّنَّۖ وَإِنَّ ٱلظَّنَّ لَا يُغۡنِی مِنَ ٱلۡحَقِّ شَيۡـًۭٔا",
+      "omittedInBase": false,
+      "translation": "They have no knowledge of that. They only follow assumptions, and assumptions are no substitute for the truth."
+    },
+    {
+      "osisId": "S053.53.29",
+      "chapter": 53,
+      "number": 29,
+      "original": "فَأَعۡرِضۡ عَن مَّن تَوَلَّىٰ عَن ذِكۡرِنَا وَلَمۡ يُرِدۡ إِلَّا ٱلۡحَيَوٰةَ ٱلدُّنۡيَا",
+      "omittedInBase": false,
+      "translation": "So avoid him who has turned away from Our remembrance, and desires nothing but the present life."
+    },
+    {
+      "osisId": "S053.53.30",
+      "chapter": 53,
+      "number": 30,
+      "original": "ذَٰلِكَ مَبۡلَغُهُم مِّنَ ٱلۡعِلۡمِۗ إِنَّ رَبَّكَ هُوَ أَعۡلَمُ بِمَن ضَلَّ عَن سَبِيلِهِۦ وَهُوَ أَعۡلَمُ بِمَنِ ٱهۡتَدَىٰ",
+      "omittedInBase": false,
+      "translation": "That is the extent of their knowledge. Your Lord knows best who has strayed from His path, and He knows best who has accepted guidance."
+    },
+    {
+      "osisId": "S053.53.31",
+      "chapter": 53,
+      "number": 31,
+      "original": "وَلِلَّهِ مَا فِی ٱلسَّمَٰوَٰتِ وَمَا فِی ٱلۡأَرۡضِ لِيَجۡزِیَ ٱلَّذِينَ أَسَٰٓـُٔوا۟ بِمَا عَمِلُوا۟ وَيَجۡزِیَ ٱلَّذِينَ أَحۡسَنُوا۟ بِٱلۡحُسۡنَى",
+      "omittedInBase": false,
+      "translation": "To Allah belongs whatever is in the heavens and whatever is on earth. He will repay those who do evil according to their deeds, and recompense those who do good with the best."
+    },
+    {
+      "osisId": "S053.53.32",
+      "chapter": 53,
+      "number": 32,
+      "original": "ٱلَّذِينَ يَجۡتَنِبُونَ كَبَٰٓئِرَ ٱلۡإِثۡمِ وَٱلۡفَوَٰحِشَ إِلَّا ٱللَّمَمَۗ إِنَّ رَبَّكَ وَٰسِعُ ٱلۡمَغۡفِرَةِۚ هُوَ أَعۡلَمُ بِكُمۡ إِذۡ أَنشَأَكُم مِّنَ ٱلۡأَرۡضِ وَإِذۡ أَنتُمۡ أَجِنَّةٌۭ فِی بُطُونِ أُمَّهَٰتِكُمۡۖ فَلَا تُزَكُّوٓا۟ أَنفُسَكُمۡۖ هُوَ أَعۡلَمُ بِمَنِ ٱتَّقَىٰۤ",
+      "omittedInBase": false,
+      "translation": "Those who avoid gross sins and indecencies—except for minor lapses—your Lord is of Vast Forgiveness. He knows you well, ever since He created you from the earth, and ever since you were embryos in your mothers’ wombs. So do not acclaim your own virtue; He is fully aware of the righteous."
+    },
+    {
+      "osisId": "S053.53.33",
+      "chapter": 53,
+      "number": 33,
+      "original": "أَفَرَءَيۡتَ ٱلَّذِی تَوَلَّىٰ",
+      "omittedInBase": false,
+      "translation": "Have you considered him who turned away?"
+    },
+    {
+      "osisId": "S053.53.34",
+      "chapter": 53,
+      "number": 34,
+      "original": "وَأَعۡطَىٰ قَلِيلًۭا وَأَكۡدَىٰۤ",
+      "omittedInBase": false,
+      "translation": "And gave a little, and held back?"
+    },
+    {
+      "osisId": "S053.53.35",
+      "chapter": 53,
+      "number": 35,
+      "original": "أَعِندَهُۥ عِلۡمُ ٱلۡغَيۡبِ فَهُوَ يَرَىٰۤ",
+      "omittedInBase": false,
+      "translation": "Does he possess knowledge of the unseen, and can therefore foresee?"
+    },
+    {
+      "osisId": "S053.53.36",
+      "chapter": 53,
+      "number": 36,
+      "original": "أَمۡ لَمۡ يُنَبَّأۡ بِمَا فِی صُحُفِ مُوسَىٰ",
+      "omittedInBase": false,
+      "translation": "Or was he not informed of what is in the Scrolls of Moses?"
+    },
+    {
+      "osisId": "S053.53.37",
+      "chapter": 53,
+      "number": 37,
+      "original": "وَإِبۡرَٰهِيمَ ٱلَّذِی وَفَّىٰۤ",
+      "omittedInBase": false,
+      "translation": "And of Abraham, who fulfilled?"
+    },
+    {
+      "osisId": "S053.53.38",
+      "chapter": 53,
+      "number": 38,
+      "original": "أَلَّا تَزِرُ وَازِرَةٌۭ وِزۡرَ أُخۡرَىٰ",
+      "omittedInBase": false,
+      "translation": "That no soul bears the burdens of another soul."
+    },
+    {
+      "osisId": "S053.53.39",
+      "chapter": 53,
+      "number": 39,
+      "original": "وَأَن لَّيۡسَ لِلۡإِنسَٰنِ إِلَّا مَا سَعَىٰ",
+      "omittedInBase": false,
+      "translation": "And that the human being attains only what he strives for."
+    },
+    {
+      "osisId": "S053.53.40",
+      "chapter": 53,
+      "number": 40,
+      "original": "وَأَنَّ سَعۡيَهُۥ سَوۡفَ يُرَىٰ",
+      "omittedInBase": false,
+      "translation": "And that his efforts will be witnessed."
+    },
+    {
+      "osisId": "S053.53.41",
+      "chapter": 53,
+      "number": 41,
+      "original": "ثُمَّ يُجۡزَىٰهُ ٱلۡجَزَآءَ ٱلۡأَوۡفَىٰ",
+      "omittedInBase": false,
+      "translation": "Then he will be rewarded for it the fullest reward."
+    },
+    {
+      "osisId": "S053.53.42",
+      "chapter": 53,
+      "number": 42,
+      "original": "وَأَنَّ إِلَىٰ رَبِّكَ ٱلۡمُنتَهَىٰ",
+      "omittedInBase": false,
+      "translation": "And that to your Lord is the finality."
+    },
+    {
+      "osisId": "S053.53.43",
+      "chapter": 53,
+      "number": 43,
+      "original": "وَأَنَّهُۥ هُوَ أَضۡحَكَ وَأَبۡكَىٰ",
+      "omittedInBase": false,
+      "translation": "And that it is He who causes laughter and weeping."
+    },
+    {
+      "osisId": "S053.53.44",
+      "chapter": 53,
+      "number": 44,
+      "original": "وَأَنَّهُۥ هُوَ أَمَاتَ وَأَحۡيَا",
+      "omittedInBase": false,
+      "translation": "And that it is He who gives death and life."
+    },
+    {
+      "osisId": "S053.53.45",
+      "chapter": 53,
+      "number": 45,
+      "original": "وَأَنَّهُۥ خَلَقَ ٱلزَّوۡجَيۡنِ ٱلذَّكَرَ وَٱلۡأُنثَىٰ",
+      "omittedInBase": false,
+      "translation": "And that it is He who created the two kinds—the male and the female."
+    },
+    {
+      "osisId": "S053.53.46",
+      "chapter": 53,
+      "number": 46,
+      "original": "مِن نُّطۡفَةٍ إِذَا تُمۡنَىٰ",
+      "omittedInBase": false,
+      "translation": "From a sperm drop, when emitted."
+    },
+    {
+      "osisId": "S053.53.47",
+      "chapter": 53,
+      "number": 47,
+      "original": "وَأَنَّ عَلَيۡهِ ٱلنَّشۡأَةَ ٱلۡأُخۡرَىٰ",
+      "omittedInBase": false,
+      "translation": "And that upon Him is the next existence."
+    },
+    {
+      "osisId": "S053.53.48",
+      "chapter": 53,
+      "number": 48,
+      "original": "وَأَنَّهُۥ هُوَ أَغۡنَىٰ وَأَقۡنَىٰ",
+      "omittedInBase": false,
+      "translation": "And that it is He who enriches and impoverishes."
+    },
+    {
+      "osisId": "S053.53.49",
+      "chapter": 53,
+      "number": 49,
+      "original": "وَأَنَّهُۥ هُوَ رَبُّ ٱلشِّعۡرَىٰ",
+      "omittedInBase": false,
+      "translation": "And that it is He who is the Lord of Sirius."
+    },
+    {
+      "osisId": "S053.53.50",
+      "chapter": 53,
+      "number": 50,
+      "original": "وَأَنَّهُۥٓ أَهۡلَكَ عَادًا ٱلۡأُولَىٰ",
+      "omittedInBase": false,
+      "translation": "And that it is He who destroyed the first Aad."
+    },
+    {
+      "osisId": "S053.53.51",
+      "chapter": 53,
+      "number": 51,
+      "original": "وَثَمُودَا۟ فَمَآ أَبۡقَىٰ",
+      "omittedInBase": false,
+      "translation": "And Thamood, sparing no one."
+    },
+    {
+      "osisId": "S053.53.52",
+      "chapter": 53,
+      "number": 52,
+      "original": "وَقَوۡمَ نُوحٍۢ مِّن قَبۡلُۖ إِنَّهُمۡ كَانُوا۟ هُمۡ أَظۡلَمَ وَأَطۡغَىٰ",
+      "omittedInBase": false,
+      "translation": "And the people of Noah before that; for they were most unjust and most oppressive."
+    },
+    {
+      "osisId": "S053.53.53",
+      "chapter": 53,
+      "number": 53,
+      "original": "وَٱلۡمُؤۡتَفِكَةَ أَهۡوَىٰ",
+      "omittedInBase": false,
+      "translation": "And He toppled the ruined cities."
+    },
+    {
+      "osisId": "S053.53.54",
+      "chapter": 53,
+      "number": 54,
+      "original": "فَغَشَّىٰهَا مَا غَشَّىٰ",
+      "omittedInBase": false,
+      "translation": "And covered them with whatever covered them."
+    },
+    {
+      "osisId": "S053.53.55",
+      "chapter": 53,
+      "number": 55,
+      "original": "فَبِأَىِّ ءَالَآءِ رَبِّكَ تَتَمَارَىٰ",
+      "omittedInBase": false,
+      "translation": "So which of your Lord’s marvels can you deny?"
+    },
+    {
+      "osisId": "S053.53.56",
+      "chapter": 53,
+      "number": 56,
+      "original": "هَٰذَا نَذِيرٌۭ مِّنَ ٱلنُّذُرِ ٱلۡأُولَىٰۤ",
+      "omittedInBase": false,
+      "translation": "This is a warning, just like the first warnings."
+    },
+    {
+      "osisId": "S053.53.57",
+      "chapter": 53,
+      "number": 57,
+      "original": "أَزِفَتِ ٱلۡٴَازِفَةُ",
+      "omittedInBase": false,
+      "translation": "The inevitable is imminent."
+    },
+    {
+      "osisId": "S053.53.58",
+      "chapter": 53,
+      "number": 58,
+      "original": "لَيۡسَ لَهَا مِن دُونِ ٱللَّهِ كَاشِفَةٌ",
+      "omittedInBase": false,
+      "translation": "None besides Allah can unveil it."
+    },
+    {
+      "osisId": "S053.53.59",
+      "chapter": 53,
+      "number": 59,
+      "original": "أَفَمِنۡ هَٰذَا ٱلۡحَدِيثِ تَعۡجَبُونَ",
+      "omittedInBase": false,
+      "translation": "Do you marvel at this discourse?"
+    },
+    {
+      "osisId": "S053.53.60",
+      "chapter": 53,
+      "number": 60,
+      "original": "وَتَضۡحَكُونَ وَلَا تَبۡكُونَ",
+      "omittedInBase": false,
+      "translation": "And laugh, and do not weep?"
+    },
+    {
+      "osisId": "S053.53.61",
+      "chapter": 53,
+      "number": 61,
+      "original": "وَأَنتُمۡ سَٰمِدُونَ",
+      "omittedInBase": false,
+      "translation": "Lost in your frivolity?"
+    },
+    {
+      "osisId": "S053.53.62",
+      "chapter": 53,
+      "number": 62,
+      "original": "فَٱسۡجُدُوا۟ لِلَّهِ وَٱعۡبُدُوا۟",
+      "omittedInBase": false,
+      "translation": "So bow down to Allah, and worship!"
+    }
+  ]
+}

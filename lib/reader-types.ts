@@ -39,6 +39,7 @@ export type ReaderChapter = {
   work?: string;
   chapterLabel?: string;
   verseLabel?: string;
+  sourceAttribution?: string;
   showWorkTitle?: boolean;
   source: "database" | "files";
   notice: string | null;

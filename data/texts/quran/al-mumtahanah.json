@@ -1,0 +1,113 @@
+{
+  "osis": "S060",
+  "slug": "al-mumtahanah",
+  "title": "Al-Mumtahanah",
+  "abbreviation": "S060",
+  "sortOrder": 60,
+  "verses": [
+    {
+      "osisId": "S060.60.1",
+      "chapter": 60,
+      "number": 1,
+      "original": "يَٰٓأَيُّهَاء ٱلَّذِينَ ءَامَنُوا۟ لَا تَتَّخِذُوا۟ عَدُوِّی وَعَدُوَّكُمۡ أَوۡلِيَآءَ تُلۡقُونَ إِلَيۡهِم بِٱلۡمَوَدَّةِ وَقَدۡ كَفَرُوا۟ بِمَا جَآءَكُم مِّنَ ٱلۡحَقِّ يُخۡرِجُونَ ٱلرَّسُولَ وَإِيَّاكُمۡ أَن تُؤۡمِنُوا۟ بِٱللَّهِ رَبِّكُمۡ إِن كُنتُمۡ خَرَجۡتُمۡ جِهَٰدًۭا فِی سَبِيلِی وَٱبۡتِغَآءَ مَرۡضَاتِیۚ تُسِرُّونَ إِلَيۡهِم بِٱلۡمَوَدَّةِ وَأَنَا۠ أَعۡلَمُ بِمَآ أَخۡفَيۡتُمۡ وَمَآ أَعۡلَنتُمۡۚ وَمَن يَفۡعَلۡهُ مِنكُمۡ فَقَدۡ ضَلَّ سَوَآءَ ٱلسَّبِيلِ",
+      "omittedInBase": false,
+      "translation": "O you who believe! Do not take My enemies and your enemies for supporters, offering them affection, when they have disbelieved in what has come to you of the truth. They have expelled the Messenger, and you, because you believed in Allah, your Lord. If you have mobilized to strive for My cause, seeking My approval, how can you secretly love them? I know what you conceal and what you reveal. Whoever among you does that has strayed from the right way."
+    },
+    {
+      "osisId": "S060.60.2",
+      "chapter": 60,
+      "number": 2,
+      "original": "إِن يَثۡقَفُوكُمۡ يَكُونُوا۟ لَكُمۡ أَعۡدَآءًۭ وَيَبۡسُطُوٓا۟ إِلَيۡكُمۡ أَيۡدِيَهُمۡ وَأَلۡسِنَتَهُم بِٱلسُّوٓءِ وَوَدُّوا۟ لَوۡ تَكۡفُرُونَ",
+      "omittedInBase": false,
+      "translation": "Whenever they encounter you, they treat you as enemies, and they stretch their hands and tongues against you with malice. They wish that you would disbelieve."
+    },
+    {
+      "osisId": "S060.60.3",
+      "chapter": 60,
+      "number": 3,
+      "original": "لَن تَنفَعَكُمۡ أَرۡحَامُكُمۡ وَلَآ أَوۡلَٰدُكُمۡۚ يَوۡمَ ٱلۡقِيَٰمَةِ يَفۡصِلُ بَيۡنَكُمۡۚ وَٱللَّهُ بِمَا تَعۡمَلُونَ بَصِيرٌۭ",
+      "omittedInBase": false,
+      "translation": "Neither your relatives nor your children will benefit you on the Day of Resurrection. He will separate between you. Allah is Observant of what you do."
+    },
+    {
+      "osisId": "S060.60.4",
+      "chapter": 60,
+      "number": 4,
+      "original": "قَدۡ كَانَتۡ لَكُمۡ أُسۡوَةٌ حَسَنَةٌۭ فِیٓ إِبۡرَٰهِيمَ وَٱلَّذِينَ مَعَهُۥٓ إِذۡ قَالُوا۟ لِقَوۡمِهِمۡ إِنَّا بُرَءَٰٓؤُا۟ مِنكُمۡ وَمِمَّا تَعۡبُدُونَ مِن دُونِ ٱللَّهِ كَفَرۡنَا بِكُمۡ وَبَدَا بَيۡنَنَا وَبَيۡنَكُمُ ٱلۡعَدَٰوَةُ وَٱلۡبَغۡضَآءُ أَبَدًا حَتَّىٰ تُؤۡمِنُوا۟ بِٱللَّهِ وَحۡدَهُۥٓ إِلَّا قَوۡلَ إِبۡرَٰهِيمَ لِأَبِيهِ لَأَسۡتَغۡفِرَنَّ لَكَ وَمَآ أَمۡلِكُ لَكَ مِنَ ٱللَّهِ مِن شَىۡءٍۢۖ رَّبَّنَا عَلَيۡكَ تَوَكَّلۡنَا وَإِلَيۡكَ أَنَبۡنَا وَإِلَيۡكَ ٱلۡمَصِيرُ",
+      "omittedInBase": false,
+      "translation": "You have had an excellent example in Abraham and those with him; when they said to their people, “We are quit of you, and what you worship apart from Allah. We denounce you. Enmity and hatred has surfaced between us and you, forever, until you believe in Allah alone.” Except for the words of Abraham to his father, “I will ask forgiveness for you, though I have no power from Allah to do anything for you.” “Our Lord, in You we trust, and to You we repent, and to You is the ultimate resort."
+    },
+    {
+      "osisId": "S060.60.5",
+      "chapter": 60,
+      "number": 5,
+      "original": "رَبَّنَا لَا تَجۡعَلۡنَا فِتۡنَةًۭ لِّلَّذِينَ كَفَرُوا۟ وَٱغۡفِرۡ لَنَا رَبَّنَآۖ إِنَّكَ أَنتَ ٱلۡعَزِيزُ ٱلۡحَكِيمُ",
+      "omittedInBase": false,
+      "translation": "Our Lord, do not make us a target for those who disbelieve, and forgive us, our Lord. You are indeed the Mighty and Wise.”"
+    },
+    {
+      "osisId": "S060.60.6",
+      "chapter": 60,
+      "number": 6,
+      "original": "لَقَدۡ كَانَ لَكُمۡ فِيهِمۡ أُسۡوَةٌ حَسَنَةٌۭ لِّمَن كَانَ يَرۡجُوا۟ ٱللَّهَ وَٱلۡيَوۡمَ ٱلۡٴَاخِرَۚ وَمَن يَتَوَلَّ فَإِنَّ ٱللَّهَ هُوَ ٱلۡغَنِیُّ ٱلۡحَمِيدُ",
+      "omittedInBase": false,
+      "translation": "There is an excellent example in them for you—for anyone who seeks Allah and the Last Day. But whoever turns away—Allah is the Self-Sufficient, the Most Praised."
+    },
+    {
+      "osisId": "S060.60.7",
+      "chapter": 60,
+      "number": 7,
+      "original": "عَسَى ٱللَّهُ أَن يَجۡعَلَ بَيۡنَكُمۡ وَبَيۡنَ ٱلَّذِينَ عَادَيۡتُم مِّنۡهُم مَّوَدَّةًۭۚ وَٱللَّهُ قَدِيرٌۭۚ وَٱللَّهُ غَفُورٌۭ رَّحِيمٌۭ",
+      "omittedInBase": false,
+      "translation": "Perhaps Allah will plant affection between you and those of them you consider enemies. Allah is Capable. Allah is Forgiving and Merciful."
+    },
+    {
+      "osisId": "S060.60.8",
+      "chapter": 60,
+      "number": 8,
+      "original": "لَّا يَنۡهَىٰكُمُ ٱللَّهُ عَنِ ٱلَّذِينَ لَمۡ يُقَٰتِلُوكُمۡ فِی ٱلدِّينِ وَلَمۡ يُخۡرِجُوكُم مِّن دِيَٰرِكُمۡ أَن تَبَرُّوهُمۡ وَتُقۡسِطُوٓا۟ إِلَيۡهِمۡۚ إِنَّ ٱللَّهَ يُحِبُّ ٱلۡمُقۡسِطِينَ",
+      "omittedInBase": false,
+      "translation": "As for those who have not fought against you for your religion, nor expelled you from your homes, Allah does not prohibit you from dealing with them kindly and equitably. Allah loves the equitable."
+    },
+    {
+      "osisId": "S060.60.9",
+      "chapter": 60,
+      "number": 9,
+      "original": "إِنَّمَا يَنۡهَىٰكُمُ ٱللَّهُ عَنِ ٱلَّذِينَ قَٰتَلُوكُمۡ فِی ٱلدِّينِ وَأَخۡرَجُوكُم مِّن دِيَٰرِكُمۡ وَظَٰهَرُوا۟ عَلَىٰۤ إِخۡرَاجِكُمۡ أَن تَوَلَّوۡهُمۡۚ وَمَن يَتَوَلَّهُمۡ فَأُو۟لَٰٓئِكَ هُمُ ٱلظَّٰلِمُونَ",
+      "omittedInBase": false,
+      "translation": "But Allah prohibits you from befriending those who fought against you over your religion, and expelled you from your homes, and aided in your expulsion. Whoever takes them for friends—these are the wrongdoers."
+    },
+    {
+      "osisId": "S060.60.10",
+      "chapter": 60,
+      "number": 10,
+      "original": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓا۟ إِذَا جَآءَكُمُ ٱلۡمُؤۡمِنَٰتُ مُهَٰجِرَٰتٍۢ فَٱمۡتَحِنُوهُنَّۖ ٱللَّهُ أَعۡلَمُ بِإِيمَٰنِهِنَّۖ فَإِنۡ عَلِمۡتُمُوهُنَّ مُؤۡمِنَٰتٍۢ فَلَا تَرۡجِعُوهُنَّ إِلَى ٱلۡكُفَّارِۖ لَا هُنَّ حِلٌّۭ لَّهُمۡ وَلَا هُمۡ يَحِلُّونَ لَهُنَّۖ وَءَاتُوهُم مَّآ أَنفَقُوا۟ۚ وَلَا جُنَاحَ عَلَيۡكُمۡ أَن تَنكِحُوهُنَّ إِذَآ ءَاتَيۡتُمُوهُنَّ أُجُورَهُنَّۚ وَلَا تُمۡسِكُوا۟ بِعِصَمِ ٱلۡكَوَافِرِ وَسۡـَٔلُوا۟ مَآ أَنفَقۡتُمۡ وَلۡيَسۡـَٔلُوا۟ مَآ أَنفَقُوا۟ۚ ذَٰلِكُمۡ حُكۡمُ ٱللَّهِۖ يَحۡكُمُ بَيۡنَكُمۡۚ وَٱللَّهُ عَلِيمٌ حَكِيمٌۭ",
+      "omittedInBase": false,
+      "translation": "O you who believe! When believing women come to you emigrating, test them. Allah is Aware of their faith. And if you find them to be faithful, do not send them back to the unbelievers. They are not lawful for them, nor are they lawful for them. But give them what they have spent. You are not at fault if you marry them, provided you give them their compensation. And do not hold on to ties with unbelieving women, but demand what you have spent, and let them demand what they have spent. This is the rule of Allah; He rules among you. Allah is Knowing and Wise."
+    },
+    {
+      "osisId": "S060.60.11",
+      "chapter": 60,
+      "number": 11,
+      "original": "وَإِن فَاتَكُمۡ شَىۡءٌۭ مِّنۡ أَزۡوَٰجِكُمۡ إِلَى ٱلۡكُفَّارِ فَعَاقَبۡتُمۡ فَـَٔاتُوا۟ ٱلَّذِينَ ذَهَبَتۡ أَزۡوَٰجُهُم مِّثۡلَ مَآ أَنفَقُوا۟ۚ وَٱتَّقُوا۟ ٱللَّهَ ٱلَّذِیٓ أَنتُم بِهِۦ مُؤۡمِنُونَ",
+      "omittedInBase": false,
+      "translation": "If any of your wives desert you to the unbelievers, and you decide to penalize them, give those whose wives have gone away the equivalent of what they had spent. And fear Allah, in whom you are believers."
+    },
+    {
+      "osisId": "S060.60.12",
+      "chapter": 60,
+      "number": 12,
+      "original": "يَٰٓأَيُّهَا ٱلنَّبِیُّ إِذَا جَآءَكَ ٱلۡمُؤۡمِنَٰتُ يُبَايِعۡنَكَ عَلَىٰۤ أَن لَّا يُشۡرِكۡنَ بِٱللَّهِ شَيۡـًۭٔا وَلَا يَسۡرِقۡنَ وَلَا يَزۡنِينَ وَلَا يَقۡتُلۡنَ أَوۡلَٰدَهُنَّ وَلَا يَأۡتِينَ بِبُهۡتَٰنٍۢ يَفۡتَرِينَهُۥ بَيۡنَ أَيۡدِيهِنَّ وَأَرۡجُلِهِنَّ وَلَا يَعۡصِينَكَ فِی مَعۡرُوفٍۢ فَبَايِعۡهُنَّ وَٱسۡتَغۡفِرۡ لَهُنَّ ٱللَّهَۖ إِنَّ ٱللَّهَ غَفُورٌۭ رَّحِيمٌۭ",
+      "omittedInBase": false,
+      "translation": "O Prophet! If believing women come to you, pledging allegiance to you, on condition that they will not associate anything with Allah, nor steal, nor commit adultery, nor kill their children, nor commit perjury as to parenthood, nor disobey you in anything righteous, accept their allegiance and ask Allah’s forgiveness for them. Allah is Forgiving and Merciful."
+    },
+    {
+      "osisId": "S060.60.13",
+      "chapter": 60,
+      "number": 13,
+      "original": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ لَا تَتَوَلَّوۡا۟ قَوۡمًا غَضِبَ ٱللَّهُ عَلَيۡهِمۡ قَدۡ يَئِسُوا۟ مِنَ ٱلۡٴَاخِرَةِ كَمَا يَئِسَ ٱلۡكُفَّارُ مِنۡ أَصۡحَٰبِ ٱلۡقُبُورِ",
+      "omittedInBase": false,
+      "translation": "O you who believe! Do not befriend people with whom Allah has become angry, and have despaired of the Hereafter, as the faithless have despaired of the occupants of the graves."
+    }
+  ]
+}

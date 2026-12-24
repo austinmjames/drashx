@@ -1,0 +1,329 @@
+{
+  "osis": "S078",
+  "slug": "an-naba",
+  "title": "An-Naba",
+  "abbreviation": "S078",
+  "sortOrder": 78,
+  "verses": [
+    {
+      "osisId": "S078.78.1",
+      "chapter": 78,
+      "number": 1,
+      "original": "عَمَّ يَتَسَآءَلُونَ",
+      "omittedInBase": false,
+      "translation": "What are they asking one another about?"
+    },
+    {
+      "osisId": "S078.78.2",
+      "chapter": 78,
+      "number": 2,
+      "original": "عَنِ ٱلنَّبَإِ ٱلۡعَظِيمِ",
+      "omittedInBase": false,
+      "translation": "About the Great Event."
+    },
+    {
+      "osisId": "S078.78.3",
+      "chapter": 78,
+      "number": 3,
+      "original": "ٱلَّذِی هُمۡ فِيهِ مُخۡتَلِفُونَ",
+      "omittedInBase": false,
+      "translation": "About which they disagree."
+    },
+    {
+      "osisId": "S078.78.4",
+      "chapter": 78,
+      "number": 4,
+      "original": "كَلَّا سَيَعۡلَمُونَ",
+      "omittedInBase": false,
+      "translation": "Surely, they will find out."
+    },
+    {
+      "osisId": "S078.78.5",
+      "chapter": 78,
+      "number": 5,
+      "original": "ثُمَّ كَلَّا سَيَعۡلَمُونَ",
+      "omittedInBase": false,
+      "translation": "Most certainly, they will find out."
+    },
+    {
+      "osisId": "S078.78.6",
+      "chapter": 78,
+      "number": 6,
+      "original": "أَلَمۡ نَجۡعَلِ ٱلۡأَرۡضَ مِهَٰدًۭا",
+      "omittedInBase": false,
+      "translation": "Did We not make the earth a cradle?"
+    },
+    {
+      "osisId": "S078.78.7",
+      "chapter": 78,
+      "number": 7,
+      "original": "وَٱلۡجِبَالَ أَوۡتَادًۭا",
+      "omittedInBase": false,
+      "translation": "And the mountains pegs?"
+    },
+    {
+      "osisId": "S078.78.8",
+      "chapter": 78,
+      "number": 8,
+      "original": "وَخَلَقۡنَٰكُمۡ أَزۡوَٰجًۭا",
+      "omittedInBase": false,
+      "translation": "And created you in pairs?"
+    },
+    {
+      "osisId": "S078.78.9",
+      "chapter": 78,
+      "number": 9,
+      "original": "وَجَعَلۡنَا نَوۡمَكُمۡ سُبَاتًۭا",
+      "omittedInBase": false,
+      "translation": "And made your sleep for rest?"
+    },
+    {
+      "osisId": "S078.78.10",
+      "chapter": 78,
+      "number": 10,
+      "original": "وَجَعَلۡنَا ٱلَّيۡلَ لِبَاسًۭا",
+      "omittedInBase": false,
+      "translation": "And made the night a cover?"
+    },
+    {
+      "osisId": "S078.78.11",
+      "chapter": 78,
+      "number": 11,
+      "original": "وَجَعَلۡنَا ٱلنَّهَارَ مَعَاشًۭا",
+      "omittedInBase": false,
+      "translation": "And made the day for livelihood?"
+    },
+    {
+      "osisId": "S078.78.12",
+      "chapter": 78,
+      "number": 12,
+      "original": "وَبَنَيۡنَا فَوۡقَكُمۡ سَبۡعًۭا شِدَادًۭا",
+      "omittedInBase": false,
+      "translation": "And built above you seven strong ones?"
+    },
+    {
+      "osisId": "S078.78.13",
+      "chapter": 78,
+      "number": 13,
+      "original": "وَجَعَلۡنَا سِرَاجًۭا وَهَّاجًۭا",
+      "omittedInBase": false,
+      "translation": "And placed a blazing lamp?"
+    },
+    {
+      "osisId": "S078.78.14",
+      "chapter": 78,
+      "number": 14,
+      "original": "وَأَنزَلۡنَا مِنَ ٱلۡمُعۡصِرَٰتِ مَآءًۭ ثَجَّاجًۭا",
+      "omittedInBase": false,
+      "translation": "And brought down from the clouds pouring water?"
+    },
+    {
+      "osisId": "S078.78.15",
+      "chapter": 78,
+      "number": 15,
+      "original": "لِّنُخۡرِجَ بِهِۦ حَبًّۭا وَنَبَاتًۭا",
+      "omittedInBase": false,
+      "translation": "To produce with it grains and vegetation?"
+    },
+    {
+      "osisId": "S078.78.16",
+      "chapter": 78,
+      "number": 16,
+      "original": "وَجَنَّٰتٍ أَلۡفَافًا",
+      "omittedInBase": false,
+      "translation": "And luxuriant gardens?"
+    },
+    {
+      "osisId": "S078.78.17",
+      "chapter": 78,
+      "number": 17,
+      "original": "إِنَّ يَوۡمَ ٱلۡفَصۡلِ كَانَ مِيقَٰتًۭا",
+      "omittedInBase": false,
+      "translation": "The Day of Sorting has been appointed."
+    },
+    {
+      "osisId": "S078.78.18",
+      "chapter": 78,
+      "number": 18,
+      "original": "يَوۡمَ يُنفَخُ فِی ٱلصُّورِ فَتَأۡتُونَ أَفۡوَاجًۭا",
+      "omittedInBase": false,
+      "translation": "The Day when the Trumpet is blown, and you will come in droves."
+    },
+    {
+      "osisId": "S078.78.19",
+      "chapter": 78,
+      "number": 19,
+      "original": "وَفُتِحَتِ ٱلسَّمَآءُ فَكَانَتۡ أَبۡوَٰبًۭا",
+      "omittedInBase": false,
+      "translation": "And the sky is opened up, and becomes gateways."
+    },
+    {
+      "osisId": "S078.78.20",
+      "chapter": 78,
+      "number": 20,
+      "original": "وَسُيِّرَتِ ٱلۡجِبَالُ فَكَانَتۡ سَرَابًا",
+      "omittedInBase": false,
+      "translation": "And the mountains are set in motion, and become a mirage."
+    },
+    {
+      "osisId": "S078.78.21",
+      "chapter": 78,
+      "number": 21,
+      "original": "إِنَّ جَهَنَّمَ كَانَتۡ مِرۡصَادًۭا",
+      "omittedInBase": false,
+      "translation": "Hell is lying in ambush."
+    },
+    {
+      "osisId": "S078.78.22",
+      "chapter": 78,
+      "number": 22,
+      "original": "لِّلطَّٰاغِينَ مَـَٔابًۭا",
+      "omittedInBase": false,
+      "translation": "For the oppressors, a destination."
+    },
+    {
+      "osisId": "S078.78.23",
+      "chapter": 78,
+      "number": 23,
+      "original": "لَّٰبِثِينَ فِيهَآ أَحۡقَابًۭا",
+      "omittedInBase": false,
+      "translation": "Where they will remain for eons."
+    },
+    {
+      "osisId": "S078.78.24",
+      "chapter": 78,
+      "number": 24,
+      "original": "لَّا يَذُوقُونَ فِيهَا بَرۡدًۭا وَلَا شَرَابًا",
+      "omittedInBase": false,
+      "translation": "They will taste therein neither coolness, nor drink."
+    },
+    {
+      "osisId": "S078.78.25",
+      "chapter": 78,
+      "number": 25,
+      "original": "إِلَّا حَمِيمًۭا وَغَسَّاقًۭا",
+      "omittedInBase": false,
+      "translation": "Except boiling water, and freezing hail."
+    },
+    {
+      "osisId": "S078.78.26",
+      "chapter": 78,
+      "number": 26,
+      "original": "جَزَآءًۭ وِفَاقًا",
+      "omittedInBase": false,
+      "translation": "A fitting requital."
+    },
+    {
+      "osisId": "S078.78.27",
+      "chapter": 78,
+      "number": 27,
+      "original": "إِنَّهُمۡ كَانُوا۟ لَا يَرۡجُونَ حِسَابًۭا",
+      "omittedInBase": false,
+      "translation": "For they were not anticipating any reckoning."
+    },
+    {
+      "osisId": "S078.78.28",
+      "chapter": 78,
+      "number": 28,
+      "original": "وَكَذَّبُوا۟ بِـَٔايَٰتِنَا كِذَّابًۭا",
+      "omittedInBase": false,
+      "translation": "And they denied Our signs utterly."
+    },
+    {
+      "osisId": "S078.78.29",
+      "chapter": 78,
+      "number": 29,
+      "original": "وَكُلَّ شَىۡءٍ أَحۡصَيۡنَٰهُ كِتَٰبًۭا",
+      "omittedInBase": false,
+      "translation": "But We have enumerated everything in writing."
+    },
+    {
+      "osisId": "S078.78.30",
+      "chapter": 78,
+      "number": 30,
+      "original": "فَذُوقُوا۟ فَلَن نَّزِيدَكُمۡ إِلَّا عَذَابًا",
+      "omittedInBase": false,
+      "translation": "So taste! We will increase you only in suffering."
+    },
+    {
+      "osisId": "S078.78.31",
+      "chapter": 78,
+      "number": 31,
+      "original": "إِنَّ لِلۡمُتَّقِينَ مَفَازًا",
+      "omittedInBase": false,
+      "translation": "But for the righteous there is triumph."
+    },
+    {
+      "osisId": "S078.78.32",
+      "chapter": 78,
+      "number": 32,
+      "original": "حَدَآئِقَ وَأَعۡنَٰبًۭا",
+      "omittedInBase": false,
+      "translation": "Gardens and vineyards."
+    },
+    {
+      "osisId": "S078.78.33",
+      "chapter": 78,
+      "number": 33,
+      "original": "وَكَوَاعِبَ أَتۡرَابًۭا",
+      "omittedInBase": false,
+      "translation": "And splendid spouses, well matched."
+    },
+    {
+      "osisId": "S078.78.34",
+      "chapter": 78,
+      "number": 34,
+      "original": "وَكَأۡسًۭا دِهَاقًۭا",
+      "omittedInBase": false,
+      "translation": "And delicious drinks."
+    },
+    {
+      "osisId": "S078.78.35",
+      "chapter": 78,
+      "number": 35,
+      "original": "لَّا يَسۡمَعُونَ فِيهَا لَغۡوًۭا وَلَا كِذَّٰبًۭا",
+      "omittedInBase": false,
+      "translation": "They will hear therein neither gossip, nor lies."
+    },
+    {
+      "osisId": "S078.78.36",
+      "chapter": 78,
+      "number": 36,
+      "original": "جَزَآءًۭ مِّن رَّبِّكَ عَطَآءً حِسَابًۭا",
+      "omittedInBase": false,
+      "translation": "A reward from your Lord, a fitting gift."
+    },
+    {
+      "osisId": "S078.78.37",
+      "chapter": 78,
+      "number": 37,
+      "original": "رَّبِّ ٱلسَّمَٰوَٰتِ وَٱلۡأَرۡضِ وَمَا بَيۡنَهُمَا ٱلرَّحۡمَٰنِ لَا يَمۡلِكُونَ مِنۡهُ خِطَابًۭا",
+      "omittedInBase": false,
+      "translation": "Lord of the heavens and the earth, and everything between them—the Most Merciful—none can argue with Him."
+    },
+    {
+      "osisId": "S078.78.38",
+      "chapter": 78,
+      "number": 38,
+      "original": "يَوۡمَ يَقُومُ ٱلرُّوحُ وَٱلۡمَلَٰٓئِكَةُ صَفًّۭاۖ لَّا يَتَكَلَّمُونَ إِلَّا مَنۡ أَذِنَ لَهُ ٱلرَّحۡمَٰنُ وَقَالَ صَوَابًۭا",
+      "omittedInBase": false,
+      "translation": "On the Day when the Spirit and the angels stand in a row. They will not speak, unless it be one permitted by the Most Merciful, and he will say what is right."
+    },
+    {
+      "osisId": "S078.78.39",
+      "chapter": 78,
+      "number": 39,
+      "original": "ذَٰلِكَ ٱلۡيَوۡمُ ٱلۡحَقُّۖ فَمَن شَآءَ ٱتَّخَذَ إِلَىٰ رَبِّهِۦ مَـَٔابًا",
+      "omittedInBase": false,
+      "translation": "That is the Day of Reality. So whoever wills, let him take a way back to his Lord."
+    },
+    {
+      "osisId": "S078.78.40",
+      "chapter": 78,
+      "number": 40,
+      "original": "إِنَّآ أَنذَرۡنَٰكُمۡ عَذَابًۭا قَرِيبًۭا يَوۡمَ يَنظُرُ ٱلۡمَرۡءُ مَا قَدَّمَتۡ يَدَاهُ وَيَقُولُ ٱلۡكَافِرُ يَٰلَيۡتَنِی كُنتُ تُرَٰبًا",
+      "omittedInBase": false,
+      "translation": "We have warned you of a near punishment—the Day when a person will observe what his hands have produced, and the faithless will say, “Oh, I wish I were dust.”"
+    }
+  ]
+}

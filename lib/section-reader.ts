@@ -85,7 +85,7 @@ export async function listSectionWorks() {
     .order("sort_order")
     .order("id");
   if (error) return {kind:"unavailable"} as const;
-  const works=data??[];
+  const works=(data??[]).filter(work=>work.slug!=="quran");
   const availability=await availabilityForWorks(client,works);
   return {kind:"ok", works:works.map(work=>({...work,availability:availability.get(work.id)??null}))} as const;
 }

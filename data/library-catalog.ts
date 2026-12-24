@@ -148,7 +148,7 @@ export const LIBRARY_ROOTS: readonly LibraryCategory[] = [
     slug: "quran",
     name: "Quran",
     religions: ["Muslim"],
-    books: [],
+    books: (scriptureCollection("quran")?.books ?? []).map((book) => book.slug),
     children: [],
   },
   {

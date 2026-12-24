@@ -1,0 +1,489 @@
+{
+  "osis": "S051",
+  "slug": "adh-dhariyat",
+  "title": "Adh-Dhariyat",
+  "abbreviation": "S051",
+  "sortOrder": 51,
+  "verses": [
+    {
+      "osisId": "S051.51.1",
+      "chapter": 51,
+      "number": 1,
+      "original": "وَٱلذَّٰرِيَٰتِ ذَرۡوًۭا",
+      "omittedInBase": false,
+      "translation": "By the spreaders spreading."
+    },
+    {
+      "osisId": "S051.51.2",
+      "chapter": 51,
+      "number": 2,
+      "original": "فَٱلۡحَٰمِلَٰتِ وِقۡرًۭا",
+      "omittedInBase": false,
+      "translation": "And those carrying loads."
+    },
+    {
+      "osisId": "S051.51.3",
+      "chapter": 51,
+      "number": 3,
+      "original": "فَٱلۡجَٰرِيَٰتِ يُسۡرًۭا",
+      "omittedInBase": false,
+      "translation": "And those moving gently."
+    },
+    {
+      "osisId": "S051.51.4",
+      "chapter": 51,
+      "number": 4,
+      "original": "فَٱلۡمُقَسِّمَٰتِ أَمۡرًا",
+      "omittedInBase": false,
+      "translation": "And those distributing as commanded."
+    },
+    {
+      "osisId": "S051.51.5",
+      "chapter": 51,
+      "number": 5,
+      "original": "إِنَّمَا تُوعَدُونَ لَصَادِقٌۭ",
+      "omittedInBase": false,
+      "translation": "What you are promised is true."
+    },
+    {
+      "osisId": "S051.51.6",
+      "chapter": 51,
+      "number": 6,
+      "original": "وَإِنَّ ٱلدِّينَ لَوَٰقِعٌۭ",
+      "omittedInBase": false,
+      "translation": "Judgment will take place."
+    },
+    {
+      "osisId": "S051.51.7",
+      "chapter": 51,
+      "number": 7,
+      "original": "وَٱلسَّمَآءِ ذَاتِ ٱلۡحُبُكِ",
+      "omittedInBase": false,
+      "translation": "By the sky that is woven."
+    },
+    {
+      "osisId": "S051.51.8",
+      "chapter": 51,
+      "number": 8,
+      "original": "إِنَّكُمۡ لَفِی قَوۡلٍۢ مُّخۡتَلِفٍۢ",
+      "omittedInBase": false,
+      "translation": "You differ in what you say."
+    },
+    {
+      "osisId": "S051.51.9",
+      "chapter": 51,
+      "number": 9,
+      "original": "يُؤۡفَكُ عَنۡهُ مَنۡ أُفِكَ",
+      "omittedInBase": false,
+      "translation": "Averted from it is he who is averted."
+    },
+    {
+      "osisId": "S051.51.10",
+      "chapter": 51,
+      "number": 10,
+      "original": "قُتِلَ ٱلۡخَرَّٰصُونَ",
+      "omittedInBase": false,
+      "translation": "Perish the imposters."
+    },
+    {
+      "osisId": "S051.51.11",
+      "chapter": 51,
+      "number": 11,
+      "original": "ٱلَّذِينَ هُمۡ فِی غَمۡرَةٍۢ سَاهُونَ",
+      "omittedInBase": false,
+      "translation": "Those who are dazed in ignorance."
+    },
+    {
+      "osisId": "S051.51.12",
+      "chapter": 51,
+      "number": 12,
+      "original": "يَسۡـَٔلُونَ أَيَّانَ يَوۡمُ ٱلدِّينِ",
+      "omittedInBase": false,
+      "translation": "They ask, “When is the Day of Judgment?”"
+    },
+    {
+      "osisId": "S051.51.13",
+      "chapter": 51,
+      "number": 13,
+      "original": "يَوۡمَ هُمۡ عَلَى ٱلنَّارِ يُفۡتَنُونَ",
+      "omittedInBase": false,
+      "translation": "The Day they are presented to the Fire."
+    },
+    {
+      "osisId": "S051.51.14",
+      "chapter": 51,
+      "number": 14,
+      "original": "ذُوقُوا۟ فِتۡنَتَكُمۡ هَٰذَا ٱلَّذِی كُنتُم بِهِۦ تَسۡتَعۡجِلُونَ",
+      "omittedInBase": false,
+      "translation": "“Taste your ordeal. This is what you used to challenge.”"
+    },
+    {
+      "osisId": "S051.51.15",
+      "chapter": 51,
+      "number": 15,
+      "original": "إِنَّ ٱلۡمُتَّقِينَ فِی جَنَّٰتٍۢ وَعُيُونٍ",
+      "omittedInBase": false,
+      "translation": "But the pious are amidst gardens and springs."
+    },
+    {
+      "osisId": "S051.51.16",
+      "chapter": 51,
+      "number": 16,
+      "original": "ءَاخِذِينَ مَآ ءَاتَىٰهُمۡ رَبُّهُمۡۚ إِنَّهُمۡ كَانُوا۟ قَبۡلَ ذَٰلِكَ مُحۡسِنِينَ",
+      "omittedInBase": false,
+      "translation": "Receiving what their Lord has given them. They were virtuous before that."
+    },
+    {
+      "osisId": "S051.51.17",
+      "chapter": 51,
+      "number": 17,
+      "original": "كَانُوا۟ قَلِيلًۭا مِّنَ ٱلَّيۡلِ مَا يَهۡجَعُونَ",
+      "omittedInBase": false,
+      "translation": "They used to sleep a little at night."
+    },
+    {
+      "osisId": "S051.51.18",
+      "chapter": 51,
+      "number": 18,
+      "original": "وَبِٱلۡأَسۡحَارِ هُمۡ يَسۡتَغۡفِرُونَ",
+      "omittedInBase": false,
+      "translation": "And at dawn, they would pray for pardon."
+    },
+    {
+      "osisId": "S051.51.19",
+      "chapter": 51,
+      "number": 19,
+      "original": "وَفِیٓ أَمۡوَٰلِهِمۡ حَقٌّۭ لِّلسَّآئِلِ وَٱلۡمَحۡرُومِ",
+      "omittedInBase": false,
+      "translation": "And in their wealth, there was a share for the beggar and the deprived."
+    },
+    {
+      "osisId": "S051.51.20",
+      "chapter": 51,
+      "number": 20,
+      "original": "وَفِی ٱلۡأَرۡضِ ءَايَٰتٌۭ لِّلۡمُوقِنِينَ",
+      "omittedInBase": false,
+      "translation": "And on earth are signs for the convinced."
+    },
+    {
+      "osisId": "S051.51.21",
+      "chapter": 51,
+      "number": 21,
+      "original": "وَفِیٓ أَنفُسِكُمۡۚ أَفَلَا تُبۡصِرُونَ",
+      "omittedInBase": false,
+      "translation": "And within yourselves. Do you not see?"
+    },
+    {
+      "osisId": "S051.51.22",
+      "chapter": 51,
+      "number": 22,
+      "original": "وَفِی ٱلسَّمَآءِ رِزۡقُكُمۡ وَمَا تُوعَدُونَ",
+      "omittedInBase": false,
+      "translation": "And in the heaven is your livelihood, and what you are promised."
+    },
+    {
+      "osisId": "S051.51.23",
+      "chapter": 51,
+      "number": 23,
+      "original": "فَوَرَبِّ ٱلسَّمَآءِ وَٱلۡأَرۡضِ إِنَّهُۥ لَحَقٌّۭ مِّثۡلَ مَآ أَنَّكُمۡ تَنطِقُونَ",
+      "omittedInBase": false,
+      "translation": "By the Lord of the heaven and the earth, it is as true as the fact that you speak."
+    },
+    {
+      "osisId": "S051.51.24",
+      "chapter": 51,
+      "number": 24,
+      "original": "هَلۡ أَتَىٰكَ حَدِيثُ ضَيۡفِ إِبۡرَٰهِيمَ ٱلۡمُكۡرَمِينَ",
+      "omittedInBase": false,
+      "translation": "Has the story of Abraham’s honorable guests reached you?"
+    },
+    {
+      "osisId": "S051.51.25",
+      "chapter": 51,
+      "number": 25,
+      "original": "إِذۡ دَخَلُوا۟ عَلَيۡهِ فَقَالُوا۟ سَلَٰمًۭاۖ قَالَ سَلَٰمٌۭ قَوۡمٌۭ مُّنكَرُونَ",
+      "omittedInBase": false,
+      "translation": "When they entered upon him, they said, “Peace.” He said, “Peace, strangers.”"
+    },
+    {
+      "osisId": "S051.51.26",
+      "chapter": 51,
+      "number": 26,
+      "original": "فَرَاغَ إِلَىٰۤ أَهۡلِهِۦ فَجَآءَ بِعِجۡلٍۢ سَمِينٍۢ",
+      "omittedInBase": false,
+      "translation": "Then he slipped away to his family, and brought a fatted calf."
+    },
+    {
+      "osisId": "S051.51.27",
+      "chapter": 51,
+      "number": 27,
+      "original": "فَقَرَّبَهُۥٓ إِلَيۡهِمۡ قَالَ أَلَا تَأۡكُلُونَ",
+      "omittedInBase": false,
+      "translation": "He set it before them. He said, “Will you not eat?”"
+    },
+    {
+      "osisId": "S051.51.28",
+      "chapter": 51,
+      "number": 28,
+      "original": "فَأَوۡجَسَ مِنۡهُمۡ خِيفَةًۭۖ قَالُوا۟ لَا تَخَفۡۖ وَبَشَّرُوهُ بِغُلَٰمٍ عَلِيمٍۢ",
+      "omittedInBase": false,
+      "translation": "And he harbored fear of them. They said, “Do not fear,” and they announced to him the good news of a knowledgeable boy."
+    },
+    {
+      "osisId": "S051.51.29",
+      "chapter": 51,
+      "number": 29,
+      "original": "فَأَقۡبَلَتِ ٱمۡرَأَتُهُۥ فِی صَرَّةٍۢ فَصَكَّتۡ وَجۡهَهَا وَقَالَتۡ عَجُوزٌ عَقِيمٌۭ",
+      "omittedInBase": false,
+      "translation": "His wife came forward crying. She clasped her face, and said, “A barren old woman?”"
+    },
+    {
+      "osisId": "S051.51.30",
+      "chapter": 51,
+      "number": 30,
+      "original": "قَالُوا۟ كَذَٰلِكِ قَالَ رَبُّكِۖ إِنَّهُۥ هُوَ ٱلۡحَكِيمُ ٱلۡعَلِيمُ",
+      "omittedInBase": false,
+      "translation": "They said, “Thus spoke your Lord. He is the Wise, the Knowing.”"
+    },
+    {
+      "osisId": "S051.51.31",
+      "chapter": 51,
+      "number": 31,
+      "original": "قَالَ فَمَا خَطۡبُكُمۡ أَيُّهَا ٱلۡمُرۡسَلُونَ",
+      "omittedInBase": false,
+      "translation": "He said, “What is your business, O envoys?”"
+    },
+    {
+      "osisId": "S051.51.32",
+      "chapter": 51,
+      "number": 32,
+      "original": "قَالُوٓا۟ إِنَّآ أُرۡسِلۡنَآ إِلَىٰ قَوۡمٍۢ مُّجۡرِمِينَ",
+      "omittedInBase": false,
+      "translation": "They said, “We are sent to a people guilty of sin.”"
+    },
+    {
+      "osisId": "S051.51.33",
+      "chapter": 51,
+      "number": 33,
+      "original": "لِنُرۡسِلَ عَلَيۡهِمۡ حِجَارَةًۭ مِّن طِينٍۢ",
+      "omittedInBase": false,
+      "translation": "“To unleash upon them rocks of clay.”"
+    },
+    {
+      "osisId": "S051.51.34",
+      "chapter": 51,
+      "number": 34,
+      "original": "مُّسَوَّمَةً عِندَ رَبِّكَ لِلۡمُسۡرِفِينَ",
+      "omittedInBase": false,
+      "translation": "“Marked by your Lord for the excessive.”"
+    },
+    {
+      "osisId": "S051.51.35",
+      "chapter": 51,
+      "number": 35,
+      "original": "فَأَخۡرَجۡنَا مَن كَانَ فِيهَا مِنَ ٱلۡمُؤۡمِنِينَ",
+      "omittedInBase": false,
+      "translation": "We evacuated all the believers who were in it."
+    },
+    {
+      "osisId": "S051.51.36",
+      "chapter": 51,
+      "number": 36,
+      "original": "فَمَا وَجَدۡنَا فِيهَا غَيۡرَ بَيۡتٍۢ مِّنَ ٱلۡمُسۡلِمِينَ",
+      "omittedInBase": false,
+      "translation": "But found in it only one household of Muslims."
+    },
+    {
+      "osisId": "S051.51.37",
+      "chapter": 51,
+      "number": 37,
+      "original": "وَتَرَكۡنَا فِيهَآ ءَايَةًۭ لِّلَّذِينَ يَخَافُونَ ٱلۡعَذَابَ ٱلۡأَلِيمَ",
+      "omittedInBase": false,
+      "translation": "And We left in it a sign for those who fear the painful punishment."
+    },
+    {
+      "osisId": "S051.51.38",
+      "chapter": 51,
+      "number": 38,
+      "original": "وَفِی مُوسَىٰۤ إِذۡ أَرۡسَلۡنَٰهُ إِلَىٰ فِرۡعَوۡنَ بِسُلۡطَٰنٍۢ مُّبِينٍۢ",
+      "omittedInBase": false,
+      "translation": "And in Moses. We sent him to Pharaoh with a clear authority."
+    },
+    {
+      "osisId": "S051.51.39",
+      "chapter": 51,
+      "number": 39,
+      "original": "فَتَوَلَّىٰ بِرُكۡنِهِۦ وَقَالَ سَٰحِرٌ أَوۡ مَجۡنُونٌۭ",
+      "omittedInBase": false,
+      "translation": "But he turned away with his warlords, and said, “A sorcerer or a madman.”"
+    },
+    {
+      "osisId": "S051.51.40",
+      "chapter": 51,
+      "number": 40,
+      "original": "فَأَخَذۡنَٰهُ وَجُنُودَهُۥ فَنَبَذۡنَٰهُمۡ فِی ٱلۡيَمِّ وَهُوَ مُلِيمٌۭ",
+      "omittedInBase": false,
+      "translation": "So We seized him and his troops, and threw them into the sea, and he was to blame."
+    },
+    {
+      "osisId": "S051.51.41",
+      "chapter": 51,
+      "number": 41,
+      "original": "وَفِی عَادٍ إِذۡ أَرۡسَلۡنَا عَلَيۡهِمُ ٱلرِّيحَ ٱلۡعَقِيمَ",
+      "omittedInBase": false,
+      "translation": "And in Aad. We unleashed against them the devastating wind."
+    },
+    {
+      "osisId": "S051.51.42",
+      "chapter": 51,
+      "number": 42,
+      "original": "مَا تَذَرُ مِن شَىۡءٍ أَتَتۡ عَلَيۡهِ إِلَّا جَعَلَتۡهُ كَٱلرَّمِيمِ",
+      "omittedInBase": false,
+      "translation": "It spared nothing it came upon, but rendered it like decayed ruins."
+    },
+    {
+      "osisId": "S051.51.43",
+      "chapter": 51,
+      "number": 43,
+      "original": "وَفِی ثَمُودَ إِذۡ قِيلَ لَهُمۡ تَمَتَّعُوا۟ حَتَّىٰ حِينٍۢ",
+      "omittedInBase": false,
+      "translation": "And in Thamood. They were told, “Enjoy yourselves for a while.”"
+    },
+    {
+      "osisId": "S051.51.44",
+      "chapter": 51,
+      "number": 44,
+      "original": "فَعَتَوۡا۟ عَنۡ أَمۡرِ رَبِّهِمۡ فَأَخَذَتۡهُمُ ٱلصَّٰعِقَةُ وَهُمۡ يَنظُرُونَ",
+      "omittedInBase": false,
+      "translation": "But they defied the command of their Lord, so the lightning struck them as they looked on."
+    },
+    {
+      "osisId": "S051.51.45",
+      "chapter": 51,
+      "number": 45,
+      "original": "فَمَا ٱسۡتَطَٰعُوا۟ مِن قِيَامٍۢ وَمَا كَانُوا۟ مُنتَصِرِينَ",
+      "omittedInBase": false,
+      "translation": "They could not rise up, nor could they find help."
+    },
+    {
+      "osisId": "S051.51.46",
+      "chapter": 51,
+      "number": 46,
+      "original": "وَقَوۡمَ نُوحٍۢ مِّن قَبۡلُۖ إِنَّهُمۡ كَانُوا۟ قَوۡمًۭا فَٰسِقِينَ",
+      "omittedInBase": false,
+      "translation": "And before that, the people of Noah. They were immoral people."
+    },
+    {
+      "osisId": "S051.51.47",
+      "chapter": 51,
+      "number": 47,
+      "original": "وَٱلسَّمَآءَ بَنَيۡنَٰهَا بِأَيۡي۟دٍۢ وَإِنَّا لَمُوسِعُونَ",
+      "omittedInBase": false,
+      "translation": "We constructed the universe with power, and We are expanding it."
+    },
+    {
+      "osisId": "S051.51.48",
+      "chapter": 51,
+      "number": 48,
+      "original": "وَٱلۡأَرۡضَ فَرَشۡنَٰهَا فَنِعۡمَ ٱلۡمَٰهِدُونَ",
+      "omittedInBase": false,
+      "translation": "And the earth—We spread it out—how well We prepared it!"
+    },
+    {
+      "osisId": "S051.51.49",
+      "chapter": 51,
+      "number": 49,
+      "original": "وَمِن كُلِّ شَىۡءٍ خَلَقۡنَا زَوۡجَيۡنِ لَعَلَّكُمۡ تَذَكَّرُونَ",
+      "omittedInBase": false,
+      "translation": "We created all things in pairs, so that you may reflect and ponder."
+    },
+    {
+      "osisId": "S051.51.50",
+      "chapter": 51,
+      "number": 50,
+      "original": "فَفِرُّوٓا۟ إِلَى ٱللَّهِۖ إِنِّی لَكُم مِّنۡهُ نَذِيرٌۭ مُّبِينٌۭ",
+      "omittedInBase": false,
+      "translation": "“So flee towards Allah. I am to you from Him a clear warner.”"
+    },
+    {
+      "osisId": "S051.51.51",
+      "chapter": 51,
+      "number": 51,
+      "original": "وَلَا تَجۡعَلُوا۟ مَعَ ٱللَّهِ إِلَٰهًا ءَاخَرَۖ إِنِّی لَكُم مِّنۡهُ نَذِيرٌۭ مُّبِينٌۭ",
+      "omittedInBase": false,
+      "translation": "“And do not set up any other god with Allah. I am to you from Him a clear warner.”"
+    },
+    {
+      "osisId": "S051.51.52",
+      "chapter": 51,
+      "number": 52,
+      "original": "كَذَٰلِكَ مَآ أَتَى ٱلَّذِينَ مِن قَبۡلِهِم مِّن رَّسُولٍ إِلَّا قَالُوا۟ سَاحِرٌ أَوۡ مَجۡنُونٌ",
+      "omittedInBase": false,
+      "translation": "Likewise, no messenger came to those before them, but they said, “A sorcerer or a madman.”"
+    },
+    {
+      "osisId": "S051.51.53",
+      "chapter": 51,
+      "number": 53,
+      "original": "أَتَوَاصَوۡا۟ بِهِۦۚ بَلۡ هُمۡ قَوۡمٌۭ طَاغُونَ",
+      "omittedInBase": false,
+      "translation": "Did they recommend it to one another? In fact, they are rebellious people."
+    },
+    {
+      "osisId": "S051.51.54",
+      "chapter": 51,
+      "number": 54,
+      "original": "فَتَوَلَّ عَنۡهُمۡ فَمَآ أَنتَ بِمَلُومٍۢ",
+      "omittedInBase": false,
+      "translation": "So turn away from them; you are not to blame."
+    },
+    {
+      "osisId": "S051.51.55",
+      "chapter": 51,
+      "number": 55,
+      "original": "وَذَكِّرۡ فَإِنَّ ٱلذِّكۡرَىٰ تَنفَعُ ٱلۡمُؤۡمِنِينَ",
+      "omittedInBase": false,
+      "translation": "And remind, for the reminder benefits the believers."
+    },
+    {
+      "osisId": "S051.51.56",
+      "chapter": 51,
+      "number": 56,
+      "original": "وَمَا خَلَقۡتُ ٱلۡجِنَّ وَٱلۡإِنسَ إِلَّا لِيَعۡبُدُونِ",
+      "omittedInBase": false,
+      "translation": "I did not create the jinn and the humans except to worship Me."
+    },
+    {
+      "osisId": "S051.51.57",
+      "chapter": 51,
+      "number": 57,
+      "original": "مَآ أُرِيدُ مِنۡهُم مِّن رِّزۡقٍۢ وَمَآ أُرِيدُ أَن يُطۡعِمُونِ",
+      "omittedInBase": false,
+      "translation": "I need no livelihood from them, nor do I need them to feed Me."
+    },
+    {
+      "osisId": "S051.51.58",
+      "chapter": 51,
+      "number": 58,
+      "original": "إِنَّ ٱللَّهَ هُوَ ٱلرَّزَّاقُ ذُو ٱلۡقُوَّةِ ٱلۡمَتِينُ",
+      "omittedInBase": false,
+      "translation": "Allah is the Provider, the One with Power, the Strong."
+    },
+    {
+      "osisId": "S051.51.59",
+      "chapter": 51,
+      "number": 59,
+      "original": "فَإِنَّ لِلَّذِينَ ظَلَمُوا۟ ذَنُوبًۭا مِّثۡلَ ذَنُوبِ أَصۡحَٰبِهِمۡ فَلَا يَسۡتَعۡجِلُونِ",
+      "omittedInBase": false,
+      "translation": "Those who do wrong will have their turn, like the turn of their counterparts, so let them not rush Me."
+    },
+    {
+      "osisId": "S051.51.60",
+      "chapter": 51,
+      "number": 60,
+      "original": "فَوَيۡلٌۭ لِّلَّذِينَ كَفَرُوا۟ مِن يَوۡمِهِمُ ٱلَّذِی يُوعَدُونَ",
+      "omittedInBase": false,
+      "translation": "So woe to those who disbelieve because of that Day of theirs which they are promised."
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "osis": "S108",
+  "slug": "al-kawthar",
+  "title": "Al-Kawthar",
+  "abbreviation": "S108",
+  "sortOrder": 108,
+  "verses": [
+    {
+      "osisId": "S108.108.1",
+      "chapter": 108,
+      "number": 1,
+      "original": "إِنَّآ أَعۡطَيۡنَٰكَ ٱلۡكَوۡثَرَ",
+      "omittedInBase": false,
+      "translation": "We have given you plenty."
+    },
+    {
+      "osisId": "S108.108.2",
+      "chapter": 108,
+      "number": 2,
+      "original": "فَصَلِّ لِرَبِّكَ وَٱنۡحَرۡ",
+      "omittedInBase": false,
+      "translation": "So pray to your Lord and sacrifice."
+    },
+    {
+      "osisId": "S108.108.3",
+      "chapter": 108,
+      "number": 3,
+      "original": "إِنَّ شَانِئَكَ هُوَ ٱلۡأَبۡتَرُ",
+      "omittedInBase": false,
+      "translation": "He who hates you is the loser."
+    }
+  ]
+}

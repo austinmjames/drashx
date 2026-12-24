@@ -1,0 +1,177 @@
+{
+  "osis": "S092",
+  "slug": "al-layl",
+  "title": "Al-Layl",
+  "abbreviation": "S092",
+  "sortOrder": 92,
+  "verses": [
+    {
+      "osisId": "S092.92.1",
+      "chapter": 92,
+      "number": 1,
+      "original": "وَٱلَّيۡلِ إِذَا يَغۡشَىٰ",
+      "omittedInBase": false,
+      "translation": "By the night as it covers."
+    },
+    {
+      "osisId": "S092.92.2",
+      "chapter": 92,
+      "number": 2,
+      "original": "وَٱلنَّهَارِ إِذَا تَجَلَّىٰ",
+      "omittedInBase": false,
+      "translation": "And the day as it reveals."
+    },
+    {
+      "osisId": "S092.92.3",
+      "chapter": 92,
+      "number": 3,
+      "original": "وَمَا خَلَقَ ٱلذَّكَرَ وَٱلۡأُنثَىٰۤ",
+      "omittedInBase": false,
+      "translation": "And He who created the male and the female."
+    },
+    {
+      "osisId": "S092.92.4",
+      "chapter": 92,
+      "number": 4,
+      "original": "إِنَّ سَعۡيَكُمۡ لَشَتَّىٰ",
+      "omittedInBase": false,
+      "translation": "Your endeavors are indeed diverse."
+    },
+    {
+      "osisId": "S092.92.5",
+      "chapter": 92,
+      "number": 5,
+      "original": "فَأَمَّا مَنۡ أَعۡطَىٰ وَٱتَّقَىٰ",
+      "omittedInBase": false,
+      "translation": "As for him who gives and is righteous."
+    },
+    {
+      "osisId": "S092.92.6",
+      "chapter": 92,
+      "number": 6,
+      "original": "وَصَدَّقَ بِٱلۡحُسۡنَىٰ",
+      "omittedInBase": false,
+      "translation": "And confirms goodness."
+    },
+    {
+      "osisId": "S092.92.7",
+      "chapter": 92,
+      "number": 7,
+      "original": "فَسَنُيَسِّرُهُۥ لِلۡيُسۡرَىٰ",
+      "omittedInBase": false,
+      "translation": "We will ease his way towards ease."
+    },
+    {
+      "osisId": "S092.92.8",
+      "chapter": 92,
+      "number": 8,
+      "original": "وَأَمَّا مَنۢ بَخِلَ وَٱسۡتَغۡنَىٰ",
+      "omittedInBase": false,
+      "translation": "But as for him who is stingy and complacent."
+    },
+    {
+      "osisId": "S092.92.9",
+      "chapter": 92,
+      "number": 9,
+      "original": "وَكَذَّبَ بِٱلۡحُسۡنَىٰ",
+      "omittedInBase": false,
+      "translation": "And denies goodness."
+    },
+    {
+      "osisId": "S092.92.10",
+      "chapter": 92,
+      "number": 10,
+      "original": "فَسَنُيَسِّرُهُۥ لِلۡعُسۡرَىٰ",
+      "omittedInBase": false,
+      "translation": "We will ease his way towards difficulty."
+    },
+    {
+      "osisId": "S092.92.11",
+      "chapter": 92,
+      "number": 11,
+      "original": "وَمَا يُغۡنِی عَنۡهُ مَالُهُۥٓ إِذَا تَرَدَّىٰۤ",
+      "omittedInBase": false,
+      "translation": "And his money will not avail him when he plummets."
+    },
+    {
+      "osisId": "S092.92.12",
+      "chapter": 92,
+      "number": 12,
+      "original": "إِنَّ عَلَيۡنَا لَلۡهُدَىٰ",
+      "omittedInBase": false,
+      "translation": "It is upon Us to guide."
+    },
+    {
+      "osisId": "S092.92.13",
+      "chapter": 92,
+      "number": 13,
+      "original": "وَإِنَّ لَنَا لَلۡٴَاخِرَةَ وَٱلۡأُولَىٰ",
+      "omittedInBase": false,
+      "translation": "And to Us belong the Last and the First."
+    },
+    {
+      "osisId": "S092.92.14",
+      "chapter": 92,
+      "number": 14,
+      "original": "فَأَنذَرۡتُكُمۡ نَارًۭا تَلَظَّىٰ",
+      "omittedInBase": false,
+      "translation": "I have warned you of a Fierce Blaze."
+    },
+    {
+      "osisId": "S092.92.15",
+      "chapter": 92,
+      "number": 15,
+      "original": "لَا يَصۡلَىٰهَآ إِلَّا ٱلۡأَشۡقَى",
+      "omittedInBase": false,
+      "translation": "None will burn in it except the very wicked."
+    },
+    {
+      "osisId": "S092.92.16",
+      "chapter": 92,
+      "number": 16,
+      "original": "ٱلَّذِی كَذَّبَ وَتَوَلَّىٰ",
+      "omittedInBase": false,
+      "translation": "He who denies and turns away."
+    },
+    {
+      "osisId": "S092.92.17",
+      "chapter": 92,
+      "number": 17,
+      "original": "وَسَيُجَنَّبُهَا ٱلۡأَتۡقَى",
+      "omittedInBase": false,
+      "translation": "But the devout will avoid it."
+    },
+    {
+      "osisId": "S092.92.18",
+      "chapter": 92,
+      "number": 18,
+      "original": "ٱلَّذِی يُؤۡتِی مَالَهُۥ يَتَزَكَّىٰ",
+      "omittedInBase": false,
+      "translation": "He who gives his money to become pure."
+    },
+    {
+      "osisId": "S092.92.19",
+      "chapter": 92,
+      "number": 19,
+      "original": "وَمَا لِأَحَدٍ عِندَهُۥ مِن نِّعۡمَةٍۢ تُجۡزَىٰۤ",
+      "omittedInBase": false,
+      "translation": "Seeking no favor in return."
+    },
+    {
+      "osisId": "S092.92.20",
+      "chapter": 92,
+      "number": 20,
+      "original": "إِلَّا ٱبۡتِغَآءَ وَجۡهِ رَبِّهِ ٱلۡأَعۡلَىٰ",
+      "omittedInBase": false,
+      "translation": "Only seeking the acceptance of his Lord, the Most High."
+    },
+    {
+      "osisId": "S092.92.21",
+      "chapter": 92,
+      "number": 21,
+      "original": "وَلَسَوۡفَ يَرۡضَىٰ",
+      "omittedInBase": false,
+      "translation": "And he will be satisfied."
+    }
+  ]
+}

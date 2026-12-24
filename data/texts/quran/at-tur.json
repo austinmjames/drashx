@@ -1,0 +1,401 @@
+{
+  "osis": "S052",
+  "slug": "at-tur",
+  "title": "At-Tur",
+  "abbreviation": "S052",
+  "sortOrder": 52,
+  "verses": [
+    {
+      "osisId": "S052.52.1",
+      "chapter": 52,
+      "number": 1,
+      "original": "وَٱلطُّورِ",
+      "omittedInBase": false,
+      "translation": "By the Mount."
+    },
+    {
+      "osisId": "S052.52.2",
+      "chapter": 52,
+      "number": 2,
+      "original": "وَكِتَٰبٍۢ مَّسۡطُورٍۢ",
+      "omittedInBase": false,
+      "translation": "And a Book inscribed."
+    },
+    {
+      "osisId": "S052.52.3",
+      "chapter": 52,
+      "number": 3,
+      "original": "فِی رَقٍّ مَّنشُورٍۢ",
+      "omittedInBase": false,
+      "translation": "In a published scroll."
+    },
+    {
+      "osisId": "S052.52.4",
+      "chapter": 52,
+      "number": 4,
+      "original": "وَٱلۡبَيۡتِ ٱلۡمَعۡمُورِ",
+      "omittedInBase": false,
+      "translation": "And the frequented House."
+    },
+    {
+      "osisId": "S052.52.5",
+      "chapter": 52,
+      "number": 5,
+      "original": "وَٱلسَّقۡفِ ٱلۡمَرۡفُوعِ",
+      "omittedInBase": false,
+      "translation": "And the elevated roof."
+    },
+    {
+      "osisId": "S052.52.6",
+      "chapter": 52,
+      "number": 6,
+      "original": "وَٱلۡبَحۡرِ ٱلۡمَسۡجُورِ",
+      "omittedInBase": false,
+      "translation": "And the seething sea."
+    },
+    {
+      "osisId": "S052.52.7",
+      "chapter": 52,
+      "number": 7,
+      "original": "إِنَّ عَذَابَ رَبِّكَ لَوَٰقِعٌۭ",
+      "omittedInBase": false,
+      "translation": "The punishment of your Lord is coming."
+    },
+    {
+      "osisId": "S052.52.8",
+      "chapter": 52,
+      "number": 8,
+      "original": "مَّا لَهُۥ مِن دَافِعٍۢ",
+      "omittedInBase": false,
+      "translation": "There is nothing to avert it."
+    },
+    {
+      "osisId": "S052.52.9",
+      "chapter": 52,
+      "number": 9,
+      "original": "يَوۡمَ تَمُورُ ٱلسَّمَآءُ مَوۡرًۭا",
+      "omittedInBase": false,
+      "translation": "On the Day when the heaven sways in agitation."
+    },
+    {
+      "osisId": "S052.52.10",
+      "chapter": 52,
+      "number": 10,
+      "original": "وَتَسِيرُ ٱلۡجِبَالُ سَيۡرًۭا",
+      "omittedInBase": false,
+      "translation": "And the mountains go into motion."
+    },
+    {
+      "osisId": "S052.52.11",
+      "chapter": 52,
+      "number": 11,
+      "original": "فَوَيۡلٌۭ يَوۡمَئِذٍۢ لِّلۡمُكَذِّبِينَ",
+      "omittedInBase": false,
+      "translation": "Woe on that Day to the deniers."
+    },
+    {
+      "osisId": "S052.52.12",
+      "chapter": 52,
+      "number": 12,
+      "original": "ٱلَّذِينَ هُمۡ فِی خَوۡضٍۢ يَلۡعَبُونَ",
+      "omittedInBase": false,
+      "translation": "Those who play with speculation."
+    },
+    {
+      "osisId": "S052.52.13",
+      "chapter": 52,
+      "number": 13,
+      "original": "يَوۡمَ يُدَعُّونَ إِلَىٰ نَارِ جَهَنَّمَ دَعًّا",
+      "omittedInBase": false,
+      "translation": "The Day when they are shoved into the Fire of Hell forcefully."
+    },
+    {
+      "osisId": "S052.52.14",
+      "chapter": 52,
+      "number": 14,
+      "original": "هَٰذِهِ ٱلنَّارُ ٱلَّتِی كُنتُم بِهَا تُكَذِّبُونَ",
+      "omittedInBase": false,
+      "translation": "“This is the Fire which you used to deny."
+    },
+    {
+      "osisId": "S052.52.15",
+      "chapter": 52,
+      "number": 15,
+      "original": "أَفَسِحۡرٌ هَٰذَآ أَمۡ أَنتُمۡ لَا تُبۡصِرُونَ",
+      "omittedInBase": false,
+      "translation": "Is this magic, or do you not see?"
+    },
+    {
+      "osisId": "S052.52.16",
+      "chapter": 52,
+      "number": 16,
+      "original": "ٱصۡلَوۡهَا فَٱصۡبِرُوٓا۟ أَوۡ لَا تَصۡبِرُوا۟ سَوَآءٌ عَلَيۡكُمۡۖ إِنَّمَا تُجۡزَوۡنَ مَا كُنتُمۡ تَعۡمَلُونَ",
+      "omittedInBase": false,
+      "translation": "Burn in it. Whether you are patient, or impatient, it is the same for you. You are only being repaid for what you used to do.”"
+    },
+    {
+      "osisId": "S052.52.17",
+      "chapter": 52,
+      "number": 17,
+      "original": "إِنَّ ٱلۡمُتَّقِينَ فِی جَنَّٰتٍۢ وَنَعِيمٍۢ",
+      "omittedInBase": false,
+      "translation": "But the righteous will be amid gardens and bliss."
+    },
+    {
+      "osisId": "S052.52.18",
+      "chapter": 52,
+      "number": 18,
+      "original": "فَٰكِهِينَ بِمَآ ءَاتَىٰهُمۡ رَبُّهُمۡ وَوَقَىٰهُمۡ رَبُّهُمۡ عَذَابَ ٱلۡجَحِيمِ",
+      "omittedInBase": false,
+      "translation": "Enjoying what their Lord has given them, and their Lord has spared them the suffering of Hell."
+    },
+    {
+      "osisId": "S052.52.19",
+      "chapter": 52,
+      "number": 19,
+      "original": "كُلُوا۟ وَٱشۡرَبُوا۟ هَنِيٓـًٔۢا بِمَا كُنتُمۡ تَعۡمَلُونَ",
+      "omittedInBase": false,
+      "translation": "Eat and drink happily, for what you used to do."
+    },
+    {
+      "osisId": "S052.52.20",
+      "chapter": 52,
+      "number": 20,
+      "original": "مُتَّكِـِٔينَ عَلَىٰ سُرُرٍۢ مَّصۡفُوفَةٍۢۖ وَزَوَّجۡنَٰهُم بِحُورٍ عِينٍۢ",
+      "omittedInBase": false,
+      "translation": "Relaxing on luxurious furnishings; and We will couple them with gorgeous spouses."
+    },
+    {
+      "osisId": "S052.52.21",
+      "chapter": 52,
+      "number": 21,
+      "original": "وَٱلَّذِينَ ءَامَنُوا۟ وَٱتَّبَعَتۡهُمۡ ذُرِّيَّتُهُم بِإِيمَٰنٍ أَلۡحَقۡنَا بِهِمۡ ذُرِّيَّتَهُمۡ وَمَآ أَلَتۡنَٰهُم مِّنۡ عَمَلِهِم مِّن شَىۡءٍۢۚ كُلُّ ٱمۡرِئٍۭ بِمَا كَسَبَ رَهِينٌۭ",
+      "omittedInBase": false,
+      "translation": "Those who believed, and their offspring followed them in faith—We will unite them with their offspring, and We will not deprive them of any of their works. Every person is hostage to what he has earned."
+    },
+    {
+      "osisId": "S052.52.22",
+      "chapter": 52,
+      "number": 22,
+      "original": "وَأَمۡدَدۡنَٰهُم بِفَٰكِهَةٍۢ وَلَحۡمٍۢ مِّمَّا يَشۡتَهُونَ",
+      "omittedInBase": false,
+      "translation": "And We will supply them with fruit, and meat; such as they desire."
+    },
+    {
+      "osisId": "S052.52.23",
+      "chapter": 52,
+      "number": 23,
+      "original": "يَتَنَٰزَعُونَ فِيهَا كَأۡسًۭا لَّا لَغۡوٌۭ فِيهَا وَلَا تَأۡثِيمٌۭ",
+      "omittedInBase": false,
+      "translation": "They will exchange therein a cup; wherein is neither harm, nor sin."
+    },
+    {
+      "osisId": "S052.52.24",
+      "chapter": 52,
+      "number": 24,
+      "original": "وَيَطُوفُ عَلَيۡهِمۡ غِلۡمَانٌۭ لَّهُمۡ كَأَنَّهُمۡ لُؤۡلُؤٌۭ مَّكۡنُونٌۭ",
+      "omittedInBase": false,
+      "translation": "Serving them will be youths like hidden pearls."
+    },
+    {
+      "osisId": "S052.52.25",
+      "chapter": 52,
+      "number": 25,
+      "original": "وَأَقۡبَلَ بَعۡضُهُمۡ عَلَىٰ بَعۡضٍۢ يَتَسَآءَلُونَ",
+      "omittedInBase": false,
+      "translation": "And they will approach one another, inquiring."
+    },
+    {
+      "osisId": "S052.52.26",
+      "chapter": 52,
+      "number": 26,
+      "original": "قَالُوٓا۟ إِنَّا كُنَّا قَبۡلُ فِیٓ أَهۡلِنَا مُشۡفِقِينَ",
+      "omittedInBase": false,
+      "translation": "They will say, “Before this, we were fearful for our families."
+    },
+    {
+      "osisId": "S052.52.27",
+      "chapter": 52,
+      "number": 27,
+      "original": "فَمَنَّ ٱللَّهُ عَلَيۡنَا وَوَقَىٰنَا عَذَابَ ٱلسَّمُومِ",
+      "omittedInBase": false,
+      "translation": "But Allah blessed us, and spared us the agony of the Fiery Winds."
+    },
+    {
+      "osisId": "S052.52.28",
+      "chapter": 52,
+      "number": 28,
+      "original": "إِنَّا كُنَّا مِن قَبۡلُ نَدۡعُوهُۖ إِنَّهُۥ هُوَ ٱلۡبَرُّ ٱلرَّحِيمُ",
+      "omittedInBase": false,
+      "translation": "Before this, we used to pray to Him. He is the Good, the Compassionate.”"
+    },
+    {
+      "osisId": "S052.52.29",
+      "chapter": 52,
+      "number": 29,
+      "original": "فَذَكِّرۡ فَمَآ أَنتَ بِنِعۡمَتِ رَبِّكَ بِكَاهِنٍۢ وَلَا مَجۡنُونٍ",
+      "omittedInBase": false,
+      "translation": "So remind. By the grace of your Lord, you are neither a soothsayer, nor a madman."
+    },
+    {
+      "osisId": "S052.52.30",
+      "chapter": 52,
+      "number": 30,
+      "original": "أَمۡ يَقُولُونَ شَاعِرٌۭ نَّتَرَبَّصُ بِهِۦ رَيۡبَ ٱلۡمَنُونِ",
+      "omittedInBase": false,
+      "translation": "Or do they say, “A poet—we await for him a calamity of time”?"
+    },
+    {
+      "osisId": "S052.52.31",
+      "chapter": 52,
+      "number": 31,
+      "original": "قُلۡ تَرَبَّصُوا۟ فَإِنِّی مَعَكُم مِّنَ ٱلۡمُتَرَبِّصِينَ",
+      "omittedInBase": false,
+      "translation": "Say, “Go on waiting; I will be waiting with you.”"
+    },
+    {
+      "osisId": "S052.52.32",
+      "chapter": 52,
+      "number": 32,
+      "original": "أَمۡ تَأۡمُرُهُمۡ أَحۡلَٰمُهُم بِهَٰذَآۚ أَمۡ هُمۡ قَوۡمٌۭ طَاغُونَ",
+      "omittedInBase": false,
+      "translation": "Or is it that their dreams compel them to this? Or are they aggressive people?"
+    },
+    {
+      "osisId": "S052.52.33",
+      "chapter": 52,
+      "number": 33,
+      "original": "أَمۡ يَقُولُونَ تَقَوَّلَهُۥۚ بَل لَّا يُؤۡمِنُونَ",
+      "omittedInBase": false,
+      "translation": "Or do they say, “He made it up”? Rather, they do not believe."
+    },
+    {
+      "osisId": "S052.52.34",
+      "chapter": 52,
+      "number": 34,
+      "original": "فَلۡيَأۡتُوا۟ بِحَدِيثٍۢ مِّثۡلِهِۦٓ إِن كَانُوا۟ صَٰدِقِينَ",
+      "omittedInBase": false,
+      "translation": "So let them produce a discourse like it, if they are truthful."
+    },
+    {
+      "osisId": "S052.52.35",
+      "chapter": 52,
+      "number": 35,
+      "original": "أَمۡ خُلِقُوا۟ مِنۡ غَيۡرِ شَىۡءٍ أَمۡ هُمُ ٱلۡخَٰلِقُونَ",
+      "omittedInBase": false,
+      "translation": "Or were they created out of nothing? Or are they the creators?"
+    },
+    {
+      "osisId": "S052.52.36",
+      "chapter": 52,
+      "number": 36,
+      "original": "أَمۡ خَلَقُوا۟ ٱلسَّمَٰوَٰتِ وَٱلۡأَرۡضَۚ بَل لَّا يُوقِنُونَ",
+      "omittedInBase": false,
+      "translation": "Or did they create the heavens and the earth? In fact, they are not certain."
+    },
+    {
+      "osisId": "S052.52.37",
+      "chapter": 52,
+      "number": 37,
+      "original": "أَمۡ عِندَهُمۡ خَزَآىِٕنُ رَبِّكَ أَمۡ هُمُ ٱلۡمُصَۣيۡطِرُونَ",
+      "omittedInBase": false,
+      "translation": "Or do they possess the treasuries of your Lord? Or are they the controllers?"
+    },
+    {
+      "osisId": "S052.52.38",
+      "chapter": 52,
+      "number": 38,
+      "original": "أَمۡ لَهُمۡ سُلَّمٌۭ يَسۡتَمِعُونَ فِيهِۖ فَلۡيَأۡتِ مُسۡتَمِعُهُم بِسُلۡطَٰنٍۢ مُّبِينٍ",
+      "omittedInBase": false,
+      "translation": "Or do they have a stairway by means of which they listen? Then let their listener produce a clear proof."
+    },
+    {
+      "osisId": "S052.52.39",
+      "chapter": 52,
+      "number": 39,
+      "original": "أَمۡ لَهُ ٱلۡبَنَٰتُ وَلَكُمُ ٱلۡبَنُونَ",
+      "omittedInBase": false,
+      "translation": "Or for Him the daughters, and for you the sons?"
+    },
+    {
+      "osisId": "S052.52.40",
+      "chapter": 52,
+      "number": 40,
+      "original": "أَمۡ تَسۡـَٔلُهُمۡ أَجۡرًۭا فَهُم مِّن مَّغۡرَمٍۢ مُّثۡقَلُونَ",
+      "omittedInBase": false,
+      "translation": "Or do you demand a payment from them, and they are burdened by debt?"
+    },
+    {
+      "osisId": "S052.52.41",
+      "chapter": 52,
+      "number": 41,
+      "original": "أَمۡ عِندَهُمُ ٱلۡغَيۡبُ فَهُمۡ يَكۡتُبُونَ",
+      "omittedInBase": false,
+      "translation": "Or do they know the future, and they are writing it down?"
+    },
+    {
+      "osisId": "S052.52.42",
+      "chapter": 52,
+      "number": 42,
+      "original": "أَمۡ يُرِيدُونَ كَيۡدًۭاۖ فَٱلَّذِينَ كَفَرُوا۟ هُمُ ٱلۡمَكِيدُونَ",
+      "omittedInBase": false,
+      "translation": "Or are they planning a conspiracy? The conspiracy will befall the disbelievers."
+    },
+    {
+      "osisId": "S052.52.43",
+      "chapter": 52,
+      "number": 43,
+      "original": "أَمۡ لَهُمۡ إِلَٰهٌ غَيۡرُ ٱللَّهِۚ سُبۡحَٰنَ ٱللَّهِ عَمَّا يُشۡرِكُونَ",
+      "omittedInBase": false,
+      "translation": "Or do they have a god besides Allah? Allah transcends what they associate."
+    },
+    {
+      "osisId": "S052.52.44",
+      "chapter": 52,
+      "number": 44,
+      "original": "وَإِن يَرَوۡا۟ كِسۡفًۭا مِّنَ ٱلسَّمَآءِ سَاقِطًۭا يَقُولُوا۟ سَحَابٌۭ مَّرۡكُومٌۭ",
+      "omittedInBase": false,
+      "translation": "Even if they were to see lumps of the sky falling down, they would say, “A mass of clouds.”"
+    },
+    {
+      "osisId": "S052.52.45",
+      "chapter": 52,
+      "number": 45,
+      "original": "فَذَرۡهُمۡ حَتَّىٰ يُلَٰقُوا۟ يَوۡمَهُمُ ٱلَّذِی فِيهِ يُصۡعَقُونَ",
+      "omittedInBase": false,
+      "translation": "So leave them until they meet their Day in which they will be stunned."
+    },
+    {
+      "osisId": "S052.52.46",
+      "chapter": 52,
+      "number": 46,
+      "original": "يَوۡمَ لَا يُغۡنِی عَنۡهُمۡ كَيۡدُهُمۡ شَيۡـًۭٔا وَلَا هُمۡ يُنصَرُونَ",
+      "omittedInBase": false,
+      "translation": "The Day when their ploys will avail them nothing; and they will not be helped."
+    },
+    {
+      "osisId": "S052.52.47",
+      "chapter": 52,
+      "number": 47,
+      "original": "وَإِنَّ لِلَّذِينَ ظَلَمُوا۟ عَذَابًۭا دُونَ ذَٰلِكَ وَلَٰكِنَّ أَكۡثَرَهُمۡ لَا يَعۡلَمُونَ",
+      "omittedInBase": false,
+      "translation": "For those who do wrong, there is a punishment besides that; but most of them do not know."
+    },
+    {
+      "osisId": "S052.52.48",
+      "chapter": 52,
+      "number": 48,
+      "original": "وَٱصۡبِرۡ لِحُكۡمِ رَبِّكَ فَإِنَّكَ بِأَعۡيُنِنَاۖ وَسَبِّحۡ بِحَمۡدِ رَبِّكَ حِينَ تَقُومُ",
+      "omittedInBase": false,
+      "translation": "So patiently await the decision of your Lord, for you are before Our eyes; and proclaim the praises of your Lord when you arise."
+    },
+    {
+      "osisId": "S052.52.49",
+      "chapter": 52,
+      "number": 49,
+      "original": "وَمِنَ ٱلَّيۡلِ فَسَبِّحۡهُ وَإِدۡبَٰرَ ٱلنُّجُومِ",
+      "omittedInBase": false,
+      "translation": "And glorify Him during the night, and at the receding of the stars."
+    }
+  ]
+}

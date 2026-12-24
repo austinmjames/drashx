@@ -1,0 +1,1089 @@
+{
+  "osis": "S020",
+  "slug": "ta-ha",
+  "title": "Ta-Ha",
+  "abbreviation": "S020",
+  "sortOrder": 20,
+  "verses": [
+    {
+      "osisId": "S020.20.1",
+      "chapter": 20,
+      "number": 1,
+      "original": "طه",
+      "omittedInBase": false,
+      "translation": "Ta, Ha."
+    },
+    {
+      "osisId": "S020.20.2",
+      "chapter": 20,
+      "number": 2,
+      "original": "مَآ أَنزَلۡنَا عَلَيۡكَ ٱلۡقُرۡءَانَ لِتَشۡقَىٰۤ",
+      "omittedInBase": false,
+      "translation": "We did not reveal the Quran to you to make you suffer."
+    },
+    {
+      "osisId": "S020.20.3",
+      "chapter": 20,
+      "number": 3,
+      "original": "إِلَّا تَذۡكِرَةًۭ لِّمَن يَخۡشَىٰ",
+      "omittedInBase": false,
+      "translation": "But only as a reminder for him who fears."
+    },
+    {
+      "osisId": "S020.20.4",
+      "chapter": 20,
+      "number": 4,
+      "original": "تَنزِيلًۭا مِّمَّنۡ خَلَقَ ٱلۡأَرۡضَ وَٱلسَّمَٰوَٰتِ ٱلۡعُلَى",
+      "omittedInBase": false,
+      "translation": "A revelation from Him who created the earth and the high heavens."
+    },
+    {
+      "osisId": "S020.20.5",
+      "chapter": 20,
+      "number": 5,
+      "original": "ٱلرَّحۡمَٰنُ عَلَى ٱلۡعَرۡشِ ٱسۡتَوَىٰ",
+      "omittedInBase": false,
+      "translation": "The Most Merciful; on the Throne He settled."
+    },
+    {
+      "osisId": "S020.20.6",
+      "chapter": 20,
+      "number": 6,
+      "original": "لَهُۥ مَا فِی ٱلسَّمَٰوَٰتِ وَمَا فِی ٱلۡأَرۡضِ وَمَا بَيۡنَهُمَا وَمَا تَحۡتَ ٱلثَّرَىٰ",
+      "omittedInBase": false,
+      "translation": "To Him belongs everything in the heavens and the earth, and everything between them, and everything beneath the soil."
+    },
+    {
+      "osisId": "S020.20.7",
+      "chapter": 20,
+      "number": 7,
+      "original": "وَإِن تَجۡهَرۡ بِٱلۡقَوۡلِ فَإِنَّهُۥ يَعۡلَمُ ٱلسِّرَّ وَأَخۡفَى",
+      "omittedInBase": false,
+      "translation": "If you speak aloud—He knows the secret, and the most hidden."
+    },
+    {
+      "osisId": "S020.20.8",
+      "chapter": 20,
+      "number": 8,
+      "original": "ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَۖ لَهُ ٱلۡأَسۡمَآءُ ٱلۡحُسۡنَىٰ",
+      "omittedInBase": false,
+      "translation": "Allah, there is no god but He, His are the Most Beautiful Names."
+    },
+    {
+      "osisId": "S020.20.9",
+      "chapter": 20,
+      "number": 9,
+      "original": "وَهَلۡ أَتَىٰكَ حَدِيثُ مُوسَىٰۤ",
+      "omittedInBase": false,
+      "translation": "Has the story of Moses reached you?"
+    },
+    {
+      "osisId": "S020.20.10",
+      "chapter": 20,
+      "number": 10,
+      "original": "إِذۡ رَءَا نَارًۭا فَقَالَ لِأَهۡلِهِ ٱمۡكُثُوٓا۟ إِنِّیٓ ءَانَسۡتُ نَارًۭا لَّعَلِّیٓ ءَاتِيكُم مِّنۡهَا بِقَبَسٍ أَوۡ أَجِدُ عَلَى ٱلنَّارِ هُدًۭى",
+      "omittedInBase": false,
+      "translation": "When he saw a fire, he said to his family, “Stay; I have noticed a fire; perhaps I can bring you a torch therefrom, or find some guidance by the fire.”"
+    },
+    {
+      "osisId": "S020.20.11",
+      "chapter": 20,
+      "number": 11,
+      "original": "فَلَمَّآ أَتَىٰهَا نُودِیَ يَٰمُوسَىٰۤ",
+      "omittedInBase": false,
+      "translation": "Then, when he reached it, he was called, “O Moses."
+    },
+    {
+      "osisId": "S020.20.12",
+      "chapter": 20,
+      "number": 12,
+      "original": "إِنِّیٓ أَنَا۠ رَبُّكَ فَٱخۡلَعۡ نَعۡلَيۡكَۖ إِنَّكَ بِٱلۡوَادِ ٱلۡمُقَدَّسِ طُوًۭى",
+      "omittedInBase": false,
+      "translation": "I—I am your Lord. Take off your shoes. You are in the sacred valley of Tuwa."
+    },
+    {
+      "osisId": "S020.20.13",
+      "chapter": 20,
+      "number": 13,
+      "original": "وَأَنَا ٱخۡتَرۡتُكَ فَٱسۡتَمِعۡ لِمَا يُوحَىٰۤ",
+      "omittedInBase": false,
+      "translation": "I have chosen you, so listen to what is revealed."
+    },
+    {
+      "osisId": "S020.20.14",
+      "chapter": 20,
+      "number": 14,
+      "original": "إِنَّنِیٓ أَنَا ٱللَّهُ لَآ إِلَٰهَ إِلَّآ أَنَا۠ فَٱعۡبُدۡنِی وَأَقِمِ ٱلصَّلَوٰةَ لِذِكۡرِیٓ",
+      "omittedInBase": false,
+      "translation": "I—I am Allah. There is no god but I. So serve Me, and practice the prayer for My remembrance."
+    },
+    {
+      "osisId": "S020.20.15",
+      "chapter": 20,
+      "number": 15,
+      "original": "إِنَّ ٱلسَّاعَةَ ءَاتِيَةٌ أَكَادُ أُخۡفِيهَا لِتُجۡزَىٰ كُلُّ نَفۡسٍۭ بِمَا تَسۡعَىٰ",
+      "omittedInBase": false,
+      "translation": "The Hour is coming—but I keep it almost hidden—so that each soul will be paid for what it endeavors."
+    },
+    {
+      "osisId": "S020.20.16",
+      "chapter": 20,
+      "number": 16,
+      "original": "فَلَا يَصُدَّنَّكَ عَنۡهَا مَن لَّا يُؤۡمِنُ بِهَا وَٱتَّبَعَ هَوَىٰهُ فَتَرۡدَىٰ",
+      "omittedInBase": false,
+      "translation": "And do not let him who denies it and follows his desire turn you away from it, lest you fall."
+    },
+    {
+      "osisId": "S020.20.17",
+      "chapter": 20,
+      "number": 17,
+      "original": "وَمَا تِلۡكَ بِيَمِينِكَ يَٰمُوسَىٰ",
+      "omittedInBase": false,
+      "translation": "And what is that in your right hand, O Moses?”"
+    },
+    {
+      "osisId": "S020.20.18",
+      "chapter": 20,
+      "number": 18,
+      "original": "قَالَ هِیَ عَصَاىَ أَتَوَكَّؤُا۟ عَلَيۡهَا وَأَهُشُّ بِهَا عَلَىٰ غَنَمِی وَلِیَ فِيهَا مَـَٔارِبُ أُخۡرَىٰ",
+      "omittedInBase": false,
+      "translation": "He said, “This is my staff. I lean on it, and herd my sheep with it, and I have other uses for it.”"
+    },
+    {
+      "osisId": "S020.20.19",
+      "chapter": 20,
+      "number": 19,
+      "original": "قَالَ أَلۡقِهَا يَٰمُوسَىٰ",
+      "omittedInBase": false,
+      "translation": "He said, “Throw it, O Moses.”"
+    },
+    {
+      "osisId": "S020.20.20",
+      "chapter": 20,
+      "number": 20,
+      "original": "فَأَلۡقَىٰهَا فَإِذَا هِیَ حَيَّةٌۭ تَسۡعَىٰ",
+      "omittedInBase": false,
+      "translation": "So he threw it—thereupon it became a moving serpent."
+    },
+    {
+      "osisId": "S020.20.21",
+      "chapter": 20,
+      "number": 21,
+      "original": "قَالَ خُذۡهَا وَلَا تَخَفۡۖ سَنُعِيدُهَا سِيرَتَهَا ٱلۡأُولَىٰ",
+      "omittedInBase": false,
+      "translation": "He said, “Take hold of it, and do not fear. We will restore it to its original condition."
+    },
+    {
+      "osisId": "S020.20.22",
+      "chapter": 20,
+      "number": 22,
+      "original": "وَٱضۡمُمۡ يَدَكَ إِلَىٰ جَنَاحِكَ تَخۡرُجۡ بَيۡضَآءَ مِنۡ غَيۡرِ سُوٓءٍ ءَايَةً أُخۡرَىٰ",
+      "omittedInBase": false,
+      "translation": "And press your hand to your side; it will come out white, without a blemish—another sign."
+    },
+    {
+      "osisId": "S020.20.23",
+      "chapter": 20,
+      "number": 23,
+      "original": "لِنُرِيَكَ مِنۡ ءَايَٰتِنَا ٱلۡكُبۡرَى",
+      "omittedInBase": false,
+      "translation": "That We may show you some of Our greatest signs."
+    },
+    {
+      "osisId": "S020.20.24",
+      "chapter": 20,
+      "number": 24,
+      "original": "ٱذۡهَبۡ إِلَىٰ فِرۡعَوۡنَ إِنَّهُۥ طَغَىٰ",
+      "omittedInBase": false,
+      "translation": "Go to Pharaoh; he has transgressed.”"
+    },
+    {
+      "osisId": "S020.20.25",
+      "chapter": 20,
+      "number": 25,
+      "original": "قَالَ رَبِّ ٱشۡرَحۡ لِی صَدۡرِی",
+      "omittedInBase": false,
+      "translation": "He said, “My Lord, put my heart at peace for me."
+    },
+    {
+      "osisId": "S020.20.26",
+      "chapter": 20,
+      "number": 26,
+      "original": "وَيَسِّرۡ لِیٓ أَمۡرِی",
+      "omittedInBase": false,
+      "translation": "And ease my task for me."
+    },
+    {
+      "osisId": "S020.20.27",
+      "chapter": 20,
+      "number": 27,
+      "original": "وَٱحۡلُلۡ عُقۡدَةًۭ مِّن لِّسَانِی",
+      "omittedInBase": false,
+      "translation": "And untie the knot from my tongue."
+    },
+    {
+      "osisId": "S020.20.28",
+      "chapter": 20,
+      "number": 28,
+      "original": "يَفۡقَهُوا۟ قَوۡلِی",
+      "omittedInBase": false,
+      "translation": "So they can understand my speech."
+    },
+    {
+      "osisId": "S020.20.29",
+      "chapter": 20,
+      "number": 29,
+      "original": "وَٱجۡعَل لِّی وَزِيرًۭا مِّنۡ أَهۡلِی",
+      "omittedInBase": false,
+      "translation": "And appoint an assistant for me, from my family."
+    },
+    {
+      "osisId": "S020.20.30",
+      "chapter": 20,
+      "number": 30,
+      "original": "هَٰرُونَ أَخِی",
+      "omittedInBase": false,
+      "translation": "Aaron, my brother."
+    },
+    {
+      "osisId": "S020.20.31",
+      "chapter": 20,
+      "number": 31,
+      "original": "ٱشۡدُدۡ بِهِۦٓ أَزۡرِی",
+      "omittedInBase": false,
+      "translation": "Strengthen me with him."
+    },
+    {
+      "osisId": "S020.20.32",
+      "chapter": 20,
+      "number": 32,
+      "original": "وَأَشۡرِكۡهُ فِیٓ أَمۡرِی",
+      "omittedInBase": false,
+      "translation": "And have him share in my mission."
+    },
+    {
+      "osisId": "S020.20.33",
+      "chapter": 20,
+      "number": 33,
+      "original": "كَىۡ نُسَبِّحَكَ كَثِيرًۭا",
+      "omittedInBase": false,
+      "translation": "That we may glorify You much."
+    },
+    {
+      "osisId": "S020.20.34",
+      "chapter": 20,
+      "number": 34,
+      "original": "وَنَذۡكُرَكَ كَثِيرًا",
+      "omittedInBase": false,
+      "translation": "And remember You much."
+    },
+    {
+      "osisId": "S020.20.35",
+      "chapter": 20,
+      "number": 35,
+      "original": "إِنَّكَ كُنتَ بِنَا بَصِيرًۭا",
+      "omittedInBase": false,
+      "translation": "You are always watching over us.”"
+    },
+    {
+      "osisId": "S020.20.36",
+      "chapter": 20,
+      "number": 36,
+      "original": "قَالَ قَدۡ أُوتِيتَ سُؤۡلَكَ يَٰمُوسَىٰ",
+      "omittedInBase": false,
+      "translation": "He said, “You are granted your request, O Moses."
+    },
+    {
+      "osisId": "S020.20.37",
+      "chapter": 20,
+      "number": 37,
+      "original": "وَلَقَدۡ مَنَنَّا عَلَيۡكَ مَرَّةً أُخۡرَىٰۤ",
+      "omittedInBase": false,
+      "translation": "We had favored you another time."
+    },
+    {
+      "osisId": "S020.20.38",
+      "chapter": 20,
+      "number": 38,
+      "original": "إِذۡ أَوۡحَيۡنَآ إِلَىٰۤ أُمِّكَ مَا يُوحَىٰۤ",
+      "omittedInBase": false,
+      "translation": "When We inspired your mother with the inspiration."
+    },
+    {
+      "osisId": "S020.20.39",
+      "chapter": 20,
+      "number": 39,
+      "original": "أَنِ ٱقۡذِفِيهِ فِی ٱلتَّابُوتِ فَٱقۡذِفِيهِ فِی ٱلۡيَمِّ فَلۡيُلۡقِهِ ٱلۡيَمُّ بِٱلسَّاحِلِ يَأۡخُذۡهُ عَدُوٌّۭ لِّی وَعَدُوٌّۭ لَّهُۥۚ وَأَلۡقَيۡتُ عَلَيۡكَ مَحَبَّةًۭ مِّنِّی وَلِتُصۡنَعَ عَلَىٰ عَيۡنِیٓ",
+      "omittedInBase": false,
+      "translation": "‘Put him in the chest; then cast him into the river. The river will wash him to shore, where an enemy of Mine and an enemy of his will pick him up.’ And I have bestowed upon you love from Me, so that you may be reared before My eye."
+    },
+    {
+      "osisId": "S020.20.40",
+      "chapter": 20,
+      "number": 40,
+      "original": "إِذۡ تَمۡشِیٓ أُخۡتُكَ فَتَقُولُ هَلۡ أَدُلُّكُمۡ عَلَىٰ مَن يَكۡفُلُهُۥۖ فَرَجَعۡنَٰكَ إِلَىٰۤ أُمِّكَ كَىۡ تَقَرَّ عَيۡنُهَا وَلَا تَحۡزَنَۚ وَقَتَلۡتَ نَفۡسًۭا فَنَجَّيۡنَٰكَ مِنَ ٱلۡغَمِّ وَفَتَنَّٰكَ فُتُونًۭاۚ فَلَبِثۡتَ سِنِينَ فِیٓ أَهۡلِ مَدۡيَنَ ثُمَّ جِئۡتَ عَلَىٰ قَدَرٍۢ يَٰمُوسَىٰ",
+      "omittedInBase": false,
+      "translation": "When your sister walked along, and said, ‘Shall I tell you about someone who will take care of him?’ So We returned you to your mother, that she may be comforted, and not sorrow. And you killed a person, but We saved you from stress; and We tested you thoroughly. And you stayed years among the people of Midian. Then you came back, as ordained, O Moses."
+    },
+    {
+      "osisId": "S020.20.41",
+      "chapter": 20,
+      "number": 41,
+      "original": "وَٱصۡطَنَعۡتُكَ لِنَفۡسِی",
+      "omittedInBase": false,
+      "translation": "And I made you for Myself."
+    },
+    {
+      "osisId": "S020.20.42",
+      "chapter": 20,
+      "number": 42,
+      "original": "ٱذۡهَبۡ أَنتَ وَأَخُوكَ بِـَٔايَٰتِی وَلَا تَنِيَا فِی ذِكۡرِی",
+      "omittedInBase": false,
+      "translation": "Go, you and your brother, with My signs, and do not neglect My remembrance."
+    },
+    {
+      "osisId": "S020.20.43",
+      "chapter": 20,
+      "number": 43,
+      "original": "ٱذۡهَبَآ إِلَىٰ فِرۡعَوۡنَ إِنَّهُۥ طَغَىٰ",
+      "omittedInBase": false,
+      "translation": "Go to Pharaoh. He has tyrannized."
+    },
+    {
+      "osisId": "S020.20.44",
+      "chapter": 20,
+      "number": 44,
+      "original": "فَقُولَا لَهُۥ قَوۡلًۭا لَّيِّنًۭا لَّعَلَّهُۥ يَتَذَكَّرُ أَوۡ يَخۡشَىٰ",
+      "omittedInBase": false,
+      "translation": "But speak to him nicely. Perhaps he will remember, or have some fear.”"
+    },
+    {
+      "osisId": "S020.20.45",
+      "chapter": 20,
+      "number": 45,
+      "original": "قَالَا رَبَّنَآ إِنَّنَا نَخَافُ أَن يَفۡرُطَ عَلَيۡنَآ أَوۡ أَن يَطۡغَىٰ",
+      "omittedInBase": false,
+      "translation": "They said, “Lord, we fear he may persecute us, or become violent.”"
+    },
+    {
+      "osisId": "S020.20.46",
+      "chapter": 20,
+      "number": 46,
+      "original": "قَالَ لَا تَخَافَآۖ إِنَّنِی مَعَكُمَآ أَسۡمَعُ وَأَرَىٰ",
+      "omittedInBase": false,
+      "translation": "He said, “Do not fear, I am with you, I hear and I see."
+    },
+    {
+      "osisId": "S020.20.47",
+      "chapter": 20,
+      "number": 47,
+      "original": "فَأۡتِيَاهُ فَقُولَآ إِنَّا رَسُولَا رَبِّكَ فَأَرۡسِلۡ مَعَنَا بَنِیٓ إِسۡرَٰٓءِيلَ وَلَا تُعَذِّبۡهُمۡۖ قَدۡ جِئۡنَٰكَ بِـَٔايَةٍۢ مِّن رَّبِّكَۖ وَٱلسَّلَٰمُ عَلَىٰ مَنِ ٱتَّبَعَ ٱلۡهُدَىٰۤ",
+      "omittedInBase": false,
+      "translation": "Approach him and say, ‘We are the messengers of your Lord; so let the Children of Israel go with us, and do not torment them. We bring you a sign from your Lord, and peace be upon him who follows guidance."
+    },
+    {
+      "osisId": "S020.20.48",
+      "chapter": 20,
+      "number": 48,
+      "original": "إِنَّا قَدۡ أُوحِیَ إِلَيۡنَآ أَنَّ ٱلۡعَذَابَ عَلَىٰ مَن كَذَّبَ وَتَوَلَّىٰ",
+      "omittedInBase": false,
+      "translation": "It was revealed to us that the punishment falls upon him who disbelieves and turns away.’”"
+    },
+    {
+      "osisId": "S020.20.49",
+      "chapter": 20,
+      "number": 49,
+      "original": "قَالَ فَمَن رَّبُّكُمَا يَٰمُوسَىٰ",
+      "omittedInBase": false,
+      "translation": "He said, “Who is your Lord, O Moses?”"
+    },
+    {
+      "osisId": "S020.20.50",
+      "chapter": 20,
+      "number": 50,
+      "original": "قَالَ رَبُّنَا ٱلَّذِیٓ أَعۡطَىٰ كُلَّ شَىۡءٍ خَلۡقَهُۥ ثُمَّ هَدَىٰ",
+      "omittedInBase": false,
+      "translation": "He said, “Our Lord is He who gave everything its existence, then guided it.”"
+    },
+    {
+      "osisId": "S020.20.51",
+      "chapter": 20,
+      "number": 51,
+      "original": "قَالَ فَمَا بَالُ ٱلۡقُرُونِ ٱلۡأُولَىٰ",
+      "omittedInBase": false,
+      "translation": "He said, “What about the first generations?”"
+    },
+    {
+      "osisId": "S020.20.52",
+      "chapter": 20,
+      "number": 52,
+      "original": "قَالَ عِلۡمُهَا عِندَ رَبِّی فِی كِتَٰبٍۢۖ لَّا يَضِلُّ رَبِّی وَلَا يَنسَى",
+      "omittedInBase": false,
+      "translation": "He said, “Knowledge thereof is with my Lord, in a Book. My Lord never errs, nor does He forget.”"
+    },
+    {
+      "osisId": "S020.20.53",
+      "chapter": 20,
+      "number": 53,
+      "original": "ٱلَّذِی جَعَلَ لَكُمُ ٱلۡأَرۡضَ مَهۡدًۭا وَسَلَكَ لَكُمۡ فِيهَا سُبُلًۭا وَأَنزَلَ مِنَ ٱلسَّمَآءِ مَآءًۭ فَأَخۡرَجۡنَا بِهِۦٓ أَزۡوَٰجًۭا مِّن نَّبَاتٍۢ شَتَّىٰ",
+      "omittedInBase": false,
+      "translation": "He who made the earth a habitat for you; and traced in it routes for you; and sent down water from the sky, with which We produce pairs of diverse plants."
+    },
+    {
+      "osisId": "S020.20.54",
+      "chapter": 20,
+      "number": 54,
+      "original": "كُلُوا۟ وَٱرۡعَوۡا۟ أَنۡعَٰمَكُمۡۗ إِنَّ فِی ذَٰلِكَ لَٴَايَٰتٍۢ لِّأُو۟لِی ٱلنُّهَىٰ",
+      "omittedInBase": false,
+      "translation": "Eat and pasture your livestock. In that are signs for those with understanding."
+    },
+    {
+      "osisId": "S020.20.55",
+      "chapter": 20,
+      "number": 55,
+      "original": "مِنۡهَا خَلَقۡنَٰكُمۡ وَفِيهَا نُعِيدُكُمۡ وَمِنۡهَا نُخۡرِجُكُمۡ تَارَةً أُخۡرَىٰ",
+      "omittedInBase": false,
+      "translation": "From it We created you, and into it We will return you, and from it We will bring you out another time."
+    },
+    {
+      "osisId": "S020.20.56",
+      "chapter": 20,
+      "number": 56,
+      "original": "وَلَقَدۡ أَرَيۡنَٰهُ ءَايَٰتِنَا كُلَّهَا فَكَذَّبَ وَأَبَىٰ",
+      "omittedInBase": false,
+      "translation": "We showed him Our signs, all of them, but he denied and refused."
+    },
+    {
+      "osisId": "S020.20.57",
+      "chapter": 20,
+      "number": 57,
+      "original": "قَالَ أَجِئۡتَنَا لِتُخۡرِجَنَا مِنۡ أَرۡضِنَا بِسِحۡرِكَ يَٰمُوسَىٰ",
+      "omittedInBase": false,
+      "translation": "He said, “Did you come to us to drive us out of our land with your magic, O Moses?"
+    },
+    {
+      "osisId": "S020.20.58",
+      "chapter": 20,
+      "number": 58,
+      "original": "فَلَنَأۡتِيَنَّكَ بِسِحۡرٍۢ مِّثۡلِهِۦ فَٱجۡعَلۡ بَيۡنَنَا وَبَيۡنَكَ مَوۡعِدًۭا لَّا نُخۡلِفُهُۥ نَحۡنُ وَلَآ أَنتَ مَكَانًۭا سُوًۭى",
+      "omittedInBase": false,
+      "translation": "We will produce for you magic like it; so make an appointment between us and you, which we will not miss—neither us, nor you—in a central place.”"
+    },
+    {
+      "osisId": "S020.20.59",
+      "chapter": 20,
+      "number": 59,
+      "original": "قَالَ مَوۡعِدُكُمۡ يَوۡمُ ٱلزِّينَةِ وَأَن يُحۡشَرَ ٱلنَّاسُ ضُحًۭى",
+      "omittedInBase": false,
+      "translation": "He said, “Your appointment is the day of the festival, so let the people be gathered together at mid-morning.”"
+    },
+    {
+      "osisId": "S020.20.60",
+      "chapter": 20,
+      "number": 60,
+      "original": "فَتَوَلَّىٰ فِرۡعَوۡنُ فَجَمَعَ كَيۡدَهُۥ ثُمَّ أَتَىٰ",
+      "omittedInBase": false,
+      "translation": "Pharaoh turned away, put together his plan, and then came back."
+    },
+    {
+      "osisId": "S020.20.61",
+      "chapter": 20,
+      "number": 61,
+      "original": "قَالَ لَهُم مُّوسَىٰ وَيۡلَكُمۡ لَا تَفۡتَرُوا۟ عَلَى ٱللَّهِ كَذِبًۭا فَيُسۡحِتَكُم بِعَذَابٍۢۖ وَقَدۡ خَابَ مَنِ ٱفۡتَرَىٰ",
+      "omittedInBase": false,
+      "translation": "Moses said to them, “Woe to you. Do not fabricate lies against Allah, or He will destroy you with a punishment. He who invents lies will fail.”"
+    },
+    {
+      "osisId": "S020.20.62",
+      "chapter": 20,
+      "number": 62,
+      "original": "فَتَنَٰزَعُوٓا۟ أَمۡرَهُم بَيۡنَهُمۡ وَأَسَرُّوا۟ ٱلنَّجۡوَىٰ",
+      "omittedInBase": false,
+      "translation": "They disagreed among themselves over their affair, and conferred secretly."
+    },
+    {
+      "osisId": "S020.20.63",
+      "chapter": 20,
+      "number": 63,
+      "original": "قَالُوٓا۟ إِنۡ هَٰذَٰنِ لَسَٰحِرَٰنِ يُرِيدَانِ أَن يُخۡرِجَاكُم مِّنۡ أَرۡضِكُم بِسِحۡرِهِمَا وَيَذۡهَبَا بِطَرِيقَتِكُمُ ٱلۡمُثۡلَىٰ",
+      "omittedInBase": false,
+      "translation": "They said, “These two are magicians who want to drive you out of your land with their magic, and to abolish your exemplary way of life."
+    },
+    {
+      "osisId": "S020.20.64",
+      "chapter": 20,
+      "number": 64,
+      "original": "فَأَجۡمِعُوا۟ كَيۡدَكُمۡ ثُمَّ ٱئۡتُوا۟ صَفًّۭاۚ وَقَدۡ أَفۡلَحَ ٱلۡيَوۡمَ مَنِ ٱسۡتَعۡلَىٰ",
+      "omittedInBase": false,
+      "translation": "So settle your plan, and come as one front. Today, whoever gains the upper hand will succeed.”"
+    },
+    {
+      "osisId": "S020.20.65",
+      "chapter": 20,
+      "number": 65,
+      "original": "قَالُوا۟ يَٰمُوسَىٰۤ إِمَّآ أَن تُلۡقِیَ وَإِمَّآ أَن نَّكُونَ أَوَّلَ مَنۡ أَلۡقَىٰ",
+      "omittedInBase": false,
+      "translation": "They said, “O Moses, either you throw, or we will be the first to throw.”"
+    },
+    {
+      "osisId": "S020.20.66",
+      "chapter": 20,
+      "number": 66,
+      "original": "قَالَ بَلۡ أَلۡقُوا۟ۖ فَإِذَا حِبَالُهُمۡ وَعِصِيُّهُمۡ يُخَيَّلُ إِلَيۡهِ مِن سِحۡرِهِمۡ أَنَّهَا تَسۡعَىٰ",
+      "omittedInBase": false,
+      "translation": "He said, “You throw.” And suddenly, their ropes and sticks appeared to him, because of their magic, to be crawling swiftly."
+    },
+    {
+      "osisId": "S020.20.67",
+      "chapter": 20,
+      "number": 67,
+      "original": "فَأَوۡجَسَ فِی نَفۡسِهِۦ خِيفَةًۭ مُّوسَىٰ",
+      "omittedInBase": false,
+      "translation": "So Moses felt apprehensive within himself."
+    },
+    {
+      "osisId": "S020.20.68",
+      "chapter": 20,
+      "number": 68,
+      "original": "قُلۡنَا لَا تَخَفۡ إِنَّكَ أَنتَ ٱلۡأَعۡلَىٰ",
+      "omittedInBase": false,
+      "translation": "We said, “Do not be afraid, you are the uppermost."
+    },
+    {
+      "osisId": "S020.20.69",
+      "chapter": 20,
+      "number": 69,
+      "original": "وَأَلۡقِ مَا فِی يَمِينِكَ تَلۡقَفۡ مَا صَنَعُوٓا۟ۚ إِنَّمَا صَنَعُوا۟ كَيۡدُ سَٰحِرٍۢۖ وَلَا يُفۡلِحُ ٱلسَّاحِرُ حَيۡثُ أَتَىٰ",
+      "omittedInBase": false,
+      "translation": "Now throw down what is in your right hand—it will swallow what they have crafted. What they have crafted is only a magician’s trickery. But the magician will not succeed, no matter what he does.”"
+    },
+    {
+      "osisId": "S020.20.70",
+      "chapter": 20,
+      "number": 70,
+      "original": "فَأُلۡقِیَ ٱلسَّحَرَةُ سُجَّدًۭا قَالُوٓا۟ ءَامَنَّا بِرَبِّ هَٰرُونَ وَمُوسَىٰ",
+      "omittedInBase": false,
+      "translation": "And the magicians fell down prostrate. They said, “We have believed in the Lord of Aaron and Moses.”"
+    },
+    {
+      "osisId": "S020.20.71",
+      "chapter": 20,
+      "number": 71,
+      "original": "قَالَ ءَامَنتُمۡ لَهُۥ قَبۡلَ أَنۡ ءَاذَنَ لَكُمۡۖ إِنَّهُۥ لَكَبِيرُكُمُ ٱلَّذِی عَلَّمَكُمُ ٱلسِّحۡرَۖ فَلَأُقَطِّعَنَّ أَيۡدِيَكُمۡ وَأَرۡجُلَكُم مِّنۡ خِلَٰفٍۢ وَلَأُصَلِّبَنَّكُمۡ فِی جُذُوعِ ٱلنَّخۡلِ وَلَتَعۡلَمُنَّ أَيُّنَآ أَشَدُّ عَذَابًۭا وَأَبۡقَىٰ",
+      "omittedInBase": false,
+      "translation": "He said, “Did you believe in him before I have given you permission? He must be your chief, who has taught you magic. I will cut off your hands and your feet on alternate sides, and I will crucify you on the trunks of the palm-trees. Then you will know which of us is more severe in punishment, and more lasting.”"
+    },
+    {
+      "osisId": "S020.20.72",
+      "chapter": 20,
+      "number": 72,
+      "original": "قَالُوا۟ لَن نُّؤۡثِرَكَ عَلَىٰ مَا جَآءَنَا مِنَ ٱلۡبَيِّنَٰتِ وَٱلَّذِی فَطَرَنَاۖ فَٱقۡضِ مَآ أَنتَ قَاضٍۖ إِنَّمَا تَقۡضِی هَٰذِهِ ٱلۡحَيَوٰةَ ٱلدُّنۡيَآ",
+      "omittedInBase": false,
+      "translation": "They said, “We will not prefer you to the proofs that have come to us, and Him who created us. So issue whatever judgment you wish to issue. You can only rule in this lowly life."
+    },
+    {
+      "osisId": "S020.20.73",
+      "chapter": 20,
+      "number": 73,
+      "original": "إِنَّآ ءَامَنَّا بِرَبِّنَا لِيَغۡفِرَ لَنَا خَطَٰيَٰنَا وَمَآ أَكۡرَهۡتَنَا عَلَيۡهِ مِنَ ٱلسِّحۡرِۗ وَٱللَّهُ خَيۡرٌۭ وَأَبۡقَىٰۤ",
+      "omittedInBase": false,
+      "translation": "We have believed in our Lord, so that He may forgive us our sins, and the magic you have compelled us to practice. Allah is Better, and more Lasting.”"
+    },
+    {
+      "osisId": "S020.20.74",
+      "chapter": 20,
+      "number": 74,
+      "original": "إِنَّهُۥ مَن يَأۡتِ رَبَّهُۥ مُجۡرِمًۭا فَإِنَّ لَهُۥ جَهَنَّمَ لَا يَمُوتُ فِيهَا وَلَا يَحۡيَىٰ",
+      "omittedInBase": false,
+      "translation": "Whoever comes to his Lord guilty, for him is Hell, where he neither dies nor lives."
+    },
+    {
+      "osisId": "S020.20.75",
+      "chapter": 20,
+      "number": 75,
+      "original": "وَمَن يَأۡتِهِۦ مُؤۡمِنًۭا قَدۡ عَمِلَ ٱلصَّٰلِحَٰتِ فَأُو۟لَٰٓئِكَ لَهُمُ ٱلدَّرَجَٰتُ ٱلۡعُلَىٰ",
+      "omittedInBase": false,
+      "translation": "But whoever comes to Him a believer, having worked righteousness—these will have the highest ranks."
+    },
+    {
+      "osisId": "S020.20.76",
+      "chapter": 20,
+      "number": 76,
+      "original": "جَنَّٰتُ عَدۡنٍۢ تَجۡرِی مِن تَحۡتِهَا ٱلۡأَنۡهَٰرُ خَٰلِدِينَ فِيهَاۚ وَذَٰلِكَ جَزَآءُ مَن تَزَكَّىٰ",
+      "omittedInBase": false,
+      "translation": "The Gardens of Perpetuity, beneath which rivers flow, dwelling therein forever. That is the reward for him who purifies himself."
+    },
+    {
+      "osisId": "S020.20.77",
+      "chapter": 20,
+      "number": 77,
+      "original": "وَلَقَدۡ أَوۡحَيۡنَآ إِلَىٰ مُوسَىٰۤ أَنۡ أَسۡرِ بِعِبَادِی فَٱضۡرِبۡ لَهُمۡ طَرِيقًۭا فِی ٱلۡبَحۡرِ يَبَسًۭا لَّا تَخَٰفُ دَرَكًۭا وَلَا تَخۡشَىٰ",
+      "omittedInBase": false,
+      "translation": "And We inspired Moses: “Travel by night with My servants, and strike for them a dry path across the sea, not fearing being overtaken, nor worrying.”"
+    },
+    {
+      "osisId": "S020.20.78",
+      "chapter": 20,
+      "number": 78,
+      "original": "فَأَتۡبَعَهُمۡ فِرۡعَوۡنُ بِجُنُودِهِۦ فَغَشِيَهُم مِّنَ ٱلۡيَمِّ مَا غَشِيَهُمۡ",
+      "omittedInBase": false,
+      "translation": "Pharaoh pursued them with his troops, but the sea overwhelmed them, and completely engulfed them."
+    },
+    {
+      "osisId": "S020.20.79",
+      "chapter": 20,
+      "number": 79,
+      "original": "وَأَضَلَّ فِرۡعَوۡنُ قَوۡمَهُۥ وَمَا هَدَىٰ",
+      "omittedInBase": false,
+      "translation": "Pharaoh misled his people, and did not guide them."
+    },
+    {
+      "osisId": "S020.20.80",
+      "chapter": 20,
+      "number": 80,
+      "original": "يَٰبَنِیٓ إِسۡرَٰٓءِيلَ قَدۡ أَنجَيۡنَٰكُم مِّنۡ عَدُوِّكُمۡ وَوَٰعَدۡنَٰكُمۡ جَانِبَ ٱلطُّورِ ٱلۡأَيۡمَنَ وَنَزَّلۡنَا عَلَيۡكُمُ ٱلۡمَنَّ وَٱلسَّلۡوَىٰ",
+      "omittedInBase": false,
+      "translation": "O Children of Israel! We have delivered you from your enemy, and promised you by the right side of the Mount, and sent down to you manna and quails."
+    },
+    {
+      "osisId": "S020.20.81",
+      "chapter": 20,
+      "number": 81,
+      "original": "كُلُوا۟ مِن طَيِّبَٰتِ مَا رَزَقۡنَٰكُمۡ وَلَا تَطۡغَوۡا۟ فِيهِ فَيَحِلَّ عَلَيۡكُمۡ غَضَبِیۖ وَمَن يَحۡلِلۡ عَلَيۡهِ غَضَبِی فَقَدۡ هَوَىٰ",
+      "omittedInBase": false,
+      "translation": "Eat of the good things We have provided for you, but do not be excessive therein, lest My wrath descends upon you. He upon whom My wrath descends has fallen."
+    },
+    {
+      "osisId": "S020.20.82",
+      "chapter": 20,
+      "number": 82,
+      "original": "وَإِنِّی لَغَفَّارٌۭ لِّمَن تَابَ وَءَامَنَ وَعَمِلَ صَٰلِحًۭا ثُمَّ ٱهۡتَدَىٰ",
+      "omittedInBase": false,
+      "translation": "And I am Forgiving towards him who repents, believes, acts righteously, and then remains guided."
+    },
+    {
+      "osisId": "S020.20.83",
+      "chapter": 20,
+      "number": 83,
+      "original": "وَمَآ أَعۡجَلَكَ عَن قَوۡمِكَ يَٰمُوسَىٰ",
+      "omittedInBase": false,
+      "translation": "“And what made you rush ahead of your people, O Moses?”"
+    },
+    {
+      "osisId": "S020.20.84",
+      "chapter": 20,
+      "number": 84,
+      "original": "قَالَ هُمۡ أُو۟لَآءِ عَلَىٰۤ أَثَرِی وَعَجِلۡتُ إِلَيۡكَ رَبِّ لِتَرۡضَىٰ",
+      "omittedInBase": false,
+      "translation": "He said, “They are following in my footsteps; and I hurried on to You, my Lord, that You may be pleased.”"
+    },
+    {
+      "osisId": "S020.20.85",
+      "chapter": 20,
+      "number": 85,
+      "original": "قَالَ فَإِنَّا قَدۡ فَتَنَّا قَوۡمَكَ مِنۢ بَعۡدِكَ وَأَضَلَّهُمُ ٱلسَّامِرِیُّ",
+      "omittedInBase": false,
+      "translation": "He said, “We have tested your people in your absence, and the Samarian misled them.”"
+    },
+    {
+      "osisId": "S020.20.86",
+      "chapter": 20,
+      "number": 86,
+      "original": "فَرَجَعَ مُوسَىٰۤ إِلَىٰ قَوۡمِهِۦ غَضۡبَٰنَ أَسِفًۭاۚ قَالَ يَٰقَوۡمِ أَلَمۡ يَعِدۡكُمۡ رَبُّكُمۡ وَعۡدًا حَسَنًاۚ أَفَطَالَ عَلَيۡكُمُ ٱلۡعَهۡدُ أَمۡ أَرَدتُّمۡ أَن يَحِلَّ عَلَيۡكُمۡ غَضَبٌۭ مِّن رَّبِّكُمۡ فَأَخۡلَفۡتُم مَّوۡعِدِی",
+      "omittedInBase": false,
+      "translation": "So Moses returned to his people, angry and disappointed. He said, “O my people, did your Lord not promise you a good promise? Was the time too long for you? Or did you want wrath from your Lord to descend upon you, so you broke your promise to me?”"
+    },
+    {
+      "osisId": "S020.20.87",
+      "chapter": 20,
+      "number": 87,
+      "original": "قَالُوا۟ مَآ أَخۡلَفۡنَا مَوۡعِدَكَ بِمَلۡكِنَا وَلَٰكِنَّا حُمِّلۡنَآ أَوۡزَارًۭا مِّن زِينَةِ ٱلۡقَوۡمِ فَقَذَفۡنَٰهَا فَكَذَٰلِكَ أَلۡقَى ٱلسَّامِرِیُّ",
+      "omittedInBase": false,
+      "translation": "They said, “We did not break our promise to you by our choice, but we were made to carry loads of the people’s ornaments, and we cast them in. That was what the Samarian suggested.”"
+    },
+    {
+      "osisId": "S020.20.88",
+      "chapter": 20,
+      "number": 88,
+      "original": "فَأَخۡرَجَ لَهُمۡ عِجۡلًۭا جَسَدًۭا لَّهُۥ خُوَارٌۭ فَقَالُوا۟ هَٰذَآ إِلَٰهُكُمۡ وَإِلَٰهُ مُوسَىٰ فَنَسِیَ",
+      "omittedInBase": false,
+      "translation": "So he produced for them a calf—a mere body which lowed. And they said, “This is your god, and the god of Moses, but he has forgotten.”"
+    },
+    {
+      "osisId": "S020.20.89",
+      "chapter": 20,
+      "number": 89,
+      "original": "أَفَلَا يَرَوۡنَ أَلَّا يَرۡجِعُ إِلَيۡهِمۡ قَوۡلًۭا وَلَا يَمۡلِكُ لَهُمۡ ضَرًّۭا وَلَا نَفۡعًۭا",
+      "omittedInBase": false,
+      "translation": "Did they not see that it cannot return a word to them, and has no power to harm them or benefit them?"
+    },
+    {
+      "osisId": "S020.20.90",
+      "chapter": 20,
+      "number": 90,
+      "original": "وَلَقَدۡ قَالَ لَهُمۡ هَٰرُونُ مِن قَبۡلُ يَٰقَوۡمِ إِنَّمَا فُتِنتُم بِهِۦۖ وَإِنَّ رَبَّكُمُ ٱلرَّحۡمَٰنُ فَٱتَّبِعُونِی وَأَطِيعُوٓا۟ أَمۡرِی",
+      "omittedInBase": false,
+      "translation": "Aaron had said to them before, “O my people, you are being tested by this. And your Lord is the Merciful, so follow me, and obey my command.”"
+    },
+    {
+      "osisId": "S020.20.91",
+      "chapter": 20,
+      "number": 91,
+      "original": "قَالُوا۟ لَن نَّبۡرَحَ عَلَيۡهِ عَٰكِفِينَ حَتَّىٰ يَرۡجِعَ إِلَيۡنَا مُوسَىٰ",
+      "omittedInBase": false,
+      "translation": "They said, “We will not give up our devotion to it, until Moses returns to us.”"
+    },
+    {
+      "osisId": "S020.20.92",
+      "chapter": 20,
+      "number": 92,
+      "original": "قَالَ يَٰهَٰرُونُ مَا مَنَعَكَ إِذۡ رَأَيۡتَهُمۡ ضَلُّوٓا۟",
+      "omittedInBase": false,
+      "translation": "He said, “O Aaron, what prevented you, when you saw them going astray."
+    },
+    {
+      "osisId": "S020.20.93",
+      "chapter": 20,
+      "number": 93,
+      "original": "أَلَّا تَتَّبِعَنِۖ أَفَعَصَيۡتَ أَمۡرِی",
+      "omittedInBase": false,
+      "translation": "From following me? Did you disobey my command?”"
+    },
+    {
+      "osisId": "S020.20.94",
+      "chapter": 20,
+      "number": 94,
+      "original": "قَالَ يَبۡنَؤُمَّ لَا تَأۡخُذۡ بِلِحۡيَتِی وَلَا بِرَأۡسِیٓۖ إِنِّی خَشِيتُ أَن تَقُولَ فَرَّقۡتَ بَيۡنَ بَنِیٓ إِسۡرٰٓءِيلَ وَلَمۡ تَرۡقُبۡ قَوۡلِی",
+      "omittedInBase": false,
+      "translation": "He said, “Son of my mother, do not seize me by my beard or my head. I feared you would say, ‘You have caused division among the Children of Israel, and did not regard my word.’”"
+    },
+    {
+      "osisId": "S020.20.95",
+      "chapter": 20,
+      "number": 95,
+      "original": "قَالَ فَمَا خَطۡبُكَ يَٰسَٰمِرِیُّ",
+      "omittedInBase": false,
+      "translation": "He said, “What do you have to say, O Samarian?”"
+    },
+    {
+      "osisId": "S020.20.96",
+      "chapter": 20,
+      "number": 96,
+      "original": "قَالَ بَصُرۡتُ بِمَا لَمۡ يَبۡصُرُوا۟ بِهِۦ فَقَبَضۡتُ قَبۡضَةًۭ مِّنۡ أَثَرِ ٱلرَّسُولِ فَنَبَذۡتُهَا وَكَذَٰلِكَ سَوَّلَتۡ لِی نَفۡسِی",
+      "omittedInBase": false,
+      "translation": "He said, “I saw what they did not see, so I grasped a handful from the Messenger’s traces, and I flung it away. Thus my soul prompted me.”"
+    },
+    {
+      "osisId": "S020.20.97",
+      "chapter": 20,
+      "number": 97,
+      "original": "قَالَ فَٱذۡهَبۡ فَإِنَّ لَكَ فِی ٱلۡحَيَوٰةِ أَن تَقُولَ لَا مِسَاسَۖ وَإِنَّ لَكَ مَوۡعِدًۭا لَّن تُخۡلَفَهُۥۖ وَٱنظُرۡ إِلَىٰۤ إِلَٰهِكَ ٱلَّذِی ظَلۡتَ عَلَيۡهِ عَاكِفًۭاۖ لَّنُحَرِّقَنَّهُۥ ثُمَّ لَنَنسِفَنَّهُۥ فِی ٱلۡيَمِّ نَسۡفًا",
+      "omittedInBase": false,
+      "translation": "He said, “Begone! Your lot in this life is to say, ‘No contact.’ And you have an appointment that you will not miss. Now look at your god that you remained devoted to—we will burn it up, and then blow it away into the sea, as powder.”"
+    },
+    {
+      "osisId": "S020.20.98",
+      "chapter": 20,
+      "number": 98,
+      "original": "إِنَّمَآ إِلَٰهُكُمُ ٱللَّهُ ٱلَّذِی لَآ إِلَٰهَ إِلَّا هُوَۚ وَسِعَ كُلَّ شَىۡءٍ عِلۡمًۭا",
+      "omittedInBase": false,
+      "translation": "Surely your god is Allah, the One besides whom there is no other god. He comprehends everything in knowledge."
+    },
+    {
+      "osisId": "S020.20.99",
+      "chapter": 20,
+      "number": 99,
+      "original": "كَذَٰلِكَ نَقُصُّ عَلَيۡكَ مِنۡ أَنۢبَآءِ مَا قَدۡ سَبَقَۚ وَقَدۡ ءَاتَيۡنَٰكَ مِن لَّدُنَّا ذِكۡرًۭا",
+      "omittedInBase": false,
+      "translation": "Thus We narrate to you reports of times gone by; and We have given you a message from Our Presence."
+    },
+    {
+      "osisId": "S020.20.100",
+      "chapter": 20,
+      "number": 100,
+      "original": "مَّنۡ أَعۡرَضَ عَنۡهُ فَإِنَّهُۥ يَحۡمِلُ يَوۡمَ ٱلۡقِيَٰمَةِ وِزۡرًا",
+      "omittedInBase": false,
+      "translation": "Whoever turns away from it will carry on the Day of Resurrection a burden."
+    },
+    {
+      "osisId": "S020.20.101",
+      "chapter": 20,
+      "number": 101,
+      "original": "خَٰلِدِينَ فِيهِۖ وَسَآءَ لَهُمۡ يَوۡمَ ٱلۡقِيَٰمَةِ حِمۡلًۭا",
+      "omittedInBase": false,
+      "translation": "Abiding therein forever. And wretched is their burden on the Day of Resurrection."
+    },
+    {
+      "osisId": "S020.20.102",
+      "chapter": 20,
+      "number": 102,
+      "original": "يَوۡمَ يُنفَخُ فِی ٱلصُّورِۚ وَنَحۡشُرُ ٱلۡمُجۡرِمِينَ يَوۡمَئِذٍۢ زُرۡقًۭا",
+      "omittedInBase": false,
+      "translation": "On the Day when the Trumpet is blown—We will gather the sinners on that Day, blue."
+    },
+    {
+      "osisId": "S020.20.103",
+      "chapter": 20,
+      "number": 103,
+      "original": "يَتَخَٰفَتُونَ بَيۡنَهُمۡ إِن لَّبِثۡتُمۡ إِلَّا عَشۡرًۭا",
+      "omittedInBase": false,
+      "translation": "Murmuring among themselves: “You have lingered only for ten.”"
+    },
+    {
+      "osisId": "S020.20.104",
+      "chapter": 20,
+      "number": 104,
+      "original": "نَّحۡنُ أَعۡلَمُ بِمَا يَقُولُونَ إِذۡ يَقُولُ أَمۡثَلُهُمۡ طَرِيقَةً إِن لَّبِثۡتُمۡ إِلَّا يَوۡمًۭا",
+      "omittedInBase": false,
+      "translation": "We are fully aware of what they say, when the most exemplary of them in conduct will say, “You have lingered only a day.”"
+    },
+    {
+      "osisId": "S020.20.105",
+      "chapter": 20,
+      "number": 105,
+      "original": "وَيَسۡـَٔلُونَكَ عَنِ ٱلۡجِبَالِ فَقُلۡ يَنسِفُهَا رَبِّی نَسۡفًۭا",
+      "omittedInBase": false,
+      "translation": "And they ask you about the mountains. Say, “My Lord will crumble them utterly."
+    },
+    {
+      "osisId": "S020.20.106",
+      "chapter": 20,
+      "number": 106,
+      "original": "فَيَذَرُهَا قَاعًۭا صَفۡصَفًۭا",
+      "omittedInBase": false,
+      "translation": "And leave them desolate waste."
+    },
+    {
+      "osisId": "S020.20.107",
+      "chapter": 20,
+      "number": 107,
+      "original": "لَّا تَرَىٰ فِيهَا عِوَجًۭا وَلَآ أَمۡتًۭا",
+      "omittedInBase": false,
+      "translation": "You will see in them neither crookedness, nor deviation.”"
+    },
+    {
+      "osisId": "S020.20.108",
+      "chapter": 20,
+      "number": 108,
+      "original": "يَوۡمَئِذٍۢ يَتَّبِعُونَ ٱلدَّاعِیَ لَا عِوَجَ لَهُۥۖ وَخَشَعَتِ ٱلۡأَصۡوَاتُ لِلرَّحۡمَٰنِ فَلَا تَسۡمَعُ إِلَّا هَمۡسًۭا",
+      "omittedInBase": false,
+      "translation": "On that Day, they will follow the caller, without any deviation. Voices will be hushed before the Merciful, and you will hear nothing but murmur."
+    },
+    {
+      "osisId": "S020.20.109",
+      "chapter": 20,
+      "number": 109,
+      "original": "يَوۡمَئِذٍۢ لَّا تَنفَعُ ٱلشَّفَٰعَةُ إِلَّا مَنۡ أَذِنَ لَهُ ٱلرَّحۡمَٰنُ وَرَضِیَ لَهُۥ قَوۡلًۭا",
+      "omittedInBase": false,
+      "translation": "On that Day, intercession will not avail, except for him permitted by the Merciful, and whose words He has approved."
+    },
+    {
+      "osisId": "S020.20.110",
+      "chapter": 20,
+      "number": 110,
+      "original": "يَعۡلَمُ مَا بَيۡنَ أَيۡدِيهِمۡ وَمَا خَلۡفَهُمۡ وَلَا يُحِيطُونَ بِهِۦ عِلۡمًۭا",
+      "omittedInBase": false,
+      "translation": "He knows what is before them and what is behind them, and they cannot comprehend Him in their knowledge."
+    },
+    {
+      "osisId": "S020.20.111",
+      "chapter": 20,
+      "number": 111,
+      "original": "وَعَنَتِ ٱلۡوُجُوهُ لِلۡحَىِّ ٱلۡقَيُّومِۖ وَقَدۡ خَابَ مَنۡ حَمَلَ ظُلۡمًۭا",
+      "omittedInBase": false,
+      "translation": "Faces will be humbled before the Living, the Eternal. Whoever carries injustice will despair."
+    },
+    {
+      "osisId": "S020.20.112",
+      "chapter": 20,
+      "number": 112,
+      "original": "وَمَن يَعۡمَلۡ مِنَ ٱلصَّٰلِحَٰتِ وَهُوَ مُؤۡمِنٌۭ فَلَا يَخَافُ ظُلۡمًۭا وَلَا هَضۡمًۭا",
+      "omittedInBase": false,
+      "translation": "But whoever has done righteous deeds, while being a believer—will fear neither injustice, nor grievance."
+    },
+    {
+      "osisId": "S020.20.113",
+      "chapter": 20,
+      "number": 113,
+      "original": "وَكَذَٰلِكَ أَنزَلۡنَٰهُ قُرۡءَانًا عَرَبِيًّۭا وَصَرَّفۡنَا فِيهِ مِنَ ٱلۡوَعِيدِ لَعَلَّهُمۡ يَتَّقُونَ أَوۡ يُحۡدِثُ لَهُمۡ ذِكۡرًۭا",
+      "omittedInBase": false,
+      "translation": "Thus We have revealed it an Arabic Quran, and We have diversified the warnings in it, that perhaps they would become righteous, or it may produce a lesson for them."
+    },
+    {
+      "osisId": "S020.20.114",
+      "chapter": 20,
+      "number": 114,
+      "original": "فَتَعَٰلَى ٱللَّهُ ٱلۡمَلِكُ ٱلۡحَقُّۗ وَلَا تَعۡجَلۡ بِٱلۡقُرۡءَانِ مِن قَبۡلِ أَن يُقۡضَىٰۤ إِلَيۡكَ وَحۡيُهُۥۖ وَقُل رَّبِّ زِدۡنِی عِلۡمًۭا",
+      "omittedInBase": false,
+      "translation": "Exalted is Allah, the True King. Do not be hasty with the Quran before its inspiration to you is concluded, and say, “My Lord, increase me in knowledge.”"
+    },
+    {
+      "osisId": "S020.20.115",
+      "chapter": 20,
+      "number": 115,
+      "original": "وَلَقَدۡ عَهِدۡنَآ إِلَىٰۤ ءَادَمَ مِن قَبۡلُ فَنَسِیَ وَلَمۡ نَجِدۡ لَهُۥ عَزۡمًۭا",
+      "omittedInBase": false,
+      "translation": "And We covenanted with Adam before, but he forgot, and We found in him no resolve."
+    },
+    {
+      "osisId": "S020.20.116",
+      "chapter": 20,
+      "number": 116,
+      "original": "وَإِذۡ قُلۡنَا لِلۡمَلَٰٓئِكَةِ ٱسۡجُدُوا۟ لِٴَادَمَ فَسَجَدُوٓا۟ إِلَّآ إِبۡلِيسَ أَبَىٰ",
+      "omittedInBase": false,
+      "translation": "And when We said to the angels, “Bow down to Adam.” They bowed down, except for Satan; he refused."
+    },
+    {
+      "osisId": "S020.20.117",
+      "chapter": 20,
+      "number": 117,
+      "original": "فَقُلۡنَا يَٰٓـَٔادَمُ إِنَّ هَٰذَا عَدُوٌّۭ لَّكَ وَلِزَوۡجِكَ فَلَا يُخۡرِجَنَّكُمَا مِنَ ٱلۡجَنَّةِ فَتَشۡقَىٰۤ",
+      "omittedInBase": false,
+      "translation": "We said, “O Adam, this is an enemy to you and to your wife. So do not let him make you leave the Garden, for then you will suffer."
+    },
+    {
+      "osisId": "S020.20.118",
+      "chapter": 20,
+      "number": 118,
+      "original": "إِنَّ لَكَ أَلَّا تَجُوعَ فِيهَا وَلَا تَعۡرَىٰ",
+      "omittedInBase": false,
+      "translation": "In it you will never go hungry, nor be naked."
+    },
+    {
+      "osisId": "S020.20.119",
+      "chapter": 20,
+      "number": 119,
+      "original": "وَأَنَّكَ لَا تَظۡمَؤُا۟ فِيهَا وَلَا تَضۡحَىٰ",
+      "omittedInBase": false,
+      "translation": "Nor will you be thirsty in it, nor will you swelter.”"
+    },
+    {
+      "osisId": "S020.20.120",
+      "chapter": 20,
+      "number": 120,
+      "original": "فَوَسۡوَسَ إِلَيۡهِ ٱلشَّيۡطَٰنُ قَالَ يَٰٓـَٔادَمُ هَلۡ أَدُلُّكَ عَلَىٰ شَجَرَةِ ٱلۡخُلۡدِ وَمُلۡكٍۢ لَّا يَبۡلَىٰ",
+      "omittedInBase": false,
+      "translation": "But Satan whispered to him. He said, “O Adam, shall I show you the Tree of Immortality, and a kingdom that never decays?”"
+    },
+    {
+      "osisId": "S020.20.121",
+      "chapter": 20,
+      "number": 121,
+      "original": "فَأَكَلَا مِنۡهَا فَبَدَتۡ لَهُمَا سَوۡءَٰتُهُمَا وَطَفِقَا يَخۡصِفَانِ عَلَيۡهِمَا مِن وَرَقِ ٱلۡجَنَّةِۚ وَعَصَىٰۤ ءَادَمُ رَبَّهُۥ فَغَوَىٰ",
+      "omittedInBase": false,
+      "translation": "And so they ate from it; whereupon their bodies became visible to them, and they started covering themselves with the leaves of the Garden. Thus Adam disobeyed his Lord, and fell."
+    },
+    {
+      "osisId": "S020.20.122",
+      "chapter": 20,
+      "number": 122,
+      "original": "ثُمَّ ٱجۡتَبَٰهُ رَبُّهُۥ فَتَابَ عَلَيۡهِ وَهَدَىٰ",
+      "omittedInBase": false,
+      "translation": "But then his Lord recalled him, and pardoned him, and guided him."
+    },
+    {
+      "osisId": "S020.20.123",
+      "chapter": 20,
+      "number": 123,
+      "original": "قَالَ ٱهۡبِطَا مِنۡهَا جَمِيعًۢاۖ بَعۡضُكُمۡ لِبَعۡضٍ عَدُوٌّۭۖ فَإِمَّا يَأۡتِيَنَّكُم مِّنِّی هُدًۭى فَمَنِ ٱتَّبَعَ هُدَاىَ فَلَا يَضِلُّ وَلَا يَشۡقَىٰ",
+      "omittedInBase": false,
+      "translation": "He said, “Go down from it, all together; some of you enemies of some others. But whenever guidance comes to you from Me, whoever follows My guidance, will not go astray, nor suffer."
+    },
+    {
+      "osisId": "S020.20.124",
+      "chapter": 20,
+      "number": 124,
+      "original": "وَمَنۡ أَعۡرَضَ عَن ذِكۡرِی فَإِنَّ لَهُۥ مَعِيشَةًۭ ضَنكًۭا وَنَحۡشُرُهُۥ يَوۡمَ ٱلۡقِيَٰمَةِ أَعۡمَىٰ",
+      "omittedInBase": false,
+      "translation": "But whoever turns away from My Reminder, for him is a confined life. And We will raise him on the Day of Resurrection blind.”"
+    },
+    {
+      "osisId": "S020.20.125",
+      "chapter": 20,
+      "number": 125,
+      "original": "قَالَ رَبِّ لِمَ حَشَرۡتَنِیٓ أَعۡمَىٰ وَقَدۡ كُنتُ بَصِيرًۭا",
+      "omittedInBase": false,
+      "translation": "He will say, “My Lord, why did You raise me blind, though I was seeing?”"
+    },
+    {
+      "osisId": "S020.20.126",
+      "chapter": 20,
+      "number": 126,
+      "original": "قَالَ كَذَٰلِكَ أَتَتۡكَ ءَايَٰتُنَا فَنَسِيتَهَاۖ وَكَذَٰلِكَ ٱلۡيَوۡمَ تُنسَىٰ",
+      "omittedInBase": false,
+      "translation": "He will say, “Just as Our revelations came to you, and you forgot them, today you will be forgotten.”"
+    },
+    {
+      "osisId": "S020.20.127",
+      "chapter": 20,
+      "number": 127,
+      "original": "وَكَذَٰلِكَ نَجۡزِی مَنۡ أَسۡرَفَ وَلَمۡ يُؤۡمِنۢ بِـَٔايَٰتِ رَبِّهِۦۚ وَلَعَذَابُ ٱلۡٴَاخِرَةِ أَشَدُّ وَأَبۡقَىٰۤ",
+      "omittedInBase": false,
+      "translation": "Thus We recompense him who transgresses and does not believe in the revelations of his Lord. The punishment of the Hereafter is more severe, and more lasting."
+    },
+    {
+      "osisId": "S020.20.128",
+      "chapter": 20,
+      "number": 128,
+      "original": "أَفَلَمۡ يَهۡدِ لَهُمۡ كَمۡ أَهۡلَكۡنَا قَبۡلَهُم مِّنَ ٱلۡقُرُونِ يَمۡشُونَ فِی مَسَٰكِنِهِمۡۗ إِنَّ فِی ذَٰلِكَ لَٴَايَٰتٍۢ لِّأُو۟لِی ٱلنُّهَىٰ",
+      "omittedInBase": false,
+      "translation": "Is it not instructive to them, how many generations before them We destroyed, in whose settlements they walk? Surely in that are signs for people of understanding."
+    },
+    {
+      "osisId": "S020.20.129",
+      "chapter": 20,
+      "number": 129,
+      "original": "وَلَوۡلَا كَلِمَةٌۭ سَبَقَتۡ مِن رَّبِّكَ لَكَانَ لِزَامًۭا وَأَجَلٌۭ مُّسَمًّۭى",
+      "omittedInBase": false,
+      "translation": "Were it not for a word that issued from your Lord, the inevitable would have happened, but there is an appointed term."
+    },
+    {
+      "osisId": "S020.20.130",
+      "chapter": 20,
+      "number": 130,
+      "original": "فَٱصۡبِرۡ عَلَىٰ مَا يَقُولُونَ وَسَبِّحۡ بِحَمۡدِ رَبِّكَ قَبۡلَ طُلُوعِ ٱلشَّمۡسِ وَقَبۡلَ غُرُوبِهَاۖ وَمِنۡ ءَانَآئِ ٱلَّيۡلِ فَسَبِّحۡ وَأَطۡرَافَ ٱلنَّهَارِ لَعَلَّكَ تَرۡضَىٰ",
+      "omittedInBase": false,
+      "translation": "So bear patiently what they say, and celebrate the praises of your Lord before the rising of the sun, and before its setting. And during the hours of the night glorify Him, and at the borders of the day, that you may be satisfied."
+    },
+    {
+      "osisId": "S020.20.131",
+      "chapter": 20,
+      "number": 131,
+      "original": "وَلَا تَمُدَّنَّ عَيۡنَيۡكَ إِلَىٰ مَا مَتَّعۡنَا بِهِۦٓ أَزۡوَٰجًۭا مِّنۡهُمۡ زَهۡرَةَ ٱلۡحَيَوٰةِ ٱلدُّنۡيَا لِنَفۡتِنَهُمۡ فِيهِۚ وَرِزۡقُ رَبِّكَ خَيۡرٌۭ وَأَبۡقَىٰ",
+      "omittedInBase": false,
+      "translation": "And do not extend your glance towards what We have given some classes of them to enjoy—the splendor of the life of this world—that We may test them thereby. Your Lord’s provision is better, and more lasting."
+    },
+    {
+      "osisId": "S020.20.132",
+      "chapter": 20,
+      "number": 132,
+      "original": "وَأۡمُرۡ أَهۡلَكَ بِٱلصَّلَوٰةِ وَٱصۡطَبِرۡ عَلَيۡهَاۖ لَا نَسۡـَٔلُكَ رِزۡقًۭاۖ نَّحۡنُ نَرۡزُقُكَۗ وَٱلۡعَٰقِبَةُ لِلتَّقۡوَىٰ",
+      "omittedInBase": false,
+      "translation": "And exhort your people to pray, and patiently adhere to it. We ask of you no sustenance, but it is We who sustain you. The good ending is that for righteousness."
+    },
+    {
+      "osisId": "S020.20.133",
+      "chapter": 20,
+      "number": 133,
+      "original": "وَقَالُوا۟ لَوۡلَا يَأۡتِينَا بِـَٔايَةٍۢ مِّن رَّبِّهِۦٓۚ أَوَلَمۡ تَأۡتِهِم بَيِّنَةُ مَا فِی ٱلصُّحُفِ ٱلۡأُولَىٰ",
+      "omittedInBase": false,
+      "translation": "And they say, “Why does he not bring us a miracle from his Lord?” Were they not given enough miracles in the former scriptures?"
+    },
+    {
+      "osisId": "S020.20.134",
+      "chapter": 20,
+      "number": 134,
+      "original": "وَلَوۡ أَنَّآ أَهۡلَكۡنَٰهُم بِعَذَابٍۢ مِّن قَبۡلِهِۦ لَقَالُوا۟ رَبَّنَا لَوۡلَآ أَرۡسَلۡتَ إِلَيۡنَا رَسُولًۭا فَنَتَّبِعَ ءَايَٰتِكَ مِن قَبۡلِ أَن نَّذِلَّ وَنَخۡزَىٰ",
+      "omittedInBase": false,
+      "translation": "Had We destroyed them with a punishment before him, they would have said, “Our Lord, if only You had sent us a messenger, we would have followed Your revelations before we were humiliated and disgraced.”"
+    },
+    {
+      "osisId": "S020.20.135",
+      "chapter": 20,
+      "number": 135,
+      "original": "قُلۡ كُلٌّۭ مُّتَرَبِّصٌۭ فَتَرَبَّصُوا۟ۖ فَسَتَعۡلَمُونَ مَنۡ أَصۡحَٰبُ ٱلصِّرَٰطِ ٱلسَّوِیِّ وَمَنِ ٱهۡتَدَىٰ",
+      "omittedInBase": false,
+      "translation": "Say, “Everybody is waiting, so wait. You will know who the people of the straight path are, and who is rightly-guided.”"
+    }
+  ]
+}

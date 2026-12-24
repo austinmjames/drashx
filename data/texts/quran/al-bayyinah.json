@@ -1,0 +1,73 @@
+{
+  "osis": "S098",
+  "slug": "al-bayyinah",
+  "title": "Al-Bayyinah",
+  "abbreviation": "S098",
+  "sortOrder": 98,
+  "verses": [
+    {
+      "osisId": "S098.98.1",
+      "chapter": 98,
+      "number": 1,
+      "original": "لَمۡ يَكُنِ ٱلَّذِينَ كَفَرُوا۟ مِنۡ أَهۡلِ ٱلۡكِتَٰبِ وَٱلۡمُشۡرِكِينَ مُنفَكِّينَ حَتَّىٰ تَأۡتِيَهُمُ ٱلۡبَيِّنَةُ",
+      "omittedInBase": false,
+      "translation": "Those who disbelieved among the People of the Scripture, and the polytheists, were not apart, until the Clear Evidence came to them."
+    },
+    {
+      "osisId": "S098.98.2",
+      "chapter": 98,
+      "number": 2,
+      "original": "رَسُولٌۭ مِّنَ ٱللَّهِ يَتۡلُوا۟ صُحُفًۭا مُّطَهَّرَةًۭ",
+      "omittedInBase": false,
+      "translation": "A messenger from Allah reciting purified scripts."
+    },
+    {
+      "osisId": "S098.98.3",
+      "chapter": 98,
+      "number": 3,
+      "original": "فِيهَا كُتُبٌۭ قَيِّمَةٌۭ",
+      "omittedInBase": false,
+      "translation": "In them are valuable writings."
+    },
+    {
+      "osisId": "S098.98.4",
+      "chapter": 98,
+      "number": 4,
+      "original": "وَمَا تَفَرَّقَ ٱلَّذِينَ أُوتُوا۟ ٱلۡكِتَٰبَ إِلَّا مِنۢ بَعۡدِ مَا جَآءَتۡهُمُ ٱلۡبَيِّنَةُ",
+      "omittedInBase": false,
+      "translation": "Those who were given the Scripture did not splinter, except after the Clear Evidence came to them."
+    },
+    {
+      "osisId": "S098.98.5",
+      "chapter": 98,
+      "number": 5,
+      "original": "وَمَآ أُمِرُوٓا۟ إِلَّا لِيَعۡبُدُوا۟ ٱللَّهَ مُخۡلِصِينَ لَهُ ٱلدِّينَ حُنَفَآءَ وَيُقِيمُوا۟ ٱلصَّلَوٰةَ وَيُؤۡتُوا۟ ٱلزَّكَوٰةَۚ وَذَٰلِكَ دِينُ ٱلۡقَيِّمَةِ",
+      "omittedInBase": false,
+      "translation": "They were commanded only to worship Allah, devoting their faith to Him alone, and to practice regular prayer, and to give alms. That is the upright religion."
+    },
+    {
+      "osisId": "S098.98.6",
+      "chapter": 98,
+      "number": 6,
+      "original": "إِنَّ ٱلَّذِينَ كَفَرُوا۟ مِنۡ أَهۡلِ ٱلۡكِتَٰبِ وَٱلۡمُشۡرِكِينَ فِی نَارِ جَهَنَّمَ خَٰلِدِينَ فِيهَآۖ أُو۟لَٰٓئِكَ هُمۡ شَرُّ ٱلۡبَرِيَّةِ",
+      "omittedInBase": false,
+      "translation": "Those who disbelieve among the People of the Scripture, and the polytheists, will be in the Fire of Hell, where they will abide forever. These are the worst of creatures."
+    },
+    {
+      "osisId": "S098.98.7",
+      "chapter": 98,
+      "number": 7,
+      "original": "إِنَّ ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ أُو۟لَٰٓئِكَ هُمۡ خَيۡرُ ٱلۡبَرِيَّةِ",
+      "omittedInBase": false,
+      "translation": "As for those who believe and lead a righteous life—these are the best of creatures."
+    },
+    {
+      "osisId": "S098.98.8",
+      "chapter": 98,
+      "number": 8,
+      "original": "جَزَآؤُهُمۡ عِندَ رَبِّهِمۡ جَنَّٰتُ عَدۡنٍۢ تَجۡرِی مِن تَحۡتِهَا ٱلۡأَنۡهَٰرُ خَٰلِدِينَ فِيهَآ أَبَدًۭاۖ رَّضِیَ ٱللَّهُ عَنۡهُمۡ وَرَضُوا۟ عَنۡهُۚ ذَٰلِكَ لِمَنۡ خَشِیَ رَبَّهُۥ",
+      "omittedInBase": false,
+      "translation": "Their reward is with their Lord: Gardens of Eternity beneath which rivers flow, where they will abide forever. Allah is pleased with them, and they are pleased with Him. That is for whoever fears his Lord."
+    }
+  ]
+}

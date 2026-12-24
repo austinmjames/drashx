@@ -1,0 +1,249 @@
+{
+  "osis": "S089",
+  "slug": "al-fajr",
+  "title": "Al-Fajr",
+  "abbreviation": "S089",
+  "sortOrder": 89,
+  "verses": [
+    {
+      "osisId": "S089.89.1",
+      "chapter": 89,
+      "number": 1,
+      "original": "وَٱلۡفَجۡرِ",
+      "omittedInBase": false,
+      "translation": "By the daybreak."
+    },
+    {
+      "osisId": "S089.89.2",
+      "chapter": 89,
+      "number": 2,
+      "original": "وَلَيَالٍ عَشۡرٍۢ",
+      "omittedInBase": false,
+      "translation": "And ten nights."
+    },
+    {
+      "osisId": "S089.89.3",
+      "chapter": 89,
+      "number": 3,
+      "original": "وَٱلشَّفۡعِ وَٱلۡوَتۡرِ",
+      "omittedInBase": false,
+      "translation": "And the even and the odd."
+    },
+    {
+      "osisId": "S089.89.4",
+      "chapter": 89,
+      "number": 4,
+      "original": "وَٱلَّيۡلِ إِذَا يَسۡرِ",
+      "omittedInBase": false,
+      "translation": "And the night as it recedes."
+    },
+    {
+      "osisId": "S089.89.5",
+      "chapter": 89,
+      "number": 5,
+      "original": "هَلۡ فِی ذَٰلِكَ قَسَمٌۭ لِّذِی حِجۡرٍ",
+      "omittedInBase": false,
+      "translation": "Is there in this an oath for a rational person?"
+    },
+    {
+      "osisId": "S089.89.6",
+      "chapter": 89,
+      "number": 6,
+      "original": "أَلَمۡ تَرَ كَيۡفَ فَعَلَ رَبُّكَ بِعَادٍ",
+      "omittedInBase": false,
+      "translation": "Have you not seen how your Lord dealt with Aad?"
+    },
+    {
+      "osisId": "S089.89.7",
+      "chapter": 89,
+      "number": 7,
+      "original": "إِرَمَ ذَاتِ ٱلۡعِمَادِ",
+      "omittedInBase": false,
+      "translation": "Erum of the pillars."
+    },
+    {
+      "osisId": "S089.89.8",
+      "chapter": 89,
+      "number": 8,
+      "original": "ٱلَّتِی لَمۡ يُخۡلَقۡ مِثۡلُهَا فِی ٱلۡبِلَٰدِ",
+      "omittedInBase": false,
+      "translation": "The like of which was never created in the land."
+    },
+    {
+      "osisId": "S089.89.9",
+      "chapter": 89,
+      "number": 9,
+      "original": "وَثَمُودَ ٱلَّذِينَ جَابُوا۟ ٱلصَّخۡرَ بِٱلۡوَادِ",
+      "omittedInBase": false,
+      "translation": "And Thamood—those who carved the rocks in the valley."
+    },
+    {
+      "osisId": "S089.89.10",
+      "chapter": 89,
+      "number": 10,
+      "original": "وَفِرۡعَوۡنَ ذِی ٱلۡأَوۡتَادِ",
+      "omittedInBase": false,
+      "translation": "And Pharaoh of the Stakes."
+    },
+    {
+      "osisId": "S089.89.11",
+      "chapter": 89,
+      "number": 11,
+      "original": "ٱلَّذِينَ طَغَوۡا۟ فِی ٱلۡبِلَٰدِ",
+      "omittedInBase": false,
+      "translation": "Those who committed excesses in the lands."
+    },
+    {
+      "osisId": "S089.89.12",
+      "chapter": 89,
+      "number": 12,
+      "original": "فَأَكۡثَرُوا۟ فِيهَا ٱلۡفَسَادَ",
+      "omittedInBase": false,
+      "translation": "And spread much corruption therein."
+    },
+    {
+      "osisId": "S089.89.13",
+      "chapter": 89,
+      "number": 13,
+      "original": "فَصَبَّ عَلَيۡهِمۡ رَبُّكَ سَوۡطَ عَذَابٍ",
+      "omittedInBase": false,
+      "translation": "So your Lord poured down upon them a scourge of punishment."
+    },
+    {
+      "osisId": "S089.89.14",
+      "chapter": 89,
+      "number": 14,
+      "original": "إِنَّ رَبَّكَ لَبِٱلۡمِرۡصَادِ",
+      "omittedInBase": false,
+      "translation": "Your Lord is on the lookout."
+    },
+    {
+      "osisId": "S089.89.15",
+      "chapter": 89,
+      "number": 15,
+      "original": "فَأَمَّا ٱلۡإِنسَٰنُ إِذَا مَا ٱبۡتَلَىٰهُ رَبُّهُۥ فَأَكۡرَمَهُۥ وَنَعَّمَهُۥ فَيَقُولُ رَبِّیٓ أَكۡرَمَنِ",
+      "omittedInBase": false,
+      "translation": "As for man, whenever his Lord tests him, and honors him, and prospers him, he says, “My Lord has honored me.”"
+    },
+    {
+      "osisId": "S089.89.16",
+      "chapter": 89,
+      "number": 16,
+      "original": "وَأَمَّآ إِذَا مَا ٱبۡتَلَىٰهُ فَقَدَرَ عَلَيۡهِ رِزۡقَهُۥ فَيَقُولُ رَبِّیٓ أَهَٰنَنِ",
+      "omittedInBase": false,
+      "translation": "But whenever He tests him, and restricts his livelihood for him, he says, “My Lord has insulted me.”"
+    },
+    {
+      "osisId": "S089.89.17",
+      "chapter": 89,
+      "number": 17,
+      "original": "كَلَّا بَل لَّا تُكۡرِمُونَ ٱلۡيَتِيمَ",
+      "omittedInBase": false,
+      "translation": "Not at all. But you do not honor the orphan."
+    },
+    {
+      "osisId": "S089.89.18",
+      "chapter": 89,
+      "number": 18,
+      "original": "وَلَا تَحَٰٓضُّونَ عَلَىٰ طَعَامِ ٱلۡمِسۡكِينِ",
+      "omittedInBase": false,
+      "translation": "And you do not urge the feeding of the poor."
+    },
+    {
+      "osisId": "S089.89.19",
+      "chapter": 89,
+      "number": 19,
+      "original": "وَتَأۡكُلُونَ ٱلتُّرَاثَ أَكۡلًۭا لَّمًّۭا",
+      "omittedInBase": false,
+      "translation": "And you devour inheritance with all greed."
+    },
+    {
+      "osisId": "S089.89.20",
+      "chapter": 89,
+      "number": 20,
+      "original": "وَتُحِبُّونَ ٱلۡمَالَ حُبًّۭا جَمًّۭا",
+      "omittedInBase": false,
+      "translation": "And you love wealth with immense love."
+    },
+    {
+      "osisId": "S089.89.21",
+      "chapter": 89,
+      "number": 21,
+      "original": "كَلَّآ إِذَا دُكَّتِ ٱلۡأَرۡضُ دَكًّۭا دَكًّۭا",
+      "omittedInBase": false,
+      "translation": "No—when the earth is leveled, pounded, and crushed."
+    },
+    {
+      "osisId": "S089.89.22",
+      "chapter": 89,
+      "number": 22,
+      "original": "وَجَآءَ رَبُّكَ وَٱلۡمَلَكُ صَفًّۭا صَفًّۭا",
+      "omittedInBase": false,
+      "translation": "And your Lord comes, with the angels, row after row."
+    },
+    {
+      "osisId": "S089.89.23",
+      "chapter": 89,
+      "number": 23,
+      "original": "وَجِا۟ىٓءَ يَوۡمَئِذٍۭ بِجَهَنَّمَۚ يَوۡمَئِذٍۢ يَتَذَكَّرُ ٱلۡإِنسَٰنُ وَأَنَّىٰ لَهُ ٱلذِّكۡرَىٰ",
+      "omittedInBase": false,
+      "translation": "And on that Day, Hell is brought forward. On that Day, man will remember, but how will remembrance avail him?"
+    },
+    {
+      "osisId": "S089.89.24",
+      "chapter": 89,
+      "number": 24,
+      "original": "يَقُولُ يَٰلَيۡتَنِی قَدَّمۡتُ لِحَيَاتِی",
+      "omittedInBase": false,
+      "translation": "He will say, “If only I had forwarded for my life.”"
+    },
+    {
+      "osisId": "S089.89.25",
+      "chapter": 89,
+      "number": 25,
+      "original": "فَيَوۡمَئِذٍۢ لَّا يُعَذِّبُ عَذَابَهُۥٓ أَحَدٌۭ",
+      "omittedInBase": false,
+      "translation": "On that Day, none will punish as He punishes."
+    },
+    {
+      "osisId": "S089.89.26",
+      "chapter": 89,
+      "number": 26,
+      "original": "وَلَا يُوثِقُ وَثَاقَهُۥٓ أَحَدٌۭ",
+      "omittedInBase": false,
+      "translation": "And none will shackle as He shackles."
+    },
+    {
+      "osisId": "S089.89.27",
+      "chapter": 89,
+      "number": 27,
+      "original": "يَٰٓأَيَّتُهَا ٱلنَّفۡسُ ٱلۡمُطۡمَئِنَّةُ",
+      "omittedInBase": false,
+      "translation": "But as for you, O tranquil soul."
+    },
+    {
+      "osisId": "S089.89.28",
+      "chapter": 89,
+      "number": 28,
+      "original": "ٱرۡجِعِیٓ إِلَىٰ رَبِّكِ رَاضِيَةًۭ مَّرۡضِيَّةًۭ",
+      "omittedInBase": false,
+      "translation": "Return to your Lord, pleased and accepted."
+    },
+    {
+      "osisId": "S089.89.29",
+      "chapter": 89,
+      "number": 29,
+      "original": "فَٱدۡخُلِی فِی عِبَٰدِی",
+      "omittedInBase": false,
+      "translation": "Enter among My servants."
+    },
+    {
+      "osisId": "S089.89.30",
+      "chapter": 89,
+      "number": 30,
+      "original": "وَٱدۡخُلِی جَنَّتِی",
+      "omittedInBase": false,
+      "translation": "Enter My Paradise."
+    }
+  ]
+}

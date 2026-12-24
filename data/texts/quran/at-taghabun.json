@@ -1,0 +1,153 @@
+{
+  "osis": "S064",
+  "slug": "at-taghabun",
+  "title": "At-Taghabun",
+  "abbreviation": "S064",
+  "sortOrder": 64,
+  "verses": [
+    {
+      "osisId": "S064.64.1",
+      "chapter": 64,
+      "number": 1,
+      "original": "يُسَبِّحُ لِلَّهِ مَا فِی ٱلسَّمَٰوَٰتِ وَمَا فِی ٱلۡأَرۡضِۖ لَهُ ٱلۡمُلۡكُ وَلَهُ ٱلۡحَمۡدُۖ وَهُوَ عَلَىٰ كُلِّ شَىۡءٍۢ قَدِيرٌ",
+      "omittedInBase": false,
+      "translation": "Everything in the heavens and the earth praises Allah. To Him belongs the kingdom, and to Him all praise is due, and He is Able to do all things."
+    },
+    {
+      "osisId": "S064.64.2",
+      "chapter": 64,
+      "number": 2,
+      "original": "هُوَ ٱلَّذِی خَلَقَكُمۡ فَمِنكُمۡ كَافِرٌۭ وَمِنكُم مُّؤۡمِنٌۭۚ وَٱللَّهُ بِمَا تَعۡمَلُونَ بَصِيرٌ",
+      "omittedInBase": false,
+      "translation": "It is He who created you. Some of you are unbelievers, and some of you are believers. And Allah perceives what you do."
+    },
+    {
+      "osisId": "S064.64.3",
+      "chapter": 64,
+      "number": 3,
+      "original": "خَلَقَ ٱلسَّمَٰوَٰتِ وَٱلۡأَرۡضَ بِٱلۡحَقِّ وَصَوَّرَكُمۡ فَأَحۡسَنَ صُوَرَكُمۡۖ وَإِلَيۡهِ ٱلۡمَصِيرُ",
+      "omittedInBase": false,
+      "translation": "He created the heavens and the earth with truth, and He designed you, and designed you well, and to Him is the final return."
+    },
+    {
+      "osisId": "S064.64.4",
+      "chapter": 64,
+      "number": 4,
+      "original": "يَعۡلَمُ مَا فِی ٱلسَّمَٰوَٰتِ وَٱلۡأَرۡضِ وَيَعۡلَمُ مَا تُسِرُّونَ وَمَا تُعۡلِنُونَۚ وَٱللَّهُ عَلِيمٌۢ بِذَاتِ ٱلصُّدُورِ",
+      "omittedInBase": false,
+      "translation": "He knows everything in the heavens and the earth, and He knows what you conceal and what you reveal. And Allah knows what is within the hearts."
+    },
+    {
+      "osisId": "S064.64.5",
+      "chapter": 64,
+      "number": 5,
+      "original": "أَلَمۡ يَأۡتِكُمۡ نَبَؤُا۟ ٱلَّذِينَ كَفَرُوا۟ مِن قَبۡلُ فَذَاقُوا۟ وَبَالَ أَمۡرِهِمۡ وَلَهُمۡ عَذَابٌ أَلِيمٌۭ",
+      "omittedInBase": false,
+      "translation": "Has the news not reached you, of those who disbelieved before? They tasted the ill consequences of their conduct, and a painful torment awaits them."
+    },
+    {
+      "osisId": "S064.64.6",
+      "chapter": 64,
+      "number": 6,
+      "original": "ذَٰلِكَ بِأَنَّهُۥ كَانَت تَّأۡتِيهِمۡ رُسُلُهُم بِٱلۡبَيِّنَٰتِ فَقَالُوٓا۟ أَبَشَرٌۭ يَهۡدُونَنَا فَكَفَرُوا۟ وَتَوَلَّوا۟ۚ وَّٱسۡتَغۡنَى ٱللَّهُۚ وَٱللَّهُ غَنِیٌّ حَمِيدٌۭ",
+      "omittedInBase": false,
+      "translation": "That is because their messengers came to them with clear explanations, but they said, “Are human beings going to guide us?” So they disbelieved and turned away. But Allah is in no need. Allah is Independent and Praiseworthy."
+    },
+    {
+      "osisId": "S064.64.7",
+      "chapter": 64,
+      "number": 7,
+      "original": "زَعَمَ ٱلَّذِينَ كَفَرُوٓا۟ أَن لَّن يُبۡعَثُوا۟ۚ قُلۡ بَلَىٰ وَرَبِّی لَتُبۡعَثُنَّ ثُمَّ لَتُنَبَّؤُنَّ بِمَا عَمِلۡتُمۡۚ وَذَٰلِكَ عَلَى ٱللَّهِ يَسِيرٌۭ",
+      "omittedInBase": false,
+      "translation": "Those who disbelieve claim that they will not be resurrected. Say, “Yes indeed, by my Lord, you will be resurrected; then you will be informed of everything you did; and that is easy for Allah.”"
+    },
+    {
+      "osisId": "S064.64.8",
+      "chapter": 64,
+      "number": 8,
+      "original": "فَـَٔامِنُوا۟ بِٱللَّهِ وَرَسُولِهِۦ وَٱلنُّورِ ٱلَّذِیٓ أَنزَلۡنَاۚ وَٱللَّهُ بِمَا تَعۡمَلُونَ خَبِيرٌۭ",
+      "omittedInBase": false,
+      "translation": "So believe in Allah and His Messenger, and the Light which We sent down. Allah is Aware of everything you do."
+    },
+    {
+      "osisId": "S064.64.9",
+      "chapter": 64,
+      "number": 9,
+      "original": "يَوۡمَ يَجۡمَعُكُمۡ لِيَوۡمِ ٱلۡجَمۡعِۚ ذَٰلِكَ يَوۡمُ ٱلتَّغَابُنِۗ وَمَن يُؤۡمِنۢ بِٱللَّهِ وَيَعۡمَلۡ صَٰلِحًۭا يُكَفِّرۡ عَنۡهُ سَيِّـَٔاتِهِۦ وَيُدۡخِلۡهُ جَنَّٰتٍۢ تَجۡرِی مِن تَحۡتِهَا ٱلۡأَنۡهَٰرُ خَٰلِدِينَ فِيهَآ أَبَدًۭاۚ ذَٰلِكَ ٱلۡفَوۡزُ ٱلۡعَظِيمُ",
+      "omittedInBase": false,
+      "translation": "The Day when He gathers you for the Day of Gathering—that is the Day of Mutual Exchange. Whoever believes in Allah and acts with integrity, He will remit his misdeeds, and will admit him into gardens beneath which rivers flow, to dwell therein forever. That is the supreme achievement."
+    },
+    {
+      "osisId": "S064.64.10",
+      "chapter": 64,
+      "number": 10,
+      "original": "وَٱلَّذِينَ كَفَرُوا۟ وَكَذَّبُوا۟ بِـَٔايَٰتِنَآ أُو۟لَٰٓئِكَ أَصۡحَٰبُ ٱلنَّارِ خَٰلِدِينَ فِيهَاۖ وَبِئۡسَ ٱلۡمَصِيرُ",
+      "omittedInBase": false,
+      "translation": "But as for those who disbelieve and denounce Our revelations—these are the inmates of the Fire, dwelling therein forever; and what a miserable fate!"
+    },
+    {
+      "osisId": "S064.64.11",
+      "chapter": 64,
+      "number": 11,
+      "original": "مَآ أَصَابَ مِن مُّصِيبَةٍ إِلَّا بِإِذۡنِ ٱللَّهِۗ وَمَن يُؤۡمِنۢ بِٱللَّهِ يَهۡدِ قَلۡبَهُۥۚ وَٱللَّهُ بِكُلِّ شَىۡءٍ عَلِيمٌۭ",
+      "omittedInBase": false,
+      "translation": "No disaster occurs except by Allah’s leave. Whoever believes in Allah, He guides his heart. Allah is Aware of everything."
+    },
+    {
+      "osisId": "S064.64.12",
+      "chapter": 64,
+      "number": 12,
+      "original": "وَأَطِيعُوا۟ ٱللَّهَ وَأَطِيعُوا۟ ٱلرَّسُولَۖ فَإِن تَوَلَّيۡتُمۡ فَإِنَّمَا عَلَىٰ رَسُولِنَا ٱلۡبَلَٰغُ ٱلۡمُبِينُ",
+      "omittedInBase": false,
+      "translation": "So obey Allah, and obey the Messenger. But if you turn away—it is only incumbent on Our Messenger to deliver the clear message."
+    },
+    {
+      "osisId": "S064.64.13",
+      "chapter": 64,
+      "number": 13,
+      "original": "ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَۚ وَعَلَى ٱللَّهِ فَلۡيَتَوَكَّلِ ٱلۡمُؤۡمِنُونَ",
+      "omittedInBase": false,
+      "translation": "Allah, there is no god but He; and in Allah let the believers put their trust."
+    },
+    {
+      "osisId": "S064.64.14",
+      "chapter": 64,
+      "number": 14,
+      "original": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓا۟ إِنَّ مِنۡ أَزۡوَٰجِكُمۡ وَأَوۡلَٰدِكُمۡ عَدُوًّۭا لَّكُمۡ فَٱحۡذَرُوهُمۡۖ وَإِن تَعۡفُوا۟ وَتَصۡفَحُوا۟ وَتَغۡفِرُوا۟ فَإِنَّ ٱللَّهَ غَفُورٌۭ رَّحِيمٌ",
+      "omittedInBase": false,
+      "translation": "O you who believe! Among your spouses and your children are enemies to you, so beware of them. But if you pardon, and overlook, and forgive—Allah is Forgiver and Merciful."
+    },
+    {
+      "osisId": "S064.64.15",
+      "chapter": 64,
+      "number": 15,
+      "original": "إِنَّمَآ أَمۡوَٰلُكُمۡ وَأَوۡلَٰدُكُمۡ فِتۡنَةٌۭۚ وَٱللَّهُ عِندَهُۥٓ أَجۡرٌ عَظِيمٌۭ",
+      "omittedInBase": false,
+      "translation": "Your possessions and your children are a test, but with Allah is a splendid reward."
+    },
+    {
+      "osisId": "S064.64.16",
+      "chapter": 64,
+      "number": 16,
+      "original": "فَٱتَّقُوا۟ ٱللَّهَ مَا ٱسۡتَطَعۡتُمۡ وَٱسۡمَعُوا۟ وَأَطِيعُوا۟ وَأَنفِقُوا۟ خَيۡرًۭا لِأَنفُسِكُمۡۗ وَمَن يُوقَ شُحَّ نَفۡسِهِۦ فَأُو۟لَٰٓئِكَ هُمُ ٱلۡمُفۡلِحُونَ",
+      "omittedInBase": false,
+      "translation": "So be conscious of Allah as much as you can, and listen, and obey, and give for your own good. He who is protected from his stinginess—these are the prosperous."
+    },
+    {
+      "osisId": "S064.64.17",
+      "chapter": 64,
+      "number": 17,
+      "original": "إِن تُقۡرِضُوا۟ ٱللَّهَ قَرۡضًا حَسَنًۭا يُضَٰعِفۡهُ لَكُمۡ وَيَغۡفِرۡ لَكُمۡۚ وَٱللَّهُ شَكُورٌ حَلِيمٌ",
+      "omittedInBase": false,
+      "translation": "If you lend Allah a good loan, He will multiply it for you, and will forgive you. Allah is Appreciative and Forbearing."
+    },
+    {
+      "osisId": "S064.64.18",
+      "chapter": 64,
+      "number": 18,
+      "original": "عَٰلِمُ ٱلۡغَيۡبِ وَٱلشَّهَٰدَةِ ٱلۡعَزِيزُ ٱلۡحَكِيمُ",
+      "omittedInBase": false,
+      "translation": "The Knower of the Unseen and the Seen, the Almighty, the Wise."
+    }
+  ]
+}

@@ -1,0 +1,1465 @@
+{
+  "osis": "S037",
+  "slug": "as-saffat",
+  "title": "As-Saffat",
+  "abbreviation": "S037",
+  "sortOrder": 37,
+  "verses": [
+    {
+      "osisId": "S037.37.1",
+      "chapter": 37,
+      "number": 1,
+      "original": "وَٱلصَّٰٓفَّٰتِ صَفًّا",
+      "omittedInBase": false,
+      "translation": "By the aligners aligning."
+    },
+    {
+      "osisId": "S037.37.2",
+      "chapter": 37,
+      "number": 2,
+      "original": "فَٱلزَّٰجِرَٰتِ زَجۡرًا",
+      "omittedInBase": false,
+      "translation": "And the drivers driving."
+    },
+    {
+      "osisId": "S037.37.3",
+      "chapter": 37,
+      "number": 3,
+      "original": "فَٱلتَّٰلِيَٰتِ ذِكۡرًا",
+      "omittedInBase": false,
+      "translation": "And the reciters of the Reminder."
+    },
+    {
+      "osisId": "S037.37.4",
+      "chapter": 37,
+      "number": 4,
+      "original": "إِنَّ إِلَٰهَكُمۡ لَوَٰحِدٌۭ",
+      "omittedInBase": false,
+      "translation": "Your god is indeed One."
+    },
+    {
+      "osisId": "S037.37.5",
+      "chapter": 37,
+      "number": 5,
+      "original": "رَّبُّ ٱلسَّمَٰوَٰتِ وَٱلۡأَرۡضِ وَمَا بَيۡنَهُمَا وَرَبُّ ٱلۡمَشَٰرِقِ",
+      "omittedInBase": false,
+      "translation": "Lord of the heavens and the earth, and everything between them; and Lord of the Easts."
+    },
+    {
+      "osisId": "S037.37.6",
+      "chapter": 37,
+      "number": 6,
+      "original": "إِنَّا زَيَّنَّا ٱلسَّمَآءَ ٱلدُّنۡيَا بِزِينَةٍ ٱلۡكَوَاكِبِ",
+      "omittedInBase": false,
+      "translation": "We have adorned the lower heaven with the beauty of the planets."
+    },
+    {
+      "osisId": "S037.37.7",
+      "chapter": 37,
+      "number": 7,
+      "original": "وَحِفۡظًۭا مِّن كُلِّ شَيۡطَٰنٍۢ مَّارِدٍۢ",
+      "omittedInBase": false,
+      "translation": "And guarded it against every defiant devil."
+    },
+    {
+      "osisId": "S037.37.8",
+      "chapter": 37,
+      "number": 8,
+      "original": "لَّا يَسَّمَّعُونَ إِلَى ٱلۡمَلَإِ ٱلۡأَعۡلَىٰ وَيُقۡذَفُونَ مِن كُلِّ جَانِبٍۢ",
+      "omittedInBase": false,
+      "translation": "They cannot eavesdrop on the Supernal Elite, for they get bombarded from every side."
+    },
+    {
+      "osisId": "S037.37.9",
+      "chapter": 37,
+      "number": 9,
+      "original": "دُحُورًۭا وَلَهُمۡ عَذَابٌۭ وَاصِبٌ",
+      "omittedInBase": false,
+      "translation": "Repelled—they will have a lingering torment."
+    },
+    {
+      "osisId": "S037.37.10",
+      "chapter": 37,
+      "number": 10,
+      "original": "إِلَّا مَنۡ خَطِفَ ٱلۡخَطۡفَةَ فَأَتۡبَعَهُۥ شِهَابٌۭ ثَاقِبٌۭ",
+      "omittedInBase": false,
+      "translation": "Except for him who snatches a fragment—he gets pursued by a piercing projectile."
+    },
+    {
+      "osisId": "S037.37.11",
+      "chapter": 37,
+      "number": 11,
+      "original": "فَٱسۡتَفۡتِهِمۡ أَهُمۡ أَشَدُّ خَلۡقًا أَم مَّنۡ خَلَقۡنَآۚ إِنَّا خَلَقۡنَٰهُم مِّن طِينٍۢ لَّازِبٍۭ",
+      "omittedInBase": false,
+      "translation": "Inquire of them, “Are they more difficult to create, or the others We created?” We created them from sticky clay."
+    },
+    {
+      "osisId": "S037.37.12",
+      "chapter": 37,
+      "number": 12,
+      "original": "بَلۡ عَجِبۡتَ وَيَسۡخَرُونَ",
+      "omittedInBase": false,
+      "translation": "But you wonder, and they ridicule."
+    },
+    {
+      "osisId": "S037.37.13",
+      "chapter": 37,
+      "number": 13,
+      "original": "وَإِذَا ذُكِّرُوا۟ لَا يَذۡكُرُونَ",
+      "omittedInBase": false,
+      "translation": "And when reminded, they pay no attention."
+    },
+    {
+      "osisId": "S037.37.14",
+      "chapter": 37,
+      "number": 14,
+      "original": "وَإِذَا رَأَوۡا۟ ءَايَةًۭ يَسۡتَسۡخِرُونَ",
+      "omittedInBase": false,
+      "translation": "And when they see a sign, they ridicule."
+    },
+    {
+      "osisId": "S037.37.15",
+      "chapter": 37,
+      "number": 15,
+      "original": "وَقَالُوٓا۟ إِنۡ هَٰذَآ إِلَّا سِحۡرٌۭ مُّبِينٌ",
+      "omittedInBase": false,
+      "translation": "And they say, “This is nothing but plain magic."
+    },
+    {
+      "osisId": "S037.37.16",
+      "chapter": 37,
+      "number": 16,
+      "original": "أَءِذَا مِتۡنَا وَكُنَّا تُرَابًۭا وَعِظَٰمًا أَءِنَّا لَمَبۡعُوثُونَ",
+      "omittedInBase": false,
+      "translation": "When we have died and become dust and bones, shall we be resurrected?"
+    },
+    {
+      "osisId": "S037.37.17",
+      "chapter": 37,
+      "number": 17,
+      "original": "أَوَءَابَآؤُنَا ٱلۡأَوَّلُونَ",
+      "omittedInBase": false,
+      "translation": "And our ancestors of old?”"
+    },
+    {
+      "osisId": "S037.37.18",
+      "chapter": 37,
+      "number": 18,
+      "original": "قُلۡ نَعَمۡ وَأَنتُمۡ دَٰخِرُونَ",
+      "omittedInBase": false,
+      "translation": "Say, “Yes indeed, and you will be totally subdued.”"
+    },
+    {
+      "osisId": "S037.37.19",
+      "chapter": 37,
+      "number": 19,
+      "original": "فَإِنَّمَا هِیَ زَجۡرَةٌۭ وَٰحِدَةٌۭ فَإِذَا هُمۡ يَنظُرُونَ",
+      "omittedInBase": false,
+      "translation": "It will be a single nudge, and they will be staring."
+    },
+    {
+      "osisId": "S037.37.20",
+      "chapter": 37,
+      "number": 20,
+      "original": "وَقَالُوا۟ يَٰوَيۡلَنَا هَٰذَا يَوۡمُ ٱلدِّينِ",
+      "omittedInBase": false,
+      "translation": "They will say, “Woe to us. This is the Day of Judgment.”"
+    },
+    {
+      "osisId": "S037.37.21",
+      "chapter": 37,
+      "number": 21,
+      "original": "هَٰذَا يَوۡمُ ٱلۡفَصۡلِ ٱلَّذِی كُنتُم بِهِۦ تُكَذِّبُونَ",
+      "omittedInBase": false,
+      "translation": "“This is the Day of Separation which you used to deny."
+    },
+    {
+      "osisId": "S037.37.22",
+      "chapter": 37,
+      "number": 22,
+      "original": "ٱحۡشُرُوا۟ ٱلَّذِينَ ظَلَمُوا۟ وَأَزۡوَٰجَهُمۡ وَمَا كَانُوا۟ يَعۡبُدُونَ",
+      "omittedInBase": false,
+      "translation": "Gather those who did wrong, and their mates, and what they used to worship."
+    },
+    {
+      "osisId": "S037.37.23",
+      "chapter": 37,
+      "number": 23,
+      "original": "مِن دُونِ ٱللَّهِ فَٱهۡدُوهُمۡ إِلَىٰ صِرَٰطِ ٱلۡجَحِيمِ",
+      "omittedInBase": false,
+      "translation": "Besides Allah, and lead them to the way to Hell."
+    },
+    {
+      "osisId": "S037.37.24",
+      "chapter": 37,
+      "number": 24,
+      "original": "وَقِفُوهُمۡۖ إِنَّهُم مَّسۡـُٔولُونَ",
+      "omittedInBase": false,
+      "translation": "And stop them. They are to be questioned.”"
+    },
+    {
+      "osisId": "S037.37.25",
+      "chapter": 37,
+      "number": 25,
+      "original": "مَا لَكُمۡ لَا تَنَاصَرُونَ",
+      "omittedInBase": false,
+      "translation": "What is the matter with you? Why do you not help one another?"
+    },
+    {
+      "osisId": "S037.37.26",
+      "chapter": 37,
+      "number": 26,
+      "original": "بَلۡ هُمُ ٱلۡيَوۡمَ مُسۡتَسۡلِمُونَ",
+      "omittedInBase": false,
+      "translation": "In fact, on that Day, they will be submissive."
+    },
+    {
+      "osisId": "S037.37.27",
+      "chapter": 37,
+      "number": 27,
+      "original": "وَأَقۡبَلَ بَعۡضُهُمۡ عَلَىٰ بَعۡضٍۢ يَتَسَآءَلُونَ",
+      "omittedInBase": false,
+      "translation": "They will come to one another, questioning one another."
+    },
+    {
+      "osisId": "S037.37.28",
+      "chapter": 37,
+      "number": 28,
+      "original": "قَالُوٓا۟ إِنَّكُمۡ كُنتُمۡ تَأۡتُونَنَا عَنِ ٱلۡيَمِينِ",
+      "omittedInBase": false,
+      "translation": "They will say, “You used to come at us from the right.”"
+    },
+    {
+      "osisId": "S037.37.29",
+      "chapter": 37,
+      "number": 29,
+      "original": "قَالُوا۟ بَل لَّمۡ تَكُونُوا۟ مُؤۡمِنِينَ",
+      "omittedInBase": false,
+      "translation": "They will say, “You yourselves were not believers."
+    },
+    {
+      "osisId": "S037.37.30",
+      "chapter": 37,
+      "number": 30,
+      "original": "وَمَا كَانَ لَنَا عَلَيۡكُم مِّن سُلۡطَٰنٍۭۖ بَلۡ كُنتُمۡ قَوۡمًۭا طَٰغِينَ",
+      "omittedInBase": false,
+      "translation": "We had no authority over you. You yourselves were rebellious people."
+    },
+    {
+      "osisId": "S037.37.31",
+      "chapter": 37,
+      "number": 31,
+      "original": "فَحَقَّ عَلَيۡنَا قَوۡلُ رَبِّنَآۖ إِنَّا لَذَآئِقُونَ",
+      "omittedInBase": false,
+      "translation": "The Word of our Lord has been realized against us. We are tasting it."
+    },
+    {
+      "osisId": "S037.37.32",
+      "chapter": 37,
+      "number": 32,
+      "original": "فَأَغۡوَيۡنَٰكُمۡ إِنَّا كُنَّا غَٰوِينَ",
+      "omittedInBase": false,
+      "translation": "We seduced you. We were seducers.”"
+    },
+    {
+      "osisId": "S037.37.33",
+      "chapter": 37,
+      "number": 33,
+      "original": "فَإِنَّهُمۡ يَوۡمَئِذٍۢ فِی ٱلۡعَذَابِ مُشۡتَرِكُونَ",
+      "omittedInBase": false,
+      "translation": "On that Day, they will share in the punishment."
+    },
+    {
+      "osisId": "S037.37.34",
+      "chapter": 37,
+      "number": 34,
+      "original": "إِنَّا كَذَٰلِكَ نَفۡعَلُ بِٱلۡمُجۡرِمِينَ",
+      "omittedInBase": false,
+      "translation": "Thus We deal with the sinners."
+    },
+    {
+      "osisId": "S037.37.35",
+      "chapter": 37,
+      "number": 35,
+      "original": "إِنَّهُمۡ كَانُوٓا۟ إِذَا قِيلَ لَهُمۡ لَآ إِلَٰهَ إِلَّا ٱللَّهُ يَسۡتَكۡبِرُونَ",
+      "omittedInBase": false,
+      "translation": "When it was said to them, “There is no god except Allah,” they grew arrogant."
+    },
+    {
+      "osisId": "S037.37.36",
+      "chapter": 37,
+      "number": 36,
+      "original": "وَيَقُولُونَ أَئِنَّا لَتَارِكُوٓا۟ ءَالِهَتِنَا لِشَاعِرٍۢ مَّجۡنُونٍۭ",
+      "omittedInBase": false,
+      "translation": "And said, “Are we to abandon our gods for a mad poet?”"
+    },
+    {
+      "osisId": "S037.37.37",
+      "chapter": 37,
+      "number": 37,
+      "original": "بَلۡ جَآءَ بِٱلۡحَقِّ وَصَدَّقَ ٱلۡمُرۡسَلِينَ",
+      "omittedInBase": false,
+      "translation": "In fact, he came with the truth, and he confirmed the messengers."
+    },
+    {
+      "osisId": "S037.37.38",
+      "chapter": 37,
+      "number": 38,
+      "original": "إِنَّكُمۡ لَذَآئِقُوا۟ ٱلۡعَذَابِ ٱلۡأَلِيمِ",
+      "omittedInBase": false,
+      "translation": "Most assuredly, you will taste the painful punishment."
+    },
+    {
+      "osisId": "S037.37.39",
+      "chapter": 37,
+      "number": 39,
+      "original": "وَمَا تُجۡزَوۡنَ إِلَّا مَا كُنتُمۡ تَعۡمَلُونَ",
+      "omittedInBase": false,
+      "translation": "And you will be repaid only for what you used to do."
+    },
+    {
+      "osisId": "S037.37.40",
+      "chapter": 37,
+      "number": 40,
+      "original": "إِلَّا عِبَادَ ٱللَّهِ ٱلۡمُخۡلَصِينَ",
+      "omittedInBase": false,
+      "translation": "Except for Allah’s sincere servants."
+    },
+    {
+      "osisId": "S037.37.41",
+      "chapter": 37,
+      "number": 41,
+      "original": "أُو۟لَٰٓئِكَ لَهُمۡ رِزۡقٌۭ مَّعۡلُومٌۭ",
+      "omittedInBase": false,
+      "translation": "For them is a known provision."
+    },
+    {
+      "osisId": "S037.37.42",
+      "chapter": 37,
+      "number": 42,
+      "original": "فَوَٰكِهُ وَهُم مُّكۡرَمُونَ",
+      "omittedInBase": false,
+      "translation": "Fruits; and they will be honored."
+    },
+    {
+      "osisId": "S037.37.43",
+      "chapter": 37,
+      "number": 43,
+      "original": "فِی جَنَّٰتِ ٱلنَّعِيمِ",
+      "omittedInBase": false,
+      "translation": "In the Gardens of Bliss."
+    },
+    {
+      "osisId": "S037.37.44",
+      "chapter": 37,
+      "number": 44,
+      "original": "عَلَىٰ سُرُرٍۢ مُّتَقَٰبِلِينَ",
+      "omittedInBase": false,
+      "translation": "On furnishings, facing one another."
+    },
+    {
+      "osisId": "S037.37.45",
+      "chapter": 37,
+      "number": 45,
+      "original": "يُطَافُ عَلَيۡهِم بِكَأۡسٍۢ مِّن مَّعِينٍۭ",
+      "omittedInBase": false,
+      "translation": "They will be offered a cup of pure drink."
+    },
+    {
+      "osisId": "S037.37.46",
+      "chapter": 37,
+      "number": 46,
+      "original": "بَيۡضَآءَ لَذَّةٍۢ لِّلشَّٰرِبِينَ",
+      "omittedInBase": false,
+      "translation": "White; a delight to those who drink."
+    },
+    {
+      "osisId": "S037.37.47",
+      "chapter": 37,
+      "number": 47,
+      "original": "لَا فِيهَا غَوۡلٌۭ وَلَا هُمۡ عَنۡهَا يُنزَفُونَ",
+      "omittedInBase": false,
+      "translation": "Never polluted, and never intoxicating."
+    },
+    {
+      "osisId": "S037.37.48",
+      "chapter": 37,
+      "number": 48,
+      "original": "وَعِندَهُمۡ قَٰصِرَٰتُ ٱلطَّرۡفِ عِينٌۭ",
+      "omittedInBase": false,
+      "translation": "With them will be bashful women with lovely eyes."
+    },
+    {
+      "osisId": "S037.37.49",
+      "chapter": 37,
+      "number": 49,
+      "original": "كَأَنَّهُنَّ بَيۡضٌۭ مَّكۡنُونٌۭ",
+      "omittedInBase": false,
+      "translation": "As if they were closely guarded pearls."
+    },
+    {
+      "osisId": "S037.37.50",
+      "chapter": 37,
+      "number": 50,
+      "original": "فَأَقۡبَلَ بَعۡضُهُمۡ عَلَىٰ بَعۡضٍۢ يَتَسَآءَلُونَ",
+      "omittedInBase": false,
+      "translation": "Then they will approach one another, questioning."
+    },
+    {
+      "osisId": "S037.37.51",
+      "chapter": 37,
+      "number": 51,
+      "original": "قَالَ قَآئِلٌۭ مِّنۡهُمۡ إِنِّی كَانَ لِی قَرِينٌۭ",
+      "omittedInBase": false,
+      "translation": "One of them will say, “I used to have a friend."
+    },
+    {
+      "osisId": "S037.37.52",
+      "chapter": 37,
+      "number": 52,
+      "original": "يَقُولُ أَءِنَّكَ لَمِنَ ٱلۡمُصَدِّقِينَ",
+      "omittedInBase": false,
+      "translation": "Who used to say, ‘Are you of those who believe?"
+    },
+    {
+      "osisId": "S037.37.53",
+      "chapter": 37,
+      "number": 53,
+      "original": "أَءِذَا مِتۡنَا وَكُنَّا تُرَابًۭا وَعِظَٰمًا أَءِنَّا لَمَدِينُونَ",
+      "omittedInBase": false,
+      "translation": "That after we die and become dust and bones, we will be called to account?’”"
+    },
+    {
+      "osisId": "S037.37.54",
+      "chapter": 37,
+      "number": 54,
+      "original": "قَالَ هَلۡ أَنتُم مُّطَّلِعُونَ",
+      "omittedInBase": false,
+      "translation": "He will say, “Will you have a look?”"
+    },
+    {
+      "osisId": "S037.37.55",
+      "chapter": 37,
+      "number": 55,
+      "original": "فَٱطَّلَعَ فَرَءَاهُ فِی سَوَآءِ ٱلۡجَحِيمِ",
+      "omittedInBase": false,
+      "translation": "He will look, and will see him in the pit of Hell."
+    },
+    {
+      "osisId": "S037.37.56",
+      "chapter": 37,
+      "number": 56,
+      "original": "قَالَ تَٱللَّهِ إِن كِدتَّ لَتُرۡدِينِ",
+      "omittedInBase": false,
+      "translation": "He will say, “By Allah, you almost ruined me."
+    },
+    {
+      "osisId": "S037.37.57",
+      "chapter": 37,
+      "number": 57,
+      "original": "وَلَوۡلَا نِعۡمَةُ رَبِّی لَكُنتُ مِنَ ٱلۡمُحۡضَرِينَ",
+      "omittedInBase": false,
+      "translation": "Were it not for the grace of my Lord, I would have been among the arraigned.”"
+    },
+    {
+      "osisId": "S037.37.58",
+      "chapter": 37,
+      "number": 58,
+      "original": "أَفَمَا نَحۡنُ بِمَيِّتِينَ",
+      "omittedInBase": false,
+      "translation": "“We will not die."
+    },
+    {
+      "osisId": "S037.37.59",
+      "chapter": 37,
+      "number": 59,
+      "original": "إِلَّا مَوۡتَتَنَا ٱلۡأُولَىٰ وَمَا نَحۡنُ بِمُعَذَّبِينَ",
+      "omittedInBase": false,
+      "translation": "Except for our first death, and we will not be punished.”"
+    },
+    {
+      "osisId": "S037.37.60",
+      "chapter": 37,
+      "number": 60,
+      "original": "إِنَّ هَٰذَا لَهُوَ ٱلۡفَوۡزُ ٱلۡعَظِيمُ",
+      "omittedInBase": false,
+      "translation": "This is the supreme triumph."
+    },
+    {
+      "osisId": "S037.37.61",
+      "chapter": 37,
+      "number": 61,
+      "original": "لِمِثۡلِ هَٰذَا فَلۡيَعۡمَلِ ٱلۡعَٰمِلُونَ",
+      "omittedInBase": false,
+      "translation": "For the like of this let the workers work."
+    },
+    {
+      "osisId": "S037.37.62",
+      "chapter": 37,
+      "number": 62,
+      "original": "أَذَٰلِكَ خَيۡرٌۭ نُّزُلًا أَمۡ شَجَرَةُ ٱلزَّقُّومِ",
+      "omittedInBase": false,
+      "translation": "Is this a better hospitality, or the Tree of Bitterness?"
+    },
+    {
+      "osisId": "S037.37.63",
+      "chapter": 37,
+      "number": 63,
+      "original": "إِنَّا جَعَلۡنَٰهَا فِتۡنَةًۭ لِّلظَّٰلِمِينَ",
+      "omittedInBase": false,
+      "translation": "We made it an ordeal for the unjust."
+    },
+    {
+      "osisId": "S037.37.64",
+      "chapter": 37,
+      "number": 64,
+      "original": "إِنَّهَا شَجَرَةٌۭ تَخۡرُجُ فِیٓ أَصۡلِ ٱلۡجَحِيمِ",
+      "omittedInBase": false,
+      "translation": "It is a tree that grows from the bottom of Hell."
+    },
+    {
+      "osisId": "S037.37.65",
+      "chapter": 37,
+      "number": 65,
+      "original": "طَلۡعُهَا كَأَنَّهُۥ رُءُوسُ ٱلشَّيَٰطِينِ",
+      "omittedInBase": false,
+      "translation": "Its fruits are like the devils’ heads."
+    },
+    {
+      "osisId": "S037.37.66",
+      "chapter": 37,
+      "number": 66,
+      "original": "فَإِنَّهُمۡ لَٴَاكِلُونَ مِنۡهَا فَمَالِـُٔونَ مِنۡهَا ٱلۡبُطُونَ",
+      "omittedInBase": false,
+      "translation": "They will eat from it, and fill their bellies with it."
+    },
+    {
+      "osisId": "S037.37.67",
+      "chapter": 37,
+      "number": 67,
+      "original": "ثُمَّ إِنَّ لَهُمۡ عَلَيۡهَا لَشَوۡبًۭا مِّنۡ حَمِيمٍۢ",
+      "omittedInBase": false,
+      "translation": "Then, on top of it, they will have a brew of boiling liquid."
+    },
+    {
+      "osisId": "S037.37.68",
+      "chapter": 37,
+      "number": 68,
+      "original": "ثُمَّ إِنَّ مَرۡجِعَهُمۡ لَإِلَى ٱلۡجَحِيمِ",
+      "omittedInBase": false,
+      "translation": "Then their return will be to the Blaze."
+    },
+    {
+      "osisId": "S037.37.69",
+      "chapter": 37,
+      "number": 69,
+      "original": "إِنَّهُمۡ أَلۡفَوۡا۟ ءَابَآءَهُمۡ ضَآلِّينَ",
+      "omittedInBase": false,
+      "translation": "They had found their parents astray."
+    },
+    {
+      "osisId": "S037.37.70",
+      "chapter": 37,
+      "number": 70,
+      "original": "فَهُمۡ عَلَىٰۤ ءَاثَٰرِهِمۡ يُهۡرَعُونَ",
+      "omittedInBase": false,
+      "translation": "And rushed along in their footsteps."
+    },
+    {
+      "osisId": "S037.37.71",
+      "chapter": 37,
+      "number": 71,
+      "original": "وَلَقَدۡ ضَلَّ قَبۡلَهُمۡ أَكۡثَرُ ٱلۡأَوَّلِينَ",
+      "omittedInBase": false,
+      "translation": "And most of the ancients before them went astray."
+    },
+    {
+      "osisId": "S037.37.72",
+      "chapter": 37,
+      "number": 72,
+      "original": "وَلَقَدۡ أَرۡسَلۡنَا فِيهِم مُّنذِرِينَ",
+      "omittedInBase": false,
+      "translation": "Even though We sent messengers to warn them."
+    },
+    {
+      "osisId": "S037.37.73",
+      "chapter": 37,
+      "number": 73,
+      "original": "فَٱنظُرۡ كَيۡفَ كَانَ عَٰقِبَةُ ٱلۡمُنذَرِينَ",
+      "omittedInBase": false,
+      "translation": "So observe the end of those who were warned."
+    },
+    {
+      "osisId": "S037.37.74",
+      "chapter": 37,
+      "number": 74,
+      "original": "إِلَّا عِبَادَ ٱللَّهِ ٱلۡمُخۡلَصِينَ",
+      "omittedInBase": false,
+      "translation": "Except for the sincere servants of Allah."
+    },
+    {
+      "osisId": "S037.37.75",
+      "chapter": 37,
+      "number": 75,
+      "original": "وَلَقَدۡ نَادَىٰنَا نُوحٌۭ فَلَنِعۡمَ ٱلۡمُجِيبُونَ",
+      "omittedInBase": false,
+      "translation": "And Noah called out to Us, and We are the Best of responders."
+    },
+    {
+      "osisId": "S037.37.76",
+      "chapter": 37,
+      "number": 76,
+      "original": "وَنَجَّيۡنَٰهُ وَأَهۡلَهُۥ مِنَ ٱلۡكَرۡبِ ٱلۡعَظِيمِ",
+      "omittedInBase": false,
+      "translation": "And We saved him and his family from the great calamity."
+    },
+    {
+      "osisId": "S037.37.77",
+      "chapter": 37,
+      "number": 77,
+      "original": "وَجَعَلۡنَا ذُرِّيَّتَهُۥ هُمُ ٱلۡبَاقِينَ",
+      "omittedInBase": false,
+      "translation": "And We made his descendants the survivors."
+    },
+    {
+      "osisId": "S037.37.78",
+      "chapter": 37,
+      "number": 78,
+      "original": "وَتَرَكۡنَا عَلَيۡهِ فِی ٱلۡٴَاخِرِينَ",
+      "omittedInBase": false,
+      "translation": "And We left mention of him among those who succeeded."
+    },
+    {
+      "osisId": "S037.37.79",
+      "chapter": 37,
+      "number": 79,
+      "original": "سَلَٰمٌ عَلَىٰ نُوحٍۢ فِی ٱلۡعَٰلَمِينَ",
+      "omittedInBase": false,
+      "translation": "Peace be upon Noah among all people."
+    },
+    {
+      "osisId": "S037.37.80",
+      "chapter": 37,
+      "number": 80,
+      "original": "إِنَّا كَذَٰلِكَ نَجۡزِی ٱلۡمُحۡسِنِينَ",
+      "omittedInBase": false,
+      "translation": "We thus reward the righteous."
+    },
+    {
+      "osisId": "S037.37.81",
+      "chapter": 37,
+      "number": 81,
+      "original": "إِنَّهُۥ مِنۡ عِبَادِنَا ٱلۡمُؤۡمِنِينَ",
+      "omittedInBase": false,
+      "translation": "He was one of Our believing servants."
+    },
+    {
+      "osisId": "S037.37.82",
+      "chapter": 37,
+      "number": 82,
+      "original": "ثُمَّ أَغۡرَقۡنَا ٱلۡٴَاخَرِينَ",
+      "omittedInBase": false,
+      "translation": "Then We drowned the others."
+    },
+    {
+      "osisId": "S037.37.83",
+      "chapter": 37,
+      "number": 83,
+      "original": "وَإِنَّ مِن شِيعَتِهِۦ لَإِبۡرَٰهِيمَ",
+      "omittedInBase": false,
+      "translation": "Of his kind was Abraham."
+    },
+    {
+      "osisId": "S037.37.84",
+      "chapter": 37,
+      "number": 84,
+      "original": "إِذۡ جَآءَ رَبَّهُۥ بِقَلۡبٍۢ سَلِيمٍ",
+      "omittedInBase": false,
+      "translation": "When he came to his Lord with a sound heart."
+    },
+    {
+      "osisId": "S037.37.85",
+      "chapter": 37,
+      "number": 85,
+      "original": "إِذۡ قَالَ لِأَبِيهِ وَقَوۡمِهِۦ مَاذَا تَعۡبُدُونَ",
+      "omittedInBase": false,
+      "translation": "He said to his father and his people, “What are you worshiping?"
+    },
+    {
+      "osisId": "S037.37.86",
+      "chapter": 37,
+      "number": 86,
+      "original": "أَئِفۡكًا ءَالِهَةًۭ دُونَ ٱللَّهِ تُرِيدُونَ",
+      "omittedInBase": false,
+      "translation": "Is it falsified gods, instead of Allah, that you want?"
+    },
+    {
+      "osisId": "S037.37.87",
+      "chapter": 37,
+      "number": 87,
+      "original": "فَمَا ظَنُّكُم بِرَبِّ ٱلۡعَٰلَمِينَ",
+      "omittedInBase": false,
+      "translation": "So what is your opinion about the Lord of the Worlds?”"
+    },
+    {
+      "osisId": "S037.37.88",
+      "chapter": 37,
+      "number": 88,
+      "original": "فَنَظَرَ نَظۡرَةًۭ فِی ٱلنُّجُومِ",
+      "omittedInBase": false,
+      "translation": "Then he took a glance at the stars."
+    },
+    {
+      "osisId": "S037.37.89",
+      "chapter": 37,
+      "number": 89,
+      "original": "فَقَالَ إِنِّی سَقِيمٌۭ",
+      "omittedInBase": false,
+      "translation": "And said, “I am sick.”"
+    },
+    {
+      "osisId": "S037.37.90",
+      "chapter": 37,
+      "number": 90,
+      "original": "فَتَوَلَّوۡا۟ عَنۡهُ مُدۡبِرِينَ",
+      "omittedInBase": false,
+      "translation": "But they turned their backs on him, and went away."
+    },
+    {
+      "osisId": "S037.37.91",
+      "chapter": 37,
+      "number": 91,
+      "original": "فَرَاغَ إِلَىٰۤ ءَالِهَتِهِمۡ فَقَالَ أَلَا تَأۡكُلُونَ",
+      "omittedInBase": false,
+      "translation": "Then he turned to their gods, and said, “Will you not eat?"
+    },
+    {
+      "osisId": "S037.37.92",
+      "chapter": 37,
+      "number": 92,
+      "original": "مَا لَكُمۡ لَا تَنطِقُونَ",
+      "omittedInBase": false,
+      "translation": "What is it with you, that you do not speak?”"
+    },
+    {
+      "osisId": "S037.37.93",
+      "chapter": 37,
+      "number": 93,
+      "original": "فَرَاغَ عَلَيۡهِمۡ ضَرۡبًۢا بِٱلۡيَمِينِ",
+      "omittedInBase": false,
+      "translation": "Then he turned on them, striking with his right hand."
+    },
+    {
+      "osisId": "S037.37.94",
+      "chapter": 37,
+      "number": 94,
+      "original": "فَأَقۡبَلُوٓا۟ إِلَيۡهِ يَزِفُّونَ",
+      "omittedInBase": false,
+      "translation": "And they came running towards him."
+    },
+    {
+      "osisId": "S037.37.95",
+      "chapter": 37,
+      "number": 95,
+      "original": "قَالَ أَتَعۡبُدُونَ مَا تَنۡحِتُونَ",
+      "omittedInBase": false,
+      "translation": "He said, “Do you worship what you carve?"
+    },
+    {
+      "osisId": "S037.37.96",
+      "chapter": 37,
+      "number": 96,
+      "original": "وَٱللَّهُ خَلَقَكُمۡ وَمَا تَعۡمَلُونَ",
+      "omittedInBase": false,
+      "translation": "When Allah created you, and what you manufacture?”"
+    },
+    {
+      "osisId": "S037.37.97",
+      "chapter": 37,
+      "number": 97,
+      "original": "قَالُوا۟ ٱبۡنُوا۟ لَهُۥ بُنۡيَٰنًۭا فَأَلۡقُوهُ فِی ٱلۡجَحِيمِ",
+      "omittedInBase": false,
+      "translation": "They said, “Build a pyre for him, and throw him into the furnace.”"
+    },
+    {
+      "osisId": "S037.37.98",
+      "chapter": 37,
+      "number": 98,
+      "original": "فَأَرَادُوا۟ بِهِۦ كَيۡدًۭا فَجَعَلۡنَٰهُمُ ٱلۡأَسۡفَلِينَ",
+      "omittedInBase": false,
+      "translation": "They wished him ill, but We made them the losers."
+    },
+    {
+      "osisId": "S037.37.99",
+      "chapter": 37,
+      "number": 99,
+      "original": "وَقَالَ إِنِّی ذَاهِبٌ إِلَىٰ رَبِّی سَيَهۡدِينِ",
+      "omittedInBase": false,
+      "translation": "He said, “I am going towards my Lord, and He will guide me.”"
+    },
+    {
+      "osisId": "S037.37.100",
+      "chapter": 37,
+      "number": 100,
+      "original": "رَبِّ هَبۡ لِی مِنَ ٱلصَّٰلِحِينَ",
+      "omittedInBase": false,
+      "translation": "“My Lord, give me one of the righteous.”"
+    },
+    {
+      "osisId": "S037.37.101",
+      "chapter": 37,
+      "number": 101,
+      "original": "فَبَشَّرۡنَٰهُ بِغُلَٰمٍ حَلِيمٍۢ",
+      "omittedInBase": false,
+      "translation": "So We gave him good news of a clement boy."
+    },
+    {
+      "osisId": "S037.37.102",
+      "chapter": 37,
+      "number": 102,
+      "original": "فَلَمَّا بَلَغَ مَعَهُ ٱلسَّعۡىَ قَالَ يَٰبُنَىَّ إِنِّیٓ أَرَىٰ فِی ٱلۡمَنَامِ أَنِّیٓ أَذۡبَحُكَ فَٱنظُرۡ مَاذَا تَرَىٰۚ قَالَ يَٰٓأَبَتِ ٱفۡعَلۡ مَا تُؤۡمَرُۖ سَتَجِدُنِیٓ إِن شَآءَ ٱللَّهُ مِنَ ٱلصَّٰبِرِينَ",
+      "omittedInBase": false,
+      "translation": "Then, when he was old enough to accompany him, he said, “O my son, I see in a dream that I am sacrificing you; see what you think.” He said, “O my father, do as you are commanded; you will find me, Allah willing, one of the steadfast.”"
+    },
+    {
+      "osisId": "S037.37.103",
+      "chapter": 37,
+      "number": 103,
+      "original": "فَلَمَّآ أَسۡلَمَا وَتَلَّهُۥ لِلۡجَبِينِ",
+      "omittedInBase": false,
+      "translation": "Then, when they had submitted, and he put his forehead down."
+    },
+    {
+      "osisId": "S037.37.104",
+      "chapter": 37,
+      "number": 104,
+      "original": "وَنَٰدَيۡنَٰهُ أَن يَٰٓإِبۡرَٰهِيمُ",
+      "omittedInBase": false,
+      "translation": "We called out to him, “O Abraham!"
+    },
+    {
+      "osisId": "S037.37.105",
+      "chapter": 37,
+      "number": 105,
+      "original": "قَدۡ صَدَّقۡتَ ٱلرُّءۡيَآۚ إِنَّا كَذَٰلِكَ نَجۡزِی ٱلۡمُحۡسِنِينَ",
+      "omittedInBase": false,
+      "translation": "You have fulfilled the vision.” Thus We reward the doers of good."
+    },
+    {
+      "osisId": "S037.37.106",
+      "chapter": 37,
+      "number": 106,
+      "original": "إِنَّ هَٰذَا لَهُوَ ٱلۡبَلَٰٓؤُا۟ ٱلۡمُبِينُ",
+      "omittedInBase": false,
+      "translation": "This was certainly an evident test."
+    },
+    {
+      "osisId": "S037.37.107",
+      "chapter": 37,
+      "number": 107,
+      "original": "وَفَدَيۡنَٰهُ بِذِبۡحٍ عَظِيمٍۢ",
+      "omittedInBase": false,
+      "translation": "And We redeemed him with a great sacrifice."
+    },
+    {
+      "osisId": "S037.37.108",
+      "chapter": 37,
+      "number": 108,
+      "original": "وَتَرَكۡنَا عَلَيۡهِ فِی ٱلۡٴَاخِرِينَ",
+      "omittedInBase": false,
+      "translation": "And We left with him for later generations."
+    },
+    {
+      "osisId": "S037.37.109",
+      "chapter": 37,
+      "number": 109,
+      "original": "سَلَٰمٌ عَلَىٰۤ إِبۡرَٰهِيمَ",
+      "omittedInBase": false,
+      "translation": "Peace be upon Abraham."
+    },
+    {
+      "osisId": "S037.37.110",
+      "chapter": 37,
+      "number": 110,
+      "original": "كَذَٰلِكَ نَجۡزِی ٱلۡمُحۡسِنِينَ",
+      "omittedInBase": false,
+      "translation": "Thus We reward the doers of good."
+    },
+    {
+      "osisId": "S037.37.111",
+      "chapter": 37,
+      "number": 111,
+      "original": "إِنَّهُۥ مِنۡ عِبَادِنَا ٱلۡمُؤۡمِنِينَ",
+      "omittedInBase": false,
+      "translation": "He was one of Our believing servants."
+    },
+    {
+      "osisId": "S037.37.112",
+      "chapter": 37,
+      "number": 112,
+      "original": "وَبَشَّرۡنَٰهُ بِإِسۡحَٰقَ نَبِيًّۭا مِّنَ ٱلصَّٰلِحِينَ",
+      "omittedInBase": false,
+      "translation": "And We gave him good news of Isaac, a prophet, one of the righteous."
+    },
+    {
+      "osisId": "S037.37.113",
+      "chapter": 37,
+      "number": 113,
+      "original": "وَبَٰرَكۡنَا عَلَيۡهِ وَعَلَىٰۤ إِسۡحَٰقَۚ وَمِن ذُرِّيَّتِهِمَا مُحۡسِنٌۭ وَظَالِمٌۭ لِّنَفۡسِهِۦ مُبِينٌۭ",
+      "omittedInBase": false,
+      "translation": "And We blessed him, and Isaac. But among their descendants are some who are righteous, and some who are clearly unjust to themselves."
+    },
+    {
+      "osisId": "S037.37.114",
+      "chapter": 37,
+      "number": 114,
+      "original": "وَلَقَدۡ مَنَنَّا عَلَىٰ مُوسَىٰ وَهَٰرُونَ",
+      "omittedInBase": false,
+      "translation": "And We blessed Moses and Aaron."
+    },
+    {
+      "osisId": "S037.37.115",
+      "chapter": 37,
+      "number": 115,
+      "original": "وَنَجَّيۡنَٰهُمَا وَقَوۡمَهُمَا مِنَ ٱلۡكَرۡبِ ٱلۡعَظِيمِ",
+      "omittedInBase": false,
+      "translation": "And We delivered them and their people from the terrible disaster."
+    },
+    {
+      "osisId": "S037.37.116",
+      "chapter": 37,
+      "number": 116,
+      "original": "وَنَصَرۡنَٰهُمۡ فَكَانُوا۟ هُمُ ٱلۡغَٰلِبِينَ",
+      "omittedInBase": false,
+      "translation": "And We supported them, and so they were the victors."
+    },
+    {
+      "osisId": "S037.37.117",
+      "chapter": 37,
+      "number": 117,
+      "original": "وَءَاتَيۡنَٰهُمَا ٱلۡكِتَٰبَ ٱلۡمُسۡتَبِينَ",
+      "omittedInBase": false,
+      "translation": "And We gave them the Clarifying Scripture."
+    },
+    {
+      "osisId": "S037.37.118",
+      "chapter": 37,
+      "number": 118,
+      "original": "وَهَدَيۡنَٰهُمَا ٱلصِّرَٰطَ ٱلۡمُسۡتَقِيمَ",
+      "omittedInBase": false,
+      "translation": "And We guided them upon the straight path."
+    },
+    {
+      "osisId": "S037.37.119",
+      "chapter": 37,
+      "number": 119,
+      "original": "وَتَرَكۡنَا عَلَيۡهِمَا فِی ٱلۡٴَاخِرِينَ",
+      "omittedInBase": false,
+      "translation": "And We left with them for later generations."
+    },
+    {
+      "osisId": "S037.37.120",
+      "chapter": 37,
+      "number": 120,
+      "original": "سَلَٰمٌ عَلَىٰ مُوسَىٰ وَهَٰرُونَ",
+      "omittedInBase": false,
+      "translation": "Peace be upon Moses and Aaron."
+    },
+    {
+      "osisId": "S037.37.121",
+      "chapter": 37,
+      "number": 121,
+      "original": "إِنَّا كَذَٰلِكَ نَجۡزِی ٱلۡمُحۡسِنِينَ",
+      "omittedInBase": false,
+      "translation": "Thus We reward the righteous."
+    },
+    {
+      "osisId": "S037.37.122",
+      "chapter": 37,
+      "number": 122,
+      "original": "إِنَّهُمَا مِنۡ عِبَادِنَا ٱلۡمُؤۡمِنِينَ",
+      "omittedInBase": false,
+      "translation": "They were of Our believing servants."
+    },
+    {
+      "osisId": "S037.37.123",
+      "chapter": 37,
+      "number": 123,
+      "original": "وَإِنَّ إِلۡيَاسَ لَمِنَ ٱلۡمُرۡسَلِينَ",
+      "omittedInBase": false,
+      "translation": "Also Elijah was one of the messengers."
+    },
+    {
+      "osisId": "S037.37.124",
+      "chapter": 37,
+      "number": 124,
+      "original": "إِذۡ قَالَ لِقَوۡمِهِۦٓ أَلَا تَتَّقُونَ",
+      "omittedInBase": false,
+      "translation": "He said to his people, “Do you not fear?"
+    },
+    {
+      "osisId": "S037.37.125",
+      "chapter": 37,
+      "number": 125,
+      "original": "أَتَدۡعُونَ بَعۡلًۭا وَتَذَرُونَ أَحۡسَنَ ٱلۡخَٰلِقِينَ",
+      "omittedInBase": false,
+      "translation": "Do you call on Baal, and forsake the Best of creators?"
+    },
+    {
+      "osisId": "S037.37.126",
+      "chapter": 37,
+      "number": 126,
+      "original": "ٱللَّهَ رَبَّكُمۡ وَرَبَّ ءَابَآئِكُمُ ٱلۡأَوَّلِينَ",
+      "omittedInBase": false,
+      "translation": "Allah is your Lord, and the Lord of your ancestors.”"
+    },
+    {
+      "osisId": "S037.37.127",
+      "chapter": 37,
+      "number": 127,
+      "original": "فَكَذَّبُوهُ فَإِنَّهُمۡ لَمُحۡضَرُونَ",
+      "omittedInBase": false,
+      "translation": "But they called him a liar, and thus they will be brought forward."
+    },
+    {
+      "osisId": "S037.37.128",
+      "chapter": 37,
+      "number": 128,
+      "original": "إِلَّا عِبَادَ ٱللَّهِ ٱلۡمُخۡلَصِينَ",
+      "omittedInBase": false,
+      "translation": "Except for Allah’s sincere servants."
+    },
+    {
+      "osisId": "S037.37.129",
+      "chapter": 37,
+      "number": 129,
+      "original": "وَتَرَكۡنَا عَلَيۡهِ فِی ٱلۡٴَاخِرِينَ",
+      "omittedInBase": false,
+      "translation": "And We left with him for later generations."
+    },
+    {
+      "osisId": "S037.37.130",
+      "chapter": 37,
+      "number": 130,
+      "original": "سَلَٰمٌ عَلَىٰۤ إِلۡ يَاسِينَ",
+      "omittedInBase": false,
+      "translation": "Peace be upon the House of Elijah."
+    },
+    {
+      "osisId": "S037.37.131",
+      "chapter": 37,
+      "number": 131,
+      "original": "إِنَّا كَذَٰلِكَ نَجۡزِی ٱلۡمُحۡسِنِينَ",
+      "omittedInBase": false,
+      "translation": "Thus We reward the virtuous."
+    },
+    {
+      "osisId": "S037.37.132",
+      "chapter": 37,
+      "number": 132,
+      "original": "إِنَّهُۥ مِنۡ عِبَادِنَا ٱلۡمُؤۡمِنِينَ",
+      "omittedInBase": false,
+      "translation": "He was one of Our believing servants."
+    },
+    {
+      "osisId": "S037.37.133",
+      "chapter": 37,
+      "number": 133,
+      "original": "وَإِنَّ لُوطًۭا لَّمِنَ ٱلۡمُرۡسَلِينَ",
+      "omittedInBase": false,
+      "translation": "And Lot was one of the messengers."
+    },
+    {
+      "osisId": "S037.37.134",
+      "chapter": 37,
+      "number": 134,
+      "original": "إِذۡ نَجَّيۡنَٰهُ وَأَهۡلَهُۥٓ أَجۡمَعِينَ",
+      "omittedInBase": false,
+      "translation": "We saved him and his family, all of them."
+    },
+    {
+      "osisId": "S037.37.135",
+      "chapter": 37,
+      "number": 135,
+      "original": "إِلَّا عَجُوزًۭا فِی ٱلۡغَٰبِرِينَ",
+      "omittedInBase": false,
+      "translation": "Except for an old woman who lagged behind."
+    },
+    {
+      "osisId": "S037.37.136",
+      "chapter": 37,
+      "number": 136,
+      "original": "ثُمَّ دَمَّرۡنَا ٱلۡٴَاخَرِينَ",
+      "omittedInBase": false,
+      "translation": "Then We annihilated the others."
+    },
+    {
+      "osisId": "S037.37.137",
+      "chapter": 37,
+      "number": 137,
+      "original": "وَإِنَّكُمۡ لَتَمُرُّونَ عَلَيۡهِم مُّصۡبِحِينَ",
+      "omittedInBase": false,
+      "translation": "You pass by them in the morning."
+    },
+    {
+      "osisId": "S037.37.138",
+      "chapter": 37,
+      "number": 138,
+      "original": "وَبِٱلَّيۡلِۖ أَفَلَا تَعۡقِلُونَ",
+      "omittedInBase": false,
+      "translation": "And at night. Do you not understand?"
+    },
+    {
+      "osisId": "S037.37.139",
+      "chapter": 37,
+      "number": 139,
+      "original": "وَإِنَّ يُونُسَ لَمِنَ ٱلۡمُرۡسَلِينَ",
+      "omittedInBase": false,
+      "translation": "And Jonah was one of the messengers."
+    },
+    {
+      "osisId": "S037.37.140",
+      "chapter": 37,
+      "number": 140,
+      "original": "إِذۡ أَبَقَ إِلَى ٱلۡفُلۡكِ ٱلۡمَشۡحُونِ",
+      "omittedInBase": false,
+      "translation": "When he fled to the laden boat."
+    },
+    {
+      "osisId": "S037.37.141",
+      "chapter": 37,
+      "number": 141,
+      "original": "فَسَاهَمَ فَكَانَ مِنَ ٱلۡمُدۡحَضِينَ",
+      "omittedInBase": false,
+      "translation": "He gambled and lost."
+    },
+    {
+      "osisId": "S037.37.142",
+      "chapter": 37,
+      "number": 142,
+      "original": "فَٱلۡتَقَمَهُ ٱلۡحُوتُ وَهُوَ مُلِيمٌۭ",
+      "omittedInBase": false,
+      "translation": "Then the fish swallowed him, and he was to blame."
+    },
+    {
+      "osisId": "S037.37.143",
+      "chapter": 37,
+      "number": 143,
+      "original": "فَلَوۡلَآ أَنَّهُۥ كَانَ مِنَ ٱلۡمُسَبِّحِينَ",
+      "omittedInBase": false,
+      "translation": "Had he not been one of those who praised."
+    },
+    {
+      "osisId": "S037.37.144",
+      "chapter": 37,
+      "number": 144,
+      "original": "لَلَبِثَ فِی بَطۡنِهِۦٓ إِلَىٰ يَوۡمِ يُبۡعَثُونَ",
+      "omittedInBase": false,
+      "translation": "He would have stayed in its belly until the Day they are raised."
+    },
+    {
+      "osisId": "S037.37.145",
+      "chapter": 37,
+      "number": 145,
+      "original": "فَنَبَذۡنَٰهُ بِٱلۡعَرَآءِ وَهُوَ سَقِيمٌۭ",
+      "omittedInBase": false,
+      "translation": "Then We threw him into the wilderness, and he was sick."
+    },
+    {
+      "osisId": "S037.37.146",
+      "chapter": 37,
+      "number": 146,
+      "original": "وَأَنۢبَتۡنَا عَلَيۡهِ شَجَرَةًۭ مِّن يَقۡطِينٍۢ",
+      "omittedInBase": false,
+      "translation": "And We made a gourd tree grow over him."
+    },
+    {
+      "osisId": "S037.37.147",
+      "chapter": 37,
+      "number": 147,
+      "original": "وَأَرۡسَلۡنَٰهُ إِلَىٰ مِا۟ئَةِ أَلۡفٍ أَوۡ يَزِيدُونَ",
+      "omittedInBase": false,
+      "translation": "Then We sent him to a hundred thousand, or more."
+    },
+    {
+      "osisId": "S037.37.148",
+      "chapter": 37,
+      "number": 148,
+      "original": "فَـَٔامَنُوا۟ فَمَتَّعۡنَٰهُمۡ إِلَىٰ حِينٍۢ",
+      "omittedInBase": false,
+      "translation": "And they believed, so We gave them enjoyment for a while."
+    },
+    {
+      "osisId": "S037.37.149",
+      "chapter": 37,
+      "number": 149,
+      "original": "فَٱسۡتَفۡتِهِمۡ أَلِرَبِّكَ ٱلۡبَنَاتُ وَلَهُمُ ٱلۡبَنُونَ",
+      "omittedInBase": false,
+      "translation": "Ask them, “Are the daughters for your Lord, while for them the sons?"
+    },
+    {
+      "osisId": "S037.37.150",
+      "chapter": 37,
+      "number": 150,
+      "original": "أَمۡ خَلَقۡنَا ٱلۡمَلَٰٓئِكَةَ إِنَٰثًۭا وَهُمۡ شَٰهِدُونَ",
+      "omittedInBase": false,
+      "translation": "Or did We create the angels females, as they witnessed?”"
+    },
+    {
+      "osisId": "S037.37.151",
+      "chapter": 37,
+      "number": 151,
+      "original": "أَلَآ إِنَّهُم مِّنۡ إِفۡكِهِمۡ لَيَقُولُونَ",
+      "omittedInBase": false,
+      "translation": "No indeed! It is one of their lies when they say."
+    },
+    {
+      "osisId": "S037.37.152",
+      "chapter": 37,
+      "number": 152,
+      "original": "وَلَدَ ٱللَّهُ وَإِنَّهُمۡ لَكَٰذِبُونَ",
+      "omittedInBase": false,
+      "translation": "“Allah has begotten.” They are indeed lying."
+    },
+    {
+      "osisId": "S037.37.153",
+      "chapter": 37,
+      "number": 153,
+      "original": "أَصۡطَفَى ٱلۡبَنَاتِ عَلَى ٱلۡبَنِينَ",
+      "omittedInBase": false,
+      "translation": "So He preferred girls over boys?"
+    },
+    {
+      "osisId": "S037.37.154",
+      "chapter": 37,
+      "number": 154,
+      "original": "مَا لَكُمۡ كَيۡفَ تَحۡكُمُونَ",
+      "omittedInBase": false,
+      "translation": "What is the matter with you? How do you judge?"
+    },
+    {
+      "osisId": "S037.37.155",
+      "chapter": 37,
+      "number": 155,
+      "original": "أَفَلَا تَذَكَّرُونَ",
+      "omittedInBase": false,
+      "translation": "Will you not reflect?"
+    },
+    {
+      "osisId": "S037.37.156",
+      "chapter": 37,
+      "number": 156,
+      "original": "أَمۡ لَكُمۡ سُلۡطَٰنٌۭ مُّبِينٌۭ",
+      "omittedInBase": false,
+      "translation": "Or do you have some clear proof?"
+    },
+    {
+      "osisId": "S037.37.157",
+      "chapter": 37,
+      "number": 157,
+      "original": "فَأۡتُوا۟ بِكِتَٰبِكُمۡ إِن كُنتُمۡ صَٰدِقِينَ",
+      "omittedInBase": false,
+      "translation": "Then bring your book, if you are telling the truth."
+    },
+    {
+      "osisId": "S037.37.158",
+      "chapter": 37,
+      "number": 158,
+      "original": "وَجَعَلُوا۟ بَيۡنَهُۥ وَبَيۡنَ ٱلۡجِنَّةِ نَسَبًۭاۚ وَلَقَدۡ عَلِمَتِ ٱلۡجِنَّةُ إِنَّهُمۡ لَمُحۡضَرُونَ",
+      "omittedInBase": false,
+      "translation": "And they invented a relationship between Him and the jinn. But the jinn know that they will be arraigned."
+    },
+    {
+      "osisId": "S037.37.159",
+      "chapter": 37,
+      "number": 159,
+      "original": "سُبۡحَٰنَ ٱللَّهِ عَمَّا يَصِفُونَ",
+      "omittedInBase": false,
+      "translation": "Allah be glorified, far above what they allege."
+    },
+    {
+      "osisId": "S037.37.160",
+      "chapter": 37,
+      "number": 160,
+      "original": "إِلَّا عِبَادَ ٱللَّهِ ٱلۡمُخۡلَصِينَ",
+      "omittedInBase": false,
+      "translation": "Except for Allah’s sincere servants."
+    },
+    {
+      "osisId": "S037.37.161",
+      "chapter": 37,
+      "number": 161,
+      "original": "فَإِنَّكُمۡ وَمَا تَعۡبُدُونَ",
+      "omittedInBase": false,
+      "translation": "Surely, you and what you serve."
+    },
+    {
+      "osisId": "S037.37.162",
+      "chapter": 37,
+      "number": 162,
+      "original": "مَآ أَنتُمۡ عَلَيۡهِ بِفَٰتِنِينَ",
+      "omittedInBase": false,
+      "translation": "Cannot seduce away from Him."
+    },
+    {
+      "osisId": "S037.37.163",
+      "chapter": 37,
+      "number": 163,
+      "original": "إِلَّا مَنۡ هُوَ صَالِ ٱلۡجَحِيمِ",
+      "omittedInBase": false,
+      "translation": "Except for him who will be roasting in Hell."
+    },
+    {
+      "osisId": "S037.37.164",
+      "chapter": 37,
+      "number": 164,
+      "original": "وَمَا مِنَّآ إِلَّا لَهُۥ مَقَامٌۭ مَّعۡلُومٌۭ",
+      "omittedInBase": false,
+      "translation": "“There is not one of us but has an assigned position."
+    },
+    {
+      "osisId": "S037.37.165",
+      "chapter": 37,
+      "number": 165,
+      "original": "وَإِنَّا لَنَحۡنُ ٱلصَّآفُّونَ",
+      "omittedInBase": false,
+      "translation": "And we are the arrangers."
+    },
+    {
+      "osisId": "S037.37.166",
+      "chapter": 37,
+      "number": 166,
+      "original": "وَإِنَّا لَنَحۡنُ ٱلۡمُسَبِّحُونَ",
+      "omittedInBase": false,
+      "translation": "And we are the glorifiers.”"
+    },
+    {
+      "osisId": "S037.37.167",
+      "chapter": 37,
+      "number": 167,
+      "original": "وَإِن كَانُوا۟ لَيَقُولُونَ",
+      "omittedInBase": false,
+      "translation": "Even though they used to say."
+    },
+    {
+      "osisId": "S037.37.168",
+      "chapter": 37,
+      "number": 168,
+      "original": "لَوۡ أَنَّ عِندَنَا ذِكۡرًۭا مِّنَ ٱلۡأَوَّلِينَ",
+      "omittedInBase": false,
+      "translation": "“Had we received advice from the ancients."
+    },
+    {
+      "osisId": "S037.37.169",
+      "chapter": 37,
+      "number": 169,
+      "original": "لَكُنَّا عِبَادَ ٱللَّهِ ٱلۡمُخۡلَصِينَ",
+      "omittedInBase": false,
+      "translation": "We would have been Allah’s faithful servants.”"
+    },
+    {
+      "osisId": "S037.37.170",
+      "chapter": 37,
+      "number": 170,
+      "original": "فَكَفَرُوا۟ بِهِۦۖ فَسَوۡفَ يَعۡلَمُونَ",
+      "omittedInBase": false,
+      "translation": "But they rejected it, so they will find out."
+    },
+    {
+      "osisId": "S037.37.171",
+      "chapter": 37,
+      "number": 171,
+      "original": "وَلَقَدۡ سَبَقَتۡ كَلِمَتُنَا لِعِبَادِنَا ٱلۡمُرۡسَلِينَ",
+      "omittedInBase": false,
+      "translation": "Our Word has already gone out to Our servant messengers."
+    },
+    {
+      "osisId": "S037.37.172",
+      "chapter": 37,
+      "number": 172,
+      "original": "إِنَّهُمۡ لَهُمُ ٱلۡمَنصُورُونَ",
+      "omittedInBase": false,
+      "translation": "It is they who will be supported."
+    },
+    {
+      "osisId": "S037.37.173",
+      "chapter": 37,
+      "number": 173,
+      "original": "وَإِنَّ جُندَنَا لَهُمُ ٱلۡغَٰلِبُونَ",
+      "omittedInBase": false,
+      "translation": "And Our troops will be the victors."
+    },
+    {
+      "osisId": "S037.37.174",
+      "chapter": 37,
+      "number": 174,
+      "original": "فَتَوَلَّ عَنۡهُمۡ حَتَّىٰ حِينٍۢ",
+      "omittedInBase": false,
+      "translation": "So disregard them for a while."
+    },
+    {
+      "osisId": "S037.37.175",
+      "chapter": 37,
+      "number": 175,
+      "original": "وَأَبۡصِرۡهُمۡ فَسَوۡفَ يُبۡصِرُونَ",
+      "omittedInBase": false,
+      "translation": "And watch them—they will soon see."
+    },
+    {
+      "osisId": "S037.37.176",
+      "chapter": 37,
+      "number": 176,
+      "original": "أَفَبِعَذَابِنَا يَسۡتَعۡجِلُونَ",
+      "omittedInBase": false,
+      "translation": "Are they seeking to hasten Our punishment?"
+    },
+    {
+      "osisId": "S037.37.177",
+      "chapter": 37,
+      "number": 177,
+      "original": "فَإِذَا نَزَلَ بِسَاحَتِهِمۡ فَسَآءَ صَبَاحُ ٱلۡمُنذَرِينَ",
+      "omittedInBase": false,
+      "translation": "When it descends into their yard, miserable will be the morning of those forewarned."
+    },
+    {
+      "osisId": "S037.37.178",
+      "chapter": 37,
+      "number": 178,
+      "original": "وَتَوَلَّ عَنۡهُمۡ حَتَّىٰ حِينٍۢ",
+      "omittedInBase": false,
+      "translation": "So avoid them for a while."
+    },
+    {
+      "osisId": "S037.37.179",
+      "chapter": 37,
+      "number": 179,
+      "original": "وَأَبۡصِرۡ فَسَوۡفَ يُبۡصِرُونَ",
+      "omittedInBase": false,
+      "translation": "And watch—they will soon see."
+    },
+    {
+      "osisId": "S037.37.180",
+      "chapter": 37,
+      "number": 180,
+      "original": "سُبۡحَٰنَ رَبِّكَ رَبِّ ٱلۡعِزَّةِ عَمَّا يَصِفُونَ",
+      "omittedInBase": false,
+      "translation": "Exalted be your Lord, the Lord of Glory, beyond their allegations."
+    },
+    {
+      "osisId": "S037.37.181",
+      "chapter": 37,
+      "number": 181,
+      "original": "وَسَلَٰمٌ عَلَى ٱلۡمُرۡسَلِينَ",
+      "omittedInBase": false,
+      "translation": "And peace be upon the messengers."
+    },
+    {
+      "osisId": "S037.37.182",
+      "chapter": 37,
+      "number": 182,
+      "original": "وَٱلۡحَمۡدُ لِلَّهِ رَبِّ ٱلۡعَٰلَمِينَ",
+      "omittedInBase": false,
+      "translation": "And praise be to Allah, the Lord of the Worlds."
+    }
+  ]
+}

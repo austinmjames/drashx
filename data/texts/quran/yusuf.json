@@ -1,0 +1,897 @@
+{
+  "osis": "S012",
+  "slug": "yusuf",
+  "title": "Yusuf",
+  "abbreviation": "S012",
+  "sortOrder": 12,
+  "verses": [
+    {
+      "osisId": "S012.12.1",
+      "chapter": 12,
+      "number": 1,
+      "original": "الٓرۚ تِلۡكَ ءَايَٰتُ ٱلۡكِتَٰبِ ٱلۡمُبِينِ",
+      "omittedInBase": false,
+      "translation": "Alif, Lam, Ra. These are the Verses of the Clear Book."
+    },
+    {
+      "osisId": "S012.12.2",
+      "chapter": 12,
+      "number": 2,
+      "original": "إِنَّآ أَنزَلۡنَٰهُ قُرۡءَٰنًا عَرَبِيًّۭا لَّعَلَّكُمۡ تَعۡقِلُونَ",
+      "omittedInBase": false,
+      "translation": "We have revealed it an Arabic Quran, so that you may understand."
+    },
+    {
+      "osisId": "S012.12.3",
+      "chapter": 12,
+      "number": 3,
+      "original": "نَحۡنُ نَقُصُّ عَلَيۡكَ أَحۡسَنَ ٱلۡقَصَصِ بِمَآ أَوۡحَيۡنَآ إِلَيۡكَ هَٰذَا ٱلۡقُرۡءَانَ وَإِن كُنتَ مِن قَبۡلِهِۦ لَمِنَ ٱلۡغَٰفِلِينَ",
+      "omittedInBase": false,
+      "translation": "We narrate to you the most accurate history, by revealing to you this Quran. Although, prior to it, you were of the unaware."
+    },
+    {
+      "osisId": "S012.12.4",
+      "chapter": 12,
+      "number": 4,
+      "original": "إِذۡ قَالَ يُوسُفُ لِأَبِيهِ يَٰٓأَبَتِ إِنِّی رَأَيۡتُ أَحَدَ عَشَرَ كَوۡكَبًۭا وَٱلشَّمۡسَ وَٱلۡقَمَرَ رَأَيۡتُهُمۡ لِی سَٰجِدِينَ",
+      "omittedInBase": false,
+      "translation": "When Joseph said to his father, “O my father, I saw eleven planets, and the sun, and the moon; I saw them bowing down to me.”"
+    },
+    {
+      "osisId": "S012.12.5",
+      "chapter": 12,
+      "number": 5,
+      "original": "قَالَ يَٰبُنَىَّ لَا تَقۡصُصۡ رُءۡيَاكَ عَلَىٰۤ إِخۡوَتِكَ فَيَكِيدُوا۟ لَكَ كَيۡدًاۖ إِنَّ ٱلشَّيۡطَٰنَ لِلۡإِنسَٰنِ عَدُوٌّۭ مُّبِينٌۭ",
+      "omittedInBase": false,
+      "translation": "He said, “O my son, do not relate your vision to your brothers, lest they plot and scheme against you. Satan is man’s sworn enemy."
+    },
+    {
+      "osisId": "S012.12.6",
+      "chapter": 12,
+      "number": 6,
+      "original": "وَكَذَٰلِكَ يَجۡتَبِيكَ رَبُّكَ وَيُعَلِّمُكَ مِن تَأۡوِيلِ ٱلۡأَحَادِيثِ وَيُتِمُّ نِعۡمَتَهُۥ عَلَيۡكَ وَعَلَىٰۤ ءَالِ يَعۡقُوبَ كَمَآ أَتَمَّهَا عَلَىٰۤ أَبَوَيۡكَ مِن قَبۡلُ إِبۡرَٰهِيمَ وَإِسۡحَٰقَۚ إِنَّ رَبَّكَ عَلِيمٌ حَكِيمٌۭ",
+      "omittedInBase": false,
+      "translation": "And thus your Lord will choose you, and will teach you the interpretation of events, and will complete His blessing upon you and upon the family of Jacob, as He has completed it before upon your forefathers Abraham and Isaac. Your Lord is Knowing and Wise.”"
+    },
+    {
+      "osisId": "S012.12.7",
+      "chapter": 12,
+      "number": 7,
+      "original": "لَّقَدۡ كَانَ فِی يُوسُفَ وَإِخۡوَتِهِۦٓ ءَايَٰتٌۭ لِّلسَّآئِلِينَ",
+      "omittedInBase": false,
+      "translation": "In Joseph and his brothers are lessons for the seekers."
+    },
+    {
+      "osisId": "S012.12.8",
+      "chapter": 12,
+      "number": 8,
+      "original": "إِذۡ قَالُوا۟ لَيُوسُفُ وَأَخُوهُ أَحَبُّ إِلَىٰۤ أَبِينَا مِنَّا وَنَحۡنُ عُصۡبَةٌ إِنَّ أَبَانَا لَفِی ضَلَٰلٍۢ مُّبِينٍ",
+      "omittedInBase": false,
+      "translation": "When they said, “Joseph and his brother are dearer to our father than we are, although we are a whole group. Our father is obviously in the wrong."
+    },
+    {
+      "osisId": "S012.12.9",
+      "chapter": 12,
+      "number": 9,
+      "original": "ٱقۡتُلُوا۟ يُوسُفَ أَوِ ٱطۡرَحُوهُ أَرۡضًۭا يَخۡلُ لَكُمۡ وَجۡهُ أَبِيكُمۡ وَتَكُونُوا۟ مِنۢ بَعۡدِهِۦ قَوۡمًۭا صَٰلِحِينَ",
+      "omittedInBase": false,
+      "translation": "Kill Joseph, or throw him somewhere in the land, and your father’s attention will be yours. Afterwards, you will be decent people.”"
+    },
+    {
+      "osisId": "S012.12.10",
+      "chapter": 12,
+      "number": 10,
+      "original": "قَالَ قَآئِلٌۭ مِّنۡهُمۡ لَا تَقۡتُلُوا۟ يُوسُفَ وَأَلۡقُوهُ فِی غَيَٰبَتِ ٱلۡجُبِّ يَلۡتَقِطۡهُ بَعۡضُ ٱلسَّيَّارَةِ إِن كُنتُمۡ فَٰعِلِينَ",
+      "omittedInBase": false,
+      "translation": "One of them said, “Do not kill Joseph, but throw him into the bottom of the well; some caravan may pick him up—if you must do something.”"
+    },
+    {
+      "osisId": "S012.12.11",
+      "chapter": 12,
+      "number": 11,
+      "original": "قَالُوا۟ يَٰٓأَبَانَا مَا لَكَ لَا تَأۡمَن۫ــَّا عَلَىٰ يُوسُفَ وَإِنَّا لَهُۥ لَنَٰصِحُونَ",
+      "omittedInBase": false,
+      "translation": "They said, “Father, why do you not trust us with Joseph, although we care for him?”"
+    },
+    {
+      "osisId": "S012.12.12",
+      "chapter": 12,
+      "number": 12,
+      "original": "أَرۡسِلۡهُ مَعَنَا غَدًۭا يَرۡتَعۡ وَيَلۡعَبۡ وَإِنَّا لَهُۥ لَحَٰفِظُونَ",
+      "omittedInBase": false,
+      "translation": "“Send him with us tomorrow, that he may roam and play; we will take care of him.”"
+    },
+    {
+      "osisId": "S012.12.13",
+      "chapter": 12,
+      "number": 13,
+      "original": "قَالَ إِنِّی لَيَحۡزُنُنِیٓ أَن تَذۡهَبُوا۟ بِهِۦ وَأَخَافُ أَن يَأۡكُلَهُ ٱلذِّئۡبُ وَأَنتُمۡ عَنۡهُ غَٰفِلُونَ",
+      "omittedInBase": false,
+      "translation": "He said, “It worries me that you would take him away. And I fear the wolf may eat him while you are careless of him.”"
+    },
+    {
+      "osisId": "S012.12.14",
+      "chapter": 12,
+      "number": 14,
+      "original": "قَالُوا۟ لَىِٕنۡ أَكَلَهُ ٱلذِّئۡبُ وَنَحۡنُ عُصۡبَةٌ إِنَّآ إِذًۭا لَّخَٰسِرُونَ",
+      "omittedInBase": false,
+      "translation": "They said, “If the wolf ate him, and we are many, we would be good for nothing.”"
+    },
+    {
+      "osisId": "S012.12.15",
+      "chapter": 12,
+      "number": 15,
+      "original": "فَلَمَّا ذَهَبُوا۟ بِهِۦ وَأَجۡمَعُوٓا۟ أَن يَجۡعَلُوهُ فِی غَيَٰبَتِ ٱلۡجُبِّۚ وَأَوۡحَيۡنَآ إِلَيۡهِ لَتُنَبِّئَنَّهُم بِأَمۡرِهِمۡ هَٰذَا وَهُمۡ لَا يَشۡعُرُونَ",
+      "omittedInBase": false,
+      "translation": "So they went away with him, and agreed to put him at the bottom of the well. And We inspired him, “You will inform them of this deed of theirs when they are unaware.”"
+    },
+    {
+      "osisId": "S012.12.16",
+      "chapter": 12,
+      "number": 16,
+      "original": "وَجَآءُوٓ أَبَاهُمۡ عِشَآءًۭ يَبۡكُونَ",
+      "omittedInBase": false,
+      "translation": "And they came to their father in the evening weeping."
+    },
+    {
+      "osisId": "S012.12.17",
+      "chapter": 12,
+      "number": 17,
+      "original": "قَالُوا۟ يَٰٓأَبَانَآ إِنَّا ذَهَبۡنَا نَسۡتَبِقُ وَتَرَكۡنَا يُوسُفَ عِندَ مَتَٰعِنَا فَأَكَلَهُ ٱلذِّئۡبُۖ وَمَآ أَنتَ بِمُؤۡمِنٍۢ لَّنَا وَلَوۡ كُنَّا صَٰدِقِينَ",
+      "omittedInBase": false,
+      "translation": "They said, “O father, we went off racing one another, and left Joseph by our belongings; and the wolf ate him. But you will not believe us, even though we are being truthful.”"
+    },
+    {
+      "osisId": "S012.12.18",
+      "chapter": 12,
+      "number": 18,
+      "original": "وَجَآءُو عَلَىٰ قَمِيصِهِۦ بِدَمٍۢ كَذِبٍۢۚ قَالَ بَلۡ سَوَّلَتۡ لَكُمۡ أَنفُسُكُمۡ أَمۡرًۭاۖ فَصَبۡرٌۭ جَمِيلٌۭۖ وَٱللَّهُ ٱلۡمُسۡتَعَانُ عَلَىٰ مَا تَصِفُونَ",
+      "omittedInBase": false,
+      "translation": "And they brought his shirt, with fake blood on it. He said, “Your souls enticed you to do something. But patience is beautiful, and Allah is my Help against what you describe.”"
+    },
+    {
+      "osisId": "S012.12.19",
+      "chapter": 12,
+      "number": 19,
+      "original": "وَجَآءَتۡ سَيَّارَةٌۭ فَأَرۡسَلُوا۟ وَارِدَهُمۡ فَأَدۡلَىٰ دَلۡوَهُۥۖ قَالَ يَٰبُشۡرَىٰ هَٰذَا غُلَٰمٌۭۚ وَأَسَرُّوهُ بِضَٰعَةًۭۖ وَٱللَّهُ عَلِيمٌۢ بِمَا يَعۡمَلُونَ",
+      "omittedInBase": false,
+      "translation": "A caravan passed by, and they sent their water-carrier. He lowered his bucket, and said, “Good news. Here is a boy.” And they hid him as merchandise. But Allah was aware of what they did."
+    },
+    {
+      "osisId": "S012.12.20",
+      "chapter": 12,
+      "number": 20,
+      "original": "وَشَرَوۡهُ بِثَمَنٍۭ بَخۡسٍۢ دَرَٰهِمَ مَعۡدُودَةٍۢ وَكَانُوا۟ فِيهِ مِنَ ٱلزَّٰهِدِينَ",
+      "omittedInBase": false,
+      "translation": "And they sold him for a cheap price—a few coins—they considered him to be of little value."
+    },
+    {
+      "osisId": "S012.12.21",
+      "chapter": 12,
+      "number": 21,
+      "original": "وَقَالَ ٱلَّذِی ٱشۡتَرَىٰهُ مِن مِّصۡرَ لِٱمۡرَأَتِهِۦٓ أَكۡرِمِی مَثۡوَىٰهُ عَسَىٰۤ أَن يَنفَعَنَآ أَوۡ نَتَّخِذَهُۥ وَلَدًۭاۚ وَكَذَٰلِكَ مَكَّنَّا لِيُوسُفَ فِی ٱلۡأَرۡضِ وَلِنُعَلِّمَهُۥ مِن تَأۡوِيلِ ٱلۡأَحَادِيثِۚ وَٱللَّهُ غَالِبٌ عَلَىٰۤ أَمۡرِهِۦ وَلَٰكِنَّ أَكۡثَرَ ٱلنَّاسِ لَا يَعۡلَمُونَ",
+      "omittedInBase": false,
+      "translation": "The Egyptian who bought him said to his wife, “Take good care of him; he may be useful to us, or we may adopt him as a son.” We thus established Joseph in the land, to teach him the interpretation of events. Allah has control over His affairs, but most people do not know."
+    },
+    {
+      "osisId": "S012.12.22",
+      "chapter": 12,
+      "number": 22,
+      "original": "وَلَمَّا بَلَغَ أَشُدَّهُۥٓ ءَاتَيۡنَٰهُ حُكۡمًۭا وَعِلۡمًۭاۚ وَكَذَٰلِكَ نَجۡزِی ٱلۡمُحۡسِنِينَ",
+      "omittedInBase": false,
+      "translation": "When he reached his maturity, We gave him wisdom and knowledge. We thus reward the righteous."
+    },
+    {
+      "osisId": "S012.12.23",
+      "chapter": 12,
+      "number": 23,
+      "original": "وَرَٰوَدَتۡهُ ٱلَّتِی هُوَ فِی بَيۡتِهَا عَن نَّفۡسِهِۦ وَغَلَّقَتِ ٱلۡأَبۡوَٰبَ وَقَالَتۡ هَيۡتَ لَكَۚ قَالَ مَعَاذَ ٱللَّهِ إِنَّهُۥ رَبِّیٓ أَحۡسَنَ مَثۡوَاىَۖ إِنَّهُۥ لَا يُفۡلِحُ ٱلظَّٰلِمُونَ",
+      "omittedInBase": false,
+      "translation": "She in whose house he was living tried to seduce him. She shut the doors, and said, “I am yours.” He said, “Allah forbid! He is my Lord. He has given me a good home. Sinners never succeed.”"
+    },
+    {
+      "osisId": "S012.12.24",
+      "chapter": 12,
+      "number": 24,
+      "original": "وَلَقَدۡ هَمَّتۡ بِهِۦۖ وَهَمَّ بِهَا لَوۡلَآ أَن رَّءَا بُرۡهَٰنَ رَبِّهِۦۚ كَذَٰلِكَ لِنَصۡرِفَ عَنۡهُ ٱلسُّوٓءَ وَٱلۡفَحۡشَآءَۚ إِنَّهُۥ مِنۡ عِبَادِنَا ٱلۡمُخۡلَصِينَ",
+      "omittedInBase": false,
+      "translation": "She desired him, and he desired her, had he not seen the proof of his Lord. It was thus that We diverted evil and indecency away from him. He was one of Our loyal servants."
+    },
+    {
+      "osisId": "S012.12.25",
+      "chapter": 12,
+      "number": 25,
+      "original": "وَٱسۡتَبَقَا ٱلۡبَابَ وَقَدَّتۡ قَمِيصَهُۥ مِن دُبُرٍۢ وَأَلۡفَيَا سَيِّدَهَا لَدَا ٱلۡبَابِۚ قَالَتۡ مَا جَزَآءُ مَنۡ أَرَادَ بِأَهۡلِكَ سُوٓءًا إِلَّآ أَن يُسۡجَنَ أَوۡ عَذَابٌ أَلِيمٌۭ",
+      "omittedInBase": false,
+      "translation": "As they raced towards the door, she tore his shirt from behind. At the door, they ran into her husband. She said, “What is the penalty for him who desired to dishonor your wife, except imprisonment or a painful punishment?”"
+    },
+    {
+      "osisId": "S012.12.26",
+      "chapter": 12,
+      "number": 26,
+      "original": "قَالَ هِیَ رَٰوَدَتۡنِی عَن نَّفۡسِیۖ وَشَهِدَ شَاهِدٌۭ مِّنۡ أَهۡلِهَآ إِن كَانَ قَمِيصُهُۥ قُدَّ مِن قُبُلٍۢ فَصَدَقَتۡ وَهُوَ مِنَ ٱلۡكَٰذِبِينَ",
+      "omittedInBase": false,
+      "translation": "He said, “It was she who tried to seduce me.” A witness from her household suggested: “If his shirt is torn from the front: then she has told the truth, and he is the liar."
+    },
+    {
+      "osisId": "S012.12.27",
+      "chapter": 12,
+      "number": 27,
+      "original": "وَإِن كَانَ قَمِيصُهُۥ قُدَّ مِن دُبُرٍۢ فَكَذَبَتۡ وَهُوَ مِنَ ٱلصَّٰدِقِينَ",
+      "omittedInBase": false,
+      "translation": "But if his shirt is torn from the back: then she has lied, and he is the truthful.”"
+    },
+    {
+      "osisId": "S012.12.28",
+      "chapter": 12,
+      "number": 28,
+      "original": "فَلَمَّا رَءَا قَمِيصَهُۥ قُدَّ مِن دُبُرٍۢ قَالَ إِنَّهُۥ مِن كَيۡدِكُنَّۖ إِنَّ كَيۡدَكُنَّ عَظِيمٌۭ",
+      "omittedInBase": false,
+      "translation": "And when he saw that his shirt was torn from the back, he said, “This is a woman’s scheme. Your scheming is serious indeed.”"
+    },
+    {
+      "osisId": "S012.12.29",
+      "chapter": 12,
+      "number": 29,
+      "original": "يُوسُفُ أَعۡرِضۡ عَنۡ هَٰذَاۚ وَٱسۡتَغۡفِرِی لِذَنۢبِكِۖ إِنَّكِ كُنتِ مِنَ ٱلۡخَاطِـِٔينَ",
+      "omittedInBase": false,
+      "translation": "“Joseph, turn away from this. And you, woman, ask forgiveness for your sin; you are indeed in the wrong.”"
+    },
+    {
+      "osisId": "S012.12.30",
+      "chapter": 12,
+      "number": 30,
+      "original": "وَقَالَ نِسۡوَةٌۭ فِی ٱلۡمَدِينَةِ ٱمۡرَأَتُ ٱلۡعَزِيزِ تُرَٰوِدُ فَتَىٰهَا عَن نَّفۡسِهِۦۖ قَدۡ شَغَفَهَا حُبًّاۖ إِنَّا لَنَرَىٰهَا فِی ضَلَٰلٍۢ مُّبِينٍۢ",
+      "omittedInBase": false,
+      "translation": "Some ladies in the city said, “The governor’s wife is trying to seduce her servant. She is deeply in love with him. We see she has gone astray.”"
+    },
+    {
+      "osisId": "S012.12.31",
+      "chapter": 12,
+      "number": 31,
+      "original": "فَلَمَّا سَمِعَتۡ بِمَكۡرِهِنَّ أَرۡسَلَتۡ إِلَيۡهِنَّ وَأَعۡتَدَتۡ لَهُنَّ مُتَّكَـًۭٔا وَءَاتَتۡ كُلَّ وَٰحِدَةٍۢ مِّنۡهُنَّ سِكِّينًۭا وَقَالَتِ ٱخۡرُجۡ عَلَيۡهِنَّ فَلَمَّا رَأَيۡنَهُۥٓ أَكۡبَرۡنَهُۥ وَقَطَّعۡنَ أَيۡدِيَهُنَّ وَقُلۡنَ حَٰشَ لِلَّهِ مَا هَٰذَا بَشَرًا إِنۡ هَٰذَآ إِلَّا مَلَكٌۭ كَرِيمٌۭ",
+      "omittedInBase": false,
+      "translation": "And when she heard of their gossip, she invited them, and prepared for them a banquet, and she gave each one of them a knife. She said, “Come out before them.” And when they saw him, they marveled at him, and cut their hands. They said, “Good Allah, this is not a human, this must be a precious angel.”"
+    },
+    {
+      "osisId": "S012.12.32",
+      "chapter": 12,
+      "number": 32,
+      "original": "قَالَتۡ فَذَٰلِكُنَّ ٱلَّذِی لُمۡتُنَّنِی فِيهِۖ وَلَقَدۡ رَٰوَدتُّهُۥ عَن نَّفۡسِهِۦ فَٱسۡتَعۡصَمَۖ وَلَىِٕن لَّمۡ يَفۡعَلۡ مَآ ءَامُرُهُۥ لَيُسۡجَنَنَّ وَلَيَكُونًۭا مِّنَ ٱلصَّٰغِرِينَ",
+      "omittedInBase": false,
+      "translation": "She said, “Here he is, the one you blamed me for. I did try to seduce him, but he resisted. But if he does not do what I tell him to do, he will be imprisoned, and will be one of the despised.”"
+    },
+    {
+      "osisId": "S012.12.33",
+      "chapter": 12,
+      "number": 33,
+      "original": "قَالَ رَبِّ ٱلسِّجۡنُ أَحَبُّ إِلَىَّ مِمَّا يَدۡعُونَنِیٓ إِلَيۡهِۖ وَإِلَّا تَصۡرِفۡ عَنِّی كَيۡدَهُنَّ أَصۡبُ إِلَيۡهِنَّ وَأَكُن مِّنَ ٱلۡجَٰهِلِينَ",
+      "omittedInBase": false,
+      "translation": "He said, “My Lord, prison is more desirable to me than what they call me to. Unless You turn their scheming away from me, I may yield to them, and become one of the ignorant.”"
+    },
+    {
+      "osisId": "S012.12.34",
+      "chapter": 12,
+      "number": 34,
+      "original": "فَٱسۡتَجَابَ لَهُۥ رَبُّهُۥ فَصَرَفَ عَنۡهُ كَيۡدَهُنَّۚ إِنَّهُۥ هُوَ ٱلسَّمِيعُ ٱلۡعَلِيمُ",
+      "omittedInBase": false,
+      "translation": "Thereupon his Lord answered him, and diverted their scheming away from him. He is the Hearer, the Knower."
+    },
+    {
+      "osisId": "S012.12.35",
+      "chapter": 12,
+      "number": 35,
+      "original": "ثُمَّ بَدَا لَهُم مِّنۢ بَعۡدِ مَا رَأَوُا۟ ٱلۡٴَايَٰتِ لَيَسۡجُنُنَّهُۥ حَتَّىٰ حِينٍۢ",
+      "omittedInBase": false,
+      "translation": "Then it occurred to them, after they had seen the signs, to imprison him for a while."
+    },
+    {
+      "osisId": "S012.12.36",
+      "chapter": 12,
+      "number": 36,
+      "original": "وَدَخَلَ مَعَهُ ٱلسِّجۡنَ فَتَيَانِۖ قَالَ أَحَدُهُمَآ إِنِّیٓ أَرَىٰنِیٓ أَعۡصِرُ خَمۡرًۭاۖ وَقَالَ ٱلۡٴَاخَرُ إِنِّیٓ أَرَىٰنِیٓ أَحۡمِلُ فَوۡقَ رَأۡسِی خُبۡزًۭا تَأۡكُلُ ٱلطَّيۡرُ مِنۡهُۖ نَبِّئۡنَا بِتَأۡوِيلِهِۦٓۖ إِنَّا نَرَىٰكَ مِنَ ٱلۡمُحۡسِنِينَ",
+      "omittedInBase": false,
+      "translation": "Two youth entered the prison with him. One of them said, “I see myself pressing wine.” The other said, “I see myself carrying bread on my head, from which the birds are eating. Tell us their interpretation—we see that you are one of the righteous.”"
+    },
+    {
+      "osisId": "S012.12.37",
+      "chapter": 12,
+      "number": 37,
+      "original": "قَالَ لَا يَأۡتِيكُمَا طَعَامٌۭ تُرۡزَقَانِهِۦٓ إِلَّا نَبَّأۡتُكُمَا بِتَأۡوِيلِهِۦ قَبۡلَ أَن يَأۡتِيَكُمَاۚ ذَٰلِكُمَا مِمَّا عَلَّمَنِی رَبِّیٓۚ إِنِّی تَرَكۡتُ مِلَّةَ قَوۡمٍۢ لَّا يُؤۡمِنُونَ بِٱللَّهِ وَهُم بِٱلۡٴَاخِرَةِ هُمۡ كَٰفِرُونَ",
+      "omittedInBase": false,
+      "translation": "He said, “No food is served to you, but I have informed you about it before you have received it. That is some of what my Lord has taught me. I have forsaken the tradition of people who do not believe in Allah; and regarding the Hereafter, they are deniers.”"
+    },
+    {
+      "osisId": "S012.12.38",
+      "chapter": 12,
+      "number": 38,
+      "original": "وَٱتَّبَعۡتُ مِلَّةَ ءَابَآءِیٓ إِبۡرَٰهِيمَ وَإِسۡحَٰقَ وَيَعۡقُوبَۚ مَا كَانَ لَنَآ أَن نُّشۡرِكَ بِٱللَّهِ مِن شَىۡءٍۢۚ ذَٰلِكَ مِن فَضۡلِ ٱللَّهِ عَلَيۡنَا وَعَلَى ٱلنَّاسِ وَلَٰكِنَّ أَكۡثَرَ ٱلنَّاسِ لَا يَشۡكُرُونَ",
+      "omittedInBase": false,
+      "translation": "“And I have followed the faith of my forefathers, Abraham, and Isaac, and Jacob. It is not for us to associate anything with Allah. This is by virtue of Allah’s grace upon us and upon the people, but most people do not give thanks."
+    },
+    {
+      "osisId": "S012.12.39",
+      "chapter": 12,
+      "number": 39,
+      "original": "يَٰصَىٰحِبَىِ ٱلسِّجۡنِ ءَأَرۡبَابٌۭ مُّتَفَرِّقُونَ خَيۡرٌ أَمِ ٱللَّهُ ٱلۡوَٰحِدُ ٱلۡقَهَّارُ",
+      "omittedInBase": false,
+      "translation": "O my fellow inmates, are diverse lords better, or Allah, the One, the Supreme?"
+    },
+    {
+      "osisId": "S012.12.40",
+      "chapter": 12,
+      "number": 40,
+      "original": "مَا تَعۡبُدُونَ مِن دُونِهِۦٓ إِلَّآ أَسۡمَآءًۭ سَمَّيۡتُمُوهَآ أَنتُمۡ وَءَابَآؤُكُم مَّآ أَنزَلَ ٱللَّهُ بِهَا مِن سُلۡطَٰنٍۚ إِنِ ٱلۡحُكۡمُ إِلَّا لِلَّهِۚ أَمَرَ أَلَّا تَعۡبُدُوٓا۟ إِلَّآ إِيَّاهُۚ ذَٰلِكَ ٱلدِّينُ ٱلۡقَيِّمُ وَلَٰكِنَّ أَكۡثَرَ ٱلنَّاسِ لَا يَعۡلَمُونَ",
+      "omittedInBase": false,
+      "translation": "You do not worship, besides Him, except names you have named, you and your ancestors, for which Allah has sent down no authority. Judgment belongs to none but Allah. He has commanded that you worship none but Him. This is the right religion, but most people do not know."
+    },
+    {
+      "osisId": "S012.12.41",
+      "chapter": 12,
+      "number": 41,
+      "original": "يَٰصَىٰحِبَىِ ٱلسِّجۡنِ أَمَّآ أَحَدُكُمَا فَيَسۡقِی رَبَّهُۥ خَمۡرًۭاۖ وَأَمَّا ٱلۡٴَاخَرُ فَيُصۡلَبُ فَتَأۡكُلُ ٱلطَّيۡرُ مِن رَّأۡسِهِۦۚ قُضِیَ ٱلۡأَمۡرُ ٱلَّذِی فِيهِ تَسۡتَفۡتِيَانِ",
+      "omittedInBase": false,
+      "translation": "O my fellow inmates! One of you will serve his master wine; while the other will be crucified, and the birds will eat from his head. Thus the matter you are inquiring about is settled.”"
+    },
+    {
+      "osisId": "S012.12.42",
+      "chapter": 12,
+      "number": 42,
+      "original": "وَقَالَ لِلَّذِی ظَنَّ أَنَّهُۥ نَاجٍۢ مِّنۡهُمَا ٱذۡكُرۡنِی عِندَ رَبِّكَ فَأَنسَىٰهُ ٱلشَّيۡطَٰنُ ذِكۡرَ رَبِّهِۦ فَلَبِثَ فِی ٱلسِّجۡنِ بِضۡعَ سِنِينَ",
+      "omittedInBase": false,
+      "translation": "And he said to the one he thought would be released, “Mention me to your master.” But Satan caused him to forget mentioning him to his master, so he remained in prison for several years."
+    },
+    {
+      "osisId": "S012.12.43",
+      "chapter": 12,
+      "number": 43,
+      "original": "وَقَالَ ٱلۡمَلِكُ إِنِّیٓ أَرَىٰ سَبۡعَ بَقَرَٰتٍۢ سِمَانٍۢ يَأۡكُلُهُنَّ سَبۡعٌ عِجَافٌۭ وَسَبۡعَ سُنۢبُلَٰتٍ خُضۡرٍۢ وَأُخَرَ يَابِسَٰتٍۢۖ يَٰٓأَيُّهَا ٱلۡمَلَأُ أَفۡتُونِی فِی رُءۡيَٰىَ إِن كُنتُمۡ لِلرُّءۡيَا تَعۡبُرُونَ",
+      "omittedInBase": false,
+      "translation": "The king said, “I see seven fat cows being eaten by seven lean ones, and seven green spikes, and others dried up. O elders, explain to me my vision, if you are able to interpret visions.”"
+    },
+    {
+      "osisId": "S012.12.44",
+      "chapter": 12,
+      "number": 44,
+      "original": "قَالُوٓا۟ أَضۡغَٰثُ أَحۡلَٰمٍۢۖ وَمَا نَحۡنُ بِتَأۡوِيلِ ٱلۡأَحۡلَٰمِ بِعَٰلِمِينَ",
+      "omittedInBase": false,
+      "translation": "They said, “Jumbles of dreams, and we know nothing of the interpretation of dreams.”"
+    },
+    {
+      "osisId": "S012.12.45",
+      "chapter": 12,
+      "number": 45,
+      "original": "وَقَالَ ٱلَّذِی نَجَا مِنۡهُمَا وَٱدَّكَرَ بَعۡدَ أُمَّةٍ أَنَا۠ أُنَبِّئُكُم بِتَأۡوِيلِهِۦ فَأَرۡسِلُونِ",
+      "omittedInBase": false,
+      "translation": "The one who was released said, having remembered after a time, “I will inform you of its interpretation, so send me out.”"
+    },
+    {
+      "osisId": "S012.12.46",
+      "chapter": 12,
+      "number": 46,
+      "original": "يُوسُفُ أَيُّهَا ٱلصِّدِّيقُ أَفۡتِنَا فِی سَبۡعِ بَقَرَٰتٍۢ سِمَانٍۢ يَأۡكُلُهُنَّ سَبۡعٌ عِجَافٌۭ وَسَبۡعِ سُنۢبُلَٰتٍ خُضۡرٍۢ وَأُخَرَ يَابِسَٰتٍۢ لَّعَلِّیٓ أَرۡجِعُ إِلَى ٱلنَّاسِ لَعَلَّهُمۡ يَعۡلَمُونَ",
+      "omittedInBase": false,
+      "translation": "“Joseph, O man of truth, inform us concerning seven fat cows being eaten by seven lean ones, and seven green spikes, and others dried up, so that I may return to the people, so that they may know.”"
+    },
+    {
+      "osisId": "S012.12.47",
+      "chapter": 12,
+      "number": 47,
+      "original": "قَالَ تَزۡرَعُونَ سَبۡعَ سِنِينَ دَأَبًۭا فَمَا حَصَدتُّمۡ فَذَرُوهُ فِی سُنۢبُلِهِۦٓ إِلَّا قَلِيلًۭا مِّمَّا تَأۡكُلُونَ",
+      "omittedInBase": false,
+      "translation": "He said, “You will farm for seven consecutive years. But whatever you harvest, leave it in its spikes, except for the little that you eat."
+    },
+    {
+      "osisId": "S012.12.48",
+      "chapter": 12,
+      "number": 48,
+      "original": "ثُمَّ يَأۡتِی مِنۢ بَعۡدِ ذَٰلِكَ سَبۡعٌۭ شِدَادٌۭ يَأۡكُلۡنَ مَا قَدَّمۡتُمۡ لَهُنَّ إِلَّا قَلِيلًۭا مِّمَّا تُحۡصِنُونَ",
+      "omittedInBase": false,
+      "translation": "Then after that will come seven difficult ones, which will consume what you have stored for them, except for the little that you have preserved."
+    },
+    {
+      "osisId": "S012.12.49",
+      "chapter": 12,
+      "number": 49,
+      "original": "ثُمَّ يَأۡتِی مِنۢ بَعۡدِ ذَٰلِكَ عَامٌۭ فِيهِ يُغَاثُ ٱلنَّاسُ وَفِيهِ يَعۡصِرُونَ",
+      "omittedInBase": false,
+      "translation": "Then after that will come a year that brings relief to the people, and during which they will press.”"
+    },
+    {
+      "osisId": "S012.12.50",
+      "chapter": 12,
+      "number": 50,
+      "original": "وَقَالَ ٱلۡمَلِكُ ٱئۡتُونِی بِهِۦۖ فَلَمَّا جَآءَهُ ٱلرَّسُولُ قَالَ ٱرۡجِعۡ إِلَىٰ رَبِّكَ فَسۡـَٔلۡهُ مَا بَالُ ٱلنِّسۡوَةِ ٱلَّٰتِی قَطَّعۡنَ أَيۡدِيَهُنَّۚ إِنَّ رَبِّی بِكَيۡدِهِنَّ عَلِيمٌۭ",
+      "omittedInBase": false,
+      "translation": "The king said, “Bring him to me.” And when the envoy came to him, he said, “Go back to your master, and ask him about the intentions of the women who cut their hands; my Lord is well aware of their schemes.”"
+    },
+    {
+      "osisId": "S012.12.51",
+      "chapter": 12,
+      "number": 51,
+      "original": "قَالَ مَا خَطۡبُكُنَّ إِذۡ رَٰوَدتُّنَّ يُوسُفَ عَن نَّفۡسِهِۦۖ قُلۡنَ حَٰشَ لِلَّهِ مَا عَلِمۡنَا عَلَيۡهِ مِن سُوٓءٍۢۚ قَالَتِ ٱمۡرَأَتُ ٱلۡعَزِيزِ ٱلۡـَٰٔنَ حَصۡحَصَ ٱلۡحَقُّ أَنَا۠ رَٰوَدتُّهُۥ عَن نَّفۡسِهِۦ وَإِنَّهُۥ لَمِنَ ٱلصَّٰدِقِينَ",
+      "omittedInBase": false,
+      "translation": "He said, “What was the matter with you, women, when you tried to seduce Joseph?” They said, “Allah forbid! We knew of no evil committed by him.” The governor’s wife then said, “Now the truth is out. It was I who tried to seduce him, and he is telling the truth.”"
+    },
+    {
+      "osisId": "S012.12.52",
+      "chapter": 12,
+      "number": 52,
+      "original": "ذَٰلِكَ لِيَعۡلَمَ أَنِّی لَمۡ أَخُنۡهُ بِٱلۡغَيۡبِ وَأَنَّ ٱللَّهَ لَا يَهۡدِی كَيۡدَ ٱلۡخَآئِنِينَ",
+      "omittedInBase": false,
+      "translation": "“This is that he may know that I did not betray him in secret, and that Allah does not guide the scheming of the betrayers.”"
+    },
+    {
+      "osisId": "S012.12.53",
+      "chapter": 12,
+      "number": 53,
+      "original": "وَمَآ أُبَرِّئُ نَفۡسِیٓۚ إِنَّ ٱلنَّفۡسَ لَأَمَّارَةٌۢ بِٱلسُّوٓءِ إِلَّا مَا رَحِمَ رَبِّیٓۚ إِنَّ رَبِّی غَفُورٌۭ رَّحِيمٌۭ",
+      "omittedInBase": false,
+      "translation": "“Yet I do not claim to be innocent. The soul commands evil, except those on whom my Lord has mercy. Truly my Lord is Forgiving and Merciful.”"
+    },
+    {
+      "osisId": "S012.12.54",
+      "chapter": 12,
+      "number": 54,
+      "original": "وَقَالَ ٱلۡمَلِكُ ٱئۡتُونِی بِهِۦٓ أَسۡتَخۡلِصۡهُ لِنَفۡسِیۖ فَلَمَّا كَلَّمَهُۥ قَالَ إِنَّكَ ٱلۡيَوۡمَ لَدَيۡنَا مَكِينٌ أَمِينٌۭ",
+      "omittedInBase": false,
+      "translation": "The king said, “Bring him to me, and I will reserve him for myself.” And when he spoke to him, he said, “This day you are with us established and secure.”"
+    },
+    {
+      "osisId": "S012.12.55",
+      "chapter": 12,
+      "number": 55,
+      "original": "قَالَ ٱجۡعَلۡنِی عَلَىٰ خَزَآىِٕنِ ٱلۡأَرۡضِۖ إِنِّی حَفِيظٌ عَلِيمٌۭ",
+      "omittedInBase": false,
+      "translation": "He said, “Put me in charge of the storehouses of the land; I am honest and knowledgeable.”"
+    },
+    {
+      "osisId": "S012.12.56",
+      "chapter": 12,
+      "number": 56,
+      "original": "وَكَذَٰلِكَ مَكَّنَّا لِيُوسُفَ فِی ٱلۡأَرۡضِ يَتَبَوَّأُ مِنۡهَا حَيۡثُ يَشَآءُۚ نُصِيبُ بِرَحۡمَتِنَا مَن نَّشَآءُۖ وَلَا نُضِيعُ أَجۡرَ ٱلۡمُحۡسِنِينَ",
+      "omittedInBase": false,
+      "translation": "And thus We established Joseph in the land, to live therein wherever he wished. We touch with Our mercy whomever We will, and We never waste the reward of the righteous."
+    },
+    {
+      "osisId": "S012.12.57",
+      "chapter": 12,
+      "number": 57,
+      "original": "وَلَأَجۡرُ ٱلۡٴَاخِرَةِ خَيۡرٌۭ لِّلَّذِينَ ءَامَنُوا۟ وَكَانُوا۟ يَتَّقُونَ",
+      "omittedInBase": false,
+      "translation": "But the reward of the Hereafter is better for those who believe and observed piety."
+    },
+    {
+      "osisId": "S012.12.58",
+      "chapter": 12,
+      "number": 58,
+      "original": "وَجَآءَ إِخۡوَةُ يُوسُفَ فَدَخَلُوا۟ عَلَيۡهِ فَعَرَفَهُمۡ وَهُمۡ لَهُۥ مُنكِرُونَ",
+      "omittedInBase": false,
+      "translation": "And Joseph’s brothers came, and entered into his presence. He recognized them, but they did not recognize him."
+    },
+    {
+      "osisId": "S012.12.59",
+      "chapter": 12,
+      "number": 59,
+      "original": "وَلَمَّا جَهَّزَهُم بِجَهَازِهِمۡ قَالَ ٱئۡتُونِی بِأَخٍۢ لَّكُم مِّنۡ أَبِيكُمۡۚ أَلَا تَرَوۡنَ أَنِّیٓ أُوفِی ٱلۡكَيۡلَ وَأَنَا۠ خَيۡرُ ٱلۡمُنزِلِينَ",
+      "omittedInBase": false,
+      "translation": "When he provided them with their provisions, he said, “Bring me a brother of yours from your father. Do you not see that I fill up the measure, and I am the best of hosts?”"
+    },
+    {
+      "osisId": "S012.12.60",
+      "chapter": 12,
+      "number": 60,
+      "original": "فَإِن لَّمۡ تَأۡتُونِی بِهِۦ فَلَا كَيۡلَ لَكُمۡ عِندِی وَلَا تَقۡرَبُونِ",
+      "omittedInBase": false,
+      "translation": "“But if you do not bring him to me, you will have no measure from me, and you will not come near me.”"
+    },
+    {
+      "osisId": "S012.12.61",
+      "chapter": 12,
+      "number": 61,
+      "original": "قَالُوا۟ سَنُرَٰوِدُ عَنۡهُ أَبَاهُ وَإِنَّا لَفَٰعِلُونَ",
+      "omittedInBase": false,
+      "translation": "They said, “We will solicit him from his father. We will surely do.”"
+    },
+    {
+      "osisId": "S012.12.62",
+      "chapter": 12,
+      "number": 62,
+      "original": "وَقَالَ لِفِتۡيَٰنِهِ ٱجۡعَلُوا۟ بِضَٰعَتَهُمۡ فِی رِحَالِهِمۡ لَعَلَّهُمۡ يَعۡرِفُونَهَآ إِذَا ٱنقَلَبُوٓا۟ إِلَىٰۤ أَهۡلِهِمۡ لَعَلَّهُمۡ يَرۡجِعُونَ",
+      "omittedInBase": false,
+      "translation": "He said to his servants, “Put their goods in their saddlebags; perhaps they will recognize them when they return to their families, and maybe they will come back.”"
+    },
+    {
+      "osisId": "S012.12.63",
+      "chapter": 12,
+      "number": 63,
+      "original": "فَلَمَّا رَجَعُوٓا۟ إِلَىٰۤ أَبِيهِمۡ قَالُوا۟ يَٰٓأَبَانَا مُنِعَ مِنَّا ٱلۡكَيۡلُ فَأَرۡسِلۡ مَعَنَآ أَخَانَا نَكۡتَلۡ وَإِنَّا لَهُۥ لَحَٰفِظُونَ",
+      "omittedInBase": false,
+      "translation": "When they returned to their father, they said, “O father, we were denied measure, but send our brother with us, and we will obtain measure. We will take care of him.”"
+    },
+    {
+      "osisId": "S012.12.64",
+      "chapter": 12,
+      "number": 64,
+      "original": "قَالَ هَلۡ ءَامَنُكُمۡ عَلَيۡهِ إِلَّا كَمَآ أَمِنتُكُمۡ عَلَىٰۤ أَخِيهِ مِن قَبۡلُۖ فَٱللَّهُ خَيۡرٌ حَٰفِظًۭاۖ وَهُوَ أَرۡحَمُ ٱلرَّٰحِمِينَ",
+      "omittedInBase": false,
+      "translation": "He said, “Shall I trust you with him, as I trusted you with his brother before? Allah is the Best Guardian, and He is the Most Merciful of the merciful.”"
+    },
+    {
+      "osisId": "S012.12.65",
+      "chapter": 12,
+      "number": 65,
+      "original": "وَلَمَّا فَتَحُوا۟ مَتَٰعَهُمۡ وَجَدُوا۟ بِضَٰعَتَهُمۡ رُدَّتۡ إِلَيۡهِمۡۖ قَالُوا۟ يَٰٓأَبَانَا مَا نَبۡغِیۖ هَٰذِهِۦ بِضَٰعَتُنَا رُدَّتۡ إِلَيۡنَاۖ وَنَمِيرُ أَهۡلَنَا وَنَحۡفَظُ أَخَانَا وَنَزۡدَادُ كَيۡلَ بَعِيرٍۢۖ ذَٰلِكَ كَيۡلٌۭ يَسِيرٌۭ",
+      "omittedInBase": false,
+      "translation": "And when they opened their baggage, they found that their goods were returned to them. They said, “Father, what more do we want? Here are our goods, returned to us. We will provide for our family, and protect our brother, and have an additional camel-load. This is easy commerce.”"
+    },
+    {
+      "osisId": "S012.12.66",
+      "chapter": 12,
+      "number": 66,
+      "original": "قَالَ لَنۡ أُرۡسِلَهُۥ مَعَكُمۡ حَتَّىٰ تُؤۡتُونِ مَوۡثِقًۭا مِّنَ ٱللَّهِ لَتَأۡتُنَّنِی بِهِۦٓ إِلَّآ أَن يُحَاطَ بِكُمۡۖ فَلَمَّآ ءَاتَوۡهُ مَوۡثِقَهُمۡ قَالَ ٱللَّهُ عَلَىٰ مَا نَقُولُ وَكِيلٌۭ",
+      "omittedInBase": false,
+      "translation": "He said, “I will not send him with you, unless you give me a pledge before Allah that you will bring him back to me, unless you get trapped.” And when they gave him their pledge, he said, “Allah is witness to what we say.”"
+    },
+    {
+      "osisId": "S012.12.67",
+      "chapter": 12,
+      "number": 67,
+      "original": "وَقَالَ يَٰبَنِیَّ لَا تَدۡخُلُوا۟ مِنۢ بَابٍۢ وَٰحِدٍۢ وَٱدۡخُلُوا۟ مِنۡ أَبۡوَٰبٍۢ مُّتَفَرِّقَةٍۢۖ وَمَآ أُغۡنِی عَنكُم مِّنَ ٱللَّهِ مِن شَىۡءٍۖ إِنِ ٱلۡحُكۡمُ إِلَّا لِلَّهِۖ عَلَيۡهِ تَوَكَّلۡتُۖ وَعَلَيۡهِ فَلۡيَتَوَكَّلِ ٱلۡمُتَوَكِّلُونَ",
+      "omittedInBase": false,
+      "translation": "And he said, “O my sons, do not enter by one gate, but enter by different gates. I cannot avail you anything against Allah. The decision rests only with Allah. On Him I rely, and on Him let the reliant rely.”"
+    },
+    {
+      "osisId": "S012.12.68",
+      "chapter": 12,
+      "number": 68,
+      "original": "وَلَمَّا دَخَلُوا۟ مِنۡ حَيۡثُ أَمَرَهُمۡ أَبُوهُم مَّا كَانَ يُغۡنِی عَنۡهُم مِّنَ ٱللَّهِ مِن شَىۡءٍۖ إِلَّا حَاجَةًۭ فِی نَفۡسِ يَعۡقُوبَ قَضَىٰهَاۚ وَإِنَّهُۥ لَذُو عِلۡمٍۢ لِّمَا عَلَّمۡنَٰهُ وَلَٰكِنَّ أَكۡثَرَ ٱلنَّاسِ لَا يَعۡلَمُونَ",
+      "omittedInBase": false,
+      "translation": "And when they entered as their father had instructed them, it did not avail them anything against Allah; it was just a need in the soul of Jacob, which he carried out. He was a person of knowledge inasmuch as We had taught him, but most people do not know."
+    },
+    {
+      "osisId": "S012.12.69",
+      "chapter": 12,
+      "number": 69,
+      "original": "وَلَمَّا دَخَلُوا۟ عَلَىٰ يُوسُفَ ءَاوَىٰۤ إِلَيۡهِ أَخَاهُۖ قَالَ إِنِّیٓ أَنَا۠ أَخُوكَ فَلَا تَبۡتَئِسۡ بِمَا كَانُوا۟ يَعۡمَلُونَ",
+      "omittedInBase": false,
+      "translation": "And when they entered into the presence of Joseph, he embraced his brother, and said, “I am your brother; do not be saddened by what they used to do.”"
+    },
+    {
+      "osisId": "S012.12.70",
+      "chapter": 12,
+      "number": 70,
+      "original": "فَلَمَّا جَهَّزَهُم بِجَهَازِهِمۡ جَعَلَ ٱلسِّقَايَةَ فِی رَحۡلِ أَخِيهِ ثُمَّ أَذَّنَ مُؤَذِّنٌ أَيَّتُهَا ٱلۡعِيرُ إِنَّكُمۡ لَسَٰرِقُونَ",
+      "omittedInBase": false,
+      "translation": "Then, when he provided them with their provisions, he placed the drinking-cup in his brother’s saddlebag. Then an announcer called out, “O people of the caravan, you are thieves.”"
+    },
+    {
+      "osisId": "S012.12.71",
+      "chapter": 12,
+      "number": 71,
+      "original": "قَالُوا۟ وَأَقۡبَلُوا۟ عَلَيۡهِم مَّاذَا تَفۡقِدُونَ",
+      "omittedInBase": false,
+      "translation": "They said, as they came towards them, “What are you missing?”"
+    },
+    {
+      "osisId": "S012.12.72",
+      "chapter": 12,
+      "number": 72,
+      "original": "قَالُوا۟ نَفۡقِدُ صُوَاعَ ٱلۡمَلِكِ وَلِمَن جَآءَ بِهِۦ حِمۡلُ بَعِيرٍۢ وَأَنَا۠ بِهِۦ زَعِيمٌۭ",
+      "omittedInBase": false,
+      "translation": "They said, “We are missing the king’s goblet. Whoever brings it will have a camel-load; and I personally guarantee it.”"
+    },
+    {
+      "osisId": "S012.12.73",
+      "chapter": 12,
+      "number": 73,
+      "original": "قَالُوا۟ تَٱللَّهِ لَقَدۡ عَلِمۡتُم مَّا جِئۡنَا لِنُفۡسِدَ فِی ٱلۡأَرۡضِ وَمَا كُنَّا سَٰرِقِينَ",
+      "omittedInBase": false,
+      "translation": "They said, “By Allah, you know we did not come to cause trouble in the land, and we are not thieves.”"
+    },
+    {
+      "osisId": "S012.12.74",
+      "chapter": 12,
+      "number": 74,
+      "original": "قَالُوا۟ فَمَا جَزَٰٓؤُهُۥٓ إِن كُنتُمۡ كَٰذِبِينَ",
+      "omittedInBase": false,
+      "translation": "They said, “What shall be his punishment, if you are lying?”"
+    },
+    {
+      "osisId": "S012.12.75",
+      "chapter": 12,
+      "number": 75,
+      "original": "قَالُوا۟ جَزَٰٓؤُهُۥ مَن وُجِدَ فِی رَحۡلِهِۦ فَهُوَ جَزَٰٓؤُهُۥۚ كَذَٰلِكَ نَجۡزِی ٱلظَّٰلِمِينَ",
+      "omittedInBase": false,
+      "translation": "They said, “His punishment, if it is found in his bag: he will belong to you. Thus we penalize the guilty.”"
+    },
+    {
+      "osisId": "S012.12.76",
+      "chapter": 12,
+      "number": 76,
+      "original": "فَبَدَأَ بِأَوۡعِيَتِهِمۡ قَبۡلَ وِعَآءِ أَخِيهِ ثُمَّ ٱسۡتَخۡرَجَهَا مِن وِعَآءِ أَخِيهِۚ كَذَٰلِكَ كِدۡنَا لِيُوسُفَۖ مَا كَانَ لِيَأۡخُذَ أَخَاهُ فِی دِينِ ٱلۡمَلِكِ إِلَّآ أَن يَشَآءَ ٱللَّهُۚ نَرۡفَعُ دَرَجَٰتٍۢ مَّن نَّشَآءُۗ وَفَوۡقَ كُلِّ ذِی عِلۡمٍ عَلِيمٌۭ",
+      "omittedInBase": false,
+      "translation": "So he began with their bags, before his brother’s bag. Then he pulled it out of his brother’s bag. Thus We devised a plan for Joseph; he could not have detained his brother under the king’s law, unless Allah so willed. We elevate by degrees whomever We will; and above every person of knowledge, there is one more learned."
+    },
+    {
+      "osisId": "S012.12.77",
+      "chapter": 12,
+      "number": 77,
+      "original": "قَالُوٓا۟ إِن يَسۡرِقۡ فَقَدۡ سَرَقَ أَخٌۭ لَّهُۥ مِن قَبۡلُۖ فَأَسَرَّهَا يُوسُفُ فِی نَفۡسِهِۦ وَلَمۡ يُبۡدِهَا لَهُمۡۚ قَالَ أَنتُمۡ شَرٌّۭ مَّكَانًۭاۖ وَٱللَّهُ أَعۡلَمُ بِمَا تَصِفُونَ",
+      "omittedInBase": false,
+      "translation": "They said, “If he has stolen, a brother of his has stolen before.” But Joseph kept it to himself, and did not reveal it to them. He said, “You are in a worse situation, and Allah is Aware of what you allege.”"
+    },
+    {
+      "osisId": "S012.12.78",
+      "chapter": 12,
+      "number": 78,
+      "original": "قَالُوا۟ يَٰٓأَيُّهَا ٱلۡعَزِيزُ إِنَّ لَهُۥٓ أَبًۭا شَيۡخًۭا كَبِيرًۭا فَخُذۡ أَحَدَنَا مَكَانَهُۥٓۖ إِنَّا نَرَىٰكَ مِنَ ٱلۡمُحۡسِنِينَ",
+      "omittedInBase": false,
+      "translation": "They said, “O noble prince, he has a father, a very old man, so take one of us in his place. We see that you are a good person.”"
+    },
+    {
+      "osisId": "S012.12.79",
+      "chapter": 12,
+      "number": 79,
+      "original": "قَالَ مَعَاذَ ٱللَّهِ أَن نَّأۡخُذَ إِلَّا مَن وَجَدۡنَا مَتَٰعَنَا عِندَهُۥٓ إِنَّآ إِذًۭا لَّظَٰلِمُونَ",
+      "omittedInBase": false,
+      "translation": "He said, “Allah forbid that we should arrest anyone except him in whose possession we found our property; for then we would be unjust.”"
+    },
+    {
+      "osisId": "S012.12.80",
+      "chapter": 12,
+      "number": 80,
+      "original": "فَلَمَّا ٱسۡتَيۡـَٔسُوا۟ مِنۡهُ خَلَصُوا۟ نَجِيًّۭاۖ قَالَ كَبِيرُهُمۡ أَلَمۡ تَعۡلَمُوٓا۟ أَنَّ أَبَاكُمۡ قَدۡ أَخَذَ عَلَيۡكُم مَّوۡثِقًۭا مِّنَ ٱللَّهِ وَمِن قَبۡلُ مَا فَرَّطتُمۡ فِی يُوسُفَۖ فَلَنۡ أَبۡرَحَ ٱلۡأَرۡضَ حَتَّىٰ يَأۡذَنَ لِیٓ أَبِیٓ أَوۡ يَحۡكُمَ ٱللَّهُ لِیۖ وَهُوَ خَيۡرُ ٱلۡحَٰكِمِينَ",
+      "omittedInBase": false,
+      "translation": "And when they despaired of him, they conferred privately. Their eldest said, “Don’t you know that your father received a pledge from you before Allah, and in the past you failed with regard to Joseph? I will not leave this land until my father permits me, or Allah decides for me; for He is the Best of deciders.”"
+    },
+    {
+      "osisId": "S012.12.81",
+      "chapter": 12,
+      "number": 81,
+      "original": "ٱرۡجِعُوٓا۟ إِلَىٰۤ أَبِيكُمۡ فَقُولُوا۟ يَٰٓأَبَانَآ إِنَّ ٱبۡنَكَ سَرَقَ وَمَا شَهِدۡنَآ إِلَّا بِمَا عَلِمۡنَا وَمَا كُنَّا لِلۡغَيۡبِ حَٰفِظِينَ",
+      "omittedInBase": false,
+      "translation": "“Go back to your father, and say, ‘Our father, your son has stolen. We testify only to what we know, and we could not have prevented the unforeseen.’”"
+    },
+    {
+      "osisId": "S012.12.82",
+      "chapter": 12,
+      "number": 82,
+      "original": "وَسۡـَٔلِ ٱلۡقَرۡيَةَ ٱلَّتِی كُنَّا فِيهَا وَٱلۡعِيرَ ٱلَّتِیٓ أَقۡبَلۡنَا فِيهَاۖ وَإِنَّا لَصَٰدِقُونَ",
+      "omittedInBase": false,
+      "translation": "“Ask the town where we were, and the caravan in which we came. We are being truthful.”"
+    },
+    {
+      "osisId": "S012.12.83",
+      "chapter": 12,
+      "number": 83,
+      "original": "قَالَ بَلۡ سَوَّلَتۡ لَكُمۡ أَنفُسُكُمۡ أَمۡرًۭاۖ فَصَبۡرٌۭ جَمِيلٌۖ عَسَى ٱللَّهُ أَن يَأۡتِيَنِی بِهِمۡ جَمِيعًاۚ إِنَّهُۥ هُوَ ٱلۡعَلِيمُ ٱلۡحَكِيمُ",
+      "omittedInBase": false,
+      "translation": "He said, “Rather, your souls have contrived something for you. Patience is a virtue. Perhaps Allah will bring them all back to me. He is the Knowing, the Wise.”"
+    },
+    {
+      "osisId": "S012.12.84",
+      "chapter": 12,
+      "number": 84,
+      "original": "وَتَوَلَّىٰ عَنۡهُمۡ وَقَالَ يَٰٓأَسَفَىٰ عَلَىٰ يُوسُفَ وَٱبۡيَضَّتۡ عَيۡنَاهُ مِنَ ٱلۡحُزۡنِ فَهُوَ كَظِيمٌۭ",
+      "omittedInBase": false,
+      "translation": "Then he turned away from them, and said, “O my bitterness for Joseph.” And his eyes turned white from sorrow, and he became depressed."
+    },
+    {
+      "osisId": "S012.12.85",
+      "chapter": 12,
+      "number": 85,
+      "original": "قَالُوا۟ تَٱللَّهِ تَفۡتَؤُا۟ تَذۡكُرُ يُوسُفَ حَتَّىٰ تَكُونَ حَرَضًا أَوۡ تَكُونَ مِنَ ٱلۡهَٰلِكِينَ",
+      "omittedInBase": false,
+      "translation": "They said, “By Allah, you will not stop remembering Joseph, until you have ruined your health, or you have passed away.”"
+    },
+    {
+      "osisId": "S012.12.86",
+      "chapter": 12,
+      "number": 86,
+      "original": "قَالَ إِنَّمَآ أَشۡكُوا۟ بَثِّی وَحُزۡنِیٓ إِلَى ٱللَّهِ وَأَعۡلَمُ مِنَ ٱللَّهِ مَا لَا تَعۡلَمُونَ",
+      "omittedInBase": false,
+      "translation": "He said, “I only complain of my grief and sorrow to Allah, and I know from Allah what you do not know.”"
+    },
+    {
+      "osisId": "S012.12.87",
+      "chapter": 12,
+      "number": 87,
+      "original": "يَٰبَنِیَّ ٱذۡهَبُوا۟ فَتَحَسَّسُوا۟ مِن يُوسُفَ وَأَخِيهِ وَلَا تَا۟يۡـَٔسُوا۟ مِن رَّوۡحِ ٱللَّهِۖ إِنَّهُۥ لَا يَا۟يۡـَٔسُ مِن رَّوۡحِ ٱللَّهِ إِلَّا ٱلۡقَوۡمُ ٱلۡكَٰفِرُونَ",
+      "omittedInBase": false,
+      "translation": "“O my sons, go and inquire about Joseph and his brother, and do not despair of Allah’s comfort. None despairs of Allah’s comfort except the disbelieving people.”"
+    },
+    {
+      "osisId": "S012.12.88",
+      "chapter": 12,
+      "number": 88,
+      "original": "فَلَمَّا دَخَلُوا۟ عَلَيۡهِ قَالُوا۟ يَٰٓأَيُّهَا ٱلۡعَزِيزُ مَسَّنَا وَأَهۡلَنَا ٱلضُّرُّ وَجِئۡنَا بِبِضَٰعَةٍۢ مُّزۡجَىٰةٍۢ فَأَوۡفِ لَنَا ٱلۡكَيۡلَ وَتَصَدَّقۡ عَلَيۡنَآۖ إِنَّ ٱللَّهَ يَجۡزِی ٱلۡمُتَصَدِّقِينَ",
+      "omittedInBase": false,
+      "translation": "Then, when they entered into his presence, they said, “Mighty governor, adversity has befallen us, and our family. We have brought scant merchandise. But give us full measure, and be charitable towards us—Allah rewards the charitable.”"
+    },
+    {
+      "osisId": "S012.12.89",
+      "chapter": 12,
+      "number": 89,
+      "original": "قَالَ هَلۡ عَلِمۡتُم مَّا فَعَلۡتُم بِيُوسُفَ وَأَخِيهِ إِذۡ أَنتُمۡ جَٰهِلُونَ",
+      "omittedInBase": false,
+      "translation": "He said, “Do you realize what you did with Joseph and his brother, in your ignorance?”"
+    },
+    {
+      "osisId": "S012.12.90",
+      "chapter": 12,
+      "number": 90,
+      "original": "قَالُوٓا۟ أَءِنَّكَ لَأَنتَ يُوسُفُۖ قَالَ أَنَا۠ يُوسُفُ وَهَٰذَآ أَخِىۖ قَدۡ مَنَّ ٱللَّهُ عَلَيۡنَآۖ إِنَّهُۥ مَن يَتَّقِ وَيَصۡبِرۡ فَإِنَّ ٱللَّهَ لَا يُضِيعُ أَجۡرَ ٱلۡمُحۡسِنِينَ",
+      "omittedInBase": false,
+      "translation": "They said, “Is that you, Joseph?” He said, “I am Joseph, and this is my brother. Allah has been gracious to us. He who practices piety and patience—Allah never fails to reward the righteous.”"
+    },
+    {
+      "osisId": "S012.12.91",
+      "chapter": 12,
+      "number": 91,
+      "original": "قَالُوا۟ تَٱللَّهِ لَقَدۡ ءَاثَرَكَ ٱللَّهُ عَلَيۡنَا وَإِن كُنَّا لَخَٰطِـِٔينَ",
+      "omittedInBase": false,
+      "translation": "They said, “By Allah, Allah has preferred you over us. We were definitely in the wrong.”"
+    },
+    {
+      "osisId": "S012.12.92",
+      "chapter": 12,
+      "number": 92,
+      "original": "قَالَ لَا تَثۡرِيبَ عَلَيۡكُمُ ٱلۡيَوۡمَۖ يَغۡفِرُ ٱللَّهُ لَكُمۡۖ وَهُوَ أَرۡحَمُ ٱلرَّٰحِمِينَ",
+      "omittedInBase": false,
+      "translation": "He said, “There is no blame upon you today. Allah will forgive you. He is the Most Merciful of the merciful.”"
+    },
+    {
+      "osisId": "S012.12.93",
+      "chapter": 12,
+      "number": 93,
+      "original": "ٱذۡهَبُوا۟ بِقَمِيصِی هَٰذَا فَأَلۡقُوهُ عَلَىٰ وَجۡهِ أَبِی يَأۡتِ بَصِيرًۭا وَأۡتُونِی بِأَهۡلِكُمۡ أَجۡمَعِينَ",
+      "omittedInBase": false,
+      "translation": "“Take this shirt of mine, and lay it over my father’s face, and he will recover his sight. And bring your whole family to me.”"
+    },
+    {
+      "osisId": "S012.12.94",
+      "chapter": 12,
+      "number": 94,
+      "original": "وَلَمَّا فَصَلَتِ ٱلۡعِيرُ قَالَ أَبُوهُمۡ إِنِّی لَأَجِدُ رِيحَ يُوسُفَۖ لَوۡلَآ أَن تُفَنِّدُونِ",
+      "omittedInBase": false,
+      "translation": "As the caravan set out, their father said, “I sense the presence of Joseph, though you may think I am senile.”"
+    },
+    {
+      "osisId": "S012.12.95",
+      "chapter": 12,
+      "number": 95,
+      "original": "قَالُوا۟ تَٱللَّهِ إِنَّكَ لَفِی ضَلَٰلِكَ ٱلۡقَدِيمِ",
+      "omittedInBase": false,
+      "translation": "They said, “By Allah, you are still in your old confusion.”"
+    },
+    {
+      "osisId": "S012.12.96",
+      "chapter": 12,
+      "number": 96,
+      "original": "فَلَمَّآ أَن جَآءَ ٱلۡبَشِيرُ أَلۡقَىٰهُ عَلَىٰ وَجۡهِهِۦ فَٱرۡتَدَّ بَصِيرًۭاۖ قَالَ أَلَمۡ أَقُل لَّكُمۡۖ إِنِّیٓ أَعۡلَمُ مِنَ ٱللَّهِ مَا لَا تَعۡلَمُونَ",
+      "omittedInBase": false,
+      "translation": "Then, when the bearer of good news arrived, he laid it over his face, and he regained his sight. He said, “Did I not say to you that I know from Allah what you do not know?”"
+    },
+    {
+      "osisId": "S012.12.97",
+      "chapter": 12,
+      "number": 97,
+      "original": "قَالُوا۟ يَٰٓأَبَانَا ٱسۡتَغۡفِرۡ لَنَا ذُنُوبَنَآ إِنَّا كُنَّا خَٰطِـِٔينَ",
+      "omittedInBase": false,
+      "translation": "They said, “Father, pray for the forgiveness of our sins; we were indeed at fault.”"
+    },
+    {
+      "osisId": "S012.12.98",
+      "chapter": 12,
+      "number": 98,
+      "original": "قَالَ سَوۡفَ أَسۡتَغۡفِرُ لَكُمۡ رَبِّیٓۖ إِنَّهُۥ هُوَ ٱلۡغَفُورُ ٱلرَّحِيمُ",
+      "omittedInBase": false,
+      "translation": "He said, “I will ask my Lord to forgive you. He is the Forgiver, the Most Merciful.”"
+    },
+    {
+      "osisId": "S012.12.99",
+      "chapter": 12,
+      "number": 99,
+      "original": "فَلَمَّا دَخَلُوا۟ عَلَىٰ يُوسُفَ ءَاوَىٰۤ إِلَيۡهِ أَبَوَيۡهِ وَقَالَ ٱدۡخُلُوا۟ مِصۡرَ إِن شَآءَ ٱللَّهُ ءَامِنِينَ",
+      "omittedInBase": false,
+      "translation": "Then, when they entered into the presence of Joseph, he embraced his parents, and said, “Enter Egypt, Allah willing, safe and secure.”"
+    },
+    {
+      "osisId": "S012.12.100",
+      "chapter": 12,
+      "number": 100,
+      "original": "وَرَفَعَ أَبَوَيۡهِ عَلَى ٱلۡعَرۡشِ وَخَرُّوا۟ لَهُۥ سُجَّدًۭاۖ وَقَالَ يَٰٓأَبَتِ هَٰذَا تَأۡوِيلُ رُءۡيَٰىَ مِن قَبۡلُ قَدۡ جَعَلَهَا رَبِّی حَقًّۭاۖ وَقَدۡ أَحۡسَنَ بِیٓ إِذۡ أَخۡرَجَنِی مِنَ ٱلسِّجۡنِ وَجَآءَ بِكُم مِّنَ ٱلۡبَدۡوِ مِنۢ بَعۡدِ أَن نَّزَغَ ٱلشَّيۡطَٰنُ بَيۡنِی وَبَيۡنَ إِخۡوَتِیٓۚ إِنَّ رَبِّی لَطِيفٌۭ لِّمَا يَشَآءُۚ إِنَّهُۥ هُوَ ٱلۡعَلِيمُ ٱلۡحَكِيمُ",
+      "omittedInBase": false,
+      "translation": "And he elevated his parents on the throne, and they fell prostrate before him. He said, “Father, this is the fulfillment of my vision of long ago. My Lord has made it come true. He has blessed me, when He released me from prison, and brought you out of the wilderness, after the devil had sown conflict between me and my brothers. My Lord is Most Kind towards whomever He wills. He is the All-Knowing, the Most Wise.”"
+    },
+    {
+      "osisId": "S012.12.101",
+      "chapter": 12,
+      "number": 101,
+      "original": "رَبِّ قَدۡ ءَاتَيۡتَنِی مِنَ ٱلۡمُلۡكِ وَعَلَّمۡتَنِی مِن تَأۡوِيلِ ٱلۡأَحَادِيثِۚ فَاطِرَ ٱلسَّمَٰوَٰتِ وَٱلۡأَرۡضِ أَنتَ وَلِیِّۦ فِی ٱلدُّنۡيَا وَٱلۡٴَاخِرَةِۖ تَوَفَّنِی مُسۡلِمًۭا وَأَلۡحِقۡنِی بِٱلصَّٰلِحِينَ",
+      "omittedInBase": false,
+      "translation": "“My Lord, You have given me some authority, and taught me some interpretation of events. Initiator of the heavens and the earth; You are my Protector in this life and in the Hereafter. Receive my soul in submission, and unite me with the righteous.”"
+    },
+    {
+      "osisId": "S012.12.102",
+      "chapter": 12,
+      "number": 102,
+      "original": "ذَٰلِكَ مِنۡ أَنۢبَآءِ ٱلۡغَيۡبِ نُوحِيهِ إِلَيۡكَۖ وَمَا كُنتَ لَدَيۡهِمۡ إِذۡ أَجۡمَعُوٓا۟ أَمۡرَهُمۡ وَهُمۡ يَمۡكُرُونَ",
+      "omittedInBase": false,
+      "translation": "This is news from the past that We reveal to you. You were not present with them when they plotted and agreed on a plan."
+    },
+    {
+      "osisId": "S012.12.103",
+      "chapter": 12,
+      "number": 103,
+      "original": "وَمَآ أَكۡثَرُ ٱلنَّاسِ وَلَوۡ حَرَصۡتَ بِمُؤۡمِنِينَ",
+      "omittedInBase": false,
+      "translation": "But most people, for all your eagerness, are not believers."
+    },
+    {
+      "osisId": "S012.12.104",
+      "chapter": 12,
+      "number": 104,
+      "original": "وَمَا تَسۡـَٔلُهُمۡ عَلَيۡهِ مِنۡ أَجۡرٍۚ إِنۡ هُوَ إِلَّا ذِكۡرٌۭ لِّلۡعَٰلَمِينَ",
+      "omittedInBase": false,
+      "translation": "You ask them no wage for it. It is only a reminder for all mankind."
+    },
+    {
+      "osisId": "S012.12.105",
+      "chapter": 12,
+      "number": 105,
+      "original": "وَكَأَيِّن مِّنۡ ءَايَةٍۢ فِی ٱلسَّمَٰوَٰتِ وَٱلۡأَرۡضِ يَمُرُّونَ عَلَيۡهَا وَهُمۡ عَنۡهَا مُعۡرِضُونَ",
+      "omittedInBase": false,
+      "translation": "How many a sign in the heavens and the earth do they pass by, paying no attention to them?"
+    },
+    {
+      "osisId": "S012.12.106",
+      "chapter": 12,
+      "number": 106,
+      "original": "وَمَا يُؤۡمِنُ أَكۡثَرُهُم بِٱللَّهِ إِلَّا وَهُم مُّشۡرِكُونَ",
+      "omittedInBase": false,
+      "translation": "And most of them do not believe in Allah unless they associate others."
+    },
+    {
+      "osisId": "S012.12.107",
+      "chapter": 12,
+      "number": 107,
+      "original": "أَفَأَمِنُوٓا۟ أَن تَأۡتِيَهُمۡ غَٰشِيَةٌۭ مِّنۡ عَذَابِ ٱللَّهِ أَوۡ تَأۡتِيَهُمُ ٱلسَّاعَةُ بَغۡتَةًۭ وَهُمۡ لَا يَشۡعُرُونَ",
+      "omittedInBase": false,
+      "translation": "Do they feel secure that a covering of Allah’s punishment will not come upon them, or that the Hour will not come upon them suddenly, while they are unaware?"
+    },
+    {
+      "osisId": "S012.12.108",
+      "chapter": 12,
+      "number": 108,
+      "original": "قُلۡ هَٰذِهِۦ سَبِيلِیٓ أَدۡعُوٓا۟ إِلَى ٱللَّهِۚ عَلَىٰ بَصِيرَةٍ أَنَا۠ وَمَنِ ٱتَّبَعَنِی وَسُبۡحَٰنَ ٱللَّهِ وَمَآ أَنَا۠ مِنَ ٱلۡمُشۡرِكِينَ",
+      "omittedInBase": false,
+      "translation": "Say, “This is my way; I invite to Allah, based on clear knowledge—I and whoever follows me. Glory be to Allah; and I am not of the polytheists.”"
+    },
+    {
+      "osisId": "S012.12.109",
+      "chapter": 12,
+      "number": 109,
+      "original": "وَمَآ أَرۡسَلۡنَا مِن قَبۡلِكَ إِلَّا رِجَالًۭا نُّوحِیٓ إِلَيۡهِم مِّنۡ أَهۡلِ ٱلۡقُرَىٰۤۗ أَفَلَمۡ يَسِيرُوا۟ فِی ٱلۡأَرۡضِ فَيَنظُرُوا۟ كَيۡفَ كَانَ عَٰقِبَةُ ٱلَّذِينَ مِن قَبۡلِهِمۡۗ وَلَدَارُ ٱلۡٴَاخِرَةِ خَيۡرٌۭ لِّلَّذِينَ ٱتَّقَوۡا۟ۗ أَفَلَا تَعۡقِلُونَ",
+      "omittedInBase": false,
+      "translation": "We did not send before you except men, whom We inspired, from the people of the towns. Have they not roamed the earth and seen the consequences for those before them? The Home of the Hereafter is better for those who are righteous. Do you not understand?"
+    },
+    {
+      "osisId": "S012.12.110",
+      "chapter": 12,
+      "number": 110,
+      "original": "حَتَّىٰۤ إِذَا ٱسۡتَيۡـَٔسَ ٱلرُّسُلُ وَظَنُّوٓا۟ أَنَّهُمۡ قَدۡ كُذِبُوا۟ جَآءَهُمۡ نَصۡرُنَا فَنُجِّیَ مَن نَّشَآءُ وَلَا يُرَدُّ بَأۡسُنَا عَنِ ٱلۡقَوۡمِ ٱلۡمُجۡرِمِينَ",
+      "omittedInBase": false,
+      "translation": "Until, when the messengers have despaired, and thought that they were rejected, Our help came to them. We save whomever We will, and Our severity is not averted from the guilty people."
+    },
+    {
+      "osisId": "S012.12.111",
+      "chapter": 12,
+      "number": 111,
+      "original": "لَقَدۡ كَانَ فِی قَصَصِهِمۡ عِبۡرَةٌۭ لِّأُو۟لِی ٱلۡأَلۡبَٰبِۗ مَا كَانَ حَدِيثًۭا يُفۡتَرَىٰ وَلَٰكِن تَصۡدِيقَ ٱلَّذِی بَيۡنَ يَدَيۡهِ وَتَفۡصِيلَ كُلِّ شَىۡءٍۢ وَهُدًۭى وَرَحۡمَةًۭ لِّقَوۡمٍۢ يُؤۡمِنُونَ",
+      "omittedInBase": false,
+      "translation": "In their stories is a lesson for those who possess intelligence. This is not a fabricated tale, but a confirmation of what came before it, and a detailed explanation of all things, and guidance, and mercy for people who believe."
+    }
+  ]
+}

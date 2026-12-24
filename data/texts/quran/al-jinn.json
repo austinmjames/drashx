@@ -1,0 +1,233 @@
+{
+  "osis": "S072",
+  "slug": "al-jinn",
+  "title": "Al-Jinn",
+  "abbreviation": "S072",
+  "sortOrder": 72,
+  "verses": [
+    {
+      "osisId": "S072.72.1",
+      "chapter": 72,
+      "number": 1,
+      "original": "قُلۡ أُوحِیَ إِلَىَّ أَنَّهُ ٱسۡتَمَعَ نَفَرٌۭ مِّنَ ٱلۡجِنِّ فَقَالُوٓا۟ إِنَّا سَمِعۡنَا قُرۡءَانًا عَجَبًۭا",
+      "omittedInBase": false,
+      "translation": "Say, “It was revealed to me that a band of jinn listened in, and said, ‘We have heard a wondrous Quran."
+    },
+    {
+      "osisId": "S072.72.2",
+      "chapter": 72,
+      "number": 2,
+      "original": "يَهۡدِیٓ إِلَى ٱلرُّشۡدِ فَـَٔامَنَّا بِهِۦۖ وَلَن نُّشۡرِكَ بِرَبِّنَآ أَحَدًۭا",
+      "omittedInBase": false,
+      "translation": "It guides to rectitude, so we have believed in it; and we will never associate anyone with our Lord."
+    },
+    {
+      "osisId": "S072.72.3",
+      "chapter": 72,
+      "number": 3,
+      "original": "وَأَنَّهُۥ تَعَٰلَىٰ جَدُّ رَبِّنَا مَا ٱتَّخَذَ صَٰحِبَةًۭ وَلَا وَلَدًۭا",
+      "omittedInBase": false,
+      "translation": "And exalted is the grandeur of our Lord—He never had a mate, nor a child."
+    },
+    {
+      "osisId": "S072.72.4",
+      "chapter": 72,
+      "number": 4,
+      "original": "وَأَنَّهُۥ كَانَ يَقُولُ سَفِيهُنَا عَلَى ٱللَّهِ شَطَطًۭا",
+      "omittedInBase": false,
+      "translation": "But the fools among us used to say nonsense about Allah."
+    },
+    {
+      "osisId": "S072.72.5",
+      "chapter": 72,
+      "number": 5,
+      "original": "وَأَنَّا ظَنَنَّآ أَن لَّن تَقُولَ ٱلۡإِنسُ وَٱلۡجِنُّ عَلَى ٱللَّهِ كَذِبًۭا",
+      "omittedInBase": false,
+      "translation": "And we thought that humans and jinn would never utter lies about Allah."
+    },
+    {
+      "osisId": "S072.72.6",
+      "chapter": 72,
+      "number": 6,
+      "original": "وَأَنَّهُۥ كَانَ رِجَالٌۭ مِّنَ ٱلۡإِنسِ يَعُوذُونَ بِرِجَالٍۢ مِّنَ ٱلۡجِنِّ فَزَادُوهُمۡ رَهَقًۭا",
+      "omittedInBase": false,
+      "translation": "Some individual humans used to seek power through some individual jinn, but they only increased them in confusion."
+    },
+    {
+      "osisId": "S072.72.7",
+      "chapter": 72,
+      "number": 7,
+      "original": "وَأَنَّهُمۡ ظَنُّوا۟ كَمَا ظَنَنتُمۡ أَن لَّن يَبۡعَثَ ٱللَّهُ أَحَدًۭا",
+      "omittedInBase": false,
+      "translation": "They thought, as you thought, that Allah would never resurrect anyone."
+    },
+    {
+      "osisId": "S072.72.8",
+      "chapter": 72,
+      "number": 8,
+      "original": "وَأَنَّا لَمَسۡنَا ٱلسَّمَآءَ فَوَجَدۡنَٰهَا مُلِئَتۡ حَرَسًۭا شَدِيدًۭا وَشُهُبًۭا",
+      "omittedInBase": false,
+      "translation": "We probed the heaven, and found it filled with stern guards and projectiles."
+    },
+    {
+      "osisId": "S072.72.9",
+      "chapter": 72,
+      "number": 9,
+      "original": "وَأَنَّا كُنَّا نَقۡعُدُ مِنۡهَا مَقَٰعِدَ لِلسَّمۡعِۖ فَمَن يَسۡتَمِعِ ٱلۡٴَانَ يَجِدۡ لَهُۥ شِهَابًۭا رَّصَدًۭا",
+      "omittedInBase": false,
+      "translation": "We used to take up positions to listen in; but whoever listens now finds a projectile in wait for him."
+    },
+    {
+      "osisId": "S072.72.10",
+      "chapter": 72,
+      "number": 10,
+      "original": "وَأَنَّا لَا نَدۡرِیٓ أَشَرٌّ أُرِيدَ بِمَن فِی ٱلۡأَرۡضِ أَمۡ أَرَادَ بِهِمۡ رَبُّهُمۡ رَشَدًۭا",
+      "omittedInBase": false,
+      "translation": "We do not know whether ill is intended for those on earth, or if their Lord intends goodness for them."
+    },
+    {
+      "osisId": "S072.72.11",
+      "chapter": 72,
+      "number": 11,
+      "original": "وَأَنَّا مِنَّا ٱلصَّٰلِحُونَ وَمِنَّا دُونَ ذَٰلِكَۖ كُنَّا طَرَآئِقَ قِدَدًۭا",
+      "omittedInBase": false,
+      "translation": "Some of us are righteous, but some of us are less than that; we follow divergent paths."
+    },
+    {
+      "osisId": "S072.72.12",
+      "chapter": 72,
+      "number": 12,
+      "original": "وَأَنَّا ظَنَنَّآ أَن لَّن نُّعۡجِزَ ٱللَّهَ فِی ٱلۡأَرۡضِ وَلَن نُّعۡجِزَهُۥ هَرَبًۭا",
+      "omittedInBase": false,
+      "translation": "We realized that we cannot defeat Allah on earth, and that we cannot escape Him by fleeing."
+    },
+    {
+      "osisId": "S072.72.13",
+      "chapter": 72,
+      "number": 13,
+      "original": "وَأَنَّا لَمَّا سَمِعۡنَا ٱلۡهُدَىٰۤ ءَامَنَّا بِهِۦۖ فَمَن يُؤۡمِنۢ بِرَبِّهِۦ فَلَا يَخَافُ بَخۡسًۭا وَلَا رَهَقًۭا",
+      "omittedInBase": false,
+      "translation": "And when we heard the guidance, we believed in it. Whoever believes in his Lord fears neither loss, nor burden."
+    },
+    {
+      "osisId": "S072.72.14",
+      "chapter": 72,
+      "number": 14,
+      "original": "وَأَنَّا مِنَّا ٱلۡمُسۡلِمُونَ وَمِنَّا ٱلۡقَٰسِطُونَۖ فَمَنۡ أَسۡلَمَ فَأُو۟لَٰٓئِكَ تَحَرَّوۡا۟ رَشَدًۭا",
+      "omittedInBase": false,
+      "translation": "Among us are those who are submitting, and among us are the compromisers. As for those who have submitted—it is they who pursue rectitude."
+    },
+    {
+      "osisId": "S072.72.15",
+      "chapter": 72,
+      "number": 15,
+      "original": "وَأَمَّا ٱلۡقَٰسِطُونَ فَكَانُوا۟ لِجَهَنَّمَ حَطَبًۭا",
+      "omittedInBase": false,
+      "translation": "But as for the compromisers—they will be firewood for Hell.’”"
+    },
+    {
+      "osisId": "S072.72.16",
+      "chapter": 72,
+      "number": 16,
+      "original": "وَأَلَّوِ ٱسۡتَقَٰمُوا۟ عَلَى ٱلطَّرِيقَةِ لَأَسۡقَيۡنَٰهُم مَّآءً غَدَقًۭا",
+      "omittedInBase": false,
+      "translation": "Had they kept true to the Path, We would have given them plenty of water to drink."
+    },
+    {
+      "osisId": "S072.72.17",
+      "chapter": 72,
+      "number": 17,
+      "original": "لِّنَفۡتِنَهُمۡ فِيهِۚ وَمَن يُعۡرِضۡ عَن ذِكۡرِ رَبِّهِۦ يَسۡلُكۡهُ عَذَابًۭا صَعَدًۭا",
+      "omittedInBase": false,
+      "translation": "To test them with it. Whoever turns away from the remembrance of his Lord, He will direct him to torment ever mounting."
+    },
+    {
+      "osisId": "S072.72.18",
+      "chapter": 72,
+      "number": 18,
+      "original": "وَأَنَّ ٱلۡمَسَٰجِدَ لِلَّهِ فَلَا تَدۡعُوا۟ مَعَ ٱللَّهِ أَحَدًۭا",
+      "omittedInBase": false,
+      "translation": "The places of worship are for Allah. So do not call, besides Allah, upon anyone else."
+    },
+    {
+      "osisId": "S072.72.19",
+      "chapter": 72,
+      "number": 19,
+      "original": "وَأَنَّهُۥ لَمَّا قَامَ عَبۡدُ ٱللَّهِ يَدۡعُوهُ كَادُوا۟ يَكُونُونَ عَلَيۡهِ لِبَدًۭا",
+      "omittedInBase": false,
+      "translation": "And when the servant of Allah got up calling on Him, they almost fell on him in a mass."
+    },
+    {
+      "osisId": "S072.72.20",
+      "chapter": 72,
+      "number": 20,
+      "original": "قُلۡ إِنَّمَآ أَدۡعُوا۟ رَبِّی وَلَآ أُشۡرِكُ بِهِۦٓ أَحَدًۭا",
+      "omittedInBase": false,
+      "translation": "Say, “I pray only to my Lord, and I never associate anyone with Him.”"
+    },
+    {
+      "osisId": "S072.72.21",
+      "chapter": 72,
+      "number": 21,
+      "original": "قُلۡ إِنِّی لَآ أَمۡلِكُ لَكُمۡ ضَرًّۭا وَلَا رَشَدًۭا",
+      "omittedInBase": false,
+      "translation": "Say, “It is not in my power to harm you, nor to bring you to right conduct.”"
+    },
+    {
+      "osisId": "S072.72.22",
+      "chapter": 72,
+      "number": 22,
+      "original": "قُلۡ إِنِّی لَن يُجِيرَنِی مِنَ ٱللَّهِ أَحَدٌۭ وَلَنۡ أَجِدَ مِن دُونِهِۦ مُلۡتَحَدًا",
+      "omittedInBase": false,
+      "translation": "Say, “No one can protect me from Allah, and I will not find any refuge except with Him."
+    },
+    {
+      "osisId": "S072.72.23",
+      "chapter": 72,
+      "number": 23,
+      "original": "إِلَّا بَلَٰغًۭا مِّنَ ٱللَّهِ وَرِسَٰلَٰتِهِۦۚ وَمَن يَعۡصِ ٱللَّهَ وَرَسُولَهُۥ فَإِنَّ لَهُۥ نَارَ جَهَنَّمَ خَٰلِدِينَ فِيهَآ أَبَدًا",
+      "omittedInBase": false,
+      "translation": "Except for a proclamation from Allah and His messages. He who defies Allah and His Messenger—for him is the Fire of Hell, in which they will dwell forever.”"
+    },
+    {
+      "osisId": "S072.72.24",
+      "chapter": 72,
+      "number": 24,
+      "original": "حَتَّىٰۤ إِذَا رَأَوۡا۟ مَا يُوعَدُونَ فَسَيَعۡلَمُونَ مَنۡ أَضۡعَفُ نَاصِرًۭا وَأَقَلُّ عَدَدًۭا",
+      "omittedInBase": false,
+      "translation": "Until, when they see what they were promised, they will know who is weaker in helpers, and fewer in numbers."
+    },
+    {
+      "osisId": "S072.72.25",
+      "chapter": 72,
+      "number": 25,
+      "original": "قُلۡ إِنۡ أَدۡرِیٓ أَقَرِيبٌۭ مَّا تُوعَدُونَ أَمۡ يَجۡعَلُ لَهُۥ رَبِّیٓ أَمَدًا",
+      "omittedInBase": false,
+      "translation": "Say, “I do not know whether what you are promised is near, or whether my Lord will extend it for a period.”"
+    },
+    {
+      "osisId": "S072.72.26",
+      "chapter": 72,
+      "number": 26,
+      "original": "عَٰلِمُ ٱلۡغَيۡبِ فَلَا يُظۡهِرُ عَلَىٰ غَيۡبِهِۦٓ أَحَدًا",
+      "omittedInBase": false,
+      "translation": "The Knower of the Invisible; He does not disclose His Invisible to anyone."
+    },
+    {
+      "osisId": "S072.72.27",
+      "chapter": 72,
+      "number": 27,
+      "original": "إِلَّا مَنِ ٱرۡتَضَىٰ مِن رَّسُولٍۢ فَإِنَّهُۥ يَسۡلُكُ مِنۢ بَيۡنِ يَدَيۡهِ وَمِنۡ خَلۡفِهِۦ رَصَدًۭا",
+      "omittedInBase": false,
+      "translation": "Except to a messenger of His choosing. He then dispatches guards before him and behind him."
+    },
+    {
+      "osisId": "S072.72.28",
+      "chapter": 72,
+      "number": 28,
+      "original": "لِّيَعۡلَمَ أَن قَدۡ أَبۡلَغُوا۟ رِسَٰلَٰتِ رَبِّهِمۡ وَأَحَاطَ بِمَا لَدَيۡهِمۡ وَأَحۡصَىٰ كُلَّ شَىۡءٍ عَدَدًا",
+      "omittedInBase": false,
+      "translation": "That He may know that they have conveyed the messages of their Lord. He encompasses what they have, and has tallied everything by number."
+    }
+  ]
+}
