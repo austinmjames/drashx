@@ -97,6 +97,9 @@ export const defaultCustomAvatar:LegacyRecipe={
 };
 const defaultDetails={peyot:"none",lipstick:"none",lipstickColor:"rose",freckles:"none",mole:"none",eyebrowThickness:"natural",eyebrowShape:"natural"} as const;
 export const defaultExpandedAvatar:ExpandedRecipe={...defaultCustomAvatar,version:2,faceShape:"automatic",expression:"automatic",...defaultDetails};
+/** The Gemini studio starts with an unadorned, neutral portrait; recipe shape remains unchanged. */
+export const blankCustomAvatar:LegacyRecipe={...defaultCustomAvatar,presentation:"neutral",hair:"bald",shirt:"sweater",shirtColor:"charcoal",background:"slate",facialHair:"none",glasses:"none",headwear:"none",earrings:"none",necklace:"none",accessory:"none"};
+export const blankExpandedAvatar:ExpandedRecipe={...defaultExpandedAvatar,...blankCustomAvatar,version:2,faceShape:"oval",expression:"calm"};
 export function expandedAvatar(recipe:CustomAvatarRecipe):ExpandedRecipe|SlottedRecipe|StudioRecipe{return hasAvatarDetails(recipe)?recipe:recipe.version===2?{...recipe,...defaultDetails}:{...recipe,version:2,faceShape:"automatic",expression:"automatic",...defaultDetails};}
 const femaleHeadwear=new Set(["burqa","niqab","hijab","tichel","nun-veil"]);
 const maleHeadwear=new Set(["shtreimel","papal-mitre","kufi","biretta","zucchetto"]);

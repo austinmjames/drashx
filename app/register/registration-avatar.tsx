@@ -4,7 +4,7 @@ import {useRef,useState} from "react";
 import {Pencil,UserRoundPlus} from "lucide-react";
 import {ProfileAvatar} from "@/app/components/profile-avatar";
 import {CustomAvatarBuilder} from "@/app/profile/custom-avatar-builder";
-import {defaultExpandedAvatar,type CustomAvatarRecipe} from "@/lib/custom-avatar";
+import {blankExpandedAvatar,type CustomAvatarRecipe} from "@/lib/custom-avatar";
 import {defaultAvatar} from "@/lib/avatar-options";
 
 export function RegistrationAvatar({disabled=false}:{disabled?:boolean}){
@@ -22,6 +22,6 @@ export function RegistrationAvatar({disabled=false}:{disabled?:boolean}){
    {recipe&&<button type="button" disabled={disabled} onClick={()=>{setRecipe(null);trigger.current?.focus();}} className="min-h-11 shrink-0 rounded-full px-2 text-xs font-medium text-fg-secondary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring">Use default</button>}
   </div>
   <input type="hidden" name="registration_avatar" value={recipe?JSON.stringify(recipe):""}/>
-  {open&&<CustomAvatarBuilder initial={recipe??defaultExpandedAvatar} expanded slots registration onDismiss={close} onApply={value=>{setRecipe(value);close();}}/>}
+  {open&&<CustomAvatarBuilder initial={recipe??blankExpandedAvatar} expanded slots registration onDismiss={close} onApply={value=>{setRecipe(value);close();}}/>}
  </fieldset>;
 }
