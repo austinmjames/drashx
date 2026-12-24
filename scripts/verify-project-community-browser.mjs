@@ -138,6 +138,9 @@ try{
    assert.equal(await p.getByRole("heading",{name:"About",exact:true}).count(),0);
    assert.equal(await p.getByRole("region",{name:"Project announcements"}).count(),0);
    const scope=p.getByRole("region",{name:"Project scope and completion"});await scope.waitFor();
+   const expand=scope.getByRole("button",{name:"Show project scope breakdown",exact:true});assert.equal(await expand.getAttribute("aria-expanded"),"false");assert.equal(await scope.getByRole("progressbar").count(),1);assert.equal(await scope.getByRole("heading",{name:"Matthew",exact:true}).count(),0);assert(await expand.evaluate(el=>el.getBoundingClientRect().height>=44));
+   if(width<768)await expand.tap();else{await expand.focus();await expand.press("Enter");}
+   assert.equal(await scope.getByRole("button",{name:"Hide project scope breakdown"}).getAttribute("aria-expanded"),"true");assert.equal(await scope.getByRole("heading",{name:"Matthew",exact:true}).count(),1);
    assert.equal(await scope.getByText("<0.1% complete",{exact:true}).count(),1);
    assert.equal(await scope.getByText("1 / 1,150 verses",{exact:true}).count(),1);
    const progress=scope.getByRole("progressbar").first();assert.equal(await progress.getAttribute("value"),"90");
@@ -145,6 +148,7 @@ try{
    const styles=await progress.evaluate(e=>({fill:getComputedStyle(e,"::-webkit-progress-value").backgroundColor,primary:getComputedStyle(e).getPropertyValue("--md-sys-color-primary").trim(),height:e.getBoundingClientRect().height,top:e.getBoundingClientRect().top}));
    assert(styles.height<=8&&styles.height>=4,"compact progress");if(width<768)assert(styles.top<420,"scope no longer buried beneath empty placeholders");
    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+   await scope.getByRole("button",{name:"Hide project scope breakdown"}).click();assert.equal(await scope.getByRole("progressbar").count(),1);assert.equal(await scope.getByRole("heading",{name:"Luke",exact:true}).count(),0);
    await p.screenshot({path:"/tmp/public-project-condensed-"+width+"-"+scheme+"-"+(signedIn?"member":"guest")+".png"});
    visible=false;await p.reload();await p.getByRole("heading",{name:"This project is private."}).waitFor();assert.equal(await p.getByRole("progressbar").count(),0);visible=true;
    assert.deepEqual(errors,[]);await c.close();console.log(width+"px "+scheme+" condensed public project, compact progress and private isolation PASS",styles);

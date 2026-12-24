@@ -644,14 +644,6 @@ body:not(:has(:is(header[data-workspace-route="true"],.dx-project-layout:not([hi
   }
 }
 
-/* On signed-in phones, retain the desktop controls but expose their actions via a single context sheet. */
-@media (width < 768px) {
-  body:has([data-mobile-header-overflow]) [data-mobile-header-direct] { display: none; }
-  [data-header-navigation]:has([data-mobile-header-overflow]) { gap: 0; }
-  body:has([data-mobile-header-overflow]) [data-search-field]:not(:focus-within) [data-mobile-search-type="all"] { display: none; }
-  body:has([data-mobile-header-overflow]) [data-search-field] input { padding-inline-start: 0.75rem; }
-}
-
 /* Allowlisted project badge palettes. Independent outline and glyph edge keep arbitrary pairings legible. */
 .dx-project-badge { color: var(--badge-ink); }
 .dx-project-badge[data-badge-fill="none"] { --badge-fill: transparent; --badge-fill-edge: var(--text-primary); }

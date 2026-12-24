@@ -12,33 +12,12 @@ try {
   for (const width of [320, 390, 1280]) {
     const page = await browser.newPage({ viewport: { width, height: 900 }, hasTouch: width < 768, isMobile: width < 768, reducedMotion: "reduce" });
     await page.goto(base);
-    const mobileRead = page.getByRole("navigation", { name: "Mobile navigation" }).getByRole("button", { name: "Read", exact: true });
-    const launch = width < 768 ? mobileRead : page.getByRole("button", { name: "Browse books and chapters" });
-    await launch.click();
-    const bookBrowser = page.getByRole("dialog");
-    await bookBrowser.getByRole("heading", { name: "All religions", exact: true }).waitFor();
-    assert.equal(page.url(), base + "/");
-    await bookBrowser.getByRole("button", { name: "Christianity", exact: true }).click();
-    await bookBrowser.getByRole("button", { name: "New Testament", exact: true }).click();
-    await bookBrowser.getByRole("button", { name: "Gospels", exact: true }).click();
-    await bookBrowser.getByRole("button", { name: "Mark", exact: true }).click();
-    await bookBrowser.getByRole("button", { name: "Chapter 2", exact: true }).click();
-    await page.waitForURL("**/read/mark/2");
-    await page.getByText("Current passage: Mark 2",{exact:true}).waitFor({state:"attached"});
-    await page.getByPlaceholder("Search DrashX",{exact:true}).waitFor();
-    if (width < 768) {
-      // Read still opens the full catalog after navigation instead of trying to re-open Genesis.
-      await mobileRead.tap();
-      await bookBrowser.getByRole("heading", { name: "All religions", exact: true }).waitFor();
-      await page.waitForFunction(() => document.activeElement?.hasAttribute("data-choice"));
-      await page.keyboard.press("Escape");
-      await bookBrowser.waitFor({ state: "hidden" });
-      await page.waitForFunction(() => document.activeElement?.textContent?.trim() === "Read");
-      await mobileRead.tap();
-      await bookBrowser.getByRole("button", { name: "Close book browser" }).tap();
-      await bookBrowser.waitFor({ state: "hidden" });
-      assert.equal(page.url(), base + "/read/mark/2");
-    }
+    const library=page.getByRole("navigation",{name:width<768?"Workspace navigation":"Top navigation",exact:true}).filter({visible:true}).getByRole("link",{name:"Library",exact:true});
+    await library.click();const choices=page.getByRole("list",{name:"Library sections"});await choices.getByRole("link",{name:"Books",exact:true}).click();
+    await page.getByRole("list",{name:"Religions"}).getByRole("link",{name:"Christianity",exact:true}).click();
+    await page.getByRole("link",{name:"New Testament",exact:true}).click();await page.getByRole("link",{name:"Gospels",exact:true}).click();await page.getByRole("link",{name:"Mark",exact:true}).click();await page.getByRole("link",{name:"Mark 2",exact:true}).click();await page.waitForURL("**/read/mark/2");
+    const sticky=page.locator("[data-reader-sticky-header]").getByRole("button",{name:/Choose book and chapter:/});await sticky.click();const bookBrowser=page.getByRole("dialog",{name:"Mark",exact:true});await bookBrowser.waitFor();await page.keyboard.press("Escape");await bookBrowser.waitFor({state:"hidden"});await sticky.evaluate(e=>{if(e!==document.activeElement)throw Error("Sticky chapter focus was not restored");});
+    assert.equal(await page.getByRole("button",{name:"Browse books",exact:true}).count(),0);assert.equal(await page.getByRole("button",{name:"Page options",exact:true}).count(),0);
 
     const input = page.getByRole("combobox", { name: "Search DrashX" });
     const trigger = page.locator("[data-reader-sticky-header]").getByRole("button", { name: /Choose book and chapter:/ });

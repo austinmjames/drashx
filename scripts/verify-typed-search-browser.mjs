@@ -365,19 +365,7 @@ try {
     });
     if(width<360) assert(!spacing.iconVisible && spacing.padding>=8,JSON.stringify(spacing));
     else assert(spacing.iconVisible && spacing.fromSelector>=8 && spacing.toText>=6,JSON.stringify(spacing));
-    if(width>=768) {
-      const library=search.getByRole("button",{name:"Browse books and chapters"});
-      await library.hover();
-      const field=await search.locator("[data-search-field]").boundingBox();
-      const hover=await library.boundingBox();
-      const tooltip=await search.getByText("Browse books and chapters",{exact:true}).boundingBox();
-      assert(hover.x-field.x-field.width>=8 && tooltip.y>=field.y+field.height);
-      if(process.env.DRASHX_SEARCH_SHOTS && width===1280) await page.screenshot({path:process.env.DRASHX_SEARCH_SHOTS+"/library-hover.png"});
-      await library.click();
-      await search.getByRole("dialog").waitFor();
-      await page.keyboard.press("Escape");
-      await search.getByRole("dialog").waitFor({state:"hidden"});
-    }
+    assert.equal(await search.getByRole("button",{name:"Browse books and chapters"}).count(),0);
     const start=id===jewish?"/projects/search-fixture/commentary":"/read";
     await page.goto(base+start+"/genesis/1");
     await page.getByText("Current passage: "+book+" 1",{exact:true}).waitFor({state:"attached"});

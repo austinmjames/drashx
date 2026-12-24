@@ -4,7 +4,6 @@ import path from "node:path";
 
 for (const rel of [
   "app/components/mobile-workspace-navigation.tsx",
-  "app/components/mobile-header-actions.tsx",
 ]) {
   const src = fs.readFileSync(path.join(process.cwd(), rel), "utf8");
   assert.match(src, /<ChevronRight[^>]*rtl:rotate-180/, `${rel} must mirror directional ChevronRight in RTL`);

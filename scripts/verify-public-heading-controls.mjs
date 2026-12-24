@@ -118,14 +118,10 @@ try {
           Number(Boolean(item.prev)) + Number(Boolean(item.next)),
           `Unexpected chapter link count on ${item.path} at ${viewport.width}px`,
         );
-        assert.equal(await nav.locator("xpath=..").getByRole("heading", { name: item.title, exact: true }).count(), 1);
+        const sticky=page.locator("[data-reader-sticky-header]");await sticky.waitFor();
+        const picker=sticky.getByRole("button",{name:/Choose book and chapter:/});assert.equal(await picker.count(),1);const pickerBox=await picker.boundingBox();assert(pickerBox&&pickerBox.width>=44&&pickerBox.height>=44);
+        assert.equal(await page.getByRole("button",{name:"Browse books",exact:true}).count(),0);
         assert.ok(await page.locator('p[lang="he"][dir="rtl"]').count() > 0, "Hebrew original text must remain RTL");
-        if (viewport.width >= 768) {
-          const headingBox = await heading.boundingBox();
-          const navBox = await nav.boundingBox();
-          assert.ok(headingBox && navBox && Math.abs(headingBox.y + headingBox.height / 2 - navBox.y - navBox.height / 2) < 12,
-            "Chapter controls should stay beside the heading when desktop space is available");
-        }
 
         for (const [direction, destination] of [["prev", item.prev], ["next", item.next]]) {
           if (!destination) continue;

@@ -49,7 +49,7 @@ try{
  for(const [width,scheme] of [[320,"dark"],[390,"light"],[768,"dark"],[1280,"light"]]){
   const page=await browser.newPage({viewport:{width,height:850},hasTouch:width<768,colorScheme:scheme,reducedMotion:"reduce"});
   await page.addInitScript(key=>{if(!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify({show:"translation",layout:"side",theme:"system",fontStep:1,originalFontStep:2}));},storageKey);
-  const open=async()=>{const menu=page.getByRole("button",{name:"Page options",exact:true});if(await menu.isVisible())await menu.click();await page.getByRole("button",{name:"Reader options",exact:true}).click();const panel=page.getByRole("dialog",{name:"Reader options",exact:true});await panel.waitFor();return panel;};
+  const open=async()=>{assert.equal(await page.getByRole("button",{name:"Page options",exact:true}).count(),0);await page.getByRole("button",{name:"Reader options",exact:true}).click();const panel=page.getByRole("dialog",{name:"Reader options",exact:true});await panel.waitFor();return panel;};
   const original=page.locator('[data-section-text-role="original"]');
   await page.goto(base+"/read/sections/qa-arabic/one");await page.getByRole("heading",{name:"Test section",exact:true}).waitFor();
   assert.equal(await original.innerText(),"نص تجريبي");
@@ -70,7 +70,7 @@ try{
   await page.keyboard.press("Escape");await both.waitFor({state:"hidden"});
   await page.goto(base+"/read/sections/qa-arabic/empty");await page.getByRole("heading",{name:"Empty section",exact:true}).waitFor();
   assert.equal(await page.getByRole("button",{name:"Reader options",exact:true}).count(),0);
-  await page.goto(base+"/read/genesis/1");await page.getByRole("heading",{name:"Genesis 1",exact:true}).waitFor();const chapter=await open();assert(await chapter.getByRole("group",{name:"Languages",exact:true}).isVisible());
+  await page.goto(base+"/read/genesis/1");await page.getByRole("heading",{name:"Genesis 1",exact:true,level:1}).waitFor();const chapter=await open();assert(await chapter.getByRole("group",{name:"Languages",exact:true}).isVisible());
   await page.close();console.log("PASS section original-only / bilingual sizes, role-aware scales, empty section and canonical reader",width);
  }
 }finally{await browser?.close();if(next&&next.exitCode===null){next.kill();await once(next,"exit").catch(()=>{});}fixture?.closeAllConnections();fixture?.close();await db.close();}

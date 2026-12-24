@@ -1,13 +1,34 @@
 'use client';
-import {useState} from 'react';
+import {useId,useState} from 'react';
 import {ChevronDown,Check,Plus} from 'lucide-react';
+import {actionButtonClass} from '@/app/components/action-button';
 import {computeScopeSnapshot,scopePercentLabel,selectScope,type ScopeCatalog,type ScopeNode,type ScopeSnapshot} from '@/lib/project-public-scope';
 function ScopeProgress({covered,total}:{covered:number;total:number}){
  return <div className="grid min-w-0 gap-1"><div className="flex flex-wrap items-baseline justify-between gap-2 text-sm"><span>{scopePercentLabel(covered,total)} complete</span><span className="text-xs text-fg-secondary">{covered.toLocaleString()} / {total.toLocaleString()} verses</span></div><progress aria-label="Verse completion" className="h-1.5 w-full overflow-hidden rounded-full appearance-none border-0 bg-md-surface-high [&::-webkit-progress-bar]:rounded-full [&::-webkit-progress-bar]:bg-md-surface-high [&::-webkit-progress-value]:rounded-full [&::-webkit-progress-value]:bg-md-primary [&::-moz-progress-bar]:rounded-full [&::-moz-progress-bar]:bg-md-primary forced-colors:border forced-colors:border-current" max={Math.max(total,1)} value={covered}/></div>;
 }
 export function PublishedProjectScope({summary}:{summary:ScopeSnapshot}){
+ const [expanded,setExpanded]=useState(false);
+ const breakdownId=useId();
  if(!summary.scope&&!summary.completion)return null;
- return <section className="grid min-w-0 gap-2 rounded-2xl bg-md-surface-container p-3 sm:p-4" aria-label="Project scope and completion"><h2 className="text-base font-semibold">{summary.scope?'Project scope':'Project completion'}</h2>{summary.total&&<><ScopeProgress {...summary.total}/><p className="text-xs text-fg-secondary">Reviewed snapshot of unique verses with saved translation edits or commentary.</p></>}{summary.items.length>0&&<ul className="divide-y divide-border-subtle">{summary.items.map((item,i)=><li className="grid gap-1 py-2" key={i}><h3 dir="auto" className="text-sm font-medium wrap-anywhere">{item.title}</h3>{item.translation&&<p dir="auto" className="text-xs text-fg-secondary wrap-anywhere">Translation: {item.translation}</p>}{item.total!==null&&item.covered!==null&&<ScopeProgress total={item.total} covered={item.covered}/>}</li>)}</ul>}</section>;
+ const hasItems=summary.items.length>0;
+ return <section className="grid min-w-0 gap-2 rounded-2xl bg-md-surface-container p-3 sm:p-4" aria-label="Project scope and completion">
+  <div className="flex min-w-0 items-center justify-between gap-2">
+   <h2 className="text-base font-semibold">{summary.scope?'Project scope':'Project completion'}</h2>
+   {hasItems&&<button type="button" aria-label={expanded?"Hide project scope breakdown":"Show project scope breakdown"} aria-expanded={expanded} aria-controls={breakdownId} className={actionButtonClass("quiet",true)} onClick={()=>setExpanded(v=>!v)}>
+    <ChevronDown aria-hidden="true" className={"size-5 shrink-0 motion-safe:transition-transform"+(expanded?" rotate-180":"")}/>
+   </button>}
+  </div>
+  {summary.total?<ScopeProgress {...summary.total}/>:hasItems?<p className="text-sm text-fg-secondary">{summary.items.length} selected {summary.items.length===1?"text or collection":"texts and collections"}</p>:null}
+  {summary.total&&!hasItems&&<p className="text-xs text-fg-secondary">Reviewed snapshot of unique verses with saved translation edits or commentary.</p>}
+  {hasItems&&<div id={breakdownId} hidden={!expanded}>
+   {summary.total&&<p className="pb-2 text-xs text-fg-secondary">Reviewed snapshot of unique verses with saved translation edits or commentary.</p>}
+   <ul aria-label="Selected scope breakdown" className="divide-y divide-border-subtle border-t border-border-subtle">{summary.items.map((item,i)=><li className="grid gap-1 py-2" key={i}>
+    <h3 dir="auto" className="text-sm font-medium wrap-anywhere">{item.title}</h3>
+    {item.translation&&<p dir="auto" className="text-xs text-fg-secondary wrap-anywhere">Translation: {item.translation}</p>}
+    {item.total!==null&&item.covered!==null&&<ScopeProgress total={item.total} covered={item.covered}/>}
+   </li>)}</ul>
+  </div>}
+ </section>;
 }
 export function ProjectPublicScopePicker({state}:{state:ScopeCatalog}){
  const [keys,setKeys]=useState(state.keys),[scope,setScope]=useState(state.snapshot?.scope??false),[completion,setCompletion]=useState(state.snapshot?.completion??false),[names,setNames]=useState(state.snapshot?.names??false);

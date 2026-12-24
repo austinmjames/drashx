@@ -2,7 +2,7 @@
 
 import { Check, ChevronDown, Ellipsis, FolderOpen, FolderPlus, LayoutList } from "lucide-react";
 import { GuardedWorkspaceLink } from "./guarded-workspace-link";
-import { MOBILE_HEADER_ACTION, restoreHeaderControlFocus } from "./mobile-header-actions";
+import { restoreHeaderControlFocus } from "./mobile-header-actions";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { PROJECT_READER_SELECTION, projectCreationHref, projectPassageHref, type ReaderProject } from "@/lib/project-passage";
@@ -38,7 +38,6 @@ export function ProjectPassagePicker({ projects }: { projects: ReaderProject[] }
     return () => window.removeEventListener(PROJECT_READER_SELECTION, select);
   }, []);
 
-  useEffect(()=>{const launch=(e:Event)=>{if((e as CustomEvent).detail==="projects")setOpen(true);};window.addEventListener(MOBILE_HEADER_ACTION,launch);return()=>window.removeEventListener(MOBILE_HEADER_ACTION,launch);},[]);
   useEffect(() => {
     if (!open) return;
     (panel.current?.querySelector<HTMLElement>("a[aria-current]") ?? panel.current?.querySelector<HTMLElement>("a"))?.focus();

@@ -266,16 +266,8 @@ try {
       assert.equal(await tab.getByRole("navigation",{name:"Mobile navigation"}).count(),0);
       assert.equal(await header.getByRole("link",{name:"Browse scripture library",exact:true}).count(),0);
       assert.equal(await header.getByRole("button",{name:/^Account menu/}).count(),0);
-      if(width<768)await header.getByRole("button",{name:"Page options",exact:true}).click();
-      const books=(width<768?tab.getByRole("dialog",{name:"Page options"}):header).getByRole("button",{name:"Browse books",exact:true});
-      const hit=await books.boundingBox();
-      assert(hit && hit.width>=44 && hit.height>=44);
-      await books.click();
-      const dialog=tab.getByRole("dialog",{name:"All religions",exact:true});
-      await dialog.waitFor();
-      await tab.keyboard.press("Escape");
-      await dialog.waitFor({state:"hidden"});
-      await tab.waitForFunction(label=>document.activeElement?.getAttribute("aria-label")===label,width<768?"Page options":"Browse books");
+      assert.equal(await header.getByRole("button",{name:"Page options",exact:true}).count(),0);
+      assert.equal(await header.getByRole("button",{name:"Browse books",exact:true}).count(),0);
       await tab.goto(base+"/projects");
       const workspace=tab.getByRole("navigation",{name:"Workspace navigation"}).filter({visible:true});
       await workspace.waitFor();
