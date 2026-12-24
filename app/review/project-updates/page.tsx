@@ -7,6 +7,8 @@ import {currentUser} from "@/lib/supabase/server";
 import {decodeCommunityEvents,discussionCursor} from "@/lib/project-announcement-discussion";
 import {PageBackLink,pageBackTitleRowClass} from "@/app/components/page-back-link";
 import {Skeleton} from "@/app/components/skeleton";
+import {StatusNotice} from "@/app/components/status-notice";
+import {ReviewStateCard} from "../review-state-card";
 import {openCommunityNotification} from "./actions";
 export const metadata:Metadata={title:"Project updates · DrashX",robots:{index:false,follow:false}};
 const pageSize=20;
@@ -19,7 +21,7 @@ async function Content({searchParams}:{searchParams:Promise<Record<string,unknow
  return <main className="mx-auto grid w-full max-w-3xl min-w-0 flex-1 content-start gap-3 px-4 py-6 sm:px-6">
    <header className="grid gap-1"><div className={pageBackTitleRowClass}><PageBackLink href="/review" label="Back to Review"/><Bell className="size-5 text-md-primary" aria-hidden="true"/><h1 className="text-xl font-semibold sm:text-2xl">Project updates{page&&page.unread>0&&<span className="ms-2 text-sm font-normal text-fg-secondary">({page.unread} unread)</span>}</h1></div><p className="text-sm text-fg-secondary">New announcements from projects you follow, comments on your projects and replies to your public comments.</p></header>
    {params.notice==="unavailable"&&<p role="status" className="rounded-lg bg-md-surface-container p-3 text-sm">This update is no longer available.</p>}
-   {!page?<p className="text-sm text-fg-secondary">Project update notifications are unavailable right now.</p>:items.length===0?<p className="text-sm text-fg-secondary">No project updates yet.</p>:<ul aria-label="Project update notifications" className="divide-y divide-border-subtle">
+   {!page?<StatusNotice tone="error">Project update notifications are unavailable right now.</StatusNotice>:items.length===0?<ReviewStateCard>No project updates yet.</ReviewStateCard>:<ul aria-label="Project update notifications" className="divide-y divide-border-subtle">
     {items.map(e=><li key={e.id}><form action={openCommunityNotification}><input type="hidden" name="event" value={e.id}/>
       <button type="submit" className="flex min-h-14 w-full min-w-0 items-start gap-3 rounded-xl px-2 py-3 text-start hover:bg-md-surface-container focus-visible:outline-2 focus-visible:outline-focus-ring">
        <span className="grid size-9 shrink-0 place-items-center rounded-full bg-md-secondary-container text-md-on-secondary-container">{e.kind==="update"?<Megaphone className="size-4" aria-hidden="true"/>:<MessageCircle className="size-4" aria-hidden="true"/>}</span>

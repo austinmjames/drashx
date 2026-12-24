@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { ReaderBrowser, type BrowsePosition } from "./reader-browser";
 import { ReaderPaneOptions } from "./reader-options";
-import { confirmWorkspaceNavigation } from "./guarded-workspace-link";
+import { useWorkspaceNavigation } from "./guarded-workspace-link";
 import { useOverlayScroll } from "./use-overlay-scroll";
 import { bookRef } from "@/lib/library";
 import { browserStart, numberedChapterDestination, type ChapterIndex } from "@/lib/reader-navigation";
@@ -36,6 +36,7 @@ export function StickyChapterHeader({ chapter, heading: Heading, chapters, namin
   actions?: ReactNode;
 }) {
   const router = useRouter();
+  const confirmWorkspaceNavigation=useWorkspaceNavigation();
   const phone = useSyncExternalStore(subscribePhone,phoneSnapshot,phoneServer);
   const [storedPicker,setPicker] = useState<Picker|null>(null);
   const chapterKey = `${chapter.slug}:${chapter.chapter}`;
@@ -64,9 +65,11 @@ export function StickyChapterHeader({ chapter, heading: Heading, chapters, namin
     const panelNode = panel.current;
     const sheetNode = sheet.current;
     const pointerDown = (event:PointerEvent) => {
+      if (document.querySelector("dialog[data-dx-action-confirmation][open]")) return;
       if (!phone && event.target instanceof Node && !header.current?.contains(event.target)) setPicker(null);
     };
     const keyDown = (event:KeyboardEvent) => {
+      if (document.querySelector("dialog[data-dx-action-confirmation][open]")) return;
       if (!phone && event.key==="Escape") {event.preventDefault();setPicker(null);}
     };
     document.addEventListener("pointerdown",pointerDown);
@@ -86,9 +89,9 @@ export function StickyChapterHeader({ chapter, heading: Heading, chapters, namin
   }
   const menu = picker && <ReaderBrowser chapters={chapters} location={location} position={picker.position} naming={naming}
       titleId={`${id}-title`} move={position=>setPicker(current=>current?{...current,position}:null)}
-      select={(slug,number)=>{
+      select={async (slug,number)=>{
         const href = numberedChapterDestination(project,slug,number,numbering);
-        if (href && confirmWorkspaceNavigation()) {close();router.push(href);}
+        if (href && await confirmWorkspaceNavigation()) {close();router.push(href);}
       }} close={close}/>;
   return <div ref={header} data-reader-sticky-header data-reader-header-key={chapterKey} data-reader-active={active?"true":undefined} className="sticky top-[var(--top-nav-height,var(--site-header-height,5rem))] z-10 flex h-14 min-w-0 items-center justify-between gap-1 border-b border-border-subtle bg-canvas forced-colors:bg-[Canvas] forced-colors:border-b-2">
     <Heading aria-label={`${bookTitle} ${unit==="Chapter"?"":unit+" "}${displayLabel}`} className="flex min-w-0 flex-1 items-center font-display text-lg font-semibold leading-tight tracking-tight">

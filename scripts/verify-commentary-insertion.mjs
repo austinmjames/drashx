@@ -207,7 +207,33 @@ try {
   }
   assert.ok(ready);
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH ?? (await bundled.executablePath()), args: bundled.args });
-  if(process.argv.includes("--pending-commentary-save")||process.argv.includes("--dirty-commentary-cancel")){
+  if(process.argv.includes("--workspace-confirmation")){
+    for(const width of [320,390,1280]){
+      const context=await browser.newContext({viewport:{width,height:850},hasTouch:width<768,isMobile:width<768,reducedMotion:"reduce",colorScheme:width===390?"dark":"light"});
+      await context.addCookies([{name:"sb-127-auth-token",value:session(editor),url:base}]);const page=await context.newPage();page.setDefaultTimeout(20000);
+      let native=0;page.on("dialog",async d=>{native++;await d.dismiss();});
+      await page.goto(base+"/projects/reader-fixture/commentary/genesis/1");
+      if(width===1280)await page.evaluate(()=>document.documentElement.dir="rtl");
+      // Before opening a second top-layer picker, a draft may exist in the reader.
+      await page.evaluate(()=>{const form=document.createElement("form");form.id="synthetic-draft";form.dataset.dxAuthoringEditor="";form.dataset.dxAuthoringDirty="true";form.style.height="1px";document.body.append(form);});
+      const selector=page.getByRole("button",{name:"Choose book and chapter: Genesis 1",exact:true}).first();
+      await selector.click();const picker=page.getByRole("dialog",{name:"Genesis",exact:true});await picker.waitFor();
+      const chapter=picker.getByRole("button",{name:"Chapter 2",exact:true});const previous=page.url();
+      await chapter.click();const confirmation=page.getByRole("dialog",{name:"Leave this editor?"});await confirmation.waitFor();
+      assert(await confirmation.getByRole("button",{name:"Cancel",exact:true}).evaluate(el=>el===document.activeElement));
+      assert.equal(await confirmation.evaluate(el=>getComputedStyle(el).direction),width===1280?"rtl":"ltr");
+      await page.keyboard.press("Escape");await confirmation.waitFor({state:"hidden"});
+      await chapter.evaluate(el=>new Promise(resolve=>requestAnimationFrame(()=>resolve(el===document.activeElement)))).then(focused=>assert(focused));
+      assert.equal(page.url(),previous);assert(await picker.isVisible());
+      await page.evaluate(()=>document.querySelector("#synthetic-draft").setAttribute("aria-busy","true"));
+      await chapter.click();await page.getByText("Wait for your current save to finish.",{exact:true}).filter({visible:true}).first().waitFor();
+      assert.equal(await confirmation.count(),0);assert.equal(page.url(),previous);
+      await page.evaluate(()=>document.querySelector("#synthetic-draft").removeAttribute("aria-busy"));
+      await chapter.click();await confirmation.getByRole("button",{name:"Leave editor",exact:true}).click();
+      await page.waitForURL(url=>url.pathname.endsWith("/commentary/genesis/2"));assert.equal(native,0);
+      await context.close();console.log(width,"RTL/stacked sticky chapter dirty cancel, focus restoration, pending block, exact affirmative destination PASS");
+    }
+  } else if(process.argv.includes("--pending-commentary-save")||process.argv.includes("--dirty-commentary-cancel")){
     for (const width of [390,1280]) {
       notes[0].title = "One"; notes[0].body = "Original note."; notes[0].body_doc = null;
       notes[0].commentary_footnotes = [];
@@ -271,12 +297,12 @@ try {
         await page.waitForFunction(()=>document.querySelector("[data-dx-commentary-editor=true]")?.dataset.dxAuthoringDirty==="true");
         await page.waitForFunction(()=>Object.entries(sessionStorage).some(([k,v])=>k.endsWith(":101")&&v.includes("Dirty existing body")));
         if(width<768){
-          page.once("dialog",dialog=>dialog.dismiss());
           await panel.getByRole("button",{name:"Back to reader",exact:true}).click();
+          await page.getByRole("dialog",{name:"Leave this editor?"}).getByRole("button",{name:"Cancel",exact:true}).click();
           assert(await composer.isVisible());
           assert.equal(await body.innerText(),"Dirty existing body");
-          page.once("dialog",dialog=>dialog.accept());
           await panel.getByRole("button",{name:"Back to reader",exact:true}).click();
+          await page.getByRole("dialog",{name:"Leave this editor?"}).getByRole("button",{name:"Leave editor",exact:true}).click();
           await panel.waitFor({state:"hidden"});
           assert.equal((await draft()).length,1);
           await openEdit();
@@ -486,15 +512,15 @@ try {
       await page.waitForFunction(()=>Object.entries(sessionStorage).some(([key,value])=>key.startsWith("drashx:commentary-draft:v1:")&&value.includes("Keep this unsaved draft")));
       const writerTrigger=composer.getByRole("button",{name:"Project menu, current: Reader fixture",exact:true}).or(trigger).filter({visible:true});await writerTrigger.click();await menu.waitFor();
       const secondLink=menu.getByRole("link",{name:"Second reader fixture",exact:true});const before=page.url();
-      page.once("dialog",d=>{assert.match(d.message(),/Unsaved changes/);d.dismiss();});await secondLink.click();assert.equal(page.url(),before);assert.equal(await title.inputValue(),"Keep this unsaved draft");assert(await menu.isVisible());
-      page.once("dialog",d=>d.accept());await secondLink.click();await page.waitForURL(/second-reader-fixture\/commentary\/genesis\/1/);assert.equal(new URL(page.url()).searchParams.get("v"),"1");assert.equal(inserts.length,startCount);
+      await secondLink.click();const confirm=page.getByRole("dialog",{name:"Leave this editor?"});await confirm.waitFor();assert(await confirm.getByRole("button",{name:"Cancel",exact:true}).evaluate(el=>el===document.activeElement));await page.keyboard.press("Escape");await confirm.waitFor({state:"hidden"});await page.waitForFunction(()=>document.activeElement?.textContent?.includes("Second reader fixture"));assert.equal(page.url(),before);assert.equal(await title.inputValue(),"Keep this unsaved draft");assert(await menu.isVisible());
+      await secondLink.click();await confirm.getByRole("button",{name:"Leave editor",exact:true}).click();await page.waitForURL(/second-reader-fixture\/commentary\/genesis\/1/);assert.equal(new URL(page.url()).searchParams.get("v"),"1");assert.equal(inserts.length,startCount);
       if(width===320){
         await page.goto(base+"/projects/reader-fixture/commentary/genesis/1?v=2");await page.getByRole("button",{name:"Open commentary for Genesis 1:2",exact:true}).tap();
         const savingPane=page.getByRole("dialog",{name:"Commentary",exact:true});await savingPane.waitFor();await savingPane.getByRole("button",{name:/^Add commentary/}).first().tap();const savingEditor=savingPane.getByRole("region",{name:"Add commentary editor"});await savingEditor.waitFor();await savingEditor.getByLabel("Title",{exact:true}).fill("Synthetic pending save");await savingEditor.getByRole("textbox",{name:"Commentary",exact:true}).fill("Synthetic pending body");
         let release;paneSaveGate=new Promise(resolve=>{release=resolve;});try{
           await savingEditor.getByRole("button",{name:"Save commentary",exact:true}).click();await savingEditor.locator('[data-dx-authoring-editor][aria-busy="true"]').waitFor();
           const busyTrigger=savingEditor.getByRole("button",{name:"Project menu, current: Reader fixture",exact:true}).or(savingPane.locator("[data-studio-project-context]").getByRole("button",{name:"Project menu, current: Reader fixture",exact:true})).filter({visible:true});await busyTrigger.click();await menu.waitFor();
-          const location=page.url();const confirmations=[];const unexpected=d=>{confirmations.push(d.message());d.dismiss();};page.on("dialog",unexpected);await menu.getByRole("link",{name:"Second reader fixture",exact:true}).click();await menu.getByText("Wait for your current save to finish.",{exact:true}).waitFor();assert.equal(page.url(),location);assert.deepEqual(confirmations,[]);page.off("dialog",unexpected);
+          const location=page.url();const confirmations=[];const unexpected=d=>{confirmations.push(d.message());d.dismiss();};page.on("dialog",unexpected);await menu.getByRole("link",{name:"Second reader fixture",exact:true}).click();await menu.getByText("Wait for your current save to finish.",{exact:true}).waitFor();assert.equal(page.url(),location);assert.deepEqual(confirmations,[]);assert.equal(await page.getByRole("dialog",{name:"Leave this editor?"}).count(),0);page.off("dialog",unexpected);
         }finally{release();paneSaveGate=null;}
         await savingEditor.waitFor({state:"hidden"});assert.equal(inserts.length,startCount+1);
       }
@@ -634,8 +660,8 @@ try {
       const added=thread.locator("[data-commentary-reply]").filter({hasText:"Posted scratch reply"});
       if(width>=768)await added.hover();
       await added.getByRole("button",{name:"Reply options"}).click();
-      page.once("dialog",d=>d.accept());
       await menu.getByRole("button",{name:"Delete reply"}).click();
+      await page.getByRole("dialog",{name:"Delete this reply?"}).getByRole("button",{name:"Delete reply",exact:true}).click();
       await added.waitFor({state:"detached"});
       assert.equal(await thread.getAttribute("open"),"");
       await summary.click();assert.equal(await thread.getAttribute("open"),null);

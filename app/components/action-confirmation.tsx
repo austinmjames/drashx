@@ -58,7 +58,7 @@ export function useActionConfirmation() {
   }, []);
 
   const confirmationDialog = request ? (
-    <dialog ref={dialog} aria-labelledby={id + "-title"} aria-describedby={id + "-description"}
+    <dialog ref={dialog} data-dx-action-confirmation aria-labelledby={id + "-title"} aria-describedby={id + "-description"}
       className="fixed inset-0 m-auto max-h-[85dvh] w-[calc(100%-2rem)] max-w-md overflow-auto rounded-2xl border border-border-control bg-md-dialog p-4 text-fg-primary shadow-xl backdrop:bg-scrim/50 forced-colors:border-2 sm:p-5"
       onCancel={event => { event.preventDefault(); event.stopPropagation(); finish(false); }}
       onKeyDown={event => { if (event.key === "Escape") event.stopPropagation(); }}

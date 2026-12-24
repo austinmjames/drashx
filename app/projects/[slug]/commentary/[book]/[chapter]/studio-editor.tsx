@@ -77,11 +77,13 @@ export function StudioActionForm({ action, children, confirm, reset = false, clo
   useEffect(()=>onPendingChange?.(pending),[pending,onPendingChange]);
   const router = useRouter();
   const refreshCommentary = useCommentaryRefresh();
-  function submit(event: FormEvent<HTMLFormElement>) {
+  const confirmation=useActionConfirmation();
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (confirm && !window.confirm(confirm)) return;
+    if(pending)return;
     const form = event.currentTarget;
     const data = new FormData(form);
+    if (confirm && !await confirmation.confirm({title:confirm,description:"This changes the saved content. You cannot undo this action.",action:confirm.startsWith("Delete")?"Delete reply":"Reset translation",destructive:true},(event.nativeEvent as SubmitEvent).submitter as HTMLElement|null)) return;
     setState(undefined);
     transition(async () => {
       try {
@@ -102,6 +104,7 @@ export function StudioActionForm({ action, children, confirm, reset = false, clo
   return <form onSubmit={submit} className={className}>
     <fieldset disabled={pending} className="grid min-w-0 gap-2">{children}</fieldset>
     {state && !state.ok && <div className="mt-2"><StatusNotice tone="error">{state.message}</StatusNotice></div>}
+    {confirmation.confirmationDialog}
   </form>;
 }
 

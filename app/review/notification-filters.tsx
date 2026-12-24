@@ -4,6 +4,7 @@ import { Check, LoaderCircle, Minus, RotateCcw, UsersRound } from "lucide-react"
 import { useRouter } from "next/navigation";
 import { useEffect, useOptimistic, useState, useTransition } from "react";
 import { SelectMenu } from "@/app/components/select-menu";
+import { StatusNotice } from "@/app/components/status-notice";
 import { reviewFilterStatus,reviewHref,reviewWithoutCursor,type ReviewQuery } from "@/lib/personal-review";
 
 type FilterIntent={query:ReviewQuery;control:"status"|"person"|null};
@@ -48,5 +49,5 @@ export function NotificationFilters({query,authors,branchResolution=false}:{quer
 }
 export function ReviewRetry(){
  const router=useRouter(),[pending,start]=useTransition();
- return <div role="status" className="flex flex-wrap items-center gap-2 text-sm text-fg-secondary"><span>Review is temporarily unavailable.</span><button type="button" aria-busy={pending||undefined} disabled={pending} onClick={()=>start(()=>router.refresh())} className="inline-flex min-h-11 items-center gap-1.5 rounded-lg px-3 text-md-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><RotateCcw aria-hidden="true" className={`size-4 ${pending?"motion-safe:animate-spin":""}`}/>{pending?"Retrying…":"Try again"}</button></div>;
+ return <StatusNotice tone="error"><div className="flex flex-wrap items-center gap-2"><span>Review is temporarily unavailable.</span><button type="button" aria-busy={pending||undefined} disabled={pending} onClick={()=>start(()=>router.refresh())} className="inline-flex min-h-11 items-center gap-1.5 rounded-lg px-3 text-md-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><RotateCcw aria-hidden="true" className={`size-4 ${pending?"motion-safe:animate-spin":""}`}/>{pending?"Retrying…":"Try again"}</button></div></StatusNotice>;
 }
