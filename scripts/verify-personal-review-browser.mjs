@@ -1798,9 +1798,9 @@ try{
       const received=await open(recipient,width,"/projects");
       const rp=received.p,section=rp.getByRole("region",{name:/Project invitations/});
       await section.getByText("Unshared fixture",{exact:true}).waitFor();
-      const navigation=width===390?rp.getByRole("link",{name:/Project invitations, 1 pending/}).first():rp.getByRole("button",{name:/pending project invitations/}).first();
+      const navigation=rp.getByRole("button",{name:/pending project invitations/}).filter({visible:true}).first();
       await navigation.waitFor();
-      if(width!==390){await navigation.click();await rp.getByRole("link",{name:/Project invitations/}).first().click();await section.getByText("Unshared fixture",{exact:true}).waitFor();}
+      await navigation.click();await rp.getByRole("dialog",{name:"Projects",exact:true}).getByRole("link",{name:/Project invitations/}).click();await section.getByText("Unshared fixture",{exact:true}).waitFor();
       if(process.env.DRASHX_DIRECT_INVITE_SHOT&&width===390)await rp.screenshot({path:process.env.DRASHX_DIRECT_INVITE_SHOT});
       await section.getByRole("button",{name:"Accept invitation",exact:true}).click();
       await rp.waitForURL(url=>url.pathname==="/projects/unshared-fixture");

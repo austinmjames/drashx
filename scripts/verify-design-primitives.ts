@@ -1,0 +1,28 @@
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {dialogSurfaceClass} from "../app/components/dialog-surface";
+import {actionButtonClass} from "../app/components/action-button";
+
+const read=(path:string)=>readFileSync(new URL("../"+path,import.meta.url),"utf8");
+for(const token of ["bg-md-dialog","text-fg-primary","border-border-control","backdrop:bg-scrim/50","forced-colors:border-2"]){
+  assert(dialogSurfaceClass.split(" ").includes(token),`Shared dialog uses ${token}`);
+}
+for(const file of [
+  "app/components/action-confirmation.tsx",
+  "app/components/manuscript-footnote-controls.tsx",
+  "app/projects/[slug]/commentary/[book]/[chapter]/studio-editor.tsx",
+  "app/projects/[slug]/export/article-selection.tsx"
+]){
+  const source=read(file);
+  assert(source.includes("dialogSurfaceClass"),`${file} uses the common modal surface`);
+  assert(!source.includes("backdrop:bg-black/"),`${file} cannot retire theme scrim parity`);
+}
+const footer=read("app/components/site-footer.tsx");
+assert(!footer.includes("text-black hover:bg-md-surface-high dark:text-white"));
+assert(footer.includes("text-fg-primary hover:bg-md-surface-high"));
+for(const variant of ["primary","tonal","quiet","outlined"] as const){
+  assert(actionButtonClass(variant,true).includes("size-11"));
+  assert(actionButtonClass(variant).includes("min-h-11"));
+}
+assert(actionButtonClass("primary",false,true).includes("min-h-12"));
+console.log("Shared Material 3 action and centered dialog visual tokens, scrim, footer, and auth sizing verified.");

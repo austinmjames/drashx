@@ -3,7 +3,7 @@ import {ProjectResearchLinks} from "@/app/components/project-research-links";
 import {decodeScopeCatalog} from "@/lib/project-public-scope";
 import {readNamedProjectTranslations} from "@/lib/named-project-translations-server";
 import {ProjectSupportManager} from "@/app/components/project-support-manager";
-import {ProjectAnnouncementManager} from "@/app/components/project-community";
+import {ProjectAnnouncementManager,ProjectLatestUpdate} from "@/app/components/project-community";
 import {memberBioMap} from "@/lib/project-member-bios";
 import {ProjectMemberBio} from "./project-member-bio";
 import { DirectInviteForm } from "./direct-invite-form";
@@ -163,6 +163,8 @@ async function ProjectDetail({
   const scopeResult=publication?.enabled&&isOwner&&activeSection==="details"?await supabase.rpc("my_project_scope_catalog",{p_project:project.id}):null;
   const publicScope=scopeResult?.error?null:decodeScopeCatalog(scopeResult?.data);
   const publicPageHref=resolveProjectPublicPageHref(publicPageResult?.error?null:publicPageResult?.data,publication);
+  const canManageShareLinks=isOwner&&(linkCapability?.data===true||Array.isArray(linkRows?.data)&&linkRows.data.length>0);
+  const canManagePublicWorks=workCapability?.data===true||Array.isArray(workRows?.data)&&workRows.data.length>0;
   const wordContributions=wordResult.error?null:decodeProjectWordContributions(wordResult.data);
   const contributions=countResult.error?null:decodeProjectContributions(countResult.data);
   const unavailableWords=!!wordResult.error&&!["PGRST202","42883"].includes(wordResult.error.code??"")||!!wordResult.data&&!wordContributions;
@@ -207,7 +209,7 @@ async function ProjectDetail({
   const memberMessage = error === "role" ? "Choose a valid access level." : "Could not change this collaborator’s access. Refresh and try again.";
 
   return (
-    <main className="mx-auto flex w-full min-w-0 max-w-4xl flex-1 flex-col gap-3 px-4 py-3 sm:gap-4 sm:px-6 sm:py-6">
+    <main className={`mx-auto flex w-full min-w-0 flex-1 flex-col gap-3 px-4 py-3 sm:gap-4 sm:px-6 sm:py-6 ${activeSection==="details"?"max-w-5xl":"max-w-4xl"}`}>
       <header className="flex min-w-0 flex-wrap items-center justify-between gap-2">
         <div className={pageBackTitleRowClass+" w-full sm:w-auto sm:flex-1"}>
           <PageBackLink href="/projects" label="Back to projects" />
@@ -216,12 +218,7 @@ async function ProjectDetail({
             <p className="text-xs font-medium text-fg-secondary">{isOwner ? "Project owner" : PROJECT_ACCESS_LABELS[level]}</p>
           </div>
         </div>
-        {activeSection==="details"&&<div className="flex w-full flex-wrap items-center gap-1 sm:w-auto">
-          <ProjectPublicPageLink href={publicPageHref}/>
-          <PendingRouteLink href={`/projects/${encodeURIComponent(slug)}/export`} className="inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-full border border-border-control px-3 text-xs font-medium text-fg-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring sm:text-sm">
-            <FileDown aria-hidden="true" className="size-3.5 shrink-0" /> Export
-          </PendingRouteLink>
-        </div>}
+
       </header>
 
       <nav aria-label="Project details sections" className="grid grid-cols-[1.1fr_1.15fr_0.85fr] gap-1 rounded-2xl bg-md-surface-container p-1 sm:flex sm:w-fit sm:rounded-full">
@@ -250,7 +247,8 @@ async function ProjectDetail({
       {error && query.saveFailed === "1" ? <RedirectErrorToast message={projectError} parameter="saveFailed" /> : null}
       {query.publicationError==="1"&&<StatusNotice tone="error">Project visibility was not changed. Review the current details and try again.</StatusNotice>}
       {query.publicationSaved==="1"&&<RedirectSuccessToast message="Project visibility updated." parameter="publicationSaved"/>}
-      <section aria-label="Project details" className="grid min-w-0 gap-2 rounded-2xl bg-md-surface-container p-3 sm:p-4">
+      <div data-project-dashboard className="grid min-w-0 items-start gap-3 sm:gap-4 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+      <section aria-label="Project details" className="grid min-w-0 gap-2 rounded-2xl bg-md-surface-container p-3 sm:p-4 lg:col-start-1 lg:row-start-1">
         <div className="grid min-w-0 grid-cols-[4.5rem_minmax(0,1fr)] items-start gap-2 sm:grid-cols-[5rem_minmax(0,1fr)] sm:gap-4">
           <div data-project-identity-badge className="grid min-w-0 justify-items-center pt-1">
             {isOwner&&directory.badgesReady?<ProjectBadgeSettings slug={project.slug} name={project.title} saved={badge} richIconsReady={directory.richIconsReady}/>:<ProjectBadge slug={project.slug} name={project.title} badge={badge} size="preview"/>}
@@ -265,17 +263,28 @@ async function ProjectDetail({
           <div className="flex min-w-0 flex-wrap items-baseline gap-x-1.5"><dt>Started</dt><dd className="font-medium text-fg-primary"><time dateTime={project.created_at}>{new Intl.DateTimeFormat("en-US",{dateStyle:"medium",timeZone:"UTC"}).format(new Date(project.created_at))}</time></dd></div>
           <div className="flex min-w-0 flex-wrap items-baseline gap-x-1.5"><dt>Current members</dt><dd className="font-medium tabular-nums text-fg-primary">{members?.length??"Unavailable"}</dd></div>
         </dl>
+        <div data-project-context-actions className="flex min-w-0 flex-wrap items-center gap-2">
+          <ProjectPublicPageLink href={publicPageHref}/>
+          <PendingRouteLink href={`/projects/${encodeURIComponent(slug)}/export`} className={actionButtonClass("outlined")+" shrink-0"}>
+            <FileDown aria-hidden="true" className="size-4 shrink-0" /> Export
+          </PendingRouteLink>
+        </div>
       </section>
-      {isAdmin&&<ProjectAnnouncementManager projectId={project.id} slug={project.slug}/>}
-      {publication&&<ProjectPublication slug={project.slug} value={publication} scope={publicScope}/>}
-      {isOwner&&(linkCapability?.data===true||Array.isArray(linkRows?.data)&&linkRows.data.length>0)&&<Link className={accountSecondaryButtonClass+" self-start"} href={"/projects/"+encodeURIComponent(project.slug)+"/link-share"}>Manage share links</Link>}
-      {(workCapability?.data===true||Array.isArray(workRows?.data)&&workRows.data.length>0)&&<Link className={accountSecondaryButtonClass+" self-start"} href={"/projects/"+encodeURIComponent(project.slug)+"/publication"}>Manage public works</Link>}
-      <ProjectProgress
-        progress={progressError ? null : progress as ProjectProgressData | null}
-        slug={project.slug}
-      />
-
-          <ProFeaturePrompts complimentaryPro={hasComplimentaryProjectPro(user, project.owner_id, role)} />
+      <ProjectLatestUpdate projectId={project.id} canManage={isAdmin} publicPath={publicPageHref}/>
+      <div data-project-core-progress className="min-w-0 lg:col-start-1 lg:row-start-2">
+        <ProjectProgress progress={progressError ? null : progress as ProjectProgressData | null} slug={project.slug}/>
+      </div>
+      <div data-project-management className="grid min-w-0 content-start gap-3 lg:col-start-2 lg:row-start-2">
+        {(isAdmin||publication?.enabled||publication?.published||canManageShareLinks||canManagePublicWorks)&&<h2 className="text-base font-semibold">Project tools</h2>}
+        {isAdmin&&<ProjectAnnouncementManager projectId={project.id} slug={project.slug}/>}
+        {publication&&<ProjectPublication slug={project.slug} value={publication} scope={publicScope}/>}
+        {(canManageShareLinks||canManagePublicWorks)&&<section aria-label="Project publishing tools" className="divide-y divide-border-subtle overflow-hidden rounded-2xl bg-md-surface-container">
+          {canManageShareLinks&&<PendingRouteLink className="flex min-h-11 min-w-0 items-center gap-2 px-3 py-2 text-sm font-medium hover:bg-md-surface-high focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus-ring" href={"/projects/"+encodeURIComponent(project.slug)+"/link-share"}><span className="min-w-0 flex-1">Manage share links</span><ChevronRight className="size-4 shrink-0 rtl:rotate-180" aria-hidden="true"/></PendingRouteLink>}
+          {canManagePublicWorks&&<PendingRouteLink className="flex min-h-11 min-w-0 items-center gap-2 px-3 py-2 text-sm font-medium hover:bg-md-surface-high focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus-ring" href={"/projects/"+encodeURIComponent(project.slug)+"/publication"}><span className="min-w-0 flex-1">Manage public works</span><ChevronRight className="size-4 shrink-0 rtl:rotate-180" aria-hidden="true"/></PendingRouteLink>}
+        </section>}
+        <ProFeaturePrompts complimentaryPro={hasComplimentaryProjectPro(user, project.owner_id, role)} />
+      </div>
+      </div>
         </section>
       ) : null}
 

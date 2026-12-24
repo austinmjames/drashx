@@ -7,6 +7,7 @@ import { ChevronDown, FilePenLine, Italic, Trash2 } from "lucide-react";
 import { useId, useLayoutEffect, useRef, useState } from "react";
 import {useActionConfirmation} from "./action-confirmation";
 import {showActionToast} from "./action-toast";
+import { dialogSurfaceClass } from "./dialog-surface";
 import { accountButtonClass, accountControlClass, accountSecondaryButtonClass } from "./account-fields";
 import { FootnoteText } from "./footnote-text";
 import { footnoteEditorDocument, serializeFootnoteDocument } from "@/lib/footnote-format";
@@ -140,7 +141,7 @@ export function ManuscriptFootnoteControls({ editor, icon, buttonClass, disabled
     <dialog ref={dialog} aria-labelledby={id}
       onKeyDownCapture={event=>{if(event.key==="Escape"){event.preventDefault();event.stopPropagation();dialog.current?.close();}}}
       onClose={()=>{if (resumeEditor.current) editor?.commands.focus();else returnTo.current?.focus({preventScroll:true});}}
-      className="m-auto w-[min(32rem,calc(100%-2rem))] max-h-[85dvh] overflow-auto rounded-2xl border border-border-control bg-md-dialog p-5 text-fg-primary backdrop:bg-black/50">
+      className={dialogSurfaceClass + " m-auto w-[min(32rem,calc(100%-2rem))] max-h-[85dvh] overflow-auto p-5"}>
       <div className="grid gap-3">
         <h2 id={id} className="text-lg font-semibold">{"insertAt" in target ? "Add footnote" : "Edit footnote"}</h2>
         <div className="grid gap-1">

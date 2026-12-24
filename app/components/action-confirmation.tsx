@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { accountButtonClass, accountSecondaryButtonClass } from "./account-fields";
 import { showActionToast } from "./action-toast";
+import { dialogSurfaceClass } from "./dialog-surface";
 
 export type ActionConfirmation = { title: string; description: string; action: string; destructive?: boolean };
 type Intent = { resolve: (accepted: boolean) => void; trigger: HTMLElement | null };
@@ -59,7 +60,7 @@ export function useActionConfirmation() {
 
   const confirmationDialog = request ? (
     <dialog ref={dialog} data-dx-action-confirmation aria-labelledby={id + "-title"} aria-describedby={id + "-description"}
-      className="fixed inset-0 m-auto max-h-[85dvh] w-[calc(100%-2rem)] max-w-md overflow-auto rounded-2xl border border-border-control bg-md-dialog p-4 text-fg-primary shadow-xl backdrop:bg-scrim/50 forced-colors:border-2 sm:p-5"
+      className={dialogSurfaceClass + " fixed inset-0 m-auto max-h-[85dvh] w-[calc(100%-2rem)] max-w-md overflow-auto p-4 sm:p-5"}
       onCancel={event => { event.preventDefault(); event.stopPropagation(); finish(false); }}
       onKeyDown={event => { if (event.key === "Escape") event.stopPropagation(); }}
       onClose={event => { event.stopPropagation(); if (!dialog.current?.open) finish(false); }}>

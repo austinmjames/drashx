@@ -399,8 +399,13 @@ select:not([multiple]):not([size]):not([data-native-select="custom"])[aria-inval
   border: 0;
 }
 
+/* Layout-only reserve for one mobile header row plus its safe area. Keep this
+ * outside the shared theme block mirrored by the offline reader. */
+:root { --site-header-height: calc(4rem + env(safe-area-inset-top)); }
+
 /* Reader tools align with the full-width workspace; marketing navigation stays centered. */
 @media (width >= 768px) {
+  :root { --site-header-height: 4rem; }
   body:has([data-reader-workspace]) .dx-site-header-frame {
     max-width: none;
   }

@@ -19,7 +19,7 @@ const sections = [
       "Use the single search field at the top. Choose All, Verse, Article, Commentary, Resources, or Users. Try Genesis 1:1 or a phrase from a verse. Articles and commentary are searched in the current project.",
       "Choose Resources to find people and places, maps, historical events, Strong’s concordance, or the offline library. Try Jerusalem, map Jerusalem, or Fall of Samaria. Exact verse references remain first in All; the Resources filter searches public reference tools, not private project writing. Open Research → Resources to browse the available tools.",
       "The Scripture library includes the Hebrew Bible, New Testament, Book of Mormon and Quran. Browse texts organizes them by religious tradition and collection. Choose Sections (Works by section on larger screens) for reference works organized by section rather than chapter and verse.",
-      "On a phone, open the … menu beside search and choose Browse books. On a computer, use the book icon beside search. The book browser starts with the active project’s preferred religion, or your profile’s religion when the project has no preference. Go back to All religions to see the other paths. Each path opens the same shared book and keeps your project active. You do not need an account to read.",
+      "Outside the reader, open Browse books from navigation, or use the Scripture library icon when shown. The book browser starts with the active project’s preferred religion, or your profile’s religion when the project has no preference. Use Back through the collections to reach All religions and see the other paths. In the reader, select the current book and chapter together to browse. Each path opens the same shared book and keeps your project active. You do not need an account to read.",
     ],
   },
   {
@@ -27,7 +27,7 @@ const sections = [
     icon: ScanText,
     steps: [
       "Read original text alongside an available English edition: Hebrew, Greek, Arabic, or the English original of the Book of Mormon. Shared Bible passages use the same verse links even when tradition-specific labels differ (for example, Bereishit or Genesis). The Quran and Book of Mormon are Scripture collections, not reference-only resources.",
-      "Scroll to keep reading. The current book and chapter (or surah) stay at the top of the reading pane until the next chapter reaches it. Select the book title to choose another book in that collection, or go back to browse other collections. Select the chapter number to choose a chapter. The global search field remains available for new searches.",
+      "Scroll to keep reading. The current book and chapter (or surah) stay at the top of the reading pane until the next chapter reaches it. Select the combined book and chapter heading to choose a chapter. Use Back to browse books, collections, and then all religions. The global search field remains available for new searches.",
       "Open Reader options on the right of the sticky book and chapter header. Choose languages, available editions, text sizes and layout. Hebrew-specific controls appear for the Hebrew original. Compare available English editions without replacing saved project edits. Some texts have fewer editions or word-study features.",
       "Where original-language study data is available, tap a word to see transliteration, grammar and definitions. Open References for indexed matches, switch between Original and Translation when offered, or choose a verse without leaving your project. Reference snippets use the public translation.",
     ],
@@ -37,7 +37,7 @@ const sections = [
     icon: FolderPlus,
     steps: [
       "Sign in on a phone, tablet, or computer. Use Create project if you have none, or the create-new-project option in the project menu. Enter a name and create the project. No book selection is required.",
-      "Your active project appears at the top of the desktop sidebar or just below search on a phone. The project menu separates Current project, Switch project and Manage. Review counts appear beside projects when relevant. Check the active project before editing; your work stays in that project. Use Editor to return to writing.",
+      "Your active project appears at the top of the desktop sidebar or as a project icon immediately to the right of search on smaller screens. Select the icon to see project names, switch projects, or manage them. The project menu separates Current project, Switch project and Manage. Review counts appear beside projects when relevant. Check the active project before editing; your work stays in that project. Use Editor to return to writing.",
     ],
   },
   {
