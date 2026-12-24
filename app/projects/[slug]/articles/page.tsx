@@ -1,3 +1,4 @@
+import { FootnoteText } from "@/app/components/footnote-text";
 import { ProjectBadge } from "@/app/components/project-badge";
 import { currentReaderProjects } from "@/lib/reader-projects";
 import type { Metadata } from "next";
@@ -77,7 +78,7 @@ async function ArticleManager({params,searchParams}:{params:Promise<{slug:string
               {detail?.error||!doc?<StatusNotice tone="warning">This article could not be previewed.</StatusNotice>:
                 <article className="min-w-0 space-y-3 leading-relaxed [overflow-wrap:anywhere]">
                   <ArticleProse node={doc}/>
-                  {footnotes.length>0&&<details><summary className="cursor-pointer text-sm font-medium">Footnotes ({footnotes.length})</summary><ol className="mt-2 grid gap-2">{footnotes.map(note=><li key={note.number} className="whitespace-pre-wrap text-sm"><span className="me-2 font-mono">{`{${note.number}}`}</span>{note.body}</li>)}</ol></details>}
+                  {footnotes.length>0&&<details><summary className="cursor-pointer text-sm font-medium">Footnotes ({footnotes.length})</summary><ol className="mt-2 grid gap-2">{footnotes.map(note=><li key={note.number} className="whitespace-pre-wrap text-sm"><span className="me-2 font-mono">{`{${note.number}}`}</span><FootnoteText body={note.body}/></li>)}</ol></details>}
                 </article>}
             </>}
         </section>

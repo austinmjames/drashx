@@ -1,4 +1,5 @@
-import {normalizeEntityQuery, type ResearchEntity, type PlaceLocation} from "./research-entities";
+import {type ResearchEntity, type PlaceLocation} from "./research-entities";
+import {normalizeResearchDisplayQuery} from "./research-display";
 export type MapRegion={id:string;label:string;bounds:number[];width:number;height:number;paths:string[];lakes:string[];rivers:string[];waterNames:string[]};
 export type MapPlace={id:string;name:string;description:string|null;aliases:string[];referenceCount:number;locations:PlaceLocation[];associationCount:number;geographyId:string|null;geographySlug:string|null;supplemental:boolean};
 export const naturalEarthSource={title:"Natural Earth 1:50m physical geography",version:"ca96624a56bd078437bca8184e78163e5039ad19",attribution:"Made with Natural Earth",license:"Public domain",rightsEvidence:"https://www.naturalearthdata.com/about/terms-of-use/",url:"https://github.com/nvkelso/natural-earth-vector/blob/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_50m_land.geojson"};
@@ -17,9 +18,9 @@ export function mapPosition(region:MapRegion,point:Pick<PlaceLocation,"longitude
  return [(point.longitude-west)/(east-west)*region.width,(north-point.latitude)/(north-south)*region.height];
 }
 export function filterMapPlaces(places:MapPlace[],region:MapRegion,raw:string){
- const query=normalizeEntityQuery(raw);if(raw.trim()&&!query)return [];
+ const query=normalizeResearchDisplayQuery(raw);if(raw.trim()&&!query)return [];
  if(!query)return places.filter(p=>p.locations.some(l=>mapPosition(region,l)));
- const matches=places.flatMap(p=>{const name=normalizeEntityQuery(p.name),aliases=p.aliases.map(normalizeEntityQuery);const score=name===query?0:aliases.includes(query)?1:name.startsWith(query)?2:aliases.some(a=>a.startsWith(query))?3:name.includes(query)||aliases.some(a=>a.includes(query))?4:-1;return score<0?[]:[{p,score}];});
+ const matches=places.flatMap(p=>{const name=normalizeResearchDisplayQuery(p.name),aliases=p.aliases.map(normalizeResearchDisplayQuery);const score=name===query?0:aliases.includes(query)?1:name.startsWith(query)?2:aliases.some(a=>a.startsWith(query))?3:name.includes(query)||aliases.some(a=>a.includes(query))?4:-1;return score<0?[]:[{p,score}];});
  return matches.sort((a,b)=>a.score-b.score).map(m=>m.p);
 }
 export function dateLabel(start:number,end:number,approximate=false){const year=(n:number)=>`${Math.abs(n)} ${n<0?"BCE":"CE"}`;return `${approximate?"c. ":""}${start===end?year(start):`${year(start)}–${year(end)}`}`;}

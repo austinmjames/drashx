@@ -1,4 +1,5 @@
 import "server-only";
+import {researchReferenceLabel} from "./research-display";
 import type {currentUser} from "./supabase/server";
 import {researchCatalog} from "./research-entity-catalog";
 import land from "@/data/research/map-land.json";
@@ -36,7 +37,7 @@ export async function loadResearchPrintAppendices(db:DB,project:number,keys:stri
    const points:PrintMapPoint[]=map.document.points.map(p=>{
     if(p.kind==="custom")return {id:p.id,label:p.label,latitude:p.latitude,longitude:p.longitude,certainty:p.certainty,source:p.source,note:p.note};
     const verified=pointEvidence(p,evidence);if(!verified)throw new Error("A selected research artifact contains an unverified location. Review it before exporting.");
-    return {id:p.id,label:p.label,latitude:verified.latitude,longitude:verified.longitude,certainty:verified.association??"Catalog candidate; association uncertain",source:[verified.source,...verified.refs].join(" · "),note:p.note};
+    return {id:p.id,label:p.label,latitude:verified.latitude,longitude:verified.longitude,certainty:verified.association??"Catalog candidate; association uncertain",source:[verified.source,...verified.refs.map(researchReferenceLabel)].join(" · "),note:p.note};
    });
    const regions=(land.regions as MapRegion[]).filter(region=>points.some(p=>mapPosition(region,p)));
    const blocks=printProjectMap({id:map.id,title:map.title,points,routes:map.document.routes},regions);
@@ -46,7 +47,7 @@ export async function loadResearchPrintAppendices(db:DB,project:number,keys:stri
   const events=sortedTimeline(t.events).map(e=>{
    const source=e.catalogId?timelineCatalog.find(c=>c.id===e.catalogId):null;
    if(e.catalogId&&!source)throw new Error("A selected research artifact contains an unverified event. Review it before exporting.");
-   return {title:e.title,modern:timelineDate(e,"modern"),hebrew:timelineDate(e,"hebrew"),group:e.group,opinion:e.opinion,source:source?[source.citation,source.url,...source.refs].filter(Boolean).join(" · "):"Project-authored date or chronology",note:e.note};
+   return {title:e.title,modern:timelineDate(e,"modern"),hebrew:timelineDate(e,"hebrew"),group:e.group,opinion:e.opinion,source:source?[source.citation,source.url,...source.refs.map(researchReferenceLabel)].filter(Boolean).join(" · "):"Project-authored date or chronology",note:e.note};
   });
   return {key,title:t.title,revision:t.revision,blocks:printProjectTimeline({id:t.id,title:t.title,events})};
  });

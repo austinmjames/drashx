@@ -1,8 +1,9 @@
 import "server-only";
+import {normalizeResearchDisplayQuery} from "@/lib/research-display";
 import {readFileSync} from "node:fs";
 import {join} from "node:path";
 import {gunzipSync} from "node:zlib";
-import {entityIdPattern,normalizeEntityQuery,type ResearchCatalog,type ResearchEntity,type ResearchEntitySummary,type EntityKind} from "@/lib/research-entities";
+import {entityIdPattern,type ResearchCatalog,type ResearchEntity,type ResearchEntitySummary,type EntityKind} from "@/lib/research-entities";
 import {additionalJerusalemPoint} from "@/lib/research-maps";
 const file=join(process.cwd(),"data","research","entities.json.gz");
 const pageSize=24;
@@ -20,7 +21,7 @@ function loaded(){
   if(!entityIdPattern.test(entity.id)||byId.has(entity.id)||!["person","place"].includes(entity.kind)||
     typeof entity.name!=="string"||!Array.isArray(entity.aliases)||!Array.isArray(entity.forms)||!Array.isArray(entity.references))throw Error("Invalid research entity");
   byId.set(entity.id,entity);
-  return {entity,name:normalizeEntityQuery(entity.name),aliases:[...entity.aliases,...entity.forms.map(form=>form.text)].map(normalizeEntityQuery),description:normalizeEntityQuery([entity.description,entity.region,entity.sourceType].filter(Boolean).join(" "))};
+  return {entity,name:normalizeResearchDisplayQuery(entity.name),aliases:[...entity.aliases,...entity.forms.map(form=>form.text)].map(normalizeResearchDisplayQuery),description:normalizeResearchDisplayQuery([entity.description,entity.region,entity.sourceType].filter(Boolean).join(" "))};
  });
  cached={data,byId,entries};return cached;
 }
@@ -44,7 +45,7 @@ function rank(entry:Entry,query:string){
 }
 export function researchEntitySearch(raw:unknown,kind:unknown,page:unknown){
  if(typeof raw!=="string"||raw.length>100||typeof kind!=="string"||!["all","person","place"].includes(kind)||!Number.isSafeInteger(page)||Number(page)<1||Number(page)>1000)return null;
- const query=normalizeEntityQuery(raw);
+ const query=normalizeResearchDisplayQuery(raw);
  if(raw.trim()&&!query)return {total:0,items:[],page:Number(page),pageSize};
  const matches=loaded().entries.filter(entry=>kind==="all"||entry.entity.kind===kind).flatMap(entry=>{
   const score=query?rank(entry,query):0;return score<0?[]:[{entity:entry.entity,score}];

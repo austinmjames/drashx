@@ -309,7 +309,7 @@ export function VerseCard({ passage, marked, children, displayLabel, permalink, 
   const hasCommentary = (useContext(FreshCommentary)[passage.id] ?? commentaryCount) > 0;
   const trigger = useRef<HTMLButtonElement>(null);
   return <article id={passage.id} data-studio-verse-card aria-labelledby={`${passage.id}-commentary-trigger`}
-    className={`relative scroll-mt-[calc(var(--site-header-height,7.5625rem)+1rem)] md:scroll-mt-[calc(var(--site-header-height,4.3125rem)+1rem)] cursor-pointer py-4 ${active || (marked && !selection.selected) ? "bg-highlight-selection" : ""}`}
+    className={`relative scroll-mt-[calc(var(--site-header-height,7.5625rem)+4.5rem)] md:scroll-mt-[calc(var(--site-header-height,4.3125rem)+4.5rem)] cursor-pointer py-4 ${active || (marked && !selection.selected) ? "bg-highlight-selection" : ""}`}
     onClick={event => {
       const target = event.target;
       if (!(target instanceof Element) || target.closest("a, button, input, select, textarea, label, summary, form, [role=button], [contenteditable], [data-verse-action]")) return;
@@ -319,7 +319,7 @@ export function VerseCard({ passage, marked, children, displayLabel, permalink, 
     }}>
     {coverage?.showCommentary && hasCommentary && <span data-verse-coverage="commentary" data-coverage-color={resolveCoverageColor("commentary",coverage.commentaryColor)} className="dx-verse-coverage-rail dx-verse-coverage-commentary" role="note" aria-label="Commentary present" title="Commentary present"/>}
     {coverage?.showTranslation && translated && <span data-verse-coverage="translation" data-edited-translation data-coverage-color={resolveCoverageColor("translation",coverage.translationColor)} className="dx-verse-coverage-rail dx-verse-coverage-translation" role="note" aria-label="Edited translation" title="Saved project translation edit"/>}
-    <span id={resumeAnchor} aria-hidden="true" className="relative -top-4 block h-0 scroll-mt-[calc(var(--site-header-height,7.5625rem)+1rem)] md:scroll-mt-[calc(var(--site-header-height,4.3125rem)+1rem)]" />
+    <span id={resumeAnchor} aria-hidden="true" className="relative -top-4 block h-0 scroll-mt-[calc(var(--site-header-height,7.5625rem)+4.5rem)] md:scroll-mt-[calc(var(--site-header-height,4.3125rem)+4.5rem)]" />
     <div className="relative">
       <button ref={trigger} id={`${passage.id}-commentary-trigger`} type="button" aria-pressed={active}
         aria-label={`Open commentary for ${passage.title} ${displayLabel ?? `${passage.chapter}:${passage.verse}`}`}

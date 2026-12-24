@@ -1,4 +1,5 @@
 import {normalizeEntityQuery,type ResearchEntity} from "./research-entities";
+import {normalizeResearchDisplayQuery} from "./research-display";
 import {additionalJerusalemPoint,type MapRegion,mapPosition} from "./research-maps";
 import {parseReference} from "./references";
 import {historicalEvents,narrativeSections} from "./research-timelines";
@@ -21,14 +22,14 @@ export function mapEvidence(entities:ResearchEntity[]):Evidence[]{
 export function pointEvidence(point:Point,evidence:Evidence[]){return point.kind==="catalog"?evidence.find(e=>e.catalogId===point.catalogId&&e.modernId===point.modernId):null;}
 export function pointPosition(point:Point,evidence:Evidence[],region:MapRegion){const location=point.kind==="custom"?point:pointEvidence(point,evidence);return location?mapPosition(region,location):null;}
 export function searchMapEvidence(evidence:Evidence[],q:string){
- const query=normalizeEntityQuery(q);if(!query)return [];
+ const query=normalizeResearchDisplayQuery(q);if(!query)return [];
  const parsed=parseReference(q);
  const eventRefs:string[]=[...historicalEvents,...narrativeSections].filter(e=>normalizeEntityQuery(e.title).includes(query)).flatMap(e=>[...e.refs]);
  const eventPlaces=historicalEvents.filter(e=>normalizeEntityQuery(e.title).includes(query)).map(e=>String(e.place));
  // A passage-linked search, not a new location assertion: no result if the
  // verified catalog has no eligible associated coordinate.
  if(["wedding miracle","wedding at cana","water into wine"].includes(query))eventRefs.push("John.2.1","John.2.2","John.2.11");
- return evidence.filter(e=>e.search.includes(query)||eventPlaces.includes(e.catalogId)||e.refs.some(ref=>{
+ return evidence.filter(e=>normalizeResearchDisplayQuery(e.search).includes(query)||eventPlaces.includes(e.catalogId)||e.refs.some(ref=>{
   if(eventRefs.includes(ref))return true;
   if(!parsed||parsed.chapter===null)return false;
   const [book,chapter,verse]=ref.split(".");

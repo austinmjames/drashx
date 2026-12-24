@@ -7,7 +7,7 @@ import { readerPositionAge, readerPositionAnchor, serializeReaderPosition } from
 import { sameReaderCollection } from "@/lib/library";
 import { StatusNotice } from "@/app/components/status-notice";
 import { pageTitleRowClass } from "@/app/components/page-back-link";
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, useMemo, type ReactNode } from "react";
 import { PROJECT_READER_SELECTION, READER_VISIBLE_REFERENCE, projectPassageHref, publicPassageHref } from "@/lib/project-passage";
 import { ChapterArticleActions, VerseCard, useChapterRegistration } from "@/app/projects/[slug]/commentary/[book]/[chapter]/studio-shell";
 import { loadAdjacentProjectChapter } from "@/app/projects/[slug]/commentary/[book]/[chapter]/chapter-batch";
@@ -15,6 +15,8 @@ import { hebrewBibleName, readerBookName, type ReaderNaming } from "@/lib/reader
 import { TRANSLATION_COVERAGE_CHANGED,type ChapterCoverage,type TranslationCoverageChange,type VerseCoverageRow } from "@/lib/reader-coverage";
 import { registerChapterDisplayOptions } from "@/app/components/reader-display-options";
 import { PublicVerseTranslation } from "@/app/components/public-translation-choice";
+import { StickyChapterHeader } from "@/app/components/sticky-chapter-header";
+import { numberedChapterIndex, type ChapterIndex } from "@/lib/reader-navigation";
 import { Skeleton } from "@/app/components/skeleton";
 import { useReaderPrefs } from "@/app/components/use-reader-prefs";
 import {OriginalSourceScope,OriginalSourceLabel,OriginalSourceVerse} from "@/app/components/public-original-source";
@@ -62,6 +64,7 @@ function PublicChapterLinks({ chapter, naming }: { chapter: ReaderChapter; namin
 
 export function Reader({
   initial,
+  chapterIndex,
   naming = "neutral",
   highlight,
   project,
@@ -75,6 +78,7 @@ export function Reader({
   coverage,
 }: {
   initial: ReaderChapter;
+  chapterIndex: ChapterIndex;
   naming?: ReaderNaming;
   highlight: VerseHighlight | null;
   project?: string;
@@ -88,6 +92,8 @@ export function Reader({
   coverage?: ChapterCoverage;
 }) {
   const registerChapter=useChapterRegistration();
+  const pickerChapters=useMemo(()=>numberedChapterIndex(chapterIndex,numbering),[chapterIndex,numbering]);
+  const [visibleNumber,setVisibleNumber]=useState<{slug:string;chapter:number;display:number}|null>(null);
   const [adjacent,setAdjacent]=useState<Record<string,Awaited<ReturnType<typeof loadAdjacentProjectChapter>>>>({});
   const prefs = useReaderPrefs();
   const [localCoverage,setLocalCoverage]=useState<Record<number,{edited:boolean;snapshot:VerseCoverageRow}>>({});
@@ -282,7 +288,7 @@ export function Reader({
       if (goingUp && top > -40 && top < 240) void load("prev");
 
       const header = Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--site-header-height"));
-      const threshold = (Number.isFinite(header) ? header : 72) + 16;
+      const threshold = (Number.isFinite(header) ? header : 72) + 1;
       // A heading above the reading line is not enough: the whole chapter
       // may already be offscreen. In the gap, use the next visible chapter,
       // including just after compensation for a prepended chapter.
@@ -303,7 +309,7 @@ export function Reader({
       if (positionCookie && !settlingResume.current && visible?.dataset.slug && visible.dataset.chapter) {
         // Track the line just inside the reading area, below sticky chrome and
         // scroll margin. Use the verse's text card rather than any front matter.
-        const readingLine = threshold + 20;
+        const readingLine = threshold + (visible.querySelector<HTMLElement>("[data-reader-sticky-header]")?.offsetHeight ?? 56) + 20;
         const item = visible === current ? [...visible.querySelectorAll<HTMLElement>("[data-reading-verse] > article")]
           .find(node => {
             const rect = node.getBoundingClientRect();
@@ -326,7 +332,7 @@ export function Reader({
       const path=project?projectPassageHref(project,slug,Number(chapter)):`/read/${slug}/${chapter}`;
       const displayChapter = numbering === "english"
         ? Number([...visible.querySelectorAll<HTMLElement>("[data-numbered-chapter]")]
-            .findLast(element => element.getBoundingClientRect().top < threshold)?.dataset.numberedChapter ?? visible.dataset.initialDisplayChapter ?? chapter)
+            .findLast(element => element.getBoundingClientRect().top < threshold + (visible.querySelector<HTMLElement>("[data-reader-sticky-header]")?.offsetHeight ?? 56))?.dataset.numberedChapter ?? visible.dataset.initialDisplayChapter ?? chapter)
         : Number(chapter);
       const visibleNumber = `${path}:${displayChapter}`;
       const pathChanged = window.location.pathname !== path;
@@ -339,6 +345,7 @@ export function Reader({
         // header's routing hook still reflects the earlier scroll-only path.
         window.dispatchEvent(new CustomEvent(READER_VISIBLE_REFERENCE,{detail:{book:slug,chapter:Number(chapter),pathname:path,displayChapter}}));
       }
+      if(lastVisibleNumber.current !== visibleNumber)setVisibleNumber({slug,chapter:Number(chapter),display:displayChapter});
       lastVisibleNumber.current = visibleNumber;
       if (slug !== initial.slug || Number(chapter) !== initial.chapter) setActiveHighlight(null);
     };
@@ -419,6 +426,8 @@ export function Reader({
             displayedVerseAddresses(numbering, chapter.osis, {chapter: chapter.chapter, verse: verse.number}).map(address => address.chapter),
           ))] : [chapter.chapter];
           const firstDisplayChapter = displayChapters[0] ?? chapter.chapter;
+          const active = visibleNumber ? visibleNumber.slug===chapter.slug&&visibleNumber.chapter===chapter.chapter : first;
+          const activeDisplay = active&&visibleNumber ? visibleNumber.display : firstDisplayChapter;
           const unit = chapter.chapterLabel && chapter.chapterLabel !== "Chapter" ? `${chapter.chapterLabel} ` : "";
           const chapterLabel = `${readerBookName(naming, chapter.slug, chapter.title)} ${unit}${displayChapters.length > 1 ? `${firstDisplayChapter}–${displayChapters.at(-1)}` : firstDisplayChapter}`;
           const showArticleActions = first ? hasIntroductions : Boolean(extra?.introductionPanel);
@@ -431,18 +440,18 @@ export function Reader({
             data-chapter={chapter.chapter}
             data-title={readerBookName(naming, chapter.slug, chapter.title)}
             data-initial-display-chapter={firstDisplayChapter}
-            className="mb-10"
+            className="pb-10"
           >
+            <StickyChapterHeader chapter={chapter} heading={Heading} chapters={pickerChapters} naming={naming} numbering={numbering} project={project} active={active} displayChapter={activeDisplay} displayLabel={String(activeDisplay)} />
             <header id={showArticleActions ? `introductions-${chapter.slug}-${chapter.chapter}` : undefined}
-              className="mb-4 scroll-mt-[calc(var(--site-header-height,7.5625rem)+1rem)] md:scroll-mt-[calc(var(--site-header-height,4.3125rem)+1rem)]">
+              className="mb-4 mt-3 scroll-mt-[calc(var(--site-header-height,7.5625rem)+4.5rem)] md:scroll-mt-[calc(var(--site-header-height,4.3125rem)+4.5rem)]">
               {(chapter.showWorkTitle ?? chapter.chapter === 1) && <p className="text-xs font-semibold tracking-[0.12em] uppercase text-fg-secondary">{chapter.work === "tanakh" || (!chapter.work && chapter.languageCode === "hbo") ? hebrewBibleName(naming) : chapter.workTitle}</p>}
-              <div className={`${pageTitleRowClass} justify-between`}>
+              {(showArticleActions||(!project&&first))&&<div className={`${pageTitleRowClass} justify-between`}>
                 <div className="flex min-w-0 flex-1 items-center gap-2">
-                  <Heading className="min-w-0 flex-1 font-display text-3xl leading-tight font-semibold tracking-tight [overflow-wrap:anywhere]">{chapterLabel}</Heading>
                   {showArticleActions && <ChapterArticleActions chapter={key} label={chapterLabel} />}
                 </div>
                 {!project && first && <PublicChapterLinks chapter={chapter} naming={naming} />}
-              </div>
+              </div>}
               {alternate && <p className="mt-1 text-xs text-fg-secondary">{verseNumberingName(numbering)}</p>}
               {prefs.show!=="translation"&&<OriginalSourceLabel/>}
             </header>

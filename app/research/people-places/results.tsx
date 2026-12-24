@@ -1,5 +1,6 @@
 "use client";
 import {useEffect,useState} from "react";
+import {researchNameLabel,researchReferenceLabel} from "@/lib/research-display";
 import Link from "next/link";
 import {ChevronLeft,ChevronRight,Map,MapPin,Search,UserRound} from "lucide-react";
 import {Skeleton} from "@/app/components/skeleton";
@@ -40,7 +41,7 @@ export function PeoplePlacesSearch({people,places,sourceUrl}:{people:number;plac
     const Icon=item.kind==="person"?UserRound:MapPin;
     return <li key={item.id}><Link href={entityHref(item.id)} prefetch={false} className="flex min-w-0 items-start gap-3 rounded-xl p-3 hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring">
      <Icon aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-md-primary"/>
-     <div className="grid min-w-0 flex-1 gap-1"><span className="font-medium text-fg-primary [overflow-wrap:anywhere]">{item.name}</span><span className="text-sm text-fg-secondary [overflow-wrap:anywhere]">{item.description||item.region||item.sourceType|| (item.kind==="place"?"Biblical place":"Biblical person/group")}{item.firstReference?" · "+item.firstReference:""}</span><span className="text-xs text-fg-secondary">{item.referenceCount} linked {item.referenceCount===1?"verse":"verses"}{item.hasLocations?" · Possible locations":""}</span></div>
+     <div className="grid min-w-0 flex-1 gap-1"><span className="font-medium text-fg-primary [overflow-wrap:anywhere]">{researchNameLabel(item.name)}</span><span className="text-sm text-fg-secondary [overflow-wrap:anywhere]">{item.description||item.region||item.sourceType|| (item.kind==="place"?"Biblical place":"Biblical person/group")}{item.firstReference?" · "+researchReferenceLabel(item.firstReference):""}</span><span className="text-xs text-fg-secondary">{item.referenceCount} linked {item.referenceCount===1?"verse":"verses"}{item.hasLocations?" · Possible locations":""}</span></div>
      <ChevronRight aria-hidden="true" className="mt-1 size-4 shrink-0 text-fg-secondary rtl:rotate-180"/>
     </Link></li>;
    })}</ul>}

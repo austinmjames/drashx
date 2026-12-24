@@ -7,9 +7,10 @@ import { usePathname } from "next/navigation";
 import { MOBILE_HEADER_ACTION, restoreHeaderControlFocus } from "./mobile-header-actions";
 import { readerLocation } from "@/lib/reader-navigation";
 import { createPortal } from "react-dom";
+import type { ReaderChapter } from "@/lib/reader-types";
 import {OriginalSourceSelector,originalDefaultTitle,useOriginalSource} from "./public-original-source";
 import { PublicTranslationSelector } from "@/app/components/public-translation-choice";
-import { useChapterDisplayOptions,useSectionDisplayOptions, type ChapterDisplayOptions,type SectionDisplayOptions } from "@/app/components/reader-display-options";
+import { chapterDisplayOptions,useSectionDisplayOptions, type ChapterDisplayOptions,type SectionDisplayOptions } from "@/app/components/reader-display-options";
 import { useOverlayScroll } from "@/app/components/use-overlay-scroll";
 import {setInterlinear,useInterlinear} from "@/app/components/use-interlinear";
 import { useReaderPrefs } from "@/app/components/use-reader-prefs";
@@ -38,22 +39,26 @@ function useNarrowViewport(maxWidth=767): boolean {
 export function ReaderHeaderOptions() {
   const path = usePathname() ?? "";
   const location = readerLocation(path);
-  const chapter = useChapterDisplayOptions(path);
   const section=useSectionDisplayOptions(path);
-  return location ? <ReaderOptions key="chapter" chapter={chapter} project={location.project} /> : section ? <ReaderOptions key={path} chapter={null} section={section}/> : null;
+  return !location && section ? <ReaderOptions key={path} chapter={null} section={section}/> : null;
 }
 
-function ReaderOptions({ chapter, project,section }: { project?: string; chapter: ChapterDisplayOptions | null;section?:SectionDisplayOptions }) {
+export function ReaderPaneOptions({chapter,project,active}: {chapter: ReaderChapter; project?: string; active:boolean}) {
+  return <ReaderOptions chapter={chapterDisplayOptions(chapter)} project={project} inline active={active} />;
+}
+
+function ReaderOptions({ chapter, project,section,inline=false,active=true }: { project?: string; chapter: ChapterDisplayOptions | null;section?:SectionDisplayOptions;inline?:boolean;active?:boolean }) {
   const phone = useNarrowViewport();
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const titleId = useId();
+  const panelId = `${titleId}-options`;
 
   function close() {
     setOpen(false);
   }
-  useEffect(()=>{const launch=(e:Event)=>{if((e as CustomEvent).detail==="reader")setOpen(true);};window.addEventListener(MOBILE_HEADER_ACTION,launch);return()=>window.removeEventListener(MOBILE_HEADER_ACTION,launch);},[]);
+  useEffect(()=>{if(!active)return;const launch=(e:Event)=>{if((e as CustomEvent).detail==="reader"&&(!inline||triggerRef.current?.getClientRects().length))setOpen(true);};window.addEventListener(MOBILE_HEADER_ACTION,launch);return()=>window.removeEventListener(MOBILE_HEADER_ACTION,launch);},[active,inline]);
 
   useEffect(() => {
     if (!open) return;
@@ -88,7 +93,7 @@ function ReaderOptions({ chapter, project,section }: { project?: string; chapter
     function onPointerDown(event: PointerEvent) {
       const target = event.target;
       if (!(target instanceof Element)) return;
-      if (target.closest("[data-reader-options]")) return;
+      if (root?.contains(target) || returnTo?.parentElement?.contains(target)) return;
       close();
     }
     document.addEventListener("keydown", onKey);
@@ -108,7 +113,7 @@ function ReaderOptions({ chapter, project,section }: { project?: string; chapter
   const panel = (
     <div
       ref={panelRef}
-      id="reader-options"
+      id={panelId}
       role="dialog"
       aria-modal="true"
       aria-labelledby={titleId}
@@ -116,7 +121,7 @@ function ReaderOptions({ chapter, project,section }: { project?: string; chapter
       className={
         phone
           ? "dx-scroll fixed inset-x-0 bottom-0 z-50 max-h-[85vh] overflow-auto rounded-t-2xl bg-md-dialog p-4 pb-[max(1rem,env(safe-area-inset-bottom))] text-fg-primary"
-          : "dx-scroll absolute right-0 z-40 mt-2 max-h-[70vh] w-80 overflow-auto rounded-2xl bg-md-dialog ring-1 ring-border-subtle p-4 text-fg-primary shadow-lg"
+          : "dx-scroll absolute end-0 z-40 mt-2 max-h-[70vh] w-[min(20rem,calc(100vw-2rem))] overflow-auto rounded-2xl bg-md-dialog ring-1 ring-border-subtle p-4 text-fg-primary shadow-lg"
       }
     >
       <div className="mb-3 flex items-center justify-between gap-3">
@@ -136,11 +141,11 @@ function ReaderOptions({ chapter, project,section }: { project?: string; chapter
     <div className="relative" data-reader-options>
       <button
         ref={triggerRef}
-        data-mobile-header-direct
+        data-mobile-header-direct={inline ? undefined : true}
         type="button"
         className={`${control} min-w-11 px-0 text-fg-primary`}
         aria-expanded={open}
-        aria-controls="reader-options"
+        aria-controls={open ? panelId : undefined}
         aria-haspopup="dialog"
         aria-label="Reader options"
         title="Reader options"

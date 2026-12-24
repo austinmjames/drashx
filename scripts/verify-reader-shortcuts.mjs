@@ -12,8 +12,8 @@ try {
   for (const width of [390, 1280]) {
     const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: "reduce" });
     await page.goto(base + "/read/genesis/1");
-    await page.getByRole("button", { name: "Reader options" }).click();
-    const options = page.locator("#reader-options");
+    await page.locator('[data-reader-key="genesis:1"]').getByRole("button", { name: "Reader options" }).click();
+    const options = page.getByRole("dialog",{name:"Reader options",exact:true});
     await options.waitFor();
     assert.doesNotMatch(await options.innerText(), /Ctrl|Command|⌘|Shift/);
     const group = options.getByRole("group", { name: "Theme", exact: true });

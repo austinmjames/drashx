@@ -152,7 +152,58 @@ let browser;
 try {
 let ready=false;for(let i=0;i<60&&!ready;i++){try{ready=(await fetch(base+"/login",{signal:AbortSignal.timeout(5000)})).ok;}catch{await sleep(200);}}assert(ready);
 browser=await chromium.launch({executablePath:await bundled.executablePath(),args:bundled.args});
-if(process.argv.includes("--resources-directory")){
+if(process.argv.includes("--sticky-reader")){
+  // Signed-in refresh regression: even before the independently streamed rail
+  // mounts, the current route (from middleware) must suppress retired chrome.
+  for(const width of [320,390,768,1280]){
+    const c=await browser.newContext({viewport:{width,height:850},isMobile:width<768,hasTouch:width<768,reducedMotion:"reduce",serviceWorkers:"block"});
+    await c.addCookies([{name:"sb-127-auth-token",value:session(jewish),url:base}]);
+    await c.addInitScript(()=>{
+      window.retiredHeaderFrames=0;
+      const observe=()=>{const header=document.querySelector(".dx-site-header-frame");if(header&&[...header.querySelectorAll("[data-site-only-navigation]")].some(el=>el.getClientRects().length&&getComputedStyle(el).display!=="none"))window.retiredHeaderFrames++;};
+      new MutationObserver(observe).observe(document,{subtree:true,childList:true,attributes:true});
+    });
+    const page=await c.newPage();page.setDefaultTimeout(20000);
+    const target=base+"/projects/search-fixture/commentary/joel/1";
+    await page.goto(target,{waitUntil:"commit"});
+    const sticky=page.locator('[data-reader-key="joel:1"] [data-reader-sticky-header]');
+    await sticky.waitFor();
+    await page.waitForFunction(()=>document.querySelector("[data-project-navigation]"));
+    assert.equal(await page.evaluate(()=>window.retiredHeaderFrames),0,"retired top nav never appears");
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    const book=sticky.getByRole("button",{name:/Choose book:/});await book.click();
+    const picker=page.locator('[role="dialog"],dialog[open]').filter({has:page.getByRole("button",{name:"Close book browser"})});
+    await picker.waitFor();await page.keyboard.press("Escape");await picker.waitFor({state:"hidden"});
+    if(width<768){
+      await page.getByRole("button",{name:"Page options",exact:true}).click();
+      await page.getByRole("dialog",{name:"Reader tools",exact:true}).getByRole("button",{name:"Reader options",exact:true}).click();
+    }else await sticky.getByRole("button",{name:"Reader options",exact:true}).click();
+    const options=page.getByRole("dialog",{name:"Reader options",exact:true});await options.waitFor();
+    await page.keyboard.press("Escape");await options.waitFor({state:"hidden"});
+    await sticky.getByRole("button",{name:"Choose chapter: 1"}).click();
+    await page.getByRole("button",{name:"Chapter 2",exact:true}).click();
+    await page.waitForURL("**/projects/search-fixture/commentary/joel/2");
+    await page.locator('[data-reader-key="joel:2"] [data-reader-sticky-header]:visible').waitFor();
+    await page.reload({waitUntil:"commit"});
+    await page.locator('[data-reader-key="joel:2"] [data-reader-sticky-header]:visible').waitFor();
+    assert.equal(await page.evaluate(()=>window.retiredHeaderFrames),0);
+    if(width===1280){
+      numbering="english";
+      await page.goto(base+"/projects/search-fixture/commentary/joel/2");
+      const active=page.locator('[data-reader-sticky-header][data-reader-active="true"]:visible');
+      await active.getByRole("button",{name:"Choose chapter: 2"}).waitFor();
+      await active.getByRole("button",{name:"Choose chapter: 2"}).click();
+      const dialog=page.getByRole("dialog",{name:"Yoel",exact:true});await dialog.waitFor();
+      assert.equal(await dialog.getByRole("button",{name:"Chapter 4",exact:true}).count(),0);
+      await dialog.getByRole("button",{name:"Chapter 3",exact:true}).click();
+      await page.waitForURL(url=>url.pathname.endsWith("/joel/4"));
+      await page.locator('[data-reader-key="joel:4"] [data-reader-sticky-header]:visible').getByRole("button",{name:"Choose chapter: 3"}).waitFor();
+      numbering=undefined;
+    }
+    console.log(width,"signed-in sticky chapter options, project navigation and zero retired refresh frames PASS");
+    await c.close();
+  }
+} else if(process.argv.includes("--resources-directory")){
  for(const [width,theme,signed] of [[320,"dark",false],[390,"light",true],[768,"dark",true],[1280,"light",true],[1280,"dark",false]]){
   const c=await browser.newContext({viewport:{width,height:820},isMobile:width<768,hasTouch:width<768,colorScheme:theme,serviceWorkers:"block"});
   await c.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort());

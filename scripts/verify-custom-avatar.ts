@@ -38,7 +38,7 @@ assert.equal(parseCustomAvatar({...prior,background:"gradient-rainbow"}),null);
 assert.equal(customAvatarLabel("nun-veil","headwear"),"Habit");
 assert.equal(customAvatarLabel("kippah","headwear"),"Kippah (small)");
 assert.equal(customAvatarLabel("kippah-large","headwear"),"Kippah (large)");
-assert.equal(customAvatarLabel("gradient-rainbow","background"),"Muted rainbow");
+assert.equal(customAvatarLabel("gradient-rainbow","background"),"Rainbow");
 for(const v of ["niqab","burqa","hijab","tichel","nun-veil"]){assert(!avatarOptionAllowed("headwear",v,"masculine"));assert(avatarOptionAllowed("headwear",v,"feminine"));assert(avatarOptionAllowed("headwear",v,"neutral"));}
 for(const v of ["shtreimel","papal-mitre","kufi","biretta","zucchetto"]){assert(!avatarOptionAllowed("headwear",v,"feminine"));assert(avatarOptionAllowed("headwear",v,"masculine"));assert(avatarOptionAllowed("headwear",v,"neutral"));}
 for(const v of ["turban","headscarf","kippah","kippah-large","fedora"])for(const gender of customAvatarOptions.presentation)assert(avatarOptionAllowed("headwear",v,gender));

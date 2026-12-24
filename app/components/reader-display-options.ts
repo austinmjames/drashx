@@ -30,12 +30,9 @@ export function useChapterDisplayOptions(path: string) {
   return useSyncExternalStore(subscribe, () => optionsByPath.get(path.replace(/\/$/, "")) ?? null, serverSnapshot);
 }
 
-/** Only expose language and edition metadata for chapters mounted by this reader. */
-export function registerChapterDisplayOptions(project: string | undefined, chapters: readonly ReaderChapter[]) {
-  const registered = chapters.map(chapter => {
-    const path = project ? projectPassageHref(project, chapter.slug, chapter.chapter) : publicPassageHref(chapter.slug, chapter.chapter);
-    const available = new Set(chapter.verses.flatMap(verse => Object.keys(verse.publicTranslationTexts ?? {})));
-    const data = {
+export function chapterDisplayOptions(chapter: ReaderChapter): ChapterDisplayOptions {
+  const available = new Set(chapter.verses.flatMap(verse => Object.keys(verse.publicTranslationTexts ?? {})));
+  return {
       slug: chapter.slug,
       translationTitle: chapter.translationTitle,
       publicTranslationChoices: (chapter.publicTranslationChoices ?? []).filter(choice => choice.kind==="named-base"||available.has(choice.slug)),
@@ -43,7 +40,14 @@ export function registerChapterDisplayOptions(project: string | undefined, chapt
       publicOriginalChoices:chapter.publicOriginalChoices??[],
       hasInterlinear:interlinearEligible(chapter.languageCode)&&chapter.verses.some(verse=>verse.original.trim()&&!verse.omittedInBase),
       hasHebrew: /^(?:he|hbo)(?:-|$)/i.test(chapter.languageCode) && chapter.verses.some(verse => verse.original.trim()),
-    };
+  };
+}
+
+/** Only expose language and edition metadata for chapters mounted by this reader. */
+export function registerChapterDisplayOptions(project: string | undefined, chapters: readonly ReaderChapter[]) {
+  const registered = chapters.map(chapter => {
+    const path = project ? projectPassageHref(project, chapter.slug, chapter.chapter) : publicPassageHref(chapter.slug, chapter.chapter);
+    const data = chapterDisplayOptions(chapter);
     optionsByPath.set(path, data);
     return { path, data };
   });

@@ -357,8 +357,8 @@ try {
     const chapter=page.locator("[data-reader-chapter][data-chapter='1']");
     await chapter.getByRole("heading",{name:book+" 1",exact:true}).waitFor();
     await chapter.getByText(collection,{exact:true}).waitFor();
-    assert.equal(await page.getByRole("button",{name:"Reader options",exact:true}).count(),1);
-    await page.getByRole("button",{name:"Reader options",exact:true}).click();
+    assert.equal(await chapter.getByRole("button",{name:"Reader options",exact:true}).count(),1);
+    await chapter.getByRole("button",{name:"Reader options",exact:true}).click();
     await page.getByRole("dialog",{name:"Reader options"}).waitFor();
     await page.keyboard.press("Escape");
     await page.getByRole("dialog",{name:"Reader options"}).waitFor({state:"hidden"});

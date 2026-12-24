@@ -506,7 +506,7 @@ function CardSection({ title, children }: { title: string; children: ReactNode }
 
 function SegmentedText({ segments }: { segments: DisplaySegment[] }) {
   return segments.map((segment, index) =>
-    <span key={index} data-word-segment={segment.role} className={segment.role === "stem" ? "font-normal text-fg-primary" : "font-normal text-fg-secondary"}>{segment.text}</span>,
+    <span key={index} data-word-segment={segment.role} className={segment.role === "stem" ? "font-normal text-fg-primary" : "font-normal text-fg-word-affix"}>{segment.text}</span>,
   );
 }
 
@@ -518,7 +518,7 @@ function SegmentedTransliteration({ segments }: { segments: DisplaySegment[] }) 
       {parts.map((segment, index) => (
         <span key={index}>
           {index > 0 ? "-" : null}
-          <span data-word-pronunciation-segment={segment.role} className={segment.role === "stem" ? "font-normal text-fg-primary" : "font-normal text-fg-secondary"}>{segment.transliteration}</span>
+          <span data-word-pronunciation-segment={segment.role} className={segment.role === "stem" ? (parts.length > 1 ? "font-semibold text-fg-primary" : "font-normal text-fg-primary") : "font-normal text-fg-word-affix"}>{segment.transliteration}</span>
         </span>
       ))}
     </p>

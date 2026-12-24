@@ -12,7 +12,7 @@ import { currentProjectResume, readerResumeCookie } from "@/lib/project-resume";
 import { parseResumeVerse } from "@/lib/reader-resume";
 import { currentUser } from "@/lib/supabase/server";
 import { parseVerseQuery } from "@/lib/reader-types";
-import { loadChapter } from "@/lib/scripture";
+import { loadChapter, publicBooks } from "@/lib/scripture";
 import { Reader } from "./reader";
 
 export async function generateMetadata({
@@ -80,6 +80,7 @@ async function Chapter({
         key={`${loaded.slug}-${loaded.chapter}-${verse ?? ""}`}
         naming={account.readerNaming}
         initial={loaded}
+        chapterIndex={Object.fromEntries(publicBooks().map(book=>[book.slug,book.chapters]))}
         highlight={highlight}
         resumeVerse={parseResumeVerse(query.resume)}
         positionCookie={user ? readerResumeCookie(user.id) : undefined}

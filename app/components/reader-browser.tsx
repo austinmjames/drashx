@@ -49,7 +49,7 @@ export function ReaderBrowser({ chapters, location, position, titleId, move, sel
                 if (!view.parent || position.level.kind === "library") return;
                 move({ level: view.parent, returnTo: position.level.slug });
               }}>
-              <ArrowLeft aria-hidden="true" className="size-5" />
+              <ArrowLeft aria-hidden="true" className="size-5 rtl:rotate-180" />
             </button>
           )}
           <h2 id={titleId} className="min-w-0 flex-1 px-2 text-sm font-semibold">{view.title}</h2>
