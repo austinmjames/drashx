@@ -54,11 +54,11 @@ try{
     assert(await p.getByRole("list",{name:"Releases"}).count());
     const feed=await fetch(base+"/changelog/rss.xml");assert.equal(feed.status,200);assert((await feed.text()).includes("<rss"));
    }else if(path==="/help/user-guide"){
-    const back=p.getByRole("link",{name:"Back to Settings",exact:true});assert.equal(await back.getAttribute("href"),"/settings");assert((await back.boundingBox()).height>=44);
+    const back=p.getByRole("link",{name:"Back to DrashX",exact:true});assert.equal(await back.getAttribute("href"),"/");assert((await back.boundingBox()).height>=44);
     await back.focus();assert(await back.evaluate(el=>document.activeElement===el));
     const guide=await p.getByRole("main").innerText();
-    for(const text of ["active project’s preferred religion","Browse books","Reader options","Create project","Manage users","Mentions & replies","collaborator filter","Choose Security","Build preview","My commentary (or Unresolved)","Mentions & replies (or Mentions)","username and profile visibility","Send the copied email-bound link yourself"])assert(guide.includes(text),text+" guidance missing");
-    for(const text of ["Import guide and CSV templates","create a single-use link","invite an exact username","make reviewed project details public","first custom username is free"])assert(!guide.includes(text),text+" is not guaranteed across the release candidates");
+    for(const text of ["active project’s preferred religion","Browse books","Reader options","Create project","Manage users","Mentions & replies","collaborator filter","Choose Security","Build preview","My commentary (or Unresolved)","Mentions & replies (or Mentions)","username is distinct from the name shown to collaborators","Send the copied email-bound link yourself","current book and chapter (or surah) stay at the top","Quran reference translation is read-only","Book of Mormon translation editing is not yet available","Manage credits"])assert(guide.includes(text),text+" guidance missing");
+    for(const text of ["Import guide and CSV templates","create a single-use link","invite an exact username","make reviewed project details public","first custom username is free","search field shows the chapter at the top of the reader","Reader options from the top bar"])assert(!guide.includes(text),text+" is not guaranteed across the release candidates");
    }
    await p.evaluate(()=>document.documentElement.dir="rtl");assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,title+" RTL");
    await p.evaluate(()=>document.documentElement.removeAttribute("dir"));

@@ -1,9 +1,9 @@
 'use client';
 import {useState} from 'react';
 import {ChevronDown,Check,Plus} from 'lucide-react';
-import {computeScopeSnapshot,scopePercent,selectScope,type ScopeCatalog,type ScopeNode,type ScopeSnapshot} from '@/lib/project-public-scope';
+import {computeScopeSnapshot,scopePercentLabel,selectScope,type ScopeCatalog,type ScopeNode,type ScopeSnapshot} from '@/lib/project-public-scope';
 function ScopeProgress({covered,total}:{covered:number;total:number}){
- return <div className="grid min-w-0 gap-1"><div className="flex flex-wrap items-baseline justify-between gap-2 text-sm"><span>{scopePercent(covered,total)}% complete</span><span className="text-xs text-fg-secondary">{covered.toLocaleString()} / {total.toLocaleString()} verses</span></div><progress aria-label="Verse completion" className="h-2 w-full overflow-hidden rounded-full accent-primary" max={Math.max(total,1)} value={covered}/></div>;
+ return <div className="grid min-w-0 gap-1"><div className="flex flex-wrap items-baseline justify-between gap-2 text-sm"><span>{scopePercentLabel(covered,total)} complete</span><span className="text-xs text-fg-secondary">{covered.toLocaleString()} / {total.toLocaleString()} verses</span></div><progress aria-label="Verse completion" className="h-2 w-full overflow-hidden rounded-full accent-primary" max={Math.max(total,1)} value={covered}/></div>;
 }
 export function PublishedProjectScope({summary}:{summary:ScopeSnapshot}){
  if(!summary.scope&&!summary.completion)return null;
