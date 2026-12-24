@@ -1,3 +1,4 @@
+import type { ProjectTranslationEditingStatus } from "@/lib/catalog-rights";
 import type { PublicTranslationChoice, PublicTranslationTexts } from "@/lib/public-translation-choice";
 
 import type {PublicOriginalChoice,PublicOriginalTexts} from "@/lib/public-original-source";
@@ -33,6 +34,8 @@ export type ReaderChapter = {
   direction: "rtl" | "ltr";
   languageCode: string;
   translationTitle: string;
+  /** Project workflow capability, separate from the base-edition rights. */
+  translationEditing?: ProjectTranslationEditingStatus;
   publicTranslationChoices?: PublicTranslationChoice[];
   publicOriginalChoices?:PublicOriginalChoice[];
   workTitle: string;

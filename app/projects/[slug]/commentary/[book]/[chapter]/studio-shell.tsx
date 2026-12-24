@@ -1,4 +1,5 @@
 "use client";
+import type { ProjectTranslationEditingStatus } from "@/lib/catalog-rights";
 import type { ReaderProject } from "@/lib/project-passage";
 import { StudioProjectTitle, StudioProjectSwitcher } from "@/app/components/studio-project-title";
 import { PageBackChevron, pageBackControlClass } from "@/app/components/page-back-link";
@@ -17,7 +18,7 @@ import {resolveCoverageColor,type ReaderCoveragePrefs} from "@/lib/reader-covera
 import { CommentaryRefresh } from "./commentary-refresh";
 import { PROJECT_READER_SELECTION, projectCreationHref } from "@/lib/project-passage";
 
-export type ReaderSelection = { id: string; book: string; chapter: number; verse: number; title: string };
+export type ReaderSelection = { id: string; book: string; chapter: number; verse: number; title: string; translationEditing?: ProjectTranslationEditingStatus };
 const query = "(max-width: 767px)";
 const desktop = () => false;
 function subscribe(cb: () => void) {
@@ -84,7 +85,7 @@ export function StudioShell({ initial = null, reader, panels, project, projectId
   )) : (
     <div className="grid gap-3">
       <h2 className="font-display text-xl font-semibold">{selected.title} {selected.chapter}:{selected.verse}</h2>
-      <p className="text-sm text-fg-secondary">Start a project to write commentary and edit the translation.</p>
+      <p className="text-sm text-fg-secondary">{selected.translationEditing === "editable" ? "Start a project to write commentary and edit the translation." : selected.translationEditing === "read-only" ? "Start a project to write commentary. The reference translation is read-only." : "Start a project to write commentary. Translation editing is not yet available for this text."}</p>
       <Link href={projectCreationHref(selected)} onClick={() => sheet.current?.close()} className={`${accountButtonClass} w-fit`}>
         <FolderPlus aria-hidden="true" className="size-4" /> Create project
       </Link>

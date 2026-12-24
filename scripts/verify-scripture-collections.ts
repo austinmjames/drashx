@@ -5,7 +5,7 @@ import {
   canonicalChapterForBook,
   scriptureCollection,
 } from "../data/scripture-collections";
-import { parseCatalogWorkRights, editableCatalogRights } from "../lib/catalog-rights";
+import { parseCatalogWorkRights, editableCatalogRights, editableCatalogBookTranslation, projectTranslationEditingStatus } from "../lib/catalog-rights";
 import { pickerDivisions, publicBooks, findCatalogBook } from "../lib/scripture";
 import { parseReference } from "../lib/references";
 import {
@@ -37,6 +37,26 @@ assert.equal(quran.translation.license, "cc-by-nd-4.0");
 assert.equal(editableCatalogRights(quran.original),false);
 assert.equal(editableCatalogRights(quran.translation),false);
 assert.equal(editableCatalogRights({...quran.translation,editable:true}),false);
+const quranRights={slug:"quran",original:quran.original,translation:quran.translation};
+assert.equal(editableCatalogBookTranslation({work:"quran"},quranRights),false);
+assert.equal(editableCatalogBookTranslation({work:"quran",translationEditable:true},{...quranRights,translation:{...quran.translation,editable:true}}),false);
+const bom=scriptureCollection("book-of-mormon")!;
+const bomRights={slug:bom.id,original:bom.original,translation:bom.translation};
+assert.equal(editableCatalogBookTranslation({work:bom.id},bomRights),true);
+assert.equal(editableCatalogBookTranslation({work:bom.id,translationEditable:false},bomRights),false);
+assert.equal(editableCatalogBookTranslation({work:bom.id,translationLicense:"cc-by-nd-4.0"},bomRights),false);
+assert.equal(editableCatalogBookTranslation({work:"tanakh"},undefined),true);
+assert.equal(editableCatalogBookTranslation({work:"nt"},undefined),true);
+assert.equal(editableCatalogBookTranslation({work:"nt",translationLicense:"cc-by-nd-4.0"},undefined),false);
+assert.equal(editableCatalogBookTranslation({work:"future-work"},undefined),false);
+assert.equal(editableCatalogBookTranslation({work:"future-work"},{...bomRights,slug:"future-work"}),true);
+assert.equal(editableCatalogBookTranslation({work:"future-work"},{slug:"future-work"}),false);
+assert.equal(projectTranslationEditingStatus({work:"quran"},quranRights),"read-only");
+assert.equal(projectTranslationEditingStatus({work:bom.id},bomRights),"unavailable");
+assert.equal(projectTranslationEditingStatus({work:"tanakh"},undefined),"editable");
+assert.equal(projectTranslationEditingStatus({work:"nt"},undefined),"editable");
+assert.equal(projectTranslationEditingStatus({work:"future-work"},{...bomRights,slug:"future-work"}),"unavailable");
+assert.equal(projectTranslationEditingStatus({work:"nt",translationLicense:"cc-by-nd-4.0"},undefined),"read-only");
 assert.equal(publicBooks().filter(book=>book.work==="quran").reduce((n,book)=>n+book.verses,0),6236);
 assert.equal(publicBooks().filter(book=>book.work==="quran").every(book=>book.editable===false && book.translationEditable===false),true);
 assert.equal(EXPANSION_BOOKS.length, 15 + 1 + 5 + 114);
