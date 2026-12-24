@@ -327,6 +327,7 @@ if(process.argv.includes("--project-resume")){
   await page.waitForURL(url=>url.pathname==="/library");
   const main=page.getByRole("main").filter({visible:true});
   await main.getByRole("heading",{name:"Library",exact:true}).waitFor();
+  assert.equal(await page.locator("footer:visible").count(),signed?0:1);
   const hub=main.getByRole("list",{name:"Library sections"});
   assert.deepEqual(await hub.getByRole("link").evaluateAll(e=>e.map(x=>x.getAttribute("aria-label"))),["Books","Resources"]);
   assert(await hub.getByRole("link").evaluateAll(els=>els.every(e=>e.getBoundingClientRect().height>=44)));
