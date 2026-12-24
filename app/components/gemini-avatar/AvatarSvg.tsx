@@ -42,7 +42,7 @@ export function getFaceMetrics(shape: string): FaceMetrics {
     case 'diamond':
       return { rx: 40, ry: 60, jawScale: 0.78, templeX: 37, crownY: 64, earX: 41, chinY: 183, neckW: 27 };
     case 'long':
-      return { rx: 39, ry: 64, jawScale: 0.88, templeX: 39, crownY: 62, earX: 40, chinY: 190, neckW: 28 };
+      return { rx: 39, ry: 64, jawScale: 0.88, templeX: 39, crownY: 60, earX: 40, chinY: 190, neckW: 28 };
     case 'oval':
     default:
       return { rx: 42, ry: 60, jawScale: 0.88, templeX: 42, crownY: 64, earX: 43, chinY: 185, neckW: 29 };
@@ -320,7 +320,7 @@ export function getFaceMetrics(shape: string): FaceMetrics {
       let inner = '';
       switch (style) {
         case 'undercut':
-          inner=`<g data-style="undercut">${renderFadeShell(fadePrefix,'undercut','fade-low',m,80)}<path d="M${l-2} 88 Q${l+1} 54 104 45 Q140 30 ${r+2} 56 L${r-2} 91 Q142 70 117 78 Q102 83 ${l-2} 88Z" fill="${fill}"/><path d="M103 57 Q132 41 162 60 M108 65 Q134 49 164 69" stroke="${highlight}" stroke-width="3" stroke-linecap="round" fill="none" opacity=".4"/></g>`;break;
+          inner=`<g data-style="undercut">${renderFadeShell(fadePrefix,'undercut','fade-low',m,80)}<path d="M${l-2} 88 Q${l+1} 54 104 45 Q140 30 ${r+2} 56 L${r-1} 100 Q${r-6} 89 155 82 Q142 69 117 78 Q102 83 ${l+3} 100 Q${l-2} 96 ${l-2} 88Z" fill="${fill}"/><path d="M103 57 Q132 41 162 60 M108 65 Q134 49 164 69" stroke="${highlight}" stroke-width="3" stroke-linecap="round" fill="none" opacity=".4"/></g>`;break;
         case 'crew-cut':
           inner = `<g data-style="crew-cut">${renderFadeShell(fadePrefix,'crew-cut','fade-low',m,80)}
             <path d="M${l+1} 108 C${l-1} 80,98 58,128 58 C158 58,${r+1} 80,${r-1} 108 Q${r-4} 96 157 85 Q151 78 147 78 L141 80 Q134 75 128 79 Q121 75 114 80 L109 78 Q102 81 99 88 Q${l+4} 96 ${l+1} 108Z" fill="${fill}"/>
@@ -353,16 +353,18 @@ export function getFaceMetrics(shape: string): FaceMetrics {
             <path d="M${l+1} 92 Q91 81 102 77 M${r-1} 94 Q168 82 156 77" fill="none" stroke="${shadow}" stroke-width="2" opacity=".4"/>
           </g>`;
           break;
-        case 'taper-fade-curls':
+        case 'taper-fade-curls': {
+          const curls=[[94,76,10],[103,65,12],[117,59,13],[133,58,14],[148,63,12],[160,74,10],[148,77,10],[122,74,12],[105,80,10]];
           inner = `<g data-style="taper-fade-curls">
             ${renderFadeShell(fadePrefix, 'taper-fade-curls', 'fade-mid', m, 78)}
             <g fill="${fill}">
-              <circle cx="94" cy="68" r="16"/><circle cx="114" cy="54" r="18"/><circle cx="134" cy="50" r="19"/>
-              <circle cx="154" cy="56" r="17"/><circle cx="164" cy="70" r="15"/><circle cx="128" cy="66" r="18"/>
+              <path data-hair-root="continuous" d="M${l+1} 105 C${l-1} 82,98 59,128 59 C158 59,${r+1} 82,${r-1} 105 Q${r-7} 91 157 85 Q148 88 142 82 Q133 86 128 81 Q121 87 114 82 Q103 88 98 85 Q${l+7} 91 ${l+1} 105Z"/>
+              ${curls.map(([cx,cy,r])=>`<circle cx="${cx}" cy="${cy}" r="${r}"/>`).join('')}
             </g>
-            <path d="M104 54 Q112 46 120 54 M130 48 Q138 40 146 48 M150 60 Q158 52 164 60" stroke="${highlight}" stroke-width="2" fill="none" opacity="0.45" stroke-linecap="round"/>
+            <path d="M98 74 q3-7 11-5 M115 60 q6-7 14-3 M136 61 q6-6 12-1 M151 74 q4-5 9-2 M119 79 q5-6 11-2" stroke="${highlight}" stroke-width="1.9" fill="none" opacity=".34" stroke-linecap="round"/>
           </g>`;
           break;
+        }
         case 'messy-short':
           inner = `<g data-style="messy-short">
             <g data-fit="continuous-crown">
@@ -1756,7 +1758,7 @@ export function getFaceMetrics(shape: string): FaceMetrics {
     }
 
     function fitHairVolume(markup: string, style: string, back = false): string {
-      const scale=style==='afro'&&back?.68:['mohawk','bun','man-bun','half-up-half-down','textured-quiff','taper-fade-curls'].includes(style)?.78:1;
+      const scale=style==='afro'&&back?.68:['mohawk','bun','man-bun','half-up-half-down','textured-quiff'].includes(style)?.78:1;
       return markup&&scale!==1?`<g data-fit="hair-volume" transform="translate(128 112) scale(${style==='afro'&&back?.86:1} ${scale}) translate(-128 -112)">${markup}</g>`:markup;
     }
 
@@ -1768,13 +1770,17 @@ export function getFaceMetrics(shape: string): FaceMetrics {
       return mask('hair-front-clear',true)+mask('hair-locks-clear',false);
     }
 
-    function fittedHairBack(style:string,fill:string,shadow:string,m:FaceMetrics):string {
+    function fittedHairBack(style:string,fill:string,shadow:string,m:FaceMetrics,headwear='none'):string {
+      if(['bun','man-bun'].includes(style)&&['kippah','kippah-small','kippah-large','zucchetto'].includes(headwear)){
+        const lowerKnot=`<g data-fit="tucked-bun"><path d="M151 105 C171 110 176 126 173 146 C181 149 183 156 182 164 C182 177 172 181 161 175 Q151 168 154 158 C155 143 152 123 151 105Z" fill="${fill}" stroke="${shadow}" stroke-width="1.3"/><path d="M167 153 Q177 155 178 164 M163 160 Q174 165 170 173 M165 131 Q169 143 165 152" stroke="rgba(255,255,255,.17)" stroke-width="1.5" stroke-linecap="round" fill="none"/></g>`;
+        return fitHairToScalp(lowerKnot,m,'back');
+      }
       return fitHairToScalp(fitHairVolume(renderHairBack(style,fill,shadow,HAIR_REFERENCE),style,true),m,'back');
     }
     function fittedHairFront(style:string,fill:string,highlight:string,shadow:string,m:FaceMetrics,prefix:string,headwear='none'):string {
       // Cropped styles should follow the exact scalp outline rather than the
       // affine approximation of the scaffold (which can leave a bare rim).
-      if(style==='buzz'){
+      if(['buzz','crop','side-part','slicked-back','mid-fade'].includes(style)){
         const markup=renderHairFront(style,fill,highlight,shadow,false,m,prefix+'-actual');
         return `<g data-fit="scalp-attachment" data-hair-layer="front" clip-path="url(#${prefix}-actual-face-clip)">${markup}</g>`;
       }
@@ -1807,10 +1813,20 @@ export function getFaceMetrics(shape: string): FaceMetrics {
       return `M${l+1} ${seam} Q128 ${seam+18} ${r-1} ${seam} C${r-1} ${seam+8},${r+3} ${seam+23},${r+sideGrowth} ${seam+34} Q${r+flare} ${seam+60} ${r+flare} 190 L256 256H0 L${l-flare} 190 Q${l-flare} ${seam+60} ${l-sideGrowth} ${seam+34} C${l-3} ${seam+23},${l+1} ${seam+8},${l+1} ${seam}Z`;
     }
 
+    function renderHatSideRoots(style:string,fill:string,highlight:string,m:FaceMetrics):string {
+      if(!['curly-short','afro','taper-fade-curls','curly-undercut'].includes(style))return '';
+      const side=(sign:number)=>{const x=128+sign*(m.templeX-1),y=m.crownY+37;
+        return `<g data-fit="hat-temple-curls" fill="${fill}"><path d="M${x-sign*8} ${y-8} Q${x+sign*3} ${y-10} ${x+sign*5} ${y+1} Q${x+sign*3} ${y+12} ${x-sign*6} ${y+15}Z"/><circle cx="${x}" cy="${y+1}" r="6"/><circle cx="${x-sign*3}" cy="${y+9}" r="5.2"/><path d="M${x-sign*3} ${y-2} q${sign*4} -4 ${sign*6} 0" stroke="${highlight}" stroke-width="1.4" fill="none" opacity=".3" stroke-linecap="round"/></g>`;};
+      return side(-1)+side(1);
+    }
+
     function skullcapHairLift(style:string,hairStyle:string):number {
       if(!['kippah','kippah-small','kippah-large','zucchetto'].includes(style))return 0;
       if(hairStyle==='none'||hairStyle==='buzz')return 0;
       if(hairStyle==='mohawk')return 0;
+      if(['bun','man-bun'].includes(hairStyle))return -6;
+      if(hairStyle==='crew-cut')return -5;
+      if(['crop','side-part','slicked-back','mid-fade'].includes(hairStyle))return 0;
       // Seat skullcaps on the compressed hair crown, including the longer
       // styles that have their volume above the anatomical bald scalp.
       if(['afro','curly-short','taper-fade-curls','textured-quiff','skin-fade-pomp','curly-undercut','wavy-quiff','squared-pomp'].includes(hairStyle))return -18;
@@ -1891,7 +1907,7 @@ export function getFaceMetrics(shape: string): FaceMetrics {
     ${cfg.extras.includes('halo')?renderPortraitHalo():''}
     <g data-portrait-foreground-scale="${foregroundScale}" transform="${foregroundTransform}">
     <g transform="${rigTransform}" data-layer="portrait-back-head">${renderHeadwearBack(cfg.headwear, cfg.outfit==='burqa'?outfitColor.base:headwearColor, m, headwearSecColor)}
-    ${!hideHair ? (standardHat?`<g clip-path="url(#${brimClipId})">${fittedHairBack(cfg.hairstyle,hairFill,hair.shadow,m)}</g>`:fittedHairBack(cfg.hairstyle,hairFill,hair.shadow,m)) : ''}</g>
+    ${!hideHair ? (standardHat?`<g clip-path="url(#${brimClipId})">${fittedHairBack(cfg.hairstyle,hairFill,hair.shadow,m,cfg.headwear)}</g>`:fittedHairBack(cfg.hairstyle,hairFill,hair.shadow,m,cfg.headwear)) : ''}</g>
     ${renderOutfitBack(cfg.outfit, outfitColor.base, outfitColor.shadow, outfitColor.accent, outfitColor.collar, skin.base, OUTFIT_COLORS.find(c => c.id === (cfg.outfitSecondaryColor || 'warm-oatmeal')) || OUTFIT_COLORS[5])}
     ${cfg.extras.includes('tallit')&&cfg.outfit!=='tallit'?renderTallitBack():''}
     ${renderNeck(m, skin.base, skin.shadow, !cfg.beard||cfg.beard==='none')}
@@ -1902,7 +1918,7 @@ export function getFaceMetrics(shape: string): FaceMetrics {
     <path d="${getFacePath(cfg.faceShape)}" fill="url(#${faceId})"/>
     ${(() => { const stg = AGE_STAGES.find(a => a.id === (cfg.ageStage || ({youth:'youth',adult:'no-blush','middle-aged':'weathered',senior:'elder'} as const)[cfg.ageAppearance])) || AGE_STAGES[0]; return (stg.id==='youth'?`<path d="M88 130 Q103 120 117 137 L112 151 Q93 151 88 130Z M168 130 Q153 120 139 137 L144 151 Q163 151 168 130Z" fill="${skin.blush}" opacity=".35" data-layer="youth-flush"/>`:'') + renderAgeTexture(stg.id, skin.shadow, m); })()}
     <ellipse cx="127" cy="133" rx="9" ry="12" fill="url(#${idPrefix}-nose-light)"/>${configuredNose(cfg.nose,skin.shadow).replace('stroke-width="2.3"','stroke-width="1.9"')}
-    ${hideHair ? '' : (standardHat ? `<g data-clip="below-brim" clip-path="url(#${brimClipId})">${fittedHairFront(cfg.hairstyle,hairFill,hair.highlight,hair.shadow,m,idPrefix,cfg.headwear)}</g>` : fittedHairFront(cfg.hairstyle,hairFill,hair.highlight,hair.shadow,m,idPrefix,cfg.headwear))}
+    ${hideHair ? '' : (standardHat ? `<g data-clip="below-brim" clip-path="url(#${brimClipId})">${fittedHairFront(cfg.hairstyle,hairFill,hair.highlight,hair.shadow,m,idPrefix,cfg.headwear)}${renderHatSideRoots(cfg.hairstyle,hairFill,hair.highlight,m)}</g>` : fittedHairFront(cfg.hairstyle,hairFill,hair.highlight,hair.shadow,m,idPrefix,cfg.headwear))}
     ${hideHair?'':standardHat?`<g data-clip="hat-side-locks" clip-path="url(#${brimClipId})">${fittedHairLocks(cfg.hairstyle,hairFill,hair.shadow,hair.highlight,m,idPrefix)}</g>`:fittedHairLocks(cfg.hairstyle,hairFill,hair.shadow,hair.highlight,m,idPrefix)}
     ${renderFreckles(cfg.freckles || 'none', skin.shadow, m)}
     ${renderWrinkles(cfg.wrinkleType || 'none', cfg.wrinkleIntensity || 'medium', skin.shadow, m)}

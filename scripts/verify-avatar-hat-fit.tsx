@@ -8,6 +8,8 @@ const hairs=['bald','short','afro','curly','locs','long'] as const;
 const faces=activeAvatarOptions.faceShape;
 const WRAPS=['tichel','turban','nun-veil','headscarf','hijab','niqab','burqa'];
 const CAPS=['baseball-cap','beanie','fedora','flat-cap','shtreimel','papal-mitre','biretta','kufi'];
+const SKULLCAPS=['kippah','kippah-large','zucchetto'];
+const EXACT_SCALP=['short','buzz-cut','side-part','slicked-back','mid-fade'];
 // All supported combinations share the exact fixed anatomy and enforce the
 // same coverage contract, including the styles not sampled in the contact sheet.
 let checked=0;
@@ -18,6 +20,10 @@ for(const faceShape of faces)for(const headwear of activeAvatarOptions.headwear)
  assert.match(svg,/translate\(128 184\) scale\(1\.38 1\.14\) translate\(-128 -184\)" data-portrait-head-scale/);
  if(WRAPS.includes(headwear))assert(!svg.includes('data-hair-layer='),`concealed hair: ${headwear}/${hair}/${faceShape}`);
  if(CAPS.includes(headwear))assert(svg.includes('data-clip="below-brim"')&&svg.includes('data-clip="hat-side-locks"'));
+ if(headwear==='none'&&EXACT_SCALP.includes(hair))assert.match(svg,/data-fit="scalp-attachment" data-hair-layer="front" clip-path="url\(#[^"]+-actual-face-clip\)"/,'actual scalp clipping: '+faceShape+'/'+hair);
+ if(headwear==='none'&&hair==='taper-fade-curls')assert(svg.includes('data-hair-root="continuous"'),'tapered curls need a continuous root: '+faceShape);
+ if(SKULLCAPS.includes(headwear)&&['bun','man-bun'].includes(hair))assert(svg.includes('data-fit="tucked-bun"'),'bun should sit behind head rather than pierce cap: '+faceShape+'/'+headwear);
+ if(CAPS.includes(headwear)&&['afro','curly','taper-fade-curls'].includes(hair))assert.equal((svg.match(/data-fit="hat-temple-curls"/g)||[]).length,2,'visible roots below brim: '+faceShape+'/'+headwear+'/'+hair);
  checked++;
 }
 console.log("PASS",checked,"complete native headwear × hairstyle × face combinations with fixed geometry and coverage rules");
