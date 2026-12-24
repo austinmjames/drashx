@@ -8,6 +8,7 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 Branch `claude/keen-planck-6cfb80`. No pull request yet, and nothing here is applied to the hosted database.
 
 - Added Arabic, French, German and Spanish Bibles to the reader’s translation list. (#210)
+- #495: a source-linked inventory of 17 Islamic and Latter-day Saint events, each with a quotation, a note on how its date is known and whose account it is (`data/research/event-inventory.json`). Not shown in the app; awaiting owner review. The scripture loader no longer stops on books the parser knows but the library does not hold.
 - Added Related passages: cross-references, Tanakh quotations and side-by-side Gospel parallels for any verse, also offered when a verse is typed in search. (#171, #177, #178)
 - Added Topics: verses for 140 subjects. (#179)
 - Commentary author names no longer break mid-word on tablets. (#332)

@@ -182,7 +182,9 @@ async function loadAliases(supabase: SupabaseClient) {
   for (const row of data ?? []) {
     if (typeof row.osis_code === "string") bookId.set(row.osis_code, asId(row, "books"));
   }
-  const rows = aliasRecords().map((row) => ({
+  // The parser also knows books whose text is not published here yet, such as Doctrine and Covenants.
+  const published = new Set((JSON.parse(readFileSync("data/texts/catalog.json", "utf8")) as { books: { osis: string }[] }).books.map((book) => book.osis));
+  const rows = aliasRecords().filter((row) => bookId.has(row.osis) || published.has(row.osis)).map((row) => ({
     book_id: bookId.get(row.osis),
     alias: row.alias,
     normalized: row.normalized,
