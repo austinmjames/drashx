@@ -92,7 +92,34 @@ try {
   for(let i=0;i<100&&!ready;i++) {try {ready=(await fetch(base,{signal:AbortSignal.timeout(15000)})).ok;}catch{await sleep(200);}}
   assert(ready);
   browser=await chromium.launch({executablePath:await bundled.executablePath(),args:bundled.args});
-  if(process.env.DRASHX_RESOURCE_SEARCH_ONLY==="1"){
+  if(process.env.DRASHX_STICKY_SEARCH_PROMPT_ONLY==="1"){
+    for(const [width,theme,owner] of [[390,"dark",false],[1280,"light",false],[1280,"light",true]]){
+      const ctx=await browser.newContext({viewport:{width,height:850},hasTouch:width<768,isMobile:width<768,colorScheme:theme,reducedMotion:"reduce"});
+      await ctx.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
+      if(owner)await ctx.addCookies([{name:"sb-127-auth-token",value:session(editor),url:base}]);
+      const page=await ctx.newPage();page.setDefaultTimeout(15000);
+      const prefix=owner?"/projects/search-fixture/commentary/":"/read/";
+      await page.goto(base+prefix+"genesis/1");
+      const search=page.getByRole("combobox",{name:"Search DrashX"});
+      await page.locator('[data-reader-key="genesis:1"] [data-reader-sticky-header]').waitFor();
+      await page.getByText("Current passage: Genesis 1",{exact:true}).waitFor({state:"attached"});
+      assert.equal(await search.getAttribute("placeholder"),"Search DrashX");
+      await page.evaluate(()=>scrollTo(0,450));
+      await page.waitForFunction(()=>scrollY>=300);
+      const savedY=await page.evaluate(()=>scrollY);
+      await search.fill("Matthew 1:5");await search.press("Enter");await page.waitForURL(u=>u.pathname===prefix+"matthew/1"&&u.searchParams.get("v")==="5");
+      await page.locator('[data-reader-key="matthew:1"] [data-reader-sticky-header]').waitFor();
+      await page.getByText("Current passage: Matthew 1",{exact:true}).waitFor({state:"attached"});
+      assert.equal(await search.getAttribute("placeholder"),"Search DrashX");
+      await page.goBack();await page.waitForURL(u=>u.pathname===prefix+"genesis/1");
+      await page.locator('[data-reader-key="genesis:1"] [data-reader-sticky-header]').waitFor();
+      await page.getByText("Current passage: Genesis 1",{exact:true}).waitFor({state:"attached"});
+      assert.equal(await search.getAttribute("placeholder"),"Search DrashX");
+      assert(!await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth));
+      console.log(width,theme,owner?"project":"public","stable search prompt, direct exact verse, current passage and Back PASS; scroll before/after",savedY,await page.evaluate(()=>scrollY));
+      await ctx.close();
+    }
+  } else if(process.env.DRASHX_RESOURCE_SEARCH_ONLY==="1"){
     for(const [width,theme,owner] of [[320,"dark",false],[390,"light",true],[768,"dark",true],[1280,"light",true]]){
       const ctx=await browser.newContext({viewport:{width,height:820},hasTouch:width<768,isMobile:width<768,colorScheme:theme});
       await ctx.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
@@ -353,7 +380,8 @@ try {
     }
     const start=id===jewish?"/projects/search-fixture/commentary":"/read";
     await page.goto(base+start+"/genesis/1");
-    await page.getByPlaceholder(book+" 1",{exact:true}).waitFor();
+    await page.getByText("Current passage: "+book+" 1",{exact:true}).waitFor({state:"attached"});
+    await page.getByPlaceholder("Search DrashX",{exact:true}).waitFor();
     const chapter=page.locator("[data-reader-chapter][data-chapter='1']");
     await chapter.getByRole("heading",{name:book+" 1",exact:true}).waitFor();
     await chapter.getByText(collection,{exact:true}).waitFor();
@@ -382,7 +410,8 @@ try {
       await page.getByRole("dialog").getByRole("button",{name:"Chapter 2",exact:true}).tap();
     } else await page.goto(base+start+"/genesis/2");
     await page.waitForURL("**/genesis/2");
-    await page.getByPlaceholder(book+" 2",{exact:true}).waitFor();
+    await page.getByText("Current passage: "+book+" 2",{exact:true}).waitFor({state:"attached"});
+    await page.getByPlaceholder("Search DrashX",{exact:true}).waitFor();
     assert.equal(await page.locator("[data-reader-chapter][data-chapter='2']").getByText(collection,{exact:true}).count(),0);
     await input.fill("Gen 1:1");
     const options=search.getByRole("listbox",{name:"Search results"}).getByRole("option");
@@ -444,7 +473,8 @@ try {
   await query.fill("Matthew 1");
   await query.press("Enter");
   await phone.waitForURL("**/projects/search-fixture/commentary/matthew/1");
-  await phone.getByPlaceholder("Matthew 1",{exact:true}).waitFor();
+  await phone.getByText("Current passage: Matthew 1",{exact:true}).waitFor({state:"attached"});
+    await phone.getByPlaceholder("Search DrashX",{exact:true}).waitFor();
   const root=phone.locator("[data-reader-key='matthew:1']");
   await root.waitFor();
   const verse=root.getByRole("button",{name:"Open commentary for Matthew 1:1",exact:true});
@@ -460,7 +490,8 @@ try {
   await sheet.getByRole("button",{name:"Close commentary",exact:true}).click();
   await sheet.waitFor({state:"hidden"});
   await phone.waitForFunction(()=>!document.querySelector("[data-studio-sheet-active]"));
-  await phone.getByPlaceholder("Matthew 1",{exact:true}).waitFor();
+  await phone.getByText("Current passage: Matthew 1",{exact:true}).waitFor({state:"attached"});
+    await phone.getByPlaceholder("Search DrashX",{exact:true}).waitFor();
   assert.equal(new URL(phone.url()).pathname,"/projects/search-fixture/commentary/matthew/1");
   assert.equal(await phone.locator("[data-reader-chapter][data-slug='2-chronicles']").count(),0);
   assert.equal(savedMatt.length,1);
@@ -531,7 +562,8 @@ try {
   const nextChapter=scrollPage.locator("[data-reader-chapter][data-chapter='2']");
   await nextChapter.waitFor();
   await nextChapter.evaluate(el=>window.scrollTo(0,el.getBoundingClientRect().top+scrollY-66));
-  await scrollPage.getByPlaceholder("Genesis 2",{exact:true}).waitFor();
+  await scrollPage.getByText("Current passage: Genesis 2",{exact:true}).waitFor({state:"attached"});
+    await scrollPage.getByPlaceholder("Search DrashX",{exact:true}).waitFor();
   await scrollPage.close();
   console.log("The bar follows a real scroll into the next chapter.");
   }

@@ -24,7 +24,8 @@ try {
     await bookBrowser.getByRole("button", { name: "Mark", exact: true }).click();
     await bookBrowser.getByRole("button", { name: "Chapter 2", exact: true }).click();
     await page.waitForURL("**/read/mark/2");
-    await page.getByPlaceholder("Mark 2").waitFor();
+    await page.getByText("Current passage: Mark 2",{exact:true}).waitFor({state:"attached"});
+    await page.getByPlaceholder("Search DrashX",{exact:true}).waitFor();
     if (width < 768) {
       // Read still opens the full catalog after navigation instead of trying to re-open Genesis.
       await mobileRead.tap();
@@ -44,7 +45,8 @@ try {
     const panel = page.getByRole("dialog");
     const back = panel.getByRole("button", { name: "Go up one level" });
     await page.goto(base + "/read/genesis/1");
-    await page.getByPlaceholder("Genesis 1").waitFor();
+    await page.getByText("Current passage: Genesis 1",{exact:true}).waitFor({state:"attached"});
+    await page.getByPlaceholder("Search DrashX",{exact:true}).waitFor();
 
     if (width >= 768) {
     await trigger.focus();
@@ -71,7 +73,8 @@ try {
     await panel.getByRole("button", { name: "Matthew", exact: true }).click();
     await panel.getByRole("button", { name: "Chapter 5", exact: true }).click();
     await page.waitForURL("**/read/matthew/5");
-    await page.getByPlaceholder("Matthew 5").waitFor();
+    await page.getByText("Current passage: Matthew 5",{exact:true}).waitFor({state:"attached"});
+    await page.getByPlaceholder("Search DrashX",{exact:true}).waitFor();
     await trigger.click();
     await panel.getByRole("heading", { name: "Matthew", exact: true }).waitFor();
     await page.keyboard.press("Escape");
@@ -96,7 +99,8 @@ try {
     assert.ok(await input.getAttribute("aria-activedescendant"));
     await page.keyboard.press("Enter");
     await page.waitForURL("**/read/genesis/2?v=3");
-    await page.getByPlaceholder("Genesis 2").waitFor();
+    await page.getByText("Current passage: Genesis 2",{exact:true}).waitFor({state:"attached"});
+    await page.getByPlaceholder("Search DrashX",{exact:true}).waitFor();
 
     // The public reader already updates the URL in-place during continuous scroll.
     await input.fill("Luke");
@@ -107,7 +111,8 @@ try {
     await page.waitForURL("**/read/genesis/3");
     assert.equal(await input.inputValue(), "Luke");
     await page.keyboard.press("Escape");
-    await page.getByPlaceholder("Genesis 3").waitFor();
+    await page.getByText("Current passage: Genesis 3",{exact:true}).waitFor({state:"attached"});
+    await page.getByPlaceholder("Search DrashX",{exact:true}).waitFor();
     await page.close();
     console.log(`Reader navigation, keyboard and non-overlapping search verified at ${width}px.`);
   }
@@ -118,7 +123,8 @@ try {
     const page = await browser.newPage({ viewport: { width: 390, height: 850 }, isMobile: true, hasTouch: true });
     await page.context().addCookies([{ name, value: value.join("="), url: base }]);
     await page.goto(`${base}/projects/${project}/commentary/genesis/1`);
-    await page.getByPlaceholder("Genesis 1").waitFor();
+    await page.getByText("Current passage: Genesis 1",{exact:true}).waitFor({state:"attached"});
+    await page.getByPlaceholder("Search DrashX",{exact:true}).waitFor();
     const mobileRead = page.getByRole("navigation", { name: "Mobile navigation" }).getByRole("button", { name: "Read", exact: true });
     await mobileRead.tap();
     const panel = page.getByRole("dialog");
@@ -128,12 +134,14 @@ try {
     await panel.getByRole("button", { name: "Genesis", exact: true }).tap();
     await panel.getByRole("button", { name: "Chapter 2", exact: true }).tap();
     await page.waitForURL(`**/projects/${project}/commentary/genesis/2`);
-    await page.getByPlaceholder("Genesis 2").waitFor();
+    await page.getByText("Current passage: Genesis 2",{exact:true}).waitFor({state:"attached"});
+    await page.getByPlaceholder("Search DrashX",{exact:true}).waitFor();
     const input = page.getByRole("combobox", { name: "Search DrashX" });
     await input.fill("Exod 1:3");
     await page.keyboard.press("Enter");
     await page.waitForURL(`**/projects/${project}/commentary/exodus/1?v=3#verse-number-3`);
-    await page.getByPlaceholder("Exodus 1").waitFor();
+    await page.getByText("Current passage: Exodus 1",{exact:true}).waitFor({state:"attached"});
+    await page.getByPlaceholder("Search DrashX",{exact:true}).waitFor();
     await page.close();
     console.log("Chapter browsing and verse search remain in the authorized project.");
   }

@@ -63,7 +63,8 @@ try {
     await switchProject.click();
     await page.waitForURL(url =>
       url.pathname === "/projects/second-project/commentary/genesis/7" && url.searchParams.get("v") === "3", { timeout: 10000 });
-    await page.getByPlaceholder("Genesis 7").waitFor();
+    await page.getByText("Current passage: Genesis 7",{exact:true}).waitFor({state:"attached"});
+    await page.getByPlaceholder("Search DrashX",{exact:true}).waitFor();
     await page.close();
     console.log(`Project Details, keyboard focus and passage-preserving switch verified at ${width}px.`);
   }

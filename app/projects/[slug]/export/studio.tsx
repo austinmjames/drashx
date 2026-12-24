@@ -9,7 +9,7 @@ import type { BookChoiceNode } from "@/app/projects/new/project-book-taxonomy";
 import { ExportArticleSelection } from "./article-selection";
 import type { ExportArticle } from "@/lib/export-article-selection";
 import { useEffect, useId, useRef, useState } from "react";
-import { BookOpen, ChevronDown, Download, Eye, FileText, Languages, PanelsTopLeft, Save, UsersRound, type LucideIcon } from "lucide-react";
+import { ArrowDown, BookOpen, ChevronDown, Download, Eye, FileText, Languages, PanelsTopLeft, Save, UsersRound, type LucideIcon } from "lucide-react";
 import { accountButtonClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
 import { HelpPopover } from "@/app/components/help-popover";
 import { showActionToast } from "@/app/components/action-toast";
@@ -81,6 +81,7 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
   const [preview,setPreview] = useState<Preview>();
   const [pending,setPending] = useState<"save"|"preview">();
   const [message,setMessage] = useState("");
+  const previewHeading = useRef<HTMLHeadingElement>(null);
   const urlRef = useRef<string|undefined>(undefined);
   const requestRef = useRef<AbortController|undefined>(undefined);
   useEffect(() => () => { if (urlRef.current) URL.revokeObjectURL(urlRef.current); requestRef.current?.abort(); },[]);
@@ -92,6 +93,13 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
   const validContent = values.original || values.translation || values.commentary;
   const validRange = values.range === "project" ? values.bookIds.length > 0 : Boolean(book && (values.range !== "chapters" || (values.start >= 1 && values.end >= values.start && values.end <= maxChapter)));
   const current = preview?.settings === JSON.stringify(values);
+  const previewReady = current && pending !== "preview" && !message;
+  function goToPreview() {
+    const heading = previewHeading.current;
+    if (!heading) return;
+    heading.focus({ preventScroll: true });
+    heading.scrollIntoView({ block: "start" });
+  }
   const set = <K extends keyof ExportOptions>(key: K, value: ExportOptions[K]) => {
     setValues(before => ({...before,[key]:value}));
     setMessage("");
@@ -250,14 +258,18 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
       {creditCatalog?.unavailable&&<StatusNotice tone="error">Contributor credits could not be checked. Reload before exporting.</StatusNotice>}
       {pendingCredit&&<p role="status">Ask contributors to approve their Credit in Profile, or remove the pending credit before building.</p>}
       <div className="flex flex-wrap gap-2">
-        <button type="button" className={primary} disabled={!!pending||!validContent||!validRange||!printCreditsReady} onClick={()=>void request("preview")}><Eye size={16} aria-hidden/>{pending==="preview"?"Building preview…":"Build preview"}</button>
+        <button type="button" className={`${primary} aria-disabled:opacity-55`} disabled={!validContent||!validRange||!printCreditsReady} aria-disabled={!!pending || undefined} onClick={()=>{if(!pending)void request("preview");}}><Eye size={16} aria-hidden/>{pending==="preview"?"Building preview…":"Build preview"}</button>
         {canEdit && <button type="button" className={button} disabled={!!pending||!validContent||!validRange||!validCredits||creditCatalog?.unavailable} onClick={()=>void request("save")}><Save size={16} aria-hidden/>{pending==="save"?"Saving defaults…":"Save defaults"}</button>}
       </div>
+      <p role="status" aria-live="polite" aria-atomic="true" className="empty:sr-only text-sm text-fg-secondary">
+        {pending === "preview" ? "Building a print preview." : previewReady ? `PDF preview ready. ${preview.count} ${preview.count === 1 ? "page" : "pages"}.` : ""}
+      </p>
+      {previewReady && <button type="button" className={`${button} w-fit`} onClick={goToPreview}><ArrowDown size={16} aria-hidden/>Go to PDF preview</button>}
       {message && <StatusNotice tone="error">{message}</StatusNotice>}
     </section>
     <section aria-labelledby="export-preview" className="min-w-0 self-start rounded-2xl border border-border-subtle bg-surface p-4 xl:sticky xl:top-[calc(var(--site-header-height,5rem)+1rem)]" aria-busy={pending==="preview"}>
-      <h2 id="export-preview" className="mb-4 text-xl font-semibold">PDF preview</h2>
-      {pending === "preview" ? <><p role="status" className="sr-only">Building a print preview.</p><Skeleton className="h-24 w-full md:h-80"/></> :
+      <h2 ref={previewHeading} id="export-preview" tabIndex={-1} className="mb-4 scroll-mt-[calc(var(--site-header-height,5rem)+1rem)] text-xl font-semibold focus-visible:outline-2 focus-visible:outline-focus-ring">PDF preview</h2>
+      {pending === "preview" ? <Skeleton className="h-24 w-full md:h-80"/> :
         !current ? <p className="text-fg-secondary">{preview ? "Settings changed. Build a new preview to update the page count." : "Build the preview to check the page count and download the PDF."}</p> :
         <div className="grid gap-3">
           <p>{preview.count} {preview.count === 1 ? "page" : "pages"}</p>

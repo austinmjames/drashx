@@ -5,7 +5,8 @@ import {originalNamedTranslationLabel,type NamedProjectTranslation} from "@/lib/
 import { TranslationLockDialog } from "./translation-lock-dialog";
 import type { ProjectTranslationBase } from "@/lib/project-translation-base";
 
-import { Node as EditorNode, type JSONContent } from "@tiptap/core";
+import { Extension, Node as EditorNode, type JSONContent } from "@tiptap/core";
+import { Plugin } from "@tiptap/pm/state";
 import { EditorContent, useEditor, useEditorState } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import { Bold, ChevronDown, FilePenLine, Italic, List, Maximize2, Minimize2, Pencil, Save, Settings, Underline, X } from "lucide-react";
@@ -201,6 +202,7 @@ function StudioEditorForm({ namedEdition, proposedTranslationName, proposedFamil
   const refreshCommentary = useCommentaryRefresh();
   const [pending, transition] = useTransition();
   const submitting=useRef(false);
+  const refocusFailedSave = useRef(false);
   const [noteType, setNoteType] = useState(style ?? "lemma");
   const [endVerse,setEndVerse] = useState(endChoices?.some(choice=>choice.value===end)?String(end):"");
   const commentaryLabel = useId();
@@ -261,8 +263,17 @@ function StudioEditorForm({ namedEdition, proposedTranslationName, proposedFamil
   }, [entry, hideTrigger, recovered, translation]);
 
   const referenceSelection = useRef<{ from: number; to: number } | null>(null);
+  // setEditable blocks browser input; the transaction guard also blocks
+  // delayed commands (e.g. a picker callback) from changing the submitted document.
+  const saveGuard = useMemo(() => Extension.create({
+    name: "commentarySaveGuard",
+    addProseMirrorPlugins() {
+      const currentEditor = this.editor;
+      return [new Plugin({ filterTransaction: tr => !tr.docChanged || currentEditor.options.editable !== false })];
+    },
+  }), []);
   const editor = useEditor({
-    extensions: translation ? translationExtensions : extensions,
+    extensions: translation ? translationExtensions : [...extensions, saveGuard],
     immediatelyRender: false,
     content: (initialTranslation?.document ?? initialDraft?.document) as JSONContent | undefined,
     // Delegate spelling suggestions to the browser and its selected dictionaries.
@@ -280,8 +291,19 @@ function StudioEditorForm({ namedEdition, proposedTranslationName, proposedFamil
     if(!translationScope)surface.focus({preventScroll:true});
     return () => surface.removeEventListener(translationFootnoteRemoval, requestConfirmation);
   }, [editor, translation,translationScope]);
-  useEffect(() => {
-    if (translation && editor) editor.setEditable(!pending&&!resetPending&&!translationBlocked, false);
+  useLayoutEffect(() => {
+    if (!editor) return;
+    if (translation) editor.setEditable(!pending&&!resetPending&&!translationBlocked, false);
+    else {
+      editor.setEditable(!pending&&!submitting.current, false);
+      if (!pending && refocusFailedSave.current) {
+        refocusFailedSave.current = false;
+        // Do not steal focus from another control the author intentionally opened.
+        if (globalThis.document.activeElement === globalThis.document.body || formRef.current?.contains(globalThis.document.activeElement)) {
+          editor.view.dom.focus({preventScroll:true});
+        }
+      }
+    }
   }, [editor, pending,resetPending,translation,translationBlocked]);
   useEffect(()=>{
     if(!translationScope)return;
@@ -451,7 +473,7 @@ function StudioEditorForm({ namedEdition, proposedTranslationName, proposedFamil
     const form = event.currentTarget;
     const data = new FormData(form);
     if (adminEditConfirmed) data.set("adminEditConfirmed", "1");
-    if(submitting.current || positionNeedsChoice || (translation&&(translationBlocked||resetPending))) return;
+    if(submitting.current || positionNeedsChoice || recovered || (localDraftScope && !draftReady) || (translation&&(translationBlocked||resetPending))) return;
     data.set("op", op);
     if (placement && !translation && entry == null) {
       data.set("placement","anchored");
@@ -488,9 +510,19 @@ function StudioEditorForm({ namedEdition, proposedTranslationName, proposedFamil
         const packed = packCommentaryFootnotes(editor.getJSON(), notes);
         data.set("footnotes", JSON.stringify(packed.notes));
         data.set("document", JSON.stringify(packed.document));
+        // Keep the exact submitted draft before freezing or awaiting the server.
+        // A rejected request (or a tab closing while saving) must not lose it.
+        const storage = commentaryDraftStorage();
+        if (storage && localDraftScope && localDraftBaseline) keepCommentaryDraft(storage, localDraftScope, {
+          baseline: localDraftBaseline, title: String(data.get("title") ?? ""),
+          style: noteType, end: String(data.get("end") ?? ""), footnotes: packed.notes,
+          document: packed.document,
+        });
       } catch { setFootnoteError("Check the footnotes. Each needs text, and a document can have at most 100."); return; }
     }
     submitting.current=true;
+    // Synchronous: users can type before the transition render commits.
+    if (!translation) editor.setEditable(false, false);
     transition(async () => {
       try {
         const result = await action(data);
@@ -499,13 +531,17 @@ function StudioEditorForm({ namedEdition, proposedTranslationName, proposedFamil
           if (localDraftScope && storage) discardCommentaryDraft(storage,localDraftScope);
           if(translationScope){translationClosed.current=true;clearTranslation();}
         }
+        if (!translation && !result.ok) refocusFailedSave.current = true;
         onResult(result);
         if (result.ok) {
           if (refreshCommentary && !translation) {
             await refreshCommentary().catch(() => showActionToast("Saved. Reload this page to refresh the commentary.", "error", { action: { label: "Reload", onClick: () => window.location.reload() } }));
           } else router.refresh();
         }
-      } catch { onResult({ ok: false, message: "The change could not be saved. Try again." }); } finally {submitting.current=false;}
+      } catch {
+        if (!translation) refocusFailedSave.current = true;
+        onResult({ ok: false, message: "The change could not be saved. Try again." });
+      } finally {submitting.current=false;}
     });
   }
 
@@ -552,7 +588,7 @@ function StudioEditorForm({ namedEdition, proposedTranslationName, proposedFamil
       </div></StatusNotice>}
       {translationStoreError&&<StatusNotice tone="warning">The latest translation draft could not be stored in this tab. Keep the editor open or copy your text.</StatusNotice>}
       <form data-dx-authoring-editor data-dx-authoring-dirty={translationScope?translationDirty:undefined} aria-busy={pending||resetPending||!translationReady} ref={formRef} onSubmit={submit} onChange={draftScope ? () => touchDraft(value=>value+1) : undefined} className={translation || fullPanel ? "grid min-w-0 gap-3" : "mt-2 grid min-w-0 gap-3 rounded-2xl border border-border-strong bg-surface p-3"}>
-        <fieldset disabled={pending || resetPending || Boolean(recovered)||translationBlocked} inert={Boolean(recovered)||translationBlocked} className="grid min-w-0 gap-3">
+        <fieldset disabled={pending || resetPending || Boolean(recovered)||translationBlocked} inert={Boolean(recovered)||translationBlocked||(!translation&&pending)} className="grid min-w-0 gap-3">
           {translation ? (
             <div className="grid min-w-0 gap-1">
               <div className="flex items-center justify-between gap-2">
@@ -613,7 +649,7 @@ function StudioEditorForm({ namedEdition, proposedTranslationName, proposedFamil
             </div>
           </details>}
           <div data-studio-editor-actions className={`flex flex-wrap gap-2 ${fullPanel ? "py-2" : ""}`}>
-            <button type="submit" className={`${accountButtonClass} w-fit`} disabled={positionNeedsChoice || !editor}>
+            <button type="submit" className={`${accountButtonClass} w-fit`} disabled={positionNeedsChoice || !editor || Boolean(localDraftScope && !draftReady)}>
               <Save aria-hidden="true" className="size-4" /> {pending ? "Saving…" : translation ? "Save translation" : "Save commentary"}
             </button>
             {onCancel && <button type="button" data-studio-cancel className={accountSecondaryButtonClass} onClick={async event => {
@@ -630,6 +666,7 @@ function StudioEditorForm({ namedEdition, proposedTranslationName, proposedFamil
           </div>
         </fieldset>
       </form>
+      {!translation && pending && <p role="status" className="text-sm text-fg-secondary">Saving commentary…</p>}
       {translation && edited && !translationBlocked && !pending && <StudioActionForm action={action} confirm={translationDirty?"Reset this verse to the base English translation and discard unsaved changes?":"Reset this verse to the base English translation?"} className="mt-2" onPendingChange={setResetPending} onSaved={translationScope?()=>{translationClosed.current=true;clearTranslation();onCancel?.();}:undefined}>
         <input type="hidden" name="op" value="reset-translation" />
         {translationBase && <input type="hidden" name="translationBase" value={translationBase} /> }
@@ -642,7 +679,7 @@ function StudioEditorForm({ namedEdition, proposedTranslationName, proposedFamil
   }
   return <><ManuscriptFootnoteControls editor={editor} disabled={pending || resetPending || Boolean(recovered)||translationBlocked}
     icon={<ReferenceToolContents kind="footnote" label="Add footnote" />} buttonClass={referenceIconButton}
-    unlinked={notes} changeUnlinked={rows=>{setNotes(rows);touchDraft(value=>value+1);}} render={renderForm}
+    unlinked={notes} changeUnlinked={rows=>{if(submitting.current)return;setNotes(rows);touchDraft(value=>value+1);}} render={renderForm}
     confirmUnlinkedRemoval={translation ? apply => askRemove(1, apply) : undefined} />
     {translation && <dialog ref={removeDialog} aria-labelledby={removeTitle} aria-describedby={removeDescription}
       onKeyDown={event=>{if(event.key==="Escape") event.stopPropagation();}}

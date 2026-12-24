@@ -51,6 +51,7 @@ const sampleArticles = [
 ];
 let rejectNext = false;
 let paneSaveGate=null;
+let delayedSave = null;
 const fixture = createServer(async (req, res) => {
   const path = new URL(req.url, "http://localhost");
   let id;
@@ -137,6 +138,12 @@ const fixture = createServer(async (req, res) => {
       for await (const part of req) chunks.push(part);
       const data = JSON.parse(Buffer.concat(chunks));
       const note = notes.find(row => row.id === data.p_entry && row.verse_id === data.p_verse);
+      if (delayedSave) {
+        const gate = delayedSave;
+        gate.received(data);
+        await gate.wait;
+        if (gate.reject) return send({code:"42501",message:"Synthetic rejected save"},403);
+      }
       if (role !== "owner" || data.p_project !== project.id || !note) return send({code:"42501",message:"Denied"},403);
       Object.assign(note,{body:data.p_body,title:data.p_title,kind:data.p_style,body_doc:data.p_document,
         commentary_footnotes:data.p_notes ?? []});
@@ -200,7 +207,67 @@ try {
   }
   assert.ok(ready);
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH ?? (await bundled.executablePath()), args: bundled.args });
-  if(process.argv.includes("--footnote-italics")){
+  if(process.argv.includes("--pending-commentary-save")){
+    for (const width of [390,1280]) {
+      notes[0].title = "One"; notes[0].body = "Original note."; notes[0].body_doc = null;
+      notes[0].commentary_footnotes = [];
+      const context = await browser.newContext({viewport:{width,height:850},hasTouch:width<768,isMobile:width<768,reducedMotion:"reduce"});
+      await context.addCookies([{name:"sb-127-auth-token",value:session(editor),url:base}]);
+      const page = await context.newPage(); page.setDefaultTimeout(25000);
+      await page.goto(base+"/projects/reader-fixture/commentary/genesis/1");
+      await page.getByRole("button",{name:"Open commentary for Genesis 1:1",exact:true}).click();
+      const panel=width<768?page.getByRole("dialog",{name:"Commentary",exact:true}):page.getByRole("complementary",{name:"Commentary panel"});
+      const card=panel.locator("#commentary-101");
+      if(width>=768)await card.hover();
+      await card.getByRole("button",{name:"Commentary options",exact:true}).click();
+      await page.getByRole("dialog",{name:"Commentary actions",exact:true}).getByRole("button",{name:"Edit commentary",exact:true}).click();
+      const composer=panel.getByRole("region",{name:"Edit commentary editor",exact:true});
+      const body=composer.getByRole("textbox",{name:"Commentary",exact:true});
+      const title=composer.getByLabel("Title",{exact:true});
+      const form=composer.locator("[data-dx-authoring-editor]");
+      const draft=()=>page.evaluate(()=>Object.entries(sessionStorage).filter(([k])=>k.startsWith("drashx:commentary-draft:v1:")&&k.endsWith(":101")).map(([,v])=>JSON.parse(v).draft));
+      const gateSave=async(reject,expected)=>{
+        let release, received;
+        const request=new Promise(resolve=>{received=resolve;});
+        delayedSave={reject,received,wait:new Promise(resolve=>{release=resolve;})};
+        try{
+          await composer.getByRole("button",{name:"Save commentary",exact:true}).click();
+          const requested=await Promise.race([request,sleep(15000).then(()=>{throw Error("Fixture did not receive save");})]);
+          assert.equal(requested.p_body,expected);
+          await page.waitForFunction(()=>document.querySelector("[data-dx-authoring-editor][aria-busy=true]")?.querySelector(".tiptap[aria-labelledby]")?.getAttribute("contenteditable")==="false");
+          assert.equal(await body.innerText(),expected);
+          assert.equal(await form.locator("fieldset").getAttribute("inert"),"");
+          // Try physical keyboard after a forced focus, then a delayed editor command.
+          await body.evaluate(el=>el.focus());
+          await page.keyboard.type(" MUST NOT CHANGE");
+          assert.equal(await body.innerText(),expected);
+          await body.evaluate(el=>{ const instance=el.editor; if(!instance)throw Error("TipTap instance missing"); instance.view.dispatch(instance.state.tr.insertText(" BLOCKED",1)); });
+          assert.equal(await body.innerText(),expected);
+          const stored=await draft();
+          assert.equal(stored.length,1);
+          assert.match(JSON.stringify(stored[0].document),new RegExp(expected));
+          assert.equal(stored[0].title,"Draft title");
+        }finally{release();delayedSave=null;}
+      };
+      await title.fill("Draft title");
+      await body.waitFor();
+      await body.fill("Delayed first");
+      await gateSave(true,"Delayed first");
+      await page.getByText(/The change could not be saved/).first().waitFor();
+      await page.waitForFunction(()=>document.querySelector("[data-dx-authoring-editor][aria-busy=false]")?.querySelector(".tiptap[aria-labelledby]")?.getAttribute("contenteditable")==="true");
+      assert.equal(await body.innerText(),"Delayed first");
+      assert.equal(await title.inputValue(),"Draft title");
+      assert.equal((await draft()).length,1);
+      assert.equal(notes[0].body,"Original note.");
+      await body.fill("Retry with changes");
+      await gateSave(false,"Retry with changes");
+      await composer.waitFor({state:"hidden"});
+      assert.equal(notes[0].body,"Retry with changes");
+      assert.equal((await draft()).length,0);
+      await context.close();
+      console.log(width+"px delayed commentary rejection/retry, frozen input and exact draft clearing PASS");
+    }
+  } else if(process.argv.includes("--footnote-italics")){
     for(const width of [320,390,768,1280]){
       const plain="Book Title — λόγος שָׁלוֹם";
       notes[0].body="Legacy commentary {{fn:1}}.";
