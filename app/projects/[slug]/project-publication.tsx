@@ -3,7 +3,7 @@ import type {ScopeCatalog} from "@/lib/project-public-scope";
 import { Globe2,LockKeyhole,ChevronDown } from "lucide-react";
 import { accountButtonClass,accountSecondaryButtonClass } from "@/app/components/account-fields";
 import { PendingSubmitButton } from "@/app/components/pending-submit-button";
-import { setProjectPublication } from "@/app/actions/projects";
+import { setProjectPublication,setProjectPublicIcon } from "@/app/actions/projects";
 import { siteUrl } from "@/lib/site-url";
 import { canPublishProjectIdentity,publicProjectPath,publicProjectDate,publicProjectIconNeedsReview,type ProjectPublicationState } from "@/lib/public-project-publication";
 import { PublicProjectShare } from "./public-project-share";
@@ -14,19 +14,31 @@ export function ProjectPublication({slug,value,scope}:{slug:string;value:Project
  const valid=canPublishProjectIdentity(value.currentTitle,value.currentAbout);
  const url=visible&&value.publicId?publicProjectPath(value.publicId):null;
  const iconChanged=publicProjectIconNeedsReview(value);
- const changed=value.published&&(value.publishedTitle!==value.currentTitle||value.publishedAbout!==value.currentAbout||iconChanged||value.publishedStartDate!==value.currentStartDate||value.publishedCollaboratorCount!==value.currentCollaboratorCount||value.publishedProgress!==null&&JSON.stringify(value.publishedProgress)!==JSON.stringify(value.currentProgress));
+ const detailsChanged=value.published&&(value.publishedTitle!==value.currentTitle||value.publishedAbout!==value.currentAbout||value.publishedStartDate!==value.currentStartDate||value.publishedCollaboratorCount!==value.currentCollaboratorCount||value.publishedProgress!==null&&JSON.stringify(value.publishedProgress)!==JSON.stringify(value.currentProgress));
+ const changed=detailsChanged||iconChanged;
  return <section id="project-publication" className="grid min-w-0 scroll-mt-24 gap-3 rounded-2xl bg-md-surface-container p-4" aria-labelledby="project-visibility-title">
   <h2 id="project-visibility-title" className="flex items-center gap-2 text-sm font-semibold">{visible? <Globe2 className="size-4" aria-hidden="true"/>:<LockKeyhole className="size-4" aria-hidden="true"/>} Project visibility: {visible?"Public":"Private"}</h2>
   <p className="text-sm text-fg-secondary">A public page shows the approved project name, About, icon, start date and collaborator count. Member identities, invitations and private writing remain private.</p>
   {url&&value.enabled&&<PublicProjectShare url={siteUrl()+url} title={value.publishedTitle??value.currentTitle}/>}
   {value.published&&!value.enabled&&<p className="text-xs text-fg-secondary">Public pages are temporarily unavailable. You can still withdraw your publication.</p>}
   {value.published&&<form action={setProjectPublication}><input type="hidden" name="slug" value={slug}/><input type="hidden" name="mode" value="hide"/><input type="hidden" name="revision" value={value.revision}/><PendingSubmitButton pendingLabel="Making project private…" className={accountSecondaryButtonClass}>Make private</PendingSubmitButton></form>}
-  {ready&&<details open={!visible||changed} className="group grid gap-2">
+  {visible&&iconChanged&&value.iconRefreshReady&&<form action={setProjectPublicIcon} data-public-icon-review className="grid min-w-0 gap-2 rounded-xl bg-surface p-3">
+   <input type="hidden" name="slug" value={slug}/><input type="hidden" name="revision" value={value.revision}/>
+   <input type="hidden" name="previousBadge" value={JSON.stringify(value.publishedBadge)}/><input type="hidden" name="badge" value={JSON.stringify(value.currentBadge)}/>
+   <h3 className="text-sm font-medium">Update public icon</h3>
+   <div className="grid min-w-0 grid-cols-2 gap-2">
+    <div className="grid min-w-0 justify-items-start gap-1"><ProjectBadge slug={value.publishedTitle??value.currentTitle} badge={value.publishedBadge}/><span className="text-xs text-fg-secondary">Currently public</span></div>
+    <div className="grid min-w-0 justify-items-start gap-1"><ProjectBadge slug={value.publishedTitle??value.currentTitle} badge={value.currentBadge}/><span className="text-xs text-fg-secondary">New public icon</span></div>
+   </div>
+   <p className="text-xs text-fg-secondary">Only the icon changes. Your other approved public details stay the same.</p>
+   <PendingSubmitButton name="iconConsent" value="yes" pendingLabel="Updating public icon…" className={accountButtonClass+" justify-self-start"}>Publish icon only</PendingSubmitButton>
+  </form>}
+  {ready&&<details open={!visible||iconChanged&&!value.iconRefreshReady} className="group grid gap-2">
    <summary className="flex min-h-11 cursor-pointer items-center justify-between gap-2 text-sm font-medium list-none [&::-webkit-details-marker]:hidden">{changed?"Review updated public details":"Review public details"}<ChevronDown aria-hidden="true" className="size-4 group-open:rotate-180"/></summary>
    <form action={setProjectPublication} className="grid min-w-0 gap-2">
     <input type="hidden" name="slug" value={slug}/><input type="hidden" name="mode" value="publish"/><input type="hidden" name="revision" value={value.revision}/><input type="hidden" name="title" value={value.currentTitle}/><input type="hidden" name="about" value={value.currentAbout}/><input type="hidden" name="badge" value={JSON.stringify(value.currentBadge)}/>
     <input type="hidden" name="startDate" value={value.currentStartDate??""}/><input type="hidden" name="collaboratorCount" value={value.currentCollaboratorCount??""}/><input type="hidden" name="progress" value={JSON.stringify(value.currentProgress)}/>
-    {visible&&iconChanged&&<div data-public-icon-review className="grid min-w-0 grid-cols-2 gap-2 rounded-xl bg-surface p-3">
+    {visible&&iconChanged&&!value.iconRefreshReady&&<div data-public-icon-review className="grid min-w-0 grid-cols-2 gap-2 rounded-xl bg-surface p-3">
      <div className="grid min-w-0 justify-items-start gap-1"><ProjectBadge slug={value.publishedTitle??value.currentTitle} badge={value.publishedBadge}/><span className="text-xs text-fg-secondary">Currently public</span></div>
      <div className="grid min-w-0 justify-items-start gap-1"><ProjectBadge slug={value.currentTitle} badge={value.currentBadge}/><span className="text-xs text-fg-secondary">New project icon</span></div>
      <p className="col-span-2 text-xs text-fg-secondary">Update the public page below to publish the new icon with the reviewed details.</p>
