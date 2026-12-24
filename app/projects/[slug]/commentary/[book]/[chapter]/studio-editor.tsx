@@ -390,8 +390,13 @@ function StudioEditorForm({ namedEdition, proposedTranslationName, proposedFamil
   }
 
   const prose = useEditorState({ editor, selector: ({ editor }) => editor?.state.doc });
-  const commentarySnapshot = !translation && prose ? {title:draftTitle,style:noteType,end:endChoices?endVerse:draftEnd,document:prose.toJSON(),notes}:null;
-  const commentaryDirty = !translation && Boolean(recovered || (commentaryOriginal!==null && commentarySnapshot && JSON.stringify(commentarySnapshot)!==commentaryOriginal));
+  // The editor-state subscription can be null before the first prose
+  // transaction. Title, style and range are edits independently of prose.
+  const commentaryDoc = prose ?? editor?.state.doc;
+  const commentarySnapshot = !translation && commentaryDoc ? {title:draftTitle,style:noteType,end:endChoices?endVerse:draftEnd,document:commentaryDoc.toJSON(),notes}:null;
+  const initialEnd = endChoices ? (endChoices.some(choice=>choice.value===end)?String(end):"") : (end==null?"":String(end));
+  const metadataDirty = draftTitle !== (title??"") || noteType !== (style??"lemma") || (endChoices?endVerse:draftEnd) !== initialEnd;
+  const commentaryDirty = !translation && Boolean(recovered || metadataDirty || (commentaryOriginal!==null && commentarySnapshot && JSON.stringify(commentarySnapshot)!==commentaryOriginal));
   const persistCommentary = () => {
     if (!localDraftScope || !localDraftBaseline || !draftReady || recovered || translation || !editor || editor.isDestroyed || commentaryClosed.current || submitting.current) return false;
     const storage = commentaryDraftStorage();
