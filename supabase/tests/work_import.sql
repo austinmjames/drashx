@@ -1,6 +1,6 @@
 -- #280: made-up people and words; everything rolls back.
 begin;
-alter table auth.users add column if not exists email text,add column if not exists email_confirmed_at timestamptz;
+alter table auth.users add column if not exists email text,add column if not exists email_confirmed_at timestamptz,add column if not exists raw_app_meta_data jsonb default '{}';
 create function pg_temp.u(n int) returns uuid language sql immutable as $$ select ('28028000-0000-4000-8000-00000000000'||n)::uuid $$;
 create function pg_temp.act(n int) returns void language sql as $$ select set_config('request.jwt.claim.sub',pg_temp.u(n)::text,true) $$;
 create function pg_temp.fails(command text,wanted text) returns void language plpgsql as $$ begin begin execute command;exception when others then if sqlstate<>wanted then raise exception 'wrong error % % for %',sqlstate,sqlerrm,command;end if;return;end;raise exception 'allowed: %',command;end $$;
@@ -30,6 +30,19 @@ do $$ begin
  perform pg_temp.fails('select public.preview_work_import(array[''project:1''],array[''article''])','42501');
 end $$;
 reset role;update private.work_import_controls set enabled=true;set local role authenticated;
+do $$ declare s text[]:=array['project:'||(select f.a from f)];begin -- Free: sources are visible, importing is not. A lapsed or malformed date is still free.
+ if public.my_work_import_access()<>'{"pro":false}'::jsonb or public.my_import_sources() is null then raise exception 'free access';end if;
+ perform pg_temp.fails(format('select public.preview_work_import(%L,array[''article''])',s),'42501');
+ perform pg_temp.fails(format('select public.create_project_from_my_work(''qa-free'',''Free'',%L,array[''article''],''{}'',''{"commentary":0,"translation":0,"article":1}'')',s),'42501');
+end $$;
+reset role;update auth.users set raw_app_meta_data='{"drashx_author_pro_until":"2020-01-01T00:00:00Z"}' where id=pg_temp.u(2);set local role authenticated;
+select pg_temp.fails(format('select public.preview_work_import(%L,array[''article''])',array['project:'||(select f.a from f)]),'42501');
+reset role;update auth.users set raw_app_meta_data='{"drashx_pro_for_owned_projects":"true"}' where id=pg_temp.u(2);set local role authenticated;
+do $$ begin if public.my_work_import_access()<>'{"pro":false}'::jsonb then raise exception 'text is not a grant';end if;end $$;
+reset role;update auth.users set raw_app_meta_data='{"drashx_pro_for_owned_projects":true}' where id=pg_temp.u(2);set local role authenticated;
+do $$ begin if public.my_work_import_access()<>'{"pro":true}'::jsonb then raise exception 'complimentary';end if;end $$;
+reset role;update auth.users set raw_app_meta_data='{"drashx_author_pro_until":"2999-01-01T00:00:00Z"}' where id::text like '28028000-%';set local role authenticated;
+do $$ begin if public.my_work_import_access()<>'{"pro":true}'::jsonb then raise exception 'pro access';end if;end $$;
 do $$ declare a bigint:=(select f.a from f);b bigint:=(select f.b from f);s text[];k text[]:=array['commentary','translation','article'];r jsonb;c jsonb;p bigint;begin
  s:=array['project:'||a,'project:'||b];
  r:=public.my_import_sources();if jsonb_array_length(r)<>2 or r->0->>'commentary'<>'1' or r->0->>'translation'<>'3' or r->0->>'article'<>'1' or r->0->>'shared'<>'1' then raise exception 'sources %',r;end if;

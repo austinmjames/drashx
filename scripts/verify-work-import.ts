@@ -1,9 +1,11 @@
 import assert from "node:assert/strict";
 import { slugify } from "../lib/slug";
-import { currentChoices, decodeImportPreview, decodeImportSources, isImportSource, moveSource, workSummary } from "../lib/work-import";
+import { currentChoices, decodeImportAccess, decodeImportPreview, decodeImportSources, isImportSource, moveSource, workSummary } from "../lib/work-import";
 const source = { source: "project:1", title: "One", savedAt: null, commentary: 1, translation: 2, article: 0, shared: 0 };
 assert.equal(decodeImportSources([source])?.length, 1);
 assert.equal(decodeImportSources(null), null);
+assert.deepEqual(decodeImportAccess({ pro: false }), { pro: false });
+for (const bad of [null, {}, { pro: "true" }]) assert.equal(decodeImportAccess(bad), null, "unclear access is never Pro");
 assert.equal(decodeImportSources([source, { ...source, source: "project:0" }]), null);
 for (const bad of ["project:01", "other:1", "project:1;", 4]) assert.equal(isImportSource(bad), false);
 const preview = decodeImportPreview({ commentary: 0, translation: 1, article: 0, shared: 0, conflicts: 1, choices: [{ key: "v5", label: "Genesis 1:5", options: [{ source: "project:1", body: "a" }, { source: "saved:2", body: "b" }] }] })!;

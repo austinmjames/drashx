@@ -2,7 +2,7 @@
 
 [1][p1] [In Progress] #001 (x1): Phone layout for every added capability
 [1][p1] [In Progress] #002 (x1): Skeleton loaders instead of blank screens
-[1][p1] [In Progress] #013 (x1): Commentary, footnotes, and introductions
+[1][p1] [Done:2026-12-24] #013 (x1): Commentary, footnotes, and introductions
 [1][p1] [In Progress] #245 (x1): Open the full Commentary editor from a scrolled list (GitHub #245)
   - Introductions: scoped side panel, pinned articles, full-page editing, private review threads, and continuous chapters in the project reader.
 [1][p1] [In Progress] #024 (x1): KDP hardcover export with trim choices
@@ -22,7 +22,7 @@
 [2][p2] [In Progress] #083 (x1): Review Material 3 and remove redundant UI every 20 main merges
 [2][p2] [Backlog] #050 (x1): Store mobile and desktop settings separately
 [2][p2] [In Progress] #052 (x1): Show locked Pro controls to free users
-[2][p3] [Backlog] #053 (x1): Word card tabs for info and references
+[2][p3] [Done:2026-12-24] #053 (x1): Word card tabs for info and references
 [2][p3] [Backlog] #054 (x1): View all notifications history page
 [2][p3] [In Progress] #056 (x1): About, organization, website, and bookstore
 [2][p3] [Backlog] #057 (x1): Custom avatar color and icon builder
@@ -30,7 +30,7 @@
 [2][p3] [In Progress] #059 (x1): Follow and unfollow from public profiles
 [2][p3] [Backlog] #060 (x1): Invite a user to a project from profile
 [2][p3] [Backlog] #061 (x1): Rename original-size toggle to translation size
-[2b][p2] [In Progress] #010 (x1): SEO, analytics, previews, and monitoring
+[2b][p2] [Done:2026-12-24] #010 (x1): SEO, analytics, previews, and monitoring
 [2b][p2] [Planned] #026 (x2): Reserve handles and footer social links
 [2b][p3] [Planned] #015 (x1): Share commentary to social platforms
 [2b][p1] [Planned] #091 (x1): SEO: Crawlable previous and next chapter links (GitHub #138)

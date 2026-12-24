@@ -29,7 +29,7 @@ writeFileSync("docs/COMPONENTS.md", `# DrashX component list
 
 Generated from the code by \`npm run components:registry\`. Do not edit by hand. Design rules: [STYLE-GUIDE.md](STYLE-GUIDE.md) (v2.6) and [DESIGN.md](DESIGN.md).
 
-This lists what is in the code. It has not been compared with the 137 rows of the Components Library sheet, which is kept in Google Drive.
+This lists what is in the code. [COMPONENT-CROSSWALK.md](COMPONENT-CROSSWALK.md) compares it with the 137 rows of the Components Library sheet in Google Drive.
 
 ## Use these first
 

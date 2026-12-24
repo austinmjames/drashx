@@ -1,22 +1,21 @@
 "use client";
 
-import { ArrowDown, ArrowUp, FolderPlus, Trash2 } from "lucide-react";
+import { ArrowDown, ArrowUp, FolderPlus } from "lucide-react";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { createProjectFromMyWork, deleteSavedWork, previewWorkImport } from "@/app/actions/work-import";
+import { createProjectFromMyWork, previewWorkImport } from "@/app/actions/work-import";
 import { actionButtonClass } from "@/app/components/action-button";
-import { useActionConfirmation } from "@/app/components/action-confirmation";
-import { showActionToast } from "@/app/components/action-toast";
 import { Field, inputClass } from "@/app/components/form-field";
 import { Skeleton } from "@/app/components/skeleton";
 import { StatusNotice } from "@/app/components/status-notice";
 import { currentChoices, moveSource, WORK_KINDS, workSummary, type ImportPreview, type ImportSource, type WorkKind } from "@/lib/work-import";
+import { DeleteSavedCopy } from "./delete-saved-copy";
 
 const kindLabels: Record<WorkKind, string> = { commentary: "Commentary", translation: "Translations", article: "Articles" };
 const check = "size-5 shrink-0 accent-md-primary";
 
 export function ImportPlanner({ sources }: { sources: ImportSource[] }) {
-  const router = useRouter(), { confirm, confirmationDialog } = useActionConfirmation();
+  const router = useRouter();
   const [title, setTitle] = useState(""), [order, setOrder] = useState(() => sources.map(s => s.source)), [chosen, setChosen] = useState<ReadonlySet<string>>(() => new Set());
   const [kinds, setKinds] = useState<ReadonlySet<WorkKind>>(() => new Set(WORK_KINDS)), [picked, setPicked] = useState<Record<string, string>>({});
   const [result, setResult] = useState<{ request: string; preview?: ImportPreview; error?: string }>({ request: "" });
@@ -55,11 +54,7 @@ export function ImportPlanner({ sources }: { sources: ImportSource[] }) {
           <span className="grid min-w-0"><span dir="auto" className="text-sm font-medium wrap-anywhere">{source.title}</span><span className="text-xs text-fg-secondary">{source.savedAt && "Project you left · "}{workSummary(source)}</span></span></label>
         {rows.length > 1 && <><button type="button" aria-label={`Move ${source.title} up`} title="Move up" disabled={!index} onClick={() => move(id, -1)} className={actionButtonClass("quiet", true)}><ArrowUp className="size-5" aria-hidden="true" /></button>
           <button type="button" aria-label={`Move ${source.title} down`} title="Move down" disabled={index === rows.length - 1} onClick={() => move(id, 1)} className={actionButtonClass("quiet", true)}><ArrowDown className="size-5" aria-hidden="true" /></button></>}
-        {source.savedAt && <button type="button" aria-label={`Delete saved copy of ${source.title}`} title="Delete saved copy" className={actionButtonClass("quiet", true)} onClick={async event => {
-          if (!await confirm({ title: `Delete your saved copy of ${source.title}?`, description: "This cannot be undone. You are no longer in that project.", action: "Delete saved copy", destructive: true }, event.currentTarget)) return;
-          const answer = await deleteSavedWork(id).catch(() => ({ error: "The saved copy was not deleted.", ok: undefined }));
-          if (answer.ok) { setChosen(new Set([...chosen].filter(item => item !== id))); showActionToast("Saved copy deleted."); router.refresh(); } else setError(answer.error ?? "The saved copy was not deleted.");
-        }}><Trash2 className="size-5" aria-hidden="true" /></button>}
+        {source.savedAt && <DeleteSavedCopy source={source} onError={setError} onDeleted={() => setChosen(new Set([...chosen].filter(item => item !== id)))} />}
       </li>; })}</ol>
       <p role="status" className="sr-only">{announcement}</p>
     </fieldset>
@@ -78,6 +73,5 @@ export function ImportPlanner({ sources }: { sources: ImportSource[] }) {
     {error && <StatusNotice tone="error">{error}</StatusNotice>}
     <div className="grid gap-2"><button type="submit" disabled={!total || pending} aria-busy={pending || undefined} className={`${actionButtonClass("primary")} w-fit`}><FolderPlus className="size-4" aria-hidden="true" />{pending ? "Creating project…" : "Create project"}</button>
       <p className="text-xs text-fg-secondary">The new project is private. The projects you copy from do not change.</p></div>
-    {confirmationDialog}
   </form>;
 }

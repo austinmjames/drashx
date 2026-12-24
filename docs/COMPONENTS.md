@@ -2,7 +2,7 @@
 
 Generated from the code by `npm run components:registry`. Do not edit by hand. Design rules: [STYLE-GUIDE.md](STYLE-GUIDE.md) (v2.6) and [DESIGN.md](DESIGN.md).
 
-This lists what is in the code. It has not been compared with the 137 rows of the Components Library sheet, which is kept in Google Drive.
+This lists what is in the code. [COMPONENT-CROSSWALK.md](COMPONENT-CROSSWALK.md) compares it with the 137 rows of the Components Library sheet in Google Drive.
 
 ## Use these first
 
@@ -79,7 +79,7 @@ Check for dynamic use before deleting.
 | --- | --- | --- | --- |
 | `account-fields.tsx` | `accountControlClass`, `accountButtonClass`, `accountSecondaryButtonClass`, `authenticationButtonClass`, `ProfileInitials` | 88 | every page |
 | `account-prefs-sync.tsx` | `AccountPrefsSync` | 1 | every page |
-| `action-button.tsx` | `actionButtonClass`, `AddAction`, `AddActionLink` | 60 | every page |
+| `action-button.tsx` | `actionButtonClass`, `AddAction`, `AddActionLink` | 62 | every page |
 | `action-confirmation.tsx` | `useActionConfirmation` | 25 | every page |
 | `action-toast.tsx` | `captureToastReturnFocus`, `findDialogFocusFallback`, `resolveToastDurationMs`, `getActionToastSnapshot`, `getActionToastHoldState`, `dismissActionToast`, `dismissActionToastFromEscape`, `pauseActionToastTimer`, `resumeActionToastTimer`, `setActionToastHovered`, `setActionToastFocused`, `triggerActionToastAction`, `showActionToast`, `ActionToastViewport`, `RedirectSuccessToast`, `RedirectErrorToast` | 41 | every page |
 | `analytics-preferences.tsx` | `AnalyticsConsent`, `AnalyticsPreferences` | 3 | every page |

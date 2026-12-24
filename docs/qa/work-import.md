@@ -15,7 +15,7 @@ New project → Import my work. Off until the owner turns it on, and hidden from
 
 1. Apply `supabase/migrations/20261224211000_project_tools.sql`, `20261224214000_member_cleanup.sql`, then `20261224216000_work_import.sql`.
 2. Publish the updated Privacy Policy, which covers the saved copy: `supabase/publish/2026-12-24.1-privacy.sql`, only after this app version is live.
-3. Decide on the Pro limit. The issue says this is for Pro, but there is no Pro check yet; `private.work_import_user()` is the single place to add one (Dot).
+3. Apply `supabase/migrations/20261224218000_work_import_pro.sql`. Importing then needs Pro, read from the account’s `drashx_author_pro_until` date, the same check as custom usernames, or the existing complimentary grant for projects the account owns. Free accounts can still see and delete their saved copies.
 4. Run `update private.work_import_controls set enabled = true;`.
 
 ## Checked

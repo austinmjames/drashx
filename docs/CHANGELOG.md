@@ -7,6 +7,7 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 ### Local candidate, awaiting review
 Branch `claude/keen-planck-6cfb80`. No pull request yet, and nothing here is applied to the hosted database.
 
+- Compared all 137 rows of the Components Library sheet with the code, with a short list of what to share next. See `docs/COMPONENT-CROSSWALK.md`. (#496)
 - Added an Admin page for site administrators, reached from Settings, with open and closed message reports. The database decides who is an administrator, and nobody is until the owner adds an account. See `docs/qa/direct-messages.md`. (#272)
 - Prepared Privacy Policy 2026-12-24.1, covering following, blocking, messages, reports and importing your own work. Not published: run `supabase/publish/2026-12-24.1-privacy.sql` after the app is live. (#272, #280)
 - Added Arabic, French, German and Spanish Bibles to the reader’s translation list. (#210)
@@ -15,7 +16,7 @@ Branch `claude/keen-planck-6cfb80`. No pull request yet, and nothing here is app
 - Added Topics: verses for 140 subjects. (#179)
 - Commentary author names no longer break mid-word on tablets. (#332)
 - Prepared read-only Gemini issue triage, switched off until the owner adds a key. See `docs/qa/gemini-setup.md`. (#536)
-- Added Import my work: start a new private project from your own commentary, translations and articles, including projects you leave. Switched off until the owner turns it on. See `docs/qa/work-import.md`. (#280)
+- Added Import my work: start a new private project from your own commentary, translations and articles, including projects you leave. A Pro feature, checked by the database. Switched off until the owner turns it on. See `docs/qa/work-import.md`. (#280)
 - Added private messages between people, switched off until the owner turns them on. Each person chooses who can write to them, and the first message is a request they accept or decline. Includes mute, block, report and limits. See `docs/qa/direct-messages.md`. (#272)
 - Simplified the whole app: one page title row, one icon per meaning with one line width, blue only for actions and selections, and far fewer words (project page 179 to 53). Library opens straight on Books, phones say Review like desktop, and controls that could not be used are gone. See `docs/qa/ux-audit-2026-12-24.md`. (#332)
 - Added Word search for Hebrew and Greek: find by dictionary form, root or spelling, narrow by grammar and book, and see counts by book. Needs `20261224212000_word_search.sql`, then `DRASHX_WORD_SEARCH_ENABLED=1`. (#174, #175)

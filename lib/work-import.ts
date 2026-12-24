@@ -13,6 +13,11 @@ export const isWorkKind = (value: unknown): value is WorkKind => WORK_KINDS.incl
 const counts = (r: Record<string, unknown>): WorkCounts => ({ commentary: Number(r.commentary), translation: Number(r.translation), article: Number(r.article) });
 const counted = (r: Record<string, unknown>) => WORK_KINDS.every(kind => count(r[kind])) && count(r.shared);
 
+/** Null when import is off. Importing needs Pro; the database checks it again each time. */
+export function decodeImportAccess(value: unknown): { pro: boolean } | null {
+  const r = record(value);
+  return r && typeof r.pro === "boolean" ? { pro: r.pro } : null;
+}
 /** Null when import is off or the answer is not understood. */
 export function decodeImportSources(value: unknown): ImportSource[] | null {
   if (!Array.isArray(value)) return null;
