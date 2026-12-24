@@ -40,15 +40,19 @@ for (const theme of [":root", ".dark", ':root[data-theme="sepia"]']) {
   const tones = [luminance(role("--text-word-affix")), luminance(role("--text-primary"))].sort((a,b)=>b-a);
   assert.ok((tones[0]+0.05)/(tones[1]+0.05)>=2.2,`${theme}: affixes must be visibly distinct from stems`);
   const channels = rgb(role("--highlight-selection"));
-  if(theme.includes("sepia")) {
-    const expected={"--bg-canvas":"#f4efe6","--bg-surface":"#fbf7f0","--border-subtle":"#e2d9c8","--text-primary":"#2d241b","--text-secondary":"#635547","--md-sys-color-primary":"#1e56a0","--highlight-selection":"#efe6d5","--highlight-active-verse":"#1e56a0","--status-confirm":"#1d6e35","--status-warning":"#925400","--status-error":"#a51d2a"};
-    for(const [name,value] of Object.entries(expected))assert.equal(role(name),value,`v2.6 §9.1 ${name}`);
-    const surfaces=["--bg-canvas","--bg-rail","--bg-surface","--bg-surface-elevated","--md-sys-color-surface-container","--md-sys-color-surface-high","--md-sys-color-dialog-surface","--highlight-selection"];
-    for(const surface of surfaces)for(const text of ["--text-primary","--text-secondary","--text-word-affix","--status-confirm","--status-warning","--status-error","--md-sys-color-primary","--border-control","--focus-ring"]){
-      const [a,b]=[luminance(role(text)),luminance(role(surface))].sort((a,b)=>b-a);
-      assert((a+0.05)/(b+0.05)>=(text==="--border-control"||text==="--focus-ring"?3:4.5),`Sepia ${text} on ${surface}`);
-    }
-  }else assert.ok(Math.max(...channels) - Math.min(...channels) <= 8,`${theme}: verse selection must stay neutral`);
+  assert.match(block,new RegExp("--dx-select-chevron:[^;]+%23"+role("--text-secondary").slice(1),"i"),theme+" native select chevron must follow the shared muted-text role");
+  const expected=theme.includes("sepia")?{"--bg-canvas":"#f4efe6","--bg-surface":"#fbf7f0","--border-subtle":"#e2d9c8","--text-primary":"#2d241b","--text-secondary":"#635547","--md-sys-color-primary":"#1e56a0","--highlight-selection":"#efe6d5","--highlight-active-verse":"#1e56a0","--status-confirm":"#1d6e35","--status-warning":"#925400","--status-error":"#a51d2a"}:
+    theme===".dark"?{"--bg-canvas":"#12151b","--bg-surface":"#1a1f28","--border-subtle":"#2d3542","--text-primary":"#e8eaed","--text-secondary":"#9aa0a6","--md-sys-color-primary":"#8ab4f8"}:
+    {"--bg-canvas":"#f7f9fc","--bg-surface":"#ffffff","--border-subtle":"#e0e3eb","--text-primary":"#1f2937","--text-secondary":"#5f6368","--md-sys-color-primary":"#1965ce","--md-sys-color-secondary-container":"#e8f0fe"};
+  // Shared blue is darkened slightly from the reference #1A73E8 in Light
+  // so links and icons remain accessible on the actual tinted reading surfaces.
+  for(const [name,value] of Object.entries(expected))assert.equal(role(name),value,`v2.6 §9.1 ${theme} ${name}`);
+  const surfaces=["--bg-canvas","--bg-rail","--bg-surface","--bg-surface-elevated","--md-sys-color-surface-container","--md-sys-color-surface-high","--md-sys-color-dialog-surface","--highlight-selection"];
+  for(const surface of surfaces)for(const text of ["--text-primary","--text-secondary","--text-word-affix","--status-confirm","--status-warning","--status-error","--md-sys-color-primary","--border-control","--focus-ring"]){
+    const [a,b]=[luminance(role(text)),luminance(role(surface))].sort((a,b)=>b-a);
+    assert((a+0.05)/(b+0.05)>=(text==="--border-control"||text==="--focus-ring"?3:4.5),`${theme} ${text} on ${surface}`);
+  }
+  if(!theme.includes("sepia"))assert.ok(Math.max(...channels) - Math.min(...channels) <= 8,`${theme}: verse selection must stay neutral`);
 }
 console.log("Material 3 paired text contrast and neutral verse selection passed.");
 
@@ -67,4 +71,4 @@ for(const theme of THEME_PREFERENCES) for(const prefersDark of [false,true]){
 assert.equal(DEFAULT_READER_PREFS.theme,"system");
 assert.equal(parseReaderPrefsInput({...DEFAULT_READER_PREFS,theme:"invalid"}),null);
 assert.equal(readerPrefsFromStored({...DEFAULT_READER_PREFS,theme:"invalid"})?.theme,"system");
-console.log("Sepia v2.6 palette, accessible roles, stored preferences, invalid fallback and pre-paint mode parity PASS");
+console.log("Light/Sepia/Dark v2.6 palette, accessible roles, stored preferences, invalid fallback and pre-paint mode parity PASS");

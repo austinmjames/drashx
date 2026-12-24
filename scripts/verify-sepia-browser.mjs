@@ -24,9 +24,10 @@ try{
   const actual=()=>p.evaluate(()=>({theme:document.documentElement.dataset.theme,body:getComputedStyle(document.body).backgroundColor,scheme:getComputedStyle(document.documentElement).colorScheme,dark:document.documentElement.classList.contains("dark")}));
   const open=async()=>{await p.getByRole("button",{name:"Reader options",exact:true}).filter({visible:true}).first().click();const panel=p.getByRole("dialog",{name:"Reader options",exact:true});await panel.waitFor();return panel;};
   const check=async()=>{assert.deepEqual(await actual(),{theme:"sepia",body:"rgb(244, 239, 230)",scheme:"light",dark:false});assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));};
+  const colors={light:"rgb(247, 249, 252)",dark:"rgb(18, 21, 27)",sepia:"rgb(244, 239, 230)"};
   const sticky=()=>p.locator("[data-reader-sticky-header]:visible").first();
   try{
-   await p.goto(base+"/read/genesis/1");await sticky().waitFor();assert.equal((await actual()).theme,scheme);
+   await p.goto(base+"/read/genesis/1");await sticky().waitFor();assert.equal((await actual()).theme,scheme);assert.equal((await actual()).body,colors[scheme]);
    const panel=await open(),group=panel.getByRole("group",{name:"Theme",exact:true}),sepia=group.getByRole("button",{name:"Sepia",exact:true});
    assert.equal(await group.getByRole("button").count(),4);
    for(const b of await group.getByRole("button").all())assert(await b.evaluate(e=>e.getBoundingClientRect().height>=44));
@@ -44,7 +45,7 @@ try{
    await p.goto(base+"/login");await p.getByRole("heading",{name:/Log in|Sign in/i}).waitFor();await check();
    await p.goto(base+"/read/genesis/1");await sticky().waitFor();
    const all=await open(),choices=all.getByRole("group",{name:"Theme",exact:true});
-   for(const mode of ["Light","Dark","System"]){await choices.getByRole("button",{name:mode,exact:true}).press("Enter");assert.equal((await actual()).theme,mode==="System"?scheme:mode.toLowerCase());}
+   for(const mode of ["Light","Dark","System"]){await choices.getByRole("button",{name:mode,exact:true}).press("Enter");const wanted=mode==="System"?scheme:mode.toLowerCase();assert.equal((await actual()).theme,wanted);assert.equal((await actual()).body,colors[wanted]);}
    await choices.getByRole("button",{name:"Sepia",exact:true}).press("Enter");await check();
    await p.keyboard.press("Escape");await all.waitFor({state:"hidden"});
    await p.emulateMedia({colorScheme:scheme==="dark"?"light":"dark",forcedColors:"active"});assert.equal((await actual()).theme,"sepia");

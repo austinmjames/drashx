@@ -2,32 +2,33 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
+  /* v2.6 color roles: reference blue/status tones adjusted where AA requires. */
   --coverage-blue: #647b9b;
   --coverage-slate: #777e89;
   --coverage-teal: #608980;
   --coverage-violet: #816e99;
   --coverage-gold: #927b47;
-  --bg-canvas: #faf9ff;
-  --bg-rail: #eeeff7;
+  --bg-canvas: #f7f9fc;
+  --bg-rail: #f1f3f4;
   --bg-surface: #ffffff;
-  --bg-surface-elevated: #f0f2fa;
+  --bg-surface-elevated: #f0f3f8;
   --bg-inverted: #2d3038;
   --bg-scrim: #000000;
-  --text-primary: #191b23;
+  --text-primary: #1f2937;
   --text-inverted: #f3f2fb;
-  --text-secondary: #424754;
-  --text-word-affix: #696a70;
-  --text-secondary-elevated: #3a404e;
-  --border-subtle: #dce1eb;
+  --text-secondary: #5f6368;
+  --text-word-affix: #68696f;
+  --text-secondary-elevated: #5f6368;
+  --border-subtle: #e0e3eb;
   --border-strong: #c4cad8;
   --border-control: #737b8b;
-  --dx-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23424754' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-  --highlight-selection: #e7e7eb;
+  --dx-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235f6368' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  --highlight-selection: #e9eaec;
   --highlight-active-verse: #424754;
-  --focus-ring: #285da8;
-  --status-confirm: #147d35;
+  --focus-ring: #1965ce;
+  --status-confirm: #137832;
   --status-warning: #9c4e00;
-  --status-error: #b81720;
+  --status-error: #c5221f;
   --md-toast-confirm: #90e7a2;
   --md-toast-error: #ffb4ab;
   --print-black: #000000;
@@ -36,15 +37,15 @@
   --scrollbar-thumb: color-mix(in srgb, var(--text-primary) 35%, transparent);
   --scrollbar-thumb-active: color-mix(in srgb, var(--text-primary) 55%, transparent);
   color-scheme: light;
-  --md-sys-color-primary: #285da8;
+  --md-sys-color-primary: #1965ce;
   --md-sys-color-on-primary: #ffffff;
-  --md-sys-color-primary-container: #dce9ff;
-  --md-sys-color-on-primary-container: #001a40;
-  --md-sys-color-secondary-container: #dfe8fa;
-  --md-sys-color-on-secondary-container: #17243a;
-  --md-sys-color-surface-container: #eceff8;
-  --md-sys-color-surface-high: #e6e9f3;
-  --md-sys-color-dialog-surface: #edf1fb;
+  --md-sys-color-primary-container: #e8f0fe;
+  --md-sys-color-on-primary-container: #17345d;
+  --md-sys-color-secondary-container: #e8f0fe;
+  --md-sys-color-on-secondary-container: #185abc;
+  --md-sys-color-surface-container: #f1f3f4;
+  --md-sys-color-surface-high: #e8ecf2;
+  --md-sys-color-dialog-surface: #ffffff;
 }
 
 .dark {
@@ -53,42 +54,42 @@
   --coverage-teal: #6ca495;
   --coverage-violet: #a38bb8;
   --coverage-gold: #b49b61;
-  --bg-canvas: #12131a;
-  --bg-rail: #21252e;
-  --bg-surface: #1c2029;
-  --bg-surface-elevated: #282d38;
-  --bg-inverted: #e4e6f1;
-  --text-primary: #e4e6f1;
+  --bg-canvas: #12151b;
+  --bg-rail: #202630;
+  --bg-surface: #1a1f28;
+  --bg-surface-elevated: #252c36;
+  --bg-inverted: #e8eaed;
+  --text-primary: #e8eaed;
   --text-inverted: #242731;
-  --text-secondary: #c3c8d7;
-  --text-word-affix: #9799a0;
-  --text-secondary-elevated: #d2d7e6;
-  --border-subtle: #3a4050;
+  --text-secondary: #9aa0a6;
+  --text-word-affix: #9b9da4;
+  --text-secondary-elevated: #b4bac2;
+  --border-subtle: #2d3542;
   --border-strong: #4e5668;
   --border-control: #8e97ab;
-  --dx-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c3c8d7' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-  --highlight-selection: #35363b;
+  --dx-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239aa0a6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  --highlight-selection: #323338;
   --highlight-active-verse: #d2d7e6;
-  --focus-ring: #acc7ff;
-  --status-confirm: #72d98e;
-  --status-warning: #ffb86b;
-  --status-error: #ffb4ab;
+  --focus-ring: #8ab4f8;
+  --status-confirm: #81c995;
+  --status-warning: #fdd663;
+  --status-error: #f28b82;
   --md-toast-confirm: #147d35;
   --md-toast-error: #b81720;
   color-scheme: dark;
-  --md-sys-color-primary: #acc7ff;
-  --md-sys-color-on-primary: #002e66;
+  --md-sys-color-primary: #8ab4f8;
+  --md-sys-color-on-primary: #102d57;
   --md-sys-color-primary-container: #21467d;
   --md-sys-color-on-primary-container: #dce9ff;
   --md-sys-color-secondary-container: #37445b;
   --md-sys-color-on-secondary-container: #dbe7ff;
-  --md-sys-color-surface-container: #222735;
-  --md-sys-color-surface-high: #2d3443;
-  --md-sys-color-dialog-surface: #282f3d;
+  --md-sys-color-surface-container: #222a36;
+  --md-sys-color-surface-high: #2d3542;
+  --md-sys-color-dialog-surface: #1a1f28;
 }
 
 
-/* Optional warm reading palette, v2.6 §9.1. Existing light/dark remain unchanged.
+/* Optional warm reading palette, v2.6 §9.1; all themes use shared roles.
    Subtle dividers are decorative; meaningful controls use border-control. */
 :root[data-theme="sepia"] {
   --coverage-blue: #647b9b;

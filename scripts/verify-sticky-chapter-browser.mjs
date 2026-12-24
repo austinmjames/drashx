@@ -12,6 +12,7 @@ try {
     await first.waitFor();
     assert.equal(await page.locator("[data-reader-sticky-header]").count(),1);
     assert.equal(await page.getByRole("button",{name:"Browse books and chapters",exact:true}).count(),0);
+    assert.equal(await page.locator("header [data-mobile-header-direct]:visible").count(),0,"Sticky reader must not duplicate the global book/chapter control");
     assert.equal(await first.evaluate(el=>getComputedStyle(el).backgroundColor===getComputedStyle(document.body).backgroundColor),true);
     const persistentOptions=await first.getByRole("button",{name:"Reader options",exact:true}).elementHandle();
     await page.waitForFunction(()=>Boolean(getComputedStyle(document.documentElement).getPropertyValue("--site-header-height")));

@@ -325,7 +325,7 @@ try{
    assert(checks.every(x=>x.appearance==="none"&&x.chevron.includes("data:image/svg+xml")&&parseFloat(x.padding)>=26&&x.height>=44&&!x.multiple),JSON.stringify(checks));
    assert(checks.every(x=>x.left>=-1&&x.right<=width+1),JSON.stringify(checks));
    assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,name+" no overflow");
-   const dark=colorScheme==="dark"? "%23c3c8d7":"%23424754";assert(checks.every(x=>x.chevron.includes(dark)),JSON.stringify(checks));
+   const dark=colorScheme==="dark"? "%239aa0a6":"%235f6368";assert(checks.every(x=>x.chevron.includes(dark)),JSON.stringify(checks));
    await p.evaluate(()=>document.documentElement.dir="rtl");
    const rtl=await p.locator("select:visible").evaluateAll(es=>es.map(el=>({position:getComputedStyle(el).backgroundPosition,dir:getComputedStyle(el).direction})));
    assert(rtl.every(x=>x.dir==="rtl"&&!x.position.includes("100%")),JSON.stringify(rtl));
