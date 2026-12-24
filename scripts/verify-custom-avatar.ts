@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { customAvatarOptions,customAvatarLabel,defaultCustomAvatar,defaultExpandedAvatar,expandedAvatar,legacyAvatarOptions,priorExpandedAvatarOptions,parseCustomAvatar,randomCustomAvatar,avatarOptionAllowed,sanitizeCustomAvatar,lipFullness,withAvatarLipFullness,slottedAvatarOptions,slottedAvatar,hasAvatarSlots,avatarAccessorySlots,avatarNeckwearAllowed } from "../lib/custom-avatar";
+import { customAvatarOptions,customAvatarLabel,defaultCustomAvatar,defaultExpandedAvatar,expandedAvatar,legacyAvatarOptions,priorExpandedAvatarOptions,parseCustomAvatar,randomCustomAvatar,avatarOptionAllowed,sanitizeCustomAvatar,lipFullness,withAvatarLipFullness,slottedAvatarOptions,slottedAvatar,hasAvatarSlots,studioAvatar,studioAvatarOptions,avatarAccessorySlots,avatarNeckwearAllowed } from "../lib/custom-avatar";
 import { parseAvatarSelection,isCustomAvatar } from "../lib/avatar-selection";
 import {defaultAvatar} from "../lib/avatar-options";
 import {memberAvatars} from "../lib/collaboration-identity";
@@ -80,3 +80,13 @@ assert.equal(parseCustomAvatar({...defaultExpandedAvatar,freckles:"6-light"}),nu
 assert.equal(parseCustomAvatar({...paired,freckles:"25-dark"}),null);
 assert.deepEqual(slottedAvatar({...defaultExpandedAvatar,freckles:"many"}).freckles,"many");
 console.log("New freckle choices gated to complete slotted recipes; old options preserved PASS");
+
+const studio=studioAvatar(paired);
+assert.deepEqual(parseCustomAvatar(studio),studio);
+assert.deepEqual(parseCustomAvatar(paired),paired);
+assert.deepEqual(parseCustomAvatar({...studio,shirtColor:"black",shirtSecondaryColor:"white",glasses:"aviator-shades",headwear:"flat-cap",expression:"open-smile"}),{...studio,shirtColor:"black",shirtSecondaryColor:"white",glasses:"aviator-shades",headwear:"flat-cap",expression:"open-smile"});
+assert.equal(parseCustomAvatar({...paired,glasses:"aviator"}),null);
+assert.equal(parseCustomAvatar({...studio,shirtSecondaryColor:"#ffffff"}),null);
+assert.equal(parseCustomAvatar({...studio,extra:true}),null);
+for(const key of ["shirtColor","shirtSecondaryColor","glasses","headwear","expression"] as const)for(const choice of studioAvatarOptions[key])assert(parseCustomAvatar({...studio,[key]:choice}));
+console.log("Studio extension strict enum roundtrip, legacy recipe compatibility, no unknown fields PASS");

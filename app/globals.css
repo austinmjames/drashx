@@ -849,3 +849,17 @@ body:not(:has(:is(header[data-workspace-route="true"],.dx-project-layout:not([hi
     text-underline-offset: .3em;
   }
 }
+
+/* Versioned avatar studio clothing swatches; legacy recipes remain unchanged. */
+.dx-custom-avatar[data-shirt-color="black"] { --portrait-shirt: #171717; --portrait-shirt-light: #71717a; --portrait-shirt-seam: #a1a1aa; }
+.dx-custom-avatar[data-shirt-secondary-color="navy"] { --portrait-shirt-secondary: #273c59; }
+.dx-custom-avatar[data-shirt-secondary-color="charcoal"] { --portrait-shirt-secondary: #41454e; }
+.dx-custom-avatar[data-shirt-secondary-color="olive"] { --portrait-shirt-secondary: #64734e; }
+.dx-custom-avatar[data-shirt-secondary-color="burgundy"] { --portrait-shirt-secondary: #7e344e; }
+.dx-custom-avatar[data-shirt-secondary-color="cream"] { --portrait-shirt-secondary: #e4d2ab; }
+.dx-custom-avatar[data-shirt-secondary-color="ochre"] { --portrait-shirt-secondary: #bc8736; }
+.dx-custom-avatar[data-shirt-secondary-color="teal"] { --portrait-shirt-secondary: #377b7c; }
+.dx-custom-avatar[data-shirt-secondary-color="lavender"] { --portrait-shirt-secondary: #8c7db0; }
+.dx-custom-avatar[data-shirt-secondary-color="rust"] { --portrait-shirt-secondary: #af624a; }
+.dx-custom-avatar[data-shirt-secondary-color="white"] { --portrait-shirt-secondary: #eeece5; }
+.dx-custom-avatar[data-shirt-secondary-color="black"] { --portrait-shirt-secondary: #171717; }

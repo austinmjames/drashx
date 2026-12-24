@@ -9,7 +9,7 @@ import { showActionToast } from "@/app/components/action-toast";
 import { StatusNotice } from "@/app/components/status-notice";
 import type { ProfileFollowState } from "@/lib/profile-follow";
 
-export function FollowProfileButton({handle,initial}:{handle:string;initial:ProfileFollowState}){
+export function FollowProfileButton({handle,initial,compact=false}:{handle:string;initial:ProfileFollowState;compact?:boolean}){
   const router=useRouter();
   const token=JSON.stringify(initial);
   const [lastInitial,setLastInitial]=useState(token);
@@ -34,7 +34,7 @@ export function FollowProfileButton({handle,initial}:{handle:string;initial:Prof
     <div className="flex flex-wrap items-center justify-end gap-2">
       {state.mutual&&<span className="text-xs text-fg-secondary">Mutual follow</span>}
       <button type="button" onClick={change} disabled={pending} aria-busy={pending||undefined}
-        aria-label={`${state.following?"Unfollow":"Follow"} @${handle}`} title={state.following?"Unfollow":"Follow"} className={`${accountSecondaryButtonClass} disabled:opacity-60`}>
+        aria-label={`${state.following?"Unfollow":"Follow"} @${handle}`} title={state.following?"Unfollow":"Follow"} className={`${compact?accountSecondaryButtonClass.replace("px-5","px-3"):accountSecondaryButtonClass} disabled:opacity-60`}>
         <Icon aria-hidden="true" className="size-4 shrink-0"/>{state.following?"Following":"Follow"}
       </button>
     </div>

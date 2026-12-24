@@ -10,7 +10,7 @@ import { parseProjectBadge, type ProjectBadgeStyle } from "./project-badge";
 import type { ReaderProject } from "@/lib/project-passage";
 
 /** Only the signed-in reader's visible project names and routes. Never seeds or accepts invites. */
-export const currentReaderProjectDirectory = cache(async (): Promise<{ projects: ReaderProject[]; badgesReady: boolean }> => {
+export const currentReaderProjectDirectory = cache(async (): Promise<{ projects: ReaderProject[]; badgesReady: boolean; richIconsReady?: boolean }> => {
   const { supabase, user } = await currentUser();
   if (!supabase || !user) return { projects: [], badgesReady: false };
   const membership = await loadOwnProjectMemberships(supabase, user.id);
@@ -28,12 +28,19 @@ export const currentReaderProjectDirectory = cache(async (): Promise<{ projects:
     if(await nestedRepliesAvailable(supabase)){const branch=await replyBranchStatus(supabase);if(branch==="unavailable")return {data:null,error:{code:"BRANCH_STATUS_UNAVAILABLE"}};const result=await supabase.rpc(branch==="enabled"?"review_branch_project_attention":"review_activity_project_attention");if(branch==="enabled")return result;if(!result.error||!["PGRST202","42883"].includes(result.error.code))return result;}
     return supabase.rpc("personal_review_project_attention");
   };
-  const [{ data }, badges, attention, starts] = ids.length ? await Promise.all([
+  const readBadges=async()=>{
+    const rich=await supabase.from("project_badges").select("project_id,shape,fill,symbol,ink,letter,icon_config").in("project_id",ids);
+    if(!rich.error)return {data:rich.data,error:rich.error};
+    if(rich.error.code!=="42703"&&rich.error.code!=="PGRST204")return rich;
+    return await supabase.from("project_badges").select("project_id,shape,fill,symbol,ink,letter").in("project_id",ids);
+  };
+  const [{ data }, badges, attention, starts, iconCapability] = ids.length ? await Promise.all([
     supabase.from("project_verse_numbering").select("project_id,numbering").in("project_id", ids),
-    supabase.from("project_badges").select("project_id,shape,fill,symbol,ink,letter").in("project_id", ids),
+    readBadges(),
     reviewCounts(),
     supabase.rpc("my_project_section_starts"),
-  ]) : [{ data: [] }, { data: [], error: null }, { data: [], error: null }, {data:[],error:null}];
+    supabase.rpc("project_icon_builder_available"),
+  ]) : [{ data: [] }, { data: [], error: null }, { data: [], error: null }, {data:[],error:null},{data:false,error:null}];
   const sectionStarts=new Map<number,{work:string;segments:string[]}>();
   if(!starts.error&&Array.isArray(starts.data))for(const row of starts.data){
     const id=Number(row.project_id),target=Array.isArray(row.segments)?parseSectionTarget(row.work_slug,row.segments.join("/")):null;
@@ -58,6 +65,7 @@ export const currentReaderProjectDirectory = cache(async (): Promise<{ projects:
       reviewAttention: attention.error ? undefined : counts.get(id) ?? 0,
     })),
     badgesReady: ids.length > 0 && !badges.error,
+    richIconsReady: !iconCapability.error&&iconCapability.data===true,
   };
 });
 

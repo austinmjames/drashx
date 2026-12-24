@@ -1,4 +1,5 @@
 import { Anchor, BookOpen, Cross, Flame, Globe2, Heart, Leaf, Moon, PenLine, Scale, ScrollText, Sparkles, Star, Sun, type LucideIcon } from "lucide-react";
+import { ProjectIconSvg } from "./project-icon/ProjectIconSvg";
 import { automaticProjectBadge, parseBadgeGlyph, type ProjectBadgeStyle } from "@/lib/project-badge";
 export const projectBadgeShapePaths: Record<ProjectBadgeStyle["shape"], string> = {
   folder: "M2 7a2 2 0 0 1 2-2h7l3 3h10a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z",
@@ -24,6 +25,7 @@ export function ProjectBadge({ slug, name, badge, size = "normal" }: {
 }) {
   const style=badge??automaticProjectBadge(name??slug);
   const Mark=projectBadgeSymbolIcons[style.symbol];
+  if(style.icon_config)return <span aria-hidden="true" data-project-badge data-rich-project-badge className={`inline-grid shrink-0 place-items-center ${size==="preview"?"size-16":size==="header"?"size-10 sm:size-16":"size-7"}`}><ProjectIconSvg size={64} className="size-full" config={style.icon_config}/></span>;
   return <span aria-hidden="true" data-project-badge data-badge-fill={style.fill} data-badge-ink={style.ink} data-automatic-badge={badge?undefined:"true"}
     className={`dx-project-badge relative inline-grid shrink-0 place-items-center ${size === "preview" ? "size-16" : size==="header"?"size-10 sm:size-16":"size-7"}`}>
     <svg viewBox="0 0 28 28" className="absolute inset-0 size-full" fill="var(--badge-fill)" aria-hidden="true">

@@ -14,7 +14,8 @@ import { isPublishedProfile, publishedPreview, publicProfileHref } from "@/lib/p
 import { ProfileCard } from "@/app/profile/profile-card";
 import { decodeProfileFollowState } from "@/lib/profile-follow";
 import { FollowProfileButton } from "./follow-profile";
-import { BlockProfileButton } from "./block-profile";
+import { MoreProfileActions } from "./block-profile";
+import { readProfileRecommendations, RecommendationList } from "./profile-recommendations";
 import { Skeleton } from "@/app/components/skeleton";
 
 export const metadata: Metadata={title:"Public profile · DrashX",robots:{index:false,follow:true}};
@@ -29,14 +30,14 @@ async function OwnerEdit({handle,saved}:{handle:string;saved:boolean}){
 }
 async function ProfileInteractionActions({handle}:{handle:string}){
   const {supabase,user}=await currentUser();
-  if(!supabase||!user)return null;
-  const [block,follow]=await Promise.all([supabase.rpc("profile_block_state",{p_handle:handle}),supabase.rpc("profile_follow_state",{p_handle:handle})]);
+  if(!supabase||!user)return <div className="flex justify-end pb-2"><MoreProfileActions handle={handle} initial={null}/></div>;
+  const [block,follow,own]=await Promise.all([supabase.rpc("profile_block_state",{p_handle:handle}),supabase.rpc("profile_follow_state",{p_handle:handle}),supabase.rpc("my_username_status")]);
+  if(!own.error&&own.data?.handle===handle)return null;
   const blocked=!block.error&&typeof block.data==="boolean"?block.data:null;
   const following=follow.error?null:decodeProfileFollowState(follow.data);
-  if(blocked===null&&!following)return null;
   return <div className="flex flex-wrap items-start justify-end gap-2 pb-2">
     {following&&<FollowProfileButton handle={handle} initial={following}/>}
-    {blocked!==null&&<BlockProfileButton handle={handle} initial={blocked}/>}
+    <MoreProfileActions handle={handle} initial={blocked}/>
   </div>;
 }
 async function PublicProfile({params,searchParams}:{params:Promise<{handle:string}>;searchParams:Promise<{saved?:string}>}) {
@@ -46,7 +47,7 @@ async function PublicProfile({params,searchParams}:{params:Promise<{handle:strin
   const {url,key,configured}=supabaseEnv();
   const db=configured?createClient(url,key,{auth:{persistSession:false,autoRefreshToken:false},global:{fetch:(input,init)=>fetch(input,{...init,cache:"no-store"})}}):null;
   if(!db)notFound();
-  const [{data,error},portfolioResult]=await Promise.all([db.rpc("read_public_profile",{p_handle:handle}),db.rpc("read_public_profile_portfolio",{p_handle:handle})]);
+  const [{data,error},portfolioResult,recommendations]=await Promise.all([db.rpc("read_public_profile",{p_handle:handle}),db.rpc("read_public_profile_portfolio",{p_handle:handle}),readProfileRecommendations(handle)]);
   if(error||!isPublishedProfile(data)){
     const alias=await db.rpc("resolve_public_username_alias",{p_handle:handle});
     if(!alias.error&&typeof alias.data==="string"&&alias.data!==handle&&/^[a-z][a-z0-9-]{2,29}$/.test(alias.data))redirect("/people/"+encodeURIComponent(alias.data));
@@ -55,7 +56,7 @@ async function PublicProfile({params,searchParams}:{params:Promise<{handle:strin
     notFound();
   }
   const portfolio=portfolioResult.error?null:decodePublishedPortfolio(portfolioResult.data);
-  return <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8 sm:px-6"><Suspense fallback={null}><OwnerEdit handle={handle} saved={(await searchParams).saved==="1"}/></Suspense><Suspense fallback={null}><ProfileInteractionActions handle={handle}/></Suspense><ProfileCard preview={publishedPreview(data)} publicHeading/>{portfolio&&<PublicPortfolio value={portfolio}/>}</main>;
+  return <main className="mx-auto grid w-full max-w-3xl min-w-0 flex-1 content-start gap-4 px-4 py-8 sm:px-6 lg:has-[aside]:max-w-6xl lg:has-[aside]:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]"><div className="grid min-w-0 content-start gap-2"><Suspense fallback={null}><OwnerEdit handle={handle} saved={(await searchParams).saved==="1"}/></Suspense><Suspense fallback={null}><ProfileInteractionActions handle={handle}/></Suspense><ProfileCard preview={publishedPreview(data)} publicHeading/>{portfolio&&<PublicPortfolio value={portfolio}/>}</div>{recommendations&&<RecommendationList {...recommendations}/>}</main>;
 }
 
 export default function Page(props:Parameters<typeof PublicProfile>[0]){

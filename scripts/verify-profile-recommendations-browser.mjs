@@ -1,0 +1,96 @@
+// Local-only synthetic public profile and auth fixture. Run after npm run build.
+import assert from "node:assert/strict";
+import {createServer} from "node:http";
+import {spawn} from "node:child_process";
+import {once} from "node:events";
+import {setTimeout as sleep} from "node:timers/promises";
+import {chromium} from "playwright-core";
+import bundled from "@sparticuz/chromium";
+import {documentBySlug,documentBody,requiredDocuments} from "../lib/legal.ts";
+import {reviewedAnalyticsPublication as notice,reviewedAnalyticsDisclosure as disclosure} from "../lib/analytics-policy-manifest.mjs";
+
+const actor="49100000-0000-4000-8000-000000000002";
+const publicId="49100000-0000-4000-8000-000000000001";
+const user={id:actor,email:"fixture@example.invalid",aud:"authenticated",role:"authenticated",created_at:"2026-01-01",app_metadata:{},user_metadata:{}};
+const enc=v=>Buffer.from(JSON.stringify(v)).toString("base64url");
+const exp=Math.floor(Date.now()/1000)+3600;
+const session="base64-"+enc({access_token:[enc({alg:"HS256"}),enc({sub:actor,exp}),"fixture"].join("."),refresh_token:"fixture",expires_at:exp,user});
+const legacy=documentBySlug("privacy"),current={...legacy,version:notice.version,publishedAt:notice.publishedAt,title:notice.title,sections:legacy.sections.map(x=>x.heading==="Cookies and analytics"?{...x,paragraphs:["A Supabase cookie is necessary to keep you signed in.",disclosure]}:x)};
+const legal=[{slug:"privacy",version:notice.version,published_at:notice.publishedAt,title:notice.title,body:documentBody(current),requires_acceptance:true}];
+const profile={public_name:"Fixture Author",handle:"fixture-author",bio:"Public biography",status:"",image_data:null,author_url:"",organization_name:"",organization_url:"",religion:"",denomination:"",project_titles:[],interests:[],primary_language:""};
+const person={handle:"fixture-person",public_name:"Recommended Person"};
+const project={public_id:publicId,title:"Recommended Project"};
+let following=false,projectFollowing=false,blocked=false,blockWrites=0,enabled=true;
+const fixture=createServer(async(req,res)=>{
+ const path=new URL(req.url,"http://localhost");let id;
+ try{id=JSON.parse(Buffer.from(req.headers.authorization.split(".")[1],"base64url")).sub;}catch{}
+ const signed=id===actor;
+ const send=(value,status=200)=>{if(req.headers.accept?.includes("object")&&Array.isArray(value))value=value[0]??null;res.writeHead(status,{"content-type":"application/json"}).end(JSON.stringify(value));};
+ const body=async()=>{let raw="";for await(const chunk of req)raw+=chunk;return JSON.parse(raw||"{}");};
+ switch(path.pathname.split("/").at(-1)){
+   case "user":return signed?send(user):send({message:"Not signed in"},401);
+   case "legal_documents":return send(legal);
+   case "legal_acceptances":return send(requiredDocuments().map(d=>({slug:d.slug,version:d.slug==="privacy"?notice.version:d.version})));
+   case "profiles":return send(signed?[{id:actor,full_name:"Fixture Reader",details_prompted_at:"2026-01-01"}]:[]);
+   case "my_username_status":return send(signed?{handle:"fixture-reader",has_claimed:true}:null);
+   case "read_public_profile":return send(profile);
+   case "read_public_profile_portfolio":return send(null);
+   case "profile_follow_state":return send(signed?{following:false,mutual:false,can_follow:true}:null);
+   case "profile_block_state":return send(signed?blocked:null);
+   case "read_profile_recommendations":return send(enabled?{people:!signed||!following?[person]:[],projects:!signed||!projectFollowing?[project]:[]}:null);
+   case "set_profile_follow":{const value=await body();assert(signed);assert.equal(value.p_handle,person.handle);following=value.p_following;return send({following,mutual:false,can_follow:true});}
+   case "set_project_following":{const value=await body();assert(signed);assert.equal(value.p_public_id,publicId);projectFollowing=value.p_follow;return send(true);}
+   case "set_profile_block":{const value=await body();assert(signed);assert.equal(value.p_handle,profile.handle);blocked=value.p_blocked;blockWrites++;return send(blocked);}
+   case "read_project_community":return send({announcements:[],can_follow:signed,following:projectFollowing});
+   default:return send([]);
+ }
+});
+fixture.listen(0,"127.0.0.1");await once(fixture,"listening");
+const port=Number(process.env.DRASHX_TEST_PORT||4698),base="http://127.0.0.1:"+port;
+let server,browser;
+try {
+ server=spawn(process.execPath,["node_modules/next/dist/bin/next","start","-H","127.0.0.1","-p",String(port)],{env:{...process.env,NEXT_PUBLIC_SUPABASE_URL:"http://127.0.0.1:"+fixture.address().port,NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:"fixture",NEXT_PUBLIC_SITE_URL:base,NEXT_TELEMETRY_DISABLED:"1",DRASHX_PUBLIC_METRICS_ENABLED:"0"},stdio:"inherit"});
+ let ready=false;for(let i=0;i<120&&!ready;i++){try{ready=(await fetch(base+"/people/fixture-author")).ok}catch{}if(!ready)await sleep(200);}assert(ready);
+ browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||await bundled.executablePath(),args:bundled.args});
+ for(const width of [320,390,768,1280]){
+  for(const signed of [false,true]){
+   following=false;projectFollowing=false;blocked=false;enabled=true;
+   const c=await browser.newContext({viewport:{width,height:850},isMobile:width<768,hasTouch:width<768,colorScheme:width===390||width===1280?"dark":"light"});
+   if(signed)await c.addCookies([{name:"sb-127-auth-token",value:session,url:base}]);
+   await c.route("**/*",route=>new URL(route.request().url()).origin===base?route.continue():route.abort());
+   const p=await c.newPage(); p.setDefaultTimeout(20000);
+   await p.goto(base+"/people/fixture-author");
+   const main=p.getByRole("main"),aside=main.getByRole("complementary",{name:"Recommendations"});
+   const profileCard=main.getByRole("article",{name:"Public profile"});
+   await aside.getByText("Recommended Person").waitFor();await profileCard.waitFor();
+   const a=await aside.boundingBox(),b=await profileCard.boundingBox();
+   assert(width>=1024?a.x>=b.x+b.width-1:a.y>=b.y+b.height-1,"Responsive sidebar placement");
+   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),"Horizontal overflow");
+   const more=main.getByRole("button",{name:"More profile actions",exact:true});
+   assert.equal(await main.getByRole("button",{name:"Block",exact:true}).count(),0);
+   await more.focus();await p.keyboard.press("Enter");
+   const report=main.getByRole("link",{name:"Report via email"});
+   await report.waitFor();assert.match(await report.getAttribute("href"),/^mailto:support@drashx\.com\?subject=/);
+   assert(!(await report.getAttribute("href")).includes("fixture@example.invalid"));
+   if(signed){
+    const block=main.getByRole("button",{name:"Block",exact:true});await block.waitFor();await block.click();
+    const dialog=p.getByRole("dialog",{name:"Block @fixture-author?"});await dialog.waitFor();
+    assert(await dialog.getByRole("button",{name:"Cancel"}).evaluate(e=>e===document.activeElement));
+    const before=blockWrites;await p.keyboard.press("Escape");await dialog.waitFor({state:"hidden"});assert.equal(blockWrites,before);
+    assert(await more.evaluate(e=>e===document.activeElement));
+    await aside.getByRole("button",{name:"Follow @fixture-person"}).click();await aside.getByText("Recommended Person").waitFor({state:"hidden"});assert(following);
+    await aside.getByRole("button",{name:"Follow project Recommended Project"}).click();await aside.waitFor({state:"hidden"});assert(projectFollowing);
+   }else{
+    assert.equal(await main.getByRole("button",{name:"Block",exact:true}).count(),0);
+    await p.keyboard.press("Escape");await report.waitFor({state:"hidden"});
+    assert.equal(await aside.getByRole("link",{name:"Sign in to follow @fixture-person"}).getAttribute("href"),"/login?next=%2Fpeople%2Ffixture-person");
+    const follow=aside.getByRole("button",{name:"Follow project Recommended Project"});await follow.waitFor();await follow.click();await p.waitForURL(url=>url.pathname==="/register");
+    assert.match(new URL(p.url()).searchParams.get("next")||"",/^\/community-intent\?/);
+   }
+   await c.close();console.log("PASS",width,signed?"authenticated":"guest");
+  }
+ }
+ enabled=false;
+ const c=await browser.newContext(),p=await c.newPage();await p.goto(base+"/people/fixture-author");await p.getByRole("article",{name:"Public profile"}).waitFor();assert.equal(await p.getByRole("complementary",{name:"Recommendations"}).count(),0);await c.close();
+ console.log("PASS gate-off compatibility");
+}finally{await browser?.close();if(server&&server.exitCode===null){server.kill();await once(server,"exit").catch(()=>{});}fixture.closeAllConnections();fixture.close();}

@@ -12,7 +12,7 @@ import { languageLabel, profileTradition } from "@/lib/profile-options";
 import { currentPrivacyPublication, legacyPrivacyVersion } from "@/lib/privacy-publication";
 import { profilePublicationIntent, matchesPublicationChoice, profileColumnUnavailable } from "@/lib/profile-publication-intent.mjs";
 import {parseAvatarSelection,isCustomAvatar} from "@/lib/avatar-selection";
-import {sanitizeCustomAvatar,hasAvatarSlots} from "@/lib/custom-avatar";
+import {sanitizeCustomAvatar,hasAvatarSlots,hasAvatarStudio} from "@/lib/custom-avatar";
 import { httpsProfileUrl, interestKeys } from "@/lib/public-profile";
 
 const fail = (code:string):never => redirect("/profile?error="+code);
@@ -187,6 +187,7 @@ export async function saveAvatarChoice(raw:unknown,revision:string):Promise<{ok:
     if(capability.error||capability.data!==true)return failure("The illustrated avatar editor is unavailable.");
     if("version" in avatar&&avatar.version===2){const expanded=await supabase.rpc("profile_custom_avatar_expanded_capability");if(expanded.error||expanded.data!==true)return failure("The expanded avatar editor is unavailable.");}
     if(isCustomAvatar(avatar)&&hasAvatarSlots(avatar)){const slots=await supabase.rpc("profile_custom_avatar_slots_capability");if(slots.error||slots.data!==true)return failure("The accessory editor is unavailable.");}
+    if(isCustomAvatar(avatar)&&hasAvatarStudio(avatar)){const studio=await supabase.rpc("profile_custom_avatar_studio_capability");if(studio.error||studio.data!==true)return failure("The enhanced avatar editor is unavailable.");}
     if(!privacy)return failure("Review the current Privacy Policy before choosing an avatar.");
     const agreement=await supabase.from("legal_acceptances").select("slug").eq("user_id",user.id)
       .eq("slug","privacy").eq("version",privacy.version).maybeSingle();

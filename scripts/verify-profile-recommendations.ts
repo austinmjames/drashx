@@ -1,0 +1,15 @@
+import assert from "node:assert/strict";
+import {decodeProfileRecommendations} from "../lib/profile-recommendations";
+const person={handle:"sample-user",public_name:"Sample"};
+const project={public_id:"49100000-0000-4000-8000-000000000001",title:"Sample Project"};
+const valid={people:[person],projects:[project]};
+assert.deepEqual(decodeProfileRecommendations(valid),valid);
+assert.equal(decodeProfileRecommendations({...valid,owner_id:"private"}),null);
+assert.equal(decodeProfileRecommendations({...valid,people:[{...person,religion:"private"}]}),null);
+assert.equal(decodeProfileRecommendations({...valid,projects:[{...project,private_id:123}]}),null);
+assert.equal(decodeProfileRecommendations({...valid,people:[person,person]}),null);
+assert.equal(decodeProfileRecommendations({...valid,people:[{...person,handle:"../private"}]}),null);
+assert.equal(decodeProfileRecommendations({...valid,projects:[{...project,public_id:"../private"}]}),null);
+assert.equal(decodeProfileRecommendations({...valid,people:Array.from({length:5},(_,i)=>({...person,handle:"member-"+i}))}),null);
+assert.equal(decodeProfileRecommendations(null),null);
+console.log("Bounded profile recommendation projection and fail-closed decoding passed.");

@@ -75,9 +75,9 @@ const rights = parseCatalogWorkRights({
   slug: "quran",
   original: {
     license: "cc-by-3.0",
-    attribution: "Tanzil Uthmani Arabic",
-    sourceUrl: "https://tanzil.net",
-    editable: true,
+    attribution: "Tanzil Uthmani Arabic, verbatim only",
+    sourceUrl: "https://tanzil.net/docs/Text_License",
+    editable: false,
   },
   translation: {
     license: "public-domain",
@@ -87,7 +87,12 @@ const rights = parseCatalogWorkRights({
   },
 });
 assert.equal(rights?.original.license, "cc-by-3.0");
-assert.equal(editableCatalogRights(rights!.original), true);
+assert.equal(editableCatalogRights(rights!.original), false);
+for (const work of ["quran", "doctrine-and-covenants", "pearl-of-great-price"]) {
+  const pending = scriptureCollection(work)!;
+  assert.equal(editableCatalogRights(pending.original), false);
+  assert.equal(editableCatalogRights(pending.translation), false);
+}
 assert.equal(parseCatalogWorkRights({ slug: "quran", original: { license: "cc-by-nd-4.0" } }), null);
 
 function verseCards(file: BookFile, chapter: number): VerseRecord[] {
