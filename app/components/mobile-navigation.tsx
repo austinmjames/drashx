@@ -2,7 +2,7 @@
 
 import { BookOpen, FolderOpen, House, LibraryBig, UserRound } from "lucide-react";
 import Link from "next/link";
-import { confirmWorkspaceNavigation, GuardedWorkspaceLink } from "./guarded-workspace-link";
+import { useWorkspaceNavigation, GuardedWorkspaceLink } from "./guarded-workspace-link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { displayedVerseAddresses, type VerseNumbering } from "@/lib/verse-numbering";
@@ -22,6 +22,7 @@ export function MobileNavigation({ signedIn, chapters, numberingByProject, namin
 }) {
   const projectHeader = placement === "project-header";
   const router = useRouter();
+  const confirmWorkspaceNavigation=useWorkspaceNavigation();
   const pathname = usePathname() ?? "";
   const route = readerLocation(pathname);
   const chapterReader=!!route&&chapters[route.book.slug]?.includes(route.chapter);
@@ -132,9 +133,9 @@ export function MobileNavigation({ signedIn, chapters, numberingByProject, namin
             <ReaderBrowser naming={naming} chapters={numberedChapterIndex(chapters,numbering)} titleId={`${id}-title`} position={browser.position}
               location={route ? { ...route.book, chapter: displayedVerseAddresses(numbering,route.book.osis,{chapter:route.chapter,verse:1})[0]?.chapter ?? route.chapter } : undefined}
               move={position => setBrowser({ position, pathname })}
-              select={(book, chapter) => {
+              select={async (book, chapter) => {
                 const target = numberedChapterDestination(project, book, chapter, numbering);
-                if (target && confirmWorkspaceNavigation()) { close();router.push(target); }
+                if (target && await confirmWorkspaceNavigation()) { close();router.push(target); }
               }}
               close={close} />
           </div>

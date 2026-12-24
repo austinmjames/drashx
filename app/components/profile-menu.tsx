@@ -3,7 +3,7 @@
 import { clearCommentaryDraftsOnSignOut } from "@/lib/commentary-draft";
 
 import { LogOut, SlidersHorizontal, User, X } from "lucide-react";
-import { confirmWorkspaceNavigation, GuardedWorkspaceLink } from "./guarded-workspace-link";
+import { useWorkspaceNavigation, GuardedWorkspaceLink } from "./guarded-workspace-link";
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { ProfileInitials } from "@/app/components/account-fields";
@@ -55,6 +55,7 @@ export function ProfileMenu({ fullName, email, rail = false, compact = false }: 
         : [];
     focusable()[0]?.focus();
     function onKey(event: KeyboardEvent) {
+      if(document.querySelector("dialog[data-dx-action-confirmation][open]"))return;
       if (event.key === "Escape") {
         event.preventDefault();
         close();
@@ -74,6 +75,7 @@ export function ProfileMenu({ fullName, email, rail = false, compact = false }: 
       }
     }
     function onPointerDown(event: PointerEvent) {
+      if(document.querySelector("dialog[data-dx-action-confirmation][open]"))return;
       const target = event.target;
       if (!(target instanceof Element)) return;
       if (target.closest("[data-profile-menu]")) return;
@@ -93,6 +95,7 @@ export function ProfileMenu({ fullName, email, rail = false, compact = false }: 
     };
   }, [open, phone]);
 
+  const confirmWorkspaceNavigation=useWorkspaceNavigation();
   const actions = (
     <div className="flex flex-col py-1">
       <GuardedWorkspaceLink href="/profile/view" className={itemClass} onNavigate={close}>
@@ -103,9 +106,10 @@ export function ProfileMenu({ fullName, email, rail = false, compact = false }: 
         <SlidersHorizontal className="size-4" strokeWidth={1.5} aria-hidden />
         Settings
       </GuardedWorkspaceLink>}
-      <form action="/auth/sign-out" method="post" onSubmit={event => {
-        if (!confirmWorkspaceNavigation()) { event.preventDefault(); return; }
-        clearCommentaryDraftsOnSignOut();
+      <form action="/auth/sign-out" method="post" onSubmit={async event => {
+        event.preventDefault();const form=event.currentTarget;
+        if (!await confirmWorkspaceNavigation()) return;
+        clearCommentaryDraftsOnSignOut();form.submit();
       }}>
         <button type="submit" className={itemClass}>
           <LogOut className="size-4" strokeWidth={1.5} aria-hidden />

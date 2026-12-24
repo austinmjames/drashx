@@ -139,8 +139,8 @@ try {
       await page.goto(edit);await form.waitFor();await baseline();
       await title.fill("Changed title");await dirty();await title.fill("Existing clean article");await baseline();
       await hidden.check();await dirty();await hidden.uncheck();await baseline();
-      await body.fill("Changed content");await dirty();const keptDraft=await body.innerText();assert.match(keptDraft,/Changed content/);let prompts=0;page.once("dialog",async d=>{assert.match(d.message(),/Unsaved changes/);prompts++;await d.dismiss();});await back.click();assert.equal(prompts,1);assert.equal(await body.innerText(),keptDraft);
-      page.once("dialog",d=>d.accept());await back.click();await page.waitForURL(url=>url.pathname===new URL(manager).pathname);
+      await body.fill("Changed content");await dirty();const keptDraft=await body.innerText();assert.match(keptDraft,/Changed content/);await back.click();const confirmation=page.getByRole("dialog",{name:"Leave this editor?"});await confirmation.getByRole("button",{name:"Cancel",exact:true}).click();await confirmation.waitFor({state:"hidden"});assert.equal(await body.innerText(),keptDraft);
+      await back.click();await confirmation.getByRole("button",{name:"Leave editor",exact:true}).click();await page.waitForURL(url=>url.pathname===new URL(manager).pathname);
       await page.goto(route+"/new?scope=chapter&from=manager");await form.waitFor();await baseline();await cleanBack();
       assert.equal(writes,count,"cancel and clean back must never save");assert.equal(rows[0].body,"Original content");
       console.log(width+"px: untouched existing/new editors leave without confirm, title/visibility revert clean, dirty body cancel retains draft, confirmed back does not save.");
@@ -185,11 +185,8 @@ try {
         form.id = "unsaved-fixture-form";
         document.body.append(form);
       });
-      page.once("dialog", async dialog => {
-        assert.match(dialog.message(),/Unsaved changes/);
-        await dialog.dismiss();
-      });
       if(width<768)await add.tap(); else await add.press("Enter");
+      const leaveConfirmation=page.getByRole("dialog",{name:"Leave this editor?"});await leaveConfirmation.getByRole("button",{name:"Cancel",exact:true}).click();await leaveConfirmation.waitFor({state:"hidden"});
       assert.equal(new URL(page.url()).pathname, new URL(chapter).pathname);
       await page.locator("#unsaved-fixture-form").evaluate(form=>form.remove());
       if(width<768)await add.tap(); else await add.press("Enter");

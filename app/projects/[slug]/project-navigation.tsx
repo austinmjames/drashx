@@ -5,7 +5,7 @@ import {defaultAvatar} from "@/lib/avatar-options";
 
 import { ReviewCountBadge } from "@/app/components/review-count-badge";
 
-import Link from "next/link";
+
 import { useRouter, useSearchParams } from "next/navigation";
 import { ProjectContextControl, useWorkspaceProject } from "@/app/components/workspace-project-context";
 import type { ReaderProject } from "@/lib/project-passage";
@@ -17,7 +17,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { SidebarEdgeToggle } from "@/app/components/sidebar-edge-toggle";
 import { MobileWorkspaceNavigation } from "@/app/components/mobile-workspace-navigation";
-import { confirmWorkspaceNavigation } from "@/app/components/guarded-workspace-link";
+import { GuardedWorkspaceLink } from "@/app/components/guarded-workspace-link";
 import { projectNavigationGroups, type ProjectDestinationId } from "@/lib/project-navigation";
 
 type RailTooltip = { label: string; top: number; left?: number; right?: number };
@@ -116,12 +116,9 @@ export function ProjectNavigation({ projects, resumeSlug, resumeHref, storageKey
             {iconsOnly?<span className={text}>{destination.label}</span>:<span className="inline-flex min-w-0 items-center justify-start gap-1"><span className={text}>{destination.label}</span><ReviewCountBadge count={destination.badge}/></span>}
           </>;
           return <li key={destination.id} className="min-w-0" {...tooltipEvents(!destination.href && !destination.group ? `${destination.label} unavailable` : destination.label)}>
-            {destination.href ? <Link href={destination.href} prefetch={false}
+            {destination.href ? <GuardedWorkspaceLink href={destination.href} prefetch={false}
               aria-current={destination.current?"page":undefined} aria-label={destination.attentionLabel??(destination.badge?`${destination.label}, ${destination.badge} items need review`:undefined)} className={tile+active}
-              onNavigate={event=>{
-                if(!confirmWorkspaceNavigation()){event.preventDefault();return;}
-                back(false);
-              }}>{content}</Link>
+              onNavigate={()=>back(false)}>{content}</GuardedWorkspaceLink>
               : destination.group ? <button type="button" className={tile+active} aria-current={destination.current?"page":undefined} aria-expanded={false}
                 ref={wideResearchButton} aria-controls={`${menusId}-wide`}
                 onClick={()=>{
@@ -136,14 +133,11 @@ export function ProjectNavigation({ projects, resumeSlug, resumeHref, storageKey
           </li>;
         })}
         {!isResearch && <li className="min-w-0" {...tooltipEvents("Profile")}>
-          <Link href="/profile/view" prefetch={false} aria-current={pathname.startsWith("/profile")||pathname===ownerPublicHref?"page":undefined} className={tile+active} onNavigate={event=>{
-            if(!confirmWorkspaceNavigation()){event.preventDefault();return;}
-            back(false);
-          }}>{ownerAvatar?<ProfileAvatar style={visibleOwnerAvatar} className="size-5"/>:<UserRound className="size-5" aria-hidden="true"/>}<span className={text}>Profile</span></Link>
+          <GuardedWorkspaceLink href="/profile/view" prefetch={false} aria-current={pathname.startsWith("/profile")||pathname===ownerPublicHref?"page":undefined} className={tile+active} onNavigate={()=>back(false)}>{ownerAvatar?<ProfileAvatar style={visibleOwnerAvatar} className="size-5"/>:<UserRound className="size-5" aria-hidden="true"/>}<span className={text}>Profile</span></GuardedWorkspaceLink>
         </li>}
 
       </ul>
-      <div className="mt-auto shrink-0 border-t border-border-subtle pt-1" {...tooltipEvents("Settings")}><Link href="/settings" prefetch={false} aria-current={pathname.startsWith("/settings")?"page":undefined} className={tile+active} onNavigate={event=>{if(!confirmWorkspaceNavigation()){event.preventDefault();return;}back(false);}}><Settings className="size-5" aria-hidden="true"/><span className={text}>Settings</span></Link></div>
+      <div className="mt-auto shrink-0 border-t border-border-subtle pt-1" {...tooltipEvents("Settings")}><GuardedWorkspaceLink href="/settings" prefetch={false} aria-current={pathname.startsWith("/settings")?"page":undefined} className={tile+active} onNavigate={()=>back(false)}><Settings className="size-5" aria-hidden="true"/><span className={text}>Settings</span></GuardedWorkspaceLink></div>
     </nav>;
   }
 

@@ -7,12 +7,14 @@ import { WorkspaceFooter } from "./components/workspace-footer";
 import { headers } from "next/headers";
 import { currentUser } from "@/lib/supabase/server";
 import {IdentityCardProvider} from "./components/identity-card-provider";
+import { WorkspaceConfirmationProvider } from "./components/guarded-workspace-link";
 import { ActionToastViewport } from "./components/action-toast";
 import { AccountPrefsSync } from "./components/account-prefs-sync";
 import { PageScrollbar } from "./components/page-scrollbar";
 import { ReaderPrefsSync } from "./components/reader-prefs-sync";
 import { SiteFooter } from "./components/site-footer";
 import { SiteHeader } from "./components/site-header";
+import { SiteHeaderPlaceholder } from "./components/site-header-placeholder";
 import { GlobalNavigation } from "./components/global-navigation";
 import { GlobalNavigationPlaceholder } from "./components/global-navigation-client";
 import { SkipToMain } from "./components/skip-to-main";
@@ -64,7 +66,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: readerPrefsInitScript() }} />
       </head>
       <body className="dx-mobile-nav-layout flex min-h-full flex-col bg-canvas text-fg-primary">
-        <IdentityCardProvider enabled={process.env.DRASHX_IDENTITY_CARDS_ENABLED==="1"}>
+        <WorkspaceConfirmationProvider><IdentityCardProvider enabled={process.env.DRASHX_IDENTITY_CARDS_ENABLED==="1"}>
         <SkipToMain />
         <ReaderPrefsSync />
         <ActionToastViewport />
@@ -72,7 +74,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <AccountPrefsSync />
         </Suspense>
         <PageScrollbar />
-        <Suspense fallback={<div aria-hidden="true" className="h-[calc(4rem+env(safe-area-inset-top))] bg-md-surface-container md:h-16" />}>
+        <Suspense fallback={<SiteHeaderPlaceholder />}>
           <SiteHeader />
         </Suspense>
         <div className="flex min-w-0 flex-1 flex-col xl:flex-row">
@@ -80,7 +82,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <div className="flex min-w-0 flex-1 flex-col">{children}</div>
         </div>
         <Suspense fallback={null}><FooterWithVerifiedMetrics /></Suspense>
-        </IdentityCardProvider>
+        </IdentityCardProvider></WorkspaceConfirmationProvider>
       </body>
     </html>
   );

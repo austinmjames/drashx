@@ -3,7 +3,7 @@
 import { ChevronRight, CircleHelp, KeyRound, LogOut, Scale, UserRound } from "lucide-react";
 import { useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { clearCommentaryDraftsOnSignOut } from "@/lib/commentary-draft";
-import { confirmWorkspaceNavigation } from "@/app/components/guarded-workspace-link";
+import { useWorkspaceNavigation } from "@/app/components/guarded-workspace-link";
 
 const sections = [
   { id: "account", label: "Account", heading:"Your account", icon: UserRound },
@@ -18,6 +18,7 @@ function subscribeDesktop(listener:()=>void){const media=matchMedia(desktopQuery
 export function SettingsSegments({ initial, signedIn, account, security, help, legal }: {
   initial: SettingsSectionId; signedIn: boolean; account: ReactNode; security:ReactNode; help: ReactNode; legal: ReactNode;
 }) {
+  const confirmWorkspaceNavigation=useWorkspaceNavigation();
   const [active,setActive] = useState(initial);
   const [previousInitial,setPreviousInitial]=useState(initial);
   if(initial!==previousInitial){setPreviousInitial(initial);setActive(initial);}
@@ -51,9 +52,10 @@ export function SettingsSegments({ initial, signedIn, account, security, help, l
         <div id={section} className="scroll-mt-24">{panels[section]}</div>
       </section>)}
     </div>
-    {signedIn&&<form action="/auth/sign-out" method="post" className="border-t border-border-subtle pt-3 lg:col-start-1 lg:row-start-2" onSubmit={event=>{
-      if(!confirmWorkspaceNavigation()){event.preventDefault();return;}
-      clearCommentaryDraftsOnSignOut();
+    {signedIn&&<form action="/auth/sign-out" method="post" className="border-t border-border-subtle pt-3 lg:col-start-1 lg:row-start-2" onSubmit={async event=>{
+      event.preventDefault();const form=event.currentTarget;
+      if(!await confirmWorkspaceNavigation())return;
+      clearCommentaryDraftsOnSignOut();form.submit();
     }}><button type="submit" className="inline-flex min-h-11 w-full items-center gap-2 rounded-xl px-3 text-sm font-medium text-fg-secondary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><LogOut className="size-4" aria-hidden="true"/>Log out</button></form>}
   </div>;
 }

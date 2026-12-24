@@ -1,0 +1,21 @@
+import assert from "node:assert/strict";
+import { renderToStaticMarkup } from "react-dom/server";
+import { SiteHeaderPlaceholder } from "../app/components/site-header-placeholder";
+import { ReviewStateCard } from "../app/review/review-state-card";
+import { StatusNotice } from "../app/components/status-notice";
+
+const header = renderToStaticMarkup(<SiteHeaderPlaceholder />);
+assert.match(header, /aria-hidden="true"[^>]*data-site-header-placeholder/);
+assert.match(header,/min-h-16/);
+assert.match(header,/safe-area-inset-top/);
+assert.match(header,/skeleton-slot/);
+assert.match(header,/rounded-full!/);
+assert.doesNotMatch(header,/<(?:a|button|input|nav|header)\b|tabindex|Read|Projects|Search DrashX/i);
+const empty = renderToStaticMarkup(<ReviewStateCard caughtUp>All caught up.</ReviewStateCard>);
+assert.match(empty,/rounded-2xl border border-border-subtle bg-surface/);
+assert.match(empty,/All caught up\./);
+assert.doesNotMatch(empty,/role="(?:alert|status)"/);
+const error = renderToStaticMarkup(<StatusNotice tone="error">Project update notifications are unavailable right now.</StatusNotice>);
+assert.equal((error.match(/role="alert"/g)||[]).length,1);
+assert.equal((error.match(/notifications are unavailable/g)||[]).length,1);
+console.log("Launch header placeholder and shared review feedback semantics PASS");

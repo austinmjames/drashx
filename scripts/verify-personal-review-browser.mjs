@@ -1263,7 +1263,7 @@ try{
   await quota.addInitScript(prefix=>{const set=Storage.prototype.setItem;Storage.prototype.setItem=function(key,value){if(String(key).startsWith(prefix))throw new DOMException("fixture quota","QuotaExceededError");return set.call(this,key,value);};},prefix);
   const qp=await quota.newPage();qp.setDefaultTimeout(25000);await open(qp);await body(qp).fill("Quota does not block an explicit save.");
   await editor(qp).getByText(/latest translation draft could not be stored/).waitFor();await save(qp).click();await qp.getByText("Translation saved.",{exact:true}).first().waitFor();assert.equal((await row()).body,"Quota does not block an explicit save.");
-  await open(qp);const reset=editor(qp).getByRole("button",{name:"Reset to base English",exact:true});qp.once("dialog",dialog=>dialog.accept());await reset.click();await qp.getByText("Translation reset to base English.",{exact:true}).first().waitFor();assert.equal((await row()).is_edited,false);assert.deepEqual(await sourceNotes(),[]);
+  await open(qp);const reset=editor(qp).getByRole("button",{name:"Reset to base English",exact:true});await reset.click();await qp.getByRole("dialog",{name:/Reset this verse to the base English translation/}).getByRole("button",{name:"Reset translation",exact:true}).click();await qp.getByText("Translation reset to base English.",{exact:true}).first().waitFor();assert.equal((await row()).is_edited,false);assert.deepEqual(await sourceNotes(),[]);
   await quota.close();console.log("Translation draft storage restrictions, explicit save and checked reset PASS");
   const lost=await make(owner,390),lp=await lost.newPage();lp.setDefaultTimeout(25000);await open(lp);await body(lp).fill("Saved but response lost — שָׁלוֹם");
   let intercepted=false;const matcher=url=>url.pathname.endsWith("/commentary/genesis/1");
@@ -2474,8 +2474,8 @@ try{
    await readOnly.c.close();
    // Original author's deletion leaves both replies as one grouped thread.
    const rootRow=row(fresh,root.id);if(width>=768)await rootRow.hover();
-   await rootRow.getByRole("button",{name:"Reply options",exact:true}).click();fresh.p.once("dialog",dialog=>dialog.accept());
-   await fresh.p.getByRole("button",{name:"Delete reply",exact:true}).click();await rootRow.waitFor({state:"hidden"});
+   await rootRow.getByRole("button",{name:"Reply options",exact:true}).click();
+   await fresh.p.getByRole("button",{name:"Delete reply",exact:true}).click();await fresh.p.getByRole("dialog",{name:"Delete this reply?"}).getByRole("button",{name:"Delete reply",exact:true}).click();await rootRow.waitFor({state:"hidden"});
    await group.getByText("Original reply unavailable",{exact:true}).waitFor();
    assert.deepEqual(await group.locator("[data-commentary-reply]").evaluateAll(els=>els.map(el=>Number(el.getAttribute("data-commentary-reply")))),[child.id,grandchild.id]);
    await row(fresh,child.id).getByText("Reply to unavailable reply",{exact:true}).waitFor();
@@ -2624,7 +2624,7 @@ try{
     const r=row(page,3),edit=r.getByRole("button",{name:"Edit translation for Genesis 1:3",exact:true});
     await r.hover();await edit.click();
     const reset=page.getByRole("button",{name:"Reset to base English",exact:true});
-    await reset.waitFor();page.once("dialog",dialog=>dialog.accept());await reset.click();
+    await reset.waitFor();await reset.click();await page.getByRole("dialog",{name:/Reset this verse to the base English translation/}).getByRole("button",{name:"Reset translation",exact:true}).click();
     try{await t3.waitFor({state:"hidden",timeout:7000});}catch(error){console.log("RESET DIAGNOSTIC",await page.locator('[role="alert"],[data-action-toast]').allTextContents(),await q("select verse_id,is_edited from public.project_verse_translations where project_id=$1",[project.id]));throw error;}
     const persisted=()=>serial(()=>first("select is_edited from public.project_verse_translations t join public.verses v on v.id=t.verse_id where t.project_id=$1 and v.osis_id='Gen.1.3'",[project.id]));
     assert.equal((await persisted()).is_edited,false);

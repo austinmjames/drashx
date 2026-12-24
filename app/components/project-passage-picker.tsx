@@ -43,10 +43,11 @@ export function ProjectPassagePicker({ projects }: { projects: ReaderProject[] }
     if (!open) return;
     (panel.current?.querySelector<HTMLElement>("a[aria-current]") ?? panel.current?.querySelector<HTMLElement>("a"))?.focus();
     function dismiss(event: Event) {
+      if (document.querySelector("dialog[data-dx-action-confirmation][open]")) return;
       if (event.target instanceof Node && !root.current?.contains(event.target)) setOpen(false);
     }
     function escape(event: KeyboardEvent) {
-      if (event.key !== "Escape") return;
+      if (document.querySelector("dialog[data-dx-action-confirmation][open]") || event.key !== "Escape") return;
       event.preventDefault();
       setOpen(false);
       restoreHeaderControlFocus(trigger.current);

@@ -229,7 +229,7 @@ try {
       const target=await links.first().getAttribute("href");
       if(width===1280){
         await page.evaluate(()=>{const form=document.createElement("form");form.id="synthetic-dirty-editor";form.dataset.dxAuthoringEditor="";form.dataset.dxAuthoringDirty="true";form.style.height="10px";document.body.append(form);});
-        const rejected=page.waitForEvent("dialog").then(prompt=>prompt.dismiss());await links.first().click();await rejected;await dialog.waitFor();assert(page.url().includes("/genesis/1"));
+        await links.first().click();const confirmation=page.getByRole("dialog",{name:"Leave this editor?"});await confirmation.getByRole("button",{name:"Cancel",exact:true}).click();await confirmation.waitFor({state:"hidden"});await dialog.waitFor();assert(page.url().includes("/genesis/1"));
         await page.evaluate(()=>document.querySelector("#synthetic-dirty-editor")?.remove());
       }
       await links.first().click();await page.waitForURL(url=>url.pathname===new URL(target,base).pathname&&url.search===new URL(target,base).search);
