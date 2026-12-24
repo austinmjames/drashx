@@ -1,9 +1,10 @@
 "use client";
 import { createContext,useContext,useRef,useState,type ReactNode } from "react";
-import { X,MoreHorizontal,UserRound,UserPlus,UserMinus,ExternalLink,Folder } from "lucide-react";
+import { X,MoreHorizontal,UserRound,UserPlus,UserMinus,ExternalLink,Folder,Flag } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import { useActionConfirmation } from "./action-confirmation";
+import { profileReportMailto } from "@/lib/public-support";
 import { ProfileAvatar } from "./profile-avatar";
 import { readIdentityCard,changeIdentityCard } from "@/app/actions/identity-card";
 import { identityCardHandle,identityMentionSegments,type IdentityCard } from "@/lib/identity-card";
@@ -51,13 +52,14 @@ export function IdentityCardProvider({enabled,children}:{enabled:boolean;childre
  <div className="flex flex-wrap items-center gap-1">
  {(card.profileAccessible||card.self)&&<Link onClick={close} href={card.self?"/profile/view":`/people/${card.username}`} className={iconButton}><UserRound className="size-4" aria-hidden="true"/>View profile<ExternalLink aria-hidden="true" className="size-3"/></Link>}
  {card.canFollow&&<button disabled={pending} type="button" className={`${iconButton} bg-md-primary-container text-md-on-primary-container disabled:opacity-60`} onClick={()=>change("follow",!card.following)}>{card.following?<UserMinus className="size-4" aria-hidden="true"/>:<UserPlus className="size-4" aria-hidden="true"/>}{card.following?"Unfollow":"Follow"}</button>}
- {card.canBlock&&<button type="button" aria-label="More profile actions" aria-expanded={more} className={iconButton} onClick={()=>setMore(!more)}><MoreHorizontal className="size-5" aria-hidden="true"/></button>}
+ {card.guest&&card.profileAccessible&&!card.self&&!card.canFollow&&<Link onClick={close} prefetch={false} aria-label={`Sign in to follow @${card.username}`} href={"/login?next="+encodeURIComponent("/people/"+card.username)} className={`${iconButton} bg-md-primary-container text-md-on-primary-container`}><UserPlus className="size-4" aria-hidden="true"/>Follow</Link>}
+ {(card.canBlock||(card.profileAccessible&&!card.self))&&<button type="button" aria-label="More profile actions" aria-expanded={more} className={iconButton} onClick={()=>setMore(!more)}><MoreHorizontal className="size-5" aria-hidden="true"/></button>}
  </div>
- {more&&card.canBlock&&<button disabled={pending} type="button" className={`${iconButton} justify-start`} onClick={async event=>{
+ {more&&<div className="grid gap-1">{card.canBlock&&<button disabled={pending} type="button" className={`${iconButton} justify-start`} onClick={async event=>{
   if(card.blockedByMe){await change("block",false);return;}
   const trigger=event.currentTarget,request=generation.current;
   if(await confirm({title:`Block @${card.username}?`,description:"Replies, mentions and invitation acceptance between you will be restricted. Existing follows are removed. You can unblock later.",action:"Block account",destructive:true},trigger)&&generation.current===request)await change("block",true);
- }}>{card.blockedByMe?"Unblock":"Block"}</button>}
+ }}>{card.blockedByMe?"Unblock":"Block"}</button>}{card.profileAccessible&&!card.self&&<a href={profileReportMailto(card.username)} className={`${iconButton} justify-start`}><Flag aria-hidden="true" className="size-4"/>Report via email</a>}</div>}
  </div>}
  {error&&<p role="alert" className="py-2 text-sm text-fg-secondary">{error}</p>}
  </dialog>}{confirmationDialog}</CardContext.Provider>;

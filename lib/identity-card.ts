@@ -1,6 +1,6 @@
 import { parseAvatarSelection,type AvatarSelection } from "./avatar-selection";
 import { usernameShape } from "./username-status";
-export type IdentityCard = {username:string;name:string;status:string;avatar:AvatarSelection|null;image:string|null;profileAccessible:boolean;self:boolean;sharedProjects:number|null;following:boolean;mutual:boolean;canFollow:boolean;canBlock:boolean;blockedByMe:boolean};
+export type IdentityCard = {username:string;name:string;status:string;avatar:AvatarSelection|null;image:string|null;profileAccessible:boolean;self:boolean;sharedProjects:number|null;following:boolean;mutual:boolean;canFollow:boolean;canBlock:boolean;blockedByMe:boolean;guest?:boolean};
 export function identityCardHandle(value:unknown):string|null {
  if(typeof value!=="string")return null;const handle=value.startsWith("@")?value.slice(1):value;
  return usernameShape.test(handle)?handle:null;

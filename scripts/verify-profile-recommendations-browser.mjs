@@ -9,6 +9,7 @@ import bundled from "@sparticuz/chromium";
 import {documentBySlug,documentBody,requiredDocuments} from "../lib/legal.ts";
 import {reviewedAnalyticsPublication as notice,reviewedAnalyticsDisclosure as disclosure} from "../lib/analytics-policy-manifest.mjs";
 
+const identityEnabled=process.env.DRASHX_RECOMMENDATION_IDENTITY_FIXTURE==="1";
 const actor="49100000-0000-4000-8000-000000000002";
 const publicId="49100000-0000-4000-8000-000000000001";
 const user={id:actor,email:"fixture@example.invalid",aud:"authenticated",role:"authenticated",created_at:"2026-01-01",app_metadata:{},user_metadata:{}};
@@ -37,6 +38,7 @@ const fixture=createServer(async(req,res)=>{
    case "read_public_profile_portfolio":return send(null);
    case "profile_follow_state":return send(signed?{following:false,mutual:false,can_follow:true}:null);
    case "profile_block_state":return send(signed?blocked:null);
+   case "read_identity_card":{const value=await body();assert.equal(value.p_handle,person.handle);return send({username:person.handle,display_name:person.public_name,status:"Public status",profile_accessible:true,self:false,shared_projects:null,following:false,mutual:false,can_follow:signed,can_block:signed,blocked_by_me:false,image_data:null,avatar_style:null});}
    case "read_profile_recommendations":return send(enabled?{people:!signed||!following?[person]:[],projects:!signed||!projectFollowing?[project]:[]}:null);
    case "set_profile_follow":{const value=await body();assert(signed);assert.equal(value.p_handle,person.handle);following=value.p_following;return send({following,mutual:false,can_follow:true});}
    case "set_project_following":{const value=await body();assert(signed);assert.equal(value.p_public_id,publicId);projectFollowing=value.p_follow;return send(true);}
@@ -49,7 +51,7 @@ fixture.listen(0,"127.0.0.1");await once(fixture,"listening");
 const port=Number(process.env.DRASHX_TEST_PORT||4698),base="http://127.0.0.1:"+port;
 let server,browser;
 try {
- server=spawn(process.execPath,["node_modules/next/dist/bin/next","start","-H","127.0.0.1","-p",String(port)],{env:{...process.env,NEXT_PUBLIC_SUPABASE_URL:"http://127.0.0.1:"+fixture.address().port,NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:"fixture",NEXT_PUBLIC_SITE_URL:base,NEXT_TELEMETRY_DISABLED:"1",DRASHX_PUBLIC_METRICS_ENABLED:"0"},stdio:"inherit"});
+ server=spawn(process.execPath,["node_modules/next/dist/bin/next","start","-H","127.0.0.1","-p",String(port)],{env:{...process.env,NEXT_PUBLIC_SUPABASE_URL:"http://127.0.0.1:"+fixture.address().port,NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:"fixture",NEXT_PUBLIC_SITE_URL:base,NEXT_TELEMETRY_DISABLED:"1",DRASHX_PUBLIC_METRICS_ENABLED:"0",DRASHX_IDENTITY_CARDS_ENABLED:identityEnabled?"1":"0"},stdio:"inherit"});
  let ready=false;for(let i=0;i<120&&!ready;i++){try{ready=(await fetch(base+"/people/fixture-author")).ok}catch{}if(!ready)await sleep(200);}assert(ready);
  browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||await bundled.executablePath(),args:bundled.args});
  for(const width of [320,390,768,1280]){
@@ -63,6 +65,21 @@ try {
    const main=p.getByRole("main"),aside=main.getByRole("complementary",{name:"Recommendations"});
    const profileCard=main.getByRole("article",{name:"Public profile"});
    await aside.getByText("Recommended Person").waitFor();await profileCard.waitFor();
+   if(identityEnabled){
+    const trigger=aside.getByRole("button",{name:"Open profile card for @fixture-person"});
+    await trigger.waitFor();if(width<768)await trigger.tap();else await trigger.press("Enter");
+    const dialog=p.getByRole("dialog",{name:"Profile card"});await dialog.getByText("Recommended Person",{exact:true}).waitFor();
+    await dialog.getByText("Public status",{exact:true}).waitFor();
+    assert.equal(await dialog.getByRole("link",{name:"View profile"}).getAttribute("href"),"/people/fixture-person");
+    if(signed){await dialog.getByRole("button",{name:"Follow",exact:true}).waitFor();assert.equal(await dialog.getByRole("link",{name:"Sign in to follow @fixture-person"}).count(),0);}
+    else {assert.equal(await dialog.getByRole("link",{name:"Sign in to follow @fixture-person"}).getAttribute("href"),"/login?next=%2Fpeople%2Ffixture-person");assert.equal(await dialog.getByRole("button",{name:"Follow",exact:true}).count(),0);}
+    await dialog.getByRole("button",{name:"More profile actions"}).click();
+    assert.match(await dialog.getByRole("link",{name:"Report via email"}).getAttribute("href"),/^mailto:support@drashx\.com\?subject=/);
+    assert.equal(await dialog.getByRole("button",{name:"Block",exact:true}).count(),signed?1:0);
+    await p.keyboard.press("Escape");await dialog.waitFor({state:"hidden"});assert(await trigger.evaluate(el=>el===document.activeElement));
+   }else{
+    assert.equal(await aside.getByRole("link",{name:/Recommended Person/}).getAttribute("href"),"/people/fixture-person");
+   }
    const more=main.getByRole("button",{name:"More profile actions",exact:true});await more.waitFor();
    if(signed)await main.getByRole("button",{name:"Follow @fixture-author",exact:true}).waitFor();else {const guest=main.getByRole("link",{name:"Sign in to follow @fixture-author",exact:true});await guest.waitFor();assert.equal(await guest.getAttribute("href"),"/login?next=%2Fpeople%2Ffixture-author");assert((await guest.boundingBox()).height>=44);}
    await p.waitForFunction(()=>document.fonts.status==="loaded");await p.waitForTimeout(150);

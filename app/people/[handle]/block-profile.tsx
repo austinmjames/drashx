@@ -7,7 +7,7 @@ import { setProfileBlock } from "@/app/actions/profile-block";
 import { showActionToast } from "@/app/components/action-toast";
 import { StatusNotice } from "@/app/components/status-notice";
 import { useActionConfirmation } from "@/app/components/action-confirmation";
-import { PUBLIC_SUPPORT_MAILTO } from "@/lib/public-support";
+import { profileReportMailto } from "@/lib/public-support";
 
 const actionClass="flex min-h-11 w-full items-center gap-3 rounded-lg px-3 text-start text-sm text-fg-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring disabled:opacity-60";
 export function MoreProfileActions({handle,initial}:{handle:string;initial:boolean|null}){
@@ -44,7 +44,7 @@ export function MoreProfileActions({handle,initial}:{handle:string;initial:boole
       }catch{setError("The change could not be saved. Try again.");}
     });
   }
-  const reportLink=PUBLIC_SUPPORT_MAILTO+"?subject="+encodeURIComponent("Report DrashX profile @"+handle)+"&body="+encodeURIComponent("Profile: @"+handle+"\n\nReason for reporting:\n");
+  const reportLink=profileReportMailto(handle);
   return <div className="grid min-w-0 justify-items-end gap-1">
     <div ref={root} className="relative" onBlur={event=>{if(event.relatedTarget instanceof Node&&!root.current?.contains(event.relatedTarget))setOpen(false);}} onKeyDown={event=>{if(event.key==="Escape"&&open){event.preventDefault();event.stopPropagation();closeAndFocus();}}}>
       <button ref={trigger} type="button" aria-label="More profile actions" title="More" aria-expanded={open} aria-controls={id} disabled={pending} aria-busy={pending||undefined} onClick={()=>setOpen(value=>!value)} className="grid size-11 place-items-center rounded-full text-fg-secondary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring disabled:opacity-60"><MoreHorizontal aria-hidden="true" className="size-5"/></button>
