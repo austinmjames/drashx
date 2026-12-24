@@ -4,7 +4,7 @@ import { Pencil, UserRound } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { isCustomAvatar, type AvatarSelection } from "@/lib/avatar-selection";
 import {defaultAvatar,avatarBackgrounds} from "@/lib/avatar-options";
-import { defaultCustomAvatar,hasAvatarSlots,hasAvatarStudio, type CustomAvatarRecipe } from "@/lib/custom-avatar";
+import { blankCustomAvatar,hasAvatarSlots,hasAvatarStudio, type CustomAvatarRecipe } from "@/lib/custom-avatar";
 import { ProfileAvatar } from "@/app/components/profile-avatar";
 import { CustomAvatarBuilder } from "./custom-avatar-builder";
 import { saveAvatarChoice } from "./actions";
@@ -26,7 +26,7 @@ export function PresetAvatarPicker({initial,publiclyVisible,projectVisible,custo
  const {confirm,confirmationDialog}=useActionConfirmation();
  const canEdit=customAvailable&&(studioAvailable||!(isCustomAvatar(initial)&&hasAvatarStudio(initial))&&!(isCustomAvatar(style)&&hasAvatarStudio(style)))&&(slotsAvailable||!(isCustomAvatar(initial)&&hasAvatarSlots(initial))&&!(isCustomAvatar(style)&&hasAvatarSlots(style)))&&(expandedAvailable||!(savedRecipe&&isCustomAvatar(initial)&&initial.version===2)&&!(isCustomAvatar(style)&&style.version===2));
  useEffect(()=>{hidden.current?.dispatchEvent(new Event("dx-select-value-change",{bubbles:true}));},[style]);
- function openBuilder(){setMessage("");const previous=isCustomAvatar(style)?style:lastCustom.current;setBuilderInitial(previous&&(expandedAvailable||previous.version===1)?previous:{...defaultCustomAvatar,...(style&&Object.hasOwn(avatarBackgrounds,style.background)?{background:style.background as keyof typeof avatarBackgrounds}:{})});}
+ function openBuilder(){setMessage("");const previous=isCustomAvatar(style)?style:lastCustom.current;setBuilderInitial(previous&&(expandedAvailable||previous.version===1)?previous:{...blankCustomAvatar,...(style&&Object.hasOwn(avatarBackgrounds,style.background)?{background:style.background as keyof typeof avatarBackgrounds}:{})});}
  function closeBuilder(){if(inFlight.current)return;setBuilderInitial(null);requestAnimationFrame(()=>trigger.current?.focus({preventScroll:true}));}
  async function persist(next:AvatarSelection|null){
   if(inFlight.current)return false;
