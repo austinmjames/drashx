@@ -38,3 +38,5 @@ Each reader coverage rail offers a **Default** setting: muted blue for commentar
 **Public announcement discussions (#461):** Compact like/count and comment-count controls only on public announcements; expand comments on demand, verify Project Contributor from current membership, and use consented public name or Reader. Project updates appear separately in Review, including for followed projects without membership. No likes elsewhere or altered manuscript review counts.
 
 **Chapter articles:** Reader header contains a single quiet View articles icon beside Reader options. View opens the current chapter’s panel even when empty; Add lives inside the Chapter/Book/Project tabs. Preserve project-wide Articles manager and safe draft navigation.
+
+**Profile visibility:** One compact choice, Private / Link only / Public (searchable), preserves existing discoverability and treats expansion as a deliberate Save. The primary public Name belongs with the avatar, username, status and bio; the separate collaboration name is a secondary disclosure. Publication credits and field-level sharing remain independent.

@@ -2,6 +2,7 @@ import {decodeContributionTotals} from "@/lib/profile-portfolio";
 import {profileSectionVisibilityColumns,profileSectionVisibilityFields,emptyProfileSectionVisibility,readProfileSectionVisibility} from "@/lib/profile-section-visibility";
 import {safePrivateCount} from "@/lib/profile-follow";
 import {ProfileVisibilitySwitch} from "./profile-visibility-switch";
+import { ProfileVisibilityControl } from "./profile-visibility-control";
 import {decodeProjectBioVisibility} from "@/lib/project-member-bios";
 import {loadPublicationCredit,loadProjectCreditSettings} from "@/lib/publication-credit-data";
 import { PageBackLink, pageBackTitleRowClass } from "@/app/components/page-back-link";
@@ -134,8 +135,7 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
             <div className="grid min-w-0 grid-cols-[5.5rem_minmax(0,1fr)] items-start gap-3 sm:grid-cols-[6.5rem_minmax(0,1fr)]">
               <PresetAvatarPicker initial={parseAvatarSelection(draftResult.data?.avatar_style)} customAvailable={!customCapability.error&&customCapability.data===true} expandedAvailable={!expandedCapability.error&&expandedCapability.data===true} slotsAvailable={!slotsCapability.error&&slotsCapability.data===true} studioAvailable={!studioCapability.error&&studioCapability.data===true} redesignAvailable={!redesignCapability.error&&redesignCapability.data===true} publiclyVisible={draftResult.data?.show_avatar_public===true} projectVisible={draftResult.data?.show_avatar_project===true} revision={snapshot.revision}/>
               <div className="grid min-w-0 gap-2">
-                {!identity.error&&identity.data&&Number.isSafeInteger(identity.data.collaboration_revision)&&<CollaborationName name={identity.data.collaboration_name} revision={String(identity.data.collaboration_revision)}/>}
-                {identity.error&&<StatusNotice tone="warning">Your name could not be loaded.</StatusNotice>}
+                <label className={label}>Name<input name="public_name" form="profile-editor" aria-label="Public profile name" autoComplete="nickname" className={field+" font-normal"} defaultValue={d.public_name} maxLength={80}/></label>
                 <label className={label}>Status update<input name="status" form="profile-editor" className={field} defaultValue={d.status} maxLength={160}/></label>
                 <label className={label}>Bio<textarea name="bio" aria-label="Bio" form="profile-editor" className={`${field} py-2`} defaultValue={d.bio} maxLength={2000} rows={3}/></label>
               </div>
@@ -148,21 +148,21 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
                 <span id={handleHint} className="text-xs font-normal text-fg-secondary-elevated">Your profile address: {urlPrefix}{d.handle??"username"}</span>
                 <span id="profile-username-eligibility" className="text-xs text-fg-secondary-elevated">{usernameExplanation(username)}</span>
               </label>
+              {!identity.error&&identity.data&&Number.isSafeInteger(identity.data.collaboration_revision)&&<CollaborationName name={identity.data.collaboration_name} revision={String(identity.data.collaboration_revision)}/>}
+              {identity.error&&<StatusNotice tone="warning">Your collaboration name could not be loaded.</StatusNotice>}
               {(credit||projectCredits)&&<Link href="/profile/credits" className="flex min-h-11 items-center justify-between gap-2 border-t border-border-subtle pt-2 text-sm font-medium text-md-primary focus-visible:outline-2 focus-visible:outline-focus-ring">Manage credits <ChevronDown aria-hidden="true" className="size-4 -rotate-90 rtl:rotate-90"/></Link>}
           </section>}>
           <div data-profile-editor-sections className="grid min-w-0 divide-y divide-border-subtle rounded-xl border border-border-subtle bg-md-surface-container">
           <details name="profile-panel" open={initialPanel==="privacy"} className={`${section} group`}>
             <summary className={summary}><Shield aria-hidden="true" className="size-4 shrink-0" /> Privacy <SectionArrow/></summary>
             <div className="grid gap-1 border-t border-border-subtle p-3 sm:p-4">
-            <label className={`${check} font-medium`}>{privacy && <input type="hidden" name="profile_privacy_version" value={privacy.version}/>}<input type="checkbox" name="published" defaultChecked={d.published}/> Publish profile</label>
-            {hasDiscovery && <label className={check}><input type="checkbox" name="search_discoverable" defaultChecked={d.search_discoverable ?? false}/> Show my published profile in search</label>}
-            <p className="text-sm text-fg-secondary-elevated">If published, anyone with the link can see your public fields. Saving applies these choices.</p>
-            <label className={label}>Published profile name<input name="public_name" autoComplete="nickname" className={field} defaultValue={d.public_name} maxLength={80}/><span className="text-xs text-fg-secondary">Name shown on your published profile, separate from your collaboration and book credit name.</span></label>
+            {privacy&&<input type="hidden" name="profile_privacy_version" value={privacy.version}/>}
+            <ProfileVisibilityControl published={d.published} discoverable={d.search_discoverable??false} canDiscover={hasDiscovery}/>
             {bioVisibility&&<input type="hidden" name="public_bio_present" value="1"/>}
             {bioVisibility&&!sectionVisibility&&<div className="grid gap-1"><ProfileVisibilitySwitch name="show_bio_public" label="Show bio on my public profile" checked={bioVisibility.publicVisible}/><p className="text-xs text-fg-secondary">This only applies if your profile is published.</p></div>}
             {sectionVisibility&&<fieldset className="mt-2 grid min-w-0 gap-0.5 border-t border-border-subtle pt-2">
               <legend className="text-xs font-semibold text-fg-secondary">Public profile details</legend>
-              <p className="text-xs text-fg-secondary">Only the selected details appear after you publish. Relationship counts share totals, not individual identities.</p>
+              <p className="text-xs text-fg-secondary">Choose which details appear publicly. Relationship counts show totals, not individual identities.</p>
               <input type="hidden" name="profile_section_visibility_present" value="1"/>
               {sectionVisibility.show_photo_public&&<input type="hidden" name="show_photo_public" value="1"/>}{profileSectionVisibilityFields.filter(([key])=>key!=="show_photo_public").map(([key,title])=><ProfileVisibilitySwitch key={key} name={key} label={key==="show_bio_public"?"Show bio on my public profile":title} checked={sectionVisibility[key]} grouped/>)}
             </fieldset>}
