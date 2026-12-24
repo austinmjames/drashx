@@ -138,7 +138,7 @@ try {
   await guest.goto(base);
   await guest.getByRole("main").getByRole("link",{name:"Browse texts",exact:true}).click();
   await guest.waitForURL("**/browse");
-  await guest.getByRole("heading",{name:"Browse texts",exact:true}).waitFor();
+  await guest.getByRole("heading",{name:"Books",exact:true}).waitFor();
   console.log("Guest Browse texts works through the rendered route.");
 } finally {
   await browser?.close(); app.kill(); api.closeAllConnections(); api.close();

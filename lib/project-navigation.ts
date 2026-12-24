@@ -1,20 +1,20 @@
 import { projectPassageHref } from "./project-passage";
 
-export type ProjectDestinationId = "reader" | "articles" | "research" | "review" | "texts" | "resources" | "notebook" | "overview";
+export type ProjectDestinationId = "reader" | "articles" | "research" | "review" | "overview";
 export type ProjectDestination = {
   id: ProjectDestinationId;
   label: string;
   href?: string;
   current?: boolean;
-  group?: "research";
   badge?: number;
   attentionLabel?:string;
 };
 export type ProjectNavigationGroup = { label: string; destinations: ProjectDestination[] };
 
 export function isResearchResourcePath(pathname:string){
-  return pathname==="/research/resources"||pathname.startsWith("/research/people-places")||pathname.startsWith("/research/maps-timelines")||pathname.startsWith("/search/concordance")||pathname==="/browse/verse-of-the-day"||pathname.startsWith("/offline/");
+  return pathname.startsWith("/research/")||pathname.startsWith("/search/concordance")||pathname==="/browse/verse-of-the-day"||pathname.startsWith("/offline/");
 }
+export function isLibraryPath(pathname:string){return pathname==="/library"||pathname.startsWith("/browse")||isResearchResourcePath(pathname);}
 export function projectNavigationGroups({slug, pathname, articlesOpen = false, verse, resumeHref, reviewAttention, communityAttention}: {
   slug: string | null; pathname: string; articlesOpen?: boolean; verse?: string | null; mayWrite?: boolean; mayManage?: boolean; canPublish?: boolean; resumeHref?: string | null; reviewAttention?: number|null; communityAttention?:number|null;
 }): ProjectNavigationGroup[] {
@@ -36,14 +36,9 @@ export function projectNavigationGroups({slug, pathname, articlesOpen = false, v
   const primary: ProjectDestination[] = [
     {id:"reader",label:"Editor",href:readerHref,current:readerRoute && !articlesOpen},
     {id:"articles",label:"Articles",href:articleHref,current:!!root && (pathname===root+"/articles" || editingArticle || (readerRoute && articlesOpen))},
-    {id:"research",label:"Research",group:"research",current:pathname.startsWith("/browse")||pathname.startsWith("/read")||pathname.startsWith("/research/")||isResearchResourcePath(pathname)},
+    {id:"research",label:"Library",href:"/library",current:isLibraryPath(pathname)||pathname.startsWith("/read")},
     ...(reviewReady?[{id:"review" as const,label:"Review",href:slug?"/review?project="+encodeURIComponent(slug):typeof communityAttention==="number"?"/review/project-updates":"/review",current:pathname==="/review"||pathname==="/review/project-updates",badge:reviewCount,attentionLabel}]:[]),
     {id:"overview",label:"Projects",href:"/projects",current:pathname==="/projects"||pathname==="/projects/new"||pathname===root},
   ];
-  const research: ProjectDestination[] = [
-    {id:"texts",label:"Texts",href:"/browse",current:!isResearchResourcePath(pathname)&&(pathname.startsWith("/browse")||pathname.startsWith("/read"))},
-    {id:"resources",label:"Resources",href:"/research/resources",current:isResearchResourcePath(pathname)},
-    {id:"notebook",label:"Notebook"},
-  ];
-  return [{label:"Workspace destinations",destinations:primary},{label:"Research",destinations:research}];
+  return [{label:"Workspace destinations",destinations:primary}];
 }

@@ -44,7 +44,7 @@ try{
  browser=await chromium.launch({executablePath:await chromiumBinary.executablePath(),args:chromiumBinary.args});
  for(const [width,scheme,id,shareMode] of [[320,"light",jewish,"native"],[390,"dark",christian,"copy"],[768,"light",jewish,"manual"],[1280,"dark",christian,"abort"]]){
   const {context,page}=await open(id,width,scheme,shareMode);const selection=preferences.get(id),expected=dailyVerse(today,selection);assert(expected);
-  await page.goto(base+"/browse?tradition=all");await discovery(page).waitFor();assert((await discovery(page).boundingBox()).height>=44);await discovery(page).press("Enter");await verifyPassage(page,expected);
+  await page.goto(base+"/research/resources");await discovery(page).waitFor();assert((await discovery(page).boundingBox()).height>=44);await discovery(page).press("Enter");await verifyPassage(page,expected);
   const share=page.getByRole("button",{name:"Share verse"}),canonical="https://www.drashx.com"+expected.path;await share.press("Enter");
   if(shareMode==="native"){await page.waitForFunction(()=>window.qaShared.length===1);assert.deepEqual(await page.evaluate(()=>window.qaShared),[{url:canonical}]);}
   else if(shareMode==="copy"){await page.getByText("Verse link copied.",{exact:true}).waitFor();assert.deepEqual(await page.evaluate(()=>window.qaCopied),[canonical]);}
@@ -53,7 +53,7 @@ try{
   await page.goto(base+root+"/"+date);await verifyPassage(page,dailyVerse(date,selection));
   if(width===1280){await page.emulateMedia({forcedColors:"active",reducedMotion:"reduce"});await share.focus();assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));}
   if(width===1280){await page.goto(base+root+"/2027-02-30");await page.getByText("Page not found",{exact:true}).waitFor();assert.equal(await page.locator("blockquote").count(),0);}
-  await page.goto(base+"/research/resources");await discovery(page).waitFor();await page.goto(base+"/browse");await discovery(page).waitFor();
+  await page.goto(base+"/research/resources");await discovery(page).waitFor();await page.goto(base+"/browse");await page.getByRole("heading",{name:"Books",exact:true}).waitFor();assert.equal(await discovery(page).count(),0);
   await context.close();console.log(width,scheme,selection,"private daily discovery/source/date and canonical sharing PASS");
  }
  for(const id of [null,unset,unsupported,noDraft]){const {context,page}=await open(id,390,"light");for(const path of ["/browse","/browse?tradition=all","/browse/judaism","/research/resources"]){await page.goto(base+path);await page.getByRole("main").waitFor();await sleep(400);assert.equal(await discovery(page).count(),0,path);}

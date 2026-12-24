@@ -1,6 +1,5 @@
 "use client";
 import { Library,Layers,ChevronRight } from "lucide-react";
-import type {ReactNode} from "react";
 import { PendingRouteLink } from "@/app/components/pending-route-link";
 import { PageBackLink } from "@/app/components/page-back-link";
 import { Skeleton } from "@/app/components/skeleton";
@@ -20,7 +19,7 @@ function ReligionRows({ label,items }: {label:string;items:readonly {name:string
 export function ReligionSelector({religions}:{religions:readonly BrowseReligion[]}) {
  return <ReligionRows label="Religions" items={religions.map(religion=>({name:religion.label,href:religion.href}))}/>;
 }
-export function BrowseTraditionDefault({context,religions,projectTraditions,userNaming,userReligion,allResearchTools,preferredResearchTools}:{context:ContextProps;religions:readonly BrowseReligion[];projectTraditions:Record<string,TraditionId>;userNaming:ReaderNaming;userReligion?:string|null;allResearchTools?:ReactNode;preferredResearchTools?:ReactNode}) {
+export function BrowseTraditionDefault({context,religions,projectTraditions,userNaming,userReligion}:{context:ContextProps;religions:readonly BrowseReligion[];projectTraditions:Record<string,TraditionId>;userNaming:ReaderNaming;userReligion?:string|null}) {
   const {selected,ready}=useWorkspaceProject(context);
   // Account-scoped last selection only exists in browser storage. Do not flash
   // another project's religion before hydration has established the active one.
@@ -28,9 +27,9 @@ export function BrowseTraditionDefault({context,religions,projectTraditions,user
   const projectPreference=selected?projectTraditions[selected.slug]:null;
   const preferred=projectPreference??(userReligion==="Muslim"&&religions.some(r=>r.id==="islam")?"islam":userReligion==="Latter-day Saint"&&religions.some(r=>r.id==="latter-day-saint")?"latter-day-saint":preferredBrowseTradition(null,userNaming));
   const religion=religions.find(item=>item.id===preferred);
-  if(!religion)return <><ReligionSelector religions={religions}/>{allResearchTools}</>;
+  if(!religion)return <><ReligionSelector religions={religions}/></>;
   return <><section className="grid min-w-0 gap-2" aria-labelledby="browse-current-religion">
     <div className="flex min-w-0 items-center gap-1"><PageBackLink href="/browse?tradition=all" label="Back to religions"/><Library aria-hidden="true" className="size-5 shrink-0 text-fg-secondary"/><h2 id="browse-current-religion" className="text-lg font-semibold">{religion.label}</h2></div>
     <ReligionRows label={`${religion.label} collections`} items={religion.collections}/>
-  </section>{preferredResearchTools}</>;
+  </section></>;
 }

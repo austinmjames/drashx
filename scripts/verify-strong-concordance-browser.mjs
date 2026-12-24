@@ -66,12 +66,15 @@ try{
  for(const [width,scheme] of [[320,"dark"],[390,"light"],[768,"dark"],[1280,"light"]]){
   const page=await browser.newPage({viewport:{width,height:850},isMobile:width<768,hasTouch:width<768,colorScheme:scheme});
   await page.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
-  await page.goto(base+"/browse");
-  await page.getByRole("link",{name:"Strong’s concordance",exact:true}).click();
+  await page.route("**/api/search/concordance",async r=>{await new Promise(resolve=>setTimeout(resolve,350));await r.continue();});
+  await page.goto(base+"/research/resources");
+  await page.getByRole("link",{name:/^Strong’s concordance/}).click();
   const input=page.getByRole("searchbox",{name:"Strong’s number"});
   await input.fill("h000999997");await page.getByRole("button",{name:"Search",exact:true}).click();
+  await page.locator("[data-research-search-action][aria-busy=true]").waitFor();
   await page.getByRole("heading",{name:"H999997 · Hebrew Bible"}).waitFor();
   await page.getByText("20 verses on this page · more available",{exact:true}).waitFor();
+  assert.equal(await page.locator("[data-research-search-action]").getAttribute("aria-busy"),null);
   assert(await page.locator('p[lang="he"][dir="rtl"]').first().isVisible());
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
   await page.getByRole("button",{name:"Next",exact:true}).click();await page.getByText("5 verses on this page",{exact:true}).waitFor();

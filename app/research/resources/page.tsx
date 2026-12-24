@@ -26,7 +26,7 @@ async function DailyVerseResource(){
 }
 export default function ResourcesPage(){
  return <main className="mx-auto flex w-full min-w-0 max-w-3xl flex-1 flex-col gap-4 px-4 py-5 sm:px-6">
-  <InformationPageHeading title="Resources" icon={<LibraryBig/>} back={{href:"/browse",label:"Back to texts"}}>
+  <InformationPageHeading title="Resources" icon={<LibraryBig/>} back={{href:"/library",label:"Back to Library"}}>
    <p className="text-sm text-fg-secondary">Explore public reference tools without switching projects. Choose Resources in the main search to find a specific item.</p>
   </InformationPageHeading>
   <Suspense fallback={null}><ActiveProjectResearchLinks/></Suspense>

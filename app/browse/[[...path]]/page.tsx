@@ -1,5 +1,4 @@
 import { expansionBrowseReligions, expansionReligionForCollection } from "@/lib/browse-expansion-religions";
-import { loadDailyVerseReligion } from "@/lib/daily-verse-preference";
 import { PageBackLink, pageTitleRowClass } from "@/app/components/page-back-link";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -13,7 +12,7 @@ import { Skeleton } from "@/app/components/skeleton";
 import { loadAccountShell } from "@/lib/account-shell";
 import { traditions, traditionView, type TraditionView } from "@/lib/tradition-browse";
 import { notFound } from "next/navigation";
-import { BookOpen, CalendarDays, ChevronRight, Download, Hash, Layers, Library, Map, MapPin } from "lucide-react";
+import { BookOpen, ChevronRight, Layers, Library } from "lucide-react";
 import { PublicBreadcrumbs } from "@/app/components/public-breadcrumbs";
 import { JsonLd } from "@/app/components/json-ld";
 import { bookData, bookSeo, traditionBookSeo, relatedBooks, browseCrumbs, breadcrumbsData, chapterSeo, publicMetadata } from "@/lib/public-seo";
@@ -28,7 +27,7 @@ type Params = { params: Promise<{ path?: string[] }>; searchParams: Promise<Reco
 type Target = Exclude<ReturnType<typeof resolveBrowsePath>, { kind: "missing" }>;
 
 function titleFor(target: Target): string {
-  if (target.kind === "index") return "Browse texts";
+  if (target.kind === "index") return "Books";
   if (target.kind === "category") return target.category.name;
   if (target.kind === "subcategory") return target.subcategory.name;
   return target.book.title;
@@ -93,6 +92,7 @@ export default async function BrowsePage({ params, searchParams }: Params) {
       <header className="grid gap-3">
         <div className={pageTitleRowClass}>
           <div className="flex min-w-0 flex-1 items-center gap-1">
+            {target.kind === "index" && <PageBackLink href="/library" label="Back to Library"/>}
             {target.kind !== "book" && parent && <PageBackLink href={parent.path} label={`Back to ${parent.name}`} className="-ms-2 md:hidden" />}
             <Library aria-hidden="true" strokeWidth={1.5} className={`size-5 shrink-0 text-fg-secondary ${target.kind==="index"?"hidden sm:block":""}`} />
             <h1 className="min-w-0 font-display text-[28px] leading-[1.25] font-semibold text-balance">{titleFor(target)}</h1>
@@ -158,7 +158,7 @@ async function TraditionIndex({searchParams}: Pick<Params, "searchParams">) {
   const islam=expansionBrowseReligions[0],lds=expansionBrowseReligions[1];
   const islamCollections=[...(findCatalogBook("al-fatiha")?[{name:"Quran",href:browsePath(["quran"])}]:quran?[{name:quran.title,href:sectionReaderHref(quran.slug)}]:[]),...(hadeethEncAvailable()?[{name:hadeethEncTitle,href:hadeethEncPath}]:[])];
   if(islamCollections.length)browseReligions.push({id:"islam",label:islam.label,href:"/browse?tradition=islam",collections:islamCollections});
-  if((await searchParams).tradition==="islam"&&islamCollections.length)return <><header className={pageTitleRowClass}><PageBackLink href="/browse?tradition=all" label="All religions"/><h2 className="text-xl font-semibold">Islam</h2></header><BrowseRows label="Islamic texts" items={islamCollections}/><ResearchTools/></>;
+  if((await searchParams).tradition==="islam"&&islamCollections.length)return <><header className={pageTitleRowClass}><PageBackLink href="/browse?tradition=all" label="All religions"/><h2 className="text-xl font-semibold">Islam</h2></header><BrowseRows label="Islamic texts" items={islamCollections}/></>;
   const mormonScripture = findCatalogBook("1-nephi")?.chapters.length
     ? {name:"Book of Mormon",href:browsePath(["book-of-mormon"])}
     : mormon ? {name:mormon.title,href:sectionReaderHref(mormon.slug)} : null;
@@ -166,14 +166,14 @@ async function TraditionIndex({searchParams}: Pick<Params, "searchParams">) {
     ...lds.collections.filter(slug=>slug!=="book-of-mormon"&&categoryHasText(slug)).map(slug=>({name:categoryBySlug(slug)!.name,href:browsePath([slug])}))];
   const ldsCollections=[...bibleBrowseReligions.find(r=>r.id==="christianity")!.collections,...ldsScriptures];
   if(ldsScriptures.length)browseReligions.push({id:lds.id,label:lds.label,href:"/browse?tradition=latter-day-saint",collections:ldsCollections});
-  if((await searchParams).tradition===lds.id&&ldsScriptures.length)return <><header className={pageTitleRowClass}><PageBackLink href="/browse?tradition=all" label="All religions"/><h2 className="text-xl font-semibold">{lds.label}</h2></header><BrowseRows label={lds.label+" collections"} items={ldsCollections}/><ResearchTools/></>;
-  if ((await searchParams).tradition === "all") return <><ReligionSelector religions={browseReligions}/><ResearchTools/></>;
+  if((await searchParams).tradition===lds.id&&ldsScriptures.length)return <><header className={pageTitleRowClass}><PageBackLink href="/browse?tradition=all" label="All religions"/><h2 className="text-xl font-semibold">{lds.label}</h2></header><BrowseRows label={lds.label+" collections"} items={ldsCollections}/></>;
+  if ((await searchParams).tradition === "all") return <><ReligionSelector religions={browseReligions}/></>;
   const account=await loadAccountShell();
-  if(!account.signedIn)return <><ReligionSelector religions={browseReligions}/><ResearchTools/></>;
+  if(!account.signedIn)return <><ReligionSelector religions={browseReligions}/></>;
   const [{supabase,user},projects,resume]=await Promise.all([currentUser(),currentReaderProjects(),currentProjectResume()]);
-  if(!supabase||!user)return <><ReligionSelector religions={browseReligions}/><ResearchTools/></>;
+  if(!supabase||!user)return <><ReligionSelector religions={browseReligions}/></>;
   const projectTraditions=await projectBrowseTraditions(supabase,projects.map(project=>project.slug));
-  return <BrowseTraditionDefault context={{projects,resumeSlug:resume?.project.slug??null,resumeHref:resume?.href??null,storageKey:projectResumeCookie(user.id)+":rail",initialPath:"/browse"}} religions={browseReligions} projectTraditions={projectTraditions} userNaming={account.readerNaming} userReligion={account.religion} allResearchTools={<ResearchTools/>} preferredResearchTools={<ResearchTools/>}/>;
+  return <BrowseTraditionDefault context={{projects,resumeSlug:resume?.project.slug??null,resumeHref:resume?.href??null,storageKey:projectResumeCookie(user.id)+":rail",initialPath:"/browse"}} religions={browseReligions} projectTraditions={projectTraditions} userNaming={account.readerNaming} userReligion={account.religion}/>;
 }
 
 function TraditionPage({view}: {view: TraditionView}) {
@@ -212,7 +212,6 @@ function TraditionPage({view}: {view: TraditionView}) {
       books={view.options.every(option => option.book)}
       items={view.options.filter(option => !option.book || findCatalogBook(option.book.slug)?.chapters.length)
         .map(option => ({href: browsePath(option.path), name: option.label}))} />}
-    {view.trail.length===1 && <Suspense fallback={null}><ResearchTools /></Suspense>}
     {seo && seo.related.length > 0 && <section aria-labelledby="related-tradition-books" className="grid gap-2">
       <h2 id="related-tradition-books" className="text-lg font-medium">Related books</h2>
       <BrowseRows label="Related books" books items={seo.related} />
@@ -232,27 +231,4 @@ function BrowseRows({ label, items, books = false }: { label: string; items: { h
       </Link>
     </li>)}
   </ul>;
-}
-
-
-async function ResearchTools() {
-  const showDaily=!!await loadDailyVerseReligion();
-  const tools = [
-    ...(showDaily ? [{href:"/browse/verse-of-the-day",label:"Verse of the day",Icon:CalendarDays}] : []),
-    {href:"/search/concordance",label:"Strong’s concordance",Icon:Hash},
-    {href:"/research/people-places",label:"People & places",Icon:MapPin},
-    {href:"/research/maps-timelines",label:"Maps & timelines",Icon:Map},
-    {href:"/offline/index.html",label:"Offline reading",Icon:Download},
-  ];
-  return <section className="grid gap-2" aria-labelledby="browse-research-tools">
-    <h2 id="browse-research-tools" className="text-sm font-medium text-fg-secondary"><Link href="/research/resources" className="inline-flex min-h-11 items-center gap-1 rounded-lg hover:underline focus-visible:outline-2 focus-visible:outline-focus-ring">Research tools <ChevronRight aria-hidden="true" className="size-4 rtl:rotate-180"/></Link></h2>
-    <div className="divide-y divide-border-subtle rounded-2xl bg-md-surface-container p-1">
-      {tools.map(({href,label,Icon})=>{
-        const content=<><Icon aria-hidden="true" className="size-5 shrink-0 text-md-primary" />
-        <span className="min-w-0 flex-1">{label}</span>
-        <ChevronRight aria-hidden="true" className="size-4 shrink-0 rtl:rotate-180" /></>;
-        return href.startsWith("/offline/")?<a key={href} href={href} className={rowLink}>{content}</a>:<Link key={href} href={href} className={rowLink}>{content}</Link>;
-      })}
-    </div>
-  </section>;
 }
