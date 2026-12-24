@@ -1,14 +1,15 @@
 "use server";
-import { createClient,currentUser } from "@/lib/supabase/server";
+import { currentUser } from "@/lib/supabase/server";
 import { decodeIdentityCard,identityCardHandle } from "@/lib/identity-card";
 
 export async function readIdentityCard(value:unknown) {
  const handle=identityCardHandle(value);
  if(!handle||process.env.DRASHX_IDENTITY_CARDS_ENABLED!=="1")return null;
- const client=await createClient();
- if(!client)return null;
- const {data,error}=await client.rpc("read_identity_card",{p_handle:handle});
- return error?null:decodeIdentityCard(data);
+ const {supabase,user}=await currentUser();
+ if(!supabase)return null;
+ const {data,error}=await supabase.rpc("read_identity_card",{p_handle:handle});
+ const card=error?null:decodeIdentityCard(data);
+ return card?{...card,guest:!user}:null;
 }
 export async function changeIdentityCard(value:unknown,kind:"follow"|"block",enabled:boolean) {
  const handle=identityCardHandle(value);
