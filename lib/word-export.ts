@@ -2,7 +2,9 @@
 // author ids and unselected content cannot reach the file. Footnotes are real Word footnotes.
 import sharp from "sharp";
 import { locateMarks } from "./ebook-locators";
+import { paragraphStyle, wordParagraphStyle } from "./export-paragraph-styles";
 import { hardcoverPreset } from "./print";
+import type { ParagraphKind } from "./paragraph-style-presets";
 import { parseMarkup, type MarkupElement, type MarkupNode } from "./print-markup";
 import type { PrintBlock, PrintSection } from "./project-export-content";
 import type { ExportOptions } from "./project-export-options";
@@ -16,7 +18,7 @@ const xml = (text: string) => text.replace(/[^\t\n\r\u0020-\ud7ff\ue000-\ufffd\u
 const LETTERS: Record<string, "lowerLetter" | "upperLetter"> = { a: "lowerLetter", A: "upperLetter" };
 const EMU_PER_INCH = 914_400;
 
-export async function composeProjectWord(sections: readonly PrintSection[], options: Pick<ExportOptions, "trim" | "margins" | "fields">, title: string): Promise<Buffer> {
+export async function composeProjectWord(sections: readonly PrintSection[], options: Pick<ExportOptions, "trim" | "margins" | "fields" | "paragraphStyles">, title: string): Promise<Buffer> {
   const paragraphs: WordParagraph[] = [];
   const footnotes: WordRun[][] = [];
   const pictures: { id: number; png: Buffer }[] = [];
@@ -79,7 +81,7 @@ export async function composeProjectWord(sections: readonly PrintSection[], opti
         switch (node.tag) {
           case "h1": place(inline(node.children, notes), "Heading1"); break;
           case "h2": case "h3": case "h4": place(inline(node.children, notes), "Heading2"); break;
-          case "p": place(inline(node.children, notes)); break;
+          case "p": place(inline(node.children, notes), style === "Normal" && node.attrs.class === "prose" ? "BodyText" : style); break;
           case "blockquote": lead = await walk(node.children, notes, "Quote", list, item, lead); break;
           case "ul": case "ol": {
             const start = Number(node.attrs.start), level = Math.min(list ? list.level + 1 : 0, 8);
@@ -126,7 +128,7 @@ export async function composeProjectWord(sections: readonly PrintSection[], opti
     { path: "docProps/core.xml", data: `${HEAD}<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>${xml(options.fields.title || title)}</dc:title><dc:creator>${xml(options.fields.author)}</dc:creator></cp:coreProperties>` },
     { path: "word/document.xml", data: body.replace("</w:body>", `${section}</w:body>`) },
     { path: "word/_rels/document.xml.rels", data: relationships(["styles", "numbering", "footnotes", "settings"].map(name => relation(`r_${name}`, name, `${name}.xml`)).join("") + relation("rFooter", "footer", "footer1.xml") + pictures.map(p => relation(`rImage${p.id}`, "image", `media/image${p.id}.png`)).join("")) },
-    { path: "word/styles.xml", data: STYLES },
+    { path: "word/styles.xml", data: stylesXml(options.paragraphStyles) },
     { path: "word/numbering.xml", data: numberingXml(lists) },
     { path: "word/footnotes.xml", data: `${HEAD}<w:footnotes xmlns:w="${WORD_NAMESPACE}"><w:footnote w:type="separator" w:id="-1"><w:p><w:r><w:separator/></w:r></w:p></w:footnote><w:footnote w:type="continuationSeparator" w:id="0"><w:p><w:r><w:continuationSeparator/></w:r></w:p></w:footnote>${notesXml}</w:footnotes>` },
     { path: "word/settings.xml", data: `${HEAD}<w:settings xmlns:w="${WORD_NAMESPACE}"><w:mirrorMargins/><w:footnotePr><w:footnote w:id="-1"/><w:footnote w:id="0"/></w:footnotePr></w:settings>` },
@@ -148,9 +150,15 @@ function numberingXml(lists: readonly WordListInstance[]): string {
 
 const style = (id: string, name: string, paragraph: string, run: string, extra = "") => `<w:style w:type="paragraph"${id === "Normal" ? ' w:default="1"' : ""} w:styleId="${id}"><w:name w:val="${name}"/>${id === "Normal" ? "" : '<w:basedOn w:val="Normal"/>'}${extra}<w:qFormat/><w:pPr>${paragraph}</w:pPr><w:rPr>${run}</w:rPr></w:style>`;
 const size = (halfPoints: number) => `<w:sz w:val="${halfPoints}"/><w:szCs w:val="${halfPoints}"/>`;
-const STYLES = `${HEAD}<w:styles xmlns:w="${WORD_NAMESPACE}"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman"/>${size(21)}<w:lang w:val="en-US" w:bidi="he-IL"/></w:rPr></w:rPrDefault></w:docDefaults>${
+/** A changed kind replaces its look; the rest keep the standard one. Heading 2 stays in the navigation pane. */
+function stylesXml(chosen: ExportOptions["paragraphStyles"]): string {
+  const changed = (kind: ParagraphKind) => chosen?.some(item => item.kind === kind) ? wordParagraphStyle(paragraphStyle(chosen, kind)) : null;
+  const heading = changed("heading"), body = changed("body"), quote = changed("quote");
+  return `${HEAD}<w:styles xmlns:w="${WORD_NAMESPACE}"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman"/>${size(21)}<w:lang w:val="en-US" w:bidi="he-IL"/></w:rPr></w:rPrDefault></w:docDefaults>${
   style("Normal", "Normal", '<w:spacing w:after="100" w:line="290" w:lineRule="auto"/>', "")}${
   style("Heading1", "heading 1", '<w:keepNext/><w:spacing w:before="120" w:after="240"/><w:outlineLvl w:val="0"/>', `<w:b/><w:bCs/>${size(40)}`)}${
-  style("Heading2", "heading 2", '<w:keepNext/><w:spacing w:before="160" w:after="80"/><w:outlineLvl w:val="1"/>', `<w:b/><w:bCs/>${size(24)}`)}${
-  style("Quote", "Quote", '<w:ind w:left="480" w:right="480"/>', "")}${
+  heading ? style("Heading2", "heading 2", `<w:keepNext/>${heading.paragraph}<w:outlineLvl w:val="1"/>`, heading.run) : style("Heading2", "heading 2", '<w:keepNext/><w:spacing w:before="160" w:after="80"/><w:outlineLvl w:val="1"/>', `<w:b/><w:bCs/>${size(24)}`)}${
+  style("BodyText", "Body Text", body?.paragraph ?? "", body?.run ?? "")}${
+  style("Quote", "Quote", quote?.paragraph ?? '<w:ind w:left="480" w:right="480"/>', quote?.run ?? "")}${
   style("FootnoteText", "footnote text", '<w:spacing w:after="0" w:line="240" w:lineRule="auto"/>', size(17))}<w:style w:type="character" w:styleId="FootnoteReference"><w:name w:val="footnote reference"/><w:rPr><w:vertAlign w:val="superscript"/></w:rPr></w:style></w:styles>`;
+}

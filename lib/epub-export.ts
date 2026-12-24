@@ -2,6 +2,7 @@
 // with navigation, linked footnotes and linked contents and index rows.
 import { createHash } from "node:crypto";
 import { locateMarks, sectionLabel } from "./ebook-locators";
+import { paragraphStyleCss } from "./export-paragraph-styles";
 import { planEpubPackage } from "./epub-package-paths";
 import { parseMarkup, type MarkupNode } from "./print-markup";
 import type { PrintSection } from "./project-export-content";
@@ -25,7 +26,7 @@ blockquote{margin:0 1.5em}
 svg{max-width:100%}
 `;
 
-export function composeProjectEpub(sections: readonly PrintSection[], options: Pick<ExportOptions, "fields">, projectTitle: string, modified = new Date()): Buffer {
+export function composeProjectEpub(sections: readonly PrintSection[], options: Pick<ExportOptions, "fields" | "paragraphStyles">, projectTitle: string, modified = new Date()): Buffer {
   const plan = planEpubPackage(sections.map(section => ({ kind: section.chapter ? "chapter" : "section" })));
   const files = plan.manifest.filter(item => item.sourceIndex !== null);
   const located = locateMarks(sections);
@@ -94,6 +95,6 @@ export function composeProjectEpub(sections: readonly PrintSection[], options: P
     { path: plan.mimetypePath, data: "application/epub+zip", store: true },
     { path: plan.containerPath, data: `<?xml version="1.0" encoding="UTF-8"?>\n<container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><rootfiles><rootfile full-path="${plan.packagePath}" media-type="application/oebps-package+xml"/></rootfiles></container>` },
     { path: plan.packagePath, data: opf },
-    ...plan.manifest.map(item => ({ path: item.path, data: item.id === "nav" ? nav : item.id === "css" ? CSS : bodies[item.sourceIndex!] })),
+    ...plan.manifest.map(item => ({ path: item.path, data: item.id === "nav" ? nav : item.id === "css" ? CSS + paragraphStyleCss(options.paragraphStyles, "em") : bodies[item.sourceIndex!] })),
   ]);
 }

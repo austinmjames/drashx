@@ -3,7 +3,7 @@
 // or route. Fields are read by name, so nothing else on a paragraph or run can reach the XML.
 //
 // `lists` describes the numbering instances that `w:numId` refers to, for the packaging step to
-// turn into numbering.xml. Style ids Heading1, Heading2 and Quote are for its styles.xml.
+// turn into numbering.xml. Style ids Heading1, Heading2, Quote and BodyText are for its styles.xml.
 
 import type { WordList, WordParagraph, WordRun } from "./word-run-mapping";
 
@@ -11,7 +11,7 @@ export type WordListInstance = { numId: number; kind: WordList["kind"]; level: n
 export type WordDocumentXml = { xml: string; lists: WordListInstance[]; droppedCharacters: number };
 
 export const WORD_NAMESPACE = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
-const STYLES = { Heading1: "Heading1", Heading2: "Heading2", Quote: "Quote", Normal: null } as const;
+const STYLES = { Heading1: "Heading1", Heading2: "Heading2", Quote: "Quote", BodyText: "BodyText", Normal: null } as const;
 // Characters XML 1.0 cannot carry at all, even escaped: most controls, lone surrogates, U+FFFE/F.
 const ILLEGAL = /[^\t\n\r\u0020-\ud7ff\ue000-\ufffd\u{10000}-\u{10ffff}]/gu;
 const ENTITIES: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" };

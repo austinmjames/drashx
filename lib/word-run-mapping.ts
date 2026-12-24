@@ -25,7 +25,7 @@ export type WordRun =
   | { image: { id: number; widthEmu: number; heightEmu: number; alt: string } }
   | { text: string; bold?: true; italic?: true; underline?: true; rtl?: true; lang?: "he" | "grc" };
 
-export type WordParagraphStyle = "Heading1" | "Heading2" | "Normal" | "Quote";
+export type WordParagraphStyle = "Heading1" | "Heading2" | "Normal" | "Quote" | "BodyText";
 // `id` tells separate lists apart (numbering restarts per list); `continued` marks a later
 // paragraph of the same list item, which must not get its own bullet or number.
 export type WordList = { id: number; kind: "bullet" | "number"; level: number; start?: number; format?: "decimal" | "lowerLetter" | "upperLetter"; continued?: true };

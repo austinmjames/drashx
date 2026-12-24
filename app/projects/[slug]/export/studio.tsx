@@ -17,6 +17,7 @@ import type { ExportArticle } from "@/lib/export-article-selection";
 import { useEffect, useId, useRef, useState } from "react";
 import { ArrowDown, BookOpen, ChevronDown, Download, Eye, FileText, Languages, LibraryBig, ListTree, PanelsTopLeft, Save, UsersRound, type LucideIcon } from "lucide-react";
 import { accountButtonClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
+import { ParagraphStyles } from "./paragraph-styles";
 import { HelpPopover } from "@/app/components/help-popover";
 import { showActionToast } from "@/app/components/action-toast";
 import { StatusNotice } from "@/app/components/status-notice";
@@ -268,6 +269,7 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
                 options={[{value:"1",label:"One"},{value:"2",label:"Two"}]} onChange={value=>set("footnoteColumns",Number(value) as 1|2)}/>
             </div>}
           </div>
+          <ParagraphStyles styles={values.paragraphStyles} onChange={next=>set("paragraphStyles",next)}/>
         </ExportSection>
         <ExportSection label="Contents and indexes" icon={ListTree} detail={backMatterCount?`${backMatterCount} on`:undefined} open={active==="contents"} onToggle={show("contents")}>
           <div className={fields}>

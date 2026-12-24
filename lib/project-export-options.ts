@@ -1,4 +1,6 @@
 import type { CitationStyle } from "./citation-formatting";
+import { parseParagraphStyles } from "./export-paragraph-styles";
+import type { ParagraphStylePreset } from "./paragraph-style-presets";
 import { parseArticleExclusions } from "./export-article-selection";
 import type { ReaderNaming } from "./reader-names";
 import { parseExportCredits, contributorIdPattern, EXPORT_LINKED_CREDIT_LIMIT, type ExportCredit } from "./export-credits";
@@ -43,6 +45,8 @@ export type ExportOptions = {
   commentaryColumns: 1 | 2;
   footnoteColumns: 1 | 2;
   sidenotes: boolean;
+  // Only the kinds that differ from the standard look.
+  paragraphStyles?: ParagraphStylePreset[];
   front: boolean;
   back: boolean;
   // Exclusions keep newly created articles selected, even with a saved preset.
@@ -117,6 +121,8 @@ export function parseExportOptions(value: unknown, books: ExportBook[], restorin
   if (["contentsPage","referenceIndex"].some(key => input[key] !== undefined && typeof input[key] !== "boolean")) return "Choose valid contents and index options.";
   if (["subjectTerms","authorTerms"].some(key => input[key] !== undefined && (typeof input[key] !== "string" || (input[key] as string).length > MAX_INDEX_TEXT))) return "Shorten the index terms.";
   if (input.bibliography !== undefined && input.bibliography !== "author-date" && input.bibliography !== "numeric") return "Choose a bibliography style.";
+  const paragraphStyles = input.paragraphStyles === undefined ? undefined : parseParagraphStyles(input.paragraphStyles);
+  if (paragraphStyles === null) return "Choose valid paragraph styles.";
   const credits = input.credits === undefined ? undefined : parseExportCredits(input.credits);
   if (credits === null) return "Enter a name and role for each credit, or remove the unfinished row.";
   const exclusions=input.creditExclusions;
@@ -144,6 +150,7 @@ export function parseExportOptions(value: unknown, books: ExportBook[], restorin
     ...(typeof input.subjectTerms === "string" && input.subjectTerms.trim() ? {subjectTerms:input.subjectTerms.trim()} : {}),
     ...(typeof input.authorTerms === "string" && input.authorTerms.trim() ? {authorTerms:input.authorTerms.trim()} : {}),
     ...(input.bibliography !== undefined ? {bibliography:input.bibliography} : {}),
+    ...(paragraphStyles?.length ? {paragraphStyles} : {}),
     ...(credits && { credits }),
     ...(creditExclusions && {creditExclusions}),
     fields: Object.fromEntries(EXPORT_FIELDS.map(key => [key, (meta[key] as string).trim()])) as ExportFields,

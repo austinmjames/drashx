@@ -2,6 +2,7 @@
 // step every stored document passes, on the client before saving and again on the server.
 import { normalizeCitations, type CitationIssue, type CitationRecord } from "./citation-records";
 import { validateGlossaryEntries, type GlossaryEntry, type GlossaryIssue } from "./glossary-entries";
+import { parseParagraphStyles } from "./export-paragraph-styles";
 import { buildOutline } from "./outline-tree";
 import { VERSE_LAYOUTS, type ExportOptions } from "./project-export-options";
 import { KDP_HARDCOVER_TRIMS } from "./print";
@@ -28,7 +29,7 @@ export type OutlineEntry = { id: string; parentId: string | null; sortOrder: num
 export type StoredAlignment = { source: string[]; target: string[]; links: AlignmentLinkInput[] };
 
 // The page design only. Books, articles, title pages and credits belong to one export, not a template.
-export const LAYOUT_KEYS = ["trim", "margins", "original", "translation", "commentary", "annotatedOnly", "sidenotes", "articlePlacement", "verseLayout", "verseColumns", "commentaryColumns", "footnoteColumns"] as const;
+export const LAYOUT_KEYS = ["trim", "margins", "original", "translation", "commentary", "annotatedOnly", "sidenotes", "articlePlacement", "verseLayout", "verseColumns", "commentaryColumns", "footnoteColumns", "paragraphStyles"] as const;
 export type LayoutSettings = Pick<ExportOptions, typeof LAYOUT_KEYS[number]>;
 export type LayoutTemplate = { id: string; name: string; settings: LayoutSettings };
 
@@ -42,9 +43,9 @@ const plain = (value: unknown, max: number) => {
 export function layoutSettings(options: ExportOptions): LayoutSettings {
   return Object.fromEntries(LAYOUT_KEYS.flatMap(key => options[key] === undefined ? [] : [[key, options[key]]])) as LayoutSettings;
 }
-/** Everything but the page design stays as it is. A template without a language layout clears the old one. */
+/** Everything but the page design stays as it is. A template without a language layout or paragraph styles clears the old ones. */
 export function applyLayout(options: ExportOptions, settings: LayoutSettings): ExportOptions {
-  return { ...options, verseLayout: undefined, ...settings };
+  return { ...options, verseLayout: undefined, paragraphStyles: undefined, ...settings };
 }
 function layoutTemplate(raw: unknown): LayoutTemplate | null {
   const item = raw as Partial<LayoutTemplate> | null, name = plain(item?.name, 80), s = item?.settings as Partial<LayoutSettings> | undefined;
@@ -52,7 +53,7 @@ function layoutTemplate(raw: unknown): LayoutTemplate | null {
   const flags = ["original", "translation", "commentary", "annotatedOnly", "sidenotes"] as const, columns = ["verseColumns", "commentaryColumns", "footnoteColumns"] as const;
   if (!Number.isInteger(s.trim) || !KDP_HARDCOVER_TRIMS[s.trim!] || (s.margins !== "standard" && s.margins !== "minimal") || flags.some(key => typeof s[key] !== "boolean") ||
     columns.some(key => s[key] !== 1 && s[key] !== 2) || (s.articlePlacement !== "inline" && s.articlePlacement !== "separate") ||
-    (s.verseLayout !== undefined && !VERSE_LAYOUTS.some(layout => layout.value === s.verseLayout)) || (!s.original && !s.translation && !s.commentary)) return null;
+    (s.verseLayout !== undefined && !VERSE_LAYOUTS.some(layout => layout.value === s.verseLayout)) || (!s.original && !s.translation && !s.commentary) || (s.paragraphStyles !== undefined && !parseParagraphStyles(s.paragraphStyles))) return null;
   return { id: item.id, name, settings: layoutSettings(s as ExportOptions) };
 }
 
