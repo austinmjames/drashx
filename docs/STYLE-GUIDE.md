@@ -40,3 +40,5 @@ Each reader coverage rail offers a **Default** setting: muted blue for commentar
 **Chapter articles:** Reader header contains a single quiet View articles icon beside Reader options. View opens the current chapter’s panel even when empty; Add lives inside the Chapter/Book/Project tabs. Preserve project-wide Articles manager and safe draft navigation.
 
 **Profile visibility:** One compact choice, Private / Link only / Public (searchable), preserves existing discoverability and treats expansion as a deliberate Save. The primary public Name belongs with the avatar, username, status and bio; the separate collaboration name is a secondary disclosure. Publication credits and field-level sharing remain independent.
+
+**Mobile navigation (#390):** Signed-in users have a five-destination floating neutral pill: Library, Articles, Editor, Notifications, Profile. Use the existing review queue for Notifications and its authoritative badge. Profile opens View profile, Account and Settings. Retain guest navigation, project switching beside search, 44px minimum hit areas, safe-area and keyboard clearance, and a fully readable opaque reading surface.
