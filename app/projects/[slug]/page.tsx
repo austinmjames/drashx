@@ -1,3 +1,5 @@
+import {RemoveMember} from "./remove-member";
+import {previewMemberCleanup,removeMemberWithChoice} from "./remove-member-actions";
 import {infoPillClass} from "@/app/components/neutral-pill";
 import { actionButtonClass } from "@/app/components/action-button";
 import {ProjectResearchLinks} from "@/app/components/project-research-links";
@@ -54,7 +56,6 @@ import {
   emailExistingInvite,
   revokeUsernameInvite,
   revokeSingleUseInvite,
-  removeMember,
   revokeInvite,
   saveProjectDetail,
   updateProjectVerseNumbering,
@@ -350,7 +351,6 @@ async function ProjectDetail({
         ) : null}
         {query.memberFailed === "1" && memberError ? <RedirectErrorToast message={memberMessage} parameter="memberFailed" /> : null}
         {query.accessSaved === "1" && isOwner ? <RedirectSuccessToast message="Access updated." parameter="accessSaved" /> : null}
-        {query.memberRemoved === "1" && isOwner ? <RedirectSuccessToast message="Collaborator removed." parameter="memberRemoved" /> : null}
         {wordContributions&&<WordContributionLegend value={wordContributions}/>}
         {unavailableWords&&<StatusNotice tone="warning">Word contribution shares are temporarily unavailable.</StatusNotice>}
         <ul className="divide-y divide-border-subtle overflow-hidden rounded-2xl bg-md-surface-container">
@@ -371,12 +371,7 @@ async function ProjectDetail({
                           initial={memberAccess.level} selected={memberAccess.level === "custom" ? memberAccess.permissions : []} granularAccess={granularAccess} />
                         <PendingSubmitButton pendingLabel="Saving access…" className={`${accountSecondaryButtonClass} w-fit`}>Save access</PendingSubmitButton>
                       </form>
-                      <form action={removeMember}>
-                        <input type="hidden" name="slug" value={project.slug} />
-                        <input type="hidden" name="userId" value={memberId} />
-                        <PendingSubmitButton pendingLabel="Removing collaborator…" aria-label={`Remove collaborator ${memberLabel}`}
-                          className="min-h-11 rounded-lg px-3 font-medium text-status-error hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring">Remove collaborator</PendingSubmitButton>
-                      </form>
+                      <RemoveMember name={memberLabel} preview={previewMemberCleanup.bind(null,project.slug,memberId)} remove={removeMemberWithChoice.bind(null,project.slug,memberId)}/>
                     </div>):null;
             return (
               <li key={memberId} className="min-w-0 text-sm">

@@ -201,18 +201,6 @@ export async function changeMemberRole(formData: FormData) {
   redirect(`${path}?tab=people&accessSaved=1#project-people`);
 }
 
-export async function removeMember(formData: FormData) {
-  const { supabase, userId: ownerId, projectId, path } = await requireAccessOwner(formData);
-  const userId = String(formData.get("userId") ?? "");
-  if (!userId || userId === ownerId) redirect(`${path}?tab=people&error=member-save&memberFailed=1#project-people`);
-
-  const { data, error } = await supabase.from("project_members").delete()
-    .eq("project_id", projectId).eq("user_id", userId).neq("role", "owner").select("user_id").maybeSingle();
-  if (error || !data) redirect(`${path}?tab=people&error=member-save&memberFailed=1#project-people`);
-  revalidatePath(path);
-  redirect(`${path}?tab=people&memberRemoved=1#project-people`);
-}
-
 export async function setProjectPublication(form:FormData){
  const {supabase,projectId,path}=await requireAccessOwner(form);
  const mode=form.get("mode"),revision=form.get("revision");

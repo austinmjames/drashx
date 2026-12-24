@@ -28,7 +28,10 @@ do $$ declare r jsonb;s jsonb;total int;begin
  if (public.search_words('hbo','lemma','','{"partOfSpeech":"Noun"}',(public.search_words('hbo','lemma',U&'\05D7\05E1\05D3')->'summary'->'books'->0->>'slug'))->'summary'->>'words')::int<=1 then raise exception 'book grammar search';end if;
 end $$;
 -- Visitors must get the index, not a scan of every word.
-set local enable_seqscan=off;
+reset role;
+insert into public.verse_tokens(verse_id,position,surface,lemma) select v.id,n,'w'||v.id||'-'||n,'w'||v.id||'-'||n from public.verses v,generate_series(10,200) n where v.osis_id like 'QaWords.1.%';
+analyze public.verse_tokens;
+set local role anon;
 do $$ declare line text;plan text:='';begin
  for line in explain select 1 from public.verse_tokens t where public.word_key(t.lemma)='x' and t.lemma is not null loop plan:=plan||line;end loop;
  if plan not like '%verse_tokens_word_lemma_idx%' then raise exception 'index unused: %',plan;end if;

@@ -41,7 +41,7 @@ export function ArticleActions({slug,id,canUp,canDown}:{slug:string;id:number;ca
     <button type="button" className={control} title="Move article up" aria-label="Move article up" disabled={pending||!canUp} aria-busy={active==="up"||undefined} onClick={()=>act("up")}><ArrowUp aria-hidden="true" className="size-4"/></button>
     <button type="button" className={control} title="Move article down" aria-label="Move article down" disabled={pending||!canDown} aria-busy={active==="down"||undefined} onClick={()=>act("down")}><ArrowDown aria-hidden="true" className="size-4"/></button>
     <button ref={trigger} type="button" className={control+" text-status-error"} title="Delete article" aria-label="Delete article" disabled={pending} onClick={()=>{setError("");setConfirm(true);}}><Trash2 aria-hidden="true" className="size-4"/></button>
-  </div>{confirm&&<ModalDialog title="Delete article?" description="This deletes the article and its private notes." onClose={()=>close()} busy={pending} initialFocus={cancel}
+  </div>{confirm&&<ModalDialog title="Delete article?" description="This deletes the article and its private notes." onClose={()=>{if(!pending&&!running.current)close();}} busy={pending} initialFocus={cancel}
     footer={<>
       <button ref={cancel} type="button" className={accountSecondaryButtonClass+" disabled:opacity-45"} disabled={pending} onClick={()=>close()}>Cancel</button>
       <button ref={confirmButton} type="button" className={accountSecondaryButtonClass+" text-status-error disabled:opacity-45 disabled:cursor-wait"} disabled={pending} aria-busy={active==="delete"||undefined} onClick={()=>act("delete")}>{active==="delete"?"Deleting…":"Delete article"}</button>
