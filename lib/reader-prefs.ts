@@ -13,7 +13,8 @@ export const FONT_SCALES = [0.875, 1, 1.125, 1.25, 1.4375] as const;
 export const FONT_STEP_LABELS = ["Compact", "Default", "Comfortable", "Large", "Extra large"] as const;
 
 export type FontStep = 0 | 1 | 2 | 3 | 4;
-export type ThemePreference = "light" | "dark" | "system";
+export const THEME_PREFERENCES = ["light", "sepia", "dark", "system"] as const;
+export type ThemePreference = (typeof THEME_PREFERENCES)[number];
 export type ReaderLayout = "side" | "stacked";
 export type ReaderShow = "both" | "original" | "translation";
 
@@ -40,7 +41,7 @@ export const DEFAULT_READER_PREFS: ReaderPrefs = {
   coverage:DEFAULT_COVERAGE,
 };
 
-const THEMES = new Set<ThemePreference>(["light", "dark", "system"]);
+const THEMES = new Set<ThemePreference>(THEME_PREFERENCES);
 const LAYOUTS = new Set<ReaderLayout>(["side", "stacked"]);
 const SHOWS = new Set<ReaderShow>(["both", "original", "translation"]);
 
@@ -105,7 +106,7 @@ export function subscribeReaderPrefs(onChange: () => void) {
 
 export function prefsAreDark(prefs: ReaderPrefs, prefersDark: boolean): boolean {
   if (prefs.theme === "dark") return true;
-  if (prefs.theme === "light") return false;
+  if (prefs.theme === "light" || prefs.theme === "sepia") return false;
   return prefersDark;
 }
 
@@ -113,6 +114,7 @@ export function applyReaderPrefs(prefs: ReaderPrefs) {
   const root = document.documentElement;
   const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
   const dark = prefsAreDark(prefs, prefersDark);
+  root.dataset.theme = prefs.theme === "sepia" ? "sepia" : dark ? "dark" : "light";
   root.classList.toggle("dark", dark);
   root.style.colorScheme = dark ? "dark" : "light";
   const reading = FONT_SCALES[prefs.fontStep];
@@ -187,5 +189,5 @@ export function writeReaderPrefs(prefs: ReaderPrefs) {
 export function readerPrefsInitScript(): string {
   const key = JSON.stringify(READER_PREFS_STORAGE_KEY);
   const scales = JSON.stringify(FONT_SCALES);
-  return `(function(){try{var key=${key};var scales=${scales};var raw=localStorage.getItem(key);var prefs=null;if(raw){try{prefs=JSON.parse(raw);}catch(e){prefs=null;}}var theme=prefs&&(prefs.theme==="light"||prefs.theme==="dark"||prefs.theme==="system")?prefs.theme:"system";var dark=theme==="dark"||(theme==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches);var root=document.documentElement;root.classList.toggle("dark",dark);root.style.colorScheme=dark?"dark":"light";function step(value,fallback){return Number.isInteger(value)&&value>=0&&value<scales.length?value:fallback;}var font=step(prefs&&prefs.fontStep,1);var separate=prefs&&Number.isInteger(prefs.originalFontStep)?prefs.originalFontStep:font;root.style.setProperty("--reader-scale",String(scales[font]));root.style.setProperty("--reader-original-scale",String(scales[separate]));}catch(e){}})();`;
+  return `(function(){try{var key=${key};var scales=${scales};var raw=localStorage.getItem(key);var prefs=null;if(raw){try{prefs=JSON.parse(raw);}catch(e){prefs=null;}}var theme=prefs&&(prefs.theme==="light"||prefs.theme==="sepia"||prefs.theme==="dark"||prefs.theme==="system")?prefs.theme:"system";var dark=theme==="dark"||(theme==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches);var root=document.documentElement;root.dataset.theme=theme==="sepia"?"sepia":dark?"dark":"light";root.classList.toggle("dark",dark);root.style.colorScheme=dark?"dark":"light";function step(value,fallback){return Number.isInteger(value)&&value>=0&&value<scales.length?value:fallback;}var font=step(prefs&&prefs.fontStep,1);var separate=prefs&&Number.isInteger(prefs.originalFontStep)?prefs.originalFontStep:font;root.style.setProperty("--reader-scale",String(scales[font]));root.style.setProperty("--reader-original-scale",String(scales[separate]));}catch(e){}})();`;
 }

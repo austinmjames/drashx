@@ -2,7 +2,7 @@
 
 import { useEffect, useLayoutEffect } from "react";
 import { useReaderPrefs } from "@/app/components/use-reader-prefs";
-import { applyReaderPrefs, getReaderPrefs, updateReaderPrefs } from "@/lib/reader-prefs";
+import { applyReaderPrefs, getReaderPrefs, updateReaderPrefs, THEME_PREFERENCES } from "@/lib/reader-prefs";
 
 const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
@@ -31,7 +31,7 @@ export function ReaderPrefsSync() {
       const key = event.key.toLowerCase();
       if (key === "l") {
         event.preventDefault();
-        const order = ["light", "dark", "system"] as const;
+        const order = THEME_PREFERENCES;
         const current = getReaderPrefs().theme;
         const next = order[(order.indexOf(current) + 1) % order.length];
         updateReaderPrefs({ theme: next });

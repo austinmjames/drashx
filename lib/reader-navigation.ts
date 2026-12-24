@@ -1,4 +1,4 @@
-import { EXPANSION_COLLECTION_IDS } from "@/data/scripture-collections";
+import { expansionBrowseReligions, expansionReligionForCollection } from "./browse-expansion-religions";
 import { hebrewBibleName, readerBookName, type ReaderNaming } from "@/lib/reader-names";
 import { bookRef, categoryBySlug, childCategories, rootCategories } from "@/lib/library";
 import { traditionForNaming, traditionPathForBook, traditions, traditionView } from "./tradition-browse";
@@ -63,14 +63,17 @@ export function bookPickerStart(book: string, chapters: ChapterIndex, naming: Re
 const categoryLabel = (title: string) => title === "Nevi'im" ? "Prophets" : title === "Ketuvim" ? "Writings" : title;
 
 export function browserView(level: BrowserLevel, chapters: ChapterIndex, naming: ReaderNaming = "neutral") {
+  const hasChapters = (slug: string): boolean => {
+    const node = categoryBySlug(slug);
+    return !!node && (node.books.some(book => chapters[book]?.length)
+      || childCategories(slug).some(child => hasChapters(child.slug)));
+  };
   if (level.kind === "library") {
-    const expansion = rootCategories()
-      .filter((category) => (EXPANSION_COLLECTION_IDS as readonly string[]).includes(category.slug))
-      .filter((category) => category.books.some((slug) => (chapters[slug]?.length ?? 0) > 0)
-        || childCategories(category.slug).some((child) => child.books.some((slug) => (chapters[slug]?.length ?? 0) > 0)))
-      .map((category) => ({
-        level: { kind: "category" as const, slug: category.slug } satisfies BrowserLevel,
-        label: category.name,
+    const expansion = expansionBrowseReligions
+      .filter(religion => religion.collections.some(hasChapters))
+      .map(religion => ({
+        level: {kind:"category" as const, slug:religion.id},
+        label: religion.label,
       }));
     return {
       title: "All religions", parent: null, chapters: [], scope: null,
@@ -96,6 +99,14 @@ export function browserView(level: BrowserLevel, chapters: ChapterIndex, naming:
       };
     }
   }
+  const religion = level.kind === "category" ? expansionBrowseReligions.find(item => item.id === level.slug) : undefined;
+  if (religion) return {
+    title: religion.label, parent: {kind:"library"} satisfies BrowserLevel, scope:null, chapters:[],
+    options: religion.collections.filter(hasChapters).flatMap(slug => {
+      const category=categoryBySlug(slug);
+      return category?[{level:{kind:"category" as const,slug},label:category.name}]:[];
+    }),
+  };
   const displayCategory = (slug: string, name: string) => slug === "tanakh" ? hebrewBibleName(naming)
     : naming === "jewish" ? name : categoryLabel(name);
   if (level.kind === "book") {
@@ -109,11 +120,6 @@ export function browserView(level: BrowserLevel, chapters: ChapterIndex, naming:
     };
   }
   const category = level.kind === "category" ? categoryBySlug(level.slug) : null;
-  const hasChapters = (slug: string): boolean => {
-    const node = categoryBySlug(slug);
-    return !!node && (node.books.some(book => chapters[book]?.length)
-      || childCategories(slug).some(child => hasChapters(child.slug)));
-  };
   const children = category ? childCategories(category.slug) : rootCategories();
   const options: Array<{ level: Exclude<BrowserLevel, { kind: "library" }>; label: string }> = children.filter(child => hasChapters(child.slug)).map(child => ({
     level: { kind: "category" as const, slug: child.slug },
@@ -124,7 +130,9 @@ export function browserView(level: BrowserLevel, chapters: ChapterIndex, naming:
     if (book && chapters[slug]?.length) options.push({ level: { kind: "book", slug }, label: readerBookName(naming, book.slug, book.title) });
   }
   const parent: BrowserLevel | null = category
-    ? category.parentSlug ? { kind: "category", slug: category.parentSlug } : { kind: "library" }
+    ? category.parentSlug ? { kind: "category", slug: category.parentSlug }
+      : expansionReligionForCollection(category.slug) ? {kind:"category",slug:expansionReligionForCollection(category.slug)!.id}
+      : { kind: "library" }
     : null;
   return { scope: null, title: category ? displayCategory(category.slug, category.name) : "All texts", parent, options, chapters: [] };
 }

@@ -40,7 +40,7 @@ export function ProjectBadgeSettings({ slug, name, saved, richIconsReady }: { sl
   const [editorSession,setEditorSession]=useState(0);
   const [siteTheme,setSiteTheme]=useState<ProjectIconPreviewSurface>("light");
   const titleId = useId();
-  function openEditor(){setSiteTheme(document.documentElement.classList.contains("dark")?"dark":document.documentElement.classList.contains("sepia")?"sepia":"light");setEditorSession(s=>s+1);setDraft({...saved??automaticProjectBadge(name),icon_config:undefined});setCustom(Boolean(saved));setResult("");modal.current?.showModal();}
+  function openEditor(){setSiteTheme(document.documentElement.classList.contains("dark")?"dark":(document.documentElement.dataset.theme==="sepia"||document.documentElement.classList.contains("sepia"))?"sepia":"light");setEditorSession(s=>s+1);setDraft({...saved??automaticProjectBadge(name),icon_config:undefined});setCustom(Boolean(saved));setResult("");modal.current?.showModal();}
   function closeEditor(){if(!running.current)modal.current?.close();}
 
   function save(mode: "save" | "reset", form: FormData) {

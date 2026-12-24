@@ -110,10 +110,12 @@ try{
   const errors=[];page.on("pageerror",e=>errors.push(e.message));
   if(process.argv.includes("--verify-browse")) {
     await page.goto(base+"/browse?tradition=all");
-    const lds=page.getByRole("list",{name:"Religions"}).getByRole("link",{name:"Latter-day Saint",exact:true});
+    const lds=page.getByRole("list",{name:"Religions"}).getByRole("link",{name:"Latter Day Saints",exact:true});
     await lds.waitFor();
-    assert.equal(await lds.getAttribute("href"),"/browse/book-of-mormon");
+    assert.equal(await lds.getAttribute("href"),"/browse?tradition=latter-day-saint");
     await lds.click();
+    await page.waitForURL(base+"/browse?tradition=latter-day-saint");
+    await page.getByRole("link",{name:"Book of Mormon",exact:true}).click();
     await page.waitForURL(base+"/browse/book-of-mormon");
     const list=page.getByRole("list",{name:"Books"});
     await list.getByRole("link",{name:"1 Nephi",exact:true}).waitFor();

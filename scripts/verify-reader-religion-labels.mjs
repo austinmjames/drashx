@@ -1,0 +1,65 @@
+// Browser regression against the exact production build, anonymous public routes.
+import assert from "node:assert/strict";
+import bundled from "@sparticuz/chromium";
+import {chromium} from "playwright-core";
+const base=process.env.DRASHX_TEST_URL||"http://127.0.0.1:3219";
+const browser=await chromium.launch({executablePath:await bundled.executablePath(),args:bundled.args});
+try {
+ for(const width of [390,1280]){
+  const page=await browser.newPage({viewport:{width,height:900},hasTouch:width<768,isMobile:width<768,reducedMotion:"reduce"});
+  const errors=[];page.on("pageerror",e=>errors.push(e.message));
+  await page.goto(base+"/browse?tradition=all");
+  const religions=page.getByRole("list",{name:"Religions"});
+  await religions.getByRole("link",{name:"Latter Day Saints",exact:true}).waitFor();
+  assert.deepEqual((await religions.getByRole("link").allTextContents()).map(s=>s.trim()),["Judaism","Christianity","Islam","Latter Day Saints"]);
+  await religions.getByRole("link",{name:"Islam",exact:true}).click();
+  await page.waitForURL(base+"/browse?tradition=islam");
+  await page.getByRole("heading",{name:"Islam",exact:true}).waitFor();
+  await page.getByRole("link",{name:"Quran",exact:true}).click();
+  await page.waitForURL(base+"/browse/quran");
+  await page.getByRole("heading",{name:"Quran",exact:true}).waitFor();
+  const islamBack=width<768?page.getByRole("link",{name:"Back to Islam"}):page.getByRole("navigation",{name:"Breadcrumb"}).getByRole("link",{name:"Islam",exact:true});
+  await islamBack.click();
+  await page.waitForURL(base+"/browse?tradition=islam");
+  await page.getByRole("link",{name:"All religions",exact:true}).click();
+  await page.waitForURL(base+"/browse?tradition=all");
+  await religions.getByRole("link",{name:"Latter Day Saints",exact:true}).click();
+  await page.waitForURL(base+"/browse?tradition=latter-day-saint");
+  await page.getByRole("heading",{name:"Latter Day Saints",exact:true}).waitFor();
+  await page.getByRole("link",{name:"Book of Mormon",exact:true}).click();
+  await page.waitForURL(base+"/browse/book-of-mormon");
+  await page.getByRole("list",{name:"Books"}).getByRole("link",{name:"1 Nephi",exact:true}).waitFor();
+  const ldsBack=width<768?page.getByRole("link",{name:"Back to Latter Day Saints"}):page.getByRole("navigation",{name:"Breadcrumb"}).getByRole("link",{name:"Latter Day Saints",exact:true});
+  await ldsBack.click();
+  await page.waitForURL(base+"/browse?tradition=latter-day-saint");
+  await page.goto(base+"/read/al-baqarah/2");
+  const sticky=page.locator("[data-reader-sticky-header]");
+  await sticky.getByRole("button",{name:"Choose book: Al-Baqarah",exact:true}).click();
+  const panel=page.getByRole("dialog");
+  await panel.getByRole("heading",{name:"Quran",exact:true}).waitFor();
+  await panel.getByRole("button",{name:"Go up one level"}).click();
+  await panel.getByRole("heading",{name:"Islam",exact:true}).waitFor();
+  await panel.getByRole("button",{name:"All religions",exact:true}).click();
+  await panel.getByRole("heading",{name:"All religions",exact:true}).waitFor();
+  const labels=await panel.locator("button[data-choice]").allTextContents();
+  assert.deepEqual(labels.map(s=>s.trim()),["Judaism","Christianity","Islam","Latter Day Saints"]);
+  await panel.getByRole("button",{name:"Latter Day Saints",exact:true}).click();
+  await panel.getByRole("button",{name:"Book of Mormon",exact:true}).click();
+  await panel.getByRole("button",{name:"1 Nephi",exact:true}).click();
+  await panel.getByRole("button",{name:"Chapter 1",exact:true}).click();
+  await page.waitForURL(base+"/read/1-nephi/1");
+  await page.locator("[data-reader-sticky-header]").getByRole("button",{name:"Choose book: 1 Nephi",exact:true}).click();
+  await panel.getByRole("heading",{name:"Book of Mormon",exact:true}).waitFor();
+  await panel.getByRole("button",{name:"Go up one level"}).click();
+  await panel.getByRole("heading",{name:"Latter Day Saints",exact:true}).waitFor();
+  await panel.getByRole("button",{name:"All religions",exact:true}).click();
+  await panel.getByRole("button",{name:"Islam",exact:true}).click();
+  await panel.getByRole("button",{name:"Quran",exact:true}).click();
+  await panel.getByRole("button",{name:"Al-Baqarah",exact:true}).click();
+  await panel.getByRole("button",{name:"Chapter 2",exact:true}).click();
+  await page.waitForURL(base+"/read/al-baqarah/2");
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+  assert.deepEqual(errors,[]);
+  await page.close();console.log(width+"px Browse and sticky direct reader religion hierarchy/back/routes PASS");
+ }
+} finally {await browser.close();}

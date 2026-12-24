@@ -5,13 +5,6 @@
   const node=(tag,text,cls)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(cls)el.className=cls;return el;};
   const saved=new Map(),selected=new Set();
   let catalog=[],db,busy=false,activeBook=null,activeChapter=null;
-  const media=matchMedia("(prefers-color-scheme: dark)");
-  function theme(){
-    let value="system";
-    try{value=JSON.parse(localStorage.getItem("drashx-reader-prefs")||"null")?.theme||"system";}catch{/* no persisted preferences */}
-    document.documentElement.classList.toggle("dark",value==="dark"||(value!=="light"&&media.matches));
-  }
-  theme();media.addEventListener?.("change",theme);
   const status=text=>{get("status").textContent=text;};
   const error=text=>{get("error").textContent=text;get("error").hidden=!text;};
   const formatBytes=bytes=>bytes<1024*1024?Math.max(1,Math.ceil(bytes/1024))+" KB":(Math.ceil(bytes/(1024*1024)*10)/10).toFixed(1)+" MB";

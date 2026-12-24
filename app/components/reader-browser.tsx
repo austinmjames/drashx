@@ -4,6 +4,7 @@ import { ArrowLeft, ChevronRight, X } from "lucide-react";
 import { useEffect, useRef } from "react";
 import type { ReaderNaming } from "@/lib/reader-names";
 import { traditionPathForBook } from "@/lib/tradition-browse";
+import { expansionReligionForCollection } from "@/lib/browse-expansion-religions";
 import { categoryChain } from "@/lib/library";
 import { browserView, type BrowserLevel, type ChapterIndex } from "@/lib/reader-navigation";
 
@@ -75,7 +76,7 @@ export function ReaderBrowser({ chapters, location, position, titleId, move, sel
         <button key={option.level.slug} type="button" data-choice={option.level.slug}
           aria-current={(option.level.kind === "book" ? location?.slug === option.level.slug : "path" in option.level && option.level.path
             ? Boolean(currentTraditionPath && option.level.path.every((step, index) => step === currentTraditionPath[index]))
-            : currentCategories.includes(option.level.slug)) ? "location" : undefined}
+            : currentCategories.includes(option.level.slug) || currentCategories.some(category=>expansionReligionForCollection(category)?.id===option.level.slug)) ? "location" : undefined}
           className={`${browserChoice} flex w-full items-center justify-between gap-2 px-3 text-start`}
           onClick={() => move({ level: option.level })}>
           {option.label} <ChevronRight aria-hidden="true" className="size-4 shrink-0 rtl:rotate-180" />

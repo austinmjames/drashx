@@ -26,11 +26,11 @@ assert.deepEqual(readerPrefsFromStored({...legacy,coverage:custom})?.coverage,cu
 console.log("Reader coverage preferences: legacy compatibility, named colors, independent toggles, swap and malformed input PASS");
 // Subtle rails still communicate saved work visually in both themes.
 const css=readFileSync(new URL("../app/globals.css",import.meta.url),"utf8");
-const themes=[css.split(".dark {")[0],css.split(".dark {")[1].split("}")[0]];
+const themes=[css.split(".dark {")[0],css.split(".dark {")[1].split("}")[0],css.split(':root[data-theme="sepia"] {')[1].split("}")[0]];
 const color=(theme:string,name:string)=>{const match=theme.match(new RegExp("--"+name+": (#[0-9a-f]{6});","i"));assert(match,name);return match[1];};
 const luminance=(hex:string)=>{const rgb=hex.slice(1).match(/../g)!.map(part=>parseInt(part,16)/255).map(c=>c<=0.04045?c/12.92:((c+0.055)/1.055)**2.4);return rgb[0]*0.2126+rgb[1]*0.7152+rgb[2]*0.0722;};
 for(const theme of themes)for(const choice of COVERAGE_COLORS)for(const surface of ["bg-canvas","highlight-selection"]){
  const fg=luminance(color(theme,"coverage-"+choice)),bg=luminance(color(theme,surface));
  assert((Math.max(fg,bg)+0.05)/(Math.min(fg,bg)+0.05)>=3,choice+" on "+surface);
 }
-console.log("All muted coverage colors retain 3:1 contrast on normal and selected light/dark surfaces.");
+console.log("All muted coverage colors retain 3:1 contrast on normal and selected light/dark/sepia surfaces.");

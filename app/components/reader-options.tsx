@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Check, Columns2, Languages, Minus, Monitor, Moon, Rows2, SlidersHorizontal, Sun, Type, X } from "lucide-react";
+import { BookOpen, Check, Columns2, Languages, Minus, Monitor, Moon, Rows2, SlidersHorizontal, Sun, Type, X } from "lucide-react";
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
 import { MOBILE_HEADER_ACTION, restoreHeaderControlFocus } from "./mobile-header-actions";
@@ -15,7 +15,9 @@ import { useOverlayScroll } from "@/app/components/use-overlay-scroll";
 import {setInterlinear,useInterlinear} from "@/app/components/use-interlinear";
 import { useReaderPrefs } from "@/app/components/use-reader-prefs";
 import { COVERAGE_COLORS,COVERAGE_LABELS,chooseCoverageColor,resolveCoverageColor,type CoverageLane,type ReaderCoveragePrefs } from "@/lib/reader-coverage";
-import { FONT_STEP_LABELS, updateReaderPrefs, type FontStep } from "@/lib/reader-prefs";
+import { FONT_STEP_LABELS, updateReaderPrefs, type FontStep, type ThemePreference } from "@/lib/reader-prefs";
+
+const themeOptions: Array<[ThemePreference,string,typeof Sun]> = [ ["light","Light",Sun], ["sepia","Sepia",BookOpen], ["dark","Dark",Moon], ["system","System",Monitor] ];
 
 const control =
   "inline-flex min-h-11 items-center justify-center rounded-full border border-border-control px-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring disabled:pointer-events-none disabled:opacity-[0.45]";
@@ -246,11 +248,7 @@ function ReaderOptionsFields({ chapter, project }: { chapter: ChapterDisplayOpti
       <Choice
         label="Theme"
         value={prefs.theme}
-        options={[
-          ["light", "Light", Sun],
-          ["dark", "Dark", Moon],
-          ["system", "System", Monitor],
-        ]}
+        options={themeOptions}
         onChange={(theme) => updateReaderPrefs({ theme })}
       />
     </div>
@@ -268,7 +266,7 @@ function SectionReaderOptionsFields({section}:{section:SectionDisplayOptions}) {
       onChange={checked=>updateReaderPrefs(checked?{originalFontStep:originalStep}:{fontStep:originalStep,originalFontStep:null})}/>}
     {section.hasTranslation&&(!both||prefs.originalFontStep!=null)&&<StepControl label="Translation size" step={prefs.fontStep}
       onChange={fontStep=>updateReaderPrefs({fontStep})}/>}
-    <Choice label="Theme" value={prefs.theme} options={[["light","Light",Sun],["dark","Dark",Moon],["system","System",Monitor]]}
+    <Choice label="Theme" value={prefs.theme} options={themeOptions}
       onChange={theme=>updateReaderPrefs({theme})}/>
   </div>;
 }
