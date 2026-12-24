@@ -1,7 +1,7 @@
 "use client";
 
-import { Check, Dice5, Glasses, Palette, RotateCcw, Scissors, Smile, UserRound, X } from "lucide-react";
-import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
+import { Check, ChevronLeft, ChevronRight, Dice5, Glasses, Palette, RotateCcw, Scissors, Smile, UserRound, X } from "lucide-react";
+import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { useActionConfirmation } from "@/app/components/action-confirmation";
 import { accountButtonClass,accountSecondaryButtonClass } from "@/app/components/account-fields";
 import { CustomAvatarArt } from "@/app/components/custom-avatar-art";
@@ -34,6 +34,55 @@ function ColorChip({recipe:r,field}:{recipe:CustomAvatarRecipe;field:CustomAvata
   data-lipstick-color={hasAvatarDetails(r)?r.lipstickColor:undefined} data-shirt-color={r.shirtColor} data-shirt-secondary-color={hasAvatarStudio(r)?r.shirtSecondaryColor:undefined} data-headwear-color={r.headwearColor} data-jewelry-color={r.jewelryColor}
   className="dx-profile-avatar dx-custom-avatar inline-flex size-8 items-center justify-center rounded-full border border-border-control"
   style={{background:field==="hairColor"&&r.hairColor.startsWith("black-")?"linear-gradient(135deg,var(--portrait-hair) 0 50%,var(--portrait-hair-accent) 50% 100%)":`var(${token})`}}/>;
+}
+/** Scroll controls navigate the visible options, never change the selected recipe. */
+function AvatarOptionRow({id,label,children,description}:{id:string;label:string;children:ReactNode;description?:ReactNode}){
+ const row=useRef<HTMLDivElement>(null);
+ const [edges,setEdges]=useState({previous:false,next:false});
+ const measure=useCallback(()=>{
+  const el=row.current;
+  if(!el)return;
+  const first=el.firstElementChild,last=el.lastElementChild;
+  if(!first||!last)return;
+  const bounds=el.getBoundingClientRect(),start=first.getBoundingClientRect(),end=last.getBoundingClientRect();
+  const rtl=getComputedStyle(el).direction==="rtl";
+  const previous=rtl?start.right>bounds.right+2:start.left<bounds.left-2;
+  const next=rtl?end.left<bounds.left-2:end.right>bounds.right+2;
+  setEdges(old=>old.previous===previous&&old.next===next?old:{previous,next});
+ },[]);
+ useEffect(()=>{
+  const el=row.current;
+  if(!el)return;
+  const observer=new ResizeObserver(measure);
+  observer.observe(el);
+  Array.from(el.children).forEach(child=>observer.observe(child));
+  return()=>observer.disconnect();
+ },[children,measure]);
+ function move(forward:boolean){
+  const el=row.current;
+  if(!el||!(forward?edges.next:edges.previous))return;
+  const rtl=getComputedStyle(el).direction==="rtl";
+  el.scrollBy({left:(forward!==rtl?1:-1)*Math.max(96,el.clientWidth-24),behavior:"auto"});
+ }
+ return <div className="grid min-w-0 gap-1">
+  <div className="flex min-w-0 items-center justify-between gap-1">
+   <h3 id={id+"-label"} className="text-sm font-medium">{label}</h3>
+   {(edges.previous||edges.next)&&<div className="flex shrink-0 items-center">
+    <button type="button" aria-label={"Previous "+label+" options"} title={"Previous "+label+" options"} aria-controls={id} aria-disabled={!edges.previous} onClick={()=>move(false)} className="grid size-11 place-items-center rounded-full text-fg-secondary hover:bg-md-surface-high aria-disabled:opacity-40 aria-disabled:hover:bg-transparent focus-visible:outline-2 focus-visible:outline-focus-ring"><ChevronLeft aria-hidden="true" className="size-5 rtl:-scale-x-100"/></button>
+    <button type="button" aria-label={"Next "+label+" options"} title={"Next "+label+" options"} aria-controls={id} aria-disabled={!edges.next} onClick={()=>move(true)} className="grid size-11 place-items-center rounded-full text-fg-secondary hover:bg-md-surface-high aria-disabled:opacity-40 aria-disabled:hover:bg-transparent focus-visible:outline-2 focus-visible:outline-focus-ring"><ChevronRight aria-hidden="true" className="size-5 rtl:-scale-x-100"/></button>
+   </div>}
+  </div>
+  {description}
+  <div ref={row} id={id} role="group" aria-labelledby={id+"-label"} onScroll={measure} className="dx-scroll flex min-w-0 snap-x snap-proximity gap-2 overflow-x-auto pb-1">{children}</div>
+ </div>;
+}
+function AvatarOptionTile({field,value,choice,active,saving,onSelect}:{field:CustomAvatarKey;value:string;choice:CustomAvatarRecipe;active:boolean;saving:boolean;onSelect:()=>void}){
+ return <button type="button" aria-pressed={active} disabled={saving} onClick={onSelect}
+  className="relative inline-flex min-h-11 w-24 shrink-0 snap-start flex-col items-center justify-center gap-1 rounded-xl border border-border-subtle p-2 text-center text-xs leading-tight text-fg-secondary aria-pressed:border-md-primary aria-pressed:bg-md-secondary-container aria-pressed:text-fg-primary focus-visible:-outline-offset-2 focus-visible:outline-2 focus-visible:outline-focus-ring">
+  {colorTokens[field]?<ColorChip recipe={choice} field={field}/>:<CustomAvatarArt recipe={choice} className="size-12"/>}
+  <span className="wrap-anywhere">{field==="badge"?(value==="name-badge"?"On":"Off"):customAvatarLabel(value,field)}</span>
+  {active&&<span className="absolute end-1 top-1 grid size-4 place-items-center rounded-full bg-md-primary text-md-on-primary"><Check className="size-3" aria-hidden="true"/></span>}
+ </button>;
 }
 export function CustomAvatarBuilder({initial,onApply,onDismiss,saving=false,error="",expanded=false,slots=false,studio=false,registration=false}:{initial:CustomAvatarRecipe;onApply:(recipe:CustomAvatarRecipe)=>void|Promise<void>;onDismiss:()=>void;saving?:boolean;error?:string;expanded?:boolean;slots?:boolean;studio?:boolean;registration?:boolean}){
  studio=studio&&!registration;
@@ -82,22 +131,17 @@ export function CustomAvatarBuilder({initial,onApply,onDismiss,saving=false,erro
    <div ref={panel} data-avatar-options-scroll className="dx-scroll min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-contain px-3 py-3 sm:px-4 [@media(max-height:360px)]:min-h-36 [@media(max-height:650px)]:py-2">
     {categories.map(group=><section key={group.key} hidden={group.key!==category} role="tabpanel" id={`${id}-${group.key}-panel`} aria-labelledby={`${id}-${group.key}-tab`} className={group.key===category?"grid min-w-0 gap-3":undefined}>
      {group.key===category&&group.fields.filter(([field])=>field in options&&(!slots||field!=="accessory")&&relevant(field,recipe)).map(([field,label])=><div key={field} className="grid min-w-0 gap-1">
-      <h3 id={`${id}-${field}-label`} className="text-sm font-medium">{field==="mouth"&&expanded?"Lip fullness":label}</h3>
+      <AvatarOptionRow id={`${id}-${field}`} label={field==="mouth"&&expanded?"Lip fullness":label} description={<>
       {field==="shirt"&&expanded&&<p className="text-xs text-fg-secondary">Clothes are styling choices, never inferred from your religion. Unspecified shows every style.</p>}
       {field==="expression"&&<p className="text-xs text-fg-secondary">An expression changes the overall look; your feature choices stay saved.</p>}
       {field==="neckwear"&&slots&&(!avatarNeckwearAllowed(recipe,"necktie")||!avatarNeckwearAllowed(recipe,"bow-tie"))&&<p className="text-xs text-fg-secondary">This garment covers the neck. Incompatible choices are hidden until you select a different garment.</p>}
       {field==="headwear"&&<p className="text-xs text-fg-secondary">Choose headwear for the selected appearance. Unspecified shows every style.</p>}
-      <div role="group" aria-labelledby={`${id}-${field}-label`} className="dx-scroll flex min-w-0 gap-2 overflow-x-auto pb-1">
+      </>}>
        {(slots&&field==="freckles"?freckleAmounts:options[field]??[]).filter(value=>avatarOptionAllowed(field,value,recipe.presentation)).filter(value=>!studio||field!=="expression"||["smile","straight-face","smirk","open-smile",avatarOptionValue(recipe,"expression")].includes(value)).filter(value=>!slots||field!=="neckwear"||avatarNeckwearAllowed(recipe,value)).filter(value=>!expanded||field!=="mouth"||["neutral","full","thin"].includes(value)).filter(value=>expanded||((legacyAvatarOptions as Partial<Record<CustomAvatarKey,readonly string[]>>)[field]?.includes(value))).map(value=>{
         const choice=sanitizeCustomAvatar(slots&&field==="freckles"?withFreckleAmount(recipe,value):expanded&&field==="mouth"?withAvatarLipFullness(recipe,value as "neutral"|"full"|"thin"):{...recipe,[field]:value} as CustomAvatarRecipe),active=(slots&&field==="freckles"?freckleAmount(avatarOptionValue(recipe,field)??"none"):expanded&&field==="mouth"?lipFullness(recipe.mouth):avatarOptionValue(recipe,field))===value;
-        return <button key={value} type="button" aria-pressed={active} disabled={saving} onClick={()=>setRecipe(choice)}
-         className="relative inline-flex min-h-11 w-24 shrink-0 flex-col items-center justify-center gap-1 rounded-xl border border-border-subtle p-2 text-center text-xs leading-tight text-fg-secondary aria-pressed:border-md-primary aria-pressed:bg-md-secondary-container aria-pressed:text-fg-primary focus-visible:outline-2 focus-visible:outline-focus-ring">
-          {colorTokens[field]?<ColorChip recipe={choice} field={field}/>:<CustomAvatarArt recipe={choice} className="size-12"/>}
-          <span className="wrap-anywhere">{field==="badge"?(value==="name-badge"?"On":"Off"):customAvatarLabel(value,field)}</span>
-          {active&&<span className="absolute end-1 top-1 grid size-4 place-items-center rounded-full bg-md-primary text-md-on-primary"><Check className="size-3" aria-hidden="true"/></span>}
-        </button>;
+        return <AvatarOptionTile key={value} field={field} value={value} choice={choice} active={active} saving={saving} onSelect={()=>setRecipe(choice)}/>;
        })}
-      </div>
+      </AvatarOptionRow>
       {slots&&field==="freckles"&&avatarOptionValue(recipe,field)!=="none"&&<>
        {freckleAmount(avatarOptionValue(recipe,field)??"none")===undefined&&<p className="text-xs text-fg-secondary">Your earlier freckles stay unchanged until you choose an amount or intensity.</p>}
        <h4 id={`${id}-freckle-intensity`} className="text-sm font-medium">Freckle intensity</h4>
