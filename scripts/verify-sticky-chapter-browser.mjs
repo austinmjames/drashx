@@ -5,7 +5,7 @@ import bundled from "@sparticuz/chromium";
 const base=process.env.DRASHX_TEST_URL??"http://127.0.0.1:4397";
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH??await bundled.executablePath(),args:bundled.args,headless:true});
 try {
-  for (const width of [320,390,768,1280]) {
+  for (const width of [320,390,768,1280,1920]) {
     const page=await browser.newPage({viewport:{width,height:850},hasTouch:width<768,isMobile:width<768,reducedMotion:"reduce",colorScheme:width===390?"dark":"light"});
     await page.goto(base+"/read/genesis/1");
     const first=page.locator('[data-reader-sticky-header][data-reader-header-key="genesis:1"]');
@@ -18,20 +18,33 @@ try {
     await page.waitForFunction(()=>Boolean(getComputedStyle(document.documentElement).getPropertyValue("--site-header-height")));
     assert.equal(await page.locator('header[data-workspace-route="true"] [data-site-only-navigation]:visible').count(),0);
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
-    const book=first.getByRole("button",{name:"Choose book: Genesis"});
-    const chapter=first.getByRole("button",{name:"Choose chapter: 1"});
-    for(const control of [book,chapter,first.getByRole("button",{name:"Reader options",exact:true})]){
+    const chapter=first.getByRole("button",{name:"Choose book and chapter: Genesis 1",exact:true});
+    assert.equal(await first.getByRole("button",{name:/Choose (book|chapter):/}).count(),0);
+    for(const control of [chapter,first.getByRole("button",{name:"Reader options",exact:true})]){
       const box=await control.boundingBox();assert(box&&box.width>=44&&box.height>=44,JSON.stringify(box));
     }
-    await book.click();
-    let dialog=page.getByRole("dialog",{name:"Torah",exact:true});
+    await chapter.click();
+    let dialog=page.getByRole("dialog",{name:"Genesis",exact:true});
+    await dialog.waitFor();
+    assert.equal(await dialog.getByRole("button",{name:"Chapter 1",exact:true}).getAttribute("aria-current"),"location");
+    assert.equal(await dialog.getByRole("button",{name:"All religions",exact:true}).count(),0);
+    await dialog.getByRole("button",{name:"Go up one level"}).click();
+    dialog=page.getByRole("dialog",{name:"Torah",exact:true});
     await dialog.waitFor();
     await dialog.getByRole("button",{name:"Exodus",exact:true}).waitFor();
     await dialog.getByRole("button",{name:"Go up one level"}).click();
     dialog=page.getByRole("dialog",{name:"Hebrew Bible",exact:true});
     await dialog.waitFor();
+    await dialog.getByRole("button",{name:"Go up one level"}).click();
+    dialog=page.getByRole("dialog",{name:"Judaism",exact:true});
+    await dialog.getByRole("button",{name:"Go up one level"}).click();
+    dialog=page.getByRole("dialog",{name:"All religions",exact:true});
+    await dialog.waitFor();
+    assert.deepEqual((await dialog.locator("[data-choice]").allTextContents()).map(s=>s.trim()),["Judaism","Christianity","Islam","Latter Day Saints"]);
+    assert.equal(await dialog.getByRole("button",{name:"Go up one level"}).count(),0);
     await page.keyboard.press("Escape");
     await dialog.waitFor({state:"hidden"});
+    assert(await chapter.evaluate(node=>node===document.activeElement));
     await chapter.click();
     dialog=page.getByRole("dialog",{name:"Genesis",exact:true});
     await dialog.waitFor();
@@ -76,7 +89,9 @@ try {
     await page.waitForURL("**/read/genesis/1");
     // RTL chrome and pointed Hebrew text remain inside viewport.
     await page.evaluate(()=>{document.documentElement.dir="rtl";});
-    await first.getByRole("button",{name:"Choose book: Genesis"}).click();
+    await chapter.click();
+    const rtl=page.getByRole("dialog",{name:"Genesis",exact:true});
+    await rtl.getByRole("button",{name:"Go up one level"}).click();
     await page.getByRole("dialog",{name:"Torah",exact:true}).waitFor();
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     await page.keyboard.press("Escape");
@@ -89,7 +104,8 @@ try {
     if(width===390){
       await page.goto(base+"/read/1-nephi/1");
       const lds=page.locator('[data-reader-sticky-header][data-reader-header-key="1-nephi:1"]');
-      await lds.getByRole("button",{name:"Choose book: 1 Nephi"}).click();
+      await lds.getByRole("button",{name:"Choose book and chapter: 1 Nephi 1"}).click();
+      await page.getByRole("dialog",{name:"1 Nephi",exact:true}).getByRole("button",{name:"Go up one level"}).click();
       const books=page.getByRole("dialog",{name:"Book of Mormon",exact:true});
       await books.getByRole("button",{name:"2 Nephi",exact:true}).waitFor();
       await page.keyboard.press("Escape");

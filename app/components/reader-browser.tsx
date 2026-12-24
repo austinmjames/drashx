@@ -43,7 +43,7 @@ export function ReaderBrowser({ chapters, location, position, titleId, move, sel
     <div ref={root}>
       <div className="sticky -top-2 z-10 mb-1 bg-md-dialog py-1">
         <div className="flex items-center gap-1">
-          {view.parent?.kind !== "library" && view.parent && (
+          {view.parent && (
             <button type="button" title="Go up one level" aria-label="Go up one level"
               className={`${browserChoice} grid min-w-11 place-items-center`}
               onClick={() => {
@@ -59,9 +59,6 @@ export function ReaderBrowser({ chapters, location, position, titleId, move, sel
             <X aria-hidden="true" className="size-4" />
           </button>
         </div>
-        {position.level.kind !== "library" && <button type="button"
-          className={`${browserChoice} mx-2 px-2 text-md-primary`}
-          onClick={() => move({level: {kind: "library"}, returnTo: view.scope ?? undefined})}>All religions</button>}
       </div>
       {position.level.kind === "book" ? (
         <div className="grid grid-cols-[repeat(auto-fill,minmax(44px,1fr))] gap-1" aria-label="Chapters">

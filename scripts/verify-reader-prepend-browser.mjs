@@ -177,7 +177,7 @@ for(const width of [390,1280]){
   await previous.waitFor();await p.locator('[data-reader-loading="prev"]').waitFor({state:"hidden"});
   await p.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
 
-  await sticky(second).waitFor({timeout:5000});assert.equal(await sticky(second).getByRole("button",{name:`Choose chapter: ${label2}`,exact:true}).count(),1);
+  await sticky(second).waitFor({timeout:5000});assert.equal(await sticky(second).getByRole("button",{name:new RegExp(`^Choose book and chapter: .+ ${label2}$`)}).count(),1);
   await p.waitForURL(`**${root}${path}`);
   const after=await opened.locator("[data-reader-chapter-intro]").boundingBox();
   assert(before&&after&&Math.abs(before.y-after.y)<=2,JSON.stringify({width,second,before,after}));
@@ -187,8 +187,8 @@ for(const width of [390,1280]){
   const place=async(gap)=>heading.evaluate(async(el,gap)=>{const h=document.querySelector("[data-reader-sticky-header]");window.scrollBy({top:el.getBoundingClientRect().top-h.getBoundingClientRect().bottom-gap,behavior:"instant"});await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));},gap);
   const originalGap=await heading.evaluate(el=>el.getBoundingClientRect().top-document.querySelector("[data-reader-sticky-header]").getBoundingClientRect().bottom);
   if(originalGap>16){await place(originalGap-8);await sticky(second).waitFor();assert.equal(new URL(p.url()).pathname,root+path);}
-  await place(Math.max(96,originalGap+64));await sticky(first).waitFor();await sticky(first).getByRole("button",{name:`Choose chapter: ${label1}`,exact:true}).waitFor();
-  await place(-8);await sticky(second).waitFor();await sticky(second).getByRole("button",{name:`Choose chapter: ${label2}`,exact:true}).waitFor();
+  await place(Math.max(96,originalGap+64));await sticky(first).waitFor();await sticky(first).getByRole("button",{name:new RegExp(`^Choose book and chapter: .+ ${label1}$`)}).waitFor();
+  await place(-8);await sticky(second).waitFor();await sticky(second).getByRole("button",{name:new RegExp(`^Choose book and chapter: .+ ${label2}$`)}).waitFor();
   assert.equal(await p.locator("[data-reader-sticky-header]").count(),1);assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   console.log(width,first,"→",second,"signed direct route, automatic prepend, both crossing directions, numbering and unchanged cookie PASS");
   await p.goto(base+root+path+"?resume=5");await sticky(second).waitFor();

@@ -255,7 +255,7 @@ if(process.argv.includes("--project-resume")){
 }else if(process.argv.includes("--sticky-reader")){
   // Signed-in refresh regression: even before the independently streamed rail
   // mounts, the current route (from middleware) must suppress retired chrome.
-  for(const width of [320,390,768,1280]){
+  for(const width of [320,390,768,1280,1920]){
     const c=await browser.newContext({viewport:{width,height:850},isMobile:width<768,hasTouch:width<768,reducedMotion:"reduce",serviceWorkers:"block"});
     await c.addCookies([{name:"sb-127-auth-token",value:session(jewish),url:base}]);
     await c.addInitScript(()=>{
@@ -271,14 +271,23 @@ if(process.argv.includes("--project-resume")){
     await page.waitForFunction(()=>document.querySelector("[data-project-navigation]"));
     assert.equal(await page.evaluate(()=>window.retiredHeaderFrames),0,"retired top nav never appears");
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-    const book=sticky.getByRole("button",{name:/Choose book:/});await book.click();
+    const book=sticky.getByRole("button",{name:/Choose book and chapter:/});await book.click();
     const picker=page.locator('[role="dialog"],dialog[open]').filter({has:page.getByRole("button",{name:"Close book browser"})});
-    await picker.waitFor();await page.keyboard.press("Escape");await picker.waitFor({state:"hidden"});
+    await picker.waitFor();await picker.getByRole("heading",{name:"Yoel",exact:true}).waitFor();
+    assert.equal(await picker.getByRole("button",{name:"Chapter 1",exact:true}).getAttribute("aria-current"),"location");
+    for(const heading of ["Nevi'im","Tanakh","Judaism","All religions"]){
+      assert.equal(await picker.getByRole("button",{name:"All religions",exact:true}).count(),0);
+      await picker.getByRole("button",{name:"Go up one level"}).click();
+      await picker.getByRole("heading",{name:heading,exact:true}).waitFor();
+    }
+    assert.equal(await picker.getByRole("button",{name:"Go up one level"}).count(),0);
+    await page.keyboard.press("Escape");await picker.waitFor({state:"hidden"});
+    assert(await book.evaluate(node=>node===document.activeElement));
     assert.equal(await page.getByRole("button",{name:"Page options",exact:true}).count(),0);
     await sticky.getByRole("button",{name:"Reader options",exact:true}).click();
     const options=page.getByRole("dialog",{name:"Reader options",exact:true});await options.waitFor();
     await page.keyboard.press("Escape");await options.waitFor({state:"hidden"});
-    await sticky.getByRole("button",{name:"Choose chapter: 1"}).click();
+    await sticky.getByRole("button",{name:/^Choose book and chapter: .+ 1$/}).click();
     await page.getByRole("button",{name:"Chapter 2",exact:true}).click();
     await page.waitForURL("**/projects/search-fixture/commentary/joel/2");
     await page.locator('[data-reader-sticky-header][data-reader-header-key="joel:2"]:visible').waitFor();
@@ -289,13 +298,13 @@ if(process.argv.includes("--project-resume")){
       numbering="english";
       await page.goto(base+"/projects/search-fixture/commentary/joel/2");
       const active=page.locator('[data-reader-sticky-header][data-reader-active="true"]:visible');
-      await active.getByRole("button",{name:"Choose chapter: 2"}).waitFor();
-      await active.getByRole("button",{name:"Choose chapter: 2"}).click();
+      await active.getByRole("button",{name:/^Choose book and chapter: .+ 2$/}).waitFor();
+      await active.getByRole("button",{name:/^Choose book and chapter: .+ 2$/}).click();
       const dialog=page.getByRole("dialog",{name:"Yoel",exact:true});await dialog.waitFor();
       assert.equal(await dialog.getByRole("button",{name:"Chapter 4",exact:true}).count(),0);
       await dialog.getByRole("button",{name:"Chapter 3",exact:true}).click();
       await page.waitForURL(url=>url.pathname.endsWith("/joel/4"));
-      await page.locator('[data-reader-sticky-header][data-reader-header-key="joel:4"]:visible').getByRole("button",{name:"Choose chapter: 3"}).waitFor();
+      await page.locator('[data-reader-sticky-header][data-reader-header-key="joel:4"]:visible').getByRole("button",{name:/^Choose book and chapter: .+ 3$/}).waitFor();
       numbering=undefined;
     }
     console.log(width,"signed-in sticky chapter options, project navigation and zero retired refresh frames PASS");
@@ -525,7 +534,7 @@ if(process.argv.includes("--project-resume")){
   await p.goto(base+"/projects/search-fixture/commentary/genesis/1");await names();
   if(process.env.DRASHX_NAV_SHOTS&&[390,430,1280].includes(width)){await p.getByRole("heading",{name:/Bereishit 1/}).first().waitFor();await p.screenshot({path:process.env.DRASHX_NAV_SHOTS+`/project-context-${width}.png`});await p.getByRole("button",{name:"Project menu, current: Search fixture",exact:true}).filter({visible:true}).click();await p.getByRole("dialog",{name:"Projects",exact:true}).waitFor();await p.screenshot({path:process.env.DRASHX_NAV_SHOTS+`/project-menu-${width}.png`});await p.keyboard.press("Escape");await p.getByRole("dialog",{name:"Projects",exact:true}).waitFor({state:"hidden"});}
   if(width<768){const sticky=p.locator("[data-reader-sticky-header]");await sticky.waitFor();assert.equal(await p.getByRole("button",{name:"Page options",exact:true}).count(),0);assert.equal(await p.locator("[data-mobile-header-direct]:visible").count(),0);const field=await p.locator("[data-search-field]").boundingBox();assert(field&&field.width>=width-130,JSON.stringify(field));
-   const book=sticky.getByRole("button",{name:/Choose book:/});await book.click();const library=p.locator("dialog[open]").filter({has:p.getByRole("button",{name:"Close book browser"})});await library.waitFor();await p.keyboard.press("Escape");await library.waitFor({state:"hidden"});
+   const book=sticky.getByRole("button",{name:/Choose book and chapter:/});await book.click();const library=p.locator("dialog[open]").filter({has:p.getByRole("button",{name:"Close book browser"})});await library.waitFor();await p.keyboard.press("Escape");await library.waitFor({state:"hidden"});
    await sticky.getByRole("button",{name:"Reader options",exact:true}).click();const options=p.getByRole("dialog",{name:"Reader options"});await options.waitFor();await p.keyboard.press("Escape");await options.waitFor({state:"hidden"});
    const input=p.getByRole("combobox",{name:"Search DrashX"});await input.focus();await p.getByRole("button",{name:"Search type: All"}).waitFor();await input.fill("Matthew 1");await input.press("Enter");await p.waitForURL(/\/commentary\/matthew\/1/);await names();
   }
