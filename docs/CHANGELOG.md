@@ -5,7 +5,7 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 ## December 24, 2026
 
 ### Local candidate, awaiting review
-Branch `claude/keen-planck-6cfb80`. No pull request yet, and nothing here is applied to the hosted database.
+Branch `claude/keen-planck-6cfb80`. Pull request #589, open. Nothing here is applied to the hosted database.
 
 - Compared all 137 rows of the Components Library sheet with the code, with a short list of what to share next. See `docs/COMPONENT-CROSSWALK.md`. (#496)
 - Added an Admin page for site administrators, reached from Settings, with open and closed message reports. The database decides who is an administrator, and nobody is until the owner adds an account. See `docs/qa/direct-messages.md`. (#272)
