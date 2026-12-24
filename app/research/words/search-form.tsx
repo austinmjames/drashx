@@ -1,11 +1,10 @@
+import { inputClass as input, fieldClass as field } from "@/app/components/form-field";
 import Form from "next/form";
 import { ChevronDown } from "lucide-react";
 import { actionButtonClass } from "@/app/components/action-button";
 import { FormSelectMenu } from "@/app/components/select-menu";
 import { WORD_FILTERS, WORD_LANGUAGES, WORD_MATCHES, wordFilterLabel, wordFilterValues, type WordQuery } from "@/lib/word-search";
 
-const input = "min-h-11 w-full min-w-0 rounded-lg border border-border-control bg-surface px-3 py-2 text-base text-fg-primary focus-visible:outline-2 focus-visible:outline-focus-ring";
-const field = "grid min-w-0 content-start gap-1 text-sm font-medium";
 export function WordSearchForm({ query, books, open }: { query: WordQuery; books: { value: string; label: string }[]; open: boolean }) {
   const values = wordFilterValues(query.language);
   return <Form action="/research/words" role="search" aria-label="Word search" className="grid min-w-0 gap-3">

@@ -1,3 +1,4 @@
+import { PageLoading } from "@/app/components/page-loading";
 import {Suspense} from "react";
 import Link from "next/link";
 import {notFound} from "next/navigation";
@@ -13,4 +14,4 @@ async function Content({params}:{params:Promise<{slug:string}>}){
  {r.error?<p role="status">Share management is currently unavailable.</p>:shares.length===0?<p>No share requests yet.</p>:<ul className="grid gap-2">{shares.map(s=>s.sourceId&&<li key={s.id} className="rounded-xl bg-md-surface-container p-3"><Link className="block min-h-11" href={linkShareReviewPath(slug,s.kind,s.sourceId)}><span className="block font-medium wrap-anywhere">{s.title}</span><span className="text-sm text-fg-secondary">{s.reference} · {s.state}</span></Link></li>)}</ul>}
  </main>;
 }
-export default function Page(props:Parameters<typeof Content>[0]){return <Suspense fallback={<p aria-busy="true">Loading links…</p>}><Content {...props}/></Suspense>;}
+export default function Page(props:Parameters<typeof Content>[0]){return <Suspense fallback={<PageLoading title="Project share links" shape="list" back />}><Content {...props}/></Suspense>;}

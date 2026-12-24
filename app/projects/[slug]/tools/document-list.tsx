@@ -1,4 +1,5 @@
 "use client";
+import { inputClass as input, fieldClass } from "@/app/components/form-field";
 import { Copy, Pencil, Trash2 } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
 import { useActionConfirmation } from "@/app/components/action-confirmation";
@@ -19,8 +20,6 @@ type Kind = "sources" | "glossary" | "style_guide";
 type Entry = CitationRecord | GlossaryEntry | StyleGuideEntry;
 type Values = Record<string, string>;
 type Field = { key: string; label: string; help?: string; max: number; long?: boolean; required?: boolean; type?: "url" | "date"; numeric?: boolean };
-const input = "min-h-11 w-full min-w-0 rounded-lg border border-border-control bg-surface px-3 py-2 text-base font-normal text-fg-primary focus-visible:outline-2 focus-visible:outline-focus-ring";
-const fieldClass = "grid min-w-0 content-start gap-1 text-sm font-medium";
 
 const KINDS = [{ value: "book", label: "Book" }, { value: "article", label: "Article" }, { value: "web", label: "Web page" }] as const;
 const text = CITATION_LIMITS.text;

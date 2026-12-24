@@ -1,3 +1,4 @@
+import { PageLoading } from "@/app/components/page-loading";
 import {PendingSubmitButton} from "@/app/components/pending-submit-button";
 import {IdentityCardTrigger} from "@/app/components/identity-card-provider";
 import {memberNames} from "@/lib/collaboration-identity";
@@ -38,7 +39,7 @@ function isActivityRow(value:unknown,project:string,projectId:number):value is A
 }
 function withoutCursor(query:ReviewQuery,mode:ReviewQuery["mode"]):ReviewQuery{return {mode,project:query.project};}
 export default function ReviewPage({searchParams}:{searchParams:Promise<Record<string,unknown>>}){
- return <Suspense fallback={<main className="mx-auto w-full max-w-3xl px-4 py-6" aria-busy="true"><h1 className="text-xl font-semibold">Review</h1><div className="mt-4 h-16 animate-pulse rounded-xl bg-surface-elevated"/></main>}><ReviewBody searchParams={searchParams}/></Suspense>;
+ return <Suspense fallback={<PageLoading title="Review" shape="list" />}><ReviewBody searchParams={searchParams}/></Suspense>;
 }
 async function ReviewBody({searchParams}:{searchParams:Promise<Record<string,unknown>>}){
  const [params,{supabase,user},projects,resume]=await Promise.all([searchParams,currentUser(),currentReaderProjects(),currentProjectResume()]);if(!supabase||!user)redirect("/login?next=%2Freview");

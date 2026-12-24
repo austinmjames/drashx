@@ -1,4 +1,5 @@
 "use client";
+import { fieldClass as field } from "@/app/components/form-field";
 import { usePathname, useRouter } from "next/navigation";
 import { useTransition } from "react";
 import { SelectMenu } from "@/app/components/select-menu";
@@ -9,7 +10,6 @@ export function PassagePicker({ books, book, chapter, verse, verses }: { books: 
   const router = useRouter(), path = usePathname(), [pending, start] = useTransition();
   const go = (query: Record<string, string>) => start(() => router.replace(`${path}?${new URLSearchParams(query)}`, { scroll: false }));
   const count = books.find(item => item.slug === book)?.chapters ?? 1;
-  const field = "grid min-w-0 content-start gap-1 text-sm font-medium";
   return <div role="group" aria-label="Choose a passage" aria-busy={pending} className="grid min-w-0 grid-cols-2 gap-3 sm:grid-cols-4">
     <div className={`${field} col-span-2`}><span>Book</span>
       <SelectMenu fullWidth label="Book" value={book} disabled={pending} options={books.map(item => ({ value: item.slug, label: item.title }))} onChange={value => go({ book: value })} /></div>

@@ -1,4 +1,5 @@
 "use client";
+import { inputClass as input } from "@/app/components/form-field";
 import { Pencil, Trash2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useActionConfirmation } from "@/app/components/action-confirmation";
@@ -9,7 +10,6 @@ import { StatusNotice } from "@/app/components/status-notice";
 import type { OutlineEntry, ProjectDocument } from "@/lib/project-tools";
 import { saveDocument } from "./actions";
 
-const input = "min-h-11 w-full min-w-0 rounded-lg border border-border-control bg-surface px-3 py-2 text-base text-fg-primary focus-visible:outline-2 focus-visible:outline-focus-ring";
 
 export function OutlineTool({ project, initial }: { project: number; initial: ProjectDocument<OutlineEntry> }) {
   const [saved, setSaved] = useState({ body: initial.body, revision: initial.revision }), [draft, setDraft] = useState(initial.body);

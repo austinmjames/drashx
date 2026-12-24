@@ -1,3 +1,4 @@
+import { PageLoading } from "@/app/components/page-loading";
 import {Suspense} from "react";
 import Link from "next/link";
 import {notFound} from "next/navigation";
@@ -44,4 +45,4 @@ async function Content({params,searchParams}:Props){
  <PendingSubmitButton className={accountButtonClass+" justify-self-start"} pendingLabel="Submitting…">{state.canOwner?"Publish reviewed copy":"Request owner approval"}</PendingSubmitButton></form></section>}
  </main>;
 }
-export default function Page(props:Props){return <Suspense fallback={<main className="p-4" aria-busy="true">Loading publication…</main>}><Content {...props}/></Suspense>;}
+export default function Page(props:Props){return <Suspense fallback={<PageLoading title="Publication" shape="list" back />}><Content {...props}/></Suspense>;}

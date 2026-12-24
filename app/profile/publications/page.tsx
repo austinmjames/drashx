@@ -1,3 +1,4 @@
+import { PageLoading } from "@/app/components/page-loading";
 import {PrivateContributionTotals} from "@/app/components/profile-portfolio";
 import {decodeContributionTotals,decodePortfolioState} from "@/lib/profile-portfolio";
 import {PortfolioPanel} from "./portfolio-panel";
@@ -29,4 +30,4 @@ async function Content({searchParams}:Props){
  {result.error?<p role="status">Publication management is currently unavailable.</p>:works.length===0?<p>No publications yet.</p>:<ul className="grid gap-2">{works.map(work=><li key={work.id} className="grid gap-2 rounded-xl bg-md-surface-container p-3"><p className="font-medium wrap-anywhere">{work.title}</p><p className="text-sm text-fg-secondary">{work.reference} · {work.state}</p>{work.visible&&<Link href={publicWorkPath(work.id)} className="text-md-primary underline">View public copy</Link>}{work.state!=="withdrawn"&&<form action={withdrawOwnWork}><input type="hidden" name="id" value={work.id}/><input type="hidden" name="revision" value={work.revision}/><PendingSubmitButton className={accountSecondaryButtonClass} pendingLabel="Withdrawing…">Withdraw</PendingSubmitButton></form>}</li>)}</ul>}
  </main>;
 }
-export default function Page(props:Props){return <Suspense fallback={<p aria-busy="true">Loading publications…</p>}><Content {...props}/></Suspense>;}
+export default function Page(props:Props){return <Suspense fallback={<PageLoading title="My published works" shape="list" back />}><Content {...props}/></Suspense>;}

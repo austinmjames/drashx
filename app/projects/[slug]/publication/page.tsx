@@ -1,3 +1,4 @@
+import { PageLoading } from "@/app/components/page-loading";
 import {Suspense} from "react";
 import Link from "next/link";
 import {publicationContext} from "./context";
@@ -19,4 +20,4 @@ async function Content({params,searchParams}:{params:Promise<{slug:string}>;sear
  {result.error?<p role="status">Publication management is currently unavailable.</p>:works.length===0?<p>No publication requests yet.</p>:<ul className="grid gap-2">{works.map(work=>work.kind&&work.sourceId?<li key={work.id} className="grid gap-2 rounded-xl bg-md-surface-container p-3"><Link href={workReviewPath(slug,work.kind,work.sourceId)} className="block rounded-xl"><span className="block font-medium wrap-anywhere">{work.title}</span><span className="text-sm text-fg-secondary">{work.reference} · {work.state}</span></Link>{work.state!=="withdrawn"&&<form action={withdrawProjectWork.bind(null,slug)}><input type="hidden" name="id" value={work.id}/><input type="hidden" name="revision" value={work.revision}/><PendingSubmitButton className={accountSecondaryButtonClass} pendingLabel="Withdrawing…">Withdraw</PendingSubmitButton></form>}</li>:null)}</ul>}
  {previews&&previews.works.length>0&&<PreviewPicker key={previews.revision} initial={previews} save={savePreviews.bind(null,slug)}/>}</main>;
 }
-export default function Page(props:Parameters<typeof Content>[0]){return <Suspense fallback={<p aria-busy="true">Loading publications…</p>}><Content {...props}/></Suspense>;}
+export default function Page(props:Parameters<typeof Content>[0]){return <Suspense fallback={<PageLoading title="Publications" shape="list" back />}><Content {...props}/></Suspense>;}

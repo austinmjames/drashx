@@ -1,3 +1,4 @@
+import { PageLoading } from "@/app/components/page-loading";
 import { AddActionLink } from "@/app/components/action-button";
 import { FootnoteText } from "@/app/components/footnote-text";
 import { ProjectBadge } from "@/app/components/project-badge";
@@ -7,7 +8,6 @@ import Link from "next/link";
 import { FilePlus2, Files, Pencil } from "lucide-react";
 import { Suspense } from "react";
 import { StatusNotice } from "@/app/components/status-notice";
-import { Skeleton } from "@/app/components/skeleton";
 import { PageBackLink, pageBackTitleRowClass } from "@/app/components/page-back-link";
 import { managerArticleId, articleScopeLabel, projectArticlesHref } from "@/lib/article-manager";
 import { introFootnotes, type IntroNode } from "@/lib/chapter-intro-document";
@@ -88,5 +88,5 @@ async function ArticleManager({params,searchParams}:{params:Promise<{slug:string
 }
 
 export default function Page(props:Parameters<typeof ArticleManager>[0]){
-  return <Suspense fallback={<main aria-busy="true" className="mx-auto grid w-full max-w-6xl gap-4 p-5"><Skeleton className="h-10 w-36"/><Skeleton className="h-72 w-full"/></main>}><ArticleManager {...props}/></Suspense>;
+  return <Suspense fallback={<PageLoading title="Articles" shape="split" />}><ArticleManager {...props}/></Suspense>;
 }

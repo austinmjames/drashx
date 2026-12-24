@@ -1,3 +1,4 @@
+import { PageLoading } from "@/app/components/page-loading";
 import {Suspense} from "react";
 import {redirect} from "next/navigation";
 import {connection} from "next/server";
@@ -20,4 +21,4 @@ async function Content({searchParams}:{searchParams:Promise<{saved?:string;error
  {r.error?<p role="status">Share management is currently unavailable.</p>:shares.length===0?<p>No share links yet.</p>:<ul className="grid gap-2">{shares.map(s=><li key={s.id} className="grid gap-2 rounded-xl bg-md-surface-container p-3"><p className="font-medium wrap-anywhere">{s.title}</p><p className="text-sm text-fg-secondary">{s.reference} · {s.state}</p>{s.visible&&<Link className="text-md-primary underline" href={linkSharePath(s.id)}>View shared copy</Link>}{s.state!=="withdrawn"&&<form action={withdrawOwnLink}><input type="hidden" name="id" value={s.id}/><input type="hidden" name="revision" value={s.revision}/><PendingSubmitButton className={accountSecondaryButtonClass} pendingLabel="Withdrawing…">Withdraw link</PendingSubmitButton></form>}</li>)}</ul>}
  </main>;
 }
-export default function Page(props:Parameters<typeof Content>[0]){return <Suspense fallback={<p aria-busy="true">Loading shares…</p>}><Content {...props}/></Suspense>;}
+export default function Page(props:Parameters<typeof Content>[0]){return <Suspense fallback={<PageLoading title="My share links" shape="list" back />}><Content {...props}/></Suspense>;}

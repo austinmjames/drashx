@@ -1,3 +1,4 @@
+import { PageLoading } from "@/app/components/page-loading";
 import {loadResearchExportPicker} from "@/lib/project-research-export-server";
 import Link from "next/link";
 import {SectionExportButton} from "@/app/components/section-export-button";
@@ -14,7 +15,6 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { Skeleton } from "@/app/components/skeleton";
 import { loadExportArticlePicker, loadExportProject } from "@/lib/project-export-data";
 import { loadAccountShell } from "@/lib/account-shell";
 import { parseExportBookCoverage } from "@/lib/export-book-picker";
@@ -25,7 +25,7 @@ import { ExportStudio, type ExportTools } from "./studio";
 export const metadata: Metadata = { title:"PDF export · DrashX", robots:{index:false,follow:false} };
 
 export default function ProjectExportPage({ params,searchParams }: { params: Promise<{slug: string}>;searchParams:Promise<{mode?:string}> }) {
-  return <Suspense fallback={<main className="mx-auto grid w-full max-w-6xl gap-4 p-6" aria-busy="true"><Skeleton className="h-10 w-64"/><Skeleton className="h-48 w-full"/></main>}>
+  return <Suspense fallback={<PageLoading title="Export" shape="split" back />}>
     <ProjectExport params={params} searchParams={searchParams}/>
   </Suspense>;
 }

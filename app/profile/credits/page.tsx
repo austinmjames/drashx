@@ -1,3 +1,4 @@
+import { PageLoading } from "@/app/components/page-loading";
 import type {Metadata} from "next";
 import {redirect} from "next/navigation";
 import {Suspense} from "react";
@@ -34,5 +35,5 @@ async function Content({searchParams}:{searchParams:Promise<{saved?:string;error
  </main>;
 }
 export default function Page(props:{searchParams:Promise<{saved?:string;error?:string;creditSaved?:string;projectCreditSaved?:string}>}){
- return <Suspense fallback={<main aria-busy="true" role="status" className="mx-auto grid max-w-3xl w-full gap-3 p-4"><div className="h-8 w-40 rounded bg-md-surface-container"/><div className="h-24 rounded-2xl bg-md-surface-container"/><div className="h-36 rounded-2xl bg-md-surface-container"/><span className="sr-only">Loading credits</span></main>}><Content {...props}/></Suspense>;
+ return <Suspense fallback={<PageLoading title="Credits" shape="list" />}><Content {...props}/></Suspense>;
 }
