@@ -60,17 +60,21 @@ export function withFreckleIntensity<T extends CustomAvatarRecipe>(r:T,intensity
 export const slottedAvatarOptions={...customAvatarOptions,freckles:[...customAvatarOptions.freckles,...detailedFreckles],earrings:[...customAvatarOptions.earrings,"gauge-medium","gauge-large"],
  hair:[...customAvatarOptions.hair,"mohawk","mullet","man-bun"],
  hairColor:[...customAvatarOptions.hairColor,"vibrant-red","pink","blue","green","black-red","black-pink","black-blue","black-green"],...avatarSlotOptions} as const;
+export const studioAvatarOptions={...slottedAvatarOptions,expression:[...customAvatarOptions.expression,"smile","straight-face","smirk","open-smile"],headwear:[...customAvatarOptions.headwear,"flat-cap"],glasses:[...customAvatarOptions.glasses,"aviator","small-round","square","aviator-shades","round-shades","square-shades"],shirtColor:["white","black",...legacyAvatarOptions.shirtColor.filter(v=>v!=="white")],shirtSecondaryColor:["white","black",...legacyAvatarOptions.shirtColor.filter(v=>v!=="white")]} as const;
 export type AvatarSlotKey=keyof typeof avatarSlotOptions;
-export type CustomAvatarKey=keyof typeof slottedAvatarOptions;
+export type CustomAvatarKey=keyof typeof studioAvatarOptions;
 type LegacyAvatarKey=keyof typeof legacyAvatarOptions;
 type LegacyRecipe={kind:"custom";version:1}&{[K in LegacyAvatarKey]:(typeof legacyAvatarOptions)[K][number]};
 type PriorExpandedRecipe={kind:"custom";version:2}&{[K in keyof typeof priorExpandedAvatarOptions]:(typeof priorExpandedAvatarOptions)[K][number]};
 type ExpandedRecipe={kind:"custom";version:2}&{[K in keyof typeof customAvatarOptions]:(typeof customAvatarOptions)[K][number]};
 type AvatarSlots={[K in AvatarSlotKey]:(typeof avatarSlotOptions)[K][number]};
 type SlottedRecipe=Omit<ExpandedRecipe,"accessory"|"earrings"|"hair"|"hairColor"|"freckles">&AvatarSlots&{accessory:"none";freckles:(typeof slottedAvatarOptions.freckles)[number];earrings:(typeof slottedAvatarOptions.earrings)[number];hair:(typeof slottedAvatarOptions.hair)[number];hairColor:(typeof slottedAvatarOptions.hairColor)[number]};
-export type CustomAvatarRecipe=LegacyRecipe|PriorExpandedRecipe|ExpandedRecipe|SlottedRecipe;
-export function hasAvatarDetails(r:CustomAvatarRecipe):r is ExpandedRecipe|SlottedRecipe{return r.version===2&&"peyot" in r;}
-export function hasAvatarSlots(r:CustomAvatarRecipe):r is SlottedRecipe{return hasAvatarDetails(r)&&"audio" in r;}
+type StudioRecipe=Omit<SlottedRecipe,"expression"|"headwear"|"glasses"|"shirtColor">&{[K in "expression"|"headwear"|"glasses"|"shirtColor"|"shirtSecondaryColor"]:(typeof studioAvatarOptions)[K][number]};
+export type CustomAvatarRecipe=LegacyRecipe|PriorExpandedRecipe|ExpandedRecipe|SlottedRecipe|StudioRecipe;
+export function hasAvatarDetails(r:CustomAvatarRecipe):r is ExpandedRecipe|SlottedRecipe|StudioRecipe{return r.version===2&&"peyot" in r;}
+export function hasAvatarSlots(r:CustomAvatarRecipe):r is SlottedRecipe|StudioRecipe{return hasAvatarDetails(r)&&"audio" in r;}
+export function hasAvatarStudio(r:CustomAvatarRecipe):r is StudioRecipe{return hasAvatarSlots(r)&&"shirtSecondaryColor" in r;}
+export function studioAvatar(r:CustomAvatarRecipe):StudioRecipe{if(hasAvatarStudio(r))return r;return {...slottedAvatar(r),shirtSecondaryColor:"white"};}
 /** Legacy single choice reads exactly as before; only an explicit Apply writes slots. */
 export function avatarAccessorySlots(r:CustomAvatarRecipe):AvatarSlots{
  if(hasAvatarSlots(r))return {audio:r.audio,neckwear:r.neckwear,badge:r.badge,hairAccessory:r.hairAccessory};
@@ -79,7 +83,7 @@ export function avatarAccessorySlots(r:CustomAvatarRecipe):AvatarSlots{
 export function avatarNeckwearAllowed(r:CustomAvatarRecipe,value:string){
  return value==="none"||r.shirt!=="burqa"&&!["burqa","niqab","hijab","headscarf","nun-veil"].includes(r.headwear)&&(value==="scarf"||!["clerical-shirt","cassock"].includes(r.shirt));
 }
-export function slottedAvatar(r:CustomAvatarRecipe):SlottedRecipe{
+export function slottedAvatar(r:CustomAvatarRecipe):SlottedRecipe|StudioRecipe{
  if(hasAvatarSlots(r))return r;
  const base=expandedAvatar(r),slots=avatarAccessorySlots(r);
  return {...base,...slots,badge:r.shirt==="missionary-shirt"?"name-badge":slots.badge,accessory:"none"};
@@ -93,7 +97,7 @@ export const defaultCustomAvatar:LegacyRecipe={
 };
 const defaultDetails={peyot:"none",lipstick:"none",lipstickColor:"rose",freckles:"none",mole:"none",eyebrowThickness:"natural",eyebrowShape:"natural"} as const;
 export const defaultExpandedAvatar:ExpandedRecipe={...defaultCustomAvatar,version:2,faceShape:"automatic",expression:"automatic",...defaultDetails};
-export function expandedAvatar(recipe:CustomAvatarRecipe):ExpandedRecipe|SlottedRecipe{return hasAvatarDetails(recipe)?recipe:recipe.version===2?{...recipe,...defaultDetails}:{...recipe,version:2,faceShape:"automatic",expression:"automatic",...defaultDetails};}
+export function expandedAvatar(recipe:CustomAvatarRecipe):ExpandedRecipe|SlottedRecipe|StudioRecipe{return hasAvatarDetails(recipe)?recipe:recipe.version===2?{...recipe,...defaultDetails}:{...recipe,version:2,faceShape:"automatic",expression:"automatic",...defaultDetails};}
 const femaleHeadwear=new Set(["burqa","niqab","hijab","tichel","nun-veil"]);
 const maleHeadwear=new Set(["shtreimel","papal-mitre","kufi","biretta","zucchetto"]);
 const femaleShirts=new Set(["abaya","burqa"]);
@@ -111,7 +115,7 @@ export function sanitizeCustomAvatar<T extends CustomAvatarRecipe>(r:T):T{
  return {...r,headwear:avatarOptionAllowed("headwear",r.headwear,r.presentation)?r.headwear:"none",shirt:avatarOptionAllowed("shirt",r.shirt,r.presentation)?r.shirt:"button-up",hair:avatarOptionAllowed("hair",r.hair,r.presentation)?r.hair:"short"};
 }
 export function lipFullness(value:CustomAvatarRecipe["mouth"]):"neutral"|"full"|"thin"{return value==="full"||value==="thin"?value:"neutral";}
-export function avatarMouthExpression(r:CustomAvatarRecipe):"calm"|"happy"|"thoughtful"|"serious"|"surprised"{
+export function avatarMouthExpression(r:CustomAvatarRecipe):"calm"|"happy"|"thoughtful"|"serious"|"surprised"|"smile"|"straight-face"|"smirk"|"open-smile"{
  if(r.version===2&&r.expression!=="automatic")return r.expression;
  return r.mouth==="smile"?"happy":r.mouth==="neutral"?"serious":"calm";
 }
@@ -123,21 +127,22 @@ export function avatarOptionValue(r:CustomAvatarRecipe,key:CustomAvatarKey):stri
 export function parseCustomAvatar(raw:unknown):CustomAvatarRecipe|null{
  if(!raw||typeof raw!=="object"||Array.isArray(raw))return null;
  const r=raw as Record<string,unknown>;if(r.kind!=="custom"||(r.version!==1&&r.version!==2))return null;
- const anySlot=Object.keys(avatarSlotOptions).some(key=>Object.hasOwn(r,key));
+ const anySlot=Object.keys(avatarSlotOptions).some(key=>Object.hasOwn(r,key)),studio=Object.hasOwn(r,"shirtSecondaryColor");
+ if(studio&&!anySlot)return null;
  if(anySlot&&(r.version!==2||!Object.hasOwn(r,"peyot")||r.accessory!=="none"))return null;
- const options=anySlot?slottedAvatarOptions:r.version===1?legacyAvatarOptions:Object.hasOwn(r,"peyot")?customAvatarOptions:priorExpandedAvatarOptions,keys=Object.keys(options) as (keyof typeof options)[];
+ const options=studio?studioAvatarOptions:anySlot?slottedAvatarOptions:r.version===1?legacyAvatarOptions:Object.hasOwn(r,"peyot")?customAvatarOptions:priorExpandedAvatarOptions,keys=Object.keys(options) as (keyof typeof options)[];
  if(Object.keys(r).length!==keys.length+2)return null;
  for(const key of keys)if(typeof r[key]!=="string"||!(options[key] as readonly string[]).includes(r[key] as string))return null;
  return {...r} as CustomAvatarRecipe;
 }
 const everydayClothing=new Set(["t-shirt","button-up","polo","sweater","jacket","hoodie","suit-open","suit-tie"]);
 export function randomCustomAvatar(previous:CustomAvatarRecipe,random=()=>Math.random()):CustomAvatarRecipe{
- const next={...previous},options=hasAvatarSlots(previous)?slottedAvatarOptions:previous.version===1?legacyAvatarOptions:hasAvatarDetails(previous)?customAvatarOptions:priorExpandedAvatarOptions;
+ const next={...previous},options=hasAvatarStudio(previous)?studioAvatarOptions:hasAvatarSlots(previous)?slottedAvatarOptions:previous.version===1?legacyAvatarOptions:hasAvatarDetails(previous)?customAvatarOptions:priorExpandedAvatarOptions;
  // Preserve all deliberately selected cultural or religious styling. Never
  // assign it randomly, and never infer choices from profile metadata.
  for(const [key,choices] of Object.entries(options) as [CustomAvatarKey,readonly string[]][]){
   if((hasAvatarSlots(previous)&&(key==="accessory"||Object.hasOwn(avatarSlotOptions,key)))||key==="presentation"||key==="headwear"||key==="headwearColor"||key==="necklace"||key==="peyot"||key==="lipstick"||key==="lipstickColor"||(key==="shirt"&&!everydayClothing.has(previous.shirt)))continue;
-  const values=choices.filter(v=>(key!=="shirt"||everydayClothing.has(v))&&avatarOptionAllowed(key,v,previous.presentation)&&(key!=="mouth"||previous.version!==2||["neutral","full","thin"].includes(v)));
+  const values=choices.filter(v=>(key!=="shirt"||everydayClothing.has(v))&&avatarOptionAllowed(key,v,previous.presentation)&&(key!=="mouth"||previous.version!==2||["neutral","full","thin"].includes(v))&&(!hasAvatarStudio(previous)||key!=="expression"||["smile","straight-face","smirk","open-smile"].includes(v)));
   (next as Record<string,unknown>)[key]=values[Math.max(0,Math.min(values.length-1,Math.floor(random()*values.length)))];
  }
  return sanitizeCustomAvatar(next);
@@ -148,6 +153,6 @@ const labels:Record<string,string>={
  "soft-smile":"Soft smile","short-beard":"Short beard","full-beard":"Full beard","round-wire":"Round wire",
  "horn-rimmed":"Horn-rimmed","bow-tie":"Bow tie","hearing-aid":"Hearing aids","hair-clip":"Hair clip",
  kippah:"Kippah (small)","kippah-large":"Kippah (large)","gradient-rainbow":"Rainbow",shtreimel:"Shtreimel (streimel)","papal-mitre":"Papal mitre (Pope hat)",burqa:"Burqa (burkah)",niqab:"Niqab",
- "suit-open":"Suit casual","suit-tie":"Suit formal",tallit:"Tallit (prayer shawl)",kittel:"Kittel", "pastor-robe":"Pastor / preacher robe","clerical-shirt":"Clerical shirt",cassock:"Priest cassock", "missionary-shirt":"Missionary white shirt & tie",thobe:"Thobe",abaya:"Abaya",hijab:"Hijab",tichel:"Tichel",kufi:"Kufi",biretta:"Biretta", "nun-veil":"Habit",zucchetto:"Zucchetto", "buzz-cut":"Buzz cut","long-beard":"Long beard", "name-badge":"Name badge","gauge-medium":"Medium gauges","gauge-large":"Large gauges","vibrant-red":"Vibrant red","black-red":"Black / red","black-pink":"Black / pink","black-blue":"Black / blue","black-green":"Black / green","man-bun":"Man bun", "automatic":"Use selected features", "salt-pepper":"Salt & pepper (black/gray)","white-gray":"White / gray","star-of-david":"Star of David","crescent-moon":"Crescent moon","connected-beard":"Connected full beard","pencil-mustache":"Pencil mustache","chevron-mustache":"Chevron mustache","horseshoe":"Horseshoe mustache","deep-set":"Deep-set","left-cheek":"Left cheek","right-cheek":"Right cheek","near-lip":"Near lip",
+ "flat-cap":"Flat cap","aviator-shades":"Aviator sunglasses","round-shades":"Small round sunglasses","square-shades":"Square sunglasses","straight-face":"Straight face","open-smile":"Open smile (teeth)","suit-open":"Suit casual","suit-tie":"Suit formal",tallit:"Tallit (prayer shawl)",kittel:"Kittel", "pastor-robe":"Pastor / preacher robe","clerical-shirt":"Clerical shirt",cassock:"Priest cassock", "missionary-shirt":"Missionary white shirt & tie",thobe:"Thobe",abaya:"Abaya",hijab:"Hijab",tichel:"Tichel",kufi:"Kufi",biretta:"Biretta", "nun-veil":"Habit",zucchetto:"Zucchetto", "buzz-cut":"Buzz cut","long-beard":"Long beard", "name-badge":"Name badge","gauge-medium":"Medium gauges","gauge-large":"Large gauges","vibrant-red":"Vibrant red","black-red":"Black / red","black-pink":"Black / pink","black-blue":"Black / blue","black-green":"Black / green","man-bun":"Man bun", "automatic":"Use selected features", "salt-pepper":"Salt & pepper (black/gray)","white-gray":"White / gray","star-of-david":"Star of David","crescent-moon":"Crescent moon","connected-beard":"Connected full beard","pencil-mustache":"Pencil mustache","chevron-mustache":"Chevron mustache","horseshoe":"Horseshoe mustache","deep-set":"Deep-set","left-cheek":"Left cheek","right-cheek":"Right cheek","near-lip":"Near lip",
 };
 export function customAvatarLabel(value:string,field?:CustomAvatarKey){if(field==="presentation"&&value==="neutral")return "Unspecified";if(field==="hairColor"&&value==="red")return "Natural red";if(field==="mouth"&&value==="neutral")return "Natural";if(field==="faceShape"&&value==="automatic")return "Automatic";return labels[value]??value.charAt(0).toUpperCase()+value.slice(1).replaceAll("-"," ");}

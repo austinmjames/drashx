@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {renderToStaticMarkup} from "react-dom/server";
 import {CustomAvatarArt} from "../app/components/custom-avatar-art";
-import {defaultCustomAvatar,defaultExpandedAvatar,customAvatarOptions,legacyAvatarOptions,slottedAvatar,type CustomAvatarRecipe} from "../lib/custom-avatar";
+import {defaultCustomAvatar,defaultExpandedAvatar,customAvatarOptions,legacyAvatarOptions,slottedAvatar,studioAvatar,studioAvatarOptions,type CustomAvatarRecipe} from "../lib/custom-avatar";
 const svg=(r:CustomAvatarRecipe)=>renderToStaticMarkup(<CustomAvatarArt recipe={r} className="size-8"/>).split("<svg")[1];
 assert.equal(svg(defaultCustomAvatar),svg(defaultExpandedAvatar),"v2 automatic styling preserves v1 geometry");
 for(const key of ["shirt","headwear","hair","facialHair","accessory","eyes","necklace"] as const){
@@ -84,3 +84,13 @@ assert.match(art({...slots,faceShape:"round",facialHair:"connected-beard"}),/sca
 assert.match(art({...slots,shirt:"jacket"}),/portrait-shirt-seam/);
 assert.match(css,/data-shirt-color="navy"[^}]+portrait-shirt-seam/);
 console.log("Dec 23 wardrobe detail, independent tie, round-face beard fit and contrast PASS");
+const studio=studioAvatar(slots);
+for(const key of ["expression","glasses","headwear"] as const){
+ const old=key==="expression"?customAvatarOptions.expression:key==="glasses"?customAvatarOptions.glasses:customAvatarOptions.headwear;
+ const options=studioAvatarOptions[key].filter(value=>!(old as readonly string[]).includes(value));
+ const variants=new Set(options.map(value=>svg({...studio,[key]:value})));
+ assert.equal(variants.size,options.length,key+" every added choice has distinct artwork");
+}
+assert.match(art({...studio,shirt:"suit-open",shirtColor:"black",shirtSecondaryColor:"teal"}),/data-shirt-secondary-color="teal"/);
+assert.match(art({...studio,headwear:"flat-cap"}),/data-portrait-flat-cap/);
+console.log("Studio flat cap shape, six distinct eyewear forms, four expressions and two-tone garment rendering PASS");

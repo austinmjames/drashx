@@ -17,7 +17,7 @@ export type ScriptureRights = {
   license: ScriptureLicense;
   attribution: string;
   sourceUrl: string;
-  /** Public-domain and CC BY editions may be edited in a project translation. */
+  /** Explicit verified adaptation permission; an open license alone does not make a pending edition editable. */
   editable: boolean;
 };
 
@@ -250,13 +250,13 @@ export const EXPANSION_COLLECTIONS: readonly ScriptureCollection[] = [
       "1835 edition, public domain. Import pending.",
       "https://www.drashx.com",
       "public-domain",
-      true,
+      false,
     ),
     translation: pendingOriginal(
       "1921 edition, public domain. Import pending.",
       "https://www.drashx.com",
       "public-domain",
-      true,
+      false,
     ),
     books: DOCTRINE_AND_COVENANTS_BOOKS,
   },
@@ -276,13 +276,13 @@ export const EXPANSION_COLLECTIONS: readonly ScriptureCollection[] = [
       "1851 edition, public domain. Import pending.",
       "https://www.drashx.com",
       "public-domain",
-      true,
+      false,
     ),
     translation: pendingOriginal(
       "1921 edition, public domain. Import pending.",
       "https://www.drashx.com",
       "public-domain",
-      true,
+      false,
     ),
     books: PEARL_OF_GREAT_PRICE_BOOKS,
   },
@@ -299,16 +299,16 @@ export const EXPANSION_COLLECTIONS: readonly ScriptureCollection[] = [
     translationTitle: "Pickthall 1930",
     translationSlug: "pickthall-1930",
     original: pendingOriginal(
-      "Tanzil Uthmani Arabic, CC BY 3.0. Import pending.",
-      "https://tanzil.net",
+      "Tanzil Uthmani Arabic, CC BY 3.0; verbatim only under Tanzil terms. Import pending.",
+      "https://tanzil.net/docs/Text_License",
       "cc-by-3.0",
-      true,
+      false,
     ),
     translation: pendingOriginal(
-      "Marmaduke Pickthall (1930), public domain. Import pending.",
-      "https://www.drashx.com",
+      "Marmaduke Pickthall (1930), public-domain original publication in the US. Exact digital witness and verse alignment not yet verified.",
+      "https://en.wikisource.org/wiki/File:The_Meaning_of_the_Glorious_Koran_(1930).pdf",
       "public-domain",
-      true,
+      false,
     ),
     books: QURAN_SURAHS,
   },

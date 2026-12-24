@@ -4,7 +4,7 @@ import { Pencil, UserRound } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { isCustomAvatar, type AvatarSelection } from "@/lib/avatar-selection";
 import {defaultAvatar,avatarBackgrounds} from "@/lib/avatar-options";
-import { defaultCustomAvatar,hasAvatarSlots, type CustomAvatarRecipe } from "@/lib/custom-avatar";
+import { defaultCustomAvatar,hasAvatarSlots,hasAvatarStudio, type CustomAvatarRecipe } from "@/lib/custom-avatar";
 import { ProfileAvatar } from "@/app/components/profile-avatar";
 import { CustomAvatarBuilder } from "./custom-avatar-builder";
 import { saveAvatarChoice } from "./actions";
@@ -15,7 +15,7 @@ const compactAction="inline-flex min-h-11 items-center justify-center gap-1 roun
 /** The avatar is a single public identity choice, not per-audience settings.
  * Old restricted recipes are retained privately and only shared on an explicit
  * Apply. The neutral avatar is always available. */
-export function PresetAvatarPicker({initial,publiclyVisible,projectVisible,customAvailable=false,expandedAvailable=false,slotsAvailable=false,revision}:{initial:AvatarSelection|null;publiclyVisible:boolean;projectVisible:boolean;customAvailable?:boolean;expandedAvailable?:boolean;slotsAvailable?:boolean;revision:string}){
+export function PresetAvatarPicker({initial,publiclyVisible,projectVisible,customAvailable=false,expandedAvailable=false,slotsAvailable=false,studioAvailable=false,revision}:{initial:AvatarSelection|null;publiclyVisible:boolean;projectVisible:boolean;customAvailable?:boolean;expandedAvailable?:boolean;slotsAvailable?:boolean;studioAvailable?:boolean;revision:string}){
  const [style,setStyle]=useState<AvatarSelection|null>(publiclyVisible&&projectVisible?initial:null);
  const [builderInitial,setBuilderInitial]=useState<CustomAvatarRecipe|null>(null);
  const [savedRecipe,setSavedRecipe]=useState(!!initial);
@@ -24,7 +24,7 @@ export function PresetAvatarPicker({initial,publiclyVisible,projectVisible,custo
  const trigger=useRef<HTMLButtonElement>(null),root=useRef<HTMLDivElement>(null),hidden=useRef<HTMLInputElement>(null),inFlight=useRef(false);
  const currentRevision=useRef(revision);
  const {confirm,confirmationDialog}=useActionConfirmation();
- const canEdit=customAvailable&&(slotsAvailable||!(isCustomAvatar(initial)&&hasAvatarSlots(initial))&&!(isCustomAvatar(style)&&hasAvatarSlots(style)))&&(expandedAvailable||!(savedRecipe&&isCustomAvatar(initial)&&initial.version===2)&&!(isCustomAvatar(style)&&style.version===2));
+ const canEdit=customAvailable&&(studioAvailable||!(isCustomAvatar(initial)&&hasAvatarStudio(initial))&&!(isCustomAvatar(style)&&hasAvatarStudio(style)))&&(slotsAvailable||!(isCustomAvatar(initial)&&hasAvatarSlots(initial))&&!(isCustomAvatar(style)&&hasAvatarSlots(style)))&&(expandedAvailable||!(savedRecipe&&isCustomAvatar(initial)&&initial.version===2)&&!(isCustomAvatar(style)&&style.version===2));
  useEffect(()=>{hidden.current?.dispatchEvent(new Event("dx-select-value-change",{bubbles:true}));},[style]);
  function openBuilder(){setMessage("");const previous=isCustomAvatar(style)?style:lastCustom.current;setBuilderInitial(previous&&(expandedAvailable||previous.version===1)?previous:{...defaultCustomAvatar,...(style&&Object.hasOwn(avatarBackgrounds,style.background)?{background:style.background as keyof typeof avatarBackgrounds}:{})});}
  function closeBuilder(){if(inFlight.current)return;setBuilderInitial(null);requestAnimationFrame(()=>trigger.current?.focus({preventScroll:true}));}
@@ -64,7 +64,7 @@ export function PresetAvatarPicker({initial,publiclyVisible,projectVisible,custo
   {savedRecipe&&<button type="button" disabled={pending} onClick={e=>void resetToDefault(e.currentTarget)} className={compactAction}><UserRound className="size-3.5" aria-hidden="true"/>Default</button>}
   {!canEdit&&<p className="max-w-24 text-center text-xs text-fg-secondary">Editor unavailable</p>}
   {message&&!builderInitial&&<p role={error?"alert":"status"} className={"max-w-28 text-center text-xs wrap-anywhere "+(error?"text-status-error":"text-fg-secondary")}>{message}</p>}
-  {builderInitial&&<CustomAvatarBuilder slots={slotsAvailable} expanded={expandedAvailable} initial={builderInitial} saving={pending} error={error?message:""} onApply={applyBuilder} onDismiss={closeBuilder}/>}
+  {builderInitial&&<CustomAvatarBuilder studio={studioAvailable} slots={slotsAvailable} expanded={expandedAvailable} initial={builderInitial} saving={pending} error={error?message:""} onApply={applyBuilder} onDismiss={closeBuilder}/>}
   {confirmationDialog}
  </div>;
 }

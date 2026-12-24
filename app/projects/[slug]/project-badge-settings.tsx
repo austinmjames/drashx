@@ -4,6 +4,9 @@ import { useId, useRef, useState, useTransition, type ReactNode } from "react";
 import { Pencil, RotateCcw, Save, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { accountButtonClass, accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
+import { ProjectIconBuilder } from "@/app/components/project-icon/ProjectIconBuilder";
+import type { ProjectIconConfig, ProjectIconPreviewSurface } from "@/app/components/project-icon/types";
+import { iconConfigFromBadge } from "@/lib/project-icon-compat";
 import { ProjectBadge } from "@/app/components/project-badge";
 import { StatusNotice } from "@/app/components/status-notice";
 import { automaticProjectBadge, badgeOptionLabel, parseBadgeGlyph, badgeFills, badgeInks, badgeShapes, badgeSymbols, type ProjectBadgeStyle } from "@/lib/project-badge";
@@ -25,8 +28,8 @@ function Choices<T extends string>({ name,label,choices,value,onChange,icon }: {
   </fieldset>;
 }
 
-export function ProjectBadgeSettings({ slug, name, saved }: { slug: string; name:string; saved?: ProjectBadgeStyle }) {
-  const [draft, setDraft] = useState<ProjectBadgeStyle>(saved ?? automaticProjectBadge(name));
+export function ProjectBadgeSettings({ slug, name, saved, richIconsReady }: { slug: string; name:string; saved?: ProjectBadgeStyle; richIconsReady?:boolean }) {
+  const [draft, setDraft] = useState<ProjectBadgeStyle>({...saved??automaticProjectBadge(name),icon_config:undefined});
   const [custom, setCustom] = useState(Boolean(saved));
   const [result, setResult] = useState("");
   const [pending, start] = useTransition();
@@ -34,8 +37,10 @@ export function ProjectBadgeSettings({ slug, name, saved }: { slug: string; name
   const running = useRef(false);
   const router = useRouter();
   const modal = useRef<HTMLDialogElement>(null);
+  const [editorSession,setEditorSession]=useState(0);
+  const [siteTheme,setSiteTheme]=useState<ProjectIconPreviewSurface>("light");
   const titleId = useId();
-  function openEditor(){setDraft(saved??automaticProjectBadge(name));setCustom(Boolean(saved));setResult("");modal.current?.showModal();}
+  function openEditor(){setSiteTheme(document.documentElement.classList.contains("dark")?"dark":document.documentElement.classList.contains("sepia")?"sepia":"light");setEditorSession(s=>s+1);setDraft({...saved??automaticProjectBadge(name),icon_config:undefined});setCustom(Boolean(saved));setResult("");modal.current?.showModal();}
   function closeEditor(){if(!running.current)modal.current?.close();}
 
   function save(mode: "save" | "reset", form: FormData) {
@@ -54,6 +59,14 @@ export function ProjectBadgeSettings({ slug, name, saved }: { slug: string; name
       finally { running.current = false; setActiveMode(null); }
     });
   }
+  async function saveRich(config:ProjectIconConfig){
+    if(running.current)return;
+    running.current=true;setActiveMode("save");setResult("");
+    try{const form=new FormData();form.set("mode","rich");form.set("icon_config",JSON.stringify(config));
+      const result=await updateProjectBadge(slug,form);if(result!=="saved")throw new Error(result==="invalid"?"Choose a valid project icon.":"Couldn’t update the project icon. Try again.");
+      setResult("saved");router.refresh();modal.current?.close();
+    }finally{running.current=false;setActiveMode(null);}
+  }
   function change<K extends keyof ProjectBadgeStyle>(field: K, value: ProjectBadgeStyle[K]) {
     setDraft(prev => ({ ...prev, [field]: value, ...(field==="symbol"&&value==="letter"&&!prev.letter?{letter:automaticProjectBadge(name).letter??"A"}:{}) }));
     setCustom(true);
@@ -67,8 +80,12 @@ export function ProjectBadgeSettings({ slug, name, saved }: { slug: string; name
     </button>
     {(result==="saved"||result==="reset")&&<p role="status" className="text-xs text-fg-secondary">{result==="saved"?"Icon saved.":"Automatic icon restored."}</p>}
     <dialog ref={modal} aria-labelledby={titleId} onCancel={event=>{if(running.current)event.preventDefault();}} className="fixed inset-0 m-auto max-h-[90dvh] w-[min(36rem,calc(100%-2rem))] max-w-none overflow-y-auto overscroll-contain rounded-3xl border border-border-subtle bg-md-surface-container p-0 text-fg-primary shadow-xl backdrop:bg-scrim/45">
-      <header className="flex items-center justify-between gap-2 px-4 pt-3"><h2 id={titleId} className="text-lg font-semibold">Project icon</h2><button type="button" aria-label="Close project icon editor" title="Close" onClick={closeEditor} disabled={pending} className="inline-grid size-11 place-items-center rounded-full hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><X className="size-5" aria-hidden="true"/></button></header>
-    <form onSubmit={event => { event.preventDefault(); save("save", new FormData(event.currentTarget)); }} className="grid min-w-0 gap-4 p-4 pt-1">
+      <header className="flex items-center justify-between gap-2 px-4 pt-3"><h2 id={titleId} className="text-lg font-semibold">Project icon</h2><button type="button" aria-label="Close project icon editor" title="Close" onClick={closeEditor} disabled={pending||activeMode!==null} className="inline-grid size-11 place-items-center rounded-full hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><X className="size-5" aria-hidden="true"/></button></header>
+    {richIconsReady?<div className="min-w-0 px-3 pb-4 sm:px-4">
+      <ProjectIconBuilder key={editorSession} initialConfig={iconConfigFromBadge(saved??automaticProjectBadge(name))} projectTitle={name} projectSubtitle="" projectMeta="" siteTheme={siteTheme} onSave={saveRich} saving={activeMode!==null} />
+      <button type="button" className={accountSecondaryButtonClass+" mt-3"} disabled={activeMode!==null||pending} onClick={()=>save("reset",new FormData())}><RotateCcw aria-hidden="true" className="size-4"/>Reset to automatic</button>
+      {result==="error"&&<StatusNotice tone="error">Couldn’t update the project icon. Try again.</StatusNotice>}
+    </div>:<form onSubmit={event => { event.preventDefault(); save("save", new FormData(event.currentTarget)); }} className="grid min-w-0 gap-4 p-4 pt-1">
       <div className="sticky top-0 z-10 flex min-h-16 min-w-0 items-center gap-3 rounded-xl bg-md-surface-container p-2" aria-label="Project icon preview">
         <ProjectBadge slug={slug} name={name} badge={custom ? draft : undefined} size="preview" />
         <div className="min-w-0">
@@ -96,7 +113,7 @@ export function ProjectBadgeSettings({ slug, name, saved }: { slug: string; name
       {result === "error" && <StatusNotice tone="error">Couldn’t update the project icon. Try again.</StatusNotice>}
       {result === "saved" && <StatusNotice tone="success">Project icon saved.</StatusNotice>}
       {result === "reset" && <StatusNotice tone="success">Automatic project icon restored.</StatusNotice>}
-    </form>
+    </form>}
     </dialog>
   </div>;
 }
