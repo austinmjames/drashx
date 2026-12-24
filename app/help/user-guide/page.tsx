@@ -4,7 +4,7 @@ import { BookOpen, BookOpenText, ChartBar, FileDown, FilePenLine, FolderPlus, Me
 import type { Metadata } from "next";
 
 const description =
-  "Learn to study Scripture, write commentary and articles, collaborate in a project, review replies, and export your manuscript.";
+  "Learn to browse Scripture, write commentary and articles, collaborate in a project, review replies, and prepare your manuscript.";
 
 export const metadata: Metadata = {
   title: "User Guide · DrashX",
@@ -18,18 +18,18 @@ const sections = [
     steps: [
       "Use the single search field at the top. Choose All, Verse, Article, Commentary, Resources, or Users. Try Genesis 1:1 or a phrase from a verse. Articles and commentary are searched in the current project.",
       "Choose Resources to find people and places, maps, historical events, Strong’s concordance, or the offline library. Try Jerusalem, map Jerusalem, or Fall of Samaria. Exact verse references remain first in All; the Resources filter searches public reference tools, not private project writing. Open Research → Resources to browse the available tools.",
-      "From Browse texts, choose Sections (labeled Works by section on larger screens) to browse works organized into sections rather than chapter and verse.",
+      "The Scripture library includes the Hebrew Bible, New Testament, Book of Mormon and Quran. Browse texts organizes them by religious tradition and collection. Choose Sections (Works by section on larger screens) for reference works organized by section rather than chapter and verse.",
       "On a phone, open the … menu beside search and choose Browse books. On a computer, use the book icon beside search. The book browser starts with the active project’s preferred religion, or your profile’s religion when the project has no preference. Go back to All religions to see the other paths. Each path opens the same shared book and keeps your project active. You do not need an account to read.",
     ],
   },
   {
-    title: "Read and study Hebrew and Greek",
+    title: "Read and study Scripture",
     icon: ScanText,
     steps: [
-      "Read Hebrew or Greek alongside the English translation. Your selected religion in Profile changes reader labels, not the texts or the passages: Judaism uses Tanakh and names like Bereishit; Christianity uses Old Testament and Genesis; otherwise you see Hebrew Bible and Genesis.",
-      "Scroll up or down to keep reading. When you’re not typing, the search field shows the chapter at the top of the reader. Open Reader options from the top bar on a computer, or from the … menu beside search on a phone. Choose your languages and layout first. Hebrew options appear only while Hebrew is displayed. Compare translation shows another available English edition without changing your project or saved edits.",
-      "Tap or click a word in the original text to open its study card. When data is available, the card gives the transliteration, grammatical details, and a definition. On a phone it opens from the bottom of the screen.",
-      "Choose References on the word card to see indexed verse matches from the same language. Switch between Original and Translation, choose Load more references if available, or open a verse without leaving your current project. Reference snippets use the public translation.",
+      "Read original text alongside an available English edition: Hebrew, Greek, Arabic, or the English original of the Book of Mormon. Shared Bible passages use the same verse links even when tradition-specific labels differ (for example, Bereishit or Genesis). The Quran and Book of Mormon are Scripture collections, not reference-only resources.",
+      "Scroll to keep reading. The current book and chapter (or surah) stay at the top of the reading pane until the next chapter reaches it. Select the book title to choose another book in that collection, or go back to browse other collections. Select the chapter number to choose a chapter. The global search field remains available for new searches.",
+      "Open Reader options on the right of the sticky book and chapter header. Choose languages, available editions, text sizes and layout. Hebrew-specific controls appear for the Hebrew original. Compare available English editions without replacing saved project edits. Some texts have fewer editions or word-study features.",
+      "Where original-language study data is available, tap a word to see transliteration, grammar and definitions. Open References for indexed matches, switch between Original and Translation when offered, or choose a verse without leaving your project. Reference snippets use the public translation.",
     ],
   },
   {
@@ -37,24 +37,25 @@ const sections = [
     icon: FolderPlus,
     steps: [
       "Sign in on a phone, tablet, or computer. Use Create project if you have none, or the create-new-project option in the project menu. Enter a name and create the project. No book selection is required.",
-      "Your active project appears at the top of the sidebar on a computer, or just below search on a phone. Open that project menu to see the current project and switch to another one without losing your passage. Check the project name before editing; your work stays in the selected project. Use Editor to return to your writing.",
+      "Your active project appears at the top of the desktop sidebar or just below search on a phone. The project menu separates Current project, Switch project and Manage. Review counts appear beside projects when relevant. Check the active project before editing; your work stays in that project. Use Editor to return to writing.",
     ],
   },
   {
     title: "View project details",
     icon: ChartBar,
     steps: [
-      "Open the project menu and choose the … icon beside a project to open its Basic details without switching the reader. Choose the project management link in the menu to see your project list.",
-      "Under project Settings, owners can set Verse numbering to Hebrew Bible or Standard English Bible numbering. Reader labels, search and chapter selection use the project choice; saved links and notes still point to the same verses.",
-      "Basic details starts with the project icon, name, About, start date and contributor or member count. Select a pencil to edit a field; press Escape to cancel, or Undo after saving. Project progress shows unresolved replies and Book coverage. Only books with a translation edit, article, or commentary are listed. Choose Canon for book order or Progress to see the most-covered books first. Editors can rename the project without changing its link.",
+      "Open the project menu and choose the … next to a project to view its details. Under Manage, choose Project manager to see the full project list or Create new project to start another.",
+      "Under project Settings, owners can set Bible verse numbering to Hebrew Bible or Standard English Bible numbering where applicable. Reader labels, search and chapter selection use that choice; saved links and notes still point to the same verses.",
+      "Basic details contains the project icon, name, About, start date, collaborator count and progress. Use the pencil to edit a field when permitted. Choose Canon for book order or Progress for the most-covered books. Use View public page to preview the public-facing project page; a private project stays private until you choose to publish details.",
     ],
   },
   {
     title: "Edit the English translation",
     icon: Pencil,
     steps: [
-      "Open a book in your project and select the pencil beside its English text on desktop, or long-press a translation on a touch screen and select Edit. With Editor or Admin access, or Custom access that allows translation edits, you can edit it right there. Change the wording or use Add footnote, then choose Save translation.",
-      "The first saved translation edit locks the chosen base edition for the project. The first-edit prompt lets you continue or cancel; simply opening the editor does not lock it. Edits stay in the project, and Reset to base English restores the base wording without unlocking the edition. In Reader options, Project coverage shows two optional lines beside the verse numbers: commentary and saved translation edits. Adjacent covered verses share a continuous line; a gap means no saved work of that type. Choose each color or turn either line off.",
+      "Translation editing is available for supported Bible editions in a project with editing permission. On desktop, select the pencil beside the English text; on a touch screen, long-press it and select Edit. Change the wording, add a footnote if needed, and choose Save translation. The Quran reference translation is read-only, and Book of Mormon translation editing is not yet available. You can write commentary on those Scriptures.",
+      "The first saved edit locks the base edition. When prompted, name your edited translation; its name and text remain separate from the original edition. Opening or canceling the editor does not lock anything. Rename available edited translations in Project Settings; Reset to base English restores the original wording without unlocking the base.",
+      "Reader options → Project coverage shows optional lines beside verse numbers for saved commentary and translation edits. Gaps mean untouched verses. Choose colors or turn either line off.",
     ],
   },
   {
@@ -65,7 +66,7 @@ const sections = [
       "After you move a note, the order is saved for the project. Collaborators with that verse open see the new order when their connection receives the update.",
       "Use Expand commentary editor for more writing room. Formatting and footnotes stay at the top, and spelling suggestions follow your browser or keyboard settings. In Advanced you can pick a style or set an ending verse. Callouts need a title.",
       "Use Reference article while writing commentary to find an article in the current project and link to it without copying its text.",
-      "Open Replies to discuss a note. Editors and Consultants can change or delete only their own eligible posts. The original commentary author can resolve replies when permitted, and Admins can moderate any thread in the project.",
+      "Open Replies to discuss a note. Use Reply to respond to a specific person. Resolved reply threads are condensed and excluded from active review when applicable. Editors and Consultants manage their own eligible posts; authors and Admins can resolve discussions where permitted.",
     ],
   },
   {
@@ -88,7 +89,7 @@ const sections = [
     title: "Export a PDF",
     icon: FileDown,
     steps: [
-      "Open Export from Project Details, the desktop sidebar or More on a phone. Choose the books or chapters, what to include, and the trim size. Then choose Build preview to check the page count. A computer or tablet can show the embedded PDF. On a phone, if Open PDF is available, use it to view the current preview in a new tab; otherwise use Download.",
+      "Open Export from the desktop sidebar or More on a phone. Choose the books or chapters, what to include, and the trim size. Then choose Build preview to check the page count. A computer or tablet can show the embedded PDF. On a phone, if Open PDF is available, use it to view the current preview in a new tab; otherwise use Download.",
       "PDFs inherit the project’s verse numbering unless you pick a different option for that export. Article placement puts articles inline or on separate pages before each section. A section heading still appears when an individual article title is hidden.",
       "If the preview falls outside the hardcover page limits, you can still download a standard PDF with the same settings. An eligible preview offers a KDP hardcover PDF instead. If you change settings, build a new preview before opening or downloading the updated file.",
     ],
@@ -98,7 +99,7 @@ const sections = [
     icon: UserRound,
     steps: [
       "Open Settings from the bottom of the desktop sidebar or More on a phone. Choose Account to see your sign-in email and edit your full name. Choose Security to change your password; you’ll need your current password.",
-      "Open Profile from the desktop sidebar or More on a phone. Choose Edit and review your privacy settings to control what other people can see. Your private account details are separate from your public profile. Review your display name, username and profile visibility before publishing. Your private account name is separate from your public profile.",
+      "Open Profile from the desktop sidebar or More on a phone. Edit your avatar, name, status and bio, and review privacy settings before making a profile public. Your account name and sign-in details are private. The username is distinct from the name shown to collaborators. Open Manage credits to create publication credits and choose which credit to use on projects where that option is available.",
     ],
   },
   {
@@ -114,7 +115,7 @@ const sections = [
 export default function UserGuidePage() {
   return (
     <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-5 px-4 py-5 sm:px-6 sm:py-8">
-      <InformationPageHeading title="User Guide" icon={<BookOpenText strokeWidth={1.5} />} back={{ href: "/settings", label: "Back to Settings" }}>
+      <InformationPageHeading title="User Guide" icon={<BookOpenText strokeWidth={1.5} />} back={{ href: "/", label: "Back to DrashX" }}>
         <p className="max-w-prose text-sm leading-relaxed text-fg-secondary-elevated">
           Study Scripture, turn your research into commentary and articles, work with collaborators, and prepare a manuscript for export.
         </p>

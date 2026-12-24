@@ -39,3 +39,9 @@ export function computeScopeSnapshot(catalog:ScopeNode[],keys:string[],scope:boo
  return {scope,completion,names,items:scope?selected.map(n=>({title:n.title,total:completion?n.total:null,covered:completion?n.covered:null,translation:names?n.translation:null})):[],total:completion?{covered:selected.reduce((s,n)=>s+n.covered,0),total:selected.reduce((s,n)=>s+n.total,0)}:null};
 }
 export function scopePercent(covered:number,total:number){return total>0?Math.floor(1000*covered/total)/10:0;}
+
+/** Keep a nonzero start visible without rounding incomplete coverage up to 100%. */
+export function scopePercentLabel(covered:number,total:number){
+ const percent=scopePercent(covered,total);
+ return total>0&&covered>0&&percent===0?"<0.1%":percent+"%";
+}
