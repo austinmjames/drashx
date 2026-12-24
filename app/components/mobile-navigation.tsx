@@ -24,6 +24,7 @@ export function MobileNavigation({ signedIn, chapters, numberingByProject, namin
   const router = useRouter();
   const pathname = usePathname() ?? "";
   const route = readerLocation(pathname);
+  const chapterReader=!!route&&chapters[route.book.slug]?.includes(route.chapter);
   const project = route?.project ?? Object.keys(numberingByProject).find(slug => {
     const path = `/projects/${encodeURIComponent(slug)}`;
     return pathname === path || pathname.startsWith(path + "/");
@@ -67,6 +68,9 @@ export function MobileNavigation({ signedIn, chapters, numberingByProject, namin
     { label: "Projects", href: "/projects", match: ["/projects"], icon: FolderOpen },
     { label: "Account", href: signedIn ? SETTINGS_ACCOUNT_HREF : "/login", match: ["/account", "/profile", "/settings", "/login", "/register"], icon: UserRound },
   ];
+  // The actual chapter reader owns its single book/chapter picker in the sticky row.
+  // Keep the independent browse affordance outside chapter readers.
+  if(projectHeader&&chapterReader)return null;
   return (
     <>
       {projectHeader ? <button ref={read} type="button" aria-label="Browse books" title="Browse books"

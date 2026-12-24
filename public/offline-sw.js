@@ -4,7 +4,7 @@
  * Book downloads are written explicitly to a separate public IndexedDB. */
 "use strict";
 const shellPrefix="drashx-public-offline-shell-";
-const shellCache=shellPrefix+"v56c8bb1b0ed5b240";
+const shellCache=shellPrefix+"v49571cd5dbf75c11";
 const fallback="/offline/index.html";
 const assets=new Map([
   [fallback,"text/html"],
