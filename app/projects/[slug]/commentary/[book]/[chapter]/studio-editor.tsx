@@ -29,6 +29,7 @@ import { normalizeStudioDocument, unpackStudioEditorDocument, type StudioFootnot
 import { ManuscriptFootnoteControls } from "@/app/components/manuscript-footnote-controls";
 import { FootnoteReference, replaceFootnoteDocument } from "@/app/components/manuscript-footnote-node";
 import { openTranslationFootnotes, packTranslationFootnotes, translationBodyLimit } from "@/lib/translation-footnotes";
+import { footnotePlainText } from "@/lib/footnote-format";
 import { packCommentaryFootnotes } from "@/lib/manuscript-footnotes";
 import type { CommentaryPlacement } from "@/lib/commentary-placement";
 import type { CommentaryNode } from "@/lib/commentary-document";
@@ -547,7 +548,7 @@ function StudioEditorForm({ namedEdition, proposedTranslationName, proposedFamil
           {translationRecovery.baseline===frozenRevision?.baseline?<button type="button" disabled={!editor} className={accountSecondaryButtonClass} onClick={restoreTranslation}>Recover draft</button>:<button type="button" className={accountSecondaryButtonClass} aria-expanded={translationOlder} onClick={()=>setTranslationOlder(value=>!value)}>Review draft text</button>}
           <button type="button" className={accountSecondaryButtonClass} onClick={clearTranslation}>Discard draft</button>
         </div>
-        {translationOlder&&<label className="grid gap-1">Recovered draft text<textarea readOnly dir="auto" rows={5} className={accountControlClass} value={[translationRecovery.body,...translationRecovery.notes.map(note=>`${note.sort_order}. ${note.body}`)].join("\n\n")}/></label>}
+        {translationOlder&&<label className="grid gap-1">Recovered draft text<textarea readOnly dir="auto" rows={5} className={accountControlClass} value={[translationRecovery.body,...translationRecovery.notes.map(note=>`${note.sort_order}. ${footnotePlainText(note.body)}`)].join("\n\n")}/></label>}
       </div></StatusNotice>}
       {translationStoreError&&<StatusNotice tone="warning">The latest translation draft could not be stored in this tab. Keep the editor open or copy your text.</StatusNotice>}
       <form data-dx-authoring-editor data-dx-authoring-dirty={translationScope?translationDirty:undefined} aria-busy={pending||resetPending||!translationReady} ref={formRef} onSubmit={submit} onChange={draftScope ? () => touchDraft(value=>value+1) : undefined} className={translation || fullPanel ? "grid min-w-0 gap-3" : "mt-2 grid min-w-0 gap-3 rounded-2xl border border-border-strong bg-surface p-3"}>

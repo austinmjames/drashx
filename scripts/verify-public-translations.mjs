@@ -111,8 +111,7 @@ try {
     const selector = panel.getByRole("combobox", { name: isProject ? "Compare translation" : "Translation edition", exact: true });
     const verse = (chapter, number) => page.locator(`[id="Gen.${chapter}.${number}"]`);
     const open = async () => {
-      const overflow=page.getByRole("button",{name:"Page options",exact:true});if(await overflow.isVisible())await overflow.click();
-      await page.getByRole("button", { name: "Reader options", exact: true }).click();
+      await page.locator('[data-reader-sticky-header][data-reader-active="true"]:visible').getByRole("button", { name: "Reader options", exact: true }).click();
       await panel.waitFor();
     };
     await page.goto(`${base}${path}/1`);

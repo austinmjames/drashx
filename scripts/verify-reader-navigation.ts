@@ -1,12 +1,14 @@
 import assert from "node:assert/strict";
 import catalog from "../data/texts/catalog.json";
-import { browserStart, browserView, chapterDestination, readerLocation } from "../lib/reader-navigation";
+import { bookPickerStart, browserStart, browserView, chapterDestination, readerLocation } from "../lib/reader-navigation";
 
 const chapters = Object.fromEntries(catalog.books.map(book => [book.slug, book.chapters]));
 const genesis = browserView(browserStart("genesis"), chapters);
 assert.equal(genesis.title, "Genesis");
 assert.deepEqual(genesis.chapters, Array.from({ length: 50 }, (_, index) => index + 1));
 assert.ok(genesis.parent);
+assert.deepEqual(bookPickerStart("genesis",chapters),genesis.parent);
+assert.equal(browserView(bookPickerStart("1-nephi",chapters),chapters).title,"Book of Mormon");
 const torah = browserView(genesis.parent, chapters);
 assert.deepEqual(torah.options.map(item => item.label), ["Genesis", "Exodus", "Leviticus", "Numbers", "Deuteronomy"]);
 assert.ok(torah.parent);

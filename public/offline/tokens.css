@@ -14,6 +14,7 @@
   --text-primary: #191b23;
   --text-inverted: #f3f2fb;
   --text-secondary: #424754;
+  --text-word-affix: #696a70;
   --text-secondary-elevated: #3a404e;
   --border-subtle: #dce1eb;
   --border-strong: #c4cad8;
@@ -58,6 +59,7 @@
   --text-primary: #e4e6f1;
   --text-inverted: #242731;
   --text-secondary: #c3c8d7;
+  --text-word-affix: #9799a0;
   --text-secondary-elevated: #d2d7e6;
   --border-subtle: #3a4050;
   --border-strong: #4e5668;

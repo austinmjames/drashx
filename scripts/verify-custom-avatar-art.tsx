@@ -32,7 +32,7 @@ assert.equal(svg({...defaultExpandedAvatar,presentation:"masculine",headwear:"ni
 const mouthShape=(r:CustomAvatarRecipe)=>art(r).match(/data-portrait-mouth-shape="true" d="([^"]+)"/)?.[1];
 const shapes=new Set<string>();
 for(const expression of ["calm","happy","thoughtful","serious","surprised"] as const){const base={...defaultExpandedAvatar,expression};const expected=mouthShape(base);assert(expected);shapes.add(expected);
- for(const mouth of ["neutral","thin","full"] as const){const recipe={...base,mouth,lipstick:"lipstick" as const,facialHair:"full-beard" as const};assert.equal(mouthShape(recipe),expected);const value=art(recipe);assert.match(value,/data-portrait-mouth-expression="/);assert.match(value,/translate\(0 2\)/);if(expression==="happy"||expression==="surprised")assert.match(value,/data-portrait-mouth-shape="true"[^>]*fill="var\(--portrait-pupil\)"/);}
+ for(const mouth of ["neutral","thin","full"] as const){const recipe={...base,mouth,lipstick:"lipstick" as const,facialHair:"full-beard" as const};assert.equal(mouthShape(recipe),expected);const value=art(recipe);assert.match(value,/data-portrait-mouth-expression="/);assert.doesNotMatch(value,/translate\(0 2\)/);if(expression==="happy"||expression==="surprised")assert.match(value,/data-portrait-mouth-shape="true"[^>]*fill="var\(--portrait-pupil\)"/);}
 }
 assert.equal(shapes.size,5);
 console.log("Mirrored eye sides, smaller Round and old Wide, scalp-anchored kippah variants, and distinct expression geometry across lip fullness/makeup/beards PASS");
@@ -59,7 +59,7 @@ const pairedArt=art(combination);for(const marker of ['data-portrait-audio="head
 assert.equal((pairedArt.match(/data-portrait-gauge=/g)??[]).length,2);
 const switched=art({...combination,audio:"hearing-aid",neckwear:"bow-tie"});assert.match(switched,/data-portrait-audio="hearing-aid"/);assert.doesNotMatch(switched,/data-portrait-audio="headphones"/);assert.match(switched,/data-portrait-neckwear="bow-tie"/);assert.doesNotMatch(switched,/data-portrait-neckwear="necktie"/);assert.match(switched,/data-portrait-badge="name-badge"/);
 assert.notEqual(art({...combination,earrings:"gauge-medium"}),pairedArt);assert.doesNotMatch(art({...combination,shirt:"clerical-shirt"}),/data-portrait-neckwear=/);
-assert.doesNotMatch(art({...combination,shirt:"suit-tie"}),/data-portrait-garment-tie=/);assert.match(art({...slots,shirt:"suit-tie"}),/data-portrait-garment-tie=/);
+assert.doesNotMatch(art({...combination,shirt:"suit-tie"}),/data-portrait-garment-tie=/);assert.doesNotMatch(art({...slots,shirt:"suit-tie"}),/data-portrait-garment-tie=/);
 console.log("Accessory combinations render independently, exclusive audio/neckwear, gauge sizes, garment tie replacement and existing badge mapping PASS");
 
 const newHair=["mohawk","mullet","man-bun"] as const,colors=["vibrant-red","pink","blue","green","black-red","black-pink","black-blue","black-green"] as const;
@@ -75,3 +75,12 @@ for(const skin of ["porcelain","rich-deep"] as const)for(const amount of [6,12,1
 assert.equal((art({...defaultExpandedAvatar,freckles:"light"}).match(/data-portrait-freckle="legacy"/g)||[]).length,4);
 assert.equal((art({...defaultExpandedAvatar,freckles:"many"}).match(/data-portrait-freckle="legacy"/g)||[]).length,10);
 console.log("Freckle exact amounts and skin-relative intensity; legacy artwork preserved PASS");
+
+// Dec 23 visual hotfix retains exact persisted recipe IDs.
+assert.match(art({...slots,shirt:"suit-open"}),/data-portrait-open-shirt/);
+assert.doesNotMatch(art({...slots,shirt:"suit-tie"}),/data-portrait-garment-tie/);
+assert.match(art({...slots,shirt:"missionary-shirt"}),/data-portrait-garment-tie/);
+assert.match(art({...slots,faceShape:"round",facialHair:"connected-beard"}),/scale\(1\.14 1\)/);
+assert.match(art({...slots,shirt:"jacket"}),/portrait-shirt-seam/);
+assert.match(css,/data-shirt-color="navy"[^}]+portrait-shirt-seam/);
+console.log("Dec 23 wardrobe detail, independent tie, round-face beard fit and contrast PASS");

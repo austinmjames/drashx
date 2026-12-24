@@ -2,9 +2,8 @@ import { Skeleton } from "@/app/components/skeleton";
 
 function ReadingColumn({ project }: { project: boolean }) {
   return <div className={`mx-auto flex w-full min-w-0 flex-col px-4 pb-16 md:px-6 ${project ? "" : "md:max-w-[720px]"}`}>
-    <div className="mb-2 flex justify-end py-1"><Skeleton className="size-11 !rounded-full" /></div>
-    <Skeleton className="mb-1 h-3 w-24" />
-    <Skeleton className="mb-4 h-9 w-48" />
+    <div className="mb-3 flex h-14 items-center justify-between gap-2 border-b border-border-subtle"><Skeleton className="h-6 w-40 max-w-[65%]" /><Skeleton className="size-11 !rounded-full" /></div>
+    <Skeleton className="mb-2 h-3 w-24" />
     {project && <Skeleton className="h-11 w-32 !rounded-full" />}
     {Array.from({ length: 6 }, (_, index) => <div key={index} className="relative py-4">
       <Skeleton className="absolute start-1 top-5 h-3 w-4" />

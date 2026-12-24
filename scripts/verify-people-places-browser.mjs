@@ -27,14 +27,45 @@ try{
  assert((await api("משה")).items.some(e=>e.name==="Moses"));
  assert.equal((await api("not-existing-xyz-74999")).total,0);
  const invalid=await fetch(base+"/api/research/people-places",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({query:"",kind:["person"],page:1})});assert.equal(invalid.status,400);
- browser=await chromium.launch({executablePath:await bundled.executablePath(),args:bundled.args});
- for(const [width,scheme] of [[320,"dark"],[390,"light"],[768,"dark"],[1280,"light"]]){
+ browser=await chromium.launch({executablePath:await bundled.executablePath(),args:[...bundled.args,...(process.env.DRASHX_TEST_DISABLE_GPU==="1"?["--disable-gpu"]:[])]});
+ for(const width of [320,390,768,1280])for(const scheme of ["light","dark"]){
   const page=await browser.newPage({viewport:{width,height:850},isMobile:width<768,hasTouch:width<768,colorScheme:scheme});
   await page.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
   await page.goto(base+"/browse");
   await page.getByRole("link",{name:"People & places",exact:true}).click();
   await page.getByRole("heading",{name:"Biblical people and places",exact:true}).waitFor();
   const input=page.getByRole("searchbox",{name:"Name or alias"});
+  const wife=data.entities.find(e=>e.name==="a_wife_of_Eliphaz");
+  const wifeLink=page.locator('a[href="'+path(wife)+'"]');
+  await wifeLink.getByText("A wife of Eliphaz",{exact:true}).waitFor();
+  assert.match(await wifeLink.innerText(),/Genesis 36:11/);
+  assert(!/a_wife_of_Eliphaz|Gen\.36\.11/.test(await wifeLink.innerText()));
+  await page.screenshot({path:"/tmp/drashx-resource-format-"+width+"-"+scheme+".png"});
+  if(width<768)await wifeLink.tap();else{await wifeLink.focus();await wifeLink.press("Enter");}
+  await page.getByRole("heading",{name:"A wife of Eliphaz",exact:true}).waitFor();
+  assert.equal(await page.getByRole("link",{name:/Genesis 36:11/}).first().getAttribute("href"),"/read/genesis/36?v=11&resume=0");
+  assert.equal(await page.getByText(wife.sourceKey,{exact:true}).isVisible(),false);
+  await page.getByText("Source identity",{exact:true}).click();
+  await page.getByText(wife.sourceKey,{exact:true}).waitFor();
+  const abdi=data.entities.find(e=>e.sourceKey==="Abdi@1Ch.6.44");
+  await page.goto(base+path(abdi));await page.getByRole("heading",{name:"Abdi",exact:true}).waitFor();
+  await page.getByText("I Chronicles 6:44",{exact:true}).waitFor();
+  assert.match(await page.getByRole("link",{name:/I Chronicles 6:29/}).getAttribute("href"),/\/6\?v=29&resume=0$/);
+  await page.goto(base+"/research/people-places");
+  for(const query of ["A wife of Eliphaz","a_wife_of_Eliphaz"]){
+   await input.fill(query);await input.press("Enter");
+   await page.getByText("1 entry",{exact:true}).waitFor();
+   await wifeLink.getByText("A wife of Eliphaz",{exact:true}).waitFor();
+  }
+  await page.goto(base+"/research/maps-timelines?view=timeline");
+  await page.getByRole("link",{name:"II Kings 17:5",exact:true}).first().waitFor();
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+  await page.goto(base+"/research/maps-timelines");
+  const mapInput=page.getByRole("searchbox").last();
+  await mapInput.fill("Caesarea_Philippi");await mapInput.press("Enter");
+  await page.getByText("Caesarea Philippi",{exact:true}).first().waitFor();
+  await page.goto(base+"/research/people-places");
+
   await page.getByRole("button",{name:"People",exact:true}).click();
   await input.fill("Mary");await input.press("Enter");
   await page.getByText("Mary",{exact:true}).first().waitFor();

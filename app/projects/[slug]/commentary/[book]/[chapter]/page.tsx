@@ -9,6 +9,7 @@ import { RememberProject } from "@/app/components/remember-project";
 import { RedirectSuccessToast } from "@/app/components/action-toast";
 import { StatusNotice } from "@/app/components/status-notice";
 import { ReaderSkeleton } from "@/app/components/reader-skeleton";
+import { publicBooks } from "@/lib/scripture";
 import { Reader } from "@/app/read/[book]/[chapter]/reader";
 import { StudioShell } from "./studio-shell";
 import { LiveCommentaryOrder } from "./order-live";
@@ -32,7 +33,7 @@ async function ProjectCommentary({params,searchParams}:{params:Promise<Commentar
     <StudioShell key={`${route.slug}-${data.chapter.slug}-${data.chapter.chapter}-${data.numbering}-${data.highlight?.start ?? ""}-${data.highlight?.end ?? ""}-${requestedCommentary ?? ""}-${requestedReply??""}`} initial={data.selection} panels={data.panels} project={route.slug} projectIdentity={projects.find(item=>item.slug===route.slug)} projectDirectory={projects} resumeSlug={resume?.project.slug??null} resumeHref={resume?.href??null}
       focusCommentary={requestedCommentary} focusReply={requestedReply??undefined} reviewReturn={reviewReturn}
       introductions={data.introductionPanel} initialKey={`${data.chapter.slug}:${data.chapter.chapter}`} reader={
-      <Reader naming={account.readerNaming} initial={data.chapter} highlight={data.highlight} project={route.slug}
+      <Reader naming={account.readerNaming} initial={data.chapter} chapterIndex={Object.fromEntries(publicBooks().map(book=>[book.slug,book.chapters]))} highlight={data.highlight} project={route.slug}
         resumeVerse={parseResumeVerse(query.resume)} positionCookie={user ? readerResumeCookie(user.id) : undefined}
         numbering={data.numbering} coverage={data.coverage} english={data.english} verseStart={data.verseStart} introduction={data.fallbackIntro} hasIntroductions={Boolean(data.introductionPanel)}/>
     }/>

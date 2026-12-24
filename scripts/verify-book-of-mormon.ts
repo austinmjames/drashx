@@ -4,6 +4,7 @@ import path from "node:path";
 import { scriptureCollection } from "../data/scripture-collections";
 import { parseCatalogWorkRights, editableCatalogRights } from "../lib/catalog-rights";
 import { parseReference } from "../lib/references";
+import { browsePath,libraryBookSlugs,readPath,resolveBrowsePath } from "../lib/library";
 import { findCatalogBook, pickerDivisions, publicBooks, searchPublicVerseText } from "../lib/scripture";
 import type { BookFile, Manifest, TextCatalog } from "./text-types";
 
@@ -111,3 +112,19 @@ assert.equal(searchPublicVerseText("goodly parents")[0]?.book, "1-nephi");
 assert.equal(searchPublicVerseText("Lord did not suffer them").some((hit) => hit.book === "alma" && hit.chapter === 9), true);
 
 console.log("Verified Book of Mormon: 15 books, 239 chapters, 6604 verses, Alma gaps, rights, picker, and search.");
+
+// Canonical scripture browsing, rather than a legacy section-only resource.
+const rootBrowse = resolveBrowsePath(["book-of-mormon"]);
+assert.equal(rootBrowse.kind,"category");
+const bookBrowse = resolveBrowsePath(["book-of-mormon","1-nephi"]);
+assert.equal(bookBrowse.kind,"book");
+assert.equal(browsePath(["book-of-mormon"]),"\/browse\/book-of-mormon");
+assert.equal(readPath("1-nephi",1),"\/read\/1-nephi\/1");
+assert(libraryBookSlugs("Latter-day Saint",[]).includes("1-nephi"));
+const browsePage = readFileSync("app/browse/[[...path]]/page.tsx","utf8");
+assert(browsePage.includes('findCatalogBook("1-nephi")?.chapters.length'),"Use a populated canonical scripture, not merely declared catalog metadata");
+assert(browsePage.includes('{name:"Book of Mormon",href:browsePath(["book-of-mormon"])}'),"LDS collection opens canonical books");
+assert(browsePage.includes(': mormon ? {name:mormon.title,href:sectionReaderHref(mormon.slug)} : null'),"Legacy resource only as fallback; no empty collection");
+assert(browsePage.includes('if(mormonScripture)browseReligions.push'),"No dead LDS link when both sources absent");
+assert(browsePage.includes('target.category.slug==="book-of-mormon"&&!findCatalogBook("1-nephi")?.chapters.length'),"Hide legacy section shortcut for populated canonical collection");
+console.log("Verified canonical LDS browse/category/book paths, default library, and safe legacy-only fallback.");

@@ -50,3 +50,31 @@ assert.equal(normalizeEntityQuery("Ἰησοῦς"),normalizeEntityQuery("Ιησ
 assert.equal(normalizeEntityQuery("Beth-gader"),normalizeEntityQuery("Beth Gader"));
 const entityJson=JSON.stringify(actual.entities);assert(!entityJson.includes("google.com/maps"));assert(!entityJson.includes("palopenmaps.org"));assert(!entityJson.includes("below this, is PRIVATE"));assert(!entityJson.includes("@Article="));
 console.log("Licensed source projection: 4,125 distinct identities; all canonical anchors verified; numbering differences, namesakes, exact geography crosswalk, provenance and uncertainty PASS");
+
+import {researchNameLabel,researchReferenceLabel,normalizeResearchDisplayQuery} from "../lib/research-display";
+import {parseReference} from "../lib/references";
+import {resourceSearch} from "../lib/resource-search";
+import {mapEvidence,searchMapEvidence} from "../lib/project-maps";
+import {createHash} from "node:crypto";
+assert.equal(researchNameLabel("a_wife_of_Eliphaz"),"A wife of Eliphaz");
+assert.equal(researchNameLabel("motherInLaw_of_Peter"),"Mother-in-law of Peter");
+assert.equal(researchNameLabel("daughter1_of_Lot"),"Daughter 1 of Lot");
+for(const name of ["מֹשֶׁה","Ἰησοῦς","Beth-gader","O’Connor"])assert.equal(researchNameLabel(name),name);
+for(const entity of actual.entities){
+ const label=researchNameLabel(entity.name);
+ assert(!label.includes("_"));assert.equal(normalizeResearchDisplayQuery(label),normalizeResearchDisplayQuery(entity.name));
+ for(const [source,anchor] of entity.references){
+  const title=parseReference(anchor.split(".")[0])?.title;
+  assert.equal(researchReferenceLabel(source),title+" "+source.split(".")[1]+":"+source.split(".")[2],source);
+ }
+}
+assert.equal(researchReferenceLabel("1Ch.6.44"),"I Chronicles 6:44");
+assert.equal(researchReferenceLabel("Psa.3.0a"),"Psalms 3:0a");
+const wife=actual.entities[0], item={...wife,referenceCount:wife.references.length,hasLocations:false,firstReference:wife.references[0][0]};
+for(const query of [wife.name,researchNameLabel(wife.name)]){
+ const hit=resourceSearch(query,[item],true)[0];assert.equal(hit.href,entityHref(wife.id));assert.equal(hit.title,"A wife of Eliphaz");
+}
+const rawEvidence=mapEvidence(actual.entities);
+assert.equal(createHash("sha256").update(JSON.stringify(rawEvidence)).digest("hex"),"a271260f23d5920f20421705b36eb018a5ede8b64662d88bbb670ab9d5476d21");
+assert.deepEqual(searchMapEvidence(rawEvidence,"Caesarea_Philippi"),searchMapEvidence(rawEvidence,"Caesarea Philippi"));
+console.log("Display formatting: all 4,125 names and source references, exact alias/raw search parity, stable evidence snapshot PASS");

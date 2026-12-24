@@ -3,7 +3,7 @@ import {hasAvatarDetails,hasAvatarSlots,avatarAccessorySlots,avatarNeckwearAllow
 const line="var(--portrait-outline)",skin="var(--portrait-skin)",shadow="var(--portrait-skin-shadow)";
 const hair="var(--portrait-hair)",hairLight="var(--portrait-hair-light)",hairAccent="var(--portrait-hair-accent, var(--portrait-hair))",facial="var(--portrait-facial)";
 const shirt="var(--portrait-shirt)",shirtLight="var(--portrait-shirt-light)",hat="var(--portrait-hat)",hatLight="var(--portrait-hat-light)";
-const metal="var(--portrait-metal)",trim="var(--portrait-trim)";
+const metal="var(--portrait-metal)",trim="var(--portrait-trim)",seam="var(--portrait-shirt-seam,var(--portrait-outline))";
 const covered=(r:CustomAvatarRecipe)=>["headscarf","burqa","niqab","turban","hijab","tichel","nun-veil"].includes(r.headwear)||r.shirt==="burqa";
 const crownCovered=(r:CustomAvatarRecipe)=>["cap","beanie","fedora","kufi","biretta","papal-mitre","shtreimel"].includes(r.headwear);
 function headFit(r:CustomAvatarRecipe){
@@ -69,18 +69,18 @@ function Clothing({r}:{r:CustomAvatarRecipe}){
   <path d="M15 120Q19 103 35 97L48 92Q60 97 72 92L85 97Q101 103 105 120Z" fill={shirt}/>
   <path d="M48 83V94Q60 101 72 94V83" fill={shadow}/>
   {r.shirt==="t-shirt"&&<path d="M47 93Q60 107 73 93L78 96Q60 115 42 96Z" fill={shirtLight}/>}
-  {r.shirt==="button-up"&&<><path d="M46 92L60 101L50 110L42 95Z M74 92L60 101L70 110L78 95Z" fill={shirtLight}/><path d="M60 101V120" stroke={shirtLight} strokeWidth="2"/><circle cx="64" cy="110" r="1.4" fill={trim}/><circle cx="64" cy="117" r="1.4" fill={trim}/></>}
-  {r.shirt==="polo"&&<><path d="M46 92L60 102L51 107L43 96Z M74 92L60 102L69 107L77 96Z" fill={shirtLight}/><path d="M60 102V114" stroke={shirtLight}/><circle cx="64" cy="108" r="1.3" fill={trim}/></>}
+  {r.shirt==="button-up"&&<><path d="M46 92L60 101L50 110L42 95Z M74 92L60 101L70 110L78 95Z" fill={shirtLight}/><path d="M60 101V120" stroke={shirtLight} strokeWidth="2"/><circle cx="60" cy="110" r="1.4" fill={trim}/><circle cx="60" cy="117" r="1.4" fill={trim}/></>}
+  {r.shirt==="polo"&&<><path d="M46 92L60 102L51 107L43 96Z M74 92L60 102L69 107L77 96Z" fill={shirtLight}/><path d="M60 102V114" stroke={shirtLight}/><circle cx="60" cy="108" r="1.3" fill={trim}/></>}
   {r.shirt==="sweater"&&<><path d="M46 92Q60 101 74 92L80 98Q60 112 40 98Z" fill={shirtLight}/><path d="M27 106V120M93 106V120" stroke={shirtLight} strokeWidth="2"/>{[48,53,60,67,72].map(x=><path key={x} d={`M${x} 101v5`} stroke={shirt}/>)}</>}
-  {r.shirt==="jacket"&&<><path d="M45 92L60 100L75 92L69 120H51Z" fill={shirtLight}/><path d="M45 92L34 99L47 107L43 112L56 120H51Z M75 92L86 99L73 107L77 112L64 120H69Z" fill={shirt}/><path d="M60 100V120" stroke={line}/></>}
+  {r.shirt==="jacket"&&<g stroke={seam}><path d="M43 92Q60 106 77 92L72 120H48Z" fill="var(--portrait-white)"/><path d="M45 92Q60 103 75 92L74 97Q60 111 46 97Z" fill={shirtLight}/><path d="M45 92L34 99L47 107L43 112L51 120H32L37 103Z M75 92L86 99L73 107L77 112L69 120H88L83 103Z" fill={shirt}/><path d="M47 107L51 120M73 107L69 120" fill="none"/></g>}
 
   {r.shirt==="hoodie"&&<><path d="M37 96Q41 83 48 87L60 98L72 87Q79 83 83 96L72 108L60 102L48 108Z" fill={shirtLight}/><path d="M52 103v14M68 103v14" stroke={trim} strokeWidth="2"/><path d="M47 116Q60 111 73 116" fill="none"/></>}
-  {(r.shirt==="suit-open"||r.shirt==="suit-tie"||r.shirt==="missionary-shirt")&&<><path d="M43 92L60 100L77 92L72 120H48Z" fill="var(--portrait-white)"/><path d="M47 92L60 100L51 107L43 96Z M73 92L60 100L69 107L77 96Z" fill="var(--portrait-white)"/>{r.shirt!=="suit-open"&&!replaceTie&&<path data-portrait-garment-tie d="M57 101L63 101L65 116L60 120L55 116Z" fill={shirtLight}/>} {r.shirt!=="missionary-shirt"?<path d="M43 93L32 99L45 108L41 113L51 120ZM77 93L88 99L75 108L79 113L69 120Z" fill={shirt}/>:<><path d="M15 120Q19 103 35 97L44 94L49 120ZM105 120Q101 103 85 97L76 94L71 120Z" fill="var(--portrait-white)"/>{!hasAvatarSlots(r)&&<g><rect x="75" y="108" width="14" height="5" rx="1" fill={line}/><path d="M77 110h10" stroke="var(--portrait-white)" strokeWidth="1"/></g>}</>}</>}
+  {(r.shirt==="suit-open"||r.shirt==="suit-tie"||r.shirt==="missionary-shirt")&&<g stroke={seam}><path d="M42 91L60 99L78 91L73 120H47Z" fill="var(--portrait-white)"/>{r.shirt==="suit-open"?<><path data-portrait-open-shirt d="M51 92L60 110L69 92L60 98Z" fill={skin}/><path d="M48 92L59 109L49 104L43 95Z M72 92L61 109L71 104L77 95Z" fill="var(--portrait-white)"/></>:<><path d="M47 92L60 100L51 107L43 96Z M73 92L60 100L69 107L77 96Z" fill="var(--portrait-white)"/><path d="M60 100V120" stroke={shirtLight}/></>}{r.shirt==="missionary-shirt"&&!replaceTie&&<path data-portrait-garment-tie d="M57 101L63 101L65 116L60 120L55 116Z" fill={shirtLight}/>} {r.shirt!=="missionary-shirt"?<><path d="M43 93L32 99L45 108L41 113L51 120ZM77 93L88 99L75 108L79 113L69 120Z" fill={shirt}/><path d="M60 110V120" stroke={shirtLight}/><circle cx="60" cy="117" r="1.3" fill={trim}/></>:<><path d="M15 120Q19 103 35 97L44 94L49 120ZM105 120Q101 103 85 97L76 94L71 120Z" fill="var(--portrait-white)"/>{!hasAvatarSlots(r)&&<g><rect x="75" y="108" width="14" height="5" rx="1" fill={line}/><path d="M77 110h10" stroke="var(--portrait-white)" strokeWidth="1"/></g>}</>}</g>}
   {r.shirt==="tallit"&&<><path d="M35 96L47 91L48 108L53 120H23Z M85 96L73 91L72 108L67 120H97Z" fill="var(--portrait-white)"/><path d="M36 98L28 118M42 96L36 119M84 98L92 118M78 96L84 119" stroke={shirtLight} strokeWidth="3"/><path d="M24 119h28M68 119h28" stroke={line} strokeWidth="1" strokeDasharray="1 2"/></>}
-  {r.shirt==="kittel"&&<><path d="M15 120Q21 103 36 97L48 92L60 102L72 92L84 97Q99 103 105 120Z" fill="var(--portrait-white)"/><path d="M47 93L60 103L73 93M60 103V120" stroke={shirtLight} fill="none"/><circle cx="63" cy="109" r="1"/><circle cx="63" cy="116" r="1"/></>}
-  {r.shirt==="pastor-robe"&&<><path d="M41 93L60 102L79 93L86 120H34Z" fill={shirtLight}/><path d="M45 94L53 102L53 120H45Z M75 94L67 102L67 120H75Z" fill={trim}/><path d="M46 111h6M49 108v8M68 111h6M71 108v8" stroke={line}/></>}
-  {(r.shirt==="clerical-shirt"||r.shirt==="cassock")&&<><path d="M46 93Q60 98 74 93L75 103H45Z" fill={shirtLight}/><rect x="55" y="96" width="10" height="6" rx="1" fill="var(--portrait-white)"/>{r.shirt==="cassock"&&<><path d="M60 103V120" stroke={shirtLight}/>{[107,112,117].map(y=><circle key={y} cx="62" cy={y} r="1" fill={trim}/>)}</>}</>}
-  {r.shirt==="thobe"&&<><path d="M47 90L60 97L73 90L76 101H44Z" fill={shirtLight}/><path d="M60 97V119M53 103h14" stroke={line} fill="none"/><circle cx="63" cy="108" r="1.2" fill={trim}/></>}
+  {r.shirt==="kittel"&&<><path d="M15 120Q21 103 36 97L48 92L60 102L72 92L84 97Q99 103 105 120Z" fill="var(--portrait-white)"/><path d="M47 93L60 103L73 93M60 103V120" stroke={shirtLight} fill="none"/><circle cx="60" cy="109" r="1"/><circle cx="60" cy="116" r="1"/></>}
+  {r.shirt==="pastor-robe"&&<g stroke={seam}><path d="M40 92Q60 104 80 92L92 120H28Z" fill={shirt}/><path d="M43 93L52 99L52 120H42Z M77 93L68 99L68 120H78Z" fill={shirtLight}/><path d="M47 106v11M43 110h8M73 106v11M69 110h8" stroke={trim} strokeWidth="2.2"/><path d="M58 104V120M25 113L29 120M95 113L91 120" fill="none"/></g>}
+  {(r.shirt==="clerical-shirt"||r.shirt==="cassock")&&<><path d="M47 91Q60 95 73 91L74 101Q60 105 46 101Z" fill={shirt} stroke={seam}/><rect x="55.5" y="93" width="9" height="7.5" rx=".7" fill="var(--portrait-white)" stroke="none"/>{r.shirt==="cassock"&&<><path d="M60 103V120" stroke={shirtLight}/>{[107,112,117].map(y=><circle key={y} cx="60" cy={y} r="1" fill={trim}/>)}</>}</>}
+  {r.shirt==="thobe"&&<><path d="M47 90Q60 95 73 90L74 99Q60 103 46 99Z" fill={shirtLight} stroke={seam}/><path d="M57 100H63V117H57Z" fill={shirtLight} stroke={seam}/><circle cx="60" cy="108" r="1.2" fill={trim}/></>}
   {r.shirt==="abaya"&&<><path d="M47 91L60 104L73 91L83 99L71 120H49L37 99Z" fill={shirtLight}/><path d="M47 96L60 108L73 96M60 108V120" fill="none" stroke={trim} strokeWidth="2"/></>}
   {r.shirt==="burqa"&&<path d="M47 87Q60 91 73 87L92 102L105 120H15L28 102Z" fill={shirtLight}/>}
  </g>;
@@ -163,13 +163,14 @@ function FacialHair({r}:{r:CustomAvatarRecipe}){
  if(r.facialHair==="pencil-mustache")return <path d="M50 69Q56 66 60 69Q64 66 70 69" fill="none" stroke={facial} strokeWidth="1.7" strokeLinecap="round"/>;
  if(r.facialHair==="chevron-mustache")return <path d="M47 71Q50 63 60 67Q70 63 73 71L67 73L60 70L53 73Z" fill={facial} {...feature}/>;
  if(r.facialHair==="horseshoe")return <path d="M48 70Q60 64 72 70L73 84L68 84L67 73Q60 70 53 73L52 84H47Z" fill={facial} {...feature}/>;
+ const beardFit=r.version===2&&r.faceShape==="round"?"translate(60 0) scale(1.14 1) translate(-60 0)":undefined;
  const mustache=<path d="M48 70Q51 65 58 68L60 70L62 68Q69 65 72 70Q67 74 60 71Q53 74 48 70Z" fill={facial} stroke={line} strokeWidth="0.8"/>;
  if(r.facialHair==="mustache")return mustache;
  if(r.facialHair==="handlebar")return <g>{mustache}<path d="M49 71Q42 71 43 66M71 71Q78 71 77 66" stroke={facial} strokeWidth="3" fill="none" strokeLinecap="round"/></g>;
- if(r.facialHair==="connected-beard")return <g><path d="M35 43L42 45L43 64Q47 74 54 78Q60 82 66 78Q73 74 77 64L78 45L85 43L84 76Q82 94 60 99Q38 94 36 76Z" fill={facial} {...feature}/>{mustache}</g>;
- if(r.facialHair==="long-beard")return <g><path d="M36 61L46 74Q52 79 60 75Q68 79 74 74L84 61L85 82Q82 99 60 110Q38 99 35 82Z" fill={facial} {...feature}/>{mustache}</g>;
+ if(r.facialHair==="connected-beard")return <g transform={beardFit}><path d="M35 39Q39 43 41 49Q40 62 45 68Q49 72 51 74Q55 78 60 78Q65 78 69 74Q71 72 75 68Q80 62 79 49Q81 43 85 39L84 75Q82 94 60 99Q38 94 36 75Z" fill={facial} {...feature}/><path d="M48 70L47 77M72 70L73 77" stroke={facial} strokeWidth="4" strokeLinecap="round"/>{mustache}</g>;
+ if(r.facialHair==="long-beard")return <g transform={beardFit}><path d="M36 61L46 74Q52 79 60 75Q68 79 74 74L84 61L85 82Q82 99 60 110Q38 99 35 82Z" fill={facial} {...feature}/>{mustache}</g>;
  if(r.facialHair==="goatee")return <g>{mustache}<path d="M53 79Q60 83 67 79L65 88Q60 94 55 88Z" fill={facial} {...feature}/></g>;
- return <g><path d={r.facialHair==="full-beard"?"M36 61Q40 66 43 65L46 74Q52 78 56 76Q60 74 64 76Q70 78 74 74L77 65Q80 66 84 61L84 77Q82 88 60 96Q38 88 36 77Z":"M38 66Q43 70 46 75Q53 83 60 79Q67 83 74 75L82 66L81 79Q77 89 60 91Q43 89 39 79Z"} fill={facial} {...feature}/>{mustache}</g>;
+ return <g transform={beardFit}><path d={r.facialHair==="full-beard"?"M36 61Q40 66 43 65L46 74Q52 78 56 76Q60 74 64 76Q70 78 74 74L77 65Q80 66 84 61L84 77Q82 88 60 96Q38 88 36 77Z":"M38 66Q43 70 46 75Q53 83 60 79Q67 83 74 75L82 66L81 79Q77 89 60 91Q43 89 39 79Z"} fill={facial} {...feature}/>{mustache}</g>;
 }
 function Mouth({r}:{r:CustomAvatarRecipe}){
  const color=showAvatarLipstick(r)?"var(--portrait-lipstick)":"var(--portrait-lip)";
@@ -179,7 +180,7 @@ function Mouth({r}:{r:CustomAvatarRecipe}){
  const paths={calm:"M51 73Q60 79 69 73",happy:"M50 73Q60 77 70 73Q68 84 60 84Q52 84 50 73Z",thoughtful:"M52 75Q60 72 69 74",serious:"M51 75Q60 72 69 75",surprised:"M56 75Q60 69 64 75Q67 83 60 85Q53 83 56 75Z"};
  const open=expression==="happy"||expression==="surprised";
  const strokeWidth=fullness==="full"?3:fullness==="thin"?1:1.7;
- const offset=showAvatarFacialHair(r)&&!["none","stubble","sideburns"].includes(r.facialHair)?2:0;
+ const offset=showAvatarFacialHair(r)&&!["none","stubble","sideburns"].includes(r.facialHair)?0:r.version===2&&r.faceShape==="round"?-1:0;
  return <g data-portrait-mouth-expression={expression} data-portrait-lip-fullness={fullness} transform={offset?`translate(0 ${offset})`:undefined}><path data-portrait-mouth-shape d={paths[expression]} fill={open?"var(--portrait-pupil)":"none"} stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round"/>{expression==="happy"&&<path d="M54 76Q60 78 66 76" stroke="var(--portrait-white)" strokeWidth="1.4" strokeLinecap="round" fill="none"/>}</g>;
 }
 // Nested deterministic clusters: irregular cheek and nose positions, never random at render.

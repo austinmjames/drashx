@@ -9,14 +9,17 @@ import type { ExportOptions } from "./project-export-options";
 const fontFaces = [
   ["Latin", "@fontsource/noto-serif/files/noto-serif-latin-400-normal.woff2", 400],
   ["Latin", "@fontsource/noto-serif/files/noto-serif-latin-700-normal.woff2", 700],
+  ["Latin", "@fontsource/noto-serif/files/noto-serif-latin-400-italic.woff2", 400, "italic"],
   ["Hebrew", "@fontsource/noto-serif-hebrew/files/noto-serif-hebrew-hebrew-400-normal.woff2", 400],
   ["Greek", "@fontsource/noto-serif/files/noto-serif-greek-400-normal.woff2", 400],
+  ["Greek", "@fontsource/noto-serif/files/noto-serif-greek-400-italic.woff2", 400, "italic"],
   ["Greek polytonic", "@fontsource/noto-serif/files/noto-serif-greek-ext-400-normal.woff2", 400],
+  ["Greek polytonic", "@fontsource/noto-serif/files/noto-serif-greek-ext-400-italic.woff2", 400, "italic"],
 ] as const;
 const fontCSS = async (includeArabic:boolean) => {
-  const existing=await Promise.all(fontFaces.map(async ([name,path,weight]) => {
+  const existing=await Promise.all(fontFaces.map(async ([name,path,weight,style="normal"]) => {
     const buffer = await readFile(join(process.cwd(), "node_modules", path));
-    return `@font-face{font-family:"${name}";src:url(data:font/woff2;base64,${buffer.toString("base64")}) format("woff2");font-weight:${weight};font-display:block}`;
+    return `@font-face{font-family:"${name}";src:url(data:font/woff2;base64,${buffer.toString("base64")}) format("woff2");font-weight:${weight};font-style:${style};font-display:block}`;
   }));
   if(includeArabic){
     const buffer=await readFile(join(process.cwd(),"public/fonts/NotoNaskhArabic-Regular.ttf"));

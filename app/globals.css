@@ -16,6 +16,7 @@
   --text-primary: #191b23;
   --text-inverted: #f3f2fb;
   --text-secondary: #424754;
+  --text-word-affix: #696a70;
   --text-secondary-elevated: #3a404e;
   --border-subtle: #dce1eb;
   --border-strong: #c4cad8;
@@ -60,6 +61,7 @@
   --text-primary: #e4e6f1;
   --text-inverted: #242731;
   --text-secondary: #c3c8d7;
+  --text-word-affix: #9799a0;
   --text-secondary-elevated: #d2d7e6;
   --border-subtle: #3a4050;
   --border-strong: #4e5668;
@@ -108,6 +110,7 @@
   --color-fg-primary: var(--text-primary);
   --color-fg-inverted: var(--text-inverted);
   --color-fg-secondary: var(--text-secondary);
+  --color-fg-word-affix: var(--text-word-affix);
   --color-fg-secondary-elevated: var(--text-secondary-elevated);
   --color-border-subtle: var(--border-subtle);
   --color-border-strong: var(--border-strong);
@@ -397,12 +400,14 @@ select:not([multiple]):not([size]):not([data-native-select="custom"])[aria-inval
   }
 }
 
-/* Only suppress site-wide controls when a navigation shell exists. */
+/* Apply the route snapshot from middleware during streamed loading; the
+   shell selector also handles mounted navigation outside the header. */
+header[data-workspace-route="true"] [data-site-only-navigation] { display: none; }
 body:has(:is(.dx-project-layout:not([hidden], [hidden] *, [style*="display: none"], [style*="display:none"]),[data-global-navigation])) [data-site-only-navigation] {
   display: none;
 }
 
-body:not(:has(:is(.dx-project-layout:not([hidden], [hidden] *, [style*="display: none"], [style*="display:none"]),[data-global-navigation]))) [data-project-books-trigger] {
+body:not(:has(:is(header[data-workspace-route="true"],.dx-project-layout:not([hidden], [hidden] *, [style*="display: none"], [style*="display:none"]),[data-global-navigation]))) [data-project-books-trigger] {
   display: none;
 }
 
@@ -724,7 +729,7 @@ body:not(:has(:is(.dx-project-layout:not([hidden], [hidden] *, [style*="display:
 .dx-custom-avatar[data-avatar-background="gradient-sunset"] { --avatar-fill: linear-gradient(145deg,#ffe1c7,#f4bed2); }
 .dx-custom-avatar[data-avatar-background="gradient-forest"] { --avatar-fill: linear-gradient(145deg,#accdc0,#dfefc9); }
 .dx-custom-avatar[data-avatar-background="gradient-slate"] { --avatar-fill: linear-gradient(145deg,#d8ddeb,#e9eff7); }
-.dx-custom-avatar[data-avatar-background="gradient-rainbow"] { --avatar-fill: linear-gradient(135deg,#efcfd5,#f1ddba,#e7e4bc,#c6dfcf,#c5d9ee,#dfcce9); }
+.dx-custom-avatar[data-avatar-background="gradient-rainbow"] { --avatar-fill: linear-gradient(135deg,#f7aebe,#facb9b,#f2e6a6,#bce7b9,#b4d9f5,#d9bcf5); }
 .dx-profile-avatar[data-avatar-foreground="navy"] { --avatar-ink: #173659; }
 .dx-profile-avatar[data-avatar-foreground="plum"] { --avatar-ink: #482556; }
 .dx-profile-avatar[data-avatar-foreground="forest"] { --avatar-ink: #15473d; }
@@ -794,13 +799,13 @@ body:not(:has(:is(.dx-project-layout:not([hidden], [hidden] *, [style*="display:
 .dx-custom-avatar[data-eye-color="blue"] { --portrait-eye: #5281a5; }
 .dx-custom-avatar[data-eye-color="gray"] { --portrait-eye: #7a8792; }
 .dx-custom-avatar[data-eye-color="black"] { --portrait-eye: #2c2528; }
-.dx-custom-avatar[data-shirt-color="navy"] { --portrait-shirt: #273c59; --portrait-shirt-light: #526b8d; }
-.dx-custom-avatar[data-shirt-color="charcoal"] { --portrait-shirt: #41454e; --portrait-shirt-light: #6e7583; }
+.dx-custom-avatar[data-shirt-color="navy"] { --portrait-shirt: #273c59; --portrait-shirt-light: #526b8d; --portrait-shirt-seam: var(--portrait-shirt-light); }
+.dx-custom-avatar[data-shirt-color="charcoal"] { --portrait-shirt: #41454e; --portrait-shirt-light: #6e7583; --portrait-shirt-seam: var(--portrait-shirt-light); }
 .dx-custom-avatar[data-shirt-color="olive"] { --portrait-shirt: #64734e; --portrait-shirt-light: #91a171; }
-.dx-custom-avatar[data-shirt-color="burgundy"] { --portrait-shirt: #7e344e; --portrait-shirt-light: #b65e75; }
+.dx-custom-avatar[data-shirt-color="burgundy"] { --portrait-shirt: #7e344e; --portrait-shirt-light: #b65e75; --portrait-shirt-seam: var(--portrait-shirt-light); }
 .dx-custom-avatar[data-shirt-color="cream"] { --portrait-shirt: #e4d2ab; --portrait-shirt-light: #fff3d2; }
 .dx-custom-avatar[data-shirt-color="ochre"] { --portrait-shirt: #bc8736; --portrait-shirt-light: #eabb62; }
-.dx-custom-avatar[data-shirt-color="teal"] { --portrait-shirt: #377b7c; --portrait-shirt-light: #77b1af; }
+.dx-custom-avatar[data-shirt-color="teal"] { --portrait-shirt: #377b7c; --portrait-shirt-light: #77b1af; --portrait-shirt-seam: var(--portrait-shirt-light); }
 .dx-custom-avatar[data-shirt-color="lavender"] { --portrait-shirt: #8c7db0; --portrait-shirt-light: #c3b4e0; }
 .dx-custom-avatar[data-shirt-color="rust"] { --portrait-shirt: #af624a; --portrait-shirt-light: #d99577; }
 .dx-custom-avatar[data-shirt-color="white"] { --portrait-shirt: #eeece5; --portrait-shirt-light: #ffffff; }
@@ -834,3 +839,13 @@ body:not(:has(:is(.dx-project-layout:not([hidden], [hidden] *, [style*="display:
 .scripture-section.scripture-grc { --section-font-base: 18px; }
 .scripture-section[data-section-text-role="original"] { --section-scale: var(--reader-original-scale, 1); }
 .scripture-section[data-section-text-role="translation"] { --section-scale: var(--reader-scale, 1); }
+
+/* Preserve a non-color affix cue when the OS replaces author colors. */
+@media (forced-colors: active) {
+  [data-word-segment="prefix"], [data-word-segment="suffix"],
+  [data-word-pronunciation-segment="prefix"], [data-word-pronunciation-segment="suffix"] {
+    text-decoration: underline dotted;
+    text-decoration-thickness: 1px;
+    text-underline-offset: .3em;
+  }
+}

@@ -1,3 +1,4 @@
+import { FootnoteText } from "@/app/components/footnote-text";
 import {namedComparisonChoice,namedComparisonCells} from "@/lib/named-translation-comparison";
 import {readProjectTranslationFamilies} from "@/lib/project-translation-families-server";
 import {reuseChoices} from "@/lib/project-translation-families";
@@ -196,7 +197,7 @@ function ReplyCard({ action, reply, commentary, verse, me, access, initials, nam
 function Footnotes({ notes, anchor }: { notes: Footnote[]; anchor: string }) {
   if (!notes.length) return null;
   return <ol aria-label="Footnotes" className="space-y-1 text-sm text-fg-secondary">{[...notes].sort(ascending).map((note) =>
-    <li key={note.sort_order} id={`${anchor}-fn-${note.sort_order}`} className="scroll-mt-24 break-words"><span className="rounded bg-surface-elevated px-1 font-mono font-semibold">{`{${note.sort_order}}`}</span> {note.body}</li>
+    <li key={note.sort_order} id={`${anchor}-fn-${note.sort_order}`} className="scroll-mt-24 whitespace-pre-wrap break-words"><span className="rounded bg-surface-elevated px-1 font-mono font-semibold">{`{${note.sort_order}}`}</span> <FootnoteText body={note.body}/></li>
   )}</ol>;
 }
 

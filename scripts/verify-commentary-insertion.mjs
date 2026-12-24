@@ -200,7 +200,87 @@ try {
   }
   assert.ok(ready);
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH ?? (await bundled.executablePath()), args: bundled.args });
-  if(process.argv.includes("--unlinked-footnote-dialog")){
+  if(process.argv.includes("--footnote-italics")){
+    for(const width of [320,390,768,1280]){
+      const plain="Book Title — λόγος שָׁלוֹם";
+      notes[0].body="Legacy commentary {{fn:1}}.";
+      notes[0].body_doc=null;
+      notes[0].commentary_footnotes=[{sort_order:1,body:plain},{sort_order:2,body:"Literal *asterisks*"}];
+      const context=await browser.newContext({viewport:{width,height:850},hasTouch:width<768,isMobile:width<768,reducedMotion:"reduce",colorScheme:width===768?"dark":"light"});
+      await context.addCookies([{name:"sb-127-auth-token",value:session(editor),url:base}]);
+      const page=await context.newPage();page.setDefaultTimeout(25000);
+      const errors=[];page.on("pageerror",error=>errors.push(error.message));
+      const url=base+"/projects/reader-fixture/commentary/genesis/1";
+      const open=async()=>{
+        await page.goto(url);
+        await page.getByRole("button",{name:"Open commentary for Genesis 1:1",exact:true}).click();
+        const panel=width<768?page.getByRole("dialog",{name:"Commentary",exact:true}):page.getByRole("complementary",{name:"Commentary panel"});
+        const card=panel.locator("#commentary-101");
+        await card.waitFor();
+        return {panel,card};
+      };
+      let {panel,card}=await open();
+      const edit=async()=>{
+        if(width>=768)await card.hover();
+        await card.getByRole("button",{name:"Commentary options",exact:true}).click();
+        await page.getByRole("dialog",{name:"Commentary actions",exact:true}).getByRole("button",{name:"Edit commentary",exact:true}).click();
+        const edit=panel.getByRole("region",{name:"Edit commentary editor",exact:true});
+        await edit.getByText("Footnotes (2)",{exact:true}).click();
+        return edit;
+      };
+      let composer=await edit();
+      await composer.getByRole("button",{name:"Edit footnote 1",exact:true}).click();
+      const modal=page.getByRole("dialog",{name:"Edit footnote",exact:true});
+      const textbox=modal.getByRole("textbox",{name:"Footnote text",exact:true});
+      const italic=modal.getByRole("button",{name:"Italic",exact:true});
+      await textbox.waitFor();
+      assert.equal(await textbox.evaluate(el=>getComputedStyle(el).fontWeight),"400");
+      assert.equal(await textbox.innerText(),plain);
+      assert.equal(await italic.getAttribute("aria-pressed"),"false");
+      const bounds=await italic.boundingBox();assert(bounds&&bounds.width>=44&&bounds.height>=44);
+      await page.waitForFunction(()=>document.activeElement?.getAttribute("aria-label")==="Footnote text");
+      await textbox.evaluate(el=>{
+        const text=el.querySelector("p").firstChild;
+        const range=document.createRange();
+        range.setStart(text,0);range.setEnd(text,10);
+        const selection=window.getSelection();
+        selection.removeAllRanges();selection.addRange(range);
+      });
+      await page.waitForFunction(()=>window.getSelection()?.toString()==="Book Title");
+      if(width<768)await italic.tap();else await italic.click();
+      const italicized=textbox.locator("em");await italicized.waitFor();
+      assert.equal(await italicized.innerText(),"Book Title");
+      assert.equal(await italicized.evaluate(el=>getComputedStyle(el).fontStyle),"italic");
+      await modal.getByRole("button",{name:"Save footnote",exact:true}).click();
+      await modal.waitFor({state:"hidden"});
+      await composer.locator("em:visible").filter({hasText:"Book Title"}).waitFor();
+      await composer.getByRole("button",{name:"Save commentary",exact:true}).click();
+      await composer.waitFor({state:"hidden"});
+      assert.match(notes[0].commentary_footnotes[0].body,/Book Title/);
+      assert.equal(notes[0].commentary_footnotes[1].body,"Literal *asterisks*");
+      ({panel,card}=await open());
+      await card.locator("em").filter({hasText:"Book Title"}).waitFor();
+      assert(await card.getByText("Literal *asterisks*",{exact:false}).isVisible());
+      composer=await edit();
+      await composer.getByRole("button",{name:"Edit footnote 1",exact:true}).click();
+      await textbox.locator("em").filter({hasText:"Book Title"}).waitFor();
+      await modal.getByRole("button",{name:"Cancel",exact:true}).click();
+      await modal.waitFor({state:"hidden"});
+      await composer.getByRole("button",{name:"Add footnote",exact:true}).click();
+      const fresh=page.getByRole("dialog",{name:"Add footnote",exact:true});
+      const freshText=fresh.getByRole("textbox",{name:"Footnote text"});
+      await freshText.press("Control+z");
+      assert.equal((await freshText.innerText()).trim(),"","Undo does not leak another note");
+      await freshText.fill("New source");
+      await freshText.press("Escape");
+      await fresh.waitFor({state:"hidden"});
+      assert(await composer.isVisible());
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+      assert.deepEqual(errors,[]);
+      console.log(width+"px footnote normal weight, accessible inline italic, save/reopen reader, unchanged legacy note, undo isolation and Escape PASS");
+      await context.close();
+    }
+  } else if(process.argv.includes("--unlinked-footnote-dialog")){
     for(const width of [320,390,768,1280]){
       notes[0].body="Legacy commentary.";
       notes[0].body_doc=null;

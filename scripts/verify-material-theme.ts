@@ -8,6 +8,8 @@ const pairs = [
   ["--md-sys-color-on-secondary-container", "--md-sys-color-secondary-container"],
   ["--text-primary", "--bg-canvas"],
   ["--text-secondary-elevated", "--bg-surface-elevated"],
+  ["--text-word-affix", "--md-sys-color-dialog-surface"],
+  ["--text-primary", "--md-sys-color-dialog-surface"],
 ] as const;
 const rgb = (hex: string) => hex.slice(1).match(/../g)!.map(value => parseInt(value, 16));
 const linear = (value: number) => {
@@ -31,6 +33,10 @@ for (const theme of [":root", ".dark"]) {
     const values = [luminance(role(text)), luminance(role(surface))].sort((a,b)=>b-a);
     assert.ok((values[0]+0.05)/(values[1]+0.05)>=4.5,`${theme}: ${text} must contrast with ${surface}`);
   }
+  const affix = rgb(role("--text-word-affix"));
+  assert.ok(Math.max(...affix) - Math.min(...affix) <= 10, `${theme}: affixes must stay neutral gray`);
+  const tones = [luminance(role("--text-word-affix")), luminance(role("--text-primary"))].sort((a,b)=>b-a);
+  assert.ok((tones[0]+0.05)/(tones[1]+0.05)>=2.2,`${theme}: affixes must be visibly distinct from stems`);
   const channels = rgb(role("--highlight-selection"));
   assert.ok(Math.max(...channels) - Math.min(...channels) <= 8,`${theme}: verse selection must stay neutral`);
 }

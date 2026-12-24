@@ -1,3 +1,4 @@
+import { footnoteRuns } from "./footnote-format";
 import { exportCreditLabel } from "./export-credits";
 import { footnoteNode, readFootnoteBody } from "./manuscript-footnotes";
 import { parseArticleReference } from "./article-reference";
@@ -27,13 +28,19 @@ function isolatedText(text: string): string {
   }).join("");
 }
 
+function footnoteHtml(body: string) {
+  return footnoteRuns(body).map(run => {
+    const text = isolatedText(run.text).replaceAll("\n","<br>");
+    return run.italic ? `<em>${text}</em>` : text;
+  }).join("");
+}
 type Note = { sort_order: number; body: string };
 function formatter(footnotes: Note[], notes: string[]) {
   return (value: string) => value.split(/(\{\{fn:\d+\}\})/u).map((part, i) => {
     if (i % 2 === 0) return isolatedText(part);
     const byOrder = footnotes.find(n => n.sort_order === Number(part.slice(5,-2)));
     if (!byOrder) return escapePrint(part);
-    const newIndex = notes.push(isolatedText(byOrder.body)) - 1;
+    const newIndex = notes.push(footnoteHtml(byOrder.body)) - 1;
     return `<sup data-note="${newIndex}"></sup>`;
   }).join("");
 }
@@ -46,7 +53,7 @@ function richHtml(node: RichNode, text: (value: string) => string, notes: string
   if (node.type === footnoteNode) {
     const body = readFootnoteBody(node.attrs?.body);
     if (!body) return "";
-    const index = notes.push(isolatedText(body)) - 1;
+    const index = notes.push(footnoteHtml(body)) - 1;
     return `<sup data-note="${index}"></sup>`;
   }
   if (node.type === "hardBreak") return "<br>";

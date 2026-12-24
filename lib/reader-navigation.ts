@@ -55,6 +55,11 @@ export function browserStart(book?: string, naming: ReaderNaming = "neutral"): B
   return {kind: "book", slug: book, ...(path ? {path} : {})};
 }
 
+/** Book picker opens at the current book's parent rather than its chapters. */
+export function bookPickerStart(book: string, chapters: ChapterIndex, naming: ReaderNaming = "neutral"): BrowserLevel {
+  return browserView(browserStart(book,naming),chapters,naming).parent ?? {kind:"library"};
+}
+
 const categoryLabel = (title: string) => title === "Nevi'im" ? "Prophets" : title === "Ketuvim" ? "Writings" : title;
 
 export function browserView(level: BrowserLevel, chapters: ChapterIndex, naming: ReaderNaming = "neutral") {

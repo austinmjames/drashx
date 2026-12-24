@@ -17,6 +17,7 @@ import {introDocumentText,introFootnotes,type IntroNode} from "@/lib/chapter-int
 import {articleCharacterCount,articleCountLabel,effectiveArticleLimit,LEGACY_ARTICLE_LIMIT} from "@/lib/article-length";
 import { numberedArticleEditorDocument } from "@/lib/manuscript-footnotes";
 import { FootnoteReference,replaceFootnoteDocument } from "@/app/components/manuscript-footnote-node";
+import { footnotePlainText } from "@/lib/footnote-format";
 import { ManuscriptFootnoteControls } from "@/app/components/manuscript-footnote-controls";
 import { useActionConfirmation } from "@/app/components/action-confirmation";
 import {commentaryDraftStorage} from "@/lib/commentary-draft";
@@ -150,7 +151,7 @@ export function IntroEditor({ title, hideTitle = false, document, planLimit=LEGA
       <p>{recovered.baseline===baseRevision?"An unsaved article draft is available in this tab.":"This article has a newer saved revision. Review the older draft without replacing it."}</p>{recovered.possiblySubmitted&&<p>We could not confirm a previous save. Check the article list before creating another copy.</p>}<div className="flex flex-wrap gap-2">
         {recovered.baseline===baseRevision?<button type="button" disabled={!editor} className={accountSecondaryButtonClass} onClick={restoreRecovery}>Recover draft</button>:<button type="button" className={accountSecondaryButtonClass} aria-expanded={showOlder} onClick={()=>setShowOlder(value=>!value)}>Review draft text</button>}
         <button type="button" className={accountSecondaryButtonClass} onClick={discardRecovery}>Discard draft</button>
-      </div>{showOlder&&<label className="grid gap-1">Recovered draft text<textarea readOnly rows={5} className={accountControlClass} dir="auto" value={[recovered.title,introDocumentText(recovered.document),...introFootnotes(recovered.document).map(note=>`${note.number}. ${note.body}`)].filter(Boolean).join("\n\n")}/></label>}
+      </div>{showOlder&&<label className="grid gap-1">Recovered draft text<textarea readOnly rows={5} className={accountControlClass} dir="auto" value={[recovered.title,introDocumentText(recovered.document),...introFootnotes(recovered.document).map(note=>`${note.number}. ${footnotePlainText(note.body)}`)].filter(Boolean).join("\n\n")}/></label>}
     </div></StatusNotice>}
     <fieldset disabled={pending||blocked} inert={blocked} className="grid min-w-0 w-full grid-cols-[minmax(0,1fr)] gap-4">
     <div className="grid min-w-0 gap-2 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">

@@ -36,6 +36,7 @@ const nextConfig: NextConfig = {
       "./node_modules/playwright-core/browsers.json",
       "./node_modules/@fontsource/noto-serif*/files/*-400-normal.woff2",
       "./node_modules/@fontsource/noto-serif/files/*-700-normal.woff2",
+      "./node_modules/@fontsource/noto-serif/files/*-400-italic.woff2",
       "./node_modules/@fontsource/noto-serif*/package.json",
       "./public/fonts/NotoNaskhArabic-Regular.ttf",
     ],

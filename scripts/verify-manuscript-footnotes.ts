@@ -79,3 +79,40 @@ assert.deepEqual(studioFootnotes(JSON.stringify(afterRemoval.notes)), [
 assert.deepEqual(openTranslationFootnotes(afterRemoval.body, afterRemoval.notes).unlinked, [afterRemoval.notes[1]]);
 assert.deepEqual(packTranslationFootnotes(doc([text("Now a plain translation.")]), []), {body:"Now a plain translation.",notes:[]});
 console.log("Verified translation line breaks, sequential numbering, delete-and-save, and legacy retention.");
+
+
+import { footnoteEditorDocument, footnotePlainText, footnoteRuns, serializeFootnoteDocument } from "../lib/footnote-format";
+const formatted = serializeFootnoteDocument({type:"doc",content:[
+  paragraph([text("Source "), {type:"text",text:"A <unsafe> λόγος", marks:[{type:"italic"}]}, text(" — שָׁלוֹם")]),
+  paragraph([text("Next line")]),
+]});
+assert.deepEqual(footnoteRuns(formatted),[
+  {text:"Source ",italic:false},
+  {text:"A <unsafe> λόγος",italic:true},
+  {text:" — שָׁלוֹם\nNext line",italic:false},
+]);
+assert.equal(serializeFootnoteDocument(footnoteEditorDocument(formatted)),formatted);
+// Before this release, the UI renders body as plain text. Even that fallback
+// still shows readable prose rather than a serialized document.
+assert.equal(formatted,"{{dx-footnote:v1}}Source *A <unsafe> λόγος* — שָׁלוֹם\nNext line");
+const escapedMarkup=serializeFootnoteDocument(doc([text("Literal *x* \\ "),{type:"text",text:"a*b\\c",marks:[{type:"italic"}]}]));
+assert.equal(footnotePlainText(escapedMarkup),"Literal *x* \\ a*b\\c");
+assert.equal(serializeFootnoteDocument(footnoteEditorDocument(escapedMarkup)),escapedMarkup);
+for(const invalid of ["{{dx-footnote:v1}}unfinished *note","{{dx-footnote:v1}}double **marks","{{dx-footnote:v1}}bad \\q"])assert.equal(footnotePlainText(invalid),invalid);
+
+assert.equal(footnotePlainText(formatted),"Source A <unsafe> λόγος — שָׁלוֹם\nNext line");
+for(const legacy of ["Literal *asterisks* & <tags>","{{dx-footnote:v1}}not markup", "Unformatted\nText"]){
+  assert.equal(footnotePlainText(legacy),legacy);
+  assert.equal(serializeFootnoteDocument(footnoteEditorDocument(legacy)),legacy);
+}
+const formattedArticle=normalizeIntroDocument(JSON.stringify(doc([text("Body"),marker(formatted)])))!;
+assert.equal(introFootnotes(formattedArticle.document)[0].body,formatted);
+const orderedNotes=packCommentaryFootnotes(doc([text("A body"),marker(formatted),marker("Legacy")]));
+assert.equal(studioFootnotes(JSON.stringify(orderedNotes.notes))?.[0].body,formatted);
+const translationNotes=packTranslationFootnotes(doc([text("Translation"),marker(formatted)]),[]);
+assert.equal(translationNotes.notes[0].body,formatted);
+const printSections=sectionsForPrint({title:"Test",chapters:[],matter:[],notices:[],
+  projectIntros:[{title:"Example",body:formattedArticle.body,body_doc:formattedArticle.document}]}, {...defaultsForExport("Test",[]),commentary:true});
+const printed=printSections.flatMap(section=>section.blocks.flatMap(block=>block.notes));
+assert.equal(printed[0],'Source <em>A &lt;unsafe&gt; <bdi lang="grc" dir="ltr">λόγος</bdi></em> — <bdi lang="he" dir="rtl">שָׁלוֹם</bdi><br>Next line');
+console.log("Verified formatted notes: literal legacy text, italic spans, script text, safe print HTML, serialization and shared storage.");

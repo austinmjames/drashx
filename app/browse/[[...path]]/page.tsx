@@ -108,7 +108,7 @@ export default async function BrowsePage({ params, searchParams }: Params) {
 
         <TraditionIndex searchParams={searchParams} />
       </Suspense>}
-      {target.kind === "category" && (target.category.slug==="quran"||target.category.slug==="book-of-mormon")&&<Suspense fallback={<Skeleton className="h-14 w-full"/>}><SectionCategoryLink slug={target.category.slug}/></Suspense>}
+      {target.kind === "category" && (target.category.slug==="quran"||target.category.slug==="book-of-mormon"&&!findCatalogBook("1-nephi")?.chapters.length)&&<Suspense fallback={<Skeleton className="h-14 w-full"/>}><SectionCategoryLink slug={target.category.slug}/></Suspense>}
       {target.kind === "category" && <BrowseRows label="Subcategories" items={childCategories(target.category.slug)
         .filter(({ slug }) => categoryHasText(slug))
         .map(({ slug, name }) => ({ href: browsePath([target.category.slug, slug]), name }))} />}
@@ -155,7 +155,10 @@ async function TraditionIndex({searchParams}: Pick<Params, "searchParams">) {
   const islamCollections=[...(quran?[{name:quran.title,href:sectionReaderHref(quran.slug)}]:[]),...(hadeethEncAvailable()?[{name:hadeethEncTitle,href:hadeethEncPath}]:[])];
   if(islamCollections.length)browseReligions.push({id:"islam",label:"Islam",href:islamCollections.length===1?islamCollections[0].href:"/browse?tradition=islam",collections:islamCollections});
   if((await searchParams).tradition==="islam"&&islamCollections.length)return <><header className={pageTitleRowClass}><PageBackLink href="/browse?tradition=all" label="All religions"/><h2 className="text-xl font-semibold">Islam</h2></header><BrowseRows label="Islamic texts" items={islamCollections}/><ResearchTools/></>;
-  if(mormon)browseReligions.push({id:"latter-day-saint",label:"Latter-day Saint",href:sectionReaderHref(mormon.slug),collections:[...bibleBrowseReligions.find(r=>r.id==="christianity")!.collections,{name:mormon.title,href:sectionReaderHref(mormon.slug)}]});
+  const mormonScripture = findCatalogBook("1-nephi")?.chapters.length
+    ? {name:"Book of Mormon",href:browsePath(["book-of-mormon"])}
+    : mormon ? {name:mormon.title,href:sectionReaderHref(mormon.slug)} : null;
+  if(mormonScripture)browseReligions.push({id:"latter-day-saint",label:"Latter-day Saint",href:mormonScripture.href,collections:[...bibleBrowseReligions.find(r=>r.id==="christianity")!.collections,mormonScripture]});
   if ((await searchParams).tradition === "all") return <><ReligionSelector religions={browseReligions}/><ResearchTools/></>;
   const account=await loadAccountShell();
   if(!account.signedIn)return <><ReligionSelector religions={browseReligions}/><ResearchTools/></>;

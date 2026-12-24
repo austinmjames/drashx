@@ -1,4 +1,5 @@
-import {entityHref,normalizeEntityQuery,type ResearchEntitySummary} from "./research-entities";
+import {entityHref,type ResearchEntitySummary} from "./research-entities";
+import {normalizeResearchDisplayQuery,researchNameLabel} from "./research-display";
 import {historicalEvents} from "./research-timelines";
 import {normalizeStrongId,strongConcordanceHref} from "./strongs-lookup";
 import type {SearchHit} from "./site-search";
@@ -12,11 +13,11 @@ const tools=[
  {title:"Offline library",aliases:["offline","offline reading","downloads"],href:"/offline/index.html",detail:"Download public Scripture for offline study"},
 ] as const;
 const score=(raw:string,terms:readonly string[])=>{
- const norm=terms.map(normalizeEntityQuery);
+ const norm=terms.map(normalizeResearchDisplayQuery);
  return norm.includes(raw)?0:norm.some(t=>t.startsWith(raw))?1:norm.some(t=>t.includes(raw))?2:-1;
 };
 export function resourceSearch(raw:string,entities:readonly ResearchEntitySummary[],exactOnly=false):SearchHit[]{
- const term=normalizeEntityQuery(raw);
+ const term=normalizeResearchDisplayQuery(raw);
  if(term.length<2||raw.length>100)return [];
  const result:Array<{rank:number;hit:SearchHit}>=[];
  const push=(rank:number,title:string,href:string,detail:string)=>{
@@ -32,7 +33,7 @@ export function resourceSearch(raw:string,entities:readonly ResearchEntitySummar
   const rank=score(mapQuery??term,[entity.name,...entity.aliases,...entity.forms.map(f=>f.text)]);
   if(mapQuery&&(!entity.hasLocations||entity.kind!=="place"))continue;
   const href=mapQuery?"/research/maps-timelines?place="+entity.id.replace(":","-"):entityHref(entity.id);
-  push(rank,entity.name,href,[mapQuery?"Map":entity.kind==="place"?"Biblical place":"Biblical person",entity.description??entity.region??entity.sourceType].filter(Boolean).join(" · "));
+  push(rank,researchNameLabel(entity.name),href,[mapQuery?"Map":entity.kind==="place"?"Biblical place":"Biblical person",entity.description??entity.region??entity.sourceType].filter(Boolean).join(" · "));
  }
  return result.sort((a,b)=>a.rank-b.rank).map(row=>row.hit).slice(0,4);
 }

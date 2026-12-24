@@ -6,6 +6,7 @@ import { MobileNavigation } from "./mobile-navigation";
 import { DxMonogram } from "./dx-monogram";
 import Link from "next/link";
 import { ProfileMenu } from "@/app/components/profile-menu";
+import { SiteHeaderFrame } from "./site-header-frame";
 import { SiteHeaderSize } from "@/app/components/site-header-size";
 import { ReaderHeaderOptions } from "@/app/components/reader-options";
 import { ReferenceSearch } from "@/app/components/reference-search";
@@ -25,7 +26,7 @@ export async function SiteHeader() {
 
   return (
     <>
-      <header className="sticky top-0 z-30 bg-md-surface-container pt-[env(safe-area-inset-top)] md:pt-0">
+      <SiteHeaderFrame initialPath={requestHeaders.get("x-drashx-navigation-path")??"/"}>
         <SiteHeaderSize />
         <div className={`dx-site-header-frame mx-auto flex min-h-16 w-full items-center gap-1 px-2 py-2 sm:gap-3 md:px-6 ${user?"max-w-none":"max-w-6xl"}`}>
           <Link href="/" aria-label="DrashX home" className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring">
@@ -53,7 +54,7 @@ export async function SiteHeader() {
           </nav>
         </div>
         {user&&<WorkspaceProjectHeader invitationCount={invitationCount} projects={projects} resumeSlug={resume?.project.slug??null} resumeHref={resume?.href??null} storageKey={projectResumeCookie(user.id)+":rail"} initialPath={requestHeaders.get("x-drashx-navigation-path")??"/"}/>}
-      </header>
+      </SiteHeaderFrame>
     </>
   );
 }
