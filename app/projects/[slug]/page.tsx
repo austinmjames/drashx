@@ -247,6 +247,8 @@ async function ProjectDetail({
       {error && query.saveFailed === "1" ? <RedirectErrorToast message={projectError} parameter="saveFailed" /> : null}
       {query.publicationError==="1"&&<StatusNotice tone="error">Project visibility was not changed. Review the current details and try again.</StatusNotice>}
       {query.publicationSaved==="1"&&<RedirectSuccessToast message="Project visibility updated." parameter="publicationSaved"/>}
+      {query.publicationIconSaved==="1"&&<RedirectSuccessToast message="Public project icon updated." parameter="publicationIconSaved"/>}
+      {query.publicationIconError==="1"&&<RedirectErrorToast message="The public icon was not changed. Refresh and review it again." parameter="publicationIconError"/>}
       <div data-project-dashboard className="grid min-w-0 items-start gap-3 sm:gap-4 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
       <section aria-label="Project details" className="grid min-w-0 gap-2 rounded-2xl bg-md-surface-container p-3 sm:p-4 lg:col-start-1 lg:row-start-1">
         <div className="grid min-w-0 grid-cols-[4.5rem_minmax(0,1fr)] items-start gap-2 sm:grid-cols-[5rem_minmax(0,1fr)] sm:gap-4">

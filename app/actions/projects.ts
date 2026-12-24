@@ -241,6 +241,20 @@ export async function setProjectPublication(form:FormData){
  revalidatePath(path);revalidatePath("/published-projects/[publicId]","page");redirect(path+"?publicationSaved=1");
 }
 
+/** Independent, explicitly reviewed public icon. The RPC checks exact prior and current badges. */
+export async function setProjectPublicIcon(form:FormData){
+ const {supabase,projectId,path}=await requireAccessOwner(form);
+ const revision=form.get("revision"),previous=form.get("previousBadge"),next=form.get("badge");
+ if(form.get("iconConsent")!=="yes"||typeof revision!=="string"||!/^\d{1,15}$/.test(revision)
+  ||typeof previous!=="string"||previous.length>4096||typeof next!=="string"||next.length>4096)redirect(path+"?publicationIconError=1#project-publication");
+ let prior:unknown,badge:unknown;
+ try{prior=JSON.parse(previous);badge=JSON.parse(next);}catch{redirect(path+"?publicationIconError=1#project-publication");}
+ if([prior,badge].some(value=>value!==null&&(typeof value!=="object"||Array.isArray(value))))redirect(path+"?publicationIconError=1#project-publication");
+ const result=await supabase.rpc("set_my_project_publication_icon",{p_project:projectId,p_revision:Number(revision),p_previous_badge:prior,p_badge:badge});
+ if(result.error||result.data!==true)redirect(path+"?publicationIconError=1#project-publication");
+ revalidatePath(path);revalidatePath("/published-projects/[publicId]","page");redirect(path+"?publicationIconSaved=1#project-publication");
+}
+
 /** Exact compare-and-swap for inline details and Undo, backed by existing project RLS. */
 export async function saveProjectDetail(slug: string, field: import("@/lib/project-detail-edit").ProjectDetailField, expected: import("@/lib/project-detail-edit").ProjectDetailSnapshot, raw: string): Promise<import("@/lib/project-detail-edit").ProjectDetailResult> {
   const { normalizeProjectDetail } = await import("@/lib/project-detail-edit");
