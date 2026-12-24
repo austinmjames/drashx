@@ -30,7 +30,9 @@ const progress = {
   ],
 };
 let estimateFixture = "normal";
-const dashboardFixture=process.argv.includes("--project-dashboard-only");
+const automaticIdentityFixture=process.argv.includes("--public-identity-only");
+const dashboardFixture=automaticIdentityFixture||process.argv.includes("--project-dashboard-only");
+const identityResaves=[];
 const publicId="00000000-0000-4000-8000-000000000401";
 const publicUpdate={id:"00000000-0000-4000-8000-000000000402",title:"Approved milestone",body:"The public sees only this approved update.",updated_at:"2026-12-20T12:00:00Z"};
 const hiddenUpdate={id:"00000000-0000-4000-8000-000000000403",title:"Hidden newer draft",body:"Private administrative update not approved for other members.",updated_at:"2026-12-21T12:00:00Z"};
@@ -82,13 +84,17 @@ const fixture = createServer(async (req, res) => {
     if(dashboardFixture&&entity==="work_publication_available")return send(role==="owner");
     if(dashboardFixture&&entity==="my_project_publication"){
       assert.equal(role,"owner");
-      return send({enabled:true,published:true,public_id:publicId,revision:1,current_title:project.title,current_about:project.description,current_badge:{shape:"paper",fill:"gold",symbol:"scales",ink:"forest",letter:null},current_start_date:"2026-12-13",current_collaborator_count:3,current_progress:{verses:27,commentary:6,articles:3},published_title:project.title,published_about:project.description,published_badge:null,published_start_date:"2026-12-13",published_collaborator_count:3,published_progress:null,show_public_works:false});
+      return send({enabled:true,published:true,identity_auto_sync:automaticIdentityFixture,public_id:publicId,revision:1,current_title:project.title,current_about:project.description,current_badge:{shape:"paper",fill:"gold",symbol:"scales",ink:"forest",letter:null},current_start_date:"2026-12-13",current_collaborator_count:3,current_progress:{verses:27,commentary:6,articles:3},published_title:project.title,published_about:project.description,published_badge:null,published_start_date:"2026-12-13",published_collaborator_count:3,published_progress:null,show_public_works:false});
     }
     if (entity === "project_progress") {
       assert.ok(role);
       if (estimateFixture === "blank") return send({...progress,articleCount:0,originalWordCount:0});
       if (estimateFixture === "old") return send({commentaries:progress.commentaries,unresolvedReplies:progress.unresolvedReplies,books:progress.books});
       return send(progress);
+    }
+    if(entity==="sync_my_saved_project_identity"){
+      if(!automaticIdentityFixture)return send({code:"PGRST202",message:"Old fixture"},404);
+      const input=await read();assert.equal(role,"owner");assert.equal(input.p_project,1);identityResaves.push(input);return send(true);
     }
     if (entity === "projects") {
       if (!role) return send([]);
@@ -109,7 +115,7 @@ const fixture = createServer(async (req, res) => {
       if(req.method==="GET")return send(role&&badgeRow?[badgeRow]:[]);
       if(role!=="owner")return send({code:"42501",message:"Owner required"},403);
       if(req.method==="POST"){const input=await read();assert.equal(input.project_id,1);badgeRow=input;badgeWrites++;return send([input]);}
-      if(req.method==="DELETE"){badgeRow=null;badgeWrites++;return send([]);}
+      if(req.method==="DELETE"){const deleted=badgeRow;badgeRow=null;badgeWrites++;return send(deleted?[{project_id:deleted.project_id}]:[]);}
       return send({message:"Unsupported fixture badge action"},405);
     }
     if (entity === "project_invites") {
@@ -196,6 +202,30 @@ try {
       await box.locator("summary").click();await box.getByRole("button",{name:"Reset to automatic",exact:true}).click();await box.getByText("Automatic project icon restored.",{exact:true}).waitFor();assert.equal(badgeRow,null);assert.equal(badgeWrites,3);await owner.reload();await activeBadge.waitFor();assert.equal(await activeBadge.getAttribute("data-badge-fill"),null);
       badgeSchemaReady=false;await owner.reload();await activeBadge.waitFor();assert.equal(await owner.locator("summary").filter({hasText:"Project icon"}).count(),0);await owner.close();
       console.log(width,dark?"dark":"light","custom project badge preview, save/letter/reset, selector + menu + list, member visibility and older schema PASS");
+    }
+    process.exitCode=0;
+  } else if(automaticIdentityFixture){
+    for(const [width,dark] of [[390,true],[1280,false]]){
+      const tab=await page("owner",width,dark);await tab.goto(details);
+      const dashboard=tab.locator("[data-project-dashboard]"),publication=dashboard.locator("#project-publication");
+      await publication.waitFor();
+      assert.equal(await dashboard.getByRole("link",{name:/Update public icon/}).count(),0);
+      assert.equal(await publication.locator("[data-public-icon-review]").count(),0);
+      assert.equal(await publication.getByRole("button",{name:"Publish icon only",exact:true}).count(),0);
+      assert.equal(await publication.getByText("Review updated public details",{exact:true}).count(),0);
+      const settings=publication.locator("details").filter({has:tab.locator("summary").filter({hasText:"Public page settings"})});
+      assert.equal(await settings.getAttribute("open"),null);
+      await settings.locator("summary").click();
+      assert.equal(await settings.locator('input[name="mode"]').getAttribute("value"),"options");
+      for(const name of ["title","about","badge","startDate","collaboratorCount"])assert.equal(await settings.locator('input[name="'+name+'"]').count(),0);
+      await settings.getByRole("button",{name:"Save public settings",exact:true}).waitFor();
+      await dashboard.getByRole("button",{name:"Edit Project name",exact:true}).click();
+      await dashboard.getByRole("button",{name:"Done editing Project name",exact:true}).click();
+      await dashboard.getByText("Saved.",{exact:true}).waitFor();
+      assert.equal(identityResaves.at(-1).p_field,"title");
+      assert.equal(identityResaves.at(-1).p_expected,project.title);
+      assert.equal(writes.title,0);
+      await tab.close();console.log(width,dark?"dark":"light","single-save public identity, no separate review, options only and explicit same-field save PASS");
     }
     process.exitCode=0;
   } else if(dashboardFixture){

@@ -163,6 +163,7 @@ async function ProjectDetail({
   const scopeResult=publication?.enabled&&isOwner&&activeSection==="details"?await supabase.rpc("my_project_scope_catalog",{p_project:project.id}):null;
   const publicScope=scopeResult?.error?null:decodeScopeCatalog(scopeResult?.data);
   const publicPageHref=resolveProjectPublicPageHref(publicPageResult?.error?null:publicPageResult?.data,publication);
+  const projectHasPublicPage=isOwner?publication?.published===true&&publication.enabled:!!publicPageHref&&/^\/published-projects\/[0-9a-f-]{36}$/.test(publicPageHref);
   const canManageShareLinks=isOwner&&(linkCapability?.data===true||Array.isArray(linkRows?.data)&&linkRows.data.length>0);
   const canManagePublicWorks=workCapability?.data===true||Array.isArray(workRows?.data)&&workRows.data.length>0;
   const wordContributions=wordResult.error?null:decodeProjectWordContributions(wordResult.data);
@@ -256,11 +257,12 @@ async function ProjectDetail({
             {isOwner&&directory.badgesReady?<ProjectBadgeSettings slug={project.slug} name={project.title} saved={badge} richIconsReady={directory.richIconsReady}/>:<ProjectBadge slug={project.slug} name={project.title} badge={badge} size="preview"/>}
           </div>
           <div data-project-identity-fields className="grid min-w-0 gap-1">
-            <InlineProjectDetail key={project.slug+":title"} field="title" initial={{value:project.title,revision:project.updated_at}} save={canEdit?saveProjectDetail.bind(null,project.slug,"title"):undefined}/>
-            <InlineProjectDetail key={project.slug+":description"} field="description" initial={{value:project.description,revision:project.updated_at}} save={canEdit?saveProjectDetail.bind(null,project.slug,"description"):undefined}/>
+            <InlineProjectDetail key={project.slug+":title"} field="title" publicIdentity={projectHasPublicPage} initial={{value:project.title,revision:project.updated_at}} save={canEdit?saveProjectDetail.bind(null,project.slug,"title"):undefined}/>
+            <InlineProjectDetail key={project.slug+":description"} field="description" publicIdentity={projectHasPublicPage} initial={{value:project.description,revision:project.updated_at}} save={canEdit?saveProjectDetail.bind(null,project.slug,"description"):undefined}/>
           </div>
         </div>
-        {isOwner&&publication?.enabled&&publication.detailsReady&&publicProjectIconNeedsReview(publication)&&<a href="#project-publication" className="flex min-h-11 min-w-0 items-center gap-2 rounded-xl px-2 text-sm text-md-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><span className="flex-1"><span className="font-medium">Update public icon</span><span className="block text-xs text-fg-secondary">The public page still shows the last approved icon.</span></span><ChevronRight aria-hidden="true" className="size-4 shrink-0 rtl:rotate-180"/></a>}
+        {canEdit&&projectHasPublicPage&&<p className="text-xs text-fg-secondary">Saved changes to public-facing project details can appear on the public page.</p>}
+        {isOwner&&publication?.enabled&&publication.detailsReady&&!publication.identityAutoSync&&publicProjectIconNeedsReview(publication)&&<a href="#project-publication" className="flex min-h-11 min-w-0 items-center gap-2 rounded-xl px-2 text-sm text-md-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><span className="flex-1"><span className="font-medium">Update public icon</span><span className="block text-xs text-fg-secondary">The public page still shows the last approved icon.</span></span><ChevronRight aria-hidden="true" className="size-4 shrink-0 rtl:rotate-180"/></a>}
         <dl data-project-identity-meta className="flex min-w-0 flex-wrap items-baseline gap-x-3 gap-y-1 border-t border-border-subtle pt-2 text-xs text-fg-secondary">
           <div className="flex min-w-0 flex-wrap items-baseline gap-x-1.5"><dt>Started</dt><dd className="font-medium text-fg-primary"><time dateTime={project.created_at}>{new Intl.DateTimeFormat("en-US",{dateStyle:"medium",timeZone:"UTC"}).format(new Date(project.created_at))}</time></dd></div>
           <div className="flex min-w-0 flex-wrap items-baseline gap-x-1.5"><dt>Current members</dt><dd className="font-medium tabular-nums text-fg-primary">{members?.length??"Unavailable"}</dd></div>

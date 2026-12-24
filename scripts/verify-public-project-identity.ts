@@ -26,11 +26,17 @@ assert.equal(decodeProjectPublication({...state,published:true,enabled:false,pub
 assert.equal(decodeProjectPublication(reviewed)?.iconRefreshReady,false);
 assert.equal(decodeProjectPublication({...reviewed,icon_refresh_ready:true})?.iconRefreshReady,true);
 assert.equal(decodeProjectPublication({...reviewed,icon_refresh_ready:"true"}),null);
+assert.equal(decodeProjectPublication(reviewed)?.identityAutoSync,false);
+assert.equal(decodeProjectPublication({...reviewed,identity_auto_sync:true})?.identityAutoSync,true);
+assert.equal(decodeProjectPublication({...reviewed,identity_auto_sync:"true"}),null);
 const page=readFileSync("app/projects/[slug]/project-publication.tsx","utf8");
 const iconForm=page.slice(page.indexOf("<form action={setProjectPublicIcon}"),page.indexOf("</form>}",page.indexOf("<form action={setProjectPublicIcon}")));
 assert.match(iconForm,/name="previousBadge"/);assert.match(iconForm,/name="badge"/);assert.match(iconForm,/name="revision"/);
 assert.match(iconForm,/name="iconConsent" value="yes"/);assert.match(iconForm,/Publish icon only/);
 assert.doesNotMatch(iconForm,/name="(?:title|about|startDate|collaboratorCount|progress|showProgress|scopeReview|showPublicWorks)"/);
+assert.match(page,/const iconChanged=!liveIdentity&&publicProjectIconNeedsReview/);
+assert.match(page,/name="mode" value=\{liveIdentity\?"options":"publish"\}/);
+assert.match(page,/\{!liveIdentity&&<><input type="hidden" name="title"/);
 assert.match(page,/open=\{!visible\|\|iconChanged&&!value.iconRefreshReady\}/);
 const action=readFileSync("app/actions/projects.ts","utf8").split("export async function setProjectPublicIcon")[1].split("/** Exact compare-and-swap")[0];
 assert.match(action,/requireAccessOwner/);assert.match(action,/form.get\("iconConsent"\)!=="yes"/);assert.match(action,/rpc\("set_my_project_publication_icon"/);

@@ -216,26 +216,28 @@ export async function removeMember(formData: FormData) {
 export async function setProjectPublication(form:FormData){
  const {supabase,projectId,path}=await requireAccessOwner(form);
  const mode=form.get("mode"),revision=form.get("revision");
- if((mode!=="publish"&&mode!=="hide")||typeof revision!=="string"||!/^\d{1,15}$/.test(revision)||(mode==="publish"&&form.get("publicationConsent")!=="yes"))redirect(path+"?publicationError=1");
+ if((mode!=="publish"&&mode!=="hide"&&mode!=="options")||typeof revision!=="string"||!/^\d{1,15}$/.test(revision)||(mode!=="hide"&&form.get("publicationConsent")!=="yes"))redirect(path+"?publicationError=1");
  let badge:unknown=null;try{badge=JSON.parse(String(form.get("badge")??"null"));}catch{redirect(path+"?publicationError=1");}
  const base={p_project:projectId,p_revision:Number(revision),p_title:String(form.get("title")??""),p_about:String(form.get("about")??""),p_badge:badge};
  let result;
  if(mode==="hide") result=await supabase.rpc("set_my_project_publication",{...base,p_publish:false});
  else{
   const startDate=form.get("startDate"),collaboratorCount=form.get("collaboratorCount");
-  if(typeof startDate!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(startDate)||typeof collaboratorCount!=="string"||!/^\d{1,15}$/.test(collaboratorCount))redirect(path+"?publicationError=1");
+  if(mode!=="options"&&(typeof startDate!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(startDate)||typeof collaboratorCount!=="string"||!/^\d{1,15}$/.test(collaboratorCount)))redirect(path+"?publicationError=1");
   let progress:unknown=null;
   if(form.get("showProgress")==="yes")try{const {decodeProjectPublicProgress}=await import("@/lib/public-project-publication");progress=decodeProjectPublicProgress(JSON.parse(String(form.get("progress")??"null")));if(progress===null)redirect(path+"?publicationError=1");}catch{redirect(path+"?publicationError=1");}
   const args={...base,p_start_date:startDate,p_collaborator_count:Number(collaboratorCount),p_progress:progress,p_show_public_works:form.get("showPublicWorks")==="yes"};
+  const optional={p_project:projectId,p_revision:Number(revision),p_progress:progress,p_show_public_works:form.get("showPublicWorks")==="yes"};
   const scopeReview=form.get("scopeReview");
   if(scopeReview!==null){
    try{
     if(typeof scopeReview!=="string"||scopeReview.length>100000)redirect(path+"?publicationError=1");
     const {decodeScopeSnapshot}=await import("@/lib/project-public-scope");const r=JSON.parse(scopeReview),snapshot=decodeScopeSnapshot(r.snapshot);
     if(!snapshot||!Array.isArray(r.keys)||r.keys.length>200||!r.keys.every((k:unknown)=>typeof k==="string"&&/^(?:[a-z]+(?:-[a-z]+)*|(?:book|work):[1-9][0-9]*)$/.test(k))||typeof r.scope!=="boolean"||typeof r.completion!=="boolean"||typeof r.names!=="boolean"||snapshot.scope!==r.scope||snapshot.completion!==r.completion||snapshot.names!==r.names)redirect(path+"?publicationError=1");
-    result=await supabase.rpc("set_my_project_publication_scoped",{...args,p_keys:r.keys,p_show_scope:r.scope,p_show_completion:r.completion,p_show_names:r.names,p_reviewed:snapshot});
+    const review={p_keys:r.keys,p_show_scope:r.scope,p_show_completion:r.completion,p_show_names:r.names,p_reviewed:snapshot};
+    result=mode==="options"?await supabase.rpc("set_my_project_publication_options",{...optional,...review}):await supabase.rpc("set_my_project_publication_scoped",{...args,...review});
    }catch{redirect(path+"?publicationError=1");}
-  }else result=await supabase.rpc("set_my_project_publication_details",args);
+  }else result=mode==="options"?await supabase.rpc("set_my_project_publication_options",{...optional,p_keys:null,p_show_scope:null,p_show_completion:null,p_show_names:null,p_reviewed:null}):await supabase.rpc("set_my_project_publication_details",args);
  }
  if(result.error||result.data!==true)redirect(path+"?publicationError=1");
  revalidatePath(path);revalidatePath("/published-projects/[publicId]","page");redirect(path+"?publicationSaved=1");
@@ -271,14 +273,20 @@ export async function saveProjectDetail(slug: string, field: import("@/lib/proje
   const conflict={ok:false,kind:"conflict",message:"Someone changed this project. Your edit is still here; review the current value.",snapshot} as const;
   // The fields are independent: another field saving must not reject this edit.
   if(snapshot.value!==expected.value)return conflict;
-  if(value===snapshot.value)return {ok:true,snapshot};
+  if(value===snapshot.value){
+    const {data:sync,error}=await supabase.rpc("sync_my_saved_project_identity",{p_project:project.id,p_field:field,p_expected:value});
+    if(error&&error.code!=="PGRST202"&&error.code!=="42883")return error.code==="22023"?{ok:false,kind:"invalid",message:"Use up to 2,000 characters for a public About."}:failure;
+    if(!error&&sync!==true)return failure;
+    revalidatePath(`/projects/${slug}`);revalidatePath("/published-projects/[publicId]","page");
+    return {ok:true,snapshot};
+  }
   const {data,error}=await supabase.from("projects").update({[field]:value}).eq("id",project.id).eq(field,expected.value).select("title,description,updated_at").maybeSingle();
-  if(error)return failure;
+  if(error)return error.code==="22023"?{ok:false,kind:"invalid",message:"Use up to 2,000 characters for a public About."}:failure;
   if(!data){
     const {data:latest}=await supabase.from("projects").select("title,description,updated_at").eq("id",project.id).maybeSingle();
     return latest?{...conflict,snapshot:{value:latest[field],revision:latest.updated_at}}:failure;
   }
-  revalidatePath("/projects");revalidatePath(`/projects/${slug}`);
+  revalidatePath("/projects");revalidatePath(`/projects/${slug}`);revalidatePath("/published-projects/[publicId]","page");
   return {ok:true,snapshot:{value:data[field],revision:data.updated_at}};
 }
 

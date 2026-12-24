@@ -9,7 +9,7 @@ type Save = (expected: ProjectDetailSnapshot, value: string) => Promise<ProjectD
 type Edit = { base: ProjectDetailSnapshot; draft: string; conflict?: ProjectDetailSnapshot };
 const button = "inline-grid size-11 shrink-0 place-items-center rounded-full text-md-primary hover:bg-md-secondary-container focus-visible:outline-2 focus-visible:outline-focus-ring disabled:opacity-45";
 
-export function InlineProjectDetail({ field, initial, save }: { field: ProjectDetailField; initial: ProjectDetailSnapshot; save?: Save }) {
+export function InlineProjectDetail({ field, initial, save, publicIdentity=false }: { field: ProjectDetailField; initial: ProjectDetailSnapshot; save?: Save; publicIdentity?:boolean }) {
   const label = field === "title" ? "Project name" : "About";
   const id = useId();
   const [local, setLocal] = useState<{from:string;snapshot:ProjectDetailSnapshot}|null>(null);
@@ -27,11 +27,11 @@ export function InlineProjectDetail({ field, initial, save }: { field: ProjectDe
   async function commit(restore:boolean,retry=false){
     if(!edit||!save||running.current||edit.conflict&&!retry)return;
     const expected=retry&&edit.conflict?edit.conflict:edit.base;
-    if(normalizeProjectDetail(field,edit.draft)===expected.value){setStatus(null);stop(restore);return;}
+    if(normalizeProjectDetail(field,edit.draft)===expected.value&&(!restore||!publicIdentity)){setStatus(null);stop(restore);return;}
     running.current=true;setPending(true);setStatus(null);
     try{
       const result=await save(expected,edit.draft);
-      if(result.ok){remember(result.snapshot);setUndo({before:expected.value,after:result.snapshot});setStatus({message:"Saved.",error:false});stop(restore);}
+      if(result.ok){remember(result.snapshot);setUndo(expected.value===result.snapshot.value?null:{before:expected.value,after:result.snapshot});setStatus({message:"Saved.",error:false});stop(restore);}
       else{if(result.kind==="conflict"&&result.snapshot)setEdit(old=>old?{...old,conflict:result.snapshot}:old);setStatus({message:result.message,error:true});}
     }catch{setStatus({message:"Could not save your edit. Try again.",error:true});}
     finally{running.current=false;setPending(false);}
