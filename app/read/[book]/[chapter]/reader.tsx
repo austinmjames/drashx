@@ -122,6 +122,7 @@ export function Reader({
   const loading = useRef({ prev: false, next: false });
   const stalled = useRef({ prev: false, next: false });
   const scrollAdjust = useRef<{key:string; top:number}|null>(null);
+  const prependSelection = useRef<{key:string; y:number}|null>(null);
   const lastScroll = useRef(0);
   const readingForward = useRef(true);
   const lastVisibleNumber = useRef("");
@@ -184,10 +185,19 @@ export function Reader({
     if (scrollAdjust.current == null) return;
     const {key,top}=scrollAdjust.current;
     scrollAdjust.current=null;
-    const anchor=rootRef.current?.querySelector<HTMLElement>(`[data-reader-key="${CSS.escape(key)}"] [data-reader-chapter-intro]`);
+    const root=rootRef.current;
+    const anchor=root?.querySelector<HTMLElement>(`[data-reader-key="${CSS.escape(key)}"] [data-reader-chapter-intro]`);
     if(anchor) {
       const delta=anchor.getBoundingClientRect().top-top;
       if(delta) window.scrollBy({top:delta,behavior:"instant"});
+      const header=root?.querySelector<HTMLElement>("[data-reader-sticky-header]");
+      const heading=anchor.parentElement?.querySelector<HTMLElement>("[data-reader-chapter-heading]:not([data-reader-heading-hidden])");
+      // Prepending above a directly opened chapter can expose its formerly
+      // hidden heading below the sticky line. Keep its existing selection
+      // without moving the reading anchor just to make that heading cross.
+      if(header?.dataset.readerHeaderKey===key && heading && heading.getBoundingClientRect().top>header.getBoundingClientRect().bottom+1) {
+        prependSelection.current={key,y:window.scrollY};
+      }
     }
   }, [chapters, pending, errors]);
 
@@ -303,8 +313,21 @@ export function Reader({
         if (start <= threshold) current = node;
         else { nextVisible = node; break; }
       }
-      const visible = current ?? nextVisible;
-      if (positionCookie && !settlingResume.current && visible?.dataset.slug && visible.dataset.chapter && visible.getBoundingClientRect().bottom > threshold) {
+      let visible = current ?? nextVisible;
+      const held=prependSelection.current;
+      if(held){
+        const node=[...nodes].find(node=>node.dataset.readerKey===held.key);
+        const heading=node?.querySelector<HTMLElement>("[data-reader-chapter-heading]:not([data-reader-heading-hidden])");
+        if(!node || !heading || heading.getBoundingClientRect().top<=threshold || y<held.y-2){
+          prependSelection.current=null;
+        }else{
+          // Ignore compensated scroll and forward movement toward the heading;
+          // only deliberate reverse motion releases the hold before crossing.
+          held.y=Math.max(held.y,y);
+          visible=node;
+        }
+      }
+      if (positionCookie && !prependSelection.current && !settlingResume.current && visible?.dataset.slug && visible.dataset.chapter && visible.getBoundingClientRect().bottom > threshold) {
         // Track the line just inside the reading area, below sticky chrome and
         // scroll margin. Use the verse's text card rather than any front matter.
         const readingLine = threshold + 20;
