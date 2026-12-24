@@ -164,14 +164,20 @@ function FacialHair({r}:{r:CustomAvatarRecipe}){
  if(r.facialHair==="pencil-mustache")return <path d="M50 69Q56 66 60 69Q64 66 70 69" fill="none" stroke={facial} strokeWidth="1.7" strokeLinecap="round"/>;
  if(r.facialHair==="chevron-mustache")return <path d="M47 71Q50 63 60 67Q70 63 73 71L67 73L60 70L53 73Z" fill={facial} {...feature}/>;
  if(r.facialHair==="horseshoe")return <path d="M48 70Q60 64 72 70L73 84L68 84L67 73Q60 70 53 73L52 84H47Z" fill={facial} {...feature}/>;
- const beardFit=r.version===2&&r.faceShape==="round"?"translate(60 0) scale(1.14 1) translate(-60 0)":undefined;
+ // Match the jaw rather than the crown; the heart face has a broad forehead
+ // but a tapered jaw. Preserve the natural fit of older automatic recipes.
+ const faceWidth=r.version===2?({automatic:1,oval:1,round:1.14,square:1.04,heart:r.facialHair==="connected-beard"?1.03:.98,long:.92})[r.faceShape]:1;
+ const beardFit=faceWidth===1?undefined:`translate(60 0) scale(${faceWidth} 1) translate(-60 0)`;
  const mustache=<path d="M48 70Q51 65 58 68L60 70L62 68Q69 65 72 70Q67 74 60 71Q53 74 48 70Z" fill={facial} stroke={line} strokeWidth="0.8"/>;
+ // Blend the outer corners of a beard's mustache into its cheek hair,
+ // leaving an opening around the mouth for every expression/lip choice.
+ const beardJoin=<path data-portrait-beard-join d="M48 69Q46 71 46 75L48 79L52 76Q50 73 53 71Z M72 69Q74 71 74 75L72 79L68 76Q70 73 67 71Z" fill={facial} stroke="none"/>;
  if(r.facialHair==="mustache")return mustache;
  if(r.facialHair==="handlebar")return <g>{mustache}<path d="M49 71Q42 71 43 66M71 71Q78 71 77 66" stroke={facial} strokeWidth="3" fill="none" strokeLinecap="round"/></g>;
- if(r.facialHair==="connected-beard")return <g transform={beardFit}><path d="M35 39Q39 43 41 49Q40 62 45 68Q49 72 51 74Q55 78 60 78Q65 78 69 74Q71 72 75 68Q80 62 79 49Q81 43 85 39L84 75Q82 94 60 99Q38 94 36 75Z" fill={facial} {...feature}/><path d="M48 70L47 77M72 70L73 77" stroke={facial} strokeWidth="4" strokeLinecap="round"/>{mustache}</g>;
- if(r.facialHair==="long-beard")return <g transform={beardFit}><path d="M36 61L46 74Q52 79 60 75Q68 79 74 74L84 61L85 82Q82 99 60 110Q38 99 35 82Z" fill={facial} {...feature}/>{mustache}</g>;
+ if(r.facialHair==="connected-beard")return <g transform={beardFit}><path d="M35 39Q39 43 41 49Q40 62 45 68Q49 72 51 74Q55 78 60 78Q65 78 69 74Q71 72 75 68Q80 62 79 49Q81 43 85 39L84 75Q82 94 60 99Q38 94 36 75Z" fill={facial} {...feature}/>{beardJoin}{mustache}</g>;
+ if(r.facialHair==="long-beard")return <g transform={beardFit}><path d="M36 61L46 74Q52 79 60 75Q68 79 74 74L84 61L85 82Q82 99 60 110Q38 99 35 82Z" fill={facial} {...feature}/>{beardJoin}{mustache}</g>;
  if(r.facialHair==="goatee")return <g>{mustache}<path d="M53 79Q60 83 67 79L65 88Q60 94 55 88Z" fill={facial} {...feature}/></g>;
- return <g transform={beardFit}><path d={r.facialHair==="full-beard"?"M36 61Q40 66 43 65L46 74Q52 78 56 76Q60 74 64 76Q70 78 74 74L77 65Q80 66 84 61L84 77Q82 88 60 96Q38 88 36 77Z":"M38 66Q43 70 46 75Q53 83 60 79Q67 83 74 75L82 66L81 79Q77 89 60 91Q43 89 39 79Z"} fill={facial} {...feature}/>{mustache}</g>;
+ return <g transform={beardFit}><path d={r.facialHair==="full-beard"?"M36 61Q40 66 43 65L46 74Q52 78 56 76Q60 74 64 76Q70 78 74 74L77 65Q80 66 84 61L84 77Q82 88 60 96Q38 88 36 77Z":"M38 66Q43 70 46 75Q53 83 60 79Q67 83 74 75L82 66L81 79Q77 89 60 91Q43 89 39 79Z"} fill={facial} {...feature}/>{beardJoin}{mustache}</g>;
 }
 function Mouth({r}:{r:CustomAvatarRecipe}){
  const color=showAvatarLipstick(r)?"var(--portrait-lipstick)":"var(--portrait-lip)";

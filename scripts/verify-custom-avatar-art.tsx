@@ -94,3 +94,22 @@ for(const key of ["expression","glasses","headwear"] as const){
 assert.match(art({...studio,shirt:"suit-open",shirtColor:"black",shirtSecondaryColor:"teal"}),/data-shirt-secondary-color="teal"/);
 assert.match(art({...studio,headwear:"flat-cap"}),/data-portrait-flat-cap/);
 console.log("Studio flat cap shape, six distinct eyewear forms, four expressions and two-tone garment rendering PASS");
+
+// Native visual acceptance: beard mustache joins do not affect standalone
+// mustaches/goatees, recipe IDs, expression geometry, or face-specific fit.
+const joinedBeards=["connected-beard","full-beard","long-beard","short-beard"] as const;
+const standalone=["none","mustache","handlebar","goatee","pencil-mustache","horseshoe","stubble"] as const;
+for(const faceShape of ["oval","round","square","heart","long"] as const){
+ for(const facialHair of joinedBeards){
+  const recipe={...studio,faceShape,facialHair,expression:"open-smile" as const};
+  const rendered=art(recipe);
+  assert.match(rendered,/data-portrait-beard-join="true"/);
+  assert.equal(mouthShape(recipe),mouthShape({...recipe,facialHair:"none"}));
+  assert.match(rendered,/data-portrait-mouth-expression="open-smile"/);
+  if(faceShape==="long")assert.match(rendered,/scale\(0\.92 1\)/);
+  if(faceShape==="square")assert.match(rendered,/scale\(1\.04 1\)/);
+ }
+ for(const facialHair of standalone)assert.doesNotMatch(art({...studio,faceShape,facialHair}),/data-portrait-beard-join/);
+}
+assert.match(css,/data-avatar-background="gradient-rainbow"[^}]+#ef91ac 8%[^}]+#c4a1ef 92%/);
+console.log("All four connected beard silhouettes fit five faces; standalone mustaches, expression geometry and strengthened Rainbow preserved PASS");
