@@ -51,84 +51,30 @@ export interface ProjectIconBuilderProps {
   className?: string;
 }
 
-const SURFACE_STYLES: Record<
-  ProjectIconPreviewSurface,
-  {
-    label: string;
-    stageBg: string;
-    cardBg: string;
-    border: string;
-    textPrimary: string;
-    textSecondary: string;
-    pillBg: string;
-    btnBg: string;
-    btnFg: string;
-  }
-> = {
-  light: {
-    label: "Light surface",
-    stageBg: "#EEF2F7",
-    cardBg: "#FFFFFF",
-    border: "#E0E3EB",
-    textPrimary: "#111827",
-    textSecondary: "#5F6368",
-    pillBg: "#EEF3FD",
-    btnBg: "rgba(255,255,255,0.88)",
-    btnFg: "#1F2937",
-  },
-  sepia: {
-    label: "Sepia surface",
-    stageBg: "#EFE7D8",
-    cardBg: "#FBF7F0",
-    border: "#DFD5C3",
-    textPrimary: "#2D241B",
-    textSecondary: "#6B5B4B",
-    pillBg: "#EFE6D5",
-    btnBg: "rgba(251,247,240,0.9)",
-    btnFg: "#2D241B",
-  },
-  dark: {
-    label: "Dark surface",
-    stageBg: "#12151B",
-    cardBg: "#1A1F28",
-    border: "#2A3241",
-    textPrimary: "#F3F4F6",
-    textSecondary: "#9CA3AF",
-    pillBg: "#243247",
-    btnBg: "rgba(26,31,40,0.82)",
-    btnFg: "#F3F4F6",
-  },
-};
-
 const BACKDROP_OPTIONS: {
   id: PreviewBackdropId;
   label: string;
   swatch: string;
-  isDarkChrome: boolean;
 }[] = [
   {
     id: "neutral",
     label: "Neutral background",
     swatch: "linear-gradient(135deg, #FFFFFF 0%, #E7EDF6 100%)",
-    isDarkChrome: false,
   },
   {
     id: "coffee-shop",
     label: "Coffee Shop scene",
     swatch: "radial-gradient(circle at 30% 30%, #F7C986 0%, #8A5A3C 58%, #3B2418 100%)",
-    isDarkChrome: true,
   },
   {
     id: "outdoor",
     label: "Outdoor daylight scene",
     swatch: "linear-gradient(180deg, #7CC4F5 0%, #CBE8D5 58%, #5D8B5C 100%)",
-    isDarkChrome: false,
   },
   {
     id: "library",
     label: "Library scene",
     swatch: "radial-gradient(circle at 50% 25%, #F0C476 0%, #6D4630 56%, #261914 100%)",
-    isDarkChrome: true,
   },
 ];
 
@@ -368,11 +314,11 @@ function HorizontalCarousel({
     <div className="group relative">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 left-0 z-10 w-6 bg-gradient-to-r from-white to-transparent"
+        className="pointer-events-none absolute inset-y-0 left-0 z-10 w-6 bg-gradient-to-r from-surface to-transparent"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 right-0 z-10 w-6 bg-gradient-to-l from-white to-transparent"
+        className="pointer-events-none absolute inset-y-0 right-0 z-10 w-6 bg-gradient-to-l from-surface to-transparent"
       />
       <button
         type="button"
@@ -468,17 +414,11 @@ export const ProjectIconBuilder: React.FC<ProjectIconBuilderProps> = ({
   }, [menuOpen]);
 
   const isSaving = externalSaving || internalSaving;
-  const siteTokens = SURFACE_STYLES[siteTheme];
-  const activeBackdropMeta = useMemo(
-    () => BACKDROP_OPTIONS.find((b) => b.id === backdrop) ?? BACKDROP_OPTIONS[0],
-    [backdrop],
-  );
-  const activeSurface = SURFACE_STYLES[siteTheme];
-  const chromeDark = backdrop === "neutral" ? siteTheme === "dark" : activeBackdropMeta.isDarkChrome;
+  // Keep controls on an opaque, theme-aware surface regardless of the artwork behind them.
   const chromeBtnStyle: React.CSSProperties = {
-    backgroundColor: chromeDark ? "rgba(20, 24, 32, 0.62)" : "rgba(255, 255, 255, 0.84)",
-    borderColor: chromeDark ? "rgba(255, 255, 255, 0.2)" : "rgba(224, 227, 235, 0.95)",
-    color: chromeDark ? "#F8FAFC" : "#1F2937",
+    backgroundColor: "var(--bg-surface)",
+    borderColor: "var(--border-control)",
+    color: "var(--text-primary)",
   };
   const activePalette = useMemo(() => getPaletteById(config.palette), [config.palette]);
 
@@ -641,7 +581,7 @@ export const ProjectIconBuilder: React.FC<ProjectIconBuilderProps> = ({
         <div
           className="relative mx-auto flex aspect-[4/3] w-full max-w-[min(100%,52dvh)] items-center justify-center rounded-3xl border shadow-sm"
           style={{
-            borderColor: chromeDark ? "rgba(255,255,255,0.14)" : activeSurface.border,
+            borderColor: "var(--border-subtle)",
           }}
         >
           {/* Strictly clip backdrop layer to rounded frame so ⋯ menu never clips */}
@@ -824,12 +764,8 @@ export const ProjectIconBuilder: React.FC<ProjectIconBuilderProps> = ({
             aria-label="Preview background"
             className="absolute bottom-3 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1.5 rounded-full border p-1.5 backdrop-blur-md sm:bottom-4"
             style={{
-              backgroundColor: chromeDark
-                ? "rgba(20, 24, 32, 0.66)"
-                : "rgba(255, 255, 255, 0.84)",
-              borderColor: chromeDark
-                ? "rgba(255, 255, 255, 0.2)"
-                : "rgba(224, 227, 235, 0.95)",
+              backgroundColor: "var(--bg-surface)",
+              borderColor: "var(--border-control)",
             }}
           >
             {BACKDROP_OPTIONS.map((opt) => {
@@ -845,15 +781,12 @@ export const ProjectIconBuilder: React.FC<ProjectIconBuilderProps> = ({
                   onClick={() => setBackdrop(opt.id)}
                   className={`h-11 w-11 rounded-full border transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring ${
                     active
-                      ? "scale-110 ring-2 ring-md-primary ring-offset-1"
+                      ? "scale-110 ring-2 ring-md-primary ring-offset-1 ring-offset-surface"
                       : "opacity-80 hover:scale-105 hover:opacity-100"
                   }`}
                   style={{
                     background: opt.swatch,
-                    borderColor:
-                      opt.id === "library" || opt.id === "coffee-shop"
-                        ? "rgba(255,255,255,0.35)"
-                        : "rgba(15,23,42,0.18)",
+                    borderColor: "var(--border-control)",
                   }}
                 />
               );
@@ -979,8 +912,9 @@ export const ProjectIconBuilder: React.FC<ProjectIconBuilderProps> = ({
                     <svg viewBox="0 0 256 256" className="h-12 w-12" aria-hidden="true">
                       <path
                         d={getFramePath(frame.id, 4)}
-                        fill={isSelected ? "rgba(26,115,232,0.16)" : "rgba(100,116,139,0.12)"}
-                        stroke={isSelected ? "#1A73E8" : "#475569"}
+                        fill={isSelected ? "var(--md-sys-color-primary)" : "var(--text-secondary)"}
+                        fillOpacity="0.16"
+                        stroke={isSelected ? "var(--md-sys-color-primary)" : "var(--text-secondary)"}
                         strokeWidth="12"
                         strokeLinejoin="round"
                       />
@@ -995,7 +929,7 @@ export const ProjectIconBuilder: React.FC<ProjectIconBuilderProps> = ({
           {activeTab === "color" && (
             <div className="space-y-3">
               <div>
-                <div className="mb-1.5 text-[11px] font-bold uppercase tracking-wider" style={{ color: siteTokens.textSecondary }}>
+                <div className="mb-1.5 text-[11px] font-bold uppercase tracking-wider" style={{ color: "var(--text-secondary)" }}>
                   Foreground
                 </div>
                 <HorizontalCarousel ariaLabel="Foreground ink colors">
@@ -1016,7 +950,7 @@ export const ProjectIconBuilder: React.FC<ProjectIconBuilderProps> = ({
                         }`}
                       >
                         <span
-                          className="h-full w-full rounded-xl border border-black/15 shadow-inner"
+                          className="h-full w-full rounded-xl border border-border-control shadow-inner"
                           style={{ backgroundColor: ink.hex }}
                         />
                         {isSelected && <span className="absolute right-1 top-1 inline-flex h-4 w-4 items-center justify-center rounded-full bg-md-primary text-[9px] font-bold text-md-on-primary shadow">✓</span>}
@@ -1026,7 +960,7 @@ export const ProjectIconBuilder: React.FC<ProjectIconBuilderProps> = ({
                 </HorizontalCarousel>
               </div>
               <div>
-                <div className="mb-1.5 text-[11px] font-bold uppercase tracking-wider" style={{ color: siteTokens.textSecondary }}>
+                <div className="mb-1.5 text-[11px] font-bold uppercase tracking-wider" style={{ color: "var(--text-secondary)" }}>
                   Background
                 </div>
                 <HorizontalCarousel ariaLabel="Background palettes and fills">
@@ -1047,7 +981,7 @@ export const ProjectIconBuilder: React.FC<ProjectIconBuilderProps> = ({
                         }`}
                       >
                         <span
-                          className="h-full w-full rounded-xl border border-black/15 shadow-inner"
+                          className="h-full w-full rounded-xl border border-border-control shadow-inner"
                           style={{ background: pal.swatchCss }}
                         />
                         {isSelected && <span className="absolute right-1 top-1 inline-flex h-4 w-4 items-center justify-center rounded-full bg-md-primary text-[9px] font-bold text-md-on-primary shadow">✓</span>}
@@ -1141,7 +1075,7 @@ export const ProjectIconBuilder: React.FC<ProjectIconBuilderProps> = ({
                 aria-label="Logo mode"
                 className="inline-flex w-full rounded-full border p-1 sm:w-auto"
                 style={{
-                  backgroundColor: siteTheme === "dark" ? "#242B38" : siteTheme === "sepia" ? "#E7DCC8" : "#F1F4F9",
+                  backgroundColor: "var(--md-sys-color-surface-container)",
                   borderColor: "var(--border-subtle)",
                 }}
               >
@@ -1166,13 +1100,13 @@ export const ProjectIconBuilder: React.FC<ProjectIconBuilderProps> = ({
                           ...(mode.id === "emblem" && config.emblem === "monogram" ? { emblem: "scripture-book" } : {}),
                         })
                       }
-                      className={`flex-1 rounded-full px-4 py-1.5 text-xs font-semibold transition sm:flex-none ${
-                        active ? "shadow-sm" : "opacity-75 hover:opacity-100"
+                      className={`min-h-11 flex-1 rounded-full px-4 py-1.5 text-xs font-semibold transition focus-visible:outline-2 focus-visible:outline-focus-ring sm:flex-none ${
+                        active ? "shadow-sm" : "hover:bg-md-surface-high"
                       }`}
                       style={
                         active
-                          ? { backgroundColor: "var(--bg-surface)", color: siteTheme === "dark" ? "#4D94FF" : "#1A73E8" }
-                          : { color: siteTokens.textSecondary }
+                          ? { backgroundColor: "var(--bg-surface)", color: "var(--md-sys-color-primary)" }
+                          : { color: "var(--text-secondary)" }
                       }
                     >
                       {mode.label}
@@ -1271,12 +1205,14 @@ export const ProjectIconBuilder: React.FC<ProjectIconBuilderProps> = ({
               {/* Icon / Emblem Carousel (shown in Icon & Hybrid modes) */}
               {(config.overlayMode === "emblem" || config.overlayMode === "hybrid") && config.emblem !== "monogram" && (
                 <div>
-                  <div className="mb-1.5 text-[11px] font-bold uppercase tracking-wider" style={{ color: siteTokens.textSecondary }}>
+                  <div className="mb-1.5 text-[11px] font-bold uppercase tracking-wider" style={{ color: "var(--text-secondary)" }}>
                     Icon
                   </div>
                   <HorizontalCarousel ariaLabel="Centerpiece icons">
                     {PROJECT_ICON_EMBLEMS.filter((em) => em.id !== "monogram").map((em) => {
                       const isSelected = config.emblem === em.id;
+                      // Render the existing safe vector paths with currentColor only in the UI.
+                      // Actual saved icon artwork retains its chosen palette.
                       const symFg = isSelected ? "#1A73E8" : "#334155";
                       const symFg2 = isSelected ? "#1A73E8" : "#64748B";
                       return (
@@ -1294,13 +1230,13 @@ export const ProjectIconBuilder: React.FC<ProjectIconBuilderProps> = ({
                           }`}
                         >
                           {em.id === "none" ? (
-                            <span className="h-9 w-9 rounded-full border-2 border-dashed border-slate-400" />
+                            <span className="h-9 w-9 rounded-full border-2 border-dashed border-border-control" />
                           ) : (
                             <svg
                               viewBox="-56 -56 112 112"
-                              className="h-11 w-11"
+                              className={`h-11 w-11 ${isSelected ? "text-md-primary" : "text-fg-secondary"}`}
                               aria-hidden="true"
-                              dangerouslySetInnerHTML={{ __html: renderEmblemMarkup(em.id, symFg, symFg2) }}
+                              dangerouslySetInnerHTML={{ __html: renderEmblemMarkup(em.id, symFg, symFg2).replaceAll(symFg, "currentColor").replaceAll(symFg2, "currentColor") }}
                             />
                           )}
                           {isSelected && <span className="absolute right-1 top-1 inline-flex h-4 w-4 items-center justify-center rounded-full bg-md-primary text-[9px] font-bold text-md-on-primary shadow">✓</span>}
@@ -1313,7 +1249,7 @@ export const ProjectIconBuilder: React.FC<ProjectIconBuilderProps> = ({
 
               {/* Scale Slider */}
               <div className="flex items-center gap-3 pt-1">
-                <span className="text-[11px] font-bold uppercase tracking-wider" style={{ color: siteTokens.textSecondary }}>Scale</span>
+                <span className="text-[11px] font-bold uppercase tracking-wider" style={{ color: "var(--text-secondary)" }}>Scale</span>
                 <input
                   type="range"
                   min={0.65}
@@ -1324,20 +1260,20 @@ export const ProjectIconBuilder: React.FC<ProjectIconBuilderProps> = ({
                   onChange={(e) => update({ emblemScale: Number(e.target.value) })}
                   className="flex-1 accent-md-primary"
                 />
-                <span className="w-10 text-right text-xs font-semibold tabular-nums" style={{ color: siteTokens.textSecondary }}>
+                <span className="w-10 text-right text-xs font-semibold tabular-nums" style={{ color: "var(--text-secondary)" }}>
                   {Math.round(config.emblemScale * 100)}%
                 </span>
               </div>
 
               {/* Accent Row (always visible inside Logo tab) */}
               <div>
-                <div className="mb-1.5 text-[11px] font-bold uppercase tracking-wider" style={{ color: siteTokens.textSecondary }}>
+                <div className="mb-1.5 text-[11px] font-bold uppercase tracking-wider" style={{ color: "var(--text-secondary)" }}>
                   Accent
                 </div>
                 <HorizontalCarousel ariaLabel="Logo accents">
                   {PROJECT_ICON_ACCENTS.map((acc) => {
                     const isSelected = config.accent === acc.id;
-                    const strokeC = isSelected ? "#1A73E8" : "#475569";
+                    const strokeC = isSelected ? "var(--md-sys-color-primary)" : "var(--text-secondary)";
                     return (
                       <button
                         key={acc.id}
@@ -1373,7 +1309,7 @@ export const ProjectIconBuilder: React.FC<ProjectIconBuilderProps> = ({
                           )}
                           {acc.id === "inner-emboss" && (
                             <>
-                              <rect x="8" y="8" width="48" height="48" rx="14" fill="rgba(100,116,139,0.1)" stroke={strokeC} strokeWidth="3.5" />
+                              <rect x="8" y="8" width="48" height="48" rx="14" fill="var(--text-secondary)" fillOpacity="0.1" stroke={strokeC} strokeWidth="3.5" />
                               <rect x="14" y="14" width="36" height="36" rx="10" fill="none" stroke={strokeC} strokeWidth="2" opacity="0.65" />
                             </>
                           )}
@@ -1431,9 +1367,9 @@ export const ProjectIconBuilder: React.FC<ProjectIconBuilderProps> = ({
           <div
             className="max-h-[90dvh] w-full max-w-2xl overflow-y-auto rounded-3xl border p-5 shadow-2xl sm:p-6"
             style={{
-              backgroundColor: activeSurface.cardBg,
-              borderColor: activeSurface.border,
-              color: activeSurface.textPrimary,
+              backgroundColor: "var(--md-sys-color-dialog-surface)",
+              borderColor: "var(--border-subtle)",
+              color: "var(--text-primary)",
             }}
             onClick={(e) => e.stopPropagation()}
           >
@@ -1445,7 +1381,7 @@ export const ProjectIconBuilder: React.FC<ProjectIconBuilderProps> = ({
                 type="button"
                 onClick={() => setPreviewSheetOpen(false)}
                 aria-label="Close preview sheet"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border-subtle bg-md-surface-container text-fg-secondary"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border-control bg-md-surface-container text-fg-secondary focus-visible:outline-2 focus-visible:outline-focus-ring"
               >
                 ×
               </button>
@@ -1457,7 +1393,7 @@ export const ProjectIconBuilder: React.FC<ProjectIconBuilderProps> = ({
                   <div
                     key={sz}
                     className="flex flex-col items-center gap-1 rounded-xl border px-3 py-2"
-                    style={{ borderColor: activeSurface.border }}
+                    style={{ borderColor: "var(--border-subtle)" }}
                   >
                     <ProjectIconSvg
                       config={config}
@@ -1466,7 +1402,7 @@ export const ProjectIconBuilder: React.FC<ProjectIconBuilderProps> = ({
                     />
                     <span
                       className="text-[11px] font-semibold tabular-nums"
-                      style={{ color: activeSurface.textSecondary }}
+                      style={{ color: "var(--text-secondary)" }}
                     >
                       {sz}px
                     </span>
@@ -1476,7 +1412,7 @@ export const ProjectIconBuilder: React.FC<ProjectIconBuilderProps> = ({
 
               <div
                 className="flex flex-col gap-4 rounded-2xl border p-4 sm:flex-row sm:items-center"
-                style={{ borderColor: activeSurface.border }}
+                style={{ borderColor: "var(--border-subtle)" }}
               >
                 <ProjectIconSvg
                   config={config}
@@ -1486,21 +1422,21 @@ export const ProjectIconBuilder: React.FC<ProjectIconBuilderProps> = ({
                 />
                 <div className="min-w-0 flex-1">
                   <span
-                    className="inline-flex rounded-full px-2.5 py-0.5 text-[11px] font-semibold text-md-primary"
-                    style={{ backgroundColor: activeSurface.pillBg }}
+                    className="inline-flex rounded-full px-2.5 py-0.5 text-[11px] font-semibold text-md-on-secondary-container"
+                    style={{ backgroundColor: "var(--md-sys-color-secondary-container)" }}
                   >
                     Public project
                   </span>
                   <h4 className="mt-1.5 text-lg font-semibold">{projectTitle}</h4>
                   <p
                     className="mt-1 text-xs leading-relaxed"
-                    style={{ color: activeSurface.textSecondary }}
+                    style={{ color: "var(--text-secondary)" }}
                   >
                     {projectSubtitle}
                   </p>
                   <p
                     className="mt-1.5 text-[11px] font-medium tabular-nums"
-                    style={{ color: activeSurface.textSecondary }}
+                    style={{ color: "var(--text-secondary)" }}
                   >
                     {projectMeta}
                   </p>
@@ -1510,13 +1446,8 @@ export const ProjectIconBuilder: React.FC<ProjectIconBuilderProps> = ({
               <div
                 className="flex aspect-[1200/630] w-full items-center justify-between gap-4 overflow-hidden rounded-2xl border p-5"
                 style={{
-                  borderColor: activeSurface.border,
-                  background:
-                    siteTheme === "dark"
-                      ? "linear-gradient(135deg, #161B24 0%, #1F2A3A 100%)"
-                      : siteTheme === "sepia"
-                        ? "linear-gradient(135deg, #FBF7F0 0%, #EFE5D3 100%)"
-                        : "linear-gradient(135deg, #FFFFFF 0%, #EDF3FD 100%)",
+                  borderColor: "var(--border-subtle)",
+                  background: "linear-gradient(135deg, var(--bg-surface), var(--md-sys-color-surface-high))",
                 }}
               >
                 <div className="min-w-0 flex-1">
@@ -1528,7 +1459,7 @@ export const ProjectIconBuilder: React.FC<ProjectIconBuilderProps> = ({
                   </p>
                   <p
                     className="mt-1 text-xs"
-                    style={{ color: activeSurface.textSecondary }}
+                    style={{ color: "var(--text-secondary)" }}
                   >
                     {projectMeta}
                   </p>
