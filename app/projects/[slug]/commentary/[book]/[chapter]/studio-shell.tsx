@@ -6,7 +6,7 @@ import type { ReaderProject } from "@/lib/project-passage";
 import { StudioProjectTitle, StudioProjectSwitcher } from "@/app/components/studio-project-title";
 import { PageBackChevron, pageBackControlClass } from "@/app/components/page-back-link";
 
-import { ChevronLeft, ChevronRight, FilePenLine, FilePlus2, Files, FolderPlus } from "lucide-react";
+import { ChevronLeft, ChevronRight, FilePenLine, Files, FolderPlus } from "lucide-react";
 import Link from "next/link";
 import { GuardedWorkspaceLink, useWorkspaceNavigation } from "@/app/components/guarded-workspace-link";
 import { Link2 } from "lucide-react";
@@ -35,8 +35,8 @@ const RegisterChapter = createContext<(key:string,value:ChapterRegistration)=>vo
 export const useChapterRegistration = () => useContext(RegisterChapter);
 const IntroNavigation = createContext<{
   open: (chapter: string, tab: string) => void;
-  chapterActions: (chapter: string) => { addHref?: string; hasArticles: boolean };
-}>({ open: () => {}, chapterActions: () => ({ hasArticles: false }) });
+  chapterActions: (chapter: string) => { available: boolean };
+}>({ open: () => {}, chapterActions: () => ({ available: false }) });
 const FreshCommentary = createContext<Readonly<Record<string,number>>>({});
 const Selection = createContext<{ selected: ReaderSelection | null; select: (passage: ReaderSelection) => void }>({ selected: null, select: () => {} });
 
@@ -245,8 +245,7 @@ export function StudioShell({ initial = null, reader, panels, project, projectId
   async function closeSheet(){const dialog=sheet.current;if(dialog?.open&&await confirmWorkspaceNavigation(dialog)&&dialog.open)dialog.close();}
   function chapterActions(chapter: string) {
     const data = chapter === initialKey ? introductions : adjacent[chapter]?.introductionPanel;
-    const group = data?.tabs.find(tab => tab.kind === "chapter")?.entries[0];
-    return { addHref: data?.canEdit ? group?.add : undefined, hasArticles: Boolean(group?.articles.length) };
+    return { available: !!data?.tabs.length };
   }
 
   return (
@@ -288,24 +287,17 @@ export function StudioShell({ initial = null, reader, panels, project, projectId
   );
 }
 
-const chapterArticleAction = "inline-flex size-11 shrink-0 items-center justify-center rounded-full hover:bg-md-surface-high hover:text-fg-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring";
-
+/** Keep one chapter-aware entry point; creation belongs inside the panel. */
 export function ChapterArticleActions({ chapter, label }: { chapter: string; label: string }) {
   const { open, chapterActions } = useContext(IntroNavigation);
-  const { addHref, hasArticles } = chapterActions(chapter);
-  if (!addHref && !hasArticles) return null;
-  const listLabel = `Articles for ${label}`;
-  const addLabel = `Add article to ${label}`;
-  return <div className="ms-auto flex shrink-0 items-center">
-    {hasArticles && <button type="button" data-introduction-trigger={chapter}
-      aria-label={listLabel} title={listLabel} onClick={() => open(chapter, "chapter")} className={`${chapterArticleAction} scroll-mt-24 text-fg-secondary`}>
-      <Files aria-hidden="true" className="size-5" strokeWidth={1.75} />
-    </button>}
-    {addHref && <GuardedWorkspaceLink href={addHref} prefetch={false}
-      aria-label={addLabel} title={addLabel} data-add-action="icon" className={actionButtonClass("quiet",true)}>
-      <FilePlus2 aria-hidden="true" className="size-5" strokeWidth={1.75} />
-    </GuardedWorkspaceLink>}
-  </div>;
+  const confirmWorkspaceNavigation = useWorkspaceNavigation();
+  if (!chapterActions(chapter).available) return null;
+  const actionLabel = `View articles for ${label}`;
+  return <button type="button" data-introduction-trigger={chapter} aria-label={actionLabel} title={actionLabel}
+    className={actionButtonClass("quiet",true)+" ms-auto"} onClick={async event=>{
+      const trigger=event.currentTarget;
+      if(await confirmWorkspaceNavigation(document,trigger))open(chapter,"chapter");
+    }}><Files aria-hidden="true" className="size-5" strokeWidth={1.75}/></button>;
 }
 
 export function VerseCard({ passage, marked, children, displayLabel, permalink, resumeAnchor, coverage, commentaryCount=0, translated=false }: { coverage?:ReaderCoveragePrefs; commentaryCount?:number; translated?:boolean; resumeAnchor?: string; passage: ReaderSelection; displayLabel?: string; permalink?: string; marked: boolean; children: ReactNode }) {

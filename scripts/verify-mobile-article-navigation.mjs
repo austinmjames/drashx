@@ -41,7 +41,7 @@ try {
       await route.continue();
     });
     try {
-      await page.getByRole("button", { name: /^Articles for / }).first().tap();
+      await page.getByRole("button", { name: /^View articles for / }).first().tap();
       const panel = page.getByRole("dialog", { name: "Articles", exact: true });
       await panel.waitFor();
       if (options) await panel.getByRole("button", { name: "Options for Staging sample article", exact: true }).tap();

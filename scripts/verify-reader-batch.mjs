@@ -103,7 +103,7 @@ try {
     const projectMenu = page.getByRole("button", { name: /Project menu/ }).filter({visible:true});
     const sticky = page.locator("[data-reader-sticky-header]");
     const books = sticky.getByRole("button", { name: /^Choose book and chapter: .+ 1$/ });
-    assert.equal(await sticky.getByRole("link",{name:/Add article to/}).count(),id===viewer?0:1);
+    assert.equal(await sticky.getByRole("button",{name:/View articles for/}).count(),1);assert.equal(await sticky.getByRole("link",{name:/Add article to/}).count(),0);
     for (const button of [projectMenu, books]) {
       const box = await button.boundingBox();
       assert.ok(box.width >= 44 && box.height >= 44, JSON.stringify(box));

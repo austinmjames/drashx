@@ -604,7 +604,7 @@ try {
       else assert(await writingPanel.locator("[data-studio-project-context]").isVisible());
       await composer.getByRole("button",{name:"Cancel",exact:true}).click();await composer.waitFor({state:"hidden"});
       await writingPanel.getByRole("button",{name:"Back to reader"}).click();await writingPanel.waitFor({state:"hidden"});
-      await page.getByRole("button",{name:/^Articles for Genesis 1$/}).tap();await check("Articles");
+      await page.getByRole("button",{name:/^View articles for Genesis 1$/}).tap();await check("Articles");
       await verse.focus();await page.keyboard.press("Enter");await check("Commentary");
       assert.equal(await verse.evaluate(el=>el===document.activeElement),true);
       console.log(width,"touch Commentary/Articles neutral Back, keyboard focus and restoration PASS");await context.close();

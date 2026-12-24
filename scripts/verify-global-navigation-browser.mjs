@@ -543,7 +543,7 @@ if(process.argv.includes("--project-resume")){
     assert(search.width>=Math.min(width-170,180),"flexible search remains usable: "+JSON.stringify(search));
     if(width<1280){
       assert.equal(await trigger.evaluate(el=>!!el.closest("[data-header-navigation]")),true,"switcher beside global search");
-      assert(icon.width>=44&&icon.height>=44,"44px hit target");
+      assert(icon.width>=60&&icon.height>=44,"prominent project switcher");const artwork=await trigger.locator("[data-project-badge]").boundingBox();assert(artwork&&artwork.width>=36,"36px project icon");
       assert(icon.x>=search.x+search.width-1,"switcher to right of search");
       assert(Math.abs((icon.y+icon.height/2)-(search.y+search.height/2))<4,"single aligned top row");
     }else assert.equal(await context.getAttribute("data-project-context"),"rail","desktop rail unchanged");
@@ -551,6 +551,7 @@ if(process.argv.includes("--project-resume")){
   await p.goto(base+"/projects/search-fixture/commentary/genesis/1");
   await geometry();
   const reader=p.locator("[data-reader-sticky-header]").first();await reader.waitFor();
+  if(process.env.DRASHX_NAV_SHOTS)await p.screenshot({path:process.env.DRASHX_NAV_SHOTS+"/prominent-project-switcher-"+width+".png"});
   await p.waitForFunction(()=>document.documentElement.style.getPropertyValue("--site-header-height").length>0);
   assert(await reader.evaluate(el=>Math.abs(parseFloat(getComputedStyle(el).top)-document.querySelector("header[data-workspace-route]").getBoundingClientRect().height)<2),"sticky row below measured site header");
   await trigger.press("Enter");await menu.waitFor();
@@ -605,7 +606,7 @@ if(process.argv.includes("--project-resume")){
   await p.reload();await names();
   await p.goto(base+"/projects/search-fixture/commentary/genesis/1");await names();
   if(process.env.DRASHX_NAV_SHOTS&&[390,430,1280].includes(width)){await p.getByRole("heading",{name:/Bereishit 1/}).first().waitFor();await p.screenshot({path:process.env.DRASHX_NAV_SHOTS+`/project-context-${width}.png`});await p.getByRole("button",{name:"Project menu, current: Search fixture",exact:true}).filter({visible:true}).click();await p.getByRole("dialog",{name:"Projects",exact:true}).waitFor();await p.screenshot({path:process.env.DRASHX_NAV_SHOTS+`/project-menu-${width}.png`});await p.keyboard.press("Escape");await p.getByRole("dialog",{name:"Projects",exact:true}).waitFor({state:"hidden"});}
-  if(width<768){const sticky=p.locator("[data-reader-sticky-header]");await sticky.waitFor();assert.equal(await p.getByRole("button",{name:"Page options",exact:true}).count(),0);assert.equal(await p.locator("[data-mobile-header-direct]:visible").count(),0);const field=await p.locator("[data-search-field]").boundingBox();assert(field&&field.width>=width-130,JSON.stringify(field));
+  if(width<768){const sticky=p.locator("[data-reader-sticky-header]");await sticky.waitFor();assert.equal(await p.getByRole("button",{name:"Page options",exact:true}).count(),0);assert.equal(await p.locator("[data-mobile-header-direct]:visible").count(),0);const field=await p.locator("[data-search-field]").boundingBox();assert(field&&field.width>=width-146,JSON.stringify(field));
    const book=sticky.getByRole("button",{name:/Choose book and chapter:/});await book.click();const library=p.locator("dialog[open]").filter({has:p.getByRole("button",{name:"Close book browser"})});await library.waitFor();await p.keyboard.press("Escape");await library.waitFor({state:"hidden"});
    await sticky.getByRole("button",{name:"Reader options",exact:true}).click();const options=p.getByRole("dialog",{name:"Reader options"});await options.waitFor();await p.keyboard.press("Escape");await options.waitFor({state:"hidden"});
    const input=p.getByRole("combobox",{name:"Search DrashX"});await input.focus();await p.getByRole("button",{name:"Search type: All"}).waitFor();await input.fill("Matthew 1");await input.press("Enter");await p.waitForURL(/\/commentary\/matthew\/1/);await names();
