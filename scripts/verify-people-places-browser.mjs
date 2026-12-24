@@ -31,8 +31,9 @@ try{
  for(const width of [320,390,768,1280])for(const scheme of ["light","dark"]){
   const page=await browser.newPage({viewport:{width,height:850},isMobile:width<768,hasTouch:width<768,colorScheme:scheme});
   await page.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
-  await page.goto(base+"/browse");
-  await page.getByRole("link",{name:"People & places",exact:true}).click();
+  await page.route("**/api/research/people-places",async r=>{await new Promise(resolve=>setTimeout(resolve,350));await r.continue();});
+  await page.goto(base+"/research/resources");
+  await page.getByRole("link",{name:/^People & places/}).click();
   await page.getByRole("heading",{name:"Biblical people and places",exact:true}).waitFor();
   const input=page.getByRole("searchbox",{name:"Name or alias"});
   const wife=data.entities.find(e=>e.name==="a_wife_of_Eliphaz");
@@ -68,7 +69,9 @@ try{
 
   await page.getByRole("button",{name:"People",exact:true}).click();
   await input.fill("Mary");await input.press("Enter");
+  await page.locator("[data-research-search-action][aria-busy=true]").waitFor();
   await page.getByText("Mary",{exact:true}).first().waitFor();
+  assert.equal(await page.locator("[data-research-search-action]").getAttribute("aria-busy"),null);
   assert.equal(await page.getByText("Mary",{exact:true}).count(),5);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
   await page.getByRole("button",{name:"Places",exact:true}).click();

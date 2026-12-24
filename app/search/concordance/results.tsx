@@ -1,18 +1,20 @@
 "use client";
 
-import {useEffect,useState} from "react";
+import {useEffect,useState,useTransition} from "react";
 import Link from "next/link";
 import {useRouter} from "next/navigation";
-import {ChevronLeft,ChevronRight,Search} from "lucide-react";
+import {ChevronLeft,ChevronRight} from "lucide-react";
 import {Skeleton} from "@/app/components/skeleton";
+import {actionButtonClass} from "@/app/components/action-button";
+import {ResearchSearchAction} from "@/app/components/research-search-action";
 import {StatusNotice} from "@/app/components/status-notice";
 import {normalizeStrongId,strongConcordanceHref} from "@/lib/strongs-lookup";
 import {readerBookName,type ReaderNaming} from "@/lib/reader-names";
 import type {StrongConcordancePage} from "@/lib/strong-concordance";
 
-const button="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-md-secondary-container px-4 text-sm font-medium text-md-on-secondary-container hover:bg-md-tonal-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring disabled:opacity-50";
+const button=actionButtonClass("tonal");
 export function ConcordanceSearch({initialId,naming}:{initialId:string|null;naming:ReaderNaming}){
- const router=useRouter();
+ const router=useRouter();const [navigating,startNavigation]=useTransition();
  const [query,setQuery]=useState(initialId??"");
  const [error,setError]=useState(false);
  const [trail,setTrail]=useState([0]);
@@ -40,16 +42,16 @@ export function ConcordanceSearch({initialId,naming}:{initialId:string|null;nami
   const id=normalizeStrongId(query),href=strongConcordanceHref(id);
   if(!id||!href){setError(true);return;}
   setError(false);setQuery(id);
-  if(id===initialId){setTrail([0]);setAttempt(n=>n+1);}else router.push(href);
+  if(id===initialId){setTrail([0]);setAttempt(n=>n+1);}else startNavigation(()=>router.push(href));
  }
  const result=current?.result;
- return <main className="mx-auto flex w-full max-w-4xl min-w-0 flex-1 flex-col gap-4 px-4 py-5 sm:px-6">
-  <header className="grid gap-1"><h1 className="font-display text-2xl font-semibold">Strong’s concordance</h1><p className="text-sm text-fg-secondary">Find indexed occurrences and recorded word forms in public Scripture.</p></header>
+ return <main className="mx-auto flex w-full max-w-4xl min-w-0 flex-1 flex-col gap-3 px-4 py-4 sm:px-6 sm:py-5">
+  <header className="grid gap-1"><h1 className="font-display text-xl font-semibold sm:text-2xl">Strong’s concordance</h1><p className="text-sm text-fg-secondary">Find indexed occurrences and recorded word forms in public Scripture.</p></header>
   <form onSubmit={submit} className="flex min-w-0 flex-wrap items-end gap-2" role="search" aria-label="Strong’s concordance">
    <label className="grid min-w-0 flex-1 gap-1 text-sm font-medium">Strong’s number
     <input type="search" name="strongId" value={query} maxLength={64} autoComplete="off" spellCheck={false} placeholder="H7225 or G2424" aria-invalid={error||undefined} aria-describedby="strong-help" onChange={e=>{setQuery(e.target.value);setError(false);}} className="min-h-11 min-w-0 w-full rounded-full border border-border-control bg-surface px-4 text-base font-normal outline-none focus-visible:outline-2 focus-visible:outline-focus-ring"/>
    </label>
-   <button className={button} type="submit"><Search className="size-4" aria-hidden="true"/> Search</button>
+   <ResearchSearchAction busy={navigating||!!initialId&&!current}/>
   </form>
   <p id="strong-help" className="text-xs text-fg-secondary">Start with H for Hebrew or G for Greek. Project text is not searched.</p>
   {error&&<StatusNotice tone="error">Enter a valid Strong’s number, such as H7225 or G2424.</StatusNotice>}

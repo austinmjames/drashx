@@ -165,8 +165,8 @@ if(process.argv.includes("--project-resume")){
   const workspace=()=>p.getByRole("navigation",{name:"Workspace navigation",exact:true}).filter({visible:true});
   const editor=()=>workspace().getByRole("link",{name:"Editor",exact:true});
   async function research(){
-   await workspace().getByRole("button",{name:"Research",exact:true}).press("Enter");
-   await p.getByRole("navigation",{name:"Research navigation",exact:true}).filter({visible:true}).getByRole("link",{name:"Resources",exact:true}).press("Enter");
+   await workspace().getByRole("link",{name:"Library",exact:true}).press("Enter");
+   await p.getByRole("list",{name:"Library sections"}).getByRole("link",{name:"Resources",exact:true}).press("Enter");
    await p.getByRole("heading",{name:"Resources",exact:true}).waitFor();
   }
   const current="/projects/second-fixture/commentary/joel/2";
@@ -322,23 +322,30 @@ if(process.argv.includes("--project-resume")){
   const page=await c.newPage();page.setDefaultTimeout(15000);const errors=[];page.on("pageerror",e=>errors.push(e.message));
   await page.goto(base+(signed?"/projects/search-fixture/commentary/genesis/1":"/browse"));
   const nav=page.getByRole("navigation",{name:"Workspace navigation",exact:true}).filter({visible:true});
-  const research=page.getByRole("navigation",{name:"Research navigation",exact:true}).filter({visible:true});
-  const open=async()=>{const trigger=nav.getByRole("button",{name:"Research",exact:true});if(width<768)await trigger.tap();else{await trigger.focus();await page.keyboard.press("Enter");}await research.waitFor();};
-  if(signed||width<1280){
-   await open();const link=research.getByRole("link",{name:"Resources",exact:true});assert.equal(await link.getAttribute("href"),"/research/resources");assert(await research.getByRole("button",{name:"Notebook unavailable",exact:true}).getAttribute("aria-disabled")==="true");
-   assert(await link.evaluate(e=>e.getBoundingClientRect().height>=44));
-   if(width<768)await link.tap();else await link.click();
-  }else await page.getByRole("link",{name:"Research tools",exact:true}).click();
-  await page.waitForURL(url=>url.pathname==="/research/resources");
-  const main=page.getByRole("main");await main.getByRole("heading",{name:"Resources",exact:true}).waitFor();
-  const rows=main.getByRole("list").getByRole("link");assert.equal(await rows.count(),5);assert(await rows.evaluateAll(els=>els.every(e=>e.getBoundingClientRect().height>=44)));assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-  if(process.env.DRASHX_NAV_SHOTS)await page.screenshot({path:process.env.DRASHX_NAV_SHOTS+"/resources-directory-"+width+"-"+signed+".png"});
-  if(signed){await page.getByRole("button",{name:"Project menu, current: Search fixture",exact:true}).filter({visible:true}).waitFor();}
-  if(signed||width<1280){await open();assert.equal(await research.getByRole("link",{name:"Resources",exact:true}).getAttribute("aria-current"),"page");assert.equal(await research.getByRole("link",{name:"Texts",exact:true}).getAttribute("aria-current"),null);await page.keyboard.press("Escape");await research.waitFor({state:"hidden"});}
-  await main.getByRole("link",{name:/Maps & timelines/}).click();await page.getByRole("heading",{name:"Biblical maps and timelines"}).waitFor();
-  if(signed)await page.getByRole("button",{name:"Project menu, current: Search fixture",exact:true}).filter({visible:true}).waitFor();
-  if(signed||width<1280){await open();assert.equal(await research.getByRole("link",{name:"Resources",exact:true}).getAttribute("aria-current"),"page");await research.getByRole("link",{name:"Texts",exact:true}).click();await page.waitForURL(url=>url.pathname==="/browse");}
-  assert.deepEqual(errors,[]);await c.close();console.log(width,theme,signed?"signed":"guest","Research directory, proper active section, nested nav, project context, 44px targets PASS");
+  const library=nav.getByRole("link",{name:"Library",exact:true});await library.waitFor();assert.equal(await library.getAttribute("href"),"/library");
+  if(width<768)await library.tap();else{await library.focus();await page.keyboard.press("Enter");}
+  await page.waitForURL(url=>url.pathname==="/library");
+  const main=page.getByRole("main").filter({visible:true});
+  await main.getByRole("heading",{name:"Library",exact:true}).waitFor();
+  assert.equal(await page.locator("footer:visible").count(),signed?0:1);
+  const hub=main.getByRole("list",{name:"Library sections"});
+  assert.deepEqual(await hub.getByRole("link").evaluateAll(e=>e.map(x=>x.getAttribute("aria-label"))),["Books","Resources"]);
+  assert(await hub.getByRole("link").evaluateAll(els=>els.every(e=>e.getBoundingClientRect().height>=44)));
+  if(process.env.DRASHX_NAV_SHOTS)await page.screenshot({path:process.env.DRASHX_NAV_SHOTS+"/library-"+width+"-"+signed+".png"});
+  await hub.getByRole("link",{name:"Books",exact:true}).click();
+  await main.getByRole("heading",{name:"Books",exact:true}).waitFor();
+  assert.equal(await main.getByRole("link",{name:/People & places|Strong’s concordance|Maps & timelines|Offline reading|Verse of the day/}).count(),0);
+  await main.getByRole("link",{name:"Back to Library",exact:true}).click();
+  await hub.getByRole("link",{name:"Resources",exact:true}).click();
+  await main.getByRole("heading",{name:"Resources",exact:true}).waitFor();
+  assert.equal(await main.getByRole("list",{name:"Religions"}).count(),0);
+  assert.equal(await main.getByRole("link",{name:/Judaism|Christianity|Islam|Latter Day Saints/}).count(),0);
+  assert(await main.getByRole("list").getByRole("link").evaluateAll(els=>els.every(e=>e.getBoundingClientRect().height>=44)));
+  assert.equal(await library.getAttribute("aria-current"),"page");assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  if(signed)await page.getByRole("button",{name:/^Project menu, current: Search fixture/}).filter({visible:true}).waitFor();
+  await main.getByRole("link",{name:"Back to Library",exact:true}).click();await hub.getByRole("link",{name:"Books",exact:true}).waitFor();
+  await page.reload();await hub.getByRole("link",{name:"Resources",exact:true}).waitFor();assert.equal(await library.getAttribute("aria-current"),"page");
+  assert.deepEqual(errors,[]);await c.close();console.log(width,theme,signed?"signed":"guest","Library hub, isolated books/resources, back/reload, project context, 44px targets PASS");
  }
 }else if(process.argv.includes("--delayed-interaction")){
  for(const [width,theme,delay] of [[320,"light",2000],[390,"dark",2000],[768,"light",2000],[1280,"dark",2000],[390,"light",0],[1280,"light",0]]){
@@ -422,7 +429,7 @@ if(process.argv.includes("--project-resume")){
   await c.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
   if(userId)await c.addCookies([{name:"sb-127-auth-token",value:session(userId),url:base}]);
   const p=await c.newPage();p.setDefaultTimeout(15000);await p.goto(base+"/browse");
-  const title=p.getByRole("heading",{name:"Browse texts",exact:true}),action=p.getByRole("link",{name:"Works by section",exact:true});
+  const title=p.getByRole("heading",{name:"Books",exact:true}),action=p.getByRole("link",{name:"Works by section",exact:true});
   await title.waitFor();await action.waitFor();assert.equal(await action.count(),1);assert.equal(await action.getAttribute("href"),"/read/sections");
   assert.equal((await action.innerText()).trim(),width<640?"Sections":"Works by section");
   const t=await title.boundingBox(),a=await action.boundingBox();assert(t&&a&&a.width>=44&&a.height>=44);
@@ -446,9 +453,9 @@ if(process.argv.includes("--project-resume")){
   if(width>=1280){const frame=await p.locator(".dx-site-header-frame").boundingBox(),parent=await p.locator(".dx-site-header-frame").evaluate(e=>e.parentElement.getBoundingClientRect().width);assert(frame&&Math.abs(frame.width-parent)<=2);}
   const trigger=p.getByRole("button",{name:"Project menu, current: Search fixture",exact:true}).filter({visible:true});await trigger.click();const picker=p.getByRole("dialog",{name:"Projects",exact:true});await picker.getByRole("heading",{name:"Current project"}).waitFor();await picker.getByRole("heading",{name:"Switch project"}).waitFor();assert.equal(await picker.locator("[data-current-project=search-fixture] [aria-current=true]").count(),1);assert.equal(await picker.getByRole("link",{name:"Search fixture",exact:true}).count(),0);await picker.getByRole("link",{name:"Project manager",exact:true}).waitFor();await p.keyboard.press("Escape");
   await p.goto(base+"/browse");await p.getByRole("heading",{name:"Christianity",exact:true}).waitFor();assert.equal(await p.getByRole("navigation",{name:"Filter by religion"}).count(),0);
-  for(const name of ["Strong’s concordance","People & places","Maps & timelines"])await p.getByRole("link",{name,exact:true}).waitFor();
+  for(const name of ["Strong’s concordance","People & places","Maps & timelines"])assert.equal(await p.getByRole("link",{name,exact:true}).filter({visible:true}).count(),0);
   assert.equal(await p.getByRole("link",{name:"Verse of the day",exact:true}).count(),0);
-  await p.getByRole("link",{name:"Back to religions"}).click();await p.getByRole("list",{name:"Religions"}).waitFor();await p.getByRole("link",{name:"Verse of the day",exact:true}).waitFor();
+  await p.getByRole("link",{name:"Back to religions"}).click();await p.getByRole("list",{name:"Religions"}).waitFor();assert.equal(await p.getByRole("link",{name:"Verse of the day",exact:true}).filter({visible:true}).count(),0);await p.goto(base+"/research/resources");await p.getByRole("link",{name:/Verse of the day/}).waitFor();
   await p.goto(base+"/projects/search-fixture/commentary/genesis/1");await p.locator("[data-reader-sticky-header]").getByRole("button",{name:"Reader options",exact:true}).click();const readerOptions=p.getByRole("dialog",{name:"Reader options"});await readerOptions.waitFor();
   assert.equal(await readerOptions.getByRole("group",{name:"Layout",exact:true}).count(),width<1024?0:1);await p.keyboard.press("Escape");assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));await c.close();console.log(width,"grouped project selector, authenticated header, project religion, valid layout controls PASS");
  }
@@ -584,7 +591,7 @@ if(process.argv.includes("--project-resume")){
   const more=p.getByRole("navigation",{name:"More navigation"});
   const openMore=async()=>{if(width<1280){await nav.getByRole("button",{name:"More",exact:true}).click();await more.waitFor();return more;}return nav;};
   const closeMore=async()=>{if(width<1280){await p.getByRole("button",{name:"Close navigation"}).click();await more.waitFor({state:"hidden"});}};
-  const names=async()=>{await nav.waitFor();const list=await nav.locator("a,button").evaluateAll(nodes=>nodes.map(el=>el.getAttribute("aria-label")??el.textContent.trim()).map(x=>x.replace(/ unavailable$/,"")));assert.deepEqual(list,width<1280?["Editor","Research","More"]:["Editor","Articles","Research","Profile","Settings"]);assert.equal(await p.locator("[data-global-navigation]:visible").count(),1);assert.equal(await p.locator("[data-project-context]:visible").count(),1);assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));if(width>=1280){const b=await nav.getByRole("link",{name:"Settings",exact:true}).boundingBox();assert(b&&Math.abs(b.y+b.height-height)<20,"Settings pinned to bottom");}else {const b=await nav.boundingBox();assert(b&&Math.abs(b.y+b.height-height)<3&&b.height>=56,"stable bottom bar");}};
+  const names=async()=>{await nav.waitFor();const list=await nav.locator("a,button").evaluateAll(nodes=>nodes.map(el=>el.getAttribute("aria-label")??el.textContent.trim()).map(x=>x.replace(/ unavailable$/,"")));assert.deepEqual(list,width<1280?["Editor","Library","More"]:["Editor","Articles","Library","Profile","Settings"]);assert.equal(await p.locator("[data-global-navigation]:visible").count(),1);assert.equal(await p.locator("[data-project-context]:visible").count(),1);assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));if(width>=1280){const b=await nav.getByRole("link",{name:"Settings",exact:true}).boundingBox();assert(b&&Math.abs(b.y+b.height-height)<20,"Settings pinned to bottom");}else {const b=await nav.boundingBox();assert(b&&Math.abs(b.y+b.height-height)<3&&b.height>=56,"stable bottom bar");}};
   for(const path of ["/projects/search-fixture","/projects/search-fixture/commentary/genesis/1","/projects","/settings","/profile/view","/projects/new","/browse","/read/genesis/1"]){
     console.log(width,path);await p.goto(base+path);try{await names();}catch(e){if(!String(e.message).includes("Execution context was destroyed"))throw e;await p.waitForLoadState("domcontentloaded");await names();}
     await p.getByRole("button",{name:"Project menu, current: Search fixture",exact:true}).filter({visible:true}).waitFor();
@@ -592,9 +599,8 @@ if(process.argv.includes("--project-resume")){
     const secondary=await openMore();assert.equal(await secondary.getByRole("link",{name:"Articles",exact:true}).getAttribute("href"),"/projects/search-fixture/articles");
     assert.equal(await secondary.getByRole("link",{name:"Profile",exact:true}).getAttribute("href"),"/profile/view");assert.equal(await secondary.getByRole("link",{name:"Settings",exact:true}).getAttribute("href"),"/settings");assert.equal(await secondary.getByRole("link",{name:"Export",exact:true}).count(),0);await closeMore();
   }
-  await nav.getByRole("button",{name:"Research",exact:true}).click();const research=p.getByRole("navigation",{name:"Research navigation",exact:true}).filter({visible:true});await research.waitFor();
-  assert.equal(await research.getByRole("link",{name:"Texts",exact:true}).getAttribute("href"),"/browse");assert.equal(await research.getByRole("link",{name:"Resources",exact:true}).getAttribute("href"),"/research/resources");assert(await research.getByRole("button",{name:"Notebook unavailable",exact:true}).isDisabled());
-  if(width<1280){await p.keyboard.press("Escape");await research.waitFor({state:"hidden"});await p.waitForFunction(()=>document.activeElement?.textContent.trim()==="Research");}else await research.getByRole("button",{name:"Back to workspace navigation",exact:true}).click();await names();
+  await nav.getByRole("link",{name:"Library",exact:true}).click();await p.getByRole("list",{name:"Library sections"}).waitFor();
+  assert.equal(await p.getByRole("list",{name:"Library sections"}).getByRole("link",{name:"Books",exact:true}).getAttribute("href"),"/browse");assert.equal(await p.getByRole("list",{name:"Library sections"}).getByRole("link",{name:"Resources",exact:true}).getAttribute("href"),"/research/resources");await names();
   await p.reload();await names();
   await p.goto(base+"/projects/search-fixture/commentary/genesis/1");await names();
   if(process.env.DRASHX_NAV_SHOTS&&[390,430,1280].includes(width)){await p.getByRole("heading",{name:/Bereishit 1/}).first().waitFor();await p.screenshot({path:process.env.DRASHX_NAV_SHOTS+`/project-context-${width}.png`});await p.getByRole("button",{name:"Project menu, current: Search fixture",exact:true}).filter({visible:true}).click();await p.getByRole("dialog",{name:"Projects",exact:true}).waitFor();await p.screenshot({path:process.env.DRASHX_NAV_SHOTS+`/project-menu-${width}.png`});await p.keyboard.press("Escape");await p.getByRole("dialog",{name:"Projects",exact:true}).waitFor({state:"hidden"});}
@@ -700,7 +706,7 @@ if(process.argv.includes("--project-resume")){
   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,"no horizontal overflow");
  };
  await p.goto(base);await check("home");
- if(width<1280){const guestNav=p.getByRole("navigation",{name:"Workspace navigation"}).filter({visible:true});await guestNav.waitFor();assert.deepEqual(await guestNav.locator("a,button").evaluateAll(items=>items.map(el=>el.textContent.trim())),["Home","Read","Research","More"]);assert.equal(await p.locator("[data-project-context]:visible").count(),0);}
+ if(width<1280){const guestNav=p.getByRole("navigation",{name:"Workspace navigation"}).filter({visible:true});await guestNav.waitFor();assert.deepEqual(await guestNav.locator("a,button").evaluateAll(items=>items.map(el=>el.textContent.trim())),["Home","Read","Library","More"]);assert.equal(await p.locator("[data-project-context]:visible").count(),0);}
  for(const path of ["/browse","/read/genesis/1","/login","/help/user-guide","/legal/terms"]){
   await p.goto(base+path);await check("global");
   assert.equal(await p.getByRole("link",{name:"Search fixture",exact:true}).count(),0,"no guest project data");
@@ -740,9 +746,9 @@ if(process.argv.includes("--project-resume")){
  assert.equal(await utility.getByRole("link",{name:"Profile",exact:true}).getAttribute("href"),"/profile/view");
  if(width<1280)await p.getByRole("button",{name:"Close navigation"}).click();
  const projectMenu=p.getByRole("button",{name:"Project menu, current: Search fixture",exact:true}).filter({visible:true});await projectMenu.click();const menu=p.getByRole("dialog",{name:"Projects",exact:true});await menu.getByRole("link",{name:"Project manager",exact:true}).click();await p.getByRole("heading",{name:"Projects",exact:true}).waitFor();await check("global");
- const research=p.getByRole("navigation",{name:"Workspace navigation"}).filter({visible:true}).getByRole("button",{name:"Research",exact:true});
- await research.focus();await p.keyboard.press("Enter");await p.getByRole("navigation",{name:"Research navigation"}).filter({visible:true}).getByRole("link",{name:"Texts",exact:true}).click();
- await p.getByRole("heading",{name:"Browse texts",exact:true}).waitFor();await check("global");
+ const research=p.getByRole("navigation",{name:"Workspace navigation"}).filter({visible:true}).getByRole("link",{name:"Library",exact:true});
+ await research.focus();await p.keyboard.press("Enter");await p.getByRole("list",{name:"Library sections"}).getByRole("link",{name:"Books",exact:true}).click();
+ await p.getByRole("heading",{name:"Books",exact:true}).waitFor();await check("global");
  await p.goto(base+"/projects/unauthorized-fixture");await check("global");
  console.log(width,colorScheme,"global/authorized/guest navigation, refresh and transition PASS");
  await c.close();

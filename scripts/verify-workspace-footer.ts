@@ -3,7 +3,7 @@ import {renderToStaticMarkup} from "react-dom/server";
 import {LegalSettings} from "../app/settings/legal-settings";
 import {publicAnalyticsPage} from "../lib/analytics-privacy";
 import {showWorkspaceFooter} from "../lib/workspace-footer";
-for(const route of ["/projects","/projects/author/commentary/genesis/1","/projects/author/export","/review","/profile/view","/settings","/account","/browse","/read/genesis/1","/people/public-name","/research/texts","/admin"]){assert(!showWorkspaceFooter(route,true),route);assert(showWorkspaceFooter(route,false),route);}
+for(const route of ["/projects","/projects/author/commentary/genesis/1","/projects/author/export","/review","/profile/view","/settings","/account","/library","/research/resources","/search/concordance","/browse","/read/genesis/1","/people/public-name","/research/texts","/admin"]){assert(!showWorkspaceFooter(route,true),route);assert(showWorkspaceFooter(route,false),route);}
 for(const route of ["/","/pricing","/legal/privacy","/help/user-guide","/login","/changelog","/projects-other","/account/details","/legal/accept"]){assert(showWorkspaceFooter(route,true),route);assert(showWorkspaceFooter(route,false),route);}
 assert.equal(publicAnalyticsPage("/review"),null);assert.equal(publicAnalyticsPage("/settings"),null);assert.equal(publicAnalyticsPage("/read/genesis/1"),"public_reader");
 const enabled=renderToStaticMarkup(LegalSettings({analytics:true}));const disabled=renderToStaticMarkup(LegalSettings({analytics:false}));

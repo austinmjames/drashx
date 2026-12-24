@@ -32,7 +32,7 @@ if(!process.env.DRASHX_TEST_BASE){
  let ready=false;for(let i=0;i<100&&!ready;i++){try{ready=(await fetch(base,{signal:AbortSignal.timeout(3000)})).ok;}catch{await sleep(150);}}assert(ready);
 }
 const pages = [
-  { path: "/browse", title: "Browse texts", kind: "browse" },
+  { path: "/browse", title: "Books", kind: "browse" },
   { path: "/browse/tanakh/torah/genesis", title: "Genesis", kind: "book" },
   { path: "/read/sections", title: "Section reader", kind: "sections" },
   { path: "/browse/judaism/tanakh/torah/genesis", title: "Bereishit", kind: "tradition" },
