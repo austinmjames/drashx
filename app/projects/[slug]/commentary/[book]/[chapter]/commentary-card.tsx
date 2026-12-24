@@ -5,6 +5,7 @@ import Link from "next/link";
 import {GuardedWorkspaceLink} from "@/app/components/guarded-workspace-link";
 import { PublishedWorkShareDialog } from "@/app/components/published-work-share";
 import { useEffect, useId, useLayoutEffect, useRef, useState, type ComponentProps, type ReactNode } from "react";
+import { commentaryFrameClass } from "@/app/components/commentary-card-frame";
 import { CommentaryMoveButtons } from "./commentary-order";
 import { OtherAuthorEditDialog } from "./other-author-edit-dialog";
 import { StudioActionForm, StudioEditor } from "./studio-editor";
@@ -82,7 +83,7 @@ export function CommentaryCard({ id, orderId, avatar, heading, body, replies, de
     return () => { if (menu.open) menu.close(); };
   }, [open]);
 
-  return <article id={id} data-commentary-card tabIndex={-1} className="grid min-w-0 gap-2 rounded-2xl bg-md-dialog ring-1 ring-border-subtle px-3 pb-2 pt-1.5 sm:px-4">
+  return <article id={id} data-commentary-card tabIndex={-1} className={commentaryFrameClass}>
     <header className="flex min-w-0 items-center justify-between gap-2">
       {avatar}
       <div data-commentary-card-actions className="flex shrink-0 items-center"><CommentaryMoveButtons id={orderId} />

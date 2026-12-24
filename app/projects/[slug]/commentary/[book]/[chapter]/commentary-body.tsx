@@ -1,5 +1,6 @@
 "use client";
 
+import { commentaryMoreClass, commentaryTextClass } from "@/app/components/commentary-card-frame";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 
@@ -21,7 +22,7 @@ export function CommentaryBody({ children, excerpt }: { children: ReactNode; exc
     return () => observer.disconnect();
   }, []);
   const collapsed = overflows && !expanded;
-  return <div className="relative min-w-0 text-sm leading-6">
+  return <div className={`relative ${commentaryTextClass}`}>
     <span ref={limit} aria-hidden="true" className="pointer-events-none invisible absolute start-0 top-0 block h-[8lh] w-px" />
     <div id={id}>
       {collapsed && <p data-commentary-preview className="wrap-anywhere line-clamp-8">{excerpt}</p>}
@@ -31,7 +32,7 @@ export function CommentaryBody({ children, excerpt }: { children: ReactNode; exc
       </div>
     </div>
     {overflows && <button type="button" aria-expanded={expanded} aria-controls={id}
-      className="mt-1 inline-flex min-h-11 items-center gap-1 rounded-full px-2 text-sm font-medium text-md-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"
+      className={`mt-1 ${commentaryMoreClass}`}
       onClick={() => setExpanded(value => !value)}>
       {expanded ? "View less" : "View more"}
       {expanded ? <ChevronUp aria-hidden="true" className="size-4" /> : <ChevronDown aria-hidden="true" className="size-4" />}

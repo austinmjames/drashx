@@ -42,3 +42,6 @@ export function projectNavigationGroups({slug, pathname, articlesOpen = false, v
   ];
   return [{label:"Workspace destinations",destinations:primary}];
 }
+
+/** Public marketing pages keep the plain homepage layout, with no workspace rail. */
+export const isMarketingPath=(pathname:string)=>pathname==="/"||pathname==="/for"||pathname.startsWith("/for/");

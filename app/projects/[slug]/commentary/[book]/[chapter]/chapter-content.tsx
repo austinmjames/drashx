@@ -52,6 +52,7 @@ import { loadChapter } from "@/lib/scripture";
 import { CommentaryOrder } from "./commentary-order";
 import { readCommentaryOrder } from "./order-read";
 import { CommentaryBody } from "./commentary-body";
+import { commentaryAuthorClass } from "@/app/components/commentary-card-frame";
 import { CommentaryCard } from "./commentary-card";
 import { ReferencePreview } from "./reference-preview";
 import { writeCommentary } from "./actions";
@@ -174,7 +175,7 @@ function FootnoteMarker({ anchor, number }: { anchor: string; number: number }) 
 }
 
 function Avatar({ id, me, initials, name, style, username }: { id: string; me: string; initials?: string; name?:string; style?:AvatarSelection; username?:string }) {
-  return <div className="flex items-center gap-2 text-xs font-semibold text-fg-secondary">
+  return <div className={commentaryAuthorClass}>
     {style?<ProfileAvatar style={style}/>:initials ? <ProfileInitials initials={initials} /> :
       <span className="inline-flex size-8 items-center justify-center rounded-full bg-surface-elevated"><UserRound className="size-4" aria-hidden="true" /></span>}
     <IdentityCardTrigger username={username} className="wrap-anywhere">{name??(id === me ? "You" : "Project collaborator")}</IdentityCardTrigger>

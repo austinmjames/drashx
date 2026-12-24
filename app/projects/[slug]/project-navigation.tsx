@@ -18,7 +18,7 @@ import { createPortal } from "react-dom";
 import { SidebarEdgeToggle } from "@/app/components/sidebar-edge-toggle";
 import { MobileWorkspaceNavigation } from "@/app/components/mobile-workspace-navigation";
 import { GuardedWorkspaceLink } from "@/app/components/guarded-workspace-link";
-import { projectNavigationGroups } from "@/lib/project-navigation";
+import { isMarketingPath, projectNavigationGroups } from "@/lib/project-navigation";
 
 type RailTooltip = { label: string; top: number; left?: number; right?: number };
 
@@ -118,7 +118,7 @@ export function ProjectNavigation({ projects, resumeSlug, resumeHref, storageKey
   return <>
     <MobileWorkspaceNavigation ownerAvatar={visibleOwnerAvatar} primary={primary} pathname={pathname} profileCurrent={pathname.startsWith("/profile")||pathname===ownerPublicHref} settingsCurrent={pathname.startsWith("/settings")}/>
     {/* Reserve the rail width in the document, but keep controls fixed to the viewport. */}
-    {pathname!=="/"&&<div data-global-navigation data-project-rail className={`hidden shrink-0 self-stretch xl:block ${wideCompact ? "w-14" : "w-52"}`}>
+    {!isMarketingPath(pathname)&&<div data-global-navigation data-project-rail className={`hidden shrink-0 self-stretch xl:block ${wideCompact ? "w-14" : "w-52"}`}>
       <div data-project-navigation="wide" data-collapsed={wideCompact}
         className={`fixed bottom-0 start-0 top-[var(--site-header-height,5rem)] z-20 flex flex-col border-e border-border-subtle bg-md-surface-container ${wideCompact ? "w-14" : "w-52"}`}
         onKeyDown={event=>{

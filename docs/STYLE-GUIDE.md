@@ -45,6 +45,10 @@ Each reader coverage rail offers a **Default** setting: muted blue for commentar
 
 **Semantic icons (#561):** Use `app/components/semantic-icons.ts` for recurring navigation and action roles. Library = shelf, Books = open book, Resources = compass, Articles = text document, Editor = pen in square, Notifications = bell, Review = checked speech bubble, project = folder, settings = gear, reader options = sliders. Use neutral passive glyphs and consistent 16/20/24px sizing; provide accessible names even when visual labels are omitted. Do not reuse a copy glyph for Articles or a location pin for all resources.
 
+**Commentary card:** One look everywhere commentary appears, including samples and public previews: white card with a hairline edge; author avatar and name at the start; move up, move down and … at the end; bold title; eight lines of text, then a blue View more; a divider; Reply with a chevron. Use the classes in `app/components/commentary-card-frame.ts`. Never restyle it per page.
+
+**Guest side nav:** Same frame as the project rail: fixed to the window, collapsed by default, edge chevron, Settings alone at the very bottom. Home and the `/for/` pages have no side nav.
+
 **Card strips:** Swipeable cards always have Previous and Next buttons and an "n of N" count, snap to the start edge, follow reading direction, and hide the controls when there is one card.
 
 **Word results:** Mark found words with the neutral selection fill plus an underline. Show counts as numbers beside any bar.

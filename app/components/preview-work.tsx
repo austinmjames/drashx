@@ -6,7 +6,9 @@ import { useRef, useState } from "react";
 import { publicWorkPath, type WorkPreview } from "@/lib/public-work-publication";
 import { publicWorkExcerpt } from "@/lib/public-work-sharing";
 import { actionButtonClass } from "./action-button";
+import { commentaryAuthorClass, commentaryFrameClass, commentaryMoreClass, commentaryTextClass } from "./commentary-card-frame";
 import { infoPillClass } from "./neutral-pill";
+import { ProfileAvatar } from "./profile-avatar";
 
 /** Owner-chosen samples of already published work (#577). Swipe, or use the buttons. */
 export function PreviewWork({ works }: { works: WorkPreview[] }) {
@@ -35,13 +37,15 @@ export function PreviewWork({ works }: { works: WorkPreview[] }) {
         <button type="button" aria-label="Next sample" aria-disabled={active === works.length - 1 || undefined} onClick={() => show(active + 1)} className={`${actionButtonClass("quiet", true)} aria-disabled:opacity-45`}><ChevronRight aria-hidden="true" className="size-5 rtl:-scale-x-100" /></button>
       </div>}
     </div>
-    <ul ref={strip} onScroll={settle} className="flex min-w-0 snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto overscroll-x-contain px-4 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-      {works.map((work, index) => { const text = publicWorkExcerpt(work.opening, 260); return <li key={work.id} aria-current={index === active || undefined} className={`grid shrink-0 snap-start content-start gap-2 rounded-xl bg-surface p-4 ${works.length > 1 ? "w-[calc(100%-1.5rem)] sm:w-80" : "w-full"}`}>
-        <span className={`${infoPillClass} w-fit`}>{work.kind === "article" ? "Article" : "Commentary"}</span>
-        <h3 dir="auto" className="font-semibold wrap-anywhere">{work.title}</h3>
-        <p className="text-sm text-fg-secondary wrap-anywhere"><bdi>{work.reference}</bdi>{work.byline && <> · <bdi>{work.byline}</bdi></>}</p>
-        <p dir="auto" className="text-sm leading-6 whitespace-pre-line wrap-anywhere">{text}</p>
-        <Link href={publicWorkPath(work.id)} aria-label={`${work.long || text.endsWith("…") ? "Read more" : "Open"}: ${work.title}`} className="inline-flex min-h-11 w-fit items-center font-medium underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-focus-ring">{work.long || text.endsWith("…") ? "Read more" : "Open"}</Link>
+    <ul ref={strip} onScroll={settle} className="flex min-w-0 snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto overscroll-x-contain px-4 py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      {works.map((work, index) => { const text = publicWorkExcerpt(work.opening, 260), more = work.long || text.endsWith("…") ? "Read more" : "Open"; return <li key={work.id} aria-current={index === active || undefined} className={`${commentaryFrameClass} shrink-0 snap-start content-start ${works.length > 1 ? "w-[calc(100%-1.5rem)] sm:w-80" : "w-full"}`}>
+        <header className="flex min-h-11 min-w-0 items-center justify-between gap-2">
+          <div className={`${commentaryAuthorClass} min-w-0`}><ProfileAvatar style={null} fallback={work.byline ? [...work.byline][0] : undefined} /><bdi className="wrap-anywhere">{work.byline ?? "Project author"}</bdi></div>
+          <span className={infoPillClass}>{work.kind === "article" ? "Article" : "Commentary"}</span>
+        </header>
+        <div className="min-w-0"><h3 dir="auto" className="font-semibold wrap-anywhere">{work.title}</h3><p className="text-sm text-fg-secondary wrap-anywhere"><bdi>{work.reference}</bdi></p></div>
+        <p dir="auto" className={`${commentaryTextClass} whitespace-pre-line wrap-anywhere`}>{text}</p>
+        <Link href={publicWorkPath(work.id)} aria-label={`${more}: ${work.title}`} className={commentaryMoreClass}>{more}<ChevronRight aria-hidden="true" className="size-4 rtl:-scale-x-100" /></Link>
       </li>; })}
     </ul>
   </section>;

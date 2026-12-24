@@ -7,7 +7,7 @@ import { ChevronRight, Ellipsis, House, Lock, LogIn, X, type LucideIcon } from "
 import { useEffect, useId, useRef, useState } from "react";
 import { ReviewCountBadge } from "./review-count-badge";
 import { GuardedWorkspaceLink } from "./guarded-workspace-link";
-import { isLibraryPath, type ProjectDestination, type ProjectNavigationGroup } from "@/lib/project-navigation";
+import { isLibraryPath, isMarketingPath, type ProjectDestination, type ProjectNavigationGroup } from "@/lib/project-navigation";
 
 type Destination = {label:string; icon:LucideIcon; href?:string; current?:boolean};
 const icons=projectDestinationIcons;
@@ -45,7 +45,7 @@ export function MobileWorkspaceNavigation({primary,pathname,profileCurrent,setti
   </>;
   const direct=(d:ProjectDestination)=> d.href?<GuardedWorkspaceLink href={d.href} prefetch={false} className={tab} aria-label={d.attentionLabel??(d.badge?`${d.label}, ${d.badge} items need review`:undefined)} aria-current={d.current?"page":undefined}>{tabContent(guest&&d.id==="reader"?semanticIcons.books:d.id==="review"?semanticIcons.notifications:icons[d.id],d.label,d.current,false,d.badge)}</GuardedWorkspaceLink>:<button type="button" className={tab+" opacity-60"} disabled aria-disabled="true" aria-label={`${d.label} unavailable`}>{tabContent(icons[d.id],d.label,false,true)}</button>;
   return <>
-    <nav data-global-navigation={pathname!=="/"?"":undefined} data-global-nav-mobile data-project-navigation="compact" data-mobile-workspace-bar aria-label="Workspace navigation" className={bar+(guest?" grid-cols-4":" grid-cols-5")}>
+    <nav data-global-navigation={isMarketingPath(pathname)?undefined:""} data-global-nav-mobile data-project-navigation="compact" data-mobile-workspace-bar aria-label="Workspace navigation" className={bar+(guest?" grid-cols-4":" grid-cols-5")}>
       {guest&&<GuardedWorkspaceLink href="/" prefetch={false} className={tab} aria-current={pathname==="/"?"page":undefined}>{tabContent(House,"Home",pathname==="/")}</GuardedWorkspaceLink>}
       {guest?<>{direct(reader)}{direct(research)}</>:<>{direct(research)}{direct(articles)}{direct(reader)}{direct(notifications)}</>}
       <button type="button" className={tab} aria-current={moreCurrent?"page":undefined} aria-haspopup="dialog" aria-expanded={sheet==="more"} aria-controls={sheet==="more"?id:undefined} onClick={e=>open("more",e.currentTarget)}>{tabContent(guest?Ellipsis:semanticIcons.profile,guest?"More":"Profile",moreCurrent)}</button>

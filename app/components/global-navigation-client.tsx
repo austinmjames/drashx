@@ -6,7 +6,7 @@ import { LogIn } from "lucide-react";
 import { useState, useSyncExternalStore } from "react";
 import { GuardedWorkspaceLink } from "./guarded-workspace-link";
 import { SidebarEdgeToggle } from "./sidebar-edge-toggle";
-import { isLibraryPath } from "@/lib/project-navigation";
+import { isLibraryPath, isMarketingPath } from "@/lib/project-navigation";
 import { GuestMobileWorkspaceNavigation } from "./mobile-workspace-navigation";
 
 
@@ -22,7 +22,7 @@ function projectSlug(pathname: string) {
 // project-specific rail. Never infer project access from pathname alone.
 export function showGlobalNavigation(pathname: string, projectSlugs: readonly string[]) {
   const slug = projectSlug(pathname);
-  return pathname !== "/" && !(slug && projectSlugs.includes(slug));
+  return !isMarketingPath(pathname) && !(slug && projectSlugs.includes(slug));
 }
 
 const tileBase = "inline-flex min-w-11 w-full items-center rounded-xl font-medium leading-tight text-fg-secondary hover:bg-md-surface-high aria-[current=page]:bg-md-surface-high aria-[current=page]:text-fg-primary aria-[current=page]:ring-1 aria-[current=page]:ring-border-subtle focus-visible:outline-2 focus-visible:outline-focus-ring";
@@ -30,7 +30,7 @@ const tileBase = "inline-flex min-w-11 w-full items-center rounded-xl font-mediu
 export function GlobalNavigationPlaceholder() {
   const pathname = usePathname() ?? "/";
   // Do not show a second rail while a project-specific route authorizes.
-  if (pathname === "/") return null;
+  if (isMarketingPath(pathname)) return null;
   return <div data-global-navigation aria-hidden="true" className="hidden w-14 shrink-0 self-stretch border-e border-border-subtle bg-md-surface-container xl:block" />;
 }
 
@@ -52,33 +52,27 @@ export function GlobalNavigationClient({ account, projectSlugs, initialPath }: {
     { label: "Library", href: "/library", icon: semanticIcons.library, current: isLibraryPath(pathname) },
     ...(account.signedIn ? [{ label: "Projects", href: "/projects", icon: semanticIcons.project, current: pathname.startsWith("/projects") }] : []),
     ...(account.signedIn ? [{label:"Profile",href:"/profile/view",icon:semanticIcons.profile,current:pathname.startsWith("/profile")||pathname===account.ownerPublicHref}] : []),
-    { label: "Settings", href: "/settings", icon: semanticIcons.settings, current: pathname.startsWith("/settings") },
   ];
+  const settings = { label: "Settings", href: "/settings", icon: semanticIcons.settings, current: pathname.startsWith("/settings") };
 
-  function links(mobile: boolean) {
-    const iconsOnly = !mobile && compact;
-    const tile=tileBase+(iconsOnly||mobile?" min-h-14 flex-col justify-center gap-0.5 px-1 py-1.5 text-[11px]":" min-h-11 justify-start gap-3 px-3 py-2 text-sm");
-    return <nav aria-label="Workspace navigation" className={mobile ? "rounded-2xl border border-border-subtle bg-md-surface-container p-1.5 shadow-lg" : "border-t border-border-subtle p-1.5"}>
-      <ul className={mobile ? "grid min-w-0 grid-cols-4 gap-1" : "grid min-w-0 gap-1"}>
-        {destinations.map(({label,href,icon:Icon,current})=><li key={label} className="min-w-0">
-          <GuardedWorkspaceLink href={href} prefetch={false} aria-current={current?"page":undefined} title={iconsOnly?label:undefined} className={tile}>
-            <Icon strokeWidth={1.75} className="size-5 shrink-0" aria-hidden="true"/><span className={iconsOnly?"sr-only":"dx-nav-label"}>{label}</span>
-          </GuardedWorkspaceLink>
-        </li>)}
-        {!account.signedIn&&<li className="min-w-0"><GuardedWorkspaceLink href="/login" prefetch={false} aria-current={pathname==="/login"?"page":undefined} title={iconsOnly?"Log in":undefined} className={tile}>
-          <LogIn className="size-5 shrink-0" aria-hidden="true"/><span className={iconsOnly?"sr-only":"dx-nav-label"}>Log in</span>
-        </GuardedWorkspaceLink></li>}
-      </ul>
-    </nav>;
-  }
-
+  const tile=tileBase+(compact?" min-h-14 flex-col justify-center gap-0.5 px-1 py-1.5 text-[11px]":" min-h-11 justify-start gap-3 px-3 py-2 text-sm");
+  const link=({label,href,icon:Icon,current}:(typeof destinations)[number])=><GuardedWorkspaceLink href={href} prefetch={false} aria-current={current?"page":undefined} title={compact?label:undefined} className={tile}>
+    <Icon strokeWidth={1.75} className="size-5 shrink-0" aria-hidden="true"/><span className={compact?"sr-only":"dx-nav-label"}>{label}</span>
+  </GuardedWorkspaceLink>;
   return <>
     <GuestMobileWorkspaceNavigation pathname={pathname}/>
-    <aside data-global-navigation className={`hidden shrink-0 self-stretch border-e border-border-subtle bg-md-surface-container xl:block ${compact?"w-14":"w-52"}`}>
-      <div className="sticky top-[var(--site-header-height,5rem)] w-full">
+    {/* Same frame as the project rail: fixed to the window, with Settings at the very bottom. */}
+    <div data-global-navigation className={`hidden shrink-0 self-stretch xl:block ${compact?"w-14":"w-52"}`}>
+      <aside className={`fixed bottom-0 start-0 top-[var(--site-header-height,5rem)] z-20 flex flex-col border-e border-border-subtle bg-md-surface-container ${compact?"w-14":"w-52"}`}>
         <SidebarEdgeToggle collapsed={compact} onToggle={()=>setCompact(v=>!v)} guest/>
-        {links(false)}
-      </div>
-    </aside>
+        <nav aria-label="Workspace navigation" className="flex min-h-0 flex-1 flex-col border-t border-border-subtle p-1.5">
+          <ul className="dx-scroll grid min-h-0 min-w-0 flex-1 content-start gap-1 overflow-y-auto">
+            {destinations.map(item=><li key={item.label} className="min-w-0">{link(item)}</li>)}
+            {!account.signedIn&&<li className="min-w-0">{link({label:"Log in",href:"/login",icon:LogIn,current:pathname==="/login"})}</li>}
+          </ul>
+          <div className="mt-auto shrink-0 border-t border-border-subtle pt-1">{link(settings)}</div>
+        </nav>
+      </aside>
+    </div>
   </>;
 }
