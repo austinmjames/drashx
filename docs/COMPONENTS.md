@@ -79,9 +79,9 @@ Check for dynamic use before deleting.
 | --- | --- | --- | --- |
 | `account-fields.tsx` | `accountControlClass`, `accountButtonClass`, `accountSecondaryButtonClass`, `authenticationButtonClass`, `ProfileInitials` | 88 | every page |
 | `account-prefs-sync.tsx` | `AccountPrefsSync` | 1 | every page |
-| `action-button.tsx` | `actionButtonClass`, `AddAction`, `AddActionLink` | 56 | every page |
-| `action-confirmation.tsx` | `useActionConfirmation` | 24 | every page |
-| `action-toast.tsx` | `captureToastReturnFocus`, `findDialogFocusFallback`, `resolveToastDurationMs`, `getActionToastSnapshot`, `getActionToastHoldState`, `dismissActionToast`, `dismissActionToastFromEscape`, `pauseActionToastTimer`, `resumeActionToastTimer`, `setActionToastHovered`, `setActionToastFocused`, `triggerActionToastAction`, `showActionToast`, `ActionToastViewport`, `RedirectSuccessToast`, `RedirectErrorToast` | 39 | every page |
+| `action-button.tsx` | `actionButtonClass`, `AddAction`, `AddActionLink` | 58 | every page |
+| `action-confirmation.tsx` | `useActionConfirmation` | 25 | every page |
+| `action-toast.tsx` | `captureToastReturnFocus`, `findDialogFocusFallback`, `resolveToastDurationMs`, `getActionToastSnapshot`, `getActionToastHoldState`, `dismissActionToast`, `dismissActionToastFromEscape`, `pauseActionToastTimer`, `resumeActionToastTimer`, `setActionToastHovered`, `setActionToastFocused`, `triggerActionToastAction`, `showActionToast`, `ActionToastViewport`, `RedirectSuccessToast`, `RedirectErrorToast` | 40 | every page |
 | `analytics-preferences.tsx` | `AnalyticsConsent`, `AnalyticsPreferences` | 3 | every page |
 | `citation-picker.tsx` | `CitationPicker` | 0 | none |
 | `commentary-card-frame.ts` | `commentaryFrameClass`, `commentaryAuthorClass`, `commentaryTextClass`, `commentaryMoreClass` | 5 | `/for/authors`, `/for/readers`, `/for/translators` and 3 more |
@@ -92,7 +92,7 @@ Check for dynamic use before deleting.
 | `dialog-surface.ts` | `dialogSurfaceClass` | 6 | every page |
 | `dx-monogram.tsx` | `DX_PATH`, `DxMonogram` | 6 | every page |
 | `footnote-text.tsx` | `FootnoteText` | 5 | `/projects/[slug]/articles`, `/projects/[slug]/commentary/[book]/[chapter]`, `/projects/[slug]/commentary/[book]/[chapter]/introductions/[article]` and 5 more |
-| `form-field.tsx` | `inputClass`, `fieldClass`, `Field` | 6 | `/messages/[id]`, `/messages/new`, `/projects/[slug]/export` and 2 more |
+| `form-field.tsx` | `inputClass`, `fieldClass`, `Field` | 7 | `/messages/[id]`, `/messages/new`, `/projects/[slug]/export` and 3 more |
 | `gemini-avatar-art.tsx` | `geminiAvatarConfig`, `GeminiAvatarArt`, `GeminiAvatarOptionArt` | 2 | every page |
 | `global-navigation-client.tsx` | `showGlobalNavigation`, `GlobalNavigationPlaceholder`, `GlobalNavigationClient` | 2 | every page |
 | `global-navigation.tsx` | `GlobalNavigation` | 1 | every page |
@@ -122,8 +122,8 @@ Check for dynamic use before deleting.
 | `neutral-pill.ts` | `neutralControlSurfaceClass`, `neutralPillSurfaceClass`, `infoPillClass` | 15 | every page |
 | `not-configured.tsx` | `NotConfigured` | 11 | `/`, `/account/details`, `/invite/[token]` and 7 more |
 | `outline-editor.tsx` | `OutlineEditor` | 1 | `/projects/[slug]/tools/[tool]` |
-| `page-back-link.tsx` | `pageBackControlClass`, `pageBackTitleRowClass`, `pageTitleRowClass`, `PageBackChevron`, `PageBackLink` | 12 | `/account/details`, `/browse/[[...path]]`, `/browse/verse-of-the-day` and 54 more |
-| `page-header.tsx` | `pageTitleClass`, `PageHeader` | 51 | `/account/details`, `/browse/[[...path]]`, `/browse/verse-of-the-day` and 52 more |
+| `page-back-link.tsx` | `pageBackControlClass`, `pageBackTitleRowClass`, `pageTitleRowClass`, `PageBackChevron`, `PageBackLink` | 12 | `/account/details`, `/browse/[[...path]]`, `/browse/verse-of-the-day` and 55 more |
+| `page-header.tsx` | `pageTitleClass`, `PageHeader` | 52 | `/account/details`, `/browse/[[...path]]`, `/browse/verse-of-the-day` and 53 more |
 | `page-loading.tsx` | `PageLoading` | 13 | `/messages`, `/messages/[id]`, `/messages/new` and 10 more |
 | `page-scrollbar.tsx` | `PageScrollbar` | 1 | every page |
 | `pending-indicator.tsx` | `PendingIndicator` | 2 | every page |
@@ -138,7 +138,7 @@ Check for dynamic use before deleting.
 | `project-community-controls.tsx` | `FollowProject`, `AnnouncementList`, `ProjectUpdateManagementLink`, `ManageAnnouncements` | 2 | `/people/[handle]`, `/projects/[slug]`, `/published-projects/[publicId]` |
 | `project-community.tsx` | `PublicProjectFollow`, `ProjectCommunity`, `ProjectLatestUpdate`, `ProjectAnnouncementManager` | 2 | `/projects/[slug]`, `/published-projects/[publicId]` |
 | `project-invitation-response.tsx` | `ProjectInvitationResponse` | 2 | `/invite/[token]`, `/projects` |
-| `project-loading.tsx` | `ProjectLoading` | 15 | `/invite/[token]`, `/projects`, `/projects/[slug]` and 8 more |
+| `project-loading.tsx` | `ProjectLoading` | 16 | `/invite/[token]`, `/projects`, `/projects/[slug]` and 9 more |
 | `project-passage-picker.tsx` | `ProjectPassagePicker` | 0 | none |
 | `project-public-scope.tsx` | `PublishedProjectScope`, `ProjectPublicScopePicker` | 2 | `/projects/[slug]`, `/published-projects/[publicId]` |
 | `project-research-links.tsx` | `ProjectResearchLinks`, `ActiveProjectResearchLinks` | 2 | `/projects/[slug]`, `/research/resources` |
@@ -176,10 +176,10 @@ Check for dynamic use before deleting.
 | `site-header-placeholder.tsx` | `SiteHeaderPlaceholder` | 1 | every page |
 | `site-header-size.tsx` | `SiteHeaderSize` | 1 | every page |
 | `site-header.tsx` | `SiteHeader` | 1 | every page |
-| `skeleton.tsx` | `Skeleton` | 51 | every page |
+| `skeleton.tsx` | `Skeleton` | 52 | every page |
 | `skip-to-main.tsx` | `SkipToMain` | 1 | every page |
 | `social-auth-options.tsx` | `SocialAuthOptions` | 2 | `/login`, `/register` |
-| `status-notice.tsx` | `StatusNotice` | 68 | every page |
+| `status-notice.tsx` | `StatusNotice` | 69 | every page |
 | `sticky-chapter-header.tsx` | `StickyChapterHeader` | 1 | `/projects/[slug]/commentary/[book]/[chapter]`, `/read/[book]/[chapter]` |
 | `studio-project-title.tsx` | `StudioProjectTitle`, `StudioProjectSwitcher` | 2 | `/projects/[slug]/commentary/[book]/[chapter]`, `/read/[book]/[chapter]` |
 | `use-carousel-edges.ts` | `useCarouselEdges` | 2 | `/profile`, `/projects/[slug]`, `/register` |

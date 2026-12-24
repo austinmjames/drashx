@@ -1,3 +1,4 @@
+import { ImportMyWorkLink } from "../import/import-link";
 import { PageHeader } from "@/app/components/page-header";
 import { PendingSubmitButton } from "@/app/components/pending-submit-button";
 import { RedirectErrorToast } from "@/app/components/action-toast";
@@ -51,7 +52,7 @@ async function NewProject({
 
   return (
     <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-5 px-4 py-8 sm:px-6 sm:py-16">
-      <PageHeader title="New project" back={{href:"/projects",label:"Back to projects"}}/>
+      <PageHeader title="New project" back={{href:"/projects",label:"Back to projects"}} actions={!sectionRequested&&<Suspense fallback={null}><ImportMyWorkLink/></Suspense>}/>
       {sectionRequested&&!eligible&&<LegalFormError>The requested original source is not available for a translation project.</LegalFormError>}
       {eligible&&<p className="text-sm text-fg-secondary">Starting source: {eligible.work.title} · {eligible.node?.title}</p>}
       {params.error === "invalid" ? <LegalFormError>Enter a project name.</LegalFormError> : null}
