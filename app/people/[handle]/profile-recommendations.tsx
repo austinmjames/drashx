@@ -1,11 +1,9 @@
 import Link from "next/link";
-import { BookOpen, UserRound, UserPlus } from "lucide-react";
+import { BookOpen, UserRound } from "lucide-react";
 import { currentUser } from "@/lib/supabase/server";
 import { decodeProfileRecommendations, type ProfileRecommendations as Recommendations } from "@/lib/profile-recommendations";
-import { FollowProfileButton } from "./follow-profile";
+import { FollowProfileButton, GuestFollowProfileLink } from "./follow-profile";
 import { FollowProject } from "@/app/components/project-community-controls";
-
-const compactLink="inline-flex min-h-11 min-w-0 max-w-full items-center gap-2 rounded-full px-3 text-sm font-medium text-md-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring";
 
 export function RecommendationList({items,signedIn}:{items:Recommendations;signedIn:boolean}){
   if(!items.people.length&&!items.projects.length)return null;
@@ -17,7 +15,7 @@ export function RecommendationList({items,signedIn}:{items:Recommendations;signe
         <Link href={"/people/"+person.handle} prefetch={false} className="flex min-h-11 min-w-0 flex-1 items-center gap-2 rounded-lg focus-visible:outline-2 focus-visible:outline-focus-ring">
           <span className="grid size-9 shrink-0 place-items-center rounded-full bg-md-primary-container text-md-on-primary-container"><UserRound className="size-5" aria-hidden="true"/></span><span className="min-w-0 wrap-anywhere"><span className="block text-sm font-medium" dir="auto">{person.public_name}</span><span className="block text-xs text-fg-secondary">@{person.handle}</span></span>
         </Link>
-        {signedIn?<FollowProfileButton handle={person.handle} initial={{following:false,canFollow:true,mutual:false}} compact/>:<Link href={"/login?next="+encodeURIComponent("/people/"+person.handle)} className={compactLink} aria-label={"Sign in to follow @"+person.handle}><UserPlus className="size-4" aria-hidden="true"/>Follow</Link>}
+        {signedIn?<FollowProfileButton handle={person.handle} initial={{following:false,canFollow:true,mutual:false}} compact/>:<GuestFollowProfileLink handle={person.handle} compact/>}
       </li>)}</ul>
     </section>}
     {!!items.projects.length&&<section className="grid gap-1" aria-label="Projects to follow">

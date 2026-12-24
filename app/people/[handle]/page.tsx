@@ -13,7 +13,7 @@ import { supabaseEnv } from "@/lib/supabase/env";
 import { isPublishedProfile, publishedPreview, publicProfileHref } from "@/lib/public-profile";
 import { ProfileCard } from "@/app/profile/profile-card";
 import { decodeProfileFollowState } from "@/lib/profile-follow";
-import { FollowProfileButton } from "./follow-profile";
+import { FollowProfileButton, GuestFollowProfileLink } from "./follow-profile";
 import { MoreProfileActions } from "./block-profile";
 import { readProfileRecommendations, RecommendationList } from "./profile-recommendations";
 import { Skeleton } from "@/app/components/skeleton";
@@ -30,7 +30,7 @@ async function OwnerEdit({handle,saved}:{handle:string;saved:boolean}){
 }
 async function ProfileInteractionActions({handle}:{handle:string}){
   const {supabase,user}=await currentUser();
-  if(!supabase||!user)return <div className="flex justify-end pb-2"><MoreProfileActions handle={handle} initial={null}/></div>;
+  if(!supabase||!user)return <div className="flex flex-wrap items-start justify-end gap-2 pb-2"><GuestFollowProfileLink handle={handle}/><MoreProfileActions handle={handle} initial={null}/></div>;
   const [block,follow,own]=await Promise.all([supabase.rpc("profile_block_state",{p_handle:handle}),supabase.rpc("profile_follow_state",{p_handle:handle}),supabase.rpc("my_username_status")]);
   if(!own.error&&own.data?.handle===handle)return null;
   const blocked=!block.error&&typeof block.data==="boolean"?block.data:null;

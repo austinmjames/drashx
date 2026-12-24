@@ -63,10 +63,12 @@ try {
    const main=p.getByRole("main"),aside=main.getByRole("complementary",{name:"Recommendations"});
    const profileCard=main.getByRole("article",{name:"Public profile"});
    await aside.getByText("Recommended Person").waitFor();await profileCard.waitFor();
+   const more=main.getByRole("button",{name:"More profile actions",exact:true});await more.waitFor();
+   if(signed)await main.getByRole("button",{name:"Follow @fixture-author",exact:true}).waitFor();else {const guest=main.getByRole("link",{name:"Sign in to follow @fixture-author",exact:true});await guest.waitFor();assert.equal(await guest.getAttribute("href"),"/login?next=%2Fpeople%2Ffixture-author");assert((await guest.boundingBox()).height>=44);}
+   await p.waitForFunction(()=>document.fonts.status==="loaded");await p.waitForTimeout(150);
    const a=await aside.boundingBox(),b=await profileCard.boundingBox();
    assert(width>=1024?a.x>=b.x+b.width-1:a.y>=b.y+b.height-1,"Responsive sidebar placement");
    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),"Horizontal overflow");
-   const more=main.getByRole("button",{name:"More profile actions",exact:true});
    assert.equal(await main.getByRole("button",{name:"Block",exact:true}).count(),0);
    await more.focus();await p.keyboard.press("Enter");
    const report=main.getByRole("link",{name:"Report via email"});
@@ -84,6 +86,7 @@ try {
     assert.equal(await main.getByRole("button",{name:"Block",exact:true}).count(),0);
     await p.keyboard.press("Escape");await report.waitFor({state:"hidden"});
     assert.equal(await aside.getByRole("link",{name:"Sign in to follow @fixture-person"}).getAttribute("href"),"/login?next=%2Fpeople%2Ffixture-person");
+    await main.getByRole("link",{name:"Sign in to follow @fixture-author",exact:true}).focus(); await p.keyboard.press("Enter"); await p.waitForURL(url=>url.pathname==="/login");assert.equal(new URL(p.url()).searchParams.get("next"),"/people/fixture-author");await p.goBack();await aside.waitFor();
     const follow=aside.getByRole("button",{name:"Follow project Recommended Project"});await follow.waitFor();await follow.click();await p.waitForURL(url=>url.pathname==="/register");
     assert.match(new URL(p.url()).searchParams.get("next")||"",/^\/community-intent\?/);
    }
