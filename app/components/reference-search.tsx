@@ -1,9 +1,10 @@
 "use client";
+import {semanticIcons} from "@/app/components/semantic-icons";
 import {useIdentityCard} from "./identity-card-provider";
 import {useRouteFeedback} from "./route-feedback";
 import {useWorkspaceNavigation} from "./guarded-workspace-link";
 
-import { BookOpen, Check, ChevronDown, Search, FileText, MessageSquare, Users, LibraryBig } from "lucide-react";
+import { Check, ChevronDown, Search } from "lucide-react";
 import { usePathname, useSelectedLayoutSegments } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { ReaderBrowser, browserChoice as choice, type BrowsePosition } from "@/app/components/reader-browser";
@@ -23,7 +24,7 @@ import { rankSearch, resolveSearchQuery, searchTypes, searchTypeLabels, type Sea
 
 const panelSurface = "dx-scroll absolute start-0 top-full z-50 mt-2 max-h-[min(65dvh,24rem)] overflow-auto overscroll-contain rounded-2xl bg-md-dialog p-2 shadow-xl ring-1 ring-border-subtle";
 const panel = `${panelSurface} w-[max(100%,min(15rem,calc(100vw-4.5rem)))]`;
-const typeIcon = {verse: BookOpen, article: FileText, commentary: MessageSquare, resource: LibraryBig, users: Users};
+const typeIcon = {verse: semanticIcons.books, article: semanticIcons.articles, commentary: semanticIcons.commentary, resource: semanticIcons.resources, users: semanticIcons.people};
 const groupLabels: Record<SearchHit["kind"], string> = {verse:"Verse", article:"Articles", commentary:"Commentary", resource:"Resources", users:"Users"};
 type Visible = { book: string; chapter: number; pathname: string; displayChapter?: number; verse?: number };
 
@@ -231,7 +232,7 @@ export function ReferenceSearch({ chapters, numberingByProject, naming = "neutra
                 event.preventDefault(); toggleTypes();
               }
             }}>
-            {TypeIcon ? <TypeIcon aria-hidden="true" className="size-4 text-md-primary" /> : <span>All</span>}
+            {TypeIcon ? <TypeIcon aria-hidden="true" className="size-4 text-fg-secondary" /> : <span>All</span>}
             <ChevronDown aria-hidden="true" className="size-3 text-fg-secondary" />
           </button>
           <input ref={input} id={`${id}-input`} role="combobox" value={query} maxLength={120}
@@ -264,7 +265,7 @@ export function ReferenceSearch({ chapters, numberingByProject, naming = "neutra
             aria-label="Browse books and chapters" aria-haspopup="dialog" aria-expanded={!!navigation}
             aria-controls={navigation ? `${id}-browser` : undefined}
             onClick={()=>{setTypeOpen(false);setSearchOpen(false);setQuery("");setCursor(-1);setBrowse(navigation ? null : {pathname,level:browserStart(displayedBook?.slug, naming)});}}>
-            <BookOpen aria-hidden="true" className="size-4"/>
+            <semanticIcons.books aria-hidden="true" className="size-4"/>
           </button>
           {!navigation && <span aria-hidden="true" className="pointer-events-none absolute end-0 top-full z-40 mt-2 hidden whitespace-nowrap rounded-lg bg-md-dialog px-2 py-1 text-xs text-fg-primary shadow-md ring-1 ring-border-subtle group-hover/library:block group-has-[:focus-visible]/library:block">Browse books and chapters</span>}
         </div>}

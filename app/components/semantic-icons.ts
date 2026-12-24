@@ -1,0 +1,18 @@
+import {Bell,BookOpen,Compass,FileText,FilePlus2,FolderOpen,FolderPlus,LibraryBig,MessageSquare,MessageSquareCheck,Search,Settings,SlidersHorizontal,SquarePen,UserRound,Users,Plus,Pencil,Trash2,Share2,Download,ChevronRight,ChevronLeft,type LucideIcon} from "lucide-react";
+import type {ProjectDestinationId} from "@/lib/project-navigation";
+
+/** Standard semantic glyphs. Use the named role, not a visually similar icon,
+ * when the action recurs elsewhere; preserve contextual accessible names. */
+export const semanticIcons = {
+  library:LibraryBig, books:BookOpen, resources:Compass, articles:FileText,
+  addArticle:FilePlus2, editor:SquarePen, notifications:Bell, review:MessageSquareCheck,
+  commentary:MessageSquare, project:FolderOpen, addProject:FolderPlus,
+  profile:UserRound, people:Users, settings:Settings, readerOptions:SlidersHorizontal,
+  search:Search, add:Plus, edit:Pencil, delete:Trash2, share:Share2, export:Download,
+  back:ChevronLeft, drillDown:ChevronRight,
+} as const satisfies Record<string,LucideIcon>;
+
+export const projectDestinationIcons = {
+  reader:semanticIcons.editor, articles:semanticIcons.articles, research:semanticIcons.library,
+  review:semanticIcons.review, overview:semanticIcons.project,
+} satisfies Record<ProjectDestinationId,LucideIcon>;
