@@ -8,6 +8,8 @@ import { isJsonRequest, readSmallJson, RequestBodyTooLarge } from "@/lib/request
 import { loadExportData, loadExportProject } from "@/lib/project-export-data";
 import { hasPrintableChapter, parseExportOptions } from "@/lib/project-export-options";
 import { sectionsForPrint } from "@/lib/project-export-content";
+import { exportOutline } from "@/lib/export-outline";
+import { describePreflight, exportPreflight, selectedBookIds } from "@/lib/export-preflight";
 import { composeProjectPdf, ExportCapacityError } from "@/lib/project-export-pdf";
 
 export const maxDuration = 60;
@@ -25,7 +27,7 @@ export async function POST(request: Request, {params}: {params: Promise<{slug: s
   let body: {intent?: unknown; options?: unknown};
   try {
     body = await readSmallJson(request,48000) as typeof body;
-    if (!body || typeof body !== "object" || !["save","preview"].includes(String(body.intent))) throw new Error();
+    if (!body || typeof body !== "object" || !["save","preview","outline"].includes(String(body.intent))) throw new Error();
   } catch (error) {
     if (error instanceof RequestBodyTooLarge) return reply({error:"Export settings are too large."},413);
     return reply({error:"Choose valid export settings."},400);
@@ -69,8 +71,11 @@ export async function POST(request: Request, {params}: {params: Promise<{slug: s
     const naming = options.bookNaming ?? (await loadAccountShell()).readerNaming;
     const books = access.books.map(book=>({...book,title:displayExportBook(book,naming)}));
     const project = await loadExportData(access.supabase,access.project,books,options,options.numbering === "project" || !options.numbering ? access.numbering : options.numbering);
+    // Warnings are for the preview only; they never enter the PDF or its notices.
+    const advice = describePreflight(exportPreflight(project, options), selectedBookIds(options).map(id => books.find(book => book.id === id)?.title));
     project.chapters = project.chapters.filter(chapter => hasPrintableChapter(chapter, options));
-    if (!project.chapters.length) return reply({error:"No printable verses or notes match this range and selection."},422);
+    if (!project.chapters.length) return reply({error:advice.blocking ?? "No printable verses or notes match this range and selection."},422);
+    if (body.intent === "outline") return reply(exportOutline(project, options));
     if(options.credits?.some(c=>c.contributorId)){
       const latest=resolveCurrentCredits(options,await loadProjectCredits(access.supabase,access.project.id),true);
       if(typeof latest==="string")return reply({error:latest},409);
@@ -78,7 +83,7 @@ export async function POST(request: Request, {params}: {params: Promise<{slug: s
     }
     const result = await composeProjectPdf(sectionsForPrint(project,options),options,true);
     if(project.researchAppendices?.length&&!await researchAppendicesUnchanged(access.supabase,access.project.id,project.researchAppendices))return reply({error:"A selected research artifact changed during preview. Build the preview again."},409);
-    if (!result.pdf) return reply({pageCount:result.pageCount,warning:result.warning,notices:project.notices});
+    if (!result.pdf) return reply({pageCount:result.pageCount,warning:result.warning,notices:project.notices,warnings:advice.warnings});
     const file = slug.replace(/[^a-z0-9-]/giu,"").slice(0,120) || "drashx";
     if (result.pdf.byteLength > 4_250_000) return reply({error:"The PDF is too large for one download. Export a smaller range.",pageCount:result.pageCount},413);
     return new Response(new Uint8Array(result.pdf),{headers:{
@@ -86,6 +91,7 @@ export async function POST(request: Request, {params}: {params: Promise<{slug: s
       "X-DrashX-Pages":String(result.pageCount),
       ...(result.warning ? {"X-DrashX-KDP-Warning":encodeURIComponent(result.warning)} : {}),
       "X-DrashX-Export-Notices":encodeURIComponent(JSON.stringify(project.notices)),
+      "X-DrashX-Export-Warnings":encodeURIComponent(JSON.stringify(advice.warnings)),
     }});
   } catch(error) {
     if (error instanceof ExportCapacityError) return reply({error:error.message},429);

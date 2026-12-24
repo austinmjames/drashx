@@ -4,6 +4,7 @@ import { ExportCreditsFields } from "./credits-fields";
 import { SelectMenu } from "@/app/components/select-menu";
 import { ExportLanguageLayout } from "./language-layout-controls";
 import { BookLayoutPreview } from "./book-layout-preview";
+import { ExportOutline } from "./export-outline";
 import { ExportBookSelection } from "./book-selection";
 import type { BookChoiceNode } from "@/app/projects/new/project-book-taxonomy";
 import { ExportArticleSelection } from "./article-selection";
@@ -61,7 +62,7 @@ function ExportSection({label, icon: Icon, detail, open, onToggle, children}:{
     </div>
   </section>;
 }
-type Preview = { url?: string; filename?: string; count: number; warning?: string; notices: string[]; settings: string };
+type Preview = { url?: string; filename?: string; count: number; warning?: string; notices: string[]; warnings: string[]; settings: string };
 
 export function ExportStudio({options, books, projectNumbering, taxonomy, coverage, readerNaming, canEdit, endpoint, articlePicker,creditCatalog,researchPicker=[],isOwner=true}: {
   options:ExportOptions; books:(ExportBook & {slug:string})[]; projectNumbering:VerseNumbering;
@@ -121,7 +122,7 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
         urlRef.current = URL.createObjectURL(await response.blob());
         const warning = response.headers.get("X-DrashX-KDP-Warning");
         const filename = /filename="([a-z0-9-]+\.pdf)"/i.exec(response.headers.get("Content-Disposition") ?? "")?.[1];
-        setPreview({url:urlRef.current,filename,warning:warning ? decodeURIComponent(warning) : undefined,count:Number(response.headers.get("X-DrashX-Pages")),notices:JSON.parse(decodeURIComponent(response.headers.get("X-DrashX-Export-Notices") ?? "[]")),settings});
+        setPreview({url:urlRef.current,filename,warning:warning ? decodeURIComponent(warning) : undefined,count:Number(response.headers.get("X-DrashX-Pages")),notices:JSON.parse(decodeURIComponent(response.headers.get("X-DrashX-Export-Notices") ?? "[]")),warnings:JSON.parse(decodeURIComponent(response.headers.get("X-DrashX-Export-Warnings") ?? "[]")),settings});
         return;
       }
       const result = await response.json();
@@ -129,7 +130,7 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
       if (intent === "save") { showActionToast("Project defaults saved."); return; }
       if (urlRef.current) URL.revokeObjectURL(urlRef.current);
       urlRef.current = undefined;
-      setPreview({count:result.pageCount,warning:result.warning,notices:result.notices ?? [],settings});
+      setPreview({count:result.pageCount,warning:result.warning,notices:result.notices ?? [],warnings:result.warnings ?? [],settings});
     } catch (error) {
       if (!(error instanceof Error && error.name === "AbortError")) fail("The request did not finish. Try again.");
     } finally {
@@ -274,7 +275,9 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
         <div className="grid gap-3">
           <p>{preview.count} {preview.count === 1 ? "page" : "pages"}</p>
           {preview.warning && <p role="status" className="rounded-xl border border-border-control p-3">{preview.warning}</p>}
+          {preview.warnings.map(text=><p key={text} role="status" className="rounded-xl border border-border-control p-3">{text}</p>)}
           {preview.notices.map(notice=><p key={notice} className="text-fg-secondary">{notice}</p>)}
+          <ExportOutline endpoint={endpoint} settings={preview.settings}/>
           {preview.url && <>
             <a className={`${button} w-fit`} href={preview.url} download={preview.filename ?? (preview.warning ? "drashx-print.pdf" : "drashx-kdp-hardcover.pdf")}><Download size={16} aria-hidden/>{preview.warning ? "Download standard PDF" : "Download KDP hardcover PDF"}</a>
             <iframe src={preview.url} className="hidden h-[62vh] w-full rounded-xl border border-border-control md:block" title={preview.warning ? "Standard PDF preview" : "KDP hardcover print preview"}/>
