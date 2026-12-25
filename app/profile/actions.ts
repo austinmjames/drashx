@@ -1,5 +1,6 @@
 "use server";
 import {profileSectionVisibilityColumns,profileSectionVisibilityFields,emptyProfileSectionVisibility,readProfileSectionVisibility,sectionVisibilityFromForm} from "@/lib/profile-section-visibility";
+import {decodePortfolioState} from "@/lib/profile-portfolio";
 import {bookstoreLink} from "@/lib/profile-bookstore-link";
 import {decodeProjectBioVisibility} from "@/lib/project-member-bios";
 
@@ -12,15 +13,21 @@ import { languageLabel, profileTradition } from "@/lib/profile-options";
 import { currentPrivacyPublication, legacyPrivacyVersion } from "@/lib/privacy-publication";
 import { profilePublicationIntent, matchesPublicationChoice, profileColumnUnavailable } from "@/lib/profile-publication-intent.mjs";
 import {parseAvatar} from "@/lib/avatar";
+import type { ProfileSaveError } from "@/lib/profile-save-errors";
 import { httpsProfileUrl, interestKeys } from "@/lib/public-profile";
 
-const fail = (code:string):never => redirect("/profile?error="+code);
+class Refused extends Error { constructor(readonly code:ProfileSaveError){super(code);} }
+const fail = (code:ProfileSaveError):never => { throw new Refused(code); };
 function refreshSavedProfile(oldHandle?:string|null,newHandle?:string|null){
   revalidatePath("/profile");revalidatePath("/profile/view");revalidatePath("/settings");
   for(const handle of new Set([oldHandle,newHandle]))if(handle&&/^[a-z][a-z0-9-]{2,29}$/.test(handle))revalidatePath(`/people/${handle}`);
 }
 
-export async function saveProfileDraft(form:FormData) {
+/** Saves everything in the editor at once. A refusal comes back as a code, so the editor keeps what was typed. */
+export async function saveProfileDraft(form:FormData):Promise<{error:ProfileSaveError}> {
+  try{return await saveDraft(form);}catch(error){if(error instanceof Refused)return {error:error.code};throw error;}
+}
+async function saveDraft(form:FormData):Promise<never> {
   const { supabase, user }=await currentUser();
   if(!supabase||!user)redirect("/login?next=/profile");
   const text=(name:string)=>String(form.get(name)??"").trim();
@@ -63,7 +70,7 @@ export async function saveProfileDraft(form:FormData) {
   const current = hasDiscovery ? withDiscovery : await profileRows
     .select("published,updated_at,handle").eq("user_id",user.id).maybeSingle();
   if (current.error) return fail("save");
-  if(!profileRevisionMatches(form,current.data)){refreshSavedProfile(current.data?.handle);return fail("stale");}
+  if(!profileRevisionMatches(form,current.data))return fail("stale");
   const previous = current.data ? {
     ...current.data,
     search_discoverable: !!("search_discoverable" in current.data && current.data.search_discoverable),
@@ -115,6 +122,26 @@ export async function saveProfileDraft(form:FormData) {
     }
     projectBioFields={...(form.has("project_bio_present")?{show_bio_project:show}:{}),...(form.has("public_bio_present")?{show_bio_public:publicShow}:{})};
   }
+  // The counts live with the published works, so they are a second write. Works and their order stay as they are.
+  let saveCounts:(()=>Promise<boolean>)|null=null,hidesCount=false;
+  if(form.has("contribution_counts_present")){
+    const read=await supabase.rpc("my_profile_portfolio",{p_query:""});
+    const state=read.error?null:decodePortfolioState(read.data);
+    if(!state)return fail("save");
+    if(!state.enabled||String(form.get("portfolio_revision"))!==String(state.revision))return fail("counts-stale");
+    const before=[state.showCommentary,state.showArticles,state.showProjects],after=["show_commentary_count","show_article_count","show_project_count"].map(name=>form.has(name));
+    const shows=after.some((on,i)=>on&&!before[i]);hidesCount=after.some((on,i)=>!on&&before[i]);
+    if(shows){
+      const reviewed=await currentPrivacyPublication(supabase);
+      if(!reviewed||!matchesPublicationChoice(form,reviewed.version))return fail("privacy");
+    }
+    // A work withdrawn since the last save can no longer be sent back.
+    const publicIds=new Set(state.candidates.map(work=>work.id));
+    if(shows||hidesCount)saveCounts=async()=>{
+      const result=await supabase.rpc("save_my_profile_portfolio",{p_revision:state.revision,p_selected:state.selected.filter(id=>publicIds.has(id)),p_show_works:state.showWorks,p_show_commentary_count:after[0],p_show_article_count:after[1],p_show_project_count:after[2]});
+      return !result.error&&result.data===true;
+    };
+  }
   const fields = {
     ...sectionFields,...projectBioFields,...bookstoreFields,
     user_id:user.id,public_name,handle:handle||null,bio,status,religion,show_religion:form.has("show_religion"),
@@ -130,16 +157,22 @@ export async function saveProfileDraft(form:FormData) {
   const write = (payload:typeof fields & {publication_privacy_version?:string}) => previous
     ? profileRows.update(payload).eq("user_id",user.id).eq("updated_at",previous.updated_at).select("user_id").maybeSingle()
     : profileRows.insert(payload).select("user_id").maybeSingle();
+  // Hiding a count comes first, so a later failure never leaves it showing.
+  if(saveCounts&&hidesCount){
+    if(!await saveCounts())return fail("counts-stale");
+    // If the rest is refused, the editor needs the new revision of the counts.
+    revalidatePath("/profile");
+  }
   const saved = await write(privacy ? {...fields,publication_privacy_version:privacy.version} : fields);
   const result = privacy?.version === legacyPrivacyVersion && profileColumnUnavailable(saved.error,"publication_privacy_version")
     ? await write(fields) : saved;
-  if(!result.error&&!result.data){refreshSavedProfile(previous?.handle);return fail("stale");}
+  if(!result.error&&!result.data)return fail("stale");
   if(result.error){
     if(result.error.code==="22023"&&result.error.message?.includes("Invalid username"))return fail("username-invalid");
     if(result.error.code==="42501"&&result.error.message?.includes("Username change requires Pro"))return fail("username-pro");
     if(result.error.code==="55000"&&result.error.message?.includes("Custom avatar editing"))return fail("avatar-unavailable");
     if(result.error.code==="55000"&&result.error.message?.includes("Username cooldown"))return fail("username-cooldown");
-    if(result.error.code==="23505"&&!previous){const newer=await profileRows.select("handle").eq("user_id",user.id).maybeSingle();if(newer.data){refreshSavedProfile(newer.data.handle);return fail("stale");}}
+    if(result.error.code==="23505"&&!previous){const newer=await profileRows.select("handle").eq("user_id",user.id).maybeSingle();if(newer.data)return fail("stale");}
     return fail(result.error.code==="23505"?"handle":"save");
   }
   refreshSavedProfile(previous?.handle,handle);
@@ -147,19 +180,10 @@ export async function saveProfileDraft(form:FormData) {
   revalidatePath("/browse/[[...path]]","page");revalidatePath("/research/resources");
   revalidatePath("/browse/verse-of-the-day");revalidatePath("/browse/verse-of-the-day/[date]","page");
   if(form.has("project_bio_present")||form.has("public_bio_present"))revalidatePath("/projects","layout");
-  redirect("/profile/view?saved=1");
+  if(saveCounts&&!hidesCount&&!await saveCounts())redirect("/profile?error=counts");
+  return redirect("/profile/view?saved=1");
 }
 
-
-export async function unpublishProfile() {
-  const {supabase,user}=await currentUser();
-  if(!supabase||!user)redirect("/login?next=/profile");
-  const handle=await supabase.from("public_profile_drafts").select("handle").eq("user_id",user.id).maybeSingle();
-  if(handle.error)fail("unpublish");
-  const {error}=await supabase.from("public_profile_drafts").update({published:false,publication_consent_at:null}).eq("user_id",user.id);
-  if(error)fail("unpublish");refreshSavedProfile(handle.data?.handle);
-  redirect("/profile/view?unpublished=1");
-}
 
 /** One explicit avatar choice; never persists other form fields. An exact
  * profile revision prevents a choice from overwriting intervening edits. */
