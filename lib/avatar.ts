@@ -15,7 +15,7 @@ export const avatarOptions = {
   hair: ["none", "buzz", "short-crop", "side-part", "quiff", "swept", "tousled", "messy-short", "curly-fade", "curly", "wavy", "messy-medium", "surfer", "pixie", "curtain-bob", "wavy-bob", "messy-bob", "long", "messy-long", "long-waves", "messy-waves", "curly-shoulder", "man-bun", "messy-bun", "puffs", "braid", "chignon", "updo"],
   hairColor: hairs,
   sidelocks: ["none", "slim", "small", "medium", "long"],
-  beard: ["none", "shadow", "goatee", "chin-strap", "trimmed", "gruff", "boxed", "full", "bushy", "long"],
+  beard: ["none", "shadow", "goatee", "chin-strap", "trimmed", "gruff", "boxed", "full", "bushy", "long", "scruffy"],
   mustache: ["none", "classic", "chevron", "walrus", "horseshoe", "parted", "pencil", "thick", "thin", "scruffy", "handlebar"],
   beardColor: hairs,
   brows: ["natural", "straight", "arched", "soft"],
