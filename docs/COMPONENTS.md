@@ -103,8 +103,8 @@ Check for dynamic use before deleting.
 | `neutral-pill.ts` | `neutralControlSurfaceClass`, `neutralPillSurfaceClass`, `infoPillClass` | 15 | every page |
 | `not-configured.tsx` | `NotConfigured` | 11 | `/`, `/account/details`, `/invite/[token]` and 7 more |
 | `outline-editor.tsx` | `OutlineEditor` | 1 | `/projects/[slug]/tools/[tool]` |
-| `page-back-link.tsx` | `pageBackControlClass`, `pageBackTitleRowClass`, `pageTitleRowClass`, `PageBackChevron`, `PageBackLink` | 12 | `/account/details`, `/admin`, `/browse/[[...path]]` and 59 more |
-| `page-header.tsx` | `pageTitleClass`, `PageHeader` | 56 | `/account/details`, `/admin`, `/browse/[[...path]]` and 57 more |
+| `page-back-link.tsx` | `pageBackControlClass`, `pageBackTitleRowClass`, `pageTitleRowClass`, `PageBackChevron`, `PageBackLink` | 12 | `/account/details`, `/admin`, `/browse/[[...path]]` and 60 more |
+| `page-header.tsx` | `pageTitleClass`, `PageHeader` | 57 | `/account/details`, `/admin`, `/browse/[[...path]]` and 58 more |
 | `page-loading.tsx` | `PageLoading` | 14 | `/admin`, `/messages`, `/messages/[id]` and 11 more |
 | `page-scrollbar.tsx` | `PageScrollbar` | 1 | every page |
 | `pending-indicator.tsx` | `PendingIndicator` | 2 | every page |

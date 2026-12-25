@@ -13,7 +13,7 @@ try {
     const page = await browser.newPage({ viewport: { width, height: 900 }, hasTouch: width < 768, isMobile: width < 768, reducedMotion: "reduce" });
     await page.goto(base);
     const library=page.getByRole("navigation",{name:width<768?"Workspace navigation":"Top navigation",exact:true}).filter({visible:true}).getByRole("link",{name:"Library",exact:true});
-    await library.click();const choices=page.getByRole("navigation",{name:"Library sections"});await choices.getByRole("link",{name:"Books",exact:true}).click();
+    await library.click();const choices=page.getByRole("list",{name:"Library sections"});await choices.getByRole("link",{name:"Books",exact:true}).click();
     await page.getByRole("list",{name:"Religions"}).getByRole("link",{name:"Christianity",exact:true}).click();
     await page.getByRole("link",{name:"New Testament",exact:true}).click();await page.getByRole("link",{name:"Gospels",exact:true}).click();await page.getByRole("link",{name:"Mark",exact:true}).click();await page.getByRole("link",{name:"Mark 2",exact:true}).click();await page.waitForURL("**/read/mark/2");
     const sticky=page.locator("[data-reader-sticky-header]").getByRole("button",{name:/Choose book and chapter:/});await sticky.click();const bookBrowser=page.getByRole("dialog",{name:"Mark",exact:true});await bookBrowser.waitFor();await page.keyboard.press("Escape");await bookBrowser.waitFor({state:"hidden"});await sticky.evaluate(e=>{if(e!==document.activeElement)throw Error("Sticky chapter focus was not restored");});

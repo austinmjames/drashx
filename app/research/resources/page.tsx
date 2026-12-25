@@ -6,7 +6,6 @@ import Link from "next/link";
 import {ChevronRight,Download,GitCompareArrows,Hash,Map,MapPin,Tags,WholeWord} from "lucide-react";
 import {DailyVerseResourceRow} from "./daily-verse-resource";
 import {PageHeader} from "@/app/components/page-header";
-import {LibraryTabs} from "@/app/library/library-tabs";
 
 export const metadata:Metadata={title:"Research resources · DrashX",robots:{index:false,follow:false}};
 const groups=[
@@ -31,8 +30,7 @@ async function DailyVerseResource(){
 }
 export default function ResourcesPage(){
  return <main className="mx-auto flex w-full min-w-0 max-w-3xl flex-1 flex-col gap-3 px-4 py-4 sm:px-6 sm:py-6">
-  <PageHeader title="Library"/>
-  <LibraryTabs current="resources"/>
+  <PageHeader title="Resources" back={{href:"/library",label:"Back to Library"}}/>
   <Suspense fallback={null}><ActiveProjectResearchLinks/></Suspense>
   {groups.map(group=><section key={group.title} aria-label={group.title} className="grid min-w-0 gap-2">
    <h2 className="text-sm font-medium text-fg-secondary">{group.title}</h2>

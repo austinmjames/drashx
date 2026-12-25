@@ -81,7 +81,7 @@ const sections = [
     title: "Review replies and mentions",
     icon: MessageSquareCheck,
     steps: [
-      "Open Review from the desktop sidebar or phone navigation. Check My commentary (or Unresolved) for replies to your commentary. Check Mentions & replies (or Mentions) for replies that tag you and direct replies when shown. Review follows your active project. Use Show resolved and the collaborator filter when available.",
+      "Open Review from the desktop sidebar, or Notifications from the phone navigation. Check My commentary (or Unresolved) for replies to your commentary. Check Mentions & replies (or Mentions) for replies that tag you and direct replies when shown. Review follows your active project. Use Show resolved and the collaborator filter when available.",
       "Select an item to jump to the original discussion. Reply or resolve it when you have permission. If a reply has its own replies, use the original discussion to read them. Reopen a resolved discussion when you have permission. The project menu shows review counts where available.",
     ],
   },
