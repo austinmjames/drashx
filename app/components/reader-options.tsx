@@ -6,6 +6,8 @@ import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react"
 import { usePathname } from "next/navigation";
 import { actionButtonClass } from "./action-button";
 import { restoreHeaderControlFocus } from "./mobile-header-actions";
+import { ModalDialog } from "./modal-dialog";
+import { Segmented, type SegmentedOption } from "./segmented";
 import { readerLocation } from "@/lib/reader-navigation";
 import { createPortal } from "react-dom";
 import type { ReaderChapter } from "@/lib/reader-types";
@@ -18,18 +20,23 @@ import { useReaderPrefs } from "@/app/components/use-reader-prefs";
 import { COVERAGE_COLORS,COVERAGE_LABELS,chooseCoverageColor,resolveCoverageColor,type CoverageLane,type ReaderCoveragePrefs } from "@/lib/reader-coverage";
 import { FONT_STEP_LABELS, updateReaderPrefs, type FontStep, type ThemePreference } from "@/lib/reader-prefs";
 
-const themeOptions: Array<[ThemePreference,string,typeof Sun]> = [ ["light","Light",Sun], ["sepia","Sepia",BookOpen], ["dark","Dark",Moon], ["system","System",Monitor] ];
+const themeOptions: SegmentedOption<ThemePreference>[] = [
+  { value: "light", label: "Light", icon: Sun }, { value: "sepia", label: "Sepia", icon: BookOpen }, { value: "dark", label: "Dark", icon: Moon }, { value: "system", label: "System", icon: Monitor },
+];
 
 const control = actionButtonClass("quiet",true);
 
-function useNarrowViewport(maxWidth=767): boolean {
+/** Too narrow for a popover, or too short: a phone on its side. */
+const SHEET = "(max-width: 767px), (max-height: 540px)";
+
+function useMedia(query: string): boolean {
   return useSyncExternalStore(
     (onChange) => {
-      const media = window.matchMedia(`(max-width: ${maxWidth}px)`);
+      const media = window.matchMedia(query);
       media.addEventListener("change", onChange);
       return () => media.removeEventListener("change", onChange);
     },
-    () => window.matchMedia(`(max-width: ${maxWidth}px)`).matches,
+    () => window.matchMedia(query).matches,
     () => true,
   );
 }
@@ -50,10 +57,10 @@ export function ReaderPaneOptions({chapter,project,active}: {chapter: ReaderChap
 }
 
 function ReaderOptions({ chapter, project,section,inline=false,active=true }: { project?: string; chapter: ChapterDisplayOptions | null;section?:SectionDisplayOptions;inline?:boolean;active?:boolean }) {
-  const phone = useNarrowViewport();
+  const phone = useMedia(SHEET);
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
-  const panelRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null), bodyRef = useRef<HTMLDivElement>(null), titleRef = useRef<HTMLHeadingElement>(null);
   const titleId = useId();
   const panelId = `${titleId}-options`;
 
@@ -61,17 +68,18 @@ function ReaderOptions({ chapter, project,section,inline=false,active=true }: { 
     setOpen(false);
   }
 
+  // A phone uses the shared sheet, which handles focus, Escape and the scrim. This only holds the page still behind it.
   useEffect(() => {
-    if (!open) return;
-    const returnTo = triggerRef.current;
-    const root = panelRef.current;
-    const focusable = () =>
-      root
-        ? [...root.querySelectorAll<HTMLElement>("button:not([disabled]), [href], input:not([disabled]), select:not([disabled])")].filter(
-            (element) => element.tabIndex !== -1 && element.getClientRects().length > 0,
-          )
-        : [];
-    focusable()[0]?.focus();
+    if (!open || !phone) return;
+    const returnTo = triggerRef.current, previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => { document.body.style.overflow = previousOverflow; restoreHeaderControlFocus(returnTo); };
+  }, [open, phone]);
+
+  useEffect(() => {
+    if (!open || phone) return;
+    const returnTo = triggerRef.current, root = panelRef.current;
+    titleRef.current?.focus({ preventScroll: true });
     function onKey(event: KeyboardEvent) {
       if (event.key === "Escape") {
         event.preventDefault();
@@ -79,11 +87,11 @@ function ReaderOptions({ chapter, project,section,inline=false,active=true }: { 
         return;
       }
       if (event.key !== "Tab" || !root) return;
-      const items = focusable();
-      if (items.length === 0) return;
-      const first = items[0];
-      const last = items[items.length - 1];
-      if (event.shiftKey && document.activeElement === first) {
+      const items = [...root.querySelectorAll<HTMLElement>("button:not([disabled]), [href], input:not([disabled]), select:not([disabled])")]
+        .filter(element => element.tabIndex !== -1 && element.getClientRects().length > 0);
+      if (!items.length) return;
+      const first = items[0], last = items[items.length - 1];
+      if (event.shiftKey && (document.activeElement === first || document.activeElement === titleRef.current)) {
         event.preventDefault();
         last.focus();
       } else if (!event.shiftKey && document.activeElement === last) {
@@ -99,44 +107,16 @@ function ReaderOptions({ chapter, project,section,inline=false,active=true }: { 
     }
     document.addEventListener("keydown", onKey);
     document.addEventListener("pointerdown", onPointerDown);
-    const previousOverflow = document.body.style.overflow;
-    if (phone) document.body.style.overflow = "hidden";
     return () => {
       document.removeEventListener("keydown", onKey);
       document.removeEventListener("pointerdown", onPointerDown);
-      document.body.style.overflow = previousOverflow;
       restoreHeaderControlFocus(returnTo);
     };
   }, [open, phone]);
 
-  useOverlayScroll(panelRef, open);
+  useOverlayScroll(bodyRef, open && !phone);
 
-  const panel = (
-    <div
-      ref={panelRef}
-      id={panelId}
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby={titleId}
-      data-reader-options
-      className={
-        phone
-          ? "dx-scroll fixed inset-x-0 bottom-0 z-50 max-h-[85vh] overflow-auto rounded-t-2xl bg-md-dialog p-4 pb-[max(1rem,env(safe-area-inset-bottom))] text-fg-primary"
-          : "dx-scroll absolute end-0 z-40 mt-2 max-h-[70vh] w-[min(20rem,calc(100vw-2rem))] overflow-auto rounded-2xl bg-md-dialog ring-1 ring-border-subtle p-4 text-fg-primary shadow-lg"
-      }
-    >
-      <div className="mb-3 flex items-center justify-between gap-3">
-        <h2 id={titleId} className="font-display text-[20px] leading-[1.35] font-semibold">
-          Reader options
-        </h2>
-        <button type="button" className={control} aria-label="Close options" onClick={close}>
-          <X className="size-5" aria-hidden />
-        </button>
-      </div>
-
-      {section?<SectionReaderOptionsFields section={section}/>:<ReaderOptionsFields chapter={chapter} project={project} />}
-    </div>
-  );
+  const fields = section ? <SectionReaderOptionsFields section={section} /> : <ReaderOptionsFields chapter={chapter} project={project} />;
 
   return (
     <div className="relative" data-reader-options>
@@ -154,16 +134,24 @@ function ReaderOptions({ chapter, project,section,inline=false,active=true }: { 
       >
         <SlidersHorizontal className="size-5" aria-hidden />
       </button>
-      {open && phone
-        ? createPortal(
-            <>
-              <button type="button" className="fixed inset-0 z-40 bg-scrim/45" aria-label="Close options" onClick={close} />
-              {panel}
-            </>,
-            document.body,
-          )
-        : null}
-      {open && !phone ? panel : null}
+      {open && phone && createPortal(
+        <ModalDialog sheet title="Reader options" closeLabel="Close options" onClose={close}>
+          <div id={panelId} data-reader-options>{fields}</div>
+        </ModalDialog>,
+        document.body,
+      )}
+      {open && !phone && (
+        <div ref={panelRef} id={panelId} role="dialog" aria-modal="true" aria-labelledby={titleId} data-reader-options
+          className="absolute end-0 z-40 mt-2 flex max-h-[min(40rem,calc(100dvh-9rem))] w-[min(22rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl bg-md-dialog text-fg-primary shadow-lg ring-1 ring-border-subtle">
+          <div className="flex shrink-0 items-center gap-2 px-4 pt-2">
+            <h2 ref={titleRef} id={titleId} tabIndex={-1} className="min-w-0 flex-1 text-lg font-semibold outline-none">Reader options</h2>
+            <button type="button" className={`${control} -me-2`} aria-label="Close options" title="Close options" onClick={close}>
+              <X className="size-5" aria-hidden />
+            </button>
+          </div>
+          <div ref={bodyRef} className="dx-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pt-2 pb-4">{fields}</div>
+        </div>
+      )}
     </div>
   );
 }
@@ -173,31 +161,31 @@ function ReaderOptionsFields({ chapter, project }: { chapter: ChapterDisplayOpti
   const interlinear=useInterlinear(project,chapter?.slug??"");
   const selectedSource=useOriginalSource(chapter?.slug??"",project);
   const alternativeSource=chapter?.publicOriginalChoices.some(choice=>choice.slug===selectedSource)??false;
-  const stackOnly = useNarrowViewport(project ? 1023 : 767);
+  const stackOnly = useMedia(`(max-width: ${project ? 1023 : 767}px)`);
   const originalStep = prefs.originalFontStep ?? prefs.fontStep;
   return (
     <div>
-      <Choice
+      <div className="mb-4"><Segmented
         label="Languages"
         value={prefs.show}
         options={[
-          ["both", "Both"],
-          ["original", chapter?.hasHebrew&&!alternativeSource ? "Hebrew" : "Original"],
-          ["translation", "English"],
+          { value: "both", label: "Both" },
+          { value: "original", label: chapter?.hasHebrew&&!alternativeSource ? "Hebrew" : "Original" },
+          { value: "translation", label: "English" },
         ]}
         onChange={(show) => updateReaderPrefs({ show })}
-      />
+      /></div>
 
       {prefs.show === "both" && !stackOnly && (
-        <Choice
+        <div className="mb-4"><Segmented
           label="Layout"
           value={prefs.layout}
           options={[
-            ["side", "Side by side", Columns2],
-            ["stacked", "Stacked", Rows2],
+            { value: "side", label: "Side by side", icon: Columns2 },
+            { value: "stacked", label: "Stacked", icon: Rows2 },
           ]}
           onChange={(layout) => updateReaderPrefs({ layout })}
-        />
+        /></div>
       )}
 
       {chapter&&chapter.publicOriginalChoices.length>0&&prefs.show!=="translation"&&<OriginalSourceSelector book={chapter.slug} project={project} choices={chapter.publicOriginalChoices} defaultTitle={originalDefaultTitle(chapter.originalDirection)}/>}
@@ -242,12 +230,12 @@ function ReaderOptionsFields({ chapter, project }: { chapter: ChapterDisplayOpti
           onChange={showTranslation=>updateReaderPrefs({coverage:{...prefs.coverage,showTranslation}})} />
         {prefs.coverage.showTranslation&&<CoverageSwatches lane="translation" prefs={prefs.coverage}/>}
       </fieldset>}
-      <Choice
+      <div className="mb-4"><Segmented
         label="Theme"
         value={prefs.theme}
         options={themeOptions}
         onChange={(theme) => updateReaderPrefs({ theme })}
-      />
+      /></div>
     </div>
   );
 }
@@ -263,8 +251,8 @@ function SectionReaderOptionsFields({section}:{section:SectionDisplayOptions}) {
       onChange={checked=>updateReaderPrefs(checked?{originalFontStep:originalStep}:{fontStep:originalStep,originalFontStep:null})}/>}
     {section.hasTranslation&&(!both||prefs.originalFontStep!=null)&&<StepControl label="Translation size" step={prefs.fontStep}
       onChange={fontStep=>updateReaderPrefs({fontStep})}/>}
-    <Choice label="Theme" value={prefs.theme} options={themeOptions}
-      onChange={theme=>updateReaderPrefs({theme})}/>
+    <div className="mb-4"><Segmented label="Theme" value={prefs.theme} options={themeOptions}
+      onChange={theme=>updateReaderPrefs({theme})}/></div>
   </div>;
 }
 
@@ -347,42 +335,5 @@ function SwitchRow({
         </span>
       </span>
     </button>
-  );
-}
-
-function Choice<T extends string>({
-  label,
-  value,
-  options,
-  onChange,
-}: {
-  label: string;
-  value: T;
-  options: Array<[T, string, typeof Sun?]>;
-  onChange: (value: T) => void;
-}) {
-  const labelId = useId();
-  return (
-    <div className="mb-4" role="group" aria-labelledby={labelId}>
-      <div className="mb-2">
-        <span id={labelId} className="text-sm font-medium">
-          {label}
-        </span>
-      </div>
-      <div className="flex w-full gap-1 rounded-2xl bg-md-surface-container p-1">
-        {options.map(([option, text, Icon]) => (
-          <button
-            key={option}
-            type="button"
-            aria-pressed={value === option}
-            className={`flex min-h-11 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1 text-xs font-medium focus-visible:outline-2 focus-visible:outline-focus-ring ${value === option ? "bg-md-secondary-container text-md-on-secondary-container" : "text-fg-secondary hover:bg-md-surface-high"}`}
-            onClick={() => onChange(option)}
-          >
-            {Icon ? <Icon className="size-5" aria-hidden /> : null}
-            {text}
-          </button>
-        ))}
-      </div>
-    </div>
   );
 }
