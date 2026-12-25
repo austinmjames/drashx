@@ -39,7 +39,7 @@ async function CheckEmailLinks({ searchParams }: Props) {
   const target = encodeURIComponent(safeNext);
   return <div className="flex w-full flex-col items-start gap-2">
     <ResendConfirmationForm next={safeNext}/>
-    <Link href={`/login?next=${target}`} className={authenticationButtonClass}>Go to log in</Link>
+    <Link href={`/login?next=${target}&notice=confirm`} className={authenticationButtonClass}>Go to log in</Link>
     <Link href={`/register?next=${target}`} className="inline-flex min-h-11 items-center rounded-lg px-1 text-sm underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring">
       Use a different email
     </Link>
