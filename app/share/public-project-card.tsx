@@ -1,12 +1,12 @@
 import {ImageResponse} from 'next/og';
 import {DX_PATH} from '@/app/components/dx-monogram';
-import {badgeLetter,badgeOnLight,badgeSvg} from '@/app/components/project-badge';
+import {badgeLetter,badgePaint,badgeSvg} from '@/app/components/project-badge';
 import {automaticProjectBadge,type ProjectBadgeStyle} from '@/lib/project-badge';
 import {clipShareText} from '@/lib/public-work-sharing';
 import {shareImageTitleLines} from '@/lib/share-image-bidi';
 const palette={canvas:'#faf9ff',ink:'#191b23',primary:'#285da8',container:'#dce9ff',secondary:'#424754'} as const;
 export function publicProjectPreviewImage(title:string,badge:ProjectBadgeStyle|null){
- const style=badge??automaticProjectBadge(title),letter=badgeLetter(style),paint=badgeOnLight(style,palette.ink);
+ const style=badge??automaticProjectBadge(title),letter=badgeLetter(style),paint=badgePaint(style,palette.ink,palette.canvas);
  const heading=clipShareText(title,48)||'Public project',rtl=/[\p{Script=Hebrew}\p{Script=Arabic}]/u.test(heading),lines=rtl?shareImageTitleLines(heading,20):null;
  return new ImageResponse(<div style={{width:'100%',height:'100%',display:'flex',flexDirection:'column',justifyContent:'space-between',padding:'54px 68px',background:palette.canvas,color:palette.ink,borderTop:'12px solid '+palette.primary}}>
   <div style={{display:'flex',alignItems:'center',justifyContent:'space-between'}}><svg width={112} height={77} viewBox="0 0 1024 700" fill={palette.ink}><path d={DX_PATH}/></svg><div style={{display:'flex',background:palette.container,color:palette.primary,borderRadius:30,padding:'14px 24px',fontSize:34,fontWeight:700}}>PUBLIC PROJECT</div></div>

@@ -1,17 +1,16 @@
 import parts from "../data/project-icon-parts.json";
-import { hueNames, type Hue } from "./site-palette";
 import { projectSymbols } from "./project-symbols";
 
 /** A project's icon (#332): a shape with an optional frame inside it, a symbol or one letter, and an optional accent.
- * Drawn in the text color. A background, if chosen, is the dark shade in light mode and the light shade in dark mode. */
+ * No colors: dark lines in light mode, light lines in dark mode. With Fill on, the shape is filled and the lines invert. */
 const keys = <T extends object>(value: T) => Object.keys(value) as (keyof T & string)[];
 export const badgeShapes = ["none", ...keys(parts.shapes)] as const;
 export const badgeFrames = ["none", ...keys(parts.frames)] as const;
 export const badgeAccents = ["none", ...keys(parts.accents)] as const;
-export const badgeFills = ["none", ...hueNames] as const;
+export const badgeFills = ["none", "solid"] as const;
 export const badgeSymbolGroups = { study: keys(parts.study), faith: keys(parts.faith), more: keys(projectSymbols) };
 export const badgeSymbols = ["letter", "none", ...badgeSymbolGroups.study, ...badgeSymbolGroups.faith, ...badgeSymbolGroups.more] as const;
-export type ProjectBadgeStyle = { shape: typeof badgeShapes[number]; frame: typeof badgeFrames[number]; accent: typeof badgeAccents[number]; fill: "none" | Hue; symbol: typeof badgeSymbols[number]; letter: string | null };
+export type ProjectBadgeStyle = { shape: typeof badgeShapes[number]; frame: typeof badgeFrames[number]; accent: typeof badgeAccents[number]; fill: typeof badgeFills[number]; symbol: typeof badgeSymbols[number]; letter: string | null };
 
 const graphemes = new Intl.Segmenter(undefined, { granularity: "grapheme" });
 const forbidden = /[\p{Cc}\p{Cs}\p{Z}\u061c\u200b\u200e\u200f\u202a-\u202e\u2060-\u206f\ufeff<>]/u;
@@ -44,5 +43,5 @@ export function shuffleBadge(current: ProjectBadgeStyle, random: () => number = 
   const symbol = pick(badgeSymbols.filter(value => value !== "none" && (value !== "letter" || current.letter)));
   // Mostly plain: a frame or an accent now and then, never both.
   const extra = random();
-  return { shape: pick(badgeShapes.slice(1)), frame: extra < .3 ? pick(badgeFrames.slice(1)) : "none", accent: extra > .7 ? pick(badgeAccents.slice(1)) : "none", fill: random() < .5 ? pick(badgeFills.slice(1)) : "none", symbol, letter: symbol === "letter" ? current.letter : null };
+  return { shape: pick(badgeShapes.slice(1)), frame: extra < .3 ? pick(badgeFrames.slice(1)) : "none", accent: extra > .7 ? pick(badgeAccents.slice(1)) : "none", fill: random() < .5 ? "solid" : "none", symbol, letter: symbol === "letter" ? current.letter : null };
 }

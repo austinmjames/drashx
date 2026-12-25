@@ -1,4 +1,4 @@
-/** The one set of colors people choose from, for avatars and project icon backgrounds (#332).
+/** The one set of colors people choose from, for avatars (#332).
  * Muted, so thousands of choices still look like one site. */
 export const hues = {
   gray: ["#e4e6ea", "#6b7280"], ink: ["#cfd2d8", "#2b2e34"], sand: ["#ece4d6", "#94805e"], gold: ["#f3e6bf", "#a67c22"],
@@ -10,5 +10,4 @@ export const hueNames = Object.keys(hues) as Hue[];
 
 export const skins = { porcelain: "#fbe6da", fair: "#f6d3bd", warm: "#eebf9c", golden: "#dda673", tan: "#c68a5c", brown: "#a4693f", deep: "#7d4c2e", rich: "#55331f" } as const;
 export const hairColors = { black: "#26242a", espresso: "#40302a", brown: "#6a4630", chestnut: "#8a5534", auburn: "#a1492c", ginger: "#cc7038", blond: "#dcb467", silver: "#a9adb5", white: "#eceae5" } as const;
-export const artInk = "#23262b";
 export const artWhite = "#fbfaf7";

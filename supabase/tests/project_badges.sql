@@ -21,7 +21,7 @@ select set_config('request.jwt.claim.sub','11000000-0000-4000-8000-000000000001'
 insert into public.project_badges values
   (current_setting('drashx.badges.project')::bigint,'scroll','none','dove',null);
 insert into public.project_badges values
-  (current_setting('drashx.badges.project')::bigint,'circle','teal','letter','ש')
+  (current_setting('drashx.badges.project')::bigint,'circle','solid','letter','ש')
   on conflict (project_id) do update set shape=excluded.shape, fill=excluded.fill, symbol=excluded.symbol, letter=excluded.letter;
 
 do $$ begin

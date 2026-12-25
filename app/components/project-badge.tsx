@@ -1,7 +1,6 @@
 import { createElement } from "react";
 import parts from "@/data/project-icon-parts.json";
 import { automaticProjectBadge, type ProjectBadgeStyle } from "@/lib/project-badge";
-import { artInk, artWhite, hues } from "@/lib/site-palette";
 import { projectSymbols, type SymbolNode } from "@/lib/project-symbols";
 
 type Part = readonly [tag: string, width: number, attributes: Readonly<Record<string, string>>];
@@ -19,16 +18,13 @@ const fit = (style: ProjectBadgeStyle) => {
   return { scale: Math.min(largest, style.frame === "none" ? 9 : .88 * extra, style.accent === "none" ? 9 : .95 * extra), extra, middle };
 };
 
-/** The dark shade with light lines, and the other way round in dark mode (`--icon-dark-shade` is 0% there). */
-const byTheme = (light: string, dark: string) => `color-mix(in srgb, ${light} var(--icon-dark-shade, 100%), ${dark})`;
-export const badgeBackground = (fill: ProjectBadgeStyle["fill"]) => fill === "none" ? undefined : byTheme(hues[fill][1], hues[fill][0]);
 const filled = (style: ProjectBadgeStyle) => style.fill !== "none" && style.shape !== "none";
-/** The same for share images, which are always light and take plain values only. */
-export const badgeOnLight = (style: ProjectBadgeStyle, ink: string) => style.fill !== "none" && filled(style) ? { line: artWhite, background: hues[style.fill][1] } : { line: ink };
+/** The line and background for share images, which take plain values only. */
+export const badgePaint = (style: ProjectBadgeStyle, ink: string, paper: string) => filled(style) ? { line: paper, background: ink } : { line: ink };
 
 /** The icon as plain SVG, in the color of the text around it. `weight` thickens the lines of small icons, which also
  * leave out the frame and the accent: at that size they would only be specks. */
-export function badgeSvg(style: ProjectBadgeStyle, color = "currentColor", size?: number, weight = 1.4, plain = false, background = badgeBackground(style.fill)) {
+export function badgeSvg(style: ProjectBadgeStyle, color = "currentColor", size?: number, weight = 1.4, plain = false, background = filled(style) ? "var(--bg-inverted)" : undefined) {
   const shown = plain ? { ...style, frame: "none", accent: "none" } as const : style, { scale, extra, middle } = fit(shown);
   const [outline, ...inside] = art.shapes[style.shape] ?? [];
   const draw = (nodes: readonly Part[] | undefined, key: string, grow = 1) => nodes?.map(([tag, width, attributes], index) => createElement(tag, { ...attributes, key: key + index, ...width ? { strokeWidth: width * weight / grow } : { fill: color, stroke: "none" } }));
@@ -53,7 +49,7 @@ const sizes = { normal: ["size-7", 2.2, true], switcher: ["size-9", 2, true], he
 export function ProjectBadge({ slug, name, badge, size = "normal" }: { slug: string; name?: string; badge?: ProjectBadgeStyle | null; size?: keyof typeof sizes }) {
   const style = badge ?? automaticProjectBadge(name ?? slug);
   const [box, weight, plain] = sizes[size], letter = badgeLetter(style, plain);
-  return <span aria-hidden="true" data-project-badge data-automatic-badge={badge ? undefined : "true"} className={`relative inline-block shrink-0 text-fg-primary [container-type:size] ${box}`} style={filled(style) ? { color: byTheme(artWhite, artInk) } : undefined}>
+  return <span aria-hidden="true" data-project-badge data-automatic-badge={badge ? undefined : "true"} className={`relative inline-block shrink-0 ${filled(style) ? "text-fg-inverted" : "text-fg-primary"} [container-type:size] ${box}`}>
     {badgeSvg(style, undefined, undefined, weight, plain)}
     {style.symbol === "letter" && <bdi className="absolute inset-x-0 -translate-y-1/2 text-center font-semibold leading-none" style={{ top: `${letter.middle * 100}%`, fontSize: `${letter.size * 100}cqh` }}>{style.letter}</bdi>}
   </span>;

@@ -8,9 +8,11 @@ import { dialogSurfaceClass } from "./dialog-surface";
 import { EditorFooter, editorToolClass } from "./editor-chrome";
 import { segmentClass, segmentTrackClass } from "./segment-class";
 import { StatusNotice } from "./status-notice";
+import { Switch } from "./switch";
 
-/** One question in the builder. Tiles draw each answer, swatches show only its color, and a slider steps through them in order. */
-export type LookField<T> = { key: string & keyof T; label: string; options: readonly string[]; swatch?: (value: string) => string; slider?: boolean; name?: (value: string) => string; extra?: ReactNode };
+/** One question in the builder. Tiles draw each answer, swatches show only its color, a slider steps through them in order,
+ * and a toggle switches between the first and the second. */
+export type LookField<T> = { key: string & keyof T; label: string; options: readonly string[]; swatch?: (value: string) => string; slider?: boolean; toggle?: boolean; name?: (value: string) => string; extra?: ReactNode };
 export type LookGroup<T> = { key: string; label: string; fields: LookField<T>[] };
 
 /** "side-part" reads "Side part". */
@@ -85,12 +87,12 @@ export function LookBuilder<T extends Record<string, unknown>>({ title, note, in
         </div></Carousel>
       </div></div>
       <div ref={panel} role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-${group.key}`} className="dx-scroll grid min-h-0 flex-1 content-start gap-4 overflow-y-auto overscroll-contain p-4">
-        {group.fields.map(field => field.slider ? <div key={field.key} className="flex min-w-0 items-center gap-3">
+        {group.fields.map(field => field.toggle ? <Switch key={field.key} label={field.label} disabled={saving} checked={now.value[field.key] === field.options[1]} onChange={on => set({ [field.key]: field.options[on ? 1 : 0] } as Partial<T>)} /> : field.slider ? <div key={field.key} className="flex min-w-0 items-center gap-3">
           <label htmlFor={`${id}-${field.key}`} className="w-20 shrink-0 text-xs text-fg-secondary">{field.label}</label>
           <input id={`${id}-${field.key}`} type="range" aria-valuetext={`${field.options.indexOf(String(now.value[field.key])) + 1} of ${field.options.length}`} min={0} max={field.options.length - 1} step={1} disabled={saving} value={Math.max(0, field.options.indexOf(String(now.value[field.key])))} onChange={event => slide(field.key, field.options[event.target.valueAsNumber])}
             className="h-11 min-w-0 flex-1 cursor-pointer accent-fg-primary focus-visible:outline-2 focus-visible:outline-focus-ring" />
         </div> : <fieldset key={field.label} disabled={saving} className="min-w-0">
-          <legend className={group.fields.length > 1 ? "mb-1 text-xs text-fg-secondary" : "sr-only"}>{field.label}</legend>
+          <legend className={group.fields.filter(other => !other.toggle).length > 1 ? "mb-1 text-xs text-fg-secondary" : "sr-only"}>{field.label}</legend>
           <div className={field.swatch ? "flex flex-wrap" : "grid grid-cols-[repeat(auto-fill,minmax(4rem,1fr))] gap-1"}>
             {field.options.map(value => {
               const name = field.name?.(value) ?? lookName(value), chosen = !now.plain && now.value[field.key] === value;
