@@ -1,6 +1,6 @@
 "use client";
 import { FormLock } from "@/app/components/form-lock";
-import { LoaderCircle } from "lucide-react";
+import { ButtonProgress } from "@/app/components/button-progress";
 import { actionButtonClass } from "@/app/components/action-button";
 import { semanticIcons } from "@/app/components/semantic-icons";
 import { PublicPortfolio } from "@/app/components/profile-portfolio";
@@ -121,8 +121,8 @@ export function ProfileForm({ action, children, identity, footer, portfolio, ini
   {(dirty||saving||error)&&<div data-profile-save-bar className="pointer-events-none sticky bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-20 mx-auto grid w-full max-w-md min-w-0 justify-items-center gap-1 lg:ms-0 xl:bottom-4">
     {error&&!saving?<StatusLine error className={barNote}>{error}</StatusLine>:expands?<StatusLine className={barNote}>{draft.search_discoverable?"Saving makes your profile public":"Saving makes your profile unlisted"}</StatusLine>:null}
     {/* Not `disabled` while it saves, which would drop keyboard focus. */}
-    <button type="submit" form="profile-editor" aria-busy={saving||undefined} aria-disabled={saving||undefined} onClick={event=>{if(saving)event.preventDefault();}} className={`${actionButtonClass("primary")} pointer-events-auto before:shadow-lg ${saving?"cursor-wait":""}`}>
-      {saving?<LoaderCircle aria-hidden="true" className="size-4 shrink-0 motion-safe:animate-spin"/>:<semanticIcons.save aria-hidden="true" className="size-4 shrink-0"/>}{saving?"Saving…":"Save changes"}
+    <button type="submit" form="profile-editor" aria-label={saving?"Saving…":undefined} aria-busy={saving||undefined} aria-disabled={saving||undefined} onClick={event=>{if(saving)event.preventDefault();}} className={`${actionButtonClass("primary")} pointer-events-auto before:shadow-lg ${saving?"cursor-wait":""}`}>
+      <ButtonProgress pending={saving}><semanticIcons.save aria-hidden="true" className="size-4 shrink-0"/>Save changes</ButtonProgress>
     </button>
   </div>}
   </div>;
