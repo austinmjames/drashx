@@ -162,7 +162,7 @@ Check for dynamic use before deleting.
 | `search-field.tsx` | `searchPillClass`, `SearchField` | 16 | every page |
 | `section-display-registration.tsx` | `SectionDisplayRegistration` | 2 | `/projects/[slug]/sections/[work]/[[...segments]]`, `/read/sections/[work]/[[...segments]]` |
 | `section-export-button.tsx` | `SectionExportButton` | 2 | `/projects/[slug]/export`, `/projects/[slug]/sections/[work]/[[...segments]]` |
-| `segment-class.ts` | `segmentTrackClass`, `segmentClass` | 12 | every page |
+| `segment-class.ts` | `segmentTrackClass`, `segmentClass`, `segmentStackedClass` | 12 | every page |
 | `segmented.tsx` | `Segmented` | 1 | every page |
 | `select-menu.tsx` | `SelectMenu`, `FormSelectMenu` | 32 | every page |
 | `semantic-icons.ts` | `semanticIcons`, `projectDestinationIcons` | 14 | every page |
