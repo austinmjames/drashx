@@ -7,7 +7,8 @@ import { StatusNotice } from "@/app/components/status-notice";
 import { accountButtonClass,accountSecondaryButtonClass,accountControlClass } from "@/app/components/account-fields";
 import { PROJECT_IMPORT_MAX_BYTES,PROJECT_IMPORT_MAX_COMMIT_ROWS,type ProjectImportKind } from "@/lib/project-import-csv";
 import { IMPORT_STATUS_LABELS,importReviewErrorCsv,type ImportReview,type ImportReceipt } from "@/lib/project-import-review";
-import { VERSE_NUMBERINGS,verseNumberingName,type VerseNumbering } from "@/lib/verse-numbering";
+import type { ExchangePart } from "@/lib/scripture-exchange";
+import { resolvesEnglishNumbering,VERSE_NUMBERINGS,verseNumberingName,type VerseNumbering } from "@/lib/verse-numbering";
 
 const PAGE_SIZE=25;
 const rowLabel=(count:number)=>`${count} ${count===1?"row":"rows"}`;
@@ -24,11 +25,30 @@ function validReview(data:unknown):data is ImportReview {
 export function ImportReviewClient({slug,projectTitle,allowed,defaultNumbering,initialReceipt}:{slug:string;projectTitle:string;allowed:ProjectImportKind[];defaultNumbering:VerseNumbering;initialReceipt?:ImportReceipt|null}){
  const [kind,setKind]=useState<ProjectImportKind>(allowed[0]),[numbering,setNumbering]=useState(defaultNumbering),[file,setFile]=useState<File|null>(null),[pending,setPending]=useState(false),[review,setReview]=useState<ImportReview|null>(null),[error,setError]=useState(""),[filter,setFilter]=useState<Filter>("all"),[page,setPage]=useState(0);
  const [receipt,setReceipt]=useState<ImportReceipt|null>(initialReceipt??null),[confirm,setConfirm]=useState(false),[committing,setCommitting]=useState(false),[undoing,setUndoing]=useState(false),[mutationError,setMutationError]=useState("");
+ // A USFM or USX file becomes the same rows as the template, on this device, so every later step is shared.
+ const [scripture,setScripture]=useState<{parts:ExchangePart[];notes:string[]}|null>(null),[part,setPart]=useState(0),[opening,setOpening]=useState(false),picked=useRef(0);
+ const lines=scripture?.parts[part]?.lines,place=(line:number)=>lines?.get(line)??`Line ${line}`;
+ const checkNumbering=numbering==="hebrew"&&scripture?.parts.some(item=>resolvesEnglishNumbering(item.book));
  const applyRequest=useRef<string|null>(null);
- const busy=pending||committing||undoing;
+ const busy=pending||committing||undoing||opening;
  const request=useRef<AbortController|null>(null),input=useRef<HTMLInputElement|null>(null),heading=useRef<HTMLHeadingElement|null>(null);
  useEffect(()=>()=>request.current?.abort(),[]);
  function change(pick:()=>void){if(committing||undoing)return;setConfirm(false);applyRequest.current=null;setMutationError("");request.current?.abort();request.current=null;setPending(false);setReview(null);setError("");setFilter("all");setPage(0);pick();}
+ function loadPart(parts:ExchangePart[],index:number){setPart(index);setFile(new File([parts[index].csv],"translation.csv",{type:"text/csv"}));}
+ async function choose(next:File|null){
+  const turn=++picked.current;change(()=>{setFile(null);setScripture(null);setPart(0);});
+  if(!next)return;
+  if(kind!=="translation"||/\.csv$/i.test(next.name)){setFile(next);return;}
+  setOpening(true);
+  try{
+   const {readScriptureExchange,exchangeParts,EXCHANGE_FILE_BYTES}=await import("@/lib/scripture-exchange");
+   const result=readScriptureExchange(new Uint8Array(await next.slice(0,EXCHANGE_FILE_BYTES+1).arrayBuffer()));
+   if(turn!==picked.current)return;
+   if(result.error!==undefined){setError(result.error);return;}
+   const parts=exchangeParts(result.verses);setScripture({parts,notes:result.notes});loadPart(parts,0);
+  }catch{if(turn===picked.current)setError("This file could not be read. Try again.");}
+  finally{if(turn===picked.current)setOpening(false);}
+ }
  async function submit(event:FormEvent){
   event.preventDefault();if(!file||pending)return;
   if(!file.size||file.size>PROJECT_IMPORT_MAX_BYTES){setError("Choose a nonempty CSV file up to 2 MiB.");return;}
@@ -70,7 +90,7 @@ export function ImportReviewClient({slug,projectTitle,allowed,defaultNumbering,i
    finally{setUndoing(false);}
  }
  function downloadErrors(){
-  if(!review?.errors.length)return;const href=URL.createObjectURL(new Blob([importReviewErrorCsv(review.errors)],{type:"text/csv;charset=utf-8"}));const anchor=document.createElement("a");anchor.href=href;anchor.download="drashx-import-errors.csv";anchor.click();setTimeout(()=>URL.revokeObjectURL(href),1000);
+  if(!review?.errors.length)return;const href=URL.createObjectURL(new Blob([importReviewErrorCsv(lines?review.errors.map(item=>({...item,message:`${place(item.line)}: ${item.message}`})):review.errors)],{type:"text/csv;charset=utf-8"}));const anchor=document.createElement("a");anchor.href=href;anchor.download="drashx-import-errors.csv";anchor.click();setTimeout(()=>URL.revokeObjectURL(href),1000);
  }
  const rows=review?.rows.filter(row=>filter==="all"||filter==="ready"&&ready(row.status)||filter==="conflicts"&&conflicts(row.status)||filter==="duplicates"&&row.status==="duplicate"||filter==="invalid"&&row.status==="invalid_batch")??[];
  const errors=review&&(filter==="all"||filter==="invalid")?review.errors:[];
@@ -79,12 +99,15 @@ export function ImportReviewClient({slug,projectTitle,allowed,defaultNumbering,i
  return <div className="grid min-w-0 gap-4">
   <form onSubmit={submit} aria-busy={pending} className="grid min-w-0 gap-4 rounded-2xl bg-md-surface-container p-4">
    <div><p className="text-xs text-fg-secondary">Target project</p><bdi className="text-lg font-medium wrap-anywhere">{projectTitle}</bdi></div>
-   {allowed.length>1?<div role="group" aria-label="Import content type" className="flex flex-wrap gap-1 rounded-2xl bg-md-surface-high p-1">{allowed.map(value=><button key={value} type="button" disabled={busy} aria-pressed={kind===value} onClick={()=>change(()=>{setKind(value);setFile(null);if(input.current)input.current.value="";})} className="flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full px-3 text-sm font-medium aria-pressed:bg-md-secondary-container aria-pressed:text-md-on-secondary-container focus-visible:outline-2 focus-visible:outline-focus-ring">{value==="commentary"?<FileText aria-hidden="true" className="size-4"/>:<Languages aria-hidden="true" className="size-4"/>}{value==="commentary"?"Commentary":"Translation"}</button>)}</div>:<p className="text-sm font-medium">{kind==="commentary"?"Commentary":"English translation"}</p>}
+   {allowed.length>1?<div role="group" aria-label="Import content type" className="flex flex-wrap gap-1 rounded-2xl bg-md-surface-high p-1">{allowed.map(value=><button key={value} type="button" disabled={busy} aria-pressed={kind===value} onClick={()=>change(()=>{setKind(value);setFile(null);setScripture(null);if(input.current)input.current.value="";})} className="flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full px-3 text-sm font-medium aria-pressed:bg-md-secondary-container aria-pressed:text-md-on-secondary-container focus-visible:outline-2 focus-visible:outline-focus-ring">{value==="commentary"?<FileText aria-hidden="true" className="size-4"/>:<Languages aria-hidden="true" className="size-4"/>}{value==="commentary"?"Commentary":"Translation"}</button>)}</div>:<p className="text-sm font-medium">{kind==="commentary"?"Commentary":"English translation"}</p>}
    <div className="flex flex-wrap items-center gap-2"><a href={`/templates/${kind}-v1.csv`} download className={accountSecondaryButtonClass}><Download aria-hidden="true" className="size-4"/>Download template</a><Link href="/help/import-guide" className="inline-flex min-h-11 items-center rounded-full px-3 text-sm font-medium text-md-primary focus-visible:outline-2 focus-visible:outline-focus-ring">Import guide</Link></div>
-   <div className="grid gap-1 text-sm"><span className="font-medium">File numbering</span><SelectMenu label="File numbering" value={numbering} options={VERSE_NUMBERINGS} disabled={busy} fullWidth onChange={value=>change(()=>setNumbering(value))}/><p className="text-xs text-fg-secondary">Choose the numbering used by your CSV, not a different source. Saved project verse IDs are unchanged.</p></div>
+   <div className="grid gap-1 text-sm"><span className="font-medium">File numbering</span><SelectMenu label="File numbering" value={numbering} options={VERSE_NUMBERINGS} disabled={busy} fullWidth onChange={value=>change(()=>setNumbering(value))}/><p className="text-xs text-fg-secondary">Choose the numbering used by your file, not a different source. Saved project verse IDs are unchanged.</p></div>
    {kind==="translation"&&<p className="text-xs text-fg-secondary">Target language: English (en). Other project languages are not changed.</p>}
-   <label className="grid min-w-0 gap-1 text-sm font-medium">CSV file<input ref={input} type="file" accept=".csv,text/csv" disabled={busy} className={`${accountControlClass} w-full min-w-0 py-2 file:me-2 file:rounded-full file:border-0 file:bg-md-secondary-container file:px-3 file:py-2 file:text-md-on-secondary-container`} onChange={event=>change(()=>setFile(event.target.files?.[0]??null))}/></label>
-   <p className="text-xs text-fg-secondary">UTF-8 CSV · up to 2 MiB and 10,000 rows · plain text. Remove template example rows before uploading.</p>
+   <label className="grid min-w-0 gap-1 text-sm font-medium">{kind==="translation"?"CSV, USFM or USX file":"CSV file"}<input ref={input} type="file" accept={kind==="translation"?".csv,.usfm,.sfm,.usx,.xml,.txt,text/csv":".csv,text/csv"} disabled={busy} className={`${accountControlClass} w-full min-w-0 py-2 file:me-2 file:rounded-full file:border-0 file:bg-md-secondary-container file:px-3 file:py-2 file:text-md-on-secondary-container`} onChange={event=>void choose(event.target.files?.[0]??null)}/></label>
+   {scripture&&scripture.parts.length>1&&<div className="grid gap-1 text-sm"><span className="font-medium">Chapters</span><SelectMenu label="Chapters" value={String(part)} options={scripture.parts.map((item,index)=>({value:String(index),label:item.label}))} disabled={busy} fullWidth onChange={value=>change(()=>loadPart(scripture.parts,Number(value)))}/><p className="text-xs text-fg-secondary">Up to 1,000 verses are imported at a time.</p></div>}
+   {checkNumbering&&<StatusNotice tone="warning">Most English Bible files use Standard English Bible numbering, which differs from Hebrew numbering in this book. Check File numbering, or verses can land in the wrong place.</StatusNotice>}
+   {scripture&&scripture.notes.length>0&&<StatusNotice tone="warning"><ul className="grid gap-1">{scripture.notes.map(note=><li key={note}>{note}</li>)}</ul></StatusNotice>}
+   {!scripture&&<p className="text-xs text-fg-secondary">UTF-8 CSV · up to 2 MiB and 10,000 rows · plain text. Remove template example rows before uploading.</p>}
    <div className="flex flex-wrap gap-2"><button type="submit" disabled={!file||busy} className={`${accountButtonClass} disabled:opacity-50`}><Upload aria-hidden="true" className="size-4"/>{pending?"Reviewing file…":"Review file"}</button>{pending&&<button type="button" onClick={()=>change(()=>{})} className={accountSecondaryButtonClass}>Cancel</button>}</div>
    {pending&&<p role="status" className="text-sm text-fg-secondary">Checking the verse mapping and existing writing. Nothing is being imported.</p>}
    {error&&<StatusNotice tone="error">{error}</StatusNotice>}
@@ -101,14 +124,14 @@ export function ImportReviewClient({slug,projectTitle,allowed,defaultNumbering,i
    <p role="status" className="text-sm font-medium">Preview only. No writing has been changed.</p>
    <p className="text-xs text-fg-secondary"><bdi>{review.projectTitle}</bdi> · {review.kind==="commentary"?"Commentary":"English (en)"} · {verseNumberingName(review.numbering)}</p>
    <dl className="grid grid-cols-2 gap-2 rounded-xl bg-canvas p-3 text-sm sm:grid-cols-5">{[["Rows",review.totalRows],["Ready",review.ready],["Conflicts",review.needsReview],["Duplicates",review.rows.filter(r=>r.status==="duplicate").length],["Errors",review.invalid]].map(([label,value])=><div key={label}><dt className="text-xs text-fg-secondary">{label}</dt><dd className="font-semibold tabular-nums">{value}</dd></div>)}</dl>
-   {review.invalid>0&&<StatusNotice tone="warning">Correct all file errors and review again. No surviving rows are automatically selected.</StatusNotice>}
+   {review.invalid>0&&<StatusNotice tone="warning">Correct all file errors and review again. No surviving rows are automatically selected.{lines&&" If a verse is missing, check that File numbering matches your file."}</StatusNotice>}
    {byBook.size>0&&<p className="flex flex-wrap gap-x-2 gap-y-1 text-xs text-fg-secondary" aria-label="Rows by canonical book">{[...byBook].map(([book,n])=><span key={book}>{book}: {n}</span>)}</p>}
    <div className="flex flex-wrap items-center gap-2"><SelectMenu label="Filter reviewed rows" value={filter} options={filters} onChange={value=>{setFilter(value);setPage(0);}}/>{review.errors.length>0&&<button type="button" className={accountSecondaryButtonClass} onClick={downloadErrors}><Download className="size-4" aria-hidden="true"/>Error report</button>}</div>
-   <ul aria-label="Import review rows" className="divide-y divide-border-subtle rounded-xl bg-canvas px-3">{displayed.map(({type,value},index)=>type==="error"?<li key={"error-"+value.line+"-"+index} className="py-3 text-sm"><p className="font-medium text-status-error">Line {value.line} · Needs correction</p><p className="wrap-anywhere text-fg-secondary">{value.message}</p></li>:<li key={"row-"+value.line} className="grid min-w-0 gap-1 py-3 text-sm">
-    <p className="text-xs text-fg-secondary">Line {value.line} · {value.source}{value.canonical!==value.source?" → "+value.canonical:""}</p>
+   <ul aria-label="Import review rows" className="divide-y divide-border-subtle rounded-xl bg-canvas px-3">{displayed.map(({type,value},index)=>type==="error"?<li key={"error-"+value.line+"-"+index} className="py-3 text-sm"><p className="font-medium text-status-error">{place(value.line)} · Needs correction</p><p className="wrap-anywhere text-fg-secondary">{value.message}</p></li>:<li key={"row-"+value.line} className="grid min-w-0 gap-1 py-3 text-sm">
+    <p className="text-xs text-fg-secondary">{lines?value.source:`Line ${value.line} · ${value.source}`}{value.canonical!==value.source?" → "+value.canonical:""}</p>
     <p className={ready(value.status)?"font-medium text-status-confirm":conflicts(value.status)||value.status==="invalid_batch"?"font-medium text-status-warning":"font-medium text-fg-secondary"}>{IMPORT_STATUS_LABELS[value.status]}</p>
     {value.title&&<bdi className="font-medium wrap-anywhere">{value.title}</bdi>}
-    <details><summary className="min-h-11 cursor-pointer rounded-lg text-xs text-md-primary focus-visible:outline-2 focus-visible:outline-focus-ring">View text</summary>{value.previousText!==undefined&&<><p className="text-xs font-medium text-fg-secondary">Existing saved translation (not replaced)</p><p dir="auto" className="whitespace-pre-wrap wrap-anywhere pb-2">{value.previousText}</p></>}<p className="text-xs font-medium text-fg-secondary">CSV text</p><p dir="auto" className="whitespace-pre-wrap wrap-anywhere">{value.body}</p></details>
+    <details><summary className="min-h-11 cursor-pointer rounded-lg text-xs text-md-primary focus-visible:outline-2 focus-visible:outline-focus-ring">View text</summary>{value.previousText!==undefined&&<><p className="text-xs font-medium text-fg-secondary">Existing saved translation (not replaced)</p><p dir="auto" className="whitespace-pre-wrap wrap-anywhere pb-2">{value.previousText}</p></>}<p className="text-xs font-medium text-fg-secondary">File text</p><p dir="auto" className="whitespace-pre-wrap wrap-anywhere">{value.body}</p></details>
    </li>)}</ul>
    {!count&&<p className="text-sm text-fg-secondary">No rows match this view.</p>}
    {pages>1&&<nav aria-label="Review row pages" className="flex items-center justify-between gap-2"><button type="button" disabled={page===0} onClick={()=>setPage(p=>p-1)} className={`${accountSecondaryButtonClass} disabled:opacity-50`}><ChevronLeft className="size-4 rtl:rotate-180" aria-hidden="true"/>Previous</button><span className="text-xs">Page {page+1} of {pages}</span><button type="button" disabled={page+1===pages} onClick={()=>setPage(p=>p+1)} className={`${accountSecondaryButtonClass} disabled:opacity-50`}>Next<ChevronRight className="size-4 rtl:rotate-180" aria-hidden="true"/></button></nav>}

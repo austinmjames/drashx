@@ -12,6 +12,7 @@ Branch `claude/search-citations-approvals`, built on #589, which must merge firs
 - Cite a source from the commentary, article and footnote editors: short in the text, in full in a footnote. (#156)
 - Approve single verses under each chapter in Approvals. Chapter and verse statuses do not change each other. Needs `20261225090000_verse_reviews.sql`. (#160)
 - Import a Word manuscript from the Articles page, a Pro feature. It keeps headings, bold, italic, underline, lists, footnotes, Hebrew and Greek, makes one article for each main heading, and shows a preview first. It lists anything left out, such as pictures and comments. The file is read on the person's device, and existing articles never change. (#167)
+- USFM and USX, the file formats Bible translation tools share. Download a project's translation with its footnotes from Export, one file for each book. Import a USFM or USX file on the existing import page, with the same preview, conflict protection and undo as the CSV template. Import is available only where project import is switched on. (#191)
 - Numbered lists show their numbers again on saved article pages.
 - Ctrl+K or ⌘K goes to search from anywhere.
 - Reader options use the shared switch. (#497)
