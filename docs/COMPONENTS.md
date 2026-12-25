@@ -163,7 +163,7 @@ Check for dynamic use before deleting.
 | `skeleton.tsx` | `Skeleton` | 59 | every page |
 | `skip-to-main.tsx` | `SkipToMain` | 1 | every page |
 | `social-auth-options.tsx` | `SocialAuthOptions` | 2 | `/login`, `/register` |
-| `status-notice.tsx` | `StatusNotice` | 79 | every page |
+| `status-notice.tsx` | `StatusNotice` | 80 | every page |
 | `sticky-chapter-header.tsx` | `StickyChapterHeader` | 1 | `/projects/[slug]/commentary/[book]/[chapter]`, `/read/[book]/[chapter]` |
 | `studio-project-title.tsx` | `StudioProjectTitle`, `StudioProjectSwitcher` | 2 | `/projects/[slug]/commentary/[book]/[chapter]`, `/read/[book]/[chapter]` |
 | `switch.tsx` | `SwitchTrack`, `Switch` | 8 | every page |
