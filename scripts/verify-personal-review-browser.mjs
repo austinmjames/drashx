@@ -28,7 +28,8 @@ await db.exec(await readFile("supabase/tests/auth_stub.sql","utf8"));
 if(process.env.DRASHX_PUBLIC_PROJECT_FIXTURE==="1"||process.env.DRASHX_PROJECT_BADGE_FIXTURE==="1")await db.exec("alter table auth.users add column email_confirmed_at timestamptz");
 const socialFixture=process.env.DRASHX_SOCIAL_AUTH_FIXTURE==="1";
 const referralCommunityFixture=process.env.DRASHX_REFERRAL_COMMUNITY_FIXTURE==="1";
-const discussionFixture=process.env.DRASHX_PROJECT_DISCUSSION_FIXTURE==="1"||referralCommunityFixture||socialFixture;
+const followingStatusFixture=process.env.DRASHX_FOLLOWING_STATUS_FIXTURE==="1";
+const discussionFixture=process.env.DRASHX_PROJECT_DISCUSSION_FIXTURE==="1"||referralCommunityFixture||socialFixture||followingStatusFixture;
 const referralLandingFixture=process.env.DRASHX_REFERRAL_LANDING_FIXTURE==="1";
 const referralFixture=process.env.DRASHX_REFERRAL_FIXTURE==="1"||referralCommunityFixture||referralLandingFixture||socialFixture;
 if(referralFixture)await db.exec("alter table auth.users add column if not exists email text unique,add column if not exists email_confirmed_at timestamptz,add column if not exists created_at timestamptz default now()");
@@ -91,8 +92,8 @@ let reviewFeedbackDelay=0,reviewFeedbackFailure=false;
 const filterGateOffFixture=process.env.DRASHX_REVIEW_FILTER_GATE_OFF_FIXTURE==="1";
 // Missing-schema invitation fixtures model an older database: dependent later
 // credit/publication migrations cannot have been applied before their prerequisites.
-const creditDependents=["_project_announcement_discussions.sql","_manage_book_credits.sql","_publication_credit_preferences.sql","_publication_credits.sql","_project_publication_credit_choices.sql","_public_manuscript_works.sql","_published_commentary_share_links.sql","_profile_publication_portfolio.sql","_individual_link_only_shares.sql","_project_member_bios.sql","_profile_section_visibility.sql","_profile_bookstore_link.sql"];
-const migrationFiles=(await readdir("supabase/migrations")).filter(x=>x.endsWith(".sql")&&(!translationDraftLegacyFixture||(!x.endsWith("_translation_draft_checked_save.sql")&&!x.endsWith("_named_project_translation_editions.sql")&&!x.endsWith("_manuscript_find_replace.sql")))&&(!sectionLanguageLegacyFixture||!x.endsWith("_section_language_availability.sql"))&&(!articleLimitLegacyFixture||(!x.endsWith("_article_character_limits.sql")&&!x.endsWith("_manuscript_find_replace.sql")))&&(!directInviteLegacyFixture||!creditDependents.some(suffix=>x.endsWith(suffix)))&&(!(pendingAccessLegacyFixture||singleUseLegacyFixture)||!["_project_publication_credit_choices.sql","_publication_credit_preferences.sql","_manage_book_credits.sql"].some(suffix=>x.endsWith(suffix)))&&(!singleUseLegacyFixture||!x.endsWith("_single_use_project_invitations.sql"))&&(!pendingAccessLegacyFixture||(!x.endsWith("_pending_invitation_access.sql")&&!x.endsWith("_single_use_project_invitations.sql")))&&(!directInviteLegacyFixture||(!x.endsWith("_direct_project_invitations.sql")&&!x.endsWith("_pending_invitation_access.sql")&&!x.endsWith("_single_use_project_invitations.sql")))&&(!articleMentionLegacyFixture||(!x.endsWith("_article_reply_mentions.sql")&&!x.endsWith("_private_user_blocks.sql")&&!x.endsWith("_private_follow_graph.sql")&&!x.endsWith("_review_notification_filters.sql")&&!x.endsWith("_project_announcement_discussions.sql")))).sort();
+const creditDependents=["_following_status_updates.sql","_project_announcement_discussions.sql","_manage_book_credits.sql","_publication_credit_preferences.sql","_publication_credits.sql","_project_publication_credit_choices.sql","_public_manuscript_works.sql","_published_commentary_share_links.sql","_profile_publication_portfolio.sql","_individual_link_only_shares.sql","_project_member_bios.sql","_profile_section_visibility.sql","_profile_bookstore_link.sql"];
+const migrationFiles=(await readdir("supabase/migrations")).filter(x=>x.endsWith(".sql")&&(!translationDraftLegacyFixture||(!x.endsWith("_translation_draft_checked_save.sql")&&!x.endsWith("_named_project_translation_editions.sql")&&!x.endsWith("_manuscript_find_replace.sql")))&&(!sectionLanguageLegacyFixture||!x.endsWith("_section_language_availability.sql"))&&(!articleLimitLegacyFixture||(!x.endsWith("_article_character_limits.sql")&&!x.endsWith("_manuscript_find_replace.sql")))&&(!directInviteLegacyFixture||!creditDependents.some(suffix=>x.endsWith(suffix)))&&(!(pendingAccessLegacyFixture||singleUseLegacyFixture)||!["_project_publication_credit_choices.sql","_publication_credit_preferences.sql","_manage_book_credits.sql"].some(suffix=>x.endsWith(suffix)))&&(!singleUseLegacyFixture||!x.endsWith("_single_use_project_invitations.sql"))&&(!pendingAccessLegacyFixture||(!x.endsWith("_pending_invitation_access.sql")&&!x.endsWith("_single_use_project_invitations.sql")))&&(!directInviteLegacyFixture||(!x.endsWith("_direct_project_invitations.sql")&&!x.endsWith("_pending_invitation_access.sql")&&!x.endsWith("_single_use_project_invitations.sql")))&&(!articleMentionLegacyFixture||(!x.endsWith("_article_reply_mentions.sql")&&!x.endsWith("_private_user_blocks.sql")&&!x.endsWith("_private_follow_graph.sql")&&!x.endsWith("_review_notification_filters.sql")&&!x.endsWith("_project_announcement_discussions.sql")&&!x.endsWith("_following_status_updates.sql")))).sort();
 for(const file of migrationFiles)await db.exec(await readFile("supabase/migrations/"+file,"utf8"));
 const projectTimelinePackaged=migrationFiles.some(x=>x.endsWith("_project_timelines.sql"));
 if((projectTimelineFixture||researchExportFixture)&&projectTimelinePackaged)await db.exec("update private.project_timeline_controls set enabled=true");
@@ -134,8 +135,8 @@ const packaged=migrationFiles.some(x=>x.endsWith("_nested_reply_activity.sql"));
 if(packaged){
   if(nestedFixture||articleThreadFixture||activityFixture||articleMentionFixture||articleMentionLegacyFixture||articleMentionGateOffFixture||blockFixture||blockGateOffFixture||filterFixture||filterGateOffFixture||branchFixture)await db.exec("update private.reply_thread_controls set enabled=true");
   if(articleMentionPackaged&&(articleMentionFixture||blockFixture||branchFixture))await db.exec("update private.reply_thread_controls set article_mentions_enabled=true");
-  if(blockPackaged&&(blockFixture||followFixture||followGateOffFixture))await db.exec("update private.user_block_controls set enabled=true");
-  if(followPackaged&&followFixture)await db.exec("update private.user_follow_controls set enabled=true");
+  if(blockPackaged&&(blockFixture||followFixture||followGateOffFixture||followingStatusFixture))await db.exec("update private.user_block_controls set enabled=true");
+  if(followPackaged&&(followFixture||followingStatusFixture))await db.exec("update private.user_follow_controls set enabled=true");
   if(filterPackaged&&(filterFixture||branchFixture))await db.exec("update private.review_filter_controls set enabled=true");
   if(branchPackaged&&branchFixture)await db.exec("update private.reply_branch_controls set enabled=true");
 }else{
@@ -399,6 +400,8 @@ const api=createServer(async(req,res)=>{
     if(discussionFixture&&name==="set_project_announcement_comment_reply")return (await first("select public.set_project_announcement_comment_reply($1,$2,$3,$4,$5,$6,$7,$8) data",[info.p_public_id,info.p_post,info.p_comment,info.p_revision,info.p_mode,info.p_body,info.p_consent,info.p_parent])).data;
     if(discussionFixture&&name==="set_project_announcement_comment")return (await first("select public.set_project_announcement_comment($1,$2,$3,$4,$5,$6,$7) data",[info.p_public_id,info.p_post,info.p_comment,info.p_revision,info.p_mode,info.p_body,info.p_consent])).data;
     if(discussionFixture&&name==="project_community_activity_summary")return (await first("select public.project_community_activity_summary() data")).data;
+    if(followingStatusFixture&&name==="my_following_status_notifications")return (await first("select public.my_following_status_notifications($1,$2,$3) data",[info.p_before,info.p_before_id,info.p_limit])).data;
+    if(followingStatusFixture&&name==="open_following_status_notification")return (await first("select public.open_following_status_notification($1) data",[info.p_id])).data;
     if(discussionFixture&&name==="my_project_community_notifications")return (await first("select public.my_project_community_notifications($1,$2,$3) data",[info.p_before,info.p_before_id,info.p_limit])).data;
     if(discussionFixture&&name==="open_project_community_notification")return (await first("select public.open_project_community_notification($1) data",[info.p_id])).data;
     if(name==="read_published_project")return (await first("select public.read_published_project($1) data",[info.p_public_id])).data;
@@ -723,6 +726,38 @@ try{
    await secondContext.close();await guest.close();await context.close();
    console.log(width,"Account referral copy, real synthetic signup POST opt-in and opt-out, private stats, modal copy/activation/dismissal/cross-session suppression PASS");
   }
+ }else if(followingStatusFixture){
+  await q("insert into private.profile_publication_policies(version,reviewed_published_at,reviewed_title,reviewed_body_sha256) select version,published_at,title,encode(sha256(convert_to(body,'UTF8')),'hex') from public.legal_documents where slug='privacy' and version=$1 on conflict do nothing",[privacy.version]);
+  await serial(()=>actor(owner,()=>q("insert into public.public_profile_drafts(user_id,public_name,handle,published,publication_consent_at,publication_privacy_version,search_discoverable,show_status_public,status) values($1,'Fixture Author','fixture-status-author',true,now(),$2,true,true,'Old private queue history')",[owner,privacy.version])));
+  const profile="/people/fixture-status-author",updates="/review/project-updates",following=updates+"?view=following";
+  await serial(()=>q("update private.following_status_controls set enabled=true"));
+  for(const [width,scheme,dir] of [[320,"light","ltr"],[390,"dark","rtl"],[1280,"light","ltr"]]){
+   await serial(async()=>{await q("delete from private.user_follows where follower_id=$1 and followed_id=$2",[viewer,owner]);await actor(owner,()=>q("update public.public_profile_drafts set show_status_public=true,status='' where user_id=$1",[owner]));});
+   const ctx=await make(viewer,width),p=await ctx.newPage();p.setDefaultTimeout(30000);await p.emulateMedia({colorScheme:scheme});
+   await p.goto(base+profile);await p.getByRole("button",{name:"Follow @fixture-status-author",exact:true}).click();await p.getByRole("button",{name:"Unfollow @fixture-status-author",exact:true}).waitFor();
+   await p.goto(base+following);await p.getByText("No new status updates from people you follow.",{exact:true}).waitFor();
+   const status="A new public status שָׁלוֹם "+width;
+   await serial(()=>actor(owner,()=>q("update public.public_profile_drafts set status=$1 where user_id=$2",[status,owner])));
+   await p.goto(base+updates);const tabs=p.getByRole("navigation",{name:"Update type",exact:true});await tabs.getByRole("link",{name:/Following/}).waitFor();await tabs.getByRole("link",{name:/Following/}).click();
+   await p.waitForURL(url=>url.searchParams.get("view")==="following");
+   const list=p.getByRole("list",{name:"Following status updates"}),event=list.getByRole("button",{name:/Fixture Author/});await list.getByText(status,{exact:true}).waitFor();assert.equal(await event.count(),1);
+   await p.evaluate(dir=>document.documentElement.dir=dir,dir);
+   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"No horizontal overflow");
+   assert((await event.boundingBox()).height>=44);assert((await tabs.getByRole("link",{name:/Following/}).boundingBox()).height>=44);
+   assert.equal(await tabs.getByRole("link",{name:/Following/}).getAttribute("aria-current"),"page");
+   assert.equal(await list.getByLabel("Unread",{exact:true}).count(),1);
+   await p.keyboard.press("Tab");await event.focus();await p.keyboard.press("Enter");await p.waitForURL(url=>url.pathname===profile);
+   await p.goto(base+following);await list.getByText(status,{exact:true}).waitFor();assert.equal(await list.getByLabel("Unread",{exact:true}).count(),0);
+   const other=await make(viewer,width),otherPage=await other.newPage();await otherPage.goto(base+following);await otherPage.getByText(status,{exact:true}).waitFor();assert.equal(await otherPage.getByRole("list",{name:"Following status updates"}).getByLabel("Unread",{exact:true}).count(),0);
+   await other.close();
+   const nonFollower=await make(recipient,width),n=await nonFollower.newPage();await n.goto(base+following);await n.getByText("No new status updates from people you follow.",{exact:true}).waitFor();assert.equal(await n.getByText(status,{exact:true}).count(),0);await nonFollower.close();
+   await serial(()=>actor(owner,()=>q("update public.public_profile_drafts set show_status_public=false where user_id=$1",[owner])));
+   await p.reload();await p.getByText("No new status updates from people you follow.",{exact:true}).waitFor();
+   await ctx.close();console.log(width,scheme,dir,"following status route, existing Follow, no historical update, unread/open via keyboard, cross-session read, non-follower and hide, 44px and no overflow PASS");
+  }
+  await serial(()=>q("update private.following_status_controls set enabled=false"));
+  const old=await make(viewer,390),p=await old.newPage();await p.goto(base+following);await p.waitForURL(url=>url.pathname===updates&&!url.searchParams.has("view"));await p.getByRole("heading",{name:/Project updates/}).waitFor();assert.equal(await p.getByRole("navigation",{name:"Update type"}).count(),0);await old.close();
+  const guest=await make(null,390),g=await guest.newPage();await g.goto(base+following);await g.waitForURL(url=>url.pathname==="/login");assert.equal(new URL(g.url()).searchParams.get("next"),following);await guest.close();
  }else if(discussionFixture){
   const publicPath=base+"/published-projects/"+discussionPublicId;
   const publish=async(title)=>serial(async()=>{assert.equal((await actor(owner,()=>first("select public.set_project_announcement($1,null,0,'publish',$2,'Public scholarly content') data",[project.id,title]))).data,true);return first("select id from private.project_announcements where project_id=$1 and title=$2",[project.id,title]);});

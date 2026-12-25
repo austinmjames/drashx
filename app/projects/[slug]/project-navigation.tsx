@@ -23,8 +23,8 @@ const tileBase = "group relative inline-flex w-full min-w-0 items-center rounded
 const active = " hover:bg-md-surface-high aria-[current=page]:bg-md-surface-high aria-[current=page]:text-fg-primary aria-[current=page]:ring-1 aria-[current=page]:ring-border-subtle";
 const icons=projectDestinationIcons;
 
-export function ProjectNavigation({ projects, resumeSlug, resumeHref, storageKey, ownerPublicHref,ownerAvatar, initialPath, reviewAttention, communityAttention, messageAttention=null, invitationCount=0 }: {
-  projects: readonly ReaderProject[]; resumeSlug:string|null; resumeHref:string|null; storageKey:string; ownerPublicHref:string|null; ownerAvatar?:Avatar|null; initialPath:string; reviewAttention:number|null; messageAttention?:number|null; communityAttention?:number|null; invitationCount?:number;
+export function ProjectNavigation({ projects, resumeSlug, resumeHref, storageKey, ownerPublicHref,ownerAvatar, initialPath, reviewAttention, communityAttention, followingAttention=null, messageAttention=null, invitationCount=0 }: {
+  projects: readonly ReaderProject[]; resumeSlug:string|null; resumeHref:string|null; storageKey:string; ownerPublicHref:string|null; ownerAvatar?:Avatar|null; initialPath:string; reviewAttention:number|null; messageAttention?:number|null; communityAttention?:number|null; followingAttention?:number|null; invitationCount?:number;
 }) {
   const [avatarOverride,setAvatarOverride]=useState<{base:string;value:Avatar|null}|null>(null);
   const avatarBase=JSON.stringify(ownerAvatar??null);
@@ -62,7 +62,7 @@ export function ProjectNavigation({ projects, resumeSlug, resumeHref, storageKey
       window.removeEventListener("scroll", hide, true);
     };
   }, []);
-  const [primary] = projectNavigationGroups({slug,pathname,articlesOpen:query.has("intro"),verse:query.get("v"),resumeHref:activeResumeHref,reviewAttention,communityAttention,messageAttention});
+  const [primary] = projectNavigationGroups({slug,pathname,articlesOpen:query.has("intro"),verse:query.get("v"),resumeHref:activeResumeHref,reviewAttention,communityAttention,followingAttention,messageAttention});
 
   function renderDesktopLinks() {
     const iconsOnly = wideCompact;

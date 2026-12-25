@@ -38,3 +38,21 @@ assert.equal(parseCommunityIntent({...baseIntent,action:"like"}),null);
 assert.equal(parseCommunityIntent({...baseIntent,action:"reply",post:intentPost}),null);
 assert.equal(communityIntentTarget(parseCommunityIntent({...baseIntent,action:"reply",post:intentPost,parent:intentId})!),"/published-projects/"+intentId+"?discussion="+intentPost+"&compose=1&reply="+intentId+"#announcement-"+intentPost);
 console.log("Auth intent validation and bounded safe destinations PASS");
+
+// #657: status notifications are separate from project unread counts.
+import {decodeFollowingStatusPage,followingStatusTarget} from "../lib/following-status";
+assert.deepEqual(decodeCommunityActivitySummary({enabled:true,unread:3,following_enabled:true,following_unread:2}),{enabled:true,unread:3,following:{enabled:true,unread:2}});
+assert.deepEqual(decodeCommunityActivitySummary({enabled:false,unread:0,following_enabled:false,following_unread:9}),{enabled:false,unread:0});
+assert.deepEqual(decodeCommunityActivitySummary({enabled:false,unread:0,following_enabled:true,following_unread:-1}),{enabled:false,unread:0});
+const statusEvent={id,handle:"reader-one",name:"Reader",status:"שָׁלוֹם λόγος",created_at:stamp,read_at:null};
+assert.equal(decodeFollowingStatusPage({items:[statusEvent],unread:1})?.items[0].status,statusEvent.status);
+assert.equal(decodeFollowingStatusPage({items:[statusEvent,statusEvent],unread:2}),null);
+for(const forged of [{...statusEvent,handle:"../private"},{...statusEvent,status:"x".repeat(161)},{...statusEvent,read_at:"bad-date"},{...statusEvent,id:"not-id"}])assert.equal(decodeFollowingStatusPage({items:[forged],unread:1}),null);
+assert.equal(followingStatusTarget({handle:"reader-one"}),"/people/reader-one");
+assert.equal(followingStatusTarget({handle:"//outside.invalid"}),null);
+const followingOnly=projectNavigationGroups({slug:null,pathname:"/review/project-updates",followingAttention:1})[0].destinations.find(x=>x.id==="review");
+assert.equal(followingOnly?.href,"/review/project-updates?view=following");assert.equal(followingOnly?.badge,1);
+assert.equal(followingOnly?.attentionLabel,"Review, 1 unread status update");assert.equal(followingOnly?.current,true);
+const mixed=projectNavigationGroups({slug:"fixture",pathname:"/review",reviewAttention:3,communityAttention:2,followingAttention:4,messageAttention:1})[0].destinations.find(x=>x.id==="review");
+assert.equal(mixed?.badge,10);assert.equal(mixed?.attentionLabel,"Review, 3 items need review, 2 unread project updates, 4 unread status updates, 1 unread conversation");
+console.log("Following status projection, bounded safe targets and separate accessible badge/count PASS");
