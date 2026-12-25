@@ -135,11 +135,11 @@ try {
     await account.getByRole("button",{name:"Undo full name change",exact:true}).click();await account.getByText("Private Reader",{exact:true}).waitFor();assert.equal(fullName,"Private Reader");assert.equal(nameUpdates,2);
     assert.equal(await page.getByRole("main").getByRole("button",{name:"Log out",exact:true}).count(),1);
     const workspace=page.getByRole("navigation",{name:"Workspace navigation"}).filter({visible:true});
-    if(width<1280) await workspace.getByRole("button",{name:"More"}).click();
-    const nav=width<1280?page.getByRole("navigation",{name:"More navigation"}):workspace;
-    await nav.getByRole("link",{name:"Profile",exact:true}).click();
+    if(width<1280) await workspace.getByRole("button",{name:"Profile",exact:true}).click();
+    if(width<1280) await page.getByRole("navigation",{name:"Profile navigation"}).getByRole("link",{name:"View profile",exact:true}).click();
+    else await workspace.getByRole("link",{name:"Profile",exact:true}).click();
     await page.getByText(/Private preview/).waitFor();
-    await page.getByRole("link",{name:"Edit",exact:true}).click();
+    await page.getByRole("link",{name:"Edit profile",exact:true}).click();
     await page.getByRole("heading", { name: "Profile", exact: true }).waitFor();
     const privacyPanel=page.locator('details[name="profile-panel"]').filter({visible:true,has:page.locator("summary").filter({hasText:/Privacy/})});
     try{await privacyPanel.waitFor({timeout:6000});}catch(e){console.log("Profile fixture diagnostic",await page.locator("main").filter({visible:true}).innerText());throw e;}
@@ -151,12 +151,12 @@ try {
     await page.goto(base + "/account?error=name&unsafe=discarded");
     await page.waitForURL(url => url.pathname === "/settings" && url.searchParams.get("section") === "account");
     assert.equal(new URL(page.url()).searchParams.has("unsafe"), false);
-    await account.getByText("Enter your full name.", { exact: true }).waitFor();
+    await account.getByText(/Enter your full name\.$/).waitFor();
 
     await page.goto(base+"/settings");
     await pencil.click();await fields.fill("   ");
     await account.getByRole("button", { name: "Done editing full name" }).click();
-    await account.getByRole("alert").getByText("Enter your full name.", { exact: true }).waitFor();
+    await account.getByRole("alert").getByText(/Enter your full name\.$/).waitFor();
     assert.equal(fullName, "Private Reader");
     await fields.fill("Updated Private Reader");
     const done=account.getByRole("button",{name:"Done editing full name"});
@@ -176,8 +176,8 @@ try {
       await password.click();
     };
     await submitPassword(oldPassword, newPassword, "Fixture-mismatch-491!");
-    await security.getByText("The new passwords don’t match.", { exact: true }).waitFor();
-    await page.locator("[data-action-toast][role=alert]").getByText("The new passwords don’t match.", { exact: true }).waitFor();
+    await security.getByText(/The new passwords don’t match\.$/).waitFor();
+    await page.locator("[data-action-toast][role=alert]").getByText(/The new passwords don’t match\.$/).waitFor();
     assert.deepEqual(credentialChecks, []);
     await submitPassword("not-the-password", newPassword, newPassword);
     await security.getByText(/Your current password could not be verified/).waitFor();

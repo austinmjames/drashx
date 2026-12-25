@@ -15,7 +15,8 @@ const legacy=documentBySlug("privacy");
 const current={...legacy,version:notice.version,publishedAt:notice.publishedAt,title:notice.title,sections:legacy.sections.map(x=>x.heading==="Cookies and analytics"?{...x,paragraphs:["A Supabase cookie is necessary to keep you signed in.",disclosure]}:x)};
 const advancedOnly=process.argv.includes("--advanced-layout");
 const hoverOnly=process.argv.includes("--hover-controls");
-const replyOnly=process.argv.includes("--reply-layout");
+const neutralStates=process.argv.includes("--neutral-control-states");
+const replyOnly=process.argv.includes("--reply-layout")||neutralStates;
 const focusOnly = process.argv.includes("--focus-writing");
 const latePrepend = process.argv.includes("--late-prepend");
 const boundaryOnly = latePrepend || process.argv.includes("--boundary");
@@ -65,6 +66,7 @@ const fixture = createServer(async (req, res) => {
   switch (path.pathname.split("/").at(-1)) {
     case "user": return role ? send(user(id)) : send({ message: "Sign in required" }, 401);
     case "read_public_profile": return send(null);
+    case "project_reply_members": return send(role ? [{user_id:editor},{user_id:viewer}] : []);
     case "profiles": return send(role ? [{ id, full_name: role, details_prompted_at: "2026-01-01" }] : []);
     case "legal_documents": return send([{slug:"privacy",version:notice.version,published_at:notice.publishedAt,title:notice.title,body:documentBody(current),requires_acceptance:true}]);
     case "legal_acceptances": return send(["terms", "privacy", "acceptable-use"].map(slug => ({ slug, version: slug === "privacy" ? notice.version : "2026-12-14.2" })));
@@ -209,7 +211,42 @@ try {
   }
   assert.ok(ready);
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH ?? (await bundled.executablePath()), args: bundled.args });
-  if(process.argv.includes("--route-feedback")){
+  if(neutralStates){
+    for(const [width,colorScheme,sepia,forcedColors] of [[320,"light",false,"none"],[390,"dark",false,"none"],[768,"light",true,"none"],[1280,"dark",false,"none"],[1280,"light",false,"active"]]){
+      const context=await browser.newContext({viewport:{width,height:900},hasTouch:width<768,isMobile:width<768,colorScheme,forcedColors,reducedMotion:"reduce",serviceWorkers:"block"});
+      await context.route("**/*",route=>new URL(route.request().url()).origin===base?route.continue():route.abort());
+      await context.addCookies([{name:"sb-127-auth-token",value:session(editor),url:base}]);
+      const page=await context.newPage();page.setDefaultTimeout(20000);
+      await page.goto(base+"/projects/reader-fixture/commentary/genesis/1");
+      await page.locator("[data-reader-workspace]:not([aria-busy])").waitFor();
+      await page.getByRole("button",{name:"Open commentary for Genesis 1:1",exact:true}).click();
+      const panel=width<768?page.getByRole("dialog",{name:"Commentary"}):page.getByRole("complementary",{name:"Commentary panel"});
+      const thread=panel.locator("[data-commentary-thread]").first();
+      if(await thread.getAttribute("open")===null)await thread.locator("summary").click();
+      if(sepia)await page.evaluate(()=>{document.documentElement.classList.remove("dark");document.documentElement.dataset.theme="sepia";});
+      const input=thread.getByRole("textbox",{name:"Write a reply"}), send=thread.getByRole("button",{name:"Send reply",exact:true});
+      await send.waitFor();await input.focus();await page.keyboard.press("Tab");await input.focus();
+      const inspect=()=>send.evaluate(el=>{
+        const input=el.closest("form").querySelector("textarea");
+        const theme=getComputedStyle(document.documentElement);
+        const canvas=document.createElement("canvas");canvas.width=canvas.height=1;const ctx=canvas.getContext("2d");
+        const rgb=value=>{ctx.clearRect(0,0,1,1);ctx.fillStyle=value;ctx.fillRect(0,0,1,1);return [...ctx.getImageData(0,0,1,1).data].slice(0,3)};
+        const lum=value=>rgb(value).map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((sum,v,i)=>sum+v*[.2126,.7152,.0722][i],0);
+        const contrast=(a,b)=>(Math.max(lum(a),lum(b))+.05)/(Math.min(lum(a),lum(b))+.05);
+        const style=getComputedStyle(input), ink=getComputedStyle(el).color, fill=getComputedStyle(el,"::before").backgroundColor;
+        return {fill:rgb(fill),neutral:rgb(theme.getPropertyValue("--md-sys-color-secondary-container")),primary:rgb(theme.getPropertyValue("--md-sys-color-primary")),focus:rgb(style.outlineColor),focusToken:rgb(theme.getPropertyValue("--focus-ring")),outline:style.outlineStyle,outlineWidth:parseFloat(style.outlineWidth),focusContrast:contrast(style.outlineColor,style.backgroundColor),glyphContrast:contrast(ink,fill),w:el.clientWidth,h:el.clientHeight};
+      });
+      assert(await send.isDisabled());const before=await inspect();assert(before.w>=44&&before.h>=44);
+      if(forcedColors==="none"){assert.deepEqual(before.fill,before.neutral);assert.notDeepEqual(before.fill,before.primary);assert.deepEqual(before.focus,before.focusToken);assert(before.outline!=="none"&&before.outlineWidth>=1&&before.focusContrast>=3&&before.glyphContrast>=3);}
+      else assert(before.outline!=="none"&&before.outlineWidth>=1);
+      await input.fill("   ");assert(await send.isDisabled());
+      await input.fill("Synthetic ready");assert(await send.isEnabled());const after=await inspect();
+      if(forcedColors==="none"){assert.deepEqual(after.fill,after.primary);assert(after.glyphContrast>=3);}
+      await input.fill("");assert(await send.isDisabled());
+      console.log(width,colorScheme,sepia?"sepia":forcedColors,"neutral disabled, primary enabled, visible neutral focus and touch target PASS",JSON.stringify({before,after}));
+      await context.close();
+    }
+  } else if(process.argv.includes("--route-feedback")){
     for(const width of [320,390,1280]){
       const context=await browser.newContext({viewport:{width,height:850},hasTouch:width<768,isMobile:width<768,reducedMotion:"reduce",colorScheme:width===390?"dark":"light"});
       await context.addCookies([{name:"sb-127-auth-token",value:session(editor),url:base}]);const page=await context.newPage();page.setDefaultTimeout(20000);

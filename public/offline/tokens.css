@@ -23,7 +23,7 @@
   --dx-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235f6368' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   --highlight-selection: #e9eaec;
   --highlight-active-verse: #424754;
-  --focus-ring: #1965ce;
+  --focus-ring: #5f6368;
   --status-confirm: #137832;
   --status-warning: #9c4e00;
   --status-error: #c5221f;
@@ -68,7 +68,7 @@
   --dx-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a0a3a7' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   --highlight-selection: #323338;
   --highlight-active-verse: #d2d7e6;
-  --focus-ring: #8ab4f8;
+  --focus-ring: #b6b9bd;
   --status-confirm: #81c995;
   --status-warning: #fdd663;
   --status-error: #f28b82;
@@ -111,7 +111,7 @@
   --dx-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23635547' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   --highlight-selection: #efe6d5;
   --highlight-active-verse: #1e56a0;
-  --focus-ring: #1e56a0;
+  --focus-ring: #635547;
   --status-confirm: #1d6e35;
   --status-warning: #925400;
   --status-error: #a51d2a;

@@ -7,6 +7,7 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 ### Local candidate, awaiting review
 Branch `claude/search-citations-approvals`, built on #589, which must merge first. Nothing here is applied to the hosted database.
 
+- The phone and tablet navigation bar shows icons only and is shorter (54px). Names stay for screen readers, on hover, and beside the icon in keyboard focus. On desktop the DX mark sits over the side rail's icons, open or closed. On tablets, notices and the analytics question no longer cover the bar. The User Guide names the current places: Library, Articles, Notifications and Profile. No migration. (#332, #390, #584, #586, #587)
 - Find & Replace, project timelines, the map editor and the export studio use the shared lists, switches, segments and search box, with the explanatory text cut down. Find & Replace now reports a lost connection instead of stopping silently. No migration. (#332)
 - Project religion, verse numbering and base translation share one list with a check beside it. The check waits for a change, and lists are locked while their form saves. No migration. (#616)
 - Fields freeze while their form saves, so nothing typed late is lost: sources, glossary, style guide, timelines, maps, shared translation names, announcements, credits, profile, new project and registration. A failed save keeps the text and gives focus back. In Approvals only the button that was pressed shows progress. No migration. (#614, #615)
