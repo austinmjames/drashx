@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import Module from "node:module";
 import { movePanels, panelsHref, type PanelState } from "../lib/research-panels";
 import { parseReference } from "../lib/references";
@@ -36,6 +37,12 @@ for (const book of ALL_BOOKS) {
   const left = new URL(panelsHref({ ...two, left: at(book.slug, 1, 2) }, { left: "", right: "" }), "https://example.test").searchParams.get("left")!, ref = parseReference(left);
   assert.deepEqual([ref?.slug, ref?.chapter, ref?.verseStart], [book.slug, 1, 2], left);
 }
+
+// A failed lookup is an error to try again, never "no matches" (#624).
+const page = readFileSync("app/research/panels/research-panels.tsx", "utf8");
+assert.match(page, /if \(!response\.ok\) throw/u);
+assert.match(page, /failed && <StatusNotice tone="error"[^\n]*retry=/u);
+assert.match(page, /found \? any \?/u);
 
 // Matches come from the same lists as Related passages.
 const load = (Module as unknown as { _load: (...args: unknown[]) => unknown })._load;
