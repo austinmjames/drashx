@@ -1,4 +1,4 @@
-import { analyticsNoticeVersion, type PublicAnalyticsPage } from "./analytics-privacy";
+import { analyticsNoticeVersion, analyticsVisitPattern, type PublicAnalyticsPage } from "./analytics-privacy";
 import { isJsonRequest, readSmallJson, RequestBodyTooLarge } from "./request-json";
 
 export const ga4MeasurementId = "G-95391PP058";
@@ -18,7 +18,7 @@ export function readPublicPageView(input: unknown): PageView | null {
   const { version, page, visit } = input as Record<string, unknown>;
   if (keys.length !== 3 || version !== analyticsNoticeVersion || typeof page !== "string" ||
       !Object.hasOwn(publicAnalyticsLabels, page) || typeof visit !== "string" ||
-      !/^[1-9]\d{0,9}\.[1-9]\d{0,9}$/.test(visit)) return null;
+      !analyticsVisitPattern.test(visit)) return null;
   return { version, page: page as PublicAnalyticsPage, visit };
 }
 
@@ -29,7 +29,9 @@ export function publicPageViewPayload(view: PageView) {
     consent: { ad_user_data: "DENIED", ad_personalization: "DENIED" },
     events: [{
       name: "page_view",
-      params: { page_title: title, page_location: "https://www.drashx.com" + path, page_referrer: "" },
+      // Google counts a visitor only when a page view carries both of these. The session is the first half of the
+      // tab's random number, so nothing new is sent. 1 is the smallest value Google accepts; reading time is not measured.
+      params: { session_id: view.visit.split(".")[0], engagement_time_msec: 1, page_title: title, page_location: "https://www.drashx.com" + path, page_referrer: "" },
     }],
   };
 }

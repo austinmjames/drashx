@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { analyticsPreferenceLifetime, makeAnalyticsPreference, readAnalyticsPreference,
-  canUsePublicAnalytics, publicAnalyticsPage } from "../lib/analytics-privacy";
+  canUsePublicAnalytics, mayAskAboutAnalytics, publicAnalyticsPage } from "../lib/analytics-privacy";
 
 const now=1_800_000_000_000;
 const allow=makeAnalyticsPreference("allow",now);
@@ -71,3 +71,7 @@ try{
   if(priorNavigator)Object.defineProperty(globalThis,"navigator",priorNavigator);
 }
 console.log("Analytics preference store stays off with blocked storage and supports local and cross-tab withdrawal.");
+
+// The question stays put while moving between pages, and is not asked during sign-in or acceptance.
+for (const path of ["/", "/read/genesis/1", "/projects/a/commentary/genesis/1", "/settings", "/legal/privacy", "/people/someone"]) assert.equal(mayAskAboutAnalytics(path), true, path);
+for (const path of ["/login", "/register", "/auth/confirmed", "/join", "/legal/accept", "/account/details"]) assert.equal(mayAskAboutAnalytics(path), false, path);
