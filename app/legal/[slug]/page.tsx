@@ -1,3 +1,4 @@
+import { StatusNotice } from "@/app/components/status-notice";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import type { Metadata } from "next";
@@ -43,7 +44,7 @@ export default async function LegalDocumentPage({
 
 async function VerifiedPrivacyNotice() {
   const doc = await currentPrivacyPublication(await createClient());
-  if (!doc) return <main className="mx-auto max-w-3xl px-4 py-12"><p role="alert">The current privacy notice is temporarily unavailable. Please try again shortly.</p></main>;
+  if (!doc) return <main className="mx-auto max-w-3xl px-4 py-12"><StatusNotice tone="error" retry>The current privacy notice is temporarily unavailable.</StatusNotice></main>;
   return <LegalPage document={doc} />;
 }
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { ButtonProgress } from "@/app/components/button-progress";
 import { RotateCcw } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useTransition } from "react";
@@ -7,7 +8,7 @@ import { actionButtonClass } from "./action-button";
 
 function Button({ busy, onClick }: { busy?: boolean; onClick: () => void }) {
   return <button type="button" className={actionButtonClass("quiet") + " min-h-11 shrink-0 px-3"} aria-disabled={busy || undefined} aria-busy={busy || undefined} onClick={() => { if (!busy) onClick(); }}>
-    <RotateCcw aria-hidden="true" className="size-4 shrink-0" />{busy ? "Trying…" : "Try again"}
+    <ButtonProgress pending={Boolean(busy)}><RotateCcw aria-hidden="true" className="size-4 shrink-0" />Try again</ButtonProgress>
   </button>;
 }
 

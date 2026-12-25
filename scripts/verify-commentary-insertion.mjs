@@ -1010,7 +1010,7 @@ try {
       if (width >= 768) { await button.focus(); await button.press("Enter"); }
       else await button.tap();
       await editorPane.waitFor();
-      assert.equal(await editorPane.evaluate(el => document.getElementById(el.getAttribute("aria-describedby"))?.innerText), "For " + target);
+      assert.equal(await editorPane.evaluate(el => document.getElementById(el.getAttribute("aria-describedby"))?.innerText), target);
       const panel = await editorPane.boundingBox(), shell = await scope.boundingBox();
       assert.ok(panel.width >= shell.width - 2 && panel.height >= shell.height - 2);
       assert.equal(await editorPane.getByRole("button", { name: "Restore editor size" }).count(), 0);
@@ -1063,7 +1063,7 @@ try {
     await originalCard.getByRole("button", { name:"Commentary options", exact:true }).click();
     await page.getByRole("dialog", { name:"Commentary actions", exact:true }).getByRole("button", { name:"Edit commentary", exact:true }).click();
     const editPane = scope.getByRole("region", { name:"Edit commentary editor", exact:true });
-    assert.equal(await editPane.evaluate(el => document.getElementById(el.getAttribute("aria-describedby"))?.innerText), "For Genesis 1:1");
+    assert.equal(await editPane.evaluate(el => document.getElementById(el.getAttribute("aria-describedby"))?.innerText), "Genesis 1:1");
     if (editorCleanupOnly) {
       const body = editPane.getByRole("textbox", {name:"Commentary",exact:true});
       await body.locator("strong").getByText("Observation",{exact:true}).waitFor();
@@ -1078,7 +1078,7 @@ try {
     if (passageLabelsOnly) {
       await scope.getByRole("button", { name:"Add commentary before the first note", exact:true }).click();
       await editorPane.waitFor();
-      assert.equal(await editorPane.evaluate(el => document.getElementById(el.getAttribute("aria-describedby"))?.innerText), "For Genesis 1:1");
+      assert.equal(await editorPane.evaluate(el => document.getElementById(el.getAttribute("aria-describedby"))?.innerText), "Genesis 1:1");
       await editorPane.getByRole("button", {name:"Cancel",exact:true}).click();
       await editorPane.waitFor({state:"hidden"});
       assert.equal(inserts.length,0);

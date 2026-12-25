@@ -28,7 +28,7 @@ async function OwnerEdit({handle,saved}:{handle:string;saved:boolean}){
   // Match the signed-in owner's own consented handle, never a caller-supplied user id.
   const own=await supabase.from("public_profile_drafts").select("handle,published,publication_consent_at").eq("user_id",user.id).maybeSingle();
   if(own.error||!own.data||publicProfileHref(own.data)!==`/people/${encodeURIComponent(handle)}`)return null;
-  return <div className="flex justify-end pb-2">{saved&&<RedirectSuccessToast message="Profile saved." parameter="saved"/>}<Link href="/profile" prefetch={false} className="inline-flex min-h-11 items-center gap-2 rounded-full px-3 text-sm font-medium text-md-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><Pencil className="size-4" aria-hidden="true"/>Edit</Link></div>;
+  return <div className="flex justify-end pb-2">{saved&&<RedirectSuccessToast message="Profile saved." parameter="saved"/>}<Link href="/profile" prefetch={false} className="inline-flex min-h-11 items-center gap-2 rounded-full px-3 text-sm font-medium text-fg-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><Pencil className="size-4" aria-hidden="true"/>Edit</Link></div>;
 }
 async function ProfileInteractionActions({handle}:{handle:string}){
   const {supabase,user}=await currentUser();

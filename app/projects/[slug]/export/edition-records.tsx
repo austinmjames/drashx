@@ -1,4 +1,5 @@
 "use client";
+import { ButtonProgress } from "@/app/components/button-progress";
 import { useState } from "react";
 import { useActionConfirmation } from "@/app/components/action-confirmation";
 import { actionButtonClass } from "@/app/components/action-button";
@@ -38,7 +39,7 @@ export function EditionRecords({ project, initial, canRecord, values, onCount }:
   const rows = editions.map(edition => ({ edition, snapshot: read(edition) }));
   return <div className="grid min-w-0 gap-3">
     {confirmationDialog}
-    <p className="text-sm text-fg-secondary">Record each edition when you release it, so you can see what its title and copyright pages said.</p>
+    <p className="text-sm text-fg-secondary">Keep the title and copyright page of each release.</p>
     {editions.length > 0 ? <ul className="min-w-0 divide-y divide-border-subtle">{rows.map(({ edition, snapshot }, i) => {
       const before = rows[i + 1]?.snapshot, changes = snapshot && before ? editionSnapshotChanges(before, snapshot).fields : [];
       return <li key={edition.number} className="grid min-w-0 gap-1 py-2 text-sm wrap-anywhere">
@@ -49,6 +50,6 @@ export function EditionRecords({ project, initial, canRecord, values, onCount }:
       </li>;
     })}</ul> : <p className="text-sm">No editions recorded yet.</p>}
     {error && <StatusNotice tone="error">{error}</StatusNotice>}
-    {canRecord ? <button type="button" className={`${actionButtonClass("tonal")} w-fit`} disabled={pending} aria-busy={pending} onClick={() => void record()}>{pending ? "Recording…" : `Record edition ${next}`}</button> : <p className="text-sm text-fg-secondary">Project admins can record an edition.</p>}
+    {canRecord ? <button type="button" className={`${actionButtonClass("tonal")} w-fit`} disabled={pending} aria-busy={pending} onClick={() => void record()}><ButtonProgress pending={pending}>{`Record edition ${next}`}</ButtonProgress></button> : <p className="text-sm text-fg-secondary">Project admins can record an edition.</p>}
   </div>;
 }

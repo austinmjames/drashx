@@ -120,7 +120,7 @@ function MarketingHome() {
             {Icon:SquarePen,title:"Write",description:"Build verse-linked commentary and chapter articles."},
             {Icon:Layers,title:"Publish",description:"Prepare a manuscript and export a PDF."},
           ].map(({Icon,title,description})=><li key={title} className="flex min-w-0 items-start gap-3 rounded-2xl bg-md-surface-container p-4">
-            <Icon aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-md-primary"/>
+            <Icon aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-fg-primary"/>
             <div className="min-w-0"><h3 className="font-semibold">{title}</h3><p className="mt-1 text-sm leading-6 text-fg-secondary">{description}</p></div>
           </li>)}
         </ul>

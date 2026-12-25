@@ -1,3 +1,4 @@
+import { StatusLine } from "@/app/components/status-line";
 import {ProjectPublicScopePicker} from "@/app/components/project-public-scope";
 import type {ScopeCatalog} from "@/lib/project-public-scope";
 import { Globe, LockKeyhole, ChevronDown } from "lucide-react";
@@ -34,7 +35,7 @@ export function ProjectPublication({slug,value,scope}:{slug:string;value:Project
     <div className="grid min-w-0 justify-items-start gap-1"><ProjectBadge slug={value.publishedTitle??value.currentTitle} badge={value.publishedBadge}/><span className="text-xs text-fg-secondary">Currently public</span></div>
     <div className="grid min-w-0 justify-items-start gap-1"><ProjectBadge slug={value.publishedTitle??value.currentTitle} badge={value.currentBadge}/><span className="text-xs text-fg-secondary">New public icon</span></div>
    </div>
-   <p className="text-xs text-fg-secondary">Only the icon changes. Your other approved public details stay the same.</p>
+   <p className="text-xs text-fg-secondary">Only the icon changes.</p>
    <PendingSubmitButton name="iconConsent" value="yes" pendingLabel="Updating public icon…" className={accountButtonClass+" justify-self-start"}>Publish icon only</PendingSubmitButton>
   </form>}
   {ready&&<>{changed&&!liveIdentity&&<h3 className="text-sm font-medium">Review updated details</h3>}
@@ -57,7 +58,7 @@ export function ProjectPublication({slug,value,scope}:{slug:string;value:Project
     </fieldset>
     {scope&&<ProjectPublicScopePicker key={value.revision} state={scope}/>}
     <p className="text-xs text-fg-secondary">{liveIdentity?"Saving these settings updates only the selected public progress, scope and approved work visibility.":"Submitting the reviewed details makes them public. Search engines and social platforms may retain copies after you make the page private."}</p>
-    {!liveIdentity&&!valid&&<p role="status" className="text-sm text-status-error">Use a title of up to 200 characters and About of up to 2,000 characters before publishing.</p>}
+    {!liveIdentity&&!valid&&<StatusLine error>Use a title of up to 200 characters and About of up to 2,000 characters before publishing.</StatusLine>}
     <PendingSubmitButton name="publicationConsent" value="yes" disabled={!liveIdentity&&!valid} pendingLabel={liveIdentity?"Saving public settings…":"Publishing reviewed details…"} className={accountButtonClass+" justify-self-start"}>{liveIdentity?"Save public settings":value.published?"Update public page":"Make public"}</PendingSubmitButton>
    </form>
   </>}

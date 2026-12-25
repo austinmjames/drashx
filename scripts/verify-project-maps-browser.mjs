@@ -119,7 +119,7 @@ try {
   const p=await c.newPage();p.setDefaultTimeout(20000);const errors=[];p.on('pageerror',e=>errors.push(e.message));
   await p.goto(base+'/projects/search-fixture/maps');await p.getByRole('heading',{name:'Project maps'}).waitFor();
   await p.getByRole('button',{name:'New map'}).click();await p.getByLabel('Map title').fill('Private map α');
-  await p.getByRole('searchbox',{name:'Find catalog place or Scripture reference'}).fill('Capernaum');await p.getByRole('button',{name:'Add all shown candidates'}).click();
+  await p.getByRole('searchbox',{name:'Find a place'}).fill('Capernaum');await p.getByRole('button',{name:'Add all shown candidates'}).click();
   assert(await p.getByRole('heading',{name:'Points (2)',exact:true}).count());
   await p.getByText('Add by coordinates',{exact:true}).click();await p.locator('details').filter({has:p.getByText('Add by coordinates',{exact:true})}).getByLabel('Label',{exact:true}).fill('My candidate');await p.getByLabel('Latitude',{exact:true}).fill('31.5');await p.getByLabel('Longitude',{exact:true}).fill('35.2');await p.getByRole('button',{name:'Add point',exact:true}).click();
   await p.getByRole('heading',{name:'Points (3)',exact:true}).waitFor();await p.getByRole('button',{name:'Undo edit'}).click();

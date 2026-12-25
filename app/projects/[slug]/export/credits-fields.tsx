@@ -1,5 +1,6 @@
 "use client";
 
+import { StatusLine } from "@/app/components/status-line";
 import { AddAction } from "@/app/components/action-button";
 
 import { CreditRoleAutocomplete } from "./credit-role-autocomplete";
@@ -52,7 +53,7 @@ export function ExportCreditsFields({ credits, onChange, catalog, canManage=true
       <p className="text-sm text-fg-secondary">{catalog?.enabled?"Contributors are included by default. Approved Credit names appear first, then permitted usernames. An unapproved name cannot print.":"Enter names and roles as you want them to appear in the PDF."}</p>
       {!canManage&&<p className="text-xs text-fg-secondary">Only the project owner can change contributor credit choices.</p>}
       {!!catalog?.unknownArticles&&<p role="status" className="text-xs text-fg-secondary">{catalog.unknownArticles} existing {catalog.unknownArticles===1?"article has":"articles have"} no reliable author record. Add manual credits if appropriate.</p>}
-      {!!catalog?.overflow&&<p role="alert" className="text-xs text-status-error">This project has more contributors than one export can list automatically. Review the listed contributors and add appropriate manual credits.</p>}
+      {!!catalog?.overflow&&<StatusLine error>This project has more contributors than one export can list. Add the missing credits by hand.</StatusLine>}
       {credits.length > 0 && <ol aria-label="Credits in print order" className="grid min-w-0 divide-y divide-border-subtle">
         {credits.map((credit, index) => (
           <li key={credit.contributorId??"manual-"+index} className="py-2">

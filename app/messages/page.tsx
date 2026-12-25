@@ -24,7 +24,7 @@ function Rows({ rows, label }: { rows: ConversationRow[]; label: string }) {
         <span className="flex min-w-0 items-center gap-2 text-sm font-semibold"><bdi className="truncate">{personLabel(row)}</bdi>{row.muted && <BellOff className="size-4 shrink-0 text-fg-secondary" aria-label="Muted" />}</span>
         <span dir="auto" className={`truncate text-sm ${row.unread ? "font-medium text-fg-primary" : "text-fg-secondary"}`}>{row.mine && "You: "}{row.preview}</span>
       </span>
-      <span className="grid shrink-0 justify-items-end gap-1 text-xs text-fg-secondary"><time dateTime={row.at}>{day.format(new Date(row.at))}</time>{row.unread ? <span className="size-2 rounded-full bg-md-primary" role="img" aria-label="Unread" /> : row.sent ? <span>Sent</span> : null}</span>
+      <span className="grid shrink-0 justify-items-end gap-1 text-xs text-fg-secondary"><time dateTime={row.at}>{day.format(new Date(row.at))}</time>{row.unread ? <span className="size-2 rounded-full bg-inverted" role="img" aria-label="Unread" /> : row.sent ? <span>Sent</span> : null}</span>
     </Link></li>)}</ul>;
 }
 async function Content() {

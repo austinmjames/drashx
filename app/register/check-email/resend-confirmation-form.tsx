@@ -1,5 +1,6 @@
 "use client";
 
+import { ButtonProgress } from "@/app/components/button-progress";
 import { Mail, ChevronDown } from "lucide-react";
 import { useActionState, useEffect, useState } from "react";
 import { resendConfirmation } from "@/app/actions/confirmation";
@@ -19,7 +20,7 @@ export function ResendConfirmationForm({next}:{next:string}) {
     return ()=>window.clearInterval(timer);
   },[deadline]);
   return <details className="group w-full">
-    <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-xl text-sm font-medium text-md-primary focus-visible:outline-2 focus-visible:outline-focus-ring">
+    <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-xl text-sm font-medium text-fg-primary focus-visible:outline-2 focus-visible:outline-focus-ring">
       <Mail aria-hidden="true" className="size-4"/> Didn’t receive the email?
       <ChevronDown aria-hidden="true" className="ml-auto size-4 group-open:rotate-180"/>
     </summary>
@@ -29,7 +30,7 @@ export function ResendConfirmationForm({next}:{next:string}) {
         <input className={accountControlClass} name="email" type="email" maxLength={254} required value={email} onChange={event=>setEmail(event.target.value)} autoComplete="email" autoCapitalize="none" autoCorrect="off" spellCheck={false}/>
       </label>
       {result==="requested" ? <div role="status" className="rounded-xl bg-md-surface-container p-3 text-sm leading-6 text-fg-secondary">If the address is awaiting confirmation, check your inbox, junk and any mail filters for the new message. Wait before trying again. Still missing? <a className="underline" href="mailto:support@drashx.com">Contact support</a>.</div>:result==="invalid"?<StatusNotice tone="warning">Enter a valid email address.</StatusNotice>:result==="unavailable"?<StatusNotice tone="warning">Confirmation requests are temporarily unavailable. Try again later.</StatusNotice>:null}
-      <button type="submit" disabled={pending||wait>0} aria-busy={pending||undefined} className={authenticationButtonClass}>{pending?"Requesting…":wait>0?`Try again in ${wait}s`:"Resend confirmation"}</button>
+      <button type="submit" disabled={pending||wait>0} aria-busy={pending||undefined} className={authenticationButtonClass}><ButtonProgress pending={pending}>{wait>0?`Try again in ${wait}s`:"Resend confirmation"}</ButtonProgress></button>
     </form>
   </details>;
 }

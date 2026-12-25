@@ -1,5 +1,6 @@
 "use client";
 
+import { ButtonProgress } from "@/app/components/button-progress";
 import { useState } from "react";
 import { useFormStatus } from "react-dom";
 import { Check } from "lucide-react";
@@ -13,10 +14,10 @@ function AcceptanceButton({ agreed }: { agreed: boolean }) {
     <button
       type="submit"
       disabled={!agreed || pending}
+      aria-busy={pending || undefined}
       className={`${accountButtonClass} disabled:cursor-not-allowed disabled:before:bg-md-surface-container disabled:hover:before:bg-md-surface-container disabled:text-foreground/60`}
     >
-      <Check aria-hidden="true" className="size-4" />
-      {pending ? "Saving acceptance…" : "Accept terms"}
+      <ButtonProgress pending={pending}><Check aria-hidden="true" className="size-4" />Accept terms</ButtonProgress>
     </button>
   );
 }

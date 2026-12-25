@@ -59,7 +59,7 @@ export function PublicVerseTranslation({ book, osis, project, alternatives, choi
   const fetched = useEditionTexts(book, osis.split(".")[1], edition?.language ? edition.slug : null);
   const waiting = fetched === "loading", failed = fetched === "failed";
   const alternate = !edition || waiting || failed ? undefined : fetched ? (Object.hasOwn(fetched, osis) ? fetched[osis] : undefined) : publicTranslationText(alternatives, selected);
-  const retry = edition && <button type="button" className="inline-flex min-h-11 items-center gap-1 rounded-full px-1 font-medium text-md-primary focus-visible:outline-2 focus-visible:outline-focus-ring" onClick={event => { event.stopPropagation(); retryEditionTexts(book, osis.split(".")[1], edition.slug); }}>Try again</button>;
+  const retry = edition && <button type="button" className="inline-flex min-h-11 items-center gap-1 rounded-full px-1 font-medium text-fg-primary focus-visible:outline-2 focus-visible:outline-focus-ring" onClick={event => { event.stopPropagation(); retryEditionTexts(book, osis.split(".")[1], edition.slug); }}>Try again</button>;
   if(project&&edition?.kind==="named-base")return <div className="grid min-w-0 gap-2 rounded-xl bg-md-surface-container p-2 md:grid-cols-2" data-translation-comparison role="group" aria-label="Named translation comparison">
     <div className="grid min-w-0 gap-1">
       <p className="text-xs font-medium text-fg-secondary wrap-anywhere" dir="auto">{edition.workingTitle} · {namedCell?.status==="edited"?"Edited":namedCell?.status==="unedited"?"Unedited — original shown":"Unavailable"}</p>

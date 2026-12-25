@@ -71,7 +71,7 @@ function Parallels({ passages, naming }: { passages: readonly Span[]; naming: Re
       return text && <div key={i} className="grid min-w-0 gap-1">
         <h3><Link href={spanHref(at, text.slug)} prefetch={false} className="inline-flex min-h-11 items-center font-medium underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-focus-ring">{spanLabel(at, readerBookName(naming, text.slug, text.title))}</Link></h3>
         <p className="leading-relaxed">{text.verses.map(verse => <span key={verse.id}><sup className="me-1 text-fg-secondary">{verse.label}</sup>{verse.english} </span>)}</p>
-        {text.more && <Link href={spanHref(at, text.slug)} prefetch={false} className="inline-flex min-h-11 items-center text-sm text-md-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-focus-ring">Read the rest</Link>}
+        {text.more && <Link href={spanHref(at, text.slug)} prefetch={false} className="inline-flex min-h-11 items-center text-sm text-fg-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-focus-ring">Read the rest</Link>}
       </div>;
     })}</article>)}
   </div>;

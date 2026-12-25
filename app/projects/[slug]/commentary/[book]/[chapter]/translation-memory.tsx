@@ -1,5 +1,6 @@
 "use client";
 
+import { StatusNotice } from "@/app/components/status-notice";
 import { useEffect, useState } from "react";
 import { actionButtonClass } from "@/app/components/action-button";
 import { readingLanguage, textDirection } from "@/lib/project-tools";
@@ -21,8 +22,7 @@ export function TranslationMemory({ project, verse, disabled, onUse }: { project
     return () => abort.abort();
   }, [project, verse, attempt]);
 
-  if (failed) return <p role="status" className="flex flex-wrap items-center gap-1 text-sm text-fg-secondary">Earlier wording could not be loaded.
-    <button type="button" className={actionButtonClass("quiet")} onClick={() => setAttempt(value => value + 1)}>Try again</button></p>;
+  if (failed) return <StatusNotice tone="error" retry={() => setAttempt(value => value + 1)}>Earlier wording could not be loaded.</StatusNotice>;
   if (!matches.length) return null;
   return <section aria-labelledby={`memory-${verse}`} className="grid min-w-0 gap-1">
     <h3 id={`memory-${verse}`} className="text-sm font-medium">Similar verses</h3>

@@ -1,5 +1,6 @@
 "use client";
 
+import { StatusLine } from "@/app/components/status-line";
 import { Check, Pencil, Undo2, X } from "lucide-react";
 import { useId, useLayoutEffect, useRef, useState } from "react";
 import { accountControlClass } from "@/app/components/account-fields";
@@ -7,7 +8,7 @@ import type { AccountNameResult, AccountNameSnapshot } from "@/lib/account-name"
 
 type SaveName = (expected:AccountNameSnapshot,value:string|null,undo?:boolean)=>Promise<AccountNameResult>;
 type Edit = {base:AccountNameSnapshot;draft:string;conflict?:AccountNameSnapshot};
-const small="inline-flex size-11 shrink-0 items-center justify-center rounded-full text-md-primary hover:bg-md-secondary-container focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring disabled:opacity-45";
+const small="inline-flex size-11 shrink-0 items-center justify-center rounded-full text-fg-primary hover:bg-md-secondary-container focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring disabled:opacity-45";
 export function InlineAccountName({initial,save}:{initial:AccountNameSnapshot;save:SaveName}){
  const id=useId();
  const [local,setLocal]=useState<{from:string|null;snapshot:AccountNameSnapshot}|null>(null);
@@ -74,7 +75,7 @@ export function InlineAccountName({initial,save}:{initial:AccountNameSnapshot;sa
       </div>
       {edit.conflict&&<div className="grid gap-1 rounded-xl bg-md-surface-container p-2 text-sm">
         <p>Current name: {edit.conflict.name??"Not set"}</p>
-        <button type="button" className="min-h-11 w-fit rounded-full px-3 text-md-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring" disabled={pending} onClick={()=>void commit(true,true)}>Apply my edit</button>
+        <button type="button" className="min-h-11 w-fit rounded-full px-3 text-fg-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring" disabled={pending} onClick={()=>void commit(true,true)}>Apply my edit</button>
       </div>}
     </div>:<div className="grid gap-1">
       <span className="text-sm font-medium">Full name</span>
@@ -83,7 +84,7 @@ export function InlineAccountName({initial,save}:{initial:AccountNameSnapshot;sa
         <button ref={pencil} type="button" aria-label="Edit full name" title="Edit full name" className={small} disabled={pending} onClick={start}><Pencil aria-hidden="true" className="size-4"/></button>
       </div>
     </div>}
-    {pending?<p role="status" className="text-sm text-fg-secondary">Saving…</p>:status&&<p id={id+"-status"} role={status.error?"alert":"status"} className={status.error?"text-sm text-fg-primary":"text-sm text-fg-secondary"}>{status.message}</p>}
-    {undo&&!editing&&<button type="button" className="inline-flex min-h-11 w-fit items-center gap-2 rounded-full px-3 text-sm font-medium text-md-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring disabled:opacity-45" disabled={pending} aria-busy={pending||undefined} onClick={()=>void restoreName()}><Undo2 className="size-4" aria-hidden="true"/>Undo<span className="sr-only"> full name change</span></button>}
+    {pending?<StatusLine>Saving…</StatusLine>:status&&<StatusLine error={status.error} id={id+"-status"}>{status.message}</StatusLine>}
+    {undo&&!editing&&<button type="button" className="inline-flex min-h-11 w-fit items-center gap-2 rounded-full px-3 text-sm font-medium text-fg-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring disabled:opacity-45" disabled={pending} aria-busy={pending||undefined} onClick={()=>void restoreName()}><Undo2 className="size-4" aria-hidden="true"/>Undo<span className="sr-only"> full name change</span></button>}
  </div>;
 }

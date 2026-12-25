@@ -3,7 +3,7 @@ import { IconAction } from "@/app/components/icon-action";
 import { CreditRoleAutocomplete } from "@/app/projects/[slug]/export/credit-role-autocomplete";
 import { creditRoleSuggestions } from "@/lib/export-credits";
 export const creditEditSummary="flex min-h-11 cursor-pointer list-none items-center gap-2 text-start focus-visible:outline-2 focus-visible:outline-focus-ring [&::-webkit-details-marker]:hidden";
-export const creditCompactButton="inline-flex min-h-11 items-center justify-center gap-1 rounded-full px-3 text-sm font-medium text-md-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring";
+export const creditCompactButton="inline-flex min-h-11 items-center justify-center gap-1 rounded-full px-3 text-sm font-medium text-fg-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring";
 export function CreditSave({label="Save",pendingLabel="Saving…"}:{label?:string;pendingLabel?:string}){
  return <div className="justify-self-end"><IconAction action="save" label={label} pendingLabel={pendingLabel}/></div>;
 }

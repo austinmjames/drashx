@@ -731,9 +731,14 @@ body:not(:has(:is(header[data-workspace-route="true"],.dx-project-layout:not([hi
 }
 
 /* Actual route selection remains committed while the shared route-feedback
-   status acknowledges an in-flight destination. Press feedback is local. */
-.route-pending-link:active { background: var(--md-sys-color-secondary-container); }
-.route-pending-link[aria-busy="true"] { background: var(--md-sys-color-surface-high); cursor: progress; }
+   status acknowledges an in-flight destination. Press feedback is local, and
+   it fills the visible pill: a link that draws one with ::before has a larger,
+   invisible hit area around it. */
+.route-pending-link:not([class*="before:"]):active,
+.route-pending-link[class*="before:"]:active::before { background: var(--md-sys-color-secondary-container); }
+.route-pending-link:not([class*="before:"])[aria-busy="true"],
+.route-pending-link[class*="before:"][aria-busy="true"]::before { background: var(--md-sys-color-surface-high); }
+.route-pending-link[aria-busy="true"] { cursor: progress; }
 
 /* Shared named preset avatar palette. */
 .dx-profile-avatar { background: var(--avatar-fill); color: var(--avatar-ink); }
