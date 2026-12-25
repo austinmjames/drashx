@@ -4,6 +4,13 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## December 25, 2026
 
+### Public page headers, awaiting review
+Branch `claude/public-headers`, from main. **Run migration `20261225210000_public_headers.sql` first**; without it the pages work, but show no joined date and no project Edit.
+
+- Public people and project pages share one flat header: picture, name, username, a line of facts, and actions. The profile no longer sits in a large tile.
+- People show when they joined, as a date only and only while their profile is public.
+- Edit shows only to the person, or to a project's owner and administrators, just before Follow. (#668)
+
 ### Avatar refresh, awaiting review
 Branch `claude/avatar-refresh`, from main. **Run migration `20261225190000_avatar_second_colors.sql` first**; it only widens what counts as a valid avatar and changes no saved one.
 

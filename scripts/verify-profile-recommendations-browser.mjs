@@ -21,7 +21,7 @@ const legal=[{slug:"privacy",version:notice.version,published_at:notice.publishe
 const profile={public_name:"Fixture Author",handle:"fixture-author",bio:"Public biography",status:"",image_data:null,author_url:"",organization_name:"",organization_url:"",religion:"",denomination:"",project_titles:[],interests:["history","peshat","interfaith","textual-criticism","ethics"],primary_language:""};
 const person={handle:"fixture-person",public_name:"Recommended Person"};
 const project={public_id:publicId,title:"Recommended Project"};
-let following=false,projectFollowing=false,blocked=false,blockWrites=0,enabled=true;
+let following=false,projectFollowing=false,blocked=false,blockWrites=0,enabled=true,ownPage=false;
 const fixture=createServer(async(req,res)=>{
  const path=new URL(req.url,"http://localhost");let id;
  try{id=JSON.parse(Buffer.from(req.headers.authorization.split(".")[1],"base64url")).sub;}catch{}
@@ -33,8 +33,9 @@ const fixture=createServer(async(req,res)=>{
    case "legal_documents":return send(legal);
    case "legal_acceptances":return send(requiredDocuments().map(d=>({slug:d.slug,version:d.slug==="privacy"?notice.version:d.version})));
    case "profiles":return send(signed?[{id:actor,full_name:"Fixture Reader",details_prompted_at:"2026-01-01"}]:[]);
-   case "my_username_status":return send(signed?{handle:"fixture-reader",has_claimed:true}:null);
+   case "my_username_status":return send(signed?{handle:ownPage?profile.handle:"fixture-reader",has_claimed:true}:null);
    case "read_public_profile":return send(profile);
+   case "public_profile_joined":return send("2026-03-04");
    case "read_public_profile_portfolio":return send(null);
    case "profile_follow_state":return send(signed?{following:false,mutual:false,can_follow:true}:null);
    case "profile_block_state":return send(signed?blocked:null);
@@ -47,7 +48,7 @@ const fixture=createServer(async(req,res)=>{
    default:return send([]);
  }
 });
-fixture.listen(0,"127.0.0.1");await once(fixture,"listening");
+fixture.listen(Number(process.env.DRASHX_FIXTURE_API_PORT)||0,"127.0.0.1");await once(fixture,"listening");
 const port=Number(process.env.DRASHX_TEST_PORT||4698),base="http://127.0.0.1:"+port;
 let server,browser;
 try {
@@ -65,6 +66,10 @@ try {
    const main=p.getByRole("main"),aside=main.getByRole("complementary",{name:"Recommendations"});
    const profileCard=main.getByRole("article",{name:"Public profile"});
    await aside.getByText("Recommended Person").waitFor();await profileCard.waitFor();
+   const header=main.getByRole("banner",{name:"Public profile header"}).or(main.locator('header[aria-label="Public profile header"]')).first();
+   assert.equal(await header.getByRole("heading",{level:1,name:"Fixture Author",exact:true}).count(),1);await header.getByText("@fixture-author",{exact:true}).waitFor();
+   await header.getByText("Mar 4, 2026",{exact:true}).waitFor();assert.equal(await main.getByRole("link",{name:"Edit profile"}).count(),0,"Only the person sees Edit");
+   assert.equal(await profileCard.evaluate(el=>getComputedStyle(el).backgroundColor),"rgba(0, 0, 0, 0)","The page has no enclosing tile");
    const pills=profileCard.locator('[data-info-pill="interest"]');
    assert.equal(await pills.count(),5);
    for (const pill of await pills.all()) {
@@ -90,6 +95,7 @@ try {
    const more=main.getByRole("button",{name:"More profile actions",exact:true});await more.waitFor();
    if(signed)await main.getByRole("button",{name:"Follow @fixture-author",exact:true}).waitFor();else {const guest=main.getByRole("link",{name:"Sign in to follow @fixture-author",exact:true});await guest.waitFor();assert.equal(await guest.getAttribute("href"),"/login?next=%2Fpeople%2Ffixture-author");assert((await guest.boundingBox()).height>=44);}
    await p.waitForFunction(()=>document.fonts.status==="loaded");await p.waitForTimeout(150);
+   if(process.env.SHOTS)await p.screenshot({path:process.env.SHOTS+"/person-"+width+"-"+(signed?"member":"guest")+".png"});
    const a=await aside.boundingBox(),b=await profileCard.boundingBox();
    assert(width>=1024?a.x>=b.x+b.width-1:a.y>=b.y+b.height-1,"Responsive sidebar placement");
    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),"Horizontal overflow");
@@ -117,7 +123,15 @@ try {
    await c.close();console.log("PASS",width,signed?"authenticated":"guest");
   }
  }
- enabled=false;
+ ownPage=true;
+ for(const width of [320,1280]){
+  const c=await browser.newContext({viewport:{width,height:850},colorScheme:width===320?"dark":"light"});await c.addCookies([{name:"sb-127-auth-token",value:session,url:base}]);
+  const p=await c.newPage();await p.goto(base+"/people/fixture-author");const edit=p.getByRole("link",{name:"Edit profile",exact:true});await edit.waitFor();
+  assert.equal(await edit.getAttribute("href"),"/profile");assert((await edit.boundingBox()).height>=44);
+  assert.equal(await p.getByRole("main").getByRole("button",{name:/^(Follow @fixture-author|More profile actions)$/}).count(),0,"No following yourself");
+  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));if(process.env.SHOTS)await p.screenshot({path:process.env.SHOTS+"/own-"+width+".png"});await c.close();console.log("PASS",width,"own profile");
+ }
+ ownPage=false;enabled=false;
  const c=await browser.newContext(),p=await c.newPage();await p.goto(base+"/people/fixture-author");await p.getByRole("article",{name:"Public profile"}).waitFor();assert.equal(await p.getByRole("complementary",{name:"Recommendations"}).count(),0);await c.close();
  console.log("PASS gate-off compatibility");
 }finally{await browser?.close();if(server&&server.exitCode===null){server.kill();await once(server,"exit").catch(()=>{});}fixture.closeAllConnections();fixture.close();}
