@@ -58,7 +58,7 @@ Check for dynamic use before deleting.
 | --- | --- | --- | --- |
 | `account-fields.tsx` | `accountControlClass`, `accountButtonClass`, `accountSecondaryButtonClass`, `authenticationButtonClass`, `ProfileInitials` | 84 | every page |
 | `account-prefs-sync.tsx` | `AccountPrefsSync` | 1 | every page |
-| `action-button.tsx` | `actionButtonClass`, `AddAction`, `AddActionLink` | 70 | every page |
+| `action-button.tsx` | `actionButtonClass`, `AddAction`, `AddActionLink` | 71 | every page |
 | `action-confirmation.tsx` | `useActionConfirmation` | 25 | every page |
 | `action-toast.tsx` | `captureToastReturnFocus`, `findDialogFocusFallback`, `resolveToastDurationMs`, `getActionToastSnapshot`, `getActionToastHoldState`, `dismissActionToast`, `dismissActionToastFromEscape`, `pauseActionToastTimer`, `resumeActionToastTimer`, `setActionToastHovered`, `setActionToastFocused`, `triggerActionToastAction`, `showActionToast`, `ActionToastViewport`, `RedirectSuccessToast`, `RedirectErrorToast` | 43 | every page |
 | `analytics-preferences.tsx` | `AnalyticsConsent`, `AnalyticsPreferences` | 3 | every page |
@@ -71,9 +71,9 @@ Check for dynamic use before deleting.
 | `daily-verse-share.tsx` | `DailyVerseShare` | 1 | `/browse/verse-of-the-day`, `/browse/verse-of-the-day/[date]` |
 | `dialog-surface.ts` | `dialogSurfaceClass`, `sheetSurfaceClass`, `anchoredSurfaceClass` | 16 | every page |
 | `dx-monogram.tsx` | `DX_PATH`, `DxMonogram` | 6 | every page |
-| `edition-texts.ts` | `retryEditionTexts`, `useEditionTexts` | 1 | every page |
+| `edition-texts.ts` | `retryEditionTexts`, `useEditionTexts` | 2 | every page |
 | `footnote-text.tsx` | `FootnoteText` | 6 | `/projects/[slug]/articles`, `/projects/[slug]/articles/import`, `/projects/[slug]/commentary/[book]/[chapter]` and 6 more |
-| `form-field.tsx` | `inputClass`, `fieldClass`, `Field` | 15 | `/messages/[id]`, `/messages/new`, `/projects/[slug]/articles/import` and 10 more |
+| `form-field.tsx` | `inputClass`, `fieldClass`, `Field` | 16 | `/messages/[id]`, `/messages/new`, `/projects/[slug]/articles/import` and 11 more |
 | `gemini-avatar-art.tsx` | `geminiAvatarConfig`, `GeminiAvatarArt`, `GeminiAvatarOptionArt` | 2 | every page |
 | `global-navigation-client.tsx` | `showGlobalNavigation`, `GlobalNavigationPlaceholder`, `GlobalNavigationClient` | 2 | every page |
 | `global-navigation.tsx` | `GlobalNavigation` | 1 | every page |
@@ -103,8 +103,8 @@ Check for dynamic use before deleting.
 | `neutral-pill.ts` | `neutralControlSurfaceClass`, `neutralPillSurfaceClass`, `infoPillClass` | 15 | every page |
 | `not-configured.tsx` | `NotConfigured` | 11 | `/`, `/account/details`, `/invite/[token]` and 7 more |
 | `outline-editor.tsx` | `OutlineEditor` | 1 | `/projects/[slug]/tools/[tool]` |
-| `page-back-link.tsx` | `pageBackControlClass`, `pageBackTitleRowClass`, `pageTitleRowClass`, `PageBackChevron`, `PageBackLink` | 12 | `/account/details`, `/admin`, `/browse/[[...path]]` and 61 more |
-| `page-header.tsx` | `pageTitleClass`, `PageHeader` | 58 | `/account/details`, `/admin`, `/browse/[[...path]]` and 59 more |
+| `page-back-link.tsx` | `pageBackControlClass`, `pageBackTitleRowClass`, `pageTitleRowClass`, `PageBackChevron`, `PageBackLink` | 12 | `/account/details`, `/admin`, `/browse/[[...path]]` and 62 more |
+| `page-header.tsx` | `pageTitleClass`, `PageHeader` | 60 | `/account/details`, `/admin`, `/browse/[[...path]]` and 60 more |
 | `page-loading.tsx` | `PageLoading` | 15 | `/admin`, `/messages`, `/messages/[id]` and 12 more |
 | `page-scrollbar.tsx` | `PageScrollbar` | 1 | every page |
 | `pending-indicator.tsx` | `PendingIndicator` | 2 | every page |
@@ -133,7 +133,7 @@ Check for dynamic use before deleting.
 | `public-work-list.tsx` | `PublicWorkList` | 1 | `/published-projects/[publicId]` |
 | `public-work-reading.tsx` | `WorkReading` | 4 | `/projects/[slug]/link-share/[kind]/[sourceId]`, `/projects/[slug]/publication/[kind]/[sourceId]`, `/published-works/[publicId]`, `/shared-works/[publicId]` |
 | `published-work-share.tsx` | `PublishedWorkShareDialog`, `PublishedWorkShareButton` | 6 | `/projects/[slug]/commentary/[book]/[chapter]`, `/projects/[slug]/commentary/[book]/[chapter]/introductions/[article]`, `/projects/[slug]/link-share/[kind]/[sourceId]` and 4 more |
-| `quran-section-reader.tsx` | `QuranSourceLine`, `QuranAttribution`, `QuranAyahList` | 2 | `/projects/[slug]/commentary/[book]/[chapter]`, `/read/[book]/[chapter]`, `/read/sections/[work]/[[...segments]]` |
+| `quran-section-reader.tsx` | `QuranSourceLine`, `QuranAttribution`, `QuranAyahList` | 3 | `/projects/[slug]/commentary/[book]/[chapter]`, `/read/[book]/[chapter]`, `/read/sections/[work]/[[...segments]]`, `/research/panels` |
 | `reader-browser.tsx` | `browserChoice`, `ReaderBrowser` | 2 | every page |
 | `reader-display-options.ts` | `useChapterDisplayOptions`, `chapterDisplayOptions`, `registerChapterDisplayOptions`, `useSectionDisplayOptions`, `registerSectionDisplayOptions` | 3 | every page |
 | `reader-options.tsx` | `ReaderHeaderOptions`, `ReaderPaneOptions` | 2 | every page |
@@ -151,7 +151,7 @@ Check for dynamic use before deleting.
 | `scripture-search-dialog.tsx` | `ScriptureSearchDialog` | 1 | every page |
 | `section-display-registration.tsx` | `SectionDisplayRegistration` | 2 | `/projects/[slug]/sections/[work]/[[...segments]]`, `/read/sections/[work]/[[...segments]]` |
 | `section-export-button.tsx` | `SectionExportButton` | 2 | `/projects/[slug]/export`, `/projects/[slug]/sections/[work]/[[...segments]]` |
-| `select-menu.tsx` | `SelectMenu`, `FormSelectMenu` | 30 | every page |
+| `select-menu.tsx` | `SelectMenu`, `FormSelectMenu` | 31 | every page |
 | `semantic-icons.ts` | `semanticIcons`, `projectDestinationIcons` | 10 | every page |
 | `sidebar-edge-toggle.tsx` | `SidebarEdgeToggle` | 2 | every page |
 | `site-footer.tsx` | `SiteFooter` | 1 | every page |
@@ -159,17 +159,17 @@ Check for dynamic use before deleting.
 | `site-header-placeholder.tsx` | `SiteHeaderPlaceholder` | 1 | every page |
 | `site-header-size.tsx` | `SiteHeaderSize` | 1 | every page |
 | `site-header.tsx` | `SiteHeader` | 1 | every page |
-| `skeleton.tsx` | `Skeleton` | 57 | every page |
+| `skeleton.tsx` | `Skeleton` | 59 | every page |
 | `skip-to-main.tsx` | `SkipToMain` | 1 | every page |
 | `social-auth-options.tsx` | `SocialAuthOptions` | 2 | `/login`, `/register` |
-| `status-notice.tsx` | `StatusNotice` | 77 | every page |
+| `status-notice.tsx` | `StatusNotice` | 78 | every page |
 | `sticky-chapter-header.tsx` | `StickyChapterHeader` | 1 | `/projects/[slug]/commentary/[book]/[chapter]`, `/read/[book]/[chapter]` |
 | `studio-project-title.tsx` | `StudioProjectTitle`, `StudioProjectSwitcher` | 2 | `/projects/[slug]/commentary/[book]/[chapter]`, `/read/[book]/[chapter]` |
-| `switch.tsx` | `SwitchTrack`, `Switch` | 7 | every page |
+| `switch.tsx` | `SwitchTrack`, `Switch` | 8 | every page |
 | `use-carousel-edges.ts` | `useCarouselEdges` | 2 | `/profile`, `/projects/[slug]`, `/register` |
 | `use-interlinear.ts` | `useInterlinear`, `setInterlinear` | 2 | every page |
 | `use-overlay-scroll.ts` | `bindOverlayScroll`, `useOverlayScroll` | 6 | every page |
-| `use-reader-prefs.ts` | `useReaderPrefs` | 4 | every page |
+| `use-reader-prefs.ts` | `useReaderPrefs` | 5 | every page |
 | `word-study-tabs.tsx` | `WordStudyTabs` | 1 | `/projects/[slug]/commentary/[book]/[chapter]`, `/read/[book]/[chapter]` |
 | `word-study.tsx` | `WordStudy`, `OriginalWords` | 1 | `/projects/[slug]/commentary/[book]/[chapter]`, `/read/[book]/[chapter]` |
 | `workspace-footer.tsx` | `WorkspaceFooter` | 1 | every page |

@@ -62,6 +62,8 @@ const nextConfig: NextConfig = {
     "/projects/\\[slug\\]/research-publication/\\[kind\\]/\\[id\\]": ["./data/research/entities.json.gz","./data/research/map-land.json"],
     "/research/hadith/\\[\\[...id\\]\\]": ["./data/hadeethenc/*.json.gz"],
     "/browse/\\[\\[...path\\]\\]": ["./data/hadeethenc/catalog.json.gz"],
+    "/api/research/panels": ["./data/research/related/*.json.gz", "./data/texts/**/*"],
+    "/research/panels": ["./data/texts/catalog.json"],
     "/research/passages": ["./data/research/related/*.json.gz", "./data/texts/**/*"],
     "/research/topics": ["./data/research/related/topics.json.gz"],
     "/research/topics/\\[id\\]": ["./data/research/related/topics.json.gz", "./data/texts/**/*"],

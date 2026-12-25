@@ -58,3 +58,12 @@ export function searchTopics(query: string): Topic[] {
     return rank < 0 ? [] : [{ topic, rank }];
   }).sort((a, b) => a.rank - b.rank).map(item => item.topic);
 }
+
+/** For each verse of a chapter, its closest listed match in another book, as `chapter.verse`. */
+export function chapterLinks(from: { osis: string; chapter: number; verses: readonly number[] }, to: string): Record<string, string> {
+  return Object.fromEntries(from.verses.flatMap(verse => {
+    const { parallels, quotations, references } = relatedPassages({ osis: from.osis, chapter: from.chapter, verse, endChapter: from.chapter, endVerse: verse });
+    const match = [...parallels, ...quotations, ...references].find(item => item.osis === to);
+    return match ? [[verse, `${match.chapter}.${match.verse}`]] : [];
+  }));
+}

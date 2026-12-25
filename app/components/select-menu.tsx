@@ -9,8 +9,8 @@ const control="flex min-h-11 min-w-0 max-w-full items-center gap-1.5 rounded-lg 
 
 /** Select-only combobox: keyboard focus remains on the trigger; active option
  * is announced via aria-activedescendant. Native select for forced colors. */
-export function SelectMenu<T extends string>({label,descriptionId,value,options,onChange,icon,disabled=false,fullWidth=false,name,placeholder}:{
-  label:string;descriptionId?:string;value:T;options:readonly Option<T>[];onChange:(value:T)=>void;icon?:ReactNode;disabled?:boolean;fullWidth?:boolean;name?:string;placeholder?:string;
+export function SelectMenu<T extends string>({label,descriptionId,value,options,onChange,icon,disabled=false,fullWidth=false,oneLine=false,name,placeholder}:{
+  label:string;descriptionId?:string;value:T;options:readonly Option<T>[];onChange:(value:T)=>void;icon?:ReactNode;disabled?:boolean;fullWidth?:boolean;/** Shorten a long choice on the closed control; the open list shows it whole. */oneLine?:boolean;name?:string;placeholder?:string;
 }){
   const id=useId(), trigger=useRef<HTMLButtonElement>(null), menu=useRef<HTMLDivElement>(null);
   const [open,setOpen]=useState(false);
@@ -112,7 +112,7 @@ export function SelectMenu<T extends string>({label,descriptionId,value,options,
       aria-haspopup="listbox" aria-expanded={open} aria-controls={`${id}-list`} aria-activedescendant={open&&options.length?optionId(current):undefined}
       disabled={disabled||!options.length} className={`${control} ${fullWidth?"w-full bg-surface":"bg-canvas"} forced-colors:hidden`}
       onClick={()=>open?close():show()} onKeyDown={key}>
-      {icon}<span className="min-w-0 flex-1 break-words">{options[selected]?.label??placeholder??"Choose"}</span>
+      {icon}<span className={`min-w-0 flex-1 ${oneLine?"truncate":"break-words"}`}>{options[selected]?.label??placeholder??"Choose"}</span>
       <ChevronDown aria-hidden="true" className={`size-4 shrink-0 ${open?"rotate-180":""}`}/>
     </button>
     <span id={valueDescription} className="sr-only">Current selection: {options[selected]?.label??placeholder??"None"}</span>

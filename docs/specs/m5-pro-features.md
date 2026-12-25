@@ -136,3 +136,13 @@ The verse translation editor lists up to three edited translations from the same
 - **Speed:** about 20 ms for a project with all 31,166 Tanakh and New Testament verses edited, on a local database.
 
 Checked by `scripts/verify-translation-memory.ts` and `supabase/tests/translation_matches.sql`.
+
+## GitHub #176 — Two passages
+
+`/research/panels` shows two public chapters, side by side from 768px and one above the other on a phone. Each panel scrolls on its own.
+
+- **Move together (on by default):** in the same book, scrolling or changing chapter in either panel moves the other to the same verse. In different books, verse numbers with a match in the other book are underlined, and pressing one opens that match. Matches are the lists behind Related passages (#173): Gospel parallels, then quotations, then cross-references. Scrolling never jumps between books.
+- **Text:** original, English, both, or another edition available for that chapter.
+- **Address:** holds both passages, both texts and whether they move together. No account, project text or saved data is used, and there is no migration.
+
+Rules are in `lib/research-panels.ts`, checked by `scripts/verify-research-panels.ts`.
