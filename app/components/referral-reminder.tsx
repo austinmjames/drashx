@@ -10,7 +10,7 @@ import {accountSecondaryButtonClass,accountControlClass} from "./account-fields"
 type Claim={claim:string;code:string};
 export function ReferralReminder({enabled,landing,onCode}:{enabled:boolean;landing:ReferralReminderLanding;onCode?:(code:string)=>void}){
  const pathname=usePathname(),id=useId();
- const anchor=useRef<HTMLSpanElement>(null),dialog=useRef<HTMLDialogElement>(null),dismissButton=useRef<HTMLButtonElement>(null),priorFocus=useRef<HTMLElement|null>(null);
+ const anchor=useRef<HTMLSpanElement>(null),dialog=useRef<HTMLDialogElement>(null),heading=useRef<HTMLHeadingElement>(null),priorFocus=useRef<HTMLElement|null>(null);
  const attempted=useRef(false),latestPath=useRef(pathname),lastActivity=useRef(0),activeClaim=useRef<Claim|null>(null);
  const [prompt,setPrompt]=useState<Claim|null>(null),[copied,setCopied]=useState(false),[manual,setManual]=useState("");
  // Keep the current route in a ref for promises in flight during navigation;
@@ -49,7 +49,7 @@ export function ReferralReminder({enabled,landing,onCode}:{enabled:boolean;landi
  },[enabled,pathname,landing,onCode]);
  useEffect(()=>{
   if(!prompt||!dialog.current||!referralReminderPath(pathname,landing))return;
-  try{if(!dialog.current.open)dialog.current.showModal();dismissButton.current?.focus({preventScroll:true});}
+  try{if(!dialog.current.open)dialog.current.showModal();heading.current?.focus({preventScroll:true});}
   catch{void dismissReferralPrompt(prompt.claim).catch(()=>{});}
  },[prompt,pathname,landing]);
 
@@ -67,12 +67,12 @@ export function ReferralReminder({enabled,landing,onCode}:{enabled:boolean;landi
  }
  return <><span ref={anchor} data-referral-reminder-anchor="" aria-hidden="true" className="hidden"/>{enabled&&prompt&&referralReminderPath(pathname,landing)&&<dialog ref={dialog} aria-labelledby={id+"-title"} aria-describedby={id+"-description"} className={dialogSurfaceClass+" fixed inset-0 m-auto max-h-[85dvh] w-[calc(100%-2rem)] max-w-md overflow-auto p-4 sm:p-5"} onCancel={event=>{event.preventDefault();dismiss();}}>
   <Gift size={24} className="text-fg-secondary" aria-hidden="true"/>
-  <h2 id={id+"-title"} className="mt-2 text-xl font-semibold">Refer a friend and get a month of Pro free!</h2>
+  <h2 ref={heading} id={id+"-title"} tabIndex={-1} className="mt-2 text-xl font-semibold outline-none">Refer a friend and get a month of Pro free!</h2>
   <p id={id+"-description"} className="mt-2 text-sm text-fg-secondary">A free month of Pro for each friend who uses your code and subscribes.</p>
   {copied&&<p role="status" className="mt-2 text-sm text-fg-secondary">Referral link copied.</p>}
   {manual&&<label className="mt-2 grid gap-1 text-sm">Referral link<input readOnly value={manual} className={accountControlClass} onFocus={e=>e.currentTarget.select()}/></label>}
   <div className="mt-4 flex flex-wrap justify-end gap-2">
-   <button ref={dismissButton} type="button" className={accountSecondaryButtonClass} onClick={dismiss}>Not now</button>
+   <button type="button" className={accountSecondaryButtonClass} onClick={dismiss}>Not now</button>
    <button type="button" className={accountSecondaryButtonClass} onClick={()=>void copy()}><Copy size={16} aria-hidden="true"/> Copy referral link</button>
   </div>
  </dialog>}</>;
