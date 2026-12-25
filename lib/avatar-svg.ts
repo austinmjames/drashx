@@ -83,8 +83,10 @@ export function avatarSvg(avatar: Avatar, view: AvatarView = "all"): string {
   const head = deep ? part(`head--${rig}`).replace(/opacity="0\.(?:12|08)"/gu, 'opacity="0.04"').replace('opacity="0.16"', 'opacity="0.1"') : part(`head--${rig}`);
 
   // Lipstick goes under an open mouth and takes the place of a drawn line. A kiss is all lips already.
-  const mouth = mouthParts[avatar.mouth], painted = avatar.lipColor !== "natural" && avatar.mouth !== "kiss";
-  const drawnMouth = `${painted ? part(`lips--unisex--${mouth}`) : ""}${painted && ["gentle", "calm", "straight", "smirk"].includes(avatar.mouth) ? part(`mouth--unisex--${mouth}`).replace(/stroke-width="2\.\d"/gu, 'stroke-width="1.3"') : part(`mouth--unisex--${mouth}`)}`;
+  // A cigar is held in an open mouth.
+  const held = extra === "cigar" && !["smile", "grin", "big-laugh"].includes(avatar.mouth);
+  const mouth = held ? "clench" : mouthParts[avatar.mouth], painted = avatar.lipColor !== "natural" && mouth !== "kissy-lips";
+  const drawnMouth = `${painted ? part(`lips--unisex--${mouth}`) : ""}${painted && !held && ["gentle", "calm", "straight", "smirk"].includes(avatar.mouth) ? part(`mouth--unisex--${mouth}`).replace(/stroke-width="2\.\d"/gu, 'stroke-width="1.3"') : part(`mouth--unisex--${mouth}`)}`;
 
   let defs = art.defs;
   const shade = mix(skin, "#5a2a1a", .2), shadow = mix(skin, "#3a1a10", .42), light = lighter(skin, deep ? .14 : .35);
