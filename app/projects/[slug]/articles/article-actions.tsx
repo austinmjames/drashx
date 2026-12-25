@@ -1,4 +1,5 @@
 "use client";
+import { ButtonProgress } from "@/app/components/button-progress";
 import { ArrowDown, ArrowUp, Trash2 } from "lucide-react";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { accountSecondaryButtonClass } from "@/app/components/account-fields";
@@ -44,9 +45,9 @@ export function ArticleActions({slug,id,canUp,canDown}:{slug:string;id:number;ca
   </div>{confirm&&<ModalDialog title="Delete article?" description="This deletes the article and its private notes." onClose={()=>{if(!pending&&!running.current)close();}} busy={pending} initialFocus={cancel}
     footer={<>
       <button ref={cancel} type="button" className={accountSecondaryButtonClass+" disabled:opacity-45"} disabled={pending} onClick={()=>close()}>Cancel</button>
-      <button ref={confirmButton} type="button" className={accountSecondaryButtonClass+" text-status-error disabled:opacity-45 disabled:cursor-wait"} disabled={pending} aria-busy={active==="delete"||undefined} onClick={()=>act("delete")}>{active==="delete"?"Deleting…":"Delete article"}</button>
+      <button ref={confirmButton} type="button" className={accountSecondaryButtonClass+" text-status-error disabled:opacity-45 disabled:cursor-wait"} disabled={pending} aria-busy={active==="delete"||undefined} onClick={()=>act("delete")}><ButtonProgress pending={active==="delete"}>Delete article</ButtonProgress></button>
     </>}>
-    {active==="delete"&&<p role="status" className="mt-2 text-sm text-fg-secondary">Deleting article…</p>}
+    {active==="delete"&&<p role="status" className="sr-only">Deleting article…</p>}
     {error&&<StatusNotice tone="error">{error}</StatusNotice>}
   </ModalDialog>}{!confirm&&error&&<StatusNotice tone="error">{error}</StatusNotice>}</div>;
 }

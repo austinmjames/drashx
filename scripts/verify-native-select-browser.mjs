@@ -304,7 +304,7 @@ try{
     let options;
     await p.route("**/export/pdf",async r=>{options=r.request().postDataJSON().options;await r.fulfill({status:200,contentType:"application/json",body:JSON.stringify({pageCount:1})});});
     await p.getByRole("button",{name:"Build preview",exact:true}).click();
-    await p.waitForFunction(()=>!document.querySelector('button:disabled')?.textContent?.includes("Building preview"));
+    await p.waitForFunction(()=>!document.querySelector('button[aria-busy=true]'));
     assert.deepEqual(options.excludedArticles,["article:19"]);
     await selected.getByRole("button",{name:"Clear all"}).click();await p.getByRole("dialog",{name:"Leave this article out?"}).getByRole("button",{name:"Leave out"}).click();
     assert.equal(await picker.locator("li").count(),2);assert.equal(await selected.locator("li").count(),0);

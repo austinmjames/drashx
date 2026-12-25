@@ -1,5 +1,6 @@
 "use client";
 
+import { ButtonProgress } from "@/app/components/button-progress";
 import Link from "next/link";
 import { BookOpen, Info, Languages, ListTree } from "lucide-react";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
@@ -135,9 +136,9 @@ function WordReferences({ osis, position, project, naming = "neutral", numbering
 
         </>
       )}
-      {page?.next != null && !failed && <button type="button" disabled={loading} onClick={more}
+      {page?.next != null && !failed && <button type="button" disabled={loading} aria-busy={loading || undefined} onClick={more}
             className="min-h-11 w-fit rounded-full px-3 font-semibold text-md-primary focus-visible:outline-2 focus-visible:outline-focus-ring">
-            {loading ? "Loading references…" : "Load more references"}
+            <ButtonProgress pending={loading}>Load more references</ButtonProgress>
           </button>}
       {loading && !page ? <p role="status" className="text-fg-secondary">Loading references…</p> : null}
       {failed ? <StatusNotice tone="error" retrying={loading} retry={() => {

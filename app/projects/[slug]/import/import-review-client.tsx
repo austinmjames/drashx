@@ -1,4 +1,5 @@
 "use client";
+import { ButtonProgress } from "@/app/components/button-progress";
 import { segmentClass, segmentTrackClass } from "@/app/components/segment-class";
 import { useEffect,useRef,useState,type FormEvent } from "react";
 import { Check, ChevronLeft, ChevronRight, Download, FileText, Languages, Undo2, Upload } from "lucide-react";
@@ -110,13 +111,13 @@ export function ImportReviewClient({pro,slug,projectTitle,allowed,defaultNumberi
    {checkNumbering&&<StatusNotice tone="warning">Most English Bible files use Standard English Bible numbering, which differs from Hebrew numbering in this book. Check File numbering, or verses can land in the wrong place.</StatusNotice>}
    {scripture&&scripture.notes.length>0&&<StatusNotice tone="warning"><ul className="grid gap-1">{scripture.notes.map(note=><li key={note}>{note}</li>)}</ul></StatusNotice>}
    {!scripture&&<p className="text-xs text-fg-secondary">UTF-8 CSV · up to 2 MiB and 10,000 rows · plain text. Remove template example rows before uploading.</p>}
-   <div className="flex flex-wrap gap-2"><button type="submit" disabled={!file||busy} className={`${accountButtonClass} disabled:opacity-50`}><Upload aria-hidden="true" className="size-4"/>{pending?"Reviewing file…":"Review file"}</button>{pending&&<button type="button" onClick={()=>change(()=>{})} className={accountSecondaryButtonClass}>Cancel</button>}</div>
-   {pending&&<p role="status" className="text-sm text-fg-secondary">Checking the verse mapping and existing writing. Nothing is being imported.</p>}
+   <div className="flex flex-wrap gap-2"><button type="submit" aria-busy={pending||undefined} disabled={!file||busy} className={`${accountButtonClass} disabled:opacity-50`}><ButtonProgress pending={pending}><Upload aria-hidden="true" className="size-4"/>Review file</ButtonProgress></button>{pending&&<button type="button" onClick={()=>change(()=>{})} className={accountSecondaryButtonClass}>Cancel</button>}</div>
+   {pending&&<p role="status" className="sr-only">Reviewing file…</p>}
    {error&&<StatusNotice tone="error">{error}</StatusNotice>}
   </form>}
   {receipt&&<section aria-label="Import result" className="grid gap-2 rounded-2xl bg-md-surface-container p-4">
    <p role="status" className="font-medium">{receipt.undone?`Undid ${rowLabel(receipt.count)}.`:`Imported ${rowLabel(receipt.count)}.`}</p>
-   {!receipt.undone&&receipt.undoAvailable&&<button type="button" disabled={busy} onClick={undo} className={accountSecondaryButtonClass+" w-fit"}><Undo2 aria-hidden="true" className="size-4"/>{undoing?"Undoing…":"Undo import"}</button>}
+   {!receipt.undone&&receipt.undoAvailable&&<button type="button" disabled={busy} aria-busy={undoing||undefined} onClick={undo} className={accountSecondaryButtonClass+" w-fit"}><ButtonProgress pending={undoing}><Undo2 aria-hidden="true" className="size-4"/>Undo import</ButtonProgress></button>}
    {!receipt.undone&&!receipt.undoAvailable&&<p className="text-xs text-fg-secondary">Undo is not available for your current access.</p>}
    {!receipt.undone&&<p className="text-xs text-fg-secondary">Undo is available only while every imported row is unchanged and has no replies or footnotes. A translation base edition already locked by editing stays locked.</p>}
   </section>}
@@ -141,7 +142,7 @@ export function ImportReviewClient({pro,slug,projectTitle,allowed,defaultNumberi
     <p className="text-xs text-fg-secondary">Only ready rows are added. Existing edits, protected translations and duplicates are never replaced.</p>
     {review.ready>PROJECT_IMPORT_MAX_COMMIT_ROWS&&<StatusNotice tone="warning">Split the ready rows into files of at most 1,000 rows before importing.</StatusNotice>}
     {!confirm?<button type="button" disabled={busy||!review.ready||review.ready>PROJECT_IMPORT_MAX_COMMIT_ROWS||review.invalid>0} onClick={()=>setConfirm(true)} className={accountButtonClass+" w-fit disabled:opacity-50"}>Import {review.ready} ready {review.ready===1?"row":"rows"}</button>:
-      <div role="group" aria-label="Confirm import" className="grid gap-2 rounded-xl bg-canvas p-3"><p>Import {review.ready} ready {review.ready===1?"row":"rows"} into <bdi>{review.projectTitle}</bdi>?</p><div className="flex flex-wrap gap-2"><button type="button" disabled={busy} onClick={apply} className={accountButtonClass}><Check aria-hidden="true" className="size-4"/>{committing?"Importing…":"Confirm import"}</button><button type="button" disabled={busy} onClick={()=>setConfirm(false)} className={accountSecondaryButtonClass}>Cancel</button></div></div>}
+      <div role="group" aria-label="Confirm import" className="grid gap-2 rounded-xl bg-canvas p-3"><p>Import {review.ready} ready {review.ready===1?"row":"rows"} into <bdi>{review.projectTitle}</bdi>?</p><div className="flex flex-wrap gap-2"><button type="button" disabled={busy} aria-busy={committing||undefined} onClick={apply} className={accountButtonClass}><ButtonProgress pending={committing}><Check aria-hidden="true" className="size-4"/>Confirm import</ButtonProgress></button><button type="button" disabled={busy} onClick={()=>setConfirm(false)} className={accountSecondaryButtonClass}>Cancel</button></div></div>}
    </div>:<p className="text-xs text-fg-secondary">Importing is not available in this read-only preview. Existing notes and translations remain unchanged.</p>}
   </section>}
  </div>;

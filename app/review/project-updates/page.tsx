@@ -22,7 +22,7 @@ async function Content({searchParams}:{searchParams:Promise<Record<string,unknow
  const page=result.error?null:decodeCommunityEvents(result.data),items=page?.items.slice(0,pageSize)??[],last=items.at(-1);
  return <main className="mx-auto grid w-full max-w-3xl min-w-0 flex-1 content-start gap-3 px-4 py-6 sm:px-6">
    <header className="grid gap-1"><div className={pageBackTitleRowClass}><PageBackLink href="/review" label="Back to Review"/><Bell className="size-5 text-md-primary" aria-hidden="true"/><h1 className={pageTitleClass}>Project updates{page&&page.unread>0&&<span className="ms-2 text-sm font-normal text-fg-secondary">({page.unread} unread)</span>}</h1></div><p className="text-sm text-fg-secondary">New announcements from projects you follow, comments on your projects and replies to your public comments.</p></header>
-   {params.notice==="unavailable"&&<p role="status" className="rounded-lg bg-md-surface-container p-3 text-sm">This update is no longer available.</p>}
+   {params.notice==="unavailable"&&<StatusNotice tone="warning">This update is no longer available.</StatusNotice>}
    {!page?<StatusNotice tone="error">Project update notifications are unavailable right now.</StatusNotice>:items.length===0?<ReviewStateCard>No project updates yet.</ReviewStateCard>:<ul aria-label="Project update notifications" className="divide-y divide-border-subtle">
     {items.map(e=><li key={e.id}><form action={openCommunityNotification}><input type="hidden" name="event" value={e.id}/>
       <PendingSubmitButton preserveContent pendingLabel="Opening update…" className="flex min-h-14 w-full min-w-0 items-start gap-3 rounded-xl px-2 py-3 text-start hover:bg-md-surface-container focus-visible:outline-2 focus-visible:outline-focus-ring">

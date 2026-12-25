@@ -1,5 +1,6 @@
 "use client";
 
+import { ButtonProgress } from "@/app/components/button-progress";
 import {ReferralFields} from "./referral-fields";
 import {clearReferralPrefill} from "@/lib/referral-prefill";
 import { useRouter } from "next/navigation";
@@ -107,8 +108,8 @@ export function RegistrationForm({ next, configured, initial, revision, referral
     <LegalAgreement revision={revision} />
     <button type="submit" disabled={!configured || pending || navigating || seconds > 0} aria-busy={pending || navigating || undefined}
       className={`${authenticationButtonClass} disabled:cursor-not-allowed disabled:opacity-70`}>
-      <UserPlus aria-hidden="true" className="size-4" />
-      {pending || navigating ? "Creating account…" : seconds > 0 ? <>Try again in <span aria-hidden="true">{seconds}s</span><span className="sr-only">after the cooldown</span></> : "Create account"}
+      <ButtonProgress pending={pending || navigating}><UserPlus aria-hidden="true" className="size-4" />
+      {seconds > 0 ? <>Try again in <span aria-hidden="true">{seconds}s</span><span className="sr-only">after the cooldown</span></> : "Create account"}</ButtonProgress>
     </button>
   </form>;
 }

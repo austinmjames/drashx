@@ -1,5 +1,6 @@
 "use client";
 
+import { StatusLine } from "@/app/components/status-line";
 import { EditorFooter, EditorToolbar, editorCardClass, editorTextClass, editorToolClass } from "./editor-chrome";
 import { semanticIcons } from "./semantic-icons";
 import { EditorContent, useEditor, useEditorState, type Editor } from "@tiptap/react";
@@ -155,7 +156,7 @@ export function ManuscriptFootnoteControls({ editor, disabled, unlinked = [], ch
           <EditorContent editor={footnoteEditor}/>
           <EditorFooter cancel={{onClick:()=>dialog.current?.close()}} save={{label:"Save footnote",pending:false,disabled:!body.trim()||body.length>footnoteBodyLimit||disabled,onClick:save}}/>
         </div>
-        {body.length > footnoteBodyLimit && <p role="alert" className="text-sm text-status-error">This footnote is too long. Shorten the text or formatting.</p>}
+        {body.length > footnoteBodyLimit && <StatusLine error>This footnote is too long. Shorten the text or formatting.</StatusLine>}
       </div>
     </dialog>{confirmationDialog}</>;
 }

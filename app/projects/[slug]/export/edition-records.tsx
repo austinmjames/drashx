@@ -1,4 +1,5 @@
 "use client";
+import { ButtonProgress } from "@/app/components/button-progress";
 import { useState } from "react";
 import { useActionConfirmation } from "@/app/components/action-confirmation";
 import { actionButtonClass } from "@/app/components/action-button";
@@ -49,6 +50,6 @@ export function EditionRecords({ project, initial, canRecord, values, onCount }:
       </li>;
     })}</ul> : <p className="text-sm">No editions recorded yet.</p>}
     {error && <StatusNotice tone="error">{error}</StatusNotice>}
-    {canRecord ? <button type="button" className={`${actionButtonClass("tonal")} w-fit`} disabled={pending} aria-busy={pending} onClick={() => void record()}>{pending ? "Recording…" : `Record edition ${next}`}</button> : <p className="text-sm text-fg-secondary">Project admins can record an edition.</p>}
+    {canRecord ? <button type="button" className={`${actionButtonClass("tonal")} w-fit`} disabled={pending} aria-busy={pending} onClick={() => void record()}><ButtonProgress pending={pending}>{`Record edition ${next}`}</ButtonProgress></button> : <p className="text-sm text-fg-secondary">Project admins can record an edition.</p>}
   </div>;
 }

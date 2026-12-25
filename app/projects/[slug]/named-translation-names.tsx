@@ -1,4 +1,5 @@
 "use client";
+import { StatusLine } from "@/app/components/status-line";
 import {Check,Pencil,X} from "lucide-react";
 import {useId,useRef,useState} from "react";
 import {accountControlClass} from "@/app/components/account-fields";
@@ -44,6 +45,6 @@ export function NamedTranslationName({initial,save}:{initial:NamedProjectTransla
      onClick={()=>{setDraft(snapshot.name??"");setMessage(null);requestAnimationFrame(()=>input.current?.focus({preventScroll:true}));}}><Pencil aria-hidden="true" className="size-4"/></button>}
    </div>}
    {!snapshot.consistent&&<p role="status" className="text-xs text-fg-secondary">Source provenance needs review before naming.</p>}
-   {pending?<p role="status" className="text-xs text-fg-secondary">Saving…</p>:message&&<p role={message.error?"alert":"status"} className="text-xs text-fg-secondary">{message.text}</p>}
+   {pending?<StatusLine>Saving…</StatusLine>:message&&<StatusLine error={message.error}>{message.text}</StatusLine>}
  </div>;
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { StatusLine } from "@/app/components/status-line";
 import { IconAction } from "@/app/components/icon-action";
 import { useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
@@ -32,6 +33,6 @@ export function MessageComposer({ conversation, handle, disabled = false }: { co
         className={`${inputClass} max-h-48 flex-1 resize-none field-sizing-content`} />
       <IconAction action="send" label="Send" pending={pending} pendingLabel="Sending" disabled={!length || over || disabled} />
     </div>
-    <p id="message-help" role={error ? "alert" : undefined} className={`text-xs ${error || over ? "text-status-error" : "text-fg-secondary"}`}>{error || (length > MESSAGE_MAX - 200 ? `${length.toLocaleString("en")} of ${MESSAGE_MAX.toLocaleString("en")}` : "")}</p>
+    <div id="message-help" className={`text-[13px] leading-5 tabular-nums ${over ? "text-status-error" : "text-fg-secondary"}`}>{error ? <StatusLine error>{error}</StatusLine> : (length > MESSAGE_MAX - 200 ? `${length.toLocaleString("en")} of ${MESSAGE_MAX.toLocaleString("en")}` : "")}</div>
   </form>;
 }

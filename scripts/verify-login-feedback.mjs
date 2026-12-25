@@ -59,7 +59,7 @@ try {
     const field = page.getByRole("textbox",{name:"Email"});
     const password = page.getByLabel("Password");
     const button = page.getByRole("button",{name:"Log in",exact:true});
-    const pending = page.getByRole("button",{name:"Logging in…"});
+    const pending = page.locator("button[aria-busy=true]",{hasText:"Log in"});
     const error = page.getByText("That email and password did not match.");
     const before = attempts;
     await field.fill(email);

@@ -1,5 +1,6 @@
 "use client";
 
+import { ButtonProgress } from "@/app/components/button-progress";
 import { ArrowDown, ArrowUp, FolderPlus } from "lucide-react";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
@@ -71,7 +72,7 @@ export function ImportPlanner({ sources }: { sources: ImportSource[] }) {
           {preview.conflicts > preview.choices.length && <p className="text-sm text-fg-secondary">Showing the first {preview.choices.length}.</p>}</div></details>}
     </section>)}
     {error && <StatusNotice tone="error">{error}</StatusNotice>}
-    <div className="grid gap-2"><button type="submit" disabled={!total || pending} aria-busy={pending || undefined} className={`${actionButtonClass("primary")} w-fit`}><FolderPlus className="size-4" aria-hidden="true" />{pending ? "Creating project…" : "Create project"}</button>
+    <div className="grid gap-2"><button type="submit" disabled={!total || pending} aria-busy={pending || undefined} className={`${actionButtonClass("primary")} w-fit`}><ButtonProgress pending={pending}><FolderPlus className="size-4" aria-hidden="true" />Create project</ButtonProgress></button>
       <p className="text-xs text-fg-secondary">The new project is private. The projects you copy from do not change.</p></div>
   </form>;
 }

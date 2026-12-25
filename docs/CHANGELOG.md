@@ -7,6 +7,7 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 ### Local candidate, awaiting review
 Branch `claude/search-citations-approvals`, built on #589, which must merge first. Nothing here is applied to the hosted database.
 
+- Buttons keep their size and name while they work: a small ring covers the words, so nothing moves. A small action reports beside itself in one line, with an outlined red icon only for an error. A page or section that failed says so once, with Try again. Repeated "Saving…" lines are gone where the button already shows it. No migration. (#332)
 - Maps open on the biblical places and move the way any map does: scroll or pinch to zoom, drag to move, arrow keys and plus, minus or 0 from a keyboard. The region, zoom and move buttons are gone. Scrolling carries on down the page once the map is fully zoomed out. No migration. (#332)
 - One search box is used everywhere: a pill with the magnifier at its end and an example inside, with no separate label or button. (#332)
 - Every text editor is one compact card: title, one row of matching tools, the text, then options, word count, cancel and save in one row. The tools scroll sideways with quiet chevrons when they do not fit. "New commentary", "Insert after the last note" and similar lines are gone; the place is named only when it is not the usual one. Filters and sorting use a quiet dropdown. No migration. (#332, #497)

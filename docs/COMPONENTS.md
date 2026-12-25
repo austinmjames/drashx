@@ -22,6 +22,8 @@ This lists what is in the code. [COMPONENT-CROSSWALK.md](COMPONENT-CROSSWALK.md)
 | Dialog or bottom sheet | `ModalDialog` | `app/components/modal-dialog.tsx` |
 | Confirm an action | `useActionConfirmation` | `app/components/action-confirmation.tsx` |
 | Notices on the page | `StatusNotice` | `app/components/status-notice.tsx` |
+| One line about a small action | `StatusLine` | `app/components/status-line.tsx` |
+| Progress inside a worded button | `ButtonProgress`, `PendingSubmitButton` | `app/components/button-progress.tsx` |
 | Brief messages | `showActionToast` | `app/components/action-toast.tsx` |
 | Help | `HelpPopover` | `app/components/help-popover.tsx` |
 | Labels and pills | `infoPillClass` | `app/components/neutral-pill.ts` |
@@ -57,7 +59,7 @@ Check for dynamic use before deleting.
 - `app/components/project-passage-picker.tsx`
 - `app/components/writing-goal.tsx`
 
-## Every shared component (126)
+## Every shared component (128)
 
 "Used by" counts files that import it directly. Routes include indirect use.
 
@@ -69,6 +71,7 @@ Check for dynamic use before deleting.
 | `action-confirmation.tsx` | `useActionConfirmation` | 26 | every page |
 | `action-toast.tsx` | `captureToastReturnFocus`, `findDialogFocusFallback`, `resolveToastDurationMs`, `getActionToastSnapshot`, `getActionToastHoldState`, `dismissActionToast`, `dismissActionToastFromEscape`, `pauseActionToastTimer`, `resumeActionToastTimer`, `setActionToastHovered`, `setActionToastFocused`, `triggerActionToastAction`, `showActionToast`, `ActionToastViewport`, `RedirectSuccessToast`, `RedirectErrorToast` | 44 | every page |
 | `analytics-preferences.tsx` | `AnalyticsConsent`, `AnalyticsPreferences` | 3 | every page |
+| `button-progress.tsx` | `ButtonProgress` | 25 | every page |
 | `carousel.tsx` | `CarouselArrow`, `Carousel` | 3 | `/profile`, `/projects/[slug]`, `/projects/[slug]/commentary/[book]/[chapter]` and 4 more |
 | `citation-insert.tsx` | `CitationInsert` | 5 | `/projects/[slug]/commentary/[book]/[chapter]`, `/projects/[slug]/commentary/[book]/[chapter]/introductions/[article]`, `/read/[book]/[chapter]` |
 | `citation-picker.tsx` | `CitationPicker` | 1 | `/projects/[slug]/commentary/[book]/[chapter]`, `/projects/[slug]/commentary/[book]/[chapter]/introductions/[article]`, `/read/[book]/[chapter]` |
@@ -162,7 +165,7 @@ Check for dynamic use before deleting.
 | `search-field.tsx` | `searchPillClass`, `SearchField` | 16 | every page |
 | `section-display-registration.tsx` | `SectionDisplayRegistration` | 2 | `/projects/[slug]/sections/[work]/[[...segments]]`, `/read/sections/[work]/[[...segments]]` |
 | `section-export-button.tsx` | `SectionExportButton` | 2 | `/projects/[slug]/export`, `/projects/[slug]/sections/[work]/[[...segments]]` |
-| `segment-class.ts` | `segmentTrackClass`, `segmentClass` | 12 | every page |
+| `segment-class.ts` | `segmentTrackClass`, `segmentClass`, `segmentStackedClass` | 12 | every page |
 | `segmented.tsx` | `Segmented` | 1 | every page |
 | `select-menu.tsx` | `SelectMenu`, `FormSelectMenu` | 32 | every page |
 | `semantic-icons.ts` | `semanticIcons`, `projectDestinationIcons` | 14 | every page |
@@ -171,10 +174,11 @@ Check for dynamic use before deleting.
 | `site-header-placeholder.tsx` | `SiteHeaderPlaceholder` | 1 | every page |
 | `site-header-size.tsx` | `SiteHeaderSize` | 1 | every page |
 | `site-header.tsx` | `SiteHeader` | 1 | every page |
-| `skeleton.tsx` | `Skeleton` | 59 | every page |
+| `skeleton.tsx` | `Skeleton` | 60 | every page |
 | `skip-to-main.tsx` | `SkipToMain` | 1 | every page |
 | `social-auth-options.tsx` | `SocialAuthOptions` | 2 | `/login`, `/register` |
-| `status-notice.tsx` | `StatusNotice` | 79 | every page |
+| `status-line.tsx` | `StatusLine` | 21 | every page |
+| `status-notice.tsx` | `StatusNotice` | 87 | every page |
 | `sticky-chapter-header.tsx` | `StickyChapterHeader` | 1 | `/projects/[slug]/commentary/[book]/[chapter]`, `/read/[book]/[chapter]` |
 | `studio-project-title.tsx` | `StudioProjectTitle`, `StudioProjectSwitcher` | 2 | `/projects/[slug]/commentary/[book]/[chapter]`, `/read/[book]/[chapter]` |
 | `switch.tsx` | `SwitchTrack`, `Switch` | 9 | every page |

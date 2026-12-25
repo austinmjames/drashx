@@ -1,5 +1,6 @@
 "use client";
 
+import { StatusLine } from "@/app/components/status-line";
 import { Check, Pencil, Undo2, X } from "lucide-react";
 import { useId, useLayoutEffect, useRef, useState } from "react";
 import { accountControlClass } from "@/app/components/account-fields";
@@ -83,7 +84,7 @@ export function InlineAccountName({initial,save}:{initial:AccountNameSnapshot;sa
         <button ref={pencil} type="button" aria-label="Edit full name" title="Edit full name" className={small} disabled={pending} onClick={start}><Pencil aria-hidden="true" className="size-4"/></button>
       </div>
     </div>}
-    {pending?<p role="status" className="text-sm text-fg-secondary">Saving…</p>:status&&<p id={id+"-status"} role={status.error?"alert":"status"} className={status.error?"text-sm text-fg-primary":"text-sm text-fg-secondary"}>{status.message}</p>}
+    {pending?<StatusLine>Saving…</StatusLine>:status&&<StatusLine error={status.error} id={id+"-status"}>{status.message}</StatusLine>}
     {undo&&!editing&&<button type="button" className="inline-flex min-h-11 w-fit items-center gap-2 rounded-full px-3 text-sm font-medium text-md-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring disabled:opacity-45" disabled={pending} aria-busy={pending||undefined} onClick={()=>void restoreName()}><Undo2 className="size-4" aria-hidden="true"/>Undo<span className="sr-only"> full name change</span></button>}
  </div>;
 }

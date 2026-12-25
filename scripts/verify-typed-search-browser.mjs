@@ -214,7 +214,7 @@ try {
         let fail=true;
         await page.route("**/api/search",route=>{const data=route.request().postDataJSON();if(fail&&data?.scripture){fail=false;return route.fulfill({status:503,body:"unavailable"});}return route.continue();});
         await query.fill("not-a-corpus-match-zzzz");await query.press("Enter");await dialog.getByText("Scripture search is temporarily unavailable.").waitFor();
-        await dialog.getByRole("button",{name:"Retry search"}).click();await dialog.getByText("No matching verses.",{exact:false}).waitFor();
+        await dialog.getByRole("button",{name:"Try again"}).click();await dialog.getByText("No matching verses.",{exact:false}).waitFor();
         await page.unroute("**/api/search");
       }
       await query.fill("λόγος");await query.press("Enter");await links.first().waitFor();

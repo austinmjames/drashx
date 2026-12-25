@@ -1,5 +1,7 @@
 "use client";
 
+import { StatusLine } from "@/app/components/status-line";
+import { ButtonProgress } from "@/app/components/button-progress";
 import { UserCheck, UserPlus } from "lucide-react";
 import { useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
@@ -7,7 +9,6 @@ import Link from "next/link";
 import { setProfileFollow } from "@/app/actions/profile-follow";
 import { actionButtonClass } from "@/app/components/action-button";
 import { showActionToast } from "@/app/components/action-toast";
-import { StatusNotice } from "@/app/components/status-notice";
 import type { ProfileFollowState } from "@/lib/profile-follow";
 
 export function GuestFollowProfileLink({handle,compact=false}:{handle:string;compact?:boolean}){
@@ -45,9 +46,9 @@ export function FollowProfileButton({handle,initial,compact=false}:{handle:strin
       {state.mutual&&<span className="text-xs text-fg-secondary">Mutual follow</span>}
       <button type="button" onClick={change} disabled={pending} aria-busy={pending||undefined}
         aria-label={`${state.following?"Unfollow":"Follow"} @${handle}`} title={state.following?"Unfollow":"Follow"} className={actionButtonClass(compact?"quiet":"tonal")+" max-w-full"}>
-        <Icon aria-hidden="true" className="size-4 shrink-0"/>{pending?"Updating…":state.following?"Following":"Follow"}
+        <ButtonProgress pending={pending}><Icon aria-hidden="true" className="size-4 shrink-0"/>{state.following?"Following":"Follow"}</ButtonProgress>
       </button>
     </div>
-    {error&&<StatusNotice tone="error">{error}</StatusNotice>}
+    {error&&<StatusLine error>{error}</StatusLine>}
   </div>;
 }

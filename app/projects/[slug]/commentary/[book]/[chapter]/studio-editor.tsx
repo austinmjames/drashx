@@ -699,7 +699,7 @@ function StudioEditorForm({ memoryProject, namedEdition, proposedTranslationName
         </fieldset>
         {translation && memoryProject && <TranslationMemory project={memoryProject} verse={verse} disabled={!editor || pending || resetPending || translationBlocked} onUse={applyMemory} />}
       </form>
-      {!translation && pending && <p role="status" className="text-sm text-fg-secondary">Saving commentary…</p>}
+      {!translation && pending && <p role="status" className="sr-only">Saving commentary…</p>}
       {translation && edited && !translationBlocked && !pending && <StudioActionForm action={action} confirm={translationDirty?"Reset this verse to the base English translation and discard unsaved changes?":"Reset this verse to the base English translation?"} className="mt-2" onPendingChange={setResetPending} onSaved={translationScope?()=>{translationClosed.current=true;clearTranslation();onCancel?.();}:undefined}>
         <input type="hidden" name="op" value="reset-translation" />
         {translationBase && <input type="hidden" name="translationBase" value={translationBase} /> }

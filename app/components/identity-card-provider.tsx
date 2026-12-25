@@ -1,4 +1,6 @@
 "use client";
+import { Skeleton } from "@/app/components/skeleton";
+import { StatusLine } from "@/app/components/status-line";
 import {sheetSurfaceClass} from "./dialog-surface";
 import { createContext,useContext,useRef,useState,type ReactNode } from "react";
 import { X, Ellipsis, UserRound, UserPlus, UserMinus, ExternalLink, FolderOpen, Flag, MessagesSquare } from "lucide-react";
@@ -45,7 +47,7 @@ export function IdentityCardProvider({enabled,children}:{enabled:boolean;childre
  const iconButton="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full px-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-focus-ring hover:bg-md-surface-high";
  return <CardContext.Provider value={enabled?open:null}>{children}{enabled&&<dialog ref={dialog} aria-label="Profile card" onCancel={event=>{event.preventDefault();event.stopPropagation();close();}} onKeyDown={event=>{if(event.key==="Escape")event.stopPropagation();}} onClick={event=>{if(event.target===dialog.current){const r=dialog.current.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)close();}}} className={sheetSurfaceClass+" max-h-[85dvh] px-4 pt-4 md:inset-auto md:left-[var(--identity-x)] md:top-[var(--identity-y)] md:w-[330px] md:max-h-[calc(100dvh_-_var(--identity-y)_-_12px)] md:rounded-2xl md:pb-4"}>
  <div className="flex items-center justify-between gap-2"><span className="text-xs font-medium text-fg-secondary">Profile</span><button type="button" aria-label="Close profile card" onClick={close} className={iconButton} autoFocus><X className="size-5" aria-hidden="true"/></button></div>
- {pending&&!card&&<div role="status" className="flex items-center gap-3 py-4"><span className="size-14 animate-pulse rounded-full bg-md-surface-high motion-reduce:animate-none"/><span>Loading profile…</span></div>}
+ {pending&&!card&&<div role="status" className="flex items-center gap-3 py-4"><Skeleton className="size-14 !rounded-full"/><span className="grid gap-2"><Skeleton className="h-4 w-32"/><Skeleton className="h-3 w-20"/></span><span className="sr-only">Loading profile…</span></div>}
  {card&&<div aria-busy={pending} className="grid gap-3">
  <div className="flex items-center gap-3">{card.image&&!card.avatar?<Image unoptimized width={56} height={56} src={card.image} alt="" className="size-14 shrink-0 rounded-full object-cover"/>:<ProfileAvatar style={card.avatar} className="size-14"/>}<div className="min-w-0"><bdi className="block font-semibold wrap-anywhere">{card.name}</bdi>{card.name!=="@"+card.username&&<bdi className="block text-sm text-fg-secondary wrap-anywhere">@{card.username}</bdi>}</div></div>
  {card.blockedByMe&&<p className="text-sm text-fg-secondary">Blocked</p>}{card.status&&<p dir="auto" className="text-sm wrap-anywhere">{card.status}</p>}
@@ -63,6 +65,6 @@ export function IdentityCardProvider({enabled,children}:{enabled:boolean;childre
   if(await confirm({title:`Block @${card.username}?`,description:"Replies, mentions and invitation acceptance between you will be restricted. Existing follows are removed. You can unblock later.",action:"Block account",destructive:true},trigger)&&generation.current===request)await change("block",true);
  }}>{card.blockedByMe?"Unblock":"Block"}</button>}{card.profileAccessible&&!card.self&&<a href={profileReportMailto(card.username)} className={`${iconButton} justify-start`}><Flag aria-hidden="true" className="size-4"/>Report via email</a>}</div>}
  </div>}
- {error&&<p role="alert" className="py-2 text-sm text-fg-secondary">{error}</p>}
+ {error&&<StatusLine error className="py-2">{error}</StatusLine>}
  </dialog>}{confirmationDialog}</CardContext.Provider>;
 }

@@ -1,3 +1,4 @@
+import { StatusNotice } from "@/app/components/status-notice";
 import { segmentClass, segmentTrackClass } from "@/app/components/segment-class";
 import {readMessageSettings} from "@/lib/direct-messages-server";
 import {MessagesLink} from "@/app/messages/messages-link";
@@ -129,7 +130,7 @@ async function ReviewBody({searchParams}:{searchParams:Promise<Record<string,unk
   {filtered&&!failed&&<NotificationFilters query={query} authors={authors} branchResolution={branchAware}/>}
   <p className="sr-only">{query.mode==="unresolved"?(filtered&&activeStatus==="all"?"All replies on your commentary in this project, including resolved.":"Unresolved replies on your commentary in this project."):unified?(branchAware?"Mentions and direct replies in this project, excluding resolved branches.":filtered&&activeStatus==="unresolved"?"Unresolved commentary mentions and direct replies. Article replies appear under All.":"Mentions and direct replies in this project, including read and resolved items."):"Replies in this project that tagged you, including read and resolved replies."}</p>
 
-  {params.notice==="unavailable"&&<p role="status" className="rounded-lg bg-md-surface-container p-3 text-sm">That reply is no longer available in your review queue.</p>}
+  {params.notice==="unavailable"&&<StatusNotice tone="warning">That reply is no longer available in your review queue.</StatusNotice>}
   {unavailable?<ReviewStateCard>This project is not available. Choose another project.</ReviewStateCard>:failed?<ReviewRetry/>:shown.length===0?<ReviewStateCard caughtUp={query.mode==="unresolved"&&!(filtered&&(query.user||query.status))}>{filtered&&(query.user||query.status)?"No replies match these filters.":query.mode==="unresolved"?"All caught up.":unified?"No mentions or direct replies yet.":"No replies have mentioned you yet."}</ReviewStateCard>:<ul aria-label="Review items" className="divide-y divide-border-subtle">
     {shown.map(row=><li key={reviewAnchor(row.reply_id,row.source_kind)} id={reviewAnchor(row.reply_id,row.source_kind)} data-review-source={row.source_kind} className="scroll-mt-24"><form action={openReviewReply}>
       <input type="hidden" name="reply" value={row.reply_id}/><input type="hidden" name="mode" value={query.mode}/>{unified&&<input type="hidden" name="activitySource" value={row.source_kind}/>}

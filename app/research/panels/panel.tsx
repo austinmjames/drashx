@@ -1,5 +1,6 @@
 "use client";
 
+import { StatusLine } from "@/app/components/status-line";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState, type Dispatch, type RefObject } from "react";
 import { actionButtonClass } from "@/app/components/action-button";
@@ -92,11 +93,11 @@ export function Panel({ id, place, follow, text, naming, links, otherSlug, handR
     {wrong && <StatusNotice tone="warning">Enter a passage, such as Genesis 1.</StatusNotice>}
     <div ref={box} tabIndex={0} role="group" aria-label={label || `${side} passage`} aria-busy={!chapter && !current?.error} onScroll={scrolled} onWheel={take} onPointerDown={take} onTouchStart={take} onKeyDown={take}
       className="relative h-[max(13rem,calc((100dvh-22rem)/2))] min-w-0 overflow-y-auto overscroll-contain rounded-xl bg-surface focus-visible:outline-2 focus-visible:outline-focus-ring md:h-[max(20rem,calc(100dvh-14rem))]">
-      {current?.error ? <div className="grid justify-items-start gap-2 p-3 text-sm"><p role="alert">{current.error === "missing" ? "That chapter isn’t in the library." : "This chapter could not be loaded."}</p>
+      {current?.error ? <div className="grid justify-items-start gap-2 p-3 text-sm"><StatusLine error>{current.error === "missing" ? "That chapter isn’t in the library." : "This chapter could not be loaded."}</StatusLine>
         {current.error === "failed" && <button type="button" className={actionButtonClass("tonal")} onClick={() => { setLoaded(null); setAttempt(value => value + 1); }}>Try again</button>}</div>
       : !chapter ? <div className="grid gap-3 p-3">{[1, 2, 3, 4].map(row => <Skeleton key={row} className="h-14 w-full" />)}</div>
       : <>
-        {fetched === "failed" && edition && <p role="alert" className="flex flex-wrap items-center gap-1 px-3 pt-2 text-sm">{edition.title} could not be loaded.<button type="button" className={actionButtonClass("quiet")} onClick={() => retryEditionTexts(place.slug, String(place.chapter), edition.slug)}>Try again</button></p>}
+        {fetched === "failed" && edition && <div className="px-3 pt-2"><StatusNotice tone="error" retry={() => retryEditionTexts(place.slug, String(place.chapter), edition.slug)}>{edition.title} could not be loaded.</StatusNotice></div>}
         <ol className="pb-3">{chapter.verses.map(verse => {
           const match = links && Object.hasOwn(links, verse.number) ? links[verse.number] : null;
           const words = !edition ? verse.translation : edition.language ? typeof fetched === "object" && fetched && Object.hasOwn(fetched, verse.osisId) ? fetched[verse.osisId] : "" : publicTranslationText(verse.publicTranslationTexts, edition.slug) ?? "";

@@ -1,5 +1,7 @@
 "use client";
 
+import { StatusLine } from "@/app/components/status-line";
+import { ButtonProgress } from "@/app/components/button-progress";
 import { ExportCreditsFields } from "./credits-fields";
 import { LayoutTemplates } from "./layout-templates";
 import { EditionRecords } from "./edition-records";
@@ -312,17 +314,17 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
           <EditionRecords project={tools.project} initial={tools.editions} canRecord={tools.canRecord} values={values} onCount={setEditionCount}/>
         </ExportSection>}
       </fieldset>
-      {!validContent && <p role="status">Turn on at least one content option.</p>}
-      {!validRange && <p role="status">{values.range==="project"?"Choose the books you want to export.":!book?"Choose a book to export.":"Enter a valid first and last chapter."}</p>}
-      {!validCredits && <p role="status">Complete or remove unfinished credits before building your PDF.</p>}
+      {!validContent && <StatusLine>Turn on at least one content option.</StatusLine>}
+      {!validRange && <StatusLine>{values.range==="project"?"Choose the books you want to export.":!book?"Choose a book to export.":"Enter a valid first and last chapter."}</StatusLine>}
+      {!validCredits && <StatusLine>Complete or remove unfinished credits before building your PDF.</StatusLine>}
       {creditCatalog?.unavailable&&<StatusNotice tone="error" retry>Contributor credits could not be checked. Try again before exporting.</StatusNotice>}
-      {pendingCredit&&<p role="status">Ask contributors to approve their Credit in Profile, or remove the pending credit before building.</p>}
+      {pendingCredit&&<StatusLine>Ask contributors to approve their Credit in Profile, or remove the pending credit before building.</StatusLine>}
       <div className="flex flex-wrap gap-2">
-        <button type="button" className={`${primary} aria-disabled:opacity-55`} disabled={!validContent||!validRange||!printCreditsReady} aria-disabled={!!pending || undefined} onClick={()=>{if(!pending)void request("preview");}}><Eye size={16} aria-hidden/>{pending==="preview"?"Building preview…":"Build preview"}</button>
-        {canEdit && <button type="button" className={button} disabled={!!pending||!validContent||!validRange||!validCredits||creditCatalog?.unavailable} onClick={()=>void request("save")}><Check size={16} aria-hidden/>{pending==="save"?"Saving defaults…":"Save defaults"}</button>}
+        <button type="button" className={`${primary} aria-disabled:opacity-55`} disabled={!validContent||!validRange||!printCreditsReady} aria-disabled={!!pending || undefined} aria-busy={pending==="preview"||undefined} onClick={()=>{if(!pending)void request("preview");}}><ButtonProgress pending={pending==="preview"}><Eye size={16} aria-hidden/>Build preview</ButtonProgress></button>
+        {canEdit && <button type="button" className={button} disabled={!!pending||!validContent||!validRange||!validCredits||creditCatalog?.unavailable} aria-busy={pending==="save"||undefined} onClick={()=>void request("save")}><ButtonProgress pending={pending==="save"}><Check size={16} aria-hidden/>Save defaults</ButtonProgress></button>}
       </div>
       <div role="group" aria-label="Other formats" className="flex flex-wrap items-center gap-2">
-        {(Object.keys(fileFormats) as FileFormat[]).map(format=><button key={format} type="button" className={`${button} aria-disabled:opacity-55`} disabled={!validContent||!validRange||printsCredits(format)&&!printCreditsReady} aria-disabled={!!pending||undefined} aria-busy={pending===format} onClick={()=>void download(format)}><Download size={16} aria-hidden/>{pending===format?"Building file…":`Download ${fileFormats[format]}`}</button>)}
+        {(Object.keys(fileFormats) as FileFormat[]).map(format=><button key={format} type="button" className={`${button} aria-disabled:opacity-55`} disabled={!validContent||!validRange||printsCredits(format)&&!printCreditsReady} aria-disabled={!!pending||undefined} aria-busy={pending===format} onClick={()=>void download(format)}><ButtonProgress pending={pending===format}><Download size={16} aria-hidden/>Download {fileFormats[format]}</ButtonProgress></button>)}
       </div>
       <p role="status" aria-live="polite" aria-atomic="true" className="empty:sr-only text-sm text-fg-secondary">
         {pending === "preview" ? "Building a print preview." : previewReady ? `PDF preview ready. ${preview.count} ${preview.count === 1 ? "page" : "pages"}.` : ""}
@@ -336,7 +338,7 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
         !current ? <p className="text-fg-secondary">{preview ? "Settings changed. Build a new preview to update the page count." : "Build the preview to check the page count and download the PDF."}</p> :
         <div className="grid gap-3">
           <p>{preview.count} {preview.count === 1 ? "page" : "pages"}</p>
-          {preview.warning && <p role="status" className="rounded-xl border border-border-control p-3">{preview.warning}</p>}
+          {preview.warning && <StatusNotice tone="warning">{preview.warning}</StatusNotice>}
           {preview.warnings.map(text=><StatusNotice key={text} tone="warning">{text}</StatusNotice>)}
           {preview.notices.map(notice=><p key={notice} className="text-fg-secondary">{notice}</p>)}
           <ExportOutline endpoint={endpoint} settings={preview.settings}/>

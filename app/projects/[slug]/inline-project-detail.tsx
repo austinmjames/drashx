@@ -1,5 +1,6 @@
 "use client";
 
+import { StatusLine } from "@/app/components/status-line";
 import { Check, Pencil, Undo2, X } from "lucide-react";
 import { useId, useLayoutEffect, useRef, useState } from "react";
 import { pageTitleClass } from "@/app/components/page-header";
@@ -69,7 +70,7 @@ export function InlineProjectDetail({ field, initial, save, publicIdentity=false
         {save&&<button ref={pencil} type="button" aria-label={"Edit "+label} title={"Edit "+label} className={button} disabled={pending} onClick={()=>{setEdit({base:visible,draft:visible.value});setUndo(null);setStatus(null);}}><Pencil aria-hidden="true" className="size-4"/></button>}
       </div>
     </div>}
-    {pending?<p role="status" className="text-xs text-fg-secondary">Saving…</p>:status&&<p id={id+"-status"} role={status.error?"alert":"status"} className="text-xs text-fg-secondary">{status.message}</p>}
+    {pending?<StatusLine>Saving…</StatusLine>:status&&<StatusLine error={status.error} id={id+"-status"}>{status.message}</StatusLine>}
     {undo&&!edit&&<button type="button" className="flex min-h-11 w-fit items-center gap-1 rounded-full px-2 text-sm text-md-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring" disabled={pending} onClick={()=>void restore()}><Undo2 aria-hidden="true" className="size-4"/>Undo<span className="sr-only"> {label} change</span></button>}
   </div>;
 }

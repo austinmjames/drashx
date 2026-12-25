@@ -1,5 +1,6 @@
 "use client";
 
+import { ButtonProgress } from "@/app/components/button-progress";
 import { LoaderCircle } from "lucide-react";
 import type { ComponentPropsWithoutRef } from "react";
 import { useFormStatus } from "react-dom";
@@ -23,12 +24,7 @@ export function PendingSubmitButton({ children, pendingLabel, disabled, classNam
         aria-label={pending ? pendingLabel : button["aria-label"]}
         className={`${className ?? ""}${preserveContent?" relative":""}${pending ? " cursor-wait opacity-70" : ""}`}
       >
-        {preserveContent ? <>{children}{pending&&<span className="pointer-events-none absolute end-1 top-1 grid size-6 place-items-center rounded-full bg-md-dialog text-md-primary shadow-sm"><LoaderCircle aria-hidden="true" className="size-4 motion-safe:animate-spin"/></span>}</> : pending ? (
-          <span className="inline-flex items-center gap-2">
-            <LoaderCircle aria-hidden="true" className="size-4 shrink-0 motion-safe:animate-spin" />
-            {pendingLabel}
-          </span>
-        ) : children}
+        {preserveContent ? <>{children}{pending&&<span className="pointer-events-none absolute end-1 top-1 grid size-6 place-items-center rounded-full bg-md-dialog text-md-primary shadow-sm"><LoaderCircle aria-hidden="true" className="size-4 motion-safe:animate-spin"/></span>}</> : <ButtonProgress pending={pending}>{children}</ButtonProgress>}
       </button>
       <span role="status" aria-atomic="true" className="sr-only">{pending ? pendingLabel : ""}</span>
     </>

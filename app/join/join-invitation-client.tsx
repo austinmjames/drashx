@@ -1,4 +1,5 @@
 "use client";
+import { ButtonProgress } from "@/app/components/button-progress";
 import { InviteCreditFields } from "@/app/components/invite-credit-fields";
 import {defaultInviteCreditChoice,parseInviteCreditChoice,type InviteCreditOptions} from "@/lib/project-credit-choices";
 import { useEffect, useState, useTransition } from "react";
@@ -79,7 +80,7 @@ export function JoinInvitationClient({gate,creditOptions}:{gate:Gate;creditOptio
    <p className="text-sm">Accepting uses this invitation once and adds your account to the project.</p>
    {creditOptions?.enabled&&<InviteCreditFields options={creditOptions} onChoice={setCreditChoice}/>}
    <div className="flex flex-wrap gap-2">
-     <button type="button" onClick={accept} disabled={pending||!!creditOptions?.enabled&&!parseInviteCreditChoice(creditChoice)} aria-busy={pending||undefined} className={accountButtonClass}><Check className="size-4" aria-hidden="true"/>{pending?"Joining…":"Accept invitation"}</button>
+     <button type="button" onClick={accept} disabled={pending||!!creditOptions?.enabled&&!parseInviteCreditChoice(creditChoice)} aria-busy={pending||undefined} className={accountButtonClass}><ButtonProgress pending={pending}><Check className="size-4" aria-hidden="true"/>Accept invitation</ButtonProgress></button>
      <Link href="/projects" className={accountSecondaryButtonClass}>Not now</Link>
    </div>
   </section>
