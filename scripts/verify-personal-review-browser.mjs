@@ -92,7 +92,7 @@ const filterGateOffFixture=process.env.DRASHX_REVIEW_FILTER_GATE_OFF_FIXTURE==="
 // Missing-schema invitation fixtures model an older database: dependent later
 // credit/publication migrations cannot have been applied before their prerequisites.
 const creditDependents=["_project_announcement_discussions.sql","_manage_book_credits.sql","_publication_credit_preferences.sql","_publication_credits.sql","_project_publication_credit_choices.sql","_public_manuscript_works.sql","_published_commentary_share_links.sql","_profile_publication_portfolio.sql","_individual_link_only_shares.sql","_project_member_bios.sql","_profile_section_visibility.sql","_profile_bookstore_link.sql"];
-const migrationFiles=(await readdir("supabase/migrations")).filter(x=>x.endsWith(".sql")&&(!translationDraftLegacyFixture||(!x.endsWith("_translation_draft_checked_save.sql")&&!x.endsWith("_named_project_translation_editions.sql")&&!x.endsWith("_manuscript_find_replace.sql")))&&(!sectionLanguageLegacyFixture||!x.endsWith("_section_language_availability.sql"))&&(!articleLimitLegacyFixture||(!x.endsWith("_article_character_limits.sql")&&!x.endsWith("_manuscript_find_replace.sql")))&&(!directInviteLegacyFixture||!creditDependents.some(suffix=>x.endsWith(suffix)))&&(!(pendingAccessLegacyFixture||singleUseLegacyFixture)||!["_project_publication_credit_choices.sql","_publication_credit_preferences.sql","_manage_book_credits.sql"].some(suffix=>x.endsWith(suffix)))&&(!singleUseLegacyFixture||!x.endsWith("_single_use_project_invitations.sql"))&&(!pendingAccessLegacyFixture||(!x.endsWith("_pending_invitation_access.sql")&&!x.endsWith("_single_use_project_invitations.sql")))&&(!directInviteLegacyFixture||(!x.endsWith("_direct_project_invitations.sql")&&!x.endsWith("_pending_invitation_access.sql")&&!x.endsWith("_single_use_project_invitations.sql")))&&(!articleMentionLegacyFixture||(!x.endsWith("_article_reply_mentions.sql")&&!x.endsWith("_private_user_blocks.sql")&&!x.endsWith("_private_follow_graph.sql")&&!x.endsWith("_review_notification_filters.sql")&&!x.endsWith("_project_announcement_discussions.sql")))).sort();
+const migrationFiles=(await readdir("supabase/migrations")).filter(x=>x.endsWith(".sql")&&(!translationDraftLegacyFixture||(!x.endsWith("_translation_draft_checked_save.sql")&&!x.endsWith("_named_project_translation_editions.sql")&&!x.endsWith("_manuscript_find_replace.sql")))&&(!sectionLanguageLegacyFixture||!x.endsWith("_section_language_availability.sql"))&&(!articleLimitLegacyFixture||(!x.endsWith("_article_character_limits.sql")&&!x.endsWith("_manuscript_find_replace.sql")))&&(!directInviteLegacyFixture||!creditDependents.some(suffix=>x.endsWith(suffix)))&&(!(pendingAccessLegacyFixture||singleUseLegacyFixture)||!["_project_publication_credit_choices.sql","_publication_credit_preferences.sql","_manage_book_credits.sql"].some(suffix=>x.endsWith(suffix)))&&(!singleUseLegacyFixture||!x.endsWith("_single_use_project_invitations.sql"))&&(!pendingAccessLegacyFixture||(!x.endsWith("_pending_invitation_access.sql")&&!x.endsWith("_single_use_project_invitations.sql")))&&(!directInviteLegacyFixture||(!x.endsWith("_direct_project_invitations.sql")&&!x.endsWith("_pending_invitation_access.sql")&&!x.endsWith("_single_use_project_invitations.sql")))&&(!articleMentionLegacyFixture||(!x.endsWith("_article_reply_mentions.sql")&&!x.endsWith("_private_user_blocks.sql")&&!x.endsWith("_private_follow_graph.sql")&&!x.endsWith("_review_notification_filters.sql")&&!x.endsWith("_project_announcement_discussions.sql")))).filter(x=>!(translationDraftLegacyFixture||articleLimitLegacyFixture)||!x.endsWith("_effective_manuscript_replace.sql")).sort();
 for(const file of migrationFiles)await db.exec(await readFile("supabase/migrations/"+file,"utf8"));
 const projectTimelinePackaged=migrationFiles.some(x=>x.endsWith("_project_timelines.sql"));
 if((projectTimelineFixture||researchExportFixture)&&projectTimelinePackaged)await db.exec("update private.project_timeline_controls set enabled=true");
@@ -160,6 +160,22 @@ const chapter=await first("insert into public.chapters(book_id,number) values($1
 const verse=await first("insert into public.verses(chapter_id,number,osis_id,original_text) values($1,1,'Gen.1.1','בראשית') returning id",[chapter.id]);
 const translation=await first("select id from public.translations where slug='jps-1917'");
 await q("insert into public.verse_translations(verse_id,translation_id,body) values($1,$2,'In the beginning God created.')",[verse.id,translation.id]);
+// Native standard corpus is public-domain and bundled. Only the dedicated
+// replacement fixture loads it; other browser fixtures remain small.
+if(findReplaceFixture){
+ for(const work of ["tanakh","nt"]){
+  const standard=await first("select id from public.translations where slug=$1",[work==="tanakh"?"jps-1917":"web"]);
+  for(const file of (await readdir("data/texts/"+work)).filter(x=>x.endsWith(".json"))){
+   const source=JSON.parse(await readFile("data/texts/"+work+"/"+file,"utf8"));
+   const target=await first("select id from public.books where slug=$1",[source.slug]);
+   const records=JSON.stringify(source.verses);
+   await q('insert into public.chapters(book_id,number) select distinct $1::bigint,x.chapter from jsonb_to_recordset($2::jsonb) as x(chapter integer) on conflict do nothing',[target.id,records]);
+   await q('insert into public.verses(chapter_id,number,osis_id,original_text,omitted_in_base) select c.id,x.number,x."osisId",x.original,x."omittedInBase" from jsonb_to_recordset($2::jsonb) as x(chapter integer,number integer,"osisId" text,original text,"omittedInBase" boolean) join public.chapters c on c.book_id=$1 and c.number=x.chapter on conflict do nothing',[target.id,records]);
+   await q('insert into public.verse_translations(verse_id,translation_id,body) select v.id,$1::bigint,x.translation from jsonb_to_recordset($2::jsonb) as x("osisId" text,translation text) join public.verses v on v.osis_id=x."osisId" on conflict do nothing',[standard.id,records]);
+  }
+ }
+}
+
 const project=await first("insert into public.projects(slug,title,owner_id) values('review-fixture','Review fixture',$1) returning id",[owner]);
 await q("insert into public.project_members(project_id,user_id,role,access_level) values($1,$2,'viewer','reply_only'),($1,$3,'viewer','read_only')",[project.id,recipient,viewer]);
 if(translationDraftFixture||sectionDraftFixture)await q("update public.project_members set role='editor',access_level='full_editor' where project_id=$1 and user_id=$2",[project.id,recipient]);
@@ -489,11 +505,12 @@ const api=createServer(async(req,res)=>{
     if(name==="open_personal_review_reply")return rows("select * from public.open_personal_review_reply($1)",[info.p_reply]);
     if(name==="review_mention_candidates")return rows("select * from public.review_mention_candidates($1)",[info.p_project]);
     if(name==="studio_member_icons")return rows("select * from public.studio_member_icons($1)",[info.p_project]);
+    if(findReplaceFixture&&name==="books")return rows("select b.*,jsonb_build_object('title',w.title,'language_code',w.language_code,'sort_order',w.sort_order) works,jsonb_build_array(jsonb_build_object('number',1)) chapters from public.books b join public.works w on w.id=b.work_id where w.slug in ('tanakh','nt') and ($1::text is null or b.slug=$1) and ($2::bigint is null or b.id=$2) and ($3::bigint is null or b.work_id=$3) and ($4::text is null or b.osis_code=$4) order by b.sort_order",[eq(url,"slug"),eq(url,"id"),eq(url,"work_id"),eq(url,"osis_code")]);
     if((comparisonFixture||translationFamilyFixture)&&name==="books")return rows("select b.*,jsonb_build_object('title',w.title,'language_code',w.language_code,'sort_order',w.sort_order) works,jsonb_build_array(jsonb_build_object('number',1)) chapters from public.books b join public.works w on w.id=b.work_id where ($1::text is null or b.slug=$1) and ($2::text is null or b.osis_code=$2) and b.slug in ('genesis','matthew')",[eq(url,"slug"),eq(url,"osis_code")]);
-    if((comparisonFixture||translationFamilyFixture)&&name==="chapters")return rows("select id,book_id,number from public.chapters where ($1::bigint is null or book_id=$1) and ($2::int is null or number=$2)",[eq(url,"book_id"),eq(url,"number")]);
-    if((comparisonFixture||translationFamilyFixture)&&name==="verses")return rows("select v.*,coalesce((select jsonb_agg(jsonb_build_object('body',t.body,'translation_id',t.translation_id)) from public.verse_translations t where t.verse_id=v.id),'[]') verse_translations from public.verses v where ($1::bigint is null or chapter_id=$1) and ($2::bigint is null or v.id=$2) and ($3::integer is null or v.number=$3) order by v.number",[eq(url,"chapter_id"),eq(url,"id"),eq(url,"number")]);
-    if((comparisonFixture||translationFamilyFixture)&&name==="work_base_translations")return rows("select w.*,jsonb_build_object('title',t.title) translations from public.work_base_translations w join public.translations t on t.id=w.translation_id where work_id=$1",[eq(url,"work_id")]);
-    if((comparisonFixture||translationFamilyFixture)&&name==="translations")return rows("select * from public.translations where ($1::text is null or slug=$1) and ($2::bigint is null or id=$2)",[eq(url,"slug"),eq(url,"id")]);
+    if((comparisonFixture||translationFamilyFixture||findReplaceFixture)&&name==="chapters")return rows("select id,book_id,number from public.chapters where ($1::bigint is null or book_id=$1) and ($2::int is null or number=$2)",[eq(url,"book_id"),eq(url,"number")]);
+    if((comparisonFixture||translationFamilyFixture||findReplaceFixture)&&name==="verses")return rows("select v.*,coalesce((select jsonb_agg(jsonb_build_object('body',t.body,'translation_id',t.translation_id)) from public.verse_translations t where t.verse_id=v.id),'[]') verse_translations from public.verses v where ($1::bigint is null or chapter_id=$1) and ($2::bigint is null or v.id=$2) and ($3::integer is null or v.number=$3) order by v.number",[eq(url,"chapter_id"),eq(url,"id"),eq(url,"number")]);
+    if((comparisonFixture||translationFamilyFixture||findReplaceFixture)&&name==="work_base_translations")return rows("select w.*,jsonb_build_object('title',t.title) translations from public.work_base_translations w join public.translations t on t.id=w.translation_id where work_id=$1",[eq(url,"work_id")]);
+    if((comparisonFixture||translationFamilyFixture||findReplaceFixture)&&name==="translations")return rows("select * from public.translations where ($1::text is null or slug=$1) and ($2::bigint is null or id=$2)",[eq(url,"slug"),eq(url,"id")]);
     if(name==="project_books")return rows("select book_id from public.project_books where project_id=$1",[eq(url,"project_id")]);
     if(name==="books")return rows("select b.*,jsonb_build_object('title',w.title,'language_code',w.language_code,'sort_order',w.sort_order) works,jsonb_build_array(jsonb_build_object('number',1)) chapters from public.books b join public.works w on w.id=b.work_id where b.slug='genesis'");
     if(name==="chapters")return rows("select id,book_id,number from public.chapters where book_id=$1",[book.id]);
@@ -502,6 +519,10 @@ const api=createServer(async(req,res)=>{
     if(name==="translations")return rows("select * from public.translations where id=$1",[translation.id]);
     if(name==="project_verse_translations")return rows("select verse_id,body,is_edited,updated_at::text updated_at from public.project_verse_translations where project_id=$1",[eq(url,"project_id")]);
     if(name==="project_verse_translation_footnotes")return rows("select verse_id,sort_order,body from public.project_verse_translation_footnotes where project_id=$1 order by sort_order",[eq(url,"project_id")]);
+    if(findReplaceFixture&&name==="project_bulk_translation_verses")return (await first("select public.project_bulk_translation_verses($1,$2::bigint[]) data",[info.p_project,info.p_verses])).data;
+    if(findReplaceFixture&&name==="manuscript_replace_preview_page_v2")return (await first("select public.manuscript_replace_preview_page_v2($1,$2,$3,$4,$5,$6,$7,$8,$9) data",[info.p_project,info.p_work,info.p_edition,info.p_revision,info.p_base,info.p_kind,info.p_book,info.p_after,info.p_limit])).data;
+    if(findReplaceFixture&&name==="manuscript_replace_commit_v2")return (await first("select public.manuscript_replace_commit_v2($1,$2,$3,$4,$5,$6,$7,$8,$9::jsonb) data",[info.p_project,info.p_work,info.p_edition,info.p_revision,info.p_base,info.p_kind,info.p_book,info.p_name,JSON.stringify(info.p_changes)])).data;
+    if(findReplaceFixture&&name==="manuscript_replace_undo_v2")return (await first("select public.manuscript_replace_undo_v2($1,$2,$3,$4::uuid) data",[info.p_project,info.p_work,info.p_edition,info.p_batch])).data;
     if(name==="manuscript_replace_available")return (await first("select public.manuscript_replace_available() data")).data;
     if(name==="manuscript_replace_preview")return (await first("select public.manuscript_replace_preview($1,$2,$3,$4,$5) data",[info.p_project,info.p_work,info.p_edition,info.p_kind,info.p_book])).data;
     if(name==="manuscript_replace_commit")return (await first("select public.manuscript_replace_commit($1,$2,$3,$4,$5,$6::jsonb) data",[info.p_project,info.p_work,info.p_edition,info.p_kind,info.p_book,JSON.stringify(info.p_changes)])).data;
@@ -1127,6 +1148,60 @@ try{
    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
    const v=await make(viewer,width),outside=await v.newPage();await outside.goto(settings);assert.equal(await outside.getByRole("link",{name:/Find & Replace/}).count(),0);await outside.goto(route);assert(!(await outside.locator("body").innerText()).includes("Messiah, messiah"));await v.close();await c.close();console.log(width,"Find & Replace preview/cancel/apply/undo, preserved case and notes, viewer exclusion PASS");
   }
+
+  // Reproduce the owner-reported effective native verse before any custom
+  // edition exists, then actually save, reopen and undo at each viewport.
+  const nt=await first("select id from public.works where slug='nt'");
+  const matt=await first("select id from public.verses where osis_id='Matt.1.23'");
+  const native=await first("select t.body from public.verse_translations t join public.translations e on e.id=t.translation_id where e.slug='web' and t.verse_id=$1",[matt.id]);
+  assert.match(native.body,/\bvirgin\b/i);
+  for(const width of [320,390,1280]){
+   const slug="bulk-first-"+width;
+   const fresh=await serial(()=>first("insert into public.projects(slug,title,owner_id) values($1,'Bulk first fixture',$2) returning id",[slug,owner]));
+   const c=await make(owner,width),p=await c.newPage();p.setDefaultTimeout(60000);
+   await p.goto(base+"/projects/"+slug+"/find-replace");await p.getByRole("heading",{name:"Find & Replace"}).waitFor();
+   await p.getByRole("combobox",{name:"Translation",exact:true}).click();await p.getByRole("option",{name:/New Testament.*World English Bible.*new/i}).click();
+   await p.getByRole("textbox",{name:"Find",exact:true}).fill("virgin");await p.getByRole("textbox",{name:"Replace with",exact:true}).fill("young maiden");
+   await p.getByRole("button",{name:"Preview matches"}).click();
+   const hit=p.getByRole("listitem").filter({has:p.getByRole("link",{name:"Matthew 1:23 · translation",exact:true})});await hit.waitFor();
+   const untouched=()=>serial(()=>first("select (select count(*) from public.project_verse_translations where project_id=$1) as edits,(select count(*) from private.project_named_translation_editions where project_id=$1) as names,(select locked_at from public.project_translation_settings where project_id=$1) as lock",[fresh.id]));
+   assert.deepEqual(await untouched(),{edits:0,names:0,lock:null});
+   await hit.getByRole("checkbox").check();await p.getByRole("textbox",{name:"Translation name",exact:true}).fill("Bulk NT "+width);
+   await p.getByRole("button",{name:"Replace 1",exact:true}).click();await p.getByRole("dialog").getByRole("button",{name:"Cancel",exact:true}).click();assert.deepEqual(await untouched(),{edits:0,names:0,lock:null});
+   await p.getByRole("button",{name:"Replace 1",exact:true}).click();await p.getByRole("dialog").getByRole("button",{name:"Replace 1",exact:true}).click();await p.getByText("1 replacements applied.",{exact:true}).waitFor();
+   assert.match((await serial(()=>first("select body from public.project_verse_translations where project_id=$1 and verse_id=$2",[fresh.id,matt.id]))).body,/young maiden/);
+   assert.equal((await untouched()).names,1);assert((await untouched()).lock);
+   assert.match(await p.getByRole("combobox",{name:"Translation",exact:true}).innerText(),new RegExp("Bulk NT "+width));assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+   await p.goto(base+"/projects/"+slug+"/commentary/matthew/1");
+   const verseRow=p.locator('[id="Matt.1.23"]');await verseRow.waitFor();assert.match(await verseRow.innerText(),/young maiden/);assert.equal(await verseRow.locator('[data-edited-translation]').count(),0);
+   await p.goto(base+"/projects/"+slug+"/find-replace");await p.getByRole("button",{name:/Undo last replacement/}).click();await p.getByText("Replacement undone.",{exact:true}).waitFor();
+   const restored=await serial(()=>first("select body,is_edited from public.project_verse_translations where project_id=$1 and verse_id=$2",[fresh.id,matt.id]));
+   assert.equal(restored.body,native.body);assert.equal(restored.is_edited,false);
+   // Existing named edition now finds the original effective verse again.
+   await p.getByRole("textbox",{name:"Find",exact:true}).fill("virgin");await p.getByRole("textbox",{name:"Replace with",exact:true}).fill("young maiden");await p.getByRole("button",{name:"Preview matches"}).click();await hit.waitFor();
+   if(width===1280){
+    await p.getByRole("textbox",{name:"Find",exact:true}).fill("Jesus");await p.getByRole("textbox",{name:"Replace with",exact:true}).fill("Yeshua");await p.getByRole("button",{name:"Preview matches"}).click();
+    const heading=p.getByRole("heading",{name:/^\d+ matches$/});await heading.waitFor();const count=Number((await heading.innerText()).split(" ")[0]);assert(count>500&&count<4000);
+    assert(await p.getByRole("checkbox").count()<=60);await p.getByRole("button",{name:"Next matches"}).click();await p.getByRole("button",{name:"Select all",exact:true}).click();await p.getByRole("button",{name:"Replace "+count,exact:true}).click();await p.getByRole("dialog").getByRole("button",{name:"Replace "+count,exact:true}).click();await p.getByText(count+" replacements applied.",{exact:true}).waitFor({timeout:120000});
+    assert((await serial(()=>first("select count(*)::int count from public.project_verse_translations where project_id=$1 and is_edited",[fresh.id]))).count>500);
+    await p.getByRole("button",{name:"Undo "+count+" replacements",exact:true}).click();await p.getByText("Replacement undone.",{exact:true}).waitFor({timeout:120000});
+    assert.equal((await serial(()=>first("select count(*)::int count from public.project_verse_translations where project_id=$1 and is_edited",[fresh.id]))).count,0);
+    console.log("Whole NT Jesus → Yeshua",count,"matches; bounded review, real atomic apply and Undo PASS");
+    const firstBulk=async(find,replacement)=>{
+     await p.getByRole("textbox",{name:"Find",exact:true}).fill(find);await p.getByRole("textbox",{name:"Replace with",exact:true}).fill(replacement);await p.getByRole("button",{name:"Preview matches"}).click();await hit.waitFor();
+     await hit.getByRole("checkbox").check();await p.getByRole("button",{name:"Replace 1",exact:true}).click();await p.getByRole("dialog").getByRole("button",{name:"Replace 1",exact:true}).click();await p.getByText("1 replacements applied.",{exact:true}).waitFor();
+    };
+    await firstBulk("virgin","young maiden");
+    await p.goto(base+"/projects/"+slug+"/commentary/matthew/1");await verseRow.waitFor();assert.match(await verseRow.innerText(),/young maiden/);assert.equal(await verseRow.locator("[data-edited-translation]").count(),0);
+    await verseRow.hover();await verseRow.getByRole("button",{name:"Edit translation for Matthew 1:23",exact:true}).click();
+    const editor=p.getByRole("textbox",{name:"English translation",exact:true});await editor.fill("Deliberate young maiden wording");await p.getByRole("button",{name:"Save translation",exact:true}).click();await p.getByText("Translation saved.",{exact:true}).first().waitFor();await verseRow.locator("[data-edited-translation]").waitFor();
+    await p.goto(base+"/projects/"+slug+"/find-replace");await firstBulk("maiden","woman");await p.goto(base+"/projects/"+slug+"/commentary/matthew/1");await verseRow.waitFor();assert.match(await verseRow.innerText(),/young woman/);await verseRow.locator("[data-edited-translation]").waitFor();
+    await p.goto(base+"/projects/"+slug+"/find-replace");await p.getByRole("button",{name:/Undo last replacement/}).click();await p.getByText("Replacement undone.",{exact:true}).waitFor();await p.goto(base+"/projects/"+slug+"/commentary/matthew/1");await verseRow.waitFor();assert.match(await verseRow.innerText(),/young maiden/);await verseRow.locator("[data-edited-translation]").waitFor();
+    console.log("Manual after bulk, bulk after manual, exact reader text and manual marker after Undo PASS");
+   }
+   await c.close();console.log(width,"native Matthew 1:23 preview, unnamed/cancel, first edition save, reload/Undo and re-preview PASS");
+  }
+  assert.equal((await serial(()=>first("select t.body from public.verse_translations t join public.translations e on e.id=t.translation_id where e.slug='web' and t.verse_id=$1",[matt.id]))).body,native.body);
   // Exercise the all-content scope and selected-only apply against real saved
   // structured commentary/article rows. The export pipeline receives the actual
   // stored verse, notes, document and article resulting from the browser action.

@@ -15,6 +15,11 @@ on:
         required: false
         default: false
         type: boolean
+      verify_find_replace:
+        description: Also check Find & Replace in new synthetic projects, which must be deleted by hand afterwards
+        required: false
+        default: false
+        type: boolean
   schedule:
     - cron: '17 */3 * * *'
 
@@ -48,6 +53,7 @@ jobs:
           DRASHX_QA_STAGE_URL: ${{ inputs.stage_url || vars.DRASHX_STAGING_QA_URL }}
           DRASHX_QA_EXPECTED_COMMIT: ${{ inputs.expected_commit }}
           DRASHX_QA_PROJECT_ICON: ${{ inputs.verify_project_icon }}
+          DRASHX_QA_FIND_REPLACE: ${{ inputs.verify_find_replace }}
           DRASHX_QA_EMAIL: ${{ secrets.DRASHX_STAGING_QA_EMAIL }}
           DRASHX_QA_PASSWORD: ${{ secrets.DRASHX_STAGING_QA_PASSWORD }}
         run: node scripts/verify-unattended-staging.mjs
