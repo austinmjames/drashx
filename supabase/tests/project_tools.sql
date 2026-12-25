@@ -43,6 +43,15 @@ do $$ declare p bigint:=current_setting('drashx.tools.project')::bigint;c bigint
  r:=public.transition_chapter_review(p,ch,'submit',0);
  if r->>'state'<>'in_review' or (r->>'revision')::int<>1 then raise exception 'submit failed';end if;
  begin perform public.transition_chapter_review(p,ch,'approve',0);raise exception 'stale approval accepted';exception when serialization_failure then null;end;
+ -- verse approvals: own status and revision, chapter untouched
+ r:=public.list_verse_reviews(p,ch);
+ if jsonb_array_length(r->'verses')=0 or jsonb_array_length(r->'reviews')<>0 then raise exception 'verse list wrong';end if;
+ begin perform public.transition_verse_review(p,v,'approve',0);raise exception 'approved a draft verse';exception when invalid_parameter_value then null;end;
+ begin perform public.transition_verse_review(p,-1,'submit',0);raise exception 'unknown verse accepted';exception when invalid_parameter_value then null;end;
+ r:=public.transition_verse_review(p,v,'submit',0);
+ if r->>'state'<>'in_review' or (r->>'revision')::int<>1 then raise exception 'verse submit failed';end if;
+ begin perform public.transition_verse_review(p,v,'approve',0);raise exception 'stale verse approval accepted';exception when serialization_failure then null;end;
+ if public.list_verse_reviews(p,ch)->'reviews'->0->>'state'<>'in_review' or public.list_chapter_reviews(p)->'reviews'->0->>'revision'<>'1' then raise exception 'verse review mixed with chapter';end if;
  -- editions
  perform public.record_project_edition(p,1,'{"fields":{"title":"A"}}');
  begin perform public.record_project_edition(p,1,'{}');raise exception 'edition replaced';exception when serialization_failure then null;end;
@@ -66,24 +75,28 @@ do $$ declare p bigint:=current_setting('drashx.tools.project')::bigint;ch bigin
  select chapter_id into ch from public.verses where id=current_setting('drashx.tools.verse')::bigint;
  perform public.save_project_document(p,'sources','',0,'[]');
  begin perform public.transition_chapter_review(p,ch,'approve',1);raise exception 'editor approved';exception when insufficient_privilege then null;end;
+ begin perform public.transition_verse_review(p,current_setting('drashx.tools.verse')::bigint,'approve',1);raise exception 'editor approved a verse';exception when insufficient_privilege then null;end;
+ perform public.transition_verse_review(p,current_setting('drashx.tools.verse')::bigint,'withdraw',1);
  begin perform public.record_project_edition(p,2,'{}');raise exception 'editor recorded edition';exception when insufficient_privilege then null;end;
  perform public.transition_chapter_review(p,ch,'withdraw',1);
 end $$;
 select set_config('request.jwt.claim.sub','19900000-0000-4000-8000-000000000002',true);
 do $$ declare p bigint:=current_setting('drashx.tools.project')::bigint;begin
  if (public.read_project_document(p,'glossary')->>'canEdit')::boolean or (public.read_project_document(p,'glossary')->>'revision')::int<>2 then raise exception 'viewer read failed';end if;
+ if (public.list_verse_reviews(p,(select chapter_id from public.verses where id=current_setting('drashx.tools.verse')::bigint))->>'canEdit')::boolean then raise exception 'viewer may edit verses';end if;
+ begin perform public.transition_verse_review(p,current_setting('drashx.tools.verse')::bigint,'submit',2);raise exception 'viewer moved a verse';exception when insufficient_privilege then null;end;
  if public.list_project_revisions(p) is not null or public.read_project_revision(p,1) is not null then raise exception 'viewer read drafts';end if;
  begin perform public.keep_current_wording(p,'commentary',1);raise exception 'viewer kept wording';exception when insufficient_privilege then null;end;
  begin perform public.save_project_document(p,'glossary','',2,'[]');raise exception 'viewer wrote';exception when insufficient_privilege then null;end;
 end $$;
 select set_config('request.jwt.claim.sub','19900000-0000-4000-8000-000000000003',true);
 do $$ declare p bigint:=current_setting('drashx.tools.project')::bigint;begin
- if public.project_tools_available(p) or public.read_project_document(p,'glossary') is not null or public.list_chapter_reviews(p) is not null or public.list_project_editions(p) is not null or public.list_project_revisions(p) is not null then raise exception 'foreign project leaked';end if;
+ if public.project_tools_available(p) or public.read_project_document(p,'glossary') is not null or public.list_chapter_reviews(p) is not null or public.list_verse_reviews(p,1) is not null or public.list_project_editions(p) is not null or public.list_project_revisions(p) is not null then raise exception 'foreign project leaked';end if;
 end $$;
 reset role;
 delete from public.commentaries where project_id=current_setting('drashx.tools.project')::bigint;
 do $$ begin
  if exists(select 1 from private.project_revisions where kind='commentary') then raise exception 'deleted commentary kept its history';end if;
- if has_table_privilege('authenticated','private.project_documents','select') or has_function_privilege('anon','public.read_project_document(bigint,text,text)','execute') or has_function_privilege('authenticated','private.keep_project_revision()','execute') then raise exception 'grant leak';end if;
+ if has_table_privilege('authenticated','private.project_documents','select') or has_table_privilege('authenticated','private.project_verse_reviews','select') or has_function_privilege('anon','public.transition_verse_review(bigint,bigint,text,integer)','execute') or has_function_privilege('anon','public.read_project_document(bigint,text,text)','execute') or has_function_privilege('authenticated','private.keep_project_revision()','execute') then raise exception 'grant leak';end if;
 end $$;
 rollback;

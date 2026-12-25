@@ -585,20 +585,20 @@ body:not(:has(:is(header[data-workspace-route="true"],.dx-project-layout:not([hi
 
 
 @media (forced-colors: active) {
-  [data-reader-switch-track] {
+  [data-switch-track] {
     forced-color-adjust: none;
     border-color: CanvasText;
     background: Canvas;
   }
-  [data-reader-switch-thumb] {
+  [data-switch-thumb] {
     background: CanvasText;
     color: Canvas;
   }
-  [role="switch"][aria-checked="true"] [data-reader-switch-track] {
+  :is([role="switch"][aria-checked="true"] [data-switch-track], [role="switch"]:checked ~ [data-switch-track]) {
     border-color: Highlight;
     background: Highlight;
   }
-  [role="switch"][aria-checked="true"] [data-reader-switch-thumb] {
+  :is([role="switch"][aria-checked="true"] [data-switch-thumb], [role="switch"]:checked ~ [data-switch-thumb]) {
     background: HighlightText;
     color: Highlight;
   }

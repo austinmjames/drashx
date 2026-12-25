@@ -7,6 +7,7 @@ import { ChevronDown, Pencil, Italic, Trash2 } from "lucide-react";
 import { useId, useLayoutEffect, useRef, useState } from "react";
 import {useActionConfirmation} from "./action-confirmation";
 import {showActionToast} from "./action-toast";
+import { CitationInsert, type ProjectSources } from "./citation-insert";
 import { dialogSurfaceClass } from "./dialog-surface";
 import { accountButtonClass, accountControlClass, accountSecondaryButtonClass } from "./account-fields";
 import { FootnoteText } from "./footnote-text";
@@ -21,8 +22,9 @@ const footnoteExtensions = [StarterKit.configure({
   blockquote:false,bold:false,bulletList:false,code:false,codeBlock:false,heading:false,
   horizontalRule:false,link:false,listItem:false,listKeymap:false,orderedList:false,strike:false,underline:false,
 })];
-export function ManuscriptFootnoteControls({ editor, icon, buttonClass, disabled, unlinked = [], changeUnlinked, confirmUnlinkedRemoval, render }:{
+export function ManuscriptFootnoteControls({ editor, icon, buttonClass, disabled, unlinked = [], changeUnlinked, confirmUnlinkedRemoval, sources, render }:{
   editor: Editor | null; icon: React.ReactNode; buttonClass: string; disabled?: boolean;
+  sources?: ProjectSources;
   unlinked?: Unlinked[]; changeUnlinked?: (rows: Unlinked[]) => void;
   confirmUnlinkedRemoval?: (apply: () => void) => void;
   render: (controls: { button: React.ReactNode; list: React.ReactNode }) => React.ReactNode;
@@ -139,7 +141,7 @@ export function ManuscriptFootnoteControls({ editor, icon, buttonClass, disabled
   </details> : null;
   return <>{render({button,list})}
     <dialog ref={dialog} aria-labelledby={id}
-      onKeyDownCapture={event=>{if(event.key==="Escape"){event.preventDefault();event.stopPropagation();dialog.current?.close();}}}
+      onKeyDownCapture={event=>{if(event.key==="Escape"&&event.target instanceof Node&&dialog.current?.contains(event.target)){event.preventDefault();event.stopPropagation();dialog.current?.close();}}}
       onClose={()=>{if (resumeEditor.current) editor?.commands.focus();else returnTo.current?.focus({preventScroll:true});}}
       className={dialogSurfaceClass + " m-auto w-[min(32rem,calc(100%-2rem))] max-h-[85dvh] overflow-auto p-5"}>
       <div className="grid gap-3">
@@ -147,11 +149,14 @@ export function ManuscriptFootnoteControls({ editor, icon, buttonClass, disabled
         <div className="grid gap-1">
           <div className="flex items-center justify-between">
             <span className="text-sm font-medium">Footnote text</span>
+            <span className="flex items-center">
+            {sources&&<CitationInsert editor={footnoteEditor} sources={sources} full disabled={disabled} className={listIcon}/>}
             <button type="button" aria-label="Italic" aria-pressed={draft?.italic ?? false} title="Italic"
               className={`${listIcon} ${draft?.italic ? "bg-md-secondary-container text-md-on-secondary-container" : ""}`}
               onMouseDown={event=>event.preventDefault()}
               disabled={disabled||!footnoteEditor}
-              onClick={()=>footnoteEditor?.chain().focus().toggleItalic().run()}><Italic aria-hidden="true" className="size-4"/></button>
+              onClick={()=>footnoteEditor?.chain().focus().toggleItalic().run()}><Italic aria-hidden="true" className="size-5"/></button>
+            </span>
           </div>
           <EditorContent editor={footnoteEditor}/>
           {body.length > footnoteBodyLimit && <p role="alert" className="text-sm text-status-error">This footnote is too long. Shorten the text or formatting.</p>}

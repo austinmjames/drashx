@@ -3,7 +3,8 @@ import { revalidatePath } from "next/cache";
 import { currentUser } from "@/lib/supabase/server";
 import { normalizeStudioDocument, studioFootnotes } from "@/lib/studio-document";
 import { normalizeDocument, type DocumentKind } from "@/lib/project-tools";
-import { listRevisions, projectToolsAvailable, type ChapterReview, type RevisionItem } from "@/lib/project-tools-server";
+import type { CitationRecord } from "@/lib/citation-records";
+import { listRevisions, listVerseReviews, projectToolsAvailable, readProjectDocument, type ChapterReview, type RevisionItem, type VerseReview, type VerseReviews } from "@/lib/project-tools-server";
 import { createEditionSnapshot } from "@/lib/edition-snapshot";
 
 const KINDS: readonly string[] = ["sources", "outline", "glossary", "style_guide", "layouts", "alignment"] satisfies DocumentKind[];
@@ -29,14 +30,29 @@ export async function saveDocument(project: number, kind: DocumentKind, key: str
   return { revision: data, body: checked.body };
 }
 
-export async function moveChapterReview(project: number, chapter: number, action: string, revision: number): Promise<{ review?: ChapterReview; error?: string }> {
-  if (!id(chapter) || typeof action !== "string" || !revisionOk(revision)) return { error: "Choose a chapter and try again." };
+const movedText = { chapter: "This chapter’s status changed. Reload the page to see the latest.", verse: "This verse’s status changed. Reload the page to see the latest." };
+async function moveReview<T>(project: number, item: "chapter" | "verse", itemId: number, action: string, revision: number): Promise<{ review?: T; error?: string }> {
+  if (!id(itemId) || typeof action !== "string" || !revisionOk(revision)) return { error: `Choose a ${item} and try again.` };
   const ctx = await session(project);
   if (!ctx) return { error: unavailable };
-  const { data, error } = await ctx.supabase.rpc("transition_chapter_review", { p_project: project, p_chapter: chapter, p_action: action, p_revision: revision });
-  if (error?.code === "40001" || error?.code === "22023") return { error: "This chapter’s status changed. Reload the page to see the latest." };
-  if (error?.code === "42501") return { error: "Only project admins can approve chapters." };
-  return error || !data ? { error: "The status was not saved. Try again." } : { review: data as ChapterReview };
+  const values = { p_project: project, p_action: action, p_revision: revision };
+  const { data, error } = item === "chapter" ? await ctx.supabase.rpc("transition_chapter_review", { ...values, p_chapter: itemId }) : await ctx.supabase.rpc("transition_verse_review", { ...values, p_verse: itemId });
+  if (error?.code === "40001" || error?.code === "22023") return { error: movedText[item] };
+  if (error?.code === "42501") return { error: `Only project admins can approve ${item}s.` };
+  return error || !data ? { error: "The status was not saved. Try again." } : { review: data as T };
+}
+export async function moveChapterReview(project: number, chapter: number, action: string, revision: number) { return moveReview<ChapterReview>(project, "chapter", chapter, action, revision); }
+export async function moveVerseReview(project: number, verse: number, action: string, revision: number) { return moveReview<VerseReview>(project, "verse", verse, action, revision); }
+export async function verseReviews(project: number, chapter: number): Promise<VerseReviews | null> {
+  const ctx = id(chapter) ? await session(project) : null;
+  return ctx && listVerseReviews(ctx.supabase, project, chapter);
+}
+
+/** The project's sources, for citing one from an editor. */
+export async function loadSources(project: number): Promise<{ records?: CitationRecord[]; error?: string }> {
+  const ctx = await session(project);
+  const document = ctx && await readProjectDocument(ctx.supabase, project, "sources");
+  return document ? { records: document.body } : { error: "Your sources couldn’t be loaded. Try again." };
 }
 
 export async function recordEdition(project: number, number: number, metadata: Record<string, string>, printable: string[], details: { books: number; trim: string }): Promise<{ edition?: { number: number; snapshot: unknown; createdAt: string }; error?: string }> {

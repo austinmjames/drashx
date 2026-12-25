@@ -6,9 +6,9 @@ Read from the code, not by viewing every screen. "Not built" means no matching c
 
 | Status | Meaning | Rows |
 | --- | --- | --- |
-| Shared | A shared part exists; use it | 36 |
+| Shared | A shared part exists; use it | 37 |
 | One place | Built, but inside one screen or copied | 28 |
-| Partly | Some of the row is built | 33 |
+| Partly | Some of the row is built | 32 |
 | Not built | No matching code | 37 |
 | Decided against | A later decision rules it out | 3 |
 
@@ -16,7 +16,7 @@ Read from the code, not by viewing every screen. "Not built" means no matching c
 
 These are patterns the app already repeats. Do one at a time and change no other styling with it.
 
-1. **Switch** (UI-03): done, except the one in `reader-options.tsx`. Use `Switch` in forms and settings.
+1. **Switch** (UI-03): done. Use `Switch` in forms and settings.
 2. **Tabs** (UI-04): five tab lists, in `ProjectIconBuilder.tsx`, `word-study-tabs.tsx`, `intro-panel.tsx`, `custom-avatar-builder.tsx` and `settings-segments.tsx`. Share the keyboard handling and look.
 3. **Dialogs** (UI-06): every dialog, sheet and menu now takes its look from `app/components/dialog-surface.ts`. Only the export studio's side panel keeps its own, because it is a docked panel.
 4. **Text boxes** (UI-02): done.
@@ -66,7 +66,7 @@ These are patterns the app already repeats. Do one at a time and change no other
 | RES-01 | Filter Pill Bar (+ Add Filter) | Partly | `app/research/resources/page.tsx` | Search, not a row of filters |
 | RES-02 | Resource Directory Grid & List Card | One place | `app/research/resources/page.tsx` |  |
 | RES-03 | Downloadable Pack / Bibliography Card | Not built |  |  |
-| RES-04 | Citation Copy Widget | Partly | `app/components/citation-picker.tsx` | Built, but no screen uses it (#156) |
+| RES-04 | Citation Copy Widget | Shared | `app/components/citation-insert.tsx` | Commentary, article and footnote editors |
 | RES-05 | Search-Within-Resources Input | Shared | `app/components/research-search-action.tsx` |  |
 | RES-06 | Pagination / Infinite Load Footer | Partly | `app/components/word-study-tabs.tsx` | Load more here; other lists use their own links |
 | RES-07 | Tag / Tradition Badges | Shared | `app/components/neutral-pill.ts` |  |
@@ -104,7 +104,7 @@ These are patterns the app already repeats. Do one at a time and change no other
 | PRO-08 | Password Strength / Verification / Reset Flow | Partly | `app/register/registration-form.tsx` | No strength meter |
 | UI-01 | Button Family | Shared | `app/components/action-button.tsx` |  |
 | UI-02 | Text Input, Textarea, Select & Combobox | Shared | `app/components/form-field.tsx` | With SelectMenu |
-| UI-03 | Toggle, Checkbox & Radio Controls | Shared | `app/components/switch.tsx` | The reader options switch still to move |
+| UI-03 | Toggle, Checkbox & Radio Controls | Shared | `app/components/switch.tsx` |  |
 | UI-04 | Tabs (Underline & Pill Variants) | One place |  | Five separate tab lists |
 | UI-05 | Mobile Bottom Sheet | Shared | `app/components/dialog-surface.ts` | Uses `sheetSurfaceClass` |
 | UI-06 | Desktop Anchored Popover & Modal Dialog | Shared | `app/components/modal-dialog.tsx` | Menus and cards use `anchoredSurfaceClass` |

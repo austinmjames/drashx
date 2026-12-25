@@ -29,6 +29,7 @@ import {PendingIndicator} from "@/app/components/pending-indicator";
 import {keepTranslationDraft,recoverTranslationDraft,discardTranslationDraft,type TranslationDraft,type TranslationDraftScope} from "@/lib/translation-draft";
 import { commentaryDraftStorage, discardCommentaryDraft, keepCommentaryDraft, recoverCommentaryDraft, type CommentaryDraft, type CommentaryDraftScope } from "@/lib/commentary-draft";
 import { normalizeStudioDocument, unpackStudioEditorDocument, type StudioFootnote } from "@/lib/studio-document";
+import { CitationInsert, type ProjectSources } from "@/app/components/citation-insert";
 import { ManuscriptFootnoteControls } from "@/app/components/manuscript-footnote-controls";
 import { FootnoteReference, replaceFootnoteDocument } from "@/app/components/manuscript-footnote-node";
 import { openTranslationFootnotes, packTranslationFootnotes, translationBodyLimit } from "@/lib/translation-footnotes";
@@ -120,7 +121,7 @@ export function StudioActionForm({ action, children, confirm, reset = false, clo
 
 type TranslationRevision={updatedAt:string|null;notes:StudioFootnote[];baseline:string};
 import type {TranslationFamilyEdition} from "@/lib/project-translation-families";
-type EditorProps = {namedEdition?:NamedProjectTranslation; familyChoices?:TranslationFamilyEdition[]; proposedFamilyChoice?:TranslationFamilyEdition|null; suggestedTranslationName?:string; proposedTranslationName?:string; translationDraftScope?:TranslationDraftScope;translationRevision?:TranslationRevision;draftScope?: CommentaryDraftScope; draftBaseline?: string; adminEditConfirmed?: boolean; translationBase?: ProjectTranslationBase; firstEditEdition?: string; action: Action; searchArticles?: (query:string) => ReturnType<typeof findCommentaryArticles>; verse: number; op: "translation" | "commentary"; title?: string;
+type EditorProps = {sources?:ProjectSources; namedEdition?:NamedProjectTranslation; familyChoices?:TranslationFamilyEdition[]; proposedFamilyChoice?:TranslationFamilyEdition|null; suggestedTranslationName?:string; proposedTranslationName?:string; translationDraftScope?:TranslationDraftScope;translationRevision?:TranslationRevision;draftScope?: CommentaryDraftScope; draftBaseline?: string; adminEditConfirmed?: boolean; translationBase?: ProjectTranslationBase; firstEditEdition?: string; action: Action; searchArticles?: (query:string) => ReturnType<typeof findCommentaryArticles>; verse: number; op: "translation" | "commentary"; title?: string;
   entry?: number; document?: CommentaryNode; value?: string; style?: string; end?: number; endChoices?: {value: number; label: string}[];
   footnotes: StudioFootnote[]; label: string; targetReference: string; open?: boolean; edited?: boolean; hideTrigger?: boolean; lockFullPanel?: boolean; placement?: CommentaryPlacement; positionNeedsChoice?: boolean; composerHeader?: ReactNode; onPositionConflict?: () => void; onDismiss?: (result?: StudioResult) => void };
 
@@ -209,7 +210,7 @@ export function StudioEditor({ children, ...props }: EditorProps & { children?: 
   </div>;
 }
 
-function StudioEditorForm({ namedEdition, proposedTranslationName, proposedFamilyChoice, action, adminEditConfirmed, searchArticles, verse, op, title, entry, document, value, style, end, endChoices, footnotes, edited, hideTrigger, fullPanel, translationBase, lockFullPanel, positionNeedsChoice, placement, draftScope, draftBaseline, translationDraftScope, translationRevision, toggleFullPanel, onResult, onCancel }:
+function StudioEditorForm({ namedEdition, proposedTranslationName, proposedFamilyChoice, action, adminEditConfirmed, searchArticles, sources, verse, op, title, entry, document, value, style, end, endChoices, footnotes, edited, hideTrigger, fullPanel, translationBase, lockFullPanel, positionNeedsChoice, placement, draftScope, draftBaseline, translationDraftScope, translationRevision, toggleFullPanel, onResult, onCancel }:
   EditorProps & { fullPanel: boolean; toggleFullPanel: () => void; onResult: (result: StudioResult) => void; onCancel?: () => void }) {
   const translation = op === "translation";
   const refreshCommentary = useCommentaryRefresh();
@@ -651,6 +652,7 @@ function StudioEditorForm({ namedEdition, proposedTranslationName, proposedFamil
                     { type: "articleReference", attrs: reference }, { type: "text", text: " " },
                   ]).run();
                 }} />}
+              {editor && sources && <CitationInsert editor={editor} sources={sources} className={referenceIconButton} />}
               {!lockFullPanel && <button type="button" aria-label={expandLabel} title={expandLabel} aria-pressed={fullPanel}
                 className={`${accountSecondaryButtonClass} ms-auto min-w-12 px-0`}
                 onMouseDown={event => event.preventDefault()} onClick={toggleFullPanel}><ExpandIcon aria-hidden="true" className="size-4" /></button>}
@@ -710,7 +712,7 @@ function StudioEditorForm({ namedEdition, proposedTranslationName, proposedFamil
   </>;
   }
   return <><ManuscriptFootnoteControls editor={editor} disabled={pending || resetPending || Boolean(recovered)||translationBlocked}
-    icon={<ReferenceToolContents kind="footnote" label="Add footnote" />} buttonClass={referenceIconButton}
+    icon={<ReferenceToolContents kind="footnote" label="Add footnote" />} buttonClass={referenceIconButton} sources={sources}
     unlinked={notes} changeUnlinked={rows=>{if(submitting.current)return;setNotes(rows);touchDraft(value=>value+1);}} render={renderForm}
     confirmUnlinkedRemoval={translation ? apply => askRemove(1, apply) : undefined} />
     {translation && <dialog ref={removeDialog} aria-labelledby={removeTitle} aria-describedby={removeDescription}

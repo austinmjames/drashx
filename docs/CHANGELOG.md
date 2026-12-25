@@ -2,6 +2,20 @@
 
 Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [ROADMAP.md](ROADMAP.md) and the linked milestone specs. This log separates production releases from work that still needs a release or follow-up. Add entries newest first, with PR links, what changed, and how it was verified. Do not include private deployment credentials or user data.
 
+## December 25, 2026
+
+### Local candidate, awaiting review
+Branch `claude/search-citations-approvals`, built on #589, which must merge first. Nothing here is applied to the hosted database.
+
+- Analytics: page views now carry the session number and engagement value Google needs, so visitors should be counted, not only page views. The visitor number lasts for the browser tab, so a reload is not a new visitor. Not yet confirmed in Google's reports. (#142, #388)
+- Analytics popup: it stays until answered on every page except sign-in and acceptance, for members and guests alike, and a failed policy read no longer hides it. Members sent from Home to their project saw it appear and vanish. (#142, #388)
+- Cite a source from the commentary, article and footnote editors: short in the text, in full in a footnote. (#156)
+- Approve single verses under each chapter in Approvals. Chapter and verse statuses do not change each other. Needs `20261225090000_verse_reviews.sql`. (#160)
+- Ctrl+K or ⌘K goes to search from anywhere.
+- Reader options use the shared switch. (#497)
+
+Verification: full test suite, local schema and access tests, production build, and signed-in local runs at 320, 390, 768 and 1280px.
+
 ## December 24, 2026
 
 ### Local candidate, awaiting review
@@ -38,8 +52,6 @@ Branch `claude/keen-planck-6cfb80`. Pull request #589, open. Nothing here is app
 - Added planned map work to the roadmap: automatic travel paths (#084) and more map types (#102).
 
 Verification: full test suite, local schema and access tests, production build, and synthetic screens at 320, 390, 768 and 1280px in Light, Dark and Sepia. Hosted checks with real accounts are still open.
-
-Still open: citations are copied into notes by hand, not inserted by the editor, and approvals cover chapters, not single verses (#156, #160).
 
 ## December 23, 2026
 

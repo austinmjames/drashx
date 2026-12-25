@@ -104,9 +104,11 @@ These were not separate items in the previous roadmap. Each one is backlog.
 
 **Rules**
 - Off until `private.project_tool_controls.enabled` is true. While off, nothing is stored and the pages return not found.
-- Members can read the tools. Editors can change them. Only owners and admins approve chapters or record editions. Version history is for editors only.
+- Members can read the tools. Editors can change them. Only owners and admins approve chapters and verses or record editions. Version history is for editors only.
 - Each list is saved whole with a revision number, so a second editor gets a conflict message instead of overwriting.
 - Checks are advice and never change text. Approval does not lock or publish anything. Edition records cannot be changed.
 - History keeps 20 versions of each commentary or translation entry and 10 of each article. Deleting an entry deletes its history. A restore uses the normal save rules and keeps the wording it replaces.
 
-**Not done.** Inserting citations from the editor, approval of single verses, and custom paragraph styles (#163).
+**Citing.** Cite a source in the commentary, article and footnote editors adds plain text at the cursor: author and date in the text, the full reference in a footnote. Changing a source later does not change text already written.
+
+**Verses.** Each chapter in Approvals opens to its verses, with the same steps and people. Verse and chapter statuses are separate. Needs `20261225090000_verse_reviews.sql`.

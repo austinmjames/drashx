@@ -16,6 +16,7 @@ import { showActionToast } from "@/app/components/action-toast";
 import { MentionTextarea } from "../mention-textarea";
 import {articleCharacterCount,LEGACY_ARTICLE_LIMIT} from "@/lib/article-length";
 import { IntroEditor } from "./intro-editor";
+import type { ProjectSources } from "@/app/components/citation-insert";
 import { partitionReplyResolution } from "@/lib/reply-branch-resolution";
 import { groupReplyThreads } from "@/lib/reply-thread";
 import {parseMentionTargets,type MentionTarget} from "@/lib/personal-review";
@@ -56,8 +57,8 @@ function NoteForm({save, parent, quote, done, targetLabel, onCancelTarget, onPen
   </form>;
 }
 
-export function IntroArticle({article, projectId, children, notes, me, save, remove, addNote, initialEdit=false, backHref,backLabel="Back to articles",focusNote, manager=false,threaded=false,branchResolution=false,resolveNote,canResolveAny=false,canResolveOwn=false,articleMentions=false,replyAvailability=null,mentionAliases=[],planLimit=LEGACY_ARTICLE_LIMIT}: {
-  projectId:number; planLimit?:number; initialEdit?:boolean; backHref?:string;backLabel?:string;focusNote?:number; manager?:boolean; threaded?:boolean;branchResolution?:boolean;resolveNote?:Save;canResolveAny?:boolean;canResolveOwn?:boolean;articleMentions?:boolean;replyAvailability?:readonly string[]|null;mentionAliases?:readonly MentionTarget[];article: Article; children:ReactNode; notes:Note[]; me:string; save?:Save; remove?:()=>Promise<Result>; addNote?:Save;
+export function IntroArticle({article, projectId, children, notes, me, save, remove, addNote, initialEdit=false, backHref,backLabel="Back to articles",focusNote, manager=false,threaded=false,branchResolution=false,resolveNote,canResolveAny=false,canResolveOwn=false,articleMentions=false,replyAvailability=null,mentionAliases=[],planLimit=LEGACY_ARTICLE_LIMIT,sources}: {
+  sources?:ProjectSources; projectId:number; planLimit?:number; initialEdit?:boolean; backHref?:string;backLabel?:string;focusNote?:number; manager?:boolean; threaded?:boolean;branchResolution?:boolean;resolveNote?:Save;canResolveAny?:boolean;canResolveOwn?:boolean;articleMentions?:boolean;replyAvailability?:readonly string[]|null;mentionAliases?:readonly MentionTarget[];article: Article; children:ReactNode; notes:Note[]; me:string; save?:Save; remove?:()=>Promise<Result>; addNote?:Save;
 
 }) {
   const router=useRouter();
@@ -107,7 +108,7 @@ export function IntroArticle({article, projectId, children, notes, me, save, rem
   }
   if(edit && save)return <>{backHref && <div className={pageBackTitleRowClass}>
     <PageBackLink href={backHref} label={backLabel} guarded={manager}/><h1 className={pageTitleClass}>Edit article</h1>
-  </div>}<IntroEditor draftScope={{accountId:me,projectId,entryId:article.id,newTarget:null}} title={article.title??""} hideTitle={article.hide_title} document={article.body_doc??undefined} planLimit={planLimit} savedCount={articleCharacterCount(article.body)} revision={article.updated_at} save={save} onSaved={()=>setEdit(false)} onCancel={()=>{if(manager&&backHref)router.push(backHref);else setEdit(false);}}/></>;
+  </div>}<IntroEditor sources={sources} draftScope={{accountId:me,projectId,entryId:article.id,newTarget:null}} title={article.title??""} hideTitle={article.hide_title} document={article.body_doc??undefined} planLimit={planLimit} savedCount={articleCharacterCount(article.body)} revision={article.updated_at} save={save} onSaved={()=>setEdit(false)} onCancel={()=>{if(manager&&backHref)router.push(backHref);else setEdit(false);}}/></>;
   const roots=notes.filter(n=>n.parent_id===null);
   const rows=notes.map(note=>({...note,discussionId:article.id,parentId:note.parent_id,rootId:note.thread_root_id??null,createdAt:note.created_at,resolvedAt:note.resolved_at??null}));
   const partition=branchResolution?partitionReplyResolution(article.id,rows):null;

@@ -18,6 +18,7 @@ import {articleCharacterCount,articleCountLabel,effectiveArticleLimit,LEGACY_ART
 import { numberedArticleEditorDocument } from "@/lib/manuscript-footnotes";
 import { FootnoteReference,replaceFootnoteDocument } from "@/app/components/manuscript-footnote-node";
 import { footnotePlainText } from "@/lib/footnote-format";
+import { CitationInsert, type ProjectSources } from "@/app/components/citation-insert";
 import { ManuscriptFootnoteControls } from "@/app/components/manuscript-footnote-controls";
 import { useActionConfirmation } from "@/app/components/action-confirmation";
 import {commentaryDraftStorage} from "@/lib/commentary-draft";
@@ -35,7 +36,7 @@ const StyledNumbers = OrderedList.extend({
 const extensions = [StarterKit.configure({heading:{ levels:[2,3] }, orderedList:false, blockquote:false, code:false, codeBlock:false, link:false, strike:false, horizontalRule:false}), StyledNumbers, FootnoteReference];
 type Result = { error?: string; href?: string };
 
-export function IntroEditor({ title, hideTitle = false, document, planLimit=LEGACY_ARTICLE_LIMIT, savedCount=0, revision, draftScope, cancelHref, save, onCancel, onSaved }: { title: string; hideTitle?: boolean; document?: IntroNode;planLimit?:number;savedCount?:number;revision?:string;draftScope?:ArticleDraftScope;cancelHref?:string; save: (d:FormData)=>Promise<Result>; onCancel?:()=>void; onSaved?:()=>void }) {
+export function IntroEditor({ title, hideTitle = false, document, planLimit=LEGACY_ARTICLE_LIMIT, savedCount=0, revision, draftScope, sources, cancelHref, save, onCancel, onSaved }: { title: string; hideTitle?: boolean; document?: IntroNode;planLimit?:number;savedCount?:number;revision?:string;sources?:ProjectSources;draftScope?:ArticleDraftScope;cancelHref?:string; save: (d:FormData)=>Promise<Result>; onCancel?:()=>void; onSaved?:()=>void }) {
   const router = useRouter();
   const label = useId();
   const [pending, transition] = useTransition();
@@ -143,7 +144,7 @@ export function IntroEditor({ title, hideTitle = false, document, planLimit=LEGA
       finally{submitting.current=false;}
     });
   }
-  return <><ManuscriptFootnoteControls editor={editor} disabled={pending||blocked} buttonClass={referenceIconButton}
+  return <><ManuscriptFootnoteControls editor={editor} disabled={pending||blocked} buttonClass={referenceIconButton} sources={sources}
     icon={<ReferenceToolContents kind="footnote" label="Add footnote" />}
     render={({button,list})=><form data-dx-authoring-editor data-dx-authoring-dirty={dirty} aria-busy={pending||!draftReady} onSubmit={submit} className="grid min-w-0 w-full grid-cols-[minmax(0,1fr)] gap-4">
     {baseRevision!=="new"&&<input type="hidden" name="articleRevision" value={baseRevision}/>}
@@ -180,6 +181,7 @@ export function IntroEditor({ title, hideTitle = false, document, planLimit=LEGA
           className="inline-flex size-11 items-center justify-center rounded-full aria-pressed:bg-md-secondary-container focus-visible:outline-2 focus-visible:outline-focus-ring"
           onMouseDown={e=>e.preventDefault()} onClick={go}><Icon aria-hidden="true" className="size-5"/></button>)}
         {button}
+        {editor&&sources&&<CitationInsert editor={editor} sources={sources} className={referenceIconButton}/>}
       </div>
       <EditorContent editor={editor} className="min-w-0 w-full max-w-full"/>
     </div>

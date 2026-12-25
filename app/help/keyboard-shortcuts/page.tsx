@@ -8,6 +8,10 @@ export const metadata: Metadata = {
 
 const shortcutGroups = [
   {
+    title: "Search",
+    shortcuts: [{ keys: [["Ctrl", "K"], ["Command", "K"]], action: "Go to search from any page." }],
+  },
+  {
     title: "Reader preferences",
     shortcuts: [
       {
