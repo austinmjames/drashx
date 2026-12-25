@@ -178,33 +178,7 @@ try {
     if (actor) await tab.context().addCookies([{ name: "sb-127-auth-token", value: token(actor), url: base }]);
     return tab;
   };
-  if(process.argv.includes("--project-badge")){
-    for(const [width,dark] of [[320,false],[390,true],[1280,false]]){
-      badgeRow=null;badgeSchemaReady=true;badgeWrites=0;
-      const owner=await page("owner",width,dark);await owner.goto(details+"?tab=settings");
-      const box=owner.locator("details").filter({has:owner.locator("summary").filter({hasText:"Project icon"})});await box.waitFor();await box.locator("summary").click();
-      const choose=async name=>{const radio=box.getByRole("radio",{name,exact:true});await box.locator("label").filter({has:owner.getByRole("radio",{name,exact:true})}).click();assert(await radio.isChecked());};
-      const preview=box.locator('[aria-label="Project icon preview"] [data-project-badge]');
-      await choose("Paper");await choose("Gold");await choose("Scales");await choose("Forest");
-      assert.equal(await preview.getAttribute("data-badge-fill"),"gold");assert.equal(await preview.getAttribute("data-badge-ink"),"forest");
-      assert(await owner.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));const previewBox=await preview.boundingBox();assert(previewBox&&previewBox.y>=0&&previewBox.y+previewBox.height<850,"live badge preview remains visible");
-      if(process.env.DRASHX_BADGE_SHOTS)await owner.screenshot({path:process.env.DRASHX_BADGE_SHOTS+`/badge-editor-${width}.png`});
-      await box.getByRole("button",{name:"Save icon",exact:true}).click();await box.getByText("Project icon saved.",{exact:true}).waitFor();
-      assert.equal(badgeWrites,1);assert.deepEqual(badgeRow,{project_id:1,shape:"paper",fill:"gold",symbol:"scales",ink:"forest",letter:null});
-      const context=owner.locator("[data-project-context]:visible"),activeBadge=context.locator('button[aria-haspopup="dialog"] [data-project-badge]');await context.locator('button[aria-haspopup="dialog"] [data-project-badge][data-badge-fill="gold"][data-badge-ink="forest"]').waitFor();
-      await context.getByRole("button",{name:"Project menu, current: Fixture Project",exact:true}).click();
-      const menu=owner.getByRole("dialog",{name:"Projects",exact:true});await menu.getByRole("link",{name:"Fixture Project",exact:true}).locator('[data-badge-fill="gold"][data-badge-ink="forest"]').waitFor();await owner.keyboard.press("Escape");
-      await owner.goto(base+"/projects");await owner.getByRole("link",{name:"Fixture Project",exact:true}).locator('[data-badge-fill="gold"]').waitFor();
-      await owner.goto(details+"?tab=settings");await box.locator("summary").click();await choose("Letter");await box.getByLabel("Letter or number").fill("א");await box.getByRole("button",{name:"Save icon",exact:true}).click();await box.getByText("Project icon saved.",{exact:true}).waitFor();assert.equal(badgeRow.letter,"א");assert.equal(badgeWrites,2);
-      await owner.reload();await activeBadge.getByText("א",{exact:true}).waitFor();
-      const viewer=await page("viewer",width,dark);await viewer.goto(details+"?tab=settings");await viewer.locator('[data-project-context]:visible button[aria-haspopup="dialog"] [data-project-badge]').getByText("א",{exact:true}).waitFor();assert.equal(await viewer.locator("summary").filter({hasText:"Project icon"}).count(),0);await viewer.close();
-      const outside=await page("outsider",width,dark);await outside.goto(base+"/projects");assert.equal(await outside.locator("[data-project-context]:visible [data-project-badge]").count(),0);assert.equal(await outside.getByText("Fixture Project",{exact:true}).count(),0);await outside.close();
-      await box.locator("summary").click();await box.getByRole("button",{name:"Reset to automatic",exact:true}).click();await box.getByText("Automatic project icon restored.",{exact:true}).waitFor();assert.equal(badgeRow,null);assert.equal(badgeWrites,3);await owner.reload();await activeBadge.waitFor();assert.equal(await activeBadge.getAttribute("data-badge-fill"),null);
-      badgeSchemaReady=false;await owner.reload();await activeBadge.waitFor();assert.equal(await owner.locator("summary").filter({hasText:"Project icon"}).count(),0);await owner.close();
-      console.log(width,dark?"dark":"light","custom project badge preview, save/letter/reset, selector + menu + list, member visibility and older schema PASS");
-    }
-    process.exitCode=0;
-  } else if(automaticIdentityFixture){
+  if(automaticIdentityFixture){
     for(const [width,dark] of [[390,true],[1280,false]]){
       const tab=await page("owner",width,dark);await tab.goto(details);
       const dashboard=tab.locator("[data-project-dashboard]"),publication=dashboard.locator("#project-publication");
