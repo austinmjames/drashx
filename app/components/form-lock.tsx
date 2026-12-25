@@ -9,18 +9,15 @@ import { useFormStatus } from "react-dom";
 export function FormLock({ pending = false, children }: { pending?: boolean; children: ReactNode }) {
   const form = useFormStatus(), locked = pending || form.pending;
   const area = useRef<HTMLFieldSetElement>(null), last = useRef<HTMLElement | null>(null);
-  // A layout effect runs before the browser lets go of the field that was just disabled.
   useLayoutEffect(() => {
-    if (locked) {
-      const field = document.activeElement;
-      last.current = field instanceof HTMLElement && area.current?.contains(field) ? field : null;
-      return;
-    }
+    if (locked) return;
     const field = last.current;
-    last.current = null;
-    if (field?.isConnected && (!document.activeElement || document.activeElement === document.body)) field.focus({ preventScroll: true });
+    if (field?.isConnected && field !== document.activeElement && (!document.activeElement || document.activeElement === document.body)) field.focus({ preventScroll: true });
   }, [locked]);
-  return <fieldset ref={area} role="none" disabled={locked} className="contents">{children}</fieldset>;
+  return <fieldset ref={area} role="none" disabled={locked} className="contents"
+    // The field is noted when it gets focus, because browsers differ on when they let go of one that was just disabled.
+    onFocusCapture={event => { last.current = event.target; }}
+    onBlurCapture={() => { if (!area.current?.disabled) last.current = null; }}>{children}</fieldset>;
 }
 
 /** Put this in a form to tell fields outside it, joined by `form="…"`, when it is saving. */
