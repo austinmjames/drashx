@@ -7,6 +7,7 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 ### Local candidate, awaiting review
 Branch `claude/search-citations-approvals`, built on #589, which must merge first. Nothing here is applied to the hosted database.
 
+- Direct messages: text typed while a reply is still sending stays in the box instead of being erased. While a first message sends, the box is read-only. Branch `claude/message-draft`, built on main. No migration. (#272)
 - Two passages: when the matches cannot be loaded, the page says so and offers Try again, instead of saying there are none. Both passages stay where they are. No migration. (#624, #176)
 - Analytics: page views now carry the session number and engagement value Google needs, so visitors should be counted, not only page views. The visitor number lasts for the browser tab, so a reload is not a new visitor. Not yet confirmed in Google's reports. (#142, #388)
 - Analytics popup: it stays until answered on every page except sign-in and acceptance, for members and guests alike, and a failed policy read no longer hides it. Members sent from Home to their project saw it appear and vanish. (#142, #388)
