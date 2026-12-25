@@ -23,19 +23,20 @@ insert into private.project_named_translation_editions(project_id,work_id,displa
 insert into public.commentaries(project_id,verse_id,author_id,sort_order,kind,title,body) select p,id,pg_temp.u(1),1,'callout','T','Never copied' from f,v where v.nt and n=1;
 create temporary table e as select id from private.project_named_translation_editions where project_id=(select p from f);
 grant select on e to authenticated;
-create function pg_temp.start(slug text,revision int,verses int) returns text language sql as $$ select public.create_project_from_translation(slug,' New ','About',(select id from e),revision,verses) $$;
+create function pg_temp.start(slug text,revision int,digest text) returns text language sql as $$ select public.create_project_from_translation(slug,' New ','About',(select id from e),revision,digest) $$;
+create function pg_temp.seen() returns text language sql as $$ select x->>'digest' from jsonb_array_elements(public.my_start_translations()) x where x->>'project'='Source' $$;
 set local role authenticated;select pg_temp.act(1);
-do $$ begin if public.my_start_translations() is not null then raise exception 'must start off';end if;perform pg_temp.fails('select pg_temp.start(''qa-s1'',3,2)','42501');end $$;
+do $$ begin if public.my_start_translations() is not null then raise exception 'must start off';end if;perform pg_temp.fails('select pg_temp.start(''qa-s1'',3,''x'')','42501');end $$;
 reset role;update private.work_import_controls set enabled=true;update private.named_translation_controls set enabled=false;set local role authenticated;
-do $$ begin if public.my_start_translations() is not null then raise exception 'named translations off';end if;perform pg_temp.fails('select pg_temp.start(''qa-s1'',3,2)','42501');end $$;
+do $$ begin if public.my_start_translations() is not null then raise exception 'named translations off';end if;perform pg_temp.fails('select pg_temp.start(''qa-s1'',3,''x'')','42501');end $$;
 reset role;update private.named_translation_controls set enabled=true;set local role authenticated;
 do $$ declare r jsonb:=public.my_start_translations();made bigint;begin
  if jsonb_array_length(r)<>1 or r->0->>'name'<>'Numash' or r->0->>'verses'<>'2' or r->0->>'shared'<>'2' or r->0->>'project'<>'Source' then raise exception 'choices %',r;end if;
  -- A changed name or count creates nothing.
- if pg_temp.start('qa-s1',2,2) is not null or pg_temp.start('qa-s1',3,4) is not null or public.create_project_from_translation('qa-s1','New','',0,3,2) is not null or exists(select 1 from public.projects where slug='qa-s1') then raise exception 'stale';end if;
- perform pg_temp.fails('select pg_temp.start(''qa-start'',3,2)','23505');
- perform pg_temp.fails('select public.create_project_from_translation(''qa-s1'','' '','''',1,3,2)','22023');
- if pg_temp.start('qa-s1',3,2)<>'qa-s1' then raise exception 'slug';end if;
+ if pg_temp.start('qa-s1',2,pg_temp.seen()) is not null or pg_temp.start('qa-s1',3,null) is not null or public.create_project_from_translation('qa-s1','New','',0,3,pg_temp.seen()) is not null or exists(select 1 from public.projects where slug='qa-s1') then raise exception 'stale';end if;
+ perform pg_temp.fails('select pg_temp.start(''qa-start'',3,pg_temp.seen())','23505');
+ perform pg_temp.fails('select public.create_project_from_translation(''qa-s1'','' '','''',1,3,''x'')','22023');
+ if pg_temp.start('qa-s1',3,pg_temp.seen())<>'qa-s1' then raise exception 'slug';end if;
  select id into made from public.projects where slug='qa-s1' and title='New' and description='About' and owner_id=pg_temp.u(1);
  if (select string_agg(t.body||t.base_edition||t.is_edited,'|' order by v.n) from public.project_verse_translations t join v on v.id=t.verse_id where t.project_id=made)<>'Wording 1asv-1901true|Wording 2asv-1901true' then raise exception 'verses';end if;
  if (select string_agg(body,'|' order by body) from public.project_verse_translation_footnotes where project_id=made)<>'Note 1|Note 2' then raise exception 'notes';end if;
@@ -48,12 +49,23 @@ do $$ declare r jsonb:=public.my_start_translations();made bigint;begin
  update public.project_verse_translations set body='Changed' where project_id=made;
  if exists(select 1 from public.project_verse_translations where project_id=(select p from f) and body='Changed') then raise exception 'linked';end if;
 end $$;
+-- With the same number of verses, a new wording, a new footnote or a new co-author each make the earlier choice stale.
+create temporary table kept as select pg_temp.seen() d;
+update public.project_verse_translation_footnotes set body='Other note' where project_id=(select p from f) and body='Note 1';
+do $$ begin if pg_temp.start('qa-s4',3,(select d from kept)) is not null then raise exception 'footnote changed';end if;end $$;
+update kept set d=pg_temp.seen();
+update public.project_verse_translations set body='Other wording' where project_id=(select p from f) and body='Wording 2';
+do $$ begin if pg_temp.start('qa-s4',3,(select d from kept)) is not null then raise exception 'wording changed';end if;end $$;
+update kept set d=pg_temp.seen();
+reset role;insert into private.project_revisions(project_id,kind,entity_id,content,replaced_by) select p,'translation',id,'{}',pg_temp.u(2) from f,v where v.nt and n=2;set local role authenticated;
+do $$ begin if pg_temp.start('qa-s4',3,(select d from kept)) is not null or not exists(select 1 from jsonb_array_elements(public.my_start_translations()) x where x->>'project'='Source' and x->>'shared'='3' and x->>'verses'='1') or exists(select 1 from public.projects where slug='qa-s4') then raise exception 'co-author';end if;
+ if pg_temp.start('qa-s4',3,pg_temp.seen())<>'qa-s4' or (select string_agg(t.body,'|') from public.project_verse_translations t join public.projects q on q.id=t.project_id where q.slug='qa-s4')<>'Wording 1' then raise exception 'co-author copied';end if;end $$;
 -- An editor who does not own the project cannot use it, even for their own verses.
 select pg_temp.act(2);
-do $$ begin if public.my_start_translations()<>'[]'::jsonb or pg_temp.start('qa-s2',3,1) is not null or pg_temp.start('qa-s2',3,2) is not null then raise exception 'editor';end if;end $$;
+do $$ begin if public.my_start_translations()<>'[]'::jsonb or pg_temp.start('qa-s2',3,(select d from kept)) is not null then raise exception 'editor';end if;end $$;
 -- Free, or lapsed: nothing is offered and nothing is created.
 reset role;update auth.users set raw_app_meta_data='{"drashx_author_pro_until":"2020-01-01T00:00:00Z"}' where id=pg_temp.u(1);set local role authenticated;select pg_temp.act(1);
-do $$ begin if public.my_start_translations() is not null then raise exception 'free';end if;perform pg_temp.fails('select pg_temp.start(''qa-s3'',3,2)','42501');end $$;
+do $$ begin if public.my_start_translations() is not null then raise exception 'free';end if;perform pg_temp.fails('select pg_temp.start(''qa-s3'',3,''x'')','42501');end $$;
 reset role;set local role anon;
 select pg_temp.fails('select public.my_start_translations()','42501');
 reset role;rollback;

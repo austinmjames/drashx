@@ -17,7 +17,7 @@ const session="base64-"+enc({access_token:[enc({alg:"HS256"}),enc({sub:actor,exp
 const legacy=documentBySlug("privacy"),current={...legacy,version:notice.version,publishedAt:notice.publishedAt,title:notice.title,sections:legacy.sections.map(x=>x.heading==="Cookies and analytics"?{...x,paragraphs:["A Supabase cookie is necessary to keep you signed in.",disclosure]}:x)};
 const legal=[{slug:"privacy",version:notice.version,published_at:notice.publishedAt,title:notice.title,body:documentBody(current),requires_acceptance:true}];
 const long="A Fairly Long Name For A Translation Of The New Testament, Second Edition";
-const choices=[{edition:4,revision:2,name:"Numash New Testament",work:"New Testament",project:"Source project",verses:1200,shared:3},{edition:9,revision:1,name:long,work:"New Testament",project:"Another project",verses:1,shared:0}];
+const choices=[{edition:4,revision:2,name:"Numash New Testament",work:"New Testament",project:"Source project",verses:1200,shared:3,digest:"0123456789abcdef0123456789abcdef"},{edition:9,revision:1,name:long,work:"New Testament",project:"Another project",verses:1,shared:0,digest:"fedcba9876543210fedcba9876543210"}];
 let offered=null,answer="slug";const calls=[],inserts=[];
 const fixture=createServer(async(req,res)=>{
  const path=new URL(req.url,"http://localhost");let id;
@@ -66,7 +66,7 @@ try {
   answer="slug";await start.click();await p.getByRole("option",{name:new RegExp("^"+long)}).click();await main.getByText("Copies 1 verse.",{exact:true}).waitFor();
   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),"long name overflow");
   await name.fill("My new project");await create.click();await p.waitForURL(/\/projects\/my-new-project/);
-  assert.deepEqual(calls.map(x=>[x.p_slug,x.p_title,x.p_edition,x.p_revision,x.p_verses]),[["my-new-project","My new project",4,2,1200],["my-new-project","My new project",9,1,1]]);
+  assert.deepEqual(calls.map(x=>[x.p_slug,x.p_title,x.p_edition,x.p_revision,x.p_digest]),[["my-new-project","My new project",4,2,choices[0].digest],["my-new-project","My new project",9,1,choices[1].digest]]);
   assert.equal(inserts.length,0,"an ordinary project was made as well");
   // The usual way still works.
   await p.goto(base+"/projects/new");await start.waitFor();await name.fill("Plain");await create.click();await p.waitForURL(/\/projects\/plain/);

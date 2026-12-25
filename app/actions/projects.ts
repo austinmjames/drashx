@@ -51,7 +51,7 @@ export async function createProject(formData: FormData) {
   for (let attempt = 0; attempt < 6; attempt += 1) {
     const slug = attempt === 0 ? base : `${base}-${attempt + 1}`;
     // Keep owner-membership creation in the existing insert trigger.
-    const result=section&&sourceId?await supabase.rpc("create_section_translation_project",{p_slug:slug,p_title:title,p_description:description,p_section:sourceId}):start?await supabase.rpc("create_project_from_translation",{p_slug:slug,p_title:title,p_description:description,p_edition:start.edition,p_revision:start.revision,p_verses:start.verses}):await supabase.from("projects").insert({ slug, title, description, owner_id: userId });
+    const result=section&&sourceId?await supabase.rpc("create_section_translation_project",{p_slug:slug,p_title:title,p_description:description,p_section:sourceId}):start?await supabase.rpc("create_project_from_translation",{p_slug:slug,p_title:title,p_description:description,p_edition:start.edition,p_revision:start.revision,p_digest:start.digest}):await supabase.from("projects").insert({ slug, title, description, owner_id: userId });
     const {error}=result;
     if (start && !error && result.data !== slug) redirect(projectCreationHref({ ...from, error: "changed" }));
     if (!error&&(!section||result.data===slug)) {
