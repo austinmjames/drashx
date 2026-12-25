@@ -1,6 +1,7 @@
 "use client";
 
 import { BookOpen, ChevronLeft, ChevronRight, Search, X } from "lucide-react";
+import { dialogSurfaceClass } from "./dialog-surface";
 import { GuardedWorkspaceLink } from "./guarded-workspace-link";
 import { useEffect, useId, useRef, useState } from "react";
 import { ALL_BOOKS, NT_BOOKS, TANAKH_BOOKS } from "@/scripts/catalog";
@@ -46,7 +47,7 @@ export function ScriptureSearchDialog({initialQuery,project,naming,chapters,onCl
   },[key,scope,query,project,corpus,book,page]);
   function changePage(next:number){setPage(next);list.current?.scrollTo({top:0});}
   const resultText=current?.data?`${current.data.total.toLocaleString()} ${current.data.total===1?"result":"results"}`:"";
-  return <dialog ref={dialog} aria-labelledby={id} className="fixed inset-0 m-auto max-h-[calc(100dvh-1rem)] w-[calc(100%-1rem)] max-w-3xl overflow-hidden rounded-3xl bg-md-dialog text-fg-primary shadow-xl backdrop:bg-scrim/50 sm:max-h-[calc(100dvh-2rem)] sm:w-[calc(100%-2rem)]" onCancel={event=>{event.preventDefault();onClose();}} onClick={event=>{if(event.target===event.currentTarget)onClose();}}>
+  return <dialog ref={dialog} aria-labelledby={id} className={dialogSurfaceClass+" fixed inset-0 m-auto max-h-[calc(100dvh-1rem)] w-[calc(100%-1rem)] max-w-3xl overflow-hidden sm:max-h-[calc(100dvh-2rem)] sm:w-[calc(100%-2rem)]"} onCancel={event=>{event.preventDefault();onClose();}} onClick={event=>{if(event.target===event.currentTarget)onClose();}}>
     <div className="flex max-h-[calc(100dvh-1rem)] min-w-0 flex-col gap-2 p-3 sm:max-h-[calc(100dvh-2rem)] sm:p-5">
       <header className="flex items-center justify-between gap-2"><h2 ref={heading} tabIndex={-1} id={id} className="flex min-w-0 items-center gap-2 text-lg font-semibold outline-none sm:text-xl"><BookOpen className="size-5 shrink-0 text-fg-secondary" aria-hidden="true"/> Search Scripture</h2><button type="button" className={button} aria-label="Close Scripture search" onClick={onClose}><X className="size-5" aria-hidden="true"/></button></header>
       <p className="text-xs text-fg-secondary">Search the published Scripture text in English, Hebrew, Greek or Arabic. {project?"Results open in your project; private writing is not searched here.":"Results open in the public reader."}</p>

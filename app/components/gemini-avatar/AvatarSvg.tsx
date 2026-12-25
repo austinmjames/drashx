@@ -1605,7 +1605,7 @@ export function getFaceMetrics(shape: string): FaceMetrics {
         return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="60" height="60"><defs>${def}</defs><rect x="2" y="2" width="60" height="60" rx="14" fill="${flat??`url(#${safeId}-bg)`}"/></svg>`;
       }
       if (kind === 'faceShape') return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="62 48 132 148" width="58" height="58"><path d="${getFacePath(id)}" fill="#FFFFFF" stroke="#475569" stroke-width="5"/></svg>`;
-      if (kind === 'skinTone') { const st = SKIN_TONES.find(s => s.id === id) || SKIN_TONES[2]; return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="46" height="46"><circle cx="24" cy="24" r="21" fill="${st.base}" stroke="rgba(15,23,42,0.12)" stroke-width="1.5"/></svg>`; }
+      if (kind === 'skinTone') { const st = SKIN_TONES.find(s => s.id === id) || SKIN_TONES[2]; return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="46" height="46"><circle cx="24" cy="24" r="21" fill="${st.base}" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5"/></svg>`; }
       if (kind === 'ageStage') {
         const sk = SKIN_TONES.find(s => s.id === cfg.skinTone) || SKIN_TONES[2];
         const stg = AGE_STAGES.find(a => a.id === id) || AGE_STAGES[0];
@@ -1670,9 +1670,9 @@ export function getFaceMetrics(shape: string): FaceMetrics {
       if (kind === 'hairTone') {
         const gradId = safeId + '-ht';
         const fill = id === 'solid' ? hair.base : `url(#${gradId})`;
-        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="46" height="46"><defs>${buildHairGrad(gradId, id, hair.base, hair2.base, hair.shadow)}</defs><circle cx="24" cy="24" r="21" fill="${fill}" stroke="rgba(15,23,42,0.14)" stroke-width="1.5"/></svg>`;
+        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="46" height="46"><defs>${buildHairGrad(gradId, id, hair.base, hair2.base, hair.shadow)}</defs><circle cx="24" cy="24" r="21" fill="${fill}" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5"/></svg>`;
       }
-      if (kind === 'hairColor') { const hc = HAIR_COLORS.find(h => h.id === id) || hair; return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="46" height="46"><circle cx="24" cy="24" r="21" fill="${hc.base}" stroke="rgba(15,23,42,0.14)" stroke-width="1.5"/></svg>`; }
+      if (kind === 'hairColor') { const hc = HAIR_COLORS.find(h => h.id === id) || hair; return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="46" height="46"><circle cx="24" cy="24" r="21" fill="${hc.base}" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5"/></svg>`; }
       if (kind === 'facialHair') return id === 'none' ? NONE_ICON_SVG : `<svg xmlns="http://www.w3.org/2000/svg" viewBox="70 124 116 86" width="58" height="58">${renderFacialHair(id, hair.base, hair.shadow, m)}</svg>`;
       if(kind==='nose'){const sk=SKIN_TONES.find(v=>v.id===cfg.skinTone)||SKIN_TONES[2];return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="112 115 32 35" width="58" height="58">${configuredNose(id,sk.shadow)}</svg>`;}
       if(kind==='eyebrowThickness')return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="88 90 80 34" width="58" height="58">${configuredBrow(cfg.eyebrows,hair.base,id)}</svg>`;
@@ -1686,7 +1686,7 @@ export function getFaceMetrics(shape: string): FaceMetrics {
       if (kind === 'eyebrows') return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="88 90 80 34" width="58" height="58">${renderEyebrows(id, hair.base)}</svg>`;
       if (kind === 'mouth') return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="102 140 52 34" width="58" height="58">${renderMouth(id)}</svg>`;
       if (kind === 'eyewear') return id === 'none' ? NONE_ICON_SVG : `<svg xmlns="http://www.w3.org/2000/svg" viewBox="76 98 104 48" width="60" height="60">${renderEyewear(id, ewColor, m,safeId)}</svg>`;
-      if (kind === 'eyewearColor') { const ec = EYEWEAR_COLORS.find(c => c.id === id) || EYEWEAR_COLORS[0]; return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="46" height="46"><circle cx="24" cy="24" r="21" fill="${ec.swatch}" stroke="rgba(15,23,42,0.14)" stroke-width="1.5"/></svg>`; }
+      if (kind === 'eyewearColor') { const ec = EYEWEAR_COLORS.find(c => c.id === id) || EYEWEAR_COLORS[0]; return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="46" height="46"><circle cx="24" cy="24" r="21" fill="${ec.swatch}" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5"/></svg>`; }
       if (kind === 'headwear') {
         if (id === 'none') return NONE_ICON_SVG;
         const sk = SKIN_TONES.find(s => s.id === cfg.skinTone) || SKIN_TONES[2];
@@ -1700,7 +1700,7 @@ export function getFaceMetrics(shape: string): FaceMetrics {
           : '54 20 148 114';
         return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" width="60" height="60">${renderHeadwearBack(id, hwColor, m, hwSecColor)}${topHeadGuide}${renderHeadwearFront(id, hwColor, m, hwSecColor,cfg.faceShape)}</svg>`;
       }
-      if (kind === 'headwearColor') { const hc = HEADWEAR_COLORS.find(c => c.id === id) || HEADWEAR_COLORS[0]; return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="46" height="46"><circle cx="24" cy="24" r="21" fill="${hc.swatch}" stroke="rgba(15,23,42,0.14)" stroke-width="1.5"/></svg>`; }
+      if (kind === 'headwearColor') { const hc = HEADWEAR_COLORS.find(c => c.id === id) || HEADWEAR_COLORS[0]; return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="46" height="46"><circle cx="24" cy="24" r="21" fill="${hc.swatch}" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5"/></svg>`; }
       if (kind === 'outfit') {
         const sk = SKIN_TONES.find(s => s.id === cfg.skinTone) || SKIN_TONES[2];
         const oc2 = OUTFIT_COLORS.find(c => c.id === (cfg.outfitSecondaryColor || 'warm-oatmeal')) || OUTFIT_COLORS[5];

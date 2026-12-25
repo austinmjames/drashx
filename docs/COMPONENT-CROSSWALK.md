@@ -18,7 +18,7 @@ These are patterns the app already repeats. Do one at a time and change no other
 
 1. **Switch** (UI-03): done, except the one in `reader-options.tsx`. Use `Switch` in forms and settings.
 2. **Tabs** (UI-04): five tab lists, in `ProjectIconBuilder.tsx`, `word-study-tabs.tsx`, `intro-panel.tsx`, `custom-avatar-builder.tsx` and `settings-segments.tsx`. Share the keyboard handling and look.
-3. **Dialogs** (UI-06): move the remaining 11 to `ModalDialog`. The list is in COMPONENTS.md.
+3. **Dialogs** (UI-06): every dialog, sheet and menu now takes its look from `app/components/dialog-surface.ts`. Only the export studio's side panel keeps its own, because it is a docked panel.
 4. **Text boxes** (UI-02): done.
 5. **Empty message** (HOM-06): each screen words and styles its own. Make one with a line of text and one action.
 6. **Copy button** (PRJ-04, SOC-06): seven files call the clipboard themselves. Extend `copy-link.tsx`.
@@ -106,8 +106,8 @@ These are patterns the app already repeats. Do one at a time and change no other
 | UI-02 | Text Input, Textarea, Select & Combobox | Shared | `app/components/form-field.tsx` | With SelectMenu |
 | UI-03 | Toggle, Checkbox & Radio Controls | Shared | `app/components/switch.tsx` | The reader options switch still to move |
 | UI-04 | Tabs (Underline & Pill Variants) | One place |  | Five separate tab lists |
-| UI-05 | Mobile Bottom Sheet | Shared | `app/components/modal-dialog.tsx` |  |
-| UI-06 | Desktop Anchored Popover & Modal Dialog | Shared | `app/components/modal-dialog.tsx` | 11 dialogs still to move |
+| UI-05 | Mobile Bottom Sheet | Shared | `app/components/dialog-surface.ts` | Uses `sheetSurfaceClass` |
+| UI-06 | Desktop Anchored Popover & Modal Dialog | Shared | `app/components/modal-dialog.tsx` | Menus and cards use `anchoredSurfaceClass` |
 | UI-07 | Persistent Actionable Toast | Shared | `app/components/action-toast.tsx` |  |
 | UI-08 | Pending / aria-busy & Skeleton States | Shared | `app/components/skeleton.tsx` |  |
 | UI-09 | Error / Status Notice Banner | Shared | `app/components/status-notice.tsx` |  |

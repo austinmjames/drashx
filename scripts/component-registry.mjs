@@ -15,7 +15,7 @@ const cell = s => s.replaceAll("|", "\\|");
 const shared = files.filter(f => /^app\/components\/[^/]+\.tsx?$/.test(f)).sort();
 const rows = shared.map(f => { const r = routes(f); return { f, n: names(f), direct: (users[f] ?? []).length, r }; });
 const dialogs = files.filter(f => /<dialog\b/.test(text[f].replace(/^\s*(\/\/|\*).*$/gm, "")));
-const own = dialogs.filter(f => !/dialogSurfaceClass/.test(text[f]));
+const own = dialogs.filter(f => !/(dialog|sheet|anchored)SurfaceClass/.test(text[f]));
 // Checkbox tiles, toggle buttons and links share these classes but are not text boxes.
 const inputs = files.filter(f => !/account-fields/.test(f) && (text[f].match(/"[^"]*min-h-1[12][^"]*rounded-(lg|xl)[^"]*border-border-control bg-surface[^"]*"/g) ?? []).some(c => !/inline-flex|cursor-pointer|aria-pressed|focus-within/.test(c)));
 const pattern = [

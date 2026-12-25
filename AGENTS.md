@@ -46,6 +46,8 @@ When implementing an `#ID`, read its matching `docs/specs/m<milestone>-*.md` fil
 
 Keep `docs/CHANGELOG.md` current for GrokBot: capture shipped behavior, linked PRs, verification, and any handoff. Mark open work as open and reconcile matching roadmap/spec entries. Run a full QA and Material 3 design review every 20 main merges in addition to per-release checks.
 
+**Claiming a ticket:** before starting, check the issue's labels. If it has the other agent's label (`dot` or `Claude`), leave it. Otherwise add your own label first, then start. Remove your label if you stop. A labeled ticket stays claimed until its pull request merges.
+
 Pull request descriptions and comments stay under five concise bullet lines: the `#ID`, the files changed, and the test or build verification.
 
 ---

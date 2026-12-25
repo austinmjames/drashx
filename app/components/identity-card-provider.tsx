@@ -1,4 +1,5 @@
 "use client";
+import {sheetSurfaceClass} from "./dialog-surface";
 import { createContext,useContext,useRef,useState,type ReactNode } from "react";
 import { X, Ellipsis, UserRound, UserPlus, UserMinus, ExternalLink, FolderOpen, Flag, MessagesSquare } from "lucide-react";
 import Link from "next/link";
@@ -42,7 +43,7 @@ export function IdentityCardProvider({enabled,children}:{enabled:boolean;childre
   finally{if(request===generation.current)setPending(false);}
  }
  const iconButton="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full px-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-focus-ring hover:bg-md-surface-high";
- return <CardContext.Provider value={enabled?open:null}>{children}{enabled&&<dialog ref={dialog} aria-label="Profile card" onCancel={event=>{event.preventDefault();event.stopPropagation();close();}} onKeyDown={event=>{if(event.key==="Escape")event.stopPropagation();}} onClick={event=>{if(event.target===dialog.current){const r=dialog.current.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)close();}}} className="fixed inset-x-0 bottom-0 top-auto m-0 max-h-[85dvh] w-full max-w-none overflow-auto rounded-t-3xl bg-md-dialog p-4 pb-[max(1rem,env(safe-area-inset-bottom))] text-fg-primary shadow-lg backdrop:bg-scrim/45 md:inset-auto md:left-[var(--identity-x)] md:top-[var(--identity-y)] md:w-[330px] md:max-h-[calc(100dvh_-_var(--identity-y)_-_12px)] md:rounded-2xl md:pb-4">
+ return <CardContext.Provider value={enabled?open:null}>{children}{enabled&&<dialog ref={dialog} aria-label="Profile card" onCancel={event=>{event.preventDefault();event.stopPropagation();close();}} onKeyDown={event=>{if(event.key==="Escape")event.stopPropagation();}} onClick={event=>{if(event.target===dialog.current){const r=dialog.current.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)close();}}} className={sheetSurfaceClass+" max-h-[85dvh] px-4 pt-4 md:inset-auto md:left-[var(--identity-x)] md:top-[var(--identity-y)] md:w-[330px] md:max-h-[calc(100dvh_-_var(--identity-y)_-_12px)] md:rounded-2xl md:pb-4"}>
  <div className="flex items-center justify-between gap-2"><span className="text-xs font-medium text-fg-secondary">Profile</span><button type="button" aria-label="Close profile card" onClick={close} className={iconButton} autoFocus><X className="size-5" aria-hidden="true"/></button></div>
  {pending&&!card&&<div role="status" className="flex items-center gap-3 py-4"><span className="size-14 animate-pulse rounded-full bg-md-surface-high motion-reduce:animate-none"/><span>Loading profile…</span></div>}
  {card&&<div aria-busy={pending} className="grid gap-3">

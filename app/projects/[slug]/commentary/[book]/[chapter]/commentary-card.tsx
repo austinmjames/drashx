@@ -4,13 +4,15 @@ import { Ellipsis, MessageCircleQuestion, Pencil, Trash2, Globe, Share2 } from "
 import Link from "next/link";
 import {GuardedWorkspaceLink} from "@/app/components/guarded-workspace-link";
 import { PublishedWorkShareDialog } from "@/app/components/published-work-share";
-import { useEffect, useId, useLayoutEffect, useRef, useState, type ComponentProps, type ReactNode } from "react";
+import { useId, useLayoutEffect, useRef, useState, type ComponentProps, type ReactNode } from "react";
 import { commentaryFrameClass } from "@/app/components/commentary-card-frame";
 import { CommentaryMoveButtons } from "./commentary-order";
 import { OtherAuthorEditDialog } from "./other-author-edit-dialog";
 import { StudioActionForm, StudioEditor } from "./studio-editor";
 import { focusInCommentaryPane } from "./commentary-pane-focus";
-import { accountSecondaryButtonClass } from "@/app/components/account-fields";
+import { actionButtonClass } from "@/app/components/action-button";
+import { anchoredSurfaceClass } from "@/app/components/dialog-surface";
+import { ModalDialog } from "@/app/components/modal-dialog";
 
 const menuItem = "flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-start text-sm font-medium hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring";
 type NoteEditor = Omit<ComponentProps<typeof StudioEditor>, "children" | "open" | "hideTrigger" | "onDismiss">;
@@ -38,22 +40,11 @@ export function CommentaryCard({ id, orderId, avatar, heading, body, replies, de
   const control = useRef<HTMLButtonElement>(null);
   const popup = useRef<HTMLDialogElement>(null);
   const popupId = useId();
-  const deleteTitle = useId();
-  const deleting = useRef<HTMLDialogElement>(null);
   const cancelDelete = useRef<HTMLButtonElement>(null);
   function closeDelete() {
     setConfirmDelete(false);
     requestAnimationFrame(() => focusInCommentaryPane(control.current));
   }
-  useEffect(() => {
-    if (!confirmDelete) return;
-    const dialog = deleting.current;
-    if (!dialog) return;
-    dialog.showModal();
-    cancelDelete.current?.focus({ preventScroll: true });
-    return () => { if (dialog.open) dialog.close(); };
-  }, [confirmDelete]);
-
   function closeActions(restoreFocus = false) {
     popup.current?.close();
     setOpen(false);
@@ -93,7 +84,7 @@ export function CommentaryCard({ id, orderId, avatar, heading, body, replies, de
           className="inline-flex size-11 items-center justify-center rounded-full text-fg-secondary-elevated hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"
           onClick={() => setOpen(true)}><Ellipsis aria-hidden="true" className="size-5" /></button>
         {open && <dialog ref={popup} id={popupId} aria-label="Commentary actions"
-          className="fixed inset-auto m-0 w-52 max-w-[calc(100vw-1rem)] max-h-[calc(100dvh-1rem)] overflow-auto rounded-2xl bg-md-dialog p-0 text-fg-primary shadow-lg ring-1 ring-border-subtle backdrop:bg-transparent"
+          className={"fixed inset-auto m-0 w-52 max-w-[calc(100vw-1rem)] max-h-[calc(100dvh-1rem)] p-0 "+anchoredSurfaceClass}
           onCancel={event => { event.preventDefault(); closeActions(true); }}
           onClick={event => { if (event.target === event.currentTarget) closeActions(true); }}>
           <div className="grid gap-1 p-1.5">
@@ -116,21 +107,17 @@ export function CommentaryCard({ id, orderId, avatar, heading, body, replies, de
       </div>}</div>
     </header>
     {shareFallback&&publishedShareUrl&&<PublishedWorkShareDialog url={publishedShareUrl} onClose={()=>{setShareFallback(false);requestAnimationFrame(()=>focusInCommentaryPane(control.current));}}/>}
-    {confirmDelete && deleteAction && <dialog ref={deleting} aria-labelledby={deleteTitle}
-      className="fixed inset-0 m-auto w-[calc(100%-2rem)] max-w-md rounded-3xl bg-md-dialog p-6 text-fg-primary shadow-xl backdrop:bg-scrim/50"
-      onCancel={event => { event.preventDefault(); closeDelete(); }}>
-      <h2 id={deleteTitle} className="mb-2 text-xl font-semibold">Delete commentary?</h2>
-      <p className="mb-5 text-sm leading-6 text-fg-secondary">This removes the commentary and its replies.</p>
+    {confirmDelete && deleteAction && <ModalDialog title="Delete commentary?" description="This removes the commentary and its replies." initialFocus={cancelDelete} onClose={closeDelete}>
       <StudioActionForm action={deleteAction.action} onSaved={() => setConfirmDelete(false)}>
         <input type="hidden" name="op" value="delete" />
         <input type="hidden" name="verse" value={deleteAction.verse} />
         <input type="hidden" name="entry" value={orderId} />
-        <div className="flex flex-wrap justify-end gap-2">
-          <button type="button" className={accountSecondaryButtonClass} ref={cancelDelete} onClick={closeDelete}>Cancel</button>
-          <button type="submit" className={`${accountSecondaryButtonClass} text-status-error`}>Delete commentary</button>
+        <div className="flex flex-wrap justify-end gap-2 pt-2 pb-2">
+          <button type="button" className={actionButtonClass("quiet")} ref={cancelDelete} onClick={closeDelete}>Cancel</button>
+          <button type="submit" className={actionButtonClass("tonal")+" text-status-error"}>Delete commentary</button>
         </div>
       </StudioActionForm>
-    </dialog>}
+    </ModalDialog>}
     {confirmEdit && <OtherAuthorEditDialog kind="commentary"
       onCancel={() => { setConfirmEdit(false); requestAnimationFrame(() => focusInCommentaryPane(control.current)); }}
       onContinue={() => { setConfirmEdit(false); setEditing(true); }} />}

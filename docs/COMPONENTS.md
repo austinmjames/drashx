@@ -27,20 +27,10 @@ This lists what is in the code. [COMPONENT-CROSSWALK.md](COMPONENT-CROSSWALK.md)
 
 In priority order. Move one screen at a time and check its focus, Escape and phone layout.
 
-### 1. Dialogs with their own surface (11 of 17)
+### 1. Dialogs with their own surface (1 of 17)
 
 Swap the hand-written `<dialog>` for `ModalDialog`, as in `articles/article-actions.tsx`: render it only while open, and pass `title`, `footer`, `busy` and `onClose`. Menus anchored to a button can stay as they are.
 
-- `app/components/identity-card-provider.tsx`
-- `app/components/mobile-workspace-navigation.tsx`
-- `app/components/referral-reminder.tsx`
-- `app/components/scripture-search-dialog.tsx`
-- `app/components/sticky-chapter-header.tsx`
-- `app/components/workspace-project-context.tsx`
-- `app/profile/custom-avatar-builder.tsx`
-- `app/projects/[slug]/project-badge-settings.tsx`
-- `app/projects/[slug]/commentary/[book]/[chapter]/commentary-card.tsx`
-- `app/projects/[slug]/commentary/[book]/[chapter]/commentary-reply.tsx`
 - `app/projects/[slug]/commentary/[book]/[chapter]/studio-shell.tsx`
 
 ### 2. Text boxes with their own classes (0)
@@ -67,9 +57,9 @@ Check for dynamic use before deleting.
 
 | File | Exports | Used by | Routes |
 | --- | --- | --- | --- |
-| `account-fields.tsx` | `accountControlClass`, `accountButtonClass`, `accountSecondaryButtonClass`, `authenticationButtonClass`, `ProfileInitials` | 85 | every page |
+| `account-fields.tsx` | `accountControlClass`, `accountButtonClass`, `accountSecondaryButtonClass`, `authenticationButtonClass`, `ProfileInitials` | 84 | every page |
 | `account-prefs-sync.tsx` | `AccountPrefsSync` | 1 | every page |
-| `action-button.tsx` | `actionButtonClass`, `AddAction`, `AddActionLink` | 66 | every page |
+| `action-button.tsx` | `actionButtonClass`, `AddAction`, `AddActionLink` | 67 | every page |
 | `action-confirmation.tsx` | `useActionConfirmation` | 25 | every page |
 | `action-toast.tsx` | `captureToastReturnFocus`, `findDialogFocusFallback`, `resolveToastDurationMs`, `getActionToastSnapshot`, `getActionToastHoldState`, `dismissActionToast`, `dismissActionToastFromEscape`, `pauseActionToastTimer`, `resumeActionToastTimer`, `setActionToastHovered`, `setActionToastFocused`, `triggerActionToastAction`, `showActionToast`, `ActionToastViewport`, `RedirectSuccessToast`, `RedirectErrorToast` | 41 | every page |
 | `analytics-preferences.tsx` | `AnalyticsConsent`, `AnalyticsPreferences` | 3 | every page |
@@ -79,7 +69,7 @@ Check for dynamic use before deleting.
 | `copy-link.tsx` | `CopyLink` | 1 | `/projects/[slug]` |
 | `custom-avatar-art.tsx` | `CustomAvatarArt` | 0 | none |
 | `daily-verse-share.tsx` | `DailyVerseShare` | 1 | `/browse/verse-of-the-day`, `/browse/verse-of-the-day/[date]` |
-| `dialog-surface.ts` | `dialogSurfaceClass` | 6 | every page |
+| `dialog-surface.ts` | `dialogSurfaceClass`, `sheetSurfaceClass`, `anchoredSurfaceClass` | 16 | every page |
 | `dx-monogram.tsx` | `DX_PATH`, `DxMonogram` | 6 | every page |
 | `edition-texts.ts` | `useEditionTexts` | 1 | every page |
 | `footnote-text.tsx` | `FootnoteText` | 5 | `/projects/[slug]/articles`, `/projects/[slug]/commentary/[book]/[chapter]`, `/projects/[slug]/commentary/[book]/[chapter]/introductions/[article]` and 5 more |
@@ -109,7 +99,7 @@ Check for dynamic use before deleting.
 | `mobile-header-actions.tsx` | `restoreHeaderControlFocus` | 2 | every page |
 | `mobile-studio-modal.ts` | `bindMobileStudioModal` | 1 | `/projects/[slug]/commentary/[book]/[chapter]`, `/read/[book]/[chapter]` |
 | `mobile-workspace-navigation.tsx` | `MobileWorkspaceNavigation`, `GuestMobileWorkspaceNavigation` | 2 | every page |
-| `modal-dialog.tsx` | `ModalDialog` | 7 | every page |
+| `modal-dialog.tsx` | `ModalDialog` | 8 | every page |
 | `neutral-pill.ts` | `neutralControlSurfaceClass`, `neutralPillSurfaceClass`, `infoPillClass` | 15 | every page |
 | `not-configured.tsx` | `NotConfigured` | 11 | `/`, `/account/details`, `/invite/[token]` and 7 more |
 | `outline-editor.tsx` | `OutlineEditor` | 1 | `/projects/[slug]/tools/[tool]` |
