@@ -1,16 +1,47 @@
 -- #332: one avatar maker and one project icon maker. Every saved avatar and project icon goes back to the plain
--- default, and the five stages of the old makers are removed. Approved by the owner before launch.
+-- default. Approved by the owner before launch.
 --
+-- Nothing is lost: private.look_before_reset keeps each old avatar, icon and published icon, and the definition of every
+--   function and check replaced here and in 20261225150000. The old makers' other functions, switches and columns stay in
+--   place, unused. A later migration removes them and the copies once the new makers have settled.
 -- Impact: clears public_profile_drafts.avatar_style (and its two visibility flags), avatars waiting for an email
 --   confirmation, project_badges, and the icon on published project pages. Nothing is unpublished. Names, bios, photos,
 --   projects, commentary, translations and articles are not touched. The previous app version keeps reading, but cannot
 --   save an avatar or a new icon after this runs, so release the matching app right after it.
--- Before running, keep a copy: select user_id,avatar_style,show_avatar_public,show_avatar_project from
---   public.public_profile_drafts where avatar_style is not null; select * from public.project_badges;
---   select project_id,badge from private.project_publications where badge is not null.
--- Rollback: the previous app reads the empty values as its own defaults, so it can be redeployed alone. Old choices only
---   come back from that copy, after restoring the previous checks from 20261224080001 and 20261224030000.
+-- Undo: supabase/review/launch-reset-undo.sql puts the old choices, functions and checks back, whether or not
+--   20261225150000 has run. Avatars and icons made in the new makers are dropped by it.
 begin;
+
+-- The copies. They go when the account or project goes. Only the database owner can read them.
+create table private.look_before_reset(
+ kind text not null check (kind in ('avatar','pending','icon','published','function','check')),
+ name text not null,
+ user_id uuid references auth.users(id) on delete cascade,
+ project_id bigint references public.projects(id) on delete cascade,
+ saved jsonb not null,
+ primary key(kind,name));
+create index look_before_reset_user on private.look_before_reset(user_id);
+create index look_before_reset_project on private.look_before_reset(project_id);
+alter table private.look_before_reset enable row level security;
+revoke all on private.look_before_reset from public,anon,authenticated,service_role;
+insert into private.look_before_reset(kind,name,user_id,saved)
+ select 'avatar',user_id::text,user_id,jsonb_build_object('style',avatar_style,'public',show_avatar_public,'project',show_avatar_project)
+ from public.public_profile_drafts where avatar_style is not null
+ union all select 'pending',user_id::text,user_id,to_jsonb(p) from private.registration_avatar_pending p;
+insert into private.look_before_reset(kind,name,project_id,saved)
+ select 'icon',project_id::text,project_id,to_jsonb(b) from public.project_badges b
+ union all select 'published',project_id::text,project_id,badge from private.project_publications where badge is not null;
+insert into private.look_before_reset(kind,name,saved)
+ select 'function',p.oid::regprocedure::text,to_jsonb(pg_get_functiondef(p.oid)) from pg_proc p where p.oid in (
+  'private.valid_custom_avatar_recipe(jsonb)'::regprocedure,'private.guard_custom_avatar_creation()'::regprocedure,
+  'public.registration_custom_avatar_available()'::regprocedure,'private.capture_registration_avatar()'::regprocedure,
+  'private.insert_profile_for_user()'::regprocedure,'private.project_public_badge(bigint)'::regprocedure)
+ union all select 'check',c.conname,jsonb_build_object('table',c.conrelid::regclass::text,'rule',pg_get_constraintdef(c.oid)) from pg_constraint c
+ where (c.conrelid,c.conname) in (('public.public_profile_drafts'::regclass,'profile_avatar_style_valid'),
+  ('private.registration_avatar_pending'::regclass,'registration_avatar_pending_recipe_check'),
+  ('private.registration_avatar_pending'::regclass,'registration_avatar_no_legacy_studio'),
+  ('public.project_badges'::regclass,'project_badges_shape_check'),('public.project_badges'::regclass,'project_badges_fill_check'),
+  ('public.project_badges'::regclass,'project_badges_symbol_check'),('public.project_badges'::regclass,'project_badges_ink_check'));
 
 -- Avatars.
 update public.public_profile_drafts set avatar_style=null,show_avatar_public=false,show_avatar_project=false where avatar_style is not null;
@@ -75,21 +106,6 @@ begin
  from private.profile_from_metadata(new.raw_user_meta_data) parsed on conflict(id) do nothing;
  return new;
 end $$;
-drop function public.registration_custom_avatar_redesign_available();
-drop function public.profile_custom_avatar_redesign_capability();
-drop function public.profile_custom_avatar_studio_capability();
-drop function public.profile_custom_avatar_slots_capability();
-drop function public.profile_custom_avatar_expanded_capability();
-drop function private.valid_custom_avatar_recipe_before_redesign(jsonb);
-drop function private.valid_custom_avatar_recipe_before_studio(jsonb);
-drop function private.custom_avatar_redesign_enabled();
-drop function private.custom_avatar_studio_enabled();
-drop function private.custom_avatar_slots_enabled();
-drop function private.custom_avatar_expanded_enabled();
-drop table private.custom_avatar_redesign_controls;
-drop table private.custom_avatar_studio_controls;
-drop table private.custom_avatar_slots_controls;
-drop table private.custom_avatar_expanded_controls;
 
 -- Project icons. The public copy is cleared here rather than by its trigger, which needs a signed-in owner. The page's
 -- revision stays the same, so what the owner approved to be public stays public.
@@ -97,14 +113,13 @@ alter table public.project_badges disable trigger sync_public_project_badge;
 delete from public.project_badges;
 alter table public.project_badges enable trigger sync_public_project_badge;
 update private.project_publications set badge=null where badge is not null;
-drop trigger guard_project_icon_config on public.project_badges;
-drop function private.guard_project_icon_config();
+alter table public.project_badges disable trigger guard_project_icon_config;
 create or replace function private.project_public_badge(p_project bigint) returns jsonb
 language sql stable security definer set search_path='' as $$
  select jsonb_build_object('shape',shape,'fill',fill,'symbol',symbol,'ink',ink,'letter',letter)
  from public.project_badges where project_id=p_project
 $$;
-alter table public.project_badges drop column icon_config,
+alter table public.project_badges
  drop constraint project_badges_shape_check, drop constraint project_badges_fill_check,
  drop constraint project_badges_symbol_check, drop constraint project_badges_ink_check;
 -- Plain names, as for avatars: the app knows the exact shapes, colors and symbols.
@@ -113,7 +128,5 @@ alter table public.project_badges
  add constraint project_badges_fill_check check (fill ~ '^[a-z0-9-]{1,32}$'),
  add constraint project_badges_symbol_check check (symbol ~ '^[a-z0-9-]{1,32}$'),
  add constraint project_badges_ink_check check (ink ~ '^[a-z0-9-]{1,32}$');
-drop function public.project_icon_builder_available();
-drop table private.project_icon_builder_controls;
 
 commit;
