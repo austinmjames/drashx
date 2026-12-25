@@ -15,8 +15,8 @@ function session(id){const exp=Math.floor(Date.now()/1000)+3600;return "base64-"
 const legacy=documentBySlug("privacy"),current={...legacy,version:notice.version,publishedAt:notice.publishedAt,title:notice.title,sections:legacy.sections.map(s=>s.heading==="Cookies and analytics"?{...s,paragraphs:["A Supabase cookie is necessary to keep you signed in.",disclosure]}:s)};
 const legal=[{slug:"privacy",version:notice.version,published_at:notice.publishedAt,title:notice.title,body:documentBody(current),requires_acceptance:true}];
 const project={id:10,slug:"icon-fixture",title:"Icon fixture",description:"Fixture project",owner_id:owner,created_at:"2026-01-01T00:00:00Z",updated_at:"2026-01-02T00:00:00Z"};
-const initial={project_id:10,shape:"scroll",frame:"none",accent:"none",symbol:"letter",letter:"ש"};
-let badge={...initial},enabled=true,writes=0,approved={shape:"scroll",frame:"none",accent:"none",symbol:"letter",letter:"ש"},publicationRevision=1,publicationWrites=0,iconWrites=0,rejectIcon=false;
+const initial={project_id:10,shape:"scroll",frame:"none",accent:"none",fill:"none",symbol:"letter",letter:"ש"};
+let badge={...initial},enabled=true,writes=0,approved={shape:"scroll",frame:"none",accent:"none",fill:"none",symbol:"letter",letter:"ש"},publicationRevision=1,publicationWrites=0,iconWrites=0,rejectIcon=false;
 const publishedTitle="Approved project title",publishedAbout="Approved project description";
 const api=createServer(async(req,res)=>{
  const path=new URL(req.url,"http://localhost");let id;
@@ -53,7 +53,7 @@ try{
  let ready=false;for(let i=0;i<120&&!ready;i++){try{ready=(await fetch(base+"/login")).ok}catch{}if(!ready)await sleep(200);}assert(ready);
  browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||await bundled.executablePath(),args:[...bundled.args.filter(arg=>!/^--(?:in-process-gpu|use-gl=|use-angle=|enable-unsafe-swiftshader)/.test(arg)),"--disable-gpu","--disable-software-rasterizer"]});
  for(const width of [390,1280]){
- badge={...initial};approved={shape:"scroll",frame:"none",accent:"none",symbol:"letter",letter:"ש"};publicationRevision=1;writes=0;publicationWrites=0;iconWrites=0;rejectIcon=false;
+ badge={...initial};approved={shape:"scroll",frame:"none",accent:"none",fill:"none",symbol:"letter",letter:"ש"};publicationRevision=1;writes=0;publicationWrites=0;iconWrites=0;rejectIcon=false;
  const c=await browser.newContext({viewport:{width,height:850},isMobile:width<500,hasTouch:width<500,serviceWorkers:"block"});await c.addCookies([{name:"sb-127-auth-token",value:session(owner),url:base}]);await c.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort());const page=await c.newPage();page.setDefaultTimeout(30000);
  await page.goto(base+"/projects/icon-fixture");await page.getByRole("button",{name:"Edit project icon"}).click();
  const dlg=page.getByRole("dialog",{name:"Project icon"});await dlg.getByRole("tab",{name:"Shape",exact:true}).click();await dlg.getByRole("radio",{name:"Shield",exact:true}).check({force:true});await dlg.getByRole("button",{name:"Save project icon",exact:true}).click();await dlg.waitFor({state:"hidden"});

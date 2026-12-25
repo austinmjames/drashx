@@ -37,7 +37,7 @@ reset role;
 select set_config('drashx.sync.snapshot',(select to_jsonb(s)::text from private.project_publications s where project_id=current_setting('drashx.sync.public')::bigint),true);
 -- Privileged fixture simulates historical unpublished edits from before migration; no sync.
 update public.projects set title='Historical draft title',description='Historical draft About' where id=current_setting('drashx.sync.public')::bigint;
-insert into public.project_badges(project_id,shape,symbol,letter) values(current_setting('drashx.sync.public')::bigint,'scroll','letter','H');
+insert into public.project_badges(project_id,shape,fill,symbol,letter) values(current_setting('drashx.sync.public')::bigint,'scroll','teal','letter','H');
 select set_config('drashx.sync.badge',private.project_public_badge(current_setting('drashx.sync.public')::bigint)::text,true);
 insert into public.commentaries(project_id,verse_id,author_id,sort_order,body)
 select p.id,v.id,p.owner_id,0,'Private writing' from public.projects p join public.verses v on v.osis_id='Gen.1.1' where p.id=current_setting('drashx.sync.public')::bigint;

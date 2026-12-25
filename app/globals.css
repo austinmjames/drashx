@@ -713,3 +713,6 @@ body:not(:has(:is(header[data-workspace-route="true"],.dx-project-layout:not([hi
 
 /* The browser's own clear button, without its blue. */
 [data-search-field] input::-webkit-search-cancel-button { filter: grayscale(1); cursor: pointer; }
+
+/* Project icon backgrounds turn light in dark mode (project-badge.tsx). */
+.dark { --icon-dark-shade: 0%; }

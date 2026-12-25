@@ -19,10 +19,10 @@ select current_setting('drashx.badges.project')::bigint, id, role, access_level 
 set local role authenticated;
 select set_config('request.jwt.claim.sub','11000000-0000-4000-8000-000000000001',true);
 insert into public.project_badges values
-  (current_setting('drashx.badges.project')::bigint,'scroll','dove',null);
+  (current_setting('drashx.badges.project')::bigint,'scroll','none','dove',null);
 insert into public.project_badges values
-  (current_setting('drashx.badges.project')::bigint,'circle','letter','ש')
-  on conflict (project_id) do update set shape=excluded.shape, symbol=excluded.symbol, letter=excluded.letter;
+  (current_setting('drashx.badges.project')::bigint,'circle','teal','letter','ש')
+  on conflict (project_id) do update set shape=excluded.shape, fill=excluded.fill, symbol=excluded.symbol, letter=excluded.letter;
 
 do $$ begin
   if (select letter from public.project_badges) is distinct from 'ש' then
@@ -78,7 +78,7 @@ do $$ begin
   if exists (select 1 from public.project_badges) then raise exception 'Nonmember can see a project badge'; end if;
   begin
     insert into public.project_badges values
-      (current_setting('drashx.badges.project')::bigint,'circle','star',null);
+      (current_setting('drashx.badges.project')::bigint,'circle','none','star',null);
     raise exception 'Nonmember can write a project badge';
   exception when insufficient_privilege then null; end;
 end $$;

@@ -5,11 +5,12 @@ import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import { accountControlClass } from "@/app/components/account-fields";
 import { showActionToast } from "@/app/components/action-toast";
-import { LookBuilder, type LookGroup } from "@/app/components/look-builder";
-import { ProjectBadge } from "@/app/components/project-badge";
-import { automaticProjectBadge, badgeAccents, badgeFrames, badgeShapes, badgeSymbolGroups, parseBadgeGlyph, parseProjectBadge, shuffleBadge, type ProjectBadgeStyle } from "@/lib/project-badge";
+import { LookBuilder, lookName, type LookGroup } from "@/app/components/look-builder";
+import { badgeBackground, ProjectBadge } from "@/app/components/project-badge";
+import { automaticProjectBadge, badgeAccents, badgeFills, badgeFrames, badgeShapes, badgeSymbolGroups, parseBadgeGlyph, parseProjectBadge, shuffleBadge, type ProjectBadgeStyle } from "@/lib/project-badge";
 import { updateProjectBadge } from "./project-badge-actions";
 
+const noBackground = "linear-gradient(to top right, transparent 47%, currentColor 47% 53%, transparent 53%)";
 export function ProjectBadgeSettings({ slug, name, saved }: { slug: string; name: string; saved?: ProjectBadgeStyle }) {
   const [open, setOpen] = useState(false), [pending, setPending] = useState(false), [error, setError] = useState("");
   const trigger = useRef<HTMLButtonElement>(null), router = useRouter(), automatic = automaticProjectBadge(name);
@@ -25,6 +26,8 @@ export function ProjectBadgeSettings({ slug, name, saved }: { slug: string; name
   }
   const change = (badge: ProjectBadgeStyle, next: Partial<ProjectBadgeStyle>): ProjectBadgeStyle => {
     const merged = { ...badge, ...next };
+    // A background needs a shape to fill.
+    if (merged.shape === "none" && merged.fill !== "none") { if (next.shape) merged.fill = "none"; else merged.shape = "rounded-square"; }
     return { ...merged, letter: merged.symbol === "letter" ? merged.letter ?? automatic.letter ?? "A" : null };
   };
   const groups = (badge: ProjectBadgeStyle, set: (next: Partial<ProjectBadgeStyle>) => void): LookGroup<ProjectBadgeStyle>[] => [
@@ -37,6 +40,7 @@ export function ProjectBadgeSettings({ slug, name, saved }: { slug: string; name
     ] },
     { key: "shape", label: "Shape", fields: [{ key: "shape", label: "Shape", options: badgeShapes }] },
     { key: "detail", label: "Details", fields: [{ key: "frame", label: "Frame", options: badgeFrames }, { key: "accent", label: "Accent", options: badgeAccents }] },
+    { key: "color", label: "Color", fields: [{ key: "fill", label: "Background", options: badgeFills, name: value => value === "none" ? "No background" : lookName(value), swatch: value => badgeBackground(value as ProjectBadgeStyle["fill"]) ?? noBackground }] },
   ];
   return <>
     <button ref={trigger} type="button" aria-label="Edit project icon" title="Edit project icon" onClick={() => { setError(""); setOpen(true); }} className="relative inline-grid size-[4.5rem] shrink-0 place-items-center rounded-2xl hover:bg-fg-primary/5 focus-visible:outline-2 focus-visible:outline-focus-ring">

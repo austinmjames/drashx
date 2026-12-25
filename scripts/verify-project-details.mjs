@@ -84,7 +84,7 @@ const fixture = createServer(async (req, res) => {
     if(dashboardFixture&&entity==="work_publication_available")return send(role==="owner");
     if(dashboardFixture&&entity==="my_project_publication"){
       assert.equal(role,"owner");
-      return send({enabled:true,published:true,identity_auto_sync:automaticIdentityFixture,public_id:publicId,revision:1,current_title:project.title,current_about:project.description,current_badge:{shape:"scroll",frame:"none",accent:"none",symbol:"scales-of-justice",letter:null},current_start_date:"2026-12-13",current_collaborator_count:3,current_progress:{verses:27,commentary:6,articles:3},published_title:project.title,published_about:project.description,published_badge:null,published_start_date:"2026-12-13",published_collaborator_count:3,published_progress:null,show_public_works:false});
+      return send({enabled:true,published:true,identity_auto_sync:automaticIdentityFixture,public_id:publicId,revision:1,current_title:project.title,current_about:project.description,current_badge:{shape:"scroll",frame:"none",accent:"none",fill:"none",symbol:"scales-of-justice",letter:null},current_start_date:"2026-12-13",current_collaborator_count:3,current_progress:{verses:27,commentary:6,articles:3},published_title:project.title,published_about:project.description,published_badge:null,published_start_date:"2026-12-13",published_collaborator_count:3,published_progress:null,show_public_works:false});
     }
     if (entity === "project_progress") {
       assert.ok(role);
