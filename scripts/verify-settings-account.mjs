@@ -138,7 +138,7 @@ try {
     if(width<1280) await workspace.getByRole("button",{name:"Profile",exact:true}).click();
     if(width<1280) await page.getByRole("navigation",{name:"Profile navigation"}).getByRole("link",{name:"View profile",exact:true}).click();
     else await workspace.getByRole("link",{name:"Profile",exact:true}).click();
-    await page.getByText(/Private preview/).waitFor();
+    await page.getByText(/Only you can see/).filter({visible:true}).first().waitFor();
     await page.getByRole("link",{name:"Edit profile",exact:true}).click();
     await page.getByRole("heading", { name: "Profile", exact: true }).waitFor();
     const privacyPanel=page.locator('details[name="profile-panel"]').filter({visible:true,has:page.locator("summary").filter({hasText:/Privacy/})});
