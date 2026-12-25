@@ -67,6 +67,7 @@
 [5][p3] [Backlog] #076 (x1): Remove 2nd Opinion posts after 30 days
 [5][p4] [Backlog] #077 (x1): Calculate user rank from community engagement
 [5][p4] [Backlog] #078 (x1): Show earned rank on the public profile
+[5][p4] [Backlog] #647 (x1): Profile badges for Founder, Staff, VIP and Pro, shown by choice (GitHub #647)
 [5][p5] [Backlog] #079 (x1): Link Amazon accounts for Pro users
 [5][p5] [Backlog] #080 (x1): Multiply rank using Amazon sales data
 [5][p5] [Backlog] #081 (x1): Notify followers when an author publishes

@@ -170,3 +170,14 @@ Project tools > Languages > Back-translate. A person who reads the translation w
 - **Not covered:** the project's own English translation, and exporting back-translations.
 
 Checked by `supabase/tests/back_translations.sql`.
+
+## GitHub #647 — Profile badges (backlog, not for launch)
+
+Optional badges shown with the profile avatar. Each person sees only the ones they qualify for, each with its own switch, off by default.
+
+- **Founder:** registered before May 1, 2027.
+- **Staff:** a site admin.
+- **VIP:** given and removed one person at a time by a site admin.
+- **Pro:** has Pro now.
+- **Rule:** the server checks who qualifies whenever a badge is shown, so a lapsed Pro or a removed admin loses it automatically.
+- **To decide:** one badge or several at once, whether they show outside the profile, and the time zone of the cutoff. Separate from earned rank (#85, #86).
