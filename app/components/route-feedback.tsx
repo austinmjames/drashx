@@ -5,10 +5,11 @@ import { useRouter } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useRef, useState, useTransition, type ReactNode } from "react";
 import { showActionToast } from "./action-toast";
 
-type RouteOptions = { replace?: boolean; scroll?: boolean };
-type RouteFeedback = { navigate:(href:string,options?:RouteOptions)=>boolean; pending:boolean; target:string|null };
-type RouteIntent = { target:string; href:string; origin:string; started:number };
-const RouteFeedbackContext=createContext<RouteFeedback>({navigate:()=>false,pending:false,target:null});
+type RouteOptions = { replace?: boolean; scroll?: boolean; inlineFeedback?: boolean };
+type RouteFeedback = { navigate:(href:string,options?:RouteOptions)=>boolean; pending:boolean; target:string|null; delayed:boolean; inline:boolean };
+type RouteIntent = { target:string; href:string; origin:string; started:number; inline:boolean };
+const RouteFeedbackContext=createContext<RouteFeedback>({navigate:()=>false,pending:false,target:null,delayed:false,inline:false});
+const feedbackDelayMs=300;
 
 function destinationContentReady(){
   const content=document.querySelector<HTMLElement>("[data-dx-route-content]");
@@ -33,6 +34,15 @@ export function RouteFeedbackProvider({children}:{children:ReactNode}) {
   const [transitionPending,start]=useTransition();
   const requested=useRef<RouteIntent|null>(null);
   const [intent,setIntent]=useState<RouteIntent|null>(null);
+  const [delayedIntent,setDelayedIntent]=useState<RouteIntent|null>(null);
+  // A short operation needs no spinner. Delay only presentation, never the
+  // router request or the immediate selected/pending affordance. A newer
+  // intent never inherits an earlier operation’s spinner.
+  useEffect(()=>{
+    if(!intent)return;
+    const timer=setTimeout(()=>{if(requested.current===intent)setDelayedIntent(intent);},Math.max(0,feedbackDelayMs-(performance.now()-intent.started)));
+    return()=>clearTimeout(timer);
+  },[intent]);
   useEffect(()=>{
     if(!intent)return;
     let timer:ReturnType<typeof setTimeout>,readySince=0;
@@ -67,7 +77,7 @@ export function RouteFeedbackProvider({children}:{children:ReactNode}) {
       try{router[options.replace?"replace":"push"](path,{scroll:options.scroll});return true;}
       catch{showActionToast("Could not open that page. Try again.","error");return false;}
     }
-    const next={target:path,href:target.href,origin:location.href,started:performance.now()};
+    const next={target:path,href:target.href,origin:location.href,started:performance.now(),inline:!!options.inlineFeedback&&target.pathname===location.pathname};
     requested.current=next;setIntent(next);
     start(()=>{
       try{router[options.replace?"replace":"push"](path,{scroll:options.scroll});}
@@ -78,9 +88,10 @@ export function RouteFeedbackProvider({children}:{children:ReactNode}) {
     });
     return true;
   },[router]);
-  return <RouteFeedbackContext.Provider value={{navigate,pending:!!intent,target:intent?.target??null}}>
+  const delayed=!!intent&&delayedIntent===intent;
+  return <RouteFeedbackContext.Provider value={{navigate,pending:!!intent,target:intent?.target??null,delayed,inline:!!intent?.inline}}>
     {children}
-    <div data-dx-route-feedback><PendingIndicator active={!!intent} label="Opening page…" className="pointer-events-none fixed inset-x-0 top-[calc(var(--site-header-height,5rem)+0.5rem)] z-40 flex justify-center px-3"/></div>
+    <div data-dx-route-feedback><PendingIndicator active={delayed&&!intent?.inline} label="Opening page…" className="pointer-events-none fixed inset-x-0 top-[calc(var(--site-header-height,5rem)+0.5rem)] z-40 flex justify-center px-3"/></div>
   </RouteFeedbackContext.Provider>;
 }
 export function useRouteFeedback(){return useContext(RouteFeedbackContext);}

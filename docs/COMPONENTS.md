@@ -148,7 +148,7 @@ None.
 | `research-publication-view.tsx` | `ResearchPublicationView` | 2 | `/projects/[slug]/research-publication/[kind]/[id]`, `/published-research/[publicId]` |
 | `retry-button.tsx` | `RetryButton` | 1 | every page |
 | `review-count-badge.tsx` | `ReviewCountBadge` | 2 | every page |
-| `route-feedback.tsx` | `RouteFeedbackProvider`, `useRouteFeedback` | 4 | every page |
+| `route-feedback.tsx` | `RouteFeedbackProvider`, `useRouteFeedback` | 5 | every page |
 | `save-select.tsx` | `SaveSelect` | 2 | `/projects/[slug]` |
 | `scripture-search-dialog.tsx` | `ScriptureSearchDialog` | 1 | every page |
 | `search-field.tsx` | `searchPillClass`, `SearchField` | 17 | every page |

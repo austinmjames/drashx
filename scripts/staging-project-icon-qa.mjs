@@ -15,6 +15,42 @@ export async function verifyStagedProjectIcon(page,origin,width) {
  else await verifyEarlierMaker(page,origin,width);
 }
 
+// Tab, group and choice. Styles come first: a color is offered only for something worn.
+const recipe=[["Hair","Style","Braid"],["Mouth","Lip color","Berry"],["Beard","Beard","Full"],["Beard","Color","Silver"],["Hat","Style","Fedora"],["Hat","Color","Brown"],["Hat","Second color","Red"],["Outfit","Color","Navy"],["Outfit","Second color","Sand"],["Glasses","Style","Round"],["Glasses","Color","Green"],["Glasses","Second color","Gold"]];
+const chosen={hair:"braid",lipColor:"berry",beard:"full",beardColor:"silver",hat:"fedora",hatColor:"brown",hatSecond:"red",outfitColor:"navy",outfitSecond:"sand",glasses:"round",glassesColor:"green",glassesSecond:"gold"};
+async function eachChoice(dialog,act) {
+ for(const [tab,group,name] of recipe){await dialog.getByRole("tab",{name:tab,exact:true}).click();await act(dialog.getByRole("group",{name:group,exact:true}).getByRole("radio",{name,exact:true}),`${tab}, ${group}: ${name}`);}
+}
+/** The maker before #646 has no lip color, separate beard color or second colors. */
+async function hasSecondColors(dialog) {
+ const mouth=dialog.getByRole("tab",{name:"Mouth",exact:true});if(!await mouth.count())return false;
+ await mouth.click();return await dialog.getByRole("group",{name:"Lip color",exact:true}).count()===1;
+}
+
+/** Signed out, on the Register form. Nothing is submitted: no account, no email. */
+export async function verifyStagedRegistrationAvatar(page,origin,width) {
+ const sent=[],watch=request=>{if(request.method()!=="GET")sent.push(request.method());};page.on("request",watch);
+ try{
+  await page.goto(origin+"/register");await page.getByRole("heading",{name:"Register",exact:true}).waitFor();await page.waitForTimeout(500);
+  const maker=page.getByRole("button",{name:/^(Create|Edit) avatar$/}),dialog=page.getByRole("dialog",{name:"Avatar",exact:true}),field=page.locator('input[name="registration_avatar"]');
+  if(!await maker.count()){console.log(width+": registration avatar NOT CHECKED, it is switched off on staging");return;}
+  const cancel=dialog.getByRole("button",{name:"Cancel",exact:true}),braid=dialog.getByRole("radio",{name:"Braid",exact:true});
+  await maker.click();await dialog.getByRole("tab",{name:"Hair",exact:true}).click();await braid.check({force:true});
+  assert(await dialog.evaluate(e=>e.scrollWidth<=e.clientWidth+1));
+  await cancel.click();await page.getByRole("button",{name:"Discard changes",exact:true}).click();await dialog.waitFor({state:"hidden"});assert.equal(await field.inputValue(),"","a cancelled avatar was kept");
+  await maker.click();
+  if(!await hasSecondColors(dialog)){await cancel.click();console.log(width+": registration avatar cancelled PASS, new colors NOT CHECKED, this deployment has the earlier maker");return;}
+  await eachChoice(dialog,choice=>choice.check({force:true}));
+  await dialog.getByRole("button",{name:"Save avatar",exact:true}).click();await dialog.waitFor({state:"hidden"});
+  const kept=JSON.parse(await field.inputValue());for(const [key,value] of Object.entries(chosen))assert.equal(kept[key],value,"registration avatar lost "+key);
+  await maker.click();await eachChoice(dialog,async(choice,what)=>assert(await choice.isChecked(),"not kept: "+what));
+  await cancel.click();await dialog.waitFor({state:"hidden"});assert.deepEqual(JSON.parse(await field.inputValue()),kept);
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  assert.deepEqual(sent,[],"the Register page sent something");
+  console.log(width+": registration avatar cancelled, all colors kept on the form and reopened, nothing submitted PASS");
+ }finally{page.off("request",watch);await page.goto(origin+"/login");}
+}
+
 /** The synthetic owner's avatar: saved, reloaded, and put back to the default. */
 async function verifyAvatarMaker(page,origin,width) {
  const profileUrl=origin+"/profile",edit=page.getByRole("button",{name:"Edit avatar",exact:true}),dialog=page.getByRole("dialog",{name:"Avatar",exact:true});
@@ -29,12 +65,16 @@ async function verifyAvatarMaker(page,origin,width) {
   // A saved avatar is someone else's fixture state; no edits permitted.
   assert.equal(await plain.count(),1,"expected the synthetic owner's default avatar");
   await hair();assert(await dialog.evaluate(e=>e.scrollWidth<=e.clientWidth+1));
-  await braid.check({force:true});attempted=true;
+  await braid.check({force:true});
+  const colors=await hasSecondColors(dialog);if(colors)await eachChoice(dialog,choice=>choice.check({force:true}));
+  attempted=true;
   await save.click();await dialog.waitFor({state:"hidden"});await saved.waitFor();
   await open();await saved.waitFor();await hair();assert(await braid.isChecked(),"saved avatar did not persist");
+  if(colors)await eachChoice(dialog,async(choice,what)=>assert(await choice.isChecked(),"not saved: "+what));
   await dialog.getByRole("button",{name:"Cancel",exact:true}).click();await dialog.waitFor({state:"hidden"});
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   console.log(width+": avatar saved, reopened and layout PASS");
+  console.log(width+(colors?": lip, beard, hat, outfit and glasses colors saved and reopened PASS":": new avatar colors NOT CHECKED, this deployment has the earlier maker"));
  } finally {
   if(attempted){
    // Recover after a lost or failed result only if the avatar is the one chosen here.
