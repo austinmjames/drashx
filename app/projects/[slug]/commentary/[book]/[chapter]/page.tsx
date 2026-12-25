@@ -9,6 +9,8 @@ import { RememberProject } from "@/app/components/remember-project";
 import { RedirectSuccessToast } from "@/app/components/action-toast";
 import { StatusNotice } from "@/app/components/status-notice";
 import { ReaderSkeleton } from "@/app/components/reader-skeleton";
+import { NativeChapterPreview } from "@/app/components/native-chapter-preview";
+import { parseVerseQuery } from "@/lib/reader-types";
 import { publicBooks } from "@/lib/scripture";
 import { Reader } from "@/app/read/[book]/[chapter]/reader";
 import { StudioShell } from "./studio-shell";
@@ -17,7 +19,12 @@ import { loadProjectChapterContent, type ChapterQuery } from "./chapter-content"
 import type { CommentaryRoute } from "./context";
 
 export default function ProjectCommentaryPage(props:{params:Promise<CommentaryRoute>;searchParams:Promise<ChapterQuery>}) {
-  return <Suspense fallback={<main className="flex w-full min-w-0 flex-1 flex-col"><ReaderSkeleton project /></main>}><ProjectCommentary {...props}/></Suspense>;
+  return <Suspense fallback={<main className="flex w-full min-w-0 flex-1 flex-col"><ReaderSkeleton project /></main>}><ProjectChapterPreviewBoundary {...props}/></Suspense>;
+}
+async function ProjectChapterPreviewBoundary(props:{params:Promise<CommentaryRoute>;searchParams:Promise<ChapterQuery>}) {
+  const [route,query]=await Promise.all([props.params,props.searchParams]);
+  const anchor=parseResumeVerse(query.resume)??parseVerseQuery(query.v)?.start??null;
+  return <Suspense fallback={<main className="flex w-full min-w-0 flex-1 flex-col"><NativeChapterPreview project book={route.book} chapter={route.chapter} anchor={anchor}/></main>}><ProjectCommentary {...props}/></Suspense>;
 }
 async function ProjectCommentary({params,searchParams}:{params:Promise<CommentaryRoute>;searchParams:Promise<ChapterQuery>}) {
   const [route,query]=await Promise.all([params,searchParams]);
