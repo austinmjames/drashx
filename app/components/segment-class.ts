@@ -15,3 +15,5 @@ const states: Record<typeof chosen[number], string> = {
 };
 /** One choice. Mark it with `aria-pressed`, `aria-selected`, `aria-current="page"` or a checked `peer` radio button. */
 export const segmentClass = `relative isolate inline-flex min-h-11 min-w-0 cursor-pointer items-center justify-center gap-1.5 px-3 text-center text-sm leading-tight text-fg-secondary hover:text-fg-primary before:absolute before:inset-x-0.5 before:inset-y-1.5 before:-z-10 before:rounded-full before:content-[''] focus-visible:outline-none focus-visible:before:outline-2 focus-visible:before:outline-focus-ring disabled:cursor-not-allowed disabled:opacity-50 ${chosen.map(state => states[state]).join(" ")}`;
+/** Added to `segmentClass` where every choice has an icon: icon above a short label on phones, beside it from `sm` up. */
+export const segmentStackedClass = "max-sm:min-h-14 max-sm:flex-col max-sm:gap-0.5 max-sm:px-1 max-sm:text-[13px]";
