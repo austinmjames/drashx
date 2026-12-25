@@ -1,7 +1,7 @@
 "use client";
 
 import { AddAction } from "@/app/components/action-button";
-import {BookUser,Check,ChevronDown,LockKeyhole,Pencil,Users} from "lucide-react";
+import { BookUser, Check, ChevronDown, LockKeyhole, Pencil, UsersRound } from "lucide-react";
 import {useId,useState} from "react";
 import {accountControlClass,accountSecondaryButtonClass} from "@/app/components/account-fields";
 import {PendingSubmitButton} from "@/app/components/pending-submit-button";
@@ -38,7 +38,7 @@ function CreditEditor({state,card,count,close}:{state:State;card?:SavedBookCredi
  </form>;
 }
 function ApplyCard({state,card,count}:{state:State;card:SavedBookCredit;count:number}){
- return <details className="group min-w-0"><summary className={disclosure}><Users className="size-4" aria-hidden="true"/>Apply to all<ChevronDown className="ms-auto size-4 group-open:rotate-180" aria-hidden="true"/></summary>
+ return <details className="group min-w-0"><summary className={disclosure}><UsersRound className="size-4" aria-hidden="true"/>Apply to all<ChevronDown className="ms-auto size-4 group-open:rotate-180" aria-hidden="true"/></summary>
   <form action={saveBookCredit} className="grid min-w-0 gap-2">
    <Revision state={state}/><input type="hidden" name="operation" value="apply"/><input type="hidden" name="card" value={card.id}/><input type="hidden" name="consent" value="1"/>
    <ConfirmAll count={count}/><PendingSubmitButton className={quiet} pendingLabel="Applying…">Confirm apply to all</PendingSubmitButton>

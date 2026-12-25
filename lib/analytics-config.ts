@@ -2,7 +2,7 @@ import "server-only";
 import { productionAnalyticsEnvironment } from "./analytics-production-environment.mjs";
 import { currentPrivacyPublication, legacyPrivacyVersion } from "./privacy-publication";
 import { analyticsPoolOptions } from "./analytics-budget-settings.mjs";
-import { reviewedAnalyticsPublication } from "./analytics-policy-manifest.mjs";
+import { reviewedAnalyticsDisclosure, reviewedAnalyticsPublication } from "./analytics-policy-manifest.mjs";
 import { createClient } from "./supabase/server";
 
 export function analyticsSettings() {
@@ -17,7 +17,9 @@ export function analyticsSettings() {
     secret, budget, origin: "https://www.drashx.com",
     async policyIsCurrent() {
       try {
-        return (await currentPrivacyPublication(await createClient()))?.version === proof.version;
+        const notice = await currentPrivacyPublication(await createClient());
+        // Any approved policy from this version on, as long as it still shows the approved analytics wording.
+        return notice !== null && notice.version >= proof.version && notice.sections.some(section => section.paragraphs.includes(reviewedAnalyticsDisclosure as string));
       } catch {
         return false;
       }

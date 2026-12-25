@@ -10,15 +10,13 @@ import { ReviewCountBadge } from "@/app/components/review-count-badge";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ProjectContextControl, useWorkspaceProject } from "@/app/components/workspace-project-context";
 import type { ReaderProject } from "@/lib/project-passage";
-import {
-  Lock,
-} from "lucide-react";
+import { LockKeyhole } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { SidebarEdgeToggle } from "@/app/components/sidebar-edge-toggle";
 import { MobileWorkspaceNavigation } from "@/app/components/mobile-workspace-navigation";
 import { GuardedWorkspaceLink } from "@/app/components/guarded-workspace-link";
-import { projectNavigationGroups } from "@/lib/project-navigation";
+import { isMarketingPath, projectNavigationGroups } from "@/lib/project-navigation";
 
 type RailTooltip = { label: string; top: number; left?: number; right?: number };
 
@@ -26,8 +24,8 @@ const tileBase = "group relative inline-flex w-full min-w-0 items-center rounded
 const active = " hover:bg-md-surface-high aria-[current=page]:bg-md-surface-high aria-[current=page]:text-fg-primary aria-[current=page]:ring-1 aria-[current=page]:ring-border-subtle";
 const icons=projectDestinationIcons;
 
-export function ProjectNavigation({ projects, resumeSlug, resumeHref, storageKey, ownerPublicHref,ownerAvatar, initialPath, reviewAttention, communityAttention, invitationCount=0 }: {
-  projects: readonly ReaderProject[]; resumeSlug:string|null; resumeHref:string|null; storageKey:string; ownerPublicHref:string|null; ownerAvatar?:AvatarSelection|null; initialPath:string; reviewAttention:number|null; communityAttention?:number|null; invitationCount?:number;
+export function ProjectNavigation({ projects, resumeSlug, resumeHref, storageKey, ownerPublicHref,ownerAvatar, initialPath, reviewAttention, communityAttention, messageAttention=null, invitationCount=0 }: {
+  projects: readonly ReaderProject[]; resumeSlug:string|null; resumeHref:string|null; storageKey:string; ownerPublicHref:string|null; ownerAvatar?:AvatarSelection|null; initialPath:string; reviewAttention:number|null; messageAttention?:number|null; communityAttention?:number|null; invitationCount?:number;
 }) {
   const [avatarOverride,setAvatarOverride]=useState<{base:string;value:AvatarSelection|null}|null>(null);
   const avatarBase=JSON.stringify(ownerAvatar??null);
@@ -65,7 +63,7 @@ export function ProjectNavigation({ projects, resumeSlug, resumeHref, storageKey
       window.removeEventListener("scroll", hide, true);
     };
   }, []);
-  const [primary] = projectNavigationGroups({slug,pathname,articlesOpen:query.has("intro"),verse:query.get("v"),resumeHref:activeResumeHref,reviewAttention,communityAttention});
+  const [primary] = projectNavigationGroups({slug,pathname,articlesOpen:query.has("intro"),verse:query.get("v"),resumeHref:activeResumeHref,reviewAttention,communityAttention,messageAttention});
 
   function renderDesktopLinks() {
     const iconsOnly = wideCompact;
@@ -91,7 +89,7 @@ export function ProjectNavigation({ projects, resumeSlug, resumeHref, storageKey
           const content=<>
             <span data-review-icon={destination.id==="review"?"":undefined}
               className="relative inline-flex size-5 shrink-0 items-center justify-center [--review-badge-keyline:var(--md-sys-color-surface-container)] group-hover:[--review-badge-keyline:var(--md-sys-color-surface-high)] group-aria-[current=page]:[--review-badge-keyline:var(--md-sys-color-surface-high)]">
-              <Icon strokeWidth={1.75} className="size-5 shrink-0" aria-hidden="true"/>
+              <Icon className="size-5 shrink-0" aria-hidden="true"/>
               {iconsOnly&&<ReviewCountBadge count={destination.badge} overIcon/>}
             </span>
             {iconsOnly?<span className={text}>{destination.label}</span>:<span className="inline-flex min-w-0 items-center justify-start gap-1"><span className={text}>{destination.label}</span><ReviewCountBadge count={destination.badge}/></span>}
@@ -102,7 +100,7 @@ export function ProjectNavigation({ projects, resumeSlug, resumeHref, storageKey
               onNavigate={()=>setTooltip(null)}>{content}</GuardedWorkspaceLink>
               : <button type="button" disabled={!iconsOnly} aria-disabled="true" aria-label={`${destination.label} unavailable`} title={iconsOnly ? undefined : `${destination.label} unavailable`}
                   className={tile+" cursor-not-allowed text-fg-secondary opacity-65"}>
-                  {content}<Lock className="absolute end-1 top-1 size-3" aria-hidden="true"/>
+                  {content}<LockKeyhole className="absolute end-1 top-1 size-3" aria-hidden="true"/>
                 </button>}
           </li>;
         })}
@@ -118,7 +116,7 @@ export function ProjectNavigation({ projects, resumeSlug, resumeHref, storageKey
   return <>
     <MobileWorkspaceNavigation ownerAvatar={visibleOwnerAvatar} primary={primary} pathname={pathname} profileCurrent={pathname.startsWith("/profile")||pathname===ownerPublicHref} settingsCurrent={pathname.startsWith("/settings")}/>
     {/* Reserve the rail width in the document, but keep controls fixed to the viewport. */}
-    {pathname!=="/"&&<div data-global-navigation data-project-rail className={`hidden shrink-0 self-stretch xl:block ${wideCompact ? "w-14" : "w-52"}`}>
+    {!isMarketingPath(pathname)&&<div data-global-navigation data-project-rail className={`hidden shrink-0 self-stretch xl:block ${wideCompact ? "w-14" : "w-52"}`}>
       <div data-project-navigation="wide" data-collapsed={wideCompact}
         className={`fixed bottom-0 start-0 top-[var(--site-header-height,5rem)] z-20 flex flex-col border-e border-border-subtle bg-md-surface-container ${wideCompact ? "w-14" : "w-52"}`}
         onKeyDown={event=>{

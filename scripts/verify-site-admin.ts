@@ -1,0 +1,12 @@
+import assert from "node:assert/strict";
+import { nonIndexableRoutes } from "../lib/indexing-routes";
+import { decodeAdminAccess, decodeMessageReports } from "../lib/site-admin";
+assert.deepEqual(decodeAdminAccess({ openReports: 2 }), { openReports: 2 });
+for (const bad of [null, true, {}, [], { openReports: -1 }, { openReports: "2" }]) assert.equal(decodeAdminAccess(bad), null);
+const person = { handle: "synthetic-one", name: null, avatar: null };
+const row = { id: 1, reason: "threat", body: "<b>Hi</b>", at: "2026-12-24T00:00:00Z", closedAt: null, sender: person, reporter: person, senderReports: 2 };
+assert.equal(decodeMessageReports([row])?.[0].reason, "Threat");
+assert.equal(decodeMessageReports([row])?.[0].body, "<b>Hi</b>");
+for (const bad of [{ ...row, reason: "odd" }, { ...row, sender: null }, { ...row, id: "1" }, { ...row, closedAt: 4 }]) assert.equal(decodeMessageReports([row, bad]), null, "one bad row must not be hidden");
+assert.ok((nonIndexableRoutes as readonly string[]).includes("/admin"));
+console.log("Site admin decoding passed.");

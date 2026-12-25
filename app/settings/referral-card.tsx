@@ -1,5 +1,5 @@
 "use client";
-import {Copy,Gift,Link2} from "lucide-react";
+import {Copy,Link2} from "lucide-react";
 import {useState,useTransition} from "react";
 import {createReferralCode} from "@/app/actions/referrals";
 import {referralSignupPath,type ReferralSummary} from "@/lib/account-referrals";
@@ -14,10 +14,9 @@ export function ReferralCard({initial}:{initial:ReferralSummary}){
   try{await navigator.clipboard.writeText(url);showActionToast("Referral link copied.");}
   catch{setManual(url);}
  }
- return <section aria-labelledby="referrals-heading" className="grid min-w-0 gap-3 rounded-2xl bg-md-surface-container p-4">
-  <h2 id="referrals-heading" className="flex items-center gap-2 font-semibold"><Gift size={18} aria-hidden="true"/> Referrals</h2>
-  <p className="text-sm text-fg-secondary">Invite a new author. When they qualify as a paid Pro subscriber, earn one free month of Pro for your account.</p>
-  <p className="text-xs text-fg-secondary">{!initial.promptEnabled&&"Pro billing and reward redemption are not available yet. "}A signup alone does not earn a month. Referrals are private to your account; the invitee chooses whether to use your code.</p>
+ return <section aria-labelledby="referrals-heading" className="mt-5 grid min-w-0 gap-3 border-t border-border-subtle pt-4">
+  <h2 id="referrals-heading" className="flex items-center gap-2 font-semibold">Referrals</h2>
+  <p className="text-sm text-fg-secondary">Earn a free month of Pro for each new author who subscribes.{!initial.promptEnabled&&" Pro is not available yet."}</p>
   <dl className="grid grid-cols-2 gap-2"><div className="grid gap-1"><dt className="text-xs text-fg-secondary">Confirmed referrals</dt><dd className="text-lg font-semibold tabular-nums">{initial.confirmedReferrals}</dd></div><div className="grid gap-1"><dt className="text-xs text-fg-secondary">Earned months</dt><dd className="text-lg font-semibold tabular-nums">{initial.earnedMonths}</dd></div></dl>
   {!code?<button type="button" className={accountSecondaryButtonClass+" justify-self-start"} disabled={pending} aria-busy={pending||undefined} onClick={()=>{setError(false);start(async()=>{try{const value=await createReferralCode();if(value)setCode(value);else setError(true);}catch{setError(true);}});}}><Link2 size={16} aria-hidden="true"/>{pending?"Creating…":"Create referral link"}</button>:<>
     <label className="grid gap-1 text-sm">Your referral code<input readOnly value={code} className={accountControlClass} onFocus={e=>e.currentTarget.select()}/></label>

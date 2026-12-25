@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Filter, Library, ListChecks, Plus, Search, Trash2, X } from "lucide-react";
+import { Check, Filter, LibraryBig, ListChecks, Plus, Search, Trash2, X } from "lucide-react";
 import { SelectMenu } from "@/app/components/select-menu";
 import { useId, useMemo, useRef, useState } from "react";
 import type { BookChoiceNode } from "@/app/projects/new/project-book-taxonomy";
@@ -44,7 +44,7 @@ export function ExportBookSelection({ roots, books, coverage, naming, ids, onCha
     <section aria-labelledby={`${uid}-available`} className={panel}>
       <div className="mb-2 flex min-h-11 flex-wrap items-center justify-between gap-x-2">
         <h3 id={`${uid}-available`} className="flex items-center gap-2 text-sm font-semibold">
-          <Library aria-hidden="true" className="size-4 shrink-0" /> Book picker
+          <LibraryBig aria-hidden="true" className="size-4 shrink-0" /> Book picker
         </h3>
         <SelectMenu label="Filter available books" descriptionId={`${uid}-filter-help`} value={activeFilter}
           options={EXPORT_BOOK_FILTERS.filter(option=>coverage||option.value==="all")} onChange={setFilter}

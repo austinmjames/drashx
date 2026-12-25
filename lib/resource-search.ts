@@ -6,6 +6,8 @@ import type {SearchHit} from "./site-search";
 
 const tools=[
  {title:"Research resources",aliases:["resources","research tools","resource directory"],href:"/research/resources",detail:"Browse the available public reference tools"},
+ {title:"Related passages",aliases:["cross references","cross-references","parallels","gospel parallels","quotations","synopsis"],href:"/research/passages",detail:"Cross-references, quotations and Gospel parallels"},
+ {title:"Topics",aliases:["topic","topics","subjects","topical index"],href:"/research/topics",detail:"Verses by subject"},
  {title:"Biblical people and places",aliases:["people and places","biblical places","biblical people","places","people"],href:"/research/people-places",detail:"Attributed names and Scripture references"},
  {title:"Biblical maps",aliases:["maps","map","biblical map","geography","biblical geography"],href:"/research/maps-timelines",detail:"Possible locations and geographic evidence"},
  {title:"Biblical timelines",aliases:["timeline","timelines","historical timeline","historical dates","biblical timeline"],href:"/research/maps-timelines?view=timeline",detail:"Historical dates and Scripture sequence"},

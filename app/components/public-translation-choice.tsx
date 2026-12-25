@@ -3,7 +3,9 @@
 import { ArrowLeftRight } from "lucide-react";
 import Link from "next/link";
 import type {NamedComparisonCell} from "@/lib/named-translation-comparison";
+import { retryEditionTexts, useEditionTexts } from "./edition-texts";
 import { SelectMenu } from "./select-menu";
+import { Skeleton } from "./skeleton";
 import { useCallback, useId, useSyncExternalStore, type ReactNode } from "react";
 import { isTranslationSlug, publicTranslationText, translationPreferenceKey, type PublicTranslationChoice, type PublicTranslationTexts } from "@/lib/public-translation-choice";
 
@@ -38,8 +40,14 @@ export function usePublicTranslation(book: string, project?: string) {
   }] as const;
 }
 
-export function PublicVerseTranslation({ book, project, alternatives, choices, namedCell, children }: {
+function EditionText({ language = "en", children }: { language?: string; children: string }) {
+  return <p lang={language} dir={language === "ar" ? "rtl" : "ltr"} className={`${language === "ar" ? "scripture-ar" : "scripture-en"} whitespace-pre-wrap wrap-anywhere`}>{children}</p>;
+}
+
+export function PublicVerseTranslation({ book, osis, project, alternatives, choices, namedCell, children }: {
   book: string;
+  /** The verse, such as Gen.1.1. */
+  osis: string;
   project?: string;
   alternatives?: PublicTranslationTexts;
   choices?: PublicTranslationChoice[];
@@ -48,7 +56,10 @@ export function PublicVerseTranslation({ book, project, alternatives, choices, n
 }) {
   const [selected] = usePublicTranslation(book, project);
   const edition = choices?.find(choice => choice.slug === selected);
-  const alternate = edition ? publicTranslationText(alternatives, selected) : undefined;
+  const fetched = useEditionTexts(book, osis.split(".")[1], edition?.language ? edition.slug : null);
+  const waiting = fetched === "loading", failed = fetched === "failed";
+  const alternate = !edition || waiting || failed ? undefined : fetched ? (Object.hasOwn(fetched, osis) ? fetched[osis] : undefined) : publicTranslationText(alternatives, selected);
+  const retry = edition && <button type="button" className="inline-flex min-h-11 items-center gap-1 rounded-full px-1 font-medium text-md-primary focus-visible:outline-2 focus-visible:outline-focus-ring" onClick={event => { event.stopPropagation(); retryEditionTexts(book, osis.split(".")[1], edition.slug); }}>Try again</button>;
   if(project&&edition?.kind==="named-base")return <div className="grid min-w-0 gap-2 rounded-xl bg-md-surface-container p-2 md:grid-cols-2" data-translation-comparison role="group" aria-label="Named translation comparison">
     <div className="grid min-w-0 gap-1">
       <p className="text-xs font-medium text-fg-secondary wrap-anywhere" dir="auto">{edition.workingTitle} · {namedCell?.status==="edited"?"Edited":namedCell?.status==="unedited"?"Unedited — original shown":"Unavailable"}</p>
@@ -63,16 +74,17 @@ export function PublicVerseTranslation({ book, project, alternatives, choices, n
   if (project) return edition ? <div className="grid gap-2">
     {children}
     <div className="grid gap-1 rounded-xl bg-surface-elevated px-3 py-2" data-translation-comparison>
-      <p className="text-xs font-medium text-fg-secondary">Compare: {edition.title}</p>
+      <p className="text-xs font-medium text-fg-secondary">Compare: <bdi>{edition.title}</bdi></p>
       {alternate
-        ? <p lang="en" className="scripture-en whitespace-pre-wrap wrap-anywhere">{alternate}</p>
-        : <p className="text-xs text-fg-secondary">This verse isn’t available in this edition.</p>}
+        ? <EditionText language={edition.language}>{alternate}</EditionText>
+        : waiting ? <Skeleton className="h-6 w-full" /> : <p className="text-xs text-fg-secondary">{failed ? <>This edition could not be loaded. {retry}</> : "This verse isn’t available in this edition."}</p>}
     </div>
   </div> : children;
-  if (alternate) return <p lang="en" className="scripture-en whitespace-pre-wrap wrap-anywhere">{alternate}</p>;
+  if (alternate) return <EditionText language={edition?.language}>{alternate}</EditionText>;
+  if (waiting) return <Skeleton className="h-12 w-full" />;
   return edition ? <div className="grid gap-1">
     {children}
-    <p className="text-xs leading-snug text-fg-secondary">Default text shown. Not available in {edition.title}.</p>
+    <p className="text-xs leading-snug text-fg-secondary">Default text shown. {failed ? <><bdi>{edition.title}</bdi> could not be loaded. {retry}</> : <>Not available in <bdi>{edition.title}</bdi>.</>}</p>
   </div> : children;
 }
 
@@ -88,12 +100,12 @@ export function PublicTranslationSelector({ book, project, defaultTitle, choices
   if (!choices.length) return null;
   return (
     <div className="mb-4 grid gap-1.5 text-sm font-medium">
-      <span className="flex items-center gap-1.5">{project && <ArrowLeftRight className="size-4 shrink-0" strokeWidth={1.5} aria-hidden="true"/>}{project ? "Compare translation" : "Translation edition"}</span>
+      <span className="flex items-center gap-1.5">{project && <ArrowLeftRight className="size-4 shrink-0" aria-hidden="true"/>}{project ? "Compare translation" : "Translation edition"}</span>
       <SelectMenu label={project ? "Compare translation" : "Translation edition"} descriptionId={`${id}-hint`} fullWidth
         value={choices.some(choice => choice.slug === selected) ? selected! : ""}
         options={[{value:"",label:project ? "No comparison" : `${defaultTitle} (default)`},...choices.map(choice=>({value:choice.slug,label:choice.title}))]}
         onChange={value=>{const edition=value||null;setSelected(edition);onChoose?.(edition);}}/>
-      <p id={`${id}-hint`} className="text-xs font-normal leading-snug text-fg-secondary">{project ? "Only you see the comparison. It doesn’t change the project translation or its saved edits." : "Uncovered verses use the default."}</p>
+      <p id={`${id}-hint`} className="text-xs font-normal leading-snug text-fg-secondary">{project ? "Only you see this." : "Uncovered verses use the default."}</p>
       {choices.find(c=>c.slug===selected)?.kind==="named-base"&&<p className="text-xs text-fg-secondary">{choices.find(c=>c.slug===selected)?.category} · <Link href="/legal/attributions" prefetch={false} className="text-md-primary underline">Sources and credits</Link></p>}
     </div>
   );

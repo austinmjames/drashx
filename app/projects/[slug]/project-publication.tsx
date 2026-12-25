@@ -1,12 +1,13 @@
 import {ProjectPublicScopePicker} from "@/app/components/project-public-scope";
 import type {ScopeCatalog} from "@/lib/project-public-scope";
-import { Globe2,LockKeyhole,ChevronDown } from "lucide-react";
+import { Globe, LockKeyhole, ChevronDown } from "lucide-react";
 import { accountButtonClass,accountSecondaryButtonClass } from "@/app/components/account-fields";
 import { PendingSubmitButton } from "@/app/components/pending-submit-button";
 import { setProjectPublication,setProjectPublicIcon } from "@/app/actions/projects";
 import { siteUrl } from "@/lib/site-url";
 import { canPublishProjectIdentity,publicProjectPath,publicProjectDate,publicProjectIconNeedsReview,type ProjectPublicationState } from "@/lib/public-project-publication";
 import { PublicProjectShare } from "./public-project-share";
+import { infoPillClass } from "@/app/components/neutral-pill";
 import { ProjectBadge } from "@/app/components/project-badge";
 export function ProjectPublication({slug,value,scope}:{slug:string;value:ProjectPublicationState;scope?:ScopeCatalog|null}){
  if(!value.enabled&&!value.published)return null;
@@ -17,8 +18,10 @@ export function ProjectPublication({slug,value,scope}:{slug:string;value:Project
  const iconChanged=!liveIdentity&&publicProjectIconNeedsReview(value);
  const detailsChanged=value.published&&(value.publishedTitle!==value.currentTitle||value.publishedAbout!==value.currentAbout||value.publishedStartDate!==value.currentStartDate||value.publishedCollaboratorCount!==value.currentCollaboratorCount||value.publishedProgress!==null&&JSON.stringify(value.publishedProgress)!==JSON.stringify(value.currentProgress));
  const changed=detailsChanged||iconChanged;
- return <section id="project-publication" className="grid min-w-0 scroll-mt-24 gap-3 rounded-2xl bg-md-surface-container p-4" aria-labelledby="project-visibility-title">
-  <h2 id="project-visibility-title" className="flex items-center gap-2 text-sm font-semibold">{visible? <Globe2 className="size-4" aria-hidden="true"/>:<LockKeyhole className="size-4" aria-hidden="true"/>} Project visibility: {visible?"Public":"Private"}</h2>
+ return <section id="project-publication" className="min-w-0 scroll-mt-24 rounded-2xl bg-md-surface-container" aria-labelledby="project-visibility-title">
+  <details className="group" open={visible&&iconChanged||undefined}>
+  <summary className="flex min-h-12 cursor-pointer list-none items-center gap-2 rounded-2xl px-4 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus-ring [&::-webkit-details-marker]:hidden"><h2 id="project-visibility-title" aria-label={"Project visibility: "+(visible?"Public":"Private")} className="flex min-w-0 flex-1 items-center gap-2 text-sm font-medium">{visible? <Globe className="size-4" aria-hidden="true"/>:<LockKeyhole className="size-4" aria-hidden="true"/>} Visibility <span className={infoPillClass+" ms-auto"}>{visible?"Public":"Private"}</span></h2><ChevronDown aria-hidden="true" className="size-4 shrink-0 text-fg-secondary group-open:rotate-180"/></summary>
+  <div className="grid min-w-0 gap-3 px-4 pb-4">
   <p className="text-sm text-fg-secondary">{liveIdentity?"New saved changes to the project name, About and icon appear on its public page. Member identities, invitations and private writing remain private.":"A public page shows the approved project name, About, icon, start date and collaborator count. Member identities, invitations and private writing remain private."}</p>
   {url&&value.enabled&&<PublicProjectShare url={siteUrl()+url} title={value.publishedTitle??value.currentTitle}/>}
   {value.published&&!value.enabled&&<p className="text-xs text-fg-secondary">Public pages are temporarily unavailable. You can still withdraw your publication.</p>}
@@ -34,8 +37,7 @@ export function ProjectPublication({slug,value,scope}:{slug:string;value:Project
    <p className="text-xs text-fg-secondary">Only the icon changes. Your other approved public details stay the same.</p>
    <PendingSubmitButton name="iconConsent" value="yes" pendingLabel="Updating public icon…" className={accountButtonClass+" justify-self-start"}>Publish icon only</PendingSubmitButton>
   </form>}
-  {ready&&<details open={!visible||iconChanged&&!value.iconRefreshReady} className="group grid gap-2">
-   <summary className="flex min-h-11 cursor-pointer items-center justify-between gap-2 text-sm font-medium list-none [&::-webkit-details-marker]:hidden">{liveIdentity?"Public page settings":changed?"Review updated public details":"Review public details"}<ChevronDown aria-hidden="true" className="size-4 group-open:rotate-180"/></summary>
+  {ready&&<>{changed&&!liveIdentity&&<h3 className="text-sm font-medium">Review updated details</h3>}
    <form action={setProjectPublication} className="grid min-w-0 gap-2">
     <input type="hidden" name="slug" value={slug}/><input type="hidden" name="mode" value={liveIdentity?"options":"publish"}/><input type="hidden" name="revision" value={value.revision}/>
     {!liveIdentity&&<><input type="hidden" name="title" value={value.currentTitle}/><input type="hidden" name="about" value={value.currentAbout}/><input type="hidden" name="badge" value={JSON.stringify(value.currentBadge)}/>
@@ -58,6 +60,8 @@ export function ProjectPublication({slug,value,scope}:{slug:string;value:Project
     {!liveIdentity&&!valid&&<p role="status" className="text-sm text-status-error">Use a title of up to 200 characters and About of up to 2,000 characters before publishing.</p>}
     <PendingSubmitButton name="publicationConsent" value="yes" disabled={!liveIdentity&&!valid} pendingLabel={liveIdentity?"Saving public settings…":"Publishing reviewed details…"} className={accountButtonClass+" justify-self-start"}>{liveIdentity?"Save public settings":value.published?"Update public page":"Make public"}</PendingSubmitButton>
    </form>
-  </details>}
+  </>}
+  </div>
+  </details>
  </section>;
 }

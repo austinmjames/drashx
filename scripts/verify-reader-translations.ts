@@ -51,7 +51,7 @@ async function main() {
   try {
     const chapter = await loadChapter("genesis", 1);
     assert.equal(chapter?.source, "database");
-    assert.deepEqual(chapter.publicTranslationChoices?.filter(edition => edition.slug !== "asv"), [{ slug: "alternate", title: "Alternate" }]);
+    assert.deepEqual(chapter.publicTranslationChoices?.filter(edition => edition.slug !== "asv" && !edition.language), [{ slug: "alternate", title: "Alternate" }]);
     assert.equal(publicTranslationText(chapter.verses[0].publicTranslationTexts, "alternate"), "Fallback");
     assert.equal(publicTranslationText(chapter.verses[1].publicTranslationTexts, "alternate"), undefined);
     assert.equal(isTranslationSlug("hello/world"), false);

@@ -97,3 +97,16 @@ These were not separate items in the previous roadmap. Each one is backlog.
 `[5][p5] [Backlog] #081 (x1): Notify followers when an author publishes`
 
 **Scope.** Trigger automated notifications to all followers via the Notification Center when an author publishes a new book on their linked Amazon account.
+
+## GitHub #153, #156, #157, #159, #160, #166, #183–#188, #199, #201 — Project tools
+
+**Where.** `/projects/[slug]/tools`, linked from the project page. Layout templates, the bibliography and edition records are in Export.
+
+**Rules**
+- Off until `private.project_tool_controls.enabled` is true. While off, nothing is stored and the pages return not found.
+- Members can read the tools. Editors can change them. Only owners and admins approve chapters or record editions. Version history is for editors only.
+- Each list is saved whole with a revision number, so a second editor gets a conflict message instead of overwriting.
+- Checks are advice and never change text. Approval does not lock or publish anything. Edition records cannot be changed.
+- History keeps 20 versions of each commentary or translation entry and 10 of each article. Deleting an entry deletes its history. A restore uses the normal save rules and keeps the wording it replaces.
+
+**Not done.** Inserting citations from the editor, approval of single verses, and custom paragraph styles (#163).

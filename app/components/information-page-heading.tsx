@@ -1,23 +1,13 @@
 import type { ReactNode } from "react";
-import { PageBackLink, pageBackTitleRowClass } from "./page-back-link";
+import { PageHeader } from "./page-header";
 
-/** Compact common heading for informational pages; document prose stays unchanged. */
-export function InformationPageHeading({ title, icon, back, children }: {
+/** Heading for informational pages: the shared page header with optional facts below. */
+export function InformationPageHeading({ title, back, children }: {
   title: string;
-  icon: ReactNode;
   back?: { href: string; label: string };
   children?: ReactNode;
 }) {
-  return (
-    <header className="grid min-w-0 gap-2 border-b border-border-subtle pb-3">
-      <div className={back ? pageBackTitleRowClass : "flex min-h-11 min-w-0 items-center gap-2"}>
-        {back && <PageBackLink href={back.href} label={back.label} />}
-        <span aria-hidden="true" className="grid size-6 shrink-0 place-items-center text-fg-secondary [&_svg]:size-5">{icon}</span>
-        <h1 className="min-w-0 break-words text-2xl leading-tight font-semibold tracking-tight sm:text-3xl">{title}</h1>
-      </div>
-      {children}
-    </header>
-  );
+  return <PageHeader title={title} back={back}>{children}</PageHeader>;
 }
 
 export const informationLinkClass =

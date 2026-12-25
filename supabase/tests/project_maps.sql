@@ -31,6 +31,9 @@ do $$ declare p bigint:=current_setting('drashx.map.project')::bigint; d jsonb:=
  begin perform public.save_project_map(p,null,0,'Bad',jsonb_set(d,'{points,0,latitude}','91'),false);raise exception 'invalid coordinate accepted';exception when invalid_parameter_value then null;end;
  begin perform public.save_project_map(p,null,0,'Bad',jsonb_set(d,'{points,1,latitude}','1'),false);raise exception 'forged catalog coordinate accepted';exception when invalid_parameter_value then null;end;
  begin perform public.save_project_map(p,null,0,'Bad',jsonb_set(d,'{routes,0,waypoints,0}','"missing"'),false);raise exception 'dangling waypoint accepted';exception when invalid_parameter_value then null;end;
+ begin perform public.save_project_map(p,null,0,'Bad',d||'{"display":"script"}',false);raise exception 'unknown marker style accepted';exception when invalid_parameter_value then null;end;
+ begin perform public.save_project_map(p,null,0,'Bad',d||'{"display":null}',false);raise exception 'empty marker style accepted';exception when invalid_parameter_value then null;end;
+ if public.save_project_map(p,(public.save_project_map(p,null,0,'Names',d||'{"display":"labels"}',false)->>'id')::uuid,1,'','{}',true)->'document'->>'display'<>'labels' then raise exception 'marker names not kept';end if;
  begin perform public.save_project_map(p,(r->>'id')::uuid,0,'Stale',d,false);raise exception 'stale overwrite accepted';exception when serialization_failure then null;end;
 end $$;
 select set_config('request.jwt.claim.sub','18200000-0000-4000-8000-000000000002',true);

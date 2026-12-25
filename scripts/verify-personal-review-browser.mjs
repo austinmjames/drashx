@@ -1598,7 +1598,7 @@ try{
     const badgeBox=await details.locator("[data-project-identity-badge]").boundingBox(), fieldsBox=await details.locator("[data-project-identity-fields]").boundingBox(), metaBox=await details.locator("[data-project-identity-meta]").boundingBox();
     assert(badgeBox&&fieldsBox&&metaBox&&badgeBox.x+badgeBox.width<=fieldsBox.x&&Math.abs(badgeBox.y-fieldsBox.y)<16&&metaBox.y>=fieldsBox.y+fieldsBox.height);
     assert.equal(await p.getByRole("main").getByRole("link",{name:"Open editor",exact:true}).count(),0);
-    assert.equal(await p.getByRole("link",{name:"View public page",exact:true}).getAttribute("href"),"/published-projects/private");
+    assert.equal(await p.getByRole("link",{name:"View public page",exact:true}).count(),0);
     assert(await p.getByRole("link",{name:"Editor",exact:true}).filter({visible:true}).first().getAttribute("href"));
     if(process.env.DRASHX_PROJECT_LAYOUT_SHOTS)await p.screenshot({path:process.env.DRASHX_PROJECT_LAYOUT_SHOTS+"/drashx-project-layout-"+width+".png"});
     const d=await details.boundingBox(),progress=await p.getByRole("region",{name:"Project progress"}).boundingBox();assert(d&&progress&&d.y<progress.y);

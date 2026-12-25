@@ -1,0 +1,80 @@
+import type { Metadata } from "next";
+import Form from "next/form";
+import Link from "next/link";
+import { Suspense } from "react";
+import { PassageList } from "../passage-list";
+import { inputClass } from "@/app/components/form-field";
+import { PageHeader } from "@/app/components/page-header";
+import { ResearchSearchAction } from "@/app/components/research-search-action";
+import { Skeleton } from "@/app/components/skeleton";
+import { StatusNotice } from "@/app/components/status-notice";
+import { loadAccountShell } from "@/lib/account-shell";
+import { readerBookName, type ReaderNaming } from "@/lib/reader-names";
+import { parseReference } from "@/lib/references";
+import { spanHref, spanLabel, type Span } from "@/lib/related-passages";
+import { passageText, relatedPassages } from "@/lib/related-passages-server";
+
+export const metadata: Metadata = { title: "Related passages · DrashX", robots: { index: false, follow: false } };
+type Props = { searchParams: Promise<{ q?: string | string[] }> };
+const heading = "text-sm font-medium text-fg-secondary", link = "underline underline-offset-4";
+const wait = <div aria-busy="true" className="grid gap-3"><Skeleton className="h-11 w-full" /><Skeleton className="h-24 w-full" /><Skeleton className="h-64 w-full" /></div>;
+const MOST_VERSES = 20;
+
+export default function Page({ searchParams }: Props) {
+  return <main className="mx-auto grid w-full min-w-0 max-w-4xl grid-cols-[minmax(0,1fr)] content-start gap-4 px-4 py-5 sm:px-6">
+    <PageHeader title="Related passages" back={{ href: "/research/resources", label: "Back to Resources" }} />
+    <Suspense fallback={wait}><Passages searchParams={searchParams} /></Suspense>
+  </main>;
+}
+
+async function Passages({ searchParams }: Props) {
+  const { q } = await searchParams, query = typeof q === "string" ? q.trim().slice(0, 100) : "", ref = query ? parseReference(query) : null;
+  const { readerNaming } = await loadAccountShell();
+  const at: Span | null = ref?.chapter && ref.verseStart ? { osis: ref.osis, chapter: ref.chapter, verse: ref.verseStart, endChapter: ref.chapter, endVerse: Math.min(ref.verseEnd ?? ref.verseStart, ref.verseStart + MOST_VERSES - 1) } : null;
+  const text = at && passageText(at, 3);
+  return <>
+    <Form key={query} action="/research/passages" role="search" aria-label="Related passages" className="flex min-w-0 items-center gap-2">
+      <input className={`${inputClass} flex-1`} type="search" name="q" dir="auto" maxLength={100} autoComplete="off" spellCheck={false} aria-label="Verse" placeholder="Isaiah 40:3" defaultValue={query} />
+      <ResearchSearchAction />
+    </Form>
+    {query && !at && <StatusNotice tone="warning">{ref ? "Add a verse number, such as " : "Enter a verse, such as "}<Link className={link} href={`/research/passages?q=${encodeURIComponent(ref ? `${ref.title} ${ref.chapter ?? 1}:1` : "Isaiah 40:3")}`}>{ref ? `${readerBookName(readerNaming, ref.slug, ref.title)} ${ref.chapter ?? 1}:1` : "Isaiah 40:3"}</Link>.</StatusNotice>}
+    {at && (text?.verses.length ? <Results at={at} naming={readerNaming} /> : <p role="status" className="rounded-2xl bg-md-surface-container p-4 text-sm">That verse isn’t in this library’s Hebrew Bible or New Testament.</p>)}
+  </>;
+}
+
+function Results({ at, naming }: { at: Span; naming: ReaderNaming }) {
+  const { parallels, quotations, references } = relatedPassages(at), fromTanakh = passageText(at, 1)?.lang === "he";
+  return <>
+    {!parallels.length && <PassageList label="Your passage" naming={naming} passages={[at]} />}
+    {!parallels.length && !quotations.length && !references.length && <p role="status" className="text-sm text-fg-secondary">No related passages are listed for this verse.</p>}
+    {parallels.length > 0 && <section aria-labelledby="parallels" className="grid min-w-0 gap-2">
+      <h2 id="parallels" className={heading}>Gospel parallels</h2>
+      <Parallels passages={parallels} naming={naming} />
+    </section>}
+    {quotations.length > 0 && <section aria-labelledby="quotations" className="grid min-w-0 gap-2">
+      <h2 id="quotations" className={heading}>{fromTanakh ? "Quoted or echoed in the New Testament" : "Quotes or echoes the Tanakh"}</h2>
+      <PassageList label="Quotations" naming={naming} passages={quotations} />
+    </section>}
+    {references.length > 0 && <section aria-labelledby="references" className="grid min-w-0 gap-2">
+      <h2 id="references" className={heading}>Cross-references</h2>
+      <PassageList label="Cross-references" naming={naming} passages={references} />
+    </section>}
+    <p className="text-xs text-fg-secondary">Links are other people’s study notes, not proof that one text depends on another. Sources: <a className={link} href="https://www.openbible.info/labs/cross-references/" target="_blank" rel="noreferrer">OpenBible.info</a> (<a className={link} href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY</a>), <a className={link} href="https://ebible.org/web/" target="_blank" rel="noreferrer">World English Bible</a> notes and <a className={link} href="https://www.gutenberg.org/ebooks/36264" target="_blank" rel="noreferrer">Robertson’s 1922 harmony</a>.</p>
+  </>;
+}
+
+/** Side by side when there is room, one after another on a phone. */
+function Parallels({ passages, naming }: { passages: readonly Span[]; naming: ReaderNaming }) {
+  const columns = Math.min(new Set(passages.map(at => at.osis)).size, 4);
+  const byGospel = [...Map.groupBy(passages, at => at.osis).values()];
+  return <div className={`grid min-w-0 grid-cols-[minmax(0,1fr)] gap-2 ${columns === 2 ? "md:grid-cols-2" : columns === 3 ? "md:grid-cols-3" : "md:grid-cols-2 lg:grid-cols-4"}`}>
+    {byGospel.map(group => <article key={group[0].osis} className="grid min-w-0 content-start gap-3 rounded-2xl bg-md-surface-container p-4">{group.map((at, i) => {
+      const text = passageText(at, MOST_VERSES);
+      return text && <div key={i} className="grid min-w-0 gap-1">
+        <h3><Link href={spanHref(at, text.slug)} prefetch={false} className="inline-flex min-h-11 items-center font-medium underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-focus-ring">{spanLabel(at, readerBookName(naming, text.slug, text.title))}</Link></h3>
+        <p className="leading-relaxed">{text.verses.map(verse => <span key={verse.id}><sup className="me-1 text-fg-secondary">{verse.label}</sup>{verse.english} </span>)}</p>
+        {text.more && <Link href={spanHref(at, text.slug)} prefetch={false} className="inline-flex min-h-11 items-center text-sm text-md-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-focus-ring">Read the rest</Link>}
+      </div>;
+    })}</article>)}
+  </div>;
+}

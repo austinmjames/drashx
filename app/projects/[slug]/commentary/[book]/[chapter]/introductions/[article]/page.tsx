@@ -1,3 +1,4 @@
+import { pageTitleClass } from "@/app/components/page-header";
 import { FootnoteText } from "@/app/components/footnote-text";
 import {GuardedWorkspaceLink} from "@/app/components/guarded-workspace-link";
 import { decodeLinkShareState,linkShareReviewPath,linkSharePath } from "@/lib/link-share";
@@ -46,7 +47,7 @@ async function Content({ params,searchParams }: {params:Promise<CommentaryRoute 
     const choice=choicesFor(tabs).find(scope=>scope.key===requested);
     if(!choice)notFound();
     child=<><div className={pageBackTitleRowClass}><PageBackLink href={back} label="Back to articles" guarded={manager}/>
-      <h1 className="text-3xl font-semibold">New article</h1></div><p className="text-fg-secondary">{choice.label}</p><IntroEditor key={`${ctx.user.id}:${ctx.project.id}:new:${articleNewTarget(choice)}`} title="" planLimit={planLimit} draftScope={{accountId:ctx.user.id,projectId:ctx.project.id,entryId:null,newTarget:articleNewTarget(choice)}} cancelHref={back} save={(manager?saveManagerIntro:saveIntro).bind(null,route,null,choice.key)}/></>;
+      <h1 className={pageTitleClass}>New article</h1></div><p className="text-fg-secondary">{choice.label}</p><IntroEditor key={`${ctx.user.id}:${ctx.project.id}:new:${articleNewTarget(choice)}`} title="" planLimit={planLimit} draftScope={{accountId:ctx.user.id,projectId:ctx.project.id,entryId:null,newTarget:articleNewTarget(choice)}} cancelHref={back} save={(manager?saveManagerIntro:saveIntro).bind(null,route,null,choice.key)}/></>;
   } else {
     const loaded=await getIntro(ctx,id,tabs);
     if(!loaded)notFound();

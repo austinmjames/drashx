@@ -5,10 +5,11 @@ import { parseArticleReference } from "./article-reference";
 import type { ExportData, PrintIntro } from "./project-export-data";
 import { effectiveVerseLayout, type ExportOptions } from "./project-export-options";
 
-export type PrintBlock = { html: string; notes: string[]; verse?: string; lead?: string };
+// `marks` name index entries found in this block; the paginator turns them into page numbers.
+export type PrintBlock = { html: string; notes: string[]; verse?: string; lead?: string; marks?: string[] };
 export type PrintFacingRow = { left?: PrintBlock; right?: PrintBlock; verse?: string };
 export type PrintSection = {
-  title: string; folio: "none" | "roman" | "arabic"; startOnRecto: boolean; chapter?: number; blocks: PrintBlock[];
+  title: string; folio: "none" | "roman" | "arabic"; startOnRecto: boolean; chapter?: number; blocks: PrintBlock[]; mark?: string;
   facing?: { rows: PrintFacingRow[] };
 };
 
@@ -20,7 +21,7 @@ export function escapePrint(text: string) {
   return text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
 }
 
-function isolatedText(text: string): string {
+export function isolatedText(text: string): string {
   return text.split(/([\u0590-\u05ff\ufb1d-\ufb4f]+(?:[ \u05be]+[\u0590-\u05ff\ufb1d-\ufb4f]+)*|[\u0370-\u03ff\u1f00-\u1fff]+(?: +[\u0370-\u03ff\u1f00-\u1fff]+)*)/u).map((part, i) => {
     if (i % 2 === 0) return escapePrint(part);
     if (/^[\u0590-\u05ff\ufb1d-\ufb4f]/u.test(part)) return `<bdi lang="he" dir="rtl">${escapePrint(part)}</bdi>`;
@@ -70,7 +71,7 @@ function richHtml(node: RichNode, text: (value: string) => string, notes: string
   const orderedStyle = node.attrs?.listStyle === "lower-alpha" ? "a" : node.attrs?.listStyle === "upper-alpha" ? "A" : "1";
   const start = Number(node.attrs?.start);
   const ordered = tag === "ol" ? ` type="${orderedStyle}" start="${Number.isInteger(start) && start > 0 && start < 10000 ? start : 1}"` : "";
-  return tag ? `<${tag}${ordered}>${children}</${tag}>` : children;
+  return tag ? `<${tag}${ordered}${tag === "p" ? ' class="prose"' : ""}>${children}</${tag}>` : children;
 }
 
 function prose(body: string, doc: unknown, footnotes: Note[] = []): PrintBlock[] {
@@ -82,7 +83,7 @@ function prose(body: string, doc: unknown, footnotes: Note[] = []): PrintBlock[]
   }
   return body.trim().split(/\n\s*\n/u).filter(Boolean).map(paragraph => {
     const notes: string[] = [];
-    return { html: `<p>${formatter(footnotes, notes)(paragraph).replaceAll("\n","<br>")}</p>`, notes };
+    return { html: `<p class="prose">${formatter(footnotes, notes)(paragraph).replaceAll("\n","<br>")}</p>`, notes };
   });
 }
 

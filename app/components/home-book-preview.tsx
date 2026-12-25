@@ -1,6 +1,6 @@
 "use client";
 
-import { BookOpen, BookOpenText } from "lucide-react";
+import { BookOpen } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import { accountSecondaryButtonClass } from "./account-fields";
 import styles from "./home-book-preview.module.css";
@@ -67,7 +67,7 @@ export function HomeBookPreview({ className }: { className: string }) {
           <button type="button" aria-expanded={open} aria-controls={spreadId}
             className={`${accountSecondaryButtonClass} mt-4 w-fit`}
             onClick={() => { userChose.current = true; setOpen(current => !current); }}>
-            {open ? <BookOpenText aria-hidden="true" className="size-4" /> : <BookOpen aria-hidden="true" className="size-4" />}
+            {open ? <BookOpen aria-hidden="true" className="size-4" /> : <BookOpen aria-hidden="true" className="size-4" />}
             {open ? "Close sample book" : "Open sample book"}
           </button>
         </div>

@@ -17,6 +17,8 @@ if ! psql -d postgres -c "select 1" >/dev/null 2>&1; then
 fi
 
 "${PSQL[@]}" -d postgres -c "drop database if exists ${DB};"
+# Roles outlive the database, so a second local run would stop where the migration creates these.
+"${PSQL[@]}" -d postgres -c "drop role if exists drashx_metrics_budget_owner, drashx_metrics_reserver;"
 "${PSQL[@]}" -d postgres -c "create database ${DB};"
 # Open trusted SQL files as the runner before sudo changes the effective user.
 # psql keeps ON_ERROR_STOP and executes every fixture in the disposable DB.
@@ -61,6 +63,13 @@ done
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/project_support_links.sql"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/project_timelines.sql"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/project_maps.sql"
+"${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/project_tools.sql"
+"${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/word_search.sql"
+"${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/project_previews.sql"
+"${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/member_cleanup.sql"
+"${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/direct_messages.sql"
+"${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/message_report_admin.sql"
+"${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/work_import.sql"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/project_public_scope.sql"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/project_translation_families.sql"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/avatar_fit_variants.sql"
@@ -69,4 +78,7 @@ done
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/public_profile_discovery.sql"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/avatar_studio_options.sql"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/avatar_redesign.sql"
+# Last, because it changes the current policy: the owner-run publishing step, then a second run that must refuse.
+"${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/publish/2026-12-24.1-privacy.sql"
+if "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/publish/2026-12-24.1-privacy.sql" >/dev/null 2>&1; then echo "The privacy policy was published twice."; exit 1; fi
 echo "Schema and RLS smoke test passed."

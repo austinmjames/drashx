@@ -1,3 +1,4 @@
+import { pageTitleClass } from "@/app/components/page-header";
 import {SectionDisplayRegistration} from "@/app/components/section-display-registration";
 import { LanguageAvailabilityBadge,LanguageAvailabilityDetails } from "@/app/components/language-availability";
 import { canonicalLanguageTag,languageName,languageDirection,sectionTextRole } from "@/lib/language-availability";
@@ -35,8 +36,8 @@ async function WorkSection({params,searchParams}: {params: Promise<Params>; sear
   if (result.kind !== "ok") return (
     <main className="mx-auto grid w-full max-w-3xl gap-4 px-4 py-8 md:px-6">
       <Link className={tapLink} href={sectionReaderHref()}>Section reader</Link>
-      <h1 className="text-2xl font-semibold">Section unavailable</h1>
-      <StatusNotice tone={result.kind === "unconfigured" ? "warning" : "error"}>{result.kind === "unconfigured" ? "The section catalog is not configured." : "This section could not be loaded. Try again later."}</StatusNotice>
+      <h1 className={pageTitleClass}>Section unavailable</h1>
+      <StatusNotice tone={result.kind === "unconfigured" ? "warning" : "error"} retry={result.kind === "unconfigured" ? undefined : true}>{result.kind === "unconfigured" ? "The section catalog is not configured." : "This section could not be loaded."}</StatusNotice>
     </main>
   );
   const isQuran=work==="quran";
@@ -62,7 +63,7 @@ async function WorkSection({params,searchParams}: {params: Promise<Params>; sear
       </nav>
       <header>
         {result.node && <p className="text-sm capitalize text-fg-secondary">{result.node.kind.replaceAll("-"," ")}</p>}
-        <div className="flex flex-wrap items-center gap-2"><h1 className="font-display text-[28px] font-semibold">{result.node?.title ?? result.work.title}</h1><LanguageAvailabilityBadge availability={result.node&&result.texts.length?result.passageAvailability:result.workAvailability}/></div>
+        <div className="flex flex-wrap items-center gap-2"><h1 className={pageTitleClass}>{result.node?.title ?? result.work.title}</h1><LanguageAvailabilityBadge availability={result.node&&result.texts.length?result.passageAvailability:result.workAvailability}/></div>
         <LanguageAvailabilityDetails availability={result.node&&result.texts.length?result.passageAvailability:result.workAvailability}/>
         {isQuran&&<QuranSourceLine license={result.work.license}/>}
       </header>

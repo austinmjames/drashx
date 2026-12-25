@@ -1,3 +1,4 @@
+import { pageTitleClass } from "@/app/components/page-header";
 import { LanguageAvailabilityBadge } from "@/app/components/language-availability";
 import { PageBackLink, pageTitleRowClass } from "@/app/components/page-back-link";
 import { StatusNotice } from "@/app/components/status-notice";
@@ -27,8 +28,8 @@ async function SectionWorks() {
       <header className="grid gap-2">
         <div className={pageTitleRowClass}>
           <PageBackLink href="/browse" label="Back to Browse texts" />
-          <BookOpen aria-hidden="true" size={20} strokeWidth={1.5} className="shrink-0 text-fg-secondary" />
-          <h1 className="min-w-0 font-display text-[28px] font-semibold">Section reader</h1>
+          <BookOpen aria-hidden="true" size={20} className="shrink-0 text-fg-secondary" />
+          <h1 className={pageTitleClass}>Section reader</h1>
         </div>
         <p className="text-sm leading-6 text-fg-secondary">Browse editions, tractates, and other reading outlines beyond chapters and verses.</p>
       </header>

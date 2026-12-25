@@ -2,7 +2,7 @@
 
 import { AddAction } from "@/app/components/action-button";
 
-import { ArrowDown, ArrowUp, FilePenLine, Plus } from "lucide-react";
+import { ArrowDown, ArrowUp, MessageSquare, Plus } from "lucide-react";
 import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState, Fragment, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { SelectMenu } from "@/app/components/select-menu";
@@ -217,7 +217,7 @@ export function CommentaryOrder({ items, verse, targetReference, canEdit, canAdd
       }}
       composerHeader={<div className="mb-2 grid gap-2">
         <h3 className="flex items-center gap-2 text-lg font-semibold">
-          <FilePenLine aria-hidden="true" className="size-5 shrink-0 text-md-primary" /> New commentary
+          <MessageSquare aria-hidden="true" className="size-5 shrink-0 text-fg-secondary" /> New commentary
         </h3>
         {needsChoice ? <div ref={positionChoice} className="grid gap-1 text-sm font-medium"><span>Choose a new position</span>
           <SelectMenu label="Choose a new position" fullWidth placeholder="Choose a position" value="" options={gaps.map((gap,index)=>({value:placementKey(gap),label:placementLabel(index,ids.length)}))}
@@ -227,7 +227,8 @@ export function CommentaryOrder({ items, verse, targetReference, canEdit, canAdd
   </OrderContext.Provider>;
 }
 
-export function CommentaryMoveButtons({ id }: { id: number }) {
+/** On the card, or as rows in its options menu. The tablet panel is too narrow for both a name and these buttons. */
+export function CommentaryMoveButtons({ id, menu, className = "" }: { id: number; menu?: { className: string; onMove: () => void }; className?: string }) {
   const order = useContext(OrderContext);
   if (!order) return null;
   const index = order.ids.indexOf(id);
@@ -237,7 +238,7 @@ export function CommentaryMoveButtons({ id }: { id: number }) {
     const boundary = order.ids[index + step] === undefined;
     return <button key={step} type="button" title={label} aria-label={label} data-commentary-move={step}
       disabled={boundary} aria-disabled={boundary || order.saving}
-      className="inline-flex size-11 items-center justify-center rounded-full text-fg-secondary-elevated hover:enabled:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring aria-disabled:opacity-40"
-      onClick={() => order.move(id, step)}><Icon aria-hidden="true" className="size-4" /></button>;
+      className={menu ? `${menu.className} disabled:opacity-40` : `inline-flex size-11 items-center justify-center rounded-full text-fg-secondary-elevated hover:enabled:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring aria-disabled:opacity-40 ${className}`}
+      onClick={() => { menu?.onMove(); order.move(id, step); }}><Icon aria-hidden="true" className="size-4" />{menu && (step === -1 ? "Move up" : "Move down")}</button>;
   });
 }

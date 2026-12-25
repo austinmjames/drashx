@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { BookOpen, Check, Columns2, Languages, Minus, Monitor, Moon, Rows2, SlidersHorizontal, Sun, Type, X } from "lucide-react";
+import { BookOpen, Check, Columns2, Minus, Monitor, Moon, Rows2, SlidersHorizontal, Sun, X } from "lucide-react";
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
+import { actionButtonClass } from "./action-button";
 import { restoreHeaderControlFocus } from "./mobile-header-actions";
 import { readerLocation } from "@/lib/reader-navigation";
 import { createPortal } from "react-dom";
@@ -19,8 +20,7 @@ import { FONT_STEP_LABELS, updateReaderPrefs, type FontStep, type ThemePreferenc
 
 const themeOptions: Array<[ThemePreference,string,typeof Sun]> = [ ["light","Light",Sun], ["sepia","Sepia",BookOpen], ["dark","Dark",Moon], ["system","System",Monitor] ];
 
-const control =
-  "inline-flex min-h-11 items-center justify-center rounded-full border border-border-control px-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring disabled:pointer-events-none disabled:opacity-[0.45]";
+const control = actionButtonClass("quiet",true);
 
 function useNarrowViewport(maxWidth=767): boolean {
   return useSyncExternalStore(
@@ -129,8 +129,8 @@ function ReaderOptions({ chapter, project,section,inline=false,active=true }: { 
         <h2 id={titleId} className="font-display text-[20px] leading-[1.35] font-semibold">
           Reader options
         </h2>
-        <button type="button" className={`${control} min-w-11 px-0 text-fg-primary`} aria-label="Close options" onClick={close}>
-          <X className="size-4" strokeWidth={1.5} aria-hidden />
+        <button type="button" className={control} aria-label="Close options" onClick={close}>
+          <X className="size-5" aria-hidden />
         </button>
       </div>
 
@@ -144,7 +144,7 @@ function ReaderOptions({ chapter, project,section,inline=false,active=true }: { 
         ref={triggerRef}
         data-mobile-header-direct={inline ? undefined : true}
         type="button"
-        className={`${control} min-w-11 px-0 text-fg-primary`}
+        className={control}
         aria-expanded={open}
         aria-controls={open ? panelId : undefined}
         aria-haspopup="dialog"
@@ -152,7 +152,7 @@ function ReaderOptions({ chapter, project,section,inline=false,active=true }: { 
         title="Reader options"
         onClick={() => setOpen((current) => !current)}
       >
-        <SlidersHorizontal className="size-4" strokeWidth={1.5} aria-hidden />
+        <SlidersHorizontal className="size-5" aria-hidden />
       </button>
       {open && phone
         ? createPortal(
@@ -181,9 +181,9 @@ function ReaderOptionsFields({ chapter, project }: { chapter: ChapterDisplayOpti
         label="Languages"
         value={prefs.show}
         options={[
-          ["both", "Both", Languages],
-          ["original", chapter?.hasHebrew&&!alternativeSource ? "Hebrew" : "Original", Type],
-          ["translation", "English", Languages],
+          ["both", "Both"],
+          ["original", chapter?.hasHebrew&&!alternativeSource ? "Hebrew" : "Original"],
+          ["translation", "English"],
         ]}
         onChange={(show) => updateReaderPrefs({ show })}
       />
@@ -205,14 +205,13 @@ function ReaderOptionsFields({ chapter, project }: { chapter: ChapterDisplayOpti
         <PublicTranslationSelector project={project} book={chapter.slug} defaultTitle={chapter.translationTitle}
           choices={chapter.publicTranslationChoices}
           onChoose={edition => { if (edition && prefs.show === "original") updateReaderPrefs({ show: "both" }); }} />
-      ) : <p className="mb-4 text-sm text-fg-secondary">No alternate English edition is available for this chapter.</p>)}
+      ) : null)}
 
-      {chapter?.hasInterlinear&&!alternativeSource&&prefs.show!=="translation"&&<fieldset className="mb-4 min-w-0"><legend className="mb-1.5 text-sm font-semibold">Word study</legend><SwitchRow label="Interlinear glosses" checked={interlinear} onChange={enabled=>setInterlinear(project,chapter.slug,enabled)}/><p className="text-[13px] leading-[1.5] text-fg-secondary">Short dictionary glosses below matching original words, not a translation. Unaligned or missing glosses are left blank. <Link prefetch={false} className="text-md-primary underline" href="/legal/attributions">Sources and credits</Link>.</p></fieldset>}
+      {chapter?.hasInterlinear&&!alternativeSource&&prefs.show!=="translation"&&<fieldset className="mb-4 min-w-0"><legend className="sr-only">Word study</legend><SwitchRow label="Interlinear glosses" checked={interlinear} onChange={enabled=>setInterlinear(project,chapter.slug,enabled)}/><p className="text-[13px] leading-[1.5] text-fg-secondary">Dictionary glosses, not a translation. <Link prefetch={false} className="text-md-primary underline" href="/legal/attributions">Sources</Link></p></fieldset>}
       {chapter?.hasHebrew && !alternativeSource && prefs.show !== "translation" && <fieldset className="mb-4 min-w-0">
-        <legend className="mb-1.5 text-sm font-semibold">Hebrew options</legend>
+        <legend className="sr-only">Hebrew options</legend>
         <SwitchRow label="Vowels" checked={prefs.vowels} onChange={(vowels) => updateReaderPrefs({ vowels })} />
         <SwitchRow label="Cantillation marks" checked={prefs.cantillation} onChange={(cantillation) => updateReaderPrefs({ cantillation })} />
-        <p className="text-[13px] leading-[1.5] text-fg-secondary">These settings affect display only. Maqaf and sof pasuq stay visible.</p>
       </fieldset>}
 
       <StepControl
@@ -236,7 +235,6 @@ function ReaderOptionsFields({ chapter, project }: { chapter: ChapterDisplayOpti
 
       {project&&<fieldset className="mb-4 min-w-0">
         <legend className="mb-2 text-sm font-semibold">Project coverage</legend>
-        <p className="mb-3 text-[13px] leading-[1.5] text-fg-secondary">Continuous margin lines show saved work. Gaps show untouched verses.</p>
         <SwitchRow label="Commentary coverage" checked={prefs.coverage.showCommentary}
           onChange={showCommentary=>updateReaderPrefs({coverage:{...prefs.coverage,showCommentary}})} />
         {prefs.coverage.showCommentary&&<CoverageSwatches lane="commentary" prefs={prefs.coverage}/>}
@@ -316,7 +314,7 @@ function StepControl({
         value={step}
         aria-labelledby={labelId}
         aria-valuetext={FONT_STEP_LABELS[step]}
-        className="h-11 w-full cursor-pointer accent-fg-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+        className="h-11 w-full cursor-pointer accent-md-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
         onChange={(event) => onChange(Number(event.currentTarget.value) as FontStep)}
       />
     </div>
@@ -345,7 +343,7 @@ function SwitchRow({
         className={`relative h-7 w-12 shrink-0 rounded-full border-2 ${checked ? "border-md-primary bg-md-primary" : "border-border-control bg-surface"}`}>
         <span data-reader-switch-thumb
           className={`absolute top-0.5 grid size-5 place-items-center rounded-full ${checked ? "end-0.5 bg-md-on-primary text-md-primary" : "start-0.5 bg-fg-secondary text-surface"}`}>
-          {checked ? <Check className="size-3.5" strokeWidth={2.5} /> : <Minus className="size-3.5" strokeWidth={2.5} />}
+          {checked ? <Check className="size-3.5" /> : <Minus className="size-3.5" />}
         </span>
       </span>
     </button>
@@ -371,16 +369,16 @@ function Choice<T extends string>({
           {label}
         </span>
       </div>
-      <div className="inline-flex max-w-full flex-wrap gap-1 rounded-3xl bg-surface-elevated p-1">
+      <div className="flex w-full gap-1 rounded-2xl bg-md-surface-container p-1">
         {options.map(([option, text, Icon]) => (
           <button
             key={option}
             type="button"
             aria-pressed={value === option}
-            className={`${control} ${value === option ? "border-inverted bg-inverted text-fg-inverted" : "text-fg-primary"}`}
+            className={`flex min-h-11 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1 text-xs font-medium focus-visible:outline-2 focus-visible:outline-focus-ring ${value === option ? "bg-md-secondary-container text-md-on-secondary-container" : "text-fg-secondary hover:bg-md-surface-high"}`}
             onClick={() => onChange(option)}
           >
-            {Icon ? <Icon className="mr-1.5 size-4" strokeWidth={1.5} aria-hidden /> : null}
+            {Icon ? <Icon className="size-5" aria-hidden /> : null}
             {text}
           </button>
         ))}

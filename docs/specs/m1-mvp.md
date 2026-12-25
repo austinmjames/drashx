@@ -214,7 +214,7 @@ Private replies use compact avatar-led threads and action icons. Post reply and 
 
 - A viewer or editor can reply on a commentary. Only the reply author edits; the reply author or project owner can delete; only the commentary author resolves or reopens a reply.
 - A resolved thread stays visible and is marked resolved. It is not deleted.
-- PDF exports do not include private replies. DOCX export is out of scope.
+- Exports do not include private replies. Word and EPUB downloads were added later (GitHub #193, #200).
 - The header bell shows the unread count. Opening a notification marks it read and takes you to the thread. A new comment or reply updates the count without a reload.
 - On a phone, the thread, the reply box, resolve, and the bell are usable.
 - Email is not sent in this release.

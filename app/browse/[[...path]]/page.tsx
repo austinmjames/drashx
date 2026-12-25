@@ -1,3 +1,5 @@
+import { PageHeader } from "@/app/components/page-header";
+import { actionButtonClass } from "@/app/components/action-button";
 import { expansionBrowseReligions, expansionReligionForCollection } from "@/lib/browse-expansion-religions";
 import { PageBackLink, pageTitleRowClass } from "@/app/components/page-back-link";
 import type { Metadata } from "next";
@@ -12,7 +14,7 @@ import { Skeleton } from "@/app/components/skeleton";
 import { loadAccountShell } from "@/lib/account-shell";
 import { traditions, traditionView, type TraditionView } from "@/lib/tradition-browse";
 import { notFound } from "next/navigation";
-import { BookOpen, ChevronRight, Layers, Library } from "lucide-react";
+import { BookOpen, ChevronRight, Layers } from "lucide-react";
 import { PublicBreadcrumbs } from "@/app/components/public-breadcrumbs";
 import { JsonLd } from "@/app/components/json-ld";
 import { bookData, bookSeo, traditionBookSeo, relatedBooks, browseCrumbs, breadcrumbsData, chapterSeo, publicMetadata } from "@/lib/public-seo";
@@ -77,7 +79,7 @@ export default async function BrowsePage({ params, searchParams }: Params) {
   const related = book ? relatedBooks(book.slug) : [];
 
   return (
-    <main className="mx-auto flex w-full min-w-0 max-w-3xl flex-1 flex-col gap-6 px-4 py-8 md:px-6">
+    <main className="mx-auto flex w-full min-w-0 max-w-3xl flex-1 flex-col gap-4 px-4 py-4 sm:px-6 sm:py-6">
       <JsonLd value={breadcrumbsData(trail)} />
       {book && <JsonLd value={bookData(book.title, here, book.languageCode)} />}
       {target.kind === "book" ? <PublicBreadcrumbs trail={trail} /> : parent && <nav aria-label="Breadcrumb" className="hidden md:block">
@@ -90,22 +92,11 @@ export default async function BrowsePage({ params, searchParams }: Params) {
         </ol>
       </nav>}
       <header className="grid gap-3">
-        <div className={pageTitleRowClass}>
-          <div className="flex min-w-0 flex-1 items-center gap-1">
-            {target.kind === "index" && <PageBackLink href="/library" label="Back to Library"/>}
-            {target.kind !== "book" && parent && <PageBackLink href={parent.path} label={`Back to ${parent.name}`} className="-ms-2 md:hidden" />}
-            <Library aria-hidden="true" strokeWidth={1.5} className={`size-5 shrink-0 text-fg-secondary ${target.kind==="index"?"hidden sm:block":""}`} />
-            <h1 className="min-w-0 font-display text-[28px] leading-[1.25] font-semibold text-balance">{titleFor(target)}</h1>
-          </div>
-          {target.kind === "index" && <Link href={SECTION_INDEX} aria-label="Works by section" title="Works by section"
-            className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-1 rounded-lg px-2 text-sm font-medium text-fg-secondary hover:bg-md-surface-high hover:text-fg-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring">
-            <Layers aria-hidden="true" className="size-4 shrink-0" />
-            <span className="sm:hidden">Sections</span><span className="hidden sm:inline">Works by section</span>
-          </Link>}
-        </div>
+        <PageHeader title={titleFor(target)}
+          back={target.kind==="index"?{href:"/library",label:"Back to Library"}:target.kind!=="book"&&parent?{href:parent.path,label:`Back to ${parent.name}`}:undefined}
+          actions={target.kind==="index"&&<Link href={SECTION_INDEX} aria-label="Works by section" title="Works by section" className={actionButtonClass("quiet",true)}><Layers aria-hidden="true" className="size-5"/></Link>}/>
         {seo?.intro && <p className="max-w-prose text-sm leading-6 text-fg-secondary">{seo.intro}</p>}
         {seo && <p className="text-sm text-fg-secondary">{seo.original==="English"?"English":seo.original+" and English"} · {seo.translation}</p>}
-        {target.kind === "index" && <p className="text-sm leading-6 text-fg-secondary">Browse collections by religion. Shared books open the same text.</p>}
       </header>
       {target.kind === "index" && <Suspense fallback={<div aria-busy="true" aria-label="Loading text collections"><Skeleton className="h-14 w-full"/></div>}>
 
@@ -181,7 +172,7 @@ function TraditionPage({view}: {view: TraditionView}) {
   const trail = seo?.trail ?? [{ name: "Religions", path: "/browse?tradition=all" }, ...view.trail.map(step => ({name: step.label, path: browsePath(step.path)}))];
   const book = seo?.book;
   const parent = trail.at(-2);
-  return <main className="mx-auto flex w-full min-w-0 max-w-3xl flex-1 flex-col gap-5 px-4 py-8 md:px-6">
+  return <main className="mx-auto flex w-full min-w-0 max-w-3xl flex-1 flex-col gap-4 px-4 py-4 sm:px-6 sm:py-6">
     {seo && <JsonLd value={breadcrumbsData(trail)} />}
     {seo && <JsonLd value={bookData(seo.book.title, seo.canonical, seo.book.languageCode)} />}
     {seo ? <PublicBreadcrumbs trail={trail}/> : <nav aria-label="Breadcrumb" className="hidden md:block">
@@ -192,13 +183,7 @@ function TraditionPage({view}: {view: TraditionView}) {
         </li>)}
       </ol>
     </nav>}
-    <div className={pageTitleRowClass}>
-      <div className="flex min-w-0 flex-1 items-center gap-1">
-        {!seo && parent && <PageBackLink href={parent.path} label={view.trail.length===1?"Back to religions":`Back to ${parent.name}`} className={`-ms-2 ${view.trail.length===1?"":"md:hidden"}`} />}
-        <Library aria-hidden="true" strokeWidth={1.5} className="size-5 shrink-0 text-fg-secondary" />
-        <h1 className="min-w-0 font-display text-[28px] leading-[1.25] font-semibold text-balance">{view.title}</h1>
-      </div>
-    </div>
+    <PageHeader title={view.title} back={!seo&&parent?{href:parent.path,label:view.trail.length===1?"Back to religions":`Back to ${parent.name}`}:undefined}/>
     {seo?.intro && <p className="max-w-prose text-sm leading-6 text-fg-secondary">{seo.intro}</p>}
     {seo && <p className="text-sm text-fg-secondary">{seo.original==="English"?"English":seo.original+" and English"} · {seo.translation}</p>}
     {book ? <ol aria-label="Chapters" className="grid grid-cols-[repeat(auto-fill,minmax(2.75rem,1fr))] gap-2 rounded-2xl bg-md-surface-container p-2">
@@ -225,7 +210,7 @@ function BrowseRows({ label, items, books = false }: { label: string; items: { h
   return <ul aria-label={label} className={group}>
     {items.map(({ href, name }) => <li key={href}>
       <Link href={href} className={rowLink}>
-        <Icon aria-hidden="true" className="size-4 shrink-0" strokeWidth={1.5} />
+        <Icon aria-hidden="true" className="size-4 shrink-0" />
         <span className="min-w-0 flex-1 wrap-anywhere">{name}</span>
         <ChevronRight aria-hidden="true" className="size-4 shrink-0 text-fg-secondary rtl:rotate-180" />
       </Link>

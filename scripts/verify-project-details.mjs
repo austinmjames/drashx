@@ -289,7 +289,7 @@ try {
       await tab.getByRole("button",{name:/^Project menu, current:/}).filter({visible:true}).click();await tab.getByRole("dialog",{name:"Projects",exact:true}).getByRole("link",{name:"Manage projects",exact:true}).click();
       await tab.waitForURL(url=>url.pathname==="/projects");
       await tab.goto(details);
-      await tab.getByRole("navigation",{name:"Project details sections"}).getByRole("link",{name:"Manage users"}).click();
+      await tab.getByRole("navigation",{name:"Project details sections"}).getByRole("link",{name:"People"}).click();
       await tab.waitForFunction(()=>new URLSearchParams(location.search).get("tab")==="people");
       const header=tab.getByRole("navigation",{name:"Top navigation"});
       assert.equal(await tab.getByRole("navigation",{name:"Workspace destinations"}).count(),0);
@@ -385,9 +385,9 @@ try {
   assert.match(await book(phone, "matthew").innerText(), /0% commentary\s+0% translation/);
   assert.ok(await phone.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
   const phoneSections = phone.getByRole("navigation", { name: "Project details sections" });
-  assert.equal(await phoneSections.getByRole("link", { name: "Basic details" }).getAttribute("aria-current"), "page");
+  assert.equal(await phoneSections.getByRole("link", { name: "Details" }).getAttribute("aria-current"), "page");
   assert.equal(await phone.getByRole("region", { name: "People", exact: true }).count(), 0);
-  await phoneSections.getByRole("link", { name: "Manage users" }).tap();
+  await phoneSections.getByRole("link", { name: "People" }).tap();
   const people = phone.getByRole("region", { name: "People", exact: true });
   await people.waitFor();
   assert.equal(await phone.getByRole("heading", { name: "Project progress" }).count(), 0);
@@ -397,7 +397,7 @@ try {
   await member.tap();
   await people.getByRole("button", { name: "Save access" }).waitFor();
   await member.tap();
-  await phoneSections.getByRole("link", { name: "Basic details" }).tap();
+  await phoneSections.getByRole("link", { name: "Details" }).tap();
   await phone.getByRole("heading", { name: "Project progress" }).waitFor();
   const mobileProjectNav = phone.getByRole("navigation", { name: "Workspace navigation" });
   await mobileProjectNav.waitFor();
@@ -420,7 +420,7 @@ try {
   await phone.reload();
   await phone.getByRole("main").getByText("Updated Project",{exact:true}).first().waitFor();
   await phone.getByRole("button",{name:"Project menu, current: Updated Project",exact:true}).filter({visible:true}).tap();await phone.getByRole("dialog",{name:"Projects",exact:true}).locator("[data-current-project]").getByText("Updated Project",{exact:true}).waitFor();await phone.keyboard.press("Escape");
-  await phoneSections.getByRole("link", { name: "Manage users" }).tap();
+  await phoneSections.getByRole("link", { name: "People" }).tap();
   await phone.getByText("Invite collaborators", { exact: true }).tap();
   const invite = async address => {
     await phone.getByLabel("Email", { exact: true }).fill(address);
@@ -475,10 +475,7 @@ try {
   await narrow.getByRole("heading", { name: "Settings", exact: true }).waitFor();
   assert.equal(new URL(narrow.url()).searchParams.get("tab"), "settings");
   for (const label of ["Revision history", "Transfer ownership", "Delete project"]) {
-    const control = narrow.getByRole("button", { name: `${label} unavailable`, exact: true });
-    assert.equal(await control.isDisabled(), true);
-    assert.equal(await control.innerText(), label);
-    assert.equal(await narrow.getByRole("link", { name: label, exact: true }).count(), 0);
+    assert.equal(await narrow.getByText(label, { exact: true }).count(), 0, "No controls that cannot be used");
   }
   assert.ok(await narrow.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await narrow.goto(details + "?tab=people#project-people");

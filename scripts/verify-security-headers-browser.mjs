@@ -103,16 +103,9 @@ try {
     const response=await page.goto(base+"/projects/"+project.slug+"/export");verifyHeaders(await response.allHeaders());
     await page.getByRole("heading",{name:"Export",exact:true}).waitFor();
     if(editionsFixture){
-      const lock=page.getByRole("button",{name:"Published Editions unavailable",exact:true});await lock.waitFor();
-      assert(await lock.isDisabled());assert.equal(await lock.innerText(),"Published Editions");
-      assert.equal(await lock.getAttribute("title"),"Published Editions unavailable");assert.equal(await lock.locator("svg").count(),2);
-      const b=await lock.boundingBox();assert(b&&b.height>=44&&b.x>=0&&b.x+b.width<=width+1);
-      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-      const start=page.url();let requests=0;const track=r=>{if(r.isNavigationRequest()||r.method()!=="GET")requests++;};
-      page.on("request",track);await lock.evaluate(el=>el.click());await page.waitForTimeout(200);page.off("request",track);
-      assert.equal(page.url(),start);assert.equal(requests,0);
+      assert.equal(await page.getByText("Published Editions",{exact:true}).count(),0);
       await page.getByRole("link",{name:"Back to project",exact:true}).waitFor();
-      console.log(width,"Published Editions explicit locked label, accessible name, no action/overflow, Back retained PASS");
+      console.log(width,"No unavailable Published Editions control, Back retained PASS");
     }else if(width>=768){
       const build=page.getByRole("button",{name:"Build preview",exact:true});await build.waitFor();assert.equal(await build.isEnabled(),true);
       const pdfResponse=page.waitForResponse(res=>res.url().endsWith("/export/pdf")&&res.request().method()==="POST",{timeout:60000});

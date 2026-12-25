@@ -7,11 +7,11 @@ import type { ReaderProject } from "@/lib/project-passage";
 import { StudioProjectTitle, StudioProjectSwitcher } from "@/app/components/studio-project-title";
 import { PageBackChevron, pageBackControlClass } from "@/app/components/page-back-link";
 
-import { ChevronLeft, ChevronRight, FilePenLine, FolderPlus } from "lucide-react";
+import { ChevronLeft, ChevronRight, MessageSquare, FolderPlus } from "lucide-react";
 import Link from "next/link";
 import { GuardedWorkspaceLink, useWorkspaceNavigation } from "@/app/components/guarded-workspace-link";
 import { Link2 } from "lucide-react";
-import { createContext, useCallback, useContext, useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useDeferredValue, useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { accountButtonClass } from "@/app/components/account-fields";
 import { bindMobileStudioModal } from "@/app/components/mobile-studio-modal";
 import { useOverlayScroll } from "@/app/components/use-overlay-scroll";
@@ -72,6 +72,9 @@ export function StudioShell({ initial = null, reader, panels, project, projectId
   const [open, setOpen] = useState(false);
   const [desktopOpen, setDesktopOpen] = useState(true);
   const mobile = useSyncExternalStore(subscribe, screen, desktop);
+  // Beside the text, the selection paints first and a new verse’s panel mounts right after.
+  // In the phone sheet the panel is all there is to see, so it mounts with the tap.
+  const deferred = useDeferredValue(visited), mounted = mobile ? visited : deferred;
   const sheet = useRef<HTMLDialogElement>(null);
   const readerShell = useRef<HTMLDivElement>(null);
   const focusedReviewTarget=useRef<string|null>(null);
@@ -80,7 +83,7 @@ export function StudioShell({ initial = null, reader, panels, project, projectId
   useEffect(() => () => releaseScroll.current?.(), []);
   const title = useId();
   useOverlayScroll(sheet, open);
-  const panel = !selected ? <p className="text-sm text-fg-secondary">Select a verse to open commentary.</p> : allPanels ? Object.entries(allPanels).filter(([id]) => visited.has(id)).map(([id, content]) => (
+  const panel = !selected ? <p className="text-sm text-fg-secondary">Select a verse to open commentary.</p> : allPanels ? Object.entries(allPanels).filter(([id]) => mounted.has(id)).map(([id, content]) => (
     <div key={id} hidden={id !== selected?.id}>
       <CommentaryRefresh.Provider value={project && selected?.id === id ? () => reloadPanel(selected) : null}>
         <div className="grid min-w-0 gap-2">{(updatedPanels[id] && updatedPanels[id].baseline === content) ? updatedPanels[id].panel : content}</div>
@@ -239,7 +242,7 @@ export function StudioShell({ initial = null, reader, panels, project, projectId
 
   const heading = intro ? "Articles" : "Commentary";
   const desktopPaneName = intro ? "articles" : "commentary";
-  const titleContent = <><FilePenLine aria-hidden="true" className="size-4" /> {heading}</>;
+  const titleContent = <><MessageSquare aria-hidden="true" className="size-4" /> {heading}</>;
   const contents = <><div hidden={Boolean(intro)}>{panel}</div>
     {intro && activeIntro && <IntroPanel tabs={activeIntro.tabs} current={intro.tab} onSelect={tab=>setIntro({chapter:intro.chapter,tab})} onNavigate={mobile ? () => sheet.current?.close() : undefined} canEdit={activeIntro.canEdit} move={activeIntro.move} remove={activeIntro.remove}/>}
   </>;
@@ -256,12 +259,12 @@ export function StudioShell({ initial = null, reader, panels, project, projectId
         {!mobile && (project || selected) && (
           <aside aria-label={`${heading} panel`} className={`studio-commentary-surface hidden min-w-0 self-start md:sticky md:top-[calc(var(--site-header-height,5rem)+1rem)] md:me-4 md:block md:max-h-[calc(100dvh-var(--site-header-height,5rem)-2rem)] md:overflow-y-auto md:overscroll-contain ${desktopOpen ? "rounded-3xl bg-md-surface-container" : ""}`}>
             <div className={desktopOpen ? "grid gap-2 p-3 lg:p-4" : ""}>
-              <div className={`flex items-center justify-between gap-2 ${desktopOpen ? "border-b border-border-strong pb-2" : ""}`}>
+              <div className={`flex items-center justify-between gap-2 ${desktopOpen ? "border-b border-border-subtle pb-2" : ""}`}>
                 <div className="flex min-w-0 items-center gap-1">{desktopOpen&&reviewReturn&&<GuardedWorkspaceLink href={reviewReturn} prefetch={false} aria-label="Return to review queue" title="Return to review queue" className="grid size-11 shrink-0 place-items-center rounded-full hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><ChevronLeft className="size-5 rtl:rotate-180" aria-hidden="true"/></GuardedWorkspaceLink>}<h2 className={desktopOpen ? "flex items-center gap-2 text-sm font-semibold" : "sr-only"}>{titleContent}</h2></div>
                 <button type="button" aria-label={`${desktopOpen ? "Hide" : "Show"} ${desktopPaneName}`}
                   aria-expanded={desktopOpen} aria-controls={`${title}-desktop-pane`}
                   title={`${desktopOpen ? "Hide" : "Show"} ${desktopPaneName}`}
-                  className="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-md-secondary-container text-md-on-secondary-container hover:bg-md-surface-high hover:text-fg-primary focus-visible:outline-2 focus-visible:outline-focus-ring"
+                  className="inline-flex size-11 shrink-0 items-center justify-center rounded-full text-fg-secondary hover:bg-md-surface-high hover:text-fg-primary focus-visible:outline-2 focus-visible:outline-focus-ring"
                   onClick={()=>setDesktopOpen(previous=>!previous)}>
                   {desktopOpen ? <ChevronRight aria-hidden="true" className="size-5 rtl:rotate-180" /> : <ChevronLeft aria-hidden="true" className="size-5 rtl:rotate-180" />}
                 </button>
@@ -298,7 +301,7 @@ export function ChapterArticleActions({ chapter, label }: { chapter: string; lab
     className={actionButtonClass("quiet",true)+" ms-auto"} onClick={async event=>{
       const trigger=event.currentTarget;
       if(await confirmWorkspaceNavigation(document,trigger))open(chapter,"chapter");
-    }}><semanticIcons.articles aria-hidden="true" className="size-5" strokeWidth={1.75}/></button>;
+    }}><semanticIcons.articles aria-hidden="true" className="size-5"/></button>;
 }
 
 export function VerseCard({ passage, marked, children, displayLabel, permalink, resumeAnchor, coverage, commentaryCount=0, translated=false }: { coverage?:ReaderCoveragePrefs; commentaryCount?:number; translated?:boolean; resumeAnchor?: string; passage: ReaderSelection; displayLabel?: string; permalink?: string; marked: boolean; children: ReactNode }) {

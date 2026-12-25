@@ -2,6 +2,45 @@
 
 Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [ROADMAP.md](ROADMAP.md) and the linked milestone specs. This log separates production releases from work that still needs a release or follow-up. Add entries newest first, with PR links, what changed, and how it was verified. Do not include private deployment credentials or user data.
 
+## December 24, 2026
+
+### Local candidate, awaiting review
+Branch `claude/keen-planck-6cfb80`. Pull request #589, open. Nothing here is applied to the hosted database.
+
+- Measured signed-in pages, dark theme and taps on a local copy. All pages meet the load target. Selecting a verse on desktop responds in about half the time; on a phone it is still over target. See `docs/qa/performance-baseline.md`. (#452)
+- Notices for something that could not be loaded now have a working Try again button instead of asking for a page reload. Unfollowing or unblocking someone in Settings offers Undo. (#432)
+- Every dialog, phone sheet and menu now shares one look. Deleting a commentary uses the shared dialog. The avatar builder is flatter and simpler, with a neutral selected tab and color dots that stay visible in dark mode. The project icon editor's artwork and controls are left to #570. (#498)
+- One shared on/off switch in Profile, credits and Review, and one text box style in maps and export. The translation name, edit-as-admin, analytics and share dialogs now use the shared dialog. (#497, #498)
+- Compared all 137 rows of the Components Library sheet with the code, with a short list of what to share next. See `docs/COMPONENT-CROSSWALK.md`. (#496)
+- Added an Admin page for site administrators, reached from Settings, with open and closed message reports. The database decides who is an administrator, and nobody is until the owner adds an account. See `docs/qa/direct-messages.md`. (#272)
+- Prepared Privacy Policy 2026-12-24.1, covering following, blocking, messages, reports and importing your own work. Not published: run `supabase/publish/2026-12-24.1-privacy.sql` after the app is live. (#272, #280)
+- Added Arabic, French, German and Spanish Bibles to the reader’s translation list. (#210)
+- #495: a source-linked inventory of 17 Islamic and Latter-day Saint events, each with a quotation, a note on how its date is known and whose account it is (`data/research/event-inventory.json`). Not shown in the app; awaiting owner review. The scripture loader no longer stops on books the parser knows but the library does not hold.
+- Added Related passages: cross-references, Tanakh quotations and side-by-side Gospel parallels for any verse, also offered when a verse is typed in search. (#171, #177, #178)
+- Added Topics: verses for 140 subjects. (#179)
+- Commentary author names no longer break mid-word on tablets. (#332)
+- Prepared read-only Gemini issue triage, switched off until the owner adds a key. See `docs/qa/gemini-setup.md`. (#536)
+- Added Import my work: start a new private project from your own commentary, translations and articles, including projects you leave. A Pro feature, checked by the database. Switched off until the owner turns it on. See `docs/qa/work-import.md`. (#280)
+- Added private messages between people, switched off until the owner turns them on. Each person chooses who can write to them, and the first message is a request they accept or decline. Includes mute, block, report and limits. See `docs/qa/direct-messages.md`. (#272)
+- Simplified the whole app: one page title row, one icon per meaning with one line width, blue only for actions and selections, and far fewer words (project page 179 to 53). Library starts with Books or Resources, phones keep Notifications in the bottom bar, and controls that could not be used are gone. See `docs/qa/ux-audit-2026-12-24.md`. (#332)
+- Added Word search for Hebrew and Greek: find by dictionary form, root or spelling, narrow by grammar and book, and see counts by book. Needs `20261224212000_word_search.sql`, then `DRASHX_WORD_SEARCH_ENABLED=1`. (#174, #175)
+- Added public pages for authors, translators and readers, linked from the footer and sitemap. Samples use public Scripture and labelled example writing. (#241)
+- Public project pages can show Preview work cards. The owner picks up to eight published pieces under Publications; withdrawn or hidden work disappears at once. Needs `20261224213000_project_previews.sql`. (#577)
+- Public samples and preview cards now use the same commentary card as projects. The guest side nav matches the project rail, with Settings at the bottom, and no longer appears on the audience pages. (#332)
+- Added one shared dialog, form field set and page loading layout, and a generated component list in `docs/COMPONENTS.md` with what is left to move over. Article delete is the first dialog moved. Plain "Loading…" text is gone from publications, share links, credits and Review. (#496, #497, #498, #499)
+- Removing a collaborator can now also delete their commentary and replies and undo their translation edits, with counts first and a second confirmation. The default still keeps everything, and articles always stay. Cleanup options appear once `20261224214000_member_cleanup.sql` is applied. (#279)
+- Export can now set paragraph styles for headings, commentary and articles, and quotes: text size, lettering, alignment, first-line indent and space after. They apply to PDF, Word and EPUB, and save with the export settings and layout templates. Scripture, chapter titles and footnotes do not change. No database change. (#163)
+- Fixed Hebrew glossary and style rules, which did not match the catalog's Biblical Hebrew language code.
+- Added Project tools: sources with author-date or numbered citations, a manuscript outline, glossary, style guide, word alignment, translation checks, chapter approvals, and version history with restore. Export can print a bibliography, reuse saved layout templates, and keep a permanent record of each edition's title and copyright details. Off by default. Needs `20261224211000_project_tools.sql`, then `private.project_tool_controls.enabled` set to true. (#153, #156, #157, #159, #160, #166, #183, #184, #185, #186, #187, #188, #199, #201)
+- Export can add a contents page and Scripture, subject and author indexes, and download Word and EPUB files. Print problems are listed before you download. (#193, #195, #196, #197, #198, #200)
+- Project maps use one zoomable world map with draggable pins, Fit all, and optional names on the map. On-map names need `20261224210000_project_map_labels.sql`. (#492, #493, #494)
+- If the policy check fails to load, Try again now retries in place and keeps the page you were going to. (#588)
+- Added planned map work to the roadmap: automatic travel paths (#084) and more map types (#102).
+
+Verification: full test suite, local schema and access tests, production build, and synthetic screens at 320, 390, 768 and 1280px in Light, Dark and Sepia. Hosted checks with real accounts are still open.
+
+Still open: citations are copied into notes by hand, not inserted by the editor, and approvals cover chapters, not single verses (#156, #160).
+
 ## December 23, 2026
 
 ### Local candidate, awaiting review

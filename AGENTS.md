@@ -46,6 +46,8 @@ When implementing an `#ID`, read its matching `docs/specs/m<milestone>-*.md` fil
 
 Keep `docs/CHANGELOG.md` current for GrokBot: capture shipped behavior, linked PRs, verification, and any handoff. Mark open work as open and reconcile matching roadmap/spec entries. Run a full QA and Material 3 design review every 20 main merges in addition to per-release checks.
 
+**Claiming a ticket:** before starting, check the issue's labels. If it has the other agent's label (`dot` or `Claude`), leave it. Otherwise add your own label first, then start. Remove your label if you stop. A labeled ticket stays claimed until its pull request merges.
+
 Pull request descriptions and comments stay under five concise bullet lines: the `#ID`, the files changed, and the test or build verification.
 
 ---
@@ -66,7 +68,7 @@ Violating a product rule below fails review. Do not improvise around these. The 
 8. **Single Shared Reference Parser:** Reader search, canonical 301 alias redirects, and R3 commentary auto-links must all call `lib/references.ts` backed by `data/book-aliases.ts` / `book_aliases`. Never build a second parser.
 9. **Immutable Base Scripture & Translations:** Hebrew diacritic stripping happens at render time only; never mutate `verses.original_text` or base `verse_translations`. English is JPS 1917 for the Tanakh and the World English Bible (WEB) for the New Testament. Greek is SBLGNT. Project translation edits write only to `project_verse_translations`. The free tier has no translation editing.
 10. **Structured JSON Commentary Only (R3):** TipTap/ProseMirror is planned and not installed. When it lands, store commentary as TipTap/ProseMirror JSON (`editor.getJSON()`), never HTML blobs. Auto-linked references render via view-time `Decoration.inline`, without mutating stored JSON.
-11. **Review Threads Never Export:** Discussion threads (`Review`) are never included in PDF exports. There is no DOCX export. Resolved threads stay visible in muted `--text-secondary` styling and are never deleted.
+11. **Review Threads Never Export:** Discussion threads (`Review`) are never included in PDF, Word or EPUB exports. Resolved threads stay visible in muted `--text-secondary` styling and are never deleted.
 12. **Exact Role & Invite Model:** Roles are strictly `owner`, `editor`, `viewer`. Invites grant `editor` or `viewer` only—never `owner`. The last `owner` cannot be removed.
 
 ---
@@ -210,7 +212,7 @@ Define semantic tokens once under `:root` and `.dark`, and map them via `@theme 
 - **`next/og` (`ImageResponse`) Satori Rules:** Use Flexbox only (no CSS Grid). Load `.ttf` or `.otf` font files via `readFile` (Satori rejects `.woff2`). Draw `DxMonogram` only, with no wordmark. Image routes are exempt from the no-hex ratchet. Visually test generated Hebrew PNGs (`1200x630` OG, `1:1` square, `9:16` story) to verify RTL word order is not reversed.
 
 ### KDP hardcover PDF export (R6, L1)
-- Desktop (and tablet landscape) `/p/[project-slug]/export`: the user picks the content, the range, the layout, the trim, and the margin preset. Do not hardcode 7×10 as the only size. There is no DOCX export. Exclude `Review` threads. Free projects do not author introductions here; they keep a watermarked PDF.
+- Desktop (and tablet landscape) `/p/[project-slug]/export`: the user picks the content, the range, the layout, the trim, and the margin preset. Do not hardcode 7×10 as the only size. Word and EPUB downloads carry the same content without fixed pages (#193, #200). Exclude `Review` threads. Free projects do not author introductions here; they keep a watermarked PDF.
 - **Trims:** 5.5 × 8.5, 6 × 9, 6.14 × 9.21, 7 × 10 (default), and 8.25 × 11 inches. No bleed. Print ink is `#000000` on `#FFFFFF` (never `#18181B`). Print CSS is exempt from the no-hex ratchet.
 - **Margins:** the user picks **Standard** or **Minimal**. Keep the numbers in `lib/print.ts` as they are. Today's `kdp-hardcover-7x10` preset is outside, top, and bottom `0.5in` (`KDP_HARDCOVER_OUTSIDE_IN`), with an inside gutter of `0.375in` up to 150 pages, `0.5in` up to 300, `0.625in` up to 500, and `0.75in` above 500 (`kdpHardcoverGutterIn`). The roadmap treats that table as the 7 × 10 **Minimal** preset. **Standard** is the roomier preset from the roadmap: 0.75 in outside, 0.75–0.85 in top and bottom, and an inside gutter of 0.85 in (75–150 pages), 0.95 in (151–300), 1.05 in (301–500), and 1.15 in (501–550). Add Standard beside the Minimal figures. Do not replace them.
 - **Typography:** English `10.5pt/14.5pt`, Hebrew and SBLGNT Greek `12pt–13pt/18pt` (embedded fonts, Hebrew shaped inline RTL), dynamic per-page footnotes `8.5pt/11.5pt` under a `0.5pt #000000` rule (never read stored footnote numbers), running headers and folios `8.5pt` suppressed on chapter openers.

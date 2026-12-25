@@ -2,7 +2,9 @@ import {PublicPortfolio} from "@/app/components/profile-portfolio";
 import {decodePublishedPortfolio} from "@/lib/profile-portfolio";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Pencil } from "lucide-react";
+import { MessagesSquare, Pencil } from "lucide-react";
+import { actionButtonClass } from "@/app/components/action-button";
+import { messageEntryHref } from "@/lib/direct-messages";
 import { currentUser } from "@/lib/supabase/server";
 import { RedirectSuccessToast } from "@/app/components/action-toast";
 import { notFound,redirect } from "next/navigation";
@@ -31,11 +33,13 @@ async function OwnerEdit({handle,saved}:{handle:string;saved:boolean}){
 async function ProfileInteractionActions({handle}:{handle:string}){
   const {supabase,user}=await currentUser();
   if(!supabase||!user)return <div className="flex flex-wrap items-start justify-end gap-2 pb-2"><GuestFollowProfileLink handle={handle}/><MoreProfileActions handle={handle} initial={null}/></div>;
-  const [block,follow,own]=await Promise.all([supabase.rpc("profile_block_state",{p_handle:handle}),supabase.rpc("profile_follow_state",{p_handle:handle}),supabase.rpc("my_username_status")]);
+  const [block,follow,own,entry]=await Promise.all([supabase.rpc("profile_block_state",{p_handle:handle}),supabase.rpc("profile_follow_state",{p_handle:handle}),supabase.rpc("my_username_status"),supabase.rpc("message_entry",{p_handle:handle})]);
   if(!own.error&&own.data?.handle===handle)return null;
   const blocked=!block.error&&typeof block.data==="boolean"?block.data:null;
+  const messageHref=entry.error?null:messageEntryHref(entry.data,handle);
   const following=follow.error?null:decodeProfileFollowState(follow.data);
   return <div className="flex flex-wrap items-start justify-end gap-2 pb-2">
+    {messageHref&&!blocked&&<Link prefetch={false} href={messageHref} className={actionButtonClass("quiet")}><MessagesSquare className="size-4 shrink-0" aria-hidden="true"/>Message</Link>}
     {following&&<FollowProfileButton handle={handle} initial={following}/>}
     <MoreProfileActions handle={handle} initial={blocked}/>
   </div>;

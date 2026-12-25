@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronRight, CircleHelp, KeyRound, LogOut, Scale, UserRound } from "lucide-react";
+import { CircleHelp, KeyRound, LogOut, Scale, UserRound } from "lucide-react";
 import { useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { clearCommentaryDraftsOnSignOut } from "@/lib/commentary-draft";
 import { useWorkspaceNavigation } from "@/app/components/guarded-workspace-link";
@@ -43,12 +43,12 @@ export function SettingsSegments({ initial, signedIn, account, security, help, l
           const target=event.key==="Home"?0:event.key==="End"?sections.length-1:delta?(index+delta+sections.length)%sections.length:-1;
           if(target<0)return;
           event.preventDefault();setActive(sections[target].id);controls.current[target]?.focus();
-        }}><Icon aria-hidden="true" className="size-4 shrink-0"/><span className="min-w-0 lg:flex-1 lg:text-start">{label}</span><ChevronRight aria-hidden="true" className="hidden size-4 shrink-0 lg:block rtl:rotate-180"/></button>)}
+        }}><Icon aria-hidden="true" className="size-4 shrink-0"/><span className="min-w-0 lg:flex-1 lg:text-start">{label}</span></button>)}
     </div>
     <div className="min-w-0 lg:col-start-2 lg:row-start-1 lg:row-span-2">
       {sections.map(({id:section,heading})=><section key={section} role="tabpanel" id={`${id}-${section}-panel`} aria-labelledby={`${id}-${section}-tab`}
         hidden={active!==section} className="min-w-0 rounded-2xl border border-border-subtle bg-md-surface-container p-3 sm:p-5">
-        <h2 className="mb-3 text-base font-semibold">{heading}</h2>
+        <h2 className="sr-only">{heading}</h2>
         <div id={section} className="scroll-mt-24">{panels[section]}</div>
       </section>)}
     </div>

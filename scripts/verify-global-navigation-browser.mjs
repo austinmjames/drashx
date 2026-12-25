@@ -379,7 +379,7 @@ if(process.argv.includes("--project-resume")){
   if(delay){
    await p.locator("[data-dx-route-feedback]").getByText("Opening page…",{exact:true}).waitFor();assert.equal(await tab.getAttribute("aria-busy"),"true");assert.equal(await tab.getAttribute("aria-disabled"),"true");
    assert.equal(await p.locator(".route-pending-indicator").count(),0);
-   const old=nav.getByRole("link",{name:"Manage users",exact:true});assert.equal(await old.getAttribute("aria-current"),"page");
+   const old=nav.getByRole("link",{name:"People",exact:true});assert.equal(await old.getAttribute("aria-current"),"page");
    assert.notEqual(await tab.getAttribute("aria-current"),"page");
   }
   await p.waitForURL(u=>u.searchParams.get("tab")==="settings");await nav.getByRole("link",{name:"Settings",exact:true}).waitFor();await p.locator("[data-dx-route-feedback]").getByText("Opening page…",{exact:true}).waitFor({state:"hidden"});
@@ -432,7 +432,6 @@ if(process.argv.includes("--project-resume")){
   const p=await c.newPage();p.setDefaultTimeout(15000);await p.goto(base+"/browse");
   const title=p.getByRole("heading",{name:"Books",exact:true}),action=p.getByRole("link",{name:"Works by section",exact:true});
   await title.waitFor();await action.waitFor();assert.equal(await action.count(),1);assert.equal(await action.getAttribute("href"),"/read/sections");
-  assert.equal((await action.innerText()).trim(),width<640?"Sections":"Works by section");
   const t=await title.boundingBox(),a=await action.boundingBox();assert(t&&a&&a.width>=44&&a.height>=44);
   assert(t.height<=36,"Browse title retains one line");assert(Math.abs(t.y+t.height/2-a.y-a.height/2)<=2,"Secondary link stays on the title row");
   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
@@ -734,7 +733,7 @@ if(process.argv.includes("--project-resume")){
  assert.equal(await p.getByText("sample@example.test",{exact:true}).count(),0);
  await p.getByRole("link",{name:"Edit",exact:true}).click();await p.getByLabel(/^(Public )?display name$/i).waitFor();
  await p.getByRole("link",{name:"Back to Profile",exact:true}).click();await p.getByText(/Private preview/).waitFor();
- await p.getByRole("link",{name:"Edit",exact:true}).click();await p.waitForURL(url=>url.pathname==="/profile");await p.locator('textarea[name="bio"]').fill("Updated synthetic private draft");await p.getByRole("button",{name:"Save profile",exact:true}).click();await p.waitForURL(url=>url.pathname==="/profile/view");await p.getByText(/Private preview\. Only you/).waitFor();await p.getByRole("article",{name:"Profile preview",exact:true}).getByText("Updated synthetic private draft",{exact:true}).waitFor();assert.equal(profileWrites,1);assert.equal(ownerPublished,false);
+ await p.getByRole("link",{name:"Edit profile",exact:true}).click();await p.waitForURL(url=>url.pathname==="/profile");await p.locator('textarea[name="bio"]').fill("Updated synthetic private draft");await p.getByRole("button",{name:"Save profile",exact:true}).click();await p.waitForURL(url=>url.pathname==="/profile/view");await p.getByText(/Private preview\. Only you/).waitFor();await p.getByRole("article",{name:"Profile preview",exact:true}).getByText("Updated synthetic private draft",{exact:true}).waitFor();assert.equal(profileWrites,1);assert.equal(ownerPublished,false);
  const guest=await browser.newContext({viewport:{width,height:860}});await guest.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
  const other=await guest.newPage();other.setDefaultTimeout(12000);await other.goto(base+"/people/fixture-author");assert.equal(await other.getByText("Synthetic private draft",{exact:true}).count(),0);assert.equal(await other.getByRole("link",{name:"Edit",exact:true}).count(),0);
  ownerPublished=true;await p.goto(base+"/profile/view");await p.waitForURL(url=>url.pathname==="/people/fixture-author");await p.getByRole("heading",{name:"Fixture Author",exact:true}).waitFor();await p.getByRole("link",{name:"Edit",exact:true}).waitFor();

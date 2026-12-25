@@ -1,3 +1,4 @@
+import { pageTitleClass } from "@/app/components/page-header";
 import type { Metadata } from "next";
 import { UserPlus } from "lucide-react";
 import { LegalFormError } from "@/app/components/legal-form-error";
@@ -38,7 +39,7 @@ async function LoginForm({
 
   return (
     <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-6 px-4 py-8 sm:px-6 sm:py-16">
-      <h1 className="font-display text-[28px] leading-[1.25] font-semibold">Log in</h1>
+      <h1 className={pageTitleClass}>Log in</h1>
       {!supabaseEnv().configured ? <NotConfigured /> : null}
       {notice === "confirm" ? (
         <p role="status" className="text-sm leading-6 text-fg-secondary">

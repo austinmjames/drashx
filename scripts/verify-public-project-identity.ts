@@ -37,7 +37,8 @@ assert.doesNotMatch(iconForm,/name="(?:title|about|startDate|collaboratorCount|p
 assert.match(page,/const iconChanged=!liveIdentity&&publicProjectIconNeedsReview/);
 assert.match(page,/name="mode" value=\{liveIdentity\?"options":"publish"\}/);
 assert.match(page,/\{!liveIdentity&&<><input type="hidden" name="title"/);
-assert.match(page,/open=\{!visible\|\|iconChanged&&!value.iconRefreshReady\}/);
+// Closed until asked for, except when a published icon is waiting for review.
+assert.match(page,/open=\{visible&&iconChanged\|\|undefined\}/);
 const action=readFileSync("app/actions/projects.ts","utf8").split("export async function setProjectPublicIcon")[1].split("/** Exact compare-and-swap")[0];
 assert.match(action,/requireAccessOwner/);assert.match(action,/form.get\("iconConsent"\)!=="yes"/);assert.match(action,/rpc\("set_my_project_publication_icon"/);
 assert.doesNotMatch(action,/set_my_project_publication_details|set_my_project_publication_scoped/);

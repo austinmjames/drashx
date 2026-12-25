@@ -1,0 +1,10 @@
+{
+  "source": "https://ebible.org/Scriptures/arb-vd_usfm.zip",
+  "usfmSha256": "d52af121b2f0d6c4fdd5d1d6453a272b3e213b326f6311ce1de3a669579a8b87",
+  "sourceVerses": 31104,
+  "verses": 31053,
+  "leftOut": {
+    "not in the Greek base text": 14,
+    "numbered differently": 99
+  }
+}

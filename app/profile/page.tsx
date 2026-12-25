@@ -1,15 +1,15 @@
+import { PageHeader } from "@/app/components/page-header";
 import {infoPillClass} from "@/app/components/neutral-pill";
 import {decodeContributionTotals} from "@/lib/profile-portfolio";
 import {profileSectionVisibilityColumns,profileSectionVisibilityFields,emptyProfileSectionVisibility,readProfileSectionVisibility} from "@/lib/profile-section-visibility";
 import {safePrivateCount} from "@/lib/profile-follow";
-import {ProfileVisibilitySwitch} from "./profile-visibility-switch";
+import { Switch } from "@/app/components/switch";
 import { ProfileVisibilityControl } from "./profile-visibility-control";
 import {decodeProjectBioVisibility} from "@/lib/project-member-bios";
 import {loadPublicationCredit,loadProjectCreditSettings} from "@/lib/publication-credit-data";
-import { PageBackLink, pageBackTitleRowClass } from "@/app/components/page-back-link";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ChevronDown, Eye, Globe2, Heart, Link2, LockKeyhole, Pencil, Save, Shield, UserRound, Share2, LibraryBig } from "lucide-react";
+import { ChevronDown, Eye, Globe, Heart, Link2, LockKeyhole, Pencil, Save, Shield, Share2, LibraryBig } from "lucide-react";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { currentPrivacyPublication } from "@/lib/privacy-publication";
@@ -100,39 +100,24 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
   };
 
   const published = Boolean(publicHref);
-  const handleHint = "profile-handle-help";
   const urlPrefix=new URL(siteUrl()).hostname+"/people/";
   const profileProjectList=(projects.data??[]).map(p=>({id:Number(p.id),title:String(p.title)}));
   const manageLinks=linkAvailable.data===true||Array.isArray(ownLinks.data)&&ownLinks.data.length>0;
   const manageWorks=workAvailable.data===true||Array.isArray(ownPublications.data)&&ownPublications.data.length>0||!totalsResult.error&&decodeContributionTotals(totalsResult.data);
   const initialPanel = ["image","language"].includes(query.error??"")?"details":["website","bookstore"].includes(query.error??"")?"websites":["tradition","projects"].includes(query.error??"")?"visibility":query.error==="privacy"?"privacy":"identity";
   return <main className="mx-auto grid w-full max-w-6xl min-w-0 flex-1 content-start gap-3 px-3 py-4 sm:px-6 sm:py-6">
-    <header className="grid gap-1 border-b border-border-subtle pb-2">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex min-w-0 flex-wrap items-center gap-2.5">
-          <div className={pageBackTitleRowClass}>
-            <PageBackLink href="/profile/view" label="Back to Profile" />
-            <h1 className="text-2xl font-semibold">Profile</h1>
-          </div>
-          {snapshot && <span className={infoPillClass}>
-            {published ? <Globe2 aria-hidden="true" className="size-3.5" /> : <LockKeyhole aria-hidden="true" className="size-3.5" />}
-            {published ? "Public" : "Not published"}
-          </span>}
-        </div>
-        {snapshot && publicHref && <Link className={actionButtonClass("quiet",true)} href={publicHref} prefetch={false} aria-label="View public profile" title="View public profile"><Eye className="size-5" aria-hidden="true" /></Link>}
-      </div>
-      <p className="max-w-prose text-sm text-fg-secondary">Edit your public profile. Account details and private project contents stay private.</p>
-    </header>
+    <PageHeader title="Profile" back={{href:"/profile/view",label:"Back to Profile"}}
+      status={snapshot&&<span className={infoPillClass}>{published?<Globe aria-hidden="true" className="size-3.5"/>:<LockKeyhole aria-hidden="true" className="size-3.5"/>}{published?"Public":"Private"}</span>}
+      actions={snapshot&&publicHref&&<Link className={actionButtonClass("quiet",true)} href={publicHref} prefetch={false} aria-label="View public profile" title="View public profile"><Eye className="size-5" aria-hidden="true"/></Link>}/>
     {query.projectCreditSaved==="1"&&<RedirectSuccessToast message="Project Credit saved." parameter="projectCreditSaved"/>}
     {query.creditSaved==="1"&&<RedirectSuccessToast message="Publication credit saved." parameter="creditSaved"/>}
     {query.collaborationSaved==="1"&&<RedirectSuccessToast message="Name saved." parameter="collaborationSaved"/>}
     {query.saved==="1" && <RedirectSuccessToast message="Profile saved." parameter="saved"/>}
     {query.unpublished==="1" && <RedirectSuccessToast message="Profile unpublished." parameter="unpublished"/>}
     {query.error && errors[query.error] && <StatusNotice tone="error">{errors[query.error]}</StatusNotice>}
-    {!snapshot||!username ? <StatusNotice tone="warning">Your saved profile could not be loaded. Reload this page before editing; no changes were made.</StatusNotice> :
+    {!snapshot||!username ? <StatusNotice tone="warning" retry>Your saved profile could not be loaded. Nothing was changed.</StatusNotice> :
       <ProfileForm projectBioAvailable={!!bioVisibility?.enabled} key={snapshot.revision} action={saveProfileDraft} unpublishAction={unpublishProfile} initial={{...d,avatar_style:d.show_avatar_public&&d.show_avatar_project?d.avatar_style??defaultAvatar:defaultAvatar,show_avatar_public:true,show_avatar_project:true,show_photo_public:false}} revision={snapshot.revision} projects={profileProjectList} identity={
           <section aria-label="Profile identity" className="grid min-w-0 gap-3 rounded-2xl bg-md-surface-container p-3 sm:p-4">
-            <h2 className="flex items-center gap-2 text-sm font-semibold"><UserRound aria-hidden="true" className="size-4"/> Profile identity</h2>
             <div className="grid min-w-0 grid-cols-[5.5rem_minmax(0,1fr)] items-start gap-3 sm:grid-cols-[6.5rem_minmax(0,1fr)]">
               <PresetAvatarPicker initial={parseAvatarSelection(draftResult.data?.avatar_style)} customAvailable={!customCapability.error&&customCapability.data===true} expandedAvailable={!expandedCapability.error&&expandedCapability.data===true} slotsAvailable={!slotsCapability.error&&slotsCapability.data===true} studioAvailable={!studioCapability.error&&studioCapability.data===true} redesignAvailable={!redesignCapability.error&&redesignCapability.data===true} publiclyVisible={draftResult.data?.show_avatar_public===true} projectVisible={draftResult.data?.show_avatar_project===true} revision={snapshot.revision}/>
               <div className="grid min-w-0 gap-2">
@@ -144,13 +129,12 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
               <label className={label}>Username
                 <span className="flex min-h-12 min-w-0 items-center rounded-lg border border-border-control bg-surface px-3 focus-within:ring-2 focus-within:ring-focus-ring">
                   <span aria-hidden="true" className="shrink-0 text-xs font-normal text-fg-secondary">{urlPrefix}</span>
-                  <input name="handle" form="profile-editor" aria-label="Username" aria-describedby={handleHint+" profile-username-eligibility"} className="min-w-0 flex-1 border-0 bg-transparent py-2 text-base text-fg-primary outline-none" defaultValue={d.handle??""} readOnly={!username.canChange} maxLength={30} placeholder="username" autoCapitalize="none"/>
+                  <input name="handle" form="profile-editor" aria-label="Username" aria-describedby="profile-username-eligibility" className="min-w-0 flex-1 border-0 bg-transparent py-2 text-base text-fg-primary outline-none" defaultValue={d.handle??""} readOnly={!username.canChange} maxLength={30} placeholder="username" autoCapitalize="none"/>
                 </span>
-                <span id={handleHint} className="text-xs font-normal text-fg-secondary-elevated">Your profile address: {urlPrefix}{d.handle??"username"}</span>
                 <span id="profile-username-eligibility" className="text-xs text-fg-secondary-elevated">{usernameExplanation(username)}</span>
               </label>
               {!identity.error&&identity.data&&Number.isSafeInteger(identity.data.collaboration_revision)&&<CollaborationName name={identity.data.collaboration_name} revision={String(identity.data.collaboration_revision)}/>}
-              {identity.error&&<StatusNotice tone="warning">Your collaboration name could not be loaded.</StatusNotice>}
+              {identity.error&&<StatusNotice tone="warning" retry>Your collaboration name could not be loaded.</StatusNotice>}
               {(credit||projectCredits)&&<Link href="/profile/credits" className="flex min-h-11 items-center justify-between gap-2 border-t border-border-subtle pt-2 text-sm font-medium text-md-primary focus-visible:outline-2 focus-visible:outline-focus-ring">Manage credits <ChevronDown aria-hidden="true" className="size-4 -rotate-90 rtl:rotate-90"/></Link>}
           </section>}>
           <div data-profile-editor-sections className="grid min-w-0 divide-y divide-border-subtle rounded-xl border border-border-subtle bg-md-surface-container">
@@ -160,16 +144,16 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
             {privacy&&<input type="hidden" name="profile_privacy_version" value={privacy.version}/>}
             <ProfileVisibilityControl published={d.published} discoverable={d.search_discoverable??false} canDiscover={hasDiscovery}/>
             {bioVisibility&&<input type="hidden" name="public_bio_present" value="1"/>}
-            {bioVisibility&&!sectionVisibility&&<div className="grid gap-1"><ProfileVisibilitySwitch name="show_bio_public" label="Show bio on my public profile" checked={bioVisibility.publicVisible}/><p className="text-xs text-fg-secondary">This only applies if your profile is published.</p></div>}
+            {bioVisibility&&!sectionVisibility&&<div className="grid gap-1"><Switch name="show_bio_public" label="Show bio on my public profile" defaultChecked={bioVisibility.publicVisible}/><p className="text-xs text-fg-secondary">This only applies if your profile is published.</p></div>}
             {sectionVisibility&&<fieldset className="mt-2 grid min-w-0 gap-0.5 border-t border-border-subtle pt-2">
               <legend className="text-xs font-semibold text-fg-secondary">Public profile details</legend>
               <p className="text-xs text-fg-secondary">Choose which details appear publicly. Relationship counts show totals, not individual identities.</p>
               <input type="hidden" name="profile_section_visibility_present" value="1"/>
-              {sectionVisibility.show_photo_public&&<input type="hidden" name="show_photo_public" value="1"/>}{profileSectionVisibilityFields.filter(([key])=>key!=="show_photo_public").map(([key,title])=><ProfileVisibilitySwitch key={key} name={key} label={key==="show_bio_public"?"Show bio on my public profile":title} checked={sectionVisibility[key]} grouped/>)}
+              {sectionVisibility.show_photo_public&&<input type="hidden" name="show_photo_public" value="1"/>}{profileSectionVisibilityFields.filter(([key])=>key!=="show_photo_public").map(([key,title])=><Switch key={key} name={key} label={key==="show_bio_public"?"Show bio on my public profile":title} defaultChecked={sectionVisibility[key]} grouped/>)}
             </fieldset>}
             {bioVisibility&&(bioVisibility.enabled||bioVisibility.visible)&&<div className="mt-2 grid gap-1 border-t border-border-subtle pt-2">
               <input type="hidden" name="project_bio_present" value="1"/>
-              <ProfileVisibilitySwitch name="show_bio_project" label="Show my bio to project collaborators" checked={bioVisibility.visible}/>
+              <Switch name="show_bio_project" label="Show my bio to project collaborators" defaultChecked={bioVisibility.visible}/>
               <p className="text-xs text-fg-secondary">Shared only with current members of projects you belong to, even when your public profile is private. Change or withdraw this choice at any time. Saving applies it.</p>
               {!bioVisibility.enabled&&<p className="text-xs text-fg-secondary">Sharing is paused; you can still withdraw your saved choice.</p>}
             </div>}
@@ -189,7 +173,7 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
               <label className={label}>Author website<input name="author_url" type="url" placeholder="https://" className={field} defaultValue={d.author_url} maxLength={300}/></label>
               <label className={label}>Organization name<input name="organization_name" className={field} defaultValue={d.organization_name} maxLength={120}/></label>
               <label className={label}>Organization website<input name="organization_url" type="url" placeholder="https://" className={field} defaultValue={d.organization_url} maxLength={300}/></label>
-              {bookstoreAvailable&&<><input type="hidden" name="bookstore_visibility_present" value="1"/><label className={label}>Bookstore<input name="bookstore_url" type="url" placeholder="https://" className={field} defaultValue={d.bookstore_url??""} maxLength={300}/></label><ProfileVisibilitySwitch name="show_bookstore_public" label="Show bookstore on my public profile" checked={d.show_bookstore_public===true} grouped/></>}
+              {bookstoreAvailable&&<><input type="hidden" name="bookstore_visibility_present" value="1"/><label className={label}>Bookstore<input name="bookstore_url" type="url" placeholder="https://" className={field} defaultValue={d.bookstore_url??""} maxLength={300}/></label><Switch name="show_bookstore_public" label="Show bookstore on my public profile" defaultChecked={d.show_bookstore_public===true} grouped/></>}
             </div>
           </details>
           <details name="profile-panel" open={initialPanel==="visibility"} className={`${section} group`}>

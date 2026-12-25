@@ -64,7 +64,7 @@ export function TranslationEditAffordance({children,label,onEdit,triggerRef}:{ch
     </div>
     <button ref={triggerRef} type="button" data-translation-edit-trigger aria-label={label} title={label}
       className="inline-flex size-11 items-center justify-center rounded-full text-fg-secondary-elevated hover:bg-surface-elevated focus-visible:outline-2 focus-visible:outline-focus-ring"
-      onClick={()=>{setMenu(false);onEdit();}}><Pencil aria-hidden="true" className="size-4" strokeWidth={1.5}/></button>
+      onClick={()=>{setMenu(false);onEdit();}}><Pencil aria-hidden="true" className="size-4"/></button>
     {menu&&<div role="group" aria-label="Translation actions" data-verse-action className="absolute end-0 top-0 z-20 flex items-center gap-1 rounded-xl border border-border-subtle bg-md-dialog p-1 shadow-lg">
       <button type="button" className="inline-flex min-h-11 items-center gap-1 rounded-lg px-3 text-sm font-medium text-md-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"
         onClick={()=>{setMenu(false);clearClick();onEdit();}}><Pencil aria-hidden="true" className="size-4"/>Edit</button>

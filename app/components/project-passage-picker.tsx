@@ -66,8 +66,8 @@ export function ProjectPassagePicker({ projects }: { projects: ReaderProject[] }
       aria-expanded={open} title={label}
       className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1 rounded-full px-1.5 hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
       onClick={() => setOpen(current => !current)}>
-      <FolderOpen className="size-5 shrink-0" aria-hidden="true" strokeWidth={1.5} />
-      <ChevronDown className="size-3 shrink-0" aria-hidden="true" strokeWidth={1.5} />
+      <FolderOpen className="size-5 shrink-0" aria-hidden="true" />
+      <ChevronDown className="size-3 shrink-0" aria-hidden="true" />
     </button>
     {open && <div ref={panel} id={id} role="dialog" aria-labelledby={`${id}-label`}
       className="dx-scroll absolute end-0 top-full z-40 mt-2 grid max-h-[min(65dvh,24rem)] w-[min(18rem,calc(100vw-2rem))] gap-1 overflow-auto overscroll-contain rounded-2xl bg-md-dialog ring-1 ring-border-subtle p-2 shadow-xl">
@@ -79,7 +79,7 @@ export function ProjectPassagePicker({ projects }: { projects: ReaderProject[] }
             <GuardedWorkspaceLink
               href={current ? projectPassageHref(item.slug, current.book, current.chapter, current.verse) : projectPassageHref(item.slug, "genesis", 1)}
               aria-current={item.slug === projectSlug ? "page" : undefined} className={`${choice} flex-1`} onNavigate={() => setOpen(false)}>
-              <FolderOpen className="size-4 shrink-0" aria-hidden="true" strokeWidth={1.5} />
+              <FolderOpen className="size-4 shrink-0" aria-hidden="true" />
               <span className="min-w-0 flex-1 wrap-anywhere">{item.title}</span>
               {item.slug === projectSlug && <Check className="size-4 shrink-0" aria-hidden="true" />}
             </GuardedWorkspaceLink>
@@ -94,10 +94,10 @@ export function ProjectPassagePicker({ projects }: { projects: ReaderProject[] }
       })}
       <div className="grid gap-1 border-t border-border-subtle pt-1">
         <GuardedWorkspaceLink href={projectCreationHref(current)} className={choice} onNavigate={() => setOpen(false)}>
-          <FolderPlus className="size-4 shrink-0" aria-hidden="true" strokeWidth={1.5} /> Create project
+          <FolderPlus className="size-4 shrink-0" aria-hidden="true" /> Create project
         </GuardedWorkspaceLink>
         <GuardedWorkspaceLink href="/projects" className={choice} onNavigate={() => setOpen(false)}>
-          <LayoutList className="size-4 shrink-0" aria-hidden="true" strokeWidth={1.5} /> All projects
+          <LayoutList className="size-4 shrink-0" aria-hidden="true" /> All projects
         </GuardedWorkspaceLink>
       </div>
     </div>}
