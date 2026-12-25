@@ -355,11 +355,14 @@ if(process.argv.includes("--project-resume")){
   await c.addCookies([{name:"sb-127-auth-token",value:session(jewish),url:base}]);
   const p=await c.newPage();p.setDefaultTimeout(15000);
   const setProbe=async(selector,kind)=>p.evaluate(({selector,kind})=>{
-   window.__probe={start:null,feedback:null,geometry:null};
+   window.__probe={start:null,feedback:null,geometry:null,spinner:null,globalPill:false};
    const target=document.querySelector(selector);if(!target)throw Error("missing target "+selector);
    const measure=()=>{
     const el=document.querySelector(selector);if(!el||window.__probe.start===null)return;
-    const visible=kind==="route"?document.querySelector('[data-dx-route-feedback] [role=status]')?.textContent?.includes('Opening page…'):[...document.querySelectorAll('[role="group"][aria-busy="true"]')].find(x=>x.getAttribute("aria-label")==="Notification filters");
+    const globalPill=document.querySelector('[data-dx-route-feedback] [role=status]')?.textContent?.includes('Opening page…');
+    if(globalPill)window.__probe.globalPill=true;
+    if(el.querySelector("[data-dx-inline-route-feedback]")&&window.__probe.spinner===null)window.__probe.spinner=performance.now()-window.__probe.start;
+    const visible=kind==="route"?el.getAttribute("aria-busy")==="true":[...document.querySelectorAll('[role="group"][aria-busy="true"]')].find(x=>x.getAttribute("aria-label")==="Notification filters");
     if(visible&&window.__probe.feedback===null){
       window.__probe.feedback=performance.now()-window.__probe.start;
       window.__probe.geometry=document.querySelector('main > p')?.getBoundingClientRect().y??null;
@@ -377,15 +380,26 @@ if(process.argv.includes("--project-resume")){
   await setProbe(tabSelector,"route");const start=Date.now();
   if(mobile)await tab.tap();else{await tab.focus();await tab.press("Enter");}
   if(delay){
-   await p.locator("[data-dx-route-feedback]").getByText("Opening page…",{exact:true}).waitFor();assert.equal(await tab.getAttribute("aria-busy"),"true");assert.equal(await tab.getAttribute("aria-disabled"),"true");
+   await tab.locator("[data-dx-inline-route-feedback]").waitFor();assert.equal(await tab.getAttribute("aria-busy"),"true");assert.equal(await tab.getAttribute("aria-disabled"),"true");
    assert.equal(await p.locator(".route-pending-indicator").count(),0);
    const old=nav.getByRole("link",{name:"People",exact:true});assert.equal(await old.getAttribute("aria-current"),"page");
    assert.notEqual(await tab.getAttribute("aria-current"),"page");
   }
   await p.waitForURL(u=>u.searchParams.get("tab")==="settings");await nav.getByRole("link",{name:"Settings",exact:true}).waitFor();await p.locator("[data-dx-route-feedback]").getByText("Opening page…",{exact:true}).waitFor({state:"hidden"});
   const routeProbe=await p.evaluate(()=>window.__probe);
-  results.push({kind:"Project tab",feedbackMs:routeProbe.feedback,completionMs:Date.now()-start});if(delay){assert(routeProbe.feedback!==null&&routeProbe.feedback<=100,"Delayed project tab feedback exceeds 100ms");assert(Date.now()-start>=1800,"Delay fixture did not exercise a slow route");}
+  results.push({kind:"Project tab",feedbackMs:routeProbe.feedback,spinnerMs:routeProbe.spinner,completionMs:Date.now()-start});assert(!routeProbe.globalPill,"same-page tab never shows global page pill");if(delay){assert(routeProbe.feedback!==null&&routeProbe.feedback<=100,"Delayed project tab feedback exceeds 100ms");assert(routeProbe.spinner!==null&&routeProbe.spinner>=275,"spinner flashed before delay");assert(Date.now()-start>=1800,"Delay fixture did not exercise a slow route");}else if(routeProbe.spinner!==null)assert(routeProbe.spinner>=275);
   await p.unroute("**/projects/search-fixture?tab=settings*");
+  await p.goto(base+"/review?project=search-fixture");
+  const modes=p.getByRole("navigation",{name:"Review filters"}),mention=modes.getByRole("link",{name:/Mentions/});await mention.waitFor();
+  const href=await mention.getAttribute("href"),modeSelector='nav[aria-label="Review filters"] a[href="'+href+'"]';
+  await p.route("**"+href+"*",async r=>{if(delay)await sleep(delay);await r.continue();});
+  await setProbe(modeSelector,"route");const startMode=Date.now();
+  if(mobile)await mention.tap();else{await mention.focus();await mention.press("Enter");}
+  if(delay){await mention.locator("[data-dx-inline-route-feedback]").waitFor();assert.equal(await mention.getAttribute("aria-busy"),"true");assert.notEqual(await mention.getAttribute("aria-current"),"page");}
+  await p.waitForURL(u=>u.pathname==="/review"&&u.searchParams.has("mode"));await modes.getByRole("link",{name:/Mentions/}).waitFor();await p.waitForFunction(()=>document.querySelector('nav[aria-label="Review filters"] a[aria-current="page"]')?.textContent?.includes("Mentions"));
+  await mention.locator("[data-dx-inline-route-feedback]").waitFor({state:"hidden"});
+  const modeProbe=await p.evaluate(()=>window.__probe);assert(!modeProbe.globalPill,"Review segmented filter never shows global page pill");if(delay){assert(modeProbe.feedback!==null&&modeProbe.feedback<=100);assert(modeProbe.spinner!==null&&modeProbe.spinner>=275);}else if(modeProbe.spinner!==null)assert(modeProbe.spinner>=275);
+  results.push({kind:"Review segment",feedbackMs:modeProbe.feedback,spinnerMs:modeProbe.spinner,completionMs:Date.now()-startMode});await p.unroute("**"+href+"*");
   await p.goto(base+"/review?project=search-fixture");
   const sw=p.getByRole("switch",{name:"Show resolved",exact:true});
   await sw.waitFor();assert.equal(await sw.getAttribute("aria-checked"),"false");
@@ -449,7 +463,7 @@ if(process.argv.includes("--project-resume")){
 }else if(focusFixture){
  for(const width of [390,768,1280]){
   const c=await browser.newContext({viewport:{width,height:860},isMobile:width<768,hasTouch:width<768,colorScheme:width===768?"dark":"light"});await c.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort());await c.addCookies([{name:"sb-127-auth-token",value:session(jewish),url:base}]);const p=await c.newPage();p.setDefaultTimeout(15000);
-  await p.goto(base+"/projects/search-fixture?tab=people");await p.getByRole("navigation",{name:"Project details sections"}).waitFor();const tab=p.getByRole("navigation",{name:"Project details sections"}).getByRole("link",{name:"Settings",exact:true});await p.route("**/projects/search-fixture?tab=settings*",async r=>{await sleep(1400);await r.continue();});await tab.click();await p.locator("[data-dx-route-feedback]").getByText("Opening page…",{exact:true}).waitFor({timeout:2500});await p.waitForURL(u=>u.searchParams.get("tab")==="settings");await p.unroute("**/projects/search-fixture?tab=settings*");
+  await p.goto(base+"/projects/search-fixture?tab=people");await p.getByRole("navigation",{name:"Project details sections"}).waitFor();const tab=p.getByRole("navigation",{name:"Project details sections"}).getByRole("link",{name:"Settings",exact:true});await p.route("**/projects/search-fixture?tab=settings*",async r=>{await sleep(1400);await r.continue();});await tab.click();await tab.locator("[data-dx-inline-route-feedback]").waitFor({timeout:2500});await p.waitForURL(u=>u.searchParams.get("tab")==="settings");await p.unroute("**/projects/search-fixture?tab=settings*");
   if(width>=1280){const frame=await p.locator(".dx-site-header-frame").boundingBox(),parent=await p.locator(".dx-site-header-frame").evaluate(e=>e.parentElement.getBoundingClientRect().width);assert(frame&&Math.abs(frame.width-parent)<=2);}
   const trigger=p.getByRole("button",{name:"Project menu, current: Search fixture",exact:true}).filter({visible:true});await trigger.click();const picker=p.getByRole("dialog",{name:"Projects",exact:true});await picker.getByRole("heading",{name:"Current project"}).waitFor();await picker.getByRole("heading",{name:"Switch project"}).waitFor();assert.equal(await picker.locator("[data-current-project=search-fixture] [aria-current=true]").count(),1);assert.equal(await picker.getByRole("link",{name:"Search fixture",exact:true}).count(),0);await picker.getByRole("link",{name:"Project manager",exact:true}).waitFor();await p.keyboard.press("Escape");
   await p.goto(base+"/browse");await p.getByRole("heading",{name:"Christianity",exact:true}).waitFor();assert.equal(await p.getByRole("navigation",{name:"Filter by religion"}).count(),0);
