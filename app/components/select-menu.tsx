@@ -2,7 +2,7 @@
 
 import { Check, ChevronDown } from "lucide-react";
 import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
-import { createPortal } from "react-dom";
+import { createPortal, useFormStatus } from "react-dom";
 
 type Option<T extends string> = {value:T;label:string};
 const base="flex min-h-11 min-w-0 max-w-full items-center gap-1.5 text-start text-sm text-fg-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring disabled:opacity-50";
@@ -27,7 +27,8 @@ export function SelectMenu<T extends string>({label,descriptionId,value,options,
   function close(){setOpen(false);search.current={text:"",last:0};}
   function choose(index:number){
     const item=options[index];
-    if(item){
+    // A form that starts saving disables the control while its list may still be open.
+    if(item&&!disabled&&!trigger.current?.matches(":disabled")){
       onChange(item.value);
       // Notify form-level live previews after React has updated the native
       // form control, including conditional dependent fields.
@@ -124,7 +125,7 @@ export function SelectMenu<T extends string>({label,descriptionId,value,options,
       {placeholder&&<option value="" disabled>{placeholder}</option>}
       {options.map(o=><option key={o.value} value={o.value}>{o.label}</option>)}
     </select>
-    {open&&portal&&createPortal(<div id={`${id}-list`} ref={menu} popover="manual" role="listbox" aria-label={label}
+    {open&&!disabled&&portal&&createPortal(<div id={`${id}-list`} ref={menu} popover="manual" role="listbox" aria-label={label}
       className="fixed inset-auto z-[70] m-0 overflow-y-auto overscroll-contain rounded-xl border border-border-subtle bg-md-dialog p-1 text-fg-primary shadow-xl">
       {options.map((option,index)=><div role="option" id={optionId(index)} key={option.value} aria-selected={option.value===value}
         data-value={option.value} data-active={index===current} className="flex min-h-11 cursor-pointer items-center gap-2 rounded-lg px-2.5 py-1.5 text-start text-sm data-[active=true]:bg-md-surface-high aria-selected:bg-md-secondary-container aria-selected:text-md-on-secondary-container"
@@ -136,8 +137,8 @@ export function SelectMenu<T extends string>({label,descriptionId,value,options,
   </div>;
 }
 
-/** Form-owned selection with the named native control for submission. */
-export function FormSelectMenu<T extends string>({initial,...props}:Omit<Parameters<typeof SelectMenu<T>>[0],"value"|"onChange">&{initial:T}){
- const [value,setValue]=useState(initial);
- return <SelectMenu {...props} value={props.options.some(option=>option.value===value)?value:(props.options[0]?.value??initial)} onChange={setValue}/>;
+/** Form-owned selection with the named native control for submission. Locked while its form saves. */
+export function FormSelectMenu<T extends string>({initial,onChange,disabled=false,...props}:Omit<Parameters<typeof SelectMenu<T>>[0],"value"|"onChange">&{initial:T;onChange?:(value:T)=>void}){
+ const [value,setValue]=useState(initial),{pending}=useFormStatus();
+ return <SelectMenu {...props} disabled={disabled||pending} value={props.options.some(option=>option.value===value)?value:(props.options[0]?.value??initial)} onChange={next=>{setValue(next);onChange?.(next);}}/>;
 }

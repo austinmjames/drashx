@@ -1,3 +1,4 @@
+import { SaveSelect } from "../app/components/save-select";
 import { FormLock } from "../app/components/form-lock";
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
@@ -20,6 +21,8 @@ assert.match(renderToStaticMarkup(<StatusLine>Saved.</StatusLine>), /role="statu
 
 assert.match(renderToStaticMarkup(<FormLock pending><input /></FormLock>), /^<fieldset[^>]*disabled=""/u, "fields freeze while a save runs");
 assert.ok(!/disabled|aria-busy/u.test(renderToStaticMarkup(<FormLock><input /></FormLock>)));
+const choice = renderToStaticMarkup(<SaveSelect label="Style" name="style" initial="a" options={[{ value: "a", label: "A" }]} saveLabel="Save style" pendingLabel="Saving style…" />);
+assert.match(choice, /<button(?=[^>]*aria-label="Save style")(?=[^>]*aria-disabled="true")(?![^>]* disabled="")/u, "an unchanged choice cannot be saved, and its button keeps focus (#616)");
 // Forms whose text would be lost if it could be typed during a save (#614, #615).
 for (const file of ["projects/[slug]/tools/document-list", "register/registration-form", "projects/[slug]/timelines/timeline-editor", "projects/[slug]/maps/map-editor", "projects/[slug]/translation-family-settings", "components/project-community-controls", "profile/profile-form", "profile/collaboration-name", "profile/publication-credit", "profile/credits/credit-manager", "projects/new/page", "account/details/page"])
   assert.match(readFileSync(`app/${file}.tsx`, "utf8"), /<FormLock[ >]/u, `${file} freezes its fields while it saves`);

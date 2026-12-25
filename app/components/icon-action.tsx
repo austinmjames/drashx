@@ -18,18 +18,20 @@ type IconActionProps = Omit<ComponentPropsWithRef<"button">, "children" | "class
   /** For a search that may be refined while it runs. */
   keepEnabled?: boolean;
   variant?: ActionVariant;
+  /** Nothing to do yet, such as an unchanged choice. Looks and acts disabled but keeps keyboard focus. */
+  idle?: boolean;
 };
 
 /** The main action of a form or panel as a round icon button: a check saves, an arrow sends (#332).
  * Only for these familiar actions. Publish, delete, access, payment and sign-in keep their words. */
-export function IconAction({ action, label, pending = false, pendingLabel = "Saving…", keepEnabled = false, variant = "primary", type = "submit", onClick, ...button }: IconActionProps) {
+export function IconAction({ action, label, pending = false, pendingLabel = "Saving…", keepEnabled = false, variant = "primary", idle = false, type = "submit", onClick, ...button }: IconActionProps) {
   const form = useFormStatus();
   const busy = pending || (type === "submit" && form.pending);
   const Icon = busy ? LoaderCircle : icons[action];
   const held = busy && !keepEnabled;
   // While it works the button ignores presses but is not `disabled`, which would drop keyboard focus.
   return <>
-    <button {...button} type={type} onClick={event => { if (held) event.preventDefault(); else onClick?.(event); }} aria-disabled={held || undefined} aria-busy={busy || undefined} aria-label={held ? pendingLabel : label} title={label} data-icon-action={action} className={`${actionButtonClass(variant, true)} aria-disabled:cursor-wait aria-disabled:opacity-70`}>
+    <button {...button} type={type} onClick={event => { if (held || idle) event.preventDefault(); else onClick?.(event); }} aria-disabled={held || idle || undefined} aria-busy={busy || undefined} aria-label={held ? pendingLabel : label} title={label} data-icon-action={action} className={`${actionButtonClass(variant, true)} ${held ? "cursor-wait opacity-70" : idle ? "cursor-default opacity-50" : ""}`}>
       <Icon aria-hidden="true" className={`size-5 shrink-0 ${busy ? "motion-safe:animate-spin" : action === "send" ? "rtl:rotate-180" : ""}`} />
     </button>
     <span role="status" className="sr-only">{busy ? pendingLabel : ""}</span>

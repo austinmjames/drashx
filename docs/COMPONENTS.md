@@ -59,7 +59,7 @@ Check for dynamic use before deleting.
 - `app/components/project-passage-picker.tsx`
 - `app/components/writing-goal.tsx`
 
-## Every shared component (129)
+## Every shared component (130)
 
 "Used by" counts files that import it directly. Routes include indirect use.
 
@@ -96,7 +96,7 @@ Check for dynamic use before deleting.
 | `home-book-covers.tsx` | `HomeBookCovers` | 0 | none |
 | `home-book-preview.tsx` | `HomeBookPreview` | 0 | none |
 | `home-manual-gallery.tsx` | `HomeManualGallery` | 0 | none |
-| `icon-action.tsx` | `IconAction` | 19 | `/messages/[id]`, `/messages/new`, `/profile` and 12 more |
+| `icon-action.tsx` | `IconAction` | 18 | `/messages/[id]`, `/messages/new`, `/profile` and 12 more |
 | `identity-card-provider.tsx` | `useIdentityCard`, `IdentityCardTrigger`, `IdentityMentionText`, `IdentityCardProvider` | 13 | every page |
 | `information-page-heading.tsx` | `InformationPageHeading`, `informationLinkClass` | 8 | `/browse/verse-of-the-day`, `/browse/verse-of-the-day/[date]`, `/changelog` and 5 more |
 | `invite-credit-fields.tsx` | `InviteCreditFields` | 2 | `/invite/[token]`, `/join`, `/projects` |
@@ -162,13 +162,14 @@ Check for dynamic use before deleting.
 | `retry-button.tsx` | `RetryButton` | 1 | every page |
 | `review-count-badge.tsx` | `ReviewCountBadge` | 2 | every page |
 | `route-feedback.tsx` | `RouteFeedbackProvider`, `useRouteFeedback` | 4 | every page |
+| `save-select.tsx` | `SaveSelect` | 2 | `/projects/[slug]` |
 | `scripture-search-dialog.tsx` | `ScriptureSearchDialog` | 1 | every page |
 | `search-field.tsx` | `searchPillClass`, `SearchField` | 16 | every page |
 | `section-display-registration.tsx` | `SectionDisplayRegistration` | 2 | `/projects/[slug]/sections/[work]/[[...segments]]`, `/read/sections/[work]/[[...segments]]` |
 | `section-export-button.tsx` | `SectionExportButton` | 2 | `/projects/[slug]/export`, `/projects/[slug]/sections/[work]/[[...segments]]` |
 | `segment-class.ts` | `segmentTrackClass`, `segmentClass`, `segmentStackedClass` | 12 | every page |
 | `segmented.tsx` | `Segmented` | 1 | every page |
-| `select-menu.tsx` | `SelectMenu`, `FormSelectMenu` | 32 | every page |
+| `select-menu.tsx` | `SelectMenu`, `FormSelectMenu` | 31 | every page |
 | `semantic-icons.ts` | `semanticIcons`, `projectDestinationIcons` | 14 | every page |
 | `site-footer.tsx` | `SiteFooter` | 1 | every page |
 | `site-header-frame.tsx` | `SiteHeaderFrame` | 1 | every page |

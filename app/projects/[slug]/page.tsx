@@ -1,4 +1,4 @@
-import { IconAction } from "@/app/components/icon-action";
+import { SaveSelect } from "@/app/components/save-select";
 import { segmentClass, segmentTrackClass } from "@/app/components/segment-class";
 import { pageTitleClass } from "@/app/components/page-header";
 import {RemoveMember} from "./remove-member";
@@ -35,7 +35,6 @@ import { PendingRouteLink } from "@/app/components/pending-route-link";
 import { ProjectBadge } from "@/app/components/project-badge";
 import { currentReaderProjectDirectory } from "@/lib/reader-projects";
 import { ProjectBadgeSettings } from "./project-badge-settings";
-import { FormSelectMenu } from "@/app/components/select-menu";
 import { PageBackLink } from "@/app/components/page-back-link";
 import { readProjectTranslationSettings } from "@/lib/project-translation-base";
 import { TranslationSettings } from "./translation-settings";
@@ -313,9 +312,8 @@ async function ProjectDetail({
               {query.numberingError && <StatusNotice tone="error">{query.numberingError === "forbidden"
                 ? "Only the project owner can change verse numbering." : "Verse numbering could not be saved. Try again."}</StatusNotice>}
               {query.numberingSaved === "1" && <RedirectSuccessToast message="Verse numbering saved." parameter="numberingSaved" />}
-              {isOwner && numbering.available ? <form action={updateProjectVerseNumbering.bind(null, project.slug)} className="flex min-w-0 items-center gap-2">
-                <div className="min-w-0 flex-1"><FormSelectMenu key={numbering.value} label="Verse numbering" descriptionId="numbering-description" name="numbering" fullWidth initial={numbering.value} options={VERSE_NUMBERINGS}/></div>
-                <IconAction action="save" variant="tonal" label="Save verse numbering" pendingLabel="Saving verse numbering…"/>
+              {isOwner && numbering.available ? <form action={updateProjectVerseNumbering.bind(null, project.slug)}>
+                <SaveSelect label="Verse numbering" descriptionId="numbering-description" name="numbering" initial={numbering.value} options={VERSE_NUMBERINGS} saveLabel="Save verse numbering" pendingLabel="Saving verse numbering…"/>
               </form> : <p className="text-sm">{verseNumberingName(numbering.value)}</p>}
             </section> : null}
             {browseTradition?.available&&<section aria-labelledby="project-browse-tradition-title" className="grid content-start gap-2">
@@ -323,9 +321,8 @@ async function ProjectDetail({
               <p id="project-browse-tradition-description" className="text-sm text-fg-secondary">The collection members see first in Browse texts.</p>
               {query.browseTraditionError&&<StatusNotice tone="error">{query.browseTraditionError==="forbidden"?"Only the project owner can change this preference.":"Project religion could not be saved. Try again."}</StatusNotice>}
               {query.browseTraditionSaved==="1"&&<RedirectSuccessToast message="Project religion saved." parameter="browseTraditionSaved"/>}
-              {isOwner?<form action={updateProjectBrowseTradition.bind(null,project.slug)} className="flex min-w-0 items-center gap-2">
-                <div className="min-w-0 flex-1"><FormSelectMenu key={browseTradition.value??"none"} name="tradition" label="Project religion" initial={browseTradition.value??""} options={BROWSE_TRADITION_CHOICES} descriptionId="project-browse-tradition-description" fullWidth/></div>
-                <IconAction action="save" variant="tonal" label="Save project religion" pendingLabel="Saving project religion…"/>
+              {isOwner?<form action={updateProjectBrowseTradition.bind(null,project.slug)}>
+                <SaveSelect name="tradition" label="Project religion" initial={browseTradition.value??""} options={BROWSE_TRADITION_CHOICES} descriptionId="project-browse-tradition-description" saveLabel="Save project religion" pendingLabel="Saving project religion…"/>
               </form>:<p className="text-sm">{BROWSE_TRADITION_CHOICES.find(option=>option.value===(browseTradition.value??""))?.label}</p>}
             </section>}
           </div>

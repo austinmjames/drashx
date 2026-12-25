@@ -7,6 +7,7 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 ### Local candidate, awaiting review
 Branch `claude/search-citations-approvals`, built on #589, which must merge first. Nothing here is applied to the hosted database.
 
+- Project religion, verse numbering and base translation share one list with a check beside it. The check waits for a change, and lists are locked while their form saves. No migration. (#616)
 - Fields freeze while their form saves, so nothing typed late is lost: sources, glossary, style guide, timelines, maps, shared translation names, announcements, credits, profile, new project and registration. A failed save keeps the text and gives focus back. In Approvals only the button that was pressed shows progress. No migration. (#614, #615)
 - Blue is kept for the main action, underlined links and focus. Small text and icon buttons, counts, unread dots and result titles are neutral. Verse numbering, project religion and base translation save with a round check beside the choice. Explanations in Settings, Profile and Projects are cut to what someone needs in order to decide; who can see what is still said. No migration. (#332)
 - Buttons keep their size and name while they work: a small ring covers the words, so nothing moves. A small action reports beside itself in one line, with an outlined red icon only for an error. A page or section that failed says so once, with Try again. Repeated "Saving…" lines are gone where the button already shows it. No migration. (#332)

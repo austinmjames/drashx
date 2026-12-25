@@ -1,4 +1,4 @@
-import { IconAction } from "@/app/components/icon-action";
+import { SaveSelect } from "@/app/components/save-select";
 import {readProjectTranslationFamilies} from "@/lib/project-translation-families-server";
 import {TranslationFamilySettings} from "./translation-family-settings";
 import {readNamedProjectTranslations} from "@/lib/named-project-translations-server";
@@ -6,7 +6,6 @@ import {normalizeNamedTranslation,positiveNamedId,type NamedProjectTranslation,t
 import {NamedTranslationName,type NameSaveResult} from "./named-translation-names";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { FormSelectMenu } from "@/app/components/select-menu";
 import { StatusNotice } from "@/app/components/status-notice";
 import { PROJECT_TRANSLATION_BASES, parseProjectTranslationBase, projectTranslationBaseLabel, type ProjectTranslationSettings } from "@/lib/project-translation-base";
 import { currentUser } from "@/lib/supabase/server";
@@ -54,12 +53,9 @@ export async function TranslationSettings({ slug, settings, owner, result, named
   return <section id="project-translation" className="grid gap-2" aria-labelledby="project-translation-title">
     <h2 id="project-translation-title" className="font-semibold">Project base translation</h2>
     {settings.locked || !owner ? <p className="text-sm">{projectTranslationBaseLabel(settings.edition)}</p> :
-      <form action={chooseTranslation.bind(null, slug)} className="flex min-w-0 items-center gap-2">
-        <div className="min-w-0 flex-1">
-          <FormSelectMenu key={settings.edition} label="Base edition" name="edition" fullWidth initial={settings.edition} descriptionId="project-translation-help"
-            options={PROJECT_TRANSLATION_BASES.map(edition=>({value:edition.key,label:edition.label}))}/>
-        </div>
-        <IconAction action="save" variant="tonal" label="Save base translation" pendingLabel="Saving translation…"/>
+      <form action={chooseTranslation.bind(null, slug)}>
+        <SaveSelect label="Base edition" name="edition" initial={settings.edition} descriptionId="project-translation-help"
+          options={PROJECT_TRANSLATION_BASES.map(edition=>({value:edition.key,label:edition.label}))} saveLabel="Save base translation" pendingLabel="Saving translation…"/>
       </form>}
     <p id="project-translation-help" className="text-sm text-fg-secondary">
       {settings.locked ? "Locked after the first saved edit." : "The project owner can change this until the first saved edit."}
