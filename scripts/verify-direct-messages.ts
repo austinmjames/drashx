@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { decodeConversation, decodeConversations, decodeMessageSettings, messageEntryHref, messageError, personLabel } from "../lib/direct-messages";
+import { draftAfterSend, decodeConversation, decodeConversations, decodeMessageSettings, messageEntryHref, messageError, personLabel } from "../lib/direct-messages";
 import { nonIndexableRoutes } from "../lib/indexing-routes";
 import { projectNavigationGroups } from "../lib/project-navigation";
 const id = "27227200-0000-4000-8000-000000000001", at = "2026-12-24T00:00:00Z";
@@ -19,4 +19,7 @@ assert.equal(messageError("42501"), messageError("23505"), "every refusal reads 
 assert.ok((nonIndexableRoutes as readonly string[]).includes("/messages"));
 const review = projectNavigationGroups({ slug: null, pathname: "/messages", messageAttention: 2 })[0].destinations.find(item => item.id === "review");
 assert.equal(review?.badge, 2); assert.equal(review?.current, true); assert.match(review?.attentionLabel ?? "", /2 unread conversations/);
+assert.equal(draftAfterSend("First", "First"), "");
+assert.equal(draftAfterSend("First and more", "First"), "and more", "text typed while sending stays");
+assert.equal(draftAfterSend("Changed", "First"), "Changed");
 console.log("Private message decoding, entry links, error wording and navigation passed.");
