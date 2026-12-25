@@ -10,7 +10,8 @@ import { SelectMenu } from "@/app/components/select-menu";
 import { commentaryGaps, placementKey, placementLabel, type CommentaryPlacement } from "@/lib/commentary-placement";
 import type { findCommentaryArticles } from "./article-reference-actions";
 import { useCommentaryRefresh } from "./commentary-refresh";
-import { StudioEditor } from "./studio-editor";
+import { StudioEditor, warmStudioEditor } from "./studio-editor";
+import { useWarmOnUse } from "@/app/components/on-demand";
 import { showActionToast } from "@/app/components/action-toast";
 import { consistentOrder } from "@/lib/commentary-order-realtime";
 import { useLiveCommentaryOrder } from "./order-live";
@@ -57,6 +58,7 @@ export function CommentaryOrder({ items, verse, targetReference, canEdit, canAdd
   const signature = original.join(",");
   const ids = local?.base === signature ? local.ids : original;
   const byId = new Map(items.map(item => [item.id, item.content]));
+  useWarmOnUse(warmStudioEditor, canEdit);
   const gaps = commentaryGaps(ids);
   const activeGap = draft ? gaps.findIndex(gap => placementKey(gap) === placementKey(draft)) : -1;
   const needsChoice = Boolean(draft && (positionNeedsChoice || activeGap < 0));
