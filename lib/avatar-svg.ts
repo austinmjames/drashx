@@ -1,5 +1,5 @@
 import art from "@/data/avatar-parts.json";
-import { beardHasMustache, hatCovers, hatCoversEars, type Avatar } from "./avatar";
+import { hatCovers, hatCoversEars, type Avatar } from "./avatar";
 import { clothColors, hairColors, hues, lipColors, skins } from "./site-palette";
 
 /** Draws an avatar from the artwork in `design/avatar-parts.svg`. The parts file is about 100 kB, so pages show the
@@ -31,7 +31,7 @@ const outfitParts: Record<Avatar["outfit"], string> = {
   sweater: "knit-sweater", striped: "striped-sweater", vest: "sweater-vest", turtleneck: "turtleneck", hoodie: "hoodie", cardigan: "cardigan", "shirt-and-tie": "white-shirt-tie", blazer: "blazer-open-shirt", suit: "suit-jacket", denim: "denim-jacket", "utility-jacket": "utility-jacket",
   "zip-jacket": "zip-collar-jacket", "winter-coat": "winter-coat", plain: "modest-top", thobe: "thobe", clerical: "clerical-shirt", tallit: "shirt-with-tallit",
 };
-const beardParts: Record<Exclude<Avatar["beard"], "none">, string> = { shadow: "stubble", goatee: "goatee", circle: "circle-beard", "chin-strap": "chin-strap", trimmed: "trimmed-beard", gruff: "gruff", boxed: "boxed-beard", full: "full-beard", curtain: "amish-beard", bushy: "lumberjack-beard", long: "scholar-long-beard" };
+const beardParts: Record<Exclude<Avatar["beard"], "none">, string> = { shadow: "stubble", goatee: "goatee", "chin-strap": "chin-strap", trimmed: "trimmed-beard", gruff: "gruff", boxed: "boxed-beard", full: "full-beard", bushy: "lumberjack-beard", long: "scholar-long-beard" };
 const mouthParts: Record<Avatar["mouth"], string> = { smile: "smile", gentle: "gentle", grin: "grin", calm: "calm", "big-laugh": "big-laugh", surprised: "surprised", straight: "straight-face", smirk: "cigar-smirk", kiss: "kissy-lips" };
 const glassesParts: Record<Exclude<Avatar["glasses"], "none">, string> = { round: "round-dark", rectangular: "rectangular", browline: "browline", "cat-eye": "cat-eye", aviator: "aviator-shades", sport: "sport-shades", goggles: "snow-goggles" };
 const necklaceParts: Record<Exclude<Avatar["necklace"], "none">, string> = { "silver-star": "star-of-david-silver", "gold-star": "star-of-david-gold", "silver-cross": "cross-silver", "gold-cross": "cross-gold", "silver-crescent": "crescent-silver", "gold-crescent": "crescent-gold" };
@@ -116,7 +116,7 @@ export function avatarSvg(avatar: Avatar, view: AvatarView = "all"): string {
     !earless && part(`ears--${rig}`), head, avatar.blush !== "0" && `<g opacity="${(+avatar.blush / 6 * .85).toFixed(2)}">${part(`blush--${rig}`)}</g>`, marks, age,
     avatar.beard !== "none" && `<linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="0" y1="100" x2="0" y2="122"><stop offset="0" stop-color="#ffffff" stop-opacity="0.1"/><stop offset="1" stop-color="#ffffff"/></linearGradient><mask id="sideburns" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256"><rect width="256" height="256" fill="url(#fade)"/></mask><g mask="url(#sideburns)">${fit("male", `facialhair--male--${beardParts[avatar.beard]}`)}</g>`, eyes, browLift ? `<g transform="translate(0 ${browLift})">${brows}</g>` : brows,
     scaled(part(`nose--${rig}`), 128, male ? 133.5 : 134.4, size(avatar.noseSize, .85, 1.15)), scaled(drawnMouth, 128, male ? 154 : 154.5, size(avatar.mouthSize, .75, 1.2)),
-    avatar.mustache !== "none" && !beardHasMustache(avatar.beard) && fit("male", `mustache--male--${avatar.mustache}`), hairLayer("front"),
+    avatar.mustache !== "none" && fit("male", `mustache--male--${avatar.mustache}`), hairLayer("front"),
     avatar.sidelocks !== "none" && !covered && fit("male", `peyot--male--peyot-${avatar.sidelocks}`),
     avatar.ears !== "none" && !earless && own(["earbuds", "headphones"].includes(avatar.ears) ? "audio" : "earrings", avatar.ears),
     avatar.glasses !== "none" && own("glasses", glassesParts[avatar.glasses]), hatRig && (bare ? `<g transform="translate(0 9)">${layer("front", "hat")}</g>` : layer("front", "hat")), !behind && !worn && prop,

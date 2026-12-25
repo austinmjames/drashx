@@ -15,7 +15,7 @@ export const avatarOptions = {
   hair: ["none", "buzz", "short-crop", "side-part", "quiff", "swept", "tousled", "messy-short", "curly-fade", "curly", "wavy", "messy-medium", "surfer", "pixie", "curtain-bob", "wavy-bob", "messy-bob", "long", "messy-long", "long-waves", "messy-waves", "curly-shoulder", "man-bun", "messy-bun", "puffs", "braid", "chignon", "updo"],
   hairColor: hairs,
   sidelocks: ["none", "slim", "small", "medium", "long"],
-  beard: ["none", "shadow", "goatee", "circle", "chin-strap", "trimmed", "gruff", "boxed", "full", "curtain", "bushy", "long"],
+  beard: ["none", "shadow", "goatee", "chin-strap", "trimmed", "gruff", "boxed", "full", "bushy", "long"],
   mustache: ["none", "classic", "chevron", "walrus", "horseshoe", "parted", "pencil"],
   beardColor: hairs,
   brows: ["natural", "straight", "arched", "soft"],
@@ -75,8 +75,6 @@ export const ownerAvatar = (row: { avatar_look?: unknown } | null | undefined): 
 /** Wraps cover the hair, and some the ears too. */
 export const hatCovers = (hat: Avatar["hat"]) => ["turban", "tichel", "long-tichel", "hijab", "veil"].includes(hat);
 export const hatCoversEars = (hat: Avatar["hat"]) => ["hijab", "veil"].includes(hat);
-/** These beards come with their own mustache. */
-export const beardHasMustache = (beard: Avatar["beard"]) => ["shadow", "circle", "trimmed", "gruff", "boxed", "full", "bushy", "long"].includes(beard);
 
 /** A new look that keeps what the person decides for themselves: skin, face, age, and anything religious. */
 export function shuffleAvatar(current: Avatar, random: () => number = Math.random): Avatar {

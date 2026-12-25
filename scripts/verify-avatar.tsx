@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { GET } from "../app/avatars/[code]/route";
 import { ProfileAvatar } from "../app/components/profile-avatar";
-import { avatarCode, avatarFields, avatarOptions, avatarSrc, beardHasMustache, ownerAvatar, parseAvatar, readAvatarCode, shuffleAvatar, startingAvatar, type Avatar } from "../lib/avatar";
+import { avatarCode, avatarFields, avatarOptions, avatarSrc, ownerAvatar, parseAvatar, readAvatarCode, shuffleAvatar, startingAvatar, type Avatar } from "../lib/avatar";
 import { avatarSvg } from "../lib/avatar-svg";
 
 async function main() {
@@ -29,13 +29,13 @@ async function main() {
   }
   const listed = [...readFileSync("supabase/migrations/20261225190000_avatar_second_colors.sql", "utf8").matchAll(/ constant text\[\]:=array\[([^\]]+)\]/gu)].flatMap(list => list[1].split(",").map(name => name.replaceAll("'", "")));
   assert.deepEqual(listed.sort(), [...avatarFields].sort(), "The database knows the same questions");
-  // Colors do their part everywhere they are offered, and a beard and a bow tie replace what they cover.
+  // Colors do their part everywhere they are offered, a mustache goes with every beard, and a bow tie replaces what it covers.
   const draws = (one: Partial<Avatar>, two: Partial<Avatar>) => avatarSvg({ ...startingAvatar, ...one }) !== avatarSvg({ ...startingAvatar, ...one, ...two });
   for (const outfit of avatarOptions.outfit) { assert(draws({ outfit }, { outfitColor: "red" }), outfit); assert.equal(draws({ outfit }, { outfitSecond: "red" }), outfit !== "clerical", outfit); }
   for (const hat of avatarOptions.hat) for (const color of ["hatColor", "hatSecond"]) assert.equal(draws({ hat }, { [color]: "red" }), !["none", "crown", "tiara"].includes(hat), `${hat} ${color}`);
   for (const glasses of avatarOptions.glasses) for (const color of ["glassesColor", "glassesSecond"]) assert.equal(draws({ glasses }, { [color]: "red" }), glasses !== "none", `${glasses} ${color}`);
   for (const mouth of avatarOptions.mouth) assert(draws({ mouth }, { lipColor: "red" }), mouth);
-  for (const beard of avatarOptions.beard) { assert.equal(draws({ beard }, { beardColor: "white" }), beard !== "none", beard); assert.equal(draws({ beard }, { mustache: "chevron" }), !beardHasMustache(beard), beard); }
+  for (const beard of avatarOptions.beard) { assert.equal(draws({ beard }, { beardColor: "white" }), beard !== "none", beard); assert(draws({ beard }, { mustache: "chevron" }), beard); }
   assert(draws({ sidelocks: "long", hair: "none" }, { hairColor: "white" }) && !draws({ sidelocks: "long" }, { beardColor: "white" }), "Sidelocks are hair");
   assert.doesNotMatch(avatarSvg({ ...startingAvatar, extra: "name-tag" }), /<text/u);
 

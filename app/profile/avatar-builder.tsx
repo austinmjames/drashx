@@ -3,7 +3,7 @@
 import { useMemo } from "react";
 import { LookBuilder, lookName, type LookField, type LookGroup } from "@/app/components/look-builder";
 import { AvatarImage, ProfileAvatar } from "@/app/components/profile-avatar";
-import { avatarOptions, beardHasMustache, hatCovers, hatCoversEars, shuffleAvatar, startingAvatar, type Avatar, type AvatarField } from "@/lib/avatar";
+import { avatarOptions, hatCovers, hatCoversEars, shuffleAvatar, startingAvatar, type Avatar, type AvatarField } from "@/lib/avatar";
 import { avatarDataUrl, type AvatarView } from "@/lib/avatar-svg";
 import { clothColors, hairColors, hues, lipColors, skins, type Hue } from "@/lib/site-palette";
 
@@ -21,7 +21,7 @@ function groups(avatar: Avatar): LookGroup<Avatar>[] {
     { key: "hair", label: "Hair", fields: [...(avatar.hair === "none" && avatar.sidelocks === "none" ? [] : [hairs("hairColor")]), tiles("hair", "Style"), tiles("sidelocks", "Sidelocks")] },
     { key: "eyes", label: "Eyes", fields: [tiles("eyes", "Eyes"), slider("eyeSize", "Size"), tiles("brows", "Eyebrows"), slider("browHeight", "Height")] },
     { key: "mouth", label: "Mouth", fields: [colors("lipColor", "Lip color", value => lipColors[value as keyof typeof lipColors]), tiles("mouth", "Mouth"), slider("mouthSize", "Size")] },
-    { key: "beard", label: "Beard", fields: [...(avatar.beard === "none" && avatar.mustache === "none" ? [] : [hairs("beardColor")]), { ...tiles("beard", "Beard"), name: value => value === "shadow" ? "Five o’clock shadow" : lookName(value) }, ...(beardHasMustache(avatar.beard) ? [] : [tiles("mustache", "Mustache")])] },
+    { key: "beard", label: "Beard", fields: [...(avatar.beard === "none" && avatar.mustache === "none" ? [] : [hairs("beardColor")]), { ...tiles("beard", "Beard"), name: value => value === "shadow" ? "Five o’clock shadow" : lookName(value) }, tiles("mustache", "Mustache")] },
     { key: "hat", label: "Hat", fields: [...(["none", "crown", "tiara"].includes(avatar.hat) ? [] : [cloth("hatColor", "Color"), cloth("hatSecond", "Second color")]), tiles("hat", "Style")] },
     { key: "outfit", label: "Outfit", fields: [cloth("outfitColor", "Color"), ...(avatar.outfit === "clerical" ? [] : [cloth("outfitSecond", "Second color")]), tiles("outfit", "Style")] },
     { key: "glasses", label: "Glasses", fields: [...(avatar.glasses === "none" ? [] : [cloth("glassesColor", "Color"), cloth("glassesSecond", "Second color")]), tiles("glasses", "Style")] },
