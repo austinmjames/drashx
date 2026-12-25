@@ -16,7 +16,7 @@ export const avatarOptions = {
   hairColor: hairs,
   sidelocks: ["none", "slim", "small", "medium", "long"],
   beard: ["none", "shadow", "goatee", "chin-strap", "trimmed", "gruff", "boxed", "full", "bushy", "long"],
-  mustache: ["none", "classic", "chevron", "walrus", "horseshoe", "parted", "pencil"],
+  mustache: ["none", "classic", "chevron", "walrus", "horseshoe", "parted", "pencil", "thick", "thin", "scruffy", "handlebar"],
   beardColor: hairs,
   brows: ["natural", "straight", "arched", "soft"],
   browHeight: steps,
