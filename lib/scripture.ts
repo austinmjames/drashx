@@ -299,6 +299,7 @@ export async function loadChapter(
   chapter: number,
   librarySlugs?: readonly string[],
   projectStandard = false,
+  sourceMode: "native-canonical" | "database" = "native-canonical",
 ): Promise<ReaderChapter | null> {
   if (!Number.isInteger(chapter) || chapter < 1) return null;
   const book = findCatalogBook(bookParam);
@@ -306,16 +307,26 @@ export async function loadChapter(
 
   let source: ReaderChapter["source"] = "files";
   let notice: string | null = null;
-  const lookup = await chapterFromDatabase(book, chapter, projectStandard);
-  const loaded = lookup.status === "loaded" ? lookup : null;
-  let verses = loaded?.verses ?? null;
-  if (verses) {
+  // These 66 committed books are the canonical JPS 1917/WEB base editions.
+  // Their public original/base records are identical to the online catalog.
+  // Keep the base local rather than waiting for an online lookup on every
+  // chapter; bundled alternatives still populate below. Other works and
+  // explicit database-catalog callers retain their existing online lookup.
+  let native: ReaderVerse[] | null = null;
+  if (sourceMode === "native-canonical" && (book.work === "tanakh" || book.work === "nt")) {
+    try { native = chapterFromFile(book, chapter); } catch { /* Missing bundle: use the online catalog. */ }
+  }
+  const lookup = native ? null : await chapterFromDatabase(book, chapter, projectStandard);
+  const loaded = lookup?.status === "loaded" ? lookup : null;
+  let verses = native ?? loaded?.verses ?? null;
+  if (loaded) {
     source = "database";
-  } else {
+  }
+  if (!verses) {
     verses = chapterFromFile(book, chapter);
     if (!verses) return null;
-    if (lookup.status === "unavailable") notice = "Online Scripture is unavailable. Showing the committed text.";
-    else if (lookup.status === "missing") notice = "This chapter is not in the database yet. Showing the committed text.";
+    if (lookup?.status === "unavailable") notice = "Online Scripture is unavailable. Showing the committed text.";
+    else if (lookup?.status === "missing") notice = "This chapter is not in the database yet. Showing the committed text.";
   }
 
   const choices = loaded?.choices ?? [];
