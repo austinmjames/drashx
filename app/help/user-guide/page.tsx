@@ -18,9 +18,9 @@ const sections = [
     icon: BookOpen,
     steps: [
       "Use the single search field at the top. Choose All, Verse, Article, Commentary, Resources, or Users. Try Genesis 1:1 or a phrase from a verse. Articles and commentary are searched in the current project.",
-      "Choose Resources to find people and places, maps, historical events, Strong’s concordance, or the offline library. Try Jerusalem, map Jerusalem, or Fall of Samaria. Exact verse references remain first in All; the Resources filter searches public reference tools, not private project writing. Open Research → Resources to browse the available tools.",
+      "Choose Resources to find people and places, maps, historical events, Strong’s concordance, or the offline library. Try Jerusalem, map Jerusalem, or Fall of Samaria. Exact verse references remain first in All; the Resources filter searches public reference tools, not private project writing. Open Library → Resources to browse the available tools.",
       "The Scripture library includes the Hebrew Bible, New Testament, Book of Mormon and Quran. Books organizes them by religious tradition and collection. Choose Sections (Works by section on larger screens) for reference works organized by section rather than chapter and verse.",
-      "Outside the reader, open Library from navigation, then Books or Resources. Each section has a Back to Library action. The book browser starts with the active project’s preferred religion, or your profile’s religion when the project has no preference. Use Back through the collections to reach All religions and see the other paths. In the reader, select the current book and chapter together to browse. Each path opens the same shared book and keeps your project active. You do not need an account to read.",
+      "Outside the reader, open Library from the navigation, then Books or Resources. Each section has a Back to Library action. The book browser starts with the active project’s preferred religion, or your profile’s religion when the project has no preference. Use Back through the collections to reach All religions and see the other paths. In the reader, select the current book and chapter together to browse. Each path opens the same shared book and keeps your project active. You do not need an account to read.",
     ],
   },
   {
@@ -74,7 +74,7 @@ const sections = [
     title: "Write articles",
     icon: FileText,
     steps: [
-      "Open Articles from the desktop sidebar or More on a phone to manage your project’s articles. From the reader, open the chapter’s Articles panel to work in Project, Book, Chapter, or Parshah sections where applicable.",
+      "Open Articles from the desktop sidebar or the bottom navigation on a phone to manage your project’s articles. From the reader, open the chapter’s Articles panel to work in Project, Book, Chapter, or Parshah sections where applicable.",
       "With Pro, use Import from Word on the Articles page to turn a .docx manuscript into articles. You see each one before it is added.",
       "Editors can add articles and reorder them using the up and down arrows. Use the … button to edit or delete an article. Articles have required titles and a full-page editor for headings, lists, and other formatting. Select a passage to attach it to a private note; notes and replies stay in the project and do not appear in the PDF. Select Hide title to leave the title out of the PDF without removing it from the project.",
     ],
@@ -83,7 +83,7 @@ const sections = [
     title: "Review replies and mentions",
     icon: MessageSquareCheck,
     steps: [
-      "Open Review from the desktop sidebar, or Notifications from the phone navigation. Check My commentary (or Unresolved) for replies to your commentary. Check Mentions & replies (or Mentions) for replies that tag you and direct replies when shown. Review follows your active project. Use Show resolved and the collaborator filter when available.",
+      "Open Review from the desktop sidebar, or Notifications (the bell) from the bottom navigation on a phone. Check My commentary (or Unresolved) for replies to your commentary. Check Mentions & replies (or Mentions) for replies that tag you and direct replies when shown. Review follows your active project. Use Show resolved and the collaborator filter when available.",
       "Select an item to jump to the original discussion. Reply or resolve it when you have permission. If a reply has its own replies, use the original discussion to read them. Reopen a resolved discussion when you have permission. The project menu shows review counts where available.",
     ],
   },
@@ -100,8 +100,8 @@ const sections = [
     title: "Manage your account and profile",
     icon: UserRound,
     steps: [
-      "Open Settings from the bottom of the desktop sidebar or More on a phone. Choose Account to see your sign-in email and edit your full name. Choose Security to change your password; you’ll need your current password.",
-      "Open Profile from the desktop sidebar or More on a phone. Edit your avatar, name, status and bio, and review privacy settings before making a profile public. Your account name and sign-in details are private. The username is distinct from the name shown to collaborators. Open Manage credits to create publication credits and choose which credit to use on projects where that option is available.",
+      "Open Settings from the bottom of the desktop sidebar. On a phone, tap Profile in the bottom navigation, then Settings or Account. Choose Account to see your sign-in email and edit your full name. Choose Security to change your password; you’ll need your current password.",
+      "Open Profile from the desktop sidebar. On a phone, tap Profile, then View profile. Edit your avatar, name, status and bio, and review privacy settings before making a profile public. Your account name and sign-in details are private. The username is distinct from the name shown to collaborators. Open Manage credits to create publication credits and choose which credit to use on projects where that option is available.",
     ],
   },
   {

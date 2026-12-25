@@ -5,12 +5,12 @@ import type { ComponentProps, ComponentPropsWithRef } from "react";
 export type ActionVariant = "primary" | "tonal" | "quiet" | "outlined";
 
 // The box is the 44px target; the smaller visible pill is drawn by ::before, so nearby layout never changes.
-const common = "relative isolate inline-flex min-w-11 items-center justify-center gap-2 rounded-full text-sm font-medium before:absolute before:-z-10 before:rounded-full before:content-[''] focus-visible:outline-none focus-visible:before:outline-2 focus-visible:before:outline-offset-2 focus-visible:before:outline-focus-ring disabled:cursor-not-allowed disabled:opacity-50 forced-colors:before:border";
+const common = "relative isolate inline-flex min-w-11 items-center justify-center gap-2 rounded-full text-sm font-medium before:absolute before:-z-10 before:rounded-full before:content-[''] focus-visible:outline-none focus-visible:before:outline-2 focus-visible:before:outline-offset-2 focus-visible:before:outline-focus-ring disabled:cursor-not-allowed aria-disabled:cursor-default disabled:text-fg-secondary aria-disabled:text-fg-secondary forced-colors:before:border";
 const variants: Record<ActionVariant,string> = {
-  primary: "before:bg-md-primary text-md-on-primary hover:before:bg-md-primary-hover",
-  tonal: "before:border before:border-border-subtle before:bg-md-dialog text-fg-primary hover:before:bg-md-surface-high active:before:bg-md-secondary-container",
-  quiet: "text-fg-primary hover:before:bg-md-surface-high active:before:bg-md-secondary-container",
-  outlined: "before:border before:border-border-control before:bg-surface text-fg-primary hover:before:bg-md-surface-high active:before:bg-md-secondary-container",
+  primary: "before:bg-md-primary text-md-on-primary hover:before:bg-md-primary-hover disabled:before:bg-md-secondary-container aria-disabled:before:bg-md-secondary-container disabled:hover:before:bg-md-secondary-container aria-disabled:hover:before:bg-md-secondary-container",
+  tonal: "before:border before:border-border-subtle before:bg-md-dialog text-fg-primary hover:before:bg-md-surface-high active:before:bg-md-secondary-container disabled:hover:before:bg-md-dialog aria-disabled:hover:before:bg-md-dialog disabled:active:before:bg-md-dialog aria-disabled:active:before:bg-md-dialog",
+  quiet: "text-fg-primary hover:before:bg-md-surface-high active:before:bg-md-secondary-container disabled:hover:before:bg-transparent aria-disabled:hover:before:bg-transparent disabled:active:before:bg-transparent aria-disabled:active:before:bg-transparent",
+  outlined: "before:border before:border-border-control before:bg-surface text-fg-primary hover:before:bg-md-surface-high active:before:bg-md-secondary-container disabled:hover:before:bg-surface aria-disabled:hover:before:bg-surface disabled:active:before:bg-surface aria-disabled:active:before:bg-surface",
 };
 
 /** One density contract for standard actions: a 36px pill inside a 44px target. The icon-only form is
