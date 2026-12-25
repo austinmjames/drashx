@@ -28,7 +28,7 @@ export function MobileWorkspaceNavigation({primary,pathname,profileCurrent,setti
   const research=primary.destinations.find(d=>d.id==="research")!;
   const review=primary.destinations.find(d=>d.id==="review");
   const articles=primary.destinations.find(d=>d.id==="articles")!;
-  const notifications:ProjectDestination={id:"review",label:"Review",href:review?.href??"/review",current:review?.current??(pathname==="/review"||pathname==="/review/project-updates"),badge:review?.badge,attentionLabel:review?.attentionLabel};
+  const notifications:ProjectDestination={id:"review",label:"Notifications",href:review?.href??"/review",current:review?.current??(pathname==="/review"||pathname==="/review/project-updates"),badge:review?.badge,attentionLabel:review?.attentionLabel?.replace(/^Review/,"Notifications")};
   const moreItems:Destination[]=guest?[{label:"Create project",icon:semanticIcons.addProject,href:"/projects/new",current:pathname==="/projects/new"},{label:"Settings",icon:semanticIcons.settings,href:"/settings",current:settingsCurrent},{label:"Log in",icon:LogIn,href:"/login",current:pathname==="/login"||pathname==="/register"}]:[{label:"View profile",icon:semanticIcons.profile,href:"/profile/view",current:profileCurrent},{label:"Account",icon:semanticIcons.profile,href:"/settings?section=account"},{label:"Settings",icon:semanticIcons.settings,href:"/settings?section=security",current:settingsCurrent}];
   const moreCurrent=moreItems.some(d=>d.current);
   function close(restore=true){dialog.current?.close();setSheet(null);if(restore)requestAnimationFrame(()=>trigger.current?.focus({preventScroll:true}));}
@@ -38,13 +38,13 @@ export function MobileWorkspaceNavigation({primary,pathname,profileCurrent,setti
   useEffect(()=>{const media=matchMedia("(min-width:1280px)");const change=()=>{if(media.matches)dialog.current?.close();};media.addEventListener("change",change);return()=>media.removeEventListener("change",change);},[]);
   const tabContent=(Icon:LucideIcon,label:string,current?:boolean,disabled?:boolean,badge?:number)=><>
     <span className={`relative flex h-8 w-14 max-w-full items-center justify-center rounded-full ${current?"[--review-badge-keyline:var(--md-sys-color-surface-high)]":"[--review-badge-keyline:var(--md-sys-color-surface-container)] group-hover:[--review-badge-keyline:var(--md-sys-color-surface-high)]"}`}>
-      <span data-review-icon={label==="Review"?"":undefined} className="relative inline-flex size-5 items-center justify-center">
+      <span data-review-icon={label==="Notifications"?"":undefined} className="relative inline-flex size-5 items-center justify-center">
         {label==="Profile"&&ownerAvatar?<ProfileAvatar style={ownerAvatar} className="size-7"/>:<Icon className="size-5" aria-hidden="true"/>}<ReviewCountBadge count={badge} overIcon/>
       </span>
       {disabled&&<LockKeyhole className="absolute end-0 top-0 size-3" aria-hidden="true"/>}
     </span><span className="truncate max-w-full">{label}</span>
   </>;
-  const direct=(d:ProjectDestination)=> d.href?<GuardedWorkspaceLink href={d.href} prefetch={false} className={tab} aria-label={d.attentionLabel??(d.badge?`${d.label}, ${d.badge} items need review`:undefined)} aria-current={d.current?"page":undefined}>{tabContent(guest&&d.id==="reader"?semanticIcons.books:icons[d.id],d.label,d.current,false,d.badge)}</GuardedWorkspaceLink>:<button type="button" className={tab+" opacity-60"} disabled aria-disabled="true" aria-label={`${d.label} unavailable`}>{tabContent(icons[d.id],d.label,false,true)}</button>;
+  const direct=(d:ProjectDestination)=> d.href?<GuardedWorkspaceLink href={d.href} prefetch={false} className={tab} aria-label={d.attentionLabel??(d.badge?`${d.label}, ${d.badge} items need review`:undefined)} aria-current={d.current?"page":undefined}>{tabContent(guest&&d.id==="reader"?semanticIcons.books:d.id==="review"?semanticIcons.notifications:icons[d.id],d.label,d.current,false,d.badge)}</GuardedWorkspaceLink>:<button type="button" className={tab+" opacity-60"} disabled aria-disabled="true" aria-label={`${d.label} unavailable`}>{tabContent(icons[d.id],d.label,false,true)}</button>;
   return <>
     <nav data-global-navigation={isMarketingPath(pathname)?undefined:""} data-global-nav-mobile data-project-navigation="compact" data-mobile-workspace-bar aria-label="Workspace navigation" className={bar+(guest?" grid-cols-4":" grid-cols-5")}>
       {guest&&<GuardedWorkspaceLink href="/" prefetch={false} className={tab} aria-current={pathname==="/"?"page":undefined}>{tabContent(House,"Home",pathname==="/")}</GuardedWorkspaceLink>}
@@ -63,5 +63,5 @@ export function MobileWorkspaceNavigation({primary,pathname,profileCurrent,setti
 export function GuestMobileWorkspaceNavigation({pathname}:{pathname:string}){
  const reader=pathname.startsWith("/read"),research=isLibraryPath(pathname);
  return <MobileWorkspaceNavigation guest pathname={pathname} profileCurrent={false} settingsCurrent={pathname.startsWith("/settings")}
-  primary={{label:"Workspace destinations",destinations:[{id:"reader",label:"Read",href:"/read",current:reader},{id:"research",label:"Library",href:"/browse",current:research}]}}/>;
+  primary={{label:"Workspace destinations",destinations:[{id:"reader",label:"Read",href:"/read",current:reader},{id:"research",label:"Library",href:"/library",current:research}]}}/>;
 }

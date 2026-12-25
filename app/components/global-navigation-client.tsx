@@ -49,7 +49,7 @@ export function GlobalNavigationClient({ account, projectSlugs, initialPath }: {
 
   const destinations = [
     { label: "Read", href: account.signedIn ? "/" : "/read", icon: semanticIcons.books, current: pathname.startsWith("/read") },
-    { label: "Library", href: "/browse", icon: semanticIcons.library, current: isLibraryPath(pathname) },
+    { label: "Library", href: "/library", icon: semanticIcons.library, current: isLibraryPath(pathname) },
     ...(account.signedIn ? [{ label: "Projects", href: "/projects", icon: semanticIcons.project, current: pathname.startsWith("/projects") }] : []),
     ...(account.signedIn ? [{label:"Profile",href:"/profile/view",icon:semanticIcons.profile,current:pathname.startsWith("/profile")||pathname===account.ownerPublicHref}] : []),
   ];
