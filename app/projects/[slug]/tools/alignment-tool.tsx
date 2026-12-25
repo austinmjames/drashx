@@ -1,4 +1,5 @@
 "use client";
+import { IconAction } from "@/app/components/icon-action";
 import { Link2, Unlink } from "lucide-react";
 import { useState } from "react";
 import { actionButtonClass } from "@/app/components/action-button";
@@ -65,6 +66,6 @@ export function AlignmentTool({ project, verse, language, initial }: { project: 
       {initial.canEdit && <button type="button" className={actionButtonClass("quiet", true)} aria-label={`Remove link ${i + 1}`} title="Remove link" disabled={pending} onClick={() => setLinks(links.filter(other => other !== item))}><Unlink aria-hidden="true" className="size-4" /></button>}
     </li>)}</ol>}
     {error && <StatusNotice tone="error">{error}</StatusNotice>}
-    {initial.canEdit && <div className="flex flex-wrap items-center gap-3"><button type="button" className={actionButtonClass("primary")} disabled={!changed || pending} aria-busy={pending} onClick={() => void save()}>{pending ? "Saving…" : "Save links"}</button><p role="status" className="text-sm text-fg-secondary">{changed ? "You have unsaved changes." : ""}</p></div>}
+    {initial.canEdit && <div className="flex flex-wrap items-center gap-3"><IconAction type="button" action="save" label="Save links" pending={pending} disabled={!changed} onClick={() => void save()} /><p role="status" className="text-sm text-fg-secondary">{changed ? "You have unsaved changes." : ""}</p></div>}
   </section>;
 }

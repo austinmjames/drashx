@@ -1,5 +1,6 @@
 "use client";
-import { Save, Trash2 } from "lucide-react";
+import { IconAction } from "@/app/components/icon-action";
+import { Plus, Trash2 } from "lucide-react";
 import { useRef, useState } from "react";
 import { useActionConfirmation } from "@/app/components/action-confirmation";
 import { actionButtonClass } from "@/app/components/action-button";
@@ -39,13 +40,13 @@ export function LayoutTemplates({ project, initial, values, onApply }: { project
           onChange={id => { const chosen = saved.body.find(template => template.id === id); if (chosen) onApply(applyLayout(values, chosen.settings)); }} /></div>}
       {saved.canEdit && current && <button type="button" className={actionButtonClass("quiet", true)} aria-label={`Delete template ${current.name}`} title="Delete template" disabled={pending}
         onClick={async () => { if (await confirm({ title: "Delete this template?", description: `“${current.name}” is removed for everyone in the project. Your current layout stays as it is.`, action: "Delete template", destructive: true })) await store(saved.body.filter(template => template !== current), "Layout template deleted."); }}><Trash2 aria-hidden="true" className="size-4" /></button>}
-      {saved.canEdit && !current && name === null && <button ref={opener} type="button" className={actionButtonClass("tonal")} disabled={pending} onClick={() => { setError(""); setName(""); }}><Save aria-hidden="true" className="size-4" />Save as template</button>}
+      {saved.canEdit && !current && name === null && <button ref={opener} type="button" className={actionButtonClass("tonal")} disabled={pending} onClick={() => { setError(""); setName(""); }}><Plus aria-hidden="true" className="size-4" />Save as template</button>}
     </div>
     {name !== null && !current && <div className="flex min-w-0 flex-wrap items-end gap-2">
       <label className="grid min-w-0 flex-[1_1_12rem] gap-1 text-sm font-medium">Template name<input autoFocus dir="auto" maxLength={80} value={name} onChange={event => setName(event.target.value)} onKeyDown={event => { if (event.key === "Enter") { event.preventDefault(); create(); } }}
         className={inputClass} /></label>
       <button type="button" className={actionButtonClass("quiet")} disabled={pending} onClick={() => { setName(null); setError(""); }}>Cancel</button>
-      <button type="button" className={actionButtonClass("tonal")} disabled={pending || !name.trim()} aria-busy={pending} onClick={create}>{pending ? "Saving…" : "Save template"}</button>
+      <IconAction type="button" variant="tonal" action="save" label="Save template" pending={pending} disabled={!name.trim()} onClick={create} />
     </div>}
     {error && <StatusNotice tone="error">{error}</StatusNotice>}
   </div>;

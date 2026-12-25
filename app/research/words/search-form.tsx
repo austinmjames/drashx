@@ -1,7 +1,7 @@
+import { IconAction } from "@/app/components/icon-action";
 import { inputClass as input, fieldClass as field } from "@/app/components/form-field";
 import Form from "next/form";
 import { ChevronDown } from "lucide-react";
-import { actionButtonClass } from "@/app/components/action-button";
 import { FormSelectMenu } from "@/app/components/select-menu";
 import { WORD_FILTERS, WORD_LANGUAGES, WORD_MATCHES, wordFilterLabel, wordFilterValues, type WordQuery } from "@/lib/word-search";
 
@@ -10,7 +10,7 @@ export function WordSearchForm({ query, books, open }: { query: WordQuery; books
   return <Form action="/research/words" role="search" aria-label="Word search" className="grid min-w-0 gap-3">
     <div className="flex min-w-0 flex-wrap items-end gap-2">
       <label className={`${field} flex-[1_1_12rem]`}>Hebrew or Greek word<input className={input} type="search" name="word" dir="auto" maxLength={100} autoComplete="off" spellCheck={false} defaultValue={query.word} aria-describedby="word-help" /></label>
-      <button className={actionButtonClass("primary")}>Search</button>
+      <IconAction action="search" label="Search" pendingLabel="Searching…" />
     </div>
     <p id="word-help" className="text-xs text-fg-secondary">Vowel points and accents are optional, such as <bdi lang="he" dir="rtl">חסד</bdi> or <bdi lang="grc">λογος</bdi>.</p>
     <div className={field}><span>Find by</span><FormSelectMenu fullWidth name="match" label="Find by" initial={query.match} options={WORD_MATCHES} /></div>

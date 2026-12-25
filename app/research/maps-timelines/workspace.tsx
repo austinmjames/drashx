@@ -1,10 +1,11 @@
 "use client";
+import { IconAction } from "@/app/components/icon-action";
 import { inputClass } from "@/app/components/form-field";
 import { pageTitleClass } from "@/app/components/page-header";
 import {useState,useMemo,useRef,useEffect} from "react";
 import {researchNameLabel} from "@/lib/research-display";
 import Link from "next/link";
-import {CalendarRange,ChevronLeft,ChevronRight,MapPin,Map,Search,ExternalLink} from "lucide-react";
+import {CalendarRange,ChevronLeft,ChevronRight,MapPin,Map,ExternalLink} from "lucide-react";
 import {entityHref} from "@/lib/research-entities";
 import {dateLabel,filterMapPlaces,jerusalemCoordinateSource,mapPosition,naturalEarthSource,type MapPlace,type MapRegion} from "@/lib/research-maps";
 import {fitMapViewport,inMapViewport} from "@/lib/research-map-viewport";
@@ -37,7 +38,7 @@ function PlaceMap({world,regions,places,initialPlace}:{world:MapRegion;regions:M
  function search(){const next=draft.trim();setQuery(next);setPage(1);setSelected(null);if(next)focusOn(filterMapPlaces(places,region,next).find(p=>p.locations.length));else viewport.show(region.id==="world"?null:region);}
  const {unit,view}=viewport;
  return <section className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-4" aria-label="Biblical map">
-  <div className="flex flex-wrap items-end justify-between gap-3"><form role="search" aria-label="Map places" className="flex min-w-0 flex-1 flex-wrap items-end gap-2" onSubmit={e=>{e.preventDefault();search();}}><label className="grid min-w-0 flex-1 gap-1 text-sm font-medium">Find a place<input type="search" maxLength={100} value={draft} onChange={e=>setDraft(e.target.value)} placeholder="Jerusalem, Bethlehem…" className={inputClass}/></label><button className={button} type="submit"><Search className="size-4" aria-hidden="true"/>Search</button></form><div role="group" aria-label="Map region" className="dx-scroll flex w-full gap-1 overflow-x-auto rounded-full bg-md-surface-container p-1 sm:w-auto">{frames.map(r=><button type="button" key={r.id} aria-pressed={r.id===region.id} className={seg+" flex-1 whitespace-nowrap px-3 sm:px-4"} onClick={()=>changeRegion(r)}>{r.label}</button>)}</div></div>
+  <div className="flex flex-wrap items-end justify-between gap-3"><form role="search" aria-label="Map places" className="flex min-w-0 flex-1 flex-wrap items-end gap-2" onSubmit={e=>{e.preventDefault();search();}}><label className="grid min-w-0 flex-1 gap-1 text-sm font-medium">Find a place<input type="search" maxLength={100} value={draft} onChange={e=>setDraft(e.target.value)} placeholder="Jerusalem, Bethlehem…" className={inputClass}/></label><IconAction action="search" label="Search"/></form><div role="group" aria-label="Map region" className="dx-scroll flex w-full gap-1 overflow-x-auto rounded-full bg-md-surface-container p-1 sm:w-auto">{frames.map(r=><button type="button" key={r.id} aria-pressed={r.id===region.id} className={seg+" flex-1 whitespace-nowrap px-3 sm:px-4"} onClick={()=>changeRegion(r)}>{r.label}</button>)}</div></div>
   <div className="grid min-w-0 items-start gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,1fr)] lg:grid-rows-[auto_1fr]">
    <figure className={"grid min-w-0 gap-2 rounded-2xl bg-md-surface-container p-2 sm:p-3 "+(detail?"lg:row-span-2":"")}>{detail&&<p className="px-1 text-sm font-medium text-fg-primary">Selected: {researchNameLabel(detail.name)}</p>}
     <WorldMapControls viewport={viewport} points={markers.map(m=>m.xy)} zoomBy={zoomSelection}/>

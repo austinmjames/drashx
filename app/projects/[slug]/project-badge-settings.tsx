@@ -1,9 +1,10 @@
 "use client";
 
+import { IconAction } from "@/app/components/icon-action";
 import { useId, useRef, useState, useTransition, type ReactNode } from "react";
-import { Pencil, RotateCcw, Save, X } from "lucide-react";
+import { Pencil, RotateCcw, X } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { accountButtonClass, accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
+import { accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
 import { dialogSurfaceClass } from "@/app/components/dialog-surface";
 import { ProjectIconBuilder } from "@/app/components/project-icon/ProjectIconBuilder";
 import type { ProjectIconConfig, ProjectIconPreviewSurface } from "@/app/components/project-icon/types";
@@ -106,7 +107,7 @@ export function ProjectBadgeSettings({ slug, name, saved, richIconsReady }: { sl
         </label>}
       </fieldset>
       <div className="flex flex-wrap gap-2">
-        <button className={`${accountButtonClass} disabled:cursor-not-allowed disabled:opacity-45`} type="submit" disabled={pending || !custom || (draft.symbol==="letter"&&!parseBadgeGlyph(draft.letter))} aria-busy={activeMode === "save" || undefined}><Save aria-hidden="true" className="size-4"/>{activeMode === "save" ? "Saving…" : "Save icon"}</button>
+        <IconAction action="save" label="Save icon" pending={activeMode === "save"} disabled={(pending&&activeMode!=="save") || !custom || (draft.symbol==="letter"&&!parseBadgeGlyph(draft.letter))}/>
         {(saved || custom) && <button type="button" className={`${accountSecondaryButtonClass} disabled:cursor-wait disabled:opacity-45`} onClick={() => save("reset", new FormData())}
           disabled={pending} aria-busy={activeMode === "reset" || undefined}><RotateCcw aria-hidden="true" className="size-4"/>{activeMode === "reset" ? "Resetting…" : "Reset to automatic"}</button>}
       </div>

@@ -1,9 +1,10 @@
 "use client";
+import { IconAction } from "@/app/components/icon-action";
 import {IdentityCardTrigger,IdentityMentionText} from "@/app/components/identity-card-provider";
 
-import { Check, Ellipsis, Pencil, Reply, Save, Trash2, X } from "lucide-react";
+import { Check, Ellipsis, Pencil, Reply, Trash2, X } from "lucide-react";
 import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { accountButtonClass, accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
+import { accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
 import { anchoredSurfaceClass } from "@/app/components/dialog-surface";
 import { focusInCommentaryPane } from "./commentary-pane-focus";
 import { OtherAuthorEditDialog } from "./other-author-edit-dialog";
@@ -81,7 +82,7 @@ export function CommentaryReply({ avatar, time, body, resolved, canEdit, canDele
       {adminEdit && <input type="hidden" name="adminEditConfirmed" value="1" />}
       <div className="grid min-w-0 gap-1 text-sm"><span>Reply text</span>{mentionCandidates.length?<MentionTextarea label="Reply text" rows={3} initialBody={body} initialTargets={mentionTargets} candidates={mentionCandidates} inputRef={input}/>:<textarea ref={input} name="comment" rows={3} required maxLength={4000} defaultValue={body} aria-label="Reply text" className={`${accountControlClass} resize-y py-2`} />}</div>
       <div className="flex flex-wrap gap-1">
-        <button className={`${accountButtonClass} w-fit`} type="submit"><Save aria-hidden="true" className="size-4" /> Save reply</button>
+        <IconAction action="save" label="Save reply" />
         <button className={accountSecondaryButtonClass} type="button" onClick={closeEdit}><X aria-hidden="true" className="size-4" /> Cancel</button>
       </div>
     </StudioActionForm> : <p className="ms-10 whitespace-pre-wrap wrap-anywhere text-sm"><IdentityMentionText body={body} candidates={mentionCandidates} stored={mentionTargets}/></p>}

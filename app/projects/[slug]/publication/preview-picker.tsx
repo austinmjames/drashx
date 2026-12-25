@@ -1,5 +1,6 @@
 "use client";
 
+import { IconAction } from "@/app/components/icon-action";
 import { ArrowDown, ArrowUp } from "lucide-react";
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
@@ -31,6 +32,6 @@ export function PreviewPicker({ initial, save }: { initial: PreviewChoices; save
       {on && chosen.length > 1 && <><button type="button" className={`${actionButtonClass("quiet", true)} disabled:opacity-45`} aria-label={`Move up: ${work.title}`} disabled={index === 0 || pending} onClick={() => move(index, index - 1)}><ArrowUp aria-hidden="true" className="size-4" /></button><button type="button" className={`${actionButtonClass("quiet", true)} disabled:opacity-45`} aria-label={`Move down: ${work.title}`} disabled={index === chosen.length - 1 || pending} onClick={() => move(index, index + 1)}><ArrowDown aria-hidden="true" className="size-4" /></button></>}
     </li>; })}</ul>
     {error && <StatusNotice tone="error">{error}</StatusNotice>}
-    <button type="button" className={`${actionButtonClass("primary")} justify-self-start disabled:opacity-45`} disabled={pending || ids.join() === saved.join()} onClick={submit}>{pending ? "Saving…" : "Save previews"}</button>
+    <div><IconAction type="button" action="save" label="Save previews" pending={pending} disabled={ids.join() === saved.join()} onClick={submit} /></div>
   </section>;
 }

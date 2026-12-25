@@ -7,6 +7,7 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 ### Local candidate, awaiting review
 Branch `claude/search-citations-approvals`, built on #589, which must merge first. Nothing here is applied to the hosted database.
 
+- Save, Send and Search are round icon buttons with one icon each (check, arrow, magnifier), through the shared `IconAction`. Names for screen readers and hover hints are unchanged. The button keeps keyboard focus while it works. Publish, delete, access, payment and sign-in keep their words. No migration. (#332, #497)
 - Neutral controls everywhere: chosen tabs, segments, chips and navigation are gray in Light, Dark and Sepia, and so are switches, checkboxes, radio buttons and sliders. Blue stays for the main action, links and focus. The offline reader uses the same colors. No migration. (#332, #497)
 - One `ExpandCollapse` control for the sidebars, the commentary and articles panel, and project scope: a small arrow in a 44px target that mirrors in Hebrew. `scripts/harness/primitives-entry.tsx` shows the shared controls in every state, size and theme. (#332, #497)
 - Analytics: page views now carry the session number and engagement value Google needs, so visitors should be counted, not only page views. The visitor number lasts for the browser tab, so a reload is not a new visitor. Not yet confirmed in Google's reports. (#142, #388)

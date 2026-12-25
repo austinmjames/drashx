@@ -1,4 +1,5 @@
-import { Search, Globe } from "lucide-react";
+import { IconAction } from "@/app/components/icon-action";
+import { Globe } from "lucide-react";
 import { PublicPortfolio } from "@/app/components/profile-portfolio";
 import { accountButtonClass,accountControlClass,accountSecondaryButtonClass } from "@/app/components/account-fields";
 import { PendingSubmitButton } from "@/app/components/pending-submit-button";
@@ -14,7 +15,7 @@ export function PortfolioPanel({state,query}:{state:PortfolioState;query:string}
  <h2 id="portfolio-settings" className="flex items-center gap-2 text-lg font-semibold"><Globe className="size-4" aria-hidden="true"/> Portfolio settings</h2>
  <p className="text-sm text-fg-secondary">Choose which of your approved public works appear on your profile. Your selections and any opted-in totals appear publicly only while your profile is public. Private writing is never included.</p>
  {state.enabled?<>
- <form action="/profile/publications" className="flex min-w-0 gap-2" role="search"><label className="min-w-0 flex-1"><span className="sr-only">Search approved works</span><input name="q" type="search" defaultValue={query} className={accountControlClass+" w-full min-w-0"} placeholder="Search approved works" maxLength={100}/></label><button className={accountSecondaryButtonClass} type="submit"><Search aria-hidden="true" className="size-4"/> Search</button></form>
+ <form action="/profile/publications" className="flex min-w-0 gap-2" role="search"><label className="min-w-0 flex-1"><span className="sr-only">Search approved works</span><input name="q" type="search" defaultValue={query} className={accountControlClass+" w-full min-w-0"} placeholder="Search approved works" maxLength={100}/></label><IconAction action="search" variant="tonal" label="Search"/></form>
  <form action={saveProfilePortfolio} className="grid min-w-0 gap-3"><input type="hidden" name="revision" value={state.revision}/>
  <div className="grid gap-1"><Switch name="showWorks" label="Show selected published works" defaultChecked={state.showWorks} grouped/>
  <Switch name="showProjects" label="Show count of projects with my published work" defaultChecked={state.showProjects} grouped/>

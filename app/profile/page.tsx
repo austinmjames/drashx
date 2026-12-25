@@ -1,3 +1,4 @@
+import { IconAction } from "@/app/components/icon-action";
 import { PageHeader } from "@/app/components/page-header";
 import {infoPillClass} from "@/app/components/neutral-pill";
 import {decodeContributionTotals} from "@/lib/profile-portfolio";
@@ -9,7 +10,7 @@ import {decodeProjectBioVisibility} from "@/lib/project-member-bios";
 import {loadPublicationCredit,loadProjectCreditSettings} from "@/lib/publication-credit-data";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ChevronDown, Eye, Globe, Heart, Link2, LockKeyhole, Pencil, Save, Shield, Share2, LibraryBig } from "lucide-react";
+import { ChevronDown, Eye, Globe, Heart, Link2, LockKeyhole, Pencil, Shield, Share2, LibraryBig } from "lucide-react";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { currentPrivacyPublication } from "@/lib/privacy-publication";
@@ -20,10 +21,9 @@ import { CollaborationName } from "./collaboration-name";
 import { PresetAvatarPicker } from "./preset-avatar-picker";
 import { currentUser } from "@/lib/supabase/server";
 import { emptyDraft, profileInterests, publicProfileHref } from "@/lib/public-profile";
-import { accountButtonClass, accountControlClass } from "@/app/components/account-fields";
+import { accountControlClass } from "@/app/components/account-fields";
 import { RedirectSuccessToast } from "@/app/components/action-toast";
 import { actionButtonClass } from "@/app/components/action-button";
-import { PendingSubmitButton } from "@/app/components/pending-submit-button";
 import { StatusNotice } from "@/app/components/status-notice";
 import { Skeleton } from "@/app/components/skeleton";
 import { saveProfileDraft, unpublishProfile } from "./actions";
@@ -197,7 +197,7 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
           </details>
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <PendingSubmitButton pendingLabel="Saving profile…" className={accountButtonClass}><Save aria-hidden="true" className="size-4" /> Save profile</PendingSubmitButton>
+            <IconAction action="save" label="Save profile" pendingLabel="Saving profile…"/>
             <ProfilePreviewJump className={actionButtonClass("quiet")+" lg:hidden"}><Eye aria-hidden="true" className="size-4"/> Live preview</ProfilePreviewJump>
           </div>
       </ProfileForm>}

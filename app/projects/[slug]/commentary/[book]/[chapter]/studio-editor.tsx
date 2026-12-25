@@ -1,4 +1,5 @@
 "use client";
+import { IconAction } from "@/app/components/icon-action";
 import { StudioProjectTitle, StudioProjectSwitcher } from "@/app/components/studio-project-title";
 import { TranslationEditAffordance } from "./translation-edit-affordance";
 import {originalNamedTranslationLabel,type NamedProjectTranslation} from "@/lib/named-project-translations";
@@ -9,7 +10,7 @@ import { Extension, Node as EditorNode, type JSONContent } from "@tiptap/core";
 import { Plugin } from "@tiptap/pm/state";
 import { EditorContent, useEditor, useEditorState } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
-import { Bold, ChevronDown, MessageSquare, Italic, List, Maximize2, Minimize2, Pencil, Save, Settings, Underline, X } from "lucide-react";
+import { Bold, ChevronDown, MessageSquare, Italic, List, Maximize2, Minimize2, Pencil, Settings, Underline, X } from "lucide-react";
 import { useCallback, useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useTransition, type FormEvent, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { announceTranslationCoverage } from "@/lib/reader-coverage";
@@ -699,9 +700,7 @@ function StudioEditorForm({ memoryProject, namedEdition, proposedTranslationName
             </div>
           </details>}
           <div data-studio-editor-actions className={`flex flex-wrap gap-2 ${fullPanel ? "py-2" : ""}`}>
-            <button type="submit" className={`${accountButtonClass} w-fit`} disabled={positionNeedsChoice || !editor || Boolean(localDraftScope && !draftReady)}>
-              <Save aria-hidden="true" className="size-4" /> {pending ? "Saving…" : translation ? "Save translation" : "Save commentary"}
-            </button>
+            <IconAction action="save" label={translation ? "Save translation" : "Save commentary"} pending={pending} disabled={positionNeedsChoice || !editor || Boolean(localDraftScope && !draftReady)} />
             {onCancel && <button type="button" data-studio-cancel className={accountSecondaryButtonClass} onClick={async event => {
               if (submitting.current) return;
               if(translationScope&&translationDirty&&!await confirmDiscard({title:"Discard unsaved translation changes?",description:"The saved project translation is unchanged. This removes the unsaved draft from this tab.",action:"Discard draft",destructive:true},event.currentTarget))return;

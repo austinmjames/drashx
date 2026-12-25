@@ -1,5 +1,6 @@
 "use client";
 
+import { IconAction } from "@/app/components/icon-action";
 import React, { useCallback, useId, useMemo, useRef, useState } from "react";
 import { useCarouselEdges } from "../use-carousel-edges";
 import {
@@ -633,15 +634,7 @@ export const ProjectIconBuilder: React.FC<ProjectIconBuilderProps> = ({
           {/* Top-right uncluttered: Save pill + Overflow ⋯ */}
           <div ref={menuRef} className="absolute right-3 top-3 z-50 flex items-center gap-1.5 sm:right-4 sm:top-4">
             {onSave && (
-              <button
-                type="button"
-                onClick={handleSave}
-                disabled={isSaving}
-                aria-busy={isSaving || undefined}
-                className="inline-flex min-h-11 items-center justify-center rounded-full bg-md-primary px-4 text-xs font-semibold text-md-on-primary shadow-sm transition hover:bg-md-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring disabled:cursor-wait disabled:opacity-55"
-              >
-                {isSaving ? "Saving…" : "Save"}
-              </button>
+              <IconAction type="button" action="save" label="Save" pending={isSaving} onClick={handleSave} />
             )}
 
             <div className="relative">

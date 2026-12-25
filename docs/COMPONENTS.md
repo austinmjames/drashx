@@ -9,6 +9,7 @@ This lists what is in the code. [COMPONENT-CROSSWALK.md](COMPONENT-CROSSWALK.md)
 | Need | Use | File |
 | --- | --- | --- |
 | Buttons | `actionButtonClass`, `AddAction` | `app/components/action-button.tsx` |
+| Save, send or search | `IconAction` | `app/components/icon-action.tsx` |
 | Form fields | `Field`, `inputClass`, `fieldClass` | `app/components/form-field.tsx` |
 | On/off switch | `Switch`, `SwitchTrack` | `app/components/switch.tsx` |
 | One of 2–4 options | `Segmented` | `app/components/segmented.tsx` |
@@ -52,7 +53,7 @@ Check for dynamic use before deleting.
 - `app/components/project-passage-picker.tsx`
 - `app/components/writing-goal.tsx`
 
-## Every shared component (122)
+## Every shared component (123)
 
 "Used by" counts files that import it directly. Routes include indirect use.
 
@@ -60,7 +61,7 @@ Check for dynamic use before deleting.
 | --- | --- | --- | --- |
 | `account-fields.tsx` | `accountControlClass`, `accountButtonClass`, `accountSecondaryButtonClass`, `authenticationButtonClass`, `ProfileInitials` | 84 | every page |
 | `account-prefs-sync.tsx` | `AccountPrefsSync` | 1 | every page |
-| `action-button.tsx` | `actionButtonClass`, `AddAction`, `AddActionLink` | 72 | every page |
+| `action-button.tsx` | `actionButtonClass`, `AddAction`, `AddActionLink` | 70 | every page |
 | `action-confirmation.tsx` | `useActionConfirmation` | 26 | every page |
 | `action-toast.tsx` | `captureToastReturnFocus`, `findDialogFocusFallback`, `resolveToastDurationMs`, `getActionToastSnapshot`, `getActionToastHoldState`, `dismissActionToast`, `dismissActionToastFromEscape`, `pauseActionToastTimer`, `resumeActionToastTimer`, `setActionToastHovered`, `setActionToastFocused`, `triggerActionToastAction`, `showActionToast`, `ActionToastViewport`, `RedirectSuccessToast`, `RedirectErrorToast` | 44 | every page |
 | `analytics-preferences.tsx` | `AnalyticsConsent`, `AnalyticsPreferences` | 3 | every page |
@@ -85,6 +86,7 @@ Check for dynamic use before deleting.
 | `home-book-covers.tsx` | `HomeBookCovers` | 0 | none |
 | `home-book-preview.tsx` | `HomeBookPreview` | 0 | none |
 | `home-manual-gallery.tsx` | `HomeManualGallery` | 0 | none |
+| `icon-action.tsx` | `IconAction` | 25 | `/messages/[id]`, `/messages/new`, `/profile` and 20 more |
 | `identity-card-provider.tsx` | `useIdentityCard`, `IdentityCardTrigger`, `IdentityMentionText`, `IdentityCardProvider` | 13 | every page |
 | `information-page-heading.tsx` | `InformationPageHeading`, `informationLinkClass` | 8 | `/browse/verse-of-the-day`, `/browse/verse-of-the-day/[date]`, `/changelog` and 5 more |
 | `invite-credit-fields.tsx` | `InviteCreditFields` | 2 | `/invite/[token]`, `/join`, `/projects` |
@@ -112,7 +114,7 @@ Check for dynamic use before deleting.
 | `page-scrollbar.tsx` | `PageScrollbar` | 1 | every page |
 | `pending-indicator.tsx` | `PendingIndicator` | 2 | every page |
 | `pending-route-link.tsx` | `PendingRouteLink` | 5 | `/browse/[[...path]]`, `/projects/[slug]`, `/published-projects/[publicId]`, `/review` |
-| `pending-submit-button.tsx` | `PendingSubmitButton` | 24 | `/account/details`, `/invite/[token]`, `/people/[handle]` and 14 more |
+| `pending-submit-button.tsx` | `PendingSubmitButton` | 22 | `/account/details`, `/invite/[token]`, `/people/[handle]` and 14 more |
 | `preview-work.tsx` | `PreviewWork` | 1 | `/published-projects/[publicId]` |
 | `pro-only.tsx` | `ProOnly` | 3 | `/projects/[slug]/articles/import`, `/projects/[slug]/import`, `/projects/import` |
 | `profile-avatar.tsx` | `ProfileAvatar` | 14 | every page |
@@ -156,7 +158,7 @@ Check for dynamic use before deleting.
 | `section-export-button.tsx` | `SectionExportButton` | 2 | `/projects/[slug]/export`, `/projects/[slug]/sections/[work]/[[...segments]]` |
 | `segmented.tsx` | `Segmented` | 1 | every page |
 | `select-menu.tsx` | `SelectMenu`, `FormSelectMenu` | 32 | every page |
-| `semantic-icons.ts` | `semanticIcons`, `projectDestinationIcons` | 10 | every page |
+| `semantic-icons.ts` | `semanticIcons`, `projectDestinationIcons` | 11 | every page |
 | `site-footer.tsx` | `SiteFooter` | 1 | every page |
 | `site-header-frame.tsx` | `SiteHeaderFrame` | 1 | every page |
 | `site-header-placeholder.tsx` | `SiteHeaderPlaceholder` | 1 | every page |

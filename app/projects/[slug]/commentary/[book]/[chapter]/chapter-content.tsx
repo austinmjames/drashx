@@ -1,3 +1,4 @@
+import { IconAction } from "@/app/components/icon-action";
 import { translationEditingBlockedMessage } from "@/lib/project-translation-display";
 import { FootnoteText } from "@/app/components/footnote-text";
 import {namedComparisonChoice,namedComparisonCells} from "@/lib/named-translation-comparison";
@@ -40,8 +41,8 @@ import { introHref, introList, legacyIntroFallback, fitsScope } from "./introduc
 import { projectResumeCookie } from "@/lib/project-resume";
 import { projectPassageHref } from "@/lib/project-passage";
 import { parseVerseQuery } from "@/lib/reader-types";
-import { ChevronDown, FileText, MessageCircle, Save, Trash2, UserRound } from "lucide-react";
-import { accountButtonClass, accountControlClass, accountSecondaryButtonClass, ProfileInitials } from "@/app/components/account-fields";
+import { ChevronDown, FileText, MessageCircle, Trash2, UserRound } from "lucide-react";
+import { accountControlClass, accountSecondaryButtonClass, ProfileInitials } from "@/app/components/account-fields";
 import { Fragment, type ReactNode } from "react";
 import { notFound } from "next/navigation";
 import { canChangeProjectPost, canEditVersePost, canDeleteProjectCommentary, canReorderProjectCommentary } from "@/lib/project-post-access";
@@ -154,7 +155,7 @@ function Editor({ action, kind, osis, section, entry, order, style, title, body,
       <label className="grid gap-1">{footnote ? "Footnote" : "Text"}<textarea className={`${accountControlClass} min-h-24 py-2`} name="body" rows={3} maxLength={20000} defaultValue={body} required /></label>
       {!footnote && <p className="text-sm text-fg-secondary">Use **bold**, *italic*, __underline__, and start bullet lines with “- ”. Link a commentary footnote with {"{{fn:1}}"}.</p>}
       <div className="flex flex-wrap gap-2">
-        <button className={accountButtonClass} type="submit"><Save aria-hidden="true" className="size-4" /> Save</button>
+        <IconAction action="save" label="Save" />
         {body != null && <button className={control} type="submit" formNoValidate name="operation" value="delete"><Trash2 aria-hidden="true" className="size-4" /> Delete</button>}
       </div>
     </form>

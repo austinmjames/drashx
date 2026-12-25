@@ -15,7 +15,7 @@ import type { BookChoiceNode } from "@/app/projects/new/project-book-taxonomy";
 import { ExportArticleSelection } from "./article-selection";
 import type { ExportArticle } from "@/lib/export-article-selection";
 import { useEffect, useId, useRef, useState } from "react";
-import { ArrowDown, BookOpen, ChevronDown, Download, Eye, FileText, Languages, LibraryBig, ListTree, PanelsTopLeft, Save, UsersRound, type LucideIcon } from "lucide-react";
+import { ArrowDown, BookOpen, ChevronDown, Download, Eye, FileText, Languages, LibraryBig, ListTree, PanelsTopLeft, Check, UsersRound, type LucideIcon } from "lucide-react";
 import { accountButtonClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
 import { ParagraphStyles } from "./paragraph-styles";
 import { HelpPopover } from "@/app/components/help-popover";
@@ -319,7 +319,7 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
       {pendingCredit&&<p role="status">Ask contributors to approve their Credit in Profile, or remove the pending credit before building.</p>}
       <div className="flex flex-wrap gap-2">
         <button type="button" className={`${primary} aria-disabled:opacity-55`} disabled={!validContent||!validRange||!printCreditsReady} aria-disabled={!!pending || undefined} onClick={()=>{if(!pending)void request("preview");}}><Eye size={16} aria-hidden/>{pending==="preview"?"Building preview…":"Build preview"}</button>
-        {canEdit && <button type="button" className={button} disabled={!!pending||!validContent||!validRange||!validCredits||creditCatalog?.unavailable} onClick={()=>void request("save")}><Save size={16} aria-hidden/>{pending==="save"?"Saving defaults…":"Save defaults"}</button>}
+        {canEdit && <button type="button" className={button} disabled={!!pending||!validContent||!validRange||!validCredits||creditCatalog?.unavailable} onClick={()=>void request("save")}><Check size={16} aria-hidden/>{pending==="save"?"Saving defaults…":"Save defaults"}</button>}
       </div>
       <div role="group" aria-label="Other formats" className="flex flex-wrap items-center gap-2">
         {(Object.keys(fileFormats) as FileFormat[]).map(format=><button key={format} type="button" className={`${button} aria-disabled:opacity-55`} disabled={!validContent||!validRange||printsCredits(format)&&!printCreditsReady} aria-disabled={!!pending||undefined} aria-busy={pending===format} onClick={()=>void download(format)}><Download size={16} aria-hidden/>{pending===format?"Building file…":`Download ${fileFormats[format]}`}</button>)}

@@ -1,14 +1,7 @@
-import { LoaderCircle, Search } from "lucide-react";
-import { actionButtonClass } from "./action-button";
+import { IconAction } from "./icon-action";
 
-/** Shared search affordance for standalone research tools. Keep the action
- * width and accessible name stable; users may refine an in-flight query. */
+/** Shared search button for standalone research tools. It stays usable while a
+ * search runs, so people may refine an in-flight query. */
 export function ResearchSearchAction({busy=false}:{busy?:boolean}){
-  const Icon=busy?LoaderCircle:Search;
-  return <>
-    <button type="submit" data-research-search-action aria-busy={busy||undefined} className={actionButtonClass("primary")}>
-      <Icon className={"size-4 shrink-0"+(busy?" motion-safe:animate-spin":"")} aria-hidden="true"/> Search
-    </button>
-    <span role="status" aria-live="polite" className="sr-only">{busy?"Searching…":""}</span>
-  </>;
+  return <IconAction action="search" label="Search" pending={busy} pendingLabel="Searching…" keepEnabled/>;
 }

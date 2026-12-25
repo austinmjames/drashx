@@ -1,13 +1,14 @@
 "use client";
 
+import { IconAction } from "@/app/components/icon-action";
 import { EditorContent, useEditor, useEditorState } from "@tiptap/react";
 import type { Node as ProseMirrorNode } from "@tiptap/pm/model";
 import OrderedList from "@tiptap/extension-ordered-list";
 import StarterKit from "@tiptap/starter-kit";
-import { Bold, Heading2, Heading3, Italic, List, ListOrdered, Save, Underline, X } from "lucide-react";
+import { Bold, Heading2, Heading3, Italic, List, ListOrdered, Underline, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useTransition, type FormEvent } from "react";
-import { accountButtonClass, accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
+import { accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
 import { HelpPopover } from "@/app/components/help-popover";
 import { StatusNotice } from "@/app/components/status-notice";
 import { showActionToast } from "@/app/components/action-toast";
@@ -191,9 +192,7 @@ export function IntroEditor({ title, hideTitle = false, document, planLimit=LEGA
     <div className="sticky bottom-[calc(3.75rem+env(safe-area-inset-bottom))] z-20 grid min-w-0 gap-2 rounded-xl border border-border-subtle bg-canvas p-2 xl:bottom-0">
       {error && <StatusNotice tone="error">{error}</StatusNotice>}
       <div className="flex flex-wrap gap-2">
-      <button type="submit" className={accountButtonClass} disabled={pending || !editor}>
-        <Save aria-hidden="true" className="size-4"/>{pending ? "Saving…" : "Save article"}
-      </button>
+      <IconAction action="save" label="Save article" pending={pending} disabled={!editor}/>
       {(onCancel||cancelHref) && <button type="button" disabled={pending||blocked} onClick={event=>void cancelEditor(event.currentTarget)} className={accountSecondaryButtonClass}>
         <X aria-hidden="true" className="size-4"/> Cancel
       </button>}

@@ -1,5 +1,6 @@
 "use client";
 
+import { IconAction } from "@/app/components/icon-action";
 import { Check, Contrast, ChevronLeft, ChevronRight, Shuffle, Ellipsis, Undo2, Redo2, RotateCcw, X } from "lucide-react";
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode, type RefObject } from "react";
 import { useCarouselEdges } from "@/app/components/use-carousel-edges";
@@ -142,7 +143,7 @@ export function CustomAvatarBuilder({initial,onApply,onDismiss,saving=false,erro
      <button type="button" disabled={saving} aria-label="Randomize" title="Randomize" onClick={()=>setRecipe(previous=>randomCustomAvatar(previous))} className="grid size-11 place-items-center rounded-full bg-surface text-fg-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><Shuffle className="size-4" aria-hidden="true"/></button>
     </div>
     <div className="absolute end-2 top-2 z-20 flex items-center gap-1">
-     <button type="button" disabled={saving} aria-busy={saving} aria-label={registration?"Use avatar":"Apply & save avatar"} onClick={apply} className="inline-flex min-h-11 items-center rounded-full bg-md-primary px-4 text-sm font-medium text-md-on-primary hover:bg-md-primary-hover focus-visible:outline-2 focus-visible:outline-focus-ring disabled:opacity-60">{saving?"Saving…":registration?"Use":"Save"}</button>
+     <IconAction type="button" action="save" label={registration?"Use avatar":"Apply & save avatar"} pending={saving} onClick={apply}/>
      <details ref={more} className="relative">
       <summary aria-label="More options" className="grid size-11 cursor-pointer list-none place-items-center rounded-full bg-surface text-fg-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring [&::-webkit-details-marker]:hidden"><Ellipsis className="size-5" aria-hidden="true"/></summary>
       <div className="absolute end-0 top-12 z-40 grid w-48 rounded-2xl border border-border-subtle bg-md-dialog p-1 text-sm shadow-xl">

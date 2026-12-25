@@ -1,4 +1,5 @@
 "use client";
+import { IconAction } from "@/app/components/icon-action";
 import { inputClass as input, fieldClass } from "@/app/components/form-field";
 import { Copy, Pencil, Trash2 } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
@@ -119,7 +120,7 @@ export function DocumentList({ project, kind, initial }: { project: number; kind
     {error && <StatusNotice tone="error">{error}</StatusNotice>}
     <div className="flex flex-wrap justify-end gap-2">
       <button type="button" className={actionButtonClass("quiet")} disabled={pending} onClick={() => { setEditing(null); setError(""); }}>Cancel</button>
-      <button className={actionButtonClass("primary")} disabled={pending} aria-busy={pending}>{pending ? "Saving…" : `Save ${words.one}`}</button>
+      <IconAction action="save" label={`Save ${words.one}`} pending={pending} />
     </div>
   </form>;
 

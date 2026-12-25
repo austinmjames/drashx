@@ -1,5 +1,6 @@
 "use client";
 
+import { IconAction } from "@/app/components/icon-action";
 import { EditorContent, useEditor, useEditorState, type Editor } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import { EditorState } from "@tiptap/pm/state";
@@ -9,7 +10,7 @@ import {useActionConfirmation} from "./action-confirmation";
 import {showActionToast} from "./action-toast";
 import { CitationInsert, type ProjectSources } from "./citation-insert";
 import { dialogSurfaceClass } from "./dialog-surface";
-import { accountButtonClass, accountControlClass, accountSecondaryButtonClass } from "./account-fields";
+import { accountControlClass, accountSecondaryButtonClass } from "./account-fields";
 import { FootnoteText } from "./footnote-text";
 import { footnoteEditorDocument, serializeFootnoteDocument } from "@/lib/footnote-format";
 import { footnoteEntries, newFootnoteKey } from "./manuscript-footnote-node";
@@ -163,7 +164,7 @@ export function ManuscriptFootnoteControls({ editor, icon, buttonClass, disabled
         </div>
         <div className="flex flex-wrap justify-end gap-2">
           <button type="button" className={accountSecondaryButtonClass} onClick={()=>dialog.current?.close()}>Cancel</button>
-          <button type="button" className={accountButtonClass} disabled={!body.trim() || body.length > footnoteBodyLimit || disabled} onClick={save}>Save footnote</button>
+          <IconAction type="button" action="save" label="Save footnote" disabled={!body.trim() || body.length > footnoteBodyLimit || disabled} onClick={save} />
         </div>
       </div>
     </dialog>{confirmationDialog}</>;

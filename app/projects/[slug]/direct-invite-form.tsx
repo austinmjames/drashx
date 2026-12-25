@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Link2, Send } from "lucide-react";
+import { Link2, ArrowRight } from "lucide-react";
 import { accountButtonClass, accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
 import { PendingSubmitButton } from "@/app/components/pending-submit-button";
 import { parseInviteIdentity } from "@/lib/project-invitations";
@@ -18,7 +18,7 @@ export function DirectInviteForm({slug}:{slug:string}){
     <p id="invite-identity-hint" className="text-xs text-fg-secondary">Exact usernames get an in-app request if eligible. Email invitations have a shareable link. Recipients choose whether to join.</p>
     <AccessFields granularAccess/>
     <div className="flex flex-wrap gap-2">
-      <PendingSubmitButton name="delivery" value="send" pendingLabel="Requesting invite…" className={accountButtonClass} disabled={!parsed}><Send className="size-4" aria-hidden="true"/> Send invite</PendingSubmitButton>
+      <PendingSubmitButton name="delivery" value="send" pendingLabel="Requesting invite…" className={accountButtonClass} disabled={!parsed}><ArrowRight className="size-4 rtl:rotate-180" aria-hidden="true"/> Send invite</PendingSubmitButton>
       {parsed?.kind==="email"&&<PendingSubmitButton name="delivery" value="link" pendingLabel="Creating link…" className={accountSecondaryButtonClass}><Link2 className="size-4" aria-hidden="true"/> Create link</PendingSubmitButton>}
     </div>
   </form>;

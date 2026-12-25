@@ -1,5 +1,6 @@
 "use client";
 
+import { IconAction } from "@/app/components/icon-action";
 import { AddAction } from "@/app/components/action-button";
 import {useActionConfirmation} from "@/app/components/action-confirmation";
 import {StatusNotice} from "@/app/components/status-notice";
@@ -80,7 +81,7 @@ export function SectionTranslationEditor({project,projectId,accountId,section,or
         <label className="grid gap-1 text-sm font-medium">Translation language (BCP 47)<input aria-label="Translation language (BCP 47)" required disabled={revision>0||busy} value={language} list={languageList} onChange={e=>setLanguage(e.target.value)} className={accountControlClass} placeholder="en"/><datalist id={languageList}>{profileLanguages.filter(([code])=>canonicalLanguageTag(code)&&code!==original.toLowerCase()).map(([code,name])=><option key={code} value={code}>{name}</option>)}</datalist></label>
         <label className="grid gap-1 text-sm font-medium">Translation<textarea required dir="auto" lang={canonicalLanguageTag(language)??"und"} rows={6} disabled={busy} value={body} onChange={e=>setBody(e.target.value)} className={accountControlClass+" resize-y p-2"}/></label>
         {error&&<StatusNotice tone="error">{error}</StatusNotice>}
-        <div className="flex flex-wrap gap-2"><button type="submit" disabled={busy} className={accountSecondaryButtonClass}>{busy?"Saving…":"Save translation"}</button><button type="button" disabled={busy} className={accountSecondaryButtonClass} onClick={async event=>{if(!dirty||await confirm({title:"Discard this translation draft?",description:"Unsaved translation changes will be lost. The last saved translation remains unchanged.",action:"Discard draft",destructive:true},event.currentTarget))finish();}}>Cancel</button></div>
+        <div className="flex flex-wrap gap-2"><IconAction action="save" label="Save translation" pending={busy}/><button type="button" disabled={busy} className={accountSecondaryButtonClass} onClick={async event=>{if(!dirty||await confirm({title:"Discard this translation draft?",description:"Unsaved translation changes will be lost. The last saved translation remains unchanged.",action:"Discard draft",destructive:true},event.currentTarget))finish();}}>Cancel</button></div>
       </fieldset>
     </form>
   </>}
