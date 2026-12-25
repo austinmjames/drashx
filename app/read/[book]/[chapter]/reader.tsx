@@ -559,7 +559,7 @@ export function Reader({
           </p>
           <p>
             Word study: Open Scriptures Hebrew morphology (CC BY 4.0) with the Strong Hebrew lexicon (public domain).
-            MorphGNT (CC BY-SA 3.0) with the Dodson Greek lexicon (public domain).
+            MorphGNT (CC BY-SA 3.0) with the Dodson Greek lexicon (public domain). Compact interlinear glosses: <a href="https://www.STEPBible.org/" className="underline">STEP Bible</a> and Tyndale House Cambridge (<a href="https://creativecommons.org/licenses/by/4.0/" className="underline">CC BY 4.0</a>; <a href="https://stepbible.github.io/STEPBible-Data/" className="underline">source</a>, shortened labels).
           </p>
           <p>
             Book of Mormon: 1830 Palmyra and 1920 editions, U.S. public domain. Digitized by BYU OpenScripture,

@@ -15,11 +15,15 @@ export function alignInterlinear(original:string,tokens:unknown):InterlinearWord
   positions.set(token.position,token);
  }
  return words.map((surface,position)=>{
-  const raw=positions.get(position)?.gloss;
-  const gloss=typeof raw==="string"?raw.replace(/\s+/gu," ").trim():"";
-  if(!gloss)return {position,surface,gloss:null};
-  const parts=Array.from(new Intl.Segmenter(undefined,{granularity:"grapheme"}).segment(gloss),item=>item.segment);
-  return {position,surface,gloss:parts.length>54?parts.slice(0,53).join("")+"…":gloss};
+  const token=positions.get(position);
+  // Older cached token payloads may lack commonGloss. Only use a complete,
+  // already-short lexical label; never slice dictionary prose.
+  const compact=(raw:unknown)=>{
+   const gloss=typeof raw==="string"?raw.replace(/\s+/gu," ").trim():"";
+   return gloss.length<=30&&gloss.split(" ").length<=4&&/^[A-Za-z][A-Za-z'’ -]*$/u.test(gloss)?gloss:null;
+  };
+  const gloss=compact(token?.commonGloss)??(token?.commonGloss===undefined?compact(token?.gloss):null);
+  return {position,surface,gloss};
  });
 }
 

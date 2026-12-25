@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { commonInterlinearGloss } from "../lib/common-interlinear-gloss";
 import {alignInterlinear,interlinearEligible,interlinearPreferenceKey} from "../lib/interlinear";
 const he="בְּרֵאשִׁית בָּרָא אֱלֹהִים־";
 const tokens=[{position:0,surface:"בְּרֵאשִׁית",gloss:"beginning"},{position:1,surface:"בָּרָא",gloss:"create"},{position:2,surface:"אֱלֹהִים־",gloss:null}];
@@ -10,7 +11,17 @@ assert.equal(alignInterlinear(he,[tokens[0],{...tokens[1],surface:"ברא"},toke
 assert.equal(alignInterlinear(he,[tokens[0],tokens[1],{...tokens[2],surface:"אֱלֹהִים"}]),null);
 assert.deepEqual(alignInterlinear("Ἐν ἀρχῇ",[{position:0,surface:"Ἐν".normalize("NFD"),gloss:"in"},{position:1,surface:"ἀρχῇ",gloss:"beginning"}])?.map(w=>w.gloss),["in","beginning"]);
 assert.equal(alignInterlinear("λέγω",[{position:-1,surface:"λέγω",gloss:"say"}]),null);
-assert.equal(alignInterlinear("λέγω",[{position:0,surface:"λέγω",gloss:"😀".repeat(100)}])?.[0].gloss?.endsWith("…"),true);
+assert.equal(alignInterlinear("λέγω",[{position:0,surface:"λέγω",gloss:"😀".repeat(100)}])?.[0].gloss,null);
+assert.equal(alignInterlinear("λέγω",[{position:0,surface:"λέγω",gloss:"say; speak; tell"}])?.[0].gloss,null);
+assert.equal(alignInterlinear("λέγω",[{position:0,surface:"λέγω",gloss:"to say; to speak",commonGloss:"say"}])?.[0].gloss,"say");
+assert.equal(alignInterlinear("λέγω",[{position:0,surface:"λέγω",gloss:"say",commonGloss:null}])?.[0].gloss,null);
+assert.deepEqual(["H7225","H1254","H430","H853","H8064","H776"].map(commonInterlinearGloss),["beginning","to create","God","object marker","heaven","earth"]);
+assert.equal(commonInterlinearGloss("G3056"),"word");
+assert.equal(commonInterlinearGloss("H0430"),"God");
+assert.equal(commonInterlinearGloss("H430 · H1254"),null);
+assert.equal(commonInterlinearGloss("H430 · H0430"),"God");
+assert.equal(commonInterlinearGloss("H430a"),null);
+assert.equal(commonInterlinearGloss("H99999"),null);
 assert(interlinearEligible("he")&&interlinearEligible("grc")&&interlinearEligible("hbo"));assert(!interlinearEligible("ar")&&!interlinearEligible("en"));
 assert.notEqual(interlinearPreferenceKey(null,"genesis"),interlinearPreferenceKey("public","genesis"));
 assert.notEqual(interlinearPreferenceKey("project-a","genesis"),interlinearPreferenceKey("project-b","genesis"));

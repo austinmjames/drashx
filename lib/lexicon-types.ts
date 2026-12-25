@@ -12,6 +12,8 @@ export type LexiconToken = {
   person: string | null;
   tenseOrStem: string | null;
   gloss: string | null;
+  /** Optional source-backed common lexical gloss, not a contextual translation. */
+  commonGloss?: string | null;
   lexiconId: string | null;
   morphCode: string | null;
 };
