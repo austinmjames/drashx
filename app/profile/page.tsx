@@ -16,7 +16,7 @@ import { Suspense } from "react";
 import { currentPrivacyPublication } from "@/lib/privacy-publication";
 import { decodeUsernameStatus, usernameExplanation } from "@/lib/username-status";
 import { parseAvatar } from "@/lib/avatar";
-import { CollaborationName } from "./collaboration-name";
+import { collaborationName } from "@/lib/collaboration-identity";
 import { AvatarPicker } from "./avatar-picker";
 import { currentUser } from "@/lib/supabase/server";
 import { emptyDraft, profileInterests, publicProfileHref } from "@/lib/public-profile";
@@ -45,7 +45,7 @@ function SectionArrow() {
   return <ChevronDown aria-hidden="true" className="ms-auto size-4 shrink-0 group-open:rotate-180" />;
 }
 
-async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:string; saved?:string; collaborationSaved?:string;creditSaved?:string;projectCreditSaved?:string}>}) {
+async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:string; saved?:string;creditSaved?:string;projectCreditSaved?:string}>}) {
   const query=await searchParams;
   const {supabase,user}=await currentUser();
   if(!supabase||!user)redirect("/login?next=/profile");
@@ -76,12 +76,13 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
     "project-credit-stale":"The choice could not be saved. Review current project membership and Pro eligibility.",
     "credit-invalid":"Choose a Credit name of up to 80 characters.",
     "credit-stale":"Your publication credit was not saved. Reload and review your current choice.",
-    "collaboration-name":"Choose a name of 1–80 characters.",
-    "collaboration-stale":"Your name was changed elsewhere. Reload and try again.",
     counts:"Your profile was saved, but the public counts were not changed.",
   };
 
   const published = Boolean(publicHref);
+  // One Name everywhere. Names that already differ stay so until their owner asks for one (#221).
+  const nameRevision=!identity.error&&Number.isSafeInteger(identity.data?.collaboration_revision)?identity.data!.collaboration_revision:null;
+  const shownName=collaborationName(identity.data?.collaboration_name),ownName=d.public_name||shownName||"",namesDiffer=nameRevision!==null&&!!d.public_name&&d.public_name!==shownName;
   const totals=totalsResult.error?null:decodeContributionTotals(totalsResult.data),portfolio=portfolioResult.error?null:decodePortfolioState(portfolioResult.data);
   const urlPrefix=new URL(siteUrl()).hostname+"/people/";
   const profileProjectList=(projects.data??[]).map(p=>({id:Number(p.id),title:String(p.title)}));
@@ -95,11 +96,10 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
       actions={snapshot&&publicHref&&<Link className={actionButtonClass("quiet",true)} href={publicHref} prefetch={false} aria-label="View public profile" title="View public profile"><Eye className="size-5" aria-hidden="true"/></Link>}/>
     {query.projectCreditSaved==="1"&&<RedirectSuccessToast message="Project Credit saved." parameter="projectCreditSaved"/>}
     {query.creditSaved==="1"&&<RedirectSuccessToast message="Publication credit saved." parameter="creditSaved"/>}
-    {query.collaborationSaved==="1"&&<RedirectSuccessToast message="Name saved." parameter="collaborationSaved"/>}
     {query.saved==="1" && <RedirectSuccessToast message="Profile saved." parameter="saved"/>}
     {error && <StatusNotice tone="error">{error}</StatusNotice>}
     {!snapshot||!username ? <StatusNotice tone="warning" retry>Your saved profile could not be loaded. Nothing was changed.</StatusNotice> :
-      <ProfileForm projectBioAvailable={!!bioVisibility?.enabled} key={snapshot.revision} action={saveProfileDraft} portfolio={portfolio} initial={{...d,show_photo_public:false}} revision={snapshot.revision} projects={profileProjectList} footer={(manageLinks||manageWorks)&&<nav aria-label="Profile management" className="flex min-w-0 flex-wrap gap-1 border-t border-border-subtle pt-2">
+      <ProfileForm projectBioAvailable={!!bioVisibility?.enabled} key={snapshot.revision} action={saveProfileDraft} portfolio={portfolio} initial={{...d,public_name:ownName,show_photo_public:false}} revision={snapshot.revision} projects={profileProjectList} footer={(manageLinks||manageWorks)&&<nav aria-label="Profile management" className="flex min-w-0 flex-wrap gap-1 border-t border-border-subtle pt-2">
         {manageLinks&&<Link className={actionButtonClass("quiet")} href="/profile/shares"><Share2 aria-hidden="true" className="size-4"/> Manage share links</Link>}
         {manageWorks&&<Link className={actionButtonClass("quiet")} href="/profile/publications"><LibraryBig aria-hidden="true" className="size-4"/> Published works</Link>}
       </nav>} identity={
@@ -107,7 +107,9 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
             <div className="grid min-w-0 grid-cols-[5.5rem_minmax(0,1fr)] items-start gap-3 sm:grid-cols-[6.5rem_minmax(0,1fr)]">
               <AvatarPicker initial={parseAvatar(d.avatar_look)} available={!avatarCapability.error&&avatarCapability.data===true} revision={snapshot.revision}/>
               <div className="grid min-w-0 gap-2">
-                <label className={label}>Name<input name="public_name" form="profile-editor" aria-label="Public profile name" autoComplete="nickname" className={field+" font-normal"} defaultValue={d.public_name} maxLength={80}/></label>
+                <label className={label}>Name<input name="public_name" form="profile-editor" autoComplete="nickname" required={!!ownName} className={field+" font-normal"} defaultValue={ownName} maxLength={80}/></label>
+                {nameRevision!==null&&<input type="hidden" name="name_revision" form="profile-editor" value={nameRevision}/>}
+                {namesDiffer&&<Switch name="one_name" form="profile-editor" label={shownName?`Collaborators see “${shownName}”. Use this name instead`:"Show this name to project collaborators"} defaultChecked={false}/>}
                 <label className={label}>Status update<input name="status" form="profile-editor" className={field} defaultValue={d.status} maxLength={160}/></label>
                 <label className={label}>Bio<textarea name="bio" aria-label="Bio" form="profile-editor" className={`${field} py-2`} defaultValue={d.bio} maxLength={2000} rows={3}/></label>
               </div>
@@ -119,8 +121,7 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
                 </span>
                 <span id="profile-username-eligibility" className="text-xs text-fg-secondary-elevated">{usernameExplanation(username)}</span>
               </label>
-              {!identity.error&&identity.data&&Number.isSafeInteger(identity.data.collaboration_revision)&&<CollaborationName name={identity.data.collaboration_name} revision={String(identity.data.collaboration_revision)}/>}
-              {identity.error&&<StatusNotice tone="warning" retry>Your collaboration name could not be loaded.</StatusNotice>}
+              {identity.error&&<StatusNotice tone="warning" retry>The name your collaborators see could not be loaded.</StatusNotice>}
               {(credit||projectCredits)&&<Link href="/profile/credits" className="flex min-h-11 items-center justify-between gap-2 border-t border-border-subtle pt-2 text-sm font-medium text-fg-primary focus-visible:outline-2 focus-visible:outline-focus-ring">Manage credits <ChevronDown aria-hidden="true" className="size-4 -rotate-90 rtl:rotate-90"/></Link>}
           </section>}>
           <div data-profile-editor-sections className="grid min-w-0 divide-y divide-border-subtle rounded-xl border border-border-subtle bg-md-surface-container">
