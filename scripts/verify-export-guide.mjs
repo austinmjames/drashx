@@ -83,7 +83,8 @@ try {
   }
   assert.ok(ready);
   browser = await chromium.launch({ executablePath: await bundled.executablePath(), args: bundled.args });
-  for (const [width, id, theme] of [...(process.argv.includes("--navigation-only")?[[320,editor,"light"],[390,viewer,"dark"]]:[]),[390, editor, "dark"], [1280, editor, "light"], [1280, viewer, "dark"]]) {
+  const stalePreview = process.argv.includes("--stale-preview");
+  for (const [width, id, theme] of stalePreview ? [[320,editor,"light"],[390,editor,"dark"],[768,viewer,"light"],[1280,editor,"dark"]] : [...(process.argv.includes("--navigation-only")?[[320,editor,"light"],[390,viewer,"dark"]]:[]),[390, editor, "dark"], [1280, editor, "light"], [1280, viewer, "dark"]]) {
     const context = await browser.newContext({ viewport: { width, height: 900 }, hasTouch: width < 768, isMobile: width < 768, colorScheme: theme });
     await context.addCookies([{ name: "sb-127-auth-token", value: session(id), url: base }]);
     if(process.argv.includes("--sepia"))await context.addInitScript(()=>{if(!localStorage.getItem("drashx-reader-prefs"))localStorage.setItem("drashx-reader-prefs",JSON.stringify({theme:"sepia"}));});
@@ -92,6 +93,46 @@ try {
     const errors = [];
     await context.route("**/*",r=>new URL(r.request().url()).origin===base||r.request().url().startsWith("blob:")?r.continue():r.abort());
     page.on("pageerror", error => errors.push(error.message));
+    if(stalePreview) {
+      await page.goto(base + "/projects/" + project.slug + "/export");
+      await page.getByRole("heading", {name:"Export", exact:true}).waitFor();
+      assert.equal(await page.getByText("Published Editions",{exact:true}).count(),0);
+      const build=page.getByRole("button",{name:"Build preview",exact:true});
+      const link=page.getByRole("link",{name:/Download (standard|KDP hardcover) PDF/});
+      const ready=page.getByRole("status").filter({hasText:/PDF preview ready/});
+      const jump=page.getByRole("button",{name:"Go to PDF preview",exact:true});
+      await build.click(); await link.waitFor(); await ready.waitFor();
+      const oldUrl=await link.getAttribute("href"); assert(oldUrl?.startsWith("blob:"));
+      assert.equal(await page.evaluate(async url=>(await (await fetch(url)).blob()).size>0,oldUrl),true);
+      let failPreview=true, failSave=false;
+      let unblock;
+      const gate=new Promise(resolve=>{unblock=resolve;});
+      await page.route("**/export/pdf",async route=>{
+        const body=route.request().postDataJSON();
+        if(body.intent==="preview"&&failPreview){await gate;await route.fulfill({status:409,contentType:"application/json",body:JSON.stringify({error:"Preview changed. Build again."})});return;}
+        if(body.intent==="save"&&failSave){await route.fulfill({status:409,contentType:"application/json",body:JSON.stringify({error:"Defaults could not be saved."})});return;}
+        await route.continue();
+      });
+      await build.click();
+      await page.getByRole("status").filter({hasText:"Building a print preview."}).waitFor();
+      assert.equal(await link.count(),0); assert.equal(await jump.count(),0);
+      assert.equal(await page.evaluate(async url=>{try{await fetch(url);return false;}catch{return true;}},oldUrl),true,"Rebuild must revoke old PDF URL immediately");
+      unblock(); await page.getByRole("alert").getByText("Preview changed. Build again.").waitFor();
+      assert.equal(await link.count(),0); assert.equal(await jump.count(),0); assert.equal(await ready.count(),0);
+      failPreview=false; await build.click(); await link.waitFor(); await ready.waitFor();
+      const freshUrl=await link.getAttribute("href"); assert(freshUrl&&freshUrl!==oldUrl);
+      if(id===editor){
+        failSave=true;
+        await page.getByRole("button",{name:"Save defaults",exact:true}).click();
+        await page.getByRole("alert").getByText("Defaults could not be saved.").waitFor();
+        await jump.waitFor(); await ready.waitFor();
+        assert.equal(await link.getAttribute("href"),freshUrl,"Save failure must retain current valid PDF");
+      } else assert.equal(await page.getByRole("button",{name:"Save defaults",exact:true}).count(),0);
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      assert.deepEqual(errors,[]);
+      console.log(width,theme,id===viewer?"viewer":"editor","same-settings rebuild revokes previous proof, failed preview hides download, retry restores it, save failure retains it PASS");
+      await context.close(); continue;
+    }
     if(process.argv.includes("--navigation-only")) await page.goto(base+"/help/user-guide");
     else {
       await page.goto(base + "/settings");

@@ -38,11 +38,13 @@ export function ProjectBadgeSettings({ slug, name, saved, richIconsReady }: { sl
   const [activeMode, setActiveMode] = useState<"save" | "reset" | null>(null);
   const running = useRef(false);
   const router = useRouter();
-  const modal = useRef<HTMLDialogElement>(null);
+  const modal = useRef<HTMLDialogElement>(null), heading = useRef<HTMLHeadingElement>(null);
   const [editorSession,setEditorSession]=useState(0);
   const [siteTheme,setSiteTheme]=useState<ProjectIconPreviewSurface>("light");
   const titleId = useId();
-  function openEditor(){setSiteTheme(document.documentElement.classList.contains("dark")?"dark":(document.documentElement.dataset.theme==="sepia"||document.documentElement.classList.contains("sepia"))?"sepia":"light");setEditorSession(s=>s+1);setDraft({...saved??automaticProjectBadge(name),icon_config:undefined});setCustom(Boolean(saved));setResult("");modal.current?.showModal();}
+  function openEditor(){setSiteTheme(document.documentElement.classList.contains("dark")?"dark":(document.documentElement.dataset.theme==="sepia"||document.documentElement.classList.contains("sepia"))?"sepia":"light");setEditorSession(s=>s+1);setDraft({...saved??automaticProjectBadge(name),icon_config:undefined});setCustom(Boolean(saved));setResult("");modal.current?.showModal();
+    // Start on the title, not Close, so a tap never opens it with a ring around the button.
+    heading.current?.focus({preventScroll:true});}
   function closeEditor(){if(!running.current)modal.current?.close();}
 
   function save(mode: "save" | "reset", form: FormData) {
@@ -82,7 +84,7 @@ export function ProjectBadgeSettings({ slug, name, saved, richIconsReady }: { sl
     </button>
     {(result==="saved"||result==="reset")&&<p role="status" className="text-xs text-fg-secondary">{result==="saved"?"Icon saved.":"Automatic icon restored."}</p>}
     <dialog ref={modal} aria-labelledby={titleId} onCancel={event=>{if(running.current)event.preventDefault();}} className={dialogSurfaceClass+" fixed inset-0 m-auto max-h-[90dvh] w-[min(36rem,calc(100%-2rem))] max-w-none overflow-y-auto overscroll-contain !bg-md-surface-container p-0"}>
-      <header className="flex items-center justify-between gap-2 px-4 pt-3"><h2 id={titleId} className="text-lg font-semibold">Project icon</h2><button type="button" aria-label="Close project icon editor" title="Close" onClick={closeEditor} disabled={pending||activeMode!==null} className="inline-grid size-11 place-items-center rounded-full hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><X className="size-5" aria-hidden="true"/></button></header>
+      <header className="flex items-center justify-between gap-2 px-4 pt-3"><h2 ref={heading} id={titleId} tabIndex={-1} className="text-lg font-semibold outline-none">Project icon</h2><button type="button" aria-label="Close project icon editor" title="Close" onClick={closeEditor} disabled={pending||activeMode!==null} className="inline-grid size-11 place-items-center rounded-full hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><X className="size-5" aria-hidden="true"/></button></header>
     {richIconsReady?<div className="min-w-0 px-3 pb-4 sm:px-4">
       <ProjectIconBuilder key={editorSession} initialConfig={iconConfigFromBadge(saved??automaticProjectBadge(name))} projectTitle={name} projectSubtitle="" projectMeta="" siteTheme={siteTheme} onSave={saveRich} saving={activeMode!==null} />
       <button type="button" className={accountSecondaryButtonClass+" mt-3"} disabled={activeMode!==null||pending} onClick={()=>save("reset",new FormData())}><RotateCcw aria-hidden="true" className="size-4"/>Reset to automatic</button>
