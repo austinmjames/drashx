@@ -36,6 +36,13 @@ export function publicAnalyticsPage(pathname: string): PublicAnalyticsPage | nul
   return null;
 }
 
+/** Where the choice may be asked: everywhere except while signing in, joining or accepting terms, so it never blinks in and out between pages. */
+export function mayAskAboutAnalytics(pathname: string) {
+  return !/^\/(?:login|register|auth|join|invite|account|legal\/accept)(?:\/|$)/.test(pathname);
+}
+
+export const analyticsVisitPattern = /^[1-9]\d{0,9}\.[1-9]\d{0,9}$/;
+
 export function canUsePublicAnalytics(preference: AnalyticsPreference | null, page: PublicAnalyticsPage | null, privacySignal: boolean) {
   return !privacySignal && page !== null && preference?.choice === "allow";
 }
