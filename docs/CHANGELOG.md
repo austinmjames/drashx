@@ -7,6 +7,7 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 ### Local candidate, awaiting review
 Branch `claude/search-citations-approvals`, built on #589, which must merge first. Nothing here is applied to the hosted database.
 
+- Find & Replace, project timelines, the map editor and the export studio use the shared lists, switches, segments and search box, with the explanatory text cut down. Find & Replace now reports a lost connection instead of stopping silently. No migration. (#332)
 - Project religion, verse numbering and base translation share one list with a check beside it. The check waits for a change, and lists are locked while their form saves. No migration. (#616)
 - Fields freeze while their form saves, so nothing typed late is lost: sources, glossary, style guide, timelines, maps, shared translation names, announcements, credits, profile, new project and registration. A failed save keeps the text and gives focus back. In Approvals only the button that was pressed shows progress. No migration. (#614, #615)
 - Blue is kept for the main action, underlined links and focus. Small text and icon buttons, counts, unread dots and result titles are neutral. Verse numbering, project religion and base translation save with a round check beside the choice. Explanations in Settings, Profile and Projects are cut to what someone needs in order to decide; who can see what is still said. No migration. (#332)

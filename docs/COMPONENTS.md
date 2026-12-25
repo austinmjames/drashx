@@ -65,7 +65,7 @@ Check for dynamic use before deleting.
 
 | File | Exports | Used by | Routes |
 | --- | --- | --- | --- |
-| `account-fields.tsx` | `accountControlClass`, `accountButtonClass`, `accountSecondaryButtonClass`, `authenticationButtonClass`, `ProfileInitials` | 82 | every page |
+| `account-fields.tsx` | `accountControlClass`, `accountButtonClass`, `accountSecondaryButtonClass`, `authenticationButtonClass`, `ProfileInitials` | 81 | every page |
 | `account-prefs-sync.tsx` | `AccountPrefsSync` | 1 | every page |
 | `action-button.tsx` | `actionButtonClass`, `AddAction`, `AddActionLink` | 74 | every page |
 | `action-confirmation.tsx` | `useActionConfirmation` | 26 | every page |
@@ -86,7 +86,7 @@ Check for dynamic use before deleting.
 | `editor-chrome.tsx` | `editorCardClass`, `editorTextClass`, `editorTitleClass`, `editorToolClass`, `EditorToolbar`, `EditorFooter` | 6 | `/projects/[slug]/commentary/[book]/[chapter]`, `/projects/[slug]/commentary/[book]/[chapter]/introductions/[article]`, `/projects/[slug]/sections/[work]/[[...segments]]`, `/read/[book]/[chapter]` |
 | `expand-collapse.tsx` | `ExpandCollapse` | 4 | every page |
 | `footnote-text.tsx` | `FootnoteText` | 6 | `/projects/[slug]/articles`, `/projects/[slug]/articles/import`, `/projects/[slug]/commentary/[book]/[chapter]` and 6 more |
-| `form-field.tsx` | `inputClass`, `fieldClass`, `Field` | 14 | `/messages/[id]`, `/messages/new`, `/projects/[slug]/articles/import` and 8 more |
+| `form-field.tsx` | `inputClass`, `fieldClass`, `Field` | 16 | `/messages/[id]`, `/messages/new`, `/projects/[slug]/articles/import` and 10 more |
 | `form-lock.tsx` | `FormLock`, `FormPending` | 12 | `/account/details`, `/people/[handle]`, `/profile` and 8 more |
 | `gemini-avatar-art.tsx` | `geminiAvatarConfig`, `GeminiAvatarArt`, `GeminiAvatarOptionArt` | 2 | every page |
 | `global-navigation-client.tsx` | `showGlobalNavigation`, `GlobalNavigationPlaceholder`, `GlobalNavigationClient` | 2 | every page |
@@ -164,12 +164,12 @@ Check for dynamic use before deleting.
 | `route-feedback.tsx` | `RouteFeedbackProvider`, `useRouteFeedback` | 4 | every page |
 | `save-select.tsx` | `SaveSelect` | 2 | `/projects/[slug]` |
 | `scripture-search-dialog.tsx` | `ScriptureSearchDialog` | 1 | every page |
-| `search-field.tsx` | `searchPillClass`, `SearchField` | 16 | every page |
+| `search-field.tsx` | `searchPillClass`, `SearchField` | 17 | every page |
 | `section-display-registration.tsx` | `SectionDisplayRegistration` | 2 | `/projects/[slug]/sections/[work]/[[...segments]]`, `/read/sections/[work]/[[...segments]]` |
 | `section-export-button.tsx` | `SectionExportButton` | 2 | `/projects/[slug]/export`, `/projects/[slug]/sections/[work]/[[...segments]]` |
 | `segment-class.ts` | `segmentTrackClass`, `segmentClass`, `segmentStackedClass` | 12 | every page |
-| `segmented.tsx` | `Segmented` | 1 | every page |
-| `select-menu.tsx` | `SelectMenu`, `FormSelectMenu` | 31 | every page |
+| `segmented.tsx` | `Segmented` | 2 | every page |
+| `select-menu.tsx` | `SelectMenu`, `FormSelectMenu` | 33 | every page |
 | `semantic-icons.ts` | `semanticIcons`, `projectDestinationIcons` | 14 | every page |
 | `site-footer.tsx` | `SiteFooter` | 1 | every page |
 | `site-header-frame.tsx` | `SiteHeaderFrame` | 1 | every page |
@@ -183,7 +183,7 @@ Check for dynamic use before deleting.
 | `status-notice.tsx` | `StatusNotice` | 87 | every page |
 | `sticky-chapter-header.tsx` | `StickyChapterHeader` | 1 | `/projects/[slug]/commentary/[book]/[chapter]`, `/read/[book]/[chapter]` |
 | `studio-project-title.tsx` | `StudioProjectTitle`, `StudioProjectSwitcher` | 2 | `/projects/[slug]/commentary/[book]/[chapter]`, `/read/[book]/[chapter]` |
-| `switch.tsx` | `SwitchTrack`, `Switch` | 9 | every page |
+| `switch.tsx` | `SwitchTrack`, `Switch` | 12 | every page |
 | `use-carousel-edges.ts` | `useCarouselEdges` | 3 | `/profile`, `/projects/[slug]`, `/projects/[slug]/commentary/[book]/[chapter]` and 4 more |
 | `use-interlinear.ts` | `useInterlinear`, `setInterlinear` | 2 | every page |
 | `use-overlay-scroll.ts` | `bindOverlayScroll`, `useOverlayScroll` | 6 | every page |

@@ -250,7 +250,7 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
           </div>
           {(researchPicker.length>0||!!values.researchArtifacts?.length)&&<fieldset className="grid min-w-0 gap-1 rounded-2xl bg-md-surface-container p-3">
             <legend className="px-2 text-sm font-medium">Research appendices</legend>
-            <p className="text-xs text-fg-secondary">Select project maps and timelines to include as printable appendix pages. Nothing is selected automatically.</p>
+            <p className="text-xs text-fg-secondary">Printed as appendix pages.</p>
             {researchPicker.map(item=><label key={item.key} className="flex min-h-11 items-center gap-2 text-sm"><input className="size-5 shrink-0" type="checkbox" checked={values.researchArtifacts?.includes(item.key)??false} onChange={event=>set("researchArtifacts",event.target.checked?[...new Set([...(values.researchArtifacts??[]),item.key])]:values.researchArtifacts?.filter(key=>key!==item.key)??[])}/><span className="min-w-0 wrap-anywhere"><bdi>{item.title}</bdi> <span className="text-xs text-fg-secondary">{item.kind==="map"?"Map":"Timeline"}</span></span></label>)}
             {values.researchArtifacts?.some(key=>!researchPicker.some(item=>item.key===key))&&<button type="button" className={button} onClick={()=>set("researchArtifacts",(values.researchArtifacts??[]).filter(key=>researchPicker.some(item=>item.key===key)))}>Remove unavailable selections</button>}
           </fieldset>}
@@ -283,7 +283,7 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
                 <input className="size-5 shrink-0" type="checkbox" checked={values[key]??false} onChange={e=>set(key,e.target.checked||undefined)}/>{label}
               </label>)}
           </div>
-          <p className="text-xs text-fg-secondary">Indexes cover your commentary, articles and footnotes, not the Scripture text.</p>
+          <p className="text-xs text-fg-secondary">Built from your commentary, articles and footnotes.</p>
           {(tools||values.bibliography)&&<div className={field}><span>Bibliography</span>
             <SelectMenu fullWidth label="Bibliography" value={values.bibliography??"none"} descriptionId={`${numberingId}-bibliography`}
               options={[{value:"none",label:"None"},...BIBLIOGRAPHY_STYLES] as const} onChange={value=>set("bibliography",value==="none"?undefined:value)}/>

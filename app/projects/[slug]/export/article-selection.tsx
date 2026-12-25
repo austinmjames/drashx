@@ -54,7 +54,7 @@ export function ExportArticleSelection({articles, excluded, onChange, references
   </>;
   if (!articles.length) return <p className="text-sm text-fg-secondary">This project doesn’t have any articles yet.</p>;
   return <>
-    <p className="text-xs text-fg-secondary">All articles are selected by default. Removed articles return to the picker. Only articles that match the export range are printed. References are checked across this project.</p>
+    <p className="text-xs text-fg-secondary">Only articles in the export range are printed.</p>
     {!referencesComplete && <p className="text-sm text-fg-secondary">Some references couldn’t be checked. Review links before leaving articles out.</p>}
     <div className="grid min-w-0 items-start gap-3 md:grid-cols-2">
       <section className={panel} aria-labelledby={`${uid}-picker`}>
