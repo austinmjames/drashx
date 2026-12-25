@@ -7,6 +7,7 @@ const replaced = /gemini|project-icon\/|custom-avatar|preset-avatar|project-badg
 for (const file of readdirSync("app", { recursive: true, encoding: "utf8" }).filter(name => /\.tsx?$/u.test(name) && !replaced.test(name))) {
   for (const [text] of readFileSync(`app/${file}`, "utf8").matchAll(/"[^"\n]*"|'[^'\n]*'|`[^`]*`/gu)) {
     if (/(?<![:\w-])text-md-primary\b/u.test(text)) assert.match(text, /(?<![\w:-])underline(?![\w-])/u, `${file}: blue text without an underline`);
+    assert.ok(!(/bg-inverted/u.test(text) && /text-md-on-primary/u.test(text)), `${file}: an inverted fill takes text-fg-inverted`);
     assert.ok(!/rounded-full bg-md-primary px-/u.test(text), `${file}: counts are neutral`);
   }
 }

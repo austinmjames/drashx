@@ -1,4 +1,5 @@
 'use client';
+import { actionButtonClass } from "@/app/components/action-button";
 import { ButtonProgress } from "@/app/components/button-progress";
 import { StatusNotice } from "@/app/components/status-notice";
 import { StatusLine } from "@/app/components/status-line";
@@ -10,8 +11,7 @@ import type {NamedProjectTranslation} from '@/lib/named-project-translations';
 import type {ReplaceScope} from '@/lib/manuscript-replacement';
 import {previewManuscriptReplacement,commitManuscriptReplacement,undoManuscriptReplacement,type ReplaceRequest,type PreviewResult} from './actions';
 const field='min-h-11 w-full min-w-0 rounded-xl border border-border-subtle bg-md-surface-container px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-focus-ring';
-const primary='min-h-11 rounded-full bg-inverted px-5 py-2 font-medium text-md-on-primary disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-focus-ring';
-const secondary='min-h-11 rounded-full bg-md-surface-high px-4 py-2 text-sm font-medium disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-focus-ring';
+const primary=actionButtonClass('primary')+' justify-self-start',secondary=actionButtonClass('tonal')+' justify-self-start';
 type Receipt={request:Pick<ReplaceRequest,'workId'|'editionId'>;batch:string;count:number;records?:boolean};
 export function FindReplaceClient({slug,title,editions,books,initialReceipt}:{slug:string;title:string;editions:NamedProjectTranslation[];books:{id:number;title:string;work_id:number}[];initialReceipt:Receipt|null}){
  const [editionId,setEditionId]=useState<number|null>(null),[bookId,setBookId]=useState<number|null>(null),[scope,setScope]=useState<ReplaceScope>('translation'),[query,setQuery]=useState(''),[replacement,setReplacement]=useState(''),[options,setOptions]=useState(DEFAULT_REPLACE_OPTIONS),[preview,setPreview]=useState<Extract<PreviewResult,{ok:true}>|null>(null),[selected,setSelected]=useState<string[]>([]),[busy,setBusy]=useState(false),[notice,setNotice]=useState(''),[receipt,setReceipt]=useState<Receipt|null>(initialReceipt);
