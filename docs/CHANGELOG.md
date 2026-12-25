@@ -4,6 +4,14 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## December 25, 2026
 
+### Avatar refresh, awaiting review
+Branch `claude/avatar-refresh`, from main. **Run migration `20261225190000_avatar_second_colors.sql` first**; it only widens what counts as a valid avatar and changes no saved one.
+
+- "None" is a gray crossed circle everywhere in the avatar and project icon makers, and every set of colors is one row that scrolls sideways.
+- Clothes, hats and glasses have a color and a second color. Beards have their own color, and lips can be colored. Sidelocks moved to Hair and match it.
+- Redrawn: beards (with five o’clock shadow and gruff), mustaches, jackets, cardigan, hoodie, tichel (and a long one), a larger kiss, earrings on the ears, bow tie, cigar and one name tag without words. A yellow glow replaces the halo. Nine more kinds of eyes, two more outfits, browline and cat-eye frames.
+- Avatars saved earlier keep every choice that still exists; the rest go back to the starting look. (#332)
+
 ### Local candidate, awaiting review
 Branch `claude/search-citations-approvals`, built on #589, which must merge first. Nothing here is applied to the hosted database.
 

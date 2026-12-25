@@ -4,10 +4,6 @@
   <!-- Every individual part is a separate named <g id="..."> layer. -->
   <!-- Toggle visibility via display="inline" / display="none" in Figma, Illustrator, or React. -->
 <defs>
-  <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0%" stop-color="#dceeff"/>
-    <stop offset="100%" stop-color="#d6e6f9"/>
-  </linearGradient>
   <radialGradient id="skinGrad" cx="42%" cy="32%" r="68%">
     <stop offset="0%" stop-color="#f9dfd0"/>
     <stop offset="56%" stop-color="#f4c8ab"/>
@@ -58,11 +54,6 @@
     <stop offset="0%" stop-color="#1e2636"/>
     <stop offset="100%" stop-color="#141923"/>
   </linearGradient>
-  <linearGradient id="clothAccentGrad" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0%" stop-color="#ffffff"/>
-    <stop offset="55%" stop-color="#f5f6f8"/>
-    <stop offset="100%" stop-color="#d8dce6"/>
-  </linearGradient>
   <linearGradient id="hwGrad" x1="0.25" y1="0" x2="0.75" y2="1">
     <stop offset="0%" stop-color="#4e5668"/>
     <stop offset="48%" stop-color="#1f232c"/>
@@ -97,12 +88,6 @@
     <line x1="2.4" y1="0" x2="2.4" y2="4.8" stroke="#000000" stroke-opacity="0.12" stroke-width="1.3"/>
     <line x1="0.8" y1="0" x2="0.8" y2="4.8" stroke="#ffffff" stroke-opacity="0.12" stroke-width="0.8"/>
   </pattern>
-  <pattern id="tichelPat" width="14.4" height="14.4" patternUnits="userSpaceOnUse">
-    <circle cx="4" cy="4" r="1.8" fill="#f0cf99" fill-opacity="0.65"/>
-    <circle cx="11.2" cy="10.4" r="1.4" fill="#d4aa6e" fill-opacity="0.55"/>
-    <path d="M9.6 2.4 L12 4.8 L9.6 7.2 L7.2 4.8 Z" fill="#6d86b0" fill-opacity="0.34"/>
-    <circle cx="3.2" cy="12" r="0.9" fill="#ffffff" fill-opacity="0.4"/>
-  </pattern>
   <pattern id="kufiPat" width="8" height="8" patternUnits="userSpaceOnUse">
     <circle cx="4" cy="4" r="1.4" fill="#c8c5bc" fill-opacity="0.55"/>
     <circle cx="0" cy="0" r="0.9" fill="#a8a49b" fill-opacity="0.38"/>
@@ -110,21 +95,11 @@
     <circle cx="0" cy="8" r="0.9" fill="#a8a49b" fill-opacity="0.38"/>
     <circle cx="8" cy="8" r="0.9" fill="#a8a49b" fill-opacity="0.38"/>
   </pattern>
-  <linearGradient id="sportLens" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0%" stop-color="#193b5c"/>
-    <stop offset="45%" stop-color="#2ea8c9"/>
-    <stop offset="100%" stop-color="#121e2b"/>
-  </linearGradient>
   <linearGradient id="snowLens" x1="0" y1="0" x2="1" y2="0.8">
     <stop offset="0%" stop-color="#ff8c66"/>
     <stop offset="48%" stop-color="#ffd56b"/>
     <stop offset="100%" stop-color="#4bc0c8"/>
   </linearGradient>
-  <radialGradient id="haloGlow" cx="50%" cy="50%" r="50%">
-    <stop offset="0%" stop-color="#fff7cc" stop-opacity="0.95"/>
-    <stop offset="65%" stop-color="#ffd65a" stop-opacity="0.55"/>
-    <stop offset="100%" stop-color="#ffd65a" stop-opacity="0"/>
-  </radialGradient>
   <linearGradient id="wingWhite" x1="0" y1="0" x2="1" y2="1">
     <stop offset="0%" stop-color="#ffffff"/>
     <stop offset="65%" stop-color="#eaf0f8"/>
@@ -153,6 +128,36 @@
   <clipPath id="hairClipFemaleClosedHat">
     <rect x="0" y="92" width="256" height="164"/>
   </clipPath>
+  <linearGradient id="trimGrad" x1="0.2" y1="0" x2="0.8" y2="1">
+    <stop offset="0%" stop-color="#ffffff"/>
+    <stop offset="45%" stop-color="#f5f6f8"/>
+    <stop offset="88%" stop-color="#e6e8ee"/>
+    <stop offset="100%" stop-color="#d8dce6"/>
+  </linearGradient>
+  <linearGradient id="trimDarkGrad" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#e2e5ec"/>
+    <stop offset="100%" stop-color="#c9ced9"/>
+  </linearGradient>
+  <linearGradient id="beardGrad" x1="0.2" y1="0" x2="0.8" y2="1">
+    <stop offset="0%" stop-color="#6e574c"/>
+    <stop offset="42%" stop-color="#433128"/>
+    <stop offset="82%" stop-color="#32231e"/>
+    <stop offset="100%" stop-color="#221716"/>
+  </linearGradient>
+  <linearGradient id="beardDarkGrad" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#32231e"/>
+    <stop offset="100%" stop-color="#1b1312"/>
+  </linearGradient>
+  <pattern id="shadowPat" width="4" height="4" patternUnits="userSpaceOnUse">
+    <circle cx="1" cy="1" r="0.62" fill="var(--beard, #32231e)"/>
+    <circle cx="3" cy="3" r="0.62" fill="var(--beard, #32231e)"/>
+  </pattern>
+  <radialGradient id="glowGrad" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#ffdf6b"/>
+    <stop offset="62%" stop-color="#ffd95c" stop-opacity="0.95"/>
+    <stop offset="82%" stop-color="#ffe48a" stop-opacity="0.5"/>
+    <stop offset="100%" stop-color="#ffeeb0" stop-opacity="0"/>
+  </radialGradient>
 </defs>
   <g id="01-background">
     <rect id="bg--pastel" width="256" height="256" fill="url(#bgGrad)"/>
@@ -281,16 +286,16 @@
 <ellipse cx="128" cy="92" rx="64" ry="44" fill="url(#hwGrad)" filter="url(#softShadow)"/>
     </g>
     <g id="hat--female--tichel-back" display="none">
-<g filter="url(#softShadow)">
-      <path d="M72 119 C67 74 91 49 128 51 C165 49 189 74 184 119 Z" fill="url(#hwGrad)"/>
-      <path d="M72 119 C67 74 91 49 128 51 C165 49 189 74 184 119 Z" fill="url(#tichelPat)"/>
+      <path d="M70 126 C58 74 84 38 128 38 C172 38 198 74 186 126 C178 138 78 138 70 126 Z" fill="url(#hwGrad)" filter="url(#softShadow)"/>
     </g>
+    <g id="hat--female--tichel-long-back" display="none">
+      <path d="M70 126 C58 74 84 38 128 38 C172 38 198 74 186 126 C178 138 78 138 70 126 Z" fill="url(#hwGrad)" filter="url(#softShadow)"/>
     </g>
     <g id="hat--female--hijab-back" display="none">
 <path d="M128 54 C80 54 60 88 60 130 C60 166 68 192 50 222 L206 222 C188 192 196 166 196 130 C196 88 176 54 128 54 Z" fill="url(#hwGrad)" filter="url(#softShadow)"/>
     </g>
     <g id="hat--female--nun-veil-back" display="none">
-<path d="M128 54 C80 54 60 88 56 150 L48 232 L208 232 L200 150 C196 88 176 54 128 54 Z" fill="#1e222b" filter="url(#softShadow)"/>
+<path d="M128 54 C80 54 60 88 56 150 L48 232 L208 232 L200 150 C196 88 176 54 128 54 Z" fill="url(#hwGrad)" filter="url(#softShadow)"/>
     </g>
   </g>
   <!-- Neck column with soft chin ambient occlusion shadow (behind outfit collars) -->
@@ -307,49 +312,89 @@
   <!-- Tailored shoulders, jackets, collars, ties, shirts, thobe -->
   <g id="05-outfit">
     <g id="outfit--male--suit-jacket" display="inline">
-<path d="M35 260 C38.2 202.4 81.8 186.4 104 181 L152 181 C174.2 186.4 217.8 202.4 221 260 Z" fill="url(#clothGrad)" filter="url(#softShadow)"/>
-        <polygon points="104,181 152,181 128,260" fill="url(#clothAccentGrad)"/>
-        <path data-neckline="" d="M106 173 L150 173 L150 180 C150 188.2 141.2 193 128 193 C114.8 193 106 188.2 106 180 Z" fill="none"/>
-        <path d="M104 181 L86.4 203.4 L124.8 260 L107.2 184.2 Z" fill="url(#clothDarkGrad)"/>
-        <path d="M152 181 L169.6 203.4 L131.2 260 L148.8 184.2 Z" fill="url(#clothDarkGrad)"/>
+      <path d="M35 260 C38.2 202.4 81.8 186.4 104 181 L152 181 C174.2 186.4 217.8 202.4 221 260 Z" fill="url(#trimGrad)" filter="url(#softShadow)"/>
+      <path data-neckline="" d="M104 172 L152 172 L152 179 L128 195 L104 179 Z" fill="none"/>
+      <path data-tie="" d="M122.6 194 L133.4 194 L131.6 203 L124.4 203 Z" fill="url(#clothDarkGrad)"/>
+      <path data-tie="" d="M124.6 203 L131.4 203 L136 260 L120 260 Z" fill="url(#clothGrad)"/>
+      <path data-tie="" d="M124.6 203 L131.4 203" stroke="#000000" stroke-opacity="0.22" stroke-width="1"/>
+      <path d="M105.4 179 L128 194 L119 203 L108 190 Z" fill="url(#trimGrad)" stroke="#000000" stroke-opacity="0.2" stroke-width="0.9" stroke-linejoin="round"/>
+      <path d="M150.6 179 L128 194 L137 203 L148 190 Z" fill="url(#trimGrad)" stroke="#000000" stroke-opacity="0.2" stroke-width="0.9" stroke-linejoin="round"/>
+      <path d="M35 260 C38.2 202.4 81.8 186.4 104 181 L128 234 L128 260 Z" fill="url(#clothGrad)" filter="url(#softShadow)"/>
+      <path d="M221 260 C217.8 202.4 174.2 186.4 152 181 L128 234 L128 260 Z" fill="url(#clothGrad)" filter="url(#softShadow)"/>
+      <path d="M104 180 L91 194 L99 200 L90 205 L128 234 L128 229 Z" fill="url(#clothDarkGrad)" stroke="#000000" stroke-opacity="0.18" stroke-width="0.8" stroke-linejoin="round"/>
+      <path d="M152 180 L165 194 L157 200 L166 205 L128 234 L128 229 Z" fill="url(#clothDarkGrad)" stroke="#000000" stroke-opacity="0.18" stroke-width="0.8" stroke-linejoin="round"/>
+      <path d="M128 234 L128 260" stroke="#000000" stroke-opacity="0.28" stroke-width="1.3"/>
+      <circle cx="124.6" cy="241" r="2" fill="#000000" fill-opacity="0.35"/>
     </g>
     <g id="outfit--male--cardigan" display="none">
-<path d="M35 260 C38.2 202.4 81.8 186.4 104 181 L152 181 C174.2 186.4 217.8 202.4 221 260 Z" fill="url(#clothGrad)" filter="url(#softShadow)"/>
-        <path d="M35 260 C38.2 202.4 81.8 186.4 104 181 L152 181 C174.2 186.4 217.8 202.4 221 260 Z" fill="url(#knitPat)"/>
-        <path d="M104 181 L152 181 L137.6 260 L118.4 260 Z" fill="url(#clothAccentGrad)"/>
-        <path data-neckline="" d="M106 173 L150 173 L150 180 C150 188.2 141.2 193 128 193 C114.8 193 106 188.2 106 180 Z" fill="none"/>
-        <line x1="113.6" y1="198.6" x2="116.8" y2="260" stroke="url(#clothDarkGrad)" stroke-width="4"/>
-        <line x1="142.4" y1="198.6" x2="139.2" y2="260" stroke="url(#clothDarkGrad)" stroke-width="4"/>
-        <circle cx="116" cy="218" r="2.6" fill="#e5e7ec"/>
-        <circle cx="116.8" cy="236" r="2.6" fill="#e5e7ec"/>
+      <path d="M35 260 C38.2 202.4 81.8 186.4 104 181 L152 181 C174.2 186.4 217.8 202.4 221 260 Z" fill="url(#trimGrad)" filter="url(#softShadow)"/>
+      <path data-neckline="" d="M104 172 L152 172 L152 181 Q128 195 104 181 Z" fill="none"/>
+      <path d="M104 181 Q128 195 152 181" fill="none" stroke="url(#trimDarkGrad)" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M35 260 C38.2 202.4 81.8 186.4 104 181 C107 197 117 211 118 225 L118 260 Z" fill="url(#clothGrad)" filter="url(#softShadow)"/>
+      <path d="M35 260 C38.2 202.4 81.8 186.4 104 181 C107 197 117 211 118 225 L118 260 Z" fill="url(#knitPat)"/>
+      <path d="M221 260 C217.8 202.4 174.2 186.4 152 181 C149 197 139 211 138 225 L138 260 Z" fill="url(#clothGrad)" filter="url(#softShadow)"/>
+      <path d="M221 260 C217.8 202.4 174.2 186.4 152 181 C149 197 139 211 138 225 L138 260 Z" fill="url(#knitPat)"/>
+      <path d="M104 181 C107 197 117 211 118 225 L118 260" fill="none" stroke="url(#clothDarkGrad)" stroke-width="6.4" stroke-linecap="round"/>
+      <path d="M152 181 C149 197 139 211 138 225 L138 260" fill="none" stroke="url(#clothDarkGrad)" stroke-width="6.4" stroke-linecap="round"/>
+      <circle cx="138" cy="225" r="2" fill="url(#trimGrad)"/>
+      <circle cx="138" cy="238" r="2" fill="url(#trimGrad)"/>
+    </g>
+    <g id="outfit--male--sweater-vest" display="none">
+      <path d="M35 260 C38.2 202.4 81.8 186.4 104 181 L152 181 C174.2 186.4 217.8 202.4 221 260 Z" fill="url(#trimGrad)" filter="url(#softShadow)"/>
+      <path data-neckline="" d="M104 172 L152 172 L152 179 L128 195 L104 179 Z" fill="none"/>
+      <path d="M35 260 C38.2 202.4 81.8 186.4 104 181 L128 215 L152 181 C174.2 186.4 217.8 202.4 221 260 Z" fill="url(#clothGrad)"/>
+      <path d="M35 260 C38.2 202.4 81.8 186.4 104 181 L128 215 L152 181 C174.2 186.4 217.8 202.4 221 260 Z" fill="url(#knitPat)"/>
+      <path d="M104 181 L128 215" fill="none" stroke="url(#clothDarkGrad)" stroke-width="5" stroke-linecap="round"/>
+      <path d="M152 181 L128 215" fill="none" stroke="url(#clothDarkGrad)" stroke-width="5" stroke-linecap="round"/>
+      <path d="M103 178 L128 194 L117 203 L97 190 Z" fill="url(#trimGrad)" stroke="#000000" stroke-opacity="0.2" stroke-width="0.9" stroke-linejoin="round"/>
+      <path d="M153 178 L128 194 L139 203 L159 190 Z" fill="url(#trimGrad)" stroke="#000000" stroke-opacity="0.2" stroke-width="0.9" stroke-linejoin="round"/>
+      <path d="M62 207 C72 217 73 233 71 260 L35 260 C37 229 50 215 62 207 Z" fill="url(#trimGrad)" stroke="url(#clothDarkGrad)" stroke-width="1.6"/>
+      <path d="M194 207 C184 217 183 233 185 260 L221 260 C219 229 206 215 194 207 Z" fill="url(#trimGrad)" stroke="url(#clothDarkGrad)" stroke-width="1.6"/>
     </g>
     <g id="outfit--male--denim-jacket" display="none">
-<path d="M35 260 C38.2 202.4 81.8 186.4 104 181 L152 181 C174.2 186.4 217.8 202.4 221 260 Z" fill="url(#clothGrad)" filter="url(#softShadow)"/>
-        <path d="M105.6 181 L150.4 181 L140.8 260 L115.2 260 Z" fill="url(#clothAccentGrad)"/>
-        <path data-neckline="" d="M106 173 L150 173 L150 180 C150 188.2 141.2 193 128 193 C114.8 193 106 188.2 106 180 Z" fill="none"/>
-        <path d="M104 181 L89.6 198.6 L113.6 208.2 Z" fill="url(#clothDarkGrad)"/>
-        <path d="M152 181 L166.4 198.6 L142.4 208.2 Z" fill="url(#clothDarkGrad)"/>
-        <line x1="91.2" y1="208.8" x2="92.8" y2="256" stroke="#f0d9b8" stroke-opacity="0.48" stroke-width="1.1" stroke-dasharray="3.2 2.4"/>
-        <line x1="164.8" y1="208.8" x2="163.2" y2="256" stroke="#f0d9b8" stroke-opacity="0.48" stroke-width="1.1" stroke-dasharray="3.2 2.4"/>
-        <circle cx="111.2" cy="224" r="2.4" fill="url(#metalSilver)"/>
-        <circle cx="144.8" cy="224" r="2.4" fill="url(#metalSilver)"/>
+      <path d="M35 260 C38.2 202.4 81.8 186.4 104 181 L152 181 C174.2 186.4 217.8 202.4 221 260 Z" fill="url(#trimGrad)" filter="url(#softShadow)"/>
+      <path data-neckline="" d="M104 172 L152 172 L152 181 Q128 195 104 181 Z" fill="none"/>
+      <path d="M104 181 Q128 195 152 181" fill="none" stroke="url(#trimDarkGrad)" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M35 260 C38.2 202.4 81.8 186.4 104 181 L114 260 Z" fill="url(#clothGrad)" filter="url(#softShadow)"/>
+      <path d="M221 260 C217.8 202.4 174.2 186.4 152 181 L142 260 Z" fill="url(#clothGrad)" filter="url(#softShadow)"/>
+      <path d="M102.6 201 L110.6 260" fill="none" stroke="#ffffff" stroke-opacity="0.4" stroke-width="1" stroke-dasharray="3 2.2"/>
+      <path d="M153.4 201 L145.4 260" fill="none" stroke="#ffffff" stroke-opacity="0.4" stroke-width="1" stroke-dasharray="3 2.2"/>
+      <path d="M80 218 L98 218 L98 224 L89 228 L80 224 Z" fill="url(#clothDarkGrad)" stroke="#000000" stroke-opacity="0.18" stroke-width="0.7"/>
+      <path d="M80 218 L80 260 M98 218 L98 260" stroke="#000000" stroke-opacity="0.16" stroke-width="1" fill="none"/>
+      <path d="M176 218 L158 218 L158 224 L167 228 L176 224 Z" fill="url(#clothDarkGrad)" stroke="#000000" stroke-opacity="0.18" stroke-width="0.7"/>
+      <path d="M176 218 L176 260 M158 218 L158 260" stroke="#000000" stroke-opacity="0.16" stroke-width="1" fill="none"/>
+      <path d="M104 179 L89 195 L108 208 L109 189 Z" fill="url(#clothDarkGrad)" stroke="#000000" stroke-opacity="0.2" stroke-width="0.8" stroke-linejoin="round"/>
+      <path d="M152 179 L167 195 L148 208 L147 189 Z" fill="url(#clothDarkGrad)" stroke="#000000" stroke-opacity="0.2" stroke-width="0.8" stroke-linejoin="round"/>
+      <circle cx="108.2" cy="229" r="1.9" fill="url(#metalSilver)"/>
+      <circle cx="147.8" cy="229" r="1.9" fill="url(#metalSilver)"/>
     </g>
     <g id="outfit--male--utility-jacket" display="none">
-<path d="M35 260 C38.2 202.4 81.8 186.4 104 181 L152 181 C174.2 186.4 217.8 202.4 221 260 Z" fill="url(#clothGrad)" filter="url(#softShadow)"/>
-        <path d="M105.6 181 L150.4 181 L139.2 260 L116.8 260 Z" fill="url(#clothAccentGrad)"/>
-        <path data-neckline="" d="M106 173 L150 173 L150 180 C150 188.2 141.2 193 128 193 C114.8 193 106 188.2 106 180 Z" fill="none"/>
-        <path d="M104 181 L89.6 195.4 L116.8 206.6 Z" fill="url(#clothDarkGrad)"/>
-        <path d="M152 181 L166.4 195.4 L139.2 206.6 Z" fill="url(#clothDarkGrad)"/>
-        <rect x="150.4" y="220" width="25.6" height="11.2" rx="2.4" fill="url(#clothDarkGrad)"/>
-        <circle cx="163.2" cy="225.5" r="1.8" fill="#d9d5cc"/>
+      <path d="M35 260 C38.2 202.4 81.8 186.4 104 181 L152 181 C174.2 186.4 217.8 202.4 221 260 Z" fill="url(#trimGrad)" filter="url(#softShadow)"/>
+      <path data-neckline="" d="M104 172 L152 172 L152 181 Q128 195 104 181 Z" fill="none"/>
+      <path d="M104 181 Q128 195 152 181" fill="none" stroke="url(#trimDarkGrad)" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M35 260 C38.2 202.4 81.8 186.4 104 181 L114 260 Z" fill="url(#clothGrad)" filter="url(#softShadow)"/>
+      <path d="M221 260 C217.8 202.4 174.2 186.4 152 181 L142 260 Z" fill="url(#clothGrad)" filter="url(#softShadow)"/>
+      <path d="M104 181 L114 260" fill="none" stroke="url(#metalSilver)" stroke-width="2" stroke-dasharray="1.8 1.2"/>
+      <path d="M152 181 L142 260" fill="none" stroke="url(#metalSilver)" stroke-width="2" stroke-dasharray="1.8 1.2"/>
+      <rect x="156" y="217" width="24" height="26" rx="2.6" fill="url(#clothDarkGrad)"/>
+      <path d="M156 225 L180 225" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1.2"/>
+      <circle cx="168" cy="221.4" r="1.6" fill="url(#metalSilver)"/>
+      <path d="M104 179 L89 195 L108 208 L109 189 Z" fill="url(#clothDarkGrad)" stroke="#000000" stroke-opacity="0.2" stroke-width="0.8" stroke-linejoin="round"/>
+      <path d="M152 179 L167 195 L148 208 L147 189 Z" fill="url(#clothDarkGrad)" stroke="#000000" stroke-opacity="0.2" stroke-width="0.8" stroke-linejoin="round"/>
     </g>
     <g id="outfit--male--hoodie" display="none">
-<path d="M35 260 C38.2 202.4 81.8 186.4 104 181 L152 181 C174.2 186.4 217.8 202.4 221 260 Z" fill="url(#clothGrad)" filter="url(#softShadow)"/>
-        <path d="M96 185.8 Q128 211.4 160 185.8 L153.2 180 L102.8 180 Z" fill="url(#clothDarkGrad)"/>
-        <path data-neckline="" d="M106 173 L150 173 L150 192.55 Q128 204.65 106 192.55 Z" fill="none"/>
-        <path d="M96 185.8 Q128 211.4 160 185.8" fill="none" stroke="url(#clothDarkGrad)" stroke-width="8.8" stroke-linecap="round"/>
-        <line x1="116.8" y1="201.8" x2="115.2" y2="236" stroke="url(#clothAccentGrad)" stroke-width="2.6" stroke-linecap="round"/>
-        <line x1="139.2" y1="201.8" x2="140.8" y2="236" stroke="url(#clothAccentGrad)" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M35 260 C38.2 202.4 81.8 186.4 104 181 L152 181 C174.2 186.4 217.8 202.4 221 260 Z" fill="url(#clothGrad)" filter="url(#softShadow)"/>
+      <path data-neckline="" d="M105 172 L151 172 Q128 200 105 172 Z" fill="none"/>
+      <path d="M91 188 C94 175 101 170 105 172 Q128 200 151 172 C155 170 162 175 165 188 C159 203 142 210 128 210 C114 210 97 203 91 188 Z" fill="url(#clothDarkGrad)" filter="url(#softShadow)"/>
+      <path d="M105 172 Q128 200 151 172" fill="none" stroke="url(#trimGrad)" stroke-width="5" stroke-linecap="round"/>
+      <path d="M117 201.5 C115 208 117.4 216 115.6 224" fill="none" stroke="url(#trimGrad)" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M115.7 223 L115 229" stroke="url(#metalSilver)" stroke-width="3" stroke-linecap="round"/>
+      <path d="M139 201.5 C141 208 138.6 216 140.4 224" fill="none" stroke="url(#trimGrad)" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M140.3 223 L141 229" stroke="url(#metalSilver)" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="117" cy="201" r="2.5" fill="url(#metalSilver)"/>
+      <circle cx="117" cy="201" r="1.1" fill="#000000" fill-opacity="0.5"/>
+      <circle cx="139" cy="201" r="2.5" fill="url(#metalSilver)"/>
+      <circle cx="139" cy="201" r="1.1" fill="#000000" fill-opacity="0.5"/>
     </g>
     <g id="outfit--male--clerical-shirt" display="none">
 <path d="M35 260 C38.2 202.4 81.8 186.4 104 181 L152 181 C174.2 186.4 217.8 202.4 221 260 Z" fill="url(#clothGrad)" filter="url(#softShadow)"/>
@@ -358,53 +403,74 @@
         <path d="M104 190.6 L152 190.6" stroke="#000000" stroke-opacity="0.25" stroke-width="1.2"/>
     </g>
     <g id="outfit--male--white-shirt-tie" display="none">
-<path d="M35 260 C38.2 202.4 81.8 186.4 104 181 L152 181 C174.2 186.4 217.8 202.4 221 260 Z" fill="url(#clothGrad)" filter="url(#softShadow)"/>
-        <path data-neckline="" d="M106 173 L150 173 L150 179.65 L128 200 L106 179.65 Z" fill="none"/>
-        <path d="M104 177.8 L128 200.2 L92.8 198.6 Z" fill="#ffffff" stroke="#d5dbe6" stroke-width="1"/>
-        <path d="M152 177.8 L128 200.2 L163.2 198.6 Z" fill="#ffffff" stroke="#d5dbe6" stroke-width="1"/>
-        <polygon points="119.2,197 136.8,197 133.6,208.2 122.4,208.2" fill="url(#clothAccentGrad)"/>
-        <polygon points="122.4,208.2 133.6,208.2 140,260 116,260" fill="url(#clothAccentGrad)"/>
-        <line x1="124.8" y1="211.4" x2="120.8" y2="256" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1.6"/>
+      <path d="M35 260 C38.2 202.4 81.8 186.4 104 181 L152 181 C174.2 186.4 217.8 202.4 221 260 Z" fill="url(#trimGrad)" filter="url(#softShadow)"/>
+      <path data-neckline="" d="M104 172 L152 172 L152 179 L128 195 L104 179 Z" fill="none"/>
+      <path d="M128 197 L128 260" stroke="#000000" stroke-opacity="0.16" stroke-width="1.2"/>
+      <path data-tie="" d="M122.6 194 L133.4 194 L131.6 203 L124.4 203 Z" fill="url(#clothDarkGrad)"/>
+      <path data-tie="" d="M124.6 203 L131.4 203 L136 260 L120 260 Z" fill="url(#clothGrad)"/>
+      <path data-tie="" d="M124.6 203 L131.4 203" stroke="#000000" stroke-opacity="0.22" stroke-width="1"/>
+      <path d="M103 178 L128 194 L117 203 L95 190 Z" fill="url(#trimGrad)" stroke="#000000" stroke-opacity="0.22" stroke-width="0.9" stroke-linejoin="round"/>
+      <path d="M153 178 L128 194 L139 203 L161 190 Z" fill="url(#trimGrad)" stroke="#000000" stroke-opacity="0.22" stroke-width="0.9" stroke-linejoin="round"/>
     </g>
     <g id="outfit--male--knit-sweater" display="none">
-<path d="M35 260 C38.2 202.4 81.8 186.4 104 181 L152 181 C174.2 186.4 217.8 202.4 221 260 Z" fill="url(#clothGrad)" filter="url(#softShadow)"/>
-        <path d="M35 260 C38.2 202.4 81.8 186.4 104 181 L152 181 C174.2 186.4 217.8 202.4 221 260 Z" fill="url(#knitPat)"/>
-        <path data-neckline="" d="M106 173 L150 173 L150 182.12 Q128 193.88 106 182.12 Z" fill="none"/>
-        <path d="M102 183 Q128 202 154 183 Q128 193 102 183 Z" fill="url(#clothDarkGrad)"/>
-        <path d="M104 181 Q128 195 152 181" fill="none" stroke="url(#clothAccentGrad)" stroke-width="4.8" stroke-linecap="round"/>
-        <path d="M104 181 Q128 195 152 181" fill="none" stroke="url(#ribPat)" stroke-width="4.8" stroke-linecap="round"/>
-        <path d="M102 209 C96 225 104 241 100 260 M154 209 C160 225 152 241 156 260" fill="none" stroke="#000000" stroke-opacity="0.10" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M35 260 C38.2 202.4 81.8 186.4 104 181 L152 181 C174.2 186.4 217.8 202.4 221 260 Z" fill="url(#clothGrad)" filter="url(#softShadow)"/>
+      <path d="M35 260 C38.2 202.4 81.8 186.4 104 181 L152 181 C174.2 186.4 217.8 202.4 221 260 Z" fill="url(#knitPat)"/>
+      <path data-neckline="" d="M104 172 L152 172 L152 181 Q128 197 104 181 Z" fill="none"/>
+      <path d="M104 181 Q128 197 152 181" fill="none" stroke="url(#trimGrad)" stroke-width="7" stroke-linecap="round"/>
+      <path d="M104 181 Q128 197 152 181" fill="none" stroke="url(#ribPat)" stroke-width="7" stroke-linecap="round"/>
+      <path d="M101 211 C95 225 103 239 99 260" fill="none" stroke="#000000" stroke-opacity="0.10" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M155 211 C161 225 153 239 157 260" fill="none" stroke="#000000" stroke-opacity="0.10" stroke-width="2.4" stroke-linecap="round"/>
     </g>
     <g id="outfit--male--thobe" display="none">
-<path d="M35 260 C38.2 202.4 81.8 186.4 104 181 L152 181 C174.2 186.4 217.8 202.4 221 260 Z" fill="url(#clothGrad)" filter="url(#softShadow)"/>
-        <path data-neckline="" d="M106 173 L150 173 L150 180.29 Q128 189.71 106 180.29 Z" fill="none"/>
-        <path d="M104 179.4 Q128 190.6 152 179.4" fill="none" stroke="url(#clothDarkGrad)" stroke-width="7.2" stroke-linecap="round"/>
-        <rect x="123.2" y="187.4" width="9.6" height="58" rx="3.2" fill="url(#clothGrad)" stroke="url(#clothAccentGrad)" stroke-width="1.1"/>
-        <circle cx="128" cy="201.8" r="1.8" fill="url(#clothAccentGrad)"/>
-        <circle cx="128" cy="216.2" r="1.8" fill="url(#clothAccentGrad)"/>
-        <circle cx="128" cy="230.6" r="1.8" fill="url(#clothAccentGrad)"/>
+      <path d="M35 260 C38.2 202.4 81.8 186.4 104 181 L152 181 C174.2 186.4 217.8 202.4 221 260 Z" fill="url(#clothGrad)" filter="url(#softShadow)"/>
+      <path data-neckline="" d="M106 172 L150 172 L150 178 Q128 190 106 178 Z" fill="none"/>
+      <path d="M105 178 Q128 190 151 178" fill="none" stroke="url(#trimGrad)" stroke-width="7" stroke-linecap="round"/>
+      <path d="M122.6 188 L133.4 188 L133.4 260 L122.6 260 Z" fill="url(#trimGrad)"/>
+      <circle cx="128" cy="197" r="1.7" fill="url(#clothDarkGrad)"/>
+      <circle cx="128" cy="210" r="1.7" fill="url(#clothDarkGrad)"/>
+      <circle cx="128" cy="223" r="1.7" fill="url(#clothDarkGrad)"/>
+      <circle cx="128" cy="236" r="1.7" fill="url(#clothDarkGrad)"/>
     </g>
     <g id="outfit--male--modest-top" display="none">
-<path d="M35 260 C38.2 202.4 81.8 186.4 104 181 L152 181 C174.2 186.4 217.8 202.4 221 260 Z" fill="url(#clothGrad)" filter="url(#softShadow)"/>
-        <path data-neckline="" d="M106 173 L150 173 L150 185.35 Q128 197.45 106 185.35 Z" fill="none"/>
-        <path d="M104 184.2 Q128 198.6 152 184.2" fill="none" stroke="url(#clothAccentGrad)" stroke-width="4" stroke-linecap="round"/>
+      <path d="M35 260 C38.2 202.4 81.8 186.4 104 181 L152 181 C174.2 186.4 217.8 202.4 221 260 Z" fill="url(#clothGrad)" filter="url(#softShadow)"/>
+      <path data-neckline="" d="M104 172 L152 172 L152 181 Q128 197 104 181 Z" fill="none"/>
+      <path d="M104 181 Q128 197 152 181" fill="none" stroke="url(#trimGrad)" stroke-width="4.4" stroke-linecap="round"/>
+    </g>
+    <g id="outfit--male--striped-sweater" display="none">
+      <path d="M35 260 C38.2 202.4 81.8 186.4 104 181 L152 181 C174.2 186.4 217.8 202.4 221 260 Z" fill="url(#clothGrad)" filter="url(#softShadow)"/>
+      <clipPath id="stripes-male">
+      <path d="M35 260 C38.2 202.4 81.8 186.4 104 181 L152 181 C174.2 186.4 217.8 202.4 221 260 Z"/>
+      </clipPath>
+      <g clip-path="url(#stripes-male)">
+      <path d="M20 208 Q128 220 236 208 M20 228 Q128 240 236 228" fill="none" stroke="url(#trimGrad)" stroke-width="9"/>
+      </g>
+      <path d="M35 260 C38.2 202.4 81.8 186.4 104 181 L152 181 C174.2 186.4 217.8 202.4 221 260 Z" fill="url(#knitPat)"/>
+      <path data-neckline="" d="M104 172 L152 172 L152 181 Q128 197 104 181 Z" fill="none"/>
+      <path d="M104 181 Q128 197 152 181" fill="none" stroke="url(#trimGrad)" stroke-width="7" stroke-linecap="round"/>
+      <path d="M104 181 Q128 197 152 181" fill="none" stroke="url(#ribPat)" stroke-width="7" stroke-linecap="round"/>
     </g>
     <g id="outfit--male--zip-collar-jacket" display="none">
-<path d="M35 260 C38.2 202.4 81.8 186.4 104 181 L152 181 C174.2 186.4 217.8 202.4 221 260 Z" fill="url(#clothGrad)" filter="url(#softShadow)"/>
-        <rect x="100.8" y="177.8" width="54.4" height="19.2" rx="6.4" fill="url(#clothDarkGrad)"/>
-        <line x1="128" y1="192.2" x2="128" y2="260" stroke="url(#clothAccentGrad)" stroke-width="2.7" stroke-dasharray="2.4 1.6"/>
-        <rect x="125.2" y="193.8" width="5.6" height="9.6" rx="1.6" fill="url(#metalSilver)"/>
+      <path d="M35 260 C38.2 202.4 81.8 186.4 104 181 L152 181 C174.2 186.4 217.8 202.4 221 260 Z" fill="url(#clothGrad)" filter="url(#softShadow)"/>
+      <path d="M128 193 L128 260" stroke="url(#metalSilver)" stroke-width="2.4" stroke-dasharray="2 1.4"/>
+      <path d="M101.4 176 Q128 184 154.6 176 L157.6 190 Q128 202 98.4 190 Z" fill="url(#trimGrad)" stroke="#000000" stroke-opacity="0.14" stroke-width="0.9"/>
+      <path d="M128 180 L128 196" stroke="#000000" stroke-opacity="0.35" stroke-width="1.4"/>
+      <rect x="125.6" y="194" width="4.8" height="9" rx="1.6" fill="url(#metalSilver)"/>
+      <path d="M82 223 L98 217" stroke="#000000" stroke-opacity="0.25" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+      <path d="M174 223 L158 217" stroke="#000000" stroke-opacity="0.25" stroke-width="1.8" stroke-linecap="round" fill="none"/>
     </g>
     <g id="outfit--male--blazer-open-shirt" display="none">
-<path d="M35 260 C38.2 202.4 81.8 186.4 104 181 L152 181 C174.2 186.4 217.8 202.4 221 260 Z" fill="url(#clothGrad)" filter="url(#softShadow)"/>
-        <path d="M105.0 181 L151.0 181 L142.0 260 L114.0 260 Z" fill="url(#clothAccentGrad)"/>
-        <path data-neckline="" d="M106 173 L150 173 L150 182.08 L128 205 L106 182.08 Z" fill="none"/>
-        <path d="M105.0 181 L124.0 203 L113.5 197 Z" fill="#f7f8fb" stroke="#d5dce8" stroke-width="0.8"/>
-        <path d="M151.0 181 L132.0 203 L142.5 197 Z" fill="#f7f8fb" stroke="#d5dce8" stroke-width="0.8"/>
-        <path d="M104 181 L85 205 L119.5 223 L110 210 L124.8 260 L106.8 184.2 Z" fill="url(#clothDarkGrad)"/>
-        <path d="M152 181 L171 205 L136.5 223 L146 210 L131.2 260 L149.2 184.2 Z" fill="url(#clothDarkGrad)"/>
-        <circle cx="128" cy="215" r="1.7" fill="#d5dce8"/>
-        <circle cx="128" cy="231" r="1.7" fill="#d5dce8"/>
+      <path d="M35 260 C38.2 202.4 81.8 186.4 104 181 L152 181 C174.2 186.4 217.8 202.4 221 260 Z" fill="url(#trimGrad)" filter="url(#softShadow)"/>
+      <path data-neckline="" d="M104 172 L152 172 L152 179 L128 201 L104 179 Z" fill="none"/>
+      <circle cx="128" cy="208" r="1.5" fill="#000000" fill-opacity="0.22"/>
+      <circle cx="128" cy="219" r="1.5" fill="#000000" fill-opacity="0.22"/>
+      <path d="M105.4 179 L128 200 L119 209 L108 190 Z" fill="url(#trimGrad)" stroke="#000000" stroke-opacity="0.2" stroke-width="0.9" stroke-linejoin="round"/>
+      <path d="M150.6 179 L128 200 L137 209 L148 190 Z" fill="url(#trimGrad)" stroke="#000000" stroke-opacity="0.2" stroke-width="0.9" stroke-linejoin="round"/>
+      <path d="M35 260 C38.2 202.4 81.8 186.4 104 181 L128 234 L128 260 Z" fill="url(#clothGrad)" filter="url(#softShadow)"/>
+      <path d="M221 260 C217.8 202.4 174.2 186.4 152 181 L128 234 L128 260 Z" fill="url(#clothGrad)" filter="url(#softShadow)"/>
+      <path d="M104 180 L91 194 L99 200 L90 205 L128 234 L128 229 Z" fill="url(#clothDarkGrad)" stroke="#000000" stroke-opacity="0.18" stroke-width="0.8" stroke-linejoin="round"/>
+      <path d="M152 180 L165 194 L157 200 L166 205 L128 234 L128 229 Z" fill="url(#clothDarkGrad)" stroke="#000000" stroke-opacity="0.18" stroke-width="0.8" stroke-linejoin="round"/>
+      <path d="M128 234 L128 260" stroke="#000000" stroke-opacity="0.28" stroke-width="1.3"/>
+      <circle cx="124.6" cy="241" r="2" fill="#000000" fill-opacity="0.35"/>
     </g>
     <g id="outfit--male--turtleneck" display="none">
 <path d="M35 260 C38.2 202.4 81.8 186.4 104 181 L152 181 C174.2 186.4 217.8 202.4 221 260 Z" fill="url(#clothGrad)" filter="url(#softShadow)"/>
@@ -414,68 +480,105 @@
         <!-- Underside collar fold ambient occlusion shadow -->
         <path d="M103.8 188.0 Q128 197.0 152.2 188.0" fill="none" stroke="#000000" stroke-opacity="0.20" stroke-width="4.5" stroke-linecap="round"/>
         <!-- Tall plush folded ribbed turtleneck collar covering neck cleanly -->
-        <path d="M105.8 174.5 Q128 179.5 150.2 174.5 L152.7 187.0 Q128 194.5 103.3 187.0 Z" fill="url(#clothGrad)"/>
+        <path d="M105.8 174.5 Q128 179.5 150.2 174.5 L152.7 187.0 Q128 194.5 103.3 187.0 Z" fill="url(#trimGrad)"/>
         <path d="M105.8 174.5 Q128 179.5 150.2 174.5 L152.7 187.0 Q128 194.5 103.3 187.0 Z" fill="url(#ribPat)" opacity="0.52"/>
         <!-- Delicate folded roll top sheen -->
         <path d="M107.8 176.5 Q128 181.0 148.2 176.5" fill="none" stroke="#ffffff" stroke-opacity="0.20" stroke-width="2.0" stroke-linecap="round"/>
     </g>
     <g id="outfit--male--winter-coat" display="none">
-<path d="M35 260 C38.2 202.4 81.8 186.4 104 181 L152 181 C174.2 186.4 217.8 202.4 221 260 Z" fill="url(#clothGrad)" filter="url(#softShadow)"/>
-        <path data-neckline="" d="M106 173 L150 173 L150 180 C150 187.6 141.2 192 128 192 C114.8 192 106 187.6 106 180 Z" fill="none"/>
-        <path d="M98 183 L82 201 L122 225 L124 260 L98 260 Z" fill="url(#clothDarkGrad)" opacity="0.28"/>
-        <path d="M158 183 L174 201 L134 225 L132 260 L158 260 Z" fill="url(#clothDarkGrad)" opacity="0.28"/>
-        <path d="M101 178 L80 202 L124 225 L106 191 Z" fill="url(#clothAccentGrad)" filter="url(#softShadow)"/>
-        <path d="M155 178 L176 202 L132 225 L150 191 Z" fill="url(#clothAccentGrad)" filter="url(#softShadow)"/>
-        <line x1="128" y1="221" x2="128" y2="260" stroke="#000000" stroke-opacity="0.22" stroke-width="2.4"/>
-        <circle cx="119" cy="231" r="3.4" fill="#2a2d36" stroke="#ffffff" stroke-opacity="0.25" stroke-width="0.9"/>
-        <circle cx="137" cy="231" r="3.4" fill="#2a2d36" stroke="#ffffff" stroke-opacity="0.25" stroke-width="0.9"/>
-        <circle cx="119" cy="249" r="3.4" fill="#2a2d36" stroke="#ffffff" stroke-opacity="0.25" stroke-width="0.9"/>
-        <circle cx="137" cy="249" r="3.4" fill="#2a2d36" stroke="#ffffff" stroke-opacity="0.25" stroke-width="0.9"/>
+      <path d="M35 260 C38.2 202.4 81.8 186.4 104 181 L152 181 C174.2 186.4 217.8 202.4 221 260 Z" fill="url(#clothGrad)" filter="url(#softShadow)"/>
+      <path d="M70 223 Q88 229 126 227" fill="none" stroke="#000000" stroke-opacity="0.14" stroke-width="2"/>
+      <path d="M186 223 Q168 229 130 227" fill="none" stroke="#000000" stroke-opacity="0.14" stroke-width="2"/>
+      <path d="M128 203 L128 260" stroke="#000000" stroke-opacity="0.26" stroke-width="2"/>
+      <path data-neckline="" d="M104 172 L152 172 L152 181 Q128 199 104 181 Z" fill="none"/>
+      <path d="M98 176 C88 183 89 194 97 196 C100 205 112 207 116 203 C121 210 135 210 140 203 C144 207 156 205 159 196 C167 194 168 183 158 176 C152 185 142 192 128 192 C114 192 104 185 98 176 Z" fill="url(#trimGrad)" filter="url(#softShadow)"/>
+      <circle cx="121" cy="218" r="2.7" fill="url(#clothDarkGrad)" stroke="#ffffff" stroke-opacity="0.3" stroke-width="0.8"/>
+      <circle cx="121" cy="234" r="2.7" fill="url(#clothDarkGrad)" stroke="#ffffff" stroke-opacity="0.3" stroke-width="0.8"/>
     </g>
     <g id="outfit--female--suit-jacket" display="none">
-<path d="M49 260 C52.2 203.9 86.6 187.9 109.6 182 L146.4 182 C169.4 187.9 203.8 203.9 207 260 Z" fill="url(#clothGrad)" filter="url(#softShadow)"/>
-        <polygon points="109.6,182 146.4,182 128,260" fill="url(#clothAccentGrad)"/>
-        <path data-neckline="" d="M111 174 L145 174 L145 181 C145 189.2 138.2 194 128 194 C117.8 194 111 189.2 111 181 Z" fill="none"/>
-        <path d="M109.6 182 L92.0 204.4 L124.8 260 L112.8 185.2 Z" fill="url(#clothDarkGrad)"/>
-        <path d="M146.4 182 L164.0 204.4 L131.2 260 L143.20000000000002 185.2 Z" fill="url(#clothDarkGrad)"/>
+      <path d="M49 260 C52.2 203.9 86.6 187.9 109.6 182 L146.4 182 C169.4 187.9 203.8 203.9 207 260 Z" fill="url(#trimGrad)" filter="url(#softShadow)"/>
+      <path data-neckline="" d="M109.6 173 L146.4 173 L146.4 180 L128 196 L109.6 180 Z" fill="none"/>
+      <path data-tie="" d="M122.6 195 L133.4 195 L131.6 204 L124.4 204 Z" fill="url(#clothDarkGrad)"/>
+      <path data-tie="" d="M124.6 204 L131.4 204 L136 260 L120 260 Z" fill="url(#clothGrad)"/>
+      <path data-tie="" d="M124.6 204 L131.4 204" stroke="#000000" stroke-opacity="0.22" stroke-width="1"/>
+      <path d="M111 180 L128 195 L119 204 L113.6 191 Z" fill="url(#trimGrad)" stroke="#000000" stroke-opacity="0.2" stroke-width="0.9" stroke-linejoin="round"/>
+      <path d="M145 180 L128 195 L137 204 L142.4 191 Z" fill="url(#trimGrad)" stroke="#000000" stroke-opacity="0.2" stroke-width="0.9" stroke-linejoin="round"/>
+      <path d="M49 260 C52.2 203.9 86.6 187.9 109.6 182 L128 235 L128 260 Z" fill="url(#clothGrad)" filter="url(#softShadow)"/>
+      <path d="M207 260 C203.8 203.9 169.4 187.9 146.4 182 L128 235 L128 260 Z" fill="url(#clothGrad)" filter="url(#softShadow)"/>
+      <path d="M109.6 181 L96.6 195 L104.6 201 L95.6 206 L128 235 L128 230 Z" fill="url(#clothDarkGrad)" stroke="#000000" stroke-opacity="0.18" stroke-width="0.8" stroke-linejoin="round"/>
+      <path d="M146.4 181 L159.4 195 L151.4 201 L160.4 206 L128 235 L128 230 Z" fill="url(#clothDarkGrad)" stroke="#000000" stroke-opacity="0.18" stroke-width="0.8" stroke-linejoin="round"/>
+      <path d="M128 235 L128 260" stroke="#000000" stroke-opacity="0.28" stroke-width="1.3"/>
+      <circle cx="124.6" cy="242" r="2" fill="#000000" fill-opacity="0.35"/>
     </g>
     <g id="outfit--female--cardigan" display="none">
-<path d="M49 260 C52.2 203.9 86.6 187.9 109.6 182 L146.4 182 C169.4 187.9 203.8 203.9 207 260 Z" fill="url(#clothGrad)" filter="url(#softShadow)"/>
-        <path d="M49 260 C52.2 203.9 86.6 187.9 109.6 182 L146.4 182 C169.4 187.9 203.8 203.9 207 260 Z" fill="url(#knitPat)"/>
-        <path d="M109.6 182 L146.4 182 L137.6 260 L118.4 260 Z" fill="url(#clothAccentGrad)"/>
-        <path data-neckline="" d="M111 174 L145 174 L145 181 C145 189.2 138.2 194 128 194 C117.8 194 111 189.2 111 181 Z" fill="none"/>
-        <line x1="113.6" y1="199.6" x2="116.8" y2="260" stroke="url(#clothDarkGrad)" stroke-width="4"/>
-        <line x1="142.4" y1="199.6" x2="139.2" y2="260" stroke="url(#clothDarkGrad)" stroke-width="4"/>
-        <circle cx="116" cy="218" r="2.6" fill="#e5e7ec"/>
-        <circle cx="116.8" cy="236" r="2.6" fill="#e5e7ec"/>
+      <path d="M49 260 C52.2 203.9 86.6 187.9 109.6 182 L146.4 182 C169.4 187.9 203.8 203.9 207 260 Z" fill="url(#trimGrad)" filter="url(#softShadow)"/>
+      <path data-neckline="" d="M109.6 173 L146.4 173 L146.4 182 Q128 196 109.6 182 Z" fill="none"/>
+      <path d="M109.6 182 Q128 196 146.4 182" fill="none" stroke="url(#trimDarkGrad)" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M49 260 C52.2 203.9 86.6 187.9 109.6 182 C112.6 198 117 212 118 226 L118 260 Z" fill="url(#clothGrad)" filter="url(#softShadow)"/>
+      <path d="M49 260 C52.2 203.9 86.6 187.9 109.6 182 C112.6 198 117 212 118 226 L118 260 Z" fill="url(#knitPat)"/>
+      <path d="M207 260 C203.8 203.9 169.4 187.9 146.4 182 C143.4 198 139 212 138 226 L138 260 Z" fill="url(#clothGrad)" filter="url(#softShadow)"/>
+      <path d="M207 260 C203.8 203.9 169.4 187.9 146.4 182 C143.4 198 139 212 138 226 L138 260 Z" fill="url(#knitPat)"/>
+      <path d="M109.6 182 C112.6 198 117 212 118 226 L118 260" fill="none" stroke="url(#clothDarkGrad)" stroke-width="6.4" stroke-linecap="round"/>
+      <path d="M146.4 182 C143.4 198 139 212 138 226 L138 260" fill="none" stroke="url(#clothDarkGrad)" stroke-width="6.4" stroke-linecap="round"/>
+      <circle cx="138" cy="226" r="2" fill="url(#trimGrad)"/>
+      <circle cx="138" cy="239" r="2" fill="url(#trimGrad)"/>
+    </g>
+    <g id="outfit--female--sweater-vest" display="none">
+      <path d="M49 260 C52.2 203.9 86.6 187.9 109.6 182 L146.4 182 C169.4 187.9 203.8 203.9 207 260 Z" fill="url(#trimGrad)" filter="url(#softShadow)"/>
+      <path data-neckline="" d="M109.6 173 L146.4 173 L146.4 180 L128 196 L109.6 180 Z" fill="none"/>
+      <path d="M49 260 C52.2 203.9 86.6 187.9 109.6 182 L128 216 L146.4 182 C169.4 187.9 203.8 203.9 207 260 Z" fill="url(#clothGrad)"/>
+      <path d="M49 260 C52.2 203.9 86.6 187.9 109.6 182 L128 216 L146.4 182 C169.4 187.9 203.8 203.9 207 260 Z" fill="url(#knitPat)"/>
+      <path d="M109.6 182 L128 216" fill="none" stroke="url(#clothDarkGrad)" stroke-width="5" stroke-linecap="round"/>
+      <path d="M146.4 182 L128 216" fill="none" stroke="url(#clothDarkGrad)" stroke-width="5" stroke-linecap="round"/>
+      <path d="M108.6 179 L128 195 L117 204 L102.6 191 Z" fill="url(#trimGrad)" stroke="#000000" stroke-opacity="0.2" stroke-width="0.9" stroke-linejoin="round"/>
+      <path d="M147.4 179 L128 195 L139 204 L153.4 191 Z" fill="url(#trimGrad)" stroke="#000000" stroke-opacity="0.2" stroke-width="0.9" stroke-linejoin="round"/>
+      <path d="M76.6 208 C84.6 218 84.6 234 82.6 260 L49 260 C50.5 230 64.6 216 76.6 208 Z" fill="url(#trimGrad)" stroke="url(#clothDarkGrad)" stroke-width="1.6"/>
+      <path d="M179.4 208 C171.4 218 171.4 234 173.4 260 L207 260 C205.5 230 191.4 216 179.4 208 Z" fill="url(#trimGrad)" stroke="url(#clothDarkGrad)" stroke-width="1.6"/>
     </g>
     <g id="outfit--female--denim-jacket" display="none">
-<path d="M49 260 C52.2 203.9 86.6 187.9 109.6 182 L146.4 182 C169.4 187.9 203.8 203.9 207 260 Z" fill="url(#clothGrad)" filter="url(#softShadow)"/>
-        <path d="M111.19999999999999 182 L144.8 182 L140.8 260 L115.2 260 Z" fill="url(#clothAccentGrad)"/>
-        <path data-neckline="" d="M111 174 L145 174 L145 181 C145 189.2 138.2 194 128 194 C117.8 194 111 189.2 111 181 Z" fill="none"/>
-        <path d="M109.6 182 L95.19999999999999 199.6 L113.6 209.2 Z" fill="url(#clothDarkGrad)"/>
-        <path d="M146.4 182 L160.8 199.6 L142.4 209.2 Z" fill="url(#clothDarkGrad)"/>
-        <line x1="91.2" y1="210.3" x2="92.8" y2="256" stroke="#f0d9b8" stroke-opacity="0.48" stroke-width="1.1" stroke-dasharray="3.2 2.4"/>
-        <line x1="164.8" y1="210.3" x2="163.2" y2="256" stroke="#f0d9b8" stroke-opacity="0.48" stroke-width="1.1" stroke-dasharray="3.2 2.4"/>
-        <circle cx="111.2" cy="224" r="2.4" fill="url(#metalSilver)"/>
-        <circle cx="144.8" cy="224" r="2.4" fill="url(#metalSilver)"/>
+      <path d="M49 260 C52.2 203.9 86.6 187.9 109.6 182 L146.4 182 C169.4 187.9 203.8 203.9 207 260 Z" fill="url(#trimGrad)" filter="url(#softShadow)"/>
+      <path data-neckline="" d="M109.6 173 L146.4 173 L146.4 182 Q128 196 109.6 182 Z" fill="none"/>
+      <path d="M109.6 182 Q128 196 146.4 182" fill="none" stroke="url(#trimDarkGrad)" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M49 260 C52.2 203.9 86.6 187.9 109.6 182 L114 260 Z" fill="url(#clothGrad)" filter="url(#softShadow)"/>
+      <path d="M207 260 C203.8 203.9 169.4 187.9 146.4 182 L142 260 Z" fill="url(#clothGrad)" filter="url(#softShadow)"/>
+      <path d="M108.2 202 L110.6 260" fill="none" stroke="#ffffff" stroke-opacity="0.4" stroke-width="1" stroke-dasharray="3 2.2"/>
+      <path d="M147.8 202 L145.4 260" fill="none" stroke="#ffffff" stroke-opacity="0.4" stroke-width="1" stroke-dasharray="3 2.2"/>
+      <path d="M85.6 219 L103.6 219 L103.6 225 L94.6 229 L85.6 225 Z" fill="url(#clothDarkGrad)" stroke="#000000" stroke-opacity="0.18" stroke-width="0.7"/>
+      <path d="M85.6 219 L85.6 260 M103.6 219 L103.6 260" stroke="#000000" stroke-opacity="0.16" stroke-width="1" fill="none"/>
+      <path d="M170.4 219 L152.4 219 L152.4 225 L161.4 229 L170.4 225 Z" fill="url(#clothDarkGrad)" stroke="#000000" stroke-opacity="0.18" stroke-width="0.7"/>
+      <path d="M170.4 219 L170.4 260 M152.4 219 L152.4 260" stroke="#000000" stroke-opacity="0.16" stroke-width="1" fill="none"/>
+      <path d="M109.6 180 L94.6 196 L113.6 209 L114.6 190 Z" fill="url(#clothDarkGrad)" stroke="#000000" stroke-opacity="0.2" stroke-width="0.8" stroke-linejoin="round"/>
+      <path d="M146.4 180 L161.4 196 L142.4 209 L141.4 190 Z" fill="url(#clothDarkGrad)" stroke="#000000" stroke-opacity="0.2" stroke-width="0.8" stroke-linejoin="round"/>
+      <circle cx="113.8" cy="230" r="1.9" fill="url(#metalSilver)"/>
+      <circle cx="142.2" cy="230" r="1.9" fill="url(#metalSilver)"/>
     </g>
     <g id="outfit--female--utility-jacket" display="none">
-<path d="M49 260 C52.2 203.9 86.6 187.9 109.6 182 L146.4 182 C169.4 187.9 203.8 203.9 207 260 Z" fill="url(#clothGrad)" filter="url(#softShadow)"/>
-        <path d="M111.19999999999999 182 L144.8 182 L139.2 260 L116.8 260 Z" fill="url(#clothAccentGrad)"/>
-        <path data-neckline="" d="M111 174 L145 174 L145 181 C145 189.2 138.2 194 128 194 C117.8 194 111 189.2 111 181 Z" fill="none"/>
-        <path d="M109.6 182 L95.19999999999999 196.4 L116.8 207.6 Z" fill="url(#clothDarkGrad)"/>
-        <path d="M146.4 182 L160.8 196.4 L139.2 207.6 Z" fill="url(#clothDarkGrad)"/>
-        <rect x="150.4" y="220" width="25.6" height="11.2" rx="2.4" fill="url(#clothDarkGrad)"/>
-        <circle cx="163.2" cy="225.5" r="1.8" fill="#d9d5cc"/>
+      <path d="M49 260 C52.2 203.9 86.6 187.9 109.6 182 L146.4 182 C169.4 187.9 203.8 203.9 207 260 Z" fill="url(#trimGrad)" filter="url(#softShadow)"/>
+      <path data-neckline="" d="M109.6 173 L146.4 173 L146.4 182 Q128 196 109.6 182 Z" fill="none"/>
+      <path d="M109.6 182 Q128 196 146.4 182" fill="none" stroke="url(#trimDarkGrad)" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M49 260 C52.2 203.9 86.6 187.9 109.6 182 L114 260 Z" fill="url(#clothGrad)" filter="url(#softShadow)"/>
+      <path d="M207 260 C203.8 203.9 169.4 187.9 146.4 182 L142 260 Z" fill="url(#clothGrad)" filter="url(#softShadow)"/>
+      <path d="M109.6 182 L114 260" fill="none" stroke="url(#metalSilver)" stroke-width="2" stroke-dasharray="1.8 1.2"/>
+      <path d="M146.4 182 L142 260" fill="none" stroke="url(#metalSilver)" stroke-width="2" stroke-dasharray="1.8 1.2"/>
+      <rect x="150.4" y="218" width="24" height="26" rx="2.6" fill="url(#clothDarkGrad)"/>
+      <path d="M150.4 226 L174.4 226" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1.2"/>
+      <circle cx="162.4" cy="222.4" r="1.6" fill="url(#metalSilver)"/>
+      <path d="M109.6 180 L94.6 196 L113.6 209 L114.6 190 Z" fill="url(#clothDarkGrad)" stroke="#000000" stroke-opacity="0.2" stroke-width="0.8" stroke-linejoin="round"/>
+      <path d="M146.4 180 L161.4 196 L142.4 209 L141.4 190 Z" fill="url(#clothDarkGrad)" stroke="#000000" stroke-opacity="0.2" stroke-width="0.8" stroke-linejoin="round"/>
     </g>
     <g id="outfit--female--hoodie" display="none">
-<path d="M49 260 C52.2 203.9 86.6 187.9 109.6 182 L146.4 182 C169.4 187.9 203.8 203.9 207 260 Z" fill="url(#clothGrad)" filter="url(#softShadow)"/>
-        <path d="M101.6 186.8 Q128 212.4 154.4 186.8 L147.32 181 L108.68 181 Z" fill="url(#clothDarkGrad)"/>
-        <path data-neckline="" d="M111 174 L145 174 L145 193.45 Q128 205.75 111 193.45 Z" fill="none"/>
-        <path d="M101.6 186.8 Q128 212.4 154.4 186.8" fill="none" stroke="url(#clothDarkGrad)" stroke-width="8.8" stroke-linecap="round"/>
-        <line x1="116.8" y1="202.8" x2="115.2" y2="236" stroke="url(#clothAccentGrad)" stroke-width="2.6" stroke-linecap="round"/>
-        <line x1="139.2" y1="202.8" x2="140.8" y2="236" stroke="url(#clothAccentGrad)" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M49 260 C52.2 203.9 86.6 187.9 109.6 182 L146.4 182 C169.4 187.9 203.8 203.9 207 260 Z" fill="url(#clothGrad)" filter="url(#softShadow)"/>
+      <path data-neckline="" d="M110.6 173 L145.4 173 Q128 201 110.6 173 Z" fill="none"/>
+      <path d="M96.6 189 C99.6 176 106.6 171 110.6 173 Q128 201 145.4 173 C149.4 171 156.4 176 159.4 189 C153.4 204 142 211 128 211 C114 211 102.6 204 96.6 189 Z" fill="url(#clothDarkGrad)" filter="url(#softShadow)"/>
+      <path d="M110.6 173 Q128 201 145.4 173" fill="none" stroke="url(#trimGrad)" stroke-width="5" stroke-linecap="round"/>
+      <path d="M117 202.5 C115 209 117.4 217 115.6 225" fill="none" stroke="url(#trimGrad)" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M115.7 224 L115 230" stroke="url(#metalSilver)" stroke-width="3" stroke-linecap="round"/>
+      <path d="M139 202.5 C141 209 138.6 217 140.4 225" fill="none" stroke="url(#trimGrad)" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M140.3 224 L141 230" stroke="url(#metalSilver)" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="117" cy="202" r="2.5" fill="url(#metalSilver)"/>
+      <circle cx="117" cy="202" r="1.1" fill="#000000" fill-opacity="0.5"/>
+      <circle cx="139" cy="202" r="2.5" fill="url(#metalSilver)"/>
+      <circle cx="139" cy="202" r="1.1" fill="#000000" fill-opacity="0.5"/>
     </g>
     <g id="outfit--female--clerical-shirt" display="none">
 <path d="M49 260 C52.2 203.9 86.6 187.9 109.6 182 L146.4 182 C169.4 187.9 203.8 203.9 207 260 Z" fill="url(#clothGrad)" filter="url(#softShadow)"/>
@@ -484,53 +587,74 @@
         <path d="M109.6 191.6 L146.4 191.6" stroke="#000000" stroke-opacity="0.25" stroke-width="1.2"/>
     </g>
     <g id="outfit--female--white-shirt-tie" display="none">
-<path d="M49 260 C52.2 203.9 86.6 187.9 109.6 182 L146.4 182 C169.4 187.9 203.8 203.9 207 260 Z" fill="url(#clothGrad)" filter="url(#softShadow)"/>
-        <path data-neckline="" d="M111 174 L145 174 L145 180.49 L128 201 L111 180.49 Z" fill="none"/>
-        <path d="M109.6 178.8 L128 201.2 L98.39999999999999 199.6 Z" fill="#ffffff" stroke="#d5dbe6" stroke-width="1"/>
-        <path d="M146.4 178.8 L128 201.2 L157.6 199.6 Z" fill="#ffffff" stroke="#d5dbe6" stroke-width="1"/>
-        <polygon points="119.2,198 136.8,198 133.6,209.2 122.4,209.2" fill="url(#clothAccentGrad)"/>
-        <polygon points="122.4,209.2 133.6,209.2 140,260 116,260" fill="url(#clothAccentGrad)"/>
-        <line x1="124.8" y1="212.4" x2="120.8" y2="256" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1.6"/>
+      <path d="M49 260 C52.2 203.9 86.6 187.9 109.6 182 L146.4 182 C169.4 187.9 203.8 203.9 207 260 Z" fill="url(#trimGrad)" filter="url(#softShadow)"/>
+      <path data-neckline="" d="M109.6 173 L146.4 173 L146.4 180 L128 196 L109.6 180 Z" fill="none"/>
+      <path d="M128 198 L128 260" stroke="#000000" stroke-opacity="0.16" stroke-width="1.2"/>
+      <path data-tie="" d="M122.6 195 L133.4 195 L131.6 204 L124.4 204 Z" fill="url(#clothDarkGrad)"/>
+      <path data-tie="" d="M124.6 204 L131.4 204 L136 260 L120 260 Z" fill="url(#clothGrad)"/>
+      <path data-tie="" d="M124.6 204 L131.4 204" stroke="#000000" stroke-opacity="0.22" stroke-width="1"/>
+      <path d="M108.6 179 L128 195 L117 204 L100.6 191 Z" fill="url(#trimGrad)" stroke="#000000" stroke-opacity="0.22" stroke-width="0.9" stroke-linejoin="round"/>
+      <path d="M147.4 179 L128 195 L139 204 L155.4 191 Z" fill="url(#trimGrad)" stroke="#000000" stroke-opacity="0.22" stroke-width="0.9" stroke-linejoin="round"/>
     </g>
     <g id="outfit--female--knit-sweater" display="none">
-<path d="M49 260 C52.2 203.9 86.6 187.9 109.6 182 L146.4 182 C169.4 187.9 203.8 203.9 207 260 Z" fill="url(#clothGrad)" filter="url(#softShadow)"/>
-        <path d="M49 260 C52.2 203.9 86.6 187.9 109.6 182 L146.4 182 C169.4 187.9 203.8 203.9 207 260 Z" fill="url(#knitPat)"/>
-        <path data-neckline="" d="M111 174 L145 174 L145 183.02 Q128 194.98 111 183.02 Z" fill="none"/>
-        <path d="M107.6 184 Q128 203 148.4 184 Q128 194 107.6 184 Z" fill="url(#clothDarkGrad)"/>
-        <path d="M109.6 182 Q128 196 146.4 182" fill="none" stroke="url(#clothAccentGrad)" stroke-width="4.8" stroke-linecap="round"/>
-        <path d="M109.6 182 Q128 196 146.4 182" fill="none" stroke="url(#ribPat)" stroke-width="4.8" stroke-linecap="round"/>
-        <path d="M102 210 C96 226 104 242 100 260 M154 210 C160 226 152 242 156 260" fill="none" stroke="#000000" stroke-opacity="0.10" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M49 260 C52.2 203.9 86.6 187.9 109.6 182 L146.4 182 C169.4 187.9 203.8 203.9 207 260 Z" fill="url(#clothGrad)" filter="url(#softShadow)"/>
+      <path d="M49 260 C52.2 203.9 86.6 187.9 109.6 182 L146.4 182 C169.4 187.9 203.8 203.9 207 260 Z" fill="url(#knitPat)"/>
+      <path data-neckline="" d="M109.6 173 L146.4 173 L146.4 182 Q128 198 109.6 182 Z" fill="none"/>
+      <path d="M109.6 182 Q128 198 146.4 182" fill="none" stroke="url(#trimGrad)" stroke-width="7" stroke-linecap="round"/>
+      <path d="M109.6 182 Q128 198 146.4 182" fill="none" stroke="url(#ribPat)" stroke-width="7" stroke-linecap="round"/>
+      <path d="M106.6 212 C100.6 226 108.6 240 104.6 260" fill="none" stroke="#000000" stroke-opacity="0.10" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M149.4 212 C155.4 226 147.4 240 151.4 260" fill="none" stroke="#000000" stroke-opacity="0.10" stroke-width="2.4" stroke-linecap="round"/>
     </g>
     <g id="outfit--female--thobe" display="none">
-<path d="M49 260 C52.2 203.9 86.6 187.9 109.6 182 L146.4 182 C169.4 187.9 203.8 203.9 207 260 Z" fill="url(#clothGrad)" filter="url(#softShadow)"/>
-        <path data-neckline="" d="M111 174 L145 174 L145 181.22 Q128 190.78 111 181.22 Z" fill="none"/>
-        <path d="M109.6 180.4 Q128 191.6 146.4 180.4" fill="none" stroke="url(#clothDarkGrad)" stroke-width="7.2" stroke-linecap="round"/>
-        <rect x="123.2" y="188.4" width="9.6" height="58" rx="3.2" fill="url(#clothGrad)" stroke="url(#clothAccentGrad)" stroke-width="1.1"/>
-        <circle cx="128" cy="202.8" r="1.8" fill="url(#clothAccentGrad)"/>
-        <circle cx="128" cy="217.2" r="1.8" fill="url(#clothAccentGrad)"/>
-        <circle cx="128" cy="231.6" r="1.8" fill="url(#clothAccentGrad)"/>
+      <path d="M49 260 C52.2 203.9 86.6 187.9 109.6 182 L146.4 182 C169.4 187.9 203.8 203.9 207 260 Z" fill="url(#clothGrad)" filter="url(#softShadow)"/>
+      <path data-neckline="" d="M111 173 L145 173 L145 179 Q128 191 111 179 Z" fill="none"/>
+      <path d="M110 179 Q128 191 146 179" fill="none" stroke="url(#trimGrad)" stroke-width="7" stroke-linecap="round"/>
+      <path d="M122.6 189 L133.4 189 L133.4 260 L122.6 260 Z" fill="url(#trimGrad)"/>
+      <circle cx="128" cy="198" r="1.7" fill="url(#clothDarkGrad)"/>
+      <circle cx="128" cy="211" r="1.7" fill="url(#clothDarkGrad)"/>
+      <circle cx="128" cy="224" r="1.7" fill="url(#clothDarkGrad)"/>
+      <circle cx="128" cy="237" r="1.7" fill="url(#clothDarkGrad)"/>
     </g>
     <g id="outfit--female--modest-top" display="none">
-<path d="M49 260 C52.2 203.9 86.6 187.9 109.6 182 L146.4 182 C169.4 187.9 203.8 203.9 207 260 Z" fill="url(#clothGrad)" filter="url(#softShadow)"/>
-        <path data-neckline="" d="M111 174 L145 174 L145 186.25 Q128 198.55 111 186.25 Z" fill="none"/>
-        <path d="M109.6 185.2 Q128 199.6 146.4 185.2" fill="none" stroke="url(#clothAccentGrad)" stroke-width="4" stroke-linecap="round"/>
+      <path d="M49 260 C52.2 203.9 86.6 187.9 109.6 182 L146.4 182 C169.4 187.9 203.8 203.9 207 260 Z" fill="url(#clothGrad)" filter="url(#softShadow)"/>
+      <path data-neckline="" d="M109.6 173 L146.4 173 L146.4 182 Q128 198 109.6 182 Z" fill="none"/>
+      <path d="M109.6 182 Q128 198 146.4 182" fill="none" stroke="url(#trimGrad)" stroke-width="4.4" stroke-linecap="round"/>
+    </g>
+    <g id="outfit--female--striped-sweater" display="none">
+      <path d="M49 260 C52.2 203.9 86.6 187.9 109.6 182 L146.4 182 C169.4 187.9 203.8 203.9 207 260 Z" fill="url(#clothGrad)" filter="url(#softShadow)"/>
+      <clipPath id="stripes-female">
+      <path d="M49 260 C52.2 203.9 86.6 187.9 109.6 182 L146.4 182 C169.4 187.9 203.8 203.9 207 260 Z"/>
+      </clipPath>
+      <g clip-path="url(#stripes-female)">
+      <path d="M20 209 Q128 221 236 209 M20 229 Q128 241 236 229" fill="none" stroke="url(#trimGrad)" stroke-width="9"/>
+      </g>
+      <path d="M49 260 C52.2 203.9 86.6 187.9 109.6 182 L146.4 182 C169.4 187.9 203.8 203.9 207 260 Z" fill="url(#knitPat)"/>
+      <path data-neckline="" d="M109.6 173 L146.4 173 L146.4 182 Q128 198 109.6 182 Z" fill="none"/>
+      <path d="M109.6 182 Q128 198 146.4 182" fill="none" stroke="url(#trimGrad)" stroke-width="7" stroke-linecap="round"/>
+      <path d="M109.6 182 Q128 198 146.4 182" fill="none" stroke="url(#ribPat)" stroke-width="7" stroke-linecap="round"/>
     </g>
     <g id="outfit--female--zip-collar-jacket" display="none">
-<path d="M49 260 C52.2 203.9 86.6 187.9 109.6 182 L146.4 182 C169.4 187.9 203.8 203.9 207 260 Z" fill="url(#clothGrad)" filter="url(#softShadow)"/>
-        <rect x="106.39999999999999" y="178.8" width="43.2" height="19.2" rx="6.4" fill="url(#clothDarkGrad)"/>
-        <line x1="128" y1="193.2" x2="128" y2="260" stroke="url(#clothAccentGrad)" stroke-width="2.7" stroke-dasharray="2.4 1.6"/>
-        <rect x="125.2" y="194.8" width="5.6" height="9.6" rx="1.6" fill="url(#metalSilver)"/>
+      <path d="M49 260 C52.2 203.9 86.6 187.9 109.6 182 L146.4 182 C169.4 187.9 203.8 203.9 207 260 Z" fill="url(#clothGrad)" filter="url(#softShadow)"/>
+      <path d="M128 194 L128 260" stroke="url(#metalSilver)" stroke-width="2.4" stroke-dasharray="2 1.4"/>
+      <path d="M106.4 177 Q128 185 149.6 177 L152.6 191 Q128 203 103.4 191 Z" fill="url(#trimGrad)" stroke="#000000" stroke-opacity="0.14" stroke-width="0.9"/>
+      <path d="M128 181 L128 197" stroke="#000000" stroke-opacity="0.35" stroke-width="1.4"/>
+      <rect x="125.6" y="195" width="4.8" height="9" rx="1.6" fill="url(#metalSilver)"/>
+      <path d="M87.6 224 L103.6 218" stroke="#000000" stroke-opacity="0.25" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+      <path d="M168.4 224 L152.4 218" stroke="#000000" stroke-opacity="0.25" stroke-width="1.8" stroke-linecap="round" fill="none"/>
     </g>
     <g id="outfit--female--blazer-open-shirt" display="none">
-<path d="M49 260 C52.2 203.9 86.6 187.9 109.6 182 L146.4 182 C169.4 187.9 203.8 203.9 207 260 Z" fill="url(#clothGrad)" filter="url(#softShadow)"/>
-        <path d="M110.6 182 L145.4 182 L142.0 260 L114.0 260 Z" fill="url(#clothAccentGrad)"/>
-        <path data-neckline="" d="M111 174 L145 174 L145 182.9 L128 206 L111 182.9 Z" fill="none"/>
-        <path d="M110.6 182 L124.0 204 L113.5 198 Z" fill="#f7f8fb" stroke="#d5dce8" stroke-width="0.8"/>
-        <path d="M145.4 182 L132.0 204 L142.5 198 Z" fill="#f7f8fb" stroke="#d5dce8" stroke-width="0.8"/>
-        <path d="M109.6 182 L90.6 206 L119.5 224 L110 211 L124.8 260 L112.39999999999999 185.2 Z" fill="url(#clothDarkGrad)"/>
-        <path d="M146.4 182 L165.4 206 L136.5 224 L146 211 L131.2 260 L143.6 185.2 Z" fill="url(#clothDarkGrad)"/>
-        <circle cx="128" cy="216" r="1.7" fill="#d5dce8"/>
-        <circle cx="128" cy="232" r="1.7" fill="#d5dce8"/>
+      <path d="M49 260 C52.2 203.9 86.6 187.9 109.6 182 L146.4 182 C169.4 187.9 203.8 203.9 207 260 Z" fill="url(#trimGrad)" filter="url(#softShadow)"/>
+      <path data-neckline="" d="M109.6 173 L146.4 173 L146.4 180 L128 202 L109.6 180 Z" fill="none"/>
+      <circle cx="128" cy="209" r="1.5" fill="#000000" fill-opacity="0.22"/>
+      <circle cx="128" cy="220" r="1.5" fill="#000000" fill-opacity="0.22"/>
+      <path d="M111 180 L128 201 L119 210 L113.6 191 Z" fill="url(#trimGrad)" stroke="#000000" stroke-opacity="0.2" stroke-width="0.9" stroke-linejoin="round"/>
+      <path d="M145 180 L128 201 L137 210 L142.4 191 Z" fill="url(#trimGrad)" stroke="#000000" stroke-opacity="0.2" stroke-width="0.9" stroke-linejoin="round"/>
+      <path d="M49 260 C52.2 203.9 86.6 187.9 109.6 182 L128 235 L128 260 Z" fill="url(#clothGrad)" filter="url(#softShadow)"/>
+      <path d="M207 260 C203.8 203.9 169.4 187.9 146.4 182 L128 235 L128 260 Z" fill="url(#clothGrad)" filter="url(#softShadow)"/>
+      <path d="M109.6 181 L96.6 195 L104.6 201 L95.6 206 L128 235 L128 230 Z" fill="url(#clothDarkGrad)" stroke="#000000" stroke-opacity="0.18" stroke-width="0.8" stroke-linejoin="round"/>
+      <path d="M146.4 181 L159.4 195 L151.4 201 L160.4 206 L128 235 L128 230 Z" fill="url(#clothDarkGrad)" stroke="#000000" stroke-opacity="0.18" stroke-width="0.8" stroke-linejoin="round"/>
+      <path d="M128 235 L128 260" stroke="#000000" stroke-opacity="0.28" stroke-width="1.3"/>
+      <circle cx="124.6" cy="242" r="2" fill="#000000" fill-opacity="0.35"/>
     </g>
     <g id="outfit--female--turtleneck" display="none">
 <path d="M49 260 C52.2 203.9 86.6 187.9 109.6 182 L146.4 182 C169.4 187.9 203.8 203.9 207 260 Z" fill="url(#clothGrad)" filter="url(#softShadow)"/>
@@ -540,40 +664,37 @@
         <!-- Underside collar fold ambient occlusion shadow -->
         <path d="M108.6 189.0 Q128 198.0 147.4 189.0" fill="none" stroke="#000000" stroke-opacity="0.20" stroke-width="4.5" stroke-linecap="round"/>
         <!-- Tall plush folded ribbed turtleneck collar covering neck cleanly -->
-        <path d="M110.6 173.7 Q128 178.7 145.4 173.7 L147.9 188.0 Q128 195.5 108.1 188.0 Z" fill="url(#clothGrad)"/>
+        <path d="M110.6 173.7 Q128 178.7 145.4 173.7 L147.9 188.0 Q128 195.5 108.1 188.0 Z" fill="url(#trimGrad)"/>
         <path d="M110.6 173.7 Q128 178.7 145.4 173.7 L147.9 188.0 Q128 195.5 108.1 188.0 Z" fill="url(#ribPat)" opacity="0.52"/>
         <!-- Delicate folded roll top sheen -->
         <path d="M112.6 175.7 Q128 180.2 143.4 175.7" fill="none" stroke="#ffffff" stroke-opacity="0.20" stroke-width="2.0" stroke-linecap="round"/>
     </g>
     <g id="outfit--female--winter-coat" display="none">
-<path d="M49 260 C52.2 203.9 86.6 187.9 109.6 182 L146.4 182 C169.4 187.9 203.8 203.9 207 260 Z" fill="url(#clothGrad)" filter="url(#softShadow)"/>
-        <path data-neckline="" d="M111 174 L145 174 L145 181 C145 188.6 138.2 193 128 193 C117.8 193 111 188.6 111 181 Z" fill="none"/>
-        <path d="M103.6 184 L87.6 202 L122 226 L124 260 L103.6 260 Z" fill="url(#clothDarkGrad)" opacity="0.28"/>
-        <path d="M152.4 184 L168.4 202 L134 226 L132 260 L152.4 260 Z" fill="url(#clothDarkGrad)" opacity="0.28"/>
-        <path d="M106.6 179 L85.6 203 L124 226 L111.6 192 Z" fill="url(#clothAccentGrad)" filter="url(#softShadow)"/>
-        <path d="M149.4 179 L170.4 203 L132 226 L144.4 192 Z" fill="url(#clothAccentGrad)" filter="url(#softShadow)"/>
-        <line x1="128" y1="222" x2="128" y2="260" stroke="#000000" stroke-opacity="0.22" stroke-width="2.4"/>
-        <circle cx="119" cy="232" r="3.4" fill="#2a2d36" stroke="#ffffff" stroke-opacity="0.25" stroke-width="0.9"/>
-        <circle cx="137" cy="232" r="3.4" fill="#2a2d36" stroke="#ffffff" stroke-opacity="0.25" stroke-width="0.9"/>
-        <circle cx="119" cy="250" r="3.4" fill="#2a2d36" stroke="#ffffff" stroke-opacity="0.25" stroke-width="0.9"/>
-        <circle cx="137" cy="250" r="3.4" fill="#2a2d36" stroke="#ffffff" stroke-opacity="0.25" stroke-width="0.9"/>
+      <path d="M49 260 C52.2 203.9 86.6 187.9 109.6 182 L146.4 182 C169.4 187.9 203.8 203.9 207 260 Z" fill="url(#clothGrad)" filter="url(#softShadow)"/>
+      <path d="M75.6 224 Q93.6 230 126 228" fill="none" stroke="#000000" stroke-opacity="0.14" stroke-width="2"/>
+      <path d="M180.4 224 Q162.4 230 130 228" fill="none" stroke="#000000" stroke-opacity="0.14" stroke-width="2"/>
+      <path d="M128 204 L128 260" stroke="#000000" stroke-opacity="0.26" stroke-width="2"/>
+      <path data-neckline="" d="M109.6 173 L146.4 173 L146.4 182 Q128 200 109.6 182 Z" fill="none"/>
+      <path d="M103.6 177 C93.6 184 94.6 195 102.6 197 C105.6 206 117.6 208 121.6 204 C126.6 211 129.4 211 134.4 204 C138.4 208 150.4 206 153.4 197 C161.4 195 162.4 184 152.4 177 C146.4 186 142 193 128 193 C114 193 109.6 186 103.6 177 Z" fill="url(#trimGrad)" filter="url(#softShadow)"/>
+      <circle cx="121" cy="219" r="2.7" fill="url(#clothDarkGrad)" stroke="#ffffff" stroke-opacity="0.3" stroke-width="0.8"/>
+      <circle cx="121" cy="235" r="2.7" fill="url(#clothDarkGrad)" stroke="#ffffff" stroke-opacity="0.3" stroke-width="0.8"/>
     </g>
     <g id="outfit--male--shirt-with-tallit" display="none">
 <g filter="url(#softShadow)">
       <!-- Crisp white dress shirt base -->
-      <path d="M35 260 C38.2 202.4 81.8 186.4 104 181 L152 181 C174.2 186.4 217.8 202.4 221 260 Z" fill="#f7f8fa"/>
+      <path d="M35 260 C38.2 202.4 81.8 186.4 104 181 L152 181 C174.2 186.4 217.8 202.4 221 260 Z" fill="url(#clothGrad)"/>
         <path data-neckline="" d="M106 173 L150 173 L150 180.67 L128 199 L106 180.67 Z" fill="none"/>
-      <path d="M104 179 L128 199 L94 197 Z" fill="#ffffff" stroke="#d5dbe6" stroke-width="1"/>
-      <path d="M152 179 L128 199 L162 197 Z" fill="#ffffff" stroke="#d5dbe6" stroke-width="1"/>
-      <circle cx="128" cy="209" r="1.8" fill="#cbd2de"/>
-      <circle cx="128" cy="225" r="1.8" fill="#cbd2de"/>
+      <path d="M104 179 L128 199 L94 197 Z" fill="url(#clothGrad)" stroke="#000000" stroke-opacity="0.2" stroke-width="1"/>
+      <path d="M152 179 L128 199 L162 197 Z" fill="url(#clothGrad)" stroke="#000000" stroke-opacity="0.2" stroke-width="1"/>
+      <circle cx="128" cy="209" r="1.8" fill="#000000" fill-opacity="0.25"/>
+      <circle cx="128" cy="225" r="1.8" fill="#000000" fill-opacity="0.25"/>
       <!-- Draped ivory/white tallit shawl with navy stripes over shoulders -->
       <path d="M100 180 C82 194 62 214 46 260 L108 260 C106 232 108 206 112 187 Z" fill="#f3efe4" stroke="#dfd8c8" stroke-width="1.2"/>
       <path d="M156 180 C174 194 194 214 210 260 L148 260 C150 232 148 206 144 187 Z" fill="#f3efe4" stroke="#dfd8c8" stroke-width="1.2"/>
       <!-- Traditional navy tallit stripes -->
-      <path d="M62 214 Q84 222 106 218 M58 223 Q82 231 106 227 M54 242 Q80 250 107 246" fill="none" stroke="#1f2d47" stroke-width="4.2"/>
-      <path d="M194 214 Q172 222 150 218 M198 223 Q174 231 150 227 M202 242 Q176 250 149 246" fill="none" stroke="#1f2d47" stroke-width="4.2"/>
-      <path d="M60 218.5 Q83 226.5 106 222.5 M196 218.5 Q173 226.5 150 222.5" fill="none" stroke="#2c3e61" stroke-width="1.6"/>
+      <path d="M62 214 Q84 222 106 218 M58 223 Q82 231 106 227 M54 242 Q80 250 107 246" fill="none" stroke="url(#trimGrad)" stroke-width="4.2"/>
+      <path d="M194 214 Q172 222 150 218 M198 223 Q174 231 150 227 M202 242 Q176 250 149 246" fill="none" stroke="url(#trimGrad)" stroke-width="4.2"/>
+      <path d="M60 218.5 Q83 226.5 106 222.5 M196 218.5 Q173 226.5 150 222.5" fill="none" stroke="url(#trimDarkGrad)" stroke-width="1.6"/>
     </g>
     </g>
   </g>
@@ -581,84 +702,84 @@
   <g id="06-necklace">
     <g id="necklace--male--cross-silver" display="none">
 <g filter="url(#softShadow)">
-              <path d="M110.39999999999999 179.4 Q128 203.2 145.6 179.4" fill="none" stroke="url(#metalSilver)" stroke-width="1.4"/>
+              <path d="M110.4 179.4 Q128 203.2 145.6 179.4" fill="none" stroke="url(#metalSilver)" stroke-width="1.4"/>
               <rect x="126.8" y="196.8" width="2.4" height="12.8" rx="1" fill="url(#metalSilver)"/>
               <rect x="123.2" y="200" width="9.6" height="2.4" rx="1" fill="url(#metalSilver)"/>
             </g>
     </g>
     <g id="necklace--male--cross-gold" display="none">
 <g filter="url(#softShadow)">
-              <path d="M110.39999999999999 179.4 Q128 203.2 145.6 179.4" fill="none" stroke="url(#metalGold)" stroke-width="1.4"/>
+              <path d="M110.4 179.4 Q128 203.2 145.6 179.4" fill="none" stroke="url(#metalGold)" stroke-width="1.4"/>
               <rect x="126.8" y="196.8" width="2.4" height="12.8" rx="1" fill="url(#metalGold)"/>
               <rect x="123.2" y="200" width="9.6" height="2.4" rx="1" fill="url(#metalGold)"/>
             </g>
     </g>
     <g id="necklace--female--cross-silver" display="none">
 <g filter="url(#softShadow)">
-              <path d="M115.19999999999999 180.4 Q128 204.2 140.8 180.4" fill="none" stroke="url(#metalSilver)" stroke-width="1.4"/>
+              <path d="M115.2 180.4 Q128 204.2 140.8 180.4" fill="none" stroke="url(#metalSilver)" stroke-width="1.4"/>
               <rect x="126.8" y="197.8" width="2.4" height="12.8" rx="1" fill="url(#metalSilver)"/>
               <rect x="123.2" y="201" width="9.6" height="2.4" rx="1" fill="url(#metalSilver)"/>
             </g>
     </g>
     <g id="necklace--female--cross-gold" display="none">
 <g filter="url(#softShadow)">
-              <path d="M115.19999999999999 180.4 Q128 204.2 140.8 180.4" fill="none" stroke="url(#metalGold)" stroke-width="1.4"/>
+              <path d="M115.2 180.4 Q128 204.2 140.8 180.4" fill="none" stroke="url(#metalGold)" stroke-width="1.4"/>
               <rect x="126.8" y="197.8" width="2.4" height="12.8" rx="1" fill="url(#metalGold)"/>
               <rect x="123.2" y="201" width="9.6" height="2.4" rx="1" fill="url(#metalGold)"/>
             </g>
     </g>
     <g id="necklace--male--star-of-david-silver" display="none">
 <g filter="url(#softShadow)">
-              <path d="M110.39999999999999 179.4 Q128 203.2 145.6 179.4" fill="none" stroke="url(#metalSilver)" stroke-width="1.4"/>
+              <path d="M110.4 179.4 Q128 203.2 145.6 179.4" fill="none" stroke="url(#metalSilver)" stroke-width="1.4"/>
               <polygon points="128,195.5 133,204 123,204" fill="none" stroke="url(#metalSilver)" stroke-width="1.5" stroke-linejoin="round"/>
               <polygon points="128,206.5 133,198 123,198" fill="none" stroke="url(#metalSilver)" stroke-width="1.5" stroke-linejoin="round"/>
             </g>
     </g>
     <g id="necklace--male--crescent-silver" display="none">
 <g filter="url(#softShadow)">
-              <path d="M110.39999999999999 179.4 Q128 203.2 145.6 179.4" fill="none" stroke="url(#metalSilver)" stroke-width="1.4"/>
+              <path d="M110.4 179.4 Q128 203.2 145.6 179.4" fill="none" stroke="url(#metalSilver)" stroke-width="1.4"/>
               <path d="M130 196.5 A5.5 5.5 0 1 0 130 206.5 A4.2 4.2 0 1 1 130 196.5 Z" fill="url(#metalSilver)"/>
               <circle cx="131.5" cy="201.5" r="1.4" fill="url(#metalSilver)"/>
             </g>
     </g>
     <g id="necklace--male--star-of-david-gold" display="none">
 <g filter="url(#softShadow)">
-              <path d="M110.39999999999999 179.4 Q128 203.2 145.6 179.4" fill="none" stroke="url(#metalGold)" stroke-width="1.4"/>
+              <path d="M110.4 179.4 Q128 203.2 145.6 179.4" fill="none" stroke="url(#metalGold)" stroke-width="1.4"/>
               <polygon points="128,195.5 133,204 123,204" fill="none" stroke="url(#metalGold)" stroke-width="1.5" stroke-linejoin="round"/>
               <polygon points="128,206.5 133,198 123,198" fill="none" stroke="url(#metalGold)" stroke-width="1.5" stroke-linejoin="round"/>
             </g>
     </g>
     <g id="necklace--male--crescent-gold" display="none">
 <g filter="url(#softShadow)">
-              <path d="M110.39999999999999 179.4 Q128 203.2 145.6 179.4" fill="none" stroke="url(#metalGold)" stroke-width="1.4"/>
+              <path d="M110.4 179.4 Q128 203.2 145.6 179.4" fill="none" stroke="url(#metalGold)" stroke-width="1.4"/>
               <path d="M130 196.5 A5.5 5.5 0 1 0 130 206.5 A4.2 4.2 0 1 1 130 196.5 Z" fill="url(#metalGold)"/>
               <circle cx="131.5" cy="201.5" r="1.4" fill="url(#metalGold)"/>
             </g>
     </g>
     <g id="necklace--female--star-of-david-silver" display="none">
 <g filter="url(#softShadow)">
-              <path d="M115.19999999999999 180.4 Q128 204.2 140.8 180.4" fill="none" stroke="url(#metalSilver)" stroke-width="1.4"/>
+              <path d="M115.2 180.4 Q128 204.2 140.8 180.4" fill="none" stroke="url(#metalSilver)" stroke-width="1.4"/>
               <polygon points="128,196.5 133,205 123,205" fill="none" stroke="url(#metalSilver)" stroke-width="1.5" stroke-linejoin="round"/>
               <polygon points="128,207.5 133,199 123,199" fill="none" stroke="url(#metalSilver)" stroke-width="1.5" stroke-linejoin="round"/>
             </g>
     </g>
     <g id="necklace--female--crescent-silver" display="none">
 <g filter="url(#softShadow)">
-              <path d="M115.19999999999999 180.4 Q128 204.2 140.8 180.4" fill="none" stroke="url(#metalSilver)" stroke-width="1.4"/>
+              <path d="M115.2 180.4 Q128 204.2 140.8 180.4" fill="none" stroke="url(#metalSilver)" stroke-width="1.4"/>
               <path d="M130 197.5 A5.5 5.5 0 1 0 130 207.5 A4.2 4.2 0 1 1 130 197.5 Z" fill="url(#metalSilver)"/>
               <circle cx="131.5" cy="202.5" r="1.4" fill="url(#metalSilver)"/>
             </g>
     </g>
     <g id="necklace--female--star-of-david-gold" display="none">
 <g filter="url(#softShadow)">
-              <path d="M115.19999999999999 180.4 Q128 204.2 140.8 180.4" fill="none" stroke="url(#metalGold)" stroke-width="1.4"/>
+              <path d="M115.2 180.4 Q128 204.2 140.8 180.4" fill="none" stroke="url(#metalGold)" stroke-width="1.4"/>
               <polygon points="128,196.5 133,205 123,205" fill="none" stroke="url(#metalGold)" stroke-width="1.5" stroke-linejoin="round"/>
               <polygon points="128,207.5 133,199 123,199" fill="none" stroke="url(#metalGold)" stroke-width="1.5" stroke-linejoin="round"/>
             </g>
     </g>
     <g id="necklace--female--crescent-gold" display="none">
 <g filter="url(#softShadow)">
-              <path d="M115.19999999999999 180.4 Q128 204.2 140.8 180.4" fill="none" stroke="url(#metalGold)" stroke-width="1.4"/>
+              <path d="M115.2 180.4 Q128 204.2 140.8 180.4" fill="none" stroke="url(#metalGold)" stroke-width="1.4"/>
               <path d="M130 197.5 A5.5 5.5 0 1 0 130 207.5 A4.2 4.2 0 1 1 130 197.5 Z" fill="url(#metalGold)"/>
               <circle cx="131.5" cy="202.5" r="1.4" fill="url(#metalGold)"/>
             </g>
@@ -666,29 +787,12 @@
   </g>
   <!-- Missionary name tags (Elder / Sister) -->
   <g id="07-badge">
-    <g id="badge--male--elder" display="none">
-<g filter="url(#softShadow)">
-              <rect x="139.4" y="202.4" width="35.2" height="19.2" rx="3.2" fill="#181a20" stroke="#3c4250" stroke-width="1"/>
-              <text x="157" y="215.2" text-anchor="middle" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="8.8" font-weight="700" letter-spacing="0.02em">Elder</text>
-            </g>
-    </g>
-    <g id="badge--male--sister" display="none">
-<g filter="url(#softShadow)">
-              <rect x="139.4" y="202.4" width="35.2" height="19.2" rx="3.2" fill="#181a20" stroke="#3c4250" stroke-width="1"/>
-              <text x="157" y="215.2" text-anchor="middle" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="8.8" font-weight="700" letter-spacing="0.02em">Sister</text>
-            </g>
-    </g>
-    <g id="badge--female--elder" display="none">
-<g filter="url(#softShadow)">
-              <rect x="136.4" y="204.4" width="35.2" height="19.2" rx="3.2" fill="#181a20" stroke="#3c4250" stroke-width="1"/>
-              <text x="154" y="217.2" text-anchor="middle" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="8.8" font-weight="700" letter-spacing="0.02em">Elder</text>
-            </g>
-    </g>
-    <g id="badge--female--sister" display="none">
-<g filter="url(#softShadow)">
-              <rect x="136.4" y="204.4" width="35.2" height="19.2" rx="3.2" fill="#181a20" stroke="#3c4250" stroke-width="1"/>
-              <text x="154" y="217.2" text-anchor="middle" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="8.8" font-weight="700" letter-spacing="0.02em">Sister</text>
-            </g>
+    <g id="prop--unisex--name-tag" display="none">
+      <g filter="url(#softShadow)" transform="rotate(4 168 214)">
+      <rect x="153" y="206.4" width="30" height="16.6" rx="3" fill="#fbfaf7" stroke="#c4c9d3" stroke-width="0.8"/>
+      <path d="M153 209.4 A3 3 0 0 1 156 206.4 L180 206.4 A3 3 0 0 1 183 209.4 L183 211.4 L153 211.4 Z" fill="#2b2e34"/>
+      <path d="M158 215.4 L178 215.4 M160.6 219 L175.4 219" stroke="#9aa0ab" stroke-width="1.7" stroke-linecap="round"/>
+      </g>
     </g>
   </g>
   <!-- Ears with inner conch shading (auto-hidden under full wraps) -->
@@ -703,8 +807,8 @@
     </g>
     <g id="ears--female" display="none">
 <ellipse cx="81.6" cy="124.8" rx="9.4" ry="12.8" fill="url(#earGrad)"/>
-        <ellipse cx="83.19999999999999" cy="125.6" rx="5.3" ry="7.4" fill="#4a2117" opacity="0.18"/>
-        <path d="M82.39999999999999 120.0 Q78.39999999999999 124.8 82.39999999999999 129.6" fill="none" stroke="#ffffff" stroke-opacity="0.2" stroke-width="1.3" stroke-linecap="round"/>
+        <ellipse cx="83.2" cy="125.6" rx="5.3" ry="7.4" fill="#4a2117" opacity="0.18"/>
+        <path d="M82.4 120.0 Q78.4 124.8 82.4 129.6" fill="none" stroke="#ffffff" stroke-opacity="0.2" stroke-width="1.3" stroke-linecap="round"/>
 <ellipse cx="174.4" cy="124.8" rx="9.4" ry="12.8" fill="url(#earGrad)"/>
         <ellipse cx="172.8" cy="125.6" rx="5.3" ry="7.4" fill="#4a2117" opacity="0.18"/>
         <path d="M173.6 120.0 Q177.6 124.8 173.6 129.6" fill="none" stroke="#ffffff" stroke-opacity="0.2" stroke-width="1.3" stroke-linecap="round"/>
@@ -799,50 +903,80 @@
   <!-- Male beard, full beard, mustache, goatee, stubble -->
   <g id="11-facial-hair">
     <g id="facialhair--male--stubble" display="none">
-<path d="M80 109 C78 124 79 144 83 158 C91 171 106 178 128 178.5 C150 178 165 171 173 158 C177 144 178 124 176 109 C174 120 171 132 167 142 C161 154 148 164 128 164 C108 164 95 154 89 142 C85 132 82 120 80 109 Z" fill="url(#hairDarkGrad)" opacity="0.24" clip-path="url(#headClipMale)"/>
+      <g clip-path="url(#headClipMale)">
+      <path d="M78 106 C77 146 88 182 128 182 C168 182 179 146 178 106 L170 107 C169 124 166 139 157 143.5 C150 146.5 146 140 137 138.6 Q132 138 128 139.6 Q124 138 119 138.6 C110 140 106 146.5 99 143.5 C90 139 87 124 86 107 Z M111.5 157 C111.5 150 118 147.6 128 147.6 C138 147.6 144.5 150 144.5 157 C144.5 163.6 138 166.6 128 166.6 C118 166.6 111.5 163.6 111.5 157 Z" fill="url(#beardDarkGrad)" fill-rule="evenodd" opacity="0.2"/>
+      <path d="M78 106 C77 146 88 182 128 182 C168 182 179 146 178 106 L170 107 C169 124 166 139 157 143.5 C150 146.5 146 140 137 138.6 Q132 138 128 139.6 Q124 138 119 138.6 C110 140 106 146.5 99 143.5 C90 139 87 124 86 107 Z M111.5 157 C111.5 150 118 147.6 128 147.6 C138 147.6 144.5 150 144.5 157 C144.5 163.6 138 166.6 128 166.6 C118 166.6 111.5 163.6 111.5 157 Z" fill="url(#shadowPat)" fill-rule="evenodd" opacity="0.3"/>
+      </g>
     </g>
     <g id="facialhair--male--goatee" display="none">
-<path d="M112 160.1 C113.6 179.2 142.4 179.2 144 160.1 Q128 164.9 112 160.1 Z" fill="url(#hairGrad)"/>
+      <path d="M111.4 160.4 C109.6 176 116 184.6 128 184.6 C140 184.6 146.4 176 144.6 160.4 Q128 169.4 111.4 160.4 Z" fill="url(#beardGrad)"/>
+      <path d="M119 176 Q128 180 137 176" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="2.4" stroke-linecap="round"/>
+    </g>
+    <g id="facialhair--male--chin-strap" display="none">
+      <path d="M78 106 C76.6 146.4 87 179.5 128 179.5 C169 179.5 179.4 146.4 178 106 L172.6 106 C172.6 142 161 169.4 128 170.2 C95 169.4 83.4 142 83.4 106 Z" fill="url(#beardGrad)"/>
+    </g>
+    <g id="facialhair--male--circle-beard" display="none">
+      <path d="M106.8 146 C104 160 107 185 128 185 C149 185 152 160 149.2 146 L143.6 150 C145.4 160 140 166.6 128 166.6 C116 166.6 110.6 160 112.4 150 Z" fill="url(#beardGrad)"/>
+      <path d="M128 140.6 C123 137 115 137.6 109.6 142.4 C106 146 105 151 106.6 156 C109.6 150.6 116 148 122 147.9 C125 147.9 127 148.4 128 149 C129 148.4 131 147.9 134 147.9 C140 148 146.4 150.6 149.4 156 C151 151 150 146 146.4 142.4 C141 137.6 133 137 128 140.6 Z" fill="url(#beardGrad)"/>
+      <path d="M108.4 153 C110.6 147.4 117 145.6 122.4 146 M147.6 153 C145.4 147.4 139 145.6 133.6 146" fill="none" stroke="url(#beardDarkGrad)" stroke-width="1.2" stroke-linecap="round" opacity="0.4"/>
+      <path d="M119 177 Q128 181 137 177" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="2.4" stroke-linecap="round"/>
     </g>
     <g id="facialhair--male--trimmed-beard" display="inline">
-<path d="M79 108.5 C78 126 78 152 94 179 C104 180 116 180 128 180 C140 180 152 180 162 179 C178 152 178 126 177 108.5 C175 119 172 132 167 143 C161 150 151 153 144 148 Q128 139.5 112 148 C105 153 95 150 89 143 C84 132 81 119 79 108.5 Z M107.5 154 C107.5 147.0 116.5 144.8 128 144.8 C139.5 144.8 148.5 147.0 148.5 154 C148.5 161.2 140.5 164.8 128 164.8 C115.5 164.8 107.5 161.2 107.5 154 Z" fill="url(#hairGrad)" fill-rule="evenodd"/>
+      <path d="M77.5 106 C75.9 146.6 86.5 181.5 128 181.5 C169.5 181.5 180.1 146.6 178.5 106 L170 107 C169 124 166 139 157 143.5 C150 146.5 146 140 137 138.6 Q132 138 128 139.6 Q124 138 119 138.6 C110 140 106 146.5 99 143.5 C90 139 87 124 86 107 Z M111.5 157 C111.5 150 118 147.6 128 147.6 C138 147.6 144.5 150 144.5 157 C144.5 163.6 138 166.6 128 166.6 C118 166.6 111.5 163.6 111.5 157 Z" fill="url(#beardGrad)" fill-rule="evenodd"/>
+      <path d="M128 140.6 C123 137 115 137.6 109.6 142.4 C106 146 105 151 106.6 156 C109.6 150.6 116 148 122 147.9 C125 147.9 127 148.4 128 149 C129 148.4 131 147.9 134 147.9 C140 148 146.4 150.6 149.4 156 C151 151 150 146 146.4 142.4 C141 137.6 133 137 128 140.6 Z" fill="url(#beardGrad)"/>
+      <path d="M108.4 153 C110.6 147.4 117 145.6 122.4 146 M147.6 153 C145.4 147.4 139 145.6 133.6 146" fill="none" stroke="url(#beardDarkGrad)" stroke-width="1.2" stroke-linecap="round" opacity="0.4"/>
+      <path d="M110 174 Q128 179 146 174" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="2.6" stroke-linecap="round"/>
+    </g>
+    <g id="facialhair--male--gruff" display="none">
+      <g filter="url(#softShadow)">
+      <path d="M77 106 L77 128.9 Q74.3 138 76.1 139.6 L79.3 143.1 Q78 151 79.8 152.6 L83.3 154.4 Q82.6 162.1 84.4 163.7 L89 163.5 Q89.9 170.3 91.7 171.9 L96.1 170.8 Q98.3 176.8 100.1 178.4 L104.4 176.3 Q107.3 182.3 109.1 183.9 L113.5 179.9 Q117.2 186.3 119 187.9 L123.1 181.8 Q128 187.1 126.2 188.7 L132.9 181.8 Q138.7 186 136.9 187.6 L142.5 179.9 Q148.6 181.9 146.8 183.5 L151.6 176.3 Q158.3 177.7 156.5 179.3 L159.9 170.8 Q166.3 170.5 164.5 172.1 L167 163.5 Q173 161.7 171.2 163.3 L172.7 154.4 Q178.1 151 176.3 152.6 L176.7 143.1 Q181.7 138 179.9 139.6 L179 128.9 L179 106 L170 107 C169 118 169.6 122 165.6 125 C167.2 129 166 133 161.6 135 C162 139.6 159 143 154 142.6 C150 145 145 140 137 138.4 Q132 138 128 139.6 Q124 138 119 138.4 C111 140 106 145 102 142.6 C97 143 94 139.6 94.4 135 C90 133 88.8 129 90.4 125 C86.4 122 87 118 86 107 Z M111.5 157 C111.5 150 118 147.6 128 147.6 C138 147.6 144.5 150 144.5 157 C144.5 163.6 138 166.6 128 166.6 C118 166.6 111.5 163.6 111.5 157 Z" fill="url(#beardGrad)" fill-rule="evenodd"/>
+      <path d="M84 126 L85.4 133 M172 126 L170.6 133 M106 163 L108.4 168 M150 163 L147.6 168 M88 134 L90 142 M94 147 L97 155 M88 151 L92 159 M99 162 L103 170 M108 171 L110 179 M118 173 L119 181 M128 174 L128 183 M168 134 L166 142 M162 147 L159 155 M168 151 L164 159 M157 162 L153 170 M148 171 L146 179 M138 173 L137 181" fill="none" stroke="url(#beardDarkGrad)" stroke-width="1.7" stroke-linecap="round" opacity="0.5"/>
+      <path d="M92 128 L93.6 135 M103 158 L106 164 M153 158 L150 164 M122 170 L122.6 176" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1.4" stroke-linecap="round"/>
+      <path d="M128 140.6 C123 137 115 137.6 109.6 142.4 C106 146 105 151 106.6 156 C109.6 150.6 116 148 122 147.9 C125 147.9 127 148.4 128 149 C129 148.4 131 147.9 134 147.9 C140 148 146.4 150.6 149.4 156 C151 151 150 146 146.4 142.4 C141 137.6 133 137 128 140.6 Z" fill="url(#beardGrad)"/>
+      <path d="M108.4 153 C110.6 147.4 117 145.6 122.4 146 M147.6 153 C145.4 147.4 139 145.6 133.6 146" fill="none" stroke="url(#beardDarkGrad)" stroke-width="1.2" stroke-linecap="round" opacity="0.4"/>
+      </g>
     </g>
     <g id="facialhair--male--full-beard" display="none">
-<g filter="url(#softShadow)">
-      <path d="M78.5 108.5 C76 128 75 154 91 185.5 C103 187 115 187.5 128 187.5 C141 187.5 153 187 165 185.5 C181 154 180 128 177.5 108.5 C175 119 172 132 167 142 C161 151 152 152 145 147 Q128 138 111 145 C104 152 95 151 89 142 C84 132 81 119 78.5 108.5 Z M107.5 154 C107.5 147.0 116.5 144.8 128 144.8 C139.5 144.8 148.5 147.0 148.5 154 C148.5 161.2 140.5 164.8 128 164.8 C115.5 164.8 107.5 161.2 107.5 154 Z" fill="url(#hairGrad)" fill-rule="evenodd"/>
-      <path d="M105.6 171.2 Q128 180.8 150.4 171.2" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="4" stroke-linecap="round"/>
-    </g>
+      <g filter="url(#softShadow)">
+      <path d="M77 106 C74 134 75 164 88 183 C98 194 112 196.4 128 196.4 C144 196.4 158 194 168 183 C181 164 182 134 179 106 L170 107 C169 124 166 139 157 143.5 C150 146.5 146 140 137 138.6 Q132 138 128 139.6 Q124 138 119 138.6 C110 140 106 146.5 99 143.5 C90 139 87 124 86 107 Z M111.5 157 C111.5 150 118 147.6 128 147.6 C138 147.6 144.5 150 144.5 157 C144.5 163.6 138 166.6 128 166.6 C118 166.6 111.5 163.6 111.5 157 Z" fill="url(#beardGrad)" fill-rule="evenodd"/>
+      <path d="M106 182 Q128 190 150 182" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="3.4" stroke-linecap="round"/>
+      <path d="M104 172 C104 180 107 186 111 190 M152 172 C152 180 149 186 145 190" fill="none" stroke="url(#beardDarkGrad)" stroke-width="1.6" stroke-linecap="round" opacity="0.42"/>
+      <path d="M128 140.6 C123 137 115 137.6 109.6 142.4 C106 146 105 151 106.6 156 C109.6 150.6 116 148 122 147.9 C125 147.9 127 148.4 128 149 C129 148.4 131 147.9 134 147.9 C140 148 146.4 150.6 149.4 156 C151 151 150 146 146.4 142.4 C141 137.6 133 137 128 140.6 Z" fill="url(#beardGrad)"/>
+      <path d="M108.4 153 C110.6 147.4 117 145.6 122.4 146 M147.6 153 C145.4 147.4 139 145.6 133.6 146" fill="none" stroke="url(#beardDarkGrad)" stroke-width="1.2" stroke-linecap="round" opacity="0.4"/>
+      </g>
     </g>
     <g id="facialhair--male--lumberjack-beard" display="none">
-<g filter="url(#softShadow)">
-      <path d="M78 108.5 C74 132 73 160 88 198 C100 201 114 202 128 202 C142 202 156 201 168 198 C183 160 182 132 178 108.5 C175 119 172 132 167 143 C161 152 151 153 144 148 Q128 138 112 146 C105 153 95 152 89 143 C84 132 81 119 78 108.5 Z M107.5 154 C107.5 147.0 116.5 144.8 128 144.8 C139.5 144.8 148.5 147.0 148.5 154 C148.5 161.2 140.5 164.8 128 164.8 C115.5 164.8 107.5 161.2 107.5 154 Z" fill="url(#hairGrad)" fill-rule="evenodd"/>
-      <path d="M102 178 Q128 192 154 178" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="4" stroke-linecap="round"/>
-      <path d="M114 168 L112 192 M128 172 L128 196 M142 168 L144 192" fill="none" stroke="url(#hairDarkGrad)" stroke-width="1.6" stroke-linecap="round" opacity="0.45"/>
-    </g>
+      <g filter="url(#softShadow)">
+      <path d="M77 106 C71 118 68 132 71 142 C65 152 67 166 74 171 C72 184 82 195 91 194 C95 205 109 209 116 204 C119 208 124 209 128 208 C132 209 137 208 140 204 C147 209 161 205 165 194 C174 195 184 184 182 171 C189 166 191 152 185 142 C188 132 185 118 179 106 L170 107 C169 124 166 139 157 143.5 C150 146.5 146 140 137 138.6 Q132 138 128 139.6 Q124 138 119 138.6 C110 140 106 146.5 99 143.5 C90 139 87 124 86 107 Z M111.5 157 C111.5 150 118 147.6 128 147.6 C138 147.6 144.5 150 144.5 157 C144.5 163.6 138 166.6 128 166.6 C118 166.6 111.5 163.6 111.5 157 Z" fill="url(#beardGrad)" fill-rule="evenodd"/>
+      <path d="M104 184 Q128 196 152 184" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="3.6" stroke-linecap="round"/>
+      <path d="M84 150 C84 160 88 168 94 174 M98 172 C100 182 105 190 110 195 M116 176 L118 199 M172 150 C172 160 168 168 162 174 M158 172 C156 182 151 190 146 195 M140 176 L138 199" fill="none" stroke="url(#beardDarkGrad)" stroke-width="1.6" stroke-linecap="round" opacity="0.42"/>
+      <path d="M128 140.6 C123 137 115 137.6 109.6 142.4 C106 146 105 151 106.6 156 C109.6 150.6 116 148 122 147.9 C125 147.9 127 148.4 128 149 C129 148.4 131 147.9 134 147.9 C140 148 146.4 150.6 149.4 156 C151 151 150 146 146.4 142.4 C141 137.6 133 137 128 140.6 Z" fill="url(#beardGrad)"/>
+      <path d="M108.4 153 C110.6 147.4 117 145.6 122.4 146 M147.6 153 C145.4 147.4 139 145.6 133.6 146" fill="none" stroke="url(#beardDarkGrad)" stroke-width="1.2" stroke-linecap="round" opacity="0.4"/>
+      </g>
     </g>
     <g id="facialhair--male--boxed-beard" display="none">
-<g>
-      <path d="M79 108.5 C78.5 124 79.5 144 81 162 C82 176 96 181 128 182 C160 181 174 176 175 162 C176.5 144 177.5 124 177 108.5 C174.5 121 171.5 135 167 148 C164 154 155 155 144 148 Q128 140 112 148 C101 155 92 154 89 148 C84.5 135 81.5 121 79 108.5 Z M107.5 154 C107.5 147.0 116.5 144.8 128 144.8 C139.5 144.8 148.5 147.0 148.5 154 C148.5 161.2 140.5 164.8 128 164.8 C115.5 164.8 107.5 161.2 107.5 154 Z" fill="url(#hairGrad)" fill-rule="evenodd"/>
-      <path d="M104 173 Q128 178 152 173" fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="2.6" stroke-linecap="round"/>
-    </g>
+      <g filter="url(#softShadow)">
+      <path d="M77.5 106 C76 128 76.6 148 79 164 C81 180 98 187.6 128 187.6 C158 187.6 175 180 177 164 C179.4 148 180 128 178.5 106 L170 107 C169 124 166 139 157 143.5 C150 146.5 146 140 137 138.6 Q132 138 128 139.6 Q124 138 119 138.6 C110 140 106 146.5 99 143.5 C90 139 87 124 86 107 Z M111.5 157 C111.5 150 118 147.6 128 147.6 C138 147.6 144.5 150 144.5 157 C144.5 163.6 138 166.6 128 166.6 C118 166.6 111.5 163.6 111.5 157 Z" fill="url(#beardGrad)" fill-rule="evenodd"/>
+      <path d="M106 178.6 Q128 183.6 150 178.6" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="2.8" stroke-linecap="round"/>
+      <path d="M128 140.6 C123 137 115 137.6 109.6 142.4 C106 146 105 151 106.6 156 C109.6 150.6 116 148 122 147.9 C125 147.9 127 148.4 128 149 C129 148.4 131 147.9 134 147.9 C140 148 146.4 150.6 149.4 156 C151 151 150 146 146.4 142.4 C141 137.6 133 137 128 140.6 Z" fill="url(#beardGrad)"/>
+      <path d="M108.4 153 C110.6 147.4 117 145.6 122.4 146 M147.6 153 C145.4 147.4 139 145.6 133.6 146" fill="none" stroke="url(#beardDarkGrad)" stroke-width="1.2" stroke-linecap="round" opacity="0.4"/>
+      </g>
     </g>
     <g id="facialhair--male--amish-beard" display="none">
-<g filter="url(#softShadow)">
-      <!-- Classic full rounded jawline & neck beard with cleanly shaved upper lip & crisp chin clearance -->
-      <path d="M78.5 108.5 C74.5 130 73.5 162 89 194 C101 200 114 202 128 202 C142 202 155 200 167 194 C182.5 162 181.5 130 177.5 108.5 C175 121 171.5 136 167 151 C163 162 153 167 142 167 Q128 166.5 114 167 C103 167 93 162 89 151 C84.5 136 81 121 78.5 108.5 Z" fill="url(#hairGrad)"/>
-      <path d="M102 182 Q128 194 154 182" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="3.8" stroke-linecap="round"/>
-      <path d="M104 176 L102 194 M120 178 L120 198 M136 178 L136 198 M152 176 L154 194" fill="none" stroke="url(#hairDarkGrad)" stroke-width="1.5" stroke-linecap="round" opacity="0.42"/>
-    </g>
+      <g filter="url(#softShadow)">
+      <path d="M77 106 C72.5 132 72.5 164 88 192 C99 203 113 205 128 205 C143 205 157 203 168 192 C183.5 164 183.5 132 179 106 L170 107 C169.5 126 167 146 155 155 C148 160 143 167.8 128 167.8 C113 167.8 108 160 101 155 C89 146 86.5 126 86 107 Z" fill="url(#beardGrad)"/>
+      <path d="M104 187 Q128 197 152 187" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="3.4" stroke-linecap="round"/>
+      <path d="M92 160 C93 172 97 182 103 190 M110 174 C110 184 113 193 116 199 M164 160 C163 172 159 182 153 190 M146 174 C146 184 143 193 140 199" fill="none" stroke="url(#beardDarkGrad)" stroke-width="1.6" stroke-linecap="round" opacity="0.42"/>
+      </g>
     </g>
     <g id="facialhair--male--scholar-long-beard" display="none">
-<g filter="url(#softShadow)">
-      <!-- Stately very long scholarly / old-rabbi beard cascading onto upper chest -->
-      <path d="M78 108.5 C72 134 69 168 80 202 C85 216 96 226 110 230 C118 232.5 123 234 128 234 C133 234 138 232.5 146 230 C160 226 171 216 176 202 C187 168 184 134 178 108.5 C175 121 171.5 135 166 146 C160 156 150 159 144 154 Q128 140 112 149 C106 159 96 156 90 146 C84.5 135 81 121 78 108.5 Z M107.5 154 C107.5 147.0 116.5 144.8 128 144.8 C139.5 144.8 148.5 147.0 148.5 154 C148.5 161.2 140.5 164.8 128 164.8 C115.5 164.8 107.5 161.2 107.5 154 Z" fill="url(#hairGrad)" fill-rule="evenodd"/>
-      <!-- Sculpted wavy multi-lock hair valleys -->
-      <path d="M96 168 C90 186 94 206 106 224 M112 170 C108 190 110 212 118 228 M128 172 C126 194 126 214 128 231 M144 170 C148 190 146 212 138 228 M160 168 C166 186 162 206 150 224" fill="none" stroke="url(#hairDarkGrad)" stroke-width="1.9" stroke-linecap="round" opacity="0.46"/>
-      <!-- Soft 3D specular sheen ribbons along beard waves -->
-      <path d="M100 178 C98 192 102 206 110 218 M128 178 C127 192 127 208 128 222 M156 178 C158 192 154 206 146 218" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="3.2" stroke-linecap="round"/>
-    </g>
+      <g filter="url(#softShadow)">
+      <path d="M77 106 C72 134 70 168 80 198 C88 220 108 232 128 236 C148 232 168 220 176 198 C186 168 184 134 179 106 L170 107 C169 124 166 139 157 143.5 C150 146.5 146 140 137 138.6 Q132 138 128 139.6 Q124 138 119 138.6 C110 140 106 146.5 99 143.5 C90 139 87 124 86 107 Z M111.5 157 C111.5 150 118 147.6 128 147.6 C138 147.6 144.5 150 144.5 157 C144.5 163.6 138 166.6 128 166.6 C118 166.6 111.5 163.6 111.5 157 Z" fill="url(#beardGrad)" fill-rule="evenodd"/>
+      <path d="M88 158 C86 180 92 204 106 222 M101 170 C100 190 106 212 117 229 M115 174 C114 194 118 214 124 232 M168 158 C170 180 164 204 150 222 M155 170 C156 190 150 212 139 229 M141 174 C142 194 138 214 132 232" fill="none" stroke="url(#beardDarkGrad)" stroke-width="1.8" stroke-linecap="round" opacity="0.44"/>
+      <path d="M95 172 C95 190 101 206 111 218 M128 176 L128 218 M161 172 C161 190 155 206 145 218" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="2.8" stroke-linecap="round"/>
+      <path d="M128 140.6 C123 137 115 137.6 109.6 142.4 C106 146 105 151 106.6 156 C109.6 150.6 116 148 122 147.9 C125 147.9 127 148.4 128 149 C129 148.4 131 147.9 134 147.9 C140 148 146.4 150.6 149.4 156 C151 151 150 146 146.4 142.4 C141 137.6 133 137 128 140.6 Z" fill="url(#beardGrad)"/>
+      <path d="M108.4 153 C110.6 147.4 117 145.6 122.4 146 M147.6 153 C145.4 147.4 139 145.6 133.6 146" fill="none" stroke="url(#beardDarkGrad)" stroke-width="1.2" stroke-linecap="round" opacity="0.4"/>
+      </g>
     </g>
   </g>
   <!-- Capsule eyes (open/wink), optional female lashes, eyebrows -->
@@ -854,6 +988,120 @@
 <rect x="142.2" y="109.3" width="11.6" height="18.4" rx="5.8" fill="url(#eyeGrad)"/>
         <circle cx="146.2" cy="115.1" r="2.2" fill="#ffffff"/>
         <circle cx="149.9" cy="121.9" r="1.0" fill="#ffffff" opacity="0.72"/>
+    </g>
+    <g id="eyes--male--side-glance" display="none">
+      <g transform="translate(108 118.6)">
+      <g transform="scale(-1 1)">
+      <path d="M-10.4 1.4 C-6 -7.6 5 -8.4 10.4 -2.6 C7 6.6 -4 8.4 -10.4 1.4 Z" fill="#ffffff"/>
+      <circle cx="-3.6" cy="-0.6" r="5.6" fill="url(#eyeGrad)"/>
+      <circle cx="-5.3" cy="-2.6" r="1.7" fill="#ffffff"/>
+      <path d="M-10.8 1.6 C-6 -7.8 5 -8.6 10.6 -2.6" fill="none" stroke="#22191a" stroke-width="2.6" stroke-linecap="round"/>
+      </g>
+      </g>
+      <g transform="translate(148 118.6)">
+      <path d="M-10.4 1.4 C-6 -7.6 5 -8.4 10.4 -2.6 C7 6.6 -4 8.4 -10.4 1.4 Z" fill="#ffffff"/>
+      <circle cx="3.6" cy="-0.6" r="5.6" fill="url(#eyeGrad)"/>
+      <circle cx="1.9000000000000001" cy="-2.6" r="1.7" fill="#ffffff"/>
+      <path d="M-10.8 1.6 C-6 -7.8 5 -8.6 10.6 -2.6" fill="none" stroke="#22191a" stroke-width="2.6" stroke-linecap="round"/>
+      </g>
+    </g>
+    <g id="eyes--male--almond-lashes" display="none">
+      <g transform="translate(108 118.6)">
+      <g transform="scale(-1 1)">
+      <path d="M-10.4 1.4 C-6 -7.6 5 -8.4 10.4 -2.6 C7 6.6 -4 8.4 -10.4 1.4 Z" fill="#ffffff"/>
+      <circle cx="0" cy="-0.6" r="5.6" fill="url(#eyeGrad)"/>
+      <circle cx="1.7" cy="-2.6" r="1.7" fill="#ffffff"/>
+      <path d="M-10.8 1.6 C-6 -7.8 5 -8.6 10.6 -2.6" fill="none" stroke="#22191a" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M7.4 -5.2 L10.4 -8.8 M10.2 -3 L13.8 -5.2" stroke="#22191a" stroke-width="1.8" stroke-linecap="round"/>
+      </g>
+      </g>
+      <g transform="translate(148 118.6)">
+      <path d="M-10.4 1.4 C-6 -7.6 5 -8.4 10.4 -2.6 C7 6.6 -4 8.4 -10.4 1.4 Z" fill="#ffffff"/>
+      <circle cx="0" cy="-0.6" r="5.6" fill="url(#eyeGrad)"/>
+      <circle cx="-1.7" cy="-2.6" r="1.7" fill="#ffffff"/>
+      <path d="M-10.8 1.6 C-6 -7.8 5 -8.6 10.6 -2.6" fill="none" stroke="#22191a" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M7.4 -5.2 L10.4 -8.8 M10.2 -3 L13.8 -5.2" stroke="#22191a" stroke-width="1.8" stroke-linecap="round"/>
+      </g>
+    </g>
+    <g id="eyes--male--almond" display="none">
+      <g transform="translate(108 118.6)">
+      <g transform="scale(-1 1)">
+      <path d="M-10.4 1.4 C-6 -7.6 5 -8.4 10.4 -2.6 C7 6.6 -4 8.4 -10.4 1.4 Z" fill="#ffffff"/>
+      <circle cx="0" cy="-0.6" r="5.6" fill="url(#eyeGrad)"/>
+      <circle cx="1.7" cy="-2.6" r="1.7" fill="#ffffff"/>
+      <path d="M-10.8 1.6 C-6 -7.8 5 -8.6 10.6 -2.6" fill="none" stroke="#22191a" stroke-width="2.6" stroke-linecap="round"/>
+      </g>
+      </g>
+      <g transform="translate(148 118.6)">
+      <path d="M-10.4 1.4 C-6 -7.6 5 -8.4 10.4 -2.6 C7 6.6 -4 8.4 -10.4 1.4 Z" fill="#ffffff"/>
+      <circle cx="0" cy="-0.6" r="5.6" fill="url(#eyeGrad)"/>
+      <circle cx="-1.7" cy="-2.6" r="1.7" fill="#ffffff"/>
+      <path d="M-10.8 1.6 C-6 -7.8 5 -8.6 10.6 -2.6" fill="none" stroke="#22191a" stroke-width="2.6" stroke-linecap="round"/>
+      </g>
+    </g>
+    <g id="eyes--male--sparkle" display="none">
+      <g transform="translate(108 118.6)">
+      <ellipse rx="7.4" ry="10.2" fill="url(#eyeGrad)"/>
+      <path d="M-2.4 -8 L-1.2 -4.6 L2 -3.6 L-1.2 -2.6 L-2.4 0.8 L-3.6 -2.6 L-6.6 -3.6 L-3.6 -4.6 Z" fill="#ffffff"/>
+      <circle cx="2.6" cy="4" r="1.9" fill="#ffffff" opacity="0.85"/>
+      </g>
+      <g transform="translate(148 118.6)">
+      <ellipse rx="7.4" ry="10.2" fill="url(#eyeGrad)"/>
+      <path d="M-2.4 -8 L-1.2 -4.6 L2 -3.6 L-1.2 -2.6 L-2.4 0.8 L-3.6 -2.6 L-6.6 -3.6 L-3.6 -4.6 Z" fill="#ffffff"/>
+      <circle cx="2.6" cy="4" r="1.9" fill="#ffffff" opacity="0.85"/>
+      </g>
+    </g>
+    <g id="eyes--male--round" display="none">
+      <g transform="translate(108 118.6)">
+      <circle r="6" fill="url(#eyeGrad)"/>
+      <circle cx="-1.9" cy="-2" r="1.8" fill="#ffffff"/>
+      </g>
+      <g transform="translate(148 118.6)">
+      <circle r="6" fill="url(#eyeGrad)"/>
+      <circle cx="-1.9" cy="-2" r="1.8" fill="#ffffff"/>
+      </g>
+    </g>
+    <g id="eyes--male--wide" display="none">
+      <g transform="translate(108 118.6)">
+      <circle r="10.4" fill="#ffffff" stroke="#22191a" stroke-opacity="0.35" stroke-width="1"/>
+      <circle r="6" cy="0.4" fill="url(#eyeGrad)"/>
+      <circle cx="-2" cy="-2" r="2" fill="#ffffff"/>
+      </g>
+      <g transform="translate(148 118.6)">
+      <circle r="10.4" fill="#ffffff" stroke="#22191a" stroke-opacity="0.35" stroke-width="1"/>
+      <circle r="6" cy="0.4" fill="url(#eyeGrad)"/>
+      <circle cx="-2" cy="-2" r="2" fill="#ffffff"/>
+      </g>
+    </g>
+    <g id="eyes--male--sleepy" display="none">
+      <g transform="translate(108 118.6)">
+      <path d="M-6.4 -1.4 L6.4 -1.4 L6.4 2.4 C6.4 6.6 3.6 9 0 9 C-3.6 9 -6.4 6.6 -6.4 2.4 Z" fill="url(#eyeGrad)"/>
+      <path d="M-8 -1.8 Q0 -4 8 -1.8" fill="none" stroke="#22191a" stroke-width="2.6" stroke-linecap="round"/>
+      <circle cx="-1.8" cy="2.2" r="1.7" fill="#ffffff"/>
+      </g>
+      <g transform="translate(148 118.6)">
+      <path d="M-6.4 -1.4 L6.4 -1.4 L6.4 2.4 C6.4 6.6 3.6 9 0 9 C-3.6 9 -6.4 6.6 -6.4 2.4 Z" fill="url(#eyeGrad)"/>
+      <path d="M-8 -1.8 Q0 -4 8 -1.8" fill="none" stroke="#22191a" stroke-width="2.6" stroke-linecap="round"/>
+      <circle cx="-1.8" cy="2.2" r="1.7" fill="#ffffff"/>
+      </g>
+    </g>
+    <g id="eyes--male--closed" display="none">
+      <g transform="translate(108 118.6)">
+      <path d="M-7 -1.6 Q0 6 7 -1.6" fill="none" stroke="#22191a" stroke-width="2.8" stroke-linecap="round"/>
+      <path d="M-5 1.4 L-6.6 4 M5 1.4 L6.6 4 M0 2.6 L0 5.6" stroke="#22191a" stroke-width="1.5" stroke-linecap="round"/>
+      </g>
+      <g transform="translate(148 118.6)">
+      <path d="M-7 -1.6 Q0 6 7 -1.6" fill="none" stroke="#22191a" stroke-width="2.8" stroke-linecap="round"/>
+      <path d="M-5 1.4 L-6.6 4 M5 1.4 L6.6 4 M0 2.6 L0 5.6" stroke="#22191a" stroke-width="1.5" stroke-linecap="round"/>
+      </g>
+    </g>
+    <g id="eyes--male--happy" display="none">
+      <g transform="translate(108 118.6)">
+      <path d="M-7.4 3 Q0 -7.6 7.4 3" fill="none" stroke="#22191a" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <g transform="translate(148 118.6)">
+      <path d="M-7.4 3 Q0 -7.6 7.4 3" fill="none" stroke="#22191a" stroke-width="3" stroke-linecap="round"/>
+      </g>
     </g>
     <g id="eyes--male--wink" display="none">
 <rect x="102.2" y="109.3" width="11.6" height="18.4" rx="5.8" fill="url(#eyeGrad)"/>
@@ -885,31 +1133,145 @@
         <circle cx="145.0" cy="116.6" r="2.2" fill="#ffffff"/>
         <circle cx="148.7" cy="123.4" r="1.0" fill="#ffffff" opacity="0.72"/>
     </g>
+    <g id="eyes--female--side-glance" display="none">
+      <g transform="translate(109.2 120)">
+      <g transform="scale(-1 1)">
+      <path d="M-10.4 1.4 C-6 -7.6 5 -8.4 10.4 -2.6 C7 6.6 -4 8.4 -10.4 1.4 Z" fill="#ffffff"/>
+      <circle cx="-3.6" cy="-0.6" r="5.6" fill="url(#eyeGrad)"/>
+      <circle cx="-5.3" cy="-2.6" r="1.7" fill="#ffffff"/>
+      <path d="M-10.8 1.6 C-6 -7.8 5 -8.6 10.6 -2.6" fill="none" stroke="#22191a" stroke-width="2.6" stroke-linecap="round"/>
+      </g>
+      </g>
+      <g transform="translate(146.8 120)">
+      <path d="M-10.4 1.4 C-6 -7.6 5 -8.4 10.4 -2.6 C7 6.6 -4 8.4 -10.4 1.4 Z" fill="#ffffff"/>
+      <circle cx="3.6" cy="-0.6" r="5.6" fill="url(#eyeGrad)"/>
+      <circle cx="1.9000000000000001" cy="-2.6" r="1.7" fill="#ffffff"/>
+      <path d="M-10.8 1.6 C-6 -7.8 5 -8.6 10.6 -2.6" fill="none" stroke="#22191a" stroke-width="2.6" stroke-linecap="round"/>
+      </g>
+    </g>
+    <g id="eyes--female--almond-lashes" display="none">
+      <g transform="translate(109.2 120)">
+      <g transform="scale(-1 1)">
+      <path d="M-10.4 1.4 C-6 -7.6 5 -8.4 10.4 -2.6 C7 6.6 -4 8.4 -10.4 1.4 Z" fill="#ffffff"/>
+      <circle cx="0" cy="-0.6" r="5.6" fill="url(#eyeGrad)"/>
+      <circle cx="1.7" cy="-2.6" r="1.7" fill="#ffffff"/>
+      <path d="M-10.8 1.6 C-6 -7.8 5 -8.6 10.6 -2.6" fill="none" stroke="#22191a" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M7.4 -5.2 L10.4 -8.8 M10.2 -3 L13.8 -5.2" stroke="#22191a" stroke-width="1.8" stroke-linecap="round"/>
+      </g>
+      </g>
+      <g transform="translate(146.8 120)">
+      <path d="M-10.4 1.4 C-6 -7.6 5 -8.4 10.4 -2.6 C7 6.6 -4 8.4 -10.4 1.4 Z" fill="#ffffff"/>
+      <circle cx="0" cy="-0.6" r="5.6" fill="url(#eyeGrad)"/>
+      <circle cx="-1.7" cy="-2.6" r="1.7" fill="#ffffff"/>
+      <path d="M-10.8 1.6 C-6 -7.8 5 -8.6 10.6 -2.6" fill="none" stroke="#22191a" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M7.4 -5.2 L10.4 -8.8 M10.2 -3 L13.8 -5.2" stroke="#22191a" stroke-width="1.8" stroke-linecap="round"/>
+      </g>
+    </g>
+    <g id="eyes--female--almond" display="none">
+      <g transform="translate(109.2 120)">
+      <g transform="scale(-1 1)">
+      <path d="M-10.4 1.4 C-6 -7.6 5 -8.4 10.4 -2.6 C7 6.6 -4 8.4 -10.4 1.4 Z" fill="#ffffff"/>
+      <circle cx="0" cy="-0.6" r="5.6" fill="url(#eyeGrad)"/>
+      <circle cx="1.7" cy="-2.6" r="1.7" fill="#ffffff"/>
+      <path d="M-10.8 1.6 C-6 -7.8 5 -8.6 10.6 -2.6" fill="none" stroke="#22191a" stroke-width="2.6" stroke-linecap="round"/>
+      </g>
+      </g>
+      <g transform="translate(146.8 120)">
+      <path d="M-10.4 1.4 C-6 -7.6 5 -8.4 10.4 -2.6 C7 6.6 -4 8.4 -10.4 1.4 Z" fill="#ffffff"/>
+      <circle cx="0" cy="-0.6" r="5.6" fill="url(#eyeGrad)"/>
+      <circle cx="-1.7" cy="-2.6" r="1.7" fill="#ffffff"/>
+      <path d="M-10.8 1.6 C-6 -7.8 5 -8.6 10.6 -2.6" fill="none" stroke="#22191a" stroke-width="2.6" stroke-linecap="round"/>
+      </g>
+    </g>
+    <g id="eyes--female--sparkle" display="none">
+      <g transform="translate(109.2 120)">
+      <ellipse rx="7.4" ry="10.2" fill="url(#eyeGrad)"/>
+      <path d="M-2.4 -8 L-1.2 -4.6 L2 -3.6 L-1.2 -2.6 L-2.4 0.8 L-3.6 -2.6 L-6.6 -3.6 L-3.6 -4.6 Z" fill="#ffffff"/>
+      <circle cx="2.6" cy="4" r="1.9" fill="#ffffff" opacity="0.85"/>
+      </g>
+      <g transform="translate(146.8 120)">
+      <ellipse rx="7.4" ry="10.2" fill="url(#eyeGrad)"/>
+      <path d="M-2.4 -8 L-1.2 -4.6 L2 -3.6 L-1.2 -2.6 L-2.4 0.8 L-3.6 -2.6 L-6.6 -3.6 L-3.6 -4.6 Z" fill="#ffffff"/>
+      <circle cx="2.6" cy="4" r="1.9" fill="#ffffff" opacity="0.85"/>
+      </g>
+    </g>
+    <g id="eyes--female--round" display="none">
+      <g transform="translate(109.2 120)">
+      <circle r="6" fill="url(#eyeGrad)"/>
+      <circle cx="-1.9" cy="-2" r="1.8" fill="#ffffff"/>
+      </g>
+      <g transform="translate(146.8 120)">
+      <circle r="6" fill="url(#eyeGrad)"/>
+      <circle cx="-1.9" cy="-2" r="1.8" fill="#ffffff"/>
+      </g>
+    </g>
+    <g id="eyes--female--wide" display="none">
+      <g transform="translate(109.2 120)">
+      <circle r="10.4" fill="#ffffff" stroke="#22191a" stroke-opacity="0.35" stroke-width="1"/>
+      <circle r="6" cy="0.4" fill="url(#eyeGrad)"/>
+      <circle cx="-2" cy="-2" r="2" fill="#ffffff"/>
+      </g>
+      <g transform="translate(146.8 120)">
+      <circle r="10.4" fill="#ffffff" stroke="#22191a" stroke-opacity="0.35" stroke-width="1"/>
+      <circle r="6" cy="0.4" fill="url(#eyeGrad)"/>
+      <circle cx="-2" cy="-2" r="2" fill="#ffffff"/>
+      </g>
+    </g>
+    <g id="eyes--female--sleepy" display="none">
+      <g transform="translate(109.2 120)">
+      <path d="M-6.4 -1.4 L6.4 -1.4 L6.4 2.4 C6.4 6.6 3.6 9 0 9 C-3.6 9 -6.4 6.6 -6.4 2.4 Z" fill="url(#eyeGrad)"/>
+      <path d="M-8 -1.8 Q0 -4 8 -1.8" fill="none" stroke="#22191a" stroke-width="2.6" stroke-linecap="round"/>
+      <circle cx="-1.8" cy="2.2" r="1.7" fill="#ffffff"/>
+      </g>
+      <g transform="translate(146.8 120)">
+      <path d="M-6.4 -1.4 L6.4 -1.4 L6.4 2.4 C6.4 6.6 3.6 9 0 9 C-3.6 9 -6.4 6.6 -6.4 2.4 Z" fill="url(#eyeGrad)"/>
+      <path d="M-8 -1.8 Q0 -4 8 -1.8" fill="none" stroke="#22191a" stroke-width="2.6" stroke-linecap="round"/>
+      <circle cx="-1.8" cy="2.2" r="1.7" fill="#ffffff"/>
+      </g>
+    </g>
+    <g id="eyes--female--closed" display="none">
+      <g transform="translate(109.2 120)">
+      <path d="M-7 -1.6 Q0 6 7 -1.6" fill="none" stroke="#22191a" stroke-width="2.8" stroke-linecap="round"/>
+      <path d="M-5 1.4 L-6.6 4 M5 1.4 L6.6 4 M0 2.6 L0 5.6" stroke="#22191a" stroke-width="1.5" stroke-linecap="round"/>
+      </g>
+      <g transform="translate(146.8 120)">
+      <path d="M-7 -1.6 Q0 6 7 -1.6" fill="none" stroke="#22191a" stroke-width="2.8" stroke-linecap="round"/>
+      <path d="M-5 1.4 L-6.6 4 M5 1.4 L6.6 4 M0 2.6 L0 5.6" stroke="#22191a" stroke-width="1.5" stroke-linecap="round"/>
+      </g>
+    </g>
+    <g id="eyes--female--happy" display="none">
+      <g transform="translate(109.2 120)">
+      <path d="M-7.4 3 Q0 -7.6 7.4 3" fill="none" stroke="#22191a" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <g transform="translate(146.8 120)">
+      <path d="M-7.4 3 Q0 -7.6 7.4 3" fill="none" stroke="#22191a" stroke-width="3" stroke-linecap="round"/>
+      </g>
+    </g>
     <g id="eyes--female--wink" display="none">
 <rect x="103.2" y="110.6" width="12.0" height="18.8" rx="6.0" fill="url(#eyeGrad)"/>
         <circle cx="107.4" cy="116.6" r="2.2" fill="#ffffff"/>
         <circle cx="111.1" cy="123.4" r="1.0" fill="#ffffff" opacity="0.72"/>
-<path d="M140.4 120.8 Q146.8 113.6 153.20000000000002 120.8" fill="none" stroke="#22191a" stroke-width="2.9" stroke-linecap="round"/>
+<path d="M140.4 120.8 Q146.8 113.6 153.2 120.8" fill="none" stroke="#22191a" stroke-width="2.9" stroke-linecap="round"/>
     </g>
     <g id="eyes--female--lashes" display="none">
 <path d="M102.4 116.8 Q100.0 114.4 100.8 112.8 M116.0 116.8 Q118.4 114.4 117.6 112.8" stroke="#22191a" stroke-width="1.4" stroke-linecap="round" fill="none"/>
 <path d="M140.0 116.8 Q137.6 114.4 138.4 112.8 M153.6 116.8 Q156.0 114.4 155.2 112.8" stroke="#22191a" stroke-width="1.4" stroke-linecap="round" fill="none"/>
     </g>
     <g id="brow--female--natural" display="none">
-<path d="M100.8 105.6 Q109.2 99.8 117.60000000000001 105.2" fill="none" stroke="var(--brow-color, #2b1f1a)" stroke-width="3.4" stroke-linecap="round" class="brow-stroke"/>
-            <path d="M138.4 105.2 Q146.8 99.8 155.20000000000002 105.6" fill="none" stroke="var(--brow-color, #2b1f1a)" stroke-width="3.4" stroke-linecap="round" class="brow-stroke"/>
+<path d="M100.8 105.6 Q109.2 99.8 117.6 105.2" fill="none" stroke="var(--brow-color, #2b1f1a)" stroke-width="3.4" stroke-linecap="round" class="brow-stroke"/>
+            <path d="M138.4 105.2 Q146.8 99.8 155.2 105.6" fill="none" stroke="var(--brow-color, #2b1f1a)" stroke-width="3.4" stroke-linecap="round" class="brow-stroke"/>
     </g>
     <g id="brow--female--straight" display="none">
-<path d="M100.8 105.6 Q109.2 104.0 117.60000000000001 105.2" fill="none" stroke="var(--brow-color, #2b1f1a)" stroke-width="3.4" stroke-linecap="round" class="brow-stroke"/>
-            <path d="M138.4 105.2 Q146.8 104.0 155.20000000000002 105.6" fill="none" stroke="var(--brow-color, #2b1f1a)" stroke-width="3.4" stroke-linecap="round" class="brow-stroke"/>
+<path d="M100.8 105.6 Q109.2 104.0 117.6 105.2" fill="none" stroke="var(--brow-color, #2b1f1a)" stroke-width="3.4" stroke-linecap="round" class="brow-stroke"/>
+            <path d="M138.4 105.2 Q146.8 104.0 155.2 105.6" fill="none" stroke="var(--brow-color, #2b1f1a)" stroke-width="3.4" stroke-linecap="round" class="brow-stroke"/>
     </g>
     <g id="brow--female--arched" display="none">
-<path d="M100.8 105.6 Q109.2 97.4 117.60000000000001 105.2" fill="none" stroke="var(--brow-color, #2b1f1a)" stroke-width="3.4" stroke-linecap="round" class="brow-stroke"/>
-            <path d="M138.4 105.2 Q146.8 97.4 155.20000000000002 105.6" fill="none" stroke="var(--brow-color, #2b1f1a)" stroke-width="3.4" stroke-linecap="round" class="brow-stroke"/>
+<path d="M100.8 105.6 Q109.2 97.4 117.6 105.2" fill="none" stroke="var(--brow-color, #2b1f1a)" stroke-width="3.4" stroke-linecap="round" class="brow-stroke"/>
+            <path d="M138.4 105.2 Q146.8 97.4 155.2 105.6" fill="none" stroke="var(--brow-color, #2b1f1a)" stroke-width="3.4" stroke-linecap="round" class="brow-stroke"/>
     </g>
     <g id="brow--female--soft" display="none">
-<path d="M100.8 105.6 Q109.2 101.2 117.60000000000001 105.2" fill="none" stroke="var(--brow-color, #2b1f1a)" stroke-width="2.9" stroke-linecap="round" class="brow-stroke"/>
-            <path d="M138.4 105.2 Q146.8 101.2 155.20000000000002 105.6" fill="none" stroke="var(--brow-color, #2b1f1a)" stroke-width="2.9" stroke-linecap="round" class="brow-stroke"/>
+<path d="M100.8 105.6 Q109.2 101.2 117.6 105.2" fill="none" stroke="var(--brow-color, #2b1f1a)" stroke-width="2.9" stroke-linecap="round" class="brow-stroke"/>
+            <path d="M138.4 105.2 Q146.8 101.2 155.2 105.6" fill="none" stroke="var(--brow-color, #2b1f1a)" stroke-width="2.9" stroke-linecap="round" class="brow-stroke"/>
     </g>
   </g>
   <!-- Soft-3D button nose with underside shadow & specular dot -->
@@ -920,118 +1282,112 @@
         <ellipse cx="126.2" cy="131.9" rx="2.6" ry="1.4" fill="#ffffff" opacity="0.32"/>
     </g>
     <g id="nose--female" display="none">
-<ellipse cx="128" cy="137.20000000000002" rx="5.7" ry="3.6" fill="#4f2217" opacity="0.16"/>
+<ellipse cx="128" cy="137.2" rx="5.7" ry="3.6" fill="#4f2217" opacity="0.16"/>
         <ellipse cx="128" cy="134.4" rx="5.7" ry="5.0" fill="url(#noseGrad)"/>
         <ellipse cx="126.2" cy="132.8" rx="2.6" ry="1.4" fill="#ffffff" opacity="0.32"/>
     </g>
   </g>
   <!-- Expression mouths (smile, gentle, grin, calm) -->
   <g id="14-mouth">
-    <g id="mouth--male--smile" display="none">
-<path d="M114.2 149.5 Q128 152.5 141.8 149.5 Q139.0 162.3 128 163.3 Q117.0 162.3 114.2 149.5 Z" fill="#632227"/>
-        <path d="M116.7 151.3 Q128 153.5 139.3 151.3 L138.2 154.1 Q128 155.5 117.8 154.1 Z" fill="#fffaf7" opacity="0.95"/>
-        <ellipse cx="128" cy="159.6" rx="6.9" ry="4.0" fill="#d96b75"/>
-        <path d="M114.2 149.5 Q128 152.5 141.8 149.5" fill="none" stroke="#5f2c27" stroke-width="1.5" stroke-linecap="round" class="lip-stroke"/>
+    <g id="mouth--unisex--smile" display="none">
+      <path d="M114.2 149.5 Q128 152.5 141.8 149.5 Q139.0 162.3 128 163.3 Q117.0 162.3 114.2 149.5 Z" fill="#632227"/>
+      <path d="M116.7 151.3 Q128 153.5 139.3 151.3 L138.2 154.1 Q128 155.5 117.8 154.1 Z" fill="#fffaf7" opacity="0.95"/>
+      <ellipse cx="128" cy="159.6" rx="6.9" ry="4.0" fill="#d96b75"/>
+      <path d="M114.2 149.5 Q128 152.5 141.8 149.5" fill="none" stroke="#5f2c27" stroke-width="1.5" stroke-linecap="round"/>
     </g>
-    <g id="mouth--male--gentle" display="inline">
-<path d="M115.3 150.3 Q128 160.1 140.7 150.3" fill="none" stroke="#5f2c27" stroke-width="2.5" stroke-linecap="round" class="lip-stroke"/>
+    <g id="mouth--unisex--gentle" display="none">
+      <path d="M115.3 150.3 Q128 160.1 140.7 150.3" fill="none" stroke="#5f2c27" stroke-width="2.5" stroke-linecap="round"/>
     </g>
-    <g id="mouth--male--grin" display="none">
-<path d="M111.4 148.7 Q128 151.7 144.6 148.7 Q141.5 162.9 128 163.9 Q114.5 162.9 111.4 148.7 Z" fill="#fffaf7" stroke="#5f2c27" stroke-width="1.5"/>
-        <path d="M114.5 156.1 Q128 157.9 141.5 156.1" fill="none" stroke="#e4dad4" stroke-width="1.1"/>
+    <g id="mouth--unisex--grin" display="none">
+      <path d="M111.4 148.7 Q128 151.7 144.6 148.7 Q141.5 162.9 128 163.9 Q114.5 162.9 111.4 148.7 Z" fill="#fffaf7" stroke="#5f2c27" stroke-width="1.5"/>
+      <path d="M114.5 156.1 Q128 157.9 141.5 156.1" fill="none" stroke="#e4dad4" stroke-width="1.1"/>
     </g>
-    <g id="mouth--male--calm" display="none">
-<path d="M117.0 151.1 Q128 156.3 139.0 151.1" fill="none" stroke="#5f2c27" stroke-width="2.3" stroke-linecap="round" class="lip-stroke"/>
+    <g id="mouth--unisex--calm" display="none">
+      <path d="M117.0 151.1 Q128 156.3 139.0 151.1" fill="none" stroke="#5f2c27" stroke-width="2.3" stroke-linecap="round"/>
     </g>
-    <g id="mouth--male--kissy-lips" display="none">
-<g filter="url(#softShadow)">
-          <path d="M121.6 153.3 C122.8 149.3 126.4 150.1 128 151.7 C129.6 150.1 133.2 149.3 134.4 153.3 C132.8 154.7 130.0 154.5 128 153.9 C126.0 154.5 123.2 154.7 121.6 153.3 Z" fill="#d96b75"/>
-          <path d="M122.2 153.9 C123.8 158.7 132.2 158.7 133.8 153.9 C131.2 155.1 124.8 155.1 122.2 153.9 Z" fill="#c95a66"/>
-          <ellipse cx="126.6" cy="156.1" rx="2.0" ry="0.9" fill="#ffffff" opacity="0.45"/>
-        </g>
+    <g id="mouth--unisex--straight-face" display="none">
+      <line x1="118.1" y1="153.7" x2="137.9" y2="153.7" stroke="#5f2c27" stroke-width="2.4" stroke-linecap="round"/>
     </g>
-    <g id="mouth--male--straight-face" display="none">
-<line x1="118.1" y1="153.7" x2="137.9" y2="153.7" stroke="#5f2c27" stroke-width="2.4" stroke-linecap="round" class="lip-stroke"/>
+    <g id="mouth--unisex--cigar-smirk" display="none">
+      <path d="M117.5 154.7 Q130.0 156.3 139.9 150.1" fill="none" stroke="#5f2c27" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M138.2 148.5 Q141.1 149.9 140.1 152.1" fill="none" stroke="#5f2c27" stroke-width="1.3" stroke-linecap="round" opacity="0.65"/>
     </g>
-    <g id="mouth--male--cigar-smirk" display="none">
-<path d="M117.5 154.7 Q130.0 156.3 139.9 150.1" fill="none" stroke="#5f2c27" stroke-width="2.4" stroke-linecap="round" class="lip-stroke"/>
-        <path d="M138.2 148.5 Q141.1 149.9 140.1 152.1" fill="none" stroke="#5f2c27" stroke-width="1.3" stroke-linecap="round" opacity="0.65"/>
+    <g id="mouth--unisex--surprised" display="none">
+      <ellipse cx="128" cy="155.7" rx="6.4" ry="7.8" fill="#632227" stroke="#5f2c27" stroke-width="1.6"/>
+      <ellipse cx="128" cy="159.1" rx="4.0" ry="2.2" fill="#d96b75"/>
+      <path d="M124.8 151.1 Q128 149.9 131.2 151.1" fill="none" stroke="#ffffff" stroke-opacity="0.38" stroke-width="1.2" stroke-linecap="round"/>
     </g>
-    <g id="mouth--male--surprised" display="none">
-<ellipse cx="128" cy="155.7" rx="6.4" ry="7.8" fill="#632227" stroke="#5f2c27" stroke-width="1.6"/>
-        <ellipse cx="128" cy="159.1" rx="4.0" ry="2.2" fill="#d96b75"/>
-        <path d="M124.8 151.1 Q128 149.9 131.2 151.1" fill="none" stroke="#ffffff" stroke-opacity="0.38" stroke-width="1.2" stroke-linecap="round"/>
+    <g id="mouth--unisex--big-laugh" display="none">
+      <path d="M112.0 149.9 Q128 152.3 144.0 149.9 Q140.1 165.3 128 166.1 Q115.9 165.3 112.0 149.9 Z" fill="#632227" stroke="#5f2c27" stroke-width="1.5"/>
+      <path d="M115.9 151.3 Q128 153.3 140.1 151.3 L139.0 154.7 Q128 156.1 117.0 154.7 Z" fill="#fffaf7" opacity="0.96"/>
+      <ellipse cx="128" cy="161.7" rx="7.7" ry="4.4" fill="#d96b75"/>
+      <path d="M123.6 160.7 Q128 162.1 132.4 160.7" fill="none" stroke="#b94d58" stroke-width="1.0" opacity="0.5"/>
     </g>
-    <g id="mouth--male--big-laugh" display="none">
-<path d="M112.0 149.9 Q128 152.3 144.0 149.9 Q140.1 165.3 128 166.1 Q115.9 165.3 112.0 149.9 Z" fill="#632227" stroke="#5f2c27" stroke-width="1.5"/>
-        <path d="M115.9 151.3 Q128 153.3 140.1 151.3 L139.0 154.7 Q128 156.1 117.0 154.7 Z" fill="#fffaf7" opacity="0.96"/>
-        <ellipse cx="128" cy="161.7" rx="7.7" ry="4.4" fill="#d96b75"/>
-        <path d="M123.6 160.7 Q128 162.1 132.4 160.7" fill="none" stroke="#b94d58" stroke-width="1.0" opacity="0.5"/>
+    <g id="mouth--unisex--kissy-lips" display="none">
+      <g filter="url(#softShadow)">
+      <path d="M113.6 155 C114.6 148.4 121 143.6 125.4 145 C127 145.5 127.6 146.6 128 147.6 C128.4 146.6 129 145.5 130.6 145 C135 143.6 141.4 148.4 142.4 155 C137.6 156 132 155.4 128 154.6 C124 155.4 118.4 156 113.6 155 Z" fill="var(--lip, #d96b75)"/>
+      <path d="M113.6 155 C118.4 156 124 155.4 128 154.6 C132 155.4 137.6 156 142.4 155 C140.6 162.6 134.6 166.4 128 166.4 C121.4 166.4 115.4 162.6 113.6 155 Z" fill="var(--lip-low, #c95a66)"/>
+      <ellipse cx="128" cy="155.6" rx="3.4" ry="1.7" fill="#5f2c27" opacity="0.75"/>
+      <path d="M121 160.6 Q124 162.8 128.6 162.8" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1.9" stroke-linecap="round"/>
+      <path d="M118.8 150.4 Q120.6 148.4 123 147.8" fill="none" stroke="#ffffff" stroke-opacity="0.34" stroke-width="1.5" stroke-linecap="round"/>
+      </g>
     </g>
-    <g id="mouth--female--smile" display="none">
-<path d="M115.8 150.2 Q128 153.2 140.2 150.2 Q137.8 163.0 128 164.0 Q118.2 163.0 115.8 150.2 Z" fill="#632227"/>
-        <path d="M118.0 152.0 Q128 154.2 138.0 152.0 L137.0 154.8 Q128 156.2 119.0 154.8 Z" fill="#fffaf7" opacity="0.95"/>
-        <ellipse cx="128" cy="160.3" rx="6.1" ry="4.0" fill="#d96b75"/>
-        <path d="M115.8 150.2 Q128 153.2 140.2 150.2" fill="none" stroke="#5f2c27" stroke-width="1.5" stroke-linecap="round" class="lip-stroke"/>
+    <g id="lips--unisex--smile" display="none">
+      <path d="M114.2 149.5 Q128 152.5 141.8 149.5 Q139.0 162.3 128 163.3 Q117.0 162.3 114.2 149.5 Z" fill="var(--lip, #d96b75)" stroke="var(--lip, #d96b75)" stroke-width="5" stroke-linejoin="round"/>
     </g>
-    <g id="mouth--female--gentle" display="none">
-<path d="M116.8 151.0 Q128 160.8 139.2 151.0" fill="none" stroke="#5f2c27" stroke-width="3.0" stroke-linecap="round" class="lip-stroke"/>
+    <g id="lips--unisex--gentle" display="none">
+      <path d="M113.4 149.6 C118 149 122.4 149 125.6 149.8 Q128 151.4 130.4 149.8 C133.6 149 138 149 142.6 149.6 Q128 161 113.4 149.6 Z" fill="var(--lip, #d96b75)"/>
+      <path d="M113.4 149.6 Q128 161 142.6 149.6 C139.6 161 133.4 164.4 128 164.4 C122.6 164.4 116.4 161 113.4 149.6 Z" fill="var(--lip-low, #c95a66)"/>
+      <path d="M121 160.8 Q125 161.8 129 161.4" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1.4" stroke-linecap="round"/>
     </g>
-    <g id="mouth--female--grin" display="none">
-<path d="M113.0 149.4 Q128 152.4 143.0 149.4 Q140.0 163.6 128 164.6 Q116.0 163.6 113.0 149.4 Z" fill="#fffaf7" stroke="#5f2c27" stroke-width="1.5"/>
-        <path d="M116.0 156.8 Q128 158.6 140.0 156.8" fill="none" stroke="#e4dad4" stroke-width="1.1"/>
+    <g id="lips--unisex--grin" display="none">
+      <path d="M111.4 148.7 Q128 151.7 144.6 148.7 Q141.5 162.9 128 163.9 Q114.5 162.9 111.4 148.7 Z" fill="var(--lip, #d96b75)" stroke="var(--lip, #d96b75)" stroke-width="5" stroke-linejoin="round"/>
     </g>
-    <g id="mouth--female--calm" display="none">
-<path d="M118.2 151.8 Q128 157.0 137.8 151.8" fill="none" stroke="#5f2c27" stroke-width="2.7" stroke-linecap="round" class="lip-stroke"/>
+    <g id="lips--unisex--calm" display="none">
+      <path d="M115 151 C119 148.4 123.4 147.4 126 148 Q128 149.4 130 148 C132.6 147.4 137 148.4 141 151 Q128 157 115 151 Z" fill="var(--lip, #d96b75)"/>
+      <path d="M115 151 Q128 157 141 151 C138 158.6 133 161.4 128 161.4 C123 161.4 118 158.6 115 151 Z" fill="var(--lip-low, #c95a66)"/>
+      <path d="M121 158 Q125 159.4 129 159" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1.4" stroke-linecap="round"/>
     </g>
-    <g id="mouth--female--kissy-lips" display="none">
-<g filter="url(#softShadow)">
-          <path d="M121.6 154.0 C122.8 150.0 126.4 150.8 128 152.4 C129.6 150.8 133.2 150.0 134.4 154.0 C132.8 155.4 130.0 155.2 128 154.6 C126.0 155.2 123.2 155.4 121.6 154.0 Z" fill="#d96b75"/>
-          <path d="M122.2 154.6 C123.8 159.4 132.2 159.4 133.8 154.6 C131.2 155.8 124.8 155.8 122.2 154.6 Z" fill="#c95a66"/>
-          <ellipse cx="126.6" cy="156.8" rx="2.0" ry="0.9" fill="#ffffff" opacity="0.45"/>
-        </g>
+    <g id="lips--unisex--straight-face" display="none">
+      <path d="M116 153.7 C119.6 150.6 123.6 149 126 149.6 Q128 151 130 149.6 C132.4 149 136.4 150.6 140 153.7 Z" fill="var(--lip, #d96b75)"/>
+      <path d="M116 153.7 L140 153.7 C137 158.8 132.6 160.6 128 160.6 C123.4 160.6 119 158.8 116 153.7 Z" fill="var(--lip-low, #c95a66)"/>
+      <path d="M121 157 Q125 158.4 129 158" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1.4" stroke-linecap="round"/>
     </g>
-    <g id="mouth--female--straight-face" display="none">
-<line x1="119.2" y1="154.4" x2="136.8" y2="154.4" stroke="#5f2c27" stroke-width="2.6" stroke-linecap="round" class="lip-stroke"/>
+    <g id="lips--unisex--cigar-smirk" display="none">
+      <path d="M115.4 154.4 C119 151.2 123 150 126 150.4 Q128 151.6 130 150 C133.4 148.6 138 148 142 149.2 Q132 157.4 115.4 154.4 Z" fill="var(--lip, #d96b75)"/>
+      <path d="M115.4 154.4 Q132 157.4 142 149.2 C140.6 157 134 161.2 128 161.2 C122.6 161.2 118 158.8 115.4 154.4 Z" fill="var(--lip-low, #c95a66)"/>
+      <path d="M121 157.4 Q125 158.8 129 158.4" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1.4" stroke-linecap="round"/>
     </g>
-    <g id="mouth--female--cigar-smirk" display="none">
-<path d="M118.7 155.4 Q130.0 157.0 138.5 150.8" fill="none" stroke="#5f2c27" stroke-width="2.7" stroke-linecap="round" class="lip-stroke"/>
-        <path d="M137.0 149.2 Q139.6 150.6 138.7 152.8" fill="none" stroke="#5f2c27" stroke-width="1.3" stroke-linecap="round" opacity="0.65"/>
+    <g id="lips--unisex--surprised" display="none">
+      <ellipse cx="128" cy="155.7" rx="9.6" ry="11" fill="var(--lip, #d96b75)"/>
     </g>
-    <g id="mouth--female--surprised" display="none">
-<ellipse cx="128" cy="156.4" rx="5.8" ry="7.2" fill="#632227" stroke="#5f2c27" stroke-width="1.6"/>
-        <ellipse cx="128" cy="159.8" rx="3.6" ry="2.2" fill="#d96b75"/>
-        <path d="M124.8 151.8 Q128 150.6 131.2 151.8" fill="none" stroke="#ffffff" stroke-opacity="0.38" stroke-width="1.2" stroke-linecap="round"/>
-    </g>
-    <g id="mouth--female--big-laugh" display="none">
-<path d="M113.6 150.6 Q128 153.0 142.4 150.6 Q138.7 166.0 128 166.8 Q117.3 166.0 113.6 150.6 Z" fill="#632227" stroke="#5f2c27" stroke-width="1.5"/>
-        <path d="M117.3 152.0 Q128 154.0 138.7 152.0 L137.8 155.4 Q128 156.8 118.2 155.4 Z" fill="#fffaf7" opacity="0.96"/>
-        <ellipse cx="128" cy="162.4" rx="6.8" ry="4.4" fill="#d96b75"/>
-        <path d="M124.1 161.4 Q128 162.8 131.9 161.4" fill="none" stroke="#b94d58" stroke-width="1.0" opacity="0.5"/>
+    <g id="lips--unisex--big-laugh" display="none">
+      <path d="M112.0 149.9 Q128 152.3 144.0 149.9 Q140.1 165.3 128 166.1 Q115.9 165.3 112.0 149.9 Z" fill="var(--lip, #d96b75)" stroke="var(--lip, #d96b75)" stroke-width="5" stroke-linejoin="round"/>
     </g>
   </g>
   <!-- Independent male mustache layer rendered ABOVE mouth -->
   <g id="14b-mustache">
-    <g id="mustache--male--stubble-mustache" display="none">
-<path d="M97 162.5 C98 143.5 106 137.0 121 137.3 Q128 138.5 135 137.3 C150 137.0 158 143.5 159 162.5 L150 162.5 C150 148.5 146 144.9 136 144.9 Q128 145.5 120 144.9 C110 144.9 106 148.5 106 162.5 Z" fill="url(#hairDarkGrad)" opacity="0.24" clip-path="url(#headClipMale)"/>
-    </g>
     <g id="mustache--male--classic" display="none">
-<path d="M99 160.5 C100 142.0 110 137.0 123 137.7 Q128 138.7 133 137.7 C146 137.0 156 142.0 157 160.5 C150.5 158.5 147 146.7 136 145.3 Q128 145.9 120 145.3 C109 146.7 105.5 158.5 99 160.5 Z" fill="url(#hairGrad)"/>
+      <path d="M128 141 C123 137.4 114 138 109 143.4 C107 146 106 148.6 104.4 150.4 C110 151.4 114 149 119 148.2 C123 147.6 126 148 128 149 Z" fill="url(#beardGrad)"/>
+      <path d="M128 141 C133 137.4 142 138 147 143.4 C149 146 150 148.6 151.6 150.4 C146 151.4 142 149 137 148.2 C133 147.6 130 148 128 149 Z" fill="url(#beardGrad)"/>
     </g>
     <g id="mustache--male--chevron" display="none">
-<path d="M98 162.5 C99 141.0 110 136.7 124 137.5 Q128 138.5 132 137.5 C146 136.7 157 141.0 158 162.5 C150.5 159.5 147 147.1 136 145.7 Q128 146.1 120 145.7 C109 147.1 105.5 159.5 98 162.5 Z" fill="url(#hairGrad)"/>
+      <path d="M128 139.6 C120 136.4 110 140 105.6 150.4 C105 152 106 153 107.6 152.6 C114 150.8 121 150.2 128 151 C135 150.2 142 150.8 148.4 152.6 C150 153 151 152 150.4 150.4 C146 140 136 136.4 128 139.6 Z" fill="url(#beardGrad)"/>
+      <path d="M113 145 L111.6 150 M120 142.6 L119.4 148.6 M128 142 L128 149 M136 142.6 L136.6 148.6 M143 145 L144.4 150" fill="none" stroke="url(#beardDarkGrad)" stroke-width="1.3" stroke-linecap="round" opacity="0.42"/>
     </g>
-    <g id="mustache--male--full-mustache" display="none">
-<path d="M96 165.5 C97 140.7 109 136.5 124 137.3 Q128 138.3 132 137.3 C147 136.5 159 140.7 160 165.5 C151 162.5 147 147.7 137 146.1 Q128 146.5 119 146.1 C109 147.7 105 162.5 96 165.5 Z" fill="url(#hairGrad)"/>
+    <g id="mustache--male--walrus" display="none">
+      <path d="M128 139 C117 135.4 104 141 101 157 C100.4 163 104 166 108 163.4 C112.6 159 114 152.6 122 151.6 Q128 151 134 151.6 C142 152.6 143.4 159 148 163.4 C152 166 155.6 163 155 157 C152 141 139 135.4 128 139 Z" fill="url(#beardGrad)"/>
+      <path d="M107 151 C105.6 155 105 158 105.4 161 M114 145 C112 148 110.6 151 109.6 154 M121 142 L119.6 149 M128 142 L128 149 M135 142 L136.4 149 M142 145 C144 148 145.4 151 146.4 154 M149 151 C150.4 155 151 158 150.6 161" fill="none" stroke="url(#beardDarkGrad)" stroke-width="1.4" stroke-linecap="round" opacity="0.42"/>
     </g>
     <g id="mustache--male--horseshoe" display="none">
-<path d="M106 162.5 L106 142.5 C110 137.0 122 137.3 128 139.3 C134 137.3 146 137.0 150 142.5 L150 162.5 L143 162.5 L143 145.7 C138 144.1 132 145.1 128 145.1 C124 145.1 118 144.1 113 145.7 L113 162.5 Z" fill="url(#hairGrad)"/>
+      <path d="M128 140.4 C119 136.6 108 139 105.4 147 L104.6 171 C104.6 175 111 175 111.4 171 L112 153.4 C113 148.6 120 147.8 128 148.6 C136 147.8 143 148.6 144 153.4 L144.6 171 C145 175 151.4 175 151.4 171 L150.6 147 C148 139 137 136.6 128 140.4 Z" fill="url(#beardGrad)"/>
     </g>
     <g id="mustache--male--parted" display="none">
-<path d="M109 145.1 C113 137.5 122 137.5 126 140.9 C122 144.1 116 144.7 109 145.1 Z M147 145.1 C143 137.5 134 137.5 130 140.9 C134 144.1 140 144.7 147 145.1 Z" fill="url(#hairGrad)"/>
+      <path d="M126.4 141.4 C121 138 113 139.4 107.6 147.4 C113.6 148.6 121 148.8 126.4 146.4 Z" fill="url(#beardGrad)"/>
+      <path d="M129.6 141.4 C135 138 143 139.4 148.4 147.4 C142.4 148.6 135 148.8 129.6 146.4 Z" fill="url(#beardGrad)"/>
     </g>
     <g id="mustache--male--pencil" display="none">
-<path d="M110 144.3 Q119 138.5 126.5 141.3 M129.5 141.3 Q137 138.5 146 144.3" fill="none" stroke="url(#hairGrad)" stroke-width="2.8" stroke-linecap="round"/>
+<path d="M110 145.6 Q119 140.4 126.5 142.6 M129.5 142.6 Q137 140.4 146 145.6" fill="none" stroke="url(#beardGrad)" stroke-width="2.4" stroke-linecap="round"/>
     </g>
   </g>
   <!-- Layered front hair clumps & specular sheen bands -->
@@ -1282,41 +1638,37 @@
   <!-- Hoops, studs, pearl drops (auto-hidden under full wraps) -->
   <g id="16-earrings">
     <g id="earrings--male--hoops" display="none">
-<g fill="none" stroke="url(#metalGold)" stroke-width="2.6" filter="url(#softShadow)">
-          <circle cx="80.1" cy="142.29999999999998" r="7.6"/>
-          <circle cx="175.9" cy="142.29999999999998" r="7.6"/>
-        </g>
+      <path d="M73.3 132.4 C65.9 135.4 67.5 147.4 74.9 147.4 C82.3 147.4 83.9 135.4 76.5 132.4" fill="none" stroke="url(#metalGold)" stroke-width="2.3" stroke-linecap="round"/>
+      <path d="M179.5 132.4 C172.1 135.4 173.7 147.4 181.1 147.4 C188.5 147.4 190.1 135.4 182.7 132.4" fill="none" stroke="url(#metalGold)" stroke-width="2.3" stroke-linecap="round"/>
     </g>
     <g id="earrings--male--studs" display="none">
-<circle cx="80.1" cy="135.1" r="2.7" fill="url(#metalSilver)"/>
-        <circle cx="175.9" cy="135.1" r="2.7" fill="url(#metalSilver)"/>
+      <circle cx="74.9" cy="132.4" r="2.6" fill="url(#metalSilver)" stroke="#7c8799" stroke-width="0.5"/>
+      <circle cx="181.1" cy="132.4" r="2.6" fill="url(#metalSilver)" stroke="#7c8799" stroke-width="0.5"/>
     </g>
-    <g id="earrings--male--drops" display="none"><g transform="translate(0 -5)">
-<g filter="url(#softShadow)">
-          <line x1="79.3" y1="135.1" x2="79.3" y2="143.1" stroke="url(#metalGold)" stroke-width="1.4"/>
-          <circle cx="79.3" cy="145.5" r="3.7" fill="#f7f4f0" stroke="url(#metalGold)" stroke-width="1"/>
-          <line x1="176.7" y1="135.1" x2="176.7" y2="143.1" stroke="url(#metalGold)" stroke-width="1.4"/>
-          <circle cx="176.7" cy="145.5" r="3.7" fill="#f7f4f0" stroke="url(#metalGold)" stroke-width="1"/>
-        </g>
-    </g></g>
+    <g id="earrings--male--drops" display="none">
+      <circle cx="74.9" cy="132.4" r="1.6" fill="url(#metalGold)"/>
+      <path d="M74.9 132.4 L74.9 139.4" stroke="url(#metalGold)" stroke-width="1.3"/>
+      <path d="M74.9 137.8 C79.5 143.4 78.5 148.0 74.9 148.0 C71.3 148.0 70.3 143.4 74.9 137.8 Z" fill="#f7f4f0" stroke="url(#metalGold)" stroke-width="1"/>
+      <circle cx="181.1" cy="132.4" r="1.6" fill="url(#metalGold)"/>
+      <path d="M181.1 132.4 L181.1 139.4" stroke="url(#metalGold)" stroke-width="1.3"/>
+      <path d="M181.1 137.8 C185.7 143.4 184.7 148.0 181.1 148.0 C177.5 148.0 176.5 143.4 181.1 137.8 Z" fill="#f7f4f0" stroke="url(#metalGold)" stroke-width="1"/>
+    </g>
     <g id="earrings--female--hoops" display="none">
-<g fill="none" stroke="url(#metalGold)" stroke-width="2.6" filter="url(#softShadow)">
-          <circle cx="83.19999999999999" cy="142.39999999999998" r="7.6"/>
-          <circle cx="172.8" cy="142.39999999999998" r="7.6"/>
-        </g>
+      <path d="M77.1 133.2 C69.7 136.2 71.3 148.2 78.7 148.2 C86.1 148.2 87.7 136.2 80.3 133.2" fill="none" stroke="url(#metalGold)" stroke-width="2.3" stroke-linecap="round"/>
+      <path d="M175.7 133.2 C168.3 136.2 169.9 148.2 177.3 148.2 C184.7 148.2 186.3 136.2 178.9 133.2" fill="none" stroke="url(#metalGold)" stroke-width="2.3" stroke-linecap="round"/>
     </g>
     <g id="earrings--female--studs" display="none">
-<circle cx="83.19999999999999" cy="135.2" r="2.7" fill="url(#metalSilver)"/>
-        <circle cx="172.8" cy="135.2" r="2.7" fill="url(#metalSilver)"/>
+      <circle cx="78.7" cy="133.2" r="2.6" fill="url(#metalSilver)" stroke="#7c8799" stroke-width="0.5"/>
+      <circle cx="177.3" cy="133.2" r="2.6" fill="url(#metalSilver)" stroke="#7c8799" stroke-width="0.5"/>
     </g>
-    <g id="earrings--female--drops" display="none"><g transform="translate(0 -5)">
-<g filter="url(#softShadow)">
-          <line x1="82.39999999999999" y1="135.2" x2="82.39999999999999" y2="143.2" stroke="url(#metalGold)" stroke-width="1.4"/>
-          <circle cx="82.39999999999999" cy="145.6" r="3.7" fill="#f7f4f0" stroke="url(#metalGold)" stroke-width="1"/>
-          <line x1="173.6" y1="135.2" x2="173.6" y2="143.2" stroke="url(#metalGold)" stroke-width="1.4"/>
-          <circle cx="173.6" cy="145.6" r="3.7" fill="#f7f4f0" stroke="url(#metalGold)" stroke-width="1"/>
-        </g>
-    </g></g>
+    <g id="earrings--female--drops" display="none">
+      <circle cx="78.7" cy="133.2" r="1.6" fill="url(#metalGold)"/>
+      <path d="M78.7 133.2 L78.7 140.2" stroke="url(#metalGold)" stroke-width="1.3"/>
+      <path d="M78.7 138.6 C83.3 144.2 82.3 148.8 78.7 148.8 C75.1 148.8 74.1 144.2 78.7 138.6 Z" fill="#f7f4f0" stroke="url(#metalGold)" stroke-width="1"/>
+      <circle cx="177.3" cy="133.2" r="1.6" fill="url(#metalGold)"/>
+      <path d="M177.3 133.2 L177.3 140.2" stroke="url(#metalGold)" stroke-width="1.3"/>
+      <path d="M177.3 138.6 C181.9 144.2 180.9 148.8 177.3 148.8 C173.7 148.8 172.7 144.2 177.3 138.6 Z" fill="#f7f4f0" stroke="url(#metalGold)" stroke-width="1"/>
+    </g>
   </g>
   <!-- Headphones & wireless earbuds -->
   <g id="17-audio">
@@ -1337,139 +1689,121 @@
     </g>
     <g id="audio--female--earbuds" display="none">
 <g filter="url(#softShadow)">
-          <rect x="82.39999999999999" y="126.39999999999999" width="4.8" height="10.4" rx="2.4" fill="#ffffff"/>
-          <circle cx="84.8" cy="126.39999999999999" r="3.6" fill="#f0f2f7"/>
-          <rect x="168.8" y="126.39999999999999" width="4.8" height="10.4" rx="2.4" fill="#ffffff"/>
-          <circle cx="171.20000000000002" cy="126.39999999999999" r="3.6" fill="#f0f2f7"/>
+          <rect x="82.4" y="126.4" width="4.8" height="10.4" rx="2.4" fill="#ffffff"/>
+          <circle cx="84.8" cy="126.4" r="3.6" fill="#f0f2f7"/>
+          <rect x="168.8" y="126.4" width="4.8" height="10.4" rx="2.4" fill="#ffffff"/>
+          <circle cx="171.2" cy="126.4" r="3.6" fill="#f0f2f7"/>
         </g>
     </g>
     <g id="audio--female--headphones" display="none">
 <g filter="url(#softShadow)">
-          <path d="M80.0 120.0 C78.39999999999999 46.4 177.6 46.4 176.0 120.0" fill="none" stroke="#e4e8f0" stroke-width="8" stroke-linecap="round"/>
-          <rect x="69.6" y="107.19999999999999" width="14.4" height="35.2" rx="7.2" fill="#f2f4f8" stroke="#cfd6e3" stroke-width="1.2"/>
-          <rect x="172.0" y="107.19999999999999" width="14.4" height="35.2" rx="7.2" fill="#f2f4f8" stroke="#cfd6e3" stroke-width="1.2"/>
+          <path d="M80.0 120.0 C78.4 46.4 177.6 46.4 176.0 120.0" fill="none" stroke="#e4e8f0" stroke-width="8" stroke-linecap="round"/>
+          <rect x="69.6" y="107.2" width="14.4" height="35.2" rx="7.2" fill="#f2f4f8" stroke="#cfd6e3" stroke-width="1.2"/>
+          <rect x="172.0" y="107.2" width="14.4" height="35.2" rx="7.2" fill="#f2f4f8" stroke="#cfd6e3" stroke-width="1.2"/>
         </g>
     </g>
   </g>
   <!-- Round, tortoiseshell, rectangular, crimson, sport, aviator & snow eyewear (below hat brims) -->
   <g id="18-glasses">
     <g id="glasses--male--round-dark" display="inline">
-<g fill="rgba(255,255,255,0.11)" stroke="#23262e" stroke-width="2.9" filter="url(#softShadow)">
-              <circle cx="108" cy="119.3" r="15.6"/>
-              <circle cx="148" cy="119.3" r="15.6"/>
-              <path d="M123.6 117.7 Q128 112.89999999999999 132.4 117.7" fill="none"/>
-              <path d="M92.4 117.7 L80.1 118.2" fill="none" stroke-width="2.1"/>
-              <path d="M163.6 117.7 L175.9 118.2" fill="none" stroke-width="2.1"/>
-              <path d="M98.4 112.89999999999999 Q103.2 108.1 109.6 109.7" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.6" stroke-linecap="round"/>
-              <path d="M138.4 112.89999999999999 Q143.2 108.1 149.6 109.7" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.6" stroke-linecap="round"/>
-            </g>
-    </g>
-    <g id="glasses--male--round-tortoise" display="none">
-<g fill="rgba(255,255,255,0.11)" stroke="#6e472d" stroke-width="2.9" filter="url(#softShadow)">
-              <circle cx="108" cy="119.3" r="15.6"/>
-              <circle cx="148" cy="119.3" r="15.6"/>
-              <path d="M123.6 117.7 Q128 112.89999999999999 132.4 117.7" fill="none"/>
-              <path d="M92.4 117.7 L80.1 118.2" fill="none" stroke-width="2.1"/>
-              <path d="M163.6 117.7 L175.9 118.2" fill="none" stroke-width="2.1"/>
-              <path d="M98.4 112.89999999999999 Q103.2 108.1 109.6 109.7" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.6" stroke-linecap="round"/>
-              <path d="M138.4 112.89999999999999 Q143.2 108.1 149.6 109.7" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.6" stroke-linecap="round"/>
-            </g>
-    </g>
-    <g id="glasses--male--red-frame" display="none">
-<g fill="rgba(255,255,255,0.11)" stroke="#b33a44" stroke-width="2.9" filter="url(#softShadow)">
-              <circle cx="108" cy="119.3" r="15.6"/>
-              <circle cx="148" cy="119.3" r="15.6"/>
-              <path d="M123.6 117.7 Q128 112.89999999999999 132.4 117.7" fill="none"/>
-              <path d="M92.4 117.7 L80.1 118.2" fill="none" stroke-width="2.1"/>
-              <path d="M163.6 117.7 L175.9 118.2" fill="none" stroke-width="2.1"/>
-              <path d="M98.4 112.89999999999999 Q103.2 108.1 109.6 109.7" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.6" stroke-linecap="round"/>
-              <path d="M138.4 112.89999999999999 Q143.2 108.1 149.6 109.7" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.6" stroke-linecap="round"/>
-            </g>
+      <g filter="url(#softShadow)">
+      <path d="M92.4 117.7 L77 117.1 M163.6 117.7 L179 117.1" stroke="var(--frame-second, #23262e)" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+      <path d="M123.6 117.7 Q128 112.7 132.4 117.7" stroke="var(--frame-second, #23262e)" stroke-width="3" fill="none"/>
+      <circle cx="108" cy="119.3" r="15.6" fill="#ffffff" fill-opacity="0.11" stroke="var(--frame, #23262e)" stroke-width="3"/>
+      <circle cx="148" cy="119.3" r="15.6" fill="#ffffff" fill-opacity="0.11" stroke="var(--frame, #23262e)" stroke-width="3"/>
+      <path d="M98.4 112.9 Q103.2 108.1 109.4 109.7" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M138.4 112.9 Q143.2 108.1 149.4 109.7" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.6" stroke-linecap="round"/>
+      </g>
     </g>
     <g id="glasses--male--rectangular" display="none">
-<g fill="rgba(255,255,255,0.12)" stroke="#23262e" stroke-width="2.9" stroke-linejoin="round" filter="url(#softShadow)">
-          <rect x="91.2" y="107.3" width="33.6" height="24" rx="6.4"/>
-          <rect x="131.2" y="107.3" width="33.6" height="24" rx="6.4"/>
-          <path d="M124.8 117.7 L131.2 117.7" fill="none"/>
-          <path d="M91.2 116.89999999999999 L80.1 118.2" fill="none" stroke-width="2.2"/>
-          <path d="M164.8 116.89999999999999 L175.9 118.2" fill="none" stroke-width="2.2"/>
-        </g>
+      <g filter="url(#softShadow)">
+      <path d="M91.6 116.3 L77 117.1 M164.4 116.3 L179 117.1 M124.4 116.3 L131.6 116.3" stroke="var(--frame-second, #23262e)" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+      <rect x="91.6" y="107.7" width="32.8" height="23" rx="6" fill="#ffffff" fill-opacity="0.12" stroke="var(--frame, #23262e)" stroke-width="3"/>
+      <rect x="131.6" y="107.7" width="32.8" height="23" rx="6" fill="#ffffff" fill-opacity="0.12" stroke="var(--frame, #23262e)" stroke-width="3"/>
+      </g>
+    </g>
+    <g id="glasses--male--cat-eye" display="none">
+      <g filter="url(#softShadow)">
+      <path d="M91.6 116.3 L77 117.1 M164.4 116.3 L179 117.1 M124.4 116.3 L131.6 116.3" stroke="var(--frame-second, #23262e)" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+      <path d="M123.4 112.3 C112 109.3 100 108.3 87.6 104.3 C89.6 117.3 98 131.3 109 131.3 C119 131.3 124.4 122.3 123.4 112.3 Z" fill="#ffffff" fill-opacity="0.12" stroke="var(--frame, #23262e)" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M132.6 112.3 C144 109.3 156 108.3 168.4 104.3 C166.4 117.3 158 131.3 147 131.3 C137 131.3 131.6 122.3 132.6 112.3 Z" fill="#ffffff" fill-opacity="0.12" stroke="var(--frame, #23262e)" stroke-width="3" stroke-linejoin="round"/>
+      </g>
+    </g>
+    <g id="glasses--male--browline" display="none">
+      <g filter="url(#softShadow)">
+      <path d="M91.6 116.3 L77 117.1 M164.4 116.3 L179 117.1 M124.4 116.3 L131.6 116.3" stroke="var(--frame-second, #23262e)" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+      <path d="M91.6 113.3 L92.6 121.3 C93.6 135.3 122.4 135.3 123.4 121.3 L124.4 113.3 Z" fill="#ffffff" fill-opacity="0.12" stroke="var(--frame-second, #23262e)" stroke-width="1.8"/>
+      <path d="M90.6 109.3 L125.4 109.3 L124.4 114.9 L91.6 114.9 Z" fill="var(--frame, #23262e)" stroke="var(--frame, #23262e)" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M131.6 113.3 L132.6 121.3 C133.6 135.3 162.4 135.3 163.4 121.3 L164.4 113.3 Z" fill="#ffffff" fill-opacity="0.12" stroke="var(--frame-second, #23262e)" stroke-width="1.8"/>
+      <path d="M130.6 109.3 L165.4 109.3 L164.4 114.9 L131.6 114.9 Z" fill="var(--frame, #23262e)" stroke="var(--frame, #23262e)" stroke-width="2" stroke-linejoin="round"/>
+      </g>
     </g>
     <g id="glasses--female--round-dark" display="none">
-<g fill="rgba(255,255,255,0.11)" stroke="#23262e" stroke-width="2.9" filter="url(#softShadow)">
-              <circle cx="109.2" cy="120.8" r="15.6"/>
-              <circle cx="146.8" cy="120.8" r="15.6"/>
-              <path d="M124.8 119.2 Q128 114.39999999999999 131.20000000000002 119.2" fill="none"/>
-              <path d="M93.60000000000001 119.2 L83.19999999999999 120.0" fill="none" stroke-width="2.1"/>
-              <path d="M162.4 119.2 L172.8 120.0" fill="none" stroke-width="2.1"/>
-              <path d="M99.60000000000001 114.39999999999999 Q104.4 109.6 110.8 111.2" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.6" stroke-linecap="round"/>
-              <path d="M137.20000000000002 114.39999999999999 Q142.0 109.6 148.4 111.2" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.6" stroke-linecap="round"/>
-            </g>
-    </g>
-    <g id="glasses--female--round-tortoise" display="none">
-<g fill="rgba(255,255,255,0.11)" stroke="#6e472d" stroke-width="2.9" filter="url(#softShadow)">
-              <circle cx="109.2" cy="120.8" r="15.6"/>
-              <circle cx="146.8" cy="120.8" r="15.6"/>
-              <path d="M124.8 119.2 Q128 114.39999999999999 131.20000000000002 119.2" fill="none"/>
-              <path d="M93.60000000000001 119.2 L83.19999999999999 120.0" fill="none" stroke-width="2.1"/>
-              <path d="M162.4 119.2 L172.8 120.0" fill="none" stroke-width="2.1"/>
-              <path d="M99.60000000000001 114.39999999999999 Q104.4 109.6 110.8 111.2" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.6" stroke-linecap="round"/>
-              <path d="M137.20000000000002 114.39999999999999 Q142.0 109.6 148.4 111.2" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.6" stroke-linecap="round"/>
-            </g>
-    </g>
-    <g id="glasses--female--red-frame" display="none">
-<g fill="rgba(255,255,255,0.11)" stroke="#b33a44" stroke-width="2.9" filter="url(#softShadow)">
-              <circle cx="109.2" cy="120.8" r="15.6"/>
-              <circle cx="146.8" cy="120.8" r="15.6"/>
-              <path d="M124.8 119.2 Q128 114.39999999999999 131.20000000000002 119.2" fill="none"/>
-              <path d="M93.60000000000001 119.2 L83.19999999999999 120.0" fill="none" stroke-width="2.1"/>
-              <path d="M162.4 119.2 L172.8 120.0" fill="none" stroke-width="2.1"/>
-              <path d="M99.60000000000001 114.39999999999999 Q104.4 109.6 110.8 111.2" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.6" stroke-linecap="round"/>
-              <path d="M137.20000000000002 114.39999999999999 Q142.0 109.6 148.4 111.2" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.6" stroke-linecap="round"/>
-            </g>
+      <g filter="url(#softShadow)">
+      <path d="M94.6 119.0 L80 118.4 M161.4 119.0 L176 118.4" stroke="var(--frame-second, #23262e)" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+      <path d="M123.8 119.0 Q128 114.0 132.2 119.0" stroke="var(--frame-second, #23262e)" stroke-width="3" fill="none"/>
+      <circle cx="109.2" cy="120.6" r="14.6" fill="#ffffff" fill-opacity="0.11" stroke="var(--frame, #23262e)" stroke-width="3"/>
+      <circle cx="146.8" cy="120.6" r="14.6" fill="#ffffff" fill-opacity="0.11" stroke="var(--frame, #23262e)" stroke-width="3"/>
+      <path d="M99.6 114.2 Q104.4 109.4 110.6 111" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M137.2 114.2 Q142 109.4 148.2 111" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.6" stroke-linecap="round"/>
+      </g>
     </g>
     <g id="glasses--female--rectangular" display="none">
-<g fill="rgba(255,255,255,0.12)" stroke="#23262e" stroke-width="2.9" stroke-linejoin="round" filter="url(#softShadow)">
-          <rect x="92.4" y="108.8" width="33.6" height="24" rx="6.4"/>
-          <rect x="130.0" y="108.8" width="33.6" height="24" rx="6.4"/>
-          <path d="M126.0 119.2 L130.0 119.2" fill="none"/>
-          <path d="M92.4 118.39999999999999 L83.19999999999999 120.0" fill="none" stroke-width="2.2"/>
-          <path d="M163.60000000000002 118.39999999999999 L172.8 120.0" fill="none" stroke-width="2.2"/>
-        </g>
+      <g filter="url(#softShadow)">
+      <path d="M93.8 117.6 L80 118.4 M162.2 117.6 L176 118.4 M124.6 117.6 L131.4 117.6" stroke="var(--frame-second, #23262e)" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+      <rect x="93.8" y="109.0" width="30.8" height="23" rx="6" fill="#ffffff" fill-opacity="0.12" stroke="var(--frame, #23262e)" stroke-width="3"/>
+      <rect x="131.4" y="109.0" width="30.8" height="23" rx="6" fill="#ffffff" fill-opacity="0.12" stroke="var(--frame, #23262e)" stroke-width="3"/>
+      </g>
+    </g>
+    <g id="glasses--female--cat-eye" display="none">
+      <g filter="url(#softShadow)">
+      <path d="M93.8 117.6 L80 118.4 M162.2 117.6 L176 118.4 M124.6 117.6 L131.4 117.6" stroke="var(--frame-second, #23262e)" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+      <path d="M123.6 113.6 C113.2 110.6 101.2 109.6 89.8 105.6 C91.8 118.6 99.2 132.6 110.2 132.6 C120.2 132.6 124.6 123.6 123.6 113.6 Z" fill="#ffffff" fill-opacity="0.12" stroke="var(--frame, #23262e)" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M132.4 113.6 C142.8 110.6 154.8 109.6 166.2 105.6 C164.2 118.6 156.8 132.6 145.8 132.6 C135.8 132.6 131.4 123.6 132.4 113.6 Z" fill="#ffffff" fill-opacity="0.12" stroke="var(--frame, #23262e)" stroke-width="3" stroke-linejoin="round"/>
+      </g>
+    </g>
+    <g id="glasses--female--browline" display="none">
+      <g filter="url(#softShadow)">
+      <path d="M93.8 117.6 L80 118.4 M162.2 117.6 L176 118.4 M124.6 117.6 L131.4 117.6" stroke="var(--frame-second, #23262e)" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+      <path d="M93.8 114.6 L94.8 122.6 C95.8 136.6 122.6 136.6 123.6 122.6 L124.6 114.6 Z" fill="#ffffff" fill-opacity="0.12" stroke="var(--frame-second, #23262e)" stroke-width="1.8"/>
+      <path d="M92.8 110.6 L125.6 110.6 L124.6 116.2 L93.8 116.2 Z" fill="var(--frame, #23262e)" stroke="var(--frame, #23262e)" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M131.4 114.6 L132.4 122.6 C133.4 136.6 160.2 136.6 161.2 122.6 L162.2 114.6 Z" fill="#ffffff" fill-opacity="0.12" stroke="var(--frame-second, #23262e)" stroke-width="1.8"/>
+      <path d="M130.4 110.6 L163.2 110.6 L162.2 116.2 L131.4 116.2 Z" fill="var(--frame, #23262e)" stroke="var(--frame, #23262e)" stroke-width="2" stroke-linejoin="round"/>
+      </g>
     </g>
     <g id="glasses--male--sport-shades" display="none">
 <g filter="url(#softShadow)">
           <!-- Thick tapered black wrap-around arms hugging sides of head -->
-          <path d="M88 110.3 L79.5 118 L79.5 121.5 L89 116.8 Z" fill="#111317"/>
-          <path d="M168 110.3 L176.5 118 L176.5 121.5 L167 116.8 Z" fill="#111317"/>
+          <path d="M88 110.3 L79.5 118 L79.5 121.5 L89 116.8 Z" fill="var(--frame, #23262e)"/>
+          <path d="M168 110.3 L176.5 118 L176.5 121.5 L167 116.8 Z" fill="var(--frame, #23262e)"/>
           <!-- Sleek sweeping black wrap-around athletic shield -->
-          <path d="M87 110.3 Q128 102.8 169 110.3 L165 125.8 Q149 132.8 133 123.8 Q128 118.8 123 123.8 Q107 132.8 91 125.8 Z" fill="#15181e" stroke="#0c0e12" stroke-width="2.8" stroke-linejoin="round"/>
-          <path d="M88 110.1 Q128 103.1 168 110.1" fill="none" stroke="#2c323d" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M87 110.3 Q128 102.8 169 110.3 L165 125.8 Q149 132.8 133 123.8 Q128 118.8 123 123.8 Q107 132.8 91 125.8 Z" fill="var(--frame-second, #23262e)" stroke="var(--frame, #23262e)" stroke-width="2.8" stroke-linejoin="round"/>
+          <path d="M88 110.1 Q128 103.1 168 110.1" fill="none" stroke="var(--frame, #23262e)" stroke-width="1.4" stroke-linecap="round"/>
           <path d="M95 112.3 L109 125.3 M101 111.8 L113 122.8 M139 112.3 L153 125.3" stroke="#ffffff" stroke-opacity="0.24" stroke-width="2.2" stroke-linecap="round"/>
         </g>
     </g>
     <g id="glasses--male--aviator-shades" display="none">
 <g filter="url(#softShadow)">
           <!-- Clean thin dark temple arms meeting ears -->
-          <path d="M92 112.3 L79.5 118 M164 112.3 L176.5 118" stroke="#1c2028" stroke-width="2.0" stroke-linecap="round"/>
+          <path d="M92 112.3 L79.5 118 M164 112.3 L176.5 118" stroke="var(--frame, #23262e)" stroke-width="2.0" stroke-linecap="round"/>
           <!-- Classic pilot teardrop smoke/black lenses -->
-          <path d="M91.5 110.8 C90.5 125.8 99.5 135.8 110.5 133.8 C120.5 131.8 123.5 120.8 120.5 110.8 Q106 107.3 91.5 110.8 Z" fill="#12151c" fill-opacity="0.88" stroke="#222630" stroke-width="1.8"/>
-          <path d="M164.5 110.8 C165.5 125.8 156.5 135.8 145.5 133.8 C135.5 131.8 132.5 120.8 135.5 110.8 Q150 107.3 164.5 110.8 Z" fill="#12151c" fill-opacity="0.88" stroke="#222630" stroke-width="1.8"/>
+          <path d="M91.5 110.8 C90.5 125.8 99.5 135.8 110.5 133.8 C120.5 131.8 123.5 120.8 120.5 110.8 Q106 107.3 91.5 110.8 Z" fill="var(--frame-second, #23262e)" fill-opacity="0.88" stroke="var(--frame, #23262e)" stroke-width="1.8"/>
+          <path d="M164.5 110.8 C165.5 125.8 156.5 135.8 145.5 133.8 C135.5 131.8 132.5 120.8 135.5 110.8 Q150 107.3 164.5 110.8 Z" fill="var(--frame-second, #23262e)" fill-opacity="0.88" stroke="var(--frame, #23262e)" stroke-width="1.8"/>
           <!-- Thin dark gunmetal/black double bridge -->
-          <line x1="119.5" y1="110.1" x2="136.5" y2="110.1" stroke="#222630" stroke-width="1.7" stroke-linecap="round"/>
-          <path d="M121 115.5 Q128 111.89999999999999 135 115.5" fill="none" stroke="#222630" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="119.5" y1="110.1" x2="136.5" y2="110.1" stroke="var(--frame, #23262e)" stroke-width="1.7" stroke-linecap="round"/>
+          <path d="M121 115.5 Q128 111.9 135 115.5" fill="none" stroke="var(--frame, #23262e)" stroke-width="1.5" stroke-linecap="round"/>
           <!-- Nose pads -->
-          <ellipse cx="121.5" cy="121.5" rx="1.2" ry="2.2" fill="#3a4150" opacity="0.7"/>
-          <ellipse cx="134.5" cy="121.5" rx="1.2" ry="2.2" fill="#3a4150" opacity="0.7"/>
+          <ellipse cx="121.5" cy="121.5" rx="1.2" ry="2.2" fill="var(--frame, #23262e)" opacity="0.7"/>
+          <ellipse cx="134.5" cy="121.5" rx="1.2" ry="2.2" fill="var(--frame, #23262e)" opacity="0.7"/>
           <!-- Diagonal crisp glare streaks -->
           <path d="M97 115.3 L107 127.3 M140 115.3 L150 127.3" stroke="#ffffff" stroke-opacity="0.22" stroke-width="2.0" stroke-linecap="round"/>
         </g>
     </g>
     <g id="glasses--male--snow-goggles" display="none">
 <g filter="url(#softShadow)">
-          <rect x="76.5" y="111.3" width="14" height="16" rx="4" fill="#232933"/>
-          <rect x="165.5" y="111.3" width="14" height="16" rx="4" fill="#232933"/>
-          <rect x="81" y="102.3" width="94" height="33" rx="14" fill="#222831" stroke="#3c4454" stroke-width="2"/>
+          <rect x="76.5" y="111.3" width="14" height="16" rx="4" fill="var(--frame-second, #23262e)"/>
+          <rect x="165.5" y="111.3" width="14" height="16" rx="4" fill="var(--frame-second, #23262e)"/>
+          <rect x="81" y="102.3" width="94" height="33" rx="14" fill="var(--frame, #23262e)" stroke="var(--frame, #23262e)" stroke-width="2"/>
           <path d="M87 108.3 Q128 104.3 169 108.3 Q172 119.3 168 128.3 Q145 132.3 128 124.3 Q111 132.3 88 128.3 Q84 119.3 87 108.3 Z" fill="url(#snowLens)"/>
           <path d="M94 113.3 L112 125.3 M106 111.3 L120 122.3" stroke="#ffffff" stroke-opacity="0.38" stroke-width="3" stroke-linecap="round"/>
         </g>
@@ -1477,36 +1811,36 @@
     <g id="glasses--female--sport-shades" display="none">
 <g filter="url(#softShadow)">
           <!-- Thick tapered black wrap-around arms hugging sides of head -->
-          <path d="M89.2 111.8 L82.6 119.8 L82.6 123.3 L90.2 118.3 Z" fill="#111317"/>
-          <path d="M166.8 111.8 L173.4 119.8 L173.4 123.3 L165.8 118.3 Z" fill="#111317"/>
+          <path d="M89.2 111.8 L82.6 119.8 L82.6 123.3 L90.2 118.3 Z" fill="var(--frame, #23262e)"/>
+          <path d="M166.8 111.8 L173.4 119.8 L173.4 123.3 L165.8 118.3 Z" fill="var(--frame, #23262e)"/>
           <!-- Sleek sweeping black wrap-around athletic shield -->
-          <path d="M88.2 111.8 Q128 104.3 167.8 111.8 L163.8 127.3 Q147.8 134.3 133 125.3 Q128 120.3 123 125.3 Q108.2 134.3 92.2 127.3 Z" fill="#15181e" stroke="#0c0e12" stroke-width="2.8" stroke-linejoin="round"/>
-          <path d="M89.2 111.6 Q128 104.6 166.8 111.6" fill="none" stroke="#2c323d" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M88.2 111.8 Q128 104.3 167.8 111.8 L163.8 127.3 Q147.8 134.3 133 125.3 Q128 120.3 123 125.3 Q108.2 134.3 92.2 127.3 Z" fill="var(--frame-second, #23262e)" stroke="var(--frame, #23262e)" stroke-width="2.8" stroke-linejoin="round"/>
+          <path d="M89.2 111.6 Q128 104.6 166.8 111.6" fill="none" stroke="var(--frame, #23262e)" stroke-width="1.4" stroke-linecap="round"/>
           <path d="M96.2 113.8 L110.2 126.8 M102.2 113.3 L114.2 124.3 M137.8 113.8 L151.8 126.8" stroke="#ffffff" stroke-opacity="0.24" stroke-width="2.2" stroke-linecap="round"/>
         </g>
     </g>
     <g id="glasses--female--aviator-shades" display="none">
 <g filter="url(#softShadow)">
           <!-- Clean thin dark temple arms meeting ears -->
-          <path d="M93.2 113.8 L82.6 119.8 M162.8 113.8 L173.4 119.8" stroke="#1c2028" stroke-width="2.0" stroke-linecap="round"/>
+          <path d="M93.2 113.8 L82.6 119.8 M162.8 113.8 L173.4 119.8" stroke="var(--frame, #23262e)" stroke-width="2.0" stroke-linecap="round"/>
           <!-- Classic pilot teardrop smoke/black lenses -->
-          <path d="M92.7 112.3 C91.7 127.3 100.7 137.3 111.7 135.3 C121.7 133.3 124.7 122.3 121.7 112.3 Q107.2 108.8 92.7 112.3 Z" fill="#12151c" fill-opacity="0.88" stroke="#222630" stroke-width="1.8"/>
-          <path d="M163.3 112.3 C164.3 127.3 155.3 137.3 144.3 135.3 C134.3 133.3 131.3 122.3 134.3 112.3 Q148.8 108.8 163.3 112.3 Z" fill="#12151c" fill-opacity="0.88" stroke="#222630" stroke-width="1.8"/>
+          <path d="M92.7 112.3 C91.7 127.3 100.7 137.3 111.7 135.3 C121.7 133.3 124.7 122.3 121.7 112.3 Q107.2 108.8 92.7 112.3 Z" fill="var(--frame-second, #23262e)" fill-opacity="0.88" stroke="var(--frame, #23262e)" stroke-width="1.8"/>
+          <path d="M163.3 112.3 C164.3 127.3 155.3 137.3 144.3 135.3 C134.3 133.3 131.3 122.3 134.3 112.3 Q148.8 108.8 163.3 112.3 Z" fill="var(--frame-second, #23262e)" fill-opacity="0.88" stroke="var(--frame, #23262e)" stroke-width="1.8"/>
           <!-- Thin dark gunmetal/black double bridge -->
-          <line x1="120.7" y1="111.6" x2="135.3" y2="111.6" stroke="#222630" stroke-width="1.7" stroke-linecap="round"/>
-          <path d="M122.2 117.0 Q128 113.39999999999999 133.8 117.0" fill="none" stroke="#222630" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="120.7" y1="111.6" x2="135.3" y2="111.6" stroke="var(--frame, #23262e)" stroke-width="1.7" stroke-linecap="round"/>
+          <path d="M122.2 117.0 Q128 113.4 133.8 117.0" fill="none" stroke="var(--frame, #23262e)" stroke-width="1.5" stroke-linecap="round"/>
           <!-- Nose pads -->
-          <ellipse cx="122.7" cy="123.0" rx="1.2" ry="2.2" fill="#3a4150" opacity="0.7"/>
-          <ellipse cx="133.3" cy="123.0" rx="1.2" ry="2.2" fill="#3a4150" opacity="0.7"/>
+          <ellipse cx="122.7" cy="123.0" rx="1.2" ry="2.2" fill="var(--frame, #23262e)" opacity="0.7"/>
+          <ellipse cx="133.3" cy="123.0" rx="1.2" ry="2.2" fill="var(--frame, #23262e)" opacity="0.7"/>
           <!-- Diagonal crisp glare streaks -->
           <path d="M98.2 116.8 L108.2 128.8 M138.8 116.8 L148.8 128.8" stroke="#ffffff" stroke-opacity="0.22" stroke-width="2.0" stroke-linecap="round"/>
         </g>
     </g>
     <g id="glasses--female--snow-goggles" display="none">
 <g filter="url(#softShadow)">
-          <rect x="79.6" y="112.8" width="14" height="16" rx="4" fill="#232933"/>
-          <rect x="162.4" y="112.8" width="14" height="16" rx="4" fill="#232933"/>
-          <rect x="81" y="103.8" width="94" height="33" rx="14" fill="#222831" stroke="#3c4454" stroke-width="2"/>
+          <rect x="79.6" y="112.8" width="14" height="16" rx="4" fill="var(--frame-second, #23262e)"/>
+          <rect x="162.4" y="112.8" width="14" height="16" rx="4" fill="var(--frame-second, #23262e)"/>
+          <rect x="81" y="103.8" width="94" height="33" rx="14" fill="var(--frame, #23262e)" stroke="var(--frame, #23262e)" stroke-width="2"/>
           <path d="M87 109.8 Q128 105.8 169 109.8 Q172 120.8 168 129.8 Q145 133.8 128 125.8 Q111 133.8 88 129.8 Q84 120.8 87 109.8 Z" fill="url(#snowLens)"/>
           <path d="M94 114.8 L112 126.8 M106 112.8 L120 123.8" stroke="#ffffff" stroke-opacity="0.38" stroke-width="3" stroke-linecap="round"/>
         </g>
@@ -1518,7 +1852,7 @@
 <g filter="url(#softShadow)">
       <path d="M91 68 C94 38 162 38 165 68 Q128 57 91 68 Z" fill="url(#hwGrad)"/>
       <path d="M105 55 Q128 47 151 55" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="2.6" stroke-linecap="round"/>
-      <path d="M91 68 Q128 57 165 68" fill="none" stroke="url(#hwAccentGrad)" stroke-opacity="0.28" stroke-width="1.2" stroke-linecap="round"/>
+      <path d="M92.4 65.4 Q128 54.6 163.6 65.4" fill="none" stroke="url(#hwAccentGrad)" stroke-width="4.4" stroke-linecap="round"/>
     </g>
     </g>
     <g id="hat--male--kippah-knit-front" display="none">
@@ -1526,7 +1860,7 @@
       <path d="M91 68 C94 38 162 38 165 68 Q128 57 91 68 Z" fill="url(#hwGrad)"/>
       <path d="M91 68 C94 38 162 38 165 68 Q128 57 91 68 Z" fill="url(#knitPat)"/>
       <path d="M105 55 Q128 47 151 55" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="2.4" stroke-linecap="round"/>
-      <path d="M91 68 Q128 57 165 68" fill="none" stroke="url(#hwAccentGrad)" stroke-opacity="0.28" stroke-width="1.2" stroke-linecap="round"/>
+      <path d="M92.4 65.4 Q128 54.6 163.6 65.4" fill="none" stroke="url(#hwAccentGrad)" stroke-width="6.4" stroke-linecap="round"/><path d="M97 54.6 Q128 43 159 54.6" fill="none" stroke="url(#hwAccentGrad)" stroke-width="3" stroke-dasharray="3.4 2.6"/>
     </g>
     </g>
     <g id="hat--male--kufi-front" display="none">
@@ -1534,42 +1868,67 @@
       <ellipse cx="128" cy="92" rx="52" ry="6" fill="#2b1712" opacity="0.22" filter="url(#aoShadow)"/>
       <path d="M75 91 L80 56 Q128 46 176 56 L181 91 Q128 84 75 91 Z" fill="url(#hwGrad)"/>
       <path d="M75 91 L80 56 Q128 46 176 56 L181 91 Q128 84 75 91 Z" fill="url(#kufiPat)"/>
-      <path d="M75 91 Q128 84 181 91" fill="none" stroke="url(#hwAccentGrad)" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M77 85.6 Q128 78.4 179 85.6" fill="none" stroke="url(#hwAccentGrad)" stroke-width="3"/><path d="M79.4 66 Q128 57 176.6 66" fill="none" stroke="url(#hwAccentGrad)" stroke-width="2.4" stroke-dasharray="4 3"/>
     </g>
     </g>
     <g id="hat--male--kufi-plain-front" display="none">
 <g filter="url(#softShadow)">
       <ellipse cx="128" cy="92" rx="52" ry="6" fill="#2b1712" opacity="0.22" filter="url(#aoShadow)"/>
       <path d="M75 91 L80 56 Q128 46 176 56 L181 91 Q128 84 75 91 Z" fill="url(#hwGrad)"/>
-      <path d="M75 91 Q128 84 181 91" fill="none" stroke="url(#hwAccentGrad)" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M75 91 L76.4 79 Q128 71.6 179.6 79 L181 91 Q128 84 75 91 Z" fill="url(#hwAccentGrad)"/>
     </g>
     </g>
     <g id="hat--male--turban-front" display="none">
 <g filter="url(#softShadow)">
-      <path d="M67 114 C59 64 98 38 128 60 C158 38 197 64 189 114 C170 92 148 83 128 92 C108 83 86 92 67 114 Z" fill="url(#hwGrad)"/>
+      <path d="M67 114 C59 64 98 38 128 60 C158 38 197 64 189 114 C170 92 148 83 128 92 C108 83 86 92 67 114 Z" fill="url(#hwGrad)"/><path d="M106 91.6 C113 80 120 73 128 69 C136 73 143 80 150 91.6 Q138 87.4 128 92 Q118 87.4 106 91.6 Z" fill="url(#hwAccentGrad)"/>
       <path d="M76 96 Q116 66 138 78" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="4.4" stroke-linecap="round"/>
       <path d="M180 96 Q140 66 118 78" fill="none" stroke="#000000" stroke-opacity="0.16" stroke-width="3.6" stroke-linecap="round"/>
     </g>
     </g>
     <g id="hat--female--tichel-front" display="none">
-<g filter="url(#softShadow)">
-      <path d="M73 119 C70 75 96 55 128 55 C160 55 186 75 183 119 C174 98 154 85 128 85 C102 85 82 98 73 119 Z" fill="url(#hwGrad)"/>
-      <path d="M73 119 C70 75 96 55 128 55 C160 55 186 75 183 119 C174 98 154 85 128 85 C102 85 82 98 73 119 Z" fill="url(#tichelPat)"/>
-      <path d="M88 80 Q128 65 166 85" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="4.2" stroke-linecap="round"/>
+      <g filter="url(#softShadow)">
+      <path d="M72.6 126 C60 72 86 36 128 36 C170 36 196 72 183.4 126 C178 104 158 86.6 128 86.6 C98 86.6 78 104 72.6 126 Z" fill="url(#hwGrad)"/>
+      <path d="M76 88 C92 60 124 46 164 50 M84 78 C104 58 140 52 176 74 M72 102 C74 74 92 50 122 40" fill="none" stroke="#000000" stroke-opacity="0.16" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M80 80 C96 56 126 43 158 45" fill="none" stroke="#ffffff" stroke-opacity="0.2" stroke-width="3.6" stroke-linecap="round"/>
+      <path d="M72.6 126 C70 110 72 101 77 92 C88 78 106 73.6 128 73.6 C150 73.6 168 78 179 92 C184 101 186 110 183.4 126 C178 104 158 86.6 128 86.6 C98 86.6 78 104 72.6 126 Z" fill="url(#hwAccentGrad)"/>
+      <path d="M75 106 C84 88 104 80 128 80 C152 80 172 88 181 106" fill="none" stroke="#000000" stroke-opacity="0.12" stroke-width="1.6"/>
+      </g>
+      <g filter="url(#softShadow)">
+      <path d="M180 92 C194 94 204 104 206 118 C198 118 188 112 180 98 Z" fill="url(#hwGrad)"/>
+      <path d="M178 94 C188 104 190 118 186 130 C178 124 173 110 174 96 Z" fill="url(#hwAccentGrad)"/>
+      </g>
+      <path d="M172 80 C166 88 170 98 178 98 C188 98 192 86 186 79 C182 75 176 75 172 80 Z" fill="url(#hwGrad)" filter="url(#softShadow)"/>
+      <path d="M175 84 Q180 90 178 96" fill="none" stroke="#000000" stroke-opacity="0.2" stroke-width="1.6" stroke-linecap="round"/>
     </g>
+    <g id="hat--female--tichel-long-front" display="none">
+      <g filter="url(#softShadow)">
+      <path d="M72.6 126 C60 72 86 36 128 36 C170 36 196 72 183.4 126 C178 104 158 86.6 128 86.6 C98 86.6 78 104 72.6 126 Z" fill="url(#hwGrad)"/>
+      <path d="M76 88 C92 60 124 46 164 50 M84 78 C104 58 140 52 176 74 M72 102 C74 74 92 50 122 40" fill="none" stroke="#000000" stroke-opacity="0.16" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M80 80 C96 56 126 43 158 45" fill="none" stroke="#ffffff" stroke-opacity="0.2" stroke-width="3.6" stroke-linecap="round"/>
+      <path d="M72.6 126 C70 110 72 101 77 92 C88 78 106 73.6 128 73.6 C150 73.6 168 78 179 92 C184 101 186 110 183.4 126 C178 104 158 86.6 128 86.6 C98 86.6 78 104 72.6 126 Z" fill="url(#hwAccentGrad)"/>
+      <path d="M75 106 C84 88 104 80 128 80 C152 80 172 88 181 106" fill="none" stroke="#000000" stroke-opacity="0.12" stroke-width="1.6"/>
+      </g>
+      <g filter="url(#softShadow)">
+      <path d="M176 92 C192 108 196 132 190 156 C184 182 192 210 188 246 L160 246 C164 216 160 192 168 168 C176 146 180 118 172 98 Z" fill="url(#hwGrad)"/>
+      <path d="M182 94 C200 112 206 138 201 162 C197 184 206 212 203 246 L186 246 C188 214 182 186 189 160 C194 136 190 112 176 98 Z" fill="url(#hwAccentGrad)"/>
+      <path d="M184 116 C190 134 184 158 178 176 C174 196 178 222 175 244" fill="none" stroke="#000000" stroke-opacity="0.16" stroke-width="2" stroke-linecap="round"/>
+      <path d="M196 124 C200 142 195 164 194 182 C194 204 198 224 197 244" fill="none" stroke="#000000" stroke-opacity="0.12" stroke-width="1.8" stroke-linecap="round"/>
+      </g>
+      <path d="M172 80 C166 88 170 98 178 98 C188 98 192 86 186 79 C182 75 176 75 172 80 Z" fill="url(#hwGrad)" filter="url(#softShadow)"/>
+      <path d="M175 84 Q180 90 178 96" fill="none" stroke="#000000" stroke-opacity="0.2" stroke-width="1.6" stroke-linecap="round"/>
     </g>
     <g id="hat--female--hijab-front" display="none">
 <g filter="url(#softShadow)">
-      <path d="M75 119 C73 80 96 58 128 58 C160 58 183 80 181 119 C175 98 155 83 128 83 C101 83 81 98 75 119 Z" fill="url(#hwGrad)"/>
+      <path d="M79 113 C83 94 101 80.4 128 80.4 C155 80.4 173 94 177 113 C172 98 156 88 128 88 C100 88 84 98 79 113 Z" fill="url(#hwAccentGrad)"/><path d="M75 119 C73 80 96 58 128 58 C160 58 183 80 181 119 C175 98 155 83 128 83 C101 83 81 98 75 119 Z" fill="url(#hwGrad)"/>
       <path d="M75 117 C75 158 94 179 128 180.5 C162 179 181 158 181 117 L195 122 C195 168 178 196 163 214 L93 214 C78 196 61 168 61 122 Z" fill="url(#hwGrad)"/>
-      <path d="M86 180.5 Q128 202 173 174" fill="none" stroke="url(#hwAccentGrad)" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+      <path d="M86 180.5 Q128 202 173 174" fill="none" stroke="url(#hwAccentGrad)" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
       <path d="M94 196 Q128 210 163 192" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="2.8" stroke-linecap="round"/>
       <circle cx="149" cy="192" r="3.2" fill="url(#metalSilver)"/>
     </g>
     </g>
     <g id="hat--female--nun-veil-front" display="none">
-<path d="M76 114 C74 76 96 58 128 58 C160 58 182 76 180 114 C174 91 156 78 128 78 C100 78 82 91 76 114 Z" fill="#1e222b"/>
-    <path d="M80 82 Q128 71 176 82" fill="none" stroke="#f5f6f8" stroke-width="5" stroke-linecap="round"/>
+<path d="M76 114 C74 76 96 58 128 58 C160 58 182 76 180 114 C174 91 156 78 128 78 C100 78 82 91 76 114 Z" fill="url(#hwGrad)"/>
+    <path d="M81 92 C92 79 108 75 128 75 C148 75 164 79 175 92" fill="none" stroke="url(#hwAccentGrad)" stroke-width="8" stroke-linecap="round"/>
     </g>
     <g id="hat--unisex--beanie-front" display="none">
 <g filter="url(#softShadow)">
@@ -1579,12 +1938,12 @@
       <path d="M104 55 C116 49.5 140 49.5 152 55" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="4" stroke-linecap="round"/>
       <path d="M128 46 L128 80" stroke="#000000" stroke-opacity="0.10" stroke-width="1.4"/>
       <path d="M102 54 C95 62 92 71 92 80 M154 54 C161 62 164 71 164 80" fill="none" stroke="#000000" stroke-opacity="0.09" stroke-width="1.2"/>
-      <rect x="72" y="79" width="112" height="22" rx="11" fill="url(#hwGrad)"/>
+      <rect x="72" y="79" width="112" height="22" rx="11" fill="url(#hwAccentGrad)"/>
       <rect x="72" y="79" width="112" height="22" rx="11" fill="url(#ribPat)"/>
       <path d="M78 82 L178 82" stroke="#ffffff" stroke-opacity="0.24" stroke-width="2" stroke-linecap="round"/>
       <path d="M80 98 L176 98" stroke="#000000" stroke-opacity="0.14" stroke-width="1.4" stroke-linecap="round"/>
     </g>
-    </g>
+    <circle cx="128" cy="40" r="10" fill="url(#hwAccentGrad)"/><circle cx="128" cy="40" r="10" fill="url(#knitPat)"/></g>
     <g id="hat--unisex--cap-backwards-front" display="none">
 <g filter="url(#softShadow)">
       <ellipse cx="128" cy="98" rx="48" ry="5.2" fill="#2b1712" opacity="0.22" filter="url(#aoShadow)"/>
@@ -1608,7 +1967,7 @@
       <!-- Small solid-color embroidered DX monogram logo (auto-contrast single color, zero shading facets) -->
       <path transform="translate(114 63.5) scale(.0273)" d="M0 0h286c179 0 316 153 316 350S465 700 286 700H0V482c0-98 77-178 174-178v224h112c89 0 162-79 162-178s-73-178-162-178H166C74 172 0 98 0 0Zm396 0h181c50 0 93 29 114 71l333 629h-89c-47 0-91-25-114-68L593 204C547 114 483 40 396 0Zm371 174 53-101C844 28 886 0 935 0h89L850 330ZM395 700c88-38 151-93 198-185l72-145 81 155-51 107c-22 43-65 68-117 68Z" fill="#f7f9fc"/>
       <!-- Curved shaded front bill/brim (renders ABOVE glasses!) -->
-      <path d="M72 95 Q128 84 184 95 C182 105 156 109 128 109 C100 109 74 105 72 95 Z" fill="url(#hwGrad)"/>
+      <path d="M72 95 Q128 84 184 95 C182 105 156 109 128 109 C100 109 74 105 72 95 Z" fill="url(#hwAccentGrad)"/>
       <path d="M76 95 Q128 86 180 95 Q128 103 76 95 Z" fill="#000000" opacity="0.22"/>
       <path d="M81 96 Q128 88.5 175 96" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1.4" stroke-linecap="round"/>
     </g>
@@ -1617,7 +1976,7 @@
 <g filter="url(#softShadow)">
       <ellipse cx="128" cy="99" rx="48" ry="5.5" fill="#2b1712" opacity="0.22" filter="url(#aoShadow)"/>
       <!-- Curved bill angled playfully off to the right side -->
-      <path d="M162 82 C188 78 214 82 222 93 C214 103 184 102 162 96 Z" fill="url(#hwGrad)"/>
+      <path d="M162 82 C188 78 214 82 222 93 C214 103 184 102 162 96 Z" fill="url(#hwAccentGrad)"/>
       <path d="M164 87 C186 84 206 87 216 94 C202 99 182 97 164 93 Z" fill="#000000" opacity="0.20"/>
       <path d="M75 97 C73 33 183 33 181 97 Q128 89 75 97 Z" fill="url(#hwGrad)"/>
       <ellipse cx="128" cy="48.8" rx="4.8" ry="2.2" fill="url(#hwAccentGrad)"/>
@@ -1633,7 +1992,7 @@
       <path d="M73 92 C71 64 95 49 128 48 C161 49 185 64 183 92 Q128 86 73 92 Z" fill="url(#ribPat)" opacity="0.55"/>
       <path d="M92 58 Q128 50 164 58" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="2.8" stroke-linecap="round"/>
       <path d="M78 82 Q128 76 178 82" fill="none" stroke="#000000" stroke-opacity="0.14" stroke-width="1.3" stroke-dasharray="3.2 2.4"/>
-      <path d="M74 91 Q128 84 182 91 C178 100 154 103 128 103 C102 103 78 100 74 91 Z" fill="url(#hwGrad)"/>
+      <path d="M74 91 Q128 84 182 91 C178 100 154 103 128 103 C102 103 78 100 74 91 Z" fill="url(#hwAccentGrad)"/>
       <path d="M78 92 Q128 86.5 178 92 Q128 98 78 92 Z" fill="#000000" opacity="0.22"/>
     </g>
     </g>
@@ -1643,7 +2002,7 @@
       <path d="M72 90 L82 47 C88 38 112 36 128 42 C144 36 168 38 174 47 L184 90 Z" fill="url(#hwGrad)"/>
       <path d="M90 48 Q128 56 166 48" fill="none" stroke="#000000" stroke-opacity="0.18" stroke-width="3" stroke-linecap="round"/>
       <path d="M84 52 Q128 44 172 52" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="2.4" stroke-linecap="round"/>
-      <path d="M74 79 Q128 84 182 79 L184 90 Q128 95 72 90 Z" fill="url(#hwAccentGrad)"/>
+      <path d="M76.6 67 Q128 73 179.4 67 L183 84 Q128 90 73 84 Z" fill="url(#hwAccentGrad)"/>
       <ellipse cx="128" cy="90" rx="84" ry="11.5" fill="url(#hwGrad)"/>
       <ellipse cx="128" cy="89" rx="76" ry="7" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1.5"/>
     </g>
@@ -1674,24 +2033,21 @@
   </g>
   <!-- Fun props & overlays (cigar, monocle, halo) -->
   <g id="20-props">
-    <g id="prop--unisex--halo" display="none">
-<g>
-      <ellipse cx="128" cy="29" rx="44" ry="13" fill="url(#haloGlow)"/>
-      <ellipse cx="128" cy="29" rx="34" ry="8.5" fill="none" stroke="url(#metalGold)" stroke-width="5.2"/>
-      <ellipse cx="128" cy="28" rx="34" ry="8.5" fill="none" stroke="#fff8d6" stroke-opacity="0.72" stroke-width="1.8"/>
-    </g>
+    <g id="prop--unisex--glow" display="none">
+      <circle cx="128" cy="116" r="104" fill="url(#glowGrad)"/>
     </g>
     <g id="prop--unisex--cigar" display="none">
-<g filter="url(#softShadow)">
-      <path d="M192 142 C196 130 186 122 194 112" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="3.2" stroke-linecap="round"/>
-      <path d="M198 145 C204 135 196 126 202 118" fill="none" stroke="#dce2ec" stroke-opacity="0.4" stroke-width="2.4" stroke-linecap="round"/>
-      <g transform="rotate(-12 138 154)">
-        <rect x="136" y="149" width="54" height="9" rx="3" fill="#6f4328"/>
-        <rect x="150" y="149" width="6" height="9" fill="url(#metalGold)"/>
-        <rect x="184" y="149" width="6" height="9" rx="2" fill="#9ea3ab"/>
-        <circle cx="190" cy="153.5" r="3" fill="#ff6b35"/>
+      <g filter="url(#softShadow)">
+      <path d="M186 160 C190 150 181 143 188 133 M192 163 C198 154 191 147 196 139" fill="none" stroke="#ffffff" stroke-opacity="0.6" stroke-width="2.6" stroke-linecap="round"/>
+      <g transform="rotate(12 132 156)">
+      <rect x="131" y="151.6" width="55" height="9.2" rx="4" fill="#6f4328"/>
+      <path d="M134 153.8 L180 153.8" stroke="#ffffff" stroke-opacity="0.2" stroke-width="1.6" stroke-linecap="round"/>
+      <rect x="147" y="151.6" width="6.4" height="9.2" fill="url(#metalGold)"/>
+      <rect x="177.4" y="151.6" width="8" height="9.2" rx="2" fill="#a9adb4"/>
+      <circle cx="185.4" cy="156.2" r="3.1" fill="#ff6b35"/>
       </g>
-    </g>
+      </g>
+      <path d="M126.6 158 C130 160.6 134.6 161 138.4 159.2" fill="none" stroke="var(--lip-line, #5f2c27)" stroke-width="2.6" stroke-linecap="round"/>
     </g>
     <g id="prop--unisex--monocle" display="none">
 <g filter="url(#softShadow)">
@@ -1721,13 +2077,12 @@
     </g>
     </g>
     <g id="prop--unisex--bowtie-red" display="none">
-<g filter="url(#softShadow)">
-      <path d="M128 182.5 L111.5 176.2 C108.8 180 108.8 186.2 111.5 189.8 Z" fill="#c9384a"/>
-      <path d="M128 182.5 L144.5 176.2 C147.2 180 147.2 186.2 144.5 189.8 Z" fill="#c9384a"/>
-      <path d="M113.5 179 L124.2 182.5 M142.5 179 L131.8 182.5" stroke="#ff8f9c" stroke-opacity="0.45" stroke-width="1.5" stroke-linecap="round"/>
-      <rect x="123.8" y="178.4" width="8.4" height="8.2" rx="2.6" fill="#a82636"/>
-      <rect x="125.2" y="179.8" width="2.8" height="4.6" rx="1.1" fill="#ffffff" opacity="0.24"/>
-    </g>
+      <g filter="url(#softShadow)">
+      <path d="M128 191.6 L108.6 183.4 C105.4 188 105.4 195.6 108.6 200 Z" fill="#c9384a"/>
+      <path d="M128 191.6 L147.4 183.4 C150.6 188 150.6 195.6 147.4 200 Z" fill="#c9384a"/>
+      <path d="M111 187 L123 191 M145 187 L133 191" stroke="#ff8f9c" stroke-opacity="0.5" stroke-width="1.7" stroke-linecap="round"/>
+      <rect x="123" y="186.6" width="10" height="10" rx="3" fill="#a82636"/>
+      </g>
     </g>
     <g id="prop--unisex--rose-tuck" display="none">
 <g filter="url(#softShadow)" transform="translate(173 108)">
