@@ -1,5 +1,6 @@
 import {verifyStagedProjectIcon} from "./staging-project-icon-qa.mjs";
 import {verifyStagedProfileSave} from "./staging-profile-qa.mjs";
+import {verifyStagedOneName,verifyStagedRegistrationLinks} from "./staging-one-name-qa.mjs";
 import {verifySettledPhoneCommentary} from "./staging-qa-layout.mjs";
 // Local or GitHub-hosted execution. No static bypass URL, no secrets printed.
 // Vercel Trusted Sources validates short-lived OIDC tokens issued to this exact workflow.
@@ -60,6 +61,7 @@ try{
   async function searchPassage(text){const search=page.getByRole("combobox",{name:"Search DrashX"});await search.fill(text);await search.press("Enter");await page.waitForURL(url=>url.origin===origin&&url.pathname===`/projects/${project}/commentary/matthew/1`);}
   async function options(){const trigger=page.locator('[data-reader-sticky-header][data-reader-active="true"]:visible').getByRole("button",{name:"Reader options",exact:true});await trigger.click();return page.getByRole("dialog",{name:"Reader options"});}
   try{
+   step=`${width} registration links`;await verifyStagedRegistrationLinks(page,origin,width);
    step=`${width} authenticate synthetic writer`;await page.goto(origin+"/login");await page.getByLabel("Email",{exact:true}).fill(email);await page.getByLabel("Password",{exact:true}).fill(password);await page.getByRole("button",{name:"Log in",exact:true}).click();await page.waitForURL(url=>url.origin===origin&&url.pathname!=="/login");
    step=`${width} project passage search`;await page.goto(origin+`/projects/${project}/commentary/genesis/1`);await searchPassage("Matthew 1");
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
@@ -96,7 +98,8 @@ try{
    await translationEditor.waitFor();await translationEditor.getByRole("button",{name:"Cancel",exact:true}).click();
    await translationEditor.waitFor({state:"detached"});
    if(process.env.DRASHX_QA_PROJECT_ICON==="true"){step=`${width} verify synthetic owner project icon and restore`;await verifyStagedProjectIcon(page,origin,width);
-    step=`${width} verify synthetic profile save and restore`;await verifyStagedProfileSave(page,origin,width);}
+    step=`${width} verify synthetic profile save and restore`;await verifyStagedProfileSave(page,origin,width);
+    step=`${width} verify synthetic Name save and restore`;await verifyStagedOneName(page,origin,width);}
    assert.deepEqual(faults,[]);console.log(`${width}: protected sign-in/search/commentary/save/cleanup and reader/translation controls PASS`);
   }finally{if(createdTitle){
     try{
