@@ -118,7 +118,7 @@ export function IntroArticle({article, projectId, children, notes, me, save, rem
   const replyAllowed=(note:Note)=>!note.author_id||replyAvailability===null||replyAvailability.includes(note.author_id);
   const alias=(note:Note)=>mentionAliases.find(x=>x.user_id===note.author_id)?.label??"Project member";
   const author=(note:Note)=>mentionAliases.find(x=>x.user_id===note.author_id)?.display_name??(note.author_id===me?"You":alias(note));
-  const style=(note:Note)=>mentionAliases.find(x=>x.user_id===note.author_id)?.avatar_style;
+  const style=(note:Note)=>mentionAliases.find(x=>x.user_id===note.author_id)?.avatar_look;
   function focusNoteComposer(){requestAnimationFrame(()=>notePane.current?.querySelector<HTMLElement>("textarea[name=body]")?.focus());}
   function startReply(note:Note){
     if(notePending||!replyAllowed(note))return;

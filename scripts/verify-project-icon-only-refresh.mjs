@@ -32,13 +32,13 @@ const api=createServer(async(req,res)=>{
  case "my_username_status":return send(signed?{handle:"fixture-author",has_claimed:true}:null);
  case "project_members":return send(signed?[{project_id:10,user_id:id,role:id===owner?"owner":"viewer",access_level:id===owner?"admin":"read_only",permissions:[] }]:[]);
  case "projects":return send(signed&&(!path.searchParams.has("owner_id")||id===owner)?[project]:[]);
- case "project_badges":
+ case "project_icons":
   if(req.method==="POST"){if(id!==owner||!enabled)return send({message:"not allowed"},403);const incoming=await body();badge=Array.isArray(incoming)?incoming[0]:incoming;writes++;return send([{project_id:10}]);}
   if(req.method==="DELETE"){if(id!==owner)return send({message:"not allowed"},403);badge=null;writes++;return send([]);}
   return send(signed&&badge?[badge]:[]);
  case "read_published_project":return send(approved?{public_id:publicId,title:publishedTitle,about:publishedAbout,badge:approved,start_date:"2026-01-01",collaborator_count:1,progress:null,show_public_works:false}:null);
- case "my_project_publication":{if(id!==owner)return send(null);const current={...badge};delete current.project_id;return send({enabled:true,published:true,public_id:publicId,revision:publicationRevision,icon_refresh_ready:true,current_title:project.title,current_about:project.description,current_badge:current,current_start_date:"2026-01-01",current_collaborator_count:1,current_progress:{verses:1,commentary:2,articles:3},published_title:publishedTitle,published_about:publishedAbout,published_badge:approved,published_start_date:"2026-01-01",published_collaborator_count:1,published_progress:null,show_public_works:false});}
- case "set_my_project_publication_icon":{if(id!==owner)return send(false);const input=await body();if(rejectIcon)return send(false);assert.equal(input.p_project,10);assert.equal(input.p_revision,publicationRevision);assert.deepEqual(input.p_previous_badge,approved);approved=input.p_badge;publicationRevision++;iconWrites++;return send(true);}
+ case "my_project_publication":{if(id!==owner)return send(null);const current={...badge};delete current.project_id;return send({enabled:true,published:true,public_id:publicId,revision:publicationRevision,icon_refresh_ready:true,current_title:project.title,current_about:project.description,current_icon:current,current_start_date:"2026-01-01",current_collaborator_count:1,current_progress:{verses:1,commentary:2,articles:3},published_title:publishedTitle,published_about:publishedAbout,published_icon:approved,published_start_date:"2026-01-01",published_collaborator_count:1,published_progress:null,show_public_works:false});}
+ case "set_my_project_public_icon":{if(id!==owner)return send(false);const input=await body();if(rejectIcon)return send(false);assert.equal(input.p_project,10);assert.equal(input.p_revision,publicationRevision);assert.deepEqual(input.p_previous_badge,approved);approved=input.p_badge;publicationRevision++;iconWrites++;return send(true);}
  case "set_my_project_publication_details":{if(id!==owner)return send(false);const input=await body();assert.equal(input.p_revision,publicationRevision);approved=input.p_badge;publicationRevision++;publicationWrites++;return send(true);}
  case "project_progress":return send(null);
  default:return send([]);
