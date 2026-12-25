@@ -48,7 +48,7 @@ export function useWorkspaceNavigation() {
   return useContext(WorkspaceConfirmation);
 }
 
-export function GuardedWorkspaceLink({onNavigate,onClick,replace,scroll,...props}:ComponentProps<typeof Link>) {
+export function GuardedWorkspaceLink({onNavigate,onClick,replace,scroll,inlineFeedback=false,...props}:ComponentProps<typeof Link>&{inlineFeedback?:boolean}) {
   const {navigate,target}=useRouteFeedback();
   const confirm=useWorkspaceNavigation();
   const link=useRef<HTMLAnchorElement|null>(null);
@@ -70,7 +70,7 @@ export function GuardedWorkspaceLink({onNavigate,onClick,replace,scroll,...props
       if(!anchor.isConnected)return;
       let blocked=false;
       onNavigate?.({preventDefault:()=>{blocked=true;}});
-      if(!blocked)navigate(url.pathname+url.search+url.hash,{replace,scroll});
+      if(!blocked)navigate(url.pathname+url.search+url.hash,{replace,scroll,inlineFeedback});
     };
     // A clean editor navigates immediately and retains native Link prefetch/modifier behavior.
     if(workspaceState()==="clean"){proceed();return;}
