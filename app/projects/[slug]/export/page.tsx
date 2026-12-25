@@ -1,3 +1,5 @@
+import { Lock } from "lucide-react";
+import { actionButtonClass } from "@/app/components/action-button";
 import { StatusNotice } from "@/app/components/status-notice";
 import { PageHeader } from "@/app/components/page-header";
 import { PageLoading } from "@/app/components/page-loading";
@@ -62,7 +64,17 @@ async function ProjectExport({params,searchParams}: {params: Promise<{slug: stri
     access.books, true, access.numbering,
   );
   return <main className="mx-auto flex w-full max-w-[96rem] flex-1 flex-col gap-4 px-4 py-4 sm:py-6 md:px-6">
-    <PageHeader title="Export" back={{href:`/projects/${slug}`,label:"Back to project"}}/>
+    <PageHeader
+      title="Export"
+      back={{href:`/projects/${slug}`, label:"Back to project"}}
+      actions={(!access.books.length || !tools?.editions) && (
+        <button type="button" className={actionButtonClass("quiet")} disabled
+          aria-label="Published Editions unavailable" title="Published Editions unavailable">
+          <Lock aria-hidden="true" className="size-4 shrink-0" />
+          Published Editions
+        </button>
+      )}
+    />
     {access.books.length ? <ExportStudio options={restoreContributorCredits(typeof saved==="string"?defaults:saved,creditCatalog)} books={access.books}
       coverage={coverage} readerNaming={account.readerNaming} projectNumbering={access.numbering} taxonomy={access.taxonomy}
       articlePicker={articlePicker} researchPicker={researchPicker} tools={tools} creditCatalog={creditCatalog} isOwner={access.isOwner} canEdit={access.canEdit} endpoint={`/projects/${slug}/export/pdf`}/> : <p>No books are available to export yet.</p>}
