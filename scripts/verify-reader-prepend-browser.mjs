@@ -39,7 +39,7 @@ const profileSchemaDefaults=()=>({show_bio_public:false,show_status_public:false
   show_primary_language_public:false,show_interests_public:false,show_author_website_public:false,
   show_organization_name_public:false,show_organization_website_public:false,show_photo_public:false,
   show_followers_public:false,show_following_public:false,bookstore_url:"",show_bookstore_public:false,
-  avatar_style:null,show_avatar_public:false,show_avatar_project:false});
+  avatar_look:null});
 const initialProfile=()=>({...profileSchemaDefaults(),public_name:"Fixture Author",handle:"fixture-author",bio:"",status:"",religion:"",show_religion:false,denomination:"",show_denomination:false,interests:[],primary_language:"",published:true,publication_consent_at:"2026-01-01T00:00:00Z",author_url:"",organization_name:"",organization_url:"",project_titles:[],show_projects:false,image_data:null,search_discoverable:false,updated_at:"2026-01-01T00:00:00Z"});
 let savedProfile=initialProfile(),revisionCounter=0;let profileReadError=false;
 

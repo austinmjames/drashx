@@ -18,7 +18,7 @@ export const conversationId = (value: unknown): string | null => typeof value ==
 export const isAudience = (value: unknown): value is MessageAudience => MESSAGE_AUDIENCES.includes(value as MessageAudience);
 const record = (value: unknown) => value && typeof value === "object" && !Array.isArray(value) ? value as Record<string, unknown> : null;
 const date = (value: unknown): value is string => typeof value === "string" && !Number.isNaN(Date.parse(value));
-const person = (r: Record<string, unknown>): MessagePerson => ({ handle: typeof r.handle === "string" && usernameShape.test(r.handle) ? r.handle : null, name: typeof r.name === "string" && r.name.trim() ? r.name : null, avatar: parseAvatar(r.avatar) });
+const person = (r: Record<string, unknown>): MessagePerson => ({ handle: typeof r.handle === "string" && usernameShape.test(r.handle) ? r.handle : null, name: typeof r.name === "string" && r.name.trim() ? r.name : null, avatar: parseAvatar(r.avatar_look) });
 export const personLabel = (p: MessagePerson) => p.name ?? (p.handle ? `@${p.handle}` : "Former member");
 
 export function decodeMessageSettings(value: unknown): { audience: MessageAudience; unread: number } | null {

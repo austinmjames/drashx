@@ -51,7 +51,7 @@ export async function registerAttempt(formData: FormData): Promise<SignupResult 
   if(chosen)try{avatar=parseAvatar(JSON.parse(chosen));}catch{}
   if(chosen&&!avatar)return {kind:"avatar"};
   if(avatar){
-    const capability=await supabase.rpc("registration_custom_avatar_available");
+    const capability=await supabase.rpc("registration_look_available");
     if(capability.error||capability.data!==true)return {kind:"avatar"};
   }
 
@@ -69,7 +69,7 @@ export async function registerAttempt(formData: FormData): Promise<SignupResult 
         legal_acceptance: accepted,
         ...profileSignupData(name.name),
         collaboration_name:displayName,
-        ...(avatar?{drashx_registration_avatar:avatar}:{}),
+        ...(avatar?{drashx_registration_look:avatar}:{}),
         ...(signupReferral?{drashx_signup_referral_code:signupReferral}:{}),
       },
     },

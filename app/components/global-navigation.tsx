@@ -15,7 +15,7 @@ import { GlobalNavigationClient } from "./global-navigation-client";
 
 export async function GlobalNavigation() {
   const [{supabase,user},projects,resume,requestHeaders,review,invitationCount,community,messages]=await Promise.all([currentUser(),currentReaderProjects(),currentProjectResume(),headers(),currentReviewSummary(),currentProjectInvitationCount(),readProjectActivitySummary(),readMessageSettings()]);
-  const own= supabase&&user ? await supabase.from("public_profile_drafts").select("handle,published,publication_consent_at,avatar_style,show_avatar_public,show_avatar_project").eq("user_id",user.id).maybeSingle():null;
+  const own= supabase&&user ? await supabase.from("public_profile_drafts").select("handle,published,publication_consent_at,avatar_look").eq("user_id",user.id).maybeSingle():null;
   const ownerPublicHref=own&&!own.error&&own.data?publicProfileHref(own.data):null;
   const branch=supabase&&user?await replyBranchStatus(supabase):"disabled";
   const exactCounts=supabase&&await nestedRepliesAvailable(supabase)&&projects.length&&projects.every(p=>typeof p.reviewAttention==="number");

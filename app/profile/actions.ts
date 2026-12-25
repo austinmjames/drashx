@@ -182,9 +182,8 @@ export async function saveAvatarChoice(raw:unknown,revision:string):Promise<{ok:
       .eq("slug","privacy").eq("version",privacy.version).maybeSingle();
     if(agreement.error||!agreement.data)return failure("Accept the current Privacy Policy before choosing an avatar.");
   }
-  // Both flags become true only after an explicit choice. Existing
-  // private photos are retained but never newly exposed by this operation.
-  const fields={avatar_style:avatar,show_avatar_public:!!avatar,show_avatar_project:!!avatar};
+  // An avatar is shown because the person chose it here. Their photo and earlier avatar stay as private as they were.
+  const fields={avatar_look:avatar};
   const table=supabase.from("public_profile_drafts");
   const write=current.data?table.update(fields).eq("user_id",user.id).eq("updated_at",current.data.updated_at)
     :table.insert({...fields,user_id:user.id});

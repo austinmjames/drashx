@@ -70,7 +70,7 @@ async function Content({ params,searchParams }: {params:Promise<CommentaryRoute 
     if(branches&&notes.error&&["42703","PGRST204"].includes(notes.error.code)){branches=false;notes=await readNotes(threaded,false,articleMentions);}
     if(threaded&&notes.error&&["42703","PGRST204"].includes(notes.error.code)){threaded=false;branches=false;articleMentions=false;notes=await readNotes(false);}
     if(notes.error){threaded=false;branches=false;articleMentions=false;}
-    const [candidates,identities,avatars]=await Promise.all([ctx.supabase.rpc("review_mention_candidates",{p_project:ctx.project.id}),ctx.supabase.rpc("studio_member_names",{p_project:ctx.project.id}),ctx.supabase.rpc("studio_member_avatars",{p_project:ctx.project.id})]);
+    const [candidates,identities,avatars]=await Promise.all([ctx.supabase.rpc("review_mention_candidates",{p_project:ctx.project.id}),ctx.supabase.rpc("studio_member_names",{p_project:ctx.project.id}),ctx.supabase.rpc("studio_member_looks",{p_project:ctx.project.id})]);
 
     const mentionAliases: MentionTarget[]=enrichMentionCandidates(!candidates.error&&Array.isArray(candidates.data)?candidates.data.flatMap(value=>parseMentionTargets([value])??[]):[],memberNames(identities.error?null:identities.data),memberAvatars(avatars.error?null:avatars.data));
     const replyAvailability=ctx.access.allows("add_replies")?await projectReplyAvailability(ctx.supabase,ctx.project.id,(notes.data??[]).map(n=>n.author_id)):null;

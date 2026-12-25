@@ -150,7 +150,7 @@ async function ProjectDetail({
       : Promise.resolve({ data: [], error: null }),
     activeSection === "details" ? supabase.rpc("project_progress", { p_project_id: project.id }) : Promise.resolve({ data: null, error: null }),
     activeSection === "people" ? supabase.rpc("studio_member_names",{p_project:project.id}) : Promise.resolve({data:[],error:null}),
-    activeSection === "people" ? supabase.rpc("studio_member_avatars",{p_project:project.id}) : Promise.resolve({data:[],error:null}),
+    activeSection === "people" ? supabase.rpc("studio_member_looks",{p_project:project.id}) : Promise.resolve({data:[],error:null}),
     activeSection === "people" ? supabase.rpc("review_mention_candidates",{p_project:project.id}) : Promise.resolve({data:[],error:null}),
     activeSection === "people" ? supabase.rpc("studio_member_public_handles",{p_project:project.id}) : Promise.resolve({data:[],error:null}),
     activeSection === "people" ? supabase.rpc("project_member_word_contributions",{p_project:project.id}) : Promise.resolve({data:null,error:null}),
