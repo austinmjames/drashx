@@ -11,7 +11,7 @@ async function main() {
   execFileSync("node", ["scripts/build-avatar-parts.mjs", "--check"], { stdio: "inherit" });
 
   // Every answer to every question draws something of its own, on both faces, and survives the trip through its address.
-  const quiet: Partial<Record<string, Partial<Avatar>>> = { hatColor: { hat: "cap" }, hairColor: { hair: "long" } };
+  const quiet: Partial<Record<string, Partial<Avatar>>> = { hatColor: { hat: "cap" }, hatSecond: { hat: "cap" }, hairColor: { hair: "long" }, beardColor: { beard: "gruff" }, glassesColor: { glasses: "round" }, glassesSecond: { glasses: "round" } };
   let drawings = 0;
   for (const face of avatarOptions.face) for (const field of avatarFields) {
     const seen = new Map<string, string>();
@@ -27,22 +27,33 @@ async function main() {
       drawings++;
     }
   }
-  const fields = readFileSync("supabase/migrations/20261225140000_avatar_looks.sql", "utf8").match(/fields constant text\[\]:=array\[([^\]]+)\]/u)![1].split(",").map(name => name.replaceAll("'", ""));
-  assert.deepEqual(fields, avatarFields, "The database knows the same questions");
+  const listed = [...readFileSync("supabase/migrations/20261225190000_avatar_second_colors.sql", "utf8").matchAll(/ constant text\[\]:=array\[([^\]]+)\]/gu)].flatMap(list => list[1].split(",").map(name => name.replaceAll("'", "")));
+  assert.deepEqual(listed.sort(), [...avatarFields].sort(), "The database knows the same questions");
+  // Colors do their part everywhere they are offered, a mustache goes with every beard, and a bow tie replaces what it covers.
+  const draws = (one: Partial<Avatar>, two: Partial<Avatar>) => avatarSvg({ ...startingAvatar, ...one }) !== avatarSvg({ ...startingAvatar, ...one, ...two });
+  for (const outfit of avatarOptions.outfit) { assert(draws({ outfit }, { outfitColor: "red" }), outfit); assert.equal(draws({ outfit }, { outfitSecond: "red" }), outfit !== "clerical", outfit); }
+  for (const hat of avatarOptions.hat) for (const color of ["hatColor", "hatSecond"]) assert.equal(draws({ hat }, { [color]: "red" }), !["none", "crown", "tiara"].includes(hat), `${hat} ${color}`);
+  for (const glasses of avatarOptions.glasses) for (const color of ["glassesColor", "glassesSecond"]) assert.equal(draws({ glasses }, { [color]: "red" }), glasses !== "none", `${glasses} ${color}`);
+  for (const mouth of avatarOptions.mouth) assert(draws({ mouth }, { lipColor: "red" }), mouth);
+  for (const beard of avatarOptions.beard) { assert.equal(draws({ beard }, { beardColor: "white" }), beard !== "none", beard); assert(draws({ beard }, { mustache: "chevron" }), beard); }
+  assert(draws({ sidelocks: "long", hair: "none" }, { hairColor: "white" }) && !draws({ sidelocks: "long" }, { beardColor: "white" }), "Sidelocks are hair");
+  assert.doesNotMatch(avatarSvg({ ...startingAvatar, extra: "name-tag" }), /<text/u);
 
   assert.deepEqual(parseAvatar(startingAvatar), startingAvatar);
-  for (const bad of [null, "x", [], {}, { ...startingAvatar, note: "hi" }, { ...startingAvatar, hat: "toString" }, { ...startingAvatar, age: 3 }, { background: "blue", foreground: "navy", icon: "book", letter: null }]) assert.equal(parseAvatar(bad), null);
-  for (const bad of ["", "1", avatarCode(startingAvatar).slice(1), `0${avatarCode(startingAvatar).slice(1)}`, `${avatarCode(startingAvatar)}0`, avatarCode(startingAvatar).replace(/.$/u, "z"), avatarCode(startingAvatar).toUpperCase().replace(/\d/gu, "_")]) assert.equal(readAvatarCode(bad), null, bad);
+  for (const bad of [null, "x", [], {}, { ...startingAvatar, face: "toString" }, { ...startingAvatar, skin: 3 }, { background: "blue", foreground: "navy", icon: "book", letter: null }]) assert.equal(parseAvatar(bad), null);
+  // An avatar from an earlier version keeps every choice that still exists; the rest start over, and nothing else comes along.
+  assert.deepEqual(parseAvatar({ face: "slim", skin: "deep", hair: "braid", beard: "stubble", glasses: "red", extra: "halo", age: 3, note: "hi" }), { ...startingAvatar, face: "slim", skin: "deep", hair: "braid" });
+  for (const bad of ["", "2", avatarCode(startingAvatar).slice(1), `0${avatarCode(startingAvatar).slice(1)}`, `${avatarCode(startingAvatar)}0`, avatarCode(startingAvatar).replace(/.$/u, "z"), avatarCode(startingAvatar).toUpperCase().replace(/\d/gu, "_")]) assert.equal(readAvatarCode(bad), null, bad);
   assert.equal(ownerAvatar({ avatar_look: { background: "blue", foreground: "navy", icon: "book", letter: null } }), null);
 
   // Shuffling never decides skin, face, age or anything religious for someone.
-  const own: Avatar = { ...startingAvatar, skin: "deep" in avatarOptions.skin ? startingAvatar.skin : avatarOptions.skin[4], face: "slim", age: "5", hat: "hijab", necklace: "gold-cross", outfit: "tallit", sidelocks: "long", extra: "halo" };
+  const own: Avatar = { ...startingAvatar, skin: "deep" in avatarOptions.skin ? startingAvatar.skin : avatarOptions.skin[4], face: "slim", age: "5", hat: "hijab", necklace: "gold-cross", outfit: "tallit", sidelocks: "long", extra: "glow" };
   for (let i = 0; i < 400; i++) {
     const next = shuffleAvatar(own);
     assert.deepEqual(parseAvatar(next), next);
     for (const field of ["skin", "face", "age", "hat", "necklace", "outfit", "sidelocks", "extra", "beard", "mustache"] as const) assert.equal(next[field], own[field], field);
     const plain = shuffleAvatar(startingAvatar);
-    assert(!["kippah", "knit-kippah", "kufi", "knit-kufi", "turban", "tichel", "hijab", "veil", "crown", "tiara"].includes(plain.hat) && !["thobe", "clerical", "tallit"].includes(plain.outfit) && plain.necklace === "none" && plain.sidelocks === "none");
+    assert(!["kippah", "knit-kippah", "kufi", "knit-kufi", "turban", "tichel", "long-tichel", "hijab", "veil", "crown", "tiara"].includes(plain.hat) && !["thobe", "clerical", "tallit"].includes(plain.outfit) && plain.necklace === "none" && plain.sidelocks === "none");
   }
 
   // The picture's address, and what the page shows.
@@ -52,7 +63,7 @@ async function main() {
   assert.match(ok.headers.get("cache-control")!, /immutable/u); assert.match(ok.headers.get("content-security-policy")!, /default-src 'none'/u);
   assert.equal(await ok.text(), avatarSvg(startingAvatar));
   for (const bad of ["x.svg", "../secret", avatarCode(startingAvatar)]) assert.equal((await get(bad)).status, 404, bad);
-  assert.match(renderToStaticMarkup(<ProfileAvatar style={startingAvatar} />), /^<img src="\/avatars\/1[0-9a-z]{26}\.svg" alt=""/u);
+  assert.match(renderToStaticMarkup(<ProfileAvatar style={startingAvatar} />), /^<img src="\/avatars\/2[0-9a-z]{32}\.svg" alt=""/u);
   assert.match(renderToStaticMarkup(<ProfileAvatar style={null} fallback="R" />), /data-avatar="default".*R<\/span>/u);
   console.log(`Avatars: ${drawings} drawings, every choice distinct on both faces, addresses, shuffling and unsafe input PASS`);
 }
