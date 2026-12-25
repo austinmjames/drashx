@@ -6,6 +6,7 @@ import { PublicBreadcrumbs } from "@/app/components/public-breadcrumbs";
 import { JsonLd } from "@/app/components/json-ld";
 import { absoluteUrl, bookData, breadcrumbsData, chapterSeo, publicMetadata } from "@/lib/public-seo";
 import { ReaderSkeleton } from "@/app/components/reader-skeleton";
+import { NativeChapterPreview } from "@/app/components/native-chapter-preview";
 import { StudioShell } from "@/app/projects/[slug]/commentary/[book]/[chapter]/studio-shell";
 import { projectPassageHref } from "@/lib/project-passage";
 import { currentProjectResume, readerResumeCookie } from "@/lib/project-resume";
@@ -41,9 +42,18 @@ export default function ReadPage({
         </main>
       }
     >
-      <Chapter params={params} searchParams={searchParams} />
+      <ChapterPreviewBoundary params={params} searchParams={searchParams}/>
     </Suspense>
   );
+}
+
+async function ChapterPreviewBoundary(props:{
+  params:Promise<{book:string;chapter:string}>;
+  searchParams:Promise<Record<string,string|string[]|undefined>>;
+}) {
+  const [{book,chapter},query]=await Promise.all([props.params,props.searchParams]);
+  const anchor=parseResumeVerse(query.resume)??parseVerseQuery(typeof query.v==="string"?query.v:undefined)?.start??null;
+  return <Suspense fallback={<main className="flex flex-1 flex-col"><NativeChapterPreview book={book} chapter={chapter} anchor={anchor}/></main>}><Chapter {...props}/></Suspense>;
 }
 
 async function Chapter({
