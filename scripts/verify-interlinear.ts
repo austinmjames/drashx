@@ -10,7 +10,12 @@ assert.equal(alignInterlinear(he,[tokens[0],{...tokens[1],surface:"ברא"},toke
 assert.equal(alignInterlinear(he,[tokens[0],tokens[1],{...tokens[2],surface:"אֱלֹהִים"}]),null);
 assert.deepEqual(alignInterlinear("Ἐν ἀρχῇ",[{position:0,surface:"Ἐν".normalize("NFD"),gloss:"in"},{position:1,surface:"ἀρχῇ",gloss:"beginning"}])?.map(w=>w.gloss),["in","beginning"]);
 assert.equal(alignInterlinear("λέγω",[{position:-1,surface:"λέγω",gloss:"say"}]),null);
-assert.equal(alignInterlinear("λέγω",[{position:0,surface:"λέγω",gloss:"😀".repeat(100)}])?.[0].gloss?.endsWith("…"),true);
+assert.equal(alignInterlinear("λέγω",[{position:0,surface:"λέγω",gloss:"😀".repeat(100)}])?.[0].gloss,null);
+assert.equal(alignInterlinear("λέγω",[{position:0,surface:"λέγω",gloss:"say, speak; utter"}])?.[0].gloss,"say");
+assert.equal(alignInterlinear("בָּרָא",[{position:0,surface:"בָּרָא",gloss:"(absolutely) to create; (qualified) to cut down (a wood)",interlinearGloss:"create"}])?.[0].gloss,"create");
+assert.equal(alignInterlinear("בָּרָא",[{position:0,surface:"בָּרָא",gloss:"create",interlinearGloss:null}])?.[0].gloss,null);
+assert.equal(alignInterlinear("λέγω",[{position:0,surface:"λέγω",gloss:"properly, something",interlinearGloss:{unexpected:true}}])?.[0].gloss,null);
+assert.equal(alignInterlinear("λέγω",[{position:0,surface:"λέγω",gloss:"properly, something"}])?.[0].gloss,null);
 assert(interlinearEligible("he")&&interlinearEligible("grc")&&interlinearEligible("hbo"));assert(!interlinearEligible("ar")&&!interlinearEligible("en"));
 assert.notEqual(interlinearPreferenceKey(null,"genesis"),interlinearPreferenceKey("public","genesis"));
 assert.notEqual(interlinearPreferenceKey("project-a","genesis"),interlinearPreferenceKey("project-b","genesis"));
