@@ -41,7 +41,7 @@ export const loadAccountShell = cache(async (): Promise<AccountShell> => {
 
   const [loaded, tradition] = await Promise.all([
     loadOwnProfile(supabase, user.id),
-    supabase.from("public_profile_drafts").select("religion,avatar_style,show_avatar_public,show_avatar_project").eq("user_id", user.id).maybeSingle(),
+    supabase.from("public_profile_drafts").select("religion,avatar_look").eq("user_id", user.id).maybeSingle(),
   ]);
   return {
     signedIn: true,

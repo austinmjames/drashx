@@ -16,7 +16,7 @@ import { StatusNotice } from "@/app/components/status-notice";
 import { RedirectSuccessToast } from "@/app/components/action-toast";
 
 export const metadata: Metadata={title:"Profile · DrashX",robots:{index:false,follow:false}};
-const fields="public_name,handle,bio,status,religion,show_religion,denomination,show_denomination,interests,primary_language,published,publication_consent_at,author_url,organization_name,organization_url,project_titles,show_projects,image_data,avatar_style,show_avatar_public,show_avatar_project";
+const fields="public_name,handle,bio,status,religion,show_religion,denomination,show_denomination,interests,primary_language,published,publication_consent_at,author_url,organization_name,organization_url,project_titles,show_projects,image_data,avatar_look";
 async function OwnerProfile({searchParams}:{searchParams:Promise<{saved?:string;unpublished?:string}>}){
   const {supabase,user}=await currentUser();
   if(!supabase||!user)redirect("/login?next=/profile/view");
@@ -29,7 +29,7 @@ async function OwnerProfile({searchParams}:{searchParams:Promise<{saved?:string;
     {query.unpublished==="1"&&<RedirectSuccessToast message="Profile unpublished." parameter="unpublished"/>}
     {result.error?<StatusNotice tone="warning" retry>Your profile could not be loaded.</StatusNotice>:<>
       <p className="text-sm text-fg-secondary">Private preview. Only you can see this until you publish it.</p>
-      <ProfileCard preview={profilePreview({...result.data??emptyDraft,avatar_style:result.data?.show_avatar_public&&result.data?.show_avatar_project?result.data.avatar_style??null:null,show_avatar_public:true,show_photo_public:false,...(!bookstoreResult.error?bookstoreResult.data??{}:{}),handle:decodeUsernameStatus(usernameResult.data)?.handle??result.data?.handle??null})} privateHeading/>
+      <ProfileCard preview={profilePreview({...result.data??emptyDraft,show_photo_public:false,...(!bookstoreResult.error?bookstoreResult.data??{}:{}),handle:decodeUsernameStatus(usernameResult.data)?.handle??result.data?.handle??null})} privateHeading/>
     </>}
   </main>;
 }
