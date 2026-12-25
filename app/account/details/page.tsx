@@ -59,7 +59,7 @@ export default async function AccountDetailsPage({
       <header className="flex flex-col gap-3">
         <PageHeader title="Your account" />
         <p className="text-base leading-[1.65]">
-          Add a display name for your profile, or skip and set it later.
+          Add the name your project collaborators see, or skip and set it later.
         </p>
       </header>
       {!account.prefsReady ? <LegalFormError>Your profile is not available yet.</LegalFormError> : null}
@@ -70,20 +70,19 @@ export default async function AccountDetailsPage({
         <input type="hidden" name="return" value="details" />
         <input type="hidden" name="next" value={next} />
         <FormLock><label className="flex flex-col gap-1 text-sm font-medium" htmlFor="details-name">
-          Display name
+          Name
           <input
             id="details-name"
-            name="full_name"
+            name="name"
             type="text"
             required
-            autoComplete="name"
+            autoComplete="nickname"
             maxLength={80}
-            defaultValue={account.fullName ?? ""}
             className={accountControlClass}
           />
         </label></FormLock>
-        <PendingSubmitButton pendingLabel="Saving profile…" className={accountButtonClass}>
-          Save profile
+        <PendingSubmitButton pendingLabel="Saving name…" className={accountButtonClass}>
+          Save name
         </PendingSubmitButton>
       </form>
       <form action={skipProfileDetails}>

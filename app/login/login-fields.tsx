@@ -3,12 +3,13 @@
 import { ButtonProgress } from "@/app/components/button-progress";
 import {clearReferralPrefill} from "@/lib/referral-prefill";
 import { LogIn } from "lucide-react";
+import Link from "next/link";
 import { useActionState, useState } from "react";
 import { login, type LoginError } from "@/app/actions/auth";
 import { authenticationButtonClass, accountControlClass } from "@/app/components/account-fields";
 import { LegalFormError } from "@/app/components/legal-form-error";
 
-export function LoginFields({ next, initialError }: { next: string; initialError: LoginError }) {
+export function LoginFields({ next, initialError, recoveryAvailable = false }: { next: string; initialError: LoginError; recoveryAvailable?: boolean }) {
   const [error, submit, pending] = useActionState(login, initialError);
   const [email, setEmail] = useState("");
 
@@ -36,6 +37,7 @@ export function LoginFields({ next, initialError }: { next: string; initialError
         <input name="password" type="password" required autoComplete="current-password" aria-invalid={error === "credentials" || undefined}
           readOnly={pending} className={accountControlClass} />
       </label>
+      {recoveryAvailable && <Link href={`/auth/recovery?next=${encodeURIComponent(next)}`} className="-mt-2 inline-flex min-h-11 w-fit items-center self-end rounded-lg px-1 text-sm underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring">Forgot password?</Link>}
       <button type="submit" className={`${authenticationButtonClass} disabled:cursor-wait`} disabled={pending} aria-busy={pending || undefined}>
         <ButtonProgress pending={pending}><LogIn aria-hidden="true" className="size-4" />Log in</ButtonProgress>
       </button>

@@ -44,7 +44,7 @@ export function normalizeFullName(value: unknown): { name: string } | { error: "
 
 /**
  * Legacy accounts are asked once. A person who already saved or skipped
- * (`detailsPromptedAt`) or already has a display name is not asked again.
+ * (`detailsPromptedAt`) or already gave a name is not asked again.
  */
 export function needsDetailsPrompt(profile: Pick<ProfileDetails, "fullName" | "detailsPromptedAt"> | null): boolean {
   if (!profile) return true;
@@ -65,19 +65,14 @@ export function pathAfterProfilePrompt(next: string | null | undefined): string 
 }
 
 /** Copied into auth metadata at sign-up. The profile trigger reads these keys. */
-export function profileSignupData(fullName: string) {
-  return {
-    full_name: fullName,
-    profile_details_seen: true,
-  };
-}
+export const profileSignupData = { profile_details_seen: true };
 
 export function profileFormMessage(code: string): string | null {
   switch (code) {
     case "name":
-      return "Enter a display name.";
+      return "Enter a name.";
     case "long":
-      return "Use a display name of 80 characters or fewer.";
+      return "Use a name of 80 characters or fewer.";
     case "religion":
       return "Choose a religion from the list, or leave it blank.";
     case "save":
