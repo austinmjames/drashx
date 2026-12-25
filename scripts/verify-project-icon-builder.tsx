@@ -1,12 +1,18 @@
 import assert from "node:assert/strict";
 import {renderToStaticMarkup} from "react-dom/server";
-import {ProjectIconSvg,renderProjectIconSvgString} from "../app/components/project-icon/ProjectIconSvg";
-import {DEFAULT_PROJECT_ICON_CONFIG,PROJECT_ICON_PRESETS,createRandomProjectIconConfig,parseProjectIconConfig} from "../app/components/project-icon/catalog";
+import {ProjectIconSvg,renderProjectIconSvgString,projectIconPaletteFill} from "../app/components/project-icon/ProjectIconSvg";
+import {DEFAULT_PROJECT_ICON_CONFIG,getPaletteById,PROJECT_ICON_PRESETS,createRandomProjectIconConfig,parseProjectIconConfig} from "../app/components/project-icon/catalog";
 import {badgeFills,badgeShapes,badgeSymbols,badgeInks,parseProjectBadge,badgeDraftDefault} from "../lib/project-badge";
 import {iconConfigFromBadge,legacyBadgeForIcon} from "../lib/project-icon-compat";
 import {publicProjectPreviewImage} from "../app/share/public-project-card";
 (async()=>{
 const base=DEFAULT_PROJECT_ICON_CONFIG;
+const flat=renderProjectIconSvgString({...base,palette:"warm-parchment",texture:"none",accent:"inner-emboss"});
+assert(flat.includes('fill="'+projectIconPaletteFill(getPaletteById("warm-parchment"))+'"'));
+assert(!flat.includes("-sheen")&&!flat.includes("-bevel")&&!flat.includes("-glow"));
+const intentional=renderProjectIconSvgString({...base,palette:"dawn-gradient",texture:"radial-glow"});
+assert(intentional.includes("linearGradient")&&intentional.includes("radialGradient"));
+
 const malicious={...base,customForeground:'" onclick="alert(1)'};
 assert.equal(parseProjectIconConfig(malicious),null);
 assert.equal(parseProjectIconConfig({...base,legacyMeta:{token:"secret"}}),null);
