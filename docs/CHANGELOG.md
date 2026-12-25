@@ -7,11 +7,13 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 ### Local candidate, awaiting review
 Branch `claude/search-citations-approvals`, built on #589, which must merge first. Nothing here is applied to the hosted database.
 
+- Two passages: when the matches cannot be loaded, the page says so and offers Try again, instead of saying there are none. Both passages stay where they are. No migration. (#624, #176)
 - Analytics: page views now carry the session number and engagement value Google needs, so visitors should be counted, not only page views. The visitor number lasts for the browser tab, so a reload is not a new visitor. Not yet confirmed in Google's reports. (#142, #388)
 - Analytics popup: it stays until answered on every page except sign-in and acceptance, for members and guests alike, and a failed policy read no longer hides it. Members sent from Home to their project saw it appear and vanish. (#142, #388)
 - Cite a source from the commentary, article and footnote editors: short in the text, in full in a footnote. (#156)
 - Approve single verses under each chapter in Approvals. Chapter and verse statuses do not change each other. Needs `20261225090000_verse_reviews.sql`. (#160)
 - Import a Word manuscript from the Articles page, a Pro feature. It keeps headings, bold, italic, underline, lists, footnotes, Hebrew and Greek, makes one article for each main heading, and shows a preview first. It lists anything left out, such as pictures and comments. The file is read on the person's device, and existing articles never change. (#167)
+- Library > Resources > Two passages reads two chapters in two panels, in the original, English or another edition. In one book they stay on the same verse; in different books, an underlined verse number opens its listed match. The address keeps the pair. No migration. (#176)
 - While translating a verse, see how the project already translated similar verses, with the original words that differ. Use fills in your draft and can be undone; nothing is saved until you save. Needs `20261225110000_translation_matches.sql`. (#189)
 - USFM and USX, the file formats Bible translation tools share. Download a project's translation with its footnotes from Export, one file for each book. Import a USFM or USX file on the existing import page, with the same preview, conflict protection and undo as the CSV template. Import is available only where project import is switched on. (#191)
 - Importing into a project is a Pro feature, for spreadsheets, USFM, USX and Word files. The database refuses it without Pro. An earlier import can still be undone. Needs `20261225100000_project_import_pro.sql`. (#167, #191)
