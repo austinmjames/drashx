@@ -21,7 +21,7 @@ do $$ declare good jsonb:=current_setting('drashx.avatar')::jsonb;begin
   raise exception 'Old avatar accepted' using errcode='P0002';
  exception when check_violation then null;end;
  update public.public_profile_drafts set avatar_style=null,show_avatar_public=false,show_avatar_project=false where user_id='33200000-0000-4000-8000-000000000001';
- if exists(select 1 from information_schema.columns where table_schema='public' and table_name='project_badges' and column_name='icon_config') then raise exception 'Old icon column left behind';end if;
- if exists(select 1 from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname in ('public','private') and p.prosrc ~ 'custom_avatar_(expanded|slots|studio|redesign)|icon_config|before_studio|before_redesign') then raise exception 'A function still uses the old makers';end if;
+ if has_table_privilege('authenticated','private.look_before_reset','select') or has_table_privilege('service_role','private.look_before_reset','select') then raise exception 'Copies are readable';end if;
+ if (select count(*) from private.look_before_reset where kind='function')<>6 or (select count(*) from private.look_before_reset where kind='check')<>7 then raise exception 'An old definition was not kept';end if;
 end $$;
 rollback;
