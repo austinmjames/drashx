@@ -100,7 +100,7 @@ try{
    await translationEditor.waitFor();await translationEditor.getByRole("button",{name:"Cancel",exact:true}).click();
    await translationEditor.waitFor({state:"detached"});
    if(process.env.DRASHX_QA_PROJECT_ICON==="true"){step=`${width} verify synthetic owner project icon and restore`;await verifyStagedProjectIcon(page,origin,width);}
-   step=`${width} preview Find & Replace, nothing replaced`;await verifyStagedFindReplace(page,origin,width);
+   if(process.env.DRASHX_QA_FIND_REPLACE==="true")await verifyStagedFindReplace(page,origin,width,process.env.GITHUB_RUN_ID,part=>{step=`${width} Find & Replace, ${part}`;});
    // Neither needs the avatar maker, so neither depends on the icon check.
    step=`${width} verify synthetic profile save and restore`;await verifyStagedProfileSave(page,origin,width);
    step=`${width} verify synthetic Name save and restore`;await verifyStagedOneName(page,origin,width);
