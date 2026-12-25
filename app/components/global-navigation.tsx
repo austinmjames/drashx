@@ -20,7 +20,7 @@ export async function GlobalNavigation() {
   const branch=supabase&&user?await replyBranchStatus(supabase):"disabled";
   const exactCounts=supabase&&await nestedRepliesAvailable(supabase)&&projects.length&&projects.every(p=>typeof p.reviewAttention==="number");
   const attention=exactCounts?projects.reduce((total,p)=>total+(p.reviewAttention??0),0):branch!=="disabled"?null:review?.attention??null;
-  if(user)return <ProjectNavigation invitationCount={invitationCount} projects={projects} resumeSlug={resume?.project.slug??null} resumeHref={resume?.href??null} storageKey={projectResumeCookie(user.id)+":rail"} ownerPublicHref={ownerPublicHref} ownerAvatar={ownerAvatar(own&&!own.error?own.data:null)} reviewAttention={attention} communityAttention={community?.enabled?community.unread:null} messageAttention={messages?.unread??null} initialPath={requestHeaders.get("x-drashx-navigation-path") ?? "/"}/>;
+  if(user)return <ProjectNavigation invitationCount={invitationCount} projects={projects} resumeSlug={resume?.project.slug??null} resumeHref={resume?.href??null} storageKey={projectResumeCookie(user.id)+":rail"} ownerPublicHref={ownerPublicHref} ownerAvatar={ownerAvatar(own&&!own.error?own.data:null)} reviewAttention={attention} communityAttention={community?.enabled?community.unread:null} followingAttention={community?.following?.unread??null} messageAttention={messages?.unread??null} initialPath={requestHeaders.get("x-drashx-navigation-path") ?? "/"}/>;
 
   return <GlobalNavigationClient account={{signedIn:Boolean(user),ownerPublicHref}}
     projectSlugs={projects.map(project=>project.slug)} initialPath={requestHeaders.get("x-drashx-navigation-path") ?? "/"}/>;

@@ -34,10 +34,14 @@ export function decodeDiscussionPage(raw:unknown,expectedId:string):DiscussionPa
  }
  return {comments,summary};
 }
-export function decodeCommunityActivitySummary(raw:unknown):{enabled:boolean;unread:number}|null{
+export type CommunityActivitySummary={enabled:boolean;unread:number;following?:{enabled:true;unread:number}};
+export function decodeCommunityActivitySummary(raw:unknown):CommunityActivitySummary|null{
  if(!raw||typeof raw!=="object")return null;
  const r=raw as Record<string,unknown>;
- return typeof r.enabled==="boolean"&&count(r.unread)?{enabled:r.enabled,unread:r.unread}:null;
+ if(typeof r.enabled!=="boolean"||!count(r.unread))return null;
+ const summary:CommunityActivitySummary={enabled:r.enabled,unread:r.unread};
+ if(r.following_enabled===true&&count(r.following_unread))summary.following={enabled:true,unread:r.following_unread};
+ return summary;
 }
 export function decodeCommunityEvents(raw:unknown):CommunityEventsPage|null{
  if(!raw||typeof raw!=="object")return null;
