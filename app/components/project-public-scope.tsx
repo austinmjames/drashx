@@ -20,11 +20,14 @@ export function PublishedProjectScope({summary}:{summary:ScopeSnapshot}){
   {summary.total&&!hasItems&&<p className="text-xs text-fg-secondary">Reviewed snapshot of unique verses with saved translation edits or commentary.</p>}
   {hasItems&&<div id={breakdownId} hidden={!expanded}>
    {summary.total&&<p className="pb-2 text-xs text-fg-secondary">Reviewed snapshot of unique verses with saved translation edits or commentary.</p>}
-   <ul aria-label="Selected scope breakdown" className="divide-y divide-border-subtle border-t border-border-subtle">{summary.items.map((item,i)=><li className="grid gap-1 py-2" key={i}>
+   {/* A long list scrolls here, so the title, the total and the collapse button stay in reach. At its end the page scrolls on. */}
+   <div role="region" aria-label="Texts in this project" tabIndex={summary.items.length>2?0:undefined} data-scope-list className="dx-scroll max-h-[min(24rem,60dvh)] overflow-y-auto border-t border-border-subtle pe-2 focus-visible:outline-2 focus-visible:outline-focus-ring">
+   <ul aria-label="Selected scope breakdown" className="divide-y divide-border-subtle">{summary.items.map((item,i)=><li className="grid gap-1 py-2" key={i}>
     <h3 dir="auto" className="text-sm font-medium wrap-anywhere">{item.title}</h3>
     {item.translation&&<p dir="auto" className="text-xs text-fg-secondary wrap-anywhere">Translation: {item.translation}</p>}
     {item.total!==null&&item.covered!==null&&<ScopeProgress total={item.total} covered={item.covered}/>}
    </li>)}</ul>
+   </div>
   </div>}
  </section>;
 }
