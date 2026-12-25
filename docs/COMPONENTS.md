@@ -113,7 +113,7 @@ None.
 | `on-demand.tsx` | `onDemand`, `useWarmOnUse` | 2 | `/projects/[slug]/commentary/[book]/[chapter]`, `/read/[book]/[chapter]` |
 | `outline-editor.tsx` | `OutlineEditor` | 1 | `/projects/[slug]/tools/[tool]` |
 | `page-back-link.tsx` | `pageBackControlClass`, `pageBackTitleRowClass`, `pageTitleRowClass`, `PageBackChevron`, `PageBackLink` | 10 | `/account/details`, `/admin`, `/auth/recovery` and 64 more |
-| `page-frame.ts` | `pageFrame` | 84 | `/`, `/account`, `/account/details` and 68 more |
+| `page-frame.ts` | `pageFrame` | 86 | `/`, `/account`, `/account/details` and 70 more |
 | `page-header.tsx` | `pageTitleClass`, `PageHeader` | 62 | `/account/details`, `/admin`, `/auth/recovery` and 62 more |
 | `page-loading.tsx` | `PageLoading` | 15 | `/admin`, `/messages`, `/messages/[id]` and 12 more |
 | `page-scrollbar.tsx` | `PageScrollbar` | 1 | every page |
