@@ -3,6 +3,8 @@ import fs from "node:fs";
 import path from "node:path";
 
 const pageSrc = fs.readFileSync(path.join(process.cwd(), "app/login/page.tsx"), "utf8");
+const confirmationSrc = fs.readFileSync(path.join(process.cwd(), "app/register/check-email/page.tsx"), "utf8");
+assert.match(confirmationSrc, /href=\{\`\/login\?next=\$\{target\}&notice=confirm\`\}/);
 const fieldsSrc = fs.readFileSync(path.join(process.cwd(), "app/login/login-fields.tsx"), "utf8");
 
 // #428 (#332): Confirmation notice is announced as a status region
@@ -11,7 +13,8 @@ assert.match(pageSrc, /<p role="status" className="text-sm leading-6 text-fg-sec
 // #428 (#332): Secondary navigation link keeps 44px target and visible keyboard focus ring
 assert.match(pageSrc, /inline-flex min-h-11 items-center gap-2 rounded-lg px-1 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring/);
 
-// #332: The confirmation-email recovery action is also keyboard-visible and 44px tall.
+// #332: Confirmation recovery is keyboard-visible and context-only.
+assert.match(pageSrc, /notice === "confirm" \|\| error === "confirm-failed" \? \(\s*<Link href=\{\`\/register\/check-email/);
 assert.match(pageSrc, /href=\{`\/register\/check-email[^\n]+min-h-11[^\n]+focus-visible:outline-focus-ring[^\n]+Didn’t receive a confirmation email/);
 
 // #428 (#332): Mobile email input disables autocapitalization/autocorrect/spellcheck

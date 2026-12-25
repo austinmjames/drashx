@@ -6,6 +6,7 @@ import { needsDetailsPrompt, pathAfterProfilePrompt } from "./lib/profile";
 import { loadOwnProfile } from "./lib/profile-db";
 import { releaseFeedPath } from "./lib/release-rss";
 import { supabaseEnv } from "./lib/supabase/env";
+import { recoveryConfiguration } from "./lib/password-recovery-settings";
 
 function legalExempt(pathname: string) {
   return (
@@ -39,6 +40,12 @@ function forwardNavigationPath(request: NextRequest) {
 }
 
 export async function proxy(request: NextRequest) {
+  // Recovery is independent of the browser’s existing session. Disabled routes
+  // must be an HTTP 404, not a streamed soft-not-found page.
+  if (request.nextUrl.pathname === "/auth/recovery" || request.nextUrl.pathname.startsWith("/auth/recovery/")) {
+    if (!recoveryConfiguration(process.env)) return new NextResponse("Not found", { status: 404, headers: { "Cache-Control": "private, no-store", "Referrer-Policy": "no-referrer", "X-Robots-Tag": "noindex, nofollow" } });
+    return forwardNavigationPath(request);
+  }
   if (request.nextUrl.pathname === releaseFeedPath) return NextResponse.next();
   const { url, key, configured } = supabaseEnv();
   if (!configured) return forwardNavigationPath(request);
