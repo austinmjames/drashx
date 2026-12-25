@@ -52,7 +52,7 @@ Check for dynamic use before deleting.
 
 None.
 
-## Every shared component (123)
+## Every shared component (126)
 
 "Used by" counts files that import it directly. Routes include indirect use.
 
@@ -73,9 +73,11 @@ None.
 | `copy-link.tsx` | `CopyLink` | 1 | `/projects/[slug]` |
 | `daily-verse-share.tsx` | `DailyVerseShare` | 1 | `/browse/verse-of-the-day`, `/browse/verse-of-the-day/[date]` |
 | `dialog-surface.ts` | `dialogSurfaceClass`, `sheetSurfaceClass`, `anchoredSurfaceClass` | 15 | every page |
+| `disclosure-summary.tsx` | `DisclosureSummary` | 12 | `/projects/[slug]`, `/projects/[slug]/articles`, `/projects/[slug]/commentary/[book]/[chapter]` and 10 more |
 | `dx-monogram.tsx` | `DX_PATH`, `DxMonogram` | 5 | every page |
 | `edition-texts.ts` | `retryEditionTexts`, `useEditionTexts` | 2 | every page |
 | `editor-chrome.tsx` | `editorCardClass`, `editorTextClass`, `editorTitleClass`, `editorToolClass`, `EditorToolbar`, `EditorFooter` | 8 | `/profile`, `/projects/[slug]`, `/projects/[slug]/commentary/[book]/[chapter]` and 4 more |
+| `empty-state.tsx` | `EmptyState` | 14 | `/browse/[[...path]]`, `/messages`, `/profile/publications` and 10 more |
 | `expand-collapse.tsx` | `ExpandCollapse` | 4 | every page |
 | `footnote-text.tsx` | `FootnoteText` | 6 | `/projects/[slug]/articles`, `/projects/[slug]/articles/import`, `/projects/[slug]/commentary/[book]/[chapter]` and 6 more |
 | `form-field.tsx` | `inputClass`, `fieldClass`, `Field` | 16 | `/messages/[id]`, `/messages/new`, `/projects/[slug]/articles/import` and 10 more |
@@ -106,7 +108,8 @@ None.
 | `not-configured.tsx` | `NotConfigured` | 11 | `/`, `/account/details`, `/invite/[token]` and 7 more |
 | `on-demand.tsx` | `onDemand`, `useWarmOnUse` | 2 | `/projects/[slug]/commentary/[book]/[chapter]`, `/read/[book]/[chapter]` |
 | `outline-editor.tsx` | `OutlineEditor` | 1 | `/projects/[slug]/tools/[tool]` |
-| `page-back-link.tsx` | `pageBackControlClass`, `pageBackTitleRowClass`, `pageTitleRowClass`, `PageBackChevron`, `PageBackLink` | 12 | `/account/details`, `/admin`, `/browse/[[...path]]` and 62 more |
+| `page-back-link.tsx` | `pageBackControlClass`, `pageBackTitleRowClass`, `pageTitleRowClass`, `PageBackChevron`, `PageBackLink` | 10 | `/account/details`, `/admin`, `/browse/[[...path]]` and 62 more |
+| `page-frame.ts` | `pageFrame` | 84 | `/`, `/account`, `/account/details` and 68 more |
 | `page-header.tsx` | `pageTitleClass`, `PageHeader` | 60 | `/account/details`, `/admin`, `/browse/[[...path]]` and 60 more |
 | `page-loading.tsx` | `PageLoading` | 15 | `/admin`, `/messages`, `/messages/[id]` and 12 more |
 | `page-scrollbar.tsx` | `PageScrollbar` | 1 | every page |
@@ -167,7 +170,7 @@ None.
 | `skip-to-main.tsx` | `SkipToMain` | 1 | every page |
 | `social-auth-options.tsx` | `SocialAuthOptions` | 2 | `/login`, `/register` |
 | `status-line.tsx` | `StatusLine` | 20 | every page |
-| `status-notice.tsx` | `StatusNotice` | 89 | every page |
+| `status-notice.tsx` | `StatusNotice` | 90 | every page |
 | `sticky-chapter-header.tsx` | `StickyChapterHeader` | 1 | `/projects/[slug]/commentary/[book]/[chapter]`, `/read/[book]/[chapter]` |
 | `studio-project-title.tsx` | `StudioProjectTitle`, `StudioProjectSwitcher` | 2 | `/projects/[slug]/commentary/[book]/[chapter]`, `/read/[book]/[chapter]` |
 | `switch.tsx` | `SwitchTrack`, `Switch` | 13 | every page |

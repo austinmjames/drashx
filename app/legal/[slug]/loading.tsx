@@ -1,8 +1,9 @@
+import { pageFrame } from "@/app/components/page-frame";
 import { Skeleton } from "@/app/components/skeleton";
 
 export default function LegalDocumentLoading() {
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-8 px-4 py-8 sm:px-6 sm:py-12">
+    <main className={pageFrame()}>
       <div className="flex flex-col gap-3">
         <Skeleton className="size-6" />
         <Skeleton className="h-8 w-2/3 max-w-sm" />

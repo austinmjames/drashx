@@ -1,3 +1,4 @@
+import { pageFrame } from "@/app/components/page-frame";
 import Link from "next/link";
 import { BookOpen } from "lucide-react";
 import { InformationPageHeading, informationLinkClass } from "@/app/components/information-page-heading";
@@ -8,7 +9,7 @@ import { absoluteUrl } from "@/lib/public-seo";
 
 export function DailyVerseView({ info }: { info: NonNullable<ReturnType<typeof dailyVerse>> }) {
   const today = info.date === utcVerseDate();
-  return <main id="main" className="mx-auto grid w-full min-w-0 max-w-3xl flex-1 content-start gap-5 px-4 py-5 sm:px-6 sm:py-8">
+  return <main id="main" className={pageFrame()}>
     <InformationPageHeading title="Verse of the day" back={{ href: "/research/resources", label: "Back to Resources" }}>
       <p className="text-sm text-fg-secondary"><time dateTime={info.date}>{info.displayDate}</time> · {info.book.work === "tanakh" ? "Hebrew Bible" : "New Testament"}</p>
     </InformationPageHeading>

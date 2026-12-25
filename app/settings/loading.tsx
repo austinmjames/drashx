@@ -1,8 +1,9 @@
+import { pageFrame } from "@/app/components/page-frame";
 import { Skeleton } from "@/app/components/skeleton";
 
 export default function SettingsLoading() {
   return (
-    <main aria-busy="true" className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-3 px-4 py-4 sm:px-6 sm:py-6">
+    <main aria-busy="true" className={pageFrame("split")}>
       <Skeleton className="h-7 w-32" />
       <div className="grid min-w-0 gap-3 lg:grid-cols-[minmax(12rem,15rem)_minmax(0,1fr)] lg:items-start lg:gap-x-5">
         <div className="grid grid-cols-4 gap-1 rounded-xl border border-border-subtle bg-md-surface-container p-1 lg:grid-cols-1">

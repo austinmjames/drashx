@@ -1,3 +1,4 @@
+import { pageFrame } from "@/app/components/page-frame";
 import { StatusNotice } from "@/app/components/status-notice";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
@@ -44,14 +45,14 @@ export default async function LegalDocumentPage({
 
 async function VerifiedPrivacyNotice() {
   const doc = await currentPrivacyPublication(await createClient());
-  if (!doc) return <main className="mx-auto max-w-3xl px-4 py-12"><StatusNotice tone="error" retry>The current privacy notice is temporarily unavailable.</StatusNotice></main>;
+  if (!doc) return <main className={pageFrame()}><StatusNotice tone="error" retry>The current privacy notice is temporarily unavailable.</StatusNotice></main>;
   return <LegalPage document={doc} />;
 }
 
 function LegalPage({ document: doc }: { document: NonNullable<ReturnType<typeof documentBySlug>> }) {
 
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-4 px-4 py-5 sm:px-6 sm:py-8">
+    <main className={pageFrame()}>
       <InformationPageHeading title={doc.title}>
         <p className="text-sm text-fg-secondary-elevated">Version {doc.version}</p>
       </InformationPageHeading>

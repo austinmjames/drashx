@@ -1,3 +1,4 @@
+import { pageFrame } from "@/app/components/page-frame";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -20,7 +21,7 @@ const wait = <div aria-busy="true" aria-label="Searching" className="grid gap-3"
 
 export default function Page(props: Props) {
   if (process.env.DRASHX_WORD_SEARCH_ENABLED !== "1") notFound();
-  return <main className="mx-auto grid w-full min-w-0 max-w-3xl grid-cols-[minmax(0,1fr)] content-start gap-4 px-4 py-5 sm:px-6">
+  return <main className={pageFrame()}>
     <InformationPageHeading title="Word search" back={{ href: "/research/resources", label: "Back to Resources" }} />
     <Suspense fallback={wait}><Search {...props} /></Suspense>
   </main>;

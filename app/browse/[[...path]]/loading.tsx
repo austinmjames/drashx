@@ -1,8 +1,9 @@
+import { pageFrame } from "@/app/components/page-frame";
 import { Skeleton } from "@/app/components/skeleton";
 
 export default function LoadingBrowse() {
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-4 px-4 py-8 md:px-6" aria-busy="true" aria-label="Loading texts">
+    <main className={pageFrame()} aria-busy="true" aria-label="Loading texts">
       <Skeleton className="h-8 w-48" />
       <Skeleton className="h-4 w-64" />
       <Skeleton className="h-12 w-full rounded-2xl" />

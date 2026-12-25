@@ -1,3 +1,4 @@
+import { pageFrame } from "@/app/components/page-frame";
 import { pageTitleClass } from "@/app/components/page-header";
 import {SectionDisplayRegistration} from "@/app/components/section-display-registration";
 import { LanguageAvailabilityBadge,LanguageAvailabilityDetails } from "@/app/components/language-availability";
@@ -34,7 +35,7 @@ async function WorkSection({params,searchParams}: {params: Promise<Params>; sear
   const result = await readSection(work,segments,page);
   if (result.kind === "missing") notFound();
   if (result.kind !== "ok") return (
-    <main className="mx-auto grid w-full max-w-3xl gap-4 px-4 py-8 md:px-6">
+    <main className={pageFrame()}>
       <Link className={tapLink} href={sectionReaderHref()}>Section reader</Link>
       <h1 className={pageTitleClass}>Section unavailable</h1>
       <StatusNotice tone={result.kind === "unconfigured" ? "warning" : "error"} retry={result.kind === "unconfigured" ? undefined : true}>{result.kind === "unconfigured" ? "The section catalog is not configured." : "This section could not be loaded."}</StatusNotice>
@@ -49,7 +50,7 @@ async function WorkSection({params,searchParams}: {params: Promise<Params>; sear
     ...result.trail.map((step,index)=>({title:step.title,href:sectionReaderHref(work,segments.slice(0,index+1))})),
   ];
   return (
-    <main className="mx-auto flex w-full min-w-0 max-w-3xl flex-col gap-6 px-4 py-8 [overflow-wrap:anywhere] md:px-6">
+    <main className={pageFrame("reading", "[overflow-wrap:anywhere]")}>
       <nav aria-label="Breadcrumbs" className="text-sm text-fg-secondary">
         <ol className="flex flex-wrap items-center gap-x-2">
           {crumbs.map((crumb,index) => (

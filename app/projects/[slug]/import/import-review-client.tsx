@@ -1,4 +1,5 @@
 "use client";
+import { DisclosureSummary } from "@/app/components/disclosure-summary";
 import { ButtonProgress } from "@/app/components/button-progress";
 import { segmentClass, segmentTrackClass } from "@/app/components/segment-class";
 import { useEffect,useRef,useState,type FormEvent } from "react";
@@ -134,7 +135,7 @@ export function ImportReviewClient({pro,slug,projectTitle,allowed,defaultNumberi
     <p className="text-xs text-fg-secondary">{lines?value.source:`Line ${value.line} · ${value.source}`}{value.canonical!==value.source?" → "+value.canonical:""}</p>
     <p className={ready(value.status)?"font-medium text-status-confirm":conflicts(value.status)||value.status==="invalid_batch"?"font-medium text-status-warning":"font-medium text-fg-secondary"}>{IMPORT_STATUS_LABELS[value.status]}</p>
     {value.title&&<bdi className="font-medium wrap-anywhere">{value.title}</bdi>}
-    <details><summary className="min-h-11 cursor-pointer rounded-lg text-xs text-fg-primary focus-visible:outline-2 focus-visible:outline-focus-ring">View text</summary>{value.previousText!==undefined&&<><p className="text-xs font-medium text-fg-secondary">Existing saved translation (not replaced)</p><p dir="auto" className="whitespace-pre-wrap wrap-anywhere pb-2">{value.previousText}</p></>}<p className="text-xs font-medium text-fg-secondary">File text</p><p dir="auto" className="whitespace-pre-wrap wrap-anywhere">{value.body}</p></details>
+    <details><DisclosureSummary>View text</DisclosureSummary>{value.previousText!==undefined&&<><p className="text-xs font-medium text-fg-secondary">Existing saved translation (not replaced)</p><p dir="auto" className="whitespace-pre-wrap wrap-anywhere pb-2">{value.previousText}</p></>}<p className="text-xs font-medium text-fg-secondary">File text</p><p dir="auto" className="whitespace-pre-wrap wrap-anywhere">{value.body}</p></details>
    </li>)}</ul>
    {!count&&<p className="text-sm text-fg-secondary">No rows match this view.</p>}
    {pages>1&&<nav aria-label="Review row pages" className="flex items-center justify-between gap-2"><button type="button" disabled={page===0} onClick={()=>setPage(p=>p-1)} className={`${accountSecondaryButtonClass} disabled:opacity-50`}><ChevronLeft className="size-4 rtl:rotate-180" aria-hidden="true"/>Previous</button><span className="text-xs">Page {page+1} of {pages}</span><button type="button" disabled={page+1===pages} onClick={()=>setPage(p=>p+1)} className={`${accountSecondaryButtonClass} disabled:opacity-50`}>Next<ChevronRight className="size-4 rtl:rotate-180" aria-hidden="true"/></button></nav>}

@@ -1,3 +1,4 @@
+import { pageFrame } from "@/app/components/page-frame";
 import {PublicPortfolio} from "@/app/components/profile-portfolio";
 import {decodePublishedPortfolio} from "@/lib/profile-portfolio";
 import type { Metadata } from "next";
@@ -60,9 +61,9 @@ async function PublicProfile({params,searchParams}:{params:Promise<{handle:strin
     notFound();
   }
   const portfolio=portfolioResult.error?null:decodePublishedPortfolio(portfolioResult.data);
-  return <main className="mx-auto grid w-full max-w-3xl min-w-0 flex-1 content-start gap-4 px-4 py-8 sm:px-6 lg:has-[aside]:max-w-6xl lg:has-[aside]:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]"><div className="grid min-w-0 content-start gap-2"><Suspense fallback={null}><OwnerEdit handle={handle} saved={(await searchParams).saved==="1"}/></Suspense><Suspense fallback={null}><ProfileInteractionActions handle={handle}/></Suspense><ProfileCard preview={publishedPreview(data)} publicHeading/>{portfolio&&<PublicPortfolio value={portfolio}/>}</div>{recommendations&&<RecommendationList {...recommendations}/>}</main>;
+  return <main className="mx-auto grid w-full max-w-3xl min-w-0 flex-1 content-start gap-4 px-4 py-4 sm:px-6 sm:py-6 lg:has-[aside]:max-w-6xl lg:has-[aside]:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]"><div className="grid min-w-0 content-start gap-2"><Suspense fallback={null}><OwnerEdit handle={handle} saved={(await searchParams).saved==="1"}/></Suspense><Suspense fallback={null}><ProfileInteractionActions handle={handle}/></Suspense><ProfileCard preview={publishedPreview(data)} publicHeading/>{portfolio&&<PublicPortfolio value={portfolio}/>}</div>{recommendations&&<RecommendationList {...recommendations}/>}</main>;
 }
 
 export default function Page(props:Parameters<typeof PublicProfile>[0]){
-  return <Suspense fallback={<main aria-busy="true" className="mx-auto w-full max-w-3xl p-4"><Skeleton className="h-48 w-full"/></main>}><PublicProfile {...props}/></Suspense>;
+  return <Suspense fallback={<main aria-busy="true" className={pageFrame()}><Skeleton className="h-48 w-full"/></main>}><PublicProfile {...props}/></Suspense>;
 }

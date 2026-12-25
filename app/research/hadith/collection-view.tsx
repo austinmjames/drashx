@@ -1,3 +1,5 @@
+import { StatusNotice } from "@/app/components/status-notice";
+import { pageFrame } from "@/app/components/page-frame";
 import { SearchField } from "@/app/components/search-field";
 import {Suspense} from "react";
 import {connection} from "next/server";
@@ -15,8 +17,8 @@ async function Content({searchParams}:Props){
  const {category,q,page}=await searchParams;
  const chosen=typeof category==="string"?category:null,query=typeof q==="string"?q:"",n=typeof page==="string"&&/^[1-9]\d{0,4}$/.test(page)?Number(page):1;
  const result=hadeethEncAvailable()?hadithSearch(query,chosen,n):null;
- if(!result)return <main className="mx-auto grid max-w-3xl gap-3 p-4"><InformationPageHeading title={hadeethEncTitle} back={{href:"/browse",label:"Back to texts"}}/><p role="status">This collection is not available right now.</p></main>;
- return <main className="mx-auto grid w-full min-w-0 max-w-4xl gap-4 px-4 py-5 sm:px-6"><InformationPageHeading title={hadeethEncTitle} back={{href:"/browse",label:"Back to texts"}}><p className="text-sm text-fg-secondary">HadeethEnc.com · Curated Arabic and English hadith reference, not a complete edition of Sahih al-Bukhari or Sahih Muslim. Free to read; source text is read-only.</p></InformationPageHeading>
+ if(!result)return <main className={pageFrame()}><InformationPageHeading title={hadeethEncTitle} back={{href:"/browse",label:"Back to texts"}}/><StatusNotice tone="error" retry>This collection is not available right now.</StatusNotice></main>;
+ return <main className={pageFrame()}><InformationPageHeading title={hadeethEncTitle} back={{href:"/browse",label:"Back to texts"}}><p className="text-sm text-fg-secondary">HadeethEnc.com · Curated Arabic and English hadith reference, not a complete edition of Sahih al-Bukhari or Sahih Muslim. Free to read; source text is read-only.</p></InformationPageHeading>
  <form method="get" role="search" aria-label="Hadith" className="flex min-w-0 items-center gap-2">{chosen&&<input type="hidden" name="category" value={chosen}/>}<SearchField className="flex-1" name="q" label="Search titles or source ID" defaultValue={query} maxLength={120}/></form>
  {result.selected&&<Link className={row+" w-fit"} href={href(result.parent,query)}><ChevronLeft className="size-5 shrink-0" aria-hidden/>All {result.parent?"parent categories":"categories"}</Link>}
  {result.children.length>0&&<section className="grid gap-2"><h2 className="text-lg font-semibold">{result.selected?.english??"Categories"}</h2><ul className="divide-y divide-border-subtle rounded-2xl bg-md-surface-container">{result.children.map(c=><li key={c.id}><Link className={row} href={href(c.id,query)}><span className="min-w-0 flex-1 wrap-anywhere">{c.english??<span lang="ar" dir="rtl">{c.title}</span>}{c.english&&<span className="ml-2 text-xs text-fg-secondary" lang="ar" dir="rtl">{c.title}</span>}</span><ChevronRight className="size-4 shrink-0" aria-hidden/></Link></li>)}</ul></section>}

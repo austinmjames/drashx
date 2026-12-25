@@ -1,4 +1,5 @@
 "use client";
+import { DisclosureSummary } from "@/app/components/disclosure-summary";
 
 import { ButtonProgress } from "@/app/components/button-progress";
 import { ArrowDown, ArrowUp, FolderPlus } from "lucide-react";
@@ -65,7 +66,7 @@ export function ImportPlanner({ sources }: { sources: ImportSource[] }) {
     {request && (previewError ? <StatusNotice tone="error" retry={() => setRound(value => value + 1)}>{previewError}</StatusNotice> : !preview ? <Skeleton className="h-11 w-full" /> : <section aria-label="Preview" className="grid min-w-0 gap-2">
       <p role="status" className="text-sm font-medium">{workSummary(preview, selectedKinds)}</p>
       {preview.shared > 0 && <p className="text-sm text-fg-secondary">{preview.shared.toLocaleString("en")} {preview.shared === 1 ? "item" : "items"} also edited by someone else {preview.shared === 1 ? "is" : "are"} left out.</p>}
-      {preview.conflicts > 0 && <details className="min-w-0 rounded-2xl border border-border-subtle"><summary className="min-h-11 cursor-pointer px-4 py-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-focus-ring">{preview.conflicts.toLocaleString("en")} {preview.conflicts === 1 ? "verse is" : "verses are"} worded differently. The higher project is used.</summary>
+      {preview.conflicts > 0 && <details className="min-w-0 rounded-2xl border border-border-subtle"><DisclosureSummary className="px-4">{preview.conflicts.toLocaleString("en")} {preview.conflicts === 1 ? "verse is" : "verses are"} worded differently. The higher project is used.</DisclosureSummary>
         <div className="dx-scroll grid max-h-96 min-w-0 gap-4 overflow-y-auto px-4 pb-4">{preview.choices.map(choice => <fieldset key={choice.key} className="grid min-w-0 gap-1"><legend className="text-sm font-medium">{choice.label}</legend>
           {choice.options.map((option, index) => <label key={option.source} className="flex min-h-11 min-w-0 items-start gap-3 py-2 text-sm"><input type="radio" name={choice.key} checked={(choice.options.some(o => o.source === picked[choice.key]) ? picked[choice.key] : choice.options[0].source) === option.source} onChange={() => setPicked({ ...picked, [choice.key]: option.source })} className={check} />
             <span className="grid min-w-0"><span dir="auto" className="wrap-anywhere">{option.body}</span><span className="text-xs text-fg-secondary">{byId.get(option.source)?.title}{index === 0 && " · used by default"}</span></span></label>)}</fieldset>)}

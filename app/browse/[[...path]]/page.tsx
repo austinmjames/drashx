@@ -1,3 +1,5 @@
+import { EmptyState } from "@/app/components/empty-state";
+import { pageFrame } from "@/app/components/page-frame";
 import { PageHeader } from "@/app/components/page-header";
 import { actionButtonClass } from "@/app/components/action-button";
 import { expansionBrowseReligions, expansionReligionForCollection } from "@/lib/browse-expansion-religions";
@@ -79,7 +81,7 @@ export default async function BrowsePage({ params, searchParams }: Params) {
   const related = book ? relatedBooks(book.slug) : [];
 
   return (
-    <main className="mx-auto flex w-full min-w-0 max-w-3xl flex-1 flex-col gap-4 px-4 py-4 sm:px-6 sm:py-6">
+    <main className={pageFrame()}>
       <JsonLd value={breadcrumbsData(trail)} />
       {book && <JsonLd value={bookData(book.title, here, book.languageCode)} />}
       {target.kind === "book" ? <PublicBreadcrumbs trail={trail} /> : parent && <nav aria-label="Breadcrumb" className="hidden md:block">
@@ -125,7 +127,7 @@ export default async function BrowsePage({ params, searchParams }: Params) {
             </Link>
           </li>)}
         </ol>
-      ) : <p className="text-sm text-fg-secondary">No chapters are available yet.</p>)}
+      ) : <EmptyState>No chapters are available yet.</EmptyState>)}
       {related.length > 0 && <section aria-labelledby="related-books" className="grid gap-2">
         <h2 id="related-books" className="text-lg font-medium">Related books</h2>
         <BrowseRows label="Related books" books items={related} />
@@ -172,7 +174,7 @@ function TraditionPage({view}: {view: TraditionView}) {
   const trail = seo?.trail ?? [{ name: "Religions", path: "/browse?tradition=all" }, ...view.trail.map(step => ({name: step.label, path: browsePath(step.path)}))];
   const book = seo?.book;
   const parent = trail.at(-2);
-  return <main className="mx-auto flex w-full min-w-0 max-w-3xl flex-1 flex-col gap-4 px-4 py-4 sm:px-6 sm:py-6">
+  return <main className={pageFrame()}>
     {seo && <JsonLd value={breadcrumbsData(trail)} />}
     {seo && <JsonLd value={bookData(seo.book.title, seo.canonical, seo.book.languageCode)} />}
     {seo ? <PublicBreadcrumbs trail={trail}/> : <nav aria-label="Breadcrumb" className="hidden md:block">
@@ -206,7 +208,7 @@ function TraditionPage({view}: {view: TraditionView}) {
 
 function BrowseRows({ label, items, books = false }: { label: string; items: { href: string; name: string }[]; books?: boolean }) {
   const Icon = books ? BookOpen : Layers;
-  if (!items.length) return <p className="text-sm text-fg-secondary">No texts are available here yet.</p>;
+  if (!items.length) return <EmptyState>No texts are available here yet.</EmptyState>;
   return <ul aria-label={label} className={group}>
     {items.map(({ href, name }) => <li key={href}>
       <Link href={href} className={rowLink}>

@@ -1,4 +1,5 @@
 "use client";
+import { DisclosureSummary } from "@/app/components/disclosure-summary";
 
 
 import { segmentClass, segmentTrackClass } from "@/app/components/segment-class";
@@ -153,7 +154,7 @@ export function IntroPanel({ tabs, current, onSelect, onNavigate, canEdit, move,
                   <ArticleOptions title={item.title} href={item.href} pending={pending} onNavigate={onNavigate} onDelete={trigger=>void erase(item.id,item.title,trigger)}/>
                 </div>}
               <details className="w-full min-w-0 px-1 pb-2">
-                <summary className="min-h-11 cursor-pointer py-3 text-sm text-fg-secondary-elevated">Preview</summary>
+                <DisclosureSummary>Preview</DisclosureSummary>
                 <p className="whitespace-pre-wrap break-words text-sm">{item.preview}</p>
                 <Link href={item.href} onNavigate={onNavigate} className="inline-flex min-h-11 items-center text-sm font-medium underline">Read article and notes</Link>
               </details>

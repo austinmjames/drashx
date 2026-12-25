@@ -1,3 +1,4 @@
+import { pageFrame } from "@/app/components/page-frame";
 import { StatusNotice } from "@/app/components/status-notice";
 import { PageHeader } from "@/app/components/page-header";
 import { PageLoading } from "@/app/components/page-loading";
@@ -41,7 +42,7 @@ async function ProjectExport({params,searchParams}: {params: Promise<{slug: stri
   const sectionTarget=sectionParts.length>1?parseSectionTarget(sectionParts[0],sectionParts.slice(1).join("/")):null;
   if(sectionTarget&&(await searchParams).mode!=="verses"){
     const source=await readSection(sectionTarget.work,[],1);
-    return <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-4 px-4 py-8 sm:px-6">
+    return <main className={pageFrame()}>
      <PageHeader title="Export" back={{href:`/projects/${slug}`,label:"Back to project"}}/>
      {source.kind==="ok"?<section className="grid gap-3 rounded-2xl bg-md-surface-container p-4"><h2 className="text-lg font-semibold">{source.work.title}</h2><p className="text-sm text-fg-secondary">The original text with your saved translations. Sections without a translation are marked.</p><SectionExportButton href={`/projects/${slug}/sections/export?work=${source.work.id}`} label="Export work (PDF)"/><Link href={sectionStart!} className="text-sm text-md-primary underline">Choose an individual section</Link></section>:<StatusNotice tone="error" retry>The source could not be loaded.</StatusNotice>}
      <Link href={`/projects/${slug}/export?mode=verses`} className="inline-flex min-h-11 items-center text-sm text-md-primary underline">Review credits and chapter-and-verse export</Link>
@@ -61,7 +62,7 @@ async function ProjectExport({params,searchParams}: {params: Promise<{slug: stri
     stored && typeof stored === "object" && !Array.isArray(stored) ? { bookIds: access.legacyIds, ...stored } : stored,
     access.books, true, access.numbering,
   );
-  return <main className="mx-auto flex w-full max-w-[96rem] flex-1 flex-col gap-4 px-4 py-4 sm:py-6 md:px-6">
+  return <main className="mx-auto flex w-full max-w-[96rem] flex-1 flex-col gap-4 px-4 py-4 sm:px-6 sm:py-6">
     <PageHeader title="Export" back={{href:`/projects/${slug}`,label:"Back to project"}}/>
     {access.books.length ? <ExportStudio options={restoreContributorCredits(typeof saved==="string"?defaults:saved,creditCatalog)} books={access.books}
       coverage={coverage} readerNaming={account.readerNaming} projectNumbering={access.numbering} taxonomy={access.taxonomy}

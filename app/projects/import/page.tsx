@@ -1,3 +1,4 @@
+import { pageFrame } from "@/app/components/page-frame";
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
@@ -27,7 +28,7 @@ async function Content() {
   const sources = error ? null : decodeImportSources(data), allowed = access.error ? null : decodeImportAccess(access.data);
   if (!sources || !allowed) notFound();
   const usable = sources.filter(source => WORK_KINDS.some(kind => source[kind] > 0));
-  return <main className="mx-auto grid w-full max-w-2xl min-w-0 flex-1 content-start gap-5 px-4 py-8 sm:px-6">
+  return <main className={pageFrame()}>
     <PageHeader title="Import my work" back={{ href: "/projects/new", label: "Back to New project" }} />
     {!allowed.pro ? <FreeImport saved={usable.filter(source => source.savedAt)} /> : usable.length ? <ImportPlanner sources={usable} /> : <p className="text-sm text-fg-secondary">You have not written anything in a project yet.</p>}
   </main>;

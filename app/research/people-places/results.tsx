@@ -1,7 +1,9 @@
 "use client";
+import { PageHeader } from "@/app/components/page-header";
+import { EmptyState } from "@/app/components/empty-state";
+import { pageFrame } from "@/app/components/page-frame";
 import { SearchField } from "@/app/components/search-field";
 import { segmentClass, segmentTrackClass } from "@/app/components/segment-class";
-import { pageTitleClass } from "@/app/components/page-header";
 import {useEffect,useState} from "react";
 import {researchNameLabel,researchReferenceLabel} from "@/lib/research-display";
 import Link from "next/link";
@@ -30,8 +32,8 @@ export function PeoplePlacesSearch({sourceUrl}:{sourceUrl:string}){
   })();
   return()=>controller.abort();
  },[query,kind,page,key]);
- return <main className="mx-auto flex min-w-0 w-full max-w-4xl flex-1 flex-col gap-3 px-4 py-4 sm:px-6 sm:py-5">
-  <header className="grid gap-1"><div className="flex min-w-0 items-center justify-between gap-2"><h1 className={pageTitleClass}>Biblical people and places</h1><Link href="/research/maps-timelines" className={actionButtonClass("quiet",true)} aria-label="Maps &amp; timelines" title="Maps &amp; timelines"><Map className="size-5" aria-hidden="true"/></Link></div></header>
+ return <main className={pageFrame()}>
+  <PageHeader title="People and places" back={{href:"/research/resources",label:"Back to Resources"}} actions={<Link href="/research/maps-timelines" className={actionButtonClass("quiet",true)} aria-label="Maps &amp; timelines" title="Maps &amp; timelines"><Map className="size-5" aria-hidden="true"/></Link>}/>
   <form role="search" aria-label="People and places" className="min-w-0" onSubmit={event=>{event.preventDefault();setQuery(draft.trim());setPage(1);setAttempt(n=>n+1);}}>
    <SearchField label="Find a person or place" value={draft} onChange={e=>setDraft(e.target.value)} pending={!current}/>
   </form>
@@ -40,7 +42,7 @@ export function PeoplePlacesSearch({sourceUrl}:{sourceUrl:string}){
   </div>
   {!current?<div className="grid gap-2" aria-busy="true">{Array.from({length:5},(_,i)=><Skeleton key={i} className="h-20 w-full"/>)}</div>:!result?<StatusNotice tone="error" retry={()=>setAttempt(n=>n+1)}>The research catalog could not be loaded.</StatusNotice>:<>
    <p role="status" className="text-sm text-fg-secondary">{result.total.toLocaleString("en-US")} {result.total===1?"entry":"entries"}</p>
-   {!result.items.length?<p className="rounded-2xl bg-md-surface-container p-4 text-sm">No matching people or places. Try another recorded name or alias.</p>:<ul className="divide-y divide-border-subtle rounded-2xl bg-md-surface-container p-1">{result.items.map(item=>{
+   {!result.items.length?<EmptyState>No matching people or places. Try another name.</EmptyState>:<ul className="divide-y divide-border-subtle rounded-2xl bg-md-surface-container p-1">{result.items.map(item=>{
     const Icon=item.kind==="person"?UserRound:MapPin;
     return <li key={item.id}><Link href={entityHref(item.id)} prefetch={false} className="flex min-w-0 items-start gap-2.5 rounded-lg p-2.5 hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring">
      <Icon aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-fg-secondary"/>

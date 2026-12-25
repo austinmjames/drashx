@@ -1,5 +1,6 @@
+import { PageHeader } from "@/app/components/page-header";
+import { pageFrame } from "@/app/components/page-frame";
 import { StatusNotice } from "@/app/components/status-notice";
-import { pageTitleClass } from "@/app/components/page-header";
 import type { Metadata } from "next";
 import { LogIn } from "lucide-react";
 import Link from "next/link";
@@ -29,17 +30,12 @@ export default async function RegisterPage({
   const identityReady=identity?.data===true&&!identity.error;
 
   return (
-    <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-6 px-4 py-8 sm:px-6 sm:py-16">
-      <h1 className={pageTitleClass}>Register</h1>
+    <main className={pageFrame("narrow")}>
+      <PageHeader title="Register" />
       {!configured ? <NotConfigured /> : null}
       <SocialAuthOptions providers={documents&&identityReady?providers:[]} source="register" next={next} referralEnabled={referrals?.data===true&&!referrals.error} initialReferral={referrals?.data===true&&!referrals.error&&!!referralCode(params.referral)} error={params.social}/>
       {documents&&identityReady ? <RegistrationForm next={next} configured={configured} revision={legalAgreementRevision(documents)} initial={signupResultFromQuery(params.error)} referralEnabled={referrals?.data===true&&!referrals.error} initialReferral={referralCode(params.referral)} avatarEnabled={signupAvatar?.data===true&&!signupAvatar.error}/>
         : <StatusNotice tone="error" retry>Registration is temporarily unavailable.</StatusNotice>}
-      <p className="text-sm leading-6 text-fg-secondary">
-        If email confirmation is on, you will get a message before you can log in. An invite
-        addressed to this email is accepted after you agree to the current Terms and Privacy
-        Policy.
-      </p>
       <p className="text-sm">
         <Link
           href={`/login?next=${encodeURIComponent(next)}`}

@@ -1,4 +1,4 @@
-import { pageTitleClass } from "@/app/components/page-header";
+import { pageFrame } from "@/app/components/page-frame";
 import { PageHeader } from "@/app/components/page-header";
 import { loadInviteCreditOptions } from "@/lib/publication-credit-data";
 import type { Metadata } from "next";
@@ -19,7 +19,7 @@ import { currentUser } from "@/lib/supabase/server";
 import { inviteAccountSwitchPath } from "@/lib/invite-sign-out";
 import { InviteSwitchAccountForm } from "./switch-account-form";
 
-export const metadata: Metadata = { title: "Project invite · DrashX", robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: "Project invitation · DrashX", robots: { index: false, follow: false } };
 
 type Props = { params: Promise<{ token: string }>; searchParams: Promise<Record<string,string|string[]|undefined>> };
 export default function InvitePage({ params, searchParams }: Props) {
@@ -34,7 +34,7 @@ async function Invite({ params, searchParams }: Props) {
   const [{ token },query] = await Promise.all([params,searchParams]);
   if (!supabaseEnv().configured) {
     return (
-      <main className="mx-auto w-full max-w-md px-6 py-16">
+      <main className={pageFrame("narrow")}>
         <NotConfigured />
       </main>
     );
@@ -44,8 +44,8 @@ async function Invite({ params, searchParams }: Props) {
   const next = `/invite/${token}`;
   if (!supabase || !user) {
     return (
-      <main className="mx-auto flex w-full max-w-md flex-col gap-4 px-6 py-16">
-        <h1 className={pageTitleClass}>Project invite</h1>
+      <main className={pageFrame("narrow")}>
+        <PageHeader title="Project invitation" />
         <p className="text-sm leading-6">
           Log in or register with the email address this invite was sent to. The invite is
           accepted by the invited account after it agrees to the current Terms and Privacy Policy.
@@ -71,7 +71,7 @@ async function Invite({ params, searchParams }: Props) {
   const invite=preview.error?null:decodeInvitationLinkState(preview.data);
   if(invite?.requiresConfirmation){
     const creditOptions=await loadInviteCreditOptions(supabase);
-    return <main className="mx-auto grid w-full max-w-md content-start gap-4 px-6 py-8 sm:py-16">
+    return <main className={pageFrame("narrow")}>
       <PageHeader title="Project invitation" back={{href:"/projects",label:"Back to projects"}}/>
       <section className="grid min-w-0 gap-2 rounded-2xl bg-md-surface-container p-4">
         <h2 className="text-lg font-semibold wrap-anywhere" dir="auto">{invite.projectTitle}</h2>
@@ -101,8 +101,8 @@ async function Invite({ params, searchParams }: Props) {
 
   await supabase.rpc("accept_my_invites");
   return (
-    <main className="mx-auto flex w-full max-w-md flex-col gap-4 px-6 py-16">
-      <PageHeader title="Invite" back={{href:"/projects",label:"Back to projects"}}/>
+    <main className={pageFrame("narrow")}>
+      <PageHeader title="Project invitation" back={{href:"/projects",label:"Back to projects"}}/>
       <StatusNotice tone="error">{query.switch==="failed"?"Couldn’t switch accounts. Try again.":"This invite could not be accepted. Check that you’re signed in with the invited email, or ask the project owner for a fresh link."}</StatusNotice>
       {inviteAccountSwitchPath(next)&&<InviteSwitchAccountForm next={next}/>}
     </main>

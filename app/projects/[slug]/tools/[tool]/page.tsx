@@ -1,3 +1,5 @@
+import { EmptyState } from "@/app/components/empty-state";
+import { pageFrame } from "@/app/components/page-frame";
 import { PageHeader } from "@/app/components/page-header";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
@@ -37,7 +39,7 @@ async function Tool({ params, searchParams }: Props) {
   if (!tool) notFound();
   const { canEdit } = await requireProjectTools(slug);
   if (tool.key === "history" && !canEdit) notFound();
-  return <main className="mx-auto grid w-full min-w-0 max-w-3xl grid-cols-[minmax(0,1fr)] content-start gap-4 px-4 py-5 sm:px-6">
+  return <main className={pageFrame()}>
     <PageHeader title={tool.name} back={{href:`/projects/${encodeURIComponent(slug)}/tools`,label:"Back to project tools"}}/>
     <ToolBody slug={slug} tool={tool.key} search={await searchParams} />
   </main>;
@@ -64,7 +66,7 @@ async function ToolBody({ slug, tool, search }: { slug: string; tool: string; se
   if (access.kind !== "ok") notFound();
   const books: PickerBook[] = access.books.map(book => ({ slug: book.slug, title: displayExportBook(book, account.readerNaming), chapters: book.chapterCount }));
   const asked = access.books.find(book => book.slug === search.book), book = asked ?? access.books.find(item => access.legacyIds.includes(item.id)) ?? access.books[0];
-  if (!book) return <p className="text-sm text-fg-secondary">No books are available yet.</p>;
+  if (!book) return <EmptyState>No books are available yet.</EmptyState>;
   if (tool === "approvals") {
     const [reviews, chapters, names] = await Promise.all([
       listChapterReviews(supabase, project.id), supabase.from("chapters").select("id,number").eq("book_id", book.id).order("number"), supabase.rpc("studio_member_names", { p_project: project.id }),

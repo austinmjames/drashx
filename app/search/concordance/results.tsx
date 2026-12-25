@@ -1,7 +1,8 @@
 "use client";
+import { PageHeader } from "@/app/components/page-header";
+import { pageFrame } from "@/app/components/page-frame";
 
 import { SearchField } from "@/app/components/search-field";
-import { pageTitleClass } from "@/app/components/page-header";
 import {useEffect,useState,useTransition} from "react";
 import Link from "next/link";
 import {useRouter} from "next/navigation";
@@ -46,8 +47,8 @@ export function ConcordanceSearch({initialId,naming}:{initialId:string|null;nami
   if(id===initialId){setTrail([0]);setAttempt(n=>n+1);}else startNavigation(()=>router.push(href));
  }
  const result=current?.result;
- return <main className="mx-auto flex w-full max-w-4xl min-w-0 flex-1 flex-col gap-3 px-4 py-4 sm:px-6 sm:py-5">
-  <header className="grid gap-1"><h1 className={pageTitleClass}>Strong’s concordance</h1></header>
+ return <main className={pageFrame()}>
+  <PageHeader title="Strong’s concordance" back={{href:"/research/resources",label:"Back to Resources"}}/>
   <form onSubmit={submit} className="min-w-0" role="search" aria-label="Strong’s concordance">
    <SearchField name="strongId" label="Strong’s number, such as H7225 or G2424" placeholder="H7225 or G2424" value={query} maxLength={64} aria-invalid={error||undefined} onChange={e=>{setQuery(e.target.value);setError(false);}} pending={navigating||!!initialId&&!current}/>
   </form>
@@ -79,6 +80,6 @@ export function ConcordanceSearch({initialId,naming}:{initialId:string|null;nami
     </nav>
    </section>
   </>}
-  <p className="text-xs text-fg-secondary">Recorded forms and glosses use the existing attributed Open Scriptures, MorphGNT and Dodson datasets. No definition is inferred from the number alone. <Link href="/legal/attributions" className="text-md-primary underline">Attributions</Link></p>
+  <p className="text-xs text-fg-secondary">Forms and glosses come from Open Scriptures, MorphGNT and Dodson. <Link href="/legal/attributions" className="text-md-primary underline">Attributions</Link></p>
  </main>;
 }

@@ -1,3 +1,4 @@
+import { pageFrame } from "@/app/components/page-frame";
 import { SearchField } from "@/app/components/search-field";
 import type { Metadata } from "next";
 import Form from "next/form";
@@ -13,7 +14,7 @@ export const metadata: Metadata = { title: "Topics · DrashX", robots: { index: 
 type Props = { searchParams: Promise<{ q?: string | string[] }> };
 
 export default function Page({ searchParams }: Props) {
-  return <main className="mx-auto grid w-full min-w-0 max-w-3xl grid-cols-[minmax(0,1fr)] content-start gap-4 px-4 py-5 sm:px-6">
+  return <main className={pageFrame()}>
     <PageHeader title="Topics" back={{ href: "/research/resources", label: "Back to Resources" }} />
     <Suspense fallback={<div aria-busy="true" className="grid gap-3"><Skeleton className="h-11 w-full" /><Skeleton className="h-64 w-full" /></div>}><Topics searchParams={searchParams} /></Suspense>
     <TopicSource />

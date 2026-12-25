@@ -22,7 +22,7 @@ const apiPort=Number(process.env.DRASHX_TEST_API_PORT??"4567"), port=process.env
 api.listen(apiPort,"127.0.0.1");await once(api,"listening");
 const app=spawn(process.execPath,["node_modules/next/dist/bin/next","start","-H","127.0.0.1","-p",port],{env:{...process.env,NEXT_TELEMETRY_DISABLED:"1",DRASHX_PUBLIC_METRICS_ENABLED:"0",NEXT_PUBLIC_SUPABASE_URL:"http://127.0.0.1:"+apiPort,NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:"fixture"},stdio:["ignore","inherit","inherit"]});
 const cases=[
- ["/help/user-guide","User Guide"],["/help/keyboard-shortcuts","Keyboard Shortcut Guide"],["/changelog","What’s new in DrashX"],
+ ["/help/user-guide","User Guide"],["/help/keyboard-shortcuts","Keyboard shortcuts"],["/changelog","What’s new in DrashX"],
  ["/legal/privacy","Privacy Policy"],["/legal/terms","Terms of Service"],["/legal/acceptable-use","Acceptable Use"],["/legal/attributions","Attributions"]
 ];
 let browser;

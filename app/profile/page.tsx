@@ -1,3 +1,4 @@
+import { pageFrame } from "@/app/components/page-frame";
 import { IconAction } from "@/app/components/icon-action";
 import { PageHeader } from "@/app/components/page-header";
 import {infoPillClass} from "@/app/components/neutral-pill";
@@ -104,7 +105,7 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
   const manageLinks=linkAvailable.data===true||Array.isArray(ownLinks.data)&&ownLinks.data.length>0;
   const manageWorks=workAvailable.data===true||Array.isArray(ownPublications.data)&&ownPublications.data.length>0||!totalsResult.error&&decodeContributionTotals(totalsResult.data);
   const initialPanel = ["image","language"].includes(query.error??"")?"details":["website","bookstore"].includes(query.error??"")?"websites":["tradition","projects"].includes(query.error??"")?"visibility":query.error==="privacy"?"privacy":"identity";
-  return <main className="mx-auto grid w-full max-w-6xl min-w-0 flex-1 content-start gap-3 px-3 py-4 sm:px-6 sm:py-6">
+  return <main className={pageFrame("wide")}>
     <PageHeader title="Profile" back={{href:"/profile/view",label:"Back to Profile"}}
       status={snapshot&&<span className={infoPillClass}>{published?<Globe aria-hidden="true" className="size-3.5"/>:<LockKeyhole aria-hidden="true" className="size-3.5"/>}{published?"Public":"Private"}</span>}
       actions={snapshot&&publicHref&&<Link className={actionButtonClass("quiet",true)} href={publicHref} prefetch={false} aria-label="View public profile" title="View public profile"><Eye className="size-5" aria-hidden="true"/></Link>}/>
@@ -208,7 +209,7 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
 }
 
 export default function Page(props:Parameters<typeof ProfileDraftPage>[0]) {
-  return <Suspense fallback={<main aria-busy="true" className="mx-auto grid w-full max-w-6xl min-w-0 content-start gap-3 px-3 py-4 sm:px-6 sm:py-6">
+  return <Suspense fallback={<main aria-busy="true" className={pageFrame("wide")}>
       <div className="grid gap-2 border-b border-border-subtle pb-2"><Skeleton className="h-11 w-36"/><Skeleton className="h-5 w-full max-w-sm"/></div>
       <div className="grid min-w-0 gap-5 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]"><div className="grid min-w-0 content-start gap-3"><div className="grid gap-3 rounded-2xl bg-md-surface-container p-3"><Skeleton className="h-5 w-28"/><div className="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-3 sm:grid-cols-[6.5rem_minmax(0,1fr)]"><Skeleton className="aspect-square w-full rounded-full"/><div className="grid gap-2"><Skeleton className="h-11 w-full"/><Skeleton className="h-11 w-full"/><Skeleton className="h-20 w-full"/></div></div><Skeleton className="h-12 w-full"/></div><div className="grid gap-1 rounded-xl bg-md-surface-container p-1">{Array.from({length:5},(_,i)=><Skeleton key={i} className="h-11 w-full rounded-lg"/>)}</div><Skeleton className="h-11 w-32 rounded-full"/></div><Skeleton className="hidden h-52 w-full lg:block"/></div>
     </main>}><ProfileDraftPage {...props}/></Suspense>;

@@ -1,4 +1,5 @@
-import { pageTitleClass } from "@/app/components/page-header";
+import { PageHeader } from "@/app/components/page-header";
+import { pageFrame } from "@/app/components/page-frame";
 import type { Metadata } from "next";
 import { UserPlus } from "lucide-react";
 import { LegalFormError } from "@/app/components/legal-form-error";
@@ -20,7 +21,7 @@ export default function LoginPage({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   return (
-    <Suspense fallback={<main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-6 px-4 py-8 sm:px-6 sm:py-16" aria-busy="true"><Skeleton className="h-9 w-28" /><Skeleton className="h-16 w-full" /><Skeleton className="h-16 w-full" /><Skeleton className="h-11 w-full" /></main>}>
+    <Suspense fallback={<main className={pageFrame("narrow")} aria-busy="true"><Skeleton className="h-11 w-28" /><Skeleton className="h-16 w-full" /><Skeleton className="h-16 w-full" /><Skeleton className="h-11 w-full" /></main>}>
       <LoginForm searchParams={searchParams} />
     </Suspense>
   );
@@ -38,8 +39,8 @@ async function LoginForm({
   const providers=await availableSocialProviders();
 
   return (
-    <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-6 px-4 py-8 sm:px-6 sm:py-16">
-      <h1 className={pageTitleClass}>Log in</h1>
+    <main className={pageFrame("narrow")}>
+      <PageHeader title="Log in" />
       {!supabaseEnv().configured ? <NotConfigured /> : null}
       {notice === "confirm" ? (
         <p role="status" className="text-sm leading-6 text-fg-secondary">

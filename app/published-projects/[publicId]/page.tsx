@@ -1,3 +1,4 @@
+import { pageFrame } from "@/app/components/page-frame";
 import {PublicResearchList} from "@/app/components/public-research-list";
 import {PublishedProjectScope} from "@/app/components/project-public-scope";
 import {ProjectCommunity,PublicProjectFollow} from "@/app/components/project-community";
@@ -24,7 +25,7 @@ export async function generateMetadata({params}:Props):Promise<Metadata>{
 async function PublicProject({params}:Props){
  const {publicId}=await params,project=await readPublishedProjectIdentity(publicId);
  if(!project)return <main className="mx-auto grid w-full max-w-3xl place-content-center justify-items-center gap-3 px-4 py-12 text-center"><LockKeyhole className="size-8 text-fg-secondary" aria-hidden="true"/><h1 className="text-lg font-medium">This project is private.</h1></main>;
- return <main className="mx-auto grid w-full max-w-6xl min-w-0 content-start gap-3 px-4 py-4 sm:gap-4 sm:px-6 sm:py-6">
+ return <main className={pageFrame("wide")}>
   <header className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 gap-y-2 sm:gap-x-3" aria-label="Public project header">
    <div className="flex min-w-0 items-center gap-2 sm:gap-3"><ProjectBadge slug={project.title} badge={project.badge} size="header"/><h1 dir="auto" className="min-w-0 text-xl font-semibold wrap-anywhere sm:text-2xl">{project.title}</h1></div>
    <div className="max-w-40 justify-self-end sm:max-w-56"><PublicProjectFollow publicId={project.publicId}/></div>
@@ -48,4 +49,4 @@ async function PublicProject({params}:Props){
   </div></div>
  </main>;
 }
-export default function Page(props:Props){return <Suspense fallback={<main aria-busy="true" className="mx-auto w-full max-w-3xl p-4"><Skeleton className="h-48 w-full"/></main>}><PublicProject {...props}/></Suspense>;}
+export default function Page(props:Props){return <Suspense fallback={<main aria-busy="true" className={pageFrame()}><Skeleton className="h-48 w-full"/></main>}><PublicProject {...props}/></Suspense>;}

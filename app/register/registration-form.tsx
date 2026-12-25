@@ -89,13 +89,12 @@ export function RegistrationForm({ next, configured, initial, revision, referral
     <FormLock pending={pending || navigating}>
     <div className="flex flex-col gap-1 text-sm">
       <label htmlFor="registration-account-name" className="font-medium">Private account name</label>
-      <input id="registration-account-name" name="full_name" autoComplete="name" required maxLength={80} className={accountControlClass} aria-describedby="registration-account-help"/>
-      <span id="registration-account-help" className="text-xs text-fg-secondary">Your account name is private.</span>
+      <input id="registration-account-name" name="full_name" autoComplete="name" required maxLength={80} className={accountControlClass}/>
     </div>
     <div className="flex flex-col gap-1 text-sm">
       <label htmlFor="registration-collaboration-name" className="font-medium">Collaboration display name</label>
       <input id="registration-collaboration-name" name="collaboration_name" autoComplete="nickname" required maxLength={80} className={accountControlClass} aria-describedby="registration-display-help"/>
-      <span id="registration-display-help" className="text-xs text-fg-secondary">Shown to your current project collaborators. Edit it in Profile. It does not publish your profile.</span>
+      <span id="registration-display-help" className="text-xs text-fg-secondary">Shown to people in your projects.</span>
     </div>
     {avatarEnabled&&<RegistrationAvatar disabled={pending||navigating}/>}
     <label className="flex flex-col gap-1 text-sm font-medium">
