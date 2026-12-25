@@ -1,10 +1,10 @@
 // Reads a Word .docx manuscript into project articles (#167). Runs in the browser and in Node, so
 // the file never leaves the person's device: only the articles they choose are saved.
 // Text is kept exactly as stored, in logical order. Nothing in the file is run or fetched.
-import { XMLParser, XMLValidator } from "fast-xml-parser";
 import { inspectIntroDocument, type IntroNode } from "./chapter-intro-document";
 import { serializeFootnoteDocument } from "./footnote-format";
 import { footnoteBodyLimit, footnoteLimit, footnoteNode } from "./manuscript-footnotes";
+import { all, child, parseXml, type Element } from "./xml-elements";
 
 export const WORD_FILE_BYTES = 20_000_000;
 const PART_BYTES = 40_000_000, ENTRY_LIMIT = 10_000;
@@ -58,33 +58,6 @@ async function partBytes(bytes: Uint8Array, entry: Entry): Promise<Uint8Array> {
 }
 
 /* ---- XML ---- */
-type Element = { name: string; attrs: Record<string, string>; children: Element[]; text: string };
-const parser = new XMLParser({ preserveOrder: true, ignoreAttributes: false, attributeNamePrefix: "", parseTagValue: false, parseAttributeValue: false, trimValues: false, processEntities: false, ignoreDeclaration: true, ignorePiTags: true });
-const named: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'" };
-const decode = (text: string) => text.replace(/&(?:#x([\da-f]{1,6})|#(\d{1,7})|(amp|lt|gt|quot|apos));/giu, (whole, hex, decimal, word) => {
-  if (word) return named[word.toLowerCase()];
-  const code = hex ? parseInt(hex, 16) : Number(decimal);
-  return code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : whole;
-});
-function toElements(nodes: unknown[]): Element[] {
-  return nodes.map(node => {
-    const record = node as Record<string, unknown>, name = Object.keys(record).find(key => key !== ":@") ?? "";
-    if (name === "#text") return { name, attrs: {}, children: [], text: decode(String(record[name])) };
-    const attrs = Object.fromEntries(Object.entries((record[":@"] ?? {}) as Record<string, string>).map(([key, value]) => [key, decode(String(value))]));
-    return { name, attrs, children: toElements(record[name] as unknown[]), text: "" };
-  });
-}
-function parseXml(bytes: Uint8Array): Element {
-  const utf16 = bytes[0] === 0xff && bytes[1] === 0xfe ? "utf-16le" : bytes[0] === 0xfe && bytes[1] === 0xff ? "utf-16be" : "utf-8";
-  const text = new TextDecoder(utf16).decode(bytes);
-  // Word never writes a document type, and one can define endless text.
-  if (/<!(?:DOCTYPE|ENTITY)/iu.test(text) || XMLValidator.validate(text) !== true) throw new Unreadable();
-  const root = toElements(parser.parse(text) as unknown[]).find(element => element.name !== "#text");
-  if (!root) throw new Unreadable();
-  return root;
-}
-const child = (element: Element | undefined, name: string) => element?.children.find(item => item.name === name);
-const all = (element: Element | undefined, name: string) => element?.children.filter(item => item.name === name) ?? [];
 const val = (element: Element | undefined) => element?.attrs["w:val"];
 /** Word's on/off properties: present means on, unless the value says otherwise. Absent is undefined. */
 const on = (element: Element | undefined) => element ? !["0", "false", "off", "none"].includes(val(element) ?? "1") : undefined;

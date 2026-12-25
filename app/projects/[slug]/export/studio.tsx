@@ -71,6 +71,9 @@ function ExportSection({label, icon: Icon, detail, open, onToggle, children}:{
 export type ExportTools = { project:number; layouts:ProjectDocument<LayoutTemplate>|null; editions:RecordedEdition[]|null; canRecord:boolean };
 type Preview = { url?: string; filename?: string; count: number; warning?: string; notices: string[]; warnings: string[]; settings: string };
 
+const fileFormats = { docx: "Word", epub: "EPUB", usfm: "USFM", usx: "USX" } as const;
+type FileFormat = keyof typeof fileFormats;
+const printsCredits = (format: FileFormat) => format === "docx" || format === "epub";
 export function ExportStudio({options, books, projectNumbering, taxonomy, coverage, readerNaming, canEdit, endpoint, articlePicker,creditCatalog,researchPicker=[],isOwner=true,tools=null}: {
   options:ExportOptions; books:(ExportBook & {slug:string})[]; projectNumbering:VerseNumbering;
   taxonomy:BookChoiceNode[]; coverage:ExportBookCoverage|null; readerNaming:ReaderNaming; canEdit:boolean; endpoint:string; articlePicker?:{rows:ExportArticle[];referencesComplete:boolean}|null;creditCatalog?:CreditCatalog|null;researchPicker?:{key:string;title:string;kind:"map"|"timeline"}[];isOwner?:boolean;tools?:ExportTools|null;
@@ -88,7 +91,7 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
   const printCreditsReady=validCredits&&!pendingCredit&&!creditCatalog?.unavailable;
   const canManageCredits=!(creditCatalog?.enabled||credits.some(c=>c.contributorId))||isOwner;
   const [preview,setPreview] = useState<Preview>();
-  const [pending,setPending] = useState<"save"|"preview"|"docx"|"epub">();
+  const [pending,setPending] = useState<"save"|"preview"|FileFormat>();
   const [message,setMessage] = useState("");
   const previewHeading = useRef<HTMLHeadingElement>(null);
   const urlRef = useRef<string|undefined>(undefined);
@@ -113,9 +116,9 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
     setValues(before => ({...before,[key]:value}));
     setMessage("");
   };
-  // Word and EPUB use the same authorized content; the response is a file, not a preview.
-  async function download(format: "docx"|"epub") {
-    if (!validContent || !validRange || !printCreditsReady || requestRef.current) return;
+  // USFM and USX hold the translation only. Word and EPUB use the same authorized content; the response is a file, not a preview.
+  async function download(format: FileFormat) {
+    if (!validContent || !validRange || printsCredits(format) && !printCreditsReady || requestRef.current) return;
     const controller = new AbortController();
     requestRef.current = controller;
     setPending(format); setMessage("");
@@ -125,10 +128,10 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
       const url = URL.createObjectURL(await response.blob());
       const link = document.createElement("a");
       link.href = url;
-      link.download = /filename="([a-z0-9-]+\.(?:docx|epub))"/i.exec(response.headers.get("Content-Disposition") ?? "")?.[1] ?? `drashx.${format}`;
+      link.download = /filename="([a-z0-9-]+\.(?:docx|epub|usfm|usx|zip))"/i.exec(response.headers.get("Content-Disposition") ?? "")?.[1] ?? `drashx.${format}`;
       link.click();
       setTimeout(()=>URL.revokeObjectURL(url),60_000);
-      showActionToast(format==="docx"?"Word file ready.":"EPUB file ready.");
+      showActionToast(`${fileFormats[format]} file ready.`);
     } catch (error) {
       if (!(error instanceof Error && error.name === "AbortError")) setMessage("The file did not finish. Try again.");
     } finally {
@@ -319,7 +322,7 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
         {canEdit && <button type="button" className={button} disabled={!!pending||!validContent||!validRange||!validCredits||creditCatalog?.unavailable} onClick={()=>void request("save")}><Save size={16} aria-hidden/>{pending==="save"?"Saving defaults…":"Save defaults"}</button>}
       </div>
       <div role="group" aria-label="Other formats" className="flex flex-wrap items-center gap-2">
-        {(["docx","epub"] as const).map(format=><button key={format} type="button" className={`${button} aria-disabled:opacity-55`} disabled={!validContent||!validRange||!printCreditsReady} aria-disabled={!!pending||undefined} aria-busy={pending===format} onClick={()=>void download(format)}><Download size={16} aria-hidden/>{pending===format?"Building file…":format==="docx"?"Download Word":"Download EPUB"}</button>)}
+        {(Object.keys(fileFormats) as FileFormat[]).map(format=><button key={format} type="button" className={`${button} aria-disabled:opacity-55`} disabled={!validContent||!validRange||printsCredits(format)&&!printCreditsReady} aria-disabled={!!pending||undefined} aria-busy={pending===format} onClick={()=>void download(format)}><Download size={16} aria-hidden/>{pending===format?"Building file…":`Download ${fileFormats[format]}`}</button>)}
       </div>
       <p role="status" aria-live="polite" aria-atomic="true" className="empty:sr-only text-sm text-fg-secondary">
         {pending === "preview" ? "Building a print preview." : previewReady ? `PDF preview ready. ${preview.count} ${preview.count === 1 ? "page" : "pages"}.` : ""}

@@ -14,6 +14,8 @@ import { withBookApparatus } from "@/lib/book-apparatus";
 import { readProjectDocument } from "@/lib/project-tools-server";
 import { composeProjectEpub } from "@/lib/epub-export";
 import { composeProjectWord } from "@/lib/word-export";
+import { ExchangeWriteError, writeScriptureExchange } from "@/lib/scripture-exchange";
+import { writeZip } from "@/lib/zip-writer";
 import { composeProjectPdf, ExportCapacityError } from "@/lib/project-export-pdf";
 
 export const maxDuration = 60;
@@ -31,7 +33,7 @@ export async function POST(request: Request, {params}: {params: Promise<{slug: s
   let body: {intent?: unknown; options?: unknown};
   try {
     body = await readSmallJson(request,96000) as typeof body;
-    if (!body || typeof body !== "object" || !["save","preview","outline","docx","epub"].includes(String(body.intent))) throw new Error();
+    if (!body || typeof body !== "object" || !["save","preview","outline","docx","epub","usfm","usx"].includes(String(body.intent))) throw new Error();
   } catch (error) {
     if (error instanceof RequestBodyTooLarge) return reply({error:"Export settings are too large."},413);
     return reply({error:"Choose valid export settings."},400);
@@ -41,6 +43,22 @@ export async function POST(request: Request, {params}: {params: Promise<{slug: s
     if (access.kind !== "ok") return reply({error:access.kind === "auth" ? "Sign in to export this project." : "Project not found."},access.kind === "auth" ? 401 : 404);
     const requested = parseExportOptions(body.options,access.books,false,access.numbering);
     if (typeof requested === "string") return reply({error:requested},400);
+    // Translation tools take the verse text and its footnotes only, one book in each file. No credits are printed in them.
+    if (body.intent === "usfm" || body.intent === "usx") {
+      const exchange = body.intent, content = {...requested, original:false, translation:true, commentary:false, annotatedOnly:false, front:false, back:false, researchArtifacts:undefined};
+      const naming = requested.bookNaming ?? (await loadAccountShell()).readerNaming;
+      const project = await loadExportData(access.supabase,access.project,access.books.map(book=>({...book,title:displayExportBook(book,naming)})),content,requested.numbering === "project" || !requested.numbering ? access.numbering : requested.numbering);
+      const books = Map.groupBy(project.chapters.filter(chapter => chapter.verses.some(verse => verse.translation.trim())), chapter => chapter.book.id);
+      if (!books.size) return reply({error:"No translation matches this range."},422);
+      const files = [...books.values()].map(chapters => writeScriptureExchange(chapters, exchange, project.title));
+      const name = slug.replace(/[^a-z0-9-]/giu,"").slice(0,120) || "drashx", one = files.length === 1;
+      const data = one ? new TextEncoder().encode(files[0].text) : new Uint8Array(writeZip(files.map(file => ({path:`${file.code}.${exchange}`,data:file.text}))));
+      if (data.byteLength > 4_250_000) return reply({error:"This file is too large for one download. Export a smaller range."},413);
+      return new Response(data,{headers:{
+        ...privateHeaders, "Content-Type":one ? exchange === "usx" ? "application/xml; charset=utf-8" : "text/plain; charset=utf-8" : "application/zip",
+        "Content-Disposition":`attachment; filename="${name}-${one ? `${files[0].code.toLowerCase()}.${exchange}` : `${exchange}.zip`}"`,
+      }});
+    }
     let options = requested;
     const catalog=await loadProjectCredits(access.supabase,access.project.id);
     if(catalog?.unavailable)return reply({error:"Contributor credits could not be checked. Try again before exporting."},503);
@@ -114,6 +132,7 @@ export async function POST(request: Request, {params}: {params: Promise<{slug: s
       "X-DrashX-Export-Warnings":encodeURIComponent(JSON.stringify(advice.warnings)),
     }});
   } catch(error) {
+    if (error instanceof ExchangeWriteError) return reply({error:error.message},422);
     if (error instanceof ExportCapacityError) return reply({error:error.message},429);
     if (error instanceof Error && /^(?:A selected research artifact|A book page reference|A selected book page|A paragraph or its footnotes|This export is more than|The preview could not)/.test(error.message)) return reply({error:error.message},422);
     return reply({error:"The export could not be built. Try a smaller range or try again later."},500);

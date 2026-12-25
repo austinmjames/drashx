@@ -72,7 +72,7 @@ const creditPreferencesFixture=process.env.DRASHX_CREDIT_PREFERENCES_FIXTURE==="
 const projectCreditInviteFixture=(singleUseFixture||pendingAccessFixture||directInviteFixture)&&process.env.DRASHX_PROJECT_CREDIT_INVITE_FIXTURE==="1";
 const invitationAuthFixture=directInviteFixture||directInviteDisabledFixture||directInviteLegacyFixture||pendingAccessFixture||pendingAccessDisabledFixture||pendingAccessLegacyFixture||singleUseFixture||singleUseDisabledFixture||singleUseLegacyFixture;
 if(referralFixture||researchExportFixture||discussionFixture||integratedProfileFixture||creditPreferencesFixture||invitationAuthFixture||projectBioFixture||profileSectionsFixture||portfolioFixture||customAvatarFixture||customAvatarGateOffFixture||sectionLanguageFixture||sectionLanguageLegacyFixture)await db.exec("alter table auth.users add column if not exists email text unique,add column if not exists email_confirmed_at timestamptz");
-if(integratedProfileFixture||creditPreferencesFixture||projectCreditInviteFixture||articleLimitFixture||articleLimitGateOffFixture||articleLimitLegacyFixture)await db.exec("alter table auth.users add column if not exists raw_app_meta_data jsonb default '{}'::jsonb");
+if(process.env.DRASHX_IMPORT_PREVIEW_FIXTURE==="1"||process.env.DRASHX_IMPORT_COMMIT_FIXTURE==="1"||integratedProfileFixture||creditPreferencesFixture||projectCreditInviteFixture||articleLimitFixture||articleLimitGateOffFixture||articleLimitLegacyFixture)await db.exec("alter table auth.users add column if not exists raw_app_meta_data jsonb default '{}'::jsonb");
 const articleMentionLegacyFixture=process.env.DRASHX_ARTICLE_MENTION_LEGACY_FIXTURE==="1";
 const articleMentionGateOffFixture=process.env.DRASHX_ARTICLE_MENTION_GATE_OFF_FIXTURE==="1";
 const blockFixture=process.env.DRASHX_BLOCK_FIXTURE==="1";
@@ -113,7 +113,7 @@ if(directInvitePackaged&&(directInviteFixture||pendingAccessFixture||pendingAcce
 if(pendingAccessPackaged&&pendingAccessFixture)await db.exec("update private.project_invitation_controls set pending_access_enabled=true");
 if(singleUsePackaged&&singleUseFixture)await db.exec("update private.project_invitation_controls set single_use_enabled=true,pending_access_enabled=true");
 if(integratedProfileFixture||projectCreditInviteFixture||creditPreferencesFixture)await db.exec("update private.publication_credit_controls set enabled=true;update private.project_credit_choice_controls set enabled=true");
-if(integratedProfileFixture||creditPreferencesFixture)await db.exec("update private.publication_credit_preferences_controls set enabled=true");
+if(importPreviewFixture||integratedProfileFixture||creditPreferencesFixture)await db.exec("update private.publication_credit_preferences_controls set enabled=true");
 if(managerFixture)await db.exec("update private.book_credit_manager_controls set enabled=true");
 if(projectBioFixture)await db.exec("update private.project_bio_controls set enabled=true");
 if(articleLimitFixture)await db.exec("update private.article_limit_controls set enabled=true");
@@ -379,6 +379,7 @@ const api=createServer(async(req,res)=>{
     if(name==="set_my_project_publication")return (await first("select public.set_my_project_publication($1,$2,$3,$4,$5,$6::jsonb) data",[info.p_project,info.p_publish,info.p_revision,info.p_title,info.p_about,info.p_badge===null?null:JSON.stringify(info.p_badge)])).data;
     if(name==="set_my_project_publication_details")return (await first("select public.set_my_project_publication_details($1,$2,$3,$4,$5::jsonb,$6::date,$7,$8::jsonb,$9) data",[info.p_project,info.p_revision,info.p_title,info.p_about,info.p_badge===null?null:JSON.stringify(info.p_badge),info.p_start_date,info.p_collaborator_count,info.p_progress===null?null:JSON.stringify(info.p_progress),info.p_show_public_works])).data;
     if(name==="my_project_public_page_path")return (await first("select public.my_project_public_page_path($1) data",[info.p_project])).data;
+    if(name==="project_import_pro")return (await first("select public.project_import_pro($1) data",[info.p_project]))?.data;
     if(name==="project_import_commit_available")return (await first("select public.project_import_commit_available($1,$2) data",[info.p_project,info.p_kind])).data;
     if(name==="project_import_recent_receipt")return (await first("select public.project_import_recent_receipt($1) data",[info.p_project])).data;
     if(name==="project_import_receipt")return (await first("select public.project_import_receipt($1,$2,$3,$4,$5) data",[info.p_project,info.p_request,info.p_hash,info.p_kind,info.p_numbering])).data;
@@ -1833,6 +1834,7 @@ try{
 
  }else if(importPreviewFixture){
   await q("update private.project_import_controls set preview_enabled=true,commit_enabled=$1",[importCommitFixture]);
+  await q("update auth.users set raw_app_meta_data='{\"drashx_author_pro_until\":\"2999-01-01T00:00:00Z\"}'");
   const verse2=await first("insert into public.verses(chapter_id,number,osis_id,original_text) values($1,2,'Gen.1.2','והארץ') returning id",[chapter.id]);
   await q("insert into public.verse_translations(verse_id,translation_id,body) values($1,$2,'Original fixture translation')",[verse2.id,translation.id]);
   await q("insert into public.project_verse_translations(project_id,verse_id,body,base_translation_id,updated_by,is_edited) values($1,$2,'Protected existing translation',$3,$4,true)",[project.id,verse.id,translation.id,recipient]);
@@ -1865,7 +1867,7 @@ try{
      await p.getByRole("button",{name:"Undo import",exact:true}).click();await p.getByText("Undid 1 row.",{exact:true}).waitFor();assert.equal(await first("select id from public.commentaries where project_id=$1 and verse_id=$2",[project.id,verse2.id]),undefined);
    }
    await p.getByRole("button",{name:"Translation",exact:true}).click();
-   await p.getByLabel("CSV file",{exact:true}).setInputFiles(csv(translationHeader+"\nGen,1,1,Do not replace,en,protected\nGen,1,2,New translation,en,new"));
+   await p.getByLabel("CSV, USFM or USX file",{exact:true}).setInputFiles(csv(translationHeader+"\nGen,1,1,Do not replace,en,protected\nGen,1,2,New translation,en,new"));
    await p.getByRole("button",{name:"Review file"}).click();await p.getByText("Protected translation — skip",{exact:true}).waitFor();await p.getByText("Ready for a new edit",{exact:true}).waitFor();
    if(importCommitFixture){
      await p.getByRole("button",{name:"Import 1 ready row",exact:true}).click();await p.getByRole("button",{name:"Confirm import",exact:true}).click();await p.getByText("Imported 1 row.",{exact:true}).waitFor();
@@ -1873,7 +1875,7 @@ try{
      await p.getByRole("button",{name:"Undo import",exact:true}).click();await p.getByText("Undid 1 row.",{exact:true}).waitFor();
      assert.equal(await first("select body from public.project_verse_translations where project_id=$1 and verse_id=$2",[project.id,verse2.id]),undefined);
    }
-   await p.getByLabel("CSV file",{exact:true}).setInputFiles(csv(translationHeader+"\nGen,1,999,Missing verse,en,bad"));
+   await p.getByLabel("CSV, USFM or USX file",{exact:true}).setInputFiles(csv(translationHeader+"\nGen,1,999,Missing verse,en,bad"));
    await p.getByRole("button",{name:"Review file"}).click();await p.getByText("Line 2 · Needs correction",{exact:true}).waitFor();const download=p.waitForEvent("download");await p.getByRole("button",{name:"Error report"}).click();assert.equal((await download).suggestedFilename(),"drashx-import-errors.csv");
    assert.equal(Number((await first("select count(*) n from public.commentaries where project_id=$1",[project.id])).n),Number(before));assert.equal((await first("select body from public.project_verse_translations where project_id=$1 and verse_id=$2",[project.id,verse.id])).body,"Protected existing translation");
    await c.close();console.log(width,scheme,importCommitFixture?"project import atomic append/create, protected rows, Undo, literal HTML and errors PASS":"project import upload/read-only review, duplicates, protected existing text, literal HTML, errors/download PASS");

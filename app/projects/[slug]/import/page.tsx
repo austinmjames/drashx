@@ -8,6 +8,7 @@ import { readProjectVerseNumbering } from "@/lib/project-verse-numbering";
 import { ProjectLoading } from "@/app/components/project-loading";
 import type {ImportReceipt} from "@/lib/project-import-review";
 import type {ProjectImportKind} from "@/lib/project-import-csv";
+import { loadImportPro } from "@/lib/project-import-pro";
 import { ImportReviewClient } from "./import-review-client";
 export default function ImportPage({params}:{params:Promise<{slug:string}>}){
  return <Suspense fallback={<ProjectLoading view="detail"/>}><Content params={params}/></Suspense>;
@@ -20,8 +21,8 @@ async function Content({params}:{params:Promise<{slug:string}>}){
  const {membership}=await loadProjectMembership(supabase,project.id,user.id);if(!membership)notFound();
  const access=projectAccessFor(membership),allowed:ProjectImportKind[]=[];
  if(access.allows("add_commentary"))allowed.push("commentary");if(access.allows("edit_translation"))allowed.push("translation");if(!allowed.length)notFound();
- const [numbering,capability]=await Promise.all([readProjectVerseNumbering(supabase,project.id),supabase.rpc("project_import_preview_available",{p_project:project.id})]);if(capability.error||capability.data!==true)notFound();
+ const [numbering,pro,capability]=await Promise.all([readProjectVerseNumbering(supabase,project.id),loadImportPro(supabase,project.id),supabase.rpc("project_import_preview_available",{p_project:project.id})]);if(capability.error||capability.data!==true)notFound();
  const recent=process.env.DRASHX_PROJECT_IMPORT_COMMIT_ENABLED==="1"?await supabase.rpc("project_import_recent_receipt",{p_project:project.id}):null;
  const initialReceipt=recent&&!recent.error&&recent.data&&typeof recent.data.batchId==="string"&&Number.isSafeInteger(recent.data.count)&&recent.data.count>0&&typeof recent.data.undone==="boolean"&&typeof recent.data.undoAvailable==="boolean"?recent.data as ImportReceipt:null;
- return <main className="mx-auto grid w-full max-w-3xl min-w-0 gap-4 px-4 py-6 sm:px-6"><PageHeader title="Import preview" back={{href:`/projects/${encodeURIComponent(slug)}?tab=settings`,label:"Back to project settings"}}/><ImportReviewClient slug={slug} projectTitle={project.title} allowed={allowed} defaultNumbering={numbering.value} initialReceipt={initialReceipt}/></main>;
+ return <main className="mx-auto grid w-full max-w-3xl min-w-0 gap-4 px-4 py-6 sm:px-6"><PageHeader title="Import preview" back={{href:`/projects/${encodeURIComponent(slug)}?tab=settings`,label:"Back to project settings"}}/><ImportReviewClient pro={pro} slug={slug} projectTitle={project.title} allowed={allowed} defaultNumbering={numbering.value} initialReceipt={initialReceipt}/></main>;
 }
