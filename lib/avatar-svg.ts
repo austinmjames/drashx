@@ -29,7 +29,7 @@ const hatParts: Record<Exclude<Avatar["hat"], "none">, [Rig | "unisex", string]>
 };
 const outfitParts: Record<Avatar["outfit"], string> = {
   sweater: "knit-sweater", striped: "striped-sweater", vest: "sweater-vest", turtleneck: "turtleneck", hoodie: "hoodie", cardigan: "cardigan", "shirt-and-tie": "white-shirt-tie", blazer: "blazer-open-shirt", suit: "suit-jacket", denim: "denim-jacket", "utility-jacket": "utility-jacket",
-  "zip-jacket": "zip-collar-jacket", "winter-coat": "winter-coat", plain: "modest-top", thobe: "thobe", clerical: "clerical-shirt", tallit: "shirt-with-tallit",
+  "zip-jacket": "zip-collar-jacket", "winter-coat": "winter-coat", plain: "modest-top", thobe: "thobe", clerical: "clerical-shirt", tallit: "shirt-with-tallit", "open-jacket": "open-jacket",
 };
 const beardParts: Record<Exclude<Avatar["beard"], "none">, string> = { shadow: "stubble", goatee: "goatee", "chin-strap": "chin-strap", trimmed: "trimmed-beard", gruff: "gruff", boxed: "boxed-beard", full: "full-beard", bushy: "lumberjack-beard", long: "scholar-long-beard" };
 const mouthParts: Record<Avatar["mouth"], string> = { smile: "smile", gentle: "gentle", grin: "grin", calm: "calm", "big-laugh": "big-laugh", surprised: "surprised", straight: "straight-face", smirk: "cigar-smirk", kiss: "kissy-lips", "full-lips": "full-lips" };
@@ -109,9 +109,9 @@ export function avatarSvg(avatar: Avatar, view: AvatarView = "all"): string {
   defs = paint(defs, "hwAccentGrad", [lighter(hatSecond, .12), hatSecond, darker(hatSecond, .18)]);
 
   // The neck goes behind the clothes and shows again inside the neckline, under the collar.
-  const neck = part(`neck--${rig}`), drawnOutfit = avatar.outfit === "tallit" ? fit("male", "outfit--male--shirt-with-tallit") : own("outfit", outfitParts[avatar.outfit]);
+  const neck = part(`neck--${rig}`), oneDrawing = ["tallit", "open-jacket"].includes(avatar.outfit), drawnOutfit = oneDrawing ? fit("male", `outfit--male--${outfitParts[avatar.outfit]}`) : own("outfit", outfitParts[avatar.outfit]);
   // A bow tie takes the place of a necktie.
-  const outfitLayer = (extra === "bow-tie" ? drawnOutfit.replace(/<path data-tie=""[^>]*>/gu, "") : drawnOutfit).replace(/<path data-neckline="" d="([^"]*)" fill="none"\/>/u, (_, opening: string) => `<clipPath id="neckline"><path d="${opening}"/></clipPath><g clip-path="url(#neckline)">${avatar.outfit === "tallit" ? part("neck--male") : neck}</g>`);
+  const outfitLayer = (extra === "bow-tie" ? drawnOutfit.replace(/<path data-tie=""[^>]*>/gu, "") : extra.endsWith("name-tag") ? drawnOutfit.replace(/<g data-pocket="">.*?<\/g>/gsu, "") : drawnOutfit).replace(/<path data-neckline="" d="([^"]*)" fill="none"\/>/u, (_, opening: string) => `<clipPath id="neckline"><path d="${opening}"/></clipPath><g clip-path="url(#neckline)">${oneDrawing ? part("neck--male") : neck}</g>`);
   const body = [
     behind && prop, hairLayer("back"), layer("back", "hat"), neck, outfitLayer,
     avatar.necklace !== "none" && own("necklace", necklaceParts[avatar.necklace]), worn && prop,
@@ -121,7 +121,8 @@ export function avatarSvg(avatar: Avatar, view: AvatarView = "all"): string {
     avatar.mustache !== "none" && fit("male", `mustache--male--${avatar.mustache}`), hairLayer("front"),
     avatar.sidelocks !== "none" && !covered && fit("male", `peyot--male--peyot-${avatar.sidelocks}`),
     avatar.ears !== "none" && !earless && own(["earbuds", "headphones"].includes(avatar.ears) ? "audio" : "earrings", avatar.ears),
-    avatar.glasses !== "none" && own("glasses", glassesParts[avatar.glasses]), hatRig && (bare ? `<g transform="translate(0 9)">${layer("front", "hat")}</g>` : layer("front", "hat")), !behind && !worn && prop,
+    // The arms go behind the ears, so they end where the head does.
+    avatar.glasses !== "none" && `<g clip-path="url(#headClip${male ? "Male" : "Female"})">${own("glasses", glassesParts[avatar.glasses])}</g>`, hatRig && (bare ? `<g transform="translate(0 9)">${layer("front", "hat")}</g>` : layer("front", "hat")), !behind && !worn && prop,
   ].filter(Boolean).join("").replaceAll("var(--brow-color, #2b1f1a)", darker(mix(hair, "#4a3a34", brightness(hair) > .6 ? .45 : 0), .3))
     .replaceAll("var(--lip, #d96b75)", lip).replaceAll("var(--lip-low, #c95a66)", darker(lip, .12)).replaceAll("var(--lip-line, #5f2c27)", painted ? darker(lip, .3) : "#5f2c27")
     .replaceAll("var(--frame, #23262e)", clothColors[avatar.glassesColor]).replaceAll("var(--frame-second, #23262e)", clothColors[avatar.glassesSecond]);

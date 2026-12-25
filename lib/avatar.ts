@@ -31,7 +31,7 @@ export const avatarOptions = {
   hat: ["none", "kippah", "knit-kippah", "kufi", "knit-kufi", "turban", "tichel", "long-tichel", "hijab", "veil", "fedora", "flat-cap", "beanie", "cap", "cap-backwards", "cap-sideways", "crown", "tiara"],
   hatColor: colors,
   hatSecond: colors,
-  outfit: ["sweater", "striped", "turtleneck", "vest", "hoodie", "cardigan", "shirt-and-tie", "blazer", "suit", "denim", "utility-jacket", "zip-jacket", "winter-coat", "plain", "thobe", "clerical", "tallit"],
+  outfit: ["sweater", "striped", "turtleneck", "vest", "hoodie", "cardigan", "shirt-and-tie", "blazer", "suit", "denim", "utility-jacket", "zip-jacket", "winter-coat", "plain", "thobe", "clerical", "tallit", "open-jacket"],
   outfitColor: colors,
   outfitSecond: colors,
   necklace: ["none", "silver-star", "gold-star", "silver-cross", "gold-cross", "silver-crescent", "gold-crescent"],

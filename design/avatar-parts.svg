@@ -682,22 +682,53 @@
       <circle cx="121" cy="235" r="2.7" fill="url(#clothDarkGrad)" stroke="#ffffff" stroke-opacity="0.3" stroke-width="0.8"/>
     </g>
     <g id="outfit--male--shirt-with-tallit" display="none">
-<g filter="url(#softShadow)">
-      <!-- Crisp white dress shirt base -->
-      <path d="M35 260 C38.2 202.4 81.8 186.4 104 181 L152 181 C174.2 186.4 217.8 202.4 221 260 Z" fill="url(#clothGrad)"/>
-        <path data-neckline="" d="M106 173 L150 173 L150 180.67 L128 199 L106 180.67 Z" fill="none"/>
-      <path d="M104 179 L128 199 L94 197 Z" fill="url(#clothGrad)" stroke="#000000" stroke-opacity="0.2" stroke-width="1"/>
-      <path d="M152 179 L128 199 L162 197 Z" fill="url(#clothGrad)" stroke="#000000" stroke-opacity="0.2" stroke-width="1"/>
-      <circle cx="128" cy="209" r="1.8" fill="#000000" fill-opacity="0.25"/>
-      <circle cx="128" cy="225" r="1.8" fill="#000000" fill-opacity="0.25"/>
-      <!-- Draped ivory/white tallit shawl with navy stripes over shoulders -->
-      <path d="M100 180 C82 194 62 214 46 260 L108 260 C106 232 108 206 112 187 Z" fill="#f3efe4" stroke="#dfd8c8" stroke-width="1.2"/>
-      <path d="M156 180 C174 194 194 214 210 260 L148 260 C150 232 148 206 144 187 Z" fill="#f3efe4" stroke="#dfd8c8" stroke-width="1.2"/>
-      <!-- Traditional navy tallit stripes -->
-      <path d="M62 214 Q84 222 106 218 M58 223 Q82 231 106 227 M54 242 Q80 250 107 246" fill="none" stroke="url(#trimGrad)" stroke-width="4.2"/>
-      <path d="M194 214 Q172 222 150 218 M198 223 Q174 231 150 227 M202 242 Q176 250 149 246" fill="none" stroke="url(#trimGrad)" stroke-width="4.2"/>
-      <path d="M60 218.5 Q83 226.5 106 222.5 M196 218.5 Q173 226.5 150 222.5" fill="none" stroke="url(#trimDarkGrad)" stroke-width="1.6"/>
+      <path d="M35 260 C38.2 202.4 81.8 186.4 104 181 L152 181 C174.2 186.4 217.8 202.4 221 260 Z" fill="url(#clothGrad)" filter="url(#softShadow)"/>
+      <path data-neckline="" d="M104 172 L152 172 L152 179 L128 201 L104 179 Z" fill="none"/>
+      <circle cx="128" cy="212" r="1.7" fill="#000000" fill-opacity="0.25"/>
+      <circle cx="128" cy="228" r="1.7" fill="#000000" fill-opacity="0.25"/>
+      <circle cx="128" cy="244" r="1.7" fill="#000000" fill-opacity="0.25"/>
+      <clipPath id="shawl">
+      <path d="M105 179.4 C80 185.6 35.6 200.6 32.6 260 L109 260 C108.6 234 107.4 204 105 179.4 Z"/>
+      <path d="M151 179.4 C176 185.6 220.4 200.6 223.4 260 L147 260 C147.4 234 148.6 204 151 179.4 Z"/>
+      </clipPath>
+      <g filter="url(#softShadow)">
+      <path d="M105 179.4 C80 185.6 35.6 200.6 32.6 260 L109 260 C108.6 234 107.4 204 105 179.4 Z" fill="#f6f2e8"/>
+      <path d="M151 179.4 C176 185.6 220.4 200.6 223.4 260 L147 260 C147.4 234 148.6 204 151 179.4 Z" fill="#f6f2e8"/>
+      </g>
+      <g clip-path="url(#shawl)">
+      <path d="M26 208 Q70 224 112 217 M26 225.6 Q70 241.6 112 234.6" fill="none" stroke="url(#trimGrad)" stroke-width="5"/>
+      <path d="M230 208 Q186 224 144 217 M230 225.6 Q186 241.6 144 234.6" fill="none" stroke="url(#trimGrad)" stroke-width="5"/>
+      <path d="M26 216.8 Q70 232.8 112 225.8" fill="none" stroke="url(#trimGrad)" stroke-width="1.8"/>
+      <path d="M230 216.8 Q186 232.8 144 225.8" fill="none" stroke="url(#trimGrad)" stroke-width="1.8"/>
+      <path d="M92 184 C84 206 80 232 79 260 M70 194 C60 212 55 236 53 260" fill="none" stroke="#8d8061" stroke-opacity="0.28" stroke-width="1.4"/>
+      <path d="M164 184 C172 206 176 232 177 260 M186 194 C196 212 201 236 203 260" fill="none" stroke="#8d8061" stroke-opacity="0.28" stroke-width="1.4"/>
+      </g>
+      <path d="M105 179.4 C80 185.6 35.6 200.6 32.6 260 L109 260 C108.6 234 107.4 204 105 179.4 Z" fill="none" stroke="#cfc6b0" stroke-width="1"/>
+      <path d="M151 179.4 C176 185.6 220.4 200.6 223.4 260 L147 260 C147.4 234 148.6 204 151 179.4 Z" fill="none" stroke="#cfc6b0" stroke-width="1"/>
+      <path d="M105.4 179 L128 200 L117.6 211 L106 191 Z" fill="url(#clothGrad)" stroke="#000000" stroke-opacity="0.2" stroke-width="0.9" stroke-linejoin="round"/>
+      <path d="M150.6 179 L128 200 L138.4 211 L150 191 Z" fill="url(#clothGrad)" stroke="#000000" stroke-opacity="0.2" stroke-width="0.9" stroke-linejoin="round"/>
     </g>
+    <g id="outfit--male--open-jacket" display="none">
+      <path d="M35 260 C38.2 202.4 81.8 186.4 104 181 L152 181 C174.2 186.4 217.8 202.4 221 260 Z" fill="url(#trimGrad)" filter="url(#softShadow)"/>
+      <path d="M128 60 L134.6 211 L128 223.4 L121.4 211 Z" fill="url(#neckGrad)"/>
+      <path data-neckline="" d="M104 172 L152 172 L152 179 L128 223.4 L104 179 Z" fill="none"/>
+      <path d="M104 179 L128 223.4" fill="none" stroke="#000000" stroke-opacity="0.22" stroke-width="1.2" stroke-linecap="round"/>
+      <path d="M152 179 L128 223.4" fill="none" stroke="#000000" stroke-opacity="0.22" stroke-width="1.2" stroke-linecap="round"/>
+      <path d="M128 223.4 L128 260" stroke="#000000" stroke-opacity="0.16" stroke-width="1.1"/>
+      <circle cx="128" cy="233" r="1.8" fill="#000000" fill-opacity="0.32"/>
+      <circle cx="128" cy="248" r="1.8" fill="#000000" fill-opacity="0.32"/>
+      <path d="M104 178.6 L115.6 200.4 L107.6 212 L97 189 Z" fill="url(#trimGrad)" stroke="#000000" stroke-opacity="0.2" stroke-width="0.9" stroke-linejoin="round"/>
+      <path d="M152 178.6 L140.4 200.4 L148.4 212 L159 189 Z" fill="url(#trimGrad)" stroke="#000000" stroke-opacity="0.2" stroke-width="0.9" stroke-linejoin="round"/>
+      <g filter="url(#softShadow)">
+      <path d="M101 181.6 C80 187 38.2 202.4 35 260 L113 260 C109 238 104.6 206 101 181.6 Z" fill="url(#clothGrad)"/>
+      <path d="M155 181.6 C176 187 217.8 202.4 221 260 L143 260 C147 238 151.4 206 155 181.6 Z" fill="url(#clothGrad)"/>
+      </g>
+      <path d="M101 181 L83 194.6 L92 201.4 L82 208 L112.8 258 C109 236 104.4 205 101 181 Z" fill="url(#clothDarkGrad)" stroke="#000000" stroke-opacity="0.18" stroke-width="0.8" stroke-linejoin="round"/>
+      <path d="M155 181 L173 194.6 L164 201.4 L174 208 L143.2 258 C147 236 151.6 205 155 181 Z" fill="url(#clothDarkGrad)" stroke="#000000" stroke-opacity="0.18" stroke-width="0.8" stroke-linejoin="round"/>
+      <g data-pocket="">
+      <path d="M175.4 214.4 L178.6 209.6 L183 212.2 L188 209.2 L190.4 216.6 L176 219.2 Z" fill="url(#trimGrad)" stroke="#000000" stroke-opacity="0.18" stroke-width="0.7" stroke-linejoin="round"/>
+      <path d="M174.6 219.6 L191.6 216.6" stroke="#000000" stroke-opacity="0.32" stroke-width="1.3" stroke-linecap="round"/>
+      </g>
     </g>
   </g>
   <!-- Delicate necklaces (silver/gold cross) sitting above collar -->

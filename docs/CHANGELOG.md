@@ -9,7 +9,7 @@ Branch `claude/avatar-refresh`, from main. **Run migration `20261225190000_avata
 
 - "None" is a gray crossed circle everywhere in the avatar and project icon makers, and every set of colors is one row that scrolls sideways.
 - Clothes, hats and glasses have a color and a second color. Beards have their own color, and lips can be colored. Sidelocks moved to Hair and match it.
-- Avatars: blush goes further, each step larger, redder and stronger. A new mouth, Full lips. Lip color is now Lipstick, starts at None with the crossed circle, and is thinner on smiles. The name tag comes in white and in black. No migration. (#332)
+- Avatars: blush goes further, each step larger, redder and stronger. A new mouth, Full lips. Lip color is now Lipstick, starts at None with the crossed circle, and is thinner on smiles. The name tag comes in white and in black. Glasses end at the head instead of on the ear. The tallit is redrawn, and there is a new open jacket over an unbuttoned shirt. No migration. (#332)
 - Redrawn: beards (with five o’clock shadow and gruff; no beard draws a mustache, so any mustache goes with any beard), mustaches, jackets, cardigan, hoodie, tichel (and a long one), a larger kiss, earrings on the ears, bow tie, cigar and one name tag without words. A yellow glow replaces the halo. Nine more kinds of eyes, two more outfits, browline and cat-eye frames.
 - Avatars saved earlier keep every choice that still exists; the rest go back to the starting look. (#332)
 
