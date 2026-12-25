@@ -36,7 +36,7 @@ export function LoginFields({ next, initialError }: { next: string; initialError
         <input name="password" type="password" required autoComplete="current-password" aria-invalid={error === "credentials" || undefined}
           readOnly={pending} className={accountControlClass} />
       </label>
-      <button type="submit" className={`${authenticationButtonClass} disabled:cursor-wait disabled:opacity-70`} disabled={pending} aria-busy={pending || undefined}>
+      <button type="submit" className={`${authenticationButtonClass} disabled:cursor-wait`} disabled={pending} aria-busy={pending || undefined}>
         <ButtonProgress pending={pending}><LogIn aria-hidden="true" className="size-4" />Log in</ButtonProgress>
       </button>
       <span role="status" className="sr-only">{pending ? "Logging in. Please wait." : ""}</span>

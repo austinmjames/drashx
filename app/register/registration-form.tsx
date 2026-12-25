@@ -109,7 +109,7 @@ export function RegistrationForm({ next, configured, initial, revision, referral
     <LegalAgreement revision={revision} />
     </FormLock>
     <button type="submit" disabled={!configured || pending || navigating || seconds > 0} aria-busy={pending || navigating || undefined}
-      className={`${authenticationButtonClass} disabled:cursor-not-allowed disabled:opacity-70`}>
+      className={`${authenticationButtonClass} disabled:cursor-not-allowed`}>
       <ButtonProgress pending={pending || navigating}><UserPlus aria-hidden="true" className="size-4" />
       {seconds > 0 ? <>Try again in <span aria-hidden="true">{seconds}s</span><span className="sr-only">after the cooldown</span></> : "Create account"}</ButtonProgress>
     </button>

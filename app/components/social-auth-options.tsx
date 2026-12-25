@@ -11,7 +11,7 @@ import {LegalFormError} from "./legal-form-error";
 
 function ProviderButton({provider,ready}:{provider:SocialProvider;ready:boolean}){
  const {pending}=useFormStatus();
- return <button type="submit" name="provider" value={provider} disabled={!ready||pending} aria-busy={pending||undefined} className={accountSecondaryButtonClass+" w-full disabled:opacity-60"}>
+ return <button type="submit" name="provider" value={provider} disabled={!ready||pending} aria-busy={pending||undefined} className={accountSecondaryButtonClass+" w-full"}>
    <ButtonProgress pending={pending}><LogIn size={16} aria-hidden="true"/> {provider==="google"?"Continue with Google":"Continue with Facebook"}</ButtonProgress>
  </button>;
 }

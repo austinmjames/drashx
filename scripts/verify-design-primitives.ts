@@ -28,6 +28,12 @@ for(const file of readdirSync(new URL("../app",import.meta.url),{recursive:true,
   if(source.includes("showModal()"))assert(/\.focus\(|commands\.focus|autoFocus|ReaderBrowser/.test(source),`${file} chooses where its dialog starts`);
   for(const button of source.match(/<button[^\n]*aria-label="Close[^\n]*/g)??[])assert(!/^[^>]*(?:=>[^>]*)*autoFocus/.test(button),`${file} does not start on Close`);
 }
+// Disabled looks the same everywhere: shared buttons bring their own gray, any other control uses one strength.
+for(const file of readdirSync(new URL("../app",import.meta.url),{recursive:true,encoding:"utf8"}).filter(name=>/\.tsx?$/.test(name))){
+  const source=read("app/"+file);
+  assert(!/disabled:opacity-(?!50\b)/.test(source),`${file} uses the common disabled strength`);
+  assert(!/(?:ButtonClass|actionButtonClass\([^)]*\))\}?(?:\+")? (?:(?!className|min-h-1|size-1)[^"`<])*disabled:opacity-/.test(source),`${file} does not fade a shared button twice`);
+}
 const footer=read("app/components/site-footer.tsx");
 assert(!footer.includes("text-black hover:bg-md-surface-high dark:text-white"));
 assert(footer.includes("text-fg-primary hover:bg-md-surface-high"));

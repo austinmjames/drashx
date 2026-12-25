@@ -9,7 +9,7 @@ import { ModalDialog } from "@/app/components/modal-dialog";
 import { StatusNotice } from "@/app/components/status-notice";
 import { showActionToast } from "@/app/components/action-toast";
 
-const control="inline-flex size-11 shrink-0 items-center justify-center rounded-xl hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring disabled:opacity-40 disabled:cursor-wait";
+const control="inline-flex size-11 shrink-0 items-center justify-center rounded-xl hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring disabled:opacity-50 disabled:cursor-wait";
 export function ArticleActions({slug,id,canUp,canDown}:{slug:string;id:number;canUp:boolean;canDown:boolean}){
   const router=useRouter(),[pending,start]=useTransition(),[error,setError]=useState("");
   const [active,setActive]=useState<"delete"|"up"|"down"|null>(null), running=useRef(false), confirmButton=useRef<HTMLButtonElement>(null);
@@ -44,8 +44,8 @@ export function ArticleActions({slug,id,canUp,canDown}:{slug:string;id:number;ca
     <button ref={trigger} type="button" className={control+" text-status-error"} title="Delete article" aria-label="Delete article" disabled={pending} onClick={()=>{setError("");setConfirm(true);}}><Trash2 aria-hidden="true" className="size-4"/></button>
   </div>{confirm&&<ModalDialog title="Delete article?" description="This deletes the article and its private notes." onClose={()=>{if(!pending&&!running.current)close();}} busy={pending} initialFocus={cancel}
     footer={<>
-      <button ref={cancel} type="button" className={accountSecondaryButtonClass+" disabled:opacity-45"} disabled={pending} onClick={()=>close()}>Cancel</button>
-      <button ref={confirmButton} type="button" className={accountSecondaryButtonClass+" text-status-error disabled:opacity-45 disabled:cursor-wait"} disabled={pending} aria-busy={active==="delete"||undefined} onClick={()=>act("delete")}><ButtonProgress pending={active==="delete"}>Delete article</ButtonProgress></button>
+      <button ref={cancel} type="button" className={accountSecondaryButtonClass} disabled={pending} onClick={()=>close()}>Cancel</button>
+      <button ref={confirmButton} type="button" className={accountSecondaryButtonClass+" text-status-error disabled:cursor-wait"} disabled={pending} aria-busy={active==="delete"||undefined} onClick={()=>act("delete")}><ButtonProgress pending={active==="delete"}>Delete article</ButtonProgress></button>
     </>}>
     {active==="delete"&&<p role="status" className="sr-only">Deleting article…</p>}
     {error&&<StatusNotice tone="error">{error}</StatusNotice>}

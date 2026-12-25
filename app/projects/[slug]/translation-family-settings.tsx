@@ -8,7 +8,7 @@ import {useActionConfirmation} from '@/app/components/action-confirmation';
 import {reuseChoices,type TranslationFamilyEdition} from '@/lib/project-translation-families';
 import {normalizeNamedTranslation} from '@/lib/named-project-translations';
 import {linkTranslationFamily,renameTranslationFamily} from './translation-family-actions';
-const icon='inline-grid size-11 shrink-0 place-items-center rounded-full text-fg-primary hover:bg-md-secondary-container focus-visible:outline-2 focus-visible:outline-focus-ring disabled:opacity-45';
+const icon='inline-grid size-11 shrink-0 place-items-center rounded-full text-fg-primary hover:bg-md-secondary-container focus-visible:outline-2 focus-visible:outline-focus-ring disabled:opacity-50';
 export function TranslationFamilySettings({slug,items,editable}:{slug:string;items:TranslationFamilyEdition[];editable:boolean}){
  const groups=items.filter((e,i)=>e.familyId!==null&&items.findIndex(other=>other.familyId===e.familyId)===i);
  const [editing,setEditing]=useState<number|null>(null),[draft,setDraft]=useState(''),[busy,setBusy]=useState(false),[message,setMessage]=useState<{error:boolean;text:string}|null>(null),[linking,setLinking]=useState<number|null>(null),[target,setTarget]=useState('');
