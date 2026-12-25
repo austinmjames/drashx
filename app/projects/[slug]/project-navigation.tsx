@@ -67,7 +67,7 @@ export function ProjectNavigation({ projects, resumeSlug, resumeHref, storageKey
   function renderDesktopLinks() {
     const iconsOnly = wideCompact;
     const text = iconsOnly ? "sr-only" : "dx-nav-label min-w-0 truncate";
-    const tile=tileBase+(iconsOnly?" min-h-14 flex-col justify-center gap-0.5 px-1 py-1.5 text-[11px]":" min-h-11 justify-start gap-3 px-3 py-2 text-sm");
+    const tile=tileBase+(iconsOnly?" min-h-12 flex-col justify-center gap-0.5 px-1 py-1.5 text-[11px]":" min-h-12 justify-start gap-3 px-3 py-2 text-sm");
     function tooltipEvents(label: string) {
       if (!iconsOnly) return {};
       const show = ({currentTarget}: {currentTarget: HTMLElement}) => {
