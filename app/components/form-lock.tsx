@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, type ReactNode } from "react";
+import { useLayoutEffect, useRef, type ReactNode } from "react";
 import { useFormStatus } from "react-dom";
 
 /** Freezes the fields inside it from the moment a save starts until it answers, so nothing typed late is lost (#614).
@@ -18,11 +18,4 @@ export function FormLock({ pending = false, children }: { pending?: boolean; chi
     // The field is noted when it gets focus, because browsers differ on when they let go of one that was just disabled.
     onFocusCapture={event => { last.current = event.target; }}
     onBlurCapture={() => { if (!area.current?.disabled) last.current = null; }}>{children}</fieldset>;
-}
-
-/** Put this in a form to tell fields outside it, joined by `form="…"`, when it is saving. */
-export function FormPending({ onChange }: { onChange: (pending: boolean) => void }) {
-  const { pending } = useFormStatus();
-  useEffect(() => onChange(pending), [pending, onChange]);
-  return null;
 }
