@@ -20,7 +20,7 @@ function groups(avatar: Avatar): LookGroup<Avatar>[] {
     { key: "face", label: "Face", fields: [colors("skin", "Skin", value => skins[value as keyof typeof skins]), tiles("face", "Shape"), slider("age", "Age"), slider("blush", "Blush"), slider("noseSize", "Nose"), tiles("marks", "Marks")] },
     { key: "hair", label: "Hair", fields: [...(avatar.hair === "none" && avatar.sidelocks === "none" ? [] : [hairs("hairColor")]), tiles("hair", "Style"), tiles("sidelocks", "Sidelocks")] },
     { key: "eyes", label: "Eyes", fields: [tiles("eyes", "Eyes"), slider("eyeSize", "Size"), tiles("brows", "Eyebrows"), slider("browHeight", "Height")] },
-    { key: "mouth", label: "Mouth", fields: [colors("lipColor", "Lip color", value => lipColors[value as keyof typeof lipColors]), tiles("mouth", "Mouth"), slider("mouthSize", "Size")] },
+    { key: "mouth", label: "Mouth", fields: [colors("lipColor", "Lipstick", value => lipColors[value as keyof typeof lipColors]), tiles("mouth", "Mouth"), slider("mouthSize", "Size")] },
     { key: "beard", label: "Beard", fields: [...(avatar.beard === "none" && avatar.mustache === "none" ? [] : [hairs("beardColor")]), { ...tiles("beard", "Beard"), name: value => value === "shadow" ? "Five o’clock shadow" : lookName(value) }, tiles("mustache", "Mustache")] },
     { key: "hat", label: "Hat", fields: [...(["none", "crown", "tiara"].includes(avatar.hat) ? [] : [cloth("hatColor", "Color"), cloth("hatSecond", "Second color")]), tiles("hat", "Style")] },
     { key: "outfit", label: "Outfit", fields: [cloth("outfitColor", "Color"), ...(avatar.outfit === "clerical" ? [] : [cloth("outfitSecond", "Second color")]), tiles("outfit", "Style")] },

@@ -66,7 +66,7 @@ async function main() {
   assert.match(ok.headers.get("cache-control")!, /immutable/u); assert.match(ok.headers.get("content-security-policy")!, /default-src 'none'/u);
   assert.equal(await ok.text(), avatarSvg(startingAvatar));
   for (const bad of ["x.svg", "../secret", avatarCode(startingAvatar)]) assert.equal((await get(bad)).status, 404, bad);
-  assert.match(renderToStaticMarkup(<ProfileAvatar style={startingAvatar} />), /^<img src="\/avatars\/2[0-9a-z]{32}\.svg" alt=""/u);
+  assert.match(renderToStaticMarkup(<ProfileAvatar style={startingAvatar} />), /^<img src="\/avatars\/3[0-9a-z]{32}\.svg" alt=""/u);
   assert.match(renderToStaticMarkup(<ProfileAvatar style={null} fallback="R" />), /data-avatar="default".*R<\/span>/u);
   console.log(`Avatars: ${drawings} drawings, every choice distinct on both faces, addresses, shuffling and unsafe input PASS`);
 }

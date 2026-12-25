@@ -10,7 +10,7 @@ import { segmentClass, segmentTrackClass } from "./segment-class";
 import { StatusNotice } from "./status-notice";
 import { Switch } from "./switch";
 
-/** One question in the builder. Tiles draw each answer ("none" is a plain crossed circle), swatches show only its color in one row, a slider steps through them in order,
+/** One question in the builder. Tiles draw each answer ("none" is a plain crossed circle), swatches show only its color in one row (with the same crossed circle), a slider steps through them in order,
  * and a toggle switches between the first and the second. */
 export type LookField<T> = { key: string & keyof T; label: string; options: readonly string[]; swatch?: (value: string) => string; slider?: boolean; toggle?: boolean; name?: (value: string) => string; extra?: ReactNode };
 export type LookGroup<T> = { key: string; label: string; fields: LookField<T>[] };
@@ -106,7 +106,7 @@ export function LookBuilder<T extends Record<string, unknown>>({ title, note, in
               return <label key={value} title={name} data-swatch={field.swatch ? "" : undefined} className={`relative grid cursor-pointer place-items-center ${field.swatch ? "shrink-0" : ""}`}>
                 <input type="radio" name={`${id}-${field.key}`} aria-label={name} checked={chosen} onChange={() => set({ [field.key]: value } as Partial<T>)} className="peer absolute inset-0 size-full cursor-pointer opacity-0" />
                 {field.swatch
-                  ? <span className="pointer-events-none grid size-11 place-items-center rounded-full border-2 border-transparent peer-checked:border-fg-primary peer-focus-visible:outline-2 peer-focus-visible:-outline-offset-2 peer-focus-visible:outline-focus-ring"><span className="size-8 rounded-full border border-border-control forced-color-adjust-none" style={{ background: field.swatch(value) }} /></span>
+                  ? <span className="pointer-events-none grid size-11 place-items-center rounded-full border-2 border-transparent peer-checked:border-fg-primary peer-focus-visible:outline-2 peer-focus-visible:-outline-offset-2 peer-focus-visible:outline-focus-ring">{value === "none" ? <Ban aria-hidden="true" className="size-8 text-fg-secondary" strokeWidth={1.5} /> : <span className="size-8 rounded-full border border-border-control forced-color-adjust-none" style={{ background: field.swatch(value) }} />}</span>
                   : <span className="pointer-events-none grid w-full place-items-center rounded-2xl border-2 border-transparent py-1.5 peer-checked:border-fg-primary peer-checked:bg-fg-primary/5 peer-focus-visible:outline-2 peer-focus-visible:outline-focus-ring">
                     {value === "none" ? <span className="grid size-14 place-items-center text-fg-secondary"><Ban aria-hidden="true" className="size-8" strokeWidth={1.5} /></span> : draw(merge(now.value, { [field.key]: value } as Partial<T>), "size-14", field.key)}
                   </span>}

@@ -22,7 +22,7 @@ export const avatarOptions = {
   browHeight: steps,
   eyes: ["open", "lashes", "round", "almond", "almond-lashes", "wide", "sparkle", "side-glance", "sleepy", "happy", "closed", "wink"],
   eyeSize: steps,
-  mouth: ["smile", "gentle", "grin", "calm", "big-laugh", "surprised", "straight", "smirk", "kiss"],
+  mouth: ["smile", "gentle", "grin", "calm", "big-laugh", "surprised", "straight", "smirk", "kiss", "full-lips"],
   mouthSize: steps,
   lipColor: Object.keys(lipColors) as (keyof typeof lipColors)[],
   glasses: ["none", "round", "rectangular", "browline", "cat-eye", "aviator", "sport", "goggles"],
@@ -45,7 +45,7 @@ export const avatarFields = Object.keys(avatarOptions) as AvatarField[];
 
 /** Where the builder starts. */
 export const startingAvatar: Avatar = {
-  face: "broad", skin: "warm", marks: "none", age: "0", blush: "3", noseSize: "3", hair: "tousled", hairColor: "brown", sidelocks: "none", beard: "none", mustache: "none", beardColor: "brown", brows: "natural", browHeight: "3", eyes: "open", eyeSize: "3", mouth: "gentle", mouthSize: "3", lipColor: "natural",
+  face: "broad", skin: "warm", marks: "none", age: "0", blush: "3", noseSize: "3", hair: "tousled", hairColor: "brown", sidelocks: "none", beard: "none", mustache: "none", beardColor: "brown", brows: "natural", browHeight: "3", eyes: "open", eyeSize: "3", mouth: "gentle", mouthSize: "3", lipColor: "none",
   glasses: "none", glassesColor: "ink", glassesSecond: "ink", hat: "none", hatColor: "ink", hatSecond: "gray", outfit: "sweater", outfitColor: "blue", outfitSecond: "white", necklace: "none", ears: "none", extra: "none", background: "gray",
 };
 

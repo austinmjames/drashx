@@ -1313,19 +1313,25 @@
       <path d="M118.8 150.4 Q120.6 148.4 123 147.8" fill="none" stroke="#ffffff" stroke-opacity="0.34" stroke-width="1.5" stroke-linecap="round"/>
       </g>
     </g>
+    <g id="mouth--unisex--full-lips" display="none">
+      <path d="M111.6 152.8 C115.6 151 118.6 147.2 122.2 146.7 C125 146.3 126.6 148.5 128 149 C129.4 148.5 131 146.3 133.8 146.7 C137.4 147.2 140.4 151 144.4 152.8 C139 155 134 153.9 128 155.1 C122 153.9 117 155 111.6 152.8 Z" fill="var(--lip, #d96b75)"/>
+      <path d="M144.4 152.8 C139 155 134 153.9 128 155.1 C122 153.9 117 155 111.6 152.8 C115.4 160.4 121 164.4 128 164.4 C135 164.4 140.6 160.4 144.4 152.8 Z" fill="var(--lip-low, #c95a66)"/>
+      <path d="M110.6 152.4 L111.6 152.8 C117 155 122 153.9 128 155.1 C134 153.9 139 155 144.4 152.8 L145.4 152.4" fill="none" stroke="#5f2c27" stroke-opacity="0.7" stroke-width="1.3" stroke-linecap="round"/>
+      <path d="M121.4 159.6 Q124.6 161.4 129 161.2" fill="none" stroke="#ffffff" stroke-opacity="0.4" stroke-width="1.6" stroke-linecap="round"/>
+    </g>
     <g id="lips--unisex--smile" display="none">
-      <path d="M114.2 149.5 Q128 152.5 141.8 149.5 Q139.0 162.3 128 163.3 Q117.0 162.3 114.2 149.5 Z" fill="var(--lip, #d96b75)" stroke="var(--lip, #d96b75)" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M114.2 149.5 Q128 152.5 141.8 149.5 Q139.0 162.3 128 163.3 Q117.0 162.3 114.2 149.5 Z" fill="var(--lip, #d96b75)" stroke="var(--lip, #d96b75)" stroke-width="3.6" stroke-linejoin="round"/>
     </g>
     <g id="lips--unisex--clench" display="none">
-      <path d="M115.4 150.6 Q128 153.4 140.6 149.6 C141.8 157 137.4 163 129 163 C121.4 163 116.6 158 115.4 150.6 Z" fill="var(--lip, #d96b75)" stroke="var(--lip, #d96b75)" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M115.4 150.6 Q128 153.4 140.6 149.6 C141.8 157 137.4 163 129 163 C121.4 163 116.6 158 115.4 150.6 Z" fill="var(--lip, #d96b75)" stroke="var(--lip, #d96b75)" stroke-width="3.6" stroke-linejoin="round"/>
     </g>
     <g id="lips--unisex--gentle" display="none">
-      <path d="M113.4 149.6 C118 149 122.4 149 125.6 149.8 Q128 151.4 130.4 149.8 C133.6 149 138 149 142.6 149.6 Q128 161 113.4 149.6 Z" fill="var(--lip, #d96b75)"/>
-      <path d="M113.4 149.6 Q128 161 142.6 149.6 C139.6 161 133.4 164.4 128 164.4 C122.6 164.4 116.4 161 113.4 149.6 Z" fill="var(--lip-low, #c95a66)"/>
-      <path d="M121 160.8 Q125 161.8 129 161.4" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1.4" stroke-linecap="round"/>
+      <path d="M115.6 151 C119 150.6 122.8 150.8 125.8 152.2 Q128 153.4 130.2 152.2 C133.2 150.8 137 150.6 140.4 151 Q128 161.4 115.6 151 Z" fill="var(--lip, #d96b75)"/>
+      <path d="M115.6 151 Q128 161.4 140.4 151 C137.4 158.2 133 160.8 128 160.8 C123 160.8 118.6 158.2 115.6 151 Z" fill="var(--lip-low, #c95a66)"/>
+      <path d="M123 158.2 Q125 159.2 129 158.9" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1.4" stroke-linecap="round"/>
     </g>
     <g id="lips--unisex--grin" display="none">
-      <path d="M111.4 148.7 Q128 151.7 144.6 148.7 Q141.5 162.9 128 163.9 Q114.5 162.9 111.4 148.7 Z" fill="var(--lip, #d96b75)" stroke="var(--lip, #d96b75)" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M111.4 148.7 Q128 151.7 144.6 148.7 Q141.5 162.9 128 163.9 Q114.5 162.9 111.4 148.7 Z" fill="var(--lip, #d96b75)" stroke="var(--lip, #d96b75)" stroke-width="3.6" stroke-linejoin="round"/>
     </g>
     <g id="lips--unisex--calm" display="none">
       <path d="M115 151 C119 148.4 123.4 147.4 126 148 Q128 149.4 130 148 C132.6 147.4 137 148.4 141 151 Q128 157 115 151 Z" fill="var(--lip, #d96b75)"/>
@@ -1346,7 +1352,7 @@
       <ellipse cx="128" cy="155.7" rx="9.6" ry="11" fill="var(--lip, #d96b75)"/>
     </g>
     <g id="lips--unisex--big-laugh" display="none">
-      <path d="M112.0 149.9 Q128 152.3 144.0 149.9 Q140.1 165.3 128 166.1 Q115.9 165.3 112.0 149.9 Z" fill="var(--lip, #d96b75)" stroke="var(--lip, #d96b75)" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M112.0 149.9 Q128 152.3 144.0 149.9 Q140.1 165.3 128 166.1 Q115.9 165.3 112.0 149.9 Z" fill="var(--lip, #d96b75)" stroke="var(--lip, #d96b75)" stroke-width="3.6" stroke-linejoin="round"/>
     </g>
   </g>
   <!-- Independent male mustache layer rendered ABOVE mouth -->
