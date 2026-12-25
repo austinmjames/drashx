@@ -92,7 +92,22 @@ try{
     const c=await browser.newContext({viewport:{width,height:width===320?568:850},hasTouch:width<768,isMobile:width<768,colorScheme:scheme,reducedMotion:"reduce",serviceWorkers:"block"});
     await c.route("**/*",route=>{const u=new URL(route.request().url());assert(!route.request().url().includes(token),"token in network URL");return u.origin===base?route.continue():route.abort();});
     let p=await c.newPage();p.setDefaultTimeout(15000);
-    await p.goto(base+"/login?next="+encodeURIComponent("/projects/new"));
+    const next = encodeURIComponent("/projects/new");
+    const confirmationLink = p.getByRole("link",{name:"Didn’t receive a confirmation email?",exact:true});
+    await p.goto(base+"/login?next="+next);
+    await p.getByRole("button",{name:"Log in",exact:true}).waitFor();
+    assert.equal(await confirmationLink.count(),0,"ordinary login must not advertise registration confirmation");
+    await p.goto(base+"/register/check-email?next="+next);
+    const loginFromRegistration=p.getByRole("link",{name:"Go to log in",exact:true});await loginFromRegistration.waitFor();
+    assert.equal(await loginFromRegistration.getAttribute("href"),"/login?next="+next+"&notice=confirm");
+    await p.getByText("Didn’t receive the email?",{exact:true}).waitFor();
+    await loginFromRegistration.click();await p.waitForURL(url=>url.pathname==="/login"&&url.searchParams.get("notice")==="confirm");
+    await confirmationLink.waitFor();assert.equal(await confirmationLink.getAttribute("href"),"/register/check-email?next="+next);
+    await p.goto(base+"/auth/confirm?next="+next);
+    await p.waitForURL(url=>url.pathname==="/login"&&url.searchParams.get("error")==="confirm-failed");
+    await confirmationLink.waitFor();assert.equal(await confirmationLink.getAttribute("href"),"/register/check-email?next="+next);
+    await p.goto(base+"/login?next="+next);
+    await p.getByRole("button",{name:"Log in",exact:true}).waitFor();assert.equal(await confirmationLink.count(),0);
     const forgot=p.getByRole("link",{name:"Forgot password?",exact:true});await forgot.waitFor();
     assert((await forgot.boundingBox()).height>=44);
     await forgot.click();await p.getByRole("heading",{name:"Forgot password?",exact:true}).waitFor();
@@ -123,7 +138,7 @@ try{
     p=await c.newPage();const expired="expired-fixture-"+width+"-b".repeat(40);await resetForm(p,expired);
     await enter(p,replayPassword,replayPassword);await p.getByText(/missing, expired or already used/).waitFor();assert.equal(calls.change.at(-1).password,fixturePassword);
     assert.equal((await c.cookies(base)).find(v=>v.name==="sb-127-auth-token")?.value,cookie);
-    await c.close();console.log(width,scheme,"recovery navigation, generic requests, safe link, mismatch, reset, replay, expired, scanner, isolated cookie/global signout PASS");
+    await c.close();console.log(width,scheme,"context-only confirmation resend, recovery navigation, generic requests, safe link, mismatch, reset, replay, expired, scanner, isolated cookie/global signout PASS");
   }
   offServer=start(port+1,false);await ready(off);
   const c=await browser.newContext();const p=await c.newPage();await p.goto(off+"/login");await p.getByRole("button",{name:"Log in",exact:true}).waitFor();
