@@ -69,9 +69,9 @@ try{
 
   await page.getByRole("button",{name:"People",exact:true}).click();
   await input.fill("Mary");await input.press("Enter");
-  await page.locator("[data-icon-action=search][aria-busy=true]").waitFor();
+  await input.locator("..").locator("button[aria-busy=true]").waitFor();
   await page.getByText("Mary",{exact:true}).first().waitFor();
-  assert.equal(await page.locator("[data-icon-action=search]").getAttribute("aria-busy"),null);
+  assert.equal(await input.locator("..").getByRole("button",{name:"Search",exact:true}).getAttribute("aria-busy"),null);
   assert.equal(await page.getByText("Mary",{exact:true}).count(),5);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
   await page.getByRole("button",{name:"Places",exact:true}).click();

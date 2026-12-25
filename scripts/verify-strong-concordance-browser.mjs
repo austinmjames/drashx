@@ -71,10 +71,10 @@ try{
   await page.getByRole("link",{name:/^Strong’s concordance/}).click();
   const input=page.getByRole("searchbox",{name:/^Strong’s number/});
   await input.fill("h000999997");await page.getByRole("button",{name:"Search",exact:true}).click();
-  await page.locator("[data-icon-action=search][aria-busy=true]").waitFor();
+  await page.locator("[data-search-field] button[aria-busy=true]").waitFor();
   await page.getByRole("heading",{name:"H999997 · Hebrew Bible"}).waitFor();
   await page.getByText("20 verses on this page · more available",{exact:true}).waitFor();
-  assert.equal(await page.locator("[data-icon-action=search]").getAttribute("aria-busy"),null);
+  assert.equal(await page.locator("main [data-search-field] button").getAttribute("aria-busy"),null);
   assert(await page.locator('p[lang="he"][dir="rtl"]').first().isVisible());
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
   await page.getByRole("button",{name:"Next",exact:true}).click();await page.getByText("5 verses on this page",{exact:true}).waitFor();
