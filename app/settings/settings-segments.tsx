@@ -1,6 +1,6 @@
 "use client";
 
-import { segmentClass, segmentTrackClass } from "@/app/components/segment-class";
+import { segmentClass, segmentStackedClass, segmentTrackClass } from "@/app/components/segment-class";
 import { CircleHelp, KeyRound, LogOut, Scale, UserRound } from "lucide-react";
 import { useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { clearCommentaryDraftsOnSignOut } from "@/lib/commentary-draft";
@@ -37,14 +37,14 @@ export function SettingsSegments({ initial, signedIn, account, security, help, l
     <div role="tablist" aria-label="Settings sections" aria-orientation={desktop?"vertical":"horizontal"} className={`${segmentTrackClass} grid grid-cols-4 lg:col-start-1 lg:row-start-1 lg:grid-cols-1 lg:before:hidden`}>
       {sections.map(({id:section,label,icon:Icon},index)=><button key={section} type="button" role="tab" id={`${id}-${section}-tab`}
         ref={node=>{controls.current[index]=node;}} aria-selected={active===section} aria-controls={`${id}-${section}-panel`}
-        tabIndex={active===section?0:-1} className={`${segmentClass} px-1 lg:justify-start lg:gap-3 lg:px-4`}
+        tabIndex={active===section?0:-1} className={`${segmentClass} ${segmentStackedClass} sm:px-1 lg:justify-start lg:gap-3 lg:px-4`}
         onClick={()=>setActive(section)} onKeyDown={event=>{
           const rtl=getComputedStyle(event.currentTarget).direction==="rtl";
           const delta=event.key==="ArrowDown"?1:event.key==="ArrowUp"?-1:event.key==="ArrowRight"?(rtl?-1:1):event.key==="ArrowLeft"?(rtl?1:-1):0;
           const target=event.key==="Home"?0:event.key==="End"?sections.length-1:delta?(index+delta+sections.length)%sections.length:-1;
           if(target<0)return;
           event.preventDefault();setActive(sections[target].id);controls.current[target]?.focus();
-        }}><Icon aria-hidden="true" className="hidden size-4 shrink-0 sm:block"/><span className="min-w-0 lg:flex-1 lg:text-start">{label}</span></button>)}
+        }}><Icon aria-hidden="true" className="size-4 shrink-0"/><span className="min-w-0 lg:flex-1 lg:text-start">{label}</span></button>)}
     </div>
     <div className="min-w-0 lg:col-start-2 lg:row-start-1 lg:row-span-2">
       {sections.map(({id:section,heading})=><section key={section} role="tabpanel" id={`${id}-${section}-panel`} aria-labelledby={`${id}-${section}-tab`}
