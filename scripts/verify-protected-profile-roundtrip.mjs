@@ -13,9 +13,9 @@ const origin=initialUrl.origin;
 const browser=await chromium.launch({executablePath:await bundled.executablePath(),args:bundled.args});
 const form=(page)=>page.locator("#profile-editor").filter({visible:true});
 const open=async(page,title)=>{const panel=form(page).locator("details").filter({has:page.locator("summary").filter({hasText:title})});if(await panel.getAttribute("open")===null)await panel.locator("summary").click();};
-const read=async page=>{await open(page,"More profile details");return {status:await form(page).getByLabel("Status update",{exact:true}).inputValue(),language:await readMenuValue(form(page).getByRole("combobox",{name:"Primary language",exact:true})),revision:await form(page).locator("input[name=profile_revision]").inputValue()};};
-const set=async(page,{status,language})=>{await open(page,"More profile details");await form(page).getByLabel("Status update",{exact:true}).fill(status);await selectMenuValue(form(page).getByRole("combobox",{name:"Primary language",exact:true}),language);};
-const save=async page=>{await form(page).getByRole("button",{name:"Save profile",exact:true}).click();await page.waitForURL(url=>url.origin===origin&&(url.pathname==="/profile/view"||url.pathname.startsWith("/people/")));};
+const read=async page=>{await open(page,"More profile details");return {status:await page.getByLabel("Status update",{exact:true}).inputValue(),language:await readMenuValue(form(page).getByRole("combobox",{name:"Primary language",exact:true})),revision:await form(page).locator("input[name=profile_revision]").inputValue()};};
+const set=async(page,{status,language})=>{await open(page,"More profile details");await page.getByLabel("Status update",{exact:true}).fill(status);await selectMenuValue(form(page).getByRole("combobox",{name:"Primary language",exact:true}),language);};
+const save=async page=>{await page.getByRole("button",{name:"Save profile",exact:true}).click();await page.waitForURL(url=>url.origin===origin&&(url.pathname==="/profile/view"||url.pathname.startsWith("/people/")));};
 const reopen=async page=>{await page.getByRole("link",{name:"Edit",exact:true}).filter({visible:true}).click();await page.waitForURL(url=>url.origin===origin&&url.pathname==="/profile");await form(page).waitFor();};
 let step="initialize protected browser";
 try{for(const width of [390,1280]){
@@ -28,7 +28,7 @@ try{for(const width of [390,1280]){
   step=`${width} preview and save`;const next={status:`Synthetic review profile QA ${width}`,language:previous.language==="en"?"es":"en"};await set(page,next);
   if(width<1024){await form(page).getByRole("button",{name:"Live preview",exact:true}).click();assert.deepEqual(await page.evaluate(()=>[location.pathname,location.hash]),["/profile",""]);const pending=await read(page);assert.equal(pending.status,next.status);assert.equal(pending.language,next.language);}
   changed=true;await save(page);step=`${width} reopen`;await reopen(page);let actual=await read(page);assert.equal(actual.status,next.status);assert.equal(actual.language,next.language);assert.notEqual(actual.revision,previous.revision);
-  step=`${width} stale-form rejection`;await form(stale).getByRole("button",{name:"Save profile",exact:true}).click();await stale.waitForURL(url=>url.pathname==="/profile"&&url.searchParams.get("error")==="stale");
+  step=`${width} stale-form rejection`;await stale.getByLabel("Status update",{exact:true}).fill("Older tab");await stale.getByRole("button",{name:"Save profile",exact:true}).click();await stale.getByRole("alert").filter({hasText:"Your profile changed elsewhere"}).waitFor();
   await page.reload();actual=await read(page);assert.equal(actual.status,next.status);assert.equal(actual.language,next.language);await stale.close();
   console.log(width,"protected staging profile save, preview, reopen and stale submission PASS");
  }finally{

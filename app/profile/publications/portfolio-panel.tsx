@@ -17,16 +17,13 @@ export function PortfolioPanel({state,query}:{state:PortfolioState;query:string}
  {state.enabled?<>
  <form action="/profile/publications" className="min-w-0" role="search"><SearchField name="q" label="Search approved works" defaultValue={query}/></form>
  <form action={saveProfilePortfolio} className="grid min-w-0 gap-3"><input type="hidden" name="revision" value={state.revision}/>
- <div className="grid gap-1"><Switch name="showWorks" label="Show selected published works" defaultChecked={state.showWorks} grouped/>
- <Switch name="showProjects" label="Show count of projects with my published work" defaultChecked={state.showProjects} grouped/>
- <Switch name="showCommentary" label="Show count of my published commentary" defaultChecked={state.showCommentary} grouped/>
- <Switch name="showArticles" label="Show count of my published articles" defaultChecked={state.showArticles} grouped/></div>
+ <Switch name="showWorks" label="Show selected published works" defaultChecked={state.showWorks} grouped/>
  <PortfolioWorkPicker key={state.revision+":"+query} works={state.candidates} selected={state.selected}/>
  {state.selected.length>visibleSelected.length&&<p className="text-xs text-fg-secondary">Some chosen works are no longer public. Saving removes them.</p>}
- <label className="flex min-h-11 items-start gap-2 text-sm"><input name="consent" type="checkbox" value="yes" className="size-4 shrink-0 mt-1"/> I approve displaying my selected works and opted-in public totals on my public profile.</label>
+ <label className="flex min-h-11 items-start gap-2 text-sm"><input name="consent" type="checkbox" value="yes" className="size-4 shrink-0 mt-1"/> I approve displaying my selected works on my public profile.</label>
  <PendingSubmitButton className={accountButtonClass+" justify-self-start"} pendingLabel="Saving portfolio…">Save portfolio</PendingSubmitButton></form>
  {(hasPublic)&&<div className="grid gap-1"><p className="text-xs font-medium text-fg-secondary">Saved portfolio preview</p><PublicPortfolio value={{works:state.showWorks?visibleSelected:[],projects:state.showProjects?state.eligible.projects:null,commentary:state.showCommentary?state.eligible.commentary:null,articles:state.showArticles?state.eligible.articles:null}}/></div>}
- </>:<p className="text-sm text-fg-secondary">Public portfolio settings are temporarily unavailable. You can still hide the portfolio and public totals.</p>}
- {(hasPublic||state.selected.length>0)&&<form action={saveProfilePortfolio}><input type="hidden" name="revision" value={state.revision}/><input type="hidden" name="mode" value="hide"/><PendingSubmitButton className={accountSecondaryButtonClass} pendingLabel="Hiding…">Hide portfolio and public totals</PendingSubmitButton></form>}
+ </>:<p className="text-sm text-fg-secondary">Public portfolio settings are temporarily unavailable. You can still hide your works and counts.</p>}
+ {(hasPublic||state.selected.length>0)&&<form action={saveProfilePortfolio}><input type="hidden" name="revision" value={state.revision}/><input type="hidden" name="mode" value="hide"/><PendingSubmitButton className={accountSecondaryButtonClass} pendingLabel="Hiding…">Hide works and counts</PendingSubmitButton></form>}
  </section>;
 }
