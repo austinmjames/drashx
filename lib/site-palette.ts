@@ -13,4 +13,5 @@ export const hairColors = { black: "#26242a", espresso: "#40302a", brown: "#6a46
 export const artWhite = "#fbfaf7";
 /** Clothes, hats and frames. */
 export const clothColors = { ...Object.fromEntries(hueNames.map(name => [name, hues[name][1]])) as Record<Hue, string>, white: artWhite, black: "#17181c", navy: "#25365c", brown: "#6e472d", red: "#a8323c", silver: "#b9bec8" } as const;
-export const lipColors = { natural: "#d96b75", nude: "#b9786a", pink: "#e0708f", coral: "#e2604c", red: "#c1272d", berry: "#96284f", plum: "#6d2a56", brown: "#7a3b2e" } as const;
+/** Lipstick. "none" is what bare lips are drawn in. */
+export const lipColors = { none: "#d96b75", nude: "#b9786a", pink: "#e0708f", coral: "#e2604c", red: "#c1272d", berry: "#96284f", plum: "#6d2a56", brown: "#7a3b2e" } as const;
