@@ -7,7 +7,7 @@ import { Skeleton } from "./skeleton";
 export function SiteHeaderPlaceholder() {
   return (
     <div aria-hidden="true" data-site-header-placeholder className="sticky top-0 z-30 bg-md-surface-container pt-[env(safe-area-inset-top)] md:pt-0">
-      <div className="mx-auto flex min-h-16 w-full max-w-6xl items-center gap-1 px-2 py-2 sm:gap-3 md:px-6">
+      <div className="dx-site-header-frame mx-auto flex min-h-16 w-full max-w-6xl items-center gap-1 px-2 py-2 sm:gap-3 md:px-6">
         <div className="grid min-h-11 min-w-11 shrink-0 place-items-center text-fg-secondary">
           <DxMonogram className="h-6 w-9" />
         </div>
