@@ -10,7 +10,7 @@ export function decodeUsernameStatus(value:unknown):UsernameStatus|null{
  return {handle:r.handle,hasClaimed:r.has_claimed,pro:r.pro,canChange:r.can_change,nextChangeAt:r.next_change_at};
 }
 export function usernameExplanation(status:UsernameStatus):string{
- if(!status.hasClaimed)return "This temporary username is yours. Your first custom username is free, anytime. Saving a different username uses that choice.";
+ if(!status.hasClaimed)return "Your first custom username is free. Further changes require Pro.";
  if(!status.pro)return "Your custom username is yours to keep. Further changes require Pro.";
  if(status.canChange)return "You can change your username now.";
  const date=status.nextChangeAt?new Intl.DateTimeFormat("en-US",{dateStyle:"medium",timeZone:"UTC"}).format(new Date(status.nextChangeAt)):null;

@@ -14,7 +14,7 @@ import {accountButtonClass,accountControlClass,accountSecondaryButtonClass} from
 import {useActionConfirmation} from '@/app/components/action-confirmation';
 import {calendarLabels,emptyEvent,fromCatalog,modernYear,sortedTimeline,timelineCatalog,timelineDate,validTimelineEvent,type ProjectTimeline,type TimelineData,type TimelineEvent} from '@/lib/project-timelines';
 import {saveProjectTimeline} from './actions';
-const iconClass='inline-grid size-11 shrink-0 place-items-center rounded-full text-md-primary hover:bg-md-secondary-container focus-visible:outline-2 focus-visible:outline-focus-ring disabled:opacity-45';
+const iconClass='inline-grid size-11 shrink-0 place-items-center rounded-full text-fg-primary hover:bg-md-secondary-container focus-visible:outline-2 focus-visible:outline-focus-ring disabled:opacity-45';
 const labelClass='grid min-w-0 gap-1 text-sm';
 export function TimelineEditor({slug,initial,canPublish=false}:{slug:string;initial:TimelineData;canPublish?:boolean}){
  const [items,setItems]=useState(initial.items),[selected,setSelected]=useState(initial.items[0]?.id??null),[newTitle,setNewTitle]=useState<string|null>(null),[rename,setRename]=useState<string|null>(null),[event,setEvent]=useState<TimelineEvent|null>(null),[importOpen,setImportOpen]=useState(false),[query,setQuery]=useState(''),[calendar,setCalendar]=useState<keyof typeof calendarLabels>('modern'),[compare,setCompare]=useState(false),[hiddenOpinions,setHiddenOpinions]=useState<string[]>([]),[busy,setBusy]=useState(false),[notice,setNotice]=useState<{error:boolean;text:string}|null>(null);

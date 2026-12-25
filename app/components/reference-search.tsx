@@ -336,7 +336,7 @@ export function ReferenceSearch({ chapters, numberingByProject, naming = "neutra
           : matches?.failed ? "Search is temporarily unavailable."
           : (!project && (type==="article" || type==="commentary")) ? "Open a project to search its writing." : "No matches found."}
       </p>}
-      {canOpenFull && <button type="button" onPointerDown={event=>{if(event.pointerType==="mouse")event.preventDefault();}} onClick={openFullSearch} className="flex min-h-11 w-full items-center gap-2 rounded-lg border-t border-border-subtle px-2 py-1.5 text-start text-sm font-medium text-md-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><Search className="size-4 shrink-0" aria-hidden="true"/> See all Scripture results</button>}
+      {canOpenFull && <button type="button" onPointerDown={event=>{if(event.pointerType==="mouse")event.preventDefault();}} onClick={openFullSearch} className="flex min-h-11 w-full items-center gap-2 rounded-lg border-t border-border-subtle px-2 py-1.5 text-start text-sm font-medium text-fg-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><Search className="size-4 shrink-0" aria-hidden="true"/> See all Scripture results</button>}
       </div>}
       {navigation && <div id={`${id}-browser`} role="dialog" aria-labelledby={`${id}-title`} className={panel}>
         <ReaderBrowser chapters={numberedChapterIndex(chapters,numbering)} naming={naming} position={navigation} titleId={`${id}-title`}

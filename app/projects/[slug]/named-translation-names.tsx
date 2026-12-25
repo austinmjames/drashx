@@ -7,7 +7,7 @@ import {normalizeNamedTranslation,originalNamedTranslationLabel,type NamedProjec
 
 export type NameSaveResult={ok:true;item:NamedProjectTranslation}|{ok:false;message:string};
 type Save=(expected:NamedProjectTranslation,name:string)=>Promise<NameSaveResult>;
-const iconButton="inline-grid size-11 shrink-0 place-items-center rounded-full text-md-primary hover:bg-md-secondary-container focus-visible:outline-2 focus-visible:outline-focus-ring disabled:opacity-45";
+const iconButton="inline-grid size-11 shrink-0 place-items-center rounded-full text-fg-primary hover:bg-md-secondary-container focus-visible:outline-2 focus-visible:outline-focus-ring disabled:opacity-45";
 
 export function NamedTranslationName({initial,save}:{initial:NamedProjectTranslation;save?:Save}){
  const id=useId(),[snapshot,setSnapshot]=useState(initial),[draft,setDraft]=useState<string|null>(null);

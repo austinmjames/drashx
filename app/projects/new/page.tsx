@@ -75,7 +75,6 @@ async function NewProject({
             Description (optional)
             <textarea name="description" rows={3} className={`${accountControlClass} py-2`} />
           </label>
-          <p className="text-sm text-fg-secondary">Use any available book in your project. Choose what to include when you export.</p>
           <PendingSubmitButton disabled={sectionRequested&&!eligible} className={`${accountButtonClass} w-fit`} pendingLabel="Creating project…"><FolderPlus aria-hidden="true" className="size-4" /> Create project</PendingSubmitButton>
         </form>
     </main>

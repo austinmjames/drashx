@@ -62,7 +62,7 @@ export function InlineProjectDetail({ field, initial, save, publicIdentity=false
         <button type="button" aria-label={"Cancel editing "+label} title="Cancel" className={button} disabled={pending} onClick={cancel}><X aria-hidden="true" className="size-5"/></button>
         </div>
       </div>
-      {edit.conflict&&<div className="grid gap-1 rounded-xl bg-md-surface-container p-2 text-sm"><p className="whitespace-pre-wrap wrap-anywhere">Current value: {edit.conflict.value||"Not set"}</p><button type="button" className="min-h-11 w-fit rounded-full px-3 text-md-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring" disabled={pending} onClick={()=>void commit(true,true)}>Apply my edit</button></div>}
+      {edit.conflict&&<div className="grid gap-1 rounded-xl bg-md-surface-container p-2 text-sm"><p className="whitespace-pre-wrap wrap-anywhere">Current value: {edit.conflict.value||"Not set"}</p><button type="button" className="min-h-11 w-fit rounded-full px-3 text-fg-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring" disabled={pending} onClick={()=>void commit(true,true)}>Apply my edit</button></div>}
     </div>:<div className="grid min-w-0">
       {!heading&&<span className="sr-only">{label}</span>}
       <div className="flex min-h-11 min-w-0 items-center gap-1">
@@ -71,6 +71,6 @@ export function InlineProjectDetail({ field, initial, save, publicIdentity=false
       </div>
     </div>}
     {pending?<StatusLine>Saving…</StatusLine>:status&&<StatusLine error={status.error} id={id+"-status"}>{status.message}</StatusLine>}
-    {undo&&!edit&&<button type="button" className="flex min-h-11 w-fit items-center gap-1 rounded-full px-2 text-sm text-md-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring" disabled={pending} onClick={()=>void restore()}><Undo2 aria-hidden="true" className="size-4"/>Undo<span className="sr-only"> {label} change</span></button>}
+    {undo&&!edit&&<button type="button" className="flex min-h-11 w-fit items-center gap-1 rounded-full px-2 text-sm text-fg-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring" disabled={pending} onClick={()=>void restore()}><Undo2 aria-hidden="true" className="size-4"/>Undo<span className="sr-only"> {label} change</span></button>}
   </div>;
 }

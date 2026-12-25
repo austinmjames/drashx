@@ -47,5 +47,5 @@ export function NotificationFilters({query,authors,branchResolution=false}:{quer
 }
 export function ReviewRetry(){
  const router=useRouter(),[pending,start]=useTransition();
- return <StatusNotice tone="error"><div className="flex flex-wrap items-center gap-2"><span>Review is temporarily unavailable.</span><button type="button" aria-busy={pending||undefined} disabled={pending} onClick={()=>start(()=>router.refresh())} className="inline-flex min-h-11 items-center gap-1.5 rounded-lg px-3 text-md-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><ButtonProgress pending={pending}><RotateCcw aria-hidden="true" className={`size-4 ${pending?"motion-safe:animate-spin":""}`}/>Try again</ButtonProgress></button></div></StatusNotice>;
+ return <StatusNotice tone="error"><div className="flex flex-wrap items-center gap-2"><span>Review is temporarily unavailable.</span><button type="button" aria-busy={pending||undefined} disabled={pending} onClick={()=>start(()=>router.refresh())} className="inline-flex min-h-11 items-center gap-1.5 rounded-lg px-3 text-fg-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><ButtonProgress pending={pending}><RotateCcw aria-hidden="true" className={`size-4 ${pending?"motion-safe:animate-spin":""}`}/>Try again</ButtonProgress></button></div></StatusNotice>;
 }

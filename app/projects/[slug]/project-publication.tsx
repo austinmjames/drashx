@@ -35,7 +35,7 @@ export function ProjectPublication({slug,value,scope}:{slug:string;value:Project
     <div className="grid min-w-0 justify-items-start gap-1"><ProjectBadge slug={value.publishedTitle??value.currentTitle} badge={value.publishedBadge}/><span className="text-xs text-fg-secondary">Currently public</span></div>
     <div className="grid min-w-0 justify-items-start gap-1"><ProjectBadge slug={value.publishedTitle??value.currentTitle} badge={value.currentBadge}/><span className="text-xs text-fg-secondary">New public icon</span></div>
    </div>
-   <p className="text-xs text-fg-secondary">Only the icon changes. Your other approved public details stay the same.</p>
+   <p className="text-xs text-fg-secondary">Only the icon changes.</p>
    <PendingSubmitButton name="iconConsent" value="yes" pendingLabel="Updating public icon…" className={accountButtonClass+" justify-self-start"}>Publish icon only</PendingSubmitButton>
   </form>}
   {ready&&<>{changed&&!liveIdentity&&<h3 className="text-sm font-medium">Review updated details</h3>}

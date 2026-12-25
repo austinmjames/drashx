@@ -20,7 +20,7 @@ export function ResendConfirmationForm({next}:{next:string}) {
     return ()=>window.clearInterval(timer);
   },[deadline]);
   return <details className="group w-full">
-    <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-xl text-sm font-medium text-md-primary focus-visible:outline-2 focus-visible:outline-focus-ring">
+    <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-xl text-sm font-medium text-fg-primary focus-visible:outline-2 focus-visible:outline-focus-ring">
       <Mail aria-hidden="true" className="size-4"/> Didn’t receive the email?
       <ChevronDown aria-hidden="true" className="ml-auto size-4 group-open:rotate-180"/>
     </summary>

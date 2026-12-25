@@ -1,3 +1,4 @@
+import { IconAction } from "@/app/components/icon-action";
 import {readProjectTranslationFamilies} from "@/lib/project-translation-families-server";
 import {TranslationFamilySettings} from "./translation-family-settings";
 import {readNamedProjectTranslations} from "@/lib/named-project-translations-server";
@@ -5,9 +6,7 @@ import {normalizeNamedTranslation,positiveNamedId,type NamedProjectTranslation,t
 import {NamedTranslationName,type NameSaveResult} from "./named-translation-names";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { accountSecondaryButtonClass } from "@/app/components/account-fields";
 import { FormSelectMenu } from "@/app/components/select-menu";
-import { PendingSubmitButton } from "@/app/components/pending-submit-button";
 import { StatusNotice } from "@/app/components/status-notice";
 import { PROJECT_TRANSLATION_BASES, parseProjectTranslationBase, projectTranslationBaseLabel, type ProjectTranslationSettings } from "@/lib/project-translation-base";
 import { currentUser } from "@/lib/supabase/server";
@@ -55,25 +54,23 @@ export async function TranslationSettings({ slug, settings, owner, result, named
   return <section id="project-translation" className="grid gap-2" aria-labelledby="project-translation-title">
     <h2 id="project-translation-title" className="font-semibold">Project base translation</h2>
     {settings.locked || !owner ? <p className="text-sm">{projectTranslationBaseLabel(settings.edition)}</p> :
-      <form action={chooseTranslation.bind(null, slug)} className="grid gap-3">
-        <div className="grid gap-1 text-sm">
-          <span>Base edition</span>
+      <form action={chooseTranslation.bind(null, slug)} className="flex min-w-0 items-center gap-2">
+        <div className="min-w-0 flex-1">
           <FormSelectMenu key={settings.edition} label="Base edition" name="edition" fullWidth initial={settings.edition} descriptionId="project-translation-help"
             options={PROJECT_TRANSLATION_BASES.map(edition=>({value:edition.key,label:edition.label}))}/>
         </div>
-        <PendingSubmitButton pendingLabel="Saving translation…" className={`${accountSecondaryButtonClass} w-fit`}>Save base translation</PendingSubmitButton>
+        <IconAction action="save" variant="tonal" label="Save base translation" pendingLabel="Saving translation…"/>
       </form>}
     <p id="project-translation-help" className="text-sm text-fg-secondary">
       {settings.locked ? "Locked after the first saved edit." : "The project owner can change this until the first saved edit."}
-      {" "}Comparisons are personal and never change the project.
     </p>
     {result === "saved" && <StatusNotice tone="success">Base translation saved.</StatusNotice>}
     {result === "locked" && <StatusNotice tone="warning">The first edit was saved before the base could change.</StatusNotice>}
     {result === "error" && <StatusNotice tone="error">The base translation could not be changed.</StatusNotice>}
     {named?.state==="ready"&&<section aria-label="Edited translations" className="mt-2 grid min-w-0 gap-3">
       <h3 className="font-semibold">Edited translations</h3>
-      {named.items.length===0?<p className="text-sm text-fg-secondary">Name each edited translation when you first save a translation edit.</p>:named.items.map(item=>{const family=families.state==="ready"?families.items.find(e=>e.editionId===item.editionId&&e.familyId!==null):undefined;return <NamedTranslationName key={family?`${item.workId}:${family.familyId}:${family.familyRevision}`:item.workId} initial={item} save={named.editable&&!family&&families.state!=="unavailable"?saveTranslationName.bind(null,slug):undefined}/>;})}
-      <p className="text-xs text-fg-secondary">Changing a name never changes your translation text or original source.</p>{families.state==="ready"&&<TranslationFamilySettings slug={slug} items={families.items} editable={families.editable}/>} {families.state==="unavailable"&&<p className="text-sm text-fg-secondary">Shared translation names are temporarily unavailable.</p>}
+      {named.items.length===0?<p className="text-sm text-fg-secondary">You name a translation when you save its first edit.</p>:named.items.map(item=>{const family=families.state==="ready"?families.items.find(e=>e.editionId===item.editionId&&e.familyId!==null):undefined;return <NamedTranslationName key={family?`${item.workId}:${family.familyId}:${family.familyRevision}`:item.workId} initial={item} save={named.editable&&!family&&families.state!=="unavailable"?saveTranslationName.bind(null,slug):undefined}/>;})}
+      {families.state==="ready"&&<TranslationFamilySettings slug={slug} items={families.items} editable={families.editable}/>} {families.state==="unavailable"&&<p className="text-sm text-fg-secondary">Shared translation names are temporarily unavailable.</p>}
     </section>}
     {named?.state==="unavailable"&&<p className="text-sm text-fg-secondary">Edited translation names are temporarily unavailable.</p>}
   </section>;

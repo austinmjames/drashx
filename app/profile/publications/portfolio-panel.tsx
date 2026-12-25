@@ -13,7 +13,7 @@ export function PortfolioPanel({state,query}:{state:PortfolioState;query:string}
  const visibleSelected=state.selected.flatMap(id=>{const work=state.candidates.find(row=>row.id===id);return work?[work]:[];});
  return <section aria-labelledby="portfolio-settings" className="grid min-w-0 gap-3 rounded-2xl bg-md-surface-container p-4">
  <h2 id="portfolio-settings" className="flex items-center gap-2 text-lg font-semibold"><Globe className="size-4" aria-hidden="true"/> Portfolio settings</h2>
- <p className="text-sm text-fg-secondary">Choose which of your approved public works appear on your profile. Your selections and any opted-in totals appear publicly only while your profile is public. Private writing is never included.</p>
+ <p className="text-sm text-fg-secondary">Shown only while your profile is public. Private writing is never included.</p>
  {state.enabled?<>
  <form action="/profile/publications" className="min-w-0" role="search"><SearchField name="q" label="Search approved works" defaultValue={query}/></form>
  <form action={saveProfilePortfolio} className="grid min-w-0 gap-3"><input type="hidden" name="revision" value={state.revision}/>
@@ -21,9 +21,8 @@ export function PortfolioPanel({state,query}:{state:PortfolioState;query:string}
  <Switch name="showProjects" label="Show count of projects with my published work" defaultChecked={state.showProjects} grouped/>
  <Switch name="showCommentary" label="Show count of my published commentary" defaultChecked={state.showCommentary} grouped/>
  <Switch name="showArticles" label="Show count of my published articles" defaultChecked={state.showArticles} grouped/></div>
- <p className="text-xs text-fg-secondary">Published translation totals are unavailable until translations can be independently published.</p>
  <PortfolioWorkPicker key={state.revision+":"+query} works={state.candidates} selected={state.selected}/>
- {state.selected.length>visibleSelected.length&&<p className="text-xs text-fg-secondary">Some previously selected works are no longer public. They are omitted and removed on the next save.</p>}
+ {state.selected.length>visibleSelected.length&&<p className="text-xs text-fg-secondary">Some chosen works are no longer public. Saving removes them.</p>}
  <label className="flex min-h-11 items-start gap-2 text-sm"><input name="consent" type="checkbox" value="yes" className="size-4 shrink-0 mt-1"/> I approve displaying my selected works and opted-in public totals on my public profile.</label>
  <PendingSubmitButton className={accountButtonClass+" justify-self-start"} pendingLabel="Saving portfolio…">Save portfolio</PendingSubmitButton></form>
  {(hasPublic)&&<div className="grid gap-1"><p className="text-xs font-medium text-fg-secondary">Saved portfolio preview</p><PublicPortfolio value={{works:state.showWorks?visibleSelected:[],projects:state.showProjects?state.eligible.projects:null,commentary:state.showCommentary?state.eligible.commentary:null,articles:state.showArticles?state.eligible.articles:null}}/></div>}

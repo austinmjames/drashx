@@ -24,7 +24,7 @@ export function PendingSubmitButton({ children, pendingLabel, disabled, classNam
         aria-label={pending ? pendingLabel : button["aria-label"]}
         className={`${className ?? ""}${preserveContent?" relative":""}${pending ? " cursor-wait opacity-70" : ""}`}
       >
-        {preserveContent ? <>{children}{pending&&<span className="pointer-events-none absolute end-1 top-1 grid size-6 place-items-center rounded-full bg-md-dialog text-md-primary shadow-sm"><LoaderCircle aria-hidden="true" className="size-4 motion-safe:animate-spin"/></span>}</> : <ButtonProgress pending={pending}>{children}</ButtonProgress>}
+        {preserveContent ? <>{children}{pending&&<span className="pointer-events-none absolute end-1 top-1 grid size-6 place-items-center rounded-full bg-md-dialog text-fg-primary shadow-sm"><LoaderCircle aria-hidden="true" className="size-4 motion-safe:animate-spin"/></span>}</> : <ButtonProgress pending={pending}>{children}</ButtonProgress>}
       </button>
       <span role="status" aria-atomic="true" className="sr-only">{pending ? pendingLabel : ""}</span>
     </>

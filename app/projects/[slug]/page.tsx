@@ -1,3 +1,4 @@
+import { IconAction } from "@/app/components/icon-action";
 import { segmentClass, segmentTrackClass } from "@/app/components/segment-class";
 import { pageTitleClass } from "@/app/components/page-header";
 import {RemoveMember} from "./remove-member";
@@ -264,8 +265,8 @@ async function ProjectDetail({
             <InlineProjectDetail key={project.slug+":description"} field="description" publicIdentity={projectHasPublicPage} initial={{value:project.description,revision:project.updated_at}} save={canEdit?saveProjectDetail.bind(null,project.slug,"description"):undefined}/>
           </div>
         </div>
-        {canEdit&&projectHasPublicPage&&<p className="text-xs text-fg-secondary">Saved changes to public-facing project details can appear on the public page.</p>}
-        {isOwner&&publication?.enabled&&publication.detailsReady&&!publication.identityAutoSync&&publicProjectIconNeedsReview(publication)&&<a href="#project-publication" className="flex min-h-11 min-w-0 items-center gap-2 rounded-xl px-2 text-sm text-md-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><span className="flex-1"><span className="font-medium">Update public icon</span><span className="block text-xs text-fg-secondary">The public page still shows the last approved icon.</span></span><ChevronRight aria-hidden="true" className="size-4 shrink-0 rtl:rotate-180"/></a>}
+        {canEdit&&projectHasPublicPage&&<p className="text-xs text-fg-secondary">Changes here can appear on the public page.</p>}
+        {isOwner&&publication?.enabled&&publication.detailsReady&&!publication.identityAutoSync&&publicProjectIconNeedsReview(publication)&&<a href="#project-publication" className="flex min-h-11 min-w-0 items-center gap-2 rounded-xl px-2 text-sm text-fg-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><span className="flex-1"><span className="font-medium">Update public icon</span><span className="block text-xs text-fg-secondary">The public page still shows the last approved icon.</span></span><ChevronRight aria-hidden="true" className="size-4 shrink-0 rtl:rotate-180"/></a>}
         <dl data-project-identity-meta className="flex min-w-0 flex-wrap items-baseline gap-x-3 gap-y-1 border-t border-border-subtle pt-2 text-xs text-fg-secondary">
           <div className="flex min-w-0 flex-wrap items-baseline gap-x-1.5"><dt>Started</dt><dd className="font-medium text-fg-primary"><time dateTime={project.created_at}>{new Intl.DateTimeFormat("en-US",{dateStyle:"medium",timeZone:"UTC"}).format(new Date(project.created_at))}</time></dd></div>
           <div className="flex min-w-0 flex-wrap items-baseline gap-x-1.5"><dt>Members</dt><dd className="font-medium tabular-nums text-fg-primary">{members?.length??"Unavailable"}</dd></div>
@@ -301,30 +302,30 @@ async function ProjectDetail({
           <ProjectResearchLinks tools projectId={project.id} slug={slug}/>
           {hasComplimentaryProjectPro(user, project.owner_id, role)&&<ProFeaturePrompts complimentaryPro/>}
           {isAdmin&&<ProjectSupportManager projectId={project.id} slug={slug}/>}
-          {replaceAvailable&&<Link href={`/projects/${encodeURIComponent(slug)}/find-replace`} className="flex min-h-12 items-center gap-3 rounded-2xl bg-md-surface-container px-4 py-3 text-sm font-medium hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><span className="flex-1">Find &amp; Replace<span className="block text-xs font-normal text-fg-secondary">Advanced manuscript editing</span></span><ChevronRight className="size-4 shrink-0 rtl:rotate-180" aria-hidden="true"/></Link>}
-          {importPreviewAvailable&&<Link href={`/projects/${encodeURIComponent(slug)}/import`} className="flex min-h-12 items-center gap-3 rounded-2xl bg-md-surface-container px-4 py-3 text-sm font-medium hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><Upload className="size-4 shrink-0" aria-hidden="true"/><span className="flex-1">Import commentary or translation<span className="block text-xs font-normal text-fg-secondary">Download a template and review CSV rows</span></span><ChevronRight className="size-4 shrink-0 rtl:rotate-180" aria-hidden="true"/></Link>}
+          {replaceAvailable&&<Link href={`/projects/${encodeURIComponent(slug)}/find-replace`} className="flex min-h-12 items-center gap-3 rounded-2xl bg-md-surface-container px-4 py-3 text-sm font-medium hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><span className="flex-1">Find &amp; Replace</span><ChevronRight className="size-4 shrink-0 rtl:rotate-180" aria-hidden="true"/></Link>}
+          {importPreviewAvailable&&<Link href={`/projects/${encodeURIComponent(slug)}/import`} className="flex min-h-12 items-center gap-3 rounded-2xl bg-md-surface-container px-4 py-3 text-sm font-medium hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><Upload className="size-4 shrink-0" aria-hidden="true"/><span className="flex-1">Import commentary or translation</span><ChevronRight className="size-4 shrink-0 rtl:rotate-180" aria-hidden="true"/></Link>}
           <div className="rounded-2xl bg-md-surface-container p-4">
           <div className="grid min-w-0 gap-5 sm:grid-cols-2">
             {translationSettings && <TranslationSettings slug={slug} settings={translationSettings} owner={isOwner} result={query.translation} named={namedTranslations}/> }
             {numbering ? <section aria-labelledby="numbering-title" className="grid content-start gap-2">
               <h2 id="numbering-title" className="font-semibold">Verse numbering</h2>
-              <p id="numbering-description" className="text-sm text-fg-secondary">Shared by everyone in this project. Changing it won’t move your writing or break saved links.</p>
+              <p id="numbering-description" className="text-sm text-fg-secondary">Shared by everyone in this project. Your writing and links stay in place.</p>
               {query.numberingError && <StatusNotice tone="error">{query.numberingError === "forbidden"
                 ? "Only the project owner can change verse numbering." : "Verse numbering could not be saved. Try again."}</StatusNotice>}
               {query.numberingSaved === "1" && <RedirectSuccessToast message="Verse numbering saved." parameter="numberingSaved" />}
-              {isOwner && numbering.available ? <form action={updateProjectVerseNumbering.bind(null, project.slug)} className="grid justify-items-start gap-2">
-                <FormSelectMenu key={numbering.value} label="Verse numbering" descriptionId="numbering-description" name="numbering" fullWidth initial={numbering.value} options={VERSE_NUMBERINGS}/>
-                <PendingSubmitButton className={accountSecondaryButtonClass} pendingLabel="Saving verse numbering…">Save verse numbering</PendingSubmitButton>
+              {isOwner && numbering.available ? <form action={updateProjectVerseNumbering.bind(null, project.slug)} className="flex min-w-0 items-center gap-2">
+                <div className="min-w-0 flex-1"><FormSelectMenu key={numbering.value} label="Verse numbering" descriptionId="numbering-description" name="numbering" fullWidth initial={numbering.value} options={VERSE_NUMBERINGS}/></div>
+                <IconAction action="save" variant="tonal" label="Save verse numbering" pendingLabel="Saving verse numbering…"/>
               </form> : <p className="text-sm">{verseNumberingName(numbering.value)}</p>}
             </section> : null}
             {browseTradition?.available&&<section aria-labelledby="project-browse-tradition-title" className="grid content-start gap-2">
               <h2 id="project-browse-tradition-title" className="font-semibold">Project religion</h2>
-              <p id="project-browse-tradition-description" className="text-sm text-fg-secondary">Choose the default collection in Browse Texts for project members. This does not change anyone’s profile or restrict available books.</p>
+              <p id="project-browse-tradition-description" className="text-sm text-fg-secondary">The collection members see first in Browse texts.</p>
               {query.browseTraditionError&&<StatusNotice tone="error">{query.browseTraditionError==="forbidden"?"Only the project owner can change this preference.":"Project religion could not be saved. Try again."}</StatusNotice>}
               {query.browseTraditionSaved==="1"&&<RedirectSuccessToast message="Project religion saved." parameter="browseTraditionSaved"/>}
-              {isOwner?<form action={updateProjectBrowseTradition.bind(null,project.slug)} className="grid justify-items-start gap-2">
-                <FormSelectMenu key={browseTradition.value??"none"} name="tradition" label="Project religion" initial={browseTradition.value??""} options={BROWSE_TRADITION_CHOICES} descriptionId="project-browse-tradition-description" fullWidth/>
-                <PendingSubmitButton className={accountSecondaryButtonClass} pendingLabel="Saving project religion…">Save preference</PendingSubmitButton>
+              {isOwner?<form action={updateProjectBrowseTradition.bind(null,project.slug)} className="flex min-w-0 items-center gap-2">
+                <div className="min-w-0 flex-1"><FormSelectMenu key={browseTradition.value??"none"} name="tradition" label="Project religion" initial={browseTradition.value??""} options={BROWSE_TRADITION_CHOICES} descriptionId="project-browse-tradition-description" fullWidth/></div>
+                <IconAction action="save" variant="tonal" label="Save project religion" pendingLabel="Saving project religion…"/>
               </form>:<p className="text-sm">{BROWSE_TRADITION_CHOICES.find(option=>option.value===(browseTradition.value??""))?.label}</p>}
             </section>}
           </div>
@@ -430,7 +431,7 @@ async function ProjectDetail({
               {pendingUsernames.map(invite=><li key={invite.id} className="grid gap-2 rounded-2xl bg-surface p-3 text-sm">
                 <div className="min-w-0"><p className="font-medium wrap-anywhere">@{invite.requestedUsername}</p><p className="text-fg-secondary">{PROJECT_ACCESS_LABELS[invite.accessLevel]} · Requested · Expires {formatInvitationExpiry(invite.expiresAt)}</p></div>
                 {pendingAccessAvailable&&invite.revision!==undefined&&<PendingInviteAccess slug={project.slug} kind="username" id={invite.id} revision={invite.revision} level={invite.accessLevel} permissions={invite.permissions??[]} recipient={"@"+invite.requestedUsername}/>}
-                <form action={revokeUsernameInvite}><input type="hidden" name="slug" value={project.slug}/><input type="hidden" name="inviteId" value={invite.id}/><PendingSubmitButton pendingLabel="Revoking…" aria-label={`Revoke invitation for @${invite.requestedUsername}`} className="min-h-11 rounded-full px-4 font-medium text-md-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring">Revoke</PendingSubmitButton></form>
+                <form action={revokeUsernameInvite}><input type="hidden" name="slug" value={project.slug}/><input type="hidden" name="inviteId" value={invite.id}/><PendingSubmitButton pendingLabel="Revoking…" aria-label={`Revoke invitation for @${invite.requestedUsername}`} className="min-h-11 rounded-full px-4 font-medium text-fg-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring">Revoke</PendingSubmitButton></form>
               </li>)}
             </ul>}
             {pendingEmails.length ? (
@@ -453,7 +454,7 @@ async function ProjectDetail({
                         <form action={revokeInvite}>
                           <input type="hidden" name="slug" value={project.slug} />
                           <input type="hidden" name="inviteId" value={String(invite.id)} />
-                          <PendingSubmitButton pendingLabel="Revoking invite…" aria-label={`Revoke invite for ${invite.email}`} className="min-h-12 rounded-full px-4 font-medium text-md-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring">Revoke</PendingSubmitButton>
+                          <PendingSubmitButton pendingLabel="Revoking invite…" aria-label={`Revoke invite for ${invite.email}`} className="min-h-12 rounded-full px-4 font-medium text-fg-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring">Revoke</PendingSubmitButton>
                         </form>
                       </div>
                     </li>
@@ -462,7 +463,7 @@ async function ProjectDetail({
             ) : null}
             {(pastUsernames.length>0||expiredEmails.length>0||declinedEmails.length>0||pastSingles.length>0)&&<details className="rounded-xl bg-surface p-3 text-sm">
               <summary className="cursor-pointer font-medium">Previous invitations</summary>
-              <ul className="mt-2 grid gap-2 text-fg-secondary">{pastSingles.map(invite=><li key={`single-${invite.id}`}>Single-use link · {invite.state}</li>)}{pastUsernames.map(invite=><li key={`username-${invite.id}`} className="wrap-anywhere">@{invite.requestedUsername} · {invite.state}</li>)}{declinedEmails.map(invite=><li key={`declined-${invite.id}`} className="wrap-anywhere">{invite.email} · Declined</li>)}{expiredEmails.map(invite=><li key={`email-${invite.id}`} className="flex flex-wrap items-center justify-between gap-2"><span className="wrap-anywhere">{invite.email} · Expired</span><form action={revokeInvite}><input type="hidden" name="slug" value={project.slug}/><input type="hidden" name="inviteId" value={invite.id}/><PendingSubmitButton pendingLabel="Removing…" aria-label={`Remove expired invite for ${invite.email}`} className="min-h-11 rounded-full px-3 font-medium text-md-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring">Remove</PendingSubmitButton></form></li>)}</ul>
+              <ul className="mt-2 grid gap-2 text-fg-secondary">{pastSingles.map(invite=><li key={`single-${invite.id}`}>Single-use link · {invite.state}</li>)}{pastUsernames.map(invite=><li key={`username-${invite.id}`} className="wrap-anywhere">@{invite.requestedUsername} · {invite.state}</li>)}{declinedEmails.map(invite=><li key={`declined-${invite.id}`} className="wrap-anywhere">{invite.email} · Declined</li>)}{expiredEmails.map(invite=><li key={`email-${invite.id}`} className="flex flex-wrap items-center justify-between gap-2"><span className="wrap-anywhere">{invite.email} · Expired</span><form action={revokeInvite}><input type="hidden" name="slug" value={project.slug}/><input type="hidden" name="inviteId" value={invite.id}/><PendingSubmitButton pendingLabel="Removing…" aria-label={`Remove expired invite for ${invite.email}`} className="min-h-11 rounded-full px-3 font-medium text-fg-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring">Remove</PendingSubmitButton></form></li>)}</ul>
             </details>}
         </section>
       </> : null}
