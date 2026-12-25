@@ -112,7 +112,7 @@ export function avatarSvg(avatar: Avatar, view: AvatarView = "all"): string {
     behind && prop, hairLayer("back"), layer("back", "hat"), neck, outfitLayer,
     avatar.necklace !== "none" && own("necklace", necklaceParts[avatar.necklace]), worn && prop,
     !earless && part(`ears--${rig}`), head, avatar.blush !== "0" && `<g opacity="${(+avatar.blush / 6 * .85).toFixed(2)}">${part(`blush--${rig}`)}</g>`, marks, age,
-    avatar.beard !== "none" && fit("male", `facialhair--male--${beardParts[avatar.beard]}`), eyes, browLift ? `<g transform="translate(0 ${browLift})">${brows}</g>` : brows,
+    avatar.beard !== "none" && `<linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="0" y1="100" x2="0" y2="122"><stop offset="0" stop-color="#ffffff" stop-opacity="0.1"/><stop offset="1" stop-color="#ffffff"/></linearGradient><mask id="sideburns" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256"><rect width="256" height="256" fill="url(#fade)"/></mask><g mask="url(#sideburns)">${fit("male", `facialhair--male--${beardParts[avatar.beard]}`)}</g>`, eyes, browLift ? `<g transform="translate(0 ${browLift})">${brows}</g>` : brows,
     scaled(part(`nose--${rig}`), 128, male ? 133.5 : 134.4, size(avatar.noseSize, .85, 1.15)), scaled(drawnMouth, 128, male ? 154 : 154.5, size(avatar.mouthSize, .75, 1.2)),
     avatar.mustache !== "none" && !beardHasMustache(avatar.beard) && fit("male", `mustache--male--${avatar.mustache}`), hairLayer("front"),
     avatar.sidelocks !== "none" && !covered && fit("male", `peyot--male--peyot-${avatar.sidelocks}`),
