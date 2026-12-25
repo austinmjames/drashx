@@ -32,6 +32,8 @@ import { normalizeStudioDocument, unpackStudioEditorDocument, type StudioFootnot
 import { CitationInsert, type ProjectSources } from "@/app/components/citation-insert";
 import { ManuscriptFootnoteControls } from "@/app/components/manuscript-footnote-controls";
 import { FootnoteReference, replaceFootnoteDocument } from "@/app/components/manuscript-footnote-node";
+import { TranslationMemory } from "./translation-memory";
+import type { MemoryMatch } from "@/lib/translation-memory";
 import { openTranslationFootnotes, packTranslationFootnotes, translationBodyLimit } from "@/lib/translation-footnotes";
 import { footnotePlainText } from "@/lib/footnote-format";
 import { packCommentaryFootnotes } from "@/lib/manuscript-footnotes";
@@ -121,7 +123,7 @@ export function StudioActionForm({ action, children, confirm, reset = false, clo
 
 type TranslationRevision={updatedAt:string|null;notes:StudioFootnote[];baseline:string};
 import type {TranslationFamilyEdition} from "@/lib/project-translation-families";
-type EditorProps = {sources?:ProjectSources; namedEdition?:NamedProjectTranslation; familyChoices?:TranslationFamilyEdition[]; proposedFamilyChoice?:TranslationFamilyEdition|null; suggestedTranslationName?:string; proposedTranslationName?:string; translationDraftScope?:TranslationDraftScope;translationRevision?:TranslationRevision;draftScope?: CommentaryDraftScope; draftBaseline?: string; adminEditConfirmed?: boolean; translationBase?: ProjectTranslationBase; firstEditEdition?: string; action: Action; searchArticles?: (query:string) => ReturnType<typeof findCommentaryArticles>; verse: number; op: "translation" | "commentary"; title?: string;
+type EditorProps = {/** The project whose earlier wording may be offered while translating. */ memoryProject?:string; sources?:ProjectSources; namedEdition?:NamedProjectTranslation; familyChoices?:TranslationFamilyEdition[]; proposedFamilyChoice?:TranslationFamilyEdition|null; suggestedTranslationName?:string; proposedTranslationName?:string; translationDraftScope?:TranslationDraftScope;translationRevision?:TranslationRevision;draftScope?: CommentaryDraftScope; draftBaseline?: string; adminEditConfirmed?: boolean; translationBase?: ProjectTranslationBase; firstEditEdition?: string; action: Action; searchArticles?: (query:string) => ReturnType<typeof findCommentaryArticles>; verse: number; op: "translation" | "commentary"; title?: string;
   entry?: number; document?: CommentaryNode; value?: string; style?: string; end?: number; endChoices?: {value: number; label: string}[];
   footnotes: StudioFootnote[]; label: string; targetReference: string; open?: boolean; edited?: boolean; hideTrigger?: boolean; lockFullPanel?: boolean; placement?: CommentaryPlacement; positionNeedsChoice?: boolean; composerHeader?: ReactNode; onPositionConflict?: () => void; onDismiss?: (result?: StudioResult) => void };
 
@@ -210,7 +212,7 @@ export function StudioEditor({ children, ...props }: EditorProps & { children?: 
   </div>;
 }
 
-function StudioEditorForm({ namedEdition, proposedTranslationName, proposedFamilyChoice, action, adminEditConfirmed, searchArticles, sources, verse, op, title, entry, document, value, style, end, endChoices, footnotes, edited, hideTrigger, fullPanel, translationBase, lockFullPanel, positionNeedsChoice, placement, draftScope, draftBaseline, translationDraftScope, translationRevision, toggleFullPanel, onResult, onCancel }:
+function StudioEditorForm({ memoryProject, namedEdition, proposedTranslationName, proposedFamilyChoice, action, adminEditConfirmed, searchArticles, sources, verse, op, title, entry, document, value, style, end, endChoices, footnotes, edited, hideTrigger, fullPanel, translationBase, lockFullPanel, positionNeedsChoice, placement, draftScope, draftBaseline, translationDraftScope, translationRevision, toggleFullPanel, onResult, onCancel }:
   EditorProps & { fullPanel: boolean; toggleFullPanel: () => void; onResult: (result: StudioResult) => void; onCancel?: () => void }) {
   const translation = op === "translation";
   const refreshCommentary = useCommentaryRefresh();
@@ -481,6 +483,20 @@ function StudioEditorForm({ namedEdition, proposedTranslationName, proposedFamil
     setNotes(restored.unlinked);setTranslationRecovery(null);setTranslationOlder(false);
   }
 
+  /** Fills the open draft only. Saving stays a separate step, and Undo puts the earlier draft back. */
+  function applyMemory(match: MemoryMatch) {
+    if (!editor) return;
+    const before = editor.getJSON(), wording = openTranslationFootnotes(match.body, []).document as JSONContent;
+    editor.chain().focus().setContent(wording, { emitUpdate: true }).run();
+    const after = JSON.stringify(editor.getJSON());
+    if (after === JSON.stringify(before)) return;
+    showActionToast(`Wording from ${match.reference} added`, "success", { action: { label: "Undo", onClick: () => {
+      if (editor.isDestroyed) return;
+      if (JSON.stringify(editor.getJSON()) === after) editor.chain().focus().setContent(before, { emitUpdate: true }).run();
+      else editor.chain().focus().undo().run();
+    } } });
+  }
+
   // On the first editor render the subscription can still have its null
   // snapshot; read the mounted editor directly until transactions arrive.
   const wordCount = useMemo(() => editor && !translation
@@ -699,6 +715,7 @@ function StudioEditorForm({ namedEdition, proposedTranslationName, proposedFamil
             </button>}
           </div>
         </fieldset>
+        {translation && memoryProject && <TranslationMemory project={memoryProject} verse={verse} disabled={!editor || pending || resetPending || translationBlocked} onUse={applyMemory} />}
       </form>
       {!translation && pending && <p role="status" className="text-sm text-fg-secondary">Saving commentary…</p>}
       {translation && edited && !translationBlocked && !pending && <StudioActionForm action={action} confirm={translationDirty?"Reset this verse to the base English translation and discard unsaved changes?":"Reset this verse to the base English translation?"} className="mt-2" onPendingChange={setResetPending} onSaved={translationScope?()=>{translationClosed.current=true;clearTranslation();onCancel?.();}:undefined}>
