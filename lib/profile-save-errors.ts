@@ -4,6 +4,7 @@ export const profileSaveErrors = {
   "username-pro": { message: "Further username changes require Pro." },
   "username-cooldown": { message: "Your username is not eligible to change yet." },
   "avatar-unavailable": { message: "Custom avatar editing is temporarily unavailable." },
+  name: { message: "Enter a name of 1–80 characters." },
   fields: { message: "Check the length of each field and use a lowercase username." },
   website: { message: "Enter an HTTPS website without sign-in credentials.", panel: "websites" },
   bookstore: { message: "Enter a valid HTTP or HTTPS bookstore URL without sign-in credentials.", panel: "websites" },

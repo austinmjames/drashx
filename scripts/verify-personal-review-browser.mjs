@@ -323,7 +323,7 @@ const api=createServer(async(req,res)=>{
     if(name==="public_profile_drafts"){
       if((identityFixture||projectBioFixture||profileSectionsFixture||badgeFixture||portfolioFixture)&&["POST","PATCH"].includes(req.method)){
         const item=Array.isArray(info)?info[0]:info;
-        const safe=["user_id","public_name","handle","bio","status","religion","show_religion","author_url","organization_name","organization_url","project_titles","show_projects","denomination","show_denomination","interests","primary_language","published","search_discoverable","publication_consent_at","publication_privacy_version","image_data","avatar_look","show_bio_public","show_bio_project","show_status_public","show_primary_language_public","show_interests_public","show_author_website_public","show_organization_name_public","show_organization_website_public","show_photo_public","show_followers_public","show_following_public","bookstore_url","show_bookstore_public"];
+        const safe=["user_id","public_name","name_revision","handle","bio","status","religion","show_religion","author_url","organization_name","organization_url","project_titles","show_projects","denomination","show_denomination","interests","primary_language","published","search_discoverable","publication_consent_at","publication_privacy_version","image_data","avatar_look","show_bio_public","show_bio_project","show_status_public","show_primary_language_public","show_interests_public","show_author_website_public","show_organization_name_public","show_organization_website_public","show_photo_public","show_followers_public","show_following_public","bookstore_url","show_bookstore_public"];
         const columns=Object.keys(item).filter(k=>safe.includes(k));
         assert.equal(columns.length,Object.keys(item).length,"fixture accepts only known profile fields");
         const values=columns.map(k=>k==="avatar_look"&&item[k]!==null?JSON.stringify(item[k]):item[k]);
@@ -672,7 +672,7 @@ try{
     await p.getByLabel("Referral code",{exact:true}).waitFor();assert.equal(await p.getByLabel("Referral code",{exact:true}).inputValue(),ref);
     const consent=p.getByRole("checkbox",{name:/Include this referral/});assert.equal(await consent.isChecked(),false);await consent.check();
     const email="compatible-"+mode+"-"+width+"@example.test";
-    await p.getByLabel("Private account name",{exact:true}).fill("Compatibility Guest");await p.getByLabel("Collaboration display name",{exact:true}).fill("Guest");
+    await p.getByLabel("Name",{exact:true}).fill("Guest");
     await p.getByLabel("Email",{exact:true}).fill(email);await p.getByLabel("Password",{exact:true}).fill("fixture-password");await p.getByRole("checkbox",{name:/I agree/}).check();
     await p.getByRole("button",{name:"Create account",exact:true}).click();await p.waitForURL(url=>url.pathname==="/register/check-email");
     assert.equal(await count(),before+1);assert.equal(await p.evaluate(()=>sessionStorage.getItem("dx-signup-referral-prefill-v1")),null);
@@ -704,12 +704,12 @@ try{
    const guest=await make(null,width),r=await guest.newPage();r.setDefaultTimeout(30000);
    await r.goto(base+"/register?referral="+code);await r.getByLabel("Referral code",{exact:true}).waitFor();assert.equal(await r.getByLabel("Referral code",{exact:true}).inputValue(),code);
    const consent=r.getByRole("checkbox",{name:/Include this referral/});assert.equal(await consent.isChecked(),false);
-   await r.getByLabel("Private account name",{exact:true}).fill("Synthetic Guest");await r.getByLabel("Collaboration display name",{exact:true}).fill("Guest");
+   await r.getByLabel("Name",{exact:true}).fill("Guest");
    await r.getByLabel("Email",{exact:true}).fill("guest-"+width+"@example.test");await r.getByLabel("Password",{exact:true}).fill("fixture-password");
    await consent.check();await r.getByRole("checkbox",{name:/I agree/}).check();await r.getByRole("button",{name:"Create account",exact:true}).click();
    await r.waitForURL(url=>url.pathname==="/register/check-email");
    assert.equal((await serial(()=>first("select count(*)::int n from private.account_referral_attribution where referrer_id=$1",[owner]))).n,1);
-   await r.goto(base+"/register?referral="+code);await r.getByLabel("Private account name",{exact:true}).fill("Opt-out Fixture");await r.getByLabel("Collaboration display name",{exact:true}).fill("Opt-out");
+   await r.goto(base+"/register?referral="+code);await r.getByLabel("Name",{exact:true}).fill("Opt-out");
    await r.getByLabel("Email",{exact:true}).fill("optout-"+width+"@example.test");await r.getByLabel("Password",{exact:true}).fill("fixture-password");await r.getByRole("checkbox",{name:/I agree/}).check();await r.getByRole("button",{name:"Create account",exact:true}).click();await r.waitForURL(url=>url.pathname==="/register/check-email");
    assert.equal((await serial(()=>first("select count(*)::int n from private.account_referral_attribution where referrer_id=$1",[owner]))).n,1,"Unchecked consent does not attribute signup");
    await page.reload();await card.getByText("1",{exact:true}).waitFor();assert.equal(await card.getByText("0",{exact:true}).count(),1);
@@ -1418,7 +1418,7 @@ try{
    const c=await make(recipient,width),p=await c.newPage();p.setDefaultTimeout(20000);
    const guest=await make(null,width),g=await guest.newPage();g.setDefaultTimeout(20000);
    const status="Synthetic status "+width,bio="Private bio "+width,site="https://private-"+width+".example";
-   await p.goto(base+"/profile");await p.getByText("Privacy",{exact:true}).click();await p.getByLabel("Public profile name",{exact:true}).fill("Visibility fixture");await p.getByLabel("Bio",{exact:true}).fill(bio);
+   await p.goto(base+"/profile");await p.getByText("Privacy",{exact:true}).click();await p.getByRole("textbox",{name:"Name",exact:true}).fill("Visibility fixture");await p.getByLabel("Bio",{exact:true}).fill(bio);
    await p.getByText("More profile details",{exact:true}).click();await p.getByRole("textbox",{name:"Status update",exact:true}).fill(status);
    await p.getByText("Websites",{exact:true}).click();await p.getByRole("textbox",{name:"Author website",exact:true}).fill(site);
    const bookstore="https://bookstore-"+width+".example/";const bookSwitch=p.getByRole("switch",{name:"Show bookstore on my public profile",exact:true});await p.getByRole("textbox",{name:"Bookstore",exact:true}).fill(bookstore);assert(!await bookSwitch.isChecked());
@@ -1456,7 +1456,7 @@ try{
     const reader=await make(owner,width),r=await reader.newPage();r.setDefaultTimeout(20000);
     const spectator=await make(viewer,width),v=await spectator.newPage();v.setDefaultTimeout(20000);
     const guest=await make(null,width),g=await guest.newPage();g.setDefaultTimeout(20000);
-    await p.goto(base+"/profile");await p.getByLabel("Public profile name",{exact:true}).fill("Synthetic Collaborator");await p.getByLabel("Bio",{exact:true}).fill(sample);
+    await p.goto(base+"/profile");await p.getByRole("textbox",{name:"Name",exact:true}).fill("Synthetic Collaborator");await p.getByLabel("Bio",{exact:true}).fill(sample);
     await p.getByText("Privacy",{exact:true}).click();
     const projectBox=p.getByRole("switch",{name:"Show my bio to project collaborators",exact:true}),publicBox=p.getByRole("switch",{name:"Show bio on my public profile",exact:true});
     assert(!await projectBox.isChecked());assert(!await publicBox.isChecked());await projectBox.check();
@@ -1536,7 +1536,7 @@ try{
      // Someone outside the project gets neither, and an unpublished profile stays closed.
      const outside=await serial(()=>actor(null,async()=>({icons:(await rows("select 1 from public.project_icons").catch(()=>[])).length,drafts:(await rows("select 1 from public.public_profile_drafts").catch(()=>[])).length})));assert.deepEqual(outside,{icons:0,drafts:0});
      await avatar.click();await builder.waitFor();await builder.getByRole("button",{name:"Use the default",exact:true}).click();await saveAvatar.click();await builder.waitFor({state:"hidden"});await avatar.locator('[data-avatar="default"]').waitFor();assert.equal(await look(),null);
-     await m.reload();await m.locator("main").waitFor();assert.equal(await m.locator(`img[src="${src}"]`).count(),0);
+     await m.reload();await m.locator("main:not([aria-busy])").waitFor();assert.equal(await m.locator(`img[src="${src}"]`).count(),0);
      // Back to the default icon, everywhere.
      await p.goto(base+"/projects/review-fixture");await edit.click();await dialog.waitFor();await dialog.getByRole("button",{name:"Use the default",exact:true}).click();await save.click();await dialog.waitFor({state:"hidden"});assert.equal(await icon(),undefined);assert.equal((await published()).icon,null);
      await p.reload();await mark.locator("bdi").getByText("N",{exact:true}).waitFor();await g.reload();await g.locator("main [data-project-badge] bdi").getByText("N",{exact:true}).first().waitFor();
@@ -1994,9 +1994,25 @@ try{
  }else if(identityFixture){
   for(const [width,scheme] of (process.env.DRASHX_IDENTITY_QUICK==="1"?[[320,"dark"]]:[[320,"dark"],[390,"light"],[768,"dark"],[1280,"dark"]])){
    const c=await make(owner,width),p=await c.newPage();p.setDefaultTimeout(20000);await p.emulateMedia({colorScheme:scheme});await p.goto(base+"/profile");
-   await p.getByRole("button",{name:"About Name"}).locator("../..").locator("summary").click();const field=p.getByRole("textbox",{name:"Name",exact:true});await field.waitFor();
-   const chosen="Chosen Writer "+width;await field.fill(chosen);await p.getByRole("button",{name:"Save name",exact:true}).click();await p.waitForURL(u=>u.searchParams.get("collaborationSaved")==="1");
-   assert.equal((await p.getByRole("button",{name:"About Name"}).locator("../..").locator("summary").innerText()).trim(),chosen);
+   const field=p.getByRole("textbox",{name:"Name",exact:true}),saveProfile=p.getByRole("button",{name:"Save profile",exact:true});await field.waitFor();
+   const chosen="Chosen Writer "+width,identity=()=>serial(()=>first("select coalesce(d.public_name,'') public_name,p.collaboration_name,p.collaboration_revision::int revision,d.name_revision from public.profiles p left join public.public_profile_drafts d on d.user_id=p.id where p.id=$1",[owner]));
+   assert.equal(await p.getByText("Collaboration name",{exact:true}).count(),0);assert.equal(await p.getByRole("textbox",{name:/name/i}).filter({visible:true}).evaluateAll(all=>all.filter(e=>e.name==="public_name"||e.name==="collaboration_name").length),1);
+   // One Name, saved once, for the profile and for collaborators.
+   const older=await c.newPage();older.setDefaultTimeout(20000);await older.goto(base+"/profile");await older.getByRole("textbox",{name:"Name",exact:true}).waitFor();
+   await field.fill("  Chosen   Writer "+width);await saveProfile.click();await p.waitForURL(u=>u.pathname==="/profile/view");
+   let now=await identity();assert.equal(now.public_name,chosen);assert.equal(now.collaboration_name,chosen);assert.equal(now.name_revision,null);
+   // An older tab changes neither, and keeps what was typed.
+   await older.getByRole("textbox",{name:"Name",exact:true}).fill("Older tab");await older.getByRole("button",{name:"Save profile",exact:true}).click();await older.getByRole("alert").filter({hasText:"Your profile changed elsewhere"}).waitFor();
+   assert.equal(await older.getByRole("textbox",{name:"Name",exact:true}).inputValue(),"Older tab");assert.deepEqual(await identity(),now);await older.close();
+   // The collaborator name changed after this page opened: the save is refused whole.
+   await p.goto(base+"/profile");await field.fill("Half saved");await serial(()=>q("update public.profiles set collaboration_name='Someone' where id=$1",[owner]));await saveProfile.click();await p.getByRole("alert").filter({hasText:"changed elsewhere"}).waitFor();
+   now=await identity();assert.equal(now.public_name,chosen);assert.equal(now.collaboration_name,"Someone");
+   // Names that already differ stay so through other edits, until their owner asks for one.
+   await p.goto(base+"/profile");const one=p.getByRole("switch",{name:"Collaborators see “Someone”. Use this name instead",exact:true});assert.equal(await field.inputValue(),chosen);assert(!await one.isChecked());
+   await p.getByLabel("Bio",{exact:true}).fill("Unrelated edit "+width);await saveProfile.click();await p.waitForURL(u=>u.pathname==="/profile/view");now=await identity();assert.equal(now.public_name,chosen);assert.equal(now.collaboration_name,"Someone");
+   await p.goto(base+"/profile");await one.check();if(process.env.DRASHX_IDENTITY_SHOTS){await saveProfile.waitFor();await p.screenshot({path:process.env.DRASHX_IDENTITY_SHOTS+`/differ-${width}.png`});}await saveProfile.click();await p.waitForURL(u=>u.pathname==="/profile/view");now=await identity();assert.equal(now.public_name,chosen);assert.equal(now.collaboration_name,chosen);
+   await p.goto(base+"/profile");await field.waitFor();assert.equal(await one.count(),0);assert.equal(await p.getByRole("switch",{name:/collaborators/i}).filter({hasText:"name"}).count(),0);
+   if(process.env.DRASHX_IDENTITY_SHOTS)await p.screenshot({path:process.env.DRASHX_IDENTITY_SHOTS+`/name-${width}.png`});
    assert.equal((await serial(()=>first("select full_name from public.profiles where id=$1",[owner]))).full_name,names[0]);
    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
    const username=p.getByRole("textbox",{name:"Username",exact:true});await username.waitFor();
@@ -2024,7 +2040,7 @@ try{
    const thread=card.locator("details[data-commentary-thread]");await thread.locator("summary").click();const reply=thread.getByRole("textbox",{name:"Write a reply"});await reply.fill("@Chosen");
    const choice=thread.getByRole("listbox",{name:"Mention project member"}).getByRole("option").filter({hasText:chosen});await choice.waitFor();await choice.getByText(handle,{exact:true}).waitFor();await choice.click();
    assert((await reply.inputValue()).includes(handle));assert.deepEqual(JSON.parse(await thread.locator('input[name="mentionTargets"]').inputValue()),[{user_id:owner,label:handle}]);assert.equal(await panel.getByText(names[0],{exact:true}).count(),0);await cc.close();
-   console.log(width,scheme,"collaboration name edit, private account preservation, People identity and exact @mention insertion PASS");
+   console.log(width,scheme,"one Name for profile and collaborators, older tab refused, differing names kept until chosen, private account preservation, People identity and exact @mention insertion PASS");
   }
  }else if(branchFixture){
   for(const [width,scheme] of [[390,"light"],[1280,"dark"]]){

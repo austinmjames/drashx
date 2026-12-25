@@ -13,7 +13,7 @@ const profileLink = `${actionButtonClass("tonal")} min-w-0 max-w-full`;
 
 export function ProfileCard({preview, publicHeading=false,privateHeading=false,localImage}: {preview:Preview; publicHeading?:boolean;privateHeading?:boolean;localImage?:string|null}) {
   const author=httpsProfileUrl(preview.authorUrl), organization=httpsProfileUrl(preview.organizationUrl), bookstore=bookstoreLink(preview.bookstoreUrl);
-  const name=preview.name||"Display name";
+  const name=preview.name||"Name";
   const interests = preview.interests.filter(key=>Object.hasOwn(interestLabels,key));
   const details = [
     { label:"Primary language", text:languageLabel.get(preview.primaryLanguage), Icon:Languages },

@@ -1,6 +1,7 @@
 "use server";
 import {profileSectionVisibilityColumns,profileSectionVisibilityFields,emptyProfileSectionVisibility,readProfileSectionVisibility,sectionVisibilityFromForm} from "@/lib/profile-section-visibility";
 import {decodePortfolioState} from "@/lib/profile-portfolio";
+import {collaborationName} from "@/lib/collaboration-identity";
 import {bookstoreLink} from "@/lib/profile-bookstore-link";
 import {decodeProjectBioVisibility} from "@/lib/project-member-bios";
 
@@ -33,7 +34,8 @@ async function saveDraft(form:FormData):Promise<never> {
   const text=(name:string)=>String(form.get(name)??"").trim();
   const rawHandle=String(form.get("handle")??"");
   if(/\s/.test(rawHandle))return fail("username-invalid");
-  const public_name=text("public_name"), handle=rawHandle.toLowerCase(), bio=text("bio"), status=text("status"), organization_name=text("organization_name");
+  let public_name=text("public_name");
+  const handle=rawHandle.toLowerCase(), bio=text("bio"), status=text("status"), organization_name=text("organization_name");
   const tradition=profileTradition(text("religion_option"),text("religion_other"),text("denomination_option"),text("denomination_other"));
   if(!tradition)return fail("tradition");
   const {religion,denomination}=tradition;
@@ -63,14 +65,31 @@ async function saveDraft(form:FormData):Promise<never> {
     }catch{fail("image");}
   }
   const profileRows = supabase.from("public_profile_drafts");
-  const withDiscovery = await profileRows.select("published,search_discoverable,updated_at,handle")
+  const withDiscovery = await profileRows.select("published,search_discoverable,updated_at,handle,public_name")
     .eq("user_id",user.id).maybeSingle();
   const hasDiscovery = !profileColumnUnavailable(withDiscovery.error, "search_discoverable");
   if (!hasDiscovery && form.has("search_discoverable")) return fail("privacy");
   const current = hasDiscovery ? withDiscovery : await profileRows
-    .select("published,updated_at,handle").eq("user_id",user.id).maybeSingle();
+    .select("published,updated_at,handle,public_name").eq("user_id",user.id).maybeSingle();
   if (current.error) return fail("save");
   if(!profileRevisionMatches(form,current.data))return fail("stale");
+  // One Name everywhere. Names that already differ stay so until their owner asks for one (#221).
+  let oneName:{name_revision?:number}={};
+  if(form.has("name_revision")){
+    const saved=current.data?.public_name??"";
+    if(public_name!==saved){const name=collaborationName(public_name);if(public_name&&!name)return fail("name");public_name=name??"";}
+    const own=await supabase.from("profiles").select("collaboration_name,collaboration_revision").eq("id",user.id).maybeSingle();
+    if(own.error)return fail("save");
+    const shown=own.data?.collaboration_name??null,revision=Number(form.get("name_revision"));
+    // The choice was made against the name the editor showed.
+    if((public_name!==saved||form.has("one_name"))&&revision!==own.data?.collaboration_revision)return fail("stale");
+    if(!public_name&&(saved||shown))return fail("name");
+    const together=saved&&saved!==shown?form.has("one_name"):!!public_name&&public_name!==shown;
+    if(together){
+      if(collaborationName(public_name)!==public_name)return fail("name");
+      oneName={name_revision:revision};
+    }
+  }
   const previous = current.data ? {
     ...current.data,
     search_discoverable: !!("search_discoverable" in current.data && current.data.search_discoverable),
@@ -146,7 +165,7 @@ async function saveDraft(form:FormData):Promise<never> {
     if(shows)showCounts=()=>saveCounts(state.revision+(hides?1:0),after);
   }
   const fields = {
-    ...sectionFields,...projectBioFields,...bookstoreFields,
+    ...sectionFields,...projectBioFields,...bookstoreFields,...oneName,
     user_id:user.id,public_name,handle:handle||null,bio,status,religion,show_religion:form.has("show_religion"),
     author_url,organization_name,organization_url,project_titles,show_projects:form.has("show_projects"),
     denomination,show_denomination:form.has("show_denomination"),interests,primary_language,
@@ -169,6 +188,7 @@ async function saveDraft(form:FormData):Promise<never> {
   if(result.error){
     // The editor stays open and needs the new revision of the counts to save again.
     if(hideCounts)revalidatePath("/profile");
+    if(result.error.code==="DX001")return fail("stale");
     if(result.error.code==="22023"&&result.error.message?.includes("Invalid username"))return fail("username-invalid");
     if(result.error.code==="42501"&&result.error.message?.includes("Username change requires Pro"))return fail("username-pro");
     if(result.error.code==="55000"&&result.error.message?.includes("Custom avatar editing"))return fail("avatar-unavailable");
@@ -180,7 +200,7 @@ async function saveDraft(form:FormData):Promise<never> {
   // The private daily selection changes with this profile preference.
   revalidatePath("/browse/[[...path]]","page");revalidatePath("/research/resources");
   revalidatePath("/browse/verse-of-the-day");revalidatePath("/browse/verse-of-the-day/[date]","page");
-  if(form.has("project_bio_present")||form.has("public_bio_present"))revalidatePath("/projects","layout");
+  if(oneName.name_revision!==undefined||form.has("project_bio_present")||form.has("public_bio_present"))revalidatePath("/projects","layout");
   if(showCounts&&!await showCounts())redirect("/profile?error=counts");
   return redirect("/profile/view?saved=1");
 }
@@ -214,9 +234,7 @@ export async function saveAvatarChoice(raw:unknown,revision:string):Promise<{ok:
     :table.insert({...fields,user_id:user.id});
   const result=await write.select("updated_at").maybeSingle();
   if(result.error||!result.data||typeof result.data.updated_at!=="string")return failure("Your avatar could not be saved. Reload to review your current profile.");
-  // Invalidate only the account destination, not the active profile editor.
-  // The existing dx-avatar-saved event updates the mounted navigation/menu
-  // without throwing away unrelated unsaved profile fields.
-  revalidatePath("/settings","page");
+  // No revalidation: it would send this page again and replace the editor, losing unsaved edits.
+  // The menus follow the dx-avatar-saved event; other pages read the avatar when opened.
   return {ok:true,revision:result.data.updated_at};
 }
