@@ -1,22 +1,22 @@
-import {neutralControlSurfaceClass} from "./neutral-pill";
 import Link from "next/link";
 import { Plus, type LucideIcon } from "lucide-react";
 import type { ComponentProps, ComponentPropsWithRef } from "react";
 
 export type ActionVariant = "primary" | "tonal" | "quiet" | "outlined";
 
-const common = "inline-flex min-w-11 items-center justify-center gap-2 rounded-full text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring disabled:cursor-not-allowed disabled:opacity-50";
+// The box is the 44px target; the smaller visible pill is drawn by ::before, so nearby layout never changes.
+const common = "relative isolate inline-flex min-w-11 items-center justify-center gap-2 rounded-full text-sm font-medium before:absolute before:-z-10 before:rounded-full before:content-[''] focus-visible:outline-none focus-visible:before:outline-2 focus-visible:before:outline-offset-2 focus-visible:before:outline-focus-ring disabled:cursor-not-allowed disabled:opacity-50 forced-colors:before:border";
 const variants: Record<ActionVariant,string> = {
-  primary: "bg-md-primary text-md-on-primary hover:bg-md-primary-hover",
-  tonal: `${neutralControlSurfaceClass} hover:bg-md-surface-high`,
-  quiet: "text-fg-primary hover:bg-md-surface-high",
-  outlined: "border border-border-control bg-surface text-fg-primary hover:bg-md-surface-high",
+  primary: "before:bg-md-primary text-md-on-primary hover:before:bg-md-primary-hover",
+  tonal: "before:border before:border-border-subtle before:bg-md-dialog text-fg-primary hover:before:bg-md-surface-high active:before:bg-md-secondary-container",
+  quiet: "text-fg-primary hover:before:bg-md-surface-high active:before:bg-md-secondary-container",
+  outlined: "before:border before:border-border-control before:bg-surface text-fg-primary hover:before:bg-md-surface-high active:before:bg-md-secondary-container",
 };
 
-/** One density contract for standard actions; explicit icon-only form is a
- * square 44px target. Layout belongs to the caller, and never alters spacing. */
+/** One density contract for standard actions: a 36px pill inside a 44px target. The icon-only form is
+ * round. Full-screen sign-in forms draw the full 48px. Layout belongs to the caller, and never alters spacing. */
 export function actionButtonClass(variant: ActionVariant = "tonal", iconOnly = false, authentication = false): string {
-  return `${common} ${iconOnly ? "size-11 shrink-0 p-0" : `${authentication?"min-h-12":"min-h-11"} px-4 py-1.5 text-center`} ${variants[variant]}`;
+  return `${common} ${iconOnly ? "size-11 shrink-0 p-0 before:inset-1" : `${authentication?"min-h-12 before:inset-0":"min-h-11 before:inset-x-0 before:inset-y-1"} px-4 py-1.5 text-center`} ${variants[variant]}`;
 }
 
 type AddAppearance = { label: string; icon?: LucideIcon; iconOnly?: boolean; variant?: ActionVariant; className?: string };

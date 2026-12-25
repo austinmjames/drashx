@@ -7,6 +7,7 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 ### Local candidate, awaiting review
 Branch `claude/search-citations-approvals`, built on #589, which must merge first. Nothing here is applied to the hosted database.
 
+- Choices in a row share one pill track with one gray pill for the choice: reader options, settings, review filters, project tabs, articles, import, maps, timelines, research and profile visibility. Buttons look slimmer, 36px, inside the same 44px target, and have no shadow. Dark mode is charcoal instead of navy, in the offline reader too. No migration. (#332, #497)
 - Save, Send and Search are round icon buttons with one icon each (check, arrow, magnifier), through the shared `IconAction`. Names for screen readers and hover hints are unchanged. The button keeps keyboard focus while it works. Publish, delete, access, payment and sign-in keep their words. No migration. (#332, #497)
 - Neutral controls everywhere: chosen tabs, segments, chips and navigation are gray in Light, Dark and Sepia, and so are switches, checkboxes, radio buttons and sliders. Blue stays for the main action, links and focus. The offline reader uses the same colors. No migration. (#332, #497)
 - One `ExpandCollapse` control for the sidebars, the commentary and articles panel, and project scope: a small arrow in a 44px target that mirrors in Hebrew. `scripts/harness/primitives-entry.tsx` shows the shared controls in every state, size and theme. (#332, #497)
@@ -29,8 +30,8 @@ Verification: full test suite, local schema and access tests, production build, 
 
 ## December 24, 2026
 
-### Local candidate, awaiting review
-Branch `claude/keen-planck-6cfb80`. Pull request #589, open. Nothing here is applied to the hosted database.
+### Released to production
+Pull request #589, on `main` at `542ecb8`. Its nine migrations are applied and the public pages were checked. Project tools, direct messages and own-work import stay off until each is switched on.
 
 - Reader options: the title and Close button stay on screen while the options scroll, including on short phones and phones held sideways. Languages, Layout and Theme each use one shared single-row control. (#497, #498)
 - Measured signed-in pages, dark theme and taps on a local copy. All pages meet the load target. Selecting a verse on desktop responds in about half the time; on a phone it is still over target. See `docs/qa/performance-baseline.md`. (#452)

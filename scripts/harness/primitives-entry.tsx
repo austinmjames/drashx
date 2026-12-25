@@ -3,6 +3,7 @@ import { BookOpen, Columns2, Monitor, Moon, Rows2, Sun } from "lucide-react";
 import { useState } from "react";
 import { createRoot } from "react-dom/client";
 import { actionButtonClass, AddAction, type ActionVariant } from "../../app/components/action-button";
+import { segmentClass, segmentTrackClass } from "../../app/components/segment-class";
 import { IconAction } from "../../app/components/icon-action";
 import { ExpandCollapse } from "../../app/components/expand-collapse";
 import { infoPillClass } from "../../app/components/neutral-pill";
@@ -41,7 +42,7 @@ function Demo() {
       <label className="flex min-h-11 items-center gap-2 text-sm"><input type="radio" defaultChecked className="size-5" />Radio button</label>
       <input type="range" aria-label="Slider" className="h-11 w-full" /></div>
     <div className="flex min-w-0 flex-wrap content-start gap-2">{variants.map(v => <button key={v} type="button" className={actionButtonClass(v)}>{v[0].toUpperCase() + v.slice(1)}</button>)}<IconAction action="save" label="Save" type="button" /><IconAction action="send" label="Send" type="button" /><IconAction action="search" label="Search" type="button" /><IconAction action="save" label="Save" type="button" pending /><IconAction action="save" label="Save" type="button" disabled /><AddAction label="Add" /><AddAction label="Add note" iconOnly /><button type="button" disabled className={actionButtonClass("primary")}>Unavailable</button></div>
-    <div className="flex min-w-0 flex-wrap items-center gap-2"><span className={infoPillClass}>Draft</span>{["all", "people", "places"].map(id => <button key={id} type="button" aria-pressed={chip === id} onClick={() => setChip(id)} className="min-h-11 rounded-full px-4 text-sm capitalize text-fg-secondary aria-pressed:bg-md-secondary-container aria-pressed:font-semibold aria-pressed:text-md-on-secondary-container">{id}</button>)}<a href="#x" className="text-sm text-md-primary underline">A link</a></div>
+    <div className="flex min-w-0 flex-wrap items-center gap-2"><span className={infoPillClass}>Draft</span><div role="group" aria-label="Kind" className={`${segmentTrackClass} flex`}>{["all", "people", "places"].map(id => <button key={id} type="button" aria-pressed={chip === id} onClick={() => setChip(id)} className={`${segmentClass} capitalize`}>{id}</button>)}</div><a href="#x" className="text-sm text-md-primary underline">A link</a></div>
   </div>;
 }
 createRoot(document.getElementById("root")!).render(<Demo />);

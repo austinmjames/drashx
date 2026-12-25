@@ -1,3 +1,4 @@
+import { segmentClass, segmentTrackClass } from "@/app/components/segment-class";
 import {readMessageSettings} from "@/lib/direct-messages-server";
 import {MessagesLink} from "@/app/messages/messages-link";
 import { PageHeader } from "@/app/components/page-header";
@@ -26,7 +27,7 @@ import { openReviewReply } from "./action";
 
 export const metadata:Metadata={title:"Review",robots:{index:false,follow:false}};
 const pageSize=10;
-const tabClass="flex min-h-11 flex-1 min-w-0 items-center justify-center gap-1 rounded-full px-2 py-1.5 text-center text-sm text-fg-secondary aria-[current=page]:bg-md-secondary-container aria-[current=page]:font-semibold aria-[current=page]:text-fg-primary focus-visible:outline-2 focus-visible:outline-focus-ring";
+const tabClass=`${segmentClass} flex-1`;
 type ActivityRow=Omit<ReviewRow,"book_slug"|"book_title"|"chapter_number"|"verse_number"|"commentary_id"|"commentary_title"|"reply_author_id"|"edited_at"> & {
  source_kind:ReviewSource;book_slug:string|null;book_title:string|null;chapter_number:number|null;verse_number:number|null;
  commentary_id:number|null;article_id:number|null;item_title:string;reply_author_id:string|null;direct_reply:boolean;
@@ -121,7 +122,7 @@ async function ReviewBody({searchParams}:{searchParams:Promise<Record<string,unk
  const tabQuery=(mode:ReviewQuery["mode"])=>({mode,project:query.project,...(filtered&&query.user?{user:query.user}:{})});
  return <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-3 px-4 py-4 sm:px-6 sm:py-6">
   <PageHeader title="Review" actions={links}/>
-  <nav aria-label="Review filters" className="flex gap-1 rounded-full bg-md-surface-container p-1">
+  <nav aria-label="Review filters" className={`${segmentTrackClass} flex`}>
     <PendingRouteLink className={tabClass} href={reviewHref(tabQuery("unresolved"))} prefetch={false} aria-current={query.mode==="unresolved"?"page":undefined}>{filtered?"My commentary":"Unresolved"}{summary?` (${summary.unresolved})`:""}</PendingRouteLink>
     <PendingRouteLink className={tabClass} href={reviewHref(tabQuery(otherMode))} prefetch={false} aria-current={query.mode!=="unresolved"?"page":undefined}>{unified?"Mentions & replies":"Mentions"}{summary?` (${summary.mentions})`:""}</PendingRouteLink>
   </nav>

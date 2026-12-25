@@ -13,6 +13,7 @@ This lists what is in the code. [COMPONENT-CROSSWALK.md](COMPONENT-CROSSWALK.md)
 | Form fields | `Field`, `inputClass`, `fieldClass` | `app/components/form-field.tsx` |
 | On/off switch | `Switch`, `SwitchTrack` | `app/components/switch.tsx` |
 | One of 2–4 options | `Segmented` | `app/components/segmented.tsx` |
+| Choices that are links, tabs or radio buttons | `segmentTrackClass`, `segmentClass` | `app/components/segment-class.ts` |
 | Expand or collapse a rail, pane or section | `ExpandCollapse` | `app/components/expand-collapse.tsx` |
 | Menus and selects | `SelectMenu`, `FormSelectMenu` | `app/components/select-menu.tsx` |
 | Dialog or bottom sheet | `ModalDialog` | `app/components/modal-dialog.tsx` |
@@ -53,7 +54,7 @@ Check for dynamic use before deleting.
 - `app/components/project-passage-picker.tsx`
 - `app/components/writing-goal.tsx`
 
-## Every shared component (123)
+## Every shared component (124)
 
 "Used by" counts files that import it directly. Routes include indirect use.
 
@@ -105,7 +106,7 @@ Check for dynamic use before deleting.
 | `mobile-studio-modal.ts` | `bindMobileStudioModal` | 1 | `/projects/[slug]/commentary/[book]/[chapter]`, `/read/[book]/[chapter]` |
 | `mobile-workspace-navigation.tsx` | `MobileWorkspaceNavigation`, `GuestMobileWorkspaceNavigation` | 2 | every page |
 | `modal-dialog.tsx` | `ModalDialog` | 10 | every page |
-| `neutral-pill.ts` | `neutralControlSurfaceClass`, `neutralPillSurfaceClass`, `infoPillClass` | 15 | every page |
+| `neutral-pill.ts` | `neutralControlSurfaceClass`, `neutralPillSurfaceClass`, `infoPillClass` | 14 | every page |
 | `not-configured.tsx` | `NotConfigured` | 11 | `/`, `/account/details`, `/invite/[token]` and 7 more |
 | `outline-editor.tsx` | `OutlineEditor` | 1 | `/projects/[slug]/tools/[tool]` |
 | `page-back-link.tsx` | `pageBackControlClass`, `pageBackTitleRowClass`, `pageTitleRowClass`, `PageBackChevron`, `PageBackLink` | 12 | `/account/details`, `/admin`, `/browse/[[...path]]` and 62 more |
@@ -156,6 +157,7 @@ Check for dynamic use before deleting.
 | `scripture-search-dialog.tsx` | `ScriptureSearchDialog` | 1 | every page |
 | `section-display-registration.tsx` | `SectionDisplayRegistration` | 2 | `/projects/[slug]/sections/[work]/[[...segments]]`, `/read/sections/[work]/[[...segments]]` |
 | `section-export-button.tsx` | `SectionExportButton` | 2 | `/projects/[slug]/export`, `/projects/[slug]/sections/[work]/[[...segments]]` |
+| `segment-class.ts` | `segmentTrackClass`, `segmentClass` | 12 | every page |
 | `segmented.tsx` | `Segmented` | 1 | every page |
 | `select-menu.tsx` | `SelectMenu`, `FormSelectMenu` | 32 | every page |
 | `semantic-icons.ts` | `semanticIcons`, `projectDestinationIcons` | 11 | every page |

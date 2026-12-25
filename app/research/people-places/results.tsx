@@ -1,4 +1,5 @@
 "use client";
+import { segmentClass, segmentTrackClass } from "@/app/components/segment-class";
 import { pageTitleClass } from "@/app/components/page-header";
 import {useEffect,useState} from "react";
 import {researchNameLabel,researchReferenceLabel} from "@/lib/research-display";
@@ -35,8 +36,8 @@ export function PeoplePlacesSearch({people,places,sourceUrl}:{people:number;plac
    <label className="grid min-w-0 flex-1 gap-1 text-sm font-medium">Name or alias<input type="search" maxLength={100} autoComplete="off" value={draft} onChange={e=>setDraft(e.target.value)} placeholder="Mary, Bethlehem, אַבְרָהָם…" className="min-h-11 w-full min-w-0 rounded-full border border-border-control bg-surface px-4 text-base font-normal focus-visible:outline-2 focus-visible:outline-focus-ring"/></label>
    <ResearchSearchAction busy={!current}/>
   </form>
-  <div className="grid grid-cols-3 gap-1 rounded-full bg-md-surface-container p-1" role="group" aria-label="Entity type">
-   {([{id:"all",label:"All"},{id:"person",label:"People"},{id:"place",label:"Places"}] as const).map(item=><button key={item.id} type="button" aria-pressed={kind===item.id} onClick={()=>{setKind(item.id);setPage(1);}} className="min-h-11 rounded-full px-2 text-sm font-medium text-fg-secondary aria-pressed:bg-md-secondary-container aria-pressed:text-fg-primary focus-visible:outline-2 focus-visible:outline-focus-ring">{item.label}</button>)}
+  <div className={`${segmentTrackClass} grid grid-cols-3`} role="group" aria-label="Entity type">
+   {([{id:"all",label:"All"},{id:"person",label:"People"},{id:"place",label:"Places"}] as const).map(item=><button key={item.id} type="button" aria-pressed={kind===item.id} onClick={()=>{setKind(item.id);setPage(1);}} className={segmentClass}>{item.label}</button>)}
   </div>
   {!current?<div className="grid gap-2" aria-busy="true">{Array.from({length:5},(_,i)=><Skeleton key={i} className="h-20 w-full"/>)}</div>:!result?<StatusNotice tone="error" retry={()=>setAttempt(n=>n+1)}>The research catalog could not be loaded.</StatusNotice>:<>
    <p role="status" className="text-sm text-fg-secondary">{result.total.toLocaleString("en-US")} {result.total===1?"entry":"entries"}</p>

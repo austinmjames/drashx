@@ -1,3 +1,4 @@
+import { segmentClass, segmentTrackClass } from "@/app/components/segment-class";
 import { pageTitleClass } from "@/app/components/page-header";
 import {RemoveMember} from "./remove-member";
 import {previewMemberCleanup,removeMemberWithChoice} from "./remove-member-actions";
@@ -76,7 +77,7 @@ const projectSections = [
   { id: "people", label: "People", icon: UsersRound },
   { id: "settings", label: "Settings", icon: Settings },
 ] as const;
-const tabClass = "inline-flex min-h-11 min-w-0 items-center justify-center gap-1.5 rounded-full px-2 text-center text-xs font-medium focus-visible:outline-2 focus-visible:outline-focus-ring sm:gap-2 sm:px-4 sm:text-sm";
+const tabClass = `${segmentClass} px-2 sm:px-4`;
 
 const sectionToggleClass = "flex min-h-12 cursor-pointer list-none items-center gap-3 rounded-2xl px-4 py-2 text-sm font-medium focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus-ring [&::-webkit-details-marker]:hidden";
 
@@ -224,11 +225,11 @@ async function ProjectDetail({
         <span className={infoPillClass}>{PROJECT_ACCESS_LABELS[level]}</span>
       </header>
 
-      <nav aria-label="Project details sections" className="grid grid-cols-[1.1fr_1.15fr_0.85fr] gap-1 rounded-2xl bg-md-surface-container p-1 sm:flex sm:w-fit sm:rounded-full">
+      <nav aria-label="Project details sections" className={`${segmentTrackClass} grid grid-cols-[1.1fr_1.15fr_0.85fr] sm:flex sm:w-fit`}>
         {projectSections.map(({ id, label, icon: Icon }) => (
           <PendingRouteLink key={id} href={`/projects/${encodeURIComponent(slug)}?tab=${id}`} scroll={false}
             aria-current={activeSection === id ? "page" : undefined}
-            className={`${tabClass} ${activeSection === id ? "bg-md-secondary-container text-md-on-secondary-container" : "text-fg-secondary hover:bg-md-surface-high"}`}>
+            className={tabClass}>
             <Icon aria-hidden="true" className="size-4 shrink-0" />
             <span>{label}</span>
           </PendingRouteLink>

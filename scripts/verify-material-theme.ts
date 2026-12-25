@@ -42,7 +42,7 @@ for (const theme of [":root", ".dark", ':root[data-theme="sepia"]']) {
   const channels = rgb(role("--highlight-selection"));
   assert.match(block,new RegExp("--dx-select-chevron:[^;]+%23"+role("--text-secondary").slice(1),"i"),theme+" native select chevron must follow the shared muted-text role");
   const expected=theme.includes("sepia")?{"--bg-canvas":"#f4efe6","--bg-surface":"#fbf7f0","--border-subtle":"#e2d9c8","--text-primary":"#2d241b","--text-secondary":"#635547","--md-sys-color-primary":"#1e56a0","--highlight-selection":"#efe6d5","--highlight-active-verse":"#1e56a0","--status-confirm":"#1d6e35","--status-warning":"#925400","--status-error":"#a51d2a"}:
-    theme===".dark"?{"--bg-canvas":"#12151b","--bg-surface":"#1a1f28","--border-subtle":"#2d3542","--text-primary":"#e8eaed","--text-secondary":"#9aa0a6","--md-sys-color-primary":"#8ab4f8"}:
+    theme===".dark"?{"--bg-canvas":"#151617","--bg-surface":"#1c1d1f","--border-subtle":"#303235","--text-primary":"#e8eaed","--text-secondary":"#a0a3a7","--md-sys-color-primary":"#8ab4f8"}:
     {"--bg-canvas":"#f7f9fc","--bg-surface":"#ffffff","--border-subtle":"#e0e3eb","--text-primary":"#1f2937","--text-secondary":"#5f6368","--md-sys-color-primary":"#1965ce","--md-sys-color-secondary-container":"#dcdfe4"};
   // Shared blue is darkened slightly from the reference #1A73E8 in Light
   // so links and icons remain accessible on the actual tinted reading surfaces.

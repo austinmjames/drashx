@@ -13,7 +13,7 @@ function AcceptanceButton({ agreed }: { agreed: boolean }) {
     <button
       type="submit"
       disabled={!agreed || pending}
-      className={`${accountButtonClass} disabled:cursor-not-allowed disabled:bg-md-surface-container disabled:hover:bg-md-surface-container disabled:text-foreground/60`}
+      className={`${accountButtonClass} disabled:cursor-not-allowed disabled:before:bg-md-surface-container disabled:hover:before:bg-md-surface-container disabled:text-foreground/60`}
     >
       <Check aria-hidden="true" className="size-4" />
       {pending ? "Saving acceptance…" : "Accept terms"}

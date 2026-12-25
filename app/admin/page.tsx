@@ -1,3 +1,4 @@
+import { segmentClass, segmentTrackClass } from "@/app/components/segment-class";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
@@ -14,7 +15,7 @@ import { ReportStateButton } from "./report-actions";
 
 export const metadata: Metadata = { title: "Admin · DrashX", robots: { index: false, follow: false } };
 type Props = { searchParams: Promise<{ show?: string; before?: string }> };
-const link = "inline-flex min-h-11 items-center justify-center rounded-full px-5 text-sm font-medium text-fg-secondary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring aria-[current=page]:bg-md-secondary-container aria-[current=page]:text-md-on-secondary-container";
+const link = `${segmentClass} px-5`;
 
 function Person({ person }: { person: MessagePerson }) {
   return <span className="min-w-0 wrap-anywhere text-fg-primary">{person.name && <bdi>{person.name} </bdi>}{person.handle ? `@${person.handle}` : !person.name && "Unknown account"}</span>;
@@ -30,7 +31,7 @@ async function Content({ searchParams }: Props) {
   return <main className="mx-auto grid w-full max-w-3xl min-w-0 flex-1 content-start gap-4 px-4 py-4 sm:px-6 sm:py-6">
     <PageHeader title="Admin" back={{ href: "/settings", label: "Back to Settings" }} />
     <h2 className="text-base font-semibold">Message reports</h2>
-    <nav aria-label="Message reports" className="flex w-fit gap-1 rounded-full bg-md-surface-container p-1">
+    <nav aria-label="Message reports" className={`${segmentTrackClass} flex w-fit`}>
       <Link prefetch={false} href="/admin" aria-current={closed ? undefined : "page"} className={link}>Open{access.openReports > 0 && ` · ${access.openReports}`}</Link>
       <Link prefetch={false} href="/admin?show=closed" aria-current={closed ? "page" : undefined} className={link}>Closed</Link>
     </nav>
