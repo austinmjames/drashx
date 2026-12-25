@@ -40,7 +40,7 @@ async function main() {
   const cheeks = avatarOptions.blush.map(blush => Number(avatarSvg({ ...startingAvatar, blush }).match(/<ellipse[^>]*rx="([\d.]+)"[^>]*#blushGrad/u)?.[1] ?? 0));
   assert(cheeks[0] === 0 && cheeks.every((size, at) => !at || size > cheeks[at - 1]), `Blush ${cheeks}`);
   assert(draws({ sidelocks: "long", hair: "none" }, { hairColor: "white" }) && !draws({ sidelocks: "long" }, { beardColor: "white" }), "Sidelocks are hair");
-  assert.doesNotMatch(avatarSvg({ ...startingAvatar, extra: "name-tag" }), /<text/u);
+  for (const extra of ["name-tag", "black-name-tag"] as const) assert.doesNotMatch(avatarSvg({ ...startingAvatar, extra }), /<text/u);
 
   assert.deepEqual(parseAvatar(startingAvatar), startingAvatar);
   for (const bad of [null, "x", [], {}, { ...startingAvatar, face: "toString" }, { ...startingAvatar, skin: 3 }, { background: "blue", foreground: "navy", icon: "book", letter: null }]) assert.equal(parseAvatar(bad), null);

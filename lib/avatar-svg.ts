@@ -36,7 +36,7 @@ const mouthParts: Record<Avatar["mouth"], string> = { smile: "smile", gentle: "g
 const glassesParts: Record<Exclude<Avatar["glasses"], "none">, string> = { round: "round-dark", rectangular: "rectangular", browline: "browline", "cat-eye": "cat-eye", aviator: "aviator-shades", sport: "sport-shades", goggles: "snow-goggles" };
 const necklaceParts: Record<Exclude<Avatar["necklace"], "none">, string> = { "silver-star": "star-of-david-silver", "gold-star": "star-of-david-gold", "silver-cross": "cross-silver", "gold-cross": "cross-gold", "silver-crescent": "crescent-silver", "gold-crescent": "crescent-gold" };
 const extraParts: Record<Exclude<Avatar["extra"], "none">, string> = {
-  "bow-tie": "bowtie-red", rose: "rose-tuck", "name-tag": "name-tag", monocle: "monocle", glow: "glow", "angel-wings": "angel-wings", "demon-wings": "demon-wings", "rubber-duck": "shoulder-duck", "party-horn": "party-horn", cigar: "cigar",
+  "bow-tie": "bowtie-red", rose: "rose-tuck", "name-tag": "name-tag", "black-name-tag": "black-name-tag", monocle: "monocle", glow: "glow", "angel-wings": "angel-wings", "demon-wings": "demon-wings", "rubber-duck": "shoulder-duck", "party-horn": "party-horn", cigar: "cigar",
 };
 
 /** Which part of the picture a small preview shows. */
@@ -68,7 +68,7 @@ export function avatarSvg(avatar: Avatar, view: AvatarView = "all"): string {
   const hairLayer = (at: "front" | "back") => { const drawn = layer(at, "hair"); return drawn && pressed ? `<g clip-path="url(#hairClip${male ? "Male" : "Female"}ClosedHat)">${drawn}</g>` : drawn; };
   // With no hair under it, a kippah sits lower.
   const bare = avatar.hair === "none" && avatar.hat.endsWith("kippah");
-  const extra = avatar.extra, prop = extra === "none" ? "" : part(`prop--unisex--${extraParts[extra]}`), behind = extra === "glow" || extra.endsWith("-wings"), worn = extra === "bow-tie" || extra === "name-tag";
+  const extra = avatar.extra, prop = extra === "none" ? "" : part(`prop--unisex--${extraParts[extra]}`), behind = extra === "glow" || extra.endsWith("-wings"), worn = extra === "bow-tie" || extra.endsWith("name-tag");
   // Sliders. The ranges are the artwork's safe ones: larger parts would leave a beard or run into the brows.
   const size = (step: string, least: number, most: number) => +step < 3 ? least + (1 - least) * +step / 3 : 1 + (most - 1) * (+step - 3) / 3;
   const scaled = (drawn: string, x: number, y: number, scale: number) => scale === 1 ? drawn : `<g transform="translate(${+(x * (1 - scale)).toFixed(2)} ${+(y * (1 - scale)).toFixed(2)}) scale(${+scale.toFixed(3)})">${drawn}</g>`;

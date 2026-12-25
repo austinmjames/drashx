@@ -36,7 +36,7 @@ export const avatarOptions = {
   outfitSecond: colors,
   necklace: ["none", "silver-star", "gold-star", "silver-cross", "gold-cross", "silver-crescent", "gold-crescent"],
   ears: ["none", "studs", "hoops", "drops", "earbuds", "headphones"],
-  extra: ["none", "bow-tie", "rose", "name-tag", "monocle", "glow", "angel-wings", "demon-wings", "rubber-duck", "party-horn", "cigar"],
+  extra: ["none", "bow-tie", "rose", "name-tag", "monocle", "glow", "angel-wings", "demon-wings", "rubber-duck", "party-horn", "cigar", "black-name-tag"],
   background: hueNames,
 } as const;
 export type AvatarField = keyof typeof avatarOptions;

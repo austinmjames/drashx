@@ -25,7 +25,7 @@ function groups(avatar: Avatar): LookGroup<Avatar>[] {
     { key: "hat", label: "Hat", fields: [...(["none", "crown", "tiara"].includes(avatar.hat) ? [] : [cloth("hatColor", "Color"), cloth("hatSecond", "Second color")]), tiles("hat", "Style")] },
     { key: "outfit", label: "Outfit", fields: [cloth("outfitColor", "Color"), ...(avatar.outfit === "clerical" ? [] : [cloth("outfitSecond", "Second color")]), tiles("outfit", "Style")] },
     { key: "glasses", label: "Glasses", fields: [...(avatar.glasses === "none" ? [] : [cloth("glassesColor", "Color"), cloth("glassesSecond", "Second color")]), tiles("glasses", "Style")] },
-    { key: "extras", label: "Extras", fields: [tiles("ears", "Ears"), tiles("necklace", "Necklace"), tiles("extra", "More"), colors("background", "Background", value => hues[value as Hue][0])] },
+    { key: "extras", label: "Extras", fields: [tiles("ears", "Ears"), tiles("necklace", "Necklace"), { ...tiles("extra", "More"), name: value => value === "name-tag" ? "White name tag" : lookName(value) }, colors("background", "Background", value => hues[value as Hue][0])] },
   ];
 }
 /** Choosing something a wrap would cover takes the wrap off, so a choice always shows. */
