@@ -27,7 +27,7 @@ export interface ProjectIconSvgProps {
    * Defaults to a hash of the config combined with React's useId().
    */
   idPrefix?: string;
-  /** Subtle ambient shadow around the outer frame (ideal for hero sizes). */
+  /** Legacy caller prop retained; artwork is intentionally flat. */
   elevated?: boolean;
 }
 
@@ -384,19 +384,22 @@ function renderBookOrFolioStructure(
 ): string {
   if (frame === "book-spine") {
     return `
-      <rect x="34" y="16" width="24" height="224" fill="#000000" opacity="0.22"/>
-      <line x1="58" y1="16" x2="58" y2="240" stroke="#FFFFFF" stroke-width="1.4" opacity="0.28"/>
-      <line x1="56" y1="16" x2="56" y2="240" stroke="#000000" stroke-width="1.6" opacity="0.3"/>
-      <rect x="210" y="24" width="12" height="208" rx="3" fill="${palette.isLight ? "#D8C6A7" : "#FFFFFF"}" opacity="${palette.isLight ? 0.55 : 0.14}"/>
+      <rect x="34" y="16" width="24" height="224" fill="${palette.foregroundSecondary}" opacity="0.32"/>
+      <line x1="58" y1="16" x2="58" y2="240" stroke="${palette.foreground}" stroke-width="2" opacity="0.24"/>
     `;
   }
   if (frame === "open-folio") {
     return `
-      <line x1="128" y1="42" x2="128" y2="214" stroke="#000000" stroke-width="2.2" opacity="0.18"/>
-      <line x1="129.5" y1="42" x2="129.5" y2="214" stroke="#FFFFFF" stroke-width="1.2" opacity="0.24"/>
+      <line x1="128" y1="42" x2="128" y2="214" stroke="${palette.foreground}" stroke-width="2" opacity="0.25"/>
     `;
   }
   return "";
+}
+
+/** Palette swatches match the actual flat graphic. An expressly named gradient
+ * remains available; the rest use the representative color without sheen. */
+export function projectIconPaletteFill(palette:ProjectIconPalette):string {
+  return palette.id==="dawn-gradient"?palette.swatchCss:palette.stops[Math.floor(palette.stops.length/2)]?.color??palette.foreground;
 }
 
 /**
@@ -414,6 +417,8 @@ export function buildProjectIconSvgInner(
   const stableSeed = `${config.frame}-${config.palette}-${config.texture}-${config.emblem}-${config.accent}-${config.overlayMode}-${config.monogramText}-${config.badgeText}-${config.customForeground ?? ""}`;
   const prefix = (idPrefix ? `${idPrefix}-` : "dx-") + hashProjectIconId(stableSeed);
   const coords = gradientCoords(palette.angle);
+  const flatFill=projectIconPaletteFill(palette);
+  const explicitGradient=palette.id==="dawn-gradient";
   const framePath = getFramePath(config.frame, 0);
   const fg = config.customForeground || palette.foreground;
   const fg2 = config.customForeground || palette.foregroundSecondary;
@@ -497,7 +502,7 @@ export function buildProjectIconSvgInner(
   } else if (config.accent === "inner-emboss") {
     const bevelPath = getFramePath(framePath ? config.frame : "squircle", 2);
     accentMarkup = `
-      <path d="${bevelPath}" fill="none" stroke="url(#${prefix}-bevel)" stroke-width="4" opacity="0.85"/>
+      <path d="${bevelPath}" fill="none" stroke="${activeRim}" stroke-width="2.5" opacity="0.75"/>
     `;
   } else if (config.accent === "corner-spark") {
     const sparkX = config.frame === "medallion" ? 186 : 196;
@@ -536,31 +541,14 @@ export function buildProjectIconSvgInner(
       <clipPath id="${prefix}-clip">
         <path d="${framePath}"/>
       </clipPath>
-      <linearGradient id="${prefix}-bg" x1="${coords.x1}" y1="${coords.y1}" x2="${coords.x2}" y2="${coords.y2}">
-        ${stopsMarkup}
-      </linearGradient>
-      <radialGradient id="${prefix}-glow" cx="50%" cy="32%" r="68%">
-        <stop offset="0%" stop-color="${palette.glowColor}" stop-opacity="0.85"/>
-        <stop offset="100%" stop-color="${palette.glowColor}" stop-opacity="0"/>
-      </radialGradient>
-      <linearGradient id="${prefix}-sheen" x1="0%" y1="0%" x2="0%" y2="100%">
-        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="${palette.isLight ? 0.4 : 0.22}"/>
-        <stop offset="48%" stop-color="#FFFFFF" stop-opacity="0"/>
-        <stop offset="100%" stop-color="#000000" stop-opacity="${palette.isLight ? 0.08 : 0.22}"/>
-      </linearGradient>
-      <linearGradient id="${prefix}-bevel" x1="0%" y1="0%" x2="0%" y2="100%">
-        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72"/>
-        <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.06"/>
-        <stop offset="100%" stop-color="#000000" stop-opacity="0.35"/>
-      </linearGradient>
+      ${explicitGradient?`<linearGradient id="${prefix}-bg" x1="${coords.x1}" y1="${coords.y1}" x2="${coords.x2}" y2="${coords.y2}">${stopsMarkup}</linearGradient>`:''}
+      ${config.texture==="radial-glow"?`<radialGradient id="${prefix}-glow" cx="50%" cy="32%" r="68%"><stop offset="0%" stop-color="${palette.glowColor}" stop-opacity="0.65"/><stop offset="100%" stop-color="${palette.glowColor}" stop-opacity="0"/></radialGradient>`:''}
       ${textureDefs}
     </defs>
     <g clip-path="url(#${prefix}-clip)">
-      <rect width="256" height="256" fill="url(#${prefix}-bg)"/>
-      <rect width="256" height="256" fill="url(#${prefix}-glow)" opacity="0.18"/>
+      <rect data-project-icon-flat-fill="true" width="256" height="256" fill="${explicitGradient?`url(#${prefix}-bg)`:flatFill}"/>
       ${textureOverlay}
       ${structuralDetails}
-      <rect width="256" height="256" fill="url(#${prefix}-sheen)"/>
       ${centerpiece}
       ${accentMarkup}
     </g>
@@ -586,7 +574,7 @@ export function renderProjectIconSvgString(
 
 /**
  * Crisp, layered, deterministic SVG renderer for DrashX project icons.
- * Looks razor-sharp at 24px list icons and luxurious at 256px–512px hero sizes.
+ * Flat, clean artwork at both small list and large preview sizes.
  */
 export const ProjectIconSvg: React.FC<ProjectIconSvgProps> = ({
   config,
@@ -594,7 +582,6 @@ export const ProjectIconSvg: React.FC<ProjectIconSvgProps> = ({
   className,
   title,
   idPrefix,
-  elevated = false,
 }) => {
   const reactId = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const safePrefix = `dx-${reactId}-${idPrefix?.replace(/[^a-zA-Z0-9_-]/g, "") ?? ""}`;
@@ -610,13 +597,6 @@ export const ProjectIconSvg: React.FC<ProjectIconSvgProps> = ({
       role={title ? "img" : undefined}
       aria-label={title}
       aria-hidden={title ? undefined : true}
-      style={
-        elevated
-          ? {
-              filter: "drop-shadow(0 18px 34px rgba(15, 23, 42, 0.16)) drop-shadow(0 4px 10px rgba(15, 23, 42, 0.08))",
-            }
-          : undefined
-      }
       dangerouslySetInnerHTML={{ __html: innerHtml }}
     />
   );
