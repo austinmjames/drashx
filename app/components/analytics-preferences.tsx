@@ -7,7 +7,7 @@ import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react"
 import {
   getAnalyticsChoice, setAnalyticsChoice, subscribeAnalyticsChoice, type AnalyticsChoiceSnapshot,
 } from "@/lib/analytics-preference-store";
-import { analyticsNoticeVersion, publicAnalyticsPage, type AnalyticsChoice } from "@/lib/analytics-privacy";
+import { analyticsNoticeVersion, analyticsVisitPattern, mayAskAboutAnalytics, publicAnalyticsPage, type AnalyticsChoice } from "@/lib/analytics-privacy";
 import { accountSecondaryButtonClass } from "./account-fields";
 import { StatusNotice } from "./status-notice";
 
@@ -24,10 +24,15 @@ function AnalyticsChoices({ onChoose }: { onChoose: (choice: AnalyticsChoice) =>
   </div>;
 }
 
+const visitKey = "drashx.analytics-visit";
+/** One random number for this tab, kept through reloads so a reload is not a new visitor. It is dropped when analytics is turned off. */
 function visitId() {
-  const pair = crypto.getRandomValues(new Uint32Array(2));
-  return `${pair[0] || 1}.${pair[1] || 1}`;
+  try { const kept = window.sessionStorage.getItem(visitKey); if (kept && analyticsVisitPattern.test(kept)) return kept; } catch { /* a new one is made */ }
+  const pair = crypto.getRandomValues(new Uint32Array(2)), made = `${pair[0] || 1}.${pair[1] || 1}`;
+  try { window.sessionStorage.setItem(visitKey, made); } catch { /* it lasts until the next reload */ }
+  return made;
 }
+function forgetVisit() { try { window.sessionStorage.removeItem(visitKey); } catch { /* nothing was kept */ } }
 
 export function AnalyticsConsent() {
   const pathname = usePathname();
@@ -40,6 +45,7 @@ export function AnalyticsConsent() {
 
   useEffect(() => {
     if (choice !== "allow") {
+      if (choice !== null) forgetVisit();
       visit.current = null;
       last.current = "";
       return;
@@ -57,7 +63,7 @@ export function AnalyticsConsent() {
     return () => controller.abort();
   }, [choice, page, pathname]);
 
-  if (!page || (choice !== "unselected" && !error)) return null;
+  if (!pathname || !mayAskAboutAnalytics(pathname) || (choice !== "unselected" && !error)) return null;
   return <aside aria-labelledby={headingId}
     className="fixed inset-x-3 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-20 mx-auto grid gap-2 rounded-2xl bg-md-dialog p-4 text-fg-primary shadow-xl ring-1 ring-border-subtle sm:max-w-md md:bottom-4 md:m-0 md:start-auto md:end-4">
     <h2 id={headingId} className="text-sm font-semibold">Optional analytics</h2>

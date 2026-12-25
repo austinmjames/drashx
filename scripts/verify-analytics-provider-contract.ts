@@ -17,7 +17,10 @@ for (const category of Object.keys(publicAnalyticsLabels)) {
   assert.equal(wireBody.events.length, 1);
   const [{name, params}] = wireBody.events;
   assert.equal(name, "page_view");
-  assert.deepEqual(Object.keys(params).sort(), ["page_location", "page_referrer", "page_title"]);
+  assert.deepEqual(Object.keys(params).sort(), ["engagement_time_msec", "page_location", "page_referrer", "page_title", "session_id"]);
+  // Without both, Google counts the page view and no visitor (#388). Neither may carry anything new or measured.
+  assert.equal(params.session_id, view.visit.split(".")[0]);
+  assert.equal(params.engagement_time_msec, 1);
   assert.equal(params.page_location, "https://www.drashx.com" + publicAnalyticsLabels[view.page][1]);
   assert.equal(params.page_title, publicAnalyticsLabels[view.page][0]);
   assert.equal(params.page_referrer, "");
