@@ -56,11 +56,12 @@ async function verifyAvatarMaker(page,origin,width) {
  const profileUrl=origin+"/profile",edit=page.getByRole("button",{name:"Edit avatar",exact:true}),dialog=page.getByRole("dialog",{name:"Avatar",exact:true});
  const plain=edit.locator('[data-avatar="default"]'),saved=edit.locator('[data-avatar="custom"]');
  const braid=dialog.getByRole("radio",{name:"Braid",exact:true}),save=dialog.getByRole("button",{name:"Save avatar",exact:true});
- const open=async()=>{await page.goto(profileUrl);assert.equal(new URL(page.url()).origin+new URL(page.url()).pathname,profileUrl,"fixture scope changed");await edit.waitFor();};
+ const open=async()=>{await page.goto(profileUrl);assert.equal(new URL(page.url()).origin+new URL(page.url()).pathname,profileUrl,"fixture scope changed");await plain.or(saved).waitFor();};
  const hair=async()=>{await edit.click();await dialog.getByRole("tab",{name:"Hair",exact:true}).click();};
  let attempted=false;
  try{
   await open();
+  for(let i=0;i<20&&!await edit.isEnabled();i++)await page.waitForTimeout(250);
   assert(await edit.isEnabled(),"the avatar maker is switched off on staging");
   // A saved avatar is someone else's fixture state; no edits permitted.
   assert.equal(await plain.count(),1,"expected the synthetic owner's default avatar");
