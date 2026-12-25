@@ -4,11 +4,12 @@ import {fitMapViewport,mapViewportDefault,panMapViewport,worldZoomMax,zoomMapVie
 import type {MapRegion} from "@/lib/research-maps";
 import {geographyLayers} from "@/lib/world-map";
 
-/** Drag to move, scroll or pinch to zoom, as on any map. With the map focused: arrow keys, plus, minus and 0. */
+/** Drag to move, scroll, pinch or double-tap to zoom, as on any map. At its closest, a double tap goes back to the start,
+ * so one finger is enough. With the map focused: arrow keys, plus, minus and 0. */
 export function useWorldViewport(world:MapRegion,initial:MapViewport=mapViewportDefault){
  const {width,height}=world;
  const [view,setView]=useState(initial),[markerScale,setMarkerScale]=useState(2);
- const ref=useRef<SVGSVGElement>(null),pointers=useRef(new Map<number,{x:number;y:number;startX:number;startY:number}>()),dragged=useRef(false),viewZoom=useRef(initial.zoom);
+ const ref=useRef<SVGSVGElement>(null),pointers=useRef(new Map<number,{x:number;y:number;startX:number;startY:number}>()),dragged=useRef(false),lastTap=useRef({at:0,x:0,y:0}),viewZoom=useRef(initial.zoom);
  useEffect(()=>{viewZoom.current=view.zoom;},[view.zoom]);
  useEffect(()=>{
   const el=ref.current;if(!el)return;
@@ -59,7 +60,14 @@ export function useWorldViewport(world:MapRegion,initial:MapViewport=mapViewport
    if(step)pan(step[0],step[1]);else if(e.key==="+"||e.key==="=")zoom(1.6);else if(e.key==="-")zoom(1/1.6);else if(e.key==="0")reset();else return;
    e.preventDefault();
   },
-  onPointerUp:release,onPointerCancel:release,
+  onPointerUp(e:PointerEvent<SVGSVGElement>){
+   const held=pointers.current.delete(e.pointerId),box=ref.current?.getBoundingClientRect(),before=lastTap.current;
+   // A place marker has its own tap.
+   if(!held||dragged.current||(e.target as Element).closest("[data-point],.cursor-pointer")||pointers.current.size||!box?.width||!box.height){lastTap.current={at:0,x:0,y:0};return;}
+   if(e.timeStamp-before.at>350||Math.hypot(e.clientX-before.x,e.clientY-before.y)>24){lastTap.current={at:e.timeStamp,x:e.clientX,y:e.clientY};return;}
+   lastTap.current={at:0,x:0,y:0};
+   if(viewZoom.current>=worldZoomMax)reset();else zoom(3,(e.clientX-box.left)/box.width,(e.clientY-box.top)/box.height);
+  },onPointerCancel:release,
   onPointerLeave(e:PointerEvent<SVGSVGElement>){if(!e.currentTarget.hasPointerCapture(e.pointerId))release(e);},
  };
  return {world,view,ref,zoom,pan,fit,reset,locate,handlers,
