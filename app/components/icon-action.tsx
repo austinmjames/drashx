@@ -31,7 +31,7 @@ export function IconAction({ action, label, pending = false, pendingLabel = "Sav
   const held = busy && !keepEnabled;
   // While it works the button ignores presses but is not `disabled`, which would drop keyboard focus.
   return <>
-    <button {...button} type={type} onClick={event => { if (held || idle) event.preventDefault(); else onClick?.(event); }} aria-disabled={held || idle || undefined} aria-busy={busy || undefined} aria-label={held ? pendingLabel : label} title={label} data-icon-action={action} className={`${actionButtonClass(variant, true)} ${held ? "cursor-wait opacity-70" : idle ? "cursor-default opacity-50" : ""}`}>
+    <button {...button} type={type} onClick={event => { if (held || idle) event.preventDefault(); else onClick?.(event); }} aria-disabled={held || idle || undefined} aria-busy={busy || undefined} aria-label={held ? pendingLabel : label} title={label} data-icon-action={action} className={`${actionButtonClass(variant, true)} ${held ? "cursor-wait" : idle ? "cursor-default" : ""}`}>
       <Icon aria-hidden="true" className={`size-5 shrink-0 ${busy ? "motion-safe:animate-spin" : action === "send" ? "rtl:rotate-180" : ""}`} />
     </button>
     <span role="status" className="sr-only">{busy ? pendingLabel : ""}</span>

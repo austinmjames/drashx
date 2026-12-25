@@ -66,7 +66,7 @@ export function GlobalNavigationClient({ account, projectSlugs, initialPath }: {
       <aside className={`fixed bottom-0 start-0 top-[var(--site-header-height,5rem)] z-20 flex flex-col border-e border-border-subtle bg-md-surface-container ${compact?"w-14":"w-52"}`}>
         <ExpandCollapse name="sidebar" side="start" placement="edge" controls="workspace-rail" expanded={!compact} onToggle={()=>setCompact(v=>!v)}/>
         <nav id="workspace-rail" aria-label="Workspace navigation" className="flex min-h-0 flex-1 flex-col border-t border-border-subtle p-1.5">
-          <ul className="dx-scroll grid min-h-0 min-w-0 flex-1 content-start gap-1 overflow-y-auto">
+          <ul className={`dx-scroll grid min-h-0 min-w-0 flex-1 content-start gap-1 overflow-y-auto ${compact?"[scrollbar-gutter:auto]! [scrollbar-width:none]!":""}`}>
             {destinations.map(item=><li key={item.label} className="min-w-0">{link(item)}</li>)}
             {!account.signedIn&&<li className="min-w-0">{link({label:"Log in",href:"/login",icon:LogIn,current:pathname==="/login"})}</li>}
           </ul>
