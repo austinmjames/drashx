@@ -1,4 +1,4 @@
-import { parseAvatarSelection, type AvatarSelection } from "./avatar-selection";
+import { parseAvatar, type Avatar } from "./avatar";
 import { usernameShape } from "./username-status";
 import { MESSAGE_AUDIENCES, type MessageAudience } from "./message-request-audience";
 
@@ -8,7 +8,7 @@ export const MESSAGE_PAGE = 50;
 export const messageAudienceOptions: { value: MessageAudience; label: string }[] = [
   { value: "off", label: "No one" }, { value: "friends", label: "Friends" }, { value: "followers", label: "Followers" }, { value: "public", label: "Everyone" }];
 export const REPORT_REASONS = [{ value: "spam", label: "Spam" }, { value: "harassment", label: "Harassment" }, { value: "threat", label: "Threat" }, { value: "other", label: "Something else" }] as const;
-export type MessagePerson = { handle: string | null; name: string | null; avatar: AvatarSelection | null };
+export type MessagePerson = { handle: string | null; name: string | null; avatar: Avatar | null };
 export type ConversationRow = MessagePerson & { id: string; at: string; muted: boolean; sent: boolean; preview: string; mine: boolean; unread: boolean };
 export type DirectMessage = { id: number; body: string; mine: boolean; at: string };
 export type Conversation = MessagePerson & { id: string; muted: boolean; state: "accepted" | "sent" | "request" | "declined"; canSend: boolean; messages: DirectMessage[] };
@@ -18,7 +18,7 @@ export const conversationId = (value: unknown): string | null => typeof value ==
 export const isAudience = (value: unknown): value is MessageAudience => MESSAGE_AUDIENCES.includes(value as MessageAudience);
 const record = (value: unknown) => value && typeof value === "object" && !Array.isArray(value) ? value as Record<string, unknown> : null;
 const date = (value: unknown): value is string => typeof value === "string" && !Number.isNaN(Date.parse(value));
-const person = (r: Record<string, unknown>): MessagePerson => ({ handle: typeof r.handle === "string" && usernameShape.test(r.handle) ? r.handle : null, name: typeof r.name === "string" && r.name.trim() ? r.name : null, avatar: parseAvatarSelection(r.avatar) });
+const person = (r: Record<string, unknown>): MessagePerson => ({ handle: typeof r.handle === "string" && usernameShape.test(r.handle) ? r.handle : null, name: typeof r.name === "string" && r.name.trim() ? r.name : null, avatar: parseAvatar(r.avatar) });
 export const personLabel = (p: MessagePerson) => p.name ?? (p.handle ? `@${p.handle}` : "Former member");
 
 export function decodeMessageSettings(value: unknown): { audience: MessageAudience; unread: number } | null {

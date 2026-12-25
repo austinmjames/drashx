@@ -11,7 +11,7 @@ import { currentUser } from "@/lib/supabase/server";
 import { languageLabel, profileTradition } from "@/lib/profile-options";
 import { currentPrivacyPublication, legacyPrivacyVersion } from "@/lib/privacy-publication";
 import { profilePublicationIntent, matchesPublicationChoice, profileColumnUnavailable } from "@/lib/profile-publication-intent.mjs";
-import {parseAvatarSelection,isCustomAvatar} from "@/lib/avatar-selection";
+import {parseAvatar,isCustomAvatar} from "@/lib/avatar";
 import {sanitizeCustomAvatar,hasAvatarSlots,hasAvatarStudio,hasAvatarRedesign} from "@/lib/custom-avatar";
 import { httpsProfileUrl, interestKeys } from "@/lib/public-profile";
 
@@ -119,7 +119,7 @@ export async function saveProfileDraft(form:FormData) {
   let avatarFields={};
   if(form.has("avatar_present")){
     let raw:unknown;try{raw=JSON.parse(text("avatar_style"));}catch{return fail("avatar");}
-    const avatar=parseAvatarSelection(raw);if(raw!==null&&!avatar)return fail("avatar");
+    const avatar=parseAvatar(raw);if(raw!==null&&!avatar)return fail("avatar");
     // Redesigned recipes require the explicit revision-checked avatar action.
     if(isCustomAvatar(avatar)&&hasAvatarRedesign(avatar))return fail("avatar");
     avatarFields={avatar_style:avatar,show_avatar_public:!!avatar&&form.has("show_avatar_public"),show_avatar_project:!!avatar&&form.has("show_avatar_project")};
@@ -176,7 +176,7 @@ export async function saveAvatarChoice(raw:unknown,revision:string):Promise<{ok:
   const {supabase,user}=await currentUser();
   const failure=(message:string)=>({ok:false as const,message});
   if(!supabase||!user)return failure("Sign in before editing your avatar.");
-  const parsedAvatar=parseAvatarSelection(raw);
+  const parsedAvatar=parseAvatar(raw);
   if(raw!==null&&!parsedAvatar)return failure("Choose a valid avatar.");
   const avatar=isCustomAvatar(parsedAvatar)?sanitizeCustomAvatar(parsedAvatar):parsedAvatar;
   const current=await supabase.from("public_profile_drafts").select("handle,updated_at")

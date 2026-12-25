@@ -2,7 +2,6 @@ import { PageHeader } from "@/app/components/page-header";
 import { infoPillClass } from "@/app/components/neutral-pill";
 import { actionButtonClass } from "@/app/components/action-button";
 import type { Metadata } from "next";
-import {defaultAvatar} from "@/lib/avatar-options";
 import { LockKeyhole, Pencil } from "lucide-react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -29,7 +28,7 @@ async function OwnerProfile({searchParams}:{searchParams:Promise<{saved?:string;
     {query.unpublished==="1"&&<RedirectSuccessToast message="Profile unpublished." parameter="unpublished"/>}
     {result.error?<StatusNotice tone="warning" retry>Your profile could not be loaded.</StatusNotice>:<>
       <p className="text-sm text-fg-secondary">Private preview. Only you can see this until you publish it.</p>
-      <ProfileCard preview={profilePreview({...result.data??emptyDraft,avatar_style:result.data?.show_avatar_public&&result.data?.show_avatar_project?result.data.avatar_style??defaultAvatar:defaultAvatar,show_avatar_public:true,show_photo_public:false,...(!bookstoreResult.error?bookstoreResult.data??{}:{}),handle:decodeUsernameStatus(usernameResult.data)?.handle??result.data?.handle??null})} privateHeading/>
+      <ProfileCard preview={profilePreview({...result.data??emptyDraft,avatar_style:result.data?.show_avatar_public&&result.data?.show_avatar_project?result.data.avatar_style??null:null,show_avatar_public:true,show_photo_public:false,...(!bookstoreResult.error?bookstoreResult.data??{}:{}),handle:decodeUsernameStatus(usernameResult.data)?.handle??result.data?.handle??null})} privateHeading/>
     </>}
   </main>;
 }

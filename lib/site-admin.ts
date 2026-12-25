@@ -1,4 +1,4 @@
-import { parseAvatarSelection } from "./avatar-selection";
+import { parseAvatar } from "./avatar";
 import { REPORT_REASONS, type MessagePerson } from "./direct-messages";
 import { usernameShape } from "./username-status";
 
@@ -7,7 +7,7 @@ export const REPORT_PAGE = 50;
 export type MessageReport = { id: number; reason: string; body: string; at: string; closedAt: string | null; sender: MessagePerson; reporter: MessagePerson; senderReports: number };
 const record = (value: unknown) => value && typeof value === "object" && !Array.isArray(value) ? value as Record<string, unknown> : null;
 const date = (value: unknown): value is string => typeof value === "string" && !Number.isNaN(Date.parse(value));
-const person = (value: unknown): MessagePerson | null => { const r = record(value); return r && { handle: typeof r.handle === "string" && usernameShape.test(r.handle) ? r.handle : null, name: typeof r.name === "string" && r.name.trim() ? r.name : null, avatar: parseAvatarSelection(r.avatar) }; };
+const person = (value: unknown): MessagePerson | null => { const r = record(value); return r && { handle: typeof r.handle === "string" && usernameShape.test(r.handle) ? r.handle : null, name: typeof r.name === "string" && r.name.trim() ? r.name : null, avatar: parseAvatar(r.avatar) }; };
 
 export function decodeAdminAccess(value: unknown): { openReports: number } | null {
   const r = record(value);

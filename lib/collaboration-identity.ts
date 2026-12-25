@@ -1,5 +1,5 @@
 import { type MentionTarget } from "./personal-review";
-import {parseAvatarSelection,type AvatarSelection} from "./avatar-selection";
+import {parseAvatar,type Avatar} from "./avatar";
 import { avatarIcons } from "./avatar-options";
 export function collaborationName(value:unknown):string|null {
  if(typeof value!=="string")return null;
@@ -15,11 +15,11 @@ export function memberNames(data:unknown):Map<string,string>{
  return names;
 }
 
-export function memberAvatars(data:unknown):Map<string,AvatarSelection>{
- const result=new Map<string,AvatarSelection>();
- if(Array.isArray(data))for(const row of data){const style=parseAvatarSelection(row?.avatar_style);if(style&&typeof row?.user_id==="string")result.set(row.user_id,style);}
+export function memberAvatars(data:unknown):Map<string,Avatar>{
+ const result=new Map<string,Avatar>();
+ if(Array.isArray(data))for(const row of data){const style=parseAvatar(row?.avatar_style);if(style&&typeof row?.user_id==="string")result.set(row.user_id,style);}
  return result;
 }
-export function enrichMentionCandidates(candidates:readonly MentionTarget[],names:Map<string,string>,avatars:Map<string,AvatarSelection>):MentionTarget[]{
+export function enrichMentionCandidates(candidates:readonly MentionTarget[],names:Map<string,string>,avatars:Map<string,Avatar>):MentionTarget[]{
  return candidates.map(row=>({...row,display_name:names.get(row.user_id),avatar_style:avatars.get(row.user_id)??null}));
 }

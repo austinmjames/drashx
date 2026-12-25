@@ -12,7 +12,7 @@ import { workReviewPath,decodeManagedWorks } from "@/lib/public-work-publication
 import {IdentityCardTrigger} from "@/app/components/identity-card-provider";
 import { enrichMentionCandidates,memberAvatars,memberNames } from "@/lib/collaboration-identity";
 import { ProfileAvatar } from "@/app/components/profile-avatar";
-import type {AvatarSelection} from "@/lib/avatar-selection";
+import type {Avatar} from "@/lib/avatar";
 import { FormSelectMenu } from "@/app/components/select-menu";
 import { createHash } from "node:crypto";
 import {translationDraftAvailable} from "@/lib/translation-draft-feature";
@@ -177,7 +177,7 @@ function FootnoteMarker({ anchor, number }: { anchor: string; number: number }) 
     className="mx-0.5 whitespace-nowrap rounded bg-surface-elevated px-1 font-mono text-sm font-semibold focus-visible:outline-2 focus-visible:outline-focus-ring">{`{${number}}`}</a>;
 }
 
-function Avatar({ id, me, initials, name, style, username }: { id: string; me: string; initials?: string; name?:string; style?:AvatarSelection; username?:string }) {
+function Avatar({ id, me, initials, name, style, username }: { id: string; me: string; initials?: string; name?:string; style?:Avatar; username?:string }) {
   return <div className={`${commentaryAuthorClass} min-w-0`}>
     {style?<ProfileAvatar style={style}/>:initials ? <ProfileInitials initials={initials} /> :
       <span className="inline-flex size-8 items-center justify-center rounded-full bg-surface-elevated"><UserRound className="size-4" aria-hidden="true" /></span>}
@@ -187,7 +187,7 @@ function Avatar({ id, me, initials, name, style, username }: { id: string; me: s
 
 type StudioAction = (form: FormData) => Promise<StudioResult>;
 function ReplyCard({ action, reply, commentary, verse, me, access, initials, name, style, mentionCandidates, threaded=false, parentLabel, nested=false, eligible=true,inherited=false }:
-  { action: StudioAction; reply: Reply; commentary: Entry; verse: number; me: string; access: ReturnType<typeof projectAccessFor>; initials?: string; name?:string; style?:AvatarSelection; mentionCandidates:readonly MentionTarget[]; threaded?:boolean; parentLabel?:string; nested?:boolean; eligible?:boolean;inherited?:boolean }) {
+  { action: StudioAction; reply: Reply; commentary: Entry; verse: number; me: string; access: ReturnType<typeof projectAccessFor>; initials?: string; name?:string; style?:Avatar; mentionCandidates:readonly MentionTarget[]; threaded?:boolean; parentLabel?:string; nested?:boolean; eligible?:boolean;inherited?:boolean }) {
 
   const canEdit = canEditVersePost(access, reply.author_id, me);
   const canDelete = canChangeProjectPost(access, "delete_replies", reply.author_id, me);

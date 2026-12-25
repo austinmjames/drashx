@@ -15,8 +15,7 @@ import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { currentPrivacyPublication } from "@/lib/privacy-publication";
 import { decodeUsernameStatus, usernameExplanation } from "@/lib/username-status";
-import { parseAvatarSelection } from "@/lib/avatar-selection";
-import {defaultAvatar} from "@/lib/avatar-options";
+import { parseAvatar } from "@/lib/avatar";
 import { CollaborationName } from "./collaboration-name";
 import { PresetAvatarPicker } from "./preset-avatar-picker";
 import { currentUser } from "@/lib/supabase/server";
@@ -116,10 +115,10 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
     {query.unpublished==="1" && <RedirectSuccessToast message="Profile unpublished." parameter="unpublished"/>}
     {query.error && errors[query.error] && <StatusNotice tone="error">{errors[query.error]}</StatusNotice>}
     {!snapshot||!username ? <StatusNotice tone="warning" retry>Your saved profile could not be loaded. Nothing was changed.</StatusNotice> :
-      <ProfileForm projectBioAvailable={!!bioVisibility?.enabled} key={snapshot.revision} action={saveProfileDraft} unpublishAction={unpublishProfile} initial={{...d,avatar_style:d.show_avatar_public&&d.show_avatar_project?d.avatar_style??defaultAvatar:defaultAvatar,show_avatar_public:true,show_avatar_project:true,show_photo_public:false}} revision={snapshot.revision} projects={profileProjectList} identity={
+      <ProfileForm projectBioAvailable={!!bioVisibility?.enabled} key={snapshot.revision} action={saveProfileDraft} unpublishAction={unpublishProfile} initial={{...d,avatar_style:d.show_avatar_public&&d.show_avatar_project?d.avatar_style??null:null,show_avatar_public:true,show_avatar_project:true,show_photo_public:false}} revision={snapshot.revision} projects={profileProjectList} identity={
           <section aria-label="Profile identity" className="grid min-w-0 gap-3 rounded-2xl bg-md-surface-container p-3 sm:p-4">
             <div className="grid min-w-0 grid-cols-[5.5rem_minmax(0,1fr)] items-start gap-3 sm:grid-cols-[6.5rem_minmax(0,1fr)]">
-              <PresetAvatarPicker initial={parseAvatarSelection(draftResult.data?.avatar_style)} customAvailable={!customCapability.error&&customCapability.data===true} expandedAvailable={!expandedCapability.error&&expandedCapability.data===true} slotsAvailable={!slotsCapability.error&&slotsCapability.data===true} studioAvailable={!studioCapability.error&&studioCapability.data===true} redesignAvailable={!redesignCapability.error&&redesignCapability.data===true} publiclyVisible={draftResult.data?.show_avatar_public===true} projectVisible={draftResult.data?.show_avatar_project===true} revision={snapshot.revision}/>
+              <PresetAvatarPicker initial={parseAvatar(draftResult.data?.avatar_style)} customAvailable={!customCapability.error&&customCapability.data===true} expandedAvailable={!expandedCapability.error&&expandedCapability.data===true} slotsAvailable={!slotsCapability.error&&slotsCapability.data===true} studioAvailable={!studioCapability.error&&studioCapability.data===true} redesignAvailable={!redesignCapability.error&&redesignCapability.data===true} publiclyVisible={draftResult.data?.show_avatar_public===true} projectVisible={draftResult.data?.show_avatar_project===true} revision={snapshot.revision}/>
               <div className="grid min-w-0 gap-2">
                 <label className={label}>Name<input name="public_name" form="profile-editor" aria-label="Public profile name" autoComplete="nickname" className={field+" font-normal"} defaultValue={d.public_name} maxLength={80}/></label>
                 <label className={label}>Status update<input name="status" form="profile-editor" className={field} defaultValue={d.status} maxLength={160}/></label>

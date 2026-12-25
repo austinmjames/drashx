@@ -7,8 +7,7 @@ import { useWorkspaceNavigation, GuardedWorkspaceLink } from "./guarded-workspac
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { ProfileAvatar } from "@/app/components/profile-avatar";
-import { parseAvatarSelection,type AvatarSelection } from "@/lib/avatar-selection";
-import { defaultAvatar } from "@/lib/avatar-options";
+import { parseAvatar,type Avatar } from "@/lib/avatar";
 
 const itemClass =
   "flex min-h-11 w-full items-center gap-3 px-3 text-left text-sm font-medium text-fg-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring";
@@ -29,7 +28,7 @@ function usePhone(): boolean {
  * Profile, Settings, and Log out. Phones open a bottom sheet. Wider screens
  * get a menu under the avatar button.
  */
-export function ProfileMenu({ fullName, avatar, rail = false, compact = false }: { fullName: string | null; avatar:AvatarSelection; rail?: boolean; compact?: boolean }) {
+export function ProfileMenu({ fullName, avatar, rail = false, compact = false }: { fullName: string | null; avatar:Avatar; rail?: boolean; compact?: boolean }) {
   const phone = usePhone();
   const [open, setOpen] = useState(false);
   const [railPosition, setRailPosition] = useState<{ top: number; left?: number; right?: number }>();
@@ -37,11 +36,11 @@ export function ProfileMenu({ fullName, avatar, rail = false, compact = false }:
   const panelRef = useRef<HTMLDivElement>(null);
   const menuId = useId();
   const titleId = `${menuId}-title`;
-  const [avatarOverride,setAvatarOverride]=useState<{base:string;value:AvatarSelection}|null>(null);
+  const [avatarOverride,setAvatarOverride]=useState<{base:string;value:Avatar}|null>(null);
   const base=JSON.stringify(avatar);
   const visibleAvatar=avatarOverride?.base===base?avatarOverride.value:avatar;
   useEffect(()=>{
-    const saved=(event:Event)=>{if(event instanceof CustomEvent&&event.detail&&Object.hasOwn(event.detail,"avatar"))setAvatarOverride({base,value:parseAvatarSelection(event.detail.avatar)??defaultAvatar});};
+    const saved=(event:Event)=>{if(event instanceof CustomEvent&&event.detail&&Object.hasOwn(event.detail,"avatar"))setAvatarOverride({base,value:parseAvatar(event.detail.avatar)});};
     window.addEventListener("dx-avatar-saved",saved);
     return()=>window.removeEventListener("dx-avatar-saved",saved);
   },[base]);

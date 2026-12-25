@@ -1,29 +1,21 @@
 "use client";
 
-import { AddAction } from "@/app/components/action-button";
+import { Pencil } from "lucide-react";
+import { useRef, useState } from "react";
+import { ProfileAvatar } from "@/app/components/profile-avatar";
+import { AvatarBuilder } from "@/app/profile/avatar-builder";
+import type { Avatar } from "@/lib/avatar";
 
-import {useRef,useState} from "react";
-import { Pencil, UserPlus } from "lucide-react";
-import {ProfileAvatar} from "@/app/components/profile-avatar";
-import {CustomAvatarBuilder} from "@/app/profile/custom-avatar-builder";
-import {blankExpandedAvatar,type CustomAvatarRecipe} from "@/lib/custom-avatar";
-import {defaultAvatar} from "@/lib/avatar-options";
-
-export function RegistrationAvatar({disabled=false,redesign=false}:{disabled?:boolean;redesign?:boolean}){
- const [recipe,setRecipe]=useState<CustomAvatarRecipe|null>(null),[open,setOpen]=useState(false);
- const trigger=useRef<HTMLButtonElement>(null);
- function close(){setOpen(false);requestAnimationFrame(()=>trigger.current?.focus());}
- return <fieldset className="grid min-w-0 gap-2">
-  <legend className="text-sm font-medium">Avatar (optional)</legend>
-  <div className="flex min-w-0 items-center gap-3">
-   <ProfileAvatar style={recipe??defaultAvatar} className="size-14 shrink-0"/>
-   <div className="min-w-0 flex-1">
-    <AddAction ref={trigger} disabled={disabled} label={recipe?"Edit avatar":"Create avatar"} icon={recipe?Pencil:UserPlus} variant="quiet" onClick={()=>setOpen(true)}/>
-    <p className="text-xs text-fg-secondary">Skip to use the default or customize it later. Your avatar appears wherever your identity is shown; this does not publish your profile.</p>
-   </div>
-   {recipe&&<button type="button" disabled={disabled} onClick={()=>{setRecipe(null);trigger.current?.focus();}} className="min-h-11 shrink-0 rounded-full px-2 text-xs font-medium text-fg-secondary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring">Use default</button>}
-  </div>
-  <input type="hidden" name="registration_avatar" value={recipe?JSON.stringify(recipe):""}/>
-  {open&&<CustomAvatarBuilder initial={recipe??blankExpandedAvatar} expanded slots registration redesign={redesign} onDismiss={close} onApply={value=>{setRecipe(value);close();}}/>}
- </fieldset>;
+export function RegistrationAvatar({ disabled = false }: { disabled?: boolean }) {
+  const [avatar, setAvatar] = useState<Avatar | null>(null), [open, setOpen] = useState(false), trigger = useRef<HTMLButtonElement>(null);
+  const close = () => { setOpen(false); requestAnimationFrame(() => trigger.current?.focus()); };
+  return <div className="flex min-w-0 items-center gap-3">
+    <button ref={trigger} type="button" disabled={disabled} aria-label={avatar ? "Edit avatar" : "Create avatar"} title={avatar ? "Edit avatar" : "Create avatar"} onClick={() => setOpen(true)} className="relative inline-flex shrink-0 rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring">
+      <ProfileAvatar style={avatar} className="size-14" />
+      <span className="absolute -bottom-1 -end-1 grid size-6 place-items-center rounded-full border-2 border-surface bg-md-surface-high text-fg-primary"><Pencil aria-hidden="true" className="size-3" /></span>
+    </button>
+    <p className="text-sm">Avatar <span className="text-fg-secondary">(optional)</span></p>
+    <input type="hidden" name="registration_avatar" value={avatar ? JSON.stringify(avatar) : ""} />
+    {open && <AvatarBuilder initial={avatar} onClose={close} onSave={next => { setAvatar(next); close(); }} />}
+  </div>;
 }

@@ -1,6 +1,6 @@
 import {decodePublicRelationshipCount,emptyProfileSectionVisibility,profileSectionVisibilityFields,readProfileSectionVisibility,type ProfileSectionVisibility} from "./profile-section-visibility";
 import {bookstoreLink} from "./profile-bookstore-link";
-import {parseAvatarSelection,type AvatarSelection} from "./avatar-selection";
+import {parseAvatar,type Avatar} from "./avatar";
 export const profileInterests = [
   ["history","History"], ["culture","Culture"],
   ["peshat","Peshat (plain meaning)"], ["drash","Drash (interpretation)"],
@@ -37,7 +37,7 @@ export type ProfileDraft = Partial<ProfileSectionVisibility> & {
   project_titles: string[];
   show_projects: boolean;
   image_data: string | null;
-  avatar_style?:AvatarSelection|null;
+  avatar_style?:Avatar|null;
   show_avatar_public?:boolean;
   show_avatar_project?:boolean;
   show_bio_project?:boolean;
@@ -68,7 +68,7 @@ export function publicProfileHref(draft: Pick<ProfileDraft, "published" | "publi
 
 /** Only explicitly chosen public fields belong to a published response. */
 export function profilePreview(d:ProfileDraft) {
-  const style=parseAvatarSelection(d.avatar_style);
+  const style=parseAvatar(d.avatar_style);
   // Legacy rows lack the new switches. An independently present false Bio
   // choice remains effective even before the full section schema is present.
   const full=readProfileSectionVisibility(d);
