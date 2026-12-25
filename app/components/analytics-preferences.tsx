@@ -66,7 +66,7 @@ export function AnalyticsConsent() {
 
   if (!pathname || !mayAskAboutAnalytics(pathname) || (choice !== "unselected" && !error)) return null;
   return <aside aria-labelledby={headingId}
-    className="fixed inset-x-3 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-20 mx-auto grid gap-2 rounded-2xl bg-md-dialog p-4 text-fg-primary shadow-xl ring-1 ring-border-subtle sm:max-w-md md:bottom-4 md:m-0 md:start-auto md:end-4">
+    className="fixed inset-x-3 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-20 mx-auto grid gap-2 rounded-2xl bg-md-dialog p-4 text-fg-primary shadow-xl ring-1 ring-border-subtle sm:max-w-md xl:bottom-4 md:m-0 md:start-auto md:end-4">
     <h2 id={headingId} className="text-sm font-semibold">Optional analytics</h2>
     <p className="text-sm leading-snug text-fg-secondary">Allow Google Analytics to count visits to public pages? We don’t send your projects, writing, or search terms. <Link href="/legal/privacy" className="underline underline-offset-2">Privacy Policy</Link></p>
     <AnalyticsChoices onChoose={next => {

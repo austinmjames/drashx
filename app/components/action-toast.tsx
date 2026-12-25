@@ -275,7 +275,7 @@ export function ActionToastViewport() {
           dismissActionToastFromEscape(event, dialog);
         }
       } : undefined}
-      className={`${interactive ? "pointer-events-auto" : "pointer-events-none"} fixed inset-x-0 z-[60] mx-auto flex min-h-12 w-[max-content] max-w-[calc(100%-2rem)] items-center gap-2 rounded-xl bg-inverted px-4 py-2 text-sm font-medium text-fg-inverted shadow-lg motion-reduce:transition-none forced-colors:border forced-colors:border-[CanvasText] md:bottom-4 ${inDialog ? "bottom-[calc(0.75rem+env(safe-area-inset-bottom))]" : "bottom-[calc(5.25rem+env(safe-area-inset-bottom))]"}`}>
+      className={`${interactive ? "pointer-events-auto" : "pointer-events-none"} fixed inset-x-0 z-[60] mx-auto flex min-h-12 w-[max-content] max-w-[calc(100%-2rem)] items-center gap-2 rounded-xl bg-inverted px-4 py-2 text-sm font-medium text-fg-inverted shadow-lg motion-reduce:transition-none forced-colors:border forced-colors:border-[CanvasText] xl:bottom-4 ${inDialog ? "bottom-[calc(0.75rem+env(safe-area-inset-bottom))]" : "bottom-[calc(4.75rem+env(safe-area-inset-bottom))]"}`}>
       <Icon aria-hidden="true" className={`size-4 shrink-0 ${current.tone === "success" ? "text-[var(--md-toast-confirm)]" : "text-[var(--md-toast-error)]"}`} />
       <span key={current.id} className="min-w-0 py-1 wrap-anywhere">{current.message}</span>
       {current.action && (
