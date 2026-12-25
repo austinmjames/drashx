@@ -125,3 +125,14 @@ Open it from the Articles page (`/projects/[slug]/articles/import`). It is a Pro
 - **Import:** the file becomes rows of the CSV translation template on the person's device, then uses the same preview, apply and undo routes and limits. A book over 1,000 verses is offered in parts. Footnotes, cross-references, headings and joined verses (such as 3-4) are left out and listed. Import still needs the project import switches.
 
 Checked by `scripts/verify-scripture-exchange.ts`. All 66 books of the World English Bible in USFM (eBible.org, public domain) match eBible's plain-text copy apart from headings. Exported files pass the `usfm-grammar` checker. Neither is in the repository.
+
+## GitHub #189 — Translation memory
+
+The verse translation editor lists up to three edited translations from the same project whose original text is the same or nearly so.
+
+- **Match:** at least 60% of the original words shared, in order, in the same language. Vowel points, accents and punctuation do not count. `translation_matches` finds candidates through the word index from #174, as the signed-in member, and `lib/translation-memory.ts` ranks them. No other project's text, outside service or added data is used.
+- **Use:** fills the open draft only, with Undo. Footnote markers from the other verse are left behind, and a draft that has footnotes asks before removing them. Saving is a separate step.
+- **Needs:** `20261225110000_translation_matches.sql`, after `20261224212000_word_search.sql`, and loaded word data. Without either, the list does not appear. Section texts and other named works are not covered.
+- **Speed:** about 20 ms for a project with all 31,166 Tanakh and New Testament verses edited, on a local database.
+
+Checked by `scripts/verify-translation-memory.ts` and `supabase/tests/translation_matches.sql`.
