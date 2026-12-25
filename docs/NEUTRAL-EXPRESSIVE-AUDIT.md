@@ -1,10 +1,10 @@
-# Component-first audit · exact staged #589 route inventory
+# Component-first audit · 79-route inventory and verified coverage
 
-Owner direction Dec 24, 23:31–23:32 CT; canonical [#332](https://github.com/austinmjames/drashx/issues/332). Current-main 36e3003 plus known `app/**/page.tsx` additions in #589 5efce52b. 77 route templates to cover; this is an inventory, not a visual pass certificate. Reconcile later PRs and dynamic route states before release. See [visual reference](../design/neutral-expressive-reference.html).
+Owner direction Dec 24, 23:31–23:32 CT; canonical [#332](https://github.com/austinmjames/drashx/issues/332). Exact audit snapshot **43e95b14caadc6936785da6b8e69342a715ffa1b (#617)**: 79 route templates, 136 shared files and 240 distinct route-local control review candidates. See [static route/component graph](qa/route-component-audit-2026-12-25.md). A candidate is not a confirmed defect. These are in-progress local verification results, not a live release or whole-site pass certificate. Requalify later PRs and dynamic route states before release. See [visual reference](../design/neutral-expressive-reference.html).
 
 ## Shared-first gate
 
-- [ ] Confirm reusable components: Button/AddAction, neutral pill/badge, field/select, switch, segmented control/tabs, status notice/toast, menu/dialog/sheet, skeleton/pending, semantic icons, PageHeader, navigation, ExpandCollapse (edge/pane), empty state, copy/share and pagination. Fix the shared primitive before adopting it on pages. Never create a competing local style.
+- [ ] Confirm reusable components: Button/AddAction, neutral pill/badge, field/select, switch, segmented control/tabs, status notice/toast, shared ButtonProgress/IconAction, FormLock and FormPending, menu/dialog/sheet, skeleton/pending, semantic icons, PageHeader, navigation, ExpandCollapse (edge/pane), empty state, copy/share and pagination. Fix the shared primitive before adopting it on pages. Never create a competing local style.
 - [ ] Reconcile the 137-row component crosswalk (36 shared, 28 one-place, 33 partial, 37 not built, 3 decided against on #589). Mark gaps honestly; new module/variant only when approved functionality requires it. Do not implement proposed unused features simply to fill a spreadsheet.
 - [ ] Record actual component names/imports, legacy variants and deliberate exceptions. Prefer one route at a time. Existing shared implementation is not necessarily visually correct.
 - [ ] At each route, capture light/dark/sepia at 320, 390, 768, 1280; task-based interaction and close/focus, keyboard/touch, RTL/diacritics, pending/error/empty/disabled/permission states, accessibility and no sideways overflow. Test long labels and zoom; verify real iPhone Safari viewport where available. Add a synthetic harness entry or actual protected browser case, not just screenshots.
@@ -46,6 +46,7 @@ Owner direction Dec 24, 23:31–23:32 CT; canonical [#332](https://github.com/au
 | `/profile/publications` | Settings/Profile/Auth #428 | Planned / requalify |
 | `/profile/shares` | Settings/Profile/Auth #428 | Planned / requalify |
 | `/profile/view` | Settings/Profile/Auth #428 | Planned / requalify |
+| `/projects/[slug]/articles/import` | Authoring #313 | Word import pure tests passed; route and RBAC requalification pending |
 | `/projects/[slug]/articles` | Authoring #313 | Planned / requalify |
 | `/projects/[slug]/commentary/[book]/[chapter]/introductions/[article]` | Authoring #313 | Planned / requalify |
 | `/projects/[slug]/commentary/[book]/[chapter]` | Authoring #313 | Planned / requalify |
@@ -80,6 +81,7 @@ Owner direction Dec 24, 23:31–23:32 CT; canonical [#332](https://github.com/au
 | `/research/hadith/[[...id]]` | Reader/Library #427 | Planned / requalify |
 | `/research/maps-timelines` | Reader/Library #427 | Planned / requalify |
 | `/research/passages` | Reader/Library #427 | Planned / requalify |
+| `/research/panels` | Reader/Library #427 | Planned / requalify |
 | `/research/people-places/[entityId]` | Reader/Library #427 | Planned / requalify |
 | `/research/people-places` | Reader/Library #427 | Planned / requalify |
 | `/research/resources` | Reader/Library #427 | Planned / requalify |
@@ -91,6 +93,22 @@ Owner direction Dec 24, 23:31–23:32 CT; canonical [#332](https://github.com/au
 | `/search/concordance` | Reader/Library #427 | Planned / requalify |
 | `/settings` | Settings/Profile/Auth #428 | Planned / requalify |
 | `/shared-works/[publicId]` | Public pages | Planned / requalify |
+
+## Verified local interaction coverage (Dec 25, 2026)
+
+These groups were exercised on exact source snapshots in disposable local fixtures. Every group below still needs retest against the final combined release; no hosted data was used. No Safari sign-off is implied.
+
+| Area | Actual evidence | Remaining |
+| --- | --- | --- |
+| Settings, Profile, Projects | Four settings tabs; profile disclosure/preview and privacy selected-field rules; project details/People/Settings; religion/base edition saves, lock race, viewer permission; 320/390/768/1280. | #616 shared form selector pending/unchanged save; deeper account/security flow. |
+| Project tools | All 9 tool routes × 4 widths, viewer history denial; Outline saves preserve late draft, language autosave queues latest text, alignment pending/stale/retry, chapter/verse approval transitions. #617 document-list delayed failure/retry and locked inputs all 9 cells. | #617 keyboard restoration after failed submit; protected QA. |
+| Credits, timelines, announcements | Create/assign/default/withdraw, Free limits, Hebrew estimate and alternative opinions, stale/retry, explicit announcement failure and retry; draft preserved, no disclosure broadening. | Final protected requalification; review action density. |
+| Reader + research | Shared reader options and section sizing/Escape, five nav widths; People/Places search eight cells; #611 concordance four widths plus exact Hebrew/Greek IDs, paging, public jump, unavailable-index retry and corpus isolation; map/keyboard/pinch/wheel and single-point double tap/reset, source links and public map/timeline publish/withdraw. | #599 interlinear, #601 native first paint held; final Safari/RTL. |
+| Authoring/export/import | Compact editor save/format/draft flow, Find & Replace real SQL/selected apply/Undo/PDF; export actual preview/download, import CSV and Word/USFM/USX pure tests. | #581 recovery/pending/gate, #580 stale preview, #583 import focus, #585 mobile Articles hierarchy held for stack reconciliation. |
+| Auth + admin | Homepage and login delayed failure/retry; #617 registration delayed failure/retry/success with exact next path; #613 admin close/reopen spinner, failure recovery, non-admin denial. | #588 in-place legal retry; protected stage/release; signup external delivery is intentionally not tested locally. |
+| Public profile/project | Discovery panel positions, visitor/member access, progress next-level disclosure, anonymous privacy fields, source-linked public research. | Public work and rights/attribution flags; final route-specific checks. |
+
+**Release discipline:** #589 and #600 have been verified live. #590 and later branches, including #617, are awaiting their sequential approvals/QA as applicable. The reference and this coverage table are not deployment authorization.
 
 ## Exit criteria
 

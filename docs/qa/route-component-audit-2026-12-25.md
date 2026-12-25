@@ -1,36 +1,36 @@
 # Static route/component usage audit
-Exact source aa5bd879770d89d28f527e77119d6cf6ec05b704. Import graph only, not a rendered task-flow or visual pass. Includes nested shared paths; root layout dependencies are reported separately. Local native controls without a recognized shared style are review candidates, **not confirmed violations**: semantic hidden data, editor/reader controls and specialized fields may legitimately need exceptions. Dynamic imports or runtime branches may escape the static graph.
+Exact source 43e95b14caadc6936785da6b8e69342a715ffa1b. Import graph only, not a rendered task-flow or visual pass. Includes nested shared paths; root layout dependencies are reported separately. Local native controls without a recognized shared style are review candidates, **not confirmed violations**: semantic hidden data, editor/reader controls and specialized fields may legitimately need exceptions. Dynamic imports or runtime branches may escape the static graph.
 
-**79 route templates | 129 shared files | 250 distinct route-local native control candidates.**
+**79 route templates | 136 shared files | 240 distinct route-local native control candidates.**
 
 ## Highest-density local modules
 | File | Review candidates |
 | --- | ---: |
 | `app/profile/page.tsx` | 16 |
-| `app/profile/custom-avatar-builder.tsx` | 12 |
+| `app/profile/custom-avatar-builder.tsx` | 10 |
 | `app/projects/[slug]/find-replace/find-replace-client.tsx` | 10 |
 | `app/projects/[slug]/export/studio.tsx` | 9 |
 | `app/projects/[slug]/maps/map-editor.tsx` | 9 |
 | `app/projects/[slug]/timelines/timeline-editor.tsx` | 8 |
 | `app/profile/credits/credit-manager.tsx` | 7 |
-| `app/research/maps-timelines/workspace.tsx` | 7 |
 | `app/projects/[slug]/commentary/[book]/[chapter]/introductions/intro-panel.tsx` | 6 |
-| `app/projects/[slug]/export/book-selection.tsx` | 6 |
+| `app/research/maps-timelines/workspace.tsx` | 6 |
 | `app/projects/[slug]/commentary/[book]/[chapter]/introductions/intro-article.tsx` | 5 |
 | `app/projects/[slug]/commentary/[book]/[chapter]/chapter-content.tsx` | 5 |
 | `app/projects/[slug]/commentary/[book]/[chapter]/commentary-reply.tsx` | 5 |
-| `app/projects/[slug]/export/article-selection.tsx` | 5 |
+| `app/projects/[slug]/export/book-selection.tsx` | 5 |
 | `app/projects/[slug]/inline-project-detail.tsx` | 5 |
 | `app/settings/inline-account-name.tsx` | 5 |
 | `app/profile/tradition-fields.tsx` | 4 |
 | `app/projects/[slug]/commentary/[book]/[chapter]/commentary-card.tsx` | 4 |
+| `app/projects/[slug]/export/article-selection.tsx` | 4 |
 | `app/projects/[slug]/export/credits-fields.tsx` | 4 |
 | `app/projects/import/import-planner.tsx` | 4 |
 
 ## Per-route cross-reference
 | Route | Shared dependencies (excluding common shell) | Local controls to inspect |
 | --- | --- | ---: |
-| `/account/details` | legal-form-error, not-configured, page-back-link, page-header, pending-submit-button | 0 |
+| `/account/details` | form-lock, legal-form-error, not-configured, page-back-link, page-header, pending-submit-button | 0 |
 | `/account` | None detected beyond shell | 0 |
 | `/admin` | page-back-link, page-header, page-loading | 0 |
 | `/browse/[[...path]]` | json-ld, page-back-link, page-header, pending-route-link, public-breadcrumbs | 0 |
@@ -51,62 +51,62 @@ Exact source aa5bd879770d89d28f527e77119d6cf6ec05b704. Import graph only, not a 
 | `/legal/accept` | legal-agreement, legal-form-error, not-configured, page-back-link, page-header | 0 |
 | `/library` | page-back-link, page-header | 0 |
 | `/login` | legal-form-error, not-configured, page-back-link, page-header, social-auth-options | 0 |
-| `/messages/[id]` | form-field, page-back-link, page-header, page-loading | 0 |
-| `/messages/new` | form-field, page-back-link, page-header, page-loading | 0 |
+| `/messages/[id]` | form-field, icon-action, page-back-link, page-header, page-loading | 0 |
+| `/messages/new` | form-field, icon-action, page-back-link, page-header, page-loading | 0 |
 | `/messages` | page-back-link, page-header, page-loading | 0 |
 | `/` | json-ld, landing-referral-reminder, not-configured, referral-reminder | 1 |
-| `/people/[handle]` | community-intent-button, pending-submit-button, profile-portfolio, project-announcement-discussion, project-community-controls | 2 |
+| `/people/[handle]` | community-intent-button, form-lock, pending-submit-button, profile-portfolio, project-announcement-discussion, project-community-controls | 2 |
 | `/pricing` | landing-referral-reminder, referral-reminder | 0 |
-| `/profile/credits` | help-popover, page-back-link, page-header, page-loading, pending-submit-button | 12 |
-| `/profile` | page-back-link, page-header, pending-submit-button, use-carousel-edges | 39 |
+| `/profile/credits` | form-lock, help-popover, icon-action, page-back-link, page-header, page-loading, pending-submit-button | 12 |
+| `/profile` | carousel, form-lock, icon-action, page-back-link, page-header, pending-submit-button, use-carousel-edges | 37 |
 | `/profile/publications` | page-back-link, page-header, page-loading, pending-submit-button, profile-portfolio | 2 |
 | `/profile/shares` | page-back-link, page-header, page-loading, pending-submit-button | 0 |
 | `/profile/view` | page-back-link, page-header | 0 |
 | `/projects/[slug]/articles/import` | footnote-text, form-field, page-back-link, page-header, page-loading, pro-only | 1 |
 | `/projects/[slug]/articles` | footnote-text, page-back-link, page-header, page-loading | 5 |
-| `/projects/[slug]/commentary/[book]/[chapter]/introductions/[article]` | citation-insert, citation-picker, footnote-text, help-popover, manuscript-footnote-controls, manuscript-footnote-node, page-back-link, page-header, published-work-share, writing-word-count | 9 |
-| `/projects/[slug]/commentary/[book]/[chapter]` | citation-insert, citation-picker, commentary-card-frame, footnote-text, form-field, manuscript-footnote-controls, manuscript-footnote-node, mobile-studio-modal, page-back-link, published-work-share, quran-section-reader, reader-skeleton, remember-project, sticky-chapter-header, studio-project-title, word-study-tabs, word-study, writing-word-count | 37 |
+| `/projects/[slug]/commentary/[book]/[chapter]/introductions/[article]` | carousel, citation-insert, citation-picker, editor-chrome, footnote-text, icon-action, manuscript-footnote-controls, manuscript-footnote-node, page-back-link, page-header, published-work-share, use-carousel-edges, writing-word-count | 9 |
+| `/projects/[slug]/commentary/[book]/[chapter]` | carousel, citation-insert, citation-picker, commentary-card-frame, editor-chrome, footnote-text, form-field, icon-action, manuscript-footnote-controls, manuscript-footnote-node, mobile-studio-modal, page-back-link, published-work-share, quran-section-reader, reader-skeleton, remember-project, sticky-chapter-header, studio-project-title, use-carousel-edges, word-study-tabs, word-study, writing-word-count | 38 |
 | `/projects/[slug]/english/[book]/[chapter]` | reader-skeleton | 0 |
-| `/projects/[slug]/export` | form-field, help-popover, page-back-link, page-header, page-loading, section-export-button | 32 |
+| `/projects/[slug]/export` | form-field, help-popover, icon-action, page-back-link, page-header, page-loading, section-export-button | 30 |
 | `/projects/[slug]/find-replace` | page-back-link, page-header, project-loading | 12 |
 | `/projects/[slug]/import` | page-back-link, page-header, pro-only, project-loading | 2 |
 | `/projects/[slug]/link-share/[kind]/[sourceId]` | footnote-text, page-back-link, page-header, page-loading, pending-submit-button, public-work-reading, published-work-share | 2 |
 | `/projects/[slug]/link-share` | page-back-link, page-header, page-loading | 0 |
-| `/projects/[slug]/maps` | form-field, page-back-link, page-header, project-loading, world-map | 16 |
-| `/projects/[slug]` | community-intent-button, copy-link, help-popover, not-configured, page-back-link, page-header, pending-route-link, pending-submit-button, project-announcement-discussion, project-community-controls, project-community, project-icon/ProjectIconBuilder, project-loading, project-public-scope, project-research-links, project-support-manager, project-support-settings, use-carousel-edges | 32 |
+| `/projects/[slug]/maps` | form-field, form-lock, icon-action, page-back-link, page-header, project-loading, world-map | 16 |
+| `/projects/[slug]` | carousel, community-intent-button, copy-link, form-lock, help-popover, icon-action, not-configured, page-back-link, page-header, pending-route-link, pending-submit-button, project-announcement-discussion, project-community-controls, project-community, project-icon/ProjectIconBuilder, project-loading, project-public-scope, project-research-links, project-support-manager, project-support-settings, use-carousel-edges | 32 |
 | `/projects/[slug]/publication/[kind]/[sourceId]` | footnote-text, page-back-link, page-header, page-loading, pending-submit-button, public-work-reading, published-work-share | 2 |
-| `/projects/[slug]/publication` | page-back-link, page-header, page-loading, pending-submit-button | 1 |
-| `/projects/[slug]/research-publication/[kind]/[id]` | page-back-link, page-header, project-loading, research-publication-view | 1 |
-| `/projects/[slug]/sections/[work]/[[...segments]]` | language-availability, page-back-link, page-header, remember-project, section-display-registration, section-export-button | 1 |
-| `/projects/[slug]/timelines` | page-back-link, page-header, project-loading | 12 |
-| `/projects/[slug]/tools/[tool]` | form-field, outline-editor, page-back-link, page-header, project-loading | 7 |
+| `/projects/[slug]/publication` | icon-action, page-back-link, page-header, page-loading, pending-submit-button | 1 |
+| `/projects/[slug]/research-publication/[kind]/[id]` | page-back-link, page-header, project-loading, research-publication-view | 0 |
+| `/projects/[slug]/sections/[work]/[[...segments]]` | carousel, editor-chrome, icon-action, language-availability, page-back-link, page-header, remember-project, section-display-registration, section-export-button, use-carousel-edges | 1 |
+| `/projects/[slug]/timelines` | form-lock, icon-action, page-back-link, page-header, project-loading | 12 |
+| `/projects/[slug]/tools/[tool]` | form-field, form-lock, icon-action, outline-editor, page-back-link, page-header, project-loading | 6 |
 | `/projects/[slug]/tools` | page-back-link, page-header, project-loading | 0 |
 | `/projects/import` | form-field, page-back-link, page-header, pro-only, project-loading | 4 |
-| `/projects/new` | legal-form-error, not-configured, page-back-link, page-header, pending-submit-button, project-loading | 0 |
+| `/projects/new` | form-lock, legal-form-error, not-configured, page-back-link, page-header, pending-submit-button, project-loading | 0 |
 | `/projects` | invite-credit-fields, landing-referral-reminder, not-configured, page-back-link, page-header, pending-submit-button, project-invitation-response, project-loading, referral-reminder | 0 |
-| `/published-projects/[publicId]` | commentary-card-frame, community-intent-button, pending-route-link, pending-submit-button, preview-work, project-announcement-discussion, project-community-controls, project-community, project-public-scope, public-research-list, public-work-list | 0 |
+| `/published-projects/[publicId]` | commentary-card-frame, community-intent-button, form-lock, pending-route-link, pending-submit-button, preview-work, project-announcement-discussion, project-community-controls, project-community, project-public-scope, public-research-list, public-work-list | 0 |
 | `/published-research/[publicId]` | page-back-link, page-header, research-publication-view | 0 |
 | `/published-works/[publicId]` | footnote-text, public-work-reading, published-work-share | 0 |
 | `/read/[book]/[chapter]/[verse]` | json-ld, public-breadcrumbs | 0 |
-| `/read/[book]/[chapter]` | citation-insert, citation-picker, commentary-card-frame, footnote-text, form-field, json-ld, manuscript-footnote-controls, manuscript-footnote-node, mobile-studio-modal, page-back-link, public-breadcrumbs, published-work-share, quran-section-reader, reader-skeleton, sticky-chapter-header, studio-project-title, word-study-tabs, word-study, writing-word-count | 37 |
+| `/read/[book]/[chapter]` | carousel, citation-insert, citation-picker, commentary-card-frame, editor-chrome, footnote-text, form-field, icon-action, json-ld, manuscript-footnote-controls, manuscript-footnote-node, mobile-studio-modal, page-back-link, public-breadcrumbs, published-work-share, quran-section-reader, reader-skeleton, sticky-chapter-header, studio-project-title, use-carousel-edges, word-study-tabs, word-study, writing-word-count | 38 |
 | `/read` | reader-skeleton | 0 |
 | `/read/sections/[work]/[[...segments]]` | language-availability, page-back-link, page-header, quran-section-reader, section-display-registration | 0 |
 | `/read/sections` | language-availability, page-back-link, page-header | 0 |
 | `/register/check-email` | page-back-link, page-header | 1 |
-| `/register` | legal-agreement, legal-form-error, not-configured, page-back-link, page-header, social-auth-options, use-carousel-edges | 16 |
-| `/research/hadith/[[...id]]` | information-page-heading, page-back-link, page-header | 3 |
-| `/research/maps-timelines` | form-field, page-back-link, page-header, world-map | 11 |
+| `/register` | carousel, form-lock, icon-action, legal-agreement, legal-form-error, not-configured, page-back-link, page-header, social-auth-options, use-carousel-edges | 14 |
+| `/research/hadith/[[...id]]` | information-page-heading, page-back-link, page-header | 1 |
+| `/research/maps-timelines` | page-back-link, page-header, world-map | 9 |
 | `/research/panels` | form-field, page-back-link, page-header, quran-section-reader | 1 |
-| `/research/passages` | form-field, page-back-link, page-header, research-search-action | 0 |
+| `/research/passages` | page-back-link, page-header | 0 |
 | `/research/people-places/[entityId]` | page-back-link, page-header | 2 |
-| `/research/people-places` | page-back-link, page-header, research-search-action | 4 |
+| `/research/people-places` | page-back-link, page-header | 3 |
 | `/research/resources` | page-back-link, page-header, project-research-links | 0 |
 | `/research/topics/[id]` | page-back-link, page-header | 0 |
-| `/research/topics` | form-field, page-back-link, page-header, research-search-action | 0 |
-| `/research/words` | form-field, information-page-heading, page-back-link, page-header | 3 |
+| `/research/topics` | page-back-link, page-header | 0 |
+| `/research/words` | form-field, information-page-heading, page-back-link, page-header | 2 |
 | `/review` | page-back-link, page-header, page-loading, pending-route-link, pending-submit-button | 2 |
 | `/review/project-updates` | page-back-link, page-header, pending-submit-button | 0 |
-| `/search/concordance` | page-back-link, page-header, research-search-action | 5 |
+| `/search/concordance` | page-back-link, page-header | 4 |
 | `/settings` | legal-form-error, not-configured, page-back-link, page-header, pending-submit-button, referral-reminder | 9 |
 | `/shared-works/[publicId]` | footnote-text, public-work-reading, published-work-share | 0 |
 
@@ -118,6 +118,7 @@ Exact source aa5bd879770d89d28f527e77119d6cf6ec05b704. Import graph only, not a 
 - app/components/action-confirmation.tsx
 - app/components/action-toast.tsx
 - app/components/analytics-preferences.tsx
+- app/components/button-progress.tsx
 - app/components/dialog-surface.ts
 - app/components/dx-monogram.tsx
 - app/components/edition-texts.ts
@@ -154,6 +155,8 @@ Exact source aa5bd879770d89d28f527e77119d6cf6ec05b704. Import graph only, not a 
 - app/components/review-count-badge.tsx
 - app/components/route-feedback.tsx
 - app/components/scripture-search-dialog.tsx
+- app/components/search-field.tsx
+- app/components/segment-class.ts
 - app/components/segmented.tsx
 - app/components/select-menu.tsx
 - app/components/semantic-icons.ts
@@ -164,6 +167,7 @@ Exact source aa5bd879770d89d28f527e77119d6cf6ec05b704. Import graph only, not a 
 - app/components/site-header.tsx
 - app/components/skeleton.tsx
 - app/components/skip-to-main.tsx
+- app/components/status-line.tsx
 - app/components/status-notice.tsx
 - app/components/switch.tsx
 - app/components/use-interlinear.ts
