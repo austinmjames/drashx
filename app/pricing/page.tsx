@@ -2,6 +2,7 @@ import {Suspense} from "react";
 import {LandingReferralReminder} from "@/app/components/landing-referral-reminder";
 import { annualDiscountMonths, annualEquivalentUsd, annualSavingsUsd, proPlanFeatures, proPricing } from "@/lib/plan-preview";
 import { accountSecondaryButtonClass } from "@/app/components/account-fields";
+import { infoPillClass } from "@/app/components/neutral-pill";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, BookOpen, Check, Gem, LibraryBig, Tag } from "lucide-react";
@@ -54,12 +55,15 @@ export default function PricingPage() {
           <section
             key={plan.id}
             aria-labelledby={plan.id + "-plan"}
-            className={`flex min-w-0 flex-col gap-4 rounded-3xl p-4 md:p-6 ${plan.id === "free" ? "bg-md-surface-container" : "bg-md-primary-container text-md-on-primary-container"}`}
+            className={`flex min-w-0 flex-col gap-4 rounded-3xl border p-4 text-fg-primary md:p-6 ${plan.id === "free" ? "border-transparent bg-md-surface-container" : "border-border-strong bg-surface"}`}
           >
             <header className="flex flex-col gap-2">
               {plan.id === "free" ? <BookOpen aria-hidden="true" className="size-6" /> : <Gem aria-hidden="true" className="size-6" />}
-              <h2 id={plan.id + "-plan"} className="text-2xl font-semibold">{plan.name}</h2>
-              <p className={`leading-relaxed ${plan.id === "free" ? "text-fg-secondary-elevated" : ""}`}>{plan.summary}</p>
+              <div className="flex flex-wrap items-center gap-2">
+                <h2 id={plan.id + "-plan"} className="text-2xl font-semibold">{plan.name}</h2>
+                {plan.id === "pro" && <span className={infoPillClass}>Coming soon</span>}
+              </div>
+              <p className="leading-relaxed text-fg-secondary-elevated">{plan.summary}</p>
             </header>
             {plan.id === "pro" ? <div className="grid gap-2 rounded-2xl bg-md-surface-container p-3 text-fg-primary" aria-label="Announced Pro prices">
               <div className="flex flex-wrap items-baseline justify-between gap-x-2">
@@ -69,7 +73,7 @@ export default function PricingPage() {
               <div className="grid gap-1 border-t border-border-subtle pt-2">
                 <div className="flex flex-wrap items-baseline justify-between gap-x-2">
                   <span className="text-2xl font-semibold tabular-nums">${proPricing.annualUsd}<span className="text-sm font-normal"> / year</span></span>
-                  <span className="rounded-full bg-md-primary-container px-2 py-1 text-xs font-medium text-md-on-primary-container">Save ${annualSavingsUsd}</span>
+                  <span className={infoPillClass}>Save ${annualSavingsUsd}</span>
                 </div>
                 <p className="text-sm leading-relaxed text-fg-secondary">Equivalent to ${annualEquivalentUsd}/month, billed annually. {annualDiscountMonths} months free compared with 12 monthly payments.</p>
               </div>
