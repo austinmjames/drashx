@@ -16,7 +16,7 @@ const fixture=createServer(async(req,res)=>{
  const send=(v,status=200)=>{if(req.headers.accept?.includes("object")&&Array.isArray(v))v=v[0]??null;res.writeHead(status,{"content-type":"application/json"}).end(JSON.stringify(v));};
  if(name==="legal_documents")return send(legal);
  if(name==="collaboration_identity_available")return send(identity);
- if(name==="registration_custom_avatar_available")return send(avatarGate);
+ if(name==="registration_look_available")return send(avatarGate);
  if(name==="account_referrals_available")return send(true);
  if(name==="user")return send({message:"Not signed in"},401);
  if(name==="resend"){
@@ -68,7 +68,7 @@ try{
    await runAttempt("delivery");await p.getByText(/couldn’t send the confirmation email/).waitFor();assert.equal(await p.getByText("Synthetic raw provider detail not for the user").count(),0);assert.equal(await name.inputValue(),"Private Fixture");assert.equal(await password.inputValue(),"SyntheticPass123");
    await runAttempt("success");await p.getByRole("heading",{name:"Confirm your email",exact:true}).waitFor();
    assert.equal(new URL(p.url()).searchParams.get("next"),target);assert.equal(await p.getByRole("link",{name:"Use a different email"}).getAttribute("href"),"/register?next="+encodeURIComponent(target));assert.equal(await p.getByRole("link",{name:"Go to log in"}).getAttribute("href"),"/login?next="+encodeURIComponent(target));
-   for(const a of attempts.slice(before)){assert.equal(a.data.email,email);assert.equal(a.data.data.full_name,"Private Fixture");assert.equal(a.data.data.collaboration_name,"Study Fixture אור");assert(a.data.data.legal_acceptance);assert(a.redirect.endsWith("/auth/confirm?next="+encodeURIComponent(target)));assert.equal(a.data.data.is_public,undefined);assert.equal(a.data.data.collaboration_avatar,undefined);assert.equal(a.data.data.drashx_signup_referral_code,width===320?undefined:referral);if(width===320)assert.equal(a.data.data.drashx_registration_avatar,undefined);else assert.deepEqual(a.data.data.drashx_registration_avatar,chosen);}
+   for(const a of attempts.slice(before)){assert.equal(a.data.email,email);assert.equal(a.data.data.full_name,"Private Fixture");assert.equal(a.data.data.collaboration_name,"Study Fixture אור");assert(a.data.data.legal_acceptance);assert(a.redirect.endsWith("/auth/confirm?next="+encodeURIComponent(target)));assert.equal(a.data.data.is_public,undefined);assert.equal(a.data.data.collaboration_avatar,undefined);assert.equal(a.data.data.drashx_signup_referral_code,width===320?undefined:referral);if(width===320)assert.equal(a.data.data.drashx_registration_look,undefined);else assert.deepEqual(a.data.data.drashx_registration_look,chosen);}
    assert.equal(attempts.length,before+3);assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
    await p.getByText("Didn’t receive the email?",{exact:true}).click();
    await p.locator("details").filter({hasText:"Didn’t receive the email?"}).getByLabel("Email",{exact:true}).fill(email);

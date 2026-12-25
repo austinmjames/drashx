@@ -62,10 +62,8 @@ export function readAvatarCode(code: string): Avatar | null {
 }
 export const avatarSrc = (avatar: Avatar) => `/avatars/${avatarCode(avatar)}.svg`;
 
-/** The owner's avatar as every shell shows it. Not shown until it is public in both places. */
-export function ownerAvatar(row: { avatar_style?: unknown; show_avatar_public?: unknown; show_avatar_project?: unknown } | null | undefined): Avatar | null {
-  return row?.show_avatar_public === true && row.show_avatar_project === true ? parseAvatar(row.avatar_style) : null;
-}
+/** The owner's avatar as every shell shows it. */
+export const ownerAvatar = (row: { avatar_look?: unknown } | null | undefined): Avatar | null => parseAvatar(row?.avatar_look);
 
 /** Wraps cover the hair and ears. */
 export const hatCovers = (hat: Avatar["hat"]) => ["turban", "tichel", "hijab", "veil"].includes(hat);

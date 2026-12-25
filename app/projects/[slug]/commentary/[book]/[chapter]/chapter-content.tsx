@@ -279,7 +279,7 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
     fallback && sectionIds.length ? supabase.from("parashah_introductions").select("section_id,body,body_doc").eq("project_id", project.id).in("section_id", sectionIds) : null,
     supabase.rpc("studio_member_icons", { p_project: project.id }),
     supabase.rpc("studio_member_names",{p_project:project.id}),
-    supabase.rpc("studio_member_avatars",{p_project:project.id}),
+    supabase.rpc("studio_member_looks",{p_project:project.id}),
     supabase.rpc("work_publication_available"),supabase.rpc("link_share_available"),supabase.rpc("project_link_shares",{p_project:project.id}),supabase.rpc("project_work_publications",{p_project:project.id}),supabase.rpc("project_published_commentary_links",{p_project:project.id,p_chapter:chapter.id}),
     searchArticles?projectToolsAvailable(supabase,project.id):false,
   ]);

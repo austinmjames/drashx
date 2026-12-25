@@ -84,7 +84,7 @@ const fixture = createServer(async (req, res) => {
     if(dashboardFixture&&entity==="work_publication_available")return send(role==="owner");
     if(dashboardFixture&&entity==="my_project_publication"){
       assert.equal(role,"owner");
-      return send({enabled:true,published:true,identity_auto_sync:automaticIdentityFixture,public_id:publicId,revision:1,current_title:project.title,current_about:project.description,current_badge:{shape:"scroll",frame:"none",accent:"none",fill:"none",symbol:"scales-of-justice",letter:null},current_start_date:"2026-12-13",current_collaborator_count:3,current_progress:{verses:27,commentary:6,articles:3},published_title:project.title,published_about:project.description,published_badge:null,published_start_date:"2026-12-13",published_collaborator_count:3,published_progress:null,show_public_works:false});
+      return send({enabled:true,published:true,identity_auto_sync:automaticIdentityFixture,public_id:publicId,revision:1,current_title:project.title,current_about:project.description,current_icon:{shape:"scroll",frame:"none",accent:"none",fill:"none",symbol:"scales-of-justice",letter:null},current_start_date:"2026-12-13",current_collaborator_count:3,current_progress:{verses:27,commentary:6,articles:3},published_title:project.title,published_about:project.description,published_icon:null,published_start_date:"2026-12-13",published_collaborator_count:3,published_progress:null,show_public_works:false});
     }
     if (entity === "project_progress") {
       assert.ok(role);
@@ -110,7 +110,7 @@ const fixture = createServer(async (req, res) => {
       Object.assign(project, update, { updated_at: new Date().toISOString() });
       return send([project]);
     }
-    if(entity==="project_badges"){
+    if(entity==="project_icons"){
       if(!badgeSchemaReady)return send({code:"PGRST205",message:"Synthetic older schema"},404);
       if(req.method==="GET")return send(role&&badgeRow?[badgeRow]:[]);
       if(role!=="owner")return send({code:"42501",message:"Owner required"},403);

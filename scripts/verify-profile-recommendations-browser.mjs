@@ -38,7 +38,7 @@ const fixture=createServer(async(req,res)=>{
    case "read_public_profile_portfolio":return send(null);
    case "profile_follow_state":return send(signed?{following:false,mutual:false,can_follow:true}:null);
    case "profile_block_state":return send(signed?blocked:null);
-   case "read_identity_card":{const value=await body();assert.equal(value.p_handle,person.handle);return send({username:person.handle,display_name:person.public_name,status:"Public status",profile_accessible:true,self:false,shared_projects:null,following:false,mutual:false,can_follow:signed,can_block:signed,blocked_by_me:false,image_data:null,avatar_style:null});}
+   case "read_identity_card":{const value=await body();assert.equal(value.p_handle,person.handle);return send({username:person.handle,display_name:person.public_name,status:"Public status",profile_accessible:true,self:false,shared_projects:null,following:false,mutual:false,can_follow:signed,can_block:signed,blocked_by_me:false,image_data:null,avatar_look:null});}
    case "read_profile_recommendations":return send(enabled?{people:!signed||!following?[person]:[],projects:!signed||!projectFollowing?[project]:[]}:null);
    case "set_profile_follow":{const value=await body();assert(signed);assert.equal(value.p_handle,person.handle);following=value.p_following;return send({following,mutual:false,can_follow:true});}
    case "set_project_following":{const value=await body();assert(signed);assert.equal(value.p_public_id,publicId);projectFollowing=value.p_follow;return send(true);}

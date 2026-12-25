@@ -240,7 +240,7 @@ export async function setProjectPublicIcon(form:FormData){
  let prior:unknown,badge:unknown;
  try{prior=JSON.parse(previous);badge=JSON.parse(next);}catch{redirect(path+"?publicationIconError=1#project-publication");}
  if([prior,badge].some(value=>value!==null&&(typeof value!=="object"||Array.isArray(value))))redirect(path+"?publicationIconError=1#project-publication");
- const result=await supabase.rpc("set_my_project_publication_icon",{p_project:projectId,p_revision:Number(revision),p_previous_badge:prior,p_badge:badge});
+ const result=await supabase.rpc("set_my_project_public_icon",{p_project:projectId,p_revision:Number(revision),p_previous:prior,p_icon:badge});
  if(result.error||result.data!==true)redirect(path+"?publicationIconError=1#project-publication");
  revalidatePath(path);revalidatePath("/published-projects/[publicId]","page");redirect(path+"?publicationIconSaved=1#project-publication");
 }
