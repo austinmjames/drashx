@@ -10,7 +10,7 @@ import { loadAccountShell } from "@/lib/account-shell";
 import { loadExportProject } from "@/lib/project-export-data";
 import { projectTool, type DocumentKind } from "@/lib/project-tools";
 import { listChapterReviews, listRevisions, loadToolChapter, readProjectDocument } from "@/lib/project-tools-server";
-import { listProjectLanguages, readLanguageVerses } from "@/lib/project-languages";
+import { listProjectLanguages, readBackTranslations, readLanguageVerses } from "@/lib/project-languages";
 import { checkTranslationConsistency } from "@/lib/translation-consistency";
 import { checkTerms } from "@/lib/term-check";
 import { requireProjectTools } from "../access";
@@ -81,10 +81,10 @@ async function ToolBody({ slug, tool, search }: { slug: string; tool: string; se
     if (!found) return unreadable;
     const tag = found.languages.find(item => item.tag === search.language)?.tag ?? found.languages[0]?.tag ?? null;
     if (!tag) return <><LanguageBar project={project.id} initial={found} tag={null} downloadHref={null} /><p className="text-sm text-fg-secondary">{found.canManage ? "Add a language to start translating." : "No languages have been added yet."}</p></>;
-    const stored = await readLanguageVerses(supabase, project.id, tag, book.id, chapter);
+    const [stored, back] = await Promise.all([readLanguageVerses(supabase, project.id, tag, book.id, chapter), readBackTranslations(supabase, project.id, tag, book.id, chapter)]), checking = search.view === "back" && back !== null;
     return <><LanguageBar project={project.id} initial={found} tag={tag} downloadHref={`/projects/${encodeURIComponent(slug)}/languages/${tag}/${book.slug}`} />
-      <PassagePicker books={books} book={book.slug} chapter={chapter} keep={{ language: tag }} />
-      {stored ? <LanguageChapter key={`${tag}/${book.slug}/${chapter}`} project={project.id} tag={tag} chapter={loaded} stored={stored} canTranslate={found.canTranslate} /> : unreadable}</>;
+      <PassagePicker books={books} book={book.slug} chapter={chapter} keep={{ language: tag, ...(checking ? { view: "back" } : {}) }} />
+      {stored ? <LanguageChapter key={`${tag}/${book.slug}/${chapter}/${checking}`} project={project.id} tag={tag} chapter={loaded} stored={stored} back={back} checking={checking} canTranslate={found.canTranslate} /> : unreadable}</>;
   }
   if (tool === "alignment") {
     const verse = loaded.verses.find(item => item.label === search.verse) ?? loaded.verses[0];
