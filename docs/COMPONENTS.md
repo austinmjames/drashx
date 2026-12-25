@@ -100,7 +100,7 @@ Check for dynamic use before deleting.
 | `mobile-studio-modal.ts` | `bindMobileStudioModal` | 1 | `/projects/[slug]/commentary/[book]/[chapter]`, `/read/[book]/[chapter]` |
 | `mobile-workspace-navigation.tsx` | `MobileWorkspaceNavigation`, `GuestMobileWorkspaceNavigation` | 2 | every page |
 | `modal-dialog.tsx` | `ModalDialog` | 10 | every page |
-| `neutral-pill.ts` | `neutralControlSurfaceClass`, `neutralPillSurfaceClass`, `infoPillClass` | 15 | every page |
+| `neutral-pill.ts` | `neutralControlSurfaceClass`, `neutralPillSurfaceClass`, `infoPillClass` | 16 | every page |
 | `not-configured.tsx` | `NotConfigured` | 11 | `/`, `/account/details`, `/invite/[token]` and 7 more |
 | `outline-editor.tsx` | `OutlineEditor` | 1 | `/projects/[slug]/tools/[tool]` |
 | `page-back-link.tsx` | `pageBackControlClass`, `pageBackTitleRowClass`, `pageTitleRowClass`, `PageBackChevron`, `PageBackLink` | 12 | `/account/details`, `/admin`, `/browse/[[...path]]` and 62 more |
