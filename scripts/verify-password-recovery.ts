@@ -29,9 +29,22 @@ const stage = { ...prod,
 assert(recoveryConfiguration(stage));
 assert.equal(recoveryConfiguration({ ...stage, DRASHX_PASSWORD_RECOVERY_ORIGIN: "https://drashx-staging-other-sajcorp.vercel.app" }), null);
 assert(recoveryConfiguration({ ...stage, DRASHX_PASSWORD_RECOVERY_ORIGIN: "https://drashx-staging-exact-sajcorp.vercel.app", VERCEL_URL: "drashx-staging-exact-sajcorp.vercel.app" }));
+const preview = { ...stage, DRASHX_PASSWORD_RECOVERY_ORIGIN: "vercel-preview", VERCEL_URL: "drashx-staging-exact-sajcorp.vercel.app", VERCEL_GIT_COMMIT_REF: "dot/277-password-recovery" };
+assert.equal(recoveryConfiguration(preview)?.origin, "https://drashx-staging-exact-sajcorp.vercel.app");
+for (const change of [
+  { VERCEL_URL: undefined }, { VERCEL_URL: "https://drashx-staging-exact-sajcorp.vercel.app" },
+  { VERCEL_URL: "drashx-staging-exact-sajcorp.vercel.app.evil.test" }, { VERCEL_URL: "drashx-staging-exact-sajcorp.vercel.app:443" },
+  { VERCEL_URL: "drashx-staging-exact-austinmjames-projects.vercel.app" }, { VERCEL_URL: "drashx-sajcorp.vercel.app" },
+  { VERCEL_PROJECT_ID: "other" }, { VERCEL_ENV: "production" }, { VERCEL_TARGET_ENV: "production" },
+  { VERCEL_GIT_COMMIT_REF: "main" }, { VERCEL_GIT_COMMIT_REF: undefined }, { VERCEL_GIT_COMMIT_REF: "refs/heads/dot/277-password-recovery" },
+  { NEXT_PUBLIC_SUPABASE_URL: prod.NEXT_PUBLIC_SUPABASE_URL }, { DRASHX_PASSWORD_RECOVERY_SUPABASE_URL: prod.NEXT_PUBLIC_SUPABASE_URL },
+]) assert.equal(recoveryConfiguration({ ...preview, ...change }), null);
+assert.equal(recoveryConfiguration({ ...prod, DRASHX_PASSWORD_RECOVERY_ORIGIN: "vercel-preview", VERCEL_URL: preview.VERCEL_URL, VERCEL_GIT_COMMIT_REF: preview.VERCEL_GIT_COMMIT_REF }), null);
+
 const local = { ...prod, VERCEL_ENV: undefined, VERCEL_PROJECT_ID: undefined, DRASHX_PASSWORD_RECOVERY_LOCAL_TEST: "1", DRASHX_PASSWORD_RECOVERY_ORIGIN: "http://127.0.0.1:3010", DRASHX_PASSWORD_RECOVERY_SUPABASE_URL: "http://127.0.0.1:4010", NEXT_PUBLIC_SUPABASE_URL: "http://127.0.0.1:4010" };
 assert(recoveryConfiguration(local));
 assert(!recoveryConfiguration({ ...local, VERCEL: "1" }));
+assert(!recoveryConfiguration({ ...local, DRASHX_PASSWORD_RECOVERY_ORIGIN: "vercel-preview", VERCEL_URL: preview.VERCEL_URL, VERCEL_GIT_COMMIT_REF: preview.VERCEL_GIT_COMMIT_REF }));
 const token = "a".repeat(64);
 assert.equal(recoveryTokenFromFragment("#token_hash=" + token), token);
 for (const fragment of ["#access_token=" + token, "#token_hash=short", "#token_hash=" + token + "&token_hash=" + token, "#token_hash=" + token + "&next=https://evil.test", ""]) assert.equal(recoveryTokenFromFragment(fragment), null);
