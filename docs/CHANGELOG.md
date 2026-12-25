@@ -25,6 +25,7 @@ Verification: full test suite, local schema and access tests, production build, 
 ### Local candidate, awaiting review
 Branch `claude/keen-planck-6cfb80`. Pull request #589, open. Nothing here is applied to the hosted database.
 
+- Reader options: the title and Close button stay on screen while the options scroll, including on short phones and phones held sideways. Languages, Layout and Theme each use one shared single-row control. (#497, #498)
 - Measured signed-in pages, dark theme and taps on a local copy. All pages meet the load target. Selecting a verse on desktop responds in about half the time; on a phone it is still over target. See `docs/qa/performance-baseline.md`. (#452)
 - Notices for something that could not be loaded now have a working Try again button instead of asking for a page reload. Unfollowing or unblocking someone in Settings offers Undo. (#432)
 - Every dialog, phone sheet and menu now shares one look. Deleting a commentary uses the shared dialog. The avatar builder is flatter and simpler, with a neutral selected tab and color dots that stay visible in dark mode. The project icon editor's artwork and controls are left to #570. (#498)
