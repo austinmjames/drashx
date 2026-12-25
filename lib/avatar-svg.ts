@@ -111,7 +111,7 @@ export function avatarSvg(avatar: Avatar, view: AvatarView = "all"): string {
   // The neck goes behind the clothes and shows again inside the neckline, under the collar.
   const neck = part(`neck--${rig}`), oneDrawing = ["tallit", "open-jacket"].includes(avatar.outfit), drawnOutfit = oneDrawing ? fit("male", `outfit--male--${outfitParts[avatar.outfit]}`) : own("outfit", outfitParts[avatar.outfit]);
   // A bow tie takes the place of a necktie.
-  const outfitLayer = (extra === "bow-tie" ? drawnOutfit.replace(/<path data-tie=""[^>]*>/gu, "") : extra.endsWith("name-tag") ? drawnOutfit.replace(/<g data-pocket="">.*?<\/g>/gsu, "") : drawnOutfit).replace(/<path data-neckline="" d="([^"]*)" fill="none"\/>/u, (_, opening: string) => `<clipPath id="neckline"><path d="${opening}"/></clipPath><g clip-path="url(#neckline)">${oneDrawing ? part("neck--male") : neck}</g>`);
+  const outfitLayer = (extra === "bow-tie" ? drawnOutfit.replace(/<path data-tie=""[^>]*>/gu, "") : extra.endsWith("name-tag") ? drawnOutfit.replace(/<g data-pocket="">[^]*?<\/g>/gu, "") : drawnOutfit).replace(/<path data-neckline="" d="([^"]*)" fill="none"\/>/u, (_, opening: string) => `<clipPath id="neckline"><path d="${opening}"/></clipPath><g clip-path="url(#neckline)">${oneDrawing ? part("neck--male") : neck}</g>`);
   const body = [
     behind && prop, hairLayer("back"), layer("back", "hat"), neck, outfitLayer,
     avatar.necklace !== "none" && own("necklace", necklaceParts[avatar.necklace]), worn && prop,
