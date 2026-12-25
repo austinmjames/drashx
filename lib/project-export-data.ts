@@ -78,7 +78,7 @@ type VerseRow = {
 type EditedRow = { verse_id: number; body: string; is_edited: boolean };
 type VerseFootnote = Footnote & { verse_id: number };
 
-async function getChapter(db: DB, project: number, chapter: { id: number; number: number; book: ExportBook }, baseId: number | undefined, options: ExportOptions, edition: ProjectTranslationBase, projectStandard: boolean): Promise<PrintChapter> {
+async function getChapter(db: DB, project: number, chapter: { id: number; number: number; book: ExportBook }, baseId: number | undefined, options: ExportOptions, edition: ProjectTranslationBase, projectStandard: boolean, texts?: ReadonlyMap<number, string>): Promise<PrintChapter> {
   const verses = data<VerseRow[]>(
     await db.from("verses").select("id,osis_id,number,suffix,original_text,verse_translations(translation_id,body)")
       .eq("chapter_id", chapter.id).order("number").order("suffix"),
@@ -109,16 +109,16 @@ async function getChapter(db: DB, project: number, chapter: { id: number; number
     book: chapter.book, number: chapter.number,
     verses: verses.filter(v => !options.annotatedOnly || notesByVerse.has(v.id)).map(v => ({
       label: `${v.number}${v.suffix}`, original: v.original_text,
-      translation: workingTranslation(edition, v.verse_translations?.find(t => t.translation_id === baseId)?.body ||
+      translation: texts ? texts.get(v.id) ?? "" : workingTranslation(edition, v.verse_translations?.find(t => t.translation_id === baseId)?.body ||
         (canonicalBook ? publicReferenceVerse(canonicalBook, chapter.number, v.number)?.translation ?? "" : ""),
         bundle?.get(v.osis_id ?? ""), edited.get(v.id)),
       notes: notesByVerse.get(v.id) ?? [],
-      footnotes: footnotesByVerse.get(v.id) ?? [],
+      footnotes: texts ? [] : footnotesByVerse.get(v.id) ?? [],
     })),
   };
 }
 
-export async function loadExportData(db: DB, project: {id: number; title: string}, books: ExportBook[], options: ExportOptions, numbering: VerseNumbering = "hebrew"): Promise<ExportData> {
+export async function loadExportData(db: DB, project: {id: number; title: string}, books: ExportBook[], options: ExportOptions, numbering: VerseNumbering = "hebrew", /** Wording in another language, by verse, in place of the English. */ texts?: ReadonlyMap<number, string>): Promise<ExportData> {
   if (books.some(book => Boolean(book.osis && findCatalogBook(book.osis)?.work === "quran"))) throw new Error("Quran export is not enabled for the current reference editions.");
   const range = options.range === "chapters" ? {start: options.start, end: options.end} : undefined;
   const settings = options.translation ? await readProjectTranslationSettings(db,project.id) : null;
@@ -180,7 +180,7 @@ export async function loadExportData(db: DB, project: {id: number; title: string
     const group = await Promise.all(slice.map(c => {
       const book = settings && c.book.osis ? findCatalogBook(c.book.osis) : null;
       const baseId = book ? pinned.get(standardTranslationSlug(book.work)) : base.get(c.book.work);
-      return getChapter(db, project.id, c, baseId, options, edition, settings !== null);
+      return getChapter(db, project.id, c, baseId, options, edition, settings !== null, texts);
     }));
     for(const [index, c] of group.entries()) {
       if (!seenBooks.has(c.book.id)) c.bookIntros = bookArticles.get(c.book.id) ?? [];

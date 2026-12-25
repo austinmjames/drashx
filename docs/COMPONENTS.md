@@ -58,9 +58,9 @@ Check for dynamic use before deleting.
 | --- | --- | --- | --- |
 | `account-fields.tsx` | `accountControlClass`, `accountButtonClass`, `accountSecondaryButtonClass`, `authenticationButtonClass`, `ProfileInitials` | 84 | every page |
 | `account-prefs-sync.tsx` | `AccountPrefsSync` | 1 | every page |
-| `action-button.tsx` | `actionButtonClass`, `AddAction`, `AddActionLink` | 72 | every page |
-| `action-confirmation.tsx` | `useActionConfirmation` | 25 | every page |
-| `action-toast.tsx` | `captureToastReturnFocus`, `findDialogFocusFallback`, `resolveToastDurationMs`, `getActionToastSnapshot`, `getActionToastHoldState`, `dismissActionToast`, `dismissActionToastFromEscape`, `pauseActionToastTimer`, `resumeActionToastTimer`, `setActionToastHovered`, `setActionToastFocused`, `triggerActionToastAction`, `showActionToast`, `ActionToastViewport`, `RedirectSuccessToast`, `RedirectErrorToast` | 43 | every page |
+| `action-button.tsx` | `actionButtonClass`, `AddAction`, `AddActionLink` | 73 | every page |
+| `action-confirmation.tsx` | `useActionConfirmation` | 26 | every page |
+| `action-toast.tsx` | `captureToastReturnFocus`, `findDialogFocusFallback`, `resolveToastDurationMs`, `getActionToastSnapshot`, `getActionToastHoldState`, `dismissActionToast`, `dismissActionToastFromEscape`, `pauseActionToastTimer`, `resumeActionToastTimer`, `setActionToastHovered`, `setActionToastFocused`, `triggerActionToastAction`, `showActionToast`, `ActionToastViewport`, `RedirectSuccessToast`, `RedirectErrorToast` | 44 | every page |
 | `analytics-preferences.tsx` | `AnalyticsConsent`, `AnalyticsPreferences` | 3 | every page |
 | `citation-insert.tsx` | `CitationInsert` | 5 | `/projects/[slug]/commentary/[book]/[chapter]`, `/projects/[slug]/commentary/[book]/[chapter]/introductions/[article]`, `/read/[book]/[chapter]` |
 | `citation-picker.tsx` | `CitationPicker` | 1 | `/projects/[slug]/commentary/[book]/[chapter]`, `/projects/[slug]/commentary/[book]/[chapter]/introductions/[article]`, `/read/[book]/[chapter]` |
@@ -73,7 +73,7 @@ Check for dynamic use before deleting.
 | `dx-monogram.tsx` | `DX_PATH`, `DxMonogram` | 6 | every page |
 | `edition-texts.ts` | `retryEditionTexts`, `useEditionTexts` | 2 | every page |
 | `footnote-text.tsx` | `FootnoteText` | 6 | `/projects/[slug]/articles`, `/projects/[slug]/articles/import`, `/projects/[slug]/commentary/[book]/[chapter]` and 6 more |
-| `form-field.tsx` | `inputClass`, `fieldClass`, `Field` | 16 | `/messages/[id]`, `/messages/new`, `/projects/[slug]/articles/import` and 11 more |
+| `form-field.tsx` | `inputClass`, `fieldClass`, `Field` | 17 | `/messages/[id]`, `/messages/new`, `/projects/[slug]/articles/import` and 11 more |
 | `gemini-avatar-art.tsx` | `geminiAvatarConfig`, `GeminiAvatarArt`, `GeminiAvatarOptionArt` | 2 | every page |
 | `global-navigation-client.tsx` | `showGlobalNavigation`, `GlobalNavigationPlaceholder`, `GlobalNavigationClient` | 2 | every page |
 | `global-navigation.tsx` | `GlobalNavigation` | 1 | every page |
@@ -152,7 +152,7 @@ Check for dynamic use before deleting.
 | `section-display-registration.tsx` | `SectionDisplayRegistration` | 2 | `/projects/[slug]/sections/[work]/[[...segments]]`, `/read/sections/[work]/[[...segments]]` |
 | `section-export-button.tsx` | `SectionExportButton` | 2 | `/projects/[slug]/export`, `/projects/[slug]/sections/[work]/[[...segments]]` |
 | `segmented.tsx` | `Segmented` | 1 | every page |
-| `select-menu.tsx` | `SelectMenu`, `FormSelectMenu` | 31 | every page |
+| `select-menu.tsx` | `SelectMenu`, `FormSelectMenu` | 32 | every page |
 | `semantic-icons.ts` | `semanticIcons`, `projectDestinationIcons` | 10 | every page |
 | `sidebar-edge-toggle.tsx` | `SidebarEdgeToggle` | 2 | every page |
 | `site-footer.tsx` | `SiteFooter` | 1 | every page |
@@ -163,7 +163,7 @@ Check for dynamic use before deleting.
 | `skeleton.tsx` | `Skeleton` | 59 | every page |
 | `skip-to-main.tsx` | `SkipToMain` | 1 | every page |
 | `social-auth-options.tsx` | `SocialAuthOptions` | 2 | `/login`, `/register` |
-| `status-notice.tsx` | `StatusNotice` | 79 | every page |
+| `status-notice.tsx` | `StatusNotice` | 80 | every page |
 | `sticky-chapter-header.tsx` | `StickyChapterHeader` | 1 | `/projects/[slug]/commentary/[book]/[chapter]`, `/read/[book]/[chapter]` |
 | `studio-project-title.tsx` | `StudioProjectTitle`, `StudioProjectSwitcher` | 2 | `/projects/[slug]/commentary/[book]/[chapter]`, `/read/[book]/[chapter]` |
 | `switch.tsx` | `SwitchTrack`, `Switch` | 8 | every page |

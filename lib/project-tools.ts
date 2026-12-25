@@ -16,6 +16,7 @@ export const PROJECT_TOOLS = [
   { key: "style-guide", name: "Style guide", description: "Write down translation rules with examples." },
   { key: "alignment", name: "Word alignment", description: "Match original words to the words in your translation." },
   { key: "checks", name: "Translation checks", description: "Find untranslated verses and terms that differ from your glossary." },
+  { key: "languages", name: "Languages", description: "Translate verses into languages other than English." },
   { key: "approvals", name: "Approvals", description: "Send chapters for review and record approval." },
   { key: "history", name: "Version history", description: "Compare and restore earlier wording." },
 ] as const;

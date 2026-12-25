@@ -146,3 +146,15 @@ Checked by `scripts/verify-translation-memory.ts` and `supabase/tests/translatio
 - **Address:** holds both passages, both texts and whether they move together. No account, project text or saved data is used, and there is no migration.
 
 Rules are in `lib/research-panels.ts`, checked by `scripts/verify-research-panels.ts`.
+
+## GitHub #192 — Translations in other languages
+
+Project tools > Languages adds up to 20 languages to a project. English stays the project's main translation and is not stored here.
+
+- **Translate:** each verse shows the original and the project's English beside a box for the chosen language, in that language's direction. A verse saves when you leave it or pause typing. If someone else saved it first, their wording is shown and you choose which to keep.
+- **Access:** members read; people who may edit translations write; project editors add and delete languages. Deleting states how many verses go, and stops if that number has changed.
+- **Download:** one book as USFM, in the project's verse numbering. Untranslated verses are left empty, never filled with English.
+- **Needs:** `20261225120000_project_languages.sql` after `20261224211000_project_tools.sql`, with project tools turned on.
+- **Not covered:** footnotes, version history, PDF, Word and EPUB, public pages, and copying to another project with Import my work.
+
+Checked by `supabase/tests/project_languages.sql` and `scripts/verify-project-languages.ts`.

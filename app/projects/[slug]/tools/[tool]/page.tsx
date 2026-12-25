@@ -10,6 +10,7 @@ import { loadAccountShell } from "@/lib/account-shell";
 import { loadExportProject } from "@/lib/project-export-data";
 import { projectTool, type DocumentKind } from "@/lib/project-tools";
 import { listChapterReviews, listRevisions, loadToolChapter, readProjectDocument } from "@/lib/project-tools-server";
+import { listProjectLanguages, readLanguageVerses } from "@/lib/project-languages";
 import { checkTranslationConsistency } from "@/lib/translation-consistency";
 import { checkTerms } from "@/lib/term-check";
 import { requireProjectTools } from "../access";
@@ -17,6 +18,7 @@ import { AlignmentTool } from "../alignment-tool";
 import { ApprovalsTool } from "../approvals-tool";
 import { ChecksReport, type ChecksInput } from "../checks-report";
 import { DocumentList } from "../document-list";
+import { LanguageBar, LanguageChapter } from "../languages-tool";
 import { HistoryTool } from "../history-tool";
 import { OutlineTool } from "../outline-tool";
 import { PassagePicker, type PickerBook } from "../passage-picker";
@@ -74,6 +76,16 @@ async function ToolBody({ slug, tool, search }: { slug: string; tool: string; se
   const wanted = Number(search.chapter), chapter = asked && Number.isInteger(wanted) && wanted >= 1 && wanted <= book.chapterCount ? wanted : 1;
   const loaded = await loadToolChapter(supabase, project.id, book, chapter, tool === "checks").catch(() => null);
   if (!loaded) return <><PassagePicker books={books} book={book.slug} chapter={chapter} />{unreadable}</>;
+  if (tool === "languages") {
+    const found = await listProjectLanguages(supabase, project.id);
+    if (!found) return unreadable;
+    const tag = found.languages.find(item => item.tag === search.language)?.tag ?? found.languages[0]?.tag ?? null;
+    if (!tag) return <><LanguageBar project={project.id} initial={found} tag={null} downloadHref={null} /><p className="text-sm text-fg-secondary">{found.canManage ? "Add a language to start translating." : "No languages have been added yet."}</p></>;
+    const stored = await readLanguageVerses(supabase, project.id, tag, book.id, chapter);
+    return <><LanguageBar project={project.id} initial={found} tag={tag} downloadHref={`/projects/${encodeURIComponent(slug)}/languages/${tag}/${book.slug}`} />
+      <PassagePicker books={books} book={book.slug} chapter={chapter} keep={{ language: tag }} />
+      {stored ? <LanguageChapter key={`${tag}/${book.slug}/${chapter}`} project={project.id} tag={tag} chapter={loaded} stored={stored} canTranslate={found.canTranslate} /> : unreadable}</>;
+  }
   if (tool === "alignment") {
     const verse = loaded.verses.find(item => item.label === search.verse) ?? loaded.verses[0];
     const document = verse && await readProjectDocument(supabase, project.id, "alignment", verse.osis);

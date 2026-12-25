@@ -6,9 +6,9 @@ import { SelectMenu } from "@/app/components/select-menu";
 
 export type PickerBook = { slug: string; title: string; chapters: number };
 /** The address holds the passage, so Back, reload and shared links return to it. */
-export function PassagePicker({ books, book, chapter, verse, verses }: { books: PickerBook[]; book: string; chapter?: number; verse?: string; verses?: string[] }) {
+export function PassagePicker({ books, book, chapter, verse, verses, keep }: { books: PickerBook[]; book: string; chapter?: number; verse?: string; verses?: string[]; /** Other choices in the address that stay when the passage changes. */ keep?: Record<string, string> }) {
   const router = useRouter(), path = usePathname(), [pending, start] = useTransition();
-  const go = (query: Record<string, string>) => start(() => router.replace(`${path}?${new URLSearchParams(query)}`, { scroll: false }));
+  const go = (query: Record<string, string>) => start(() => router.replace(`${path}?${new URLSearchParams({ ...keep, ...query })}`, { scroll: false }));
   const count = books.find(item => item.slug === book)?.chapters ?? 1;
   return <div role="group" aria-label="Choose a passage" aria-busy={pending} className="grid min-w-0 grid-cols-2 gap-3 sm:grid-cols-4">
     <div className={`${field} col-span-2`}><span>Book</span>
