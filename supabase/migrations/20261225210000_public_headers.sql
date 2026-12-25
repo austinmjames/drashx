@@ -1,10 +1,11 @@
 -- #668: what the public page headers show. A person's joined date is kept as a date only, in a table nobody can read or
--- change directly, and is told only while their profile is public. A project's own address is told only to its managers.
+-- change directly, and is told only while their public page can be opened:
+-- listed or unlisted, never private. A project's own address is told only to its managers.
 begin;
 alter table private.usernames add column joined_on date not null default ((now() at time zone 'UTC')::date);
 -- Every account has had a row here since it was made (assign_auth_username), so new accounts fill this in by themselves.
-update private.usernames n set joined_on=((to_jsonb(u)->>'created_at')::timestamptz at time zone 'UTC')::date
- from auth.users u where u.id=n.user_id and to_jsonb(u)->>'created_at' is not null;
+update private.usernames n set joined_on=(u.created_at at time zone 'UTC')::date
+ from auth.users u where u.id=n.user_id and u.created_at is not null;
 
 create function public.public_profile_joined(p_handle text) returns date
 language sql stable security definer set search_path='' as $$
