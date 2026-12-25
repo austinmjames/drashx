@@ -1,4 +1,5 @@
 import { createClient } from "@supabase/supabase-js";
+import { commonInterlinearGloss } from "@/lib/common-interlinear-gloss";
 import { repairGlossSpacing } from "@/lib/gloss-spacing";
 import type { LexiconToken } from "@/lib/lexicon-types";
 import { supabaseEnv } from "@/lib/supabase/env";
@@ -41,6 +42,7 @@ export async function loadVerseTokens(osisId: string): Promise<LexiconToken[]> {
     person: textOrNull(row.person),
     tenseOrStem: textOrNull(row.tense_or_stem),
     gloss: repairGlossSpacing(textOrNull(row.gloss)),
+    commonGloss: commonInterlinearGloss(textOrNull(row.lexicon_id)),
     lexiconId: textOrNull(row.lexicon_id),
     morphCode: textOrNull(row.morph_code),
   }));
