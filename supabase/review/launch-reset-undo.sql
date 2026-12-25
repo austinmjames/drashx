@@ -15,7 +15,7 @@ alter table public.public_profile_drafts drop constraint profile_avatar_style_va
 alter table private.registration_avatar_pending drop constraint registration_avatar_pending_recipe_check;
 alter table public.project_badges drop constraint project_badges_shape_check, drop constraint project_badges_fill_check,
  drop constraint project_badges_symbol_check, drop constraint project_badges_ink_check,
- drop column if exists frame, drop column if exists accent, alter column fill drop default, alter column ink drop default;
+ drop column if exists frame, drop column if exists accent, alter column fill drop default, alter column ink set not null;
 do $$ declare r record; begin
  for r in select saved#>>'{}' as body from private.look_before_reset where kind='function' order by name loop execute r.body; end loop;
  for r in select name,saved->>'table' as target,saved->>'rule' as rule from private.look_before_reset where kind='check' order by name loop
