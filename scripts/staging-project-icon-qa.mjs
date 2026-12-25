@@ -1,8 +1,104 @@
 import assert from "node:assert/strict";
 
 // Runs only inside the existing trusted, exact-deployment staging QA workflow
-// with its synthetic owner account. Never modify a project with a saved badge.
+// with its synthetic owner account. Never modify a project with a saved icon,
+// or a profile with a saved avatar. The deployment decides which maker is
+// checked: the shared one (#622) or the one before it.
 export async function verifyStagedProjectIcon(page,origin,width) {
+ const projectUrl=origin+"/projects/staging-reader-qa";
+ await page.goto(projectUrl);assert.equal(new URL(page.url()).origin+new URL(page.url()).pathname,projectUrl,"fixture scope changed");
+ await page.getByRole("button",{name:"Edit project icon",exact:true}).click();
+ const dialog=page.getByRole("dialog",{name:"Project icon",exact:true}),shared=dialog.getByRole("tab",{name:"Shape",exact:true}),earlier=dialog.getByRole("listbox",{name:"Quick presets"});
+ await shared.or(earlier).first().waitFor();
+ // Nothing has been chosen, and each check starts by loading the page again.
+ if(await shared.count()){await verifyIconMaker(page,origin,width);await verifyAvatarMaker(page,origin,width);}
+ else await verifyEarlierMaker(page,origin,width);
+}
+
+/** The synthetic owner's avatar: saved, reloaded, and put back to the default. */
+async function verifyAvatarMaker(page,origin,width) {
+ const profileUrl=origin+"/profile",edit=page.getByRole("button",{name:"Edit avatar",exact:true}),dialog=page.getByRole("dialog",{name:"Avatar",exact:true});
+ const plain=edit.locator('[data-avatar="default"]'),saved=edit.locator('[data-avatar="custom"]');
+ const braid=dialog.getByRole("radio",{name:"Braid",exact:true}),save=dialog.getByRole("button",{name:"Save avatar",exact:true});
+ const open=async()=>{await page.goto(profileUrl);assert.equal(new URL(page.url()).origin+new URL(page.url()).pathname,profileUrl,"fixture scope changed");await edit.waitFor();};
+ const hair=async()=>{await edit.click();await dialog.getByRole("tab",{name:"Hair",exact:true}).click();};
+ let attempted=false;
+ try{
+  await open();
+  assert(await edit.isEnabled(),"the avatar maker is switched off on staging");
+  // A saved avatar is someone else's fixture state; no edits permitted.
+  assert.equal(await plain.count(),1,"expected the synthetic owner's default avatar");
+  await hair();assert(await dialog.evaluate(e=>e.scrollWidth<=e.clientWidth+1));
+  await braid.check({force:true});attempted=true;
+  await save.click();await dialog.waitFor({state:"hidden"});await saved.waitFor();
+  await open();await saved.waitFor();await hair();assert(await braid.isChecked(),"saved avatar did not persist");
+  await dialog.getByRole("button",{name:"Cancel",exact:true}).click();await dialog.waitFor({state:"hidden"});
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  console.log(width+": avatar saved, reopened and layout PASS");
+ } finally {
+  if(attempted){
+   // Recover after a lost or failed result only if the avatar is the one chosen here.
+   try {
+    await open();
+    if(await plain.count()!==1){
+      await hair();assert(await braid.isChecked(),"unexpected fixture avatar; refusing to reset");
+      await dialog.getByRole("button",{name:"Use the default",exact:true}).click();await save.click();
+      await dialog.waitFor({state:"hidden"});await open();await plain.waitFor();
+      console.log(width+": synthetic avatar restored to the default PASS");
+    }
+   }catch{
+     console.error("Synthetic avatar may remain; inspect the synthetic staging owner's profile only.");
+     throw Error("Synthetic avatar cleanup could not be verified");
+   }
+  }
+ }
+}
+
+/** The shared maker's project icon. */
+async function verifyIconMaker(page,origin,width) {
+ const projectUrl=origin+"/projects/staging-reader-qa";
+ const edit=page.getByRole("button",{name:"Edit project icon",exact:true});
+ const dialog=page.getByRole("dialog",{name:"Project icon",exact:true});
+ const automatic=edit.locator('[data-automatic-badge="true"]'),saved=edit.locator("[data-project-badge]:not([data-automatic-badge])");
+ const shield=dialog.getByRole("radio",{name:"Shield",exact:true}),save=dialog.getByRole("button",{name:"Save project icon",exact:true});
+ const shape=async()=>{await edit.click();await dialog.getByRole("tab",{name:"Shape",exact:true}).click();};
+ const assertProject=()=>assert.equal(new URL(page.url()).origin+new URL(page.url()).pathname,projectUrl,"fixture scope changed");
+ let attempted=false;
+ try{
+  await page.goto(projectUrl);assertProject();await edit.waitFor();
+  // An existing icon is someone else's fixture state; no edits permitted.
+  assert.equal(await automatic.count(),1,"expected untouched automatic synthetic project icon");
+  await shape();
+  assert(await dialog.evaluate(e=>e.scrollWidth<=e.clientWidth+1));
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  await shield.check({force:true});assertProject();attempted=true;
+  await save.click();await dialog.waitFor({state:"hidden"});await saved.waitFor();
+  await page.reload();assertProject();await saved.waitFor();
+  await shape();assert(await shield.isChecked(),"saved shape did not persist");
+  await dialog.getByRole("button",{name:"Cancel",exact:true}).click();await dialog.waitFor({state:"hidden"});
+  console.log(width+": project icon saved, reopened and layout PASS");
+ } finally {
+  if(attempted){
+   // Recover after a lost or failed result only if the fixture has our shape.
+   try {
+    await page.goto(projectUrl);assertProject();await edit.waitFor();
+    if(await automatic.count()!==1){
+      await shape();assert(await shield.isChecked(),"unexpected fixture icon; refusing to reset");
+      await dialog.getByRole("button",{name:"Use the default",exact:true}).click();await save.click();
+      await dialog.waitFor({state:"hidden"});await automatic.waitFor();
+      await page.reload();assertProject();await automatic.waitFor();
+      console.log(width+": synthetic icon restored to automatic PASS");
+    }
+   }catch{
+     console.error("Synthetic project icon may remain; inspect staging-reader-qa only. No other project was touched.");
+     throw Error("Synthetic icon cleanup could not be verified");
+   }
+  }
+ }
+}
+
+/** The maker before it. Remove once no deployment has it. */
+async function verifyEarlierMaker(page,origin,width) {
  const projectUrl=origin+"/projects/staging-reader-qa";
  const edit=page.getByRole("button",{name:"Edit project icon",exact:true});
  const dialog=page.getByRole("dialog",{name:"Project icon",exact:true});
