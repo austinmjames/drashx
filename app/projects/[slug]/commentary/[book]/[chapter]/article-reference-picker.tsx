@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { accountControlClass } from "@/app/components/account-fields";
+import { SearchField } from "@/app/components/search-field";
 import { editorToolClass } from "@/app/components/editor-chrome";
 import { semanticIcons } from "@/app/components/semantic-icons";
 import type { ArticleReference } from "@/lib/article-reference";
@@ -70,9 +70,9 @@ export function ArticleReferencePicker({ search, insert, prepare }: {
           if (matches.length) setCursor(index => (index + (event.key === "ArrowDown" ? 1 : -1) + matches.length) % matches.length);
         }
       }}>
-      <input ref={input} aria-label="Find an article in this project" placeholder="Find an article" role="combobox" aria-autocomplete="list" aria-expanded="true"
+      <SearchField live ref={input} label="Find an article in this project" placeholder="Find an article" role="combobox" aria-autocomplete="list" aria-expanded="true"
         aria-controls={id + "-list"} aria-activedescendant={selected ? id + "-" + selected.articleId : undefined}
-        className={accountControlClass} type="search" maxLength={80} value={query}
+        maxLength={80} value={query}
         onChange={event => { setQuery(event.target.value); setCursor(0); }} />
       <div id={id + "-list"} role="listbox" aria-label="Matching articles">
         {matches.map((option, index) => <div key={option.articleId} id={id + "-" + option.articleId}

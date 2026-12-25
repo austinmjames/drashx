@@ -1,4 +1,5 @@
 "use client";
+import { SearchField } from "@/app/components/search-field";
 import { IconAction } from "@/app/components/icon-action";
 import { inputClass as input, fieldClass } from "@/app/components/form-field";
 import { Copy, Pencil, Trash2 } from "lucide-react";
@@ -137,7 +138,7 @@ export function DocumentList({ project, kind, initial }: { project: number; kind
     </div>
     {editing?.index === null && form}
     {!editing && error && <StatusNotice tone="error">{error}</StatusNotice>}
-    {saved.body.length > 8 && <label className={fieldClass}><span>{words.search}</span><input type="search" dir="auto" className={input} value={query} onChange={event => setQuery(event.target.value)} /></label>}
+    {saved.body.length > 8 && <SearchField live label={words.search} value={query} onChange={event => setQuery(event.target.value)} />}
     {!saved.body.length && !editing && <p className="rounded-2xl bg-md-surface-container p-4 text-sm text-fg-secondary">{words.empty}</p>}
     {saved.body.length > 0 && !shown.length && <p role="status" className="text-sm text-fg-secondary">Nothing matches your search.</p>}
     {shown.length > 0 && <ul className="min-w-0 divide-y divide-border-subtle overflow-hidden rounded-2xl bg-md-surface-container">

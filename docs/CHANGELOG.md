@@ -7,6 +7,8 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 ### Local candidate, awaiting review
 Branch `claude/search-citations-approvals`, built on #589, which must merge first. Nothing here is applied to the hosted database.
 
+- Maps open on the biblical places and move the way any map does: scroll or pinch to zoom, drag to move, arrow keys and plus, minus or 0 from a keyboard. The region, zoom and move buttons are gone. Scrolling carries on down the page once the map is fully zoomed out. No migration. (#332)
+- One search box is used everywhere: a pill with the magnifier at its end and an example inside, with no separate label or button. (#332)
 - Every text editor is one compact card: title, one row of matching tools, the text, then options, word count, cancel and save in one row. The tools scroll sideways with quiet chevrons when they do not fit. "New commentary", "Insert after the last note" and similar lines are gone; the place is named only when it is not the usual one. Filters and sorting use a quiet dropdown. No migration. (#332, #497)
 - Choices in a row share one pill track with one gray pill for the choice: reader options, settings, review filters, project tabs, articles, import, maps, timelines, research and profile visibility. Buttons look slimmer, 36px, inside the same 44px target, and have no shadow. Dark mode is charcoal instead of navy, in the offline reader too. No migration. (#332, #497)
 - Save, Send and Search are round icon buttons with one icon each (check, arrow, magnifier), through the shared `IconAction`. Names for screen readers and hover hints are unchanged. The button keeps keyboard focus while it works. Publish, delete, access, payment and sign-in keep their words. No migration. (#332, #497)

@@ -1,6 +1,7 @@
 "use client";
 
-import { FileText, Filter, Link2, ListChecks, Plus, Search, Trash2, X } from "lucide-react";
+import { SearchField } from "@/app/components/search-field";
+import { FileText, Filter, Link2, ListChecks, Plus, Trash2, X } from "lucide-react";
 import { SelectMenu } from "@/app/components/select-menu";
 import { dialogSurfaceClass } from "@/app/components/dialog-surface";
 import { useId, useRef, useState } from "react";
@@ -61,11 +62,7 @@ export function ExportArticleSelection({articles, excluded, onChange, references
           <h4 id={`${uid}-picker`} className="flex items-center gap-2 text-sm font-semibold"><FileText aria-hidden="true" className="size-4"/> Article picker</h4>
           {filter("available",availableFilter,setAvailableFilter)}
         </div>
-        <label className="mb-2 flex items-center gap-2 rounded-lg border border-border-control bg-canvas px-2.5 text-fg-secondary focus-within:ring-2 focus-within:ring-focus-ring">
-          <Search aria-hidden="true" className="size-4 shrink-0"/><span className="sr-only">Find an article</span>
-          <input ref={fallback} type="search" value={query} onChange={event=>setQuery(event.target.value)} placeholder="Find an article"
-            className="min-h-11 min-w-0 flex-1 bg-transparent text-base text-fg-primary outline-none sm:text-sm"/>
-        </label>
+        <SearchField live className="mb-2" ref={fallback} label="Find an article" value={query} onChange={event=>setQuery(event.target.value)}/>
         {choices.length ? <ul className="max-h-[19rem] overflow-y-auto overscroll-contain p-0.5">{choices.map(article=>
           <li key={article.key}><button type="button" aria-label={`Add ${article.title}, ${article.scope} to export`}
             title="Include in PDF" className={`${button} w-full justify-start py-1.5`}

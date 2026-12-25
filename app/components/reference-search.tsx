@@ -1,4 +1,5 @@
 "use client";
+import { searchPillClass } from "./search-field";
 import {semanticIcons} from "@/app/components/semantic-icons";
 import {useIdentityCard} from "./identity-card-provider";
 import {useRouteFeedback} from "./route-feedback";
@@ -236,7 +237,7 @@ export function ReferenceSearch({ chapters, numberingByProject, naming = "neutra
       }}>
       <label className="sr-only" htmlFor={`${id}-input`}>Search DrashX</label>
       <div className="flex min-w-0 items-center gap-2">
-        <div data-search-field className="flex min-h-11 min-w-0 flex-1 items-center rounded-full border border-border-control bg-surface focus-within:border-focus-ring focus-within:ring-1 focus-within:ring-focus-ring">
+        <div data-search-field className={`${searchPillClass} flex-1`}>
           <button ref={typeTrigger} data-mobile-search-type={type} type="button"
             aria-label={`Search type: ${searchTypeLabels[type]}`}
             aria-haspopup="menu" aria-expanded={typeOpen}

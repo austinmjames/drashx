@@ -1,11 +1,10 @@
+import { SearchField } from "@/app/components/search-field";
 import type { Metadata } from "next";
 import Form from "next/form";
 import Link from "next/link";
 import { Suspense } from "react";
 import { PassageList } from "../passage-list";
-import { inputClass } from "@/app/components/form-field";
 import { PageHeader } from "@/app/components/page-header";
-import { ResearchSearchAction } from "@/app/components/research-search-action";
 import { Skeleton } from "@/app/components/skeleton";
 import { StatusNotice } from "@/app/components/status-notice";
 import { loadAccountShell } from "@/lib/account-shell";
@@ -33,9 +32,8 @@ async function Passages({ searchParams }: Props) {
   const at: Span | null = ref?.chapter && ref.verseStart ? { osis: ref.osis, chapter: ref.chapter, verse: ref.verseStart, endChapter: ref.chapter, endVerse: Math.min(ref.verseEnd ?? ref.verseStart, ref.verseStart + MOST_VERSES - 1) } : null;
   const text = at && passageText(at, 3);
   return <>
-    <Form key={query} action="/research/passages" role="search" aria-label="Related passages" className="flex min-w-0 items-center gap-2">
-      <input className={`${inputClass} flex-1`} type="search" name="q" dir="auto" maxLength={100} autoComplete="off" spellCheck={false} aria-label="Verse" placeholder="Isaiah 40:3" defaultValue={query} />
-      <ResearchSearchAction />
+    <Form key={query} action="/research/passages" role="search" aria-label="Related passages" className="min-w-0">
+      <SearchField name="q" label="Verse" placeholder="Isaiah 40:3" defaultValue={query} />
     </Form>
     {query && !at && <StatusNotice tone="warning">{ref ? "Add a verse number, such as " : "Enter a verse, such as "}<Link className={link} href={`/research/passages?q=${encodeURIComponent(ref ? `${ref.title} ${ref.chapter ?? 1}:1` : "Isaiah 40:3")}`}>{ref ? `${readerBookName(readerNaming, ref.slug, ref.title)} ${ref.chapter ?? 1}:1` : "Isaiah 40:3"}</Link>.</StatusNotice>}
     {at && (text?.verses.length ? <Results at={at} naming={readerNaming} /> : <p role="status" className="rounded-2xl bg-md-surface-container p-4 text-sm">That verse isn’t in this library’s Hebrew Bible or New Testament.</p>)}

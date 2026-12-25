@@ -1,6 +1,7 @@
 "use client";
 
-import { BookOpen, ChevronLeft, ChevronRight, Search, X } from "lucide-react";
+import { SearchField } from "./search-field";
+import { BookOpen, ChevronLeft, ChevronRight, X } from "lucide-react";
 import { dialogSurfaceClass } from "./dialog-surface";
 import { GuardedWorkspaceLink } from "./guarded-workspace-link";
 import { useEffect, useId, useRef, useState } from "react";
@@ -50,10 +51,8 @@ export function ScriptureSearchDialog({initialQuery,project,naming,chapters,onCl
   return <dialog ref={dialog} aria-labelledby={id} className={dialogSurfaceClass+" fixed inset-0 m-auto max-h-[calc(100dvh-1rem)] w-[calc(100%-1rem)] max-w-3xl overflow-hidden sm:max-h-[calc(100dvh-2rem)] sm:w-[calc(100%-2rem)]"} onCancel={event=>{event.preventDefault();onClose();}} onClick={event=>{if(event.target===event.currentTarget)onClose();}}>
     <div className="flex max-h-[calc(100dvh-1rem)] min-w-0 flex-col gap-2 p-3 sm:max-h-[calc(100dvh-2rem)] sm:p-5">
       <header className="flex items-center justify-between gap-2"><h2 ref={heading} tabIndex={-1} id={id} className="flex min-w-0 items-center gap-2 text-lg font-semibold outline-none sm:text-xl"><BookOpen className="size-5 shrink-0 text-fg-secondary" aria-hidden="true"/> Search Scripture</h2><button type="button" className={button} aria-label="Close Scripture search" onClick={onClose}><X className="size-5" aria-hidden="true"/></button></header>
-      <p className="text-xs text-fg-secondary">Search the published Scripture text in English, Hebrew, Greek or Arabic. {project?"Results open in your project; private writing is not searched here.":"Results open in the public reader."}</p>
-      <form className="flex min-w-0 items-center rounded-full border border-border-control bg-surface focus-within:ring-1 focus-within:ring-focus-ring" onSubmit={event=>{event.preventDefault();if(canSearchScripture(draft.trim())){setQuery(draft.trim());setPage(1);setRetry(n=>n+1);list.current?.scrollTo({top:0});}}}>
-        <input aria-label="Scripture text" dir="auto" value={draft} maxLength={120} autoComplete="off" spellCheck={false} enterKeyHint="search" onChange={event=>setDraft(event.target.value)} className="min-h-11 min-w-0 flex-1 rounded-full bg-transparent px-3 text-base outline-none"/>
-        <button type="submit" className={button} disabled={!canSearchScripture(draft.trim())} aria-label="Search text"><Search className="size-5" aria-hidden="true"/></button>
+      <form role="search" className="min-w-0" onSubmit={event=>{event.preventDefault();if(canSearchScripture(draft.trim())){setQuery(draft.trim());setPage(1);setRetry(n=>n+1);list.current?.scrollTo({top:0});}}}>
+        <SearchField label="Scripture text" placeholder="Search the text" value={draft} maxLength={120} blocked={!canSearchScripture(draft.trim())} onChange={event=>setDraft(event.target.value)}/>
       </form>
       <div className="grid min-w-0 grid-cols-2 gap-2">
         <SelectMenu quiet label="Scripture collection" value={corpus} options={[{value:"all",label:"All books"},{value:"tanakh",label:hebrewBibleName(naming)},{value:"nt",label:"New Testament"},...EXPANSION_COLLECTIONS.filter(collection=>collection.books.some(book=>chapters[book.slug]?.length)).map(collection=>({value:collection.id,label:collection.pickerTitle}))]} onChange={next=>{setCorpus(next);setBook("");changePage(1);}} fullWidth/>

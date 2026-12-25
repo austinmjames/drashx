@@ -2,13 +2,13 @@
 // Claude (#156): controlled citation picker over records the caller has already been allowed to see.
 // It fetches and stores nothing. The caller owns `open` and receives the chosen record id.
 
+import { SearchField } from "./search-field";
 import { X } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import { searchCitations, type CitationFilter } from "@/lib/citation-picker";
 import { missingCitationFields, type CitationKind, type CitationRecord } from "@/lib/citation-records";
 import { actionButtonClass } from "./action-button";
 import { dialogSurfaceClass } from "./dialog-surface";
-import { semanticIcons } from "./semantic-icons";
 import { SelectMenu } from "./select-menu";
 
 const KINDS: Record<CitationKind, string> = { book: "Book", article: "Article", web: "Web page" };
@@ -47,11 +47,8 @@ function CitationPickerDialog({ records, selectedId, manageHref, onSelect, onCan
         <button type="button" className={actionButtonClass("quiet", true)} aria-label="Close source picker" onClick={onCancel}><X className="size-5" aria-hidden="true" /></button>
       </header>
       <div className="flex min-w-0 flex-wrap gap-2">
-        <label className="flex min-w-0 flex-[1_1_12rem] items-center gap-2 rounded-xl border border-border-control bg-surface ps-3 focus-within:ring-1 focus-within:ring-focus-ring">
-          <semanticIcons.search className="size-4 shrink-0 text-fg-secondary" aria-hidden="true" />
-          {/* Enter in the search box must not confirm a source. */}
-          <input ref={input} aria-label="Search by title or author" dir="auto" value={query} maxLength={120} autoComplete="off" spellCheck={false} onChange={event => setQuery(event.target.value)} onKeyDown={event => { if (event.key === "Enter") event.preventDefault(); }} className="min-h-11 min-w-0 flex-1 rounded-xl bg-transparent pe-3 text-base outline-none" />
-        </label>
+        {/* Enter in the search box must not confirm a source. */}
+        <SearchField live className="flex-[1_1_12rem]" ref={input} label="Search by title or author" placeholder="Title or author" value={query} maxLength={120} onChange={event => setQuery(event.target.value)} onKeyDown={event => { if (event.key === "Enter") event.preventDefault(); }} />
         <SelectMenu quiet label="Source type" value={kind} onChange={setKind} options={[{ value: "all", label: "All types" }, { value: "book", label: "Books" }, { value: "article", label: "Articles" }, { value: "web", label: "Web pages" }]} />
       </div>
       <p role="status" className="text-xs text-fg-secondary">{!records.length ? "No sources yet." : !results.length ? "No sources match." : `${results.length} ${results.length === 1 ? "source" : "sources"}`}</p>

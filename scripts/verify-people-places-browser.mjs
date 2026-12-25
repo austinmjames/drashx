@@ -35,7 +35,7 @@ try{
   await page.goto(base+"/research/resources");
   await page.getByRole("link",{name:/^People & places/}).click();
   await page.getByRole("heading",{name:"Biblical people and places",exact:true}).waitFor();
-  const input=page.getByRole("searchbox",{name:"Name or alias"});
+  const input=page.getByRole("searchbox",{name:"Find a person or place"});
   const wife=data.entities.find(e=>e.name==="a_wife_of_Eliphaz");
   const wifeLink=page.locator('a[href="'+path(wife)+'"]');
   await wifeLink.getByText("A wife of Eliphaz",{exact:true}).waitFor();
