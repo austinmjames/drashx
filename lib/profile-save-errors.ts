@@ -4,7 +4,7 @@ export const profileSaveErrors = {
   "username-pro": { message: "Further username changes require Pro." },
   "username-cooldown": { message: "Your username is not eligible to change yet." },
   "avatar-unavailable": { message: "Custom avatar editing is temporarily unavailable." },
-  fields: { message: "Check the length of each field and use a lowercase URL handle." },
+  fields: { message: "Check the length of each field and use a lowercase username." },
   website: { message: "Enter an HTTPS website without sign-in credentials.", panel: "websites" },
   bookstore: { message: "Enter a valid HTTP or HTTPS bookstore URL without sign-in credentials.", panel: "websites" },
   projects: { message: "Choose up to six projects that you own.", panel: "visibility" },
@@ -14,8 +14,8 @@ export const profileSaveErrors = {
   "counts-stale": { message: "Your public counts changed elsewhere. Reload to see them, then save again.", panel: "privacy" },
   tradition: { message: "Choose a religion and denomination, or enter your own under Other.", panel: "visibility" },
   language: { message: "Choose an available primary language.", panel: "details" },
-  publish: { message: "Enter a display name and handle before publishing." },
+  publish: { message: "Enter a name and username before publishing." },
   privacy: { message: "Accept the current Privacy Policy in Settings before publishing.", panel: "privacy" },
-  handle: { message: "That public handle is already taken." },
+  handle: { message: "That username is taken." },
 } satisfies Record<string, { message: string; panel?: "privacy" | "details" | "websites" | "visibility" }>;
 export type ProfileSaveError = keyof typeof profileSaveErrors;

@@ -114,7 +114,7 @@ export function ProfileForm({ action, children, identity, footer, portfolio, ini
     </aside>
   </div>
   {footer}
-  {(dirty||saving||error)&&<div data-profile-save-bar className="sticky bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-20 mx-auto flex w-full max-w-md min-w-0 items-center gap-3 rounded-full border border-border-subtle bg-md-dialog py-1 ps-5 pe-1 shadow-lg xl:bottom-4">
+  {(dirty||saving||error)&&<div data-profile-save-bar className="sticky bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-20 mx-auto flex w-full max-w-md min-w-0 items-center gap-3 rounded-full border border-border-subtle bg-md-dialog py-1 ps-5 pe-1 shadow-lg lg:ms-0 xl:bottom-4">
     <div className="min-w-0 flex-1">{error&&!saving?<StatusLine error>{error}</StatusLine>:<StatusLine>{expands?(draft.search_discoverable?"Saving makes your profile public":"Saving makes your profile unlisted"):"Unsaved changes"}</StatusLine>}</div>
     <IconAction form="profile-editor" action="save" label="Save profile" pending={saving} pendingLabel="Saving profile…"/>
   </div>}
