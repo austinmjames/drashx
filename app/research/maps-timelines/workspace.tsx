@@ -9,7 +9,7 @@ import Link from "next/link";
 import {CalendarRange,ChevronLeft,ChevronRight,MapPin,Map,ExternalLink} from "lucide-react";
 import {entityHref} from "@/lib/research-entities";
 import {dateLabel,filterMapPlaces,jerusalemCoordinateSource,mapPosition,naturalEarthSource,type MapPlace,type MapRegion} from "@/lib/research-maps";
-import {fitMapViewport} from "@/lib/research-map-viewport";
+import {fitMapViewport,mapViewportDefault,spreadViewport} from "@/lib/research-map-viewport";
 import {actionButtonClass} from "@/app/components/action-button";
 import {useWorldViewport,WorldMapSvg} from "@/app/components/world-map";
 type ScriptureRef={id:string;href:string;label:string};
@@ -25,7 +25,7 @@ function PlaceMap({world,regions,places,initialPlace}:{world:MapRegion;regions:M
  const initial=places.find(p=>p.id===initialPlace);
  const at=(p:MapPlace|undefined)=>(p?.locations??[]).flatMap(point=>{const xy=mapPosition(world,point);return xy?[xy]:[];});
  const [draft,setDraft]=useState(initial?researchNameLabel(initial.name):""),[query,setQuery]=useState(initial?researchNameLabel(initial.name):""),[page,setPage]=useState(1),[selected,setSelected]=useState<string|null>(initialPlace);
- const viewport=useWorldViewport(world,fitMapViewport(initial?at(initial):filterMapPlaces(places,world,"").slice(0,pageSize).flatMap(at),world.width,world.height));
+ const viewport=useWorldViewport(world,initial?fitMapViewport(at(initial),world.width,world.height):mapViewportDefault,mapViewportDefault);
  const matches=useMemo(()=>filterMapPlaces(places,world,query),[places,world,query]);
  const visible=matches.slice((page-1)*pageSize,page*pageSize),detail=places.find(p=>p.id===selected),markers=visible.flatMap((place,index)=>place.locations.flatMap(point=>{const xy=mapPosition(world,point);return xy?[{place,point,xy,index:index+1}]:[];}));
  const detailRef=useRef<HTMLElement>(null),moveFocus=useRef(false);
@@ -34,12 +34,14 @@ function PlaceMap({world,regions,places,initialPlace}:{world:MapRegion;regions:M
  const choose=(p:MapPlace,fromList=false)=>{if(fromList&&window.matchMedia("(max-width:1023px)").matches){if(p.id===selected&&detailRef.current){detailRef.current.focus({preventScroll:true});detailRef.current.scrollIntoView({block:"nearest"});}else moveFocus.current=true;}setSelected(p.id);focusOn(p);};
  function search(){const next=draft.trim();setQuery(next);setPage(1);setSelected(null);if(next)focusOn(filterMapPlaces(places,world,next).find(p=>p.locations.length));else viewport.reset();}
  const {unit,view}=viewport;
+ // Pins that cover each other spread out first; a pin on its own opens its place.
+ const press=(place:MapPlace,xy:[number,number])=>{const spread=spreadViewport(view,xy,markers.map(m=>m.xy),26*unit,world.width,world.height);if(spread)viewport.fit(spread);else choose(place);};
  return <section className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-4" aria-label="Biblical map">
   <form role="search" aria-label="Map places" className="min-w-0 sm:max-w-md" onSubmit={e=>{e.preventDefault();search();}}><SearchField label="Find a place" value={draft} onChange={e=>setDraft(e.target.value)}/></form>
   <div className="grid min-w-0 items-start gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,1fr)] lg:grid-rows-[auto_1fr]">
    <figure className={"grid min-w-0 gap-2 rounded-2xl bg-md-surface-container p-2 sm:p-3 "+(detail?"lg:row-span-2":"")}>
     <WorldMapSvg viewport={viewport} regions={regions} label="Map of possible modern locations; numbered markers match the place list below or beside the map">
-     {[...markers].sort((a,b)=>Number(a.place.id===selected)-Number(b.place.id===selected)).map(({place,point,xy,index})=>{const active=selected===place.id;return <g key={place.id+point.modernId} transform={`translate(${xy.join(" ")}) scale(${unit})`} onClick={()=>{if(!viewport.wasDragged())choose(place);}} className="cursor-pointer" aria-hidden="true" data-marker={place.id}><title>{`${researchNameLabel(place.name)}: ${researchNameLabel(point.name)}`}</title><circle r="22" fill="transparent"/><circle r={active?14:11} fill={active?"var(--md-sys-color-primary)":"var(--bg-surface)"} stroke="var(--md-sys-color-primary)" strokeWidth={active?2.5:1.5}/><text textAnchor="middle" dominantBaseline="central" fontSize="11" fontWeight="bold" fill={active?"var(--md-sys-color-on-primary)":"var(--md-sys-color-primary)"}>{index}</text></g>;})}
+     {[...markers].sort((a,b)=>Number(a.place.id===selected)-Number(b.place.id===selected)).map(({place,point,xy,index})=>{const active=selected===place.id;return <g key={place.id+point.modernId} transform={`translate(${xy.join(" ")}) scale(${unit})`} onClick={()=>{if(!viewport.wasDragged())press(place,xy);}} className="cursor-pointer" aria-hidden="true" data-marker={place.id}><title>{`${researchNameLabel(place.name)}: ${researchNameLabel(point.name)}`}</title><circle r="22" fill="transparent"/><circle r={active?14:11} fill={active?"var(--md-sys-color-primary)":"var(--bg-surface)"} stroke="var(--md-sys-color-primary)" strokeWidth={active?2.5:1.5}/><text textAnchor="middle" dominantBaseline="central" fontSize="11" fontWeight="bold" fill={active?"var(--md-sys-color-on-primary)":"var(--md-sys-color-primary)"}>{index}</text></g>;})}
      <g aria-hidden="true" transform={`translate(${view.x+20*unit} ${view.y+25*unit}) scale(${unit})`} fill="var(--md-sys-color-on-primary-container)"><path d="M0,-15 L-5,0 L5,0Z"/><text x="0" y="16" textAnchor="middle" fontSize="14">N</text></g>
     </WorldMapSvg><figcaption className="text-xs text-fg-secondary">Modern geography. <a className="text-md-primary underline" href={naturalEarthSource.rightsEvidence} target="_blank" rel="noreferrer">Made with Natural Earth</a>.</figcaption></figure>
     {detail&&<section ref={detailRef} tabIndex={-1} className="grid min-w-0 gap-2 rounded-2xl bg-md-surface-container p-3 focus-visible:outline-2 focus-visible:outline-focus-ring lg:col-start-2 lg:row-start-1" aria-label="Selected place" aria-live="polite"><div className="flex min-w-0 items-start gap-2"><MapPin className="mt-0.5 size-5 shrink-0 text-fg-secondary" aria-hidden="true"/><div className="min-w-0 flex-1"><h2 className="font-display text-xl font-semibold [overflow-wrap:anywhere]">{researchNameLabel(detail.name)}</h2><p className="text-sm text-fg-secondary [overflow-wrap:anywhere]">{detail.description||"Biblical place"}</p></div></div>
