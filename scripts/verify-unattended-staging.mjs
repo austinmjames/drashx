@@ -94,7 +94,8 @@ try{
     await actions.getByRole("button",{name:"Edit",exact:true}).click();
    }else{await edit.click();}
    const translationEditor=verse.locator("[data-dx-authoring-editor]");
-   const lock=page.getByRole("dialog",{name:/first edit locks this project/i});
+   // With named translations on, the same first edit asks for a name instead. Neither is saved: the edit is canceled below.
+   const lock=page.getByRole("dialog",{name:/first edit locks this project|^Name this edited translation$/i});
    await translationEditor.or(lock).first().waitFor();
    if(await lock.isVisible())await lock.getByRole("button",{name:"Continue editing",exact:true}).click();
    await translationEditor.waitFor();await translationEditor.getByRole("button",{name:"Cancel",exact:true}).click();
