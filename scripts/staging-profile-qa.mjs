@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 // It changes one field, the status line, and puts it back. A profile it does not recognise is left alone.
 export async function verifyStagedProfileSave(page,origin,width) {
  const profileUrl=origin+"/profile",ours=`Synthetic profile QA ${width}`;
- const bar=tab=>tab.locator("[data-profile-save-bar]"),save=tab=>tab.getByRole("button",{name:"Save profile",exact:true}),status=tab=>tab.getByRole("textbox",{name:"Status update",exact:true});
+ const bar=tab=>tab.locator("[data-profile-save-bar]"),save=tab=>tab.getByRole("button",{name:/^Save (profile|changes)$/}),status=tab=>tab.getByRole("textbox",{name:"Status update",exact:true});
  const open=async tab=>{await tab.goto(profileUrl);assert.equal(new URL(tab.url()).origin+new URL(tab.url()).pathname,profileUrl,"fixture scope changed");await status(tab).waitFor();await tab.waitForTimeout(500);};
  const saved=tab=>tab.waitForURL(url=>url.origin===origin&&(url.pathname==="/profile/view"||url.pathname.startsWith("/people/")));
  await open(page);
