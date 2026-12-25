@@ -142,24 +142,27 @@ async function saveDraft(form:FormData):Promise<never> {
     projectBioFields={...(form.has("project_bio_present")?{show_bio_project:show}:{}),...(form.has("public_bio_present")?{show_bio_public:publicShow}:{})};
   }
   // The counts live with the published works, so they are a second write. Works and their order stay as they are.
-  let saveCounts:(()=>Promise<boolean>)|null=null,hidesCount=false;
+  let hideCounts:(()=>Promise<boolean>)|null=null,showCounts:(()=>Promise<boolean>)|null=null;
   if(form.has("contribution_counts_present")){
     const read=await supabase.rpc("my_profile_portfolio",{p_query:""});
     const state=read.error?null:decodePortfolioState(read.data);
     if(!state)return fail("save");
     if(!state.enabled||String(form.get("portfolio_revision"))!==String(state.revision))return fail("counts-stale");
     const before=[state.showCommentary,state.showArticles,state.showProjects],after=["show_commentary_count","show_article_count","show_project_count"].map(name=>form.has(name));
-    const shows=after.some((on,i)=>on&&!before[i]);hidesCount=after.some((on,i)=>!on&&before[i]);
+    const shows=after.some((on,i)=>on&&!before[i]),hides=after.some((on,i)=>!on&&before[i]);
     if(shows){
       const reviewed=await currentPrivacyPublication(supabase);
       if(!reviewed||!matchesPublicationChoice(form,reviewed.version))return fail("privacy");
     }
     // A work withdrawn since the last save can no longer be sent back.
     const publicIds=new Set(state.candidates.map(work=>work.id));
-    if(shows||hidesCount)saveCounts=async()=>{
-      const result=await supabase.rpc("save_my_profile_portfolio",{p_revision:state.revision,p_selected:state.selected.filter(id=>publicIds.has(id)),p_show_works:state.showWorks,p_show_commentary_count:after[0],p_show_article_count:after[1],p_show_project_count:after[2]});
+    const saveCounts=async(revision:number,shown:boolean[])=>{
+      const result=await supabase.rpc("save_my_profile_portfolio",{p_revision:revision,p_selected:state.selected.filter(id=>publicIds.has(id)),p_show_works:state.showWorks,p_show_commentary_count:shown[0],p_show_article_count:shown[1],p_show_project_count:shown[2]});
       return !result.error&&result.data===true;
     };
+    // Never both in one write: a refused profile must not leave a newly shown count behind.
+    if(hides)hideCounts=()=>saveCounts(state.revision,after.map((on,i)=>on&&before[i]));
+    if(shows)showCounts=()=>saveCounts(state.revision+(hides?1:0),after);
   }
   const fields = {
     ...sectionFields,...projectBioFields,...bookstoreFields,...oneName,
@@ -176,17 +179,15 @@ async function saveDraft(form:FormData):Promise<never> {
   const write = (payload:typeof fields & {publication_privacy_version?:string}) => previous
     ? profileRows.update(payload).eq("user_id",user.id).eq("updated_at",previous.updated_at).select("user_id").maybeSingle()
     : profileRows.insert(payload).select("user_id").maybeSingle();
-  // Hiding a count comes first, so a later failure never leaves it showing.
-  if(saveCounts&&hidesCount){
-    if(!await saveCounts())return fail("counts-stale");
-    // If the rest is refused, the editor needs the new revision of the counts.
-    revalidatePath("/profile");
-  }
+  // Hiding a count comes before the profile, and showing one only after it is saved.
+  if(hideCounts&&!await hideCounts())return fail("counts-stale");
   const saved = await write(privacy ? {...fields,publication_privacy_version:privacy.version} : fields);
   const result = privacy?.version === legacyPrivacyVersion && profileColumnUnavailable(saved.error,"publication_privacy_version")
     ? await write(fields) : saved;
   if(!result.error&&!result.data)return fail("stale");
   if(result.error){
+    // The editor stays open and needs the new revision of the counts to save again.
+    if(hideCounts)revalidatePath("/profile");
     if(result.error.code==="DX001")return fail("stale");
     if(result.error.code==="22023"&&result.error.message?.includes("Invalid username"))return fail("username-invalid");
     if(result.error.code==="42501"&&result.error.message?.includes("Username change requires Pro"))return fail("username-pro");
@@ -200,7 +201,7 @@ async function saveDraft(form:FormData):Promise<never> {
   revalidatePath("/browse/[[...path]]","page");revalidatePath("/research/resources");
   revalidatePath("/browse/verse-of-the-day");revalidatePath("/browse/verse-of-the-day/[date]","page");
   if(oneName.name_revision!==undefined||form.has("project_bio_present")||form.has("public_bio_present"))revalidatePath("/projects","layout");
-  if(saveCounts&&!hidesCount&&!await saveCounts())redirect("/profile?error=counts");
+  if(showCounts&&!await showCounts())redirect("/profile?error=counts");
   return redirect("/profile/view?saved=1");
 }
 

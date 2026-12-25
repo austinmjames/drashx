@@ -321,7 +321,7 @@ const api=createServer(async(req,res)=>{
       return rows("select * from public.project_icons");
     }
     if(name==="public_profile_drafts"){
-      if((identityFixture||projectBioFixture||profileSectionsFixture||badgeFixture)&&["POST","PATCH"].includes(req.method)){
+      if((identityFixture||projectBioFixture||profileSectionsFixture||badgeFixture||portfolioFixture)&&["POST","PATCH"].includes(req.method)){
         const item=Array.isArray(info)?info[0]:info;
         const safe=["user_id","public_name","name_revision","handle","bio","status","religion","show_religion","author_url","organization_name","organization_url","project_titles","show_projects","denomination","show_denomination","interests","primary_language","published","search_discoverable","publication_consent_at","publication_privacy_version","image_data","avatar_look","show_bio_public","show_bio_project","show_status_public","show_primary_language_public","show_interests_public","show_author_website_public","show_organization_name_public","show_organization_website_public","show_photo_public","show_followers_public","show_following_public","bookstore_url","show_bookstore_public"];
         const columns=Object.keys(item).filter(k=>safe.includes(k));
@@ -865,6 +865,18 @@ try{
    const counted=(await serial(()=>actor(null,()=>first("select public.read_public_profile_portfolio($1) data",[handle])))).data;
    assert.deepEqual(counted.works.map(w=>w.id),[articleId,commentId]);assert.equal(counted.commentary,1);assert.equal(counted.articles,null);assert.equal(counted.projects,null);
    await g.reload();await g.getByRole("region",{name:"Contributions",exact:true}).getByText("1",{exact:true}).waitFor();assert.equal(await g.getByRole("region",{name:"Projects",exact:true}).count(),0);
+   // One count hidden and another shown in the same save. An older tab changes nothing. A profile refused later keeps the count hidden and never shows the new one.
+   const shownCounts=()=>serial(()=>first("select show_commentary_count commentary,show_article_count articles,show_project_count projects from private.profile_portfolios where user_id=$1",[owner]));
+   const saveProfile=p.getByRole("button",{name:"Save profile",exact:true}),bio=p.getByLabel("Bio",{exact:true}),username=p.getByRole("textbox",{name:"Username",exact:true});
+   const swap=async(hide,show)=>{await p.goto(base+"/profile");await p.locator("summary").filter({hasText:"Privacy"}).click();await counts.getByRole("switch",{name:hide,exact:true}).uncheck();await counts.getByRole("switch",{name:show,exact:true}).check();await bio.fill("Mixed edit "+width+hide);};
+   await swap("Commentary","Articles");await serial(()=>q("update public.public_profile_drafts set status='Elsewhere '||clock_timestamp() where user_id=$1",[owner]));await saveProfile.click();await p.getByRole("alert").filter({hasText:"Your profile changed elsewhere"}).waitFor();
+   assert.deepEqual(await shownCounts(),{commentary:true,articles:false,projects:false},"an older tab changed the counts");assert.equal(await bio.inputValue(),"Mixed edit "+width+"Commentary");assert(await counts.getByRole("switch",{name:"Articles",exact:true}).isChecked());
+   await swap("Commentary","Articles");const ownHandle=await username.inputValue();await username.fill("admin");await saveProfile.click();await p.getByRole("alert").filter({hasText:"Choose a valid URL-safe username"}).waitFor();
+   assert.deepEqual(await shownCounts(),{commentary:false,articles:false,projects:false},"a refused username showed a count");assert.equal(await bio.inputValue(),"Mixed edit "+width+"Commentary");
+   // Corrected in the same editor: everything is saved, and only now does the new count show.
+   await username.fill(ownHandle);await saveProfile.click();await p.waitForURL(u=>u.pathname==="/people/"+handle);assert.deepEqual(await shownCounts(),{commentary:false,articles:true,projects:false});
+   assert.equal((await serial(()=>first("select bio from public.public_profile_drafts where user_id=$1",[owner]))).bio,"Mixed edit "+width+"Commentary");
+   await swap("Articles","Commentary");await saveProfile.click();await p.waitForURL(u=>u.pathname==="/people/"+handle);assert.deepEqual(await shownCounts(),{commentary:true,articles:false,projects:false});
    await p.goto(base+"/profile/publications");await panel.waitFor();
    if(width===1280){
      const outside=await make(viewer,width),outsidePage=await outside.newPage();await outsidePage.goto(base+"/profile/publications");await outsidePage.getByRole("region",{name:"Portfolio settings",exact:true}).waitFor();assert.equal(await outsidePage.getByText("Portfolio article",{exact:true}).count(),0);assert.equal(await outsidePage.getByText("Fixture commentary",{exact:true}).count(),0);await outside.close();
@@ -884,7 +896,7 @@ try{
    if(width===390)await serial(()=>q("update private.profile_portfolio_controls set enabled=true"));
    await g.reload();await g.getByRole("heading",{name:"Portfolio fixture author",exact:true}).waitFor();await portfolio.waitFor({state:"hidden"});
    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-   await c.close();await guest.close();console.log(width,"owner-only portfolio picks, selection order, public index isolation, counts and withdrawal PASS");
+   await c.close();await guest.close();console.log(width,"owner-only portfolio picks, selection order, public index isolation, counts, refused mixed count changes and withdrawal PASS");
   }
  }else if(originalSourceProjectFixture){
   const before=await serial(()=>first("select original_text from public.verses where id=$1",[verse.id]));
