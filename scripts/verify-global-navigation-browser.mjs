@@ -734,7 +734,7 @@ if(process.argv.includes("--project-resume")){
  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
  await p.goto(base+"/profile/view");await p.getByText(/Private preview/).waitFor();await p.getByText("Synthetic private draft",{exact:true}).waitFor();
  assert.equal(await p.getByText("sample@example.test",{exact:true}).count(),0);
- await p.getByRole("link",{name:"Edit profile",exact:true}).click();await p.getByLabel("Public profile name",{exact:true}).waitFor();
+ await p.getByRole("link",{name:"Edit profile",exact:true}).click();await p.getByRole("textbox",{name:"Name",exact:true}).waitFor();
  await p.getByRole("link",{name:"Back to Profile",exact:true}).click();await p.getByText(/Private preview/).waitFor();
  await p.getByRole("link",{name:"Edit profile",exact:true}).click();await p.waitForURL(url=>url.pathname==="/profile");await p.locator('textarea[name="bio"]').fill("Updated synthetic private draft");await p.getByRole("button",{name:"Save profile",exact:true}).click();await p.waitForURL(url=>url.pathname==="/profile/view");await p.getByText("Only you can see this.",{exact:true}).waitFor();await p.getByRole("article",{name:"Profile preview",exact:true}).getByText("Updated synthetic private draft",{exact:true}).waitFor();assert.equal(profileWrites,1);assert.equal(ownerPublished,false);
  const guest=await browser.newContext({viewport:{width,height:860}});await guest.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
