@@ -796,7 +796,7 @@ export const PROJECT_ICON_ACCENTS: ProjectIconAccentDef[] = [
   { id: "rim", name: "Gold / Blue Rim", description: "Crisp hairline metallic border." },
   { id: "pill", name: "Series Pill", description: "Short badge like VOL I, GEN, or NEW." },
   { id: "corner-spark", name: "Corner Spark", description: "Subtle 4-point editorial glint." },
-  { id: "inner-emboss", name: "Inner Emboss", description: "Top specular highlight & bevel." },
+  { id: "inner-emboss", name: "Inner Outline", description: "A simple inset outline." },
 ];
 
 export const PROJECT_ICON_FONTS: ProjectIconFontDef[] = [
