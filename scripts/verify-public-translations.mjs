@@ -126,10 +126,11 @@ try {
     assert((await panel.getByRole("group", { name: "Layout", exact: true }).boundingBox()).y < (await selector.boundingBox()).y);
     for (const toggle of [vowels, cantillation]) {
       await toggle.press("Space");
-      assert.equal(await toggle.getAttribute("aria-checked"), "false");
-      const metrics = await toggle.evaluate(el => {
-        const track = el.querySelector("[data-reader-switch-track]");
-        const thumb = el.querySelector("[data-reader-switch-thumb]");
+      assert.equal(await toggle.isChecked(), false);
+      const metrics = await toggle.evaluate(input => {
+        const el = input.closest("label");
+        const track = el.querySelector("[data-switch-track]");
+        const thumb = el.querySelector("[data-switch-thumb]");
         const panel = el.closest("[data-reader-options]");
         function luminance(color) {
           const channels = color.match(/[\d.]+/g).slice(0, 3).map(x => Number(x) / 255)
@@ -142,7 +143,7 @@ try {
           thumb: ratio(u.backgroundColor, t.backgroundColor),
           edge: ratio(t.borderTopColor, getComputedStyle(panel).backgroundColor),
           height: el.getBoundingClientRect().height,
-          offSymbol: !!thumb.querySelector("svg.lucide-minus"),
+          offSymbol: getComputedStyle(thumb.querySelector("svg.lucide-minus")).display !== "none",
         };
       });
       assert(metrics.thumb >= 3 && metrics.edge >= 3 && metrics.height >= 44 && metrics.offSymbol, JSON.stringify(metrics));

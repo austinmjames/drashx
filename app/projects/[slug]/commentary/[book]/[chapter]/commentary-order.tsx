@@ -1,5 +1,6 @@
 "use client";
 
+import type { ProjectSources } from "@/app/components/citation-insert";
 import { AddAction } from "@/app/components/action-button";
 
 import { ArrowDown, ArrowUp, MessageSquare, Plus } from "lucide-react";
@@ -34,8 +35,9 @@ function CommentaryInsertButton({ index, count, placement, saving, onInsert }: {
   </div>;
 }
 
-export function CommentaryOrder({ items, verse, targetReference, canEdit, canAdd = canEdit, endChoices, action, readOrder, searchArticles, draftIdentity }: {
+export function CommentaryOrder({ items, verse, targetReference, canEdit, canAdd = canEdit, endChoices, action, readOrder, searchArticles, sources, draftIdentity }: {
   draftIdentity?: {accountId:string;projectId:number};
+  sources?: ProjectSources;
   searchArticles?: (query:string) => ReturnType<typeof findCommentaryArticles>;
   items: { id: number; content: ReactNode }[]; verse: number; targetReference: string; canEdit: boolean; canAdd?: boolean; endChoices?: {value:number; label:string}[]; action: (form: FormData) => Promise<StudioResult>; readOrder: () => Promise<number[] | null>;
 }) {
@@ -208,7 +210,7 @@ export function CommentaryOrder({ items, verse, targetReference, canEdit, canAdd
         {canAdd && <CommentaryInsertButton index={index + 1} count={ids.length} placement={gaps[index + 1]} saving={saving} onInsert={addAt} />}
       </Fragment>)}
     </div>
-    {draft && <StudioEditor key={verse} draftScope={draftIdentity ? {...draftIdentity,verseId:verse,entryId:null} : undefined} draftBaseline="new-note" action={action} op="commentary" targetReference={targetReference} searchArticles={searchArticles} endChoices={endChoices} verse={verse} footnotes={[]} label="Add commentary"
+    {draft && <StudioEditor key={verse} draftScope={draftIdentity ? {...draftIdentity,verseId:verse,entryId:null} : undefined} draftBaseline="new-note" action={action} op="commentary" targetReference={targetReference} searchArticles={searchArticles} sources={sources} endChoices={endChoices} verse={verse} footnotes={[]} label="Add commentary"
       open hideTrigger lockFullPanel placement={draft} positionNeedsChoice={needsChoice} onDismiss={finish}
       onPositionConflict={() => {
         setPositionNeedsChoice(true);

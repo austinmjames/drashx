@@ -160,6 +160,19 @@ export function ReferenceSearch({ chapters, numberingByProject, naming = "neutra
     return () => document.removeEventListener("pointerdown",dismiss);
   },[navigation,searchOpen,typeOpen]);
 
+  // Ctrl+K or ⌘K, from anywhere except under an open dialog.
+  useEffect(() => {
+    function focusSearch(event: KeyboardEvent) {
+      if (event.key.toLowerCase() !== "k" || !(event.ctrlKey || event.metaKey) || event.altKey || event.shiftKey || event.isComposing) return;
+      if (document.querySelector("dialog:modal") || !input.current?.checkVisibility()) return;
+      event.preventDefault();
+      input.current.focus();
+      input.current.select();
+    }
+    document.addEventListener("keydown", focusSearch);
+    return () => document.removeEventListener("keydown", focusSearch);
+  }, []);
+
   useEffect(() => {
     if (typeOpen) typeMenu.current?.querySelector<HTMLElement>('[aria-checked="true"]')?.focus();
   }, [typeOpen]);
@@ -244,7 +257,7 @@ export function ReferenceSearch({ chapters, numberingByProject, naming = "neutra
             aria-controls={showHits ? `${id}-results` : undefined}
             aria-activedescendant={showHits && cursor >= 0 && hits[cursor] ? `${id}-result-${cursor}` : undefined}
             aria-describedby={label ? `${id}-location` : undefined}
-            enterKeyHint="search" autoCapitalize="off" autoComplete="off" spellCheck={false}
+            aria-keyshortcuts="Control+K Meta+K" enterKeyHint="search" autoCapitalize="off" autoComplete="off" spellCheck={false}
             className="min-h-11 min-w-0 flex-1 truncate bg-transparent py-2 ps-2 pe-2.5 text-base sm:ps-3 text-fg-primary outline-none placeholder:text-fg-secondary md:text-sm"
             onChange={event=>{setQuery(event.target.value);setCursor(-1);setSearchOpen(true);}}
             onFocus={()=>{setBrowse(null);setTypeOpen(false);setSearchOpen(true);}}

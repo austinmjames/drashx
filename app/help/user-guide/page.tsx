@@ -74,6 +74,7 @@ const sections = [
     icon: FileText,
     steps: [
       "Open Articles from the desktop sidebar or More on a phone to manage your project’s articles. From the reader, open the chapter’s Articles panel to work in Project, Book, Chapter, or Parshah sections where applicable.",
+      "With Pro, use Import from Word on the Articles page to turn a .docx manuscript into articles. You see each one before it is added.",
       "Editors can add articles and reorder them using the up and down arrows. Use the … button to edit or delete an article. Articles have required titles and a full-page editor for headings, lists, and other formatting. Select a passage to attach it to a private note; notes and replies stay in the project and do not appear in the PDF. Select Hide title to leave the title out of the PDF without removing it from the project.",
     ],
   },

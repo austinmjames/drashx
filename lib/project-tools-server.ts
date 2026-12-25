@@ -54,11 +54,18 @@ export async function listRevisions(db: DB, project: number, before: number | nu
   const { data, error } = await db.rpc("list_project_revisions", { p_project: project, p_before: before });
   return error || !Array.isArray(data) ? null : data as RevisionItem[];
 }
-export type ChapterReview = { chapterId: number; state: "draft" | "in_review" | "changes_requested" | "approved"; revision: number; updatedAt: string; updatedBy: string | null };
+export type Review = { state: "draft" | "in_review" | "changes_requested" | "approved"; revision: number; updatedAt: string; updatedBy: string | null };
+export type ChapterReview = Review & { chapterId: number };
+export type VerseReview = Review & { verseId: number };
 export type ChapterReviews = { canEdit: boolean; canApprove: boolean; reviews: ChapterReview[] };
 export async function listChapterReviews(db: DB, project: number): Promise<ChapterReviews | null> {
   const { data, error } = await db.rpc("list_chapter_reviews", { p_project: project });
   return error || !data ? null : data as ChapterReviews;
+}
+export type VerseReviews = { canEdit: boolean; canApprove: boolean; verses: { id: number; label: string }[]; reviews: VerseReview[] };
+export async function listVerseReviews(db: DB, project: number, chapter: number): Promise<VerseReviews | null> {
+  const { data, error } = await db.rpc("list_verse_reviews", { p_project: project, p_chapter: chapter });
+  return error || !data ? null : data as VerseReviews;
 }
 export type RecordedEdition = { number: number; snapshot: unknown; createdAt: string };
 export async function listEditions(db: DB, project: number): Promise<RecordedEdition[] | null> {

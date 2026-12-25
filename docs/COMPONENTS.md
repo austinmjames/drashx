@@ -37,11 +37,10 @@ Swap the hand-written `<dialog>` for `ModalDialog`, as in `articles/article-acti
 
 None.
 
-### 3. Shared files nothing imports (9)
+### 3. Shared files nothing imports (8)
 
 Check for dynamic use before deleting.
 
-- `app/components/citation-picker.tsx`
 - `app/components/custom-avatar-art.tsx`
 - `app/components/home-book-covers.tsx`
 - `app/components/home-book-preview.tsx`
@@ -51,7 +50,7 @@ Check for dynamic use before deleting.
 - `app/components/project-passage-picker.tsx`
 - `app/components/writing-goal.tsx`
 
-## Every shared component (120)
+## Every shared component (121)
 
 "Used by" counts files that import it directly. Routes include indirect use.
 
@@ -59,11 +58,12 @@ Check for dynamic use before deleting.
 | --- | --- | --- | --- |
 | `account-fields.tsx` | `accountControlClass`, `accountButtonClass`, `accountSecondaryButtonClass`, `authenticationButtonClass`, `ProfileInitials` | 84 | every page |
 | `account-prefs-sync.tsx` | `AccountPrefsSync` | 1 | every page |
-| `action-button.tsx` | `actionButtonClass`, `AddAction`, `AddActionLink` | 69 | every page |
+| `action-button.tsx` | `actionButtonClass`, `AddAction`, `AddActionLink` | 71 | every page |
 | `action-confirmation.tsx` | `useActionConfirmation` | 25 | every page |
-| `action-toast.tsx` | `captureToastReturnFocus`, `findDialogFocusFallback`, `resolveToastDurationMs`, `getActionToastSnapshot`, `getActionToastHoldState`, `dismissActionToast`, `dismissActionToastFromEscape`, `pauseActionToastTimer`, `resumeActionToastTimer`, `setActionToastHovered`, `setActionToastFocused`, `triggerActionToastAction`, `showActionToast`, `ActionToastViewport`, `RedirectSuccessToast`, `RedirectErrorToast` | 41 | every page |
+| `action-toast.tsx` | `captureToastReturnFocus`, `findDialogFocusFallback`, `resolveToastDurationMs`, `getActionToastSnapshot`, `getActionToastHoldState`, `dismissActionToast`, `dismissActionToastFromEscape`, `pauseActionToastTimer`, `resumeActionToastTimer`, `setActionToastHovered`, `setActionToastFocused`, `triggerActionToastAction`, `showActionToast`, `ActionToastViewport`, `RedirectSuccessToast`, `RedirectErrorToast` | 43 | every page |
 | `analytics-preferences.tsx` | `AnalyticsConsent`, `AnalyticsPreferences` | 3 | every page |
-| `citation-picker.tsx` | `CitationPicker` | 0 | none |
+| `citation-insert.tsx` | `CitationInsert` | 5 | `/projects/[slug]/commentary/[book]/[chapter]`, `/projects/[slug]/commentary/[book]/[chapter]/introductions/[article]`, `/read/[book]/[chapter]` |
+| `citation-picker.tsx` | `CitationPicker` | 1 | `/projects/[slug]/commentary/[book]/[chapter]`, `/projects/[slug]/commentary/[book]/[chapter]/introductions/[article]`, `/read/[book]/[chapter]` |
 | `commentary-card-frame.ts` | `commentaryFrameClass`, `commentaryAuthorClass`, `commentaryTextClass`, `commentaryMoreClass` | 5 | `/for/authors`, `/for/readers`, `/for/translators` and 3 more |
 | `community-intent-button.tsx` | `CommunityIntentButton` | 2 | `/people/[handle]`, `/projects/[slug]`, `/published-projects/[publicId]` |
 | `copy-link.tsx` | `CopyLink` | 1 | `/projects/[slug]` |
@@ -72,8 +72,8 @@ Check for dynamic use before deleting.
 | `dialog-surface.ts` | `dialogSurfaceClass`, `sheetSurfaceClass`, `anchoredSurfaceClass` | 16 | every page |
 | `dx-monogram.tsx` | `DX_PATH`, `DxMonogram` | 6 | every page |
 | `edition-texts.ts` | `retryEditionTexts`, `useEditionTexts` | 1 | every page |
-| `footnote-text.tsx` | `FootnoteText` | 5 | `/projects/[slug]/articles`, `/projects/[slug]/commentary/[book]/[chapter]`, `/projects/[slug]/commentary/[book]/[chapter]/introductions/[article]` and 5 more |
-| `form-field.tsx` | `inputClass`, `fieldClass`, `Field` | 14 | `/messages/[id]`, `/messages/new`, `/projects/[slug]/commentary/[book]/[chapter]` and 9 more |
+| `footnote-text.tsx` | `FootnoteText` | 6 | `/projects/[slug]/articles`, `/projects/[slug]/articles/import`, `/projects/[slug]/commentary/[book]/[chapter]` and 6 more |
+| `form-field.tsx` | `inputClass`, `fieldClass`, `Field` | 15 | `/messages/[id]`, `/messages/new`, `/projects/[slug]/articles/import` and 10 more |
 | `gemini-avatar-art.tsx` | `geminiAvatarConfig`, `GeminiAvatarArt`, `GeminiAvatarOptionArt` | 2 | every page |
 | `global-navigation-client.tsx` | `showGlobalNavigation`, `GlobalNavigationPlaceholder`, `GlobalNavigationClient` | 2 | every page |
 | `global-navigation.tsx` | `GlobalNavigation` | 1 | every page |
@@ -99,13 +99,13 @@ Check for dynamic use before deleting.
 | `mobile-header-actions.tsx` | `restoreHeaderControlFocus` | 2 | every page |
 | `mobile-studio-modal.ts` | `bindMobileStudioModal` | 1 | `/projects/[slug]/commentary/[book]/[chapter]`, `/read/[book]/[chapter]` |
 | `mobile-workspace-navigation.tsx` | `MobileWorkspaceNavigation`, `GuestMobileWorkspaceNavigation` | 2 | every page |
-| `modal-dialog.tsx` | `ModalDialog` | 9 | every page |
+| `modal-dialog.tsx` | `ModalDialog` | 10 | every page |
 | `neutral-pill.ts` | `neutralControlSurfaceClass`, `neutralPillSurfaceClass`, `infoPillClass` | 15 | every page |
 | `not-configured.tsx` | `NotConfigured` | 11 | `/`, `/account/details`, `/invite/[token]` and 7 more |
 | `outline-editor.tsx` | `OutlineEditor` | 1 | `/projects/[slug]/tools/[tool]` |
-| `page-back-link.tsx` | `pageBackControlClass`, `pageBackTitleRowClass`, `pageTitleRowClass`, `PageBackChevron`, `PageBackLink` | 12 | `/account/details`, `/admin`, `/browse/[[...path]]` and 60 more |
-| `page-header.tsx` | `pageTitleClass`, `PageHeader` | 57 | `/account/details`, `/admin`, `/browse/[[...path]]` and 58 more |
-| `page-loading.tsx` | `PageLoading` | 14 | `/admin`, `/messages`, `/messages/[id]` and 11 more |
+| `page-back-link.tsx` | `pageBackControlClass`, `pageBackTitleRowClass`, `pageTitleRowClass`, `PageBackChevron`, `PageBackLink` | 12 | `/account/details`, `/admin`, `/browse/[[...path]]` and 61 more |
+| `page-header.tsx` | `pageTitleClass`, `PageHeader` | 58 | `/account/details`, `/admin`, `/browse/[[...path]]` and 59 more |
+| `page-loading.tsx` | `PageLoading` | 15 | `/admin`, `/messages`, `/messages/[id]` and 12 more |
 | `page-scrollbar.tsx` | `PageScrollbar` | 1 | every page |
 | `pending-indicator.tsx` | `PendingIndicator` | 2 | every page |
 | `pending-route-link.tsx` | `PendingRouteLink` | 5 | `/browse/[[...path]]`, `/projects/[slug]`, `/published-projects/[publicId]`, `/review` |
@@ -152,20 +152,20 @@ Check for dynamic use before deleting.
 | `section-export-button.tsx` | `SectionExportButton` | 2 | `/projects/[slug]/export`, `/projects/[slug]/sections/[work]/[[...segments]]` |
 | `segmented.tsx` | `Segmented` | 1 | every page |
 | `select-menu.tsx` | `SelectMenu`, `FormSelectMenu` | 30 | every page |
-| `semantic-icons.ts` | `semanticIcons`, `projectDestinationIcons` | 9 | every page |
+| `semantic-icons.ts` | `semanticIcons`, `projectDestinationIcons` | 10 | every page |
 | `sidebar-edge-toggle.tsx` | `SidebarEdgeToggle` | 2 | every page |
 | `site-footer.tsx` | `SiteFooter` | 1 | every page |
 | `site-header-frame.tsx` | `SiteHeaderFrame` | 1 | every page |
 | `site-header-placeholder.tsx` | `SiteHeaderPlaceholder` | 1 | every page |
 | `site-header-size.tsx` | `SiteHeaderSize` | 1 | every page |
 | `site-header.tsx` | `SiteHeader` | 1 | every page |
-| `skeleton.tsx` | `Skeleton` | 56 | every page |
+| `skeleton.tsx` | `Skeleton` | 57 | every page |
 | `skip-to-main.tsx` | `SkipToMain` | 1 | every page |
 | `social-auth-options.tsx` | `SocialAuthOptions` | 2 | `/login`, `/register` |
-| `status-notice.tsx` | `StatusNotice` | 75 | every page |
+| `status-notice.tsx` | `StatusNotice` | 76 | every page |
 | `sticky-chapter-header.tsx` | `StickyChapterHeader` | 1 | `/projects/[slug]/commentary/[book]/[chapter]`, `/read/[book]/[chapter]` |
 | `studio-project-title.tsx` | `StudioProjectTitle`, `StudioProjectSwitcher` | 2 | `/projects/[slug]/commentary/[book]/[chapter]`, `/read/[book]/[chapter]` |
-| `switch.tsx` | `SwitchTrack`, `Switch` | 5 | `/profile`, `/profile/credits`, `/profile/publications`, `/review` |
+| `switch.tsx` | `SwitchTrack`, `Switch` | 7 | every page |
 | `use-carousel-edges.ts` | `useCarouselEdges` | 2 | `/profile`, `/projects/[slug]`, `/register` |
 | `use-interlinear.ts` | `useInterlinear`, `setInterlinear` | 2 | every page |
 | `use-overlay-scroll.ts` | `bindOverlayScroll`, `useOverlayScroll` | 6 | every page |

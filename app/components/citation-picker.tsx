@@ -14,13 +14,13 @@ import { SelectMenu } from "./select-menu";
 const KINDS: Record<CitationKind, string> = { book: "Book", article: "Article", web: "Web page" };
 const FIELDS: Record<string, string> = { authors: "author", publisher: "publisher", year: "year", containerTitle: "journal", url: "web address", accessed: "access date" };
 
-type Props = { records: readonly CitationRecord[]; selectedId?: string; onSelect: (id: string) => void; onCancel: () => void };
+type Props = { records: readonly CitationRecord[]; selectedId?: string; manageHref?: string; onSelect: (id: string) => void; onCancel: () => void };
 
 export function CitationPicker({ open, ...props }: Props & { open: boolean }) {
   return open ? <CitationPickerDialog {...props} /> : null;
 }
 
-function CitationPickerDialog({ records, selectedId, onSelect, onCancel }: Props) {
+function CitationPickerDialog({ records, selectedId, manageHref, onSelect, onCancel }: Props) {
   const dialog = useRef<HTMLDialogElement>(null), input = useRef<HTMLInputElement>(null);
   const id = useId();
   const [query, setQuery] = useState(""), [kind, setKind] = useState<CitationFilter>("all"), [choice, setChoice] = useState(selectedId ?? "");
@@ -55,6 +55,7 @@ function CitationPickerDialog({ records, selectedId, onSelect, onCancel }: Props
         <SelectMenu label="Source type" value={kind} onChange={setKind} options={[{ value: "all", label: "All types" }, { value: "book", label: "Books" }, { value: "article", label: "Articles" }, { value: "web", label: "Web pages" }]} />
       </div>
       <p role="status" className="text-xs text-fg-secondary">{!records.length ? "No sources yet." : !results.length ? "No sources match." : `${results.length} ${results.length === 1 ? "source" : "sources"}`}</p>
+      {!records.length && manageHref && <a href={manageHref} target="_blank" className={`${actionButtonClass("tonal")} w-fit`}>Add a source<span className="sr-only"> (opens in a new tab)</span></a>}
       <div role="radiogroup" aria-label="Sources" className="dx-scroll flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto overscroll-contain">
         {results.map(record => {
           const missing = missingCitationFields(record);

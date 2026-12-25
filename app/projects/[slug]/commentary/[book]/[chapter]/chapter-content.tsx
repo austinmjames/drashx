@@ -56,6 +56,8 @@ import { commentaryAuthorClass } from "@/app/components/commentary-card-frame";
 import { CommentaryCard } from "./commentary-card";
 import { ReferencePreview } from "./reference-preview";
 import { writeCommentary } from "./actions";
+import { projectSources } from "@/lib/project-sources";
+import { projectToolsAvailable } from "@/lib/project-tools-server";
 import { StudioEditor } from "./studio-editor";
 import { mutateStudio, type StudioResult } from "./studio-actions";
 import { commentaryReaderContext, type CommentaryRoute } from "./context";
@@ -269,7 +271,7 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
     const result=await fetch(true);
     return {result:result.error&&["42703","PGRST204"].includes(result.error.code)?await fetch(false):result,threaded:false};
   }
-  const [commentData,candidates, translations, translationsNotes, portions, profiles, identities, avatars,publicationAvailable,linkShareAvailable,linkShareRows,publicationRows,shareRows] = await Promise.all([
+  const [commentData,candidates, translations, translationsNotes, portions, profiles, identities, avatars,publicationAvailable,linkShareAvailable,linkShareRows,publicationRows,shareRows,toolsAvailable] = await Promise.all([
     loadComments(),supabase.rpc("review_mention_candidates",{p_project:project.id}),
     verseIds.length ? supabase.from("project_verse_translations").select("verse_id,body,is_edited,updated_at").eq("project_id", project.id).in("verse_id", verseIds) : null,
     verseIds.length ? supabase.from("project_verse_translation_footnotes").select("verse_id,sort_order,body").eq("project_id", project.id).in("verse_id", verseIds) : null,
@@ -278,8 +280,10 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
     supabase.rpc("studio_member_names",{p_project:project.id}),
     supabase.rpc("studio_member_avatars",{p_project:project.id}),
     supabase.rpc("work_publication_available"),supabase.rpc("link_share_available"),supabase.rpc("project_link_shares",{p_project:project.id}),supabase.rpc("project_work_publications",{p_project:project.id}),supabase.rpc("project_published_commentary_links",{p_project:project.id,p_chapter:chapter.id}),
+    searchArticles?projectToolsAvailable(supabase,project.id):false,
   ]);
   const {result:comments,threaded}=commentData;
+  const sources=toolsAvailable?projectSources(project.id,route.slug):undefined;
   const branchResolution=threaded&&await replyBranchesAvailable(supabase);
 
   const managedPublications=decodeManagedWorks(publicationRows.error?null:publicationRows.data);
@@ -325,7 +329,7 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
     panels[verse.osisId] = <>
       <h2 className="font-display text-xl font-semibold">{targetReference}</h2>
       {!entries.length && <p className="text-sm text-fg-secondary">No commentary on this verse yet.</p>}
-      {verseId && (access.allows("add_commentary") || entries.length > 0) && <CommentaryOrder draftIdentity={access.allows("add_commentary") ? {accountId:user.id,projectId:project.id} : undefined} verse={verseId} targetReference={targetReference} canEdit={canReorder} canAdd={access.allows("add_commentary")} endChoices={endChoices} action={studio} searchArticles={searchArticles} readOrder={readCommentaryOrder.bind(null, route, verseId)} items={entries.map(entry => {
+      {verseId && (access.allows("add_commentary") || entries.length > 0) && <CommentaryOrder draftIdentity={access.allows("add_commentary") ? {accountId:user.id,projectId:project.id} : undefined} verse={verseId} targetReference={targetReference} canEdit={canReorder} canAdd={access.allows("add_commentary")} endChoices={endChoices} action={studio} searchArticles={searchArticles} sources={sources} readOrder={readCommentaryOrder.bind(null, route, verseId)} items={entries.map(entry => {
         const endVerse = verseRows?.find(row => row.id === entry.end_verse_id)?.number ?? verse.number;
         const replies = [...(entry.project_commentary_discussions ?? [])].sort((a, b) => a.id - b.id);
         const threadRows=replies.map(row=>({...row,discussionId:entry.id,parentId:row.reply_to_id??null,rootId:row.thread_root_id??null,createdAt:row.created_at,resolvedAt:row.resolved_at}));
@@ -355,7 +359,7 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
             <Footnotes notes={entry.commentary_footnotes} anchor={anchor} />
           </CommentaryBody>}
           editor={canEditNote ? {
-            action: studio, searchArticles, op: "commentary", verse: verseId, targetReference, entry: entry.id, document: doc,
+            action: studio, searchArticles, sources, op: "commentary", verse: verseId, targetReference, entry: entry.id, document: doc,
             draftScope: {accountId:user.id,projectId:project.id,verseId,entryId:entry.id},
             draftBaseline: createHash("sha256").update(JSON.stringify([entry.title,entry.kind,entry.end_verse_id,doc,entry.commentary_footnotes])).digest("hex"),
             title: entry.title ?? undefined, style: entry.kind, end: verseRows?.find(row => row.id === entry.end_verse_id)?.number,

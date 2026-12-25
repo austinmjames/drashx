@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { BookOpen, Check, Columns2, Minus, Monitor, Moon, Rows2, SlidersHorizontal, Sun, X } from "lucide-react";
+import { BookOpen, Columns2, Monitor, Moon, Rows2, SlidersHorizontal, Sun, X } from "lucide-react";
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
 import { actionButtonClass } from "./action-button";
@@ -16,6 +16,7 @@ import { PublicTranslationSelector } from "@/app/components/public-translation-c
 import { chapterDisplayOptions,useSectionDisplayOptions, type ChapterDisplayOptions,type SectionDisplayOptions } from "@/app/components/reader-display-options";
 import { useOverlayScroll } from "@/app/components/use-overlay-scroll";
 import {setInterlinear,useInterlinear} from "@/app/components/use-interlinear";
+import { Switch } from "@/app/components/switch";
 import { useReaderPrefs } from "@/app/components/use-reader-prefs";
 import { COVERAGE_COLORS,COVERAGE_LABELS,chooseCoverageColor,resolveCoverageColor,type CoverageLane,type ReaderCoveragePrefs } from "@/lib/reader-coverage";
 import { FONT_STEP_LABELS, updateReaderPrefs, type FontStep, type ThemePreference } from "@/lib/reader-prefs";
@@ -195,11 +196,11 @@ function ReaderOptionsFields({ chapter, project }: { chapter: ChapterDisplayOpti
           onChoose={edition => { if (edition && prefs.show === "original") updateReaderPrefs({ show: "both" }); }} />
       ) : null)}
 
-      {chapter?.hasInterlinear&&!alternativeSource&&prefs.show!=="translation"&&<fieldset className="mb-4 min-w-0"><legend className="sr-only">Word study</legend><SwitchRow label="Interlinear glosses" checked={interlinear} onChange={enabled=>setInterlinear(project,chapter.slug,enabled)}/><p className="text-[13px] leading-[1.5] text-fg-secondary">Dictionary glosses, not a translation. <Link prefetch={false} className="text-md-primary underline" href="/legal/attributions">Sources</Link></p></fieldset>}
+      {chapter?.hasInterlinear&&!alternativeSource&&prefs.show!=="translation"&&<fieldset className="mb-4 min-w-0"><legend className="sr-only">Word study</legend><Switch label="Interlinear glosses" checked={interlinear} onChange={enabled=>setInterlinear(project,chapter.slug,enabled)}/><p className="text-[13px] leading-[1.5] text-fg-secondary">Dictionary glosses, not a translation. <Link prefetch={false} className="text-md-primary underline" href="/legal/attributions">Sources</Link></p></fieldset>}
       {chapter?.hasHebrew && !alternativeSource && prefs.show !== "translation" && <fieldset className="mb-4 min-w-0">
         <legend className="sr-only">Hebrew options</legend>
-        <SwitchRow label="Vowels" checked={prefs.vowels} onChange={(vowels) => updateReaderPrefs({ vowels })} />
-        <SwitchRow label="Cantillation marks" checked={prefs.cantillation} onChange={(cantillation) => updateReaderPrefs({ cantillation })} />
+        <Switch label="Vowels" checked={prefs.vowels} onChange={(vowels) => updateReaderPrefs({ vowels })} />
+        <Switch label="Cantillation marks" checked={prefs.cantillation} onChange={(cantillation) => updateReaderPrefs({ cantillation })} />
       </fieldset>}
 
       <StepControl
@@ -210,7 +211,7 @@ function ReaderOptionsFields({ chapter, project }: { chapter: ChapterDisplayOpti
         }
       />
 
-      <SwitchRow
+      <Switch
         label="Different translation size"
         checked={prefs.originalFontStep != null}
         onChange={(checked) =>
@@ -223,10 +224,10 @@ function ReaderOptionsFields({ chapter, project }: { chapter: ChapterDisplayOpti
 
       {project&&<fieldset className="mb-4 min-w-0">
         <legend className="mb-2 text-sm font-semibold">Project coverage</legend>
-        <SwitchRow label="Commentary coverage" checked={prefs.coverage.showCommentary}
+        <Switch label="Commentary coverage" checked={prefs.coverage.showCommentary}
           onChange={showCommentary=>updateReaderPrefs({coverage:{...prefs.coverage,showCommentary}})} />
         {prefs.coverage.showCommentary&&<CoverageSwatches lane="commentary" prefs={prefs.coverage}/>}
-        <SwitchRow label="Edited translation coverage" checked={prefs.coverage.showTranslation}
+        <Switch label="Edited translation coverage" checked={prefs.coverage.showTranslation}
           onChange={showTranslation=>updateReaderPrefs({coverage:{...prefs.coverage,showTranslation}})} />
         {prefs.coverage.showTranslation&&<CoverageSwatches lane="translation" prefs={prefs.coverage}/>}
       </fieldset>}
@@ -247,7 +248,7 @@ function SectionReaderOptionsFields({section}:{section:SectionDisplayOptions}) {
   return <div>
     {section.hasOriginal&&<StepControl label="Original size" step={originalStep}
       onChange={step=>updateReaderPrefs(prefs.originalFontStep==null?{fontStep:step}:{originalFontStep:step})}/>}
-    {both&&<SwitchRow label="Different translation size" checked={prefs.originalFontStep!=null}
+    {both&&<Switch label="Different translation size" checked={prefs.originalFontStep!=null}
       onChange={checked=>updateReaderPrefs(checked?{originalFontStep:originalStep}:{fontStep:originalStep,originalFontStep:null})}/>}
     {section.hasTranslation&&(!both||prefs.originalFontStep!=null)&&<StepControl label="Translation size" step={prefs.fontStep}
       onChange={fontStep=>updateReaderPrefs({fontStep})}/>}
@@ -306,34 +307,5 @@ function StepControl({
         onChange={(event) => onChange(Number(event.currentTarget.value) as FontStep)}
       />
     </div>
-  );
-}
-
-function SwitchRow({
-  label,
-  checked,
-  onChange,
-}: {
-  label: string;
-  checked: boolean;
-  onChange: (checked: boolean) => void;
-}) {
-  return (
-    <button
-      type="button"
-      role="switch"
-      aria-checked={checked}
-      className="mb-3 flex min-h-11 w-full items-center justify-between gap-3 text-left text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
-      onClick={() => onChange(!checked)}
-    >
-      <span>{label}</span>
-      <span data-reader-switch-track aria-hidden="true"
-        className={`relative h-7 w-12 shrink-0 rounded-full border-2 ${checked ? "border-md-primary bg-md-primary" : "border-border-control bg-surface"}`}>
-        <span data-reader-switch-thumb
-          className={`absolute top-0.5 grid size-5 place-items-center rounded-full ${checked ? "end-0.5 bg-md-on-primary text-md-primary" : "start-0.5 bg-fg-secondary text-surface"}`}>
-          {checked ? <Check className="size-3.5" /> : <Minus className="size-3.5" />}
-        </span>
-      </span>
-    </button>
   );
 }
