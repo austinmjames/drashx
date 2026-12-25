@@ -26,7 +26,7 @@ export default async function RegisterPage({
   const next = signupNextPath(params.next);
   const configured = supabaseEnv().configured;
   const supabase=await createClient();
-  const [documents,identity,referrals,signupAvatar,providers]=await Promise.all([currentAgreementDocuments(supabase),supabase?.rpc("collaboration_identity_available"),supabase?.rpc("account_referrals_available"),supabase?.rpc("registration_custom_avatar_available"),availableSocialProviders()]);
+  const [documents,identity,referrals,signupAvatar,providers]=await Promise.all([currentAgreementDocuments(supabase),supabase?.rpc("collaboration_identity_available"),supabase?.rpc("account_referrals_available"),supabase?.rpc("registration_look_available"),availableSocialProviders()]);
   const identityReady=identity?.data===true&&!identity.error;
 
   return (

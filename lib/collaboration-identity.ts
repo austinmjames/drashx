@@ -13,9 +13,9 @@ export function memberNames(data:unknown):Map<string,string>{
 
 export function memberAvatars(data:unknown):Map<string,Avatar>{
  const result=new Map<string,Avatar>();
- if(Array.isArray(data))for(const row of data){const style=parseAvatar(row?.avatar_style);if(style&&typeof row?.user_id==="string")result.set(row.user_id,style);}
+ if(Array.isArray(data))for(const row of data){const style=parseAvatar(row?.avatar_look);if(style&&typeof row?.user_id==="string")result.set(row.user_id,style);}
  return result;
 }
 export function enrichMentionCandidates(candidates:readonly MentionTarget[],names:Map<string,string>,avatars:Map<string,Avatar>):MentionTarget[]{
- return candidates.map(row=>({...row,display_name:names.get(row.user_id),avatar_style:avatars.get(row.user_id)??null}));
+ return candidates.map(row=>({...row,display_name:names.get(row.user_id),avatar_look:avatars.get(row.user_id)??null}));
 }

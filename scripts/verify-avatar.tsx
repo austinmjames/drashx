@@ -27,13 +27,13 @@ async function main() {
       drawings++;
     }
   }
-  const fields = readFileSync("supabase/migrations/20261225140000_simple_avatars_and_icons.sql", "utf8").match(/fields constant text\[\]:=array\[([^\]]+)\]/u)![1].split(",").map(name => name.replaceAll("'", ""));
+  const fields = readFileSync("supabase/migrations/20261225140000_avatar_looks.sql", "utf8").match(/fields constant text\[\]:=array\[([^\]]+)\]/u)![1].split(",").map(name => name.replaceAll("'", ""));
   assert.deepEqual(fields, avatarFields, "The database knows the same questions");
 
   assert.deepEqual(parseAvatar(startingAvatar), startingAvatar);
   for (const bad of [null, "x", [], {}, { ...startingAvatar, note: "hi" }, { ...startingAvatar, hat: "toString" }, { ...startingAvatar, age: 3 }, { background: "blue", foreground: "navy", icon: "book", letter: null }]) assert.equal(parseAvatar(bad), null);
   for (const bad of ["", "1", avatarCode(startingAvatar).slice(1), `0${avatarCode(startingAvatar).slice(1)}`, `${avatarCode(startingAvatar)}0`, avatarCode(startingAvatar).replace(/.$/u, "z"), avatarCode(startingAvatar).toUpperCase().replace(/\d/gu, "_")]) assert.equal(readAvatarCode(bad), null, bad);
-  assert.equal(ownerAvatar({ avatar_style: startingAvatar, show_avatar_public: true, show_avatar_project: false }), null);
+  assert.equal(ownerAvatar({ avatar_look: { background: "blue", foreground: "navy", icon: "book", letter: null } }), null);
 
   // Shuffling never decides skin, face, age or anything religious for someone.
   const own: Avatar = { ...startingAvatar, skin: "deep" in avatarOptions.skin ? startingAvatar.skin : avatarOptions.skin[4], face: "slim", age: "5", hat: "hijab", necklace: "gold-cross", outfit: "tallit", sidelocks: "long", extra: "halo" };

@@ -13,7 +13,7 @@ assert.deepEqual(signupResultFromQuery("display-name"),{kind:"display-name"});
 console.log("Collaboration names PASS");
 
 const id="22100000-0000-4000-8000-000000000001";
-const candidates=enrichMentionCandidates([{user_id:id,label:"@neutral-username"}],memberNames([{user_id:id,display_name:"Chosen Writer",full_name:"Secret"}]),memberAvatars([{user_id:id,avatar_style:startingAvatar}]));
+const candidates=enrichMentionCandidates([{user_id:id,label:"@neutral-username"}],memberNames([{user_id:id,display_name:"Chosen Writer",full_name:"Secret"}]),memberAvatars([{user_id:id,avatar_look:startingAvatar}]));
 assert.equal(mentionChoices(candidates,"@Chosen")[0]?.user_id,id);
 assert.equal(mentionChoices(candidates,"@neutral")[0]?.label,"@neutral-username");
 assert.equal(mentionChoices(candidates,"@Secret").length,0);

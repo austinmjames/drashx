@@ -29,7 +29,7 @@ const publicId='a1500000-0000-4000-8000-000000000001',announcementId='a1500000-0
 let enabled=true,visible=true,entries=[],following=new Set(),scopeSummary=null;
 const socialMode=process.argv.includes("--interaction-social-only");let socialLiked=false,socialComments=[],socialWrites=[];
 const socialSummary=()=>({id:announcementId,like_count:Number(socialLiked),comment_count:socialComments.length,liked:socialLiked,can_interact:true});
-const publication={enabled:true,published:true,public_id:publicId,revision:1,current_title:'Search fixture',current_about:'Public description',current_badge:null,published_title:'Search fixture',published_about:'Public description',published_badge:null};
+const publication={enabled:true,published:true,public_id:publicId,revision:1,current_title:'Search fixture',current_about:'Public description',current_icon:null,published_title:'Search fixture',published_about:'Public description',published_icon:null};
 
 const project={id:10,slug:"search-fixture",title:"Search fixture",owner_id:jewish,created_at:"2026-01-01",description:"Public description",updated_at:"2026-01-01"};
 const api=createServer(async(req,res)=>{
