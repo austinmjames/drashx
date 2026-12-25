@@ -71,9 +71,7 @@ function main() {
     "a saved blank religion must not ask again",
   );
 
-  const signup = profileSignupData("Rivka Cohen");
-  assert(signup.full_name === "Rivka Cohen" && signup.profile_details_seen === true, "signup metadata changed");
-  assert(!("religion" in signup), "signup must not collect a legacy library preference");
+  assert(JSON.stringify(profileSignupData) === '{"profile_details_seen":true}', "signup keeps a private name or a legacy library preference");
 
   assert(profileInitials("Rivka Cohen", null) === "RC", "two-word initials changed");
   assert(profileInitials("Rivka", "other@example.com") === "RI", "a single name should not fall through to the email");
@@ -100,7 +98,7 @@ function main() {
   const registerPage = readFileSync("app/register/page.tsx", "utf8");
   assert(registerPage.includes("<RegistrationForm "), "registration no longer uses its validated form");
   const register = readFileSync("app/register/registration-form.tsx", "utf8");
-  assert(register.includes('name="full_name"'), "registration does not ask for a full name");
+  assert(register.includes('name="collaboration_name"') && !register.includes("full_name"), "registration must ask for exactly one Name (#221)");
   assert(register.includes("required"), "registration dropped a required field");
   assert(register.includes("<LegalAgreement revision={revision} />"), "registration dropped the legal acceptance box");
   assert(!register.includes("ReligionSelect"), "registration still prompts for a legacy library preference");
