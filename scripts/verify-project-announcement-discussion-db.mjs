@@ -92,7 +92,7 @@ assert.equal((await first("select count(*)::int n from private.project_community
 assert.equal((await first("select count(*)::int n from private.project_announcement_likes where active")).n,0);
 assert.equal((await first("select count(*)::int n from private.project_announcement_likes")).n,1,"Hide suspends engagement; does not erase it");
 const identity=await rpc(owner,"select public.my_project_publication($1) data",[project]);
-assert.equal(await rpc(owner,"select public.set_my_project_publication_details($1,$2,$3,$4,$5::jsonb,$6::date,$7,null,false) data",[project,identity.revision,identity.current_title,identity.current_about,identity.current_badge===null?null:JSON.stringify(identity.current_badge),identity.current_start_date,identity.current_collaborator_count]),true);
+assert.equal(await rpc(owner,"select public.set_my_project_publication_details($1,$2,$3,$4,$5::jsonb,$6::date,$7,null,false) data",[project,identity.revision,identity.current_title,identity.current_about,identity.current_icon===null?null:JSON.stringify(identity.current_icon),identity.current_start_date,identity.current_collaborator_count]),true);
 await follows(follower,true);
 const prior=await first("select revision from private.project_announcements where id=$1",[post.id]);
 assert.equal(await rpc(owner,"select public.set_project_announcement($1,$2,$3,'publish','Republished old update','New public copy') data",[project,post.id,prior.revision]),true);

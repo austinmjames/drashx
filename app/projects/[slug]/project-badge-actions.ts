@@ -15,18 +15,12 @@ export async function updateProjectBadge(slug: string, input: unknown): Promise<
   if (!project) return "error";
   // Both operations are backed by owner-only row policies, independently of this UI check.
   if (badge) {
-    const { data, error } = await supabase.from("project_badges")
+    const { data, error } = await supabase.from("project_icons")
       .upsert({ project_id: project.id, ...badge }, { onConflict: "project_id" }).select("project_id").single();
     if (error || !data) return "error";
   } else {
-    const { data, error } = await supabase.from("project_badges").delete().eq("project_id", project.id).select("project_id");
+    const { error } = await supabase.from("project_icons").delete().eq("project_id", project.id);
     if (error) return "error";
-    if(!data?.length){
-      // Explicit reset when already automatic: reconcile only the icon if an
-      // older public snapshot still carries a custom badge.
-      const {data:sync,error:syncError}=await supabase.rpc("sync_my_saved_project_identity",{p_project:project.id,p_field:"badge",p_expected:null});
-      if(syncError&&syncError.code!=="PGRST202"&&syncError.code!=="42883"||!syncError&&sync!==true)return "error";
-    }
   }
   revalidatePath(`/projects/${encodeURIComponent(slug)}`);
   revalidatePath("/projects");

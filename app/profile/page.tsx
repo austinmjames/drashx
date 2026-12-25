@@ -49,7 +49,7 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
   const query=await searchParams;
   const {supabase,user}=await currentUser();
   if(!supabase||!user)redirect("/login?next=/profile");
-  const fields = "public_name,handle,bio,status,religion,show_religion,denomination,show_denomination,interests,primary_language,published,publication_consent_at,author_url,organization_name,organization_url,project_titles,show_projects,image_data,avatar_style,show_avatar_public,show_avatar_project,updated_at";
+  const fields = "public_name,handle,bio,status,religion,show_religion,denomination,show_denomination,interests,primary_language,published,publication_consent_at,author_url,organization_name,organization_url,project_titles,show_projects,image_data,avatar_look,updated_at";
   const [withDiscovery, projects, privacy, identity, usernameResult] = await Promise.all([
     supabase.from("public_profile_drafts").select(`${fields},search_discoverable`).eq("user_id",user.id).maybeSingle(),
     supabase.from("projects").select("id,title").eq("owner_id",user.id).order("id"),
@@ -115,10 +115,10 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
     {query.unpublished==="1" && <RedirectSuccessToast message="Profile unpublished." parameter="unpublished"/>}
     {query.error && errors[query.error] && <StatusNotice tone="error">{errors[query.error]}</StatusNotice>}
     {!snapshot||!username ? <StatusNotice tone="warning" retry>Your saved profile could not be loaded. Nothing was changed.</StatusNotice> :
-      <ProfileForm projectBioAvailable={!!bioVisibility?.enabled} key={snapshot.revision} action={saveProfileDraft} unpublishAction={unpublishProfile} initial={{...d,avatar_style:d.show_avatar_public&&d.show_avatar_project?d.avatar_style??null:null,show_avatar_public:true,show_avatar_project:true,show_photo_public:false}} revision={snapshot.revision} projects={profileProjectList} identity={
+      <ProfileForm projectBioAvailable={!!bioVisibility?.enabled} key={snapshot.revision} action={saveProfileDraft} unpublishAction={unpublishProfile} initial={{...d,show_photo_public:false}} revision={snapshot.revision} projects={profileProjectList} identity={
           <section aria-label="Profile identity" className="grid min-w-0 gap-3 rounded-2xl bg-md-surface-container p-3 sm:p-4">
             <div className="grid min-w-0 grid-cols-[5.5rem_minmax(0,1fr)] items-start gap-3 sm:grid-cols-[6.5rem_minmax(0,1fr)]">
-              <AvatarPicker initial={d.show_avatar_public&&d.show_avatar_project?parseAvatar(d.avatar_style):null} available={!avatarCapability.error&&avatarCapability.data===true} revision={snapshot.revision}/>
+              <AvatarPicker initial={parseAvatar(d.avatar_look)} available={!avatarCapability.error&&avatarCapability.data===true} revision={snapshot.revision}/>
               <div className="grid min-w-0 gap-2">
                 <label className={label}>Name<input name="public_name" form="profile-editor" aria-label="Public profile name" autoComplete="nickname" className={field+" font-normal"} defaultValue={d.public_name} maxLength={80}/></label>
                 <label className={label}>Status update<input name="status" form="profile-editor" className={field} defaultValue={d.status} maxLength={160}/></label>
