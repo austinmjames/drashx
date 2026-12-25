@@ -6,11 +6,12 @@ import { spawn } from "node:child_process";
 import { chromium } from "playwright-core";
 import bundled from "@sparticuz/chromium";
 
-let mode="healthy", bookReads=0, probes=0;
+let mode="healthy", bookReads=0, nativeBookReads=0, probes=0;
 const fixture=createServer((req,res)=>{
  const url=new URL(req.url,"http://localhost"),table=url.pathname.split("/").at(-1);
  const send=(body,status=200)=>res.writeHead(status,{"content-type":"application/json"}).end(JSON.stringify(body));
- if(table==="books"&&url.searchParams.get("slug")==="eq.genesis"){
+ if(table==="books"&&url.searchParams.get("slug")==="eq.genesis"){nativeBookReads++;return send({id:1,work_id:1});}
+ if(table==="books"&&url.searchParams.get("slug")==="eq.al-fatiha"){
   bookReads++;
   if(mode==="hang")return;
   if(mode==="denied")return send({message:"denied"},403);
@@ -22,11 +23,11 @@ const fixture=createServer((req,res)=>{
  if(table==="translations")return send([{id:1,title:"Fixture English",slug:"fixture-base"}]);
  if(table==="verses"){
   if(!url.searchParams.has("chapter_id")){probes++;return send([]);}
-  return send([{osis_id:"Gen.1.1",number:1,original_text:"בְּרֵאשִׁית",verse_translations:[{translation_id:1,body:"Healthy fixture Scripture"}]}]);
+  return send([{osis_id:"S001.1.1",number:1,original_text:"بِسْمِ",verse_translations:[{translation_id:1,body:"Healthy fixture Scripture"}]}]);
  }
  return send([]);
 });
-fixture.listen(0,"127.0.0.1");await once(fixture,"listening");
+fixture.listen(Number(process.env.DRASHX_TEST_API_PORT||0),"127.0.0.1");await once(fixture,"listening");
 const fixturePort=fixture.address().port;
 const port=Number(process.env.DRASHX_TEST_PORT||4396),base="http://127.0.0.1:"+port;
 const next=spawn(process.execPath,["node_modules/next/dist/bin/next","start","-H","127.0.0.1","-p",String(port)],{env:{...process.env,NEXT_TELEMETRY_DISABLED:"1",NEXT_PUBLIC_SUPABASE_URL:"http://127.0.0.1:"+fixturePort,NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:"fixture",DRASHX_PUBLIC_METRICS_ENABLED:"0"},stdio:"inherit"});
@@ -35,9 +36,13 @@ try{
  let ready=false;
  for(let i=0;i<80&&!ready;i++){try{ready=(await fetch(base+"/login")).ok;}catch{await new Promise(r=>setTimeout(r,125));}}
  assert(ready);
- const data=async()=>{const response=await fetch(base+"/api/read/genesis/1",{signal:AbortSignal.timeout(6000)});assert(response.ok);return response.json();};
+ const data=async(book="al-fatiha")=>{const response=await fetch(base+"/api/read/"+book+"/1",{signal:AbortSignal.timeout(6000)});assert(response.ok);return response.json();};
  assert.equal((await data()).verses[0].translation,"Healthy fixture Scripture");
- mode="hang";bookReads=0;
+ mode="hang";bookReads=0;nativeBookReads=0;
+ const localStarted=performance.now(), native=await data("genesis");
+ assert.equal(native.source,"files");assert.equal(native.notice,null);assert.equal(native.verses.length,31);assert.equal(nativeBookReads,0);
+ assert.match(native.verses[0].translation,/In the beginning/);
+ console.log("Real HTTP native Genesis: "+Math.round(performance.now()-localStarted)+"ms, zero online chapter queries PASS");
  let started=performance.now(),result=await data();
  assert.equal(result.source,"files");assert.match(result.notice,/Online Scripture is unavailable/);assert.equal(bookReads,1);assert.equal(probes,0);assert(performance.now()-started<4200);
  console.log("Real HTTP hanging catalog: "+Math.round(performance.now()-started)+"ms, one request, bounded canonical fallback PASS");
@@ -49,16 +54,22 @@ try{
  fixture.listen(fixturePort,"127.0.0.1");await once(fixture,"listening");
  mode="hang";
  browser=await chromium.launch({executablePath:await bundled.executablePath(),args:bundled.args});
- for(const width of [390,1280]){
+ for(const width of [320,390,768,1280]){
   const page=await browser.newPage({viewport:{width,height:844},isMobile:width<768,hasTouch:width<768});
   await page.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
   started=performance.now();
   await page.goto(base+"/read/genesis/1",{waitUntil:"domcontentloaded"});
-  await page.getByText("Online Scripture is unavailable. Showing the committed text.",{exact:true}).waitFor({timeout:6000});
-  await page.locator('[id="Gen.1.1"] p[lang="he"]').first().waitFor();
+  await page.locator('[id="Gen.1.1"] p[lang="he"]').first().waitFor({timeout:6000});
+  assert.equal(await page.getByText("Online Scripture is unavailable. Showing the committed text.",{exact:true}).count(),0);
   assert(performance.now()-started<7000);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
-  console.log(width+"px actual reader: "+Math.round(performance.now()-started)+"ms, bounded fallback and original Hebrew rendering PASS");
+  const genesisMs=Math.round(performance.now()-started);
+  started=performance.now();
+  await page.goto(base+"/read/matthew/1",{waitUntil:"domcontentloaded"});
+  await page.locator('[id="Matt.1.1"] p[lang="grc"]').first().waitFor({timeout:6000});
+  assert.equal(await page.getByText("Online Scripture is unavailable. Showing the committed text.",{exact:true}).count(),0);
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+  console.log(width+"px actual reader: Genesis "+genesisMs+"ms, Matthew "+Math.round(performance.now()-started)+"ms, native text and no fallback banner PASS");
   await page.close();
  }
  mode="healthy";result=await data();assert.equal(result.source,"database");assert.equal(result.verses[0].translation,"Healthy fixture Scripture");assert.equal(result.notice,null);
