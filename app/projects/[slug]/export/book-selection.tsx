@@ -104,7 +104,7 @@ export function ExportBookSelection({ roots, books, coverage, naming, ids, onCha
               onClick={() => removeSelected(book.id, index)}><X aria-hidden="true" className="size-4" /></button>
           </li>;
         })}
-      </ul> : <p className="px-2 py-1 text-sm text-fg-secondary">Choose books from the picker to add them here.</p>}
+      </ul> : <p className="px-2 py-1 text-sm text-fg-secondary">No books chosen.</p>}
     </section>
   </div>;
 }

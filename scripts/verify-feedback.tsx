@@ -27,9 +27,7 @@ assert.match(choice, /<button(?=[^>]*aria-label="Save style")(?=[^>]*aria-disabl
 for (const file of ["projects/[slug]/tools/document-list", "register/registration-form", "projects/[slug]/timelines/timeline-editor", "projects/[slug]/maps/map-editor", "projects/[slug]/translation-family-settings", "components/project-community-controls", "profile/profile-form", "profile/collaboration-name", "profile/publication-credit", "profile/credits/credit-manager", "projects/new/page", "account/details/page"])
   assert.match(readFileSync(`app/${file}.tsx`, "utf8"), /<FormLock[ >]/u, `${file} freezes its fields while it saves`);
 
-// The avatar and project icon builders are being replaced, so they are not checked here.
-const replaced = /custom-avatar-builder|preset-avatar-picker|project-icon|project-badge-settings/u;
-for (const file of readdirSync("app", { recursive: true, encoding: "utf8" }).filter(name => name.endsWith(".tsx") && !replaced.test(name))) {
+for (const file of readdirSync("app", { recursive: true, encoding: "utf8" }).filter(name => name.endsWith(".tsx"))) {
   const source = readFileSync(`app/${file}`, "utf8");
   assert.ok(!/<p[^<>]*role="alert"/u.test(source) || file === "components/status-line.tsx", `${file} reports errors with StatusLine or StatusNotice`);
   assert.ok(!/\?\s*["'][A-Z][a-z]+ing[^"']*…["']\s*:[^{}<>]*\}\s*<\/button>/u.test(source), `${file} keeps its button's words while it works`);

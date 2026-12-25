@@ -5,7 +5,7 @@ export type ReviewSource = "commentary"|"article";
 export function reviewSource(raw:unknown):ReviewSource|null{return raw==="commentary"||raw==="article"?raw:null;}
 export type ReviewQuery = {mode:ReviewMode;project?:string;before?:string;beforeId?:number;beforeKind?:ReviewSource;status?:ReviewStatus;user?:string};
 export type ReviewRow = {reply_id:number;project_id:number;project_slug:string;project_title:string;book_slug:string;book_title:string;chapter_number:number;verse_number:number;commentary_id:number;commentary_title:string;reply_author_id:string;reply_snippet:string;created_at:string;edited_at:string|null;resolved_at:string|null;read_at:string|null;unresolved_on_mine:boolean;mentioned:boolean;can_resolve:boolean};
-export type MentionTarget = {user_id:string;label:string;display_name?:string;avatar_style?:import("./avatar-selection").AvatarSelection|null};
+export type MentionTarget = {user_id:string;label:string;display_name?:string;avatar_look?:import("./avatar").Avatar|null};
 export type ReviewSummary = {unresolved:number;mentions:number;unread:number;attention:number};
 const slug=/^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const uuid=/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/;

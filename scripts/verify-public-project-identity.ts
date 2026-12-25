@@ -1,16 +1,16 @@
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {canPublishProjectIdentity,decodePublishedProject,decodeProjectPublication,publicProjectPath} from "../lib/public-project-publication";
-const id="41700000-0000-4000-8000-000000000001",badge={shape:"folder",fill:"teal",symbol:"letter",ink:"forest",letter:"P"};
+const id="41700000-0000-4000-8000-000000000001",badge={shape:"scroll",frame:"none",accent:"none",fill:"none",symbol:"letter",letter:"P"};
 assert.equal(publicProjectPath(id),"/published-projects/"+id);
 for(const invalid of ["../private","secret-slug","https://example.invalid/","41700000-0000-4000-8000-000000000001?token=secret"])assert.equal(publicProjectPath(invalid),null);
-const raw={public_id:id,title:"Public Title",about:"Public About",badge,owner_id:"secret",draft:"secret"};
+const raw={public_id:id,title:"Public Title",about:"Public About",icon:badge,badge:{shape:"folder",ink:"navy"},owner_id:"secret",draft:"secret"};
 assert.deepEqual(decodePublishedProject(raw),{publicId:id,title:"Public Title",about:"Public About",badge,startDate:null,collaboratorCount:null,progress:null,showPublicWorks:false});
-assert.equal(decodePublishedProject({...raw,badge:{...badge,shape:"bad"}}),null);
+assert.equal(decodePublishedProject({...raw,icon:{...badge,shape:"bad"}}),null);
 assert.equal(decodePublishedProject({...raw,title:""}),null);
 assert.equal(decodePublishedProject({...raw,about:"a".repeat(2001)}),null);
 assert(canPublishProjectIdentity("תנ״ך","".padStart(2000,"א")));assert(!canPublishProjectIdentity("x".repeat(201),""));
-const state={enabled:true,published:false,public_id:null,revision:0,current_title:"Private Title",current_about:"Private About",current_badge:badge,published_title:null,published_about:null,published_badge:null};
+const state={enabled:true,published:false,public_id:null,revision:0,current_title:"Private Title",current_about:"Private About",current_icon:badge,published_title:null,published_about:null,published_icon:null};
 assert.equal(decodeProjectPublication(state)?.published,false);
 assert.equal(decodeProjectPublication({...state,public_id:id}),null);
 const reviewed={...state,current_start_date:"2026-12-15",current_collaborator_count:2,current_progress:{verses:1,commentary:2,articles:3}};
@@ -20,7 +20,7 @@ assert.equal(decodeProjectPublication({...reviewed,current_collaborator_count:-1
 assert.equal(decodePublishedProject({...raw,start_date:"2026-12-15",collaborator_count:2,progress:{verses:1,commentary:2,articles:3},show_public_works:true})?.showPublicWorks,true);
 assert.equal(decodePublishedProject({...raw,progress:{verses:-1,commentary:2,articles:3}}),null);
 assert.equal(decodePublishedProject({...raw,collaborator_count:-1}),null);
-assert.equal(decodeProjectPublication({...state,published:true,public_id:id,published_title:"Public Title",published_about:"",published_badge:badge})?.publicId,id);
+assert.equal(decodeProjectPublication({...state,published:true,public_id:id,published_title:"Public Title",published_about:"",published_icon:badge})?.publicId,id);
 assert.equal(decodeProjectPublication({...state,published:true,public_id:null,published_title:"Public Title",published_about:""}),null);
 assert.equal(decodeProjectPublication({...state,published:true,enabled:false,public_id:null,published_title:"Public Title",published_about:""})?.published,true);
 assert.equal(decodeProjectPublication(reviewed)?.iconRefreshReady,false);
@@ -40,6 +40,6 @@ assert.match(page,/\{!liveIdentity&&<><input type="hidden" name="title"/);
 // Closed until asked for, except when a published icon is waiting for review.
 assert.match(page,/open=\{visible&&iconChanged\|\|undefined\}/);
 const action=readFileSync("app/actions/projects.ts","utf8").split("export async function setProjectPublicIcon")[1].split("/** Exact compare-and-swap")[0];
-assert.match(action,/requireAccessOwner/);assert.match(action,/form.get\("iconConsent"\)!=="yes"/);assert.match(action,/rpc\("set_my_project_publication_icon"/);
+assert.match(action,/requireAccessOwner/);assert.match(action,/form.get\("iconConsent"\)!=="yes"/);assert.match(action,/rpc\("set_my_project_public_icon"/);
 assert.doesNotMatch(action,/set_my_project_publication_details|set_my_project_publication_scoped/);
 console.log("Public project identity: stable safe path, strict snapshot projection, fail-closed visibility and exact bounds PASS");

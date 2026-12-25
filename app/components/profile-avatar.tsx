@@ -1,14 +1,15 @@
-import { BookOpen, Feather, Flame, Leaf, ScrollText, Shield, Sparkles, Star, UserRound } from "lucide-react";
-import { parseAvatarSelection, isCustomAvatar, type AvatarSelection } from "@/lib/avatar-selection";
-import { GeminiAvatarArt } from "./gemini-avatar-art";
+import { avatarSrc, parseAvatar, type Avatar } from "@/lib/avatar";
+import { semanticIcons } from "./semantic-icons";
 
-const icons={user:UserRound,book:BookOpen,scroll:ScrollText,leaf:Leaf,star:Star,flame:Flame,sparkles:Sparkles,feather:Feather,shield:Shield};
-export function ProfileAvatar({style,className="size-8",fallback}:{style:AvatarSelection|null|undefined;className?:string;fallback?:string}){
- const avatar=parseAvatarSelection(style);
- if(isCustomAvatar(avatar))return <GeminiAvatarArt recipe={avatar} className={className}/>;
- if(!avatar)return <span aria-hidden="true" className={`inline-flex shrink-0 items-center justify-center rounded-full bg-md-secondary-container font-semibold text-md-on-secondary-container ${className}`}>{fallback||<UserRound className="size-1/2"/>}</span>;
- const Icon=avatar.icon==="letter"?null:icons[avatar.icon];
- return <span aria-hidden="true" data-avatar-background={avatar.background} data-avatar-foreground={avatar.foreground} className={`dx-profile-avatar inline-flex shrink-0 items-center justify-center rounded-full font-semibold ${className}`}>
-  {Icon?<Icon className="size-1/2"/>:<span dir="auto" className="leading-none">{avatar.letter}</span>}
- </span>;
+/** The picture itself, always round. Decorative: the person's name is next to it. */
+export function AvatarImage({ src, className }: { src: string; className: string }) {
+  // A small vector, already as light as it gets, so there is nothing for the image service to do.
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src={src} alt="" width={96} height={96} decoding="sync" fetchPriority="low" draggable={false} data-avatar="custom" className={`inline-block shrink-0 rounded-full bg-fg-primary/10 ${className}`} />;
+}
+/** Someone's avatar, or the plain default: their initial if there is one, else a person. */
+export function ProfileAvatar({ style, className = "size-8", fallback }: { style: Avatar | null | undefined; className?: string; fallback?: string }) {
+  const avatar = parseAvatar(style);
+  if (avatar) return <AvatarImage src={avatarSrc(avatar)} className={className} />;
+  return <span aria-hidden="true" data-avatar="default" className={`inline-flex shrink-0 items-center justify-center rounded-full bg-fg-primary/10 font-semibold text-fg-secondary ${className}`}>{fallback || <semanticIcons.profile className="size-1/2" />}</span>;
 }

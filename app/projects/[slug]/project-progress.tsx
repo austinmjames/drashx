@@ -117,7 +117,7 @@ export function ProjectProgress({ progress, slug }: {
                 </p>
               </>
             ) : (
-              <p className="px-2 text-sm text-fg-secondary">Add a translation edit, an article tied to a book, or commentary to see that book here.</p>
+              <p className="px-2 text-sm text-fg-secondary">Books appear here once you write in them.</p>
             )}
             {activeBooks.length > 0 && groups.map(({key,label,books}) => (
               <div key={key}>

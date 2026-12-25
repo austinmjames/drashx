@@ -20,7 +20,7 @@ const retired:Record<string,string>={BookOpenText:"BookOpen",BookText:"BookOpen"
   CircleUserRound:"UserRound",UserRoundPlus:"UserPlus",Lock:"LockKeyhole",Library:"LibraryBig",Folder:"FolderOpen",Settings2:"Settings",ArrowLeft:"ChevronLeft",Globe2:"Globe",
   PenLine:"Pencil",MoreHorizontal:"Ellipsis",CheckCircle2:"CircleCheck",FilePenLine:"SquarePen"};
 // Pictures people choose for a project or profile are artwork, not controls.
-const artwork=/project-icon\/|project-badge|profile-avatar|gemini-avatar/;
+const artwork=/project-badge|profile-avatar/;
 // Marketing, legal and published reading pages keep their own title scale.
 const ownTitles=/^app\/(page|not-found)\.tsx|^app\/(for|pricing|legal|published-projects|published-research|published-works|people|help|changelog|read)\/|page-header/;
 const problems:string[]=[];

@@ -1,8 +1,7 @@
 "use client";
 import {semanticIcons, projectDestinationIcons} from "@/app/components/semantic-icons";
 import {ProfileAvatar} from "@/app/components/profile-avatar";
-import {parseAvatarSelection,type AvatarSelection} from "@/lib/avatar-selection";
-import {defaultAvatar} from "@/lib/avatar-options";
+import {parseAvatar,type Avatar} from "@/lib/avatar";
 
 import { ReviewCountBadge } from "@/app/components/review-count-badge";
 
@@ -25,13 +24,13 @@ const active = " hover:bg-md-surface-high aria-[current=page]:bg-md-surface-high
 const icons=projectDestinationIcons;
 
 export function ProjectNavigation({ projects, resumeSlug, resumeHref, storageKey, ownerPublicHref,ownerAvatar, initialPath, reviewAttention, communityAttention, messageAttention=null, invitationCount=0 }: {
-  projects: readonly ReaderProject[]; resumeSlug:string|null; resumeHref:string|null; storageKey:string; ownerPublicHref:string|null; ownerAvatar?:AvatarSelection|null; initialPath:string; reviewAttention:number|null; messageAttention?:number|null; communityAttention?:number|null; invitationCount?:number;
+  projects: readonly ReaderProject[]; resumeSlug:string|null; resumeHref:string|null; storageKey:string; ownerPublicHref:string|null; ownerAvatar?:Avatar|null; initialPath:string; reviewAttention:number|null; messageAttention?:number|null; communityAttention?:number|null; invitationCount?:number;
 }) {
-  const [avatarOverride,setAvatarOverride]=useState<{base:string;value:AvatarSelection|null}|null>(null);
+  const [avatarOverride,setAvatarOverride]=useState<{base:string;value:Avatar|null}|null>(null);
   const avatarBase=JSON.stringify(ownerAvatar??null);
   const visibleOwnerAvatar=avatarOverride?.base===avatarBase?avatarOverride.value:ownerAvatar;
   useEffect(()=>{
-    const saved=(event:Event)=>{if(event instanceof CustomEvent&&event.detail&&Object.hasOwn(event.detail,"avatar"))setAvatarOverride({base:avatarBase,value:parseAvatarSelection(event.detail.avatar)??defaultAvatar});};
+    const saved=(event:Event)=>{if(event instanceof CustomEvent&&event.detail&&Object.hasOwn(event.detail,"avatar"))setAvatarOverride({base:avatarBase,value:parseAvatar(event.detail.avatar)});};
     window.addEventListener("dx-avatar-saved",saved);
     return()=>window.removeEventListener("dx-avatar-saved",saved);
   },[avatarBase]);

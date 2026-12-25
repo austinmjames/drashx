@@ -77,7 +77,7 @@ export function JoinInvitationClient({gate,creditOptions}:{gate:Gate;creditOptio
    <h2 className="text-lg font-semibold wrap-anywhere" dir="auto">{preview.title}</h2>
    <p className="text-sm text-fg-secondary wrap-anywhere">From {preview.inviter} · {PROJECT_ACCESS_LABELS[preview.level]} · Expires {formatInvitationExpiry(preview.expiresAt)}</p>
    {preview.level==="custom"&&<p className="text-sm text-fg-secondary">{preview.permissions.length?preview.permissions.map(x=>PROJECT_PERMISSION_LABELS[x]).join(", "):"Read-only access"}</p>}
-   <p className="text-sm">Accepting uses this invitation once and adds your account to the project.</p>
+   <p className="text-sm">This invitation works once.</p>
    {creditOptions?.enabled&&<InviteCreditFields options={creditOptions} onChoice={setCreditChoice}/>}
    <div className="flex flex-wrap gap-2">
      <button type="button" onClick={accept} disabled={pending||!!creditOptions?.enabled&&!parseInviteCreditChoice(creditChoice)} aria-busy={pending||undefined} className={accountButtonClass}><ButtonProgress pending={pending}><Check className="size-4" aria-hidden="true"/>Accept invitation</ButtonProgress></button>

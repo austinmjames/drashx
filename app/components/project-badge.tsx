@@ -1,40 +1,56 @@
-import { Anchor, BookOpen, Cross, Flame, Globe2, Heart, Leaf, Moon, PenLine, Scale, ScrollText, Sparkles, Star, Sun, type LucideIcon } from "lucide-react";
-import { ProjectIconSvg } from "./project-icon/ProjectIconSvg";
-import { automaticProjectBadge, parseBadgeGlyph, type ProjectBadgeStyle } from "@/lib/project-badge";
-export const projectBadgeShapePaths: Record<ProjectBadgeStyle["shape"], string> = {
-  folder: "M2 7a2 2 0 0 1 2-2h7l3 3h10a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z",
-  book: "M7 3h15a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H7a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3z",
-  paper: "M7 2h11l5 5v17a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z",
-  shield: "M14 2 24 6v7c0 6-4 10-10 13C8 23 4 19 4 13V6z",
-  circle: "M14 2a12 12 0 1 0 0 24 12 12 0 0 0 0-24z",
-  square: "M5 3h18a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z",
-  diamond: "M14 1.5 26.5 14 14 26.5 1.5 14z",
-  hexagon: "M7 2.5h14L27 14l-6 11.5H7L1 14z",
-  triangle: "M14 2 26 25H2z",
-  pentagon: "M14 2 26 11l-5 14H7L2 11z",
-  scroll: "M6 4h16a3 3 0 0 1 3 3v2h-4v13H7a4 4 0 0 1-4-4v-2h4V7a3 3 0 0 0-4-3z",
-  arch: "M3 26V13a11 11 0 0 1 22 0v13z",
-  tag: "M3 3h13l10 11-12 12L3 15z",
+import { createElement } from "react";
+import parts from "@/data/project-icon-parts.json";
+import { automaticProjectBadge, type ProjectBadgeStyle } from "@/lib/project-badge";
+import { projectSymbols, type SymbolNode } from "@/lib/project-symbols";
+
+type Part = readonly [tag: string, width: number, attributes: Readonly<Record<string, string>>];
+/** The artwork (design/project-icon-parts.svg), in a 256 by 256 box. */
+const art = parts as unknown as Record<"shapes" | "frames" | "accents", Record<string, readonly Part[]>>, symbols = { ...parts.study, ...parts.faith } as unknown as Record<string, readonly Part[]>;
+const lucide: Record<string, readonly SymbolNode[]> = projectSymbols;
+/** How large the symbol may be in each shape, how large a frame or accent may be, and where the middle sits. */
+const room: Record<ProjectBadgeStyle["shape"], [symbol: number, extra: number, middle?: number]> = {
+  none: [1.5, 1.05], circle: [1.2, .92], "double-circle": [1.05, .86], "rounded-square": [1.25, 1], squircle: [1.25, .98], square: [1.25, 1], hexagon: [1.15, .9], octagon: [1.2, .95], diamond: [.95, .7],
+  shield: [1.05, .74, 118], "gothic-arch": [1.05, .78, 144], "horseshoe-arch": [1.1, .8, 134], scroll: [.8, .55], "stone-tablet": [1.1, .8, 136], rosette: [1.1, .85], pill: [.95, .62],
 };
-const marks:Record<Exclude<ProjectBadgeStyle["symbol"],"none"|"letter"|"menorah">,LucideIcon>={leaf:Leaf,flame:Flame,scales:Scale,star:Star,sparkle:Sparkles,book:BookOpen,scroll:ScrollText,pen:PenLine,cross:Cross,heart:Heart,sun:Sun,moon:Moon,globe:Globe2,anchor:Anchor};
-function Menorah({className,strokeWidth,size,color}:{className?:string;strokeWidth:number;size?:number;color?:string}){return <svg viewBox="0 0 24 24" className={className} width={size} height={size} fill="none" stroke={color??"currentColor"} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3v16M9 3v4a3 3 0 0 0 6 0V3M6 3v4a6 6 0 0 0 12 0V3M3 3v4a9 9 0 0 0 18 0V3M9 22h6m-3-3v3"/></svg>;}
-export const projectBadgeSymbolIcons={...marks,menorah:Menorah,none:null,letter:null};
-/** The visible project name supplies the accessible identity; its badge is decorative. */
-export function ProjectBadge({ slug, name, badge, size = "normal" }: {
-  slug: string; name?:string; badge?: ProjectBadgeStyle | null; size?: "normal" | "preview" | "header" | "switcher";
-}) {
-  const style=badge??automaticProjectBadge(name??slug);
-  const Mark=projectBadgeSymbolIcons[style.symbol];
-  if(style.icon_config)return <span aria-hidden="true" data-project-badge data-rich-project-badge className={`inline-grid shrink-0 place-items-center ${size==="preview"?"size-16":size==="header"?"size-10 sm:size-16":size==="switcher"?"size-9":"size-7"}`}><ProjectIconSvg size={64} className="size-full" config={style.icon_config}/></span>;
-  return <span aria-hidden="true" data-project-badge data-badge-fill={style.fill} data-badge-ink={style.ink} data-automatic-badge={badge?undefined:"true"}
-    className={`dx-project-badge relative inline-grid shrink-0 place-items-center ${size === "preview" ? "size-16" : size==="header"?"size-10 sm:size-16":size==="switcher"?"size-9":"size-7"}`}>
-    <svg viewBox="0 0 28 28" className="absolute inset-0 size-full" fill="var(--badge-fill)" aria-hidden="true">
-      <path d={projectBadgeShapePaths[style.shape]} stroke="var(--badge-fill-edge)" strokeWidth="1.1" strokeLinejoin="round" />
-      {style.shape === "paper" && <path d="M18 2v5h5" fill="none" stroke="var(--badge-fill-edge)" strokeWidth=".75" />}
-      {style.shape === "book" && <path d="M7.5 3v22" fill="none" stroke="var(--badge-fill-edge)" strokeWidth=".7" />}
-    </svg>
-    <span className={`relative inline-flex items-center justify-center font-semibold leading-none ${style.shape === "folder" || style.shape==="triangle" ? "translate-y-px" : ""} ${size === "preview" ? "size-7 text-xl" : size==="header"?"size-5 text-base sm:size-7 sm:text-xl":size==="switcher"?"size-4 text-sm":"size-3 text-[10px]"}`}>
-      {style.symbol==="letter"?<bdi className="dx-badge-custom-glyph">{parseBadgeGlyph(style.letter)}</bdi>:Mark&&<><Mark className="absolute size-full text-[var(--badge-ink-edge)]" strokeWidth={3.2}/><Mark className="relative size-full" strokeWidth={1.65}/></>}
-    </span>
+/** Letters and symbols step back a little when something is drawn around them. */
+const fit = (style: ProjectBadgeStyle) => {
+  const [largest, extra, middle = 128] = room[style.shape];
+  return { scale: Math.min(largest, style.frame === "none" ? 9 : .88 * extra, style.accent === "none" ? 9 : .95 * extra), extra, middle };
+};
+
+const filled = (style: ProjectBadgeStyle) => style.fill !== "none" && style.shape !== "none";
+/** The line and background for share images, which take plain values only. */
+export const badgePaint = (style: ProjectBadgeStyle, ink: string, paper: string) => filled(style) ? { line: paper, background: ink } : { line: ink };
+
+/** The icon as plain SVG, in the color of the text around it. `weight` thickens the lines of small icons, which also
+ * leave out the frame and the accent: at that size they would only be specks. */
+export function badgeSvg(style: ProjectBadgeStyle, color = "currentColor", size?: number, weight = 1.4, plain = false, background = filled(style) ? "var(--bg-inverted)" : undefined) {
+  const shown = plain ? { ...style, frame: "none", accent: "none" } as const : style, { scale, extra, middle } = fit(shown);
+  const [outline, ...inside] = art.shapes[style.shape] ?? [];
+  const draw = (nodes: readonly Part[] | undefined, key: string, grow = 1) => nodes?.map(([tag, width, attributes], index) => createElement(tag, { ...attributes, key: key + index, ...width ? { strokeWidth: width * weight / grow } : { fill: color, stroke: "none" } }));
+  const around = (by: number) => `translate(128 ${middle}) scale(${by}) translate(-128 -128)`;
+  return <svg viewBox="0 0 256 256" width={size ?? "100%"} height={size ?? "100%"} fill="none" stroke={color} strokeLinecap="round" strokeLinejoin="round">
+    {outline && createElement(outline[0], { ...outline[2], strokeWidth: outline[1] * weight, ...background ? { fill: background, stroke: background } : {} })}
+    {draw(inside, "inside")}
+    {shown.frame !== "none" && <g transform={around(extra)}>{draw(art.frames[shown.frame], "frame", extra)}</g>}
+    {style.symbol in symbols && <g transform={around(scale)}>{draw(symbols[style.symbol], "symbol", scale)}</g>}
+    {style.symbol in lucide && <g transform={`translate(${128 - 54 * scale} ${middle - 54 * scale}) scale(${4.5 * scale})`} strokeWidth={4 * weight / (4.5 * scale)}>{lucide[style.symbol].map(([tag, attributes], index) => createElement(tag, { ...attributes, key: index }))}</g>}
+    {shown.accent !== "none" && <g transform={around(extra)}>{draw(art.accents[shown.accent], "accent", extra)}</g>}
+  </svg>;
+}
+/** Where a letter's middle sits and how tall it is, as shares of the icon. */
+export const badgeLetter = (style: ProjectBadgeStyle, plain = false) => {
+  const { scale, middle } = fit(plain ? { ...style, frame: "none", accent: "none" } : style);
+  return { middle: middle / 256, size: .42 * Math.min(scale, 1.25) };
+};
+
+const sizes = { normal: ["size-7", 2.2, true], switcher: ["size-9", 2, true], header: ["size-10 sm:size-16", 1.6, false], preview: ["size-16", 1.4, false], fill: ["size-full", 1.4, false] } as const;
+/** Decorative: the project's name is always next to it. */
+export function ProjectBadge({ slug, name, badge, size = "normal" }: { slug: string; name?: string; badge?: ProjectBadgeStyle | null; size?: keyof typeof sizes }) {
+  const style = badge ?? automaticProjectBadge(name ?? slug);
+  const [box, weight, plain] = sizes[size], letter = badgeLetter(style, plain);
+  return <span aria-hidden="true" data-project-badge data-automatic-badge={badge ? undefined : "true"} className={`relative inline-block shrink-0 ${filled(style) ? "text-fg-inverted" : "text-fg-primary"} [container-type:size] ${box}`}>
+    {badgeSvg(style, undefined, undefined, weight, plain)}
+    {style.symbol === "letter" && <bdi className="absolute inset-x-0 -translate-y-1/2 text-center font-semibold leading-none" style={{ top: `${letter.middle * 100}%`, fontSize: `${letter.size * 100}cqh` }}>{style.letter}</bdi>}
   </span>;
 }

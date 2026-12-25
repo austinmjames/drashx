@@ -1,5 +1,5 @@
 import { SaveSelect } from "@/app/components/save-select";
-import { segmentClass, segmentTrackClass } from "@/app/components/segment-class";
+import { segmentClass, segmentStackedClass, segmentTrackClass } from "@/app/components/segment-class";
 import { pageTitleClass } from "@/app/components/page-header";
 import {RemoveMember} from "./remove-member";
 import {previewMemberCleanup,removeMemberWithChoice} from "./remove-member-actions";
@@ -77,7 +77,7 @@ const projectSections = [
   { id: "people", label: "People", icon: UsersRound },
   { id: "settings", label: "Settings", icon: Settings },
 ] as const;
-const tabClass = `${segmentClass} px-2 sm:px-4`;
+const tabClass = `${segmentClass} ${segmentStackedClass} sm:px-4`;
 
 const sectionToggleClass = "flex min-h-12 cursor-pointer list-none items-center gap-3 rounded-2xl px-4 py-2 text-sm font-medium focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus-ring [&::-webkit-details-marker]:hidden";
 
@@ -150,7 +150,7 @@ async function ProjectDetail({
       : Promise.resolve({ data: [], error: null }),
     activeSection === "details" ? supabase.rpc("project_progress", { p_project_id: project.id }) : Promise.resolve({ data: null, error: null }),
     activeSection === "people" ? supabase.rpc("studio_member_names",{p_project:project.id}) : Promise.resolve({data:[],error:null}),
-    activeSection === "people" ? supabase.rpc("studio_member_avatars",{p_project:project.id}) : Promise.resolve({data:[],error:null}),
+    activeSection === "people" ? supabase.rpc("studio_member_looks",{p_project:project.id}) : Promise.resolve({data:[],error:null}),
     activeSection === "people" ? supabase.rpc("review_mention_candidates",{p_project:project.id}) : Promise.resolve({data:[],error:null}),
     activeSection === "people" ? supabase.rpc("studio_member_public_handles",{p_project:project.id}) : Promise.resolve({data:[],error:null}),
     activeSection === "people" ? supabase.rpc("project_member_word_contributions",{p_project:project.id}) : Promise.resolve({data:null,error:null}),
@@ -225,7 +225,7 @@ async function ProjectDetail({
         <span className={infoPillClass}>{PROJECT_ACCESS_LABELS[level]}</span>
       </header>
 
-      <nav aria-label="Project details sections" className={`${segmentTrackClass} grid grid-cols-[1.1fr_1.15fr_0.85fr] sm:flex sm:w-fit`}>
+      <nav aria-label="Project details sections" className={`${segmentTrackClass} grid grid-cols-3 sm:flex sm:w-fit`}>
         {projectSections.map(({ id, label, icon: Icon }) => (
           <PendingRouteLink key={id} href={`/projects/${encodeURIComponent(slug)}?tab=${id}`} scroll={false}
             aria-current={activeSection === id ? "page" : undefined}
@@ -258,7 +258,7 @@ async function ProjectDetail({
       <section aria-label="Project details" className="grid min-w-0 gap-2 rounded-2xl bg-md-surface-container p-3 sm:p-4">
         <div className="grid min-w-0 grid-cols-[4.5rem_minmax(0,1fr)] items-start gap-2 sm:grid-cols-[5rem_minmax(0,1fr)] sm:gap-4">
           <div data-project-identity-badge className="grid min-w-0 justify-items-center pt-1">
-            {isOwner&&directory.badgesReady?<ProjectBadgeSettings slug={project.slug} name={project.title} saved={badge} richIconsReady={directory.richIconsReady}/>:<ProjectBadge slug={project.slug} name={project.title} badge={badge} size="preview"/>}
+            {isOwner&&directory.badgesReady?<ProjectBadgeSettings slug={project.slug} name={project.title} saved={badge}/>:<ProjectBadge slug={project.slug} name={project.title} badge={badge} size="preview"/>}
           </div>
           <div data-project-identity-fields className="grid min-w-0 gap-1">
             <InlineProjectDetail key={project.slug+":description"} field="description" publicIdentity={projectHasPublicPage} initial={{value:project.description,revision:project.updated_at}} save={canEdit?saveProjectDetail.bind(null,project.slug,"description"):undefined}/>

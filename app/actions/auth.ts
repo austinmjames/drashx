@@ -7,8 +7,8 @@ import { agreedToLegal, legalAgreementIsCurrent, legalAcceptanceMetadata, pathAf
 import { currentAgreementDocuments } from "@/lib/privacy-publication";
 import { requestOrigin } from "@/lib/origin";
 import { normalizeFullName, profileSignupData } from "@/lib/profile";
-import { collaborationName, registrationAvatar } from "@/lib/collaboration-identity";
-import { registrationCustomAvatar } from "@/lib/registration-avatar";
+import { collaborationName } from "@/lib/collaboration-identity";
+import { parseAvatar, type Avatar } from "@/lib/avatar";
 import { loginFailure } from "@/lib/login-feedback";
 import { signupFailure, signupNextPath, type SignupResult } from "@/lib/signup-retry";
 import { createClient } from "@/lib/supabase/server";
@@ -46,15 +46,12 @@ export async function registerAttempt(formData: FormData): Promise<SignupResult 
   if(identity.error||identity.data!==true)return {kind:"unavailable"};
   const displayName=collaborationName(formData.get("collaboration_name"));
   if(!displayName)return {kind:"display-name"};
-  const avatarValue=formData.get("collaboration_avatar");
-  const avatar=registrationAvatar(avatarValue);
-  if(avatarValue&& !avatar)return {kind:"avatar"};
-  const customValue=formData.get("registration_avatar");
-  const redesignCapability=customValue?await supabase.rpc("registration_custom_avatar_redesign_available"):null;
-  const custom=registrationCustomAvatar(customValue,redesignCapability?.data===true&&!redesignCapability.error);
-  if(customValue&&(!custom||avatar))return {kind:"avatar"};
-  if(custom){
-    const capability=await supabase.rpc("registration_custom_avatar_available");
+  const chosen=String(formData.get("registration_avatar")??"");
+  let avatar:Avatar|null=null;
+  if(chosen)try{avatar=parseAvatar(JSON.parse(chosen));}catch{}
+  if(chosen&&!avatar)return {kind:"avatar"};
+  if(avatar){
+    const capability=await supabase.rpc("registration_look_available");
     if(capability.error||capability.data!==true)return {kind:"avatar"};
   }
 
@@ -72,8 +69,7 @@ export async function registerAttempt(formData: FormData): Promise<SignupResult 
         legal_acceptance: accepted,
         ...profileSignupData(name.name),
         collaboration_name:displayName,
-        ...(avatar?{collaboration_avatar:avatar}:{}),
-        ...(custom?{drashx_registration_avatar:custom}:{}),
+        ...(avatar?{drashx_registration_look:avatar}:{}),
         ...(signupReferral?{drashx_signup_referral_code:signupReferral}:{}),
       },
     },

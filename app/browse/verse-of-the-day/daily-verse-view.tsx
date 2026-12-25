@@ -35,6 +35,6 @@ export function DailyVerseView({ info }: { info: NonNullable<ReturnType<typeof d
       <Link href="/legal/attributions" className={informationLinkClass}>Text sources and licenses</Link>
       {!today && <Link href={dailyVersePath} className={informationLinkClass}>Today’s verse</Link>}
     </div>
-    <p className="text-sm leading-6 text-fg-secondary">A new verse appears at midnight UTC from your selected tradition. Sharing links to the exact public verse, not your personal daily selection.</p>
+    <p className="text-sm leading-6 text-fg-secondary">A new verse every day at midnight UTC.</p>
   </main>;
 }

@@ -17,6 +17,7 @@ import { announceTranslationCoverage } from "@/lib/reader-coverage";
 import { useCommentaryRefresh } from "./commentary-refresh";
 import { focusInCommentaryPane } from "./commentary-pane-focus";
 import { accountButtonClass, accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
+import { actionButtonClass } from "@/app/components/action-button";
 import { Skeleton } from "@/app/components/skeleton";
 import { dialogSurfaceClass } from "@/app/components/dialog-surface";
 import { SelectMenu } from "@/app/components/select-menu";
@@ -706,7 +707,7 @@ function StudioEditorForm({ memoryProject, namedEdition, proposedTranslationName
         {frozenNamedEdition&&<><input type="hidden" name="namedWorkId" value={frozenNamedEdition.workId}/><input type="hidden" name="namedEditionId" value={frozenNamedEdition.editionId??""}/></>}
         <input type="hidden" name="verse" value={verse} />
         {frozenRevision&&<><input type="hidden" name="translationRevision" value={frozenRevision.updatedAt??"absent"}/><input type="hidden" name="translationExpectedNotes" value={JSON.stringify(frozenRevision.notes)}/></>}
-        <button type="submit" className={`${accountSecondaryButtonClass} w-fit`}>Reset to base English</button>
+        <button type="submit" className={`${actionButtonClass("quiet")} w-fit`}>Reset to base English</button>
       </StudioActionForm>}
   </>;
   }

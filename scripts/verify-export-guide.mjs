@@ -251,7 +251,7 @@ try {
     assert.equal(await page.getByRole("heading",{name:"Export",exact:true}).count(),0);
     await denied.addCookies([{name:"sb-127-auth-token",value:session(outsider),url:base}]);
     await page.goto(base+"/projects/"+project.slug+"/export");
-    await page.getByRole("heading",{name:"We couldn’t find that page",exact:true}).waitFor();
+    await page.getByRole("heading",{name:"Page not found",exact:true}).waitFor();
     assert.equal(await page.getByRole("heading",{name:"Export",exact:true}).count(),0);
     await denied.close();
     console.log("Guest direct URL requires login; authenticated nonmember receives not-found page PASS");

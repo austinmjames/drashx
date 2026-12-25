@@ -1,6 +1,6 @@
-import { parseAvatarSelection,type AvatarSelection } from "./avatar-selection";
+import { parseAvatar,type Avatar } from "./avatar";
 import { usernameShape } from "./username-status";
-export type IdentityCard = {username:string;name:string;status:string;avatar:AvatarSelection|null;image:string|null;profileAccessible:boolean;self:boolean;sharedProjects:number|null;following:boolean;mutual:boolean;canFollow:boolean;canBlock:boolean;blockedByMe:boolean;guest?:boolean;messageHref?:string|null};
+export type IdentityCard = {username:string;name:string;status:string;avatar:Avatar|null;image:string|null;profileAccessible:boolean;self:boolean;sharedProjects:number|null;following:boolean;mutual:boolean;canFollow:boolean;canBlock:boolean;blockedByMe:boolean;guest?:boolean;messageHref?:string|null};
 export function identityCardHandle(value:unknown):string|null {
  if(typeof value!=="string")return null;const handle=value.startsWith("@")?value.slice(1):value;
  return usernameShape.test(handle)?handle:null;
@@ -13,7 +13,7 @@ export function decodeIdentityCard(value:unknown):IdentityCard|null {
  if(r.shared_projects!==null&&(!Number.isSafeInteger(r.shared_projects)||Number(r.shared_projects)<0))return null;
  if(r.mutual&&!r.following||r.self&&(r.can_follow||r.can_block||r.following||r.blocked_by_me)||r.blocked_by_me&&(r.following||r.can_follow||r.shared_projects!==null||r.profile_accessible))return null;
  const image=typeof r.image_data==="string"&&r.image_data.length<=1_000_000&&/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(r.image_data)?r.image_data:null;
- return {username,name:r.display_name,status:r.status,avatar:parseAvatarSelection(r.avatar_style),image,profileAccessible:r.profile_accessible as boolean,self:r.self as boolean,sharedProjects:r.shared_projects as number|null,following:r.following as boolean,mutual:r.mutual as boolean,canFollow:r.can_follow as boolean,canBlock:r.can_block as boolean,blockedByMe:r.blocked_by_me as boolean};
+ return {username,name:r.display_name,status:r.status,avatar:parseAvatar(r.avatar_look),image,profileAccessible:r.profile_accessible as boolean,self:r.self as boolean,sharedProjects:r.shared_projects as number|null,following:r.following as boolean,mutual:r.mutual as boolean,canFollow:r.can_follow as boolean,canBlock:r.can_block as boolean,blockedByMe:r.blocked_by_me as boolean};
 }
 
 /** Only an exact known member handle is interactive. Stored mentions keep

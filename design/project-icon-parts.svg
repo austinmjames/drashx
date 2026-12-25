@@ -1,0 +1,646 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     id="drashx-project-icon-line-parts"
+     viewBox="0 0 256 256"
+     width="256"
+     height="256"
+     fill="none"
+     stroke-linecap="round"
+     stroke-linejoin="round">
+  <title>DrashX Project Icon Line-Drawing Parts Kit</title>
+  <desc>Standalone, denominationally neutral Abrahamic &amp; scholarly monoline SVG icon kit with adaptive light/dark mode via currentColor.</desc>
+  <style>
+    svg {
+      color: #111827;
+      background: transparent;
+    }
+    @media (prefers-color-scheme: light) {
+      svg { color: #111827; }
+    }
+    @media (prefers-color-scheme: dark) {
+      svg { color: #FFFFFF; }
+    }
+    svg.mode-light { color: #111827 !important; }
+    svg.mode-dark { color: #FFFFFF !important; }
+    .stroke-frame {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .stroke-base {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .stroke-detail {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 3;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .stroke-fine {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .dot {
+      fill: currentColor;
+      stroke: none;
+    }
+  </style>
+  <!-- Background Shapes (16 layers) -->
+  <g id="01-background-shapes" data-category="Background Shapes">
+    <g id="bg-none" data-label="Blank / No Frame Guide" data-tags="Universal" style="display:none">
+      <rect x="16" y="16" width="224" height="224" fill="none" stroke="none"/>
+    </g>
+    <g id="bg-circle" data-label="Circle" data-tags="Universal">
+      <circle cx="128" cy="128" r="108" class="stroke-frame"/>
+    </g>
+    <g id="bg-double-circle" data-label="Double Circle" data-tags="Universal / Seal" style="display:none">
+      <circle cx="128" cy="128" r="108" class="stroke-frame"/>
+      <circle cx="128" cy="128" r="96" class="stroke-fine"/>
+    </g>
+    <g id="bg-rounded-square" data-label="Rounded Square" data-tags="Universal / UI" style="display:none">
+      <rect x="24" y="24" width="208" height="208" rx="34" ry="34" class="stroke-frame"/>
+    </g>
+    <g id="bg-squircle" data-label="Squircle" data-tags="Universal / UI" style="display:none">
+      <path d="M 128 20 C 204 20 236 52 236 128 C 236 204 204 236 128 236 C 52 236 20 204 20 128 C 20 52 52 20 128 20 Z" class="stroke-frame"/>
+    </g>
+    <g id="bg-square" data-label="Square" data-tags="Universal / Print" style="display:none">
+      <rect x="26" y="26" width="204" height="204" rx="6" ry="6" class="stroke-frame"/>
+    </g>
+    <g id="bg-hexagon" data-label="Hexagon" data-tags="Universal / Geometric" style="display:none">
+      <path d="M 238.0 128.0 L 183.0 223.3 L 73.0 223.3 L 18.0 128.0 L 73.0 32.7 L 183.0 32.7 Z" class="stroke-frame"/>
+    </g>
+    <g id="bg-octagon" data-label="Octagon" data-tags="Universal / Islamic / Classical" style="display:none">
+      <path d="M 229.6 170.1 L 170.1 229.6 L 85.9 229.6 L 26.4 170.1 L 26.4 85.9 L 85.9 26.4 L 170.1 26.4 L 229.6 85.9 Z" class="stroke-frame"/>
+    </g>
+    <g id="bg-diamond" data-label="Diamond" data-tags="Universal / Heraldic" style="display:none">
+      <path d="M 128 16 L 240 128 L 128 240 L 16 128 Z" class="stroke-frame"/>
+    </g>
+    <g id="bg-shield" data-label="Shield" data-tags="Christian / Catholic / Heraldic" style="display:none">
+      <path d="M 42 36 L 214 36 L 214 118 C 214 176 174 216 128 236 C 82 216 42 176 42 118 Z" class="stroke-frame"/>
+    </g>
+    <g id="bg-pointed-gothic-arch" data-label="Pointed Gothic Arch" data-tags="Christian / Catholic" style="display:none">
+      <path d="M 44 228 L 44 128 C 44 74 86 38 128 18 C 170 38 212 74 212 128 L 212 228 Z" class="stroke-frame"/>
+    </g>
+    <g id="bg-moorish-horseshoe-arch" data-label="Moorish Horseshoe Arch" data-tags="Muslim / Abrahamic" style="display:none">
+      <path d="M 42 228 L 42 152 C 30 100 62 28 128 28 C 194 28 226 100 214 152 L 214 228 Z" class="stroke-frame"/>
+    </g>
+    <g id="bg-scroll-frame" data-label="Scroll Frame" data-tags="Jewish / Scholarly" style="display:none">
+      <path d="M 38 50 L 218 50 C 230 50 230 74 218 74 L 218 182 C 230 182 230 206 218 206 L 38 206 C 26 206 26 182 38 182 L 38 74 C 26 74 26 50 38 50 Z" class="stroke-frame"/>
+      <line x1="38" y1="74" x2="218" y2="74" class="stroke-fine"/>
+      <line x1="38" y1="182" x2="218" y2="182" class="stroke-fine"/>
+    </g>
+    <g id="bg-stone-tablet" data-label="Stone Tablet" data-tags="Jewish / Christian / LDS" style="display:none">
+      <path d="M 44 224 L 44 96 A 84 68 0 0 1 212 96 L 212 224 Z" class="stroke-frame"/>
+    </g>
+    <g id="bg-rosette-8-point" data-label="Rosette (8-Point)" data-tags="Muslim / Catholic / Universal" style="display:none">
+      <path d="M 94.3 46.7 Q 128.0 14.0 161.7 46.7 Q 208.6 47.4 209.3 94.3 Q 242.0 128.0 209.3 161.7 Q 208.6 208.6 161.7 209.3 Q 128.0 242.0 94.3 209.3 Q 47.4 208.6 46.7 161.7 Q 14.0 128.0 46.7 94.3 Q 47.4 47.4 94.3 46.7 Z" class="stroke-frame"/>
+    </g>
+    <g id="bg-pill-badge" data-label="Pill Badge" data-tags="Universal / UI" style="display:none">
+      <rect x="18" y="64" width="220" height="128" rx="64" ry="64" class="stroke-frame"/>
+    </g>
+  </g>
+  <!-- Extras (Back) (9 layers) -->
+  <g id="02-extras-back" data-category="Extras (Back)">
+    <g id="ex-back-inner-dotted-ring" data-label="Inner Dotted Ring" data-tags="Universal" style="display:none">
+      <circle cx="128" cy="128" r="82" stroke-dasharray="1 10" class="stroke-detail"/>
+    </g>
+    <g id="ex-back-inner-dashed-ring" data-label="Inner Dashed Ring" data-tags="Universal" style="display:none">
+      <circle cx="128" cy="128" r="82" stroke-dasharray="8 8" class="stroke-detail"/>
+    </g>
+    <g id="ex-back-subtle-sunburst-rays" data-label="Subtle Sunburst Rays" data-tags="Universal / Abrahamic" style="display:none">
+      <line x1="128.0" y1="52.0" x2="128.0" y2="34.0" class="stroke-fine"/>
+      <line x1="157.1" y1="57.8" x2="161.3" y2="47.6" class="stroke-fine"/>
+      <line x1="181.7" y1="74.3" x2="194.5" y2="61.5" class="stroke-fine"/>
+      <line x1="198.2" y1="98.9" x2="208.4" y2="94.7" class="stroke-fine"/>
+      <line x1="204.0" y1="128.0" x2="222.0" y2="128.0" class="stroke-fine"/>
+      <line x1="198.2" y1="157.1" x2="208.4" y2="161.3" class="stroke-fine"/>
+      <line x1="181.7" y1="181.7" x2="194.5" y2="194.5" class="stroke-fine"/>
+      <line x1="157.1" y1="198.2" x2="161.3" y2="208.4" class="stroke-fine"/>
+      <line x1="128.0" y1="204.0" x2="128.0" y2="222.0" class="stroke-fine"/>
+      <line x1="98.9" y1="198.2" x2="94.7" y2="208.4" class="stroke-fine"/>
+      <line x1="74.3" y1="181.7" x2="61.5" y2="194.5" class="stroke-fine"/>
+      <line x1="57.8" y1="157.1" x2="47.6" y2="161.3" class="stroke-fine"/>
+      <line x1="52.0" y1="128.0" x2="34.0" y2="128.0" class="stroke-fine"/>
+      <line x1="57.8" y1="98.9" x2="47.6" y2="94.7" class="stroke-fine"/>
+      <line x1="74.3" y1="74.3" x2="61.5" y2="61.5" class="stroke-fine"/>
+      <line x1="98.9" y1="57.8" x2="94.7" y2="47.6" class="stroke-fine"/>
+    </g>
+    <g id="ex-back-olive-wreath-arc" data-label="Olive Wreath Arc" data-tags="Universal / Jewish / Christian / Muslim" style="display:none">
+      <path d="M 83.5 199.2 A 84 84 0 0 1 83.5 56.8" class="stroke-detail"/>
+      <path d="M 172.5 199.2 A 84 84 0 0 0 172.5 56.8" class="stroke-detail"/>
+      <line x1="67.6" y1="186.4" x2="61.4" y2="195.5" class="stroke-fine"/>
+      <line x1="67.6" y1="186.4" x2="73.5" y2="178.3" class="stroke-fine"/>
+      <line x1="188.4" y1="186.4" x2="194.6" y2="195.5" class="stroke-fine"/>
+      <line x1="188.4" y1="186.4" x2="182.5" y2="178.3" class="stroke-fine"/>
+      <line x1="51.3" y1="162.2" x2="42.4" y2="168.6" class="stroke-fine"/>
+      <line x1="51.3" y1="162.2" x2="59.6" y2="156.6" class="stroke-fine"/>
+      <line x1="204.7" y1="162.2" x2="213.6" y2="168.6" class="stroke-fine"/>
+      <line x1="204.7" y1="162.2" x2="196.4" y2="156.6" class="stroke-fine"/>
+      <line x1="44.2" y1="133.9" x2="33.6" y2="136.9" class="stroke-fine"/>
+      <line x1="44.2" y1="133.9" x2="53.9" y2="131.4" class="stroke-fine"/>
+      <line x1="211.8" y1="133.9" x2="222.4" y2="136.9" class="stroke-fine"/>
+      <line x1="211.8" y1="133.9" x2="202.1" y2="131.4" class="stroke-fine"/>
+      <line x1="47.3" y1="104.8" x2="36.3" y2="104.1" class="stroke-fine"/>
+      <line x1="47.3" y1="104.8" x2="57.2" y2="105.9" class="stroke-fine"/>
+      <line x1="208.7" y1="104.8" x2="219.7" y2="104.1" class="stroke-fine"/>
+      <line x1="208.7" y1="104.8" x2="198.8" y2="105.9" class="stroke-fine"/>
+      <line x1="60.0" y1="78.6" x2="50.0" y2="74.2" class="stroke-fine"/>
+      <line x1="60.0" y1="78.6" x2="69.0" y2="83.0" class="stroke-fine"/>
+      <line x1="196.0" y1="78.6" x2="206.0" y2="74.2" class="stroke-fine"/>
+      <line x1="196.0" y1="78.6" x2="187.0" y2="83.0" class="stroke-fine"/>
+    </g>
+    <g id="ex-back-laurel-arc" data-label="Laurel Arc" data-tags="Universal / Scholarly" style="display:none">
+      <path d="M 95.8 207.7 A 86 86 0 0 1 64.1 70.5" class="stroke-detail"/>
+      <path d="M 160.2 207.7 A 86 86 0 0 0 191.9 70.5" class="stroke-detail"/>
+      <path d="M 77.2 207.6 L 75.1 195.8 L 87.1 195.0" class="stroke-fine"/>
+      <path d="M 178.8 207.6 L 180.9 195.8 L 168.9 195.0" class="stroke-fine"/>
+      <path d="M 53.1 185.4 L 55.1 173.6 L 66.6 177.0" class="stroke-fine"/>
+      <path d="M 202.9 185.4 L 200.9 173.6 L 189.4 177.0" class="stroke-fine"/>
+      <path d="M 37.9 156.3 L 43.9 145.9 L 53.6 153.0" class="stroke-fine"/>
+      <path d="M 218.1 156.3 L 212.1 145.9 L 202.4 153.0" class="stroke-fine"/>
+      <path d="M 33.7 123.8 L 42.8 116.0 L 49.5 126.1" class="stroke-fine"/>
+      <path d="M 222.3 123.8 L 213.2 116.0 L 206.5 126.1" class="stroke-fine"/>
+      <path d="M 40.8 91.8 L 52.1 87.6 L 54.9 99.3" class="stroke-fine"/>
+      <path d="M 215.2 91.8 L 203.9 87.6 L 201.1 99.3" class="stroke-fine"/>
+    </g>
+    <g id="ex-back-corner-brackets" data-label="Corner Brackets" data-tags="Universal / Scholarly" style="display:none">
+      <path d="M 64 88 L 64 64 L 88 64" class="stroke-detail"/>
+      <path d="M 168 64 L 192 64 L 192 88" class="stroke-detail"/>
+      <path d="M 192 168 L 192 192 L 168 192" class="stroke-detail"/>
+      <path d="M 88 192 L 64 192 L 64 168" class="stroke-detail"/>
+    </g>
+    <g id="ex-back-double-border-frame" data-label="Double Border Frame" data-tags="Universal / Editorial" style="display:none">
+      <rect x="52" y="52" width="152" height="152" rx="14" class="stroke-fine"/>
+      <rect x="60" y="60" width="136" height="136" rx="10" class="stroke-fine"/>
+    </g>
+    <g id="ex-back-arch-halo" data-label="Arch Halo" data-tags="Abrahamic / Scholarly" style="display:none">
+      <path d="M 58 134 A 70 70 0 0 1 198 134" class="stroke-detail"/>
+      <path d="M 70 134 A 58 58 0 0 1 186 134" class="stroke-fine" stroke-dasharray="4 7"/>
+    </g>
+    <g id="ex-back-orbital-ring" data-label="Orbital Ring" data-tags="Universal / Scholarly" style="display:none">
+      <ellipse cx="128" cy="128" rx="92" ry="38" transform="rotate(-22 128 128)" class="stroke-fine"/>
+      <circle cx="212" cy="94" r="2.5" class="dot"/>
+    </g>
+  </g>
+  <!-- Foreground Icons (20 layers) -->
+  <g id="03-foreground-icons" data-category="Foreground Icons">
+    <g id="fg-open-book" data-label="Open Book" data-tags="Universal / Scholarly">
+      <path d="M 128 96 C 112 86 92 86 78 92 L 78 164 C 92 158 112 158 128 168" class="stroke-base"/>
+      <path d="M 128 96 C 144 86 164 86 178 92 L 178 164 C 164 158 144 158 128 168" class="stroke-base"/>
+      <line x1="128" y1="96" x2="128" y2="168" class="stroke-base"/>
+      <path d="M 90 108 C 100 104 112 105 118 109" class="stroke-fine"/>
+      <path d="M 90 122 C 100 118 112 119 118 123" class="stroke-fine"/>
+      <path d="M 138 109 C 144 105 156 104 166 108" class="stroke-fine"/>
+      <path d="M 138 123 C 144 119 156 118 166 122" class="stroke-fine"/>
+    </g>
+    <g id="fg-closed-book" data-label="Closed Book" data-tags="Universal / Scholarly" style="display:none">
+      <rect x="86" y="78" width="84" height="100" rx="8" class="stroke-base"/>
+      <line x1="104" y1="78" x2="104" y2="178" class="stroke-base"/>
+      <line x1="116" y1="104" x2="156" y2="104" class="stroke-fine"/>
+      <line x1="116" y1="118" x2="148" y2="118" class="stroke-fine"/>
+      <path d="M 138 178 L 138 162 L 146 168 L 154 162 L 154 178" class="stroke-fine"/>
+    </g>
+    <g id="fg-book-stack" data-label="Book Stack" data-tags="Universal / Scholarly" style="display:none">
+      <rect x="78" y="82" width="100" height="24" rx="5" class="stroke-base"/>
+      <line x1="94" y1="82" x2="94" y2="106" class="stroke-fine"/>
+      <rect x="84" y="114" width="94" height="24" rx="5" class="stroke-base"/>
+      <line x1="100" y1="114" x2="100" y2="138" class="stroke-fine"/>
+      <rect x="76" y="146" width="102" height="26" rx="5" class="stroke-base"/>
+      <line x1="94" y1="146" x2="94" y2="172" class="stroke-fine"/>
+    </g>
+    <g id="fg-torah-scroll" data-label="Torah Scroll" data-tags="Jewish / Abrahamic" style="display:none">
+      <rect x="80" y="78" width="14" height="100" rx="7" class="stroke-base"/>
+      <rect x="162" y="78" width="14" height="100" rx="7" class="stroke-base"/>
+      <line x1="94" y1="90" x2="162" y2="90" class="stroke-base"/>
+      <line x1="94" y1="166" x2="162" y2="166" class="stroke-base"/>
+      <line x1="106" y1="108" x2="150" y2="108" class="stroke-fine"/>
+      <line x1="106" y1="122" x2="150" y2="122" class="stroke-fine"/>
+      <line x1="106" y1="136" x2="150" y2="136" class="stroke-fine"/>
+      <line x1="106" y1="150" x2="140" y2="150" class="stroke-fine"/>
+    </g>
+    <g id="fg-vertical-scroll" data-label="Vertical Scroll" data-tags="Universal / Abrahamic" style="display:none">
+      <path d="M 92 88 C 92 78 106 78 106 88 L 106 168 C 106 178 92 178 92 168 Z" class="stroke-base"/>
+      <path d="M 106 82 L 158 82 C 166 82 166 96 158 96 L 106 96" class="stroke-base"/>
+      <path d="M 158 96 L 158 164 C 158 174 148 176 106 176" class="stroke-base"/>
+      <line x1="116" y1="112" x2="148" y2="112" class="stroke-fine"/>
+      <line x1="116" y1="126" x2="148" y2="126" class="stroke-fine"/>
+      <line x1="116" y1="140" x2="148" y2="140" class="stroke-fine"/>
+      <line x1="116" y1="154" x2="138" y2="154" class="stroke-fine"/>
+    </g>
+    <g id="fg-quill-feather" data-label="Quill Feather" data-tags="Universal / Scholarly" style="display:none">
+      <path d="M 88 172 L 108 152 C 118 110 144 84 172 80 C 168 110 148 138 112 152 Z" class="stroke-base"/>
+      <path d="M 84 176 L 160 92" class="stroke-base"/>
+      <line x1="124" y1="122" x2="140" y2="122" class="stroke-fine"/>
+      <line x1="136" y1="108" x2="152" y2="108" class="stroke-fine"/>
+    </g>
+    <g id="fg-fountain-pen" data-label="Fountain Pen" data-tags="Universal / Scholarly" style="display:none">
+      <path d="M 128 78 L 154 128 L 142 164 L 114 164 L 102 128 Z" class="stroke-base"/>
+      <line x1="128" y1="78" x2="128" y2="124" class="stroke-base"/>
+      <circle cx="128" cy="130" r="5" class="stroke-base"/>
+      <rect x="108" y="164" width="40" height="12" rx="4" class="stroke-base"/>
+    </g>
+    <g id="fg-stone-tablets" data-label="Stone Tablets" data-tags="Jewish / Christian / LDS" style="display:none">
+      <path d="M 82 170 L 82 106 A 21 21 0 0 1 124 106 L 124 170 Z" class="stroke-base"/>
+      <path d="M 132 170 L 132 106 A 21 21 0 0 1 174 106 L 174 170 Z" class="stroke-base"/>
+      <line x1="93" y1="114" x2="113" y2="114" class="stroke-fine"/>
+      <line x1="93" y1="128" x2="113" y2="128" class="stroke-fine"/>
+      <line x1="93" y1="142" x2="113" y2="142" class="stroke-fine"/>
+      <line x1="143" y1="114" x2="163" y2="114" class="stroke-fine"/>
+      <line x1="143" y1="128" x2="163" y2="128" class="stroke-fine"/>
+      <line x1="143" y1="142" x2="163" y2="142" class="stroke-fine"/>
+    </g>
+    <g id="fg-magnifying-glass" data-label="Magnifying Glass" data-tags="Universal / Scholarly" style="display:none">
+      <circle cx="118" cy="118" r="34" class="stroke-base"/>
+      <line x1="143" y1="143" x2="174" y2="174" class="stroke-base"/>
+      <path d="M 102 108 A 20 20 0 0 1 118 98" class="stroke-fine"/>
+    </g>
+    <g id="fg-compass" data-label="Compass" data-tags="Universal / Scholarly" style="display:none">
+      <circle cx="128" cy="128" r="46" class="stroke-base"/>
+      <polygon points="128,96 138,128 128,160 118,128" class="stroke-base"/>
+      <circle cx="128" cy="128" r="2.5" class="dot"/>
+    </g>
+    <g id="fg-lantern-lamp" data-label="Lantern Lamp" data-tags="Abrahamic / Universal" style="display:none">
+      <path d="M 112 86 C 112 76 144 76 144 86" class="stroke-base"/>
+      <line x1="104" y1="90" x2="152" y2="90" class="stroke-base"/>
+      <path d="M 106 90 L 98 134 C 98 148 110 158 128 158 C 146 158 158 148 158 134 L 150 90" class="stroke-base"/>
+      <path d="M 128 114 C 136 126 136 138 128 140 C 120 138 120 126 128 114 Z" class="stroke-fine"/>
+      <line x1="108" y1="170" x2="148" y2="170" class="stroke-base"/>
+      <line x1="128" y1="158" x2="128" y2="170" class="stroke-base"/>
+    </g>
+    <g id="fg-bookmark-ribbon" data-label="Bookmark Ribbon" data-tags="Universal / Scholarly" style="display:none">
+      <path d="M 98 80 L 158 80 L 158 176 L 128 154 L 98 176 Z" class="stroke-base"/>
+      <line x1="112" y1="100" x2="144" y2="100" class="stroke-fine"/>
+    </g>
+    <g id="fg-lectern" data-label="Lectern" data-tags="Universal / Scholarly" style="display:none">
+      <path d="M 92 92 L 164 92 L 156 120 L 100 120 Z" class="stroke-base"/>
+      <line x1="128" y1="120" x2="128" y2="170" class="stroke-base"/>
+      <line x1="104" y1="170" x2="152" y2="170" class="stroke-base"/>
+      <line x1="108" y1="106" x2="148" y2="106" class="stroke-fine"/>
+    </g>
+    <g id="fg-translation-arrows" data-label="Translation Arrows" data-tags="Universal / Translation" style="display:none">
+      <path d="M 86 108 L 168 108" class="stroke-base"/>
+      <path d="M 152 92 L 168 108 L 152 124" class="stroke-base"/>
+      <path d="M 170 148 L 88 148" class="stroke-base"/>
+      <path d="M 104 132 L 88 148 L 104 164" class="stroke-base"/>
+    </g>
+    <g id="fg-globe-meridians" data-label="Globe Meridians" data-tags="Universal / Translation" style="display:none">
+      <circle cx="128" cy="128" r="46" class="stroke-base"/>
+      <ellipse cx="128" cy="128" rx="22" ry="46" class="stroke-fine"/>
+      <line x1="82" y1="128" x2="174" y2="128" class="stroke-fine"/>
+      <path d="M 90 104 Q 128 114 166 104" class="stroke-fine"/>
+      <path d="M 90 152 Q 128 142 166 152" class="stroke-fine"/>
+    </g>
+    <g id="fg-speech-commentary-bubble" data-label="Speech / Commentary Bubble" data-tags="Universal / Commentary" style="display:none">
+      <path d="M 82 88 L 174 88 C 180 88 182 94 182 100 L 182 146 C 182 152 180 158 174 158 L 122 158 L 96 176 L 102 158 L 82 158 C 76 158 74 152 74 146 L 74 100 C 74 94 76 88 82 88 Z" class="stroke-base"/>
+      <line x1="94" y1="112" x2="162" y2="112" class="stroke-fine"/>
+      <line x1="94" y1="130" x2="146" y2="130" class="stroke-fine"/>
+    </g>
+    <g id="fg-audio-waveform" data-label="Audio Waveform" data-tags="Universal / Audio" style="display:none">
+      <line x1="84" y1="120" x2="84" y2="136" class="stroke-base"/>
+      <line x1="100" y1="104" x2="100" y2="152" class="stroke-base"/>
+      <line x1="116" y1="90" x2="116" y2="166" class="stroke-base"/>
+      <line x1="132" y1="108" x2="132" y2="148" class="stroke-base"/>
+      <line x1="148" y1="86" x2="148" y2="170" class="stroke-base"/>
+      <line x1="164" y1="106" x2="164" y2="150" class="stroke-base"/>
+      <line x1="176" y1="120" x2="176" y2="136" class="stroke-base"/>
+    </g>
+    <g id="fg-timeline-nodes" data-label="Timeline Nodes" data-tags="Universal / Historical" style="display:none">
+      <line x1="104" y1="84" x2="104" y2="172" class="stroke-base"/>
+      <circle cx="104" cy="96" r="7" class="stroke-base"/>
+      <line x1="120" y1="96" x2="172" y2="96" class="stroke-base"/>
+      <circle cx="104" cy="128" r="7" class="stroke-base"/>
+      <line x1="120" y1="128" x2="160" y2="128" class="stroke-base"/>
+      <circle cx="104" cy="160" r="7" class="stroke-base"/>
+      <line x1="120" y1="160" x2="172" y2="160" class="stroke-base"/>
+    </g>
+    <g id="fg-lexicon-card" data-label="Lexicon Card" data-tags="Universal / Lexicon" style="display:none">
+      <path d="M 80 96 L 116 96 L 124 106 L 176 106 L 176 168 L 80 168 Z" class="stroke-base"/>
+      <line x1="96" y1="126" x2="160" y2="126" class="stroke-fine"/>
+      <line x1="96" y1="142" x2="146" y2="142" class="stroke-fine"/>
+    </g>
+    <g id="fg-library-columns" data-label="Library Columns" data-tags="Universal / Academic" style="display:none">
+      <path d="M 80 108 L 128 80 L 176 108 Z" class="stroke-base"/>
+      <line x1="92" y1="118" x2="92" y2="158" class="stroke-base"/>
+      <line x1="128" y1="118" x2="128" y2="158" class="stroke-base"/>
+      <line x1="164" y1="118" x2="164" y2="158" class="stroke-base"/>
+      <line x1="78" y1="168" x2="178" y2="168" class="stroke-base"/>
+    </g>
+  </g>
+  <!-- Symbols (Abrahamic & Universal) (23 layers) -->
+  <g id="04-symbols" data-category="Symbols (Abrahamic &amp; Universal)">
+    <g id="sym-latin-cross" data-label="Latin Cross" data-tags="Christian / Catholic" style="display:none">
+      <line x1="128" y1="80" x2="128" y2="176" class="stroke-base"/>
+      <line x1="96" y1="112" x2="160" y2="112" class="stroke-base"/>
+    </g>
+    <g id="sym-orthodox-cross" data-label="Orthodox Cross" data-tags="Christian / Orthodox" style="display:none">
+      <line x1="128" y1="80" x2="128" y2="176" class="stroke-base"/>
+      <line x1="112" y1="96" x2="144" y2="96" class="stroke-base"/>
+      <line x1="94" y1="118" x2="162" y2="118" class="stroke-base"/>
+      <line x1="108" y1="158" x2="148" y2="146" class="stroke-base"/>
+    </g>
+    <g id="sym-celtic-cross" data-label="Celtic Cross" data-tags="Christian / Catholic" style="display:none">
+      <circle cx="128" cy="114" r="24" class="stroke-base"/>
+      <line x1="128" y1="78" x2="128" y2="176" class="stroke-base"/>
+      <line x1="92" y1="114" x2="164" y2="114" class="stroke-base"/>
+    </g>
+    <g id="sym-chi-rho" data-label="Chi-Rho (☧)" data-tags="Christian / Catholic / Early Church" style="display:none">
+      <line x1="128" y1="82" x2="128" y2="176" class="stroke-base"/>
+      <path d="M 128 84 C 154 84 154 114 128 114" class="stroke-base"/>
+      <line x1="98" y1="106" x2="158" y2="162" class="stroke-base"/>
+      <line x1="158" y1="106" x2="98" y2="162" class="stroke-base"/>
+    </g>
+    <g id="sym-ichthys" data-label="Ichthys" data-tags="Christian / Early Church" style="display:none">
+      <path d="M 74 128 C 98 92 142 88 182 154" class="stroke-base"/>
+      <path d="M 74 128 C 98 164 142 168 182 102" class="stroke-base"/>
+    </g>
+    <g id="sym-alpha-omega" data-label="Alpha &amp; Omega (ΑΩ)" data-tags="Christian / Greek" style="display:none">
+      <path d="M 90 158 L 106 102 L 122 158" class="stroke-base"/>
+      <line x1="96" y1="140" x2="116" y2="140" class="stroke-base"/>
+      <path d="M 134 156 L 148 156 C 138 140 138 106 154 106 C 170 106 170 140 160 156 L 174 156" class="stroke-base"/>
+    </g>
+    <g id="sym-star-of-david" data-label="Star of David (Magen David)" data-tags="Jewish / Abrahamic" style="display:none">
+      <path d="M 128.0 80.0 L 169.6 152.0 L 86.4 152.0 Z" class="stroke-base"/>
+      <path d="M 128.0 176.0 L 86.4 104.0 L 169.6 104.0 Z" class="stroke-base"/>
+    </g>
+    <g id="sym-menorah-7" data-label="Menorah (7-Branch)" data-tags="Jewish / Abrahamic" style="display:none">
+      <line x1="128" y1="90" x2="128" y2="168" class="stroke-base"/>
+      <path d="M 112 94 A 16 20 0 0 0 128 114 A 16 20 0 0 0 144 94" class="stroke-base"/>
+      <path d="M 96 94 A 32 36 0 0 0 128 130 A 32 36 0 0 0 160 94" class="stroke-base"/>
+      <path d="M 80 94 A 48 52 0 0 0 128 146 A 48 52 0 0 0 176 94" class="stroke-base"/>
+      <path d="M 110 168 L 146 168" class="stroke-base"/>
+      <path d="M 118 168 L 122 158 L 134 158 L 138 168" class="stroke-base"/>
+      <circle cx="80" cy="86" r="2.2" class="dot"/>
+      <circle cx="96" cy="86" r="2.2" class="dot"/>
+      <circle cx="112" cy="86" r="2.2" class="dot"/>
+      <circle cx="128" cy="83" r="2.2" class="dot"/>
+      <circle cx="144" cy="86" r="2.2" class="dot"/>
+      <circle cx="160" cy="86" r="2.2" class="dot"/>
+      <circle cx="176" cy="86" r="2.2" class="dot"/>
+    </g>
+    <g id="sym-chai-emblem" data-label="Chai-Inspired Emblem (חי)" data-tags="Jewish" style="display:none">
+      <path d="M 130 104 L 168 104 L 168 156" class="stroke-base"/>
+      <path d="M 136 104 L 136 156" class="stroke-base"/>
+      <path d="M 90 106 C 102 106 104 122 96 134" class="stroke-base"/>
+    </g>
+    <g id="sym-crescent-and-star" data-label="Crescent &amp; Star" data-tags="Muslim / Abrahamic" style="display:none">
+      <path d="M 148 92 A 40 40 0 1 0 148 164 A 31 31 0 1 1 148 92 Z" class="stroke-base"/>
+      <path d="M 156.0 114.0 L 159.5 123.1 L 169.3 123.7 L 161.7 129.9 L 164.2 139.3 L 156.0 134.0 L 147.8 139.3 L 150.3 129.9 L 142.7 123.7 L 152.5 123.1 Z" class="stroke-fine"/>
+    </g>
+    <g id="sym-rub-el-hizb-8-star" data-label="Rub el Hizb (8-Point Star)" data-tags="Muslim / Islamic Art" style="display:none">
+      <rect x="94" y="94" width="68" height="68" class="stroke-base"/>
+      <rect x="94" y="94" width="68" height="68" transform="rotate(45 128 128)" class="stroke-base"/>
+      <circle cx="128" cy="128" r="2.5" class="dot"/>
+    </g>
+    <g id="sym-mihrab-lantern-motif" data-label="Mihrab Lantern Motif" data-tags="Muslim / Abrahamic" style="display:none">
+      <path d="M 92 170 L 92 126 C 92 100 110 86 128 80 C 146 86 164 100 164 126 L 164 170" class="stroke-base"/>
+      <line x1="128" y1="82" x2="128" y2="112" class="stroke-fine"/>
+      <path d="M 116 120 C 116 112 140 112 140 120 L 136 144 C 136 150 120 150 120 144 Z" class="stroke-base"/>
+    </g>
+    <g id="sym-lds-temple-spire" data-label="LDS Temple Spire" data-tags="LDS" style="display:none">
+      <path d="M 86 168 L 170 168" class="stroke-base"/>
+      <path d="M 96 168 L 96 126 L 104 104 L 112 126 L 112 168" class="stroke-base"/>
+      <path d="M 116 168 L 116 114 L 128 82 L 140 114 L 140 168" class="stroke-base"/>
+      <path d="M 144 168 L 144 126 L 152 104 L 160 126 L 160 168" class="stroke-base"/>
+      <circle cx="128" cy="78" r="2" class="dot"/>
+    </g>
+    <g id="sym-lds-beehive" data-label="LDS Beehive" data-tags="LDS / Pioneer Heritage" style="display:none">
+      <path d="M 92 168 L 164 168" class="stroke-base"/>
+      <path d="M 100 168 C 94 150 96 122 108 102 C 116 88 140 88 148 102 C 160 122 162 150 156 168" class="stroke-base"/>
+      <line x1="99" y1="146" x2="157" y2="146" class="stroke-fine"/>
+      <line x1="103" y1="126" x2="153" y2="126" class="stroke-fine"/>
+      <line x1="112" y1="108" x2="144" y2="108" class="stroke-fine"/>
+      <path d="M 122 168 L 122 156 A 6 6 0 0 1 134 156 L 134 168" class="stroke-base"/>
+    </g>
+    <g id="sym-angel-trumpet" data-label="Angel Trumpet Silhouette" data-tags="LDS / Christian / Abrahamic" style="display:none">
+      <path d="M 84 136 L 148 112 L 166 94 L 172 136 L 148 124 L 88 148 Z" class="stroke-base"/>
+      <line x1="148" y1="112" x2="148" y2="124" class="stroke-fine"/>
+    </g>
+    <g id="sym-dove" data-label="Dove" data-tags="Universal / Abrahamic" style="display:none">
+      <path d="M 84 146 C 102 146 116 142 128 134 C 142 124 156 122 172 126 C 160 138 148 156 120 158 C 102 160 92 154 84 146 Z" class="stroke-base"/>
+      <path d="M 116 136 C 110 112 96 96 86 92 C 108 92 126 104 134 128" class="stroke-base"/>
+      <path d="M 132 126 C 138 106 150 96 164 96 C 154 108 148 118 144 126" class="stroke-fine"/>
+    </g>
+    <g id="sym-olive-branch" data-label="Olive Branch" data-tags="Universal / Abrahamic" style="display:none">
+      <path d="M 88 168 C 112 146 142 118 168 88" class="stroke-base"/>
+      <path d="M 114 144 C 100 136 98 122 110 118 C 122 126 122 138 114 144 Z" class="stroke-fine"/>
+      <path d="M 134 124 C 122 114 122 100 134 96 C 144 104 144 118 134 124 Z" class="stroke-fine"/>
+      <path d="M 122 142 C 136 152 150 150 152 138 C 142 130 130 132 122 142 Z" class="stroke-fine"/>
+      <path d="M 142 120 C 156 128 168 124 168 114 C 158 108 148 110 142 120 Z" class="stroke-fine"/>
+    </g>
+    <g id="sym-eternal-flame" data-label="Eternal Flame" data-tags="Abrahamic / Universal" style="display:none">
+      <path d="M 128 84 C 148 110 156 130 148 146 C 142 160 114 160 108 146 C 100 130 108 110 128 84 Z" class="stroke-base"/>
+      <path d="M 128 116 C 136 128 138 138 134 146 C 130 152 126 152 122 146 C 118 138 120 128 128 116 Z" class="stroke-fine"/>
+      <line x1="104" y1="168" x2="152" y2="168" class="stroke-base"/>
+    </g>
+    <g id="sym-scales-of-justice" data-label="Scales of Justice" data-tags="Universal / Abrahamic" style="display:none">
+      <line x1="128" y1="86" x2="128" y2="168" class="stroke-base"/>
+      <line x1="108" y1="168" x2="148" y2="168" class="stroke-base"/>
+      <line x1="88" y1="104" x2="168" y2="104" class="stroke-base"/>
+      <path d="M 88 104 L 78 134 L 98 134 Z" class="stroke-fine"/>
+      <path d="M 168 104 L 158 134 L 178 134 Z" class="stroke-fine"/>
+      <path d="M 76 134 A 12 10 0 0 0 100 134" class="stroke-base"/>
+      <path d="M 156 134 A 12 10 0 0 0 180 134" class="stroke-base"/>
+    </g>
+    <g id="sym-tree-of-life" data-label="Tree of Life" data-tags="Abrahamic / Universal" style="display:none">
+      <line x1="128" y1="170" x2="128" y2="102" class="stroke-base"/>
+      <path d="M 128 148 L 104 128" class="stroke-base"/>
+      <path d="M 128 148 L 152 128" class="stroke-base"/>
+      <path d="M 128 130 L 108 112" class="stroke-fine"/>
+      <path d="M 128 130 L 148 112" class="stroke-fine"/>
+      <circle cx="128" cy="112" r="32" class="stroke-base"/>
+      <line x1="104" y1="170" x2="152" y2="170" class="stroke-base"/>
+    </g>
+    <g id="sym-rising-sun" data-label="Rising Sun" data-tags="Universal / Abrahamic" style="display:none">
+      <line x1="78" y1="146" x2="178" y2="146" class="stroke-base"/>
+      <path d="M 96 146 A 32 32 0 0 1 160 146" class="stroke-base"/>
+      <line x1="128" y1="102" x2="128" y2="86" class="stroke-base"/>
+      <line x1="94" y1="114" x2="84" y2="104" class="stroke-base"/>
+      <line x1="162" y1="114" x2="172" y2="104" class="stroke-base"/>
+      <line x1="98" y1="162" x2="158" y2="162" class="stroke-fine"/>
+    </g>
+    <g id="sym-compass-star" data-label="Compass Star (8-Point)" data-tags="Universal / Abrahamic" style="display:none">
+      <path d="M 128.0 80.0 L 138.6 117.4 L 176.0 128.0 L 138.6 138.6 L 128.0 176.0 L 117.4 138.6 L 80.0 128.0 L 117.4 117.4 Z" class="stroke-base"/>
+      <path d="M 152.0 104.0 L 138.0 128.0 L 152.0 152.0 L 128.0 138.0 L 104.0 152.0 L 118.0 128.0 L 104.0 104.0 L 128.0 118.0 Z" class="stroke-fine"/>
+      <circle cx="128" cy="128" r="2.2" class="dot"/>
+    </g>
+    <g id="sym-open-hands" data-label="Open Hands" data-tags="Universal / Abrahamic" style="display:none">
+      <path d="M 122 156 C 102 156 84 142 82 118 L 82 96" class="stroke-base"/>
+      <path d="M 94 128 L 94 94" class="stroke-fine"/>
+      <path d="M 106 136 L 106 102" class="stroke-fine"/>
+      <path d="M 134 156 C 154 156 172 142 174 118 L 174 96" class="stroke-base"/>
+      <path d="M 162 128 L 162 94" class="stroke-fine"/>
+      <path d="M 150 136 L 150 102" class="stroke-fine"/>
+    </g>
+  </g>
+  <!-- Letters & Monograms (Vector Paths) (30 layers) -->
+  <g id="05-letters" data-category="Letters &amp; Monograms (Vector Paths)">
+    <g id="ltr-dx-monogram" data-label="DX Monogram" data-tags="DrashX / Universal" style="display:none">
+      <path d="M 86 96 L 106 96 C 122 96 126 112 126 128 C 126 144 122 160 106 160 L 86 160 Z" class="stroke-base"/>
+      <line x1="138" y1="96" x2="170" y2="160" class="stroke-base"/>
+      <line x1="170" y1="96" x2="138" y2="160" class="stroke-base"/>
+    </g>
+    <g id="ltr-latin-a" data-label="Latin A" data-tags="Latin / Universal" style="display:none">
+      <path d="M 98 164 L 128 92 L 158 164" class="stroke-base"/>
+      <line x1="109" y1="140" x2="147" y2="140" class="stroke-base"/>
+    </g>
+    <g id="ltr-latin-b" data-label="Latin B" data-tags="Latin / Universal" style="display:none">
+      <path d="M 104 92 L 134 92 C 150 92 152 124 134 126 L 104 126 M 104 126 L 138 126 C 154 126 156 164 138 164 L 104 164 Z" class="stroke-base"/>
+    </g>
+    <g id="ltr-latin-c" data-label="Latin C" data-tags="Latin / Universal" style="display:none">
+      <path d="M 156 106 A 36 36 0 1 0 156 150" class="stroke-base"/>
+    </g>
+    <g id="ltr-latin-d" data-label="Latin D" data-tags="Latin / Universal" style="display:none">
+      <path d="M 102 92 L 126 92 C 154 92 158 112 158 128 C 158 144 154 164 126 164 L 102 164 Z" class="stroke-base"/>
+    </g>
+    <g id="ltr-latin-g" data-label="Latin G" data-tags="Latin / Universal" style="display:none">
+      <path d="M 156 106 A 36 36 0 1 0 158 134 L 134 134" class="stroke-base"/>
+    </g>
+    <g id="ltr-latin-h" data-label="Latin H" data-tags="Latin / Universal" style="display:none">
+      <line x1="102" y1="92" x2="102" y2="164" class="stroke-base"/>
+      <line x1="154" y1="92" x2="154" y2="164" class="stroke-base"/>
+      <line x1="102" y1="128" x2="154" y2="128" class="stroke-base"/>
+    </g>
+    <g id="ltr-latin-j" data-label="Latin J" data-tags="Latin / Universal" style="display:none">
+      <path d="M 144 92 L 144 142 C 144 160 128 166 116 162 C 106 158 102 150 102 142" class="stroke-base"/>
+    </g>
+    <g id="ltr-latin-k" data-label="Latin K" data-tags="Latin / Universal" style="display:none">
+      <line x1="104" y1="92" x2="104" y2="164" class="stroke-base"/>
+      <path d="M 152 92 L 104 132 L 154 164" class="stroke-base"/>
+    </g>
+    <g id="ltr-latin-l" data-label="Latin L" data-tags="Latin / Universal" style="display:none">
+      <path d="M 106 92 L 106 164 L 152 164" class="stroke-base"/>
+    </g>
+    <g id="ltr-latin-m" data-label="Latin M" data-tags="Latin / Universal" style="display:none">
+      <path d="M 94 164 L 94 92 L 128 138 L 162 92 L 162 164" class="stroke-base"/>
+    </g>
+    <g id="ltr-latin-n" data-label="Latin N" data-tags="Latin / Universal" style="display:none">
+      <path d="M 102 164 L 102 92 L 154 164 L 154 92" class="stroke-base"/>
+    </g>
+    <g id="ltr-latin-o" data-label="Latin O" data-tags="Latin / Universal" style="display:none">
+      <circle cx="128" cy="128" r="36" class="stroke-base"/>
+    </g>
+    <g id="ltr-latin-p" data-label="Latin P" data-tags="Latin / Universal" style="display:none">
+      <path d="M 104 164 L 104 92 L 136 92 C 154 92 154 128 136 128 L 104 128" class="stroke-base"/>
+    </g>
+    <g id="ltr-latin-r" data-label="Latin R" data-tags="Latin / Universal" style="display:none">
+      <path d="M 104 164 L 104 92 L 136 92 C 154 92 154 128 136 128 L 104 128 M 130 128 L 154 164" class="stroke-base"/>
+    </g>
+    <g id="ltr-latin-s" data-label="Latin S" data-tags="Latin / Universal" style="display:none">
+      <path d="M 152 104 C 148 92 106 90 104 110 C 102 128 154 126 152 146 C 150 166 108 166 102 152" class="stroke-base"/>
+    </g>
+    <g id="ltr-latin-t" data-label="Latin T" data-tags="Latin / Universal" style="display:none">
+      <line x1="94" y1="92" x2="162" y2="92" class="stroke-base"/>
+      <line x1="128" y1="92" x2="128" y2="164" class="stroke-base"/>
+    </g>
+    <g id="ltr-latin-x" data-label="Latin X" data-tags="Latin / Universal" style="display:none">
+      <line x1="100" y1="92" x2="156" y2="164" class="stroke-base"/>
+      <line x1="156" y1="92" x2="100" y2="164" class="stroke-base"/>
+    </g>
+    <g id="ltr-greek-alpha" data-label="Greek α (Alpha)" data-tags="Greek / Scholarly / Christian" style="display:none">
+      <path d="M 154 102 C 146 130 132 156 112 156 C 98 156 92 142 96 124 C 100 106 116 98 130 106 C 142 114 148 148 158 156" class="stroke-base"/>
+    </g>
+    <g id="ltr-greek-omega" data-label="Greek Ω (Omega)" data-tags="Greek / Scholarly / Christian" style="display:none">
+      <path d="M 94 162 L 116 162 C 98 144 96 92 128 92 C 160 92 158 144 140 162 L 162 162" class="stroke-base"/>
+    </g>
+    <g id="ltr-greek-delta" data-label="Greek Δ (Delta)" data-tags="Greek / Scholarly" style="display:none">
+      <path d="M 94 160 L 128 92 L 162 160 Z" class="stroke-base"/>
+    </g>
+    <g id="ltr-greek-lambda" data-label="Greek Λ (Lambda)" data-tags="Greek / Scholarly" style="display:none">
+      <path d="M 96 162 L 128 92 L 160 162" class="stroke-base"/>
+    </g>
+    <g id="ltr-greek-sigma" data-label="Greek Σ (Sigma)" data-tags="Greek / Scholarly" style="display:none">
+      <path d="M 156 92 L 98 92 L 130 128 L 98 164 L 156 164" class="stroke-base"/>
+    </g>
+    <g id="ltr-hebrew-aleph" data-label="Hebrew א (Aleph)" data-tags="Hebrew / Jewish / Abrahamic" style="display:none">
+      <line x1="98" y1="96" x2="158" y2="160" class="stroke-base"/>
+      <path d="M 154 96 L 134 118" class="stroke-base"/>
+      <path d="M 122 138 L 102 160" class="stroke-base"/>
+    </g>
+    <g id="ltr-hebrew-bet" data-label="Hebrew ב (Bet)" data-tags="Hebrew / Jewish / Abrahamic" style="display:none">
+      <path d="M 98 96 L 148 96 C 154 96 156 102 156 108 L 156 160 M 94 160 L 164 160" class="stroke-base"/>
+    </g>
+    <g id="ltr-hebrew-shin" data-label="Hebrew ש (Shin)" data-tags="Hebrew / Jewish / Abrahamic" style="display:none">
+      <path d="M 96 96 L 96 140 C 96 156 112 162 128 162 C 144 162 160 156 160 140 L 160 96" class="stroke-base"/>
+      <path d="M 128 96 L 128 160" class="stroke-base"/>
+    </g>
+    <g id="ltr-hebrew-tav" data-label="Hebrew ת (Tav)" data-tags="Hebrew / Jewish / Abrahamic" style="display:none">
+      <path d="M 102 96 L 154 96 C 160 96 162 102 162 108 L 162 160" class="stroke-base"/>
+      <path d="M 108 96 L 108 148 C 108 156 102 160 92 160" class="stroke-base"/>
+    </g>
+    <g id="ltr-arabic-nun" data-label="Arabic ن (Nun)" data-tags="Arabic / Muslim / Abrahamic" style="display:none">
+      <path d="M 90 116 C 90 162 166 162 166 116" class="stroke-base"/>
+      <circle cx="128" cy="110" r="2.5" class="dot"/>
+    </g>
+    <g id="ltr-arabic-meem" data-label="Arabic م (Meem)" data-tags="Arabic / Muslim / Abrahamic" style="display:none">
+      <circle cx="136" cy="118" r="18" class="stroke-base"/>
+      <path d="M 118 118 L 100 118 C 94 118 92 124 92 132 L 92 162" class="stroke-base"/>
+    </g>
+    <g id="ltr-arabic-qaf" data-label="Arabic ق (Qaf)" data-tags="Arabic / Muslim / Abrahamic" style="display:none">
+      <circle cx="148" cy="112" r="12" class="stroke-base"/>
+      <path d="M 160 112 L 160 132 C 160 162 96 162 96 124" class="stroke-base"/>
+      <circle cx="141" cy="90" r="2.3" class="dot"/>
+      <circle cx="155" cy="90" r="2.3" class="dot"/>
+    </g>
+  </g>
+  <!-- Extras (Front Accents) (12 layers) -->
+  <g id="06-extras-front" data-category="Extras (Front Accents)">
+    <g id="ex-front-sparkle-4pt" data-label="4-Point Sparkle" data-tags="Universal / Accent" style="display:none">
+      <path d="M 186 58 L 190 70 L 202 74 L 190 78 L 186 90 L 182 78 L 170 74 L 182 70 Z" class="stroke-fine"/>
+    </g>
+    <g id="ex-front-corner-sparkles" data-label="Corner Sparkles" data-tags="Universal / Accent" style="display:none">
+      <path d="M 70 64 L 73 72 L 81 75 L 73 78 L 70 86 L 67 78 L 59 75 L 67 72 Z" class="stroke-fine"/>
+      <path d="M 186 172 L 189 180 L 197 183 L 189 186 L 186 194 L 183 186 L 175 183 L 183 180 Z" class="stroke-fine"/>
+    </g>
+    <g id="ex-front-top-star" data-label="Top Star" data-tags="Universal / Abrahamic" style="display:none">
+      <path d="M 128.0 48.0 L 130.9 56.0 L 139.4 56.3 L 132.8 61.5 L 135.1 69.7 L 128.0 65.0 L 120.9 69.7 L 123.2 61.5 L 116.6 56.3 L 125.1 56.0 Z" class="stroke-fine"/>
+    </g>
+    <g id="ex-front-ribbon-banner" data-label="Ribbon Banner" data-tags="Universal / Series" style="display:none">
+      <path d="M 80 186 L 176 186 L 168 197 L 176 208 L 80 208 L 88 197 Z" class="stroke-detail"/>
+    </g>
+    <g id="ex-front-verified-check-badge" data-label="Verified Check Badge" data-tags="Universal / Trust" style="display:none">
+      <circle cx="186" cy="186" r="18" class="stroke-detail"/>
+      <path d="M 178 186 L 184 192 L 195 180" class="stroke-detail"/>
+    </g>
+    <g id="ex-front-lock-badge" data-label="Lock Badge" data-tags="Universal / Private" style="display:none">
+      <rect x="174" y="182" width="24" height="18" rx="4" class="stroke-fine"/>
+      <path d="M 179 182 L 179 176 A 7 7 0 0 1 193 176 L 193 182" class="stroke-fine"/>
+    </g>
+    <g id="ex-front-key-accent" data-label="Key Accent" data-tags="Universal / Commentary" style="display:none">
+      <circle cx="110" cy="196" r="9" class="stroke-fine"/>
+      <line x1="119" y1="196" x2="154" y2="196" class="stroke-fine"/>
+      <line x1="142" y1="196" x2="142" y2="205" class="stroke-fine"/>
+      <line x1="152" y1="196" x2="152" y2="203" class="stroke-fine"/>
+    </g>
+    <g id="ex-front-horizontal-flourish" data-label="Horizontal Flourish" data-tags="Universal / Editorial" style="display:none">
+      <line x1="88" y1="192" x2="118" y2="192" class="stroke-fine"/>
+      <circle cx="128" cy="192" r="2.5" class="dot"/>
+      <line x1="138" y1="192" x2="168" y2="192" class="stroke-fine"/>
+    </g>
+    <g id="ex-front-quote-marks" data-label="Quote Marks" data-tags="Universal / Commentary" style="display:none">
+      <path d="M 76 74 C 72 78 72 84 76 88 M 86 74 C 82 78 82 84 86 88" class="stroke-fine"/>
+      <path d="M 170 74 C 174 78 174 84 170 88 M 180 74 C 184 78 184 84 180 88" class="stroke-fine"/>
+    </g>
+    <g id="ex-front-tiny-dot-crown" data-label="Tiny Dot Crown" data-tags="Universal / Accent" style="display:none">
+      <circle cx="114" cy="64" r="2.0" class="dot"/>
+      <circle cx="128" cy="58" r="2.5" class="dot"/>
+      <circle cx="142" cy="64" r="2.0" class="dot"/>
+    </g>
+    <g id="ex-front-bookmark-tag" data-label="Bookmark Tag" data-tags="Universal / Study" style="display:none">
+      <path d="M 164 46 L 182 46 L 182 74 L 173 66 L 164 74 Z" class="stroke-fine"/>
+    </g>
+    <g id="ex-front-magnifying-accent" data-label="Magnifying Accent" data-tags="Universal / Lexicon" style="display:none">
+      <circle cx="182" cy="182" r="12" class="stroke-fine"/>
+      <line x1="191" y1="191" x2="200" y2="200" class="stroke-detail"/>
+    </g>
+  </g>
+</svg>

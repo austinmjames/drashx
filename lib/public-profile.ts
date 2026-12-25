@@ -1,6 +1,6 @@
 import {decodePublicRelationshipCount,emptyProfileSectionVisibility,profileSectionVisibilityFields,readProfileSectionVisibility,type ProfileSectionVisibility} from "./profile-section-visibility";
 import {bookstoreLink} from "./profile-bookstore-link";
-import {parseAvatarSelection,type AvatarSelection} from "./avatar-selection";
+import {parseAvatar,type Avatar} from "./avatar";
 export const profileInterests = [
   ["history","History"], ["culture","Culture"],
   ["peshat","Peshat (plain meaning)"], ["drash","Drash (interpretation)"],
@@ -37,9 +37,7 @@ export type ProfileDraft = Partial<ProfileSectionVisibility> & {
   project_titles: string[];
   show_projects: boolean;
   image_data: string | null;
-  avatar_style?:AvatarSelection|null;
-  show_avatar_public?:boolean;
-  show_avatar_project?:boolean;
+  avatar_look?:Avatar|null;
   show_bio_project?:boolean;
   followers_count?:number|null;
   following_count?:number|null;
@@ -68,7 +66,7 @@ export function publicProfileHref(draft: Pick<ProfileDraft, "published" | "publi
 
 /** Only explicitly chosen public fields belong to a published response. */
 export function profilePreview(d:ProfileDraft) {
-  const style=parseAvatarSelection(d.avatar_style);
+  const style=parseAvatar(d.avatar_look);
   // Legacy rows lack the new switches. An independently present false Bio
   // choice remains effective even before the full section schema is present.
   const full=readProfileSectionVisibility(d);
@@ -78,7 +76,7 @@ export function profilePreview(d:ProfileDraft) {
   return {
     name:d.public_name,handle:d.handle,bio:allowed("show_bio_public")?d.bio:"",status:allowed("show_status_public")?d.status:"",
     image:photoVisible?d.image_data:null,photoVisible,
-    ...(d.show_avatar_public&&style?{avatar:style}:{}),
+    ...(style?{avatar:style}:{}),
     religion:d.show_religion?d.religion:"",denomination:d.show_denomination?d.denomination:"",
     interests:allowed("show_interests_public")?d.interests:[],primaryLanguage:allowed("show_primary_language_public")?d.primary_language:"",
     projects:d.show_projects?d.project_titles:[],
@@ -91,9 +89,9 @@ export function profilePreview(d:ProfileDraft) {
 }
 
 
-export type PublishedProfile = Pick<ProfileDraft, "public_name"|"handle"|"bio"|"status"|"image_data"|"author_url"|"bookstore_url"|"organization_name"|"organization_url"|"religion"|"denomination"|"project_titles"|"interests"|"primary_language"|"avatar_style"|"followers_count"|"following_count">;
+export type PublishedProfile = Pick<ProfileDraft, "public_name"|"handle"|"bio"|"status"|"image_data"|"author_url"|"bookstore_url"|"organization_name"|"organization_url"|"religion"|"denomination"|"project_titles"|"interests"|"primary_language"|"avatar_look"|"followers_count"|"following_count">;
 export function publishedPreview(page:PublishedProfile) {
-  return profilePreview({...emptyDraft,...Object.fromEntries(Object.keys(emptyProfileSectionVisibility()).map(key=>[key,true])),...page,show_bookstore_public:!!page.bookstore_url,show_avatar_public:!!page.avatar_style,show_religion:true,show_denomination:true,show_projects:true,show_followers_public:decodePublicRelationshipCount(page.followers_count)!==null,show_following_public:decodePublicRelationshipCount(page.following_count)!==null});
+  return profilePreview({...emptyDraft,...Object.fromEntries(Object.keys(emptyProfileSectionVisibility()).map(key=>[key,true])),...page,show_bookstore_public:!!page.bookstore_url,show_religion:true,show_denomination:true,show_projects:true,show_followers_public:decodePublicRelationshipCount(page.followers_count)!==null,show_following_public:decodePublicRelationshipCount(page.following_count)!==null});
 }
 
 

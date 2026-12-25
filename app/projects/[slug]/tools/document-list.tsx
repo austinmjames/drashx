@@ -165,7 +165,7 @@ export function DocumentList({ project, kind, initial }: { project: number; kind
     </ul>}
     {kind === "sources" && saved.body.length > 0 && <div className="flex min-w-0 flex-wrap items-center gap-2">
       <button type="button" className={actionButtonClass("tonal")} onClick={() => void copy(formatted.map(row => row.reference).join("\n"), "Bibliography copied.")}><Copy aria-hidden="true" className="size-4" />Copy bibliography</button>
-      <p className="text-sm text-fg-secondary">To print it, choose a bibliography in Export, under Contents and indexes.</p>
+      <p className="text-sm text-fg-secondary">To print it, turn on a bibliography in Export.</p>
     </div>}
   </section>;
 }

@@ -1,7 +1,7 @@
 "use client";
 import {semanticIcons, projectDestinationIcons} from "@/app/components/semantic-icons";
 import {ProfileAvatar} from "./profile-avatar";
-import type {AvatarSelection} from "@/lib/avatar-selection";
+import type {Avatar} from "@/lib/avatar";
 
 import { ChevronRight, Ellipsis, House, LockKeyhole, LogIn, X, type LucideIcon } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
@@ -20,7 +20,7 @@ const row="flex min-h-12 w-full min-w-0 items-center gap-3 rounded-xl px-3 py-2 
 
 /** A stable destination bar, with a single native sheet for secondary routes.
  * The signed-in bar always exposes all five destinations; a review badge is shown only for an authoritative queue. */
-export function MobileWorkspaceNavigation({primary,pathname,profileCurrent,settingsCurrent,ownerAvatar,guest=false}: {primary:ProjectNavigationGroup;pathname:string;profileCurrent:boolean;settingsCurrent:boolean;ownerAvatar?:AvatarSelection|null;guest?:boolean}) {
+export function MobileWorkspaceNavigation({primary,pathname,profileCurrent,settingsCurrent,ownerAvatar,guest=false}: {primary:ProjectNavigationGroup;pathname:string;profileCurrent:boolean;settingsCurrent:boolean;ownerAvatar?:Avatar|null;guest?:boolean}) {
   const [sheet,setSheet]=useState<"more"|null>(null);
   const dialog=useRef<HTMLDialogElement>(null);
   const trigger=useRef<HTMLButtonElement>(null);

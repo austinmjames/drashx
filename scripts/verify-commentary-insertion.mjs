@@ -974,7 +974,7 @@ try {
     }
     for (const path of ["/nothing-here-5am-fixture", "/people/no-public-profile-fixture"]) {
       await page.goto(base + path);
-      const heading = page.getByRole("heading", { level: 1, name: "We couldn’t find that page", exact: true });
+      const heading = page.getByRole("heading", { level: 1, name: "Page not found", exact: true });
       await heading.waitFor();
       assert.equal(await page.getByRole("main").getByRole("link", { name: "DrashX home", exact: true }).getAttribute("href"), "/");
       assert.equal(await page.getByRole("main").getByRole("link", { name: "Browse texts", exact: true }).getAttribute("href"), "/browse");
@@ -1016,7 +1016,7 @@ try {
       if (editorCleanupOnly) {
         assert.equal(await page.getByText("Writing goal", {exact:true}).count(), 0);
         await page.goto(route + "/introductions/new?scope=chapter");
-        await page.getByRole("heading", {name:"We couldn’t find that page",exact:true}).waitFor();
+        await page.getByRole("heading", {name:"Page not found",exact:true}).waitFor();
         assert.equal(await page.getByText("Writing goal", {exact:true}).count(), 0);
         await context.close();
         continue;

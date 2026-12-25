@@ -108,7 +108,7 @@ function WordReferences({ osis, position, project, naming = "neutral", numbering
 
   return (
     <div className="grid min-w-0 gap-2 pt-2 text-sm" aria-busy={loading}>
-      <p className="text-xs leading-relaxed text-fg-secondary">Matches from the Bible text indexed so far. Translation snippets use the bundled public edition.</p>
+      <p className="text-xs leading-relaxed text-fg-secondary">Matches from the Bible text indexed so far.</p>
       {page?.indexed && page.matches.length > 0 && (
         <>
           <div role="group" aria-label="Reference text" className="flex flex-wrap items-center justify-start gap-x-1">

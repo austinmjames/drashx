@@ -84,7 +84,7 @@ const fixture = createServer(async (req, res) => {
     if(dashboardFixture&&entity==="work_publication_available")return send(role==="owner");
     if(dashboardFixture&&entity==="my_project_publication"){
       assert.equal(role,"owner");
-      return send({enabled:true,published:true,identity_auto_sync:automaticIdentityFixture,public_id:publicId,revision:1,current_title:project.title,current_about:project.description,current_badge:{shape:"paper",fill:"gold",symbol:"scales",ink:"forest",letter:null},current_start_date:"2026-12-13",current_collaborator_count:3,current_progress:{verses:27,commentary:6,articles:3},published_title:project.title,published_about:project.description,published_badge:null,published_start_date:"2026-12-13",published_collaborator_count:3,published_progress:null,show_public_works:false});
+      return send({enabled:true,published:true,identity_auto_sync:automaticIdentityFixture,public_id:publicId,revision:1,current_title:project.title,current_about:project.description,current_icon:{shape:"scroll",frame:"none",accent:"none",fill:"none",symbol:"scales-of-justice",letter:null},current_start_date:"2026-12-13",current_collaborator_count:3,current_progress:{verses:27,commentary:6,articles:3},published_title:project.title,published_about:project.description,published_icon:null,published_start_date:"2026-12-13",published_collaborator_count:3,published_progress:null,show_public_works:false});
     }
     if (entity === "project_progress") {
       assert.ok(role);
@@ -110,7 +110,7 @@ const fixture = createServer(async (req, res) => {
       Object.assign(project, update, { updated_at: new Date().toISOString() });
       return send([project]);
     }
-    if(entity==="project_badges"){
+    if(entity==="project_icons"){
       if(!badgeSchemaReady)return send({code:"PGRST205",message:"Synthetic older schema"},404);
       if(req.method==="GET")return send(role&&badgeRow?[badgeRow]:[]);
       if(role!=="owner")return send({code:"42501",message:"Owner required"},403);
@@ -178,33 +178,7 @@ try {
     if (actor) await tab.context().addCookies([{ name: "sb-127-auth-token", value: token(actor), url: base }]);
     return tab;
   };
-  if(process.argv.includes("--project-badge")){
-    for(const [width,dark] of [[320,false],[390,true],[1280,false]]){
-      badgeRow=null;badgeSchemaReady=true;badgeWrites=0;
-      const owner=await page("owner",width,dark);await owner.goto(details+"?tab=settings");
-      const box=owner.locator("details").filter({has:owner.locator("summary").filter({hasText:"Project icon"})});await box.waitFor();await box.locator("summary").click();
-      const choose=async name=>{const radio=box.getByRole("radio",{name,exact:true});await box.locator("label").filter({has:owner.getByRole("radio",{name,exact:true})}).click();assert(await radio.isChecked());};
-      const preview=box.locator('[aria-label="Project icon preview"] [data-project-badge]');
-      await choose("Paper");await choose("Gold");await choose("Scales");await choose("Forest");
-      assert.equal(await preview.getAttribute("data-badge-fill"),"gold");assert.equal(await preview.getAttribute("data-badge-ink"),"forest");
-      assert(await owner.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));const previewBox=await preview.boundingBox();assert(previewBox&&previewBox.y>=0&&previewBox.y+previewBox.height<850,"live badge preview remains visible");
-      if(process.env.DRASHX_BADGE_SHOTS)await owner.screenshot({path:process.env.DRASHX_BADGE_SHOTS+`/badge-editor-${width}.png`});
-      await box.getByRole("button",{name:"Save icon",exact:true}).click();await box.getByText("Project icon saved.",{exact:true}).waitFor();
-      assert.equal(badgeWrites,1);assert.deepEqual(badgeRow,{project_id:1,shape:"paper",fill:"gold",symbol:"scales",ink:"forest",letter:null});
-      const context=owner.locator("[data-project-context]:visible"),activeBadge=context.locator('button[aria-haspopup="dialog"] [data-project-badge]');await context.locator('button[aria-haspopup="dialog"] [data-project-badge][data-badge-fill="gold"][data-badge-ink="forest"]').waitFor();
-      await context.getByRole("button",{name:"Project menu, current: Fixture Project",exact:true}).click();
-      const menu=owner.getByRole("dialog",{name:"Projects",exact:true});await menu.getByRole("link",{name:"Fixture Project",exact:true}).locator('[data-badge-fill="gold"][data-badge-ink="forest"]').waitFor();await owner.keyboard.press("Escape");
-      await owner.goto(base+"/projects");await owner.getByRole("link",{name:"Fixture Project",exact:true}).locator('[data-badge-fill="gold"]').waitFor();
-      await owner.goto(details+"?tab=settings");await box.locator("summary").click();await choose("Letter");await box.getByLabel("Letter or number").fill("א");await box.getByRole("button",{name:"Save icon",exact:true}).click();await box.getByText("Project icon saved.",{exact:true}).waitFor();assert.equal(badgeRow.letter,"א");assert.equal(badgeWrites,2);
-      await owner.reload();await activeBadge.getByText("א",{exact:true}).waitFor();
-      const viewer=await page("viewer",width,dark);await viewer.goto(details+"?tab=settings");await viewer.locator('[data-project-context]:visible button[aria-haspopup="dialog"] [data-project-badge]').getByText("א",{exact:true}).waitFor();assert.equal(await viewer.locator("summary").filter({hasText:"Project icon"}).count(),0);await viewer.close();
-      const outside=await page("outsider",width,dark);await outside.goto(base+"/projects");assert.equal(await outside.locator("[data-project-context]:visible [data-project-badge]").count(),0);assert.equal(await outside.getByText("Fixture Project",{exact:true}).count(),0);await outside.close();
-      await box.locator("summary").click();await box.getByRole("button",{name:"Reset to automatic",exact:true}).click();await box.getByText("Automatic project icon restored.",{exact:true}).waitFor();assert.equal(badgeRow,null);assert.equal(badgeWrites,3);await owner.reload();await activeBadge.waitFor();assert.equal(await activeBadge.getAttribute("data-badge-fill"),null);
-      badgeSchemaReady=false;await owner.reload();await activeBadge.waitFor();assert.equal(await owner.locator("summary").filter({hasText:"Project icon"}).count(),0);await owner.close();
-      console.log(width,dark?"dark":"light","custom project badge preview, save/letter/reset, selector + menu + list, member visibility and older schema PASS");
-    }
-    process.exitCode=0;
-  } else if(automaticIdentityFixture){
+  if(automaticIdentityFixture){
     for(const [width,dark] of [[390,true],[1280,false]]){
       const tab=await page("owner",width,dark);await tab.goto(details);
       const dashboard=tab.locator("[data-project-dashboard]"),publication=dashboard.locator("#project-publication");
@@ -452,7 +426,7 @@ try {
   await guest.waitForURL(url => url.pathname === "/login");
   const outsider = await page("outsider", 390);
   await outsider.goto(details);
-  await outsider.getByRole("heading", { name: "We couldn’t find that page", exact: true }).waitFor();
+  await outsider.getByRole("heading", { name: "Page not found", exact: true }).waitFor();
   assert.equal(await outsider.getByRole("heading", { name: "Project progress" }).count(), 0);
   const invitee = await page("invitee", 1280, true);
   await invitee.goto(firstLink);

@@ -1,10 +1,11 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-const source = readFileSync("app/projects/[slug]/project-badge-settings.tsx", "utf8");
-assert.match(source, /<IconAction action="save" label="Save icon" pending=\{activeMode === "save"\} disabled=\{\(pending&&activeMode!=="save"\) \|\| !custom/);
-assert.match(source, /accountSecondaryButtonClass\} disabled:cursor-wait disabled:opacity-45/);
-assert.match(source, /aria-busy=\{activeMode === "reset" \|\| undefined\}/);
-assert.doesNotMatch(source, /aria-busy=\{pending/);
-assert.match(source, /if \(pending \|\| running.current\) return/);
-assert.match(source, /finally \{ running.current = false; setActiveMode\(null\); \}/);
-console.log("project badge scoped busy and disabled checks passed");
+
+// Both makers use the one shared builder, so saving behaves the same in each.
+for (const file of ["app/projects/[slug]/project-badge-settings.tsx", "app/profile/avatar-builder.tsx"]) assert.match(readFileSync(file, "utf8"), /<LookBuilder /u, file);
+const builder = readFileSync("app/components/look-builder.tsx", "utf8");
+assert.match(builder, /save=\{\{[^\n]*pending: saving, disabled: /u);
+assert.match(builder, /disabled=\{saving\}/u);
+assert.match(builder, /type="range"/u);
+assert.doesNotMatch(readFileSync("app/projects/[slug]/project-badge-settings.tsx", "utf8"), /swatch/u, "Project icons have no colors");
+console.log("One builder for avatars and project icons PASS");
