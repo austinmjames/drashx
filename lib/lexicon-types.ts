@@ -12,6 +12,8 @@ export type LexiconToken = {
   person: string | null;
   tenseOrStem: string | null;
   gloss: string | null;
+  /** Display-only complete primary dictionary label, distinct from the full gloss. */
+  interlinearGloss?: string | null;
   lexiconId: string | null;
   morphCode: string | null;
 };
