@@ -17,7 +17,7 @@ export function WordContributionLegend({value}:{value:ProjectWordContributions})
    {value.other.translations>0&&<div className="flex justify-between gap-2"><dt>Other retained translation changes</dt><dd>{countText(value.other.translations)}</dd></div>}
    {value.unmeasuredTranslations>0&&<div className="flex justify-between gap-2"><dt>Saved translations without measurable source</dt><dd>{number(value.unmeasuredTranslations)}</dd></div>}
   </dl>}
-  <details className="group"><summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 text-xs text-fg-secondary focus-visible:outline-2 focus-visible:outline-focus-ring [&::-webkit-details-marker]:hidden"><span className="flex-1">How this is counted</span><ChevronDown aria-hidden="true" className="size-4 group-open:rotate-180"/></summary><p className="text-xs text-fg-secondary">Estimates from saved commentary, articles and translation edits, not author credits. Scripture and replies are not counted. Earlier edits, and work with no recorded author or source, may be missing.</p></details>
+  <details className="group"><summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 text-xs text-fg-secondary focus-visible:outline-2 focus-visible:outline-focus-ring [&::-webkit-details-marker]:hidden"><span className="flex-1">How this is counted</span><ChevronDown aria-hidden="true" className="size-4 group-open:rotate-180"/></summary><p className="text-xs text-fg-secondary">Estimates, not author credits. Earlier edits may be missing.</p></details>
  </section>;
 }
 export function MemberWordContributions({counts,totals,unassigned,children}:{counts:WordContributionCounts;totals:WordContributionCounts;unassigned:WordContributionCounts;children?:ReactNode}){

@@ -40,7 +40,7 @@ async function Content({params,searchParams}:Props){
  {canSubmit&&<section className="grid gap-3 rounded-2xl bg-md-surface-container p-4"><h2 className="text-sm font-semibold text-fg-secondary">Review current source</h2><WorkReading work={state.source} preview/>
  <form action={action} className="grid gap-3"><input type="hidden" name="mode" value="submit"/><input type="hidden" name="revision" value={state.revision}/><input type="hidden" name="hash" value={state.sourceHash}/>
  <label className="grid gap-1 text-sm">Public byline (optional)<input className={accountControlClass} name="byline" maxLength={80} defaultValue={state.snapshot?.byline??""} autoComplete="off"/></label>
- <p className="text-xs text-fg-secondary">This public byline is separate from your book Credit setting. Leave blank to omit your name.</p>
+ <p className="text-xs text-fg-secondary">Leave blank to omit your name.</p>
  <label className="flex min-h-11 items-start gap-2 text-sm"><input type="checkbox" name="consent" value="yes" required className="mt-1"/>I consent to publishing this exact text, footnotes and byline publicly.</label>
  <PendingSubmitButton className={accountButtonClass+" justify-self-start"} pendingLabel="Submitting…">{state.canOwner?"Publish reviewed copy":"Request owner approval"}</PendingSubmitButton></form></section>}
  </main>;

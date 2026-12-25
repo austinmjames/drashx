@@ -33,7 +33,7 @@ function CreditEditor({state,card,count,close}:{state:State;card?:SavedBookCredi
   <label className="flex min-h-11 items-center gap-2 text-sm"><input type="checkbox" name="make_default" value="1" checked={makeDefault} onChange={e=>setDefault(e.target.checked)} className="size-5 shrink-0"/> Make default <span className="text-xs text-fg-secondary">(future projects only)</span></label>
   <label className="flex min-h-11 items-center gap-2 text-sm"><input type="checkbox" name="apply_all" value="1" checked={all} onChange={e=>setAll(e.target.checked)} className="size-5 shrink-0"/> Apply to all current projects</label>
   {all&&<ConfirmAll count={count}/>}</FormLock>
-  {card&&<p className="text-xs text-fg-secondary">Projects keep the approved name and role until you update them.</p>}
+  {card&&<p className="text-xs text-fg-secondary">Projects keep the approved credit until you update them.</p>}
   <label className="flex min-h-11 items-start gap-2 text-sm"><input type="checkbox" name="consent" value="1" checked={consent} onChange={e=>setConsent(e.target.checked)} required className="mt-1 size-5 shrink-0"/><span>I approve this name and role for book credits in projects where I assign it. This does not publish my profile.</span></label>
   <div className="flex justify-end gap-2"><button type="button" className={quiet} onClick={close}>Cancel</button><PendingSubmitButton disabled={!consent||!name.trim()} className={accountSecondaryButtonClass} pendingLabel="Saving…"><Check className="size-4" aria-hidden="true"/>{card?"Save credit":"Create credit"}</PendingSubmitButton></div>
  </form>;

@@ -31,7 +31,6 @@ async function SectionWorks() {
           <BookOpen aria-hidden="true" size={20} className="shrink-0 text-fg-secondary" />
           <h1 className={pageTitleClass}>Section reader</h1>
         </div>
-        <p className="text-sm leading-6 text-fg-secondary">Browse editions, tractates, and other reading outlines beyond chapters and verses.</p>
       </header>
       {result.kind === "unconfigured" ? <StatusNotice tone="warning">The section catalog is not configured.</StatusNotice> :
         result.kind === "unavailable" ? <StatusNotice tone="error">The section catalog is unavailable. Try again later.</StatusNotice> :

@@ -283,7 +283,6 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
                 <input className="size-5 shrink-0" type="checkbox" checked={values[key]??false} onChange={e=>set(key,e.target.checked||undefined)}/>{label}
               </label>)}
           </div>
-          <p className="text-xs text-fg-secondary">Built from your commentary, articles and footnotes.</p>
           {(tools||values.bibliography)&&<div className={field}><span>Bibliography</span>
             <SelectMenu fullWidth label="Bibliography" value={values.bibliography??"none"} descriptionId={`${numberingId}-bibliography`}
               options={[{value:"none",label:"None"},...BIBLIOGRAPHY_STYLES] as const} onChange={value=>set("bibliography",value==="none"?undefined:value)}/>

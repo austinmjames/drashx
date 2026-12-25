@@ -452,7 +452,7 @@ try {
   await guest.waitForURL(url => url.pathname === "/login");
   const outsider = await page("outsider", 390);
   await outsider.goto(details);
-  await outsider.getByRole("heading", { name: "We couldn’t find that page", exact: true }).waitFor();
+  await outsider.getByRole("heading", { name: "Page not found", exact: true }).waitFor();
   assert.equal(await outsider.getByRole("heading", { name: "Project progress" }).count(), 0);
   const invitee = await page("invitee", 1280, true);
   await invitee.goto(firstLink);

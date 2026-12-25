@@ -110,7 +110,7 @@ export function ImportReviewClient({pro,slug,projectTitle,allowed,defaultNumberi
    {scripture&&scripture.parts.length>1&&<div className="grid gap-1 text-sm"><span className="font-medium">Chapters</span><SelectMenu label="Chapters" value={String(part)} options={scripture.parts.map((item,index)=>({value:String(index),label:item.label}))} disabled={busy} fullWidth onChange={value=>change(()=>loadPart(scripture.parts,Number(value)))}/><p className="text-xs text-fg-secondary">Up to 1,000 verses are imported at a time.</p></div>}
    {checkNumbering&&<StatusNotice tone="warning">Most English Bible files use Standard English Bible numbering, which differs from Hebrew numbering in this book. Check File numbering, or verses can land in the wrong place.</StatusNotice>}
    {scripture&&scripture.notes.length>0&&<StatusNotice tone="warning"><ul className="grid gap-1">{scripture.notes.map(note=><li key={note}>{note}</li>)}</ul></StatusNotice>}
-   {!scripture&&<p className="text-xs text-fg-secondary">UTF-8 CSV · up to 2 MiB and 10,000 rows · plain text. Remove template example rows before uploading.</p>}
+   {!scripture&&<p className="text-xs text-fg-secondary">CSV, up to 2 MB and 10,000 rows. Remove the example rows first.</p>}
    <div className="flex flex-wrap gap-2"><button type="submit" aria-busy={pending||undefined} disabled={!file||busy} className={`${accountButtonClass} disabled:opacity-50`}><ButtonProgress pending={pending}><Upload aria-hidden="true" className="size-4"/>Review file</ButtonProgress></button>{pending&&<button type="button" onClick={()=>change(()=>{})} className={accountSecondaryButtonClass}>Cancel</button>}</div>
    {pending&&<p role="status" className="sr-only">Reviewing file…</p>}
    {error&&<StatusNotice tone="error">{error}</StatusNotice>}
@@ -119,7 +119,7 @@ export function ImportReviewClient({pro,slug,projectTitle,allowed,defaultNumberi
    <p role="status" className="font-medium">{receipt.undone?`Undid ${rowLabel(receipt.count)}.`:`Imported ${rowLabel(receipt.count)}.`}</p>
    {!receipt.undone&&receipt.undoAvailable&&<button type="button" disabled={busy} aria-busy={undoing||undefined} onClick={undo} className={accountSecondaryButtonClass+" w-fit"}><ButtonProgress pending={undoing}><Undo2 aria-hidden="true" className="size-4"/>Undo import</ButtonProgress></button>}
    {!receipt.undone&&!receipt.undoAvailable&&<p className="text-xs text-fg-secondary">Undo is not available for your current access.</p>}
-   {!receipt.undone&&<p className="text-xs text-fg-secondary">Undo is available only while every imported row is unchanged and has no replies or footnotes. A translation base edition already locked by editing stays locked.</p>}
+   {!receipt.undone&&<p className="text-xs text-fg-secondary">You can undo until an imported row is edited, answered or footnoted.</p>}
   </section>}
   {mutationError&&<StatusNotice tone="error">{mutationError}</StatusNotice>}
   {review&&<section aria-labelledby="import-review-title" className="grid min-w-0 gap-3 rounded-2xl bg-md-surface-container p-4">

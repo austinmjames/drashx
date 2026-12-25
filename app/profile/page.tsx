@@ -202,7 +202,7 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
       </ProfileForm>}
       {(manageLinks||manageWorks)&&<nav aria-label="Profile management" className="flex min-w-0 flex-wrap gap-1 border-t border-border-subtle pt-2">
         {manageLinks&&<Link className={actionButtonClass("quiet")} href="/profile/shares"><Share2 aria-hidden="true" className="size-4"/> Manage share links</Link>}
-        {manageWorks&&<Link className={actionButtonClass("quiet")} href="/profile/publications"><LibraryBig aria-hidden="true" className="size-4"/> Published works and contribution totals</Link>}
+        {manageWorks&&<Link className={actionButtonClass("quiet")} href="/profile/publications"><LibraryBig aria-hidden="true" className="size-4"/> Published works</Link>}
       </nav>}
     </main>;
 }

@@ -16,7 +16,7 @@ export function WordSearchForm({ query, books, open }: { query: WordQuery; books
         <div className={field}><span>Language</span><FormSelectMenu fullWidth name="lang" label="Language" initial={query.language} options={WORD_LANGUAGES} /></div>
         <div className={field}><span>Book</span><FormSelectMenu fullWidth name="book" label="Book" initial={query.book ?? ""} options={[{ value: "", label: "All books" }, ...books]} /></div>
         {WORD_FILTERS.map(key => <div key={key} className={field}><span>{wordFilterLabel(key, query.language)}</span><FormSelectMenu fullWidth name={key} label={wordFilterLabel(key, query.language)} initial={query.filters[key] ?? ""} options={[{ value: "", label: "Any" }, ...values[key].map(value => ({ value, label: value[0].toUpperCase() + value.slice(1) }))]} /></div>)}
-        <p className="text-xs text-fg-secondary sm:col-span-2">To search by grammar alone, choose a book. After changing the language, search again to see its books and forms.</p>
+        <p className="text-xs text-fg-secondary sm:col-span-2">To search by grammar alone, choose a book.</p>
       </div>
     </details>
   </Form>;

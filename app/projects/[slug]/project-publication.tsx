@@ -46,7 +46,7 @@ export function ProjectPublication({slug,value,scope}:{slug:string;value:Project
     {visible&&iconChanged&&!value.iconRefreshReady&&<div data-public-icon-review className="grid min-w-0 grid-cols-2 gap-2 rounded-xl bg-surface p-3">
      <div className="grid min-w-0 justify-items-start gap-1"><ProjectBadge slug={value.publishedTitle??value.currentTitle} badge={value.publishedBadge}/><span className="text-xs text-fg-secondary">Currently public</span></div>
      <div className="grid min-w-0 justify-items-start gap-1"><ProjectBadge slug={value.currentTitle} badge={value.currentBadge}/><span className="text-xs text-fg-secondary">New project icon</span></div>
-     <p className="col-span-2 text-xs text-fg-secondary">Update the public page below to publish the new icon with the reviewed details.</p>
+     <p className="col-span-2 text-xs text-fg-secondary">Update the public page to show the new icon.</p>
     </div>}
     {!liveIdentity&&<div className="grid min-w-0 gap-2 rounded-xl bg-surface p-3">
      <div className="flex min-w-0 gap-2"><ProjectBadge slug={value.currentTitle} badge={value.currentBadge}/><div className="min-w-0"><p className="font-medium wrap-anywhere">{value.currentTitle}</p><p className="whitespace-pre-wrap text-sm wrap-anywhere">{value.currentAbout}</p></div></div>

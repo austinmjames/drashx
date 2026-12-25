@@ -68,7 +68,7 @@ export function ReferralReminder({enabled,landing,onCode}:{enabled:boolean;landi
  return <><span ref={anchor} data-referral-reminder-anchor="" aria-hidden="true" className="hidden"/>{enabled&&prompt&&referralReminderPath(pathname,landing)&&<dialog ref={dialog} aria-labelledby={id+"-title"} aria-describedby={id+"-description"} className={dialogSurfaceClass+" fixed inset-0 m-auto max-h-[85dvh] w-[calc(100%-2rem)] max-w-md overflow-auto p-4 sm:p-5"} onCancel={event=>{event.preventDefault();dismiss();}}>
   <Gift size={24} className="text-fg-secondary" aria-hidden="true"/>
   <h2 id={id+"-title"} className="mt-2 text-xl font-semibold">Refer a friend and get a month of Pro free!</h2>
-  <p id={id+"-description"} className="mt-2 text-sm text-fg-secondary">Earn one month for each new friend who uses your code and becomes a qualifying paid Pro subscriber. Signups alone do not qualify.</p>
+  <p id={id+"-description"} className="mt-2 text-sm text-fg-secondary">A free month of Pro for each friend who uses your code and subscribes.</p>
   {copied&&<p role="status" className="mt-2 text-sm text-fg-secondary">Referral link copied.</p>}
   {manual&&<label className="mt-2 grid gap-1 text-sm">Referral link<input readOnly value={manual} className={accountControlClass} onFocus={e=>e.currentTarget.select()}/></label>}
   <div className="mt-4 flex flex-wrap justify-end gap-2">

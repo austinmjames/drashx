@@ -837,7 +837,7 @@ try{
   for(const width of (process.env.DRASHX_PORTFOLIO_WIDTH?[Number(process.env.DRASHX_PORTFOLIO_WIDTH)]:[320,390,1280])){
    const c=await make(owner,width),p=await c.newPage();p.setDefaultTimeout(20000);
    const guest=await make(null,width),g=await guest.newPage();g.setDefaultTimeout(20000);
-   if(width===390){await p.goto(base+"/profile");await p.getByRole("link",{name:"Published works and contribution totals",exact:true}).click();}else await p.goto(base+"/profile/publications");
+   if(width===390){await p.goto(base+"/profile");await p.getByRole("link",{name:"Published works",exact:true}).click();}else await p.goto(base+"/profile/publications");
    await p.getByRole("heading",{name:"My contributions",exact:true}).waitFor();
    const panel=p.getByRole("region",{name:"Portfolio settings",exact:true});await panel.waitFor();
    const picker=panel.getByRole("group",{name:"Select up to 50 works",exact:true});

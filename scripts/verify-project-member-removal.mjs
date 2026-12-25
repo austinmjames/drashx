@@ -159,7 +159,7 @@ try {
   assert.equal(await row.count(),0);
   assert.ok(await people.getByText("Viewer",{exact:true}).and(owner.locator("span")).isVisible());
   await editor.reload();
-  await editor.getByRole("heading",{name:"We couldn’t find that page",exact:true}).waitFor();
+  await editor.getByRole("heading",{name:"Page not found",exact:true}).waitFor();
   assert.equal(await editor.getByRole("heading",{name:project.title,exact:true}).count(),0);
   console.log("Owner removal updated the mobile roster and the former editor lost desktop project access.");
 } finally {

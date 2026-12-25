@@ -77,7 +77,7 @@ export function WritingGoal({ scope, count }: { scope: WritingGoalScope; count: 
               onChange={event => { event.stopPropagation(); setValue(event.target.value); setError(""); }}
               onKeyDown={event => { if (event.key === "Enter") { event.preventDefault(); save(value); } }} />
           </label>
-          <p id={help} className="text-sm text-fg-secondary">Only you see this goal. It stays in this browser for this project.</p>
+          <p id={help} className="text-sm text-fg-secondary">Only you see this. It stays in this browser.</p>
           {error && <StatusLine error id={errorId}>{error}</StatusLine>}
           <div className="flex flex-wrap gap-2">
             <button type="button" className={accountSecondaryButtonClass} onClick={() => save(value)}>Set goal</button>

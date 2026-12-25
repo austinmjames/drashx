@@ -26,7 +26,6 @@ export default function ChangelogPage() {
   return (
     <main id="main" className="mx-auto grid w-full min-w-0 max-w-3xl flex-1 content-start gap-5 px-4 py-5 sm:px-6 sm:py-8">
       <InformationPageHeading title="What’s new in DrashX">
-        <p className="max-w-prose text-sm leading-relaxed text-fg-secondary">Release notes for the Scripture reader, writing projects, and commentary.</p>
         <a href={releaseFeedPath} className={`${informationLinkClass} w-fit`}><Rss aria-hidden="true" className="size-4 shrink-0" /> Subscribe via RSS</a>
       </InformationPageHeading>
       <ol aria-label="Releases" className="grid gap-4">

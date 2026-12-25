@@ -93,7 +93,7 @@ try {
     await summary.waitFor();
     if (width===390) await summary.tap();
     else { await summary.focus(); await page.keyboard.press("Space"); }
-    await page.getByText("Add a translation edit, an article tied to a book, or commentary to see that book here.").waitFor();
+    await page.getByText("Books appear here once you write in them.").waitFor();
     assert.equal(await page.getByText("Leviticus",{exact:true}).count(),0);
     assert.deepEqual(errors,[]);
     console.log(width+"px: contribution filter, canon and progress order, empty state, and tile removal verified");

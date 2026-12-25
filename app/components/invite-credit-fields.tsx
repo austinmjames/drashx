@@ -21,7 +21,7 @@ export function InviteCreditFields({options,onChoice}:{options:InviteCreditOptio
  const select=(mode:InviteCreditMode,value=draft)=>{const next=inviteCreditChoice(options,mode,value);setChoice(next);onChoice?.(next);};
  return <div className="grid min-w-0 flex-1 basis-full gap-2 rounded-xl border border-border-subtle p-3">
    <p className="text-sm font-medium">How should your name appear in books?</p>
-   <p className="text-xs text-fg-secondary">Optional. You can change it in Manage credits later. Joining does not publish your profile.</p>
+   <p className="text-xs text-fg-secondary">Optional. Joining does not publish your profile.</p>
    <SelectMenu fullWidth label="Publication credit choice" value={choice.mode==="saved"?"saved:"+choice.credit:choice.mode} options={choices} onChange={mode=>{setDraft("");if(mode.startsWith("saved:"))select("saved",mode.slice(6));else select(mode as InviteCreditMode,"");}}/>
    {(choice.mode==="new-global"||choice.mode==="custom")&&<div className="grid min-w-0 gap-1 text-xs">
      <label htmlFor={fieldId} className="font-medium">{choice.mode==="new-global"?"Global Credit name":"Project-only Credit name"}</label>

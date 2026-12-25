@@ -6,7 +6,7 @@ function Totals({values}:{values:{label:string;value:number|null}[]}){
  return visible.length?<dl className="grid grid-cols-2 gap-3 sm:grid-cols-3">{visible.map(item=><div key={item.label} className="min-w-0"><dt className="text-xs text-fg-secondary">{item.label}</dt><dd className="text-lg font-semibold tabular-nums">{item.value}</dd></div>)}</dl>:null;
 }
 export function PrivateContributionTotals({value}:{value:ContributionTotals}){
- return <section className="grid min-w-0 gap-3 rounded-2xl bg-md-surface-container p-4"><h2 className="text-lg font-semibold">My contributions</h2><p className="text-xs text-fg-secondary">Only you can see these totals. Translation count uses distinct verses whose latest saved edit is attributed to you.</p><Totals values={[{label:"Active projects",value:value.projects},{label:"Commentary",value:value.commentary},{label:"Articles",value:value.articles},{label:"Translated verses",value:value.translatedVerses},{label:"Replies",value:value.replies}]}/></section>;
+ return <section className="grid min-w-0 gap-3 rounded-2xl bg-md-surface-container p-4"><h2 className="text-lg font-semibold">My contributions</h2><p className="text-xs text-fg-secondary">Only you can see these totals.</p><Totals values={[{label:"Active projects",value:value.projects},{label:"Commentary",value:value.commentary},{label:"Articles",value:value.articles},{label:"Translated verses",value:value.translatedVerses},{label:"Replies",value:value.replies}]}/></section>;
 }
 export function PublicPortfolio({value}:{value:PublishedPortfolio}){
  const stats=[{label:"Projects with published work",value:value.projects},{label:"Published commentary",value:value.commentary},{label:"Published articles",value:value.articles}];
