@@ -36,8 +36,8 @@ select set_config('drashx.icon.prior',(select to_jsonb(s)::text from private.pro
 update public.projects set title='Still private title',description='Still private About' where id=current_setting('drashx.icon.project')::bigint;
 insert into public.commentaries(project_id,verse_id,author_id,sort_order,body)
 select p.id,v.id,p.owner_id,0,'Still private commentary' from public.projects p join public.verses v on v.osis_id='Gen.1.1' where p.id=current_setting('drashx.icon.project')::bigint;
-insert into public.project_badges(project_id,shape,fill,symbol,ink,letter)
-values(current_setting('drashx.icon.project')::bigint,'folder','teal','letter','soft','N');
+insert into public.project_badges(project_id,shape,symbol,letter)
+values(current_setting('drashx.icon.project')::bigint,'scroll','letter','N');
 select set_config('drashx.icon.badge',private.project_public_badge(current_setting('drashx.icon.project')::bigint)::text,true);
 do $$ begin
  if has_function_privilege('anon','public.set_my_project_publication_icon(bigint,bigint,jsonb,jsonb)','EXECUTE')

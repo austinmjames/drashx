@@ -66,7 +66,7 @@ Check for dynamic use before deleting.
 | --- | --- | --- | --- |
 | `account-fields.tsx` | `accountControlClass`, `accountButtonClass`, `accountSecondaryButtonClass`, `authenticationButtonClass`, `ProfileInitials` | 81 | every page |
 | `account-prefs-sync.tsx` | `AccountPrefsSync` | 1 | every page |
-| `action-button.tsx` | `actionButtonClass`, `AddAction`, `AddActionLink` | 73 | every page |
+| `action-button.tsx` | `actionButtonClass`, `AddAction`, `AddActionLink` | 74 | every page |
 | `action-confirmation.tsx` | `useActionConfirmation` | 25 | every page |
 | `action-toast.tsx` | `captureToastReturnFocus`, `findDialogFocusFallback`, `resolveToastDurationMs`, `getActionToastSnapshot`, `getActionToastHoldState`, `dismissActionToast`, `dismissActionToastFromEscape`, `pauseActionToastTimer`, `resumeActionToastTimer`, `setActionToastHovered`, `setActionToastFocused`, `triggerActionToastAction`, `showActionToast`, `ActionToastViewport`, `RedirectSuccessToast`, `RedirectErrorToast` | 45 | every page |
 | `analytics-preferences.tsx` | `AnalyticsConsent`, `AnalyticsPreferences` | 3 | every page |
@@ -129,7 +129,7 @@ Check for dynamic use before deleting.
 | `profile-menu.tsx` | `ProfileMenu` | 1 | every page |
 | `profile-portfolio.tsx` | `PrivateContributionTotals`, `PublicPortfolio` | 3 | `/people/[handle]`, `/profile/publications` |
 | `project-announcement-discussion.tsx` | `ProjectAnnouncementDiscussion` | 1 | `/people/[handle]`, `/projects/[slug]`, `/published-projects/[publicId]` |
-| `project-badge.tsx` | `badgeSvg`, `badgeCenter`, `badgeHex`, `ProjectBadge` | 7 | every page |
+| `project-badge.tsx` | `badgeSvg`, `badgeLetter`, `ProjectBadge` | 7 | every page |
 | `project-community-controls.tsx` | `FollowProject`, `AnnouncementList`, `ProjectUpdateManagementLink`, `ManageAnnouncements` | 2 | `/people/[handle]`, `/projects/[slug]`, `/published-projects/[publicId]` |
 | `project-community.tsx` | `PublicProjectFollow`, `ProjectCommunity`, `ProjectLatestUpdate`, `ProjectAnnouncementManager` | 2 | `/projects/[slug]`, `/published-projects/[publicId]` |
 | `project-invitation-response.tsx` | `ProjectInvitationResponse` | 2 | `/invite/[token]`, `/projects` |

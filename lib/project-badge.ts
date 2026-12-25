@@ -1,13 +1,15 @@
-import { projectSymbols, type ProjectSymbol } from "./project-symbols";
-import { hueNames, type Hue } from "./site-palette";
+import parts from "../data/project-icon-parts.json";
+import { projectSymbols } from "./project-symbols";
 
-/** A project's icon: a shape, a color, how the color is used, and a symbol or one letter (#332). */
-export const badgeShapes = ["square", "circle", "folder", "book", "paper", "shield", "hexagon", "octagon", "diamond", "pentagon", "arch", "flower", "leaf", "ticket", "bookmark", "scroll"] as const;
-export const badgeFills = hueNames;
-/** Soft: a pale shape. Solid: a dark shape. Line: an outline only. */
-export const badgeInks = ["soft", "solid", "line"] as const;
-export const badgeSymbols = ["letter", "none", ...Object.keys(projectSymbols) as ProjectSymbol[]] as const;
-export type ProjectBadgeStyle = { shape: typeof badgeShapes[number]; fill: Hue; ink: typeof badgeInks[number]; symbol: typeof badgeSymbols[number]; letter: string | null };
+/** A project's icon (#332): a shape with an optional frame inside it, a symbol or one letter, and an optional accent.
+ * No colors: icons are drawn in the text color, dark in light mode and light in dark mode. */
+const keys = <T extends object>(value: T) => Object.keys(value) as (keyof T & string)[];
+export const badgeShapes = ["none", ...keys(parts.shapes)] as const;
+export const badgeFrames = ["none", ...keys(parts.frames)] as const;
+export const badgeAccents = ["none", ...keys(parts.accents)] as const;
+export const badgeSymbolGroups = { study: keys(parts.study), faith: keys(parts.faith), more: keys(projectSymbols) };
+export const badgeSymbols = ["letter", "none", ...badgeSymbolGroups.study, ...badgeSymbolGroups.faith, ...badgeSymbolGroups.more] as const;
+export type ProjectBadgeStyle = { shape: typeof badgeShapes[number]; frame: typeof badgeFrames[number]; accent: typeof badgeAccents[number]; symbol: typeof badgeSymbols[number]; letter: string | null };
 
 const graphemes = new Intl.Segmenter(undefined, { granularity: "grapheme" });
 const forbidden = /[\p{Cc}\p{Cs}\p{Z}\u061c\u200b\u200e\u200f\u202a-\u202e\u2060-\u206f\ufeff<>]/u;
@@ -18,27 +20,27 @@ export function parseBadgeGlyph(raw: unknown): string | null {
   if (!glyph || [...glyph].length > 16 || forbidden.test(glyph) || !/[\p{L}\p{N}\p{S}\p{P}]/u.test(glyph)) return null;
   return [...graphemes.segment(glyph)].length === 1 ? glyph : null;
 }
-/** Until someone chooses: the first letter, in a color that follows from the name, so projects already differ. */
+/** Until someone chooses: the first letter of the name. */
 export function automaticProjectBadge(name: string): ProjectBadgeStyle {
-  let sum = 0;
-  for (const letter of name.trim()) sum = (sum * 31 + letter.codePointAt(0)!) % 100_003;
-  const base = { shape: "square", fill: hueNames[sum % hueNames.length], ink: "soft" } as const;
+  const base = { shape: "rounded-square", frame: "none", accent: "none" } as const;
   for (const { segment } of graphemes.segment(name.trim())) {
     if (!/[\p{L}\p{N}]/u.test(segment)) continue;
     const letter = parseBadgeGlyph(segment.toLocaleUpperCase()) ?? parseBadgeGlyph(segment);
     if (letter) return { ...base, symbol: "letter", letter };
   }
-  return { ...base, symbol: "book-open", letter: null };
+  return { ...base, symbol: "open-book", letter: null };
 }
 const one = <T extends string>(values: readonly T[], value: unknown): value is T => (values as readonly unknown[]).includes(value);
-export function parseProjectBadge({ shape, fill, symbol, ink, letter }: Record<string, unknown>): ProjectBadgeStyle | null {
-  if (!one(badgeShapes, shape) || !one(badgeFills, fill) || !one(badgeSymbols, symbol) || !one(badgeInks, ink)) return null;
+export function parseProjectBadge({ shape, frame, accent, symbol, letter }: Record<string, unknown>): ProjectBadgeStyle | null {
+  if (!one(badgeShapes, shape) || !one(badgeFrames, frame) || !one(badgeAccents, accent) || !one(badgeSymbols, symbol)) return null;
   const glyph = symbol === "letter" ? parseBadgeGlyph(letter) : null;
-  return symbol === "letter" && !glyph ? null : { shape, fill, symbol, ink, letter: glyph };
+  return symbol === "letter" && !glyph ? null : { shape, frame, accent, symbol, letter: glyph };
 }
 /** A different icon each time, keeping the letter if there is one to keep. */
 export function shuffleBadge(current: ProjectBadgeStyle, random: () => number = Math.random): ProjectBadgeStyle {
   const pick = <T,>(values: readonly T[]) => values[Math.floor(random() * values.length)];
   const symbol = pick(badgeSymbols.filter(value => value !== "none" && (value !== "letter" || current.letter)));
-  return { shape: pick(badgeShapes), fill: pick(badgeFills), ink: pick(badgeInks), symbol, letter: symbol === "letter" ? current.letter : null };
+  // Mostly plain: a frame or an accent now and then, never both.
+  const extra = random();
+  return { shape: pick(badgeShapes.slice(1)), frame: extra < .3 ? pick(badgeFrames.slice(1)) : "none", accent: extra > .7 ? pick(badgeAccents.slice(1)) : "none", symbol, letter: symbol === "letter" ? current.letter : null };
 }

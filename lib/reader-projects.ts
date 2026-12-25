@@ -30,7 +30,7 @@ export const currentReaderProjectDirectory = cache(async (): Promise<{ projects:
   };
   const [{ data }, badges, attention, starts] = ids.length ? await Promise.all([
     supabase.from("project_verse_numbering").select("project_id,numbering").in("project_id", ids),
-    supabase.from("project_badges").select("project_id,shape,fill,symbol,ink,letter").in("project_id",ids),
+    supabase.from("project_badges").select("project_id,shape,frame,accent,symbol,letter").in("project_id",ids),
     reviewCounts(),
     supabase.rpc("my_project_section_starts"),
   ]) : [{ data: [] }, { data: [], error: null }, { data: [], error: null }, {data:[],error:null}];

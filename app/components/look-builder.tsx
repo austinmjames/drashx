@@ -89,7 +89,7 @@ export function LookBuilder<T extends Record<string, unknown>>({ title, note, in
           <label htmlFor={`${id}-${field.key}`} className="w-20 shrink-0 text-xs text-fg-secondary">{field.label}</label>
           <input id={`${id}-${field.key}`} type="range" aria-valuetext={`${field.options.indexOf(String(now.value[field.key])) + 1} of ${field.options.length}`} min={0} max={field.options.length - 1} step={1} disabled={saving} value={Math.max(0, field.options.indexOf(String(now.value[field.key])))} onChange={event => slide(field.key, field.options[event.target.valueAsNumber])}
             className="h-11 min-w-0 flex-1 cursor-pointer accent-fg-primary focus-visible:outline-2 focus-visible:outline-focus-ring" />
-        </div> : <fieldset key={field.key} disabled={saving} className="min-w-0">
+        </div> : <fieldset key={field.label} disabled={saving} className="min-w-0">
           <legend className={group.fields.length > 1 ? "mb-1 text-xs text-fg-secondary" : "sr-only"}>{field.label}</legend>
           <div className={field.swatch ? "flex flex-wrap" : "grid grid-cols-[repeat(auto-fill,minmax(4rem,1fr))] gap-1"}>
             {field.options.map(value => {

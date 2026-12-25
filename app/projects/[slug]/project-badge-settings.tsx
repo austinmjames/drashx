@@ -7,10 +7,9 @@ import { accountControlClass } from "@/app/components/account-fields";
 import { showActionToast } from "@/app/components/action-toast";
 import { LookBuilder, type LookGroup } from "@/app/components/look-builder";
 import { ProjectBadge } from "@/app/components/project-badge";
-import { automaticProjectBadge, badgeFills, badgeInks, badgeShapes, badgeSymbols, parseBadgeGlyph, parseProjectBadge, shuffleBadge, type ProjectBadgeStyle } from "@/lib/project-badge";
+import { automaticProjectBadge, badgeAccents, badgeFrames, badgeShapes, badgeSymbolGroups, parseBadgeGlyph, parseProjectBadge, shuffleBadge, type ProjectBadgeStyle } from "@/lib/project-badge";
 import { updateProjectBadge } from "./project-badge-actions";
 
-const inkNames: Record<string, string> = { soft: "Light", solid: "Dark", line: "Outline" };
 export function ProjectBadgeSettings({ slug, name, saved }: { slug: string; name: string; saved?: ProjectBadgeStyle }) {
   const [open, setOpen] = useState(false), [pending, setPending] = useState(false), [error, setError] = useState("");
   const trigger = useRef<HTMLButtonElement>(null), router = useRouter(), automatic = automaticProjectBadge(name);
@@ -29,10 +28,15 @@ export function ProjectBadgeSettings({ slug, name, saved }: { slug: string; name
     return { ...merged, letter: merged.symbol === "letter" ? merged.letter ?? automatic.letter ?? "A" : null };
   };
   const groups = (badge: ProjectBadgeStyle, set: (next: Partial<ProjectBadgeStyle>) => void): LookGroup<ProjectBadgeStyle>[] => [
-    { key: "symbol", label: "Symbol", fields: [{ key: "symbol", label: "Symbol", options: badgeSymbols, extra: badge.symbol === "letter" &&
-      <label className="mt-3 flex items-center gap-3 text-sm">Letter or symbol<input dir="auto" value={badge.letter ?? ""} maxLength={16} aria-invalid={!parseBadgeGlyph(badge.letter) || undefined} onChange={event => set({ letter: event.currentTarget.value })} className={`${accountControlClass} w-20 text-center`} /></label> }] },
+    { key: "symbol", label: "Symbol", fields: [
+      { key: "symbol", label: "Letter", options: ["letter", "none"], name: value => value === "letter" ? "Letter" : "No symbol", extra: badge.symbol === "letter" &&
+        <div className="mt-2 w-16"><input dir="auto" aria-label="Letter or symbol" value={badge.letter ?? ""} maxLength={16} aria-invalid={!parseBadgeGlyph(badge.letter) || undefined} onChange={event => set({ letter: event.currentTarget.value })} className={`${accountControlClass} text-center`} /></div> },
+      { key: "symbol", label: "Study", options: badgeSymbolGroups.study },
+      { key: "symbol", label: "Faith", options: badgeSymbolGroups.faith },
+      { key: "symbol", label: "More", options: badgeSymbolGroups.more },
+    ] },
     { key: "shape", label: "Shape", fields: [{ key: "shape", label: "Shape", options: badgeShapes }] },
-    { key: "color", label: "Color", fields: [{ key: "fill", label: "Color", options: badgeFills, swatch: value => `var(--hue-${value})` }, { key: "ink", label: "Style", options: badgeInks, name: value => inkNames[value] }] },
+    { key: "detail", label: "Details", fields: [{ key: "frame", label: "Frame", options: badgeFrames }, { key: "accent", label: "Accent", options: badgeAccents }] },
   ];
   return <>
     <button ref={trigger} type="button" aria-label="Edit project icon" title="Edit project icon" onClick={() => { setError(""); setOpen(true); }} className="relative inline-grid size-[4.5rem] shrink-0 place-items-center rounded-2xl hover:bg-fg-primary/5 focus-visible:outline-2 focus-visible:outline-focus-ring">
