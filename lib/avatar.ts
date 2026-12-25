@@ -15,14 +15,14 @@ export const avatarOptions = {
   hair: ["none", "buzz", "short-crop", "side-part", "quiff", "swept", "tousled", "messy-short", "curly-fade", "curly", "wavy", "messy-medium", "surfer", "pixie", "curtain-bob", "wavy-bob", "messy-bob", "long", "messy-long", "long-waves", "messy-waves", "curly-shoulder", "man-bun", "messy-bun", "puffs", "braid", "chignon", "updo"],
   hairColor: hairs,
   sidelocks: ["none", "slim", "small", "medium", "long"],
-  beard: ["none", "shadow", "goatee", "chin-strap", "trimmed", "gruff", "boxed", "full", "bushy", "long"],
-  mustache: ["none", "classic", "chevron", "walrus", "horseshoe", "parted", "pencil"],
+  beard: ["none", "shadow", "goatee", "chin-strap", "trimmed", "gruff", "boxed", "full", "bushy", "long", "scruffy"],
+  mustache: ["none", "classic", "chevron", "walrus", "horseshoe", "parted", "pencil", "thick", "thin", "scruffy", "handlebar"],
   beardColor: hairs,
   brows: ["natural", "straight", "arched", "soft"],
   browHeight: steps,
   eyes: ["open", "lashes", "round", "almond", "almond-lashes", "wide", "sparkle", "side-glance", "sleepy", "happy", "closed", "wink"],
   eyeSize: steps,
-  mouth: ["smile", "gentle", "grin", "calm", "big-laugh", "surprised", "straight", "smirk", "kiss"],
+  mouth: ["smile", "gentle", "grin", "calm", "big-laugh", "surprised", "straight", "smirk", "kiss", "full-lips"],
   mouthSize: steps,
   lipColor: Object.keys(lipColors) as (keyof typeof lipColors)[],
   glasses: ["none", "round", "rectangular", "browline", "cat-eye", "aviator", "sport", "goggles"],
@@ -31,12 +31,12 @@ export const avatarOptions = {
   hat: ["none", "kippah", "knit-kippah", "kufi", "knit-kufi", "turban", "tichel", "long-tichel", "hijab", "veil", "fedora", "flat-cap", "beanie", "cap", "cap-backwards", "cap-sideways", "crown", "tiara"],
   hatColor: colors,
   hatSecond: colors,
-  outfit: ["sweater", "striped", "turtleneck", "vest", "hoodie", "cardigan", "shirt-and-tie", "blazer", "suit", "denim", "utility-jacket", "zip-jacket", "winter-coat", "plain", "thobe", "clerical", "tallit"],
+  outfit: ["sweater", "striped", "turtleneck", "vest", "hoodie", "cardigan", "shirt-and-tie", "blazer", "suit", "denim", "utility-jacket", "zip-jacket", "winter-coat", "plain", "thobe", "clerical", "tallit", "open-jacket"],
   outfitColor: colors,
   outfitSecond: colors,
   necklace: ["none", "silver-star", "gold-star", "silver-cross", "gold-cross", "silver-crescent", "gold-crescent"],
   ears: ["none", "studs", "hoops", "drops", "earbuds", "headphones"],
-  extra: ["none", "bow-tie", "rose", "name-tag", "monocle", "glow", "angel-wings", "demon-wings", "rubber-duck", "party-horn", "cigar"],
+  extra: ["none", "bow-tie", "rose", "name-tag", "monocle", "glow", "angel-wings", "demon-wings", "rubber-duck", "party-horn", "cigar", "black-name-tag"],
   background: hueNames,
 } as const;
 export type AvatarField = keyof typeof avatarOptions;
@@ -45,7 +45,7 @@ export const avatarFields = Object.keys(avatarOptions) as AvatarField[];
 
 /** Where the builder starts. */
 export const startingAvatar: Avatar = {
-  face: "broad", skin: "warm", marks: "none", age: "0", blush: "3", noseSize: "3", hair: "tousled", hairColor: "brown", sidelocks: "none", beard: "none", mustache: "none", beardColor: "brown", brows: "natural", browHeight: "3", eyes: "open", eyeSize: "3", mouth: "gentle", mouthSize: "3", lipColor: "natural",
+  face: "broad", skin: "warm", marks: "none", age: "0", blush: "3", noseSize: "3", hair: "tousled", hairColor: "brown", sidelocks: "none", beard: "none", mustache: "none", beardColor: "brown", brows: "natural", browHeight: "3", eyes: "open", eyeSize: "3", mouth: "gentle", mouthSize: "3", lipColor: "none",
   glasses: "none", glassesColor: "ink", glassesSecond: "ink", hat: "none", hatColor: "ink", hatSecond: "gray", outfit: "sweater", outfitColor: "blue", outfitSecond: "white", necklace: "none", ears: "none", extra: "none", background: "gray",
 };
 
@@ -60,7 +60,7 @@ export function parseAvatar(value: unknown): Avatar | null {
 
 /** The look as a short code for its image address: one character per field. It holds nothing about the person.
  * Raise the version when the artwork changes, because browsers keep each address for a year. */
-const digits = "0123456789abcdefghijklmnopqrstuvwxyz", version = "2";
+const digits = "0123456789abcdefghijklmnopqrstuvwxyz", version = "3";
 export const avatarCode = (avatar: Avatar) => version + avatarFields.map(field => digits[(avatarOptions[field] as readonly string[]).indexOf(avatar[field])]).join("");
 export function readAvatarCode(code: string): Avatar | null {
   if (code.length !== avatarFields.length + 1 || code[0] !== version) return null;
