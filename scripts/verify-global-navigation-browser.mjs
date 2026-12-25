@@ -547,7 +547,7 @@ if(process.argv.includes("--project-resume")){
     assert(search.width>=Math.min(width-170,180),"flexible search remains usable: "+JSON.stringify(search));
     if(width<1280){
       assert.equal(await trigger.evaluate(el=>!!el.closest("[data-header-navigation]")),true,"switcher beside global search");
-      assert(icon.width>=60&&icon.height>=44,"prominent project switcher");const artwork=await trigger.locator("[data-project-badge]").boundingBox();assert(artwork&&artwork.width>=36,"36px project icon");
+      assert(icon.width>=60&&icon.height>=44,"prominent project switcher");assert(await trigger.evaluate(el=>{const css=getComputedStyle(el);return css.backgroundColor==="rgba(0, 0, 0, 0)"&&parseFloat(css.borderTopWidth)===0&&css.boxShadow==="none";}),"project selector rests flat against header");const artwork=await trigger.locator("[data-project-badge]").boundingBox();assert(artwork&&artwork.width>=36,"36px project icon");
       assert(icon.x>=search.x+search.width-1,"switcher to right of search");
       assert(Math.abs((icon.y+icon.height/2)-(search.y+search.height/2))<4,"single aligned top row");
     }else assert.equal(await context.getAttribute("data-project-context"),"rail","desktop rail unchanged");
