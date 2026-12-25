@@ -69,12 +69,12 @@ try{
   await page.route("**/api/search/concordance",async r=>{await new Promise(resolve=>setTimeout(resolve,350));await r.continue();});
   await page.goto(base+"/research/resources");
   await page.getByRole("link",{name:/^Strong’s concordance/}).click();
-  const input=page.getByRole("searchbox",{name:"Strong’s number"});
+  const input=page.getByRole("searchbox",{name:/^Strong’s number/});
   await input.fill("h000999997");await page.getByRole("button",{name:"Search",exact:true}).click();
-  await page.locator("[data-research-search-action][aria-busy=true]").waitFor();
+  await page.locator("[data-search-field] button[aria-busy=true]").waitFor();
   await page.getByRole("heading",{name:"H999997 · Hebrew Bible"}).waitFor();
   await page.getByText("20 verses on this page · more available",{exact:true}).waitFor();
-  assert.equal(await page.locator("[data-research-search-action]").getAttribute("aria-busy"),null);
+  assert.equal(await page.locator("main [data-search-field] button").getAttribute("aria-busy"),null);
   assert(await page.locator('p[lang="he"][dir="rtl"]').first().isVisible());
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
   await page.getByRole("button",{name:"Next",exact:true}).click();await page.getByText("5 verses on this page",{exact:true}).waitFor();
@@ -93,10 +93,10 @@ try{
  await page.getByText("Strong’s H999997",{exact:true}).waitFor();
  await global.press("Enter");
  await page.getByRole("heading",{name:"H999997 · Hebrew Bible"}).waitFor();
- failed=true;await page.getByRole("searchbox",{name:"Strong’s number"}).fill("G999996");await page.getByRole("button",{name:"Search",exact:true}).click();
+ failed=true;await page.getByRole("searchbox",{name:/^Strong’s number/}).fill("G999996");await page.getByRole("button",{name:"Search",exact:true}).click();
  await page.getByText("The concordance index is unavailable. Try again when connected.",{exact:true}).waitFor();
  failed=false;await page.getByRole("button",{name:"Try again",exact:true}).click();await page.getByRole("heading",{name:"G999996 · Greek New Testament"}).waitFor();
- await page.getByRole("searchbox",{name:"Strong’s number"}).fill("H999999");await page.getByRole("button",{name:"Search",exact:true}).click();
+ await page.getByRole("searchbox",{name:/^Strong’s number/}).fill("H999999");await page.getByRole("button",{name:"Search",exact:true}).click();
  await page.getByText("No indexed verses on this page for H999999.",{exact:true}).waitFor();
  await page.goto(base+"/read/genesis/1?v=1&resume=0");
  await page.locator('[id="Gen.1.1"] button[data-word-study]').first().click();

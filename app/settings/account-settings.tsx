@@ -59,7 +59,7 @@ export function SecuritySettings({params}:{params:AccountSearchParams}){
 
   return (
     <section id="password" className="grid max-w-lg scroll-mt-24 gap-3" aria-labelledby="password-heading">
-      <p id="password-heading" className="flex items-center gap-2 text-sm text-fg-secondary"><KeyRound aria-hidden="true" className="size-4 shrink-0"/> Verify your current password to change it.</p>
+      <h2 id="password-heading" className="font-semibold">Password</h2>
       {password==="saved"&&<RedirectSuccessToast message="Password changed." parameter="password" value="saved"/>}
       {accountSaveFailed&&passwordErrors[password]&&<RedirectErrorToast message={passwordErrors[password]} parameter="accountSaveFailed"/>}
       {passwordErrors[password]&&<LegalFormError>{passwordErrors[password]}</LegalFormError>}

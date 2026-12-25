@@ -1,5 +1,6 @@
 "use client";
 
+import { ButtonProgress } from "@/app/components/button-progress";
 import { useRef, useState } from "react";
 import { LogOut } from "lucide-react";
 import { accountSecondaryButtonClass } from "@/app/components/account-fields";
@@ -17,7 +18,7 @@ export function InviteSwitchAccountForm({ next }: { next: string }) {
   }}>
     <input type="hidden" name="inviteNext" value={next}/>
     <button type="submit" className={accountSecondaryButtonClass+" disabled:opacity-45 disabled:cursor-wait"} disabled={pending} aria-busy={pending||undefined}>
-      <LogOut aria-hidden="true" className="size-4"/>{pending?"Switching account…":"Use a different account"}
+      <ButtonProgress pending={pending}><LogOut aria-hidden="true" className="size-4"/>Use a different account</ButtonProgress>
     </button>
   </form>;
 }

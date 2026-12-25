@@ -17,7 +17,7 @@ export function PendingInviteAccess({slug,id,kind,revision,level,permissions,rec
      <input type="hidden" name="accessRevision" value={revision}/>
      <AccessFields key={revision+":"+level+":"+permissions.join(",")} initial={level} selected={level==="custom"?permissions:[]} granularAccess/>
      <PendingSubmitButton pendingLabel="Saving access…" className={accountSecondaryButtonClass+" w-fit"}>Save access</PendingSubmitButton>
-     <p className="text-xs text-fg-secondary">The same invitation stays valid. No new link or email is sent.</p>
+     <p className="text-xs text-fg-secondary">The invitation stays valid. No new email is sent.</p>
    </form>
  </details>;
 }

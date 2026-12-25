@@ -1,4 +1,6 @@
 "use client";
+import { SearchField } from "@/app/components/search-field";
+import { segmentClass, segmentTrackClass } from "@/app/components/segment-class";
 import { pageTitleClass } from "@/app/components/page-header";
 import {useEffect,useState} from "react";
 import {researchNameLabel,researchReferenceLabel} from "@/lib/research-display";
@@ -6,13 +8,12 @@ import Link from "next/link";
 import {ChevronLeft,ChevronRight,Map,MapPin,UserRound} from "lucide-react";
 import {Skeleton} from "@/app/components/skeleton";
 import {actionButtonClass} from "@/app/components/action-button";
-import {ResearchSearchAction} from "@/app/components/research-search-action";
 import {StatusNotice} from "@/app/components/status-notice";
 import {entityHref,type ResearchEntitySummary} from "@/lib/research-entities";
 type Kind="all"|"person"|"place";
 type Result={total:number;items:ResearchEntitySummary[];page:number;pageSize:number};
 const button=actionButtonClass("tonal");
-export function PeoplePlacesSearch({people,places,sourceUrl}:{people:number;places:number;sourceUrl:string}){
+export function PeoplePlacesSearch({sourceUrl}:{sourceUrl:string}){
  const [draft,setDraft]=useState(""),[query,setQuery]=useState(""),[kind,setKind]=useState<Kind>("all"),[page,setPage]=useState(1),[attempt,setAttempt]=useState(0);
  const key=JSON.stringify([query,kind,page,attempt]);
  const [response,setResponse]=useState<{key:string;data:Result|null}|null>(null);
@@ -30,13 +31,12 @@ export function PeoplePlacesSearch({people,places,sourceUrl}:{people:number;plac
   return()=>controller.abort();
  },[query,kind,page,key]);
  return <main className="mx-auto flex min-w-0 w-full max-w-4xl flex-1 flex-col gap-3 px-4 py-4 sm:px-6 sm:py-5">
-  <header className="grid gap-1"><div className="flex min-w-0 items-center justify-between gap-2"><h1 className={pageTitleClass}>Biblical people and places</h1><Link href="/research/maps-timelines" className={actionButtonClass("quiet",true)} aria-label="Maps &amp; timelines" title="Maps &amp; timelines"><Map className="size-5" aria-hidden="true"/></Link></div><p className="text-sm text-fg-secondary">{people.toLocaleString("en-US")} people/group entries · {places.toLocaleString("en-US")} places from the attributed source catalog.</p></header>
-  <form role="search" aria-label="People and places" className="flex flex-wrap items-end gap-2" onSubmit={event=>{event.preventDefault();setQuery(draft.trim());setPage(1);setAttempt(n=>n+1);}}>
-   <label className="grid min-w-0 flex-1 gap-1 text-sm font-medium">Name or alias<input type="search" maxLength={100} autoComplete="off" value={draft} onChange={e=>setDraft(e.target.value)} placeholder="Mary, Bethlehem, אַבְרָהָם…" className="min-h-11 w-full min-w-0 rounded-full border border-border-control bg-surface px-4 text-base font-normal focus-visible:outline-2 focus-visible:outline-focus-ring"/></label>
-   <ResearchSearchAction busy={!current}/>
+  <header className="grid gap-1"><div className="flex min-w-0 items-center justify-between gap-2"><h1 className={pageTitleClass}>Biblical people and places</h1><Link href="/research/maps-timelines" className={actionButtonClass("quiet",true)} aria-label="Maps &amp; timelines" title="Maps &amp; timelines"><Map className="size-5" aria-hidden="true"/></Link></div></header>
+  <form role="search" aria-label="People and places" className="min-w-0" onSubmit={event=>{event.preventDefault();setQuery(draft.trim());setPage(1);setAttempt(n=>n+1);}}>
+   <SearchField label="Find a person or place" value={draft} onChange={e=>setDraft(e.target.value)} pending={!current}/>
   </form>
-  <div className="grid grid-cols-3 gap-1 rounded-full bg-md-surface-container p-1" role="group" aria-label="Entity type">
-   {([{id:"all",label:"All"},{id:"person",label:"People"},{id:"place",label:"Places"}] as const).map(item=><button key={item.id} type="button" aria-pressed={kind===item.id} onClick={()=>{setKind(item.id);setPage(1);}} className="min-h-11 rounded-full px-2 text-sm font-medium text-fg-secondary aria-pressed:bg-md-secondary-container aria-pressed:text-fg-primary focus-visible:outline-2 focus-visible:outline-focus-ring">{item.label}</button>)}
+  <div className={`${segmentTrackClass} grid grid-cols-3`} role="group" aria-label="Entity type">
+   {([{id:"all",label:"All"},{id:"person",label:"People"},{id:"place",label:"Places"}] as const).map(item=><button key={item.id} type="button" aria-pressed={kind===item.id} onClick={()=>{setKind(item.id);setPage(1);}} className={segmentClass}>{item.label}</button>)}
   </div>
   {!current?<div className="grid gap-2" aria-busy="true">{Array.from({length:5},(_,i)=><Skeleton key={i} className="h-20 w-full"/>)}</div>:!result?<StatusNotice tone="error" retry={()=>setAttempt(n=>n+1)}>The research catalog could not be loaded.</StatusNotice>:<>
    <p role="status" className="text-sm text-fg-secondary">{result.total.toLocaleString("en-US")} {result.total===1?"entry":"entries"}</p>

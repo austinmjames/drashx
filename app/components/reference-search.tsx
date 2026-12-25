@@ -1,4 +1,5 @@
 "use client";
+import { searchPillClass } from "./search-field";
 import {semanticIcons} from "@/app/components/semantic-icons";
 import {useIdentityCard} from "./identity-card-provider";
 import {useRouteFeedback} from "./route-feedback";
@@ -236,7 +237,7 @@ export function ReferenceSearch({ chapters, numberingByProject, naming = "neutra
       }}>
       <label className="sr-only" htmlFor={`${id}-input`}>Search DrashX</label>
       <div className="flex min-w-0 items-center gap-2">
-        <div data-search-field className="flex min-h-11 min-w-0 flex-1 items-center rounded-full border border-border-control bg-surface focus-within:border-focus-ring focus-within:ring-1 focus-within:ring-focus-ring">
+        <div data-search-field className={`${searchPillClass} flex-1`}>
           <button ref={typeTrigger} data-mobile-search-type={type} type="button"
             aria-label={`Search type: ${searchTypeLabels[type]}`}
             aria-haspopup="menu" aria-expanded={typeOpen}
@@ -300,7 +301,7 @@ export function ReferenceSearch({ chapters, numberingByProject, naming = "neutra
         {searchTypes.map(option => {
           const Icon = option === "all" ? null : typeIcon[option];
           return <button key={option} type="button" role="menuitemradio" aria-checked={type === option} tabIndex={-1}
-            className={`${choice} flex items-center gap-2.5 px-2.5 text-start aria-checked:bg-md-primary-container aria-checked:text-md-on-primary-container`}
+            className={`${choice} flex items-center gap-2.5 px-2.5 text-start aria-checked:bg-md-secondary-container aria-checked:text-md-on-secondary-container`}
             onClick={() => chooseType(option)}>
             {Icon ? <Icon aria-hidden="true" className="size-4 shrink-0" /> : <span aria-hidden="true" className="size-4 shrink-0" />}
             <span className="flex-1">{searchTypeLabels[option]}</span>
@@ -322,7 +323,7 @@ export function ReferenceSearch({ chapters, numberingByProject, naming = "neutra
                 {groupLabels[kind]}
               </div>
               {options.map(({hit,index}) => <div key={hit.href} id={`${id}-result-${index}`} role="option" aria-selected={index===cursor}
-                className={`${choice} flex cursor-pointer items-center gap-2 px-2 py-1.5 aria-selected:bg-md-primary-container aria-selected:text-md-on-primary-container`}
+                className={`${choice} flex cursor-pointer items-center gap-2 px-2 py-1.5 aria-selected:bg-md-secondary-container aria-selected:text-md-on-secondary-container`}
                 onPointerDown={event => {if(event.pointerType === "mouse") event.preventDefault();}} onClick={()=>go(hit)}>
                 <span className="min-w-0 flex-1"><span className="block truncate font-medium">{hit.title}</span>
                   {hit.detail && <span className="line-clamp-1 text-xs text-fg-secondary">{hit.detail}</span>}</span>
@@ -335,7 +336,7 @@ export function ReferenceSearch({ chapters, numberingByProject, naming = "neutra
           : matches?.failed ? "Search is temporarily unavailable."
           : (!project && (type==="article" || type==="commentary")) ? "Open a project to search its writing." : "No matches found."}
       </p>}
-      {canOpenFull && <button type="button" onPointerDown={event=>{if(event.pointerType==="mouse")event.preventDefault();}} onClick={openFullSearch} className="flex min-h-11 w-full items-center gap-2 rounded-lg border-t border-border-subtle px-2 py-1.5 text-start text-sm font-medium text-md-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><Search className="size-4 shrink-0" aria-hidden="true"/> See all Scripture results</button>}
+      {canOpenFull && <button type="button" onPointerDown={event=>{if(event.pointerType==="mouse")event.preventDefault();}} onClick={openFullSearch} className="flex min-h-11 w-full items-center gap-2 rounded-lg border-t border-border-subtle px-2 py-1.5 text-start text-sm font-medium text-fg-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><Search className="size-4 shrink-0" aria-hidden="true"/> See all Scripture results</button>}
       </div>}
       {navigation && <div id={`${id}-browser`} role="dialog" aria-labelledby={`${id}-title`} className={panel}>
         <ReaderBrowser chapters={numberedChapterIndex(chapters,numbering)} naming={naming} position={navigation} titleId={`${id}-title`}

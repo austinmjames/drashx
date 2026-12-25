@@ -1,5 +1,6 @@
 "use client";
 
+import { SearchField } from "@/app/components/search-field";
 import { pageTitleClass } from "@/app/components/page-header";
 import {useEffect,useState,useTransition} from "react";
 import Link from "next/link";
@@ -7,7 +8,6 @@ import {useRouter} from "next/navigation";
 import {ChevronLeft,ChevronRight} from "lucide-react";
 import {Skeleton} from "@/app/components/skeleton";
 import {actionButtonClass} from "@/app/components/action-button";
-import {ResearchSearchAction} from "@/app/components/research-search-action";
 import {StatusNotice} from "@/app/components/status-notice";
 import {normalizeStrongId,strongConcordanceHref} from "@/lib/strongs-lookup";
 import {readerBookName,type ReaderNaming} from "@/lib/reader-names";
@@ -47,14 +47,10 @@ export function ConcordanceSearch({initialId,naming}:{initialId:string|null;nami
  }
  const result=current?.result;
  return <main className="mx-auto flex w-full max-w-4xl min-w-0 flex-1 flex-col gap-3 px-4 py-4 sm:px-6 sm:py-5">
-  <header className="grid gap-1"><h1 className={pageTitleClass}>Strong’s concordance</h1><p className="text-sm text-fg-secondary">Find indexed occurrences and recorded word forms in public Scripture.</p></header>
-  <form onSubmit={submit} className="flex min-w-0 flex-wrap items-end gap-2" role="search" aria-label="Strong’s concordance">
-   <label className="grid min-w-0 flex-1 gap-1 text-sm font-medium">Strong’s number
-    <input type="search" name="strongId" value={query} maxLength={64} autoComplete="off" spellCheck={false} placeholder="H7225 or G2424" aria-invalid={error||undefined} aria-describedby="strong-help" onChange={e=>{setQuery(e.target.value);setError(false);}} className="min-h-11 min-w-0 w-full rounded-full border border-border-control bg-surface px-4 text-base font-normal outline-none focus-visible:outline-2 focus-visible:outline-focus-ring"/>
-   </label>
-   <ResearchSearchAction busy={navigating||!!initialId&&!current}/>
+  <header className="grid gap-1"><h1 className={pageTitleClass}>Strong’s concordance</h1></header>
+  <form onSubmit={submit} className="min-w-0" role="search" aria-label="Strong’s concordance">
+   <SearchField name="strongId" label="Strong’s number, such as H7225 or G2424" placeholder="H7225 or G2424" value={query} maxLength={64} aria-invalid={error||undefined} onChange={e=>{setQuery(e.target.value);setError(false);}} pending={navigating||!!initialId&&!current}/>
   </form>
-  <p id="strong-help" className="text-xs text-fg-secondary">Start with H for Hebrew or G for Greek. Project text is not searched.</p>
   {error&&<StatusNotice tone="error">Enter a valid Strong’s number, such as H7225 or G2424.</StatusNotice>}
   {initialId&&!current&&<div aria-busy="true" className="grid gap-2"><Skeleton className="h-20 w-full"/>{Array.from({length:4},(_,i)=><Skeleton key={i} className="h-24 w-full"/>)}</div>}
   {current&&(current.failed||!result?.indexed)&&<section className="grid gap-2"><StatusNotice tone="warning">The concordance index is unavailable. Try again when connected.</StatusNotice><div className="flex flex-wrap gap-2"><button type="button" className={button+" w-fit"} onClick={()=>setAttempt(n=>n+1)}>Try again</button>{trail.length>1&&<button type="button" className={button} onClick={()=>setTrail(t=>t.slice(0,-1))}>Previous page</button>}</div></section>}
@@ -71,7 +67,7 @@ export function ConcordanceSearch({initialId,naming}:{initialId:string|null;nami
     <p role="status" className="text-sm text-fg-secondary">{result.matches.length} {result.matches.length===1?"verse":"verses"} on this page{result.next!==null?" · more available":""}</p>
     {!result.matches.length&&<p className="rounded-xl bg-md-surface-container p-4 text-sm text-fg-secondary">No indexed verses on this page for {result.id}.</p>}
     <ol className="divide-y divide-border-subtle rounded-2xl bg-md-surface-container p-1">{result.matches.map(match=><li key={match.osisId}><Link href={`/read/${match.book}/${match.chapter}?v=${match.verse}&resume=0`} prefetch={false} className="grid min-w-0 gap-2 rounded-xl p-3 focus-visible:outline-2 focus-visible:outline-focus-ring hover:bg-md-surface-high">
-     <span className="flex min-w-0 items-center justify-between gap-2 font-medium text-md-primary"><span>{readerBookName(naming,match.book,match.title)} {match.chapter}:{match.verse}</span><ChevronRight className="size-4 shrink-0 rtl:rotate-180" aria-hidden="true"/></span>
+     <span className="flex min-w-0 items-center justify-between gap-2 font-medium text-fg-primary"><span>{readerBookName(naming,match.book,match.title)} {match.chapter}:{match.verse}</span><ChevronRight className="size-4 shrink-0 rtl:rotate-180" aria-hidden="true"/></span>
      <p lang={match.lang} dir={match.lang==="he"?"rtl":"ltr"} className={match.lang==="he"?"scripture-he text-right":"scripture-grc"}>{match.original||"Original text unavailable."}</p>
      <p lang="en" className="text-sm leading-6">{match.translation||"Translation unavailable."}</p>
      <span className="text-xs text-fg-secondary">{match.translationTitle} · Public reader</span>

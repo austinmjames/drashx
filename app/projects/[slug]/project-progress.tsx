@@ -107,7 +107,7 @@ export function ProjectProgress({ progress, slug }: {
               <>
                 <div className="grid grid-cols-[auto_minmax(0,11rem)] items-center justify-start gap-2 px-2 text-sm font-medium">
                   <span>Sort by</span>
-                  <SelectMenu label="Sort by" fullWidth value={sortOrder} descriptionId="book-coverage-sort-help"
+                  <SelectMenu quiet label="Sort by" fullWidth value={sortOrder} descriptionId="book-coverage-sort-help"
                     options={[{value:"canon",label:"Canon order"},{value:"progress",label:"Progress"}]} onChange={setSortOrder}/>
                 </div>
                 <p id="book-coverage-sort-help" className="px-2 text-sm text-fg-secondary">

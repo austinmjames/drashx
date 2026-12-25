@@ -1,14 +1,14 @@
 "use client";
 
+import { EditorFooter, EditorToolbar, editorCardClass, editorTitleClass } from "@/app/components/editor-chrome";
 import { EditorContent, useEditor, useEditorState } from "@tiptap/react";
 import type { Node as ProseMirrorNode } from "@tiptap/pm/model";
 import OrderedList from "@tiptap/extension-ordered-list";
 import StarterKit from "@tiptap/starter-kit";
-import { Bold, Heading2, Heading3, Italic, List, ListOrdered, Save, Underline, X } from "lucide-react";
+import { Bold, Heading2, Heading3, Italic, List, ListOrdered, Underline } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useTransition, type FormEvent } from "react";
-import { accountButtonClass, accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
-import { HelpPopover } from "@/app/components/help-popover";
+import { accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
 import { StatusNotice } from "@/app/components/status-notice";
 import { showActionToast } from "@/app/components/action-toast";
 import { WritingWordCount } from "@/app/components/writing-word-count";
@@ -23,7 +23,6 @@ import { ManuscriptFootnoteControls } from "@/app/components/manuscript-footnote
 import { useActionConfirmation } from "@/app/components/action-confirmation";
 import {commentaryDraftStorage} from "@/lib/commentary-draft";
 import {keepArticleDraft,recoverArticleDraft,discardArticleDraft,type ArticleDraft,type ArticleDraftScope} from "@/lib/article-draft";
-import { referenceIconButton, ReferenceToolContents } from "../reference-toolbar-icons";
 
 const StyledNumbers = OrderedList.extend({
   addAttributes() {
@@ -41,6 +40,7 @@ export function IntroEditor({ title, hideTitle = false, document, planLimit=LEGA
   const label = useId();
   const [pending, transition] = useTransition();
   const [error, setError] = useState("");
+  const [optionsOpen,setOptionsOpen]=useState(false);
   const [baseTitle]=useState(title),[baseHideTitle]=useState(hideTitle),[baseRevision]=useState(revision??"new");
   const [localScope]=useState(draftScope);
   const [draftReady,setDraftReady]=useState(!localScope),[recovered,setRecovered]=useState<ArticleDraft|null>(null),[showOlder,setShowOlder]=useState(false);
@@ -53,8 +53,8 @@ export function IntroEditor({ title, hideTitle = false, document, planLimit=LEGA
   const [initialDocument] = useState(() => document ? numberedArticleEditorDocument(document) : undefined);
   const editor = useEditor({extensions, immediatelyRender:false, content:initialDocument,
     onCreate:({editor:created})=>setBaselineProse(created.state.doc),
-    editorProps:{attributes:{role:"textbox","aria-labelledby":label,"aria-multiline":"true",spellcheck:"true",dir:"auto",
-      class:"mx-auto w-full min-w-0 min-h-[50dvh] max-w-[76ch] bg-canvas px-3 py-4 leading-relaxed sm:px-4 sm:py-5 [overflow-wrap:anywhere] focus:outline-none [&_h2]:my-3 [&_h2]:text-2xl [&_h2]:font-semibold [&_h3]:my-3 [&_h3]:text-xl [&_h3]:font-semibold [&_ul]:list-disc [&_ol]:list-decimal [&_ol]:ps-7 [&_ul]:ps-7 [&_p+p]:mt-3"}},
+    editorProps:{attributes:{role:"textbox","aria-labelledby":label,"aria-multiline":"true",spellcheck:"true",dir:"auto","data-editor-text":"",
+      class:"mx-auto w-full min-w-0 min-h-[50dvh] max-w-[76ch] px-3 py-4 leading-relaxed sm:px-4 sm:py-5 [overflow-wrap:anywhere] focus:outline-none [&_h2]:my-3 [&_h2]:text-2xl [&_h2]:font-semibold [&_h3]:my-3 [&_h3]:text-xl [&_h3]:font-semibold [&_ul]:list-disc [&_ol]:list-decimal [&_ol]:ps-7 [&_ul]:ps-7 [&_p+p]:mt-3"}},
   });
   const prose = useEditorState({ editor, selector: ({ editor }) => editor?.state.doc });
   // Compare normalized editor nodes, so initial document hydration and selection changes
@@ -112,13 +112,13 @@ export function IntroEditor({ title, hideTitle = false, document, planLimit=LEGA
     bullet:e?.isActive("bulletList")??false, list:e?.isActive("orderedList")??false,
   })});
   const tools = [
-    {name:"Heading",Icon:Heading2,on:formats?.h2,go:()=>editor?.chain().focus().toggleHeading({level:2}).run()},
-    {name:"Subheading",Icon:Heading3,on:formats?.h3,go:()=>editor?.chain().focus().toggleHeading({level:3}).run()},
-    {name:"Bold",Icon:Bold,on:formats?.bold,go:()=>editor?.chain().focus().toggleBold().run()},
-    {name:"Italic",Icon:Italic,on:formats?.italic,go:()=>editor?.chain().focus().toggleItalic().run()},
-    {name:"Underline",Icon:Underline,on:formats?.underline,go:()=>editor?.chain().focus().toggleUnderline().run()},
-    {name:"Bulleted list",Icon:List,on:formats?.bullet,go:()=>editor?.chain().focus().toggleBulletList().run()},
-    {name:"Ordered list",Icon:ListOrdered,on:formats?.list,go:()=>editor?.chain().focus().toggleOrderedList().run()},
+    {label:"Heading",icon:Heading2,active:formats?.h2,toggle:()=>editor?.chain().focus().toggleHeading({level:2}).run()},
+    {label:"Subheading",icon:Heading3,active:formats?.h3,toggle:()=>editor?.chain().focus().toggleHeading({level:3}).run()},
+    {label:"Bold",icon:Bold,active:formats?.bold,toggle:()=>editor?.chain().focus().toggleBold().run()},
+    {label:"Italic",icon:Italic,active:formats?.italic,toggle:()=>editor?.chain().focus().toggleItalic().run()},
+    {label:"Underline",icon:Underline,active:formats?.underline,toggle:()=>editor?.chain().focus().toggleUnderline().run()},
+    {label:"Bulleted list",icon:List,active:formats?.bullet,toggle:()=>editor?.chain().focus().toggleBulletList().run()},
+    {label:"Ordered list",icon:ListOrdered,active:formats?.list,toggle:()=>editor?.chain().focus().toggleOrderedList().run()},
   ];
   function submit(e:FormEvent<HTMLFormElement>) {
     e.preventDefault(); if (!editor||blocked||submitting.current) return;
@@ -144,8 +144,7 @@ export function IntroEditor({ title, hideTitle = false, document, planLimit=LEGA
       finally{submitting.current=false;}
     });
   }
-  return <><ManuscriptFootnoteControls editor={editor} disabled={pending||blocked} buttonClass={referenceIconButton} sources={sources}
-    icon={<ReferenceToolContents kind="footnote" label="Add footnote" />}
+  return <><ManuscriptFootnoteControls editor={editor} disabled={pending||blocked} sources={sources}
     render={({button,list})=><form data-dx-authoring-editor data-dx-authoring-dirty={dirty} aria-busy={pending||!draftReady} onSubmit={submit} className="grid min-w-0 w-full grid-cols-[minmax(0,1fr)] gap-4">
     {baseRevision!=="new"&&<input type="hidden" name="articleRevision" value={baseRevision}/>}
     {recovered&&<StatusNotice tone="warning"><div ref={recovery} className="grid gap-2">
@@ -155,50 +154,34 @@ export function IntroEditor({ title, hideTitle = false, document, planLimit=LEGA
       </div>{showOlder&&<label className="grid gap-1">Recovered draft text<textarea readOnly rows={5} className={accountControlClass} dir="auto" value={[recovered.title,introDocumentText(recovered.document),...introFootnotes(recovered.document).map(note=>`${note.number}. ${footnotePlainText(note.body)}`)].filter(Boolean).join("\n\n")}/></label>}
     </div></StatusNotice>}
     <fieldset disabled={pending||blocked} inert={blocked} className="grid min-w-0 w-full grid-cols-[minmax(0,1fr)] gap-4">
-    <div className="grid min-w-0 gap-2 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
-      <label className="grid min-w-0 gap-1 text-sm font-medium">Title
-        <input name="title" dir="auto" required pattern={".*\\S.*"} spellCheck maxLength={200}
-          className={accountControlClass} value={draftTitle} onChange={event=>setDraftTitle(event.target.value)}/>
-      </label>
-      <div className="flex items-center gap-2">
-        <label className="inline-flex min-h-11 w-fit items-center gap-2 text-sm">
-          <input type="checkbox" name="hideTitle" checked={draftHideTitle} onChange={event=>setDraftHideTitle(event.target.checked)} className="size-5 accent-md-primary" />
-          Hide title in PDF
-        </label>
-        <HelpPopover label="About hiding the article title">
-          Leave the heading out of the PDF. The title stays visible in the project.
-        </HelpPopover>
-      </div>
-    </div>
-    <div className="flex min-w-0 flex-wrap items-baseline justify-between gap-x-2">
-      <div id={label} className="text-sm font-medium">Article text</div>
-      {editor && <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1"><WritingWordCount count={wordCount}/><span aria-label="Article character count" className={count>allowed?"text-xs font-medium text-status-error":"text-xs text-fg-secondary"}>{articleCountLabel(count)} / {articleCountLabel(allowed)} characters</span></div>}
-    </div>
-    {savedCount>planLimit&&<p className="text-xs text-fg-secondary">Your current limit is {articleCountLabel(planLimit)} characters. This existing article can be edited without increasing its saved length.</p>}
-    <div className="min-w-0 rounded-2xl border border-border-control focus-within:ring-2 focus-within:ring-focus-ring">
-      <div role="group" aria-label="Formatting controls" className="sticky top-[var(--site-header-height,5rem)] z-10 flex flex-wrap items-center gap-1 rounded-t-2xl bg-md-surface-container p-1">
-        {tools.map(({name,Icon,on,go})=><button key={name} type="button" disabled={!editor || pending} title={name} aria-label={name} aria-pressed={Boolean(on)}
-          className="inline-flex size-11 items-center justify-center rounded-full aria-pressed:bg-md-secondary-container focus-visible:outline-2 focus-visible:outline-focus-ring"
-          onMouseDown={e=>e.preventDefault()} onClick={go}><Icon aria-hidden="true" className="size-5"/></button>)}
+    <div className={editorCardClass}>
+      <div className="border-b border-border-subtle"><input name="title" aria-label="Title" placeholder="Title" dir="auto" required pattern={".*\\S.*"} spellCheck maxLength={200}
+        className={editorTitleClass} value={draftTitle} onChange={event=>setDraftTitle(event.target.value)}/></div>
+      <span id={label} className="sr-only">Article text</span>
+      <EditorToolbar tools={tools} disabled={!editor||pending} className="sticky top-[var(--site-header-height,5rem)] z-10">
         {button}
-        {editor&&sources&&<CitationInsert editor={editor} sources={sources} className={referenceIconButton}/>}
-      </div>
+        {editor&&sources&&<CitationInsert editor={editor} sources={sources}/>}
+      </EditorToolbar>
       <EditorContent editor={editor} className="min-w-0 w-full max-w-full"/>
+      {list&&<div className="px-3 pb-3">{list}</div>}
+      <div className="sticky bottom-[calc(3.75rem+env(safe-area-inset-bottom))] z-20 rounded-b-2xl bg-surface xl:bottom-0">
+        {error && <div className="border-t border-border-subtle p-2"><StatusNotice tone="error">{error}</StatusNotice></div>}
+        <EditorFooter options={{label:"Editor options",open:optionsOpen,controls:`${label}-options`,onToggle:()=>setOptionsOpen(open=>!open)}}
+          save={{label:"Save article",pending,disabled:!editor}} cancel={onCancel||cancelHref?{disabled:pending||blocked,onClick:event=>void cancelEditor(event.currentTarget)}:undefined}>
+          {editor&&<WritingWordCount count={wordCount}/>}
+          {editor&&count>allowed*0.8&&<span aria-label="Article character count" className={count>allowed?"font-medium text-status-error":undefined}>{articleCountLabel(count)} / {articleCountLabel(allowed)} characters</span>}
+        </EditorFooter>
+        <div id={`${label}-options`} hidden={!optionsOpen} className="border-t border-border-subtle px-3 py-1">
+          <label className="flex min-h-11 w-fit items-center gap-2 text-sm">
+            <input type="checkbox" name="hideTitle" checked={draftHideTitle} onChange={event=>setDraftHideTitle(event.target.checked)} className="size-5" />
+            Hide title in PDF
+          </label>
+        </div>
+      </div>
     </div>
-    {list}
+    {savedCount>planLimit&&<p className="text-xs text-fg-secondary">Your limit is {articleCountLabel(planLimit)} characters. You can edit this article, but not make it longer.</p>}
     {mayHaveSaved&&!recovered&&baseRevision==="new"&&!pending&&<StatusNotice tone="warning">A previous save may have reached the server. Check the article list before saving again.</StatusNotice>}
     {draftUnavailable&&<StatusNotice tone="warning">The latest draft could not be stored in this tab. Keep this editor open or copy the text before leaving.</StatusNotice>}
-    <div className="sticky bottom-[calc(3.75rem+env(safe-area-inset-bottom))] z-20 grid min-w-0 gap-2 rounded-xl border border-border-subtle bg-canvas p-2 xl:bottom-0">
-      {error && <StatusNotice tone="error">{error}</StatusNotice>}
-      <div className="flex flex-wrap gap-2">
-      <button type="submit" className={accountButtonClass} disabled={pending || !editor}>
-        <Save aria-hidden="true" className="size-4"/>{pending ? "Saving…" : "Save article"}
-      </button>
-      {(onCancel||cancelHref) && <button type="button" disabled={pending||blocked} onClick={event=>void cancelEditor(event.currentTarget)} className={accountSecondaryButtonClass}>
-        <X aria-hidden="true" className="size-4"/> Cancel
-      </button>}
-      </div>
-    </div>
   </fieldset>
   </form>} />{confirmationDialog}</>;
 }

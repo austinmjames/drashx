@@ -265,7 +265,7 @@ function CoverageSwatches({lane,prefs}:{lane:CoverageLane;prefs:ReaderCoveragePr
       <p className="text-xs text-fg-secondary">{heading} · {selected==="default"?COVERAGE_LABELS[resolveCoverageColor(lane,selected)]:COVERAGE_LABELS[selected]}</p>
       <button type="button" aria-label={heading+": Default"} aria-pressed={selected==="default"}
         onClick={()=>updateReaderPrefs({coverage:chooseCoverageColor(prefs,lane,"default")})}
-        className={`min-h-11 rounded-full px-3 text-xs font-semibold focus-visible:outline-2 focus-visible:outline-focus-ring ${selected==="default"?"bg-md-secondary-container text-md-on-secondary-container":"text-md-primary hover:bg-md-surface-high"}`}>Default</button>
+        className={`min-h-11 rounded-full px-3 text-xs font-semibold focus-visible:outline-2 focus-visible:outline-focus-ring ${selected==="default"?"bg-md-secondary-container text-md-on-secondary-container":"text-fg-secondary hover:bg-md-surface-high"}`}>Default</button>
     </div>
     <div className="flex min-w-0 flex-wrap items-center gap-1">
       {COVERAGE_COLORS.map(color=><button key={color} type="button" aria-label={heading+": "+COVERAGE_LABELS[color]} aria-pressed={selected===color}
@@ -303,7 +303,7 @@ function StepControl({
         value={step}
         aria-labelledby={labelId}
         aria-valuetext={FONT_STEP_LABELS[step]}
-        className="h-11 w-full cursor-pointer accent-md-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+        className="h-11 w-full cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
         onChange={(event) => onChange(Number(event.currentTarget.value) as FontStep)}
       />
     </div>

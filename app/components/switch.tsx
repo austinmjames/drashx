@@ -3,8 +3,8 @@ import type { ReactNode } from "react";
 
 /** The drawn part of a switch (#497). For a button with role="switch"; `busy` replaces the mark while saving. */
 export function SwitchTrack({ checked, busy }: { checked: boolean; busy?: ReactNode }) {
-  return <span data-switch-track aria-hidden="true" className={`relative h-6 w-10 shrink-0 rounded-full border-2 ${checked ? "border-md-primary bg-md-primary" : "border-border-control bg-surface"}`}>
-    <span data-switch-thumb className={`absolute top-0.5 grid size-4 place-items-center rounded-full ${checked ? "end-0.5 bg-md-on-primary text-md-primary" : "start-0.5 bg-fg-secondary text-surface"}`}>
+  return <span data-switch-track aria-hidden="true" className={`relative h-6 w-10 shrink-0 rounded-full border-2 ${checked ? "border-fg-primary bg-inverted" : "border-border-control bg-surface"}`}>
+    <span data-switch-thumb className={`absolute top-0.5 grid size-4 place-items-center rounded-full ${checked ? "end-0.5 bg-fg-inverted text-fg-primary" : "start-0.5 bg-fg-secondary text-surface"}`}>
       {busy || (checked ? <Check className="size-3" /> : <Minus className="size-3" />)}
     </span>
   </span>;
@@ -22,8 +22,8 @@ export function Switch({ label, grouped = false, disabled = false, name, default
     <span className="relative inline-flex h-6 w-10 shrink-0 items-center">
       <input type="checkbox" role="switch" name={name} disabled={disabled} defaultChecked={defaultChecked} checked={checked} onChange={onChange && (event => onChange(event.target.checked))}
         className="peer absolute inset-0 z-10 m-0 size-full cursor-pointer opacity-0 disabled:cursor-default" />
-      <span data-switch-track aria-hidden="true" className="absolute inset-0 rounded-full border-2 border-border-control bg-surface peer-checked:border-md-primary peer-checked:bg-md-primary peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-focus-ring peer-disabled:opacity-50" />
-      <span data-switch-thumb aria-hidden="true" className="pointer-events-none absolute start-1 grid size-4 place-items-center rounded-full bg-fg-secondary text-surface transition-transform peer-checked:translate-x-4 peer-checked:bg-md-on-primary peer-checked:text-md-primary rtl:peer-checked:-translate-x-4 motion-reduce:transition-none">
+      <span data-switch-track aria-hidden="true" className="absolute inset-0 rounded-full border-2 border-border-control bg-surface peer-checked:border-fg-primary peer-checked:bg-inverted peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-focus-ring peer-disabled:opacity-50" />
+      <span data-switch-thumb aria-hidden="true" className="pointer-events-none absolute start-1 grid size-4 place-items-center rounded-full bg-fg-secondary text-surface transition-transform peer-checked:translate-x-4 peer-checked:bg-fg-inverted peer-checked:text-fg-primary rtl:peer-checked:-translate-x-4 motion-reduce:transition-none">
         <Check className="hidden size-3 group-has-checked:block" /><Minus className="size-3 group-has-checked:hidden" />
       </span>
     </span>

@@ -1,3 +1,4 @@
+import { StatusLine } from "@/app/components/status-line";
 import type { ReactNode } from "react";
 import { accountControlClass } from "./account-fields";
 
@@ -8,6 +9,6 @@ export const fieldClass = "grid min-w-0 content-start gap-1 text-sm font-medium"
 export function Field({ label, help, error, helpId, children }: { label: string; help?: string; error?: string; helpId?: string; children: ReactNode }) {
   return <div className="grid min-w-0 content-start gap-1">
     <label className={fieldClass}>{label}{children}</label>
-    {(error || help) && <p id={helpId} role={error ? "alert" : undefined} className={`text-xs ${error ? "text-status-error" : "text-fg-secondary"}`}>{error || help}</p>}
+    {(error || help) && (error ? <StatusLine error id={helpId}>{error}</StatusLine> : <p id={helpId} className="text-[13px] leading-5 text-fg-secondary">{help}</p>)}
   </div>;
 }

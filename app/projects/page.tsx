@@ -66,7 +66,7 @@ async function ProjectList({searchParams}:{searchParams:Promise<Record<string,st
       {!invitations.length&&!query.inviteResponse&&<Suspense fallback={null}><LandingReferralReminder landing="/projects"/></Suspense>}
       <PageHeader title="Projects" actions={<AddActionLink href="/projects/new" label="New project" icon={FolderPlus} variant="primary"/>}/>
       {(invitations.length>0||query.inviteResponse)&&<section id="invitations" aria-labelledby="invitations-title" className="grid min-w-0 gap-3 scroll-mt-32">
-        <h2 id="invitations-title" className="flex items-center gap-2 text-base font-semibold"><Mail aria-hidden="true" className="size-5"/>Project invitations{invitations.length>0&&<span className="rounded-full bg-md-primary px-2 py-0.5 text-xs text-md-on-primary">{invitations.length}</span>}</h2>
+        <h2 id="invitations-title" className="flex items-center gap-2 text-base font-semibold"><Mail aria-hidden="true" className="size-5"/>Project invitations{invitations.length>0&&<span className="rounded-full bg-inverted px-2 py-0.5 text-xs text-fg-inverted">{invitations.length}</span>}</h2>
         {query.inviteResponse==="declined"&&<StatusNotice tone="success">Invitation declined.</StatusNotice>}
         {query.inviteResponse==="unavailable"&&<StatusNotice tone="warning">The invitation changed or is no longer available. Review the latest invitation, or finish account verification and legal acceptance.</StatusNotice>}
         <ul className="grid gap-2">

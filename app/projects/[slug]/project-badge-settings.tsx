@@ -1,9 +1,10 @@
 "use client";
 
+import { IconAction } from "@/app/components/icon-action";
 import { useId, useRef, useState, useTransition, type ReactNode } from "react";
-import { Pencil, RotateCcw, Save, X } from "lucide-react";
+import { Pencil, RotateCcw, X } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { accountButtonClass, accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
+import { accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
 import { dialogSurfaceClass } from "@/app/components/dialog-surface";
 import { ProjectIconBuilder } from "@/app/components/project-icon/ProjectIconBuilder";
 import type { ProjectIconConfig, ProjectIconPreviewSurface } from "@/app/components/project-icon/types";
@@ -21,7 +22,7 @@ function Choices<T extends string>({ name,label,choices,value,onChange,icon }: {
     <div className="dx-scroll flex min-w-0 snap-x gap-1 overflow-x-auto overscroll-x-contain pb-2">
       {choices.map(choice=><label key={choice} className="relative w-20 shrink-0 snap-start cursor-pointer">
         <input type="radio" name={name} value={choice} checked={value===choice} onChange={()=>onChange(choice)} onFocus={event=>event.currentTarget.parentElement?.scrollIntoView({block:"nearest",inline:"nearest"})} className="peer sr-only"/>
-        <span className="flex min-h-14 min-w-0 flex-col items-center justify-center gap-1 rounded-xl border border-border-subtle px-1 py-1 text-[11px] text-fg-secondary peer-checked:border-md-primary peer-checked:bg-md-secondary-container peer-checked:text-fg-primary peer-focus-visible:outline-2 peer-focus-visible:outline-focus-ring peer-disabled:opacity-50">
+        <span className="flex min-h-14 min-w-0 flex-col items-center justify-center gap-1 rounded-xl border border-border-subtle px-1 py-1 text-[11px] text-fg-secondary peer-checked:border-fg-primary peer-checked:bg-md-secondary-container peer-checked:text-fg-primary peer-focus-visible:outline-2 peer-focus-visible:outline-focus-ring peer-disabled:opacity-50">
           {icon(choice)}<span className="max-w-full text-center leading-tight">{badgeOptionLabel(choice)}</span>
         </span>
       </label>)}
@@ -106,7 +107,7 @@ export function ProjectBadgeSettings({ slug, name, saved, richIconsReady }: { sl
         </label>}
       </fieldset>
       <div className="flex flex-wrap gap-2">
-        <button className={`${accountButtonClass} disabled:cursor-not-allowed disabled:opacity-45`} type="submit" disabled={pending || !custom || (draft.symbol==="letter"&&!parseBadgeGlyph(draft.letter))} aria-busy={activeMode === "save" || undefined}><Save aria-hidden="true" className="size-4"/>{activeMode === "save" ? "Saving…" : "Save icon"}</button>
+        <IconAction action="save" label="Save icon" pending={activeMode === "save"} disabled={(pending&&activeMode!=="save") || !custom || (draft.symbol==="letter"&&!parseBadgeGlyph(draft.letter))}/>
         {(saved || custom) && <button type="button" className={`${accountSecondaryButtonClass} disabled:cursor-wait disabled:opacity-45`} onClick={() => save("reset", new FormData())}
           disabled={pending} aria-busy={activeMode === "reset" || undefined}><RotateCcw aria-hidden="true" className="size-4"/>{activeMode === "reset" ? "Resetting…" : "Reset to automatic"}</button>}
       </div>

@@ -30,7 +30,7 @@ export function OriginalSourceSelector({book,project,choices,defaultTitle,onChoo
 }
 export function OriginalSourceLabel(){
  const {edition,requested,reset}=useContext(SourceContext);
- if(!edition)return requested?<div className="mt-1 flex flex-wrap items-center gap-1 text-xs text-fg-secondary" data-original-source-fallback><p>Default original source shown. Selected edition is unavailable for this chapter.</p><button type="button" onClick={reset} className="min-h-11 rounded-full px-2 text-md-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring">Reset source</button></div>:null;
+ if(!edition)return requested?<div className="mt-1 flex flex-wrap items-center gap-1 text-xs text-fg-secondary" data-original-source-fallback><p>Default original source shown. Selected edition is unavailable for this chapter.</p><button type="button" onClick={reset} className="min-h-11 rounded-full px-2 text-fg-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring">Reset source</button></div>:null;
  return <div data-original-source-label className="mt-1 grid gap-0.5 text-xs text-fg-secondary"><p><span className="font-medium text-fg-primary">{edition.title} · {edition.version}</span> · Read-only source</p><p>{edition.attribution} <a href={edition.sourceUrl} className="text-md-primary underline" target="_blank" rel="noopener noreferrer">Source</a> · <a href={edition.licenseUrl} className="text-md-primary underline" target="_blank" rel="noopener noreferrer">{edition.license==="public-domain"?"Public domain":"CC BY 4.0"}</a></p></div>;
 }
 export function OriginalSourceVerse({texts,children}:{texts?:PublicOriginalTexts;children:ReactNode}){

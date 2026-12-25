@@ -1,5 +1,6 @@
 "use client";
 
+import { ButtonProgress } from "@/app/components/button-progress";
 import Link from "next/link";
 import { BookOpen, Info, Languages, ListTree } from "lucide-react";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
@@ -13,7 +14,7 @@ import type { WordReferencePage } from "@/lib/word-references";
 type Tab = "info" | "references";
 const tabs: Tab[] = ["info", "references"];
 const compactControl = "inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 px-2.5 text-xs font-medium text-fg-secondary hover:bg-md-surface-high hover:text-fg-primary focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-focus-ring";
-const primaryTabClass = `${compactControl} rounded-t-lg border-b-2 border-transparent aria-selected:border-md-primary aria-selected:text-md-primary`;
+const primaryTabClass = `${compactControl} rounded-t-lg border-b-2 border-transparent aria-selected:border-fg-primary aria-selected:text-fg-primary`;
 const languageButtonClass = `${compactControl} rounded-lg aria-pressed:bg-md-secondary-container aria-pressed:text-md-on-secondary-container`;
 const tabLabels = { info: { label: "Info", Icon: Info }, references: { label: "References", Icon: ListTree } };
 const languages = [
@@ -121,7 +122,7 @@ function WordReferences({ osis, position, project, naming = "neutral", numbering
             {page.matches.map(match => (
               <li key={match.osisId} className="grid gap-0.5 py-2">
                 <Link href={chapterDestination(project, match.book, match.chapter, match.verse)} onClick={onFollow}
-                  className="inline-flex min-h-11 w-fit items-center rounded-lg px-1 font-semibold text-md-primary hover:underline focus-visible:outline-2 focus-visible:outline-focus-ring"
+                  className="inline-flex min-h-11 w-fit items-center rounded-lg px-1 font-semibold text-fg-primary hover:underline focus-visible:outline-2 focus-visible:outline-focus-ring"
                   aria-current={match.osisId === osis ? "location" : undefined}>{readerBookName(naming,match.book,match.title)} {projectVerseLabel(numbering,bookRef(match.book)?.osis ?? "",{chapter:match.chapter,verse:match.verse})}</Link>
                 {language === "original" ? (
                   <p lang={match.lang} dir={match.lang === "he" ? "rtl" : "ltr"} className={`wrap-anywhere px-1 ${match.lang === "he" ? "scripture-he text-right" : "scripture-grc"}`}>{match.original || "Original text unavailable."}</p>
@@ -135,9 +136,9 @@ function WordReferences({ osis, position, project, naming = "neutral", numbering
 
         </>
       )}
-      {page?.next != null && !failed && <button type="button" disabled={loading} onClick={more}
-            className="min-h-11 w-fit rounded-full px-3 font-semibold text-md-primary focus-visible:outline-2 focus-visible:outline-focus-ring">
-            {loading ? "Loading references…" : "Load more references"}
+      {page?.next != null && !failed && <button type="button" disabled={loading} aria-busy={loading || undefined} onClick={more}
+            className="min-h-11 w-fit rounded-full px-3 font-semibold text-fg-primary focus-visible:outline-2 focus-visible:outline-focus-ring">
+            <ButtonProgress pending={loading}>Load more references</ButtonProgress>
           </button>}
       {loading && !page ? <p role="status" className="text-fg-secondary">Loading references…</p> : null}
       {failed ? <StatusNotice tone="error" retrying={loading} retry={() => {

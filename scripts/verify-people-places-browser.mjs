@@ -35,7 +35,7 @@ try{
   await page.goto(base+"/research/resources");
   await page.getByRole("link",{name:/^People & places/}).click();
   await page.getByRole("heading",{name:"Biblical people and places",exact:true}).waitFor();
-  const input=page.getByRole("searchbox",{name:"Name or alias"});
+  const input=page.getByRole("searchbox",{name:"Find a person or place"});
   const wife=data.entities.find(e=>e.name==="a_wife_of_Eliphaz");
   const wifeLink=page.locator('a[href="'+path(wife)+'"]');
   await wifeLink.getByText("A wife of Eliphaz",{exact:true}).waitFor();
@@ -69,9 +69,9 @@ try{
 
   await page.getByRole("button",{name:"People",exact:true}).click();
   await input.fill("Mary");await input.press("Enter");
-  await page.locator("[data-research-search-action][aria-busy=true]").waitFor();
+  await input.locator("..").locator("button[aria-busy=true]").waitFor();
   await page.getByText("Mary",{exact:true}).first().waitFor();
-  assert.equal(await page.locator("[data-research-search-action]").getAttribute("aria-busy"),null);
+  assert.equal(await input.locator("..").getByRole("button",{name:"Search",exact:true}).getAttribute("aria-busy"),null);
   assert.equal(await page.getByText("Mary",{exact:true}).count(),5);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
   await page.getByRole("button",{name:"Places",exact:true}).click();

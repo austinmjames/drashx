@@ -18,7 +18,7 @@ assert.match(src, /More references could not be loaded\./, "distinguish paginati
 assert.match(src, /if \(page\?\.next != null\) \{ void more\(\); return; \}/, "Try again must retry loading the next page when pagination fails");
 assert.match(
   src,
-  /min-h-11 w-fit rounded-full px-3 font-semibold text-md-primary focus-visible:outline-2 focus-visible:outline-focus-ring/,
+  /min-h-11 w-fit rounded-full px-3 font-semibold text-fg-primary focus-visible:outline-2 focus-visible:outline-focus-ring/,
   "Try again button must keep 44px touch target and visible focus ring",
 );
 assert.doesNotMatch(src, /\{!page && <button[^>]*>Try again<\/button>\}/, "Try again must not be hidden after pagination failure");

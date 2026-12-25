@@ -1,7 +1,8 @@
 "use client";
 
+import { ButtonProgress } from "@/app/components/button-progress";
 import {clearReferralPrefill} from "@/lib/referral-prefill";
-import { LoaderCircle, LogIn } from "lucide-react";
+import { LogIn } from "lucide-react";
 import { useActionState, useState } from "react";
 import { login, type LoginError } from "@/app/actions/auth";
 import { authenticationButtonClass, accountControlClass } from "@/app/components/account-fields";
@@ -35,11 +36,8 @@ export function LoginFields({ next, initialError }: { next: string; initialError
         <input name="password" type="password" required autoComplete="current-password" aria-invalid={error === "credentials" || undefined}
           readOnly={pending} className={accountControlClass} />
       </label>
-      <button type="submit" className={`${authenticationButtonClass} disabled:cursor-wait disabled:opacity-70`} disabled={pending}>
-        {pending
-          ? <LoaderCircle aria-hidden="true" className="size-4 motion-safe:animate-spin" />
-          : <LogIn aria-hidden="true" className="size-4" />}
-        {pending ? "Logging in…" : "Log in"}
+      <button type="submit" className={`${authenticationButtonClass} disabled:cursor-wait disabled:opacity-70`} disabled={pending} aria-busy={pending || undefined}>
+        <ButtonProgress pending={pending}><LogIn aria-hidden="true" className="size-4" />Log in</ButtonProgress>
       </button>
       <span role="status" className="sr-only">{pending ? "Logging in. Please wait." : ""}</span>
     </form>

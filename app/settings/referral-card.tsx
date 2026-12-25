@@ -1,4 +1,6 @@
 "use client";
+import { ButtonProgress } from "@/app/components/button-progress";
+import { StatusLine } from "@/app/components/status-line";
 import {Copy,Link2} from "lucide-react";
 import {useState,useTransition} from "react";
 import {createReferralCode} from "@/app/actions/referrals";
@@ -18,12 +20,12 @@ export function ReferralCard({initial}:{initial:ReferralSummary}){
   <h2 id="referrals-heading" className="flex items-center gap-2 font-semibold">Referrals</h2>
   <p className="text-sm text-fg-secondary">Earn a free month of Pro for each new author who subscribes.{!initial.promptEnabled&&" Pro is not available yet."}</p>
   <dl className="grid grid-cols-2 gap-2"><div className="grid gap-1"><dt className="text-xs text-fg-secondary">Confirmed referrals</dt><dd className="text-lg font-semibold tabular-nums">{initial.confirmedReferrals}</dd></div><div className="grid gap-1"><dt className="text-xs text-fg-secondary">Earned months</dt><dd className="text-lg font-semibold tabular-nums">{initial.earnedMonths}</dd></div></dl>
-  {!code?<button type="button" className={accountSecondaryButtonClass+" justify-self-start"} disabled={pending} aria-busy={pending||undefined} onClick={()=>{setError(false);start(async()=>{try{const value=await createReferralCode();if(value)setCode(value);else setError(true);}catch{setError(true);}});}}><Link2 size={16} aria-hidden="true"/>{pending?"Creating…":"Create referral link"}</button>:<>
+  {!code?<button type="button" className={accountSecondaryButtonClass+" justify-self-start"} disabled={pending} aria-busy={pending||undefined} onClick={()=>{setError(false);start(async()=>{try{const value=await createReferralCode();if(value)setCode(value);else setError(true);}catch{setError(true);}});}}><ButtonProgress pending={pending}><Link2 size={16} aria-hidden="true"/>Create referral link</ButtonProgress></button>:<>
     <label className="grid gap-1 text-sm">Your referral code<input readOnly value={code} className={accountControlClass} onFocus={e=>e.currentTarget.select()}/></label>
     <button type="button" className={accountSecondaryButtonClass+" justify-self-start"} onClick={()=>void copy()}><Copy size={16} aria-hidden="true"/> Copy referral link</button>
     {manual&&<label className="grid min-w-0 gap-1 text-sm">Referral link<input readOnly value={manual} className={accountControlClass} onFocus={e=>e.currentTarget.select()}/></label>}
   </>}
   <ReferralReminder enabled={initial.promptEnabled} landing="/settings" onCode={setCode}/>
-  {error&&<p role="alert" className="text-sm text-status-error">Could not create a link. Try again.</p>}
+  {error&&<StatusLine error>Could not create a link. Try again.</StatusLine>}
  </section>;
 }

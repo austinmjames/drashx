@@ -1,4 +1,5 @@
 "use client";
+import { EditorFooter, EditorToolbar, editorCardClass, editorTextClass, editorTitleClass, editorToolClass } from "@/app/components/editor-chrome";
 import { StudioProjectTitle, StudioProjectSwitcher } from "@/app/components/studio-project-title";
 import { TranslationEditAffordance } from "./translation-edit-affordance";
 import {originalNamedTranslationLabel,type NamedProjectTranslation} from "@/lib/named-project-translations";
@@ -9,7 +10,7 @@ import { Extension, Node as EditorNode, type JSONContent } from "@tiptap/core";
 import { Plugin } from "@tiptap/pm/state";
 import { EditorContent, useEditor, useEditorState } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
-import { Bold, ChevronDown, MessageSquare, Italic, List, Maximize2, Minimize2, Pencil, Save, Settings, Underline, X } from "lucide-react";
+import { Bold, ChevronDown, MessageSquare, Italic, List, Maximize2, Minimize2, Pencil, Underline } from "lucide-react";
 import { useCallback, useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useTransition, type FormEvent, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { announceTranslationCoverage } from "@/lib/reader-coverage";
@@ -40,7 +41,6 @@ import { packCommentaryFootnotes } from "@/lib/manuscript-footnotes";
 import type { CommentaryPlacement } from "@/lib/commentary-placement";
 import type { CommentaryNode } from "@/lib/commentary-document";
 import { ArticleReferencePicker } from "./article-reference-picker";
-import { referenceIconButton, ReferenceToolContents } from "./reference-toolbar-icons";
 import { parseArticleReference } from "@/lib/article-reference";
 import type { findCommentaryArticles } from "./article-reference-actions";
 import type { StudioResult } from "./studio-actions";
@@ -203,8 +203,8 @@ export function StudioEditor({ children, ...props }: EditorProps & { children?: 
       className={fullPanel ? "p-3 sm:p-4 [&>*]:mx-auto [&>*]:max-w-3xl" : undefined}
       onKeyDown={event => { if (fullPanel && event.key === "Escape") { event.preventDefault(); event.stopPropagation(); if(props.lockFullPanel) event.currentTarget.querySelector<HTMLButtonElement>("[data-studio-cancel]")?.click(); else setFullPanel(false); } }}>
       {fullPanel&&projectIdentity&&<div data-studio-expanded-project-context className="mb-1 min-w-0 md:hidden"><StudioProjectSwitcher/></div>}
+      <p id={targetId} className={fullPanel ? "mb-2 font-semibold" : "sr-only"}>{props.targetReference}</p>
       {props.composerHeader}
-      <p id={targetId} className="mb-2 font-medium text-fg-secondary">For {props.targetReference}</p>
       <StudioEditorForm {...props} proposedTranslationName={proposedTranslationName} proposedFamilyChoice={proposedFamilyChoice} fullPanel={fullPanel} toggleFullPanel={() => setFullPanel(value => !value)}
         onResult={result} onCancel={translation || props.hideTrigger || fullPanel ? () => { setState(undefined); setOpened(false); close(); } : undefined} />
       {state && (!state.positionConflict || props.positionNeedsChoice) && <div className="my-2"><StatusNotice tone="error">{state.message}</StatusNotice></div>}
@@ -222,7 +222,8 @@ function StudioEditorForm({ memoryProject, namedEdition, proposedTranslationName
   const [noteType, setNoteType] = useState(style ?? "lemma");
   const [endVerse,setEndVerse] = useState(endChoices?.some(choice=>choice.value===end)?String(end):"");
   const commentaryLabel = useId();
-  const advanced = useRef<HTMLDetailsElement>(null);
+  const advanced = useRef<HTMLDivElement>(null);
+  const [optionsOpen, setOptionsOpen] = useState(false);
   const [initialDraft] = useState(() => document && !translation
     ? unpackStudioEditorDocument(document, footnotes) : null);
   const [initialTranslation] = useState(() => translation ? openTranslationFootnotes(value ?? "", footnotes) : null);
@@ -298,8 +299,8 @@ function StudioEditorForm({ memoryProject, namedEdition, proposedTranslationName
     onCreate: ({editor})=>{if(!translation)setCommentaryOriginal(JSON.stringify({title:title??"",style:style??"lemma",end:endChoices ? (endChoices.some(choice=>choice.value===end)?String(end):"") : (end==null?"":String(end)),document:editor.getJSON(),notes}));},
     content: (initialTranslation?.document ?? initialDraft?.document) as JSONContent | undefined,
     // Delegate spelling suggestions to the browser and its selected dictionaries.
-    editorProps: { attributes: { role: "textbox", "aria-labelledby": commentaryLabel, "aria-multiline": "true", spellcheck: "true", dir: "auto",
-      class: `${accountControlClass} min-h-32 py-3 [overflow-wrap:anywhere] ${translation ? "scripture-en whitespace-pre-wrap" : "[&_ul]:list-disc [&_ul]:ps-5 [&_p+p]:mt-2"}` } },
+    editorProps: { attributes: { role: "textbox", "aria-labelledby": commentaryLabel, "aria-multiline": "true", spellcheck: "true", dir: "auto", "data-editor-text": "",
+      class: `${editorTextClass} min-h-32 ${translation ? "scripture-en whitespace-pre-wrap" : "[&_ul]:list-disc [&_ul]:ps-5 [&_p+p]:mt-2"}` } },
   }, [commentaryLabel, translation]);
   useEffect(() => {
     if (!translation || !editor) return;
@@ -594,15 +595,20 @@ function StudioEditorForm({ memoryProject, namedEdition, proposedTranslationName
     });
   }
 
-  function revealAdvanced(details: HTMLDetailsElement) {
-    if (!details.open || !fullPanel) return;
+  function toggleOptions() {
+    setOptionsOpen(open => !open);
+    if (!optionsOpen) requestAnimationFrame(revealOptions);
+  }
+  function revealOptions() {
+    const details = advanced.current;
+    if (!details || !fullPanel) return;
     const scroller = details.closest<HTMLElement>("[data-studio-expanded-editor]");
     if (!scroller) return;
     // Reveal only inside the editor; scrolling the reader behind it would
     // lose the author's place. The actions stay in flow after these fields.
     const bounds = scroller.getBoundingClientRect();
     const fields = details.getBoundingClientRect();
-    const toolbar = scroller.querySelector<HTMLElement>("[data-commentary-toolbar]");
+    const toolbar = scroller.querySelector<HTMLElement>("[data-editor-toolbar]");
     const top = Math.max(bounds.top, toolbar?.getBoundingClientRect().bottom ?? bounds.top) + 8;
     const bottom = Math.min(bounds.bottom, window.innerHeight) - 8;
     if (fields.bottom > bottom) {
@@ -636,31 +642,20 @@ function StudioEditorForm({ memoryProject, namedEdition, proposedTranslationName
         {translationOlder&&<label className="grid gap-1">Recovered draft text<textarea readOnly dir="auto" rows={5} className={accountControlClass} value={[translationRecovery.body,...translationRecovery.notes.map(note=>`${note.sort_order}. ${footnotePlainText(note.body)}`)].join("\n\n")}/></label>}
       </div></StatusNotice>}
       {translationStoreError&&<StatusNotice tone="warning">The latest translation draft could not be stored in this tab. Keep the editor open or copy your text.</StatusNotice>}
-      <form data-dx-authoring-editor data-dx-commentary-editor={!translation||undefined} data-dx-authoring-dirty={translation ? (translationScope?translationDirty:undefined) : commentaryDirty} aria-busy={pending||resetPending||!translationReady} ref={formRef} onSubmit={submit} onChange={!translation ? () => touchDraft(value=>value+1) : undefined} className={translation || fullPanel ? "grid min-w-0 gap-3" : "mt-2 grid min-w-0 gap-3 rounded-2xl border border-border-strong bg-surface p-3"}>
+      <form data-dx-authoring-editor data-dx-commentary-editor={!translation||undefined} data-dx-authoring-dirty={translation ? (translationScope?translationDirty:undefined) : commentaryDirty} aria-busy={pending||resetPending||!translationReady} ref={formRef} onSubmit={submit} onChange={!translation ? () => touchDraft(value=>value+1) : undefined} className={translation || fullPanel ? "grid min-w-0 gap-3" : "mt-2 grid min-w-0 gap-3"}>
         <fieldset disabled={pending || resetPending || Boolean(recovered)||translationBlocked} inert={Boolean(recovered)||translationBlocked||(!translation&&pending)} className="grid min-w-0 gap-3">
-          {translation ? (
-            <div className="grid min-w-0 gap-1">
-              <div className="flex items-center justify-between gap-2">
-                <span id={commentaryLabel} className="text-sm font-medium">English translation</span>{button}
-              </div>
-              {editor ? <EditorContent editor={editor} /> : <Skeleton className="h-32 w-full" />}
-            </div>
-          ) : <>
-            <label className="grid gap-1 text-sm font-medium">Title
-              <input ref={titleBox} name="title" spellCheck dir="auto" maxLength={200} value={draftTitle} onChange={event=>setDraftTitle(event.currentTarget.value)} required={noteType === "callout"}
-                placeholder={noteType === "callout" ? "Required for callouts" : "Optional"} className={accountControlClass} />
-            </label>
-            <div className="flex min-w-0 flex-wrap items-baseline justify-between gap-x-2">
-              <span id={commentaryLabel} className="text-sm font-medium">Commentary</span>
-              {editor && <WritingWordCount count={wordCount} />}
-            </div>
-            <div data-commentary-toolbar aria-label="Formatting controls" role="group" className={`sticky z-10 flex flex-wrap items-center gap-1 rounded-2xl bg-md-dialog p-1 ${fullPanel ? "top-0" : "top-16 md:top-4"}`}>
-              {tools.map(({ label: name, icon: FormatIcon, active, toggle }) =>
-                <button key={name} type="button" disabled={!editor} aria-label={name} aria-pressed={active ?? false} title={name}
-                  className={`${accountSecondaryButtonClass} min-w-12 px-0 aria-pressed:bg-md-primary aria-pressed:text-md-on-primary`}
-                  onMouseDown={event => event.preventDefault()} onClick={toggle}><FormatIcon aria-hidden="true" className="size-4" /></button>)}
-              {button}
-              {editor && searchArticles && <ArticleReferencePicker search={searchArticles}
+          <div className={editorCardClass}>
+          <span id={commentaryLabel} className="sr-only">{translation ? "English translation" : "Commentary"}</span>
+          {!translation && <div className="flex min-w-0 items-center border-b border-border-subtle">
+            <input ref={titleBox} name="title" aria-label="Title" spellCheck dir="auto" maxLength={200} value={draftTitle} onChange={event=>setDraftTitle(event.currentTarget.value)} required={noteType === "callout"}
+              placeholder={noteType === "callout" ? "Title" : "Title (optional)"} className={editorTitleClass} />
+            {!lockFullPanel && <button type="button" aria-label={expandLabel} title={expandLabel} aria-pressed={fullPanel}
+              className={editorToolClass} onMouseDown={event => event.preventDefault()} onClick={toggleFullPanel}><ExpandIcon aria-hidden="true" className="size-5" /></button>}
+          </div>}
+          <EditorToolbar tools={translation ? [] : tools} disabled={!editor} className={`${translation ? "rounded-t-2xl" : "sticky z-10"} ${translation ? "" : fullPanel ? "top-0" : "top-16 md:top-4"}`}>
+            {button}
+            {!translation && editor && sources && <CitationInsert editor={editor} sources={sources} />}
+            {!translation && editor && searchArticles && <ArticleReferencePicker search={searchArticles}
                 prepare={() => { const { from, to } = editor.state.selection; referenceSelection.current = { from, to }; }}
                 insert={reference => {
                   const current = referenceSelection.current ?? editor.state.selection;
@@ -668,41 +663,13 @@ function StudioEditorForm({ memoryProject, namedEdition, proposedTranslationName
                     { type: "articleReference", attrs: reference }, { type: "text", text: " " },
                   ]).run();
                 }} />}
-              {editor && sources && <CitationInsert editor={editor} sources={sources} className={referenceIconButton} />}
-              {!lockFullPanel && <button type="button" aria-label={expandLabel} title={expandLabel} aria-pressed={fullPanel}
-                className={`${accountSecondaryButtonClass} ms-auto min-w-12 px-0`}
-                onMouseDown={event => event.preventDefault()} onClick={toggleFullPanel}><ExpandIcon aria-hidden="true" className="size-4" /></button>}
-            </div>
-            {editor ? <EditorContent editor={editor} className={`min-w-0 ${fullPanel ? "[&_.tiptap]:min-h-[44dvh]" : ""}`} /> : <Skeleton className="h-32 w-full" />}
-          </>}
-          {list}
-          {footnoteError && <StatusNotice tone="error">{footnoteError}</StatusNotice>}
-          {!translation && <details ref={advanced} className="group" onToggle={event => revealAdvanced(event.currentTarget)}>
-            <summary className={`${accountSecondaryButtonClass} w-fit cursor-pointer list-none [&::-webkit-details-marker]:hidden`}>
-              <Settings aria-hidden="true" className="size-4" /> Advanced
-              <ChevronDown aria-hidden="true" className="size-4 group-open:rotate-180" />
-            </summary>
-            <div className="mt-2 grid min-w-0 gap-2 rounded-xl bg-surface-elevated p-2 sm:grid-cols-2">
-              <div className="grid min-w-0 gap-1 text-sm font-medium"><span>Type</span>
-                <SelectMenu fullWidth name="style" label="Type" value={noteType}
-                  options={[{value:"lemma",label:"Default"},{value:"note",label:"Boxed"},{value:"callout",label:"Callout"}]}
-                  onChange={value=>{setNoteType(value);touchDraft(v=>v+1);}}/>
-              </div>
-              {endChoices?<div className="grid min-w-0 gap-1 text-sm font-medium"><span>Ending verse</span>
-                <SelectMenu fullWidth name="end" label="Ending verse" value={endVerse}
-                  options={[{value:"",label:"Optional"},...endChoices.map(choice=>({value:String(choice.value),label:choice.label}))]}
-                  onChange={value=>{setEndVerse(value);touchDraft(v=>v+1);}}/>
-              </div>:<label className="grid min-w-0 gap-1 text-sm font-medium">Ending verse
-                <input name="end" type="number" min={1} value={draftEnd} onChange={event=>setDraftEnd(event.currentTarget.value)} placeholder="Optional"
-                  className={accountControlClass} onInvalid={() => { if (advanced.current) advanced.current.open = true; }} />
-              </label>}
-            </div>
-          </details>}
-          <div data-studio-editor-actions className={`flex flex-wrap gap-2 ${fullPanel ? "py-2" : ""}`}>
-            <button type="submit" className={`${accountButtonClass} w-fit`} disabled={positionNeedsChoice || !editor || Boolean(localDraftScope && !draftReady)}>
-              <Save aria-hidden="true" className="size-4" /> {pending ? "Saving…" : translation ? "Save translation" : "Save commentary"}
-            </button>
-            {onCancel && <button type="button" data-studio-cancel className={accountSecondaryButtonClass} onClick={async event => {
+          </EditorToolbar>
+          {editor ? <EditorContent editor={editor} className={`min-w-0 ${fullPanel && !translation ? "[&_.tiptap]:min-h-[44dvh]" : ""}`} /> : <Skeleton className="m-3 h-32" />}
+          {list && <div className="px-3 pb-3">{list}</div>}
+          {footnoteError && <div className="p-3"><StatusNotice tone="error">{footnoteError}</StatusNotice></div>}
+          <EditorFooter options={translation ? undefined : { label: "Editor options", open: optionsOpen, controls: `${commentaryLabel}-options`, onToggle: toggleOptions }}
+            save={{ label: translation ? "Save translation" : "Save commentary", pending, disabled: positionNeedsChoice || !editor || Boolean(localDraftScope && !draftReady) }}
+            cancel={onCancel && { onClick: async event => {
               if (submitting.current) return;
               if(translationScope&&translationDirty&&!await confirmDiscard({title:"Discard unsaved translation changes?",description:"The saved project translation is unchanged. This removes the unsaved draft from this tab.",action:"Discard draft",destructive:true},event.currentTarget))return;
               if(translationScope){translationClosed.current=true;clearTranslation();}
@@ -710,14 +677,29 @@ function StudioEditorForm({ memoryProject, namedEdition, proposedTranslationName
               if(!translation) commentaryClosed.current=true;
               dropDraft();
               onCancel();
-            }}>
-              <X aria-hidden="true" className="size-4" /> Cancel
-            </button>}
+            } }}>
+            {editor && !translation && <WritingWordCount count={wordCount} />}
+          </EditorFooter>
+          {!translation && <div id={`${commentaryLabel}-options`} ref={advanced} hidden={!optionsOpen} className="grid min-w-0 gap-3 border-t border-border-subtle p-3 sm:grid-cols-2">
+            <div className="grid min-w-0 gap-1 text-sm font-medium"><span>Type</span>
+              <SelectMenu fullWidth name="style" label="Type" value={noteType}
+                options={[{value:"lemma",label:"Default"},{value:"note",label:"Boxed"},{value:"callout",label:"Callout"}]}
+                onChange={value=>{setNoteType(value);touchDraft(v=>v+1);}}/>
+            </div>
+            {endChoices?<div className="grid min-w-0 gap-1 text-sm font-medium"><span>Ending verse</span>
+              <SelectMenu fullWidth name="end" label="Ending verse" value={endVerse}
+                options={[{value:"",label:"Optional"},...endChoices.map(choice=>({value:String(choice.value),label:choice.label}))]}
+                onChange={value=>{setEndVerse(value);touchDraft(v=>v+1);}}/>
+            </div>:<label className="grid min-w-0 gap-1 text-sm font-medium">Ending verse
+              <input name="end" type="number" min={1} value={draftEnd} onChange={event=>setDraftEnd(event.currentTarget.value)} placeholder="Optional"
+                className={accountControlClass} onInvalid={() => setOptionsOpen(true)} />
+            </label>}
+          </div>}
           </div>
         </fieldset>
         {translation && memoryProject && <TranslationMemory project={memoryProject} verse={verse} disabled={!editor || pending || resetPending || translationBlocked} onUse={applyMemory} />}
       </form>
-      {!translation && pending && <p role="status" className="text-sm text-fg-secondary">Saving commentary…</p>}
+      {!translation && pending && <p role="status" className="sr-only">Saving commentary…</p>}
       {translation && edited && !translationBlocked && !pending && <StudioActionForm action={action} confirm={translationDirty?"Reset this verse to the base English translation and discard unsaved changes?":"Reset this verse to the base English translation?"} className="mt-2" onPendingChange={setResetPending} onSaved={translationScope?()=>{translationClosed.current=true;clearTranslation();onCancel?.();}:undefined}>
         <input type="hidden" name="op" value="reset-translation" />
         {translationBase && <input type="hidden" name="translationBase" value={translationBase} /> }
@@ -729,7 +711,7 @@ function StudioEditorForm({ memoryProject, namedEdition, proposedTranslationName
   </>;
   }
   return <><ManuscriptFootnoteControls editor={editor} disabled={pending || resetPending || Boolean(recovered)||translationBlocked}
-    icon={<ReferenceToolContents kind="footnote" label="Add footnote" />} buttonClass={referenceIconButton} sources={sources}
+    sources={sources}
     unlinked={notes} changeUnlinked={rows=>{if(submitting.current)return;setNotes(rows);touchDraft(value=>value+1);}} render={renderForm}
     confirmUnlinkedRemoval={translation ? apply => askRemove(1, apply) : undefined} />
     {translation && <dialog ref={removeDialog} aria-labelledby={removeTitle} aria-describedby={removeDescription}

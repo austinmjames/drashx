@@ -5,9 +5,10 @@ import { actionButtonClass } from "@/app/components/action-button";
 import type { ProjectTranslationEditingStatus } from "@/lib/catalog-rights";
 import type { ReaderProject } from "@/lib/project-passage";
 import { StudioProjectTitle, StudioProjectSwitcher } from "@/app/components/studio-project-title";
+import { ExpandCollapse } from "@/app/components/expand-collapse";
 import { PageBackChevron, pageBackControlClass } from "@/app/components/page-back-link";
 
-import { ChevronLeft, ChevronRight, MessageSquare, FolderPlus } from "lucide-react";
+import { ChevronLeft, MessageSquare, FolderPlus } from "lucide-react";
 import Link from "next/link";
 import { GuardedWorkspaceLink, useWorkspaceNavigation } from "@/app/components/guarded-workspace-link";
 import { Link2 } from "lucide-react";
@@ -261,13 +262,7 @@ export function StudioShell({ initial = null, reader, panels, project, projectId
             <div className={desktopOpen ? "grid gap-2 p-3 lg:p-4" : ""}>
               <div className={`flex items-center justify-between gap-2 ${desktopOpen ? "border-b border-border-subtle pb-2" : ""}`}>
                 <div className="flex min-w-0 items-center gap-1">{desktopOpen&&reviewReturn&&<GuardedWorkspaceLink href={reviewReturn} prefetch={false} aria-label="Return to review queue" title="Return to review queue" className="grid size-11 shrink-0 place-items-center rounded-full hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><ChevronLeft className="size-5 rtl:rotate-180" aria-hidden="true"/></GuardedWorkspaceLink>}<h2 className={desktopOpen ? "flex items-center gap-2 text-sm font-semibold" : "sr-only"}>{titleContent}</h2></div>
-                <button type="button" aria-label={`${desktopOpen ? "Hide" : "Show"} ${desktopPaneName}`}
-                  aria-expanded={desktopOpen} aria-controls={`${title}-desktop-pane`}
-                  title={`${desktopOpen ? "Hide" : "Show"} ${desktopPaneName}`}
-                  className="inline-flex size-11 shrink-0 items-center justify-center rounded-full text-fg-secondary hover:bg-md-surface-high hover:text-fg-primary focus-visible:outline-2 focus-visible:outline-focus-ring"
-                  onClick={()=>setDesktopOpen(previous=>!previous)}>
-                  {desktopOpen ? <ChevronRight aria-hidden="true" className="size-5 rtl:rotate-180" /> : <ChevronLeft aria-hidden="true" className="size-5 rtl:rotate-180" />}
-                </button>
+                <ExpandCollapse name={desktopPaneName} side="end" placement="inline" controls={`${title}-desktop-pane`} expanded={desktopOpen} onToggle={()=>setDesktopOpen(previous=>!previous)}/>
               </div>
               <div id={`${title}-desktop-pane`} hidden={!desktopOpen}>{contents}</div>
             </div>

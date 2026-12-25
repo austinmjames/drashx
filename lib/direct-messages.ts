@@ -52,3 +52,8 @@ export function messageError(code: string | undefined): string {
   if (code === "42501" || code === "23505") return "This person can’t be messaged right now.";
   return "Your message was not sent. Try again.";
 }
+
+/** What stays in the box once `sent` has gone: only text written after it, or the whole draft if the sent part was changed. */
+export function draftAfterSend(current: string, sent: string) {
+  return current.startsWith(sent) ? current.slice(sent.length).trimStart() : current;
+}

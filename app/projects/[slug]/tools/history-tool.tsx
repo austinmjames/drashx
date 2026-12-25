@@ -1,4 +1,5 @@
 "use client";
+import { ButtonProgress } from "@/app/components/button-progress";
 import Link from "next/link";
 import { ChevronDown, RotateCcw } from "lucide-react";
 import { useRouter } from "next/navigation";
@@ -50,12 +51,12 @@ export function HistoryTool({ project, slug, initial, names }: { project: number
         <div className="grid min-w-0 gap-3 border-t border-border-subtle bg-canvas p-4">
           <div className="grid gap-1"><h2 className="text-sm font-medium">What changed since this version</h2><WordingComparison before={item.before} after={item.after} /></div>
           {error?.at === item.id && <StatusNotice tone="error">{error.text}</StatusNotice>}
-          <div className="flex flex-wrap gap-2"><button type="button" className={actionButtonClass("tonal")} disabled={pending !== null} aria-busy={pending === item.id} onClick={() => void restore(item)}><RotateCcw aria-hidden="true" className="size-4" />{pending === item.id ? "Restoring…" : "Restore version"}</button>
+          <div className="flex flex-wrap gap-2"><button type="button" className={actionButtonClass("tonal")} disabled={pending !== null} aria-busy={pending === item.id} onClick={() => void restore(item)}><ButtonProgress pending={pending === item.id}><RotateCcw aria-hidden="true" className="size-4" />Restore version</ButtonProgress></button>
             {item.reference && <Link className={actionButtonClass("quiet")} href={`/projects/${encodeURIComponent(slug)}/commentary/${item.reference.slug}/${item.reference.chapter}`}>Open chapter</Link>}</div>
         </div>
       </details></li>;
     })}</ul>
     {error?.at === "more" && <StatusNotice tone="error" retry={() => void loadMore()}>{error.text}</StatusNotice>}
-    {more && error?.at !== "more" && <button type="button" className={`${actionButtonClass("tonal")} w-fit`} disabled={pending !== null} aria-busy={pending === "more"} onClick={() => void loadMore()}>{pending === "more" ? "Loading…" : "Show earlier versions"}</button>}
+    {more && error?.at !== "more" && <button type="button" className={`${actionButtonClass("tonal")} w-fit`} disabled={pending !== null} aria-busy={pending === "more"} onClick={() => void loadMore()}><ButtonProgress pending={pending === "more"}>Show earlier versions</ButtonProgress></button>}
   </section>;
 }

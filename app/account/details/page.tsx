@@ -1,3 +1,4 @@
+import { FormLock } from "@/app/components/form-lock";
 import { pageTitleClass } from "@/app/components/page-header";
 import {PendingSubmitButton} from "@/app/components/pending-submit-button";
 import type { Metadata } from "next";
@@ -67,7 +68,7 @@ export default async function AccountDetailsPage({
       <form action={saveProfile} className="flex flex-col gap-4">
         <input type="hidden" name="return" value="details" />
         <input type="hidden" name="next" value={next} />
-        <label className="flex flex-col gap-1 text-sm font-medium" htmlFor="details-name">
+        <FormLock><label className="flex flex-col gap-1 text-sm font-medium" htmlFor="details-name">
           Display name
           <input
             id="details-name"
@@ -79,7 +80,7 @@ export default async function AccountDetailsPage({
             defaultValue={account.fullName ?? ""}
             className={accountControlClass}
           />
-        </label>
+        </label></FormLock>
         <PendingSubmitButton pendingLabel="Saving profile…" className={accountButtonClass}>
           Save profile
         </PendingSubmitButton>

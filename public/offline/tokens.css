@@ -39,8 +39,8 @@
   --md-sys-color-on-primary: #ffffff;
   --md-sys-color-primary-container: #e8f0fe;
   --md-sys-color-on-primary-container: #17345d;
-  --md-sys-color-secondary-container: #e8f0fe;
-  --md-sys-color-on-secondary-container: #185abc;
+  --md-sys-color-secondary-container: #dcdfe4;
+  --md-sys-color-on-secondary-container: #1f2937;
   --md-sys-color-surface-container: #f1f3f4;
   --md-sys-color-surface-high: #e8ecf2;
   --md-sys-color-dialog-surface: #ffffff;
@@ -52,20 +52,20 @@
   --coverage-teal: #6ca495;
   --coverage-violet: #a38bb8;
   --coverage-gold: #b49b61;
-  --bg-canvas: #12151b;
-  --bg-rail: #202630;
-  --bg-surface: #1a1f28;
-  --bg-surface-elevated: #252c36;
+  --bg-canvas: #151617;
+  --bg-rail: #1f2022;
+  --bg-surface: #1c1d1f;
+  --bg-surface-elevated: #28292b;
   --bg-inverted: #e8eaed;
   --text-primary: #e8eaed;
-  --text-inverted: #242731;
-  --text-secondary: #9aa0a6;
+  --text-inverted: #252628;
+  --text-secondary: #a0a3a7;
   --text-word-affix: #9b9da4;
-  --text-secondary-elevated: #b4bac2;
-  --border-subtle: #2d3542;
-  --border-strong: #4e5668;
-  --border-control: #8e97ab;
-  --dx-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239aa0a6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  --text-secondary-elevated: #b6b9bd;
+  --border-subtle: #303235;
+  --border-strong: #54575b;
+  --border-control: #92959a;
+  --dx-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a0a3a7' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   --highlight-selection: #323338;
   --highlight-active-verse: #d2d7e6;
   --focus-ring: #8ab4f8;
@@ -79,11 +79,11 @@
   --md-sys-color-on-primary: #102d57;
   --md-sys-color-primary-container: #21467d;
   --md-sys-color-on-primary-container: #dce9ff;
-  --md-sys-color-secondary-container: #37445b;
-  --md-sys-color-on-secondary-container: #dbe7ff;
-  --md-sys-color-surface-container: #222a36;
-  --md-sys-color-surface-high: #2d3542;
-  --md-sys-color-dialog-surface: #1a1f28;
+  --md-sys-color-secondary-container: #37393c;
+  --md-sys-color-on-secondary-container: #e8eaed;
+  --md-sys-color-surface-container: #232426;
+  --md-sys-color-surface-high: #2f3133;
+  --md-sys-color-dialog-surface: #1c1d1f;
 }
 
 
@@ -122,7 +122,7 @@
   --md-sys-color-on-primary: #ffffff;
   --md-sys-color-primary-container: #dce9ff;
   --md-sys-color-on-primary-container: #001a40;
-  --md-sys-color-secondary-container: #efe6d5;
+  --md-sys-color-secondary-container: #ddd2bf;
   --md-sys-color-on-secondary-container: #2d241b;
   --md-sys-color-surface-container: #f0e8db;
   --md-sys-color-surface-high: #efe6d5;

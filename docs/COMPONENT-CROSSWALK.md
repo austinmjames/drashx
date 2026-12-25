@@ -67,7 +67,7 @@ These are patterns the app already repeats. Do one at a time and change no other
 | RES-02 | Resource Directory Grid & List Card | One place | `app/research/resources/page.tsx` |  |
 | RES-03 | Downloadable Pack / Bibliography Card | Not built |  |  |
 | RES-04 | Citation Copy Widget | Shared | `app/components/citation-insert.tsx` | Commentary, article and footnote editors |
-| RES-05 | Search-Within-Resources Input | Shared | `app/components/research-search-action.tsx` |  |
+| RES-05 | Search-Within-Resources Input | Shared | `app/components/search-field.tsx` |  |
 | RES-06 | Pagination / Infinite Load Footer | Partly | `app/components/word-study-tabs.tsx` | Load more here; other lists use their own links |
 | RES-07 | Tag / Tradition Badges | Shared | `app/components/neutral-pill.ts` |  |
 | CMT-01 | Nested Comment Card | One place | `app/projects/[slug]/commentary/[book]/[chapter]/commentary-card.tsx` |  |
@@ -171,5 +171,5 @@ These are patterns the app already repeats. Do one at a time and change no other
 | SYS-03 | Keyboard-Shortcut Cheatsheet Modal (?) | Partly | `app/help/keyboard-shortcuts/page.tsx` | A page, not a pop-up |
 | SYS-04 | GDPR Data Export & Account Deletion Flow | Partly | `app/help/data-deletion/page.tsx` | By email request |
 | SYS-05 | Privacy Consent Bar & Beta Flag Toggles | Shared | `app/components/analytics-preferences.tsx` |  |
-| NAV-12 | Left Rail Edge Pullout Handle | Shared | `app/components/sidebar-edge-toggle.tsx` |  |
+| NAV-12 | Left Rail Edge Pullout Handle | Shared | `app/components/expand-collapse.tsx` |  |
 | RDR-11 | Right Panel Edge Pullout Handle & Floating Tab | One place | `app/projects/[slug]/commentary/[book]/[chapter]/studio-shell.tsx` |  |

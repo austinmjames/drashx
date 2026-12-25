@@ -1,5 +1,6 @@
 "use client";
 
+import { ButtonProgress } from "@/app/components/button-progress";
 import { useRouter } from "next/navigation";
 import { useRef, useState, useTransition } from "react";
 import { actionButtonClass } from "@/app/components/action-button";
@@ -42,11 +43,11 @@ export function RemoveMember({ name, preview, remove }: { name: string; preview:
       description={confirming ? `${name} will lose access, and this cannot be undone:` : "They will lose access to this project. Their work stays unless you choose otherwise. Articles always stay."}
       footer={<>
         <button ref={cancel} type="button" className={`${actionButtonClass("quiet")} disabled:opacity-45`} disabled={pending} onClick={() => confirming ? setConfirming(false) : setOpen(false)}>{confirming ? "Go back" : "Cancel"}</button>
-        <button type="button" className={danger} disabled={pending} aria-busy={pending || undefined} onClick={submit}>{pending ? "Removing…" : confirming ? "Remove and delete work" : chosen.length ? "Review removal" : "Remove collaborator"}</button>
+        <button type="button" className={danger} disabled={pending} aria-busy={pending || undefined} onClick={submit}><ButtonProgress pending={pending}>{confirming ? "Remove and delete work" : chosen.length ? "Review removal" : "Remove collaborator"}</ButtonProgress></button>
       </>}>
       {confirming ? <ul className="mt-2 list-disc ps-5 text-sm font-medium">{chosen.map(item => <li key={item}>{item}</li>)}</ul> : counts === undefined ? <div aria-busy="true" aria-label="Checking their work" className="mt-3 grid gap-2"><Skeleton className="h-11 w-full" /><Skeleton className="h-11 w-full" /></div>
         : options.some(item => item.available) && <fieldset className="mt-3 grid gap-1"><legend className="mb-1 text-sm font-medium">Also remove (optional)</legend>
-          {options.filter(item => item.available).map(item => <label key={item.key} className="flex min-h-11 cursor-pointer items-start gap-3 py-2 text-sm"><input type="checkbox" className="mt-0.5 size-5 shrink-0 accent-md-primary" checked={choice[item.key]} disabled={pending} onChange={() => setChoice(old => ({ ...old, [item.key]: !old[item.key] }))} /><span className="min-w-0"><span className="block font-medium">{item.label}</span>{item.detail && <span className="text-fg-secondary">{item.detail}</span>}</span></label>)}
+          {options.filter(item => item.available).map(item => <label key={item.key} className="flex min-h-11 cursor-pointer items-start gap-3 py-2 text-sm"><input type="checkbox" className="mt-0.5 size-5 shrink-0" checked={choice[item.key]} disabled={pending} onChange={() => setChoice(old => ({ ...old, [item.key]: !old[item.key] }))} /><span className="min-w-0"><span className="block font-medium">{item.label}</span>{item.detail && <span className="text-fg-secondary">{item.detail}</span>}</span></label>)}
         </fieldset>}
       {error && <div className="mt-3"><StatusNotice tone="error">{error}</StatusNotice></div>}
     </ModalDialog>}

@@ -1,5 +1,6 @@
 "use client";
 
+import { ButtonProgress } from "@/app/components/button-progress";
 import { LoaderCircle, RotateCcw, UsersRound } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useOptimistic, useState, useTransition } from "react";
@@ -36,7 +37,7 @@ export function NotificationFilters({query,authors,branchResolution=false}:{quer
     <SwitchTrack checked={showResolved} busy={statusBusy&&delayed&&spinner("size-3")}/>
    </button>}
    <div aria-busy={personBusy||undefined} className="min-w-0 max-w-full sm:w-52">
-    <SelectMenu label="Review collaborator" options={options} value={intent.query.user??""} fullWidth icon={personBusy&&delayed?spinner("size-4 shrink-0"):<UsersRound aria-hidden="true" className="size-4 shrink-0"/>}
+    <SelectMenu quiet label="Review collaborator" options={options} value={intent.query.user??""} fullWidth icon={personBusy&&delayed?spinner("size-4 shrink-0"):<UsersRound aria-hidden="true" className="size-4 shrink-0"/>}
      onChange={value=>navigate({...base,user:value||undefined},"person")}/>
    </div>
   </div>
@@ -46,5 +47,5 @@ export function NotificationFilters({query,authors,branchResolution=false}:{quer
 }
 export function ReviewRetry(){
  const router=useRouter(),[pending,start]=useTransition();
- return <StatusNotice tone="error"><div className="flex flex-wrap items-center gap-2"><span>Review is temporarily unavailable.</span><button type="button" aria-busy={pending||undefined} disabled={pending} onClick={()=>start(()=>router.refresh())} className="inline-flex min-h-11 items-center gap-1.5 rounded-lg px-3 text-md-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><RotateCcw aria-hidden="true" className={`size-4 ${pending?"motion-safe:animate-spin":""}`}/>{pending?"Retrying…":"Try again"}</button></div></StatusNotice>;
+ return <StatusNotice tone="error"><div className="flex flex-wrap items-center gap-2"><span>Review is temporarily unavailable.</span><button type="button" aria-busy={pending||undefined} disabled={pending} onClick={()=>start(()=>router.refresh())} className="inline-flex min-h-11 items-center gap-1.5 rounded-lg px-3 text-fg-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><ButtonProgress pending={pending}><RotateCcw aria-hidden="true" className={`size-4 ${pending?"motion-safe:animate-spin":""}`}/>Try again</ButtonProgress></button></div></StatusNotice>;
 }

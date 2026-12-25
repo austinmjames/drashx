@@ -1,3 +1,4 @@
+import { IconAction } from "@/app/components/icon-action";
 import { PageHeader } from "@/app/components/page-header";
 import {infoPillClass} from "@/app/components/neutral-pill";
 import {decodeContributionTotals} from "@/lib/profile-portfolio";
@@ -9,7 +10,7 @@ import {decodeProjectBioVisibility} from "@/lib/project-member-bios";
 import {loadPublicationCredit,loadProjectCreditSettings} from "@/lib/publication-credit-data";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ChevronDown, Eye, Globe, Heart, Link2, LockKeyhole, Pencil, Save, Shield, Share2, LibraryBig } from "lucide-react";
+import { ChevronDown, Eye, Globe, Heart, Link2, LockKeyhole, Pencil, Shield, Share2, LibraryBig } from "lucide-react";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { currentPrivacyPublication } from "@/lib/privacy-publication";
@@ -20,10 +21,9 @@ import { CollaborationName } from "./collaboration-name";
 import { PresetAvatarPicker } from "./preset-avatar-picker";
 import { currentUser } from "@/lib/supabase/server";
 import { emptyDraft, profileInterests, publicProfileHref } from "@/lib/public-profile";
-import { accountButtonClass, accountControlClass } from "@/app/components/account-fields";
+import { accountControlClass } from "@/app/components/account-fields";
 import { RedirectSuccessToast } from "@/app/components/action-toast";
 import { actionButtonClass } from "@/app/components/action-button";
-import { PendingSubmitButton } from "@/app/components/pending-submit-button";
 import { StatusNotice } from "@/app/components/status-notice";
 import { Skeleton } from "@/app/components/skeleton";
 import { saveProfileDraft, unpublishProfile } from "./actions";
@@ -135,7 +135,7 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
               </label>
               {!identity.error&&identity.data&&Number.isSafeInteger(identity.data.collaboration_revision)&&<CollaborationName name={identity.data.collaboration_name} revision={String(identity.data.collaboration_revision)}/>}
               {identity.error&&<StatusNotice tone="warning" retry>Your collaboration name could not be loaded.</StatusNotice>}
-              {(credit||projectCredits)&&<Link href="/profile/credits" className="flex min-h-11 items-center justify-between gap-2 border-t border-border-subtle pt-2 text-sm font-medium text-md-primary focus-visible:outline-2 focus-visible:outline-focus-ring">Manage credits <ChevronDown aria-hidden="true" className="size-4 -rotate-90 rtl:rotate-90"/></Link>}
+              {(credit||projectCredits)&&<Link href="/profile/credits" className="flex min-h-11 items-center justify-between gap-2 border-t border-border-subtle pt-2 text-sm font-medium text-fg-primary focus-visible:outline-2 focus-visible:outline-focus-ring">Manage credits <ChevronDown aria-hidden="true" className="size-4 -rotate-90 rtl:rotate-90"/></Link>}
           </section>}>
           <div data-profile-editor-sections className="grid min-w-0 divide-y divide-border-subtle rounded-xl border border-border-subtle bg-md-surface-container">
           <details name="profile-panel" open={initialPanel==="privacy"} className={`${section} group`}>
@@ -144,18 +144,18 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
             {privacy&&<input type="hidden" name="profile_privacy_version" value={privacy.version}/>}
             <ProfileVisibilityControl published={d.published} discoverable={d.search_discoverable??false} canDiscover={hasDiscovery}/>
             {bioVisibility&&<input type="hidden" name="public_bio_present" value="1"/>}
-            {bioVisibility&&!sectionVisibility&&<div className="grid gap-1"><Switch name="show_bio_public" label="Show bio on my public profile" defaultChecked={bioVisibility.publicVisible}/><p className="text-xs text-fg-secondary">This only applies if your profile is published.</p></div>}
+            {bioVisibility&&!sectionVisibility&&<div className="grid gap-1"><Switch name="show_bio_public" label="Show bio on my public profile" defaultChecked={bioVisibility.publicVisible}/><p className="text-xs text-fg-secondary">Applies only while your profile is published.</p></div>}
             {sectionVisibility&&<fieldset className="mt-2 grid min-w-0 gap-0.5 border-t border-border-subtle pt-2">
               <legend className="text-xs font-semibold text-fg-secondary">Public profile details</legend>
-              <p className="text-xs text-fg-secondary">Choose which details appear publicly. Relationship counts show totals, not individual identities.</p>
+              <p className="text-xs text-fg-secondary">Follower counts never show who follows you.</p>
               <input type="hidden" name="profile_section_visibility_present" value="1"/>
               {sectionVisibility.show_photo_public&&<input type="hidden" name="show_photo_public" value="1"/>}{profileSectionVisibilityFields.filter(([key])=>key!=="show_photo_public").map(([key,title])=><Switch key={key} name={key} label={key==="show_bio_public"?"Show bio on my public profile":title} defaultChecked={sectionVisibility[key]} grouped/>)}
             </fieldset>}
             {bioVisibility&&(bioVisibility.enabled||bioVisibility.visible)&&<div className="mt-2 grid gap-1 border-t border-border-subtle pt-2">
               <input type="hidden" name="project_bio_present" value="1"/>
               <Switch name="show_bio_project" label="Show my bio to project collaborators" defaultChecked={bioVisibility.visible}/>
-              <p className="text-xs text-fg-secondary">Shared only with current members of projects you belong to, even when your public profile is private. Change or withdraw this choice at any time. Saving applies it.</p>
-              {!bioVisibility.enabled&&<p className="text-xs text-fg-secondary">Sharing is paused; you can still withdraw your saved choice.</p>}
+              <p className="text-xs text-fg-secondary">Current members of your projects can see it, even if your profile is private. Applies when you save.</p>
+              {!bioVisibility.enabled&&<p className="text-xs text-fg-secondary">Sharing is paused. You can still turn this off.</p>}
             </div>}
 
             </div>
@@ -183,7 +183,7 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
               <fieldset className="grid min-w-0 border-t border-border-subtle pt-2">
                 <legend className="pe-2 text-sm font-medium">Project titles</legend>
                 <label className={check}><input type="checkbox" name="show_projects" defaultChecked={d.show_projects}/> Show selected project titles when published</label>
-                {(projects.data??[]).length > 0 && <><p className="text-sm text-fg-secondary-elevated">Choose up to six projects you own. Only their titles are shown.</p>
+                {(projects.data??[]).length > 0 && <><p className="text-sm text-fg-secondary-elevated">Up to six projects you own. Only titles are shown.</p>
                   {(projects.data??[]).map(p=><label key={p.id} className={check}><input className="shrink-0" type="checkbox" name="project" value={p.id} defaultChecked={d.project_titles.includes(p.title)}/><span className="wrap-anywhere">{p.title}</span></label>)}</>}
               </fieldset>
             </div>
@@ -197,7 +197,7 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
           </details>
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <PendingSubmitButton pendingLabel="Saving profile…" className={accountButtonClass}><Save aria-hidden="true" className="size-4" /> Save profile</PendingSubmitButton>
+            <IconAction action="save" label="Save profile" pendingLabel="Saving profile…"/>
             <ProfilePreviewJump className={actionButtonClass("quiet")+" lg:hidden"}><Eye aria-hidden="true" className="size-4"/> Live preview</ProfilePreviewJump>
           </div>
       </ProfileForm>}

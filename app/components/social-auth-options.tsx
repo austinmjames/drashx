@@ -1,4 +1,5 @@
 "use client";
+import { ButtonProgress } from "@/app/components/button-progress";
 import {useEffect,useState} from "react";
 import {useFormStatus} from "react-dom";
 import {LogIn} from "lucide-react";
@@ -11,7 +12,7 @@ import {LegalFormError} from "./legal-form-error";
 function ProviderButton({provider,ready}:{provider:SocialProvider;ready:boolean}){
  const {pending}=useFormStatus();
  return <button type="submit" name="provider" value={provider} disabled={!ready||pending} aria-busy={pending||undefined} className={accountSecondaryButtonClass+" w-full disabled:opacity-60"}>
-   <LogIn size={16} aria-hidden="true"/> {pending?"Opening secure sign-in…":provider==="google"?"Continue with Google":"Continue with Facebook"}
+   <ButtonProgress pending={pending}><LogIn size={16} aria-hidden="true"/> {provider==="google"?"Continue with Google":"Continue with Facebook"}</ButtonProgress>
  </button>;
 }
 export function SocialAuthOptions({providers,source,next,initialReferral,referralEnabled=true,error}:{providers:SocialProvider[];source:SocialSource;next:string;initialReferral?:boolean;referralEnabled?:boolean;error?:unknown}){

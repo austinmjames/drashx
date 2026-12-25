@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { LogIn } from "lucide-react";
 import { useState, useSyncExternalStore } from "react";
 import { GuardedWorkspaceLink } from "./guarded-workspace-link";
-import { SidebarEdgeToggle } from "./sidebar-edge-toggle";
+import { ExpandCollapse } from "./expand-collapse";
 import { isLibraryPath, isMarketingPath } from "@/lib/project-navigation";
 import { GuestMobileWorkspaceNavigation } from "./mobile-workspace-navigation";
 
@@ -64,8 +64,8 @@ export function GlobalNavigationClient({ account, projectSlugs, initialPath }: {
     {/* Same frame as the project rail: fixed to the window, with Settings at the very bottom. */}
     <div data-global-navigation className={`hidden shrink-0 self-stretch xl:block ${compact?"w-14":"w-52"}`}>
       <aside className={`fixed bottom-0 start-0 top-[var(--site-header-height,5rem)] z-20 flex flex-col border-e border-border-subtle bg-md-surface-container ${compact?"w-14":"w-52"}`}>
-        <SidebarEdgeToggle collapsed={compact} onToggle={()=>setCompact(v=>!v)} guest/>
-        <nav aria-label="Workspace navigation" className="flex min-h-0 flex-1 flex-col border-t border-border-subtle p-1.5">
+        <ExpandCollapse name="sidebar" side="start" placement="edge" controls="workspace-rail" expanded={!compact} onToggle={()=>setCompact(v=>!v)}/>
+        <nav id="workspace-rail" aria-label="Workspace navigation" className="flex min-h-0 flex-1 flex-col border-t border-border-subtle p-1.5">
           <ul className="dx-scroll grid min-h-0 min-w-0 flex-1 content-start gap-1 overflow-y-auto">
             {destinations.map(item=><li key={item.label} className="min-w-0">{link(item)}</li>)}
             {!account.signedIn&&<li className="min-w-0">{link({label:"Log in",href:"/login",icon:LogIn,current:pathname==="/login"})}</li>}

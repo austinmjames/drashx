@@ -1,4 +1,7 @@
 "use client";
+import { FormLock } from "@/app/components/form-lock";
+import { SearchField } from "@/app/components/search-field";
+import { IconAction } from "@/app/components/icon-action";
 import { inputClass as input, fieldClass } from "@/app/components/form-field";
 import { Copy, Pencil, Trash2 } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
@@ -103,7 +106,7 @@ export function DocumentList({ project, kind, initial }: { project: number; kind
   const languages = TERM_LANGUAGES.some(item => item.value === language) || !language ? TERM_LANGUAGES : [...TERM_LANGUAGES, { value: language, label: language }];
 
   const form = editing && <form className="grid min-w-0 gap-3 rounded-2xl bg-md-surface-container p-3 sm:p-4" aria-label={editing.index === null ? words.add : `Edit ${words.one}`} onSubmit={event => { event.preventDefault(); void submit(); }}>
-    {kind === "sources" ? <div className={fieldClass}><span>Type</span><SelectMenu fullWidth label="Source type" value={editing.values.kind as CitationKind} options={KINDS} onChange={value => set("kind", value)} /></div> :
+    <FormLock pending={pending}>{kind === "sources" ? <div className={fieldClass}><span>Type</span><SelectMenu fullWidth label="Source type" value={editing.values.kind as CitationKind} options={KINDS} onChange={value => set("kind", value)} /></div> :
       <div className="grid min-w-0 gap-3 sm:grid-cols-2">
         <div className={fieldClass}><span>Language</span><SelectMenu fullWidth label="Language of the term" value={language} options={languages} onChange={value => set(kind === "glossary" ? "locale" : "language", value)} /></div>
         {kind === "glossary" && <div className={fieldClass}><span>Capital letters</span><SelectMenu fullWidth label="Capital letters" value={editing.values.caseRule === "exact" ? "exact" : "ignore"} options={[{ value: "ignore", label: "Do not matter" }, { value: "exact", label: "Must match" }]} onChange={value => set("caseRule", value)} /></div>}
@@ -115,11 +118,11 @@ export function DocumentList({ project, kind, initial }: { project: number; kind
           <input className={input} dir={type ? "ltr" : "auto"} type={type ?? "text"} inputMode={numeric ? "numeric" : undefined} autoFocus={i === 0} required={required} maxLength={max} value={editing.values[key] ?? ""} aria-describedby={help && `help-${key}`} onChange={event => set(key, event.target.value)} />}
         {help && <span id={`help-${key}`} className="text-xs font-normal text-fg-secondary">{help}</span>}
       </label>)}
-    </div>
+    </div></FormLock>
     {error && <StatusNotice tone="error">{error}</StatusNotice>}
     <div className="flex flex-wrap justify-end gap-2">
       <button type="button" className={actionButtonClass("quiet")} disabled={pending} onClick={() => { setEditing(null); setError(""); }}>Cancel</button>
-      <button className={actionButtonClass("primary")} disabled={pending} aria-busy={pending}>{pending ? "Saving…" : `Save ${words.one}`}</button>
+      <IconAction action="save" label={`Save ${words.one}`} pending={pending} />
     </div>
   </form>;
 
@@ -136,7 +139,7 @@ export function DocumentList({ project, kind, initial }: { project: number; kind
     </div>
     {editing?.index === null && form}
     {!editing && error && <StatusNotice tone="error">{error}</StatusNotice>}
-    {saved.body.length > 8 && <label className={fieldClass}><span>{words.search}</span><input type="search" dir="auto" className={input} value={query} onChange={event => setQuery(event.target.value)} /></label>}
+    {saved.body.length > 8 && <SearchField live label={words.search} value={query} onChange={event => setQuery(event.target.value)} />}
     {!saved.body.length && !editing && <p className="rounded-2xl bg-md-surface-container p-4 text-sm text-fg-secondary">{words.empty}</p>}
     {saved.body.length > 0 && !shown.length && <p role="status" className="text-sm text-fg-secondary">Nothing matches your search.</p>}
     {shown.length > 0 && <ul className="min-w-0 divide-y divide-border-subtle overflow-hidden rounded-2xl bg-md-surface-container">

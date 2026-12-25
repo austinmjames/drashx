@@ -1,4 +1,5 @@
 "use client";
+import { IconAction } from "@/app/components/icon-action";
 import { inputClass as input } from "@/app/components/form-field";
 import { Pencil, Trash2 } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -62,7 +63,7 @@ export function OutlineTool({ project, initial }: { project: number; initial: Pr
         <button type="button" className={actionButtonClass("quiet")} onClick={() => void remove(node)}><Trash2 aria-hidden="true" className="size-4" />Delete section</button>
       </div>} /> : <p className="rounded-2xl bg-md-surface-container p-4 text-sm text-fg-secondary">No sections yet.</p>}
     {error && <StatusNotice tone="error">{error}</StatusNotice>}
-    <div className="flex flex-wrap items-center gap-3"><button type="button" className={actionButtonClass("primary")} disabled={!changed || pending} aria-busy={pending} onClick={() => void save()}>{pending ? "Saving…" : "Save outline"}</button>
+    <div className="flex flex-wrap items-center gap-3"><IconAction type="button" action="save" label="Save outline" pending={pending} disabled={!changed} onClick={() => void save()} />
       <p role="status" className="text-sm text-fg-secondary">{changed ? "You have unsaved changes." : ""}</p></div>
   </section>;
 }

@@ -181,7 +181,7 @@ try {
     if (id === editor && width>=768) {
       const save = page.getByRole("button", { name: "Save defaults", exact: true });
       await save.evaluate(button => { button.click(); button.click(); });
-      const busy = page.getByRole("button", { name: "Saving defaults…" });
+      const busy = page.locator("button[aria-busy=true]", { hasText: "Save defaults" });
       await busy.waitFor();
       assert.ok(await busy.isDisabled());
       await page.locator("[data-action-toast]").getByText("Project defaults saved.").waitFor();

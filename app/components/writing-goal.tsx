@@ -1,5 +1,6 @@
 "use client";
 
+import { StatusLine } from "@/app/components/status-line";
 import { ChevronDown, Target } from "lucide-react";
 import { useId, useRef, useState, useSyncExternalStore } from "react";
 import { accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
@@ -77,7 +78,7 @@ export function WritingGoal({ scope, count }: { scope: WritingGoalScope; count: 
               onKeyDown={event => { if (event.key === "Enter") { event.preventDefault(); save(value); } }} />
           </label>
           <p id={help} className="text-sm text-fg-secondary">Only you see this goal. It stays in this browser for this project.</p>
-          {error && <p id={errorId} role="alert" className="text-sm font-medium">{error}</p>}
+          {error && <StatusLine error id={errorId}>{error}</StatusLine>}
           <div className="flex flex-wrap gap-2">
             <button type="button" className={accountSecondaryButtonClass} onClick={() => save(value)}>Set goal</button>
             {target !== null && <button type="button" className={accountSecondaryButtonClass} onClick={() => save(null)}>Clear goal</button>}

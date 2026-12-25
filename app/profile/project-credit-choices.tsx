@@ -32,7 +32,7 @@ function ProjectCreditRowForm({row,settings,active}:{row:ProjectCreditRow;settin
     {editable&&(settings.pro||row.mode==="custom")&&<Switch label={"Separate credit name for "+row.title} checked={mode==="custom"} disabled={!settings.pro&&mode!=="custom"} onChange={checked=>setMode(checked?"custom":"global")}/>}
     {mode==="custom"?<><input type="hidden" name="mode" value="custom"/><label className="grid min-w-0 gap-1 text-sm font-medium" htmlFor={key}>{title}<input id={key} name="credit" dir="auto" className={accountControlClass} value={credit} maxLength={80} required readOnly={!settings.pro} onChange={e=>setCredit(e.target.value)}/></label></>:<SelectMenu name="mode" fullWidth label={"Publication credit for "+row.title} value={mode} options={modes} onChange={setMode}/>}
     {enhanced&&mode!=="withhold"&&(settings.pro||!!row.creditRole)&&(settings.pro?<CreditRoleField name="credit_role" label="Project credit role" value={role} onChange={setRole} suggestions={[settings.global.defaultRole??"",settings.global.customRole??""]}/>:<><input type="hidden" name="credit_role" value={role}/><span className="text-sm">Saved role: {role}</span></>)}
-    {!settings.pro&&(row.mode==="custom"||row.creditRole)&&<p className="text-xs text-fg-secondary">Saved project Credit remains available after Pro expires. You can reset or withdraw it.</p>}
+    {!settings.pro&&(row.mode==="custom"||row.creditRole)&&<p className="text-xs text-fg-secondary">Kept after Pro ends. You can reset or withdraw it.</p>}
     <CreditSave label="Save project Credit" pendingLabel="Saving project Credit…"/>
    </form>
   </details>

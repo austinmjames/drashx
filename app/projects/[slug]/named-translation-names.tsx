@@ -1,4 +1,5 @@
 "use client";
+import { StatusLine } from "@/app/components/status-line";
 import {Check,Pencil,X} from "lucide-react";
 import {useId,useRef,useState} from "react";
 import {accountControlClass} from "@/app/components/account-fields";
@@ -6,7 +7,7 @@ import {normalizeNamedTranslation,originalNamedTranslationLabel,type NamedProjec
 
 export type NameSaveResult={ok:true;item:NamedProjectTranslation}|{ok:false;message:string};
 type Save=(expected:NamedProjectTranslation,name:string)=>Promise<NameSaveResult>;
-const iconButton="inline-grid size-11 shrink-0 place-items-center rounded-full text-md-primary hover:bg-md-secondary-container focus-visible:outline-2 focus-visible:outline-focus-ring disabled:opacity-45";
+const iconButton="inline-grid size-11 shrink-0 place-items-center rounded-full text-fg-primary hover:bg-md-secondary-container focus-visible:outline-2 focus-visible:outline-focus-ring disabled:opacity-45";
 
 export function NamedTranslationName({initial,save}:{initial:NamedProjectTranslation;save?:Save}){
  const id=useId(),[snapshot,setSnapshot]=useState(initial),[draft,setDraft]=useState<string|null>(null);
@@ -44,6 +45,6 @@ export function NamedTranslationName({initial,save}:{initial:NamedProjectTransla
      onClick={()=>{setDraft(snapshot.name??"");setMessage(null);requestAnimationFrame(()=>input.current?.focus({preventScroll:true}));}}><Pencil aria-hidden="true" className="size-4"/></button>}
    </div>}
    {!snapshot.consistent&&<p role="status" className="text-xs text-fg-secondary">Source provenance needs review before naming.</p>}
-   {pending?<p role="status" className="text-xs text-fg-secondary">Saving…</p>:message&&<p role={message.error?"alert":"status"} className="text-xs text-fg-secondary">{message.text}</p>}
+   {pending?<StatusLine>Saving…</StatusLine>:message&&<StatusLine error={message.error}>{message.text}</StatusLine>}
  </div>;
 }

@@ -1,6 +1,8 @@
 "use client";
 
+import { IconAction } from "@/app/components/icon-action";
 import React, { useCallback, useId, useMemo, useRef, useState } from "react";
+import { CarouselArrow } from "../carousel";
 import { useCarouselEdges } from "../use-carousel-edges";
 import {
   DEFAULT_PROJECT_ICON_CONFIG,
@@ -301,45 +303,19 @@ function HorizontalCarousel({
   const {trackRef,previousRef,nextRef,edges,measure,move}=useCarouselEdges(children);
   const id=useId();
   return (
-    <div className="group relative">
-      {edges.previous&&<>
-      <div aria-hidden="true" data-carousel-fade="previous" className="pointer-events-none absolute inset-y-0 start-0 z-10 w-6 bg-gradient-to-r from-surface to-transparent rtl:bg-gradient-to-l"/>
-      <button
-        type="button"
-        ref={previousRef}
-        aria-label={`Previous ${ariaLabel} options`}
-        aria-controls={id}
-        onClick={()=>move(false)}
-        className="absolute start-1 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-border-subtle bg-md-surface-container text-fg-secondary shadow-sm backdrop-blur transition hover:bg-md-surface-container focus-visible:outline-2 focus-visible:outline-focus-ring "
-      >
-        <svg viewBox="0 0 24 24" aria-hidden="true" className="h-4 w-4 rtl:-scale-x-100" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M15 18l-6-6 6-6" />
-        </svg>
-      </button></>}
+    <div className="flex min-w-0 items-center">
+      {edges.previous&&<CarouselArrow previous label={`${ariaLabel} options`} buttonRef={previousRef} onClick={()=>move(false)} id={id}/>}
       <div
         ref={trackRef}
         id={id}
         onScroll={measure}
         role="listbox"
         aria-label={ariaLabel}
-        className="flex flex-nowrap gap-3 overflow-x-auto scroll-smooth motion-reduce:scroll-auto px-1 pb-2 pt-1 snap-x snap-mandatory [&>*:last-child]:snap-end [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="flex min-w-0 flex-1 flex-nowrap gap-3 overflow-x-auto scroll-smooth motion-reduce:scroll-auto px-1 pb-2 pt-1 snap-x snap-mandatory [&>*:last-child]:snap-end [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {children}
       </div>
-      {edges.next&&<>
-      <div aria-hidden="true" data-carousel-fade="next" className="pointer-events-none absolute inset-y-0 end-0 z-10 w-6 bg-gradient-to-l from-surface to-transparent rtl:bg-gradient-to-r"/>
-      <button
-        type="button"
-        ref={nextRef}
-        aria-label={`Next ${ariaLabel} options`}
-        aria-controls={id}
-        onClick={()=>move(true)}
-        className="absolute end-1 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-border-subtle bg-md-surface-container text-fg-secondary shadow-sm backdrop-blur transition hover:bg-md-surface-container focus-visible:outline-2 focus-visible:outline-focus-ring "
-      >
-        <svg viewBox="0 0 24 24" aria-hidden="true" className="h-4 w-4 rtl:-scale-x-100" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M9 18l6-6-6-6" />
-        </svg>
-      </button></>}
+      {edges.next&&<CarouselArrow previous={false} label={`${ariaLabel} options`} buttonRef={nextRef} onClick={()=>move(true)} id={id}/>}
     </div>
   );
 }
@@ -633,15 +609,7 @@ export const ProjectIconBuilder: React.FC<ProjectIconBuilderProps> = ({
           {/* Top-right uncluttered: Save pill + Overflow ⋯ */}
           <div ref={menuRef} className="absolute right-3 top-3 z-50 flex items-center gap-1.5 sm:right-4 sm:top-4">
             {onSave && (
-              <button
-                type="button"
-                onClick={handleSave}
-                disabled={isSaving}
-                aria-busy={isSaving || undefined}
-                className="inline-flex min-h-11 items-center justify-center rounded-full bg-md-primary px-4 text-xs font-semibold text-md-on-primary shadow-sm transition hover:bg-md-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring disabled:cursor-wait disabled:opacity-55"
-              >
-                {isSaving ? "Saving…" : "Save"}
-              </button>
+              <IconAction type="button" action="save" label="Save" pending={isSaving} onClick={handleSave} />
             )}
 
             <div className="relative">
@@ -1251,7 +1219,7 @@ export const ProjectIconBuilder: React.FC<ProjectIconBuilderProps> = ({
                     const scale=e.currentTarget.valueAsNumber;
                     if(Number.isFinite(scale))update({emblemScale:Math.min(PROJECT_ICON_SCALE_MAX,Math.max(PROJECT_ICON_SCALE_MIN,Number(scale.toFixed(2))))});
                   }}
-                  className="flex-1 accent-md-primary"
+                  className="flex-1"
                 />
                 <span className="w-10 text-right text-xs font-semibold tabular-nums" style={{ color: "var(--text-secondary)" }}>
                   {Math.round(config.emblemScale * 100)}%

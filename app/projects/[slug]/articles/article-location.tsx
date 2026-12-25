@@ -1,4 +1,5 @@
 "use client";
+import { ButtonProgress } from "@/app/components/button-progress";
 import { useState, useTransition, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { MapPin, ChevronDown, Check } from "lucide-react";
@@ -48,7 +49,7 @@ export function ArticleLocation({slug,id,initial,books,portions}:{slug:string;id
             options={[{value:"",label:"Choose a portion"},...portions.map(p=>({value:String(p.id),label:p.title}))]} onChange={setSection}/>
         </div>}
         <p className="text-xs text-fg-secondary">The article keeps its existing references and private notes. Moving places it at the end of the new location.</p>
-        <button type="submit" disabled={pending||(scope==="parashah"&&!section)||(scope==="chapter"&&!available.includes(chapter))} className={`${accountSecondaryButtonClass} w-fit`}><Check aria-hidden="true" className="size-4"/> {pending?"Moving…":"Apply location"}</button>
+        <button type="submit" aria-busy={pending||undefined} disabled={pending||(scope==="parashah"&&!section)||(scope==="chapter"&&!available.includes(chapter))} className={`${accountSecondaryButtonClass} w-fit`}><ButtonProgress pending={pending}><Check aria-hidden="true" className="size-4"/> Apply location</ButtonProgress></button>
       </fieldset>
       {error&&<StatusNotice tone="error">{error}</StatusNotice>}
     </form>

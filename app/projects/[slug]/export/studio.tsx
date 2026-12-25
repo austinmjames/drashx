@@ -1,5 +1,7 @@
 "use client";
 
+import { StatusLine } from "@/app/components/status-line";
+import { ButtonProgress } from "@/app/components/button-progress";
 import { ExportCreditsFields } from "./credits-fields";
 import { LayoutTemplates } from "./layout-templates";
 import { EditionRecords } from "./edition-records";
@@ -15,7 +17,7 @@ import type { BookChoiceNode } from "@/app/projects/new/project-book-taxonomy";
 import { ExportArticleSelection } from "./article-selection";
 import type { ExportArticle } from "@/lib/export-article-selection";
 import { useEffect, useId, useRef, useState } from "react";
-import { ArrowDown, BookOpen, ChevronDown, Download, Eye, FileText, Languages, LibraryBig, ListTree, PanelsTopLeft, Save, UsersRound, type LucideIcon } from "lucide-react";
+import { ArrowDown, BookOpen, ChevronDown, Download, Eye, FileText, Languages, LibraryBig, ListTree, PanelsTopLeft, Check, UsersRound, type LucideIcon } from "lucide-react";
 import { accountButtonClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
 import { ParagraphStyles } from "./paragraph-styles";
 import { HelpPopover } from "@/app/components/help-popover";
@@ -239,7 +241,7 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
               return <div key={key} className="min-w-0">
                 <div className="flex min-w-0 items-center gap-1">
                   <label className="flex min-h-11 min-w-0 items-center gap-2 text-sm">
-                    <input className="size-5 shrink-0 accent-md-primary" type="checkbox" checked={values[key]} onChange={e=>set(key,e.target.checked)}/>{label}
+                    <input className="size-5 shrink-0" type="checkbox" checked={values[key]} onChange={e=>set(key,e.target.checked)}/>{label}
                   </label>
                   {help && <HelpPopover label={`About ${label.toLowerCase()}`}>{help}</HelpPopover>}
                 </div>
@@ -248,8 +250,8 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
           </div>
           {(researchPicker.length>0||!!values.researchArtifacts?.length)&&<fieldset className="grid min-w-0 gap-1 rounded-2xl bg-md-surface-container p-3">
             <legend className="px-2 text-sm font-medium">Research appendices</legend>
-            <p className="text-xs text-fg-secondary">Select project maps and timelines to include as printable appendix pages. Nothing is selected automatically.</p>
-            {researchPicker.map(item=><label key={item.key} className="flex min-h-11 items-center gap-2 text-sm"><input className="size-5 shrink-0 accent-md-primary" type="checkbox" checked={values.researchArtifacts?.includes(item.key)??false} onChange={event=>set("researchArtifacts",event.target.checked?[...new Set([...(values.researchArtifacts??[]),item.key])]:values.researchArtifacts?.filter(key=>key!==item.key)??[])}/><span className="min-w-0 wrap-anywhere"><bdi>{item.title}</bdi> <span className="text-xs text-fg-secondary">{item.kind==="map"?"Map":"Timeline"}</span></span></label>)}
+            <p className="text-xs text-fg-secondary">Printed as appendix pages.</p>
+            {researchPicker.map(item=><label key={item.key} className="flex min-h-11 items-center gap-2 text-sm"><input className="size-5 shrink-0" type="checkbox" checked={values.researchArtifacts?.includes(item.key)??false} onChange={event=>set("researchArtifacts",event.target.checked?[...new Set([...(values.researchArtifacts??[]),item.key])]:values.researchArtifacts?.filter(key=>key!==item.key)??[])}/><span className="min-w-0 wrap-anywhere"><bdi>{item.title}</bdi> <span className="text-xs text-fg-secondary">{item.kind==="map"?"Map":"Timeline"}</span></span></label>)}
             {values.researchArtifacts?.some(key=>!researchPicker.some(item=>item.key===key))&&<button type="button" className={button} onClick={()=>set("researchArtifacts",(values.researchArtifacts??[]).filter(key=>researchPicker.some(item=>item.key===key)))}>Remove unavailable selections</button>}
           </fieldset>}
           <div className={fields}>
@@ -278,10 +280,10 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
           <div className={fields}>
             {([["contentsPage","Contents page"],["referenceIndex","Scripture index"]] as const).map(([key,label])=>
               <label key={key} className="flex min-h-11 min-w-0 items-center gap-2 text-sm">
-                <input className="size-5 shrink-0 accent-md-primary" type="checkbox" checked={values[key]??false} onChange={e=>set(key,e.target.checked||undefined)}/>{label}
+                <input className="size-5 shrink-0" type="checkbox" checked={values[key]??false} onChange={e=>set(key,e.target.checked||undefined)}/>{label}
               </label>)}
           </div>
-          <p className="text-xs text-fg-secondary">Indexes cover your commentary, articles and footnotes, not the Scripture text.</p>
+          <p className="text-xs text-fg-secondary">Built from your commentary, articles and footnotes.</p>
           {(tools||values.bibliography)&&<div className={field}><span>Bibliography</span>
             <SelectMenu fullWidth label="Bibliography" value={values.bibliography??"none"} descriptionId={`${numberingId}-bibliography`}
               options={[{value:"none",label:"None"},...BIBLIOGRAPHY_STYLES] as const} onChange={value=>set("bibliography",value==="none"?undefined:value)}/>
@@ -312,17 +314,17 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
           <EditionRecords project={tools.project} initial={tools.editions} canRecord={tools.canRecord} values={values} onCount={setEditionCount}/>
         </ExportSection>}
       </fieldset>
-      {!validContent && <p role="status">Turn on at least one content option.</p>}
-      {!validRange && <p role="status">{values.range==="project"?"Choose the books you want to export.":!book?"Choose a book to export.":"Enter a valid first and last chapter."}</p>}
-      {!validCredits && <p role="status">Complete or remove unfinished credits before building your PDF.</p>}
+      {!validContent && <StatusLine>Turn on at least one content option.</StatusLine>}
+      {!validRange && <StatusLine>{values.range==="project"?"Choose the books you want to export.":!book?"Choose a book to export.":"Enter a valid first and last chapter."}</StatusLine>}
+      {!validCredits && <StatusLine>Complete or remove unfinished credits before building your PDF.</StatusLine>}
       {creditCatalog?.unavailable&&<StatusNotice tone="error" retry>Contributor credits could not be checked. Try again before exporting.</StatusNotice>}
-      {pendingCredit&&<p role="status">Ask contributors to approve their Credit in Profile, or remove the pending credit before building.</p>}
+      {pendingCredit&&<StatusLine>Ask contributors to approve their Credit in Profile, or remove the pending credit before building.</StatusLine>}
       <div className="flex flex-wrap gap-2">
-        <button type="button" className={`${primary} aria-disabled:opacity-55`} disabled={!validContent||!validRange||!printCreditsReady} aria-disabled={!!pending || undefined} onClick={()=>{if(!pending)void request("preview");}}><Eye size={16} aria-hidden/>{pending==="preview"?"Building preview…":"Build preview"}</button>
-        {canEdit && <button type="button" className={button} disabled={!!pending||!validContent||!validRange||!validCredits||creditCatalog?.unavailable} onClick={()=>void request("save")}><Save size={16} aria-hidden/>{pending==="save"?"Saving defaults…":"Save defaults"}</button>}
+        <button type="button" className={`${primary} aria-disabled:opacity-55`} disabled={!validContent||!validRange||!printCreditsReady} aria-disabled={!!pending || undefined} aria-busy={pending==="preview"||undefined} onClick={()=>{if(!pending)void request("preview");}}><ButtonProgress pending={pending==="preview"}><Eye size={16} aria-hidden/>Build preview</ButtonProgress></button>
+        {canEdit && <button type="button" className={button} disabled={!!pending||!validContent||!validRange||!validCredits||creditCatalog?.unavailable} aria-busy={pending==="save"||undefined} onClick={()=>void request("save")}><ButtonProgress pending={pending==="save"}><Check size={16} aria-hidden/>Save defaults</ButtonProgress></button>}
       </div>
       <div role="group" aria-label="Other formats" className="flex flex-wrap items-center gap-2">
-        {(Object.keys(fileFormats) as FileFormat[]).map(format=><button key={format} type="button" className={`${button} aria-disabled:opacity-55`} disabled={!validContent||!validRange||printsCredits(format)&&!printCreditsReady} aria-disabled={!!pending||undefined} aria-busy={pending===format} onClick={()=>void download(format)}><Download size={16} aria-hidden/>{pending===format?"Building file…":`Download ${fileFormats[format]}`}</button>)}
+        {(Object.keys(fileFormats) as FileFormat[]).map(format=><button key={format} type="button" className={`${button} aria-disabled:opacity-55`} disabled={!validContent||!validRange||printsCredits(format)&&!printCreditsReady} aria-disabled={!!pending||undefined} aria-busy={pending===format} onClick={()=>void download(format)}><ButtonProgress pending={pending===format}><Download size={16} aria-hidden/>Download {fileFormats[format]}</ButtonProgress></button>)}
       </div>
       <p role="status" aria-live="polite" aria-atomic="true" className="empty:sr-only text-sm text-fg-secondary">
         {pending === "preview" ? "Building a print preview." : previewReady ? `PDF preview ready. ${preview.count} ${preview.count === 1 ? "page" : "pages"}.` : ""}
@@ -336,7 +338,7 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
         !current ? <p className="text-fg-secondary">{preview ? "Settings changed. Build a new preview to update the page count." : "Build the preview to check the page count and download the PDF."}</p> :
         <div className="grid gap-3">
           <p>{preview.count} {preview.count === 1 ? "page" : "pages"}</p>
-          {preview.warning && <p role="status" className="rounded-xl border border-border-control p-3">{preview.warning}</p>}
+          {preview.warning && <StatusNotice tone="warning">{preview.warning}</StatusNotice>}
           {preview.warnings.map(text=><StatusNotice key={text} tone="warning">{text}</StatusNotice>)}
           {preview.notices.map(notice=><p key={notice} className="text-fg-secondary">{notice}</p>)}
           <ExportOutline endpoint={endpoint} settings={preview.settings}/>

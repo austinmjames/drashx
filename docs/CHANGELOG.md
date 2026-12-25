@@ -7,6 +7,19 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 ### Local candidate, awaiting review
 Branch `claude/search-citations-approvals`, built on #589, which must merge first. Nothing here is applied to the hosted database.
 
+- Find & Replace, project timelines, the map editor and the export studio use the shared lists, switches, segments and search box, with the explanatory text cut down. Find & Replace now reports a lost connection instead of stopping silently. No migration. (#332)
+- Project religion, verse numbering and base translation share one list with a check beside it. The check waits for a change, and lists are locked while their form saves. No migration. (#616)
+- Fields freeze while their form saves, so nothing typed late is lost: sources, glossary, style guide, timelines, maps, shared translation names, announcements, credits, profile, new project and registration. A failed save keeps the text and gives focus back. In Approvals only the button that was pressed shows progress. No migration. (#614, #615)
+- Blue is kept for the main action, underlined links and focus. Small text and icon buttons, counts, unread dots and result titles are neutral. Verse numbering, project religion and base translation save with a round check beside the choice. Explanations in Settings, Profile and Projects are cut to what someone needs in order to decide; who can see what is still said. No migration. (#332)
+- Buttons keep their size and name while they work: a small ring covers the words, so nothing moves. A small action reports beside itself in one line, with an outlined red icon only for an error. A page or section that failed says so once, with Try again. Repeated "Saving…" lines are gone where the button already shows it. No migration. (#332)
+- Maps open on the biblical places and move the way any map does: scroll or pinch or double-tap to zoom, drag to move, arrow keys and plus, minus or 0 from a keyboard. The region, zoom and move buttons are gone. Scrolling carries on down the page once the map is fully zoomed out. No migration. (#332)
+- One search box is used everywhere: a pill with the magnifier at its end and an example inside, with no separate label or button. (#332)
+- Every text editor is one compact card: title, one row of matching tools, the text, then options, word count, cancel and save in one row. The tools scroll sideways with quiet chevrons when they do not fit. "New commentary", "Insert after the last note" and similar lines are gone; the place is named only when it is not the usual one. Filters and sorting use a quiet dropdown. No migration. (#332, #497)
+- Choices in a row share one pill track with one gray pill for the choice: reader options, settings, review filters, project tabs, articles, import, maps, timelines, research and profile visibility. Buttons look slimmer, 36px, inside the same 44px target, and have no shadow. Dark mode is charcoal instead of navy, in the offline reader too. No migration. (#332, #497)
+- Save, Send and Search are round icon buttons with one icon each (check, arrow, magnifier), through the shared `IconAction`. Names for screen readers and hover hints are unchanged. The button keeps keyboard focus while it works. Publish, delete, access, payment and sign-in keep their words. No migration. (#332, #497)
+- Neutral controls everywhere: chosen tabs, segments, chips and navigation are gray in Light, Dark and Sepia, and so are switches, checkboxes, radio buttons and sliders. Blue stays for the main action, links and focus. The offline reader uses the same colors. No migration. (#332, #497)
+- One `ExpandCollapse` control for the sidebars, the commentary and articles panel, and project scope: a small arrow in a 44px target that mirrors in Hebrew. `scripts/harness/primitives-entry.tsx` shows the shared controls in every state, size and theme. (#332, #497)
+- Direct messages: text typed while a reply is still sending stays in the box instead of being erased. While a first message sends, the box is read-only. Branch `claude/message-draft`, built on main. No migration. (#272)
 - Two passages: when the matches cannot be loaded, the page says so and offers Try again, instead of saying there are none. Both passages stay where they are. No migration. (#624, #176)
 - Analytics: page views now carry the session number and engagement value Google needs, so visitors should be counted, not only page views. The visitor number lasts for the browser tab, so a reload is not a new visitor. Not yet confirmed in Google's reports. (#142, #388)
 - Analytics popup: it stays until answered on every page except sign-in and acceptance, for members and guests alike, and a failed policy read no longer hides it. Members sent from Home to their project saw it appear and vanish. (#142, #388)
@@ -27,8 +40,8 @@ Verification: full test suite, local schema and access tests, production build, 
 
 ## December 24, 2026
 
-### Local candidate, awaiting review
-Branch `claude/keen-planck-6cfb80`. Pull request #589, open. Nothing here is applied to the hosted database.
+### Released to production
+Pull request #589, on `main` at `542ecb8`. Its nine migrations are applied and the public pages were checked. Project tools, direct messages and own-work import stay off until each is switched on.
 
 - Reader options: the title and Close button stay on screen while the options scroll, including on short phones and phones held sideways. Languages, Layout and Theme each use one shared single-row control. (#497, #498)
 - Measured signed-in pages, dark theme and taps on a local copy. All pages meet the load target. Selecting a verse on desktop responds in about half the time; on a phone it is still over target. See `docs/qa/performance-baseline.md`. (#452)

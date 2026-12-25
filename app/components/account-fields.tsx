@@ -14,7 +14,7 @@ export function ProfileInitials({ initials }: { initials: string }) {
   return (
     <span
       aria-hidden
-      className="inline-flex size-8 items-center justify-center rounded-full bg-md-primary-container font-medium text-[11px] leading-none text-md-on-primary-container"
+      className="inline-flex size-8 items-center justify-center rounded-full bg-fg-primary/10 font-medium text-[11px] leading-none text-fg-primary"
     >
       {initials}
     </span>

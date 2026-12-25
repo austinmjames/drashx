@@ -42,7 +42,7 @@ export function AccessFields({ initial = "full_editor", selected = [], granularA
           {PROJECT_PERMISSION_KEYS.map((permission) => (
             <label key={permission} className="flex min-h-11 cursor-pointer items-center gap-3 text-sm">
               <input type="checkbox" name="permissions" value={permission} checked={custom.includes(permission)}
-                className="size-5 shrink-0 accent-md-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+                className="size-5 shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
                 onChange={(event) => {
                   const checked = event.currentTarget.checked;
                   setCustom((previous) => checked ? [...previous, permission] : previous.filter((key) => key !== permission));

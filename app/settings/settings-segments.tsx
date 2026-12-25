@@ -1,5 +1,6 @@
 "use client";
 
+import { segmentClass, segmentStackedClass, segmentTrackClass } from "@/app/components/segment-class";
 import { CircleHelp, KeyRound, LogOut, Scale, UserRound } from "lucide-react";
 import { useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { clearCommentaryDraftsOnSignOut } from "@/lib/commentary-draft";
@@ -33,10 +34,10 @@ export function SettingsSegments({ initial, signedIn, account, security, help, l
   },[]);
   // Keep every panel mounted so changing categories never discards unsaved inputs.
   return <div className="grid min-w-0 gap-3 lg:grid-cols-[minmax(12rem,15rem)_minmax(0,1fr)] lg:items-start lg:gap-x-5">
-    <div role="tablist" aria-label="Settings sections" aria-orientation={desktop?"vertical":"horizontal"} className="grid min-w-0 grid-cols-4 gap-1 rounded-xl border border-border-subtle bg-md-surface-container p-1 lg:col-start-1 lg:row-start-1 lg:grid-cols-1 lg:p-2">
+    <div role="tablist" aria-label="Settings sections" aria-orientation={desktop?"vertical":"horizontal"} className={`${segmentTrackClass} grid grid-cols-4 lg:col-start-1 lg:row-start-1 lg:grid-cols-1 lg:before:hidden`}>
       {sections.map(({id:section,label,icon:Icon},index)=><button key={section} type="button" role="tab" id={`${id}-${section}-tab`}
         ref={node=>{controls.current[index]=node;}} aria-selected={active===section} aria-controls={`${id}-${section}-panel`}
-        tabIndex={active===section?0:-1} className="flex min-h-11 min-w-0 flex-col items-center justify-center gap-1 rounded-lg px-1 py-1.5 text-[11px] font-medium text-fg-secondary aria-selected:bg-md-secondary-container aria-selected:text-fg-primary focus-visible:outline-2 focus-visible:outline-focus-ring sm:flex-row sm:text-sm lg:justify-start lg:gap-3 lg:px-3 lg:py-2"
+        tabIndex={active===section?0:-1} className={`${segmentClass} ${segmentStackedClass} sm:px-1 lg:justify-start lg:gap-3 lg:px-4`}
         onClick={()=>setActive(section)} onKeyDown={event=>{
           const rtl=getComputedStyle(event.currentTarget).direction==="rtl";
           const delta=event.key==="ArrowDown"?1:event.key==="ArrowUp"?-1:event.key==="ArrowRight"?(rtl?-1:1):event.key==="ArrowLeft"?(rtl?1:-1):0;

@@ -1,6 +1,7 @@
 "use client";
 
-import { Check, Filter, LibraryBig, ListChecks, Plus, Search, Trash2, X } from "lucide-react";
+import { SearchField } from "@/app/components/search-field";
+import { Check, Filter, LibraryBig, ListChecks, Plus, Trash2, X } from "lucide-react";
 import { SelectMenu } from "@/app/components/select-menu";
 import { useId, useMemo, useRef, useState } from "react";
 import type { BookChoiceNode } from "@/app/projects/new/project-book-taxonomy";
@@ -46,18 +47,12 @@ export function ExportBookSelection({ roots, books, coverage, naming, ids, onCha
         <h3 id={`${uid}-available`} className="flex items-center gap-2 text-sm font-semibold">
           <LibraryBig aria-hidden="true" className="size-4 shrink-0" /> Book picker
         </h3>
-        <SelectMenu label="Filter available books" descriptionId={`${uid}-filter-help`} value={activeFilter}
+        <SelectMenu quiet label="Filter available books" descriptionId={`${uid}-filter-help`} value={activeFilter}
           options={EXPORT_BOOK_FILTERS.filter(option=>coverage||option.value==="all")} onChange={setFilter}
           icon={<Filter aria-hidden="true" className="size-4 shrink-0 text-fg-secondary"/>}/>
       </div>
       <p className="sr-only" id={`${uid}-filter-help`}>Edited means books with commentary or translation edits in this project.</p>
-      <label className="mb-2 flex min-w-0 items-center gap-2 rounded-lg border border-border-control bg-canvas px-2.5 text-fg-secondary focus-within:ring-2 focus-within:ring-focus-ring">
-        <Search aria-hidden="true" className="size-4 shrink-0" />
-        <span className="sr-only">Find a book</span>
-        <input ref={search} type="search" value={query} placeholder="Find a book"
-          onChange={event => setQuery(event.target.value)}
-          className="min-h-11 min-w-0 flex-1 bg-transparent text-base text-fg-primary outline-none sm:text-sm" />
-      </label>
+      <SearchField live className="mb-2" ref={search} label="Find a book" value={query} onChange={event => setQuery(event.target.value)} />
       {!coverage && <p className="px-2 pb-2 text-xs text-fg-secondary">Project coverage couldn’t be loaded. Showing all books.</p>}
       <span role="status" className="sr-only">{total} {total === 1 ? "book" : "books"} found</span>
       {total ? <div className="max-h-[19rem] space-y-1 overflow-y-auto overscroll-contain p-0.5">

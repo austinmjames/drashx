@@ -1,6 +1,7 @@
 "use client";
 
 
+import { segmentClass, segmentTrackClass } from "@/app/components/segment-class";
 import {semanticIcons} from "@/app/components/semantic-icons";
 import { AddActionLink } from "@/app/components/action-button";
 
@@ -122,14 +123,14 @@ export function IntroPanel({ tabs, current, onSelect, onNavigate, canEdit, move,
     });
   }
   return <div className="grid min-w-0 gap-3">
-    <div role="tablist" aria-label="Article categories" className="flex flex-wrap gap-1 rounded-2xl bg-canvas p-1">
+    <div role="tablist" aria-label="Article categories" className={segmentTrackClass}><div className="dx-scroll rounded-full flex overflow-x-auto">
       {tabs.map((item,i)=><button ref={el=>{refs.current[i]=el;}} role="tab" type="button" key={item.kind}
         id={`${id}-tab-${i}`} aria-selected={index===i} aria-controls={`${id}-panel`} tabIndex={index===i?0:-1}
         onKeyDown={e=>key(e,i)} onClick={()=>select(i)}
-        className="min-h-11 min-w-11 flex-1 rounded-xl px-2 py-2 text-sm font-medium focus-visible:outline-2 focus-visible:outline-focus-ring aria-selected:bg-md-secondary-container aria-selected:text-md-on-secondary-container">
+        className={`${segmentClass} flex-1 shrink-0`}>
         {item.shortLabel}
       </button>)}
-    </div>
+    </div></div>
     {operation&&<p role="status" className="text-sm text-fg-secondary">{operation.kind==="delete"?"Deleting article…":"Saving article order…"}</p>}
     {error&&<StatusNotice tone="error">{error}</StatusNotice>}
     <section role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-tab-${index}`} className="grid gap-4">

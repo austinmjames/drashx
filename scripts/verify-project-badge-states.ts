@@ -1,9 +1,8 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 const source = readFileSync("app/projects/[slug]/project-badge-settings.tsx", "utf8");
-assert.match(source, /accountButtonClass\} disabled:cursor-not-allowed disabled:opacity-45/);
+assert.match(source, /<IconAction action="save" label="Save icon" pending=\{activeMode === "save"\} disabled=\{\(pending&&activeMode!=="save"\) \|\| !custom/);
 assert.match(source, /accountSecondaryButtonClass\} disabled:cursor-wait disabled:opacity-45/);
-assert.match(source, /aria-busy=\{activeMode === "save" \|\| undefined\}/);
 assert.match(source, /aria-busy=\{activeMode === "reset" \|\| undefined\}/);
 assert.doesNotMatch(source, /aria-busy=\{pending/);
 assert.match(source, /if \(pending \|\| running.current\) return/);

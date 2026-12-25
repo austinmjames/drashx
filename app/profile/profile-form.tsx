@@ -1,4 +1,5 @@
 "use client";
+import { FormLock, FormPending } from "@/app/components/form-lock";
 import {PendingSubmitButton} from "@/app/components/pending-submit-button";
 
 import { LockKeyhole } from "lucide-react";
@@ -15,7 +16,7 @@ export function ProfileForm({ action, unpublishAction, children, identity, initi
 }) {
   const form=useRef<HTMLFormElement>(null);
   const identityRef=useRef<HTMLDivElement>(null);
-  const [draft,setDraft]=useState(initial);
+  const [draft,setDraft]=useState(initial),[saving,setSaving]=useState(false);
   const [profileRevision,setProfileRevision]=useState(revision);
   const [localImage,setLocalImage]=useState<string|null>(null);
   const currentImage=useRef<{file:File;url:string}|null>(null);
@@ -25,7 +26,8 @@ export function ProfileForm({ action, unpublishAction, children, identity, initi
     cancelAnimationFrame(frame.current);
     frame.current=requestAnimationFrame(()=>{
       const current=form.current;
-      if(!current)return;
+      // Locked fields are left out of FormData, so the preview keeps what it had.
+      if(!current||current.querySelector(":scope > fieldset:disabled"))return;
       const data=new FormData(current);
       setDraft(liveProfileDraft(data,initial,projects));
       const file=(current.elements.namedItem("image") as HTMLInputElement|null)?.files?.[0];
@@ -67,7 +69,7 @@ export function ProfileForm({ action, unpublishAction, children, identity, initi
     };
   },[schedule]);
   return <div className="grid min-w-0 gap-5 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
-    <div className="grid min-w-0 content-start gap-3"><div ref={identityRef} className="grid min-w-0 gap-3">{identity}</div>
+    <div className="grid min-w-0 content-start gap-3"><div ref={identityRef} className="grid min-w-0 gap-3"><FormLock pending={saving}>{identity}</FormLock></div>
     <form ref={form} action={action} id="profile-editor" className="grid min-w-0 content-start gap-3 scroll-mt-[calc(var(--site-header-height,5rem)+0.5rem)]"
       onInput={schedule} onChange={schedule}
       onInvalidCapture={event=>{
@@ -75,7 +77,7 @@ export function ProfileForm({ action, unpublishAction, children, identity, initi
         invalid.current=true;queueMicrotask(()=>{invalid.current=false;});
         const section=event.target.closest("details");
         if(section)section.open=true;
-      }}><input type="hidden" name="profile_revision" value={profileRevision}/>{children}</form></div>
+      }}><input type="hidden" name="profile_revision" value={profileRevision}/><FormPending onChange={setSaving}/><FormLock>{children}</FormLock></form></div>
     <aside id="profile-preview" aria-labelledby="preview-heading" className="grid min-w-0 scroll-mt-[calc(var(--site-header-height,5rem)+0.5rem)] content-start gap-3 lg:sticky lg:top-[calc(var(--site-header-height,5rem)+1rem)] lg:self-start">
       <div>
         <h2 id="preview-heading" className="text-sm font-semibold">Preview</h2>

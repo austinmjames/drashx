@@ -1,4 +1,4 @@
-import { Bell, BookOpen, Compass, FileText, FilePlus2, FolderOpen, FolderPlus, LibraryBig, MessageSquare, MessageSquareCheck, MessagesSquare, Search, Settings, SlidersHorizontal, SquarePen, UserRound, UsersRound, Plus, Quote, Pencil, Trash2, Share2, Download, ChevronRight, ChevronLeft, type LucideIcon } from "lucide-react";
+import { ArrowRight, FileSymlink, Superscript, Check, Bell, BookOpen, Compass, FileText, FilePlus2, FolderOpen, FolderPlus, LibraryBig, MessageSquare, MessageSquareCheck, MessagesSquare, Search, Settings, SlidersHorizontal, SquarePen, UserRound, UsersRound, Plus, Quote, Pencil, Trash2, Share2, Download, ChevronRight, ChevronLeft, type LucideIcon } from "lucide-react";
 import type {ProjectDestinationId} from "@/lib/project-navigation";
 
 /** Standard semantic glyphs. Use the named role, not a visually similar icon,
@@ -9,7 +9,7 @@ export const semanticIcons = {
   commentary:MessageSquare, messages:MessagesSquare, project:FolderOpen, addProject:FolderPlus,
   profile:UserRound, people:UsersRound, settings:Settings, readerOptions:SlidersHorizontal,
   search:Search, add:Plus, edit:Pencil, delete:Trash2, share:Share2, export:Download,
-  cite:Quote, back:ChevronLeft, drillDown:ChevronRight,
+  save:Check, send:ArrowRight, cite:Quote, footnote:Superscript, referenceArticle:FileSymlink, back:ChevronLeft, drillDown:ChevronRight,
 } as const satisfies Record<string,LucideIcon>;
 
 export const projectDestinationIcons = {

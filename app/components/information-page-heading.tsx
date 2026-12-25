@@ -11,4 +11,4 @@ export function InformationPageHeading({ title, back, children }: {
 }
 
 export const informationLinkClass =
-  "inline-flex min-h-11 min-w-0 items-center gap-1.5 rounded-lg px-1.5 text-sm font-medium text-md-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring";
+  "inline-flex min-h-11 min-w-0 items-center gap-1.5 rounded-lg px-1.5 text-sm font-medium text-fg-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring";

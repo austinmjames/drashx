@@ -1,4 +1,5 @@
 "use client";
+import { IconAction } from "@/app/components/icon-action";
 import { Link2, Unlink } from "lucide-react";
 import { useState } from "react";
 import { actionButtonClass } from "@/app/components/action-button";
@@ -48,7 +49,7 @@ export function AlignmentTool({ project, verse, language, initial }: { project: 
       {tokens.map((token, i) => {
         const number = links.findIndex(item => covers(item[side], i)) + 1;
         return number || !initial.canEdit ? <span key={i} className="inline-flex min-h-11 max-w-full items-center gap-1 px-2 wrap-anywhere">{token}{number > 0 && <><span className="sr-only">, link </span><sup dir="ltr" className="font-sans text-xs text-fg-secondary">{number}</sup></>}</span> :
-          <button key={i} type="button" aria-pressed={picked[side].has(i)} disabled={pending} onClick={() => toggle(side, i)} className="min-h-11 min-w-11 max-w-full rounded-lg border border-border-control bg-surface px-2 wrap-anywhere hover:bg-md-surface-high aria-pressed:border-md-primary aria-pressed:bg-md-primary-container aria-pressed:text-md-on-primary-container focus-visible:outline-2 focus-visible:outline-focus-ring">{token}</button>;
+          <button key={i} type="button" aria-pressed={picked[side].has(i)} disabled={pending} onClick={() => toggle(side, i)} className="min-h-11 min-w-11 max-w-full rounded-lg border border-border-control bg-surface px-2 wrap-anywhere hover:bg-md-surface-high aria-pressed:border-fg-primary aria-pressed:bg-md-secondary-container aria-pressed:text-md-on-secondary-container focus-visible:outline-2 focus-visible:outline-focus-ring">{token}</button>;
       })}
     </div>
   </div>;
@@ -65,6 +66,6 @@ export function AlignmentTool({ project, verse, language, initial }: { project: 
       {initial.canEdit && <button type="button" className={actionButtonClass("quiet", true)} aria-label={`Remove link ${i + 1}`} title="Remove link" disabled={pending} onClick={() => setLinks(links.filter(other => other !== item))}><Unlink aria-hidden="true" className="size-4" /></button>}
     </li>)}</ol>}
     {error && <StatusNotice tone="error">{error}</StatusNotice>}
-    {initial.canEdit && <div className="flex flex-wrap items-center gap-3"><button type="button" className={actionButtonClass("primary")} disabled={!changed || pending} aria-busy={pending} onClick={() => void save()}>{pending ? "Saving…" : "Save links"}</button><p role="status" className="text-sm text-fg-secondary">{changed ? "You have unsaved changes." : ""}</p></div>}
+    {initial.canEdit && <div className="flex flex-wrap items-center gap-3"><IconAction type="button" action="save" label="Save links" pending={pending} disabled={!changed} onClick={() => void save()} /><p role="status" className="text-sm text-fg-secondary">{changed ? "You have unsaved changes." : ""}</p></div>}
   </section>;
 }

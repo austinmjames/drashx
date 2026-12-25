@@ -15,13 +15,13 @@ for(const variant of ["primary","tonal","quiet","outlined"] as const){
  const label=actionButtonClass(variant),icon=actionButtonClass(variant,true);
  assert(label.includes("min-h-11")&&label.includes("min-w-11")&&label.includes("px-4")&&label.includes("text-sm"));
  assert(icon.includes("size-11")&&icon.includes("p-0")&&!icon.includes("px-4"));
- assert(label.includes("focus-visible:outline-focus-ring")&&icon.includes("focus-visible:outline-focus-ring"));
+ assert(label.includes("focus-visible:before:outline-focus-ring")&&icon.includes("focus-visible:before:outline-focus-ring"));
  assert(label.includes("disabled:opacity-50")&&icon.includes("disabled:opacity-50"));
  assert(!label.includes("min-h-12"));
 }
-assert.match(actionButtonClass("tonal"),/border-border-subtle.*bg-md-dialog.*text-fg-primary/);
-assert(!actionButtonClass("tonal").includes("bg-md-secondary-container"));
-assert.match(actionButtonClass("primary"),/bg-md-primary text-md-on-primary/);
+assert.match(actionButtonClass("tonal"),/before:border-border-subtle.*before:bg-md-dialog.*text-fg-primary/);
+assert(!actionButtonClass("tonal").split(" ").some(name=>/^(?:before:)?bg-md-secondary-container$/.test(name)),"gray fill only while pressed");
+assert.match(actionButtonClass("primary"),/before:bg-md-primary text-md-on-primary/);
 assert.equal(accountButtonClass,actionButtonClass("primary"));assert.equal(accountSecondaryButtonClass,actionButtonClass("tonal"));
 assert(authenticationButtonClass.includes("min-h-12")&&!authenticationButtonClass.includes("min-h-11"));
 console.log("Shared AddAction button/link semantics, explicit icon names, disabled/focus targets, four semantic variants and 48px auth exception PASS");

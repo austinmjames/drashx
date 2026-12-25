@@ -1,6 +1,8 @@
 "use client";
+import { ButtonProgress } from "@/app/components/button-progress";
 import {useState} from "react";
 import { Download } from "lucide-react";
+import { actionButtonClass } from "./action-button";
 import {StatusNotice} from "./status-notice";
 export function SectionExportButton({href,label}:{href:string;label:string}){
  const [busy,setBusy]=useState(false),[error,setError]=useState<string|null>(null);
@@ -18,5 +20,5 @@ export function SectionExportButton({href,label}:{href:string;label:string}){
    document.body.append(link);link.click();link.remove();window.setTimeout(()=>URL.revokeObjectURL(url),1000);
   }catch{setError("The PDF could not be downloaded. Try again.");}finally{setBusy(false);}
  }
- return <div className="grid gap-2"><button type="button" data-section-export={href} disabled={busy} aria-busy={busy} onClick={()=>void download()} className="inline-flex min-h-11 w-fit items-center gap-2 rounded-full bg-md-primary px-4 text-sm font-medium text-md-on-primary focus-visible:outline-2 focus-visible:outline-focus-ring disabled:opacity-60"><Download aria-hidden="true" className="size-4"/>{busy?"Preparing PDF…":label}</button>{error&&<StatusNotice tone="error">{error}</StatusNotice>}</div>;
+ return <div className="grid gap-2"><button type="button" data-section-export={href} disabled={busy} aria-busy={busy} onClick={()=>void download()} className={actionButtonClass("primary")+" w-fit"}><ButtonProgress pending={busy}><Download aria-hidden="true" className="size-4"/>{label}</ButtonProgress></button>{error&&<StatusNotice tone="error">{error}</StatusNotice>}</div>;
 }

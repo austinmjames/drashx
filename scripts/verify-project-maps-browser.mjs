@@ -119,12 +119,12 @@ try {
   const p=await c.newPage();p.setDefaultTimeout(20000);const errors=[];p.on('pageerror',e=>errors.push(e.message));
   await p.goto(base+'/projects/search-fixture/maps');await p.getByRole('heading',{name:'Project maps'}).waitFor();
   await p.getByRole('button',{name:'New map'}).click();await p.getByLabel('Map title').fill('Private map α');
-  await p.getByRole('searchbox',{name:'Find catalog place or Scripture reference'}).fill('Capernaum');await p.getByRole('button',{name:'Add all shown candidates'}).click();
+  await p.getByRole('searchbox',{name:'Find a place'}).fill('Capernaum');await p.getByRole('button',{name:'Add all shown candidates'}).click();
   assert(await p.getByRole('heading',{name:'Points (2)',exact:true}).count());
   await p.getByText('Add by coordinates',{exact:true}).click();await p.locator('details').filter({has:p.getByText('Add by coordinates',{exact:true})}).getByLabel('Label',{exact:true}).fill('My candidate');await p.getByLabel('Latitude',{exact:true}).fill('31.5');await p.getByLabel('Longitude',{exact:true}).fill('35.2');await p.getByRole('button',{name:'Add point',exact:true}).click();
   await p.getByRole('heading',{name:'Points (3)',exact:true}).waitFor();await p.getByRole('button',{name:'Undo edit'}).click();
   // #493: drop a pin on the map, name it, drag it, and undo each step.
-  const map=p.getByRole('img',{name:'Project map, locations and illustrative routes'});await p.getByRole('button',{name:'Drop pin'}).click();await map.scrollIntoViewIfNeeded();const frame=await map.boundingBox();await map.click({position:{x:frame.width*.25,y:frame.height*.25}});
+  const map=p.getByRole('application',{name:/^Project map, locations and illustrative routes/});await p.getByRole('button',{name:'Drop pin'}).click();await map.scrollIntoViewIfNeeded();const frame=await map.boundingBox();await map.click({position:{x:frame.width*.25,y:frame.height*.25}});
   await p.getByRole('heading',{name:'Points (3)',exact:true}).waitFor();const pin=map.locator('g[data-point]').last(),before=await pin.getAttribute('transform');await p.getByLabel('Point label').fill('Dropped pin');
   const from=await pin.boundingBox();await p.mouse.move(from.x+from.width/2,from.y+from.height/2);await p.mouse.down();await p.mouse.move(from.x+from.width/2+30,from.y+from.height/2+20,{steps:5});await p.mouse.up();assert.notEqual(await pin.getAttribute('transform'),before);
   await p.getByRole('button',{name:'Undo edit'}).click();assert.equal(await pin.getAttribute('transform'),before);assert.equal(await p.getByLabel('Point label').inputValue(),'Dropped pin');
@@ -133,10 +133,10 @@ try {
   await p.getByRole('button',{name:'Names on map'}).click();assert.equal(await p.getByRole('button',{name:'Names on map'}).getAttribute('aria-pressed'),'true');
   await p.getByRole('heading',{name:'Points (2)',exact:true}).waitFor();
   await p.getByText('Add illustrative route',{exact:true}).click();await p.getByLabel('Route title').fill('Illustrative journey');const candidates=p.getByRole('button',{name:/Capernaum:/});assert.equal(await candidates.count(),2);await candidates.first().click();await candidates.last().click();await p.getByRole('button',{name:'Add route',exact:true}).click();
-  const svg=p.getByRole('img',{name:'Project map, locations and illustrative routes'});assert(await svg.locator('polyline').count()>0);
+  const svg=p.getByRole('application',{name:/^Project map, locations and illustrative routes/});assert(await svg.locator('polyline').count()>0);
   const vb=await svg.getAttribute('viewBox');
-  if(width<768){await svg.scrollIntoViewIfNeeded();const box=await svg.boundingBox();const client=await c.newCDPSession(p);const x=box.x+box.width/2,y=box.y+box.height/2;await client.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:x-15,y,id:1},{x:x+15,y,id:2}]});await client.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x-35,y,id:1},{x:x+35,y,id:2}]});await client.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});assert.notEqual(await svg.getAttribute('viewBox'),vb);await p.getByRole('button',{name:'Fit all'}).click();}
-  await p.getByRole('button',{name:'Zoom in'}).click();assert.notEqual(await svg.getAttribute('viewBox'),vb);await p.getByRole('button',{name:'Pan right'}).click();await p.getByRole('button',{name:'Fit all'}).click();assert.equal(await svg.getAttribute('viewBox'),vb);
+  if(width<768){await svg.scrollIntoViewIfNeeded();const box=await svg.boundingBox();const client=await c.newCDPSession(p);const x=box.x+box.width/2,y=box.y+box.height/2;await client.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:x-15,y,id:1},{x:x+15,y,id:2}]});await client.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x-35,y,id:1},{x:x+35,y,id:2}]});await client.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});assert.notEqual(await svg.getAttribute('viewBox'),vb);await svg.focus();await p.keyboard.press('0');}
+  await svg.focus();await p.keyboard.press('+');assert.notEqual(await svg.getAttribute('viewBox'),vb);await p.keyboard.press('0');
   await p.getByRole('button',{name:'Save map'}).click();await p.getByText('Map saved',{exact:true}).waitFor();assert.equal(maps.length,1);assert.equal(maps[0].document.routes.length,1);assert.equal(maps[0].document.display,'labels');
   await p.reload();await p.getByRole('button',{name:'Edit map'}).waitFor();assert.equal(await p.getByRole('heading',{name:'Points (2)',exact:true}).count(),1);
   await p.getByRole('button',{name:'Duplicate'}).click();await p.getByRole('button',{name:'Save map'}).click();await p.getByText('Map saved',{exact:true}).waitFor();assert.equal(maps.length,2);

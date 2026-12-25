@@ -1,8 +1,10 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { accountControlClass } from "@/app/components/account-fields";
-import { referenceIconButton, ReferenceToolContents } from "./reference-toolbar-icons";
+import { createPortal } from "react-dom";
+import { SearchField } from "@/app/components/search-field";
+import { editorToolClass } from "@/app/components/editor-chrome";
+import { semanticIcons } from "@/app/components/semantic-icons";
 import type { ArticleReference } from "@/lib/article-reference";
 import type { findCommentaryArticles } from "./article-reference-actions";
 
@@ -11,7 +13,7 @@ type Search = (query: string) => ReturnType<typeof findCommentaryArticles>;
 export function ArticleReferencePicker({ search, insert, prepare }: {
   search: Search; insert: (option: ArticleReference) => void; prepare: () => void;
 }) {
-  const [open, setOpen] = useState(false);
+  const [host, setOpen] = useState<HTMLElement | null>(null), open = Boolean(host);
   const [query, setQuery] = useState("");
   const [cursor, setCursor] = useState(0);
   const [result, setResult] = useState<Awaited<ReturnType<Search>> & { query: string }>();
@@ -39,23 +41,23 @@ export function ArticleReferencePicker({ search, insert, prepare }: {
   }, [open, query, search]);
 
   function choose(option: ArticleReference) {
-    setOpen(false);
+    setOpen(null);
     insert(option);
   }
   function close() {
-    setOpen(false);
+    setOpen(null);
     trigger.current?.focus();
   }
-  return <div className="relative min-w-0">
-    <button ref={trigger} type="button" aria-label="Reference article" aria-expanded={open} aria-controls={id}
-      className={referenceIconButton}
+  return <>
+    <button ref={trigger} type="button" aria-label="Reference article" title="Reference article" aria-expanded={open} aria-controls={id}
+      className={editorToolClass}
       onClick={() => {
         if (open) close();
-        else { prepare(); setResult(undefined); setQuery(""); setCursor(0); setOpen(true); }
-      }}><ReferenceToolContents kind="article" label="Reference article" tooltip={!open} /></button>
-    {open && <div id={id} className="z-10 grid w-full max-w-sm gap-1 rounded-2xl bg-md-dialog p-2 ring-1 ring-border-subtle sm:min-w-64"
+        else { prepare(); setResult(undefined); setQuery(""); setCursor(0); setOpen(trigger.current?.closest<HTMLElement>("[data-editor-toolbar]") ?? null); }
+      }}><semanticIcons.referenceArticle aria-hidden="true" className="size-5" /></button>
+    {host && createPortal(<div id={id} className="absolute inset-x-1 top-full z-20 mt-1 grid max-w-sm gap-1 rounded-2xl border border-border-subtle bg-md-dialog p-2 shadow-lg"
       onBlur={event => {
-        if (event.relatedTarget instanceof Node && !event.currentTarget.parentElement?.contains(event.relatedTarget)) setOpen(false);
+        if (event.relatedTarget instanceof Node && !event.currentTarget.contains(event.relatedTarget) && event.relatedTarget !== trigger.current) setOpen(null);
       }}
       onKeyDown={event => {
         if (event.key === "Escape") { event.preventDefault(); event.stopPropagation(); close(); }
@@ -68,10 +70,9 @@ export function ArticleReferencePicker({ search, insert, prepare }: {
           if (matches.length) setCursor(index => (index + (event.key === "ArrowDown" ? 1 : -1) + matches.length) % matches.length);
         }
       }}>
-      <label htmlFor={id + "-input"} className="text-xs font-medium">Find an article in this project</label>
-      <input ref={input} id={id + "-input"} role="combobox" aria-autocomplete="list" aria-expanded="true"
+      <SearchField live ref={input} label="Find an article in this project" placeholder="Find an article" role="combobox" aria-autocomplete="list" aria-expanded="true"
         aria-controls={id + "-list"} aria-activedescendant={selected ? id + "-" + selected.articleId : undefined}
-        className={accountControlClass} type="search" maxLength={80} value={query}
+        maxLength={80} value={query}
         onChange={event => { setQuery(event.target.value); setCursor(0); }} />
       <div id={id + "-list"} role="listbox" aria-label="Matching articles">
         {matches.map((option, index) => <div key={option.articleId} id={id + "-" + option.articleId}
@@ -85,6 +86,6 @@ export function ArticleReferencePicker({ search, insert, prepare }: {
       {!matches.length && <p role="status" className="px-2 py-1 text-sm text-fg-secondary">
         {result?.query !== query ? "Looking up articles…" : result.unavailable ? "Articles couldn’t be loaded." : "No matching articles."}
       </p>}
-    </div>}
-  </div>;
+    </div>, host)}
+  </>;
 }

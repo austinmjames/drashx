@@ -27,7 +27,7 @@ export function ProfileCard({preview, publicHeading=false,privateHeading=false,l
     <header className="flex min-w-0 items-center gap-3">
       {preview.avatar?<ProfileAvatar style={preview.avatar} className="size-14 sm:size-16 text-xl"/>:preview.photoVisible&&(localImage?.startsWith("blob:")||preview.image?.startsWith("data:image/webp;base64,"))
         ? <Image src={localImage?.startsWith("blob:")?localImage:preview.image!} alt="" width={64} height={64} unoptimized className="size-14 shrink-0 rounded-full object-cover sm:size-16"/>
-        : <span aria-hidden="true" className="inline-flex size-14 shrink-0 items-center justify-center rounded-full bg-md-primary-container text-md-on-primary-container sm:size-16"><UserRound className="size-6" /></span>}
+        : <span aria-hidden="true" className="inline-flex size-14 shrink-0 items-center justify-center rounded-full bg-fg-primary/10 text-fg-primary sm:size-16"><UserRound className="size-6" /></span>}
       <div className="min-w-0">
         <Heading aria-label={name} className={`${publicHeading ? "text-2xl sm:text-3xl" : "text-xl"} font-semibold`}>{publicHeading||privateHeading?<IdentityCardTrigger username={preview.handle} className="inline-flex flex-col items-start gap-0">{name}{preview.handle&&<span className="text-sm font-normal text-fg-secondary-elevated">@{preview.handle}</span>}</IdentityCardTrigger>:name}</Heading>
         {preview.handle&&!publicHeading&&!privateHeading&&<p className="text-sm text-fg-secondary-elevated">@{preview.handle}</p>}
