@@ -8,6 +8,8 @@ for (const rel of [
   const src = fs.readFileSync(path.join(process.cwd(), rel), "utf8");
   assert.match(src, /<ChevronRight[^>]*rtl:rotate-180/, `${rel} must mirror directional ChevronRight in RTL`);
   assert.match(src, /focus-visible:outline/, `${rel} must keep keyboard focus rings`);
+  assert.match(src, /<button[^>]*aria-label=\{guest\?"More":"Profile"\}/, `${rel} must keep the Profile/More trigger name independent of its avatar`);
+  assert.match(src, /<GuardedWorkspaceLink[^>]*aria-label=\{label\}/, `${rel} must keep the View profile row name independent of its avatar`);
   const codeOnly = src.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, "");
   assert.doesNotMatch(codeOnly, /#[0-9a-fA-F]{3,8}\b/, `${rel} must not introduce raw hex colors`);
 }
