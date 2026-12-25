@@ -11,7 +11,7 @@ import { ChevronLeft, ChevronRight, MessageSquare, FolderPlus } from "lucide-rea
 import Link from "next/link";
 import { GuardedWorkspaceLink, useWorkspaceNavigation } from "@/app/components/guarded-workspace-link";
 import { Link2 } from "lucide-react";
-import { createContext, useCallback, useContext, useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useDeferredValue, useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { accountButtonClass } from "@/app/components/account-fields";
 import { bindMobileStudioModal } from "@/app/components/mobile-studio-modal";
 import { useOverlayScroll } from "@/app/components/use-overlay-scroll";
@@ -72,6 +72,9 @@ export function StudioShell({ initial = null, reader, panels, project, projectId
   const [open, setOpen] = useState(false);
   const [desktopOpen, setDesktopOpen] = useState(true);
   const mobile = useSyncExternalStore(subscribe, screen, desktop);
+  // Beside the text, the selection paints first and a new verse’s panel mounts right after.
+  // In the phone sheet the panel is all there is to see, so it mounts with the tap.
+  const deferred = useDeferredValue(visited), mounted = mobile ? visited : deferred;
   const sheet = useRef<HTMLDialogElement>(null);
   const readerShell = useRef<HTMLDivElement>(null);
   const focusedReviewTarget=useRef<string|null>(null);
@@ -80,7 +83,7 @@ export function StudioShell({ initial = null, reader, panels, project, projectId
   useEffect(() => () => releaseScroll.current?.(), []);
   const title = useId();
   useOverlayScroll(sheet, open);
-  const panel = !selected ? <p className="text-sm text-fg-secondary">Select a verse to open commentary.</p> : allPanels ? Object.entries(allPanels).filter(([id]) => visited.has(id)).map(([id, content]) => (
+  const panel = !selected ? <p className="text-sm text-fg-secondary">Select a verse to open commentary.</p> : allPanels ? Object.entries(allPanels).filter(([id]) => mounted.has(id)).map(([id, content]) => (
     <div key={id} hidden={id !== selected?.id}>
       <CommentaryRefresh.Provider value={project && selected?.id === id ? () => reloadPanel(selected) : null}>
         <div className="grid min-w-0 gap-2">{(updatedPanels[id] && updatedPanels[id].baseline === content) ? updatedPanels[id].panel : content}</div>

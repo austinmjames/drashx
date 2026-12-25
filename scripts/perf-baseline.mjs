@@ -1,6 +1,6 @@
 // Claude (#452): local, synthetic, read-only performance baseline for public routes.
 // Run against `next start` (see docs/qa/performance-baseline.md). Lab proxy only: it does not
-// measure field p75, INP, signed-in flows, or production. Collects no content or identifiers.
+// measure field p75, INP or production. Taps are in perf-taps.mjs. Collects no content or identifiers.
 import { writeFileSync } from "node:fs";
 import { chromium } from "playwright-core";
 import { markdownTable, rank, summarizeCell, transferByBucket } from "./perf-baseline-lib.mjs";
@@ -15,6 +15,9 @@ const themes = (process.env.DRASHX_PERF_THEMES ?? "light,dark").split(",");
 const profile = process.env.DRASHX_PERF_PROFILE ?? "throttled";
 const routes = (process.env.DRASHX_PERF_ROUTES ?? "/,/read,/read/genesis/1,/read/matthew/1,/login,/register,/pricing,/legal/terms,/read/sections").split(",");
 const out = process.env.DRASHX_PERF_OUT;
+// A Playwright storage-state file for a made-up local account. Never a real sign-in, never remote.
+const storageState = process.env.DRASHX_PERF_STORAGE || undefined;
+if (storageState && !/^https?:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(origin)) throw new Error("Signed-in measurement is local only.");
 const executablePath = process.env.CHROMIUM_PATH;
 if (!executablePath) throw new Error("Set CHROMIUM_PATH to a Chromium binary.");
 
@@ -30,11 +33,12 @@ const observers = () => {
     }
   }).observe({ type: "layout-shift", buffered: true });
   new PerformanceObserver(list => { for (const entry of list.getEntries()) { longTasks++; longTaskMs += Math.max(0, entry.duration - 50); } }).observe({ type: "longtask", buffered: true });
-  window.readDrashxPerf = () => ({ lcpMs, fcpMs, cls, longTaskMs, longTasks });
+  // 0 means the browser never reported a paint: not measured, not instant.
+  window.readDrashxPerf = () => ({ lcpMs: lcpMs || null, fcpMs: fcpMs || null, cls, longTaskMs, longTasks });
 };
 
 async function measure(browser, route, width, theme, load, shared) {
-  const context = shared ?? await browser.newContext({ viewport: { width, height: width < 768 ? 844 : 900 }, deviceScaleFactor: 1, isMobile: width < 768, hasTouch: width < 768, colorScheme: theme });
+  const context = shared ?? await browser.newContext({ storageState, viewport: { width, height: width < 768 ? 844 : 900 }, deviceScaleFactor: 1, isMobile: width < 768, hasTouch: width < 768, colorScheme: theme });
   const page = await context.newPage();
   const cdp = await context.newCDPSession(page);
   await cdp.send("Network.enable");
@@ -78,7 +82,7 @@ for (const route of routes) for (const width of widths) for (const theme of them
     for (let run = 0; run < runs; run++) {
       cold.push(await measure(browser, route, width, theme, "cold"));
       // Warm: same context, cache on, second navigation after a primer load.
-      const context = await browser.newContext({ viewport: { width, height: width < 768 ? 844 : 900 }, isMobile: width < 768, hasTouch: width < 768, colorScheme: theme });
+      const context = await browser.newContext({ storageState, viewport: { width, height: width < 768 ? 844 : 900 }, isMobile: width < 768, hasTouch: width < 768, colorScheme: theme });
       await measure(browser, route, width, theme, "warm", context);
       warm.push(await measure(browser, route, width, theme, "warm", context));
       await context.close();
@@ -92,7 +96,7 @@ for (const route of routes) for (const width of widths) for (const theme of them
 }
 
 const ranked = rank(cells);
-const report = { origin, profile, runs, generated: new Date().toISOString(), note: "Lab proxy on synthetic local build. INP, field p75 and signed-in flows are NOT MEASURED.", failed, cells: ranked };
+const report = { origin, profile, runs, generated: new Date().toISOString(), note: "Lab proxy on synthetic local build. INP and field p75 are NOT MEASURED.", failed, cells: ranked };
 if (out) writeFileSync(out, JSON.stringify(report, null, 2));
 console.log(markdownTable(ranked));
 if (failed.length) console.log(`\nNot measured (browser error): ${failed.map(f => `${f.route}@${f.width}/${f.theme}`).join(", ")}`);
