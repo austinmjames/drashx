@@ -29,6 +29,10 @@ This lists what is in the code. [COMPONENT-CROSSWALK.md](COMPONENT-CROSSWALK.md)
 | Labels and pills | `infoPillClass` | `app/components/neutral-pill.ts` |
 | Commentary cards | `commentaryFrameClass` | `app/components/commentary-card-frame.ts` |
 | Loading | `PageLoading`, `ProjectLoading`, `Skeleton` | `app/components/page-loading.tsx` |
+| Page width and spacing | `pageFrame` | `app/components/page-frame.ts` |
+| An empty list or result | `EmptyState` | `app/components/empty-state.tsx` |
+| Fold-out section | `DisclosureSummary` | `app/components/disclosure-summary.tsx` |
+| Avatar or project icon builder | `LookBuilder` | `app/components/look-builder.tsx` |
 | Page title, back, status and actions | `PageHeader` | `app/components/page-header.tsx` |
 | Icons with a fixed meaning | `semanticIcons` | `app/components/semantic-icons.ts` |
 
