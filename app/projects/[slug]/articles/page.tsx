@@ -1,10 +1,10 @@
 import { PageHeader } from "@/app/components/page-header";
 import { PageLoading } from "@/app/components/page-loading";
-import { AddActionLink } from "@/app/components/action-button";
+import { actionButtonClass, AddActionLink } from "@/app/components/action-button";
 import { FootnoteText } from "@/app/components/footnote-text";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { FilePlus2, Pencil } from "lucide-react";
+import { FilePlus2, FileUp, Pencil } from "lucide-react";
 import { Suspense } from "react";
 import { StatusNotice } from "@/app/components/status-notice";
 import { PageBackLink, pageBackTitleRowClass } from "@/app/components/page-back-link";
@@ -42,7 +42,7 @@ async function ArticleManager({params,searchParams}:{params:Promise<{slug:string
     chapter:selected.chapters?.number??1,section:selected.section_id
   }:null;
   return <main className="mx-auto flex w-full max-w-6xl min-w-0 flex-1 flex-col gap-3 px-3 py-4 sm:px-6">
-    <PageHeader id="article-manager-heading" title="Articles" actions={ctx.canEdit&&<AddActionLink href={introHref({slug,book:"genesis",chapter:"1"},"new","project")+"&from=manager"} prefetch={false} label="New project article" icon={FilePlus2} iconOnly/>}/>
+    <PageHeader id="article-manager-heading" title="Articles" actions={ctx.canEdit&&<><Link href={`${manager}/import`} prefetch={false} aria-label="Import from Word" title="Import from Word" className={actionButtonClass("quiet",true)}><FileUp aria-hidden="true" className="size-5"/></Link><AddActionLink href={introHref({slug,book:"genesis",chapter:"1"},"new","project")+"&from=manager"} prefetch={false} label="New project article" icon={FilePlus2} iconOnly/></>}/>
     {!listing ? <StatusNotice tone="error" retry>Articles could not be loaded.</StatusNotice> :
       <div className="grid min-w-0 gap-3 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.5fr)]">
         <section aria-label="Project articles" className={`${selected?"hidden md:block":""} min-w-0 rounded-2xl border border-border-subtle bg-md-surface-container p-2`}>

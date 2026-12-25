@@ -11,7 +11,7 @@ export function ArticleProse({ node }: { node:IntroNode }) {
     case "paragraph":return <p>{children}</p>;
     case "heading":return node.attrs?.level===3?<h3 className="text-xl font-semibold">{children}</h3>:<h2 className="text-2xl font-semibold">{children}</h2>;
     case "bulletList":return <ul className="list-disc ps-7">{children}</ul>;
-    case "orderedList":return <ol className="ps-7" type={node.attrs?.listStyle==="lower-alpha"?"a":node.attrs?.listStyle==="upper-alpha"?"A":"1"} start={node.attrs?.start}>{children}</ol>;
+    case "orderedList":return <ol className="ps-7" style={{listStyleType:node.attrs?.listStyle==="lower-alpha"||node.attrs?.listStyle==="upper-alpha"?node.attrs.listStyle:"decimal"}} start={node.attrs?.start}>{children}</ol>;
     case "listItem":return <li>{children}</li>;
     default:return <Fragment>{children}</Fragment>;
   }

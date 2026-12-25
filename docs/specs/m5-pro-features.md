@@ -112,3 +112,7 @@ These were not separate items in the previous roadmap. Each one is backlog.
 **Citing.** Cite a source in the commentary, article and footnote editors adds plain text at the cursor: author and date in the text, the full reference in a footnote. Changing a source later does not change text already written.
 
 **Verses.** Each chapter in Approvals opens to its verses, with the same steps and people. Verse and chapter statuses are separate. Needs `20261225090000_verse_reviews.sql`.
+
+## GitHub #167 — Word manuscript import
+
+Open it from the Articles page (`/projects/[slug]/articles/import`). It is a Pro feature for project owners and editors; the writer's 150,000-character article limit in that project is the Pro check, so there is no migration. `lib/word-import.ts` reads the `.docx` in the browser: a size limit on every unpacked part, no document types, no repeated parts, nothing run or fetched. Headings, bold, italic, underline, lists, footnotes and endnotes, Hebrew and Greek are kept. Tables become paragraphs. Pictures, equations and comments are left out, and the page says so. One article is made for each main heading, or one for the whole file. Each is saved through the article editor's own save, so its permission and length rules apply. Existing articles never change, and an article over a limit is refused with the reason, never cut. Checked by `scripts/verify-word-import.ts` and with files made by Pandoc, LibreOffice and python-docx; not yet with a file saved by Microsoft Word itself.
