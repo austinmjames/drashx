@@ -37,7 +37,8 @@ export async function AccountSettings({ account, params }: { account: AccountShe
       {nameErrors[error] && <LegalFormError>{nameErrors[error]}</LegalFormError>}
       {error === "not-configured" ? <NotConfigured /> : null}
       <div className="grid max-w-lg min-w-0 gap-3">
-        {editor?<InlineAccountName key={editor.id} initial={editor.snapshot} save={savePrivateAccountName.bind(null,editor.id)}/>:<p className="text-sm text-fg-secondary">Your full name cannot be edited right now.</p>}
+        {/* Only for accounts that gave one before there was one Name (#221); no other page shows it. */}
+        {editor?.snapshot.name&&<InlineAccountName key={editor.id} initial={editor.snapshot} save={savePrivateAccountName.bind(null,editor.id)}/>}
         <div className="flex flex-col gap-1">
           <span className="text-sm font-medium">Sign-in email</span>
           <p className="wrap-anywhere text-base leading-[1.65]">{account.email}</p>
