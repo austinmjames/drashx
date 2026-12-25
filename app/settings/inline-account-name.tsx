@@ -8,7 +8,7 @@ import type { AccountNameResult, AccountNameSnapshot } from "@/lib/account-name"
 
 type SaveName = (expected:AccountNameSnapshot,value:string|null,undo?:boolean)=>Promise<AccountNameResult>;
 type Edit = {base:AccountNameSnapshot;draft:string;conflict?:AccountNameSnapshot};
-const small="inline-flex size-11 shrink-0 items-center justify-center rounded-full text-fg-primary hover:bg-md-secondary-container focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring disabled:opacity-45";
+const small="inline-flex size-11 shrink-0 items-center justify-center rounded-full text-fg-primary hover:bg-md-secondary-container focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring disabled:opacity-50";
 export function InlineAccountName({initial,save}:{initial:AccountNameSnapshot;save:SaveName}){
  const id=useId();
  const [local,setLocal]=useState<{from:string|null;snapshot:AccountNameSnapshot}|null>(null);
@@ -85,6 +85,6 @@ export function InlineAccountName({initial,save}:{initial:AccountNameSnapshot;sa
       </div>
     </div>}
     {pending?<StatusLine>Saving…</StatusLine>:status&&<StatusLine error={status.error} id={id+"-status"}>{status.message}</StatusLine>}
-    {undo&&!editing&&<button type="button" className="inline-flex min-h-11 w-fit items-center gap-2 rounded-full px-3 text-sm font-medium text-fg-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring disabled:opacity-45" disabled={pending} aria-busy={pending||undefined} onClick={()=>void restoreName()}><Undo2 className="size-4" aria-hidden="true"/>Undo<span className="sr-only"> full name change</span></button>}
+    {undo&&!editing&&<button type="button" className="inline-flex min-h-11 w-fit items-center gap-2 rounded-full px-3 text-sm font-medium text-fg-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring disabled:opacity-50" disabled={pending} aria-busy={pending||undefined} onClick={()=>void restoreName()}><Undo2 className="size-4" aria-hidden="true"/>Undo<span className="sr-only"> full name change</span></button>}
  </div>;
 }

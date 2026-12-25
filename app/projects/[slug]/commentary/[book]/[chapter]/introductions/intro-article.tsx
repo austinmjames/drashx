@@ -53,7 +53,7 @@ function NoteForm({save, parent, quote, done, targetLabel, onCancelTarget, onPen
     {candidates?<MentionTextarea label={parent?"Reply":"Private note"} name="body" rows={3} candidates={candidates} disabled={pending} allowMentions={!!parent}/>:<label className="grid gap-1 text-sm">{parent ? "Reply" : "Private note"}
       <textarea className={accountControlClass} name="body" rows={3} maxLength={4000} required disabled={pending}/>
     </label>}
-    <button className={`${accountSecondaryButtonClass} w-fit disabled:cursor-wait disabled:opacity-45`} disabled={pending} aria-busy={pending || undefined}>{parent?"Post reply":"Add note"}</button>
+    <button className={`${accountSecondaryButtonClass} w-fit disabled:cursor-wait`} disabled={pending} aria-busy={pending || undefined}>{parent?"Post reply":"Add note"}</button>
     {error && <StatusNotice tone="error">{error}</StatusNotice>}
   </form>;
 }
@@ -155,7 +155,7 @@ export function IntroArticle({article, projectId, children, notes, me, save, rem
         </div>
         <div className="flex gap-1">
           {save && <button type="button" className={accountSecondaryButtonClass} title="Edit article" aria-label="Edit article" onClick={()=>setEdit(true)}><Pencil aria-hidden="true" className="size-4"/></button>}
-          {remove && <button type="button" className={`${accountSecondaryButtonClass} disabled:cursor-wait disabled:opacity-45`} title="Delete article" aria-label="Delete article" disabled={pending||notePending} aria-busy={pending || undefined} onClick={e=>void erase(e.currentTarget)}><Trash2 aria-hidden="true" className="size-4"/></button>}
+          {remove && <button type="button" className={`${accountSecondaryButtonClass} disabled:cursor-wait`} title="Delete article" aria-label="Delete article" disabled={pending||notePending} aria-busy={pending || undefined} onClick={e=>void erase(e.currentTarget)}><Trash2 aria-hidden="true" className="size-4"/></button>}
         </div>
       </header>
       {error && <StatusNotice tone="error">{error}</StatusNotice>}

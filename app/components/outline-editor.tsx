@@ -11,7 +11,7 @@ import { buildOutline, type OutlineNode, type OutlinePlaced } from "@/lib/outlin
 
 export type OutlineEditorNode = OutlineNode & { title: string };
 
-const button = `${actionButtonClass("quiet", true)} aria-disabled:cursor-default aria-disabled:opacity-40`;
+const button = `${actionButtonClass("quiet", true)} aria-disabled:cursor-default`;
 const MOVES: { action: OutlineAction; label: string; done: string; Icon: typeof ArrowUp; flip?: boolean }[] = [
   { action: "up", label: "Move up", done: "moved up", Icon: ArrowUp },
   { action: "down", label: "Move down", done: "moved down", Icon: ArrowDown },

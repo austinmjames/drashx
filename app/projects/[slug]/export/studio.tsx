@@ -34,8 +34,8 @@ import { legacyExportCredits, parseExportCredits } from "@/lib/export-credits";
 import { inputClass } from "@/app/components/form-field";
 import type { ReactNode } from "react";
 
-const button = `${accountSecondaryButtonClass} disabled:opacity-55`;
-const primary = `${accountButtonClass} disabled:opacity-55`;
+const button = accountSecondaryButtonClass;
+const primary = accountButtonClass;
 const keys = { title:"Title",subtitle:"Subtitle",edition:"Edition",year:"Year",copyrightHolder:"Copyright holder",isbn:"ISBN",rights:"Rights and acknowledgments" } as const;
 const fields = "grid min-w-0 gap-3 sm:grid-cols-2 2xl:grid-cols-3";
 const field = "grid min-w-0 content-start gap-1 text-sm font-medium";
@@ -319,11 +319,11 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
       {creditCatalog?.unavailable&&<StatusNotice tone="error" retry>Contributor credits could not be checked. Try again before exporting.</StatusNotice>}
       {pendingCredit&&<StatusLine>Ask contributors to approve their Credit in Profile, or remove the pending credit before building.</StatusLine>}
       <div className="flex flex-wrap gap-2">
-        <button type="button" className={`${primary} aria-disabled:opacity-55`} disabled={!validContent||!validRange||!printCreditsReady} aria-disabled={!!pending || undefined} aria-busy={pending==="preview"||undefined} onClick={()=>{if(!pending)void request("preview");}}><ButtonProgress pending={pending==="preview"}><Eye size={16} aria-hidden/>Build preview</ButtonProgress></button>
+        <button type="button" className={primary} disabled={!validContent||!validRange||!printCreditsReady} aria-disabled={!!pending || undefined} aria-busy={pending==="preview"||undefined} onClick={()=>{if(!pending)void request("preview");}}><ButtonProgress pending={pending==="preview"}><Eye size={16} aria-hidden/>Build preview</ButtonProgress></button>
         {canEdit && <button type="button" className={button} disabled={!!pending||!validContent||!validRange||!validCredits||creditCatalog?.unavailable} aria-busy={pending==="save"||undefined} onClick={()=>void request("save")}><ButtonProgress pending={pending==="save"}><Check size={16} aria-hidden/>Save defaults</ButtonProgress></button>}
       </div>
       <div role="group" aria-label="Other formats" className="flex flex-wrap items-center gap-2">
-        {(Object.keys(fileFormats) as FileFormat[]).map(format=><button key={format} type="button" className={`${button} aria-disabled:opacity-55`} disabled={!validContent||!validRange||printsCredits(format)&&!printCreditsReady} aria-disabled={!!pending||undefined} aria-busy={pending===format} onClick={()=>void download(format)}><ButtonProgress pending={pending===format}><Download size={16} aria-hidden/>Download {fileFormats[format]}</ButtonProgress></button>)}
+        {(Object.keys(fileFormats) as FileFormat[]).map(format=><button key={format} type="button" className={button} disabled={!validContent||!validRange||printsCredits(format)&&!printCreditsReady} aria-disabled={!!pending||undefined} aria-busy={pending===format} onClick={()=>void download(format)}><ButtonProgress pending={pending===format}><Download size={16} aria-hidden/>Download {fileFormats[format]}</ButtonProgress></button>)}
       </div>
       <p role="status" aria-live="polite" aria-atomic="true" className="empty:sr-only text-sm text-fg-secondary">
         {pending === "preview" ? "Building a print preview." : previewReady ? `PDF preview ready. ${preview.count} ${preview.count === 1 ? "page" : "pages"}.` : ""}

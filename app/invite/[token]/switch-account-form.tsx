@@ -17,7 +17,7 @@ export function InviteSwitchAccountForm({ next }: { next: string }) {
     submitting.current=true;setPending(true);clearCommentaryDraftsOnSignOut();form.submit();
   }}>
     <input type="hidden" name="inviteNext" value={next}/>
-    <button type="submit" className={accountSecondaryButtonClass+" disabled:opacity-45 disabled:cursor-wait"} disabled={pending} aria-busy={pending||undefined}>
+    <button type="submit" className={accountSecondaryButtonClass+" disabled:cursor-wait"} disabled={pending} aria-busy={pending||undefined}>
       <ButtonProgress pending={pending}><LogOut aria-hidden="true" className="size-4"/>Use a different account</ButtonProgress>
     </button>
   </form>;

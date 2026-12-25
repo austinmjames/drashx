@@ -1,7 +1,7 @@
 import {actionButtonClass} from "./action-button";
 
 export const accountControlClass =
-  "min-h-12 w-full rounded-lg border border-border-control bg-surface px-4 text-base text-fg-primary focus-visible:border-md-primary focus-visible:outline-2 focus-visible:outline-md-primary";
+  "min-h-12 w-full rounded-lg border border-border-control bg-surface px-4 text-base text-fg-primary caret-fg-primary focus-visible:border-focus-ring focus-visible:outline-1 focus-visible:outline-focus-ring focus-visible:outline-offset-0 disabled:bg-md-surface-container disabled:text-fg-secondary disabled:cursor-not-allowed";
 
 export const accountButtonClass = actionButtonClass("primary");
 

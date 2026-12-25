@@ -33,8 +33,8 @@ export function PreviewWork({ works }: { works: WorkPreview[] }) {
       <h2 id="preview-work-title" className="text-lg font-semibold">Preview work</h2>
       {works.length > 1 && <div className="flex shrink-0 items-center gap-1">
         <span role="status" dir="ltr" className="px-1 text-sm text-fg-secondary tabular-nums"><span className="sr-only">Showing </span>{active + 1} of {works.length}</span>
-        <button type="button" aria-label="Previous sample" aria-disabled={active === 0 || undefined} onClick={() => show(active - 1)} className={`${actionButtonClass("quiet", true)} aria-disabled:opacity-45`}><ChevronLeft aria-hidden="true" className="size-5 rtl:-scale-x-100" /></button>
-        <button type="button" aria-label="Next sample" aria-disabled={active === works.length - 1 || undefined} onClick={() => show(active + 1)} className={`${actionButtonClass("quiet", true)} aria-disabled:opacity-45`}><ChevronRight aria-hidden="true" className="size-5 rtl:-scale-x-100" /></button>
+        <button type="button" aria-label="Previous sample" aria-disabled={active === 0 || undefined} onClick={() => show(active - 1)} className={actionButtonClass("quiet", true)}><ChevronLeft aria-hidden="true" className="size-5 rtl:-scale-x-100" /></button>
+        <button type="button" aria-label="Next sample" aria-disabled={active === works.length - 1 || undefined} onClick={() => show(active + 1)} className={actionButtonClass("quiet", true)}><ChevronRight aria-hidden="true" className="size-5 rtl:-scale-x-100" /></button>
       </div>}
     </div>
     <ul ref={strip} onScroll={settle} className="flex min-w-0 snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto overscroll-x-contain px-4 py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">

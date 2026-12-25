@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 const source = readFileSync("app/projects/[slug]/commentary/[book]/[chapter]/introductions/intro-panel.tsx", "utf8");
-assert.match(source, /const arrowClass="[^"]*disabled:cursor-wait disabled:opacity-45"/);
-assert.match(source, /const menuItem="[^"]*disabled:cursor-wait disabled:opacity-45"/);
+assert.match(source, /const arrowClass="[^"]*disabled:cursor-wait disabled:opacity-50"/);
+assert.match(source, /const menuItem="[^"]*disabled:cursor-wait disabled:opacity-50"/);
 assert.equal((source.match(/<button[^>]*disabled=\{pending\}[^>]*>/g) ?? []).length, 3);
 assert.doesNotMatch(source, /aria-busy=\{pending/);
 assert.match(source, /<li key=\{item.id\} aria-busy=\{operation\?\.kind==="delete"&&operation.id===item.id\|\|undefined\}/);

@@ -9,7 +9,7 @@ import { normalizeProjectDetail, type ProjectDetailField, type ProjectDetailResu
 
 type Save = (expected: ProjectDetailSnapshot, value: string) => Promise<ProjectDetailResult>;
 type Edit = { base: ProjectDetailSnapshot; draft: string; conflict?: ProjectDetailSnapshot };
-const button = "inline-grid size-11 shrink-0 place-items-center rounded-full text-fg-secondary hover:bg-md-surface-high hover:text-fg-primary focus-visible:outline-2 focus-visible:outline-focus-ring disabled:opacity-45";
+const button = "inline-grid size-11 shrink-0 place-items-center rounded-full text-fg-secondary hover:bg-md-surface-high hover:text-fg-primary focus-visible:outline-2 focus-visible:outline-focus-ring disabled:opacity-50";
 
 export function InlineProjectDetail({ field, initial, save, publicIdentity=false, heading=false }: { field: ProjectDetailField; initial: ProjectDetailSnapshot; save?: Save; publicIdentity?:boolean; heading?:boolean }) {
   const label = field === "title" ? "Project name" : "About";
