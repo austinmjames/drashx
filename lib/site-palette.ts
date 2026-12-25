@@ -1,6 +1,5 @@
 /** The one set of colors people choose from, for avatars and project icons (#332).
- * Muted so thousands of choices still look like one site. Mirrored as CSS
- * variables in `app/globals.css`; `scripts/verify-avatar.tsx` keeps them equal. */
+ * Muted, so thousands of choices still look like one site. */
 export const hues = {
   gray: ["#e4e6ea", "#6b7280"], ink: ["#cfd2d8", "#2b2e34"], sand: ["#ece4d6", "#94805e"], gold: ["#f3e6bf", "#a67c22"],
   orange: ["#f8dcc4", "#bd672e"], coral: ["#f7d3cc", "#b9503f"], rose: ["#f5d5df", "#a94a6c"], plum: ["#ead5ea", "#7d4483"],

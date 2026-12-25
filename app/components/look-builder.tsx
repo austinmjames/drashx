@@ -9,8 +9,8 @@ import { EditorFooter, editorToolClass } from "./editor-chrome";
 import { segmentClass, segmentTrackClass } from "./segment-class";
 import { StatusNotice } from "./status-notice";
 
-/** One question in the builder. Tiles draw each answer; swatches show only its color. */
-export type LookField<T> = { key: string & keyof T; label: string; options: readonly string[]; swatch?: (value: string) => string; name?: (value: string) => string; extra?: ReactNode };
+/** One question in the builder. Tiles draw each answer, swatches show only its color, and a slider steps through them in order. */
+export type LookField<T> = { key: string & keyof T; label: string; options: readonly string[]; swatch?: (value: string) => string; slider?: boolean; name?: (value: string) => string; extra?: ReactNode };
 export type LookGroup<T> = { key: string; label: string; fields: LookField<T>[] };
 
 /** "side-part" reads "Side part". */
@@ -24,13 +24,13 @@ export function LookBuilder<T extends Record<string, unknown>>({ title, note, in
   /** Where the default starts from when someone goes on to change it. */
   fallback: T;
   groups: (value: T, set: (next: Partial<T>) => void) => LookGroup<T>[];
-  draw: (value: T, className: string) => ReactNode; drawDefault: (className: string) => ReactNode;
+  draw: (value: T, className: string, field?: string) => ReactNode; drawDefault: (className: string) => ReactNode;
   change?: (value: T, next: Partial<T>) => T; shuffle: (value: T) => T; valid?: (value: T) => boolean;
   saving?: boolean; error?: string;
   onSave: (value: T | null) => void; onClose: () => void;
 }) {
   const start = { value: initial, plain: isDefault };
-  const [history, setHistory] = useState([start]), now = history[history.length - 1];
+  const [history, setHistory] = useState<{ value: T; plain: boolean; slid?: string }[]>([start]), now = history[history.length - 1];
   const [tab, setTab] = useState(0);
   const id = useId(), dialog = useRef<HTMLDialogElement>(null), heading = useRef<HTMLHeadingElement>(null), panel = useRef<HTMLDivElement>(null), tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const { confirm, confirmationDialog } = useActionConfirmation();
@@ -40,6 +40,11 @@ export function LookBuilder<T extends Record<string, unknown>>({ title, note, in
     return last.plain === plain && JSON.stringify(last.value) === JSON.stringify(value) ? all : [...all, { value, plain }].slice(-50);
   });
   const set = (next: Partial<T>) => push(merge(now.value, next));
+  /** Dragging a slider is one step to undo, not one for every stop on the way. */
+  const slide = (key: string & keyof T, next: string) => setHistory(past => {
+    const last = past[past.length - 1], value = merge(last.value, { [key]: next } as Partial<T>), step = { value, plain: false, slid: key as string };
+    return last.slid === key ? [...past.slice(0, -1), step] : [...past, step].slice(-50);
+  });
   const all = groups(now.value, set), group = all[tab];
   const same = now.plain === start.plain && (now.plain || JSON.stringify(now.value) === JSON.stringify(initial));
 
@@ -80,7 +85,11 @@ export function LookBuilder<T extends Record<string, unknown>>({ title, note, in
         </div></Carousel>
       </div></div>
       <div ref={panel} role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-${group.key}`} className="dx-scroll grid min-h-0 flex-1 content-start gap-4 overflow-y-auto overscroll-contain p-4">
-        {group.fields.map(field => <fieldset key={field.key} disabled={saving} className="min-w-0">
+        {group.fields.map(field => field.slider ? <div key={field.key} className="flex min-w-0 items-center gap-3">
+          <label htmlFor={`${id}-${field.key}`} className="w-20 shrink-0 text-xs text-fg-secondary">{field.label}</label>
+          <input id={`${id}-${field.key}`} type="range" aria-valuetext={`${field.options.indexOf(String(now.value[field.key])) + 1} of ${field.options.length}`} min={0} max={field.options.length - 1} step={1} disabled={saving} value={Math.max(0, field.options.indexOf(String(now.value[field.key])))} onChange={event => slide(field.key, field.options[event.target.valueAsNumber])}
+            className="h-11 min-w-0 flex-1 cursor-pointer accent-fg-primary focus-visible:outline-2 focus-visible:outline-focus-ring" />
+        </div> : <fieldset key={field.key} disabled={saving} className="min-w-0">
           <legend className={group.fields.length > 1 ? "mb-1 text-xs text-fg-secondary" : "sr-only"}>{field.label}</legend>
           <div className={field.swatch ? "flex flex-wrap" : "grid grid-cols-[repeat(auto-fill,minmax(4rem,1fr))] gap-1"}>
             {field.options.map(value => {
@@ -89,7 +98,7 @@ export function LookBuilder<T extends Record<string, unknown>>({ title, note, in
                 <input type="radio" name={`${id}-${field.key}`} aria-label={name} checked={chosen} onChange={() => set({ [field.key]: value } as Partial<T>)} className="peer absolute inset-0 size-full cursor-pointer opacity-0" />
                 {field.swatch
                   ? <span className="pointer-events-none grid size-11 place-items-center rounded-full border-2 border-transparent peer-checked:border-fg-primary peer-focus-visible:outline-2 peer-focus-visible:outline-focus-ring"><span className="size-8 rounded-full border border-border-control forced-color-adjust-none" style={{ background: field.swatch(value) }} /></span>
-                  : <span className="pointer-events-none grid w-full place-items-center rounded-2xl border-2 border-transparent py-1.5 peer-checked:border-fg-primary peer-checked:bg-fg-primary/5 peer-focus-visible:outline-2 peer-focus-visible:outline-focus-ring">{draw(merge(now.value, { [field.key]: value } as Partial<T>), "size-14")}</span>}
+                  : <span className="pointer-events-none grid w-full place-items-center rounded-2xl border-2 border-transparent py-1.5 peer-checked:border-fg-primary peer-checked:bg-fg-primary/5 peer-focus-visible:outline-2 peer-focus-visible:outline-focus-ring">{draw(merge(now.value, { [field.key]: value } as Partial<T>), "size-14", field.key)}</span>}
               </label>;
             })}
           </div>

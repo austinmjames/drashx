@@ -17,7 +17,7 @@ import { currentPrivacyPublication } from "@/lib/privacy-publication";
 import { decodeUsernameStatus, usernameExplanation } from "@/lib/username-status";
 import { parseAvatar } from "@/lib/avatar";
 import { CollaborationName } from "./collaboration-name";
-import { PresetAvatarPicker } from "./preset-avatar-picker";
+import { AvatarPicker } from "./avatar-picker";
 import { currentUser } from "@/lib/supabase/server";
 import { emptyDraft, profileInterests, publicProfileHref } from "@/lib/public-profile";
 import { accountControlClass } from "@/app/components/account-fields";
@@ -58,7 +58,7 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
     supabase.rpc("my_username_status"),
   ]);
   const [linkAvailable,ownLinks,workAvailable,ownPublications,totalsResult]=await Promise.all([supabase.rpc("link_share_available"),supabase.rpc("my_link_shares"),supabase.rpc("work_publication_available"),supabase.rpc("my_work_publications"),supabase.rpc("my_profile_contribution_totals")]);
-  const [credit,projectCredits,bioVisibilityResult,sectionResult,followCounts,bookstoreResult,customCapability,expandedCapability,slotsCapability,studioCapability,redesignCapability]=await Promise.all([loadPublicationCredit(supabase),loadProjectCreditSettings(supabase),supabase.rpc("my_project_bio_visibility"),supabase.from("public_profile_drafts").select(profileSectionVisibilityColumns).eq("user_id",user.id).maybeSingle(),supabase.rpc("my_follow_counts"),supabase.from("public_profile_drafts").select("bookstore_url,show_bookstore_public").eq("user_id",user.id).maybeSingle(),supabase.rpc("profile_custom_avatar_capability"),supabase.rpc("profile_custom_avatar_expanded_capability"),supabase.rpc("profile_custom_avatar_slots_capability"),supabase.rpc("profile_custom_avatar_studio_capability"),supabase.rpc("profile_custom_avatar_redesign_capability")]);
+  const [credit,projectCredits,bioVisibilityResult,sectionResult,followCounts,bookstoreResult,avatarCapability]=await Promise.all([loadPublicationCredit(supabase),loadProjectCreditSettings(supabase),supabase.rpc("my_project_bio_visibility"),supabase.from("public_profile_drafts").select(profileSectionVisibilityColumns).eq("user_id",user.id).maybeSingle(),supabase.rpc("my_follow_counts"),supabase.from("public_profile_drafts").select("bookstore_url,show_bookstore_public").eq("user_id",user.id).maybeSingle(),supabase.rpc("profile_custom_avatar_capability")]);
   const bioVisibility=bioVisibilityResult.error?null:decodeProjectBioVisibility(bioVisibilityResult.data);
   const sectionMissing=!!sectionResult.error&&profileSectionVisibilityFields.some(([key])=>profileColumnUnavailable(sectionResult.error,key));
   const sectionVisibility=sectionResult.error?null:(sectionResult.data===null?emptyProfileSectionVisibility():readProfileSectionVisibility(sectionResult.data));
@@ -118,7 +118,7 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
       <ProfileForm projectBioAvailable={!!bioVisibility?.enabled} key={snapshot.revision} action={saveProfileDraft} unpublishAction={unpublishProfile} initial={{...d,avatar_style:d.show_avatar_public&&d.show_avatar_project?d.avatar_style??null:null,show_avatar_public:true,show_avatar_project:true,show_photo_public:false}} revision={snapshot.revision} projects={profileProjectList} identity={
           <section aria-label="Profile identity" className="grid min-w-0 gap-3 rounded-2xl bg-md-surface-container p-3 sm:p-4">
             <div className="grid min-w-0 grid-cols-[5.5rem_minmax(0,1fr)] items-start gap-3 sm:grid-cols-[6.5rem_minmax(0,1fr)]">
-              <PresetAvatarPicker initial={parseAvatar(draftResult.data?.avatar_style)} customAvailable={!customCapability.error&&customCapability.data===true} expandedAvailable={!expandedCapability.error&&expandedCapability.data===true} slotsAvailable={!slotsCapability.error&&slotsCapability.data===true} studioAvailable={!studioCapability.error&&studioCapability.data===true} redesignAvailable={!redesignCapability.error&&redesignCapability.data===true} publiclyVisible={draftResult.data?.show_avatar_public===true} projectVisible={draftResult.data?.show_avatar_project===true} revision={snapshot.revision}/>
+              <AvatarPicker initial={d.show_avatar_public&&d.show_avatar_project?parseAvatar(d.avatar_style):null} available={!avatarCapability.error&&avatarCapability.data===true} revision={snapshot.revision}/>
               <div className="grid min-w-0 gap-2">
                 <label className={label}>Name<input name="public_name" form="profile-editor" aria-label="Public profile name" autoComplete="nickname" className={field+" font-normal"} defaultValue={d.public_name} maxLength={80}/></label>
                 <label className={label}>Status update<input name="status" form="profile-editor" className={field} defaultValue={d.status} maxLength={160}/></label>

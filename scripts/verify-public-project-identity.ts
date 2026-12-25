@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {canPublishProjectIdentity,decodePublishedProject,decodeProjectPublication,publicProjectPath} from "../lib/public-project-publication";
-const id="41700000-0000-4000-8000-000000000001",badge={shape:"folder",fill:"teal",symbol:"letter",ink:"forest",letter:"P"};
+const id="41700000-0000-4000-8000-000000000001",badge={shape:"folder",fill:"teal",symbol:"letter",ink:"solid",letter:"P"};
 assert.equal(publicProjectPath(id),"/published-projects/"+id);
 for(const invalid of ["../private","secret-slug","https://example.invalid/","41700000-0000-4000-8000-000000000001?token=secret"])assert.equal(publicProjectPath(invalid),null);
 const raw={public_id:id,title:"Public Title",about:"Public About",badge,owner_id:"secret",draft:"secret"};

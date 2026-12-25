@@ -28,7 +28,7 @@ function usePhone(): boolean {
  * Profile, Settings, and Log out. Phones open a bottom sheet. Wider screens
  * get a menu under the avatar button.
  */
-export function ProfileMenu({ fullName, avatar, rail = false, compact = false }: { fullName: string | null; avatar:Avatar; rail?: boolean; compact?: boolean }) {
+export function ProfileMenu({ fullName, avatar, rail = false, compact = false }: { fullName: string | null; avatar:Avatar|null; rail?: boolean; compact?: boolean }) {
   const phone = usePhone();
   const [open, setOpen] = useState(false);
   const [railPosition, setRailPosition] = useState<{ top: number; left?: number; right?: number }>();
@@ -36,7 +36,7 @@ export function ProfileMenu({ fullName, avatar, rail = false, compact = false }:
   const panelRef = useRef<HTMLDivElement>(null);
   const menuId = useId();
   const titleId = `${menuId}-title`;
-  const [avatarOverride,setAvatarOverride]=useState<{base:string;value:Avatar}|null>(null);
+  const [avatarOverride,setAvatarOverride]=useState<{base:string;value:Avatar|null}|null>(null);
   const base=JSON.stringify(avatar);
   const visibleAvatar=avatarOverride?.base===base?avatarOverride.value:avatar;
   useEffect(()=>{

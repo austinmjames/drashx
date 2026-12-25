@@ -258,7 +258,7 @@ async function ProjectDetail({
       <section aria-label="Project details" className="grid min-w-0 gap-2 rounded-2xl bg-md-surface-container p-3 sm:p-4">
         <div className="grid min-w-0 grid-cols-[4.5rem_minmax(0,1fr)] items-start gap-2 sm:grid-cols-[5rem_minmax(0,1fr)] sm:gap-4">
           <div data-project-identity-badge className="grid min-w-0 justify-items-center pt-1">
-            {isOwner&&directory.badgesReady?<ProjectBadgeSettings slug={project.slug} name={project.title} saved={badge} richIconsReady={directory.richIconsReady}/>:<ProjectBadge slug={project.slug} name={project.title} badge={badge} size="preview"/>}
+            {isOwner&&directory.badgesReady?<ProjectBadgeSettings slug={project.slug} name={project.title} saved={badge}/>:<ProjectBadge slug={project.slug} name={project.title} badge={badge} size="preview"/>}
           </div>
           <div data-project-identity-fields className="grid min-w-0 gap-1">
             <InlineProjectDetail key={project.slug+":description"} field="description" publicIdentity={projectHasPublicPage} initial={{value:project.description,revision:project.updated_at}} save={canEdit?saveProjectDetail.bind(null,project.slug,"description"):undefined}/>

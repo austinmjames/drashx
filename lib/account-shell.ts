@@ -10,7 +10,7 @@ import { currentUser } from "@/lib/supabase/server";
 
 export type AccountShell = {
   signedIn: boolean;
-  avatar: Avatar;
+  avatar: Avatar | null;
   readerNaming: ReaderNaming;
   email: string | null;
   fullName: string | null;

@@ -17,7 +17,7 @@ Read from the code, not by viewing every screen. "Not built" means no matching c
 These are patterns the app already repeats. Do one at a time and change no other styling with it.
 
 1. **Switch** (UI-03): done. Use `Switch` in forms and settings.
-2. **Tabs** (UI-04): five tab lists, in `ProjectIconBuilder.tsx`, `word-study-tabs.tsx`, `intro-panel.tsx`, `custom-avatar-builder.tsx` and `settings-segments.tsx`. Share the keyboard handling and look.
+2. **Tabs** (UI-04): four tab lists, in `look-builder.tsx`, `word-study-tabs.tsx`, `intro-panel.tsx` and `settings-segments.tsx`. Share the keyboard handling and look.
 3. **Dialogs** (UI-06): every dialog, sheet and menu now takes its look from `app/components/dialog-surface.ts`. Only the export studio's side panel keeps its own, because it is a docked panel.
 4. **Text boxes** (UI-02): done.
 5. **Empty message** (HOM-06): each screen words and styles its own. Make one with a line of text and one action.
@@ -90,14 +90,14 @@ These are patterns the app already repeats. Do one at a time and change no other
 | PRJ-02 | Collaborator Row & Role Selector | One place | `app/projects/[slug]/access-fields.tsx` | Roles are owner, editor and viewer; there is no Reviewer role |
 | PRJ-03 | Invite Collaborator Modal | One place | `app/projects/[slug]/direct-invite-form.tsx` |  |
 | PRJ-04 | Slug / URL Editor with Copy Button | Partly | `app/projects/[slug]/project-public-page-link.tsx` |  |
-| PRJ-05 | Project Icon Builder (Metadata & Neutral Label Selector) | Shared | `app/components/project-icon/ProjectIconBuilder.tsx` |  |
+| PRJ-05 | Project Icon Builder (Metadata & Neutral Label Selector) | Shared | `app/components/look-builder.tsx` | Same builder as PRO-04 |
 | PRJ-06 | Versioning / Snapshot History Row | One place | `app/projects/[slug]/tools/history-tool.tsx` | Off until its migration is applied |
 | PRJ-07 | JSON / Markdown Export Button | Partly | `app/projects/[slug]/export/studio.tsx` |  |
 | PRJ-08 | Danger Zone Archive / Delete Card | Partly | `app/projects/[slug]/remove-member.tsx` |  |
 | PRO-01 | Public Profile Header | One place | `app/people/[handle]/page.tsx` |  |
 | PRO-02 | Profile Editor Form Card | One place | `app/profile/profile-form.tsx` |  |
 | PRO-03 | Avatar Uploader / Cropper | Not built |  | Waiting on image storage (#283) |
-| PRO-04 | Avatar Builder | Shared | `app/components/gemini-avatar-art.tsx` |  |
+| PRO-04 | Avatar Builder | Shared | `app/components/look-builder.tsx` | Same builder as PRJ-05 |
 | PRO-05 | Notification Filter Preferences | Partly | `app/components/analytics-preferences.tsx` | Analytics choice only |
 | PRO-06 | Reading Default Toggles | Decided against |  | Library toggles were dropped: every text is open |
 | PRO-07 | Sign-In / Registration Card | Shared | `app/components/social-auth-options.tsx` |  |

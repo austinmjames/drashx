@@ -1,7 +1,7 @@
 import { createElement } from "react";
 import { automaticProjectBadge, type ProjectBadgeStyle } from "@/lib/project-badge";
 import { projectSymbols, type SymbolNode } from "@/lib/project-symbols";
-import { hues } from "@/lib/site-palette";
+import { artInk, artWhite, hues } from "@/lib/site-palette";
 
 /** Shapes in a 28 by 28 box, and where the middle of the free space is. */
 const shapes: Record<ProjectBadgeStyle["shape"], [path: string, center?: number, detail?: string]> = {
@@ -23,7 +23,7 @@ const shapes: Record<ProjectBadgeStyle["shape"], [path: string, center?: number,
   scroll: ["M5 2h18a2.5 2.5 0 0 1 0 5v14a2.5 2.5 0 0 1 0 5H5a2.5 2.5 0 0 1 0-5V7a2.5 2.5 0 0 1 0-5z", 14, "M5 7h18M5 21h18"],
 };
 
-/** The icon as plain SVG. `colors` are CSS variables on pages and hex values in share images, which have no CSS. */
+/** The icon as plain SVG. `colors` are plain values, because share images have no CSS. */
 export function badgeSvg(style: ProjectBadgeStyle, colors: { soft: string; solid: string; ink: string; white: string }, size?: number) {
   const [path, center = 14, detail] = shapes[style.shape], solid = style.ink === "solid", front = solid ? colors.white : colors.ink;
   const nodes: readonly SymbolNode[] = style.symbol === "letter" || style.symbol === "none" ? [] : projectSymbols[style.symbol];
@@ -42,9 +42,9 @@ const sizes = { normal: "size-7 text-[13px]", switcher: "size-9 text-base", head
 export function ProjectBadge({ slug, name, badge, size = "normal" }: { slug: string; name?: string; badge?: ProjectBadgeStyle | null; size?: keyof typeof sizes }) {
   const style = badge ?? automaticProjectBadge(name ?? slug);
   // A pale or dark shape keeps its own colors in dark mode; an outline takes the text color.
-  const line = style.ink === "line" ? `var(--badge-line-${style.fill})` : "var(--art-ink)";
+  const [soft, solid] = hues[style.fill], line = style.ink === "line" ? `color-mix(in oklab, ${solid} 65%, var(--text-primary))` : artInk;
   return <span aria-hidden="true" data-project-badge data-automatic-badge={badge ? undefined : "true"} className={`relative inline-block shrink-0 ${sizes[size]}`}>
-    {badgeSvg(style, { soft: `var(--hue-${style.fill}-soft)`, solid: `var(--hue-${style.fill})`, ink: line, white: "var(--art-white)" })}
-    {style.symbol === "letter" && <bdi className={`absolute inset-x-0 -translate-y-1/2 text-center font-semibold leading-none ${size === "fill" ? "text-[48cqh]" : ""}`} style={{ top: `${badgeCenter(style.shape) * 100}%`, color: style.ink === "solid" ? "var(--art-white)" : line }}>{style.letter}</bdi>}
+    {badgeSvg(style, { soft, solid, ink: line, white: artWhite })}
+    {style.symbol === "letter" && <bdi className={`absolute inset-x-0 -translate-y-1/2 text-center font-semibold leading-none ${size === "fill" ? "text-[48cqh]" : ""}`} style={{ top: `${badgeCenter(style.shape) * 100}%`, color: style.ink === "solid" ? artWhite : line }}>{style.letter}</bdi>}
   </span>;
 }

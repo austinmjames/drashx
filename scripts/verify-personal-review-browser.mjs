@@ -10,7 +10,6 @@ import {spawn,spawnSync} from "node:child_process";
 import {once} from "node:events";
 import {setTimeout as sleep} from "node:timers/promises";
 import {chromium} from "playwright-core";
-import sharp from "sharp";
 import bundled from "@sparticuz/chromium";
 import {documentBySlug,documentBody} from "../lib/legal.ts";
 import {reviewedAnalyticsPublication as notice,reviewedAnalyticsDisclosure as disclosure} from "../lib/analytics-policy-manifest.mjs";
@@ -45,9 +44,6 @@ const singleUseLegacyFixture=process.env.DRASHX_SINGLE_USE_INVITE_LEGACY_FIXTURE
 const projectBioFixture=process.env.DRASHX_PROJECT_BIO_FIXTURE==="1";
 const profileSectionsFixture=process.env.DRASHX_PROFILE_SECTIONS_FIXTURE==="1";
 const integratedProfileFixture=process.env.DRASHX_INTEGRATED_PROFILE_FIXTURE==="1";
-const expandedAvatarFixture=process.env.DRASHX_EXPANDED_AVATAR_FIXTURE==="1";
-const customAvatarFixture=process.env.DRASHX_CUSTOM_AVATAR_FIXTURE==="1"||expandedAvatarFixture;
-const customAvatarGateOffFixture=process.env.DRASHX_CUSTOM_AVATAR_GATE_OFF_FIXTURE==="1";
 const originalSourceProjectFixture=process.env.DRASHX_ORIGINAL_SOURCE_PROJECT_FIXTURE==="1";
 const scriptureSearchProjectFixture=process.env.DRASHX_SCRIPTURE_SEARCH_PROJECT_FIXTURE==="1";
 const interlinearProjectFixture=process.env.DRASHX_INTERLINEAR_PROJECT_FIXTURE==="1";
@@ -71,7 +67,7 @@ const managerFixture=process.env.DRASHX_BOOK_CREDIT_MANAGER_FIXTURE==="1";
 const creditPreferencesFixture=process.env.DRASHX_CREDIT_PREFERENCES_FIXTURE==="1"||managerFixture;
 const projectCreditInviteFixture=(singleUseFixture||pendingAccessFixture||directInviteFixture)&&process.env.DRASHX_PROJECT_CREDIT_INVITE_FIXTURE==="1";
 const invitationAuthFixture=directInviteFixture||directInviteDisabledFixture||directInviteLegacyFixture||pendingAccessFixture||pendingAccessDisabledFixture||pendingAccessLegacyFixture||singleUseFixture||singleUseDisabledFixture||singleUseLegacyFixture;
-if(referralFixture||researchExportFixture||discussionFixture||integratedProfileFixture||creditPreferencesFixture||invitationAuthFixture||projectBioFixture||profileSectionsFixture||portfolioFixture||customAvatarFixture||customAvatarGateOffFixture||sectionLanguageFixture||sectionLanguageLegacyFixture)await db.exec("alter table auth.users add column if not exists email text unique,add column if not exists email_confirmed_at timestamptz");
+if(referralFixture||researchExportFixture||discussionFixture||integratedProfileFixture||creditPreferencesFixture||invitationAuthFixture||projectBioFixture||profileSectionsFixture||portfolioFixture||sectionLanguageFixture||sectionLanguageLegacyFixture)await db.exec("alter table auth.users add column if not exists email text unique,add column if not exists email_confirmed_at timestamptz");
 if(process.env.DRASHX_IMPORT_PREVIEW_FIXTURE==="1"||process.env.DRASHX_IMPORT_COMMIT_FIXTURE==="1"||integratedProfileFixture||creditPreferencesFixture||projectCreditInviteFixture||articleLimitFixture||articleLimitGateOffFixture||articleLimitLegacyFixture)await db.exec("alter table auth.users add column if not exists raw_app_meta_data jsonb default '{}'::jsonb");
 const articleMentionLegacyFixture=process.env.DRASHX_ARTICLE_MENTION_LEGACY_FIXTURE==="1";
 const articleMentionGateOffFixture=process.env.DRASHX_ARTICLE_MENTION_GATE_OFF_FIXTURE==="1";
@@ -117,8 +113,7 @@ if(importPreviewFixture||integratedProfileFixture||creditPreferencesFixture)awai
 if(managerFixture)await db.exec("update private.book_credit_manager_controls set enabled=true");
 if(projectBioFixture)await db.exec("update private.project_bio_controls set enabled=true");
 if(articleLimitFixture)await db.exec("update private.article_limit_controls set enabled=true");
-if(integratedProfileFixture||customAvatarFixture)await db.exec("update private.custom_avatar_controls set enabled=true");
-if(expandedAvatarFixture)await db.exec("update private.custom_avatar_expanded_controls set enabled=true");
+if(integratedProfileFixture)await db.exec("update private.custom_avatar_controls set enabled=true");
 if(profileSectionsFixture)await db.exec("update private.user_follow_controls set enabled=true;update private.user_block_controls set enabled=true");
 if(discussionFixture)await db.exec("update private.project_publication_controls set enabled=true;update private.project_community_controls set enabled=true;update private.project_discussion_controls set enabled=true");
 if(portfolioFixture)await db.exec("update private.project_publication_controls set enabled=true;update private.work_publication_controls set enabled=true;update private.profile_portfolio_controls set enabled=true;update private.link_share_controls set enabled=true");
@@ -149,7 +144,7 @@ if(packaged){
 }
 await db.query("insert into public.legal_documents(slug,version,published_at,title,body,requires_acceptance) values('privacy',$1,$2,$3,$4,true)",[privacy.version,privacy.publishedAt,privacy.title,documentBody(privacy)]);
 for(let i=0;i<ids.length;i++){
- if(referralFixture||researchExportFixture||discussionFixture||integratedProfileFixture||creditPreferencesFixture||invitationAuthFixture||projectBioFixture||profileSectionsFixture||portfolioFixture||customAvatarFixture||customAvatarGateOffFixture||sectionLanguageFixture||sectionLanguageLegacyFixture)await db.query("insert into auth.users(id,email,email_confirmed_at) values($1,$2,now())",[ids[i],users.get(ids[i]).email]);
+ if(referralFixture||researchExportFixture||discussionFixture||integratedProfileFixture||creditPreferencesFixture||invitationAuthFixture||projectBioFixture||profileSectionsFixture||portfolioFixture||sectionLanguageFixture||sectionLanguageLegacyFixture)await db.query("insert into auth.users(id,email,email_confirmed_at) values($1,$2,now())",[ids[i],users.get(ids[i]).email]);
  else await db.query("insert into auth.users(id) values($1)",[ids[i]]);
  await db.query("insert into public.profiles(id,full_name,details_prompted_at) values($1,$2,now()) on conflict(id) do update set full_name=excluded.full_name,details_prompted_at=now()",[ids[i],names[i]]);
  await db.query("insert into public.legal_acceptances(user_id,slug,version) select $1,slug,version from public.legal_documents where requires_acceptance",[ids[i]]);
@@ -176,7 +171,7 @@ if(discussionFixture){
 }
 const commentary=await first("insert into public.commentaries(project_id,verse_id,author_id,sort_order,kind,title,body) values($1,$2,$3,0,'note','Fixture commentary','A private commentary.') returning id",[project.id,verse.id,owner]);
 const otherProject=await first("insert into public.projects(slug,title,owner_id) values('unshared-fixture','Unshared fixture',$1) returning id",[owner]);
-await q("insert into public.project_badges(project_id,shape,fill,symbol,ink,letter) values($1,'book','teal','letter','forest','R'),($2,'paper','gold','star','navy',null)",[project.id,otherProject.id]);
+await q("insert into public.project_badges(project_id,shape,fill,symbol,ink,letter) values($1,'book','teal','letter','soft','R'),($2,'paper','gold','star','soft',null)",[project.id,otherProject.id]);
 let compareNtBook,compareNtChapter,compareNtVerse;
 if(comparisonFixture||translationFamilyFixture){
  const add=async(bookId,ch,number,osis,original,body,edition)=>{const row=await first("insert into public.verses(chapter_id,number,osis_id,original_text) values($1,$2,$3,$4) returning id",[ch,number,osis,original]);if(body!==null)await q("insert into public.verse_translations(verse_id,translation_id,body) values($1,$2,$3)",[row.id,edition,body]);return row;};
@@ -322,7 +317,7 @@ const api=createServer(async(req,res)=>{
       return rows("select * from public.project_badges");
     }
     if(name==="public_profile_drafts"){
-      if((identityFixture||projectBioFixture||profileSectionsFixture||customAvatarFixture||customAvatarGateOffFixture)&&["POST","PATCH"].includes(req.method)){
+      if((identityFixture||projectBioFixture||profileSectionsFixture)&&["POST","PATCH"].includes(req.method)){
         const item=Array.isArray(info)?info[0]:info;
         const safe=["user_id","public_name","handle","bio","status","religion","show_religion","author_url","organization_name","organization_url","project_titles","show_projects","denomination","show_denomination","interests","primary_language","published","search_discoverable","publication_consent_at","publication_privacy_version","image_data","avatar_style","show_avatar_public","show_avatar_project","show_bio_public","show_bio_project","show_status_public","show_primary_language_public","show_interests_public","show_author_website_public","show_organization_name_public","show_organization_website_public","show_photo_public","show_followers_public","show_following_public","bookstore_url","show_bookstore_public"];
         const columns=Object.keys(item).filter(k=>safe.includes(k));
@@ -1387,103 +1382,6 @@ try{
    console.log("1280 expired Pro non-growth, persisted limit, CAS draft retention and viewer protection PASS");
    }
   }
- }else if(customAvatarFixture||customAvatarGateOffFixture){
-  await q("insert into private.profile_publication_policies(version,reviewed_published_at,reviewed_title,reviewed_body_sha256) select version,published_at,title,encode(sha256(convert_to(body,'UTF8')),'hex') from public.legal_documents where slug='privacy' and version=$1 on conflict do nothing",[privacy.version]);
-  const avatarHandle=(await serial(()=>actor(owner,()=>first("select public.my_username_status() data")))).data.handle;
-  const preset={background:"blue",foreground:"navy",icon:"book",letter:null};
-  const photo="data:image/webp;base64,"+(await sharp({create:{width:16,height:16,channels:3,background:{r:55,g:100,b:155}}}).webp().toBuffer()).toString("base64");
-  await actor(owner,()=>q("insert into public.public_profile_drafts(user_id,public_name,handle,image_data,avatar_style,published,publication_consent_at,publication_privacy_version,search_discoverable) values($1,'Custom Fixture',$5,$2,$3::jsonb,true,now(),$4,false)",[owner,photo,JSON.stringify(preset),privacy.version,avatarHandle]));
-  const reply=await actor(owner,()=>first("insert into public.project_commentary_discussions(commentary_id,author_id,body) values($1,$2,'Custom avatar reply') returning id",[commentary.id,owner]));
-  const editorHref="/projects/review-fixture/commentary/genesis/1?v=1";
-  const open=async(id,width,href)=>{const c=await make(id,width),p=await c.newPage();p.setDefaultTimeout(18000);await p.goto(base+href);return{c,p};};
-  if(customAvatarGateOffFixture){
-   const t=await open(owner,390,"/profile");
-   await t.p.getByRole("region",{name:"Profile identity",exact:true}).waitFor();
-   assert(await t.p.getByRole("button",{name:"Edit avatar",exact:true}).isDisabled());
-   await t.c.close();console.log("Custom avatar gate disabled: compact default, no dormant custom editor PASS");
-  }else{
-   for(const [width,scheme] of [[320,"dark"],[390,"light"],[1280,"dark"]]){
-    const t=await open(owner,width,"/profile"),p=t.p;await p.emulateMedia({colorScheme:scheme});
-    const picker=p.getByRole("region",{name:"Profile identity",exact:true}),builder=()=>p.getByRole("button",{name:"Edit avatar",exact:true});
-    await picker.waitFor();
-    assert.equal(await p.getByText("Show avatar on my public profile",{exact:true}).count(),0);
-    assert.equal(await p.getByText("Show avatar to my project collaborators",{exact:true}).count(),0);
-    const avatarBox=await builder().boundingBox(),statusBox=await picker.getByLabel("Status update",{exact:true}).boundingBox();assert(avatarBox.x<statusBox.x);
-    await picker.getByLabel("Bio",{exact:true}).fill("Unsaved bio must survive avatar save "+width);
-    const modal=p.getByRole("dialog",{name:"Custom avatar builder",exact:true});
-    const portrait=modal.getByRole("img",{name:"Live avatar preview",exact:true}).locator("[data-avatar-kind=custom]");
-    const tabs=modal.getByRole("tablist",{name:"Avatar categories",exact:true});
-    const tab=async(name)=>{await tabs.getByRole("tab",{name,exact:true}).click();await modal.getByRole("tabpanel").waitFor();assert.equal(await modal.getByRole("tabpanel").count(),1);};
-    const choose=async(group,name)=>{const b=modal.getByRole("group",{name:group,exact:true}).getByRole("button",{name,exact:true});await b.click();assert.equal(await b.getAttribute("aria-pressed"),"true");};
-    await builder().click();await modal.waitFor();await portrait.waitFor();
-    const box=await modal.boundingBox();assert(box.x>=0&&box.x+box.width<=width+1&&box.y>=0);
-    const fixed=await modal.locator("[data-avatar-sticky-preview]").boundingBox();
-    await modal.locator("[data-avatar-options-scroll]").evaluate(el=>el.scrollTop=el.scrollHeight);assert(Math.abs((await modal.locator("[data-avatar-sticky-preview]").boundingBox()).y-fixed.y)<2);
-    assert.equal(await modal.getByRole("group",{name:"Gender",exact:true}).getByRole("button",{name:"Unspecified",exact:true}).getAttribute("aria-pressed"),"true");const beforeFemale=await portrait.locator("svg").innerHTML();await choose("Gender","Female");assert.notEqual(await portrait.locator("svg").innerHTML(),beforeFemale);await choose("Age appearance","Senior");await choose("Skin color","Deep");await choose("Shirt style","Jacket");
-    if(expandedAvatarFixture){await choose("Gender","Unspecified");const clothes=[["Hoodie","hoodie"],["Suit, no tie","suit-open"],["Suit with tie","suit-tie"],["Tallit (prayer shawl)","tallit"],["Kittel","kittel"],["Pastor / preacher robe","pastor-robe"],["Clerical shirt","clerical-shirt"],["Priest cassock","cassock"],["Missionary white shirt & tie","missionary-shirt"],["Thobe","thobe"],["Abaya","abaya"],["Burqa (burkah)","burqa"]];for(const [label,value] of (width===320?clothes:clothes.slice(0,2))){const before=await portrait.locator("svg").innerHTML();await choose("Shirt style",label);assert.equal(await portrait.getAttribute("data-shirt-style"),value);assert.notEqual(await portrait.locator("svg").innerHTML(),before);if(process.env.DRASHX_AVATAR_SHOTS&&width===320)await portrait.screenshot({path:process.env.DRASHX_AVATAR_SHOTS+"/shirt-"+value+".png"});}await choose("Shirt style","Tallit (prayer shawl)");await choose("Gender","Female");}
-    else assert.equal(await modal.getByRole("button",{name:"Tallit (prayer shawl)",exact:true}).count(),0);
-    const basic=tabs.getByRole("tab",{name:"Basic",exact:true});await basic.focus();await basic.press("ArrowRight");await tabs.getByRole("tab",{name:"Face",exact:true,selected:true}).waitFor();
-    if(expandedAvatarFixture){await choose("Face shape","Square");await choose("Expression","Happy");assert.equal(await portrait.getAttribute("data-face-shape"),"square");assert.equal(await portrait.getAttribute("data-expression"),"happy");}
-    await choose("Eye shape","Round");await choose("Eye color","Blue");await choose("Nose shape","Broad");await choose(expandedAvatarFixture?"Lip fullness":"Lips / mouth",expandedAvatarFixture?"Full":"Smile");
-    if(expandedAvatarFixture){await choose("Lipstick","Lipstick");await choose("Lipstick color","Berry");await choose("Freckles","Many");await choose("Moles","Near lip");await choose("Eyebrow thickness","Thick");await choose("Eyebrow shape","Arched");for(const shape of ["Upturned","Downturned","Hooded","Monolid","Deep-set"])await choose("Eye shape",shape);await tab("Hair");assert.equal(await modal.getByRole("group",{name:"Peyot",exact:true}).count(),0);assert.equal(await modal.getByRole("group",{name:"Facial hair",exact:true}).count(),0);await tab("Basic");await choose("Gender","Unspecified");await tab("Hair");assert.equal(await modal.getByRole("group",{name:"Peyot",exact:true}).count(),1);}
-    if(!expandedAvatarFixture){await tab("Basic");await choose("Gender","Unspecified");}
-    await tab("Hair");await choose("Hairstyle","Sidelocks");await choose("Hair color","Silver");await choose("Facial hair","Full beard");await choose("Facial hair color","White");
-    if(expandedAvatarFixture){for(const length of ["Short","Medium","Long"])await choose("Peyot",length);assert.equal(await portrait.locator('[data-portrait-peyot="long"]').count(),1);await choose("Hair color","Salt & pepper (black/gray)");await choose("Facial hair","Connected full beard");await tab("Basic");await choose("Gender","Male");await tab("Face");assert.equal(await modal.getByRole("group",{name:"Lipstick",exact:true}).count(),0);await tab("Basic");await choose("Gender","Female");assert.equal(await portrait.locator('[data-portrait-peyot]').count(),0);await tab("Hair");assert.equal(await modal.getByRole("group",{name:"Facial hair",exact:true}).count(),0);await tab("Basic");await choose("Gender","Unspecified");await tab("Hair");assert.equal(await modal.getByRole("group",{name:"Peyot",exact:true}).getByRole("button",{name:"Long",exact:true}).getAttribute("aria-pressed"),"true");await tab("Face");assert.equal(await modal.getByRole("group",{name:"Lipstick color",exact:true}).getByRole("button",{name:"Berry",exact:true}).getAttribute("aria-pressed"),"true");}
-    await tab("Accessories");await choose("Glasses","Round wire");
-    const required=[["Kippah (small)","kippah"],["Shtreimel (streimel)","shtreimel"],["Papal mitre (Pope hat)","papal-mitre"],["Burqa (burkah)","burqa"],["Niqab","niqab"],["Turban","turban"],["Headscarf","headscarf"],["Fedora","fedora"]];
-    if(expandedAvatarFixture)required.push(["Kufi","kufi"],["Hijab","hijab"],["Tichel","tichel"],["Biretta","biretta"],["Habit","nun-veil"],["Zucchetto","zucchetto"]);
-    if(width===320){
-      const group=modal.getByRole("group",{name:"Hats & headwear",exact:true});assert(await group.evaluate(el=>el.scrollWidth>el.clientWidth));
-      for(const [label,value] of required){await choose("Hats & headwear",label);assert.equal(await portrait.getAttribute("data-headwear"),value);if(process.env.DRASHX_AVATAR_SHOTS&&["kippah","shtreimel","burqa","turban","headscarf"].includes(value))await modal.screenshot({path:process.env.DRASHX_AVATAR_SHOTS+"/"+value+".png"});}
-    }
-    await choose("Hats & headwear","Shtreimel (streimel)");await choose("Headwear color","Brown");await choose("Earrings","Hoop");await choose("Necklace","Pendant");if(expandedAvatarFixture){for(const pendant of ["Cross","Star of David","Crescent moon"])await choose("Necklace",pendant);await choose("Hats & headwear","Fedora");assert.equal(await portrait.locator('[data-portrait-peyot="long"]').count(),1);if(process.env.DRASHX_AVATAR_SHOTS&&width===320)await modal.screenshot({path:process.env.DRASHX_AVATAR_SHOTS+"/fedora-fixed.png"});await choose("Hats & headwear","Shtreimel (streimel)");}await choose("Jewelry color","Silver");
-    if(width===390){await p.emulateMedia({forcedColors:"active"});assert.equal(await modal.getByRole("group",{name:"Hats & headwear",exact:true}).getByRole("button",{name:"Shtreimel (streimel)",exact:true}).getAttribute("aria-pressed"),"true");await p.emulateMedia({forcedColors:"none",colorScheme:scheme});}
-    await tab("Background");if(expandedAvatarFixture){for(const background of ["Plain white","Pastel mint","Gradient ocean"]){await choose("Background color",background);assert.notEqual(await portrait.evaluate(el=>getComputedStyle(el).background),"");}assert.match(await portrait.evaluate(el=>getComputedStyle(el).backgroundImage),/linear-gradient/);}await choose("Background color","Teal");assert.equal(await portrait.getAttribute("data-avatar-background"),"teal");
-    await modal.getByRole("button",{name:"Randomize",exact:true}).click();assert.equal(await portrait.getAttribute("data-headwear"),"shtreimel");if(expandedAvatarFixture)assert.equal(await portrait.getAttribute("data-shirt-style"),"tallit");
-    await modal.getByRole("button",{name:"Reset",exact:true}).click();assert.equal(await portrait.getAttribute("data-headwear"),"none");
-    await choose("Background color","Rose");
-    const discardAvatar=p.getByRole("dialog",{name:"Discard avatar changes?",exact:true}),cancelAvatar=modal.getByRole("button",{name:"Cancel",exact:true});
-    await cancelAvatar.click();await discardAvatar.waitFor();await discardAvatar.getByRole("button",{name:"Cancel",exact:true}).click();await discardAvatar.waitFor({state:"hidden"});assert(await modal.isVisible());assert.equal(await portrait.getAttribute("data-avatar-background"),"rose");
-    await cancelAvatar.click();await discardAvatar.waitFor();await p.keyboard.press("Escape");await discardAvatar.waitFor({state:"hidden"});assert(await modal.isVisible());assert.equal(await portrait.getAttribute("data-avatar-background"),"rose");
-    await cancelAvatar.click();await discardAvatar.waitFor();await discardAvatar.getByRole("button",{name:"Discard changes",exact:true}).click();await modal.waitFor({state:"detached"});
-    assert.equal((await serial(()=>first("select avatar_style from public.public_profile_drafts where user_id=$1",[owner]))).avatar_style.icon,"book");
-    await builder().click();await modal.waitFor();
-    await choose("Gender","Male");await choose("Skin color","Olive");await choose("Shirt style",expandedAvatarFixture?"Tallit (prayer shawl)":"Button-up");if(expandedAvatarFixture){await tab("Face");await choose("Face shape","Oval");await choose("Expression","Thoughtful");}
-    await tab("Hair");await choose("Hairstyle","Sidelocks");await choose("Facial hair","Full beard");if(expandedAvatarFixture)await choose("Peyot","Medium");
-    await tab("Accessories");await choose("Hats & headwear","Kippah (small)");await choose("Glasses","Round wire");
-    await tab("Background");await choose("Background color","Teal");
-    if(process.env.DRASHX_AVATAR_SHOTS&&width===320)await modal.screenshot({path:process.env.DRASHX_AVATAR_SHOTS+"/modal-final.png"});
-    await modal.getByRole("button",{name:"Apply & save avatar",exact:true}).click();await modal.waitFor({state:"detached"});
-    await picker.locator('[data-avatar-kind="custom"][data-headwear="kippah"]').waitFor();
-    const applied=await serial(()=>first("select avatar_style,bio,show_avatar_public,show_avatar_project from public.public_profile_drafts where user_id=$1",[owner]));
-    assert.equal(applied.avatar_style.kind,"custom","Apply persists immediately");
-    assert(applied.show_avatar_public&&applied.show_avatar_project);
-    assert.notEqual(applied.bio,"Unsaved bio must survive avatar save "+width);
-    assert.equal(await picker.getByLabel("Bio",{exact:true}).inputValue(),"Unsaved bio must survive avatar save "+width);
-    await p.getByRole("article",{name:"Profile preview",exact:true}).locator('[data-avatar-kind="custom"][data-headwear="kippah"]').waitFor();
-    await p.getByRole("button",{name:"Save profile",exact:true}).click();await p.waitForURL(url=>url.pathname==="/people/"+avatarHandle);
-    await p.getByRole("article",{name:"Public profile",exact:true}).locator('[data-avatar-kind="custom"][data-headwear="kippah"]').waitFor();
-    const saved=await serial(()=>first("select avatar_style,image_data from public.public_profile_drafts where user_id=$1",[owner]));
-    assert.equal(saved.avatar_style.kind,"custom");assert.equal(saved.avatar_style.version,expandedAvatarFixture?2:1);if(expandedAvatarFixture){assert.equal(saved.avatar_style.shirt,"tallit");assert.equal(saved.avatar_style.faceShape,"oval");assert.equal(saved.avatar_style.expression,"thoughtful");assert.equal(saved.avatar_style.peyot,"medium");}assert.equal(saved.avatar_style.hair,"sidelocks");assert.equal(saved.avatar_style.facialHair,"full-beard");assert.equal(saved.image_data,photo);
-    if(width>=1280)await p.locator("[data-project-rail]").getByRole("link",{name:"Profile",exact:true}).locator('[data-avatar-kind="custom"]').waitFor();
-    else {await p.getByRole("button",{name:"More",exact:true}).click();await p.getByRole("navigation",{name:"More navigation"}).getByRole("link",{name:"Profile",exact:true}).locator('[data-avatar-kind="custom"]').waitFor();await p.getByRole("button",{name:"Close navigation",exact:true}).click();}
-    const member=await open(recipient,width,editorHref);await member.p.getByRole("button",{name:/Open commentary for .*1:1/}).first().click();
-    const pane=width<768?member.p.getByRole("dialog",{name:"Commentary"}):member.p.getByRole("complementary",{name:"Commentary panel"});
-    await pane.getByRole("heading",{name:"Fixture commentary",exact:true}).waitFor();await pane.locator('[data-avatar-kind="custom"][data-headwear="kippah"]').first().waitFor();
-    const thread=pane.locator("details[data-commentary-thread]").first();await thread.locator("summary").click();await thread.locator(`[data-commentary-reply="${reply.id}"] [data-avatar-kind="custom"]`).waitFor();
-    if(expandedAvatarFixture&&width===390){await serial(()=>q("update private.custom_avatar_expanded_controls set enabled=false"));await p.goto(base+"/profile");await picker.locator('[data-avatar-kind="custom"][data-shirt-style="tallit"]').waitFor();assert(await builder().isDisabled());await serial(()=>q("update private.custom_avatar_expanded_controls set enabled=true"));}
-    await p.goto(base+"/profile");await builder().click();await modal.waitFor();
-    assert.equal(await portrait.getAttribute("data-headwear"),"kippah");assert.equal(await portrait.getAttribute("data-avatar-background"),"teal");if(expandedAvatarFixture){assert.equal(await portrait.getAttribute("data-face-shape"),"oval");assert.equal(await portrait.getAttribute("data-expression"),"thoughtful");assert.equal(await portrait.getAttribute("data-shirt-style"),"tallit");}
-    await choose("Age appearance","Senior");await p.keyboard.press("Escape");await discardAvatar.waitFor();await discardAvatar.getByRole("button",{name:"Discard changes",exact:true}).click();await modal.waitFor({state:"detached"});
-    await picker.getByRole("button",{name:"Default",exact:true}).click();const resetAvatar=p.getByRole("dialog",{name:"Use default avatar?",exact:true});await resetAvatar.waitFor();await resetAvatar.getByRole("button",{name:"Use default",exact:true}).click();await resetAvatar.waitFor({state:"hidden"});
-    await picker.getByText("Avatar saved.",{exact:true}).waitFor();
-    const restored=await serial(()=>first("select avatar_style,image_data,show_avatar_public,show_avatar_project from public.public_profile_drafts where user_id=$1",[owner]));assert.equal(restored.avatar_style,null);assert.equal(restored.image_data,photo);assert(!restored.show_avatar_public&&!restored.show_avatar_project);
-    // Return to the same initial simple picker between screen sizes.
-    await actor(owner,()=>q("update public.public_profile_drafts set avatar_style=$1::jsonb,show_avatar_public=false,show_avatar_project=false where user_id=$2",[JSON.stringify(preset),owner]));
-    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-    await member.c.close();await t.c.close();console.log(width,scheme,"sticky segmented illustrator, cultural options, keyboard, reset/randomize/cancel/apply/save/reopen, private project rendering and explicit default, no visibility controls and preserved unsaved bio PASS");
-   }
-  }
  }else if(profileSectionsFixture){
   const privacyVersion=(await first("select version from public.legal_documents where slug='privacy' and requires_acceptance order by published_at desc,version desc limit 1")).version;
   await q("insert into private.profile_publication_policies(version,reviewed_published_at,reviewed_title,reviewed_body_sha256) select version,published_at,title,encode(sha256(convert_to(body,'UTF8')),'hex') from public.legal_documents where slug='privacy' and version=$1 on conflict(version) do nothing",[privacyVersion]);
@@ -1618,7 +1516,7 @@ try{
       await badge.click();await dialog.getByText("Circle",{exact:true}).click();await dialog.getByRole("button",{name:"Save icon",exact:true}).click();await dialog.waitFor({state:"hidden"});
       assert.equal((await first("select shape from public.project_badges where project_id=$1",[project.id])).shape,"circle");
       await badge.click();await dialog.getByRole("button",{name:"Reset to automatic",exact:true}).click();await dialog.waitFor({state:"hidden"});assert.equal(await first("select shape from public.project_badges where project_id=$1",[project.id]),undefined);
-      await q("insert into public.project_badges(project_id,shape,fill,symbol,ink,letter) values($1,'book','teal','letter','forest','R')",[project.id]);
+      await q("insert into public.project_badges(project_id,shape,fill,symbol,ink,letter) values($1,'book','teal','letter','soft','R')",[project.id]);
       const editor=await make(recipient,width),ep=await editor.newPage();await ep.goto(base+"/projects/review-fixture");const ed=ep.getByRole("region",{name:"Project details",exact:true});
       await ed.getByRole("button",{name:"Edit About",exact:true}).click();let ta=ed.getByRole("textbox",{name:"About",exact:true});await ta.fill("Editor About");await ed.getByRole("button",{name:"Done editing About",exact:true}).click();await ed.getByText("Saved.",{exact:true}).waitFor();assert.equal((await first("select description from public.projects where id=$1",[project.id])).description,"Editor About");assert.equal(await ed.getByRole("button",{name:"Edit project icon",exact:true}).count(),0);
       await editor.close();

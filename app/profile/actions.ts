@@ -11,8 +11,7 @@ import { currentUser } from "@/lib/supabase/server";
 import { languageLabel, profileTradition } from "@/lib/profile-options";
 import { currentPrivacyPublication, legacyPrivacyVersion } from "@/lib/privacy-publication";
 import { profilePublicationIntent, matchesPublicationChoice, profileColumnUnavailable } from "@/lib/profile-publication-intent.mjs";
-import {parseAvatar,isCustomAvatar} from "@/lib/avatar";
-import {sanitizeCustomAvatar,hasAvatarSlots,hasAvatarStudio,hasAvatarRedesign} from "@/lib/custom-avatar";
+import {parseAvatar} from "@/lib/avatar";
 import { httpsProfileUrl, interestKeys } from "@/lib/public-profile";
 
 const fail = (code:string):never => redirect("/profile?error="+code);
@@ -116,16 +115,8 @@ export async function saveProfileDraft(form:FormData) {
     }
     projectBioFields={...(form.has("project_bio_present")?{show_bio_project:show}:{}),...(form.has("public_bio_present")?{show_bio_public:publicShow}:{})};
   }
-  let avatarFields={};
-  if(form.has("avatar_present")){
-    let raw:unknown;try{raw=JSON.parse(text("avatar_style"));}catch{return fail("avatar");}
-    const avatar=parseAvatar(raw);if(raw!==null&&!avatar)return fail("avatar");
-    // Redesigned recipes require the explicit revision-checked avatar action.
-    if(isCustomAvatar(avatar)&&hasAvatarRedesign(avatar))return fail("avatar");
-    avatarFields={avatar_style:avatar,show_avatar_public:!!avatar&&form.has("show_avatar_public"),show_avatar_project:!!avatar&&form.has("show_avatar_project")};
-  }
   const fields = {
-    ...avatarFields,...sectionFields,...projectBioFields,...bookstoreFields,
+    ...sectionFields,...projectBioFields,...bookstoreFields,
     user_id:user.id,public_name,handle:handle||null,bio,status,religion,show_religion:form.has("show_religion"),
     author_url,organization_name,organization_url,project_titles,show_projects:form.has("show_projects"),
     denomination,show_denomination:form.has("show_denomination"),interests,primary_language,
@@ -176,9 +167,8 @@ export async function saveAvatarChoice(raw:unknown,revision:string):Promise<{ok:
   const {supabase,user}=await currentUser();
   const failure=(message:string)=>({ok:false as const,message});
   if(!supabase||!user)return failure("Sign in before editing your avatar.");
-  const parsedAvatar=parseAvatar(raw);
-  if(raw!==null&&!parsedAvatar)return failure("Choose a valid avatar.");
-  const avatar=isCustomAvatar(parsedAvatar)?sanitizeCustomAvatar(parsedAvatar):parsedAvatar;
+  const avatar=parseAvatar(raw);
+  if(raw!==null&&!avatar)return failure("Choose a valid avatar.");
   const current=await supabase.from("public_profile_drafts").select("handle,updated_at")
     .eq("user_id",user.id).maybeSingle();
   if(current.error)return failure("The profile could not be loaded. Try again.");
@@ -186,17 +176,13 @@ export async function saveAvatarChoice(raw:unknown,revision:string):Promise<{ok:
   if(!profileRevisionMatches(submitted,current.data))return failure("Your profile changed elsewhere. Reload before choosing an avatar.");
   if(avatar){
     const [capability,privacy]=await Promise.all([supabase.rpc("profile_custom_avatar_capability"),currentPrivacyPublication(supabase)]);
-    if(capability.error||capability.data!==true)return failure("The illustrated avatar editor is unavailable.");
-    if("version" in avatar&&avatar.version===2){const expanded=await supabase.rpc("profile_custom_avatar_expanded_capability");if(expanded.error||expanded.data!==true)return failure("The expanded avatar editor is unavailable.");}
-    if(isCustomAvatar(avatar)&&hasAvatarSlots(avatar)){const slots=await supabase.rpc("profile_custom_avatar_slots_capability");if(slots.error||slots.data!==true)return failure("The accessory editor is unavailable.");}
-    if(isCustomAvatar(avatar)&&hasAvatarStudio(avatar)){const studio=await supabase.rpc("profile_custom_avatar_studio_capability");if(studio.error||studio.data!==true)return failure("The enhanced avatar editor is unavailable.");}
-    if(isCustomAvatar(avatar)&&hasAvatarRedesign(avatar)){const redesign=await supabase.rpc("profile_custom_avatar_redesign_capability");if(redesign.error||redesign.data!==true)return failure("The redesigned avatar editor is unavailable.");}
+    if(capability.error||capability.data!==true)return failure("Avatars cannot be changed right now.");
     if(!privacy)return failure("Review the current Privacy Policy before choosing an avatar.");
     const agreement=await supabase.from("legal_acceptances").select("slug").eq("user_id",user.id)
       .eq("slug","privacy").eq("version",privacy.version).maybeSingle();
     if(agreement.error||!agreement.data)return failure("Accept the current Privacy Policy before choosing an avatar.");
   }
-  // Both legacy flags become true only after an explicit choice. Existing
+  // Both flags become true only after an explicit choice. Existing
   // private photos are retained but never newly exposed by this operation.
   const fields={avatar_style:avatar,show_avatar_public:!!avatar,show_avatar_project:!!avatar};
   const table=supabase.from("public_profile_drafts");

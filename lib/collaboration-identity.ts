@@ -1,13 +1,9 @@
 import { type MentionTarget } from "./personal-review";
 import {parseAvatar,type Avatar} from "./avatar";
-import { avatarIcons } from "./avatar-options";
 export function collaborationName(value:unknown):string|null {
  if(typeof value!=="string")return null;
  const name=value.trim().replace(/\s+/gu," ");
  return name&&[...name].length<=80&&!/[\p{Cc}\p{Cf}]/u.test(name)?name:null;
-}
-export function registrationAvatar(value:unknown):string|null {
- return typeof value==="string"&&value!=="letter"&&(avatarIcons as readonly string[]).includes(value)?value:null;
 }
 export function memberNames(data:unknown):Map<string,string>{
  const names=new Map<string,string>();
