@@ -3,9 +3,10 @@ begin;
 insert into auth.users(id) values('33200000-0000-4000-8000-000000000001');
 select set_config('request.jwt.claim.sub','33200000-0000-4000-8000-000000000001',true);
 select set_config('drashx.avatar','{"face":"broad","skin":"warm","marks":"none","age":"0","blush":"3","noseSize":"3","hair":"tousled","hairColor":"brown","beard":"none","mustache":"none","sidelocks":"none","brows":"natural","browHeight":"3","eyes":"open","eyeSize":"3","mouth":"gentle","mouthSize":"3","glasses":"none","hat":"none","hatColor":"ink","outfit":"sweater","outfitColor":"blue","necklace":"none","ears":"none","extra":"none","background":"gray"}',true);
-do $$ declare good jsonb:=current_setting('drashx.avatar')::jsonb; bad jsonb;begin
- if not private.valid_avatar_look(good) then raise exception 'A complete avatar was rejected';end if;
- foreach bad in array array[good-'hat',good||'{"note":"hi"}',good||'{"hat":null}',good||'{"hat":"Two Words"}',good||'{"hat":"<svg>"}',good||'{"age":3}',good||jsonb_build_object('hat',repeat('a',25)),'[]','"x"','null','{}','{"background":"blue","foreground":"navy","icon":"book","letter":null}'] loop
+do $$ declare good jsonb:=current_setting('drashx.avatar')::jsonb; bad jsonb; added jsonb:='{"beardColor":"brown","lipColor":"natural","glassesColor":"ink","glassesSecond":"ink","hatSecond":"gray","outfitSecond":"white"}';begin
+ if not private.valid_avatar_look(good) then raise exception 'An avatar from before the second colors was rejected';end if;
+ if not private.valid_avatar_look(good||added) then raise exception 'A complete avatar was rejected';end if;
+ foreach bad in array array[good-'hat',good||added-'lipColor',good||added||'{"lipColor":"#fff"}',good||added||'{"hairSecond":"red"}',good||'{"note":"hi"}',good||'{"hat":null}',good||'{"hat":"Two Words"}',good||'{"hat":"<svg>"}',good||'{"age":3}',good||jsonb_build_object('hat',repeat('a',25)),'[]','"x"','null','{}','{"background":"blue","foreground":"navy","icon":"book","letter":null}'] loop
   if private.valid_avatar_look(bad) is not false then raise exception 'Bad avatar accepted: %',bad;end if;
  end loop;
 end $$;
