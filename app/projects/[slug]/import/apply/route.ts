@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { currentUser } from "@/lib/supabase/server";
 import { loadProjectMembership } from "@/lib/project-membership";
 import { PROJECT_IMPORT_MAX_COMMIT_ROWS } from "@/lib/project-import-csv";
+import { loadImportPro } from "@/lib/project-import-pro";
 import { authorizeProjectImport } from "@/lib/project-import-preview";
 import { buildImportReview,readLimitedCsv } from "@/lib/project-import-review-server";
 const reply=(body:unknown,status=200)=>Response.json(body,{status,headers:{"Cache-Control":"private, no-store"}});
@@ -21,6 +22,7 @@ export async function POST(request:Request,{params}:{params:Promise<{slug:string
  const fileHash=createHash("sha256").update(bytes).digest("hex");
  const received=await supabase.rpc("project_import_receipt",{p_project:project.id,p_request:requestId,p_hash:fileHash,p_kind:scope.kind,p_numbering:scope.numbering});
  if(!received.error&&received.data)return reply({receipt:received.data});
+ if(await loadImportPro(supabase,project.id)!==true)return reply({error:"Importing needs Pro."},403);
  const result=await buildImportReview(supabase,project,user.id,bytes,scope.kind,scope.numbering);
  if("error" in result)return reply(result,409);
  if(result.commitRows.length>PROJECT_IMPORT_MAX_COMMIT_ROWS)return reply({error:"Split the ready rows into files of at most 1,000 rows and review again."},400);

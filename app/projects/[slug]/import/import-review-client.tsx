@@ -3,6 +3,7 @@ import { useEffect,useRef,useState,type FormEvent } from "react";
 import { Check, ChevronLeft, ChevronRight, Download, FileText, Languages, Undo2, Upload } from "lucide-react";
 import Link from "next/link";
 import { SelectMenu } from "@/app/components/select-menu";
+import { ProOnly } from "@/app/components/pro-only";
 import { StatusNotice } from "@/app/components/status-notice";
 import { accountButtonClass,accountSecondaryButtonClass,accountControlClass } from "@/app/components/account-fields";
 import { PROJECT_IMPORT_MAX_BYTES,PROJECT_IMPORT_MAX_COMMIT_ROWS,type ProjectImportKind } from "@/lib/project-import-csv";
@@ -22,7 +23,7 @@ function validReview(data:unknown):data is ImportReview {
  &&[r.totalRows,r.ready,r.needsReview,r.invalid].every(n=>Number.isSafeInteger(n)&&n>=0&&n<=10_000)&&Array.isArray(r.rows)&&Array.isArray(r.errors)
  &&r.rows.length<=10_000&&r.errors.length<=10_000&&r.rows.every(row=>typeof row.body==="string"&&typeof row.canonical==="string"&&typeof row.source==="string"&&Object.hasOwn(IMPORT_STATUS_LABELS,row.status));
 }
-export function ImportReviewClient({slug,projectTitle,allowed,defaultNumbering,initialReceipt}:{slug:string;projectTitle:string;allowed:ProjectImportKind[];defaultNumbering:VerseNumbering;initialReceipt?:ImportReceipt|null}){
+export function ImportReviewClient({pro,slug,projectTitle,allowed,defaultNumbering,initialReceipt}:{pro:boolean|null;slug:string;projectTitle:string;allowed:ProjectImportKind[];defaultNumbering:VerseNumbering;initialReceipt?:ImportReceipt|null}){
  const [kind,setKind]=useState<ProjectImportKind>(allowed[0]),[numbering,setNumbering]=useState(defaultNumbering),[file,setFile]=useState<File|null>(null),[pending,setPending]=useState(false),[review,setReview]=useState<ImportReview|null>(null),[error,setError]=useState(""),[filter,setFilter]=useState<Filter>("all"),[page,setPage]=useState(0);
  const [receipt,setReceipt]=useState<ImportReceipt|null>(initialReceipt??null),[confirm,setConfirm]=useState(false),[committing,setCommitting]=useState(false),[undoing,setUndoing]=useState(false),[mutationError,setMutationError]=useState("");
  // A USFM or USX file becomes the same rows as the template, on this device, so every later step is shared.
@@ -97,7 +98,7 @@ export function ImportReviewClient({slug,projectTitle,allowed,defaultNumbering,i
  const displayed=[...errors.map(value=>({type:"error" as const,value})),...rows.map(value=>({type:"row" as const,value}))].slice(page*PAGE_SIZE,(page+1)*PAGE_SIZE);
  const count=errors.length+rows.length,pages=Math.max(1,Math.ceil(count/PAGE_SIZE)),byBook=new Map<string,number>();for(const row of review?.rows??[])byBook.set(row.book,(byBook.get(row.book)??0)+1);
  return <div className="grid min-w-0 gap-4">
-  <form onSubmit={submit} aria-busy={pending} className="grid min-w-0 gap-4 rounded-2xl bg-md-surface-container p-4">
+  {!pro?pro===null?<StatusNotice tone="error" retry>Your access to importing could not be checked.</StatusNotice>:<ProOnly>Pro lets you import commentary and translation from a spreadsheet, USFM or USX file.</ProOnly>:<form onSubmit={submit} aria-busy={pending} className="grid min-w-0 gap-4 rounded-2xl bg-md-surface-container p-4">
    <div><p className="text-xs text-fg-secondary">Target project</p><bdi className="text-lg font-medium wrap-anywhere">{projectTitle}</bdi></div>
    {allowed.length>1?<div role="group" aria-label="Import content type" className="flex flex-wrap gap-1 rounded-2xl bg-md-surface-high p-1">{allowed.map(value=><button key={value} type="button" disabled={busy} aria-pressed={kind===value} onClick={()=>change(()=>{setKind(value);setFile(null);setScripture(null);if(input.current)input.current.value="";})} className="flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full px-3 text-sm font-medium aria-pressed:bg-md-secondary-container aria-pressed:text-md-on-secondary-container focus-visible:outline-2 focus-visible:outline-focus-ring">{value==="commentary"?<FileText aria-hidden="true" className="size-4"/>:<Languages aria-hidden="true" className="size-4"/>}{value==="commentary"?"Commentary":"Translation"}</button>)}</div>:<p className="text-sm font-medium">{kind==="commentary"?"Commentary":"English translation"}</p>}
    <div className="flex flex-wrap items-center gap-2"><a href={`/templates/${kind}-v1.csv`} download className={accountSecondaryButtonClass}><Download aria-hidden="true" className="size-4"/>Download template</a><Link href="/help/import-guide" className="inline-flex min-h-11 items-center rounded-full px-3 text-sm font-medium text-md-primary focus-visible:outline-2 focus-visible:outline-focus-ring">Import guide</Link></div>
@@ -111,7 +112,7 @@ export function ImportReviewClient({slug,projectTitle,allowed,defaultNumbering,i
    <div className="flex flex-wrap gap-2"><button type="submit" disabled={!file||busy} className={`${accountButtonClass} disabled:opacity-50`}><Upload aria-hidden="true" className="size-4"/>{pending?"Reviewing file…":"Review file"}</button>{pending&&<button type="button" onClick={()=>change(()=>{})} className={accountSecondaryButtonClass}>Cancel</button>}</div>
    {pending&&<p role="status" className="text-sm text-fg-secondary">Checking the verse mapping and existing writing. Nothing is being imported.</p>}
    {error&&<StatusNotice tone="error">{error}</StatusNotice>}
-  </form>
+  </form>}
   {receipt&&<section aria-label="Import result" className="grid gap-2 rounded-2xl bg-md-surface-container p-4">
    <p role="status" className="font-medium">{receipt.undone?`Undid ${rowLabel(receipt.count)}.`:`Imported ${rowLabel(receipt.count)}.`}</p>
    {!receipt.undone&&receipt.undoAvailable&&<button type="button" disabled={busy} onClick={undo} className={accountSecondaryButtonClass+" w-fit"}><Undo2 aria-hidden="true" className="size-4"/>{undoing?"Undoing…":"Undo import"}</button>}

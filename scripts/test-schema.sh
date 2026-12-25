@@ -70,6 +70,7 @@ done
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/direct_messages.sql"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/message_report_admin.sql"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/work_import.sql"
+"${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/project_import_pro.sql"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/project_public_scope.sql"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/project_translation_families.sql"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/avatar_fit_variants.sql"
