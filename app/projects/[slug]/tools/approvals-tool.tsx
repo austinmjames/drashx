@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ChevronDown, CircleCheck, CircleDashed, Clock3, MessageSquareWarning, type LucideIcon } from "lucide-react";
 import { useId, useState, type ReactNode } from "react";
 import { actionButtonClass } from "@/app/components/action-button";
+import { ButtonProgress } from "@/app/components/button-progress";
 import { showActionToast } from "@/app/components/action-toast";
 import { infoPillClass } from "@/app/components/neutral-pill";
 import { Skeleton } from "@/app/components/skeleton";
@@ -26,13 +27,13 @@ const linkClass = "inline-flex min-h-11 items-center font-medium underline-offse
 
 /** One chapter or verse with its status and the steps this person may take. */
 function ReviewRow({ name, href, initial, can, names, move, onMoved, children }: { name: string; href: string; initial?: Review; can: ReviewCapability[]; names: Record<string, string>; move: (action: ReviewAction, revision: number) => Promise<{ review?: Review; error?: string }>; onMoved?: (review: Review) => void; children?: ReactNode }) {
-  const [review, setReview] = useState(initial), [pending, setPending] = useState(false), [error, setError] = useState("");
+  const [review, setReview] = useState(initial), [pending, setPending] = useState<ReviewAction | null>(null), [error, setError] = useState("");
   const state = review?.state ?? "draft", { label, Icon, tone } = states[state], who = review?.updatedBy && names[review.updatedBy];
   async function run(action: ReviewAction) {
     if (pending) return;
-    setPending(true); setError("");
+    setPending(action); setError("");
     const result = await move(action, review?.revision ?? 0).catch(() => ({ error: notSaved, review: undefined }));
-    setPending(false);
+    setPending(null);
     if (!result.review) { setError(result.error ?? notSaved); return; }
     setReview(result.review); onMoved?.(result.review);
     showActionToast(`${name} ${actions[action].done}.`);
@@ -43,7 +44,8 @@ function ReviewRow({ name, href, initial, can, names, move, onMoved, children }:
       <span className={infoPillClass}><Icon aria-hidden="true" className={`size-4 shrink-0 ${tone}`} />{label}</span>
       {who && <span className="min-w-0 text-xs text-fg-secondary wrap-anywhere"><bdi>{who}</bdi></span>}
       <span className="ms-auto flex flex-wrap justify-end gap-2">
-        {availableReviewActions(state, can).map(action => <button key={action} type="button" className={actionButtonClass(action === "approve" ? "tonal" : "quiet")} aria-label={`${actions[action].label}, ${name.toLowerCase()}`} disabled={pending} aria-busy={pending} onClick={() => void run(action)}>{actions[action].label}</button>)}
+        {availableReviewActions(state, can).map(action => <button key={action} type="button" className={actionButtonClass(action === "approve" ? "tonal" : "quiet")} aria-label={`${actions[action].label}, ${name.toLowerCase()}`} disabled={pending !== null} aria-busy={pending === action || undefined} onClick={() => void run(action)}><ButtonProgress pending={pending === action}>{actions[action].label}</ButtonProgress></button>)}
+        <span role="status" className="sr-only">{pending ? `Saving ${name.toLowerCase()}…` : ""}</span>
         {children}
       </span>
     </div>

@@ -1,4 +1,5 @@
 "use client";
+import { FormLock } from "@/app/components/form-lock";
 import { SearchField } from "@/app/components/search-field";
 import { IconAction } from "@/app/components/icon-action";
 import { inputClass as input, fieldClass } from "@/app/components/form-field";
@@ -105,7 +106,7 @@ export function DocumentList({ project, kind, initial }: { project: number; kind
   const languages = TERM_LANGUAGES.some(item => item.value === language) || !language ? TERM_LANGUAGES : [...TERM_LANGUAGES, { value: language, label: language }];
 
   const form = editing && <form className="grid min-w-0 gap-3 rounded-2xl bg-md-surface-container p-3 sm:p-4" aria-label={editing.index === null ? words.add : `Edit ${words.one}`} onSubmit={event => { event.preventDefault(); void submit(); }}>
-    {kind === "sources" ? <div className={fieldClass}><span>Type</span><SelectMenu fullWidth label="Source type" value={editing.values.kind as CitationKind} options={KINDS} onChange={value => set("kind", value)} /></div> :
+    <FormLock pending={pending}>{kind === "sources" ? <div className={fieldClass}><span>Type</span><SelectMenu fullWidth label="Source type" value={editing.values.kind as CitationKind} options={KINDS} onChange={value => set("kind", value)} /></div> :
       <div className="grid min-w-0 gap-3 sm:grid-cols-2">
         <div className={fieldClass}><span>Language</span><SelectMenu fullWidth label="Language of the term" value={language} options={languages} onChange={value => set(kind === "glossary" ? "locale" : "language", value)} /></div>
         {kind === "glossary" && <div className={fieldClass}><span>Capital letters</span><SelectMenu fullWidth label="Capital letters" value={editing.values.caseRule === "exact" ? "exact" : "ignore"} options={[{ value: "ignore", label: "Do not matter" }, { value: "exact", label: "Must match" }]} onChange={value => set("caseRule", value)} /></div>}
@@ -117,7 +118,7 @@ export function DocumentList({ project, kind, initial }: { project: number; kind
           <input className={input} dir={type ? "ltr" : "auto"} type={type ?? "text"} inputMode={numeric ? "numeric" : undefined} autoFocus={i === 0} required={required} maxLength={max} value={editing.values[key] ?? ""} aria-describedby={help && `help-${key}`} onChange={event => set(key, event.target.value)} />}
         {help && <span id={`help-${key}`} className="text-xs font-normal text-fg-secondary">{help}</span>}
       </label>)}
-    </div>
+    </div></FormLock>
     {error && <StatusNotice tone="error">{error}</StatusNotice>}
     <div className="flex flex-wrap justify-end gap-2">
       <button type="button" className={actionButtonClass("quiet")} disabled={pending} onClick={() => { setEditing(null); setError(""); }}>Cancel</button>

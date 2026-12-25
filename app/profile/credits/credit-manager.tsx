@@ -1,5 +1,6 @@
 "use client";
 
+import { FormLock } from "@/app/components/form-lock";
 import { AddAction } from "@/app/components/action-button";
 import { BookUser, Check, ChevronDown, LockKeyhole, Pencil, UsersRound } from "lucide-react";
 import {useId,useState} from "react";
@@ -27,11 +28,11 @@ function CreditEditor({state,card,count,close}:{state:State;card?:SavedBookCredi
  const [name,setName]=useState(card?.name??""),[role,setRole]=useState(card?.role??"Author"),[makeDefault,setDefault]=useState(false),[all,setAll]=useState(false),[consent,setConsent]=useState(false);
  return <form action={saveBookCredit} aria-label={card?"Edit saved credit":"Create a saved credit"} className="grid min-w-0 gap-2 border-t border-border-subtle pt-3">
   <Revision state={state}/><input type="hidden" name="operation" value={card?"edit":"create"}/>{card&&<input type="hidden" name="card" value={card.id}/>}
-  <label className="grid min-w-0 gap-1 text-sm font-medium">Credit name<input name="name" dir="auto" value={name} onChange={e=>setName(e.target.value)} maxLength={80} required className={accountControlClass} placeholder="Name, pen name or initials"/></label>
+  <FormLock><label className="grid min-w-0 gap-1 text-sm font-medium">Credit name<input name="name" dir="auto" value={name} onChange={e=>setName(e.target.value)} maxLength={80} required className={accountControlClass} placeholder="Name, pen name or initials"/></label>
   <CreditRoleField name="role" label="Credit role" value={role} onChange={setRole} suggestions={state.credits.map(c=>c.role)}/>
   <label className="flex min-h-11 items-center gap-2 text-sm"><input type="checkbox" name="make_default" value="1" checked={makeDefault} onChange={e=>setDefault(e.target.checked)} className="size-5 shrink-0"/> Make default <span className="text-xs text-fg-secondary">(future projects only)</span></label>
   <label className="flex min-h-11 items-center gap-2 text-sm"><input type="checkbox" name="apply_all" value="1" checked={all} onChange={e=>setAll(e.target.checked)} className="size-5 shrink-0"/> Apply to all current projects</label>
-  {all&&<ConfirmAll count={count}/>}
+  {all&&<ConfirmAll count={count}/>}</FormLock>
   {card&&<p className="text-xs text-fg-secondary">Projects keep the approved name and role until you update them.</p>}
   <label className="flex min-h-11 items-start gap-2 text-sm"><input type="checkbox" name="consent" value="1" checked={consent} onChange={e=>setConsent(e.target.checked)} required className="mt-1 size-5 shrink-0"/><span>I approve this name and role for book credits in projects where I assign it. This does not publish my profile.</span></label>
   <div className="flex justify-end gap-2"><button type="button" className={quiet} onClick={close}>Cancel</button><PendingSubmitButton disabled={!consent||!name.trim()} className={accountSecondaryButtonClass} pendingLabel="Saving…"><Check className="size-4" aria-hidden="true"/>{card?"Save credit":"Create credit"}</PendingSubmitButton></div>

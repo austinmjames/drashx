@@ -1,3 +1,4 @@
+import { FormLock } from "@/app/components/form-lock";
 import { ImportMyWorkLink } from "../import/import-link";
 import { PageHeader } from "@/app/components/page-header";
 import { PendingSubmitButton } from "@/app/components/pending-submit-button";
@@ -67,14 +68,14 @@ async function NewProject({
             <input type="hidden" name="chapter" value={from.chapter} />
             {from.verse && <input type="hidden" name="v" value={from.verse} />}
           </>}
-          <label className="grid gap-1 text-sm font-medium">
+          <FormLock><label className="grid gap-1 text-sm font-medium">
             Project name
             <input name="title" required className={accountControlClass} />
           </label>
           <label className="grid gap-1 text-sm font-medium">
             Description (optional)
             <textarea name="description" rows={3} className={`${accountControlClass} py-2`} />
-          </label>
+          </label></FormLock>
           <PendingSubmitButton disabled={sectionRequested&&!eligible} className={`${accountButtonClass} w-fit`} pendingLabel="Creating project…"><FolderPlus aria-hidden="true" className="size-4" /> Create project</PendingSubmitButton>
         </form>
     </main>
