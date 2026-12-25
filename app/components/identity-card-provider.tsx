@@ -40,7 +40,9 @@ export function IdentityCardProvider({enabled,children}:{enabled:boolean;childre
  }
  async function change(kind:"follow"|"block",value:boolean){
   const request=generation.current;setPending(true);setError("");
-  try{const next=await changeIdentityCard(handle,kind,value);if(request===generation.current){if(next){setCard(await readIdentityCard(handle)??next);setMore(false);}else setError("Could not update this profile. Try again.");}}
+  // Both answers may come after the card was closed or opened for someone else, and then change nothing.
+  // The change itself is done even if reading the card again fails.
+  try{const next=await changeIdentityCard(handle,kind,value),current=next?await readIdentityCard(handle).catch(()=>null)??next:null;if(request===generation.current){if(current){setCard(current);setMore(false);}else setError("Could not update this profile. Try again.");}}
   catch{if(request===generation.current)setError("Could not update this profile. Try again.");}
   finally{if(request===generation.current)setPending(false);}
  }

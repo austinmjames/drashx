@@ -16,7 +16,7 @@ const root = resolve(import.meta.dirname, "../.."), out = mkdtempSync(join(tmpdi
 // The two server actions answer from the page, which plays the database.
 const actions = { name: "actions", setup(b) {
   b.onLoad({ filter: /app\/actions\/identity-card\.ts$/ }, () => ({ loader: "js", contents: `
-    export async function readIdentityCard(){return {...window.card}}
+    export async function readIdentityCard(){const card={...window.card};await window.wait;if(window.broken)throw Error("Synthetic failure");return card}
     export async function changeIdentityCard(handle,kind,value){window.changes.push([kind,value]);
       if(kind==="follow")window.card={...window.card,following:value};
       else window.card={...window.card,blockedByMe:value,following:false,canFollow:!value,profileAccessible:!value,messageHref:value?null:window.message};
@@ -69,6 +69,18 @@ try {
         await dialog.getByRole("button", { name: "More profile actions" }).click(); await dialog.getByRole("button", { name: "Unblock", exact: true }).click();
         await dialog.getByRole("link", { name: "Message", exact: true }).waitFor(); assert.deepEqual(await page.evaluate(() => window.changes), [["block", true], ["block", false]]);
         await page.keyboard.press("Escape"); await dialog.waitFor({ state: "hidden" }); assert(await page.evaluate(() => document.activeElement?.getAttribute("aria-label")?.startsWith("Open profile card")));
+      }
+      if (state === "eligible") {
+        // Blocked, but the card cannot be read again: the block still shows, with no error.
+        await page.evaluate(() => { window.broken = true; }); const block = dialog.getByRole("button", { name: "Block", exact: true });
+        await block.click(); await page.getByRole("button", { name: "Block account", exact: true }).click(); await dialog.getByText("Blocked", { exact: true }).waitFor(); assert.equal(await dialog.getByRole("alert").count(), 0);
+        // An answer for a card that was closed meanwhile is dropped, and the next card is not replaced by it.
+        await page.evaluate(() => { window.broken = false; window.wait = new Promise(done => { window.release = done; }); });
+        await dialog.getByRole("button", { name: "More profile actions" }).click(); await dialog.getByRole("button", { name: "Unblock", exact: true }).click();
+        await page.waitForFunction(() => window.changes.length === 2); await page.keyboard.press("Escape"); await dialog.waitFor({ state: "hidden" });
+        await page.evaluate(() => { window.card = { ...window.card, name: "Next person" }; const { release } = window; window.wait = null; window.early = release; });
+        await page.getByRole("button", { name: /^Open profile card/ }).click(); await dialog.getByText("Next person", { exact: true }).waitFor();
+        await page.evaluate(() => window.early()); await page.waitForTimeout(150); assert(await dialog.getByText("Next person", { exact: true }).isVisible(), `${at}: an old answer replaced the open card`);
       }
       assert.deepEqual(errors, [], at); await page.close();
     }
