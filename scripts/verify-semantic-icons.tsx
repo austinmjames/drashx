@@ -12,7 +12,7 @@ assert.equal(semanticIcons.review,MessageSquareCheck);
 assert.notEqual(semanticIcons.notifications,semanticIcons.review);
 assert.equal(projectDestinationIcons.articles,semanticIcons.articles);
 assert.equal(projectDestinationIcons.research,semanticIcons.library);
-for(const path of ["app/components/mobile-workspace-navigation.tsx","app/projects/[slug]/project-navigation.tsx","app/components/global-navigation-client.tsx","app/library/library-tabs.tsx","app/components/reference-search.tsx","app/projects/[slug]/commentary/[book]/[chapter]/studio-shell.tsx"]){
+for(const path of ["app/components/mobile-workspace-navigation.tsx","app/projects/[slug]/project-navigation.tsx","app/components/global-navigation-client.tsx","app/library/page.tsx","app/components/reference-search.tsx","app/projects/[slug]/commentary/[book]/[chapter]/studio-shell.tsx"]){
   const source=readFileSync(path,"utf8");assert(source.includes("semantic-icons"),path);
 }
 // One glyph per meaning: each retired twin names the icon to use instead.

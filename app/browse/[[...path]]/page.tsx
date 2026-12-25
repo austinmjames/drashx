@@ -1,6 +1,5 @@
 import { PageHeader } from "@/app/components/page-header";
 import { actionButtonClass } from "@/app/components/action-button";
-import { LibraryTabs } from "@/app/library/library-tabs";
 import { expansionBrowseReligions, expansionReligionForCollection } from "@/lib/browse-expansion-religions";
 import { PageBackLink, pageTitleRowClass } from "@/app/components/page-back-link";
 import type { Metadata } from "next";
@@ -93,10 +92,9 @@ export default async function BrowsePage({ params, searchParams }: Params) {
         </ol>
       </nav>}
       <header className="grid gap-3">
-        <PageHeader title={target.kind==="index"?"Library":titleFor(target)}
-          back={target.kind!=="book"&&target.kind!=="index"&&parent?{href:parent.path,label:`Back to ${parent.name}`}:undefined}
+        <PageHeader title={titleFor(target)}
+          back={target.kind==="index"?{href:"/library",label:"Back to Library"}:target.kind!=="book"&&parent?{href:parent.path,label:`Back to ${parent.name}`}:undefined}
           actions={target.kind==="index"&&<Link href={SECTION_INDEX} aria-label="Works by section" title="Works by section" className={actionButtonClass("quiet",true)}><Layers aria-hidden="true" className="size-5"/></Link>}/>
-        {target.kind==="index"&&<LibraryTabs current="books"/>}
         {seo?.intro && <p className="max-w-prose text-sm leading-6 text-fg-secondary">{seo.intro}</p>}
         {seo && <p className="text-sm text-fg-secondary">{seo.original==="English"?"English":seo.original+" and English"} · {seo.translation}</p>}
       </header>
