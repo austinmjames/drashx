@@ -1,4 +1,5 @@
 import { renderedWords } from "./rendered-words";
+import { compactLexiconGloss } from "./short-lexicon-gloss";
 import type { LexiconToken } from "./lexicon-types";
 
 export type InterlinearWord={position:number;surface:string;gloss:string|null};
@@ -15,11 +16,12 @@ export function alignInterlinear(original:string,tokens:unknown):InterlinearWord
   positions.set(token.position,token);
  }
  return words.map((surface,position)=>{
-  const raw=positions.get(position)?.gloss;
-  const gloss=typeof raw==="string"?raw.replace(/\s+/gu," ").trim():"";
-  if(!gloss)return {position,surface,gloss:null};
-  const parts=Array.from(new Intl.Segmenter(undefined,{granularity:"grapheme"}).segment(gloss),item=>item.segment);
-  return {position,surface,gloss:parts.length>54?parts.slice(0,53).join("")+"…":gloss};
+  const token=positions.get(position);
+  // An explicit null means a source has no suitable concise sense.
+  // Older payloads may already carry a brief dictionary sense.
+  const label=token?.interlinearGloss;
+  const gloss=label===undefined ? compactLexiconGloss(token?.gloss) : typeof label==="string"&&label.trim()&&[...label].length<=160 ? label : null;
+  return {position,surface,gloss};
  });
 }
 
