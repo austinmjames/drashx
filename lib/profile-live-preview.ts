@@ -1,7 +1,7 @@
 import {sectionVisibilityFromForm} from "./profile-section-visibility";
 import {parseAvatar} from "./avatar";
 import { profileTradition } from "./profile-options";
-import { interestKeys, profilePreview, type ProfileDraft } from "./public-profile";
+import { interestKeys, type ProfileDraft } from "./public-profile";
 
 export type PreviewProject = {id:number;title:string};
 /** Client-only projection of the editor's current form. Mirrors the same
@@ -27,4 +27,3 @@ export function liveProfileDraft(form:FormData,saved:ProfileDraft,projects:reado
     image_data:form.has("remove_image")?null:saved.image_data,
   };
 }
-export const liveProfilePreview=(form:FormData,saved:ProfileDraft,projects:readonly PreviewProject[])=>profilePreview(liveProfileDraft(form,saved,projects));

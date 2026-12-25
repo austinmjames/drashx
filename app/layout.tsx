@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Arimo, Geist, Geist_Mono, Roboto } from "next/font/google";
+import { Geist_Mono, Roboto } from "next/font/google";
 import { Suspense } from "react";
 import { AnalyticsConsent } from "./components/analytics-preferences";
 import { verifiedAnalyticsControls } from "@/lib/analytics-controls";
@@ -30,13 +30,11 @@ const roboto = Roboto({
   display: "swap",
 });
 
-// The current homepage keeps its existing typography until its final redesign.
-const arimo = Arimo({ variable: "--font-arimo", subsets: ["latin"], weight: "600", display: "swap", preload: false });
-const geist = Geist({ variable: "--font-geist", subsets: ["latin"], display: "swap", preload: false });
-
+// Only the interface font is needed on every page. The browser fetches the others where their text appears.
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+  preload: false,
 });
 
 export const viewport: Viewport = { viewportFit: "cover" };
@@ -61,7 +59,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${roboto.variable} ${arimo.variable} ${geist.variable} ${geistMono.variable} ${hebrewFont.variable} ${greekFont.variable} dx-scroll h-full antialiased`}
+      className={`${roboto.variable} ${geistMono.variable} ${hebrewFont.variable} ${greekFont.variable} dx-scroll h-full antialiased`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: readerPrefsInitScript() }} />

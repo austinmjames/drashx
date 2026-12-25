@@ -316,12 +316,6 @@ export const EXPANSION_COLLECTIONS: readonly ScriptureCollection[] = [
 
 export const EXPANSION_BOOKS: readonly CollectionBook[] = EXPANSION_COLLECTIONS.flatMap((collection) => [...collection.books]);
 
-export const EXPANSION_COLLECTION_IDS = EXPANSION_COLLECTIONS.map((collection) => collection.id);
-
-export function isScriptureWork(value: unknown): value is ScriptureWork {
-  return typeof value === "string" && (SCRIPTURE_WORKS as readonly string[]).includes(value);
-}
-
 export function isScriptureLicense(value: unknown): value is ScriptureLicense {
   return typeof value === "string" && (SCRIPTURE_LICENSES as readonly string[]).includes(value);
 }

@@ -47,6 +47,7 @@ export function SiteFooter({ metrics = false }: { metrics?: boolean } = {}) {
             <Link
               key={link.href}
               href={link.href}
+              prefetch={false}
               className="inline-flex min-h-11 min-w-0 items-center gap-2 rounded-full px-2 text-sm underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring md:px-3"
             >
               <link.icon aria-hidden="true" className="size-4 shrink-0" />

@@ -1,7 +1,5 @@
 import { canonicalVerseAddresses, type VerseAddress, type VerseNumbering } from "./verse-numbering";
 
-/** V1 is a read-only validation contract. No project writes occur here. */
-export const PROJECT_IMPORT_VERSION = 1;
 export const PROJECT_IMPORT_MAX_BYTES = 2 * 1024 * 1024;
 export const PROJECT_IMPORT_MAX_ROWS = 10_000;
 export const PROJECT_IMPORT_MAX_COMMIT_ROWS = 1_000;

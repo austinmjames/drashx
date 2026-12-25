@@ -1,4 +1,4 @@
-import { SCRIPTURE_WORKS, type ScriptureWork } from "@/data/scripture-collections";
+import { SCRIPTURE_WORKS } from "@/data/scripture-collections";
 
 /** Public Scripture full-text search filters and limits shared by client and server. */
 export const scripturePageSize = 20;
@@ -42,10 +42,3 @@ export function parseScriptureSearchFilter(value: unknown): ScriptureSearchFilte
   return {corpus:corpus as ScriptureCorpus,book,page:page as number};
 }
 
-export function scriptureCorpusMatches(work: string, corpus: ScriptureCorpus): boolean {
-  return corpus === "all" || work === corpus;
-}
-
-export function isScriptureWorkFilter(value: string): value is ScriptureWork {
-  return (SCRIPTURE_WORKS as readonly string[]).includes(value);
-}

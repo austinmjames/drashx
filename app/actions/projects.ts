@@ -62,56 +62,6 @@ export async function createProject(formData: FormData) {
   redirect(section?sectionProjectCreationHref(section.work,section.segments,"save"):projectCreationHref({ ...from, error: "save", flash: true }));
 }
 
-export async function renameProject(formData: FormData) {
-  const { supabase, userId } = await requireEditorClient();
-  const slug = formData.get("slug");
-  const rawTitle = formData.get("title");
-  if (typeof slug !== "string" || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) redirect("/projects");
-
-  const path = `/projects/${slug}`;
-  const title = typeof rawTitle === "string" ? rawTitle.trim() : "";
-  if (!title) redirect(`${path}?error=invalid`);
-
-  const { data: project } = await supabase.from("projects").select("id").eq("slug", slug).maybeSingle();
-  if (!project) redirect("/projects?error=missing");
-
-  const { membership } = await loadProjectMembership(supabase, project.id, userId);
-  if (!projectAccessFor(membership).canEditProject) redirect(`${path}?error=forbidden&saveFailed=1`);
-
-  const { data: updated, error } = await supabase.from("projects").update({ title })
-    .eq("id", project.id).select("id").maybeSingle();
-  if (error?.code === "42501" || (!error && !updated)) redirect(`${path}?error=forbidden&saveFailed=1`);
-  if (error) redirect(`${path}?error=save&saveFailed=1`);
-
-  revalidatePath("/projects");
-  revalidatePath(path);
-  redirect(`${path}?renamed=1`);
-}
-
-export async function updateProjectDescription(formData: FormData) {
-  const { supabase } = await requireEditorClient();
-  const slug = String(formData.get("slug") ?? "");
-  const description = String(formData.get("description") ?? "").trim();
-
-  const { data: project } = await supabase
-    .from("projects")
-    .select("id")
-    .eq("slug", slug)
-    .maybeSingle();
-  if (!project) redirect("/projects?error=missing");
-
-  const { data: updated, error } = await supabase
-    .from("projects")
-    .update({ description })
-    .eq("id", project.id)
-    .select("id");
-  if (error?.code === "42501" || (!error && !updated?.length)) redirect(`/projects/${slug}?error=forbidden&saveFailed=1`);
-  if (error) redirect(`/projects/${slug}?error=description&saveFailed=1`);
-
-  revalidatePath(`/projects/${slug}`);
-  redirect(`/projects/${slug}?descriptionSaved=1`);
-}
-
 async function requireAccessOwner(formData: FormData) {
   const { supabase, userId } = await requireEditorClient();
   const slug = formData.get("slug");

@@ -144,7 +144,6 @@
   --color-md-primary-hover: color-mix(in srgb, var(--md-sys-color-on-primary) 10%, var(--md-sys-color-primary));
   --color-md-tonal-hover: color-mix(in srgb, var(--md-sys-color-on-secondary-container) 8%, var(--md-sys-color-secondary-container));
   --color-canvas: var(--bg-canvas);
-  --color-rail: var(--bg-rail);
   --color-surface: var(--bg-surface);
   --color-surface-elevated: var(--bg-surface-elevated);
   --color-inverted: var(--bg-inverted);
@@ -160,7 +159,6 @@
   --color-border-strong: var(--border-strong);
   --color-border-control: var(--border-control);
   --color-highlight-selection: var(--highlight-selection);
-  --color-highlight-active-verse: var(--highlight-active-verse);
   --color-focus-ring: var(--focus-ring);
   --color-status-confirm: var(--status-confirm);
   --color-status-warning: var(--status-warning);
@@ -463,10 +461,6 @@ body:has(:is(.dx-project-layout:not([hidden], [hidden] *, [style*="display: none
   display: none;
 }
 
-body:not(:has(:is(header[data-workspace-route="true"],.dx-project-layout:not([hidden], [hidden] *, [style*="display: none"], [style*="display:none"]),[data-global-navigation]))) [data-project-books-trigger] {
-  display: none;
-}
-
 /* Reserve the Material navigation bar without reducing the scrollable content. */
 @media (width < 768px) {
   .dx-mobile-nav-layout {
@@ -475,10 +469,6 @@ body:not(:has(:is(header[data-workspace-route="true"],.dx-project-layout:not([hi
 
   .dx-mobile-nav-layout:has(:is(.dx-project-layout:not([hidden], [hidden] *, [style*="display: none"], [style*="display:none"]),[data-global-navigation])) {
     padding-bottom: env(safe-area-inset-bottom);
-  }
-
-  .dx-mobile-nav-layout:has(:is(input:not([type=checkbox], [type=radio], [type=range], [type=button], [type=submit]), textarea, [contenteditable="true"]):focus) .dx-mobile-navigation {
-    visibility: hidden;
   }
 }
 
@@ -501,10 +491,6 @@ body:not(:has(:is(header[data-workspace-route="true"],.dx-project-layout:not([hi
 }
 
 /* Use the existing semantic color pairing for the marketing frame as well. */
-.dx-home-frame {
-  background: var(--md-sys-color-primary-container);
-}
-
 .studio-commentary-surface:has([data-studio-expanded-editor]:not([hidden], [hidden] *)) {
   overflow: hidden;
 }
