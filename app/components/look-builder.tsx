@@ -1,6 +1,6 @@
 "use client";
 
-import { RotateCcw, Shuffle, Undo2 } from "lucide-react";
+import { Ban, RotateCcw, Shuffle, Undo2 } from "lucide-react";
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { useActionConfirmation } from "./action-confirmation";
 import { Carousel } from "./carousel";
@@ -10,7 +10,7 @@ import { segmentClass, segmentTrackClass } from "./segment-class";
 import { StatusNotice } from "./status-notice";
 import { Switch } from "./switch";
 
-/** One question in the builder. Tiles draw each answer, swatches show only its color, a slider steps through them in order,
+/** One question in the builder. Tiles draw each answer ("none" is a plain crossed circle), swatches show only its color in one row, a slider steps through them in order,
  * and a toggle switches between the first and the second. */
 export type LookField<T> = { key: string & keyof T; label: string; options: readonly string[]; swatch?: (value: string) => string; slider?: boolean; toggle?: boolean; name?: (value: string) => string; extra?: ReactNode };
 export type LookGroup<T> = { key: string; label: string; fields: LookField<T>[] };
@@ -56,7 +56,14 @@ export function LookBuilder<T extends Record<string, unknown>>({ title, note, in
     heading.current?.focus({ preventScroll: true });
     return () => { if (element?.open) element.close(); };
   }, []);
-  useEffect(() => { panel.current?.scrollTo({ top: 0 }); }, [tab]);
+  useEffect(() => {
+    panel.current?.scrollTo({ top: 0 });
+    // The chosen color starts in view.
+    for (const chosen of panel.current?.querySelectorAll<HTMLElement>("[data-swatch]:has(:checked)") ?? []) {
+      const row = chosen.parentElement!, at = chosen.getBoundingClientRect(), box = row.getBoundingClientRect();
+      row.scrollBy({ left: at.left + at.width / 2 - box.left - box.width / 2 });
+    }
+  }, [tab]);
 
   async function close(trigger?: HTMLElement | null) {
     if (saving) return;
@@ -93,17 +100,20 @@ export function LookBuilder<T extends Record<string, unknown>>({ title, note, in
             className="h-11 min-w-0 flex-1 cursor-pointer accent-fg-primary focus-visible:outline-2 focus-visible:outline-focus-ring" />
         </div> : <fieldset key={field.label} disabled={saving} className="min-w-0">
           <legend className={group.fields.filter(other => !other.toggle).length > 1 ? "mb-1 text-xs text-fg-secondary" : "sr-only"}>{field.label}</legend>
-          <div className={field.swatch ? "flex flex-wrap" : "grid grid-cols-[repeat(auto-fill,minmax(4rem,1fr))] gap-1"}>
-            {field.options.map(value => {
+          {(() => {
+            const answers = field.options.map(value => {
               const name = field.name?.(value) ?? lookName(value), chosen = !now.plain && now.value[field.key] === value;
-              return <label key={value} title={name} className="relative grid cursor-pointer place-items-center">
+              return <label key={value} title={name} data-swatch={field.swatch ? "" : undefined} className={`relative grid cursor-pointer place-items-center ${field.swatch ? "shrink-0" : ""}`}>
                 <input type="radio" name={`${id}-${field.key}`} aria-label={name} checked={chosen} onChange={() => set({ [field.key]: value } as Partial<T>)} className="peer absolute inset-0 size-full cursor-pointer opacity-0" />
                 {field.swatch
-                  ? <span className="pointer-events-none grid size-11 place-items-center rounded-full border-2 border-transparent peer-checked:border-fg-primary peer-focus-visible:outline-2 peer-focus-visible:outline-focus-ring"><span className="size-8 rounded-full border border-border-control forced-color-adjust-none" style={{ background: field.swatch(value) }} /></span>
-                  : <span className="pointer-events-none grid w-full place-items-center rounded-2xl border-2 border-transparent py-1.5 peer-checked:border-fg-primary peer-checked:bg-fg-primary/5 peer-focus-visible:outline-2 peer-focus-visible:outline-focus-ring">{draw(merge(now.value, { [field.key]: value } as Partial<T>), "size-14", field.key)}</span>}
+                  ? <span className="pointer-events-none grid size-11 place-items-center rounded-full border-2 border-transparent peer-checked:border-fg-primary peer-focus-visible:outline-2 peer-focus-visible:-outline-offset-2 peer-focus-visible:outline-focus-ring"><span className="size-8 rounded-full border border-border-control forced-color-adjust-none" style={{ background: field.swatch(value) }} /></span>
+                  : <span className="pointer-events-none grid w-full place-items-center rounded-2xl border-2 border-transparent py-1.5 peer-checked:border-fg-primary peer-checked:bg-fg-primary/5 peer-focus-visible:outline-2 peer-focus-visible:outline-focus-ring">
+                    {value === "none" ? <span className="grid size-14 place-items-center text-fg-secondary"><Ban aria-hidden="true" className="size-8" strokeWidth={1.5} /></span> : draw(merge(now.value, { [field.key]: value } as Partial<T>), "size-14", field.key)}
+                  </span>}
               </label>;
-            })}
-          </div>
+            });
+            return field.swatch ? <Carousel label={`${field.label.toLowerCase()} choices`}>{answers}</Carousel> : <div className="grid grid-cols-[repeat(auto-fill,minmax(4rem,1fr))] gap-1">{answers}</div>;
+          })()}
           {field.extra}
         </fieldset>)}
       </div>
