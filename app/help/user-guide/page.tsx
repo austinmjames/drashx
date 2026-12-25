@@ -100,8 +100,8 @@ const sections = [
     title: "Manage your account and profile",
     icon: UserRound,
     steps: [
-      "Open Settings from the bottom of the desktop sidebar. On a phone, tap Profile in the bottom navigation, then Settings or Account. Choose Account to see your sign-in email and edit your full name. Choose Security to change your password; you’ll need your current password.",
-      "Open Profile from the desktop sidebar. On a phone, tap Profile, then View profile. Edit your avatar, name, status and bio, and review privacy settings before making a profile public. Your account name and sign-in details are private. The username is distinct from the name shown to collaborators. Open Manage credits to create publication credits and choose which credit to use on projects where that option is available.",
+      "Open Settings from the bottom of the desktop sidebar. On a phone, tap Profile in the bottom navigation, then Settings or Account. Choose Account to see your sign-in email. Choose Security to change your password; you’ll need your current password.",
+      "Open Profile from the desktop sidebar. On a phone, tap Profile, then View profile. Edit your avatar, name, status and bio, and review privacy settings before making a profile public. Your Name is the same on your profile, in projects and beside your comments. Your username is your profile’s address. Sign-in details stay private. Open Manage credits to create publication credits and choose which credit to use on projects where that option is available.",
     ],
   },
   {

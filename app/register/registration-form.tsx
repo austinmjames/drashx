@@ -19,8 +19,8 @@ const messages = {
   invalid: "Enter a valid email and a password of at least 6 characters.",
   terms: "Tick the box to agree to the Terms and Privacy Policy.",
   "policy-changed": "Refresh this page and review the updated policy before creating your account.",
-  name: "Enter your full name.",
-  "display-name":"Enter a display name of 1–80 characters.",
+  name: "Enter a name of 1–80 characters.",
+  "display-name":"Enter a name of 1–80 characters.",
   avatar:"Choose an available avatar.",
   long: "Use a full name of 80 characters or fewer.",
   unavailable: "We couldn’t complete signup. Try again in a moment.",
@@ -88,11 +88,7 @@ export function RegistrationForm({ next, configured, initial, revision, referral
     </div>
     <FormLock pending={pending || navigating}>
     <div className="flex flex-col gap-1 text-sm">
-      <label htmlFor="registration-account-name" className="font-medium">Private account name</label>
-      <input id="registration-account-name" name="full_name" autoComplete="name" required maxLength={80} className={accountControlClass}/>
-    </div>
-    <div className="flex flex-col gap-1 text-sm">
-      <label htmlFor="registration-collaboration-name" className="font-medium">Collaboration display name</label>
+      <label htmlFor="registration-collaboration-name" className="font-medium">Name</label>
       <input id="registration-collaboration-name" name="collaboration_name" autoComplete="nickname" required maxLength={80} className={accountControlClass} aria-describedby="registration-display-help"/>
       <span id="registration-display-help" className="text-xs text-fg-secondary">Shown to people in your projects.</span>
     </div>

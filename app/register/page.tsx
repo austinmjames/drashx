@@ -31,19 +31,16 @@ export default async function RegisterPage({
 
   return (
     <main className={pageFrame("narrow")}>
-      <PageHeader title="Register" />
+      <div>
+        <PageHeader title="Register" />
+        <Link href={`/login?next=${encodeURIComponent(next)}`} className="inline-flex min-h-11 items-center gap-2 text-sm underline underline-offset-4">
+          <LogIn aria-hidden="true" className="size-4" /> Already registered? Log in
+        </Link>
+      </div>
       {!configured ? <NotConfigured /> : null}
       <SocialAuthOptions providers={documents&&identityReady?providers:[]} source="register" next={next} referralEnabled={referrals?.data===true&&!referrals.error} initialReferral={referrals?.data===true&&!referrals.error&&!!referralCode(params.referral)} error={params.social}/>
       {documents&&identityReady ? <RegistrationForm next={next} configured={configured} revision={legalAgreementRevision(documents)} initial={signupResultFromQuery(params.error)} referralEnabled={referrals?.data===true&&!referrals.error} initialReferral={referralCode(params.referral)} avatarEnabled={signupAvatar?.data===true&&!signupAvatar.error}/>
         : <StatusNotice tone="error" retry>Registration is temporarily unavailable.</StatusNotice>}
-      <p className="text-sm">
-        <Link
-          href={`/login?next=${encodeURIComponent(next)}`}
-          className="inline-flex min-h-11 items-center gap-2 underline underline-offset-4"
-        >
-          <LogIn aria-hidden="true" className="size-4" /> Already registered? Log in
-        </Link>
-      </p>
     </main>
   );
 }

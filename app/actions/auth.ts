@@ -6,7 +6,7 @@ import { destinationAfterSignIn, recordCurrentLegalAcceptance } from "@/lib/lega
 import { agreedToLegal, legalAgreementIsCurrent, legalAcceptanceMetadata, pathAfterAcceptance } from "@/lib/legal";
 import { currentAgreementDocuments } from "@/lib/privacy-publication";
 import { requestOrigin } from "@/lib/origin";
-import { normalizeFullName, profileSignupData } from "@/lib/profile";
+import { profileSignupData } from "@/lib/profile";
 import { collaborationName } from "@/lib/collaboration-identity";
 import { parseAvatar, type Avatar } from "@/lib/avatar";
 import { loginFailure } from "@/lib/login-feedback";
@@ -37,10 +37,6 @@ export async function registerAttempt(formData: FormData): Promise<SignupResult 
   const documents = await currentAgreementDocuments(supabase);
   if (!documents) return { kind: "unavailable" };
   if (!legalAgreementIsCurrent(formData, documents)) return { kind: "policy-changed" };
-  const name = normalizeFullName(formData.get("full_name"));
-  if ("error" in name) {
-    return { kind: name.error === "long" ? "long" : "name" };
-  }
 
   const identity=await supabase.rpc("collaboration_identity_available");
   if(identity.error||identity.data!==true)return {kind:"unavailable"};
@@ -67,7 +63,7 @@ export async function registerAttempt(formData: FormData): Promise<SignupResult 
       emailRedirectTo: `${origin}/auth/confirm?next=${encodeURIComponent(next)}`,
       data: {
         legal_acceptance: accepted,
-        ...profileSignupData(name.name),
+        ...profileSignupData,
         collaboration_name:displayName,
         ...(avatar?{drashx_registration_look:avatar}:{}),
         ...(signupReferral?{drashx_signup_referral_code:signupReferral}:{}),
