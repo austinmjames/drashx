@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import {readFileSync} from "node:fs";
+import {readFileSync,readdirSync} from "node:fs";
 import {dialogSurfaceClass} from "../app/components/dialog-surface";
 import {actionButtonClass} from "../app/components/action-button";
 
@@ -20,6 +20,12 @@ for(const file of [
 }
 for(const file of ["app/components/citation-picker.tsx","app/components/outline-editor.tsx"]){
   assert(read(file).includes("actionButtonClass("),`${file} uses the common action buttons`);
+}
+// A dialog left to the browser starts on its first button, usually Close, and rings it. Each one says where it starts.
+for(const file of readdirSync(new URL("../app",import.meta.url),{recursive:true,encoding:"utf8"}).filter(name=>name.endsWith(".tsx"))){
+  const source=read("app/"+file);
+  if(source.includes("showModal()"))assert(/\.focus\(|commands\.focus|autoFocus|ReaderBrowser/.test(source),`${file} chooses where its dialog starts`);
+  for(const button of source.match(/<button[^\n]*aria-label="Close[^\n]*/g)??[])assert(!/^[^>]*(?:=>[^>]*)*autoFocus/.test(button),`${file} does not start on Close`);
 }
 const footer=read("app/components/site-footer.tsx");
 assert(!footer.includes("text-black hover:bg-md-surface-high dark:text-white"));

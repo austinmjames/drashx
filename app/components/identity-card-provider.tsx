@@ -24,7 +24,7 @@ export function IdentityMentionText({body,candidates,stored=[]}:{body:string;can
  return <>{identityMentionSegments(body,candidates,stored).map((segment,index)=>segment.handle?<IdentityCardTrigger inline key={index} username={segment.handle}>{segment.text}</IdentityCardTrigger>:segment.text)}</>;
 }
 export function IdentityCardProvider({enabled,children}:{enabled:boolean;children:ReactNode}) {
- const dialog=useRef<HTMLDialogElement>(null),anchor=useRef<HTMLElement|null>(null),generation=useRef(0);
+ const dialog=useRef<HTMLDialogElement>(null),title=useRef<HTMLSpanElement>(null),anchor=useRef<HTMLElement|null>(null),generation=useRef(0);
  const [card,setCard]=useState<IdentityCard|null>(null),[handle,setHandle]=useState(""),[pending,setPending]=useState(false),[error,setError]=useState(""),[more,setMore]=useState(false);
  const {confirm,confirmationDialog}=useActionConfirmation();
  function close(){
@@ -33,7 +33,7 @@ export function IdentityCardProvider({enabled,children}:{enabled:boolean;childre
  async function open(username:string,trigger:HTMLElement){
   const request=++generation.current;anchor.current=trigger;setHandle(username);setCard(null);setError("");setMore(false);setPending(true);
   const box=trigger.getBoundingClientRect(),panel=dialog.current;
-  if(panel){panel.style.setProperty("--identity-x",`${Math.max(12,Math.min(box.left,window.innerWidth-342))}px`);panel.style.setProperty("--identity-y",`${Math.max(12,Math.min(box.bottom+4,window.innerHeight-348))}px`);if(!panel.open)panel.showModal();}
+  if(panel){panel.style.setProperty("--identity-x",`${Math.max(12,Math.min(box.left,window.innerWidth-342))}px`);panel.style.setProperty("--identity-y",`${Math.max(12,Math.min(box.bottom+4,window.innerHeight-348))}px`);if(!panel.open)panel.showModal();title.current?.focus({preventScroll:true});}
   try{const result=await readIdentityCard(username);if(request===generation.current){setCard(result);if(!result)setError("Profile not available.");}}
   catch{if(request===generation.current)setError("Could not load profile. Try again.");}
   finally{if(request===generation.current)setPending(false);}
@@ -46,7 +46,7 @@ export function IdentityCardProvider({enabled,children}:{enabled:boolean;childre
  }
  const iconButton="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full px-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-focus-ring hover:bg-md-surface-high";
  return <CardContext.Provider value={enabled?open:null}>{children}{enabled&&<dialog ref={dialog} aria-label="Profile card" onCancel={event=>{event.preventDefault();event.stopPropagation();close();}} onKeyDown={event=>{if(event.key==="Escape")event.stopPropagation();}} onClick={event=>{if(event.target===dialog.current){const r=dialog.current.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)close();}}} className={sheetSurfaceClass+" max-h-[85dvh] px-4 pt-4 md:inset-auto md:left-[var(--identity-x)] md:top-[var(--identity-y)] md:w-[330px] md:max-h-[calc(100dvh_-_var(--identity-y)_-_12px)] md:rounded-2xl md:pb-4"}>
- <div className="flex items-center justify-between gap-2"><span className="text-xs font-medium text-fg-secondary">Profile</span><button type="button" aria-label="Close profile card" onClick={close} className={iconButton} autoFocus><X className="size-5" aria-hidden="true"/></button></div>
+ <div className="flex items-center justify-between gap-2"><span ref={title} tabIndex={-1} className="text-xs font-medium text-fg-secondary outline-none">Profile</span><button type="button" aria-label="Close profile card" onClick={close} className={iconButton}><X className="size-5" aria-hidden="true"/></button></div>
  {pending&&!card&&<div role="status" className="flex items-center gap-3 py-4"><Skeleton className="size-14 !rounded-full"/><span className="grid gap-2"><Skeleton className="h-4 w-32"/><Skeleton className="h-3 w-20"/></span><span className="sr-only">Loading profile…</span></div>}
  {card&&<div aria-busy={pending} className="grid gap-3">
  <div className="flex items-center gap-3">{card.image&&!card.avatar?<Image unoptimized width={56} height={56} src={card.image} alt="" className="size-14 shrink-0 rounded-full object-cover"/>:<ProfileAvatar style={card.avatar} className="size-14"/>}<div className="min-w-0"><bdi className="block font-semibold wrap-anywhere">{card.name}</bdi>{card.name!=="@"+card.username&&<bdi className="block text-sm text-fg-secondary wrap-anywhere">@{card.username}</bdi>}</div></div>
