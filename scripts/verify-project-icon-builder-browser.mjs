@@ -59,6 +59,22 @@ try{
   const dialog=page.getByRole("dialog",{name:"Project icon"});await dialog.getByRole("img",{name:"Icon fixture icon preview"}).waitFor();
   if(process.argv.includes("--sepia")){assert.equal(await page.evaluate(()=>document.documentElement.dataset.theme),"sepia");assert.equal(await dialog.evaluate(e=>getComputedStyle(e).backgroundColor),"rgb(240, 232, 219)");const scenery=dialog.locator("[data-project-icon-preview-backdrop=neutral]");assert(await scenery.evaluate(node=>{const css=getComputedStyle(node);const parent=node.closest(".sticky");return css.backgroundColor===getComputedStyle(parent).backgroundColor&&css.backgroundImage==="none";}),"neutral preview matches theme without a gradient");}
   const artwork=dialog.getByRole("img",{name:"Icon fixture icon preview"});const originalArtwork=await artwork.innerHTML();assert(!originalArtwork.includes("-sheen")&&!originalArtwork.includes("-bevel"));assert.equal(await artwork.evaluate(e=>getComputedStyle(e).filter),"none");assert.equal(await dialog.getByRole("group",{name:"Preview background options"}).count(),0);
+  const presets=dialog.getByRole("listbox",{name:"Quick presets"});
+  const firstPreset=presets.getByRole("option").first();
+  const wasSelected=await firstPreset.getAttribute("aria-selected")==="true";
+  if(!wasSelected)await firstPreset.click();
+  const tick=firstPreset.locator("[data-project-icon-selected-check]");
+  await tick.waitFor();
+  const contrast=await tick.evaluate(e=>{
+    const rgb=c=>c.match(/[\d.]+/g).slice(0,3).map(n=>Number(n)/255);
+    const lum=c=>rgb(c).map(n=>n<=0.04045?n/12.92:((n+0.055)/1.055)**2.4).reduce((sum,n,i)=>sum+n*[0.2126,0.7152,0.0722][i],0);
+    const bg=lum(getComputedStyle(e).backgroundColor),fg=lum(getComputedStyle(e.querySelector("path")).stroke);
+    return (Math.max(bg,fg)+0.05)/(Math.min(bg,fg)+0.05);
+  });
+  assert(contrast>=3,"selected preset checkmark contrast: "+contrast);
+  console.log("PASS",width,"selected checkmark contrast",contrast.toFixed(2));
+  if(!wasSelected)await dialog.getByRole("button",{name:"Undo",exact:true}).click();
+  assert.equal(await artwork.innerHTML(),originalArtwork);
   const more=dialog.getByRole("button",{name:"More options",exact:true});await more.click();await dialog.getByRole("menuitem",{name:"Preview background",exact:true}).click();await dialog.getByRole("menuitemradio",{name:"Coffee Shop scene",exact:true}).click();assert.equal(await artwork.innerHTML(),originalArtwork);assert.equal(await dialog.getByRole("group",{name:"Preview background options"}).count(),0);
   const tabs=dialog.getByRole("tablist",{name:"Icon builder categories"});
   await tabs.getByRole("tab",{name:"Color"}).click();

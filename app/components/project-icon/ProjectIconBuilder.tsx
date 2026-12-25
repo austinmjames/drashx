@@ -228,7 +228,9 @@ function CheckCorner() {
   return (
     <span
       aria-hidden="true"
-      className="pointer-events-none absolute right-1.5 top-1.5 inline-flex h-5 w-5 items-center justify-center rounded-full bg-md-surface-high text-fg-primary ring-1 ring-border-control"
+      data-project-icon-selected-check
+      className="pointer-events-none absolute end-1.5 top-1.5 inline-flex h-5 w-5 items-center justify-center rounded-full ring-1 ring-border-control"
+      style={{ backgroundColor: "var(--bg-inverted)", color: "var(--text-inverted)" }}
     >
       <svg
         viewBox="0 0 16 16"

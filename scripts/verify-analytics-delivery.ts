@@ -44,7 +44,7 @@ async function main() {
   assert.deepEqual(values,[]);
   reservations = 0;
   const expected = { client_id: "102.103", consent: { ad_user_data: "DENIED", ad_personalization: "DENIED" },
-    events: [{ name: "page_view", params: { page_title: "Public Reader", page_location: origin + "/read", page_referrer: "" } }] };
+    events: [{ name: "page_view", params: { session_id: "102", engagement_time_msec: 1, page_title: "Public Reader", page_location: origin + "/read", page_referrer: "" } }] };
   assert.deepEqual(publicPageViewPayload(readPublicPageView(body)!), expected);
   assert.equal((await handlePublicPageView(make(), options)).status, 204);
   assert.equal((await handlePublicPageView(make(body, { origin: "null" }), options)).status, 204);
