@@ -65,9 +65,9 @@ Check for dynamic use before deleting.
 
 | File | Exports | Used by | Routes |
 | --- | --- | --- | --- |
-| `account-fields.tsx` | `accountControlClass`, `accountButtonClass`, `accountSecondaryButtonClass`, `authenticationButtonClass`, `ProfileInitials` | 83 | every page |
+| `account-fields.tsx` | `accountControlClass`, `accountButtonClass`, `accountSecondaryButtonClass`, `authenticationButtonClass`, `ProfileInitials` | 82 | every page |
 | `account-prefs-sync.tsx` | `AccountPrefsSync` | 1 | every page |
-| `action-button.tsx` | `actionButtonClass`, `AddAction`, `AddActionLink` | 71 | every page |
+| `action-button.tsx` | `actionButtonClass`, `AddAction`, `AddActionLink` | 73 | every page |
 | `action-confirmation.tsx` | `useActionConfirmation` | 26 | every page |
 | `action-toast.tsx` | `captureToastReturnFocus`, `findDialogFocusFallback`, `resolveToastDurationMs`, `getActionToastSnapshot`, `getActionToastHoldState`, `dismissActionToast`, `dismissActionToastFromEscape`, `pauseActionToastTimer`, `resumeActionToastTimer`, `setActionToastHovered`, `setActionToastFocused`, `triggerActionToastAction`, `showActionToast`, `ActionToastViewport`, `RedirectSuccessToast`, `RedirectErrorToast` | 44 | every page |
 | `analytics-preferences.tsx` | `AnalyticsConsent`, `AnalyticsPreferences` | 3 | every page |
@@ -95,7 +95,7 @@ Check for dynamic use before deleting.
 | `home-book-covers.tsx` | `HomeBookCovers` | 0 | none |
 | `home-book-preview.tsx` | `HomeBookPreview` | 0 | none |
 | `home-manual-gallery.tsx` | `HomeManualGallery` | 0 | none |
-| `icon-action.tsx` | `IconAction` | 17 | `/messages/[id]`, `/messages/new`, `/profile` and 12 more |
+| `icon-action.tsx` | `IconAction` | 19 | `/messages/[id]`, `/messages/new`, `/profile` and 12 more |
 | `identity-card-provider.tsx` | `useIdentityCard`, `IdentityCardTrigger`, `IdentityMentionText`, `IdentityCardProvider` | 13 | every page |
 | `information-page-heading.tsx` | `InformationPageHeading`, `informationLinkClass` | 8 | `/browse/verse-of-the-day`, `/browse/verse-of-the-day/[date]`, `/changelog` and 5 more |
 | `invite-credit-fields.tsx` | `InviteCreditFields` | 2 | `/invite/[token]`, `/join`, `/projects` |
@@ -123,7 +123,7 @@ Check for dynamic use before deleting.
 | `page-scrollbar.tsx` | `PageScrollbar` | 1 | every page |
 | `pending-indicator.tsx` | `PendingIndicator` | 2 | every page |
 | `pending-route-link.tsx` | `PendingRouteLink` | 5 | `/browse/[[...path]]`, `/projects/[slug]`, `/published-projects/[publicId]`, `/review` |
-| `pending-submit-button.tsx` | `PendingSubmitButton` | 22 | `/account/details`, `/invite/[token]`, `/people/[handle]` and 14 more |
+| `pending-submit-button.tsx` | `PendingSubmitButton` | 21 | `/account/details`, `/invite/[token]`, `/people/[handle]` and 14 more |
 | `preview-work.tsx` | `PreviewWork` | 1 | `/published-projects/[publicId]` |
 | `pro-only.tsx` | `ProOnly` | 3 | `/projects/[slug]/articles/import`, `/projects/[slug]/import`, `/projects/import` |
 | `profile-avatar.tsx` | `ProfileAvatar` | 14 | every page |
