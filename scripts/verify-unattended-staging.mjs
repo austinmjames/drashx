@@ -97,9 +97,10 @@ try{
    if(await lock.isVisible())await lock.getByRole("button",{name:"Continue editing",exact:true}).click();
    await translationEditor.waitFor();await translationEditor.getByRole("button",{name:"Cancel",exact:true}).click();
    await translationEditor.waitFor({state:"detached"});
-   if(process.env.DRASHX_QA_PROJECT_ICON==="true"){step=`${width} verify synthetic owner project icon and restore`;await verifyStagedProjectIcon(page,origin,width);
-    step=`${width} verify synthetic profile save and restore`;await verifyStagedProfileSave(page,origin,width);
-    step=`${width} verify synthetic Name save and restore`;await verifyStagedOneName(page,origin,width);}
+   if(process.env.DRASHX_QA_PROJECT_ICON==="true"){step=`${width} verify synthetic owner project icon and restore`;await verifyStagedProjectIcon(page,origin,width);}
+   // Neither needs the avatar maker, so neither depends on the icon check.
+   step=`${width} verify synthetic profile save and restore`;await verifyStagedProfileSave(page,origin,width);
+   step=`${width} verify synthetic Name save and restore`;await verifyStagedOneName(page,origin,width);
    assert.deepEqual(faults,[]);console.log(`${width}: protected sign-in/search/commentary/save/cleanup and reader/translation controls PASS`);
   }finally{if(createdTitle){
     try{
