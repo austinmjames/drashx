@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import {loadChapter} from "../lib/scripture";
+import {loadChapter,publicBooks} from "../lib/scripture";
 
 const originalFetch=globalThis.fetch;
 const env={...process.env};
@@ -38,7 +38,7 @@ async function main(){
    const keepAlive=setInterval(()=>{},1000);
    const start=performance.now();
    try{
-    const result=await loadChapter("genesis",1);
+    const result=await loadChapter("genesis",1,undefined,false,"database");
     assert(result);assert.equal(result.source,"files");assert.equal(result.verses[0].osisId,"Gen.1.1");
     assert.ok(result.verses[0].translation.trim());assert.ok(result.verses[0].original.trim());
     assert.match(result.notice??"",failure==="missing"?/not in the database yet/:/Online Scripture is unavailable/);
@@ -48,8 +48,22 @@ async function main(){
     else {assert.equal(calls.filter(t=>t==="verses").length,1);assert.equal(new Set(signals).size,1,"All lookups share the same deadline");}
    }finally{clearInterval(keepAlive);}
   }
+  // Canonical source is the native default: even a completely failing database
+  // is never contacted for the base text. Verify all 66 books and comparison choices.
+  mode="hanging";calls=[];signals=[];
+  const canonical=publicBooks().filter(book=>book.work==="tanakh"||book.work==="nt");
+  assert.equal(canonical.length,66);
+  for(const book of canonical){
+   const local=await loadChapter(book.slug,book.chapters[0]);
+   assert(local);assert.equal(local.source,"files");assert.equal(local.notice,null);assert(local.verses.length>0);
+   assert.equal(local.translationTitle,book.translationTitle);
+  }
+  const fixedProject=await loadChapter("genesis",1,undefined,true);
+  assert(fixedProject);assert(fixedProject.publicTranslationChoices?.some(e=>e.slug==="asv"));
+  assert.deepEqual(calls,[],"Canonical file base must not trigger a database fetch");
+  console.log("All 66 canonical books: native source, no fallback banner, no online lookup PASS");
   mode="healthy";calls=[];signals=[];
-  const result=await loadChapter("genesis",1);assert(result);assert.equal(result.source,"database");assert.equal(result.notice,null);
+  const result=await loadChapter("genesis",1,undefined,false,"database");assert(result);assert.equal(result.source,"database");assert.equal(result.notice,null);
   assert.equal(result.verses[0].translation,"Live fixture English");assert.equal(result.verses[0].publicTranslationTexts?.["fixture-alt"],"Alternate");
   assert.equal(new Set(signals).size,1);
   console.log("Public catalog: refused, hanging, denied, missing, partial failure, no retries/probe and healthy recovery PASS");
