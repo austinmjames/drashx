@@ -64,10 +64,38 @@ do $$ declare p bigint:=current_setting('drashx.h.project')::bigint;two uuid:='6
 end $$;
 update public.public_profile_drafts set published=false,publication_consent_at=null where user_id='66800000-0000-4000-8000-000000000001';
 do $$ begin if pg_temp.told() or pg_temp.opens() then raise exception 'Joined date outlived the public profile';end if;end $$;
--- The migration's own fill, run again on accounts made at known moments: the UTC day only, and an unknown moment is left alone.
+-- A renamed profile answers at its present name only, and a blocked reader is told exactly what the page itself tells them.
+select set_config('request.jwt.claim.sub','66800000-0000-4000-8000-000000000001',true);
+update public.public_profile_drafts set published=true,publication_consent_at=now() where user_id='66800000-0000-4000-8000-000000000001';
+insert into private.username_reservations(handle,user_id,was_public) values('header-old-name','66800000-0000-4000-8000-000000000001',true);
+insert into private.user_blocks(blocker_id,blocked_id) values('66800000-0000-4000-8000-000000000001','66800000-0000-4000-8000-000000000004');
+do $$ declare h text:=current_setting('drashx.h.handle');who text;begin
+ if public.resolve_public_username_alias('header-old-name') is distinct from h then raise exception 'Alias no longer resolves';end if;
+ if public.public_profile_joined('header-old-name') is not null or public.read_public_profile('header-old-name') is not null then raise exception 'An old name answers by itself';end if;
+ foreach who in array array['66800000-0000-4000-8000-000000000004','66800000-0000-4000-8000-000000000003',''] loop
+  perform set_config('request.jwt.claim.sub',who,true);
+  if (public.public_profile_joined(h) is null)<>(public.read_public_profile(h) is null) then raise exception 'Date and page disagree for %',who;end if;
+ end loop;
+end $$;
+update public.public_profile_drafts set published=false,publication_consent_at=null where user_id='66800000-0000-4000-8000-000000000001';
+do $$ begin if public.resolve_public_username_alias('header-old-name') is not null or public.public_profile_joined('header-old-name') is not null then raise exception 'A private profile answers at its old name';end if;end $$;
+-- The migration's own column and fill, run again on accounts made at known moments: the UTC day only, an unknown moment
+-- keeps no date (so the page shows no Joined line), and an account made afterwards gets its own day.
 update auth.users set created_at='2025-01-31 23:30:00-05' where id='66800000-0000-4000-8000-000000000003';
-update auth.users set created_at=null where id='66800000-0000-4000-8000-000000000004';
+update auth.users set created_at=null where id in ('66800000-0000-4000-8000-000000000001','66800000-0000-4000-8000-000000000004');
+alter table private.usernames drop column joined_on;
+alter table private.usernames add column joined_on date;
 update private.usernames n set joined_on=(u.created_at at time zone 'UTC')::date
  from auth.users u where u.id=n.user_id and u.created_at is not null;
-do $$ begin if (select joined_on from private.usernames where user_id='66800000-0000-4000-8000-000000000003')<>date '2025-02-01' or (select joined_on from private.usernames where user_id='66800000-0000-4000-8000-000000000004') is null then raise exception 'Fill';end if;end $$;
+-- Every account gets its row here as it is made (assign_auth_username), so from now on that day is the joined date.
+alter table private.usernames alter column joined_on set default ((now() at time zone 'UTC')::date);
+insert into auth.users(id,email,email_confirmed_at) values('66800000-0000-4000-8000-000000000005','header-5@example.invalid',now());
+select set_config('request.jwt.claim.sub','66800000-0000-4000-8000-000000000001',true);
+update public.public_profile_drafts set published=true,publication_consent_at=now() where user_id='66800000-0000-4000-8000-000000000001';
+do $$ begin
+ if (select joined_on from private.usernames where user_id='66800000-0000-4000-8000-000000000003') is distinct from date '2025-02-01' then raise exception 'Known moment';end if;
+ if exists(select 1 from private.usernames where user_id in ('66800000-0000-4000-8000-000000000001','66800000-0000-4000-8000-000000000004') and joined_on is not null) then raise exception 'An unknown moment was given a date';end if;
+ if (select joined_on from private.usernames where user_id='66800000-0000-4000-8000-000000000005') is distinct from (now() at time zone 'UTC')::date then raise exception 'A new account has no date';end if;
+ if not pg_temp.opens() or pg_temp.told() then raise exception 'An unknown date was told on an open page';end if;
+end $$;
 rollback;

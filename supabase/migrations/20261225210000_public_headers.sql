@@ -2,10 +2,12 @@
 -- change directly, and is told only while their public page can be opened:
 -- listed or unlisted, never private. A project's own address is told only to its managers.
 begin;
-alter table private.usernames add column joined_on date not null default ((now() at time zone 'UTC')::date);
--- Every account has had a row here since it was made (assign_auth_username), so new accounts fill this in by themselves.
+-- No default yet: an account whose sign-up time is unknown keeps no date, rather than today's.
+alter table private.usernames add column joined_on date;
 update private.usernames n set joined_on=(u.created_at at time zone 'UTC')::date
  from auth.users u where u.id=n.user_id and u.created_at is not null;
+-- Every account gets its row here as it is made (assign_auth_username), so from now on that day is the joined date.
+alter table private.usernames alter column joined_on set default ((now() at time zone 'UTC')::date);
 
 create function public.public_profile_joined(p_handle text) returns date
 language sql stable security definer set search_path='' as $$
