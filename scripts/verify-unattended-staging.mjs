@@ -1,4 +1,4 @@
-import {verifyStagedProjectIcon} from "./staging-project-icon-qa.mjs";
+import {verifyStagedProjectIcon,verifyStagedRegistrationAvatar} from "./staging-project-icon-qa.mjs";
 import {verifyStagedProfileSave} from "./staging-profile-qa.mjs";
 import {verifyStagedOneName,verifyStagedRegistrationLinks} from "./staging-one-name-qa.mjs";
 import {verifySettledPhoneCommentary} from "./staging-qa-layout.mjs";
@@ -62,6 +62,7 @@ try{
   async function options(){const trigger=page.locator('[data-reader-sticky-header][data-reader-active="true"]:visible').getByRole("button",{name:"Reader options",exact:true});await trigger.click();return page.getByRole("dialog",{name:"Reader options"});}
   try{
    step=`${width} registration links`;await verifyStagedRegistrationLinks(page,origin,width);
+   step=`${width} registration avatar, nothing submitted`;await verifyStagedRegistrationAvatar(page,origin,width);
    step=`${width} authenticate synthetic writer`;await page.goto(origin+"/login");await page.getByLabel("Email",{exact:true}).fill(email);await page.getByLabel("Password",{exact:true}).fill(password);await page.getByRole("button",{name:"Log in",exact:true}).click();await page.waitForURL(url=>url.origin===origin&&url.pathname!=="/login");
    step=`${width} project passage search`;await page.goto(origin+`/projects/${project}/commentary/genesis/1`);await searchPassage("Matthew 1");
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));

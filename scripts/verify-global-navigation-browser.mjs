@@ -1,3 +1,4 @@
+import {startingAvatar} from "../lib/avatar.ts";
 import {selectMenuValue,readMenuValue} from "./select-menu-test-helper.mjs";
 import {documentBySlug,documentBody} from "../lib/legal.ts";
 import {reviewedAnalyticsPublication as notice,reviewedAnalyticsDisclosure as disclosure} from "../lib/analytics-policy-manifest.mjs";
@@ -45,6 +46,7 @@ const profileSchemaDefaults=()=>({show_bio_public:false,show_status_public:false
   avatar_look:null});
 const initialProfile=()=>({...profileSchemaDefaults(),public_name:"Fixture Author",handle:"fixture-author",bio:"",status:"",religion:"",show_religion:false,denomination:"",show_denomination:false,interests:[],primary_language:"",published:true,publication_consent_at:"2026-01-01T00:00:00Z",author_url:"",organization_name:"",organization_url:"",project_titles:[],show_projects:false,image_data:null,search_discoverable:false,updated_at:"2026-01-01T00:00:00Z"});
 let savedProfile=initialProfile(),revisionCounter=0;let profileReadError=false;
+let railAvatar=null;
 
 const project={id:10,slug:"search-fixture",title:"Search fixture",owner_id:jewish,created_at:"2026-01-01"};
 const secondProject={...project,id:11,slug:"second-fixture",title:"Second fixture"};
@@ -82,7 +84,7 @@ const api=createServer(async(req,res)=>{
         const row=JSON.parse(Buffer.concat(chunks));assert.equal(row.published,false);assert.equal(row.publication_consent_at,null);assert.equal(row.search_discoverable,false);
         profileWrites++;ownerBio=row.bio;ownerUpdatedAt=new Date(Date.parse(ownerUpdatedAt)+1000).toISOString();return send([{user_id:id}]);
       }
-      return send(accounts[id]?[{...profileSchemaDefaults(),show_bio_public:id===jewish,public_name:"Fixture Author",handle:id===jewish?"fixture-author":null,bio:id===jewish?ownerBio:"",status:"",religion:accounts[id],show_religion:false,denomination:"",show_denomination:false,interests:[],primary_language:"",published:id===jewish&&ownerPublished,publication_consent_at:id===jewish&&ownerPublished?"2026-01-01":null,author_url:"",organization_name:"",organization_url:"",project_titles:[],show_projects:false,image_data:null,search_discoverable:false,updated_at:ownerUpdatedAt}]:[]);
+      return send(accounts[id]?[{...profileSchemaDefaults(),avatar_look:railAvatar,show_bio_public:id===jewish,public_name:"Fixture Author",handle:id===jewish?"fixture-author":null,bio:id===jewish?ownerBio:"",status:"",religion:accounts[id],show_religion:false,denomination:"",show_denomination:false,interests:[],primary_language:"",published:id===jewish&&ownerPublished,publication_consent_at:id===jewish&&ownerPublished?"2026-01-01":null,author_url:"",organization_name:"",organization_url:"",project_titles:[],show_projects:false,image_data:null,search_discoverable:false,updated_at:ownerUpdatedAt}]:[]);
     }
     case "project_members": return send(authorized?[{project_id:10,user_id:id,role},...(contextFixture?[{project_id:11,user_id:id,role}]:[])].filter(p=>!params.has("project_id")||params.get("project_id")==="eq."+p.project_id):[]);
     case "project_browse_traditions":return send(authorized&&focusFixture?[{tradition:"christianity",projects:{slug:project.slug}}]:[]);
@@ -355,11 +357,14 @@ if(process.argv.includes("--project-resume")){
   await c.addCookies([{name:"sb-127-auth-token",value:session(jewish),url:base}]);
   const p=await c.newPage();p.setDefaultTimeout(15000);
   const setProbe=async(selector,kind)=>p.evaluate(({selector,kind})=>{
-   window.__probe={start:null,feedback:null,geometry:null};
+   window.__probe={start:null,feedback:null,geometry:null,spinner:null,globalPill:false};
    const target=document.querySelector(selector);if(!target)throw Error("missing target "+selector);
    const measure=()=>{
     const el=document.querySelector(selector);if(!el||window.__probe.start===null)return;
-    const visible=kind==="route"?document.querySelector('[data-dx-route-feedback] [role=status]')?.textContent?.includes('Opening page…'):[...document.querySelectorAll('[role="group"][aria-busy="true"]')].find(x=>x.getAttribute("aria-label")==="Notification filters");
+    const globalPill=document.querySelector('[data-dx-route-feedback] [role=status]')?.textContent?.includes('Opening page…');
+    if(globalPill)window.__probe.globalPill=true;
+    if(el.querySelector("[data-dx-inline-route-feedback]")&&window.__probe.spinner===null)window.__probe.spinner=performance.now()-window.__probe.start;
+    const visible=kind==="route"?el.getAttribute("aria-busy")==="true":[...document.querySelectorAll('[role="group"][aria-busy="true"]')].find(x=>x.getAttribute("aria-label")==="Notification filters");
     if(visible&&window.__probe.feedback===null){
       window.__probe.feedback=performance.now()-window.__probe.start;
       window.__probe.geometry=document.querySelector('main > p')?.getBoundingClientRect().y??null;
@@ -377,15 +382,26 @@ if(process.argv.includes("--project-resume")){
   await setProbe(tabSelector,"route");const start=Date.now();
   if(mobile)await tab.tap();else{await tab.focus();await tab.press("Enter");}
   if(delay){
-   await p.locator("[data-dx-route-feedback]").getByText("Opening page…",{exact:true}).waitFor();assert.equal(await tab.getAttribute("aria-busy"),"true");assert.equal(await tab.getAttribute("aria-disabled"),"true");
+   await tab.locator("[data-dx-inline-route-feedback]").waitFor();assert.equal(await tab.getAttribute("aria-busy"),"true");assert.equal(await tab.getAttribute("aria-disabled"),"true");
    assert.equal(await p.locator(".route-pending-indicator").count(),0);
    const old=nav.getByRole("link",{name:"People",exact:true});assert.equal(await old.getAttribute("aria-current"),"page");
    assert.notEqual(await tab.getAttribute("aria-current"),"page");
   }
   await p.waitForURL(u=>u.searchParams.get("tab")==="settings");await nav.getByRole("link",{name:"Settings",exact:true}).waitFor();await p.locator("[data-dx-route-feedback]").getByText("Opening page…",{exact:true}).waitFor({state:"hidden"});
   const routeProbe=await p.evaluate(()=>window.__probe);
-  results.push({kind:"Project tab",feedbackMs:routeProbe.feedback,completionMs:Date.now()-start});if(delay){assert(routeProbe.feedback!==null&&routeProbe.feedback<=100,"Delayed project tab feedback exceeds 100ms");assert(Date.now()-start>=1800,"Delay fixture did not exercise a slow route");}
+  results.push({kind:"Project tab",feedbackMs:routeProbe.feedback,spinnerMs:routeProbe.spinner,completionMs:Date.now()-start});assert(!routeProbe.globalPill,"same-page tab never shows global page pill");if(delay){assert(routeProbe.feedback!==null&&routeProbe.feedback<=100,"Delayed project tab feedback exceeds 100ms");assert(routeProbe.spinner!==null&&routeProbe.spinner>=275,"spinner flashed before delay");assert(Date.now()-start>=1800,"Delay fixture did not exercise a slow route");}else if(routeProbe.spinner!==null)assert(routeProbe.spinner>=275);
   await p.unroute("**/projects/search-fixture?tab=settings*");
+  await p.goto(base+"/review?project=search-fixture");
+  const modes=p.getByRole("navigation",{name:"Review filters"}),mention=modes.getByRole("link",{name:/Mentions/});await mention.waitFor();
+  const href=await mention.getAttribute("href"),modeSelector='nav[aria-label="Review filters"] a[href="'+href+'"]';
+  await p.route("**"+href+"*",async r=>{if(delay)await sleep(delay);await r.continue();});
+  await setProbe(modeSelector,"route");const startMode=Date.now();
+  if(mobile)await mention.tap();else{await mention.focus();await mention.press("Enter");}
+  if(delay){await mention.locator("[data-dx-inline-route-feedback]").waitFor();assert.equal(await mention.getAttribute("aria-busy"),"true");assert.notEqual(await mention.getAttribute("aria-current"),"page");}
+  await p.waitForURL(u=>u.pathname==="/review"&&u.searchParams.has("mode"));await modes.getByRole("link",{name:/Mentions/}).waitFor();await p.waitForFunction(()=>document.querySelector('nav[aria-label="Review filters"] a[aria-current="page"]')?.textContent?.includes("Mentions"));
+  await mention.locator("[data-dx-inline-route-feedback]").waitFor({state:"hidden"});
+  const modeProbe=await p.evaluate(()=>window.__probe);assert(!modeProbe.globalPill,"Review segmented filter never shows global page pill");if(delay){assert(modeProbe.feedback!==null&&modeProbe.feedback<=100);assert(modeProbe.spinner!==null&&modeProbe.spinner>=275);}else if(modeProbe.spinner!==null)assert(modeProbe.spinner>=275);
+  results.push({kind:"Review segment",feedbackMs:modeProbe.feedback,spinnerMs:modeProbe.spinner,completionMs:Date.now()-startMode});await p.unroute("**"+href+"*");
   await p.goto(base+"/review?project=search-fixture");
   const sw=p.getByRole("switch",{name:"Show resolved",exact:true});
   await sw.waitFor();assert.equal(await sw.getAttribute("aria-checked"),"false");
@@ -449,7 +465,7 @@ if(process.argv.includes("--project-resume")){
 }else if(focusFixture){
  for(const width of [390,768,1280]){
   const c=await browser.newContext({viewport:{width,height:860},isMobile:width<768,hasTouch:width<768,colorScheme:width===768?"dark":"light"});await c.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort());await c.addCookies([{name:"sb-127-auth-token",value:session(jewish),url:base}]);const p=await c.newPage();p.setDefaultTimeout(15000);
-  await p.goto(base+"/projects/search-fixture?tab=people");await p.getByRole("navigation",{name:"Project details sections"}).waitFor();const tab=p.getByRole("navigation",{name:"Project details sections"}).getByRole("link",{name:"Settings",exact:true});await p.route("**/projects/search-fixture?tab=settings*",async r=>{await sleep(1400);await r.continue();});await tab.click();await p.locator("[data-dx-route-feedback]").getByText("Opening page…",{exact:true}).waitFor({timeout:2500});await p.waitForURL(u=>u.searchParams.get("tab")==="settings");await p.unroute("**/projects/search-fixture?tab=settings*");
+  await p.goto(base+"/projects/search-fixture?tab=people");await p.getByRole("navigation",{name:"Project details sections"}).waitFor();const tab=p.getByRole("navigation",{name:"Project details sections"}).getByRole("link",{name:"Settings",exact:true});await p.route("**/projects/search-fixture?tab=settings*",async r=>{await sleep(1400);await r.continue();});await tab.click();await tab.locator("[data-dx-inline-route-feedback]").waitFor({timeout:2500});await p.waitForURL(u=>u.searchParams.get("tab")==="settings");await p.unroute("**/projects/search-fixture?tab=settings*");
   if(width>=1280){const frame=await p.locator(".dx-site-header-frame").boundingBox(),parent=await p.locator(".dx-site-header-frame").evaluate(e=>e.parentElement.getBoundingClientRect().width);assert(frame&&Math.abs(frame.width-parent)<=2);}
   const trigger=p.getByRole("button",{name:"Project menu, current: Search fixture",exact:true}).filter({visible:true});await trigger.click();const picker=p.getByRole("dialog",{name:"Projects",exact:true});await picker.getByRole("heading",{name:"Current project"}).waitFor();await picker.getByRole("heading",{name:"Switch project"}).waitFor();assert.equal(await picker.locator("[data-current-project=search-fixture] [aria-current=true]").count(),1);assert.equal(await picker.getByRole("link",{name:"Search fixture",exact:true}).count(),0);await picker.getByRole("link",{name:"Project manager",exact:true}).waitFor();await p.keyboard.press("Escape");
   await p.goto(base+"/browse");await p.getByRole("heading",{name:"Christianity",exact:true}).waitFor();assert.equal(await p.getByRole("navigation",{name:"Filter by religion"}).count(),0);
@@ -460,8 +476,9 @@ if(process.argv.includes("--project-resume")){
   assert.equal(await readerOptions.getByRole("group",{name:"Layout",exact:true}).count(),width<1024?0:1);await p.keyboard.press("Escape");assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));await c.close();console.log(width,"grouped project selector, authenticated header, project religion, valid layout controls PASS");
  }
 }else if(process.argv.includes("--sidebar-edge")){
- for(const [width,theme,forced,userId] of [[1280,"light","none",jewish],[1440,"dark","none",jewish],[1280,"light","active",jewish],[1280,"light","none",null],[390,"light","none",jewish]]){
-  const context=await browser.newContext({viewport:{width,height:860},colorScheme:theme,forcedColors:forced,isMobile:width<768,hasTouch:width<768});
+ for(const [width,theme,forced,userId,custom,height=860] of [[1280,"light","none",jewish,true],[1440,"dark","none",jewish,true],[1280,"light","active",jewish,false],[1280,"light","none",null,false],[390,"light","none",jewish,true],[1280,"dark","none",jewish,true,360]]){
+  railAvatar=custom?startingAvatar:null;
+  const context=await browser.newContext({viewport:{width,height},colorScheme:theme,forcedColors:forced,isMobile:width<768,hasTouch:width<768});
   await context.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
   if(userId)await context.addCookies([{name:"sb-127-auth-token",value:session(userId),url:base}]);
   const p=await context.newPage();p.setDefaultTimeout(15000);
@@ -476,6 +493,17 @@ if(process.argv.includes("--project-resume")){
   const rail=userId?p.locator('[data-project-navigation="wide"]'):p.locator('[data-global-navigation]:visible');
   const shape=async()=>({rail:await rail.boundingBox(),edge:await edge.boundingBox()});
   const collapsed=await shape();assert(collapsed.rail&&collapsed.edge&&collapsed.rail.width===56&&collapsed.edge.width>=44&&collapsed.edge.height>=44);
+  const rowGeometry=()=>nav.locator("ul > li > a, ul > li > button, :scope > div > a").evaluateAll(items=>items.map(el=>{const r=el.getBoundingClientRect();const icon=el.querySelector('[data-avatar="custom"], svg');const i=icon?.getBoundingClientRect();return {height:r.height,center:r.y+r.height/2,iconHeight:i?.height};}));
+  const verifyUtilityGroup=async()=>{
+   const profile=nav.getByRole("link",{name:"Profile",exact:true}),settings=nav.getByRole("link",{name:"Settings",exact:true});
+   assert.equal(await profile.count(),1,"one Profile destination");assert.equal(await settings.count(),1,"one Settings destination");
+   const [a,b]=await Promise.all([profile.boundingBox(),settings.boundingBox()]);
+   assert(a&&b&&a.y>=0&&Math.abs(b.y-(a.y+a.height)-4)<=1&&Math.abs(height-(b.y+b.height))<=12,"Profile and Settings are adjacent and pinned to viewport bottom");
+   assert(await profile.evaluate(el=>Boolean(el.parentElement.nextElementSibling?.querySelector('a[href="/settings"]'))),"Profile precedes Settings in keyboard/DOM order");
+   await profile.focus();await p.keyboard.press("Tab");assert(await settings.evaluate(el=>document.activeElement===el),"Profile tabs directly to Settings");
+   if(height<500){const primary=nav.locator(":scope > ul").first();assert(await primary.evaluate(el=>el.scrollHeight>el.clientHeight),"short desktop primary group scrolls independently");await primary.evaluate(el=>el.scrollTop=el.scrollHeight);const after=await profile.boundingBox();assert.equal(after?.y,a.y,"scrolling primary leaves Profile pinned");await primary.evaluate(el=>el.scrollTop=0);}
+  };
+  const compactRows=userId?await rowGeometry():[];if(userId){assert(compactRows.length>=5);assert(compactRows.every(r=>Math.abs(r.height-48)<=1),"all compact rows are 48px");const portrait=nav.getByRole("link",{name:"Profile",exact:true});if(custom){const img=portrait.locator('[data-avatar="custom"]');await img.waitFor();const box=await img.boundingBox();assert(box&&box.height===36&&box.width===36,"custom portrait is 36px: "+JSON.stringify(box));}else assert.equal(await portrait.locator('[data-avatar="custom"]').count(),0);await verifyUtilityGroup();}
   assert(Math.abs(collapsed.edge.x+collapsed.edge.width/2-(collapsed.rail.x+collapsed.rail.width))<=2,"chevron sits on outer rail edge");
   const firstIcon=await nav.getByRole("link",{name:userId?"Editor":"Read",exact:true}).locator("svg").first().boundingBox();assert(firstIcon&&Math.abs(firstIcon.x+firstIcon.width/2-(collapsed.rail.x+collapsed.rail.width/2))<=2,"collapsed destination icon centered");
   assert.equal(await nav.locator('[data-expand-collapse="edge"]').count(),0);assert.equal(await p.getByRole("button",{name:"Compact workspace sidebar"}).count(),0);
@@ -483,14 +511,15 @@ if(process.argv.includes("--project-resume")){
   if(process.env.DRASHX_NAV_SHOTS)await p.screenshot({path:process.env.DRASHX_NAV_SHOTS+`/collapsed-${width}-${theme}-${forced}-${Boolean(userId)}.png`});
   await edge.focus();await edge.press("Enter");await p.waitForFunction(()=>document.querySelector('[data-expand-collapse="edge"]')?.getAttribute("aria-expanded")==="true");
   const expanded=await shape();assert(expanded.rail&&expanded.rail.width===208&&expanded.edge);assert(Math.abs(expanded.edge.x+expanded.edge.width/2-(expanded.rail.x+expanded.rail.width))<=2);
+  if(userId){const expandedRows=await rowGeometry();assert.equal(expandedRows.length,compactRows.length);for(const [i,row] of expandedRows.entries()){assert(Math.abs(row.height-compactRows[i].height)<=1,"rail row height changed");assert(Math.abs((row.center-expandedRows[0].center)-(compactRows[i].center-compactRows[0].center))<=1,"rail rhythm changed");assert.equal(row.iconHeight,compactRows[i].iconHeight,"icon size changed");}const portrait=nav.getByRole("link",{name:"Profile",exact:true});if(custom){const box=await portrait.locator('[data-avatar="custom"]').boundingBox();assert(box&&box.height===36&&box.width===36,"expanded custom portrait remains 36px: "+JSON.stringify(box));}await verifyUtilityGroup();}
   const link=nav.getByRole("link",{name:userId?"Editor":"Read",exact:true});assert(await link.locator(".dx-nav-label").isVisible());assert.equal(await link.evaluate(el=>getComputedStyle(el).flexDirection),"row");
   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-  if(userId){const review=nav.getByRole("link",{name:/Review, 1 items need review/});await review.waitFor();assert(await review.getByText("1",{exact:true}).isVisible());await p.evaluate(()=>document.documentElement.dir="rtl");const rtl=await shape();assert(rtl.rail&&rtl.edge&&Math.abs(rtl.edge.x+rtl.edge.width/2-rtl.rail.x)<=2,"RTL chevron follows outer boundary");await p.evaluate(()=>document.documentElement.dir="ltr");}
+  if(userId){const review=nav.getByRole("link",{name:/Review, 1 items need review/});await review.waitFor();assert(await review.getByText("1",{exact:true}).isVisible());await p.evaluate(()=>document.documentElement.dir="rtl");const rtl=await shape();assert(rtl.rail&&rtl.edge&&Math.abs(rtl.edge.x+rtl.edge.width/2-rtl.rail.x)<=2,"RTL chevron follows outer boundary");await verifyUtilityGroup();await p.evaluate(()=>document.documentElement.dir="ltr");}
   if(process.env.DRASHX_NAV_SHOTS)await p.screenshot({path:process.env.DRASHX_NAV_SHOTS+`/expanded-${width}-${theme}-${forced}-${Boolean(userId)}.png`});
   if(userId){await p.getByRole("button",{name:/Project menu, current:/}).filter({visible:true}).click();const menu=p.getByRole("dialog",{name:"Projects",exact:true});await menu.waitFor();const box=await menu.boundingBox();assert(box&&box.x>=0&&box.x+box.width<=width);await p.keyboard.press("Escape");await menu.waitFor({state:"hidden"});}
   await nav.getByRole("link",{name:"Settings",exact:true}).click();await p.waitForURL(url=>url.pathname==="/settings");assert.equal(await edge.getAttribute("aria-expanded"),"true","intentional expansion survives route navigation");
   await edge.focus();await edge.press("Enter");assert.equal(await edge.getAttribute("aria-expanded"),"false");await edge.click();await p.reload();await edge.waitFor();assert.equal(await edge.getAttribute("aria-expanded"),"false","fresh page starts collapsed");
-  await context.close();console.log(width,theme,forced,userId?"member":"guest","edge-only toggle, collapsed default, horizontal labels, project menu, navigation and no overflow PASS");
+  await context.close();console.log(width,height,theme,forced,userId?"member":"guest","edge-only toggle, collapsed default, horizontal labels, project menu, navigation and no overflow PASS");
  }
 }else if(roundtrip){
  for(const width of process.env.DRASHX_PROFILE_WIDTH?[Number(process.env.DRASHX_PROFILE_WIDTH)]:[320,390,1280]){

@@ -261,8 +261,16 @@ try {
       let requests=0,release,received;const gate=new Promise(ok=>release=ok),requestReceived=new Promise(ok=>received=ok);
       const pattern="**/projects/reader-fixture/commentary/genesis/2*";await page.route(pattern,async route=>{requests++;received();await gate;await route.continue();});
       const status=page.locator("[data-dx-route-feedback]").getByText("Opening page…",{exact:true});
+      await page.evaluate(()=>{
+        window.__routePillTiming={start:null,shown:null};
+        const input=document.querySelector('[placeholder="Search DrashX"]');
+        input.addEventListener("keydown",event=>{if(event.key==="Enter"&&window.__routePillTiming.start===null)window.__routePillTiming.start=performance.now();},{capture:true});
+        const observer=new MutationObserver(()=>{if(window.__routePillTiming.start!==null&&window.__routePillTiming.shown===null&&document.querySelector('[data-dx-route-feedback] [role=status]')?.textContent?.includes("Opening page…")){window.__routePillTiming.shown=performance.now()-window.__routePillTiming.start;observer.disconnect();}});
+        observer.observe(document.body,{childList:true,subtree:true,characterData:true});
+      });
       const started=Date.now();await search.press("Enter");try{
-        await status.waitFor({timeout:2500});assert(Date.now()-started<2500);assert.equal(await page.locator(".route-pending-indicator").count(),0);assert(await status.isVisible());
+        await status.waitFor({timeout:2500});assert(Date.now()-started<2500);
+        const timing=await page.evaluate(()=>window.__routePillTiming);assert(timing.shown!==null&&timing.shown>=275,"global pill flashed before perceptible delay");assert.equal(await page.locator(".route-pending-indicator").count(),0);assert(await status.isVisible());
         await Promise.race([requestReceived,sleep(10000).then(()=>{throw Error("No destination request");})]);await search.press("Enter");await sleep(200);assert(await status.isVisible(),"feedback persists during streamed destination");assert.equal(requests,1,"repeat keyboard input must not duplicate destination");
       }finally{release();}
       await page.waitForURL(url=>url.pathname.endsWith("/commentary/genesis/2"));await page.locator("[data-reader-header-key=\"genesis:2\"][data-reader-active=true]:visible").first().waitFor();await status.waitFor({state:"hidden"});await page.unroute(pattern);
