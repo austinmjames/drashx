@@ -1,8 +1,8 @@
 import { pageFrame } from "@/app/components/page-frame";
-import { IconAction } from "@/app/components/icon-action";
 import { PageHeader } from "@/app/components/page-header";
 import {infoPillClass} from "@/app/components/neutral-pill";
-import {decodeContributionTotals} from "@/lib/profile-portfolio";
+import {PrivateContributionTotals} from "@/app/components/profile-portfolio";
+import {decodeContributionTotals,decodePortfolioState} from "@/lib/profile-portfolio";
 import {profileSectionVisibilityColumns,profileSectionVisibilityFields,emptyProfileSectionVisibility,readProfileSectionVisibility} from "@/lib/profile-section-visibility";
 import {safePrivateCount} from "@/lib/profile-follow";
 import { Switch } from "@/app/components/switch";
@@ -11,7 +11,7 @@ import {decodeProjectBioVisibility} from "@/lib/project-member-bios";
 import {loadPublicationCredit,loadProjectCreditSettings} from "@/lib/publication-credit-data";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ChevronDown, Eye, Globe, Heart, Link2, LockKeyhole, Pencil, Shield, Share2, LibraryBig } from "lucide-react";
+import { ChevronDown, Eye, Globe, Heart, Link2, LockKeyhole, PenLine, Pencil, Shield, Share2, LibraryBig } from "lucide-react";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { currentPrivacyPublication } from "@/lib/privacy-publication";
@@ -26,7 +26,7 @@ import { RedirectSuccessToast } from "@/app/components/action-toast";
 import { actionButtonClass } from "@/app/components/action-button";
 import { StatusNotice } from "@/app/components/status-notice";
 import { Skeleton } from "@/app/components/skeleton";
-import { saveProfileDraft, unpublishProfile } from "./actions";
+import { saveProfileDraft } from "./actions";
 import { TraditionFields } from "./tradition-fields";
 import { ProfileForm } from "./profile-form";
 import { siteUrl } from "@/lib/site-url";
@@ -46,7 +46,7 @@ function SectionArrow() {
   return <ChevronDown aria-hidden="true" className="ms-auto size-4 shrink-0 group-open:rotate-180" />;
 }
 
-async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:string; saved?:string; unpublished?:string; collaborationSaved?:string;creditSaved?:string;projectCreditSaved?:string}>}) {
+async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:string; saved?:string; collaborationSaved?:string;creditSaved?:string;projectCreditSaved?:string}>}) {
   const query=await searchParams;
   const {supabase,user}=await currentUser();
   if(!supabase||!user)redirect("/login?next=/profile");
@@ -58,7 +58,7 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
     supabase.from("profiles").select("collaboration_name,collaboration_revision").eq("id",user.id).maybeSingle(),
     supabase.rpc("my_username_status"),
   ]);
-  const [linkAvailable,ownLinks,workAvailable,ownPublications,totalsResult]=await Promise.all([supabase.rpc("link_share_available"),supabase.rpc("my_link_shares"),supabase.rpc("work_publication_available"),supabase.rpc("my_work_publications"),supabase.rpc("my_profile_contribution_totals")]);
+  const [linkAvailable,ownLinks,workAvailable,ownPublications,totalsResult,portfolioResult]=await Promise.all([supabase.rpc("link_share_available"),supabase.rpc("my_link_shares"),supabase.rpc("work_publication_available"),supabase.rpc("my_work_publications"),supabase.rpc("my_profile_contribution_totals"),supabase.rpc("my_profile_portfolio",{p_query:""})]);
   const [credit,projectCredits,bioVisibilityResult,sectionResult,followCounts,bookstoreResult,avatarCapability]=await Promise.all([loadPublicationCredit(supabase),loadProjectCreditSettings(supabase),supabase.rpc("my_project_bio_visibility"),supabase.from("public_profile_drafts").select(profileSectionVisibilityColumns).eq("user_id",user.id).maybeSingle(),supabase.rpc("my_follow_counts"),supabase.from("public_profile_drafts").select("bookstore_url,show_bookstore_public").eq("user_id",user.id).maybeSingle(),supabase.rpc("profile_custom_avatar_capability")]);
   const bioVisibility=bioVisibilityResult.error?null:decodeProjectBioVisibility(bioVisibilityResult.data);
   const sectionMissing=!!sectionResult.error&&profileSectionVisibilityFields.some(([key])=>profileColumnUnavailable(sectionResult.error,key));
@@ -79,44 +79,31 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
     "credit-stale":"Your publication credit was not saved. Reload and review your current choice.",
     "collaboration-name":"Choose a name of 1–80 characters.",
     "collaboration-stale":"Your name was changed elsewhere. Reload and try again.",
-    "username-invalid":"Choose a valid URL-safe username.",
-    "username-pro":"Further username changes require Pro.",
-    "username-cooldown":"Your username is not eligible to change yet.",
-    avatar:"Choose a valid avatar.",
-    "avatar-unavailable":"Custom avatar editing is temporarily unavailable.",
-    fields:"Check the length of each field and use a lowercase URL handle.",
-    website:"Enter an HTTPS website without sign-in credentials.",
-    bookstore:"Enter a valid HTTP or HTTPS bookstore URL without sign-in credentials.",
-    projects:"Choose up to six projects that you own.",
-    image:"Choose a JPEG, PNG, or WebP picture under 700 KB.",
-    save:"The profile could not be saved.",
-    stale:"Your profile changed since this editor was opened. No changes were saved. The latest saved values are below; review them before editing.",
-    tradition:"Choose a religion and denomination, or enter your own under Other.",
-    language:"Choose an available primary language.",
-    publish:"Enter a display name and handle before publishing.",
-    privacy:"Accept the current Privacy Policy in Settings before publishing.",
-    handle:"That public handle is already taken.",
-    unpublish:"The profile could not be unpublished.",
+    counts:"Your profile was saved, but the public counts were not changed.",
   };
 
   const published = Boolean(publicHref);
+  const totals=totalsResult.error?null:decodeContributionTotals(totalsResult.data),portfolio=portfolioResult.error?null:decodePortfolioState(portfolioResult.data);
   const urlPrefix=new URL(siteUrl()).hostname+"/people/";
   const profileProjectList=(projects.data??[]).map(p=>({id:Number(p.id),title:String(p.title)}));
   const manageLinks=linkAvailable.data===true||Array.isArray(ownLinks.data)&&ownLinks.data.length>0;
-  const manageWorks=workAvailable.data===true||Array.isArray(ownPublications.data)&&ownPublications.data.length>0||!totalsResult.error&&decodeContributionTotals(totalsResult.data);
-  const initialPanel = ["image","language"].includes(query.error??"")?"details":["website","bookstore"].includes(query.error??"")?"websites":["tradition","projects"].includes(query.error??"")?"visibility":query.error==="privacy"?"privacy":"identity";
+  const manageWorks=workAvailable.data===true||Array.isArray(ownPublications.data)&&ownPublications.data.length>0||totals!==null;
+  const error=errors[query.error??""];
+  const status=!published?{label:"Private",Icon:LockKeyhole}:d.search_discoverable&&hasDiscovery?{label:"Public",Icon:Globe}:{label:"Unlisted",Icon:Link2};
   return <main className={pageFrame("wide")}>
     <PageHeader title="Profile" back={{href:"/profile/view",label:"Back to Profile"}}
-      status={snapshot&&<span className={infoPillClass}>{published?<Globe aria-hidden="true" className="size-3.5"/>:<LockKeyhole aria-hidden="true" className="size-3.5"/>}{published?"Public":"Private"}</span>}
+      status={snapshot&&<span className={infoPillClass}><status.Icon aria-hidden="true" className="size-3.5"/>{status.label}</span>}
       actions={snapshot&&publicHref&&<Link className={actionButtonClass("quiet",true)} href={publicHref} prefetch={false} aria-label="View public profile" title="View public profile"><Eye className="size-5" aria-hidden="true"/></Link>}/>
     {query.projectCreditSaved==="1"&&<RedirectSuccessToast message="Project Credit saved." parameter="projectCreditSaved"/>}
     {query.creditSaved==="1"&&<RedirectSuccessToast message="Publication credit saved." parameter="creditSaved"/>}
     {query.collaborationSaved==="1"&&<RedirectSuccessToast message="Name saved." parameter="collaborationSaved"/>}
     {query.saved==="1" && <RedirectSuccessToast message="Profile saved." parameter="saved"/>}
-    {query.unpublished==="1" && <RedirectSuccessToast message="Profile unpublished." parameter="unpublished"/>}
-    {query.error && errors[query.error] && <StatusNotice tone="error">{errors[query.error]}</StatusNotice>}
+    {error && <StatusNotice tone="error">{error}</StatusNotice>}
     {!snapshot||!username ? <StatusNotice tone="warning" retry>Your saved profile could not be loaded. Nothing was changed.</StatusNotice> :
-      <ProfileForm projectBioAvailable={!!bioVisibility?.enabled} key={snapshot.revision} action={saveProfileDraft} unpublishAction={unpublishProfile} initial={{...d,show_photo_public:false}} revision={snapshot.revision} projects={profileProjectList} identity={
+      <ProfileForm projectBioAvailable={!!bioVisibility?.enabled} key={snapshot.revision} action={saveProfileDraft} portfolio={portfolio} initial={{...d,show_photo_public:false}} revision={snapshot.revision} projects={profileProjectList} footer={(manageLinks||manageWorks)&&<nav aria-label="Profile management" className="flex min-w-0 flex-wrap gap-1 border-t border-border-subtle pt-2">
+        {manageLinks&&<Link className={actionButtonClass("quiet")} href="/profile/shares"><Share2 aria-hidden="true" className="size-4"/> Manage share links</Link>}
+        {manageWorks&&<Link className={actionButtonClass("quiet")} href="/profile/publications"><LibraryBig aria-hidden="true" className="size-4"/> Published works</Link>}
+      </nav>} identity={
           <section aria-label="Profile identity" className="grid min-w-0 gap-3 rounded-2xl bg-md-surface-container p-3 sm:p-4">
             <div className="grid min-w-0 grid-cols-[5.5rem_minmax(0,1fr)] items-start gap-3 sm:grid-cols-[6.5rem_minmax(0,1fr)]">
               <AvatarPicker initial={parseAvatar(d.avatar_look)} available={!avatarCapability.error&&avatarCapability.data===true} revision={snapshot.revision}/>
@@ -138,7 +125,7 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
               {(credit||projectCredits)&&<Link href="/profile/credits" className="flex min-h-11 items-center justify-between gap-2 border-t border-border-subtle pt-2 text-sm font-medium text-fg-primary focus-visible:outline-2 focus-visible:outline-focus-ring">Manage credits <ChevronDown aria-hidden="true" className="size-4 -rotate-90 rtl:rotate-90"/></Link>}
           </section>}>
           <div data-profile-editor-sections className="grid min-w-0 divide-y divide-border-subtle rounded-xl border border-border-subtle bg-md-surface-container">
-          <details name="profile-panel" open={initialPanel==="privacy"} className={`${section} group`}>
+          <details name="profile-panel" data-panel="privacy" className={`${section} group`}>
             <summary className={summary}><Shield aria-hidden="true" className="size-4 shrink-0" /> Privacy <SectionArrow/></summary>
             <div className="grid gap-1 border-t border-border-subtle p-3 sm:p-4">
             {privacy&&<input type="hidden" name="profile_privacy_version" value={privacy.version}/>}
@@ -151,6 +138,14 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
               <input type="hidden" name="profile_section_visibility_present" value="1"/>
               {sectionVisibility.show_photo_public&&<input type="hidden" name="show_photo_public" value="1"/>}{profileSectionVisibilityFields.filter(([key])=>key!=="show_photo_public").map(([key,title])=><Switch key={key} name={key} label={key==="show_bio_public"?"Show bio on my public profile":title} defaultChecked={sectionVisibility[key]} grouped/>)}
             </fieldset>}
+            {portfolio?.enabled&&<fieldset className="mt-2 grid min-w-0 gap-0.5 border-t border-border-subtle pt-2">
+              <legend className="text-xs font-semibold text-fg-secondary">Public counts</legend>
+              <p className="text-xs text-fg-secondary">Published work only. Private writing is never counted.</p>
+              <input type="hidden" name="contribution_counts_present" value="1"/><input type="hidden" name="portfolio_revision" value={portfolio.revision}/>
+              <Switch name="show_commentary_count" label="Commentary" defaultChecked={portfolio.showCommentary} grouped/>
+              <Switch name="show_article_count" label="Articles" defaultChecked={portfolio.showArticles} grouped/>
+              <Switch name="show_project_count" label="Projects" defaultChecked={portfolio.showProjects} grouped/>
+            </fieldset>}
             {bioVisibility&&(bioVisibility.enabled||bioVisibility.visible)&&<div className="mt-2 grid gap-1 border-t border-border-subtle pt-2">
               <input type="hidden" name="project_bio_present" value="1"/>
               <Switch name="show_bio_project" label="Show my bio to project collaborators" defaultChecked={bioVisibility.visible}/>
@@ -160,14 +155,18 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
 
             </div>
           </details>
-          <details name="profile-panel" id="profile-more" open={initialPanel==="details"} className={`${section} group`}>
+          {totals&&<details name="profile-panel" className={`${section} group`}>
+            <summary className={summary}><PenLine aria-hidden="true" className="size-4 shrink-0" /> Contributions <SectionArrow/></summary>
+            <div className="grid min-w-0 gap-2 border-t border-border-subtle p-3 sm:px-4"><PrivateContributionTotals value={totals}/><p className="text-xs text-fg-secondary">Only you can see these totals.</p></div>
+          </details>}
+          <details name="profile-panel" id="profile-more" data-panel="details" className={`${section} group`}>
             <summary className={summary}><Pencil aria-hidden="true" className="size-4 shrink-0" /> More profile details <SectionArrow /></summary>
             <div className="grid min-w-0 gap-3 border-t border-border-subtle px-3 py-3 sm:grid-cols-2 sm:px-4">
               <ProfileLanguageField initial={d.primary_language}/>
               {d.image_data && <label className={check}><input type="checkbox" name="remove_image"/> Remove previously saved photo</label>}
             </div>
           </details>
-          <details name="profile-panel" open={initialPanel==="websites"} className={`${section} group`}>
+          <details name="profile-panel" data-panel="websites" className={`${section} group`}>
             <summary className={summary}><Link2 aria-hidden="true" className="size-4 shrink-0" /> Websites <SectionArrow /></summary>
             <div className="grid min-w-0 gap-3 border-t border-border-subtle px-3 py-3 sm:grid-cols-2 sm:px-4">
               <label className={label}>Author website<input name="author_url" type="url" placeholder="https://" className={field} defaultValue={d.author_url} maxLength={300}/></label>
@@ -176,7 +175,7 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
               {bookstoreAvailable&&<><input type="hidden" name="bookstore_visibility_present" value="1"/><label className={label}>Bookstore<input name="bookstore_url" type="url" placeholder="https://" className={field} defaultValue={d.bookstore_url??""} maxLength={300}/></label><Switch name="show_bookstore_public" label="Show bookstore on my public profile" defaultChecked={d.show_bookstore_public===true} grouped/></>}
             </div>
           </details>
-          <details name="profile-panel" open={initialPanel==="visibility"} className={`${section} group`}>
+          <details name="profile-panel" data-panel="visibility" className={`${section} group`}>
             <summary className={summary}><Shield aria-hidden="true" className="size-4 shrink-0" /> Religion and project visibility <SectionArrow /></summary>
             <div className="grid min-w-0 gap-3 border-t border-border-subtle px-3 py-3 sm:px-4">
               <TraditionFields religion={d.religion} denomination={d.denomination} showReligion={d.show_religion} showDenomination={d.show_denomination}/>
@@ -196,15 +195,8 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
             </fieldset>
           </details>
           </div>
-          <div className="flex flex-wrap items-center gap-2">
-            <IconAction action="save" label="Save profile" pendingLabel="Saving profile…"/>
-            <ProfilePreviewJump className={actionButtonClass("quiet")+" lg:hidden"}><Eye aria-hidden="true" className="size-4"/> Live preview</ProfilePreviewJump>
-          </div>
+          <ProfilePreviewJump className={actionButtonClass("quiet")+" justify-self-start lg:hidden"}><Eye aria-hidden="true" className="size-4"/> Live preview</ProfilePreviewJump>
       </ProfileForm>}
-      {(manageLinks||manageWorks)&&<nav aria-label="Profile management" className="flex min-w-0 flex-wrap gap-1 border-t border-border-subtle pt-2">
-        {manageLinks&&<Link className={actionButtonClass("quiet")} href="/profile/shares"><Share2 aria-hidden="true" className="size-4"/> Manage share links</Link>}
-        {manageWorks&&<Link className={actionButtonClass("quiet")} href="/profile/publications"><LibraryBig aria-hidden="true" className="size-4"/> Published works</Link>}
-      </nav>}
     </main>;
 }
 

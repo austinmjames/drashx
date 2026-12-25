@@ -831,7 +831,7 @@ try{
   const handle=(await serial(()=>actor(owner,()=>first("select public.my_username_status() data")))).data.handle;
   await serial(()=>actor(owner,()=>q("insert into public.public_profile_drafts(user_id,handle,public_name,published,publication_consent_at,publication_privacy_version) values($1,$2,'Portfolio fixture author',true,now(),$3)",[owner,handle,privacyVersion])));
   const publicState=(await serial(()=>actor(owner,()=>first("select public.my_project_publication($1) data",[project.id])))).data;
-  assert.equal((await serial(()=>actor(owner,()=>first("select public.set_my_project_publication_details($1,$2,$3,$4,$5::jsonb,$6::date,$7,null,true) data",[project.id,publicState.revision,publicState.current_title,publicState.current_about,JSON.stringify(publicState.current_icon),publicState.current_start_date,publicState.current_collaborator_count])))).data,true);
+  assert.equal((await serial(()=>actor(owner,()=>first("select public.set_my_project_publication_details($1,$2,$3,$4,$5::jsonb,$6::date,$7,null,true) data",[project.id,publicState.revision,publicState.current_title,publicState.current_about,JSON.stringify(publicState.current_badge),publicState.current_start_date,publicState.current_collaborator_count])))).data,true);
   const article=await serial(()=>actor(owner,()=>first("insert into public.chapter_intro_articles(project_id,scope,title,body) values($1,'project','Portfolio article','Public article body') returning id",[project.id])));
   const publish=async(kind,id)=>{const state=(await serial(()=>actor(owner,()=>first("select public.my_work_publication($1,$2,$3) data",[project.id,kind,id])))).data;const result=(await serial(()=>actor(owner,()=>first("select public.submit_work_publication($1,$2,$3,0,$4,'Public Pen') data",[project.id,kind,id,state.source_hash])))).data;assert(result);return result;};
   const commentId=await publish("commentary",commentary.id),articleId=await publish("article",article.id);
@@ -842,24 +842,32 @@ try{
    const c=await make(owner,width),p=await c.newPage();p.setDefaultTimeout(20000);
    const guest=await make(null,width),g=await guest.newPage();g.setDefaultTimeout(20000);
    if(width===390){await p.goto(base+"/profile");await p.getByRole("link",{name:"Published works",exact:true}).click();}else await p.goto(base+"/profile/publications");
-   await p.getByRole("heading",{name:"My contributions",exact:true}).waitFor();
-   const panel=p.getByRole("region",{name:"Portfolio settings",exact:true});await panel.waitFor();
+      const panel=p.getByRole("region",{name:"Portfolio settings",exact:true});await panel.waitFor();
    const picker=panel.getByRole("group",{name:"Select up to 50 works",exact:true});
    await picker.getByRole("checkbox",{name:/Portfolio article/}).check();
    await picker.getByRole("checkbox",{name:/Fixture commentary/}).check();
    assert.equal(await picker.getByRole("checkbox",{name:/PRIVATE ONLY NOTE/}).count(),0);
    await panel.getByRole("switch",{name:"Show selected published works",exact:true}).check();
-   await panel.getByRole("switch",{name:"Show count of my published commentary",exact:true}).check();
    await panel.getByRole("checkbox",{name:/I approve displaying/}).check();
    await panel.getByRole("button",{name:"Save portfolio",exact:true}).click();await p.waitForURL(/portfolioSaved=1/);
    const current=(await serial(()=>actor(null,()=>first("select public.read_public_profile_portfolio($1) data",[handle])))).data;
-   assert.deepEqual(current.works.map(w=>w.id),[articleId,commentId]);assert.equal(current.commentary,1);assert.equal(current.projects,null);assert.equal(current.articles,null);assert.equal(current.translated_verses,null);
+   assert.deepEqual(current.works.map(w=>w.id),[articleId,commentId]);assert.equal(current.commentary,null);assert.equal(current.projects,null);assert.equal(current.articles,null);assert.equal(current.translated_verses,null);
    await g.goto(base+"/people/"+handle);
-   const portfolio=g.getByRole("region",{name:"Public author portfolio"});await portfolio.waitFor();
+   const portfolio=g.getByRole("region",{name:"Published works",exact:true});await portfolio.waitFor();
    assert.deepEqual(await portfolio.getByRole("link").evaluateAll(nodes=>nodes.map(n=>n.getAttribute("href"))),["/published-works/"+articleId,"/published-works/"+commentId]);
    assert(!(await g.content()).includes("PRIVATE ONLY NOTE"));assert(!JSON.stringify(current).includes(unlisted));
+   // Counts are chosen with the profile's own Save, beside unrelated edits, and leave the chosen works alone.
+   assert.equal(await g.getByRole("region",{name:"Contributions",exact:true}).count(),0);
+   await p.goto(base+"/profile");await p.locator("summary").filter({hasText:"Privacy"}).click();
+   const counts=p.getByRole("group",{name:"Public counts",exact:true});for(const name of ["Commentary","Articles","Projects"])assert(!await counts.getByRole("switch",{name,exact:true}).isChecked());
+   await counts.getByRole("switch",{name:"Commentary",exact:true}).check();await p.locator("#profile-preview").getByRole("region",{name:"Contributions",exact:true}).getByText("1",{exact:true}).waitFor();
+   await p.getByRole("button",{name:"Save profile",exact:true}).click();await p.waitForURL(u=>u.pathname==="/people/"+handle);
+   const counted=(await serial(()=>actor(null,()=>first("select public.read_public_profile_portfolio($1) data",[handle])))).data;
+   assert.deepEqual(counted.works.map(w=>w.id),[articleId,commentId]);assert.equal(counted.commentary,1);assert.equal(counted.articles,null);assert.equal(counted.projects,null);
+   await g.reload();await g.getByRole("region",{name:"Contributions",exact:true}).getByText("1",{exact:true}).waitFor();assert.equal(await g.getByRole("region",{name:"Projects",exact:true}).count(),0);
+   await p.goto(base+"/profile/publications");await panel.waitFor();
    if(width===1280){
-     const outside=await make(viewer,width),outsidePage=await outside.newPage();await outsidePage.goto(base+"/profile/publications");await outsidePage.getByRole("heading",{name:"My contributions",exact:true}).waitFor();assert.equal(await outsidePage.getByText("Portfolio article",{exact:true}).count(),0);assert.equal(await outsidePage.getByText("Fixture commentary",{exact:true}).count(),0);await outside.close();
+     const outside=await make(viewer,width),outsidePage=await outside.newPage();await outsidePage.goto(base+"/profile/publications");await outsidePage.getByRole("region",{name:"Portfolio settings",exact:true}).waitFor();assert.equal(await outsidePage.getByText("Portfolio article",{exact:true}).count(),0);assert.equal(await outsidePage.getByText("Fixture commentary",{exact:true}).count(),0);await outside.close();
      assert.equal((await serial(()=>actor(owner,()=>first("select public.withdraw_work_publication($1,1) data",[commentId])))).data,true);
      await g.reload();await portfolio.getByRole("link",{name:/Portfolio article/}).waitFor();assert.equal(await portfolio.getByRole("link",{name:/Fixture commentary/}).count(),0);
      const changed=(await serial(()=>actor(null,()=>first("select public.read_public_profile_portfolio($1) data",[handle])))).data;assert.equal(changed.commentary,0);
@@ -869,7 +877,7 @@ try{
      await g.reload();await g.getByRole("heading",{name:"Portfolio fixture author",exact:true}).waitFor();await portfolio.waitFor({state:"hidden"});
      await p.reload();await panel.getByText(/Public portfolio settings are temporarily unavailable/).waitFor();
    }
-   const hidePortfolio=panel.getByRole("button",{name:"Hide portfolio and public totals",exact:true});await hidePortfolio.click();await hidePortfolio.waitFor({state:"hidden"});
+   const hidePortfolio=panel.getByRole("button",{name:"Hide works and counts",exact:true});await hidePortfolio.click();await hidePortfolio.waitFor({state:"hidden"});
    let stillActive=true;for(let attempt=0;attempt<40&&stillActive;attempt++){stillActive=(await serial(()=>first("select show_works or show_project_count or show_commentary_count or show_article_count active from private.profile_portfolios where user_id=$1",[owner]))).active;if(stillActive)await sleep(100);}
    if(stillActive)console.log("Hide action did not finish",p.url(),(await p.locator("body").innerText()).slice(-900));
    assert.equal(stillActive,false);
@@ -1398,7 +1406,7 @@ try{
    const c=await make(recipient,width),p=await c.newPage();p.setDefaultTimeout(20000);
    const guest=await make(null,width),g=await guest.newPage();g.setDefaultTimeout(20000);
    const status="Synthetic status "+width,bio="Private bio "+width,site="https://private-"+width+".example";
-   await p.goto(base+"/profile");await p.getByText("Privacy",{exact:true}).click();await p.getByLabel("Published profile name",{exact:true}).fill("Visibility fixture");await p.getByLabel("Bio",{exact:true}).fill(bio);
+   await p.goto(base+"/profile");await p.getByText("Privacy",{exact:true}).click();await p.getByLabel("Public profile name",{exact:true}).fill("Visibility fixture");await p.getByLabel("Bio",{exact:true}).fill(bio);
    await p.getByText("More profile details",{exact:true}).click();await p.getByRole("textbox",{name:"Status update",exact:true}).fill(status);
    await p.getByText("Websites",{exact:true}).click();await p.getByRole("textbox",{name:"Author website",exact:true}).fill(site);
    const bookstore="https://bookstore-"+width+".example/";const bookSwitch=p.getByRole("switch",{name:"Show bookstore on my public profile",exact:true});await p.getByRole("textbox",{name:"Bookstore",exact:true}).fill(bookstore);assert(!await bookSwitch.isChecked());
@@ -1406,7 +1414,7 @@ try{
    const section=p.getByRole("group",{name:"Public profile details",exact:true});
    const switchStatus=section.getByRole("switch",{name:"Status update",exact:true}),switchBio=section.getByRole("switch",{name:"Show bio on my public profile",exact:true}),switchFollowers=section.getByRole("switch",{name:"Follower count",exact:true}),switchFollowing=section.getByRole("switch",{name:"Following count",exact:true});
    assert(!await switchStatus.isChecked());assert(!await switchBio.isChecked());assert(!await switchFollowers.isChecked());assert(!await switchFollowing.isChecked());
-   await p.getByRole("checkbox",{name:"Publish profile",exact:true}).check();await p.getByRole("button",{name:"Save profile",exact:true}).click();await p.waitForURL(u=>u.pathname==="/people/"+handle);
+   await p.getByRole("radio",{name:"Unlisted",exact:true}).check({force:true});await p.getByRole("button",{name:"Save profile",exact:true}).click();await p.waitForURL(u=>u.pathname==="/people/"+handle);
    const hidden=(await serial(()=>actor(null,()=>first("select public.read_public_profile($1) data",[handle])))).data;
    assert.equal(hidden.bio,"");assert.equal(hidden.status,"");assert.equal(hidden.author_url,"");assert.equal(hidden.bookstore_url,"");assert.equal(hidden.followers_count,null);assert.equal(hidden.following_count,null);
    await serial(()=>actor(owner,()=>q("select public.set_profile_follow($1,true)",[handle])));
@@ -1436,7 +1444,7 @@ try{
     const reader=await make(owner,width),r=await reader.newPage();r.setDefaultTimeout(20000);
     const spectator=await make(viewer,width),v=await spectator.newPage();v.setDefaultTimeout(20000);
     const guest=await make(null,width),g=await guest.newPage();g.setDefaultTimeout(20000);
-    await p.goto(base+"/profile");await p.getByText("Privacy",{exact:true}).click();await p.getByLabel("Published profile name",{exact:true}).fill("Synthetic Collaborator");await p.getByLabel("Bio",{exact:true}).fill(sample);
+    await p.goto(base+"/profile");await p.getByLabel("Public profile name",{exact:true}).fill("Synthetic Collaborator");await p.getByLabel("Bio",{exact:true}).fill(sample);
     await p.getByText("Privacy",{exact:true}).click();
     const projectBox=p.getByRole("switch",{name:"Show my bio to project collaborators",exact:true}),publicBox=p.getByRole("switch",{name:"Show bio on my public profile",exact:true});
     assert(!await projectBox.isChecked());assert(!await publicBox.isChecked());await projectBox.check();
@@ -1450,7 +1458,7 @@ try{
     await r.goto(base+"/projects/unshared-fixture?tab=people");assert.equal(await r.getByText(sample,{exact:true}).count(),0);
     assert.equal((await serial(()=>actor(null,()=>first("select public.read_public_profile($1) data",[handle])))).data,null);
     // Publishing a profile still excludes the Bio until public Bio is separately enabled.
-    await p.goto(base+"/profile");await p.getByText("Privacy",{exact:true}).click();await p.getByRole("checkbox",{name:"Publish profile",exact:true}).check();
+    await p.goto(base+"/profile");await p.getByText("Privacy",{exact:true}).click();await p.getByRole("radio",{name:"Unlisted",exact:true}).check({force:true});
     await p.getByRole("button",{name:"Save profile",exact:true}).click();await p.waitForURL(u=>u.pathname==="/people/"+handle);
     assert.equal((await serial(()=>actor(null,()=>first("select public.read_public_profile($1) data",[handle])))).data.bio,"");
     await g.goto(base+"/people/"+handle);await g.getByRole("heading",{name:"Synthetic Collaborator",exact:true}).waitFor();assert.equal(await g.getByText(sample,{exact:true}).count(),0);assert(!(await g.content()).includes("Project collaborator bio at "+width));
@@ -1463,7 +1471,7 @@ try{
       await p.goto(base+"/profile");await p.getByText("Privacy",{exact:true}).click();await projectBox.check();
       await p.getByRole("button",{name:"Save profile",exact:true}).click();await p.waitForURL(u=>u.pathname==="/people/"+handle);
       await serial(()=>q("update private.project_bio_controls set enabled=false"));
-      await p.goto(base+"/profile");await p.getByText("Privacy",{exact:true}).click();await p.getByText("Sharing is paused; you can still withdraw your saved choice.",{exact:true}).waitFor();await projectBox.uncheck();
+      await p.goto(base+"/profile");await p.getByText("Privacy",{exact:true}).click();await p.getByText("Sharing is paused. You can still turn this off.",{exact:true}).waitFor();await projectBox.uncheck();
       await p.getByRole("button",{name:"Save profile",exact:true}).click();await p.waitForURL(u=>u.pathname==="/people/"+handle);
       assert.equal((await serial(()=>first("select show_bio_project from public.public_profile_drafts where user_id=$1",[recipient]))).show_bio_project,false);
       await serial(()=>q("update private.project_bio_controls set enabled=true"));

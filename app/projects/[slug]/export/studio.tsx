@@ -107,7 +107,7 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
   const validContent = values.original || values.translation || values.commentary;
   const validRange = values.range === "project" ? values.bookIds.length > 0 : Boolean(book && (values.range !== "chapters" || (values.start >= 1 && values.end >= values.start && values.end <= maxChapter)));
   const current = preview?.settings === JSON.stringify(values);
-  const previewReady = current && pending !== "preview" && !message;
+  const previewReady = current && pending !== "preview";
   function goToPreview() {
     const heading = previewHeading.current;
     if (!heading) return;
@@ -147,25 +147,40 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
     const settings = JSON.stringify(values);
     const controller = new AbortController();
     requestRef.current = controller;
+    // A new proof may reflect changed manuscript content even when settings are identical.
+    // Never expose a previous download while rebuilding, or after a failed rebuild.
+    if (intent === "preview") {
+      if (urlRef.current) URL.revokeObjectURL(urlRef.current);
+      urlRef.current = undefined;
+      setPreview(undefined);
+    }
     function fail(text: string) {
       // Single inline error surface avoids duplicating persistent error toast + inline text (#429 / #332).
       setMessage(text);
     }
     try {
       const response = await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({intent,options:values}),signal:controller.signal});
-      if (response.headers.get("content-type")?.startsWith("application/pdf")) {
-        if (urlRef.current) URL.revokeObjectURL(urlRef.current);
-        urlRef.current = URL.createObjectURL(await response.blob());
+      if (response.ok && intent === "preview" && response.headers.get("content-type")?.startsWith("application/pdf")) {
         const warning = response.headers.get("X-DrashX-KDP-Warning");
         const filename = /filename="([a-z0-9-]+\.pdf)"/i.exec(response.headers.get("Content-Disposition") ?? "")?.[1];
-        setPreview({url:urlRef.current,filename,warning:warning ? decodeURIComponent(warning) : undefined,count:Number(response.headers.get("X-DrashX-Pages")),notices:JSON.parse(decodeURIComponent(response.headers.get("X-DrashX-Export-Notices") ?? "[]")),warnings:JSON.parse(decodeURIComponent(response.headers.get("X-DrashX-Export-Warnings") ?? "[]")),settings});
+        const count = Number(response.headers.get("X-DrashX-Pages"));
+        const notices = JSON.parse(decodeURIComponent(response.headers.get("X-DrashX-Export-Notices") ?? "[]"));
+        const warnings = JSON.parse(decodeURIComponent(response.headers.get("X-DrashX-Export-Warnings") ?? "[]"));
+        if (!Number.isSafeInteger(count) || count < 1 || !Array.isArray(notices) || !Array.isArray(warnings) || ![...notices,...warnings].every(text=>typeof text === "string")) throw new Error("Invalid PDF details");
+        const warningText = warning ? decodeURIComponent(warning) : undefined;
+        const blob = await response.blob();
+        if (controller.signal.aborted || requestRef.current !== controller) return;
+        if (!blob.size) throw new Error("Empty PDF");
+        const url = URL.createObjectURL(blob);
+        urlRef.current = url;
+        setPreview({url,filename,warning:warningText,count,notices,warnings,settings});
         return;
       }
       const result = await response.json();
+      if (controller.signal.aborted || requestRef.current !== controller) return;
       if (!response.ok) { fail(result.error || "The request failed."); return; }
       if (intent === "save") { showActionToast("Project defaults saved."); return; }
-      if (urlRef.current) URL.revokeObjectURL(urlRef.current);
-      urlRef.current = undefined;
+      if (!Number.isSafeInteger(result.pageCount) || result.pageCount < 1) throw new Error("Invalid preview details");
       setPreview({count:result.pageCount,warning:result.warning,notices:result.notices ?? [],warnings:result.warnings ?? [],settings});
     } catch (error) {
       if (!(error instanceof Error && error.name === "AbortError")) fail("The request did not finish. Try again.");
