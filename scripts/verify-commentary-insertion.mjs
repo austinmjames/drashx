@@ -291,7 +291,7 @@ try {
       const panel=width<768?page.getByRole("dialog",{name:"Commentary",exact:true}):page.getByRole("complementary",{name:"Commentary panel"});
       const card=panel.locator("#commentary-101");
       if(width>=768)await card.hover();
-      await card.getByRole("button",{name:"Commentary options",exact:true}).click();
+      await card.getByRole("button",{name:"Editor options",exact:true}).click();
       await page.getByRole("dialog",{name:"Commentary actions",exact:true}).getByRole("button",{name:"Edit commentary",exact:true}).click();
       const composer=panel.getByRole("region",{name:"Edit commentary editor",exact:true});
       const body=composer.getByRole("textbox",{name:"Commentary",exact:true});
@@ -326,7 +326,7 @@ try {
           if(!await card.isVisible())await page.getByRole("button",{name:"Open commentary for Genesis 1:1",exact:true}).click();
           if(await composer.isVisible()) return;
           if(width>=768)await card.hover();
-          await card.getByRole("button",{name:"Commentary options",exact:true}).click();
+          await card.getByRole("button",{name:"Editor options",exact:true}).click();
           await page.getByRole("dialog",{name:"Commentary actions",exact:true}).getByRole("button",{name:"Edit commentary",exact:true}).click();
           await composer.waitFor();
         };
@@ -417,7 +417,7 @@ try {
       let {panel,card}=await open();
       const edit=async()=>{
         if(width>=768)await card.hover();
-        await card.getByRole("button",{name:"Commentary options",exact:true}).click();
+        await card.getByRole("button",{name:"Editor options",exact:true}).click();
         await page.getByRole("dialog",{name:"Commentary actions",exact:true}).getByRole("button",{name:"Edit commentary",exact:true}).click();
         const edit=panel.getByRole("region",{name:"Edit commentary editor",exact:true});
         await edit.getByText("Footnotes (2)",{exact:true}).click();
@@ -488,7 +488,7 @@ try {
       const panel=width<768?page.getByRole("dialog",{name:"Commentary",exact:true}):page.getByRole("complementary",{name:"Commentary panel"});
       const card=panel.locator("#commentary-101");
       if(width>=768)await card.hover();
-      await card.getByRole("button",{name:"Commentary options",exact:true}).click();
+      await card.getByRole("button",{name:"Editor options",exact:true}).click();
       await page.getByRole("dialog",{name:"Commentary actions",exact:true}).getByRole("button",{name:"Edit commentary",exact:true}).click();
       const edit=panel.getByRole("region",{name:"Edit commentary editor",exact:true});
       await edit.getByText("Footnotes (2)",{exact:true}).click();
@@ -748,7 +748,7 @@ try {
       await region.getByText("Insert between notes 1 and 2",{exact:true}).waitFor();
       await region.getByRole("button",{name:"Cancel",exact:true}).click();await region.waitFor({state:"hidden"});
       await panel.getByRole("button",{name:"Add commentary",exact:true}).click();
-      await region.getByText("Insert after the last note",{exact:true}).waitFor();
+      await region.getByRole("textbox",{name:"Title"}).waitFor();assert.equal(await region.getByText(/^Insert /).count(),0,"the usual place needs no explanation");
       await region.getByRole("button",{name:"Cancel",exact:true}).click();await region.waitFor({state:"hidden"});
       console.log(width,"hover/focus, touch controls, compact add, positions PASS");
       await context.close();
@@ -769,19 +769,19 @@ try {
       const region=panel.getByRole("region",{name:"Add commentary editor"});
       await region.getByRole("textbox",{name:"Title"}).fill("Advanced layout "+width+" "+height);
       await region.getByRole("textbox",{name:"Commentary",exact:true}).fill("Draft with advanced controls.");
-      const advanced=region.locator("summary").filter({hasText:"Advanced"});
+      const advanced=region.getByRole("button",{name:"Editor options",exact:true});
       const scrollY=await page.evaluate(()=>window.scrollY);
       if(width<768) await advanced.tap();else {await advanced.focus();await advanced.press("Enter");}
       const type=region.getByRole("combobox",{name:"Type",exact:true});
       const nativeType=region.locator('select[name="style"]');
       const end=region.locator('[name="end"]');
       await type.waitFor();
-      await page.waitForFunction(()=>{const e=document.querySelector('[data-studio-expanded-editor] details[open] [name="end"]');if(!e)return false;const r=e.getBoundingClientRect(), s=e.closest("[data-studio-expanded-editor]").getBoundingClientRect();return r.bottom<=Math.min(s.bottom,innerHeight)+1&&r.top>=s.top;});
-      const geometry=await region.evaluate(el=>{const details=el.querySelector('details:has([name="style"])'),footer=el.querySelector("[data-studio-editor-actions]");return {fields:details.getBoundingClientRect().bottom,footer:footer.getBoundingClientRect().top,position:getComputedStyle(footer).position};});
-      assert(geometry.fields<=geometry.footer,JSON.stringify(geometry));
+      await page.waitForFunction(()=>{const e=document.querySelector('[data-studio-expanded-editor] [id$="-options"]:not([hidden]) [name="end"]');if(!e)return false;const r=e.getBoundingClientRect(), s=e.closest("[data-studio-expanded-editor]").getBoundingClientRect();return r.bottom<=Math.min(s.bottom,innerHeight)+1&&r.top>=s.top;});
+      const geometry=await region.evaluate(el=>{const details=el.querySelector('[id$="-options"]'),footer=el.querySelector("[data-studio-editor-actions]");return {fields:details.getBoundingClientRect().top,footer:footer.getBoundingClientRect().bottom,position:getComputedStyle(footer).position};});
+      assert(geometry.fields>=geometry.footer-1,JSON.stringify(geometry));
       assert.notEqual(geometry.position,"sticky");
       assert.equal(await page.evaluate(()=>window.scrollY),scrollY,"reader remains in place");
-      if(width>=768){await advanced.press("Tab");assert.equal(await type.evaluate(e=>e===document.activeElement),true);await type.press("Tab");assert.equal(await end.evaluate(e=>e===document.activeElement),true);}
+      if(width>=768){await region.getByRole("button",{name:"Save commentary",exact:true}).press("Tab");assert.equal(await type.evaluate(e=>e===document.activeElement),true);await type.press("Tab");assert.equal(await end.evaluate(e=>e===document.activeElement),true);}
       await type.click();await page.getByRole("listbox",{name:"Type",exact:true}).getByRole("option",{name:"Boxed",exact:true}).click();if(await end.evaluate(e=>e.tagName==="SELECT")){await region.getByRole("combobox",{name:"Ending verse"}).click();await page.getByRole("listbox",{name:"Ending verse"}).getByRole("option",{name:"2",exact:true}).click();}else await end.fill("2");
       await advanced.click();await advanced.click();
       assert.equal(await nativeType.inputValue(),"note");assert.equal(await end.inputValue(),"2");
@@ -791,7 +791,7 @@ try {
       assert.equal(inserts.length,before+1);assert.equal(inserts.at(-1).p_style,"note");assert.equal(inserts.at(-1).p_end,2);
       if(width>=768){await beforeNote.focus();await beforeNote.press("Enter");}else await beforeNote.click();
       await region.getByRole("textbox",{name:"Commentary",exact:true}).fill("Cancel this draft");
-      await region.locator("summary").filter({hasText:"Advanced"}).click();
+      await region.getByRole("button",{name:"Editor options",exact:true}).click();
       await region.getByRole("button",{name:"Cancel",exact:true}).click();
       await page.getByRole("dialog",{name:"Discard unsaved commentary changes?",exact:true}).getByRole("button",{name:"Discard draft",exact:true}).click();
       await region.waitFor({state:"hidden"});
@@ -906,18 +906,18 @@ try {
       }
       assert.equal(await panel.getByText(body,{exact:true}).count(),1);
       const card=panel.locator("[data-commentary-order-item]").filter({hasText:body});
-      await card.getByRole("button",{name:"Commentary options",exact:true}).click();
+      await card.getByRole("button",{name:"Editor options",exact:true}).click();
       await card.getByRole("button",{name:"Edit commentary",exact:true}).click();
       await card.getByRole("textbox",{name:"Commentary",exact:true}).fill(body+" edited");
       await card.getByRole("button",{name:"Save commentary",exact:true}).click();
       await card.getByText(body+" edited",{exact:true}).waitFor();
       assert.equal((await position()).path,before.path);
-      await card.getByRole("button",{name:"Commentary options",exact:true}).click();
+      await card.getByRole("button",{name:"Editor options",exact:true}).click();
       page.once("dialog",dialog=>dialog.dismiss());
       await card.getByRole("button",{name:"Delete commentary",exact:true}).click();
       assert.equal(await card.count(),1);
       const deletion = card.getByRole("button",{name:"Delete commentary",exact:true});
-      if (!(await deletion.isVisible())) await card.getByRole("button",{name:"Commentary options",exact:true}).click();
+      if (!(await deletion.isVisible())) await card.getByRole("button",{name:"Editor options",exact:true}).click();
       page.once("dialog",dialog=>dialog.accept());
       await card.getByRole("button",{name:"Delete commentary",exact:true}).click();
       await card.waitFor({state:"detached"});

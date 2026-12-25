@@ -18,7 +18,7 @@ for (const file of readdirSync("app", { recursive: true, encoding: "utf8" }).fil
   const source = readFileSync(`app/${file}`, "utf8");
   for (const row of source.matchAll(/<(?:div|nav)\b[^>]*>/gu)) {
     const marksChoice = /aria-(?:pressed|selected|current)=/u.test(source.slice(row.index, row.index + 700));
-    if (!marksChoice || !/role="(?:group|tablist)"|^<nav/u.test(row[0]) || row[0].includes("Formatting controls")) continue;
+    if (!marksChoice || !/role="(?:group|tablist)"|^<nav/u.test(row[0])) continue;
     assert.doesNotMatch(row[0], /rounded-(?:full|xl|2xl)[^"`]*\bbg-[\w-]+[^"`]*\bp-1\b/u, `${file} uses segmentTrackClass`);
   }
 }

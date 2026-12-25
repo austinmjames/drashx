@@ -153,14 +153,14 @@ try{
     await p.getByRole("button",{name:/Open commentary for/}).first().click();
     await p.getByRole("button",{name:"Add commentary",exact:true}).filter({visible:true}).first().click();
     const region=p.getByRole("region",{name:"Add commentary editor",exact:true});
-    await region.locator("summary").filter({hasText:"Advanced"}).click();
+    await region.getByRole("button",{name:"Editor options",exact:true}).click();
     await selectMenu(p,region,"Type","Callout","callout");
     const ending=region.getByRole("combobox",{name:"Ending verse"});await ending.click();
     const list=p.getByRole("listbox",{name:"Ending verse"});const option=list.getByRole("option").nth(2);await option.click();
     const data=await region.locator("form").evaluate(form=>Object.fromEntries(new FormData(form)));
     assert.equal(data.style,"callout");assert.notEqual(data.end,"");
     assert.equal(await region.getByRole("textbox",{name:"Title"}).getAttribute("required"),"");
-    await region.locator("summary").filter({hasText:"Advanced"}).click();await region.locator("summary").filter({hasText:"Advanced"}).click();
+    await region.getByRole("button",{name:"Editor options",exact:true}).click();await region.getByRole("button",{name:"Editor options",exact:true}).click();
     assert.equal(await region.locator('select[name="end"]').inputValue(),data.end);
     await region.getByRole("button",{name:"Cancel",exact:true}).click();await region.waitFor({state:"hidden"});
     console.log(width,"styled Type and ending verse menus, form values and expansion retain state PASS");await c.close();
@@ -348,7 +348,7 @@ try{
   await p.getByText("Credits",{exact:true}).click();await p.getByRole("button",{name:"Add Credit",exact:true}).click();const firstRole=p.getByRole("list",{name:"Credits in print order"}).getByRole("combobox",{name:/Credit .* role/}).first();await firstRole.click();await p.getByRole("listbox",{name:/Credit .* role/}).getByRole("option",{name:"Contributor",exact:true}).click();
   await p.goto(base+"/projects/search-fixture/commentary/joel/3");await p.getByRole("button",{name:/Open commentary for/}).first().click();
   await p.getByRole("button",{name:"Add commentary",exact:true}).filter({visible:true}).first().click();
-  const advanced=p.getByText("Advanced",{exact:true}).filter({visible:true});if(await advanced.count()){await advanced.click();await selectMenu(p,p,"Type","Callout","callout");assert.equal(await p.locator('select[name="style"]').inputValue(),"callout");}
+  const advanced=p.getByRole("button",{name:"Editor options",exact:true}).filter({visible:true});if(await advanced.count()){await advanced.click();await selectMenu(p,p,"Type","Callout","callout");assert.equal(await p.locator('select[name="style"]').inputValue(),"callout");}
   await c.close();
  }
  if(!articlePickerOnly&&!languageLayoutOnly&&!styledMenuOnly&&!allExportMenusOnly&&!editorMenuOnly){const c=await browser.newContext({viewport:{width:390,height:860},forcedColors:"active"});

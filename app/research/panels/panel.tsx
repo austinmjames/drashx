@@ -86,7 +86,7 @@ export function Panel({ id, place, follow, text, naming, links, otherSlug, handR
         <input key={`${key}${label}${wrong ? "" : opened}`} name="passage" type="text" dir="auto" maxLength={100} autoComplete="off" spellCheck={false} enterKeyHint="go" aria-label={`${side} passage`} aria-invalid={wrong || undefined} defaultValue={label} className={`${inputClass} w-full px-2!`} onFocus={event => event.currentTarget.select()} />
       </form>
       {step(chapter?.next, "Next chapter", ChevronRight)}
-      <div className="w-26 shrink-0 lg:w-44"><SelectMenu label={`${side} passage text`} fullWidth oneLine value={mode} onChange={onText}
+      <div className="w-26 shrink-0 lg:w-44"><SelectMenu quiet label={`${side} passage text`} fullWidth oneLine value={mode} onChange={onText}
         options={[{ value: "original", label: "Original" }, { value: "translation", label: "English" }, { value: "both", label: "Both" }, ...(chapter?.publicTranslationChoices ?? []).map(choice => ({ value: choice.slug, label: choice.title }))]} /></div>
     </div>
     {wrong && <StatusNotice tone="warning">Enter a passage, such as Genesis 1.</StatusNotice>}

@@ -46,7 +46,7 @@ export function ExportBookSelection({ roots, books, coverage, naming, ids, onCha
         <h3 id={`${uid}-available`} className="flex items-center gap-2 text-sm font-semibold">
           <LibraryBig aria-hidden="true" className="size-4 shrink-0" /> Book picker
         </h3>
-        <SelectMenu label="Filter available books" descriptionId={`${uid}-filter-help`} value={activeFilter}
+        <SelectMenu quiet label="Filter available books" descriptionId={`${uid}-filter-help`} value={activeFilter}
           options={EXPORT_BOOK_FILTERS.filter(option=>coverage||option.value==="all")} onChange={setFilter}
           icon={<Filter aria-hidden="true" className="size-4 shrink-0 text-fg-secondary"/>}/>
       </div>

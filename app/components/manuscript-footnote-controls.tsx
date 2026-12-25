@@ -1,6 +1,7 @@
 "use client";
 
-import { IconAction } from "@/app/components/icon-action";
+import { EditorFooter, EditorToolbar, editorCardClass, editorTextClass, editorToolClass } from "./editor-chrome";
+import { semanticIcons } from "./semantic-icons";
 import { EditorContent, useEditor, useEditorState, type Editor } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import { EditorState } from "@tiptap/pm/state";
@@ -10,7 +11,7 @@ import {useActionConfirmation} from "./action-confirmation";
 import {showActionToast} from "./action-toast";
 import { CitationInsert, type ProjectSources } from "./citation-insert";
 import { dialogSurfaceClass } from "./dialog-surface";
-import { accountControlClass, accountSecondaryButtonClass } from "./account-fields";
+import { accountSecondaryButtonClass } from "./account-fields";
 import { FootnoteText } from "./footnote-text";
 import { footnoteEditorDocument, serializeFootnoteDocument } from "@/lib/footnote-format";
 import { footnoteEntries, newFootnoteKey } from "./manuscript-footnote-node";
@@ -23,8 +24,8 @@ const footnoteExtensions = [StarterKit.configure({
   blockquote:false,bold:false,bulletList:false,code:false,codeBlock:false,heading:false,
   horizontalRule:false,link:false,listItem:false,listKeymap:false,orderedList:false,strike:false,underline:false,
 })];
-export function ManuscriptFootnoteControls({ editor, icon, buttonClass, disabled, unlinked = [], changeUnlinked, confirmUnlinkedRemoval, sources, render }:{
-  editor: Editor | null; icon: React.ReactNode; buttonClass: string; disabled?: boolean;
+export function ManuscriptFootnoteControls({ editor, disabled, unlinked = [], changeUnlinked, confirmUnlinkedRemoval, sources, render }:{
+  editor: Editor | null; disabled?: boolean;
   sources?: ProjectSources;
   unlinked?: Unlinked[]; changeUnlinked?: (rows: Unlinked[]) => void;
   confirmUnlinkedRemoval?: (apply: () => void) => void;
@@ -46,7 +47,7 @@ export function ManuscriptFootnoteControls({ editor, icon, buttonClass, disabled
     enablePasteRules:false,
     editorProps:{attributes:{
       role:"textbox","aria-label":"Footnote text","aria-multiline":"true",
-      class:`${accountControlClass} min-h-32 py-2 font-normal whitespace-pre-wrap break-words`,
+      "data-editor-text":"",class:`${editorTextClass} min-h-32 whitespace-pre-wrap`,
       dir:"auto",
     }},
   });
@@ -90,10 +91,10 @@ export function ManuscriptFootnoteControls({ editor, icon, buttonClass, disabled
     }
     dialog.current?.close();
   }
-  const button = <button ref={addButton} type="button" aria-label="Add footnote" aria-haspopup="dialog"
+  const button = <button ref={addButton} type="button" aria-label="Add footnote" title="Add footnote" aria-haspopup="dialog"
     disabled={disabled || !editor || !footnoteEditor || notes.length + unlinked.length >= footnoteLimit}
-    className={buttonClass} onMouseDown={event=>event.preventDefault()}
-    onClick={event=>editor && open({insertAt:editor.state.selection.to},"",event.currentTarget)}>{icon}</button>;
+    className={editorToolClass} onMouseDown={event=>event.preventDefault()}
+    onClick={event=>editor && open({insertAt:editor.state.selection.to},"",event.currentTarget)}><semanticIcons.footnote aria-hidden="true" className="size-5"/></button>;
   const list = notes.length + unlinked.length > 0 ? <details className="group">
     <summary className={`${accountSecondaryButtonClass} w-fit cursor-pointer list-none [&::-webkit-details-marker]:hidden`}>
       Footnotes ({notes.length + unlinked.length})<ChevronDown aria-hidden="true" className="size-4 group-open:rotate-180" />
@@ -147,25 +148,14 @@ export function ManuscriptFootnoteControls({ editor, icon, buttonClass, disabled
       className={dialogSurfaceClass + " m-auto w-[min(32rem,calc(100%-2rem))] max-h-[85dvh] overflow-auto p-5"}>
       <div className="grid gap-3">
         <h2 id={id} className="text-lg font-semibold">{"insertAt" in target ? "Add footnote" : "Edit footnote"}</h2>
-        <div className="grid gap-1">
-          <div className="flex items-center justify-between">
-            <span className="text-sm font-medium">Footnote text</span>
-            <span className="flex items-center">
-            {sources&&<CitationInsert editor={footnoteEditor} sources={sources} full disabled={disabled} className={listIcon}/>}
-            <button type="button" aria-label="Italic" aria-pressed={draft?.italic ?? false} title="Italic"
-              className={`${listIcon} ${draft?.italic ? "bg-md-secondary-container text-md-on-secondary-container" : ""}`}
-              onMouseDown={event=>event.preventDefault()}
-              disabled={disabled||!footnoteEditor}
-              onClick={()=>footnoteEditor?.chain().focus().toggleItalic().run()}><Italic aria-hidden="true" className="size-5"/></button>
-            </span>
-          </div>
+        <div className={editorCardClass}>
+          <EditorToolbar disabled={disabled||!footnoteEditor} className="rounded-t-2xl" tools={[{label:"Italic",icon:Italic,active:draft?.italic,toggle:()=>footnoteEditor?.chain().focus().toggleItalic().run()}]}>
+            {sources&&<CitationInsert editor={footnoteEditor} sources={sources} full disabled={disabled}/>}
+          </EditorToolbar>
           <EditorContent editor={footnoteEditor}/>
-          {body.length > footnoteBodyLimit && <p role="alert" className="text-sm text-status-error">This footnote is too long. Shorten the text or formatting.</p>}
+          <EditorFooter cancel={{onClick:()=>dialog.current?.close()}} save={{label:"Save footnote",pending:false,disabled:!body.trim()||body.length>footnoteBodyLimit||disabled,onClick:save}}/>
         </div>
-        <div className="flex flex-wrap justify-end gap-2">
-          <button type="button" className={accountSecondaryButtonClass} onClick={()=>dialog.current?.close()}>Cancel</button>
-          <IconAction type="button" action="save" label="Save footnote" disabled={!body.trim() || body.length > footnoteBodyLimit || disabled} onClick={save} />
-        </div>
+        {body.length > footnoteBodyLimit && <p role="alert" className="text-sm text-status-error">This footnote is too long. Shorten the text or formatting.</p>}
       </div>
     </dialog>{confirmationDialog}</>;
 }

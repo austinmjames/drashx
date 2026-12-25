@@ -5,12 +5,15 @@ import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent
 import { createPortal } from "react-dom";
 
 type Option<T extends string> = {value:T;label:string};
-const control="flex min-h-11 min-w-0 max-w-full items-center gap-1.5 rounded-lg border border-border-control px-2.5 text-start text-sm text-fg-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring disabled:opacity-50";
+const base="flex min-h-11 min-w-0 max-w-full items-center gap-1.5 text-start text-sm text-fg-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring disabled:opacity-50";
+const control=`${base} rounded-lg border border-border-control px-2.5`;
+// No outline until pointed at: for filters and sorting beside content. Form fields keep their outline.
+const quietControl=`${base} rounded-full px-3 font-medium`;
 
 /** Select-only combobox: keyboard focus remains on the trigger; active option
  * is announced via aria-activedescendant. Native select for forced colors. */
-export function SelectMenu<T extends string>({label,descriptionId,value,options,onChange,icon,disabled=false,fullWidth=false,oneLine=false,name,placeholder}:{
-  label:string;descriptionId?:string;value:T;options:readonly Option<T>[];onChange:(value:T)=>void;icon?:ReactNode;disabled?:boolean;fullWidth?:boolean;/** Shorten a long choice on the closed control; the open list shows it whole. */oneLine?:boolean;name?:string;placeholder?:string;
+export function SelectMenu<T extends string>({label,descriptionId,value,options,onChange,icon,disabled=false,fullWidth=false,oneLine=false,quiet=false,name,placeholder}:{
+  label:string;descriptionId?:string;value:T;options:readonly Option<T>[];onChange:(value:T)=>void;icon?:ReactNode;disabled?:boolean;fullWidth?:boolean;/** Shorten a long choice on the closed control; the open list shows it whole. */oneLine?:boolean;/** No outline. For filters and sorting, not form fields. */quiet?:boolean;name?:string;placeholder?:string;
 }){
   const id=useId(), trigger=useRef<HTMLButtonElement>(null), menu=useRef<HTMLDivElement>(null);
   const [open,setOpen]=useState(false);
@@ -110,7 +113,7 @@ export function SelectMenu<T extends string>({label,descriptionId,value,options,
   return <div className={`min-w-0 max-w-full ${fullWidth?"w-full":""}`}>
     <button data-select-menu data-value={value} type="button" ref={trigger} role="combobox" aria-label={label} aria-describedby={[descriptionId,valueDescription].filter(Boolean).join(" ")}
       aria-haspopup="listbox" aria-expanded={open} aria-controls={`${id}-list`} aria-activedescendant={open&&options.length?optionId(current):undefined}
-      disabled={disabled||!options.length} className={`${control} ${fullWidth?"w-full bg-surface":"bg-canvas"} forced-colors:hidden`}
+      disabled={disabled||!options.length} className={`${quiet?quietControl:control} ${fullWidth?"w-full":""} ${quiet?"":fullWidth?"bg-surface":"bg-canvas"} forced-colors:hidden`}
       onClick={()=>open?close():show()} onKeyDown={key}>
       {icon}<span className={`min-w-0 flex-1 ${oneLine?"truncate":"break-words"}`}>{options[selected]?.label??placeholder??"Choose"}</span>
       <ChevronDown aria-hidden="true" className={`size-4 shrink-0 ${open?"rotate-180":""}`}/>

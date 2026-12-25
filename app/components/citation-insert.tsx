@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import type { CitationRecord } from "@/lib/citation-records";
 import { formatSources } from "@/lib/source-formatting";
 import { showActionToast } from "./action-toast";
+import { editorToolClass } from "./editor-chrome";
 import { CitationPicker } from "./citation-picker";
 import { semanticIcons } from "./semantic-icons";
 
@@ -12,7 +13,7 @@ import { semanticIcons } from "./semantic-icons";
 export type ProjectSources = { load: () => Promise<{ records?: CitationRecord[]; error?: string }>; href: string };
 
 /** Puts a source from the project into the text at the cursor (#156): short in running text, in full in a footnote. */
-export function CitationInsert({ editor, sources, full = false, disabled, className }: { editor: Editor | null; sources: ProjectSources; full?: boolean; disabled?: boolean; className: string }) {
+export function CitationInsert({ editor, sources, full = false, disabled }: { editor: Editor | null; sources: ProjectSources; full?: boolean; disabled?: boolean }) {
   const [records, setRecords] = useState<CitationRecord[] | null>(null), [pending, setPending] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
   async function open() {
@@ -37,7 +38,7 @@ export function CitationInsert({ editor, sources, full = false, disabled, classN
   }
   return <>
     <button ref={button} type="button" aria-label="Cite a source" title="Cite a source" aria-haspopup="dialog" aria-busy={pending} disabled={disabled || !editor}
-      className={className} onMouseDown={event => event.preventDefault()} onClick={() => void open()}><semanticIcons.cite aria-hidden="true" className="size-5" /></button>
+      className={editorToolClass} onMouseDown={event => event.preventDefault()} onClick={() => void open()}><semanticIcons.cite aria-hidden="true" className="size-5" /></button>
     {/* Outside the editor's form, and its keys and changes stay out of the editor's own handlers. */}
     {records && createPortal(<div className="contents" onSubmit={event => event.stopPropagation()} onChange={event => event.stopPropagation()} onKeyDown={event => event.stopPropagation()}>
       <CitationPicker open records={records} manageHref={sources.href} onSelect={insert} onCancel={() => setRecords(null)} />

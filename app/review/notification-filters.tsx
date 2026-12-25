@@ -36,7 +36,7 @@ export function NotificationFilters({query,authors,branchResolution=false}:{quer
     <SwitchTrack checked={showResolved} busy={statusBusy&&delayed&&spinner("size-3")}/>
    </button>}
    <div aria-busy={personBusy||undefined} className="min-w-0 max-w-full sm:w-52">
-    <SelectMenu label="Review collaborator" options={options} value={intent.query.user??""} fullWidth icon={personBusy&&delayed?spinner("size-4 shrink-0"):<UsersRound aria-hidden="true" className="size-4 shrink-0"/>}
+    <SelectMenu quiet label="Review collaborator" options={options} value={intent.query.user??""} fullWidth icon={personBusy&&delayed?spinner("size-4 shrink-0"):<UsersRound aria-hidden="true" className="size-4 shrink-0"/>}
      onChange={value=>navigate({...base,user:value||undefined},"person")}/>
    </div>
   </div>

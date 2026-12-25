@@ -3,7 +3,7 @@
 import type { ProjectSources } from "@/app/components/citation-insert";
 import { AddAction } from "@/app/components/action-button";
 
-import { ArrowDown, ArrowUp, MessageSquare, Plus } from "lucide-react";
+import { ArrowDown, ArrowUp, Plus } from "lucide-react";
 import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState, Fragment, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { SelectMenu } from "@/app/components/select-menu";
@@ -217,14 +217,11 @@ export function CommentaryOrder({ items, verse, targetReference, canEdit, canAdd
         if (refreshCommentary) void refreshCommentary().catch(() => showActionToast("Couldn’t update the order. Try again.", "error", { action: { label: "Retry", onClick: () => { void refreshCommentary().catch(() => showActionToast("Couldn’t update the order. Reload to refresh.", "error", { action: { label: "Reload", onClick: () => window.location.reload() } })); } } }));
         else router.refresh();
       }}
-      composerHeader={<div className="mb-2 grid gap-2">
-        <h3 className="flex items-center gap-2 text-lg font-semibold">
-          <MessageSquare aria-hidden="true" className="size-5 shrink-0 text-fg-secondary" /> New commentary
-        </h3>
+      composerHeader={(needsChoice || activeGap < ids.length) && <div className="mb-2 grid gap-2">
         {needsChoice ? <div ref={positionChoice} className="grid gap-1 text-sm font-medium"><span>Choose a new position</span>
           <SelectMenu label="Choose a new position" fullWidth placeholder="Choose a position" value="" options={gaps.map((gap,index)=>({value:placementKey(gap),label:placementLabel(index,ids.length)}))}
             onChange={value=>{const chosen=gaps.find(gap=>placementKey(gap)===value);if(chosen){setDraft(chosen);setPositionNeedsChoice(false);}}}/>
-        </div> : ids.length > 0 && <p className="text-sm text-fg-secondary">{placementLabel(activeGap, ids.length).replace("Add commentary ", "Insert ")}</p>}
+        </div> : <p className="text-sm text-fg-secondary">{placementLabel(activeGap, ids.length).replace("Add commentary ", "Insert ")}</p>}
       </div>} />}
   </OrderContext.Provider>;
 }

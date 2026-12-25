@@ -1,7 +1,6 @@
 const formatCount = new Intl.NumberFormat("en");
 
+/** Shown once there is something to count. */
 export function WritingWordCount({ count }: { count: number }) {
-  return <p data-writing-word-count className="text-sm tabular-nums text-fg-secondary-elevated">
-    {formatCount.format(count)} {count === 1 ? "word" : "words"}
-  </p>;
+  return count > 0 && <span data-writing-word-count className="tabular-nums">{formatCount.format(count)} {count === 1 ? "word" : "words"}</span>;
 }

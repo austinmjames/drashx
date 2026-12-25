@@ -1,8 +1,9 @@
 "use client";
 
 import { IconAction } from "@/app/components/icon-action";
-import { Check, Contrast, ChevronLeft, ChevronRight, Shuffle, Ellipsis, Undo2, Redo2, RotateCcw, X } from "lucide-react";
-import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode, type RefObject } from "react";
+import { Check, Contrast, Shuffle, Ellipsis, Undo2, Redo2, RotateCcw, X } from "lucide-react";
+import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { CarouselArrow } from "@/app/components/carousel";
 import { useCarouselEdges } from "@/app/components/use-carousel-edges";
 import { dialogSurfaceClass } from "@/app/components/dialog-surface";
 import { useActionConfirmation } from "@/app/components/action-confirmation";
@@ -45,11 +46,6 @@ function revealInTrack(track:HTMLElement|null,item:HTMLElement|null|undefined){
  const bounds=track.getBoundingClientRect(),selected=item.getBoundingClientRect();
  const dx=selected.left<bounds.left?selected.left-bounds.left:selected.right>bounds.right?selected.right-bounds.right:0;
  if(Math.abs(dx)>1)track.scrollBy({left:dx,behavior:"auto"});
-}
-const carouselControl="grid size-11 shrink-0 place-items-center rounded-full text-fg-secondary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring";
-function CarouselArrow({previous,label,buttonRef,onClick,id}:{previous:boolean;label:string;buttonRef:RefObject<HTMLButtonElement|null>;onClick:()=>void;id:string}){
- const Icon=previous?ChevronLeft:ChevronRight;
- return <button ref={buttonRef} type="button" aria-label={(previous?"Previous ":"Next ")+label} title={(previous?"Previous ":"Next ")+label} aria-controls={id} onClick={onClick} className={carouselControl}><Icon aria-hidden="true" className="size-5 rtl:-scale-x-100"/></button>;
 }
 /** Scroll controls navigate the visible options, never change the selected recipe. */
 function AvatarOptionRow({id,label,children,description,selectedLabel}:{id:string;label:string;children:ReactNode;description?:ReactNode;selectedLabel?:string}){

@@ -64,7 +64,7 @@ const sections = [
     steps: [
       "Tap or click a verse to open commentary on the right, or in a slide-over on a phone. Choose Add commentary for the first note, or a + between notes to insert one at that spot. Use the … menu to edit, or the up and down arrows to move a card within its verse. Long notes start with a short preview; choose View more to read the full note and its footnotes.",
       "After you move a note, the order is saved for the project. Collaborators with that verse open see the new order when their connection receives the update.",
-      "Use Expand commentary editor for more writing room. Formatting and footnotes stay at the top, and spelling suggestions follow your browser or keyboard settings. In Advanced you can pick a style or set an ending verse. Callouts need a title.",
+      "Use Expand commentary editor for more writing room. Formatting and footnotes stay at the top, and spelling suggestions follow your browser or keyboard settings. In the editor options you can pick a style or set an ending verse. Callouts need a title.",
       "Use Reference article while writing commentary to find an article in the current project and link to it without copying its text.",
       "Open Replies to discuss a note. Use Reply to respond to a specific person. Resolved reply threads are condensed and excluded from active review when applicable. Editors and Consultants manage their own eligible posts; authors and Admins can resolve discussions where permitted.",
     ],

@@ -42,7 +42,7 @@ export function ExportArticleSelection({articles, excluded, onChange, references
     }
   }
   const filter = (name:string, value:ArticleFilter, change:(value:ArticleFilter)=>void) =>
-    <SelectMenu label={`Filter ${name} articles`} value={value} options={ARTICLE_FILTERS} onChange={change}
+    <SelectMenu quiet label={`Filter ${name} articles`} value={value} options={ARTICLE_FILTERS} onChange={change}
       icon={<Filter aria-hidden="true" className="size-4 shrink-0 text-fg-secondary"/>}/>;
   const label = (article:ExportArticle) => <>
     <span className="min-w-0 flex-1 break-words text-start">

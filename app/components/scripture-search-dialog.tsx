@@ -56,8 +56,8 @@ export function ScriptureSearchDialog({initialQuery,project,naming,chapters,onCl
         <button type="submit" className={button} disabled={!canSearchScripture(draft.trim())} aria-label="Search text"><Search className="size-5" aria-hidden="true"/></button>
       </form>
       <div className="grid min-w-0 grid-cols-2 gap-2">
-        <SelectMenu label="Scripture collection" value={corpus} options={[{value:"all",label:"All books"},{value:"tanakh",label:hebrewBibleName(naming)},{value:"nt",label:"New Testament"},...EXPANSION_COLLECTIONS.filter(collection=>collection.books.some(book=>chapters[book.slug]?.length)).map(collection=>({value:collection.id,label:collection.pickerTitle}))]} onChange={next=>{setCorpus(next);setBook("");changePage(1);}} fullWidth/>
-        <SelectMenu label="Filter by book" value={book} options={[{value:"",label:"Any book"},...books.map(b=>({value:b.slug,label:readerBookName(naming,b.slug,b.title)}))]} onChange={next=>{setBook(next);changePage(1);}} fullWidth/>
+        <SelectMenu quiet label="Scripture collection" value={corpus} options={[{value:"all",label:"All books"},{value:"tanakh",label:hebrewBibleName(naming)},{value:"nt",label:"New Testament"},...EXPANSION_COLLECTIONS.filter(collection=>collection.books.some(book=>chapters[book.slug]?.length)).map(collection=>({value:collection.id,label:collection.pickerTitle}))]} onChange={next=>{setCorpus(next);setBook("");changePage(1);}} fullWidth/>
+        <SelectMenu quiet label="Filter by book" value={book} options={[{value:"",label:"Any book"},...books.map(b=>({value:b.slug,label:readerBookName(naming,b.slug,b.title)}))]} onChange={next=>{setBook(next);changePage(1);}} fullWidth/>
       </div>
       <div role="status" className="min-h-5 text-xs text-fg-secondary">{!current?"Searching…":current.error?"Search unavailable":resultText}</div>
       <div ref={list} aria-busy={!current} aria-label="Scripture text results" className="dx-scroll min-h-24 min-w-0 flex-1 overflow-y-auto overscroll-contain">

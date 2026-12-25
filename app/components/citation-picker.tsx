@@ -52,7 +52,7 @@ function CitationPickerDialog({ records, selectedId, manageHref, onSelect, onCan
           {/* Enter in the search box must not confirm a source. */}
           <input ref={input} aria-label="Search by title or author" dir="auto" value={query} maxLength={120} autoComplete="off" spellCheck={false} onChange={event => setQuery(event.target.value)} onKeyDown={event => { if (event.key === "Enter") event.preventDefault(); }} className="min-h-11 min-w-0 flex-1 rounded-xl bg-transparent pe-3 text-base outline-none" />
         </label>
-        <SelectMenu label="Source type" value={kind} onChange={setKind} options={[{ value: "all", label: "All types" }, { value: "book", label: "Books" }, { value: "article", label: "Articles" }, { value: "web", label: "Web pages" }]} />
+        <SelectMenu quiet label="Source type" value={kind} onChange={setKind} options={[{ value: "all", label: "All types" }, { value: "book", label: "Books" }, { value: "article", label: "Articles" }, { value: "web", label: "Web pages" }]} />
       </div>
       <p role="status" className="text-xs text-fg-secondary">{!records.length ? "No sources yet." : !results.length ? "No sources match." : `${results.length} ${results.length === 1 ? "source" : "sources"}`}</p>
       {!records.length && manageHref && <a href={manageHref} target="_blank" className={`${actionButtonClass("tonal")} w-fit`}>Add a source<span className="sr-only"> (opens in a new tab)</span></a>}

@@ -10,12 +10,14 @@ This lists what is in the code. [COMPONENT-CROSSWALK.md](COMPONENT-CROSSWALK.md)
 | --- | --- | --- |
 | Buttons | `actionButtonClass`, `AddAction` | `app/components/action-button.tsx` |
 | Save, send or search | `IconAction` | `app/components/icon-action.tsx` |
+| Any text editor | `editorCardClass`, `EditorToolbar`, `EditorFooter` | `app/components/editor-chrome.tsx` |
+| A row that scrolls sideways | `Carousel`, `CarouselArrow` | `app/components/carousel.tsx` |
 | Form fields | `Field`, `inputClass`, `fieldClass` | `app/components/form-field.tsx` |
 | On/off switch | `Switch`, `SwitchTrack` | `app/components/switch.tsx` |
 | One of 2–4 options | `Segmented` | `app/components/segmented.tsx` |
 | Choices that are links, tabs or radio buttons | `segmentTrackClass`, `segmentClass` | `app/components/segment-class.ts` |
 | Expand or collapse a rail, pane or section | `ExpandCollapse` | `app/components/expand-collapse.tsx` |
-| Menus and selects | `SelectMenu`, `FormSelectMenu` | `app/components/select-menu.tsx` |
+| Menus and selects (`quiet` for filters and sorting) | `SelectMenu`, `FormSelectMenu` | `app/components/select-menu.tsx` |
 | Dialog or bottom sheet | `ModalDialog` | `app/components/modal-dialog.tsx` |
 | Confirm an action | `useActionConfirmation` | `app/components/action-confirmation.tsx` |
 | Notices on the page | `StatusNotice` | `app/components/status-notice.tsx` |
@@ -54,7 +56,7 @@ Check for dynamic use before deleting.
 - `app/components/project-passage-picker.tsx`
 - `app/components/writing-goal.tsx`
 
-## Every shared component (124)
+## Every shared component (126)
 
 "Used by" counts files that import it directly. Routes include indirect use.
 
@@ -62,10 +64,11 @@ Check for dynamic use before deleting.
 | --- | --- | --- | --- |
 | `account-fields.tsx` | `accountControlClass`, `accountButtonClass`, `accountSecondaryButtonClass`, `authenticationButtonClass`, `ProfileInitials` | 84 | every page |
 | `account-prefs-sync.tsx` | `AccountPrefsSync` | 1 | every page |
-| `action-button.tsx` | `actionButtonClass`, `AddAction`, `AddActionLink` | 70 | every page |
+| `action-button.tsx` | `actionButtonClass`, `AddAction`, `AddActionLink` | 71 | every page |
 | `action-confirmation.tsx` | `useActionConfirmation` | 26 | every page |
 | `action-toast.tsx` | `captureToastReturnFocus`, `findDialogFocusFallback`, `resolveToastDurationMs`, `getActionToastSnapshot`, `getActionToastHoldState`, `dismissActionToast`, `dismissActionToastFromEscape`, `pauseActionToastTimer`, `resumeActionToastTimer`, `setActionToastHovered`, `setActionToastFocused`, `triggerActionToastAction`, `showActionToast`, `ActionToastViewport`, `RedirectSuccessToast`, `RedirectErrorToast` | 44 | every page |
 | `analytics-preferences.tsx` | `AnalyticsConsent`, `AnalyticsPreferences` | 3 | every page |
+| `carousel.tsx` | `CarouselArrow`, `Carousel` | 3 | `/profile`, `/projects/[slug]`, `/projects/[slug]/commentary/[book]/[chapter]` and 4 more |
 | `citation-insert.tsx` | `CitationInsert` | 5 | `/projects/[slug]/commentary/[book]/[chapter]`, `/projects/[slug]/commentary/[book]/[chapter]/introductions/[article]`, `/read/[book]/[chapter]` |
 | `citation-picker.tsx` | `CitationPicker` | 1 | `/projects/[slug]/commentary/[book]/[chapter]`, `/projects/[slug]/commentary/[book]/[chapter]/introductions/[article]`, `/read/[book]/[chapter]` |
 | `commentary-card-frame.ts` | `commentaryFrameClass`, `commentaryAuthorClass`, `commentaryTextClass`, `commentaryMoreClass` | 5 | `/for/authors`, `/for/readers`, `/for/translators` and 3 more |
@@ -76,6 +79,7 @@ Check for dynamic use before deleting.
 | `dialog-surface.ts` | `dialogSurfaceClass`, `sheetSurfaceClass`, `anchoredSurfaceClass` | 16 | every page |
 | `dx-monogram.tsx` | `DX_PATH`, `DxMonogram` | 6 | every page |
 | `edition-texts.ts` | `retryEditionTexts`, `useEditionTexts` | 2 | every page |
+| `editor-chrome.tsx` | `editorCardClass`, `editorTextClass`, `editorTitleClass`, `editorToolClass`, `EditorToolbar`, `EditorFooter` | 6 | `/projects/[slug]/commentary/[book]/[chapter]`, `/projects/[slug]/commentary/[book]/[chapter]/introductions/[article]`, `/projects/[slug]/sections/[work]/[[...segments]]`, `/read/[book]/[chapter]` |
 | `expand-collapse.tsx` | `ExpandCollapse` | 4 | every page |
 | `footnote-text.tsx` | `FootnoteText` | 6 | `/projects/[slug]/articles`, `/projects/[slug]/articles/import`, `/projects/[slug]/commentary/[book]/[chapter]` and 6 more |
 | `form-field.tsx` | `inputClass`, `fieldClass`, `Field` | 17 | `/messages/[id]`, `/messages/new`, `/projects/[slug]/articles/import` and 11 more |
@@ -83,11 +87,11 @@ Check for dynamic use before deleting.
 | `global-navigation-client.tsx` | `showGlobalNavigation`, `GlobalNavigationPlaceholder`, `GlobalNavigationClient` | 2 | every page |
 | `global-navigation.tsx` | `GlobalNavigation` | 1 | every page |
 | `guarded-workspace-link.tsx` | `WorkspaceConfirmationProvider`, `useWorkspaceNavigation`, `GuardedWorkspaceLink` | 20 | every page |
-| `help-popover.tsx` | `HelpPopover` | 5 | `/profile/credits`, `/projects/[slug]`, `/projects/[slug]/commentary/[book]/[chapter]/introductions/[article]`, `/projects/[slug]/export` |
+| `help-popover.tsx` | `HelpPopover` | 4 | `/profile/credits`, `/projects/[slug]`, `/projects/[slug]/export` |
 | `home-book-covers.tsx` | `HomeBookCovers` | 0 | none |
 | `home-book-preview.tsx` | `HomeBookPreview` | 0 | none |
 | `home-manual-gallery.tsx` | `HomeManualGallery` | 0 | none |
-| `icon-action.tsx` | `IconAction` | 25 | `/messages/[id]`, `/messages/new`, `/profile` and 20 more |
+| `icon-action.tsx` | `IconAction` | 22 | `/messages/[id]`, `/messages/new`, `/profile` and 20 more |
 | `identity-card-provider.tsx` | `useIdentityCard`, `IdentityCardTrigger`, `IdentityMentionText`, `IdentityCardProvider` | 13 | every page |
 | `information-page-heading.tsx` | `InformationPageHeading`, `informationLinkClass` | 8 | `/browse/verse-of-the-day`, `/browse/verse-of-the-day/[date]`, `/changelog` and 5 more |
 | `invite-credit-fields.tsx` | `InviteCreditFields` | 2 | `/invite/[token]`, `/join`, `/projects` |
@@ -160,7 +164,7 @@ Check for dynamic use before deleting.
 | `segment-class.ts` | `segmentTrackClass`, `segmentClass` | 12 | every page |
 | `segmented.tsx` | `Segmented` | 1 | every page |
 | `select-menu.tsx` | `SelectMenu`, `FormSelectMenu` | 32 | every page |
-| `semantic-icons.ts` | `semanticIcons`, `projectDestinationIcons` | 11 | every page |
+| `semantic-icons.ts` | `semanticIcons`, `projectDestinationIcons` | 14 | every page |
 | `site-footer.tsx` | `SiteFooter` | 1 | every page |
 | `site-header-frame.tsx` | `SiteHeaderFrame` | 1 | every page |
 | `site-header-placeholder.tsx` | `SiteHeaderPlaceholder` | 1 | every page |
@@ -173,7 +177,7 @@ Check for dynamic use before deleting.
 | `sticky-chapter-header.tsx` | `StickyChapterHeader` | 1 | `/projects/[slug]/commentary/[book]/[chapter]`, `/read/[book]/[chapter]` |
 | `studio-project-title.tsx` | `StudioProjectTitle`, `StudioProjectSwitcher` | 2 | `/projects/[slug]/commentary/[book]/[chapter]`, `/read/[book]/[chapter]` |
 | `switch.tsx` | `SwitchTrack`, `Switch` | 9 | every page |
-| `use-carousel-edges.ts` | `useCarouselEdges` | 2 | `/profile`, `/projects/[slug]`, `/register` |
+| `use-carousel-edges.ts` | `useCarouselEdges` | 3 | `/profile`, `/projects/[slug]`, `/projects/[slug]/commentary/[book]/[chapter]` and 4 more |
 | `use-interlinear.ts` | `useInterlinear`, `setInterlinear` | 2 | every page |
 | `use-overlay-scroll.ts` | `bindOverlayScroll`, `useOverlayScroll` | 6 | every page |
 | `use-reader-prefs.ts` | `useReaderPrefs` | 5 | every page |
