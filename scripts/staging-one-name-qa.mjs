@@ -25,7 +25,7 @@ export async function verifyStagedRegistrationLinks(page,origin,width) {
  * one collaborators see must stay as it is, so the switch that joins them is never used here. */
 export async function verifyStagedOneName(page,origin,width) {
  const profileUrl=origin+"/profile",mark=` QA ${width}`;
- const name=tab=>tab.getByRole("textbox",{name:"Name",exact:true}),bio=tab=>tab.getByRole("textbox",{name:"Bio",exact:true}),save=tab=>tab.getByRole("button",{name:"Save profile",exact:true}),differs=tab=>tab.locator('input[name="one_name"]');
+ const name=tab=>tab.getByRole("textbox",{name:"Name",exact:true}),bio=tab=>tab.getByRole("textbox",{name:"Bio",exact:true}),save=tab=>tab.getByRole("button",{name:/^Save (profile|changes)$/}),differs=tab=>tab.locator('input[name="one_name"]');
  const open=async tab=>{await tab.goto(profileUrl);assert.equal(new URL(tab.url()).origin+new URL(tab.url()).pathname,profileUrl,"fixture scope changed");await tab.locator('input[name="public_name"]').waitFor();await tab.waitForTimeout(500);};
  const saved=tab=>tab.waitForURL(url=>url.origin===origin&&(url.pathname==="/profile/view"||url.pathname.startsWith("/people/")));
  // Everything else on the form, and what collaborators see when it differs.
