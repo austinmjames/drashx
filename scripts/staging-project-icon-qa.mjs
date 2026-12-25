@@ -16,7 +16,7 @@ export async function verifyStagedProjectIcon(page,origin,width) {
 }
 
 // Tab, group and choice. Styles come first: a color is offered only for something worn.
-const recipe=[["Hair","Style","Braid"],["Mouth","Lip color","Berry"],["Beard","Beard","Full"],["Beard","Color","Silver"],["Hat","Style","Fedora"],["Hat","Color","Brown"],["Hat","Second color","Red"],["Outfit","Color","Navy"],["Outfit","Second color","Sand"],["Glasses","Style","Round"],["Glasses","Color","Green"],["Glasses","Second color","Gold"]];
+const recipe=[["Hair","Style","Braid"],["Mouth",/^(Lip color|Lipstick)$/,"Berry"],["Beard","Beard","Full"],["Beard","Color","Silver"],["Hat","Style","Fedora"],["Hat","Color","Brown"],["Hat","Second color","Red"],["Outfit","Color","Navy"],["Outfit","Second color","Sand"],["Glasses","Style","Round"],["Glasses","Color","Green"],["Glasses","Second color","Gold"]];
 const chosen={hair:"braid",lipColor:"berry",beard:"full",beardColor:"silver",hat:"fedora",hatColor:"brown",hatSecond:"red",outfitColor:"navy",outfitSecond:"sand",glasses:"round",glassesColor:"green",glassesSecond:"gold"};
 async function eachChoice(dialog,act) {
  for(const [tab,group,name] of recipe){await dialog.getByRole("tab",{name:tab,exact:true}).click();await act(dialog.getByRole("group",{name:group,exact:true}).getByRole("radio",{name,exact:true}),`${tab}, ${group}: ${name}`);}
@@ -24,7 +24,7 @@ async function eachChoice(dialog,act) {
 /** The maker before #646 has no lip color, separate beard color or second colors. */
 async function hasSecondColors(dialog) {
  const mouth=dialog.getByRole("tab",{name:"Mouth",exact:true});if(!await mouth.count())return false;
- await mouth.click();return await dialog.getByRole("group",{name:"Lip color",exact:true}).count()===1;
+ await mouth.click();return await dialog.getByRole("group",{name:/^(Lip color|Lipstick)$/}).count()===1;
 }
 
 /** Signed out, on the Register form. Nothing is submitted: no account, no email. */
