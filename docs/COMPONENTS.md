@@ -77,7 +77,7 @@ None.
 | `dx-monogram.tsx` | `DX_PATH`, `DxMonogram` | 5 | every page |
 | `edition-texts.ts` | `retryEditionTexts`, `useEditionTexts` | 2 | every page |
 | `editor-chrome.tsx` | `editorCardClass`, `editorTextClass`, `editorTitleClass`, `editorToolClass`, `EditorToolbar`, `EditorFooter` | 8 | `/profile`, `/projects/[slug]`, `/projects/[slug]/commentary/[book]/[chapter]` and 4 more |
-| `empty-state.tsx` | `EmptyState` | 14 | `/browse/[[...path]]`, `/messages`, `/profile/publications` and 10 more |
+| `empty-state.tsx` | `EmptyState` | 15 | `/browse/[[...path]]`, `/messages`, `/profile/publications` and 11 more |
 | `expand-collapse.tsx` | `ExpandCollapse` | 4 | every page |
 | `footnote-text.tsx` | `FootnoteText` | 6 | `/projects/[slug]/articles`, `/projects/[slug]/articles/import`, `/projects/[slug]/commentary/[book]/[chapter]` and 6 more |
 | `form-field.tsx` | `inputClass`, `fieldClass`, `Field` | 16 | `/messages/[id]`, `/messages/new`, `/projects/[slug]/articles/import` and 10 more |
