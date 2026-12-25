@@ -19,7 +19,7 @@ import {
   getPaletteById,
   parseProjectIconConfig,
 } from "./catalog";
-import { ProjectIconSvg, getFramePath, renderEmblemMarkup, renderProjectIconSvgString } from "./ProjectIconSvg";
+import { ProjectIconSvg, getFramePath, renderEmblemMarkup, renderProjectIconSvgString, projectIconPaletteFill } from "./ProjectIconSvg";
 import type {
   ProjectIconConfig,
   ProjectIconFontWeight,
@@ -213,19 +213,12 @@ function BlurredSceneBackdrop({ backdrop, siteTheme }: { backdrop: PreviewBackdr
   }
 
   // Neutral studio backdrops
-  const isDark = siteTheme === "dark";
-  const isSepia = siteTheme === "sepia";
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 transition-colors duration-200"
+      data-project-icon-preview-backdrop="neutral" className="pointer-events-none absolute inset-0 transition-colors duration-200"
       style={{
-        backgroundColor: isDark ? "#12151B" : isSepia ? "#EFE7D8" : "#EEF2F7",
-        backgroundImage: isDark
-          ? "radial-gradient(circle at 50% 42%, rgba(99,149,255,0.14), transparent 62%)"
-          : isSepia
-            ? "radial-gradient(circle at 50% 42%, rgba(255,255,255,0.75), transparent 64%)"
-            : "radial-gradient(circle at 50% 42%, rgba(255,255,255,0.95), transparent 66%)",
+        backgroundColor: "var(--md-sys-color-surface-container)",
       }}
     />
   );
@@ -235,7 +228,9 @@ function CheckCorner() {
   return (
     <span
       aria-hidden="true"
-      className="pointer-events-none absolute right-1.5 top-1.5 inline-flex h-5 w-5 items-center justify-center rounded-full bg-md-primary text-md-on-primary shadow-sm"
+      data-project-icon-selected-check
+      className="pointer-events-none absolute end-1.5 top-1.5 inline-flex h-5 w-5 items-center justify-center rounded-full ring-1 ring-border-control"
+      style={{ backgroundColor: "var(--bg-inverted)", color: "var(--text-inverted)" }}
     >
       <svg
         viewBox="0 0 16 16"
@@ -577,7 +572,7 @@ export const ProjectIconBuilder: React.FC<ProjectIconBuilderProps> = ({
       {/* 1. Sticky 4:3 Preview Window */}
       <div className="sticky z-30 pb-3 pt-1 backdrop-blur-md" style={{ top: stickyTopOffset, backgroundColor: "var(--md-sys-color-surface-container)" }}>
         <div
-          className="relative mx-auto flex aspect-[4/3] w-full max-w-[min(100%,52dvh)] items-center justify-center rounded-3xl border shadow-sm"
+          className="relative mx-auto flex aspect-[4/3] w-full max-w-[min(100%,52dvh)] items-center justify-center rounded-3xl border"
           style={{
             borderColor: "var(--border-subtle)",
           }}
@@ -782,7 +777,6 @@ export const ProjectIconBuilder: React.FC<ProjectIconBuilderProps> = ({
               size={320}
               title={`${projectTitle} icon preview`}
               idPrefix="hero-stage"
-              elevated
               className="h-full max-h-[82%] w-auto max-w-[82%] object-contain"
             />
           </div>
@@ -814,7 +808,7 @@ export const ProjectIconBuilder: React.FC<ProjectIconBuilderProps> = ({
                 onKeyDown={event=>{const i=TABS.findIndex(t=>t.id===tab.id);const rtl=getComputedStyle(event.currentTarget).direction==="rtl";let j=i;if(event.key==="ArrowRight")j=(i+(rtl?-1:1)+TABS.length)%TABS.length;else if(event.key==="ArrowLeft")j=(i+(rtl?1:-1)+TABS.length)%TABS.length;else if(event.key==="Home")j=0;else if(event.key==="End")j=TABS.length-1;else return;event.preventDefault();setActiveTab(TABS[j].id);(event.currentTarget.parentElement?.children[j] as HTMLElement|undefined)?.focus();}}
                 onClick={() => setActiveTab(tab.id)}
                 className={`min-h-11 shrink-0 rounded-full px-4 py-2 text-xs font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring ${
-                  active ? "bg-md-secondary-container text-md-on-secondary-container" : "text-fg-secondary hover:bg-md-surface-high"
+                  active ? "bg-md-surface-high text-md-on-secondary-container" : "text-fg-secondary hover:bg-md-surface-high"
                 }`}
 
               >
@@ -833,7 +827,7 @@ export const ProjectIconBuilder: React.FC<ProjectIconBuilderProps> = ({
           className={`mb-3 rounded-2xl border px-4 py-2 text-xs font-semibold ${
             statusMessage.tone === "error"
               ? "border-status-error bg-md-surface-container text-status-error"
-              : "border-md-primary bg-md-secondary-container text-md-on-secondary-container"
+              : "border-fg-primary bg-md-surface-high text-md-on-secondary-container"
           }`}
         >
           {statusMessage.text}
@@ -841,7 +835,7 @@ export const ProjectIconBuilder: React.FC<ProjectIconBuilderProps> = ({
       )}
 
       {/* 2. Segmented Controls Directly Beneath 4:3 Stage */}
-      <div className="rounded-3xl border p-3 shadow-sm transition-colors duration-200 sm:p-3.5" style={{ backgroundColor: "var(--bg-surface)", borderColor: "var(--border-subtle)" }}>
+      <div className="rounded-3xl border p-3 transition-colors duration-200 sm:p-3.5" style={{ backgroundColor: "var(--bg-surface)", borderColor: "var(--border-subtle)" }}>
 
 
         {/* 3. 100% Graphic-Led Horizontal Side-to-Side Scrollable Carousels */}
@@ -871,8 +865,8 @@ export const ProjectIconBuilder: React.FC<ProjectIconBuilderProps> = ({
                     }
                     className={`relative flex h-24 w-24 flex-shrink-0 snap-start items-center justify-center rounded-2xl border p-2 transition focus-visible:outline-2 focus-visible:outline-focus-ring ${
                       isSelected
-                        ? "border-2 border-md-primary bg-md-secondary-container"
-                        : "border-border-subtle bg-canvas hover:bg-md-secondary-container/45"
+                        ? "border-2 border-fg-primary bg-md-surface-high"
+                        : "border-border-subtle bg-canvas hover:bg-md-surface-high/45"
                     }`}
                   >
                     <ProjectIconSvg
@@ -901,8 +895,8 @@ export const ProjectIconBuilder: React.FC<ProjectIconBuilderProps> = ({
                     onClick={() => update({ frame: frame.id })}
                     className={`relative flex h-[74px] w-[74px] shrink-0 snap-start items-center justify-center rounded-2xl p-2.5 transition focus-visible:outline-2 focus-visible:outline-focus-ring ${
                       isSelected
-                        ? "border-2 border-md-primary bg-md-secondary-container"
-                        : "border border-border-subtle bg-canvas hover:bg-md-secondary-container"
+                        ? "border-2 border-fg-primary bg-md-surface-high"
+                        : "border border-border-subtle bg-canvas hover:bg-md-surface-high"
                     }`}
                   >
                     <svg viewBox="0 0 256 256" className="h-12 w-12" aria-hidden="true">
@@ -915,7 +909,7 @@ export const ProjectIconBuilder: React.FC<ProjectIconBuilderProps> = ({
                         strokeLinejoin="round"
                       />
                     </svg>
-                    {isSelected && <span className="absolute right-1 top-1 inline-flex h-4 w-4 items-center justify-center rounded-full bg-md-primary text-[9px] font-bold text-md-on-primary shadow">✓</span>}
+                    {isSelected && <span className="absolute right-1 top-1 inline-flex h-4 w-4 items-center justify-center rounded-full bg-md-surface-high ring-1 ring-border-control text-[9px] font-bold text-md-on-primary shadow">✓</span>}
                   </button>
                 );
               })}
@@ -941,15 +935,15 @@ export const ProjectIconBuilder: React.FC<ProjectIconBuilderProps> = ({
                         onClick={() => update({ customForeground: isSelected ? undefined : ink.hex })}
                         className={`relative flex h-[74px] w-[74px] shrink-0 snap-start items-center justify-center rounded-2xl p-1.5 transition focus-visible:outline-2 focus-visible:outline-focus-ring ${
                           isSelected
-                            ? "border-2 border-md-primary bg-md-secondary-container"
-                            : "border border-border-subtle bg-canvas hover:bg-md-secondary-container"
+                            ? "border-2 border-fg-primary bg-md-surface-high"
+                            : "border border-border-subtle bg-canvas hover:bg-md-surface-high"
                         }`}
                       >
                         <span
-                          className="h-full w-full rounded-xl border border-border-control shadow-inner"
+                          className="h-full w-full rounded-xl border border-border-control"
                           style={{ backgroundColor: ink.hex }}
                         />
-                        {isSelected && <span className="absolute right-1 top-1 inline-flex h-4 w-4 items-center justify-center rounded-full bg-md-primary text-[9px] font-bold text-md-on-primary shadow">✓</span>}
+                        {isSelected && <span className="absolute right-1 top-1 inline-flex h-4 w-4 items-center justify-center rounded-full bg-md-surface-high ring-1 ring-border-control text-[9px] font-bold text-md-on-primary shadow">✓</span>}
                       </button>
                     );
                   })}
@@ -972,15 +966,15 @@ export const ProjectIconBuilder: React.FC<ProjectIconBuilderProps> = ({
                         onClick={() => update({ palette: pal.id })}
                         className={`relative flex h-[74px] w-[74px] shrink-0 snap-start items-center justify-center rounded-2xl p-1.5 transition focus-visible:outline-2 focus-visible:outline-focus-ring ${
                           isSelected
-                            ? "border-2 border-md-primary bg-md-secondary-container"
-                            : "border border-border-subtle bg-canvas hover:bg-md-secondary-container"
+                            ? "border-2 border-fg-primary bg-md-surface-high"
+                            : "border border-border-subtle bg-canvas hover:bg-md-surface-high"
                         }`}
                       >
                         <span
-                          className="h-full w-full rounded-xl border border-border-control shadow-inner"
-                          style={{ background: pal.swatchCss }}
+                          className="h-full w-full rounded-xl border border-border-control"
+                          style={{ background: projectIconPaletteFill(pal) }}
                         />
-                        {isSelected && <span className="absolute right-1 top-1 inline-flex h-4 w-4 items-center justify-center rounded-full bg-md-primary text-[9px] font-bold text-md-on-primary shadow">✓</span>}
+                        {isSelected && <span className="absolute right-1 top-1 inline-flex h-4 w-4 items-center justify-center rounded-full bg-md-surface-high ring-1 ring-border-control text-[9px] font-bold text-md-on-primary shadow">✓</span>}
                       </button>
                     );
                   })}
@@ -1004,8 +998,8 @@ export const ProjectIconBuilder: React.FC<ProjectIconBuilderProps> = ({
                     onClick={() => update({ texture: tex.id })}
                     className={`relative flex h-[74px] w-[74px] shrink-0 snap-start items-center justify-center rounded-2xl p-1.5 transition focus-visible:outline-2 focus-visible:outline-focus-ring ${
                       isSelected
-                        ? "border-2 border-md-primary bg-md-secondary-container"
-                        : "border border-border-subtle bg-canvas hover:bg-md-secondary-container"
+                        ? "border-2 border-fg-primary bg-md-surface-high"
+                        : "border border-border-subtle bg-canvas hover:bg-md-surface-high"
                     }`}
                   >
                     <svg viewBox="0 0 64 64" className="h-full w-full rounded-xl bg-md-primary" aria-hidden="true">
@@ -1056,7 +1050,7 @@ export const ProjectIconBuilder: React.FC<ProjectIconBuilderProps> = ({
                         </>
                       )}
                     </svg>
-                    {isSelected && <span className="absolute right-1 top-1 inline-flex h-4 w-4 items-center justify-center rounded-full bg-md-primary text-[9px] font-bold text-md-on-primary shadow">✓</span>}
+                    {isSelected && <span className="absolute right-1 top-1 inline-flex h-4 w-4 items-center justify-center rounded-full bg-md-surface-high ring-1 ring-border-control text-[9px] font-bold text-md-on-primary shadow">✓</span>}
                   </button>
                 );
               })}
@@ -1122,7 +1116,7 @@ export const ProjectIconBuilder: React.FC<ProjectIconBuilderProps> = ({
                       value={config.monogramText}
                       onChange={(e) => update({ monogramText: e.target.value })}
                       placeholder="GEN 1"
-                      className="min-w-[120px] flex-1 rounded-xl border border-border-subtle bg-canvas px-3 py-2 text-sm font-semibold text-fg-primary focus:border-md-primary focus:bg-md-surface-container focus:outline-none"
+                      className="min-w-[120px] flex-1 rounded-xl border border-border-subtle bg-canvas px-3 py-2 text-sm font-semibold text-fg-primary focus:border-fg-primary focus:bg-md-surface-container focus:outline-none"
                     />
                     <div className="flex flex-wrap gap-1.5">
                       {QUICK_MONOGRAMS.map((m) => (
@@ -1132,7 +1126,7 @@ export const ProjectIconBuilder: React.FC<ProjectIconBuilderProps> = ({
                           onClick={() => update({ monogramText: m })}
                           className={`rounded-full border px-2.5 py-1 text-xs font-semibold transition ${
                             config.monogramText === m
-                              ? "border-md-primary bg-md-secondary-container text-md-primary"
+                              ? "border-fg-primary bg-md-surface-high text-md-primary"
                               : "border-border-subtle bg-md-surface-container text-fg-secondary hover:bg-canvas"
                           }`}
                         >
@@ -1154,13 +1148,13 @@ export const ProjectIconBuilder: React.FC<ProjectIconBuilderProps> = ({
                           onClick={() => update({ font: f.id })}
                           className={`relative flex h-14 w-20 shrink-0 snap-start items-center justify-center rounded-2xl text-xl font-bold transition focus-visible:outline-2 focus-visible:outline-focus-ring ${
                             isSelected
-                              ? "border-2 border-md-primary bg-md-secondary-container text-md-primary"
-                              : "border border-border-subtle bg-canvas text-fg-primary hover:bg-md-secondary-container"
+                              ? "border-2 border-fg-primary bg-md-surface-high text-md-primary"
+                              : "border border-border-subtle bg-canvas text-fg-primary hover:bg-md-surface-high"
                           }`}
                           style={{ fontFamily: f.family }}
                         >
                           {f.sample}
-                          {isSelected && <span className="absolute right-1 top-1 inline-flex h-4 w-4 items-center justify-center rounded-full bg-md-primary text-[9px] font-bold text-md-on-primary shadow">✓</span>}
+                          {isSelected && <span className="absolute right-1 top-1 inline-flex h-4 w-4 items-center justify-center rounded-full bg-md-surface-high ring-1 ring-border-control text-[9px] font-bold text-md-on-primary shadow">✓</span>}
                         </button>
                       );
                     })}
@@ -1173,7 +1167,7 @@ export const ProjectIconBuilder: React.FC<ProjectIconBuilderProps> = ({
                         onClick={() => update({ fontWeight: w })}
                         className={`rounded-full border px-2.5 py-1 text-xs font-semibold transition ${
                           config.fontWeight === w
-                            ? "border-md-primary bg-md-secondary-container text-md-primary"
+                            ? "border-fg-primary bg-md-surface-high text-md-primary"
                             : "border-border-subtle bg-md-surface-container text-fg-secondary"
                         }`}
                       >
@@ -1187,7 +1181,7 @@ export const ProjectIconBuilder: React.FC<ProjectIconBuilderProps> = ({
                         onClick={() => update({ tracking: tr })}
                         className={`rounded-full border px-2.5 py-1 text-xs font-semibold capitalize transition ${
                           config.tracking === tr
-                            ? "border-md-primary bg-md-secondary-container text-md-primary"
+                            ? "border-fg-primary bg-md-surface-high text-md-primary"
                             : "border-border-subtle bg-md-surface-container text-fg-secondary"
                         }`}
                       >
@@ -1221,8 +1215,8 @@ export const ProjectIconBuilder: React.FC<ProjectIconBuilderProps> = ({
                           onClick={() => update({ emblem: em.id })}
                           className={`relative flex h-[74px] w-[74px] shrink-0 snap-start items-center justify-center rounded-2xl p-2 transition focus-visible:outline-2 focus-visible:outline-focus-ring ${
                             isSelected
-                              ? "border-2 border-md-primary bg-md-secondary-container"
-                              : "border border-border-subtle bg-canvas hover:bg-md-secondary-container"
+                              ? "border-2 border-fg-primary bg-md-surface-high"
+                              : "border border-border-subtle bg-canvas hover:bg-md-surface-high"
                           }`}
                         >
                           {em.id === "none" ? (
@@ -1235,7 +1229,7 @@ export const ProjectIconBuilder: React.FC<ProjectIconBuilderProps> = ({
                               dangerouslySetInnerHTML={{ __html: renderEmblemMarkup(em.id, symFg, symFg2).replaceAll(symFg, "currentColor").replaceAll(symFg2, "currentColor") }}
                             />
                           )}
-                          {isSelected && <span className="absolute right-1 top-1 inline-flex h-4 w-4 items-center justify-center rounded-full bg-md-primary text-[9px] font-bold text-md-on-primary shadow">✓</span>}
+                          {isSelected && <span className="absolute right-1 top-1 inline-flex h-4 w-4 items-center justify-center rounded-full bg-md-surface-high ring-1 ring-border-control text-[9px] font-bold text-md-on-primary shadow">✓</span>}
                         </button>
                       );
                     })}
@@ -1283,8 +1277,8 @@ export const ProjectIconBuilder: React.FC<ProjectIconBuilderProps> = ({
                         onClick={() => update({ accent: acc.id })}
                         className={`relative flex h-[74px] w-[74px] shrink-0 snap-start items-center justify-center rounded-2xl p-2 transition focus-visible:outline-2 focus-visible:outline-focus-ring ${
                           isSelected
-                            ? "border-2 border-md-primary bg-md-secondary-container"
-                            : "border border-border-subtle bg-canvas hover:bg-md-secondary-container"
+                            ? "border-2 border-fg-primary bg-md-surface-high"
+                            : "border border-border-subtle bg-canvas hover:bg-md-surface-high"
                         }`}
                       >
                         <svg viewBox="0 0 64 64" className="h-11 w-11" aria-hidden="true">
@@ -1313,7 +1307,7 @@ export const ProjectIconBuilder: React.FC<ProjectIconBuilderProps> = ({
                             </>
                           )}
                         </svg>
-                        {isSelected && <span className="absolute right-1 top-1 inline-flex h-4 w-4 items-center justify-center rounded-full bg-md-primary text-[9px] font-bold text-md-on-primary shadow">✓</span>}
+                        {isSelected && <span className="absolute right-1 top-1 inline-flex h-4 w-4 items-center justify-center rounded-full bg-md-surface-high ring-1 ring-border-control text-[9px] font-bold text-md-on-primary shadow">✓</span>}
                       </button>
                     );
                   })}
@@ -1327,7 +1321,7 @@ export const ProjectIconBuilder: React.FC<ProjectIconBuilderProps> = ({
                       value={config.badgeText}
                       onChange={(e) => update({ badgeText: e.target.value, accent: "pill" })}
                       placeholder="VOL I"
-                      className="w-28 rounded-xl border border-border-subtle bg-canvas px-3 py-1.5 text-xs font-bold uppercase text-fg-primary focus:border-md-primary focus:bg-md-surface-container focus:outline-none"
+                      className="w-28 rounded-xl border border-border-subtle bg-canvas px-3 py-1.5 text-xs font-bold uppercase text-fg-primary focus:border-fg-primary focus:bg-md-surface-container focus:outline-none"
                     />
                     {QUICK_BADGES.map((bd) => (
                       <button
@@ -1336,7 +1330,7 @@ export const ProjectIconBuilder: React.FC<ProjectIconBuilderProps> = ({
                         onClick={() => update({ badgeText: bd, accent: "pill" })}
                         className={`rounded-full border px-2.5 py-1 text-xs font-semibold transition ${
                           config.badgeText === bd
-                            ? "border-md-primary bg-md-secondary-container text-md-primary"
+                            ? "border-fg-primary bg-md-surface-high text-md-primary"
                             : "border-border-subtle bg-md-surface-container text-fg-secondary"
                         }`}
                       >
@@ -1417,8 +1411,7 @@ export const ProjectIconBuilder: React.FC<ProjectIconBuilderProps> = ({
                   config={config}
                   size={92}
                   idPrefix="sheet-detail"
-                  elevated
-                />
+                    />
                 <div className="min-w-0 flex-1">
                   <span
                     className="inline-flex rounded-full px-2.5 py-0.5 text-[11px] font-semibold text-md-on-secondary-container"
@@ -1467,8 +1460,7 @@ export const ProjectIconBuilder: React.FC<ProjectIconBuilderProps> = ({
                   config={config}
                   size={88}
                   idPrefix="sheet-og"
-                  elevated
-                />
+                    />
               </div>
             </div>
           </div>
@@ -1499,7 +1491,7 @@ export const ProjectIconBuilder: React.FC<ProjectIconBuilderProps> = ({
               onChange={(e) => setJsonText(e.target.value)}
               rows={8}
               aria-label="Project icon JSON configuration"
-              className="w-full rounded-xl border border-border-subtle bg-canvas p-3 font-mono text-xs text-fg-primary focus:border-md-primary focus:bg-md-surface-container focus:outline-none"
+              className="w-full rounded-xl border border-border-subtle bg-canvas p-3 font-mono text-xs text-fg-primary focus:border-fg-primary focus:bg-md-surface-container focus:outline-none"
             />
             <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
               <button
