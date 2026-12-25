@@ -1,3 +1,4 @@
+import {verifyStagedProjectIcon} from "./staging-project-icon-qa.mjs";
 import {verifySettledPhoneCommentary} from "./staging-qa-layout.mjs";
 // Local or GitHub-hosted execution. No static bypass URL, no secrets printed.
 // Vercel Trusted Sources validates short-lived OIDC tokens issued to this exact workflow.
@@ -93,6 +94,7 @@ try{
    if(await lock.isVisible())await lock.getByRole("button",{name:"Continue editing",exact:true}).click();
    await translationEditor.waitFor();await translationEditor.getByRole("button",{name:"Cancel",exact:true}).click();
    await translationEditor.waitFor({state:"detached"});
+   if(process.env.DRASHX_QA_PROJECT_ICON==="true"){step=`${width} verify synthetic owner project icon and restore`;await verifyStagedProjectIcon(page,origin,width);}
    assert.deepEqual(faults,[]);console.log(`${width}: protected sign-in/search/commentary/save/cleanup and reader/translation controls PASS`);
   }finally{if(createdTitle){
     try{

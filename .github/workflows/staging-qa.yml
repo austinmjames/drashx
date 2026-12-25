@@ -10,6 +10,11 @@ on:
         description: Expected deployed Git commit (40 hexadecimal characters)
         required: true
         type: string
+      verify_project_icon:
+        description: Also verify and restore the synthetic owner project icon
+        required: false
+        default: false
+        type: boolean
   schedule:
     - cron: '17 */3 * * *'
 
@@ -42,6 +47,7 @@ jobs:
         env:
           DRASHX_QA_STAGE_URL: ${{ inputs.stage_url || vars.DRASHX_STAGING_QA_URL }}
           DRASHX_QA_EXPECTED_COMMIT: ${{ inputs.expected_commit }}
+          DRASHX_QA_PROJECT_ICON: ${{ inputs.verify_project_icon }}
           DRASHX_QA_EMAIL: ${{ secrets.DRASHX_STAGING_QA_EMAIL }}
           DRASHX_QA_PASSWORD: ${{ secrets.DRASHX_STAGING_QA_PASSWORD }}
         run: node scripts/verify-unattended-staging.mjs
