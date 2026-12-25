@@ -2587,7 +2587,7 @@ try{
    const overflow=page.getByRole("button",{name:"Page options",exact:true});
    if(width<768&&await overflow.isVisible())await overflow.click();
    await page.getByRole("button",{name:"Reader options",exact:true}).click();
-   return page.locator('[data-reader-options][role="dialog"]');
+   return page.getByRole("dialog",{name:"Reader options",exact:true});
   };
   for(const width of process.env.DRASHX_REVIEW_WIDTH?[Number(process.env.DRASHX_REVIEW_WIDTH)]:[320,390,768,1280]){
    const context=await make(owner,width),page=await context.newPage();
