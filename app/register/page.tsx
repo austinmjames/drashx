@@ -30,7 +30,12 @@ export default async function RegisterPage({
 
   return (
     <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-6 px-4 py-8 sm:px-6 sm:py-16">
-      <h1 className={pageTitleClass}>Register</h1>
+      <div>
+        <h1 className={pageTitleClass}>Register</h1>
+        <Link href={`/login?next=${encodeURIComponent(next)}`} className="inline-flex min-h-11 items-center gap-2 text-sm underline underline-offset-4">
+          <LogIn aria-hidden="true" className="size-4" /> Already registered? Log in
+        </Link>
+      </div>
       {!configured ? <NotConfigured /> : null}
       <SocialAuthOptions providers={documents&&identityReady?providers:[]} source="register" next={next} referralEnabled={referrals?.data===true&&!referrals.error} initialReferral={referrals?.data===true&&!referrals.error&&!!referralCode(params.referral)} error={params.social}/>
       {documents&&identityReady ? <RegistrationForm next={next} configured={configured} revision={legalAgreementRevision(documents)} initial={signupResultFromQuery(params.error)} referralEnabled={referrals?.data===true&&!referrals.error} initialReferral={referralCode(params.referral)} avatarEnabled={signupAvatar?.data===true&&!signupAvatar.error}/>
@@ -39,14 +44,6 @@ export default async function RegisterPage({
         If email confirmation is on, you will get a message before you can log in. An invite
         addressed to this email is accepted after you agree to the current Terms and Privacy
         Policy.
-      </p>
-      <p className="text-sm">
-        <Link
-          href={`/login?next=${encodeURIComponent(next)}`}
-          className="inline-flex min-h-11 items-center gap-2 underline underline-offset-4"
-        >
-          <LogIn aria-hidden="true" className="size-4" /> Already registered? Log in
-        </Link>
       </p>
     </main>
   );

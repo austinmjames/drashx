@@ -1,8 +1,8 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { collaborationName } from "@/lib/collaboration-identity";
 import {
-  normalizeFullName,
   pathAfterProfilePrompt,
   profileSignupData,
 } from "@/lib/profile";
@@ -31,16 +31,13 @@ export async function saveProfile(formData: FormData) {
     redirect(`/login?next=${encodeURIComponent(back)}`);
   }
 
-  const name = normalizeFullName(formData.get("full_name"));
-  if ("error" in name) {
-    const code = name.error === "long" ? "long" : "name";
-    redirect(onDetails ? detailsBack(next, code) : settingsAccountHref({ error: code, accountSaveFailed: "1" }));
-  }
+  const name = collaborationName(formData.get("name"));
+  if (!name) redirect(onDetails ? detailsBack(next, "name") : settingsAccountHref({ error: "name", accountSaveFailed: "1" }));
 
   const { error } = await supabase.from("profiles").upsert(
     {
       id: data.user.id,
-      full_name: name.name,
+      collaboration_name: name,
       details_prompted_at: new Date().toISOString(),
     },
     { onConflict: "id" },
@@ -54,7 +51,7 @@ export async function saveProfile(formData: FormData) {
   await supabase.auth.updateUser({
     data: {
       ...current,
-      ...profileSignupData(name.name),
+      ...profileSignupData,
     },
   });
 
