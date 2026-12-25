@@ -11,7 +11,6 @@ import {
 import { LegalFormError } from "@/app/components/legal-form-error";
 import { NotConfigured } from "@/app/components/not-configured";
 import type { AccountShell } from "@/lib/account-shell";
-import { ProfileAvatar } from "@/app/components/profile-avatar";
 import { accountResult, type AccountSearchParams } from "@/lib/settings-account";
 
 export async function AccountSettings({ account, params }: { account: AccountShell; params: AccountSearchParams }) {
@@ -28,10 +27,6 @@ export async function AccountSettings({ account, params }: { account: AccountShe
 
   return (
     <div className="flex min-w-0 flex-col gap-3">
-      <header className="flex items-center gap-3">
-        <span data-account-avatar><ProfileAvatar style={account.avatar} className="size-10"/></span>
-        <p className="text-sm leading-relaxed text-fg-secondary">Private account details, separate from your public profile.</p>
-      </header>
       {!account.prefsReady ? (
         <LegalFormError>Your account information is not available yet.</LegalFormError>
       ) : null}

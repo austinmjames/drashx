@@ -4,7 +4,8 @@ import { useState } from "react";
 import { HelpPopover } from "@/app/components/help-popover";
 import { accountControlClass } from "@/app/components/account-fields";
 import { PendingSubmitButton } from "@/app/components/pending-submit-button";
-import { CreditRoleField,CreditSave,CreditToggle,creditCompactButton,creditEditSummary } from "./credit-fields";
+import { Switch } from "@/app/components/switch";
+import { CreditRoleField,CreditSave,creditCompactButton,creditEditSummary } from "./credit-fields";
 import { savePublicationCredit } from "./publication-credit-action";
 import type { PublicationCredit as Credit } from "@/lib/publication-credits";
 
@@ -23,7 +24,7 @@ export function PublicationCredit({value,name}:{value:Credit;name:string|null}){
     <input type="hidden" name="revision" value={value.revision}/>
     {value.enabled?<>{enhanced?<><input type="hidden" name="preferences" value="1"/><input type="hidden" name="use_name" value={useName?"1":"0"}/>
       <CreditRoleField name="default_role" label="Default role" value={defaultRole} onChange={setDefaultRole} suggestions={[customRole]}/>
-      <CreditToggle label="Use a custom credit name" checked={!useName} onChange={checked=>setUseName(!checked)}/>
+      <Switch label="Use a custom credit name" checked={!useName} onChange={checked=>setUseName(!checked)}/>
       {useName?<><input type="hidden" name="credit" value={name??""}/><div className="text-sm wrap-anywhere" dir="auto">{name||"Set your Name first"}</div>{value.useName&&value.credit!==name&&<p className="text-xs text-fg-secondary">Your current approved credit is unchanged until you save the new Name here.</p>}</>:<>
       <label className="grid min-w-0 gap-1 text-sm font-medium">Custom Credit Name<input name="credit" className={accountControlClass} value={credit} maxLength={80} dir="auto" onChange={e=>setCredit(e.target.value)} placeholder="Pen name or initials"/></label>
       <CreditRoleField name="custom_role" label="Custom credit role" value={customRole} onChange={setCustomRole} suggestions={[defaultRole]}/>

@@ -4,7 +4,8 @@ import { LockKeyhole,Pencil } from "lucide-react";
 import { useState } from "react";
 import { accountControlClass } from "@/app/components/account-fields";
 import { SelectMenu } from "@/app/components/select-menu";
-import { CreditRoleField,CreditSave,CreditToggle,creditEditSummary } from "./credit-fields";
+import { Switch } from "@/app/components/switch";
+import { CreditRoleField,CreditSave,creditEditSummary } from "./credit-fields";
 import { type ProjectCreditMode,type ProjectCreditRow,type ProjectCreditSettings } from "@/lib/project-credit-choices";
 import { saveProjectCreditChoice } from "./project-credit-choice-action";
 
@@ -28,7 +29,7 @@ function ProjectCreditRowForm({row,settings,active}:{row:ProjectCreditRow;settin
    <form action={saveProjectCreditChoice} className="grid min-w-0 gap-2 pt-2">
     <input type="hidden" name="projectId" value={row.projectId}/><input type="hidden" name="revision" value={row.revision}/>
     {enhanced&&<input type="hidden" name="preferences" value="1"/>}
-    {editable&&(settings.pro||row.mode==="custom")&&<CreditToggle label={"Separate credit name for "+row.title} checked={mode==="custom"} disabled={!settings.pro&&mode!=="custom"} onChange={checked=>setMode(checked?"custom":"global")}/>}
+    {editable&&(settings.pro||row.mode==="custom")&&<Switch label={"Separate credit name for "+row.title} checked={mode==="custom"} disabled={!settings.pro&&mode!=="custom"} onChange={checked=>setMode(checked?"custom":"global")}/>}
     {mode==="custom"?<><input type="hidden" name="mode" value="custom"/><label className="grid min-w-0 gap-1 text-sm font-medium" htmlFor={key}>{title}<input id={key} name="credit" dir="auto" className={accountControlClass} value={credit} maxLength={80} required readOnly={!settings.pro} onChange={e=>setCredit(e.target.value)}/></label></>:<SelectMenu name="mode" fullWidth label={"Publication credit for "+row.title} value={mode} options={modes} onChange={setMode}/>}
     {enhanced&&mode!=="withhold"&&(settings.pro||!!row.creditRole)&&(settings.pro?<CreditRoleField name="credit_role" label="Project credit role" value={role} onChange={setRole} suggestions={[settings.global.defaultRole??"",settings.global.customRole??""]}/>:<><input type="hidden" name="credit_role" value={role}/><span className="text-sm">Saved role: {role}</span></>)}
     {!settings.pro&&(row.mode==="custom"||row.creditRole)&&<p className="text-xs text-fg-secondary">Saved project Credit remains available after Pro expires. You can reset or withdraw it.</p>}

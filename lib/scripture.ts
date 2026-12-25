@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { bundledOriginalEditions } from "@/lib/bundled-original-editions";
-import { bundledEdition } from "@/lib/bundled-translation-editions";
+import { bundledEditions } from "@/lib/bundled-translation-editions";
 import { projectTranslationEditingStatus } from "@/lib/catalog-rights";
 import { standardTranslationSlug } from "@/lib/project-translation-base";
 import { PARASHOT } from "@/data/parashot";
@@ -318,17 +318,16 @@ export async function loadChapter(
     else if (lookup.status === "missing") notice = "This chapter is not in the database yet. Showing the committed text.";
   }
 
-  const bundle = bundledEdition(book);
   const choices = loaded?.choices ?? [];
-  if (bundle) {
-    const { edition, bodies } = bundle;
-    if (!choices.some(choice => choice.slug === edition.slug)) choices.push(edition);
-    verses = verses.map(verse => {
-      const bundled = bodies.get(verse.osisId);
-      if (!bundled || verse.publicTranslationTexts?.[edition.slug]) return verse;
-      return { ...verse, publicTranslationTexts: { ...verse.publicTranslationTexts, [edition.slug]: bundled } };
-    });
-  }
+  const here = verses;
+  const bundles = bundledEditions(book).filter(({ bodies }) => here.some(verse => bodies.has(verse.osisId)));
+  for (const { edition } of bundles) if (!choices.some(choice => choice.slug === edition.slug)) choices.push(edition);
+  // Other languages are fetched when picked, so most readers never download them.
+  const included = bundles.filter(({ edition }) => !edition.language);
+  if (included.length) verses = verses.map(verse => {
+    const texts = Object.fromEntries(included.flatMap(({ edition, bodies }) => { const body = bodies.get(verse.osisId); return body ? [[edition.slug, body]] : []; }));
+    return Object.keys(texts).length ? { ...verse, publicTranslationTexts: { ...texts, ...verse.publicTranslationTexts } } : verse;
+  });
   const originalBundles=bundledOriginalEditions(book,()=>new Set(readBookFile(book).verses.map(verse=>verse.osisId)));
   const chapterVerses=verses;
   const originalChoices=originalBundles.filter(({bodies})=>chapterVerses.some(verse=>bodies.has(verse.osisId))).map(({edition})=>edition);

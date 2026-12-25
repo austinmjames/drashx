@@ -11,11 +11,15 @@ for(const file of [
   "app/components/action-confirmation.tsx",
   "app/components/manuscript-footnote-controls.tsx",
   "app/projects/[slug]/commentary/[book]/[chapter]/studio-editor.tsx",
-  "app/projects/[slug]/export/article-selection.tsx"
+  "app/projects/[slug]/export/article-selection.tsx",
+  "app/components/citation-picker.tsx"
 ]){
   const source=read(file);
   assert(source.includes("dialogSurfaceClass"),`${file} uses the common modal surface`);
   assert(!source.includes("backdrop:bg-black/"),`${file} cannot retire theme scrim parity`);
+}
+for(const file of ["app/components/citation-picker.tsx","app/components/outline-editor.tsx"]){
+  assert(read(file).includes("actionButtonClass("),`${file} uses the common action buttons`);
 }
 const footer=read("app/components/site-footer.tsx");
 assert(!footer.includes("text-black hover:bg-md-surface-high dark:text-white"));

@@ -1,3 +1,4 @@
+import { paragraphStyleCss } from "./export-paragraph-styles";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import serverChromium from "@sparticuz/chromium";
@@ -83,13 +84,43 @@ h2.article-section-title{font-size:14pt;line-height:19pt;margin:8pt 0 5pt}
 .sidenote{background:#eee;border:.5pt solid #666;padding:5pt}
 .reference{border-top:.5pt solid #000;padding-top:3pt}
 .facing-line{display:flow-root;min-width:0}
+.locator{display:flex;justify-content:space-between;gap:10pt;margin-bottom:2pt}
+.locator.depth-2{padding-left:14pt}
+.locator span:first-child{min-width:0}
+.locator span:last-child{flex:none;min-width:28pt;max-width:60%;text-align:right}
 .facing-language{font-size:9pt;text-transform:uppercase;margin-bottom:12pt}
+${paragraphStyleCss(options.paragraphStyles,"pt")}
 </style><body><span style="position:absolute;visibility:hidden"><b>Latin</b> <bdi lang="he">עִבְרִית</bdi> <bdi lang="grc">ἄνθρωπος</bdi>${includeArabic?'<bdi lang="ar" dir="rtl">العربية</bdi>':""}</span><main id="pages"></main></body></html>`,{waitUntil:"load",timeout:15000});
       await page.evaluate(async () => { await document.fonts.ready; });
       const pageCount = await page.evaluate(input => {
         const pages = document.querySelector("#pages")!;
         let physical = 0, roman = 0, arabic = 0;
+        // Printed page labels where each contents or index entry occurs, in page order.
+        const located = new Map<string, string[]>();
         const helpers = {
+        locate(marks: string[] | undefined, label: string) {
+          if (label) for (const mark of marks ?? []) {
+            const pages = located.get(mark) ?? [];
+            if (!pages.includes(label)) located.set(mark, [...pages, label]);
+          }
+        },
+        // 4, 5, 6, 9 prints as 4–6, 9. Roman and arabic runs never merge.
+        pageList(labels: string[]) {
+          const out: string[] = [];
+          for (let i = 0; i < labels.length; i++) {
+            let end = i;
+            while (Number(labels[end + 1]) === Number(labels[end]) + 1) end++;
+            out.push(end > i ? `${labels[i]}\u2013${labels[end]}` : labels[i]);
+            i = end;
+          }
+          return out.join(", ");
+        },
+        fill(root: ParentNode) {
+          for (const slot of root.querySelectorAll<HTMLElement>("[data-pages]")) {
+            const labels = located.get(slot.dataset.pages!) ?? [];
+            if (labels.length) slot.textContent = this.pageList(labels);
+          }
+        },
         toRoman(n: number) {
           let result = "";
           for (const [value, letter] of [[100,"c"],[90,"xc"],[50,"l"],[40,"xl"],[10,"x"],[9,"ix"],[5,"v"],[4,"iv"],[1,"i"]] as const) {
@@ -120,7 +151,8 @@ h2.article-section-title{font-size:14pt;line-height:19pt;margin:8pt 0 5pt}
           folio.textContent = opening && section.chapter ? "\u00a0" : number;
           paper.append(running,flow,notes,folio);
           pages.append(paper);
-          return {flow, notes, range, first:"", last:""};
+          if (opening && !blank && section.mark) this.locate([section.mark], number);
+          return {flow, notes, range, label:number, first:"", last:""};
         },
         };
         type Sheet = ReturnType<typeof helpers.make>;
@@ -136,6 +168,8 @@ h2.article-section-title{font-size:14pt;line-height:19pt;margin:8pt 0 5pt}
           const content = document.createElement("div");
           if (facing) content.className = "facing-line";
           if (block) content.innerHTML = (withLead ? block.lead ?? "" : "") + block.html;
+          // Indexes come last, so their pages are known now and take part in line breaking.
+          helpers.fill(content);
           const noteNodes = (block?.notes ?? []).map((note,i) => {
             const ordinal = sheet.notes.childElementCount+1;
             const glyph = section.chapter ? String(ordinal) : helpers.alpha(ordinal);
@@ -186,6 +220,8 @@ h2.article-section-title{font-size:14pt;line-height:19pt;margin:8pt 0 5pt}
             return false;
           }
           this.range(spread.left,section,row.verse);
+          helpers.locate(row.left?.marks, spread.left.label);
+          helpers.locate(row.right?.marks, spread.right.label);
           this.range(spread.right,section,row.verse);
           return true;
         },
@@ -193,6 +229,7 @@ h2.article-section-title{font-size:14pt;line-height:19pt;margin:8pt 0 5pt}
           const inserted = this.append(sheet,section,block,withLead);
           if (!this.fits(sheet)) { inserted.undo(); return false; }
           this.range(sheet,section,block.verse);
+          helpers.locate(block.marks, sheet.label);
           return true;
         },
         };
@@ -228,6 +265,8 @@ h2.article-section-title{font-size:14pt;line-height:19pt;margin:8pt 0 5pt}
             ops.limit();
           }
         }
+        // The contents page prints before the pages it lists; its number column is already reserved.
+        for (const slot of pages.querySelectorAll<HTMLElement>('[data-pages^="toc:"]')) slot.textContent = located.get(slot.dataset.pages!)?.[0] ?? "";
         return physical;
       }, sections);
       // Never shrink a previously selected gutter. That prevents a range near

@@ -1,10 +1,12 @@
 "use client";
 
-import {useEffect,useId,useRef,useState} from "react";
-import {Copy,Share2,ExternalLink,X,RotateCcw} from "lucide-react";
+import {useEffect,useRef,useState} from "react";
+import {Copy,Share2,ExternalLink,RotateCcw} from "lucide-react";
 import {accountSecondaryButtonClass,accountControlClass,accountButtonClass} from "./account-fields";
 import {composePublicWorkShare,nativePublicWorkShare,xPublicWorkShareUrl,type PublicShareData} from "@/lib/public-work-sharing";
 import {isPublicWorkId,isWorkKind,type WorkKind} from "@/lib/public-work-publication";
+import {actionButtonClass} from "./action-button";
+import {ModalDialog} from "./modal-dialog";
 import {Skeleton} from "./skeleton";
 
 function shareId(url:string){
@@ -16,11 +18,10 @@ function readShare(value:unknown,url:string):PublicShareData|null{
  return {url,title:r.title,kind:r.kind,reference:r.reference,excerpt:r.excerpt,projectTag:r.projectTag as string|null,religionTag:typeof r.religionTag==="string"&&/^[\p{L}\p{N}\p{M}_]+$/u.test(r.religionTag)?r.religionTag:null};
 }
 export function PublishedWorkShareDialog({url,onClose,shareData,workKind}:{url:string;onClose:()=>void;shareData?:PublicShareData;workKind?:WorkKind}){
- const ref=useRef<HTMLDialogElement>(null),close=useRef<HTMLButtonElement>(null),link=useRef<HTMLInputElement>(null),draftRef=useRef<HTMLTextAreaElement>(null);
- const titleId=useId(),[message,setMessage]=useState(""),[data,setData]=useState<PublicShareData|null>(null),[loading,setLoading]=useState(true);
+ const close=useRef<HTMLButtonElement>(null),link=useRef<HTMLInputElement>(null),draftRef=useRef<HTMLTextAreaElement>(null);
+ const [message,setMessage]=useState(""),[data,setData]=useState<PublicShareData|null>(null),[loading,setLoading]=useState(true);
  const [religion,setReligion]=useState(""),[includeProject,setIncludeProject]=useState(true),[text,setText]=useState("");
  const initialKind=shareData?.kind??workKind;
- useEffect(()=>{const dialog=ref.current;if(!dialog)return;dialog.showModal();close.current?.focus({preventScroll:true});return()=>{if(dialog.open)dialog.close();};},[]);
  useEffect(()=>{
   const id=shareId(url);const ctrl=new AbortController();let active=true;
   async function fetchApproved(){
@@ -50,9 +51,10 @@ export function PublishedWorkShareDialog({url,onClose,shareData,workKind}:{url:s
   else if(result==="shared")onClose();
  }
  const kind=data?.kind??initialKind??"commentary";
- return <dialog ref={ref} aria-labelledby={titleId} className="fixed inset-0 m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-md overflow-y-auto rounded-3xl bg-md-dialog p-4 text-fg-primary shadow-xl backdrop:bg-scrim/50 sm:p-6" onCancel={event=>{event.preventDefault();onClose();}} onClick={event=>{if(event.target===event.currentTarget)onClose();}}>
-  <div className="grid min-w-0 gap-3"><header className="flex items-center justify-between gap-2"><h2 id={titleId} className="text-xl font-semibold">Share public {kind}</h2><button ref={close} type="button" onClick={onClose} className="inline-flex size-11 shrink-0 items-center justify-center rounded-full hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring" aria-label="Close share options" title="Close"><X className="size-5" aria-hidden="true"/></button></header>
-  <p className="text-sm text-fg-secondary">This link opens only the approved public copy, not the private project or its other content.</p>
+ return <ModalDialog title={"Share public "+kind} initialFocus={close} onClose={onClose}
+  description="This link opens only the approved public copy, not the private project or its other content."
+  footer={<button ref={close} type="button" onClick={onClose} className={actionButtonClass("quiet")} aria-label="Close share options">Close</button>}>
+  <div className="mt-3 grid min-w-0 gap-3">
   {loading?<div aria-busy="true" aria-label="Loading public share" className="grid gap-2"><Skeleton className="h-32 w-full"/><Skeleton className="h-11 w-full"/></div>:data&&<>
     <label className="grid gap-1 text-sm">Share text<textarea ref={draftRef} dir="auto" value={text} onChange={e=>setText(e.target.value)} maxLength={2000} rows={5} className={accountControlClass+" min-h-32 resize-y"}/></label>
     <div className="grid gap-2 rounded-2xl bg-md-surface-container p-3">
@@ -64,7 +66,7 @@ export function PublishedWorkShareDialog({url,onClose,shareData,workKind}:{url:s
     <div className="flex flex-wrap gap-2"><button type="button" className={accountButtonClass} onClick={()=>void share()}><Share2 aria-hidden="true" className="size-4"/> Share</button><button type="button" className={accountSecondaryButtonClass} onClick={()=>void copy(text+"\n\n"+data.url,draftRef.current,"Share text")}><Copy aria-hidden="true" className="size-4"/> Copy share text</button><button type="button" className={accountSecondaryButtonClass} onClick={()=>void copy(data.url,link.current,"Public link")}><Copy aria-hidden="true" className="size-4"/> Copy link</button><a className={accountSecondaryButtonClass} href={xPublicWorkShareUrl(data,text)} target="_blank" rel="noopener noreferrer"><ExternalLink aria-hidden="true" className="size-4"/> Share on X</a></div>
   </>}
   <p role="status" className="text-sm text-fg-secondary">{message}</p></div>
- </dialog>;
+ </ModalDialog>;
 }
 export function PublishedWorkShareButton({url,shareData,workKind}:{url:string;shareData?:PublicShareData;workKind?:WorkKind}){
  const [open,setOpen]=useState(false),trigger=useRef<HTMLButtonElement>(null);

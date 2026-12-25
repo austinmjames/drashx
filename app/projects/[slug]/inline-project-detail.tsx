@@ -2,14 +2,15 @@
 
 import { Check, Pencil, Undo2, X } from "lucide-react";
 import { useId, useLayoutEffect, useRef, useState } from "react";
+import { pageTitleClass } from "@/app/components/page-header";
 import { accountControlClass } from "@/app/components/account-fields";
 import { normalizeProjectDetail, type ProjectDetailField, type ProjectDetailResult, type ProjectDetailSnapshot } from "@/lib/project-detail-edit";
 
 type Save = (expected: ProjectDetailSnapshot, value: string) => Promise<ProjectDetailResult>;
 type Edit = { base: ProjectDetailSnapshot; draft: string; conflict?: ProjectDetailSnapshot };
-const button = "inline-grid size-11 shrink-0 place-items-center rounded-full text-md-primary hover:bg-md-secondary-container focus-visible:outline-2 focus-visible:outline-focus-ring disabled:opacity-45";
+const button = "inline-grid size-11 shrink-0 place-items-center rounded-full text-fg-secondary hover:bg-md-surface-high hover:text-fg-primary focus-visible:outline-2 focus-visible:outline-focus-ring disabled:opacity-45";
 
-export function InlineProjectDetail({ field, initial, save, publicIdentity=false }: { field: ProjectDetailField; initial: ProjectDetailSnapshot; save?: Save; publicIdentity?:boolean }) {
+export function InlineProjectDetail({ field, initial, save, publicIdentity=false, heading=false }: { field: ProjectDetailField; initial: ProjectDetailSnapshot; save?: Save; publicIdentity?:boolean; heading?:boolean }) {
   const label = field === "title" ? "Project name" : "About";
   const id = useId();
   const [local, setLocal] = useState<{from:string;snapshot:ProjectDetailSnapshot}|null>(null);
@@ -62,9 +63,9 @@ export function InlineProjectDetail({ field, initial, save, publicIdentity=false
       </div>
       {edit.conflict&&<div className="grid gap-1 rounded-xl bg-md-surface-container p-2 text-sm"><p className="whitespace-pre-wrap wrap-anywhere">Current value: {edit.conflict.value||"Not set"}</p><button type="button" className="min-h-11 w-fit rounded-full px-3 text-md-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring" disabled={pending} onClick={()=>void commit(true,true)}>Apply my edit</button></div>}
     </div>:<div className="grid min-w-0">
-      <span className="text-xs font-medium leading-tight text-fg-secondary">{label}</span>
+      {!heading&&<span className="sr-only">{label}</span>}
       <div className="flex min-h-11 min-w-0 items-center gap-1">
-        <p dir="auto" className={field==="title"?"min-w-0 flex-1 text-lg font-semibold leading-tight wrap-anywhere":"min-w-0 flex-1 whitespace-pre-wrap text-sm leading-normal wrap-anywhere"}>{visible.value||"No description yet"}</p>
+        {heading?<h1 dir="auto" className={pageTitleClass}>{visible.value}</h1>:<p dir="auto" className="min-w-0 flex-1 whitespace-pre-wrap text-sm leading-normal wrap-anywhere">{visible.value||"No description"}</p>}
         {save&&<button ref={pencil} type="button" aria-label={"Edit "+label} title={"Edit "+label} className={button} disabled={pending} onClick={()=>{setEdit({base:visible,draft:visible.value});setUndo(null);setStatus(null);}}><Pencil aria-hidden="true" className="size-4"/></button>}
       </div>
     </div>}

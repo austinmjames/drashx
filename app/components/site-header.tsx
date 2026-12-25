@@ -1,5 +1,5 @@
 import { currentProjectInvitationCount } from "@/lib/project-invite-delivery";
-import { CircleUserRound, LibraryBig } from "lucide-react";
+import { UserRound, LibraryBig } from "lucide-react";
 import { GuardedWorkspaceLink } from "./guarded-workspace-link";
 import { DxMonogram } from "./dx-monogram";
 import Link from "next/link";
@@ -45,7 +45,7 @@ export async function SiteHeader() {
             <div data-site-only-navigation className="hidden md:block">
               {account.signedIn ? <ProfileMenu fullName={account.fullName} avatar={account.avatar} />
               : <Link href="/login" aria-label="Log in" title="Log in" className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring">
-                  <CircleUserRound className="size-5" aria-hidden="true" strokeWidth={1.5} />
+                  <UserRound className="size-5" aria-hidden="true" />
                 </Link>}
             </div>
           </nav>

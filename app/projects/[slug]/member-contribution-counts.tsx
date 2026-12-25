@@ -1,9 +1,9 @@
-import { BookText, Languages, MessageCircle } from "lucide-react";
+import { BookOpen, Languages, MessageCircle } from "lucide-react";
 import { CONTRIBUTION_CATEGORIES, contributionShare,type ContributionCounts } from "@/lib/project-member-contributions";
 
 const info={
  replies:{label:"Replies",Icon:MessageCircle},
- commentary:{label:"Commentary entries",Icon:BookText},
+ commentary:{label:"Commentary entries",Icon:BookOpen},
  translations:{label:"Verses with latest translation edits",Icon:Languages},
 } as const;
 export function ContributionLegend(){
@@ -11,7 +11,7 @@ export function ContributionLegend(){
   <p>Current contributions in this project. Shares compare with the whole project, including retained work.</p>
   <div className="flex flex-wrap gap-x-3 gap-y-1">
    <span className="inline-flex items-center gap-1"><MessageCircle className="size-3.5" aria-hidden="true"/> Replies and article discussion</span>
-   <span className="inline-flex items-center gap-1"><BookText className="size-3.5" aria-hidden="true"/> Commentary</span>
+   <span className="inline-flex items-center gap-1"><BookOpen className="size-3.5" aria-hidden="true"/> Commentary</span>
    <span className="inline-flex items-center gap-1"><Languages className="size-3.5" aria-hidden="true"/> Latest saved translation edits</span>
   </div>
  </div>;

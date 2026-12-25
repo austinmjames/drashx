@@ -52,7 +52,7 @@ export function ThreadReplyComposer({action,verse,entry,mentionCandidates,rootRe
       <input type="hidden" name="op" value="comment"/><input type="hidden" name="verse" value={verse}/><input type="hidden" name="entry" value={entry}/>
       {target&&<><input type="hidden" name="replyTo" value={target.id}/>
         <div className="flex min-w-0 items-center gap-2 rounded-xl bg-md-surface-container px-3">
-          <Reply aria-hidden="true" className="size-4 shrink-0 text-md-primary"/><p role="status" className="min-w-0 flex-1 wrap-anywhere text-xs text-fg-secondary">Replying to {target.label}</p>
+          <Reply aria-hidden="true" className="size-4 shrink-0 text-fg-secondary"/><p role="status" className="min-w-0 flex-1 wrap-anywhere text-xs text-fg-secondary">Replying to {target.label}</p>
           <button type="button" aria-label="Cancel reply target" title="Cancel reply target" onClick={()=>context?.clear(true,!rootReplyAllowed)} className="inline-flex size-11 shrink-0 items-center justify-center rounded-full text-fg-secondary focus-visible:outline-2 focus-visible:outline-focus-ring"><X aria-hidden="true" className="size-4"/></button>
         </div></>}
       <fieldset disabled={!enabled} className="min-w-0"><ReplyComposer candidates={mentionCandidates}/></fieldset>

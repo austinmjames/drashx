@@ -42,3 +42,14 @@ export function decodeManagedWorks(v:unknown):ManagedWork[]{
  return [{id:r.id,title:r.title,reference:r.reference,state:r.state as ManagedWork["state"],revision:Number(r.revision),visible:r.visible===true,kind:isWorkKind(r.kind)?r.kind:null,sourceId:Number.isSafeInteger(r.source_id)&&Number(r.source_id)>0?Number(r.source_id):null}];
  }):[];
 }
+
+export const MAX_PREVIEWS=8;
+export type WorkPreview=WorkSummary&{opening:string;long:boolean};
+export type PreviewChoice=WorkSummary&{chosen:boolean};
+export type PreviewChoices={revision:number;shown:boolean;works:PreviewChoice[]};
+export const decodeWorkPreviews=(v:unknown):WorkPreview[]=>Array.isArray(v)?v.slice(0,MAX_PREVIEWS).flatMap(item=>{const row=decodeSummary(item),r=record(item);return row&&r&&bound(r.opening,1200)?[{...row,opening:r.opening,long:r.long===true}]:[]}):[];
+/** Chosen pieces come first, in the order the owner saved. */
+export function decodePreviewChoices(v:unknown):PreviewChoices|null{
+ const r=record(v);if(!r||!Number.isSafeInteger(r.revision)||Number(r.revision)<0||!Array.isArray(r.works))return null;
+ return {revision:Number(r.revision),shown:r.shown===true,works:r.works.flatMap(item=>{const row=decodeSummary(item);return row?[{...row,chosen:Number.isSafeInteger(record(item)?.place)}]:[]})};
+}

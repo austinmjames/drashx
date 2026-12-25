@@ -4,6 +4,7 @@ import {IdentityCardTrigger,IdentityMentionText} from "@/app/components/identity
 import { Check, Ellipsis, Pencil, Reply, Save, Trash2, X } from "lucide-react";
 import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { accountButtonClass, accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
+import { anchoredSurfaceClass } from "@/app/components/dialog-surface";
 import { focusInCommentaryPane } from "./commentary-pane-focus";
 import { OtherAuthorEditDialog } from "./other-author-edit-dialog";
 import { StudioActionForm } from "./studio-editor";
@@ -85,7 +86,7 @@ export function CommentaryReply({ avatar, time, body, resolved, canEdit, canDele
       </div>
     </StudioActionForm> : <p className="ms-10 whitespace-pre-wrap wrap-anywhere text-sm"><IdentityMentionText body={body} candidates={mentionCandidates} stored={mentionTargets}/></p>}
     {open && <dialog ref={popup} id={popupId} aria-label="Reply actions"
-      className="fixed inset-auto m-0 w-44 max-w-[calc(100vw-1rem)] max-h-[calc(100dvh-1rem)] overflow-auto rounded-2xl bg-md-dialog p-1.5 text-fg-primary shadow-lg ring-1 ring-border-subtle backdrop:bg-transparent"
+      className={"fixed inset-auto m-0 w-44 max-w-[calc(100vw-1rem)] max-h-[calc(100dvh-1rem)] p-1.5 "+anchoredSurfaceClass}
       onCancel={event => { event.preventDefault(); closeMenu(true); }} onClick={event => { if (event.target === event.currentTarget) closeMenu(true); }}>
       <div className="grid gap-1">
         {canEdit && <button type="button" className={menuItem} onClick={() => { closeMenu(); if (adminEdit) setConfirmEdit(true); else setEditing(true); }}>

@@ -534,7 +534,7 @@ export function Reader({
                             <p lang={originalLang} dir={chapter.direction} className={scriptClass}>{verse.original}</p>
                           )
                         )}</OriginalSourceVerse>}
-                        {showEnglish && ((first?english:extra?.english)?.[verse.osisId] ?? <PublicVerseTranslation book={chapter.slug} project={project} alternatives={verse.publicTranslationTexts} choices={chapter.publicTranslationChoices}>
+                        {showEnglish && ((first?english:extra?.english)?.[verse.osisId] ?? <PublicVerseTranslation book={chapter.slug} osis={verse.osisId} project={project} alternatives={verse.publicTranslationTexts} choices={chapter.publicTranslationChoices}>
                           <p lang="en" className="scripture-en">{verse.translation}</p>
                         </PublicVerseTranslation>)}
                       </div>

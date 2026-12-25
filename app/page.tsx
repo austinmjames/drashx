@@ -1,5 +1,5 @@
 import {infoPillClass} from "@/app/components/neutral-pill";
-import { ArrowRight, BookOpen, ChevronDown, FilePenLine, FolderPlus, Layers3, LogIn } from "lucide-react";
+import { ArrowRight, BookOpen, ChevronDown, SquarePen, FolderPlus, Layers, LogIn } from "lucide-react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
@@ -95,7 +95,7 @@ function MarketingHome() {
         <div className={`${shell}`}>
           <div className="mx-auto max-w-2xl text-center">
             <p className={`mb-4 ${infoPillClass}`}>
-              <Layers3 aria-hidden="true" className="size-4 shrink-0" /> For biblical authors and translators
+              <Layers aria-hidden="true" className="size-4 shrink-0" /> For biblical authors and translators
             </p>
             <h1 id="drashx-hero" className={heroHeadingClass}>
               {heroTitle}
@@ -117,8 +117,8 @@ function MarketingHome() {
         <ul className="grid gap-2 sm:grid-cols-3">
           {[
             {Icon:BookOpen,title:"Read",description:"Compare available original languages and English editions."},
-            {Icon:FilePenLine,title:"Write",description:"Build verse-linked commentary and chapter articles."},
-            {Icon:Layers3,title:"Publish",description:"Prepare a manuscript and export a PDF."},
+            {Icon:SquarePen,title:"Write",description:"Build verse-linked commentary and chapter articles."},
+            {Icon:Layers,title:"Publish",description:"Prepare a manuscript and export a PDF."},
           ].map(({Icon,title,description})=><li key={title} className="flex min-w-0 items-start gap-3 rounded-2xl bg-md-surface-container p-4">
             <Icon aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-md-primary"/>
             <div className="min-w-0"><h3 className="font-semibold">{title}</h3><p className="mt-1 text-sm leading-6 text-fg-secondary">{description}</p></div>
@@ -168,7 +168,7 @@ function ProjectActionPlaceholder() {
 
 async function ProjectAction({showGuestLogin=false}:{showGuestLogin?:boolean}) {
   const [{ user }, resume] = await Promise.all([currentUser(), currentProjectResume()]);
-  const Icon = resume ? FilePenLine : FolderPlus;
+  const Icon = resume ? SquarePen : FolderPlus;
   const label = resume ? (resume.project.role === "viewer" ? "Open project" : "Start writing") : "Start a project";
   const href = resume?.href ?? (user ? "/projects/new" : "/register?next=%2Fprojects%2Fnew");
   return <><Link href={href} prefetch={false} className={`${accountButtonClass} min-w-[10.5rem]`}>

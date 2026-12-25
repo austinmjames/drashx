@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { BookOpenText, Info, Languages, ListTree } from "lucide-react";
+import { BookOpen, Info, Languages, ListTree } from "lucide-react";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { StatusNotice } from "@/app/components/status-notice";
 import { projectVerseLabel, type VerseNumbering } from "@/lib/verse-numbering";
@@ -17,7 +17,7 @@ const primaryTabClass = `${compactControl} rounded-t-lg border-b-2 border-transp
 const languageButtonClass = `${compactControl} rounded-lg aria-pressed:bg-md-secondary-container aria-pressed:text-md-on-secondary-container`;
 const tabLabels = { info: { label: "Info", Icon: Info }, references: { label: "References", Icon: ListTree } };
 const languages = [
-  { value: "translation", label: "English", Icon: BookOpenText },
+  { value: "translation", label: "English", Icon: BookOpen },
   { value: "original", label: "Original", Icon: Languages },
 ] as const;
 
@@ -61,7 +61,7 @@ export function WordStudyTabs({ info, osis, position, project, naming, numbering
               choose(target);
               controls.current[target]?.focus({ preventScroll: true });
             }}>
-            <Icon aria-hidden="true" className="size-4 shrink-0" strokeWidth={1.75} /> {label}
+            <Icon aria-hidden="true" className="size-4 shrink-0" /> {label}
           </button>;
         })}
       </div>
@@ -113,7 +113,7 @@ function WordReferences({ osis, position, project, naming = "neutral", numbering
           <div role="group" aria-label="Reference text" className="flex flex-wrap items-center justify-start gap-x-1">
             {languages.map(({ value, label, Icon }) => (
               <button key={value} type="button" aria-pressed={language === value} className={languageButtonClass} onClick={() => setLanguage(value)}>
-                <Icon aria-hidden="true" className="size-4 shrink-0" strokeWidth={1.75} /> {label}
+                <Icon aria-hidden="true" className="size-4 shrink-0" /> {label}
               </button>
             ))}
           </div>
@@ -140,17 +140,12 @@ function WordReferences({ osis, position, project, naming = "neutral", numbering
             {loading ? "Loading references…" : "Load more references"}
           </button>}
       {loading && !page ? <p role="status" className="text-fg-secondary">Loading references…</p> : null}
-      {failed ? <div className="grid gap-1">
-        <StatusNotice tone="error">{page ? "More references could not be loaded." : "References could not be loaded."}</StatusNotice>
-        <button type="button" disabled={loading}
-          className="min-h-11 w-fit rounded-full px-3 font-semibold text-md-primary focus-visible:outline-2 focus-visible:outline-focus-ring disabled:opacity-45"
-          onClick={() => {
-            if (page?.next != null) { void more(); return; }
-            setFailed(false);
-            setLoading(true);
-            setAttempt(previous => previous + 1);
-          }}>Try again</button>
-      </div> : null}
+      {failed ? <StatusNotice tone="error" retrying={loading} retry={() => {
+        if (page?.next != null) { void more(); return; }
+        setFailed(false);
+        setLoading(true);
+        setAttempt(previous => previous + 1);
+      }}>{page ? "More references could not be loaded." : "References could not be loaded."}</StatusNotice> : null}
       {page && !page.indexed ? <p className="text-fg-secondary">This word has no indexed references yet.</p> : null}
       {page?.indexed && page.matches.length === 0 && !page.next ? <p className="text-fg-secondary">No matches in the indexed text.</p> : null}
     </div>

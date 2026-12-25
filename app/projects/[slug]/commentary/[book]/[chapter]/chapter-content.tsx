@@ -40,7 +40,7 @@ import { introHref, introList, legacyIntroFallback, fitsScope } from "./introduc
 import { projectResumeCookie } from "@/lib/project-resume";
 import { projectPassageHref } from "@/lib/project-passage";
 import { parseVerseQuery } from "@/lib/reader-types";
-import { ChevronDown, FilePenLine, MessageCircle, Save, Trash2, UserRound } from "lucide-react";
+import { ChevronDown, FileText, MessageCircle, Save, Trash2, UserRound } from "lucide-react";
 import { accountButtonClass, accountControlClass, accountSecondaryButtonClass, ProfileInitials } from "@/app/components/account-fields";
 import { Fragment, type ReactNode } from "react";
 import { notFound } from "next/navigation";
@@ -52,6 +52,7 @@ import { loadChapter } from "@/lib/scripture";
 import { CommentaryOrder } from "./commentary-order";
 import { readCommentaryOrder } from "./order-read";
 import { CommentaryBody } from "./commentary-body";
+import { commentaryAuthorClass } from "@/app/components/commentary-card-frame";
 import { CommentaryCard } from "./commentary-card";
 import { ReferencePreview } from "./reference-preview";
 import { writeCommentary } from "./actions";
@@ -132,7 +133,7 @@ function Editor({ action, kind, osis, section, entry, order, style, title, body,
   const footnote = kind.endsWith("-footnote");
   return <details className={kind === "project" || kind === "book" || kind === "chapter" || kind === "parashah" ? "group hidden lg:block" : "group"}>
     <summary className={summary}>
-      <FilePenLine aria-hidden="true" className="size-4 shrink-0" /> {label}
+      <FileText aria-hidden="true" className="size-4 shrink-0" /> {label}
       <ChevronDown aria-hidden="true" className="size-4 shrink-0 group-open:rotate-180" />
     </summary>
     <form action={action} className="mt-2 grid min-w-0 gap-2">
@@ -174,10 +175,10 @@ function FootnoteMarker({ anchor, number }: { anchor: string; number: number }) 
 }
 
 function Avatar({ id, me, initials, name, style, username }: { id: string; me: string; initials?: string; name?:string; style?:AvatarSelection; username?:string }) {
-  return <div className="flex items-center gap-2 text-xs font-semibold text-fg-secondary">
+  return <div className={`${commentaryAuthorClass} min-w-0`}>
     {style?<ProfileAvatar style={style}/>:initials ? <ProfileInitials initials={initials} /> :
       <span className="inline-flex size-8 items-center justify-center rounded-full bg-surface-elevated"><UserRound className="size-4" aria-hidden="true" /></span>}
-    <IdentityCardTrigger username={username} className="wrap-anywhere">{name??(id === me ? "You" : "Project collaborator")}</IdentityCardTrigger>
+    <IdentityCardTrigger username={username} className="min-w-0"><span dir="auto" className="block min-w-0 truncate">{name??(id === me ? "You" : "Project collaborator")}</span></IdentityCardTrigger>
   </div>;
 }
 
@@ -395,7 +396,7 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
           </details>} /> };
       })} />}
     </>;
-    const translation = <PublicVerseTranslation book={loaded.slug} project={route.slug}
+    const translation = <PublicVerseTranslation book={loaded.slug} osis={verse.osisId} project={route.slug}
       alternatives={verse.publicTranslationTexts} choices={comparisonChoices} namedCell={comparisonCells?.get(verse.osisId)}
       >
       <p lang="en" className="scripture-en whitespace-pre-wrap wrap-anywhere">
@@ -436,7 +437,7 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
   const requested=tabs.some(tab=>tab.kind===introScope || tab.choices.some(choice=>choice.key===introScope))?introScope:undefined;
   const introductionPanel=!articles.error?{tabs:panelTabs,initial:requested,canEdit,move:moveIntro.bind(null,route),remove:deleteIntro.bind(null,route)}:undefined;
   const fallbackIntro=fallback ? <details className="group mb-5">
-    <summary className={summary}><FilePenLine aria-hidden="true" className="size-4" /> Articles <ChevronDown aria-hidden="true" className="size-4 group-open:rotate-180" /></summary>
+    <summary className={summary}><FileText aria-hidden="true" className="size-4" /> Articles <ChevronDown aria-hidden="true" className="size-4 group-open:rotate-180" /></summary>
     <div className="grid gap-2 pt-2">
       <Intro intro={projectIntro?.data??null} action={notesForm} kind="project" label="Project introduction" canEdit={canEdit} project={route.slug} />
       <Intro intro={bookIntro?.data??null} action={notesForm} kind="book" label="Book introduction" canEdit={canEdit && number===1} project={route.slug} />

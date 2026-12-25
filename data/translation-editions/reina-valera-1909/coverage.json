@@ -1,0 +1,12 @@
+{
+  "source": "https://ebible.org/Scriptures/spaRV1909_usfm.zip",
+  "usfmSha256": "6250879935035dca9f004ec43dd00a8a197405e6dc89179630e80e147980651a",
+  "sourceVerses": 31102,
+  "verses": 30837,
+  "leftOut": {
+    "boundary not certain": 156,
+    "not in the Greek base text": 14,
+    "numbered differently": 96,
+    "psalm title printed inside the verse": 63
+  }
+}

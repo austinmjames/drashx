@@ -1,7 +1,8 @@
 "use server";
+import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { publicationContext } from "./context";
-import { isWorkKind,isPublicWorkId,workReviewPath,decodeWorkState } from "@/lib/public-work-publication";
+import { MAX_PREVIEWS,isWorkKind,isPublicWorkId,workReviewPath,decodeWorkState } from "@/lib/public-work-publication";
 export async function changeWorkPublication(slug:string,kind:string,sourceId:number,form:FormData){
  const {supabase,project}=await publicationContext(slug);
  if(!isWorkKind(kind)||!Number.isSafeInteger(sourceId)||sourceId<1)redirect("/projects/"+encodeURIComponent(slug)+"/publication");
@@ -32,4 +33,12 @@ export async function withdrawProjectWork(slug:string,form:FormData){
  if(result.error||!decodeManagedWorks(result.data).some(work=>work.id===id&&work.revision===rev&&work.state!=="withdrawn"))redirect(path+"?error=1");
  const changed=await supabase.rpc("withdraw_work_publication",{p_public_id:id,p_revision:rev});
  redirect(path+(!changed.error&&changed.data===true?"?saved=1":"?error=1"));
+}
+export async function savePreviews(slug:string,revision:number,ids:string[]):Promise<{ok:true}|{ok:false;error:string}>{
+ const {supabase,project}=await publicationContext(slug);
+ if(!Number.isSafeInteger(revision)||revision<0||!Array.isArray(ids)||ids.length>MAX_PREVIEWS||!ids.every(isPublicWorkId))return {ok:false,error:"Previews were not saved. Reload and try again."};
+ const {error}=await supabase.rpc("save_project_previews",{p_project:project.id,p_revision:revision,p_ids:ids});
+ if(error)return {ok:false,error:error.code==="40001"||error.code==="22023"?"Your published pieces changed. Reload and choose again.":"Previews were not saved. Try again."};
+ revalidatePath("/projects/"+encodeURIComponent(project.slug)+"/publication");
+ return {ok:true};
 }

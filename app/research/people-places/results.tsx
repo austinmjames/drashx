@@ -1,4 +1,5 @@
 "use client";
+import { pageTitleClass } from "@/app/components/page-header";
 import {useEffect,useState} from "react";
 import {researchNameLabel,researchReferenceLabel} from "@/lib/research-display";
 import Link from "next/link";
@@ -29,7 +30,7 @@ export function PeoplePlacesSearch({people,places,sourceUrl}:{people:number;plac
   return()=>controller.abort();
  },[query,kind,page,key]);
  return <main className="mx-auto flex min-w-0 w-full max-w-4xl flex-1 flex-col gap-3 px-4 py-4 sm:px-6 sm:py-5">
-  <header className="grid gap-1"><div className="flex min-w-0 items-center justify-between gap-2"><h1 className="min-w-0 font-display text-xl font-semibold sm:text-2xl">Biblical people and places</h1><Link href="/research/maps-timelines" className={actionButtonClass("quiet",true)} aria-label="Maps &amp; timelines" title="Maps &amp; timelines"><Map className="size-5" aria-hidden="true"/></Link></div><p className="text-sm text-fg-secondary">{people.toLocaleString("en-US")} people/group entries · {places.toLocaleString("en-US")} places from the attributed source catalog.</p></header>
+  <header className="grid gap-1"><div className="flex min-w-0 items-center justify-between gap-2"><h1 className={pageTitleClass}>Biblical people and places</h1><Link href="/research/maps-timelines" className={actionButtonClass("quiet",true)} aria-label="Maps &amp; timelines" title="Maps &amp; timelines"><Map className="size-5" aria-hidden="true"/></Link></div><p className="text-sm text-fg-secondary">{people.toLocaleString("en-US")} people/group entries · {places.toLocaleString("en-US")} places from the attributed source catalog.</p></header>
   <form role="search" aria-label="People and places" className="flex flex-wrap items-end gap-2" onSubmit={event=>{event.preventDefault();setQuery(draft.trim());setPage(1);setAttempt(n=>n+1);}}>
    <label className="grid min-w-0 flex-1 gap-1 text-sm font-medium">Name or alias<input type="search" maxLength={100} autoComplete="off" value={draft} onChange={e=>setDraft(e.target.value)} placeholder="Mary, Bethlehem, אַבְרָהָם…" className="min-h-11 w-full min-w-0 rounded-full border border-border-control bg-surface px-4 text-base font-normal focus-visible:outline-2 focus-visible:outline-focus-ring"/></label>
    <ResearchSearchAction busy={!current}/>
@@ -37,12 +38,12 @@ export function PeoplePlacesSearch({people,places,sourceUrl}:{people:number;plac
   <div className="grid grid-cols-3 gap-1 rounded-full bg-md-surface-container p-1" role="group" aria-label="Entity type">
    {([{id:"all",label:"All"},{id:"person",label:"People"},{id:"place",label:"Places"}] as const).map(item=><button key={item.id} type="button" aria-pressed={kind===item.id} onClick={()=>{setKind(item.id);setPage(1);}} className="min-h-11 rounded-full px-2 text-sm font-medium text-fg-secondary aria-pressed:bg-md-secondary-container aria-pressed:text-fg-primary focus-visible:outline-2 focus-visible:outline-focus-ring">{item.label}</button>)}
   </div>
-  {!current?<div className="grid gap-2" aria-busy="true">{Array.from({length:5},(_,i)=><Skeleton key={i} className="h-20 w-full"/>)}</div>:!result?<div className="grid gap-2"><StatusNotice tone="error">The research catalog could not be loaded.</StatusNotice><button type="button" className={button+" w-fit"} onClick={()=>setAttempt(n=>n+1)}>Try again</button></div>:<>
+  {!current?<div className="grid gap-2" aria-busy="true">{Array.from({length:5},(_,i)=><Skeleton key={i} className="h-20 w-full"/>)}</div>:!result?<StatusNotice tone="error" retry={()=>setAttempt(n=>n+1)}>The research catalog could not be loaded.</StatusNotice>:<>
    <p role="status" className="text-sm text-fg-secondary">{result.total.toLocaleString("en-US")} {result.total===1?"entry":"entries"}</p>
    {!result.items.length?<p className="rounded-2xl bg-md-surface-container p-4 text-sm">No matching people or places. Try another recorded name or alias.</p>:<ul className="divide-y divide-border-subtle rounded-2xl bg-md-surface-container p-1">{result.items.map(item=>{
     const Icon=item.kind==="person"?UserRound:MapPin;
     return <li key={item.id}><Link href={entityHref(item.id)} prefetch={false} className="flex min-w-0 items-start gap-2.5 rounded-lg p-2.5 hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring">
-     <Icon aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-md-primary"/>
+     <Icon aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-fg-secondary"/>
      <div className="grid min-w-0 flex-1 gap-1"><span className="font-medium text-fg-primary [overflow-wrap:anywhere]">{researchNameLabel(item.name)}</span><span className="text-sm text-fg-secondary [overflow-wrap:anywhere]">{item.description||item.region||item.sourceType|| (item.kind==="place"?"Biblical place":"Biblical person/group")}{item.firstReference?" · "+researchReferenceLabel(item.firstReference):""}</span><span className="text-xs text-fg-secondary">{item.referenceCount} linked {item.referenceCount===1?"verse":"verses"}{item.hasLocations?" · Possible locations":""}</span></div>
      <ChevronRight aria-hidden="true" className="mt-1 size-4 shrink-0 text-fg-secondary rtl:rotate-180"/>
     </Link></li>;

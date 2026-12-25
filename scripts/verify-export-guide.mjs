@@ -101,7 +101,7 @@ try {
     }
     await page.getByRole("heading", { name: "User Guide", exact: true }).waitFor();
     assert.equal(await page.getByRole("heading", { name: "Export a PDF" }).count(), 1);
-    assert.match(await page.getByText(/Open a project’s Basic details and choose Export/).textContent(),/choose Export/);
+    assert.match(await page.getByText(/Open a project’s Details and choose Export/).textContent(),/choose Export/);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     if(process.argv.includes("--navigation-only")){
       const detailsUrl=base+"/projects/"+project.slug;
@@ -121,9 +121,9 @@ try {
       await page.getByRole("link",{name:"Back to project",exact:true}).click();
       await page.waitForURL(detailsUrl);await contextual.waitFor();
       const tabs=page.getByRole("navigation",{name:"Project details sections"});
-      for(const tab of ["Manage users","Settings"]){
+      for(const tab of ["People","Settings"]){
         await tabs.getByRole("link",{name:tab,exact:true}).click();
-        await page.waitForURL(url=>url.searchParams.get("tab")===(tab==="Manage users"?"people":"settings"));
+        await page.waitForURL(url=>url.searchParams.get("tab")===(tab==="People"?"people":"settings"));
         await page.waitForFunction(()=>!document.querySelector('main a[href$="/export"]'));
       }
       await page.goto(detailsUrl+"/export");await page.getByRole("heading",{name:"Export",exact:true}).waitFor();

@@ -2,35 +2,20 @@
 
 import { focusInCommentaryPane } from "./commentary-pane-focus";
 import { Pencil } from "lucide-react";
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
-import { accountButtonClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
+import { useRef, useState, type ReactNode } from "react";
+import { actionButtonClass } from "@/app/components/action-button";
+import { ModalDialog } from "@/app/components/modal-dialog";
 
 export function OtherAuthorEditDialog({ kind, onContinue, onCancel }: {
   kind: "commentary" | "reply"; onContinue: () => void; onCancel: () => void;
 }) {
-  const ref = useRef<HTMLDialogElement>(null);
   const cancel = useRef<HTMLButtonElement>(null);
-  const title = useId(), description = useId();
-  useEffect(() => {
-    const dialog = ref.current;
-    if (!dialog) return;
-    dialog.showModal();
-    cancel.current?.focus({ preventScroll: true });
-    return () => { if (dialog.open) dialog.close(); };
-  }, []);
-
-  return <dialog ref={ref} aria-labelledby={title} aria-describedby={description}
-    className="fixed inset-0 m-auto w-[calc(100%-2rem)] max-w-md rounded-3xl bg-md-dialog p-6 text-fg-primary shadow-xl backdrop:bg-scrim/50"
-    onCancel={event => { event.preventDefault(); onCancel(); }}>
-    <h2 id={title} className="mb-3 text-xl font-semibold">Edit someone else’s {kind}?</h2>
-    <p id={description} className="text-sm leading-6 text-fg-secondary">
-      You’re making this change as an admin. The post will still be credited to its original author. Cancel to leave it unchanged.
-    </p>
-    <div className="mt-5 flex flex-wrap justify-end gap-2">
-      <button ref={cancel} type="button" className={accountSecondaryButtonClass} onClick={onCancel}>Cancel</button>
-      <button type="button" className={accountButtonClass} onClick={onContinue}>Continue editing</button>
-    </div>
-  </dialog>;
+  return <ModalDialog title={`Edit someone else’s ${kind}?`} initialFocus={cancel} onClose={onCancel}
+    description="You’re making this change as an admin. The post will still be credited to its original author. Cancel to leave it unchanged."
+    footer={<>
+      <button ref={cancel} type="button" className={actionButtonClass("quiet")} onClick={onCancel}>Cancel</button>
+      <button type="button" className={actionButtonClass("primary")} onClick={onContinue}>Continue editing</button>
+    </>} />;
 }
 
 export function ConfirmableReplyEdit({ requiresConfirmation, controlClass, children }: {

@@ -1,6 +1,7 @@
 "use client";
 
 import { ChevronDown } from "lucide-react";
+import { anchoredSurfaceClass, sheetSurfaceClass } from "./dialog-surface";
 import { useRouteFeedback } from "./route-feedback";
 import { useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { ReaderBrowser, type BrowsePosition } from "./reader-browser";
@@ -107,7 +108,7 @@ export function StickyChapterHeader({ chapter, heading: Heading, chapters, namin
     {picker && (phone
       ? <dialog id={id} ref={sheet} aria-labelledby={`${id}-title`} onCancel={event=>{event.preventDefault();close();}} onClose={close}
         onClick={event=>{if(event.target===event.currentTarget){const r=event.currentTarget.getBoundingClientRect();if(event.clientY<r.top)close();}}}
-        className="dx-scroll fixed inset-x-0 top-auto bottom-0 m-0 mx-auto max-h-[min(80dvh,30rem)] w-full max-w-lg overflow-auto overscroll-contain rounded-t-3xl bg-md-dialog p-2 pb-[max(.5rem,env(safe-area-inset-bottom))] text-fg-primary backdrop:bg-scrim/45">{menu}</dialog>
-      : <div id={id} ref={panel} aria-labelledby={`${id}-title`} role="dialog" className="dx-scroll absolute start-0 top-full z-50 mt-1 max-h-[min(65dvh,24rem)] w-[min(100%,20rem)] overflow-auto overscroll-contain rounded-2xl bg-md-dialog p-2 shadow-xl ring-1 ring-border-subtle">{menu}</div>)}
+        className={sheetSurfaceClass+" max-h-[min(80dvh,30rem)] px-2 pt-2"}>{menu}</dialog>
+      : <div id={id} ref={panel} aria-labelledby={`${id}-title`} role="dialog" className={"dx-scroll absolute start-0 top-full z-50 mt-1 max-h-[min(65dvh,24rem)] w-[min(100%,20rem)] overscroll-contain p-2 "+anchoredSurfaceClass}>{menu}</div>)}
   </div>;
 }

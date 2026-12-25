@@ -13,7 +13,7 @@ for (const entries of groups) {
   assert(entries.every(({ lastmod }) => !Number.isNaN(Date.parse(lastmod))));
 }
 const paths = groups.flat().map(({ path }) => path);
-for (const path of ["/pricing", "/help/user-guide", "/help/keyboard-shortcuts", "/read/sections", ...LEGAL_DOCUMENTS.map(doc => `/legal/${doc.slug}`)]) {
+for (const path of ["/for/authors", "/for/translators", "/for/readers", "/pricing", "/help/user-guide", "/help/keyboard-shortcuts", "/read/sections", ...LEGAL_DOCUMENTS.map(doc => `/legal/${doc.slug}`)]) {
   assert(paths.includes(path), "missing public route " + path);
 }
 assert.equal(sitemapIndexResponse().headers.get("Content-Type"), "application/xml; charset=utf-8");
@@ -37,8 +37,8 @@ for (const url of ["/pricing", "/people/sample", "/apple-icon.png", "/login", "/
 
 const home=publicMetadata(homeTitle,homeDescription,"/",homeShareImage,homeShareAlt);
 assert.match(homeTitle,/Bible Research.*Commentary/);
-assert.match(homeDescription,/Hebrew and Greek/);
-assert.match(homeDescription,/translations.*print-ready manuscripts/);
+assert.match(homeDescription,/original-language and English/);
+assert.match(homeDescription,/commentary.*print-ready manuscripts/);
 assert.match(homeShareImage,/home-v3\.png$/);
 assert.equal(home.openGraph?.title,homeTitle);
 assert.equal(home.twitter?.description,homeDescription);

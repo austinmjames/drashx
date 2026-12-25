@@ -1,3 +1,4 @@
+import { pageTitleClass } from "@/app/components/page-header";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -29,7 +30,7 @@ export default async function AcceptLegalPage({
   if (!supabaseEnv().configured) {
     return (
       <main className="mx-auto flex w-full max-w-xl flex-1 flex-col gap-6 px-4 py-8 sm:px-6 sm:py-12">
-        <h1 className="text-[28px] font-semibold leading-[1.25]">Accept the terms</h1>
+        <h1 className={pageTitleClass}>Accept the terms</h1>
         <NotConfigured />
       </main>
     );
@@ -44,11 +45,16 @@ export default async function AcceptLegalPage({
   if (gate.state === "current") redirect(next);
   if (gate.state === "unavailable") {
     return <main className="mx-auto flex w-full max-w-xl flex-1 flex-col gap-4 px-4 py-8 sm:px-6 sm:py-12">
-      <Scale aria-hidden="true" strokeWidth={1.5} className="size-6" />
-      <h1 className="text-[28px] font-semibold leading-[1.25]">Privacy check unavailable</h1>
+      <Scale aria-hidden="true" className="size-6" />
+      <h1 className={pageTitleClass}>Privacy check unavailable</h1>
       <LegalFormError>The current agreement couldn’t be verified. Try again shortly.</LegalFormError>
       <p className="text-sm text-fg-secondary">We haven’t changed your acceptance. Please retry before continuing.</p>
-      <Link href={next} className={accountSecondaryButtonClass+" w-fit"} prefetch={false}>Try again</Link>
+      {/* #588: recheck here. A plain GET keeps the validated return path and works without scripts;
+          the page moves on by itself once acceptance is current. */}
+      <form method="get" action="/legal/accept">
+        <input type="hidden" name="next" value={next} />
+        <button className={accountSecondaryButtonClass+" w-fit"}>Try again</button>
+      </form>
     </main>;
   }
 
@@ -57,8 +63,8 @@ export default async function AcceptLegalPage({
   return (
     <main className="mx-auto flex w-full max-w-xl flex-1 flex-col gap-6 px-4 py-8 sm:px-6 sm:py-12">
       <header className="flex flex-col gap-3">
-        <Scale aria-hidden="true" strokeWidth={1.5} className="size-6" />
-        <h1 className="text-[28px] font-semibold leading-[1.25]">Accept the terms</h1>
+        <Scale aria-hidden="true" className="size-6" />
+        <h1 className={pageTitleClass}>Accept the terms</h1>
         <p className="text-base leading-[1.65]">
           Read the current documents, then tick the box. Project invites wait until this is done.
         </p>

@@ -1,3 +1,5 @@
+import { PageHeader } from "@/app/components/page-header";
+import { PageLoading } from "@/app/components/page-loading";
 import {Suspense} from "react";
 import Link from "next/link";
 import {notFound} from "next/navigation";
@@ -8,7 +10,6 @@ import {isWorkKind} from "@/lib/public-work-publication";
 import {siteUrl} from "@/lib/site-url";
 import {WorkReading} from "@/app/components/public-work-reading";
 import {PublishedWorkShareButton} from "@/app/components/published-work-share";
-import {PageBackLink} from "@/app/components/page-back-link";
 import {StatusNotice} from "@/app/components/status-notice";
 import {PendingSubmitButton} from "@/app/components/pending-submit-button";
 import {accountButtonClass,accountSecondaryButtonClass,accountControlClass} from "@/app/components/account-fields";
@@ -21,7 +22,7 @@ async function Content({params,searchParams}:Props){
  if(!state||(!state.canOwner&&!state.canAuthor))notFound();
  const query=await searchParams,action=changeLinkShare.bind(null,slug,kind,id);
  return <main className="mx-auto grid min-w-0 w-full max-w-3xl content-start gap-4 px-4 py-6">
- <div className="flex items-center gap-2"><PageBackLink href={"/projects/"+encodeURIComponent(slug)} label="Back to project"/><h1 className="text-xl font-semibold">Share {kind}</h1></div>
+ <PageHeader title={`Share ${kind}`} back={{href:"/projects/"+encodeURIComponent(slug),label:"Back to project"}}/>
  {query.saved==="1"&&<StatusNotice tone="success">Share updated.</StatusNotice>}{query.error==="1"&&<StatusNotice tone="error">The share was not changed. Check the latest version and try again.</StatusNotice>}
  <p className="text-sm text-fg-secondary">Anyone with the link can read this one approved copy, even if your project is hidden. Your other work, project details and private replies stay private. This link is not listed in DrashX search. Social sites may retain their preview after withdrawal.</p>
  <p className="font-medium">Status: {state.state==="none"?"Not shared":state.state==="pending"?"Awaiting owner approval":state.state==="shared"?"Shared by link":"Withdrawn"}</p>
@@ -43,4 +44,4 @@ async function Content({params,searchParams}:Props){
  <PendingSubmitButton className={accountButtonClass+" justify-self-start"} pendingLabel="Creating…">{state.canOwner?"Create share link":"Request owner approval"}</PendingSubmitButton></form></section>}
  </main>;
 }
-export default function Page(props:Props){return <Suspense fallback={<main className="p-4" aria-busy="true">Loading share…</main>}><Content {...props}/></Suspense>;}
+export default function Page(props:Props){return <Suspense fallback={<PageLoading title="Share link" shape="list" back />}><Content {...props}/></Suspense>;}

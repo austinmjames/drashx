@@ -1,5 +1,5 @@
 "use client";
-import { Library,Layers,ChevronRight } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import { PendingRouteLink } from "@/app/components/pending-route-link";
 import { PageBackLink } from "@/app/components/page-back-link";
 import { Skeleton } from "@/app/components/skeleton";
@@ -13,7 +13,7 @@ const group="divide-y divide-border-strong rounded-2xl bg-md-surface-container p
 const row="flex min-h-11 min-w-0 items-center gap-2 rounded-xl px-2 py-1.5 text-sm font-medium hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring";
 function ReligionRows({ label,items }: {label:string;items:readonly {name:string;href:string}[]}) {
   return <ul aria-label={label} className={group}>{items.map(item=><li key={item.href}>
-    <PendingRouteLink href={item.href} className={row}><Layers aria-hidden="true" className="size-4 shrink-0" strokeWidth={1.5}/><span className="min-w-0 flex-1 wrap-anywhere">{item.name}</span><ChevronRight aria-hidden="true" className="size-4 shrink-0 text-fg-secondary rtl:rotate-180"/></PendingRouteLink>
+    <PendingRouteLink href={item.href} className={row}><span className="min-w-0 flex-1 wrap-anywhere">{item.name}</span><ChevronRight aria-hidden="true" className="size-4 shrink-0 text-fg-secondary rtl:rotate-180"/></PendingRouteLink>
   </li>)}</ul>;
 }
 export function ReligionSelector({religions}:{religions:readonly BrowseReligion[]}) {
@@ -29,7 +29,7 @@ export function BrowseTraditionDefault({context,religions,projectTraditions,user
   const religion=religions.find(item=>item.id===preferred);
   if(!religion)return <><ReligionSelector religions={religions}/></>;
   return <><section className="grid min-w-0 gap-2" aria-labelledby="browse-current-religion">
-    <div className="flex min-w-0 items-center gap-1"><PageBackLink href="/browse?tradition=all" label="Back to religions"/><Library aria-hidden="true" className="size-5 shrink-0 text-fg-secondary"/><h2 id="browse-current-religion" className="text-lg font-semibold">{religion.label}</h2></div>
+    <div className="flex min-w-0 items-center gap-1"><PageBackLink href="/browse?tradition=all" label="Back to religions"/><h2 id="browse-current-religion" className="text-lg font-semibold">{religion.label}</h2></div>
     <ReligionRows label={`${religion.label} collections`} items={religion.collections}/>
   </section></>;
 }

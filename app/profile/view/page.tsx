@@ -1,3 +1,6 @@
+import { PageHeader } from "@/app/components/page-header";
+import { infoPillClass } from "@/app/components/neutral-pill";
+import { actionButtonClass } from "@/app/components/action-button";
 import type { Metadata } from "next";
 import {defaultAvatar} from "@/lib/avatar-options";
 import { LockKeyhole, Pencil } from "lucide-react";
@@ -21,12 +24,11 @@ async function OwnerProfile({searchParams}:{searchParams:Promise<{saved?:string;
   const href=result.error?null:publicProfileHref(result.data??emptyDraft);
   if(href)redirect(href+(query.saved==="1"?"?saved=1":""));
   return <main className="mx-auto grid w-full max-w-3xl min-w-0 flex-1 content-start gap-3 px-4 py-6 sm:px-6">
-    <header className="flex min-w-0 items-center justify-between gap-2"><h1 className="flex items-center gap-2 text-xl font-semibold"><LockKeyhole className="size-4" aria-hidden="true"/>Profile</h1>
-      <Link href="/profile" prefetch={false} className="inline-flex min-h-11 items-center gap-2 rounded-full px-3 text-sm font-medium text-md-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><Pencil className="size-4" aria-hidden="true"/>Edit</Link></header>
+    <PageHeader title="Profile" status={<span className={infoPillClass}><LockKeyhole aria-hidden="true" className="size-3.5"/>Private</span>} actions={<Link href="/profile" prefetch={false} aria-label="Edit profile" title="Edit profile" className={actionButtonClass("quiet",true)}><Pencil className="size-5" aria-hidden="true"/></Link>}/>
     {query.saved==="1"&&<RedirectSuccessToast message="Profile saved." parameter="saved"/>}
     {query.unpublished==="1"&&<RedirectSuccessToast message="Profile unpublished." parameter="unpublished"/>}
-    {result.error?<StatusNotice tone="warning">Your profile could not be loaded. Try again.</StatusNotice>:<>
-      <p className="text-sm text-fg-secondary">Private preview. Only you can see this saved profile until you choose to publish it.</p>
+    {result.error?<StatusNotice tone="warning" retry>Your profile could not be loaded.</StatusNotice>:<>
+      <p className="text-sm text-fg-secondary">Private preview. Only you can see this until you publish it.</p>
       <ProfileCard preview={profilePreview({...result.data??emptyDraft,avatar_style:result.data?.show_avatar_public&&result.data?.show_avatar_project?result.data.avatar_style??defaultAvatar:defaultAvatar,show_avatar_public:true,show_photo_public:false,...(!bookstoreResult.error?bookstoreResult.data??{}:{}),handle:decodeUsernameStatus(usernameResult.data)?.handle??result.data?.handle??null})} privateHeading/>
     </>}
   </main>;

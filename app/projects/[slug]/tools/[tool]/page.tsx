@@ -1,0 +1,96 @@
+import { PageHeader } from "@/app/components/page-header";
+import { notFound } from "next/navigation";
+import { Suspense } from "react";
+import type { Metadata } from "next";
+import { ProjectLoading } from "@/app/components/project-loading";
+import { StatusNotice } from "@/app/components/status-notice";
+import { memberNames } from "@/lib/collaboration-identity";
+import { displayExportBook } from "@/lib/export-book-picker";
+import { loadAccountShell } from "@/lib/account-shell";
+import { loadExportProject } from "@/lib/project-export-data";
+import { projectTool, type DocumentKind } from "@/lib/project-tools";
+import { listChapterReviews, listRevisions, loadToolChapter, readProjectDocument } from "@/lib/project-tools-server";
+import { checkTranslationConsistency } from "@/lib/translation-consistency";
+import { checkTerms } from "@/lib/term-check";
+import { requireProjectTools } from "../access";
+import { AlignmentTool } from "../alignment-tool";
+import { ApprovalsTool } from "../approvals-tool";
+import { ChecksReport, type ChecksInput } from "../checks-report";
+import { DocumentList } from "../document-list";
+import { HistoryTool } from "../history-tool";
+import { OutlineTool } from "../outline-tool";
+import { PassagePicker, type PickerBook } from "../passage-picker";
+
+type Props = { params: Promise<{ slug: string; tool: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> };
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  return { title: `${projectTool((await params).tool)?.name ?? "Project tools"} · DrashX`, robots: { index: false, follow: false } };
+}
+export default function Page(props: Props) {
+  return <Suspense fallback={<ProjectLoading view="detail" />}><Tool {...props} /></Suspense>;
+}
+
+const unreadable = <StatusNotice tone="error" retry>This could not be loaded. Nothing was changed.</StatusNotice>;
+async function Tool({ params, searchParams }: Props) {
+  const { slug, tool: key } = await params, tool = projectTool(key);
+  if (!tool) notFound();
+  const { canEdit } = await requireProjectTools(slug);
+  if (tool.key === "history" && !canEdit) notFound();
+  return <main className="mx-auto grid w-full min-w-0 max-w-3xl grid-cols-[minmax(0,1fr)] content-start gap-4 px-4 py-5 sm:px-6">
+    <PageHeader title={tool.name} back={{href:`/projects/${encodeURIComponent(slug)}/tools`,label:"Back to project tools"}}/>
+    <ToolBody slug={slug} tool={tool.key} search={await searchParams} />
+  </main>;
+}
+
+async function ToolBody({ slug, tool, search }: { slug: string; tool: string; search: Record<string, string | string[] | undefined> }) {
+  const { supabase, project } = await requireProjectTools(slug);
+  const lists: Partial<Record<string, DocumentKind>> = { sources: "sources", glossary: "glossary", "style-guide": "style_guide" };
+  const kind = lists[tool];
+  if (kind === "sources" || kind === "glossary" || kind === "style_guide") {
+    const document = await readProjectDocument(supabase, project.id, kind);
+    return document ? <DocumentList project={project.id} kind={kind} initial={document} /> : unreadable;
+  }
+  if (tool === "outline") {
+    const document = await readProjectDocument(supabase, project.id, "outline");
+    return document ? <OutlineTool project={project.id} initial={document} /> : unreadable;
+  }
+  if (tool === "history") {
+    const [items, names] = await Promise.all([listRevisions(supabase, project.id, null), supabase.rpc("studio_member_names", { p_project: project.id })]);
+    return items ? <HistoryTool project={project.id} slug={slug} initial={items} names={Object.fromEntries(memberNames(names.error ? null : names.data))} /> : unreadable;
+  }
+
+  const [access, account] = await Promise.all([loadExportProject(slug), loadAccountShell()]);
+  if (access.kind !== "ok") notFound();
+  const books: PickerBook[] = access.books.map(book => ({ slug: book.slug, title: displayExportBook(book, account.readerNaming), chapters: book.chapterCount }));
+  const asked = access.books.find(book => book.slug === search.book), book = asked ?? access.books.find(item => access.legacyIds.includes(item.id)) ?? access.books[0];
+  if (!book) return <p className="text-sm text-fg-secondary">No books are available yet.</p>;
+  if (tool === "approvals") {
+    const [reviews, chapters, names] = await Promise.all([
+      listChapterReviews(supabase, project.id), supabase.from("chapters").select("id,number").eq("book_id", book.id).order("number"), supabase.rpc("studio_member_names", { p_project: project.id }),
+    ]);
+    if (!reviews || chapters.error) return unreadable;
+    return <><PassagePicker books={books} book={book.slug} /><ApprovalsTool key={book.slug} project={project.id} slug={slug} book={book.slug} chapters={chapters.data} initial={reviews} names={Object.fromEntries(memberNames(names.error ? null : names.data))} /></>;
+  }
+
+  const wanted = Number(search.chapter), chapter = asked && Number.isInteger(wanted) && wanted >= 1 && wanted <= book.chapterCount ? wanted : 1;
+  const loaded = await loadToolChapter(supabase, project.id, book, chapter, tool === "checks").catch(() => null);
+  if (!loaded) return <><PassagePicker books={books} book={book.slug} chapter={chapter} />{unreadable}</>;
+  if (tool === "alignment") {
+    const verse = loaded.verses.find(item => item.label === search.verse) ?? loaded.verses[0];
+    const document = verse && await readProjectDocument(supabase, project.id, "alignment", verse.osis);
+    return <><PassagePicker books={books} book={book.slug} chapter={chapter} verse={verse?.label} verses={loaded.verses.map(item => item.label)} />
+      {document ? <AlignmentTool key={verse.osis} project={project.id} verse={verse} language={loaded.language} initial={document} /> : unreadable}</>;
+  }
+  const [glossary, style, alignments] = await Promise.all([readProjectDocument(supabase, project.id, "glossary"), readProjectDocument(supabase, project.id, "style_guide"), supabase.rpc("list_project_alignments", { p_project: project.id })]);
+  if (!glossary || !style || alignments.error) return <><PassagePicker books={books} book={book.slug} chapter={chapter} />{unreadable}</>;
+  const title = displayExportBook(book, account.readerNaming);
+  const terms = checkTerms([
+    ...glossary.body.map(entry => ({ term: entry.term, rendering: entry.translation, language: entry.locale, exact: entry.caseRule === "exact" })),
+    ...style.body.map(entry => ({ term: entry.term, rendering: entry.rendering, language: entry.language })),
+  ], loaded.verses.map(verse => ({ ref: verse.label, language: loaded.language, original: verse.original, lemmas: verse.lemmas, translation: verse.translation })));
+  const words = (tokens: string[], ranges: { start: number; end: number }[]) => ranges.map(range => tokens.slice(range.start, range.end + 1).join(" ")).join(" … ");
+  const occurrences = (alignments.data as { key: string; body: { source: string[]; target: string[]; links: { id: string; source: { start: number; end: number }[]; target: { start: number; end: number }[] }[] }[] }[])
+    .flatMap(({ key, body }) => body.flatMap(item => item.links.map(link => ({ id: `${key}:${link.id}`, term: words(item.source, link.source), rendering: words(item.target, link.target), ref: key.replace(".", " ").replace(".", ":") }))));
+  const consistency = checkTranslationConsistency(occurrences).findings.map(finding => ({ term: finding.term, renderings: finding.renderings.map(group => ({ form: group.form, refs: group.refs })) }));
+  const input: ChecksInput = { verses: loaded.verses.map(({ label, original, base, translation, edited }) => ({ label, original: Boolean(original.trim()), base, translation, edited })), terms, consistency, rules: glossary.body.length + style.body.length, language: loaded.language };
+  return <><PassagePicker books={books} book={book.slug} chapter={chapter} /><ChecksReport input={input} title={`${title} ${chapter}`} editorHref={`/projects/${encodeURIComponent(slug)}/commentary/${book.slug}/${chapter}`} /></>;
+}

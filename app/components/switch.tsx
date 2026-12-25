@@ -1,0 +1,31 @@
+import { Check, Minus } from "lucide-react";
+import type { ReactNode } from "react";
+
+/** The drawn part of a switch (#497). For a button with role="switch"; `busy` replaces the mark while saving. */
+export function SwitchTrack({ checked, busy }: { checked: boolean; busy?: ReactNode }) {
+  return <span aria-hidden="true" className={`relative h-6 w-10 shrink-0 rounded-full border-2 ${checked ? "border-md-primary bg-md-primary" : "border-border-control bg-surface"}`}>
+    <span className={`absolute top-0.5 grid size-4 place-items-center rounded-full ${checked ? "end-0.5 bg-md-on-primary text-md-primary" : "start-0.5 bg-fg-secondary text-surface"}`}>
+      {busy || (checked ? <Check className="size-3" /> : <Minus className="size-3" />)}
+    </span>
+  </span>;
+}
+
+type SwitchProps = { label: string; grouped?: boolean; disabled?: boolean } & (
+  /** Inside a form: the browser keeps the value. */
+  | { name: string; defaultChecked: boolean; checked?: never; onChange?: never }
+  | { checked: boolean; onChange: (checked: boolean) => void; name?: string; defaultChecked?: never }
+);
+/** A labeled on/off choice. The whole row is the target. Use `grouped` in a list of switches. */
+export function Switch({ label, grouped = false, disabled = false, name, defaultChecked, checked, onChange }: SwitchProps) {
+  return <label className={`group flex min-h-11 min-w-0 items-center justify-between gap-3 text-sm ${grouped ? "rounded-xl px-2 py-1 hover:bg-md-surface-high" : "font-medium"}`}>
+    <span className="min-w-0 wrap-anywhere">{label}</span>
+    <span className="relative inline-flex h-6 w-10 shrink-0 items-center">
+      <input type="checkbox" role="switch" name={name} disabled={disabled} defaultChecked={defaultChecked} checked={checked} onChange={onChange && (event => onChange(event.target.checked))}
+        className="peer absolute inset-0 z-10 m-0 size-full cursor-pointer opacity-0 disabled:cursor-default" />
+      <span aria-hidden="true" className="absolute inset-0 rounded-full border-2 border-border-control bg-surface peer-checked:border-md-primary peer-checked:bg-md-primary peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-focus-ring peer-disabled:opacity-50" />
+      <span aria-hidden="true" className="pointer-events-none absolute start-1 grid size-4 place-items-center rounded-full bg-fg-secondary text-surface transition-transform peer-checked:translate-x-4 peer-checked:bg-md-on-primary peer-checked:text-md-primary rtl:peer-checked:-translate-x-4 motion-reduce:transition-none">
+        <Check className="hidden size-3 group-has-checked:block" /><Minus className="size-3 group-has-checked:hidden" />
+      </span>
+    </span>
+  </label>;
+}

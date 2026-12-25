@@ -60,8 +60,6 @@ export function PresetAvatarPicker({initial,publiclyVisible,projectVisible,custo
    <ProfileAvatar style={style??defaultAvatar} className="size-20 text-2xl sm:size-24"/>
    {canEdit&&<span className="absolute bottom-0 end-0 grid size-8 place-items-center rounded-full border-2 border-surface bg-md-primary text-md-on-primary"><Pencil className="size-4" aria-hidden="true"/></span>}
   </button>
-  <p className="text-xs font-medium text-fg-secondary">Avatar</p>
-  {canEdit&&<button type="button" disabled={pending} onClick={openBuilder} className={compactAction}>{style?"Change":"Create avatar"}</button>}
   {savedRecipe&&<button type="button" disabled={pending} onClick={e=>void resetToDefault(e.currentTarget)} className={compactAction}><UserRound className="size-3.5" aria-hidden="true"/>Default</button>}
   {!canEdit&&<p className="max-w-24 text-center text-xs text-fg-secondary">Editor unavailable</p>}
   {message&&!builderInitial&&<p role={error?"alert":"status"} className={"max-w-28 text-center text-xs wrap-anywhere "+(error?"text-status-error":"text-fg-secondary")}>{message}</p>}

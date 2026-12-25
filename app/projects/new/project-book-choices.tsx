@@ -2,7 +2,7 @@
 
 import { AddAction } from "@/app/components/action-button";
 
-import { ArrowLeft, BookOpen, ChevronRight, FolderPlus, LibraryBig, X } from "lucide-react";
+import { ChevronLeft, BookOpen, ChevronRight, FolderPlus, LibraryBig, X } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import { accountButtonClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
 import type { BookChoiceNode } from "./project-book-taxonomy";
@@ -78,7 +78,7 @@ export function ProjectBookChoices({ roots }: { roots: BookChoiceNode[] }) {
           <div className="grid gap-2">
             {active && <nav aria-label="Book category path" className="flex flex-wrap items-center gap-2">
               <button type="button" className={control} onClick={() => browse(path.slice(0, -1))}>
-                <ArrowLeft aria-hidden="true" className="size-4" /> Back
+                <ChevronLeft aria-hidden="true" className="size-4" /> Back
               </button>
               <button type="button" className={control} onClick={() => browse([])}>All categories</button>
               {path.slice(0, -1).map((ancestor, index) => (

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BookOpen, CalendarDays } from "lucide-react";
+import { BookOpen } from "lucide-react";
 import { InformationPageHeading, informationLinkClass } from "@/app/components/information-page-heading";
 import { accountButtonClass } from "@/app/components/account-fields";
 import { DailyVerseShare } from "@/app/components/daily-verse-share";
@@ -9,7 +9,7 @@ import { absoluteUrl } from "@/lib/public-seo";
 export function DailyVerseView({ info }: { info: NonNullable<ReturnType<typeof dailyVerse>> }) {
   const today = info.date === utcVerseDate();
   return <main id="main" className="mx-auto grid w-full min-w-0 max-w-3xl flex-1 content-start gap-5 px-4 py-5 sm:px-6 sm:py-8">
-    <InformationPageHeading title="Verse of the day" icon={<CalendarDays />} back={{ href: "/research/resources", label: "Back to Resources" }}>
+    <InformationPageHeading title="Verse of the day" back={{ href: "/research/resources", label: "Back to Resources" }}>
       <p className="text-sm text-fg-secondary"><time dateTime={info.date}>{info.displayDate}</time> · {info.book.work === "tanakh" ? "Hebrew Bible" : "New Testament"}</p>
     </InformationPageHeading>
     <article aria-labelledby="daily-reference" className="grid min-w-0 gap-4">

@@ -1,3 +1,4 @@
+import { pageTitleClass } from "@/app/components/page-header";
 import {PendingSubmitButton} from "@/app/components/pending-submit-button";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
@@ -31,7 +32,7 @@ export default async function AccountDetailsPage({
   if (!supabaseEnv().configured) {
     return (
       <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-6 px-4 py-8 sm:px-6 sm:py-16">
-        <h1 className="font-display text-[28px] leading-[1.25] font-semibold">Your account</h1>
+        <h1 className={pageTitleClass}>Your account</h1>
         <NotConfigured />
       </main>
     );
@@ -54,7 +55,7 @@ export default async function AccountDetailsPage({
   return (
     <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-6 px-4 py-8 sm:px-6 sm:py-16">
       <header className="flex flex-col gap-3">
-        <h1 className="font-display text-[28px] leading-[1.25] font-semibold">Your account</h1>
+        <h1 className={pageTitleClass}>Your account</h1>
         <p className="text-base leading-[1.65]">
           Add a display name for your profile, or skip and set it later.
         </p>

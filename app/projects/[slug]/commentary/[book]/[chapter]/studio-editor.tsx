@@ -9,7 +9,7 @@ import { Extension, Node as EditorNode, type JSONContent } from "@tiptap/core";
 import { Plugin } from "@tiptap/pm/state";
 import { EditorContent, useEditor, useEditorState } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
-import { Bold, ChevronDown, FilePenLine, Italic, List, Maximize2, Minimize2, Pencil, Save, Settings, Underline, X } from "lucide-react";
+import { Bold, ChevronDown, MessageSquare, Italic, List, Maximize2, Minimize2, Pencil, Save, Settings, Underline, X } from "lucide-react";
 import { useCallback, useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useTransition, type FormEvent, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { announceTranslationCoverage } from "@/lib/reader-coverage";
@@ -189,7 +189,7 @@ export function StudioEditor({ children, ...props }: EditorProps & { children?: 
       onContinue={(name,choice) => {setProposedTranslationName(name);setProposedFamilyChoice(choice);setConfirmLock(false);setState(undefined);setOpened(true);setExpanded(true);}} />}
     {!props.hideTrigger && (translation ? !expanded && <TranslationEditAffordance label={props.label} onEdit={toggle} triggerRef={trigger}>{children}</TranslationEditAffordance> : <button type="button" aria-expanded={expanded} aria-label={props.label} title={props.label}
       className={`${accountSecondaryButtonClass} w-fit ${props.entry != null ? "min-w-11 px-0" : ""}`} onClick={toggle}>
-      {props.entry != null ? <Pencil aria-hidden="true" className="size-4" /> : <><FilePenLine aria-hidden="true" className="size-4 shrink-0" />
+      {props.entry != null ? <Pencil aria-hidden="true" className="size-4" /> : <><MessageSquare aria-hidden="true" className="size-4 shrink-0" />
         {props.label}<ChevronDown aria-hidden="true" className={`size-4 ${expanded ? "rotate-180" : ""}`} /></>}
     </button>)}
     {opened && (!translation || expanded) && <div ref={editorRegion} hidden={!expanded} data-verse-action
@@ -661,8 +661,8 @@ function StudioEditorForm({ namedEdition, proposedTranslationName, proposedFamil
           {footnoteError && <StatusNotice tone="error">{footnoteError}</StatusNotice>}
           {!translation && <details ref={advanced} className="group" onToggle={event => revealAdvanced(event.currentTarget)}>
             <summary className={`${accountSecondaryButtonClass} w-fit cursor-pointer list-none [&::-webkit-details-marker]:hidden`}>
-              <Settings aria-hidden="true" className="size-4" strokeWidth={1.5} /> Advanced
-              <ChevronDown aria-hidden="true" className="size-4 group-open:rotate-180" strokeWidth={1.5} />
+              <Settings aria-hidden="true" className="size-4" /> Advanced
+              <ChevronDown aria-hidden="true" className="size-4 group-open:rotate-180" />
             </summary>
             <div className="mt-2 grid min-w-0 gap-2 rounded-xl bg-surface-elevated p-2 sm:grid-cols-2">
               <div className="grid min-w-0 gap-1 text-sm font-medium"><span>Type</span>

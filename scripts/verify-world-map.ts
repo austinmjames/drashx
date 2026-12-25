@@ -1,0 +1,78 @@
+import assert from "node:assert/strict";
+import {createHash} from "node:crypto";
+import {readFileSync} from "node:fs";
+import land from "../data/research/map-land.json";
+import geography from "../data/research/map-world.json";
+import {emptyMap,newPinLabel,removePoint,withMapDisplay,type Point} from "../lib/project-maps";
+import {printProjectMap,type PrintMapPoint} from "../lib/project-research-print";
+import {fitMapViewport,inMapViewport,mapViewportDefault,panMapViewport,worldZoomMax,zoomMapViewport} from "../lib/research-map-viewport";
+import {mapPosition,naturalEarthSource,type MapRegion} from "../lib/research-maps";
+import {geographyLayers,mapCoordinates,placeMapLabels} from "../lib/world-map";
+
+// #492: pinned public-domain world outline, kept out of the published catalog hash.
+const world=geography.world as MapRegion,regions=land.regions as MapRegion[],{width,height}=world;
+assert.equal(createHash("sha256").update(readFileSync("data/research/map-world.json")).digest("hex"),"f7b028ad33694502b2639c149f0e08ac71aba2ffb2d687a2942a3c2440f765b7");
+assert.equal(geography.revision,naturalEarthSource.version);
+assert(!readFileSync("lib/public-research.ts","utf8").includes("map-world"),"published snapshots keep their catalog version");
+for(const d of [...world.paths,...world.lakes])assert(/^[MLZ0-9,.-]+$/u.test(d));
+
+// Every valid coordinate has a place, and a dropped pin returns the coordinate it was dropped on.
+for(const [latitude,longitude] of [[31.7767,35.2342],[-90,-180],[90,180],[0,0],[-33.9,151.2]]){
+ const back=mapCoordinates(world,mapPosition(world,{latitude,longitude})!);
+ assert(Math.abs(back.latitude-latitude)<1e-4&&Math.abs(back.longitude-longitude)<1e-4);
+}
+assert.deepEqual(mapCoordinates(world,[-50,9999]),{longitude:-180,latitude:-90});
+
+// Fit all: every point in frame, across regions, for one point and for none.
+const at=(latitude:number,longitude:number)=>mapPosition(world,{latitude,longitude})!;
+const jerusalem=at(31.7767,35.2342),rome=at(41.9,12.5),lima=at(-12,-77),sydney=at(-33.9,151.2);
+for(const set of [[jerusalem],[jerusalem,rome],[lima,sydney],[at(89,0),at(-89,0)]]){
+ const view=fitMapViewport(set,width,height);
+ assert(set.every(xy=>inMapViewport(view,width,height,xy))&&view.zoom>=1&&view.zoom<=worldZoomMax);
+}
+assert.deepEqual(fitMapViewport([],width,height),mapViewportDefault);
+assert(fitMapViewport([jerusalem],width,height).zoom>20&&fitMapViewport([lima,sydney],width,height).zoom<1.7);
+const near=fitMapViewport([jerusalem],width,height);
+assert.equal(zoomMapViewport(near,width,height,1e9,.5,.5,worldZoomMax).zoom,worldZoomMax);
+assert.equal(panMapViewport(near,width,height,1e9,0,worldZoomMax).x,width-width/near.zoom);
+
+// Detail: coarse outline for the world, one sharp region when the view sits inside it.
+assert.deepEqual(geographyLayers(world,regions,mapViewportDefault).map(l=>l.region.id),["world"]);
+assert.deepEqual(geographyLayers(world,regions,fitMapViewport([jerusalem],width,height,120)).map(l=>l.region.id).at(-1),"near-east");
+assert.deepEqual(geographyLayers(world,regions,fitMapViewport([lima],width,height)).map(l=>l.region.id),["world"]);
+const [levant]=geographyLayers(world,[regions[0]],zoomMapViewport(near,width,height,3,.5,.5,worldZoomMax));
+assert.equal(levant.region.id,"levant");
+const local=mapPosition(regions[0],{latitude:31.7767,longitude:35.2342})!;
+assert(Math.hypot(local[0]*levant.place[0]+levant.place[2]-jerusalem[0],local[1]*levant.place[1]+levant.place[3]-jerusalem[1])<.01,"regional and world positions agree");
+
+// #494: names never leave the frame, cover a marker or cover each other.
+const crowd=Array.from({length:40},(_,i)=>({text:i%3?`Place number ${i}`:"בֵּית לֶחֶם",at:[8+(i*37)%380,8+(i*53)%280] as [number,number]}));
+const spots=placeMapLabels(crowd,390,290),named=spots.flatMap(s=>s?[s]:[]);
+assert(named.length>3&&named.length<40,"crowded names fall back to numbers");
+named.forEach((a,i)=>{
+ assert(a.x>=0&&a.y>=0&&a.x+a.width<=390&&a.y+a.height<=290);
+ for(const b of named.slice(i+1))assert(!(a.x<b.x+b.width&&b.x<a.x+a.width&&a.y<b.y+b.height&&b.y<a.y+a.height));
+ for(const {at:[x,y]} of crowd)assert(!(x+11>a.x&&x-11<a.x+a.width&&y+11>a.y&&y-11<a.y+a.height));
+});
+assert.deepEqual(placeMapLabels([{text:"x".repeat(120),at:[100,100]},{text:"Hidden",at:null},{text:" ",at:[50,50]}],390,290),[null,null,null]);
+
+// Saved maps stay as they were unless the author asks for names.
+const pins=["Pin 2","Rome"].map((label,i)=>({id:String(i),kind:"custom",label,latitude:1,longitude:1,certainty:"approximate",source:"",note:"",icon:"pin"}) as Point);
+const labelled=withMapDisplay({points:pins,routes:[]},true);
+assert.equal(labelled.display,"labels");assert(!("display" in withMapDisplay(labelled,false)));assert(!("display" in emptyMap()));
+assert.equal(removePoint(labelled,"0").display,"labels");
+assert.equal(newPinLabel(pins),"Pin 3");assert.equal(newPinLabel([pins[0]]),"Pin 3");
+
+// Print: one fitted grayscale map, escaped names, a complete legend and no page color.
+const print=(id:string,label:string,latitude:number,longitude:number):PrintMapPoint=>({id,label,latitude,longitude,certainty:"approximate",source:"",note:""});
+const points=[print("a","Jerusalem <b>",31.7767,35.2342),print("b","Bethlehem",31.7054,35.2024),print("c","Rome",41.9,12.5),print("d","Lima",-12,-77)];
+const routes=[{label:"Journey",waypoints:["a","c"],style:"dash" as const,note:""}];
+for(const display of [undefined,"labels"] as const){
+ const html=printProjectMap({id:"m",title:"Test",points,routes,display},regions,world).join("");
+ assert.equal(html.split("<svg").length,2);assert(!html.includes("<b>")&&html.includes("Jerusalem &lt;b&gt;")&&!html.includes("coordinates only"));
+ for(const [,color] of html.matchAll(/(?:fill|stroke)="(#[0-9a-f]+)"/gu))assert(/^#(.)\1*$/u.test(color)||/^#(..)\1\1$/u.test(color),`${color} is gray`);
+ const map=html.slice(html.indexOf("<svg"),html.indexOf("</svg>"));
+ assert.equal(map.includes(">Rome</text>"),display==="labels");assert.equal(map.includes(">3</text>"),display!=="labels");
+ assert(["1. ","2. ","3. ","4. "].every(n=>html.includes(`<strong>${n}`)),"legend lists every point");
+}
+console.log("World map frame, fit, detail layers, pin coordinates, collision-free names and grayscale print PASS");

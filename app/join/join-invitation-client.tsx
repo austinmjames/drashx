@@ -67,7 +67,7 @@ export function JoinInvitationClient({gate,creditOptions}:{gate:Gate;creditOptio
  </div>;
  if(gate==="legal")return <div className="grid gap-3"><p className="text-sm">Review the current Terms and Privacy Policy before joining a project.</p><Link href="/legal/accept?next=%2Fjoin" className={accountButtonClass+" w-fit"}>Review agreements</Link></div>;
  if(gate==="details")return <div className="grid gap-3"><p className="text-sm">Finish setting up your account before joining.</p><Link href="/account/details?next=%2Fjoin" className={accountButtonClass+" w-fit"}>Continue account setup</Link></div>;
- if(gate==="unavailable")return <StatusNotice tone="warning">Account verification is temporarily unavailable. Refresh to try again.</StatusNotice>;
+ if(gate==="unavailable")return <StatusNotice tone="warning" retry>Account verification is temporarily unavailable.</StatusNotice>;
  if(!checked)return <div aria-busy="true" className="grid gap-3"><Skeleton className="h-6 w-40"/><Skeleton className="h-16 w-full"/><Skeleton className="h-11 w-36"/></div>;
  if(!preview)return <div className="grid gap-3"><StatusNotice tone="warning">This invitation is unavailable, already used, expired, revoked, or your current account is not eligible. Ask the owner for a fresh link if needed.</StatusNotice><Link href="/projects" className={accountSecondaryButtonClass+" w-fit"}>Back to projects</Link><button type="button" onClick={()=>{discardToken();setToken(null);}} className="min-h-11 w-fit px-3 text-sm font-medium text-fg-secondary hover:bg-md-surface-high rounded-full focus-visible:outline-2 focus-visible:outline-focus-ring">Clear invitation</button></div>;
  return <div className="grid min-w-0 gap-3">

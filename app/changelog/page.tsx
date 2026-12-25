@@ -1,6 +1,6 @@
 import {infoPillClass} from "@/app/components/neutral-pill";
 import Link from "next/link";
-import { BookOpen, Rss, ScrollText } from "lucide-react";
+import { BookOpen, Rss } from "lucide-react";
 import { InformationPageHeading, informationLinkClass } from "@/app/components/information-page-heading";
 import { publicReleases } from "@/data/public-releases";
 import { releaseFeedPath, releaseFeedType } from "@/lib/release-rss";
@@ -25,7 +25,7 @@ export const metadata = {
 export default function ChangelogPage() {
   return (
     <main id="main" className="mx-auto grid w-full min-w-0 max-w-3xl flex-1 content-start gap-5 px-4 py-5 sm:px-6 sm:py-8">
-      <InformationPageHeading title="What’s new in DrashX" icon={<ScrollText strokeWidth={1.5} />}>
+      <InformationPageHeading title="What’s new in DrashX">
         <p className="max-w-prose text-sm leading-relaxed text-fg-secondary">Release notes for the Scripture reader, writing projects, and commentary.</p>
         <a href={releaseFeedPath} className={`${informationLinkClass} w-fit`}><Rss aria-hidden="true" className="size-4 shrink-0" /> Subscribe via RSS</a>
       </InformationPageHeading>

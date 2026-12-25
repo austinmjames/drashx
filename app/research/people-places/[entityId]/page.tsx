@@ -1,3 +1,4 @@
+import { pageTitleClass } from "@/app/components/page-header";
 import {actionButtonClass} from "@/app/components/action-button";
 import {Suspense} from "react";
 import {researchNameLabel,researchReferenceLabel} from "@/lib/research-display";
@@ -26,7 +27,7 @@ async function Content({params,searchParams}:Props){
  const refs=entity.references.slice((page-1)*size,page*size);
  return <main className="mx-auto flex min-w-0 w-full max-w-4xl flex-1 flex-col gap-4 px-4 py-5 sm:px-6">
   <Link href="/research/people-places" className="flex min-h-11 w-fit items-center gap-2 text-sm font-medium text-md-primary focus-visible:outline-2 focus-visible:outline-focus-ring"><ChevronLeft aria-hidden="true" className="size-4 rtl:rotate-180"/>People and places</Link>
-  <header className="grid gap-2"><div className="flex min-w-0 items-center gap-3"><Icon className="size-6 shrink-0 text-md-primary" aria-hidden="true"/><h1 dir="auto" className="font-display text-2xl font-semibold [overflow-wrap:anywhere]">{researchNameLabel(entity.name)}</h1></div><p className="text-sm text-fg-secondary">{entity.description||entity.region||entity.sourceType||(entity.kind==="place"?"Biblical place":"Biblical person/group")}</p></header>
+  <header className="grid gap-2"><div className="flex min-w-0 items-center gap-3"><Icon className="size-6 shrink-0 text-fg-secondary" aria-hidden="true"/><h1 dir="auto" className={pageTitleClass}>{researchNameLabel(entity.name)}</h1></div><p className="text-sm text-fg-secondary">{entity.description||entity.region||entity.sourceType||(entity.kind==="place"?"Biblical place":"Biblical person/group")}</p></header>
   <section className="grid gap-3 rounded-2xl bg-md-surface-container p-3 sm:p-4" aria-label="Source names">
    {entity.aliases.length>0&&<div><h2 className="text-sm font-medium">Recorded names and variants</h2><p className="mt-1 text-sm [overflow-wrap:anywhere]">{entity.aliases.filter(alias=>alias!=="[ ]").map((alias,index)=><span key={alias+index}>{index>0?" · ":""}<bdi>{researchNameLabel(alias)}</bdi></span>)}</p></div>}
    {entity.forms.length>0&&<div><h2 className="text-sm font-medium">Original-language forms</h2><ul className="mt-1 flex flex-wrap gap-2">{entity.forms.map(form=><li key={form.lang+form.text} lang={form.lang} dir={form.lang==="he"?"rtl":"ltr"} className={"rounded-lg bg-surface px-2 py-1 text-lg [overflow-wrap:anywhere] "+(form.lang==="he"?"font-hebrew":"font-greek")}>{form.text}</li>)}</ul></div>}

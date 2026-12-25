@@ -65,7 +65,7 @@ export function HelpPopover({label, children, className = ""}: {
 
   return <>
     <button ref={trigger} type="button" popoverTarget={id} aria-label={label}
-      className={`relative inline-flex size-6 shrink-0 items-center justify-center rounded-full text-fg-secondary before:absolute before:-inset-2 before:content-[''] hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring ${className}`}>
+      className={`relative inline-flex size-6 shrink-0 items-center justify-center rounded-full text-fg-secondary before:absolute before:-inset-2.5 before:content-[''] hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring ${className}`}>
       <CircleHelp aria-hidden="true" className="size-4" />
     </button>
     <div ref={popup} id={id} popover="auto" role="note"

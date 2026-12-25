@@ -1,3 +1,5 @@
+import { PageHeader } from "@/app/components/page-header";
+import { PageLoading } from "@/app/components/page-loading";
 import {PrivateContributionTotals} from "@/app/components/profile-portfolio";
 import {decodeContributionTotals,decodePortfolioState} from "@/lib/profile-portfolio";
 import {PortfolioPanel} from "./portfolio-panel";
@@ -7,7 +9,6 @@ import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { currentUser } from "@/lib/supabase/server";
 import { decodeManagedWorks,publicWorkPath } from "@/lib/public-work-publication";
-import { PageBackLink } from "@/app/components/page-back-link";
 import { PendingSubmitButton } from "@/app/components/pending-submit-button";
 import { accountSecondaryButtonClass } from "@/app/components/account-fields";
 import { StatusNotice } from "@/app/components/status-notice";
@@ -20,7 +21,7 @@ async function Content({searchParams}:Props){
  const query=await searchParams,q=typeof query.q==="string"?query.q.slice(0,100):"";
  const [result,portfolioResult,totalsResult]=await Promise.all([supabase.rpc("my_work_publications"),supabase.rpc("my_profile_portfolio",{p_query:q}),supabase.rpc("my_profile_contribution_totals")]);
  const works=decodeManagedWorks(result.data),portfolio=portfolioResult.error?null:decodePortfolioState(portfolioResult.data),totals=totalsResult.error?null:decodeContributionTotals(totalsResult.data);
- return <main className="mx-auto grid w-full min-w-0 max-w-3xl content-start gap-3 p-4"><div className="flex items-center gap-2"><PageBackLink href="/profile" label="Back to profile"/><h1 className="text-xl font-semibold">My published works</h1></div>
+ return <main className="mx-auto grid w-full min-w-0 max-w-3xl content-start gap-3 p-4"><PageHeader title="My published works" back={{href:"/profile",label:"Back to profile"}}/>
  {totals&&<PrivateContributionTotals value={totals}/>}
  {query.portfolioSaved==="1"&&<StatusNotice tone="success">Portfolio settings saved.</StatusNotice>}{query.portfolioError==="1"&&<StatusNotice tone="error">Portfolio settings were not changed. Review your selections and consent, then try again.</StatusNotice>}
  {portfolio&&<PortfolioPanel state={portfolio} query={q}/>}
@@ -29,4 +30,4 @@ async function Content({searchParams}:Props){
  {result.error?<p role="status">Publication management is currently unavailable.</p>:works.length===0?<p>No publications yet.</p>:<ul className="grid gap-2">{works.map(work=><li key={work.id} className="grid gap-2 rounded-xl bg-md-surface-container p-3"><p className="font-medium wrap-anywhere">{work.title}</p><p className="text-sm text-fg-secondary">{work.reference} · {work.state}</p>{work.visible&&<Link href={publicWorkPath(work.id)} className="text-md-primary underline">View public copy</Link>}{work.state!=="withdrawn"&&<form action={withdrawOwnWork}><input type="hidden" name="id" value={work.id}/><input type="hidden" name="revision" value={work.revision}/><PendingSubmitButton className={accountSecondaryButtonClass} pendingLabel="Withdrawing…">Withdraw</PendingSubmitButton></form>}</li>)}</ul>}
  </main>;
 }
-export default function Page(props:Props){return <Suspense fallback={<p aria-busy="true">Loading publications…</p>}><Content {...props}/></Suspense>;}
+export default function Page(props:Props){return <Suspense fallback={<PageLoading title="My published works" shape="list" back />}><Content {...props}/></Suspense>;}

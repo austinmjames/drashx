@@ -3,7 +3,7 @@
 import { AddAction } from "@/app/components/action-button";
 
 import {useRef,useState} from "react";
-import {Pencil,UserRoundPlus} from "lucide-react";
+import { Pencil, UserPlus } from "lucide-react";
 import {ProfileAvatar} from "@/app/components/profile-avatar";
 import {CustomAvatarBuilder} from "@/app/profile/custom-avatar-builder";
 import {blankExpandedAvatar,type CustomAvatarRecipe} from "@/lib/custom-avatar";
@@ -18,7 +18,7 @@ export function RegistrationAvatar({disabled=false,redesign=false}:{disabled?:bo
   <div className="flex min-w-0 items-center gap-3">
    <ProfileAvatar style={recipe??defaultAvatar} className="size-14 shrink-0"/>
    <div className="min-w-0 flex-1">
-    <AddAction ref={trigger} disabled={disabled} label={recipe?"Edit avatar":"Create avatar"} icon={recipe?Pencil:UserRoundPlus} variant="quiet" onClick={()=>setOpen(true)}/>
+    <AddAction ref={trigger} disabled={disabled} label={recipe?"Edit avatar":"Create avatar"} icon={recipe?Pencil:UserPlus} variant="quiet" onClick={()=>setOpen(true)}/>
     <p className="text-xs text-fg-secondary">Skip to use the default or customize it later. Your avatar appears wherever your identity is shown; this does not publish your profile.</p>
    </div>
    {recipe&&<button type="button" disabled={disabled} onClick={()=>{setRecipe(null);trigger.current?.focus();}} className="min-h-11 shrink-0 rounded-full px-2 text-xs font-medium text-fg-secondary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring">Use default</button>}

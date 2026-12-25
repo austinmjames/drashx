@@ -45,4 +45,28 @@ Each reader coverage rail offers a **Default** setting: muted blue for commentar
 
 **Mobile navigation (#390):** Signed-in users have a five-destination floating neutral pill: Library, Articles, Editor, Notifications, Profile. Use the existing review queue for Notifications and its authoritative badge. Profile opens View profile, Account and Settings. Retain guest navigation, project switching beside search, 44px minimum hit areas, safe-area and keyboard clearance, and a fully readable opaque reading surface.
 
-**Semantic icons (#561):** Use `app/components/semantic-icons.ts` for recurring navigation and action roles. Library = shelf, Books = open book, Resources = compass, Articles = text document, Editor = pen in square, Notifications = bell, Review = checked speech bubble, project = folder, settings = gear, reader options = sliders. Use neutral passive glyphs and consistent 16/20/24px sizing; provide accessible names even when visual labels are omitted. Do not reuse a copy glyph for Articles or a location pin for all resources.
+**Semantic icons (#561):** Use `app/components/semantic-icons.ts` for recurring navigation and action roles. Library = shelf, Books = open book, Resources = compass, Articles = text document, Editor = pen in square, Notifications = bell, Review = checked speech bubble, commentary = speech square, replies = speech circle, project = folder, settings = gear, reader options = sliders. Use neutral passive glyphs and consistent 16/20/24px sizing; provide accessible names even when visual labels are omitted. Do not reuse a copy glyph for Articles or a location pin for all resources.
+
+**Page title:** Use `PageHeader` on every app page: back, title, a short status pill, then actions, in one row. No title icon, no project name when the switcher already shows it, and no description unless a person must know it before acting.
+
+**One icon per meaning:** `npm test` rejects retired twins and any icon that sets its own line width. Lines are 1.5px at every size. Passive icons are neutral; blue is for actions and selections.
+
+**Say it once:** No control that cannot be used, no sentence that repeats the label beside it, no empty card. Keep wording about privacy, consent and permanent actions.
+
+**Surfaces:** Floating bars and pills may be rounded and light. The reading canvas stays opaque.
+
+**Shared parts:** Check [COMPONENTS.md](COMPONENTS.md) before building anything. New dialogs use `ModalDialog`, text boxes use `inputClass`, and loading pages use `PageLoading` with the real title. Run `npm run components:registry` after adding a component.
+
+**Commentary card:** One look everywhere commentary appears, including samples and public previews: white card with a hairline edge; author avatar and name at the start; move up, move down and … at the end; bold title; eight lines of text, then a blue View more; a divider; Reply with a chevron. Use the classes in `app/components/commentary-card-frame.ts`. Never restyle it per page.
+
+**Guest side nav:** Same frame as the project rail: fixed to the window, collapsed by default, edge chevron, Settings alone at the very bottom. Home and the `/for/` pages have no side nav.
+
+**Card strips:** Swipeable cards always have Previous and Next buttons and an "n of N" count, snap to the start edge, follow reading direction, and hide the controls when there is one card.
+
+**Word results:** Mark found words with the neutral selection fill plus an underline. Show counts as numbers beside any bar.
+
+**Project tools:** One list of tools, each on its own page with a Back to project tools link; never a second tab bar. Lists edit in place: one form open at a time, with an icon plus accessible name for edit, delete and copy. Compare wording by whole words, using strikethrough and underline as well as color. Status uses an icon and a label in the neutral pill.
+
+**Maps:** Use `app/components/world-map.tsx` for project and research maps, with its shared zoom, pan and Fit all controls. Printed maps stay grayscale.
+
+**Screen checks:** `scripts/harness/view.mjs` renders a synthetic screen at 320, 390, 768 and 1280px in Light, Dark and Sepia. It fails on page errors, sideways scrolling and controls under 44px. Add an entry for each new screen.

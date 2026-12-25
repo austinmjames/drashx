@@ -1,16 +1,23 @@
 "use client";
 
 import { ExportCreditsFields } from "./credits-fields";
+import { LayoutTemplates } from "./layout-templates";
+import { EditionRecords } from "./edition-records";
+import { BIBLIOGRAPHY_STYLES } from "@/lib/source-formatting";
+import { textDirection, type LayoutTemplate, type ProjectDocument } from "@/lib/project-tools";
+import type { RecordedEdition } from "@/lib/project-tools-server";
 import { SelectMenu } from "@/app/components/select-menu";
 import { ExportLanguageLayout } from "./language-layout-controls";
 import { BookLayoutPreview } from "./book-layout-preview";
+import { ExportOutline } from "./export-outline";
 import { ExportBookSelection } from "./book-selection";
 import type { BookChoiceNode } from "@/app/projects/new/project-book-taxonomy";
 import { ExportArticleSelection } from "./article-selection";
 import type { ExportArticle } from "@/lib/export-article-selection";
 import { useEffect, useId, useRef, useState } from "react";
-import { ArrowDown, BookOpen, ChevronDown, Download, Eye, FileText, Languages, PanelsTopLeft, Save, UsersRound, type LucideIcon } from "lucide-react";
+import { ArrowDown, BookOpen, ChevronDown, Download, Eye, FileText, Languages, LibraryBig, ListTree, PanelsTopLeft, Save, UsersRound, type LucideIcon } from "lucide-react";
 import { accountButtonClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
+import { ParagraphStyles } from "./paragraph-styles";
 import { HelpPopover } from "@/app/components/help-popover";
 import { showActionToast } from "@/app/components/action-toast";
 import { StatusNotice } from "@/app/components/status-notice";
@@ -22,15 +29,15 @@ import { displayExportBook, type ExportBookCoverage } from "@/lib/export-book-pi
 import { type ReaderNaming } from "@/lib/reader-names";
 import {type CreditCatalog,removeContributorCredit,restoreContributorCredits} from "@/lib/publication-credits";
 import { legacyExportCredits, parseExportCredits } from "@/lib/export-credits";
+import { inputClass } from "@/app/components/form-field";
 import type { ReactNode } from "react";
 
-const input = "min-h-11 w-full min-w-0 rounded-lg border border-border-control bg-surface px-3 py-2 text-sm text-fg-primary focus-visible:outline-2 focus-visible:outline-focus-ring";
 const button = `${accountSecondaryButtonClass} disabled:opacity-55`;
 const primary = `${accountButtonClass} disabled:opacity-55`;
 const keys = { title:"Title",subtitle:"Subtitle",edition:"Edition",year:"Year",copyrightHolder:"Copyright holder",isbn:"ISBN",rights:"Rights and acknowledgments" } as const;
 const fields = "grid min-w-0 gap-3 sm:grid-cols-2 2xl:grid-cols-3";
 const field = "grid min-w-0 content-start gap-1 text-sm font-medium";
-type Step = "books" | "articles" | "text" | "layout" | "pages" | "credits";
+type Step = "editions" | "books" | "articles" | "text" | "layout" | "contents" | "pages" | "credits";
 const flagLabels = [
   ["commentary","Commentary and footnotes"], ["annotatedOnly","Only verses with commentary"],
   ["sidenotes","Sidenotes"], ["front","Front matter"], ["back","Back matter"],
@@ -50,7 +57,7 @@ function ExportSection({label, icon: Icon, detail, open, onToggle, children}:{
     <h3>
       <button type="button" id={`${id}-header`} aria-expanded={open} aria-controls={id} onClick={onToggle}
         className="flex min-h-12 w-full min-w-0 items-center gap-3 px-3 py-2.5 text-start font-semibold hover:bg-md-surface-high focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus-ring">
-        <Icon aria-hidden="true" className="size-[18px] shrink-0 text-md-primary"/>
+        <Icon aria-hidden="true" className="size-5 shrink-0 text-fg-secondary"/>
         <span className="min-w-0 flex-1">{label}</span>
         {detail && <span className="text-xs font-normal text-fg-secondary">{detail}</span>}
         <ChevronDown aria-hidden="true" className={`size-4 shrink-0 ${open?"rotate-180":""}`} />
@@ -61,14 +68,16 @@ function ExportSection({label, icon: Icon, detail, open, onToggle, children}:{
     </div>
   </section>;
 }
-type Preview = { url?: string; filename?: string; count: number; warning?: string; notices: string[]; settings: string };
+export type ExportTools = { project:number; layouts:ProjectDocument<LayoutTemplate>|null; editions:RecordedEdition[]|null; canRecord:boolean };
+type Preview = { url?: string; filename?: string; count: number; warning?: string; notices: string[]; warnings: string[]; settings: string };
 
-export function ExportStudio({options, books, projectNumbering, taxonomy, coverage, readerNaming, canEdit, endpoint, articlePicker,creditCatalog,researchPicker=[],isOwner=true}: {
+export function ExportStudio({options, books, projectNumbering, taxonomy, coverage, readerNaming, canEdit, endpoint, articlePicker,creditCatalog,researchPicker=[],isOwner=true,tools=null}: {
   options:ExportOptions; books:(ExportBook & {slug:string})[]; projectNumbering:VerseNumbering;
-  taxonomy:BookChoiceNode[]; coverage:ExportBookCoverage|null; readerNaming:ReaderNaming; canEdit:boolean; endpoint:string; articlePicker?:{rows:ExportArticle[];referencesComplete:boolean}|null;creditCatalog?:CreditCatalog|null;researchPicker?:{key:string;title:string;kind:"map"|"timeline"}[];isOwner?:boolean;
+  taxonomy:BookChoiceNode[]; coverage:ExportBookCoverage|null; readerNaming:ReaderNaming; canEdit:boolean; endpoint:string; articlePicker?:{rows:ExportArticle[];referencesComplete:boolean}|null;creditCatalog?:CreditCatalog|null;researchPicker?:{key:string;title:string;kind:"map"|"timeline"}[];isOwner?:boolean;tools?:ExportTools|null;
 }) {
   const numberingId = useId();
   const [values,setValues] = useState(options);
+  const [editionCount,setEditionCount] = useState(tools?.editions?.length ?? 0);
   const [active, setActive] = useState<Step | null>("books");
   const selectedArticleCount = articlePicker?.rows.filter(article=>!values.excludedArticles?.includes(article.key)).length;
   const verseLayout = effectiveVerseLayout(values);
@@ -79,7 +88,7 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
   const printCreditsReady=validCredits&&!pendingCredit&&!creditCatalog?.unavailable;
   const canManageCredits=!(creditCatalog?.enabled||credits.some(c=>c.contributorId))||isOwner;
   const [preview,setPreview] = useState<Preview>();
-  const [pending,setPending] = useState<"save"|"preview">();
+  const [pending,setPending] = useState<"save"|"preview"|"docx"|"epub">();
   const [message,setMessage] = useState("");
   const previewHeading = useRef<HTMLHeadingElement>(null);
   const urlRef = useRef<string|undefined>(undefined);
@@ -87,7 +96,7 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
   useEffect(() => () => { if (urlRef.current) URL.revokeObjectURL(urlRef.current); requestRef.current?.abort(); },[]);
   const book = books.find(b => b.id === values.book);
   const selectedLanguage = values.range==="project" ? new Set(books.filter(item=>values.bookIds.includes(item.id)).map(item=>item.language)) : new Set(book?[book.language]:[]);
-  const originalDirection = selectedLanguage.size>0&&[...selectedLanguage].every(language=>["he","ar","fa","ur","yi"].includes(language.split("-")[0])) ? "rtl" : "ltr";
+  const originalDirection = selectedLanguage.size>0&&[...selectedLanguage].every(language=>textDirection(language)==="rtl") ? "rtl" : "ltr";
   const effectiveNumbering = !values.numbering || values.numbering === "project" ? projectNumbering : values.numbering;
   const maxChapter = book ? exportLastChapter(effectiveNumbering, book.osis ?? "", book.chapterCount) : 0;
   const validContent = values.original || values.translation || values.commentary;
@@ -104,6 +113,29 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
     setValues(before => ({...before,[key]:value}));
     setMessage("");
   };
+  // Word and EPUB use the same authorized content; the response is a file, not a preview.
+  async function download(format: "docx"|"epub") {
+    if (!validContent || !validRange || !printCreditsReady || requestRef.current) return;
+    const controller = new AbortController();
+    requestRef.current = controller;
+    setPending(format); setMessage("");
+    try {
+      const response = await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({intent:format,options:values}),signal:controller.signal});
+      if (!response.ok) { setMessage((await response.json()).error || "The file could not be built."); return; }
+      const url = URL.createObjectURL(await response.blob());
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = /filename="([a-z0-9-]+\.(?:docx|epub))"/i.exec(response.headers.get("Content-Disposition") ?? "")?.[1] ?? `drashx.${format}`;
+      link.click();
+      setTimeout(()=>URL.revokeObjectURL(url),60_000);
+      showActionToast(format==="docx"?"Word file ready.":"EPUB file ready.");
+    } catch (error) {
+      if (!(error instanceof Error && error.name === "AbortError")) setMessage("The file did not finish. Try again.");
+    } finally {
+      if (requestRef.current === controller) requestRef.current = undefined;
+      if (!controller.signal.aborted) setPending(undefined);
+    }
+  }
   async function request(intent: "save"|"preview") {
     if (!validContent || !validRange || !validCredits || creditCatalog?.unavailable || intent==="preview"&&!printCreditsReady || requestRef.current) return;
     setPending(intent); setMessage("");
@@ -121,7 +153,7 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
         urlRef.current = URL.createObjectURL(await response.blob());
         const warning = response.headers.get("X-DrashX-KDP-Warning");
         const filename = /filename="([a-z0-9-]+\.pdf)"/i.exec(response.headers.get("Content-Disposition") ?? "")?.[1];
-        setPreview({url:urlRef.current,filename,warning:warning ? decodeURIComponent(warning) : undefined,count:Number(response.headers.get("X-DrashX-Pages")),notices:JSON.parse(decodeURIComponent(response.headers.get("X-DrashX-Export-Notices") ?? "[]")),settings});
+        setPreview({url:urlRef.current,filename,warning:warning ? decodeURIComponent(warning) : undefined,count:Number(response.headers.get("X-DrashX-Pages")),notices:JSON.parse(decodeURIComponent(response.headers.get("X-DrashX-Export-Notices") ?? "[]")),warnings:JSON.parse(decodeURIComponent(response.headers.get("X-DrashX-Export-Warnings") ?? "[]")),settings});
         return;
       }
       const result = await response.json();
@@ -129,7 +161,7 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
       if (intent === "save") { showActionToast("Project defaults saved."); return; }
       if (urlRef.current) URL.revokeObjectURL(urlRef.current);
       urlRef.current = undefined;
-      setPreview({count:result.pageCount,warning:result.warning,notices:result.notices ?? [],settings});
+      setPreview({count:result.pageCount,warning:result.warning,notices:result.notices ?? [],warnings:result.warnings ?? [],settings});
     } catch (error) {
       if (!(error instanceof Error && error.name === "AbortError")) fail("The request did not finish. Try again.");
     } finally {
@@ -137,6 +169,7 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
       if (!controller.signal.aborted) setPending(undefined);
     }
   }
+  const backMatterCount = [values.contentsPage,values.referenceIndex,values.subjectTerms?.trim(),values.authorTerms?.trim(),values.bibliography].filter(Boolean).length;
   const show = (step: Step) => () => setActive(previous=>previous===step?null:step);
   return <div className="grid min-w-0 gap-6 xl:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
     <section aria-labelledby="export-settings" className="flex min-w-0 flex-col gap-4">
@@ -160,8 +193,8 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
                 onChange={value=>{setValues(v=>({...v,book:Number(value),start:1,end:1}));setMessage("");}}/>
             </div>}
             {values.range === "chapters" && book && <>
-              <label className={field}>First chapter<input className={input} type="number" min="1" max={maxChapter} value={values.start||""} onChange={e=>set("start",Number(e.target.value))}/></label>
-              <label className={field}>Last chapter<input className={input} type="number" min="1" max={maxChapter} value={values.end||""} onChange={e=>set("end",Number(e.target.value))}/></label>
+              <label className={field}>First chapter<input className={inputClass} type="number" min="1" max={maxChapter} value={values.start||""} onChange={e=>set("start",Number(e.target.value))}/></label>
+              <label className={field}>Last chapter<input className={inputClass} type="number" min="1" max={maxChapter} value={values.end||""} onChange={e=>set("end",Number(e.target.value))}/></label>
             </>}
           </div>
           {values.range === "project" && <ExportBookSelection roots={taxonomy} books={books} coverage={coverage} naming={naming} ids={values.bookIds} onChange={ids=>set("bookIds",ids)}/>}
@@ -189,6 +222,7 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
           </div>
         </ExportSection>
         <ExportSection label="Book Layout" icon={PanelsTopLeft} open={active==="layout"} onToggle={show("layout")}>
+          {tools&&<LayoutTemplates project={tools.project} initial={tools.layouts} values={values} onApply={next=>{setValues(next);setMessage("");}}/>}
           <BookLayoutPreview original={values.original} translation={values.translation} commentary={values.commentary}
             front={values.front} back={values.back} appendix={values.back}
             sidenotes={values.commentary&&values.sidenotes} commentaryColumns={values.commentaryColumns}
@@ -235,15 +269,35 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
                 options={[{value:"1",label:"One"},{value:"2",label:"Two"}]} onChange={value=>set("footnoteColumns",Number(value) as 1|2)}/>
             </div>}
           </div>
+          <ParagraphStyles styles={values.paragraphStyles} onChange={next=>set("paragraphStyles",next)}/>
+        </ExportSection>
+        <ExportSection label="Contents and indexes" icon={ListTree} detail={backMatterCount?`${backMatterCount} on`:undefined} open={active==="contents"} onToggle={show("contents")}>
+          <div className={fields}>
+            {([["contentsPage","Contents page"],["referenceIndex","Scripture index"]] as const).map(([key,label])=>
+              <label key={key} className="flex min-h-11 min-w-0 items-center gap-2 text-sm">
+                <input className="size-5 shrink-0 accent-md-primary" type="checkbox" checked={values[key]??false} onChange={e=>set(key,e.target.checked||undefined)}/>{label}
+              </label>)}
+          </div>
+          <p className="text-xs text-fg-secondary">Indexes cover your commentary, articles and footnotes, not the Scripture text.</p>
+          {(tools||values.bibliography)&&<div className={field}><span>Bibliography</span>
+            <SelectMenu fullWidth label="Bibliography" value={values.bibliography??"none"} descriptionId={`${numberingId}-bibliography`}
+              options={[{value:"none",label:"None"},...BIBLIOGRAPHY_STYLES] as const} onChange={value=>set("bibliography",value==="none"?undefined:value)}/>
+            <span id={`${numberingId}-bibliography`} className="text-xs font-normal text-fg-secondary">Prints every source saved in Project tools.</span>
+          </div>}
+          {([["subjectTerms","Subject index","Sabbath; Shabbat; שבת"],["authorTerms","Author index","Buber, Martin; Buber"]] as const).map(([key,label,example])=>
+            <label key={key} className={field}>{label}
+              <textarea className={inputClass} dir="auto" rows={4} maxLength={8000} value={values[key]??""} aria-describedby={`${numberingId}-${key}`} onChange={e=>set(key,e.target.value||undefined)}/>
+              <span id={`${numberingId}-${key}`} className="text-xs font-normal text-fg-secondary">One entry per line. Add other spellings after semicolons, such as <bdi>{example}</bdi>.</span>
+            </label>)}
         </ExportSection>
         <ExportSection label="Title and copyright" icon={FileText} open={active==="pages"} onToggle={show("pages")}>
           <div className={fields}>
             {(Object.keys(keys) as (keyof typeof keys)[]).filter(key=>key!=="rights").map(key=><label className={field} key={key}>{keys[key]}
-              <input className={input} value={values.fields[key]} maxLength={250} onChange={e=>set("fields",{...values.fields,[key]:e.target.value})}/>
+              <input className={inputClass} value={values.fields[key]} maxLength={250} onChange={e=>set("fields",{...values.fields,[key]:e.target.value})}/>
             </label>)}
           </div>
           <label className={field}>{keys.rights}
-            <textarea className={input} rows={3} value={values.fields.rights} maxLength={2000} onChange={e=>set("fields",{...values.fields,rights:e.target.value})}/>
+            <textarea className={inputClass} rows={3} value={values.fields.rights} maxLength={2000} onChange={e=>set("fields",{...values.fields,rights:e.target.value})}/>
           </label>
         </ExportSection>
         <ExportSection label="Credits" icon={UsersRound} detail={credits.length?`${credits.length} added`:undefined} open={active==="credits"} onToggle={show("credits")}>
@@ -251,15 +305,21 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
             onRemove={index=>{setValues(before=>removeContributorCredit(before,index));setMessage("");}}
             restore={creditCatalog?.enabled&&canManageCredits&&!!values.creditExclusions?.length?()=>{setValues(before=>restoreContributorCredits({...before,creditExclusions:[]},creditCatalog));setMessage("");}:undefined}/>
         </ExportSection>
+        {tools?.editions&&<ExportSection label="Editions" icon={LibraryBig} detail={editionCount?`${editionCount} recorded`:undefined} open={active==="editions"} onToggle={show("editions")}>
+          <EditionRecords project={tools.project} initial={tools.editions} canRecord={tools.canRecord} values={values} onCount={setEditionCount}/>
+        </ExportSection>}
       </fieldset>
       {!validContent && <p role="status">Turn on at least one content option.</p>}
       {!validRange && <p role="status">{values.range==="project"?"Choose the books you want to export.":!book?"Choose a book to export.":"Enter a valid first and last chapter."}</p>}
       {!validCredits && <p role="status">Complete or remove unfinished credits before building your PDF.</p>}
-      {creditCatalog?.unavailable&&<StatusNotice tone="error">Contributor credits could not be checked. Reload before exporting.</StatusNotice>}
+      {creditCatalog?.unavailable&&<StatusNotice tone="error" retry>Contributor credits could not be checked. Try again before exporting.</StatusNotice>}
       {pendingCredit&&<p role="status">Ask contributors to approve their Credit in Profile, or remove the pending credit before building.</p>}
       <div className="flex flex-wrap gap-2">
         <button type="button" className={`${primary} aria-disabled:opacity-55`} disabled={!validContent||!validRange||!printCreditsReady} aria-disabled={!!pending || undefined} onClick={()=>{if(!pending)void request("preview");}}><Eye size={16} aria-hidden/>{pending==="preview"?"Building preview…":"Build preview"}</button>
         {canEdit && <button type="button" className={button} disabled={!!pending||!validContent||!validRange||!validCredits||creditCatalog?.unavailable} onClick={()=>void request("save")}><Save size={16} aria-hidden/>{pending==="save"?"Saving defaults…":"Save defaults"}</button>}
+      </div>
+      <div role="group" aria-label="Other formats" className="flex flex-wrap items-center gap-2">
+        {(["docx","epub"] as const).map(format=><button key={format} type="button" className={`${button} aria-disabled:opacity-55`} disabled={!validContent||!validRange||!printCreditsReady} aria-disabled={!!pending||undefined} aria-busy={pending===format} onClick={()=>void download(format)}><Download size={16} aria-hidden/>{pending===format?"Building file…":format==="docx"?"Download Word":"Download EPUB"}</button>)}
       </div>
       <p role="status" aria-live="polite" aria-atomic="true" className="empty:sr-only text-sm text-fg-secondary">
         {pending === "preview" ? "Building a print preview." : previewReady ? `PDF preview ready. ${preview.count} ${preview.count === 1 ? "page" : "pages"}.` : ""}
@@ -274,7 +334,9 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
         <div className="grid gap-3">
           <p>{preview.count} {preview.count === 1 ? "page" : "pages"}</p>
           {preview.warning && <p role="status" className="rounded-xl border border-border-control p-3">{preview.warning}</p>}
+          {preview.warnings.map(text=><StatusNotice key={text} tone="warning">{text}</StatusNotice>)}
           {preview.notices.map(notice=><p key={notice} className="text-fg-secondary">{notice}</p>)}
+          <ExportOutline endpoint={endpoint} settings={preview.settings}/>
           {preview.url && <>
             <a className={`${button} w-fit`} href={preview.url} download={preview.filename ?? (preview.warning ? "drashx-print.pdf" : "drashx-kdp-hardcover.pdf")}><Download size={16} aria-hidden/>{preview.warning ? "Download standard PDF" : "Download KDP hardcover PDF"}</a>
             <iframe src={preview.url} className="hidden h-[62vh] w-full rounded-xl border border-border-control md:block" title={preview.warning ? "Standard PDF preview" : "KDP hardcover print preview"}/>

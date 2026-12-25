@@ -1,0 +1,14 @@
+{
+  "source": "https://ebible.org/Scriptures/deu1912_usfm.zip",
+  "usfmSha256": "92fde98961544215900655cb4ebb48b545b1fd659c8a855f11be3b7224440bb4",
+  "sourceVerses": 31102,
+  "verses": 30835,
+  "leftOut": {
+    "boundary not certain": 156,
+    "editor's mark inside the verse": 3,
+    "not in the Greek base text": 14,
+    "numbered differently": 79,
+    "printed number disagrees": 16,
+    "psalm title printed inside the verse": 63
+  }
+}

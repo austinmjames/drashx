@@ -4,6 +4,7 @@ import { useId, useRef, useState, useTransition, type ReactNode } from "react";
 import { Pencil, RotateCcw, Save, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { accountButtonClass, accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
+import { dialogSurfaceClass } from "@/app/components/dialog-surface";
 import { ProjectIconBuilder } from "@/app/components/project-icon/ProjectIconBuilder";
 import type { ProjectIconConfig, ProjectIconPreviewSurface } from "@/app/components/project-icon/types";
 import { iconConfigFromBadge } from "@/lib/project-icon-compat";
@@ -79,7 +80,7 @@ export function ProjectBadgeSettings({ slug, name, saved, richIconsReady }: { sl
       <span className="absolute bottom-0 end-0 inline-grid size-6 place-items-center rounded-full bg-md-secondary-container text-md-on-secondary-container ring-1 ring-border-subtle"><Pencil aria-hidden="true" className="size-3.5"/></span>
     </button>
     {(result==="saved"||result==="reset")&&<p role="status" className="text-xs text-fg-secondary">{result==="saved"?"Icon saved.":"Automatic icon restored."}</p>}
-    <dialog ref={modal} aria-labelledby={titleId} onCancel={event=>{if(running.current)event.preventDefault();}} className="fixed inset-0 m-auto max-h-[90dvh] w-[min(36rem,calc(100%-2rem))] max-w-none overflow-y-auto overscroll-contain rounded-3xl border border-border-subtle bg-md-surface-container p-0 text-fg-primary shadow-xl backdrop:bg-scrim/45">
+    <dialog ref={modal} aria-labelledby={titleId} onCancel={event=>{if(running.current)event.preventDefault();}} className={dialogSurfaceClass+" fixed inset-0 m-auto max-h-[90dvh] w-[min(36rem,calc(100%-2rem))] max-w-none overflow-y-auto overscroll-contain !bg-md-surface-container p-0"}>
       <header className="flex items-center justify-between gap-2 px-4 pt-3"><h2 id={titleId} className="text-lg font-semibold">Project icon</h2><button type="button" aria-label="Close project icon editor" title="Close" onClick={closeEditor} disabled={pending||activeMode!==null} className="inline-grid size-11 place-items-center rounded-full hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><X className="size-5" aria-hidden="true"/></button></header>
     {richIconsReady?<div className="min-w-0 px-3 pb-4 sm:px-4">
       <ProjectIconBuilder key={editorSession} initialConfig={iconConfigFromBadge(saved??automaticProjectBadge(name))} projectTitle={name} projectSubtitle="" projectMeta="" siteTheme={siteTheme} onSave={saveRich} saving={activeMode!==null} />

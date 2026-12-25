@@ -3,7 +3,7 @@
 import { EditorContent, useEditor, useEditorState, type Editor } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import { EditorState } from "@tiptap/pm/state";
-import { ChevronDown, FilePenLine, Italic, Trash2 } from "lucide-react";
+import { ChevronDown, Pencil, Italic, Trash2 } from "lucide-react";
 import { useId, useLayoutEffect, useRef, useState } from "react";
 import {useActionConfirmation} from "./action-confirmation";
 import {showActionToast} from "./action-toast";
@@ -100,7 +100,7 @@ export function ManuscriptFootnoteControls({ editor, icon, buttonClass, disabled
         <span className="pt-2 font-mono">{`{${note.number}}`}</span>
         <p className="min-w-0 flex-1 whitespace-pre-wrap break-words pt-2 text-sm"><FootnoteText body={note.body}/></p>
         <button type="button" disabled={disabled} aria-label={`Edit footnote ${note.number}`} title="Edit footnote"
-          className={listIcon} onClick={event=>open({key:note.key},note.body,event.currentTarget)}><FilePenLine aria-hidden="true" className="size-4"/></button>
+          className={listIcon} onClick={event=>open({key:note.key},note.body,event.currentTarget)}><Pencil aria-hidden="true" className="size-4"/></button>
         <button type="button" disabled={disabled} aria-label={`Delete footnote ${note.number}`} title="Delete footnote"
           className={listIcon} onClick={()=>{
             const hit = footnoteEntries(editor?.state.doc).find(item=>item.key===note.key);
@@ -112,7 +112,7 @@ export function ManuscriptFootnoteControls({ editor, icon, buttonClass, disabled
       {unlinked.map(row=><div key={row.sort_order} className="flex min-w-0 items-start gap-2 rounded-xl bg-surface-elevated p-2">
         <p className="min-w-0 flex-1 whitespace-pre-wrap break-words pt-2 text-sm"><FootnoteText body={row.body}/></p>
         <button type="button" disabled={disabled} aria-label={`Edit unlinked footnote ${row.sort_order}`} title="Edit unlinked footnote"
-          className={listIcon} onClick={event=>open({unlinked:row.sort_order},row.body,event.currentTarget)}><FilePenLine aria-hidden="true" className="size-4"/></button>
+          className={listIcon} onClick={event=>open({unlinked:row.sort_order},row.body,event.currentTarget)}><Pencil aria-hidden="true" className="size-4"/></button>
         <button type="button" disabled={disabled} aria-label={`Delete unlinked footnote ${row.sort_order}`} title="Delete unlinked footnote"
           className={listIcon} onClick={async event=>{
             const trigger=event.currentTarget;
@@ -151,7 +151,7 @@ export function ManuscriptFootnoteControls({ editor, icon, buttonClass, disabled
               className={`${listIcon} ${draft?.italic ? "bg-md-secondary-container text-md-on-secondary-container" : ""}`}
               onMouseDown={event=>event.preventDefault()}
               disabled={disabled||!footnoteEditor}
-              onClick={()=>footnoteEditor?.chain().focus().toggleItalic().run()}><Italic aria-hidden="true" className="size-4" strokeWidth={1.5}/></button>
+              onClick={()=>footnoteEditor?.chain().focus().toggleItalic().run()}><Italic aria-hidden="true" className="size-4"/></button>
           </div>
           <EditorContent editor={footnoteEditor}/>
           {body.length > footnoteBodyLimit && <p role="alert" className="text-sm text-status-error">This footnote is too long. Shorten the text or formatting.</p>}

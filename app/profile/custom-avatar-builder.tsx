@@ -1,8 +1,9 @@
 "use client";
 
-import { Check, ChevronLeft, ChevronRight, Shuffle, Ellipsis, Undo2, Redo2, RotateCcw, X } from "lucide-react";
+import { Check, Contrast, ChevronLeft, ChevronRight, Shuffle, Ellipsis, Undo2, Redo2, RotateCcw, X } from "lucide-react";
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode, type RefObject } from "react";
 import { useCarouselEdges } from "@/app/components/use-carousel-edges";
+import { dialogSurfaceClass } from "@/app/components/dialog-surface";
 import { useActionConfirmation } from "@/app/components/action-confirmation";
 import { GeminiAvatarArt, GeminiAvatarOptionArt } from "@/app/components/gemini-avatar-art";
 import { customAvatarOptions,slottedAvatarOptions,studioAvatarOptions,studioAvatar,redesignedAvatar,redesignAvatarOptions,activeAvatarOptions,hasAvatarSlots,hasAvatarStudio,freckleAmounts,freckleIntensities,freckleAmount,freckleIntensity,withFreckleAmount,withFreckleIntensity,slottedAvatar,avatarNeckwearAllowed,customAvatarLabel,blankCustomAvatar,blankExpandedAvatar,expandedAvatar,legacyAvatarOptions,avatarOptionValue,avatarOptionAllowed,sanitizeCustomAvatar,lipFullness,withAvatarLipFullness,hasAvatarDetails,randomCustomAvatar,type CustomAvatarRecipe,type CustomAvatarKey } from "@/lib/custom-avatar";
@@ -34,7 +35,7 @@ function ColorChip({recipe:r,field}:{recipe:CustomAvatarRecipe;field:CustomAvata
  return <span aria-hidden="true" data-avatar-background={r.background} data-avatar-foreground="navy" data-skin={r.skin}
   data-hair-color={r.hairColor} data-facial-color={r.facialHairColor} data-eye-color={r.eyeColor}
   data-lipstick-color={hasAvatarDetails(r)?r.lipstickColor:undefined} data-shirt-color={r.shirtColor} data-shirt-secondary-color={hasAvatarStudio(r)?r.shirtSecondaryColor:undefined} data-headwear-color={r.headwearColor} data-jewelry-color={r.jewelryColor}
-  className="dx-profile-avatar dx-custom-avatar inline-flex size-8 items-center justify-center rounded-full border border-border-control"
+  className="dx-profile-avatar dx-custom-avatar inline-flex size-8 items-center justify-center rounded-full border border-fg-secondary"
   style={{background:field==="hairColor"&&r.hairColor.startsWith("black-")?"linear-gradient(135deg,var(--portrait-hair) 0 50%,var(--portrait-hair-accent) 50% 100%)":`var(${token})`}}/>;
 }
 /** Reveal the selected item without scrolling the studio's vertical pane. */
@@ -54,12 +55,14 @@ function AvatarOptionRow({id,label,children,description,selectedLabel}:{id:strin
  const {trackRef:row,previousRef,nextRef,edges,measure,move}=useCarouselEdges(children);
  useEffect(()=>{revealInTrack(row.current,row.current?.querySelector<HTMLElement>('[aria-pressed="true"]'));measure();},[selectedLabel,row,measure]);
  return <div data-avatar-option-row={label} className="grid min-w-0 gap-1">
-  <div className="min-w-0"><h3 id={id+"-label"} className="text-xs font-semibold uppercase tracking-wide text-fg-secondary">{label}</h3>{selectedLabel&&<p className="truncate text-xs font-medium text-fg-primary">{selectedLabel}</p>}</div>
+  <div className="flex min-w-0 items-baseline gap-2">
+   <h3 id={id+"-label"} className="shrink-0 text-sm font-medium">{label}</h3>{selectedLabel&&<p className="min-w-0 truncate text-sm text-fg-secondary">{selectedLabel}</p>}
+  </div>
   {description}
-  <div className="grid min-w-0 grid-cols-[2.75rem_minmax(0,1fr)_2.75rem] items-center">
-   <div className="grid place-items-center">{edges.previous&&<CarouselArrow previous label={label+" options"} buttonRef={previousRef} onClick={()=>move(false)} id={id}/>}</div>
-   <div ref={row} id={id} role="group" aria-labelledby={id+"-label"} onScroll={measure} className="dx-scroll flex min-w-0 snap-x snap-proximity gap-2 overflow-x-auto pb-1">{children}</div>
-   <div className="grid place-items-center">{edges.next&&<CarouselArrow previous={false} label={label+" options"} buttonRef={nextRef} onClick={()=>move(true)} id={id}/>}</div>
+  <div className="flex min-w-0 items-center">
+   {edges.previous&&<CarouselArrow previous label={label+" options"} buttonRef={previousRef} onClick={()=>move(false)} id={id}/>}
+   <div ref={row} id={id} role="group" aria-labelledby={id+"-label"} onScroll={measure} className="dx-scroll flex min-w-0 flex-1 snap-x snap-proximity gap-2 overflow-x-auto pb-1">{children}</div>
+   {edges.next&&<CarouselArrow previous={false} label={label+" options"} buttonRef={nextRef} onClick={()=>move(true)} id={id}/>}
   </div>
  </div>;
 }
@@ -117,41 +120,40 @@ export function CustomAvatarBuilder({initial,onApply,onDismiss,saving=false,erro
   if(next<0)return;event.preventDefault();setCategory(categories[next].key);tabs.current[next]?.focus({preventScroll:true});
  }
  const tabButtons=categories.map(({key,label},index)=><button key={key} ref={el=>{tabs.current[index]=el;}} type="button" role="tab" id={`${id}-${key}-tab`} aria-controls={`${id}-${key}-panel`} aria-selected={selected===index} tabIndex={selected===index?0:-1}
-   onClick={()=>setCategory(key)} onKeyDown={e=>keyNav(e,index)} className="flex min-h-11 shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-md-surface-container px-3.5 text-sm font-semibold text-fg-secondary aria-selected:bg-md-primary aria-selected:text-md-on-primary focus-visible:outline-2 focus-visible:outline-focus-ring">{label}</button>);
+   onClick={()=>setCategory(key)} onKeyDown={e=>keyNav(e,index)} className="flex min-h-11 shrink-0 items-center justify-center whitespace-nowrap rounded-full px-3.5 text-sm font-medium text-fg-secondary hover:bg-md-surface-high aria-selected:bg-md-secondary-container aria-selected:text-md-on-secondary-container focus-visible:outline-2 focus-visible:outline-focus-ring">{label}</button>);
  const {trackRef:tabTrack,previousRef:previousTab,nextRef:nextTab,edges:tabEdges,measure:measureTabs,move:moveTabs}=useCarouselEdges(tabButtons);
  useEffect(()=>{panel.current?.scrollTo({top:0});revealInTrack(tabTrack.current,tabs.current[selected]);measureTabs();},[selected,tabTrack,measureTabs]);
  return <dialog ref={dialog} aria-labelledby={`${id}-title`} aria-describedby={`${id}-description`}
-   className="fixed inset-0 m-auto h-[calc(100dvh-1rem)] max-h-[calc(100dvh-1rem)] w-[calc(100%-1rem)] max-w-[54rem] overflow-hidden rounded-3xl bg-md-dialog p-0 text-fg-primary shadow-xl backdrop:bg-scrim/45 md:h-[min(50rem,calc(100dvh-2rem))]"
+   className={dialogSurfaceClass+" fixed inset-0 m-auto h-[calc(100dvh-1rem)] max-h-[calc(100dvh-1rem)] w-[calc(100%-1rem)] max-w-[54rem] overflow-hidden p-0 md:h-[min(50rem,calc(100dvh-2rem))]"}
    onCancel={event=>{event.preventDefault();event.stopPropagation();if(more.current?.open){more.current.open=false;more.current.querySelector("summary")?.focus();return;}void dismiss();}} onClick={event=>{if(more.current?.open&&!more.current.contains(event.target as Node))more.current.open=false;if(event.target===event.currentTarget){const r=event.currentTarget.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)void dismiss();}}}>
   <div className="flex h-full min-h-0 min-w-0 flex-col [@media(max-height:360px)]:overflow-y-auto">
    <header className="flex shrink-0 items-center justify-between gap-2 px-3 py-1 sm:px-4">
-    <div className="min-w-0"><h2 ref={title} tabIndex={-1} id={`${id}-title`} className="text-base font-semibold outline-none">Custom avatar builder</h2><p id={`${id}-description`} className="text-xs text-fg-secondary">Your avatar is public. Choose how you want it to look.</p></div>
+    <div className="min-w-0"><h2 ref={title} tabIndex={-1} id={`${id}-title`} className="text-lg font-semibold outline-none">Custom avatar builder</h2><p id={`${id}-description`} className="text-xs text-fg-secondary">Everyone can see your avatar.</p></div>
     <button type="button" disabled={saving} aria-label="Cancel" title="Close custom avatar builder" onClick={event=>void dismiss(event.currentTarget)} className="grid size-11 shrink-0 place-items-center rounded-full hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><X aria-hidden="true" className="size-5"/></button>
    </header>
-   <section data-avatar-sticky-preview className="relative mx-2 grid shrink-0 place-items-center rounded-2xl border border-border-subtle bg-md-surface-container sm:mx-3" data-preview-ring={ring}
+   <section data-avatar-sticky-preview className="relative mx-2 grid shrink-0 place-items-center rounded-2xl bg-md-surface-container sm:mx-3" data-preview-ring={ring}
      style={ring==="light"?{background:"linear-gradient(150deg,#f3f6fb,#eaf0fa)"}:ring==="sepia"?{background:"linear-gradient(150deg,#faf3e6,#f1e4cd)"}:ring==="dark"?{background:"linear-gradient(150deg,#25354a,#101b2c)"}:undefined}>
     <div data-avatar-preview-stage aria-label="Live avatar preview" role="img" className="relative grid h-[var(--avatar-stage-height)] w-full place-items-center pt-14 pb-2 [--avatar-stage-height:clamp(12.5rem,42dvh,19rem)] md:[--avatar-stage-height:clamp(16rem,43dvh,23rem)] [@media(max-height:420px)]:[--avatar-stage-height:7.5rem] [@media(max-height:420px)]:pt-12 [@media(max-height:420px)]:pb-1">
-      <div className="rounded-full border-4 border-surface bg-surface p-1 shadow-[0_0_0_3px_var(--border-subtle),0_10px_28px_rgba(15,23,42,0.12)]"><GeminiAvatarArt recipe={recipe} className="size-[min(18rem,calc(var(--avatar-stage-height)-5rem))] [@media(max-height:420px)]:size-[calc(var(--avatar-stage-height)-4.25rem)]"/></div>
+      <div className="rounded-full border-4 border-surface"><GeminiAvatarArt recipe={recipe} className="size-[min(18rem,calc(var(--avatar-stage-height)-5rem))] [@media(max-height:420px)]:size-[calc(var(--avatar-stage-height)-4.25rem)]"/></div>
     </div>
     <div className="absolute start-2 top-2 z-20 flex items-center gap-1">
-     <button type="button" disabled={saving||timeline.index===0} aria-label="Undo" title="Undo" onClick={undo} className="grid size-11 place-items-center rounded-full border border-border-subtle bg-surface text-fg-primary shadow-sm hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring disabled:opacity-40"><Undo2 className="size-4" aria-hidden="true"/></button>
-     <button type="button" disabled={saving||timeline.index===timeline.history.length-1} aria-label="Redo" title="Redo" onClick={redo} className="grid size-11 place-items-center rounded-full border border-border-subtle bg-surface text-fg-primary shadow-sm hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring disabled:opacity-40"><Redo2 className="size-4" aria-hidden="true"/></button>
-     <button type="button" disabled={saving} aria-label="Randomize" title="Randomize" onClick={()=>setRecipe(previous=>randomCustomAvatar(previous))} className="grid size-11 place-items-center rounded-full border border-border-subtle bg-surface text-md-primary shadow-sm hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><Shuffle className="size-4" aria-hidden="true"/></button>
+     <button type="button" disabled={saving||timeline.index===0} aria-label="Undo" title="Undo" onClick={undo} className="grid size-11 place-items-center rounded-full bg-surface text-fg-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring disabled:opacity-40"><Undo2 className="size-4" aria-hidden="true"/></button>
+     <button type="button" disabled={saving||timeline.index===timeline.history.length-1} aria-label="Redo" title="Redo" onClick={redo} className="grid size-11 place-items-center rounded-full bg-surface text-fg-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring disabled:opacity-40"><Redo2 className="size-4" aria-hidden="true"/></button>
+     <button type="button" disabled={saving} aria-label="Randomize" title="Randomize" onClick={()=>setRecipe(previous=>randomCustomAvatar(previous))} className="grid size-11 place-items-center rounded-full bg-surface text-fg-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><Shuffle className="size-4" aria-hidden="true"/></button>
     </div>
     <div className="absolute end-2 top-2 z-20 flex items-center gap-1">
-     <button type="button" aria-label={"Switch preview backdrop (current: "+ring+")"} title={"Backdrop: "+ring} onClick={cycleRing} className="hidden size-11 place-items-center rounded-full border border-border-subtle bg-surface shadow-sm focus-visible:outline-2 focus-visible:outline-focus-ring [@media(min-width:375px)]:grid"><span className="size-4 rounded-full border border-border-control" style={{background:ring==="dark"?"#1e293b":ring==="sepia"?"#efe3ce":ring==="light"?"#fff":"var(--surface)"}}/></button>
-     <button type="button" disabled={saving} aria-busy={saving} aria-label={registration?"Use avatar":"Apply & save avatar"} onClick={apply} className="inline-flex min-h-11 items-center rounded-full bg-md-primary px-3 text-xs font-semibold text-md-on-primary shadow-sm hover:bg-md-primary-hover focus-visible:outline-2 focus-visible:outline-focus-ring disabled:opacity-60">{saving?"Saving…":registration?"Use":"Save"}</button>
+     <button type="button" disabled={saving} aria-busy={saving} aria-label={registration?"Use avatar":"Apply & save avatar"} onClick={apply} className="inline-flex min-h-11 items-center rounded-full bg-md-primary px-4 text-sm font-medium text-md-on-primary hover:bg-md-primary-hover focus-visible:outline-2 focus-visible:outline-focus-ring disabled:opacity-60">{saving?"Saving…":registration?"Use":"Save"}</button>
      <details ref={more} className="relative">
-      <summary aria-label="More options" className="grid size-11 cursor-pointer list-none place-items-center rounded-full border border-border-subtle bg-surface text-fg-primary shadow-sm hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring [&::-webkit-details-marker]:hidden"><Ellipsis className="size-5" aria-hidden="true"/></summary>
+      <summary aria-label="More options" className="grid size-11 cursor-pointer list-none place-items-center rounded-full bg-surface text-fg-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring [&::-webkit-details-marker]:hidden"><Ellipsis className="size-5" aria-hidden="true"/></summary>
       <div className="absolute end-0 top-12 z-40 grid w-48 rounded-2xl border border-border-subtle bg-md-dialog p-1 text-sm shadow-xl">
-       <button type="button" disabled={saving} aria-label="Reset" onClick={reset} className="flex min-h-11 items-center gap-2 rounded-lg px-3 text-start hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><RotateCcw className="size-4" aria-hidden="true"/>Default (Blank)</button>
-       <button type="button" onClick={cycleRing} className="flex min-h-11 items-center gap-2 rounded-lg px-3 text-start hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring">Backdrop: {ring}</button>
+       <button type="button" disabled={saving} aria-label="Reset" onClick={reset} className="flex min-h-11 items-center gap-2 rounded-lg px-3 text-start hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><RotateCcw className="size-4" aria-hidden="true"/>Start over</button>
+       <button type="button" onClick={cycleRing} className="flex min-h-11 items-center gap-2 rounded-lg px-3 text-start hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><Contrast className="size-4" aria-hidden="true"/>Background: {ring==="site"?"theme":ring}</button>
       </div>
      </details>
     </div>
     {error&&<p role="alert" className="absolute bottom-1 start-2 end-2 rounded bg-md-dialog p-1 text-xs text-status-error">{error}</p>}
    </section>
-   <div className="mx-2 mt-2 grid min-w-0 shrink-0 grid-cols-[2.75rem_minmax(0,1fr)_2.75rem] items-center rounded-2xl border border-border-subtle bg-surface sm:mx-3">
+   <div className="mx-2 mt-2 grid min-w-0 shrink-0 grid-cols-[2.75rem_minmax(0,1fr)_2.75rem] items-center sm:mx-3">
     <div className="grid place-items-center">{tabEdges.previous&&<CarouselArrow previous label="avatar categories" buttonRef={previousTab} onClick={()=>moveTabs(false)} id={`${id}-categories`}/>}</div>
     <div ref={tabTrack} id={`${id}-categories`} role="tablist" aria-label="Avatar categories" onScroll={measureTabs} className="dx-scroll flex min-w-0 gap-1.5 overflow-x-auto py-1 [justify-content:safe_center]">{tabButtons}</div>
     <div className="grid place-items-center">{tabEdges.next&&<CarouselArrow previous={false} label="avatar categories" buttonRef={nextTab} onClick={()=>moveTabs(true)} id={`${id}-categories`}/>}</div>

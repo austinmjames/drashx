@@ -1,3 +1,4 @@
+import { pageTitleClass } from "@/app/components/page-header";
 import type { Metadata } from "next";
 import { LogIn } from "lucide-react";
 import Link from "next/link";
@@ -28,7 +29,7 @@ export default async function RegisterPage({
 
   return (
     <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-6 px-4 py-8 sm:px-6 sm:py-16">
-      <h1 className="font-display text-[28px] leading-[1.25] font-semibold">Register</h1>
+      <h1 className={pageTitleClass}>Register</h1>
       {!configured ? <NotConfigured /> : null}
       <SocialAuthOptions providers={documents&&identityReady?providers:[]} source="register" next={next} referralEnabled={referrals?.data===true&&!referrals.error} initialReferral={referrals?.data===true&&!referrals.error&&!!referralCode(params.referral)} error={params.social}/>
       {documents&&identityReady ? <RegistrationForm next={next} configured={configured} revision={legalAgreementRevision(documents)} initial={signupResultFromQuery(params.error)} referralEnabled={referrals?.data===true&&!referrals.error} initialReferral={referralCode(params.referral)} avatarEnabled={signupAvatar?.data===true&&!signupAvatar.error} avatarRedesign={signupAvatarRedesign?.data===true&&!signupAvatarRedesign.error}/>

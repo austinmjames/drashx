@@ -3,7 +3,7 @@ import { cache } from "react";
 import { connection } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { supabaseEnv } from "@/lib/supabase/env";
-import { decodePublishedWork,decodeWorkSummaries,isPublicWorkId } from "./public-work-publication";
+import { decodePublishedWork,decodeWorkPreviews,decodeWorkSummaries,isPublicWorkId } from "./public-work-publication";
 import {decodePublishedProject} from "./public-project-publication";
 async function rpc(name:string,args:Record<string,unknown>={},maxWaitMs?:number){
  await connection();
@@ -15,6 +15,7 @@ async function rpc(name:string,args:Record<string,unknown>={},maxWaitMs?:number)
 export const readPublishedProjectIdentity=cache(async(id:string)=>isPublicWorkId(id)?decodePublishedProject(await rpc("read_published_project",{p_public_id:id},1800)):null);
 export const readPublishedWork=cache(async(id:string)=>isPublicWorkId(id)?decodePublishedWork(await rpc("read_published_work",{p_public_id:id})):null);
 export const listPublicProjectWorks=cache(async(id:string)=>isPublicWorkId(id)?decodeWorkSummaries(await rpc("list_public_project_works",{p_public_id:id})):[]);
+export const listProjectPreviews=cache(async(id:string)=>isPublicWorkId(id)?decodeWorkPreviews(await rpc("list_project_previews",{p_public_id:id},1800)):[]);
 export const listPublicChapterWorks=cache(async(book:string,chapter:number)=>decodeWorkSummaries(await rpc("list_public_chapter_works",{p_book:book,p_chapter:chapter},1800)));
 export async function publicWorkSitemapCount(){const count=await rpc("public_work_sitemap_count");return Number.isSafeInteger(count)&&Number(count)>=0?Number(count):0;}
 export async function publicWorkSitemap(page:number){
