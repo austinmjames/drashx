@@ -239,7 +239,7 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
               return <div key={key} className="min-w-0">
                 <div className="flex min-w-0 items-center gap-1">
                   <label className="flex min-h-11 min-w-0 items-center gap-2 text-sm">
-                    <input className="size-5 shrink-0 accent-md-primary" type="checkbox" checked={values[key]} onChange={e=>set(key,e.target.checked)}/>{label}
+                    <input className="size-5 shrink-0" type="checkbox" checked={values[key]} onChange={e=>set(key,e.target.checked)}/>{label}
                   </label>
                   {help && <HelpPopover label={`About ${label.toLowerCase()}`}>{help}</HelpPopover>}
                 </div>
@@ -249,7 +249,7 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
           {(researchPicker.length>0||!!values.researchArtifacts?.length)&&<fieldset className="grid min-w-0 gap-1 rounded-2xl bg-md-surface-container p-3">
             <legend className="px-2 text-sm font-medium">Research appendices</legend>
             <p className="text-xs text-fg-secondary">Select project maps and timelines to include as printable appendix pages. Nothing is selected automatically.</p>
-            {researchPicker.map(item=><label key={item.key} className="flex min-h-11 items-center gap-2 text-sm"><input className="size-5 shrink-0 accent-md-primary" type="checkbox" checked={values.researchArtifacts?.includes(item.key)??false} onChange={event=>set("researchArtifacts",event.target.checked?[...new Set([...(values.researchArtifacts??[]),item.key])]:values.researchArtifacts?.filter(key=>key!==item.key)??[])}/><span className="min-w-0 wrap-anywhere"><bdi>{item.title}</bdi> <span className="text-xs text-fg-secondary">{item.kind==="map"?"Map":"Timeline"}</span></span></label>)}
+            {researchPicker.map(item=><label key={item.key} className="flex min-h-11 items-center gap-2 text-sm"><input className="size-5 shrink-0" type="checkbox" checked={values.researchArtifacts?.includes(item.key)??false} onChange={event=>set("researchArtifacts",event.target.checked?[...new Set([...(values.researchArtifacts??[]),item.key])]:values.researchArtifacts?.filter(key=>key!==item.key)??[])}/><span className="min-w-0 wrap-anywhere"><bdi>{item.title}</bdi> <span className="text-xs text-fg-secondary">{item.kind==="map"?"Map":"Timeline"}</span></span></label>)}
             {values.researchArtifacts?.some(key=>!researchPicker.some(item=>item.key===key))&&<button type="button" className={button} onClick={()=>set("researchArtifacts",(values.researchArtifacts??[]).filter(key=>researchPicker.some(item=>item.key===key)))}>Remove unavailable selections</button>}
           </fieldset>}
           <div className={fields}>
@@ -278,7 +278,7 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
           <div className={fields}>
             {([["contentsPage","Contents page"],["referenceIndex","Scripture index"]] as const).map(([key,label])=>
               <label key={key} className="flex min-h-11 min-w-0 items-center gap-2 text-sm">
-                <input className="size-5 shrink-0 accent-md-primary" type="checkbox" checked={values[key]??false} onChange={e=>set(key,e.target.checked||undefined)}/>{label}
+                <input className="size-5 shrink-0" type="checkbox" checked={values[key]??false} onChange={e=>set(key,e.target.checked||undefined)}/>{label}
               </label>)}
           </div>
           <p className="text-xs text-fg-secondary">Indexes cover your commentary, articles and footnotes, not the Scripture text.</p>

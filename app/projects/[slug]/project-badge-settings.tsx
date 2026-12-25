@@ -21,7 +21,7 @@ function Choices<T extends string>({ name,label,choices,value,onChange,icon }: {
     <div className="dx-scroll flex min-w-0 snap-x gap-1 overflow-x-auto overscroll-x-contain pb-2">
       {choices.map(choice=><label key={choice} className="relative w-20 shrink-0 snap-start cursor-pointer">
         <input type="radio" name={name} value={choice} checked={value===choice} onChange={()=>onChange(choice)} onFocus={event=>event.currentTarget.parentElement?.scrollIntoView({block:"nearest",inline:"nearest"})} className="peer sr-only"/>
-        <span className="flex min-h-14 min-w-0 flex-col items-center justify-center gap-1 rounded-xl border border-border-subtle px-1 py-1 text-[11px] text-fg-secondary peer-checked:border-md-primary peer-checked:bg-md-secondary-container peer-checked:text-fg-primary peer-focus-visible:outline-2 peer-focus-visible:outline-focus-ring peer-disabled:opacity-50">
+        <span className="flex min-h-14 min-w-0 flex-col items-center justify-center gap-1 rounded-xl border border-border-subtle px-1 py-1 text-[11px] text-fg-secondary peer-checked:border-fg-primary peer-checked:bg-md-secondary-container peer-checked:text-fg-primary peer-focus-visible:outline-2 peer-focus-visible:outline-focus-ring peer-disabled:opacity-50">
           {icon(choice)}<span className="max-w-full text-center leading-tight">{badgeOptionLabel(choice)}</span>
         </span>
       </label>)}

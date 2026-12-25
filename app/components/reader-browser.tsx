@@ -8,7 +8,7 @@ import { expansionReligionForCollection } from "@/lib/browse-expansion-religions
 import { categoryChain } from "@/lib/library";
 import { browserView, type BrowserLevel, type ChapterIndex } from "@/lib/reader-navigation";
 
-export const browserChoice = "min-h-11 rounded-xl text-sm hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring aria-[current=location]:bg-md-primary-container aria-[current=location]:text-md-on-primary-container";
+export const browserChoice = "min-h-11 rounded-xl text-sm hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring aria-[current=location]:bg-md-secondary-container aria-[current=location]:text-md-on-secondary-container";
 
 export type BrowsePosition = { level: BrowserLevel; returnTo?: string };
 

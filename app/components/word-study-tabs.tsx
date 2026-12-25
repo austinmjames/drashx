@@ -13,7 +13,7 @@ import type { WordReferencePage } from "@/lib/word-references";
 type Tab = "info" | "references";
 const tabs: Tab[] = ["info", "references"];
 const compactControl = "inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 px-2.5 text-xs font-medium text-fg-secondary hover:bg-md-surface-high hover:text-fg-primary focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-focus-ring";
-const primaryTabClass = `${compactControl} rounded-t-lg border-b-2 border-transparent aria-selected:border-md-primary aria-selected:text-md-primary`;
+const primaryTabClass = `${compactControl} rounded-t-lg border-b-2 border-transparent aria-selected:border-fg-primary aria-selected:text-fg-primary`;
 const languageButtonClass = `${compactControl} rounded-lg aria-pressed:bg-md-secondary-container aria-pressed:text-md-on-secondary-container`;
 const tabLabels = { info: { label: "Info", Icon: Info }, references: { label: "References", Icon: ListTree } };
 const languages = [

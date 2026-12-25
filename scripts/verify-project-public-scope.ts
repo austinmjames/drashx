@@ -22,5 +22,5 @@ assert.equal(computeScopeSnapshot(catalog,['missing'],true,true,false),null);
 assert.equal(decodeScopeSnapshot({...summary,names:false}),null);
 assert.equal(decodeScopeSnapshot({...summary,total:{covered:12,total:11}}),null);
 const tiny=renderToStaticMarkup(createElement(PublishedProjectScope,{summary:{scope:true,completion:true,names:false,total:{covered:1,total:1150},items:[{title:'Luke',covered:1,total:1150,translation:null}]}}));
-assert(tiny.includes('&lt;0.1% complete'));assert(tiny.includes('1 / 1,150 verses'));assert(!tiny.includes('>0% complete'));assert(tiny.includes('aria-expanded="false"')&&tiny.includes('Show project scope breakdown')&&tiny.includes('hidden=""'));
+assert(tiny.includes('&lt;0.1% complete'));assert(tiny.includes('1 / 1,150 verses'));assert(!tiny.includes('>0% complete'));assert(tiny.includes('aria-expanded="false"')&&tiny.includes('Expand project scope breakdown')&&tiny.includes('hidden=""'));
 console.log('Public scope canonical selection, reviewed projection, weighted distinct denominator and visibility passed.');

@@ -11,6 +11,8 @@ This lists what is in the code. [COMPONENT-CROSSWALK.md](COMPONENT-CROSSWALK.md)
 | Buttons | `actionButtonClass`, `AddAction` | `app/components/action-button.tsx` |
 | Form fields | `Field`, `inputClass`, `fieldClass` | `app/components/form-field.tsx` |
 | On/off switch | `Switch`, `SwitchTrack` | `app/components/switch.tsx` |
+| One of 2–4 options | `Segmented` | `app/components/segmented.tsx` |
+| Expand or collapse a rail, pane or section | `ExpandCollapse` | `app/components/expand-collapse.tsx` |
 | Menus and selects | `SelectMenu`, `FormSelectMenu` | `app/components/select-menu.tsx` |
 | Dialog or bottom sheet | `ModalDialog` | `app/components/modal-dialog.tsx` |
 | Confirm an action | `useActionConfirmation` | `app/components/action-confirmation.tsx` |
@@ -58,7 +60,7 @@ Check for dynamic use before deleting.
 | --- | --- | --- | --- |
 | `account-fields.tsx` | `accountControlClass`, `accountButtonClass`, `accountSecondaryButtonClass`, `authenticationButtonClass`, `ProfileInitials` | 84 | every page |
 | `account-prefs-sync.tsx` | `AccountPrefsSync` | 1 | every page |
-| `action-button.tsx` | `actionButtonClass`, `AddAction`, `AddActionLink` | 73 | every page |
+| `action-button.tsx` | `actionButtonClass`, `AddAction`, `AddActionLink` | 72 | every page |
 | `action-confirmation.tsx` | `useActionConfirmation` | 26 | every page |
 | `action-toast.tsx` | `captureToastReturnFocus`, `findDialogFocusFallback`, `resolveToastDurationMs`, `getActionToastSnapshot`, `getActionToastHoldState`, `dismissActionToast`, `dismissActionToastFromEscape`, `pauseActionToastTimer`, `resumeActionToastTimer`, `setActionToastHovered`, `setActionToastFocused`, `triggerActionToastAction`, `showActionToast`, `ActionToastViewport`, `RedirectSuccessToast`, `RedirectErrorToast` | 44 | every page |
 | `analytics-preferences.tsx` | `AnalyticsConsent`, `AnalyticsPreferences` | 3 | every page |
@@ -72,6 +74,7 @@ Check for dynamic use before deleting.
 | `dialog-surface.ts` | `dialogSurfaceClass`, `sheetSurfaceClass`, `anchoredSurfaceClass` | 16 | every page |
 | `dx-monogram.tsx` | `DX_PATH`, `DxMonogram` | 6 | every page |
 | `edition-texts.ts` | `retryEditionTexts`, `useEditionTexts` | 2 | every page |
+| `expand-collapse.tsx` | `ExpandCollapse` | 4 | every page |
 | `footnote-text.tsx` | `FootnoteText` | 6 | `/projects/[slug]/articles`, `/projects/[slug]/articles/import`, `/projects/[slug]/commentary/[book]/[chapter]` and 6 more |
 | `form-field.tsx` | `inputClass`, `fieldClass`, `Field` | 17 | `/messages/[id]`, `/messages/new`, `/projects/[slug]/articles/import` and 11 more |
 | `gemini-avatar-art.tsx` | `geminiAvatarConfig`, `GeminiAvatarArt`, `GeminiAvatarOptionArt` | 2 | every page |
@@ -154,7 +157,6 @@ Check for dynamic use before deleting.
 | `segmented.tsx` | `Segmented` | 1 | every page |
 | `select-menu.tsx` | `SelectMenu`, `FormSelectMenu` | 32 | every page |
 | `semantic-icons.ts` | `semanticIcons`, `projectDestinationIcons` | 10 | every page |
-| `sidebar-edge-toggle.tsx` | `SidebarEdgeToggle` | 2 | every page |
 | `site-footer.tsx` | `SiteFooter` | 1 | every page |
 | `site-header-frame.tsx` | `SiteHeaderFrame` | 1 | every page |
 | `site-header-placeholder.tsx` | `SiteHeaderPlaceholder` | 1 | every page |

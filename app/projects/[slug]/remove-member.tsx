@@ -46,7 +46,7 @@ export function RemoveMember({ name, preview, remove }: { name: string; preview:
       </>}>
       {confirming ? <ul className="mt-2 list-disc ps-5 text-sm font-medium">{chosen.map(item => <li key={item}>{item}</li>)}</ul> : counts === undefined ? <div aria-busy="true" aria-label="Checking their work" className="mt-3 grid gap-2"><Skeleton className="h-11 w-full" /><Skeleton className="h-11 w-full" /></div>
         : options.some(item => item.available) && <fieldset className="mt-3 grid gap-1"><legend className="mb-1 text-sm font-medium">Also remove (optional)</legend>
-          {options.filter(item => item.available).map(item => <label key={item.key} className="flex min-h-11 cursor-pointer items-start gap-3 py-2 text-sm"><input type="checkbox" className="mt-0.5 size-5 shrink-0 accent-md-primary" checked={choice[item.key]} disabled={pending} onChange={() => setChoice(old => ({ ...old, [item.key]: !old[item.key] }))} /><span className="min-w-0"><span className="block font-medium">{item.label}</span>{item.detail && <span className="text-fg-secondary">{item.detail}</span>}</span></label>)}
+          {options.filter(item => item.available).map(item => <label key={item.key} className="flex min-h-11 cursor-pointer items-start gap-3 py-2 text-sm"><input type="checkbox" className="mt-0.5 size-5 shrink-0" checked={choice[item.key]} disabled={pending} onChange={() => setChoice(old => ({ ...old, [item.key]: !old[item.key] }))} /><span className="min-w-0"><span className="block font-medium">{item.label}</span>{item.detail && <span className="text-fg-secondary">{item.detail}</span>}</span></label>)}
         </fieldset>}
       {error && <div className="mt-3"><StatusNotice tone="error">{error}</StatusNotice></div>}
     </ModalDialog>}

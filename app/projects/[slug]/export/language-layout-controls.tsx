@@ -12,7 +12,7 @@ const textChoices = [
   {value:"none",label:"No scripture",description:"No scripture text (commentary only)",icon:Text},
 ] as const;
 const shortLabels:Record<VerseLayout,string>={stacked:"Stacked",parallel:"Side by side","original-left":"Original left","translation-left":"Translation left"};
-const tile="flex min-h-11 min-w-0 cursor-pointer flex-col items-center justify-center gap-1 rounded-lg border border-border-subtle bg-surface px-1.5 py-2 text-center text-xs font-medium text-fg-secondary hover:bg-md-surface-high peer-checked:border-md-primary peer-checked:bg-md-secondary-container peer-checked:text-md-on-secondary-container peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-focus-ring peer-disabled:cursor-not-allowed peer-disabled:opacity-50";
+const tile="flex min-h-11 min-w-0 cursor-pointer flex-col items-center justify-center gap-1 rounded-lg border border-border-subtle bg-surface px-1.5 py-2 text-center text-xs font-medium text-fg-secondary hover:bg-md-surface-high peer-checked:border-fg-primary peer-checked:bg-md-secondary-container peer-checked:text-md-on-secondary-container peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-focus-ring peer-disabled:cursor-not-allowed peer-disabled:opacity-50";
 
 function PlacementIcon({value}:{value:VerseLayout}){
   const facing=value==="original-left"||value==="translation-left";

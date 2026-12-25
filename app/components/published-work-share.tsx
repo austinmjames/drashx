@@ -59,7 +59,7 @@ export function PublishedWorkShareDialog({url,onClose,shareData,workKind}:{url:s
     <label className="grid gap-1 text-sm">Share text<textarea ref={draftRef} dir="auto" value={text} onChange={e=>setText(e.target.value)} maxLength={2000} rows={5} className={accountControlClass+" min-h-32 resize-y"}/></label>
     <div className="grid gap-2 rounded-2xl bg-md-surface-container p-3">
       <label className="grid gap-1 text-sm">Religion hashtag (optional)<input value={religion} maxLength={40} onChange={e=>applyTags(e.target.value,includeProject)} placeholder="e.g. Judaism" className={accountControlClass}/></label>
-      {data.projectTag&&<label className="flex min-h-11 items-center gap-3 text-sm"><input type="checkbox" checked={includeProject} onChange={e=>applyTags(religion,e.target.checked)} className="size-5 accent-md-primary"/> Include {data.projectTag}</label>}
+      {data.projectTag&&<label className="flex min-h-11 items-center gap-3 text-sm"><input type="checkbox" checked={includeProject} onChange={e=>applyTags(religion,e.target.checked)} className="size-5"/> Include {data.projectTag}</label>}
       <button type="button" className="flex min-h-11 w-fit items-center gap-2 text-sm font-medium text-md-primary" onClick={()=>{setText(composePublicWorkShare(data,{religion,includeProject}));setMessage("Suggested share text restored.");}}><RotateCcw aria-hidden="true" className="size-4"/> Reset suggested text</button>
     </div>
     <label className="grid min-w-0 gap-1 text-sm">Public link<input ref={link} value={data.url} readOnly className={accountControlClass+" min-w-0"} onFocus={e=>e.currentTarget.select()}/></label>

@@ -13,7 +13,7 @@ import type { ReaderProject } from "@/lib/project-passage";
 import { LockKeyhole } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { SidebarEdgeToggle } from "@/app/components/sidebar-edge-toggle";
+import { ExpandCollapse } from "@/app/components/expand-collapse";
 import { MobileWorkspaceNavigation } from "@/app/components/mobile-workspace-navigation";
 import { GuardedWorkspaceLink } from "@/app/components/guarded-workspace-link";
 import { isMarketingPath, projectNavigationGroups } from "@/lib/project-navigation";
@@ -127,7 +127,7 @@ export function ProjectNavigation({ projects, resumeSlug, resumeHref, storageKey
           desktop.current?.focus();
         }}>
         <ProjectContextControl invitationCount={invitationCount} projects={projects} selected={selected} pathname={pathname} resumeSlug={resumeSlug} resumeHref={resumeHref} variant="rail" compact={wideCompact}/>
-        <SidebarEdgeToggle buttonRef={desktop} collapsed={wideCompact} onToggle={()=>{setTooltip(null);setWideCompact(value=>!value);}}/>
+        <ExpandCollapse name="sidebar" side="start" placement="edge" offset controls={`${menusId}-wide`} buttonRef={desktop} expanded={!wideCompact} onToggle={()=>{setTooltip(null);setWideCompact(value=>!value);}}/>
         {renderDesktopLinks()}
         {wideCompact && tooltip && createPortal(
           <span data-project-rail-tooltip aria-hidden="true" className="pointer-events-none fixed z-50 max-w-52 -translate-y-1/2 whitespace-normal rounded-lg bg-inverted px-2 py-1 text-xs font-medium text-fg-inverted shadow-lg"

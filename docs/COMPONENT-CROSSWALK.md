@@ -171,5 +171,5 @@ These are patterns the app already repeats. Do one at a time and change no other
 | SYS-03 | Keyboard-Shortcut Cheatsheet Modal (?) | Partly | `app/help/keyboard-shortcuts/page.tsx` | A page, not a pop-up |
 | SYS-04 | GDPR Data Export & Account Deletion Flow | Partly | `app/help/data-deletion/page.tsx` | By email request |
 | SYS-05 | Privacy Consent Bar & Beta Flag Toggles | Shared | `app/components/analytics-preferences.tsx` |  |
-| NAV-12 | Left Rail Edge Pullout Handle | Shared | `app/components/sidebar-edge-toggle.tsx` |  |
+| NAV-12 | Left Rail Edge Pullout Handle | Shared | `app/components/expand-collapse.tsx` |  |
 | RDR-11 | Right Panel Edge Pullout Handle & Floating Tab | One place | `app/projects/[slug]/commentary/[book]/[chapter]/studio-shell.tsx` |  |

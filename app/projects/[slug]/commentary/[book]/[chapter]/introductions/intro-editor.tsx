@@ -162,7 +162,7 @@ export function IntroEditor({ title, hideTitle = false, document, planLimit=LEGA
       </label>
       <div className="flex items-center gap-2">
         <label className="inline-flex min-h-11 w-fit items-center gap-2 text-sm">
-          <input type="checkbox" name="hideTitle" checked={draftHideTitle} onChange={event=>setDraftHideTitle(event.target.checked)} className="size-5 accent-md-primary" />
+          <input type="checkbox" name="hideTitle" checked={draftHideTitle} onChange={event=>setDraftHideTitle(event.target.checked)} className="size-5" />
           Hide title in PDF
         </label>
         <HelpPopover label="About hiding the article title">

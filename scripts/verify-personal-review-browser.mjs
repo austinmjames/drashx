@@ -2563,10 +2563,10 @@ try{
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
    if(width>=768){
     assert(initial.reader>=initial.pane*0.9,"use available stacked workspace");
-    await page.getByRole("button",{name:/^Hide commentary$/i}).click();
+    await page.getByRole("button",{name:/^Collapse commentary$/i}).click();
     await page.locator('[data-reader-workspace]:not([data-project-panel-open])').waitFor();
     const focused=await measure();assert(focused.reader<=850,"focused reading preserves comfortable measure");
-    await page.getByRole("button",{name:/^Show commentary$/i}).click();
+    await page.getByRole("button",{name:/^Expand commentary$/i}).click();
     await page.locator('[data-reader-workspace][data-project-panel-open]').waitFor();
     assert.deepEqual(await measure(),initial,"reopening restores the same layout");
     await page.getByRole("button",{name:"Reader options",exact:true}).click();

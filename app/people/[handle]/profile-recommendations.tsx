@@ -14,7 +14,7 @@ export function RecommendationList({items,signedIn}:{items:Recommendations;signe
       <h3 className="text-sm font-medium text-fg-secondary">People to follow</h3>
       <ul className="divide-y divide-border-subtle">{items.people.map(person=><li key={person.handle} className="flex min-w-0 flex-wrap items-center justify-between gap-2 py-2">
         <IdentityCardTrigger username={person.handle} fallbackHref={"/people/"+person.handle} className="flex min-h-11 min-w-0 flex-1 items-center gap-2 rounded-lg focus-visible:outline-2 focus-visible:outline-focus-ring">
-          <span className="grid size-9 shrink-0 place-items-center rounded-full bg-md-primary-container text-md-on-primary-container"><UserRound className="size-5" aria-hidden="true"/></span><span className="min-w-0 wrap-anywhere"><span className="block text-sm font-medium" dir="auto">{person.public_name}</span><span className="block text-xs text-fg-secondary">@{person.handle}</span></span>
+          <span className="grid size-9 shrink-0 place-items-center rounded-full bg-md-secondary-container text-md-on-secondary-container"><UserRound className="size-5" aria-hidden="true"/></span><span className="min-w-0 wrap-anywhere"><span className="block text-sm font-medium" dir="auto">{person.public_name}</span><span className="block text-xs text-fg-secondary">@{person.handle}</span></span>
         </IdentityCardTrigger>
         {signedIn?<FollowProfileButton handle={person.handle} initial={{following:false,canFollow:true,mutual:false}} compact/>:<GuestFollowProfileLink handle={person.handle} compact/>}
       </li>)}</ul>

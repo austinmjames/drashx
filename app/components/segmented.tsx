@@ -19,7 +19,7 @@ export function Segmented<T extends string>({ label, value, options, onChange, d
         const chosen = option === value;
         return <button key={option} type="button" aria-pressed={chosen} disabled={disabled} onClick={() => { if (!chosen) onChange(option); }}
           className="group grid min-h-11 min-w-0 rounded-xl p-0.5 text-sm focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus-ring disabled:opacity-50">
-          <span className={`flex min-w-0 items-center justify-center gap-1.5 rounded-[0.625rem] px-1 text-center leading-tight ${chosen ? "bg-fg-primary/15 font-semibold text-fg-primary forced-colors:border-2" : "text-fg-secondary group-hover:text-fg-primary"}`}>
+          <span className={`flex min-w-0 items-center justify-center gap-1.5 rounded-[0.625rem] px-1 text-center leading-tight ${chosen ? "bg-md-secondary-container font-semibold text-md-on-secondary-container forced-colors:border-2" : "text-fg-secondary group-hover:text-fg-primary"}`}>
             {Icon && <Icon aria-hidden="true" className={`size-4 shrink-0 ${options.length > 2 ? "hidden @min-[22rem]:block" : ""}`} />}
             <span>{text}</span>
           </span>

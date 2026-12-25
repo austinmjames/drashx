@@ -48,7 +48,7 @@ export function AlignmentTool({ project, verse, language, initial }: { project: 
       {tokens.map((token, i) => {
         const number = links.findIndex(item => covers(item[side], i)) + 1;
         return number || !initial.canEdit ? <span key={i} className="inline-flex min-h-11 max-w-full items-center gap-1 px-2 wrap-anywhere">{token}{number > 0 && <><span className="sr-only">, link </span><sup dir="ltr" className="font-sans text-xs text-fg-secondary">{number}</sup></>}</span> :
-          <button key={i} type="button" aria-pressed={picked[side].has(i)} disabled={pending} onClick={() => toggle(side, i)} className="min-h-11 min-w-11 max-w-full rounded-lg border border-border-control bg-surface px-2 wrap-anywhere hover:bg-md-surface-high aria-pressed:border-md-primary aria-pressed:bg-md-primary-container aria-pressed:text-md-on-primary-container focus-visible:outline-2 focus-visible:outline-focus-ring">{token}</button>;
+          <button key={i} type="button" aria-pressed={picked[side].has(i)} disabled={pending} onClick={() => toggle(side, i)} className="min-h-11 min-w-11 max-w-full rounded-lg border border-border-control bg-surface px-2 wrap-anywhere hover:bg-md-surface-high aria-pressed:border-fg-primary aria-pressed:bg-md-secondary-container aria-pressed:text-md-on-secondary-container focus-visible:outline-2 focus-visible:outline-focus-ring">{token}</button>;
       })}
     </div>
   </div>;

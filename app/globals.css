@@ -41,8 +41,8 @@
   --md-sys-color-on-primary: #ffffff;
   --md-sys-color-primary-container: #e8f0fe;
   --md-sys-color-on-primary-container: #17345d;
-  --md-sys-color-secondary-container: #e8f0fe;
-  --md-sys-color-on-secondary-container: #185abc;
+  --md-sys-color-secondary-container: #dcdfe4;
+  --md-sys-color-on-secondary-container: #1f2937;
   --md-sys-color-surface-container: #f1f3f4;
   --md-sys-color-surface-high: #e8ecf2;
   --md-sys-color-dialog-surface: #ffffff;
@@ -81,8 +81,8 @@
   --md-sys-color-on-primary: #102d57;
   --md-sys-color-primary-container: #21467d;
   --md-sys-color-on-primary-container: #dce9ff;
-  --md-sys-color-secondary-container: #37445b;
-  --md-sys-color-on-secondary-container: #dbe7ff;
+  --md-sys-color-secondary-container: #32373f;
+  --md-sys-color-on-secondary-container: #e8eaed;
   --md-sys-color-surface-container: #222a36;
   --md-sys-color-surface-high: #2d3542;
   --md-sys-color-dialog-surface: #1a1f28;
@@ -124,7 +124,7 @@
   --md-sys-color-on-primary: #ffffff;
   --md-sys-color-primary-container: #dce9ff;
   --md-sys-color-on-primary-container: #001a40;
-  --md-sys-color-secondary-container: #efe6d5;
+  --md-sys-color-secondary-container: #ddd2bf;
   --md-sys-color-on-secondary-container: #2d241b;
   --md-sys-color-surface-container: #f0e8db;
   --md-sys-color-surface-high: #efe6d5;
@@ -177,6 +177,9 @@ body {
   color: var(--text-primary);
   font-family: var(--font-roboto), system-ui, sans-serif;
 }
+
+/* Checkboxes, radio buttons and sliders are neutral; blue is for the main action, links and focus (#332). */
+:where(input[type="checkbox"], input[type="radio"], input[type="range"]) { accent-color: var(--text-primary); }
 
 
 /* Native single-choice selects retain the platform picker and keyboard

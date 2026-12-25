@@ -78,7 +78,7 @@ function AvatarOptionTile({field,value,choice,active,saving,onSelect}:{field:Cus
  const textual=field==="presentation"||field==="badge"||field==="lipstick";
  const eyeTile=field==="eyes"||field==="eyeSpacing";
  return <button type="button" title={text} aria-label={text} aria-pressed={active} disabled={saving} onClick={onSelect}
-  className={`relative grid h-[5.25rem] ${eyeTile?"w-[8rem]":"w-[5rem]"} shrink-0 snap-start last:snap-end place-items-center rounded-2xl border border-border-subtle bg-surface p-1.5 text-center text-xs font-medium leading-tight text-fg-secondary aria-pressed:border-md-primary aria-pressed:bg-md-secondary-container aria-pressed:text-fg-primary focus-visible:-outline-offset-2 focus-visible:outline-2 focus-visible:outline-focus-ring`}>
+  className={`relative grid h-[5.25rem] ${eyeTile?"w-[8rem]":"w-[5rem]"} shrink-0 snap-start last:snap-end place-items-center rounded-2xl border border-border-subtle bg-surface p-1.5 text-center text-xs font-medium leading-tight text-fg-secondary aria-pressed:border-fg-primary aria-pressed:bg-md-secondary-container aria-pressed:text-fg-primary focus-visible:-outline-offset-2 focus-visible:outline-2 focus-visible:outline-focus-ring`}>
   {textual?<span className="wrap-anywhere">{text}</span>:field==="jewelryColor"?<ColorChip recipe={choice} field={field}/>:<GeminiAvatarOptionArt recipe={field==="freckles"&&value!=="none"&&hasAvatarSlots(choice)?withFreckleIntensity(choice,"dark"):choice} field={field} value={value} className={eyeTile?"h-16 w-full [&>svg]:w-full":"size-14"}/>}
   {active&&<span className="absolute end-1 top-1 grid size-4 place-items-center rounded-full bg-md-primary text-md-on-primary"><Check className="size-3" aria-hidden="true"/></span>}
  </button>;
@@ -176,7 +176,7 @@ export function CustomAvatarBuilder({initial,onApply,onDismiss,saving=false,erro
        {freckleAmount(avatarOptionValue(recipe,field)??"none")===undefined&&<p className="text-xs text-fg-secondary">Your earlier freckles stay unchanged until you choose a style or intensity.</p>}
        <h4 id={`${id}-freckle-intensity`} className="text-sm font-medium">Freckle intensity</h4>
        <div role="group" aria-labelledby={`${id}-freckle-intensity`} className="flex flex-wrap gap-2">
-        {freckleIntensities.map(value=><button key={value} type="button" disabled={saving} aria-pressed={freckleIntensity(avatarOptionValue(recipe,field)??"none")===value} onClick={()=>setRecipe(previous=>withFreckleIntensity(previous,value))} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border-subtle px-3 text-sm aria-pressed:border-md-primary aria-pressed:bg-md-secondary-container focus-visible:outline-2 focus-visible:outline-focus-ring"><GeminiAvatarOptionArt recipe={withFreckleIntensity(recipe,value)} field="freckles" value={value} className="size-10"/>{customAvatarLabel(value)}</button>)}
+        {freckleIntensities.map(value=><button key={value} type="button" disabled={saving} aria-pressed={freckleIntensity(avatarOptionValue(recipe,field)??"none")===value} onClick={()=>setRecipe(previous=>withFreckleIntensity(previous,value))} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border-subtle px-3 text-sm aria-pressed:border-fg-primary aria-pressed:bg-md-secondary-container focus-visible:outline-2 focus-visible:outline-focus-ring"><GeminiAvatarOptionArt recipe={withFreckleIntensity(recipe,value)} field="freckles" value={value} className="size-10"/>{customAvatarLabel(value)}</button>)}
        </div>
       </>}
      </div>)}

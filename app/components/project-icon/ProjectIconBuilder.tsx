@@ -1251,7 +1251,7 @@ export const ProjectIconBuilder: React.FC<ProjectIconBuilderProps> = ({
                     const scale=e.currentTarget.valueAsNumber;
                     if(Number.isFinite(scale))update({emblemScale:Math.min(PROJECT_ICON_SCALE_MAX,Math.max(PROJECT_ICON_SCALE_MIN,Number(scale.toFixed(2))))});
                   }}
-                  className="flex-1 accent-md-primary"
+                  className="flex-1"
                 />
                 <span className="w-10 text-right text-xs font-semibold tabular-nums" style={{ color: "var(--text-secondary)" }}>
                   {Math.round(config.emblemScale * 100)}%

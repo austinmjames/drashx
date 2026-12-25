@@ -657,7 +657,7 @@ function StudioEditorForm({ memoryProject, namedEdition, proposedTranslationName
             <div data-commentary-toolbar aria-label="Formatting controls" role="group" className={`sticky z-10 flex flex-wrap items-center gap-1 rounded-2xl bg-md-dialog p-1 ${fullPanel ? "top-0" : "top-16 md:top-4"}`}>
               {tools.map(({ label: name, icon: FormatIcon, active, toggle }) =>
                 <button key={name} type="button" disabled={!editor} aria-label={name} aria-pressed={active ?? false} title={name}
-                  className={`${accountSecondaryButtonClass} min-w-12 px-0 aria-pressed:bg-md-primary aria-pressed:text-md-on-primary`}
+                  className={`${accountSecondaryButtonClass} min-w-12 px-0 aria-pressed:bg-inverted aria-pressed:text-fg-inverted`}
                   onMouseDown={event => event.preventDefault()} onClick={toggle}><FormatIcon aria-hidden="true" className="size-4" /></button>)}
               {button}
               {editor && searchArticles && <ArticleReferencePicker search={searchArticles}

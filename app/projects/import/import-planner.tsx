@@ -12,7 +12,7 @@ import { currentChoices, moveSource, WORK_KINDS, workSummary, type ImportPreview
 import { DeleteSavedCopy } from "./delete-saved-copy";
 
 const kindLabels: Record<WorkKind, string> = { commentary: "Commentary", translation: "Translations", article: "Articles" };
-const check = "size-5 shrink-0 accent-md-primary";
+const check = "size-5 shrink-0";
 
 export function ImportPlanner({ sources }: { sources: ImportSource[] }) {
   const router = useRouter();

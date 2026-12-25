@@ -467,7 +467,7 @@ if(process.argv.includes("--project-resume")){
   const p=await context.newPage();p.setDefaultTimeout(15000);
   await p.goto(base+(userId?"/projects/search-fixture":"/read/genesis/1"));
   const nav=p.getByRole("navigation",{name:"Workspace navigation",exact:true}).filter({visible:true});await nav.waitFor();
-  const edge=p.locator("[data-sidebar-edge-toggle]:visible");
+  const edge=p.locator('[data-expand-collapse="edge"]:visible');
   if(width<1280){assert.equal(await edge.count(),0);assert(await nav.getByRole("button",{name:userId?"Profile":"More",exact:true}).isVisible());await context.close();console.log("Phone bottom navigation PASS");continue;}
   await edge.waitFor();assert.equal(await edge.getAttribute("aria-label"),"Expand sidebar");assert.equal(await edge.getAttribute("aria-expanded"),"false");
   const rail=userId?p.locator('[data-project-navigation="wide"]'):p.locator('aside[data-global-navigation]');
@@ -475,9 +475,9 @@ if(process.argv.includes("--project-resume")){
   const collapsed=await shape();assert(collapsed.rail&&collapsed.edge&&collapsed.rail.width===56&&collapsed.edge.width>=44&&collapsed.edge.height>=44);
   assert(Math.abs(collapsed.edge.x+collapsed.edge.width/2-(collapsed.rail.x+collapsed.rail.width))<=2,"chevron sits on outer rail edge");
   const firstIcon=await nav.getByRole("link",{name:userId?"Editor":"Read",exact:true}).locator("svg").first().boundingBox();assert(firstIcon&&Math.abs(firstIcon.x+firstIcon.width/2-(collapsed.rail.x+collapsed.rail.width/2))<=2,"collapsed destination icon centered");
-  assert.equal(await nav.locator("[data-sidebar-edge-toggle]").count(),0);assert.equal(await p.getByRole("button",{name:"Compact workspace sidebar"}).count(),0);
+  assert.equal(await nav.locator('[data-expand-collapse="edge"]').count(),0);assert.equal(await p.getByRole("button",{name:"Compact workspace sidebar"}).count(),0);
   if(process.env.DRASHX_NAV_SHOTS)await p.screenshot({path:process.env.DRASHX_NAV_SHOTS+`/collapsed-${width}-${theme}-${forced}-${Boolean(userId)}.png`});
-  await edge.focus();await edge.press("Enter");await p.waitForFunction(()=>document.querySelector("[data-sidebar-edge-toggle]")?.getAttribute("aria-expanded")==="true");
+  await edge.focus();await edge.press("Enter");await p.waitForFunction(()=>document.querySelector('[data-expand-collapse="edge"]')?.getAttribute("aria-expanded")==="true");
   const expanded=await shape();assert(expanded.rail&&expanded.rail.width===208&&expanded.edge);assert(Math.abs(expanded.edge.x+expanded.edge.width/2-(expanded.rail.x+expanded.rail.width))<=2);
   const link=nav.getByRole("link",{name:userId?"Editor":"Read",exact:true});assert(await link.locator(".dx-nav-label").isVisible());assert.equal(await link.evaluate(el=>getComputedStyle(el).flexDirection),"row");
   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));

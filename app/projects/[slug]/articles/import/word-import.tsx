@@ -76,7 +76,7 @@ export function WordImport({ limit, titles, articlesHref, save }: Props) {
     return <li key={index} className="grid min-w-0 py-1">
       <div className="flex min-w-0 items-center gap-1">
         <label className={`flex min-h-14 min-w-0 flex-1 items-center gap-3 ${blocked ? "" : "cursor-pointer"}`}>
-          {added ? <CircleCheck aria-hidden="true" className="size-5 shrink-0 text-status-confirm" /> : <input type="checkbox" checked={!blocked && !skipped.has(index)} disabled={blocked || Boolean(saving)} className="size-5 shrink-0 accent-md-primary"
+          {added ? <CircleCheck aria-hidden="true" className="size-5 shrink-0 text-status-confirm" /> : <input type="checkbox" checked={!blocked && !skipped.has(index)} disabled={blocked || Boolean(saving)} className="size-5 shrink-0"
             onChange={() => setSkipped(now => { const next = new Set(now); if (!next.delete(index)) next.add(index); return next; })} />}
           <span className="grid min-w-0"><span dir="auto" className="text-sm font-medium wrap-anywhere">{article.title}</span>
             <span className={`text-xs ${article.problem ? "text-status-error" : "text-fg-secondary"}`}>{added ? "Added" : article.problem ?? [count(article.count, "character"), article.footnotes && count(article.footnotes, "footnote"), existing.has(article.title) && "you already have an article with this title"].filter(Boolean).join(" · ")}</span></span>

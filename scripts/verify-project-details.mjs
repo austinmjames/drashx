@@ -271,7 +271,7 @@ try {
     for (const width of [390, 768, 1280]) {
       const tab = await page("owner", width, width >= 1280);
       await tab.goto(details);
-      const control = width>=1280?tab.locator('[data-project-navigation="wide"] button[data-sidebar-edge-toggle]'):tab.getByRole("button",{name:"More",exact:true});
+      const control = width>=1280?tab.locator('[data-project-navigation="wide"] button[data-expand-collapse="edge"]'):tab.getByRole("button",{name:"More",exact:true});
       const nav = tab.getByRole("navigation",{name:"Workspace navigation"});await nav.waitFor();await control.waitFor();
       const utility=width<1280?tab.getByRole("navigation",{name:"More navigation"}):nav;
       if(width<1280){const hit=await control.boundingBox();assert(hit&&hit.height>=44);await control.click();await utility.waitFor();}

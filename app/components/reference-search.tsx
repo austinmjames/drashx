@@ -300,7 +300,7 @@ export function ReferenceSearch({ chapters, numberingByProject, naming = "neutra
         {searchTypes.map(option => {
           const Icon = option === "all" ? null : typeIcon[option];
           return <button key={option} type="button" role="menuitemradio" aria-checked={type === option} tabIndex={-1}
-            className={`${choice} flex items-center gap-2.5 px-2.5 text-start aria-checked:bg-md-primary-container aria-checked:text-md-on-primary-container`}
+            className={`${choice} flex items-center gap-2.5 px-2.5 text-start aria-checked:bg-md-secondary-container aria-checked:text-md-on-secondary-container`}
             onClick={() => chooseType(option)}>
             {Icon ? <Icon aria-hidden="true" className="size-4 shrink-0" /> : <span aria-hidden="true" className="size-4 shrink-0" />}
             <span className="flex-1">{searchTypeLabels[option]}</span>
@@ -322,7 +322,7 @@ export function ReferenceSearch({ chapters, numberingByProject, naming = "neutra
                 {groupLabels[kind]}
               </div>
               {options.map(({hit,index}) => <div key={hit.href} id={`${id}-result-${index}`} role="option" aria-selected={index===cursor}
-                className={`${choice} flex cursor-pointer items-center gap-2 px-2 py-1.5 aria-selected:bg-md-primary-container aria-selected:text-md-on-primary-container`}
+                className={`${choice} flex cursor-pointer items-center gap-2 px-2 py-1.5 aria-selected:bg-md-secondary-container aria-selected:text-md-on-secondary-container`}
                 onPointerDown={event => {if(event.pointerType === "mouse") event.preventDefault();}} onClick={()=>go(hit)}>
                 <span className="min-w-0 flex-1"><span className="block truncate font-medium">{hit.title}</span>
                   {hit.detail && <span className="line-clamp-1 text-xs text-fg-secondary">{hit.detail}</span>}</span>
