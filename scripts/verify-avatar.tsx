@@ -36,6 +36,9 @@ async function main() {
   for (const glasses of avatarOptions.glasses) for (const color of ["glassesColor", "glassesSecond"]) assert.equal(draws({ glasses }, { [color]: "red" }), glasses !== "none", `${glasses} ${color}`);
   for (const mouth of avatarOptions.mouth) assert(draws({ mouth }, { lipColor: "red" }), mouth);
   for (const beard of avatarOptions.beard) { assert.equal(draws({ beard }, { beardColor: "white" }), beard !== "none", beard); assert(draws({ beard }, { mustache: "chevron" }), beard); }
+  // Each step of blush is wider than the one before.
+  const cheeks = avatarOptions.blush.map(blush => Number(avatarSvg({ ...startingAvatar, blush }).match(/<ellipse[^>]*rx="([\d.]+)"[^>]*#blushGrad/u)?.[1] ?? 0));
+  assert(cheeks[0] === 0 && cheeks.every((size, at) => !at || size > cheeks[at - 1]), `Blush ${cheeks}`);
   assert(draws({ sidelocks: "long", hair: "none" }, { hairColor: "white" }) && !draws({ sidelocks: "long" }, { beardColor: "white" }), "Sidelocks are hair");
   assert.doesNotMatch(avatarSvg({ ...startingAvatar, extra: "name-tag" }), /<text/u);
 

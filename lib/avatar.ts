@@ -60,7 +60,7 @@ export function parseAvatar(value: unknown): Avatar | null {
 
 /** The look as a short code for its image address: one character per field. It holds nothing about the person.
  * Raise the version when the artwork changes, because browsers keep each address for a year. */
-const digits = "0123456789abcdefghijklmnopqrstuvwxyz", version = "2";
+const digits = "0123456789abcdefghijklmnopqrstuvwxyz", version = "3";
 export const avatarCode = (avatar: Avatar) => version + avatarFields.map(field => digits[(avatarOptions[field] as readonly string[]).indexOf(avatar[field])]).join("");
 export function readAvatarCode(code: string): Avatar | null {
   if (code.length !== avatarFields.length + 1 || code[0] !== version) return null;
