@@ -158,3 +158,15 @@ Project tools > Languages adds up to 20 languages to a project. English stays th
 - **Not covered:** footnotes, version history, PDF, Word and EPUB, public pages, and copying to another project with Import my work.
 
 Checked by `supabase/tests/project_languages.sql` and `scripts/verify-project-languages.ts`.
+
+## GitHub #190 — Back-translation
+
+Project tools > Languages > Back-translate. A person who reads the translation writes in English what it says, so others can check its meaning.
+
+- **Blind by default:** only the translated wording is shown. Compare opens the original and the project's English for that verse. DrashX never writes or scores a back-translation.
+- **Changes:** the wording it was written from is kept. If the translation changes later, the verse shows the old wording and asks for an edit or "Still correct".
+- **Access and saving:** the same people, saving and conflict rules as #192. Deleting a language deletes its back-translations. Clearing a translated verse hides its back-translation; translating the verse again brings it back.
+- **Needs:** `20261225130000_back_translations.sql` after `20261225120000_project_languages.sql`. Without it the switch is not shown.
+- **Not covered:** the project's own English translation, and exporting back-translations.
+
+Checked by `supabase/tests/back_translations.sql`.

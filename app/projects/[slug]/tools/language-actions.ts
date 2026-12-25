@@ -27,12 +27,14 @@ export async function removeLanguage(project: number, value: string, verses: num
   return { error: result?.error?.code === "42501" ? "Only project editors can delete a language." : "The language was not deleted. Try again." };
 }
 
-export async function saveLanguageVerse(project: number, value: string, verse: number, revision: number, body: string): Promise<{ saved?: SavedVerse; error?: string }> {
+/** With `source`, saves the back-translation written from that wording; without it, the translation itself. */
+export async function saveLanguageVerse(project: number, value: string, verse: number, revision: number, body: string, source?: string): Promise<{ saved?: SavedVerse; error?: string }> {
   const tag = projectLanguageTag(value);
-  if (!tag || !id(verse) || !Number.isSafeInteger(revision) || revision < 0 || typeof body !== "string") return { error: failed };
+  if (!tag || !id(verse) || !Number.isSafeInteger(revision) || revision < 0 || typeof body !== "string" || (source !== undefined && (typeof source !== "string" || source.length > LANGUAGE_VERSE_LIMIT))) return { error: failed };
   const text = body.normalize("NFC").replace(/\r\n?/gu, "\n").trim();
   if (text.length > LANGUAGE_VERSE_LIMIT) return { error: `Shorten this verse to ${LANGUAGE_VERSE_LIMIT.toLocaleString("en")} characters.` };
-  const result = await call(project, "save_language_verse", { p_tag: tag, p_verse: verse, p_revision: revision, p_body: text });
+  const values = { p_tag: tag, p_verse: verse, p_revision: revision, p_body: text };
+  const result = source === undefined ? await call(project, "save_language_verse", values) : await call(project, "save_back_translation", { ...values, p_source: source });
   if (result && !result.error && result.data) return { saved: result.data as SavedVerse };
-  return { error: result?.error?.code === "42501" ? "You can no longer translate in this project." : result?.error?.code === "P0002" ? "This language was deleted from the project." : failed };
+  return { error: result?.error?.code === "42501" ? "You can no longer translate in this project." : result?.error?.code === "P0002" ? "This language was deleted from the project." : result?.error?.code === "22023" && source !== undefined ? "This verse is no longer translated. Reload the page." : failed };
 }
