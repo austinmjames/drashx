@@ -4,6 +4,15 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## December 25, 2026
 
+### Avatar refresh, awaiting review
+Branch `claude/avatar-refresh`, from main. **Run migration `20261225190000_avatar_second_colors.sql` first**; it only widens what counts as a valid avatar and changes no saved one.
+
+- "None" is a gray crossed circle everywhere in the avatar and project icon makers, and every set of colors is one row that scrolls sideways.
+- Clothes, hats and glasses have a color and a second color. Beards have their own color, and lips can be colored. Sidelocks moved to Hair and match it.
+- Avatars: blush goes further, each step larger, redder and stronger. A new mouth, Full lips. Lip color is now Lipstick, starts at None with the crossed circle, and is thinner on smiles. The name tag comes in white and in black. Glasses end at the head instead of on the ear. The tallit is redrawn, and there is a new open jacket over an unbuttoned shirt. Four mustaches join: thick, thin and scruffy ones that meet a beard, and a handlebar. A scruffy beard matches the scruffy mustache. No migration. (#332)
+- Redrawn: beards (with five o’clock shadow and gruff; no beard draws a mustache, so any mustache goes with any beard), mustaches, jackets, cardigan, hoodie, tichel (and a long one), a larger kiss, earrings on the ears, bow tie, cigar and one name tag without words. A yellow glow replaces the halo. Nine more kinds of eyes, two more outfits, browline and cat-eye frames.
+- Avatars saved earlier keep every choice that still exists; the rest go back to the starting look. (#332)
+
 ### Local candidate, awaiting review
 Branch `claude/search-citations-approvals`, built on #589, which must merge first. Nothing here is applied to the hosted database.
 
@@ -24,8 +33,10 @@ Branch `claude/search-citations-approvals`, built on #589, which must merge firs
 - Project religion, verse numbering and base translation share one list with a check beside it. The check waits for a change, and lists are locked while their form saves. No migration. (#616)
 - Fields freeze while their form saves, so nothing typed late is lost: sources, glossary, style guide, timelines, maps, shared translation names, announcements, credits, profile, new project and registration. A failed save keeps the text and gives focus back. In Approvals only the button that was pressed shows progress. No migration. (#614, #615)
 - Blue is kept for the main action, underlined links and focus. Small text and icon buttons, counts, unread dots and result titles are neutral. Verse numbering, project religion and base translation save with a round check beside the choice. Explanations in Settings, Profile and Projects are cut to what someone needs in order to decide; who can see what is still said. No migration. (#332)
+- Profile card: its actions stay in one row, View profile has only the person icon, and Block has an icon and comes first under More. No migration. (#652, #451)
 - Buttons keep their size and name while they work: a small ring covers the words, so nothing moves. A small action reports beside itself in one line, with an outlined red icon only for an error. A page or section that failed says so once, with Try again. Repeated "Saving…" lines are gone where the button already shows it. No migration. (#332)
 - Maps open on the biblical places and move the way any map does: scroll or pinch or double-tap to zoom, drag to move, arrow keys and plus, minus or 0 from a keyboard. The region, zoom and move buttons are gone. Scrolling carries on down the page once the map is fully zoomed out. No migration. (#332)
+- Public project scope: a long list of books scrolls inside its own area, so the total and the collapse button stay in view. Short lists keep their natural height. No migration. (#653, #417)
 - One search box is used everywhere: a pill with the magnifier at its end and an example inside, with no separate label or button. (#332)
 - Every text editor is one compact card: title, one row of matching tools, the text, then options, word count, cancel and save in one row. The tools scroll sideways with quiet chevrons when they do not fit. "New commentary", "Insert after the last note" and similar lines are gone; the place is named only when it is not the usual one. Filters and sorting use a quiet dropdown. No migration. (#332, #497)
 - Choices in a row share one pill track with one gray pill for the choice: reader options, settings, review filters, project tabs, articles, import, maps, timelines, research and profile visibility. Buttons look slimmer, 36px, inside the same 44px target, and have no shadow. Dark mode is charcoal instead of navy, in the offline reader too. No migration. (#332, #497)

@@ -22,12 +22,17 @@ const filled = (style: ProjectBadgeStyle) => style.fill !== "none" && style.shap
 /** The line and background for share images, which take plain values only. */
 export const badgePaint = (style: ProjectBadgeStyle, ink: string, paper: string) => filled(style) ? { line: paper, background: ink } : { line: ink };
 
-/** The icon as plain SVG, in the color of the text around it. `weight` thickens the lines of small icons, which also
- * leave out the frame and the accent: at that size they would only be specks. */
+/** The icon as SVG, in the color of the text around it. Compact sizes use slightly
+ * heavier lines, but keep the complete saved artwork (including standalone details). */
 export function badgeSvg(style: ProjectBadgeStyle, color = "currentColor", size?: number, weight = 1.4, plain = false, background = filled(style) ? "var(--bg-inverted)" : undefined) {
   const shown = plain ? { ...style, frame: "none", accent: "none" } as const : style, { scale, extra, middle } = fit(shown);
   const [outline, ...inside] = art.shapes[style.shape] ?? [];
-  const draw = (nodes: readonly Part[] | undefined, key: string, grow = 1) => nodes?.map(([tag, width, attributes], index) => createElement(tag, { ...attributes, key: key + index, ...width ? { strokeWidth: width * weight / grow } : { fill: color, stroke: "none" } }));
+  const draw = (nodes: readonly Part[] | undefined, key: string, grow = 1) => nodes?.map(([tag, width, attributes], index) => {
+    // Small solid detail dots can otherwise vanish below one device pixel. Give
+    // them the same optical boost as the compact linework, not a new shape.
+    const compactDot = weight >= 2 && !width && tag === "circle" && (key === "frame" || key === "accent");
+    return createElement(tag, { ...attributes, key: key + index, ...width ? { strokeWidth: width * weight / grow } : { fill: color, stroke: "none", ...(compactDot ? { r: Math.max(Number(attributes.r), Number(attributes.r) * weight / grow) } : {}) } });
+  });
   const around = (by: number) => `translate(128 ${middle}) scale(${by}) translate(-128 -128)`;
   return <svg viewBox="0 0 256 256" width={size ?? "100%"} height={size ?? "100%"} fill="none" stroke={color} strokeLinecap="round" strokeLinejoin="round">
     {outline && createElement(outline[0], { ...outline[2], strokeWidth: outline[1] * weight, ...background ? { fill: background, stroke: background } : {} })}
@@ -44,13 +49,13 @@ export const badgeLetter = (style: ProjectBadgeStyle, plain = false) => {
   return { middle: middle / 256, size: .42 * Math.min(scale, 1.25) };
 };
 
-const sizes = { normal: ["size-7", 2.2, true], switcher: ["size-9", 2, true], header: ["size-10 sm:size-16", 1.6, false], preview: ["size-16", 1.4, false], fill: ["size-full", 1.4, false] } as const;
+const sizes = { normal: ["size-7", 2.2], switcher: ["size-9", 2], header: ["size-10 sm:size-16", 1.6], preview: ["size-16", 1.4], fill: ["size-full", 1.4] } as const;
 /** Decorative: the project's name is always next to it. */
 export function ProjectBadge({ slug, name, badge, size = "normal" }: { slug: string; name?: string; badge?: ProjectBadgeStyle | null; size?: keyof typeof sizes }) {
   const style = badge ?? automaticProjectBadge(name ?? slug);
-  const [box, weight, plain] = sizes[size], letter = badgeLetter(style, plain);
+  const [box, weight] = sizes[size], letter = badgeLetter(style);
   return <span aria-hidden="true" data-project-badge data-automatic-badge={badge ? undefined : "true"} className={`relative inline-block shrink-0 ${filled(style) ? "text-fg-inverted" : "text-fg-primary"} [container-type:size] ${box}`}>
-    {badgeSvg(style, undefined, undefined, weight, plain)}
+    {badgeSvg(style, undefined, undefined, weight)}
     {style.symbol === "letter" && <bdi className="absolute inset-x-0 -translate-y-1/2 text-center font-semibold leading-none" style={{ top: `${letter.middle * 100}%`, fontSize: `${letter.size * 100}cqh` }}>{style.letter}</bdi>}
   </span>;
 }

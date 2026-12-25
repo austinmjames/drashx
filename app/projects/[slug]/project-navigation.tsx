@@ -67,7 +67,7 @@ export function ProjectNavigation({ projects, resumeSlug, resumeHref, storageKey
   function renderDesktopLinks() {
     const iconsOnly = wideCompact;
     const text = iconsOnly ? "sr-only" : "dx-nav-label min-w-0 truncate";
-    const tile=tileBase+(iconsOnly?" min-h-14 flex-col justify-center gap-0.5 px-1 py-1.5 text-[11px]":" min-h-11 justify-start gap-3 px-3 py-2 text-sm");
+    const tile=tileBase+(iconsOnly?" min-h-12 flex-col justify-center gap-0.5 px-0.5 py-1.5 text-[11px]":" min-h-12 justify-start gap-3 px-3 py-1.5 text-sm");
     function tooltipEvents(label: string) {
       if (!iconsOnly) return {};
       const show = ({currentTarget}: {currentTarget: HTMLElement}) => {
@@ -103,12 +103,13 @@ export function ProjectNavigation({ projects, resumeSlug, resumeHref, storageKey
                 </button>}
           </li>;
         })}
-        <li className="min-w-0" {...tooltipEvents("Profile")}>
-          <GuardedWorkspaceLink href="/profile/view" prefetch={false} aria-current={pathname.startsWith("/profile")||pathname===ownerPublicHref?"page":undefined} className={tile+active} onNavigate={()=>setTooltip(null)}>{ownerAvatar?<ProfileAvatar style={visibleOwnerAvatar} className="size-5"/>:<semanticIcons.profile className="size-5" aria-hidden="true"/>}<span className={text}>Profile</span></GuardedWorkspaceLink>
-        </li>
-
       </ul>
-      <div className="mt-auto shrink-0 border-t border-border-subtle pt-1" {...tooltipEvents("Settings")}><GuardedWorkspaceLink href="/settings" prefetch={false} aria-current={pathname.startsWith("/settings")?"page":undefined} className={tile+active} onNavigate={()=>setTooltip(null)}><semanticIcons.settings className="size-5" aria-hidden="true"/><span className={text}>Settings</span></GuardedWorkspaceLink></div>
+      <ul className="mt-auto grid shrink-0 gap-1 border-t border-border-subtle pt-1">
+        <li className="min-w-0" {...tooltipEvents("Profile")}>
+          <GuardedWorkspaceLink href="/profile/view" prefetch={false} aria-current={pathname.startsWith("/profile")||pathname===ownerPublicHref?"page":undefined} className={tile+active} onNavigate={()=>setTooltip(null)}>{visibleOwnerAvatar?<ProfileAvatar style={visibleOwnerAvatar} className="size-9"/>:<semanticIcons.profile className="size-5" aria-hidden="true"/>}<span className={text}>Profile</span></GuardedWorkspaceLink>
+        </li>
+        <li className="min-w-0" {...tooltipEvents("Settings")}><GuardedWorkspaceLink href="/settings" prefetch={false} aria-current={pathname.startsWith("/settings")?"page":undefined} className={tile+active} onNavigate={()=>setTooltip(null)}><semanticIcons.settings className="size-5" aria-hidden="true"/><span className={text}>Settings</span></GuardedWorkspaceLink></li>
+      </ul>
     </nav>;
   }
 

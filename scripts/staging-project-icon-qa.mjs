@@ -16,7 +16,7 @@ export async function verifyStagedProjectIcon(page,origin,width) {
 }
 
 // Tab, group and choice. Styles come first: a color is offered only for something worn.
-const recipe=[["Hair","Style","Braid"],["Mouth","Lip color","Berry"],["Beard","Beard","Full"],["Beard","Color","Silver"],["Hat","Style","Fedora"],["Hat","Color","Brown"],["Hat","Second color","Red"],["Outfit","Color","Navy"],["Outfit","Second color","Sand"],["Glasses","Style","Round"],["Glasses","Color","Green"],["Glasses","Second color","Gold"]];
+const recipe=[["Hair","Style","Braid"],["Mouth",/^(Lip color|Lipstick)$/,"Berry"],["Beard","Beard","Full"],["Beard","Color","Silver"],["Hat","Style","Fedora"],["Hat","Color","Brown"],["Hat","Second color","Red"],["Outfit","Color","Navy"],["Outfit","Second color","Sand"],["Glasses","Style","Round"],["Glasses","Color","Green"],["Glasses","Second color","Gold"]];
 const chosen={hair:"braid",lipColor:"berry",beard:"full",beardColor:"silver",hat:"fedora",hatColor:"brown",hatSecond:"red",outfitColor:"navy",outfitSecond:"sand",glasses:"round",glassesColor:"green",glassesSecond:"gold"};
 async function eachChoice(dialog,act) {
  for(const [tab,group,name] of recipe){await dialog.getByRole("tab",{name:tab,exact:true}).click();await act(dialog.getByRole("group",{name:group,exact:true}).getByRole("radio",{name,exact:true}),`${tab}, ${group}: ${name}`);}
@@ -24,7 +24,7 @@ async function eachChoice(dialog,act) {
 /** The maker before #646 has no lip color, separate beard color or second colors. */
 async function hasSecondColors(dialog) {
  const mouth=dialog.getByRole("tab",{name:"Mouth",exact:true});if(!await mouth.count())return false;
- await mouth.click();return await dialog.getByRole("group",{name:"Lip color",exact:true}).count()===1;
+ await mouth.click();return await dialog.getByRole("group",{name:/^(Lip color|Lipstick)$/}).count()===1;
 }
 
 /** Signed out, on the Register form. Nothing is submitted: no account, no email. */
@@ -56,11 +56,12 @@ async function verifyAvatarMaker(page,origin,width) {
  const profileUrl=origin+"/profile",edit=page.getByRole("button",{name:"Edit avatar",exact:true}),dialog=page.getByRole("dialog",{name:"Avatar",exact:true});
  const plain=edit.locator('[data-avatar="default"]'),saved=edit.locator('[data-avatar="custom"]');
  const braid=dialog.getByRole("radio",{name:"Braid",exact:true}),save=dialog.getByRole("button",{name:"Save avatar",exact:true});
- const open=async()=>{await page.goto(profileUrl);assert.equal(new URL(page.url()).origin+new URL(page.url()).pathname,profileUrl,"fixture scope changed");await edit.waitFor();};
+ const open=async()=>{await page.goto(profileUrl);assert.equal(new URL(page.url()).origin+new URL(page.url()).pathname,profileUrl,"fixture scope changed");await plain.or(saved).waitFor();};
  const hair=async()=>{await edit.click();await dialog.getByRole("tab",{name:"Hair",exact:true}).click();};
  let attempted=false;
  try{
   await open();
+  for(let i=0;i<20&&!await edit.isEnabled();i++)await page.waitForTimeout(250);
   assert(await edit.isEnabled(),"the avatar maker is switched off on staging");
   // A saved avatar is someone else's fixture state; no edits permitted.
   assert.equal(await plain.count(),1,"expected the synthetic owner's default avatar");
