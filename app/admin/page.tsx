@@ -34,7 +34,7 @@ async function Content({ searchParams }: Props) {
       <Link prefetch={false} href="/admin" aria-current={closed ? undefined : "page"} className={link}>Open{access.openReports > 0 && ` · ${access.openReports}`}</Link>
       <Link prefetch={false} href="/admin?show=closed" aria-current={closed ? "page" : undefined} className={link}>Closed</Link>
     </nav>
-    {!reports ? <StatusNotice tone="error">Reports could not be loaded. Try refreshing.</StatusNotice>
+    {!reports ? <StatusNotice tone="error" retry>Reports could not be loaded.</StatusNotice>
       : reports.length === 0 ? <p className="py-8 text-center text-sm text-fg-secondary">{closed ? "No closed reports." : "No open reports."}</p>
       : <ul className="grid min-w-0 gap-3">{reports.map(report => <li key={report.id} className="grid min-w-0 gap-3 rounded-2xl bg-md-surface-container p-4">
         <p className="flex flex-wrap items-center justify-between gap-2 text-sm"><span className="font-semibold">{report.reason}</span><span className="text-xs text-fg-secondary"><LocalTime value={report.at} /></span></p>

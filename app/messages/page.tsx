@@ -36,7 +36,7 @@ async function Content() {
   return <main className="mx-auto grid w-full max-w-3xl min-w-0 flex-1 content-start gap-4 px-4 py-4 sm:px-6 sm:py-6">
     <PageHeader title="Messages" back={{ href: "/review", label: "Back to Review" }} />
     <AudiencePicker initial={settings.audience} />
-    {!requests || !conversations ? <StatusNotice tone="error">Messages could not be loaded. Try refreshing.</StatusNotice> : <>
+    {!requests || !conversations ? <StatusNotice tone="error" retry>Messages could not be loaded.</StatusNotice> : <>
       {requests.length > 0 && <section aria-labelledby="requests" className="grid gap-1"><h2 id="requests" className="text-base font-semibold">Requests</h2><Rows rows={requests} label="Message requests" /></section>}
       {conversations.length > 0 ? <Rows rows={conversations} label="Conversations" /> : requests.length === 0 && <p className="py-8 text-center text-sm text-fg-secondary">No messages yet. Open someone’s profile to write to them.</p>}
     </>}

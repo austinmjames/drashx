@@ -51,7 +51,7 @@ Check for dynamic use before deleting.
 - `app/components/project-passage-picker.tsx`
 - `app/components/writing-goal.tsx`
 
-## Every shared component (118)
+## Every shared component (119)
 
 "Used by" counts files that import it directly. Routes include indirect use.
 
@@ -59,7 +59,7 @@ Check for dynamic use before deleting.
 | --- | --- | --- | --- |
 | `account-fields.tsx` | `accountControlClass`, `accountButtonClass`, `accountSecondaryButtonClass`, `authenticationButtonClass`, `ProfileInitials` | 84 | every page |
 | `account-prefs-sync.tsx` | `AccountPrefsSync` | 1 | every page |
-| `action-button.tsx` | `actionButtonClass`, `AddAction`, `AddActionLink` | 67 | every page |
+| `action-button.tsx` | `actionButtonClass`, `AddAction`, `AddActionLink` | 68 | every page |
 | `action-confirmation.tsx` | `useActionConfirmation` | 25 | every page |
 | `action-toast.tsx` | `captureToastReturnFocus`, `findDialogFocusFallback`, `resolveToastDurationMs`, `getActionToastSnapshot`, `getActionToastHoldState`, `dismissActionToast`, `dismissActionToastFromEscape`, `pauseActionToastTimer`, `resumeActionToastTimer`, `setActionToastHovered`, `setActionToastFocused`, `triggerActionToastAction`, `showActionToast`, `ActionToastViewport`, `RedirectSuccessToast`, `RedirectErrorToast` | 41 | every page |
 | `analytics-preferences.tsx` | `AnalyticsConsent`, `AnalyticsPreferences` | 3 | every page |
@@ -71,7 +71,7 @@ Check for dynamic use before deleting.
 | `daily-verse-share.tsx` | `DailyVerseShare` | 1 | `/browse/verse-of-the-day`, `/browse/verse-of-the-day/[date]` |
 | `dialog-surface.ts` | `dialogSurfaceClass`, `sheetSurfaceClass`, `anchoredSurfaceClass` | 16 | every page |
 | `dx-monogram.tsx` | `DX_PATH`, `DxMonogram` | 6 | every page |
-| `edition-texts.ts` | `useEditionTexts` | 1 | every page |
+| `edition-texts.ts` | `retryEditionTexts`, `useEditionTexts` | 1 | every page |
 | `footnote-text.tsx` | `FootnoteText` | 5 | `/projects/[slug]/articles`, `/projects/[slug]/commentary/[book]/[chapter]`, `/projects/[slug]/commentary/[book]/[chapter]/introductions/[article]` and 5 more |
 | `form-field.tsx` | `inputClass`, `fieldClass`, `Field` | 14 | `/messages/[id]`, `/messages/new`, `/projects/[slug]/commentary/[book]/[chapter]` and 9 more |
 | `gemini-avatar-art.tsx` | `geminiAvatarConfig`, `GeminiAvatarArt`, `GeminiAvatarOptionArt` | 2 | every page |
@@ -144,6 +144,7 @@ Check for dynamic use before deleting.
 | `remember-project.tsx` | `RememberProject` | 2 | `/projects/[slug]/commentary/[book]/[chapter]`, `/projects/[slug]/sections/[work]/[[...segments]]` |
 | `research-publication-view.tsx` | `ResearchPublicationView` | 2 | `/projects/[slug]/research-publication/[kind]/[id]`, `/published-research/[publicId]` |
 | `research-search-action.tsx` | `ResearchSearchAction` | 4 | `/research/passages`, `/research/people-places`, `/research/topics`, `/search/concordance` |
+| `retry-button.tsx` | `RetryButton` | 1 | every page |
 | `review-count-badge.tsx` | `ReviewCountBadge` | 2 | every page |
 | `route-feedback.tsx` | `RouteFeedbackProvider`, `useRouteFeedback` | 4 | every page |
 | `scripture-search-dialog.tsx` | `ScriptureSearchDialog` | 1 | every page |
@@ -160,7 +161,7 @@ Check for dynamic use before deleting.
 | `skeleton.tsx` | `Skeleton` | 56 | every page |
 | `skip-to-main.tsx` | `SkipToMain` | 1 | every page |
 | `social-auth-options.tsx` | `SocialAuthOptions` | 2 | `/login`, `/register` |
-| `status-notice.tsx` | `StatusNotice` | 72 | every page |
+| `status-notice.tsx` | `StatusNotice` | 75 | every page |
 | `sticky-chapter-header.tsx` | `StickyChapterHeader` | 1 | `/projects/[slug]/commentary/[book]/[chapter]`, `/read/[book]/[chapter]` |
 | `studio-project-title.tsx` | `StudioProjectTitle`, `StudioProjectSwitcher` | 2 | `/projects/[slug]/commentary/[book]/[chapter]`, `/read/[book]/[chapter]` |
 | `switch.tsx` | `SwitchTrack`, `Switch` | 5 | `/profile`, `/profile/credits`, `/profile/publications`, `/review` |

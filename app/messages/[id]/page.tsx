@@ -24,7 +24,7 @@ async function Content({ params, searchParams }: Props) {
   const { data, error } = await supabase.rpc("read_conversation", { p_conversation: id, p_before: before });
   if (!error && data === null) notFound();
   const talk = error ? null : decodeConversation(data);
-  if (!talk) return <main className="mx-auto w-full max-w-3xl px-4 py-4 sm:px-6 sm:py-6"><PageHeader title="Conversation" back={{ href: "/messages", label: "Back to Messages" }} /><StatusNotice tone="error">This conversation could not be loaded. Try refreshing.</StatusNotice></main>;
+  if (!talk) return <main className="mx-auto w-full max-w-3xl px-4 py-4 sm:px-6 sm:py-6"><PageHeader title="Conversation" back={{ href: "/messages", label: "Back to Messages" }} /><StatusNotice tone="error" retry>This conversation could not be loaded.</StatusNotice></main>;
   const messages = talk.messages.slice(-MESSAGE_PAGE), older = talk.messages.length > MESSAGE_PAGE, label = personLabel(talk), incoming = messages.filter(m => !m.mine).at(-1);
   return <main className="mx-auto grid w-full max-w-3xl min-w-0 flex-1 content-start gap-3 px-4 py-4 sm:px-6 sm:py-6">
     <PageHeader back={{ href: "/messages", label: "Back to Messages" }} title={<IdentityCardTrigger username={talk.handle}><bdi>{label}</bdi></IdentityCardTrigger>} actions={<ConversationActions id={id} label={label} muted={talk.muted} />} />

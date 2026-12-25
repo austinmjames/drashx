@@ -22,9 +22,9 @@ export function HistoryTool({ project, slug, initial, names }: { project: number
   const nameOf = (item: RevisionItem) => item.reference ? `${item.reference.title} ${item.reference.chapter}:${item.reference.verse}` : item.title || "Article";
   async function loadMore() {
     setPending("more"); setError(null);
-    const result = await earlierRevisions(project, items.at(-1)!.id).catch(() => ({ error: "Earlier changes could not be loaded. Try again." } as { error: string; items?: undefined }));
+    const result = await earlierRevisions(project, items.at(-1)!.id).catch(() => ({ error: "Earlier changes could not be loaded." } as { error: string; items?: undefined }));
     setPending(null);
-    if (!result.items) { setError({ at: "more", text: result.error ?? "Earlier changes could not be loaded. Try again." }); return; }
+    if (!result.items) { setError({ at: "more", text: result.error ?? "Earlier changes could not be loaded." }); return; }
     setOlder([...older, ...result.items]); setMore(result.items.length === PAGE);
   }
   async function restore(item: RevisionItem) {
@@ -55,7 +55,7 @@ export function HistoryTool({ project, slug, initial, names }: { project: number
         </div>
       </details></li>;
     })}</ul>
-    {error?.at === "more" && <StatusNotice tone="error">{error.text}</StatusNotice>}
-    {more && <button type="button" className={`${actionButtonClass("tonal")} w-fit`} disabled={pending !== null} aria-busy={pending === "more"} onClick={() => void loadMore()}>{pending === "more" ? "Loading…" : "Show earlier versions"}</button>}
+    {error?.at === "more" && <StatusNotice tone="error" retry={() => void loadMore()}>{error.text}</StatusNotice>}
+    {more && error?.at !== "more" && <button type="button" className={`${actionButtonClass("tonal")} w-fit`} disabled={pending !== null} aria-busy={pending === "more"} onClick={() => void loadMore()}>{pending === "more" ? "Loading…" : "Show earlier versions"}</button>}
   </section>;
 }

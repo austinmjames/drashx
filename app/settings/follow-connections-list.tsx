@@ -4,7 +4,7 @@ import {IdentityCardTrigger} from "@/app/components/identity-card-provider";
 import { UserMinus } from "lucide-react";
 import { useId, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { unfollowProfileUser } from "@/app/actions/profile-follow";
+import { setProfileFollow,unfollowProfileUser } from "@/app/actions/profile-follow";
 import { showActionToast } from "@/app/components/action-toast";
 import { StatusNotice } from "@/app/components/status-notice";
 
@@ -14,14 +14,17 @@ export function FollowConnectionsList({followers,following,profiles}:{followers:
   const [error,setError]=useState("");
   const [working,setWorking]=useState<string|null>(null);
   const [pending,startTransition]=useTransition();
-  function unfollow(id:string){
+  function unfollow({id,handle}:FollowingProfile){
     if(pending)return;
     setWorking(id);setError("");
     startTransition(async()=>{
       try{
         const result=await unfollowProfileUser(id);
         if(!result.ok){setError(result.error??"The follow could not be removed.");return;}
-        showActionToast("Account unfollowed.");router.refresh();
+        showActionToast("Account unfollowed.","success",handle?{action:{label:"Undo",onClick:async()=>{
+          const again=await setProfileFollow(handle,true).catch(()=>null);
+          if(again?.state){showActionToast("Following again.");router.refresh();}else showActionToast("Could not follow this account again.","error");
+        }}}:{});router.refresh();
       }catch{setError("The follow could not be removed. Try again.");}
       finally{setWorking(null);}
     });
@@ -35,7 +38,7 @@ export function FollowConnectionsList({followers,following,profiles}:{followers:
           {profile.handle?<IdentityCardTrigger username={profile.handle} fallbackHref={`/people/${encodeURIComponent(profile.handle)}`} className="flex min-h-11 flex-col justify-center rounded-lg text-sm focus-visible:outline-2 focus-visible:outline-focus-ring">
             <span className="wrap-anywhere font-medium">{profile.name||profile.handle}</span><span className="wrap-anywhere text-xs text-fg-secondary">@{profile.handle}{profile.mutual?" · Mutual follow":""}</span></IdentityCardTrigger>:<div className="grid gap-1"><span className="text-sm font-medium">Followed account</span><span className="text-xs text-fg-secondary">Public profile unavailable · {profile.followedAt.slice(0,10)}</span></div>}
         </div>
-        <button type="button" disabled={pending} aria-busy={working===profile.id||undefined} aria-label={`Unfollow ${profile.handle?"@"+profile.handle:"account followed "+profile.followedAt.slice(0,10)+" reference "+profile.id.slice(-6)}`} onClick={()=>unfollow(profile.id)} className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full px-3 text-sm font-medium text-md-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring disabled:opacity-60"><UserMinus className="size-4" aria-hidden="true"/>Unfollow</button>
+        <button type="button" disabled={pending} aria-busy={working===profile.id||undefined} aria-label={`Unfollow ${profile.handle?"@"+profile.handle:"account followed "+profile.followedAt.slice(0,10)+" reference "+profile.id.slice(-6)}`} onClick={()=>unfollow(profile)} className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full px-3 text-sm font-medium text-md-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring disabled:opacity-60"><UserMinus className="size-4" aria-hidden="true"/>Unfollow</button>
       </li>)}
     </ul>}
     {error&&<StatusNotice tone="error">{error}</StatusNotice>}

@@ -16,7 +16,7 @@ const sorted = (settings: object) => JSON.stringify(Object.entries(settings).fil
 export function LayoutTemplates({ project, initial, values, onApply }: { project: number; initial: ProjectDocument<LayoutTemplate> | null; values: ExportOptions; onApply: (next: ExportOptions) => void }) {
   const [saved, setSaved] = useState(initial), [name, setName] = useState<string | null>(null), [pending, setPending] = useState(false), [error, setError] = useState("");
   const { confirm, confirmationDialog } = useActionConfirmation(), opener = useRef<HTMLButtonElement>(null);
-  if (!saved) return <StatusNotice tone="error">Layout templates could not be loaded. Reload the page to use them.</StatusNotice>;
+  if (!saved) return <StatusNotice tone="error" retry>Layout templates could not be loaded.</StatusNotice>;
   const now = sorted(layoutSettings(values)), current = saved.body.find(template => sorted(template.settings) === now);
   if (!saved.canEdit && !saved.body.length) return null;
   async function store(body: LayoutTemplate[], done: string) {

@@ -115,7 +115,7 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
     {query.saved==="1" && <RedirectSuccessToast message="Profile saved." parameter="saved"/>}
     {query.unpublished==="1" && <RedirectSuccessToast message="Profile unpublished." parameter="unpublished"/>}
     {query.error && errors[query.error] && <StatusNotice tone="error">{errors[query.error]}</StatusNotice>}
-    {!snapshot||!username ? <StatusNotice tone="warning">Your saved profile could not be loaded. Reload this page before editing; no changes were made.</StatusNotice> :
+    {!snapshot||!username ? <StatusNotice tone="warning" retry>Your saved profile could not be loaded. Nothing was changed.</StatusNotice> :
       <ProfileForm projectBioAvailable={!!bioVisibility?.enabled} key={snapshot.revision} action={saveProfileDraft} unpublishAction={unpublishProfile} initial={{...d,avatar_style:d.show_avatar_public&&d.show_avatar_project?d.avatar_style??defaultAvatar:defaultAvatar,show_avatar_public:true,show_avatar_project:true,show_photo_public:false}} revision={snapshot.revision} projects={profileProjectList} identity={
           <section aria-label="Profile identity" className="grid min-w-0 gap-3 rounded-2xl bg-md-surface-container p-3 sm:p-4">
             <div className="grid min-w-0 grid-cols-[5.5rem_minmax(0,1fr)] items-start gap-3 sm:grid-cols-[6.5rem_minmax(0,1fr)]">
@@ -134,7 +134,7 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
                 <span id="profile-username-eligibility" className="text-xs text-fg-secondary-elevated">{usernameExplanation(username)}</span>
               </label>
               {!identity.error&&identity.data&&Number.isSafeInteger(identity.data.collaboration_revision)&&<CollaborationName name={identity.data.collaboration_name} revision={String(identity.data.collaboration_revision)}/>}
-              {identity.error&&<StatusNotice tone="warning">Your collaboration name could not be loaded.</StatusNotice>}
+              {identity.error&&<StatusNotice tone="warning" retry>Your collaboration name could not be loaded.</StatusNotice>}
               {(credit||projectCredits)&&<Link href="/profile/credits" className="flex min-h-11 items-center justify-between gap-2 border-t border-border-subtle pt-2 text-sm font-medium text-md-primary focus-visible:outline-2 focus-visible:outline-focus-ring">Manage credits <ChevronDown aria-hidden="true" className="size-4 -rotate-90 rtl:rotate-90"/></Link>}
           </section>}>
           <div data-profile-editor-sections className="grid min-w-0 divide-y divide-border-subtle rounded-xl border border-border-subtle bg-md-surface-container">

@@ -27,7 +27,7 @@ async function OwnerProfile({searchParams}:{searchParams:Promise<{saved?:string;
     <PageHeader title="Profile" status={<span className={infoPillClass}><LockKeyhole aria-hidden="true" className="size-3.5"/>Private</span>} actions={<Link href="/profile" prefetch={false} aria-label="Edit profile" title="Edit profile" className={actionButtonClass("quiet",true)}><Pencil className="size-5" aria-hidden="true"/></Link>}/>
     {query.saved==="1"&&<RedirectSuccessToast message="Profile saved." parameter="saved"/>}
     {query.unpublished==="1"&&<RedirectSuccessToast message="Profile unpublished." parameter="unpublished"/>}
-    {result.error?<StatusNotice tone="warning">Your profile could not be loaded. Try again.</StatusNotice>:<>
+    {result.error?<StatusNotice tone="warning" retry>Your profile could not be loaded.</StatusNotice>:<>
       <p className="text-sm text-fg-secondary">Private preview. Only you can see this until you publish it.</p>
       <ProfileCard preview={profilePreview({...result.data??emptyDraft,avatar_style:result.data?.show_avatar_public&&result.data?.show_avatar_project?result.data.avatar_style??defaultAvatar:defaultAvatar,show_avatar_public:true,show_photo_public:false,...(!bookstoreResult.error?bookstoreResult.data??{}:{}),handle:decodeUsernameStatus(usernameResult.data)?.handle??result.data?.handle??null})} privateHeading/>
     </>}

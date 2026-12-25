@@ -4,7 +4,7 @@ import {IdentityCardTrigger} from "@/app/components/identity-card-provider";
 import { Ban, Unlock } from "lucide-react";
 import { useId, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { unblockProfileUser } from "@/app/actions/profile-block";
+import { setProfileBlock,unblockProfileUser } from "@/app/actions/profile-block";
 import { showActionToast } from "@/app/components/action-toast";
 import { StatusNotice } from "@/app/components/status-notice";
 
@@ -14,13 +14,16 @@ export function BlockedProfileList({profiles}:{profiles:BlockedProfile[]}){
   const [error,setError]=useState("");
   const [working,setWorking]=useState<string|null>(null);
   const [pending,startTransition]=useTransition();
-  function unblock(id:string){
+  function unblock({id,handle}:BlockedProfile){
     if(pending)return;
     setWorking(id);setError("");
     startTransition(async()=>{
       try{const result=await unblockProfileUser(id);
         if(!result.ok){setError(result.error??"The block could not be removed.");return;}
-        showActionToast("Account unblocked.");router.refresh();
+        showActionToast("Account unblocked.","success",handle?{action:{label:"Undo",onClick:async()=>{
+          const again=await setProfileBlock(handle,true).catch(()=>null);
+          if(again?.blocked){showActionToast("Blocked again.");router.refresh();}else showActionToast("This account is still unblocked. Open its profile to block it.","error");
+        }}}:{});router.refresh();
       }catch{setError("The block could not be removed. Try again.");}
       finally{setWorking(null);}
     });
@@ -34,7 +37,7 @@ export function BlockedProfileList({profiles}:{profiles:BlockedProfile[]}){
           {profile.handle?<IdentityCardTrigger username={profile.handle} fallbackHref={`/people/${encodeURIComponent(profile.handle)}`} className="flex min-h-11 flex-col justify-center rounded-lg text-sm focus-visible:outline-2 focus-visible:outline-focus-ring">
             <span className="wrap-anywhere font-medium">{profile.name||profile.handle}</span><span className="wrap-anywhere text-xs text-fg-secondary">@{profile.handle}</span></IdentityCardTrigger>:<div className="grid gap-1"><span className="text-sm font-medium">Blocked account</span><span className="text-xs text-fg-secondary">Public profile unavailable · {profile.blockedAt.slice(0,10)}</span></div>}
         </div>
-        <button type="button" disabled={pending} aria-busy={working===profile.id||undefined} aria-label={`Unblock ${profile.handle?"@"+profile.handle:"account blocked "+profile.blockedAt.slice(0,10)+" reference "+profile.id.slice(-6)}`} onClick={()=>unblock(profile.id)} className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full px-3 text-sm font-medium text-md-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring disabled:opacity-60"><Unlock className="size-4" aria-hidden="true"/>Unblock</button>
+        <button type="button" disabled={pending} aria-busy={working===profile.id||undefined} aria-label={`Unblock ${profile.handle?"@"+profile.handle:"account blocked "+profile.blockedAt.slice(0,10)+" reference "+profile.id.slice(-6)}`} onClick={()=>unblock(profile)} className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full px-3 text-sm font-medium text-md-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring disabled:opacity-60"><Unlock className="size-4" aria-hidden="true"/>Unblock</button>
       </li>)}
     </ul>}
     {error&&<StatusNotice tone="error">{error}</StatusNotice>}

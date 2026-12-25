@@ -43,7 +43,7 @@ async function ArticleManager({params,searchParams}:{params:Promise<{slug:string
   }:null;
   return <main className="mx-auto flex w-full max-w-6xl min-w-0 flex-1 flex-col gap-3 px-3 py-4 sm:px-6">
     <PageHeader id="article-manager-heading" title="Articles" actions={ctx.canEdit&&<AddActionLink href={introHref({slug,book:"genesis",chapter:"1"},"new","project")+"&from=manager"} prefetch={false} label="New project article" icon={FilePlus2} iconOnly/>}/>
-    {!listing ? <StatusNotice tone="error">Articles could not be loaded. Please reload and try again.</StatusNotice> :
+    {!listing ? <StatusNotice tone="error" retry>Articles could not be loaded.</StatusNotice> :
       <div className="grid min-w-0 gap-3 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.5fr)]">
         <section aria-label="Project articles" className={`${selected?"hidden md:block":""} min-w-0 rounded-2xl border border-border-subtle bg-md-surface-container p-2`}>
           {query.article&&!selected&&<StatusNotice tone="warning">This article is unavailable in the current project.</StatusNotice>}

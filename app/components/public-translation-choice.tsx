@@ -3,7 +3,7 @@
 import { ArrowLeftRight } from "lucide-react";
 import Link from "next/link";
 import type {NamedComparisonCell} from "@/lib/named-translation-comparison";
-import { useEditionTexts } from "./edition-texts";
+import { retryEditionTexts, useEditionTexts } from "./edition-texts";
 import { SelectMenu } from "./select-menu";
 import { Skeleton } from "./skeleton";
 import { useCallback, useId, useSyncExternalStore, type ReactNode } from "react";
@@ -59,6 +59,7 @@ export function PublicVerseTranslation({ book, osis, project, alternatives, choi
   const fetched = useEditionTexts(book, osis.split(".")[1], edition?.language ? edition.slug : null);
   const waiting = fetched === "loading", failed = fetched === "failed";
   const alternate = !edition || waiting || failed ? undefined : fetched ? (Object.hasOwn(fetched, osis) ? fetched[osis] : undefined) : publicTranslationText(alternatives, selected);
+  const retry = edition && <button type="button" className="inline-flex min-h-11 items-center gap-1 rounded-full px-1 font-medium text-md-primary focus-visible:outline-2 focus-visible:outline-focus-ring" onClick={event => { event.stopPropagation(); retryEditionTexts(book, osis.split(".")[1], edition.slug); }}>Try again</button>;
   if(project&&edition?.kind==="named-base")return <div className="grid min-w-0 gap-2 rounded-xl bg-md-surface-container p-2 md:grid-cols-2" data-translation-comparison role="group" aria-label="Named translation comparison">
     <div className="grid min-w-0 gap-1">
       <p className="text-xs font-medium text-fg-secondary wrap-anywhere" dir="auto">{edition.workingTitle} · {namedCell?.status==="edited"?"Edited":namedCell?.status==="unedited"?"Unedited — original shown":"Unavailable"}</p>
@@ -76,14 +77,14 @@ export function PublicVerseTranslation({ book, osis, project, alternatives, choi
       <p className="text-xs font-medium text-fg-secondary">Compare: <bdi>{edition.title}</bdi></p>
       {alternate
         ? <EditionText language={edition.language}>{alternate}</EditionText>
-        : waiting ? <Skeleton className="h-6 w-full" /> : <p className="text-xs text-fg-secondary">{failed ? "This edition could not be loaded." : "This verse isn’t available in this edition."}</p>}
+        : waiting ? <Skeleton className="h-6 w-full" /> : <p className="text-xs text-fg-secondary">{failed ? <>This edition could not be loaded. {retry}</> : "This verse isn’t available in this edition."}</p>}
     </div>
   </div> : children;
   if (alternate) return <EditionText language={edition?.language}>{alternate}</EditionText>;
   if (waiting) return <Skeleton className="h-12 w-full" />;
   return edition ? <div className="grid gap-1">
     {children}
-    <p className="text-xs leading-snug text-fg-secondary">Default text shown. {failed ? <><bdi>{edition.title}</bdi> could not be loaded.</> : <>Not available in <bdi>{edition.title}</bdi>.</>}</p>
+    <p className="text-xs leading-snug text-fg-secondary">Default text shown. {failed ? <><bdi>{edition.title}</bdi> could not be loaded. {retry}</> : <>Not available in <bdi>{edition.title}</bdi>.</>}</p>
   </div> : children;
 }
 

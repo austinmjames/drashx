@@ -61,7 +61,7 @@ export function ImportPlanner({ sources }: { sources: ImportSource[] }) {
     <fieldset className="flex min-w-0 flex-wrap gap-x-6"><legend className="text-sm font-medium">Include</legend>
       {WORK_KINDS.map(kind => <label key={kind} className="flex min-h-11 items-center gap-2 text-sm"><input type="checkbox" checked={kinds.has(kind)} onChange={() => setKinds(toggle(kinds, kind))} className={check} />{kindLabels[kind]}</label>)}
     </fieldset>
-    {request && (previewError ? <StatusNotice tone="error">{previewError}</StatusNotice> : !preview ? <Skeleton className="h-11 w-full" /> : <section aria-label="Preview" className="grid min-w-0 gap-2">
+    {request && (previewError ? <StatusNotice tone="error" retry={() => setRound(value => value + 1)}>{previewError}</StatusNotice> : !preview ? <Skeleton className="h-11 w-full" /> : <section aria-label="Preview" className="grid min-w-0 gap-2">
       <p role="status" className="text-sm font-medium">{workSummary(preview, selectedKinds)}</p>
       {preview.shared > 0 && <p className="text-sm text-fg-secondary">{preview.shared.toLocaleString("en")} {preview.shared === 1 ? "item" : "items"} also edited by someone else {preview.shared === 1 ? "is" : "are"} left out.</p>}
       {preview.conflicts > 0 && <details className="min-w-0 rounded-2xl border border-border-subtle"><summary className="min-h-11 cursor-pointer px-4 py-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-focus-ring">{preview.conflicts.toLocaleString("en")} {preview.conflicts === 1 ? "verse is" : "verses are"} worded differently. The higher project is used.</summary>

@@ -37,7 +37,7 @@ async function WorkSection({params,searchParams}: {params: Promise<Params>; sear
     <main className="mx-auto grid w-full max-w-3xl gap-4 px-4 py-8 md:px-6">
       <Link className={tapLink} href={sectionReaderHref()}>Section reader</Link>
       <h1 className={pageTitleClass}>Section unavailable</h1>
-      <StatusNotice tone={result.kind === "unconfigured" ? "warning" : "error"}>{result.kind === "unconfigured" ? "The section catalog is not configured." : "This section could not be loaded. Try again later."}</StatusNotice>
+      <StatusNotice tone={result.kind === "unconfigured" ? "warning" : "error"} retry={result.kind === "unconfigured" ? undefined : true}>{result.kind === "unconfigured" ? "The section catalog is not configured." : "This section could not be loaded."}</StatusNotice>
     </main>
   );
   const isQuran=work==="quran";

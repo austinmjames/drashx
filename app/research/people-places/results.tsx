@@ -38,7 +38,7 @@ export function PeoplePlacesSearch({people,places,sourceUrl}:{people:number;plac
   <div className="grid grid-cols-3 gap-1 rounded-full bg-md-surface-container p-1" role="group" aria-label="Entity type">
    {([{id:"all",label:"All"},{id:"person",label:"People"},{id:"place",label:"Places"}] as const).map(item=><button key={item.id} type="button" aria-pressed={kind===item.id} onClick={()=>{setKind(item.id);setPage(1);}} className="min-h-11 rounded-full px-2 text-sm font-medium text-fg-secondary aria-pressed:bg-md-secondary-container aria-pressed:text-fg-primary focus-visible:outline-2 focus-visible:outline-focus-ring">{item.label}</button>)}
   </div>
-  {!current?<div className="grid gap-2" aria-busy="true">{Array.from({length:5},(_,i)=><Skeleton key={i} className="h-20 w-full"/>)}</div>:!result?<div className="grid gap-2"><StatusNotice tone="error">The research catalog could not be loaded.</StatusNotice><button type="button" className={button+" w-fit"} onClick={()=>setAttempt(n=>n+1)}>Try again</button></div>:<>
+  {!current?<div className="grid gap-2" aria-busy="true">{Array.from({length:5},(_,i)=><Skeleton key={i} className="h-20 w-full"/>)}</div>:!result?<StatusNotice tone="error" retry={()=>setAttempt(n=>n+1)}>The research catalog could not be loaded.</StatusNotice>:<>
    <p role="status" className="text-sm text-fg-secondary">{result.total.toLocaleString("en-US")} {result.total===1?"entry":"entries"}</p>
    {!result.items.length?<p className="rounded-2xl bg-md-surface-container p-4 text-sm">No matching people or places. Try another recorded name or alias.</p>:<ul className="divide-y divide-border-subtle rounded-2xl bg-md-surface-container p-1">{result.items.map(item=>{
     const Icon=item.kind==="person"?UserRound:MapPin;

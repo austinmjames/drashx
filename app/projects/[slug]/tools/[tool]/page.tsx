@@ -29,7 +29,7 @@ export default function Page(props: Props) {
   return <Suspense fallback={<ProjectLoading view="detail" />}><Tool {...props} /></Suspense>;
 }
 
-const unreadable = <StatusNotice tone="error">This could not be loaded. Nothing was changed. Reload the page to try again.</StatusNotice>;
+const unreadable = <StatusNotice tone="error" retry>This could not be loaded. Nothing was changed.</StatusNotice>;
 async function Tool({ params, searchParams }: Props) {
   const { slug, tool: key } = await params, tool = projectTool(key);
   if (!tool) notFound();

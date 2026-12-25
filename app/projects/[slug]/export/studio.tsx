@@ -312,7 +312,7 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
       {!validContent && <p role="status">Turn on at least one content option.</p>}
       {!validRange && <p role="status">{values.range==="project"?"Choose the books you want to export.":!book?"Choose a book to export.":"Enter a valid first and last chapter."}</p>}
       {!validCredits && <p role="status">Complete or remove unfinished credits before building your PDF.</p>}
-      {creditCatalog?.unavailable&&<StatusNotice tone="error">Contributor credits could not be checked. Reload before exporting.</StatusNotice>}
+      {creditCatalog?.unavailable&&<StatusNotice tone="error" retry>Contributor credits could not be checked. Try again before exporting.</StatusNotice>}
       {pendingCredit&&<p role="status">Ask contributors to approve their Credit in Profile, or remove the pending credit before building.</p>}
       <div className="flex flex-wrap gap-2">
         <button type="button" className={`${primary} aria-disabled:opacity-55`} disabled={!validContent||!validRange||!printCreditsReady} aria-disabled={!!pending || undefined} onClick={()=>{if(!pending)void request("preview");}}><Eye size={16} aria-hidden/>{pending==="preview"?"Building preview…":"Build preview"}</button>

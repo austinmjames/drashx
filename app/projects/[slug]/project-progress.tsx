@@ -1,5 +1,6 @@
 "use client";
 
+import { StatusNotice } from "@/app/components/status-notice";
 import { ChevronDown, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
@@ -94,7 +95,7 @@ export function ProjectProgress({ progress, slug }: {
         </div>
       </dl>
       {!progress ? (
-        <p className="text-sm text-fg-secondary">Coverage and reply counts could not load. Refresh to try again.</p>
+        <StatusNotice tone="error" retry>Coverage and reply counts could not be loaded.</StatusNotice>
       ) : (
         <details className="group min-w-0 overflow-hidden rounded-2xl bg-md-surface-container">
           <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-3 py-2 font-medium focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-focus-ring [&::-webkit-details-marker]:hidden">

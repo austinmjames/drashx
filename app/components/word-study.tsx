@@ -423,9 +423,11 @@ function StudyCard({
   word,
   token,
   status,
+  onRetry,
   close,
   section = "all",
 }: {
+  onRetry?: () => void;
   word: ActiveWord;
   token: LexiconToken | null;
   status: "loading" | "ready" | "error";
@@ -457,7 +459,7 @@ function StudyCard({
       {showDetails ? (
         <>
           {status === "loading" ? <EntrySkeleton /> : null}
-          {status === "error" ? <StatusNotice tone="error">The lexicon entry could not be loaded.</StatusNotice> : null}
+          {status === "error" ? <StatusNotice tone="error" retry={onRetry}>The lexicon entry could not be loaded.</StatusNotice> : null}
           {status === "ready" && !tokenHasEntry(token) ? (
             <p className="text-[13px] leading-snug text-fg-secondary">No lexicon entry for this word.</p>
           ) : null}
@@ -528,8 +530,10 @@ function SegmentedTransliteration({ segments }: { segments: DisplaySegment[] }) 
 function WordSheet({
   word,
   status,
+  onRetry,
   token,
 }: {
+  onRetry: () => void;
   word: ActiveWord;
   status: "loading" | "ready" | "error";
   token: LexiconToken | null;
@@ -753,7 +757,7 @@ function WordSheet({
         </div>
         <div ref={scrollerRef} className="dx-scroll min-h-0 flex-1 overflow-auto overscroll-contain px-4 pt-1 pb-4">
           <WordStudyTabs osis={word.osisId} position={word.position} project={study.project} naming={study.naming} numbering={study.numbering} onFollow={study.close}
-            info={<StudyCard word={word} token={token} status={status} section="details" />} />
+            info={<StudyCard word={word} token={token} status={status} onRetry={onRetry} section="details" />} />
         </div>
       </div>
     </>
@@ -772,7 +776,7 @@ function WordPopover({
   const study = useWordStudy();
   const cached = resolvedTokens.get(word.osisId) ?? null;
   const [status, setStatus] = useState<"loading" | "ready" | "error">(cached ? "ready" : "loading");
-  const [tokens, setTokens] = useState<LexiconToken[] | null>(cached);
+  const [tokens, setTokens] = useState<LexiconToken[] | null>(cached), [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     if (resolvedTokens.has(word.osisId)) return;
@@ -790,7 +794,8 @@ function WordPopover({
     return () => {
       cancelled = true;
     };
-  }, [word.osisId]);
+  }, [word.osisId, attempt]);
+  const onRetry = () => { setStatus("loading"); setAttempt(value => value + 1); };
 
   const token = tokens?.find((item) => item.position === word.position) ?? null;
   const place = popoverStyle(word.rect, sheet);
@@ -798,7 +803,7 @@ function WordPopover({
 
   if (sheet) {
     return createPortal(
-      <WordSheet word={word} status={status} token={token} />,
+      <WordSheet word={word} status={status} onRetry={onRetry} token={token} />,
       document.body,
     );
   }
@@ -836,7 +841,7 @@ function WordPopover({
         }
       />
       <WordStudyTabs osis={word.osisId} position={word.position} project={study.project} naming={study.naming} numbering={study.numbering} onFollow={study.close} focus={word.focusCard}
-        info={<StudyCard word={word} token={token} status={status} section="details" />} />
+        info={<StudyCard word={word} token={token} status={status} onRetry={onRetry} section="details" />} />
 
     </div>
   );
