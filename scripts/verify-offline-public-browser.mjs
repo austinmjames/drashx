@@ -23,9 +23,9 @@ try{
  await page.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
  page.on("pageerror",err=>console.log("PAGE ERROR",err.message));
  page.on("console",message=>{if(message.type()==="error")console.log("CONSOLE",message.text());});
- await page.goto(base+"/browse");
+ await page.goto(base+"/research/resources");
  await page.evaluate(async()=>{await caches.open("drashx-public-offline-shell-obsolete");await caches.open("unrelated-local-cache");});
- await page.getByRole("link",{name:"Offline reading",exact:true}).click();
+ await page.getByRole("link",{name:/^Offline reading/}).click();
  await page.getByRole("heading",{name:"Offline library"}).waitFor();
  await page.getByText("Select one or more books. Sizes are estimates.").waitFor();
  await page.waitForFunction(()=>navigator.serviceWorker.controller!==null,{timeout:15000});

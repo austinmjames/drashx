@@ -16,7 +16,9 @@ for(const variant of ["primary","tonal","quiet","outlined"] as const){
  assert(label.includes("min-h-11")&&label.includes("min-w-11")&&label.includes("px-4")&&label.includes("text-sm"));
  assert(icon.includes("size-11")&&icon.includes("p-0")&&!icon.includes("px-4"));
  assert(label.includes("focus-visible:before:outline-focus-ring")&&icon.includes("focus-visible:before:outline-focus-ring"));
- assert(label.includes("disabled:opacity-50")&&icon.includes("disabled:opacity-50"));
+ assert(label.includes("disabled:text-fg-secondary")&&icon.includes("disabled:text-fg-secondary"));
+ assert(label.includes("aria-disabled:text-fg-secondary")&&icon.includes("aria-disabled:text-fg-secondary"));
+ if(variant==="primary")assert(label.includes("disabled:before:bg-md-secondary-container")&&icon.includes("aria-disabled:before:bg-md-secondary-container"));
  assert(!label.includes("min-h-12"));
 }
 assert.match(actionButtonClass("tonal"),/before:border-border-subtle.*before:bg-md-dialog.*text-fg-primary/);

@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {dialogSurfaceClass} from "../app/components/dialog-surface";
 import {actionButtonClass} from "../app/components/action-button";
+import {accountControlClass} from "../app/components/account-fields";
 
 const read=(path:string)=>readFileSync(new URL("../"+path,import.meta.url),"utf8");
 for(const token of ["bg-md-dialog","text-fg-primary","border-border-control","backdrop:bg-scrim/50","forced-colors:border-2"]){
@@ -29,4 +30,11 @@ for(const variant of ["primary","tonal","quiet","outlined"] as const){
   assert(actionButtonClass(variant).includes("min-h-11"));
 }
 assert(actionButtonClass("primary",false,true).includes("min-h-12"));
+for(const state of ["disabled","aria-disabled"]){
+  assert(actionButtonClass("primary",true).includes(state+":before:bg-md-secondary-container"), "Unavailable primary actions use the neutral surface");
+  assert(actionButtonClass("primary",true).includes(state+":text-fg-secondary"), "Unavailable primary glyphs are neutral");
+}
+assert(accountControlClass.includes("focus-visible:outline-focus-ring")&&!accountControlClass.includes("outline-md-primary"));
+assert(accountControlClass.includes("focus-visible:border-focus-ring"));
+for(const color of ["#5f6368","#b6b9bd","#635547"]) assert(read("app/globals.css").includes("--focus-ring: "+color));
 console.log("Shared Material 3 action and centered dialog visual tokens, scrim, footer, and auth sizing verified.");
