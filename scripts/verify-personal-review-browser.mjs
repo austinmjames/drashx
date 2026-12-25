@@ -25,7 +25,7 @@ function session(id){const exp=Math.floor(Date.now()/1000)+3600;return "base64-"
 const legacy=documentBySlug("privacy");
 const privacy={...legacy,version:notice.version,publishedAt:notice.publishedAt,title:notice.title,sections:legacy.sections.map(x=>x.heading==="Cookies and analytics"?{...x,paragraphs:["A Supabase cookie is necessary to keep you signed in.",disclosure]}:x)};
 await db.exec(await readFile("supabase/tests/auth_stub.sql","utf8"));
-if(process.env.DRASHX_PUBLIC_PROJECT_FIXTURE==="1")await db.exec("alter table auth.users add column email_confirmed_at timestamptz");
+if(process.env.DRASHX_PUBLIC_PROJECT_FIXTURE==="1"||process.env.DRASHX_PROJECT_BADGE_FIXTURE==="1")await db.exec("alter table auth.users add column email_confirmed_at timestamptz");
 const socialFixture=process.env.DRASHX_SOCIAL_AUTH_FIXTURE==="1";
 const referralCommunityFixture=process.env.DRASHX_REFERRAL_COMMUNITY_FIXTURE==="1";
 const discussionFixture=process.env.DRASHX_PROJECT_DISCUSSION_FIXTURE==="1"||referralCommunityFixture||socialFixture;
@@ -113,7 +113,8 @@ if(importPreviewFixture||integratedProfileFixture||creditPreferencesFixture)awai
 if(managerFixture)await db.exec("update private.book_credit_manager_controls set enabled=true");
 if(projectBioFixture)await db.exec("update private.project_bio_controls set enabled=true");
 if(articleLimitFixture)await db.exec("update private.article_limit_controls set enabled=true");
-if(integratedProfileFixture)await db.exec("update private.custom_avatar_controls set enabled=true");
+if(integratedProfileFixture||identityFixture||badgeFixture)await db.exec("update private.custom_avatar_controls set enabled=true");
+if(badgeFixture)await db.exec("update private.project_publication_controls set enabled=true");
 if(profileSectionsFixture)await db.exec("update private.user_follow_controls set enabled=true;update private.user_block_controls set enabled=true");
 if(discussionFixture)await db.exec("update private.project_publication_controls set enabled=true;update private.project_community_controls set enabled=true;update private.project_discussion_controls set enabled=true");
 if(portfolioFixture)await db.exec("update private.project_publication_controls set enabled=true;update private.work_publication_controls set enabled=true;update private.profile_portfolio_controls set enabled=true;update private.link_share_controls set enabled=true");
@@ -149,7 +150,7 @@ for(let i=0;i<ids.length;i++){
  await db.query("insert into public.profiles(id,full_name,details_prompted_at) values($1,$2,now()) on conflict(id) do update set full_name=excluded.full_name,details_prompted_at=now()",[ids[i],names[i]]);
  await db.query("insert into public.legal_acceptances(user_id,slug,version) select $1,slug,version from public.legal_documents where requires_acceptance",[ids[i]]);
 }
-if(publicProjectFixture)await db.exec("update auth.users set email_confirmed_at=now()");
+if(publicProjectFixture||badgeFixture)await db.exec("update auth.users set email_confirmed_at=now()");
 if(referralFixture)await db.exec("update private.referral_controls set enabled=true;update auth.users set created_at=now()-interval '7 days'");
 // Actual isolated PostgreSQL rows, API adapter executes with the same authenticated role/RLS.
 const q=async(sql,args=[]) => (await db.query(sql,args)).rows;
@@ -171,7 +172,9 @@ if(discussionFixture){
 }
 const commentary=await first("insert into public.commentaries(project_id,verse_id,author_id,sort_order,kind,title,body) values($1,$2,$3,0,'note','Fixture commentary','A private commentary.') returning id",[project.id,verse.id,owner]);
 const otherProject=await first("insert into public.projects(slug,title,owner_id) values('unshared-fixture','Unshared fixture',$1) returning id",[owner]);
-await q("insert into public.project_icons(project_id,shape,fill,symbol,ink,letter) values($1,'book','teal','letter','soft','R'),($2,'paper','gold','star','soft',null)",[project.id,otherProject.id]);
+// Badges from before the current maker stay stored, and are neither shown nor changed.
+await q("insert into public.project_badges(project_id,shape,fill,symbol,ink,letter) values($1,'book','teal','letter','forest','R'),($2,'paper','gold','star','navy',null)",[project.id,otherProject.id]);
+await q("insert into public.project_icons(project_id,shape,symbol,letter) values($1,'scroll','letter','R'),($2,'circle','star-of-david',null)",[project.id,otherProject.id]);
 let compareNtBook,compareNtChapter,compareNtVerse;
 if(comparisonFixture||translationFamilyFixture){
  const add=async(bookId,ch,number,osis,original,body,edition)=>{const row=await first("insert into public.verses(chapter_id,number,osis_id,original_text) values($1,$2,$3,$4) returning id",[ch,number,osis,original]);if(body!==null)await q("insert into public.verse_translations(verse_id,translation_id,body) values($1,$2,$3)",[row.id,edition,body]);return row;};
@@ -311,15 +314,16 @@ const api=createServer(async(req,res)=>{
     if(name==="project_icons"){
       if(projectDetailsFixture&&req.method==="POST"){
         const item=Array.isArray(info)?info[0]:info;
-        return rows("insert into public.project_icons(project_id,shape,fill,symbol,ink,letter) values($1,$2,$3,$4,$5,$6) on conflict(project_id) do update set shape=excluded.shape,fill=excluded.fill,symbol=excluded.symbol,ink=excluded.ink,letter=excluded.letter returning project_id",[item.project_id,item.shape,item.fill,item.symbol,item.ink,item.letter]);
+        assert.deepEqual(Object.keys(item).sort(),["accent","fill","frame","letter","project_id","shape","symbol"]);
+        return rows("insert into public.project_icons(project_id,shape,frame,accent,fill,symbol,letter) values($1,$2,$3,$4,$5,$6,$7) on conflict(project_id) do update set shape=excluded.shape,frame=excluded.frame,accent=excluded.accent,fill=excluded.fill,symbol=excluded.symbol,letter=excluded.letter returning project_id",[item.project_id,item.shape,item.frame,item.accent,item.fill,item.symbol,item.letter]);
       }
       if(projectDetailsFixture&&req.method==="DELETE")return rows("delete from public.project_icons where project_id=$1 returning project_id",[eq(url,"project_id")]);
       return rows("select * from public.project_icons");
     }
     if(name==="public_profile_drafts"){
-      if((identityFixture||projectBioFixture||profileSectionsFixture)&&["POST","PATCH"].includes(req.method)){
+      if((identityFixture||projectBioFixture||profileSectionsFixture||badgeFixture)&&["POST","PATCH"].includes(req.method)){
         const item=Array.isArray(info)?info[0]:info;
-        const safe=["user_id","public_name","handle","bio","status","religion","show_religion","author_url","organization_name","organization_url","project_titles","show_projects","denomination","show_denomination","interests","primary_language","published","search_discoverable","publication_consent_at","publication_privacy_version","image_data","avatar_look","show_avatar_public","show_avatar_project","show_bio_public","show_bio_project","show_status_public","show_primary_language_public","show_interests_public","show_author_website_public","show_organization_name_public","show_organization_website_public","show_photo_public","show_followers_public","show_following_public","bookstore_url","show_bookstore_public"];
+        const safe=["user_id","public_name","handle","bio","status","religion","show_religion","author_url","organization_name","organization_url","project_titles","show_projects","denomination","show_denomination","interests","primary_language","published","search_discoverable","publication_consent_at","publication_privacy_version","image_data","avatar_look","show_bio_public","show_bio_project","show_status_public","show_primary_language_public","show_interests_public","show_author_website_public","show_organization_name_public","show_organization_website_public","show_photo_public","show_followers_public","show_following_public","bookstore_url","show_bookstore_public"];
         const columns=Object.keys(item).filter(k=>safe.includes(k));
         assert.equal(columns.length,Object.keys(item).length,"fixture accepts only known profile fields");
         const values=columns.map(k=>k==="avatar_look"&&item[k]!==null?JSON.stringify(item[k]):item[k]);
@@ -1469,30 +1473,66 @@ try{
     console.log(width,"project-only bio, independent public visibility, live preview, member access and withdrawal PASS");
   }
  }else if(badgeFixture){
-   await q("update public.projects set title='Numash' where id=$1",[project.id]);
-   await q("delete from public.project_icons where project_id=$1",[project.id]);
+   // New icons and avatars are stored beside the old ones: the old rows and the old public copy never change.
+   const oldAvatar={background:"blue",foreground:"navy",icon:"book",letter:null};
+   await q("update public.projects set title='Numash' where id=$1",[project.id]);await q("delete from public.project_icons where project_id=$1",[project.id]);
+   await q("insert into private.profile_publication_policies(version,reviewed_published_at,reviewed_title,reviewed_body_sha256) select version,published_at,title,encode(sha256(convert_to(body,'UTF8')),'hex') from public.legal_documents where slug='privacy' and version=$1 on conflict do nothing",[notice.version]);
+   await q("insert into public.public_profile_drafts(user_id,handle,avatar_style) values($1,private.ensure_username($1),$2::jsonb)",[owner,JSON.stringify(oldAvatar)]);
+   const state=()=>serial(()=>actor(owner,()=>first("select public.my_project_publication($1) data",[project.id]))).then(r=>r.data);
+   const draft=await state();
+   await serial(async()=>assert.equal((await actor(owner,()=>first("select public.set_my_project_publication_details($1,$2,$3,$4,$5::jsonb,$6::date,$7,null,false) data",[project.id,draft.revision,draft.current_title,draft.current_about,JSON.stringify(draft.current_badge),draft.current_start_date,draft.current_collaborator_count]))).data,true));
+   const published=()=>serial(()=>first("select public_id,published,icon,badge from private.project_publications where project_id=$1",[project.id]));
+   const kept=()=>serial(async()=>({badges:await rows("select to_jsonb(b) b from public.project_badges b order by project_id"),publicBadge:(await first("select badge from private.project_publications where project_id=$1",[project.id])).badge,avatar:await first("select avatar_style,show_avatar_public,show_avatar_project from public.public_profile_drafts where user_id=$1",[owner])}));
+   const before=await kept(),icon=()=>serial(()=>first("select shape,frame,accent,fill,symbol,letter from public.project_icons where project_id=$1",[project.id]));
+   assert.equal(before.badges.length,2);assert.equal(before.publicBadge.ink,"forest");assert.deepEqual(before.avatar.avatar_style,oldAvatar);
+   const publicPath="/published-projects/"+(await published()).public_id;
    for(const [width,scheme] of [[320,"dark"],[390,"light"],[768,"dark"],[1280,"light"]]){
      const c=await make(owner,width),p=await c.newPage();p.setDefaultTimeout(18000);await p.emulateMedia({colorScheme:scheme,forcedColors:width===1280?"active":"none"});await p.goto(base+"/projects/review-fixture");
-     const details=p.getByRole("region",{name:"Project details",exact:true});await details.waitFor();await details.locator('[data-automatic-badge] bdi:visible').getByText("N",{exact:true}).waitFor();
-     const edit=details.getByRole("button",{name:"Edit project icon",exact:true});await edit.click();const dialog=p.getByRole("dialog",{name:"Project icon",exact:true});await dialog.waitFor();
-     const shape=dialog.getByRole("group",{name:"Shape",exact:true});const fill=dialog.getByRole("group",{name:"Shape color",exact:true});const symbol=dialog.getByRole("group",{name:"Symbol",exact:true});const ink=dialog.getByRole("group",{name:"Symbol color",exact:true});
-     for(const [group,count] of [[shape,13],[fill,26],[symbol,17],[ink,25]]){assert.equal(await group.getByRole("radio").count(),count);assert(await group.locator(".dx-scroll").evaluate(el=>el.scrollWidth>el.clientWidth));}
-     assert.equal(await symbol.getByRole("radio",{name:"Custom",exact:true}).isChecked(),true);
-     await shape.getByText("Hexagon",{exact:true}).click();await fill.getByText("None",{exact:true}).click();await ink.getByText("Neon Pink",{exact:true}).click();
-     const custom=dialog.getByRole("textbox",{name:"Custom",exact:false});await custom.fill("AB");assert(await dialog.getByRole("button",{name:"Save icon",exact:true}).isDisabled());await custom.fill(width===320?"שָׁ":width===390?"👩‍🔬":width===768?"α":"★");assert(await dialog.getByRole("button",{name:"Save icon",exact:true}).isEnabled());
-     assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-     const glyph=await custom.inputValue();await dialog.getByRole("button",{name:"Save icon",exact:true}).click();await dialog.waitFor({state:"hidden"});const data=await first("select shape,fill,symbol,ink,letter from public.project_icons where project_id=$1",[project.id]);assert.deepEqual(data,{shape:"hexagon",fill:"none",symbol:"letter",ink:"neon-pink",letter:glyph.normalize("NFC")});
-     await p.reload();await details.locator('[data-badge-fill="none"] bdi:visible').getByText(glyph,{exact:true}).waitFor();
-     await edit.click();await dialog.waitFor();assert.equal(await dialog.getByRole("textbox",{name:"Custom",exact:false}).inputValue(),glyph);if(width===1280)assert.equal(await dialog.locator('[data-badge-fill="none"][data-badge-ink="neon-pink"]').first().evaluate(el=>getComputedStyle(el).getPropertyValue("--badge-ink").trim()),"CanvasText");
-     await dialog.getByRole("button",{name:"Reset to automatic",exact:true}).click();await dialog.waitFor({state:"hidden"});assert.equal(await first("select shape from public.project_icons where project_id=$1",[project.id]),undefined);
-     await p.reload();await details.locator('[data-automatic-badge] bdi:visible').getByText("N",{exact:true}).waitFor();await c.close();console.log(width,scheme,"automatic project initial, 13/26/17/25 scroll options, single Unicode glyph, save/reopen/reset PASS");
+     const fits=async()=>assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+     const details=p.getByRole("region",{name:"Project details",exact:true});await details.waitFor();
+     const edit=details.getByRole("button",{name:"Edit project icon",exact:true}),mark=edit.locator("[data-project-badge]");
+     await mark.locator("bdi").getByText("N",{exact:true}).waitFor();assert.equal(await mark.getAttribute("data-automatic-badge"),"true","an old badge shows as the default");
+     const dialog=p.getByRole("dialog",{name:"Project icon",exact:true}),tab=name=>dialog.getByRole("tab",{name,exact:true}).click(),pick=name=>dialog.getByRole("radio",{name,exact:true}).check({force:true});
+     const save=dialog.getByRole("button",{name:"Save project icon",exact:true});
+     await edit.click();await dialog.waitFor();assert.equal(await dialog.evaluate(e=>e.scrollWidth<=e.clientWidth+1),true);await fits();
+     await tab("Symbol");await pick("Letter");const glyph=dialog.getByRole("textbox",{name:"Letter or symbol",exact:true});
+     await glyph.fill("AB");assert(await save.isDisabled());const chosen=width===320?"שָׁ":width===390?"👩‍🔬":width===768?"α":"★";await glyph.fill(chosen);assert(await save.isEnabled());
+     await tab("Shape");await pick("Hexagon");await dialog.getByRole("switch",{name:"Fill",exact:true}).check();await tab("Details");await pick("Laurel");
+     await save.click();await dialog.waitFor({state:"hidden"});
+     const saved=await icon();assert.equal(saved.shape,"hexagon");assert.equal(saved.frame,"laurel");assert.notEqual(saved.fill,"none");assert.equal(saved.symbol,"letter");assert.equal(saved.letter,chosen.normalize("NFC"));
+     assert.deepEqual((await published()).icon,saved,"the public page follows a saved icon");
+     await p.reload();await mark.locator("bdi").getByText(chosen,{exact:true}).waitFor();assert.equal(await mark.getAttribute("data-automatic-badge"),null);
+     // Closing without saving keeps what was there, after asking.
+     await edit.click();await dialog.waitFor();await tab("Shape");assert(await dialog.getByRole("radio",{name:"Hexagon",exact:true}).isChecked());await pick("Circle");
+     await dialog.getByRole("button",{name:"Cancel",exact:true}).click();await p.getByRole("button",{name:"Discard changes",exact:true}).click();await dialog.waitFor({state:"hidden"});assert.deepEqual(await icon(),saved);
+     const guest=await make(null,width),g=await guest.newPage();await g.goto(base+publicPath);await g.getByRole("heading",{name:"Numash",exact:true}).waitFor();await g.locator("main [data-project-badge] bdi").getByText(chosen,{exact:true}).first().waitFor();
+     const member=await make(recipient,width),m=await member.newPage();await m.goto(base+"/projects/review-fixture");const theirs=m.getByRole("region",{name:"Project details",exact:true});await theirs.locator("[data-project-badge] bdi").getByText(chosen,{exact:true}).waitFor();assert.equal(await m.getByRole("button",{name:"Edit project icon",exact:true}).count(),0);
+     // The avatar: the old one shows as the default; a new one saves at once and reaches the project's members.
+     await p.goto(base+"/profile");const avatar=p.getByRole("button",{name:"Edit avatar",exact:true}),builder=p.getByRole("dialog",{name:"Avatar",exact:true}),saveAvatar=builder.getByRole("button",{name:"Save avatar",exact:true});
+     await avatar.locator('[data-avatar="default"]').waitFor();await avatar.click();await builder.waitFor();await builder.getByRole("tab",{name:"Hair",exact:true}).click();await builder.getByRole("radio",{name:"Braid",exact:true}).check({force:true});await saveAvatar.click();await builder.waitFor({state:"hidden"});
+     await avatar.locator('[data-avatar="custom"]').waitFor();await fits();
+     const look=()=>serial(()=>first("select avatar_look from public.public_profile_drafts where user_id=$1",[owner])).then(r=>r.avatar_look);assert.equal((await look()).hair,"braid");
+     const src=await avatar.locator("img").getAttribute("src");await m.goto(base+"/projects/review-fixture?tab=people");await m.locator(`img[data-avatar="custom"][src="${src}"]`).first().waitFor();
+     // Someone outside the project gets neither, and an unpublished profile stays closed.
+     const outside=await serial(()=>actor(null,async()=>({icons:(await rows("select 1 from public.project_icons").catch(()=>[])).length,drafts:(await rows("select 1 from public.public_profile_drafts").catch(()=>[])).length})));assert.deepEqual(outside,{icons:0,drafts:0});
+     await avatar.click();await builder.waitFor();await builder.getByRole("button",{name:"Use the default",exact:true}).click();await saveAvatar.click();await builder.waitFor({state:"hidden"});await avatar.locator('[data-avatar="default"]').waitFor();assert.equal(await look(),null);
+     await m.reload();await m.locator("main").waitFor();assert.equal(await m.locator(`img[src="${src}"]`).count(),0);
+     // Back to the default icon, everywhere.
+     await p.goto(base+"/projects/review-fixture");await edit.click();await dialog.waitFor();await dialog.getByRole("button",{name:"Use the default",exact:true}).click();await save.click();await dialog.waitFor({state:"hidden"});assert.equal(await icon(),undefined);assert.equal((await published()).icon,null);
+     await p.reload();await mark.locator("bdi").getByText("N",{exact:true}).waitFor();await g.reload();await g.locator("main [data-project-badge] bdi").getByText("N",{exact:true}).first().waitFor();
+     assert.deepEqual(await kept(),before,"old badges, the old public copy and the old avatar are untouched");
+     await c.close();await guest.close();await member.close();console.log(width,scheme,"new icon and avatar beside the old: save, letter, cancel, reopen, public page, members, reset PASS");
    }
+   // Hiding the project removes the public copy of a new icon.
+   await serial(()=>actor(owner,()=>q("insert into public.project_icons(project_id,shape,symbol) values($1,'circle','dove')",[project.id])));assert.equal((await published()).icon.symbol,"dove");
+   const shown=await state();await serial(async()=>assert.equal((await actor(owner,()=>first("select public.set_my_project_publication($1,false,$2,'','',null) data",[project.id,shown.revision]))).data,true));assert.equal((await published()).icon,null);
+   const closed=await make(null,390),q1=await closed.newPage();await q1.goto(base+publicPath);assert.equal(await q1.locator("main [data-project-badge]").count(),0);await closed.close();console.log("hidden project keeps no public icon PASS");
  }else if(projectDetailsFixture){
   await q("update public.project_members set role='editor',access_level='full_editor' where project_id=$1 and user_id=$2",[project.id,recipient]);
   for(const [width,scheme] of (process.env.DRASHX_DETAILS_WIDTH?[[Number(process.env.DRASHX_DETAILS_WIDTH),"light"]]:[[320,"dark"],[390,"light"],[768,"dark"],[1280,"dark"]])){
     await q("update public.projects set title='Review fixture',description='Initial About' where id=$1",[project.id]);
     const c=await make(owner,width),p=await c.newPage();p.setDefaultTimeout(20000);await p.emulateMedia({colorScheme:scheme});await p.goto(base+"/projects/review-fixture");
-    const details=p.getByRole("region",{name:"Project details",exact:true});await details.waitFor();
+    const details=p.getByRole("region",{name:"Project details",exact:true});const main=p.getByRole("main");await details.waitFor();
     assert.equal(await details.getByRole("textbox").count(),0);
     const badgeBox=await details.locator("[data-project-identity-badge]").boundingBox(), fieldsBox=await details.locator("[data-project-identity-fields]").boundingBox(), metaBox=await details.locator("[data-project-identity-meta]").boundingBox();
     assert(badgeBox&&fieldsBox&&metaBox&&badgeBox.x+badgeBox.width<=fieldsBox.x&&Math.abs(badgeBox.y-fieldsBox.y)<16&&metaBox.y>=fieldsBox.y+fieldsBox.height);
@@ -1503,22 +1543,22 @@ try{
     const d=await details.boundingBox(),progress=await p.getByRole("region",{name:"Project progress"}).boundingBox();assert(d&&progress&&d.y<progress.y);
     assert.equal(await details.getByText("Started",{exact:true}).count(),1);
     assert.equal(await p.getByRole("region",{name:"Project progress"}).getByText("Started",{exact:true}).count(),0);
-    await details.getByRole("button",{name:"Edit Project name",exact:true}).click();let title=details.getByRole("textbox",{name:"Project name",exact:true});await title.fill("Edited "+width);await title.press("Enter");
-    await details.getByText("Saved.",{exact:true}).waitFor();assert.equal((await first("select title from public.projects where id=$1",[project.id])).title,"Edited "+width);
-    await details.getByRole("button",{name:"Undo Project name change",exact:true}).click();await details.getByText("Restored.",{exact:true}).waitFor();
+    await main.getByRole("button",{name:"Edit Project name",exact:true}).click();let title=main.getByRole("textbox",{name:"Project name",exact:true});await title.fill("Edited "+width);await title.press("Enter");
+    await main.getByText("Saved.",{exact:true}).waitFor();assert.equal((await first("select title from public.projects where id=$1",[project.id])).title,"Edited "+width);
+    await main.getByRole("button",{name:"Undo Project name change",exact:true}).click();await main.getByText("Restored.",{exact:true}).waitFor();
     assert.equal((await first("select title from public.projects where id=$1",[project.id])).title,"Review fixture");
-    await details.getByRole("button",{name:"Edit About",exact:true}).click();let about=details.getByRole("textbox",{name:"About",exact:true});await about.fill("Paragraph one\nParagraph two");await q("update public.projects set title='Independent title update' where id=$1",[project.id]);await details.locator("[data-project-identity-meta]").click();await details.getByText("Saved.",{exact:true}).waitFor();
+    await details.getByRole("button",{name:"Edit About",exact:true}).click();let about=details.getByRole("textbox",{name:"About",exact:true});await about.fill("Paragraph one\nParagraph two");await q("update public.projects set title='Independent title update' where id=$1",[project.id]);await details.locator("[data-project-identity-meta]").click();await main.getByText("Saved.",{exact:true}).waitFor();
     assert.equal((await first("select description from public.projects where id=$1",[project.id])).description,"Paragraph one\nParagraph two");assert.equal((await first("select title from public.projects where id=$1",[project.id])).title,"Independent title update");
     await details.getByRole("button",{name:"Edit About",exact:true}).click();about=details.getByRole("textbox",{name:"About",exact:true});await about.fill("Cancel this");await about.press("Escape");assert.equal(await details.getByRole("textbox").count(),0);
-    await details.getByRole("button",{name:"Edit Project name",exact:true}).click();title=details.getByRole("textbox",{name:"Project name",exact:true});await title.fill("My draft");await q("update public.projects set title='Concurrent change' where id=$1",[project.id]);await title.press("Enter");await details.getByText("Current value: Concurrent change",{exact:true}).waitFor();assert.equal(await title.inputValue(),"My draft");assert.equal((await first("select title from public.projects where id=$1",[project.id])).title,"Concurrent change");await title.press("Escape");
-    const badge=details.getByRole("button",{name:"Edit project icon",exact:true});await badge.click();const dialog=p.getByRole("dialog",{name:"Project icon",exact:true});await dialog.waitFor();await dialog.getByText("Circle",{exact:true}).click();await dialog.getByRole("button",{name:"Close project icon editor",exact:true}).click();await dialog.waitFor({state:"hidden"});assert.equal((await first("select shape from public.project_icons where project_id=$1",[project.id])).shape,"book");
+    await main.getByRole("button",{name:"Edit Project name",exact:true}).click();title=main.getByRole("textbox",{name:"Project name",exact:true});await title.fill("My draft");await q("update public.projects set title='Concurrent change' where id=$1",[project.id]);await title.press("Enter");await main.getByText("Current value: Concurrent change",{exact:true}).waitFor();assert.equal(await title.inputValue(),"My draft");assert.equal((await first("select title from public.projects where id=$1",[project.id])).title,"Concurrent change");await title.press("Escape");
+    const badge=details.getByRole("button",{name:"Edit project icon",exact:true});await badge.click();const dialog=p.getByRole("dialog",{name:"Project icon",exact:true});await dialog.waitFor();const circle=async()=>{await dialog.getByRole("tab",{name:"Shape",exact:true}).click();await dialog.getByRole("radio",{name:"Circle",exact:true}).check({force:true});},saveIcon=dialog.getByRole("button",{name:"Save project icon",exact:true});await circle();await dialog.getByRole("button",{name:"Cancel",exact:true}).click();await p.getByRole("button",{name:"Discard changes",exact:true}).click();await dialog.waitFor({state:"hidden"});assert.equal((await first("select shape from public.project_icons where project_id=$1",[project.id])).shape,"scroll");
     if(width===390){
-      await badge.click();await dialog.getByText("Circle",{exact:true}).click();await dialog.getByRole("button",{name:"Save icon",exact:true}).click();await dialog.waitFor({state:"hidden"});
+      await badge.click();await circle();await saveIcon.click();await dialog.waitFor({state:"hidden"});
       assert.equal((await first("select shape from public.project_icons where project_id=$1",[project.id])).shape,"circle");
-      await badge.click();await dialog.getByRole("button",{name:"Reset to automatic",exact:true}).click();await dialog.waitFor({state:"hidden"});assert.equal(await first("select shape from public.project_icons where project_id=$1",[project.id]),undefined);
-      await q("insert into public.project_icons(project_id,shape,fill,symbol,ink,letter) values($1,'book','teal','letter','soft','R')",[project.id]);
+      await badge.click();await dialog.getByRole("button",{name:"Use the default",exact:true}).click();await saveIcon.click();await dialog.waitFor({state:"hidden"});assert.equal(await first("select shape from public.project_icons where project_id=$1",[project.id]),undefined);
+      await q("insert into public.project_icons(project_id,shape,symbol,letter) values($1,'scroll','letter','R')",[project.id]);
       const editor=await make(recipient,width),ep=await editor.newPage();await ep.goto(base+"/projects/review-fixture");const ed=ep.getByRole("region",{name:"Project details",exact:true});
-      await ed.getByRole("button",{name:"Edit About",exact:true}).click();let ta=ed.getByRole("textbox",{name:"About",exact:true});await ta.fill("Editor About");await ed.getByRole("button",{name:"Done editing About",exact:true}).click();await ed.getByText("Saved.",{exact:true}).waitFor();assert.equal((await first("select description from public.projects where id=$1",[project.id])).description,"Editor About");assert.equal(await ed.getByRole("button",{name:"Edit project icon",exact:true}).count(),0);
+      await ed.getByRole("button",{name:"Edit About",exact:true}).click();let ta=ed.getByRole("textbox",{name:"About",exact:true});await ta.fill("Editor About");await ed.getByRole("button",{name:"Done editing About",exact:true}).click();await ep.getByRole("main").getByText("Saved.",{exact:true}).waitFor();assert.equal((await first("select description from public.projects where id=$1",[project.id])).description,"Editor About");assert.equal(await ed.getByRole("button",{name:"Edit project icon",exact:true}).count(),0);
       await editor.close();
     }
     assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
@@ -1943,13 +1983,11 @@ try{
    if(width===320){
     assert.equal(await username.getAttribute("readonly"),null);
     await username.fill("chosen-fixture-writer");
-    await p.getByText("More profile details",{exact:true}).click();
-    await p.getByRole("group",{name:"Avatar icon"}).getByRole("button",{name:"Book",exact:true}).click();
-    await p.getByLabel("Show avatar to my project collaborators").check();
+    await p.getByRole("button",{name:"Edit avatar",exact:true}).click();const builder=p.getByRole("dialog",{name:"Avatar",exact:true});await builder.getByRole("tab",{name:"Hair",exact:true}).click();await builder.getByRole("radio",{name:"Braid",exact:true}).check({force:true});await builder.getByRole("button",{name:"Save avatar",exact:true}).click();await builder.waitFor({state:"hidden"});
     assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     await p.getByRole("button",{name:"Save profile",exact:true}).click();await p.waitForURL(u=>u.pathname==="/profile/view");
-    const saved=await serial(()=>first("select d.handle,d.avatar_look,d.show_avatar_project,d.published from public.public_profile_drafts d where d.user_id=$1",[owner]));
-    assert.equal(saved.handle,"chosen-fixture-writer");assert.equal(saved.avatar_look.icon,"book");assert(saved.show_avatar_project&&!saved.published);
+    const saved=await serial(()=>first("select d.handle,d.avatar_look,d.published from public.public_profile_drafts d where d.user_id=$1",[owner]));
+    assert.equal(saved.handle,"chosen-fixture-writer");assert.equal(saved.avatar_look.hair,"braid");assert(!saved.published);
     await p.goto(base+"/profile");await username.waitFor();assert.equal(await username.inputValue(),"chosen-fixture-writer");assert.equal(await username.getAttribute("readonly"),"");
     await p.goto(base+"/people/chosen-fixture-writer");await p.waitForURL(u=>u.pathname==="/profile/view");
     const guest=await make(null,width),guestPage=await guest.newPage();await guestPage.goto(base+"/people/chosen-fixture-writer");await guestPage.getByText("Page not found",{exact:true}).waitFor();assert.equal(await guestPage.getByText(chosen,{exact:true}).count(),0);await guest.close();
@@ -2587,7 +2625,7 @@ try{
   await ap.waitForFunction(id=>document.activeElement?.getAttribute("data-commentary-reply")===String(id),saved.id);
   if(width>=768)await target.hover();await target.getByRole("button",{name:"Resolve reply"}).click();await target.getByRole("button",{name:"Reopen reply"}).waitFor();await authorPane.getByRole("link",{name:"Return to review queue"}).click();await ap.waitForURL(url=>url.pathname==="/review");assert.equal(await ap.getByRole("button",{name:new RegExp("Please review fixture "+width)}).count(),0);await mainSelector.click();const afterResolve=ap.getByRole("dialog",{name:"Projects",exact:true});await afterResolve.waitFor();const expectedAfter=await serial(()=>actor(owner,()=>first("select attention from public.personal_review_project_attention() where project_id=$1",[project.id])));const countAfter=Number(expectedAfter?.attention??0);const badgeAfter=afterResolve.locator('[data-current-project="review-fixture"] [data-review-attention]').or(afterResolve.getByRole("link").filter({hasText:"Review fixture"}).locator("[data-review-attention]"));assert.equal(await badgeAfter.count(),countAfter?1:0);if(countAfter)assert.equal(await badgeAfter.getAttribute("data-review-attention"),String(countAfter));await afterResolve.getByRole("button",{name:"Close projects"}).click();
   await ap.getByRole("link",{name:/Mentions/}).click();await ap.getByRole("button",{name:new RegExp("Please review fixture "+width)}).waitFor();
-  await tp.goto(base+"/review?mode=mentions&project=review-fixture");await tp.getByRole("button",{name:new RegExp("Please review fixture "+width)}).click();await tp.waitForURL(url=>url.searchParams.get("reply")===String(saved.id));const taggedPane=width<768?tp.getByRole("dialog",{name:"Commentary"}):tp.getByRole("complementary",{name:"Commentary panel"});const taggedReply=taggedPane.locator(`[data-commentary-reply="${saved.id}"]`);await taggedReply.waitFor();assert.equal(await taggedReply.getByRole("button",{name:/Resolve reply|Reopen reply/}).count(),0);if(width<768){const identity=taggedPane.locator("[data-studio-project-context]");await identity.locator('button[aria-haspopup="dialog"] [data-project-badge][data-badge-fill="teal"][data-badge-ink="forest"]').waitFor();assert.equal(await identity.locator("span").filter({hasText:"Review fixture"}).count()>0,true);}else await tp.locator('[data-project-context]:visible button[aria-haspopup="dialog"] [data-badge-fill="teal"]').waitFor();
+  await tp.goto(base+"/review?mode=mentions&project=review-fixture");await tp.getByRole("button",{name:new RegExp("Please review fixture "+width)}).click();await tp.waitForURL(url=>url.searchParams.get("reply")===String(saved.id));const taggedPane=width<768?tp.getByRole("dialog",{name:"Commentary"}):tp.getByRole("complementary",{name:"Commentary panel"});const taggedReply=taggedPane.locator(`[data-commentary-reply="${saved.id}"]`);await taggedReply.waitFor();assert.equal(await taggedReply.getByRole("button",{name:/Resolve reply|Reopen reply/}).count(),0);if(width<768){const identity=taggedPane.locator("[data-studio-project-context]");await identity.locator('button[aria-haspopup="dialog"] [data-project-badge]:not([data-automatic-badge])').waitFor();assert.equal(await identity.locator("span").filter({hasText:"Review fixture"}).count()>0,true);}else await tp.locator('[data-project-context]:visible button[aria-haspopup="dialog"] [data-badge-fill="teal"]').waitFor();
   const counts=await serial(()=>actor(viewer,()=>first("select * from public.personal_review_summary()")));assert.equal(Number(counts.unresolved),0);assert.equal(Number(counts.unread),0);
   const ownReply=thread.locator(`[data-commentary-reply="${saved.id}"]`);if(width>=768)await ownReply.hover();await ownReply.getByRole("button",{name:"Reply options",exact:true}).click();await cp.getByRole("button",{name:"Edit reply",exact:true}).click();const editor=ownReply.getByRole("textbox",{name:"Reply text"});await editor.fill(ownerLabel+" revised fixture "+width);await ownReply.getByRole("button",{name:"Save reply",exact:true}).click();await ownReply.getByText("revised fixture "+width,{exact:false}).first().waitFor();
   let updated;for(let attempt=0;attempt<30;attempt++){updated=await serial(()=>first("select body,mention_targets from public.project_commentary_discussions where id=$1",[saved.id]));if(updated.body.includes("revised fixture"))break;await sleep(300);}assert(updated.body.includes("revised fixture"));assert.deepEqual(updated.mention_targets.map(x=>x.user_id),[owner]);await tp.goto(base+"/review?mode=mentions&project=review-fixture");await tp.getByText("No replies have mentioned you yet.",{exact:true}).waitFor();
