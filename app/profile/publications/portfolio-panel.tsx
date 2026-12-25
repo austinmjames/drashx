@@ -4,7 +4,7 @@ import { accountButtonClass,accountControlClass,accountSecondaryButtonClass } fr
 import { PendingSubmitButton } from "@/app/components/pending-submit-button";
 import { PortfolioWorkPicker } from "./portfolio-work-picker";
 import type { PortfolioState } from "@/lib/profile-portfolio";
-import { ProfileVisibilitySwitch } from "../profile-visibility-switch";
+import { Switch } from "@/app/components/switch";
 import { saveProfilePortfolio } from "./portfolio-action";
 export function PortfolioPanel({state,query}:{state:PortfolioState;query:string}){
  const hasPublic=state.showWorks||state.showProjects||state.showCommentary||state.showArticles;
@@ -16,10 +16,10 @@ export function PortfolioPanel({state,query}:{state:PortfolioState;query:string}
  {state.enabled?<>
  <form action="/profile/publications" className="flex min-w-0 gap-2" role="search"><label className="min-w-0 flex-1"><span className="sr-only">Search approved works</span><input name="q" type="search" defaultValue={query} className={accountControlClass+" w-full min-w-0"} placeholder="Search approved works" maxLength={100}/></label><button className={accountSecondaryButtonClass} type="submit"><Search aria-hidden="true" className="size-4"/> Search</button></form>
  <form action={saveProfilePortfolio} className="grid min-w-0 gap-3"><input type="hidden" name="revision" value={state.revision}/>
- <div className="grid gap-1"><ProfileVisibilitySwitch name="showWorks" label="Show selected published works" checked={state.showWorks} grouped/>
- <ProfileVisibilitySwitch name="showProjects" label="Show count of projects with my published work" checked={state.showProjects} grouped/>
- <ProfileVisibilitySwitch name="showCommentary" label="Show count of my published commentary" checked={state.showCommentary} grouped/>
- <ProfileVisibilitySwitch name="showArticles" label="Show count of my published articles" checked={state.showArticles} grouped/></div>
+ <div className="grid gap-1"><Switch name="showWorks" label="Show selected published works" defaultChecked={state.showWorks} grouped/>
+ <Switch name="showProjects" label="Show count of projects with my published work" defaultChecked={state.showProjects} grouped/>
+ <Switch name="showCommentary" label="Show count of my published commentary" defaultChecked={state.showCommentary} grouped/>
+ <Switch name="showArticles" label="Show count of my published articles" defaultChecked={state.showArticles} grouped/></div>
  <p className="text-xs text-fg-secondary">Published translation totals are unavailable until translations can be independently published.</p>
  <PortfolioWorkPicker key={state.revision+":"+query} works={state.candidates} selected={state.selected}/>
  {state.selected.length>visibleSelected.length&&<p className="text-xs text-fg-secondary">Some previously selected works are no longer public. They are omitted and removed on the next save.</p>}

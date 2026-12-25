@@ -6,8 +6,8 @@ Read from the code, not by viewing every screen. "Not built" means no matching c
 
 | Status | Meaning | Rows |
 | --- | --- | --- |
-| Shared | A shared part exists; use it | 35 |
-| One place | Built, but inside one screen or copied | 29 |
+| Shared | A shared part exists; use it | 36 |
+| One place | Built, but inside one screen or copied | 28 |
 | Partly | Some of the row is built | 33 |
 | Not built | No matching code | 37 |
 | Decided against | A later decision rules it out | 3 |
@@ -16,10 +16,10 @@ Read from the code, not by viewing every screen. "Not built" means no matching c
 
 These are patterns the app already repeats. Do one at a time and change no other styling with it.
 
-1. **Switch** (UI-03): four copies, in `reader-options.tsx`, `profile-visibility-switch.tsx`, `credit-fields.tsx` and `notification-filters.tsx`. Make one shared switch.
+1. **Switch** (UI-03): done, except the one in `reader-options.tsx`. Use `Switch` in forms and settings.
 2. **Tabs** (UI-04): five tab lists, in `ProjectIconBuilder.tsx`, `word-study-tabs.tsx`, `intro-panel.tsx`, `custom-avatar-builder.tsx` and `settings-segments.tsx`. Share the keyboard handling and look.
-3. **Dialogs** (UI-06): move the remaining 15 to `ModalDialog`. The list is in COMPONENTS.md.
-4. **Text boxes** (UI-02): move the remaining 8 to `Field` and `inputClass`.
+3. **Dialogs** (UI-06): move the remaining 11 to `ModalDialog`. The list is in COMPONENTS.md.
+4. **Text boxes** (UI-02): done.
 5. **Empty message** (HOM-06): each screen words and styles its own. Make one with a line of text and one action.
 6. **Copy button** (PRJ-04, SOC-06): seven files call the clipboard themselves. Extend `copy-link.tsx`.
 7. **Load more** (RES-06): one shared control with a retry.
@@ -103,11 +103,11 @@ These are patterns the app already repeats. Do one at a time and change no other
 | PRO-07 | Sign-In / Registration Card | Shared | `app/components/social-auth-options.tsx` |  |
 | PRO-08 | Password Strength / Verification / Reset Flow | Partly | `app/register/registration-form.tsx` | No strength meter |
 | UI-01 | Button Family | Shared | `app/components/action-button.tsx` |  |
-| UI-02 | Text Input, Textarea, Select & Combobox | Shared | `app/components/form-field.tsx` | With SelectMenu; 8 text boxes still to move |
-| UI-03 | Toggle, Checkbox & Radio Controls | One place |  | Four separate switches |
+| UI-02 | Text Input, Textarea, Select & Combobox | Shared | `app/components/form-field.tsx` | With SelectMenu |
+| UI-03 | Toggle, Checkbox & Radio Controls | Shared | `app/components/switch.tsx` | The reader options switch still to move |
 | UI-04 | Tabs (Underline & Pill Variants) | One place |  | Five separate tab lists |
 | UI-05 | Mobile Bottom Sheet | Shared | `app/components/modal-dialog.tsx` |  |
-| UI-06 | Desktop Anchored Popover & Modal Dialog | Shared | `app/components/modal-dialog.tsx` | 15 dialogs still to move |
+| UI-06 | Desktop Anchored Popover & Modal Dialog | Shared | `app/components/modal-dialog.tsx` | 11 dialogs still to move |
 | UI-07 | Persistent Actionable Toast | Shared | `app/components/action-toast.tsx` |  |
 | UI-08 | Pending / aria-busy & Skeleton States | Shared | `app/components/skeleton.tsx` |  |
 | UI-09 | Error / Status Notice Banner | Shared | `app/components/status-notice.tsx` |  |

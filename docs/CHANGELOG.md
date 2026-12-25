@@ -7,6 +7,7 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 ### Local candidate, awaiting review
 Branch `claude/keen-planck-6cfb80`. Pull request #589, open. Nothing here is applied to the hosted database.
 
+- One shared on/off switch in Profile, credits and Review, and one text box style in maps and export. The translation name, edit-as-admin, analytics and share dialogs now use the shared dialog. (#497, #498)
 - Compared all 137 rows of the Components Library sheet with the code, with a short list of what to share next. See `docs/COMPONENT-CROSSWALK.md`. (#496)
 - Added an Admin page for site administrators, reached from Settings, with open and closed message reports. The database decides who is an administrator, and nobody is until the owner adds an account. See `docs/qa/direct-messages.md`. (#272)
 - Prepared Privacy Policy 2026-12-24.1, covering following, blocking, messages, reports and importing your own work. Not published: run `supabase/publish/2026-12-24.1-privacy.sql` after the app is live. (#272, #280)

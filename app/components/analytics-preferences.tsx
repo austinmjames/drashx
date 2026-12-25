@@ -1,14 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { ChevronRight, Shield, X } from "lucide-react";
+import { ChevronRight, Shield } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import {
   getAnalyticsChoice, setAnalyticsChoice, subscribeAnalyticsChoice, type AnalyticsChoiceSnapshot,
 } from "@/lib/analytics-preference-store";
 import { analyticsNoticeVersion, publicAnalyticsPage, type AnalyticsChoice } from "@/lib/analytics-privacy";
-import { accountSecondaryButtonClass } from "./account-fields";
+import { actionButtonClass } from "./action-button";
+import { ModalDialog } from "./modal-dialog";
 import { StatusNotice } from "./status-notice";
 
 const pendingSnapshot = (): AnalyticsChoiceSnapshot | null => null;
@@ -71,34 +72,23 @@ export function AnalyticsConsent() {
 
 export function AnalyticsPreferences({row=false}:{row?:boolean} = {}) {
   const choice = useAnalyticsPreference();
-  const dialog = useRef<HTMLDialogElement>(null);
-  const trigger = useRef<HTMLButtonElement>(null);
-  const headingId = useId();
+  const [open, setOpen] = useState(false);
   const [error, setError] = useState("");
   return <>
-    <button ref={trigger} type="button" aria-haspopup="dialog"
+    <button type="button" aria-haspopup="dialog"
       className={row?"flex min-h-11 w-full min-w-0 items-center gap-3 rounded-lg px-2 py-2 text-start text-sm hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring":"inline-flex min-h-11 min-w-0 items-center gap-2 rounded-full px-2 text-start text-sm underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring md:px-3"}
-      onClick={() => { setError(""); dialog.current?.showModal(); }}>
+      onClick={() => { setError(""); setOpen(true); }}>
       <Shield aria-hidden="true" className="size-4 shrink-0"/><span className={row?"flex-1":undefined}>Analytics preferences</span>{row&&<ChevronRight className="size-4 shrink-0 text-fg-secondary rtl:rotate-180" aria-hidden="true"/>}
     </button>
-    <dialog ref={dialog} aria-labelledby={headingId} onClose={() => trigger.current?.focus({preventScroll:true})}
-      className="fixed inset-0 m-auto w-[min(26rem,calc(100%-2rem))] rounded-2xl bg-md-dialog p-4 text-fg-primary shadow-xl ring-1 ring-border-subtle backdrop:bg-scrim/45">
-      <div className="mb-2 flex items-center justify-between gap-3">
-        <h2 id={headingId} className="font-semibold">Analytics preferences</h2>
-        <button type="button" aria-label="Close analytics preferences"
-          className={`${accountSecondaryButtonClass} !min-h-11 min-w-11 !px-0`} onClick={() => dialog.current?.close()}>
-          <X className="size-4" aria-hidden="true"/>
-        </button>
-      </div>
-      <p className="mb-3 text-sm leading-snug text-fg-secondary">
-        {choice === "protected" ? "Your browser’s privacy signal keeps analytics off." :
-          choice === "allow" ? "Analytics is on. Choose No thanks to turn it off." : "Analytics is off."}
-      </p>
-      {choice !== "protected" && <AnalyticsChoices onChoose={next => {
-        if (setAnalyticsChoice(next)) dialog.current?.close();
+    {open && <ModalDialog title="Analytics preferences" onClose={() => setOpen(false)}
+      description={choice === "protected" ? "Your browser’s privacy signal keeps analytics off." :
+        choice === "allow" ? "Analytics is on. Choose No thanks to turn it off." : "Analytics is off."}
+      footer={<button type="button" className={actionButtonClass("quiet")} onClick={() => setOpen(false)}>Close</button>}>
+      {choice !== "protected" && <div className="mt-3"><AnalyticsChoices onChoose={next => {
+        if (setAnalyticsChoice(next)) setOpen(false);
         else setError("Your preference couldn’t be saved. Analytics is off in this tab.");
-      }}/>}
+      }}/></div>}
       {error && <div className="mt-2"><StatusNotice tone="error">{error}</StatusNotice></div>}
-    </dialog>
+    </ModalDialog>}
   </>;
 }

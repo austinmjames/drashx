@@ -3,7 +3,7 @@ import {infoPillClass} from "@/app/components/neutral-pill";
 import {decodeContributionTotals} from "@/lib/profile-portfolio";
 import {profileSectionVisibilityColumns,profileSectionVisibilityFields,emptyProfileSectionVisibility,readProfileSectionVisibility} from "@/lib/profile-section-visibility";
 import {safePrivateCount} from "@/lib/profile-follow";
-import {ProfileVisibilitySwitch} from "./profile-visibility-switch";
+import { Switch } from "@/app/components/switch";
 import { ProfileVisibilityControl } from "./profile-visibility-control";
 import {decodeProjectBioVisibility} from "@/lib/project-member-bios";
 import {loadPublicationCredit,loadProjectCreditSettings} from "@/lib/publication-credit-data";
@@ -144,16 +144,16 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
             {privacy&&<input type="hidden" name="profile_privacy_version" value={privacy.version}/>}
             <ProfileVisibilityControl published={d.published} discoverable={d.search_discoverable??false} canDiscover={hasDiscovery}/>
             {bioVisibility&&<input type="hidden" name="public_bio_present" value="1"/>}
-            {bioVisibility&&!sectionVisibility&&<div className="grid gap-1"><ProfileVisibilitySwitch name="show_bio_public" label="Show bio on my public profile" checked={bioVisibility.publicVisible}/><p className="text-xs text-fg-secondary">This only applies if your profile is published.</p></div>}
+            {bioVisibility&&!sectionVisibility&&<div className="grid gap-1"><Switch name="show_bio_public" label="Show bio on my public profile" defaultChecked={bioVisibility.publicVisible}/><p className="text-xs text-fg-secondary">This only applies if your profile is published.</p></div>}
             {sectionVisibility&&<fieldset className="mt-2 grid min-w-0 gap-0.5 border-t border-border-subtle pt-2">
               <legend className="text-xs font-semibold text-fg-secondary">Public profile details</legend>
               <p className="text-xs text-fg-secondary">Choose which details appear publicly. Relationship counts show totals, not individual identities.</p>
               <input type="hidden" name="profile_section_visibility_present" value="1"/>
-              {sectionVisibility.show_photo_public&&<input type="hidden" name="show_photo_public" value="1"/>}{profileSectionVisibilityFields.filter(([key])=>key!=="show_photo_public").map(([key,title])=><ProfileVisibilitySwitch key={key} name={key} label={key==="show_bio_public"?"Show bio on my public profile":title} checked={sectionVisibility[key]} grouped/>)}
+              {sectionVisibility.show_photo_public&&<input type="hidden" name="show_photo_public" value="1"/>}{profileSectionVisibilityFields.filter(([key])=>key!=="show_photo_public").map(([key,title])=><Switch key={key} name={key} label={key==="show_bio_public"?"Show bio on my public profile":title} defaultChecked={sectionVisibility[key]} grouped/>)}
             </fieldset>}
             {bioVisibility&&(bioVisibility.enabled||bioVisibility.visible)&&<div className="mt-2 grid gap-1 border-t border-border-subtle pt-2">
               <input type="hidden" name="project_bio_present" value="1"/>
-              <ProfileVisibilitySwitch name="show_bio_project" label="Show my bio to project collaborators" checked={bioVisibility.visible}/>
+              <Switch name="show_bio_project" label="Show my bio to project collaborators" defaultChecked={bioVisibility.visible}/>
               <p className="text-xs text-fg-secondary">Shared only with current members of projects you belong to, even when your public profile is private. Change or withdraw this choice at any time. Saving applies it.</p>
               {!bioVisibility.enabled&&<p className="text-xs text-fg-secondary">Sharing is paused; you can still withdraw your saved choice.</p>}
             </div>}
@@ -173,7 +173,7 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
               <label className={label}>Author website<input name="author_url" type="url" placeholder="https://" className={field} defaultValue={d.author_url} maxLength={300}/></label>
               <label className={label}>Organization name<input name="organization_name" className={field} defaultValue={d.organization_name} maxLength={120}/></label>
               <label className={label}>Organization website<input name="organization_url" type="url" placeholder="https://" className={field} defaultValue={d.organization_url} maxLength={300}/></label>
-              {bookstoreAvailable&&<><input type="hidden" name="bookstore_visibility_present" value="1"/><label className={label}>Bookstore<input name="bookstore_url" type="url" placeholder="https://" className={field} defaultValue={d.bookstore_url??""} maxLength={300}/></label><ProfileVisibilitySwitch name="show_bookstore_public" label="Show bookstore on my public profile" checked={d.show_bookstore_public===true} grouped/></>}
+              {bookstoreAvailable&&<><input type="hidden" name="bookstore_visibility_present" value="1"/><label className={label}>Bookstore<input name="bookstore_url" type="url" placeholder="https://" className={field} defaultValue={d.bookstore_url??""} maxLength={300}/></label><Switch name="show_bookstore_public" label="Show bookstore on my public profile" defaultChecked={d.show_bookstore_public===true} grouped/></>}
             </div>
           </details>
           <details name="profile-panel" open={initialPanel==="visibility"} className={`${section} group`}>

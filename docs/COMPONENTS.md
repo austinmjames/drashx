@@ -10,6 +10,7 @@ This lists what is in the code. [COMPONENT-CROSSWALK.md](COMPONENT-CROSSWALK.md)
 | --- | --- | --- |
 | Buttons | `actionButtonClass`, `AddAction` | `app/components/action-button.tsx` |
 | Form fields | `Field`, `inputClass`, `fieldClass` | `app/components/form-field.tsx` |
+| On/off switch | `Switch`, `SwitchTrack` | `app/components/switch.tsx` |
 | Menus and selects | `SelectMenu`, `FormSelectMenu` | `app/components/select-menu.tsx` |
 | Dialog or bottom sheet | `ModalDialog` | `app/components/modal-dialog.tsx` |
 | Confirm an action | `useActionConfirmation` | `app/components/action-confirmation.tsx` |
@@ -26,14 +27,12 @@ This lists what is in the code. [COMPONENT-CROSSWALK.md](COMPONENT-CROSSWALK.md)
 
 In priority order. Move one screen at a time and check its focus, Escape and phone layout.
 
-### 1. Dialogs with their own surface (15 of 21)
+### 1. Dialogs with their own surface (11 of 17)
 
 Swap the hand-written `<dialog>` for `ModalDialog`, as in `articles/article-actions.tsx`: render it only while open, and pass `title`, `footer`, `busy` and `onClose`. Menus anchored to a button can stay as they are.
 
-- `app/components/analytics-preferences.tsx`
 - `app/components/identity-card-provider.tsx`
 - `app/components/mobile-workspace-navigation.tsx`
-- `app/components/published-work-share.tsx`
 - `app/components/referral-reminder.tsx`
 - `app/components/scripture-search-dialog.tsx`
 - `app/components/sticky-chapter-header.tsx`
@@ -42,20 +41,11 @@ Swap the hand-written `<dialog>` for `ModalDialog`, as in `articles/article-acti
 - `app/projects/[slug]/project-badge-settings.tsx`
 - `app/projects/[slug]/commentary/[book]/[chapter]/commentary-card.tsx`
 - `app/projects/[slug]/commentary/[book]/[chapter]/commentary-reply.tsx`
-- `app/projects/[slug]/commentary/[book]/[chapter]/other-author-edit-dialog.tsx`
 - `app/projects/[slug]/commentary/[book]/[chapter]/studio-shell.tsx`
-- `app/projects/[slug]/commentary/[book]/[chapter]/translation-lock-dialog.tsx`
 
-### 2. Text boxes with their own classes (8)
+### 2. Text boxes with their own classes (0)
 
-- `app/profile/page.tsx`
-- `app/projects/book-picker.tsx`
-- `app/browse/[[...path]]/page.tsx`
-- `app/research/maps-timelines/workspace.tsx`
-- `app/projects/[slug]/export/layout-templates.tsx`
-- `app/projects/[slug]/export/studio.tsx`
-- `app/projects/[slug]/maps/map-editor.tsx`
-- `app/projects/[slug]/tools/alignment-tool.tsx`
+None.
 
 ### 3. Shared files nothing imports (9)
 
@@ -71,15 +61,15 @@ Check for dynamic use before deleting.
 - `app/components/project-passage-picker.tsx`
 - `app/components/writing-goal.tsx`
 
-## Every shared component (117)
+## Every shared component (118)
 
 "Used by" counts files that import it directly. Routes include indirect use.
 
 | File | Exports | Used by | Routes |
 | --- | --- | --- | --- |
-| `account-fields.tsx` | `accountControlClass`, `accountButtonClass`, `accountSecondaryButtonClass`, `authenticationButtonClass`, `ProfileInitials` | 88 | every page |
+| `account-fields.tsx` | `accountControlClass`, `accountButtonClass`, `accountSecondaryButtonClass`, `authenticationButtonClass`, `ProfileInitials` | 85 | every page |
 | `account-prefs-sync.tsx` | `AccountPrefsSync` | 1 | every page |
-| `action-button.tsx` | `actionButtonClass`, `AddAction`, `AddActionLink` | 62 | every page |
+| `action-button.tsx` | `actionButtonClass`, `AddAction`, `AddActionLink` | 66 | every page |
 | `action-confirmation.tsx` | `useActionConfirmation` | 25 | every page |
 | `action-toast.tsx` | `captureToastReturnFocus`, `findDialogFocusFallback`, `resolveToastDurationMs`, `getActionToastSnapshot`, `getActionToastHoldState`, `dismissActionToast`, `dismissActionToastFromEscape`, `pauseActionToastTimer`, `resumeActionToastTimer`, `setActionToastHovered`, `setActionToastFocused`, `triggerActionToastAction`, `showActionToast`, `ActionToastViewport`, `RedirectSuccessToast`, `RedirectErrorToast` | 41 | every page |
 | `analytics-preferences.tsx` | `AnalyticsConsent`, `AnalyticsPreferences` | 3 | every page |
@@ -93,7 +83,7 @@ Check for dynamic use before deleting.
 | `dx-monogram.tsx` | `DX_PATH`, `DxMonogram` | 6 | every page |
 | `edition-texts.ts` | `useEditionTexts` | 1 | every page |
 | `footnote-text.tsx` | `FootnoteText` | 5 | `/projects/[slug]/articles`, `/projects/[slug]/commentary/[book]/[chapter]`, `/projects/[slug]/commentary/[book]/[chapter]/introductions/[article]` and 5 more |
-| `form-field.tsx` | `inputClass`, `fieldClass`, `Field` | 9 | `/messages/[id]`, `/messages/new`, `/projects/[slug]/export` and 5 more |
+| `form-field.tsx` | `inputClass`, `fieldClass`, `Field` | 14 | `/messages/[id]`, `/messages/new`, `/projects/[slug]/commentary/[book]/[chapter]` and 9 more |
 | `gemini-avatar-art.tsx` | `geminiAvatarConfig`, `GeminiAvatarArt`, `GeminiAvatarOptionArt` | 2 | every page |
 | `global-navigation-client.tsx` | `showGlobalNavigation`, `GlobalNavigationPlaceholder`, `GlobalNavigationClient` | 2 | every page |
 | `global-navigation.tsx` | `GlobalNavigation` | 1 | every page |
@@ -119,7 +109,7 @@ Check for dynamic use before deleting.
 | `mobile-header-actions.tsx` | `restoreHeaderControlFocus` | 2 | every page |
 | `mobile-studio-modal.ts` | `bindMobileStudioModal` | 1 | `/projects/[slug]/commentary/[book]/[chapter]`, `/read/[book]/[chapter]` |
 | `mobile-workspace-navigation.tsx` | `MobileWorkspaceNavigation`, `GuestMobileWorkspaceNavigation` | 2 | every page |
-| `modal-dialog.tsx` | `ModalDialog` | 3 | `/messages/[id]`, `/projects/[slug]`, `/projects/[slug]/articles` |
+| `modal-dialog.tsx` | `ModalDialog` | 7 | every page |
 | `neutral-pill.ts` | `neutralControlSurfaceClass`, `neutralPillSurfaceClass`, `infoPillClass` | 15 | every page |
 | `not-configured.tsx` | `NotConfigured` | 11 | `/`, `/account/details`, `/invite/[token]` and 7 more |
 | `outline-editor.tsx` | `OutlineEditor` | 1 | `/projects/[slug]/tools/[tool]` |
@@ -183,6 +173,7 @@ Check for dynamic use before deleting.
 | `status-notice.tsx` | `StatusNotice` | 72 | every page |
 | `sticky-chapter-header.tsx` | `StickyChapterHeader` | 1 | `/projects/[slug]/commentary/[book]/[chapter]`, `/read/[book]/[chapter]` |
 | `studio-project-title.tsx` | `StudioProjectTitle`, `StudioProjectSwitcher` | 2 | `/projects/[slug]/commentary/[book]/[chapter]`, `/read/[book]/[chapter]` |
+| `switch.tsx` | `SwitchTrack`, `Switch` | 5 | `/profile`, `/profile/credits`, `/profile/publications`, `/review` |
 | `use-carousel-edges.ts` | `useCarouselEdges` | 2 | `/profile`, `/projects/[slug]`, `/register` |
 | `use-interlinear.ts` | `useInterlinear`, `setInterlinear` | 2 | every page |
 | `use-overlay-scroll.ts` | `bindOverlayScroll`, `useOverlayScroll` | 6 | every page |

@@ -29,9 +29,9 @@ import { displayExportBook, type ExportBookCoverage } from "@/lib/export-book-pi
 import { type ReaderNaming } from "@/lib/reader-names";
 import {type CreditCatalog,removeContributorCredit,restoreContributorCredits} from "@/lib/publication-credits";
 import { legacyExportCredits, parseExportCredits } from "@/lib/export-credits";
+import { inputClass } from "@/app/components/form-field";
 import type { ReactNode } from "react";
 
-const input = "min-h-11 w-full min-w-0 rounded-lg border border-border-control bg-surface px-3 py-2 text-sm text-fg-primary focus-visible:outline-2 focus-visible:outline-focus-ring";
 const button = `${accountSecondaryButtonClass} disabled:opacity-55`;
 const primary = `${accountButtonClass} disabled:opacity-55`;
 const keys = { title:"Title",subtitle:"Subtitle",edition:"Edition",year:"Year",copyrightHolder:"Copyright holder",isbn:"ISBN",rights:"Rights and acknowledgments" } as const;
@@ -193,8 +193,8 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
                 onChange={value=>{setValues(v=>({...v,book:Number(value),start:1,end:1}));setMessage("");}}/>
             </div>}
             {values.range === "chapters" && book && <>
-              <label className={field}>First chapter<input className={input} type="number" min="1" max={maxChapter} value={values.start||""} onChange={e=>set("start",Number(e.target.value))}/></label>
-              <label className={field}>Last chapter<input className={input} type="number" min="1" max={maxChapter} value={values.end||""} onChange={e=>set("end",Number(e.target.value))}/></label>
+              <label className={field}>First chapter<input className={inputClass} type="number" min="1" max={maxChapter} value={values.start||""} onChange={e=>set("start",Number(e.target.value))}/></label>
+              <label className={field}>Last chapter<input className={inputClass} type="number" min="1" max={maxChapter} value={values.end||""} onChange={e=>set("end",Number(e.target.value))}/></label>
             </>}
           </div>
           {values.range === "project" && <ExportBookSelection roots={taxonomy} books={books} coverage={coverage} naming={naming} ids={values.bookIds} onChange={ids=>set("bookIds",ids)}/>}
@@ -286,18 +286,18 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
           </div>}
           {([["subjectTerms","Subject index","Sabbath; Shabbat; שבת"],["authorTerms","Author index","Buber, Martin; Buber"]] as const).map(([key,label,example])=>
             <label key={key} className={field}>{label}
-              <textarea className={input} dir="auto" rows={4} maxLength={8000} value={values[key]??""} aria-describedby={`${numberingId}-${key}`} onChange={e=>set(key,e.target.value||undefined)}/>
+              <textarea className={inputClass} dir="auto" rows={4} maxLength={8000} value={values[key]??""} aria-describedby={`${numberingId}-${key}`} onChange={e=>set(key,e.target.value||undefined)}/>
               <span id={`${numberingId}-${key}`} className="text-xs font-normal text-fg-secondary">One entry per line. Add other spellings after semicolons, such as <bdi>{example}</bdi>.</span>
             </label>)}
         </ExportSection>
         <ExportSection label="Title and copyright" icon={FileText} open={active==="pages"} onToggle={show("pages")}>
           <div className={fields}>
             {(Object.keys(keys) as (keyof typeof keys)[]).filter(key=>key!=="rights").map(key=><label className={field} key={key}>{keys[key]}
-              <input className={input} value={values.fields[key]} maxLength={250} onChange={e=>set("fields",{...values.fields,[key]:e.target.value})}/>
+              <input className={inputClass} value={values.fields[key]} maxLength={250} onChange={e=>set("fields",{...values.fields,[key]:e.target.value})}/>
             </label>)}
           </div>
           <label className={field}>{keys.rights}
-            <textarea className={input} rows={3} value={values.fields.rights} maxLength={2000} onChange={e=>set("fields",{...values.fields,rights:e.target.value})}/>
+            <textarea className={inputClass} rows={3} value={values.fields.rights} maxLength={2000} onChange={e=>set("fields",{...values.fields,rights:e.target.value})}/>
           </label>
         </ExportSection>
         <ExportSection label="Credits" icon={UsersRound} detail={credits.length?`${credits.length} added`:undefined} open={active==="credits"} onToggle={show("credits")}>

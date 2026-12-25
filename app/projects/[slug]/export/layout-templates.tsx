@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { useActionConfirmation } from "@/app/components/action-confirmation";
 import { actionButtonClass } from "@/app/components/action-button";
 import { showActionToast } from "@/app/components/action-toast";
+import { inputClass } from "@/app/components/form-field";
 import { SelectMenu } from "@/app/components/select-menu";
 import { StatusNotice } from "@/app/components/status-notice";
 import type { ExportOptions } from "@/lib/project-export-options";
@@ -42,7 +43,7 @@ export function LayoutTemplates({ project, initial, values, onApply }: { project
     </div>
     {name !== null && !current && <div className="flex min-w-0 flex-wrap items-end gap-2">
       <label className="grid min-w-0 flex-[1_1_12rem] gap-1 text-sm font-medium">Template name<input autoFocus dir="auto" maxLength={80} value={name} onChange={event => setName(event.target.value)} onKeyDown={event => { if (event.key === "Enter") { event.preventDefault(); create(); } }}
-        className="min-h-11 w-full min-w-0 rounded-lg border border-border-control bg-surface px-3 py-2 text-sm text-fg-primary focus-visible:outline-2 focus-visible:outline-focus-ring" /></label>
+        className={inputClass} /></label>
       <button type="button" className={actionButtonClass("quiet")} disabled={pending} onClick={() => { setName(null); setError(""); }}>Cancel</button>
       <button type="button" className={actionButtonClass("tonal")} disabled={pending || !name.trim()} aria-busy={pending} onClick={create}>{pending ? "Saving…" : "Save template"}</button>
     </div>}

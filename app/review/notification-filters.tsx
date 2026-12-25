@@ -1,9 +1,10 @@
 "use client";
 
-import { Check, LoaderCircle, Minus, RotateCcw, UsersRound } from "lucide-react";
+import { LoaderCircle, RotateCcw, UsersRound } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useOptimistic, useState, useTransition } from "react";
 import { SelectMenu } from "@/app/components/select-menu";
+import { SwitchTrack } from "@/app/components/switch";
 import { StatusNotice } from "@/app/components/status-notice";
 import { reviewFilterStatus,reviewHref,reviewWithoutCursor,type ReviewQuery } from "@/lib/personal-review";
 
@@ -32,11 +33,7 @@ export function NotificationFilters({query,authors,branchResolution=false}:{quer
     className="flex min-h-11 min-w-0 items-center justify-between gap-2 rounded-lg px-1 text-start text-sm text-fg-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring sm:gap-3 sm:px-2"
     onClick={()=>navigate({...base,status:showResolved?"unresolved":"all"},"status")}>
     <span className="min-w-0 wrap-anywhere">Show resolved</span>
-    <span aria-hidden="true" className={`relative h-6 w-10 shrink-0 rounded-full border-2 ${showResolved?"border-md-primary bg-md-primary":"border-border-control bg-surface"}`}>
-     <span className={`absolute top-0.5 grid size-4 place-items-center rounded-full ${showResolved?"end-0.5 bg-md-on-primary text-md-primary":"start-0.5 bg-fg-secondary text-surface"}`}>
-      {statusBusy&&delayed?spinner("size-3"):showResolved?<Check className="size-3"/>:<Minus className="size-3"/>}
-     </span>
-    </span>
+    <SwitchTrack checked={showResolved} busy={statusBusy&&delayed&&spinner("size-3")}/>
    </button>}
    <div aria-busy={personBusy||undefined} className="min-w-0 max-w-full sm:w-52">
     <SelectMenu label="Review collaborator" options={options} value={intent.query.user??""} fullWidth icon={personBusy&&delayed?spinner("size-4 shrink-0"):<UsersRound aria-hidden="true" className="size-4 shrink-0"/>}

@@ -16,9 +16,10 @@ const shared = files.filter(f => /^app\/components\/[^/]+\.tsx?$/.test(f)).sort(
 const rows = shared.map(f => { const r = routes(f); return { f, n: names(f), direct: (users[f] ?? []).length, r }; });
 const dialogs = files.filter(f => /<dialog\b/.test(text[f].replace(/^\s*(\/\/|\*).*$/gm, "")));
 const own = dialogs.filter(f => !/dialogSurfaceClass/.test(text[f]));
-const inputs = files.filter(f => /"[^"]*min-h-1[12][^"]*rounded-(lg|xl)[^"]*border-border-control bg-surface[^"]*"/.test(text[f]) && !/account-fields/.test(f));
+// Checkbox tiles, toggle buttons and links share these classes but are not text boxes.
+const inputs = files.filter(f => !/account-fields/.test(f) && (text[f].match(/"[^"]*min-h-1[12][^"]*rounded-(lg|xl)[^"]*border-border-control bg-surface[^"]*"/g) ?? []).some(c => !/inline-flex|cursor-pointer|aria-pressed|focus-within/.test(c)));
 const pattern = [
-  ["Buttons", "`actionButtonClass`, `AddAction`", "action-button.tsx"], ["Form fields", "`Field`, `inputClass`, `fieldClass`", "form-field.tsx"], ["Menus and selects", "`SelectMenu`, `FormSelectMenu`", "select-menu.tsx"],
+  ["Buttons", "`actionButtonClass`, `AddAction`", "action-button.tsx"], ["Form fields", "`Field`, `inputClass`, `fieldClass`", "form-field.tsx"], ["On/off switch", "`Switch`, `SwitchTrack`", "switch.tsx"], ["Menus and selects", "`SelectMenu`, `FormSelectMenu`", "select-menu.tsx"],
   ["Dialog or bottom sheet", "`ModalDialog`", "modal-dialog.tsx"], ["Confirm an action", "`useActionConfirmation`", "action-confirmation.tsx"], ["Notices on the page", "`StatusNotice`", "status-notice.tsx"], ["Brief messages", "`showActionToast`", "action-toast.tsx"],
   ["Help", "`HelpPopover`", "help-popover.tsx"], ["Labels and pills", "`infoPillClass`", "neutral-pill.ts"], ["Commentary cards", "`commentaryFrameClass`", "commentary-card-frame.ts"], ["Loading", "`PageLoading`, `ProjectLoading`, `Skeleton`", "page-loading.tsx"],
   ["Page title, back, status and actions", "`PageHeader`", "page-header.tsx"], ["Icons with a fixed meaning", "`semanticIcons`", "semantic-icons.ts"],
