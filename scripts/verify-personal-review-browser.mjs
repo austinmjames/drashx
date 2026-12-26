@@ -2182,6 +2182,12 @@ try{
    console.log(width,scheme,"one Name for profile and collaborators, older tab refused, differing names kept until chosen, private account preservation, People identity and exact @mention insertion PASS");
   }
  }else if(branchFixture){
+  // The staging check itself, against its own seed, as on the live site (branches off) and then with branches on. Present once that test-only change is on main.
+  if(process.env.DRASHX_STAGED_NOTIFICATIONS==="1"){
+   const {verifyStagedNotifications}=await import("./staging-notifications-qa.mjs"),seed=(await readFile(new URL("./staging-notifications-fixture.sql",import.meta.url),"utf8")).replace(/select id into (writer|friend) from auth\.users where email='[^']+';/g,(_,who)=>who+":='"+(who==="writer"?owner:recipient)+"';");
+   for(const branches of [false,true]){await q("update private.reply_branch_controls set enabled=$1",[true]);await db.exec(seed);await q("update private.reply_branch_controls set enabled=$1",[branches]);
+    for(const width of [390,1280]){const c=await make(owner,width),p=await c.newPage();p.setDefaultTimeout(16000);let step="";try{await verifyStagedNotifications(p,base,width,part=>{step=part;});}catch(error){console.log("stopped at:",step);throw error;}await c.close();}}
+  }else
   for(const [width,scheme] of (process.env.DRASHX_BRANCH_WIDTHS??"390,1280").split(",").map((w,i)=>[Number(w),i%2?"dark":"light"])){
    const root=await actor(recipient,()=>first("insert into public.project_commentary_discussions(commentary_id,author_id,body) values($1,$2,$3) returning id",[commentary.id,recipient,"Branch root "+width]));
    const child=await actor(owner,()=>first("insert into public.project_commentary_discussions(commentary_id,author_id,body,reply_to_id) values($1,$2,$3,$4) returning id",[commentary.id,owner,"Branch child "+width,root.id]));

@@ -79,7 +79,7 @@ Check for dynamic use before deleting.
 | `copy-link.tsx` | `CopyLink` | 1 | `/projects/[slug]` |
 | `daily-verse-share.tsx` | `DailyVerseShare` | 1 | `/browse/verse-of-the-day`, `/browse/verse-of-the-day/[date]` |
 | `dialog-surface.ts` | `dialogSurfaceClass`, `sheetSurfaceClass`, `anchoredSurfaceClass` | 15 | every page |
-| `dx-monogram.tsx` | `DX_PATH`, `DxMonogram` | 6 | every page |
+| `dx-monogram.tsx` | `DX_PATH`, `DxMonogram` | 7 | every page |
 | `edition-texts.ts` | `retryEditionTexts`, `useEditionTexts` | 2 | every page |
 | `editor-chrome.tsx` | `editorCardClass`, `editorTextClass`, `editorTitleClass`, `editorToolClass`, `EditorToolbar`, `EditorFooter` | 7 | `/profile`, `/projects/[slug]`, `/projects/[slug]/commentary/[book]/[chapter]` and 4 more |
 | `expand-collapse.tsx` | `ExpandCollapse` | 5 | every page |
@@ -95,7 +95,7 @@ Check for dynamic use before deleting.
 | `home-manual-gallery.tsx` | `HomeManualGallery` | 0 | none |
 | `icon-action.tsx` | `IconAction` | 14 | `/messages/[id]`, `/messages/new`, `/profile` and 12 more |
 | `identity-card-provider.tsx` | `useIdentityCard`, `IdentityCardTrigger`, `IdentityMentionText`, `IdentityCardProvider` | 12 | every page |
-| `information-page-heading.tsx` | `InformationPageHeading`, `informationLinkClass` | 8 | `/browse/verse-of-the-day`, `/browse/verse-of-the-day/[date]`, `/changelog` and 5 more |
+| `information-page-heading.tsx` | `InformationPageHeading`, `informationLinkClass` | 9 | `/browse/verse-of-the-day`, `/browse/verse-of-the-day/[date]`, `/changelog` and 6 more |
 | `invite-credit-fields.tsx` | `InviteCreditFields` | 2 | `/invite/[token]`, `/join`, `/projects` |
 | `json-ld.tsx` | `JsonLd` | 4 | `/`, `/browse/[[...path]]`, `/read/[book]/[chapter]`, `/read/[book]/[chapter]/[verse]` |
 | `landing-referral-reminder.tsx` | `LandingReferralReminder` | 3 | `/`, `/pricing`, `/projects` |
@@ -117,8 +117,8 @@ Check for dynamic use before deleting.
 | `neutral-pill.ts` | `neutralControlSurfaceClass`, `neutralPillSurfaceClass`, `infoPillClass` | 16 | every page |
 | `not-configured.tsx` | `NotConfigured` | 11 | `/`, `/account/details`, `/invite/[token]` and 7 more |
 | `outline-editor.tsx` | `OutlineEditor` | 1 | `/projects/[slug]/tools/[tool]` |
-| `page-back-link.tsx` | `pageBackControlClass`, `pageBackTitleRowClass`, `pageTitleRowClass`, `PageBackChevron`, `PageBackLink` | 11 | `/account/details`, `/admin`, `/auth/recovery` and 63 more |
-| `page-header.tsx` | `pageTitleClass`, `PageHeader` | 61 | `/account/details`, `/admin`, `/auth/recovery` and 61 more |
+| `page-back-link.tsx` | `pageBackControlClass`, `pageBackTitleRowClass`, `pageTitleRowClass`, `PageBackChevron`, `PageBackLink` | 11 | `/account/details`, `/admin`, `/auth/recovery` and 64 more |
+| `page-header.tsx` | `pageTitleClass`, `PageHeader` | 61 | `/account/details`, `/admin`, `/auth/recovery` and 62 more |
 | `page-loading.tsx` | `PageLoading` | 15 | `/admin`, `/messages`, `/messages/[id]` and 12 more |
 | `page-scrollbar.tsx` | `PageScrollbar` | 1 | every page |
 | `pending-indicator.tsx` | `PendingIndicator` | 2 | every page |
