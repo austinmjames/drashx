@@ -10,9 +10,11 @@ const boundaries = new Intl.Segmenter('und', { granularity: 'grapheme' });
 // never interprets user-supplied regular-expression syntax or normalizes text.
 function insensitiveRanges(text: string, query: string) {
   const escaped = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const candidates = [...text.matchAll(new RegExp(escaped, 'giu'))];
+  if (!candidates.length) return [];
   const points = new Set<number>([text.length]);
   for (const part of boundaries.segment(text)) points.add(part.index);
-  return [...text.matchAll(new RegExp(escaped, 'giu'))].filter(m => points.has(m.index) && points.has(m.index+m[0].length)).map(m=>({start:m.index,end:m.index+m[0].length}));
+  return candidates.filter(m => points.has(m.index) && points.has(m.index+m[0].length)).map(m=>({start:m.index,end:m.index+m[0].length}));
 }
 function capitalization(before:string, replacement:string) {
   const lower=before.toLowerCase(), upper=before.toUpperCase();

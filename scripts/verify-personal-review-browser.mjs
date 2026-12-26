@@ -92,7 +92,7 @@ const filterGateOffFixture=process.env.DRASHX_REVIEW_FILTER_GATE_OFF_FIXTURE==="
 // Missing-schema invitation fixtures model an older database: dependent later
 // credit/publication migrations cannot have been applied before their prerequisites.
 const creditDependents=["_project_announcement_discussions.sql","_manage_book_credits.sql","_publication_credit_preferences.sql","_publication_credits.sql","_project_publication_credit_choices.sql","_public_manuscript_works.sql","_published_commentary_share_links.sql","_profile_publication_portfolio.sql","_individual_link_only_shares.sql","_project_member_bios.sql","_profile_section_visibility.sql","_profile_bookstore_link.sql"];
-const migrationFiles=(await readdir("supabase/migrations")).filter(x=>x.endsWith(".sql")&&(!translationDraftLegacyFixture||(!x.endsWith("_translation_draft_checked_save.sql")&&!x.endsWith("_named_project_translation_editions.sql")&&!x.endsWith("_manuscript_find_replace.sql")))&&(!sectionLanguageLegacyFixture||!x.endsWith("_section_language_availability.sql"))&&(!articleLimitLegacyFixture||(!x.endsWith("_article_character_limits.sql")&&!x.endsWith("_manuscript_find_replace.sql")))&&(!directInviteLegacyFixture||!creditDependents.some(suffix=>x.endsWith(suffix)))&&(!(pendingAccessLegacyFixture||singleUseLegacyFixture)||!["_project_publication_credit_choices.sql","_publication_credit_preferences.sql","_manage_book_credits.sql"].some(suffix=>x.endsWith(suffix)))&&(!singleUseLegacyFixture||!x.endsWith("_single_use_project_invitations.sql"))&&(!pendingAccessLegacyFixture||(!x.endsWith("_pending_invitation_access.sql")&&!x.endsWith("_single_use_project_invitations.sql")))&&(!directInviteLegacyFixture||(!x.endsWith("_direct_project_invitations.sql")&&!x.endsWith("_pending_invitation_access.sql")&&!x.endsWith("_single_use_project_invitations.sql")))&&(!articleMentionLegacyFixture||(!x.endsWith("_article_reply_mentions.sql")&&!x.endsWith("_private_user_blocks.sql")&&!x.endsWith("_private_follow_graph.sql")&&!x.endsWith("_review_notification_filters.sql")&&!x.endsWith("_project_announcement_discussions.sql")))).sort();
+const migrationFiles=(await readdir("supabase/migrations")).filter(x=>x.endsWith(".sql")&&(!translationDraftLegacyFixture||(!x.endsWith("_translation_draft_checked_save.sql")&&!x.endsWith("_named_project_translation_editions.sql")&&!x.endsWith("_manuscript_find_replace.sql")))&&(!sectionLanguageLegacyFixture||!x.endsWith("_section_language_availability.sql"))&&(!articleLimitLegacyFixture||(!x.endsWith("_article_character_limits.sql")&&!x.endsWith("_manuscript_find_replace.sql")))&&(!directInviteLegacyFixture||!creditDependents.some(suffix=>x.endsWith(suffix)))&&(!(pendingAccessLegacyFixture||singleUseLegacyFixture)||!["_project_publication_credit_choices.sql","_publication_credit_preferences.sql","_manage_book_credits.sql"].some(suffix=>x.endsWith(suffix)))&&(!singleUseLegacyFixture||!x.endsWith("_single_use_project_invitations.sql"))&&(!pendingAccessLegacyFixture||(!x.endsWith("_pending_invitation_access.sql")&&!x.endsWith("_single_use_project_invitations.sql")))&&(!directInviteLegacyFixture||(!x.endsWith("_direct_project_invitations.sql")&&!x.endsWith("_pending_invitation_access.sql")&&!x.endsWith("_single_use_project_invitations.sql")))&&(!articleMentionLegacyFixture||(!x.endsWith("_article_reply_mentions.sql")&&!x.endsWith("_private_user_blocks.sql")&&!x.endsWith("_private_follow_graph.sql")&&!x.endsWith("_review_notification_filters.sql")&&!x.endsWith("_project_announcement_discussions.sql")))).filter(x=>!(translationDraftLegacyFixture||articleLimitLegacyFixture)||!x.endsWith("_effective_manuscript_replace.sql")).sort();
 for(const file of migrationFiles)await db.exec(await readFile("supabase/migrations/"+file,"utf8"));
 const projectTimelinePackaged=migrationFiles.some(x=>x.endsWith("_project_timelines.sql"));
 if((projectTimelineFixture||researchExportFixture)&&projectTimelinePackaged)await db.exec("update private.project_timeline_controls set enabled=true");
@@ -160,6 +160,22 @@ const chapter=await first("insert into public.chapters(book_id,number) values($1
 const verse=await first("insert into public.verses(chapter_id,number,osis_id,original_text) values($1,1,'Gen.1.1','בראשית') returning id",[chapter.id]);
 const translation=await first("select id from public.translations where slug='jps-1917'");
 await q("insert into public.verse_translations(verse_id,translation_id,body) values($1,$2,'In the beginning God created.')",[verse.id,translation.id]);
+// Native standard corpus is public-domain and bundled. Only the dedicated
+// replacement fixture loads it; other browser fixtures remain small.
+if(findReplaceFixture){
+ for(const work of ["tanakh","nt"]){
+  const standard=await first("select id from public.translations where slug=$1",[work==="tanakh"?"jps-1917":"web"]);
+  for(const file of (await readdir("data/texts/"+work)).filter(x=>x.endsWith(".json"))){
+   const source=JSON.parse(await readFile("data/texts/"+work+"/"+file,"utf8"));
+   const target=await first("select id from public.books where slug=$1",[source.slug]);
+   const records=JSON.stringify(source.verses);
+   await q('insert into public.chapters(book_id,number) select distinct $1::bigint,x.chapter from jsonb_to_recordset($2::jsonb) as x(chapter integer) on conflict do nothing',[target.id,records]);
+   await q('insert into public.verses(chapter_id,number,osis_id,original_text,omitted_in_base) select c.id,x.number,x."osisId",x.original,x."omittedInBase" from jsonb_to_recordset($2::jsonb) as x(chapter integer,number integer,"osisId" text,original text,"omittedInBase" boolean) join public.chapters c on c.book_id=$1 and c.number=x.chapter on conflict do nothing',[target.id,records]);
+   await q('insert into public.verse_translations(verse_id,translation_id,body) select v.id,$1::bigint,x.translation from jsonb_to_recordset($2::jsonb) as x("osisId" text,translation text) join public.verses v on v.osis_id=x."osisId" on conflict do nothing',[standard.id,records]);
+  }
+ }
+}
+
 const project=await first("insert into public.projects(slug,title,owner_id) values('review-fixture','Review fixture',$1) returning id",[owner]);
 await q("insert into public.project_members(project_id,user_id,role,access_level) values($1,$2,'viewer','reply_only'),($1,$3,'viewer','read_only')",[project.id,recipient,viewer]);
 if(translationDraftFixture||sectionDraftFixture)await q("update public.project_members set role='editor',access_level='full_editor' where project_id=$1 and user_id=$2",[project.id,recipient]);
@@ -489,11 +505,12 @@ const api=createServer(async(req,res)=>{
     if(name==="open_personal_review_reply")return rows("select * from public.open_personal_review_reply($1)",[info.p_reply]);
     if(name==="review_mention_candidates")return rows("select * from public.review_mention_candidates($1)",[info.p_project]);
     if(name==="studio_member_icons")return rows("select * from public.studio_member_icons($1)",[info.p_project]);
+    if(findReplaceFixture&&name==="books")return rows("select b.*,jsonb_build_object('title',w.title,'language_code',w.language_code,'sort_order',w.sort_order) works,jsonb_build_array(jsonb_build_object('number',1)) chapters from public.books b join public.works w on w.id=b.work_id where w.slug in ('tanakh','nt') and ($1::text is null or b.slug=$1) and ($2::bigint is null or b.id=$2) and ($3::bigint is null or b.work_id=$3) and ($4::text is null or b.osis_code=$4) order by b.sort_order",[eq(url,"slug"),eq(url,"id"),eq(url,"work_id"),eq(url,"osis_code")]);
     if((comparisonFixture||translationFamilyFixture)&&name==="books")return rows("select b.*,jsonb_build_object('title',w.title,'language_code',w.language_code,'sort_order',w.sort_order) works,jsonb_build_array(jsonb_build_object('number',1)) chapters from public.books b join public.works w on w.id=b.work_id where ($1::text is null or b.slug=$1) and ($2::text is null or b.osis_code=$2) and b.slug in ('genesis','matthew')",[eq(url,"slug"),eq(url,"osis_code")]);
-    if((comparisonFixture||translationFamilyFixture)&&name==="chapters")return rows("select id,book_id,number from public.chapters where ($1::bigint is null or book_id=$1) and ($2::int is null or number=$2)",[eq(url,"book_id"),eq(url,"number")]);
-    if((comparisonFixture||translationFamilyFixture)&&name==="verses")return rows("select v.*,coalesce((select jsonb_agg(jsonb_build_object('body',t.body,'translation_id',t.translation_id)) from public.verse_translations t where t.verse_id=v.id),'[]') verse_translations from public.verses v where ($1::bigint is null or chapter_id=$1) and ($2::bigint is null or v.id=$2) and ($3::integer is null or v.number=$3) order by v.number",[eq(url,"chapter_id"),eq(url,"id"),eq(url,"number")]);
-    if((comparisonFixture||translationFamilyFixture)&&name==="work_base_translations")return rows("select w.*,jsonb_build_object('title',t.title) translations from public.work_base_translations w join public.translations t on t.id=w.translation_id where work_id=$1",[eq(url,"work_id")]);
-    if((comparisonFixture||translationFamilyFixture)&&name==="translations")return rows("select * from public.translations where ($1::text is null or slug=$1) and ($2::bigint is null or id=$2)",[eq(url,"slug"),eq(url,"id")]);
+    if((comparisonFixture||translationFamilyFixture||findReplaceFixture)&&name==="chapters")return rows("select id,book_id,number from public.chapters where ($1::bigint is null or book_id=$1) and ($2::int is null or number=$2)",[eq(url,"book_id"),eq(url,"number")]);
+    if((comparisonFixture||translationFamilyFixture||findReplaceFixture)&&name==="verses")return rows("select v.*,coalesce((select jsonb_agg(jsonb_build_object('body',t.body,'translation_id',t.translation_id)) from public.verse_translations t where t.verse_id=v.id),'[]') verse_translations from public.verses v where ($1::bigint is null or chapter_id=$1) and ($2::bigint is null or v.id=$2) and ($3::integer is null or v.number=$3) order by v.number",[eq(url,"chapter_id"),eq(url,"id"),eq(url,"number")]);
+    if((comparisonFixture||translationFamilyFixture||findReplaceFixture)&&name==="work_base_translations")return rows("select w.*,jsonb_build_object('title',t.title) translations from public.work_base_translations w join public.translations t on t.id=w.translation_id where work_id=$1",[eq(url,"work_id")]);
+    if((comparisonFixture||translationFamilyFixture||findReplaceFixture)&&name==="translations")return rows("select * from public.translations where ($1::text is null or slug=$1) and ($2::bigint is null or id=$2)",[eq(url,"slug"),eq(url,"id")]);
     if(name==="project_books")return rows("select book_id from public.project_books where project_id=$1",[eq(url,"project_id")]);
     if(name==="books")return rows("select b.*,jsonb_build_object('title',w.title,'language_code',w.language_code,'sort_order',w.sort_order) works,jsonb_build_array(jsonb_build_object('number',1)) chapters from public.books b join public.works w on w.id=b.work_id where b.slug='genesis'");
     if(name==="chapters")return rows("select id,book_id,number from public.chapters where book_id=$1",[book.id]);
@@ -502,6 +519,10 @@ const api=createServer(async(req,res)=>{
     if(name==="translations")return rows("select * from public.translations where id=$1",[translation.id]);
     if(name==="project_verse_translations")return rows("select verse_id,body,is_edited,updated_at::text updated_at from public.project_verse_translations where project_id=$1",[eq(url,"project_id")]);
     if(name==="project_verse_translation_footnotes")return rows("select verse_id,sort_order,body from public.project_verse_translation_footnotes where project_id=$1 order by sort_order",[eq(url,"project_id")]);
+    if(findReplaceFixture&&name==="project_bulk_translation_verses")return (await first("select public.project_bulk_translation_verses($1,$2::bigint[]) data",[info.p_project,info.p_verses])).data;
+    if(findReplaceFixture&&name==="manuscript_replace_preview_page_v2")return (await first("select public.manuscript_replace_preview_page_v2($1,$2,$3,$4,$5,$6,$7,$8,$9) data",[info.p_project,info.p_work,info.p_edition,info.p_revision,info.p_base,info.p_kind,info.p_book,info.p_after,info.p_limit])).data;
+    if(findReplaceFixture&&name==="manuscript_replace_commit_v2")return (await first("select public.manuscript_replace_commit_v2($1,$2,$3,$4,$5,$6,$7,$8,$9::jsonb) data",[info.p_project,info.p_work,info.p_edition,info.p_revision,info.p_base,info.p_kind,info.p_book,info.p_name,JSON.stringify(info.p_changes)])).data;
+    if(findReplaceFixture&&name==="manuscript_replace_undo_v2")return (await first("select public.manuscript_replace_undo_v2($1,$2,$3,$4::uuid) data",[info.p_project,info.p_work,info.p_edition,info.p_batch])).data;
     if(name==="manuscript_replace_available")return (await first("select public.manuscript_replace_available() data")).data;
     if(name==="manuscript_replace_preview")return (await first("select public.manuscript_replace_preview($1,$2,$3,$4,$5) data",[info.p_project,info.p_work,info.p_edition,info.p_kind,info.p_book])).data;
     if(name==="manuscript_replace_commit")return (await first("select public.manuscript_replace_commit($1,$2,$3,$4,$5,$6::jsonb) data",[info.p_project,info.p_work,info.p_edition,info.p_kind,info.p_book,JSON.stringify(info.p_changes)])).data;
@@ -861,13 +882,13 @@ try{
    await p.goto(base+"/profile");await p.locator("summary").filter({hasText:"Privacy"}).click();
    const counts=p.getByRole("group",{name:"Public counts",exact:true});for(const name of ["Commentary","Articles","Projects"])assert(!await counts.getByRole("switch",{name,exact:true}).isChecked());
    await counts.getByRole("switch",{name:"Commentary",exact:true}).check();await p.locator("#profile-preview").getByRole("region",{name:"Contributions",exact:true}).getByText("1",{exact:true}).waitFor();
-   await p.getByRole("button",{name:"Save profile",exact:true}).click();await p.waitForURL(u=>u.pathname==="/people/"+handle);
+   await p.getByRole("button",{name:"Save changes",exact:true}).click();await p.waitForURL(u=>u.pathname==="/people/"+handle);
    const counted=(await serial(()=>actor(null,()=>first("select public.read_public_profile_portfolio($1) data",[handle])))).data;
    assert.deepEqual(counted.works.map(w=>w.id),[articleId,commentId]);assert.equal(counted.commentary,1);assert.equal(counted.articles,null);assert.equal(counted.projects,null);
    await g.reload();await g.getByRole("region",{name:"Contributions",exact:true}).getByText("1",{exact:true}).waitFor();assert.equal(await g.getByRole("region",{name:"Projects",exact:true}).count(),0);
    // One count hidden and another shown in the same save. An older tab changes nothing. A profile refused later keeps the count hidden and never shows the new one.
    const shownCounts=()=>serial(()=>first("select show_commentary_count commentary,show_article_count articles,show_project_count projects from private.profile_portfolios where user_id=$1",[owner]));
-   const saveProfile=p.getByRole("button",{name:"Save profile",exact:true}),bio=p.getByLabel("Bio",{exact:true}),username=p.getByRole("textbox",{name:"Username",exact:true});
+   const saveProfile=p.getByRole("button",{name:"Save changes",exact:true}),bio=p.getByLabel("Bio",{exact:true}),username=p.getByRole("textbox",{name:"Username",exact:true});
    const swap=async(hide,show)=>{await p.goto(base+"/profile");await p.locator("summary").filter({hasText:"Privacy"}).click();await counts.getByRole("switch",{name:hide,exact:true}).uncheck();await counts.getByRole("switch",{name:show,exact:true}).check();await bio.fill("Mixed edit "+width+hide);};
    await swap("Commentary","Articles");await serial(()=>q("update public.public_profile_drafts set status='Elsewhere '||clock_timestamp() where user_id=$1",[owner]));await saveProfile.click();await p.getByRole("alert").filter({hasText:"Your profile changed elsewhere"}).waitFor();
    assert.deepEqual(await shownCounts(),{commentary:true,articles:false,projects:false},"an older tab changed the counts");assert.equal(await bio.inputValue(),"Mixed edit "+width+"Commentary");assert(await counts.getByRole("switch",{name:"Articles",exact:true}).isChecked());
@@ -1127,6 +1148,60 @@ try{
    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
    const v=await make(viewer,width),outside=await v.newPage();await outside.goto(settings);assert.equal(await outside.getByRole("link",{name:/Find & Replace/}).count(),0);await outside.goto(route);assert(!(await outside.locator("body").innerText()).includes("Messiah, messiah"));await v.close();await c.close();console.log(width,"Find & Replace preview/cancel/apply/undo, preserved case and notes, viewer exclusion PASS");
   }
+
+  // Reproduce the owner-reported effective native verse before any custom
+  // edition exists, then actually save, reopen and undo at each viewport.
+  const nt=await first("select id from public.works where slug='nt'");
+  const matt=await first("select id from public.verses where osis_id='Matt.1.23'");
+  const native=await first("select t.body from public.verse_translations t join public.translations e on e.id=t.translation_id where e.slug='web' and t.verse_id=$1",[matt.id]);
+  assert.match(native.body,/\bvirgin\b/i);
+  for(const width of [320,390,1280]){
+   const slug="bulk-first-"+width;
+   const fresh=await serial(()=>first("insert into public.projects(slug,title,owner_id) values($1,'Bulk first fixture',$2) returning id",[slug,owner]));
+   const c=await make(owner,width),p=await c.newPage();p.setDefaultTimeout(60000);
+   await p.goto(base+"/projects/"+slug+"/find-replace");await p.getByRole("heading",{name:"Find & Replace"}).waitFor();
+   await p.getByRole("combobox",{name:"Translation",exact:true}).click();await p.getByRole("option",{name:/New Testament.*World English Bible.*new/i}).click();
+   await p.getByRole("textbox",{name:"Find",exact:true}).fill("virgin");await p.getByRole("textbox",{name:"Replace with",exact:true}).fill("young maiden");
+   await p.getByRole("button",{name:"Preview matches"}).click();
+   const hit=p.getByRole("listitem").filter({has:p.getByRole("link",{name:"Matthew 1:23 · translation",exact:true})});await hit.waitFor();
+   const untouched=()=>serial(()=>first("select (select count(*) from public.project_verse_translations where project_id=$1) as edits,(select count(*) from private.project_named_translation_editions where project_id=$1) as names,(select locked_at from public.project_translation_settings where project_id=$1) as lock",[fresh.id]));
+   assert.deepEqual(await untouched(),{edits:0,names:0,lock:null});
+   await hit.getByRole("checkbox").check();await p.getByRole("textbox",{name:"Translation name",exact:true}).fill("Bulk NT "+width);
+   await p.getByRole("button",{name:"Replace 1",exact:true}).click();await p.getByRole("dialog").getByRole("button",{name:"Cancel",exact:true}).click();assert.deepEqual(await untouched(),{edits:0,names:0,lock:null});
+   await p.getByRole("button",{name:"Replace 1",exact:true}).click();await p.getByRole("dialog").getByRole("button",{name:"Replace 1",exact:true}).click();await p.getByText("1 replacements applied.",{exact:true}).waitFor();
+   assert.match((await serial(()=>first("select body from public.project_verse_translations where project_id=$1 and verse_id=$2",[fresh.id,matt.id]))).body,/young maiden/);
+   assert.equal((await untouched()).names,1);assert((await untouched()).lock);
+   assert.match(await p.getByRole("combobox",{name:"Translation",exact:true}).innerText(),new RegExp("Bulk NT "+width));assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+   await p.goto(base+"/projects/"+slug+"/commentary/matthew/1");
+   const verseRow=p.locator('[id="Matt.1.23"]');await verseRow.waitFor();assert.match(await verseRow.innerText(),/young maiden/);assert.equal(await verseRow.locator('[data-edited-translation]').count(),0);
+   await p.goto(base+"/projects/"+slug+"/find-replace");await p.getByRole("button",{name:/Undo last replacement/}).click();await p.getByText("Replacement undone.",{exact:true}).waitFor();
+   const restored=await serial(()=>first("select body,is_edited from public.project_verse_translations where project_id=$1 and verse_id=$2",[fresh.id,matt.id]));
+   assert.equal(restored.body,native.body);assert.equal(restored.is_edited,false);
+   // Existing named edition now finds the original effective verse again.
+   await p.getByRole("textbox",{name:"Find",exact:true}).fill("virgin");await p.getByRole("textbox",{name:"Replace with",exact:true}).fill("young maiden");await p.getByRole("button",{name:"Preview matches"}).click();await hit.waitFor();
+   if(width===1280){
+    await p.getByRole("textbox",{name:"Find",exact:true}).fill("Jesus");await p.getByRole("textbox",{name:"Replace with",exact:true}).fill("Yeshua");await p.getByRole("button",{name:"Preview matches"}).click();
+    const heading=p.getByRole("heading",{name:/^\d+ matches$/});await heading.waitFor();const count=Number((await heading.innerText()).split(" ")[0]);assert(count>500&&count<4000);
+    assert(await p.getByRole("checkbox").count()<=60);await p.getByRole("button",{name:"Next matches"}).click();await p.getByRole("button",{name:"Select all",exact:true}).click();await p.getByRole("button",{name:"Replace "+count,exact:true}).click();await p.getByRole("dialog").getByRole("button",{name:"Replace "+count,exact:true}).click();await p.getByText(count+" replacements applied.",{exact:true}).waitFor({timeout:120000});
+    assert((await serial(()=>first("select count(*)::int count from public.project_verse_translations where project_id=$1 and is_edited",[fresh.id]))).count>500);
+    await p.getByRole("button",{name:"Undo "+count+" replacements",exact:true}).click();await p.getByText("Replacement undone.",{exact:true}).waitFor({timeout:120000});
+    assert.equal((await serial(()=>first("select count(*)::int count from public.project_verse_translations where project_id=$1 and is_edited",[fresh.id]))).count,0);
+    console.log("Whole NT Jesus → Yeshua",count,"matches; bounded review, real atomic apply and Undo PASS");
+    const firstBulk=async(find,replacement)=>{
+     await p.getByRole("textbox",{name:"Find",exact:true}).fill(find);await p.getByRole("textbox",{name:"Replace with",exact:true}).fill(replacement);await p.getByRole("button",{name:"Preview matches"}).click();await hit.waitFor();
+     await hit.getByRole("checkbox").check();await p.getByRole("button",{name:"Replace 1",exact:true}).click();await p.getByRole("dialog").getByRole("button",{name:"Replace 1",exact:true}).click();await p.getByText("1 replacements applied.",{exact:true}).waitFor();
+    };
+    await firstBulk("virgin","young maiden");
+    await p.goto(base+"/projects/"+slug+"/commentary/matthew/1");await verseRow.waitFor();assert.match(await verseRow.innerText(),/young maiden/);assert.equal(await verseRow.locator("[data-edited-translation]").count(),0);
+    await verseRow.hover();await verseRow.getByRole("button",{name:"Edit translation for Matthew 1:23",exact:true}).click();
+    const editor=p.getByRole("textbox",{name:"English translation",exact:true});await editor.fill("Deliberate young maiden wording");await p.getByRole("button",{name:"Save translation",exact:true}).click();await p.getByText("Translation saved.",{exact:true}).first().waitFor();await verseRow.locator("[data-edited-translation]").waitFor();
+    await p.goto(base+"/projects/"+slug+"/find-replace");await firstBulk("maiden","woman");await p.goto(base+"/projects/"+slug+"/commentary/matthew/1");await verseRow.waitFor();assert.match(await verseRow.innerText(),/young woman/);await verseRow.locator("[data-edited-translation]").waitFor();
+    await p.goto(base+"/projects/"+slug+"/find-replace");await p.getByRole("button",{name:/Undo last replacement/}).click();await p.getByText("Replacement undone.",{exact:true}).waitFor();await p.goto(base+"/projects/"+slug+"/commentary/matthew/1");await verseRow.waitFor();assert.match(await verseRow.innerText(),/young maiden/);await verseRow.locator("[data-edited-translation]").waitFor();
+    console.log("Manual after bulk, bulk after manual, exact reader text and manual marker after Undo PASS");
+   }
+   await c.close();console.log(width,"native Matthew 1:23 preview, unnamed/cancel, first edition save, reload/Undo and re-preview PASS");
+  }
+  assert.equal((await serial(()=>first("select t.body from public.verse_translations t join public.translations e on e.id=t.translation_id where e.slug='web' and t.verse_id=$1",[matt.id]))).body,native.body);
   // Exercise the all-content scope and selected-only apply against real saved
   // structured commentary/article rows. The export pipeline receives the actual
   // stored verse, notes, document and article resulting from the browser action.
@@ -1425,8 +1500,12 @@ try{
    await p.getByText("Privacy",{exact:true}).click();
    const section=p.getByRole("group",{name:"Public profile details",exact:true});
    const switchStatus=section.getByRole("switch",{name:"Status update",exact:true}),switchBio=section.getByRole("switch",{name:"Show bio on my public profile",exact:true}),switchFollowers=section.getByRole("switch",{name:"Follower count",exact:true}),switchFollowing=section.getByRole("switch",{name:"Following count",exact:true});
+   // What others would see is asked only once there are others (#654).
+   const choose=mode=>p.getByRole("radio",{name:mode,exact:true}).check({force:true});
+   assert.equal(await section.count(),0,"public details shown for a private profile");assert.equal(await p.getByRole("group",{name:"Public counts",exact:true}).count(),0);
+   await choose("Public");await section.waitFor();await choose("Private");await section.waitFor({state:"hidden"});await choose("Unlisted");
    assert(!await switchStatus.isChecked());assert(!await switchBio.isChecked());assert(!await switchFollowers.isChecked());assert(!await switchFollowing.isChecked());
-   await p.getByRole("radio",{name:"Unlisted",exact:true}).check({force:true});await p.getByRole("button",{name:"Save profile",exact:true}).click();await p.waitForURL(u=>u.pathname==="/people/"+handle);
+   await p.getByRole("button",{name:"Save changes",exact:true}).click();await p.waitForURL(u=>u.pathname==="/people/"+handle);
    const hidden=(await serial(()=>actor(null,()=>first("select public.read_public_profile($1) data",[handle])))).data;
    assert.equal(hidden.bio,"");assert.equal(hidden.status,"");assert.equal(hidden.author_url,"");assert.equal(hidden.bookstore_url,"");assert.equal(hidden.followers_count,null);assert.equal(hidden.following_count,null);
    await serial(()=>actor(owner,()=>q("select public.set_profile_follow($1,true)",[handle])));
@@ -1434,16 +1513,28 @@ try{
    await p.goto(base+"/profile");await p.getByText("Websites",{exact:true}).click();await bookSwitch.check();await p.locator("#profile-preview").getByRole("link",{name:"Bookstore",exact:true}).waitFor();await p.getByText("Privacy",{exact:true}).click();await switchStatus.check();await switchFollowers.check();
    await p.locator("#profile-preview").getByText(status,{exact:true}).waitFor();
    await p.locator("#profile-preview").getByText("Follower",{exact:true}).waitFor();assert.equal(await p.locator("#profile-preview").getByText("Following",{exact:true}).count(),0);
-   await p.getByRole("button",{name:"Save profile",exact:true}).click();await p.waitForURL(u=>u.pathname==="/people/"+handle);
+   await p.getByRole("button",{name:"Save changes",exact:true}).click();await p.waitForURL(u=>u.pathname==="/people/"+handle);
    const selected=(await serial(()=>actor(null,()=>first("select public.read_public_profile($1) data",[handle])))).data;
    assert.equal(selected.status,status);assert.equal(selected.bio,"");assert.equal(selected.author_url,"");assert.equal(selected.bookstore_url,bookstore);assert.equal(selected.followers_count,1);assert.equal(selected.following_count,null);
    await g.goto(base+"/people/"+handle);await g.getByRole("heading",{name:"Visibility fixture",exact:true}).waitFor();await g.getByText(status,{exact:true}).waitFor();assert.equal(await g.getByRole("link",{name:"Bookstore",exact:true}).getAttribute("href"),bookstore);assert(!(await g.content()).includes(bio));assert(!(await g.content()).includes(site));
    await p.goto(base+"/profile");await p.getByText("Websites",{exact:true}).click();await bookSwitch.uncheck();await p.getByText("Privacy",{exact:true}).click();await switchStatus.uncheck();await switchFollowers.uncheck();await switchFollowing.check();
-   await p.getByRole("button",{name:"Save profile",exact:true}).click();await p.waitForURL(u=>u.pathname==="/people/"+handle);
+   await p.getByRole("button",{name:"Save changes",exact:true}).click();await p.waitForURL(u=>u.pathname==="/people/"+handle);
    const refreshed=(await serial(()=>actor(null,()=>first("select public.read_public_profile($1) data",[handle])))).data;
    assert.equal(refreshed.status,"");assert.equal(refreshed.bookstore_url,"");assert.equal(refreshed.followers_count,null);assert.equal(refreshed.following_count,1);
    await g.reload();await g.getByRole("heading",{name:"Visibility fixture",exact:true}).waitFor();await g.getByText("Following",{exact:true}).waitFor();assert(!(await g.content()).includes(status));assert(!(await g.content()).includes(bookstore));assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-   await c.close();await guest.close();console.log(width,"public section switches, live preview, anonymous API/HTML and independent counts PASS");
+   // Private hides the choices and keeps them, edited ones too, through a save and back.
+   const choices=()=>serial(()=>first("select published,search_discoverable,show_status_public,show_followers_public,show_following_public from public.public_profile_drafts where user_id=$1",[recipient]));
+   await p.goto(base+"/profile");await p.getByText("Privacy",{exact:true}).click();await switchStatus.check();await choose("Private");await section.waitFor({state:"hidden"});
+   await p.locator("summary").filter({hasText:"Privacy"}).focus();for(let i=0;i<4;i++)await p.keyboard.press("Tab");assert(await p.evaluate(()=>!document.activeElement?.closest("[data-public-details]")),"a hidden choice took keyboard focus");
+   const saveBar=p.locator("[data-profile-save-bar]"),saveButton=saveBar.getByRole("button");assert.equal((await saveButton.innerText()).trim(),"Save changes");assert.equal(await saveBar.locator("button,a").count(),1);
+   const pill=await saveButton.boundingBox();assert(pill.height>=44&&pill.x>=0&&pill.x+pill.width<=width);if(process.env.DRASHX_SHOTS)await p.screenshot({path:process.env.DRASHX_SHOTS+"/private-"+width+".png"});
+   await saveButton.click();await p.waitForURL(u=>u.pathname==="/profile/view");
+   assert.deepEqual(await choices(),{published:false,search_discoverable:false,show_status_public:true,show_followers_public:false,show_following_public:true});
+   assert.equal((await serial(()=>actor(null,()=>first("select public.read_public_profile($1) data",[handle])))).data,null);
+   await p.goto(base+"/profile");await p.getByText("Privacy",{exact:true}).click();assert.equal(await section.count(),0);await choose("Unlisted");assert(await switchStatus.isChecked());assert(await switchFollowing.isChecked());assert(!await switchFollowers.isChecked());
+   await saveBar.getByText("Saving makes your profile unlisted",{exact:true}).waitFor();if(process.env.DRASHX_SHOTS)await p.screenshot({path:process.env.DRASHX_SHOTS+"/unlisted-"+width+".png"});
+   await saveButton.click();await p.waitForURL(u=>u.pathname==="/people/"+handle);assert.equal((await choices()).published,true);
+   await c.close();await guest.close();console.log(width,"public section switches, hidden and kept while private, live preview, anonymous API/HTML and independent counts PASS");
   }
  }else if(projectBioFixture){
   const privacyVersion=(await first("select version from public.legal_documents where slug='privacy' and requires_acceptance order by published_at desc,version desc limit 1")).version;
@@ -1459,10 +1550,10 @@ try{
     await p.goto(base+"/profile");await p.getByRole("textbox",{name:"Name",exact:true}).fill("Synthetic Collaborator");await p.getByLabel("Bio",{exact:true}).fill(sample);
     await p.getByText("Privacy",{exact:true}).click();
     const projectBox=p.getByRole("switch",{name:"Show my bio to project collaborators",exact:true}),publicBox=p.getByRole("switch",{name:"Show bio on my public profile",exact:true});
-    assert(!await projectBox.isChecked());assert(!await publicBox.isChecked());await projectBox.check();
+    assert(!await projectBox.isChecked());assert.equal(await publicBox.count(),0);await projectBox.check();
     await p.getByRole("region",{name:"Project collaborator bio preview",exact:true}).getByText(sample,{exact:true}).waitFor();
     assert.equal(await p.locator("#profile-preview").getByText(sample,{exact:true}).count(),1);
-    await p.getByRole("button",{name:"Save profile",exact:true}).click();await p.waitForURL(u=>u.pathname==="/profile/view");
+    await p.getByRole("button",{name:"Save changes",exact:true}).click();await p.waitForURL(u=>u.pathname==="/profile/view");
     const own=await serial(()=>first("select show_bio_project,show_bio_public,published from public.public_profile_drafts where user_id=$1",[recipient]));
     assert.deepEqual(own,{show_bio_project:true,show_bio_public:false,published:false});
     await r.goto(base+"/projects/review-fixture?tab=people");await r.getByText(sample,{exact:true}).waitFor();
@@ -1471,20 +1562,20 @@ try{
     assert.equal((await serial(()=>actor(null,()=>first("select public.read_public_profile($1) data",[handle])))).data,null);
     // Publishing a profile still excludes the Bio until public Bio is separately enabled.
     await p.goto(base+"/profile");await p.getByText("Privacy",{exact:true}).click();await p.getByRole("radio",{name:"Unlisted",exact:true}).check({force:true});
-    await p.getByRole("button",{name:"Save profile",exact:true}).click();await p.waitForURL(u=>u.pathname==="/people/"+handle);
+    await p.getByRole("button",{name:"Save changes",exact:true}).click();await p.waitForURL(u=>u.pathname==="/people/"+handle);
     assert.equal((await serial(()=>actor(null,()=>first("select public.read_public_profile($1) data",[handle])))).data.bio,"");
     await g.goto(base+"/people/"+handle);await g.getByRole("heading",{name:"Synthetic Collaborator",exact:true}).waitFor();assert.equal(await g.getByText(sample,{exact:true}).count(),0);assert(!(await g.content()).includes("Project collaborator bio at "+width));
     // Switch only the project grant off while enabling public Bio.
     await p.goto(base+"/profile");await p.getByText("Privacy",{exact:true}).click();await projectBox.uncheck();await publicBox.check();
-    await p.getByRole("button",{name:"Save profile",exact:true}).click();await p.waitForURL(u=>u.pathname==="/people/"+handle);
+    await p.getByRole("button",{name:"Save changes",exact:true}).click();await p.waitForURL(u=>u.pathname==="/people/"+handle);
     assert.equal((await serial(()=>actor(null,()=>first("select public.read_public_profile($1) data",[handle])))).data.bio,sample);
     await v.reload();await v.getByRole("heading",{name:"People",exact:true}).waitFor();assert.equal(await v.getByText(sample,{exact:true}).count(),0);
     if(width===390){
       await p.goto(base+"/profile");await p.getByText("Privacy",{exact:true}).click();await projectBox.check();
-      await p.getByRole("button",{name:"Save profile",exact:true}).click();await p.waitForURL(u=>u.pathname==="/people/"+handle);
+      await p.getByRole("button",{name:"Save changes",exact:true}).click();await p.waitForURL(u=>u.pathname==="/people/"+handle);
       await serial(()=>q("update private.project_bio_controls set enabled=false"));
       await p.goto(base+"/profile");await p.getByText("Privacy",{exact:true}).click();await p.getByText("Sharing is paused. You can still turn this off.",{exact:true}).waitFor();await projectBox.uncheck();
-      await p.getByRole("button",{name:"Save profile",exact:true}).click();await p.waitForURL(u=>u.pathname==="/people/"+handle);
+      await p.getByRole("button",{name:"Save changes",exact:true}).click();await p.waitForURL(u=>u.pathname==="/people/"+handle);
       assert.equal((await serial(()=>first("select show_bio_project from public.public_profile_drafts where user_id=$1",[recipient]))).show_bio_project,false);
       await serial(()=>q("update private.project_bio_controls set enabled=true"));
     }
@@ -1994,7 +2085,7 @@ try{
  }else if(identityFixture){
   for(const [width,scheme] of (process.env.DRASHX_IDENTITY_QUICK==="1"?[[320,"dark"]]:[[320,"dark"],[390,"light"],[768,"dark"],[1280,"dark"]])){
    const c=await make(owner,width),p=await c.newPage();p.setDefaultTimeout(20000);await p.emulateMedia({colorScheme:scheme});await p.goto(base+"/profile");
-   const field=p.getByRole("textbox",{name:"Name",exact:true}),saveProfile=p.getByRole("button",{name:"Save profile",exact:true});await field.waitFor();
+   const field=p.getByRole("textbox",{name:"Name",exact:true}),saveProfile=p.getByRole("button",{name:"Save changes",exact:true});await field.waitFor();
    const chosen="Chosen Writer "+width,identity=()=>serial(()=>first("select coalesce(d.public_name,'') public_name,p.collaboration_name,p.collaboration_revision::int revision,d.name_revision from public.profiles p left join public.public_profile_drafts d on d.user_id=p.id where p.id=$1",[owner]));
    assert.equal(await p.getByText("Collaboration name",{exact:true}).count(),0);assert.equal(await p.getByRole("textbox",{name:/name/i}).filter({visible:true}).evaluateAll(all=>all.filter(e=>e.name==="public_name"||e.name==="collaboration_name").length),1);
    // One Name, saved once, for the profile and for collaborators.
@@ -2002,7 +2093,7 @@ try{
    await field.fill("  Chosen   Writer "+width);await saveProfile.click();await p.waitForURL(u=>u.pathname==="/profile/view");
    let now=await identity();assert.equal(now.public_name,chosen);assert.equal(now.collaboration_name,chosen);assert.equal(now.name_revision,null);
    // An older tab changes neither, and keeps what was typed.
-   await older.getByRole("textbox",{name:"Name",exact:true}).fill("Older tab");await older.getByRole("button",{name:"Save profile",exact:true}).click();await older.getByRole("alert").filter({hasText:"Your profile changed elsewhere"}).waitFor();
+   await older.getByRole("textbox",{name:"Name",exact:true}).fill("Older tab");await older.getByRole("button",{name:"Save changes",exact:true}).click();await older.getByRole("alert").filter({hasText:"Your profile changed elsewhere"}).waitFor();
    assert.equal(await older.getByRole("textbox",{name:"Name",exact:true}).inputValue(),"Older tab");assert.deepEqual(await identity(),now);await older.close();
    // The collaborator name changed after this page opened: the save is refused whole.
    await p.goto(base+"/profile");await field.fill("Half saved");await serial(()=>q("update public.profiles set collaboration_name='Someone' where id=$1",[owner]));await saveProfile.click();await p.getByRole("alert").filter({hasText:"changed elsewhere"}).waitFor();
@@ -2021,7 +2112,7 @@ try{
     await username.fill("chosen-fixture-writer");
     await p.getByRole("button",{name:"Edit avatar",exact:true}).click();const builder=p.getByRole("dialog",{name:"Avatar",exact:true});await builder.getByRole("tab",{name:"Hair",exact:true}).click();await builder.getByRole("radio",{name:"Braid",exact:true}).check({force:true});await builder.getByRole("button",{name:"Save avatar",exact:true}).click();await builder.waitFor({state:"hidden"});
     assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-    await p.getByRole("button",{name:"Save profile",exact:true}).click();await p.waitForURL(u=>u.pathname==="/profile/view");
+    await p.getByRole("button",{name:"Save changes",exact:true}).click();await p.waitForURL(u=>u.pathname==="/profile/view");
     const saved=await serial(()=>first("select d.handle,d.avatar_look,d.published from public.public_profile_drafts d where d.user_id=$1",[owner]));
     assert.equal(saved.handle,"chosen-fixture-writer");assert.equal(saved.avatar_look.hair,"braid");assert(!saved.published);
     await p.goto(base+"/profile");await username.waitFor();assert.equal(await username.inputValue(),"chosen-fixture-writer");assert.equal(await username.getAttribute("readonly"),"");

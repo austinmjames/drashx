@@ -272,7 +272,7 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
     const result=await fetch(true);
     return {result:result.error&&["42703","PGRST204"].includes(result.error.code)?await fetch(false):result,threaded:false};
   }
-  const [commentData,candidates, translations, translationsNotes, portions, profiles, identities, avatars,publicationAvailable,linkShareAvailable,linkShareRows,publicationRows,shareRows,toolsAvailable] = await Promise.all([
+  const [commentData,candidates, translations, translationsNotes, portions, profiles, identities, avatars,publicationAvailable,linkShareAvailable,linkShareRows,publicationRows,shareRows,toolsAvailable,bulkMarks] = await Promise.all([
     loadComments(),supabase.rpc("review_mention_candidates",{p_project:project.id}),
     verseIds.length ? supabase.from("project_verse_translations").select("verse_id,body,is_edited,updated_at").eq("project_id", project.id).in("verse_id", verseIds) : null,
     verseIds.length ? supabase.from("project_verse_translation_footnotes").select("verse_id,sort_order,body").eq("project_id", project.id).in("verse_id", verseIds) : null,
@@ -282,8 +282,10 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
     supabase.rpc("studio_member_looks",{p_project:project.id}),
     supabase.rpc("work_publication_available"),supabase.rpc("link_share_available"),supabase.rpc("project_link_shares",{p_project:project.id}),supabase.rpc("project_work_publications",{p_project:project.id}),supabase.rpc("project_published_commentary_links",{p_project:project.id,p_chapter:chapter.id}),
     searchArticles?projectToolsAvailable(supabase,project.id):false,
+    verseIds.length?supabase.rpc("project_bulk_translation_verses",{p_project:project.id,p_verses:verseIds}):null,
   ]);
   const {result:comments,threaded}=commentData;
+  const bulkOnly=new Set<number>(!bulkMarks?.error&&Array.isArray(bulkMarks?.data)?bulkMarks.data.filter(Number.isSafeInteger):[]);
   const sources=toolsAvailable?projectSources(project.id,route.slug):undefined;
   const branchResolution=threaded&&await replyBranchesAvailable(supabase);
 
@@ -323,7 +325,7 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
     const section = sections?.data?.find((row) => row.title === verse.parashah);
     const portion = portions?.data?.find((row) => row.section_id === section?.id) ?? null;
     const entries = allEntries.filter((entry) => entry.verse_id === verseId);
-    if (verseId) coverage[verse.osisId] = { verseId, commentaryCount: entries.length, edited: projectEnglish?.is_edited === true };
+    if (verseId) coverage[verse.osisId] = { verseId, commentaryCount: entries.length, edited: projectEnglish?.is_edited === true && !bulkOnly.has(verseId) };
     const endChoices = alternate ? loaded.verses.filter(row => row.number >= verse.number).map(row => ({value: row.number, label: verseLabel(row.number)})) : undefined;
     const targetReference = `${displayTitle} ${verseLabel(verse.number)}`;
     const canReorder = canReorderProjectCommentary(access, entries.map(entry => entry.author_id), user.id);
