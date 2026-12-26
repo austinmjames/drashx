@@ -90,6 +90,21 @@ export async function listSectionWorks() {
   return {kind:"ok", works:works.map(work=>({...work,availability:availability.get(work.id)??null}))} as const;
 }
 
+export async function readSectionMetadata(workSlug:string,segments:string[]){
+  if(![workSlug,...segments].every(token=>token.length<=120&&slugToken.test(token))||segments.length>40)return null;
+  const client=publicClient();if(!client)return null;
+  const {data:work,error}=await client.from("works").select("id,slug,title").eq("slug",workSlug).maybeSingle();
+  if(error||!work||work.slug!==workSlug||typeof work.title!=="string"||!work.title.trim())return null;
+  const path=segments.length?await client.rpc("read_section_path",{p_work_id:work.id,p_slugs:segments}):{data:[],error:null};
+  if(path.error)return null;
+  const trail=validateSectionTrail(path.data,segments);if(!trail)return null;
+  if(!segments.length){
+    const root=await client.from("sections").select("id").eq("work_id",work.id).is("parent_id",null).limit(1);
+    if(root.error||!root.data?.length)return null;
+  }
+  return {workTitle:work.title,title:trail.at(-1)?.title??work.title,path:sectionReaderHref(workSlug,segments)};
+}
+
 export async function readSection(workSlug: string, segments: string[], page: number) {
   if (!Number.isSafeInteger(page)||page<1||page>999999||![workSlug,...segments].every(token => slugToken.test(token))) return {kind:"missing"} as const;
   const client = publicClient();

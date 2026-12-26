@@ -34,7 +34,7 @@ try {
   await collab.mine.locator("[contenteditable=true]").fill("Collaborator saved " + key);
   await collab.mine.getByRole("button", { name: "Save commentary", exact: true }).click();
   await collab.mine.getByText("Collaborator saved " + key, { exact: true }).waitFor();
-  await collab.mine.locator('summary[aria-label="Replies (2)"]').click();
+  await collab.mine.locator('button[aria-label="2 replies"]').click();
   const mineReply = collab.mine.locator("li").filter({ hasText: /Collaborator QA reply|Collaborator reply saved|Admin confirmed reply/ });
   const otherReply = collab.mine.locator("li").filter({ hasText: "Owner QA reply" });
   assert.equal(await otherReply.locator('summary[aria-label="Edit reply"]').count(), 0);
@@ -64,7 +64,7 @@ try {
   await owner.mine.getByRole("button", { name: "Save commentary", exact: true }).click();
   await owner.mine.getByText("Admin confirmed commentary " + key, { exact: true }).waitFor();
 
-  await owner.mine.locator('summary[aria-label="Replies (2)"]').click();
+  await owner.mine.locator('button[aria-label="2 replies"]').click();
   let foreignReply = owner.mine.locator("li").filter({ hasText: "Collaborator reply saved " + key });
   await foreignReply.locator('summary[aria-label="Edit reply"]').click();
   warning = owner.page.getByRole("dialog", { name: "Edit someone else’s reply?" });

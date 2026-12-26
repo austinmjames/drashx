@@ -52,7 +52,7 @@ Check for dynamic use before deleting.
 
 None.
 
-## Every shared component (126)
+## Every shared component (127)
 
 "Used by" counts files that import it directly. Routes include indirect use.
 
@@ -60,11 +60,11 @@ None.
 | --- | --- | --- | --- |
 | `account-fields.tsx` | `accountControlClass`, `accountButtonClass`, `accountSecondaryButtonClass`, `authenticationButtonClass`, `ProfileInitials` | 78 | every page |
 | `account-prefs-sync.tsx` | `AccountPrefsSync` | 1 | every page |
-| `action-button.tsx` | `actionButtonClass`, `AddAction`, `AddActionLink` | 77 | every page |
-| `action-confirmation.tsx` | `useActionConfirmation` | 26 | every page |
+| `action-button.tsx` | `actionButtonClass`, `AddAction`, `AddActionLink` | 78 | every page |
+| `action-confirmation.tsx` | `useActionConfirmation` | 27 | every page |
 | `action-toast.tsx` | `captureToastReturnFocus`, `findDialogFocusFallback`, `resolveToastDurationMs`, `getActionToastSnapshot`, `getActionToastHoldState`, `dismissActionToast`, `dismissActionToastFromEscape`, `pauseActionToastTimer`, `resumeActionToastTimer`, `setActionToastHovered`, `setActionToastFocused`, `triggerActionToastAction`, `showActionToast`, `ActionToastViewport`, `RedirectSuccessToast`, `RedirectErrorToast` | 49 | every page |
 | `analytics-preferences.tsx` | `AnalyticsConsent`, `AnalyticsPreferences` | 3 | every page |
-| `button-progress.tsx` | `ButtonProgress` | 32 | every page |
+| `button-progress.tsx` | `ButtonProgress` | 31 | every page |
 | `carousel.tsx` | `CarouselArrow`, `Carousel` | 2 | `/profile`, `/projects/[slug]`, `/projects/[slug]/commentary/[book]/[chapter]` and 4 more |
 | `citation-insert.tsx` | `CitationInsert` | 6 | `/projects/[slug]/commentary/[book]/[chapter]`, `/projects/[slug]/commentary/[book]/[chapter]/introductions/[article]`, `/read/[book]/[chapter]` |
 | `citation-picker.tsx` | `CitationPicker` | 1 | `/projects/[slug]/commentary/[book]/[chapter]`, `/projects/[slug]/commentary/[book]/[chapter]/introductions/[article]`, `/read/[book]/[chapter]` |
@@ -73,7 +73,7 @@ None.
 | `copy-link.tsx` | `CopyLink` | 1 | `/projects/[slug]` |
 | `daily-verse-share.tsx` | `DailyVerseShare` | 1 | `/browse/verse-of-the-day`, `/browse/verse-of-the-day/[date]` |
 | `dialog-surface.ts` | `dialogSurfaceClass`, `sheetSurfaceClass`, `anchoredSurfaceClass` | 15 | every page |
-| `dx-monogram.tsx` | `DX_PATH`, `DxMonogram` | 5 | every page |
+| `dx-monogram.tsx` | `DX_PATH`, `DxMonogram` | 6 | every page |
 | `edition-texts.ts` | `retryEditionTexts`, `useEditionTexts` | 2 | every page |
 | `editor-chrome.tsx` | `editorCardClass`, `editorTextClass`, `editorTitleClass`, `editorToolClass`, `EditorToolbar`, `EditorFooter` | 8 | `/profile`, `/projects/[slug]`, `/projects/[slug]/commentary/[book]/[chapter]` and 4 more |
 | `expand-collapse.tsx` | `ExpandCollapse` | 5 | every page |
@@ -85,8 +85,8 @@ None.
 | `guarded-workspace-link.tsx` | `WorkspaceConfirmationProvider`, `useWorkspaceNavigation`, `GuardedWorkspaceLink` | 19 | every page |
 | `help-popover.tsx` | `HelpPopover` | 4 | `/profile/credits`, `/projects/[slug]`, `/projects/[slug]/export` |
 | `icon-action.tsx` | `IconAction` | 14 | `/messages/[id]`, `/messages/new`, `/profile` and 12 more |
-| `identity-card-provider.tsx` | `useIdentityCard`, `IdentityCardTrigger`, `IdentityMentionText`, `IdentityCardProvider` | 13 | every page |
-| `information-page-heading.tsx` | `InformationPageHeading`, `informationLinkClass` | 8 | `/browse/verse-of-the-day`, `/browse/verse-of-the-day/[date]`, `/changelog` and 5 more |
+| `identity-card-provider.tsx` | `useIdentityCard`, `IdentityCardTrigger`, `IdentityMentionText`, `IdentityCardProvider` | 12 | every page |
+| `information-page-heading.tsx` | `InformationPageHeading`, `informationLinkClass` | 9 | `/browse/verse-of-the-day`, `/browse/verse-of-the-day/[date]`, `/changelog` and 6 more |
 | `invite-credit-fields.tsx` | `InviteCreditFields` | 2 | `/invite/[token]`, `/join`, `/projects` |
 | `json-ld.tsx` | `JsonLd` | 4 | `/`, `/browse/[[...path]]`, `/read/[book]/[chapter]`, `/read/[book]/[chapter]/[verse]` |
 | `landing-referral-reminder.tsx` | `LandingReferralReminder` | 3 | `/`, `/pricing`, `/projects` |
@@ -101,26 +101,26 @@ None.
 | `mobile-header-actions.tsx` | `restoreHeaderControlFocus` | 1 | every page |
 | `mobile-studio-modal.ts` | `bindMobileStudioModal` | 1 | `/projects/[slug]/commentary/[book]/[chapter]`, `/read/[book]/[chapter]` |
 | `mobile-workspace-navigation.tsx` | `MobileWorkspaceNavigation`, `GuestMobileWorkspaceNavigation` | 2 | every page |
-| `modal-dialog.tsx` | `ModalDialog` | 10 | every page |
+| `modal-dialog.tsx` | `ModalDialog` | 11 | every page |
 | `named-edition-metadata-fields.tsx` | `NamedEditionMetadataFields` | 3 | `/projects/[slug]`, `/projects/[slug]/commentary/[book]/[chapter]`, `/projects/[slug]/find-replace`, `/read/[book]/[chapter]` |
-| `neutral-pill.ts` | `neutralControlSurfaceClass`, `neutralPillSurfaceClass`, `infoPillClass` | 15 | every page |
+| `neutral-pill.ts` | `neutralControlSurfaceClass`, `neutralPillSurfaceClass`, `infoPillClass` | 16 | every page |
 | `not-configured.tsx` | `NotConfigured` | 11 | `/`, `/account/details`, `/invite/[token]` and 7 more |
 | `on-demand.tsx` | `onDemand`, `useWarmOnUse` | 2 | `/projects/[slug]/commentary/[book]/[chapter]`, `/read/[book]/[chapter]` |
 | `outline-editor.tsx` | `OutlineEditor` | 1 | `/projects/[slug]/tools/[tool]` |
-| `page-back-link.tsx` | `pageBackControlClass`, `pageBackTitleRowClass`, `pageTitleRowClass`, `PageBackChevron`, `PageBackLink` | 12 | `/account/details`, `/admin`, `/auth/recovery` and 64 more |
-| `page-header.tsx` | `pageTitleClass`, `PageHeader` | 62 | `/account/details`, `/admin`, `/auth/recovery` and 62 more |
+| `page-back-link.tsx` | `pageBackControlClass`, `pageBackTitleRowClass`, `pageTitleRowClass`, `PageBackChevron`, `PageBackLink` | 11 | `/account/details`, `/admin`, `/auth/recovery` and 64 more |
+| `page-header.tsx` | `pageTitleClass`, `PageHeader` | 61 | `/account/details`, `/admin`, `/auth/recovery` and 62 more |
 | `page-loading.tsx` | `PageLoading` | 15 | `/admin`, `/messages`, `/messages/[id]` and 12 more |
 | `page-scrollbar.tsx` | `PageScrollbar` | 1 | every page |
 | `pending-indicator.tsx` | `PendingIndicator` | 2 | every page |
 | `pending-route-link.tsx` | `PendingRouteLink` | 5 | `/browse/[[...path]]`, `/projects/[slug]`, `/published-projects/[publicId]`, `/review` |
-| `pending-submit-button.tsx` | `PendingSubmitButton` | 20 | `/account/details`, `/invite/[token]`, `/people/[handle]` and 13 more |
+| `pending-submit-button.tsx` | `PendingSubmitButton` | 19 | `/account/details`, `/invite/[token]`, `/people/[handle]` and 12 more |
 | `preview-work.tsx` | `PreviewWork` | 1 | `/published-projects/[publicId]` |
 | `pro-only.tsx` | `ProOnly` | 3 | `/projects/[slug]/articles/import`, `/projects/[slug]/import`, `/projects/import` |
-| `profile-avatar.tsx` | `AvatarImage`, `ProfileAvatar` | 15 | every page |
+| `profile-avatar.tsx` | `AvatarImage`, `ProfileAvatar` | 16 | every page |
 | `profile-menu.tsx` | `ProfileMenu` | 1 | every page |
 | `profile-portfolio.tsx` | `PrivateContributionTotals`, `PublicPortfolio` | 4 | `/people/[handle]`, `/profile`, `/profile/publications` |
 | `project-announcement-discussion.tsx` | `ProjectAnnouncementDiscussion` | 1 | `/people/[handle]`, `/projects/[slug]`, `/published-projects/[publicId]` |
-| `project-badge.tsx` | `badgePaint`, `badgeSvg`, `badgeLetter`, `ProjectBadge` | 7 | every page |
+| `project-badge.tsx` | `badgePaint`, `badgeSvg`, `badgeLetter`, `ProjectBadge` | 8 | every page |
 | `project-community-controls.tsx` | `FollowProject`, `AnnouncementList`, `ProjectUpdateManagementLink`, `ManageAnnouncements` | 2 | `/people/[handle]`, `/projects/[slug]`, `/published-projects/[publicId]` |
 | `project-community.tsx` | `PublicProjectFollow`, `ProjectCommunity`, `ProjectLatestUpdate`, `ProjectAnnouncementManager` | 2 | `/projects/[slug]`, `/published-projects/[publicId]` |
 | `project-invitation-response.tsx` | `ProjectInvitationResponse` | 2 | `/invite/[token]`, `/projects` |
@@ -148,6 +148,7 @@ None.
 | `reference-search.tsx` | `ReferenceSearch` | 1 | every page |
 | `referral-reminder.tsx` | `ReferralReminder` | 2 | `/`, `/pricing`, `/projects`, `/settings` |
 | `remember-project.tsx` | `RememberProject` | 2 | `/projects/[slug]/commentary/[book]/[chapter]`, `/projects/[slug]/sections/[work]/[[...segments]]` |
+| `reply-sections.tsx` | `ReplySections`, `ResolvedPill`, `unresolveConfirmation`, `ReplyContext`, `revealReply` | 4 | `/projects/[slug]/commentary/[book]/[chapter]`, `/projects/[slug]/commentary/[book]/[chapter]/introductions/[article]`, `/read/[book]/[chapter]` |
 | `research-publication-view.tsx` | `ResearchPublicationView` | 2 | `/projects/[slug]/research-publication/[kind]/[id]`, `/published-research/[publicId]` |
 | `retry-button.tsx` | `RetryButton` | 1 | every page |
 | `review-count-badge.tsx` | `ReviewCountBadge` | 2 | every page |
@@ -159,18 +160,18 @@ None.
 | `section-export-button.tsx` | `SectionExportButton` | 2 | `/projects/[slug]/export`, `/projects/[slug]/sections/[work]/[[...segments]]` |
 | `segment-class.ts` | `segmentTrackClass`, `segmentClass`, `segmentStackedClass` | 13 | every page |
 | `segmented.tsx` | `Segmented` | 2 | every page |
-| `select-menu.tsx` | `SelectMenu`, `FormSelectMenu` | 32 | every page |
-| `semantic-icons.ts` | `semanticIcons`, `projectDestinationIcons` | 16 | every page |
+| `select-menu.tsx` | `SelectMenu`, `FormSelectMenu` | 33 | every page |
+| `semantic-icons.ts` | `semanticIcons`, `projectDestinationIcons` | 17 | every page |
 | `site-footer.tsx` | `SiteFooter` | 1 | every page |
 | `site-header-frame.tsx` | `SiteHeaderFrame` | 1 | every page |
 | `site-header-placeholder.tsx` | `SiteHeaderPlaceholder` | 1 | every page |
 | `site-header-size.tsx` | `SiteHeaderSize` | 1 | every page |
 | `site-header.tsx` | `SiteHeader` | 1 | every page |
-| `skeleton.tsx` | `Skeleton` | 63 | every page |
+| `skeleton.tsx` | `Skeleton` | 61 | every page |
 | `skip-to-main.tsx` | `SkipToMain` | 1 | every page |
 | `social-auth-options.tsx` | `SocialAuthOptions` | 2 | `/login`, `/register` |
 | `status-line.tsx` | `StatusLine` | 23 | every page |
-| `status-notice.tsx` | `StatusNotice` | 91 | every page |
+| `status-notice.tsx` | `StatusNotice` | 89 | every page |
 | `sticky-chapter-header.tsx` | `StickyChapterHeader` | 1 | `/projects/[slug]/commentary/[book]/[chapter]`, `/read/[book]/[chapter]` |
 | `studio-project-title.tsx` | `StudioProjectTitle`, `StudioProjectSwitcher` | 2 | `/projects/[slug]/commentary/[book]/[chapter]`, `/read/[book]/[chapter]` |
 | `switch.tsx` | `SwitchTrack`, `Switch` | 13 | every page |
@@ -181,6 +182,6 @@ None.
 | `word-study-tabs.tsx` | `WordStudyTabs` | 1 | `/projects/[slug]/commentary/[book]/[chapter]`, `/read/[book]/[chapter]` |
 | `word-study.tsx` | `WordStudy`, `OriginalWords` | 1 | `/projects/[slug]/commentary/[book]/[chapter]`, `/read/[book]/[chapter]` |
 | `workspace-footer.tsx` | `WorkspaceFooter` | 1 | every page |
-| `workspace-project-context.tsx` | `readWorkspaceStorage`, `writeWorkspaceStorage`, `subscribeWorkspaceStorage`, `emptyWorkspaceStorage`, `useWorkspaceProject`, `ProjectContextControl`, `WorkspaceProjectHeader` | 5 | every page |
+| `workspace-project-context.tsx` | `readWorkspaceStorage`, `writeWorkspaceStorage`, `subscribeWorkspaceStorage`, `emptyWorkspaceStorage`, `useWorkspaceProject`, `ProjectContextControl`, `WorkspaceProjectHeader` | 4 | every page |
 | `world-map.tsx` | `useWorldViewport`, `WorldMapSvg` | 2 | `/projects/[slug]/maps`, `/research/maps-timelines` |
 | `writing-word-count.tsx` | `WritingWordCount` | 2 | `/projects/[slug]/commentary/[book]/[chapter]`, `/projects/[slug]/commentary/[book]/[chapter]/introductions/[article]`, `/read/[book]/[chapter]` |

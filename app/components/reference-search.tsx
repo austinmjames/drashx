@@ -18,6 +18,7 @@ import { readerBookName, type ReaderNaming } from "@/lib/reader-names";
 import { typedProjectReference } from "@/lib/project-numbered-reference";
 import { referenceHref, referenceLabel, searchReferences } from "@/lib/references";
 import { hasRelatedPassages, relatedPassagesHref } from "@/lib/related-passages";
+import { findCollections } from "@/lib/collection-search";
 import { findParashahMatches, parashahSearchHit } from "@/lib/parashah-search";
 import { canSearchScripture } from "@/lib/scripture-search";
 import { normalizeStrongId,strongConcordanceHref } from "@/lib/strongs-lookup";
@@ -77,7 +78,10 @@ export function ReferenceSearch({ chapters, numberingByProject, naming = "neutra
   const portions = !(typed?.reference.chapter) && (effectiveType==="all"||effectiveType==="verse")
     ? findParashahMatches(text) : {primary:[],secondary:[],ambiguousExact:false};
   const portionHits = (rows:typeof portions.primary)=>rows.filter(row=>chapters[row.book.slug]?.includes(row.chapter)).map(row=>parashahSearchHit(row,project,numbering,naming));
-  const local: SearchHit[] = portions.primary.length ? [] : typed ? typed.targets.flatMap((target,index) => {
+  // "Torah" or "Book of Mormon" opens that collection at its first chapter. A book or verse always comes first.
+  const collections = !typed && !portions.primary.length && (effectiveType==="all"||effectiveType==="verse")
+    ? findCollections(text,chapters,naming,project) : {exact:[],suggested:[]};
+  const local: SearchHit[] = portions.primary.length ? [] : collections.exact.length ? collections.exact : typed ? typed.targets.flatMap((target,index) => {
     const number = target.chapter ?? 1;
     if (!chapters[target.slug]?.includes(number)) return [];
     const ref = typed.reference;
@@ -94,13 +98,13 @@ export function ReferenceSearch({ chapters, numberingByProject, naming = "neutra
       href:project ? projectPassageHref(project,ref.slug,number) : referenceHref(ref)}];
   }) : [];
   const matches = remote?.key === key ? remote : null;
-  const hits:SearchHit[] = strong ? [{kind:"verse",title:"Strong’s "+strong,href:strongConcordanceHref(strong)!,detail:strong.startsWith("H")?"Hebrew concordance":"Greek concordance"}] : rankSearch([...portionHits(portions.primary),...local,...(matches?.results ?? []).map(hit => {
+  const hits:SearchHit[] = strong ? [{kind:"verse",title:"Strong’s "+strong,href:strongConcordanceHref(strong)!,detail:strong.startsWith("H")?"Hebrew concordance":"Greek concordance"}] : rankSearch([...portionHits(portions.primary),...local,...collections.suggested,...(matches?.results ?? []).map(hit => {
     const book = hit.book && bookRef(hit.book);
     if (!book || !hit.chapter) return hit;
     const name = readerBookName(naming,book.slug,book.title);
     const reference = `${name} ${hit.displayReference ?? `${hit.chapter}${hit.verse ? ":" + hit.verse : ""}`}`;
     return hit.kind === "verse" ? {...hit,title:reference} : {...hit,detail:reference};
-  }),...(portions.ambiguousExact?[]:portionHits(portions.secondary))],effectiveType,!typed&&!portions.primary.length&&!local.length);
+  }),...(portions.ambiguousExact?[]:portionHits(portions.secondary))],effectiveType,!typed&&!portions.primary.length&&!local.length&&!collections.suggested.length);
   const canOpenFull = !strong && (effectiveType==="all"||effectiveType==="verse") && canSearchScripture(term) && !typed?.reference.chapter;
   const preferredFull = canOpenFull && !typed && !portions.primary.length && !local.length;
   const showPanel = !navigation && !typeOpen && searchOpen && text.length > 0;

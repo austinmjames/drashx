@@ -1,3 +1,4 @@
+import { noindexPublicMetadata } from "@/lib/public-page-metadata";
 import type { Metadata } from "next";
 import { connection } from "next/server";
 import { notFound } from "next/navigation";
@@ -11,7 +12,7 @@ export const instant = false;
 type Params = { params: Promise<{ date: string }> };
 
 // Metadata never contains account-derived verse details or a chosen religion.
-export const metadata:Metadata={title:"Verse of the day | DrashX",robots:{index:false,follow:false}};
+export const metadata: Metadata = noindexPublicMetadata("Verse of the day · DrashX", "Read a daily Scripture passage on DrashX.", "/browse/verse-of-the-day");
 
 export default async function DatedDailyVerse({ params }: Params) {
   await connection();

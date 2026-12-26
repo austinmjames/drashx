@@ -33,7 +33,7 @@ export function ReplyThreadProvider({children,enabled}:{children:ReactNode;enabl
     if(returnToTarget)requestAnimationFrame(()=>{
       const trigger=lastTrigger.current;
       if(trigger?.isConnected)focusInCommentaryPane(trigger);
-      else focusInCommentaryPane(composer.current?.closest("details")?.querySelector("summary")??null);
+      else focusInCommentaryPane(composer.current?.closest("[data-commentary-thread]")?.querySelector<HTMLElement>("button[aria-expanded=true]")??null);
     });else focusComposer();
   }
   return <Context.Provider value={enabled?{target,choose,clear,composer,pending,setPending}:null}>{children}</Context.Provider>;
