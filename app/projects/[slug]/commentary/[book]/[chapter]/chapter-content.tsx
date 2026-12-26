@@ -223,7 +223,9 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
   const [settings,translationDrafts]=await Promise.all([readProjectTranslationSettings(supabase,project.id),access.allows("edit_translation")?translationDraftAvailable(supabase):false]);
   const [loaded, account, {value: numbering}] = await Promise.all([loadChapter(catalog.osis, number, undefined, settings !== null),loadAccountShell(),readProjectVerseNumbering(supabase,project.id)]);
   if (!loaded) notFound();
-  const bundle = settings?.edition === "asv-1901" ? bundledEdition(catalog) : null;
+  // The American Standard Version covers the Bible only; any other collection keeps its own base.
+  const asv = settings?.edition === "asv-1901" && (catalog.work === "tanakh" || catalog.work === "nt");
+  const bundle = asv ? bundledEdition(catalog) : null;
   const displayTitle = readerBookName(account.readerNaming,loaded.slug,loaded.title);
   const alternate = numbering === "english" && resolvesEnglishNumbering(loaded.osis);
   const verseLabel = (verse: number) => projectVerseLabel(numbering, loaded.osis, {chapter: number, verse});
@@ -307,7 +309,7 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
     ?namedComparisonChoice(project.id,book.work_id,catalog.work,settings.edition,namedEdition):undefined;
   const comparisonCells=comparisonChoice?namedComparisonCells(loaded.osis,number,loaded.verses.map(verse=>{
     const entry=(translations?.data??[]).find(row=>row.verse_id===ids.get(verse.osisId));
-    return {osisId:verse.osisId,number:verse.number,translation:settings?.edition==="asv-1901"?bundle?.bodies.get(verse.osisId)??"":verse.translation,hasProjectVerse:ids.has(verse.osisId),edited:entry?.is_edited?entry.body:undefined};
+    return {osisId:verse.osisId,number:verse.number,translation:asv?bundle?.bodies.get(verse.osisId)??"":verse.translation,hasProjectVerse:ids.has(verse.osisId),edited:entry?.is_edited?entry.body:undefined};
   })):null;
   const comparisonChoices=comparisonChoice?[comparisonChoice,...(loaded.publicTranslationChoices??[])]:loaded.publicTranslationChoices;
   if(comparisonChoice)loaded.publicTranslationChoices=comparisonChoices;
@@ -319,7 +321,7 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
     const edited = projectEnglish?.is_edited ? projectEnglish.body : undefined;
     const alternateBase = bundle?.bodies.get(verse.osisId);
     const english = workingTranslation(base, verse.translation, alternateBase, edited);
-    const standardFallback = base === "asv-1901" && !alternateBase && edited === undefined;
+    const standardFallback = asv && !alternateBase && edited === undefined;
     const remaining = notes.filter((note) => !english.includes(`{{fn:${note.sort_order}}}`));
     const section = sections?.data?.find((row) => row.title === verse.parashah);
     const portion = portions?.data?.find((row) => row.section_id === section?.id) ?? null;
