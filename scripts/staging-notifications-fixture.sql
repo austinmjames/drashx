@@ -15,6 +15,8 @@ begin
  insert into public.projects(slug,title,owner_id) values('qa-700-inbox','QA 700 inbox',writer) returning id into p;
  insert into public.project_members(project_id,user_id,role,access_level) values(p,friend,'viewer','reply_only');
  insert into public.commentaries(project_id,verse_id,author_id,sort_order,kind,title,body) values(p,v,writer,0,'note','QA 700 commentary','Synthetic commentary') returning id into note;
+ -- As the second account, so each reply records who it answers.
+ perform set_config('request.jwt.claim.sub',friend::text,true);
  insert into public.project_commentary_discussions(commentary_id,author_id,body,created_at) values(note,friend,'QA main reply',t) returning id into r;
  insert into public.project_commentary_discussions(commentary_id,author_id,body,reply_to_id,created_at) values(note,friend,'QA subreply one',r,t+interval '1 minute'),(note,friend,'QA subreply two',r,t+interval '2 minutes');
  insert into public.project_commentary_discussions(commentary_id,author_id,body,created_at) values(note,friend,'QA settled reply',t+interval '3 minutes') returning id into r;
@@ -23,6 +25,7 @@ begin
  update public.project_commentary_discussions set resolved_at=now() where id=r;
  insert into public.chapter_intro_articles(project_id,scope,chapter_id,title,body) values(p,'chapter',c,'QA 700 article','Synthetic article') returning id into a;
  insert into public.chapter_intro_notes(article_id,author_id,body,created_at) values(a,writer,'QA article note',t) returning id into r;
+ perform set_config('request.jwt.claim.sub',friend::text,true);
  insert into public.chapter_intro_notes(article_id,author_id,parent_id,body,created_at) values(a,friend,r,'QA article reply',t+interval '5 minutes');
  -- Resolved earlier, as if article resolving had been on and was then switched off.
  insert into public.chapter_intro_notes(article_id,author_id,parent_id,body,created_at,resolved_at) values(a,friend,r,'QA article settled',t+interval '6 minutes',now());
