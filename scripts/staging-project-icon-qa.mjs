@@ -140,9 +140,9 @@ export async function verifyStagedNavigationAvatar(page,origin,width,regularSrc,
    })),[expected,regularSrc.replace(/\.svg$/u,"-nav.svg"),regularSrc]);
    assert(head.ok&&earlier.ok&&regular.ok,"an avatar address did not return its SVG");
    const [,,side,height]=head.box.split(" ").map(Number);
-   assert(side===height&&side>60&&side<256&&!head.backdrop&&!head.shadow,"navigation avatar is not a flat head-only square");
-   assert.deepEqual([earlier.box,earlier.backdrop,regular.box,regular.backdrop],["0 0 256 256",false,"0 0 256 256",true],"an earlier avatar address changed");
-   console.log(width+": head-only navigation avatar, earlier avatar addresses unchanged PASS");
+   assert(side===height&&side>60&&side<216&&!head.backdrop&&!head.shadow,"navigation avatar is not a flat head-only square");
+   assert.deepEqual([earlier.box,earlier.backdrop,regular.box,regular.backdrop],["20 24 216 216",false,"20 24 216 216",true],"an earlier avatar address no longer gives the full portrait");
+   console.log(width+": head-only navigation avatar, earlier avatar addresses still full portraits PASS");
   }
   assert.deepEqual(faults,[]);
   console.log(width+": saved navigation avatar 36x36, one transparent SVG request, regular profile art PASS");
