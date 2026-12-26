@@ -66,7 +66,7 @@ Check for dynamic use before deleting.
 | --- | --- | --- | --- |
 | `account-fields.tsx` | `accountControlClass`, `accountButtonClass`, `accountSecondaryButtonClass`, `authenticationButtonClass`, `ProfileInitials` | 81 | every page |
 | `account-prefs-sync.tsx` | `AccountPrefsSync` | 1 | every page |
-| `action-button.tsx` | `actionButtonClass`, `AddAction`, `AddActionLink` | 74 | every page |
+| `action-button.tsx` | `actionButtonClass`, `AddAction`, `AddActionLink` | 75 | every page |
 | `action-confirmation.tsx` | `useActionConfirmation` | 25 | every page |
 | `action-toast.tsx` | `captureToastReturnFocus`, `findDialogFocusFallback`, `resolveToastDurationMs`, `getActionToastSnapshot`, `getActionToastHoldState`, `dismissActionToast`, `dismissActionToastFromEscape`, `pauseActionToastTimer`, `resumeActionToastTimer`, `setActionToastHovered`, `setActionToastFocused`, `triggerActionToastAction`, `showActionToast`, `ActionToastViewport`, `RedirectSuccessToast`, `RedirectErrorToast` | 45 | every page |
 | `analytics-preferences.tsx` | `AnalyticsConsent`, `AnalyticsPreferences` | 3 | every page |
@@ -93,7 +93,7 @@ Check for dynamic use before deleting.
 | `home-book-covers.tsx` | `HomeBookCovers` | 0 | none |
 | `home-book-preview.tsx` | `HomeBookPreview` | 0 | none |
 | `home-manual-gallery.tsx` | `HomeManualGallery` | 0 | none |
-| `icon-action.tsx` | `IconAction` | 15 | `/messages/[id]`, `/messages/new`, `/profile` and 12 more |
+| `icon-action.tsx` | `IconAction` | 14 | `/messages/[id]`, `/messages/new`, `/profile` and 12 more |
 | `identity-card-provider.tsx` | `useIdentityCard`, `IdentityCardTrigger`, `IdentityMentionText`, `IdentityCardProvider` | 13 | every page |
 | `information-page-heading.tsx` | `InformationPageHeading`, `informationLinkClass` | 8 | `/browse/verse-of-the-day`, `/browse/verse-of-the-day/[date]`, `/changelog` and 5 more |
 | `invite-credit-fields.tsx` | `InviteCreditFields` | 2 | `/invite/[token]`, `/join`, `/projects` |
@@ -168,7 +168,7 @@ Check for dynamic use before deleting.
 | `segment-class.ts` | `segmentTrackClass`, `segmentClass`, `segmentStackedClass` | 13 | every page |
 | `segmented.tsx` | `Segmented` | 2 | every page |
 | `select-menu.tsx` | `SelectMenu`, `FormSelectMenu` | 33 | every page |
-| `semantic-icons.ts` | `semanticIcons`, `projectDestinationIcons` | 15 | every page |
+| `semantic-icons.ts` | `semanticIcons`, `projectDestinationIcons` | 16 | every page |
 | `site-footer.tsx` | `SiteFooter` | 1 | every page |
 | `site-header-frame.tsx` | `SiteHeaderFrame` | 1 | every page |
 | `site-header-placeholder.tsx` | `SiteHeaderPlaceholder` | 1 | every page |

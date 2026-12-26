@@ -882,13 +882,13 @@ try{
    await p.goto(base+"/profile");await p.locator("summary").filter({hasText:"Privacy"}).click();
    const counts=p.getByRole("group",{name:"Public counts",exact:true});for(const name of ["Commentary","Articles","Projects"])assert(!await counts.getByRole("switch",{name,exact:true}).isChecked());
    await counts.getByRole("switch",{name:"Commentary",exact:true}).check();await p.locator("#profile-preview").getByRole("region",{name:"Contributions",exact:true}).getByText("1",{exact:true}).waitFor();
-   await p.getByRole("button",{name:"Save profile",exact:true}).click();await p.waitForURL(u=>u.pathname==="/people/"+handle);
+   await p.getByRole("button",{name:"Save changes",exact:true}).click();await p.waitForURL(u=>u.pathname==="/people/"+handle);
    const counted=(await serial(()=>actor(null,()=>first("select public.read_public_profile_portfolio($1) data",[handle])))).data;
    assert.deepEqual(counted.works.map(w=>w.id),[articleId,commentId]);assert.equal(counted.commentary,1);assert.equal(counted.articles,null);assert.equal(counted.projects,null);
    await g.reload();await g.getByRole("region",{name:"Contributions",exact:true}).getByText("1",{exact:true}).waitFor();assert.equal(await g.getByRole("region",{name:"Projects",exact:true}).count(),0);
    // One count hidden and another shown in the same save. An older tab changes nothing. A profile refused later keeps the count hidden and never shows the new one.
    const shownCounts=()=>serial(()=>first("select show_commentary_count commentary,show_article_count articles,show_project_count projects from private.profile_portfolios where user_id=$1",[owner]));
-   const saveProfile=p.getByRole("button",{name:"Save profile",exact:true}),bio=p.getByLabel("Bio",{exact:true}),username=p.getByRole("textbox",{name:"Username",exact:true});
+   const saveProfile=p.getByRole("button",{name:"Save changes",exact:true}),bio=p.getByLabel("Bio",{exact:true}),username=p.getByRole("textbox",{name:"Username",exact:true});
    const swap=async(hide,show)=>{await p.goto(base+"/profile");await p.locator("summary").filter({hasText:"Privacy"}).click();await counts.getByRole("switch",{name:hide,exact:true}).uncheck();await counts.getByRole("switch",{name:show,exact:true}).check();await bio.fill("Mixed edit "+width+hide);};
    await swap("Commentary","Articles");await serial(()=>q("update public.public_profile_drafts set status='Elsewhere '||clock_timestamp() where user_id=$1",[owner]));await saveProfile.click();await p.getByRole("alert").filter({hasText:"Your profile changed elsewhere"}).waitFor();
    assert.deepEqual(await shownCounts(),{commentary:true,articles:false,projects:false},"an older tab changed the counts");assert.equal(await bio.inputValue(),"Mixed edit "+width+"Commentary");assert(await counts.getByRole("switch",{name:"Articles",exact:true}).isChecked());
@@ -1500,8 +1500,12 @@ try{
    await p.getByText("Privacy",{exact:true}).click();
    const section=p.getByRole("group",{name:"Public profile details",exact:true});
    const switchStatus=section.getByRole("switch",{name:"Status update",exact:true}),switchBio=section.getByRole("switch",{name:"Show bio on my public profile",exact:true}),switchFollowers=section.getByRole("switch",{name:"Follower count",exact:true}),switchFollowing=section.getByRole("switch",{name:"Following count",exact:true});
+   // What others would see is asked only once there are others (#654).
+   const choose=mode=>p.getByRole("radio",{name:mode,exact:true}).check({force:true});
+   assert.equal(await section.count(),0,"public details shown for a private profile");assert.equal(await p.getByRole("group",{name:"Public counts",exact:true}).count(),0);
+   await choose("Public");await section.waitFor();await choose("Private");await section.waitFor({state:"hidden"});await choose("Unlisted");
    assert(!await switchStatus.isChecked());assert(!await switchBio.isChecked());assert(!await switchFollowers.isChecked());assert(!await switchFollowing.isChecked());
-   await p.getByRole("radio",{name:"Unlisted",exact:true}).check({force:true});await p.getByRole("button",{name:"Save profile",exact:true}).click();await p.waitForURL(u=>u.pathname==="/people/"+handle);
+   await p.getByRole("button",{name:"Save changes",exact:true}).click();await p.waitForURL(u=>u.pathname==="/people/"+handle);
    const hidden=(await serial(()=>actor(null,()=>first("select public.read_public_profile($1) data",[handle])))).data;
    assert.equal(hidden.bio,"");assert.equal(hidden.status,"");assert.equal(hidden.author_url,"");assert.equal(hidden.bookstore_url,"");assert.equal(hidden.followers_count,null);assert.equal(hidden.following_count,null);
    await serial(()=>actor(owner,()=>q("select public.set_profile_follow($1,true)",[handle])));
@@ -1509,16 +1513,28 @@ try{
    await p.goto(base+"/profile");await p.getByText("Websites",{exact:true}).click();await bookSwitch.check();await p.locator("#profile-preview").getByRole("link",{name:"Bookstore",exact:true}).waitFor();await p.getByText("Privacy",{exact:true}).click();await switchStatus.check();await switchFollowers.check();
    await p.locator("#profile-preview").getByText(status,{exact:true}).waitFor();
    await p.locator("#profile-preview").getByText("Follower",{exact:true}).waitFor();assert.equal(await p.locator("#profile-preview").getByText("Following",{exact:true}).count(),0);
-   await p.getByRole("button",{name:"Save profile",exact:true}).click();await p.waitForURL(u=>u.pathname==="/people/"+handle);
+   await p.getByRole("button",{name:"Save changes",exact:true}).click();await p.waitForURL(u=>u.pathname==="/people/"+handle);
    const selected=(await serial(()=>actor(null,()=>first("select public.read_public_profile($1) data",[handle])))).data;
    assert.equal(selected.status,status);assert.equal(selected.bio,"");assert.equal(selected.author_url,"");assert.equal(selected.bookstore_url,bookstore);assert.equal(selected.followers_count,1);assert.equal(selected.following_count,null);
    await g.goto(base+"/people/"+handle);await g.getByRole("heading",{name:"Visibility fixture",exact:true}).waitFor();await g.getByText(status,{exact:true}).waitFor();assert.equal(await g.getByRole("link",{name:"Bookstore",exact:true}).getAttribute("href"),bookstore);assert(!(await g.content()).includes(bio));assert(!(await g.content()).includes(site));
    await p.goto(base+"/profile");await p.getByText("Websites",{exact:true}).click();await bookSwitch.uncheck();await p.getByText("Privacy",{exact:true}).click();await switchStatus.uncheck();await switchFollowers.uncheck();await switchFollowing.check();
-   await p.getByRole("button",{name:"Save profile",exact:true}).click();await p.waitForURL(u=>u.pathname==="/people/"+handle);
+   await p.getByRole("button",{name:"Save changes",exact:true}).click();await p.waitForURL(u=>u.pathname==="/people/"+handle);
    const refreshed=(await serial(()=>actor(null,()=>first("select public.read_public_profile($1) data",[handle])))).data;
    assert.equal(refreshed.status,"");assert.equal(refreshed.bookstore_url,"");assert.equal(refreshed.followers_count,null);assert.equal(refreshed.following_count,1);
    await g.reload();await g.getByRole("heading",{name:"Visibility fixture",exact:true}).waitFor();await g.getByText("Following",{exact:true}).waitFor();assert(!(await g.content()).includes(status));assert(!(await g.content()).includes(bookstore));assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-   await c.close();await guest.close();console.log(width,"public section switches, live preview, anonymous API/HTML and independent counts PASS");
+   // Private hides the choices and keeps them, edited ones too, through a save and back.
+   const choices=()=>serial(()=>first("select published,search_discoverable,show_status_public,show_followers_public,show_following_public from public.public_profile_drafts where user_id=$1",[recipient]));
+   await p.goto(base+"/profile");await p.getByText("Privacy",{exact:true}).click();await switchStatus.check();await choose("Private");await section.waitFor({state:"hidden"});
+   await p.locator("summary").filter({hasText:"Privacy"}).focus();for(let i=0;i<4;i++)await p.keyboard.press("Tab");assert(await p.evaluate(()=>!document.activeElement?.closest("[data-public-details]")),"a hidden choice took keyboard focus");
+   const saveBar=p.locator("[data-profile-save-bar]"),saveButton=saveBar.getByRole("button");assert.equal((await saveButton.innerText()).trim(),"Save changes");assert.equal(await saveBar.locator("button,a").count(),1);
+   const pill=await saveButton.boundingBox();assert(pill.height>=44&&pill.x>=0&&pill.x+pill.width<=width);if(process.env.DRASHX_SHOTS)await p.screenshot({path:process.env.DRASHX_SHOTS+"/private-"+width+".png"});
+   await saveButton.click();await p.waitForURL(u=>u.pathname==="/profile/view");
+   assert.deepEqual(await choices(),{published:false,search_discoverable:false,show_status_public:true,show_followers_public:false,show_following_public:true});
+   assert.equal((await serial(()=>actor(null,()=>first("select public.read_public_profile($1) data",[handle])))).data,null);
+   await p.goto(base+"/profile");await p.getByText("Privacy",{exact:true}).click();assert.equal(await section.count(),0);await choose("Unlisted");assert(await switchStatus.isChecked());assert(await switchFollowing.isChecked());assert(!await switchFollowers.isChecked());
+   await saveBar.getByText("Saving makes your profile unlisted",{exact:true}).waitFor();if(process.env.DRASHX_SHOTS)await p.screenshot({path:process.env.DRASHX_SHOTS+"/unlisted-"+width+".png"});
+   await saveButton.click();await p.waitForURL(u=>u.pathname==="/people/"+handle);assert.equal((await choices()).published,true);
+   await c.close();await guest.close();console.log(width,"public section switches, hidden and kept while private, live preview, anonymous API/HTML and independent counts PASS");
   }
  }else if(projectBioFixture){
   const privacyVersion=(await first("select version from public.legal_documents where slug='privacy' and requires_acceptance order by published_at desc,version desc limit 1")).version;
@@ -1534,10 +1550,10 @@ try{
     await p.goto(base+"/profile");await p.getByRole("textbox",{name:"Name",exact:true}).fill("Synthetic Collaborator");await p.getByLabel("Bio",{exact:true}).fill(sample);
     await p.getByText("Privacy",{exact:true}).click();
     const projectBox=p.getByRole("switch",{name:"Show my bio to project collaborators",exact:true}),publicBox=p.getByRole("switch",{name:"Show bio on my public profile",exact:true});
-    assert(!await projectBox.isChecked());assert(!await publicBox.isChecked());await projectBox.check();
+    assert(!await projectBox.isChecked());assert.equal(await publicBox.count(),0);await projectBox.check();
     await p.getByRole("region",{name:"Project collaborator bio preview",exact:true}).getByText(sample,{exact:true}).waitFor();
     assert.equal(await p.locator("#profile-preview").getByText(sample,{exact:true}).count(),1);
-    await p.getByRole("button",{name:"Save profile",exact:true}).click();await p.waitForURL(u=>u.pathname==="/profile/view");
+    await p.getByRole("button",{name:"Save changes",exact:true}).click();await p.waitForURL(u=>u.pathname==="/profile/view");
     const own=await serial(()=>first("select show_bio_project,show_bio_public,published from public.public_profile_drafts where user_id=$1",[recipient]));
     assert.deepEqual(own,{show_bio_project:true,show_bio_public:false,published:false});
     await r.goto(base+"/projects/review-fixture?tab=people");await r.getByText(sample,{exact:true}).waitFor();
@@ -1546,20 +1562,20 @@ try{
     assert.equal((await serial(()=>actor(null,()=>first("select public.read_public_profile($1) data",[handle])))).data,null);
     // Publishing a profile still excludes the Bio until public Bio is separately enabled.
     await p.goto(base+"/profile");await p.getByText("Privacy",{exact:true}).click();await p.getByRole("radio",{name:"Unlisted",exact:true}).check({force:true});
-    await p.getByRole("button",{name:"Save profile",exact:true}).click();await p.waitForURL(u=>u.pathname==="/people/"+handle);
+    await p.getByRole("button",{name:"Save changes",exact:true}).click();await p.waitForURL(u=>u.pathname==="/people/"+handle);
     assert.equal((await serial(()=>actor(null,()=>first("select public.read_public_profile($1) data",[handle])))).data.bio,"");
     await g.goto(base+"/people/"+handle);await g.getByRole("heading",{name:"Synthetic Collaborator",exact:true}).waitFor();assert.equal(await g.getByText(sample,{exact:true}).count(),0);assert(!(await g.content()).includes("Project collaborator bio at "+width));
     // Switch only the project grant off while enabling public Bio.
     await p.goto(base+"/profile");await p.getByText("Privacy",{exact:true}).click();await projectBox.uncheck();await publicBox.check();
-    await p.getByRole("button",{name:"Save profile",exact:true}).click();await p.waitForURL(u=>u.pathname==="/people/"+handle);
+    await p.getByRole("button",{name:"Save changes",exact:true}).click();await p.waitForURL(u=>u.pathname==="/people/"+handle);
     assert.equal((await serial(()=>actor(null,()=>first("select public.read_public_profile($1) data",[handle])))).data.bio,sample);
     await v.reload();await v.getByRole("heading",{name:"People",exact:true}).waitFor();assert.equal(await v.getByText(sample,{exact:true}).count(),0);
     if(width===390){
       await p.goto(base+"/profile");await p.getByText("Privacy",{exact:true}).click();await projectBox.check();
-      await p.getByRole("button",{name:"Save profile",exact:true}).click();await p.waitForURL(u=>u.pathname==="/people/"+handle);
+      await p.getByRole("button",{name:"Save changes",exact:true}).click();await p.waitForURL(u=>u.pathname==="/people/"+handle);
       await serial(()=>q("update private.project_bio_controls set enabled=false"));
       await p.goto(base+"/profile");await p.getByText("Privacy",{exact:true}).click();await p.getByText("Sharing is paused. You can still turn this off.",{exact:true}).waitFor();await projectBox.uncheck();
-      await p.getByRole("button",{name:"Save profile",exact:true}).click();await p.waitForURL(u=>u.pathname==="/people/"+handle);
+      await p.getByRole("button",{name:"Save changes",exact:true}).click();await p.waitForURL(u=>u.pathname==="/people/"+handle);
       assert.equal((await serial(()=>first("select show_bio_project from public.public_profile_drafts where user_id=$1",[recipient]))).show_bio_project,false);
       await serial(()=>q("update private.project_bio_controls set enabled=true"));
     }
@@ -2069,7 +2085,7 @@ try{
  }else if(identityFixture){
   for(const [width,scheme] of (process.env.DRASHX_IDENTITY_QUICK==="1"?[[320,"dark"]]:[[320,"dark"],[390,"light"],[768,"dark"],[1280,"dark"]])){
    const c=await make(owner,width),p=await c.newPage();p.setDefaultTimeout(20000);await p.emulateMedia({colorScheme:scheme});await p.goto(base+"/profile");
-   const field=p.getByRole("textbox",{name:"Name",exact:true}),saveProfile=p.getByRole("button",{name:"Save profile",exact:true});await field.waitFor();
+   const field=p.getByRole("textbox",{name:"Name",exact:true}),saveProfile=p.getByRole("button",{name:"Save changes",exact:true});await field.waitFor();
    const chosen="Chosen Writer "+width,identity=()=>serial(()=>first("select coalesce(d.public_name,'') public_name,p.collaboration_name,p.collaboration_revision::int revision,d.name_revision from public.profiles p left join public.public_profile_drafts d on d.user_id=p.id where p.id=$1",[owner]));
    assert.equal(await p.getByText("Collaboration name",{exact:true}).count(),0);assert.equal(await p.getByRole("textbox",{name:/name/i}).filter({visible:true}).evaluateAll(all=>all.filter(e=>e.name==="public_name"||e.name==="collaboration_name").length),1);
    // One Name, saved once, for the profile and for collaborators.
@@ -2077,7 +2093,7 @@ try{
    await field.fill("  Chosen   Writer "+width);await saveProfile.click();await p.waitForURL(u=>u.pathname==="/profile/view");
    let now=await identity();assert.equal(now.public_name,chosen);assert.equal(now.collaboration_name,chosen);assert.equal(now.name_revision,null);
    // An older tab changes neither, and keeps what was typed.
-   await older.getByRole("textbox",{name:"Name",exact:true}).fill("Older tab");await older.getByRole("button",{name:"Save profile",exact:true}).click();await older.getByRole("alert").filter({hasText:"Your profile changed elsewhere"}).waitFor();
+   await older.getByRole("textbox",{name:"Name",exact:true}).fill("Older tab");await older.getByRole("button",{name:"Save changes",exact:true}).click();await older.getByRole("alert").filter({hasText:"Your profile changed elsewhere"}).waitFor();
    assert.equal(await older.getByRole("textbox",{name:"Name",exact:true}).inputValue(),"Older tab");assert.deepEqual(await identity(),now);await older.close();
    // The collaborator name changed after this page opened: the save is refused whole.
    await p.goto(base+"/profile");await field.fill("Half saved");await serial(()=>q("update public.profiles set collaboration_name='Someone' where id=$1",[owner]));await saveProfile.click();await p.getByRole("alert").filter({hasText:"changed elsewhere"}).waitFor();
@@ -2096,7 +2112,7 @@ try{
     await username.fill("chosen-fixture-writer");
     await p.getByRole("button",{name:"Edit avatar",exact:true}).click();const builder=p.getByRole("dialog",{name:"Avatar",exact:true});await builder.getByRole("tab",{name:"Hair",exact:true}).click();await builder.getByRole("radio",{name:"Braid",exact:true}).check({force:true});await builder.getByRole("button",{name:"Save avatar",exact:true}).click();await builder.waitFor({state:"hidden"});
     assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-    await p.getByRole("button",{name:"Save profile",exact:true}).click();await p.waitForURL(u=>u.pathname==="/profile/view");
+    await p.getByRole("button",{name:"Save changes",exact:true}).click();await p.waitForURL(u=>u.pathname==="/profile/view");
     const saved=await serial(()=>first("select d.handle,d.avatar_look,d.published from public.public_profile_drafts d where d.user_id=$1",[owner]));
     assert.equal(saved.handle,"chosen-fixture-writer");assert.equal(saved.avatar_look.hair,"braid");assert(!saved.published);
     await p.goto(base+"/profile");await username.waitFor();assert.equal(await username.inputValue(),"chosen-fixture-writer");assert.equal(await username.getAttribute("readonly"),"");
