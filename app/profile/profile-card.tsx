@@ -11,28 +11,32 @@ import { languageLabel } from "@/lib/profile-options";
 type Preview = ReturnType<typeof profilePreview>;
 const profileLink = `${actionButtonClass("tonal")} min-w-0 max-w-full`;
 
-export function ProfileCard({preview, publicHeading=false,privateHeading=false,localImage}: {preview:Preview; publicHeading?:boolean;privateHeading?:boolean;localImage?:string|null}) {
+/** The person's picture, or the plain mark when there is none to show. */
+export function ProfileArt({preview,localImage,large=false}:{preview:Preview;localImage?:string|null;large?:boolean}) {
+  const box=large?"size-18 sm:size-24":"size-14 sm:size-16";
+  return preview.avatar?<ProfileAvatar style={preview.avatar} className={box+(large?" text-3xl":" text-xl")}/>:preview.photoVisible&&(localImage?.startsWith("blob:")||preview.image?.startsWith("data:image/webp;base64,"))
+    ? <Image src={localImage?.startsWith("blob:")?localImage:preview.image!} alt="" width={96} height={96} unoptimized className={box+" shrink-0 rounded-full object-cover"}/>
+    : <span aria-hidden="true" className={box+" inline-flex shrink-0 items-center justify-center rounded-full bg-fg-primary/10 text-fg-primary"}><UserRound className={large?"size-10":"size-6"} /></span>;
+}
+
+/** The short facts a person chose to show, for the header of their public page. */
+export function profileFacts(preview:Preview):(readonly [string,string])[] {
+  const count=(value:number|null)=>value===null?undefined:value.toLocaleString("en-US");
+  return ([["Religion",preview.religion],["Tradition",preview.denomination],["Language",languageLabel.get(preview.primaryLanguage)],
+    [preview.followers===1?"Follower":"Followers",count(preview.followers)],["Following",count(preview.following)]] as const).flatMap(([name,value])=>value?[[name,value] as const]:[]);
+}
+
+/** Everything a person chose to show below their name. `headed` leaves out what their public page's header already says. */
+export function ProfileDetails({preview:shown,heading:SectionHeading,headed=false}:{preview:Preview;heading:"h2"|"h3"|"h4";headed?:boolean}) {
+  const preview=headed?{...shown,status:"",religion:"",denomination:"",primaryLanguage:"",followers:null,following:null}:shown;
   const author=httpsProfileUrl(preview.authorUrl), organization=httpsProfileUrl(preview.organizationUrl), bookstore=bookstoreLink(preview.bookstoreUrl);
-  const name=preview.name||"Name";
   const interests = preview.interests.filter(key=>Object.hasOwn(interestLabels,key));
   const details = [
     { label:"Primary language", text:languageLabel.get(preview.primaryLanguage), Icon:Languages },
     { label:"Religion", text:preview.religion, Icon:Globe },
     { label:"Denomination or tradition", text:preview.denomination, Icon:Globe },
   ].filter(item=>item.text);
-  const Heading = publicHeading ? "h1" : privateHeading ? "h2" : "h3";
-  const SectionHeading = publicHeading ? "h2" : privateHeading ? "h3" : "h4";
-  return <article aria-label={publicHeading?"Public profile":"Profile preview"}
-    className="grid min-w-0 self-start gap-4 rounded-2xl bg-md-surface-container p-4 ring-1 ring-border-subtle [overflow-wrap:anywhere] sm:p-5">
-    <header className="flex min-w-0 items-center gap-3">
-      {preview.avatar?<ProfileAvatar style={preview.avatar} className="size-14 sm:size-16 text-xl"/>:preview.photoVisible&&(localImage?.startsWith("blob:")||preview.image?.startsWith("data:image/webp;base64,"))
-        ? <Image src={localImage?.startsWith("blob:")?localImage:preview.image!} alt="" width={64} height={64} unoptimized className="size-14 shrink-0 rounded-full object-cover sm:size-16"/>
-        : <span aria-hidden="true" className="inline-flex size-14 shrink-0 items-center justify-center rounded-full bg-fg-primary/10 text-fg-primary sm:size-16"><UserRound className="size-6" /></span>}
-      <div className="min-w-0">
-        <Heading aria-label={name} className={`${publicHeading ? "text-2xl sm:text-3xl" : "text-xl"} font-semibold`}>{publicHeading||privateHeading?<IdentityCardTrigger username={preview.handle} className="inline-flex flex-col items-start gap-0">{name}{preview.handle&&<span className="text-sm font-normal text-fg-secondary-elevated">@{preview.handle}</span>}</IdentityCardTrigger>:name}</Heading>
-        {preview.handle&&!publicHeading&&!privateHeading&&<p className="text-sm text-fg-secondary-elevated">@{preview.handle}</p>}
-      </div>
-    </header>
+  return <>
     {(preview.followers!==null||preview.following!==null)&&<dl className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm" aria-label="Relationship counts">
       {preview.followers!==null&&<div className="flex items-baseline gap-1.5"><dt className="order-2 text-fg-secondary">{preview.followers===1?"Follower":"Followers"}</dt><dd className="order-1 font-semibold tabular-nums">{preview.followers.toLocaleString("en-US")}</dd></div>}
       {preview.following!==null&&<div className="flex items-baseline gap-1.5"><dt className="order-2 text-fg-secondary">Following</dt><dd className="order-1 font-semibold tabular-nums">{preview.following.toLocaleString("en-US")}</dd></div>}
@@ -63,5 +67,20 @@ export function ProfileCard({preview, publicHeading=false,privateHeading=false,l
       <SectionHeading className="flex items-center gap-2 text-sm font-semibold"><BookOpen aria-hidden="true" className="size-4 shrink-0" /> Selected projects</SectionHeading>
       <ul className="grid min-w-0 gap-1 text-sm sm:grid-cols-2">{preview.projects.map((name,i)=><li className="min-w-0" key={i}>{name}</li>)}</ul>
     </section>}
+  </>;
+}
+
+export function ProfileCard({preview,privateHeading=false,localImage}: {preview:Preview;privateHeading?:boolean;localImage?:string|null}) {
+  const name=preview.name||"Name", Heading=privateHeading?"h2":"h3";
+  return <article aria-label="Profile preview"
+    className="grid min-w-0 self-start gap-4 rounded-2xl bg-md-surface-container p-4 ring-1 ring-border-subtle [overflow-wrap:anywhere] sm:p-5">
+    <header className="flex min-w-0 items-center gap-3">
+      <ProfileArt preview={preview} localImage={localImage}/>
+      <div className="min-w-0">
+        <Heading aria-label={name} className="text-xl font-semibold">{privateHeading?<IdentityCardTrigger username={preview.handle} className="inline-flex flex-col items-start gap-0">{name}{preview.handle&&<span className="text-sm font-normal text-fg-secondary-elevated">@{preview.handle}</span>}</IdentityCardTrigger>:name}</Heading>
+        {preview.handle&&!privateHeading&&<p className="text-sm text-fg-secondary-elevated">@{preview.handle}</p>}
+      </div>
+    </header>
+    <ProfileDetails preview={preview} heading={privateHeading?"h3":"h4"}/>
   </article>;
 }

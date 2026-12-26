@@ -10,6 +10,14 @@ Branch `claude/start-from-translation`, from main. **Run migration `202612260100
 - New project has an optional "Start from" list of the named translations in projects you own.
 - It copies the verses you wrote, their footnotes, the name and the original base. Verses others worked on are left out, and the form says how many.
 - The new project is private and separate. The old one does not change. (#670)
+### Public page headers, awaiting review
+Branch `claude/public-headers`, from main. **Run migration `20261225210000_public_headers.sql` first**; without it the pages work, but show no joined date and no project Edit.
+
+- Public people and project pages share one flat header: picture, name, username, a line of facts, and actions. The profile no longer sits in a large tile.
+- People show when they joined, as a date only and only while their profile is public.
+- Edit shows only to the person, or to a project's owner and administrators, just before Follow. (#668)
+- Larger artwork on the left (72px on phones, 96px above), with the name, status and short public facts beside it and everything longer below. Nothing is said twice, and nothing newly public is shown. (#679)
+- A Share icon just after Follow: the device's share sheet, else the copied link. It shares only the page's own public address, and private pages have none. (#678)
 
 ### Avatar refresh, awaiting review
 Branch `claude/avatar-refresh`, from main. **Run migration `20261225190000_avatar_second_colors.sql` first**; it only widens what counts as a valid avatar and changes no saved one.

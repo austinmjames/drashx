@@ -58,19 +58,19 @@ Check for dynamic use before deleting.
 - `app/components/project-passage-picker.tsx`
 - `app/components/writing-goal.tsx`
 
-## Every shared component (129)
+## Every shared component (132)
 
 "Used by" counts files that import it directly. Routes include indirect use.
 
 | File | Exports | Used by | Routes |
 | --- | --- | --- | --- |
-| `account-fields.tsx` | `accountControlClass`, `accountButtonClass`, `accountSecondaryButtonClass`, `authenticationButtonClass`, `ProfileInitials` | 81 | every page |
+| `account-fields.tsx` | `accountControlClass`, `accountButtonClass`, `accountSecondaryButtonClass`, `authenticationButtonClass`, `ProfileInitials` | 82 | every page |
 | `account-prefs-sync.tsx` | `AccountPrefsSync` | 1 | every page |
-| `action-button.tsx` | `actionButtonClass`, `AddAction`, `AddActionLink` | 75 | every page |
+| `action-button.tsx` | `actionButtonClass`, `AddAction`, `AddActionLink` | 78 | every page |
 | `action-confirmation.tsx` | `useActionConfirmation` | 25 | every page |
-| `action-toast.tsx` | `captureToastReturnFocus`, `findDialogFocusFallback`, `resolveToastDurationMs`, `getActionToastSnapshot`, `getActionToastHoldState`, `dismissActionToast`, `dismissActionToastFromEscape`, `pauseActionToastTimer`, `resumeActionToastTimer`, `setActionToastHovered`, `setActionToastFocused`, `triggerActionToastAction`, `showActionToast`, `ActionToastViewport`, `RedirectSuccessToast`, `RedirectErrorToast` | 45 | every page |
+| `action-toast.tsx` | `captureToastReturnFocus`, `findDialogFocusFallback`, `resolveToastDurationMs`, `getActionToastSnapshot`, `getActionToastHoldState`, `dismissActionToast`, `dismissActionToastFromEscape`, `pauseActionToastTimer`, `resumeActionToastTimer`, `setActionToastHovered`, `setActionToastFocused`, `triggerActionToastAction`, `showActionToast`, `ActionToastViewport`, `RedirectSuccessToast`, `RedirectErrorToast` | 47 | every page |
 | `analytics-preferences.tsx` | `AnalyticsConsent`, `AnalyticsPreferences` | 3 | every page |
-| `button-progress.tsx` | `ButtonProgress` | 31 | every page |
+| `button-progress.tsx` | `ButtonProgress` | 32 | every page |
 | `carousel.tsx` | `CarouselArrow`, `Carousel` | 2 | `/profile`, `/projects/[slug]`, `/projects/[slug]/commentary/[book]/[chapter]` and 4 more |
 | `citation-insert.tsx` | `CitationInsert` | 5 | `/projects/[slug]/commentary/[book]/[chapter]`, `/projects/[slug]/commentary/[book]/[chapter]/introductions/[article]`, `/read/[book]/[chapter]` |
 | `citation-picker.tsx` | `CitationPicker` | 1 | `/projects/[slug]/commentary/[book]/[chapter]`, `/projects/[slug]/commentary/[book]/[chapter]/introductions/[article]`, `/read/[book]/[chapter]` |
@@ -82,9 +82,9 @@ Check for dynamic use before deleting.
 | `dx-monogram.tsx` | `DX_PATH`, `DxMonogram` | 6 | every page |
 | `edition-texts.ts` | `retryEditionTexts`, `useEditionTexts` | 2 | every page |
 | `editor-chrome.tsx` | `editorCardClass`, `editorTextClass`, `editorTitleClass`, `editorToolClass`, `EditorToolbar`, `EditorFooter` | 7 | `/profile`, `/projects/[slug]`, `/projects/[slug]/commentary/[book]/[chapter]` and 4 more |
-| `expand-collapse.tsx` | `ExpandCollapse` | 4 | every page |
+| `expand-collapse.tsx` | `ExpandCollapse` | 5 | every page |
 | `footnote-text.tsx` | `FootnoteText` | 6 | `/projects/[slug]/articles`, `/projects/[slug]/articles/import`, `/projects/[slug]/commentary/[book]/[chapter]` and 6 more |
-| `form-field.tsx` | `inputClass`, `fieldClass`, `Field` | 16 | `/messages/[id]`, `/messages/new`, `/projects/[slug]/articles/import` and 10 more |
+| `form-field.tsx` | `inputClass`, `fieldClass`, `Field` | 17 | `/messages/[id]`, `/messages/new`, `/projects/[slug]` and 11 more |
 | `form-lock.tsx` | `FormLock` | 11 | `/account/details`, `/people/[handle]`, `/profile` and 8 more |
 | `global-navigation-client.tsx` | `showGlobalNavigation`, `GlobalNavigationPlaceholder`, `GlobalNavigationClient` | 2 | every page |
 | `global-navigation.tsx` | `GlobalNavigation` | 1 | every page |
@@ -113,6 +113,7 @@ Check for dynamic use before deleting.
 | `mobile-studio-modal.ts` | `bindMobileStudioModal` | 1 | `/projects/[slug]/commentary/[book]/[chapter]`, `/read/[book]/[chapter]` |
 | `mobile-workspace-navigation.tsx` | `MobileWorkspaceNavigation`, `GuestMobileWorkspaceNavigation` | 2 | every page |
 | `modal-dialog.tsx` | `ModalDialog` | 10 | every page |
+| `named-edition-metadata-fields.tsx` | `NamedEditionMetadataFields` | 3 | `/projects/[slug]`, `/projects/[slug]/commentary/[book]/[chapter]`, `/projects/[slug]/find-replace`, `/read/[book]/[chapter]` |
 | `neutral-pill.ts` | `neutralControlSurfaceClass`, `neutralPillSurfaceClass`, `infoPillClass` | 15 | every page |
 | `not-configured.tsx` | `NotConfigured` | 11 | `/`, `/account/details`, `/invite/[token]` and 7 more |
 | `outline-editor.tsx` | `OutlineEditor` | 1 | `/projects/[slug]/tools/[tool]` |
@@ -140,8 +141,10 @@ Check for dynamic use before deleting.
 | `project-support-manager.tsx` | `ProjectSupportManager` | 1 | `/projects/[slug]` |
 | `project-support-settings.tsx` | `ProjectSupportSettings` | 1 | `/projects/[slug]` |
 | `public-breadcrumbs.tsx` | `PublicBreadcrumbs` | 3 | `/browse/[[...path]]`, `/read/[book]/[chapter]`, `/read/[book]/[chapter]/[verse]` |
+| `public-identity-header.tsx` | `PublicIdentityHeader`, `PublicEditLink` | 2 | `/people/[handle]`, `/published-projects/[publicId]` |
 | `public-original-source.tsx` | `useOriginalSource`, `OriginalSourceScope`, `originalDefaultTitle`, `OriginalSourceSelector`, `OriginalSourceLabel`, `OriginalSourceVerse` | 2 | every page |
 | `public-research-list.tsx` | `PublicResearchList` | 1 | `/published-projects/[publicId]` |
+| `public-share-button.tsx` | `PublicShareButton` | 2 | `/people/[handle]`, `/published-projects/[publicId]` |
 | `public-translation-choice.tsx` | `usePublicTranslation`, `PublicVerseTranslation`, `PublicTranslationSelector` | 3 | every page |
 | `public-work-list.tsx` | `PublicWorkList` | 1 | `/published-projects/[publicId]` |
 | `public-work-reading.tsx` | `WorkReading` | 4 | `/projects/[slug]/link-share/[kind]/[sourceId]`, `/projects/[slug]/publication/[kind]/[sourceId]`, `/published-works/[publicId]`, `/shared-works/[publicId]` |
@@ -177,7 +180,7 @@ Check for dynamic use before deleting.
 | `skeleton.tsx` | `Skeleton` | 62 | every page |
 | `skip-to-main.tsx` | `SkipToMain` | 1 | every page |
 | `social-auth-options.tsx` | `SocialAuthOptions` | 2 | `/login`, `/register` |
-| `status-line.tsx` | `StatusLine` | 22 | every page |
+| `status-line.tsx` | `StatusLine` | 24 | every page |
 | `status-notice.tsx` | `StatusNotice` | 90 | every page |
 | `sticky-chapter-header.tsx` | `StickyChapterHeader` | 1 | `/projects/[slug]/commentary/[book]/[chapter]`, `/read/[book]/[chapter]` |
 | `studio-project-title.tsx` | `StudioProjectTitle`, `StudioProjectSwitcher` | 2 | `/projects/[slug]/commentary/[book]/[chapter]`, `/read/[book]/[chapter]` |
