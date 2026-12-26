@@ -45,6 +45,7 @@ done
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/revoke_collaborator_access.sql"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/reader_word_reference_page.sql"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/personal_review_queue.sql"
+"${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/my_notifications.sql"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/project_article_relocation.sql"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/project_badges.sql"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/project_icon_builder.sql"

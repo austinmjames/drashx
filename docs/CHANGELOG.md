@@ -4,8 +4,25 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## December 25, 2026
 
+### One notifications list, awaiting review
+Branch `claude/one-notifications-list`, from main. **Run migration `20261226020000_one_notifications_list.sql` first**; it adds functions only. It works with the reply branch and review filter switches on or off, and changes neither.
+
+- Replies, mentions, project updates and public comments are one list, newest first. The separate Project updates page now leads here.
+- This project or All projects, and a Needs attention switch for replies that are not resolved. All projects opens first and shows the same number as the badge.
+- A filter icon opens Person, Project, Type and Unread only. Each choice applies at once.
+- Each row shows who, their picture with a small reply or mention icon, the place, and how long ago. All projects adds each project's icon.
+- Resolving a reply settles every reply under it: none of them count as unresolved, in the list or the badge, whichever switches are on. No one can add a reply under it until it is reopened, in commentary or articles. (#449)
+- Resolved replies leave the list and sit behind a check icon with their count, beside the open count, in commentary and article notes. Resolving one subreply moves only it and what is under it, with one line of the message it answered; the rest of the thread stays open. (#449)
+- A resolved reply shows a Resolved pill. Pressing it asks before marking it unresolved. Until then it and everything under it are read-only, enforced in the database. (#449)
+- What was resolved stays resolved, keeps its place in the thread and never counts, even if nested replies or article resolving are later switched off.
+- Escape in a menu inside the phone commentary panel closes only that menu, not the whole panel.
+- Saving or resolving a reply no longer loads the whole chapter twice. If the panel cannot be read again, what was open stays, with a message and Reload, instead of looking as if there were no commentary.
+- The badge counts from the database, like the list, and shows no number when that count cannot be read.
+- Opening a row marks it read and goes to the exact reply; the way back returns to the same view.
+- Removed: the separate All people menu, Show resolved, and four older versions of the page kept for databases that no longer exist. (#700)
+
 ### Translating more than the Bible, awaiting review
-Branch `claude/collection-translations`, from main. **Run migration `20261226030000_collection_translation_editing.sql` first**; the number is not yet agreed with Dot.
+Branch `claude/collection-translations`, from main. **Run migration `20261226030000_collection_translation_editing.sql` first**.
 
 - One list now says which texts a project can translate and from which edition. It replaces the Bible-only checks repeated in thirteen database functions.
 - Only the Tanakh and New Testament are on, so nothing changes for anyone yet. The Book of Mormon (1920 edition) is listed and off.

@@ -80,8 +80,9 @@ const sections = [
     title: "Review replies and mentions",
     icon: MessageSquareCheck,
     steps: [
-      "Open Review from the desktop sidebar, or Notifications (the bell) from the bottom navigation on a phone. Check My commentary (or Unresolved) for replies to your commentary. Check Mentions & replies (or Mentions) for replies that tag you and direct replies when shown. Review follows your active project. Use Show resolved and the collaborator filter when available.",
-      "Select an item to jump to the original discussion. Reply or resolve it when you have permission. If a reply has its own replies, use the original discussion to read them. Reopen a resolved discussion when you have permission. The project menu shows review counts where available.",
+      "Open Review from the desktop sidebar, or Notifications (the bell) on a phone. Replies, mentions and project updates are in one list, newest first. Choose This project or All projects.",
+      "Turn on Needs attention to see only replies that are not resolved yet.",
+      "Select an item to go to it. Reply or resolve it when you have permission, then use the back link to return to your list.",
     ],
   },
   {

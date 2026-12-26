@@ -34,3 +34,10 @@ export const replyBranchStatus=cache(async(supabase:SupabaseClient):Promise<"ena
   return data===true?"enabled":data===false?"disabled":"unavailable";
 });
 export const replyBranchesAvailable=cache(async(supabase:SupabaseClient)=>await replyBranchStatus(supabase)==="enabled");
+/** How the database counts replies now. The notifications list follows this alone, so its badge must too: replies already
+ * written stay listed and counted while `DRASHX_NESTED_REPLIES_ENABLED` is off, which only stops new nested ones. */
+export const replyCountMode=cache(async(supabase:SupabaseClient):Promise<"branches"|"threads"|"flat"|"unavailable">=>{
+  const [branches,threads]=await Promise.all([supabase.rpc("reply_branch_capability"),supabase.rpc("reply_thread_capability")]);
+  if([branches,threads].some(({error})=>error&&!["PGRST202","42883"].includes(error.code)))return "unavailable";
+  return branches.data===true?"branches":threads.data===true?"threads":"flat";
+});

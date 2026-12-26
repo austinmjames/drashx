@@ -9,21 +9,25 @@ export async function verifyStagedNotifications(page,origin,width,mark,{slug="qa
  const inbox=async()=>{await page.goto(`${origin}/review?project=${slug}&scope=project`);await page.getByRole("heading",{name:"Notifications",exact:true}).waitFor();};
  // The count in "This project (4)"; none at zero.
  const waiting=async()=>Number(/\((\d+)\)/.exec(await page.getByRole("navigation",{name:"Notification projects"}).getByRole("link",{name:/^This project/}).innerText())?.[1]??0);
- const badge=async()=>{const link=page.locator('a[href^="/review"][aria-label*="items need review"]:visible').first();return await link.count()?Number(/, (\d+) items/.exec(await link.getAttribute("aria-label"))[1]):0;};
+ // The badge label reads "4 items need review, 1 unread project update"; the list counts both, and never messages.
+ const badge=async()=>page.locator('nav a[href^="/review"]:visible').evaluateAll(links=>Math.max(0,...links.map(link=>[...(link.getAttribute("aria-label")??"").matchAll(/(\d+) (items need review|unread project updates?)/g)].reduce((sum,found)=>sum+Number(found[1]),0))));
+ // The server may still be sending part of the page, so every count is given time. `what` names the step, numbers only.
+ const settle=async(what,read,wanted)=>{let last;for(let i=0;i<48;i++){last=await read();if(last===(typeof wanted==="function"?await wanted():wanted))return;await page.waitForTimeout(250);}const want=typeof wanted==="function"?await wanted():wanted;mark(`${what}: found ${last}, expected ${want}`);assert.equal(last,want,what);};
  const everywhere=async()=>Number(/\((\d+)\)/.exec(await page.getByRole("navigation",{name:"Notification projects"}).getByRole("link",{name:/^All projects/}).innerText())?.[1]??0);
 
  mark("the list");
  await inbox();await row("QA subreply two").waitFor();
- for(const text of ["QA main reply","QA subreply one","QA subreply two","QA article reply"])assert.equal(await row(text).count(),1,text+" is not listed once");
- assert.equal(await row("QA settled reply").getByText("Resolved").count(),1,"the settled reply is not marked");
- for(const text of ["QA under settled","QA article settled"])assert.equal(await row(text).count(),0,text+" is still listed");
+ for(const text of ["QA main reply","QA subreply one","QA subreply two","QA article reply"])await settle(text+" listed once",()=>row(text).count(),1);
+ await settle("settled reply marked",()=>row("QA settled reply").getByText("Resolved").count(),1);
+ for(const text of ["QA under settled","QA article settled"])await settle(text+" left out",()=>row(text).count(),0);
  await row("QA article reply").getByText("Article: QA 700 article",{exact:true}).waitFor();
  // Opening an article reply reads it, so it counts only until this check has opened it once.
- const unread=await row("QA article reply").getByRole("img",{name:"Unread",exact:true}).count();assert.equal(await waiting(),3+unread);await fits();
+ const unread=await row("QA article reply").getByRole("img",{name:"Unread",exact:true}).count();await settle("This project count",waiting,3+unread);await fits();
+ mark("Needs attention");
  await page.getByRole("switch",{name:"Needs attention",exact:true}).click();await page.waitForURL(url=>url.searchParams.get("attention")==="1");
- await row("QA settled reply").waitFor({state:"detached"});await row("QA main reply").waitFor();assert.equal(await row("QA subreply").count(),2);
+ await row("QA settled reply").waitFor({state:"detached"});await row("QA main reply").waitFor();await settle("subreplies needing attention",()=>row("QA subreply").count(),2);
  await page.goto(`${origin}/review?project=${slug}`);await list.waitFor();
- assert.equal(await everywhere(),await badge(),"the badge and the list disagree");await fits();
+ await settle("All projects count against the badge",everywhere,badge);await fits();
  console.log(`${width}: one list, settled replies left out, Needs attention, count matches the badge PASS`);
 
  mark("filters");
@@ -39,7 +43,7 @@ export async function verifyStagedNotifications(page,origin,width,mark,{slug="qa
  const main=reply("QA main reply"),one=reply("QA subreply one"),two=reply("QA subreply two");
  await one.waitFor();assert.equal(await one.count(),1);
  const open=pane.locator('button[aria-controls$="-open"]').first(),settled=pane.getByRole("button",{name:/^\d+ resolved repl(y|ies)$/});
- const counts=async(left,right)=>{for(let i=0;i<40;i++){if(parseInt(await open.getAttribute("aria-label"))===left&&parseInt(await settled.getAttribute("aria-label"))===right)return;await page.waitForTimeout(250);}assert.fail(`counts are not ${left} and ${right}`);};
+ const counts=async(left,right)=>{for(let i=0;i<40;i++){if(parseInt(await open.getAttribute("aria-label"))===left&&parseInt(await settled.getAttribute("aria-label"))===right)return;await page.waitForTimeout(250);}mark(`reply counts are not ${left} open and ${right} resolved`);assert.fail(`counts are not ${left} and ${right}`);};
  await counts(3,2);
  const press=async(target,name)=>{if(width>=768)await target.hover();await target.getByRole("button",{name,exact:true}).click();};
  const ask=page.getByRole("dialog",{name:"Do you want to mark this as unresolved?",exact:true}),pill="Resolved, mark as unresolved";
@@ -58,7 +62,7 @@ export async function verifyStagedNotifications(page,origin,width,mark,{slug="qa
 
  mark("resolve the whole thread");
  await open.click();await main.waitFor();await press(main,"Resolve reply");await counts(0,5);
- await inbox();await list.waitFor();assert.equal(await waiting(),unread,"replies under a resolved one still count");assert.equal(await row("QA subreply").count(),0);
+ await inbox();await list.waitFor();await settle("count with the thread settled",waiting,unread);await settle("replies under a resolved one left out",()=>row("QA subreply").count(),0);
  mark("mark the whole thread unresolved");
  await page.goto(`${origin}/projects/${slug}/commentary/${address}`);await page.getByRole("button",{name:/Open commentary for .*1:1/}).first().click();await pane.waitFor();
  await settled.click();await main.waitFor();await press(main,pill);await ask.getByRole("button",{name:"Mark as unresolved",exact:true}).click();await counts(3,2);

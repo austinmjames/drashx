@@ -28,10 +28,15 @@ try{
  const issuer=new URL(process.env.ACTIONS_ID_TOKEN_REQUEST_URL??"https://invalid.invalid");
  if(issuer.protocol!=="https:"||!(issuer.hostname==="token.actions.githubusercontent.com"||issuer.hostname.endsWith(".actions.githubusercontent.com"))||issuer.username||issuer.password||!process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN)throw Error("Missing trusted GitHub OIDC environment");
  issuer.searchParams.set("audience",stagingQaAudience);
+ // The token is short-lived and a run with optional checks can outlast it, so each width asks for its own.
+ async function signedHeaders(){
  const issued=await fetch(issuer,{headers:{Authorization:`Bearer ${process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN}`,Accept:"application/json"},redirect:"error",signal:AbortSignal.timeout(8000)});
  if(!issued.ok)throw Error("OIDC token unavailable");
  const {value:token}=await issued.json();if(typeof token!=="string"||token.length>16000||!validStagingQaClaims(token))throw Error("OIDC token claims mismatch");
- const auth={"x-vercel-trusted-oidc-idp-token":token};
+ console.log(`Sign-in token lasts ${JSON.parse(Buffer.from(token.split(".")[1],"base64url")).exp-Math.floor(Date.now()/1000)} s`);
+ return {"x-vercel-trusted-oidc-idp-token":token};
+ }
+ let auth=await signedHeaders();
  step="verify exact staging identity";
  const identityResponse=await fetch(new URL("/api/staging-qa/identity",target),{headers:auth,redirect:"error",cache:"no-store",signal:AbortSignal.timeout(10000)});
  if(!identityResponse.ok)throw Error("Staging identity not available");
@@ -40,6 +45,7 @@ try{
  const origin=target.origin;
  browser=await chromium.launch({executablePath:await bundled.executablePath(),args:bundled.args});
  for(const width of [390,1280]){
+  step=`${width} OIDC authentication`;auth=await signedHeaders();
   step=`${width} isolated browser`;
   const ctx=await browser.newContext({viewport:{width,height:850},isMobile:width<768,hasTouch:width<768,serviceWorkers:"block"});
   // Do not let Playwright replay the credential on an external redirect.

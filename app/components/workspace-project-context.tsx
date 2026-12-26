@@ -5,7 +5,7 @@ import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react"
 import { usePathname, useSearchParams } from "next/navigation";
 import { PROJECT_READER_SELECTION, PROJECT_RESUME_CHANGED, parseProjectResumePosition, projectResumePositionHref, projectCreationHref, projectPassageHref, type ReaderProject } from "@/lib/project-passage";
 import {parseSectionTarget,sectionProjectHref} from "@/lib/project-section-translation";
-import { reviewHref } from "@/lib/personal-review";
+import { notificationsHref } from "@/lib/notifications";
 import { parseVerseQuery } from "@/lib/reader-types";
 import { anchoredSurfaceClass, sheetSurfaceClass } from "./dialog-surface";
 import { ProjectBadge } from "./project-badge";
@@ -71,7 +71,7 @@ export function ProjectContextControl({projects,selected,pathname,resumeSlug,res
  const otherProjects=projects.filter(item=>item.slug!==selected?.slug);
  const sectionHeading="px-3 pt-1 text-xs font-medium text-fg-secondary";
  const articleWorkspace=/^\/projects\/[^/]+\/(?:articles(?:\/|$)|commentary\/[^/]+\/\d+\/introductions(?:\/|$))/.test(pathname);
- const projectHref=(item:ReaderProject)=>pathname==="/review"?reviewHref({mode:query.get("mode")==="activity"?"activity":query.get("mode")==="mentions"?"mentions":"unresolved",project:item.slug}):articleWorkspace?`/projects/${encodeURIComponent(item.slug)}/articles`:sectionContext?sectionProjectHref(item.slug,sectionContext.work,sectionContext.segments):item.sectionStartHref??(current?projectPassageHref(item.slug,current.book,current.chapter,current.verse):item.slug===resumeSlug&&resumeHref?.startsWith(`/projects/${encodeURIComponent(item.slug)}/commentary/`)?resumeHref:projectPassageHref(item.slug,"genesis",1));
+ const projectHref=(item:ReaderProject)=>pathname==="/review"?notificationsHref({project:item.slug,scope:"project",attention:query.get("attention")==="1"}):articleWorkspace?`/projects/${encodeURIComponent(item.slug)}/articles`:sectionContext?sectionProjectHref(item.slug,sectionContext.work,sectionContext.segments):item.sectionStartHref??(current?projectPassageHref(item.slug,current.book,current.chapter,current.verse):item.slug===resumeSlug&&resumeHref?.startsWith(`/projects/${encodeURIComponent(item.slug)}/commentary/`)?resumeHref:projectPassageHref(item.slug,"genesis",1));
  return <div className={root} data-project-context={variant}>
   <button ref={trigger} type="button" title={label} aria-label={label} aria-haspopup="dialog" aria-expanded={open} aria-controls={id} className={style} onClick={()=>setOpen(true)}><span className="relative shrink-0">{badge}{invitationCount>0&&isIconOnly&&<span aria-hidden="true" className="absolute -end-0.5 -top-0.5 rounded-full bg-inverted px-1 text-[10px] font-medium text-fg-inverted">{invitationCount>99?"99+":invitationCount}</span>}</span><span className={text}>{selected?.title??"Projects"}</span>{invitationCount>0&&!isIconOnly&&<span aria-hidden="true" className="rounded-full bg-inverted px-1.5 text-xs text-fg-inverted">{invitationCount>99?"99+":invitationCount}</span>}{(!isIconOnly||variant==="mobile")&&<ChevronDown className={(variant==="mobile"?"size-3":"size-3.5")+" shrink-0 text-fg-secondary"} aria-hidden="true"/>}</button>
   <dialog ref={dialog} id={id} aria-labelledby={id+"-title"} className={`max-h-[75dvh] px-2 pt-2 ${variant!=="rail"?sheetSurfaceClass:`dx-scroll fixed inset-auto m-0 w-[min(20rem,calc(100vw-7rem))] overscroll-contain pb-2 ${anchoredSurfaceClass}`}`}
