@@ -1,3 +1,4 @@
+import { pageFrame } from "@/app/components/page-frame";
 import type {Metadata} from "next";
 import Link from "next/link";
 import {notFound} from "next/navigation";
@@ -20,9 +21,9 @@ export async function generateMetadata({params}:Props):Promise<Metadata>{
 async function Content({params}:Props){
  const work=await readPublishedWork((await params).publicId);if(!work)notFound();
  const passage=publicWorkPassage(work),project=await readPublishedProjectIdentity(work.projectId),share=approvedWorkShareData(work,siteUrl(),project?.title??null);
- return <main className="mx-auto grid w-full max-w-3xl min-w-0 content-start gap-5 px-4 py-8 sm:px-6">
+ return <main className={pageFrame()}>
  {passage&&<section aria-label="Referenced public Scripture" className="grid gap-3 rounded-2xl bg-md-surface-container p-4"><h2 className="text-sm font-semibold text-fg-secondary">{work.reference} · Scripture</h2>{passage.verses.map(verse=><div key={verse.osisId} className="grid gap-1 min-w-0"><span className="text-xs text-fg-secondary">{verse.number}</span>{verse.original&&<p lang={passage.book.languageCode} dir={passage.book.direction} className="break-words leading-relaxed text-lg">{verse.original}</p>}{verse.translation&&<p className="break-words leading-relaxed">{verse.translation}</p>}</div>)}<p className="text-xs text-fg-secondary">Public source translation: {passage.book.translationTitle}.{passage.truncated?" First 12 referenced verses shown.":""}</p><Link href={`/read/${passage.book.slug}/${passage.chapter}`} className="text-sm text-md-primary underline">Read Scripture</Link></section>}
  <WorkReading work={work}/><p className="text-sm text-fg-secondary">Read-only published copy.</p>
  {share&&<div><PublishedWorkShareButton url={share.url} shareData={share}/></div>}</main>;
 }
-export default function Page(props:Props){return <Suspense fallback={<main aria-busy="true" className="mx-auto w-full max-w-3xl p-4"><Skeleton className="h-48 w-full"/></main>}><Content {...props}/></Suspense>;}
+export default function Page(props:Props){return <Suspense fallback={<main aria-busy="true" className={pageFrame()}><Skeleton className="h-48 w-full"/></main>}><Content {...props}/></Suspense>;}

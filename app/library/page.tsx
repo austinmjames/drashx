@@ -1,3 +1,4 @@
+import { pageFrame } from "@/app/components/page-frame";
 import type { Metadata } from "next";
 import { ChevronRight } from "lucide-react";
 import { GuardedWorkspaceLink } from "@/app/components/guarded-workspace-link";
@@ -16,7 +17,7 @@ const sections = [
 
 /** The Library starts by choosing Books or Resources. */
 export default function LibraryPage() {
-  return <main className="mx-auto flex w-full min-w-0 max-w-3xl flex-1 flex-col gap-4 px-4 py-4 sm:px-6 sm:py-6">
+  return <main className={pageFrame()}>
     <PageHeader title="Library"/>
     <ul aria-label="Library sections" className="divide-y divide-border-subtle rounded-2xl bg-md-surface-container p-1">
       {sections.map(({ title, href, Icon, detail }) => <li key={href}>

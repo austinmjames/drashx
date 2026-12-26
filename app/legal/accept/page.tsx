@@ -1,8 +1,9 @@
-import { pageTitleClass } from "@/app/components/page-header";
+import { PageHeader } from "@/app/components/page-header";
+import { pageFrame } from "@/app/components/page-frame";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { ChevronRight, FileText, Scale } from "lucide-react";
+import { ChevronRight, FileText } from "lucide-react";
 import { LegalAcceptanceForm } from "./legal-acceptance-form";
 import { accountSecondaryButtonClass } from "@/app/components/account-fields";
 import { LegalFormError } from "@/app/components/legal-form-error";
@@ -29,8 +30,8 @@ export default async function AcceptLegalPage({
 
   if (!supabaseEnv().configured) {
     return (
-      <main className="mx-auto flex w-full max-w-xl flex-1 flex-col gap-6 px-4 py-8 sm:px-6 sm:py-12">
-        <h1 className={pageTitleClass}>Accept the terms</h1>
+      <main className={pageFrame()}>
+        <PageHeader title="Accept the terms" />
         <NotConfigured />
       </main>
     );
@@ -44,9 +45,8 @@ export default async function AcceptLegalPage({
   const gate = await loadAcceptanceGate(supabase, user.id);
   if (gate.state === "current") redirect(next);
   if (gate.state === "unavailable") {
-    return <main className="mx-auto flex w-full max-w-xl flex-1 flex-col gap-4 px-4 py-8 sm:px-6 sm:py-12">
-      <Scale aria-hidden="true" className="size-6" />
-      <h1 className={pageTitleClass}>Privacy check unavailable</h1>
+    return <main className={pageFrame()}>
+      <PageHeader title="Privacy check unavailable" />
       <LegalFormError>The current agreement couldn’t be verified. Try again shortly.</LegalFormError>
       <p className="text-sm text-fg-secondary">We haven’t changed your acceptance. Please retry before continuing.</p>
       {/* #588: recheck here. A plain GET keeps the validated return path and works without scripts;
@@ -61,10 +61,9 @@ export default async function AcceptLegalPage({
   const documents = gate.pending;
 
   return (
-    <main className="mx-auto flex w-full max-w-xl flex-1 flex-col gap-6 px-4 py-8 sm:px-6 sm:py-12">
+    <main className={pageFrame()}>
       <header className="flex flex-col gap-3">
-        <Scale aria-hidden="true" className="size-6" />
-        <h1 className={pageTitleClass}>Accept the terms</h1>
+        <PageHeader title="Accept the terms" />
         <p className="text-base leading-[1.65]">
           Read the current documents, then tick the box. Project invites wait until this is done.
         </p>

@@ -1,4 +1,5 @@
 "use client";
+import { DisclosureSummary } from "@/app/components/disclosure-summary";
 
 import { pageTitleClass } from "@/app/components/page-header";
 import { AddAction } from "@/app/components/action-button";
@@ -52,7 +53,7 @@ function NoteForm({save, parent, quote, done, targetLabel, onCancelTarget, onPen
     {candidates?<MentionTextarea label={parent?"Reply":"Private note"} name="body" rows={3} candidates={candidates} disabled={pending} allowMentions={!!parent}/>:<label className="grid gap-1 text-sm">{parent ? "Reply" : "Private note"}
       <textarea className={accountControlClass} name="body" rows={3} maxLength={4000} required disabled={pending}/>
     </label>}
-    <button className={`${accountSecondaryButtonClass} w-fit disabled:cursor-wait disabled:opacity-45`} disabled={pending} aria-busy={pending || undefined}>{parent?"Post reply":"Add note"}</button>
+    <button className={`${accountSecondaryButtonClass} w-fit disabled:cursor-wait`} disabled={pending} aria-busy={pending || undefined}>{parent?"Post reply":"Add note"}</button>
     {error && <StatusNotice tone="error">{error}</StatusNotice>}
   </form>;
 }
@@ -154,7 +155,7 @@ export function IntroArticle({article, projectId, children, notes, me, save, rem
         </div>
         <div className="flex gap-1">
           {save && <button type="button" className={accountSecondaryButtonClass} title="Edit article" aria-label="Edit article" onClick={()=>setEdit(true)}><Pencil aria-hidden="true" className="size-4"/></button>}
-          {remove && <button type="button" className={`${accountSecondaryButtonClass} disabled:cursor-wait disabled:opacity-45`} title="Delete article" aria-label="Delete article" disabled={pending||notePending} aria-busy={pending || undefined} onClick={e=>void erase(e.currentTarget)}><Trash2 aria-hidden="true" className="size-4"/></button>}
+          {remove && <button type="button" className={`${accountSecondaryButtonClass} disabled:cursor-wait`} title="Delete article" aria-label="Delete article" disabled={pending||notePending} aria-busy={pending || undefined} onClick={e=>void erase(e.currentTarget)}><Trash2 aria-hidden="true" className="size-4"/></button>}
         </div>
       </header>
       {error && <StatusNotice tone="error">{error}</StatusNotice>}
@@ -173,7 +174,7 @@ export function IntroArticle({article, projectId, children, notes, me, save, rem
         {note.quote && <blockquote className="border-s-2 border-border-control ps-3 text-sm">{note.quote}</blockquote>}
         <p className="whitespace-pre-wrap break-words text-sm"><span className="block font-medium"><IdentityCardTrigger username={alias(note)}>{author(note)}</IdentityCardTrigger></span><IdentityMentionText body={note.body} candidates={mentionAliases} stored={parseMentionTargets(note.mention_targets)??[]}/></p>
         {notes.filter(n=>n.parent_id===note.id).map(reply=><p key={reply.id} className="whitespace-pre-wrap break-words border-s border-border-control ps-3 text-sm"><span className="block font-medium"><IdentityCardTrigger username={alias(reply)}>{author(reply)}</IdentityCardTrigger></span><IdentityMentionText body={reply.body} candidates={mentionAliases} stored={parseMentionTargets(reply.mention_targets)??[]}/></p>)}
-        {addNote && replyAllowed(note) && <details><summary className="min-h-11 cursor-pointer py-2 text-sm">Reply to note</summary><NoteForm save={addNote} parent={note.id}/></details>}
+        {addNote && replyAllowed(note) && <details><DisclosureSummary>Reply to note</DisclosureSummary><NoteForm save={addNote} parent={note.id}/></details>}
       </section>)}
       {resolved.length>0&&<section aria-label="Resolved reply branches" className="grid gap-2 border-t border-border-subtle pt-2"><p className="text-xs font-medium text-fg-secondary">Resolved</p>{resolved.map(branch=><details key={branch.anchor.id} data-resolved-reply-branch={branch.anchor.id} className="group/resolved rounded-xl bg-canvas p-2"><summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-lg px-2 text-sm text-fg-secondary focus-visible:outline-2 focus-visible:outline-focus-ring [&::-webkit-details-marker]:hidden"><span className="min-w-0 flex-1 wrap-anywhere">{author(branch.anchor)} · Resolved ({branch.replies.length+1})</span><ChevronDown aria-hidden="true" className="size-4 shrink-0 group-open/resolved:rotate-180"/></summary><div className="grid gap-2 px-2">{renderThreadNote(branch.anchor,branch.anchor.parent_id!==null)}{branch.replies.map(note=>renderThreadNote(note,true,true))}</div></details>)}</section>}
     </aside>

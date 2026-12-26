@@ -1,3 +1,4 @@
+import { pageFrame } from "@/app/components/page-frame";
 import { PageHeader } from "@/app/components/page-header";
 import { infoPillClass } from "@/app/components/neutral-pill";
 import { AddActionLink } from "@/app/components/action-button";
@@ -34,7 +35,7 @@ async function ProjectList({searchParams}:{searchParams:Promise<Record<string,st
   await connection();
   if (!supabaseEnv().configured) {
     return (
-      <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-4 px-4 py-4 sm:px-6 sm:py-6">
+      <main className={pageFrame()}>
         <PageHeader title="Projects"/>
         <NotConfigured />
       </main>
@@ -62,7 +63,7 @@ async function ProjectList({searchParams}:{searchParams:Promise<Record<string,st
   );
 
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-4 px-4 py-4 sm:px-6 sm:py-6">
+    <main className={pageFrame()}>
       {!invitations.length&&!query.inviteResponse&&<Suspense fallback={null}><LandingReferralReminder landing="/projects"/></Suspense>}
       <PageHeader title="Projects" actions={<AddActionLink href="/projects/new" label="New project" icon={FolderPlus} variant="primary"/>}/>
       {(invitations.length>0||query.inviteResponse)&&<section id="invitations" aria-labelledby="invitations-title" className="grid min-w-0 gap-3 scroll-mt-32">

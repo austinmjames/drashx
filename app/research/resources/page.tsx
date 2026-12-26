@@ -1,3 +1,4 @@
+import { pageFrame } from "@/app/components/page-frame";
 import {ActiveProjectResearchLinks} from "@/app/components/project-research-links";
 import type {Metadata} from "next";
 import {Suspense} from "react";
@@ -30,7 +31,7 @@ async function DailyVerseResource(){
  return <DailyVerseResourceRow eligible={!!await loadDailyVerseReligion()}/>;
 }
 export default function ResourcesPage(){
- return <main className="mx-auto flex w-full min-w-0 max-w-3xl flex-1 flex-col gap-3 px-4 py-4 sm:px-6 sm:py-6">
+ return <main className={pageFrame()}>
   <PageHeader title="Resources" back={{href:"/library",label:"Back to Library"}}/>
   <Suspense fallback={null}><ActiveProjectResearchLinks/></Suspense>
   {groups.map(group=><section key={group.title} aria-label={group.title} className="grid min-w-0 gap-2">

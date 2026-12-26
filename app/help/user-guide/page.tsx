@@ -1,3 +1,4 @@
+import { pageFrame } from "@/app/components/page-frame";
 import { InformationPageHeading } from "@/app/components/information-page-heading";
 import { PUBLIC_SUPPORT_EMAIL, PUBLIC_SUPPORT_MAILTO } from "@/lib/public-support";
 import { BookOpen, ChartBar, Download, SquarePen, FolderPlus, MessageSquareCheck, FileText, Pencil, ScanText, UserRound, UsersRound } from "lucide-react";
@@ -115,7 +116,7 @@ const sections = [
 
 export default function UserGuidePage() {
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-5 px-4 py-5 sm:px-6 sm:py-8">
+    <main className={pageFrame()}>
       <InformationPageHeading title="User Guide" back={{ href: "/", label: "Back to DrashX" }}>
         <p className="max-w-prose text-sm leading-relaxed text-fg-secondary-elevated">
           Study Scripture, turn your research into commentary and articles, work with collaborators, and prepare a manuscript for export.

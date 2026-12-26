@@ -1,4 +1,5 @@
 "use client";
+import { EmptyState } from "@/app/components/empty-state";
 import { ButtonProgress } from "@/app/components/button-progress";
 import Link from "next/link";
 import { ChevronDown, RotateCcw } from "lucide-react";
@@ -36,7 +37,7 @@ export function HistoryTool({ project, slug, initial, names }: { project: number
     if (result.error) { setError({ at: item.id, text: result.error }); return; }
     showActionToast("Version restored."); router.refresh();
   }
-  if (!items.length) return <p className="rounded-2xl bg-md-surface-container p-4 text-sm text-fg-secondary">No earlier versions yet.</p>;
+  if (!items.length) return <EmptyState>No earlier versions yet.</EmptyState>;
   return <section aria-label="Earlier versions" className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-3">
     {confirmationDialog}
     <p className="text-sm text-fg-secondary">Keeps the last 20 versions of each entry, or 10 of an article.</p>

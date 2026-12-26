@@ -1,3 +1,4 @@
+import { pageFrame } from "@/app/components/page-frame";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
@@ -23,7 +24,7 @@ async function Content({ params }: Props) {
   const [limit, listing, pro] = await Promise.all([loadArticleLimit(ctx.supabase, ctx.project.id), managerList(ctx), loadImportPro(ctx.supabase, ctx.project.id)]);
   const href = projectArticlesHref(slug), titles = (listing?.articles ?? []).filter(article => article.scope === "project").flatMap(article => article.title ?? []);
   // The same save the article editor uses, so its access rules and limits apply to every article.
-  return <main className="mx-auto grid w-full min-w-0 max-w-3xl grid-cols-[minmax(0,1fr)] content-start gap-4 px-4 py-5 sm:px-6">
+  return <main className={pageFrame()}>
     <PageHeader title="Import from Word" back={{ href, label: "Back to articles" }} />
     {pro === null ? <StatusNotice tone="error" retry>Your access to importing could not be checked.</StatusNotice> : !pro ? <ProOnly>Pro lets you turn a Word manuscript into articles.</ProOnly> : <WordImport limit={limit} titles={titles} articlesHref={href} save={saveManagerIntro.bind(null, { slug, book: "genesis", chapter: "1" }, null, "project")} />}
   </main>;

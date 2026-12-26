@@ -1,3 +1,4 @@
+import { pageFrame } from "@/app/components/page-frame";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
@@ -24,9 +25,9 @@ async function Content({ params, searchParams }: Props) {
   const { data, error } = await supabase.rpc("read_conversation", { p_conversation: id, p_before: before });
   if (!error && data === null) notFound();
   const talk = error ? null : decodeConversation(data);
-  if (!talk) return <main className="mx-auto w-full max-w-3xl px-4 py-4 sm:px-6 sm:py-6"><PageHeader title="Conversation" back={{ href: "/messages", label: "Back to Messages" }} /><StatusNotice tone="error" retry>This conversation could not be loaded.</StatusNotice></main>;
+  if (!talk) return <main className={pageFrame()}><PageHeader title="Conversation" back={{ href: "/messages", label: "Back to Messages" }} /><StatusNotice tone="error" retry>This conversation could not be loaded.</StatusNotice></main>;
   const messages = talk.messages.slice(-MESSAGE_PAGE), older = talk.messages.length > MESSAGE_PAGE, label = personLabel(talk), incoming = messages.filter(m => !m.mine).at(-1);
-  return <main className="mx-auto grid w-full max-w-3xl min-w-0 flex-1 content-start gap-3 px-4 py-4 sm:px-6 sm:py-6">
+  return <main className={pageFrame()}>
     <PageHeader back={{ href: "/messages", label: "Back to Messages" }} title={<IdentityCardTrigger username={talk.handle}><bdi>{label}</bdi></IdentityCardTrigger>} actions={<ConversationActions id={id} label={label} muted={talk.muted} />} />
     {older && <Link prefetch={false} href={`/messages/${id}?before=${messages[0].id}`} className="mx-auto inline-flex min-h-11 items-center rounded-full px-4 text-sm font-medium text-fg-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring">Older messages</Link>}
     <ol aria-label={`Messages with ${label}`} className="grid min-w-0 gap-2">{messages.map(m => <li key={m.id} className={`grid min-w-0 max-w-[85%] ${m.mine ? "justify-self-end justify-items-end" : "justify-self-start justify-items-start"}`}>

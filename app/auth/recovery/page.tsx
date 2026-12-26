@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import Link from "next/link";
+import { pageFrame } from "@/app/components/page-frame";
 import { pageTitleClass } from "@/app/components/page-header";
 import { Skeleton } from "@/app/components/skeleton";
 import { recoveryLoginPath } from "@/lib/password-recovery";
@@ -11,7 +12,7 @@ export const metadata: Metadata = { title: "Forgot password · DrashX", robots: 
 
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
 export default function RecoveryPage(props: Props) {
-  return <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-5 px-4 py-8 sm:px-6 sm:py-16">
+  return <main className={pageFrame("narrow")}>
     <Suspense fallback={<><Skeleton className="h-9 w-48" /><Skeleton className="h-16 w-full" /></>}>
       <RecoveryContent {...props} />
     </Suspense>

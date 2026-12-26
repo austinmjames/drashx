@@ -1,4 +1,5 @@
 "use client";
+import { DisclosureSummary } from "@/app/components/disclosure-summary";
 import { ButtonProgress } from "@/app/components/button-progress";
 import { segmentClass, segmentTrackClass } from "@/app/components/segment-class";
 import { useEffect,useRef,useState,type FormEvent } from "react";
@@ -111,7 +112,7 @@ export function ImportReviewClient({pro,slug,projectTitle,allowed,defaultNumberi
    {checkNumbering&&<StatusNotice tone="warning">Most English Bible files use Standard English Bible numbering, which differs from Hebrew numbering in this book. Check File numbering, or verses can land in the wrong place.</StatusNotice>}
    {scripture&&scripture.notes.length>0&&<StatusNotice tone="warning"><ul className="grid gap-1">{scripture.notes.map(note=><li key={note}>{note}</li>)}</ul></StatusNotice>}
    {!scripture&&<p className="text-xs text-fg-secondary">CSV, up to 2 MB and 10,000 rows. Remove the example rows first.</p>}
-   <div className="flex flex-wrap gap-2"><button type="submit" aria-busy={pending||undefined} disabled={!file||busy} className={`${accountButtonClass} disabled:opacity-50`}><ButtonProgress pending={pending}><Upload aria-hidden="true" className="size-4"/>Review file</ButtonProgress></button>{pending&&<button type="button" onClick={()=>change(()=>{})} className={accountSecondaryButtonClass}>Cancel</button>}</div>
+   <div className="flex flex-wrap gap-2"><button type="submit" aria-busy={pending||undefined} disabled={!file||busy} className={accountButtonClass}><ButtonProgress pending={pending}><Upload aria-hidden="true" className="size-4"/>Review file</ButtonProgress></button>{pending&&<button type="button" onClick={()=>change(()=>{})} className={accountSecondaryButtonClass}>Cancel</button>}</div>
    {pending&&<p role="status" className="sr-only">Reviewing file…</p>}
    {error&&<StatusNotice tone="error">{error}</StatusNotice>}
   </form>}
@@ -134,14 +135,14 @@ export function ImportReviewClient({pro,slug,projectTitle,allowed,defaultNumberi
     <p className="text-xs text-fg-secondary">{lines?value.source:`Line ${value.line} · ${value.source}`}{value.canonical!==value.source?" → "+value.canonical:""}</p>
     <p className={ready(value.status)?"font-medium text-status-confirm":conflicts(value.status)||value.status==="invalid_batch"?"font-medium text-status-warning":"font-medium text-fg-secondary"}>{IMPORT_STATUS_LABELS[value.status]}</p>
     {value.title&&<bdi className="font-medium wrap-anywhere">{value.title}</bdi>}
-    <details><summary className="min-h-11 cursor-pointer rounded-lg text-xs text-fg-primary focus-visible:outline-2 focus-visible:outline-focus-ring">View text</summary>{value.previousText!==undefined&&<><p className="text-xs font-medium text-fg-secondary">Existing saved translation (not replaced)</p><p dir="auto" className="whitespace-pre-wrap wrap-anywhere pb-2">{value.previousText}</p></>}<p className="text-xs font-medium text-fg-secondary">File text</p><p dir="auto" className="whitespace-pre-wrap wrap-anywhere">{value.body}</p></details>
+    <details><DisclosureSummary>View text</DisclosureSummary>{value.previousText!==undefined&&<><p className="text-xs font-medium text-fg-secondary">Existing saved translation (not replaced)</p><p dir="auto" className="whitespace-pre-wrap wrap-anywhere pb-2">{value.previousText}</p></>}<p className="text-xs font-medium text-fg-secondary">File text</p><p dir="auto" className="whitespace-pre-wrap wrap-anywhere">{value.body}</p></details>
    </li>)}</ul>
    {!count&&<p className="text-sm text-fg-secondary">No rows match this view.</p>}
-   {pages>1&&<nav aria-label="Review row pages" className="flex items-center justify-between gap-2"><button type="button" disabled={page===0} onClick={()=>setPage(p=>p-1)} className={`${accountSecondaryButtonClass} disabled:opacity-50`}><ChevronLeft className="size-4 rtl:rotate-180" aria-hidden="true"/>Previous</button><span className="text-xs">Page {page+1} of {pages}</span><button type="button" disabled={page+1===pages} onClick={()=>setPage(p=>p+1)} className={`${accountSecondaryButtonClass} disabled:opacity-50`}>Next<ChevronRight className="size-4 rtl:rotate-180" aria-hidden="true"/></button></nav>}
+   {pages>1&&<nav aria-label="Review row pages" className="flex items-center justify-between gap-2"><button type="button" disabled={page===0} onClick={()=>setPage(p=>p-1)} className={accountSecondaryButtonClass}><ChevronLeft className="size-4 rtl:rotate-180" aria-hidden="true"/>Previous</button><span className="text-xs">Page {page+1} of {pages}</span><button type="button" disabled={page+1===pages} onClick={()=>setPage(p=>p+1)} className={accountSecondaryButtonClass}>Next<ChevronRight className="size-4 rtl:rotate-180" aria-hidden="true"/></button></nav>}
    {review.commitAvailable? <div className="grid gap-2">
     <p className="text-xs text-fg-secondary">Only ready rows are added. Existing edits, protected translations and duplicates are never replaced.</p>
     {review.ready>PROJECT_IMPORT_MAX_COMMIT_ROWS&&<StatusNotice tone="warning">Split the ready rows into files of at most 1,000 rows before importing.</StatusNotice>}
-    {!confirm?<button type="button" disabled={busy||!review.ready||review.ready>PROJECT_IMPORT_MAX_COMMIT_ROWS||review.invalid>0} onClick={()=>setConfirm(true)} className={accountButtonClass+" w-fit disabled:opacity-50"}>Import {review.ready} ready {review.ready===1?"row":"rows"}</button>:
+    {!confirm?<button type="button" disabled={busy||!review.ready||review.ready>PROJECT_IMPORT_MAX_COMMIT_ROWS||review.invalid>0} onClick={()=>setConfirm(true)} className={accountButtonClass+" w-fit"}>Import {review.ready} ready {review.ready===1?"row":"rows"}</button>:
       <div role="group" aria-label="Confirm import" className="grid gap-2 rounded-xl bg-canvas p-3"><p>Import {review.ready} ready {review.ready===1?"row":"rows"} into <bdi>{review.projectTitle}</bdi>?</p><div className="flex flex-wrap gap-2"><button type="button" disabled={busy} aria-busy={committing||undefined} onClick={apply} className={accountButtonClass}><ButtonProgress pending={committing}><Check aria-hidden="true" className="size-4"/>Confirm import</ButtonProgress></button><button type="button" disabled={busy} onClick={()=>setConfirm(false)} className={accountSecondaryButtonClass}>Cancel</button></div></div>}
    </div>:<p className="text-xs text-fg-secondary">Importing is not available in this read-only preview. Existing notes and translations remain unchanged.</p>}
   </section>}

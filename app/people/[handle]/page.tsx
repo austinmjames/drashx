@@ -1,3 +1,4 @@
+import { pageFrame } from "@/app/components/page-frame";
 import {PublicPortfolio} from "@/app/components/profile-portfolio";
 import {decodePublishedPortfolio} from "@/lib/profile-portfolio";
 import type { Metadata } from "next";
@@ -76,5 +77,5 @@ async function PublicProfile({params,searchParams}:{params:Promise<{handle:strin
 }
 
 export default function Page(props:Parameters<typeof PublicProfile>[0]){
-  return <Suspense fallback={<main aria-busy="true" className="mx-auto w-full max-w-3xl p-4"><Skeleton className="h-48 w-full"/></main>}><PublicProfile {...props}/></Suspense>;
+  return <Suspense fallback={<main aria-busy="true" className={pageFrame()}><Skeleton className="h-48 w-full"/></main>}><PublicProfile {...props}/></Suspense>;
 }

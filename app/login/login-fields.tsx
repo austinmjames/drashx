@@ -38,7 +38,7 @@ export function LoginFields({ next, initialError, recoveryAvailable = false }: {
           readOnly={pending} className={accountControlClass} />
       </label>
       {recoveryAvailable && <Link href={`/auth/recovery?next=${encodeURIComponent(next)}`} className="-mt-2 inline-flex min-h-11 w-fit items-center self-end rounded-lg px-1 text-sm underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring">Forgot password?</Link>}
-      <button type="submit" className={`${authenticationButtonClass} disabled:cursor-wait disabled:opacity-70`} disabled={pending} aria-busy={pending || undefined}>
+      <button type="submit" className={`${authenticationButtonClass} disabled:cursor-wait`} disabled={pending} aria-busy={pending || undefined}>
         <ButtonProgress pending={pending}><LogIn aria-hidden="true" className="size-4" />Log in</ButtonProgress>
       </button>
       <span role="status" className="sr-only">{pending ? "Logging in. Please wait." : ""}</span>

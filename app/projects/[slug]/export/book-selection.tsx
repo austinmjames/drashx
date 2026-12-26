@@ -13,7 +13,7 @@ import type { ReaderNaming } from "@/lib/reader-names";
 
 const focus = "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus-ring";
 const panel = "min-w-0 rounded-xl border border-border-subtle bg-surface p-2.5";
-const iconButton = `inline-flex size-11 shrink-0 items-center justify-center rounded-full text-fg-secondary hover:bg-md-surface-high disabled:opacity-40 ${focus}`;
+const iconButton = `inline-flex size-11 shrink-0 items-center justify-center rounded-full text-fg-secondary hover:bg-md-surface-high disabled:opacity-50 ${focus}`;
 const clearButton = `inline-flex min-h-11 items-center gap-1.5 rounded-lg px-2 text-xs font-medium text-fg-secondary hover:bg-md-surface-high ${focus}`;
 
 export function ExportBookSelection({ roots, books, coverage, naming, ids, onChange }: {
@@ -65,7 +65,7 @@ export function ExportBookSelection({ roots, books, coverage, naming, ids, onCha
               const label = `${picked ? "Remove" : "Add"} ${name}`;
               return <li key={book.id}>
                 <button type="button" title={label} aria-label={label}
-                  className={`flex min-h-11 w-full min-w-0 items-center gap-2 rounded-lg px-2 text-start text-sm hover:bg-md-surface-high disabled:opacity-40 ${focus}${picked ? " bg-md-secondary-container text-md-on-secondary-container" : ""}`}
+                  className={`flex min-h-11 w-full min-w-0 items-center gap-2 rounded-lg px-2 text-start text-sm hover:bg-md-surface-high disabled:opacity-50 ${focus}${picked ? " bg-md-secondary-container text-md-on-secondary-container" : ""}`}
                   onClick={() => onChange(picked ? ids.filter(id => id !== book.id) : [...ids, book.id])}>
                   <span className="min-w-0 flex-1 wrap-anywhere">{name}</span>
                   {picked ? <Check aria-hidden="true" className="size-4 shrink-0" /> : <Plus aria-hidden="true" className="size-4 shrink-0 text-fg-secondary" />}

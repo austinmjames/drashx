@@ -1,3 +1,5 @@
+import { DisclosureSummary } from "@/app/components/disclosure-summary";
+import { pageFrame } from "@/app/components/page-frame";
 import { PageHeader } from "@/app/components/page-header";
 import { PageLoading } from "@/app/components/page-loading";
 import { actionButtonClass, AddActionLink } from "@/app/components/action-button";
@@ -41,7 +43,7 @@ async function ArticleManager({params,searchParams}:{params:Promise<{slug:string
     scope:selected.scope,book:listing.books.get(selected.book_id??selected.chapters?.book_id??0)?.slug??"genesis",
     chapter:selected.chapters?.number??1,section:selected.section_id
   }:null;
-  return <main className="mx-auto flex w-full max-w-6xl min-w-0 flex-1 flex-col gap-3 px-3 py-4 sm:px-6">
+  return <main className={pageFrame("wide")}>
     <PageHeader id="article-manager-heading" title="Articles" actions={ctx.canEdit&&<><Link href={`${manager}/import`} prefetch={false} aria-label="Import from Word" title="Import from Word" className={actionButtonClass("quiet",true)}><FileUp aria-hidden="true" className="size-5"/></Link><AddActionLink href={introHref({slug,book:"genesis",chapter:"1"},"new","project")+"&from=manager"} prefetch={false} label="New project article" icon={FilePlus2} iconOnly/></>}/>
     {!listing ? <StatusNotice tone="error" retry>Articles could not be loaded.</StatusNotice> :
       <div className="grid min-w-0 gap-3 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.5fr)]">
@@ -71,7 +73,7 @@ async function ArticleManager({params,searchParams}:{params:Promise<{slug:string
               {detail?.error||!doc?<StatusNotice tone="warning">This article could not be previewed.</StatusNotice>:
                 <article className="min-w-0 space-y-3 leading-relaxed [overflow-wrap:anywhere]">
                   <ArticleProse node={doc}/>
-                  {footnotes.length>0&&<details><summary className="cursor-pointer text-sm font-medium">Footnotes ({footnotes.length})</summary><ol className="mt-2 grid gap-2">{footnotes.map(note=><li key={note.number} className="whitespace-pre-wrap text-sm"><span className="me-2 font-mono">{`{${note.number}}`}</span><FootnoteText body={note.body}/></li>)}</ol></details>}
+                  {footnotes.length>0&&<details><DisclosureSummary>Footnotes ({footnotes.length})</DisclosureSummary><ol className="mt-2 grid gap-2">{footnotes.map(note=><li key={note.number} className="whitespace-pre-wrap text-sm"><span className="me-2 font-mono">{`{${note.number}}`}</span><FootnoteText body={note.body}/></li>)}</ol></details>}
                 </article>}
             </>}
         </section>

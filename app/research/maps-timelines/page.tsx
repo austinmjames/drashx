@@ -1,3 +1,4 @@
+import { pageFrame } from "@/app/components/page-frame";
 import {Suspense} from "react";
 import {Skeleton} from "@/app/components/skeleton";
 import {researchCatalog} from "@/lib/research-entity-catalog";
@@ -19,4 +20,4 @@ async function Content({searchParams}:Props){
  const refs=(ids:readonly string[])=>ids.flatMap(id=>{const [code,ch,verse]=id.split("."),book=findCatalogBook(code);return !book?[]:[{id,href:`/read/${book.slug}/${ch}?v=${verse}&resume=0`,label:`${readerBookName(account.readerNaming,book.slug,book.title)} ${ch}:${verse}`}];});
  return <MapsTimelines key={JSON.stringify([query.view==="timeline"?"timeline":"map",place])} world={mapWorld.world as MapRegion} regions={mapLand.regions as MapRegion[]} places={places} initialPlace={place&&places.some(p=>p.id===place)?place:null} initialView={query.view==="timeline"?"timeline":"map"} events={historicalEvents.map(e=>({...e,refs:refs(e.refs)}))} narratives={narrativeSections.map(e=>({...e,refs:refs(e.refs)}))}/>;
 }
-export default function Page(props:Props){return <Suspense fallback={<main className="mx-auto grid w-full max-w-7xl gap-4 p-4" aria-busy="true"><Skeleton className="h-10 w-56"/><Skeleton className="h-96 w-full"/></main>}><Content {...props}/></Suspense>;}
+export default function Page(props:Props){return <Suspense fallback={<main className={pageFrame("full")} aria-busy="true"><Skeleton className="h-10 w-56"/><Skeleton className="h-96 w-full"/></main>}><Content {...props}/></Suspense>;}

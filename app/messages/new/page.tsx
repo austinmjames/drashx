@@ -1,3 +1,4 @@
+import { pageFrame } from "@/app/components/page-frame";
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
@@ -20,7 +21,7 @@ async function Content({ searchParams }: { searchParams: Promise<{ to?: string }
   if (!settings) notFound();
   const href = entry.error ? null : messageEntryHref(entry.data, to);
   if (href && !href.startsWith("/messages/new")) redirect(href);
-  return <main className="mx-auto grid w-full max-w-3xl min-w-0 flex-1 content-start gap-4 px-4 py-4 sm:px-6 sm:py-6">
+  return <main className={pageFrame()}>
     <PageHeader title={`Message @${to}`} back={{ href: "/messages", label: "Back to Messages" }} />
     {!href ? <p className="text-sm text-fg-secondary">This person can’t be messaged right now.</p> : <>
       {settings.audience === "off" && <><p className="text-sm">Choose who can message you first, so @{to} can reply.</p><AudiencePicker initial={settings.audience} /></>}

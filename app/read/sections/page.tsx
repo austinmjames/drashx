@@ -1,13 +1,14 @@
-import { pageTitleClass } from "@/app/components/page-header";
+import { PageHeader } from "@/app/components/page-header";
+import { EmptyState } from "@/app/components/empty-state";
+import { pageFrame } from "@/app/components/page-frame";
 import { LanguageAvailabilityBadge } from "@/app/components/language-availability";
-import { PageBackLink, pageTitleRowClass } from "@/app/components/page-back-link";
 import { StatusNotice } from "@/app/components/status-notice";
 import { Layers } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
-import { BookOpen, ChevronRight } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import { listSectionWorks, sectionReaderHref } from "@/lib/section-reader";
 import LoadingSections from "./loading";
 
@@ -24,14 +25,8 @@ async function SectionWorks() {
   await connection();
   const result = await listSectionWorks();
   return (
-    <main className="mx-auto flex w-full min-w-0 max-w-3xl flex-col gap-6 px-4 py-8 md:px-6">
-      <header className="grid gap-2">
-        <div className={pageTitleRowClass}>
-          <PageBackLink href="/browse" label="Back to Browse texts" />
-          <BookOpen aria-hidden="true" size={20} className="shrink-0 text-fg-secondary" />
-          <h1 className={pageTitleClass}>Section reader</h1>
-        </div>
-      </header>
+    <main className={pageFrame()}>
+      <PageHeader title="Section reader" back={{ href: "/browse", label: "Back to Books" }} />
       {result.kind === "unconfigured" ? <StatusNotice tone="warning">The section catalog is not configured.</StatusNotice> :
         result.kind === "unavailable" ? <StatusNotice tone="error">The section catalog is unavailable. Try again later.</StatusNotice> :
         result.works.length ? (
@@ -44,7 +39,7 @@ async function SectionWorks() {
               </li>
             ))}
           </ul>
-        ) : <p>No section-based works are available yet.</p>}
+        ) : <EmptyState>No section-based works are available yet.</EmptyState>}
     </main>
   );
 }
