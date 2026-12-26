@@ -39,10 +39,10 @@ const home=publicMetadata(homeTitle,homeDescription,"/",homeShareImage,homeShare
 assert.match(homeTitle,/Bible Research.*Commentary/);
 assert.match(homeDescription,/original-language and English/);
 assert.match(homeDescription,/commentary.*print-ready manuscripts/);
-assert.match(homeShareImage,/home-v3\.png$/);
+assert.match(homeShareImage,/home-v4\.png$/);
 assert.equal(home.openGraph?.title,homeTitle);
 assert.equal(home.twitter?.description,homeDescription);
-assert.match(homeShareAlt,/Turn your biblical notes into publishable books/);
+assert.match(homeShareAlt,/Turn biblical notes into publishable books/);
 const image=readFileSync("public"+homeShareImage);
 assert.equal(image.subarray(1,4).toString(),"PNG");
 assert.equal(image.readUInt32BE(16),1200);

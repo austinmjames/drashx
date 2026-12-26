@@ -8,10 +8,7 @@ import { traditionPathForBook, type TraditionView } from "@/lib/tradition-browse
 import { readerBookName } from "@/lib/reader-names";
 import { scriptureOriginalLabel, scriptureTranslationLabel } from "@/data/scripture-collections";
 
-export const homeTitle = "DrashX | Bible Research & Collaborative Commentary";
-export const homeDescription = "Research Scripture, compare available original-language and English editions, collaborate on commentary, and export print-ready manuscripts.";
-export const homeShareImage = "/share/home-v3.png";
-export const homeShareAlt = "DrashX: Turn your biblical notes into publishable books. Research, collaborate, and export.";
+export {homeTitle,homeDescription,homeShareImage,homeShareAlt} from "./public-identity-share";
 export const readerImage = "/share/card.png";
 
 export function absoluteUrl(path: string): string {
