@@ -90,6 +90,7 @@ async function Notifications({ searchParams }: { searchParams: Search }) {
 function Row({ item, query, now, person, badge }: { item: NotificationItem; query: NotificationQuery; now: number; person?: Person; badge?: ProjectBadgeStyle }) {
   const reply = item.kind === "commentary" || item.kind === "article";
   const what = item.kind === "update" ? "Project update" : item.kind === "comment" ? "New comment" : `${person?.name ?? "A collaborator"} ${item.toMe ? "replied to you" : item.mentioned ? "mentioned you" : "replied"}`;
+  const place = item.kind === "article" ? `Article: ${item.title}` : item.place;
   const Icon = item.kind === "update" ? Megaphone : item.kind === "comment" ? MessageCircle : item.mentioned && !item.toMe ? AtSign : Reply;
   return <li id={notificationAnchor(item.key)} data-notification={item.kind} className="scroll-mt-24"><form action={openNotification}>
     <input type="hidden" name="key" value={item.key} />
@@ -100,12 +101,14 @@ function Row({ item, query, now, person, badge }: { item: NotificationItem; quer
         <span data-notification-type className="absolute -bottom-1 -end-1 grid size-5 place-items-center rounded-full border-2 border-canvas bg-md-surface-high text-fg-primary"><Icon className="size-3" aria-hidden="true" /></span></span>
         : <span data-notification-type className="grid size-9 shrink-0 place-items-center rounded-full bg-md-surface-high text-fg-secondary"><Icon className="size-4" aria-hidden="true" /></span>}
       <span className="grid min-w-0 flex-1 gap-0.5">
-        <span className="text-sm font-semibold wrap-anywhere"><bdi>{what}</bdi>{item.resolved && <span className="text-xs font-normal text-fg-secondary"> · Resolved</span>}</span>
-        <span dir="auto" className="line-clamp-2 text-sm wrap-anywhere">{reply ? item.snippet : item.title}</span>
-        {(reply || query.scope === "all") && <span className="truncate text-xs text-fg-secondary">{reply && <bdi>{item.place ?? item.title}</bdi>}{reply && query.scope === "all" && " · "}{query.scope === "all" && <bdi>{item.projectTitle}</bdi>}</span>}
+        <span className="flex items-baseline justify-between gap-3"><span className="min-w-0 text-sm font-semibold wrap-anywhere"><bdi>{what}</bdi>{item.resolved && <span className="text-xs font-normal text-fg-secondary"> · Resolved</span>}</span>
+          <span className="shrink-0 text-xs text-fg-secondary"><AgoTime iso={item.createdAt} now={now} /></span></span>
+        <span className="flex items-start justify-between gap-3"><span dir="auto" className="line-clamp-2 min-w-0 text-sm wrap-anywhere">{reply ? item.snippet : item.title}</span>
+          {item.unread && <span role="img" className="mt-1.5 size-2 shrink-0 rounded-full bg-inverted" aria-label="Unread" />}</span>
+        {(place || query.scope === "all") && <span className="flex min-w-0 gap-1 text-xs text-fg-secondary">
+          {place && <bdi className="min-w-12 truncate">{place}</bdi>}{place && query.scope === "all" && <span aria-hidden="true">·</span>}
+          {query.scope === "all" && <bdi className={place ? "max-w-1/2 shrink-0 truncate" : "truncate"}>{item.projectTitle}</bdi>}</span>}
       </span>
-      <span className="grid shrink-0 justify-items-end gap-2 pt-0.5 text-xs text-fg-secondary"><AgoTime iso={item.createdAt} now={now} />
-        {item.unread && <span role="img" className="size-2 rounded-full bg-inverted" aria-label="Unread" />}</span>
     </PendingSubmitButton>
   </form></li>;
 }

@@ -14,6 +14,12 @@ Branch `claude/one-notifications-list`, from main. **Run migration `202612260200
 - Opening a row marks it read and goes to the exact reply; the way back returns to the same view.
 - Removed: the separate All people menu, Show resolved, and four older versions of the page kept for databases that no longer exist. (#700)
 
+### Search opens a collection by name, awaiting review
+Branch `claude/collection-search`, from main. No migration.
+
+- Typing "Book of Mormon", "Torah", "New Testament", "Quran" and similar names offers that collection at its first chapter, and Enter opens it. Inside a project it stays in the project.
+- Common other names work, including Hebrew and Arabic. A book, verse or Torah portion still comes first, and texts that are not loaded are not offered.
+
 ### Public page headers, awaiting review
 Branch `claude/public-headers`, from main. **Run migration `20261225210000_public_headers.sql` first**; without it the pages work, but show no joined date and no project Edit.
 
