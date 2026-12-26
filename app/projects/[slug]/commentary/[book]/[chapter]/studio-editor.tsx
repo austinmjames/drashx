@@ -26,7 +26,7 @@ import { commentaryWordCount } from "@/lib/writing-word-count";
 import { showActionToast } from "@/app/components/action-toast";
 import { isolateWritingPane } from "@/lib/focus-writing";
 import { StatusNotice } from "@/app/components/status-notice";
-import {useActionConfirmation} from "@/app/components/action-confirmation";
+import { useActionConfirmation, type ActionConfirmation } from "@/app/components/action-confirmation";
 import {PendingIndicator} from "@/app/components/pending-indicator";
 import {keepTranslationDraft,recoverTranslationDraft,discardTranslationDraft,type TranslationDraft,type TranslationDraftScope} from "@/lib/translation-draft";
 import { commentaryDraftStorage, discardCommentaryDraft, keepCommentaryDraft, recoverCommentaryDraft, type CommentaryDraft, type CommentaryDraftScope } from "@/lib/commentary-draft";
@@ -76,7 +76,7 @@ const extensions = [StarterKit.configure({
 }), FootnoteReference, ArticleReferenceNode];
 
 export function StudioActionForm({ action, children, confirm, reset = false, closeOnSave = false, className, onSaved, onPendingChange }: {
-  action: Action; children: ReactNode; confirm?: string; reset?: boolean; closeOnSave?: boolean; className?: string; onSaved?: () => void; onPendingChange?: (pending:boolean)=>void;
+  action: Action; children: ReactNode; confirm?: string | ActionConfirmation; reset?: boolean; closeOnSave?: boolean; className?: string; onSaved?: () => void; onPendingChange?: (pending:boolean)=>void;
 }) {
   const [state, setState] = useState<StudioResult>();
   const [pending, transition] = useTransition();
@@ -91,7 +91,7 @@ export function StudioActionForm({ action, children, confirm, reset = false, clo
     if(pending||running.current)return;
     const form = event.currentTarget;
     const data = new FormData(form);
-    if (confirm && !await confirmation.confirm({title:confirm,description:"This changes the saved content. You cannot undo this action.",action:confirm.startsWith("Delete")?"Delete reply":"Reset translation",destructive:true},(event.nativeEvent as SubmitEvent).submitter as HTMLElement|null)) return;
+    if (confirm && !await confirmation.confirm(typeof confirm!=="string"?confirm:{title:confirm,description:"This changes the saved content. You cannot undo this action.",action:confirm.startsWith("Delete")?"Delete reply":"Reset translation",destructive:true},(event.nativeEvent as SubmitEvent).submitter as HTMLElement|null)) return;
     if(running.current||!form.isConnected)return;
     running.current=true;
     const op=String(data.get("op")??"");
@@ -107,7 +107,7 @@ export function StudioActionForm({ action, children, confirm, reset = false, clo
           onSaved?.();
           showActionToast(result.message);
           if (refreshCommentary) {
-            await refreshCommentary().catch(() => showActionToast("Saved. Reload this page to refresh the commentary.", "error", { action: { label: "Reload", onClick: () => window.location.reload() } }));
+            await refreshCommentary(result.pageRefreshed).catch(() => showActionToast("Saved. Reload this page to refresh the commentary.", "error", { action: { label: "Reload", onClick: () => window.location.reload() } }));
           } else router.refresh();
         } else setState(result);
       } catch { setState({ ok: false, message: "The change could not be saved. Try again." }); }

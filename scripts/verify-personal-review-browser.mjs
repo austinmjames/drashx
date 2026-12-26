@@ -28,6 +28,7 @@ await db.exec(await readFile("supabase/tests/auth_stub.sql","utf8"));
 if(process.env.DRASHX_PUBLIC_PROJECT_FIXTURE==="1"||process.env.DRASHX_PROJECT_BADGE_FIXTURE==="1")await db.exec("alter table auth.users add column email_confirmed_at timestamptz");
 const socialFixture=process.env.DRASHX_SOCIAL_AUTH_FIXTURE==="1";
 const referralCommunityFixture=process.env.DRASHX_REFERRAL_COMMUNITY_FIXTURE==="1";
+const notificationsFixture=process.env.DRASHX_NOTIFICATIONS_FIXTURE==="1";
 const discussionFixture=process.env.DRASHX_PROJECT_DISCUSSION_FIXTURE==="1"||referralCommunityFixture||socialFixture;
 const referralLandingFixture=process.env.DRASHX_REFERRAL_LANDING_FIXTURE==="1";
 const referralFixture=process.env.DRASHX_REFERRAL_FIXTURE==="1"||referralCommunityFixture||referralLandingFixture||socialFixture;
@@ -68,7 +69,7 @@ const managerFixture=process.env.DRASHX_BOOK_CREDIT_MANAGER_FIXTURE==="1";
 const creditPreferencesFixture=process.env.DRASHX_CREDIT_PREFERENCES_FIXTURE==="1"||managerFixture;
 const projectCreditInviteFixture=(singleUseFixture||pendingAccessFixture||directInviteFixture)&&process.env.DRASHX_PROJECT_CREDIT_INVITE_FIXTURE==="1";
 const invitationAuthFixture=directInviteFixture||directInviteDisabledFixture||directInviteLegacyFixture||pendingAccessFixture||pendingAccessDisabledFixture||pendingAccessLegacyFixture||singleUseFixture||singleUseDisabledFixture||singleUseLegacyFixture;
-if(namedMetadataFixture||referralFixture||researchExportFixture||discussionFixture||integratedProfileFixture||creditPreferencesFixture||invitationAuthFixture||projectBioFixture||profileSectionsFixture||portfolioFixture||sectionLanguageFixture||sectionLanguageLegacyFixture)await db.exec("alter table auth.users add column if not exists email text unique,add column if not exists email_confirmed_at timestamptz");
+if(namedMetadataFixture||referralFixture||researchExportFixture||notificationsFixture||discussionFixture||integratedProfileFixture||creditPreferencesFixture||invitationAuthFixture||projectBioFixture||profileSectionsFixture||portfolioFixture||sectionLanguageFixture||sectionLanguageLegacyFixture)await db.exec("alter table auth.users add column if not exists email text unique,add column if not exists email_confirmed_at timestamptz");
 if(process.env.DRASHX_IMPORT_PREVIEW_FIXTURE==="1"||process.env.DRASHX_IMPORT_COMMIT_FIXTURE==="1"||integratedProfileFixture||creditPreferencesFixture||projectCreditInviteFixture||articleLimitFixture||articleLimitGateOffFixture||articleLimitLegacyFixture)await db.exec("alter table auth.users add column if not exists raw_app_meta_data jsonb default '{}'::jsonb");
 const articleMentionLegacyFixture=process.env.DRASHX_ARTICLE_MENTION_LEGACY_FIXTURE==="1";
 const articleMentionGateOffFixture=process.env.DRASHX_ARTICLE_MENTION_GATE_OFF_FIXTURE==="1";
@@ -85,11 +86,11 @@ const publicScopeFixture=process.env.DRASHX_PUBLIC_SCOPE_FIXTURE==="1";
 const wordContributionFixture=process.env.DRASHX_WORD_CONTRIBUTION_FIXTURE==="1";
 const identityCardFixture=process.env.DRASHX_IDENTITY_CARD_FIXTURE==="1";
 const identityFixture=process.env.DRASHX_COLLABORATION_IDENTITY_FIXTURE==="1";
+let failThreadCounts=false,hideVerses=null;
 const branchFixture=process.env.DRASHX_REPLY_BRANCH_FIXTURE==="1";
-const reviewFeedbackFixture=process.env.DRASHX_REVIEW_FEEDBACK_FIXTURE==="1";
-const filterFixture=process.env.DRASHX_REVIEW_FILTER_FIXTURE==="1"||reviewFeedbackFixture;
-let reviewFeedbackDelay=0,reviewFeedbackFailure=false;
-const filterGateOffFixture=process.env.DRASHX_REVIEW_FILTER_GATE_OFF_FIXTURE==="1";
+// The live site has reply branches off; the list must work the same way there.
+const notificationsFlat=process.env.DRASHX_NOTIFICATIONS_FLAT==="1";
+let notificationsDelay=0,notificationsFailure=false;
 // Missing-schema invitation fixtures model an older database: dependent later
 // credit/publication migrations cannot have been applied before their prerequisites.
 const creditDependents=["_project_announcement_discussions.sql","_manage_book_credits.sql","_publication_credit_preferences.sql","_publication_credits.sql","_project_publication_credit_choices.sql","_public_manuscript_works.sql","_published_commentary_share_links.sql","_profile_publication_portfolio.sql","_individual_link_only_shares.sql","_project_member_bios.sql","_profile_section_visibility.sql","_profile_bookstore_link.sql"];
@@ -118,13 +119,12 @@ if(articleLimitFixture)await db.exec("update private.article_limit_controls set 
 if(integratedProfileFixture||identityFixture||badgeFixture)await db.exec("update private.custom_avatar_controls set enabled=true");
 if(badgeFixture)await db.exec("update private.project_publication_controls set enabled=true");
 if(profileSectionsFixture)await db.exec("update private.user_follow_controls set enabled=true;update private.user_block_controls set enabled=true");
-if(discussionFixture)await db.exec("update private.project_publication_controls set enabled=true;update private.project_community_controls set enabled=true;update private.project_discussion_controls set enabled=true");
+if(discussionFixture||notificationsFixture)await db.exec("update private.project_publication_controls set enabled=true;update private.project_community_controls set enabled=true;update private.project_discussion_controls set enabled=true");
 if(portfolioFixture)await db.exec("update private.project_publication_controls set enabled=true;update private.work_publication_controls set enabled=true;update private.profile_portfolio_controls set enabled=true;update private.link_share_controls set enabled=true");
 if(integratedProfileFixture&&!identityCardFixture)await db.exec("update private.identity_card_controls set enabled=true");
 if(identityCardFixture)await db.exec("update private.identity_card_controls set enabled=true;update private.user_block_controls set enabled=true;update private.user_follow_controls set enabled=true;update private.reply_thread_controls set enabled=true;update private.reply_thread_controls set article_mentions_enabled=true");
 const nestedFixture=process.env.DRASHX_NESTED_REPLY_FIXTURE==="1";
 const articleThreadFixture=process.env.DRASHX_ARTICLE_THREAD_FIXTURE==="1";
-const activityFixture=process.env.DRASHX_REVIEW_ACTIVITY_FIXTURE==="1";
 const articleMentionFixture=process.env.DRASHX_ARTICLE_MENTION_FIXTURE==="1";
 const articleMentionPackaged=migrationFiles.some(x=>x.endsWith("_article_reply_mentions.sql"));
 const blockPackaged=migrationFiles.some(x=>x.endsWith("_private_user_blocks.sql"));
@@ -134,20 +134,19 @@ const filterPackaged=migrationFiles.some(x=>x.endsWith("_review_notification_fil
 const gateDisabledFixture=process.env.DRASHX_REPLY_GATE_DISABLED_FIXTURE==="1";
 const packaged=migrationFiles.some(x=>x.endsWith("_nested_reply_activity.sql"));
 if(packaged){
-  if(nestedFixture||articleThreadFixture||activityFixture||articleMentionFixture||articleMentionLegacyFixture||articleMentionGateOffFixture||blockFixture||blockGateOffFixture||filterFixture||filterGateOffFixture||branchFixture)await db.exec("update private.reply_thread_controls set enabled=true");
+  if(nestedFixture||articleThreadFixture||articleMentionFixture||articleMentionLegacyFixture||articleMentionGateOffFixture||blockFixture||blockGateOffFixture||branchFixture||notificationsFixture||discussionFixture)await db.exec("update private.reply_thread_controls set enabled=true");
   if(articleMentionPackaged&&(articleMentionFixture||blockFixture||branchFixture))await db.exec("update private.reply_thread_controls set article_mentions_enabled=true");
   if(blockPackaged&&(blockFixture||followFixture||followGateOffFixture))await db.exec("update private.user_block_controls set enabled=true");
   if(followPackaged&&followFixture)await db.exec("update private.user_follow_controls set enabled=true");
-  if(filterPackaged&&(filterFixture||branchFixture))await db.exec("update private.review_filter_controls set enabled=true");
-  if(branchPackaged&&branchFixture)await db.exec("update private.reply_branch_controls set enabled=true");
+  if(filterPackaged)await db.exec("update private.review_filter_controls set enabled=true");
+  if(branchPackaged&&!gateDisabledFixture&&!notificationsFlat)await db.exec("update private.reply_branch_controls set enabled=true");
 }else{
-  if(articleThreadFixture||activityFixture)await db.exec(await readFile("supabase/review/article-reply-thread-prototype.sql","utf8"));
-  if(nestedFixture||activityFixture)await db.exec(await readFile("supabase/review/commentary-reply-thread-prototype.sql","utf8"));
-  if(activityFixture)await db.exec(await readFile("supabase/review/direct-reply-activity-prototype.sql","utf8"));
+  if(articleThreadFixture)await db.exec(await readFile("supabase/review/article-reply-thread-prototype.sql","utf8"));
+  if(nestedFixture)await db.exec(await readFile("supabase/review/commentary-reply-thread-prototype.sql","utf8"));
 }
 await db.query("insert into public.legal_documents(slug,version,published_at,title,body,requires_acceptance) values('privacy',$1,$2,$3,$4,true)",[privacy.version,privacy.publishedAt,privacy.title,documentBody(privacy)]);
 for(let i=0;i<ids.length;i++){
- if(namedMetadataFixture||referralFixture||researchExportFixture||discussionFixture||integratedProfileFixture||creditPreferencesFixture||invitationAuthFixture||projectBioFixture||profileSectionsFixture||portfolioFixture||sectionLanguageFixture||sectionLanguageLegacyFixture)await db.query("insert into auth.users(id,email,email_confirmed_at) values($1,$2,now())",[ids[i],users.get(ids[i]).email]);
+ if(namedMetadataFixture||referralFixture||researchExportFixture||discussionFixture||notificationsFixture||integratedProfileFixture||creditPreferencesFixture||invitationAuthFixture||projectBioFixture||profileSectionsFixture||portfolioFixture||sectionLanguageFixture||sectionLanguageLegacyFixture)await db.query("insert into auth.users(id,email,email_confirmed_at) values($1,$2,now())",[ids[i],users.get(ids[i]).email]);
  else await db.query("insert into auth.users(id) values($1)",[ids[i]]);
  await db.query("insert into public.profiles(id,full_name,details_prompted_at) values($1,$2,now()) on conflict(id) do update set full_name=excluded.full_name,details_prompted_at=now()",[ids[i],names[i]]);
  await db.query("insert into public.legal_acceptances(user_id,slug,version) select $1,slug,version from public.legal_documents where requires_acceptance",[ids[i]]);
@@ -221,10 +220,6 @@ if(sectionLanguageFixture||sectionLanguageLegacyFixture){
  const gSecond=await first("insert into public.sections(work_id,kind,slug,title,sort_order) values($1,'chapter','second','Second Greek passage',2) returning id",[greekWork.id]);
  await q("insert into public.section_texts(section_id,language_code,direction,body) values($1,'ar','rtl','العربية اختبار'),($2,'ar','rtl','نص ثان'),($3,'grc','ltr','λόγος'),($3,'en-us','ltr','Sample English'),($4,'grc','ltr','ἄνθρωπος'),($4,'es-mx','ltr','Texto')",[arabicFirst.id,second.id,gFirst.id,gSecond.id]);
 }
-const paginationOnly=process.env.DRASHX_REVIEW_PAGINATION_ONLY==="1";
-if(paginationOnly){
-  for(let i=0;i<23;i++)await q("insert into public.project_commentary_discussions(commentary_id,author_id,body,created_at) values($1,$2,$3,$4)",[commentary.id,recipient,"Fixture page reply "+String(i+1).padStart(2,"0")+" "+("A longer snippet for review. ".repeat(16)),"2026-12-20T12:00:00Z"]);
-}
 const coverageOnly=process.env.DRASHX_COVERAGE_ONLY==="1";
 if(coverageOnly){
  const source=JSON.parse(await readFile("data/texts/tanakh/genesis.json","utf8")).verses.filter(v=>v.chapter===1);
@@ -251,6 +246,7 @@ const referralConfirmationTokens=new Map();
 const socialCodes=new Map();let socialScenario="new",socialFacebookAvailable=true,socialGoogleAvailable=true,latestSocialCallback="",latestSocialUser=null,socialExchanges=0,socialSettingsReads=0;
 const fixtureAuthSession=id=>({access_token:[enc({alg:"HS256"}),enc({sub:id,exp:Math.floor(Date.now()/1000)+3600}),"fixture"].join("."),refresh_token:"fixture",expires_in:3600,token_type:"bearer",user:users.get(id)});
 const api=createServer(async(req,res)=>{
+ if(hideVerses&&req.method==="PATCH"&&req.url.includes("project_commentary_discussions"))res.on("finish",()=>{if(hideVerses)hideVerses.saved=true;});
  const url=new URL(req.url,"http://localhost"),name=url.pathname.split("/").at(-1);
  let id;try{id=JSON.parse(Buffer.from(req.headers.authorization.split(".")[1],"base64url")).sub;if(!users.has(id))id=null;}catch{}
  const send=(data,status=200)=>{if(req.headers.accept?.includes("object")&&Array.isArray(data))data=data[0]??null;res.writeHead(status,{"Content-Type":"application/json"}).end(JSON.stringify(data));};
@@ -288,8 +284,8 @@ const api=createServer(async(req,res)=>{
   if(sectionLanguageLegacyFixture&&["section_work_language_availability","search_catalog_sections","section_translation_capability","my_project_section_starts","my_project_section_translation","save_project_section_translation","my_project_section_work_export","create_section_translation_project"].includes(name))return send({code:"PGRST202",message:"function unavailable"},404);
   if(name==="my_article_character_limit"&&articleLimitLegacyFixture)return send({code:"PGRST202",message:"function unavailable"},404);
   if(name==="article_mention_capability"&&!articleMentionPackaged)return send({code:"PGRST202",message:"function unavailable"},404);
-  if(!activityFixture&&!packaged&&(name.startsWith("review_activity_")||name==="open_review_activity"))return send({code:"PGRST202",message:"function unavailable"},404);
-  if(oldSchema&&["personal_review_summary","personal_review_page","open_personal_review_reply","review_mention_candidates","personal_review_project_attention","open_project_review_reply"].includes(name))return send({code:"PGRST202",message:"function unavailable"},404);
+  if(!packaged&&(name.startsWith("review_activity_")||name==="open_review_activity"))return send({code:"PGRST202",message:"function unavailable"},404);
+  if(oldSchema&&["my_notifications","open_my_notification","personal_review_summary","personal_review_page","open_personal_review_reply","review_mention_candidates","personal_review_project_attention","open_project_review_reply"].includes(name))return send({code:"PGRST202",message:"function unavailable"},404);
   if(oldThreadSchema&&name==="chapter_intro_notes"&&url.searchParams.get("select")?.includes("thread_root_id"))return send({code:"42703",message:"article thread column unavailable"},400);
   if(oldThreadSchema&&name==="commentaries"&&url.searchParams.get("select")?.includes("reply_to_id"))return send({code:"42703",message:"thread column unavailable"},400);
   if(oldSchema&&name==="commentaries"&&url.searchParams.get("select")?.includes("mention_targets"))return send({code:"42703",message:"mention column unavailable"},400);
@@ -318,7 +314,7 @@ const api=createServer(async(req,res)=>{
    if(referralCommunityFixture){users.set(userId,fixtureUser);referralConfirmationTokens.set(userId,{id:userId,used:false,redirect:url.searchParams.get("redirect_to")});}
    return send(fixtureUser);
   }
-  if(reviewFeedbackFixture&&["review_filtered_page","review_branch_filtered_page"].includes(name)){if(reviewFeedbackDelay)await sleep(reviewFeedbackDelay);if(reviewFeedbackFailure){reviewFeedbackFailure=false;return send({message:"Synthetic temporary failure",code:"XX000"},500);}}
+  if(name==="my_notifications"){if(notificationsDelay)await sleep(notificationsDelay);if(notificationsFailure){notificationsFailure=false;return send({message:"Synthetic temporary failure",code:"XX000"},500);}}
   const response=await serial(()=>actor(id,async()=>{
     if(referralFixture&&name==="account_referrals_available")return (await first("select public.account_referrals_available() data")).data;
     if(referralFixture&&name==="my_account_referrals")return (await first("select public.my_account_referrals() data")).data;
@@ -407,18 +403,18 @@ const api=createServer(async(req,res)=>{
     if(name==="project_import_snapshot")return (await first("select public.project_import_snapshot($1,$2,$3::bigint[],$4::text[]) data",[info.p_project,info.p_kind,info.p_verses,info.p_sources])).data;
     if(name==="my_project_support")return (await first("select public.my_project_support($1) data",[info.p_project])).data;
     if(name==="set_project_support")return (await first("select public.set_project_support($1,$2,$3) data",[info.p_project,info.p_revision,info.p_url])).data;
-    if(discussionFixture&&name==="read_project_community")return (await first("select public.read_project_community($1) data",[info.p_public_id])).data;
-    if(discussionFixture&&name==="my_project_community")return (await first("select public.my_project_community($1) data",[info.p_project])).data;
-    if(discussionFixture&&name==="set_project_following")return (await first("select public.set_project_following($1,$2) data",[info.p_public_id,info.p_follow])).data;
-    if(discussionFixture&&name==="set_project_announcement")return (await first("select public.set_project_announcement($1,$2,$3,$4,$5,$6) data",[info.p_project,info.p_id,info.p_revision,info.p_mode,info.p_title,info.p_body])).data;
-    if(discussionFixture&&name==="read_project_announcement_discussion_summaries")return (await first("select public.read_project_announcement_discussion_summaries($1) data",[info.p_public_id])).data;
-    if(discussionFixture&&name==="read_project_announcement_comments")return (await first("select public.read_project_announcement_comments($1,$2,$3,$4,$5) data",[info.p_public_id,info.p_post,info.p_before,info.p_before_id,info.p_limit])).data;
-    if(discussionFixture&&name==="set_project_announcement_like")return (await first("select public.set_project_announcement_like($1,$2,$3) data",[info.p_public_id,info.p_post,info.p_liked])).data;
-    if(discussionFixture&&name==="set_project_announcement_comment_reply")return (await first("select public.set_project_announcement_comment_reply($1,$2,$3,$4,$5,$6,$7,$8) data",[info.p_public_id,info.p_post,info.p_comment,info.p_revision,info.p_mode,info.p_body,info.p_consent,info.p_parent])).data;
-    if(discussionFixture&&name==="set_project_announcement_comment")return (await first("select public.set_project_announcement_comment($1,$2,$3,$4,$5,$6,$7) data",[info.p_public_id,info.p_post,info.p_comment,info.p_revision,info.p_mode,info.p_body,info.p_consent])).data;
-    if(discussionFixture&&name==="project_community_activity_summary")return (await first("select public.project_community_activity_summary() data")).data;
-    if(discussionFixture&&name==="my_project_community_notifications")return (await first("select public.my_project_community_notifications($1,$2,$3) data",[info.p_before,info.p_before_id,info.p_limit])).data;
-    if(discussionFixture&&name==="open_project_community_notification")return (await first("select public.open_project_community_notification($1) data",[info.p_id])).data;
+    if((discussionFixture||notificationsFixture)&&name==="read_project_community")return (await first("select public.read_project_community($1) data",[info.p_public_id])).data;
+    if((discussionFixture||notificationsFixture)&&name==="my_project_community")return (await first("select public.my_project_community($1) data",[info.p_project])).data;
+    if((discussionFixture||notificationsFixture)&&name==="set_project_following")return (await first("select public.set_project_following($1,$2) data",[info.p_public_id,info.p_follow])).data;
+    if((discussionFixture||notificationsFixture)&&name==="set_project_announcement")return (await first("select public.set_project_announcement($1,$2,$3,$4,$5,$6) data",[info.p_project,info.p_id,info.p_revision,info.p_mode,info.p_title,info.p_body])).data;
+    if((discussionFixture||notificationsFixture)&&name==="read_project_announcement_discussion_summaries")return (await first("select public.read_project_announcement_discussion_summaries($1) data",[info.p_public_id])).data;
+    if((discussionFixture||notificationsFixture)&&name==="read_project_announcement_comments")return (await first("select public.read_project_announcement_comments($1,$2,$3,$4,$5) data",[info.p_public_id,info.p_post,info.p_before,info.p_before_id,info.p_limit])).data;
+    if((discussionFixture||notificationsFixture)&&name==="set_project_announcement_like")return (await first("select public.set_project_announcement_like($1,$2,$3) data",[info.p_public_id,info.p_post,info.p_liked])).data;
+    if((discussionFixture||notificationsFixture)&&name==="set_project_announcement_comment_reply")return (await first("select public.set_project_announcement_comment_reply($1,$2,$3,$4,$5,$6,$7,$8) data",[info.p_public_id,info.p_post,info.p_comment,info.p_revision,info.p_mode,info.p_body,info.p_consent,info.p_parent])).data;
+    if((discussionFixture||notificationsFixture)&&name==="set_project_announcement_comment")return (await first("select public.set_project_announcement_comment($1,$2,$3,$4,$5,$6,$7) data",[info.p_public_id,info.p_post,info.p_comment,info.p_revision,info.p_mode,info.p_body,info.p_consent])).data;
+    if((discussionFixture||notificationsFixture)&&name==="project_community_activity_summary")return (await first("select public.project_community_activity_summary() data")).data;
+    if((discussionFixture||notificationsFixture)&&name==="my_project_community_notifications")return (await first("select public.my_project_community_notifications($1,$2,$3) data",[info.p_before,info.p_before_id,info.p_limit])).data;
+    if((discussionFixture||notificationsFixture)&&name==="open_project_community_notification")return (await first("select public.open_project_community_notification($1) data",[info.p_id])).data;
     if(name==="read_published_project")return (await first("select public.read_published_project($1) data",[info.p_public_id])).data;
     if(name==="project_member_word_contributions")return (await first("select public.project_member_word_contributions($1) data",[info.p_project])).data;
     if(name==="project_member_contributions")return (await first("select public.project_member_contributions($1) data",[info.p_project])).data;
@@ -487,12 +483,15 @@ const api=createServer(async(req,res)=>{
     if(name==="review_branch_filtered_page")return rows("select * from public.review_branch_filtered_page($1,$2,$3,$4,$5,$6,$7,$8)",[info.p_mode,info.p_status,info.p_project,info.p_author??null,info.p_before??null,info.p_before_kind??null,info.p_before_id??null,info.p_limit]);
     if(name==="review_branch_filtered_authors")return rows("select * from public.review_branch_filtered_authors($1,$2)",[info.p_mode,info.p_project]);
     if(name==="open_review_branch_reply")return rows("select * from public.open_review_branch_reply($1,$2,$3,$4,$5,$6)",[info.p_mode,info.p_status,info.p_project,info.p_author??null,info.p_kind,info.p_reply]);
+    if(name==="my_notifications")return (await first("select public.my_notifications($1,$2,$3,$4,$5,$6,$7,$8,$9) data",[info.p_project,info.p_only,info.p_attention,info.p_unread,info.p_type,info.p_author,info.p_before,info.p_before_key,info.p_limit])).data;
+    if(name==="open_my_notification")return (await first("select public.open_my_notification($1) data",[info.p_key])).data;
     if(name==="review_filter_capability")return (await first("select public.review_filter_capability() enabled")).enabled;
     if(name==="review_filtered_page")return rows("select * from public.review_filtered_page($1,$2,$3,$4,$5,$6,$7,$8)",[info.p_mode,info.p_status,info.p_project,info.p_author??null,info.p_before??null,info.p_before_kind??null,info.p_before_id??null,info.p_limit]);
     if(name==="review_filtered_authors")return rows("select * from public.review_filtered_authors($1,$2)",[info.p_mode,info.p_project]);
     if(name==="open_review_filtered_reply")return rows("select * from public.open_review_filtered_reply($1,$2,$3,$4,$5,$6)",[info.p_mode,info.p_status,info.p_project,info.p_author??null,info.p_kind,info.p_reply]);
-    if(name==="reply_thread_capability")return packaged?(await first("select public.reply_thread_capability() enabled")).enabled:!!(nestedFixture||articleThreadFixture||activityFixture||articleMentionFixture||articleMentionLegacyFixture||articleMentionGateOffFixture);
+    if(name==="reply_thread_capability")return packaged?(await first("select public.reply_thread_capability() enabled")).enabled:!!(nestedFixture||articleThreadFixture||articleMentionFixture||articleMentionLegacyFixture||articleMentionGateOffFixture);
     if(name.startsWith("review_activity_")||name==="open_review_activity"){
+      if(name==="review_activity_project_attention"&&failThreadCounts)throw Object.assign(new Error("Missing count"),{code:"PGRST202"});
       if(name==="review_activity_project_attention")return rows("select * from public.review_activity_project_attention()");
       if(name==="review_activity_summary")return rows("select * from public.review_activity_summary($1)",[info.p_project]);
       if(name==="review_activity_page")return rows("select * from public.review_activity_page($1,$2,$3,$4,$5,$6)",[info.p_mode,info.p_project,info.p_before,info.p_before_kind,info.p_before_id,info.p_limit]);
@@ -514,9 +513,10 @@ const api=createServer(async(req,res)=>{
     if((comparisonFixture||translationFamilyFixture||findReplaceFixture)&&name==="work_base_translations")return rows("select w.*,jsonb_build_object('title',t.title) translations from public.work_base_translations w join public.translations t on t.id=w.translation_id where work_id=$1",[eq(url,"work_id")]);
     if((comparisonFixture||translationFamilyFixture||findReplaceFixture)&&name==="translations")return rows("select * from public.translations where ($1::text is null or slug=$1) and ($2::bigint is null or id=$2)",[eq(url,"slug"),eq(url,"id")]);
     if(name==="project_books")return rows("select book_id from public.project_books where project_id=$1",[eq(url,"project_id")]);
-    if(name==="books")return rows("select b.*,jsonb_build_object('title',w.title,'language_code',w.language_code,'sort_order',w.sort_order) works,jsonb_build_array(jsonb_build_object('number',1)) chapters from public.books b join public.works w on w.id=b.work_id where b.slug='genesis'");
-    if(name==="chapters")return rows("select id,book_id,number from public.chapters where book_id=$1",[book.id]);
-    if(name==="verses")return rows("select v.*,coalesce((select jsonb_agg(jsonb_build_object('body',t.body,'translation_id',t.translation_id)) from public.verse_translations t where t.verse_id=v.id),'[]') verse_translations from public.verses v where v.chapter_id=$1 and ($2::bigint is null or v.id=$2) and ($3::integer is null or v.number=$3)",[chapter.id,eq(url,"id"),eq(url,"number")]);
+    if(name==="books")return rows("select b.*,jsonb_build_object('title',w.title,'language_code',w.language_code,'sort_order',w.sort_order) works,(select jsonb_agg(jsonb_build_object('number',c.number) order by c.number) from public.chapters c where c.book_id=b.id) chapters from public.books b join public.works w on w.id=b.work_id where b.slug='genesis'");
+    if(name==="chapters")return rows("select id,book_id,number from public.chapters where book_id=$1 and ($2::int is null or number=$2) and ($3::bigint is null or id=$3)",[book.id,eq(url,"number"),eq(url,"id")]);
+    if(name==="verses"&&hideVerses?.saved&&eq(url,"chapter_id")===String(hideVerses.chapter))throw Object.assign(new Error("Verses unavailable"),{code:"57014"});
+    if(name==="verses")return rows("select v.*,coalesce((select jsonb_agg(jsonb_build_object('body',t.body,'translation_id',t.translation_id)) from public.verse_translations t where t.verse_id=v.id),'[]') verse_translations from public.verses v where v.chapter_id=$1 and ($2::bigint is null or v.id=$2) and ($3::integer is null or v.number=$3)",[eq(url,"chapter_id")??chapter.id,eq(url,"id"),eq(url,"number")]);
     if(name==="work_base_translations")return rows("select * from public.work_base_translations where work_id=$1",[book.work_id]);
     if(name==="translations")return rows("select * from public.translations where id=$1",[translation.id]);
     if(name==="project_verse_translations")return rows("select verse_id,body,is_edited,updated_at::text updated_at from public.project_verse_translations where project_id=$1",[eq(url,"project_id")]);
@@ -572,7 +572,7 @@ const api=createServer(async(req,res)=>{
     }
     if(name==="commentaries")return rows("select c.*, '[]'::jsonb commentary_footnotes,coalesce((select jsonb_agg(to_jsonb(d) order by d.id) from public.project_commentary_discussions d where d.commentary_id=c.id),'[]') project_commentary_discussions from public.commentaries c where ($1::bigint is null or c.project_id=$1) and ($2::bigint is null or c.id=$2)",[eq(url,"project_id"),eq(url,"id")]);
     if(name==="project_commentary_discussions"){
-      if(req.method==="POST"){const item=Array.isArray(info)?info[0]:info;if(packaged||nestedFixture||activityFixture)return rows("insert into public.project_commentary_discussions(commentary_id,author_id,body,mention_targets,reply_to_id) values($1,$2,$3,$4::jsonb,$5) returning id",[item.commentary_id,item.author_id,item.body,JSON.stringify(item.mention_targets??[]),item.reply_to_id??null]);return rows("insert into public.project_commentary_discussions(commentary_id,author_id,body,mention_targets) values($1,$2,$3,$4::jsonb) returning id",[item.commentary_id,item.author_id,item.body,JSON.stringify(item.mention_targets??[])]);}
+      if(req.method==="POST"){const item=Array.isArray(info)?info[0]:info;if(packaged||nestedFixture)return rows("insert into public.project_commentary_discussions(commentary_id,author_id,body,mention_targets,reply_to_id) values($1,$2,$3,$4::jsonb,$5) returning id",[item.commentary_id,item.author_id,item.body,JSON.stringify(item.mention_targets??[]),item.reply_to_id??null]);return rows("insert into public.project_commentary_discussions(commentary_id,author_id,body,mention_targets) values($1,$2,$3,$4::jsonb) returning id",[item.commentary_id,item.author_id,item.body,JSON.stringify(item.mention_targets??[])]);}
       if(req.method==="PATCH"&&Object.hasOwn(info,"resolved_at"))return rows("update public.project_commentary_discussions set resolved_at=$1 where id=$2 returning id",[info.resolved_at,eq(url,"id")]);
       if(req.method==="PATCH"&&Object.hasOwn(info,"body"))return rows("update public.project_commentary_discussions set body=$1,mention_targets=$2::jsonb where id=$3 returning id",[info.body,JSON.stringify(info.mention_targets??[]),eq(url,"id")]);
       if(req.method==="DELETE")return rows("delete from public.project_commentary_discussions where id=$1 returning id",[eq(url,"id")]);
@@ -586,7 +586,12 @@ const api=createServer(async(req,res)=>{
  }catch(error){console.error("Fixture API",name,error.code,error.message);return send({code:error.code??"XX000",message:error.message,details:error.detail??null},error.code==="42501"?403:400);}
 });
 const port=process.env.DRASHX_TEST_PORT??"4568",apiPort=Number(process.env.DRASHX_TEST_API_PORT??"4567"),base=(referralCommunityFixture||socialFixture?"http://localhost:":"http://127.0.0.1:")+port;api.listen(apiPort,"127.0.0.1");await once(api,"listening");
-const app=spawn(process.execPath,["node_modules/next/dist/bin/next",process.env.DRASHX_TEST_START??"start","-H","127.0.0.1","-p",port],{env:{...process.env,NEXT_TELEMETRY_DISABLED:"1",DRASHX_IDENTITY_CARDS_ENABLED:identityCardFixture||integratedProfileFixture?"1":"0",DRASHX_NESTED_REPLIES_ENABLED:identityCardFixture||nestedFixture||articleThreadFixture||activityFixture||articleMentionFixture||articleMentionLegacyFixture||articleMentionGateOffFixture||blockFixture||blockGateOffFixture||filterFixture||filterGateOffFixture||gateDisabledFixture||branchFixture?"1":"0",DRASHX_PUBLIC_METRICS_ENABLED:"0",NEXT_PUBLIC_SUPABASE_URL:"http://127.0.0.1:"+apiPort,NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:"fixture",...(socialFixture?{DRASHX_AUTH_GOOGLE_ENABLED:process.env.DRASHX_SOCIAL_TEST_GOOGLE??"1",DRASHX_AUTH_FACEBOOK_ENABLED:process.env.DRASHX_SOCIAL_TEST_FACEBOOK??"1",DRASHX_SOCIAL_AUTH_ORIGINS:base}:{})},stdio:["ignore","inherit","inherit"]});
+// The Resolved pill asks first: Cancel changes nothing, then the same press reopens it.
+async function reopenReply(row){const pill=row.getByRole("button",{name:"Resolved, mark as unresolved",exact:true}),ask=row.page().getByRole("dialog",{name:"Do you want to mark this as unresolved?",exact:true});
+ assert.equal((await pill.innerText()).trim(),"Resolved");const box=await pill.boundingBox();assert(box&&box.height>=44,"44px pill");
+ await pill.click();await ask.getByRole("button",{name:"Cancel",exact:true}).click();await ask.waitFor({state:"detached"});await pill.waitFor();
+ await pill.click();if(process.env.DRASHX_RESOLVED_SHOTS)await row.page().screenshot({path:process.env.DRASHX_RESOLVED_SHOTS+"/ask-"+row.page().viewportSize().width+".png"});await ask.getByRole("button",{name:"Mark as unresolved",exact:true}).click();}
+const app=spawn(process.execPath,["node_modules/next/dist/bin/next",process.env.DRASHX_TEST_START??"start","-H","127.0.0.1","-p",port],{env:{...process.env,NEXT_TELEMETRY_DISABLED:"1",DRASHX_IDENTITY_CARDS_ENABLED:identityCardFixture||integratedProfileFixture?"1":"0",DRASHX_NESTED_REPLIES_ENABLED:process.env.DRASHX_STAGED_NESTED==="0"?"0":identityCardFixture||nestedFixture||articleThreadFixture||articleMentionFixture||articleMentionLegacyFixture||articleMentionGateOffFixture||blockFixture||blockGateOffFixture||gateDisabledFixture||branchFixture||notificationsFixture?"1":"0",DRASHX_PUBLIC_METRICS_ENABLED:"0",NEXT_PUBLIC_SUPABASE_URL:"http://127.0.0.1:"+apiPort,NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:"fixture",...(socialFixture?{DRASHX_AUTH_GOOGLE_ENABLED:process.env.DRASHX_SOCIAL_TEST_GOOGLE??"1",DRASHX_AUTH_FACEBOOK_ENABLED:process.env.DRASHX_SOCIAL_TEST_FACEBOOK??"1",DRASHX_SOCIAL_AUTH_ORIGINS:base}:{})},stdio:["ignore","inherit","inherit"]});
 let browser;
 try{
  let ready=false;for(let i=0;i<60&&!ready;i++){try{ready=(await fetch(base+"/login",{signal:AbortSignal.timeout(3000)})).ok;}catch{await sleep(200);}}assert(ready);
@@ -759,9 +764,9 @@ try{
     await f.goto(publicPath);await f.getByRole("button",{name:"Follow project",exact:true}).click();await f.waitForURL(url=>url.pathname==="/register");const followNext=new URL(f.url()).searchParams.get("next");assert(followNext.startsWith("/community-intent?nonce="));assert.equal(await serial(()=>first("select count(*)::int n from private.project_followers where project_id=$1",[project.id])).then(r=>r.n),0);await followCtx.addCookies([{name:"sb-127-auth-token",value:session(viewer),url:base}]);await f.goto(base+followNext);await f.getByRole("button",{name:"Unfollow",exact:true}).waitFor();
     const post=await publish("New research update "+width);await f.reload();
     await f.getByRole("heading",{name:"New research update "+width,exact:true}).waitFor();
-    const review=f.getByRole("link",{name:"Review, 1 unread project update",exact:true}).filter({visible:true}).first();await review.waitFor();await review.click();
-    await f.getByRole("heading",{name:/Project updates/}).waitFor();const notifications=f.getByRole("list",{name:"Project update notifications"});await notifications.getByText("New project update",{exact:true}).waitFor();
-    await notifications.getByRole("button",{name:/New project update/}).click();await f.waitForURL(url=>url.searchParams.get("discussion")===post.id);
+    const review=f.getByRole("link",{name:/1 unread project update/}).filter({visible:true}).first();await review.waitFor();await review.click();
+    await f.getByRole("heading",{name:"Notifications",exact:true}).waitFor();const notifications=f.getByRole("list",{name:"Notifications",exact:true});
+    await notifications.getByRole("button",{name:/Project update/}).click();await f.waitForURL(url=>url.searchParams.get("discussion")===post.id);
     const section=f.locator('[data-announcement-discussion="'+post.id+'"]');await section.getByRole("region",{name:"Announcement discussion",exact:true}).waitFor();
     await section.getByRole("button",{name:"Like announcement, 0 likes",exact:true}).click();await section.getByRole("button",{name:"Unlike announcement, 1 likes",exact:true}).waitFor();
     assert(await f.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
@@ -773,13 +778,13 @@ try{
     const replyGuest=await make(null,width),rg=await replyGuest.newPage();rg.setDefaultTimeout(30000);await rg.goto(publicPath+"?discussion="+post.id);const rgd=rg.locator('[data-announcement-discussion="'+post.id+'"]');await rgd.getByRole("button",{name:/Reply to Reader/}).click();await rg.waitForURL(url=>url.pathname==="/register");const replyNext=new URL(rg.url()).searchParams.get("next");await replyGuest.addCookies([{name:"sb-127-auth-token",value:session(viewer),url:base}]);await rg.goto(base+replyNext);await rgd.getByLabel("Write a public reply",{exact:true}).waitFor();assert.equal(await rgd.getByLabel("Write a public reply",{exact:true}).inputValue(),"");await rgd.getByText("Reply to Reader",{exact:true}).waitFor();await replyGuest.close();
     await publish("Later announcement "+width);
     const ownerCtx=await make(owner,width),o=await ownerCtx.newPage();o.setDefaultTimeout(30000);await o.emulateMedia({colorScheme:width===390||width===1280?"dark":"light"});
-    await o.goto(base+"/review?project=review-fixture");await o.getByRole("link",{name:/Project updates/}).click();await o.getByRole("heading",{name:/Project updates/}).waitFor();
-    const event=o.getByRole("list",{name:"Project update notifications"}).getByRole("button",{name:/Project has a comment/});await event.waitFor();assert.equal(await event.count(),1);await event.click();await o.waitForURL(url=>url.searchParams.get("discussion")===post.id);
+    await o.goto(base+"/review?project=review-fixture");await o.getByRole("heading",{name:"Notifications",exact:true}).waitFor();
+    const event=o.getByRole("list",{name:"Notifications",exact:true}).getByRole("button",{name:/New comment/});await event.waitFor();assert.equal(await event.count(),1);await event.click();await o.waitForURL(url=>url.searchParams.get("discussion")===post.id);
     const od=o.locator('[data-announcement-discussion="'+post.id+'"]');await od.getByText("Edited public comment λόγος "+width,{exact:true}).waitFor();await od.getByText("Project Contributor",{exact:true}).waitFor();assert.equal(await od.getByRole("button",{name:"Edit comment",exact:true}).count(),0);assert(!(await od.innerText()).includes("Private team name"));
-    await od.getByRole("button",{name:/Reply to Reader/}).click();await od.getByLabel("Write a public reply",{exact:true}).fill("Owner reply "+width);await od.getByRole("button",{name:"Post reply",exact:true}).click();await od.getByText("Owner reply "+width,{exact:true}).waitFor();await m.goto(base+"/review/project-updates");await m.getByRole("button",{name:/Project has a comment/}).waitFor();
+    await od.getByRole("button",{name:/Reply to Reader/}).click();await od.getByLabel("Write a public reply",{exact:true}).fill("Owner reply "+width);await od.getByRole("button",{name:"Post reply",exact:true}).click();await od.getByText("Owner reply "+width,{exact:true}).waitFor();await m.goto(base+"/review/project-updates");await m.getByRole("button",{name:/New comment/}).first().waitFor();
     if(process.env.DRASHX_DISCUSSION_SHOTS)await o.screenshot({path:process.env.DRASHX_DISCUSSION_SHOTS+"/drashx-461-"+width+".png"});
     await od.getByRole("button",{name:"Remove comment",exact:true}).click();await o.getByRole("dialog",{name:"Remove public comment?"}).getByRole("button",{name:"Remove comment",exact:true}).click();await od.getByText("No comments yet.",{exact:true}).waitFor();
-    await f.goto(publicPath);const followButton=f.getByRole("button",{name:"Unfollow",exact:true});await followButton.waitFor();await followButton.click();await f.getByRole("button",{name:"Follow project",exact:true}).waitFor();await f.goto(base+"/review/project-updates");await f.getByText("No project updates yet.",{exact:true}).waitFor();
+    await f.goto(publicPath);const followButton=f.getByRole("button",{name:"Unfollow",exact:true});await followButton.waitFor();await followButton.click();await f.getByRole("button",{name:"Follow project",exact:true}).waitFor();await f.goto(base+"/review/project-updates");await f.getByText("No notifications yet.",{exact:true}).waitFor();
     const guest=await make(null,width),g=await guest.newPage();await g.goto(publicPath+"?discussion="+post.id+"#announcement-"+post.id);const gd=g.locator('[data-announcement-discussion="'+post.id+'"]');await gd.getByRole("region",{name:"Announcement discussion"}).waitFor();await gd.getByRole("button",{name:"Sign in to comment",exact:true}).waitFor();await gd.getByRole("button",{name:/Like announcement/}).waitFor();await gd.getByRole("button",{name:/Like announcement/}).click();await g.waitForURL(url=>url.pathname==="/register");const likeNext=new URL(g.url()).searchParams.get("next");await guest.addCookies([{name:"sb-127-auth-token",value:session(viewer),url:base}]);await g.goto(base+likeNext);await g.locator('[data-announcement-discussion="'+post.id+'"]').getByRole("button",{name:"Unlike announcement, 1 likes",exact:true}).waitFor();
     const commentGuest=await make(null,width),cg=await commentGuest.newPage();cg.setDefaultTimeout(30000);await cg.goto(publicPath+"?discussion="+post.id);const cgd=cg.locator('[data-announcement-discussion="'+post.id+'"]');await cgd.getByRole("button",{name:"Sign in to comment",exact:true}).click();await cg.waitForURL(url=>url.pathname==="/register");const commentNext=new URL(cg.url()).searchParams.get("next");await commentGuest.addCookies([{name:"sb-127-auth-token",value:session(viewer),url:base}]);await cg.goto(base+commentNext);await cgd.getByLabel("Write a public comment",{exact:true}).waitFor();assert.equal(await cgd.getByLabel("Write a public comment",{exact:true}).inputValue(),"");await cgd.getByText("No comments yet.",{exact:true}).waitFor();await commentGuest.close();
     await f.goto(base+followNext);await f.waitForURL(url=>url.searchParams.get("interaction")==="expired");await f.getByRole("button",{name:"Follow project",exact:true}).waitFor();
@@ -2096,17 +2101,17 @@ try{
 
    await p.goto(base+"/projects/review-fixture/commentary/genesis/1/introductions/"+article.id);await p.getByRole("button",{name:"Open profile card for @"+handle,exact:true}).first().click();await card.getByText("Chosen Writer",{exact:true}).waitFor();await card.getByRole("button",{name:"Close profile card"}).click();
    const inlineMention=p.getByRole("button",{name:"Open profile card for @"+recipientHandle,exact:true});await inlineMention.click();await card.getByText("Chosen Reviewer",{exact:true}).waitFor();await card.getByRole("button",{name:"Close profile card"}).click();
-   await c.close();const rc=await make(owner,width),rp=await rc.newPage();await rp.goto(base+"/review?project=review-fixture");await rp.locator("#review-reply-"+reply.id).getByRole("button",{name:"Open profile card for @"+recipientHandle,exact:true}).click();await rp.getByRole("dialog",{name:"Profile card"}).getByText("Chosen Reviewer",{exact:true}).waitFor();await rp.getByRole("button",{name:"Close profile card"}).click();
+   await c.close();const rc=await make(owner,width),rp=await rc.newPage();await rp.goto(base+"/review?project=review-fixture");await rp.locator("#notification-commentary-"+reply.id).getByText(/Chosen Reviewer/).waitFor();
    await rp.goto(base+"/projects/review-fixture/commentary/genesis/1?v=1&commentary="+commentary.id+"&reply="+reply.id);
    const ownerPanel=width<768?rp.getByRole("dialog",{name:"Commentary"}):rp.getByRole("complementary",{name:"Commentary panel"});await ownerPanel.waitFor({state:"visible"});
-   const thread=ownerPanel.locator("#commentary-"+commentary.id+" details[data-commentary-thread]");
+   const thread=ownerPanel.locator("#commentary-"+commentary.id+" [data-commentary-thread]");
    const replyAuthor=ownerPanel.locator("[data-commentary-reply='"+reply.id+"']").getByRole("button",{name:"Open profile card for @"+recipientHandle,exact:true});
    await replyAuthor.waitFor({state:"attached"}).catch(async error=>{console.log("Reply target diagnostic",width,await ownerPanel.innerText());throw error;});
    // The deep-linked reader also opens the reply thread after hydration.
    // Wait briefly for that actual user-visible effect; click the real summary
    // only if the native details is still closed.
    await replyAuthor.waitFor({state:"visible",timeout:2200}).catch(async()=>{
-     if(!(await thread.evaluate(el=>el.open)))await thread.locator("summary").click();
+     if(!(await thread.evaluate(el=>el.open)))await thread.locator('button[aria-controls$="-open"]').click();
    });
    await replyAuthor.waitFor({state:"visible"}).catch(async error=>{console.log("Reply visibility diagnostic",width,await thread.evaluate(el=>({open:el.open,text:el.innerText})));throw error;});
    if(width<768)await replyAuthor.tap();else await replyAuthor.press("Enter");
@@ -2175,13 +2180,16 @@ try{
    const panel=width<768?cp.getByRole("dialog",{name:"Commentary"}):cp.getByRole("complementary",{name:"Commentary panel"});
    if(!(await panel.isVisible()))await cp.getByRole("button",{name:/Open commentary for .*1:1/}).first().click();await panel.waitFor();
    const card=panel.locator(`#commentary-${commentary.id}`);await card.getByText(chosen,{exact:true}).first().waitFor();
-   const thread=card.locator("details[data-commentary-thread]");await thread.locator("summary").click();const reply=thread.getByRole("textbox",{name:"Write a reply"});await reply.fill("@Chosen");
+   const thread=card.locator("[data-commentary-thread]");await thread.locator('button[aria-controls$="-open"]').click();const reply=thread.getByRole("textbox",{name:"Write a reply"});await reply.fill("@Chosen");
    const choice=thread.getByRole("listbox",{name:"Mention project member"}).getByRole("option").filter({hasText:chosen});await choice.waitFor();await choice.getByText(handle,{exact:true}).waitFor();await choice.click();
    assert((await reply.inputValue()).includes(handle));assert.deepEqual(JSON.parse(await thread.locator('input[name="mentionTargets"]').inputValue()),[{user_id:owner,label:handle}]);assert.equal(await panel.getByText(names[0],{exact:true}).count(),0);await cc.close();
    console.log(width,scheme,"one Name for profile and collaborators, older tab refused, differing names kept until chosen, private account preservation, People identity and exact @mention insertion PASS");
   }
  }else if(branchFixture){
-  for(const [width,scheme] of [[390,"light"],[1280,"dark"]]){
+  if(process.env.DRASHX_REPLY_REFRESH==="1"){await replyRefresh(make);
+  }else if(process.env.DRASHX_STAGED_NOTIFICATIONS==="1"){await stagedNotifications(make);
+  }else
+  for(const [width,scheme] of (process.env.DRASHX_BRANCH_WIDTHS??"390,1280").split(",").map((w,i)=>[Number(w),i%2?"dark":"light"])){
    const root=await actor(recipient,()=>first("insert into public.project_commentary_discussions(commentary_id,author_id,body) values($1,$2,$3) returning id",[commentary.id,recipient,"Branch root "+width]));
    const child=await actor(owner,()=>first("insert into public.project_commentary_discussions(commentary_id,author_id,body,reply_to_id) values($1,$2,$3,$4) returning id",[commentary.id,owner,"Branch child "+width,root.id]));
    const grand=await actor(recipient,()=>first("insert into public.project_commentary_discussions(commentary_id,author_id,body,reply_to_id) values($1,$2,$3,$4) returning id",[commentary.id,recipient,"Branch grandchild "+width,child.id]));
@@ -2195,104 +2203,130 @@ try{
    const rootRow=pane.locator(`[data-commentary-reply="${root.id}"]`),grandRow=pane.locator(`[data-commentary-reply="${grand.id}"]`),siblingRow=pane.locator(`[data-commentary-reply="${sibling.id}"]`);
    await rootRow.waitFor();await grandRow.waitFor();
    if(width<768){const title=await pane.locator("[data-studio-sheet-heading]").boundingBox(),switcher=await pane.locator("[data-studio-project-context]").boundingBox();assert(title&&switcher&&Math.abs(title.y+title.height/2-switcher.y-switcher.height/2)<9);await pane.getByRole("button",{name:/Project menu, current:/}).click();const projectMenu=p.getByRole("dialog",{name:"Projects",exact:true});await projectMenu.getByRole("heading",{name:"Current project"}).waitFor();await p.keyboard.press("Escape");await projectMenu.waitFor({state:"hidden"});assert(await pane.isVisible());}
+   // One subreply resolved: it leaves alone, says what it answered, and comes back when reopened.
+   {const childRow=pane.locator(`[data-commentary-reply="${child.id}"]`),one=pane.getByRole("button",{name:"1 resolved reply",exact:true}),before=Number(await pane.locator('button[aria-controls$="-open"]').first().innerText());
+    if(width>=768)await grandRow.hover();await grandRow.getByRole("button",{name:"Resolve reply",exact:true}).click();await one.waitFor();await grandRow.waitFor({state:"hidden"});
+    assert.equal(await rootRow.isVisible()&&await childRow.isVisible()&&await siblingRow.isVisible(),true,"parent and siblings stay");assert.equal(Number(await pane.locator('button[aria-controls$="-open"]').first().innerText()),before-1);
+    assert.equal(await one.evaluate(el=>document.activeElement===el||document.activeElement?.closest("[data-reply-sections]")!==null),true,"keyboard stays with the replies");
+    await one.click();await grandRow.waitFor();await pane.locator("[data-reply-context]").getByText("Branch child "+width,{exact:true}).waitFor();assert.equal(await childRow.isVisible(),false);assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    if(process.env.DRASHX_RESOLVED_SHOTS)await p.screenshot({path:process.env.DRASHX_RESOLVED_SHOTS+"/one-"+width+".png"});
+    await reopenReply(grandRow);await one.waitFor({state:"detached"});await grandRow.waitFor();await childRow.waitFor();}
    if(width>=768)await rootRow.hover();
+   if(process.env.DRASHX_RESOLVED_SHOTS)await p.screenshot({path:process.env.DRASHX_RESOLVED_SHOTS+"/open-"+width+".png"});
    await rootRow.getByRole("button",{name:"Resolve reply",exact:true}).click();
-   const archive=pane.locator(`details[data-resolved-reply-branch="${root.id}"]`);await archive.waitFor();assert.equal(await archive.evaluate(el=>el.open),false);assert.equal(await grandRow.isVisible(),false);await siblingRow.waitFor();
-   await p.goto(base+"/review?project=review-fixture");const list=p.getByRole("list",{name:"Review items",exact:true});await list.waitFor();assert.equal(await list.locator(`#review-reply-${root.id}`).count(),0);assert.equal(await list.locator(`#review-reply-${grand.id}`).count(),0);await list.locator(`#review-reply-${sibling.id}`).waitFor();
-   await p.getByRole("switch",{name:"Show resolved",exact:true}).click();await p.waitForURL(url=>url.searchParams.get("status")==="all");const archived=list.locator(`#review-reply-${root.id}`);await archived.waitFor();assert.equal(await list.locator(`#review-reply-${grand.id}`).count(),0);
-   await archived.getByRole("button").click();await p.waitForURL(url=>url.searchParams.get("reply")===String(root.id));await rootRow.waitFor();assert.equal(await archive.evaluate(el=>el.open),true);await rootRow.getByRole("button",{name:"Reopen reply",exact:true}).click();await archive.waitFor({state:"detached"});await grandRow.waitFor();
+   const archive=pane.locator(`[data-resolved-reply-branch="${root.id}"]`),settled=pane.getByRole("button",{name:/^\d+ resolved repl(y|ies)$/});await settled.waitFor();assert.equal(await settled.getAttribute("aria-expanded"),"false");assert.equal(await archive.isVisible(),false);assert.equal(await settled.innerText(),"3");
+   await settled.click();await archive.waitFor();await grandRow.waitFor();assert.equal(await siblingRow.isVisible(),false,"one list at a time");assert.equal(await archive.getByRole("button",{name:/^Reply to/}).count(),0);assert.equal(await archive.getByRole("button",{name:/mark as unresolved/}).count(),1);
+   for(const row of [rootRow,grandRow]){if(width>=768)await row.hover();const more=row.getByRole("button",{name:"Reply options"});if(await more.count()){await more.click();const menu=p.getByRole("dialog",{name:"Reply actions"});await menu.waitFor();assert.equal(await menu.getByRole("button",{name:"Edit reply"}).count(),0,"resolved replies are read-only");await p.keyboard.press("Escape");await menu.waitFor({state:"detached"});}}
+   if(process.env.DRASHX_RESOLVED_SHOTS)await p.screenshot({path:process.env.DRASHX_RESOLVED_SHOTS+"/resolved-"+width+".png"});await settled.click();await pane.locator('button[aria-controls$="-open"]').first().click();assert.equal(await grandRow.isVisible(),false);await siblingRow.waitFor();
+   await p.goto(base+"/review?project=review-fixture");const list=p.getByRole("list",{name:"Notifications",exact:true});await p.getByRole("switch",{name:"Needs attention",exact:true}).click();await p.waitForURL(url=>url.searchParams.get("attention")==="1");await list.locator(`#notification-commentary-${root.id}`).waitFor({state:"detached"});assert.equal(await list.locator(`#notification-commentary-${grand.id}`).count(),0);await list.locator(`#notification-commentary-${sibling.id}`).waitFor();
+   await p.getByRole("switch",{name:"Needs attention",exact:true}).click();await p.waitForURL(url=>!url.searchParams.has("attention"));const archived=list.locator(`#notification-commentary-${root.id}`);await archived.waitFor();assert.equal(await list.locator(`#notification-commentary-${grand.id}`).count(),0);
+   await archived.getByRole("button").click();await p.waitForURL(url=>url.searchParams.get("reply")===String(root.id));await rootRow.waitFor();assert.equal(await settled.getAttribute("aria-expanded"),"true");await reopenReply(rootRow);await archive.waitFor({state:"detached"});await grandRow.waitFor();
    await p.goto(base+"/projects/review-fixture/commentary/genesis/1/introductions/"+article.id);const articleRootRow=p.locator(`[data-article-note="${ar.id}"]`),articleChildRow=p.locator(`[data-article-note="${ac.id}"]`);await articleRootRow.waitFor();await articleRootRow.getByRole("button",{name:"Resolve reply",exact:true}).click();
-   const articleArchive=p.locator(`details[data-resolved-reply-branch="${ar.id}"]`);await articleArchive.waitFor();assert.equal(await articleArchive.evaluate(el=>el.open),false);assert.equal(await articleChildRow.isVisible(),false);
-   await p.goto(base+"/review?project=review-fixture&mode=activity");await p.getByRole("navigation",{name:"Review filters"}).waitFor();assert.equal(await p.locator(`#review-article-reply-${ac.id}`).count(),0);
-   await p.goto(base+"/projects/review-fixture/commentary/genesis/1/introductions/"+article.id);await articleArchive.locator("summary").click();await articleRootRow.getByRole("button",{name:"Reopen reply",exact:true}).click();await articleArchive.waitFor({state:"detached"});await articleChildRow.waitFor();
-   await p.goto(base+"/review?project=review-fixture&mode=activity");await p.locator(`#review-article-reply-${ac.id}`).waitFor();assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await c.close();
+   const articleArchive=p.locator(`[data-resolved-reply-branch="${ar.id}"]`),settledNotes=p.getByRole("button",{name:/^\d+ resolved notes?$/});await settledNotes.waitFor();assert.equal(await articleArchive.isVisible(),false);assert.equal(await articleChildRow.isVisible(),false);
+   await p.goto(base+"/review?project=review-fixture");await p.getByRole("list",{name:"Notifications",exact:true}).waitFor();assert.equal(await p.locator(`#notification-article-${ac.id}`).count(),0);
+   // Branches, then nested replies, switched off afterwards: what was resolved stays settled and keeps its shape, with nothing offered that the database refuses.
+   for(const table of ["reply_branch_controls","reply_thread_controls"]){
+    await q("update private."+table+" set enabled=false");
+    await p.goto(base+"/projects/review-fixture/commentary/genesis/1/introductions/"+article.id);await settledNotes.click();await articleChildRow.waitFor();
+    assert.equal(await settledNotes.innerText(),"2");assert.equal(await articleArchive.getByText("Resolved",{exact:true}).count(),1);assert.equal(await articleArchive.getByRole("button",{name:/unresolved|^Reply to|Resolve/}).count(),0);
+   }
+   await actor(owner,()=>q("update public.project_commentary_discussions set resolved_at=now() where id=$1",[root.id]));
+   await p.goto(base+"/projects/review-fixture/commentary/genesis/1?v=1&commentary="+commentary.id+"&reply="+root.id);await rootRow.waitFor();await grandRow.waitFor();assert.equal(await settled.innerText(),"3");
+   await actor(owner,()=>q("update public.project_commentary_discussions set resolved_at=null where id=$1",[root.id]));await q("update private.reply_thread_controls set enabled=true");await q("update private.reply_branch_controls set enabled=true");
+   await p.goto(base+"/projects/review-fixture/commentary/genesis/1/introductions/"+article.id);await settledNotes.click();await articleArchive.waitFor();assert.equal(await articleArchive.getByRole("button",{name:/^Reply to/}).count(),0);if(process.env.DRASHX_RESOLVED_SHOTS)await p.screenshot({path:process.env.DRASHX_RESOLVED_SHOTS+"/article-"+width+".png"});await reopenReply(articleRootRow);await articleArchive.waitFor({state:"detached"});await articleChildRow.waitFor();
+   await p.goto(base+"/review?project=review-fixture");await p.locator(`#notification-article-${ac.id}`).waitFor();assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await c.close();
    console.log(width,scheme,"resolved commentary and article branch collapse, active notifications suppressed, explicit history deep link and reopen PASS");
   }
- }else if(filterFixture||filterGateOffFixture){
-  await q("update public.project_members set access_level='reply_only' where project_id=$1 and user_id=$2",[project.id,viewer]);
-  const labels=await actor(owner,()=>q("select * from public.review_mention_candidates($1)",[project.id]));
-  const viewerLabel=labels.find(x=>x.user_id===viewer).label,recipientLabel=labels.find(x=>x.user_id===recipient).label;
-  const ids=[];
-  for(let i=0;i<24;i++){
-    const author=i<12?viewer:recipient;
-    const row=await actor(author,()=>first("insert into public.project_commentary_discussions(commentary_id,author_id,body) values($1,$2,$3) returning id",[commentary.id,author,"Filter fixture "+i]));
-    ids.push(row.id);await q("update public.project_commentary_discussions set created_at=$1 where id=$2",[i<12?"2026-12-20T10:00:00Z":"2026-12-20T11:00:00Z",row.id]);
-  }
-  await actor(owner,()=>q("update public.project_commentary_discussions set resolved_at=now() where id=any($1::bigint[])",[[ids[0],ids[1],ids[12]]]));
-  const root=await actor(owner,()=>first("insert into public.project_commentary_discussions(commentary_id,author_id,body) values($1,$2,'Direct filter target') returning id",[commentary.id,owner]));
-  const direct=await actor(recipient,()=>first("insert into public.project_commentary_discussions(commentary_id,author_id,body,reply_to_id) values($1,$2,'New direct commentary',$3) returning id",[commentary.id,recipient,root.id]));
-  const article=await first("insert into public.chapter_intro_articles(project_id,scope,chapter_id,title,body) values($1,'chapter',$2,'Filter article','Fixture text') returning id",[project.id,chapter.id]);
-  const articleRoot=await actor(owner,()=>first("insert into public.chapter_intro_notes(article_id,body) values($1,'Article root') returning id",[article.id]));
-  const articleReply=await actor(viewer,()=>first("insert into public.chapter_intro_notes(article_id,parent_id,body) values($1,$2,'Direct article') returning id",[article.id,articleRoot.id]));
-  for(const [width,scheme] of (process.env.DRASHX_FILTER_WIDTH?[[Number(process.env.DRASHX_FILTER_WIDTH),"dark"]]:filterGateOffFixture?[[390,"light"]]:[[320,"dark"],[390,"light"],[768,"dark"],[1280,"dark"]])){
-   const c=await make(owner,width),p=await c.newPage();p.setDefaultTimeout(18000);await p.emulateMedia({colorScheme:scheme});
-   await p.goto(base+"/review?project=review-fixture"+(filterGateOffFixture?"&status=all&user="+viewer:""));
-   const list=p.getByRole("list",{name:"Review items",exact:true});await list.waitFor();
-   if(filterGateOffFixture){
-    await p.waitForURL(url=>!url.searchParams.has("status")&&!url.searchParams.has("user"));
-    assert.equal(await p.getByRole("combobox",{name:"Review collaborator"}).count(),0);assert.equal(await p.getByRole("switch",{name:"Show resolved",exact:true}).count(),0);
-    assert.equal(await list.getByRole("listitem").count(),10);assert.equal(await list.getByText(/Filter fixture [0-9]$/).count(),0);
-    await c.close();console.log("Filter gate off: legacy unfiltered first page and no dormant controls PASS");continue;
-   }
-   const picker=p.getByRole("combobox",{name:"Review collaborator"});await picker.waitFor();assert.equal(await p.getByRole("combobox",{name:"Review project"}).count(),0);
-   const scope=p.getByRole("navigation",{name:"Review filters"});await scope.getByRole("link",{name:/My commentary/}).waitFor();assert.equal(await p.getByRole("navigation",{name:"Notification status"}).count(),0);
-   const switcher=p.getByRole("switch",{name:"Show resolved",exact:true});const a=await switcher.boundingBox(),b=await picker.boundingBox();assert(a&&b&&a.height>=44&&b.height>=44&&Math.abs(a.y+a.height/2-b.y-b.height/2)<3);assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-   if(reviewFeedbackFixture){
-    const group=p.getByRole("group",{name:"Notification filters",exact:true});const notice=p.getByRole("status").filter({hasText:"Updating filters"});
-    reviewFeedbackDelay=850;await switcher.focus();await switcher.press("Space");
-    await p.waitForFunction(()=>document.querySelector('[role="switch"][aria-checked="true"]')!==null,{},{timeout:1500});
-    await group.waitFor();assert.equal(await group.getAttribute("aria-busy"),"true");assert.equal(await group.locator(".route-pending-indicator").count(),0);assert.equal(await switcher.isDisabled(),false);assert.equal(await picker.isDisabled(),false);
-    assert.equal(await switcher.evaluate(el=>document.activeElement===el),true);await notice.waitFor();await p.waitForTimeout(250);assert(await switcher.locator(".lucide-loader-circle").count());if(process.env.DRASHX_REVIEW_FEEDBACK_SCREENSHOT&&width===390)await p.screenshot({path:process.env.DRASHX_REVIEW_FEEDBACK_SCREENSHOT});
-    const yBefore=(await group.boundingBox()).y;await switcher.press("Space");await p.waitForFunction(()=>document.querySelector('[role="switch"][aria-checked="false"]')!==null,{},{timeout:1500});
-    await picker.click();await p.getByRole("option",{name:viewerLabel,exact:true}).click();
-    await p.waitForURL(url=>url.searchParams.get("user")===viewer&&url.searchParams.get("status")==="unresolved");await p.waitForFunction(()=>document.querySelector('[aria-label="Notification filters"][aria-busy="false"]')!==null);assert.equal(await switcher.getAttribute("aria-checked"),"false");assert.equal(await picker.getAttribute("data-value"),viewer);assert(Math.abs((await group.boundingBox()).y-yBefore)<2);assert.equal(await group.locator(".route-pending-indicator").count(),0);await list.getByText(new RegExp(viewerLabel)).first().waitFor();assert.equal(await list.getByText(new RegExp(recipientLabel)).count(),0);
-    reviewFeedbackDelay=0;reviewFeedbackFailure=true;await switcher.click();await p.getByRole("button",{name:"Try again",exact:true}).waitFor();await p.getByRole("button",{name:"Try again",exact:true}).click();await p.getByRole("switch",{name:"Show resolved",exact:true}).waitFor();assert.equal(await switcher.getAttribute("aria-checked"),"true");
-    await p.goto(base+"/review?project=review-fixture");await group.waitFor();await list.waitFor();console.log(width,scheme,"slow review instant switch, local delayed spinner, no stripe, rapid last intent, keyboard focus, retry PASS");
-   }
-   if(width===390&&process.env.DRASHX_REVIEW_FILTER_SCREENSHOT)await p.screenshot({path:process.env.DRASHX_REVIEW_FILTER_SCREENSHOT});
-   await picker.click();await p.getByRole("option",{name:viewerLabel,exact:true}).click();await p.waitForURL(url=>url.searchParams.get("user")===viewer);
-   await p.waitForFunction(()=>document.querySelectorAll('ul[aria-label="Review items"] > li').length===10);
-   assert.equal(await list.getByText(new RegExp(recipientLabel)).count(),0);await list.getByText(new RegExp(viewerLabel)).first().waitFor();
-   assert.equal(await p.getByRole("link",{name:"Next",exact:true}).count(),0);
-   const statuses=p.getByRole("switch",{name:"Show resolved",exact:true});assert.equal(await statuses.getAttribute("aria-checked"),"false");if(width<768)await statuses.tap();else await statuses.press("Space");await p.waitForURL(url=>url.searchParams.get("status")==="all");
-   await p.getByRole("link",{name:"Next",exact:true}).click();await p.waitForURL(url=>url.searchParams.has("beforeKind"));
-   await p.waitForFunction(()=>document.querySelectorAll('ul[aria-label="Review items"] > li').length===2);
-   assert.equal(await list.getByText("Resolved",{exact:true}).count(),2);
-   const queryCursor=new URL(p.url()).search;const item=list.locator(`#review-reply-${ids[0]}`);
-   if(process.env.DRASHX_REVIEW_FOCUS_RACE==="1"){
-    await p.evaluate(id=>{
-      document.addEventListener("focusin",function simulate(event){
-        if(event.target?.getAttribute("data-commentary-reply")!==String(id))return;
-        document.removeEventListener("focusin",simulate);
-        setTimeout(()=>{if(document.activeElement?.getAttribute("data-commentary-reply")===String(id))document.activeElement.blur();document.documentElement.dataset.focusRace="lost";},250);
-      });
-    },ids[0]);
-   }
-   await item.getByRole("button").click();await p.waitForURL(url=>url.searchParams.get("reply")===String(ids[0]));
-   const pane=width<768?p.getByRole("dialog",{name:"Commentary"}):p.getByRole("complementary",{name:"Commentary panel"});
-   await pane.locator(`[data-commentary-reply="${ids[0]}"]`).waitFor();await p.waitForFunction(id=>document.activeElement?.getAttribute("data-commentary-reply")===String(id),ids[0]).catch(async err=>{console.log("Review focus diagnostic",await p.evaluate(id=>({active:document.activeElement?.outerHTML.slice(0,250),target:document.querySelector('[data-commentary-reply="'+id+'"]')?.outerHTML.slice(0,250),viewport:[innerWidth,innerHeight]}),ids[0]));throw err;});
-   if(process.env.DRASHX_REVIEW_FOCUS_RACE==="1"){
-    await p.waitForFunction(()=>document.documentElement.dataset.focusRace==="lost");
-    await p.waitForFunction(id=>document.activeElement?.getAttribute("data-commentary-reply")===String(id),ids[0]);
-    await p.keyboard.press("Tab");
-    await p.waitForTimeout(350);
-    assert.notEqual(await p.evaluate(()=>document.activeElement?.getAttribute("data-commentary-reply")),String(ids[0]),"Explicit Tab focus must not be reclaimed");
-    await p.evaluate(()=>delete document.documentElement.dataset.focusRace);
-   }
-   await pane.getByRole("link",{name:"Return to review queue",exact:true}).click();await p.waitForURL(url=>url.pathname==="/review"&&url.search===queryCursor&&url.hash===`#review-reply-${ids[0]}`);
-   await list.locator(`#review-reply-${ids[0]}`).waitFor();
-   await p.getByRole("navigation",{name:"Review filters",exact:true}).getByRole("link",{name:/Mentions & replies/}).click();await p.waitForURL(url=>url.searchParams.get("mode")==="activity"&&url.searchParams.get("user")===viewer&&!url.searchParams.has("beforeId"));
-   await list.locator(`#review-article-reply-${articleReply.id}`).waitFor();assert.equal(await list.getByRole("listitem").count(),1);
-   assert.equal(await statuses.getAttribute("aria-checked"),"true");await statuses.click();await p.waitForURL(url=>url.searchParams.get("status")==="unresolved");await p.getByText("No replies match these filters.",{exact:true}).waitFor();
-   await picker.click();await p.getByRole("option",{name:"All people",exact:true}).click();await p.waitForURL(url=>!url.searchParams.has("user"));
-   await list.locator(`#review-reply-${direct.id}`).waitFor();assert.equal(await list.getByRole("listitem").count(),1);
-   await picker.click();await p.getByRole("option",{name:recipientLabel,exact:true}).click();await p.waitForURL(url=>url.searchParams.get("user")===recipient);
-   const main=p.locator("[data-project-context]:visible").getByRole("button",{name:/Project menu, current:/});await main.click();
-   const projects=p.getByRole("dialog",{name:"Projects",exact:true});await projects.getByRole("link",{name:"Unshared fixture",exact:true}).click();
-   await p.waitForURL(url=>url.pathname==="/review"&&url.searchParams.get("project")==="unshared-fixture"&&!url.searchParams.has("user")&&!url.searchParams.has("status"));
-   await p.getByText("No mentions or direct replies yet.",{exact:true}).waitFor();
-   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-   await c.close();console.log(width,scheme,"author beyond first page, status all resolved, typed next and exact return, activity scope and filter clearing PASS");
+ }else if(notificationsFixture){
+  await q("insert into public.project_members(project_id,user_id,role,access_level) values($1,$2,'viewer','reply_only')",[otherProject.id,recipient]);
+  await q("update public.profiles set collaboration_name='Ezra Halevi' where id=$1",[recipient]);await q("update private.custom_avatar_controls set enabled=true");
+  await actor(recipient,()=>q("insert into public.public_profile_drafts(user_id,avatar_look) values($1,$2::jsonb) on conflict(user_id) do update set avatar_look=excluded.avatar_look",[recipient,JSON.stringify({"face":"broad","skin":"warm","marks":"none","age":"0","blush":"3","noseSize":"3","hair":"tousled","hairColor":"brown","beard":"none","mustache":"none","sidelocks":"none","brows":"natural","browHeight":"3","eyes":"open","eyeSize":"3","mouth":"gentle","mouthSize":"3","glasses":"none","hat":"none","hatColor":"ink","outfit":"sweater","outfitColor":"blue","necklace":"none","ears":"none","extra":"none","background":"gray"})]));
+  const otherNote=await first("select id from public.commentaries where project_id=$1",[otherProject.id]);
+  const article=await first("insert into public.chapter_intro_articles(project_id,scope,chapter_id,title,body) values($1,'chapter',$2,'Notification article with a long name that cannot fit on one line','Fixture text') returning id",[project.id,chapter.id]);
+  const articleRoot=await actor(owner,()=>first("insert into public.chapter_intro_notes(article_id,body) values($1,'Article target') returning id",[article.id]));
+  const reply=(id,body,parent=null,note=commentary.id)=>actor(id,()=>first("insert into public.project_commentary_discussions(commentary_id,author_id,body,reply_to_id) values($1,$2,$3,$4) returning id",[note,id,body,parent]));
+  const at=(table,id,minute)=>q("update "+table+" set created_at=$1 where id=$2",[new Date(Date.UTC(2026,11,20,12,minute)).toISOString(),id]);
+  const D="public.project_commentary_discussions";
+  for(let i=0;i<18;i++)await at(D,(await reply(recipient,"Older reply "+i)).id,0);
+  const open=await reply(recipient,"Open question about the first word"),done=await reply(recipient,"Settled question"),under=await reply(recipient,"Under a settled question",done.id),elsewhere=await reply(recipient,"Reply in the other project",null,otherNote.id);
+  const articleReply=await actor(recipient,()=>first("insert into public.chapter_intro_notes(article_id,parent_id,body) values($1,$2,'Reply on the article') returning id",[article.id,articleRoot.id]));
+  await actor(owner,()=>q("update public.project_commentary_discussions set resolved_at=now() where id=$1",[done.id]));
+  await at(D,open.id,10);await at(D,done.id,20);await at(D,under.id,21);await at("public.chapter_intro_notes",articleReply.id,30);await at(D,elsewhere.id,40);
+  await q("insert into private.project_publications(project_id,published,revision,title,about,consented_by,consented_at) values($1,true,1,'Public title','Public description',$2,now())",[project.id,owner]);
+  const publicId=(await first("select public_id from private.project_publications where project_id=$1",[project.id])).public_id;
+  assert.equal((await actor(owner,()=>first("select public.set_project_announcement($1,null,0,'publish','A new chapter is out','Public body') data",[project.id]))).data,true);
+  const post=await first("select id from private.project_announcements where project_id=$1",[project.id]);
+  assert.equal((await actor(recipient,()=>first("select public.set_project_announcement_comment($1,$2,$3,0,'create','Good news',true) data",[publicId,post.id,crypto.randomUUID()]))).data,true);
+  const total=22;
+  // The same staging check with project updates on and other projects in the list, as staging has.
+  if(process.env.DRASHX_STAGED_NOTIFICATIONS==="1")await stagedNotifications(make);
+  const widths=process.env.DRASHX_STAGED_NOTIFICATIONS==="1"?[]:process.env.DRASHX_FILTER_WIDTH?[Number(process.env.DRASHX_FILTER_WIDTH)]:[320,390,768,1280];
+  for(const width of widths)for(const scheme of ["light","dark"]){
+   await serial(async()=>{for(const t of ["public.review_reply_receipts","private.article_activity_receipts","private.project_community_event_reads"])await q("delete from "+t+" where user_id=$1",[owner]);});
+   const c=await make(owner,width),p=await c.newPage(),errors=[];p.setDefaultTimeout(18000);p.on("pageerror",e=>errors.push(e.message));await p.emulateMedia({colorScheme:scheme});
+   const list=p.getByRole("list",{name:"Notifications",exact:true}),scope=p.getByRole("navigation",{name:"Notification projects"}),sw=p.getByRole("switch",{name:"Needs attention",exact:true});
+   const keys=()=>list.getByRole("listitem").evaluateAll(els=>els.map(el=>el.id)),row=key=>p.locator("#notification-"+key);
+   const fits=async()=>assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+   const badge=async n=>{const nav=p.getByRole("navigation",{name:"Workspace navigation",exact:true}).filter({visible:true});await nav.locator("[data-review-badge]").filter({hasText:new RegExp("^"+n+"$")}).first().waitFor();};
+   await p.goto(base+"/review?project=review-fixture");await list.waitFor();
+   // Everything, newest first, with the count that the badge shows.
+   assert.equal(await scope.getByRole("link",{name:`All projects (${total})`,exact:true}).getAttribute("aria-current"),"page");await badge(total);await fits();
+   let shown=await keys();assert.equal(shown.length,20);assert(shown[0].startsWith("notification-comment-"),shown[0]);
+   const expected=["notification-commentary-"+elsewhere.id,"notification-article-"+articleReply.id,"notification-commentary-"+done.id,"notification-commentary-"+open.id];assert.deepEqual(shown.slice(1,1+expected.length),expected);
+   assert(!shown.includes("notification-commentary-"+under.id),"a reply under a resolved one is settled with it");
+   await row("commentary-"+done.id).getByText("Resolved").waitFor();await row("commentary-"+elsewhere.id).getByText("Unshared fixture",{exact:true}).waitFor();
+   assert.equal(await p.locator("main").getByRole("combobox").count(),0);assert.equal(await p.getByText("Project updates",{exact:true}).count(),0);
+   for(const target of [sw.locator("xpath=ancestor::label"),scope.getByRole("link").first(),row("commentary-"+open.id).getByRole("button")]){const box=await target.boundingBox();assert(box&&box.height>=(width<1024?44:32),JSON.stringify(box));}
+   if(process.env.DRASHX_NOTIFICATIONS_SHOTS)await p.screenshot({path:process.env.DRASHX_NOTIFICATIONS_SHOTS+"/notifications-"+width+"-"+scheme+".png"});
+   // Who, what kind, which project and how long ago.
+   const other=row("commentary-"+elsewhere.id);await other.getByText("Ezra Halevi replied",{exact:true}).waitFor();await other.locator('img[data-avatar="custom"]').waitFor();assert.equal(await other.locator("[data-notification-type] svg").count(),1);
+   const [icon,face]=[await other.locator("[data-project-badge]").boundingBox(),await other.locator("img[data-avatar]").boundingBox()];assert(icon&&face&&icon.x+icon.width<=face.x,"the project icon is first");
+   assert.match(await row("commentary-"+open.id).locator("time").innerText(),/^(\d+ (min|hr|day|weeks?) ago|last \w+day|\w+ \d+, \d{4})$/);assert.equal(await list.locator("time").first().innerText(),"just now");
+   const named=row("article-"+articleReply.id).getByText("Article: Notification article with a long name that cannot fit on one line",{exact:true});await named.waitFor();if(width<768)assert(await named.evaluate(el=>el.scrollWidth>el.clientWidth),"a long article name is shortened");
+   {const project=row("article-"+articleReply.id).getByText("Review fixture",{exact:true});assert(await project.evaluate(el=>el.scrollWidth<=el.clientWidth+1),"the project name stays whole");}
+   // Older page, no repeats.
+   await p.getByRole("link",{name:"Older",exact:true}).click();await p.getByRole("link",{name:"Newest",exact:true}).waitFor();const rest=await keys();assert.equal(rest.length,total-19);assert.equal(new Set([...shown,...rest]).size,total+1);assert.equal(await p.getByRole("link",{name:"Older",exact:true}).count(),0);
+   await p.getByRole("link",{name:"Newest",exact:true}).click();await p.getByRole("link",{name:"Older",exact:true}).waitFor();
+   // Filters: each choice shows at once, survives a reload, and clears.
+   const filterButton=p.getByRole("button",{name:/^Filter notifications/}),sheet=p.getByRole("dialog",{name:"Filter",exact:true}),pick=async(name,option)=>{await sheet.getByRole("combobox",{name,exact:true}).click();await p.getByRole("option",{name:option,exact:true}).click();};
+   const fb=await filterButton.boundingBox();assert(fb&&fb.height>=44&&fb.width>=44);await filterButton.click();await sheet.waitFor();
+   await pick("Project","Unshared fixture");await p.waitForURL(url=>url.searchParams.get("only")===String(otherProject.id));await p.waitForFunction(()=>document.querySelectorAll('ul[aria-label="Notifications"] > li').length===1);await sheet.getByRole("combobox",{name:"Project",exact:true}).filter({hasText:"Unshared fixture"}).waitFor();
+   if(process.env.DRASHX_NOTIFICATIONS_SHOTS)await p.screenshot({path:process.env.DRASHX_NOTIFICATIONS_SHOTS+"/filter-"+width+"-"+scheme+".png"});
+   await pick("Person","Ezra Halevi");await p.waitForURL(url=>url.searchParams.has("person"));await pick("Project","All projects");await p.waitForURL(url=>!url.searchParams.has("only"));
+   await pick("Person","Everyone");await pick("Type","Comments");await p.waitForURL(url=>url.searchParams.get("type")==="comment"&&!url.searchParams.has("person"));await p.waitForFunction(()=>{const rows=document.querySelectorAll('ul[aria-label="Notifications"] > li');return rows.length===1&&rows[0].dataset.notification==="comment";});
+   await pick("Type","Mentions");await p.getByText("Nothing matches these filters.",{exact:true}).waitFor();
+   await sheet.getByRole("button",{name:"Clear filters",exact:true}).click();await p.waitForURL(url=>!url.searchParams.has("type"));await sheet.getByRole("switch",{name:"Unread only",exact:true}).click();await p.waitForURL(url=>url.searchParams.get("unread")==="1");await row("commentary-"+done.id).waitFor({state:"detached"});
+   await p.keyboard.press("Escape");await sheet.waitFor({state:"detached"});await p.getByRole("button",{name:"Filter notifications, 1 on",exact:true}).waitFor();await p.reload();await list.waitFor();assert.equal(await row("commentary-"+done.id).count(),0);await fits();
+   await filterButton.click();await sheet.getByRole("button",{name:"Clear filters",exact:true}).click();await p.waitForURL(url=>!url.searchParams.has("unread"));await sheet.getByRole("button",{name:"Close",exact:true}).click();await row("commentary-"+done.id).waitFor();
+   // This project.
+   await scope.getByRole("link",{name:"This project",exact:true}).focus();await p.keyboard.press("Enter");await p.waitForURL(url=>url.searchParams.get("scope")==="project");await scope.getByRole("link",{name:`This project (${total-1})`,exact:true}).waitFor();
+   assert.equal(await list.locator("[data-project-badge]").count(),0,"one project needs no icon");if(process.env.DRASHX_NOTIFICATIONS_SHOTS)await p.screenshot({path:process.env.DRASHX_NOTIFICATIONS_SHOTS+"/project-"+width+"-"+scheme+".png"});
+   assert.equal(await row("commentary-"+elsewhere.id).count(),0);await row("commentary-"+done.id).waitFor();
+   // Needs attention: unresolved replies only, turned with the keyboard, at once.
+   notificationsDelay=700;await sw.focus();await p.keyboard.press("Space");await p.waitForFunction(()=>document.querySelector('[role="switch"]')?.checked===true,{},{timeout:600});
+   await p.waitForURL(url=>url.searchParams.get("attention")==="1"&&url.searchParams.get("scope")==="project");notificationsDelay=0;await row("commentary-"+done.id).waitFor({state:"detached"});
+   assert.equal(await sw.evaluate(el=>document.activeElement===el),true);assert.equal(await sw.isChecked(),true);assert.equal(await list.locator('[data-notification="comment"],[data-notification="update"]').count(),0);assert.equal((await keys())[0],"notification-article-"+articleReply.id);await fits();
+   // A reply opens at the exact place, is marked read, and comes back to the same view.
+   await row("commentary-"+open.id).getByRole("button").click();await p.waitForURL(url=>url.pathname==="/projects/review-fixture/commentary/genesis/1"&&url.searchParams.get("reply")===String(open.id));
+   const pane=width<768?p.getByRole("dialog",{name:"Commentary"}):p.getByRole("complementary",{name:"Commentary panel"});await p.waitForFunction(id=>document.activeElement?.getAttribute("data-commentary-reply")===String(id),open.id);
+   // A resolved reply, and anything under it, takes no new replies.
+   const canReplyTo=id=>pane.locator('[data-commentary-reply="'+id+'"]').first().locator('button[aria-label^="Reply to"]').count();
+   assert.equal(await canReplyTo(open.id),1);assert.equal(await canReplyTo(done.id),0);assert.equal(await canReplyTo(under.id),0);assert.equal(await pane.locator('[data-commentary-reply="'+under.id+'"] button[aria-label="Resolved, mark as unresolved"]').count(),0,"one pill, on the reply that was resolved");
+   await pane.getByRole("link",{name:"Return to review queue"}).click();await p.waitForURL(url=>url.pathname==="/review"&&url.searchParams.get("scope")==="project"&&url.searchParams.get("attention")==="1"&&url.hash==="#notification-commentary-"+open.id);
+   await row("commentary-"+open.id).waitFor();assert.equal(await row("commentary-"+open.id).getByLabel("Unread").count(),0);
+   await row("article-"+articleReply.id).getByRole("button").click();await p.waitForURL(url=>url.searchParams.get("note")===String(articleReply.id));await p.waitForFunction(id=>document.activeElement?.getAttribute("data-article-note")===String(id),articleReply.id);
+   await p.getByRole("link",{name:"Return to review queue",exact:true}).click();await p.waitForURL(url=>url.hash==="#notification-article-"+articleReply.id);
+   // A reply from another project, opened from All projects, still returns to All projects.
+   await sw.click();await p.waitForURL(url=>!url.searchParams.has("attention"));await scope.getByRole("link",{name:"All projects",exact:true}).click();await row("commentary-"+elsewhere.id).getByRole("button").click();await p.waitForURL(url=>url.pathname.startsWith("/projects/unshared-fixture/"));
+   await pane.getByRole("link",{name:"Return to review queue"}).click();await p.waitForURL(url=>url.pathname==="/review"&&!url.searchParams.has("scope"));await badge(total-1);
+   // Reading the project update clears it from the count.
+   await list.getByRole("button",{name:/New comment/}).click();await p.waitForURL(url=>url.searchParams.get("discussion")===post.id);await p.goto(base+"/review/project-updates");await p.waitForURL(url=>url.pathname==="/review");await badge(total-2);
+   // Failure is never an empty list, and can be retried.
+   notificationsFailure=true;await p.goto(base+"/review?project=review-fixture");await p.getByText("Notifications could not be loaded.").waitFor();assert.equal(await p.getByText("No notifications yet.").count(),0);await p.getByRole("button",{name:"Try again",exact:true}).click();await list.waitFor();
+   // A row that no longer exists says so.
+   const gone=await serial(()=>reply(recipient,"Deleted before it is opened"));await p.goto(base+"/review?project=review-fixture");await row("commentary-"+gone.id).waitFor();await serial(()=>q("delete from public.project_commentary_discussions where id=$1",[gone.id]));
+   await row("commentary-"+gone.id).getByRole("button").click();await p.waitForURL(url=>url.searchParams.get("notice")==="unavailable");await p.getByText("That notification is no longer available.").waitFor();assert.equal(await row("commentary-"+gone.id).count(),0);
+   assert.deepEqual(errors,[]);await c.close();console.log(width,scheme,notificationsFlat?"branches off:":"","one list, projects, needs attention, filters, exact place and return, updates, paging, retry PASS");
   }
  }else if(followFixture||followGateOffFixture){
   await q("insert into private.profile_publication_policies(version,reviewed_published_at,reviewed_title,reviewed_body_sha256) select version,published_at,title,encode(sha256(convert_to(body,'UTF8')),'hex') from public.legal_documents where slug='privacy' and version=$1 on conflict do nothing",[privacy.version]);
@@ -2370,11 +2404,11 @@ try{
       author.p.once("dialog",dialog=>dialog.accept());await block.click();await author.p.getByRole("button",{name:"Unblock",exact:true}).waitFor();
       assert.equal((await serial(()=>q("select * from private.user_blocks"))).length,1);
       await collaborator.p.reload();await collaborator.p.getByRole("button",{name:"Block",exact:true}).waitFor(); // incoming block not exposed
-      await author.p.goto(base+"/review?project=review-fixture&mode=activity");await author.p.getByText("No mentions or direct replies yet.",{exact:true}).waitFor();
+      await author.p.goto(base+"/review?project=review-fixture");await author.p.getByText("No notifications yet.",{exact:true}).waitFor();
       await collaborator.p.goto(base+editorHref);await collaborator.p.getByRole("button",{name:/Open commentary for .*1:1/}).first().click();
       const pane=width<768?collaborator.p.getByRole("dialog",{name:"Commentary"}):collaborator.p.getByRole("complementary",{name:"Commentary panel"});
       await pane.getByRole("heading",{name:"Fixture commentary",exact:true}).waitFor();
-      const thread=pane.locator("details[data-commentary-thread]").first();await thread.locator("summary").click();
+      const thread=pane.locator("[data-commentary-thread]").first();await thread.locator('button[aria-controls$="-open"]').click();
       await thread.getByText("Owner discussion root",{exact:true}).waitFor();
       await thread.getByText("Earlier reply",{exact:true}).waitFor();
       assert.equal(await thread.locator(`[data-commentary-reply="${root.id}"]`).getByRole("button",{name:/^Reply to /}).count(),0);
@@ -2430,62 +2464,15 @@ try{
    if(!saved)console.log("article mention save diagnostic",await pane.innerText());assert(saved);assert.deepEqual(saved.mention_targets.map(x=>x.user_id).sort(),[recipient,viewer].sort());
    await pane.locator(`[data-article-note="${saved.id}"]`).waitFor();assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
    for(const id of [recipient,viewer]){
-    const context=await make(id,width),review=await context.newPage();review.setDefaultTimeout(18000);await review.goto(base+"/review?project=review-fixture&mode=activity");
-    const item=review.locator(`#review-article-reply-${saved.id}`);await item.waitFor();assert.equal(await item.count(),1);
-    await item.getByText(id===viewer?"Article · Mention":"Article · Reply to you",{exact:true}).waitFor();assert.equal(await item.getByLabel("Unread").count(),1);
+    const context=await make(id,width),review=await context.newPage();review.setDefaultTimeout(18000);await review.goto(base+"/review?project=review-fixture");
+    const item=review.locator(`#notification-article-${saved.id}`);await item.waitFor();assert.equal(await item.count(),1);
+    await item.getByText(id===viewer?/mentioned you$/:/replied to you$/).waitFor();assert.equal(await item.getByLabel("Unread").count(),1);
     await item.getByRole("button").click();await review.waitForURL(url=>url.searchParams.get("note")===String(saved.id)&&url.pathname.endsWith("/introductions/"+article.id));
     await review.waitForFunction(n=>document.activeElement?.getAttribute("data-article-note")===String(n),saved.id);
-    await review.getByRole("link",{name:"Return to review queue",exact:true}).click();await review.waitForURL(url=>url.hash===`#review-article-reply-${saved.id}`);await item.waitFor();assert.equal(await item.getByLabel("Unread").count(),0);
+    await review.getByRole("link",{name:"Return to review queue",exact:true}).click();await review.waitForURL(url=>url.hash===`#notification-article-${saved.id}`);await item.waitFor();assert.equal(await item.getByLabel("Unread").count(),0);
     await context.close();
    }
    await author.close();console.log(width,scheme,"article selected mentions, direct overlap, mention-only exact Review focus/read, cancel draft, and keyboard/touch PASS");
-  }
- }else if(activityFixture){
-  await q("insert into public.project_members(project_id,user_id,role,access_level) values($1,$2,'viewer','read_only')",[otherProject.id,recipient]);
-  const article=await first("insert into public.chapter_intro_articles(project_id,scope,chapter_id,title,body) values($1,'chapter',$2,'Notification article','Fixture text') returning id",[project.id,chapter.id]);
-  const root=await actor(recipient,()=>first("insert into public.project_commentary_discussions(commentary_id,author_id,body) values($1,$2,'Commentary target') returning id",[commentary.id,recipient]));
-  const articleRoot=await actor(recipient,()=>first("insert into public.chapter_intro_notes(article_id,body) values($1,'Article target') returning id",[article.id]));
-  const label=(await actor(owner,()=>first("select label from public.review_mention_candidates($1) where user_id=$2",[project.id,recipient]))).label;
-  for(let i=0;i<7;i++)await actor(owner,()=>q("insert into public.project_commentary_discussions(commentary_id,author_id,body,reply_to_id,mention_targets) values($1,$2,$3,$4,$5::jsonb)",[commentary.id,owner,i===0?label+" Direct commentary "+i:"Direct commentary "+i,root.id,JSON.stringify(i===0?[{user_id:recipient,label}]:[])]));
-  for(let i=0;i<6;i++)await actor(owner,()=>q("insert into public.chapter_intro_notes(article_id,parent_id,body) values($1,$2,$3)",[article.id,articleRoot.id,"Direct article "+i]));
-  await q("update public.project_commentary_discussions set created_at='2026-12-20T12:00:00Z'");await q("update public.chapter_intro_notes set created_at='2026-12-20T12:00:00Z'");
-  for(const [width,scheme] of [[320,"dark"],[390,"light"],[1280,"dark"]]){
-   await q("delete from public.review_reply_receipts where user_id=$1",[recipient]);await q("delete from private.article_activity_receipts where user_id=$1",[recipient]);
-   const c=await make(recipient,width),p=await c.newPage();p.setDefaultTimeout(15000);await p.emulateMedia({colorScheme:scheme});
-   await p.goto(base+"/review?project=review-fixture");
-   await p.getByRole("link",{name:"Mentions & replies (13)",exact:true}).waitFor();
-   const nav=p.getByRole("navigation",{name:"Workspace navigation",exact:true}).filter({visible:true});
-   await nav.getByRole("link",{name:"Review, 13 items need review",exact:true}).waitFor();
-   await p.getByRole("link",{name:"Mentions & replies (13)",exact:true}).click();await p.waitForURL(url=>url.searchParams.get("mode")==="activity");
-   const list=p.getByRole("list",{name:"Review items",exact:true});await list.waitFor();assert.equal(await list.getByRole("listitem").count(),10);
-   const seen=new Set(await list.getByRole("listitem").evaluateAll(els=>els.map(el=>el.id)));assert.equal(seen.size,10);
-   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-   const next=p.getByRole("link",{name:"Next",exact:true});await next.click();await p.waitForURL(url=>url.searchParams.has("beforeKind"));
-   await p.waitForFunction(()=>document.querySelectorAll('ul[aria-label="Review items"] > li').length===3);
-   const cursor=new URL(p.url()).search;const secondRows=await list.getByRole("listitem").evaluateAll(els=>els.map(el=>el.id));
-   for(const id of secondRows){assert(!seen.has(id));seen.add(id);}assert.equal(seen.size,13);
-   const articleItem=list.locator('li[data-review-source="article"]').first();
-   const articleReplyId=Number((await articleItem.getAttribute("id")).replace("review-article-reply-",""));
-   await articleItem.getByRole("button").click();await p.waitForURL(url=>url.pathname.endsWith("/introductions/"+article.id)&&url.searchParams.get("note")===String(articleReplyId));
-   const articleNote=p.locator(`[data-article-note="${articleReplyId}"]`);await articleNote.waitFor();await p.waitForFunction(id=>document.activeElement?.getAttribute("data-article-note")===String(id),articleReplyId);
-   assert((await serial(()=>first("select read_at from private.article_activity_receipts where user_id=$1 and reply_id=$2",[recipient,articleReplyId])))?.read_at);
-   assert.equal((await serial(()=>q("select reply_id from public.review_reply_receipts where user_id=$1",[recipient]))).length,0,"article click must not mark colliding commentary ID");
-   await p.getByRole("link",{name:"Return to review queue",exact:true}).click();await p.waitForURL(url=>url.pathname==="/review"&&url.search===cursor&&url.hash===`#review-article-reply-${articleReplyId}`);
-   await list.locator(`#review-article-reply-${articleReplyId}`).waitFor();assert.equal(await list.locator(`#review-article-reply-${articleReplyId}`).getByLabel("Unread").count(),0);
-   await p.getByRole("link",{name:"First page",exact:true}).click();await p.waitForURL(url=>!url.searchParams.has("beforeId"));
-   const comment=list.locator('li[data-review-source="commentary"]').first();await comment.waitFor();
-   const commentId=Number((await comment.getAttribute("id")).replace("review-reply-",""));
-   await comment.getByRole("button").click();await p.waitForURL(url=>url.pathname==="/projects/review-fixture/commentary/genesis/1"&&url.searchParams.get("reply")===String(commentId));
-   const pane=width<768?p.getByRole("dialog",{name:"Commentary"}):p.getByRole("complementary",{name:"Commentary panel"});await pane.locator(`[data-commentary-reply="${commentId}"]`).waitFor();
-   await p.waitForFunction(id=>document.activeElement?.getAttribute("data-commentary-reply")===String(id),commentId);
-   assert((await serial(()=>first("select read_at from public.review_reply_receipts where user_id=$1 and reply_id=$2",[recipient,commentId])))?.read_at);
-   await pane.getByRole("link",{name:"Return to review queue"}).click();await p.waitForURL(url=>url.pathname==="/review"&&url.hash===`#review-reply-${commentId}`);
-   await nav.getByRole("link",{name:"Review, 11 items need review",exact:true}).waitFor();
-   const selector=p.locator("[data-project-context]:visible").getByRole("button",{name:/Project menu, current:/});await selector.click();const projects=p.getByRole("dialog",{name:"Projects",exact:true});await projects.waitFor();
-   const current=projects.getByRole("link",{name:/Review fixture, 11 items need review/});assert(await current.isVisible());
-   await projects.getByRole("link",{name:"Unshared fixture",exact:true}).click();await p.waitForURL(url=>url.pathname==="/review"&&url.searchParams.get("project")==="unshared-fixture"&&url.searchParams.get("mode")==="activity");
-   await p.getByText("No mentions or direct replies yet.",{exact:true}).waitFor();
-   await c.close();console.log(width,scheme,"combined activity dedup, typed cursor, exact article and commentary focus/read/return, 13→11 badges, project switch PASS");
   }
  }else if(articleThreadFixture){
   const labels=await serial(()=>actor(recipient,()=>rows("select * from public.review_mention_candidates($1)",[project.id])));
@@ -2549,7 +2536,7 @@ try{
     await p.goto(base+"/projects/review-fixture/commentary/genesis/1?v=1&commentary="+commentary.id);
     const pane=width<768?p.getByRole("dialog",{name:"Commentary"}):p.getByRole("complementary",{name:"Commentary panel"});
     await pane.waitFor();
-    const thread=pane.locator("details[data-commentary-thread]").first();await thread.waitFor();if(await thread.getAttribute("open")===null)await thread.locator("summary").click();
+    const thread=pane.locator("[data-commentary-thread]").first();await thread.waitFor();if(await thread.locator('button[aria-controls$="-open"]').getAttribute("aria-expanded")==="false")await thread.locator('button[aria-controls$="-open"]').click();
     return {c,p,pane,thread};
    };
    const author=await open(owner),collaborator=await open(recipient);
@@ -2596,33 +2583,9 @@ try{
   }
   oldThreadSchema=true;
   const c=await make(recipient,390),p=await c.newPage();await p.goto(base+"/projects/review-fixture/commentary/genesis/1?v=1&commentary="+commentary.id);
-  const thread=p.getByRole("dialog",{name:"Commentary"}).locator("details[data-commentary-thread]").first();await thread.waitFor();if(await thread.getAttribute("open")===null)await thread.locator("summary").click();
+  const thread=p.getByRole("dialog",{name:"Commentary"}).locator("[data-commentary-thread]").first();await thread.waitFor();if(await thread.locator('button[aria-controls$="-open"]').getAttribute("aria-expanded")==="false")await thread.locator('button[aria-controls$="-open"]').click();
   await thread.getByRole("textbox",{name:"Write a reply",exact:true}).waitFor();assert.equal(await thread.getByRole("button",{name:/^Reply to /}).count(),0);
   await c.close();console.log("Missing thread fields: legacy flat reply UI remains available PASS");
- }else if(paginationOnly){
-  for(const width of [320,390,1280]){
-    const c=await make(owner,width),p=await c.newPage();p.setDefaultTimeout(15000);
-    await p.goto(base+"/review?project=review-fixture");
-    const list=p.getByRole("list",{name:"Review items",exact:true});
-    const seen=new Set();
-    for(const size of [10,10,3]){
-      await list.waitFor();await p.waitForFunction(n=>document.querySelectorAll('ul[aria-label="Review items"] > li').length===n,size);
-      const rows=list.getByRole("listitem");assert.equal(await rows.count(),size);
-      for(const id of await rows.evaluateAll(elements=>elements.map(el=>el.id))){assert(!seen.has(id),"Cursor must not repeat a reply with identical timestamp");seen.add(id);}
-      assert(await rows.first().getByText("Genesis 1:1",{exact:false}).isVisible());
-      assert(await rows.first().locator(".line-clamp-2").isVisible());
-      assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-      const next=p.getByRole("link",{name:"Next",exact:true});
-      if(size===10){const nextHref=await next.getAttribute("href");assert(nextHref.includes("project=review-fixture")&&nextHref.includes("beforeId="));await next.click();await p.waitForURL(url=>url.searchParams.get("beforeId")===new URL(nextHref,base).searchParams.get("beforeId"));}
-      else assert.equal(await next.count(),0);
-    }
-    assert.equal(seen.size,23);
-    await p.getByRole("link",{name:"First page",exact:true}).click();await p.waitForURL(url=>!url.searchParams.has("beforeId"));
-    await p.waitForFunction(()=>document.querySelectorAll('ul[aria-label="Review items"] > li').length===10);
-    await p.getByRole("link",{name:/Mentions/}).click();await p.waitForURL(url=>url.searchParams.get("mode")==="mentions");assert.equal(new URL(p.url()).searchParams.get("project"),"review-fixture");
-    await p.getByText("No replies have mentioned you yet.",{exact:true}).waitFor();
-    await c.close();console.log(width,"10/10/3 keyset snippets, first page, no repeats, scope and mention tab PASS");
-  }
  }else if(process.env.DRASHX_REVIEW_BADGE_ONLY==="1"){
   for(const width of [390,1280]){
    const ctx=await make(owner,width),page=await ctx.newPage();page.setDefaultTimeout(10000);
@@ -2784,29 +2747,62 @@ try{
   const targetLabels=await serial(()=>actor(recipient,()=>rows("select * from public.review_mention_candidates($1)",[project.id])));const ownerLabel=targetLabels.find(x=>x.user_id===owner).label;const viewerLabel=targetLabels.find(x=>x.user_id===viewer).label;
   await cp.goto(base+"/projects/review-fixture/commentary/genesis/1?v=1");const verseButton=cp.getByRole("button",{name:/Open commentary for .*1:1/}).first();await verseButton.waitFor();await verseButton.click();
   const pane=width<768?cp.getByRole("dialog",{name:"Commentary"}):cp.getByRole("complementary",{name:"Commentary panel"});await pane.waitFor();
-  await pane.getByRole("heading",{name:"Fixture commentary",exact:true}).waitFor();const thread=pane.locator("details[data-commentary-thread]").first();await thread.locator("summary").click();
+  await pane.getByRole("heading",{name:"Fixture commentary",exact:true}).waitFor();const thread=pane.locator("[data-commentary-thread]").first();await thread.locator('button[aria-controls$="-open"]').click();
   if(gateDisabledFixture)assert.equal(await thread.getByRole("button",{name:/^Reply to /}).count(),0);
   const reply=thread.getByRole("textbox",{name:"Write a reply"});await reply.fill("@");const picker=thread.getByRole("listbox",{name:"Mention project member"});await picker.waitFor();await picker.getByRole("option",{name:ownerLabel,exact:true}).click();await reply.press("End");await reply.press("@");await picker.getByRole("option",{name:viewerLabel,exact:true}).click();await reply.press("End");await reply.type("Please review fixture "+width);await thread.getByRole("button",{name:"Send reply",exact:true}).click();
   let saved;for(let attempt=0;attempt<30&&!saved;attempt++){saved=await serial(()=>first("select id,mention_targets,body from public.project_commentary_discussions where body like $1 order by id desc limit 1",["%Please review fixture "+width+"%"]));if(!saved)await sleep(300);}if(!saved){console.log("SAVE DIAGNOSTIC",await cp.locator("body").innerText(),await q("select id,body,mention_targets from public.project_commentary_discussions"));}assert(saved,"actual reply saved");assert.deepEqual(saved.mention_targets.map(x=>x.user_id).sort(),[owner,viewer].sort());await thread.locator(`[data-commentary-reply="${saved.id}"]`).waitFor();
-  await ap.goto(base+"/review?project=review-fixture");await ap.getByRole("heading",{name:"Review",exact:true}).waitFor();await ap.getByRole("navigation",{name:"Footer",exact:true}).waitFor({state:"hidden"});const reviewNav=ap.getByRole("navigation",{name:"Workspace navigation"}).filter({visible:true});await reviewNav.getByRole("link",{name:/^Review/}).waitFor();assert(await ap.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));if(width<1280){const names=await reviewNav.locator("a,button").evaluateAll(els=>els.map(e=>e.textContent.trim().replace(/^Review\d+$/,"Review")));assert.equal(names.length,4);assert(await reviewNav.locator("a,button").evaluateAll(els=>els.every(e=>e.getBoundingClientRect().width>=44&&e.getBoundingClientRect().height>=44)));}const row=ap.getByRole("button",{name:new RegExp("Please review fixture "+width)});await row.waitFor();if(process.env.DRASHX_REVIEW_SHOTS)await ap.screenshot({path:process.env.DRASHX_REVIEW_SHOTS+`/review-${width}.png`});
-  assert.equal(await ap.getByRole("combobox",{name:"Review project"}).count(),0);
-  if(gateDisabledFixture)assert.equal(await ap.getByRole("link",{name:/Mentions & replies/}).count(),0);
+  await ap.goto(base+"/review?project=review-fixture");await ap.getByRole("heading",{name:"Notifications",exact:true}).waitFor();await ap.getByRole("navigation",{name:"Footer",exact:true}).waitFor({state:"hidden"});const reviewNav=ap.getByRole("navigation",{name:"Workspace navigation"}).filter({visible:true});await reviewNav.getByRole("link",{name:/^(Review|Notifications)/}).waitFor();assert(await ap.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));if(width<768){assert.equal(await reviewNav.locator("a,button").count(),5);assert(await reviewNav.locator("a,button").evaluateAll(els=>els.every(e=>e.getBoundingClientRect().width>=44&&e.getBoundingClientRect().height>=44)));}const row=ap.getByRole("button",{name:new RegExp("Please review fixture "+width)});await row.waitFor();if(process.env.DRASHX_REVIEW_SHOTS)await ap.screenshot({path:process.env.DRASHX_REVIEW_SHOTS+`/review-${width}.png`});
+  assert.equal(await ap.locator("main").getByRole("combobox").count(),0);
   const mainSelector=ap.locator("[data-project-context]:visible").getByRole("button",{name:/Project menu, current:/});
   const switchProject=async(title,slug)=>{await mainSelector.click();const dialog=ap.getByRole("dialog",{name:"Projects",exact:true});await dialog.waitFor();const link=dialog.getByRole("link").filter({hasText:title}).filter({hasNotText:"View details"});assert.equal(await link.count(),1);if(slug==="review-fixture"){const expected=await serial(()=>actor(owner,()=>first("select attention from public.personal_review_project_attention() where project_id=$1",[project.id])));const count=Number(expected?.attention??0);assert(count>0);assert.equal(await link.locator("[data-review-attention]").getAttribute("data-review-attention"),String(count));}await link.click();await ap.waitForURL(url=>url.pathname==="/review"&&url.searchParams.get("project")===slug);};
-  await switchProject("Unshared fixture","unshared-fixture");await ap.getByText("All caught up.",{exact:true}).waitFor();assert.equal(await row.count(),0);await ap.reload();await ap.getByText("All caught up.",{exact:true}).waitFor();
-  await switchProject("Review fixture","review-fixture");await row.waitFor();await ap.goto(base+"/review");await ap.waitForURL(url=>url.pathname==="/review"&&url.searchParams.get("project")==="review-fixture");await row.waitFor();await row.click();await ap.waitForURL(url=>url.searchParams.get("reply")===String(saved.id)&&url.pathname.endsWith("/genesis/1"));
+  await switchProject("Unshared fixture","unshared-fixture");await ap.getByText("No notifications yet.",{exact:true}).waitFor();assert.equal(await row.count(),0);await ap.reload();await ap.getByText("No notifications yet.",{exact:true}).waitFor();
+  await switchProject("Review fixture","review-fixture");await row.waitFor();await ap.goto(base+"/review");await row.waitFor();await row.click();await ap.waitForURL(url=>url.searchParams.get("reply")===String(saved.id)&&url.pathname.endsWith("/genesis/1"));
   const authorPane=width<768?ap.getByRole("dialog",{name:"Commentary"}):ap.getByRole("complementary",{name:"Commentary panel"});const target=authorPane.locator(`[data-commentary-reply="${saved.id}"]`);await target.waitFor();assert(await target.isVisible());
   await ap.waitForFunction(id=>document.activeElement?.getAttribute("data-commentary-reply")===String(id),saved.id);
-  if(width>=768)await target.hover();await target.getByRole("button",{name:"Resolve reply"}).click();await target.getByRole("button",{name:"Reopen reply"}).waitFor();await authorPane.getByRole("link",{name:"Return to review queue"}).click();await ap.waitForURL(url=>url.pathname==="/review");assert.equal(await ap.getByRole("button",{name:new RegExp("Please review fixture "+width)}).count(),0);await mainSelector.click();const afterResolve=ap.getByRole("dialog",{name:"Projects",exact:true});await afterResolve.waitFor();const expectedAfter=await serial(()=>actor(owner,()=>first("select attention from public.personal_review_project_attention() where project_id=$1",[project.id])));const countAfter=Number(expectedAfter?.attention??0);const badgeAfter=afterResolve.locator('[data-current-project="review-fixture"] [data-review-attention]').or(afterResolve.getByRole("link").filter({hasText:"Review fixture"}).locator("[data-review-attention]"));assert.equal(await badgeAfter.count(),countAfter?1:0);if(countAfter)assert.equal(await badgeAfter.getAttribute("data-review-attention"),String(countAfter));await afterResolve.getByRole("button",{name:"Close projects"}).click();
-  await ap.getByRole("link",{name:/Mentions/}).click();await ap.getByRole("button",{name:new RegExp("Please review fixture "+width)}).waitFor();
-  await tp.goto(base+"/review?mode=mentions&project=review-fixture");await tp.getByRole("button",{name:new RegExp("Please review fixture "+width)}).click();await tp.waitForURL(url=>url.searchParams.get("reply")===String(saved.id));const taggedPane=width<768?tp.getByRole("dialog",{name:"Commentary"}):tp.getByRole("complementary",{name:"Commentary panel"});const taggedReply=taggedPane.locator(`[data-commentary-reply="${saved.id}"]`);await taggedReply.waitFor();assert.equal(await taggedReply.getByRole("button",{name:/Resolve reply|Reopen reply/}).count(),0);if(width<768){const identity=taggedPane.locator("[data-studio-project-context]");await identity.locator('button[aria-haspopup="dialog"] [data-project-badge]:not([data-automatic-badge])').waitFor();assert.equal(await identity.locator("span").filter({hasText:"Review fixture"}).count()>0,true);}else await tp.locator('[data-project-context]:visible button[aria-haspopup="dialog"] [data-badge-fill="teal"]').waitFor();
+  if(width>=768)await target.hover();await target.getByRole("button",{name:"Resolve reply"}).click();await target.getByRole("button",{name:"Resolved, mark as unresolved"}).waitFor();await authorPane.getByRole("link",{name:"Return to review queue"}).click();await ap.waitForURL(url=>url.pathname==="/review");await ap.getByRole("button",{name:new RegExp("Please review fixture "+width)}).getByText("Resolved").waitFor();await mainSelector.click();const afterResolve=ap.getByRole("dialog",{name:"Projects",exact:true});await afterResolve.waitFor();const expectedAfter=await serial(()=>actor(owner,()=>first("select attention from public.personal_review_project_attention() where project_id=$1",[project.id])));const countAfter=Number(expectedAfter?.attention??0);const badgeAfter=afterResolve.locator('[data-current-project="review-fixture"] [data-review-attention]').or(afterResolve.getByRole("link").filter({hasText:"Review fixture"}).locator("[data-review-attention]"));assert.equal(await badgeAfter.count(),countAfter?1:0);if(countAfter)assert.equal(await badgeAfter.getAttribute("data-review-attention"),String(countAfter));await afterResolve.getByRole("button",{name:"Close projects"}).click();
+  await ap.keyboard.press("Escape");await ap.getByRole("switch",{name:"Needs attention",exact:true}).click();await ap.waitForURL(url=>url.searchParams.get("attention")==="1");await row.waitFor({state:"detached"});
+  await tp.goto(base+"/review?project=review-fixture");await tp.getByRole("button",{name:new RegExp("Please review fixture "+width)}).click();await tp.waitForURL(url=>url.searchParams.get("reply")===String(saved.id));const taggedPane=width<768?tp.getByRole("dialog",{name:"Commentary"}):tp.getByRole("complementary",{name:"Commentary panel"});const taggedReply=taggedPane.locator(`[data-commentary-reply="${saved.id}"]`);await taggedReply.waitFor();assert.equal(await taggedReply.getByRole("button",{name:/Resolve reply|mark as unresolved/}).count(),0);if(width<768){const identity=taggedPane.locator("[data-studio-project-context]");await identity.locator('button[aria-haspopup="dialog"] [data-project-badge]:not([data-automatic-badge])').waitFor();assert.equal(await identity.locator("span").filter({hasText:"Review fixture"}).count()>0,true);}else await tp.locator('[data-project-context]:visible button[aria-haspopup="dialog"] [data-badge-fill="teal"]').waitFor();
   const counts=await serial(()=>actor(viewer,()=>first("select * from public.personal_review_summary()")));assert.equal(Number(counts.unresolved),0);assert.equal(Number(counts.unread),0);
   const ownReply=thread.locator(`[data-commentary-reply="${saved.id}"]`);if(width>=768)await ownReply.hover();await ownReply.getByRole("button",{name:"Reply options",exact:true}).click();await cp.getByRole("button",{name:"Edit reply",exact:true}).click();const editor=ownReply.getByRole("textbox",{name:"Reply text"});await editor.fill(ownerLabel+" revised fixture "+width);await ownReply.getByRole("button",{name:"Save reply",exact:true}).click();await ownReply.getByText("revised fixture "+width,{exact:false}).first().waitFor();
-  let updated;for(let attempt=0;attempt<30;attempt++){updated=await serial(()=>first("select body,mention_targets from public.project_commentary_discussions where id=$1",[saved.id]));if(updated.body.includes("revised fixture"))break;await sleep(300);}assert(updated.body.includes("revised fixture"));assert.deepEqual(updated.mention_targets.map(x=>x.user_id),[owner]);await tp.goto(base+"/review?mode=mentions&project=review-fixture");await tp.getByText("No replies have mentioned you yet.",{exact:true}).waitFor();
+  let updated;for(let attempt=0;attempt<30;attempt++){updated=await serial(()=>first("select body,mention_targets from public.project_commentary_discussions where id=$1",[saved.id]));if(updated.body.includes("revised fixture"))break;await sleep(300);}assert(updated.body.includes("revised fixture"));assert.deepEqual(updated.mention_targets.map(x=>x.user_id),[owner]);await tp.goto(base+"/review?project=review-fixture");await tp.getByText("No notifications yet.",{exact:true}).waitFor();
   assert.deepEqual(errors,[]);await author.close();await collaborator.close();await tagged.close();console.log(width,"selected account mentions, personal queue, exact reply focus/return, resolution and tagged viewer permission PASS");
  }
- await serial(()=>db.query("delete from public.project_members where project_id=$1 and user_id=$2",[project.id,viewer]));const removed=await make(viewer,390);const rp=await removed.newPage();await rp.goto(base+"/review?mode=mentions");await rp.getByText("Create or select a project to review its replies.",{exact:true}).waitFor();assert.equal(await rp.getByText("Unshared fixture",{exact:false}).count(),0);await removed.close();
- oldSchema=true;const legacyContext=await make(owner,320);const lp=await legacyContext.newPage();await lp.goto(base+"/review?project=review-fixture");await lp.getByText("Review is temporarily unavailable. Try again shortly.",{exact:true}).waitFor();assert.equal(await lp.getByRole("navigation",{name:"Workspace navigation"}).getByRole("link",{name:/^Review/}).count(),0);await lp.goto(base+"/projects/review-fixture/commentary/genesis/1?v=1");await lp.getByRole("button",{name:/Open commentary for .*1:1/}).first().click();await lp.getByRole("dialog",{name:"Commentary"}).getByRole("heading",{name:"Fixture commentary",exact:true}).waitFor();await legacyContext.close();oldSchema=false;console.log("Legacy schema: existing commentary remains accessible and Review absent PASS");
+ await serial(()=>db.query("delete from public.project_members where project_id=$1 and user_id=$2",[project.id,viewer]));const removed=await make(viewer,390);const rp=await removed.newPage();await rp.goto(base+"/review");await rp.getByText("No notifications yet.",{exact:true}).waitFor();assert.equal(await rp.getByText("Unshared fixture",{exact:false}).count(),0);await removed.close();
+ oldSchema=true;const legacyContext=await make(owner,320);const lp=await legacyContext.newPage();await lp.goto(base+"/review?project=review-fixture");await lp.getByText("Notifications could not be loaded.").waitFor();assert.equal(await lp.getByRole("navigation",{name:"Workspace navigation"}).getByRole("link",{name:/^Review/}).count(),0);await lp.goto(base+"/projects/review-fixture/commentary/genesis/1?v=1");await lp.getByRole("button",{name:/Open commentary for .*1:1/}).first().click();await lp.getByRole("dialog",{name:"Commentary"}).getByRole("heading",{name:"Fixture commentary",exact:true}).waitFor();await legacyContext.close();oldSchema=false;console.log("Legacy schema: existing commentary remains accessible and Review absent PASS");
  const guest=await make(null,390);const gp=await guest.newPage();await gp.goto(base+"/review");await gp.waitForURL(/\/login\?next=/);await guest.close();console.log("Revoked member and signed-out queue access PASS");
  }
 }finally{await browser?.close();app.kill();api.close();await db.close();}
+// The staging check itself, against its own seed, as on the live site (branches off) and then with branches on.
+async function stagedNotifications(make){
+ const {verifyStagedNotifications}=await import("./staging-notifications-qa.mjs"),seed=(await readFile(new URL("./staging-notifications-fixture.sql",import.meta.url),"utf8")).replace(/select id into (writer|friend) from auth\.users where email='[^']+';/g,(_,who)=>who+":='"+(who==="writer"?owner:recipient)+"';");
+ for(const branches of [false,true]){await q("update private.reply_branch_controls set enabled=$1",[true]);await db.exec(seed);await q("update private.reply_branch_controls set enabled=$1",[branches]);
+  for(const width of [390,1280]){const c=await make(owner,width),p=await c.newPage();p.setDefaultTimeout(16000);let step="";try{await verifyStagedNotifications(p,base,width,part=>{step=part;});}catch(error){console.log("stopped at:",step);throw error;}
+   // A count the database cannot give is not replaced by the older, smaller one.
+   if(!branches){const badge=p.locator('nav a[aria-label*="need review"]:visible');await p.goto(base+"/review");await badge.first().waitFor();
+    failThreadCounts=true;await p.goto(base+"/review");await p.getByRole("list",{name:"Notifications",exact:true}).waitFor();await p.waitForLoadState("networkidle");assert.equal(await badge.count(),0,"a fallback count is shown");failThreadCounts=false;console.log(width+": no badge number when the exact count fails PASS");}
+   await c.close();}}
+}
+// What a saved reply loads again: nothing extra in the chapter the page opened on, one panel in a chapter added by
+// scrolling, and a message with Reload, never the earlier state in silence, when that panel cannot be read. (#700)
+async function replyRefresh(make){
+ await q("update private.reply_branch_controls set enabled=true",[]);
+ const next=await first("insert into public.chapters(book_id,number) values($1,2) returning id",[book.id]),two=await first("insert into public.verses(chapter_id,number,osis_id,original_text) values($1,1,'Gen.2.1','ויכלו') returning id",[next.id]);
+ await q("insert into public.verse_translations(verse_id,translation_id,body) select $1,translation_id,'And the heaven and the earth were finished' from public.verse_translations where verse_id=$2",[two.id,verse.id]);
+ const note=await first("insert into public.commentaries(project_id,verse_id,author_id,kind,body,sort_order) values($1,$2,$3,'note','Second chapter note',0) returning id",[project.id,two.id,owner]);
+ for(const width of [390,1280]){
+  const reply=(id,body)=>actor(recipient,()=>first("insert into public.project_commentary_discussions(commentary_id,author_id,body) values($1,$2,$3) returning id",[id,recipient,body]));
+  const near=await reply(commentary.id,"Near reply "+width),far=await reply(note.id,"Far reply "+width),lost=await reply(note.id,"Lost reply "+width);
+  const c=await make(owner,width),p=await c.newPage(),actions=[];p.setDefaultTimeout(20000);p.on("request",r=>{if(r.method()==="POST"&&r.headers()["next-action"])actions.push(r.headers()["next-action"]);});
+  const pane=width<768?p.getByRole("dialog",{name:"Commentary"}):p.getByRole("complementary",{name:"Commentary panel"}),row=id=>pane.locator(`[data-commentary-reply="${id}"]`);
+  const resolve=async id=>{await row(id).waitFor();if(width>=768)await row(id).hover();actions.length=0;await row(id).getByRole("button",{name:"Resolve reply",exact:true}).click();};
+  await p.goto(base+"/projects/review-fixture/commentary/genesis/1?v=1&commentary="+commentary.id+"&reply="+near.id);
+  await resolve(near.id);await row(near.id).waitFor({state:"hidden"});await p.waitForTimeout(600);assert.equal(actions.length,1,"a reply loaded its chapter twice");
+  if(width<768)await pane.getByRole("button",{name:"Back to reader",exact:true}).click();
+  const verseTwo=p.getByRole("button",{name:"Open commentary for Genesis 2:1",exact:true});for(let i=0;i<30&&!await verseTwo.count();i++){await p.mouse.move(200,400);await p.mouse.wheel(0,900);await p.waitForTimeout(250);}
+  await verseTwo.click();await pane.locator('button[aria-controls$="-open"]:visible').first().click();
+  await resolve(far.id);await row(far.id).waitFor({state:"hidden"});assert.equal(actions.length,2,"an added chapter was not refreshed");assert(await row(lost.id).isVisible());
+  hideVerses={chapter:next.id};await resolve(lost.id);await p.getByText("Saved. Reload this page to refresh the commentary.",{exact:true}).waitFor();assert(await row(lost.id).isVisible(),"the open panel was replaced by a failed read");hideVerses=null;
+  assert((await first("select resolved_at from public.project_commentary_discussions where id=$1",[lost.id])).resolved_at);
+  await c.close();console.log(width+": a reply loads once in the opened chapter, once more in an added one, and says so when that fails PASS");
+ }
+}

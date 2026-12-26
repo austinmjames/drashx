@@ -1,0 +1,99 @@
+import { discussionUuid } from "./project-announcement-discussion";
+
+/** One row of the notifications list (#700). Replies carry a place to go; updates carry an announcement. */
+export type NotificationItem = {
+  key: string; kind: "commentary" | "article" | "update" | "comment"; projectId: number; projectSlug: string | null; projectTitle: string; title: string; place: string | null;
+  authorId: string | null; snippet: string | null; createdAt: string; unread: boolean; resolved: boolean; mentioned: boolean; toMe: boolean;
+};
+/** `waiting` is the badge count and `people` and `projects` the choices, all for the whole scope. */
+export type NotificationPage = { items: NotificationItem[]; waiting: number; people: { id: string; projectId: number }[]; projects: { id: number; title: string }[] };
+export const notificationTypes = ["reply", "mention", "update", "comment"] as const;
+export type NotificationType = (typeof notificationTypes)[number];
+/** `project` is the project in use; the list covers every project unless `scope` narrows it. */
+export type NotificationQuery = { project?: string; scope: "all" | "project"; attention: boolean; unread?: boolean; type?: NotificationType; person?: string; /** One project out of all of them. */ only?: number; before?: string; beforeKey?: string };
+
+const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const count = (value: unknown): value is number => typeof value === "number" && Number.isSafeInteger(value) && value >= 0;
+const text = (value: unknown, max: number): value is string => typeof value === "string" && value.length <= max;
+const time = (value: unknown): value is string => text(value, 48) && /^\d{4}-\d\d-\d\dT/.test(value) && Number.isFinite(Date.parse(value));
+
+export function notificationKey(value: unknown): string | null {
+  const match = typeof value === "string" ? /^(commentary|article|update|comment):(.+)$/.exec(value) : null;
+  if (!match) return null;
+  return (match[1] === "commentary" || match[1] === "article" ? /^[1-9]\d{0,14}$/.test(match[2]) : discussionUuid(match[2])) ? match[0] : null;
+}
+/** Anchor of a row, so returning from a reply lands on it. */
+export const notificationAnchor = (key: string) => `notification-${key.replace(":", "-")}`;
+
+export function parseNotificationQuery(input: Record<string, unknown>): NotificationQuery {
+  const project = text(input.project, 160) && slug.test(input.project) ? input.project : undefined;
+  const beforeKey = notificationKey(input.beforeKey);
+  const scope = input.scope === "project" && project ? "project" : "all", type = notificationTypes.find(item => item === input.type);
+  return {
+    ...(project ? { project } : {}), scope, attention: input.attention === "1", ...(input.unread === "1" ? { unread: true } : {}), ...(type ? { type } : {}),
+    ...(discussionUuid(input.person) ? { person: input.person as string } : {}), ...(scope === "all" && typeof input.only === "string" && /^[1-9]\d{0,14}$/.test(input.only) ? { only: Number(input.only) } : {}),
+    ...(time(input.before) && beforeKey ? { before: input.before, beforeKey } : {}),
+  };
+}
+export function notificationsHref(query: NotificationQuery, { key, notice = false }: { key?: string; notice?: boolean } = {}): string {
+  const params = new URLSearchParams();
+  if (query.project) params.set("project", query.project);
+  if (query.scope === "project" && query.project) params.set("scope", "project");
+  if (query.attention) params.set("attention", "1");
+  if (query.unread) params.set("unread", "1");
+  if (query.type) params.set("type", query.type);
+  if (query.person) params.set("person", query.person);
+  if (query.only && query.scope === "all") params.set("only", String(query.only));
+  if (query.before && query.beforeKey) { params.set("before", query.before); params.set("beforeKey", query.beforeKey); }
+  if (notice) params.set("notice", "unavailable");
+  return "/review" + (params.size ? "?" + params : "") + (key ? "#" + notificationAnchor(key) : "");
+}
+/** The way back from a reply: only this list, at the row that was opened. */
+export function notificationReturn(raw: unknown, kind: "commentary" | "article", reply: number): string | undefined {
+  if (!text(raw, 500) || !raw.startsWith("/review")) return undefined;
+  try {
+    const url = new URL(raw, "https://drashx.com"), key = `${kind}:${reply}`;
+    if (url.origin !== "https://drashx.com" || url.pathname !== "/review" || url.hash !== "#" + notificationAnchor(key)) return undefined;
+    return notificationsHref(parseNotificationQuery(Object.fromEntries(url.searchParams)), { key });
+  } catch { return undefined; }
+}
+
+function decodeItem(raw: unknown): NotificationItem | null {
+  if (!raw || typeof raw !== "object") return null;
+  const r = raw as Record<string, unknown>, key = notificationKey(r.key), kind = r.kind;
+  if (!key || (kind !== "commentary" && kind !== "article" && kind !== "update" && kind !== "comment") || !key.startsWith(kind + ":")) return null;
+  if (!count(r.project_id) || !text(r.project_title, 400) || !text(r.item_title, 400) || !time(r.created_at)) return null;
+  if (typeof r.unread !== "boolean" || typeof r.resolved !== "boolean" || typeof r.mentioned !== "boolean" || typeof r.direct_reply !== "boolean") return null;
+  const reply = kind === "commentary" || kind === "article";
+  if (reply && !text(r.snippet, 400)) return null;
+  if (kind === "commentary" && (!text(r.book_title, 200) || !count(r.chapter_number) || !count(r.verse_number))) return null;
+  return {
+    key, kind, projectId: r.project_id, projectSlug: text(r.project_slug, 160) ? r.project_slug : null, projectTitle: r.project_title, title: r.item_title, createdAt: r.created_at,
+    place: kind === "commentary" ? `${r.book_title} ${r.chapter_number}:${r.verse_number}` : null,
+    authorId: typeof r.author_id === "string" ? r.author_id : null, snippet: reply ? r.snippet as string : null,
+    unread: r.unread, resolved: r.resolved, mentioned: r.mentioned, toMe: r.direct_reply,
+  };
+}
+/** Null when anything is unreadable, so a failure is never shown as an empty list. */
+export function decodeNotifications(raw: unknown): NotificationPage | null {
+  if (!raw || typeof raw !== "object") return null;
+  const r = raw as Record<string, unknown>;
+  if (!Array.isArray(r.items) || r.items.length > 51 || !count(r.waiting) || !Array.isArray(r.people) || !Array.isArray(r.projects)) return null;
+  const people = r.people.flatMap(person => discussionUuid(person?.id) && count(person.project_id) ? [{ id: person.id as string, projectId: person.project_id as number }] : []);
+  const projects = r.projects.flatMap(project => count(project?.id) && text(project.title, 400) ? [{ id: project.id as number, title: project.title }] : []);
+  const items = r.items.map(decodeItem);
+  return items.every(item => item !== null) && new Set(items.map(item => item.key)).size === items.length ? { items, waiting: r.waiting, people, projects } : null;
+}
+
+const minute = 60_000, hour = 60 * minute, day = 24 * hour;
+/** "32 min ago", "1 day ago", "last Thursday", "1 week ago", then the date. */
+export function timeAgo(iso: string, now: number, timeZone?: string): string {
+  const then = new Date(iso), age = now - then.getTime(), ago = (size: number, one: string, many = one) => { const n = Math.floor(age / size); return `${n} ${n === 1 ? one : many} ago`; };
+  if (age < minute) return "just now";
+  if (age < hour) return ago(minute, "min");
+  if (age < day) return ago(hour, "hr");
+  if (age < 2 * day) return "1 day ago";
+  if (age < 7 * day) return `last ${new Intl.DateTimeFormat("en", { weekday: "long", timeZone }).format(then)}`;
+  if (age < 28 * day) return ago(7 * day, "week", "weeks");
+  return new Intl.DateTimeFormat("en", { dateStyle: "medium", timeZone }).format(then);
+}

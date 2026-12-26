@@ -1,51 +1,42 @@
 "use client";
 
-import { ButtonProgress } from "@/app/components/button-progress";
-import { LoaderCircle, RotateCcw, UsersRound } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useEffect, useOptimistic, useState, useTransition } from "react";
+import { useOptimistic, useState, useTransition } from "react";
+import { actionButtonClass } from "@/app/components/action-button";
+import { ModalDialog } from "@/app/components/modal-dialog";
 import { SelectMenu } from "@/app/components/select-menu";
-import { SwitchTrack } from "@/app/components/switch";
-import { StatusNotice } from "@/app/components/status-notice";
-import { reviewFilterStatus,reviewHref,reviewWithoutCursor,type ReviewQuery } from "@/lib/personal-review";
+import { semanticIcons } from "@/app/components/semantic-icons";
+import { Switch } from "@/app/components/switch";
+import { notificationsHref, notificationTypes, type NotificationQuery, type NotificationType } from "@/lib/notifications";
 
-type FilterIntent={query:ReviewQuery;control:"status"|"person"|null};
-/** Immediate local selection feedback; only sustained requests show a small
- * in-control indicator. The URL and server response remain authoritative. */
-export function NotificationFilters({query,authors,branchResolution=false}:{query:ReviewQuery;authors:readonly {value:string;label:string}[];branchResolution?:boolean}){
- const router=useRouter(),[pending,start]=useTransition();
- const [intent,optimistic]=useOptimistic<FilterIntent,FilterIntent>({query,control:null},(_,next)=>next);
- const [delayed,setDelayed]=useState(false);
- useEffect(()=>{const timer=setTimeout(()=>setDelayed(pending),pending?180:0);return()=>clearTimeout(timer);},[pending]);
- const status=reviewFilterStatus(intent.query),base=reviewWithoutCursor(intent.query);
- const showStatus=!(branchResolution&&query.mode==="activity"),showResolved=status==="all";
- const options=[{value:"",label:"All people"},...authors];
- if(intent.query.user&&!authors.some(option=>option.value===intent.query.user))options.push({value:intent.query.user,label:"Unavailable collaborator"});
- const navigate=(next:ReviewQuery,control:FilterIntent["control"])=>{
-  const href=reviewHref(next);if(href===reviewHref(intent.query))return;
-  start(()=>{optimistic({query:next,control});router.push(href,{scroll:false});});
- };
- const statusBusy=pending&&intent.control==="status",personBusy=pending&&intent.control==="person";
- const spinner=(className:string)=><LoaderCircle aria-hidden="true" className={className+" motion-safe:animate-spin"}/>;
- return <>
- <div aria-label="Notification filters" role="group" aria-busy={pending} className="grid min-w-0 gap-1">
-  <div className={`grid min-w-0 items-center gap-2 ${showStatus?"grid-cols-2":"grid-cols-1"} sm:flex sm:gap-4`}>
-   {showStatus&&<button type="button" role="switch" aria-checked={showResolved} aria-busy={statusBusy||undefined}
-    className="flex min-h-11 min-w-0 items-center justify-between gap-2 rounded-lg px-1 text-start text-sm text-fg-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring sm:gap-3 sm:px-2"
-    onClick={()=>navigate({...base,status:showResolved?"unresolved":"all"},"status")}>
-    <span className="min-w-0 wrap-anywhere">Show resolved</span>
-    <SwitchTrack checked={showResolved} busy={statusBusy&&delayed&&spinner("size-3")}/>
-   </button>}
-   <div aria-busy={personBusy||undefined} className="min-w-0 max-w-full sm:w-52">
-    <SelectMenu quiet label="Review collaborator" options={options} value={intent.query.user??""} fullWidth icon={personBusy&&delayed?spinner("size-4 shrink-0"):<UsersRound aria-hidden="true" className="size-4 shrink-0"/>}
-     onChange={value=>navigate({...base,user:value||undefined},"person")}/>
-   </div>
-  </div>
- </div>
- <span role="status" aria-live="polite" className="sr-only">{pending ? "Updating filters…" : ""}</span>
- </>;
-}
-export function ReviewRetry(){
- const router=useRouter(),[pending,start]=useTransition();
- return <StatusNotice tone="error"><div className="flex flex-wrap items-center gap-2"><span>Review is temporarily unavailable.</span><button type="button" aria-busy={pending||undefined} disabled={pending} onClick={()=>start(()=>router.refresh())} className="inline-flex min-h-11 items-center gap-1.5 rounded-lg px-3 text-fg-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><ButtonProgress pending={pending}><RotateCcw aria-hidden="true" className={`size-4 ${pending?"motion-safe:animate-spin":""}`}/>Try again</ButtonProgress></button></div></StatusNotice>;
+type Choice = { value: string; label: string };
+const typeNames: Record<NotificationType, string> = { reply: "Replies", mention: "Mentions", update: "Project updates", comment: "Comments" };
+const any = "";
+
+/** Needs attention, and a filter sheet for everything else. Each choice shows at once and updates the list behind;
+ * the address and the server's answer stay the source of truth. */
+export function NotificationFilters({ query, people, projects }: { query: NotificationQuery; people: Choice[]; projects: Choice[] }) {
+  const router = useRouter(), [pending, start] = useTransition(), [shown, show] = useOptimistic(query), [open, setOpen] = useState(false);
+  const change = (next: Partial<NotificationQuery>) => start(() => { const wanted = { ...shown, ...next }; show(wanted); router.push(notificationsHref(wanted), { scroll: false }); });
+  const used = [shown.person, shown.only, shown.type, shown.unread].filter(Boolean).length, label = used ? `Filter notifications, ${used} on` : "Filter notifications";
+  const { filter: Filter } = semanticIcons;
+  const pick = (name: string, everything: string, value: string | undefined, options: Choice[], set: (value: string | undefined) => void) => <div className="grid gap-1"><span aria-hidden="true" className="text-sm font-medium">{name}</span>
+    <SelectMenu label={name} fullWidth oneLine value={options.some(option => option.value === value) ? value! : any} options={[{ value: any, label: everything }, ...options]} onChange={next => set(next || undefined)} /></div>;
+  return <div aria-busy={pending || undefined} className="flex items-center justify-between gap-3">
+    <Switch label="Needs attention" checked={shown.attention} onChange={attention => change({ attention })} />
+    <button type="button" aria-haspopup="dialog" aria-label={label} title="Filter notifications" onClick={() => setOpen(true)} className={actionButtonClass("quiet", true)}>
+      <Filter aria-hidden="true" className="size-5" />
+      {used > 0 && <span aria-hidden="true" className="absolute end-0 top-0 grid size-5 place-items-center rounded-full bg-inverted text-xs text-fg-inverted">{used}</span>}
+    </button>
+    <span role="status" className="sr-only">{pending ? "Updating notifications…" : ""}</span>
+    {open && <ModalDialog title="Filter" sheet closeLabel="Close" onClose={() => setOpen(false)}>
+      <div className="grid gap-3 pb-2">
+        {pick("Person", "Everyone", shown.person, people, person => change({ person }))}
+        {shown.scope === "all" && projects.length > 1 && pick("Project", "All projects", shown.only?.toString(), projects, only => change({ only: only ? Number(only) : undefined }))}
+        {pick("Type", "All types", shown.type, notificationTypes.map(value => ({ value, label: typeNames[value] })), type => change({ type: type as NotificationType | undefined }))}
+        <Switch label="Unread only" checked={!!shown.unread} onChange={unread => change({ unread })} />
+        {used > 0 && <button type="button" onClick={() => change({ person: undefined, only: undefined, type: undefined, unread: undefined })} className={`${actionButtonClass("quiet")} justify-self-start -ms-2`}>Clear filters</button>}
+      </div>
+    </ModalDialog>}
+  </div>;
 }
