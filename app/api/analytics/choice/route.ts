@@ -1,5 +1,5 @@
 import { analyticsSettings } from "@/lib/analytics-config";
-import { choiceCookie, encodeChoice, visitorCookie, visitorFrom, visitorLifetime } from "@/lib/analytics-choice";
+import { choiceCookie, decodeChoice, encodeChoice, visitorCookie, visitorFrom, visitorLifetime } from "@/lib/analytics-choice";
 import { analyticsNoticeVersion, analyticsPreferenceLifetime, readAnalyticsPreference } from "@/lib/analytics-privacy";
 import { isJsonRequest, readSmallJson } from "@/lib/request-json";
 import { currentUser } from "@/lib/supabase/server";
@@ -23,8 +23,11 @@ export async function POST(request: Request) {
   const answer = readAnalyticsPreference(JSON.stringify(input));
   if (!answer) return reply(400);
   const jar = await cookies(), keep = { path: "/", sameSite: "lax", secure: true } as const;
+  // A slow request must not bring back an answer the visitor has since changed.
+  const newer = decodeChoice(jar.get(choiceCookie)?.value);
+  if (newer && newer.chosenAt > answer.chosenAt) return reply(409);
   jar.set(choiceCookie, encodeChoice(answer), { ...keep, maxAge: analyticsPreferenceLifetime[answer.choice] / 1_000 });
-  if (answer.choice === "allow" && request.headers.get("sec-gpc")?.trim() !== "1") {
+  if (answer.choice !== "decline" && request.headers.get("sec-gpc")?.trim() !== "1") {
     const [a, b] = crypto.getRandomValues(new Uint32Array(2));
     // An existing number is kept, so a returning visitor stays the same visitor.
     jar.set(visitorCookie, visitorFrom(jar.get(visitorCookie)?.value) ?? `${a || 1}.${b || 1}`, { ...keep, maxAge: visitorLifetime });

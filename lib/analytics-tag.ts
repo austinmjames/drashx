@@ -7,34 +7,34 @@ export type AnalyticsPage = { title: string; path: string };
 // Each entry is a kind of page. The real address, book, project, person and search words are never sent.
 const pages: readonly (readonly [RegExp, string, string])[] = [
   [/^\/$/, "Home", "/"],
-  [/^\/read\//, "Public Reader", "/read"],
+  [/^\/read(\/|$)/, "Public Reader", "/read"],
   [/^\/browse(\/|$)/, "Browse", "/browse"],
-  [/^\/(search|library)(\/|$)/, "Search", "/search"],
-  [/^\/share(\/|$)/, "Shared verse", "/share"],
+  [/^\/search(\/|$)/, "Search", "/search"],
+  [/^\/library$/, "Library", "/library"],
+  [/^\/for\/(authors|readers|translators)$/, "About", "/about"],
   [/^\/people\//, "Public profile", "/people"],
   [/^\/published-(projects|works)\//, "Published work", "/published"],
   [/^\/help(\/|$)/, "User Guide", "/help"],
   [/^\/changelog(\/|$)/, "Changelog", "/changelog"],
-  [/^\/pricing(\/|$)/, "Pricing", "/pricing"],
-  [/^\/legal(\/|$)/, "Legal", "/legal"],
-  [/^\/login(\/|$)/, "Log in", "/login"],
-  [/^\/register\/check-email(\/|$)/, "Check email", "/register/check-email"],
-  [/^\/register(\/|$)/, "Register", "/register"],
-  [/^\/projects\/new(\/|$)/, "New project", "/projects/new"],
-  [/^\/projects\/[^/]+\/commentary(\/|$)/, "Editor", "/projects/editor"],
-  [/^\/projects\/[^/]+\/export(\/|$)/, "Export", "/projects/export"],
-  [/^\/projects\/[^/]+/, "Project", "/projects/project"],
-  [/^\/projects(\/|$)/, "Projects", "/projects"],
+  [/^\/pricing$/, "Pricing", "/pricing"],
+  [/^\/legal\/(?!accept)/, "Legal", "/legal"],
+  [/^\/login$/, "Log in", "/login"],
+  [/^\/register$/, "Register", "/register"],
+  [/^\/projects$/, "Projects", "/projects"],
+  [/^\/projects\/new$/, "New project", "/projects/new"],
+  [/^\/projects\/(?!new$|import$)[^/]+$/, "Project", "/projects/project"],
+  [/^\/projects\/[^/]+\/(commentary|english|sections)\//, "Editor", "/projects/editor"],
+  [/^\/projects\/[^/]+\/export$/, "Export", "/projects/export"],
+  [/^\/projects\/[^/]+\/articles$/, "Articles", "/projects/articles"],
+  [/^\/projects\/[^/]+\/(maps|timelines|find-replace|tools)(\/|$)/, "Project tools", "/projects/tools"],
   [/^\/research(\/|$)/, "Research", "/research"],
   [/^\/review(\/|$)/, "Notifications", "/review"],
-  [/^\/(profile|settings)(\/|$)/, "Account", "/account"],
 ];
 
-/** Null where the address itself can grant access, or is for administrators: nothing is loaded or counted there. */
+/** Null for every page not listed above, such as invitations, sign-in links, recovery, messages, settings and admin: nothing is loaded or counted there. */
 export function analyticsPage(pathname: string): AnalyticsPage | null {
-  if (/^\/(auth|join|invite|admin|messages|shared-works|published-research)(\/|$)/.test(pathname) || /\/link-share(\/|$)/.test(pathname)) return null;
   const found = pages.find(([match]) => match.test(pathname));
-  return found ? { title: found[1], path: found[2] } : { title: "Other", path: "/other" };
+  return found ? { title: found[1], path: found[2] } : null;
 }
 
 // Only names listed here are ever sent. A link or site could otherwise carry a person, a congregation or a belief.
@@ -69,12 +69,12 @@ export function referringSite(referrer: string) {
 
 export type AnalyticsEvent = "sign_up" | "login" | "project_created" | "export_started" | "share" | "search_used";
 
-/** What Google may store after Allow. Personalized ads stay off always: a reader's interest in scripture must never choose their ads. ad_user_data stays off too, so Google's tag cannot collect an email or phone number typed on a page. */
-export const allowedConsent = { analytics_storage: "granted", ad_storage: "granted", ad_user_data: "denied", ad_personalization: "denied" } as const;
+/** What Google may store. Advertising storage, which Google signals needs, only after "Allow all". Personalized ads stay off always: a reader's interest in scripture must never choose their ads. ad_user_data stays off too, so Google's tag cannot collect an email or phone number typed on a page. */
+export const consentFor = (signals: boolean) => ({ analytics_storage: "granted", ad_storage: signals ? "granted" : "denied", ad_user_data: "denied", ad_personalization: "denied" }) as const;
 const deniedConsent = { analytics_storage: "denied", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" } as const;
 
 type TagWindow = Window & { dataLayer?: unknown[]; gtag?: (...args: unknown[]) => void; [disabled: `ga-disable-${string}`]: boolean | undefined };
-let running = false, stopped = false, ready = false;
+let running = false, ready = false, consent: "all" | "basic" | "none" = "none";
 const waiting: unknown[][] = [];
 const tag = () => (window as unknown as TagWindow).gtag;
 const silence = (off: boolean) => { (window as unknown as TagWindow)[`ga-disable-${ga4MeasurementId}`] = off; };
@@ -85,15 +85,16 @@ function resume() {
   for (const args of waiting.splice(0)) tag()?.(...args);
 }
 
-/** Loads Google's tag once, after Allow, or tells it the page or account changed. Nothing is requested from Google before this runs. */
-export function startAnalytics({ visitor, member, address }: { visitor: string | null; member: string | null; address: PageAddress }) {
+/** Loads Google's tag once, after a yes, or tells it the page, answer or account changed. Nothing is requested from Google before this runs. */
+export function startAnalytics({ visitor, member, address, signals }: { visitor: string | null; member: string | null; address: PageAddress; signals: boolean }) {
   const page = window as unknown as TagWindow, first = !page.gtag;
   // null clears the last account after signing out or switching.
-  const who = { ...(visitor && analyticsVisitPattern.test(visitor) ? { client_id: visitor } : {}), user_id: member, allow_google_signals: true, allow_ad_personalization_signals: false };
+  const who = { ...(visitor && analyticsVisitPattern.test(visitor) ? { client_id: visitor } : {}), user_id: member, allow_google_signals: signals, allow_ad_personalization_signals: false };
+  const next = signals ? "all" : "basic", changed = consent !== next;
   running = true;
+  consent = next;
   if (!first) {
-    if (stopped) send("consent", "update", allowedConsent);
-    stopped = false;
+    if (changed) send("consent", "update", consentFor(signals));
     send("set", { ...who, ...address });
     resume();
     return;
@@ -104,7 +105,7 @@ export function startAnalytics({ visitor, member, address }: { visitor: string |
   page.dataLayer = [];
   // Google's tag reads the arguments object itself, so this cannot be an array.
   page.gtag = function () { page.dataLayer!.push(arguments); }; // eslint-disable-line prefer-rest-params
-  page.gtag("consent", "default", allowedConsent);
+  page.gtag("consent", "default", consentFor(signals));
   page.gtag("js", new Date());
   page.gtag("set", { ...who, ...address });
   page.gtag("config", ga4MeasurementId, { send_page_view: false, cookie_expires: 395 * 24 * 60 * 60, cookie_flags: "SameSite=Lax;Secure" });
@@ -137,7 +138,7 @@ export function countEvent(name: AnalyticsEvent) { if (running) send("event", na
 export function stopAnalytics() {
   pauseAnalytics();
   waiting.length = 0;
-  if (tag() && !stopped) { stopped = true; tag()?.("consent", "update", deniedConsent); }
+  if (tag() && consent !== "none") { consent = "none"; tag()?.("consent", "update", deniedConsent); }
   const host = location.hostname.split(".").slice(-2).join(".");
   for (const name of document.cookie.split("; ").map(item => item.split("=")[0]).filter(item => /^_g(a|id|at|cl_au)(_|$)/.test(item)))
     for (const domain of ["", `; Domain=.${host}`]) document.cookie = `${name}=; Path=/; Max-Age=0${domain}`;

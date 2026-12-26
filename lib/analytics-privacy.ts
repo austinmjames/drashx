@@ -2,10 +2,10 @@
 // Advance the notice version if the purposes or vendors materially change.
 export const analyticsPreferenceKey = "drashx.analytics-choice";
 export const analyticsNoticeVersion = 2;
-/** A yes is kept for a year, and a no for six months. */
-export const analyticsPreferenceLifetime = { allow: 365 * 24 * 60 * 60 * 1_000, decline: 180 * 24 * 60 * 60 * 1_000 };
+/** "allow" adds Google signals and advertising cookies; "basic" does not. A yes is kept for a year, and a no for six months. */
+export const analyticsPreferenceLifetime = { allow: 365 * 24 * 60 * 60 * 1_000, basic: 365 * 24 * 60 * 60 * 1_000, decline: 180 * 24 * 60 * 60 * 1_000 };
 
-export type AnalyticsChoice = "allow" | "decline";
+export type AnalyticsChoice = "allow" | "basic" | "decline";
 export type AnalyticsPreference = { version: number; choice: AnalyticsChoice; chosenAt: number };
 
 export function makeAnalyticsPreference(choice: AnalyticsChoice, now = Date.now()): AnalyticsPreference {
@@ -18,7 +18,7 @@ export function readAnalyticsPreference(value: string | null, now = Date.now()):
     const record: unknown = JSON.parse(value);
     if (!record || typeof record !== "object" || Array.isArray(record)) return null;
     const { version, chosenAt, choice } = record as Record<string, unknown>;
-    if (version !== analyticsNoticeVersion || (choice !== "allow" && choice !== "decline") ||
+    if (version !== analyticsNoticeVersion || (choice !== "allow" && choice !== "basic" && choice !== "decline") ||
       typeof chosenAt !== "number" || !Number.isSafeInteger(chosenAt) || chosenAt <= 0 ||
       chosenAt > now || now - chosenAt >= analyticsPreferenceLifetime[choice]) return null;
     return { version, chosenAt, choice };

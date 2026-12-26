@@ -36,6 +36,12 @@ function broadcastWithdrawal() {
   finally { channel?.close(); }
 }
 
+/** The whole kept answer, with when it was given. */
+export function getAnalyticsAnswer(): AnalyticsPreference | null {
+  try { return latestChoice(readAnalyticsPreference(window.localStorage.getItem(analyticsPreferenceKey)), decodeChoice(cookieValue(document.cookie, choiceCookie)), accountChoice); }
+  catch { return null; }
+}
+
 export function getAnalyticsChoice(): AnalyticsChoiceSnapshot {
   if (typeof window === "undefined") return "unselected";
   if (privacyPreferenceEnabled()) return "protected";
@@ -44,7 +50,7 @@ export function getAnalyticsChoice(): AnalyticsChoiceSnapshot {
     const raw = window.localStorage.getItem(analyticsPreferenceKey);
     const kept = latestChoice(readAnalyticsPreference(raw), decodeChoice(cookieValue(document.cookie, choiceCookie)), accountChoice);
     const choice = kept?.choice ?? "unselected";
-    if (choice === "allow") {
+    if (choice === "allow" || choice === "basic") {
       // A readable old allowance is not enough when the browser cannot persist a
       // withdrawal. The identical value does not create a new storage entry or
       // fire cross-tab events in browsers that permit preferences normally. This
@@ -57,7 +63,7 @@ export function getAnalyticsChoice(): AnalyticsChoiceSnapshot {
 }
 
 export function setAnalyticsChoice(choice: AnalyticsChoice): boolean {
-  if (typeof window === "undefined" || (choice === "allow" && privacyPreferenceEnabled())) return false;
+  if (typeof window === "undefined" || (choice !== "decline" && privacyPreferenceEnabled())) return false;
   const preference = makeAnalyticsPreference(choice);
   try {
     window.localStorage.setItem(analyticsPreferenceKey, JSON.stringify(preference));

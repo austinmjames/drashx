@@ -4,13 +4,14 @@ Issues #388, #142, #242. This replaces the earlier server-only page counter, whi
 
 ## What happens
 
-- **Google's tag** (`G-95391PP058`) loads in the browser only after someone chooses **Allow analytics**, everywhere. Nothing is requested from Google before that. The UK's 2026 exception for statistics does not cover it, and most US state laws treat religious belief as sensitive, so there is no country where it starts by itself.
-- **After Allow**, Google signals and advertising storage are on, because Google reports age, gender and interests only with them. Sending user data for ads (`ad_user_data`) stays off.
+- **Google's tag** (`G-95391PP058`) loads in the browser only after a yes, everywhere. Nothing is requested from Google before that. The UK's 2026 exception for statistics does not cover it, and most US state laws treat religious belief as sensitive, so there is no country where it starts by itself.
+- **Three answers:** *Basic only* counts visits, location and device. *Allow all* adds Google signals and advertising cookies, for age, gender and interests (approved by the owner on 26 December 2026). *No thanks* sends nothing. Sending user data for ads (`ad_user_data`) and ad personalization are always off.
+- **The consent date never renews by itself**, and an earlier answer cannot replace a later one, in the browser, the cookie or the account.
 - **Google's script counts the page by itself as it loads**, with the real address and despite our settings. It is kept silent until it has read them.
 - **Global Privacy Control** keeps analytics off everywhere.
 - **Ad personalization is always off**, and no audiences may be built from this data. Google restricts religious belief for advertising.
-- **Only the kind of page is sent** (`lib/analytics-tag.ts`), never a book, passage, search, project, person or address. Invitation, sign-in confirmation, private link, message and admin pages load nothing and silence a tag that is already loaded. Referring sites and campaign tags are sent only when they are on a short list. Signing out clears the account code.
-- **The answer is remembered** in a cookie set by the server (Safari clears what a page stores itself after seven days), and in `analytics_choices` for members. Allow lasts 12 months, No thanks 6. The visitor number lasts 13 months.
+- **Only the kind of page is sent** (`lib/analytics-tag.ts`), never a book, passage, search, project, person or address. A page that is not on the list loads nothing and silences a tag that is already loaded: invitations, sign-in links, password recovery, private links, messages, settings, admin, and any new page until it is added. Referring sites and campaign tags are sent only when they are on a short list. Signing out clears the account code.
+- **The answer is remembered** in a cookie set by the server (Safari clears what a page stores itself after seven days), and in `analytics_choices` for members. A yes lasts 12 months, No thanks 6. The visitor number lasts 13 months.
 - **Events:** page_view, sign_up, login, project_created, export_started, share, search_used. No details are attached.
 
 This is a product summary, not legal advice. A lawyer should review the policy before paid plans launch.
@@ -36,7 +37,7 @@ Found on 26 December 2026 by reading the script Google serves for this property.
 ## Known limits
 
 - Safari may drop Google's session cookie after seven days. The visitor number survives, so people are not counted twice, but Google may mark a later visit as new.
-- Real reports and Safari have not been tested.
+- Real reports and Safari have not been tested. This includes age, gender and interests with `ad_user_data` denied: if they stay empty after a few weeks with enough visitors, that setting is the first thing to check.
 
 ## Checks
 

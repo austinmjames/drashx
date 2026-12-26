@@ -80,15 +80,15 @@ Cookies and analytics
 
 A Supabase cookie is necessary to keep you signed in.
 
-We use Google Analytics to learn how many people visit, where they are, and how the site is used. If you choose Allow analytics, Google’s tag runs in your browser and sets cookies that last up to 13 months, so we can tell new visitors from returning ones. Google receives your IP address, which it uses to estimate your city, region, and country, along with your device, browser, and language, how long you stay, the site or campaign that brought you here, and general actions such as creating a project or starting an export. If you are signed in, we also send a code that stands for your account. It is not your name, email address, or account number.
+Analytics is optional and off until you choose. Nothing is sent to Google before that. If your browser sends a Global Privacy Control signal, analytics stays off.
 
-If you choose Allow analytics, we also use Google signals. If you are signed in to Google and have turned on personalized ads there, Google may add your age range, gender, and interests to our reports. We see these only as totals for groups of visitors. We keep ad personalization off, and we do not use analytics to choose or show ads.
+If you choose Basic only, we use Google Analytics to learn how many people visit, where they are, and how the site is used. Google’s tag runs in your browser and sets analytics cookies that last up to 13 months, so we can tell new visitors from returning ones. Google receives your IP address, which it uses to estimate your city, region, and country, along with your device, browser, and language, how long you stay, and general actions such as creating a project or starting an export. We name the site or campaign that brought you here only if it is a well-known one. If you are signed in, we also send a code that stands for your account. It is not your name, email address, or account number.
 
-DrashX is a site for reading scripture, so we limit what Google learns. We send only the kind of page, such as Reader or Editor. We name the site that brought you here only if it is a well-known one, such as a search engine or social network. We never send Google which book or passage you read, your searches, your religion, your projects, or anything you write.
+If you choose Allow all, we also use Google signals and Google advertising cookies. If you are signed in to Google and have turned on personalized ads there, Google may link your visits here with your Google account and add your age range, gender, and interests to our reports. We see these only as totals for groups of visitors. We keep ad personalization off, and we do not use analytics to choose or show ads.
 
-Nothing is sent to Google until you choose Allow analytics. If your browser sends a Global Privacy Control signal, analytics stays off.
+DrashX is a site for reading scripture, so we limit what Google learns. We send only the kind of page, such as Reader or Editor. We never send Google which book or passage you read, your searches, your religion, your projects, or anything you write. Nothing is sent from invitation, sign-in confirmation, password reset, message, or settings pages.
 
-We remember your choice in a cookie, and with your account if you are signed in. We keep Allow for 12 months and No thanks for 6 months. You can change it anytime under Analytics preferences in the footer or in Settings. Turning analytics off stops it and removes its cookies from your browser. It does not delete what was already sent.
+We remember your choice in a cookie, and with your account if you are signed in. We keep a yes for 12 months and No thanks for 6 months. You can change it anytime under Analytics preferences in the footer or in Settings. Choosing No thanks stops analytics and removes its cookies from your browser. It does not delete what was already sent. You can also control Google’s use of your data at https://myadcenter.google.com, or block Google Analytics on every site with https://tools.google.com/dlpage/gaoptout.
 
 Invites
 
@@ -111,8 +111,8 @@ If this policy's version changes, we ask you to accept the new version the next 
 Contact
 
 Privacy questions, deletion requests, and copy requests: email support@drashx.com.$legal_privacy$,true);
-insert into private.profile_publication_policies(version,reviewed_published_at,reviewed_title,reviewed_body_sha256) values('2026-12-26.1','2026-12-26T15:00:00.000Z','Privacy Policy','687cb96ee0e129ef99cc5e2880d694202b31cdda3d54893d5966dd1cca95c109');
+insert into private.profile_publication_policies(version,reviewed_published_at,reviewed_title,reviewed_body_sha256) values('2026-12-26.1','2026-12-26T15:00:00.000Z','Privacy Policy','9ed31cf7da7f351961928b5672d8cc33068e1062db22bac3281654163a450e9a');
 do $check$ begin
- if (select encode(sha256(convert_to(body,'UTF8')),'hex') from public.legal_documents where slug='privacy' and version='2026-12-26.1') is distinct from '687cb96ee0e129ef99cc5e2880d694202b31cdda3d54893d5966dd1cca95c109' then raise exception 'Nothing was published. The text was altered while pasting.';end if;
+ if (select encode(sha256(convert_to(body,'UTF8')),'hex') from public.legal_documents where slug='privacy' and version='2026-12-26.1') is distinct from '9ed31cf7da7f351961928b5672d8cc33068e1062db22bac3281654163a450e9a' then raise exception 'Nothing was published. The text was altered while pasting.';end if;
 end $check$;
 commit;

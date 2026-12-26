@@ -60,9 +60,9 @@ try {
     const v = await visitor({ width }); await v.page.goto(base + "/read/genesis/1?utm_source=newsletter&utm_campaign=needle&utm_term=secret@example.test&q=needle"); await v.question.waitFor(); await sleep(400);
     assert.deepEqual(v.google, []); assert.deepEqual(await v.hits(), []); assert.equal(await v.cookie("dx_visitor"), undefined);
     assert(await v.page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-    for (const name of ["Allow analytics", "No thanks"]) { const box = await v.question.getByRole("button", { name, exact: true }).boundingBox(); assert(box.height >= 44); }
+    for (const name of ["Allow all", "Basic only", "No thanks"]) { const box = await v.question.getByRole("button", { name, exact: true }).boundingBox(); assert(box.height >= 44); }
     if (process.env.DRASHX_METRICS_SHOTS) await v.page.screenshot({ path: `${process.env.DRASHX_METRICS_SHOTS}/analytics-${width}.png` });
-    await v.question.getByRole("button", { name: "Allow analytics", exact: true }).click(); await v.question.waitFor({ state: "detached" });
+    await v.question.getByRole("button", { name: "Allow all", exact: true }).click(); await v.question.waitFor({ state: "detached" });
     await v.until("no page view after Allow", async () => named(await v.hits(), "page_view") === 1);
     let hits = await v.hits(); const id1 = (await v.cookie("dx_visitor")).value, config = find(hits, "config")[0][2], sent = who(hits);
     assert.deepEqual(find(hits, "consent")[0], ["consent", "default", { analytics_storage: "granted", ad_storage: "granted", ad_user_data: "denied", ad_personalization: "denied" }]);
@@ -85,6 +85,23 @@ try {
     await v.context.close(); console.log(width + ": asks first, sends only page kinds, recognizes a returning visitor, and stops for good PASS");
   }
   {
+    // Basic only: counted, without signals or advertising cookies. Allow all later adds them without counting the page again.
+    const b = await visitor(); await b.page.goto(base + "/browse"); await b.question.getByRole("button", { name: "Basic only", exact: true }).click(); await b.until("Basic did not count", async () => named(await b.hits(), "page_view") === 1);
+    let hits = await b.hits(); assert.equal(find(hits, "consent")[0][2].ad_storage, "denied"); assert.equal(who(hits).allow_google_signals, false); const first = (await b.cookie("dx_visitor")).value;
+    // Losing the visitor number gives a new number, never a later consent date.
+    const given = (await b.cookie("dx_analytics")).value; await b.context.clearCookies({ name: "dx_visitor" }); await sleep(20); await b.page.goto(base + "/browse"); await b.until("no new number", async () => Boolean(await b.cookie("dx_visitor"))); await b.until("no count", async () => named(await b.hits(), "page_view") === 1);
+    assert.equal((await b.cookie("dx_analytics")).value, given, "the consent date was renewed without a new answer"); assert.notEqual((await b.cookie("dx_visitor")).value, first);
+    const openChoices = async name => { await b.page.getByRole("button", { name: "Analytics preferences", exact: true }).click(); await b.page.getByRole("dialog", { name: "Analytics preferences" }).getByRole("button", { name, exact: true }).click(); };
+    await openChoices("Allow all"); await b.until("Allow all added nothing", async () => find(await b.hits(), "consent").at(-1)[2].ad_storage === "granted"); hits = await b.hits(); assert.equal(who(hits).allow_google_signals, true); assert.equal(named(hits, "page_view"), 1);
+    await openChoices("Basic only"); await b.until("Basic kept advertising storage", async () => find(await b.hits(), "consent").at(-1)[2].ad_storage === "denied"); assert.equal(who(await b.hits()).allow_google_signals, false);
+    // An answer that arrives late is refused.
+    const late = await b.page.evaluate(async () => (await fetch("/api/analytics/choice", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ version: 2, choice: "allow", chosenAt: Date.now() - 86400000 }) })).status); assert.equal(late, 409); assert.match((await b.cookie("dx_analytics")).value, /basic/);
+    // Registering is counted on the next listed page, not on the confirmation page.
+    await b.page.evaluate(() => history.pushState(null, "", "/register/check-email")); await b.until("still on", async () => await b.page.evaluate(() => window["ga-disable-G-95391PP058"]) === true); assert.equal(named(await b.hits(), "sign_up"), 0);
+    await b.page.evaluate(() => history.pushState(null, "", "/browse")); await b.until("the sign-up was not counted", async () => named(await b.hits(), "sign_up") === 1);
+    await b.context.close(); console.log("Basic only, moving between choices, consent date, late answers and sign-ups PASS");
+  }
+  {
     // Asked everywhere, and a privacy signal keeps it off.
     for (const place of [["US", "TX"], ["US", "CA"], ["", ""], ["FR", "IDF"]]) { const w = await visitor({ place }); await w.page.goto(base + "/browse"); await w.question.waitFor(); await sleep(300); assert.deepEqual(w.google, [], place.join()); assert.equal(await w.cookie("dx_visitor"), undefined); await w.context.close(); }
     for (const place of [["US", "TX"], ["GB", "ENG"]]) { const w = await visitor({ place, gpc: true }); await w.page.goto(base + "/browse"); await w.page.getByRole("button", { name: "Analytics preferences", exact: true }).waitFor(); await sleep(400); assert.deepEqual(w.google, []); assert.equal(await w.question.count(), 0); await w.context.close(); }
@@ -92,13 +109,13 @@ try {
   }
   {
     // A member's answer follows the account to a second device, and a private address is never named.
-    const one = await visitor({ member: true }); await one.page.goto(base + "/help/user-guide"); await one.question.waitFor(); await one.question.getByRole("button", { name: "Allow analytics", exact: true }).click(); await one.until("not saved with the account", async () => saved.get(id)?.choice === "allow");
+    const one = await visitor({ member: true }); await one.page.goto(base + "/help/user-guide"); await one.question.waitFor(); await one.question.getByRole("button", { name: "Allow all", exact: true }).click(); await one.until("not saved with the account", async () => saved.get(id)?.choice === "allow");
     await one.until("no count", async () => named(await one.hits(), "page_view") === 1); const code = who(await one.hits()).user_id; assert.match(code, /^[0-9a-f]{32}$/); assert(!JSON.stringify(await one.hits()).includes(id) && !JSON.stringify(await one.hits()).includes("private-user"));
     const two = await visitor({ member: true, width: 1280 }); await two.page.goto(base + "/projects"); await two.until("asked again on a second device", async () => named(await two.hits(), "page_view") === 1); assert.equal(await two.question.count(), 0); assert.equal(who(await two.hits()).user_id, code);
     await two.page.evaluate(() => history.pushState(null, "", "/projects/synthetic-private/commentary/alma/1?secret=hidden")); await two.until("the editor was not counted", async () => named(await two.hits(), "page_view") === 2); assert(!/synthetic|alma|hidden/.test(JSON.stringify(await two.hits())));
     // A private page silences a tag that is already loaded, and leaving it counts again.
     const off = () => two.page.evaluate(() => window["ga-disable-G-95391PP058"]);
-    for (const address of ["/invite/synthetic", "/messages/7", "/projects/synthetic/link-share/note/1"]) {
+    for (const address of ["/invite/synthetic", "/messages/7", "/projects/synthetic/link-share/note/1", "/auth/recovery", "/settings", "/some-new-page"]) {
       const before = (await two.hits()).length; await two.page.evaluate(to => history.pushState(null, "", to), address); await two.until("still on at " + address, async () => await off() === true); await sleep(200);
       assert.equal((await two.hits()).length, before, address); assert.equal(two.google.length, 1);
       await two.page.evaluate(() => history.pushState(null, "", "/projects")); await two.until("did not resume", async () => await off() === false);
@@ -107,7 +124,7 @@ try {
     await two.context.clearCookies({ name: "sb-127-auth-token" }); await two.page.evaluate(() => window.next.router.push("/browse")); await two.page.evaluate(() => window.next.router.refresh());
     await two.until("the account code stayed after signing out", async () => who(await two.hits()).user_id === null);
     await one.context.close(); await two.context.close();
-    const shut = await visitor({ blocked: true }); await shut.page.goto(base + "/browse"); await shut.question.waitFor(); await shut.question.getByRole("button", { name: "Allow analytics", exact: true }).click(); await shut.question.getByText("Your choice couldn’t be saved. Analytics is off.").waitFor(); assert.deepEqual(shut.google, []); await shut.context.close();
+    const shut = await visitor({ blocked: true }); await shut.page.goto(base + "/browse"); await shut.question.waitFor(); await shut.question.getByRole("button", { name: "Allow all", exact: true }).click(); await shut.question.getByText("Your choice couldn’t be saved. Analytics is off.").waitFor(); assert.deepEqual(shut.google, []); await shut.context.close();
     const link = await visitor({ place: ["US", "TX"] }); await link.page.goto(base + "/join#token=abc"); await sleep(800); assert.deepEqual(link.google, [], "an invitation page loaded Google"); await link.context.close();
     published = messages; const old = await visitor({ place: ["US", "TX"] }); await old.page.goto(base + "/legal/privacy"); await sleep(600); assert.equal((await old.page.request.post(base + "/api/analytics/choice", { headers: { origin: base }, data: { version: 2, choice: "allow", chosenAt: Date.now() } })).status() < 500, true);
     await old.context.close();
@@ -120,14 +137,14 @@ try {
     await context.route("**/*", route => { const request = route.request(), url = new URL(request.url()); if (url.origin === base) return route.continue();
       if (url.hostname === "www.googletagmanager.com" && url.pathname === "/gtag/js") return route.fulfill({ contentType: "text/javascript", body: script });
       sent.push(`${request.url()}\n${request.postData() ?? ""}`); return route.fulfill({ status: 204, body: "" }); });
-    const page = await context.newPage(); page.setDefaultTimeout(12000); await page.goto(base + "/browse?q=needle&secret=hidden"); await page.getByRole("complementary", { name: "Optional analytics" }).getByRole("button", { name: "Allow analytics", exact: true }).click();
+    const page = await context.newPage(); page.setDefaultTimeout(12000); await page.goto(base + "/browse?q=needle&secret=hidden"); await page.getByRole("complementary", { name: "Optional analytics" }).getByRole("button", { name: "Allow all", exact: true }).click();
     const wait = async (what, check) => { for (let i = 0; i < 200; i++) { if (check()) return; await sleep(100); } assert.fail(what); };
     await wait("Google's tag sent nothing", () => sent.some(item => item.includes("en=page_view")));
     const visitorId = (await context.cookies()).find(item => item.name === "dx_visitor").value;
     const go = async to => { await page.evaluate(address => window.next.router.push(address), to); await sleep(1500); await page.evaluate(() => scrollTo(0, document.body.scrollHeight)); await sleep(1500); };
     await go("/read/genesis/1"); await page.evaluate(() => { const link = document.createElement("a"); link.href = "https://outside-link.example/private-target"; link.textContent = "x"; link.addEventListener("click", event => event.preventDefault()); document.body.append(link); link.click(); }); await go("/changelog");
     await sleep(6000); const before = sent.length;
-    for (const address of ["/invite/synthetic-code", "/messages/77123"]) { await page.evaluate(to => history.pushState(null, "", to), address); await sleep(1500); await page.evaluate(() => { scrollTo(0, 0); scrollTo(0, document.body.scrollHeight); }); await sleep(5500); }
+    for (const address of ["/invite/synthetic-code", "/messages/77123", "/auth/recovery/reset", "/settings"]) { await page.evaluate(to => history.pushState(null, "", to), address); await sleep(1500); await page.evaluate(() => { scrollTo(0, 0); scrollTo(0, document.body.scrollHeight); }); await sleep(5500); }
     const quiet = sent.slice(before); if (process.env.DRASHX_GOOGLE_TAG_LOG) writeFileSync(process.env.DRASHX_GOOGLE_TAG_LOG, sent.join("\n---\n"));
     assert.equal(sent.join("\n").match(/en=page_view/g).length, 3, "a page was counted twice or missed");
     assert(sent.every(item => item.includes(`cid=${visitorId}&`)), "Google's tag used another visitor number"); assert(!sent.some(item => /[?&](em|ph|ad)=/.test(item)));

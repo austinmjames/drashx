@@ -5,10 +5,10 @@ import { ChevronRight, Shield } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useId, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import {
-  getAnalyticsChoice, rememberAccountChoice, setAnalyticsChoice, subscribeAnalyticsChoice, type AnalyticsChoiceSnapshot,
+  getAnalyticsAnswer, getAnalyticsChoice, rememberAccountChoice, setAnalyticsChoice, subscribeAnalyticsChoice, type AnalyticsChoiceSnapshot,
 } from "@/lib/analytics-preference-store";
 import { cookieValue, visitorCookie, visitorFrom } from "@/lib/analytics-choice";
-import { makeAnalyticsPreference, mayAskAboutAnalytics, type AnalyticsChoice, type AnalyticsPreference } from "@/lib/analytics-privacy";
+import { mayAskAboutAnalytics, type AnalyticsChoice, type AnalyticsPreference } from "@/lib/analytics-privacy";
 import { analyticsPage, campaignQuery, countEvent, countPage, pageAddress, pauseAnalytics, referringSite, startAnalytics, stopAnalytics } from "@/lib/analytics-tag";
 import type { AnalyticsVisitor } from "@/lib/analytics-visitor";
 import { actionButtonClass } from "./action-button";
@@ -23,18 +23,29 @@ function useAnalyticsPreference() {
 const choicesClass = "inline-flex min-h-11 flex-1 items-center justify-center rounded-full border border-border-control px-3 text-center text-sm font-medium hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring";
 function AnalyticsChoices({ onChoose }: { onChoose: (choice: AnalyticsChoice) => void }) {
   return <div className="flex flex-wrap gap-2">
-    <button type="button" className={choicesClass} onClick={() => onChoose("allow")}>Allow analytics</button>
+    <button type="button" className={choicesClass} onClick={() => onChoose("allow")}>Allow all</button>
+    <button type="button" className={choicesClass} onClick={() => onChoose("basic")}>Basic only</button>
     <button type="button" className={choicesClass} onClick={() => onChoose("decline")}>No thanks</button>
   </div>;
+}
+function AnalyticsExplained() {
+  return <ul className="grid list-disc gap-1 ps-4 text-sm leading-snug text-fg-secondary">
+    <li><span className="font-medium text-fg-primary">Basic:</span> visits, location, and device, using Google Analytics cookies.</li>
+    <li><span className="font-medium text-fg-primary">All:</span> also age, gender, and interests, using Google signals and advertising cookies.</li>
+  </ul>;
 }
 
 /** Saves the answer here at once, then in the longer-lasting cookie and the account. */
 function choose(choice: AnalyticsChoice) {
   if (!setAnalyticsChoice(choice)) return false;
-  void remember(makeAnalyticsPreference(choice));
+  const answer = getAnalyticsAnswer();
+  if (answer) void remember(answer);
   return true;
 }
-async function remember(answer: AnalyticsPreference) {
+let lastSave = Promise.resolve();
+/** One at a time and in order, so a slow yes cannot land after a later no. The answer keeps the time it was given. */
+function remember(answer: AnalyticsPreference) { return lastSave = lastSave.then(() => save(answer)); }
+async function save(answer: AnalyticsPreference) {
   await fetch("/api/analytics/choice", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(answer), cache: "no-store", keepalive: true }).catch(() => { /* The answer still holds in this browser. */ });
 }
 const createdKey = "drashx.analytics-counted";
@@ -42,6 +53,15 @@ const createdKey = "drashx.analytics-counted";
 function firstTime(what: string) {
   try { const seen = window.sessionStorage.getItem(createdKey) ?? ""; if (seen.split(" ").includes(what)) return false; window.sessionStorage.setItem(createdKey, `${seen} ${what}`.trim().slice(-400)); return true; }
   catch { return false; }
+}
+
+const signUpKey = "drashx.analytics-sign-up";
+/** Remembers that someone just registered, or says so once. The confirmation link often opens in another tab. */
+function signUp(now: boolean) {
+  try {
+    if (now) { window.localStorage.setItem(signUpKey, "1"); return false; }
+    const was = window.localStorage.getItem(signUpKey) === "1"; if (was) window.localStorage.removeItem(signUpKey); return was;
+  } catch { return false; }
 }
 
 export function AnalyticsConsent({ member, saved }: AnalyticsVisitor) {
@@ -55,37 +75,47 @@ export function AnalyticsConsent({ member, saved }: AnalyticsVisitor) {
   // Before the next paint, so a loaded tag is silent as soon as the address becomes a private one.
   useLayoutEffect(() => {
     if (choice === null) return;
-    if (choice !== "allow") { stopAnalytics(); counted.current = null; return; }
+    if (choice !== "allow" && choice !== "basic") { stopAnalytics(); counted.current = null; return; }
     const page = pathname && window.location.pathname === pathname ? analyticsPage(pathname) : null;
-    if (!page) { pauseAnalytics(); return; }
+    if (!page) {
+      pauseAnalytics();
+      // Coming back to the same page afterwards is a new view.
+      if (counted.current !== null) counted.current = "";
+      // Counted on the next page that may be, never from here.
+      if (pathname === "/register/check-email") signUp(true);
+      return;
+    }
     let stopped = false;
     const run = async () => {
       let visitor = visitorFrom(cookieValue(document.cookie, visitorCookie));
       if (!visitor) {
-        await remember(makeAnalyticsPreference("allow"));
+        const answer = getAnalyticsAnswer();
+        if (answer && answer.choice !== "decline") await remember(answer);
         visitor = visitorFrom(cookieValue(document.cookie, visitorCookie));
       }
-      if (stopped || getAnalyticsChoice() !== "allow") return;
+      if (stopped || getAnalyticsChoice() !== choice) return;
       const arrival = counted.current === null;
-      startAnalytics({ visitor, member, address: arrival ? pageAddress(page, campaignQuery(window.location.search), referringSite(document.referrer)) : pageAddress(page) });
+      startAnalytics({ visitor, member, signals: choice === "allow", address: arrival ? pageAddress(page, campaignQuery(window.location.search), referringSite(document.referrer)) : pageAddress(page) });
       if (counted.current !== pathname) {
         counted.current = pathname;
         countPage(Boolean(member));
-        if (page.path === "/register/check-email" && firstTime("sign_up")) countEvent("sign_up");
+        if (signUp(false)) countEvent("sign_up");
         if (new URLSearchParams(window.location.search).get("created") === "1" && firstTime(`created-${pathname.split("/")[2]}`)) countEvent("project_created");
       }
       if (member && !wasMember.current) countEvent("login");
       wasMember.current = Boolean(member);
     };
     void run();
-    return () => { stopped = true; };
+    // Silent before the next page is known; it speaks again only if that page may be counted.
+    return () => { stopped = true; pauseAnalytics(); };
   }, [choice, member, pathname]);
 
   if (!pathname || !mayAskAboutAnalytics(pathname) || (choice !== "unselected" && !error)) return null;
   return <aside aria-labelledby={headingId}
     className="fixed inset-x-3 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-20 mx-auto grid gap-2 rounded-2xl bg-md-dialog p-4 text-fg-primary shadow-xl ring-1 ring-border-subtle sm:max-w-md xl:bottom-4 md:m-0 md:start-auto md:end-4">
     <h2 id={headingId} className="text-sm font-semibold">Optional analytics</h2>
-    <p className="text-sm leading-snug text-fg-secondary">Allow Google Analytics to count visits and show us who DrashX reaches? We never send what you read, write, or search for. <Link href="/legal/privacy" className="underline underline-offset-2">Privacy Policy</Link></p>
+    <p className="text-sm leading-snug text-fg-secondary">May Google Analytics count your visits? We never send what you read, write, or search for. <Link href="/legal/privacy" className="underline underline-offset-2">Privacy Policy</Link></p>
+    <AnalyticsExplained/>
     <AnalyticsChoices onChoose={next => {
       setError(choose(next) ? "" : "Your choice couldn’t be saved. Analytics is off.");
     }}/>
@@ -105,9 +135,9 @@ export function AnalyticsPreferences({row=false}:{row?:boolean} = {}) {
     </button>
     {open && <ModalDialog title="Analytics preferences" onClose={() => setOpen(false)}
       description={choice === "protected" ? "Your browser’s privacy signal keeps analytics off." :
-        choice === "allow" ? "Analytics is on. Choose No thanks to turn it off." : choice === "decline" ? "Analytics is off." : "You have not chosen yet. Choose No thanks to keep analytics off."}
+        choice === "allow" ? "All analytics is on." : choice === "basic" ? "Basic analytics is on." : choice === "decline" ? "Analytics is off." : "You have not chosen yet. Analytics is off."}
       footer={<button type="button" className={actionButtonClass("quiet")} onClick={() => setOpen(false)}>Close</button>}>
-      {choice !== "protected" && <div className="mt-3"><AnalyticsChoices onChoose={next => {
+      {choice !== "protected" && <div className="mt-3 grid gap-3"><AnalyticsExplained/><AnalyticsChoices onChoose={next => {
         if (choose(next)) setOpen(false);
         else setError("Your preference couldn’t be saved. Analytics is off in this tab.");
       }}/></div>}

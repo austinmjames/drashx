@@ -8,7 +8,7 @@ export const visitorLifetime = 395 * 24 * 60 * 60;
 
 export const encodeChoice = (preference: AnalyticsPreference) => `${preference.version}.${preference.choice}.${preference.chosenAt}`;
 export function decodeChoice(value: string | null | undefined, now = Date.now()) {
-  const found = /^(\d{1,4})\.(allow|decline)\.(\d{1,16})$/.exec(value ?? "");
+  const found = /^(\d{1,4})\.(allow|basic|decline)\.(\d{1,16})$/.exec(value ?? "");
   return found ? readAnalyticsPreference(JSON.stringify({ version: Number(found[1]), choice: found[2], chosenAt: Number(found[3]) }), now) : null;
 }
 export function cookieValue(cookies: string, name: string) {

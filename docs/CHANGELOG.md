@@ -9,7 +9,7 @@ Branch `claude/analytics-tag`, from main. **Migration `20261226050000_analytics_
 
 - Google's own tag replaces the server-only counter, which could never report country, device, engagement or returning visitors. (#388, #142)
 - The answer is remembered for a year in a longer-lasting cookie, and with a member's account across devices. The earlier answer covered less, so everyone is asked once more. (#388)
-- Everyone is asked first. Global Privacy Control keeps it off, and private pages silence it.
+- Everyone is asked first: Allow all, Basic only or No thanks. Only Allow all uses Google signals and advertising cookies. Global Privacy Control keeps it off, and private pages silence it.
 - Google never receives the book, passage, search, project or person. Ad personalization is always off.
 - Removed the server relay, its request budget code and the build step that checked it.
 
