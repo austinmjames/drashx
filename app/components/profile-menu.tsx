@@ -191,7 +191,7 @@ export function ProfileMenu({ fullName, avatar, rail = false, compact = false }:
           setOpen(current => !current);
         }}
       >
-        <ProfileAvatar style={visibleAvatar} className="size-8"/>
+        <ProfileAvatar style={visibleAvatar} variant="navigation" className="size-8"/>
         {rail && !compact && <span className="dx-nav-label">Account</span>}
       </button>
       {open && phone

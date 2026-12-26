@@ -4,7 +4,7 @@ import {badgeAccents,badgeFills,badgeFrames,badgeShapes,badgeSymbols,type Projec
 const evidence=process.env.DRASHX_CARD_EVIDENCE_DIR;
 let drawn=0;
 async function draw(name:string,badge:ProjectBadgeStyle|null,title='Numash'){
- const bytes=Buffer.from(await publicProjectPreviewImage(title,badge).arrayBuffer());
+ const bytes=Buffer.from(await (await publicProjectPreviewImage(title,badge)).arrayBuffer());
  assert.equal(bytes.subarray(0,8).toString('hex'),'89504e470d0a1a0a',name);drawn++;
  if(evidence&&['quill-feather','letter','automatic'].includes(name)){const {writeFile}=await import('node:fs/promises');await writeFile(evidence+'/project-preview-'+name+'.png',bytes);}
 }
