@@ -1,0 +1,33 @@
+import assert from "node:assert/strict";
+import { renewingStagingAccess } from "./staging-qa-renewal.mjs";
+let now = 0, calls = 0, fail = false;
+const getAccess = renewingStagingAccess(async () => {
+  calls += 1;
+  await Promise.resolve();
+  if (fail) throw Error("synthetic-secret-must-not-escape");
+  return { headers: { fixture: calls }, expiresAt: now + 300_000 };
+}, { now: () => now });
+assert.deepEqual(await Promise.all([getAccess(), getAccess()]), [{ fixture: 1 }, { fixture: 1 }]);
+assert.equal(calls, 1);
+now = 254_999;
+assert.deepEqual(await getAccess(), { fixture: 1 });
+now = 255_000;
+assert.deepEqual(await Promise.all([getAccess(), getAccess(), getAccess()]), Array(3).fill({ fixture: 2 }));
+assert.equal(calls, 2);
+now = 510_000;
+fail = true;
+const denied = await Promise.allSettled([getAccess(), getAccess()]);
+assert(denied.every(r => r.status === "rejected" && r.reason.message === "Staging access renewal failed"));
+assert.equal(calls, 3);
+fail = false;
+assert.deepEqual(await getAccess(), { fixture: 4 });
+const short = renewingStagingAccess(async () => ({ headers: { fixture: 1 }, expiresAt: now + 20_000 }), { now: () => now });
+await assert.rejects(short(), /^Error: Staging access renewal failed$/);
+let syncCalls = 0;
+const sync = renewingStagingAccess(() => {
+  if (++syncCalls === 1) throw Error("redacted");
+  return { headers: { fixture: 99 }, expiresAt: now + 300_000 };
+}, { now: () => now });
+await assert.rejects(sync(), /^Error: Staging access renewal failed$/);
+assert.deepEqual(await sync(), { fixture: 99 });
+console.log("Staging credential renewal: cache, margin, singleflight, redacted fail-closed, retry and short TTL PASS");
