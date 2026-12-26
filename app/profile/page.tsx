@@ -130,7 +130,7 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
             <summary className={summary}><Shield aria-hidden="true" className="size-4 shrink-0" /> Privacy <SectionArrow/></summary>
             <div className="grid gap-1 border-t border-border-subtle p-3 sm:p-4">
             {privacy&&<input type="hidden" name="profile_privacy_version" value={privacy.version}/>}
-            <ProfileVisibilityControl published={d.published} discoverable={d.search_discoverable??false} canDiscover={hasDiscovery}/>
+            <ProfileVisibilityControl published={d.published} discoverable={d.search_discoverable??false} canDiscover={hasDiscovery}>
             {bioVisibility&&<input type="hidden" name="public_bio_present" value="1"/>}
             {bioVisibility&&!sectionVisibility&&<div className="grid gap-1"><Switch name="show_bio_public" label="Show bio on my public profile" defaultChecked={bioVisibility.publicVisible}/><p className="text-xs text-fg-secondary">Applies only while your profile is published.</p></div>}
             {sectionVisibility&&<fieldset className="mt-2 grid min-w-0 gap-0.5 border-t border-border-subtle pt-2">
@@ -147,6 +147,7 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
               <Switch name="show_article_count" label="Articles" defaultChecked={portfolio.showArticles} grouped/>
               <Switch name="show_project_count" label="Projects" defaultChecked={portfolio.showProjects} grouped/>
             </fieldset>}
+            </ProfileVisibilityControl>
             {bioVisibility&&(bioVisibility.enabled||bioVisibility.visible)&&<div className="mt-2 grid gap-1 border-t border-border-subtle pt-2">
               <input type="hidden" name="project_bio_present" value="1"/>
               <Switch name="show_bio_project" label="Show my bio to project collaborators" defaultChecked={bioVisibility.visible}/>

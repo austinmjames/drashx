@@ -1,6 +1,8 @@
 "use client";
 import { FormLock } from "@/app/components/form-lock";
-import { IconAction } from "@/app/components/icon-action";
+import { ButtonProgress } from "@/app/components/button-progress";
+import { actionButtonClass } from "@/app/components/action-button";
+import { semanticIcons } from "@/app/components/semantic-icons";
 import { PublicPortfolio } from "@/app/components/profile-portfolio";
 import { StatusLine } from "@/app/components/status-line";
 import { useCallback, useEffect, useRef, useState, useTransition, type ReactNode } from "react";
@@ -17,6 +19,8 @@ function contents(form:HTMLFormElement){
 }
 /** A browser may put typed text back before this page starts, such as after a reload. */
 const restored=(form:HTMLFormElement)=>[...form.elements].some(field=>field instanceof HTMLTextAreaElement?field.value!==field.defaultValue:field instanceof HTMLInputElement&&field.type!=="hidden"&&(field.type==="checkbox"||field.type==="radio"?field.checked!==field.defaultChecked:field.type!=="file"&&field.value!==field.defaultValue));
+
+const barNote="pointer-events-auto max-w-full rounded-2xl border border-border-subtle bg-md-dialog px-4 py-2 shadow-lg";
 
 export function ProfileForm({ action, children, identity, footer, portfolio, initial, revision, projects,projectBioAvailable=false }: {
   action: (data: FormData) => Promise<{error:ProfileSaveError}>;
@@ -114,9 +118,12 @@ export function ProfileForm({ action, children, identity, footer, portfolio, ini
     </aside>
   </div>
   {footer}
-  {(dirty||saving||error)&&<div data-profile-save-bar className="sticky bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-20 mx-auto flex w-full max-w-md min-w-0 items-center gap-3 rounded-full border border-border-subtle bg-md-dialog py-1 ps-5 pe-1 shadow-lg lg:ms-0 xl:bottom-4">
-    <div className="min-w-0 flex-1">{error&&!saving?<StatusLine error>{error}</StatusLine>:<StatusLine>{expands?(draft.search_discoverable?"Saving makes your profile public":"Saving makes your profile unlisted"):"Unsaved changes"}</StatusLine>}</div>
-    <IconAction form="profile-editor" action="save" label="Save profile" pending={saving} pendingLabel="Saving profile…"/>
+  {(dirty||saving||error)&&<div data-profile-save-bar className="pointer-events-none sticky bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-20 mx-auto grid w-full max-w-md min-w-0 justify-items-center gap-1 lg:ms-0 xl:bottom-4">
+    {error&&!saving?<StatusLine error className={barNote}>{error}</StatusLine>:expands?<StatusLine className={barNote}>{draft.search_discoverable?"Saving makes your profile public":"Saving makes your profile unlisted"}</StatusLine>:null}
+    {/* Not `disabled` while it saves, which would drop keyboard focus. */}
+    <button type="submit" form="profile-editor" aria-label={saving?"Saving…":undefined} aria-busy={saving||undefined} aria-disabled={saving||undefined} onClick={event=>{if(saving)event.preventDefault();}} className={`${actionButtonClass("primary")} pointer-events-auto before:shadow-lg ${saving?"cursor-wait":""}`}>
+      <ButtonProgress pending={saving}><semanticIcons.save aria-hidden="true" className="size-4 shrink-0"/>Save changes</ButtonProgress>
+    </button>
   </div>}
   </div>;
 }

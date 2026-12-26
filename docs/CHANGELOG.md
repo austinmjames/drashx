@@ -4,6 +4,15 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## December 25, 2026
 
+### Public page headers, awaiting review
+Branch `claude/public-headers`, from main. **Run migration `20261225210000_public_headers.sql` first**; without it the pages work, but show no joined date and no project Edit.
+
+- Public people and project pages share one flat header: picture, name, username, a line of facts, and actions. The profile no longer sits in a large tile.
+- People show when they joined, as a date only and only while their profile is public.
+- Edit shows only to the person, or to a project's owner and administrators, just before Follow. (#668)
+- Larger artwork on the left (72px on phones, 96px above), with the name, status and short public facts beside it and everything longer below. Nothing is said twice, and nothing newly public is shown. (#679)
+- A Share icon just after Follow: the device's share sheet, else the copied link. It shares only the page's own public address, and private pages have none. (#678)
+
 ### Avatar refresh, awaiting review
 Branch `claude/avatar-refresh`, from main. **Run migration `20261225190000_avatar_second_colors.sql` first**; it only widens what counts as a valid avatar and changes no saved one.
 
@@ -36,6 +45,7 @@ Branch `claude/search-citations-approvals`, built on #589, which must merge firs
 - Blue is kept for the main action, underlined links and focus. Small text and icon buttons, counts, unread dots and result titles are neutral. Verse numbering, project religion and base translation save with a round check beside the choice. Explanations in Settings, Profile and Projects are cut to what someone needs in order to decide; who can see what is still said. No migration. (#332)
 - Profile card: its actions stay in one row, View profile has only the person icon, and Block has an icon and comes first under More. No migration. (#652, #451)
 - Buttons keep their size and name while they work: a small ring covers the words, so nothing moves. A small action reports beside itself in one line, with an outlined red icon only for an error. A page or section that failed says so once, with Try again. Repeated "Saving…" lines are gone where the button already shows it. No migration. (#332)
+- Edit profile: Public profile details and Public counts show only when the profile is Unlisted or Public. A private profile keeps the choices. The save pill is one button that reads Save changes. No migration. (#654, #640)
 - Maps open on the biblical places and move the way any map does: scroll or pinch or double-tap to zoom, drag to move, arrow keys and plus, minus or 0 from a keyboard. The region, zoom and move buttons are gone. Scrolling carries on down the page once the map is fully zoomed out. No migration. (#332)
 - Public project scope: a long list of books scrolls inside its own area, so the total and the collapse button stay in view. Short lists keep their natural height. No migration. (#653, #417)
 - One search box is used everywhere: a pill with the magnifier at its end and an example inside, with no separate label or button. (#332)
