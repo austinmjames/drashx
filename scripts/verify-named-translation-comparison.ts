@@ -4,6 +4,7 @@ import type {NamedProjectTranslation} from "../lib/named-project-translations";
 const ed:NamedProjectTranslation={workId:2,workSlug:"tanakh",workTitle:"Hebrew Bible",editionId:3,name:"Fixture",revision:1,baseEdition:"standard",originalSlug:"jps-1917",legacy:false,consistent:true};
 const choice=namedComparisonChoice(1,2,"tanakh","standard",ed)!;
 assert.equal(choice.slug,"named-1-2-3-jps-1917");
+const withMetadata=namedComparisonChoice(1,2,"tanakh","standard",{...ed,abbreviation:"FT",editionYear:2026})!;assert.equal(withMetadata.slug,choice.slug);assert.equal(withMetadata.title,"Fixture (FT 2026) ↔ JPS 1917");assert.equal(withMetadata.compactTitle,"FT 2026 ↔ JPS 1917");assert.equal(withMetadata.workingTitle,"Fixture (FT 2026)");
 assert.equal(namedComparisonChoice(1,2,"tanakh","standard",{...ed,name:"Renamed"})?.slug,choice.slug);
 assert.notEqual(namedComparisonChoice(8,2,"tanakh","standard",ed)?.slug,choice.slug);
 for(const x of [{...ed,editionId:null},{...ed,workId:8},{...ed,workSlug:"nt" as const},{...ed,consistent:false},{...ed,baseEdition:"asv-1901" as const}])assert.equal(namedComparisonChoice(1,2,"tanakh","standard",x),undefined);

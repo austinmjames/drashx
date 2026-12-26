@@ -67,7 +67,7 @@ const extensions = [StarterKit.configure({
 }), FootnoteReference, ArticleReferenceNode];
 
 /** The writing form itself. It brings the rich-text editor with it, so `StudioEditor` loads it on demand. */
-export function StudioEditorForm({ memoryProject, namedEdition, proposedTranslationName, proposedFamilyChoice, action, adminEditConfirmed, searchArticles, sources, verse, op, title, entry, document, value, style, end, endChoices, footnotes, edited, hideTrigger, fullPanel, translationBase, lockFullPanel, positionNeedsChoice, placement, draftScope, draftBaseline, translationDraftScope, translationRevision, toggleFullPanel, onResult, onCancel }:
+export function StudioEditorForm({ memoryProject, namedEdition, proposedTranslationName, proposedTranslationMetadata, proposedFamilyChoice, action, adminEditConfirmed, searchArticles, sources, verse, op, title, entry, document, value, style, end, endChoices, footnotes, edited, hideTrigger, fullPanel, translationBase, lockFullPanel, positionNeedsChoice, placement, draftScope, draftBaseline, translationDraftScope, translationRevision, toggleFullPanel, onResult, onCancel }:
   EditorProps & { fullPanel: boolean; toggleFullPanel: () => void; onResult: (result: StudioResult) => void; onCancel?: () => void }) {
   const translation = op === "translation";
   const refreshCommentary = useCommentaryRefresh();
@@ -386,7 +386,7 @@ export function StudioEditorForm({ memoryProject, namedEdition, proposedTranslat
     }
     setFootnoteError("");
     if (translation && translationBase) data.set("translationBase", translationBase);
-    if(translation&&frozenNamedEdition){data.set("namedWorkId",String(frozenNamedEdition.workId));data.set("namedEditionId",frozenNamedEdition.editionId===null?"":String(frozenNamedEdition.editionId));if(proposedTranslationName)data.set("namedTranslationName",proposedTranslationName);if(proposedFamilyChoice!==undefined&&proposedTranslationName){data.set("familyMode",proposedFamilyChoice===null?"new":"reuse");if(proposedFamilyChoice){data.set("familyAnchor",String(proposedFamilyChoice.editionId));data.set("familyAnchorRevision",String(proposedFamilyChoice.editionRevision));data.set("familyId",proposedFamilyChoice.familyId===null?"":String(proposedFamilyChoice.familyId));data.set("familyRevision",String(proposedFamilyChoice.familyRevision));}}}
+    if(translation&&frozenNamedEdition){data.set("namedWorkId",String(frozenNamedEdition.workId));data.set("namedEditionId",frozenNamedEdition.editionId===null?"":String(frozenNamedEdition.editionId));if(proposedTranslationName)data.set("namedTranslationName",proposedTranslationName);if(proposedTranslationName&&proposedTranslationMetadata){data.set("namedAbbreviation",proposedTranslationMetadata.abbreviation??"");data.set("namedEditionYear",proposedTranslationMetadata.editionYear?.toString()??"");}if(proposedFamilyChoice!==undefined&&proposedTranslationName){data.set("familyMode",proposedFamilyChoice===null?"new":"reuse");if(proposedFamilyChoice){data.set("familyAnchor",String(proposedFamilyChoice.editionId));data.set("familyAnchorRevision",String(proposedFamilyChoice.editionRevision));data.set("familyId",proposedFamilyChoice.familyId===null?"":String(proposedFamilyChoice.familyId));data.set("familyRevision",String(proposedFamilyChoice.familyRevision));}}}
     data.set("verse", String(verse));
     if (entry != null) data.set("entry", String(entry));
     if (!editor || removeDialog.current?.open) return;

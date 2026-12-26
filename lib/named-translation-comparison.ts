@@ -1,5 +1,5 @@
 import {alignTranslations,type AlignedCell} from "./parallel-alignment";
-import {originalNamedTranslationLabel,positiveNamedId,type NamedProjectTranslation} from "./named-project-translations";
+import {originalNamedTranslationLabel,positiveNamedId,fullNamedTranslationLabel,compactNamedTranslationLabel,type NamedProjectTranslation} from "./named-project-translations";
 import type {PublicTranslationChoice} from "./public-translation-choice";
 import type {ProjectTranslationBase} from "./project-translation-base";
 
@@ -10,8 +10,8 @@ type VerseInput={osisId:string;number:number;translation:string;hasProjectVerse:
  * The source slug identifies the pinned public edition version (not a reader override). */
 export function namedComparisonChoice(projectId:number,workId:number,workSlug:string,base:ProjectTranslationBase|undefined,edition:NamedProjectTranslation|undefined):PublicTranslationChoice|undefined{
  if(!edition||!edition.consistent||!edition.name||!positiveNamedId(projectId)||!positiveNamedId(workId)||!edition.editionId||edition.workId!==workId||edition.workSlug!==workSlug||edition.baseEdition!==base)return;
- const sourceTitle=originalNamedTranslationLabel(edition);
- return {slug:`named-${projectId}-${workId}-${edition.editionId}-${edition.originalSlug}`,title:`${edition.name} ↔ ${sourceTitle}`,kind:"named-base",workingTitle:edition.name,sourceTitle,category:edition.workTitle};
+ const sourceTitle=originalNamedTranslationLabel(edition),workingTitle=fullNamedTranslationLabel(edition),compactWorkingTitle=compactNamedTranslationLabel(edition);
+ return {slug:`named-${projectId}-${workId}-${edition.editionId}-${edition.originalSlug}`,title:`${workingTitle} ↔ ${sourceTitle}`,...(workingTitle!==compactWorkingTitle?{compactTitle:`${compactWorkingTitle} ↔ ${sourceTitle}`,compactWorkingTitle}:{}),kind:"named-base",workingTitle,sourceTitle,category:edition.workTitle};
 }
 const text=(cell:AlignedCell|undefined)=>cell?.status==="present"&&cell.segments.length===1?cell.segments[0].text:undefined;
 

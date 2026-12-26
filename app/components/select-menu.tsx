@@ -4,7 +4,7 @@ import { Check, ChevronDown } from "lucide-react";
 import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { createPortal, useFormStatus } from "react-dom";
 
-type Option<T extends string> = {value:T;label:string};
+type Option<T extends string> = {value:T;label:string;/** Optional visual label on the closed control only; full label remains accessible and in the open list. */compactLabel?:string};
 const base="flex min-h-11 min-w-0 max-w-full items-center gap-1.5 text-start text-sm text-fg-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring disabled:opacity-50";
 const control=`${base} rounded-lg border border-border-control px-2.5`;
 // No outline until pointed at: for filters and sorting beside content. Form fields keep their outline.
@@ -107,7 +107,7 @@ export function SelectMenu<T extends string>({label,descriptionId,value,options,
       const start=repeated?current+1:0;
       search.current={text:query,last:now};
       const ordered=options.map((_,i)=>(i+start)%options.length);
-      const found=ordered.find(i=>options[i].label.toLocaleLowerCase().startsWith(query));
+      const found=ordered.find(i=>(options[i].label.toLocaleLowerCase().startsWith(query)||options[i].compactLabel?.toLocaleLowerCase().startsWith(query)));
       if(!open)show(found??Math.max(0,selected));else if(found!==undefined)setActive(found);
     }
   }
@@ -116,7 +116,7 @@ export function SelectMenu<T extends string>({label,descriptionId,value,options,
       aria-haspopup="listbox" aria-expanded={open} aria-controls={`${id}-list`} aria-activedescendant={open&&options.length?optionId(current):undefined}
       disabled={disabled||!options.length} className={`${quiet?quietControl:control} ${fullWidth?"w-full":""} ${quiet?"":fullWidth?"bg-surface":"bg-canvas"} forced-colors:hidden`}
       onClick={()=>open?close():show()} onKeyDown={key}>
-      {icon}<span className={`min-w-0 flex-1 ${oneLine?"truncate":"break-words"}`}>{options[selected]?.label??placeholder??"Choose"}</span>
+      {icon}<span className={`min-w-0 flex-1 ${oneLine?"truncate":"break-words"}`}>{options[selected]?.compactLabel??options[selected]?.label??placeholder??"Choose"}</span>
       <ChevronDown aria-hidden="true" className={`size-4 shrink-0 ${open?"rotate-180":""}`}/>
     </button>
     <span id={valueDescription} className="sr-only">Current selection: {options[selected]?.label??placeholder??"None"}</span>

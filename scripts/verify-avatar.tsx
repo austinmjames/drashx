@@ -65,6 +65,25 @@ async function main() {
   assert.equal(ok.status, 200); assert.equal(ok.headers.get("content-type"), "image/svg+xml; charset=utf-8");
   assert.match(ok.headers.get("cache-control")!, /immutable/u); assert.match(ok.headers.get("content-security-policy")!, /default-src 'none'/u);
   assert.equal(await ok.text(), avatarSvg(startingAvatar));
+  // Both navigation controls share one transparent immutable SVG address. The regular portrait, full body/hat artwork, palette, and recipe stay identical.
+  const navSrc = avatarSrc(startingAvatar, "navigation"), nav = await get(navSrc.split("/").pop()!);
+  assert.notEqual(navSrc, avatarSrc(startingAvatar)); assert.equal(nav.status, 200);
+  assert.equal(nav.headers.get("content-type"), ok.headers.get("content-type"));
+  assert.equal(nav.headers.get("cache-control"), ok.headers.get("cache-control"));
+  assert.equal(nav.headers.get("content-security-policy"), ok.headers.get("content-security-policy"));
+  for (const avatar of [startingAvatar, { ...startingAvatar, hat: "fedora", beard: "bushy", glasses: "round" }, { ...startingAvatar, face: "slim", hair: "long-waves", hat: "tiara" }] as Avatar[]) {
+    const normal = avatarSvg(avatar), transparent = avatarSvg(avatar, "all", "transparent");
+    assert.equal(transparent, normal.replace(/<\/defs><rect width="256" height="256" fill="[^"]+"\/>/u, "</defs>"));
+    assert.notEqual(normal, transparent);
+    assert.equal(await (await get(avatarSrc(avatar, "navigation").split("/").pop()!)).text(), transparent);
+    assert.equal(await (await get(avatarSrc(avatar).split("/").pop()!)).text(), normal);
+  }
+  assert.equal(await (await get("invalid-nav.svg")).status, 404);
+  assert.equal(await (await get(avatarCode(startingAvatar)+"-nav-nav.svg")).status, 404);
+  const navMarkup=renderToStaticMarkup(<ProfileAvatar style={startingAvatar} variant="navigation" className="size-9" />);
+  assert.match(navMarkup,/src="\/avatars\/3[0-9a-z]{32}-nav\.svg" alt=""/u);
+  assert.match(navMarkup,/class="[^"]*size-9"/u);
+  assert.doesNotMatch(navMarkup,/rounded-full|bg-fg-primary/u);
   for (const bad of ["x.svg", "../secret", avatarCode(startingAvatar)]) assert.equal((await get(bad)).status, 404, bad);
   assert.match(renderToStaticMarkup(<ProfileAvatar style={startingAvatar} />), /^<img src="\/avatars\/3[0-9a-z]{32}\.svg" alt=""/u);
   assert.match(renderToStaticMarkup(<ProfileAvatar style={null} fallback="R" />), /data-avatar="default".*R<\/span>/u);
