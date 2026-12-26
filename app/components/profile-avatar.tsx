@@ -1,7 +1,7 @@
 import { avatarSrc, parseAvatar, type Avatar } from "@/lib/avatar";
 import { semanticIcons } from "./semantic-icons";
 
-/** Decorative portrait. Only navigation uses the transparent, uncropped artwork. */
+/** Decorative portrait. Only navigation uses the transparent, head-only artwork. */
 export function AvatarImage({ src, className, variant = "default" }: { src: string; className: string; variant?: "default" | "navigation" }) {
   // A small vector, already as light as it gets, so there is nothing for the image service to do.
   // eslint-disable-next-line @next/next/no-img-element

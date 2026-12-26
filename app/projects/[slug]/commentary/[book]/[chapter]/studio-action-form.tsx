@@ -7,14 +7,14 @@ import { useCommentaryRefresh } from "./commentary-refresh";
 import { focusInCommentaryPane } from "./commentary-pane-focus";
 import { showActionToast } from "@/app/components/action-toast";
 import { StatusNotice } from "@/app/components/status-notice";
-import { useActionConfirmation } from "@/app/components/action-confirmation";
+import { useActionConfirmation, type ActionConfirmation } from "@/app/components/action-confirmation";
 import { PendingIndicator } from "@/app/components/pending-indicator";
 import type { StudioResult } from "./studio-actions";
 
 export type StudioAction = (data: FormData) => Promise<StudioResult>;
 
 export function StudioActionForm({ action, children, confirm, reset = false, closeOnSave = false, className, onSaved, onPendingChange }: {
-  action: StudioAction; children: ReactNode; confirm?: string; reset?: boolean; closeOnSave?: boolean; className?: string; onSaved?: () => void; onPendingChange?: (pending:boolean)=>void;
+  action: StudioAction; children: ReactNode; confirm?: string | ActionConfirmation; reset?: boolean; closeOnSave?: boolean; className?: string; onSaved?: () => void; onPendingChange?: (pending:boolean)=>void;
 }) {
   const [state, setState] = useState<StudioResult>();
   const [pending, transition] = useTransition();
@@ -29,7 +29,7 @@ export function StudioActionForm({ action, children, confirm, reset = false, clo
     if(pending||running.current)return;
     const form = event.currentTarget;
     const data = new FormData(form);
-    if (confirm && !await confirmation.confirm({title:confirm,description:"This changes the saved content. You cannot undo this action.",action:confirm.startsWith("Delete")?"Delete reply":"Reset translation",destructive:true},(event.nativeEvent as SubmitEvent).submitter as HTMLElement|null)) return;
+    if (confirm && !await confirmation.confirm(typeof confirm!=="string"?confirm:{title:confirm,description:"This changes the saved content. You cannot undo this action.",action:confirm.startsWith("Delete")?"Delete reply":"Reset translation",destructive:true},(event.nativeEvent as SubmitEvent).submitter as HTMLElement|null)) return;
     if(running.current||!form.isConnected)return;
     running.current=true;
     const op=String(data.get("op")??"");
@@ -45,7 +45,7 @@ export function StudioActionForm({ action, children, confirm, reset = false, clo
           onSaved?.();
           showActionToast(result.message);
           if (refreshCommentary) {
-            await refreshCommentary().catch(() => showActionToast("Saved. Reload this page to refresh the commentary.", "error", { action: { label: "Reload", onClick: () => window.location.reload() } }));
+            await refreshCommentary(result.pageRefreshed).catch(() => showActionToast("Saved. Reload this page to refresh the commentary.", "error", { action: { label: "Reload", onClick: () => window.location.reload() } }));
           } else router.refresh();
         } else setState(result);
       } catch { setState({ ok: false, message: "The change could not be saved. Try again." }); }

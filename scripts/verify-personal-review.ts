@@ -1,35 +1,39 @@
 import assert from "node:assert/strict";
-import {activeMentionQuery,mentionChoices,mentionsInBody,parseMentionTargets,parseReviewQuery,reviewHref,reviewTargetHref,safeReviewReturn,scopedReviewReturn,reviewSource,reviewAnchor,reviewFilterStatus,reviewWithoutCursor,reviewAuthorOptions} from "../lib/personal-review";
+import {activeMentionQuery,mentionChoices,mentionsInBody,parseMentionTargets,reviewTargetHref} from "../lib/personal-review";
+import {decodeNotifications,notificationKey,notificationReturn,notificationsHref,parseNotificationQuery,timeAgo} from "../lib/notifications";
 const user="22222222-2222-4222-8222-222222222222",a={user_id:user,label:"@editor"};
 assert.deepEqual(parseMentionTargets([a]),[a]);assert.equal(parseMentionTargets([a,a]),null);assert.equal(parseMentionTargets([ {...a,label:"@bad\n"} ]),null);assert.deepEqual(mentionsInBody("removed",[a]),[]);assert.deepEqual(activeMentionQuery("Question @ed",12),{query:"@ed",start:9,end:12});assert.equal(activeMentionQuery("foo@example",11),null);assert.deepEqual(mentionChoices([a],"@ED"),[a]);
-const query=parseReviewQuery({mode:"mentions",project:"example",before:"2026-12-20T00:00:00Z",beforeId:"91"});assert.equal(query.beforeId,91);assert.equal(parseReviewQuery({mode:"bad",project:"../evil",before:"not-date",beforeId:"1"}).mode,"unresolved");assert.equal(safeReviewReturn("//evil.test/review"),undefined);assert.equal(safeReviewReturn("/review?mode=mentions&evil=1#review-reply-22"),"/review?mode=mentions#review-reply-22");assert.equal(safeReviewReturn(reviewHref(query)),reviewHref(query));
-const href=reviewTargetHref({reply_id:2,commentary_id:3,project_slug:"example",book_slug:"genesis",chapter_number:4,verse_number:5},query)!;const url=new URL(href,"https://drashx.com");assert.equal(url.pathname,"/projects/example/commentary/genesis/4");assert.equal(url.searchParams.get("reply"),"2");assert.equal(url.searchParams.get("commentary"),"3");assert.equal(url.searchParams.get("reviewReturn"),reviewHref(query,2));assert.equal(url.hash,"#verse-number-5");console.log("Review identity, stable return URL, exact reply anchor, and mention selection passed.");
 
-const typed=parseReviewQuery({mode:"activity",project:"example",before:"2026-12-20T00:00:00Z",beforeId:"91",beforeKind:"article"});
-assert.equal(typed.beforeKind,"article");
-const articleReturn=reviewHref(typed,91,"article");
-assert.equal(articleReturn,"/review?mode=activity&project=example&before=2026-12-20T00%3A00%3A00Z&beforeId=91&beforeKind=article#review-article-reply-91");
-assert.equal(safeReviewReturn(articleReturn),articleReturn);
-assert.equal(scopedReviewReturn(articleReturn,"example",91,"article"),articleReturn);
-assert.equal(scopedReviewReturn(articleReturn,"different",91,"article"),undefined);
-assert.equal(scopedReviewReturn(articleReturn,"example",91,"commentary"),undefined);
-assert.equal(scopedReviewReturn(articleReturn,"example",92,"article"),undefined);
-assert.equal(reviewSource("other"),null);assert.notEqual(reviewAnchor(91,"article"),reviewAnchor(91,"commentary"));
-console.log("Typed review cursor and exact source/project return anchors passed.");
+// The list address keeps only what it understands.
+const before="2026-12-20T00:00:00+00:00",uuid="33333333-3333-4333-8333-333333333333";
+assert.deepEqual(parseNotificationQuery({}),{scope:"all",attention:false});
+assert.deepEqual(parseNotificationQuery({project:"../evil",scope:"project",attention:"yes",before:"not-a-date",beforeKey:"commentary:1"}),{scope:"all",attention:false});
+const narrow=parseNotificationQuery({project:"example",scope:"project",attention:"1",before,beforeKey:"article:91"});
+assert.deepEqual(narrow,{project:"example",scope:"project",attention:true,before,beforeKey:"article:91"});
+assert.deepEqual(parseNotificationQuery(Object.fromEntries(new URL(notificationsHref(narrow),"https://drashx.com").searchParams)),narrow);
+assert.equal(notificationsHref({scope:"all",attention:false}),"/review");assert.equal(notificationsHref({project:"example",scope:"all",attention:false}),"/review?project=example");
+for(const bad of ["commentary:0","commentary:1x","update:12","other:1","article:"+uuid,"",null,7])assert.equal(notificationKey(bad),null);
+assert.equal(notificationKey("update:"+uuid),"update:"+uuid);
+const filtered=parseNotificationQuery({project:"example",unread:"1",type:"mention",person:user,only:"7"});
+assert.deepEqual(filtered,{project:"example",scope:"all",attention:false,unread:true,type:"mention",person:user,only:7});
+assert.deepEqual(parseNotificationQuery(Object.fromEntries(new URL(notificationsHref(filtered),"https://drashx.com").searchParams)),filtered);
+assert.equal(parseNotificationQuery({project:"example",scope:"project",only:"7"}).only,undefined);
+assert.deepEqual(parseNotificationQuery({unread:"yes",type:"likes",person:"me",only:"../x"}),{scope:"all",attention:false});
 
+// Coming back lands on the reply that was opened, and nowhere else.
+const back=notificationsHref(narrow,{key:"commentary:2"});
+assert.equal(notificationReturn(back,"commentary",2),back);
+for(const [raw,kind,id] of [[back,"commentary",3],[back,"article",2],["//evil.test/review#notification-commentary-2","commentary",2],["/reviewer#notification-commentary-2","commentary",2],["/review","commentary",2]] as const)assert.equal(notificationReturn(raw,kind,id),undefined);
+assert.equal(notificationReturn("/review?evil=1#notification-commentary-2","commentary",2),"/review#notification-commentary-2");
+const url=new URL(reviewTargetHref({reply_id:2,commentary_id:3,project_slug:"example",book_slug:"genesis",chapter_number:4,verse_number:5},back)!,"https://drashx.com");
+assert.equal(url.pathname,"/projects/example/commentary/genesis/4");assert.equal(url.searchParams.get("reply"),"2");assert.equal(url.searchParams.get("commentary"),"3");assert.equal(url.searchParams.get("reviewReturn"),back);assert.equal(url.hash,"#verse-number-5");
 
-const filtered=parseReviewQuery({mode:"activity",project:"example",status:"unresolved",user,before:"2026-12-20T00:00:00Z",beforeId:"91",beforeKind:"article"});
-assert.equal(filtered.status,"unresolved");assert.equal(filtered.user,user);assert.equal(reviewFilterStatus(filtered),"unresolved");
-assert.equal(reviewFilterStatus({mode:"unresolved"}),"unresolved");assert.equal(reviewFilterStatus({mode:"activity"}),"all");
-const returnFiltered=reviewHref(filtered,91,"article");
-assert.equal(safeReviewReturn(returnFiltered),returnFiltered);
-assert.equal(scopedReviewReturn(returnFiltered,"example",91,"article"),returnFiltered);
-assert.equal(parseReviewQuery({status:"read",user:"not-uuid"}).user,undefined);
-assert.equal(parseReviewQuery({status:"read",user:"not-uuid"}).status,undefined);
-assert.deepEqual(reviewWithoutCursor(filtered),{mode:"activity",project:"example",status:"unresolved",user});
-assert.deepEqual(reviewAuthorOptions([a]),[{value:user,label:"@editor"}]);assert.equal(reviewAuthorOptions([a,a]),null);
-assert.equal(reviewAuthorOptions([{user_id:"bad",label:"Private name"}]),null);
-assert.equal(reviewAuthorOptions([{...a,label:"Name\nwith control"}]),null);
-console.log("Review status/author validation, filter-preserving typed return and cursor reset passed.");
-
-assert.deepEqual(reviewAuthorOptions([{user_id:"22100000-0000-4000-8000-000000000001",label:"Collaborator · deadbeef"}]),[{value:"22100000-0000-4000-8000-000000000001",label:"Former collaborator"}]);
+// One unreadable row fails the whole page; it is never shown as empty.
+const reply={key:"commentary:2",kind:"commentary",project_id:1,project_title:"Example",item_title:"Note",book_title:"Genesis",chapter_number:4,verse_number:5,author_id:user,snippet:"Why?",created_at:before,unread:true,resolved:true,mentioned:false,direct_reply:true};
+const update={...reply,key:"update:"+uuid,kind:"update",item_title:"News",book_title:null,chapter_number:null,verse_number:null,author_id:null,snippet:null,resolved:false,unread:false,direct_reply:false};
+const page=decodeNotifications({items:[reply,update],waiting:1,people:[{id:user,project_id:1},{id:"bad"}],projects:[{id:1,title:"Example"},{id:-1,title:"x"}]})!;assert.equal(page.waiting,1);assert.deepEqual(page.projects,[{id:1,title:"Example"}]);assert.deepEqual(page.people,[{id:user,projectId:1}]);
+assert.deepEqual(page.items.map(i=>[i.place,i.unread,i.resolved,i.toMe]),[["Genesis 4:5",true,true,true],[null,false,false,false]]);
+for(const bad of [null,{items:[]},{items:[reply],waiting:-1,people:[],projects:[]},{items:[reply,reply],waiting:0,people:[],projects:[]},{items:[{...reply,key:"article:2"}],waiting:0,people:[],projects:[]},{items:[{...reply,created_at:"soon"}],waiting:0,people:[],projects:[]},{items:[{...reply,snippet:null}],waiting:0,people:[],projects:[]},{items:[reply],waiting:1}])assert.equal(decodeNotifications(bad),null);
+const at=Date.parse("2026-12-26T12:00:00Z");
+for(const [iso,shown] of [["2026-12-26T11:59:30Z","just now"],["2026-12-26T11:28:00Z","32 min ago"],["2026-12-26T09:00:00Z","3 hr ago"],["2026-12-25T10:00:00Z","1 day ago"],["2026-12-24T10:00:00Z","last Thursday"],["2026-12-19T10:00:00Z","1 week ago"],["2026-12-10T10:00:00Z","2 weeks ago"],["2026-11-01T10:00:00Z","Nov 1, 2026"],["2026-12-26T12:05:00Z","just now"]])assert.equal(timeAgo(iso,at,"UTC"),shown);
+console.log("Mention selection, notification address, exact return and decoding passed.");

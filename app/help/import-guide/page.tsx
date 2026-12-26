@@ -1,9 +1,10 @@
 import { PageHeader } from "@/app/components/page-header";
 import { pageFrame } from "@/app/components/page-frame";
+import { publicMetadata } from "@/lib/public-page-metadata";
 import type {Metadata} from "next";
 import { Download } from "lucide-react";
 import { accountSecondaryButtonClass } from "@/app/components/account-fields";
-export const metadata:Metadata={title:"Import guide · DrashX",description:"Download the exact DrashX commentary and custom translation CSV templates and learn how to prepare verse-linked writing."};
+export const metadata: Metadata = publicMetadata("Import guide · DrashX", "Download the exact DrashX commentary and custom translation CSV templates and learn how to prepare verse-linked writing.", "/help/import-guide");
 const fields=[
  ["book_osis, chapter, verse","Required. Exact case-sensitive canonical book code (Gen, Matt, 1Sam), and positive numbers in the source file’s selected numbering."],
  ["end_verse","Commentary only; optional later verse in the same chapter. Every intermediate verse must resolve unambiguously."],

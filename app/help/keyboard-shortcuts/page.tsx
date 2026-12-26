@@ -1,11 +1,9 @@
 import { pageFrame } from "@/app/components/page-frame";
+import { publicMetadata } from "@/lib/public-page-metadata";
 import { InformationPageHeading } from "@/app/components/information-page-heading";
 import type { Metadata } from "next";
 
-export const metadata: Metadata = {
-  title: "Keyboard shortcuts · DrashX",
-  description: "Keyboard shortcuts for the DrashX reader, word study, and profile menu.",
-};
+export const metadata: Metadata = publicMetadata("Keyboard shortcuts · DrashX", "Learn useful DrashX keyboard shortcuts for reading, search and writing.", "/help/keyboard-shortcuts");
 
 const shortcutGroups = [
   {

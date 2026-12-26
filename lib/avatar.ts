@@ -43,6 +43,11 @@ export type AvatarField = keyof typeof avatarOptions;
 export type Avatar = { [K in AvatarField]: (typeof avatarOptions)[K][number] };
 export const avatarFields = Object.keys(avatarOptions) as AvatarField[];
 
+/** The stored catalog is append-only: old wing recipes and SVG codes still
+ * decode, but neither wing is a new choice in either avatar builder. */
+export const selectableAvatarExtras: readonly Avatar["extra"][] =
+  avatarOptions.extra.filter(value => value !== "angel-wings" && value !== "demon-wings");
+
 /** Where the builder starts. */
 export const startingAvatar: Avatar = {
   face: "broad", skin: "warm", marks: "none", age: "0", blush: "3", noseSize: "3", hair: "tousled", hairColor: "brown", sidelocks: "none", beard: "none", mustache: "none", beardColor: "brown", brows: "natural", browHeight: "3", eyes: "open", eyeSize: "3", mouth: "gentle", mouthSize: "3", lipColor: "none",
@@ -67,8 +72,8 @@ export function readAvatarCode(code: string): Avatar | null {
   const entries = avatarFields.map((field, index) => [field, avatarOptions[field][digits.indexOf(code[index + 1])]]);
   return entries.every(([, value]) => value !== undefined) ? Object.fromEntries(entries) as Avatar : null;
 }
-/** Navigation uses the same portrait without its saved background. Separate immutable addresses prevent cache mixing. */
-export const avatarSrc = (avatar: Avatar, variant: "default" | "navigation" = "default") => `/avatars/${avatarCode(avatar)}${variant === "navigation" ? "-nav" : ""}.svg`;
+/** Navigation uses a flat head-only portrait. The versioned suffix leaves both regular and legacy immutable image URLs intact. */
+export const avatarSrc = (avatar: Avatar, variant: "default" | "navigation" = "default") => `/avatars/${avatarCode(avatar)}${variant === "navigation" ? "-nav2" : ""}.svg`;
 
 /** The owner's avatar as every shell shows it. */
 export const ownerAvatar = (row: { avatar_look?: unknown } | null | undefined): Avatar | null => parseAvatar(row?.avatar_look);
@@ -80,6 +85,7 @@ export const hatCoversEars = (hat: Avatar["hat"]) => ["hijab", "veil"].includes(
 /** A new look that keeps what the person decides for themselves: skin, face, age, and anything religious. */
 export function shuffleAvatar(current: Avatar, random: () => number = Math.random): Avatar {
   const own = ["thobe", "clerical", "tallit"], plainHats = ["none", "fedora", "flat-cap", "beanie", "cap", "cap-backwards", "cap-sideways"], extras = ["none", "bow-tie", "rose"];
+  const canKeepExtra = selectableAvatarExtras.includes(current.extra);
   const pick = <K extends AvatarField>(field: K, usuallyFirst = 0, from: readonly string[] = avatarOptions[field]) =>
     (random() < usuallyFirst ? from[0] : from[Math.floor(random() * from.length)]) as Avatar[K];
   const beard = current.beard !== "none" || current.mustache !== "none";
@@ -88,6 +94,6 @@ export function shuffleAvatar(current: Avatar, random: () => number = Math.rando
     beard: beard ? pick("beard") : "none", mustache: beard ? pick("mustache") : "none", beardColor: pick("beardColor"), glasses: pick("glasses", .5), glassesColor: pick("glassesColor"), glassesSecond: pick("glassesSecond"),
     hat: plainHats.includes(current.hat) ? pick("hat", .7, plainHats) : current.hat, hatColor: pick("hatColor"), hatSecond: pick("hatSecond"),
     outfit: own.includes(current.outfit) ? current.outfit : pick("outfit", 0, avatarOptions.outfit.filter(value => !own.includes(value))), outfitColor: pick("outfitColor"), outfitSecond: pick("outfitSecond"),
-    ears: pick("ears", .7), extra: extras.includes(current.extra) ? pick("extra", .8, extras) : current.extra, background: pick("background"),
+    ears: pick("ears", .7), extra: !canKeepExtra || extras.includes(current.extra) ? pick("extra", .8, extras) : current.extra, background: pick("background"),
   };
 }
