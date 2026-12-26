@@ -21,6 +21,15 @@ Branch `claude/one-notifications-list`, from main. **Run migration `202612260200
 - Opening a row marks it read and goes to the exact reply; the way back returns to the same view.
 - Removed: the separate All people menu, Show resolved, and four older versions of the page kept for databases that no longer exist. (#700)
 
+### Translating more than the Bible, awaiting review
+Branch `claude/collection-translations`, from main. **Run migration `20261226030000_collection_translation_editing.sql` first**.
+
+- One list now says which texts a project can translate and from which edition. It replaces the Bible-only checks repeated in thirteen database functions.
+- Only the Tanakh and New Testament are on, so nothing changes for anyone yet. The Book of Mormon (1920 edition) is listed and off.
+- An edition whose license forbids changes, such as ClearQuran, cannot be switched on. Base texts are never written.
+- A direct request can no longer store an edit on a read-only text. The editor never offered this, but the database accepted it. The translation and footnote tables now refuse it too, not only the save functions.
+- Not included yet: Find & Replace for other collections, and starting a project from one (#670). (#502)
+
 ### Start a project from your own translation, awaiting review
 Branch `claude/start-from-translation`, from main. **Run migration `20261226010000_start_from_translation.sql` after `20261226000000` first**; without it New project is unchanged. It appears only while import (#280) and named translations (#456) are both on, and only with Pro.
 

@@ -1,14 +1,22 @@
-import {parseProjectTranslationBase,type ProjectTranslationBase} from "./project-translation-base";
+import {scriptureCollection,EXPANSION_COLLECTIONS,type ScriptureWork} from "@/data/scripture-collections";
+import {editableCatalogRights} from "./catalog-rights";
+import {parseProjectTranslationBase,standardTranslationSlug,type ProjectTranslationBase} from "./project-translation-base";
 
 export type NamedProjectTranslation = {
-  workId:number; workSlug:"tanakh"|"nt"; workTitle:string;
+  workId:number; workSlug:ScriptureWork; workTitle:string;
   editionId:number|null; name:string|null; revision:number;
-  baseEdition:ProjectTranslationBase; originalSlug:"jps-1917"|"web"|"asv-1901";
+  baseEdition:ProjectTranslationBase; /** The edition it was edited from, fixed per work. */ originalSlug:string;
   legacy:boolean; consistent:boolean;
   /** Optional explicitly saved metadata for this work edition. */
   abbreviation?:string|null; editionYear?:number|null; metadataAvailable?:boolean;
 };
 export type NamedTranslationState={state:"off"|"unavailable"}|{state:"ready";editable:boolean;items:NamedProjectTranslation[]};
+
+const bible=(work:unknown):work is "tanakh"|"nt"=>work==="tanakh"||work==="nt";
+/** A text whose license forbids changes is refused here even if the server offered it. */
+const editableWork=(work:unknown):work is ScriptureWork=>bible(work)||EXPANSION_COLLECTIONS.some(collection=>collection.id===work&&editableCatalogRights(collection.translation));
+/** The American Standard Version covers the Bible only; another collection always keeps its own base. */
+const expectedOriginal=(work:ScriptureWork,base:ProjectTranslationBase)=>bible(work)&&base==="asv-1901"?"asv-1901":standardTranslationSlug(work);
 
 export function normalizeNamedTranslation(raw:unknown):string|null{
   if(typeof raw!=="string")return null;
@@ -55,7 +63,7 @@ export function positiveNamedId(value:unknown):number|null{
 export function decodeNamedTranslations(raw:unknown):NamedTranslationState{
   if(!raw||typeof raw!=="object")return {state:"off"};
   const root=raw as Record<string,unknown>;
-  if(typeof root.editable!=="boolean"||!Array.isArray(root.items)||root.items.length>2)return {state:"unavailable"};
+  if(typeof root.editable!=="boolean"||!Array.isArray(root.items)||root.items.length>2+EXPANSION_COLLECTIONS.length)return {state:"unavailable"};
   const items:NamedProjectTranslation[]=[];
   for(const item of root.items){
     if(!item||typeof item!=="object")return {state:"unavailable"};
@@ -64,16 +72,19 @@ export function decodeNamedTranslations(raw:unknown):NamedTranslationState{
     const base=parseProjectTranslationBase(baseEdition);
     const metadataAvailable=root.metadataAvailable===true;
     const metadata=parseNamedTranslationMetadata(abbreviation,editionYear);
-    if(!normalizedWork||(workSlug!=="tanakh"&&workSlug!=="nt")||typeof workTitle!=="string"||!workTitle.trim()
+    if(!normalizedWork||!editableWork(workSlug)||typeof workTitle!=="string"||!workTitle.trim()
       ||(editionId!==null&&normalizedEdition===null)||typeof revision!=="number"||!Number.isSafeInteger(revision)||revision<0
       ||(normalizedEdition===null?(name!==null||revision!==0):(!normalizeNamedTranslation(name)||revision<1))
       ||!metadata||metadataAvailable&&(abbreviation===undefined||editionYear===undefined||abbreviation!==metadata.abbreviation||editionYear!==metadata.editionYear)||!normalizedEdition&&(metadata.abbreviation!==null||metadata.editionYear!==null)
-      ||!base||originalSlug!==(base==="asv-1901"?"asv-1901":workSlug==="tanakh"?"jps-1917":"web")
+      ||!base||originalSlug!==expectedOriginal(workSlug,base)
       ||typeof legacy!=="boolean"||typeof consistent!=="boolean"||items.some(x=>x.workId===normalizedWork||x.workSlug===workSlug))return {state:"unavailable"};
-    items.push({workId:normalizedWork,workSlug,workTitle,editionId:normalizedEdition,name:name as string|null,revision,baseEdition:base,originalSlug:originalSlug as NamedProjectTranslation["originalSlug"],legacy,consistent,...(metadataAvailable?{...metadata,metadataAvailable:true}:{})});
+    items.push({workId:normalizedWork,workSlug,workTitle,editionId:normalizedEdition,name:name as string|null,revision,baseEdition:base,originalSlug:originalSlug as string,legacy,consistent,...(metadataAvailable?{...metadata,metadataAvailable:true}:{})});
   }
   return {state:"ready",editable:root.editable,items};
 }
 export function originalNamedTranslationLabel(edition:NamedProjectTranslation){
-  return edition.originalSlug==="web"?"World English Bible":edition.originalSlug==="jps-1917"?"JPS 1917":"American Standard Version (1901)";
+  if(edition.originalSlug==="web")return "World English Bible";
+  if(edition.originalSlug==="jps-1917")return "JPS 1917";
+  if(edition.originalSlug==="asv-1901")return "American Standard Version (1901)";
+  return scriptureCollection(edition.workSlug)?.translationTitle??edition.workTitle;
 }
