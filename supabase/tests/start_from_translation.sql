@@ -19,7 +19,9 @@ insert into public.project_translation_settings(project_id,edition) select p,'as
 insert into public.project_verse_translations(project_id,verse_id,body,is_edited,updated_by,base_edition) select p,id,'Wording '||n,true,pg_temp.u(case when n=3 then 2 else 1 end),'asv-1901' from f,v where v.nt or n=1;
 insert into public.project_verse_translation_footnotes(project_id,verse_id,sort_order,body) select p,id,1,'Note '||n from f,v where v.nt;
 insert into private.project_revisions(project_id,kind,entity_id,content,replaced_by) select p,'translation',id,'{}',pg_temp.u(2) from f,v where v.nt and n=4;
-insert into private.project_named_translation_editions(project_id,work_id,display_name,base_edition,revision) select p,nt,'Numash','asv-1901',3 from f;
+insert into private.project_named_translation_editions(project_id,work_id,display_name,base_edition,revision,abbreviation,edition_year) select p,nt,'Numash','asv-1901',3,'NMSH',2026 from f;
+-- Only Find & Replace changed verse 2, and the editor's verse 3. Verse 1 was edited by hand.
+insert into private.project_bulk_translation_only(project_id,verse_id) select p,id from f,v where v.nt and n in (2,3);
 insert into public.commentaries(project_id,verse_id,author_id,sort_order,kind,title,body) select p,id,pg_temp.u(1),1,'callout','T','Never copied' from f,v where v.nt and n=1;
 create temporary table e as select id from private.project_named_translation_editions where project_id=(select p from f);
 grant select on e to authenticated;
@@ -44,6 +46,8 @@ do $$ declare r jsonb:=public.my_start_translations();made bigint;begin
  if exists(select 1 from public.commentaries where project_id=made) or (select count(*) from public.project_members where project_id=made)<>1 then raise exception 'copied too much';end if;
  r:=public.my_project_named_translations(made);
  if r#>>'{items,0,name}'<>'Numash' or r#>>'{items,0,revision}'<>'1' or r#>>'{items,0,consistent}'<>'true' or (r#>>'{items,0,editionId}')::bigint=(select id from e) then raise exception 'edition %',r;end if;
+ if r#>>'{items,0,abbreviation}'<>'NMSH' or r#>>'{items,0,editionYear}'<>'2026' then raise exception 'abbreviation and year %',r;end if;
+ if public.project_bulk_translation_verses(made,(select array_agg(id) from v))<>(select array_agg(id) from v where nt and n=2) or public.project_bulk_translation_verses((select p from f),(select array_agg(id) from v))<>(select array_agg(id order by id) from v where nt and n in (2,3)) then raise exception 'bulk marks';end if;
  if (select count(*) from public.project_verse_translations where project_id=(select p from f))<>5 then raise exception 'source changed';end if;
  -- The copy can itself be a start, and later edits there stay there.
  update public.project_verse_translations set body='Changed' where project_id=made;
@@ -51,6 +55,15 @@ do $$ declare r jsonb:=public.my_start_translations();made bigint;begin
 end $$;
 -- With the same number of verses, a new wording, a new footnote or a new co-author each make the earlier choice stale.
 create temporary table kept as select pg_temp.seen() d;
+-- A new abbreviation or year moves the source's revision, so an earlier choice is stale; a hand edit since then is copied as one; and no year stays no year.
+reset role;update private.project_named_translation_editions set abbreviation='NEW',edition_year=null,revision=4 where id=(select id from e);delete from private.project_bulk_translation_only where project_id=(select p from f);set local role authenticated;
+do $$ declare made bigint;r jsonb;begin
+ if pg_temp.start('qa-s5',3,(select d from kept)) is not null or exists(select 1 from public.projects where slug='qa-s5') then raise exception 'stale abbreviation';end if;
+ if pg_temp.start('qa-s5',4,(select d from kept))<>'qa-s5' then raise exception 'slug 5';end if;
+ select id into made from public.projects where slug='qa-s5';r:=public.my_project_named_translations(made);
+ if r#>>'{items,0,abbreviation}'<>'NEW' or r#>>'{items,0,editionYear}' is not null or public.project_bulk_translation_verses(made,(select array_agg(id) from v))<>'{}' then raise exception 'copied details %',r;end if;
+end $$;
+reset role;update private.project_named_translation_editions set revision=3 where id=(select id from e);set local role authenticated;
 update public.project_verse_translation_footnotes set body='Other note' where project_id=(select p from f) and body='Note 1';
 do $$ begin if pg_temp.start('qa-s4',3,(select d from kept)) is not null then raise exception 'footnote changed';end if;end $$;
 update kept set d=pg_temp.seen();
