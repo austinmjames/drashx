@@ -12,14 +12,23 @@ type Preview = ReturnType<typeof profilePreview>;
 const profileLink = `${actionButtonClass("tonal")} min-w-0 max-w-full`;
 
 /** The person's picture, or the plain mark when there is none to show. */
-export function ProfileArt({preview,localImage}:{preview:Preview;localImage?:string|null}) {
-  return preview.avatar?<ProfileAvatar style={preview.avatar} className="size-14 sm:size-16 text-xl"/>:preview.photoVisible&&(localImage?.startsWith("blob:")||preview.image?.startsWith("data:image/webp;base64,"))
-    ? <Image src={localImage?.startsWith("blob:")?localImage:preview.image!} alt="" width={64} height={64} unoptimized className="size-14 shrink-0 rounded-full object-cover sm:size-16"/>
-    : <span aria-hidden="true" className="inline-flex size-14 shrink-0 items-center justify-center rounded-full bg-fg-primary/10 text-fg-primary sm:size-16"><UserRound className="size-6" /></span>;
+export function ProfileArt({preview,localImage,large=false}:{preview:Preview;localImage?:string|null;large?:boolean}) {
+  const box=large?"size-18 sm:size-24":"size-14 sm:size-16";
+  return preview.avatar?<ProfileAvatar style={preview.avatar} className={box+(large?" text-3xl":" text-xl")}/>:preview.photoVisible&&(localImage?.startsWith("blob:")||preview.image?.startsWith("data:image/webp;base64,"))
+    ? <Image src={localImage?.startsWith("blob:")?localImage:preview.image!} alt="" width={96} height={96} unoptimized className={box+" shrink-0 rounded-full object-cover"}/>
+    : <span aria-hidden="true" className={box+" inline-flex shrink-0 items-center justify-center rounded-full bg-fg-primary/10 text-fg-primary"}><UserRound className={large?"size-10":"size-6"} /></span>;
 }
 
-/** Everything a person chose to show below their name: on the card, and straight on their public page. */
-export function ProfileDetails({preview,heading:SectionHeading}:{preview:Preview;heading:"h2"|"h3"|"h4"}) {
+/** The short facts a person chose to show, for the header of their public page. */
+export function profileFacts(preview:Preview):(readonly [string,string])[] {
+  const count=(value:number|null)=>value===null?undefined:value.toLocaleString("en-US");
+  return ([["Religion",preview.religion],["Tradition",preview.denomination],["Language",languageLabel.get(preview.primaryLanguage)],
+    [preview.followers===1?"Follower":"Followers",count(preview.followers)],["Following",count(preview.following)]] as const).flatMap(([name,value])=>value?[[name,value] as const]:[]);
+}
+
+/** Everything a person chose to show below their name. `headed` leaves out what their public page's header already says. */
+export function ProfileDetails({preview:shown,heading:SectionHeading,headed=false}:{preview:Preview;heading:"h2"|"h3"|"h4";headed?:boolean}) {
+  const preview=headed?{...shown,status:"",religion:"",denomination:"",primaryLanguage:"",followers:null,following:null}:shown;
   const author=httpsProfileUrl(preview.authorUrl), organization=httpsProfileUrl(preview.organizationUrl), bookstore=bookstoreLink(preview.bookstoreUrl);
   const interests = preview.interests.filter(key=>Object.hasOwn(interestLabels,key));
   const details = [

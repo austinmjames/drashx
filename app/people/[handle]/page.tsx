@@ -13,8 +13,10 @@ import { connection } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { supabaseEnv } from "@/lib/supabase/env";
 import { isPublishedProfile, publishedPreview } from "@/lib/public-profile";
-import { ProfileArt, ProfileDetails } from "@/app/profile/profile-card";
+import { ProfileArt, ProfileDetails, profileFacts } from "@/app/profile/profile-card";
 import { PublicEditLink, PublicIdentityHeader } from "@/app/components/public-identity-header";
+import { PublicShareButton } from "@/app/components/public-share-button";
+import { siteUrl } from "@/lib/site-url";
 import { publicProjectDate } from "@/lib/public-project-publication";
 import { decodeProfileFollowState } from "@/lib/profile-follow";
 import { FollowProfileButton, GuestFollowProfileLink } from "./follow-profile";
@@ -24,19 +26,21 @@ import { Skeleton } from "@/app/components/skeleton";
 
 export const metadata: Metadata={title:"Public profile · DrashX",robots:{index:false,follow:true}};
 
-/** Edit for the person themselves; Message, Follow and the rest for everyone else. */
-async function ProfileActions({handle,saved}:{handle:string;saved:boolean}){
+/** Edit for the person themselves; Message, Follow and the rest for everyone else. Share is for all: the page is already public. */
+async function ProfileActions({handle,name,saved}:{handle:string;name:string;saved:boolean}){
+  const share=<PublicShareButton url={siteUrl()+"/people/"+handle} title={name} label="Share profile"/>;
   const {supabase,user}=await currentUser();
-  if(!supabase||!user)return <><GuestFollowProfileLink handle={handle}/><MoreProfileActions handle={handle} initial={null}/></>;
+  if(!supabase||!user)return <><GuestFollowProfileLink handle={handle}/>{share}<MoreProfileActions handle={handle} initial={null}/></>;
   const [block,follow,own,entry]=await Promise.all([supabase.rpc("profile_block_state",{p_handle:handle}),supabase.rpc("profile_follow_state",{p_handle:handle}),supabase.rpc("my_username_status"),supabase.rpc("message_entry",{p_handle:handle})]);
   // The signed-in person's own username, never one the caller supplies.
-  if(!own.error&&own.data?.handle===handle)return <>{saved&&<RedirectSuccessToast message="Profile saved." parameter="saved"/>}<PublicEditLink href="/profile" label="Edit profile"/></>;
+  if(!own.error&&own.data?.handle===handle)return <>{saved&&<RedirectSuccessToast message="Profile saved." parameter="saved"/>}<PublicEditLink href="/profile" label="Edit profile"/>{share}</>;
   const blocked=!block.error&&typeof block.data==="boolean"?block.data:null;
   const messageHref=entry.error?null:messageEntryHref(entry.data,handle);
   const following=follow.error?null:decodeProfileFollowState(follow.data);
   return <>
     {messageHref&&!blocked&&<Link prefetch={false} href={messageHref} className={actionButtonClass("quiet")}><MessagesSquare className="size-4 shrink-0" aria-hidden="true"/>Message</Link>}
     {following&&<FollowProfileButton handle={handle} initial={following}/>}
+    {share}
     <MoreProfileActions handle={handle} initial={blocked}/>
   </>;
 }
@@ -59,9 +63,10 @@ async function PublicProfile({params,searchParams}:{params:Promise<{handle:strin
   const preview=publishedPreview(data),joined=!joinedResult.error&&typeof joinedResult.data==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(joinedResult.data)?joinedResult.data:null;
   return <main className="mx-auto grid w-full max-w-3xl min-w-0 flex-1 content-start gap-4 px-4 py-4 sm:px-6 sm:py-6 lg:has-[aside]:max-w-6xl lg:has-[aside]:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]"><div className="grid min-w-0 content-start gap-4">
     <article aria-label="Public profile" className="grid min-w-0 gap-4 wrap-anywhere">
-      <PublicIdentityHeader label="Public profile header" art={<ProfileArt preview={preview}/>} title={preview.name||"Name"} username={preview.handle} facts={joined?[["Joined",<time key="joined" dateTime={joined}>{publicProjectDate(joined)}</time>]]:[]}
-        actions={<Suspense fallback={<Skeleton className="h-11 w-28 rounded-full"/>}><ProfileActions handle={handle} saved={(await searchParams).saved==="1"}/></Suspense>}/>
-      <ProfileDetails preview={preview} heading="h2"/>
+      <PublicIdentityHeader label="Public profile header" art={<ProfileArt preview={preview} large/>} title={preview.name||"Name"} username={preview.handle} summary={preview.status}
+        facts={[...joined?[["Joined",<time key="joined" dateTime={joined}>{publicProjectDate(joined)}</time>] as const]:[],...profileFacts(preview)]}
+        actions={<Suspense fallback={<Skeleton className="h-11 w-28 rounded-full"/>}><ProfileActions handle={handle} name={preview.name||"@"+handle} saved={(await searchParams).saved==="1"}/></Suspense>}/>
+      <ProfileDetails preview={preview} heading="h2" headed/>
     </article>
     {portfolio&&<PublicPortfolio value={portfolio}/>}</div>{recommendations&&<RecommendationList {...recommendations}/>}</main>;
 }
