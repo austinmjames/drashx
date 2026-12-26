@@ -6,7 +6,8 @@ import {geographyLayers} from "@/lib/world-map";
 
 /** Drag to move, scroll, pinch or double-tap to zoom, as on any map. At its closest, a double tap goes back to the start,
  * so one finger is enough. With the map focused: arrow keys, plus, minus and 0. */
-export function useWorldViewport(world:MapRegion,initial:MapViewport=mapViewportDefault){
+/** `home` is where 0 and a cleared search return. */
+export function useWorldViewport(world:MapRegion,initial:MapViewport=mapViewportDefault,home:MapViewport=initial){
  const {width,height}=world;
  const [view,setView]=useState(initial),[markerScale,setMarkerScale]=useState(2);
  const ref=useRef<SVGSVGElement>(null),pointers=useRef(new Map<number,{x:number;y:number;startX:number;startY:number}>()),dragged=useRef(false),lastTap=useRef({at:0,x:0,y:0}),viewZoom=useRef(initial.zoom);
@@ -26,7 +27,7 @@ export function useWorldViewport(world:MapRegion,initial:MapViewport=mapViewport
  const zoom=useCallback((factor:number,x=.5,y=.5)=>setView(v=>zoomMapViewport(v,width,height,factor,x,y,worldZoomMax)),[width,height]);
  const pan=useCallback((dx:number,dy:number)=>setView(v=>panMapViewport(v,width,height,dx,dy,worldZoomMax)),[width,height]);
  const fit=useCallback((points:readonly (readonly [number,number])[])=>setView(fitMapViewport(points,width,height)),[width,height]);
- const [home]=useState(initial),reset=useCallback(()=>setView(home),[home]);
+ const [start]=useState(home),reset=useCallback(()=>setView(start),[start]);
  /** Map position under a pointer, or null before layout. */
  const locate=(e:{clientX:number;clientY:number}):[number,number]|null=>{
   const box=ref.current?.getBoundingClientRect();if(!box?.width||!box.height)return null;
