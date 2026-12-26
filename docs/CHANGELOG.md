@@ -73,6 +73,7 @@ Branch `claude/avatar-refresh`, from main. **Run migration `20261225190000_avata
 ### Local candidate, awaiting review
 Branch `claude/search-citations-approvals`, built on #589, which must merge first. Nothing here is applied to the hosted database.
 
+- Library > Resources > Maps opens on the whole world, and 0 or an empty search returns there. Choosing or searching a place still moves to it. Pins that cover each other spread out on the first press. No migration. (#492)
 - Unavailable controls look the same everywhere: shared buttons turn gray and are no longer faded a second time, and every other control uses one strength instead of seven. `scripts/verify-design-primitives.ts` keeps it that way. No migration. (#332)
 - Project icon, profile card and the referral notice open on their title, not on a button, so a tap no longer shows a ring around Close. Tab still rings Close, and closing returns to what was tapped. No migration. (#332)
 - The phone and tablet navigation bar shows icons only and is shorter (54px). Names stay for screen readers, on hover, and beside the icon in keyboard focus. On desktop the DX mark sits over the side rail's icons, open or closed. On tablets, notices and the analytics question no longer cover the bar. The User Guide names the current places: Library, Articles, Notifications and Profile. No migration. (#332, #390, #584, #586, #587)
