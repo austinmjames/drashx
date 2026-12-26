@@ -63,27 +63,27 @@ try{
  let ready=false;for(let i=0;i<120&&!ready;i++){try{ready=(await get("/")).ok}catch{}if(!ready)await sleep(250)}assert(ready);
  const profilePath=`/people/${profile.handle}`,projectPath=`/published-projects/${publicId}`;
  for(const ua of ["Twitterbot/1.0","Discordbot/2.0","facebookexternalhit/1.1","Slackbot-LinkExpanding 1.0","LinkedInBot/1.0","Mozilla/5.0"]){
-  const home=await metadata("/",ua);assert.equal(home.res.status,200);assert.match(home.head,/\/share\/home-v4\.png/);assert.match(home.head,/Bookmaking/);assert(!home.head.includes("Read the original text"));assert(!home.tags.includes("/share/card.png"));
+  const home=await metadata("/",ua);assert.equal(home.res.status,200);assert.match(home.head,/\/share\/home-v5\.png/);assert.match(home.head,/Collaborate/);assert.match(home.head,/collaborate on translations and commentary/);assert.match(home.head,/Research\. Collaborate\. Create\./);assert(!home.head.includes("Read the original text"));assert(!home.tags.includes("/share/card.png"));
   for(const [path,title] of [[profilePath,profile.public_name],[projectPath,project.title]]){
    const got=await metadata(path,ua);const target=ua==="Mozilla/5.0"?got.tags:got.head;
    assert(target.includes(title),`${ua} ${path}: ${target.slice(0,1000)}`);assert(target.includes(`https://www.drashx.com${path}/card.png?v=4`));for(const tag of ["og:site_name","og:image:width","og:image:height","og:image:alt","twitter:card","twitter:image:alt","canonical"])assert(target.includes(tag),tag);
    assert(!target.includes("Private status sentinel")&&!target.includes("Private religion sentinel"));assert.match(got.res.headers.get("cache-control"),/no-store/);
   }
  }
- const home=await validatePng("/share/home-v4.png"),profileImage=await validatePng(profilePath+"/card.png?v=4"),projectImage=await validatePng(projectPath+"/card.png?v=4");
- assert.equal(new Set([home,profileImage,projectImage].map(hash)).size,3);
+ const previous=await validatePng("/share/home-v4.png"),home=await validatePng("/share/home-v5.png"),profileImage=await validatePng(profilePath+"/card.png?v=4"),projectImage=await validatePng(projectPath+"/card.png?v=4");
+ assert.equal(new Set([previous,home,profileImage,projectImage].map(hash)).size,4);
  const signed={cookie:`sb-127-auth-token=${session}`};
  const guest=await metadata(profilePath,"Twitterbot/1.0"),owner=await metadata(profilePath,"Twitterbot/1.0",signed);assert.equal(owner.res.status,200,`owner path: ${owner.res.headers.get("location")}`);assert.equal(guest.head,owner.head);
  for(const testState of ["unlisted","private","revoked"]){
   state=testState;for(const extra of [{},signed]){
-   const got=await metadata(profilePath,"Twitterbot/1.0",extra);assert(!got.head.includes(profile.public_name));if(got.res.status===307&&extra.cookie&&testState!=="unlisted"){assert(got.res.headers.get("location")?.endsWith("/profile/view"));continue;}assert(got.head.includes("home-v4.png")&&got.head.includes("noindex"));
+   const got=await metadata(profilePath,"Twitterbot/1.0",extra);assert(!got.head.includes(profile.public_name));if(got.res.status===307&&extra.cookie&&testState!=="unlisted"){assert(got.res.headers.get("location")?.endsWith("/profile/view"));continue;}assert(got.head.includes("home-v5.png")&&got.head.includes("noindex"));
    // The page's HTTP status may be a streaming 200 with a not-found body; privacy is checked in actual tags and bytes.
    assert.match(got.res.headers.get("cache-control"),/no-store/);
   }
   const card=await validatePng(profilePath+"/card.png?v=4",404);assert.equal(hash(card),hash(home));console.log(`${testState} profile: generic metadata and image, including authenticated cookie`);
  }
  state="public";projectVisible=false;
- const revoked=await metadata(projectPath,"Twitterbot/1.0",signed);assert(!revoked.head.includes(project.title));assert(revoked.head.includes("home-v4.png"));assert.equal(hash(await validatePng(projectPath+"/card.png?v=4",404)),hash(home));
+ const revoked=await metadata(projectPath,"Twitterbot/1.0",signed);assert(!revoked.head.includes(project.title));assert(revoked.head.includes("home-v5.png"));assert.equal(hash(await validatePng(projectPath+"/card.png?v=4",404)),hash(home));
  for(const path of ["/people/invalid!", "/people/missing-profile", "/published-projects/invalid"]){const got=await metadata(path,"Twitterbot/1.0");assert(!got.head.includes(profile.public_name)&&!got.head.includes(project.title));assert.equal(hash(await validatePng(path+"/card.png",404)),hash(home));}
  assert(rpcCalls.filter(r=>["read_public_profile","search_public_profiles","read_published_project"].includes(r.name)).every(r=>!r.id),"all identity RPCs use anonymous provider access");
  projectVisible=true;project.title=longName;profile.public_name=longName;const unicode=await validatePng(projectPath+"/card.png?v=4"),unicodeProfile=await validatePng(profilePath+"/card.png?v=4");
@@ -96,7 +96,7 @@ try{
    if(evidence)await page.screenshot({path:`${evidence}/rich-cards-${width}.png`,fullPage:true});
    await context.close();
  }
- assert.equal(hash(await readFile("public/share/home-v4.png")),hash(home));
+ assert.equal(hash(await readFile("public/share/home-v5.png")),hash(home));
  if(evidence){for(const [name,bytes] of [["home",home],["profile",profileImage],["project",projectImage],["unicode",unicode],["unicode-profile",unicodeProfile]])await writeFile(`${evidence}/${name}.png`,bytes);}
  assert.match((await metadata("/read/genesis/1","Twitterbot/1.0")).head,/\/share\/genesis\/1\/card.png/);
  console.log("Verified six crawler/browser user agents, public/anonymous/owner/revocation metadata, independent native PNG cards, invalid URLs, 320/400px rendering, and preserved chapter OG image.");
