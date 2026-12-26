@@ -23,7 +23,7 @@ export function shareImageTitleLines(logical:string,maxPerLine=20):{lines:string
   const ordered=bidi.getReorderedIndices(logical,levels,first,last);
   const mirrored=bidi.getMirroredCharactersMap(logical,levels.levels,first,last);
   const seen=new Set<number>();let visual="";
-  for(const j of ordered){const k=map.get(j);if(k===undefined||seen.has(k))continue;seen.add(k);const g=chunks[k];let cluster="";for(let offset=0;offset<g.segment.length;offset++)cluster+=mirrored.get(g.index+offset)??g.segment[offset];visual+=cluster;}
+  for(const j of ordered){const k=map.get(j);if(k===undefined||k<cursor||k>=stop||seen.has(k))continue;seen.add(k);const g=chunks[k];let cluster="";for(let offset=0;offset<g.segment.length;offset++)cluster+=mirrored.get(g.index+offset)??g.segment[offset];visual+=cluster;}
   if(visual.trim())lines.push(visual.trim());
   cursor=stop;while(cursor<chunks.length&&/\s/u.test(chunks[cursor].segment))cursor++;
  }
