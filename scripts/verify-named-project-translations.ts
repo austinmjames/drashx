@@ -5,6 +5,14 @@ const nt={workId:2,workSlug:"nt",workTitle:"New Testament",editionId:null,name:n
 const valid=decodeNamedTranslations({editable:true,items:[tanakh,nt]});
 assert.equal(valid.state,"ready");
 if(valid.state==="ready"){assert.equal(originalNamedTranslationLabel(valid.items[0]),"JPS 1917");assert.equal(originalNamedTranslationLabel(valid.items[1]),"World English Bible");}
+// Another collection keeps its own base, whatever the project chose for the Bible (#502).
+const mormon={...tanakh,workId:3,workSlug:"book-of-mormon",workTitle:"Book of Mormon",editionId:18,originalSlug:"bom-1920"};
+for(const baseEdition of ["standard","asv-1901"]){
+  const three=decodeNamedTranslations({editable:true,items:[{...tanakh,baseEdition,originalSlug:baseEdition==="standard"?"jps-1917":"asv-1901"},{...nt,baseEdition,originalSlug:baseEdition==="standard"?"web":"asv-1901"},{...mormon,baseEdition}]});
+  assert.equal(three.state,"ready");if(three.state==="ready")assert.equal(originalNamedTranslationLabel(three.items[2]),"1920 edition");
+}
+for(const item of [{...mormon,originalSlug:"web"},{...mormon,baseEdition:"asv-1901",originalSlug:"asv-1901"},{...mormon,workSlug:"quran",originalSlug:"clearquran-allah-2026"},{...mormon,workSlug:"unknown-text"}])
+  assert.equal(decodeNamedTranslations({editable:true,items:[item]}).state,"unavailable");
 assert.equal(decodeNamedTranslations(null).state,"off");
 for(const item of [{...tanakh,originalSlug:"web"},{...nt,editionId:42},{...tanakh,revision:0},{...tanakh,editionId:"x"},{...nt,workId:1},{...nt,workSlug:"quran"}])
   assert.equal(decodeNamedTranslations({editable:true,items:[tanakh,item]}).state,"unavailable");
