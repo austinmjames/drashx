@@ -18,8 +18,9 @@ export async function GlobalNavigation() {
   const own= supabase&&user ? await supabase.from("public_profile_drafts").select("handle,published,publication_consent_at,avatar_look").eq("user_id",user.id).maybeSingle():null;
   const ownerPublicHref=own&&!own.error&&own.data?publicProfileHref(own.data):null;
   const mode=supabase&&user?await replyCountMode(supabase):"flat";
-  const exactCounts=mode!=="flat"&&projects.length&&projects.every(p=>typeof p.reviewAttention==="number");
-  const attention=exactCounts?projects.reduce((total,p)=>total+(p.reviewAttention??0),0):mode==="branches"||mode==="unavailable"?null:review?.attention??null;
+  // Once the database counts by thread, only its own count may show: none is better than a different number from the list.
+  const exact=projects.every(p=>typeof p.reviewAttention==="number")?projects.reduce((total,p)=>total+(p.reviewAttention??0),0):null;
+  const attention=mode==="flat"?review?.attention??null:mode==="unavailable"?null:exact;
   if(user)return <ProjectNavigation invitationCount={invitationCount} projects={projects} resumeSlug={resume?.project.slug??null} resumeHref={resume?.href??null} storageKey={projectResumeCookie(user.id)+":rail"} ownerPublicHref={ownerPublicHref} ownerAvatar={ownerAvatar(own&&!own.error?own.data:null)} reviewAttention={attention} communityAttention={community?.enabled?community.unread:null} messageAttention={messages?.unread??null} initialPath={requestHeaders.get("x-drashx-navigation-path") ?? "/"}/>;
 
   return <GlobalNavigationClient account={{signedIn:Boolean(user),ownerPublicHref}}

@@ -86,6 +86,7 @@ const publicScopeFixture=process.env.DRASHX_PUBLIC_SCOPE_FIXTURE==="1";
 const wordContributionFixture=process.env.DRASHX_WORD_CONTRIBUTION_FIXTURE==="1";
 const identityCardFixture=process.env.DRASHX_IDENTITY_CARD_FIXTURE==="1";
 const identityFixture=process.env.DRASHX_COLLABORATION_IDENTITY_FIXTURE==="1";
+let failThreadCounts=false;
 const branchFixture=process.env.DRASHX_REPLY_BRANCH_FIXTURE==="1";
 // The live site has reply branches off; the list must work the same way there.
 const notificationsFlat=process.env.DRASHX_NOTIFICATIONS_FLAT==="1";
@@ -489,6 +490,7 @@ const api=createServer(async(req,res)=>{
     if(name==="open_review_filtered_reply")return rows("select * from public.open_review_filtered_reply($1,$2,$3,$4,$5,$6)",[info.p_mode,info.p_status,info.p_project,info.p_author??null,info.p_kind,info.p_reply]);
     if(name==="reply_thread_capability")return packaged?(await first("select public.reply_thread_capability() enabled")).enabled:!!(nestedFixture||articleThreadFixture||articleMentionFixture||articleMentionLegacyFixture||articleMentionGateOffFixture);
     if(name.startsWith("review_activity_")||name==="open_review_activity"){
+      if(name==="review_activity_project_attention"&&failThreadCounts)throw Object.assign(new Error("Missing count"),{code:"PGRST202"});
       if(name==="review_activity_project_attention")return rows("select * from public.review_activity_project_attention()");
       if(name==="review_activity_summary")return rows("select * from public.review_activity_summary($1)",[info.p_project]);
       if(name==="review_activity_page")return rows("select * from public.review_activity_page($1,$2,$3,$4,$5,$6)",[info.p_mode,info.p_project,info.p_before,info.p_before_kind,info.p_before_id,info.p_limit]);
@@ -2771,5 +2773,9 @@ try{
 async function stagedNotifications(make){
  const {verifyStagedNotifications}=await import("./staging-notifications-qa.mjs"),seed=(await readFile(new URL("./staging-notifications-fixture.sql",import.meta.url),"utf8")).replace(/select id into (writer|friend) from auth\.users where email='[^']+';/g,(_,who)=>who+":='"+(who==="writer"?owner:recipient)+"';");
  for(const branches of [false,true]){await q("update private.reply_branch_controls set enabled=$1",[true]);await db.exec(seed);await q("update private.reply_branch_controls set enabled=$1",[branches]);
-  for(const width of [390,1280]){const c=await make(owner,width),p=await c.newPage();p.setDefaultTimeout(16000);let step="";try{await verifyStagedNotifications(p,base,width,part=>{step=part;});}catch(error){console.log("stopped at:",step);throw error;}await c.close();}}
+  for(const width of [390,1280]){const c=await make(owner,width),p=await c.newPage();p.setDefaultTimeout(16000);let step="";try{await verifyStagedNotifications(p,base,width,part=>{step=part;});}catch(error){console.log("stopped at:",step);throw error;}
+   // A count the database cannot give is not replaced by the older, smaller one.
+   if(!branches){const badge=p.locator('nav a[aria-label*="need review"]:visible');await p.goto(base+"/review");await badge.first().waitFor();
+    failThreadCounts=true;await p.goto(base+"/review");await p.getByRole("list",{name:"Notifications",exact:true}).waitFor();await p.waitForLoadState("networkidle");assert.equal(await badge.count(),0,"a fallback count is shown");failThreadCounts=false;console.log(width+": no badge number when the exact count fails PASS");}
+   await c.close();}}
 }

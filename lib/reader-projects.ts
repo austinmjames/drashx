@@ -28,7 +28,7 @@ export const currentReaderProjectDirectory = cache(async (): Promise<{ projects:
     const mode=await replyCountMode(supabase);
     if(mode==="unavailable")return {data:null,error:{code:"REPLY_STATUS_UNAVAILABLE"}};
     if(mode==="branches")return supabase.rpc("review_branch_project_attention");
-    if(mode==="threads"){const result=await supabase.rpc("review_activity_project_attention");if(!result.error||!["PGRST202","42883"].includes(result.error.code))return result;}
+    if(mode==="threads")return supabase.rpc("review_activity_project_attention");
     return supabase.rpc("personal_review_project_attention");
   };
   const [{ data }, badges, attention, starts] = ids.length ? await Promise.all([
