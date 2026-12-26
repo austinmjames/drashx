@@ -1,3 +1,4 @@
+import {safeReason,transportCode} from "./staging-qa-reason.mjs";
 import {verifyStagedProjectIcon,verifyStagedRegistrationAvatar} from "./staging-project-icon-qa.mjs";
 import {verifyStagedProfileSave} from "./staging-profile-qa.mjs";
 import {verifyStagedOneName,verifyStagedRegistrationLinks} from "./staging-one-name-qa.mjs";
@@ -54,8 +55,10 @@ try{
    try{
     const response=await route.fetch({headers:{...route.request().headers(),...auth},maxRedirects:0,timeout:15000});
     await route.fulfill({response});
-   }catch{
-    // Browser transport exceptions can expose headers; fail the request without logging them.
+   }catch(error){
+    // Browser transport exceptions can expose headers; say only what kind of request failed and how.
+    const code=transportCode(error);
+    if(code!=="unknown reason")console.log(`${width}: a ${route.request().resourceType()} request failed on its way to staging (${code})`);
     await route.abort().catch(()=>{});
    }
   });
@@ -135,5 +138,5 @@ try{
     }catch{console.error("Synthetic QA note may remain; inspect the dedicated staging project only.");}
    }await ctx.close();}
  }
-}catch{console.error(`Protected staging QA failed at: ${step}. Sensitive transport/browser diagnostics suppressed.`);process.exitCode=1;}
+}catch(error){console.error(`Protected staging QA failed at: ${step}. Reason: ${safeReason(error)}. Sensitive transport/browser diagnostics suppressed.`);process.exitCode=1;}
 finally{await browser?.close();}
