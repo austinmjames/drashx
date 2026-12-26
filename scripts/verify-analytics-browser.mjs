@@ -38,11 +38,11 @@ try {
   browser = await chromium.launch({ executablePath: await bundled.executablePath(), args: bundled.args });
   async function visitor({ width = 390, place = ["GB", "ENG"], gpc = false, member = false, blocked = false } = {}) {
     const context = await browser.newContext({ viewport: { width, height: 860 }, isMobile: width < 768, hasTouch: width < 768, reducedMotion: "reduce", colorScheme: width < 768 ? "light" : "dark",
-      extraHTTPHeaders: { "x-vercel-ip-country": place[0], "x-vercel-ip-country-region": place[1], ...(gpc ? { "sec-gpc": "1" } : {}) } });
+      extraHTTPHeaders: { "x-vercel-ip-country": place[0], "x-vercel-ip-country-region": place[1], ...(gpc && gpc !== "page" ? { "sec-gpc": "1" } : {}) } });
     const google = [];
     await context.route("**/*", route => { const url = new URL(route.request().url()); if (url.origin === base) return route.continue(); google.push(url.href);
       return url.hostname === "www.googletagmanager.com" ? route.fulfill({ contentType: "text/javascript", body: `document.cookie="_ga=GA1.1.7.8; Path=/";document.cookie="_ga_95391PP058=x; Path=/";for(const item of [...dataLayer])if(item[1]==="ready")setTimeout(item[2].event_callback,50);` }) : route.abort(); });
-    if (gpc) await context.addInitScript(() => Object.defineProperty(navigator, "globalPrivacyControl", { value: true, configurable: true }));
+    if (gpc && gpc !== "header") await context.addInitScript(() => Object.defineProperty(navigator, "globalPrivacyControl", { value: true, configurable: true }));
     if (blocked) await context.addInitScript(() => { const write = Storage.prototype.setItem; Storage.prototype.setItem = function (key, value) { if (key === "drashx.analytics-choice") throw new DOMException("Storage blocked", "SecurityError"); return write.call(this, key, value); }; });
     if (member) { const enc = value => Buffer.from(JSON.stringify(value)).toString("base64url"), exp = Math.floor(Date.now() / 1000) + 3600;
       await context.addCookies([{ name: "sb-127-auth-token", value: "base64-" + enc({ user, expires_at: exp, refresh_token: "fixture", access_token: [enc({ alg: "HS256" }), enc({ sub: id, exp }), "fixture"].join(".") }), url: base }]); }
@@ -53,7 +53,7 @@ try {
     const until = async (what, check) => { for (let i = 0; i < 80; i++) { if (await check()) return; await sleep(50); } assert.fail(what); };
     return { context, page, google, hits, cookie, question, until };
   }
-  const named = (hits, name) => hits.filter(item => item[0] === "event" && item[1] === name).length, find = (hits, kind) => hits.filter(item => item[0] === kind), who = hits => find(hits, "set").filter(item => typeof item[1] === "object").at(-1)?.[1] ?? {};
+  const named = (hits, name) => hits.filter(item => item[0] === "event" && item[1] === name).length, find = (hits, kind) => hits.filter(item => item[0] === kind), who = hits => Object.assign({}, ...find(hits, "set").filter(item => typeof item[1] === "object").map(item => item[1]));
 
   for (const width of [390, 1280]) {
     // Nothing at all until Allow.
@@ -104,7 +104,10 @@ try {
   {
     // Asked everywhere, and a privacy signal keeps it off.
     for (const place of [["US", "TX"], ["US", "CA"], ["", ""], ["FR", "IDF"]]) { const w = await visitor({ place }); await w.page.goto(base + "/browse"); await w.question.waitFor(); await sleep(300); assert.deepEqual(w.google, [], place.join()); assert.equal(await w.cookie("dx_visitor"), undefined); await w.context.close(); }
-    for (const place of [["US", "TX"], ["GB", "ENG"]]) { const w = await visitor({ place, gpc: true }); await w.page.goto(base + "/browse"); await w.page.getByRole("button", { name: "Analytics preferences", exact: true }).waitFor(); await sleep(400); assert.deepEqual(w.google, []); assert.equal(await w.question.count(), 0); await w.context.close(); }
+    // Either form of the signal is enough by itself.
+    for (const gpc of [true, "header", "page"]) { const w = await visitor({ gpc }); await w.page.goto(base + "/browse"); await w.page.getByRole("button", { name: "Analytics preferences", exact: true }).waitFor(); await sleep(400); assert.deepEqual(w.google, []); assert.equal(await w.question.count(), 0); await w.context.close(); }
+    const held = await visitor({ gpc: "header" }); await held.page.goto(base + "/browse"); await held.page.getByRole("button", { name: "Analytics preferences", exact: true }).waitFor();
+    const yes = await held.page.evaluate(async () => (await fetch("/api/analytics/choice", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ version: 2, choice: "allow", chosenAt: Date.now() }) })).status); assert.equal(yes, 403); assert.equal(await held.cookie("dx_analytics"), undefined); await held.context.close();
     console.log("Every place asks first, and a privacy signal keeps it off PASS");
   }
   {
@@ -151,5 +154,40 @@ try {
     assert.deepEqual(quiet, [], "Google's tag sent something from a private page");
     assert(!/genesis|needle|hidden|synthetic|77123|private-target|private-user/i.test(decodeURIComponent(sent.join("\n").replace(/%(?![0-9a-f]{2})/gi, ""))), "Google's tag sent a real address, search or link");
     await context.close(); console.log(`Google's real tag: ${sent.length} requests captured, none with a real address, and silent on private pages PASS`);
+  }
+  if (process.env.DRASHX_GOOGLE_TAG_FILE) {
+    // The same real script arriving late, while the visitor changes their mind or moves on. Judged by packets and cookies alone.
+    const script = readFileSync(process.env.DRASHX_GOOGLE_TAG_FILE, "utf8");
+    async function slow(delay) {
+      const context = await browser.newContext({ viewport: { width: 1280, height: 860 }, reducedMotion: "reduce" }), sent = []; let asked = false, arrived = false;
+      await context.route("**/*", async route => { const request = route.request(), url = new URL(request.url()); if (url.origin === base) return route.continue();
+        if (url.pathname === "/gtag/js") { asked = true; await sleep(delay); arrived = true; return route.fulfill({ contentType: "text/javascript", body: script }).catch(() => {}); }
+        sent.push({ at: Date.now(), text: `${request.url()}\n${request.postData() ?? ""}` }); return route.fulfill({ status: 204, body: "" }).catch(() => {}); });
+      const page = await context.newPage(); page.setDefaultTimeout(12000); await page.goto(base + "/browse");
+      const wait = async (what, check) => { for (let i = 0; i < 200; i++) { if (await check()) return; await sleep(50); } assert.fail(what); };
+      const pick = async name => { await page.getByRole("button", { name: "Analytics preferences", exact: true }).click(); await page.getByRole("dialog", { name: "Analytics preferences" }).getByRole("button", { name, exact: true }).click(); };
+      const cookies = async match => (await context.cookies()).map(item => item.name).filter(name => match.test(name));
+      await page.getByRole("complementary", { name: "Optional analytics" }).getByRole("button", { name: "Allow all", exact: true }).click(); await wait("the script was not asked for", () => asked);
+      return { context, page, sent, wait, pick, cookies, arrived: () => arrived, move: to => page.evaluate(address => history.pushState(null, "", address), to) };
+    }
+    const google = /^(_ga|_gcl_|_gac_|_gid|_gat|FPGCL)/, adsOn = item => !/[?&]gcs=G1?01(&|$)/.test(item.text.split("\n")[0]);
+    const outcomes = await Promise.allSettled([
+      (async () => { const v = await slow(2500); await v.pick("Basic only"); assert(!v.arrived()); await v.wait("Basic sent nothing", () => v.sent.length > 0); await sleep(6000);
+        assert.deepEqual(v.sent.filter(adsOn).map(item => item.text), [], "advertising storage was used after changing to Basic"); assert.deepEqual(await v.cookies(/^(_gcl_|_gac_|FPGCL)/), []); assert(v.sent.every(item => /[?&]npa=1/.test(item.text))); await v.context.close(); })(),
+      (async () => { const v = await slow(2500); await v.pick("No thanks"); assert(!v.arrived()); await v.wait("the script never arrived", () => v.arrived()); await sleep(6500); assert.deepEqual(v.sent, [], "sent after No thanks"); assert.deepEqual(await v.cookies(google), []); await v.context.close(); })(),
+      (async () => { const v = await slow(2500); await v.move("/invite/synthetic-code"); assert(!v.arrived()); await v.wait("the script never arrived", () => v.arrived()); await sleep(6500); assert.deepEqual(v.sent, [], "sent from a private page"); assert.deepEqual(await v.cookies(google), []);
+        await v.move("/browse"); await v.wait("did not resume", () => v.sent.length > 0); await sleep(6000); assert(!/invite|synthetic/.test(JSON.stringify(v.sent))); await v.context.close(); })(),
+      (async () => { const v = await slow(0); await v.wait("nothing sent", () => v.sent.length > 0); await v.move("/changelog"); await v.page.getByRole("button", { name: "Analytics preferences", exact: true }).waitFor(); await sleep(300); await v.pick("No thanks"); await sleep(200); const off = Date.now(); await sleep(7000);
+        assert.deepEqual(v.sent.filter(item => item.at > off).map(item => item.text), [], "a held packet left after No thanks"); assert.deepEqual(await v.cookies(google), []); assert.equal(await v.page.evaluate(async () => (await fetch("/api/analytics/choice", { method: "POST" })).status), 403, "other requests must still work");
+        const again = v.sent.length; await v.pick("Basic only"); await v.move("/browse"); await v.wait("did not start again", () => v.sent.length > again); await v.context.close(); })(),
+      (async () => { const v = await slow(0); await v.wait("nothing sent", () => v.sent.length > 0); await v.move("/changelog"); await sleep(300); await v.move("/invite/synthetic-code"); await sleep(200); const off = Date.now(); await sleep(7000);
+        
+        // Google holds an event for up to five seconds. The last public page may still leave, as itself; nothing about the private one may.
+        const late = v.sent.filter(item => item.at > off); assert(late.length <= 1 && late.every(item => /dl=https%3A%2F%2Fwww\.drashx\.com%2Fchangelog&/.test(item.text) && !/invite|synthetic/.test(item.text)), "a private page was counted"); await v.context.close(); })(),
+      (async () => { const v = await slow(0); await v.wait("nothing sent", () => v.sent.length > 0); await v.context.addCookies([{ name: "_gcl_au", value: "1.1.5.6", url: base }]); await v.pick("Basic only"); await sleep(200); const from = Date.now(); assert.deepEqual(await v.cookies(/^(_gcl_|_gac_|FPGCL)/), []);
+        await v.move("/changelog"); await v.wait("Basic sent nothing", () => v.sent.some(item => item.at > from)); await sleep(6000); assert.deepEqual(v.sent.filter(item => item.at > from && adsOn(item)).map(item => item.text), [], "advertising storage was used after changing to Basic"); await v.context.close(); })(),
+    ]);
+    assert.deepEqual(outcomes.filter(item => item.status === "rejected").map(item => String(item.reason?.message ?? item.reason).slice(0, 900)), []);
+    console.log("Google's real tag, arriving late: changing to Basic or No thanks, and private pages, by packets and cookies PASS");
   }
 } finally { await browser?.close(); app.kill(); api.closeAllConnections(); api.close(); }

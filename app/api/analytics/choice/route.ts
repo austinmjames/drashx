@@ -22,12 +22,14 @@ export async function POST(request: Request) {
   try { input = await readSmallJson(request, 200); } catch { return reply(400); }
   const answer = readAnalyticsPreference(JSON.stringify(input));
   if (!answer) return reply(400);
+  // A yes given under a privacy signal is not kept anywhere.
+  if (request.headers.get("sec-gpc")?.trim() === "1" && answer.choice !== "decline") return reply(403);
   const jar = await cookies(), keep = { path: "/", sameSite: "lax", secure: true } as const;
   // A slow request must not bring back an answer the visitor has since changed.
   const newer = decodeChoice(jar.get(choiceCookie)?.value);
   if (newer && newer.chosenAt > answer.chosenAt) return reply(409);
   jar.set(choiceCookie, encodeChoice(answer), { ...keep, maxAge: analyticsPreferenceLifetime[answer.choice] / 1_000 });
-  if (answer.choice !== "decline" && request.headers.get("sec-gpc")?.trim() !== "1") {
+  if (answer.choice !== "decline") {
     const [a, b] = crypto.getRandomValues(new Uint32Array(2));
     // An existing number is kept, so a returning visitor stays the same visitor.
     jar.set(visitorCookie, visitorFrom(jar.get(visitorCookie)?.value) ?? `${a || 1}.${b || 1}`, { ...keep, maxAge: visitorLifetime });

@@ -5,7 +5,7 @@ import { ChevronRight, Shield } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useId, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import {
-  getAnalyticsAnswer, getAnalyticsChoice, rememberAccountChoice, setAnalyticsChoice, subscribeAnalyticsChoice, type AnalyticsChoiceSnapshot,
+  getAnalyticsAnswer, getAnalyticsChoice, rememberAccountChoice, rememberPrivacySignal, setAnalyticsChoice, subscribeAnalyticsChoice, type AnalyticsChoiceSnapshot,
 } from "@/lib/analytics-preference-store";
 import { cookieValue, visitorCookie, visitorFrom } from "@/lib/analytics-choice";
 import { mayAskAboutAnalytics, type AnalyticsChoice, type AnalyticsPreference } from "@/lib/analytics-privacy";
@@ -64,8 +64,9 @@ function signUp(now: boolean) {
   } catch { return false; }
 }
 
-export function AnalyticsConsent({ member, saved }: AnalyticsVisitor) {
+export function AnalyticsConsent({ signal, member, saved }: AnalyticsVisitor) {
   const pathname = usePathname();
+  rememberPrivacySignal(signal);
   rememberAccountChoice(saved);
   const choice = useAnalyticsPreference();
   const [error, setError] = useState("");

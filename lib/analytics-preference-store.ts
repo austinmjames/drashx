@@ -7,12 +7,15 @@ const withdrawalChannelName = "drashx:analytics-withdrawal";
 const withdrawalMessage = "decline";
 let declinedForTab = false;
 let accountChoice: AnalyticsPreference | null = null;
+let signalled = false;
+/** The server saw a Global Privacy Control header. Either signal is enough. */
+export function rememberPrivacySignal(signal: boolean) { signalled = signal; }
 /** The answer saved with a signed-in account, so a second device does not ask again. */
 export function rememberAccountChoice(choice: AnalyticsPreference | null) { accountChoice = choice; }
 export type AnalyticsChoiceSnapshot = AnalyticsChoice | "unselected" | "protected";
 
 function privacyPreferenceEnabled() {
-  return (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl === true;
+  return signalled || (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl === true;
 }
 
 function rememberTabDenial() {

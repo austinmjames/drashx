@@ -85,6 +85,26 @@ function resume() {
   for (const args of waiting.splice(0)) tag()?.(...args);
 }
 
+const adCookies = /^(_gcl_|_gac_|FPGCL)/, allCookies = /^(_ga(_|$)|_gid$|_gat|_gcl_|_gac_|FPGCL|FPID|FPLC)/;
+function clearCookies(which: RegExp) {
+  const host = location.hostname.split(".").slice(-2).join(".");
+  for (const name of document.cookie.split("; ").map(item => item.split("=")[0]).filter(item => which.test(item)))
+    for (const domain of ["", `; Domain=.${host}`]) document.cookie = `${name}=; Path=/; Max-Age=0${domain}`;
+}
+
+const googleHosts = /^https:\/\/(?:[\w-]+\.)*(?:google-analytics\.com|analytics\.google\.com|doubleclick\.net|googletagmanager\.com|google\.com)\//;
+let unblock: (() => void) | null = null;
+/** Google's script holds an event for up to five seconds and sends it even after being told to stop. After "No thanks" nothing more may leave. */
+function blockGoogle() {
+  if (unblock) return;
+  const { fetch } = window, beacon = navigator.sendBeacon;
+  const refused = (target: unknown) => googleHosts.test(target instanceof Request ? target.url : String(target));
+  const blockedFetch: typeof fetch = (target, init) => refused(target) ? Promise.resolve(new Response(null, { status: 204 })) : fetch.call(window, target, init);
+  window.fetch = blockedFetch;
+  navigator.sendBeacon = (target, data) => refused(target) || beacon.call(navigator, target, data);
+  unblock = () => { if (window.fetch === blockedFetch) window.fetch = fetch; navigator.sendBeacon = beacon; unblock = null; };
+}
+
 /** Loads Google's tag once, after a yes, or tells it the page, answer or account changed. Nothing is requested from Google before this runs. */
 export function startAnalytics({ visitor, member, address, signals }: { visitor: string | null; member: string | null; address: PageAddress; signals: boolean }) {
   const page = window as unknown as TagWindow, first = !page.gtag;
@@ -93,9 +113,13 @@ export function startAnalytics({ visitor, member, address, signals }: { visitor:
   const next = signals ? "all" : "basic", changed = consent !== next;
   running = true;
   consent = next;
+  unblock?.();
   if (!first) {
-    if (changed) send("consent", "update", consentFor(signals));
-    send("set", { ...who, ...address });
+    // Consent and identity never wait: a slow script must find the latest answer, not the one it was asked for with.
+    if (changed) page.gtag!("consent", "update", consentFor(signals));
+    page.gtag!("set", who);
+    if (!signals) clearCookies(adCookies);
+    send("set", address);
     resume();
     return;
   }
@@ -138,8 +162,7 @@ export function countEvent(name: AnalyticsEvent) { if (running) send("event", na
 export function stopAnalytics() {
   pauseAnalytics();
   waiting.length = 0;
+  if (tag()) blockGoogle();
   if (tag() && consent !== "none") { consent = "none"; tag()?.("consent", "update", deniedConsent); }
-  const host = location.hostname.split(".").slice(-2).join(".");
-  for (const name of document.cookie.split("; ").map(item => item.split("=")[0]).filter(item => /^_g(a|id|at|cl_au)(_|$)/.test(item)))
-    for (const domain of ["", `; Domain=.${host}`]) document.cookie = `${name}=; Path=/; Max-Age=0${domain}`;
+  clearCookies(allCookies);
 }
