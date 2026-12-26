@@ -1,4 +1,5 @@
 import { pageFrame } from "@/app/components/page-frame";
+import { noindexPublicMetadata, unavailablePublicMetadata } from "@/lib/public-page-metadata";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
@@ -10,8 +11,13 @@ import { loadAccountShell } from "@/lib/account-shell";
 import { parseSpan } from "@/lib/related-passages";
 import { findTopic } from "@/lib/related-passages-server";
 
-export const metadata: Metadata = { title: "Topic · DrashX", robots: { index: false, follow: false } };
+
 type Props = { params: Promise<{ id: string }> };
+export async function generateMetadata({params}:Props):Promise<Metadata>{
+ const topic=findTopic((await params).id);
+ if(!topic)return unavailablePublicMetadata("Topic unavailable · DrashX");
+ return noindexPublicMetadata(topic.label+" · DrashX","Explore Scripture passages about "+topic.label+".","/research/topics/"+encodeURIComponent(topic.id));
+}
 
 export default function Page({ params }: Props) {
   return <main className={pageFrame()}>

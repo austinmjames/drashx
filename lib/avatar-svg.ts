@@ -1,4 +1,5 @@
 import art from "@/data/avatar-parts.json";
+import measuredHead from "@/data/avatar-head-bounds.json";
 import { hatCovers, hatCoversEars, type Avatar } from "./avatar";
 import { clothColors, hairColors, hues, lipColors, skins } from "./site-palette";
 
@@ -16,6 +17,29 @@ const brightness = (hex: string) => { const [red, green, blue] = channels(hex); 
 
 /** Moves a part drawn for one head onto the other, so everything fits everyone. */
 const fits: Record<Rig, string> = { male: "translate(8.55 6.75) scale(.9332 .957)", female: "translate(-9.16 -7.05) scale(1.0716 1.0449)" };
+type Bounds = [left: number, top: number, right: number, bottom: number];
+const headPartBounds: Record<string, readonly number[]> = measuredHead.bounds;
+/** Fit the complete selected head silhouette, not a clipped whole portrait.
+ * Bounds come from actual SVG geometry (build-avatar-head-bounds.mjs); use the
+ * same cross-rig transforms as the drawn parts, then leave room for strokes. */
+function headPartBox(id: string, from: Rig | "unisex", to: Rig, shiftY = 0, clipY?: number): Bounds | null {
+  const saved = headPartBounds[id];
+  if (!saved) throw new Error(`Unmeasured avatar head part ${id}`);
+  let [x, y, right, bottom] = saved;
+  if (from !== "unisex" && from !== to) {
+    const [dx, dy, sx, sy] = from === "male" ? [8.55, 6.75, .9332, .957] : [-9.16, -7.05, 1.0716, 1.0449];
+    x = x * sx + dx; right = right * sx + dx; y = y * sy + dy; bottom = bottom * sy + dy;
+  }
+  y += shiftY; bottom += shiftY;
+  if (clipY !== undefined) y = Math.max(clipY, y);
+  return bottom >= y ? [x, y, right, bottom] : null;
+}
+function headViewBox(bounds: Bounds[]) {
+  const left = Math.min(...bounds.map(b => b[0])), top = Math.min(...bounds.map(b => b[1])), right = Math.max(...bounds.map(b => b[2])), bottom = Math.max(...bounds.map(b => b[3]));
+  // Navigation art is flat, so there are no shadow pixels outside this margin.
+  const side = Math.ceil(Math.max(right - left, bottom - top)) + 12;
+  return [((left + right - side) / 2).toFixed(2), ((top + bottom - side) / 2).toFixed(2), side, side].join(" ");
+}
 
 const hairParts: Record<Exclude<Avatar["hair"], "none">, [Rig, string]> = {
   buzz: ["male", "buzz"], "short-crop": ["male", "short-crop"], "side-part": ["male", "side-part"], quiff: ["male", "quiff"], swept: ["male", "silver-swept"], tousled: ["male", "tousled-crop"], "messy-short": ["male", "messy-short"],
@@ -51,17 +75,26 @@ const paint = (defs: string, id: string, shades: string[]) => {
 };
 const fabric = (color: string) => [lighter(color, .16), color, darker(color, .12), darker(color, .26)];
 
-export function avatarSvg(avatar: Avatar, view: AvatarView = "all", background: "solid" | "transparent" = "solid"): string {
+export function avatarSvg(avatar: Avatar, view: AvatarView = "all", background: "solid" | "transparent" = "solid", composition: "portrait" | "head-only" = "portrait"): string {
   const rig: Rig = avatar.face === "slim" ? "female" : "male", male = rig === "male", covered = hatCovers(avatar.hat), earless = hatCoversEars(avatar.hat), hatRig = avatar.hat === "none" ? "unisex" : hatParts[avatar.hat][0];
+  const headOnly = composition === "head-only", silhouette: Bounds[] = [];
+  const include = (id: string, from: Rig | "unisex", shiftY = 0, clipY?: number) => {
+    if (!headOnly) return;
+    const box = headPartBox(id, from, rig, shiftY, clipY);
+    if (box) silhouette.push(box);
+  };
   const skin = skins[avatar.skin], deep = brightness(skin) < .55, hair = hairColors[avatar.hairColor], hat = clothColors[avatar.hatColor], hatSecond = clothColors[avatar.hatSecond], outfit = clothColors[avatar.outfitColor], trim = clothColors[avatar.outfitSecond], beard = hairColors[avatar.beardColor], lip = lipColors[avatar.lipColor];
   const part = (id: string) => { const found = parts[id]; if (found === undefined) throw new Error(`Unknown avatar part ${id}`); return found; };
   /** A part for this head: the one drawn for it, or the other head's, moved. */
   const own = (group: string, name: string) => part(`${group}--${rig}--${name}`);
   const fit = (from: Rig | "unisex", id: string) => from === "unisex" || from === rig ? part(id) : `<g transform="${fits[from]}">${part(id)}</g>`;
+  const headPart = (from: Rig | "unisex", id: string) => { include(id, from); return fit(from, id); };
   const layer = (at: "front" | "back", kind: "hair" | "hat") => {
     if (kind === "hair" ? avatar.hair === "none" || covered : avatar.hat === "none") return "";
     const [from, name] = kind === "hair" ? hairParts[avatar.hair as keyof typeof hairParts] : hatParts[avatar.hat as keyof typeof hatParts], id = `${kind}--${from}--${name}-${at}`;
-    return id in parts ? fit(from, id) : "";
+    if (!(id in parts)) return "";
+    include(id, from, kind === "hat" && at === "front" && bare ? 9 : 0, kind === "hair" && pressed ? (male ? 90 : 92) : undefined);
+    return fit(from, id);
   };
   // Closed hats press the hair down; a kippah, crown or tiara sits on top of it.
   const pressed = !covered && !["none", "kippah", "knit-kippah", "crown", "tiara"].includes(avatar.hat);
@@ -69,6 +102,12 @@ export function avatarSvg(avatar: Avatar, view: AvatarView = "all", background: 
   // With no hair under it, a kippah sits lower.
   const bare = avatar.hair === "none" && avatar.hat.endsWith("kippah");
   const extra = avatar.extra, prop = extra === "none" ? "" : part(`prop--unisex--${extraParts[extra]}`), behind = extra === "glow" || extra.endsWith("-wings"), worn = extra === "bow-tie" || extra.endsWith("name-tag");
+  // The flower is tucked in the hair, the monocle/cigar/horn attach to the
+  // face, and glow belongs around the head. The other props (including old
+  // wing recipes) are shoulder/clothing decorations, not navigation art.
+  const headProp = ["rose", "monocle", "glow", "party-horn", "cigar"].includes(extra);
+  if (headOnly && headProp) include(`prop--unisex--${extraParts[extra as Exclude<Avatar["extra"], "none">]}`, "unisex");
+  include(`head--${rig}`, rig);
   // Sliders. The ranges are the artwork's safe ones: larger parts would leave a beard or run into the brows.
   const size = (step: string, least: number, most: number) => +step < 3 ? least + (1 - least) * +step / 3 : 1 + (most - 1) * (+step - 3) / 3;
   const scaled = (drawn: string, x: number, y: number, scale: number) => scale === 1 ? drawn : `<g transform="translate(${+(x * (1 - scale)).toFixed(2)} ${+(y * (1 - scale)).toFixed(2)}) scale(${+scale.toFixed(3)})">${drawn}</g>`;
@@ -113,23 +152,28 @@ export function avatarSvg(avatar: Avatar, view: AvatarView = "all", background: 
   // A bow tie takes the place of a necktie.
   const outfitLayer = (extra === "bow-tie" ? drawnOutfit.replace(/<path data-tie=""[^>]*>/gu, "") : extra.endsWith("name-tag") ? drawnOutfit.replace(/<g data-pocket="">[^]*?<\/g>/gu, "") : drawnOutfit).replace(/<path data-neckline="" d="([^"]*)" fill="none"\/>/u, (_, opening: string) => `<clipPath id="neckline"><path d="${opening}"/></clipPath><g clip-path="url(#neckline)">${oneDrawing ? part("neck--male") : neck}</g>`);
   const body = [
-    behind && prop, hairLayer("back"), layer("back", "hat"), neck, outfitLayer,
-    avatar.necklace !== "none" && own("necklace", necklaceParts[avatar.necklace]), worn && prop,
-    !earless && part(`ears--${rig}`), head, avatar.blush !== "0" && `<g opacity="${(.2 + .6 * blush).toFixed(2)}">${part(`blush--${rig}`).replace(/r([xy])="([\d.]+)"/gu, (_, axis: string, size: string) => `r${axis}="${(+size * (.8 + .75 * blush)).toFixed(1)}"`)}</g>`, marks, age,
-    avatar.beard !== "none" && `<linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="0" y1="100" x2="0" y2="122"><stop offset="0" stop-color="#ffffff" stop-opacity="0.1"/><stop offset="1" stop-color="#ffffff"/></linearGradient><mask id="sideburns" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256"><rect width="256" height="256" fill="url(#fade)"/></mask><g mask="url(#sideburns)">${fit("male", `facialhair--male--${beardParts[avatar.beard]}`)}</g>`, eyes, browLift ? `<g transform="translate(0 ${browLift})">${brows}</g>` : brows,
+    behind && (!headOnly || headProp) && prop, hairLayer("back"), layer("back", "hat"), !headOnly && neck, !headOnly && outfitLayer,
+    !headOnly && avatar.necklace !== "none" && own("necklace", necklaceParts[avatar.necklace]), !headOnly && worn && prop,
+    !earless && headPart(rig, `ears--${rig}`), head, avatar.blush !== "0" && `<g opacity="${(.2 + .6 * blush).toFixed(2)}">${part(`blush--${rig}`).replace(/r([xy])="([\d.]+)"/gu, (_, axis: string, size: string) => `r${axis}="${(+size * (.8 + .75 * blush)).toFixed(1)}"`)}</g>`, marks, age,
+    avatar.beard !== "none" && `<linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="0" y1="100" x2="0" y2="122"><stop offset="0" stop-color="#ffffff" stop-opacity="0.1"/><stop offset="1" stop-color="#ffffff"/></linearGradient><mask id="sideburns" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256"><rect width="256" height="256" fill="url(#fade)"/></mask><g mask="url(#sideburns)">${headPart("male", `facialhair--male--${beardParts[avatar.beard]}`)}</g>`, eyes, browLift ? `<g transform="translate(0 ${browLift})">${brows}</g>` : brows,
     scaled(part(`nose--${rig}`), 128, male ? 133.5 : 134.4, size(avatar.noseSize, .85, 1.15)), scaled(drawnMouth, 128, male ? 154 : 154.5, size(avatar.mouthSize, .75, 1.2)),
     avatar.mustache !== "none" && fit("male", `mustache--male--${avatar.mustache}`), hairLayer("front"),
-    avatar.sidelocks !== "none" && !covered && fit("male", `peyot--male--peyot-${avatar.sidelocks}`),
-    avatar.ears !== "none" && !earless && own(["earbuds", "headphones"].includes(avatar.ears) ? "audio" : "earrings", avatar.ears),
+    avatar.sidelocks !== "none" && !covered && headPart("male", `peyot--male--peyot-${avatar.sidelocks}`),
+    avatar.ears !== "none" && !earless && headPart(rig, `${["earbuds", "headphones"].includes(avatar.ears) ? "audio" : "earrings"}--${rig}--${avatar.ears}`),
     // The arms go behind the ears, so they end where the head does.
-    avatar.glasses !== "none" && `<g clip-path="url(#headClip${male ? "Male" : "Female"})">${own("glasses", glassesParts[avatar.glasses])}</g>`, hatRig && (bare ? `<g transform="translate(0 9)">${layer("front", "hat")}</g>` : layer("front", "hat")), !behind && !worn && prop,
+    avatar.glasses !== "none" && `<g clip-path="url(#headClip${male ? "Male" : "Female"})">${own("glasses", glassesParts[avatar.glasses])}</g>`, hatRig && (bare ? `<g transform="translate(0 9)">${layer("front", "hat")}</g>` : layer("front", "hat")), !behind && !worn && (!headOnly || headProp) && prop,
   ].filter(Boolean).join("").replaceAll("var(--brow-color, #2b1f1a)", darker(mix(hair, "#4a3a34", brightness(hair) > .6 ? .45 : 0), .3))
     .replaceAll("var(--lip, #d96b75)", lip).replaceAll("var(--lip-low, #c95a66)", darker(lip, .12)).replaceAll("var(--lip-line, #5f2c27)", painted ? darker(lip, .3) : "#5f2c27")
     .replaceAll("var(--frame, #23262e)", clothColors[avatar.glassesColor]).replaceAll("var(--frame-second, #23262e)", clothColors[avatar.glassesSecond]);
-  const markup = body.replace(/ class="[^"]*"| data-[\w-]+="[^"]*"/gu, "");
+  const cleaned = body.replace(/ class="[^"]*"| data-[\w-]+="[^"]*"/gu, "");
+  // At 36px shadows read as disconnected specks; leave the line art and
+  // colors intact, but make navigation a clean flat graphic.
+  const markup = headOnly ? cleaned.replace(/ filter="url\(#(?:softShadow|aoShadow)\)"/gu, "") : cleaned;
   // Only the gradients and patterns this picture uses.
   const used = (text: string) => new Set([...text.matchAll(/url\(#([\w-]+)\)/gu)].map(match => match[1])), wanted = used(markup);
   const kept = defs.replaceAll("var(--beard, #32231e)", darker(beard, .3)).split(/(?=<(?:linearGradient|radialGradient|pattern|filter|clipPath) id=)/u).filter(item => wanted.has(/id="([\w-]+)"/u.exec(item)?.[1] ?? "")).join("");
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${avatarViews[view]}"><defs>${kept}</defs>${background === "solid" ? `<rect width="256" height="256" fill="${hues[avatar.background][0]}"/>` : ""}${markup}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${headOnly ? headViewBox(silhouette) : avatarViews[view]}"><defs>${kept}</defs>${!headOnly && background === "solid" ? `<rect width="256" height="256" fill="${hues[avatar.background][0]}"/>` : ""}${markup}</svg>`;
 }
+/** Shared navigation image: transparent, complete head, no neck or torso. */
+export const avatarNavigationSvg = (avatar: Avatar) => avatarSvg(avatar, "all", "transparent", "head-only");
 export const avatarDataUrl = (avatar: Avatar, view?: AvatarView) => `data:image/svg+xml,${encodeURIComponent(avatarSvg(avatar, view))}`;

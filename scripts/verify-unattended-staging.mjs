@@ -4,6 +4,8 @@ import {verifyStagedOneName,verifyStagedRegistrationLinks} from "./staging-one-n
 import {verifyStagedPublicHeader} from "./staging-public-header-qa.mjs";
 import {verifyStagedEditionMetadata} from "./staging-edition-metadata-qa.mjs";
 import {verifyStagedFindReplace} from "./staging-find-replace-qa.mjs";
+import {verifyStagedStartFrom} from "./staging-start-from-qa.mjs";
+import {verifyStagedNotifications} from "./staging-notifications-qa.mjs";
 import {verifySettledPhoneCommentary} from "./staging-qa-layout.mjs";
 // Local or GitHub-hosted execution. No static bypass URL, no secrets printed.
 // Vercel Trusted Sources validates short-lived OIDC tokens issued to this exact workflow.
@@ -18,17 +20,23 @@ if(expected&&!/^[a-f0-9]{40}$/.test(expected))throw Error("Expected SHA must be 
 if(process.env.GITHUB_EVENT_NAME==="workflow_dispatch"&&!expected)throw Error("Manual dispatch requires exact deployment commit");
 const email=process.env.DRASHX_QA_EMAIL,password=process.env.DRASHX_QA_PASSWORD;
 if(email!=="qa-writer@drashx-staging.example.invalid"||!password)throw Error("Synthetic staging account secrets required");
-const verifyNavAvatar=process.env.DRASHX_QA_NAV_AVATAR==="true";
+const verifyNavAvatar=process.env.DRASHX_QA_NAV_AVATAR==="true",verifyNavHead=process.env.DRASHX_QA_NAV_HEAD==="true";
+if(verifyNavHead&&!verifyNavAvatar)throw Error("Head-only navigation avatar QA requires the navigation avatar check");
 if(verifyNavAvatar&&process.env.DRASHX_QA_PROJECT_ICON!=="true")throw Error("Navigation avatar QA requires the existing synthetic project icon/avatar save and restore check");
 let step="OIDC authentication",browser;
 try{
  const issuer=new URL(process.env.ACTIONS_ID_TOKEN_REQUEST_URL??"https://invalid.invalid");
  if(issuer.protocol!=="https:"||!(issuer.hostname==="token.actions.githubusercontent.com"||issuer.hostname.endsWith(".actions.githubusercontent.com"))||issuer.username||issuer.password||!process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN)throw Error("Missing trusted GitHub OIDC environment");
  issuer.searchParams.set("audience",stagingQaAudience);
+ // The token is short-lived and a run with optional checks can outlast it, so each width asks for its own.
+ async function signedHeaders(){
  const issued=await fetch(issuer,{headers:{Authorization:`Bearer ${process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN}`,Accept:"application/json"},redirect:"error",signal:AbortSignal.timeout(8000)});
  if(!issued.ok)throw Error("OIDC token unavailable");
  const {value:token}=await issued.json();if(typeof token!=="string"||token.length>16000||!validStagingQaClaims(token))throw Error("OIDC token claims mismatch");
- const auth={"x-vercel-trusted-oidc-idp-token":token};
+ console.log(`Sign-in token lasts ${JSON.parse(Buffer.from(token.split(".")[1],"base64url")).exp-Math.floor(Date.now()/1000)} s`);
+ return {"x-vercel-trusted-oidc-idp-token":token};
+ }
+ let auth=await signedHeaders();
  step="verify exact staging identity";
  const identityResponse=await fetch(new URL("/api/staging-qa/identity",target),{headers:auth,redirect:"error",cache:"no-store",signal:AbortSignal.timeout(10000)});
  if(!identityResponse.ok)throw Error("Staging identity not available");
@@ -37,6 +45,7 @@ try{
  const origin=target.origin;
  browser=await chromium.launch({executablePath:await bundled.executablePath(),args:bundled.args});
  for(const width of [390,1280]){
+  step=`${width} OIDC authentication`;auth=await signedHeaders();
   step=`${width} isolated browser`;
   const ctx=await browser.newContext({viewport:{width,height:850},isMobile:width<768,hasTouch:width<768,serviceWorkers:"block"});
   // Do not let Playwright replay the credential on an external redirect.
@@ -104,9 +113,11 @@ try{
    if(await lock.isVisible())await lock.getByRole("button",{name:"Continue editing",exact:true}).click();
    await translationEditor.waitFor();await translationEditor.getByRole("button",{name:"Cancel",exact:true}).click();
    await translationEditor.waitFor({state:"detached"});
-   if(process.env.DRASHX_QA_PROJECT_ICON==="true"){step=`${width} verify synthetic owner project icon and restore`;await verifyStagedProjectIcon(page,origin,width,{verifyNavAvatar});}
+   if(process.env.DRASHX_QA_PROJECT_ICON==="true"){step=`${width} verify synthetic owner project icon and restore`;await verifyStagedProjectIcon(page,origin,width,{verifyNavAvatar,verifyNavHead});}
    if(process.env.DRASHX_QA_FIND_REPLACE==="true")await verifyStagedFindReplace(page,origin,width,process.env.GITHUB_RUN_ID,part=>{step=`${width} Find & Replace, ${part}`;});
    if(process.env.DRASHX_QA_EDITION_METADATA==="true")await verifyStagedEditionMetadata(page,origin,width,`${process.env.GITHUB_RUN_ID}-${process.env.GITHUB_RUN_ATTEMPT}`,part=>{step=`${width} Edition metadata, ${part}`;});
+   if(process.env.DRASHX_QA_START_FROM==="true")await verifyStagedStartFrom(page,origin,width,`${process.env.GITHUB_RUN_ID}-${process.env.GITHUB_RUN_ATTEMPT}`,part=>{step=`${width} Start from a translation, ${part}`;});
+   if(process.env.DRASHX_QA_NOTIFICATIONS==="true")await verifyStagedNotifications(page,origin,width,part=>{step=`${width} Notifications, ${part}`;});
    // Neither needs the avatar maker, so neither depends on the icon check.
    step=`${width} verify synthetic profile save and restore`;await verifyStagedProfileSave(page,origin,width);
    step=`${width} verify synthetic Name save and restore`;await verifyStagedOneName(page,origin,width);

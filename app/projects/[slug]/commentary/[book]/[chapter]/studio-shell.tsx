@@ -1,5 +1,6 @@
 "use client";
 
+import { revealReply } from "@/app/components/reply-sections";
 import {semanticIcons} from "@/app/components/semantic-icons";
 import { actionButtonClass } from "@/app/components/action-button";
 import type { ProjectTranslationEditingStatus } from "@/lib/catalog-rights";
@@ -61,13 +62,18 @@ export function StudioShell({ initial = null, reader, panels, project, projectId
     .filter(([id, entry]) => entry.count !== undefined && entry.baseline === allPanels?.[id])
     .map(([id, entry]) => [id, entry.count!]));
   const panelRequests = useRef<Record<string,number>>({});
-  async function reloadPanel(passage: ReaderSelection) {
-    if (!project) return;
+  const latestPanels = useRef(allPanels);
+  useEffect(() => { latestPanels.current = allPanels; });
+  async function reloadPanel(passage: ReaderSelection, pageRefreshed = false) {
+    if (!project || (pageRefreshed && panels && Object.hasOwn(panels, passage.id))) return;
     const generation = (panelRequests.current[passage.id] ?? 0) + 1;
     panelRequests.current[passage.id] = generation;
     const result = await readProjectVersePanel({slug:project,book:passage.book,chapter:String(passage.chapter)},passage.id);
-    if (panelRequests.current[passage.id] === generation && result) {
-      setUpdatedPanels(before => ({...before,[passage.id]:{baseline:allPanels?.[passage.id],panel:result.panel,count:result.commentaryCount}}));
+    // Never leave the earlier panel up as if it were current: the caller says the save worked and offers Reload.
+    if (!result) throw new Error("Commentary panel unavailable");
+    if (panelRequests.current[passage.id] === generation) {
+      const baseline = latestPanels.current?.[passage.id];
+      setUpdatedPanels(before => ({...before,[passage.id]:{baseline,panel:result.panel,count:result.commentaryCount}}));
     }
   }
   const [open, setOpen] = useState(false);
@@ -86,7 +92,7 @@ export function StudioShell({ initial = null, reader, panels, project, projectId
   useOverlayScroll(sheet, open);
   const panel = !selected ? <p className="text-sm text-fg-secondary">Select a verse to open commentary.</p> : allPanels ? Object.entries(allPanels).filter(([id]) => mounted.has(id)).map(([id, content]) => (
     <div key={id} hidden={id !== selected?.id}>
-      <CommentaryRefresh.Provider value={project && selected?.id === id ? () => reloadPanel(selected) : null}>
+      <CommentaryRefresh.Provider value={project && selected?.id === id ? pageRefreshed => reloadPanel(selected, pageRefreshed) : null}>
         <div className="grid min-w-0 gap-2">{(updatedPanels[id] && updatedPanels[id].baseline === content) ? updatedPanels[id].panel : content}</div>
       </CommentaryRefresh.Provider>
     </div>
@@ -188,20 +194,18 @@ export function StudioShell({ initial = null, reader, panels, project, projectId
       if(target){
         if(mobile)openPanel();
         if(!focusReply){target.scrollIntoView({block:"nearest"});stop();return;}
-        const thread=target.querySelector<HTMLDetailsElement>("details[data-commentary-thread]");
+        const thread=target.querySelector<HTMLElement>("[data-commentary-thread]");
         const reply=thread?.querySelector<HTMLElement>(`[data-commentary-reply="${focusReply}"]`);
         if(thread&&reply){
           const active=document.activeElement;
           // Do not override focus already moved to another interactive element.
           if(focused&&active!==focused&&active!==document.body&&active!==document.documentElement){stop();return;}
-          if(reply!==focused){
-            thread.open=true;
-            const archived=reply.closest<HTMLDetailsElement>("details[data-resolved-reply-branch]");
-            if(archived)archived.open=true;
+          // The list opens first; the next frame can focus the reply in it.
+          if(reply!==focused&&revealReply(reply)){
             reply.scrollIntoView({block:"center"});
             reply.focus({preventScroll:true});
             focused=reply;
-          }else if(active===document.body||active===document.documentElement){
+          }else if(reply===focused&&(active===document.body||active===document.documentElement)){
             // Route focus restoration may happen several frames after the
             // reply is rendered, especially under streaming or CPU pressure.
             reply.focus({preventScroll:true});
@@ -268,7 +272,7 @@ export function StudioShell({ initial = null, reader, panels, project, projectId
             </div>
           </aside>
         )}
-        <dialog ref={sheet} aria-labelledby={title} onClose={onSheetClose} onCancel={event=>{event.preventDefault();void closeSheet();}}
+        <dialog ref={sheet} aria-labelledby={title} onClose={event=>{if(event.target===event.currentTarget)onSheetClose();}} onCancel={event=>{if(event.target!==event.currentTarget)return;/* a menu inside the sheet closes only itself */event.preventDefault();void closeSheet();}}
           onClick={event=>{if(event.target===event.currentTarget)void closeSheet();}}
           className="studio-commentary-surface studio-commentary-sheet fixed right-0 left-auto m-0 max-h-none w-[min(100%,30rem)] max-w-full overflow-y-auto overscroll-contain rounded-s-3xl bg-md-dialog p-0 text-fg-primary shadow-xl backdrop:bg-scrim/45 md:hidden">
           {mobile && <div className="grid min-h-full content-start gap-2">

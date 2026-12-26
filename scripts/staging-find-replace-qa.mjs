@@ -6,13 +6,13 @@ import assert from "node:assert/strict";
 // to delete; their id, address and title are in the log. (#671)
 const applied=count=>`${count} replacements applied.`;
 
-/** Writes only a run-specific synthetic project; identity verified by trusted caller. */
-export async function createStagedQaProject(page,origin,width,run,tag,mark) {
+/** Writes only a run-specific synthetic project; identity verified by trusted caller. `choose` may fill the rest of the form. */
+export async function createStagedQaProject(page,origin,width,run,tag,mark,choose=async()=>{}) {
  assert.match(String(run??""),/^\d{1,20}(-\d{1,3})?$/,"a workflow run is needed for a project of its own");
- assert.match(tag,/^(671|672 bulk|672 manual)$/,"only approved synthetic project prefixes");
+ assert.match(tag,/^(671|672 bulk|672 manual|670 source|670 copy)$/,"only approved synthetic project prefixes");
  const title=`QA ${tag} ${run} ${width}`,main=page.getByRole("main");
  mark("own project");
- await page.goto(origin+"/projects/new");await main.getByLabel("Project name",{exact:true}).fill(title);
+ await page.goto(origin+"/projects/new");await main.getByLabel("Project name",{exact:true}).fill(title);await choose();
  await main.getByRole("button",{name:"Create project",exact:true}).click();
  await page.waitForURL(url=>url.origin===origin&&url.pathname===`/projects/${title.toLowerCase().replaceAll(" ","-")}`);
  const slug=new URL(page.url()).pathname.split("/")[2];
