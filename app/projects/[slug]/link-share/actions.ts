@@ -17,7 +17,7 @@ export async function changeLinkShare(slug:string,kind:string,id:number,form:For
  const r=await supabase.rpc("submit_link_share",{p_project:project.id,p_kind:kind,p_source:id,p_revision:rev,p_source_hash:hash,p_byline:byline,p_project_tag:projectTag,p_religion_tag:religionTag,p_consent:true});ok=!r.error&&isPublicWorkId(r.data);}
  }else if(mode==="approve"&&state.canOwner&&state.id&&form.get("consent")==="yes"){
  const r=await supabase.rpc("approve_link_share",{p_id:state.id,p_revision:rev,p_consent:true});ok=!r.error&&r.data===true;
- }else if(mode==="withdraw"&&state.id){
+ }else if(mode==="withdraw"&&state.id&&(state.canAuthor||state.canOwner)&&(state.state==="pending"||state.state==="shared")){
  const r=await supabase.rpc("withdraw_link_share",{p_id:state.id,p_revision:rev});ok=!r.error&&r.data===true;
  }
  redirect(path+(ok?"?saved=1":"?error=1"));
