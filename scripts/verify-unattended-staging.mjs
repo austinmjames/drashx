@@ -1,4 +1,5 @@
 import {safeReason,transportCode} from "./staging-qa-reason.mjs";
+import {renewingStagingAccess} from "./staging-qa-renewal.mjs";
 import {verifyStagedProjectIcon,verifyStagedRegistrationAvatar} from "./staging-project-icon-qa.mjs";
 import {verifyStagedProfileSave} from "./staging-profile-qa.mjs";
 import {verifyStagedOneName,verifyStagedRegistrationLinks} from "./staging-one-name-qa.mjs";
@@ -34,10 +35,11 @@ try{
  const issued=await fetch(issuer,{headers:{Authorization:`Bearer ${process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN}`,Accept:"application/json"},redirect:"error",signal:AbortSignal.timeout(8000)});
  if(!issued.ok)throw Error("OIDC token unavailable");
  const {value:token}=await issued.json();if(typeof token!=="string"||token.length>16000||!validStagingQaClaims(token))throw Error("OIDC token claims mismatch");
- console.log(`Sign-in token lasts ${JSON.parse(Buffer.from(token.split(".")[1],"base64url")).exp-Math.floor(Date.now()/1000)} s`);
- return {"x-vercel-trusted-oidc-idp-token":token};
+ const expiresAt=JSON.parse(Buffer.from(token.split(".")[1],"base64url")).exp*1000;
+ console.log(`Staging access lasts ${Math.floor((expiresAt-Date.now())/1000)} s`);
+ return {headers:{"x-vercel-trusted-oidc-idp-token":token},expiresAt};
  }
- let auth=await signedHeaders();
+ const {headers:auth}=await signedHeaders();
  step="verify exact staging identity";
  const identityResponse=await fetch(new URL("/api/staging-qa/identity",target),{headers:auth,redirect:"error",cache:"no-store",signal:AbortSignal.timeout(10000)});
  if(!identityResponse.ok)throw Error("Staging identity not available");
@@ -46,14 +48,15 @@ try{
  const origin=target.origin;
  browser=await chromium.launch({executablePath:await bundled.executablePath(),args:bundled.args});
  for(const width of [390,1280]){
-  step=`${width} OIDC authentication`;auth=await signedHeaders();
+  step=`${width} OIDC authentication`;const access=renewingStagingAccess(signedHeaders);await access();
   step=`${width} isolated browser`;
   const ctx=await browser.newContext({viewport:{width,height:850},isMobile:width<768,hasTouch:width<768,serviceWorkers:"block"});
   // Do not let Playwright replay the credential on an external redirect.
   await ctx.route("**/*",async route=>{
    if(new URL(route.request().url()).origin!==origin)return route.abort();
    try{
-    const response=await route.fetch({headers:{...route.request().headers(),...auth},maxRedirects:0,timeout:15000});
+    const liveHeaders=await access();
+    const response=await route.fetch({headers:{...route.request().headers(),...liveHeaders},maxRedirects:0,timeout:15000});
     await route.fulfill({response});
    }catch(error){
     // Browser transport exceptions can expose headers; say only what kind of request failed and how.

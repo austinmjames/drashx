@@ -64,7 +64,7 @@ jobs:
   staging-qa:
     if: github.repository == 'austinmjames/drashx' && github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || vars.DRASHX_UNATTENDED_QA_ENABLED == 'true')
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 15
     environment: staging-qa
     permissions:
       contents: read
