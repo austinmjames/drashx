@@ -35,12 +35,12 @@ export async function verifyStagedRegistrationAvatar(page,origin,width) {
   const maker=page.getByRole("button",{name:/^(Create|Edit) avatar$/}),dialog=page.getByRole("dialog",{name:"Avatar",exact:true}),field=page.locator('input[name="registration_avatar"]');
   if(!await maker.count()){console.log(width+": registration avatar NOT CHECKED, it is switched off on staging");return;}
   const cancel=dialog.getByRole("button",{name:"Cancel",exact:true}),braid=dialog.getByRole("radio",{name:"Braid",exact:true});
-  await maker.click();await dialog.getByRole("tab",{name:"Hair",exact:true}).click();await braid.check({force:true});
+  await maker.click();await dialog.getByRole("tab",{name:"Hair",exact:true}).click();await braid.check();
   assert(await dialog.evaluate(e=>e.scrollWidth<=e.clientWidth+1));
   await cancel.click();await page.getByRole("button",{name:"Discard changes",exact:true}).click();await dialog.waitFor({state:"hidden"});assert.equal(await field.inputValue(),"","a cancelled avatar was kept");
   await maker.click();
   if(!await hasSecondColors(dialog)){await cancel.click();console.log(width+": registration avatar cancelled PASS, new colors NOT CHECKED, this deployment has the earlier maker");return;}
-  await eachChoice(dialog,choice=>choice.check({force:true}));
+  await eachChoice(dialog,choice=>choice.check());
   await dialog.getByRole("button",{name:"Save avatar",exact:true}).click();await dialog.waitFor({state:"hidden"});
   const kept=JSON.parse(await field.inputValue());for(const [key,value] of Object.entries(chosen))assert.equal(kept[key],value,"registration avatar lost "+key);
   await maker.click();await eachChoice(dialog,async(choice,what)=>assert(await choice.isChecked(),"not kept: "+what));
@@ -66,8 +66,8 @@ async function verifyAvatarMaker(page,origin,width,verifyNavAvatar=false) {
   // A saved avatar is someone else's fixture state; no edits permitted.
   assert.equal(await plain.count(),1,"expected the synthetic owner's default avatar");
   await hair();assert(await dialog.evaluate(e=>e.scrollWidth<=e.clientWidth+1));
-  await braid.check({force:true});
-  const colors=await hasSecondColors(dialog);if(colors)await eachChoice(dialog,choice=>choice.check({force:true}));
+  await braid.check();
+  const colors=await hasSecondColors(dialog);if(colors)await eachChoice(dialog,choice=>choice.check());
   attempted=true;
   await save.click();await dialog.waitFor({state:"hidden"});await saved.waitFor();
   await open();await saved.waitFor();await hair();assert(await braid.isChecked(),"saved avatar did not persist");
@@ -153,7 +153,7 @@ async function verifyIconMaker(page,origin,width) {
   await shape();
   assert(await dialog.evaluate(e=>e.scrollWidth<=e.clientWidth+1));
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-  await shield.check({force:true});assertProject();attempted=true;
+  await shield.check();assertProject();attempted=true;
   await save.click();await dialog.waitFor({state:"hidden"});await saved.waitFor();
   await page.reload();assertProject();await saved.waitFor();
   await shape();assert(await shield.isChecked(),"saved shape did not persist");
