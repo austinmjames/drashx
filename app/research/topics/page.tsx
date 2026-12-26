@@ -1,3 +1,4 @@
+import { noindexPublicMetadata } from "@/lib/public-page-metadata";
 import { SearchField } from "@/app/components/search-field";
 import type { Metadata } from "next";
 import Form from "next/form";
@@ -9,7 +10,7 @@ import { actionButtonClass } from "@/app/components/action-button";
 import { searchTopics } from "@/lib/related-passages-server";
 import { TopicSource } from "./topic-source";
 
-export const metadata: Metadata = { title: "Topics · DrashX", robots: { index: false, follow: false } };
+export const metadata: Metadata = noindexPublicMetadata("Topics · DrashX", "Explore Scripture topics and associated passages.", "/research/topics");
 type Props = { searchParams: Promise<{ q?: string | string[] }> };
 
 export default function Page({ searchParams }: Props) {

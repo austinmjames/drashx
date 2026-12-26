@@ -1,3 +1,4 @@
+import { unavailablePublicMetadata } from "@/lib/public-page-metadata";
 import type {Metadata} from "next";
 import {notFound} from "next/navigation";
 import {Suspense} from "react";
@@ -13,7 +14,7 @@ import {siteUrl} from "@/lib/site-url";
 type Props={params:Promise<{publicId:string}>};
 export async function generateMetadata({params}:Props):Promise<Metadata>{
  const work=await readLinkShare((await params).publicId);
- if(!work)return {title:"Shared work unavailable · DrashX",robots:{index:false,follow:false}};
+ if(!work)return unavailablePublicMetadata("Shared work unavailable · DrashX");
  const path=linkSharePath(work.id),title=publicWorkShareTitle(work.kind,work.title,work.reference);
  return {...publicMetadata(title+" · DrashX",publicWorkExcerpt(work.body,180),path,path+"/card.png",title+" · DrashX"),robots:{index:false,follow:false}};
 }

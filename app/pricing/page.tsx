@@ -1,3 +1,4 @@
+import { publicMetadata } from "@/lib/public-page-metadata";
 import {Suspense} from "react";
 import {LandingReferralReminder} from "@/app/components/landing-referral-reminder";
 import { annualDiscountMonths, annualEquivalentUsd, annualSavingsUsd, proPlanFeatures, proPricing } from "@/lib/plan-preview";
@@ -10,10 +11,7 @@ import { ArrowRight, BookOpen, Check, Gem, LibraryBig, Tag } from "lucide-react"
 const description =
   "Compare the planned DrashX Free and Pro tiers for scripture study, collaborative commentary, and print-ready books. Pro is planned at $12 monthly or $120 annually per author.";
 
-export const metadata: Metadata = {
-  title: "Pricing · DrashX",
-  description,
-};
+export const metadata: Metadata = publicMetadata("Pricing · DrashX", description, "/pricing");
 
 const plans = [
   {

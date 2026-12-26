@@ -1,3 +1,4 @@
+import { noindexPublicMetadata } from "@/lib/public-page-metadata";
 import {ActiveProjectResearchLinks} from "@/app/components/project-research-links";
 import type {Metadata} from "next";
 import {Suspense} from "react";
@@ -7,7 +8,7 @@ import {ChevronRight,Columns2,Download,GitCompareArrows,Hash,Map,MapPin,Tags,Who
 import {DailyVerseResourceRow} from "./daily-verse-resource";
 import {PageHeader} from "@/app/components/page-header";
 
-export const metadata:Metadata={title:"Research resources · DrashX",robots:{index:false,follow:false}};
+export const metadata: Metadata = noindexPublicMetadata("Research resources · DrashX", "Explore reference tools, word study, maps, timelines and Scripture research.", "/research/resources");
 const groups=[
  {title:"Study tools",items:[
   {href:"/research/panels",label:"Two passages",detail:"Read them side by side",Icon:Columns2},

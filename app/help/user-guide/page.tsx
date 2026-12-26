@@ -1,3 +1,4 @@
+import { publicMetadata } from "@/lib/public-page-metadata";
 import { InformationPageHeading } from "@/app/components/information-page-heading";
 import { PUBLIC_SUPPORT_EMAIL, PUBLIC_SUPPORT_MAILTO } from "@/lib/public-support";
 import { BookOpen, ChartBar, Download, SquarePen, FolderPlus, MessageSquareCheck, FileText, Pencil, ScanText, UserRound, UsersRound } from "lucide-react";
@@ -6,10 +7,7 @@ import type { Metadata } from "next";
 const description =
   "Learn to browse Scripture, write commentary and articles, collaborate in a project, review replies, and prepare your manuscript.";
 
-export const metadata: Metadata = {
-  title: "User Guide · DrashX",
-  description,
-};
+export const metadata: Metadata = publicMetadata("User Guide · DrashX", description, "/help/user-guide");
 
 const sections = [
   {

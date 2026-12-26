@@ -1,6 +1,5 @@
 import { publicBookIntros } from "@/data/public-book-intros";
 import { siteSocials } from "./site-socials";
-import type { Metadata } from "next";
 import { bookRefs, browsePath, categoryChain, categoryBySlug, readPath, type BrowseTarget } from "@/lib/library";
 import { findCatalogBook, publicBooks, publicOpeningVerse, publicReferenceVerse } from "@/lib/scripture";
 import { siteUrl } from "@/lib/site-url";
@@ -8,26 +7,11 @@ import { traditionPathForBook, type TraditionView } from "@/lib/tradition-browse
 import { readerBookName } from "@/lib/reader-names";
 import { scriptureOriginalLabel, scriptureTranslationLabel } from "@/data/scripture-collections";
 
-export {homeTitle,homeDescription,homeShareImage,homeShareAlt} from "./public-identity-share";
+export {homeTitle,homeDescription,homeShareImage,homeShareAlt} from "./home-share-brand";
 export const readerImage = "/share/card.png";
 
-export function absoluteUrl(path: string): string {
-  return new URL(path, siteUrl()).href;
-}
-
-export function publicMetadata(title: string, description: string, path: string, image = readerImage, imageAlt = "DrashX reading preview"): Metadata {
-  const url = absoluteUrl(path);
-  const imageUrl = absoluteUrl(image);
-  return {
-    title, description,
-    alternates: { canonical: url },
-    openGraph: {
-      type: "website", siteName: "DrashX", locale: "en_US", title, description, url,
-      images: [{ url: imageUrl, width: 1200, height: 630, alt: imageAlt }],
-    },
-    twitter: { card: "summary_large_image", title, description, images: [{ url: imageUrl, alt: imageAlt }] },
-  };
-}
+import { absoluteUrl } from "./public-page-metadata";
+export { absoluteUrl, publicMetadata } from "./public-page-metadata";
 
 type Crumb = { name: string; path: string };
 
@@ -58,9 +42,9 @@ export function bookSeo(slug: string) {
   const intro = publicBookIntros[book.slug];
   const count = book.chapters.length;
   const span = book.work === "quran" ? `Surah ${book.chapters[0]}, ${book.verses} ayahs` : count === 1 ? "1 chapter" : `${count} chapters`;
-  const pair = book.languageCode === "en" ? `English & ${translation}` : `${original} & English`;
+  const pair = book.languageCode === "en" ? "English" : `${original} & English`;
   const title = `${book.title} — ${pair}, ${span} | DrashX`;
-  const description = truncateText(`Read ${book.title} in ${pair} (${translation}). ${intro ?? `Browse ${span} and read the texts side by side.`}`, 190);
+  const description = truncateText(`Read ${book.title} in ${pair} · ${translation}. ${intro ?? `Browse ${span} and read the texts side by side.`}`, 190);
   return { book, intro, original, translation, title, description };
 }
 
@@ -116,8 +100,8 @@ export function traditionBookSeo(view: TraditionView) {
   const count=seo.book.chapters.length;
   const span=count===1?"1 chapter":`${count} chapters`;
   return {...seo,canonical,trail,related,
-    title:`${view.title} — ${seo.original} & English, ${span} | DrashX`,
-    description:truncateText(`Read ${view.title} in ${seo.original} and English (${seo.translation}). ${seo.intro??`Browse ${span} and read alongside an English translation.`}`,190),
+    title:`${view.title} — ${seo.book.languageCode === "en" ? "English" : seo.original + " & English"}, ${span} | DrashX`,
+    description:truncateText(`Read ${view.title} in ${seo.book.languageCode === "en" ? "English" : seo.original + " and English"} · ${seo.translation}. ${seo.intro??`Browse ${span} and read alongside an English translation.`}`,190),
   };
 }
 
@@ -132,9 +116,10 @@ export function chapterSeo(bookParam: string, chapterParam: string | number) {
   const excerpt = truncateText(plainVerse, 260);
   const heading = `${book.title} ${book.work === "quran" ? "Surah " : ""}${chapter}`;
   const path = readPath(book.slug, chapter);
-  const pair = book.languageCode === "en" ? `English & ${translation}` : `${original} & English`;
-  const title = `${heading} — ${pair} (${translation}) | DrashX`;
-  const description = truncateText(`Read ${heading} in ${pair} (${translation}).${excerpt ? ` ${excerpt}` : ""}`, 190);
+  const pair = book.languageCode === "en" ? "English" : `${original} & English`;
+  const edition = translation.includes("(") ? ` · ${translation}` : ` (${translation})`;
+  const title = `${heading} — ${pair}${edition} | DrashX`;
+  const description = truncateText(`Read ${heading} in ${pair}${edition}.${excerpt ? ` ${excerpt}` : ""}`, 190);
   const image = `/share/${book.slug}/${chapter}/card.png`;
   const crumbs = [{ name: "Browse texts", path: "/browse" }, ...bookCrumbs(book.slug), { name: heading, path }];
   return { book, chapter, heading, original, translation, excerpt, path, title, description, image, crumbs };
@@ -195,8 +180,8 @@ export function verseSeo(bookParam: string, chapterParam: string, verseParam: st
   const heading = `${chapter.heading}:${number}`;
   const path = `${chapter.path}/${number}`;
   const excerpt = truncateText((verse.translation || verse.original).replace(/\s+/gu, " ").trim(), 210);
-  const title = `${heading} — ${chapter.original} & English | DrashX`;
-  const description = truncateText(`Read ${heading} in ${chapter.original} and English. ${excerpt}`, 190);
+  const title = `${heading} — ${chapter.book.languageCode === "en" ? "English" : chapter.original + " & English"} | DrashX`;
+  const description = truncateText(`Read ${heading} in ${chapter.book.languageCode === "en" ? "English" : chapter.original + " and English"}. ${excerpt}`, 190);
   return {...chapter, verse, number, heading, path, title, description, excerpt,
     image: `/share/${chapter.book.slug}/${chapter.chapter}/${number}/card.png`,
     chapterPath: chapter.path, crumbs: [...chapter.crumbs, {name: heading, path}]};

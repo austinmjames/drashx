@@ -36,7 +36,7 @@ export default function ChangelogPage() {
                 <span className={infoPillClass}>{release.version}</span>
                 <time dateTime={"publishedAt" in release ? release.publishedAt : release.date}>{release.displayDate}</time>
               </p>
-              <h2 id={release.version} className="text-2xl font-semibold">{release.title}</h2>
+              <h2 id={release.version} className="text-2xl font-semibold"><Link href={`/changelog/${release.version}`}>{release.title}</Link></h2>
               <p>{release.summary}</p>
               <ul className="ms-5 list-disc space-y-2 leading-relaxed text-fg-secondary">
                 {release.highlights.map(highlight => <li key={highlight}>{highlight}</li>)}
