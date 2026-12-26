@@ -37,7 +37,7 @@ export default function ReadPage({
   return (
     <Suspense
       fallback={
-        <main className={`flex flex-1 flex-col ${readerFontClass}`}>
+        <main data-dx-public-reader className={`flex flex-1 flex-col ${readerFontClass}`}>
           <ReaderSkeleton />
         </main>
       }
@@ -68,7 +68,7 @@ async function Chapter({
   if (!loaded) notFound();
 
   return (
-    <main className={`flex flex-1 flex-col ${readerFontClass}`}>
+    <main data-dx-public-reader className={`flex flex-1 flex-col ${readerFontClass}`}>
       <JsonLd value={breadcrumbsData(seo.crumbs)} />
       <JsonLd value={{
         "@context": "https://schema.org", "@type": "Chapter", name: seo.heading,

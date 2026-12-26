@@ -20,4 +20,11 @@ for (const file of files) {
 }
 assert.match(pageFrame(), /max-w-3xl/);
 assert.match(pageFrame("wide", "x"), /max-w-6xl x$/);
+
+// The side rail's place is kept while a page with a varying address streams its skeleton. The homepage has no rail, so
+// its skeleton must stay marked, and a reader page keeps the place after its text arrives. (#713)
+const css = readFileSync("app/globals.css", "utf8"), reader = readFileSync("app/read/[book]/[chapter]/page.tsx", "utf8");
+assert.match(readFileSync("app/page.tsx", "utf8"), /data-home-skeleton/);
+assert.match(css, /\[data-dx-route-content\]:has\(> template:first-child\):not\(:has\(\[data-home-skeleton\]\)\)[^{]*\{\s*margin-inline-start: 3\.5rem;/);
+assert.equal(reader.match(/<main\b/g)?.length, reader.match(/<main data-dx-public-reader\b/g)?.length, "every public reader <main> keeps the rail's place");
 console.log("Page frame checks passed.");
