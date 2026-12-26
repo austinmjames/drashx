@@ -4,6 +4,7 @@ import {verifyStagedOneName,verifyStagedRegistrationLinks} from "./staging-one-n
 import {verifyStagedPublicHeader} from "./staging-public-header-qa.mjs";
 import {verifyStagedEditionMetadata} from "./staging-edition-metadata-qa.mjs";
 import {verifyStagedFindReplace} from "./staging-find-replace-qa.mjs";
+import {verifyStagedStartFrom} from "./staging-start-from-qa.mjs";
 import {verifySettledPhoneCommentary} from "./staging-qa-layout.mjs";
 // Local or GitHub-hosted execution. No static bypass URL, no secrets printed.
 // Vercel Trusted Sources validates short-lived OIDC tokens issued to this exact workflow.
@@ -108,6 +109,7 @@ try{
    if(process.env.DRASHX_QA_PROJECT_ICON==="true"){step=`${width} verify synthetic owner project icon and restore`;await verifyStagedProjectIcon(page,origin,width,{verifyNavAvatar,verifyNavHead});}
    if(process.env.DRASHX_QA_FIND_REPLACE==="true")await verifyStagedFindReplace(page,origin,width,process.env.GITHUB_RUN_ID,part=>{step=`${width} Find & Replace, ${part}`;});
    if(process.env.DRASHX_QA_EDITION_METADATA==="true")await verifyStagedEditionMetadata(page,origin,width,`${process.env.GITHUB_RUN_ID}-${process.env.GITHUB_RUN_ATTEMPT}`,part=>{step=`${width} Edition metadata, ${part}`;});
+   if(process.env.DRASHX_QA_START_FROM==="true")await verifyStagedStartFrom(page,origin,width,`${process.env.GITHUB_RUN_ID}-${process.env.GITHUB_RUN_ATTEMPT}`,part=>{step=`${width} Start from a translation, ${part}`;});
    // Neither needs the avatar maker, so neither depends on the icon check.
    step=`${width} verify synthetic profile save and restore`;await verifyStagedProfileSave(page,origin,width);
    step=`${width} verify synthetic Name save and restore`;await verifyStagedOneName(page,origin,width);
