@@ -25,6 +25,8 @@ function session(id){
   return "base64-"+enc({access_token:[enc({alg:"HS256"}),enc({sub:id,exp}),"fixture"].join("."),refresh_token:"fixture",expires_at:exp,user:makeUser(id)});
 }
 
+// DRASHX_BOM_TRANSLATE=1: the database has this collection switched on for editing (#502).
+const translating=process.env.DRASHX_BOM_TRANSLATE==="1";let edition=null,edited=null;
 const notes=[];
 const writes=[];
 const bom=JSON.parse(readFileSync("data/texts/book-of-mormon/1-nephi.json","utf8"));
@@ -68,7 +70,15 @@ const api=createServer(async(req,res)=>{
     case "work_base_translations": return send([{work_id:7,translation_id:77,translations:{title:"Book of Mormon, 1920 edition"}}]);
     case "translations": return send([{id:77,slug:"bom-1920",title:"Book of Mormon, 1920 edition"}]);
     case "named_project_translations_available": return send(true);
-    case "my_project_named_translations": return send({editable:true,items:[]});
+    case "my_project_named_translations": return send({editable:id===jewish,items:translating?[{workId:7,workSlug:"book-of-mormon",workTitle:"Book of Mormon",editionId:edition?18:null,name:edition,revision:edition?1:0,baseEdition:"standard",originalSlug:"bom-1920",legacy:false,consistent:true}]:[]});
+    case "translation_draft_recovery_available": return send(translating);
+    case "project_translation_settings": return send(translating?[{edition:"standard",locked_at:edited?"2026-01-02T00:00:00Z":null}]:[]);
+    case "project_verse_translations": return send(edited?[edited]:[]);
+    case "studio_save_named_translation_checked": {
+      const chunks=[];for await(const chunk of req)chunks.push(chunk);const info=JSON.parse(Buffer.concat(chunks));writes.push(info);
+      if(!translating||role!=="owner")return send({code:"42501",message:"Denied"},403);
+      edition??=info.p_name;edited={verse_id:info.p_verse,body:info.p_body,is_edited:true,base_edition:"standard",updated_at:"2026-01-02T00:00:00Z"};return send(18);
+    }
     case "commentaries": return send(authorized?notes.filter(n=>!params.has("id")||n.id===Number(params.get("id").slice(3))):[]);
     case "studio_save_commentary":
     case "studio_insert_commentary": {
@@ -108,6 +118,25 @@ try{
   await c.addCookies([{name:"sb-127-auth-token",value:session(actor),url:base}]);
   const page=await c.newPage();page.setDefaultTimeout(15000);
   const errors=[];page.on("pageerror",e=>errors.push(e.message));
+  if(translating){
+   await page.goto(base+"/projects/bom-fixture/commentary/1-nephi/1");
+   const verse=page.locator("article[id='1Ne.1.1']");await verse.waitFor();
+   const edit=verse.getByRole("button",{name:"Edit translation for 1 Nephi 1:1",exact:true});
+   assert.equal(await page.getByText("Translation editing is not yet available for this text.",{exact:false}).count(),0);
+   if(actor===jewish){
+    await verse.getByRole("button",{name:/Open commentary for 1 Nephi 1:1/}).focus();await edit.press("Enter");const dialog=page.getByRole("dialog").filter({visible:true});
+    await dialog.getByRole("textbox",{name:"Edited translation name"}).fill("My Nephi");await dialog.getByRole("button",{name:"Continue editing",exact:true}).click();
+    const field=page.getByRole("textbox",{name:"English translation",exact:true});assert.match(await field.innerText()||await field.inputValue(),/goodly parents/i);
+    await field.fill("I, Nephi, was born of good parents.");
+    if(process.env.DRASHX_BOM_SHOT)await page.screenshot({path:process.env.DRASHX_BOM_SHOT});
+    await page.getByRole("button",{name:"Save translation",exact:true}).click();await page.getByText("Translation saved.",{exact:true}).first().waitFor();
+    assert.deepEqual([writes[0].p_work,writes[0].p_name,writes[0].p_book,writes[0].p_verse,writes[0].p_edition,writes[0].p_expected_updated_at],[7,"My Nephi","1-nephi",1001,"standard",null]);
+    await page.reload();
+   }else assert.equal(await edit.count(),0);
+   await verse.getByText("I, Nephi, was born of good parents.",{exact:true}).first().waitFor();
+   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);assert.deepEqual(errors,[]);await c.close();
+   console.log(width+"px switched on: "+(actor===jewish?"owner names and saves a Book of Mormon translation":"viewer reads it and cannot edit")+" PASS");continue;
+  }
   if(process.argv.includes("--verify-browse")) {
     await page.goto(base+"/browse?tradition=all");
     const lds=page.getByRole("list",{name:"Religions"}).getByRole("link",{name:"Latter Day Saints",exact:true});
@@ -168,5 +197,5 @@ try{
   await c.close();
  }
  assert.equal(writes.length,1);
- console.log("PASS real signed-in editor 1 Nephi verse-linked commentary owner save, viewer read-only, 390/1280.");
+ if(!translating)console.log("PASS real signed-in editor 1 Nephi verse-linked commentary owner save, viewer read-only, 390/1280.");
 }finally{await browser?.close();app.kill();api.close();}
