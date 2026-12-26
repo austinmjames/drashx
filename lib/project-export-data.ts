@@ -1,6 +1,7 @@
 import {readNamedProjectTranslations} from "@/lib/named-project-translations-server";
 import {namedTranslationPublicationCredit} from "@/lib/named-project-translations";
 import {loadResearchPrintAppendices,type ResearchPrintAppendix} from "./project-research-export-server";
+import { EXPANSION_COLLECTIONS } from "@/data/scripture-collections";
 import { bundledEdition } from "@/lib/bundled-translation-editions";
 import { findCatalogBook, publicReferenceVerse } from "@/lib/scripture";
 import { readProjectTranslationSettings, standardTranslationSlug, workingTranslation, type ProjectTranslationBase } from "./project-translation-base";
@@ -126,7 +127,7 @@ export async function loadExportData(db: DB, project: {id: number; title: string
   const settings = options.translation ? await readProjectTranslationSettings(db,project.id) : null;
   const edition = settings?.edition ?? "standard";
   const pinned = new Map<string,number>();
-  if (settings) {const r = await db.from("translations").select("id,slug").in("slug",["jps-1917","web"]);for(const row of data<{id:number;slug:string}[]>(r)) pinned.set(row.slug,row.id);}
+  if (settings) {const r = await db.from("translations").select("id,slug").in("slug",["jps-1917","web",...EXPANSION_COLLECTIONS.map(collection => collection.translationSlug)]);for(const row of data<{id:number;slug:string}[]>(r)) pinned.set(row.slug,row.id);}
   const selected = new Set(options.range === "project" ? options.bookIds : [options.book]);
   const picked = books.filter(b => selected.has(b.id));
   const workIds = [...new Set(picked.map(b => b.work))];
