@@ -587,7 +587,7 @@ async function reopenReply(row){const pill=row.getByRole("button",{name:"Resolve
  assert.equal((await pill.innerText()).trim(),"Resolved");const box=await pill.boundingBox();assert(box&&box.height>=44,"44px pill");
  await pill.click();await ask.getByRole("button",{name:"Cancel",exact:true}).click();await ask.waitFor({state:"detached"});await pill.waitFor();
  await pill.click();if(process.env.DRASHX_RESOLVED_SHOTS)await row.page().screenshot({path:process.env.DRASHX_RESOLVED_SHOTS+"/ask-"+row.page().viewportSize().width+".png"});await ask.getByRole("button",{name:"Mark as unresolved",exact:true}).click();}
-const app=spawn(process.execPath,["node_modules/next/dist/bin/next",process.env.DRASHX_TEST_START??"start","-H","127.0.0.1","-p",port],{env:{...process.env,NEXT_TELEMETRY_DISABLED:"1",DRASHX_IDENTITY_CARDS_ENABLED:identityCardFixture||integratedProfileFixture?"1":"0",DRASHX_NESTED_REPLIES_ENABLED:identityCardFixture||nestedFixture||articleThreadFixture||articleMentionFixture||articleMentionLegacyFixture||articleMentionGateOffFixture||blockFixture||blockGateOffFixture||gateDisabledFixture||branchFixture||notificationsFixture?"1":"0",DRASHX_PUBLIC_METRICS_ENABLED:"0",NEXT_PUBLIC_SUPABASE_URL:"http://127.0.0.1:"+apiPort,NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:"fixture",...(socialFixture?{DRASHX_AUTH_GOOGLE_ENABLED:process.env.DRASHX_SOCIAL_TEST_GOOGLE??"1",DRASHX_AUTH_FACEBOOK_ENABLED:process.env.DRASHX_SOCIAL_TEST_FACEBOOK??"1",DRASHX_SOCIAL_AUTH_ORIGINS:base}:{})},stdio:["ignore","inherit","inherit"]});
+const app=spawn(process.execPath,["node_modules/next/dist/bin/next",process.env.DRASHX_TEST_START??"start","-H","127.0.0.1","-p",port],{env:{...process.env,NEXT_TELEMETRY_DISABLED:"1",DRASHX_IDENTITY_CARDS_ENABLED:identityCardFixture||integratedProfileFixture?"1":"0",DRASHX_NESTED_REPLIES_ENABLED:process.env.DRASHX_STAGED_NESTED==="0"?"0":identityCardFixture||nestedFixture||articleThreadFixture||articleMentionFixture||articleMentionLegacyFixture||articleMentionGateOffFixture||blockFixture||blockGateOffFixture||gateDisabledFixture||branchFixture||notificationsFixture?"1":"0",DRASHX_PUBLIC_METRICS_ENABLED:"0",NEXT_PUBLIC_SUPABASE_URL:"http://127.0.0.1:"+apiPort,NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:"fixture",...(socialFixture?{DRASHX_AUTH_GOOGLE_ENABLED:process.env.DRASHX_SOCIAL_TEST_GOOGLE??"1",DRASHX_AUTH_FACEBOOK_ENABLED:process.env.DRASHX_SOCIAL_TEST_FACEBOOK??"1",DRASHX_SOCIAL_AUTH_ORIGINS:base}:{})},stdio:["ignore","inherit","inherit"]});
 let browser;
 try{
  let ready=false;for(let i=0;i<60&&!ready;i++){try{ready=(await fetch(base+"/login",{signal:AbortSignal.timeout(3000)})).ok;}catch{await sleep(200);}}assert(ready);
@@ -2182,11 +2182,7 @@ try{
    console.log(width,scheme,"one Name for profile and collaborators, older tab refused, differing names kept until chosen, private account preservation, People identity and exact @mention insertion PASS");
   }
  }else if(branchFixture){
-  // The staging check itself, against its own seed, as on the live site (branches off) and then with branches on. Present once that test-only change is on main.
-  if(process.env.DRASHX_STAGED_NOTIFICATIONS==="1"){
-   const {verifyStagedNotifications}=await import("./staging-notifications-qa.mjs"),seed=(await readFile(new URL("./staging-notifications-fixture.sql",import.meta.url),"utf8")).replace(/select id into (writer|friend) from auth\.users where email='[^']+';/g,(_,who)=>who+":='"+(who==="writer"?owner:recipient)+"';");
-   for(const branches of [false,true]){await q("update private.reply_branch_controls set enabled=$1",[true]);await db.exec(seed);await q("update private.reply_branch_controls set enabled=$1",[branches]);
-    for(const width of [390,1280]){const c=await make(owner,width),p=await c.newPage();p.setDefaultTimeout(16000);let step="";try{await verifyStagedNotifications(p,base,width,part=>{step=part;});}catch(error){console.log("stopped at:",step);throw error;}await c.close();}}
+  if(process.env.DRASHX_STAGED_NOTIFICATIONS==="1"){await stagedNotifications(make);
   }else
   for(const [width,scheme] of (process.env.DRASHX_BRANCH_WIDTHS??"390,1280").split(",").map((w,i)=>[Number(w),i%2?"dark":"light"])){
    const root=await actor(recipient,()=>first("insert into public.project_commentary_discussions(commentary_id,author_id,body) values($1,$2,$3) returning id",[commentary.id,recipient,"Branch root "+width]));
@@ -2257,7 +2253,9 @@ try{
   const post=await first("select id from private.project_announcements where project_id=$1",[project.id]);
   assert.equal((await actor(recipient,()=>first("select public.set_project_announcement_comment($1,$2,$3,0,'create','Good news',true) data",[publicId,post.id,crypto.randomUUID()]))).data,true);
   const total=22;
-  const widths=process.env.DRASHX_FILTER_WIDTH?[Number(process.env.DRASHX_FILTER_WIDTH)]:[320,390,768,1280];
+  // The same staging check with project updates on and other projects in the list, as staging has.
+  if(process.env.DRASHX_STAGED_NOTIFICATIONS==="1")await stagedNotifications(make);
+  const widths=process.env.DRASHX_STAGED_NOTIFICATIONS==="1"?[]:process.env.DRASHX_FILTER_WIDTH?[Number(process.env.DRASHX_FILTER_WIDTH)]:[320,390,768,1280];
   for(const width of widths)for(const scheme of ["light","dark"]){
    await serial(async()=>{for(const t of ["public.review_reply_receipts","private.article_activity_receipts","private.project_community_event_reads"])await q("delete from "+t+" where user_id=$1",[owner]);});
    const c=await make(owner,width),p=await c.newPage(),errors=[];p.setDefaultTimeout(18000);p.on("pageerror",e=>errors.push(e.message));await p.emulateMedia({colorScheme:scheme});
@@ -2769,3 +2767,9 @@ try{
  const guest=await make(null,390);const gp=await guest.newPage();await gp.goto(base+"/review");await gp.waitForURL(/\/login\?next=/);await guest.close();console.log("Revoked member and signed-out queue access PASS");
  }
 }finally{await browser?.close();app.kill();api.close();await db.close();}
+// The staging check itself, against its own seed, as on the live site (branches off) and then with branches on.
+async function stagedNotifications(make){
+ const {verifyStagedNotifications}=await import("./staging-notifications-qa.mjs"),seed=(await readFile(new URL("./staging-notifications-fixture.sql",import.meta.url),"utf8")).replace(/select id into (writer|friend) from auth\.users where email='[^']+';/g,(_,who)=>who+":='"+(who==="writer"?owner:recipient)+"';");
+ for(const branches of [false,true]){await q("update private.reply_branch_controls set enabled=$1",[true]);await db.exec(seed);await q("update private.reply_branch_controls set enabled=$1",[branches]);
+  for(const width of [390,1280]){const c=await make(owner,width),p=await c.newPage();p.setDefaultTimeout(16000);let step="";try{await verifyStagedNotifications(p,base,width,part=>{step=part;});}catch(error){console.log("stopped at:",step);throw error;}await c.close();}}
+}

@@ -1,5 +1,5 @@
 import "server-only";
-import { nestedRepliesAvailable,replyBranchStatus } from "./reply-thread-feature";
+import { replyCountMode } from "./reply-thread-feature";
 import {parseSectionTarget,sectionProjectHref} from "./project-section-translation";
 import { cache } from "react";
 import { currentUser } from "@/lib/supabase/server";
@@ -25,7 +25,10 @@ export const currentReaderProjectDirectory = cache(async (): Promise<{ projects:
     .in("id", membership.map(({ project_id }) => project_id)).order("title").order("slug");
   const ids = projects?.map(p => p.id) ?? [];
   const reviewCounts=async()=>{
-    if(await nestedRepliesAvailable(supabase)){const branch=await replyBranchStatus(supabase);if(branch==="unavailable")return {data:null,error:{code:"BRANCH_STATUS_UNAVAILABLE"}};const result=await supabase.rpc(branch==="enabled"?"review_branch_project_attention":"review_activity_project_attention");if(branch==="enabled")return result;if(!result.error||!["PGRST202","42883"].includes(result.error.code))return result;}
+    const mode=await replyCountMode(supabase);
+    if(mode==="unavailable")return {data:null,error:{code:"REPLY_STATUS_UNAVAILABLE"}};
+    if(mode==="branches")return supabase.rpc("review_branch_project_attention");
+    if(mode==="threads"){const result=await supabase.rpc("review_activity_project_attention");if(!result.error||!["PGRST202","42883"].includes(result.error.code))return result;}
     return supabase.rpc("personal_review_project_attention");
   };
   const [{ data }, badges, attention, starts] = ids.length ? await Promise.all([
