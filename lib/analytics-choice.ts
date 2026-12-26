@@ -20,8 +20,3 @@ export const visitorFrom = (value: string | null | undefined) => value && analyt
 export function latestChoice(...choices: (AnalyticsPreference | null)[]) {
   return choices.reduce((best, item) => item && item.version === analyticsNoticeVersion && (!best || item.chosenAt > best.chosenAt) ? item : best, null);
 }
-
-/** Basic counting may begin before an answer only in the United States outside California. Anywhere else, or when the place is unknown, it waits. */
-export function analyticsAsksFirst(country: string | null, region: string | null) {
-  return country !== "US" || !region || !/^[A-Z]{2}$/.test(region) || region === "CA";
-}

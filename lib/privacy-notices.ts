@@ -44,13 +44,13 @@ export function messagesNotice(previous: LegalDocument): LegalDocument | null {
   };
 }
 
-export const analyticsTagPublication: ApprovedPublication = { version: "2026-12-26.1", publishedAt: "2026-12-26T15:00:00.000Z", title: "Privacy Policy", sha256: "2bd575a44d94722c5e9896343efeef11781bd729800364e0005cb15d4f26659f" };
+export const analyticsTagPublication: ApprovedPublication = { version: "2026-12-26.1", publishedAt: "2026-12-26T15:00:00.000Z", title: "Privacy Policy", sha256: "687cb96ee0e129ef99cc5e2880d694202b31cdda3d54893d5966dd1cca95c109" };
 export const analyticsTagText = [
   "A Supabase cookie is necessary to keep you signed in.",
   "We use Google Analytics to learn how many people visit, where they are, and how the site is used. If you choose Allow analytics, Google’s tag runs in your browser and sets cookies that last up to 13 months, so we can tell new visitors from returning ones. Google receives your IP address, which it uses to estimate your city, region, and country, along with your device, browser, and language, how long you stay, the site or campaign that brought you here, and general actions such as creating a project or starting an export. If you are signed in, we also send a code that stands for your account. It is not your name, email address, or account number.",
   "If you choose Allow analytics, we also use Google signals. If you are signed in to Google and have turned on personalized ads there, Google may add your age range, gender, and interests to our reports. We see these only as totals for groups of visitors. We keep ad personalization off, and we do not use analytics to choose or show ads.",
-  "DrashX is a site for reading scripture, so we limit what Google learns. We send only the kind of page, such as Reader or Editor. We never send Google which book or passage you read, your searches, your religion, your projects, or anything you write.",
-  "In the United States, except California, basic counting starts when you arrive, and you can turn it off. It does not use Google signals or your account code. Everywhere else, including the United Kingdom and the European Union, nothing is sent to Google until you choose Allow analytics. If your browser sends a Global Privacy Control signal, analytics stays off.",
+  "DrashX is a site for reading scripture, so we limit what Google learns. We send only the kind of page, such as Reader or Editor. We name the site that brought you here only if it is a well-known one, such as a search engine or social network. We never send Google which book or passage you read, your searches, your religion, your projects, or anything you write.",
+  "Nothing is sent to Google until you choose Allow analytics. If your browser sends a Global Privacy Control signal, analytics stays off.",
   "We remember your choice in a cookie, and with your account if you are signed in. We keep Allow for 12 months and No thanks for 6 months. You can change it anytime under Analytics preferences in the footer or in Settings. Turning analytics off stops it and removes its cookies from your browser. It does not delete what was already sent.",
 ];
 const googleProcessor = "Google processes the analytics described under Cookies and analytics, and may process it in the United States. How Google uses this data: https://policies.google.com/technologies/partner-sites";

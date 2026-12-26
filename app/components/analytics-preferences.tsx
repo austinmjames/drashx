@@ -3,13 +3,13 @@
 import Link from "next/link";
 import { ChevronRight, Shield } from "lucide-react";
 import { usePathname } from "next/navigation";
-import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
+import { useId, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import {
   getAnalyticsChoice, rememberAccountChoice, setAnalyticsChoice, subscribeAnalyticsChoice, type AnalyticsChoiceSnapshot,
 } from "@/lib/analytics-preference-store";
 import { cookieValue, visitorCookie, visitorFrom } from "@/lib/analytics-choice";
 import { makeAnalyticsPreference, mayAskAboutAnalytics, type AnalyticsChoice, type AnalyticsPreference } from "@/lib/analytics-privacy";
-import { analyticsPage, campaignQuery, countEvent, countPage, referringSite, startAnalytics, stopAnalytics, type AnalyticsMode } from "@/lib/analytics-tag";
+import { analyticsPage, campaignQuery, countEvent, countPage, pageAddress, pauseAnalytics, referringSite, startAnalytics, stopAnalytics } from "@/lib/analytics-tag";
 import type { AnalyticsVisitor } from "@/lib/analytics-visitor";
 import { actionButtonClass } from "./action-button";
 import { ModalDialog } from "./modal-dialog";
@@ -34,7 +34,7 @@ function choose(choice: AnalyticsChoice) {
   void remember(makeAnalyticsPreference(choice));
   return true;
 }
-async function remember(answer: AnalyticsPreference | null) {
+async function remember(answer: AnalyticsPreference) {
   await fetch("/api/analytics/choice", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(answer), cache: "no-store", keepalive: true }).catch(() => { /* The answer still holds in this browser. */ });
 }
 const createdKey = "drashx.analytics-counted";
@@ -44,36 +44,33 @@ function firstTime(what: string) {
   catch { return false; }
 }
 
-export function AnalyticsConsent({ asksFirst, member, saved }: AnalyticsVisitor) {
+export function AnalyticsConsent({ member, saved }: AnalyticsVisitor) {
   const pathname = usePathname();
   rememberAccountChoice(saved);
   const choice = useAnalyticsPreference();
   const [error, setError] = useState("");
   const headingId = useId();
   const counted = useRef<string | null>(null), wasMember = useRef(Boolean(member));
-  const mode: AnalyticsMode = choice === "allow" ? "full" : choice === "unselected" && !asksFirst ? "basic" : "off";
-  const settled = choice !== null;
 
-  useEffect(() => {
-    if (!settled) return;
-    if (mode === "off") { stopAnalytics(); counted.current = null; return; }
+  // Before the next paint, so a loaded tag is silent as soon as the address becomes a private one.
+  useLayoutEffect(() => {
+    if (choice === null) return;
+    if (choice !== "allow") { stopAnalytics(); counted.current = null; return; }
     const page = pathname && window.location.pathname === pathname ? analyticsPage(pathname) : null;
-    if (!page) return;
+    if (!page) { pauseAnalytics(); return; }
     let stopped = false;
     const run = async () => {
       let visitor = visitorFrom(cookieValue(document.cookie, visitorCookie));
       if (!visitor) {
-        const now = getAnalyticsChoice();
-        await remember(now === "allow" ? makeAnalyticsPreference("allow") : null);
+        await remember(makeAnalyticsPreference("allow"));
         visitor = visitorFrom(cookieValue(document.cookie, visitorCookie));
       }
-      const now = getAnalyticsChoice();
-      if (stopped || (now !== "allow" && !(now === "unselected" && !asksFirst))) return;
-      startAnalytics(mode, { visitor, member });
+      if (stopped || getAnalyticsChoice() !== "allow") return;
+      const arrival = counted.current === null;
+      startAnalytics({ visitor, member, address: arrival ? pageAddress(page, campaignQuery(window.location.search), referringSite(document.referrer)) : pageAddress(page) });
       if (counted.current !== pathname) {
-        const arrival = counted.current === null;
         counted.current = pathname;
-        countPage(page, { member: Boolean(member), ...(arrival ? { query: campaignQuery(window.location.search), referrer: referringSite(document.referrer, window.location.origin) } : {}) });
+        countPage(Boolean(member));
         if (page.path === "/register/check-email" && firstTime("sign_up")) countEvent("sign_up");
         if (new URLSearchParams(window.location.search).get("created") === "1" && firstTime(`created-${pathname.split("/")[2]}`)) countEvent("project_created");
       }
@@ -82,13 +79,13 @@ export function AnalyticsConsent({ asksFirst, member, saved }: AnalyticsVisitor)
     };
     void run();
     return () => { stopped = true; };
-  }, [asksFirst, member, mode, pathname, settled]);
+  }, [choice, member, pathname]);
 
   if (!pathname || !mayAskAboutAnalytics(pathname) || (choice !== "unselected" && !error)) return null;
   return <aside aria-labelledby={headingId}
     className="fixed inset-x-3 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-20 mx-auto grid gap-2 rounded-2xl bg-md-dialog p-4 text-fg-primary shadow-xl ring-1 ring-border-subtle sm:max-w-md xl:bottom-4 md:m-0 md:start-auto md:end-4">
     <h2 id={headingId} className="text-sm font-semibold">Optional analytics</h2>
-    <p className="text-sm leading-snug text-fg-secondary">{asksFirst ? "Allow Google Analytics to count visits and show us who DrashX reaches?" : "Google Analytics counts visits here. Allow it to also show us who DrashX reaches?"} We never send what you read, write, or search for. <Link href="/legal/privacy" className="underline underline-offset-2">Privacy Policy</Link></p>
+    <p className="text-sm leading-snug text-fg-secondary">Allow Google Analytics to count visits and show us who DrashX reaches? We never send what you read, write, or search for. <Link href="/legal/privacy" className="underline underline-offset-2">Privacy Policy</Link></p>
     <AnalyticsChoices onChoose={next => {
       setError(choose(next) ? "" : "Your choice couldn’t be saved. Analytics is off.");
     }}/>

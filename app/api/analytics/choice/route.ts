@@ -1,5 +1,5 @@
 import { analyticsSettings } from "@/lib/analytics-config";
-import { analyticsAsksFirst, choiceCookie, encodeChoice, visitorCookie, visitorFrom, visitorLifetime } from "@/lib/analytics-choice";
+import { choiceCookie, encodeChoice, visitorCookie, visitorFrom, visitorLifetime } from "@/lib/analytics-choice";
 import { analyticsNoticeVersion, analyticsPreferenceLifetime, readAnalyticsPreference } from "@/lib/analytics-privacy";
 import { isJsonRequest, readSmallJson } from "@/lib/request-json";
 import { currentUser } from "@/lib/supabase/server";
@@ -20,18 +20,15 @@ export async function POST(request: Request) {
   if (!fromHere(request) || !isJsonRequest(request)) return reply(403);
   let input: unknown;
   try { input = await readSmallJson(request, 200); } catch { return reply(400); }
-  // null: no answer yet, in a place where basic counting does not wait for one.
-  const answer = input === null ? null : readAnalyticsPreference(JSON.stringify(input));
-  if (input !== null && !answer) return reply(400);
-  const counted = answer ? answer.choice === "allow" : !analyticsAsksFirst(request.headers.get("x-vercel-ip-country"), request.headers.get("x-vercel-ip-country-region"));
+  const answer = readAnalyticsPreference(JSON.stringify(input));
+  if (!answer) return reply(400);
   const jar = await cookies(), keep = { path: "/", sameSite: "lax", secure: true } as const;
-  if (answer) jar.set(choiceCookie, encodeChoice(answer), { ...keep, maxAge: analyticsPreferenceLifetime[answer.choice] / 1_000 });
-  if (counted && request.headers.get("sec-gpc")?.trim() !== "1") {
+  jar.set(choiceCookie, encodeChoice(answer), { ...keep, maxAge: analyticsPreferenceLifetime[answer.choice] / 1_000 });
+  if (answer.choice === "allow" && request.headers.get("sec-gpc")?.trim() !== "1") {
     const [a, b] = crypto.getRandomValues(new Uint32Array(2));
     // An existing number is kept, so a returning visitor stays the same visitor.
     jar.set(visitorCookie, visitorFrom(jar.get(visitorCookie)?.value) ?? `${a || 1}.${b || 1}`, { ...keep, maxAge: visitorLifetime });
   } else jar.delete(visitorCookie);
-  if (!answer) return reply(204);
   const { supabase, user } = await currentUser();
   if (!supabase || !user) return reply(204);
   const { error } = await supabase.from("analytics_choices").upsert({ user_id: user.id, choice: answer.choice, notice_version: analyticsNoticeVersion, chosen_at: new Date(answer.chosenAt).toISOString() });

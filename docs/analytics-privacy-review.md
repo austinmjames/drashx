@@ -4,12 +4,12 @@ Issues #388, #142, #242. This replaces the earlier server-only page counter, whi
 
 ## What happens
 
-- **Google's tag** (`G-95391PP058`) loads in the browser after someone chooses **Allow analytics**. Nothing is requested from Google before that, except below.
-- **United States outside California:** basic counting starts on arrival, with a notice and **No thanks**. Google signals, advertising storage and the account code stay off until Allow. The place comes from Vercel's country and region headers. An unknown place waits for an answer.
-- **California, the United Kingdom, the European Union and everywhere else:** asks first. The UK's 2026 exception for statistics does not cover a provider that may use or link the data for its own purposes, so Google Analytics still asks there.
+- **Google's tag** (`G-95391PP058`) loads in the browser only after someone chooses **Allow analytics**, everywhere. Nothing is requested from Google before that. The UK's 2026 exception for statistics does not cover it, and most US state laws treat religious belief as sensitive, so there is no country where it starts by itself.
+- **After Allow**, Google signals and advertising storage are on, because Google reports age, gender and interests only with them. Sending user data for ads (`ad_user_data`) stays off.
+- **Google's script counts the page by itself as it loads**, with the real address and despite our settings. It is kept silent until it has read them.
 - **Global Privacy Control** keeps analytics off everywhere.
-- **Ad personalization is always off**, and no audiences may be built from this data. Most US state laws treat religious belief as sensitive, and Google restricts it for advertising.
-- **Only the kind of page is sent** (`lib/analytics-tag.ts`), never a book, passage, search, project, person or address. Invitation, sign-in confirmation, private link, message and admin pages load nothing.
+- **Ad personalization is always off**, and no audiences may be built from this data. Google restricts religious belief for advertising.
+- **Only the kind of page is sent** (`lib/analytics-tag.ts`), never a book, passage, search, project, person or address. Invitation, sign-in confirmation, private link, message and admin pages load nothing and silence a tag that is already loaded. Referring sites and campaign tags are sent only when they are on a short list. Signing out clears the account code.
 - **The answer is remembered** in a cookie set by the server (Safari clears what a page stores itself after seven days), and in `analytics_choices` for members. Allow lasts 12 months, No thanks 6. The visitor number lasts 13 months.
 - **Events:** page_view, sign_up, login, project_created, export_started, share, search_used. No details are attached.
 
@@ -17,18 +17,27 @@ This is a product summary, not legal advice. A lawyer should review the policy b
 
 ## Turning it on, in order
 
-1. Apply `supabase/migrations/20261226040000_analytics_choices.sql`.
+1. Apply `supabase/migrations/20261226050000_analytics_choices.sql`.
 2. Release the app. Analytics stays off, because the live policy does not describe it yet.
 3. Publish the policy: `supabase/publish/2026-12-26.1-privacy.sql`. Never before step 2. Everyone is asked to accept it once.
 4. `DRASHX_PUBLIC_METRICS_ENABLED=1` stays. `DRASHX_GA4_MEASUREMENT_SECRET`, `DRASHX_METRICS_BUDGET_PASSWORD` and `DRASHX_METRICS_BUDGET_POOL_HOST` are no longer used and can be removed.
 
 ## Settings in Google Analytics (owner)
 
-- **Data collection:** turn on Google signals. Age, gender and interests appear only from then on, only for people signed in to Google with ads personalization on, and only once there are enough visitors.
-- **Data retention:** 14 months.
-- **Enhanced measurement:** turn off "Page changes based on browser history events", site search, outbound clicks, form interactions and file downloads. The site counts pages itself, and those could send real addresses or searches.
+Found on 26 December 2026 by reading the script Google serves for this property. **The first two are needed for any country, city, device or demographic report.**
+
+- **Admin > Data collection > Granular location and device data:** it is off for every region. Turn it on.
+- **Admin > Data collection > Google signals:** it is off for every region. Turn it on. Age, gender and interests then appear only for people signed in to Google with ads personalization on, and only once there are enough visitors.
+- **Admin > Data collection > User-provided data:** automatic collection of emails, phone numbers and addresses is on. Turn it off. The site also denies `ad_user_data`, which blocks it.
+- **Admin > Data streams > Enhanced measurement:** turn it off. The site counts pages and actions itself.
+- **Admin > Data retention:** 14 months.
 - **Do not** link Google Ads or build audiences.
+
+## Known limits
+
+- Safari may drop Google's session cookie after seven days. The visitor number survives, so people are not counted twice, but Google may mark a later visit as new.
+- Real reports and Safari have not been tested.
 
 ## Checks
 
-`npm test` covers places, page names, campaign tags and stored answers. `scripts/verify-analytics-browser.mjs` runs the real app with Google's script replaced by a recorder. Real reports can only be confirmed in Google Analytics Realtime after release.
+`npm test` covers page names, campaign tags and stored answers. `scripts/verify-analytics-browser.mjs` runs the real app with Google's script replaced by a recorder. With `DRASHX_GOOGLE_TAG_FILE` set to a saved copy of Google's script, it also runs the real one and captures everything it tries to send. Real reports can only be confirmed in Google Analytics Realtime after release.

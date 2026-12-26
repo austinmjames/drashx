@@ -84,9 +84,9 @@ We use Google Analytics to learn how many people visit, where they are, and how 
 
 If you choose Allow analytics, we also use Google signals. If you are signed in to Google and have turned on personalized ads there, Google may add your age range, gender, and interests to our reports. We see these only as totals for groups of visitors. We keep ad personalization off, and we do not use analytics to choose or show ads.
 
-DrashX is a site for reading scripture, so we limit what Google learns. We send only the kind of page, such as Reader or Editor. We never send Google which book or passage you read, your searches, your religion, your projects, or anything you write.
+DrashX is a site for reading scripture, so we limit what Google learns. We send only the kind of page, such as Reader or Editor. We name the site that brought you here only if it is a well-known one, such as a search engine or social network. We never send Google which book or passage you read, your searches, your religion, your projects, or anything you write.
 
-In the United States, except California, basic counting starts when you arrive, and you can turn it off. It does not use Google signals or your account code. Everywhere else, including the United Kingdom and the European Union, nothing is sent to Google until you choose Allow analytics. If your browser sends a Global Privacy Control signal, analytics stays off.
+Nothing is sent to Google until you choose Allow analytics. If your browser sends a Global Privacy Control signal, analytics stays off.
 
 We remember your choice in a cookie, and with your account if you are signed in. We keep Allow for 12 months and No thanks for 6 months. You can change it anytime under Analytics preferences in the footer or in Settings. Turning analytics off stops it and removes its cookies from your browser. It does not delete what was already sent.
 
@@ -111,8 +111,8 @@ If this policy's version changes, we ask you to accept the new version the next 
 Contact
 
 Privacy questions, deletion requests, and copy requests: email support@drashx.com.$legal_privacy$,true);
-insert into private.profile_publication_policies(version,reviewed_published_at,reviewed_title,reviewed_body_sha256) values('2026-12-26.1','2026-12-26T15:00:00.000Z','Privacy Policy','2bd575a44d94722c5e9896343efeef11781bd729800364e0005cb15d4f26659f');
+insert into private.profile_publication_policies(version,reviewed_published_at,reviewed_title,reviewed_body_sha256) values('2026-12-26.1','2026-12-26T15:00:00.000Z','Privacy Policy','687cb96ee0e129ef99cc5e2880d694202b31cdda3d54893d5966dd1cca95c109');
 do $check$ begin
- if (select encode(sha256(convert_to(body,'UTF8')),'hex') from public.legal_documents where slug='privacy' and version='2026-12-26.1') is distinct from '2bd575a44d94722c5e9896343efeef11781bd729800364e0005cb15d4f26659f' then raise exception 'Nothing was published. The text was altered while pasting.';end if;
+ if (select encode(sha256(convert_to(body,'UTF8')),'hex') from public.legal_documents where slug='privacy' and version='2026-12-26.1') is distinct from '687cb96ee0e129ef99cc5e2880d694202b31cdda3d54893d5966dd1cca95c109' then raise exception 'Nothing was published. The text was altered while pasting.';end if;
 end $check$;
 commit;

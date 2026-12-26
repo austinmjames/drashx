@@ -2,7 +2,6 @@ import { analyticsVisitPattern } from "./analytics-privacy";
 
 /** The site's Google Analytics stream. It is public by design. */
 export const ga4MeasurementId = "G-95391PP058";
-export type AnalyticsMode = "off" | "basic" | "full";
 export type AnalyticsPage = { title: string; path: string };
 
 // Each entry is a kind of page. The real address, book, project, person and search words are never sent.
@@ -38,80 +37,107 @@ export function analyticsPage(pathname: string): AnalyticsPage | null {
   return found ? { title: found[1], path: found[2] } : { title: "Other", path: "/other" };
 }
 
-/** Campaign tags from the first address, when they are plain words. Anything that could be personal is dropped. */
+// Only names listed here are ever sent. A link or site could otherwise carry a person, a congregation or a belief.
+const sites: Record<string, readonly string[]> = {
+  google: ["google.com"], bing: ["bing.com"], duckduckgo: ["duckduckgo.com"], yahoo: ["yahoo.com"], facebook: ["facebook.com"], instagram: ["instagram.com"], threads: ["threads.net", "threads.com"],
+  x: ["x.com", "twitter.com", "t.co"], bluesky: ["bsky.app"], linkedin: ["linkedin.com"], reddit: ["reddit.com"], youtube: ["youtube.com", "youtu.be"], tiktok: ["tiktok.com"], pinterest: ["pinterest.com"], producthunt: ["producthunt.com"],
+};
+const campaignValues: Record<string, readonly string[]> = {
+  utm_source: [...Object.keys(sites), "newsletter", "drashx"],
+  utm_medium: ["email", "social", "share", "referral", "organic", "video", "cpc"],
+  utm_campaign: ["launch", "share", "newsletter", "changelog"],
+};
+
+/** Campaign tags from the first address, only when source, medium and campaign are ones we use. */
 export function campaignQuery(search: string) {
   const kept = new URLSearchParams(), given = new URLSearchParams(search.slice(0, 2048));
-  for (const key of ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"]) {
+  for (const [key, allowed] of Object.entries(campaignValues)) {
     const value = given.get(key)?.trim().toLowerCase();
-    if (value && /^[a-z0-9][a-z0-9_-]{0,39}$/.test(value) && !/\d{7,}|[0-9a-f]{24,}/.test(value)) kept.set(key, value);
+    if (value && allowed.includes(value)) kept.set(key, value);
   }
   const query = kept.toString();
   return query && `?${query}`;
 }
 
-/** The site that linked here, never the page on it. */
-export function referringSite(referrer: string, origin: string) {
-  try { const url = new URL(referrer); return url.origin === origin || !/^https?:$/.test(url.protocol) ? "" : `${url.origin}/`; }
-  catch { return ""; }
+/** The well-known site that linked here. Any other site is left out. */
+export function referringSite(referrer: string) {
+  try {
+    const host = new URL(referrer).hostname, found = Object.values(sites).flat().find(site => host === site || host.endsWith(`.${site}`));
+    return found ? `https://${found}/` : "";
+  } catch { return ""; }
 }
 
 export type AnalyticsEvent = "sign_up" | "login" | "project_created" | "export_started" | "share" | "search_used";
 
-/** What Google may store. Personalized ads stay off always: a reader's interest in scripture must never choose their ads. */
-export function consentFor(mode: Exclude<AnalyticsMode, "off">) {
-  const more = mode === "full" ? "granted" : "denied";
-  return { analytics_storage: "granted", ad_storage: more, ad_user_data: more, ad_personalization: "denied" } as const;
-}
+/** What Google may store after Allow. Personalized ads stay off always: a reader's interest in scripture must never choose their ads. ad_user_data stays off too, so Google's tag cannot collect an email or phone number typed on a page. */
+export const allowedConsent = { analytics_storage: "granted", ad_storage: "granted", ad_user_data: "denied", ad_personalization: "denied" } as const;
+const deniedConsent = { analytics_storage: "denied", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" } as const;
 
 type TagWindow = Window & { dataLayer?: unknown[]; gtag?: (...args: unknown[]) => void; [disabled: `ga-disable-${string}`]: boolean | undefined };
-let running: AnalyticsMode = "off";
+let running = false, stopped = false, ready = false;
+const waiting: unknown[][] = [];
 const tag = () => (window as unknown as TagWindow).gtag;
+const silence = (off: boolean) => { (window as unknown as TagWindow)[`ga-disable-${ga4MeasurementId}`] = off; };
+const send = (...args: unknown[]) => { if (ready) tag()?.(...args); else waiting.push(args); };
+function resume() {
+  if (!ready || !running) return;
+  silence(false);
+  for (const args of waiting.splice(0)) tag()?.(...args);
+}
 
-/** Loads Google's tag once, or changes what it may do. Nothing is requested from Google before this runs. */
-export function startAnalytics(mode: Exclude<AnalyticsMode, "off">, { visitor, member }: { visitor: string | null; member: string | null }) {
+/** Loads Google's tag once, after Allow, or tells it the page or account changed. Nothing is requested from Google before this runs. */
+export function startAnalytics({ visitor, member, address }: { visitor: string | null; member: string | null; address: PageAddress }) {
   const page = window as unknown as TagWindow, first = !page.gtag;
-  page[`ga-disable-${ga4MeasurementId}`] = false;
-  if (first) {
-    page.dataLayer = [];
-    // Google's tag reads the arguments object itself, so this cannot be an array.
-    page.gtag = function () { page.dataLayer!.push(arguments); }; // eslint-disable-line prefer-rest-params
-    page.gtag("consent", "default", consentFor(mode));
-    page.gtag("js", new Date());
-  } else if (running !== mode) page.gtag!("consent", "update", consentFor(mode));
-  if (first || running !== mode) page.gtag!("config", ga4MeasurementId, {
-    send_page_view: false,
-    ...(visitor && analyticsVisitPattern.test(visitor) ? { client_id: visitor } : {}),
-    ...(mode === "full" && member ? { user_id: member } : {}),
-    allow_google_signals: mode === "full",
-    allow_ad_personalization_signals: false,
-    cookie_expires: 395 * 24 * 60 * 60,
-    cookie_flags: "SameSite=Lax;Secure",
-  });
-  running = mode;
-  if (!first) return;
+  // null clears the last account after signing out or switching.
+  const who = { ...(visitor && analyticsVisitPattern.test(visitor) ? { client_id: visitor } : {}), user_id: member, allow_google_signals: true, allow_ad_personalization_signals: false };
+  running = true;
+  if (!first) {
+    if (stopped) send("consent", "update", allowedConsent);
+    stopped = false;
+    send("set", { ...who, ...address });
+    resume();
+    return;
+  }
+  // Google's script counts the page by itself as it loads, with the real address and whatever config says. It stays
+  // silent until it has read everything below, and only then sends what is waiting.
+  silence(true);
+  page.dataLayer = [];
+  // Google's tag reads the arguments object itself, so this cannot be an array.
+  page.gtag = function () { page.dataLayer!.push(arguments); }; // eslint-disable-line prefer-rest-params
+  page.gtag("consent", "default", allowedConsent);
+  page.gtag("js", new Date());
+  page.gtag("set", { ...who, ...address });
+  page.gtag("config", ga4MeasurementId, { send_page_view: false, cookie_expires: 395 * 24 * 60 * 60, cookie_flags: "SameSite=Lax;Secure" });
+  page.gtag("event", "ready", { event_callback: () => { ready = true; resume(); } });
   const script = document.createElement("script");
   script.async = true;
   script.src = `https://www.googletagmanager.com/gtag/js?id=${ga4MeasurementId}`;
   document.head.append(script);
 }
 
-/** Sets the general address every later hit carries, then counts the page. */
-export function countPage(page: AnalyticsPage, { query = "", referrer = "", member }: { query?: string; referrer?: string; member: boolean }) {
-  tag()?.("set", { page_location: `https://www.drashx.com${page.path}${query}`, page_title: page.title, page_referrer: referrer });
-  tag()?.("set", "user_properties", { member: member ? "yes" : "no" });
-  tag()?.("event", "page_view");
+/** Silences the tag on a page that must not be counted, such as an invitation. The choice and cookies stay. */
+export function pauseAnalytics() {
+  silence(true);
+  running = false;
+}
+
+export type PageAddress = { page_location: string; page_title: string; page_referrer: string };
+/** The general address every hit carries in place of the real one. */
+export const pageAddress = (page: AnalyticsPage, query = "", referrer = ""): PageAddress => ({ page_location: `https://www.drashx.com${page.path}${query}`, page_title: page.title, page_referrer: referrer });
+
+export function countPage(member: boolean) {
+  send("set", "user_properties", { member: member ? "yes" : "no" });
+  send("event", "page_view");
 }
 
 /** Counts that something happened, never what it was about. Does nothing while analytics is off. */
-export function countEvent(name: AnalyticsEvent) { if (running !== "off") tag()?.("event", name); }
+export function countEvent(name: AnalyticsEvent) { if (running) send("event", name); }
 
 /** Stops at once and removes what Google's tag stored here. */
 export function stopAnalytics() {
-  if (running !== "off") {
-    (window as unknown as TagWindow)[`ga-disable-${ga4MeasurementId}`] = true;
-    tag()?.("consent", "update", { analytics_storage: "denied", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
-    running = "off";
-  }
+  pauseAnalytics();
+  waiting.length = 0;
+  if (tag() && !stopped) { stopped = true; tag()?.("consent", "update", deniedConsent); }
   const host = location.hostname.split(".").slice(-2).join(".");
   for (const name of document.cookie.split("; ").map(item => item.split("=")[0]).filter(item => /^_g(a|id|at|cl_au)(_|$)/.test(item)))
     for (const domain of ["", `; Domain=.${host}`]) document.cookie = `${name}=; Path=/; Max-Age=0${domain}`;
