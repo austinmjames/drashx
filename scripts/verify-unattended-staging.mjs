@@ -107,7 +107,7 @@ try{
    step=`${width} verify synthetic profile save and restore`;await verifyStagedProfileSave(page,origin,width);
    step=`${width} verify synthetic Name save and restore`;await verifyStagedOneName(page,origin,width);
    // Last, because it signs this browser out.
-   step=`${width} read the public profile header`;await verifyStagedPublicHeader(page,origin,width);
+   if(process.env.DRASHX_QA_PUBLIC_HEADER==="true"){step=`${width} read the public profile header`;await verifyStagedPublicHeader(page,origin,width);}
    assert.deepEqual(faults,[]);console.log(`${width}: protected sign-in/search/commentary/save/cleanup and reader/translation controls PASS`);
   }finally{if(createdTitle){
     try{

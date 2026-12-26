@@ -1,10 +1,12 @@
 import assert from "node:assert/strict";
 
-// Runs only inside the existing trusted, exact-deployment staging QA workflow. Reads only: it never changes what the
+const canonical="https://www.drashx.com";
+// Runs only inside the existing trusted, exact-deployment staging QA workflow, and only when verify_public_header is
+// ticked. Once asked for, a missing profile or header fails the run. Reads only: it never changes what the
 // synthetic owner's profile shows or who can see it, and stands in for the share sheet, so nothing is sent anywhere.
 
 /** One public person page: large picture beside the name, a real joined date, and Share giving only the page's address. */
-export async function checkPublicPersonHeader(page,origin,width,handle,own) {
+export async function checkPublicPersonHeader(page,origin,width,handle,own,publicOrigin=canonical) {
  const address=origin+"/people/"+handle;await page.goto(address);
  const header=page.locator('header[aria-label="Public profile header"]'),share=header.getByRole("button",{name:"Share profile",exact:true});
  await share.waitFor();await header.getByText("@"+handle,{exact:true}).waitFor();
@@ -15,7 +17,7 @@ export async function checkPublicPersonHeader(page,origin,width,handle,own) {
  const box=await share.boundingBox();assert(box.width>=44&&box.height>=44);
  await page.evaluate(()=>{window.__qaShared=[];Object.defineProperty(navigator,"share",{configurable:true,value:async data=>{window.__qaShared.push(data);}});});
  await share.click();const shared=await page.evaluate(()=>window.__qaShared);assert.equal(shared.length,1);
- const url=new URL(shared[0].url);assert.equal(url.pathname,"/people/"+handle);assert.equal(url.search+url.hash,"","only the public address is shared");
+ const url=new URL(shared[0].url);assert.equal(url.origin,publicOrigin,"never the staging address");assert.equal(url.pathname,"/people/"+handle);assert.equal(url.search+url.hash,"","only the public address is shared");
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
 }
 
@@ -23,9 +25,7 @@ export async function checkPublicPersonHeader(page,origin,width,handle,own) {
 export async function verifyStagedPublicHeader(page,origin,width) {
  await page.goto(origin+"/profile");await page.locator('input[name="public_name"]').waitFor();
  const {handle,published}=await page.evaluate(()=>{const form=new FormData(document.querySelector("#profile-editor"));return {handle:form.get("handle"),published:form.has("published")};});
- if(!published||typeof handle!=="string"||!/^[a-z][a-z0-9-]{2,29}$/.test(handle)){console.log(width+": public profile header NOT CHECKED, the synthetic owner's profile is not public");return;}
- await page.goto(origin+"/people/"+handle);await page.getByRole("heading",{level:1}).first().waitFor();
- if(!await page.locator('header[aria-label="Public profile header"]').count()){console.log(width+": public profile header NOT CHECKED, this deployment has the earlier one");return;}
+ assert(published&&typeof handle==="string"&&/^[a-z][a-z0-9-]{2,29}$/.test(handle),"the synthetic owner's profile is not public");
  await checkPublicPersonHeader(page,origin,width,handle,true);
  await page.context().clearCookies();await checkPublicPersonHeader(page,origin,width,handle,false);
  console.log(width+": public profile header, joined date, Edit only for the person, Share gives only the public address, owner and guest PASS");
