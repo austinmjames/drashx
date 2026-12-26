@@ -36,13 +36,13 @@ for (const url of ["/pricing", "/people/sample", "/apple-icon.png", "/login", "/
 
 
 const home=publicMetadata(homeTitle,homeDescription,"/",homeShareImage,homeShareAlt);
-assert.match(homeTitle,/Bible Research.*Commentary/);
-assert.match(homeDescription,/original-language and English/);
-assert.match(homeDescription,/commentary.*print-ready manuscripts/);
-assert.match(homeShareImage,/home-v4\.png$/);
+assert.equal(homeTitle,"DrashX | Research Scripture, Collaborate & Write Books");
+assert.equal(homeDescription,"Study Scripture, collaborate on translations and commentary, and turn your writing into a print-ready book.");
+assert.match(homeShareImage,/home-v5\.png$/);
 assert.equal(home.openGraph?.title,homeTitle);
 assert.equal(home.twitter?.description,homeDescription);
-assert.match(homeShareAlt,/Turn biblical notes into publishable books/);
+assert.equal(homeShareAlt,"Turn biblical notes into publishable books. Research. Collaborate. Create.");
+assert.equal(readFileSync("public/share/home-v4.png").readUInt32BE(16),1200,"old home image remains available");
 const image=readFileSync("public"+homeShareImage);
 assert.equal(image.subarray(1,4).toString(),"PNG");
 assert.equal(image.readUInt32BE(16),1200);
