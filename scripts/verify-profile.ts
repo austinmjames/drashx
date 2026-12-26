@@ -5,11 +5,8 @@ import {
   normalizeFullName,
   pathAfterProfilePrompt,
   profileFormMessage,
-  profileInitials,
   profileSignupData,
   RELIGIONS,
-  religionFromForm,
-  startingLibrary,
 } from "../lib/profile";
 import {
   DEFAULT_READER_PREFS,
@@ -27,22 +24,6 @@ function main() {
     RELIGIONS.join("|") === "Jewish|Catholic|Protestant|Muslim|Latter-day Saint|None|Other",
     "religion options changed",
   );
-
-  const blankReligion = religionFromForm("");
-  const spacedReligion = religionFromForm("  ");
-  const jewish = religionFromForm("Jewish");
-  assert("religion" in blankReligion && blankReligion.religion === null, "a blank religion must stay blank");
-  assert("religion" in spacedReligion && spacedReligion.religion === null, "whitespace is not a religion");
-  assert("religion" in jewish && jewish.religion === "Jewish", "Jewish was rejected");
-  assert("error" in religionFromForm("Jedi"), "an unknown religion was accepted");
-  assert(startingLibrary(null) === "tanakh", "a blank religion must start on the Tanakh");
-  assert(startingLibrary("None") === "tanakh", "None must start on the Tanakh");
-  assert(startingLibrary("Other") === "tanakh", "Other must start on the Tanakh");
-  assert(startingLibrary("Jewish") === "jewish", "Jewish starting library changed");
-  assert(startingLibrary("Muslim") === "muslim", "Muslim starting library changed");
-  assert(startingLibrary("Catholic") === "christian", "Catholic starting library changed");
-  assert(startingLibrary("Protestant") === "christian", "Protestant starting library changed");
-  assert(startingLibrary("Latter-day Saint") === "christian", "Latter-day Saint starting library changed");
 
   const trimmed = normalizeFullName("  Rivka   Cohen ");
   const maxName = normalizeFullName("A".repeat(FULL_NAME_MAX));
@@ -72,12 +53,6 @@ function main() {
   );
 
   assert(JSON.stringify(profileSignupData) === '{"profile_details_seen":true}', "signup keeps a private name or a legacy library preference");
-
-  assert(profileInitials("Rivka Cohen", null) === "RC", "two-word initials changed");
-  assert(profileInitials("Rivka", "other@example.com") === "RI", "a single name should not fall through to the email");
-  assert(profileInitials(null, "rivka.cohen@example.com") === "RC", "email initials changed");
-  assert(profileInitials(null, null) === "DX", "the empty initials mark changed");
-  assert(profileInitials("דוד", null) === "דו", "a one-word name should use its first two letters");
 
   assert(pathAfterProfilePrompt("/read/genesis/1") === "/read/genesis/1", "the return path was rewritten");
   assert(pathAfterProfilePrompt("/account/details?next=/read/genesis/1") === "/account", "the prompt looped onto itself");

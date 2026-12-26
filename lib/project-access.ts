@@ -62,11 +62,6 @@ export function projectPermissions(legacyRole: unknown, rawLevel: unknown, rawPe
     : presets[level];
 }
 
-/** Capability only; ownership and scope of the record must still be enforced separately. */
-export function hasProjectPermission(legacyRole: unknown, rawLevel: unknown, rawPermissions: unknown, permission: ProjectPermission) {
-  return projectPermissions(legacyRole, rawLevel, rawPermissions).includes(permission);
-}
-
 export function canManageProjectMembers(legacyRole: unknown, rawLevel: unknown) {
   return projectAccessLevel(legacyRole, rawLevel) === "owner";
 }

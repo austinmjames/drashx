@@ -4,7 +4,7 @@ import path from "node:path";
 import { scriptureCollection } from "../data/scripture-collections";
 import { parseCatalogWorkRights, editableCatalogRights } from "../lib/catalog-rights";
 import { parseReference } from "../lib/references";
-import { browsePath,libraryBookSlugs,readPath,resolveBrowsePath } from "../lib/library";
+import { browsePath,readPath,resolveBrowsePath } from "../lib/library";
 import { findCatalogBook, pickerDivisions, publicBooks, searchPublicVerseText } from "../lib/scripture";
 import type { BookFile, Manifest, TextCatalog } from "./text-types";
 
@@ -120,7 +120,6 @@ const bookBrowse = resolveBrowsePath(["book-of-mormon","1-nephi"]);
 assert.equal(bookBrowse.kind,"book");
 assert.equal(browsePath(["book-of-mormon"]),"\/browse\/book-of-mormon");
 assert.equal(readPath("1-nephi",1),"\/read\/1-nephi\/1");
-assert(libraryBookSlugs("Latter-day Saint",[]).includes("1-nephi"));
 const browsePage = readFileSync("app/browse/[[...path]]/page.tsx","utf8");
 assert(browsePage.includes('findCatalogBook("1-nephi")?.chapters.length'),"Use a populated canonical scripture, not merely declared catalog metadata");
 assert(browsePage.includes('{name:"Book of Mormon",href:browsePath(["book-of-mormon"])}'),"LDS collection opens canonical books");

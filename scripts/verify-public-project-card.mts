@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict';
-import {publicProjectPreviewImage} from '../app/share/public-project-card';
+import {identityCardImage} from '../app/share/identity-card-image';
+import {publicProjectPreview} from '../lib/public-project-preview';
 import {badgeAccents,badgeFills,badgeFrames,badgeShapes,badgeSymbols,type ProjectBadgeStyle} from '../lib/project-badge';
 const evidence=process.env.DRASHX_CARD_EVIDENCE_DIR;
 let drawn=0;
 async function draw(name:string,badge:ProjectBadgeStyle|null,title='Numash'){
- const bytes=Buffer.from(await (await publicProjectPreviewImage(title,badge)).arrayBuffer());
+ const bytes=Buffer.from(await (await identityCardImage({kind:'project',...publicProjectPreview(title,''),badge,path:'',detail:''})).arrayBuffer());
  assert.equal(bytes.subarray(0,8).toString('hex'),'89504e470d0a1a0a',name);drawn++;
  if(evidence&&['quill-feather','letter','automatic'].includes(name)){const {writeFile}=await import('node:fs/promises');await writeFile(evidence+'/project-preview-'+name+'.png',bytes);}
 }

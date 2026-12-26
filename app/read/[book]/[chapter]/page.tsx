@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { PublicBreadcrumbs } from "@/app/components/public-breadcrumbs";
 import { JsonLd } from "@/app/components/json-ld";
 import { absoluteUrl, bookData, breadcrumbsData, chapterSeo, publicMetadata } from "@/lib/public-seo";
+import { readerFontClass } from "@/lib/reader-fonts";
 import { ReaderSkeleton } from "@/app/components/reader-skeleton";
 import { StudioShell } from "@/app/projects/[slug]/commentary/[book]/[chapter]/studio-shell";
 import { projectPassageHref } from "@/lib/project-passage";
@@ -36,7 +37,7 @@ export default function ReadPage({
   return (
     <Suspense
       fallback={
-        <main className="flex flex-1 flex-col">
+        <main className={`flex flex-1 flex-col ${readerFontClass}`}>
           <ReaderSkeleton />
         </main>
       }
@@ -67,7 +68,7 @@ async function Chapter({
   if (!loaded) notFound();
 
   return (
-    <main className="flex flex-1 flex-col">
+    <main className={`flex flex-1 flex-col ${readerFontClass}`}>
       <JsonLd value={breadcrumbsData(seo.crumbs)} />
       <JsonLd value={{
         "@context": "https://schema.org", "@type": "Chapter", name: seo.heading,

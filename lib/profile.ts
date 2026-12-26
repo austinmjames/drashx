@@ -25,8 +25,6 @@ export type ProfileDetails = {
   detailsPromptedAt: string | null;
 };
 
-export type StartingLibrary = "tanakh" | "jewish" | "christian" | "muslim";
-
 const RELIGION_SET = new Set<string>(RELIGIONS);
 
 export function parseReligion(value: unknown): Religion | null {
@@ -36,41 +34,12 @@ export function parseReligion(value: unknown): Religion | null {
   return trimmed as Religion;
 }
 
-export function religionFromForm(value: unknown): { religion: Religion | null } | { error: "invalid" } {
-  if (typeof value !== "string" || !value.trim()) return { religion: null };
-  const religion = parseReligion(value);
-  if (!religion) return { error: "invalid" };
-  return { religion };
-}
-
 export function normalizeFullName(value: unknown): { name: string } | { error: "missing" | "long" } {
   if (typeof value !== "string") return { error: "missing" };
   const name = value.trim().replace(/\s+/g, " ");
   if (!name) return { error: "missing" };
   if (name.length > FULL_NAME_MAX) return { error: "long" };
   return { name };
-}
-
-/** Blank, None, and Other are the Tanakh-only starting library. */
-export function startingLibrary(religion: Religion | null): StartingLibrary {
-  switch (religion) {
-    case "Jewish":
-      return "jewish";
-    case "Muslim":
-      return "muslim";
-    case "Catholic":
-    case "Protestant":
-    case "Latter-day Saint":
-      return "christian";
-    case "None":
-    case "Other":
-    case null:
-      return "tanakh";
-    default: {
-      const never: never = religion;
-      return never;
-    }
-  }
 }
 
 /**
@@ -111,23 +80,4 @@ export function profileFormMessage(code: string): string | null {
     default:
       return null;
   }
-}
-
-export function profileInitials(fullName: string | null, email: string | null): string {
-  const words = (fullName ?? "").trim().split(/\s+/).filter(Boolean);
-  if (words.length >= 2) {
-    return `${glyph(words[0])}${glyph(words[words.length - 1])}`.toLocaleUpperCase("en");
-  }
-  if (words.length === 1) {
-    return [...words[0]].slice(0, 2).join("").toLocaleUpperCase("en");
-  }
-  const local = (email ?? "").split("@")[0] ?? "";
-  const bits = local.split(/[^a-zA-Z0-9]+/).filter(Boolean);
-  if (bits.length >= 2) return `${glyph(bits[0])}${glyph(bits[1])}`.toLocaleUpperCase("en");
-  if (bits.length === 1) return [...bits[0]].slice(0, 2).join("").toLocaleUpperCase("en");
-  return "DX";
-}
-
-function glyph(value: string) {
-  return [...value][0] ?? "";
 }
