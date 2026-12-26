@@ -1,7 +1,7 @@
 """Builds the terrain pictures, rivers and physical names for the atlas (#716).
 
 Usage: python3 scripts/build-map-terrain.py <folder of N29E034.hgt … N33E036.hgt> <new output folder>
-Heights: NASA/USGS SRTM (public domain, measured in February 2000), as 1 arc-second cells from the Terrain Tiles open data set,
+Heights: NASA/USGS SRTM (public domain, measured in February 2000) with GMTED2010 behind it and ETOPO1 at sea, as 1 arc-second cells from the Terrain Tiles open data set,
 https://elevation-tiles-prod.s3.amazonaws.com/skadi/N31/N31E035.hgt.gz and so on. Needs numpy, scipy and pillow.
 Lakes and rivers come from the same heights: a lake is a level surface, and a river follows the ground downhill from a point on
 its course. Nothing here is drawn by hand, and nothing claims to show ancient ground.

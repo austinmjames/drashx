@@ -4,7 +4,7 @@ import {worldZoomMax,type MapViewport} from "./research-map-viewport";
 import {mapPosition,type MapRegion} from "./research-maps";
 
 export const terrainBase="/maps/terrain/v1";
-export const terrainSource={title:"SRTM 1 arc-second elevation",attribution:"NASA/USGS",license:"Public domain",url:"https://doi.org/10.5066/F7PR7TFT",delivery:"https://registry.opendata.aws/terrain-tiles/"};
+export const terrainSource={title:"SRTM 1 arc-second elevation",attribution:"NASA and USGS",license:"Public domain",url:"https://doi.org/10.5066/F7PR7TFT",delivery:"https://registry.opendata.aws/terrain-tiles/"};
 export type TerrainLevel={width:number;height:number;tiles:string[]};
 export type TerrainData={bounds:number[];tile:number;levels:Record<string,TerrainLevel>;rivers:{name:string;lines:[number,number][][]}[]};
 export const terrainBounds=[34,29,37,34] as const;

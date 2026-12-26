@@ -26,7 +26,7 @@ export function TerrainToggle({terrain}:{terrain:MapTerrain}){
 }
 
 export function TerrainCredit({terrain}:{terrain:MapTerrain}){
- return terrain.data&&<> Terrain and shorelines as measured in 2000, not in antiquity: <a className="text-md-primary underline" href={terrainSource.url} target="_blank" rel="noreferrer">{terrainSource.attribution} SRTM</a>.</>;
+ return terrain.data&&<> Hills and shorelines are modern, measured by <a className="text-md-primary underline" href={terrainSource.url} target="_blank" rel="noreferrer">{terrainSource.attribution}</a>. Rivers are approximate modern drainage traced from those heights, not ancient routes. Area names have no exact borders.</>;
 }
 
 export function TerrainLayer({terrain}:{terrain:MapTerrain}){
