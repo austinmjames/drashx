@@ -1,15 +1,23 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { GET } from "../app/avatars/[code]/route";
 import { ProfileAvatar } from "../app/components/profile-avatar";
 import { avatarCode, avatarFields, avatarOptions, avatarSrc, ownerAvatar, parseAvatar, readAvatarCode, shuffleAvatar, startingAvatar, type Avatar } from "../lib/avatar";
-import { avatarSvg } from "../lib/avatar-svg";
+import { avatarSvg, avatarNavigationSvg } from "../lib/avatar-svg";
 
 async function main() {
   execFileSync("node", ["scripts/build-avatar-parts.mjs", "--check"], { stdio: "inherit" });
 
+  // The browser-measured silhouette table must stay in sync with any artwork
+  // changes, including newly introduced head parts. No measurement at runtime.
+  const artwork = JSON.parse(readFileSync("data/avatar-parts.json", "utf8"));
+  const measured = JSON.parse(readFileSync("data/avatar-head-bounds.json", "utf8"));
+  const headEntries = Object.entries(artwork.parts).filter(([id]) => /^(?:head--|ears--|hair--|hat--|facialhair--|peyot--|audio--|earrings--)/u.test(id) || /^prop--unisex--(?:rose-tuck|monocle|glow|party-horn|cigar)$/u.test(id));
+  assert.equal(createHash("sha256").update(JSON.stringify(headEntries)).digest("hex"), measured.partsHash, "Rebuild the measured head bounds after editing head artwork");
+  assert.deepEqual(Object.keys(measured.bounds), headEntries.map(([id]) => id));
   // Every answer to every question draws something of its own, on both faces, and survives the trip through its address.
   const quiet: Partial<Record<string, Partial<Avatar>>> = { hatColor: { hat: "cap" }, hatSecond: { hat: "cap" }, hairColor: { hair: "long" }, beardColor: { beard: "gruff" }, glassesColor: { glasses: "round" }, glassesSecond: { glasses: "round" } };
   let drawings = 0;
@@ -23,6 +31,12 @@ async function main() {
       if (field !== "face") assert(!seen.has(svg), `${face} ${field}: ${value} looks the same as ${seen.get(svg)}`);
       seen.set(svg, value);
       assert.deepEqual(readAvatarCode(avatarCode(avatar)), avatar);
+      const navigation = avatarNavigationSvg(avatar);
+      assert(navigation.startsWith("<svg") && navigation.endsWith("</svg>"));
+      assert.doesNotMatch(navigation, /undefined|NaN|null|<script|<image|<foreignObject|\son\w+=|href="(?!#)|url\(#(?:clothGrad|clothDarkGrad|trimGrad|trimDarkGrad|neckGrad|neckline|softShadow|aoShadow)\)/u, `${field} ${value}: no torso, shadow or unsafe markup`);
+      for (const [, id] of navigation.matchAll(/url\(#([^)]+)\)/gu)) assert(navigation.includes(`id="${id}"`), `${field} ${value} head uses a missing ${id}`);
+      const viewport = navigation.match(/viewBox="([^"]+)"/u)![1].split(" ").map(Number);
+      assert(viewport.every(Number.isFinite) && viewport[2] === viewport[3] && viewport[2] > 100, "positive square geometry");
       assert.match(value, /^[a-z0-9-]{1,24}$/u, "The database takes answers of this form");
       drawings++;
     }
@@ -65,23 +79,38 @@ async function main() {
   assert.equal(ok.status, 200); assert.equal(ok.headers.get("content-type"), "image/svg+xml; charset=utf-8");
   assert.match(ok.headers.get("cache-control")!, /immutable/u); assert.match(ok.headers.get("content-security-policy")!, /default-src 'none'/u);
   assert.equal(await ok.text(), avatarSvg(startingAvatar));
-  // Both navigation controls share one transparent immutable SVG address. The regular portrait, full body/hat artwork, palette, and recipe stay identical.
+  // Both navigation controls share one HEAD-ONLY immutable SVG address. Old nav and regular URLs retain their exact prior art.
   const navSrc = avatarSrc(startingAvatar, "navigation"), nav = await get(navSrc.split("/").pop()!);
   assert.notEqual(navSrc, avatarSrc(startingAvatar)); assert.equal(nav.status, 200);
   assert.equal(nav.headers.get("content-type"), ok.headers.get("content-type"));
   assert.equal(nav.headers.get("cache-control"), ok.headers.get("cache-control"));
   assert.equal(nav.headers.get("content-security-policy"), ok.headers.get("content-security-policy"));
   for (const avatar of [startingAvatar, { ...startingAvatar, hat: "fedora", beard: "bushy", glasses: "round" }, { ...startingAvatar, face: "slim", hair: "long-waves", hat: "tiara" }] as Avatar[]) {
-    const normal = avatarSvg(avatar), transparent = avatarSvg(avatar, "all", "transparent");
+    const normal = avatarSvg(avatar), transparent = avatarSvg(avatar, "all", "transparent"), head = avatarNavigationSvg(avatar);
     assert.equal(transparent, normal.replace(/<\/defs><rect width="256" height="256" fill="[^"]+"\/>/u, "</defs>"));
     assert.notEqual(normal, transparent);
-    assert.equal(await (await get(avatarSrc(avatar, "navigation").split("/").pop()!)).text(), transparent);
+    assert.notEqual(head, transparent);
+    assert.equal(await (await get(avatarSrc(avatar, "navigation").split("/").pop()!)).text(), head);
+    assert.equal(await (await get(avatarCode(avatar)+"-nav.svg")).text(), transparent);
     assert.equal(await (await get(avatarSrc(avatar).split("/").pop()!)).text(), normal);
   }
+  // Clothing/background changes cannot leak into the head-only image; all
+  // saved head/face choices still affect it, and legacy wings remain decodable.
+  const head = avatarNavigationSvg(startingAvatar);
+  for (const field of ["outfit", "outfitColor", "outfitSecond", "necklace", "background"] as const)
+    for (const value of avatarOptions[field]) assert.equal(avatarNavigationSvg({ ...startingAvatar, [field]: value }), head, `${field} ${value} cannot alter navigation`);
+  for (const extra of ["bow-tie", "name-tag", "black-name-tag", "angel-wings", "demon-wings", "rubber-duck"] as const) assert.equal(avatarNavigationSvg({ ...startingAvatar, extra }), head, extra);
+  for (const extra of ["rose", "monocle", "glow", "party-horn", "cigar"] as const) assert.notEqual(avatarNavigationSvg({ ...startingAvatar, extra }), head, `${extra} belongs to the head`);
+  for (const field of ["hair", "hat", "beard", "sidelocks", "ears", "glasses", "mouth", "mustache"] as const) {
+    const images = new Set(avatarOptions[field].map(value => avatarNavigationSvg({ ...startingAvatar, [field]: value })));
+    assert.equal(images.size, avatarOptions[field].length, `${field} choices remain distinct in navigation`);
+  }
+  assert.equal(await (await get("invalid-nav2.svg")).status, 404);
+  assert.equal(await (await get(avatarCode(startingAvatar)+"-nav2-nav2.svg")).status, 404);
   assert.equal(await (await get("invalid-nav.svg")).status, 404);
   assert.equal(await (await get(avatarCode(startingAvatar)+"-nav-nav.svg")).status, 404);
   const navMarkup=renderToStaticMarkup(<ProfileAvatar style={startingAvatar} variant="navigation" className="size-9" />);
-  assert.match(navMarkup,/src="\/avatars\/3[0-9a-z]{32}-nav\.svg" alt=""/u);
+  assert.match(navMarkup,/src="\/avatars\/3[0-9a-z]{32}-nav2\.svg" alt=""/u);
   assert.match(navMarkup,/class="[^"]*size-9"/u);
   assert.doesNotMatch(navMarkup,/rounded-full|bg-fg-primary/u);
   for (const bad of ["x.svg", "../secret", avatarCode(startingAvatar)]) assert.equal((await get(bad)).status, 404, bad);

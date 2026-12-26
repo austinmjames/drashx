@@ -478,7 +478,8 @@ if(process.argv.includes("--project-resume")){
 }else if(process.argv.includes("--mobile-avatar")){
  const beard={...startingAvatar,hat:"fedora",beard:"bushy",mustache:"classic",glasses:"round",outfitColor:"red",background:"blue"};
  const crown={...startingAvatar,face:"slim",hair:"long-waves",hat:"tiara",outfitColor:"green",background:"gray"};
- for(const [width,height,theme,look] of [[320,720,"light",beard],[390,850,"dark",beard],[430,860,"sepia",crown],[844,390,"dark",crown],[390,850,"light",null]]){
+ const veil={...startingAvatar,face:"slim",hat:"long-tichel",hatColor:"plum",outfit:"tallit",extra:"angel-wings"};
+ for(const [width,height,theme,look] of [[320,720,"light",beard],[390,850,"dark",beard],[430,860,"sepia",crown],[430,860,"light",veil],[844,390,"dark",crown],[390,850,"light",null]]){
   railAvatar=look;
   const c=await browser.newContext({viewport:{width,height},deviceScaleFactor:3,hasTouch:true,isMobile:true,colorScheme:theme==="dark"?"dark":"light",reducedMotion:"reduce",serviceWorkers:"block"});
   if(theme==="sepia")await c.addInitScript(()=>{localStorage.setItem("drashx-reader-prefs",JSON.stringify({theme:"sepia"}));});
@@ -499,8 +500,8 @@ if(process.argv.includes("--project-resume")){
      await portrait.waitFor();
      await portrait.evaluate(img=>img.decode());
      const box=await portrait.boundingBox();
-     assert(box&&box.width===36&&box.height===36,"full 36px square portrait "+JSON.stringify(box));
-     assert.equal(await portrait.getAttribute("src"),avatarSrc(look,"navigation"));
+     assert(box&&box.width===36&&box.height===36,"full 36px square head-only portrait "+JSON.stringify(box));
+     assert.equal(await portrait.getAttribute("src"),avatarSrc(look,"navigation"));assert.match(await portrait.getAttribute("src"),/-nav2\.svg$/u);
      assert.equal(await portrait.getAttribute("alt"),"");
      assert.deepEqual(await portrait.evaluate(img=>{const s=getComputedStyle(img);return [s.filter,s.opacity,s.backgroundColor,s.borderTopLeftRadius]}),["none","1","rgba(0, 0, 0, 0)","0px"],"portrait is full color and transparent in both states");
      // Both mounted rails use one immutable SVG URL, including the hidden desktop image.
@@ -521,17 +522,17 @@ if(process.argv.includes("--project-resume")){
    await profile.focus();await profile.press("Enter");const sheet=p.getByRole("dialog",{name:"Profile",exact:true});await sheet.waitFor();
    if(look){const regular=sheet.getByRole("link",{name:"View profile",exact:true}).locator('[data-avatar="custom"]');await regular.waitFor();assert.equal(await regular.getAttribute("src"),avatarSrc(look),"full avatar retained outside the icon bar");}
    await p.keyboard.press("Escape");await sheet.waitFor({state:"hidden"});await p.waitForFunction(()=>document.activeElement===document.querySelector('[data-mobile-workspace-bar] button[title="Profile"]'));
-   await p.goto(base+"/profile/view");const active=await verify(true);
+   await p.goto(base+"/profile/view");let active;try{active=await verify(true);}catch(e){console.log("HEAD AVATAR ACTIVE DIAGNOSTIC",p.url(),await p.locator('[data-mobile-workspace-bar] button').evaluateAll(nodes=>nodes.map(n=>({title:n.title,current:n.getAttribute("aria-current"),html:n.outerHTML.slice(0,350)}))),faults);throw e;}
    assert.deepEqual(active,inactive,"active profile does not move or resize the bar");
    if(theme==="sepia")assert.equal(await p.evaluate(()=>document.documentElement.dataset.theme),"sepia");assert.deepEqual(faults,[]);
    if(process.env.DRASHX_NAV_SHOTS)await nav.screenshot({path:process.env.DRASHX_NAV_SHOTS+`/mobile-avatar-${width}-${theme}-${Boolean(look)}.png`});
-   console.log(width,height,theme,look?"custom":"default","36px transparent nav-only SVG, active/inactive, shared request, keyboard, target geometry PASS");
+   console.log(width,height,theme,look?"custom":"default","36px transparent head-only SVG, active/inactive, shared request, keyboard, target geometry PASS");
   }finally{await c.close();}
  }
  assert.equal(profileWrites,0,"navigation never saves a profile recipe");
 }else if(process.argv.includes("--sidebar-edge")){
  for(const [width,theme,forced,userId,custom,height=860] of [[1280,"light","none",jewish,true],[1440,"dark","none",jewish,true],[1280,"light","active",jewish,false],[1280,"light","none",null,false],[390,"light","none",jewish,true],[1280,"dark","none",jewish,true,360]]){
-  railAvatar=custom?startingAvatar:null;
+  railAvatar=custom?(theme==="dark"?{...startingAvatar,face:"slim",hat:"veil",hatColor:"plum",hair:"long-waves",extra:"demon-wings"}:{...startingAvatar,hat:"fedora",beard:"bushy",glasses:"round",outfit:"suit"}):null;
   const context=await browser.newContext({viewport:{width,height},colorScheme:theme,forcedColors:forced,isMobile:width<768,hasTouch:width<768});
   await context.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
   if(userId)await context.addCookies([{name:"sb-127-auth-token",value:session(userId),url:base}]);
@@ -557,7 +558,7 @@ if(process.argv.includes("--project-resume")){
    await profile.focus();await p.keyboard.press("Tab");assert(await settings.evaluate(el=>document.activeElement===el),"Profile tabs directly to Settings");
    if(height<500){const primary=nav.locator(":scope > ul").first();assert(await primary.evaluate(el=>el.scrollHeight>el.clientHeight),"short desktop primary group scrolls independently");await primary.evaluate(el=>el.scrollTop=el.scrollHeight);const after=await profile.boundingBox();assert.equal(after?.y,a.y,"scrolling primary leaves Profile pinned");await primary.evaluate(el=>el.scrollTop=0);}
   };
-  const compactRows=userId?await rowGeometry():[];if(userId){assert(compactRows.length>=5);assert(compactRows.every(r=>Math.abs(r.height-48)<=1),"all compact rows are 48px");const portrait=nav.getByRole("link",{name:"Profile",exact:true});if(custom){const img=portrait.locator('[data-avatar="custom"]');await img.waitFor();const box=await img.boundingBox();assert(box&&box.height===36&&box.width===36,"custom portrait is 36px: "+JSON.stringify(box));}else assert.equal(await portrait.locator('[data-avatar="custom"]').count(),0);await verifyUtilityGroup();}
+  const compactRows=userId?await rowGeometry():[];if(userId){assert(compactRows.length>=5);assert(compactRows.every(r=>Math.abs(r.height-48)<=1),"all compact rows are 48px");const portrait=nav.getByRole("link",{name:"Profile",exact:true});if(custom){const img=portrait.locator('[data-avatar="custom"]');await img.waitFor();const box=await img.boundingBox();assert(box&&box.height===36&&box.width===36,"custom portrait is 36px: "+JSON.stringify(box));assert.equal(await img.getAttribute("src"),avatarSrc(railAvatar,"navigation"));assert.match(await img.getAttribute("src"),/-nav2\.svg$/u);await img.evaluate(image=>image.decode());}else assert.equal(await portrait.locator('[data-avatar="custom"]').count(),0);await verifyUtilityGroup();}
   assert(Math.abs(collapsed.edge.x+collapsed.edge.width/2-(collapsed.rail.x+collapsed.rail.width))<=2,"chevron sits on outer rail edge");
   const firstIcon=await nav.getByRole("link",{name:userId?"Editor":"Read",exact:true}).locator("svg").first().boundingBox();assert(firstIcon&&Math.abs(firstIcon.x+firstIcon.width/2-(collapsed.rail.x+collapsed.rail.width/2))<=2,"collapsed destination icon centered");
   assert.equal(await nav.locator('[data-expand-collapse="edge"]').count(),0);assert.equal(await p.getByRole("button",{name:"Compact workspace sidebar"}).count(),0);
@@ -573,6 +574,7 @@ if(process.argv.includes("--project-resume")){
   if(userId){await p.getByRole("button",{name:/Project menu, current:/}).filter({visible:true}).click();const menu=p.getByRole("dialog",{name:"Projects",exact:true});await menu.waitFor();const box=await menu.boundingBox();assert(box&&box.x>=0&&box.x+box.width<=width);await p.keyboard.press("Escape");await menu.waitFor({state:"hidden"});}
   await nav.getByRole("link",{name:"Settings",exact:true}).click();await p.waitForURL(url=>url.pathname==="/settings");assert.equal(await edge.getAttribute("aria-expanded"),"true","intentional expansion survives route navigation");
   await edge.focus();await edge.press("Enter");assert.equal(await edge.getAttribute("aria-expanded"),"false");await edge.click();await p.reload();await edge.waitFor();assert.equal(await edge.getAttribute("aria-expanded"),"false","fresh page starts collapsed");
+  if(userId&&custom){await p.goto(base+"/profile/view");const active=nav.getByRole("link",{name:"Profile",exact:true});await active.waitFor();await p.waitForFunction(()=>document.querySelector('[data-project-navigation="wide"] a[href="/profile/view"]')?.getAttribute("aria-current")==="page");const img=active.locator('[data-avatar="custom"]');await img.evaluate(image=>image.decode());const box=await img.boundingBox();assert(box&&box.width===36&&box.height===36);assert.equal(await img.getAttribute("src"),avatarSrc(railAvatar,"navigation"));assert.deepEqual(await img.evaluate(image=>{const s=getComputedStyle(image);return [s.filter,s.opacity,s.backgroundColor,s.borderTopLeftRadius]}),["none","1","rgba(0, 0, 0, 0)","0px"]);await verifyUtilityGroup();if(process.env.DRASHX_NAV_SHOTS)await rail.screenshot({path:process.env.DRASHX_NAV_SHOTS+`/desktop-head-active-${width}-${height}-${theme}.png`});}
   await context.close();console.log(width,height,theme,forced,userId?"member":"guest","edge-only toggle, collapsed default, horizontal labels, project menu, navigation and no overflow PASS");
  }
 }else if(roundtrip){
