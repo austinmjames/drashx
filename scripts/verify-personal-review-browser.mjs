@@ -2095,14 +2095,14 @@ try{
    await c.close();const rc=await make(owner,width),rp=await rc.newPage();await rp.goto(base+"/review?project=review-fixture");await rp.locator("#notification-commentary-"+reply.id).getByText(/Chosen Reviewer/).waitFor();
    await rp.goto(base+"/projects/review-fixture/commentary/genesis/1?v=1&commentary="+commentary.id+"&reply="+reply.id);
    const ownerPanel=width<768?rp.getByRole("dialog",{name:"Commentary"}):rp.getByRole("complementary",{name:"Commentary panel"});await ownerPanel.waitFor({state:"visible"});
-   const thread=ownerPanel.locator("#commentary-"+commentary.id+" details[data-commentary-thread]");
+   const thread=ownerPanel.locator("#commentary-"+commentary.id+" [data-commentary-thread]");
    const replyAuthor=ownerPanel.locator("[data-commentary-reply='"+reply.id+"']").getByRole("button",{name:"Open profile card for @"+recipientHandle,exact:true});
    await replyAuthor.waitFor({state:"attached"}).catch(async error=>{console.log("Reply target diagnostic",width,await ownerPanel.innerText());throw error;});
    // The deep-linked reader also opens the reply thread after hydration.
    // Wait briefly for that actual user-visible effect; click the real summary
    // only if the native details is still closed.
    await replyAuthor.waitFor({state:"visible",timeout:2200}).catch(async()=>{
-     if(!(await thread.evaluate(el=>el.open)))await thread.locator("summary").click();
+     if(!(await thread.evaluate(el=>el.open)))await thread.locator('button[aria-controls$="-open"]').click();
    });
    await replyAuthor.waitFor({state:"visible"}).catch(async error=>{console.log("Reply visibility diagnostic",width,await thread.evaluate(el=>({open:el.open,text:el.innerText})));throw error;});
    if(width<768)await replyAuthor.tap();else await replyAuthor.press("Enter");
@@ -2171,13 +2171,13 @@ try{
    const panel=width<768?cp.getByRole("dialog",{name:"Commentary"}):cp.getByRole("complementary",{name:"Commentary panel"});
    if(!(await panel.isVisible()))await cp.getByRole("button",{name:/Open commentary for .*1:1/}).first().click();await panel.waitFor();
    const card=panel.locator(`#commentary-${commentary.id}`);await card.getByText(chosen,{exact:true}).first().waitFor();
-   const thread=card.locator("details[data-commentary-thread]");await thread.locator("summary").click();const reply=thread.getByRole("textbox",{name:"Write a reply"});await reply.fill("@Chosen");
+   const thread=card.locator("[data-commentary-thread]");await thread.locator('button[aria-controls$="-open"]').click();const reply=thread.getByRole("textbox",{name:"Write a reply"});await reply.fill("@Chosen");
    const choice=thread.getByRole("listbox",{name:"Mention project member"}).getByRole("option").filter({hasText:chosen});await choice.waitFor();await choice.getByText(handle,{exact:true}).waitFor();await choice.click();
    assert((await reply.inputValue()).includes(handle));assert.deepEqual(JSON.parse(await thread.locator('input[name="mentionTargets"]').inputValue()),[{user_id:owner,label:handle}]);assert.equal(await panel.getByText(names[0],{exact:true}).count(),0);await cc.close();
    console.log(width,scheme,"one Name for profile and collaborators, older tab refused, differing names kept until chosen, private account preservation, People identity and exact @mention insertion PASS");
   }
  }else if(branchFixture){
-  for(const [width,scheme] of [[390,"light"],[1280,"dark"]]){
+  for(const [width,scheme] of (process.env.DRASHX_BRANCH_WIDTHS??"390,1280").split(",").map((w,i)=>[Number(w),i%2?"dark":"light"])){
    const root=await actor(recipient,()=>first("insert into public.project_commentary_discussions(commentary_id,author_id,body) values($1,$2,$3) returning id",[commentary.id,recipient,"Branch root "+width]));
    const child=await actor(owner,()=>first("insert into public.project_commentary_discussions(commentary_id,author_id,body,reply_to_id) values($1,$2,$3,$4) returning id",[commentary.id,owner,"Branch child "+width,root.id]));
    const grand=await actor(recipient,()=>first("insert into public.project_commentary_discussions(commentary_id,author_id,body,reply_to_id) values($1,$2,$3,$4) returning id",[commentary.id,recipient,"Branch grandchild "+width,child.id]));
@@ -2191,16 +2191,26 @@ try{
    const rootRow=pane.locator(`[data-commentary-reply="${root.id}"]`),grandRow=pane.locator(`[data-commentary-reply="${grand.id}"]`),siblingRow=pane.locator(`[data-commentary-reply="${sibling.id}"]`);
    await rootRow.waitFor();await grandRow.waitFor();
    if(width<768){const title=await pane.locator("[data-studio-sheet-heading]").boundingBox(),switcher=await pane.locator("[data-studio-project-context]").boundingBox();assert(title&&switcher&&Math.abs(title.y+title.height/2-switcher.y-switcher.height/2)<9);await pane.getByRole("button",{name:/Project menu, current:/}).click();const projectMenu=p.getByRole("dialog",{name:"Projects",exact:true});await projectMenu.getByRole("heading",{name:"Current project"}).waitFor();await p.keyboard.press("Escape");await projectMenu.waitFor({state:"hidden"});assert(await pane.isVisible());}
+   // One subreply resolved: it leaves alone, says what it answered, and comes back when reopened.
+   {const childRow=pane.locator(`[data-commentary-reply="${child.id}"]`),one=pane.getByRole("button",{name:"1 resolved reply",exact:true}),before=Number(await pane.locator('button[aria-controls$="-open"]').first().innerText());
+    if(width>=768)await grandRow.hover();await grandRow.getByRole("button",{name:"Resolve reply",exact:true}).click();await one.waitFor();await grandRow.waitFor({state:"hidden"});
+    assert.equal(await rootRow.isVisible()&&await childRow.isVisible()&&await siblingRow.isVisible(),true,"parent and siblings stay");assert.equal(Number(await pane.locator('button[aria-controls$="-open"]').first().innerText()),before-1);
+    assert.equal(await one.evaluate(el=>document.activeElement===el||document.activeElement?.closest("[data-reply-sections]")!==null),true,"keyboard stays with the replies");
+    await one.click();await grandRow.waitFor();await pane.locator("[data-reply-context]").getByText("Branch child "+width,{exact:true}).waitFor();assert.equal(await childRow.isVisible(),false);assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    if(process.env.DRASHX_RESOLVED_SHOTS)await p.screenshot({path:process.env.DRASHX_RESOLVED_SHOTS+"/one-"+width+".png"});
+    await grandRow.getByRole("button",{name:"Reopen reply",exact:true}).click();await one.waitFor({state:"detached"});await grandRow.waitFor();await childRow.waitFor();}
    if(width>=768)await rootRow.hover();
+   if(process.env.DRASHX_RESOLVED_SHOTS)await p.screenshot({path:process.env.DRASHX_RESOLVED_SHOTS+"/open-"+width+".png"});
    await rootRow.getByRole("button",{name:"Resolve reply",exact:true}).click();
-   const archive=pane.locator(`details[data-resolved-reply-branch="${root.id}"]`);await archive.waitFor();assert.equal(await archive.evaluate(el=>el.open),false);assert.equal(await grandRow.isVisible(),false);await siblingRow.waitFor();
+   const archive=pane.locator(`[data-resolved-reply-branch="${root.id}"]`),settled=pane.getByRole("button",{name:/^\d+ resolved repl(y|ies)$/});await settled.waitFor();assert.equal(await settled.getAttribute("aria-expanded"),"false");assert.equal(await archive.isVisible(),false);assert.equal(await settled.innerText(),"3");
+   await settled.click();await archive.waitFor();await grandRow.waitFor();assert.equal(await siblingRow.isVisible(),false,"one list at a time");assert.equal(await archive.getByRole("button",{name:/^Reply to/}).count(),0);if(process.env.DRASHX_RESOLVED_SHOTS)await p.screenshot({path:process.env.DRASHX_RESOLVED_SHOTS+"/resolved-"+width+".png"});await settled.click();await pane.locator('button[aria-controls$="-open"]').first().click();assert.equal(await grandRow.isVisible(),false);await siblingRow.waitFor();
    await p.goto(base+"/review?project=review-fixture");const list=p.getByRole("list",{name:"Notifications",exact:true});await p.getByRole("switch",{name:"Needs attention",exact:true}).click();await p.waitForURL(url=>url.searchParams.get("attention")==="1");await list.locator(`#notification-commentary-${root.id}`).waitFor({state:"detached"});assert.equal(await list.locator(`#notification-commentary-${grand.id}`).count(),0);await list.locator(`#notification-commentary-${sibling.id}`).waitFor();
    await p.getByRole("switch",{name:"Needs attention",exact:true}).click();await p.waitForURL(url=>!url.searchParams.has("attention"));const archived=list.locator(`#notification-commentary-${root.id}`);await archived.waitFor();assert.equal(await list.locator(`#notification-commentary-${grand.id}`).count(),0);
-   await archived.getByRole("button").click();await p.waitForURL(url=>url.searchParams.get("reply")===String(root.id));await rootRow.waitFor();assert.equal(await archive.evaluate(el=>el.open),true);await rootRow.getByRole("button",{name:"Reopen reply",exact:true}).click();await archive.waitFor({state:"detached"});await grandRow.waitFor();
+   await archived.getByRole("button").click();await p.waitForURL(url=>url.searchParams.get("reply")===String(root.id));await rootRow.waitFor();assert.equal(await settled.getAttribute("aria-expanded"),"true");await rootRow.getByRole("button",{name:"Reopen reply",exact:true}).click();await archive.waitFor({state:"detached"});await grandRow.waitFor();
    await p.goto(base+"/projects/review-fixture/commentary/genesis/1/introductions/"+article.id);const articleRootRow=p.locator(`[data-article-note="${ar.id}"]`),articleChildRow=p.locator(`[data-article-note="${ac.id}"]`);await articleRootRow.waitFor();await articleRootRow.getByRole("button",{name:"Resolve reply",exact:true}).click();
-   const articleArchive=p.locator(`details[data-resolved-reply-branch="${ar.id}"]`);await articleArchive.waitFor();assert.equal(await articleArchive.evaluate(el=>el.open),false);assert.equal(await articleChildRow.isVisible(),false);
+   const articleArchive=p.locator(`[data-resolved-reply-branch="${ar.id}"]`),settledNotes=p.getByRole("button",{name:/^\d+ resolved notes?$/});await settledNotes.waitFor();assert.equal(await articleArchive.isVisible(),false);assert.equal(await articleChildRow.isVisible(),false);
    await p.goto(base+"/review?project=review-fixture");await p.getByRole("list",{name:"Notifications",exact:true}).waitFor();assert.equal(await p.locator(`#notification-article-${ac.id}`).count(),0);
-   await p.goto(base+"/projects/review-fixture/commentary/genesis/1/introductions/"+article.id);await articleArchive.locator("summary").click();await articleRootRow.getByRole("button",{name:"Reopen reply",exact:true}).click();await articleArchive.waitFor({state:"detached"});await articleChildRow.waitFor();
+   await p.goto(base+"/projects/review-fixture/commentary/genesis/1/introductions/"+article.id);await settledNotes.click();await articleArchive.waitFor();assert.equal(await articleArchive.getByRole("button",{name:/^Reply to/}).count(),0);if(process.env.DRASHX_RESOLVED_SHOTS)await p.screenshot({path:process.env.DRASHX_RESOLVED_SHOTS+"/article-"+width+".png"});await articleRootRow.getByRole("button",{name:"Reopen reply",exact:true}).click();await articleArchive.waitFor({state:"detached"});await articleChildRow.waitFor();
    await p.goto(base+"/review?project=review-fixture");await p.locator(`#notification-article-${ac.id}`).waitFor();assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await c.close();
    console.log(width,scheme,"resolved commentary and article branch collapse, active notifications suppressed, explicit history deep link and reopen PASS");
   }
@@ -2373,7 +2383,7 @@ try{
       await collaborator.p.goto(base+editorHref);await collaborator.p.getByRole("button",{name:/Open commentary for .*1:1/}).first().click();
       const pane=width<768?collaborator.p.getByRole("dialog",{name:"Commentary"}):collaborator.p.getByRole("complementary",{name:"Commentary panel"});
       await pane.getByRole("heading",{name:"Fixture commentary",exact:true}).waitFor();
-      const thread=pane.locator("details[data-commentary-thread]").first();await thread.locator("summary").click();
+      const thread=pane.locator("[data-commentary-thread]").first();await thread.locator('button[aria-controls$="-open"]').click();
       await thread.getByText("Owner discussion root",{exact:true}).waitFor();
       await thread.getByText("Earlier reply",{exact:true}).waitFor();
       assert.equal(await thread.locator(`[data-commentary-reply="${root.id}"]`).getByRole("button",{name:/^Reply to /}).count(),0);
@@ -2501,7 +2511,7 @@ try{
     await p.goto(base+"/projects/review-fixture/commentary/genesis/1?v=1&commentary="+commentary.id);
     const pane=width<768?p.getByRole("dialog",{name:"Commentary"}):p.getByRole("complementary",{name:"Commentary panel"});
     await pane.waitFor();
-    const thread=pane.locator("details[data-commentary-thread]").first();await thread.waitFor();if(await thread.getAttribute("open")===null)await thread.locator("summary").click();
+    const thread=pane.locator("[data-commentary-thread]").first();await thread.waitFor();if(await thread.locator('button[aria-controls$="-open"]').getAttribute("aria-expanded")==="false")await thread.locator('button[aria-controls$="-open"]').click();
     return {c,p,pane,thread};
    };
    const author=await open(owner),collaborator=await open(recipient);
@@ -2548,7 +2558,7 @@ try{
   }
   oldThreadSchema=true;
   const c=await make(recipient,390),p=await c.newPage();await p.goto(base+"/projects/review-fixture/commentary/genesis/1?v=1&commentary="+commentary.id);
-  const thread=p.getByRole("dialog",{name:"Commentary"}).locator("details[data-commentary-thread]").first();await thread.waitFor();if(await thread.getAttribute("open")===null)await thread.locator("summary").click();
+  const thread=p.getByRole("dialog",{name:"Commentary"}).locator("[data-commentary-thread]").first();await thread.waitFor();if(await thread.locator('button[aria-controls$="-open"]').getAttribute("aria-expanded")==="false")await thread.locator('button[aria-controls$="-open"]').click();
   await thread.getByRole("textbox",{name:"Write a reply",exact:true}).waitFor();assert.equal(await thread.getByRole("button",{name:/^Reply to /}).count(),0);
   await c.close();console.log("Missing thread fields: legacy flat reply UI remains available PASS");
  }else if(process.env.DRASHX_REVIEW_BADGE_ONLY==="1"){
@@ -2712,7 +2722,7 @@ try{
   const targetLabels=await serial(()=>actor(recipient,()=>rows("select * from public.review_mention_candidates($1)",[project.id])));const ownerLabel=targetLabels.find(x=>x.user_id===owner).label;const viewerLabel=targetLabels.find(x=>x.user_id===viewer).label;
   await cp.goto(base+"/projects/review-fixture/commentary/genesis/1?v=1");const verseButton=cp.getByRole("button",{name:/Open commentary for .*1:1/}).first();await verseButton.waitFor();await verseButton.click();
   const pane=width<768?cp.getByRole("dialog",{name:"Commentary"}):cp.getByRole("complementary",{name:"Commentary panel"});await pane.waitFor();
-  await pane.getByRole("heading",{name:"Fixture commentary",exact:true}).waitFor();const thread=pane.locator("details[data-commentary-thread]").first();await thread.locator("summary").click();
+  await pane.getByRole("heading",{name:"Fixture commentary",exact:true}).waitFor();const thread=pane.locator("[data-commentary-thread]").first();await thread.locator('button[aria-controls$="-open"]').click();
   if(gateDisabledFixture)assert.equal(await thread.getByRole("button",{name:/^Reply to /}).count(),0);
   const reply=thread.getByRole("textbox",{name:"Write a reply"});await reply.fill("@");const picker=thread.getByRole("listbox",{name:"Mention project member"});await picker.waitFor();await picker.getByRole("option",{name:ownerLabel,exact:true}).click();await reply.press("End");await reply.press("@");await picker.getByRole("option",{name:viewerLabel,exact:true}).click();await reply.press("End");await reply.type("Please review fixture "+width);await thread.getByRole("button",{name:"Send reply",exact:true}).click();
   let saved;for(let attempt=0;attempt<30&&!saved;attempt++){saved=await serial(()=>first("select id,mention_targets,body from public.project_commentary_discussions where body like $1 order by id desc limit 1",["%Please review fixture "+width+"%"]));if(!saved)await sleep(300);}if(!saved){console.log("SAVE DIAGNOSTIC",await cp.locator("body").innerText(),await q("select id,body,mention_targets from public.project_commentary_discussions"));}assert(saved,"actual reply saved");assert.deepEqual(saved.mention_targets.map(x=>x.user_id).sort(),[owner,viewer].sort());await thread.locator(`[data-commentary-reply="${saved.id}"]`).waitFor();

@@ -12,6 +12,7 @@ Branch `claude/one-notifications-list`, from main. **Run migration `202612260200
 - A filter icon opens Person, Project, Type and Unread only. Each choice applies at once.
 - Each row shows who, their picture with a small reply or mention icon, the place, and how long ago. All projects adds each project's icon.
 - Resolving a reply settles every reply under it: none of them count as unresolved, in the list or the badge, whichever switches are on. No one can add a reply under it until it is reopened, in commentary or articles. (#449)
+- Resolved replies leave the list and sit behind a check icon with their count, beside the open count, in commentary and article notes. Resolving one subreply moves only it and what is under it, with one line of the message it answered; the rest of the thread stays open. (#449)
 - Opening a row marks it read and goes to the exact reply; the way back returns to the same view.
 - Removed: the separate All people menu, Show resolved, and four older versions of the page kept for databases that no longer exist. (#700)
 

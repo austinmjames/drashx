@@ -1,5 +1,6 @@
 "use client";
 
+import { ReplyContext, ReplySections, revealReply } from "@/app/components/reply-sections";
 import { pageTitleClass } from "@/app/components/page-header";
 import { AddAction } from "@/app/components/action-button";
 import {IdentityCardTrigger,IdentityMentionText} from "@/app/components/identity-card-provider";
@@ -8,7 +9,7 @@ import { PageBackLink, pageBackTitleRowClass } from "@/app/components/page-back-
 
 import { useEffect, useRef, useState, useTransition, type FormEvent, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
-import { Check,ChevronDown,MessageSquarePlus, Pencil, Reply, Trash2, X } from "lucide-react";
+import { Check,MessageSquarePlus, Pencil, Reply, Trash2, X } from "lucide-react";
 import { accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
 import { useActionConfirmation } from "@/app/components/action-confirmation";
 import { StatusNotice } from "@/app/components/status-notice";
@@ -76,7 +77,8 @@ export function IntroArticle({article, projectId, children, notes, me, save, rem
   const deleting=useRef(false);
   useEffect(()=>{
     if(!focusNote||edit)return;
-    const frame=requestAnimationFrame(()=>{const target=document.getElementById(`article-note-${focusNote}`);if(target){const archived=target.closest<HTMLDetailsElement>("details[data-resolved-reply-branch]");if(archived)archived.open=true;target.focus({preventScroll:true});target.scrollIntoView({block:"center",behavior:"instant"});}});
+    let frame=0,tries=0;const show=()=>{const target=document.getElementById(`article-note-${focusNote}`);if(target&&!revealReply(target)&&tries++<60){frame=requestAnimationFrame(show);return;}target?.focus({preventScroll:true});target?.scrollIntoView({block:"center",behavior:"instant"});};
+    frame=requestAnimationFrame(show);
     return ()=>cancelAnimationFrame(frame);
   },[focusNote,edit]);
   function selectedQuote() {
@@ -114,6 +116,7 @@ export function IntroArticle({article, projectId, children, notes, me, save, rem
   const partition=branchResolution?partitionReplyResolution(article.id,rows):null;
   const groups=partition?.unresolved??(threaded?groupReplyThreads(article.id,rows):[]);
   const resolved=partition?.resolved??[];
+  const settled=resolved.reduce((total,branch)=>total+1+branch.replies.length,0);
   const byId=new Map(notes.map(note=>[note.id,note]));
   const replyAllowed=(note:Note)=>!note.author_id||replyAvailability===null||replyAvailability.includes(note.author_id);
   const alias=(note:Note)=>mentionAliases.find(x=>x.user_id===note.author_id)?.label??"Project member";
@@ -165,8 +168,7 @@ export function IntroArticle({article, projectId, children, notes, me, save, rem
       <p className="text-sm text-fg-secondary-elevated">{addNote && "Select a passage to attach it to a note. "}Only project members can see notes and replies.</p>
       {addNote && <AddAction label="New note" icon={MessageSquarePlus} className="w-fit" disabled={notePending} onPointerDown={()=>{pointerQuote.current=selectedQuote();}} onMouseDown={e=>e.preventDefault()} onClick={startNote}/>}
       {addNote && writing && <NoteForm save={addNote} candidates={articleMentions?mentionAliases.filter(m=>m.user_id!==me):undefined} quote={replyTarget?undefined:quote} parent={replyTarget?.id} targetLabel={replyTarget?.label} onCancelTarget={cancelTarget} onPendingChange={setNotePending} done={closeComposer}/>}
-      {branchResolution&&groups.length>0&&<p className="text-xs font-medium text-fg-secondary">Unresolved</p>}
-      {threaded?groups.map(group=><section key={group.rootId} data-article-thread-root={group.rootId} className="grid min-w-0 gap-2 rounded-xl bg-canvas p-3">
+      <ReplySections noun={["note","notes"]} count={notes.length-settled} resolvedCount={settled} open={<div className="grid gap-4 pt-2">{threaded?groups.map(group=><section key={group.rootId} data-article-thread-root={group.rootId} className="grid min-w-0 gap-2 rounded-xl bg-canvas p-3">
         {group.root?renderThreadNote(group.root):<p className="text-xs text-fg-secondary">Original note unavailable</p>}
         {group.replies.map(note=>renderThreadNote(note,true))}
       </section>):roots.map(note=><section key={note.id} className="grid gap-3 rounded-xl bg-canvas p-3">
@@ -174,8 +176,8 @@ export function IntroArticle({article, projectId, children, notes, me, save, rem
         <p className="whitespace-pre-wrap break-words text-sm"><span className="block font-medium"><IdentityCardTrigger username={alias(note)}>{author(note)}</IdentityCardTrigger></span><IdentityMentionText body={note.body} candidates={mentionAliases} stored={parseMentionTargets(note.mention_targets)??[]}/></p>
         {notes.filter(n=>n.parent_id===note.id).map(reply=><p key={reply.id} className="whitespace-pre-wrap break-words border-s border-border-control ps-3 text-sm"><span className="block font-medium"><IdentityCardTrigger username={alias(reply)}>{author(reply)}</IdentityCardTrigger></span><IdentityMentionText body={reply.body} candidates={mentionAliases} stored={parseMentionTargets(reply.mention_targets)??[]}/></p>)}
         {addNote && replyAllowed(note) && <details><summary className="min-h-11 cursor-pointer py-2 text-sm">Reply to note</summary><NoteForm save={addNote} parent={note.id}/></details>}
-      </section>)}
-      {resolved.length>0&&<section aria-label="Resolved reply branches" className="grid gap-2 border-t border-border-subtle pt-2"><p className="text-xs font-medium text-fg-secondary">Resolved</p>{resolved.map(branch=><details key={branch.anchor.id} data-resolved-reply-branch={branch.anchor.id} className="group/resolved rounded-xl bg-canvas p-2"><summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-lg px-2 text-sm text-fg-secondary focus-visible:outline-2 focus-visible:outline-focus-ring [&::-webkit-details-marker]:hidden"><span className="min-w-0 flex-1 wrap-anywhere">{author(branch.anchor)} · Resolved ({branch.replies.length+1})</span><ChevronDown aria-hidden="true" className="size-4 shrink-0 group-open/resolved:rotate-180"/></summary><div className="grid gap-2 px-2">{renderThreadNote(branch.anchor,branch.anchor.parent_id!==null)}{branch.replies.map(note=>renderThreadNote(note,true,true))}</div></details>)}</section>}
+      </section>)}</div>}
+        resolved={<ul aria-label="Resolved notes" className="grid gap-2 pt-2">{resolved.map(branch=><li key={branch.anchor.id} data-resolved-reply-branch={branch.anchor.id} className="grid gap-2 rounded-xl bg-canvas p-3"><ReplyContext body={byId.get(branch.anchor.parent_id??-1)?.body}/>{renderThreadNote(branch.anchor,branch.anchor.parent_id!==null)}{branch.replies.map(note=>renderThreadNote(note,true,true))}</li>)}</ul>} />
     </aside>
     {confirmationDialog}
   </div>;

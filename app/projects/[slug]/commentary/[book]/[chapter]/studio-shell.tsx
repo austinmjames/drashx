@@ -1,5 +1,6 @@
 "use client";
 
+import { revealReply } from "@/app/components/reply-sections";
 import {semanticIcons} from "@/app/components/semantic-icons";
 import { actionButtonClass } from "@/app/components/action-button";
 import type { ProjectTranslationEditingStatus } from "@/lib/catalog-rights";
@@ -188,20 +189,18 @@ export function StudioShell({ initial = null, reader, panels, project, projectId
       if(target){
         if(mobile)openPanel();
         if(!focusReply){target.scrollIntoView({block:"nearest"});stop();return;}
-        const thread=target.querySelector<HTMLDetailsElement>("details[data-commentary-thread]");
+        const thread=target.querySelector<HTMLElement>("[data-commentary-thread]");
         const reply=thread?.querySelector<HTMLElement>(`[data-commentary-reply="${focusReply}"]`);
         if(thread&&reply){
           const active=document.activeElement;
           // Do not override focus already moved to another interactive element.
           if(focused&&active!==focused&&active!==document.body&&active!==document.documentElement){stop();return;}
-          if(reply!==focused){
-            thread.open=true;
-            const archived=reply.closest<HTMLDetailsElement>("details[data-resolved-reply-branch]");
-            if(archived)archived.open=true;
+          // The list opens first; the next frame can focus the reply in it.
+          if(reply!==focused&&revealReply(reply)){
             reply.scrollIntoView({block:"center"});
             reply.focus({preventScroll:true});
             focused=reply;
-          }else if(active===document.body||active===document.documentElement){
+          }else if(reply===focused&&(active===document.body||active===document.documentElement)){
             // Route focus restoration may happen several frames after the
             // reply is rendered, especially under streaming or CPU pressure.
             reply.focus({preventScroll:true});

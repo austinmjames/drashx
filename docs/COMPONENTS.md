@@ -58,7 +58,7 @@ Check for dynamic use before deleting.
 - `app/components/project-passage-picker.tsx`
 - `app/components/writing-goal.tsx`
 
-## Every shared component (132)
+## Every shared component (133)
 
 "Used by" counts files that import it directly. Routes include indirect use.
 
@@ -159,6 +159,7 @@ Check for dynamic use before deleting.
 | `reference-search.tsx` | `ReferenceSearch` | 1 | every page |
 | `referral-reminder.tsx` | `ReferralReminder` | 2 | `/`, `/pricing`, `/projects`, `/settings` |
 | `remember-project.tsx` | `RememberProject` | 2 | `/projects/[slug]/commentary/[book]/[chapter]`, `/projects/[slug]/sections/[work]/[[...segments]]` |
+| `reply-sections.tsx` | `ReplySections`, `ReplyContext`, `revealReply` | 3 | `/projects/[slug]/commentary/[book]/[chapter]`, `/projects/[slug]/commentary/[book]/[chapter]/introductions/[article]`, `/read/[book]/[chapter]` |
 | `research-publication-view.tsx` | `ResearchPublicationView` | 2 | `/projects/[slug]/research-publication/[kind]/[id]`, `/published-research/[publicId]` |
 | `retry-button.tsx` | `RetryButton` | 1 | every page |
 | `review-count-badge.tsx` | `ReviewCountBadge` | 2 | every page |

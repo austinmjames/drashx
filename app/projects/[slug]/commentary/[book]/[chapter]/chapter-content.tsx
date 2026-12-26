@@ -23,10 +23,10 @@ import { loadAccountShell } from "@/lib/account-shell";
 import { readerBookName } from "@/lib/reader-names";
 import { readProjectVerseNumbering } from "@/lib/project-verse-numbering";
 import { ReplyThreadProvider, ThreadReplyComposer } from "./reply-thread-composer";
+import { ReplyContext, ReplySections } from "@/app/components/reply-sections";
 import { partitionReplyResolution } from "@/lib/reply-branch-resolution";
-import { groupReplyThreads } from "@/lib/reply-thread";
 import { projectReplyAvailability } from "@/lib/project-reply-availability";
-import { nestedRepliesAvailable,replyBranchesAvailable } from "@/lib/reply-thread-feature";
+import { nestedRepliesAvailable } from "@/lib/reply-thread-feature";
 import { parseMentionTargets, type MentionTarget } from "@/lib/personal-review";
 import { projectVerseLabel, resolvesEnglishNumbering, type VerseNumbering } from "@/lib/verse-numbering";
 import Link from "next/link";
@@ -41,7 +41,7 @@ import { introHref, introList, legacyIntroFallback, fitsScope } from "./introduc
 import { projectResumeCookie } from "@/lib/project-resume";
 import { projectPassageHref } from "@/lib/project-passage";
 import { parseVerseQuery } from "@/lib/reader-types";
-import { ChevronDown, FileText, MessageCircle, Trash2, UserRound } from "lucide-react";
+import { ChevronDown, FileText, Trash2, UserRound } from "lucide-react";
 import { accountControlClass, accountSecondaryButtonClass, ProfileInitials } from "@/app/components/account-fields";
 import { Fragment, type ReactNode } from "react";
 import { notFound } from "next/navigation";
@@ -287,7 +287,6 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
   const {result:comments,threaded}=commentData;
   const bulkOnly=new Set<number>(!bulkMarks?.error&&Array.isArray(bulkMarks?.data)?bulkMarks.data.filter(Number.isSafeInteger):[]);
   const sources=toolsAvailable?projectSources(project.id,route.slug):undefined;
-  const branchResolution=threaded&&await replyBranchesAvailable(supabase);
 
   const managedPublications=decodeManagedWorks(publicationRows.error?null:publicationRows.data);
   const linkShares=decodeManagedLinkShares(linkShareRows.error?null:linkShareRows.data);
@@ -336,12 +335,9 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
         const endVerse = verseRows?.find(row => row.id === entry.end_verse_id)?.number ?? verse.number;
         const replies = [...(entry.project_commentary_discussions ?? [])].sort((a, b) => a.id - b.id);
         const threadRows=replies.map(row=>({...row,discussionId:entry.id,parentId:row.reply_to_id??null,rootId:row.thread_root_id??null,createdAt:row.created_at,resolvedAt:row.resolved_at}));
-        const resolution=threaded?partitionReplyResolution(entry.id,threadRows):null;
-        const partition=branchResolution?resolution:null;
-        // A resolved reply settles everything under it, and takes no new replies.
-        const settledBy=(id:number)=>resolution?.effective.get(id)??null;
-        const groups=partition?.unresolved??(threaded?groupReplyThreads(entry.id,threadRows):[]);
-        const resolvedBranches=partition?.resolved??[];
+        // A resolved reply settles everything under it: all of it leaves the open list and takes no new replies.
+        const {unresolved:groups,resolved:resolvedBranches}=partitionReplyResolution(entry.id,threadRows);
+        const openCount=replies.length-resolvedBranches.reduce((total,branch)=>total+1+branch.replies.length,0);
         const replyById=new Map(replies.map(row=>[row.id,row]));
         const parentLabel=(parentId:number|null)=>{
           if(parentId===null)return undefined;
@@ -375,35 +371,22 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
           linkShareHref={(access.isOwner||entry.author_id===user.id)&&(linkShareAvailable.data===true||linkShares.some(s=>s.kind==="commentary"&&s.sourceId===entry.id))?linkShareReviewPath(route.slug,"commentary",entry.id):undefined}
           publicationHref={(access.isOwner||entry.author_id===user.id)&&(publicationAvailable.data===true||managedPublications.some(work=>work.kind==="commentary"&&work.sourceId===entry.id))?workReviewPath(route.slug,"commentary",entry.id):undefined}
           deleteAction={canDeleteNote ? { action: studio, verse: verseId } : undefined}
-          replies={(replies.length > 0 || (access.allows("add_replies")&&replyAllowed(entry.author_id))) && <details data-commentary-thread className="group/thread grid gap-1 border-t border-border-subtle pt-0.5">
-            <summary className="flex min-h-11 w-full cursor-pointer list-none items-center gap-1.5 rounded-lg px-2 text-sm text-fg-secondary-elevated hover:bg-surface-elevated focus-visible:outline-2 focus-visible:outline-focus-ring [&::-webkit-details-marker]:hidden" aria-label={`Replies (${replies.length})`} title="Replies">
-              <MessageCircle aria-hidden="true" className="size-4" /> <span aria-hidden="true">{replies.length ? `${replies.length} ${replies.length === 1 ? "reply" : "replies"}` : "Reply"}</span>
-              <ChevronDown aria-hidden="true" className="ms-auto size-4 group-open/thread:rotate-180" />
-            </summary>
-            <ReplyThreadProvider enabled={threaded}>
-              {replies.length > 0 && <ul aria-label="Replies" className="mb-2 grid gap-1">
-                {branchResolution&&groups.length>0&&<li className="px-2 text-xs font-medium text-fg-secondary">Unresolved</li>}
-                {threaded?groups.map(group=><li key={group.rootId} data-reply-thread-root={group.rootId}>
+          replies={(replies.length > 0 || (access.allows("add_replies")&&replyAllowed(entry.author_id))) && <div data-commentary-thread className="border-t border-border-subtle pt-0.5"><ReplyThreadProvider enabled={threaded}>
+            <ReplySections collapsible count={openCount} resolvedCount={replies.length-openCount} emptyLabel={access.allows("add_replies")?"Reply":undefined}
+              open={<>
+                {groups.length > 0 && <ul aria-label="Replies" className="mb-2 grid gap-1">{groups.map(group=><li key={group.rootId} data-reply-thread-root={group.rootId}>
                   <ul className="grid gap-1" aria-label="Reply thread">
                     {group.root?renderReply(group.root):<li className="text-xs text-fg-secondary py-2">Original reply unavailable</li>}
-                    {group.replies.map(row=>renderReply(row,true,row.parentId,(settledBy(row.id)??row.id)!==row.id))}
+                    {group.replies.map(row=>renderReply(row,true,row.parentId))}
                   </ul>
-                </li>):replies.map(row=>renderReply(row))}
-                {resolvedBranches.length>0&&<li className="grid gap-1 border-t border-border-subtle pt-2">
-                  <p className="px-2 text-xs font-medium text-fg-secondary">Resolved</p>
-                  <ul aria-label="Resolved reply branches" className="grid gap-1">{resolvedBranches.map(branch=><li key={branch.anchor.id}>
-                    <details data-resolved-reply-branch={branch.anchor.id} className="group/resolved min-w-0 rounded-xl bg-md-surface-container">
-                      <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-lg px-2 text-sm text-fg-secondary focus-visible:outline-2 focus-visible:outline-focus-ring [&::-webkit-details-marker]:hidden">
-                        <span className="min-w-0 flex-1 wrap-anywhere">{nameFor(branch.anchor.author_id)??(branch.anchor.author_id===user.id?"You":"Project collaborator")} · Resolved ({branch.replies.length+1})</span><ChevronDown aria-hidden="true" className="size-4 shrink-0 group-open/resolved:rotate-180"/>
-                      </summary>
-                      <ul className="grid gap-1 px-1" aria-label="Resolved reply thread">{renderReply(branch.anchor,branch.anchor.parentId!==null,branch.anchor.parentId)}{branch.replies.map(row=>renderReply(row,true,row.parentId,true))}</ul>
-                    </details>
-                  </li>)}</ul>
-                </li>}
-              </ul>}
-              {access.allows("add_replies")&&<ThreadReplyComposer action={studio} verse={verseId} entry={entry.id} mentionCandidates={mentionCandidates} rootReplyAllowed={replyAllowed(entry.author_id)} hasEligibleNested={threaded&&replies.some(r=>settledBy(r.id)===null&&replyAllowed(r.author_id))}/>}
-            </ReplyThreadProvider>
-          </details>} /> };
+                </li>)}</ul>}
+                {access.allows("add_replies")&&<ThreadReplyComposer action={studio} verse={verseId} entry={entry.id} mentionCandidates={mentionCandidates} rootReplyAllowed={replyAllowed(entry.author_id)} hasEligibleNested={threaded&&groups.some(g=>[g.root,...g.replies].some(r=>r&&replyAllowed(r.author_id)))}/>}
+              </>}
+              resolved={<ul aria-label="Resolved replies" className="grid gap-1">{resolvedBranches.map(branch=><li key={branch.anchor.id} data-resolved-reply-branch={branch.anchor.id}>
+                <ReplyContext body={replyById.get(branch.anchor.parentId??-1)?.body}/>
+                <ul className="grid gap-1" aria-label="Resolved reply thread">{renderReply(branch.anchor,false,branch.anchor.parentId)}{branch.replies.map(row=>renderReply(row,true,row.parentId,true))}</ul>
+              </li>)}</ul>} />
+          </ReplyThreadProvider></div>} /> };
       })} />}
     </>;
     const translation = <PublicVerseTranslation book={loaded.slug} osis={verse.osisId} project={route.slug}
