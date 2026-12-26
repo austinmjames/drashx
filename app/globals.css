@@ -461,10 +461,20 @@ body:has(:is(.dx-project-layout:not([hidden], [hidden] *, [style*="display: none
   display: none;
 }
 
+/* A page whose address varies can show its skeleton before the side rail arrives. Keep the rail's place, so nothing moves aside. */
+@media (width >= 1280px) {
+  [data-dx-route-content]:has([data-dx-public-reader]:not([hidden], [hidden] *, [style*="display: none"], [style*="display:none"], [style*="display: none"] *, [style*="display:none"] *)):not(div:where([data-global-navigation], [data-project-rail]):not([hidden], [hidden] *, [style*="display: none"], [style*="display:none"], [style*="display: none"] *, [style*="display:none"] *) ~ *),
+  [data-dx-route-content]:has(> template:first-child):not(:has([data-home-skeleton])):not(div:where([data-global-navigation], [data-project-rail]):not([hidden], [hidden] *, [style*="display: none"], [style*="display:none"], [style*="display: none"] *, [style*="display:none"] *) ~ *) {
+    margin-inline-start: 3.5rem;
+  }
+}
+
 /* Beside the side rail the brand sits over the rail's icons, open or closed. */
 @media (width >= 1280px) {
-  body:has(:is([data-global-navigation], [data-project-rail])) .dx-site-header-frame { max-width: none; padding-inline-start: 0; }
-  body:has(:is([data-global-navigation], [data-project-rail])) .dx-site-header-frame > :first-child { width: 3.5rem; }
+  body:has(:is([data-global-navigation], [data-project-rail])) .dx-site-header-frame,
+  body:has([data-dx-route-content] > template:first-child):not(:has([data-home-skeleton])) .dx-site-header-frame { max-width: none; padding-inline-start: 0; }
+  body:has(:is([data-global-navigation], [data-project-rail])) .dx-site-header-frame > :first-child,
+  body:has([data-dx-route-content] > template:first-child):not(:has([data-home-skeleton])) .dx-site-header-frame > :first-child { width: 3.5rem; }
 }
 
 /* Reserve the Material navigation bar without reducing the scrollable content. */
